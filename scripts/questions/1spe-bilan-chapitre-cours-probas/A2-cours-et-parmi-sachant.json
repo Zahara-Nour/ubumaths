@@ -1,0 +1,224 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Cours : « et », « parmi », « sachant »",
+	"description": "Question de cours : traduire « et », « parmi », « sachant » en notations",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un lycée, on choisit un élève au hasard. On note $F$ l'évènement « l'élève est une fille » et $G$ l'évènement « l'élève est gaucher ».\n\nLa probabilité que l'élève soit une fille gauchère s'écrit :\n\n```choix\n- $P(F\\cap G)$\n- $P_F(G)$\n- $P_G(F)$\n- $P(G)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["L'élève est une fille **et** il est gaucher : c'est $P(F\\cap G)$."]
+			},
+			"hint": "« Et » se traduit par une intersection ; « parmi les… » ou « sachant que… » désigne l'évènement que l'on sait réalisé, écrit en indice."
+		},
+		{
+			"statement": "Dans un lycée, on choisit un élève au hasard. On note $F$ l'évènement « l'élève est une fille » et $G$ l'évènement « l'élève est gaucher ».\n\nLa proportion de gauchers **parmi les filles** s'écrit :\n\n```choix\n- $P_F(G)$\n- $P_G(F)$\n- $P(F\\cap G)$\n- $P(G)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On se place parmi les filles ($F$ est réalisé) et on cherche la probabilité d'être gaucher : $P_F(G)$."
+				]
+			},
+			"hint": "« Et » se traduit par une intersection ; « parmi les… » ou « sachant que… » désigne l'évènement que l'on sait réalisé, écrit en indice."
+		},
+		{
+			"statement": "Dans un lycée, on choisit un élève au hasard. On note $F$ l'évènement « l'élève est une fille » et $G$ l'évènement « l'élève est gaucher ».\n\nSachant que l'élève est gaucher, la probabilité que ce soit une fille s'écrit :\n\n```choix\n- $P_G(F)$\n- $P_F(G)$\n- $P(F\\cap G)$\n- $P(F)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["On sait que $G$ est réalisé, on cherche la probabilité de $F$ : $P_G(F)$."]
+			},
+			"hint": "« Et » se traduit par une intersection ; « parmi les… » ou « sachant que… » désigne l'évènement que l'on sait réalisé, écrit en indice."
+		},
+		{
+			"statement": "On fait passer un test de dépistage à une personne choisie au hasard. On note $M$ l'évènement « la personne est malade » et $T$ l'évènement « le test est positif ».\n\nLa probabilité qu'une personne dont le test est positif soit malade s'écrit :\n\n```choix\n- $P_T(M)$\n- $P_M(T)$\n- $P(M\\cap T)$\n- $P(T)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On sait que le test est positif ($T$ est réalisé), on cherche la probabilité d'être malade : $P_T(M)$. Ne pas confondre avec $P_M(T)$, la probabilité que le test soit positif chez un malade."
+				]
+			},
+			"hint": "« Et » se traduit par une intersection ; « parmi les… » ou « sachant que… » désigne l'évènement que l'on sait réalisé, écrit en indice."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "intersection",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : F sachant… inversé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : G sachant",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : G seul",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P_F(G)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inversée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : G seul",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P_G(F)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inversée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : F seul",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P_T(M)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inversée (faux positifs)",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : T seul",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,236 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Cours : inverser le conditionnement",
+	"description": "Question de cours : P_B(A) n'est pas sur l'arbre, on la calcule par un quotient",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un arbre pondéré a pour premier niveau $A$ et $\\overline{A}$, et pour deuxième niveau $B$ et $\\overline{B}$. La probabilité $P_B(A)$ :\n\n```choix\n- n'est portée par aucune branche : on la calcule par $\\dfrac{P(A\\cap B)}{P(B)}$\n- est portée par la branche qui va de $A$ à $B$\n- est égale à $P_A(B)$\n- se calcule par $\\dfrac{P(A\\cap B)}{P(A)}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les branches de cet arbre portent $P(A)$, $P_A(B)$, $P_{\\overline{A}}(B)$… mais jamais une probabilité sachant $B$. On calcule $P(A\\cap B)$ (un chemin) et $P(B)$ (probabilités totales), puis le quotient."
+				]
+			},
+			"hint": "Dans l'arbre, on conditionne par $A$ ; pour conditionner par $B$, on revient à la définition : intersection divisée par la probabilité de la condition."
+		},
+		{
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(B)\\neq0$. Alors $P_B(A)$ est égal à :\n\n```choix\n- $\\dfrac{P(A\\cap B)}{P(B)}$\n- $\\dfrac{P(A\\cap B)}{P(A)}$\n- $\\dfrac{P(B)}{P(A\\cap B)}$\n- $P(A)\\times P_A(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : on divise par la probabilité de la condition, $B$."
+				]
+			},
+			"hint": "Dans l'arbre, on conditionne par $A$ ; pour conditionner par $B$, on revient à la définition : intersection divisée par la probabilité de la condition."
+		},
+		{
+			"statement": "On sait que $P(A\\cap B)={{eval:s/100;d}}$ et $P(B)={{eval:t/100;d}}$.\n\nCalcule $P_B(A)$. Réponds par une fraction irréductible.\n\n$P_B(A)=?$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "5..40"
+				},
+				{
+					"name": "t",
+					"expression": "41..90"
+				}
+			],
+			"conditions": ["gcd(s, t) < s"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:s/t}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:t/s}}",
+							"message": "Ton quotient est à l'envers : la probabilité de « $A$ et $B$ » va au numérateur.",
+							"label": "Quotient à l'envers"
+						},
+						{
+							"answer": "{{eval:s/100}}",
+							"message": "Tu as donné la probabilité de « $A$ et $B$ » : il reste à diviser par la probabilité de $B$.",
+							"label": "Intersection recopiée"
+						},
+						{
+							"answer": "{{eval:s*t/10000}}",
+							"message": "Tu as multiplié : sachant $B$, on divise par la probabilité de $B$.",
+							"label": "Produit au lieu du quotient"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}=\\dfrac{ {{eval:s/100;d}} }{ {{eval:t/100;d}} }={{eval:s/t}}$."
+				]
+			},
+			"hint": "Dans l'arbre, on conditionne par $A$ ; pour conditionner par $B$, on revient à la définition : intersection divisée par la probabilité de la condition."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "aucune branche, quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : branche de A à B",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : égale à P_A(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvais dénominateur",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "quotient par P(B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : quotient par P(A)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : à l'envers",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "12/60 = 1/5",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12",
+				"t": "60"
+			},
+			"answers": ["\\frac{1}{5}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "0,2",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12",
+				"t": "60"
+			},
+			"answers": ["0{,}2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : à l'envers",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12",
+				"t": "60"
+			},
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ton quotient est à l'envers : la probabilité de « $A$ et $B$ » va au numérateur."
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12",
+				"t": "60"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de « $A$ et $B$ » : il reste à diviser par la probabilité de $B$."
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 2,
+			"variables": {
+				"s": "12",
+				"t": "60"
+			},
+			"answers": ["0{,}072"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié : sachant $B$, on divise par la probabilité de $B$."
+			}
+		}
+	]
+}

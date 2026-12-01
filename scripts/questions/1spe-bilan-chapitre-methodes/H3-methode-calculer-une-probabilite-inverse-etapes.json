@@ -1,0 +1,96 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > inversion du conditionnement",
+		"point": "2-400"
+	},
+	"title": "Méthode : calculer une probabilité « inverse » (étapes)",
+	"description": "Remettre dans l'ordre les étapes du calcul de P_D(A) à partir d'un arbre où A est au premier niveau.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sur un arbre pondéré, l'évènement $A$ est au premier niveau et $D$ au second. On cherche $P_D(A)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Lire sur l'arbre $P(A)$ et $P_A(D)$.\n- Calculer $P(A\\cap D)=P(A)\\times P_A(D)$.\n- Ajouter la probabilité de l'autre chemin qui mène à $D$ : on obtient $P(D)$.\n- Diviser $P(A\\cap D)$ par $P(D)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On commence par le chemin « $A$ puis $D$ » : $P(A\\cap D)=P(A)\\times P_A(D)$.",
+					"Les probabilités totales donnent $P(D)=P(A\\cap D)+P(\\overline{A}\\cap D)$.",
+					"Enfin $P_D(A)=\\dfrac{P(A\\cap D)}{P(D)}$."
+				]
+			},
+			"hint": "$P_D(A)=\\dfrac{P(A\\cap D)}{P(D)}$ : quelles quantités faut-il obtenir avant de diviser ?"
+		},
+		{
+			"statement": "Un test de dépistage : on connaît la proportion de malades $P(M)$, $P_M(T)$ et $P_{\\overline{M}}(T)$, où $T$ est l'évènement « le test est positif ». On cherche la probabilité qu'une personne au test positif soit malade. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Construire l'arbre : $M$ au premier niveau, $T$ au second.\n- Calculer $P(M\\cap T)=P(M)\\times P_M(T)$.\n- Calculer $P(T)=P(M\\cap T)+P(\\overline{M}\\cap T)$.\n- Calculer $P_T(M)=\\dfrac{P(M\\cap T)}{P(T)}$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'arbre suit les données : $P(M)$ sans condition, puis $T$ sachant $M$ ou $\\overline{M}$.",
+					"On cherche $P_T(M)=\\dfrac{P(M\\cap T)}{P(T)}$ : il faut $P(M\\cap T)$ (un chemin), puis $P(T)$ (probabilités totales), puis le quotient."
+				]
+			},
+			"hint": "On cherche $P_T(M)$ : écris sa définition, puis repère ce que l'arbre ne donne pas directement."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

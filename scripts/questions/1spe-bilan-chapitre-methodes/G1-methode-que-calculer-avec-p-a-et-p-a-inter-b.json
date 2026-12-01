@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Méthode : que calculer avec P(A) et P(A ∩ B) ?",
+	"description": "Choisir la démarche sans calculer : de P(A) et P(A ∩ B), on tire P_A(B) par une division.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît $P(A)$ et $P(A\\cap B)$, avec $P(A)\\neq0$. Sans faire de calcul : que peut-on obtenir directement, et comment ?\n\n```choix\n- $P_A(B)$, en divisant $P(A\\cap B)$ par $P(A)$\n- $P_B(A)$, en divisant $P(A\\cap B)$ par $P(A)$\n- $P_A(B)$, en multipliant $P(A\\cap B)$ par $P(A)$\n- $P(B)$, en divisant $P(A\\cap B)$ par $P(A)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ : avec $P(A\\cap B)$ et $P(A)$, on obtient $P_A(B)$ par une division.",
+					"$P_B(A)$ demanderait $P(B)$ au dénominateur, et $P(B)$ n'est pas connue."
+				]
+			},
+			"hint": "Écris la définition $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et repère, dans cette égalité, les deux quantités que tu connais."
+		},
+		{
+			"statement": "On connaît $P(B)$ et $P(A\\cap B)$, avec $P(B)\\neq0$. Sans faire de calcul : que peut-on obtenir directement, et comment ?\n\n```choix\n- $P_B(A)$, en divisant $P(A\\cap B)$ par $P(B)$\n- $P_A(B)$, en divisant $P(A\\cap B)$ par $P(B)$\n- $P_B(A)$, en multipliant $P(A\\cap B)$ par $P(B)$\n- $P(A)$, en divisant $P(A\\cap B)$ par $P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $P_B(A)=\\dfrac{P(A\\cap B)}{P(B)}$ : la condition $B$ va au dénominateur."
+				]
+			},
+			"hint": "La probabilité conditionnelle « sachant $B$ » a $P(B)$ au dénominateur."
+		},
+		{
+			"statement": "Dans un lycée, ${{x}}\\,\\%$ des élèves sont demi-pensionnaires et ${{y}}\\,\\%$ des élèves sont demi-pensionnaires **et** pratiquent un sport en club.\n\nOn cherche la proportion de sportifs **parmi les demi-pensionnaires**. Quel calcul faut-il faire ?\n\n```choix\n- $\\dfrac{ {{eval:y/100;d}} }{ {{eval:x/100;d}} }$\n- $\\dfrac{ {{eval:x/100;d}} }{ {{eval:y/100;d}} }$\n- ${{eval:x/100;d}}\\times{{eval:y/100;d}}$\n- ${{eval:x/100;d}}-{{eval:y/100;d}}$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "30..60"
+				},
+				{
+					"name": "y",
+					"expression": "10..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $D$ « demi-pensionnaire » et $S$ « sportif ». L'énoncé donne $P(D)={{eval:x/100;d}}$ et $P(D\\cap S)={{eval:y/100;d}}$.",
+					"« Parmi les demi-pensionnaires » : on cherche $P_D(S)=\\dfrac{P(D\\cap S)}{P(D)}=\\dfrac{ {{eval:y/100;d}} }{ {{eval:x/100;d}} }$."
+				]
+			},
+			"hint": "Nomme les évènements, puis écris la probabilité cherchée avec la notation $P_D(\\ldots)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"x": "40",
+				"y": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"x": "40",
+				"y": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"x": "40",
+				"y": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"x": "40",
+				"y": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

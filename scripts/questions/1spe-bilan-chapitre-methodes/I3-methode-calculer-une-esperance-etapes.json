@@ -1,0 +1,95 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-356"
+	},
+	"title": "Méthode : calculer une espérance (étapes)",
+	"description": "Remettre dans l'ordre les étapes du calcul d'une espérance : valeurs, loi, somme.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut calculer l'espérance d'une variable aléatoire $X$ définie dans une situation. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer les valeurs possibles de $X$.\n- Calculer la probabilité de chacune de ces valeurs.\n- Vérifier que la somme de ces probabilités vaut $1$.\n- Calculer la somme des produits $x_i\\times P(X=x_i)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On détermine d'abord la loi de $X$ : ses valeurs, puis leurs probabilités, dont la somme doit valoir $1$.",
+					"Puis $E(X)=\\sum x_i\\,P(X=x_i)$."
+				]
+			},
+			"hint": "L'espérance se calcule à partir de la loi de $X$ : que faut-il connaître pour écrire cette loi ?"
+		},
+		{
+			"statement": "On lance deux fois une pièce équilibrée et on note $X$ le nombre de « Pile » obtenus. On veut calculer $E(X)$. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Construire l'arbre des deux lancers.\n- Écrire, au bout de chaque chemin, la valeur de $X$.\n- Regrouper les chemins qui donnent la même valeur et additionner leurs probabilités.\n- Calculer $E(X)=\\sum x_i\\,P(X=x_i)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"L'arbre donne les issues et leurs probabilités ; chaque chemin donne une valeur de $X$ ($0$, $1$ ou $2$).",
+					"En regroupant les chemins, on obtient la loi de $X$, puis son espérance."
+				]
+			},
+			"hint": "Quel outil donne toutes les issues de deux lancers et leurs probabilités ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

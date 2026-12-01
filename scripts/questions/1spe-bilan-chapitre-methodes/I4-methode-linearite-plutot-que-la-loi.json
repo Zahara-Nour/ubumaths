@@ -1,0 +1,232 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-351"
+	},
+	"title": "Méthode : espérance de aX + b, sans la loi",
+	"description": "Choisir la linéarité de l'espérance plutôt que la loi de Y = aX + b.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise note $X$ le nombre de pannes d'une machine en un mois ; on sait que $E(X)={{eval:u/10;d}}$. Chaque mois, l'entretien coûte un forfait de ${{b}}$ €, plus ${{a}}$ € par panne : le coût mensuel est $Y={{a}}X+{{b}}$.\n\nComment obtenir $E(Y)$ ?\n\n```choix\n- Calculer ${{a}}\\times{{eval:u/10;d}}+{{b}}$.\n- Il faut d'abord déterminer la loi de $Y$.\n- Calculer ${{a}}\\times{{eval:u/10;d}}$.\n- Calculer ${{eval:a+b}}\\times{{eval:u/10;d}}$.\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "5..25"
+				},
+				{
+					"name": "a",
+					"expression": "100|150|200|250"
+				},
+				{
+					"name": "b",
+					"expression": "20|30|40|50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par linéarité de l'espérance, $E({{a}}X+{{b}})={{a}}\\,E(X)+{{b}}$ : la loi de $Y$ n'est pas nécessaire."
+				]
+			},
+			"hint": "Souviens-toi de la linéarité de l'espérance : $E(aX+b)=\\ldots$"
+		},
+		{
+			"statement": "Dans un jeu, on paie ${{m}}$ € pour jouer ; on note $X$ la somme reçue, avec $E(X)={{eval:u/10;d}}$. Le gain algébrique est $G=X-{{m}}$.\n\nComment obtenir $E(G)$ ?\n\n```choix\n- Calculer ${{eval:u/10;d}}-{{m}}$.\n- Il faut d'abord déterminer la loi de $G$.\n- Calculer ${{m}}-{{eval:u/10;d}}$.\n- C'est ${{eval:u/10;d}}$, car la mise ne change pas l'espérance.\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "10..60"
+				},
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Par linéarité, $E(X-{{m}})=E(X)-{{m}}$."]
+			},
+			"hint": "Souviens-toi de la linéarité de l'espérance : $E(aX+b)=\\ldots$"
+		},
+		{
+			"statement": "On note $X$ la note (sur $20$) d'un élève tiré au hasard, avec $E(X)={{u}}$. Le professeur transforme chaque note : la nouvelle note est $Y=20-X$.\n\nComment obtenir $E(Y)$ ?\n\n```choix\n- Calculer $20-{{u}}$.\n- Il faut d'abord déterminer la loi de $Y$.\n- Calculer ${{u}}-20$.\n- Calculer $20+{{u}}$.\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "8..14"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$Y=-X+20$ : par linéarité, $E(Y)=-E(X)+20=20-E(X)$."]
+			},
+			"hint": "Souviens-toi de la linéarité de l'espérance : $E(aX+b)=\\ldots$"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"a": "150",
+				"b": "30"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"a": "150",
+				"b": "30"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"a": "150",
+				"b": "30"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"u": "12",
+				"a": "150",
+				"b": "30"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"u": "25",
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"u": "11"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"u": "11"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"u": "11"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"u": "11"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,223 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Méthode : un jeu est-il favorable ?",
+	"description": "Choisir la démarche (signe de E(G), ou E(X) comparée à la mise) et interpréter le signe de E(G).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un jeu consiste à lancer un dé cubique équilibré. Pour jouer, on paie ${{m}}$ €. Si on obtient $6$, on reçoit ${{a}}$ € ; sinon, on ne reçoit rien.\n\nPour savoir si ce jeu est favorable au joueur, que fait-on ?\n\n```choix\n- On calcule l'espérance du gain algébrique $G$ (somme reçue moins la mise) et on la compare à $0$.\n- On compare la mise au plus gros gain possible.\n- On calcule la probabilité de gagner quelque chose et on la compare à $\\dfrac12$.\n- On calcule l'espérance de la somme reçue et on la compare à $0$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..3"
+				},
+				{
+					"name": "a",
+					"expression": "4..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le jeu est favorable au joueur quand, en moyenne sur un grand nombre de parties, il gagne de l'argent : $E(G)>0$.",
+					"La somme reçue est toujours positive : il faut retirer la mise."
+				]
+			},
+			"hint": "Que représente l'espérance d'un gain sur un grand nombre de parties ?"
+		},
+		{
+			"statement": "Dans un jeu, on note $G$ le gain algébrique du joueur (en euros), mise déduite. On a calculé $E(G)={{eval:-k/10;d}}$. Que peut-on conclure ?\n\n```choix\n- Le jeu est défavorable au joueur : sur un grand nombre de parties, il perd en moyenne ${{eval:k/10;d}}$ € par partie.\n- Le joueur perd ${{eval:k/10;d}}$ € à chaque partie.\n- Le jeu est favorable au joueur, car il peut gagner.\n- Le jeu est équitable, car $E(G)$ est proche de $0$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(G)<0$ : le jeu est défavorable au joueur.",
+					"L'espérance est une moyenne sur un grand nombre de parties : à une partie donnée, le joueur peut gagner."
+				]
+			},
+			"hint": "Compare $E(G)$ à $0$, et souviens-toi que l'espérance est une moyenne."
+		},
+		{
+			"statement": "Dans un jeu, la mise est de ${{m}}$ €. On note $X$ la somme reçue par le joueur (en euros) et on a calculé $E(X)$. Pour savoir si le jeu est favorable au joueur, que fait-on ?\n\n```choix\n- On compare $E(X)$ à la mise, ${{m}}$ €.\n- On compare $E(X)$ à $0$.\n- On compare $E(X)$ à $1$.\n- On compare $E(X)$ à la plus grande valeur de $X$.\n```",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "2..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le gain algébrique est $G=X-{{m}}$, donc $E(G)=E(X)-{{m}}$.",
+					"$E(G)>0$ revient à $E(X)>{{m}}$ : on compare $E(X)$ à la mise."
+				]
+			},
+			"hint": "Écris le gain algébrique $G$ à l'aide de $X$ et de la mise."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"a": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"a": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"a": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"m": "2",
+				"a": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"m": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

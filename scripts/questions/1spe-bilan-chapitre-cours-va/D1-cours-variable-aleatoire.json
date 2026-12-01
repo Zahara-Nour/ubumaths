@@ -1,0 +1,217 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires",
+		"point": "1SPE-347"
+	},
+	"title": "Cours : qu'est-ce qu'une variable aléatoire ?",
+	"description": "Une variable aléatoire associe un nombre réel à chaque issue",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une variable aléatoire $X$, définie sur l'univers $\\Omega$ d'une expérience aléatoire, est…\n\n```choix\n- une fonction qui associe un nombre réel à chaque issue de $\\Omega$\n- un nombre réel choisi au hasard\n- la probabilité d'une issue de $\\Omega$\n- un évènement de $\\Omega$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une variable aléatoire est une **fonction** définie sur $\\Omega$ : à chaque issue, elle associe un nombre réel (un gain, un nombre de succès, une somme…)."
+				]
+			},
+			"hint": "Une variable aléatoire « lit » chaque issue de l'expérience et lui fait correspondre un nombre."
+		},
+		{
+			"statement": "On lance deux dés équilibrés à six faces et on note $S$ la somme des deux résultats. À l'issue $({{a}}\\,;{{b}})$, la variable aléatoire $S$ associe :\n\n```choix\n- le nombre ${{eval:a+b}}$\n- le nombre ${{eval:a*b}}$\n- le nombre $\\dfrac{1}{36}$\n- l'évènement $\\{ {{a}}\\,;{{b}} \\}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..6"
+				},
+				{
+					"name": "b",
+					"expression": "1..6"
+				}
+			],
+			"conditions": ["a*b != a+b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$S$ associe à l'issue $({{a}}\\,;{{b}})$ la somme des résultats : ${{a}}+{{b}}=\\textcolor{{{color:primary.0}}}{ {{eval:a+b}} }$.",
+					"$\\dfrac{1}{36}$ est la probabilité de cette issue, pas la valeur de $S$."
+				]
+			},
+			"hint": "Que mesure $S$ sur un lancer des deux dés ?"
+		},
+		{
+			"statement": "Une variable aléatoire peut prendre la même valeur pour deux issues différentes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : avec deux dés, la somme $S$ vaut $7$ pour l'issue $(1\\,;6)$ comme pour l'issue $(3\\,;4)$."
+				]
+			},
+			"hint": "Pense à la somme de deux dés."
+		},
+		{
+			"statement": "Les valeurs prises par une variable aléatoire sont des probabilités : elles sont toujours comprises entre $0$ et $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : les valeurs de $X$ sont des nombres réels quelconques (un gain de $-5$ €, une somme de $12$…). Ce sont les **probabilités** $P(X=x_i)$ qui sont entre $0$ et $1$."
+				]
+			},
+			"hint": "Distingue les valeurs de $X$ et leurs probabilités."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "fonction",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : nombre au hasard",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : probabilité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : évènement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : probabilité",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : évènement",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

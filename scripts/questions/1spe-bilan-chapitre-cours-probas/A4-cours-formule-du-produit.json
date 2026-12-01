@@ -1,0 +1,174 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Cours : formule du produit",
+	"description": "Question de cours : P(A∩B) = P(A) × P_A(B), et ses mauvaises versions",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. Alors $P(A\\cap B)$ est égal à :\n\n```choix\n- $P(A)\\times P_A(B)$\n- $P(A)+P_A(B)$\n- $\\dfrac{P_A(B)}{P(A)}$\n- $P(B)\\times P_A(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$, on tire $P(A\\cap B)=P(A)\\times P_A(B)$."
+				]
+			},
+			"hint": "Pars de la définition $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ et isole $P(A\\cap B)$."
+		},
+		{
+			"statement": "Si $P(B)\\neq0$, alors $P(A\\cap B)=P(B)\\times P_B(A)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : c'est la formule du produit, où l'on conditionne par $B$ au lieu de $A$."
+				]
+			},
+			"hint": "Écris la définition de $P_B(A)$ et isole $P(A\\cap B)$."
+		},
+		{
+			"statement": "Pour tous évènements $A$ et $B$, $P(A\\cap B)=P(A)\\times P(B)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : cette égalité n'est vraie que si $A$ et $B$ sont **indépendants**. En général, $P(A\\cap B)=P(A)\\times P_A(B)$."
+				]
+			},
+			"hint": "Pense à deux évènements incompatibles de probabilités non nulles."
+		},
+		{
+			"statement": "Si $P(A)\\neq0$, alors $P(A\\cap B)=P_A(B)\\times P(B)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : on multiplie $P_A(B)$ par la probabilité de l'évènement **sachant lequel** on conditionne : $P(A\\cap B)=P(A)\\times P_A(B)$."
+				]
+			},
+			"hint": "Avec $P_A(B)$, par quelle probabilité faut-il multiplier ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : quotient",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(B) au lieu de P(A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

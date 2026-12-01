@@ -1,0 +1,248 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > tableaux croisés",
+		"point": "2-396"
+	},
+	"title": "Cours : probabilité conditionnelle dans un tableau croisé",
+	"description": "Question de cours : quelle division donne une probabilité conditionnelle dans un tableau",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un tableau croisé d'effectifs, on note $n(A)$, $n(B)$ et $n(A\\cap B)$ les effectifs de $A$, de $B$ et de $A\\cap B$, et $N$ l'effectif total. On choisit un individu au hasard. Alors $P_A(B)$ est égal à :\n\n```choix\n- $\\dfrac{n(A\\cap B)}{n(A)}$\n- $\\dfrac{n(A\\cap B)}{N}$\n- $\\dfrac{n(A\\cap B)}{n(B)}$\n- $\\dfrac{n(A)}{N}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["On se place parmi les individus de $A$ : $P_A(B)=\\dfrac{n(A\\cap B)}{n(A)}$."]
+			},
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur."
+		},
+		{
+			"statement": "On choisit un élève au hasard dans le tableau d'effectifs suivant.\n\n| | Demi-pensionnaire ($D$) | Externe ($\\overline{D}$) | Total |\n|---|---|---|---|\n| Fille ($F$) | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon ($\\overline{F}$) | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\n$P_F(D)$ est égal à :\n\n```choix\n- $\\dfrac{ {{a}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+c}} }$\n- $\\dfrac{ {{eval:a+c}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "5..25"
+				},
+				{
+					"name": "c",
+					"expression": "5..25"
+				},
+				{
+					"name": "d",
+					"expression": "5..25"
+				}
+			],
+			"conditions": ["b != c", "a+b != b+d", "a+c != b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les ${{eval:a+b}}$ filles, ${{a}}$ sont demi-pensionnaires : $P_F(D)=\\dfrac{ {{a}} }{ {{eval:a+b}} }$."
+				]
+			},
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur."
+		},
+		{
+			"statement": "On choisit un élève au hasard dans le tableau d'effectifs suivant.\n\n| | Demi-pensionnaire ($D$) | Externe ($\\overline{D}$) | Total |\n|---|---|---|---|\n| Fille ($F$) | ${{a}}$ | ${{b}}$ | ${{eval:a+b}}$ |\n| Garçon ($\\overline{F}$) | ${{c}}$ | ${{d}}$ | ${{eval:c+d}}$ |\n| Total | ${{eval:a+c}}$ | ${{eval:b+d}}$ | ${{eval:a+b+c+d}}$ |\n\n$P_D(F)$ est égal à :\n\n```choix\n- $\\dfrac{ {{a}} }{ {{eval:a+c}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b+c+d}} }$\n- $\\dfrac{ {{a}} }{ {{eval:a+b}} }$\n- $\\dfrac{ {{eval:a+b}} }{ {{eval:a+b+c+d}} }$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "5..25"
+				},
+				{
+					"name": "c",
+					"expression": "5..25"
+				},
+				{
+					"name": "d",
+					"expression": "5..25"
+				}
+			],
+			"conditions": ["b != c", "a+b != b+d", "a+c != b+d"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Parmi les ${{eval:a+c}}$ demi-pensionnaires, ${{a}}$ sont des filles : $P_D(F)=\\dfrac{ {{a}} }{ {{eval:a+c}} }$."
+				]
+			},
+			"hint": "Pour $P_X(Y)$, on se place dans la ligne ou la colonne de $X$ : le total de $X$ va au dénominateur."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "n(A∩B)/n(A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sur le total",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur n(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(A)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a/(a+b)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sur le total",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur la colonne",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(D)",
+			"variationIndex": 1,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "a/(a+c)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sur le total",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sur la ligne",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(F)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "12",
+				"b": "8",
+				"c": "10",
+				"d": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

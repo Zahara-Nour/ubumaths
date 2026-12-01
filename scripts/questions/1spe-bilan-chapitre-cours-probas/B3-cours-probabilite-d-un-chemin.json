@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-399"
+	},
+	"title": "Cours : probabilité d'un chemin dans un arbre pondéré",
+	"description": "Question de cours : un chemin = produit des probabilités = probabilité d'une intersection",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un arbre pondéré, la probabilité de l'évènement $A\\cap B$ s'obtient :\n\n```choix\n- en multipliant les probabilités portées par le chemin qui passe par $A$ puis $B$\n- en additionnant les probabilités portées par le chemin qui passe par $A$ puis $B$\n- en lisant la probabilité portée par la branche qui mène à $B$\n- en additionnant les probabilités de tous les chemins qui mènent à $B$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Le chemin $A$ puis $B$ donne $P(A)\\times P_A(B)=P(A\\cap B)$."]
+			},
+			"hint": "Un chemin, c'est « le premier évènement **et** le second » : on applique $P(A\\cap B)=P(A)\\times P_A(B)$."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\n$P(\\overline{A}\\cap B)$ est égal à :\n\n```choix\n- ${{eval:1-a/10;d}}\\times{{eval:c/10;d}}$\n- ${{eval:1-a/10;d}}+{{eval:c/10;d}}$\n- ${{eval:a/10;d}}\\times{{eval:c/10;d}}$\n- ${{eval:c/10;d}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit le chemin $\\overline{A}$ puis $B$ : $P(\\overline{A}\\cap B)=P(\\overline{A})\\times P_{\\overline{A}}(B)={{eval:1-a/10;d}}\\times{{eval:c/10;d}}$."
+				]
+			},
+			"hint": "Un chemin, c'est « le premier évènement **et** le second » : on applique $P(A\\cap B)=P(A)\\times P_A(B)$."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nCalcule $P(A\\cap B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a+b <= 10", "a*b != (a*b+(10-a)*c)", "b != c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"message": "Tu as additionné : le long d'un chemin, on multiplie les probabilités.",
+							"label": "Somme au lieu du produit"
+						},
+						{
+							"answer": "{{eval:b/10}}",
+							"message": "Tu as lu la seule branche qui mène à $B$ : il faut multiplier par la branche qui mène à $A$.",
+							"label": "Branche seule"
+						},
+						{
+							"answer": "{{eval:(a*b+(10-a)*c)/100}}",
+							"message": "Tu as additionné les deux chemins qui mènent à $B$ : c'est la probabilité de $B$, pas celle de « $A$ et $B$ ».",
+							"label": "Probabilité de B"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"On suit le chemin $A$ puis $B$ : $P(A\\cap B)={{eval:a/10;d}}\\times{{eval:b/10;d}}={{eval:a*b/100;d}}$."
+				]
+			},
+			"hint": "Un chemin, c'est « le premier évènement **et** le second » : on applique $P(A\\cap B)=P(A)\\times P_A(B)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "produit du chemin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme du chemin",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : branche seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tous les chemins",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "produit",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise première branche",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : branche seule",
+			"variationIndex": 1,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,12",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "3/25",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["\\frac{3}{25}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : somme",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné : le long d'un chemin, on multiplie les probabilités."
+			}
+		},
+		{
+			"description": "Erreur : branche seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as lu la seule branche qui mène à $B$ : il faut multiplier par la branche qui mène à $A$."
+			}
+		},
+		{
+			"description": "Erreur : probabilité de B",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4",
+				"c": "6"
+			},
+			"answers": ["0{,}54"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux chemins qui mènent à $B$ : c'est la probabilité de $B$, pas celle de « $A$ et $B$ »."
+			}
+		}
+	]
+}

@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Cours : espérance du gain algébrique",
+	"description": "E(G) = E(X) − m",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Pour jouer, on paie une mise de $m$ euros, puis on reçoit $X$ euros, où $X$ est une variable aléatoire. Le gain algébrique est $G=X-m$. $E(G)$ est égale à :\n\n```choix\n- $E(X)-m$\n- $E(X)$\n- $E(X)+m$\n- $m-E(X)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["Par linéarité de l'espérance, $E(G)=E(X-m)=E(X)-m$."]
+			},
+			"hint": "Le gain algébrique est $G=X-m$ ; utilise la linéarité de l'espérance."
+		},
+		{
+			"statement": "Pour jouer, on paie ${{m}}$ €, puis on reçoit $X$ euros, où $X$ est une variable aléatoire d'espérance $E(X)={{eval:q/10;d}}$. On note $G$ le gain algébrique du joueur.\n\nCalcule $E(G)$. Réponds par un nombre entier ou décimal.\n\n$E(G)=?$",
+			"variables": [
+				{
+					"name": "m",
+					"expression": "1..8"
+				},
+				{
+					"name": "q",
+					"expression": "5..95"
+				}
+			],
+			"conditions": ["q != 10*m", "mod(q,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q/10-m}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:q/10}}",
+							"message": "Tu as oublié de retirer la mise.",
+							"label": "Mise oubliée"
+						},
+						{
+							"answer": "{{eval:m-q/10}}",
+							"message": "Tu as calculé la mise moins ce qu'on reçoit : c'est l'inverse.",
+							"label": "Soustraction à l'envers"
+						},
+						{
+							"answer": "{{eval:q/10+m}}",
+							"message": "Tu as ajouté la mise au lieu de la retirer.",
+							"label": "Mise ajoutée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$G=X-{{m}}$, donc $E(G)=E(X)-{{m}}={{eval:q/10;d}}-{{m}}=\\textcolor{{{color:primary.0}}}{ {{eval:q/10-m;d}} }$."
+				]
+			},
+			"hint": "Le gain algébrique est $G=X-m$ ; utilise la linéarité de l'espérance."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "E(X) - m",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mise oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mise ajoutée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : envers",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"q": "25"
+			},
+			"answers": ["-0{,}5"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : mise oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"q": "25"
+			},
+			"answers": ["2{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié de retirer la mise."
+			}
+		},
+		{
+			"description": "Erreur prévue : envers",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"q": "25"
+			},
+			"answers": ["0{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la mise moins ce qu'on reçoit : c'est l'inverse."
+			}
+		},
+		{
+			"description": "Erreur prévue : mise ajoutée",
+			"variationIndex": 1,
+			"variables": {
+				"m": "3",
+				"q": "25"
+			},
+			"answers": ["5{,}5"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as ajouté la mise au lieu de la retirer."
+			}
+		}
+	]
+}

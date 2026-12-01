@@ -1,0 +1,158 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-337"
+	},
+	"title": "Cours : partition de l'univers",
+	"description": "Question de cours : définition d'une partition, reconnaître une partition",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Des évènements $A_1$, $A_2$, …, $A_n$ forment une **partition** de l'univers $\\Omega$ lorsque :\n\n```choix\n- ils sont non vides, deux à deux incompatibles, et leur réunion est $\\Omega$\n- ils sont deux à deux incompatibles\n- leur réunion est $\\Omega$\n- ils sont deux à deux indépendants et leur réunion est $\\Omega$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Il faut les deux conditions : pas d'issue commune à deux d'entre eux (deux à deux incompatibles), et toutes les issues couvertes (réunion égale à $\\Omega$)."
+				]
+			},
+			"hint": "Une partition découpe l'univers en morceaux : aucune issue dans deux morceaux à la fois, aucune issue oubliée."
+		},
+		{
+			"statement": "On lance un dé cubique : $\\Omega=\\{1;2;3;4;5;6\\}$. Coche chaque liste d'évènements qui forme une partition de $\\Omega$.\n\n```choix\nplusieurs: oui\n- $\\{1;2\\}$, $\\{3;4\\}$ et $\\{5;6\\}$\n- $\\{1;2;3\\}$ et $\\{3;4;5;6\\}$\n- « obtenir un nombre pair » et « obtenir un nombre impair »\n- $\\{1\\}$, $\\{2;3\\}$ et $\\{4;5\\}$\n- $\\{6\\}$ et son contraire\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2;4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\{1;2;3\\}$ et $\\{3;4;5;6\\}$ ont l'issue $3$ en commun : ils ne sont pas incompatibles. $\\{1\\}$, $\\{2;3\\}$, $\\{4;5\\}$ oublient l'issue $6$. Les trois autres listes sont des partitions."
+				]
+			},
+			"hint": "Une partition découpe l'univers en morceaux : aucune issue dans deux morceaux à la fois, aucune issue oubliée."
+		},
+		{
+			"statement": "Si $A$ est un évènement différent de $\\varnothing$ et de $\\Omega$, alors $A$ et $\\overline{A}$ forment une partition de $\\Omega$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $A$ et $\\overline{A}$ sont incompatibles, non vides, et leur réunion est $\\Omega$. C'est la partition utilisée dans un arbre à deux branches."
+				]
+			},
+			"hint": "Une partition découpe l'univers en morceaux : aucune issue dans deux morceaux à la fois, aucune issue oubliée."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "définition complète",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : réunion seulement",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : indépendants",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "trois partitions",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : issue commune acceptée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : issue oubliée acceptée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout coché",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
