@@ -59,6 +59,15 @@ points P par `questions-tspe-demonstrations` (2026-11-11 au 2026-11-14, journal
     variation « étapes à ranger » (bloc ` ```ranger `, `signe: aucun`) ; 321 et 548 en deux modèles distincts.
   - **18 algorithmes** (lots 5-8) : programme Python à lire, compléter ou corriger (forme D9 de la 1re), jamais
     de programme aléatoire à faire tourner (table de valeurs donnée pour 514 et 534) ; 393 en un modèle (√2, φ, e).
+- **22 programmes Python à écrire** (323-325 ; 392, 393, 433, 434, 592 ; 450, 474, 498, 499, 500, 610, 611 ; 513-515,
+  534, 535, 536, 624) : un modèle de questions par point `algorithme`, avec la case « programme Python », en plus du
+  modèle « lire » ; chantier `questions-tspe-programmes` (2026-12-01, journal
+  `docs/archive/wip/questions-tspe-programmes-progress.md`, scripts `docs/archive/wip/questions-tspe-programmes/`).
+  Rangé sur le nœud du modèle « lire » du point, niveau un au-dessus ; 3 variations, début de fonction fourni,
+  `exiger: boucle`, `tolérance: 1e-9`. Hasard (324, 499, 513, 515, 535) : lignes du tirage données, même graine pour
+  l'élève et la solution. 536 découpé (une étape par variation) ; 324 limité au tirage d'une permutation et aux
+  permutations de 3 éléments ; 392 neuf de Tle (le seuil de 1re n'est pas tagué). Ces modèles n'entrent ni en
+  évaluation notée ni en combat.
   - **31 approfondissements** (lots 9-15) : preuves traitées comme les démonstrations, le reste en exercices
     d'application à valeurs tirées. Sous-notions posées par migration : « récurrence linéaire d'ordre 2 » (Suites
     récurrentes, 395) et « loi de Poisson » (Autres lois, 517).

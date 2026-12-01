@@ -1,7 +1,7 @@
 """Écrit les 5 modèles du lot 2 « programmes Python à écrire : approximations » de la Tle spé
 dans scripts/questions/tspe-programmes-2/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-tspe-programmes » (journal docs/wip/questions-tspe-programmes-progress.md),
+Chantier « questions-tspe-programmes » (journal docs/archive/wip/questions-tspe-programmes-progress.md),
 décisions D1 (tri) et D2 (forme, rangement, accès) de David (2026-12-01) : un modèle par point,
 rangé sur le nœud du point ; énoncé en mots, début de fonction fourni (`depart:`), 3 variations ;
 boucle exigée ; niveau au-dessus du modèle « lire un programme » du même point (relevé prod du
@@ -25,7 +25,7 @@ Pièges (lots précédents) : jamais `i` ni `e` en variable du moteur ; `\\ldots
 `{{…}}` collé tel quel dans le code (entiers seulement) ; `exiger: boucle` refuse une liste en
 compréhension seule ; un départ `while ...:` boucle sans fin (2 s par essai) : lancer en fond.
 
-    python3 docs/wip/questions-tspe-programmes/lot-tspe-programmes-2.py scripts/questions/tspe-programmes-2
+    python3 docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-2.py scripts/questions/tspe-programmes-2
 """
 import itertools
 import json

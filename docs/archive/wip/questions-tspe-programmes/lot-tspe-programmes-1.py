@@ -1,7 +1,7 @@
 """Écrit les 3 modèles du lot 1 « programmes Python à écrire : dénombrement » de la Tle spé
 dans scripts/questions/tspe-programmes-1/, puis VÉRIFIE chaque variation en vrai Python.
 
-Chantier « questions-tspe-programmes » (journal docs/wip/questions-tspe-programmes-progress.md),
+Chantier « questions-tspe-programmes » (journal docs/archive/wip/questions-tspe-programmes-progress.md),
 décisions D1 (tri) et D2 (forme, rangement, accès) de David (2026-12-01) : un modèle par point,
 rangé sur le nœud du point ; énoncé en mots, début de fonction fourni (`depart:`), 3 variations ;
 boucle exigée (Q3 : la case n'interdit ni `math.comb` ni `itertools`, la boucle suffit) ; niveau
@@ -27,7 +27,7 @@ Résultats entiers ou listes d'entiers : pas de `tolérance:` (comparaison exact
 Pièges (lots de 1re spé) : jamais `i` ni `e` en variable du moteur ; `\\ldots`, pas `\\dots` ;
 `{{…}}` collé tel quel dans le code (entiers seulement).
 
-    python3 docs/wip/questions-tspe-programmes/lot-tspe-programmes-1.py scripts/questions/tspe-programmes-1
+    python3 docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-1.py scripts/questions/tspe-programmes-1
 """
 import itertools
 import json

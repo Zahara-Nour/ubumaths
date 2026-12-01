@@ -1,25 +1,22 @@
 # Chantier « questions-tspe-programmes » — les programmes Python à écrire de la Tle spé, en modèles de questions
 
 > Suite de `questions-1spe-programmes` (clos le 2026-12-01, journal `docs/archive/wip/questions-1spe-programmes-progress.md`,
-> scripts des lots à côté ; même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../pratiques/couvrir-un-niveau.md)
+> scripts des lots à côté ; même démarche, mêmes pièges de la case). Démarche : [couvrir-un-niveau.md](../../pratiques/couvrir-un-niveau.md)
 > (skill `couvrir-niveau`). Outil : case « programme Python » (bloc ` ```python-a-ecrire `, outil 49 ; `tolérance:`
-> depuis la v0.121.0) — [ubumark.md](../systeme/ubumark.md) § « Programme Python exécuté ». Bornes :
+> depuis la v0.121.0) — [ubumark.md](../../systeme/ubumark.md) § « Programme Python exécuté ». Bornes :
 > `docs/systeme/programmes/bornes/lycee/tspe.json` (Algorithmique : aucune notion nouvelle par rapport à la 2de et à
 > la 1re, listes seulement) ; BO : `src/lib/server/programmes/transcriptions/`.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, lot 4 rangé en prod, relecture demandée._
+_Mis à jour le 2026-12-01 : chantier clos._
 
-- **État** : lots 1-3 publiés. Lot 4 rangé en prod (`db:migrate` par David, vérifié : 7 `draft`, chacun sur son
-  nœud, un seul point, `updated_at` inchangé).
-- **Prochaine action** : verdict de David sur la relecture → garde des niveaux + `publier-lot.ts --dir
-scripts/questions/tspe-programmes-4` en simulation → David `--publier` → vérifier les 7 `published` → clôture du
-  chantier (versement). Dernier lot.
-- **En attente de David** : relecture `/dev/modeles?statut=draft&titre=Python` (les 7 seuls brouillons « Python »).
-- **Pièges en cours** : `check:migrations --pr` depuis le worktree ; `db:migrate` pousse TOUTES les migrations en
-  attente (`migration list --linked` avant).
-- **Worktree / branche** : aucun (rangement mergé ; publication depuis le dépôt principal).
+- **État** : clos. Les 22 modèles du tri D1 publiés (lots 1 à 4 : 3 + 5 + 7 + 7), un par point `algorithme` de Tle
+  spé (relevé MCP : 22/22 avec la case « programme Python », publiés) ; bilan versé dans
+  `docs/systeme/programmes/bornes/lycee/tspe.md` § « Couverture ».
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -87,7 +84,7 @@ propositions Q1 à Q5 ci-dessous.
 
 ## 4. Lot 1 : dénombrement (2026-12-01)
 
-Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-1.py` → `scripts/questions/tspe-programmes-1/`
+Script `docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-1.py` → `scripts/questions/tspe-programmes-1/`
 (3 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, pas de `tolérance:` : résultats entiers ou
 listes). Niveau = un au-dessus du modèle « lire » du même point.
 
@@ -131,7 +128,7 @@ simulation (3/3), publié par David ; vérifié : les 3 `published`.
 
 ## 5. Lot 2 : approximations (2026-12-01)
 
-Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-2.py` → `scripts/questions/tspe-programmes-2/`
+Script `docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-2.py` → `scripts/questions/tspe-programmes-2/`
 (5 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout). Niveaux
 des modèles « lire » relus en prod (MCP) le 2026-12-01 : 392 → 2, 393 → 4, 433 → 4, 434 → 5, 592 → 6 ; le modèle
 « lire » de la sécante utilise la forme à deux points `(a, b)`, reprise ici.
@@ -179,7 +176,7 @@ Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2879 mo
 
 ## 6. Lot 3 : intégration (2026-12-01)
 
-Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-3.py` → `scripts/questions/tspe-programmes-3/`
+Script `docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-3.py` → `scripts/questions/tspe-programmes-3/`
 (7 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout). Niveaux
 des modèles « lire » relus en prod (MCP) le 2026-12-01 : 450 → 3, 474 → 1, 498 → 2, 610 → 3, 611 → 4, 499 → 3,
 500 → 5. Nœud = celui du point (D2) : 450 sur « Fonctions > Logarithmes » et 499 sur « Intégration > Intégrale et
@@ -239,7 +236,7 @@ Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2889 mo
 
 ## 7. Lot 4 : probabilités (2026-12-01)
 
-Script `docs/wip/questions-tspe-programmes/lot-tspe-programmes-4.py` → `scripts/questions/tspe-programmes-4/`
+Script `docs/archive/wip/questions-tspe-programmes/lot-tspe-programmes-4.py` → `scripts/questions/tspe-programmes-4/`
 (7 modèles, 3 variations chacun, `rangement` posé, `exiger: boucle` partout, `tolérance: 1e-9` partout, aucune
 variable du moteur : valeurs écrites dans les essais). Niveaux et nœuds des modèles « lire » relus en prod (MCP) le
 2026-12-01 : 513 → 4, 514 → 3, 515 → 4, 534 → 3, 624 → 4, 535 → 5, 536 → 2. Nœud = celui du modèle « lire » (D3) :
@@ -290,3 +287,8 @@ prod lue : 7 `draft` sans nœud ni tag, chemins et points actifs).
 Mergée (#3553) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
 (`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (513, 514, 515, 534,
 535, 536, 624), `updated_at` inchangé.
+
+Relecture : David « je valide » (2026-12-01), aucun verdict en base. Garde des niveaux verte (2896 modèles tagués,
+aucun niveau manquant) ; `publier-lot.ts` en simulation (7/7), publié par David ; vérifié : les 7 `published`.
+Recompte du découpage D1 en prod : les 22 points ont chacun un modèle publié avec la case « programme Python ».
+Chantier clos, versé dans `tspe.md`.
