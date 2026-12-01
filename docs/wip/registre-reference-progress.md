@@ -1,23 +1,22 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) mergée ; A6 écrite sur sa branche, PR à ouvrir
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; prochaine : étape B (phase 0 à écrire)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR A6 écrite, commitée et poussée sur sa branche, PAS encore ouverte._
+_Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A)._
 
-- **État** : A1 à A5 mergées. A5 = #3578 : l'affichage voyage dans la pochette (`pouch`, fermée
-  pour la mémoire ; `pouchOf` / `toPouch` dans `atelier/pouch.ts` ; `setPouch` ; une valeur
-  pilotable porte `steerable` ; `ObjectMemoryOwner.pouch(next, previous, cause)`). Séparateur des
-  morceaux mergé (#3574). Rien de déployé depuis #3540 (aucun `deploy:prod` demandé).
-- **Prochaine action** : finir la PR **A6** (section « PR A6 » en fin de journal : tout y est).
-  Écrite, revue (`code-reviewer` Opus : aucune différence de comportement, 3 mineurs corrigés),
-  `check:incremental` 0 erreur, cliquet tenu, suite serveur entière verte (2 tests chronométrés
-  tombés sous charge, verts rejoués seuls), 1 005 tests navigateur verts, `origin/main` fusionné
-  (avec la ligne `Doc-inchangée:`), écran vérifié (38 scénarios verts). **Reste** : PR ouverte,
-  `pnpm pr:merger <n>` lancé — vérifier `MERGED`, puis découper l'étape B.
+- **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
+  (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
+  `ObjectMemory`, plus l'`Atelier` ; `new ObjectMemory()` vit seule, avec son propre rangement ;
+  garde de fin d'étape A en place (`directStoreWrites`, `sans-atelier.test.ts`). Rien de déployé
+  depuis #3540 (aucun `deploy:prod` demandé).
+- **Prochaine action** : **étape B — `pnpm math` minimal sur la mémoire** (la preuve qu'elle vit
+  sans écran). Rien n'est découpé : lire `repl.ts` (le chemin actuel de `pnpm math`), écrire la
+  phase 0 (comportements en français, un exemple par cas) et ATTENDRE la validation de David
+  avant de coder. Worktree à créer depuis `origin/main`.
 - **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
   rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
   Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
@@ -92,7 +91,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-a6` / `feat/registre-reference-a6`.
+- **Worktree / branche** : aucun (celui de A6 retiré au merge) ; étape B : en créer un.
 
 ---
 
