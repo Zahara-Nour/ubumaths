@@ -8,7 +8,7 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Cinq choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Six choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
   question à la fois** ; en cours : n° 2, son allure, à juger par appareil (téléphone, tablette,
   ordinateur) sur les maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (coque dessinée a),
@@ -74,6 +74,12 @@ l'Atelier, pour des maths bien écrites.
    (« seulement a et b »). Dans une question, le prof l'active avec les fonctions de son choix
    (bouton « Calculatrice » sous l'énoncé). La page publique sert les devoirs à la maison. Écartés :
    un réglage « calculatrice autorisée » pour toute une série ou évaluation ; les fiches papier.
+6. **Téléphone : la version « sans bandeau »** (maquettes 3 et 4 de la page des maquettes). La
+   calculatrice prend tout l'écran ; « ▾ Question » (ou glisser vers le bas) la réduit en une barre
+   en bas de la question, qui **montre la dernière ligne de calcul** ; toucher la barre la remonte
+   dans l'état laissé. Écartés : le bandeau de consigne replié / déplié ; la coque dessinée (a) n'a
+   pas d'intérêt (« quel est l'intérêt d'avoir une coque toujours présente qui prend plein de
+   place ? »). Tablette et ordinateur : pas encore tranchés.
 
 ## Choix à faire (un par un, avec David)
 
@@ -96,6 +102,11 @@ l'Atelier, pour des maths bien écrites.
 9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
 10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
+11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
+    disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
+    le préréglage.
+12. **Copier la dernière ligne dans le champ réponse** (idée de David, 2026-12-01, depuis la barre
+    réduite du téléphone) : à rattacher au n° 9.
 
 Questions laissées par `registre-reference` « pour la calculatrice » :
 
