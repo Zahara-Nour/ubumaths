@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V166 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V167 · L143 · M60 · C44 · D46 · T38 · E97
 
 ## Écarts
 
@@ -401,3 +401,4 @@ Derniers numéros : V166 · L143 · M60 · C44 · D46 · T38 · E97
 - V164 · bug visible · mathAST · « .résoudre (x-50)*e^(-x) > 0 » répond S = ∅ au lieu de ]50 ; +∞[ : sur ]50 ; +∞[ les valeurs d'essai sont sous la tolérance (10⁻²³) et le signe est lu « nul » ; au-delà de 100 la ligne est refusée (afterFarBound, #3552), en deçà la réponse fausse reste (relevé à la revue de #3552, registre-reference, 2026-12-01) · preuve : à la main · à faire
 - V165 · bug visible · mathAST · au registre, une fonction qui cite une valeur posée ne se calcule pas sur une ligne nue : « f(x) = a*x », « a := 2 », puis « f(3) » répond « Écriture non reconnue » (« .simplifier f(3) » répond 6 ; l'Atelier répond 6) (relevé à l'étude de la frontière calcul / mémoire, registre-reference, 2026-12-01) · preuve : à la main · à faire
 - V166 · bug visible · atelier · dans l'Atelier, « b <- 5 » (ou « f(x) := x^2 ») pose une valeur dans le moteur sans créer d'objet : « b+1 » répond 6 sans aucune carte, puis « b + 1 » dès qu'un objet de l'atelier change (relevé à l'étude de la frontière calcul / mémoire, registre-reference, 2026-12-01) · preuve : à la main · à faire
+- V167 · bug visible · Atelier (suites) · la carte d'une suite sans terme de rang 0 (s(n) = 1/n, tapée dans la console) affiche « à partir du rang 0 » alors que s(0) n'existe pas : le graphique part bien du rang 1 et .variations dit « étudiée à partir du rang 1 », mais l'objet range firstIndex 0 (règle validée le 2026-12-01 : premier rang 0 sauf terme inexistant) ; vu à l'écran dans Chrome le 2026-12-02 (chantier registre-reference) · preuve : à la main · à faire
