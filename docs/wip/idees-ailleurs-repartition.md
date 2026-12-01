@@ -164,8 +164,21 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
-| ------------------------ | ------- | ------ | ------------------------------------ |
+| Modèle (id court, titre)                                           | Session                           | Depuis     | Idées laissées par d'autres sessions |
+| ------------------------------------------------------------------ | --------------------------------- | ---------- | ------------------------------------ |
+| `78dcb478` Une probabilité est comprise entre 0 et 1               | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `247fddd1` Évènement contraire                                     | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `1b8ae7a8` Loi d'un dé truqué                                      | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `52796a6c` Urne numérotée : dénombrer, retrouver un effectif       | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `b28ed4fa` Deux épreuves                                           | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `5ba712bc` Formule des probabilités totales                        | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `0bcf9fae` Retrouver P(A) par la formule des probabilités totales  | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `d7507e78` Probabilité conditionnelle sur un arbre                 | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `1cfc575d` Probabilité d'un chemin dans un arbre pondéré           | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `4016b05c` Tableau croisé : probabilités conditionnelles sachant A | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `406224a9` Méthode : un pourcentage, quelle probabilité ?          | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `89e928a4` Compléter un tableau croisé par les effectifs           | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
+| `289a085b` Probabilité conditionnelle et intersection              | `automatismes-lycee-probabilites` | 2026-12-02 |                                      |
 
 ## Idées en attente
 
