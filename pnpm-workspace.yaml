@@ -29,8 +29,9 @@ overrides:
 
 # Âge minimal d'une version avant de l'installer : 3 jours (en minutes). Une
 # version piégée est presque toujours retirée en quelques heures (audit du
-# 2026-10-11). Même délai que le `cooldown` de .github/dependabot.yml. Pour un
-# correctif de sécurité urgent plus récent : `minimumReleaseAgeExclude`.
+# 2026-10-11). Même délai que le `cooldown` de .github/dependabot.yml. Faille dont
+# le correctif est plus récent : docs/pratiques/failles-de-dependances.md (tri, puis
+# `auditConfig.ignoreGhsas` daté, `minimumReleaseAgeExclude` en dernier recours).
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   # faille critique du 2026-11-28 : seule la première version corrigée
@@ -43,3 +44,14 @@ allowBuilds:
   esbuild: true
   # arrive par jspdf ; son script n'affiche qu'un appel au financement
   core-js: false
+
+# Avis de sécurité ignorés par `pnpm audit` (CI « Security Audit ») : seulement un avis non
+# exploitable chez nous dont le correctif n'a pas encore l'âge de `minimumReleaseAge`.
+# Chaque ligne dit pourquoi et jusqu'à quand ; elle part avec le correctif.
+# Procédure : docs/pratiques/failles-de-dependances.md.
+auditConfig:
+  ignoreGhsas:
+    # cross-spawn 7.0.x, injection de commande sous Windows seulement (l'appli tourne sous Linux),
+    # par @vercel/functions → execa 5. Correctif 7.1.2 publié le 2026-11-29 03:57, installable
+    # après le 2026-12-02 04:00 (branche fix/cross-spawn-audit) : retirer cette ligne avec lui.
+    - GHSA-ghv9-86vm-4v8m
