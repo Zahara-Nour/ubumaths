@@ -1641,7 +1641,8 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > celui qui suit le dernier terme inexistant ; il s'écrit alors dans la réponse
 > (`2 ≤ n ≤ 10`) et dans la note (« u est étudiée à partir du rang 2 : u(1) n'existe pas. »).
 > Dans l'Atelier, le rang de départ réglé sur la carte (« à partir du rang ») compte aussi : le
-> premier rang est le plus grand des deux.
+> premier rang est le plus grand des deux ; quand c'est celui de la carte, la note dit seulement
+> « u est étudiée à partir du rang 3. » (u(2) existe).
 > Quand ni les rangs ni le seuil en ln (`2^n > 100` → `n > ln(100)/ln(2) ≈ 6,64`, inchangé) ne
 > répondent, la ligne est refusée : l'Atelier ne retombe plus sur ℝ. Inchangés : expression
 > nue (`.variations n^2-4n`), fonction de x, récurrence (refus).

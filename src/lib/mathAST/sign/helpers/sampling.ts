@@ -183,11 +183,30 @@ export function sampleSignOnInterval(
 				.map((point) => decimalValueAt(expr, variable, point))
 				.filter((value): value is number => value !== null)
 				.map((value) => signFromNumber(value, tolerance));
-			if (nearSigns.length > 0) return determineConsensusSign(nearSigns);
+			if (nearSigns.length > 0) return afterFarBound(determineConsensusSign(nearSigns), interval);
 		}
 	}
 
-	return sign;
+	return afterFarBound(sign, interval);
+}
+
+/**
+ * Au-delà de ±100, « nul sur tout l'intervalle » ne se croit pas : une
+ * exponentielle y est sous la tolérance même près de la borne finie
+ * (`(x − 100)·e^{−x}` sur ]100 ; +∞[ ≈ 10⁻⁴⁴), et le signe sortait « 0 » —
+ * `S = ∅` pour `(x − 100)·e^{−x} > 0`, f « constante » sur ]102 ; +∞[ (revue
+ * de V162, 2026-12-01). Le signe y reste inconnu, comme quand aucun point n'y
+ * était tiré.
+ */
+function afterFarBound(sign: Sign, interval: Interval): Sign {
+	if (sign !== 'zero') return sign;
+	const lower = getNumericBound(interval.lower.value, 'lower');
+	const upper = getNumericBound(interval.upper.value, 'upper');
+	if (lower === null || upper === null) return sign;
+	const far =
+		(upper === Infinity && lower >= MAX_SAMPLE_BOUND) ||
+		(lower === -Infinity && upper <= -MAX_SAMPLE_BOUND);
+	return far ? 'unknown' : sign;
 }
 
 /** Les écarts à la borne finie où reprendre l'échantillonnage. */
@@ -235,8 +254,8 @@ export function getSamplePoints(interval: Interval, count: number): number[] {
 	}
 
 	// Handle infinite bounds with reasonable defaults
-	const effectiveLower = lower === -Infinity ? -MAX_SAMPLE_BOUND : lower;
-	const effectiveUpper = upper === Infinity ? MAX_SAMPLE_BOUND : upper;
+	const effectiveLower = lower === -Infinity ? infinityStandIn(upper, -1) : lower;
+	const effectiveUpper = upper === Infinity ? infinityStandIn(lower, 1) : upper;
 
 	// Add margin for open endpoints
 	let sampleLower = effectiveLower;
@@ -271,6 +290,22 @@ export function getSamplePoints(interval: Interval, count: number): number[] {
 	}
 
 	return points;
+}
+
+/**
+ * Ce qui tient lieu de ±∞ pour tirer des points : ±100, sauf quand la borne
+ * FINIE de l'intervalle est déjà au-delà. (V162, 2026-12-01 : sur ]100 ; +∞[
+ * il ne restait aucun point, le signe de x − 100 y était « inconnu » et
+ * `x > 100` était refusée.) On part alors de la borne finie, d'autant qu'elle
+ * est grande : ]100 ; +∞[ se lit jusqu'à 200, ]1000 ; +∞[ jusqu'à 2000.
+ *
+ * @param finite - L'autre borne de l'intervalle (±∞ sur ℝ entier)
+ * @param direction - `1` pour +∞, `-1` pour −∞
+ */
+function infinityStandIn(finite: number, direction: 1 | -1): number {
+	const standIn = direction * MAX_SAMPLE_BOUND;
+	if (!Number.isFinite(finite) || direction * finite < MAX_SAMPLE_BOUND) return standIn;
+	return finite + direction * Math.abs(finite);
 }
 
 /**

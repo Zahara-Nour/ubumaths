@@ -134,11 +134,7 @@ export function sequenceVariations(name: string, body: MathNode, startsAt = 0): 
 	}
 	const limit = limitSentence(name, body);
 	// Rang de départ de la carte au-delà du premier terme : u(first − 1) existe
-	const studiedFrom =
-		first === defined
-			? studiedFromSentence(name, first)
-			: `${name} est étudiée à partir du rang ${first}.`;
-	const note = [studiedFrom, said, limit]
+	const note = [studiedFromSentence(name, first, defined), said, limit]
 		.filter((sentence): sentence is string => sentence !== null)
 		.join(' ');
 	// Par la fonction : la réponse est la fonction, pas une différence qui ne conclut pas
