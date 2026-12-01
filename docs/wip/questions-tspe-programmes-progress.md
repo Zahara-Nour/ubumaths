@@ -9,16 +9,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3514 (rangement du lot 1 mergé)._
+_Mis à jour le 2026-12-01, après le `db:migrate` du rangement du lot 1._
 
-- **État** : lot 1 (323, 324, 325) : fichiers (#3509), brouillons en prod, migration de rangement mergée (#3514), pas
-  encore jouée (`migration list --linked` : elle seule en attente).
-- **Prochaine action** : après le `db:migrate`, vérifier en prod (nœud, un seul point, `updated_at`), puis relecture dans
-  `/dev/modeles`, publication (`publier-lot.ts`, David) ; puis lot 2 (approximations : 392, 393, 433, 434, 592).
-- **En attente de David** : `pnpm db:migrate` depuis le dépôt principal.
+- **État** : lot 1 (323, 324, 325) : brouillons rangés et tagués en prod (vérifié), relecture en attente.
+- **Prochaine action** : lire les verdicts (`question_template_reviews`), puis publication (`publier-lot.ts` en simulation,
+  David `--publier`) ; puis lot 2 (approximations : 392, 393, 433, 434, 592).
+- **En attente de David** : relecture du lot 1 dans `/dev/modeles?statut=draft&titre=Python` (exactement les 3 brouillons).
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule (consignes « boucle `for` ») ; la case
   n'interdit ni `math.comb` ni `itertools` (Q3).
-- **Worktree / branche** : aucun (retiré par `pr:merger`) ; le lot 2 ouvrira `../ubumaths-wt-questions-tspe-programmes`.
+- **Worktree / branche** : aucun ; le lot 2 ouvrira `../ubumaths-wt-questions-tspe-programmes`.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
 
@@ -121,4 +120,6 @@ dd401ba7 (324), 176ccc33 (325) ; relevés en prod (draft, sans nœud ni tag). Mi
 et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 3 `draft` sans nœud ni tag, chaque point
 sur son nœud). Accès : personne de plus (brouillons).
 
-Mergée (#3514).
+Mergée (#3514). `db:migrate` lancé par David ; vérifié en prod : les 3 brouillons sur leur nœud, chacun avec son seul
+point, `updated_at` inchangé (égal à `created_at`). Relecture : `/dev/modeles?statut=draft&titre=Python` (seuls brouillons
+« Python » en prod : les 3 du lot).
