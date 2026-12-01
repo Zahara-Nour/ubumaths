@@ -1,23 +1,20 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: PR V162, V163 et phrase de .résoudre ouverte ; ensuite pnpm math
+status: V162, V163 et phrase de .résoudre mergés (#3552) ; ensuite pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR « V162, V163 » ouverte (pas encore mergée)._
+_Mis à jour le 2026-12-01, après #3552._
 
-- **État** : PR « signe au-delà de 100, grande somme en un passage » (branche
-  `fix/registre-reference-v163-v162`) : V162, V163 et la phrase de `.résoudre` corrigés. #3540,
-  #3548 et celle-ci pas déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : merger la PR si elle ne l'est pas (`gh pr list --search
-"head:fix/registre-reference-v163-v162" --state all`), barrer V162 et V163 au registre des
-  écarts avec son numéro, puis `pnpm math` (étape 4).
+- **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
+  V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
+  déployées (aucun `deploy:prod` demandé).
+- **Prochaine action** : `pnpm math` (étape 4).
 - **En attente de David** : rien.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
-  `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — à
-  inscrire aux écarts ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
+  `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
   `geometricDifference` (elle passe par la fonction) ; la carte de `1/n` affiche « à partir du
   rang 0 ».
@@ -25,7 +22,7 @@ _Mis à jour le 2026-12-01, PR « V162, V163 » ouverte (pas encore mergée)._
   telle que tapée dans la note (`x*ln(x)`) ; pas de limite dite pour `3^n/n`, `arctan(n)` ;
   `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées ;
   `2^n/n^100` refusée (décroît puis croît).
-- **Inscrits, non pris** : V161. **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+- **Inscrits, non pris** : V161 ; V164. **Vus, non touchés, dits à David** : `.fns` ne liste pas les
   récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
   aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
@@ -44,7 +41,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference` / `fix/registre-reference-v163-v162`.
+- **Worktree / branche** : aucun (retirés au merge de #3552) ; à recréer depuis `origin/main`.
 
 ---
 
