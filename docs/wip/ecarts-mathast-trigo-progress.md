@@ -42,3 +42,4 @@ Réponses de David (2026-12-01), une question à la fois :
 - **V89** : chaque étape ne fait que ce que dit son titre, ordre d'aujourd'hui : valeurs de sin et cos (tan intact) → « tan est π-périodique » → valeur de tan → on regroupe.
 - **V90** : « on met au propre » → `cos(60°)`, puis « valeur remarquable : cos(60°) = 1/2 » → `1/2` ; degrés gardés, pas de passage par π/3.
 - **V91** : `cos(π/5)` partout dans l'étape de division (titre et diviseur bleu), plus de `1/5 π`.
+- **L64** : **(a)** même bouton que `cos(x)/sin(x) · sin(x)` : « cos(x), pour sin(x) ≠ 0 ».
