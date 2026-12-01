@@ -206,6 +206,7 @@ import {
 import {
 	findFigureBlocks,
 	isFigureBlockStart,
+	parseConstructionFigureContent,
 	parseFigure,
 	parseFigureContent
 } from './figure-parser';
@@ -2323,6 +2324,15 @@ function parseContentWithCodeBlocks(
 		} else if (language === 'figure') {
 			// Figure dans un item de liste : toujours un nœud, même en erreur (Q48)
 			blocks.push(parseFigureContent(restoreMathPlaceholders(code, placeholders)));
+		} else if (language === 'figure-a-completer' || language === 'figure-de-travail') {
+			// Figure à compléter ou de travail dans un item de liste (série d'automatismes, outil
+			// 112) : la figure de départ, et au corrigé (`solution: oui`) la construction attendue
+			blocks.push(
+				parseConstructionFigureContent(
+					restoreMathPlaceholders(code, placeholders),
+					language === 'figure-de-travail'
+				)
+			);
 		} else if (isStatChartKind(language)) {
 			// Diagramme statistique dans un item de liste : toujours un nœud (Q48)
 			blocks.push(parseStatChartContent(language, restoreMathPlaceholders(code, placeholders)));

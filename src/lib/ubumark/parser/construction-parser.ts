@@ -23,6 +23,11 @@
  * `verifier: ?` : énoncé masqué d'une évaluation (chantier `fuite-enonce`), écrit
  * par le serveur avec `outils:` ; refusé dans un modèle par le générateur.
  *
+ * `solution: oui` : corrigé d'une série d'automatismes (outil 112), posé par la série,
+ * jamais avec `case:` ; la construction attendue est dessinée en vert.
+ * `vraie-grandeur: oui` : posé par la série aussi (décision A) ; au PDF, 1 unité = 1 cm
+ * si la figure tient dans la place, sinon réduite.
+ *
  * `case: N` est posée par le générateur de questions, jamais écrite. Ces
  * lignes sont lues ici puis remplacées par des lignes vides : le reste passe
  * tel quel au parseur de ```figure (numéros de ligne inchangés). Aucun import
@@ -99,7 +104,7 @@ import { isMaskedValue } from '../utils/masked-value';
 const CONSTRUCTION_BLOCK_START_REGEX = /^```figure-(?:a-completer|de-travail)\s*$/;
 const WORK_FIGURE_BLOCK_START_REGEX = /^```figure-de-travail\s*$/;
 const SEPARATOR_REGEX = /^\s*---\s*$/;
-const KEY_LINE_REGEX = /^(outils|verifier|vérifier|case)\s*:\s*(.*)$/i;
+const KEY_LINE_REGEX = /^(outils|verifier|vérifier|case|solution|vraie-grandeur)\s*:\s*(.*)$/i;
 /** `grille:` de l'en-tête de la figure (lue par le parseur de ```figure) : `non` = papier uni */
 const GRID_LINE_REGEX = /^grille\s*:\s*(.*)$/i;
 const POINT_NAME_REGEX = /^[A-Za-z][A-Za-z0-9_']*$/;
@@ -2142,6 +2147,20 @@ export function readConstructionHeader(
 					throw new LineError('case: attend un numéro de case (0, 1, 2…)');
 				}
 				spec.caseIndex = Number(value);
+			} else if (key === 'solution') {
+				// Corrigé d'une série d'automatismes (outil 112) : la construction attendue dessinée
+				if (work)
+					throw new LineError('une figure de travail n’a pas de corrigé : pas de solution:');
+				if (value.toLowerCase() !== 'oui') {
+					throw new LineError(`solution « ${value} » : seulement « oui »`);
+				}
+				spec.solution = true;
+			} else if (key === 'vraie-grandeur') {
+				// Série d'automatismes (outil 112, décision A) : imprimée à 1 unité = 1 cm
+				if (value.toLowerCase() !== 'oui') {
+					throw new LineError(`vraie-grandeur « ${value} » : seulement « oui »`);
+				}
+				spec.realSize = true;
 			} else if (work) {
 				throw new LineError(WORK_FIGURE_CHECK_MESSAGE);
 			} else if (isMaskedValue(value)) {
@@ -2170,6 +2189,9 @@ export function readConstructionHeader(
 			if (!(error instanceof LineError)) throw error;
 			errors.push({ message: `Ligne ${line} : ${error.message}`, line });
 		}
+	}
+	if (spec.solution && spec.caseIndex !== undefined) {
+		errors.push({ message: 'solution: oui ne se combine pas avec case:' });
 	}
 	if (!work && !spec.masked && spec.checks.length === 0 && checkErrors === 0) {
 		errors.push({ message: CONSTRUCTION_MISSING_CHECK_MESSAGE });

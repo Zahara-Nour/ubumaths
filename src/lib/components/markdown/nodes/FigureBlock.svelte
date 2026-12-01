@@ -13,7 +13,8 @@
 	- Chargement impossible (réseau) : « Figure indisponible ».
 	- Budget du DOCUMENT épuisé (`render-budget.ts`) : cadre neutre.
 	- Case « figure » (```figure-a-completer, `answer` ou `showSolution`) : la
-	  vue de saisie (`FigureACompleterView`), chargée à la demande elle aussi.
+	  vue de saisie (`FigureACompleterView`), chargée à la demande elle aussi ;
+	  `solution: oui` (corrigé d'une série, outil 112) : comme `showSolution`.
 	- `deplacable: oui` ou `rendu: croquis|mixte` : la toile (`FigureCanvasView`),
 	  chargée à la demande ; au PDF, la figure reste statique.
 
@@ -60,10 +61,13 @@
 		return `${px + 2 * margin} / ${height + 2 * margin}`;
 	});
 
+	/**
+	 * Corrigé d'une série d'automatismes (`solution: oui`, outil 112) : la construction
+	 * attendue, comme en mode correction
+	 */
+	let solved = $derived(showSolution || node.construction?.solution === true);
 	/** Saisie ou correction d'une case « figure » ; sinon l'afficheur statique */
-	let completing = $derived(
-		node.construction !== undefined && (answer !== undefined || showSolution)
-	);
+	let completing = $derived(node.construction !== undefined && (answer !== undefined || solved));
 	/** Figure à manipuler ou dessinée à main levée : la toile */
 	let onCanvas = $derived(
 		node.interactive !== undefined &&
@@ -101,7 +105,7 @@
 		{#await loadCodesView()}
 			{@render loading()}
 		{:then module}
-			<module.default {node} {errorsVisible} {answer} {showSolution} class={className} />
+			<module.default {node} {errorsVisible} {answer} showSolution={solved} class={className} />
 		{:catch}
 			<FigureErrors errors={[]} errorsVisible={false} class={className} />
 		{/await}
@@ -109,7 +113,7 @@
 		{#await loadCompleterView()}
 			{@render loading()}
 		{:then module}
-			<module.default {node} {errorsVisible} {answer} {showSolution} class={className} />
+			<module.default {node} {errorsVisible} {answer} showSolution={solved} class={className} />
 		{:catch}
 			<FigureErrors errors={[]} errorsVisible={false} class={className} />
 		{/await}

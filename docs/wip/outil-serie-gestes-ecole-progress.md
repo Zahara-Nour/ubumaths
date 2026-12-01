@@ -92,3 +92,31 @@ compléter 43, figure de travail 1).
   `operationCaseCount` (celui du générateur) ; sélecteur du test d'écran ciblé (`.cubes-geste`,
   `.patron-geste`) ; doc : `solution: oui` réservée aux corrigés de séries.
 - Mergée : #3525 (2026-12-01).
+
+## PR 2 — figure à compléter et figure de travail (2026-12-01)
+
+- `serie-automatismes.ts` : `figuresACompleter` (énoncé : `case:` retirée, `vraie-grandeur: oui` ;
+  corrigé : `solution: oui` en plus, dans l'en-tête avant `---`), `figuresDeTravail` (imprimée
+  seule, `vraie-grandeur: oui`). Refus, message à l'appui : région à colorier, codes à poser
+  (corrigé non dessiné) ; figure illisible.
+- Parseur (`construction-parser.ts`) : clés `solution: oui` (jamais avec `case:`, jamais dans une
+  figure de travail) et `vraie-grandeur: oui`, réservées aux séries.
+- Vraie grandeur limitée aux séries par `vraie-grandeur: oui` : la décision du 2026-11-12 (1 cm
+  pour « mesure AB » seulement, ailleurs réduite) reste vraie hors des séries.
+- Correction commune écran / PDF : `questions/construction/correction-steps.ts` (étapes, points,
+  noms du pavé), lue par `FigureACompleterView` et `figure-correction-typst.ts`.
+- PDF (`figure-correction-typst.ts`) : réponse en vert plein, traits de construction en tirets
+  fins, codages en vert ; pas de règle ni de rapporteur posés (l'élève a les siens) ; segment de
+  longueur donnée : son bout nommé et sa longueur écrite (sur une demi-droite tracée, le trait
+  vert ne se voyait pas). Découpé à la fenêtre (`clippedOverlay` d'`export-typst.ts`).
+- Écran : `FigureBlock` traite `solution: oui` comme `showSolution`.
+- Deux défauts trouvés par le PDF réel : (1) une figure à compléter dans un item de liste
+  sortait en code (`markdown-parser.ts`, `parseConstructionFigureContent`) ; (2) `\widehat{AOy}`
+  donnait `hat(A Oy)`, PDF en échec (`addImplicitMultiplicationSpaces`).
+- Mesure après : 23 refus sur 2 676 (programmes 22, mode B 1) ; les 44 modèles passent.
+- Vérifié : série des 44 modèles compilée (`compile-prod.mjs`), énoncé et corrigé, pages
+  regardées : figures en vraie grandeur, corrigés justes (médiatrice, cercle circonscrit,
+  triangle au compas, symétries, carré coté, angle, bissectrice, parallélogramme).
+- Tests : `serie-automatismes-figures.test.ts` (5, rouges sans le changement),
+  `figure-a-completer-corrige-typst.test.ts` (9), `typst-generator.test.ts` (`AOy`),
+  écran `serie-figures.svelte.test.ts` (2).
