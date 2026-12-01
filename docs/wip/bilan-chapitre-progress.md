@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, avant l'ouverture de la PR de l'éditeur._
+_Mis à jour le 2026-12-01, après #3584._
 
-- **État** : les 22 séries de 1re spé sont en prod (modèle + 1SPE 1 / 1SPE 2) ; PR de l'éditeur (zone « Je vérifie que j'ai compris » dans l'éditeur du chapitre et du modèle) en cours ; PR à part #3581 (admin : classes archivées) et #3583 (corpus de complexité découpé, qui débloque la CI)
-- **Prochaine action** : merger la PR de l'éditeur ; puis le skill qui refait la démarche pour un autre chapitre (ordre décidé par David : éditeur d'abord, skill ensuite) ; puis verser le chantier (`docs/systeme/`) et archiver ce journal
+- **État** : 22 séries de 1re spé en prod (modèle + 1SPE 1 / 1SPE 2) ; #3584 mergée : l'éditeur du chapitre et du modèle range les séries typées dans une zone « Je vérifie que j'ai compris » (pas encore en prod : au prochain `deploy:prod`, demandé par David seul). À côté : #3581 (admin, classes archivées ; migration jouée) et #3583 (corpus de complexité découpé) mergées
+- **Prochaine action** : écrire le skill qui refait la démarche pour un autre chapitre (découpage, modèles manquants, composition, fichier, script) ; puis verser le chantier (`docs/systeme/`) et archiver ce journal
 - **En attente de David** : rien
 - **Pièges en cours** : base LOCALE : 22 séries d'essai dans « Quantifier le hasard (essai) » (modèle `d305a879…`) ; le fichier `scripts/series/chapitres/1_SPE-quantifier-le-hasard.json` porte `base` = la prod : un essai local se fait sur une copie sans ids
-- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-editeur` · `feat/bilan-chapitre-editeur-modele`
+- **Worktree / branche** : aucun (le skill se fait dans un worktree neuf)
 
 ---
 
