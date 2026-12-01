@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A)._
+_Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A) et la mise en prod v0.127.0._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -24,7 +24,9 @@ _Mis à jour le 2026-12-01, après #3582 (A6, fin de l'étape A)._
 - **Prochaine action** : **étape B — `pnpm math` minimal sur la mémoire** (la preuve qu'elle vit
   sans écran). Rien n'est découpé : lire `repl.ts` (le chemin actuel de `pnpm math`), écrire la
   phase 0 (comportements en français, un exemple par cas) et ATTENDRE la validation de David
-  avant de coder. Worktree à créer depuis `origin/main`.
+  avant de coder. Worktree à créer depuis `origin/main`. **Go de David donné le 2026-12-01
+  (« oui ») pour créer le worktree et écrire la phase 0** — pas pour coder. Dans le même
+  worktree : les deux vérifications à l'écran du point suivant.
 - **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
   rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
   Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
