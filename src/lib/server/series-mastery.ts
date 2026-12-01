@@ -41,6 +41,7 @@ export interface TemplateMastery {
 }
 
 type TraceRow = { template_id: string | null; created_at: string; success: boolean | null };
+type ClassTraceRow = TraceRow & { student_id: string };
 
 // Constantes
 const logger = createServerLogger('server/series-mastery');
@@ -121,6 +122,52 @@ export async function readStudentMastery(
 		return templateMastery(traces);
 	} catch (err) {
 		logger.error("Réponses illisibles pour la maîtrise de l'élève", { studentId, err });
+		return null;
+	}
+}
+
+/**
+ * Maîtrise de chaque élève de la liste sur ces modèles (tableau du prof, PR 4),
+ * ou `null` si les réponses ne se lisent pas. Une seule lecture pour toute la
+ * classe ; chaque élève de la liste a son entrée, vide s'il n'a rien fait.
+ *
+ * Accès : aucun nouveau. Le prof lit les réponses de ses élèves
+ * (`skill_attempts_select_teacher`, `is_my_student`) ; un élève qui n'est pas le
+ * sien ne rend aucune ligne (case grise), jamais une erreur.
+ */
+export async function readClassMastery(
+	supabase: SupabaseClient<Database>,
+	studentIds: readonly string[],
+	templateIds: readonly string[]
+): Promise<Map<string, TemplateMastery> | null> {
+	const students = [...new Set(studentIds)];
+	const ids = [...new Set(templateIds)];
+	const empty = () => new Map(students.map((id) => [id, templateMastery([])]));
+	if (students.length === 0 || ids.length === 0) return empty();
+	try {
+		const rows = await readInBatches<ClassTraceRow>(
+			'Réponses de la classe',
+			ids,
+			(batch, from, to) =>
+				supabase
+					.from('skill_attempts')
+					.select('student_id, template_id, created_at, success')
+					.in('student_id', students)
+					.in('template_id', batch)
+					.not('success', 'is', null)
+					.order('id')
+					.range(from, to)
+		);
+		const byStudent = new Map<string, MasteryTrace[]>(students.map((id) => [id, []]));
+		for (const r of rows) {
+			if (r.template_id === null || r.success === null) continue;
+			byStudent
+				.get(r.student_id)
+				?.push({ templateId: r.template_id, createdAt: r.created_at, success: r.success });
+		}
+		return new Map([...byStudent].map(([id, traces]) => [id, templateMastery(traces)]));
+	} catch (err) {
+		logger.error('Réponses de la classe illisibles pour la maîtrise', err);
 		return null;
 	}
 }

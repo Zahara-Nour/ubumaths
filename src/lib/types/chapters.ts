@@ -766,3 +766,36 @@ export function getFileTypeLabel(mimeType: string | null): string {
 
 	return mimeToLabel[mimeType] || 'Fichier';
 }
+
+/** Une colonne du tableau du prof : une série publiée du bloc (chantier `bilan-chapitre`, PR 4). */
+export type CheckTableColumn = {
+	/** Rattachement (`ChapterSeries.id`) */
+	id: string;
+	title: string | null;
+	seriesType: SeriesType;
+};
+
+/** Un groupe de colonnes, dans l'ordre du bloc de l'élève. */
+export type CheckTableGroup = {
+	key: string;
+	/** Partie affichée au-dessus, `null` si le bloc n'en montre pas. */
+	partTitle: string | null;
+	title: string;
+	columns: CheckTableColumn[];
+};
+
+/** Une ligne du tableau : un élève, sa maîtrise par colonne. */
+export type CheckTableRow = {
+	studentId: string;
+	name: string;
+	/** Par colonne (`CheckTableColumn.id`) ; `null` si les réponses ne se lisent pas. */
+	cells: Record<string, SeriesMastery> | null;
+};
+
+/** Le tableau élèves × séries du bloc « Je vérifie que j'ai compris », côté prof. */
+export type CheckTable = {
+	groups: CheckTableGroup[];
+	rows: CheckTableRow[];
+	/** Réponses illisibles : cases sans couleur, « Progression indisponible ». */
+	unavailable: boolean;
+};
