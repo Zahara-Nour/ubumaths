@@ -9,14 +9,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3526._
+_Mis à jour le 2026-12-01, après #3526 et son `db:migrate`._
 
-- **État** : lot 1 publié. Lot 2 : brouillons en prod (§ 5 bis), migration de rangement mergée
-  (#3526), pas encore jouée en prod (seule migration en attente au relevé). Restent les lots 3 et 4 (14 modèles, § 2).
-- **Prochaine action** : après le `db:migrate` de David, vérifier en prod (5 brouillons sur leur nœud, un
-  seul point chacun, `updated_at` inchangé) ; relecture `/dev/modeles?statut=draft&titre=Python` ; garde des niveaux,
-  `publier-lot.ts` (David) ; puis lot 3 (intégration : 450, 474, 498, 610, 611, 499, 500).
-- **En attente de David** : `db:migrate` (depuis le dépôt principal), puis la relecture.
+- **État** : lot 1 publié. Lot 2 : brouillons en prod rangés et tagués (migration jouée, vérifiée, § 5 bis).
+  Restent les lots 3 et 4 (14 modèles, § 2).
+- **Prochaine action** : après la relecture de David, garde des niveaux, `publier-lot.ts` (David), vérifier
+  `published` ; puis lot 3 (intégration : 450, 474, 498, 610, 611, 499, 500).
+- **En attente de David** : relecture dans `/dev/modeles?statut=draft&titre=Python` (5 modèles du lot 2).
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; vérification Python lente (6 min pour le lot 2), la lancer en fond ; essai Playwright de
   l'aperçu : spec et config dans `.captures/<lot>/` du worktree (ignoré par git ; Playwright ne trouve aucun test
@@ -174,4 +173,6 @@ Brouillons créés par David le 2026-12-01 (`create-questions --publier`) : 4981
 `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue : 5 `draft` sans nœud ni tag, chaque point
 sur son nœud). Accès : personne de plus (brouillons).
 
-Mergée (#3526) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé.
+Mergée (#3526) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
+(`db:migrate`, 2026-12-01) ; vérifié en prod : 5 `draft`, chacun sur son nœud, un seul point (392, 393, 433, 434,
+592), `updated_at` inchangé.
