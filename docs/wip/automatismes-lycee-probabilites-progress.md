@@ -8,12 +8,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, au relevé._
+_Mis à jour le 2026-12-02, après les questions de structure._
 
-- **État** : bloc réservé, relevé en cours · **Prochaine action** : finir le relevé
-  ([automatismes-lycee-probabilites-releve.md](automatismes-lycee-probabilites-releve.md)), puis questions de
-  structure à David · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-probabilites`, `docs/automatismes-lycee-probabilites`.
+- **État** : relevé fait, structure tranchée (§ 3 : trois renvois, aucun point neuf) · **Prochaine action** :
+  phase 0 (fiches, page à cocher) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : `../ubumaths-wt-automatismes-lycee-probabilites`, `docs/automatismes-lycee-probabilites`.
 
 ## 1. Cadrage
 
@@ -21,3 +20,20 @@ Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, 
 lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
+
+## 2. Relevé
+
+Fait le 2026-12-02 : [automatismes-lycee-probabilites-releve.md](automatismes-lycee-probabilites-releve.md). Six
+lignes (quatre en 2de, deux en 1re), toutes renvoyées et couvertes ; 9 exercices couverts, 17 cas en plus
+(variations de 13 publiés), aucun modèle neuf, aucun hors programme, aucun point ⚙. À essayer : diagramme de
+Venn (P06-3, bloc `figure`) et réponse ouverte « fraction de dénominateur d dans ]0 ; 1[ » (P01-3). Trois
+renvois possibles : 1SPE-340, 4-049, 2-390 (et 2-383).
+
+## 3. Structure tranchée (David, 2026-12-02)
+
+- **S1 — probabilités totales** : 1SPE-340 ajouté aux listes 1_SPE, T_SPE, T_COMP (pas 1_GEN : le BO ne le met
+  qu'en 1re spé, « pas un attendu » en 2de, `2.md` l. 663).
+- **S2 — deux épreuves** : 4-049 ajouté aux six listes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP).
+- **S3 — harmonisation** : 2-390 (notation $P_A(B)$) et 2-383 (tableau croisé d'effectifs), présents dans 1_GEN
+  seulement, ajoutés à 1_SPE, 1_TECHNO, T_SPE, T_COMP.
+- Aucun point ⚙, aucun modèle neuf, rien hors programme.
