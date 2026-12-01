@@ -95,7 +95,27 @@ import {
 	findTrigCirclesToPlace,
 	parseTrigCircleContent
 } from '#lib/ubumark/parser/trig-circle-parser.ts';
-import { findSolidesToBuild } from '#lib/ubumark/parser/espace-parser.ts';
+import {
+	findCubesToBuild,
+	findPatronsToBuild,
+	findSolidesToBuild,
+	parseEspaceContent
+} from '#lib/ubumark/parser/espace-parser.ts';
+import { unnestedLine } from '#lib/ubumark/parser/nested-line.ts';
+import {
+	findOperationBlocks,
+	parseOperationContent
+} from '#lib/ubumark/parser/operation-parser.ts';
+import { divisionExpectedAnswers } from '#lib/ubumark/utils/operation-division-answer.ts';
+import { findPartagesToColorier, parsePartageContent } from '#lib/ubumark/parser/partage-parser.ts';
+import {
+	findBuildCollections,
+	parseCollectionContent
+} from '#lib/ubumark/parser/collection-parser.ts';
+import { findBuildMonnaies, parseMonnaieContent } from '#lib/ubumark/parser/monnaie-parser.ts';
+import { solutionBuild as collectionSolution } from '#lib/ubumark/utils/collection-construire.ts';
+import { solutionBuild as monnaieSolution } from '#lib/ubumark/utils/monnaie-construire.ts';
+import { toCents } from '#lib/ubumark/utils/monnaie-valeurs.ts';
 import { MASKED_VALUE } from '#lib/ubumark/utils/masked-value.ts';
 import { parseSolideContent } from '#lib/ubumark/parser/solide-parser.ts';
 import { cheminDit } from '#lib/ubumark/utils/labyrinthe-answer.ts';
@@ -1010,6 +1030,195 @@ function barresAConstruire(modele: string, texte: string, corrige: boolean) {
 	);
 }
 
+/**
+ * Blocs à geste dont le corrigé les REMPLACE (outil 112) : `figer` reçoit le corps du bloc
+ * sans `case:` et rend les lignes qui prennent la place du bloc entier (clôtures
+ * comprises), avec son nombre de cases ; ou la raison du refus. Bloc en retrait ou cité,
+ * ou sans fin → refus.
+ */
+function blocsRemplaces(
+	modele: string,
+	texte: string,
+	blocs: readonly BlocDessine[],
+	nom: string,
+	figer: (corps: string[]) => { cases: number; lignes: string[] } | string
+): { texte: string; cases: number } {
+	const lignes = texte.split('\n');
+	let cases = 0;
+	// Du dernier au premier : les rangs des blocs précédents restent justes
+	for (const bloc of [...blocs].reverse()) {
+		if (bloc.nested) throw new Error(`${modele} : ${nom} en retrait ou cité`);
+		if (!bloc.closed) throw new Error(`${modele} : ${nom} sans fin de bloc`);
+		const fige = figer(bloc.body.filter((ligne) => !CASE_LINE.test(ligne)));
+		if (typeof fige === 'string') throw new Error(`${modele} : ${nom} illisible (${fige})`);
+		cases += fige.cases;
+		lignes.splice(bloc.startIndex, bloc.body.length + 2, ...fige.lignes);
+	}
+	return { texte: lignes.join('\n'), cases };
+}
+
+/** Un bloc ```<type> refait de ses lignes */
+const enBloc = (type: string, corps: readonly string[]) => ['```' + type, ...corps, '```'];
+
+/** Ce qui précède la réponse dessinée d'une construction libre (collection, monnaie) */
+const REPONSE_POSSIBLE = 'Une réponse possible :';
+
+/** Les blocs ```operation d'un texte, délimités comme ceux des autres gestes */
+function operationsDe(texte: string): BlocDessine[] {
+	const lignes = texte.split('\n');
+	const plain = lignes.map(unnestedLine);
+	return findOperationBlocks(plain).map(({ startIndex, endIndex }) => {
+		const closed = /^```\s*$/.test(plain[endIndex] ?? '');
+		return {
+			startIndex,
+			body: plain.slice(startIndex + 1, closed ? endIndex : endIndex + 1),
+			closed,
+			nested: lignes[startIndex] !== plain[startIndex]
+		};
+	});
+}
+
+const CASES_LINE = /^\s*cases\s*:/i;
+
+/**
+ * Opérations posées (```operation) : à l'énoncé, les carreaux du résultat vides ; au
+ * corrigé, `cases: aucune` (l'opération toute écrite). Une case, deux pour une division
+ * euclidienne (quotient, reste) ; une décimale, une.
+ */
+function operationsAPoser(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(modele, texte, operationsDe(texte), 'opération posée', (corps) => {
+		const { spec, errors } = parseOperationContent(corps.join('\n'));
+		if (spec === null || errors.length > 0) return errors.map((e) => e.message).join(' ; ');
+		const cases = spec.operator === '÷' ? divisionExpectedAnswers(spec).length : 1;
+		const lignes = corrige
+			? [...corps.filter((ligne) => !CASES_LINE.test(ligne)), 'cases: aucune']
+			: corps;
+		return { cases, lignes: enBloc('operation', lignes) };
+	});
+}
+
+const COLORIER_LINE = /^\s*colorier\s*:/i;
+
+/**
+ * Figures à colorier (```partage, `colorier:`) : à l'énoncé, la figure vide ; au
+ * corrigé, `gris: N` (les N premières parts, les unités pleines d'abord). Une case chacune.
+ */
+function partagesAColorier(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		findPartagesToColorier(texte),
+		'figure à colorier',
+		(corps) => {
+			const { spec, errors } = parsePartageContent(corps.join('\n'));
+			if (spec === null || !spec.colorier || errors.length > 0) return errors.join(' ; ');
+			const parts = spec.colorier.parts;
+			const lignes = corrige
+				? corps.map((ligne) => (COLORIER_LINE.test(ligne) ? `gris: ${parts}` : ligne))
+				: corps;
+			return { cases: 1, lignes: enBloc('partage', lignes) };
+		}
+	);
+}
+
+const CONSTRUIRE_LINE = /^\s*construire\s*:/i;
+const RESERVE_LINE = /^\s*r[ée]serve\s*:/i;
+
+/**
+ * Collections à construire (```collection, `construire:`) : à l'énoncé, la réserve et le
+ * plan vide ; au corrigé, « Une réponse possible : » et la collection au moins d'objets
+ * (34 → 3 barres, 4 cubes), dessinée. Une case chacune.
+ */
+function collectionsAConstruire(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(
+		modele,
+		texte,
+		findBuildCollections(texte),
+		'collection à construire',
+		(corps) => {
+			const { spec, errors } = parseCollectionContent(corps.join('\n'));
+			if (spec?.build === undefined || errors.length > 0) {
+				return errors.map((e) => e.message).join(' ; ');
+			}
+			if (!corrige) return { cases: 1, lignes: enBloc('collection', corps) };
+			const { thousands, hundreds, tens, units } = collectionSolution(spec.build);
+			// Centaines et milliers seulement s'il y en a : ils font du bloc un grand bloc
+			const quantites = [
+				...(spec.build >= 1000 ? [`milliers: ${thousands}`] : []),
+				...(spec.build >= 100 ? [`centaines: ${hundreds}`] : []),
+				`dizaines: ${tens}`,
+				`unités: ${units}`
+			];
+			const garde = corps.filter((ligne) => !CONSTRUIRE_LINE.test(ligne));
+			return {
+				cases: 1,
+				lignes: [REPONSE_POSSIBLE, '', ...enBloc('collection', [...quantites, ...garde])]
+			};
+		}
+	);
+}
+
+/** Une coupure écrite pour `billets:` / `pièces:` (`20`, `2`, `50c`) */
+const coupure = (euros: number) => (euros >= 1 ? String(euros) : `${toCents(euros)}c`);
+
+/**
+ * Sommes à construire (```monnaie, `construire:`) : à l'énoncé, la réserve et le plan
+ * vide ; au corrigé, « Une réponse possible : » et la somme au moins d'objets avec les
+ * coupures de la réserve (3,45 € → 2 € + 1 € + 20 c + 20 c + 5 c). Une case chacune.
+ */
+function monnaiesAConstruire(modele: string, texte: string, corrige: boolean) {
+	return blocsRemplaces(modele, texte, findBuildMonnaies(texte), 'somme à construire', (corps) => {
+		const { spec, errors } = parseMonnaieContent(corps.join('\n'));
+		if (spec?.build === undefined || spec.reserve === undefined || errors.length > 0) {
+			return errors.map((e) => e.message).join(' ; ');
+		}
+		if (!corrige) return { cases: 1, lignes: enBloc('monnaie', corps) };
+		const solution = monnaieSolution(spec.build, spec.reserve);
+		if (solution === null) return 'somme infaisable avec la réserve';
+		const coupures = [
+			...(solution.notes.length > 0 ? [`billets: ${solution.notes.map(coupure).join(' ')}`] : []),
+			...(solution.coins.length > 0 ? [`pièces: ${solution.coins.map(coupure).join(' ')}`] : [])
+		];
+		const garde = corps.filter(
+			(ligne) => !CONSTRUIRE_LINE.test(ligne) && !RESERVE_LINE.test(ligne)
+		);
+		return {
+			cases: 1,
+			lignes: [REPONSE_POSSIBLE, '', ...enBloc('monnaie', [...coupures, ...garde])]
+		};
+	});
+}
+
+/** Assemblages de cubes à geste : à compléter à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function cubesAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findCubesToBuild(texte),
+		'assemblage de cubes à compléter',
+		(corps) => {
+			const node = parseEspaceContent(corps, 'cubes');
+			return node.errors.length > 0 || node.spec === null ? node.errors.join(' ; ') : 1;
+		}
+	);
+}
+
+/** Patrons à geste : à compléter à l'énoncé, `solution: oui` au corrigé (une case chacun) */
+function patronsAConstruire(modele: string, texte: string, corrige: boolean) {
+	return reponsesDessinees(
+		modele,
+		texte,
+		corrige,
+		findPatronsToBuild(texte),
+		'patron à compléter',
+		(corps) => {
+			const node = parseEspaceContent(corps, 'patron');
+			return node.errors.length > 0 || node.spec === null ? node.errors.join(' ; ') : 1;
+		}
+	);
+}
+
 /** Un choix à imprimer : taille des blocs (horloge, collection, monnaie) posée */
 function choixImprime(contenu: string): string {
 	return withChoiceMonnaieSize(withChoiceCollectionSize(withChoiceClockSize(contenu)));
@@ -1169,6 +1378,20 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 	// et la démonstration rangée au corrigé ; un rangement croissant, la suite rangée
 	const rangersEnonce = rangersAFiger(template.id, solidesEnonce.texte, false, instance);
 	const rangersCorrige = rangersAFiger(template.id, solidesCorrige.texte, true, instance);
+	// Gestes d'école et de collège (outil 112) : le dessin sans la réponse à l'énoncé, la
+	// réponse dessinée au corrigé
+	const operationsEnonce = operationsAPoser(template.id, rangersEnonce.texte, false);
+	const operationsCorrige = operationsAPoser(template.id, rangersCorrige.texte, true);
+	const partagesEnonce = partagesAColorier(template.id, operationsEnonce.texte, false);
+	const partagesCorrige = partagesAColorier(template.id, operationsCorrige.texte, true);
+	const collectionsEnonce = collectionsAConstruire(template.id, partagesEnonce.texte, false);
+	const collectionsCorrige = collectionsAConstruire(template.id, partagesCorrige.texte, true);
+	const monnaiesEnonce = monnaiesAConstruire(template.id, collectionsEnonce.texte, false);
+	const monnaiesCorrige = monnaiesAConstruire(template.id, collectionsCorrige.texte, true);
+	const cubesEnonce = cubesAConstruire(template.id, monnaiesEnonce.texte, false);
+	const cubesCorrige = cubesAConstruire(template.id, monnaiesCorrige.texte, true);
+	const patronsEnonce = patronsAConstruire(template.id, cubesEnonce.texte, false);
+	const patronsCorrige = patronsAConstruire(template.id, cubesCorrige.texte, true);
 
 	// Chaque case attendue doit être remplacée, ni plus ni moins (un marqueur d'une
 	// autre convention, `<<expr:…>>`, laisserait sinon une question sans case)
@@ -1192,17 +1415,23 @@ function figer(template: QuestionTemplate, instance: QuestionInstance): Question
 		schemasEnonce.cases +
 		cerclesEnonce.cases +
 		solidesEnonce.cases +
-		rangersEnonce.cases;
+		rangersEnonce.cases +
+		operationsEnonce.cases +
+		partagesEnonce.cases +
+		collectionsEnonce.cases +
+		monnaiesEnonce.cases +
+		cubesEnonce.cases +
+		patronsEnonce.cases;
 	if (cases !== (instance.blanks?.length ?? 0)) {
 		throw new Error(
 			`${template.id} : ${cases} case(s) dans l'énoncé pour ${instance.blanks?.length ?? 0} réponse(s) attendue(s)`
 		);
 	}
 
-	const enonce = rangersEnonce.texte
+	const enonce = patronsEnonce.texte
 		.replace(PLACEHOLDER, `\\text{${BLANK_TEXT}}`)
 		.replace(TEXT_BLANK, BLANK_TEXT);
-	const corrige = rangersCorrige.texte
+	const corrige = patronsCorrige.texte
 		.replace(PLACEHOLDER, (_m, i: string) => reponse(instance, Number(i), true, minDigits))
 		.replace(TEXT_BLANK, (_m, i: string) => reponse(instance, Number(i), false, minDigits));
 
