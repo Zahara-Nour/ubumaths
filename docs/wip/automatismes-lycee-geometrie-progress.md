@@ -106,3 +106,10 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   `chore/automatismes-lycee-geometrie-rangement`.
 - Commande donnée à David (brouillon de N1 seulement ; les publiés passent par la migration de contenu) :
   `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-geometrie-rangement/scripts/questions/automatismes-lycee-geometrie-neufs --publier`
+- David a lancé `create-questions --publier` : b30c4428 (N1), brouillon au niveau 1 ; id commité.
+- Migrations : `20261201161232_…_rangement_tags` (générée), `20261201161243_…_publies_contenu` (générée, 20
+  variations sur 12 publiés, 0 corrigée), `20261201161251_…_niveaux` (à la main, gabarit des fonctions).
+- Niveau (relevé MCP, brouillons compris) : « calcul de longueurs » n'a que 1e018c93 au niveau 1 → N1 au
+  niveau 2 (fichier JSON aussi).
+- Test `questions-automatismes-lycee-geometrie-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
+  incohérent : niveaux 0 sur 1 »). Tests des migrations générées : verts (3 fichiers, 1 044 tests).
