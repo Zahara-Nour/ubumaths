@@ -210,7 +210,7 @@ export async function readSeriesNotions(
 		.select('id, name, kind, parent_id')
 		.in('id', ids);
 	if (error) {
-		logger.error('[listChapterSeries] Notions illisibles :', error);
+		logger.error('[readSeriesNotions] Notions illisibles :', error);
 		return new Map();
 	}
 	const nodes = data ?? [];
@@ -229,7 +229,7 @@ export async function readSeriesNotions(
 			.in('id', parentIds);
 		if (parentError) {
 			// Sans parente, la sous-notion reste rangée, mais sans partie par défaut.
-			logger.error('[listChapterSeries] Notions parentes illisibles :', parentError);
+			logger.error('[readSeriesNotions] Notions parentes illisibles :', parentError);
 		}
 		// Seule une notion fait une partie (arbre : branche → notion → sous-notion).
 		for (const row of parentRows ?? []) {

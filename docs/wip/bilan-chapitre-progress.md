@@ -636,3 +636,19 @@ et le nom de sa notion de l'arbre (et de la notion au-dessus). Rien sur les él�
 publiée.
 
 Réponse de David (2026-12-01) : « oui » — C1 à C3, L1, L2 et la question d'accès validés.
+
+## PR « lien de consultation → bloc » : avancement (2026-12-01)
+
+- Migration `20261201152640_lien_cours_bloc_du_chapitre.sql` : `get_class_course_by_share_token` rend
+  `series_type`, `notion_node_id`, `group_name`, `part_name` (identique à l'ancienne définition sinon).
+  Test d'intégration vu rouge sans elle, vert avec.
+- `buildPublicCourseView(course, notions)` sort les séries typées du plan (`splitPublicCheckSeries`) et
+  les range par le même `buildCheckBlock` (générique sur `CheckSeries`) ; notions lues par
+  `readSeriesNotions` (exportée de `chapter-series.ts`) avec le client anon de la requête.
+- `ChapterCheckBlock` : `headingLevel` (3 sur le lien, sous le chapitre h2), identifiant du titre par
+  `$props.id()` (un bloc par chapitre sur le lien).
+- Vu à l'écran (`pnpm voir --chrome`, base locale, lien de 1SPE 1) : bloc en bas du chapitre d'essai,
+  parties et groupes, sans maîtrise ; la série sans type reste dans sa section ; 0 erreur de console.
+- Revues : `code-reviewer` aucun bloquant (préfixe de journal de `readSeriesNotions` renommé) ;
+  `security-auditor` aucun bloquant (définition identique en prod par md5, droits gardés, 0 série
+  concernée en prod aujourd'hui) ; mineur : groupe et partie publics par le lien → phrase dans la doc.

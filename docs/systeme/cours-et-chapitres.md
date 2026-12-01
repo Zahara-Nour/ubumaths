@@ -331,7 +331,8 @@ la notion, le nom de groupe et la partie de chaque série publiée ; `/cours/[to
 relit les notions dans l'arbre (lisible par `anon`) ; `buildPublicCourseView` sort les séries typées
 du plan et les range par le même `buildCheckBlock`. Le bloc y est **sans maîtrise** (pas d'élève),
 son titre en h3 sous le chapitre (`headingLevel`). Le bloc lit une `CheckSeries` (sous-ensemble de
-`ChapterSeries`), commune aux deux pages.
+`ChapterSeries`), commune aux deux pages. ⚠️ Le nom de groupe et la partie, textes libres du prof, se lisent
+donc par quiconque a le lien (et par appel direct de la fonction) : jamais de prénom d'élève dedans.
 
 **Maîtrise de l'élève** (PR 3 du 2026-12-01, `src/lib/server/series-mastery.ts`). On juge chaque
 **modèle** de la série, pas la série (tirée à neuf) : pour un modèle, on garde la dernière réponse
