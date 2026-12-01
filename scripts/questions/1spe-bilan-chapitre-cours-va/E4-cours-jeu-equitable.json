@@ -1,0 +1,183 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Cours : jeu équitable, favorable ou défavorable",
+	"description": "Le signe de E(G) dit si un jeu est équitable, favorable ou défavorable",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On note $G$ le gain algébrique d'un joueur pour une partie. Le jeu est **équitable** lorsque :\n\n```choix\n- $E(G)=0$\n- $E(G)>0$\n- la probabilité de gagner est égale à $\\dfrac{1}{2}$\n- le gain maximal est égal à la mise\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un jeu est équitable quand le gain moyen est nul : $E(G)=0$. Il est favorable au joueur si $E(G)>0$, défavorable si $E(G)<0$."
+				]
+			},
+			"hint": "Que gagne en moyenne le joueur, partie après partie, selon le signe de $E(G)$ ?"
+		},
+		{
+			"statement": "On note $G$ le gain algébrique d'un joueur pour une partie d'un jeu. On a calculé $E(G)={{eval:g/10;d}}$. Le jeu est :\n\n```choix\nmelanger: non\n- favorable au joueur\n- défavorable au joueur\n- équitable\n- impossible à qualifier sans la mise\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(G)>0$ : en moyenne, sur un grand nombre de parties, le joueur gagne de l'argent. Le jeu est **favorable** au joueur."
+				]
+			},
+			"hint": "Que gagne en moyenne le joueur, partie après partie, selon le signe de $E(G)$ ?"
+		},
+		{
+			"statement": "On note $G$ le gain algébrique d'un joueur pour une partie d'un jeu. On a calculé $E(G)=-{{eval:g/10;d}}$. Le jeu est :\n\n```choix\nmelanger: non\n- favorable au joueur\n- défavorable au joueur\n- équitable\n- impossible à qualifier sans la mise\n```",
+			"variables": [
+				{
+					"name": "g",
+					"expression": "1..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$E(G)<0$ : en moyenne, sur un grand nombre de parties, le joueur perd de l'argent. Le jeu est **défavorable** au joueur."
+				]
+			},
+			"hint": "Que gagne en moyenne le joueur, partie après partie, selon le signe de $E(G)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "E(G) = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : favorable",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : une chance sur deux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : gain maximal",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "favorable",
+			"variationIndex": 1,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : défavorable",
+			"variationIndex": 1,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équitable",
+			"variationIndex": 1,
+			"variables": {
+				"g": "7"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "défavorable",
+			"variationIndex": 2,
+			"variables": {
+				"g": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : favorable",
+			"variationIndex": 2,
+			"variables": {
+				"g": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans la mise",
+			"variationIndex": 2,
+			"variables": {
+				"g": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

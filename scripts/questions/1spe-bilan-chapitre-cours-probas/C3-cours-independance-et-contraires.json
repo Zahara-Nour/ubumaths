@@ -1,0 +1,161 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-336"
+	},
+	"title": "Cours : indépendance et évènements contraires",
+	"description": "Question de cours : si A et B sont indépendants, Ā et B aussi",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $A$ et $B$ sont indépendants, alors $\\overline{A}$ et $B$ sont indépendants.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $P(\\overline{A}\\cap B)=P(B)-P(A\\cap B)=P(B)-P(A)P(B)=(1-P(A))P(B)=P(\\overline{A})\\times P(B)$."
+				]
+			},
+			"hint": "Écris $P(B)=P(A\\cap B)+P(\\overline{A}\\cap B)$."
+		},
+		{
+			"statement": "Si $A$ et $B$ sont indépendants, alors $\\overline{A}$ et $\\overline{B}$ sont indépendants.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $\\overline{A}$ et $B$ sont indépendants, puis on applique la même propriété en remplaçant $B$ par $\\overline{B}$."
+				]
+			},
+			"hint": "Applique deux fois la propriété : d'abord à $A$, puis à $B$."
+		},
+		{
+			"statement": "$A$ et $B$ sont indépendants, avec $P(A)={{eval:a/10;d}}$ et $P(B)={{eval:b/10;d}}$. Alors $P(\\overline{A}\\cap B)$ est égal à :\n\n```choix\n- $(1-{{eval:a/10;d}})\\times{{eval:b/10;d}}$\n- ${{eval:a/10;d}}\\times{{eval:b/10;d}}$\n- $1-{{eval:a/10;d}}\\times{{eval:b/10;d}}$\n- $(1-{{eval:a/10;d}})\\times(1-{{eval:b/10;d}})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\overline{A}$ et $B$ sont indépendants : $P(\\overline{A}\\cap B)=P(\\overline{A})\\times P(B)=(1-{{eval:a/10;d}})\\times{{eval:b/10;d}}$."
+				]
+			},
+			"hint": "Si $A$ et $B$ sont indépendants, leurs contraires le sont aussi : on peut remplacer $A$ par $\\overline{A}$ dans $P(A\\cap B)=P(A)\\times P(B)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(Ā) × P(B)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(A) × P(B)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : contraire du produit",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux contraires",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

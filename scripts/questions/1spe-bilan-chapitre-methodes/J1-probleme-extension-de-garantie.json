@@ -1,0 +1,324 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-358"
+	},
+	"title": "Problème : rentabilité d'une extension de garantie",
+	"description": "Espérance du bénéfice d'un contrat de garantie, prix minimal pour ne pas perdre d'argent.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 240,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Un magasin propose, à l'achat d'un appareil, une extension de garantie au prix de ${{p}}$ €. Pendant cette garantie, l'appareil tombe en panne avec une probabilité de ${{eval:q/100;d}}$ ; une panne coûte alors ${{c}}$ € de réparation au magasin. On admet qu'un appareil tombe en panne au plus une fois.\n\nOn note $B$ le bénéfice du magasin (en euros) sur un contrat de garantie vendu.\n\nCalcule $E(B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(B)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "40|45|50|55|60|65|70|75|80|85|90"
+				},
+				{
+					"name": "q",
+					"expression": "4..20"
+				},
+				{
+					"name": "c",
+					"expression": "150|200|250|300|350|400"
+				}
+			],
+			"conditions": ["p*100 > q*c"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p-q*c/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p*(1-q/100)-q*c/100}}",
+							"message": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne.",
+							"label": "Contrat non payé en cas de panne"
+						},
+						{
+							"answer": "{{eval:p-c}}",
+							"message": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne.",
+							"label": "Coût non pondéré"
+						},
+						{
+							"answer": "{{p}}",
+							"message": "Tu as oublié le coût des réparations.",
+							"label": "Coût oublié"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans panne (probabilité ${{eval:1-q/100;d}}$), $B={{p}}$ ; avec une panne (probabilité ${{eval:q/100;d}}$), $B={{p}}-{{c}}={{eval:p-c}}$.",
+					"$E(B)={{p}}\\times{{eval:1-q/100;d}}+({{eval:p-c}})\\times{{eval:q/100;d}}={{eval:p-q*c/100;d}}$.",
+					"En moyenne, le magasin gagne ${{eval:p-q*c/100;d}}$ € par contrat vendu."
+				]
+			},
+			"hint": "Donne les deux valeurs possibles du bénéfice $B$ du magasin (avec ou sans panne) et leurs probabilités, puis calcule $E(B)$."
+		},
+		{
+			"statement": "Un magasin propose, à l'achat d'un appareil, une extension de garantie au prix de $p$ euros. Pendant cette garantie, l'appareil tombe en panne avec une probabilité de ${{eval:q/100;d}}$ ; une panne coûte alors ${{c}}$ € de réparation au magasin. On admet qu'un appareil tombe en panne au plus une fois.\n\nOn note $B$ le bénéfice du magasin (en euros) sur un contrat de garantie vendu.\n\nQuel est le prix $p$ minimal pour que le magasin ne perde pas d'argent en moyenne, c'est-à-dire pour que $E(B)\\geqslant 0$ ? Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "4..20"
+				},
+				{
+					"name": "c",
+					"expression": "150|200|250|300|350|400"
+				}
+			],
+			"conditions": ["q != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:q*c/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{c}}",
+							"message": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne.",
+							"label": "Coût non pondéré"
+						},
+						{
+							"answer": "{{eval:q*c/(100-q)}}",
+							"message": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne.",
+							"label": "Contrat non payé en cas de panne"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sans panne, $B=p$ ; avec une panne, $B=p-{{c}}$.",
+					"$E(B)=p\\times{{eval:1-q/100;d}}+(p-{{c}})\\times{{eval:q/100;d}}=p-{{eval:q*c/100;d}}$.",
+					"$E(B)\\geqslant 0$ équivaut à $p\\geqslant{{eval:q*c/100;d}}$ : le prix minimal est ${{eval:q*c/100;d}}$ €."
+				]
+			},
+			"hint": "Exprime $E(B)$ en fonction de $p$, puis résous $E(B)\\geqslant 0$."
+		},
+		{
+			"statement": "Un magasin vend une extension de garantie au prix de ${{p}}$ €. Pendant la garantie, un appareil a une panne légère avec une probabilité de ${{eval:q1/100;d}}$, qui coûte ${{c1}}$ € de réparation au magasin, ou une panne grave avec une probabilité de ${{eval:q2/100;d}}$, qui coûte ${{c2}}$ €. On admet qu'un appareil a au plus une panne.\n\nOn note $B$ le bénéfice du magasin (en euros) sur un contrat vendu. Calcule $E(B)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$E(B)=?$",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "40|45|50|55|60|65|70|75|80|85|90"
+				},
+				{
+					"name": "q1",
+					"expression": "5..15"
+				},
+				{
+					"name": "c1",
+					"expression": "40|50|60|70|80|90|100"
+				},
+				{
+					"name": "q2",
+					"expression": "1..5"
+				},
+				{
+					"name": "c2",
+					"expression": "200|250|300|350|400|450|500"
+				}
+			],
+			"conditions": ["p*100 > q1*c1+q2*c2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:p-(q1*c1+q2*c2)/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:p-c1-c2}}",
+							"message": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne.",
+							"label": "Coûts non pondérés"
+						},
+						{
+							"answer": "{{eval:p*(1-(q1+q2)/100)-(q1*c1+q2*c2)/100}}",
+							"message": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne.",
+							"label": "Contrat non payé en cas de panne"
+						},
+						{
+							"answer": "{{eval:p-(q1*c1)/100}}",
+							"message": "Tu as oublié la panne grave : chaque issue compte dans l'espérance.",
+							"label": "Une panne oubliée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Trois issues : pas de panne ($B={{p}}$, probabilité ${{eval:1-(q1+q2)/100;d}}$), panne légère ($B={{eval:p-c1}}$, probabilité ${{eval:q1/100;d}}$), panne grave ($B={{eval:p-c2}}$, probabilité ${{eval:q2/100;d}}$).",
+					"$E(B)={{p}}-{{eval:q1/100;d}}\\times{{c1}}-{{eval:q2/100;d}}\\times{{c2}}={{eval:p-(q1*c1+q2*c2)/100;d}}$."
+				]
+			},
+			"hint": "Donne les deux valeurs possibles du bénéfice $B$ du magasin (avec ou sans panne) et leurs probabilités, puis calcule $E(B)$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "50 − 0,08 × 250 = 30",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50",
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["30"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Contrat non payé en cas de panne : 46 − 20 = 26",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50",
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["26"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne."
+			}
+		},
+		{
+			"description": "Coût non pondéré : 50 − 250",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50",
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["-200"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne."
+			}
+		},
+		{
+			"description": "Coût oublié : 50",
+			"variationIndex": 0,
+			"variables": {
+				"p": "50",
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié le coût des réparations."
+			}
+		},
+		{
+			"description": "Prix minimal 0,08 × 250 = 20",
+			"variationIndex": 1,
+			"variables": {
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["20"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coût non pondéré : 250",
+			"variationIndex": 1,
+			"variables": {
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["250"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne."
+			}
+		},
+		{
+			"description": "Contrat non payé : 20/0,92",
+			"variationIndex": 1,
+			"variables": {
+				"q": "8",
+				"c": "250"
+			},
+			"answers": ["\\frac{500}{23}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne."
+			}
+		},
+		{
+			"description": "60 − 8 − 6 = 46",
+			"variationIndex": 2,
+			"variables": {
+				"p": "60",
+				"q1": "10",
+				"c1": "80",
+				"q2": "2",
+				"c2": "300"
+			},
+			"answers": ["46"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Coûts non pondérés : 60 − 80 − 300",
+			"variationIndex": 2,
+			"variables": {
+				"p": "60",
+				"q1": "10",
+				"c1": "80",
+				"q2": "2",
+				"c2": "300"
+			},
+			"answers": ["-320"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré tout le coût d'une réparation : il faut le pondérer par la probabilité de panne."
+			}
+		},
+		{
+			"description": "Contrat non payé : 60 × 0,88 − 14",
+			"variationIndex": 2,
+			"variables": {
+				"p": "60",
+				"q1": "10",
+				"c1": "80",
+				"q2": "2",
+				"c2": "300"
+			},
+			"answers": ["38{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié que le client paie le contrat même quand l'appareil tombe en panne."
+			}
+		},
+		{
+			"description": "Panne grave oubliée : 60 − 8",
+			"variationIndex": 2,
+			"variables": {
+				"p": "60",
+				"q1": "10",
+				"c1": "80",
+				"q2": "2",
+				"c2": "300"
+			},
+			"answers": ["52"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as oublié la panne grave : chaque issue compte dans l'espérance."
+			}
+		}
+	],
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	}
+}

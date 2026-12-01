@@ -1,0 +1,196 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-398"
+	},
+	"title": "Cours : la règle du nœud dans un arbre pondéré",
+	"description": "Question de cours : somme des branches issues d'un nœud",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "Dans un arbre pondéré, la somme des probabilités portées par les branches issues d'un même nœud vaut $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : ces branches mènent à des évènements qui se partagent toutes les issues (une partition), leurs probabilités ont pour somme $1$."
+				]
+			},
+			"hint": "Les branches issues d'un même nœud se partagent toutes les issues possibles."
+		},
+		{
+			"statement": "Dans un arbre pondéré à deux niveaux, la somme de toutes les probabilités portées par les branches du deuxième niveau vaut $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : la somme vaut $1$ **nœud par nœud**. Avec deux nœuds au deuxième niveau, la somme de toutes ces branches vaut $2$."
+				]
+			},
+			"hint": "Regarde un arbre avec deux nœuds au deuxième niveau."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:?\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nQuelle probabilité porte la branche qui va de $A$ à $\\overline{B}$ ? Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != b", "b != 5", "a*(10-b) != 10*b"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-b/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:b/10}}",
+							"message": "Tu as recopié la branche voisine : les deux branches issues de $A$ ont pour somme $1$.",
+							"label": "Branche voisine recopiée"
+						},
+						{
+							"answer": "{{eval:1-a/10}}",
+							"message": "Tu as appliqué la règle au premier nœud : la branche cherchée part de $A$.",
+							"label": "Mauvais nœud"
+						},
+						{
+							"answer": "{{eval:a*(10-b)/100}}",
+							"message": "Tu as calculé la probabilité d'un chemin : on demande seulement ce que porte la branche.",
+							"label": "Chemin au lieu de branche"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les branches issues de $A$ ont pour somme $1$ : la branche cherchée porte $1-{{eval:b/10;d}}={{eval:1-b/10;d}}$."
+				]
+			},
+			"hint": "Les branches issues d'un même nœud se partagent toutes les issues possibles."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "0,7",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : branche voisine",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la branche voisine : les deux branches issues de $A$ ont pour somme $1$."
+			}
+		},
+		{
+			"description": "Erreur : mauvais nœud",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as appliqué la règle au premier nœud : la branche cherchée part de $A$."
+			}
+		},
+		{
+			"description": "Erreur : chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "6"
+			},
+			"answers": ["0{,}28"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as calculé la probabilité d'un chemin : on demande seulement ce que porte la branche."
+			}
+		}
+	]
+}

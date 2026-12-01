@@ -1,0 +1,40 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-390"
+	},
+	"title": "Cours : énoncer la définition de la probabilité conditionnelle",
+	"description": "Carte de cours : définition de P_A(B)",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la définition de la probabilité de $B$ sachant $A$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. La **probabilité de $B$ sachant $A$** est\n\n$$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}.$$\n\nC'est la probabilité que $B$ soit réalisé quand on sait que $A$ l'est."
+				]
+			},
+			"hint": "Pense à la condition sur $A$, puis à la formule avec $A\\cap B$."
+		},
+		{
+			"statement": "Que signifie la notation $P_A(B)$, et comment la calcule-t-on ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. La **probabilité de $B$ sachant $A$** est\n\n$$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}.$$\n\nC'est la probabilité que $B$ soit réalisé quand on sait que $A$ l'est."
+				]
+			},
+			"hint": "Dis d'abord quel évènement est supposé réalisé."
+		}
+	],
+	"testSpecs": []
+}

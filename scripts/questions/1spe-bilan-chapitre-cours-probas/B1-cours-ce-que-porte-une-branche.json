@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-398"
+	},
+	"title": "Cours : ce que porte une branche d'un arbre pondéré",
+	"description": "Question de cours : probabilité portée par une branche",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nLe nombre ${{eval:b/10;d}}$, porté par la branche qui va de $A$ à $B$, est :\n\n```choix\n- $P_A(B)$\n- $P(A\\cap B)$\n- $P(B)$\n- $P_B(A)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une branche du deuxième niveau qui part de $A$ porte une probabilité **sachant $A$** : ${{eval:b/10;d}}=P_A(B)$."
+				]
+			},
+			"hint": "Une branche qui part de la racine porte une probabilité « simple » ; une branche du deuxième niveau porte une probabilité sachant l'évènement d'où elle part."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nLe nombre ${{eval:a/10;d}}$, porté par la branche qui va de la racine à $A$, est :\n\n```choix\n- $P(A)$\n- $P_A(B)$\n- $P(A\\cap B)$\n- $P_B(A)$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une branche qui part de la racine porte la probabilité de l'évènement auquel elle mène : ${{eval:a/10;d}}=P(A)$."
+				]
+			},
+			"hint": "Une branche qui part de la racine porte une probabilité « simple » ; une branche du deuxième niveau porte une probabilité sachant l'évènement d'où elle part."
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  B:0.{{c}}\n  \\overline{B}:0.{{eval:10-c}}\n```\n\nLe nombre ${{eval:1-c/10;d}}$, porté par la branche qui va de $\\overline{A}$ à $\\overline{B}$, est :\n\n```choix\n- $P_{\\overline{A}}(\\overline{B})$\n- $P(\\overline{A}\\cap\\overline{B})$\n- $P(\\overline{B})$\n- $P_{\\overline{B}}(\\overline{A})$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Cette branche part de $\\overline{A}$ : elle porte la probabilité de $\\overline{B}$ **sachant $\\overline{A}$**."
+				]
+			},
+			"hint": "Une branche qui part de la racine porte une probabilité « simple » ; une branche du deuxième niveau porte une probabilité sachant l'évènement d'où elle part."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "P_A(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(B)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inversée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P(A)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : conditionnelle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inversée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P_Ā(B̄)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : intersection",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : P(B̄)",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inversée",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

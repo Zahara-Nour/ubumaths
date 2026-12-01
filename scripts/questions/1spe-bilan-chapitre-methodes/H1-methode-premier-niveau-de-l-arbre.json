@@ -1,0 +1,255 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > arbres pondérés",
+		"point": "2-393"
+	},
+	"title": "Méthode : d'un énoncé à l'arbre, quel premier niveau ?",
+	"description": "Choisir l'évènement du premier niveau d'un arbre pondéré d'après les données de l'énoncé.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une usine fabrique des pièces sur deux machines $A$ et $B$. La machine $A$ fabrique ${{x}}\\,\\%$ des pièces. ${{y}}\\,\\%$ des pièces fabriquées par $A$ sont défectueuses, et ${{z}}\\,\\%$ de celles fabriquées par $B$. On note $D$ l'évènement « la pièce est défectueuse ».\n\nPour représenter la situation par un arbre pondéré, que place-t-on au premier niveau ?\n\n```choix\n- La machine ($A$ ou $B$) : l'énoncé donne $P(A)$ sans condition.\n- L'état de la pièce ($D$ ou $\\overline{D}$) : c'est ce qui intéresse l'usine.\n- Peu importe : les deux arbres se remplissent avec les données de l'énoncé.\n- La machine, car l'énoncé en parle en premier.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "30..70"
+				},
+				{
+					"name": "y",
+					"expression": "2..6"
+				},
+				{
+					"name": "z",
+					"expression": "2..6"
+				}
+			],
+			"conditions": ["y != z"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'énoncé donne $P(A)={{eval:x/100;d}}$, puis $P_A(D)$ et $P_B(D)$ : les probabilités de $D$ sont données **sachant** la machine.",
+					"La machine va donc au premier niveau, et $D$ au second. L'autre arbre demanderait $P(D)$, que l'énoncé ne donne pas."
+				]
+			},
+			"hint": "Au premier niveau, on place l'évènement dont l'énoncé donne la probabilité **sans condition** ; au second, les probabilités « parmi… »."
+		},
+		{
+			"statement": "Une usine fabrique des pièces sur deux machines $A$ et $B$. ${{x}}\\,\\%$ des pièces sont défectueuses. Parmi les pièces défectueuses, ${{y}}\\,\\%$ viennent de la machine $A$ ; parmi les pièces sans défaut, ${{z}}\\,\\%$ viennent de $A$. On note $D$ l'évènement « la pièce est défectueuse ».\n\nPour représenter la situation par un arbre pondéré, que place-t-on au premier niveau ?\n\n```choix\n- L'état de la pièce ($D$ ou $\\overline{D}$) : l'énoncé donne $P(D)$ sans condition.\n- La machine ($A$ ou $B$) : la pièce est fabriquée avant d'être contrôlée.\n- La machine ($A$ ou $B$) : on cherche souvent $P(A)$.\n- Peu importe : les deux arbres se remplissent avec les données de l'énoncé.\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "3..9"
+				},
+				{
+					"name": "y",
+					"expression": "55..80"
+				},
+				{
+					"name": "z",
+					"expression": "35..50"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L'énoncé donne $P(D)={{eval:x/100;d}}$, puis $P_D(A)$ et $P_{\\overline{D}}(A)$ : les probabilités de $A$ sont données **sachant** l'état de la pièce.",
+					"L'état de la pièce va donc au premier niveau, même si la fabrication vient avant le contrôle : l'arbre suit les données, pas l'ordre chronologique."
+				]
+			},
+			"hint": "Au premier niveau, on place l'évènement dont l'énoncé donne la probabilité **sans condition** ; au second, les probabilités « parmi… »."
+		},
+		{
+			"statement": "Une urne contient ${{r}}$ boules rouges et ${{n}}$ boules noires. On tire une boule au hasard, on ne la remet pas, puis on tire une deuxième boule.\n\nPour représenter cette expérience par un arbre pondéré, que place-t-on au premier niveau ?\n\n```choix\n- La couleur de la première boule.\n- La couleur de la deuxième boule.\n- La couleur la plus fréquente dans l'urne.\n- Peu importe : les deux tirages ont les mêmes probabilités.\n```",
+			"variables": [
+				{
+					"name": "r",
+					"expression": "3..6"
+				},
+				{
+					"name": "n",
+					"expression": "2..5"
+				}
+			],
+			"conditions": ["r != n"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On connaît les probabilités du premier tirage sans condition : $\\dfrac{ {{r}} }{ {{eval:r+n}} }$ pour rouge.",
+					"Celles du deuxième tirage dépendent de la première boule (elle n'est pas remise) : elles vont au second niveau."
+				]
+			},
+			"hint": "De quel tirage connaît-on les probabilités sans rien savoir d'autre ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"x": "60",
+				"y": "3",
+				"z": "5"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "70",
+				"z": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "70",
+				"z": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "70",
+				"z": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"x": "5",
+				"y": "70",
+				"z": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"n": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"n": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"n": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"r": "4",
+				"n": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

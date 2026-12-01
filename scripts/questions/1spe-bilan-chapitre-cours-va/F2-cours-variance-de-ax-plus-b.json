@@ -1,0 +1,226 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > variance et écart-type",
+		"point": "1SPE-350"
+	},
+	"title": "Cours : variance et écart type de aX + b",
+	"description": "V(aX + b) = a²V(X), σ(aX + b) = |a|σ(X)",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $X$ une variable aléatoire, $a$ et $b$ deux réels. $V(aX+b)$ est égale à :\n\n```choix\n- $a^2V(X)$\n- $aV(X)+b$\n- $a^2V(X)+b$\n- $aV(X)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(aX+b)=a^2V(X)$ : la constante $b$ décale les valeurs sans changer leur dispersion, et les écarts sont multipliés par $a$, leurs carrés par $a^2$."
+				]
+			},
+			"hint": "Ajouter $b$ décale toutes les valeurs sans les écarter ; multiplier par $a$ multiplie les écarts par $|a|$."
+		},
+		{
+			"statement": "Soit $X$ une variable aléatoire, $a$ et $b$ deux réels. $\\sigma(aX+b)$ est égal à :\n\n```choix\n- $|a|\\,\\sigma(X)$\n- $a^2\\sigma(X)$\n- $a\\sigma(X)+b$\n- $|a|\\,\\sigma(X)+b$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["$\\sigma(aX+b)=\\sqrt{V(aX+b)}=\\sqrt{a^2V(X)}=|a|\\,\\sigma(X)$."]
+			},
+			"hint": "Ajouter $b$ décale toutes les valeurs sans les écarter ; multiplier par $a$ multiplie les écarts par $|a|$."
+		},
+		{
+			"statement": "Une variable aléatoire $X$ a pour variance $V(X)={{v}}$. On pose $Y={{a}}X+{{b}}$.\n\nCalcule $V(Y)$.\n\n$V(Y)=?$",
+			"variables": [
+				{
+					"name": "v",
+					"expression": "2..9"
+				},
+				{
+					"name": "a",
+					"expression": "2..4"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["b != a*v*(a-1)"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a^2*v}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a*v}}",
+							"message": "Tu as multiplié par le coefficient : la variance se multiplie par son carré.",
+							"label": "Coefficient non élevé au carré"
+						},
+						{
+							"answer": "{{eval:a^2*v+b}}",
+							"message": "Ajouter une constante ne change pas la dispersion : elle ne compte pas.",
+							"label": "Constante ajoutée"
+						},
+						{
+							"answer": "{{eval:a*v+b}}",
+							"message": "La variance se multiplie par le carré du coefficient, et la constante ne compte pas.",
+							"label": "Formule de l'espérance"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$V(Y)=V({{a}}X+{{b}})={{a}}^2\\times V(X)={{eval:a^2}}\\times{{v}}=\\textcolor{{{color:primary.0}}}{ {{eval:a^2*v}} }$."
+				]
+			},
+			"hint": "Ajouter $b$ décale toutes les valeurs sans les écarter ; multiplier par $a$ multiplie les écarts par $|a|$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a²V(X)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : linéaire",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : sans carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "|a|σ(X)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : linéaire",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : constante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["12"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : sans carré",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié par le coefficient : la variance se multiplie par son carré."
+			}
+		},
+		{
+			"description": "Erreur prévue : constante",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["17"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ajouter une constante ne change pas la dispersion : elle ne compte pas."
+			}
+		},
+		{
+			"description": "Erreur prévue : formule de l'espérance",
+			"variationIndex": 2,
+			"variables": {
+				"v": "3",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["11"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La variance se multiplie par le carré du coefficient, et la constante ne compte pas."
+			}
+		}
+	]
+}

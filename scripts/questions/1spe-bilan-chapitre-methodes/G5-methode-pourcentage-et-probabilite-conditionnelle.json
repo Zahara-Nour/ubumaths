@@ -1,0 +1,277 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles",
+		"point": "2-395"
+	},
+	"title": "Méthode : un pourcentage, quelle probabilité ?",
+	"description": "Traduire « x % des A sont B », « x % des adhérents sont A et B », « parmi les B » en P_A(B), P(A ∩ B) ou P_B(A).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des mineurs du club font de la compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_M(C)$\n- $P(M\\cap C)$\n- $P_C(M)$\n- $P(C)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« des mineurs » : le groupe de référence est celui des mineurs, la condition est $M$. C'est $P_M(C)$."
+				]
+			},
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle."
+		},
+		{
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des adhérents du club sont des mineurs qui font de la compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P(M\\cap C)$\n- $P_M(C)$\n- $P_C(M)$\n- $P(M)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« des adhérents du club » : le groupe de référence est tout le club. L'adhérent est mineur **et** fait de la compétition : c'est $P(M\\cap C)$."
+				]
+			},
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle."
+		},
+		{
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\nParmi les adhérents qui font de la compétition, ${{x}}\\,\\%$ sont mineurs. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_C(M)$\n- $P_M(C)$\n- $P(M\\cap C)$\n- $P(M)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"« Parmi les adhérents qui font de la compétition » : la condition est $C$. C'est $P_C(M)$."
+				]
+			},
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle."
+		},
+		{
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des adultes du club ne font pas de compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_{\\overline{M}}(\\overline{C})$\n- $P(\\overline{M}\\cap\\overline{C})$\n- $P_{\\overline{C}}(\\overline{M})$\n- $P_M(\\overline{C})$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "40..80"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les adultes sont les adhérents non mineurs : la condition est $\\overline{M}$. Ils ne font pas de compétition : c'est $P_{\\overline{M}}(\\overline{C})$."
+				]
+			},
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"x": "40"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {
+				"x": "12"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"x": "12"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"x": "12"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"x": "12"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"x": "25"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"x": "25"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"x": "25"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"x": "25"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 3,
+			"variables": {
+				"x": "70"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {
+				"x": "70"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {
+				"x": "70"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {
+				"x": "70"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > espérance",
+		"point": "1SPE-349"
+	},
+	"title": "Cours : définition de l'espérance (carte)",
+	"description": "Carte de cours : formule et sens de l'espérance",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Donne la définition de l'espérance $E(X)$ d'une variable aléatoire $X$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ prend les valeurs $x_1$, $x_2$, …, $x_n$, son **espérance** est\n\n$$E(X)=x_1P(X=x_1)+x_2P(X=x_2)+\\cdots+x_nP(X=x_n)=\\sum_{i=1}^{n}x_i\\,P(X=x_i).$$",
+					"C'est la moyenne des valeurs de $X$ pondérées par leurs probabilités : sur un grand nombre de répétitions de l'expérience, la moyenne des valeurs obtenues est proche de $E(X)$."
+				]
+			},
+			"hint": "L'espérance est une moyenne des valeurs, chacune pondérée par sa probabilité."
+		},
+		{
+			"statement": "Comment calcule-t-on l'espérance d'une variable aléatoire à partir de sa loi ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Si $X$ prend les valeurs $x_1$, $x_2$, …, $x_n$, son **espérance** est\n\n$$E(X)=x_1P(X=x_1)+x_2P(X=x_2)+\\cdots+x_nP(X=x_n)=\\sum_{i=1}^{n}x_i\\,P(X=x_i).$$",
+					"C'est la moyenne des valeurs de $X$ pondérées par leurs probabilités : sur un grand nombre de répétitions de l'expérience, la moyenne des valeurs obtenues est proche de $E(X)$."
+				]
+			},
+			"hint": "L'espérance est une moyenne des valeurs, chacune pondérée par sa probabilité."
+		}
+	],
+	"testSpecs": []
+}

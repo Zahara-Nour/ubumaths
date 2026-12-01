@@ -1,0 +1,170 @@
+{
+	"rangement": {
+		"noeud": "Statistiques > Échantillonnage > fluctuation",
+		"point": "1SPE-365"
+	},
+	"title": "Simuler N échantillons : moyenne à moins de 2σ/√n de l'espérance",
+	"description": "Lire un programme qui simule N échantillons de taille n, écrire le test |m − μ| ⩽ 2σ/√n en Python, interpréter la proportion obtenue (≈ 0,95).",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 240,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction `X()` ci-dessous simule une variable aléatoire $X$ qui vaut $1$ avec la probabilité ${{eval:p/10;d}}$ et $0$ sinon : son espérance est $\\mu={{eval:p/10;d}}$ et son écart type $\\sigma$.\n\n```python\nfrom random import random\nfrom math import sqrt\n\ndef X():\n    if random() < {{eval:p/10}}:\n        return 1\n    return 0\n\ndef proportion_proches(N, n, mu, sigma):\n    compte = 0\n    for i in range(N):\n        s = 0\n        for j in range(n):\n            s = s + X()\n        m = s / n\n        if abs(m - mu) <= 2 * sigma / sqrt(n):\n            compte = compte + 1\n    return compte / N\n```\n\nQue renvoie l'appel `proportion_proches(N, n, mu, sigma)` ?\n\n```choix\n- La proportion des $N$ échantillons de taille $n$ dont la moyenne $m$ vérifie $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt n}$.\n- Le nombre des $N$ échantillons dont la moyenne $m$ vérifie $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt n}$.\n- La moyenne d'un échantillon de taille $n$.\n- La proportion des valeurs simulées de $X$ égales à $\\mu$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..8"
+				}
+			],
+			"conditions": ["p != 5"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La boucle sur `i` simule $N$ échantillons ; pour chacun, la boucle sur `j` additionne $n$ valeurs de $X$ et `m = s / n` est la moyenne de l'échantillon.",
+					"`compte` compte les échantillons où $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt n}$, et `compte / N` en est la **proportion**."
+				]
+			},
+			"hint": "Suis les deux boucles : que représente `m` ? que compte `compte` ? par quoi est-il divisé ?"
+		},
+		{
+			"statement": "On simule des échantillons de taille $n$ d'une variable aléatoire d'espérance $\\mu$ et d'écart type $\\sigma$, et l'on note $m$ la moyenne d'un échantillon.\n\nÉcris la fonction `est_proche(m, mu, sigma, n)` qui renvoie `True` si $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt n}$, et `False` sinon.\n\n```python-a-ecrire\nfonction: est_proche\ndepart: |\n  from math import sqrt\n\n  def est_proche(m, mu, sigma, n):\n      ...\nsolution: |\n  from math import sqrt\n\n  def est_proche(m, mu, sigma, n):\n      return abs(m - mu) <= 2 * sigma / sqrt(n)\nessais: est_proche(0.52, 0.5, 0.5, 100) ; est_proche(0.62, 0.5, 0.5, 100) ; est_proche(3.4, 3.5, 1.7, 400) ; est_proche(-1, 0, 2, 16) ; est_proche(1.2, 0, 2, 16) ; est_proche(0.3, 0.5, 0.5, 100)\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"La distance entre $m$ et $\\mu$ s'écrit `abs(m - mu)`, et $\\dfrac{2\\sigma}{\\sqrt n}$ s'écrit `2 * sigma / sqrt(n)`.",
+					"La comparaison `abs(m - mu) <= 2 * sigma / sqrt(n)` vaut déjà `True` ou `False` : on la renvoie directement. Attention à l'inégalité **large** : avec `<`, `est_proche(-1, 0, 2, 16)` renverrait `False`."
+				]
+			},
+			"hint": "La distance entre deux nombres $a$ et $b$ est $|a-b|$, qui s'écrit `abs(a - b)` en Python."
+		},
+		{
+			"statement": "On a lancé `proportion_proches(1000, 100, mu, sigma)` pour une variable aléatoire d'espérance $\\mu$ et d'écart type $\\sigma$ : on a obtenu ${{eval:k/1000;d}}$.\n\nComment interpréter ce résultat ?\n\n```choix\n- Sur les $1\\,000$ échantillons de taille $100$, environ ${{eval:k/10;d}}\\,\\%$ ont une moyenne $m$ telle que $|m-\\mu|\\leqslant\\dfrac{2\\sigma}{\\sqrt{100}}$ : c'est proche de $95\\,\\%$, comme attendu.\n- La moyenne de chaque échantillon vaut environ ${{eval:k/1000;d}}$.\n- L'espérance $\\mu$ vaut environ ${{eval:k/1000;d}}$.\n- Environ ${{eval:k/10;d}}\\,\\%$ des valeurs simulées de $X$ sont égales à $\\mu$.\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "938..962"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"La fonction renvoie la proportion des échantillons dont la moyenne est à une distance de $\\mu$ au plus égale à $\\dfrac{2\\sigma}{\\sqrt n}$.",
+					"Pour des échantillons assez grands, cette proportion est en général proche de $0{,}95$."
+				]
+			},
+			"hint": "Que compte la fonction, et par quoi divise-t-elle ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"p": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Programme Python (compté juste d'office)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": [""],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {
+				"k": "951"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"k": "951"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"k": "951"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"k": "951"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

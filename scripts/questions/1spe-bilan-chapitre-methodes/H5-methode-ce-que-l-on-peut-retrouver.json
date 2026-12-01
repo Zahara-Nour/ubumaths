@@ -1,0 +1,177 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > probabilités totales",
+		"point": "1SPE-340"
+	},
+	"title": "Méthode : avec trois probabilités, que peut-on retrouver ?",
+	"description": "Utiliser la formule des probabilités totales comme une équation pour retrouver une probabilité manquante.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On connaît $P(A)$, $P_A(B)$ et $P(B)$, avec $0<P(A)<1$. Que peut-on retrouver, et comment ?\n\n```choix\n- $P_{\\overline{A}}(B)$, en résolvant $P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,x$ d'inconnue $x$.\n- $P_{\\overline{A}}(B)=1-P_A(B)$.\n- $P_{\\overline{A}}(B)=P(B)-P_A(B)$.\n- Rien : il manque une donnée.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans la formule des probabilités totales, $P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,P_{\\overline{A}}(B)$, tout est connu sauf $P_{\\overline{A}}(B)$ ($P(\\overline{A})=1-P(A)$).",
+					"On résout cette équation du premier degré. Attention : $1-P_A(B)=P_A(\\overline{B})$, pas $P_{\\overline{A}}(B)$."
+				]
+			},
+			"hint": "Écris la formule des probabilités totales et regarde quelle quantité y reste inconnue."
+		},
+		{
+			"statement": "On connaît $P_A(B)$, $P_{\\overline{A}}(B)$ et $P(B)$, avec $P_A(B)\\neq P_{\\overline{A}}(B)$. Que peut-on retrouver, et comment ?\n\n```choix\n- $P(A)$, en résolvant $P(B)=x\\,P_A(B)+(1-x)\\,P_{\\overline{A}}(B)$ d'inconnue $x$.\n- $P(A)=\\dfrac{P(B)}{P_A(B)}$.\n- $P(A)=P(B)\\times P_A(B)$.\n- Rien : il manque une donnée.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On note $x=P(A)$ ; alors $P(\\overline{A})=1-x$.",
+					"La formule des probabilités totales donne $P(B)=x\\,P_A(B)+(1-x)\\,P_{\\overline{A}}(B)$ : une équation d'inconnue $x$.",
+					"$\\dfrac{P(B)}{P_A(B)}$ oublie le chemin qui passe par $\\overline{A}$."
+				]
+			},
+			"hint": "Écris la formule des probabilités totales et regarde quelle quantité y reste inconnue."
+		},
+		{
+			"statement": "On connaît $P(A)$, $P_A(B)$ et $P_{\\overline{A}}(\\overline{B})$. Comment obtenir $P(B)$ ?\n\n```choix\n- $P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,\\left(1-P_{\\overline{A}}(\\overline{B})\\right)$\n- $P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,P_{\\overline{A}}(\\overline{B})$\n- $P(B)=P(A)\\,P_A(B)$\n- On ne peut pas : il manque $P_{\\overline{A}}(B)$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On complète d'abord l'arbre : $P_{\\overline{A}}(B)=1-P_{\\overline{A}}(\\overline{B})$ (branches issues d'un même nœud).",
+					"Puis les probabilités totales : $P(B)=P(A)\\,P_A(B)+P(\\overline{A})\\,P_{\\overline{A}}(B)$."
+				]
+			},
+			"hint": "Complète d'abord l'arbre : quelle est la somme des probabilités des branches issues d'un même nœud ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne démarche",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

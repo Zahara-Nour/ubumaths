@@ -1,0 +1,189 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Probabilités conditionnelles > indépendance",
+		"point": "1SPE-336"
+	},
+	"title": "Cours : l'indépendance en mots",
+	"description": "Question de cours : P_A(B) = P(B), dire l'indépendance en mots",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. Dire que $A$ et $B$ sont indépendants signifie que :\n\n```choix\n- savoir que $A$ est réalisé ne change pas la probabilité de $B$\n- $A$ et $B$ ne peuvent pas être réalisés en même temps\n- si $A$ est réalisé, alors $B$ est réalisé\n- $A$ et $B$ ont la même probabilité\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Indépendants : $P_A(B)=P(B)$, l'information « $A$ est réalisé » ne change rien à la probabilité de $B$."
+				]
+			},
+			"hint": "Compare la probabilité de $B$ quand on sait que $A$ est réalisé et sans rien savoir."
+		},
+		{
+			"statement": "Soit $A$ et $B$ deux évènements, avec $P(A)\\neq0$. $A$ et $B$ sont indépendants si et seulement si :\n\n```choix\n- $P_A(B)=P(B)$\n- $P_A(B)=P(A)$\n- $P_A(B)=0$\n- $P(A)=P(B)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$ est égal à $P(B)$ exactement quand $P(A\\cap B)=P(A)\\times P(B)$."
+				]
+			},
+			"hint": "Compare la probabilité de $B$ quand on sait que $A$ est réalisé et sans rien savoir."
+		},
+		{
+			"statement": "Dans un lycée, ${{p}}0\\,\\%$ des élèves sont demi-pensionnaires, et ${{p}}0\\,\\%$ des filles sont demi-pensionnaires. On choisit un élève au hasard ; $F$ est l'évènement « c'est une fille », $D$ « il est demi-pensionnaire ». Que peut-on dire de $F$ et $D$ ?\n\n```choix\n- $F$ et $D$ sont indépendants, car $P_F(D)=P(D)$\n- $F$ et $D$ sont incompatibles\n- on ne peut rien dire sans connaître la proportion de filles\n- $F$ et $D$ sont indépendants, car $P(F)=P(D)$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..8"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(D)={{eval:p/10;d}}$ et $P_F(D)={{eval:p/10;d}}$ : savoir que l'élève est une fille ne change pas la probabilité d'être demi-pensionnaire."
+				]
+			},
+			"hint": "Compare la probabilité de $B$ quand on sait que $A$ est réalisé et sans rien savoir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "en mots",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : implication",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : même probabilité",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "P_A(B) = P(B)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : P(A)",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nulle",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mêmes probabilités",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "indépendants",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : incompatibles",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : rien",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise raison",
+			"variationIndex": 2,
+			"variables": {
+				"p": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

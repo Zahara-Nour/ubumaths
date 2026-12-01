@@ -1,0 +1,207 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > loi d'une variable aléatoire",
+		"point": "1SPE-348"
+	},
+	"title": "Cours : la somme des probabilités d'une loi vaut 1",
+	"description": "La somme des probabilités d'une loi vaut 1 ; probabilité manquante",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "$X$ prend les valeurs $x_1$, $x_2$, …, $x_n$. Alors $P(X=x_1)+P(X=x_2)+\\cdots+P(X=x_n)=1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : les évènements $\\{X=x_1\\}$, …, $\\{X=x_n\\}$ se partagent toutes les issues, la somme de leurs probabilités vaut $1$."
+				]
+			},
+			"hint": "Les évènements $\\{X=x_i\\}$ recouvrent-ils toutes les issues ?"
+		},
+		{
+			"statement": "La loi de probabilité d'une variable aléatoire $X$ est donnée par le tableau suivant.\n\n| $x_i$ | ${{x1}}$ | ${{x2}}$ | ${{x3}}$ |\n|---|---|---|---|\n| $P(X=x_i)$ | ${{eval:a/10;d}}$ | ${{eval:b/10;d}}$ | $p$ |\n\nCalcule $p$. Réponds par un nombre entier ou décimal.\n\n$p=?$",
+			"variables": [
+				{
+					"name": "x1",
+					"expression": "-3..0"
+				},
+				{
+					"name": "x2",
+					"expression": "1..4"
+				},
+				{
+					"name": "x3",
+					"expression": "5..9"
+				},
+				{
+					"name": "a",
+					"expression": "1..7"
+				},
+				{
+					"name": "b",
+					"expression": "1..7"
+				}
+			],
+			"conditions": ["a+b <= 9", "a+b != 5", "2*a+b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(10-a-b)/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(a+b)/10}}",
+							"message": "Tu as additionné les deux probabilités connues : il faut encore retirer cette somme de $1$.",
+							"label": "Somme des probabilités connues"
+						},
+						{
+							"answer": "{{eval:(10-a)/10}}",
+							"message": "Tu n'as retiré de $1$ qu'une des deux probabilités connues.",
+							"label": "Une seule probabilité retirée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"La somme des probabilités de la loi vaut $1$ : ${{eval:a/10;d}}+{{eval:b/10;d}}+p=1$.",
+					"Donc $p=1-{{eval:a/10;d}}-{{eval:b/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:(10-a-b)/10;d}} }$."
+				]
+			},
+			"hint": "Que vaut la somme de toutes les probabilités d'une loi ?"
+		},
+		{
+			"statement": "Une des probabilités de la loi d'une variable aléatoire peut être négative.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : une probabilité est toujours comprise entre $0$ et $1$. Ce sont les **valeurs** $x_i$ qui peuvent être négatives."
+				]
+			},
+			"hint": "Une probabilité est-elle un nombre quelconque ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse juste",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-1",
+				"x2": "2",
+				"x3": "6",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur prévue : somme",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-1",
+				"x2": "2",
+				"x3": "6",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités connues : il faut encore retirer cette somme de $1$."
+			}
+		},
+		{
+			"description": "Erreur prévue : une seule",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-1",
+				"x2": "2",
+				"x3": "6",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["0{,}8"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as retiré de $1$ qu'une des deux probabilités connues."
+			}
+		},
+		{
+			"description": "Fraction 3/10",
+			"variationIndex": 1,
+			"variables": {
+				"x1": "-1",
+				"x2": "2",
+				"x3": "6",
+				"a": "2",
+				"b": "5"
+			},
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

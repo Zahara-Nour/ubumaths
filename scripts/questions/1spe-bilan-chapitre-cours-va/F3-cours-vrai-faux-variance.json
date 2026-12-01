@@ -1,0 +1,191 @@
+{
+	"rangement": {
+		"noeud": "Probabilités > Variables aléatoires > variance et écart-type",
+		"point": "1SPE-350"
+	},
+	"title": "Cours : vrai ou faux sur la variance et l'écart type",
+	"description": "Signe, unité et sens de la variance et de l'écart type",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une variance est toujours positive ou nulle.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : c'est une moyenne de carrés, $V(X)=E\\left((X-E(X))^2\\right)$."
+				]
+			},
+			"hint": "$V(X)=E\\left((X-E(X))^2\\right)$ est une moyenne de carrés d'écarts, et $\\sigma(X)=\\sqrt{V(X)}$."
+		},
+		{
+			"statement": "Si $X$ est une durée en minutes, $\\sigma(X)$ s'exprime en minutes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : l'écart type est la racine carrée de la variance, il a l'unité de $X$."
+				]
+			},
+			"hint": "$V(X)=E\\left((X-E(X))^2\\right)$ est une moyenne de carrés d'écarts, et $\\sigma(X)=\\sqrt{V(X)}$."
+		},
+		{
+			"statement": "Si $X$ est une durée en minutes, $V(X)$ s'exprime en minutes.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : la variance est une moyenne de **carrés** d'écarts, elle s'exprime en minutes au carré. C'est l'écart type qui s'exprime en minutes."
+				]
+			},
+			"hint": "$V(X)=E\\left((X-E(X))^2\\right)$ est une moyenne de carrés d'écarts, et $\\sigma(X)=\\sqrt{V(X)}$."
+		},
+		{
+			"statement": "Si $X$ prend toujours la même valeur, alors $V(X)=0$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $X$ est alors toujours égale à son espérance, tous les écarts sont nuls."
+				]
+			},
+			"hint": "$V(X)=E\\left((X-E(X))^2\\right)$ est une moyenne de carrés d'écarts, et $\\sigma(X)=\\sqrt{V(X)}$."
+		},
+		{
+			"statement": "Si $V(X)=4$, alors $\\sigma(X)=16$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}} : $\\sigma(X)=\\sqrt{V(X)}=\\sqrt{4}=2$."]
+			},
+			"hint": "$V(X)=E\\left((X-E(X))^2\\right)$ est une moyenne de carrés d'écarts, et $\\sigma(X)=\\sqrt{V(X)}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 4,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
