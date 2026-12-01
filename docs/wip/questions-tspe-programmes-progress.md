@@ -9,14 +9,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3547 et le `db:migrate` du lot 3._
+_Mis à jour le 2026-12-01, après la publication du lot 3._
 
-- **État** : lots 1 et 2 publiés ; lot 3 (intégration, 7 modèles) rangé en prod, en brouillon (§ 6 ter). Reste
-  ensuite le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
-- **Prochaine action** : relecture du lot 3 par David (`/dev/modeles?statut=draft&titre=Python`, seuls brouillons
-  « Python » en prod : les 7 du lot) ; puis garde des niveaux, `publier-lot.ts` (simulation, puis `--publier` par
-  David), vérifier les 7 `published`.
-- **En attente de David** : la relecture du lot 3.
+- **État** : lots 1, 2 et 3 publiés (§ 6 ter). Reste le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
+- **Prochaine action** : lot 4 — relire § 2-3 (D1, D2) et la liste des points, niveaux des modèles « lire » en
+  prod, script du lot dans `docs/wip/questions-tspe-programmes/`, même démarche que le lot 3 (§ 6).
+- **En attente de David** : rien.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
   (ignoré par git), serveur de dev lancé à la main, port libre ≥ 5178 ; variable affichée en dénominateur : jamais
@@ -237,3 +235,6 @@ près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou
 Mergée (#3547) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
 (`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (450, 474, 498, 499,
 500, 610, 611), `updated_at` inchangé.
+
+Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2889 modèles tagués, aucun niveau manquant) ;
+`publier-lot.ts` en simulation (7/7), publié par David ; vérifié : les 7 `published`.
