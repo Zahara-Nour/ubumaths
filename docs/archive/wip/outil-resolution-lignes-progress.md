@@ -1,21 +1,17 @@
 ---
 title: Lot d'outils resolution-lignes (outil 89)
 date: 2026-12-01
-status: outil 89 codé, revue en cours, PR à ouvrir
+status: lot clos, outil 89 livré (#3563, 2026-12-01)
 ---
 
 # Lot `resolution-lignes` — outil 89
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, outil 89 codé et revu, PR ouverte._
+_Mis à jour le 2026-12-01, après #3563._
 
-- **État** : phase 0 validée (David : « je te suis » = les 4 recommandations), outil 89 codé,
-  tests verts, rendu vu · **Prochaine action** : `pnpm pr:merger` de la PR, puis
-  outil 89 au § 4 « Livré » d'`outils-manquants.md` et clore le lot · **En attente de David** : rien · **Pièges en cours** : `solveInequality` sans
-  repli numérique rend `partial` même pour `-2x ⩾ 6` (le laisser par défaut) ; après
-  `insert('\text{ ou }')` le curseur restait en mode texte (corrigé : `switchMode math`) ·
-  **Worktree / branche** : `../ubumaths-wt-outil-resolution-lignes`, `feat/outil-resolution-lignes`
+- **État** : lot clos, outil 89 livré (#3563), journal archivé · **Prochaine action** : aucune ·
+  **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Le lot
 
