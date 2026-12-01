@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'src/lib/atelier/**'
+  - 'src/lib/object-memory/**'
   - 'src/lib/components/atelier/**'
   - src/lib/mathAST/cli/web/web-repl-engine.ts
   - 'src/routes/(public)/atelier/**'
@@ -71,7 +72,7 @@ Ceux du code et de l'interface :
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/atelier/types.ts`                  | Les six types d'objets, `ObjectStatus`, `CurveDisplay`, `SequenceDisplay`, plafonds D8, gardes de type                                                                                                                     |
 | `src/lib/atelier/geometry.ts`               | Points et courbes (v2) : couple découpé, forme d'une équation, messages, refus d'un point cité (P9)                                                                                                                        |
-| `src/lib/atelier/atelier.svelte.ts`         | **La classe `Atelier`** : création, renommage, mise à jour, suppression, états, `serialize`/`restore`                                                                                                                      |
+| `src/lib/atelier/atelier.svelte.ts`         | **La classe `Atelier`** : création, renommage, mise à jour, suppression, `serialize`/`restore` ; les états sont posés par sa mémoire des objets (ci-dessous)                                                               |
 | `src/lib/atelier/formula.ts`                | Les formules de la grille : lecture des références (`ω_k`), ordre de calcul, cycles, repli ≈, refus                                                                                                                        |
 | `src/lib/atelier/grid.ts`                   | La grille de la vue Données : adresses (`B3`), entrées d'une colonne nommée, répartition P2, plafonds                                                                                                                      |
 | `src/lib/atelier/grid-functions.ts`         | Les fonctions du tableur (SOMME, ARRONDI…) : appels, plages, calcul en arbre équilibré, aide de la barre                                                                                                                   |
@@ -176,6 +177,32 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/history-import.ts`  | Relecture d'un JSON exporté, validée par Zod et bornée (`readHistory`)                                                            |
 | `src/lib/atelier/atelier-file.ts`    | Enregistrer / Charger l'atelier entier dans un `.atelier.json` (`atelierFileToJson`, `readAtelierFile`)                           |
 | `src/lib/atelier/removal.ts`         | Les phrases de la suppression en cascade (`cascadeMessage`, `removedMessage`)                                                     |
+
+### La mémoire des objets — `src/lib/object-memory/`
+
+ADR [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) et
+[0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md) : ce qui articule les objets
+entre eux sort de la classe `Atelier` pour devenir un module commun, sans écran, que `pnpm math` et
+la calculatrice créeront aussi. Chantier `registre-reference`, étape A, **à comportement
+identique** ; la classe `Atelier` garde toutes ses méthodes et délègue.
+
+- `object-memory.ts`, classe `ObjectMemory` (TypeScript pur, aucun import de Svelte — gardé par
+  `__tests__/sans-ecran.test.ts`). Depuis A1 (2026-12-01) : les liens (`cited`, `#refsOf`,
+  `dependents`, `allDependents`, `citedNames`), la construction d'un objet (`build`), le recalcul
+  des états (`recomputeAll` et ses passes : `#shortcutKinds`, `#constructions`, `#measures`,
+  `#geometryWaits`, `#quantityChecks`, `#underivable`, `#sequenceChecks`, `#reciprocals`), les
+  ensembles à paramètre (`valuesOf`, `#parameterIntervalsNow`) et les mémos par révision (mesures,
+  arbres, constructions, angles, valeurs approchées).
+- **Le rangement est prêté par l'outil** (`ObjectStore` : `items` et `revision`). L'`Atelier` y
+  met son tableau `$state` et son compteur : la mémoire écrit `items[i] = …` sans savoir que le
+  tableau est réactif, et les cartes se mettent à jour comme avant. Mesuré avant / après sur la
+  figure de 24 objets : un cran de curseur 4,5 ms (node), 6,7 ms et 13,3 ms rendu compris
+  (Chromium, `banc-curseur.svelte.test.ts`) — identique.
+- **Encore dans `atelier.svelte.ts`** : créer, modifier, renommer, supprimer (A2), la grille (A3 —
+  la mémoire appelle `#recomputeGrid` en fin de recalcul, par le rappel donné à sa création), photo
+  et restauration (A4), l'affichage (A5). Les calculateurs voisins (`engine.ts`, `construction.ts`,
+  `measures.ts`, `reciprocal.ts`) reçoivent encore l'`Atelier` (`#host` de la mémoire) : ils
+  recevront la mémoire en A6.
 
 ### Composants — `src/lib/components/atelier/`
 
@@ -443,7 +470,7 @@ Le moteur de `.résoudre` reçoit les degrés tels quels : le registre les lit l
 `f(x) = cos(x°)` est acceptée — exacte, `cos(πx/180)`, et c'est l'arbre que trace le Graphe ; un
 angle BRUT écrit dans une fonction ou une suite (`f(x) = 2x°`, `x[°]`, `u(n) = n°`) est en erreur
 avec le message des mesures (« Une mesure d'angle est une grandeur… », `WRITTEN_ANGLE`,
-`atelier.svelte.ts`) — avant, `f(x) = x[°]` passait et `f(1)` répondait `(π/180) rad`.
+`object-memory.ts`) — avant, `f(x) = x[°]` passait et `f(1)` répondait `(π/180) rad`.
 `cos(60)` reste en radians ; le réglage « Angles » ne change pas. Revue (2026-10-19) : le `°` CIBLE
 d'une conversion ne se réécrit pas (`1[rad] en °` → `1 rad = (180/π)°`, `.convertir °`) ; une
 fraction de nombres le prend entière (`1/2°` = `(1/2)[°]`, comme `1/2 m`) ; la réponse met entre
@@ -1339,7 +1366,7 @@ construction (ils ne dépendent que de ce qui leur sert de clé) :
   qui rendent l'arbre lu tel quel quand il n'y a rien à remplacer ou à développer. Toute
   transformation fabrique un arbre neuf. Le gel (`deepFreeze`) n'a lieu qu'en développement et
   en test : en production, une écriture abîmerait le mémo en silence ;
-- **les noms cités** (`#refsOf`, `atelier.svelte.ts`) : par objet rangé (un `WeakMap`) et noms de
+- **les noms cités** (`#refsOf`, `object-memory.ts`) : par objet rangé (un `WeakMap`) et noms de
   fonctions — un objet rangé n'est jamais modifié sur place ;
 - **les liaisons** (`bindingsOf`, `engine.ts`) : un arbre substitué (une coordonnée, un rayon)
   ne reçoit que les définitions des noms qu'il peut citer, de proche en proche
@@ -3471,7 +3498,7 @@ Le mot doit exister dans le DSL (L2 : aucun mot inventé), et `dsl-builtins.md` 
 `persistence.ts` (et **incrémenter `ATELIER_STATE_VERSION`** si la forme rangée change), actions,
 carte, fusion — et la migration si un nom devient réservé (`migrateReservedNames`). Fait pour la
 v2 (`point`, `curve`, 2026-10-18) : `types.ts`, `names.ts` (`PREFERRED_NAMES`), `parse.ts`
-(`parseDefinition`), `atelier.svelte.ts` (`build`, `#cited`, plafond), `actions.ts` (`BY_KIND`),
+(`parseDefinition`), `object-memory.ts` (`build`, `cited`), `atelier.svelte.ts` (plafond), `actions.ts` (`BY_KIND`),
 `calcul.ts`, `persistence.ts`, `ObjectCard.svelte`, `ObjectPanel.svelte` ; les `Record` indexés
 par le type (`KIND_WORDS`, `KIND_NAMES`) sont signalés par le typecheck.
 
