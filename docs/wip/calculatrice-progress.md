@@ -8,9 +8,9 @@
 _Mis à jour le 2026-12-01, journal ouvert._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Trois choix tranchés (§ Décisions).
+  plein de choses à choisir ensemble »). Cinq choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois**, en commençant par « où vit la calculatrice ».
+  question à la fois** ; en cours : n° 2, son allure.
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
@@ -68,11 +68,14 @@ l'Atelier, pour des maths bien écrites.
    conditions ; seul défaut, un point isolé écrit `3 ≤ x ≤ 3` au lieu de `x = 3`. Rien à changer
    au registre ; l'écriture des réponses de `.résoudre` devient un contrat (dit à
    `registre-reference`).
+5. **Où elle vit : dans un modèle de question ET sur une page publique `/calculatrice`**, seulement
+   (« seulement a et b »). Dans une question, le prof l'active avec les fonctions de son choix
+   (bouton « Calculatrice » sous l'énoncé). La page publique sert les devoirs à la maison. Écartés :
+   un réglage « calculatrice autorisée » pour toute une série ou évaluation ; les fiches papier.
 
 ## Choix à faire (un par un, avec David)
 
-1. **Où vit la calculatrice** : modèle de question seulement ? page à elle (comme `/upsilon`) ?
-   évaluations, fiches ?
+1. ~~Où vit la calculatrice~~ → décision 5.
 2. **Son allure** : machine dessinée (écran + clavier, façon NumWorks) ou petite appli (champ,
    boutons, onglets) ? Sur téléphone ?
 3. **Applications façon NumWorks** (Calculs, Fonctions, Suites, Statistiques, Probabilités…) ou un
