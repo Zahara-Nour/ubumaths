@@ -42,11 +42,13 @@ const TEMPLATE = /[*<>{}[\]|]|\.\.\./;
 /** Commandes pnpm natives, qui ne sont pas des scripts de package.json. */
 const PNPM_BUILTINS = new Set([
 	'add',
+	'audit',
 	'dlx',
 	'exec',
 	'i',
 	'install',
 	'outdated',
+	'patch',
 	'remove',
 	'run',
 	'store',

@@ -1,25 +1,21 @@
 # Chantier « automatismes-lycee-evolutions » — automatismes officiels du lycée, bloc « évolutions et variations »
 
 > Troisième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)). Skill
 > `automatismes` ; idées reprises d'ailleurs : rubrique « Évolutions et variations » des automatismes de 1re
-> (codes `1A-E`, 22 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> (codes `1A-E`, 22 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3535._
+_Chantier clos le 2026-12-01 (lot publié, pas de fiche d'automatismes : choix de David)._
 
-- **État** : gros lot mergé (#3535, § 6) · **Prochaine action** : étape 6 de la skill `automatismes` : worktree
-  de rangement `../ubumaths-wt-automatismes-lycee-evolutions-rangement` sur `origin/main`, puis commande
-  `create-questions --dir /…-rangement/scripts/questions/automatismes-lycee-evolutions-neufs --publier` à David ;
-  publiés : migration de contenu (`migration-contenu.ts`) · **En attente de David** : 36abc642 v1 à v3 (taux sans %
-  refusé sans message) : ma reco = consigne `$?\,\%$` comme la v5, dans la PR du rangement · **Pièges en
-  cours** : aucun · **Worktree / branche** : aucun (celui de #3535 retiré).
+- **État** : clos ; journal archivé. Le correctif `cross-spawn` (après le 2026-12-02 04:00) a son propre journal :
+  [cross-spawn-audit-progress.md](../../../wip/cross-spawn-audit-progress.md).
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -87,3 +83,52 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   des copies « (essai) », retirées ensuite. Aperçus admin des 9 (`pnpm voir`) : 0 erreur de console hors
   analytics de Vercel, rendu lu (N1, N3, P5).
 - #3535 mergée le 2026-12-01 (CI verte).
+
+## 7. Prod et migrations (2026-12-01)
+
+- 36abc642 v1 à v3 (publiées) : consigne du taux `$?\,\%$` comme la v5, % sorti de la case et des specs (reco
+  validée par David, « je te suis ») ; `corriger_36abc642_v1_v3()` dans le script des publiés, idempotente.
+- David a lancé `create-questions --publier` (worktree de rangement) : 8dbdf966 N1, eb0a9cb2 N2, 2b2fe947 N3,
+  brouillons de 2de au niveau 1, vérifiés par MCP.
+- Nœuds (relevé MCP, ceux des publiés voisins) : N1 « Proportionnalité > Évolutions > variations en pourcentage »
+  (2-377) ; N2, N3 « … > évolutions successives et réciproque » (2-378). Niveaux suivants des nœuds (brouillons
+  compris) : N1 14, N2 12, N3 13 ; fichiers alignés.
+- Migrations : `20261201062427_…_neufs_rangement_tags` et `20261201062430_…_publies_contenu` (générées ; 7
+  variations ajoutées, 3 corrigées sur 36abc642), `20261201062445_…_niveaux` (à la main, d'après celle des
+  proportions). Test `questions-automatismes-lycee-evolutions-niveaux` : 7 verts ; rouge en posant `avant` au lieu
+  de `apres` (« lot incohérent : niveaux 0 sur 3 »), fichier restauré d'une copie. Tests des migrations générées :
+  verts.
+- `security-auditor` : 0 bloquant, 0 moyen. Mineurs laissés : contenu sans garde globale « 0 ou 6 présents » et
+  rangement sans `status = 'draft'` (migrations générées, état prod conforme) ; `set local lock_timeout` sans
+  effet sous `db push` (schéma déjà passé). 36abc642 : aucune réponse d'élève en prod ; une réponse enregistrée
+  garde son verdict, la correction ne vaut que pour les suivantes.
+- #3536 ouverte ; CI rouge sur « Security Audit » (cross-spawn 7.0.6 par `@vercel/functions` → `execa` 5, avis
+  critique paru le 2026-12-01, Windows seulement). 7.1.2 publiée le 2026-11-29 03:57, refusée par
+  `minimumReleaseAge` (3 jours) ; David : attendre (2026-12-01), pas d'exemption.
+- David (2026-12-01) : procédure générale des failles écrite (`docs/pratiques/failles-de-dependances.md`) et
+  règle 2 appliquée : avis ignoré par `auditConfig.ignoreGhsas`, daté (#3544).
+- #3544 (avis cross-spawn ignoré jusqu'au correctif, `docs/pratiques/failles-de-dependances.md`) mergée ; #3536
+  mergée le 2026-12-01 (CI verte). `db:migrate` : « inserted before » (une migration plus récente d'une autre
+  session) → `--dry-run --include-all` (nos 3 seules) puis `--include-all`. Vérifié par MCP : 8dbdf966 niveau 14,
+  eb0a9cb2 12, 2b2fe947 13, brouillons rangés et tagués 2-377 / 2-378 ; 6 publiés avec leurs variations ;
+  36abc642 v1 à v3 en `$?\,\%$`, réponse sans %. Réservations des 6 publiés levées.
+
+## 8. Relecture (2026-12-01)
+
+Adresses données à David (variations ajoutées en fin de chaque modèle) : brouillons et publiés de 2-377
+`/dev/modeles?point=2-377` (N1, c4372fd8, 1c443c35) ; de 2-378 `/dev/modeles?point=2-378` (N2, N3, 36abc642) ;
+`?titre=Augmentation et coefficient multiplicateur` (ccb51039), `?titre=Calculer un taux d'évolution entre deux
+valeurs` (60fbf773), `?titre=Coefficient multiplicateur réciproque` (7a763528).
+
+- David : « je valide » (2026-12-01) ; aucun verdict en base pour les 9 modèles.
+
+## 9. Publication (2026-12-01)
+
+- David a lancé `garde-niveaux-tags.ts`, `publier-lot.ts` (simulation) puis `--publier` : 8dbdf966, eb0a9cb2,
+  2b2fe947 `published` (niveaux 14, 12, 13), vérifié par MCP. Bloc « publiée » dans la table de répartition.
+
+## 10. Clôture (2026-12-01)
+
+- David : pas de fiche d'automatismes pour ce bloc ; go de clôture. Aucun cadrage nouveau à verser dans
+  `couvrir-un-niveau.md`. Journal, fiches et relevé archivés ici. Correctif `cross-spawn` repris dans
+  `docs/wip/cross-spawn-audit-progress.md`.

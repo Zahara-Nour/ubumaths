@@ -9,21 +9,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3539._
+_Mis à jour le 2026-12-01, après la publication du lot 3._
 
-- **État** : lots 1 et 2 publiés (§ 5 bis) ; lot 3 (intégration, 7 modèles) mergé (#3539, § 6), pas encore en
-  prod. Reste ensuite le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
-- **Prochaine action** : lot 3 en prod, même chaîne que le § 5 bis : worktree de rangement, David crée les
-  brouillons (`create-questions --publier`, `--dir` absolu de ce worktree), migration de rangement + tags, relecture,
-  publication.
-- **En attente de David** : création des brouillons du lot 3 ; avis sur les nœuds de 450 et 499 (notion du point,
-  comme D2, alors que les modèles « lire » sont sur une sous-notion : propriétés algébriques, aire algébrique).
+- **État** : lots 1, 2 et 3 publiés (§ 6 ter). Reste le lot 4 (probabilités : 513, 514, 515, 534, 624, 535, 536).
+- **Prochaine action** : lot 4 — relire § 2-3 (D1, D2) et la liste des points, niveaux des modèles « lire » en
+  prod, script du lot dans `docs/wip/questions-tspe-programmes/`, même démarche que le lot 3 (§ 6).
+- **En attente de David** : rien.
 - **Pièges en cours** : `exiger: boucle` refuse une liste en compréhension seule ; la case n'interdit ni `math.comb`
   ni `itertools` (Q3) ; essai Playwright de l'aperçu : spec, config et `cas.py` dans `.captures/<lot>/` du worktree
-  (ignoré par git), serveur de dev lancé à la main (le `webServer` de la config ne se lance pas depuis
-  `.captures/`), port libre ≥ 5178 ; variable affichée en dénominateur : jamais 1 ; `create-questions --publier`
-  écrit les `id` dans les fichiers du dépôt principal : les porter sur la branche de rangement, puis `git restore`
-  sur `main`.
+  (ignoré par git), serveur de dev lancé à la main, port libre ≥ 5178 ; variable affichée en dénominateur : jamais
+  1 ; `create-questions --publier` avec `--dir` absolu du worktree écrit les `id` dans le worktree ; le script du
+  lot prend son 1er argument pour dossier de sortie (`--help` crée un dossier `--help/`) ;
+  `check:migrations --pr` depuis le dépôt principal peut buter sur `FETCH_HEAD` : la lancer depuis le worktree.
 - **Worktree / branche** : aucun.
 
 ## 1. Relevé (prod, MCP lecture seule, 2026-12-01)
@@ -215,3 +212,29 @@ Vérifications :
   regardées : la capture « départ » est prise avant le rendu des formules (vides), celle d'après « Valider » les
   montre.
 - Mergé (#3539, revue : aucune, contenu).
+
+## 6 bis. Nœuds de 450 et 499 — D3 (David, 2026-12-01, « je te suis »)
+
+Chaque modèle « écrire » va sur le **même nœud que le modèle « lire »** de son point, pour que les deux se suivent au
+même endroit (D2 visait surtout « aucun nœud neuf ») : 450 Briggs → « Fonctions > Logarithmes > propriétés
+algébriques », 499 Monte-Carlo → « Intégration > Intégrale et aire > aire algébrique ». Tag inchangé (le point) ; la
+garde accepte un point posé sur la notion du nœud du modèle. Les 5 autres modèles du lot y sont déjà. À poser dans
+la PR de rangement (`rangement.noeud` des JSON 01 et 06, et le script du lot), avant de générer la migration.
+
+## 6 ter. Lot 3 en prod : brouillons et rangement (2026-12-01)
+
+D3 posé (JSON 01 et 06, script du lot ; le script régénère les mêmes fichiers, à prettier près). Brouillons créés par
+David le 2026-12-01 (`create-questions --publier`, `--dir` absolu du worktree de rangement) : a1d2cb60 (450),
+5dfda1d8 (474), 894e6a02 (498), 49aaf323 (610), 6d82f15f (611), dc5ae580 (499), 4f95bcc7 (500) ; relevés en prod
+(draft, sans nœud ni tag, `updated_at` = `created_at`). Migration générée
+`20261201082656_questions_tspe_programmes_3_rangement_tags` + fixture. Accès : personne de plus (brouillons).
+`migrations-rangement-tags` vert en local ; `security-auditor` : rien de bloquant (même SQL que le lot 2 aux données
+près, aucune règle d'accès, statut et `updated_at` inchangés, gardes tout-ou-rien, rollback juste ; prod lue :
+7 `draft` sans nœud ni tag, 450 et 499 posés sur la notion de leur nœud, les 5 autres sur la sous-notion).
+
+Mergée (#3547) ; `check:migrations --pr` vert ; seule migration en attente en prod au relevé. Jouée par David
+(`db:migrate`, 2026-12-01) ; vérifié en prod : 7 `draft`, chacun sur son nœud, un seul point (450, 474, 498, 499,
+500, 610, 611), `updated_at` inchangé.
+
+Relecture : David « je valide » (2026-12-01). Garde des niveaux verte (2889 modèles tagués, aucun niveau manquant) ;
+`publier-lot.ts` en simulation (7/7), publié par David ; vérifié : les 7 `published`.

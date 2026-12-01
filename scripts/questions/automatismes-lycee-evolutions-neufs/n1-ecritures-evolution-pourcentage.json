@@ -1,8 +1,13 @@
 {
+	"id": "8dbdf966-4bb8-4e7b-aac8-1333172cfb8f",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > variations en pourcentage",
+		"point": "2-377"
+	},
 	"title": "Reconnaître les calculs d'une évolution en pourcentage",
 	"description": "Cocher toutes les écritures qui donnent la valeur finale (ou initiale) après une hausse ou une baisse en pourcentage, sans les effectuer : P × 0,85, P × (1 − 15/100), P × 85/100, X ÷ 0,9, X × 100/90, contre le taux seul, le coefficient du mauvais sens ou l'évolution contraire.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 14,
 	"delay": 45,
 	"status": "draft",
 	"variations": [

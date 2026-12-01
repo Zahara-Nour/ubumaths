@@ -748,7 +748,7 @@ V500_LISTE = variation(
     'On met à jour `s` avant de la ranger dans la liste.')
 
 MODELES = [
-    modele('01-briggs', {'noeud': 'Fonctions > Logarithmes', 'point': 'TSPE-450'},
+    modele('01-briggs', {'noeud': 'Fonctions > Logarithmes > propriétés algébriques', 'point': 'TSPE-450'},
            'Programmer l\'algorithme de Briggs pour le logarithme en Python',
            'Écrire en Python l\'algorithme de Briggs : n racines carrées, précision eps, liste'
            ' des approximations de ln x',
@@ -777,7 +777,7 @@ MODELES = [
            'Écrire en Python la méthode des trapèzes : trapèze par trapèze, formule regroupée,'
            ' images calculées une seule fois',
            5, [V611_TRAPEZES, V611_REGROUPEE, V611_Y]),
-    modele('06-monte-carlo', {'noeud': 'Intégration > Intégrale et aire', 'point': 'TSPE-499'},
+    modele('06-monte-carlo', {'noeud': 'Intégration > Intégrale et aire > aire algébrique', 'point': 'TSPE-499'},
            'Programmer la méthode de Monte-Carlo pour une intégrale en Python',
            'Écrire en Python le comptage des points sous une courbe et l\'estimation d\'une'
            ' intégrale ou de pi',

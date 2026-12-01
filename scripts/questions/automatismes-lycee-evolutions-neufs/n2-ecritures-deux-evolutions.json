@@ -1,8 +1,13 @@
 {
+	"id": "eb0a9cb2-9fef-4a82-b6bc-e46650710da9",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
 	"title": "Reconnaître le calcul de deux évolutions successives",
 	"description": "Cocher toutes les écritures qui donnent le prix après deux évolutions successives : P × 1,2², P × 1,2 × 1,2, P × 1,44, contre les taux additionnés, le taux élevé au carré ou le coefficient du mauvais sens ; hausse puis baisse : P × 1,3 × 0,8 et sa valeur.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 12,
 	"delay": 45,
 	"status": "draft",
 	"variations": [

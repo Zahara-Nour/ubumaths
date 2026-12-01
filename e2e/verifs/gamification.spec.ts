@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { MATHOU_RACES } from '../../src/lib/components/mathoux/mathou-races';
 import { ADMIN, assertLocalServerEnv, login, PHONE, sql, TEACHER } from './helpers/carnet';
+import { decorHolds, staleDecorReason } from './helpers/decor-date';
 import { acquireLock, LOCK_WAIT_MAX_MS, releaseLock } from './helpers/verrou';
 
 /**
@@ -675,6 +676,23 @@ test.describe('Mathoux : fin de séance', () => {
 			awake = await sql<{ notion_id: string }>(
 				`select notion_id from student_mathoux where student_id = $1 and not asleep order by notion_id`,
 				[E12.id]
+			);
+			// Un Mathou s'endort quand ses points sont à réviser : l'activité du décor vieillit.
+			// Sauté seulement si la base le prouve (eleve12 n'a rien fait depuis un remplissage
+			// vieux de plus de 3 jours) ; sinon, moins de deux Mathoux éveillés reste rouge.
+			const stale =
+				awake.length < 2 &&
+				(await decorHolds(
+					`select coalesce(max(sa.created_at), '-infinity') < now() - interval '3 days'
+					    and min(u.created_at) < now() - interval '3 days' as ok
+					   from auth.users u left join skill_attempts sa on sa.student_id = u.id
+					  where u.email = 'eleve12@local.test'`
+				));
+			test.skip(
+				stale,
+				await staleDecorReason(
+					`eleve12 n'a plus que ${awake.length} Mathou(x) éveillé(s), sans activité depuis 3 jours`
+				)
 			);
 			expect(awake.length, 'eleve12 a au moins deux Mathoux éveillés').toBeGreaterThanOrEqual(2);
 			await sql(`delete from student_mathoux where student_id = $1 and notion_id = $2`, [

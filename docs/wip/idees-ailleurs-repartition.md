@@ -55,8 +55,8 @@ anciennes versions. Deux fichiers `1E11` ne figurent dans aucune rubrique : ils 
 | -------------------------------------------- | ----- | --------- | ---------------------------------------------------------- | -------------------------------- |
 | Calcul numérique et algébrique               | 1A-C  | 127       | publiée (2026-11-30), 2de, 1re et Tle d'un coup            | `automatismes-lycee-calcul`      |
 | Proportions et pourcentages                  | 1A-R  | 19        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-proportions` |
-| Évolutions et variations                     | 1A-E  | 22        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-evolutions`  |
-| Fonctions et représentations                 | 1A-F  | 58        | libre                                                      |                                  |
+| Évolutions et variations                     | 1A-E  | 22        | publiée (2026-12-01), 2de, 1re et Tle d'un coup            | `automatismes-lycee-evolutions`  |
+| Fonctions et représentations                 | 1A-F  | 58        | prise (2026-12-01), 2de, 1re et Tle d'un coup              | `automatismes-lycee-fonctions`   |
 | Géométrie                                    | 1A-G  | 29        | libre                                                      |                                  |
 | Statistiques                                 | 1A-S  | 36        | libre                                                      |                                  |
 | Probabilités                                 | 1A-P  | 27        | libre                                                      |                                  |
@@ -164,14 +164,8 @@ La première session qui prend un niveau liste son dossier dans la copie locale
 Une session qui ajoute des variations à un modèle publié le réserve ici, jusqu'à sa migration
 de contenu appliquée en prod.
 
-| Modèle (id court, titre)                                    | Session                         | Depuis     | Idées laissées par d'autres sessions |
-| ----------------------------------------------------------- | ------------------------------- | ---------- | ------------------------------------ |
-| `ccb51039` Augmentation et coefficient multiplicateur       | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
-| `c4372fd8` Appliquer une évolution en pourcentage           | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
-| `1c443c35` Retrouver la valeur initiale avant une évolution | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
-| `60fbf773` Calculer un taux d'évolution entre deux valeurs  | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
-| `36abc642` Composer deux évolutions successives             | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
-| `7a763528` Coefficient multiplicateur réciproque            | `automatismes-lycee-evolutions` | 2026-12-01 |                                      |
+| Modèle (id court, titre) | Session | Depuis | Idées laissées par d'autres sessions |
+| ------------------------ | ------- | ------ | ------------------------------------ |
 
 ## Idées en attente
 

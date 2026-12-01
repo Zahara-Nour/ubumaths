@@ -14,6 +14,7 @@ import {
 	isNavigationAbortNoise
 } from './helpers/pages';
 import { requiresParentalConsent } from '../../src/lib/utils/consent';
+import { decorHolds, staleDecorReason } from './helpers/decor-date';
 
 /**
  * Base locale remplie (`pnpm db:seed-riche`) — paquet 9 du tri
@@ -51,6 +52,21 @@ const ELEVE_MUET_NOM = /Capucine Fictivec|Élève 12/;
 /** « 1SPE 2 » : la classe de l'année, six élèves « Élève NN » */
 const CLASSE = '25f632f6-99a4-42ff-898a-fdb4d85ac487';
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
+/** Le tournoi du décor : en cours du remplissage − 10 jours au remplissage + 5 jours */
+const TOURNOI = 'Tournoi de démineur de novembre';
+const TOURNOI_EN_COURS = `select exists(select 1 from minesweeper_tournaments
+	where name = $1 and now() between start_date and end_date) as ok`;
+/** Le devoir de la dernière séance du décor, à rendre une semaine après le remplissage */
+const DEVOIR_A_VENIR = `select exists(select 1 from journal_entry_homework
+	where content like 'Fiche de révision à finir%' and due_date >= (now() at time zone 'Europe/Paris')::date) as ok`;
+/** « Fait cette semaine » : l'activité du décor date de la semaine du remplissage */
+const SEMAINE_DU_REMPLISSAGE = `select date_trunc('week', created_at at time zone 'Europe/Paris')
+	= date_trunc('week', now() at time zone 'Europe/Paris') as ok
+	from auth.users where email = 'eleve02@local.test'`;
+/** Un parent de la classe en attente, dont la confirmation n'a pas expiré (5 jours dans le décor) */
+const PARENT_EN_ATTENTE = `select exists(select 1 from parent_contacts pc
+	join class_members cs on cs.student_id = pc.student_id
+	where cs.class_id = $1 and pc.status = 'pending' and pc.confirm_expires_at > now()) as ok`;
 const WAIT = 30_000;
 /** Image absente en prod aussi (#3012) et cartes Mathémo (images statiques absentes, § Doutes) */
 const IMAGES_ABSENTES = /2048-bomb-3|mathemo-/;
@@ -521,6 +537,10 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 	});
 
 	test('#3011 : Cahier de texte — la semaine et le travail à faire', async () => {
+		test.skip(
+			!(await decorHolds(DEVOIR_A_VENIR)),
+			await staleDecorReason('le devoir « Fiche de révision à finir » est déjà rendu')
+		);
 		await check(
 			'/dashboard/student/cahier-texte',
 			['Cahier de Texte', 'Travail a faire', /Fiche de révision à finir/],
@@ -564,6 +584,10 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 	});
 
 	test('#2986 : « Tournoi de démineur de novembre » en cours, avec la position de l’élève', async () => {
+		test.skip(
+			!(await decorHolds(TOURNOI_EN_COURS, [TOURNOI])),
+			await staleDecorReason(`le « ${TOURNOI} » est fini`)
+		);
 		await check(
 			'/dashboard/student/minesweeper/tournaments',
 			[
@@ -635,9 +659,23 @@ test.describe('Base locale — compte élève (Élève 02), lecture seule', () =
 			['Ma progression', /Programme de 1ère spécialité maths — [1-9]\d* notions/, /Second degré/],
 			'ma progression'
 		);
+		// « Fait cette semaine » : seulement la semaine du remplissage (le reste de la page, toujours)
+		const thisWeek = await decorHolds(SEMAINE_DU_REMPLISSAGE);
+		if (!thisWeek) {
+			test.info().annotations.push({
+				type: 'décor passé',
+				description: await staleDecorReason(
+					'« Fait cette semaine » ne lit plus le travail du décor'
+				)
+			});
+		}
 		await check(
 			'/dashboard/student/work',
-			['Mon travail', /[1-9]\d* éléments au total/, /Fait cette semaine \([1-9]\d*\)/],
+			[
+				'Mon travail',
+				/[1-9]\d* éléments au total/,
+				...(thisWeek ? [/Fait cette semaine \([1-9]\d*\)/] : [])
+			],
 			'mon travail'
 		);
 		await check(
@@ -865,7 +903,14 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		);
 		const text = await bodyText(session.page);
 		expect(text, 'parent confirmé').toMatch(/Confirmée/);
-		expect(text, 'parent en attente').toMatch(/En attente de confirmation/);
+		if (await decorHolds(PARENT_EN_ATTENTE, [CLASSE])) {
+			expect(text, 'parent en attente').toMatch(/En attente de confirmation/);
+		} else {
+			test.info().annotations.push({
+				type: 'décor passé',
+				description: await staleDecorReason('la confirmation du parent en attente a expiré')
+			});
+		}
 		expect(text, 'parent refus').toMatch(/Je ne suis pas le parent de cet élève/);
 	});
 
@@ -914,6 +959,10 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 	});
 
 	test('#2986 : Démineur › tournois — classement du tournoi', async () => {
+		test.skip(
+			!(await decorHolds(TOURNOI_EN_COURS, [TOURNOI])),
+			await staleDecorReason(`le « ${TOURNOI} » est fini`)
+		);
 		await check(
 			'/dashboard/teacher/minesweeper/tournaments',
 			['Tournoi de démineur de novembre', /En cours 1/, /Termines 4/, /38 participants/],
