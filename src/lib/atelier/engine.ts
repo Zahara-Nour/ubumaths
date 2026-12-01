@@ -12,7 +12,7 @@
  * @module atelier/engine
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
@@ -81,7 +81,7 @@ export type Substituted =
  * même atelier ne doivent pas partager un état de synchronisation qui ne décrit
  * ni l'un ni l'autre.
  */
-const pushed = new WeakMap<Atelier, WeakMap<WebReplEngine, string>>();
+const pushed = new WeakMap<ObjectMemory, WeakMap<WebReplEngine, string>>();
 
 /**
  * Les réciproques en cours de calcul, par atelier. Calculer `f⁻¹` relit f
@@ -90,7 +90,7 @@ const pushed = new WeakMap<Atelier, WeakMap<WebReplEngine, string>>();
  * indisponible : l'objet qui la cite est laissé de côté (f ne le cite pas,
  * sinon ce serait un cycle, déjà refusé).
  */
-const resolving = new WeakMap<Atelier, Set<string>>();
+const resolving = new WeakMap<ObjectMemory, Set<string>>();
 
 /**
  * Les formules de `f⁻¹` déjà calculées, par atelier, valables tant que
@@ -99,16 +99,16 @@ const resolving = new WeakMap<Atelier, Set<string>>();
  * `bindingsOf` : cinq réciproques citées prenaient 11 s (revue de la PR).
  */
 const formulas = new WeakMap<
-	Atelier,
+	ObjectMemory,
 	{ readonly mark: string; readonly byName: Map<string, MathNode | string> }
 >();
 
 /** Tout ce dont dépend une réciproque (et le moteur) : définitions, statuts, ensembles. */
-function atelierMark(atelier: Atelier): string {
+function atelierMark(memory: ObjectMemory): string {
 	return JSON.stringify([
 		// Une mesure d'angle change d'unité avec le réglage (2026-10-18)
-		atelier.angleUnit,
-		...atelier.objects.map((o) => [
+		memory.angleUnit,
+		...memory.objects.map((o) => [
 			o.name,
 			o.kind,
 			o.definition,
@@ -139,8 +139,8 @@ const INVERSE_WRITTEN = /\^\{-1\}/;
  * n'importe quoi, loin de l'endroit où la faute est visible. Le panneau porte
  * déjà le message, c'est là que l'élève doit le lire.
  */
-function usable(atelier: Atelier): AtelierObject[] {
-	return atelier.objects.filter((o) => o.status === 'ok' && o.definition.trim() !== '');
+function usable(memory: ObjectMemory): AtelierObject[] {
+	return memory.objects.filter((o) => o.status === 'ok' && o.definition.trim() !== '');
 }
 
 /**
@@ -150,8 +150,8 @@ function usable(atelier: Atelier): AtelierObject[] {
  * définition lisible, donc dérivable. Seule une définition illisible est
  * écartée.
  */
-function derivable(atelier: Atelier): AtelierObject[] {
-	return atelier.objects.filter((o) => o.status !== 'error' && o.definition.trim() !== '');
+function derivable(memory: ObjectMemory): AtelierObject[] {
+	return memory.objects.filter((o) => o.status !== 'error' && o.definition.trim() !== '');
 }
 
 /**
@@ -164,13 +164,13 @@ function derivable(atelier: Atelier): AtelierObject[] {
  * aussi le mode à `exact` : l'élève qui bascule en décimal y serait ramené à la
  * frappe suivante, sans rien avoir demandé.
  */
-export function syncEngine(atelier: Atelier, engine: WebReplEngine): void {
-	const objects = usable(atelier);
+export function syncEngine(memory: ObjectMemory, engine: WebReplEngine): void {
+	const objects = usable(memory);
 	// ⚠️ Pas seulement les définitions : `g(x) = f⁻¹(x)` change avec l'ensemble
 	// de f (`interval`, `reciprocalOn`, `inheritedInterval`) — revue de #1338
-	const mark = atelierMark(atelier);
+	const mark = atelierMark(memory);
 
-	const perEngine = pushed.get(atelier) ?? new WeakMap<WebReplEngine, string>();
+	const perEngine = pushed.get(memory) ?? new WeakMap<WebReplEngine, string>();
 	if (perEngine.get(engine) === mark) return;
 
 	const state = engine.getState();
@@ -187,7 +187,7 @@ export function syncEngine(atelier: Atelier, engine: WebReplEngine): void {
 		// et les actions.
 		// L'ARBRE substitué, sans repasser par le texte maison : une fonction par
 		// morceaux s'écrit `{ x si x<2, … }`, que le parseur maison ne relit pas
-		const substituted = substitutedAstOf(atelier, object.name);
+		const substituted = substitutedAstOf(memory, object.name);
 		const ast = substituted.ok ? substituted.ast : astOf(object.definition);
 		if (ast === null) continue;
 		if (object.kind === 'function') {
@@ -205,7 +205,7 @@ export function syncEngine(atelier: Atelier, engine: WebReplEngine): void {
 	}
 
 	perEngine.set(engine, mark);
-	pushed.set(atelier, perEngine);
+	pushed.set(memory, perEngine);
 }
 
 /**
@@ -339,26 +339,24 @@ function expandedCopy(
 }
 
 /** Les réciproques de l'atelier, pour `expandDerivatives` (voir `ReciprocalResolver`). */
-function reciprocalResolver(atelier: Atelier): ReciprocalResolver {
+function reciprocalResolver(memory: ObjectMemory): ReciprocalResolver {
 	return (name) => {
-		if (atelier.get(name)?.kind !== 'function') return null;
-		const busy = resolving.get(atelier) ?? new Set<string>();
-		resolving.set(atelier, busy);
+		if (memory.get(name)?.kind !== 'function') return null;
+		const busy = resolving.get(memory) ?? new Set<string>();
+		resolving.set(memory, busy);
 		if (busy.has(name)) throw new ReciprocalUnavailable(`${name}⁻¹ se cite elle-même.`);
-		const mark = atelierMark(atelier);
-		let known = formulas.get(atelier);
+		const mark = atelierMark(memory);
+		let known = formulas.get(memory);
 		if (known === undefined || known.mark !== mark) {
 			known = { mark, byName: new Map() };
-			formulas.set(atelier, known);
+			formulas.set(memory, known);
 		}
 		let found = known.byName.get(name);
 		if (found === undefined) {
 			busy.add(name);
 			try {
-				const outcome = atelier.reciprocalOutcome(name);
-				const formula = outcome.ok
-					? astOf(outcome.definition, 'text', atelier.functionNames)
-					: null;
+				const outcome = memory.reciprocalOutcome(name);
+				const formula = outcome.ok ? astOf(outcome.definition, 'text', memory.functionNames) : null;
 				found = outcome.ok ? (formula ?? `${name}⁻¹ ne se lit pas.`) : outcome.message;
 			} finally {
 				busy.delete(name);
@@ -465,15 +463,15 @@ function collectNames(node: unknown, names: Set<string>): boolean {
  * `null` : on ne sait pas dire, tout lier (chantier perf du 2026-10-19 — une
  * coordonnée `a` relisait toutes les définitions, mesures comprises).
  */
-function wantedNames(atelier: Atelier, root: MathNode): ReadonlySet<string> | null {
+function wantedNames(memory: ObjectMemory, root: MathNode): ReadonlySet<string> | null {
 	const names = new Set<string>();
 	if (!collectNames(root, names)) return null;
-	const byName = new Map(derivable(atelier).map((o) => [o.name, o]));
+	const byName = new Map(derivable(memory).map((o) => [o.name, o]));
 	// Un `Set` parcouru visite aussi ce qu'on y ajoute en route : c'est le point fixe
 	for (const name of names) {
 		const object = byName.get(name);
 		if (object === undefined) continue;
-		const ast = atelier.definitionAst(object);
+		const ast = memory.definitionAst(object);
 		if (ast !== null && !collectNames(ast, names)) return null;
 	}
 	return names;
@@ -484,9 +482,9 @@ function wantedNames(atelier: Atelier, root: MathNode): ReadonlySet<string> | nu
  * Avec `root` : seulement celles dont cet arbre peut avoir besoin (`wantedNames`) —
  * les autres ne s'y appliqueraient à rien.
  */
-function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
-	const wanted = root === undefined ? null : wantedNames(atelier, root);
-	const reciprocals = reciprocalResolver(atelier);
+function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
+	const wanted = root === undefined ? null : wantedNames(memory, root);
+	const reciprocals = reciprocalResolver(memory);
 	const variables: Record<string, MathNode> = {};
 	const functions: Record<string, FunctionDefinition> = {};
 
@@ -497,12 +495,12 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
 	// mais il se dérive — `k'` vaut `b`, sans qu'on sache ce que `b` vaut. Seul
 	// ce qui ne se LIT pas est écarté.
 	const raw: Record<string, FunctionDefinition> = {};
-	for (const object of derivable(atelier)) {
+	for (const object of derivable(memory)) {
 		if (wanted !== null && !wanted.has(object.name)) continue;
 		// Compté en développement et en test seulement (garde-fou de performance)
 		if (import.meta.env.DEV) perfStats.boundDefinitions++;
 		// Une mesure (`aire(A, B, C)`, `AM`) remplacée par sa valeur exacte (lot 2, L4)
-		const plain = atelier.definitionAst(object);
+		const plain = memory.definitionAst(object);
 		// `g(x) = f⁻¹(x)` : la réciproque développée AVANT toute dérivée (`g'`)
 		const ast = plain === null ? null : expandedOrSkipped(plain, {}, reciprocals);
 		if (ast === null) continue;
@@ -511,11 +509,11 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
 			raw[object.name] = { expression: ast, parameters: ['n'] };
 	}
 
-	for (const object of usable(atelier)) {
+	for (const object of usable(memory)) {
 		if (object.name === exclude) continue;
 		if (wanted !== null && !wanted.has(object.name)) continue;
 		// La réciproque déjà développée au premier passage, quand il y en a un
-		const plain = raw[object.name]?.expression ?? atelier.definitionAst(object);
+		const plain = raw[object.name]?.expression ?? memory.definitionAst(object);
 		// ⚠️ Développé ICI aussi : sans quoi une fonction qui cite `g` recevrait
 		// `f'` par substitution, et le développement du niveau supérieur — déjà
 		// passé — ne le verrait jamais.
@@ -550,15 +548,15 @@ function bindingsOf(atelier: Atelier, exclude: string, root?: MathNode) {
  * lier. C'est donc à l'atelier de traduire avant d'appeler, comme pour les noms
  * d'objets.
  */
-export function expandInput(atelier: Atelier, text: string): string {
+export function expandInput(memory: ObjectMemory, text: string): string {
 	if (!text.includes("'") && !text.includes('’') && !INVERSE_WRITTEN.test(text)) return text;
 
-	const ast = astOf(text, 'url', atelier.functionNames);
+	const ast = astOf(text, 'url', memory.functionNames);
 	if (ast === null) return text;
 
 	// ⚠️ Les bindings DÉRIVABLES, pas ceux de l'évaluation : `k(x) = bx` ne
 	// s'évalue pas mais se dérive, et `k'` doit valoir `b`.
-	const { derivableFunctions, reciprocals } = bindingsOf(atelier, '');
+	const { derivableFunctions, reciprocals } = bindingsOf(memory, '');
 	const expanded = expandedOrSkipped(ast, derivableFunctions, reciprocals);
 	return expanded === null ? text : toCustom(expanded);
 }
@@ -573,10 +571,10 @@ export function expandInput(atelier: Atelier, text: string): string {
  *
  * @returns null si l'argument ne se lit pas : à l'appelant de garder son texte
  */
-export function expandCommandArgument(atelier: Atelier, text: string): string | null {
-	const ast = astOf(text, 'url', atelier.functionNames);
+export function expandCommandArgument(memory: ObjectMemory, text: string): string | null {
+	const ast = astOf(text, 'url', memory.functionNames);
 	if (ast === null) return null;
-	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(atelier, '');
+	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(memory, '');
 	let expanded: MathNode;
 	try {
 		expanded = expandDerivatives(ast, derivableFunctions, reciprocals);
@@ -596,7 +594,7 @@ export function expandCommandArgument(atelier: Atelier, text: string): string | 
  * puis relecture) perdait des constantes (revue du lot 5b) ; l'arbre ne perd rien.
  */
 export function substitutedAstOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	options?: {
 		readonly forDerivation?: boolean;
@@ -613,7 +611,7 @@ export function substitutedAstOf(
 	}
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
-	const object = atelier.get(name);
+	const object = memory.get(name);
 	if (object === undefined) {
 		return { ok: false, message: `« ${name} » n'existe pas dans l'atelier.` };
 	}
@@ -634,11 +632,11 @@ export function substitutedAstOf(
 		};
 	}
 
-	const ast = atelier.definitionAst(object);
+	const ast = memory.definitionAst(object);
 	if (ast === null) {
 		return { ok: false, message: `« ${object.definition} » ne se lit pas.` };
 	}
-	return substitutedTree(atelier, ast, name, options);
+	return substitutedTree(memory, ast, name, options);
 }
 
 /**
@@ -646,23 +644,23 @@ export function substitutedAstOf(
  * comme une définition d'objet — voir `substitutedAstOf`.
  */
 export function substitutedTextOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance | undefined,
 	options?: { readonly keepNames?: ReadonlySet<string> }
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
 	// Une mesure dans ce texte (`(AM ; 0)`, `cercle(A ; AM)`, revue de la PR 2)
-	const measured = atelier.textAst(text, provenance ?? 'url');
+	const measured = memory.textAst(text, provenance ?? 'url');
 	if (!measured.ok) return measured;
 	const ast = measured.ast;
 	if (ast === null) return { ok: false, message: `« ${text} » ne se lit pas.` };
-	return substitutedTree(atelier, ast, '', options);
+	return substitutedTree(memory, ast, '', options);
 }
 
 /** Le cœur de `substitutedAstOf` : dérivées développées, puis noms remplacés. */
 function substitutedTree(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	ast: MathNode,
 	name: string,
 	options?: {
@@ -678,7 +676,7 @@ function substitutedTree(
 	// toutes les définitions, mesures comprises)
 	const scoped = perfSwitches.scopedBindings;
 	const { variables, functions, derivableFunctions, reciprocals } =
-		scoped && namesNothing(ast) ? NO_BINDINGS : bindingsOf(atelier, name, scoped ? ast : undefined);
+		scoped && namesNothing(ast) ? NO_BINDINGS : bindingsOf(memory, name, scoped ? ast : undefined);
 	// Les dérivées AVANT le reste : `f'` doit devenir une expression avant que
 	// `substituteAll` cherche à y remplacer des noms. Et on les développe avec
 	// les bindings DÉRIVABLES — un objet en attente se dérive.
@@ -748,26 +746,26 @@ function substitutedTree(
  * déjà mise en forme.
  */
 export function derivativeAstOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string
 ):
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
 	// La carte elle-même d'abord : son état (erreur, en attente) décide de l'affichage
-	const result = substitutedAstOf(atelier, name);
+	const result = substitutedAstOf(memory, name);
 	if (!result.ok) return result;
 	const derivative = derivativeOf(name);
 	if (derivative === null) return result;
-	const f = substitutedAstOf(atelier, derivative.base, { forDerivation: true });
+	const f = substitutedAstOf(memory, derivative.base, { forDerivation: true });
 	const ast = f.ok ? finalDerivativeOf(f.ast, derivative.order) : null;
 	return ast === null ? result : { ok: true, ast };
 }
 
 export function expressionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	options?: { readonly forDerivation?: boolean }
 ): Substituted {
-	const result = substitutedAstOf(atelier, name, options);
+	const result = substitutedAstOf(memory, name, options);
 	return result.ok ? { ok: true, expression: toCustom(result.ast) } : result;
 }
 
@@ -790,8 +788,8 @@ export interface GridContext {
 		| { readonly ok: false; readonly message: string };
 }
 
-export function gridContext(atelier: Atelier): GridContext {
-	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(atelier, '');
+export function gridContext(memory: ObjectMemory): GridContext {
+	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(memory, '');
 	return {
 		values: (ast) => substituteAll(ast, variables, substituteFunction, { functions: {} }),
 		expand(ast) {
@@ -842,12 +840,12 @@ export type Terms =
  * écrit `u_n` ou `u(n)`, les deux (décision S2) — devient la variable que le
  * grapheur itère. Le premier terme est un nombre ou une valeur (S1).
  */
-export function termsOf(atelier: Atelier, name: string, lastIndex: number): Terms {
-	const object = atelier.get(name);
+export function termsOf(memory: ObjectMemory, name: string, lastIndex: number): Terms {
+	const object = memory.get(name);
 	if (object === undefined || object.kind !== 'sequence') {
 		return { ok: false, message: `« ${name} » n'est pas une suite.` };
 	}
-	const substituted = substitutedAstOf(atelier, name);
+	const substituted = substitutedAstOf(memory, name);
 	if (!substituted.ok) return substituted;
 	const parsed = substituted.ast;
 
@@ -860,7 +858,7 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
 
 	let firstTerm: number | null = null;
 	if (object.mode === 'recurrence') {
-		const first = firstTermValue(atelier, object.firstTerm);
+		const first = firstTermValue(memory, object.firstTerm);
 		if (typeof first === 'string') return { ok: false, message: first };
 		firstTerm = first;
 	}
@@ -878,8 +876,8 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
  * garde alors le flottant de `termsOf`, dit « ≈ ». Le même calcul que le
  * registre (`exactRecurrenceTerm`).
  */
-export function exactTermOf(atelier: Atelier, name: string, rank: number): MathNode | null {
-	const recurrence = exactRecurrenceOf(atelier, name);
+export function exactTermOf(memory: ObjectMemory, name: string, rank: number): MathNode | null {
+	const recurrence = exactRecurrenceOf(memory, name);
 	if (recurrence === null) return null;
 	const exact = exactRecurrenceTerm(recurrence, rank);
 	return exact === null
@@ -888,11 +886,11 @@ export function exactTermOf(atelier: Atelier, name: string, rank: number): MathN
 }
 
 /** La récurrence prête à itérer en fractions : le corps (rang, terme précédent) et le premier terme. */
-function exactRecurrenceOf(atelier: Atelier, name: string): ExactRecurrence | null {
-	const object = atelier.get(name);
+function exactRecurrenceOf(memory: ObjectMemory, name: string): ExactRecurrence | null {
+	const object = memory.get(name);
 	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
-	const substituted = substitutedAstOf(atelier, name);
-	const firstTerm = firstTermAst(atelier, object.firstTerm);
+	const substituted = substitutedAstOf(memory, name);
+	const firstTerm = firstTermAst(memory, object.firstTerm);
 	if (!substituted.ok || firstTerm === null) return null;
 	try {
 		const step = previousTermAsVariable(substituted.ast, name);
@@ -915,14 +913,14 @@ function exactRecurrenceOf(atelier: Atelier, name: string): ExactRecurrence | nu
  * calcul que le registre (`termBeyondFloat`).
  */
 export function termBeyondFloatOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	name: string,
 	rank: number,
 	last: SequenceTerm | undefined
 ):
 	| { readonly ok: true; readonly node: MathNode }
 	| { readonly ok: false; readonly message: string } {
-	const recurrence = exactRecurrenceOf(atelier, name);
+	const recurrence = exactRecurrenceOf(memory, name);
 	let overflow = true;
 	if (recurrence !== null && last !== undefined) {
 		try {
@@ -939,29 +937,29 @@ export function termBeyondFloatOf(
 }
 
 /** L'arbre du premier terme : un nombre écrit, ou une valeur de l'atelier (sans unité). */
-function firstTermAst(atelier: Atelier, firstTerm: string): MathNode | null {
+function firstTermAst(memory: ObjectMemory, firstTerm: string): MathNode | null {
 	const written = firstTerm.replace(/\{,\}/g, ',');
 	if (readNumber(written) !== null) return astOf(written);
-	const cited = atelier.get(firstTerm);
+	const cited = memory.get(firstTerm);
 	if (cited?.kind !== 'value' || cited.unit !== undefined) return null;
-	const value = substitutedAstOf(atelier, firstTerm);
+	const value = substitutedAstOf(memory, firstTerm);
 	return value.ok ? value.ast : null;
 }
 
 /** La valeur numérique du premier terme : un nombre, ou une valeur de l'atelier. */
-export function firstTermValue(atelier: Atelier, firstTerm: string): number | string {
+export function firstTermValue(memory: ObjectMemory, firstTerm: string): number | string {
 	const plain = readNumber(firstTerm.replace(/\{,\}/g, ','));
 	if (plain !== null) return plain;
-	const cited = atelier.get(firstTerm);
+	const cited = memory.get(firstTerm);
 	// Une grandeur perdrait son unité en silence (revue du lot 5a, M1)
 	if (cited?.kind === 'value' && cited.unit !== undefined) {
 		return `Le premier terme « ${firstTerm} » est une grandeur en ${cited.unit} : une suite prend un nombre.`;
 	}
 	const noValue = `Le premier terme « ${firstTerm} » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur.`;
 	if (cited?.kind !== 'value') return noValue;
-	const value = expressionOf(atelier, firstTerm);
+	const value = expressionOf(memory, firstTerm);
 	if (!value.ok) return noValue;
-	return constantOf(value.expression, 'text', atelier.functionNames) ?? noValue;
+	return constantOf(value.expression, 'text', memory.functionNames) ?? noValue;
 }
 
 /**
@@ -995,8 +993,8 @@ function previousTermAsVariable(ast: MathNode, name: string): MathNode {
  * précédent est écrit `u_n` — la seule forme que `parseSequence` du grapheur
  * relit ; l'élève, lui, a pu écrire `u(n)` (décision S2).
  */
-export function graphLatexOf(atelier: Atelier, name: string): string | null {
-	const substituted = substitutedAstOf(atelier, name);
+export function graphLatexOf(memory: ObjectMemory, name: string): string | null {
+	const substituted = substitutedAstOf(memory, name);
 	if (!substituted.ok) return null;
 	const parsed = substituted.ast;
 	const rewritten = transformAST(parsed, {

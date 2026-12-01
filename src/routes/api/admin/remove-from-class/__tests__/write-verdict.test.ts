@@ -60,4 +60,28 @@ describe('remove-from-class : zéro inscription archivée n’est pas un retrait
 		expect(response.status).toBe(200);
 		expect(await response.json()).toMatchObject({ success: true });
 	});
+
+	it('la classe quittée disparaît des classes renvoyées (inscription archivée, pas supprimée)', async () => {
+		const AUTRE_CLASSE = '550e8400-e29b-41d4-a716-446655440021';
+		const { client } = createWriteVerdictSupabase({
+			class_members: { awaited: { data: [{ id: 'cm-1' }], error: null } },
+			profiles: {
+				single: {
+					data: {
+						id: STUDENT_ID,
+						class_members: [
+							{ class_id: CLASS_ID, status: 'archived' },
+							{ class_id: AUTRE_CLASSE, status: 'active' }
+						]
+					},
+					error: null
+				}
+			}
+		});
+		const { POST } = await import('../+server');
+
+		const response = await POST({ request: postRequest(), locals: adminLocals(client) } as never);
+		const body = (await response.json()) as { profile: { class_ids: string[] } };
+		expect(body.profile.class_ids).toEqual([AUTRE_CLASSE]);
+	});
 });

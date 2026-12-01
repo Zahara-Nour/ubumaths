@@ -1042,7 +1042,7 @@ export class CalcDesk {
 	#terms(name: string): void {
 		const object = this.atelier.get(name);
 		const first = object?.kind === 'sequence' ? object.firstIndex : 0;
-		const result = termsOf(this.atelier, name, first + TERMS_SHOWN - 1);
+		const result = termsOf(this.atelier.memory, name, first + TERMS_SHOWN - 1);
 		if (!result.ok || result.terms.length === 0) {
 			this.#push({
 				label: `Premiers termes de ${name}`,

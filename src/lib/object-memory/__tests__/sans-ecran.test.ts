@@ -1,14 +1,13 @@
 /**
  * La mémoire des objets est sans écran (ADR 0048) : aucun fichier du module ne
- * charge Svelte, ni un composant, ni un module à runes (`.svelte.ts`) — sauf le
- * TYPE de l'`Atelier`, que les calculateurs voisins lisent encore (étape A6).
+ * charge Svelte, ni un composant, ni un module à runes (`.svelte.ts`). Depuis
+ * A6, plus même le TYPE de l'`Atelier` (`sans-atelier.test.ts`).
  */
 
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { NO_POUCH, ObjectMemory } from '../object-memory';
+import { ObjectMemory } from '../object-memory';
 import { plainStore } from './rangement';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -70,11 +69,9 @@ describe('la mémoire des objets est sans écran', () => {
 });
 
 describe('la mémoire range dans le rangement que l’outil lui prête', () => {
-	// ⚠️ Jusqu'à A6, les calculateurs lisent l'HÔTE, pas ce rangement : seuls des objets
-	// qui n'en ont pas besoin (en attente, vide) se jugent ici. Le reste : tests de l'Atelier.
 	it('un tableau ordinaire reçoit les états d’objets en attente ou vides, le compteur avance', () => {
 		const store = plainStore();
-		const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
+		const memory = new ObjectMemory({ store });
 		store.items.push(memory.build('g', 'function', 'k x'), memory.build('h', 'function', ''));
 		memory.recomputeAll();
 		expect(store.revision).toBe(1);

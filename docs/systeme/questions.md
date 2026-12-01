@@ -2455,7 +2455,8 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
   publication dans l'appli ne l'appliquent pas (décision de David, 2026-11-02).
 - **Corpus de la relecture** : `data/relecture/` (633 modèles TinyMath relus, 13 lots), rejoué à
   chaque PR par `src/lib/questions/review/__tests__/corpus-relecture.test.ts` (`checkTemplate`
-  complet) ; il borne aussi la garde de complexité (`answer-complexity-corpus.test.ts`) et le rendu
+  complet) ; il borne aussi la garde de complexité (`answer-complexity-corpus.ts`, en 8 morceaux
+  `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
   sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
 - **Corrections rédigées** : `data/corrections/` (lots), outils `pnpm corrections:generate`,

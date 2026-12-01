@@ -16,7 +16,7 @@
  * @module atelier/measures
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { GeoPoint } from '#lib/geometry-core/types/primitives.ts';
 import { numeric, exact, isExact, type GeoValue } from '#lib/geometry-core/types/geo-value.ts';
@@ -128,20 +128,20 @@ function isApproximate(result: Measured): boolean {
 // Calculer
 // =============================================================================
 
-function pointOfArgument(atelier: Atelier, argument: ReadArgument): GeoPoint {
+function pointOfArgument(memory: ObjectMemory, argument: ReadArgument): GeoPoint {
 	if (argument.kind === 'name') {
-		const object = atelier.get(argument.name);
+		const object = memory.get(argument.name);
 		if (object === undefined) throw new Failure(`« ${argument.name} » n’est pas encore défini.`);
 		if (object.kind !== 'point') throw new Failure(`« ${argument.name} » n’est pas un point.`);
-		const read = pointOutcome(atelier, { kind: 'ref', name: argument.name });
+		const read = pointOutcome(memory, { kind: 'ref', name: argument.name });
 		if (!read.ok) throw new Failure(read.message, read.reason === 'pending');
 		return read.point;
 	}
 	if (argument.kind === 'call') {
-		const typed = specOfCall(argument.call, kindsOf(atelier));
+		const typed = specOfCall(argument.call, kindsOf(memory));
 		if (!typed.ok) throw new Failure(typed.message);
 		if (typed.spec.result === 'point') {
-			const read = pointOutcome(atelier, typed.spec.point);
+			const read = pointOutcome(memory, typed.spec.point);
 			if (!read.ok) throw new Failure(read.message, read.reason === 'pending');
 			return read.point;
 		}
@@ -152,14 +152,14 @@ function pointOfArgument(atelier: Atelier, argument: ReadArgument): GeoPoint {
 
 /** Le second argument de `distance` : un point, ou une droite (droite, segment, demi-droite). */
 function pointOrLine(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	argument: ReadArgument,
 	from: string
 ): { readonly point: GeoPoint } | { readonly from: GeoPoint; readonly to: GeoPoint } {
-	const kind = argument.kind === 'name' ? atelier.get(argument.name)?.kind : undefined;
+	const kind = argument.kind === 'name' ? memory.get(argument.name)?.kind : undefined;
 	// Décision de David (2026-10-18) : la distance à un SEGMENT ou à une DEMI-DROITE
 	// n'est pas celle de sa droite (le DSL, lui, mesure à la droite) — refusée, avec l'aide
-	const portion = portionOf(atelier, argument);
+	const portion = portionOf(memory, argument);
 	if (portion !== null) {
 		const line = portion.ends === null ? 'd' : `(${portion.ends.join('')})`;
 		throw new Failure(
@@ -174,20 +174,20 @@ function pointOrLine(
 			argument.call.word !== 'projection' &&
 			argument.call.word !== 'intersection' &&
 			argument.call.word !== 'point_sur');
-	if (!isLine) return { point: pointOfArgument(atelier, argument) };
+	if (!isLine) return { point: pointOfArgument(memory, argument) };
 	const spec =
 		argument.kind === 'name'
 			? ({ kind: 'ref', name: argument.name } as const)
 			: (() => {
 					const typed =
-						argument.kind === 'call' ? specOfCall(argument.call, kindsOf(atelier)) : null;
+						argument.kind === 'call' ? specOfCall(argument.call, kindsOf(memory)) : null;
 					if (typed === null || !typed.ok)
 						throw new Failure(typed?.message ?? 'Une droite est attendue.');
 					if (typed.spec.result !== 'line')
 						throw new Failure(`« ${argument.call.text} » n’est pas une droite.`);
 					return typed.spec.line;
 				})();
-	const read = lineOutcome(atelier, spec);
+	const read = lineOutcome(memory, spec);
 	if (!read.ok) throw new Failure(read.message, read.reason === 'pending');
 	return read;
 }
@@ -197,13 +197,13 @@ function pointOrLine(
  * et les deux points qui le portent quand ils sont nommés — sinon `null`.
  */
 function portionOf(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	argument: ReadArgument
 ): { readonly word: string; readonly ends: readonly [string, string] | null } | null {
 	let call: ReadCall | null = null;
 	if (argument.kind === 'call') call = argument.call;
 	else if (argument.kind === 'name') {
-		const object = atelier.get(argument.name);
+		const object = memory.get(argument.name);
 		if (object?.kind === 'curve') {
 			const read = readConstruction(object.definition, object.provenance ?? 'url');
 			call = read !== null && read.ok ? read.call : null;
@@ -217,8 +217,8 @@ function portionOf(
 	return { word, ends };
 }
 
-function points(atelier: Atelier, args: readonly ReadArgument[]): GeoPoint[] {
-	return args.map((argument) => pointOfArgument(atelier, argument));
+function points(memory: ObjectMemory, args: readonly ReadArgument[]): GeoPoint[] {
+	return args.map((argument) => pointOfArgument(memory, argument));
 }
 
 /**
@@ -269,12 +269,12 @@ function revisitedVertex(args: readonly ReadArgument[]): string | null {
 	return null;
 }
 
-function measure(atelier: Atelier, word: MeasureWord, args: readonly ReadArgument[]): Measured {
+function measure(memory: ObjectMemory, word: MeasureWord, args: readonly ReadArgument[]): Measured {
 	switch (word) {
 		case 'distance': {
 			if (args.length !== 2)
 				throw new Failure('distance s’écrit distance(A ; B) ou distance(A ; d).');
-			const [from] = points(atelier, [args[0]]);
+			const [from] = points(memory, [args[0]]);
 			// Le premier argument tel qu'écrit (`milieu(A, B)`), pour l'aide
 			const first =
 				args[0].kind === 'name'
@@ -282,7 +282,7 @@ function measure(atelier: Atelier, word: MeasureWord, args: readonly ReadArgumen
 					: args[0].kind === 'call'
 						? args[0].call.text
 						: args[0].text;
-			const to = pointOrLine(atelier, args[1], first);
+			const to = pointOrLine(memory, args[1], first);
 			if ('point' in to) return { value: segmentLength(from, to.point), approximate: false };
 			// |AB × AP| / AB : la distance de P à la droite (AB), comme le DSL
 			const ux = geoSub(to.to.x, to.from.x);
@@ -309,7 +309,7 @@ function measure(atelier: Atelier, word: MeasureWord, args: readonly ReadArgumen
 					`Le polygone repasse par ${revisited} : écris chaque sommet une seule fois, dans l’ordre du tour.`
 				);
 			}
-			const vertices = points(atelier, args);
+			const vertices = points(memory, args);
 			const names = args.map((a) => (a.kind === 'name' ? a.name : '…')).join('');
 			if (isCrossed(vertices)) {
 				throw new Failure(`Le polygone ${names} est croisé : ses côtés se coupent.`);
@@ -328,7 +328,7 @@ function measure(atelier: Atelier, word: MeasureWord, args: readonly ReadArgumen
 		}
 		case 'angle': {
 			if (args.length !== 3) throw new Failure('angle s’écrit angle(A ; B ; C) : l’angle en B.');
-			const [a, b, c] = points(atelier, args);
+			const [a, b, c] = points(memory, args);
 			const u = { x: geoSub(a.x, b.x), y: geoSub(a.y, b.y) };
 			const v = { x: geoSub(c.x, b.x), y: geoSub(c.y, b.y) };
 			const zero = (w: { x: GeoValue; y: GeoValue }) => geoIsZero(w.x) && geoIsZero(w.y);
@@ -398,9 +398,13 @@ function isNaNValue(value: GeoValue): boolean {
  * `(6)`, `AE` → `(sqrt(5))`) — ce que lit le moteur. `changed` : il y en avait.
  * Le refus d'une mesure qui ne se calcule pas (point absent, polygone croisé…).
  */
-export function measuredText(atelier: Atelier, text: string, provenance: Provenance): MeasuredText {
+export function measuredText(
+	memory: ObjectMemory,
+	text: string,
+	provenance: Provenance
+): MeasuredText {
 	const latex = isLatex(provenance);
-	const isPoint = (name: string) => atelier.get(name)?.kind === 'point';
+	const isPoint = (name: string) => memory.get(name)?.kind === 'point';
 	let out = text;
 	let changed = false;
 	let approximate = false;
@@ -408,12 +412,12 @@ export function measuredText(atelier: Atelier, text: string, provenance: Provena
 		for (const call of measureCalls(text, provenance).reverse()) {
 			const read = readArguments(call.content, call.word);
 			if (!read.ok) throw new Failure(read.message);
-			const result = measure(atelier, call.word, read.args);
+			const result = measure(memory, call.word, read.args);
 			approximate ||= isApproximate(result);
 			// Un angle est une GRANDEUR, dans l'unité du réglage (décision de David, 2026-10-18)
 			const value =
 				call.word === 'angle'
-					? writtenAngle(result.value, atelier.angleUnit, latex)
+					? writtenAngle(result.value, memory.angleUnit, latex)
 					: written(result.value, latex);
 			out = `${out.slice(0, call.start)}${value}${out.slice(call.end)}`;
 			changed = true;
@@ -421,7 +425,7 @@ export function measuredText(atelier: Atelier, text: string, provenance: Provena
 		out = out.replace(PAIR, (whole, a: string, b: string) => {
 			const [p, q] = [plainName(a), plainName(b)];
 			if (!isPoint(p) || !isPoint(q)) return whole;
-			const result = measure(atelier, 'distance', [
+			const result = measure(memory, 'distance', [
 				{ kind: 'name', name: p },
 				{ kind: 'name', name: q }
 			]);
@@ -483,7 +487,7 @@ const MARK_BASE = 90000;
  * remplacée dans l'arbre.
  */
 export function measuredAst(
-	atelier: Atelier,
+	memory: ObjectMemory,
 	text: string,
 	provenance: Provenance,
 	functionNames?: readonly string[]
@@ -491,7 +495,7 @@ export function measuredAst(
 	| { readonly ok: true; readonly ast: MathNode | null; readonly approximate: boolean }
 	| { readonly ok: false; readonly message: string; readonly pending?: boolean } {
 	const latex = isLatex(provenance);
-	const isPoint = (name: string) => atelier.get(name)?.kind === 'point';
+	const isPoint = (name: string) => memory.get(name)?.kind === 'point';
 	const nodes: MathNode[] = [];
 	const mark = (node: MathNode) => {
 		nodes.push(node);
@@ -504,18 +508,16 @@ export function measuredAst(
 		for (const call of measureCalls(text, provenance).reverse()) {
 			const read = readArguments(call.content, call.word);
 			if (!read.ok) throw new Failure(read.message);
-			const result = measure(atelier, call.word, read.args);
+			const result = measure(memory, call.word, read.args);
 			approximate ||= isApproximate(result);
 			const node =
-				call.word === 'angle'
-					? angleNode(result.value, atelier.angleUnit)
-					: valueNode(result.value);
+				call.word === 'angle' ? angleNode(result.value, memory.angleUnit) : valueNode(result.value);
 			out = `${out.slice(0, call.start)}${mark(node)}${out.slice(call.end)}`;
 		}
 		out = out.replace(PAIR, (whole, a: string, b: string) => {
 			const [p, q] = [plainName(a), plainName(b)];
 			if (!isPoint(p) || !isPoint(q)) return whole;
-			const result = measure(atelier, 'distance', [
+			const result = measure(memory, 'distance', [
 				{ kind: 'name', name: p },
 				{ kind: 'name', name: q }
 			]);

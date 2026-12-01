@@ -56,7 +56,7 @@ describe("k' et g = k' avec k(x) = sin²(x)", () => {
 		const derivativeOf = (definition: string) => {
 			const s = session(definition);
 			s.atelier.create({ kind: 'function', name: 'g', definition: "k'" }, 'text');
-			const expression = expressionOf(s.atelier, 'g');
+			const expression = expressionOf(s.atelier.memory, 'g');
 			return expression.ok ? expression.expression.replace(/\s/g, '') : null;
 		};
 		expect(derivativeOf('\\sin^2(x)')).toBe(derivativeOf('sin(x)^2'));

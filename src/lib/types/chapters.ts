@@ -457,10 +457,19 @@ export type CheckSeries = Pick<
 >;
 
 /**
- * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une
- * notion, « Plusieurs notions », un bilan (`server/chapter-check-block`).
+ * Ce que le rangement du bloc lit d'une série (`utils/chapter-check-block`) :
+ * l'éditeur du plan n'a ni lien de lancement ni nombre de questions.
  */
-export type CheckGroup<S extends CheckSeries = ChapterSeries> = {
+export type CheckPlacement = Pick<
+	ChapterSeries,
+	'seriesType' | 'notion' | 'notionPart' | 'groupName' | 'partName'
+>;
+
+/**
+ * Un groupe du bloc « Je vérifie que j'ai compris » : un nom de groupe ou une
+ * notion, « Plusieurs notions », un bilan (`utils/chapter-check-block`).
+ */
+export type CheckGroup<S extends CheckPlacement = ChapterSeries> = {
 	/** Clé stable dans le bloc */
 	key: string;
 	title: string;
@@ -471,7 +480,7 @@ export type CheckGroup<S extends CheckSeries = ChapterSeries> = {
  * Une partie du bloc « Je vérifie que j'ai compris ». `title` est `null` quand
  * il ne s'affiche pas : moins de deux parties, ou les séries sans partie.
  */
-export type CheckPart<S extends CheckSeries = ChapterSeries> = {
+export type CheckPart<S extends CheckPlacement = ChapterSeries> = {
 	/** Clé stable dans le bloc */
 	key: string;
 	title: string | null;

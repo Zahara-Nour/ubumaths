@@ -30,7 +30,7 @@ function button(lines: readonly string[]): string | undefined {
 function card(lines: readonly string[]): string | undefined {
 	const s = session(lines);
 	if (!s.atelier.createDerivative('f').ok) return undefined;
-	const derived = derivativeAstOf(s.atelier, "f'");
+	const derived = derivativeAstOf(s.atelier.memory, "f'");
 	return derived.ok ? toLatex(derived.ast) : undefined;
 }
 

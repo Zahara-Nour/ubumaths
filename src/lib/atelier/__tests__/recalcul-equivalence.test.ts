@@ -145,7 +145,7 @@ function functionStepsOf(seed: number, count: number): Step[] {
 /** Les points dessinés dans la vue Géométrie, arrondis. */
 function drawnPoints(atelier: Atelier): Record<string, [number, number] | null> {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	const drawn: Record<string, [number, number] | null> = {};
 	for (const el of target.figure.getAllElements()) {
 		if (!el.visible || el.label === undefined || el.label === '') continue;
@@ -178,7 +178,7 @@ function snapshot(atelier: Atelier, lines: readonly string[] = FIGURE_LINES): un
 				o.kind === 'value'
 					? valueAnswerOf(atelier, o.name)
 					: isFigureObject(o)
-						? { summary: figureSummaryOf(atelier, o.name), follows: followsOf(atelier, o) }
+						? { summary: figureSummaryOf(atelier.memory, o.name), follows: followsOf(atelier, o) }
 						: null
 		})),
 		calcul: lines.map((line) => runInput(session, line)),

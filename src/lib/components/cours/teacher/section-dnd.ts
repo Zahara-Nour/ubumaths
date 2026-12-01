@@ -138,7 +138,13 @@ export type EmpreinteSource = {
 	worksheets: Visible<{ id: string; title: string | null }>[];
 	distributedWorksheetIds: string[];
 	/** Séries de chapitre : la FORME s'affiche aussi, et se change depuis le plan. */
-	series?: Visible<{ id: string; title: string | null; form: string }>[];
+	series?: Visible<{
+		id: string;
+		title: string | null;
+		form: string;
+		/** Typée ou non : elle change de zone (« Je vérifie que j'ai compris »). */
+		seriesType?: string | null;
+	}>[];
 };
 
 /**
@@ -170,7 +176,9 @@ export function empreinteAffichage(source: EmpreinteSource): string {
 		source.checklistItems.map((x) => `${x.id}~${vue(x)}~${x.content}~${x.description}`).join(','),
 		source.worksheets.map((x) => `${x.id}~${vue(x)}~${x.title}`).join(','),
 		source.distributedWorksheetIds.join(','),
-		(source.series ?? []).map((x) => `${x.id}~${vue(x)}~${x.form}~${x.title}`).join(',')
+		(source.series ?? [])
+			.map((x) => `${x.id}~${vue(x)}~${x.form}~${x.title}~${x.seriesType ?? null}`)
+			.join(',')
 	].join('|');
 }
 

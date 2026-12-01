@@ -8,13 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR du lot ouverte._
+_Mis à jour le 2026-12-01, après #3580._
 
-- **État** : gros lot écrit, revu, essayé en local (§ 6), #3580 en CI · **Prochaine action** : après merge,
-  worktree de rangement, relevé MCP des nœuds, commande `create-questions` à David · **En attente de David** :
-  rien pour l'instant · **Pièges en cours** : N1 est de 4e (point 4-040), N3 sans point ; journal tenu sur
-  `main` · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-statistiques-lot` ; l'ancien
-  `../ubumaths-wt-automatismes-lycee-statistiques` (`docs/…`, rien à pousser) est à retirer.
+- **État** : lot mergé (§ 6), rangement relevé (§ 7) · **Prochaine action** : après la commande de David, commiter
+  les ids, migrations rangement + contenu (générées) et niveaux (à la main) · **En attente de David** :
+  `create-questions --publier` des 3 neufs (§ 7) · **Pièges en cours** : N1 de 4e (4-040), N3 sans point ;
+  niveaux posés au niveau 1 par le script · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-statistiques-rangement`, `chore/automatismes-lycee-statistiques-rangement`.
 
 ## 1. Cadrage
 
@@ -93,4 +93,14 @@ finding bloquant).
   (`pnpm voir --chrome --ordi --compte admin`, port 5178), 0 erreur de console (seule requête en échec : analytics
   de Vercel). Diagramme circulaire comme choix de QCM : il marche (P1). Vu à l'écran : N2 années sur l'axe à 0 qui
   chevauchent la courbe → outil n° 84 ; « pourcents » → « pour cent ». 41 copies retirées ensuite (par id).
-- PR #3580 ouverte (fichiers seuls), `pr:merger` en cours.
+- #3580 mergée le 2026-12-01 (CI verte ; `pr:merger` arrêté par un diff de plus de 20 000 lignes que GitHub ne
+  rend pas : merge à la main), worktree `-lot` retiré, ancien worktree `docs/…` retiré (sa branche reste : `-D`).
+
+## 7. Prod et migrations (commencé le 2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-statistiques-rangement`, branche
+  `chore/automatismes-lycee-statistiques-rangement`.
+- Rangement relevé en prod (MCP) : N1 « Statistiques > Indicateurs > médiane » (nœud de b2908d52, 4-040 dessus),
+  N2 « Proportionnalité > Évolutions > variations en pourcentage » (2-367 dessus), N3 « Statistiques > Représenter
+  des données > histogrammes » (sans point).
+- Commande donnée à David (brouillons des 3 neufs ; les publiés passent par la migration de contenu).

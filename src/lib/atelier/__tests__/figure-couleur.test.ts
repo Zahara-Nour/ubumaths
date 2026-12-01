@@ -34,7 +34,7 @@ function painted(figure: Figure, label: string) {
 
 function synced(atelier: Atelier): AtelierFigure {
 	const target = new AtelierFigure();
-	syncFigure(atelier, target);
+	syncFigure(atelier.memory, target);
 	return target;
 }
 
@@ -59,10 +59,10 @@ describe('K4 : la couleur de 𝒞f est celle de sa carte', () => {
 
 		d.atelier.setDisplay('f', { color: 'curve-3' });
 
-		expect(syncFigure(d.atelier, target)).toBe('restyled');
+		expect(syncFigure(d.atelier.memory, target)).toBe('restyled');
 		expect(target.figure).toBe(figure);
 		expect(painted(figure, 'f').color).toBe('var(--color-curve-3)');
-		expect(syncFigure(d.atelier, target)).toBe('unchanged');
+		expect(syncFigure(d.atelier.memory, target)).toBe('unchanged');
 	});
 
 	it('le trait suit aussi : pointillés et épaisseur de la carte', () => {

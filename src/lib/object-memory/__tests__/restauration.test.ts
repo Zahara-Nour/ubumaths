@@ -5,15 +5,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import type { StoredObject } from '#lib/atelier/persistence.ts';
-import { NO_POUCH, ObjectMemory } from '../object-memory';
+import { ObjectMemory } from '../object-memory';
 import { plainStore } from './rangement';
 
 function bareMemory() {
 	const store = plainStore();
-	const memory = new ObjectMemory(store, new Atelier(), NO_POUCH);
+	const memory = new ObjectMemory({ store });
 	return { store, memory };
 }
 
@@ -109,9 +108,10 @@ describe('restaurer', () => {
 		const second = bareMemory().memory;
 		second.restore({ objects: [], grid });
 		expect(second.storedGrid()).toEqual(grid);
-		// ⚠️ Jusqu'à A6 les formules lisent la graine de l'HÔTE : les tirages se
-		// comparent dans les tests de l'Atelier, pas ici
 		expect(second.gridSeed).toBe(first.gridSeed);
+		// Même graine, même place : le même tirage
+		expect(first.cellValue(2, 2)).toMatchObject({ kind: 'number' });
+		expect(second.cellValue(2, 2)).toEqual(first.cellValue(2, 2));
 	});
 
 	it('pose la graine rangée ; sans graine rangée, une graine neuve', () => {

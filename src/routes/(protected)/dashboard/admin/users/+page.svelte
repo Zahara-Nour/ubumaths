@@ -35,7 +35,7 @@
 	type Profile = Database['public']['Tables']['profiles']['Row'];
 	type ExtendedProfile = Profile & {
 		schools?: { name: string } | null;
-		class_members?: { class_id: string }[];
+		class_members?: { class_id: string; status: string }[];
 	};
 
 	let { data }: { data: PageData } = $props();

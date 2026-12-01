@@ -472,7 +472,7 @@ function definedPaths(entry: DerivativeCase): {
 		}
 		if (carte.status === 'ok') {
 			const created = session.atelier.createDerivative('f');
-			const derived = created.ok ? derivativeAstOf(session.atelier, "f'") : null;
+			const derived = created.ok ? derivativeAstOf(session.atelier.memory, "f'") : null;
 			// Exactement le rendu d'`ObjectCard` : l'arbre de `derivativeAstOf`, régénéré par `toLatex`
 			const ast = derived?.ok === true ? derived.ast : null;
 			carte = ast === null ? REFUS : judgeTyped(single, 'carte', toLatex(ast), formChecked, carte);
