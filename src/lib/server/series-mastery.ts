@@ -120,7 +120,7 @@ export async function readStudentMastery(
 		}
 		return templateMastery(traces);
 	} catch (err) {
-		logger.error(`Réponses illisibles pour la maîtrise de l'élève ${studentId} :`, err);
+		logger.error("Réponses illisibles pour la maîtrise de l'élève", { studentId, err });
 		return null;
 	}
 }

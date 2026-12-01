@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, PR 3 en cours (avant ouverture)._
+_Mis à jour le 2026-12-01, PR 3 corrigée après revue, en cours d'ouverture._
 
 - **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557) mergées, 48 modèles publiés en prod ; code des PR 1 et 2 **pas en prod**. **PR 3 (maîtrise côté élève)** : phase 0 validée, code + tests + doc commités sur la branche, vu à l'écran (§ « PR 3 — avancement ») ; tests ciblés, `check:incremental`, `types:cliquet`, `lint:fast` verts ; **pas encore poussée**
-- **Prochaine action** : revues revenues, aucun bloquant (§ « PR 3 — revue ») → appliquer les corrections listées, puis push + PR + `pnpm pr:merger`. Ensuite PR « lien de consultation → bloc » (migration, Q1), puis PR 4 = tableau du prof
+- **Prochaine action** : corrections de revue appliquées (§ « PR 3 — corrections ») → push + PR + `pnpm pr:merger`. Ensuite PR « lien de consultation → bloc » (migration, Q1), puis PR 4 = tableau du prof
 - **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod) ; composition des 22 séries (§ « Les 22 séries à composer »)
 - **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; serveur de dev du worktree sur le port 5176 ; `pnpm -s` refusé, écrire `pnpm tsx …`
 - **Worktree / branche** : `ubumaths-wt-bilan-chapitre-maitrise` · `feat/bilan-chapitre-maitrise`
@@ -602,3 +602,13 @@ au navigateur seulement `{mastered, total, started}` par série, UUID tronqué d
   garder tel quel, le noter dans la doc. **Validé par David le 2026-12-01 (« ok ») → ajouter la phrase dans
   `docs/systeme/cours-et-chapitres.md` (§ Maîtrise de l'élève) avec les corrections.**
 - Mineur : passer l'UUID en argument du journal plutôt que dans le message.
+
+## PR 3 — corrections après revue (2026-12-01)
+
+- Faux client de `series-mastery.test.ts` : asserte `.not('success', 'is', null)` et pagine comme PostgREST ;
+  cas de 1002 réponses (deux pages lues, les deux jours justes de la page 2 font foi).
+- Barre de M4 : `role="progressbar"` retiré, `aria-hidden` (« 4 / 11 » est lu à côté) ; repère de test `data-bar`.
+- Journal : identifiant de l'élève passé en argument, plus dans le message.
+- Doc `cours-et-chapitres.md` : les réponses d'un contrôle comptent (validé), à écarter si un jour un contrôle
+  cache ses résultats.
+- Facultatifs de la revue non faits : `templateIds` des séries sans lien, lecture sans borne de date.

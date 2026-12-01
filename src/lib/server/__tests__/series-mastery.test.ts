@@ -136,9 +136,14 @@ describe('seriesMastery — une carte', () => {
 });
 
 describe('readStudentMastery — lecture', () => {
-	/** Client minimal : `from().select().eq().in().not().order().range()` */
+	/** Client minimal : `from().select().eq().in().not().order().range()`, paginé comme PostgREST */
 	function client(result: { data: unknown[] | null; error: unknown }) {
-		const calls: { table: string; eq: [string, string][] } = { table: '', eq: [] };
+		const calls: {
+			table: string;
+			eq: [string, string][];
+			not: [string, string, unknown][];
+			ranges: [number, number][];
+		} = { table: '', eq: [], not: [], ranges: [] };
 		const chain = {
 			select: () => chain,
 			eq: (col: string, val: string) => {
@@ -146,9 +151,17 @@ describe('readStudentMastery — lecture', () => {
 				return chain;
 			},
 			in: () => chain,
-			not: () => chain,
+			not: (col: string, op: string, val: unknown) => {
+				calls.not.push([col, op, val]);
+				return chain;
+			},
 			order: () => chain,
-			range: () => Promise.resolve(result)
+			range: (from: number, to: number) => {
+				calls.ranges.push([from, to]);
+				return Promise.resolve(
+					result.data === null ? result : { ...result, data: result.data.slice(from, to + 1) }
+				);
+			}
 		};
 		return {
 			calls,
@@ -173,6 +186,28 @@ describe('readStudentMastery — lecture', () => {
 		const m = await readStudentMastery(supabase, 'eleve-1', [T1, T2]);
 		expect(calls.table).toBe('skill_attempts');
 		expect(calls.eq).toContainEqual(['student_id', 'eleve-1']);
+		expect(calls.not).toContainEqual(['success', 'is', null]);
+		expect(m && [...m.mastered]).toEqual([T1]);
+	});
+
+	it('plus de 1000 réponses → lit toutes les pages', async () => {
+		// 1000 réponses fausses anciennes, puis deux jours justes en page 2
+		const data = [
+			...Array.from({ length: 1000 }, () => ({
+				template_id: T1,
+				created_at: '2026-11-01T09:00:00Z',
+				success: false
+			})),
+			{ template_id: T1, created_at: '2026-11-29T09:00:00Z', success: true },
+			{ template_id: T1, created_at: '2026-11-30T09:00:00Z', success: true }
+		];
+		const { supabase, calls } = client({ data, error: null });
+		// @ts-expect-error -- client réduit aux appels utilisés
+		const m = await readStudentMastery(supabase, 'eleve-1', [T1]);
+		expect(calls.ranges).toEqual([
+			[0, 999],
+			[1000, 1999]
+		]);
 		expect(m && [...m.mastered]).toEqual([T1]);
 	});
 

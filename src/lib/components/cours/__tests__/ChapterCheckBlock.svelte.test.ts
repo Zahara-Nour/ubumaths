@@ -136,7 +136,7 @@ describe('ChapterCheckBlock', () => {
 		it('10 modèles → encore des ronds (M4)', async () => {
 			const c = await carte({ mastered: 4, total: 10, started: true });
 			expect(c.querySelectorAll('[data-dot]').length).toBe(10);
-			expect(c.querySelector('[role="progressbar"]')).toBeNull();
+			expect(c.querySelector('[data-bar]')).toBeNull();
 		});
 
 		it('tous réussis → verte', async () => {
@@ -147,9 +147,10 @@ describe('ChapterCheckBlock', () => {
 		it('plus de 10 modèles → une barre au lieu des ronds (M4, seuil baissé de 12 à 10)', async () => {
 			const c = await carte({ mastered: 4, total: 11, started: true });
 			expect(c.querySelectorAll('[data-dot]').length).toBe(0);
-			const bar = c.querySelector('[role="progressbar"]');
-			expect(bar?.getAttribute('aria-valuenow')).toBe('4');
-			expect(bar?.getAttribute('aria-valuemax')).toBe('11');
+			// La barre est muette : « 4 / 11 » est lu juste à côté
+			const bar = c.querySelector<HTMLElement>('[data-bar]');
+			expect(bar?.getAttribute('aria-hidden')).toBe('true');
+			expect(bar?.querySelector<HTMLElement>('span')?.style.width).toMatch(/^36\.36/);
 			expect(c.textContent).toContain('4 / 11');
 		});
 

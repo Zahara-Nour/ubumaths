@@ -338,7 +338,10 @@ compté une fois (`ChapterSeries.templateIds`). La tuile est grise (aucune répo
 orange (commencée) ou verte (tous réussis), avec un rond par modèle, les pleins d'abord, et
 « 4 / 6 » ; au-delà de 10 modèles, une barre (12 ronds débordaient d'une tuile sur iPhone SE).
 Réponses illisibles → tuiles sans maîtrise et « Progression indisponible » sous le titre du bloc.
-_Vérifié le 2026-12-01._
+Les réponses d'un **contrôle** comptent aussi (validé par David le 2026-12-01) : aucun réglage ne
+cache aujourd'hui les résultats d'un contrôle. Si un jour un contrôle les cache jusqu'à ce que le
+prof les publie, il faudra écarter ses réponses ici, sinon la tuile qui passe au vert laisserait
+deviner le verdict. _Vérifié le 2026-12-01._
 
 ### Publier une fiche = la distribuer
 

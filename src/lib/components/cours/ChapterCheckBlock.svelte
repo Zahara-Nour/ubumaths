@@ -93,11 +93,8 @@
 		{#if m.total > MAX_DOTS}
 			<span
 				class="h-1.5 min-w-12 flex-1 overflow-hidden rounded-full bg-muted"
-				role="progressbar"
-				aria-valuemin={0}
-				aria-valuemax={m.total}
-				aria-valuenow={m.mastered}
-				aria-label="Modèles réussis"
+				data-bar
+				aria-hidden="true"
 			>
 				<span class="block h-full bg-current" style:width="{(100 * m.mastered) / m.total}%"></span>
 			</span>
