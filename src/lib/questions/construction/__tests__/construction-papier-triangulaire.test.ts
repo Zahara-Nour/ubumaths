@@ -14,6 +14,7 @@ import '../positions-setup';
 import { constructionExpected, constructionPositions, constructionShapes } from '../positions';
 import { assertConstructionChecks, judgeConstruction } from '../judge';
 import { SYMMETRY_FLIPPED_LATTICE_FEEDBACK, SYMMETRY_OBLIQUE_FEEDBACK } from '../symmetry';
+import { rotationSenseFeedback } from '../point';
 import { readConstructionHeader } from '#lib/ubumark/parser/construction-parser.ts';
 
 const H = Math.sqrt(3) / 2;
@@ -99,6 +100,21 @@ describe('points à placer sur papier triangulaire', () => {
 		expect(() => assertAuthor(source)).not.toThrow();
 		expect(judge(source, pt(3, 2 * H)).status).toBe('correct');
 		expect(judge(source, pt(4, 2 * H)).status).toBe('incorrect');
+	});
+
+	it('rotation dans le mauvais sens : le message du sens (pas « pas à sa place »)', () => {
+		// O (4 ; √3), A (6 ; √3) : +60° → (5 ; 2√3), −60° → (5 ; 0)
+		const source = figure(
+			'triangulaire',
+			'point',
+			["point A' = rotation(A, centre=O, angle=60)"],
+			['O = point(4, sqrt(3))', 'A = point(6, sqrt(3))']
+		);
+		expect(() => assertAuthor(source)).not.toThrow();
+		expect(judge(source, pt(5, 4 * H)).status).toBe('correct');
+		const verdict = judge(source, pt(5, 0));
+		expect(verdict.status).toBe('incorrect');
+		expect(verdict.feedback).toBe(rotationSenseFeedback(60));
 	});
 
 	it('symétrie centrale : publiable', () => {

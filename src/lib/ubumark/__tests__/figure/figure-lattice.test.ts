@@ -99,6 +99,38 @@ describe('réseau triangulaire', () => {
 	});
 });
 
+describe('voisin au clavier au bord de la fenêtre', () => {
+	it('haut au bout droit d’une rangée paire : l’autre voisin de la rangée', () => {
+		const up = latticeNeighbor({ x: 8, y: 0 }, [0, 1], ONE, 'triangulaire', W);
+		expect(up.x).toBeCloseTo(7.5);
+		expect(up.y).toBeCloseTo(H);
+	});
+
+	it('bas au bout gauche : l’autre voisin', () => {
+		const down = latticeNeighbor({ x: 0, y: 2 * H }, [0, -1], ONE, 'triangulaire', W);
+		expect(down.x).toBeCloseTo(0.5);
+		expect(down.y).toBeCloseTo(H);
+	});
+
+	it('aucun voisin dans la fenêtre : le curseur ne bouge pas', () => {
+		const at = { x: 8, y: 6 * H };
+		expect(latticeNeighbor(at, [0, 1], ONE, 'triangulaire', W)).toEqual(at);
+		expect(latticeNeighbor({ x: 8, y: 0 }, [1, 0], ONE, 'quadrille', W)).toEqual({ x: 8, y: 0 });
+	});
+
+	it('fenêtre qui commence en négatif, bord hors des points', () => {
+		const w = { xMin: -2.3, xMax: 6, yMin: -2, yMax: 4 };
+		const nodes = latticeNodes(ONE, 'triangulaire', w);
+		expect(nodes.every((n) => n.x >= -2.3 && n.y >= -2)).toBe(true);
+		// Rangées −2 à 4 : j de −2 à 4 (−2 × 0,866 = −1,73 ; 4 × 0,866 = 3,46)
+		expect(new Set(nodes.map((n) => Math.round(n.y / H))).size).toBe(7);
+		const p = nearestLatticeNode({ x: -2.29, y: -1.99 }, ONE, 'triangulaire', w);
+		expect(p.x).toBeGreaterThanOrEqual(-2.3);
+		expect(p.y).toBeGreaterThanOrEqual(-2);
+		expect(isLatticeNode(p, ONE, 'triangulaire', 1e-9)).toBe(true);
+	});
+});
+
 describe('réseau hexagonal (nid d’abeille)', () => {
 	it('l’origine est un point, ses trois voisins aussi ; le centre (1 ; 0) n’en est pas un', () => {
 		expect(isLatticeNode({ x: 0, y: 0 }, ONE, 'hexagonal', 1e-9)).toBe(true);

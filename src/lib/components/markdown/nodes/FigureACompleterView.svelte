@@ -1084,9 +1084,8 @@
 		if (!move) return;
 		event.preventDefault();
 		// Outil 111 : sur papier triangulaire, haut / bas = la rangée voisine
-		const next = latticeNeighbor(at, move, grid, node.header.paper);
-		const { xMin, xMax, yMin, yMax } = scene.viewport;
-		cursor = next.x >= xMin && next.x <= xMax && next.y >= yMin && next.y <= yMax ? next : at;
+		const next = latticeNeighbor(at, move, grid, node.header.paper, scene.viewport);
+		cursor = next;
 		// Outil n° 84 : la mine du compas suit le curseur clavier
 		if (drawing.arc) apply(trackArc(drawing, cursor));
 	}

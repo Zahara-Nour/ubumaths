@@ -567,7 +567,10 @@ function wrongPointFeedback(
 	const translation = shapes?.grid ? null : translationOf(check.expression);
 	if (translation) return translationFeedback(check, translation, drawn, at, points);
 	// Outil n° 71a : sur quadrillage, le message d'avant (on y compte les carreaux)
-	const rotation = shapes?.grid ? null : rotationOf(check.expression);
+	// Outil 111 : sur papier triangulaire ou hexagonal, les messages du sens et de l'angle
+	// (rotation de 60° ou 120°, on n'y compte pas de carreaux)
+	const rotation =
+		shapes?.grid && !isTriangularPaper(shapes.paper) ? null : rotationOf(check.expression);
 	if (rotation) return rotationFeedback(check, rotation, drawn, points);
 	// Outil n° 71b, de même
 	const homothety = shapes?.grid ? null : homothetyOf(check.expression);

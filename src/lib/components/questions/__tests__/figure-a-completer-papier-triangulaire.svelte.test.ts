@@ -141,4 +141,25 @@ describe('case « figure » sur papier triangulaire (outil 111)', () => {
 		validateButton(container).click();
 		await expect.poll(() => container.textContent).toContain(SYMMETRY_FLIPPED_LATTICE_FEEDBACK);
 	});
+
+	it('clavier : flèches haut puis bas reviennent au même point, annoncé par sa rangée', async () => {
+		const { container } = await render(FlashCard, {
+			target: mainElement(),
+			props: { instance: instance(), interactive: true }
+		});
+		const rect = await zone(container);
+		const key = (k: string) =>
+			rect.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+		rect.focus({ focusVisible: true } as FocusOptions);
+		await expect.poll(() => container.querySelector('[data-testid="curseur"]')).not.toBeNull();
+		key('ArrowRight');
+		const status = () => container.querySelector('p[role="status"]')?.textContent ?? '';
+		await expect.poll(status).toMatch(/rangée \d/);
+		const before = status();
+		key('ArrowUp');
+		await expect.poll(status).not.toBe(before);
+		expect(status()).toMatch(/rangée \d/);
+		key('ArrowDown');
+		await expect.poll(status).toBe(before);
+	});
 });

@@ -151,24 +151,40 @@ export function isLatticeNode(
 /**
  * Voisin au clavier : gauche / droite = un pas sur la rangée ; haut / bas = une
  * rangée (vers la droite en montant, vers la gauche en descendant, pour revenir
- * au même point). Hexagonal : un centre se saute (un pas de plus).
+ * au même point ; au bord de la fenêtre, l'autre voisin de la rangée). Hexagonal :
+ * un centre se saute (un pas de plus). Sans voisin dans la fenêtre : `at`.
  */
 export function latticeNeighbor(
 	at: Point,
 	move: readonly [number, number],
 	grid: FigureStep,
-	paper: FigurePaper
+	paper: FigurePaper,
+	w?: FigureWindow
 ): Point {
+	const inside = (p: Point) =>
+		!w ||
+		(p.x >= w.xMin - EDGE && p.x <= w.xMax + EDGE && p.y >= w.yMin - EDGE && p.y <= w.yMax + EDGE);
 	if (!isTriangularPaper(paper)) {
-		return { x: clean(at.x + move[0] * grid.x), y: clean(at.y + move[1] * grid.y) };
+		const next = { x: clean(at.x + move[0] * grid.x), y: clean(at.y + move[1] * grid.y) };
+		return inside(next) ? next : at;
 	}
 	const s = grid.x;
-	const delta = { x: move[0] * s + (move[1] * s) / 2, y: move[1] * s * ROW_HEIGHT };
-	let next = nearestLatticeNode({ x: at.x + delta.x, y: at.y + delta.y }, grid, 'triangulaire');
-	if (paper === 'hexagonal' && !isLatticeNode(next, grid, paper, EDGE * Math.max(1, s))) {
-		next = nearestLatticeNode({ x: next.x + delta.x, y: next.y + delta.y }, grid, 'triangulaire');
+	const step = (dx: number) => {
+		const delta = { x: dx, y: move[1] * s * ROW_HEIGHT };
+		let next = nearestLatticeNode({ x: at.x + delta.x, y: at.y + delta.y }, grid, 'triangulaire');
+		if (paper === 'hexagonal' && !isLatticeNode(next, grid, paper, EDGE * Math.max(1, s))) {
+			next = nearestLatticeNode({ x: next.x + delta.x, y: next.y + delta.y }, grid, 'triangulaire');
+		}
+		return next;
+	};
+	const first = step(move[0] * s + (move[1] * s) / 2);
+	if (inside(first)) return first;
+	// Haut / bas au bord : l'autre voisin de la rangée
+	if (move[1] !== 0) {
+		const other = step(move[0] * s - (move[1] * s) / 2);
+		if (inside(other)) return other;
 	}
-	return next;
+	return at;
 }
 
 /**
