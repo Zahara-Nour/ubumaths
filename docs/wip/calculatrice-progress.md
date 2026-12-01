@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 23._
+_Mis à jour le 2026-12-02, après la décision 24._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-trois choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-quatre choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; la fin du n° 8 (reste des réglages, décision 23 : à faire confirmer), puis les n° 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; les n° 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -206,10 +206,18 @@ l'Atelier, pour des maths bien écrites.
 23. **Unité des angles** (« a », 2026-12-02) : collège = degrés toujours, sans réglage. Lycée =
     **démarre toujours en radians**, l'élève bascule lui-même (étiquette DEG / RAD visible au-dessus
     de la saisie) ; **le prof ne règle rien** (décision 10 tenue). Écartée : l'unité imposée par le
-    prof dans son modèle (recommandée, refusée par David). Proposé, **pas encore confirmé** : touche °
+    prof dans son modèle (recommandée, refusée par David). Puis confirmé (« je valide ») : touche °
     (`cos(60°)` en degrés quel que soit le réglage) ; pas de réglage du nombre de chiffres (7
     significatifs) ; notation scientifique automatique (≥ 10¹⁰, < 10⁻⁴), écrite `2,5 × 10⁻⁵` ; pas
     de mode examen ; virgule décimale, point-virgule séparateur.
+24. **La ligne de Calculs = la saisie « Écriture mathématique » de l'Atelier** (« je veux le
+    natural input comme dans l'atelier pour la ligne de calcul », 2026-12-02) : la logique de
+    `src/lib/atelier/natural-input.ts` (champ `NaturalField.svelte`), reprise telle quelle — le
+    premier mot décide (commande, définition ou calcul), sans point ; petits mots (de, à, sur…)
+    seulement dans une commande ; modèles à trous ; graphies sans accent et conjuguées
+    (`CONJUGATIONS`) ; propositions de complétion ; unités lues après « nombre + espace ». Bornée
+    par les décisions 13 et 22 : commandes de la décision 22 seulement, pas de définitions
+    (`f(x) = …`, `a = 5`) au collège.
 
 ## Choix à faire (un par un, avec David)
 
@@ -226,7 +234,8 @@ l'Atelier, pour des maths bien écrites.
    **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
    Complétion, modèles à trous, rappel ↑ ↓ ?
 7. ~~Exact, approché ou les deux~~ → décision 14.
-8. **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
+8. ~~Les réglages~~ → décision 23. Ancien texte :
+   **Les réglages** : degrés / radians, nombre de chiffres, notation scientifique, mode examen…
    lesquels à l'élève, lesquels au prof ?
 9. **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
