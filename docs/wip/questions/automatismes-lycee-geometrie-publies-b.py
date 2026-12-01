@@ -2,7 +2,7 @@
 scripts/questions/automatismes-lycee-geometrie-publies/ (chantier automatismes-lycee-geometrie :
 fiches P5 à P9, lot B).
 
-Phase 0 : section « Variations de modèles publiés » de docs/wip/automatismes-lycee-geometrie-fiches.md
+Phase 0 : section « Variations de modèles publiés » de docs/archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-fiches.md
 (validée par le prof). Les variations s'ajoutent À LA FIN (les réponses des élèves gardent l'indice de
 leur variation) ; seuls `variations` et `testSpecs` changent, jamais `shared`, `options`, `title`,
 `level`, `grades`. Le script repart du contenu de prod (variations et specs d'origine, comptées dans

@@ -1,25 +1,23 @@
 # Chantier « automatismes-lycee-geometrie » — automatismes officiels du lycée, bloc « géométrie »
 
 > Cinquième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
-> des fonctions ([journal archivé](../archive/wip/automatismes-lycee-fonctions/automatismes-lycee-fonctions-progress.md)).
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
+> des fonctions ([journal archivé](../automatismes-lycee-fonctions/automatismes-lycee-fonctions-progress.md)).
 > Skill `automatismes` ; idées reprises d'ailleurs : rubrique « Géométrie » des automatismes de 1re (codes `1A-G`,
-> 29 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> 29 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3573._
+_Mis à jour le 2026-12-01, après #3575. Chantier CLOS._
 
-- **État** : relecture validée par David (§ 8) ; PR des séries ouverte · **Prochaine action** : après la
-  publication de N1, la relire par MCP, puis clôture (§ 10 de la skill `automatismes`) · **En attente de
-  David** : `garde-niveaux-tags.ts` puis `publier-lot.ts` (simulation, puis `--publier`) ·
-  **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-geometrie-relecture`, `chore/automatismes-lycee-geometrie-relecture`.
+- **État** : bloc publié (N1 b30c4428 publié, 20 variations sur 12 publiés en prod), relecture validée,
+  journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -130,3 +128,16 @@ pour les fonctions : le rollback efface toutes les références des deux points,
 - Brouillon N1 relu par `/dev/modeles?titre=Longueur exacte avec un angle remarquable`.
 - Séries enregistrées par David : 5d66406b (2de), d621811c (3e), f4382af6 (4e), dc58f4b2 (5e), 9d2f1090 (6e).
 - David (2026-12-01) : « je valide ». Verdicts lus en base (MCP) sur les 13 : aucun.
+- #3575 mergée le 2026-12-01 (séries de relecture et journal), worktree retiré.
+
+## 9. Publication (2026-12-01)
+
+- David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1
+  (b30c4428) relu `published`, niveau 2, par MCP.
+- Répartition : les 12 publiés réservés sont retirés (migration de contenu jouée avec #3573) ; rubrique 1A-G
+  « publiée (2026-12-01) ». Skill `automatismes` : bloc géométrie marqué « (publié) ».
+
+## 10. Clôture (2026-12-01)
+
+- David : pas de fiche d'automatismes ; clôture validée. Rien de neuf à verser dans `couvrir-un-niveau.md`
+  (cadrage inchangé). Journal, relevé et fiches archivés ici ; scripts laissés dans `docs/wip/questions/`.
