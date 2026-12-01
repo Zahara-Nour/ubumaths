@@ -275,7 +275,13 @@ points d'un niveau), `src/lib/server/curriculum-coverage.ts`,
   lecture comme en écriture (`is_admin()`), anon refusé (42501) ; auteur et date posés par un trigger
   (sauf en service_role, pour la reprise des verdicts des artefacts) ; CASCADE avec le modèle.
 - `series` : composition de questions (catégories, nombre, durée), verrouillée dès qu'un élève a
-  commencé.
+  commencé ; `notion_node_id` et `series_type` facultatifs (bloc « Je vérifie que j'ai compris »
+  d'un chapitre, `20261201090117`), hors du verrou : [evaluations.md](evaluations.md).
+  ⚠️ Le verrou (`series_lock_guard`) compare une **liste** de colonnes (`title`, `description`,
+  `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
+  modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
+  `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
+  _Vérifié le 2026-12-01._
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).

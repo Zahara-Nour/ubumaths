@@ -214,6 +214,20 @@ describe('notion et type d’une série', () => {
 		expect(data).toEqual([{ id: seriesId, notion_node_id: notionId, series_type: 'methods' }]);
 	});
 
+	it('l’élève, qui lit la série, ne peut pas en changer le type : 0 ligne, rien de changé', async () => {
+		const { data, error } = await student.client
+			.from('series')
+			.update({ series_type: 'review', notion_node_id: null })
+			.eq('id', seriesId)
+			.select('id');
+		expect(error).toBeNull();
+		expect(data).toEqual([]);
+		expect(await seriesTruth(seriesId)).toMatchObject({
+			notion_node_id: notionId,
+			series_type: 'methods'
+		});
+	});
+
 	it('l’élève d’une autre classe ne lit pas la série', async () => {
 		const { data, error } = await elsewhere.client.from('series').select('id').eq('id', seriesId);
 		expect(error).toBeNull();

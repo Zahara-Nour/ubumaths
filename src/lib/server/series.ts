@@ -32,6 +32,7 @@ export const SERIES_LOCKED_DELETE_MESSAGE =
 export const SERIES_IN_USE_MESSAGE =
 	'Cette série est utilisée par un contrôle : elle ne peut pas être supprimée. Duplique-la pour en faire une autre.';
 export const SERIES_NOT_FOUND_MESSAGE = 'Série introuvable';
+export const SERIES_UNKNOWN_NOTION_MESSAGE = 'Notion inconnue';
 
 const MAX_TITLE_LENGTH = 200;
 const COPY_PREFIX = 'Copie de ';
@@ -53,7 +54,7 @@ export class SeriesError extends Error {
  */
 export function mapSeriesWriteError(
 	error: { code?: string; message?: string },
-	operation: 'update' | 'delete'
+	operation: 'create' | 'update' | 'delete'
 ): SeriesError {
 	if (error.code === SERIES_LOCKED_SQLSTATE) {
 		return new SeriesError(
@@ -63,6 +64,12 @@ export function mapSeriesWriteError(
 	}
 	if (error.code === FOREIGN_KEY_VIOLATION && operation === 'delete') {
 		return new SeriesError(409, SERIES_IN_USE_MESSAGE);
+	}
+	// À l'écriture, la seule clé étrangère que le prof choisit est la notion
+	// (`notion_node_id`) : un identifiant qui ne désigne aucun nœud est une
+	// requête invalide, pas une panne.
+	if (error.code === FOREIGN_KEY_VIOLATION) {
+		return new SeriesError(400, SERIES_UNKNOWN_NOTION_MESSAGE);
 	}
 	return new SeriesError(500, 'Enregistrement impossible, réessayer dans un instant');
 }
@@ -217,6 +224,9 @@ export async function createSeries(
 		.select()
 		.single();
 
+	if (error?.code === FOREIGN_KEY_VIOLATION) {
+		throw mapSeriesWriteError(error, 'create');
+	}
 	if (error || !data) {
 		logger.error('[createSeries] Insertion impossible :', error);
 		throw new SeriesError(500, "La série n'a pas pu être enregistrée");

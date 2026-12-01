@@ -109,7 +109,7 @@ modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
 - Sans compte (ADR 0025) : `src/routes/(public)/cours/[token]/` (tout le cours, chapitre par
   chapitre), `fiche/[id]/` (PDF en lecture) et `document/[id]/+server.ts` (redirection 303).
 - Composants : `src/lib/components/cours/` (élève : `ChapterCard`, `ChecklistSection`,
-  `ChapterSeriesCard`, `ChapterRevisionButton` → `/dashboard/revisions/chapitres/[chapterId]`) et
+  `ChapterSeriesCard`, `ChapterCheckBlock` (bloc « Je vérifie que j'ai compris »), `ChapterRevisionButton` → `/dashboard/revisions/chapitres/[chapterId]`) et
   `cours/teacher/` (`ChapterSectionsEditor` + `section-dnd.ts`, `ChapterAddDialogs`,
   `DocumentUpload`, `PublicationToggle`, `StudentProgressTable`, `CourseShareLinkCard`).
   `ChapterSeriesCard` ne demande que titre, forme, nombre de questions et lien : la page publique
@@ -295,8 +295,23 @@ migration `supabase/migrations/20260915260000_chapter_sections.sql` (plus
 Une **série** rattachée reste celle du prof : le lien la suit, son titre et sa composition sont
 relus à chaque chargement (`readStoredSeriesMany` : des modèles, ADR
 0035 ; de même pour le cours partagé, `resolveCourseShareToken`). L'élève la lance dans la **forme**
-choisie au rattachement (`setSeriesForm`), sans note, par le lien de l'entraînement libre
-(`?modeles=…&mode=…`, voir [evaluations.md](evaluations.md#les-formes-dune-série)).
+choisie au rattachement (`setSeriesForm`) — Flash-cards (`flash`, défaut), Saisie (`typing`) ou
+Contrôle blanc (`interactive`), le bouton de l'éditeur passant de l'une à la suivante — sans note,
+par le lien de l'entraînement libre (`?modeles=…&mode=…`, voir
+[evaluations.md](evaluations.md#les-formes-dune-série)).
+
+**Bloc « Je vérifie que j'ai compris »** (chantier `bilan-chapitre`, 2026-12-01). Une série qui a un
+**type de série** (Cours, Méthodes, Démonstrations, Algorithmes, Applications, Problèmes, Bilan ;
+colonnes `series.series_type` et `series.notion_node_id`, voir [evaluations.md](evaluations.md))
+quitte sa section chez l'élève connecté et va dans ce bloc, en bas du chapitre
+(`splitCheckSeries`, puis `buildCheckBlock` dans `src/lib/server/chapter-check-block.ts`) : un groupe
+par notion, dans l'ordre où la notion apparaît dans le plan, les types dans l'ordre de la liste ;
+puis « Plusieurs notions » (typée, sans notion) ; puis « Bilan du chapitre » (bilan sans notion).
+Une section qui n'avait que des séries typées disparaît du plan, comme toute section vide. Une
+série sans type reste à sa place. Dans l'éditeur, une série typée porte l'étiquette
+« Bloc · <type> » et un crayon vers sa page de modification (titre, notion, type). Le lien de
+consultation ne connaît pas encore le bloc : les séries typées y restent dans leur section.
+_Vérifié le 2026-12-01._
 
 ### Publier une fiche = la distribuer
 

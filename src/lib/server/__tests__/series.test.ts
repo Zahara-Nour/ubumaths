@@ -213,6 +213,29 @@ describe('updateSeries — description', () => {
 });
 
 describe('updateSeries — notion et type (bilan-chapitre)', () => {
+	it('une notion inconnue (clé étrangère) est une 400, pas une panne', async () => {
+		const fake = createFakeSupabase(() => ({ error: { code: '23503', message: 'fk' } }));
+		await expect(
+			updateSeries(fake.client, SERIES_ID, {
+				description: undefined,
+				notion_node_id: '44444444-4444-4444-8444-444444444444'
+			})
+		).rejects.toMatchObject({ status: 400 });
+		await expect(
+			createSeries(
+				fake.client,
+				{
+					title: 'T',
+					grade: '6',
+					description: null,
+					items: [ITEM],
+					notion_node_id: '44444444-4444-4444-8444-444444444444'
+				},
+				TEACHER
+			)
+		).rejects.toMatchObject({ status: 400 });
+	});
+
 	it('écrit la notion et le type seuls, et les efface avec null', async () => {
 		const fake = createFakeSupabase(() => ({ data: [seriesRow()] }));
 		await updateSeries(fake.client, SERIES_ID, {
