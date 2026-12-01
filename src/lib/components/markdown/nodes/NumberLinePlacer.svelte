@@ -19,6 +19,9 @@
 	  ordinaire. Faux : « Tu as placé le point sur 9. » (« Tu as placé B sur 9. »
 	  par point faux) et la droite juste à côté, tous les points en vert.
 	- Sans `answers` (aperçu du prof, cours) : le même geste, rien de jugé.
+	- Droite avec zoom (outil n° 58, `docs/wip/outil-line-zoom-progress.md`) : le
+	  geste se fait sur le DERNIER zoom, seul à porter le point de l'élève ; au
+	  corrigé, le point juste sur toutes les droites où il tombe.
 
 	@module components/markdown/nodes/NumberLinePlacer
 -->
@@ -77,7 +80,8 @@
 	/** Conseil « téléphone » : pas dans les onglets qui imitent l'élève (aperçu prof) */
 	const advice = readAuthoringAdvice();
 
-	let config = $derived(node.config);
+	/** La droite du geste : le dernier zoom s'il y en a, sinon la droite elle-même */
+	let config = $derived(node.zooms?.at(-1) ?? node.config);
 	let targets = $derived<NumberLineTarget[]>(node.placer ?? []);
 	let several = $derived(targets.length > 1);
 	/** Prof : graduations trop serrées pour le doigt sur un téléphone */
@@ -317,7 +321,7 @@
 		onpointercancel={handlePointerUp}
 		onkeydown={handleKeyDown}
 	>
-		<NumberLine node={shown} {showErrors} pointsOnLine />
+		<NumberLine node={shown} {showErrors} pointsOnLine pointsOnLastRowOnly />
 	</div>
 
 	{#if showControls}
