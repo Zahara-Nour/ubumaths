@@ -82,6 +82,15 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
 - Précise deux décisions antérieures : « l'atelier détient les noms » (en-tête de
   `atelier/engine.ts`) — c'est désormais sa mémoire des objets ; « le remplacement se fait une fois,
   à l'entrée du registre » (journal, 2026-11-30) — il s'y fait toujours, depuis le contexte.
+- **Le rangement** (précisé le 2026-12-01, validé par David : « oui ») : la liste des objets est
+  rangée dans un tableau que l'outil peut **prêter** à sa mémoire. Un outil à écran (l'Atelier, la
+  calculatrice graphique) prête un tableau que son écran suit, pour ne redessiner que l'objet qui
+  change ; la mémoire y écrit sans savoir qu'il est suivi. Le prêt est facultatif : sans lui
+  (`pnpm math`), la mémoire a son propre tableau. **Seule la mémoire écrit dans le rangement** :
+  l'outil qui le prête le lit, il n'y écrit jamais à côté. Un test garde cette règle à la fin de
+  l'étape A du chantier, comme un autre garde l'absence d'écran dans le module. Écarté : la
+  mémoire garde sa liste et l'outil la recopie — deux listes à tenir d'accord, et le suivi objet
+  par objet à réécrire dans chaque outil à écran.
 - Reste inchangé : les étapes de résolution vivent dans l'Atelier (D3 du chantier) ; statistiques,
   lois, `.tabuler`, `.relever` aussi (Q1), avec leurs listes.
 - **Ouvert, à étudier avant le code** : les liens traversent les genres d'objets (un point sur une

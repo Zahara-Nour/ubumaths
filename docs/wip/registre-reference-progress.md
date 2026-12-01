@@ -27,8 +27,7 @@ _Mis à jour le 2026-12-01, après #3561._
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : rien de bloquant. Dit le 2026-12-01, sans réponse encore : le
-  rangement PRÊTÉ par l'Atelier (`ObjectStore`, choix fait seul en A1) ; l'outil PRÉVENU d'un
+- **En attente de David** : rien de bloquant. Dit le 2026-12-01, sans réponse encore : l'outil PRÉVENU d'un
   renommage et d'une suppression (`ObjectMemoryOwner`, choix fait seul en A2, pour les diagrammes) ; deux vérifs à l'écran
   rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
@@ -45,6 +44,12 @@ _Mis à jour le 2026-12-01, après #3561._
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
   aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
   être calculé » ; Atelier : premier terme en fraction refusé (règle S1).
+- **Tranché le 2026-12-01 (« oui ») — NE PAS reposer** : le rangement PRÊTÉ (`ObjectStore`) est
+  validé et écrit dans l'ADR 0048 (Conséquences, « Le rangement ») : seule la mémoire y écrit ;
+  prêt facultatif (par défaut la mémoire a son tableau — à coder en A6 ou B, pour `pnpm math`) ;
+  test de garde à écrire en fin d'étape A (plus aucune écriture directe de la liste dans
+  `atelier.svelte.ts`). La calculatrice = calculatrice GRAPHIQUE de niveau lycée : elle prêtera
+  un tableau suivi par son écran, comme l'Atelier.
 - **Tranché — NE PAS reposer** : suite avec un trou (`1/(n-3)`) étudiée APRÈS le trou, avec
   la note (2026-12-01) ; premier rang 0 sauf terme inexistant ; inéquations écrites
   `n ≥ 50`, `1 ≤ n ≤ 3` ; limite en +∞ sous la conclusion ; « trop grand pour être calculé » ;
