@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils serie-gestes-ecole (outil 112 : gestes d'école et de collège dans une série imprimée)
 date: 2026-12-01
-status: PR 1 mergée (#3525, 2026-12-01) ; PR 2 (figure à compléter) à faire
+status: clos, outil 112 livré (#3525, #3542, 2026-12-01)
 ---
 
 # Lot `serie-gestes-ecole` — outil 112
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3525._
+_Mis à jour le 2026-12-01, après #3542._
 
-- **État** : PR 1 mergée (#3525 : opération, partage, collection, monnaie, cubes, patron) · **Prochaine action** : PR 2, figure à compléter (44 modèles) : recréer le worktree `../ubumaths-wt-outil-serie-gestes-ecole` (branche `feat/outil-serie-gestes-ecole-figure`), puis corrigé en vert à partir des `solution*` de `drawing.ts` (écran) traduits pour le PDF, impression en vraie grandeur (1 unité = 1 cm, décision A), « Une construction possible » (B), figure de travail imprimée seule · **En attente de David** : rien · **Pièges en cours** : `mesurer-refus.ts` pour recompter ; la ligne 112 d'`outils-manquants.md` reste « À faire » jusqu'à la PR 2 · **Worktree / branche** : retirés après #3525
+- **État** : chantier clos, outil 112 livré (PR 1 #3525, PR 2 #3542) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : `vraie-grandeur:` et `solution:` d'une figure à compléter sont posées par la série seulement (refusées dans un modèle) · **Worktree / branche** : retirés après #3542
 
 ## Mesure (2026-12-01, base locale)
 
@@ -120,6 +120,7 @@ compléter 43, figure de travail 1).
 - Tests : `serie-automatismes-figures.test.ts` (5, rouges sans le changement),
   `figure-a-completer-corrige-typst.test.ts` (9), `typst-generator.test.ts` (`AOy`),
   écran `serie-figures.svelte.test.ts` (2).
+- Mergée : #3542 (2026-12-01).
 - Revue (`code-reviewer`, Opus) : rien de bloquant. Repris : `solution:` et `vraie-grandeur:`
   écrites dans un modèle sont refusées par le générateur (sinon une case impossible à l'écran,
   ou la vraie grandeur hors série), test rouge puis vert ; noms du fond d'un pavé décalés comme
