@@ -1,0 +1,34 @@
+{
+	"migration": "supabase/migrations/20261130232656_questions_automatismes_lycee_proportions_neufs_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "7650255d-9d11-4747-b1e3-d0c7c874c55d",
+			"title": "Comparer des proportions écrites sous des formes différentes",
+			"fichier": "n1-comparer-proportions.json",
+			"branche": "Statistiques",
+			"notion": "Représenter des données",
+			"sousNotion": "effectifs et fréquences",
+			"points": ["2-375"]
+		},
+		{
+			"id": "723c3b0b-1fce-4c9b-8f50-bed8d03a0849",
+			"title": "Reconnaître les calculs qui donnent p % de N",
+			"fichier": "n2-calculs-de-p-pourcent.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		},
+		{
+			"id": "5c9f9111-64c4-4742-91b1-90c0b6ccf31d",
+			"title": "Comparer des pourcentages de quantités",
+			"fichier": "n3-comparer-pourcentages-de-quantites.json",
+			"branche": "Proportionnalité",
+			"notion": "Pourcentages",
+			"sousNotion": "calculs de pourcentages",
+			"points": ["4-056"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
