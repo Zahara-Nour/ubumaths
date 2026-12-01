@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 22._
+_Mis à jour le 2026-12-02, après la décision 22 (complétée)._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
   plein de choses à choisir ensemble »). Vingt-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; deux questions ouvertes de la décision 22 (factoriser / développer / simplifier au collège ? formes conjuguées aussi à l'Atelier ?), puis les n° 8 à 11. Maquettes :
+  question à la fois** ; les n° 8 (réglages), 9 (traces vues par le prof), 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -195,11 +195,14 @@ l'Atelier, pour des maths bien écrites.
     `simplifier`, `dériver`, `limite`, `domaine`, `réciproque`. Restent refusées : `variations`,
     `équivalent`, `taylor`, `normale`, `uniforme`, `exponentielle`, `exact`, `décimal` et les outils
     de l'Atelier (`latex`, `arbre`, `analyser`, `empreinte`, `exporter`, `mode`). **Graphies** :
-    sans accents ET **conjuguées** acceptées (`derive`, « comme dans l'Atelier »). Vérifié le
-    2026-12-02 dans `src/lib/atelier/commands.ts` : l'Atelier accepte déjà les formes sans accent
-    (`plain`), mais **pas les conjuguées** — `derive` n'y est qu'une suggestion de `suggestFor`
-    (faute de frappe à distance 1), la commande ne part pas. Ouvert : ces sept commandes au collège ?
-    les formes conjuguées aussi à l'Atelier ?
+    sans accents ET **conjuguées** acceptées (`derive`, « comme dans l'Atelier »), avec la même
+    liste que l'Atelier : `CONJUGATIONS` de `src/lib/atelier/natural-input.ts` (saisie sans point ;
+    `commands.ts` ne traite que les commandes à point, d'où une première vérification fausse le
+    2026-12-02, corrigée par David). **Les sept commandes ajoutées : lycée seulement** (« je suis tes
+    recos ») — `dériver`, `limite`, `domaine`, `réciproque` hors programme au collège (décision 10) ;
+    `factoriser`, `développer`, `simplifier` sont ce qu'on y apprend (comme résoudre, décision 11) ;
+    à ajouter au préréglage Collège si un modèle réel le demande (le prof ne règle pas commande
+    par commande, décision 10).
 
 ## Choix à faire (un par un, avec David)
 
