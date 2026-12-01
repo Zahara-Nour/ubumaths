@@ -1,47 +1,44 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: étape 3 (Q1) finie, f(x) = … au registre (#3495) ; suite : suites au registre, puis pnpm math
+status: suites au registre livrées (#3511) ; suite : PR « n entier », puis pnpm math
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-30, après #3495._
+_Mis à jour le 2026-12-01, après #3511._
 
-- **État** : #3495 mergée — `f(x) = …` définit au registre (comme `.def`), une fonction de la
-  session se déplie à la lecture de la ligne dans toutes les commandes
-  (`cli/core/session-functions.ts`, option `expandFunctions` de `parse`), écart V155 clos,
-  `.def` / `.fns` / `.undef` en français. L'étape 3 (Q1 : `factoriser`, `développer`, `limite`,
-  `réciproque`, `f(x) = …`) est finie. Détail : dernière section du journal.
-- **Prochaine action** (ordre validé par David le 2026-11-30) : famille **« suites »** au
-  registre, phase 0 d'abord — sonder ce que fait l'Atelier (récurrence `u(n+1) = …` avec `u(0)`,
-  indice `u_3` et `u_n = …`, variations d'une suite, n entier), puis proposer les comportements.
-  **Ensuite** `pnpm math` (étape 4).
-- **En attente de David** : une décision pour la calculatrice, dite le 2026-11-30, sans réponse —
-  f définie, `f(x) = 0` REMPLACE f par 0 (comme l'Atelier) ; pistes : prévenir à la redéfinition,
-  ou lire `f(x) = nombre` comme une équation quand f existe. Ne pas traiter sans lui. De même :
-  `.réciproque f+1` lit f comme une lettre ; `.réciproque f(x)+1` (f à deux variables) répond
-  « Je ne sais pas calculer… ».
-- **Vus, non touchés, dits à David** : `f'` tapée seule refusée en anglais ; `f'(x) = 2x` répond
-  `faux` (l'Atelier refuse avec une phrase) ; `a = 2` ne pose pas de valeur au registre
-  (`a := 2`) ; écart V157 (`f(-x) = f(x)` répond `faux` pour f paire).
-- **Tranché — NE PAS reposer** : calculatrice de niveau lycée, donc fonctions nommées ; le
-  remplacement de f se fait à l'entrée du registre ; « sur » / « pour » / « si » refusés, à
-  descendre plus tard ; `u(n) = …` lue comme une fonction de n en attendant la famille suites ;
-  `f(x,y) = …` définit ; l'Atelier garde son propre remplacement. Plus anciens : sections du
-  journal et bloc d'après #3480 (historique git).
+- **État** : #3511 mergée — famille « suites » au registre : `u(n+1) = …` et `u_{n+1} = …`
+  définissent une récurrence (`cli/core/session-sequences.ts`, `EvalState.recurrences`), premier
+  terme par `avec u(0) = 3` ou `u(0) = 3` tapé ensuite, `u_n = 2n+1` définit, `u_5` répond le
+  terme, `u_{n+1}` lue dans les commandes, `.limite u` en +∞ ; l'écriture du cours, le premier
+  terme et `.limite u` valent aussi dans l'Atelier. Détail : dernières sections du journal.
+- **Prochaine action** (découpage validé par David le 2026-12-01) : PR **« n entier »**, phase 0
+  d'abord — `.variations` d'une suite par le signe de u(n+1) − u(n) (« croissante à partir du
+  rang 2 »), `.résoudre` en n entier (`u(n) = 4` → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil
+  `2^n > 100` reste `n > … ≈ 6,64`, tranché). Écart V158. **Ensuite** `pnpm math` (étape 4).
+- **En attente de David** : (1) V159 — termes d'une récurrence en flottants montrés comme exacts
+  (`u(60)` de `2u(n)` → `1152921504606850000`, sans `≈`, Atelier aussi) : dans « n entier » ou à
+  part ? (2) dit le 2026-11-30, sans réponse : f définie, `f(x) = 0` REMPLACE f par 0 (pistes :
+  prévenir à la redéfinition, ou lire `f(x) = nombre` comme une équation quand f existe). Ne pas
+  traiter sans lui.
+- **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au registre, refusé dans
+  l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace une valeur `a` sans rien
+  dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ;
+  V157 ; `.réciproque f+1`.
+- **Tranché — NE PAS reposer** : calculatrice de niveau lycée ; remplacement de f à l'entrée du
+  registre ; « sur » / « pour » / « si » refusés ; seul le rang 0 ou 1 pose un premier terme,
+  `u(5) = 11` reste un test ; l'Atelier garde ses objets et ses cartes. Plus anciens : sections
+  du journal.
 - **Non tranché** : Q-R6 ; étendre `avec` à `.intégrer`, `.taylor`, `.variations`, `.domaine` ;
   retirer un jour le remplacement de l'Atelier.
-- **Pièges** : lancer TOUTE la suite serveur avant de pousser (machine chargée → des tests de
-  `scripts/__tests__` dépassent leurs 5 s, sans lien) ; `docs:check-a-jour` ne voit que le
-  COMMITÉ ; commitlint : corps ≤ 100 colonnes, sujet en minuscule ; `MM` après un commit = index
-  laissé par lint-staged → `git restore --staged` ; sonder par `execute` / `runInput`, jamais
-  `pnpm math` ; un nouvel écart s'inscrit sur `main`, pas dans le worktree.
-- **Worktree / branche** : `ubumaths-wt-registre-reference`, `feat/registre-reference-suites` :
-  famille « suites » ÉCRITE et relue (phase 0 validée le 2026-12-01, détail en fin de journal),
-  PR à ouvrir ou ouverte — vérifier `gh pr list --head feat/registre-reference-suites`. Ensuite :
-  PR « n entier » avec sa phase 0 (`.variations` d'une suite, `.résoudre` en n entier), puis
-  `pnpm math`. À dire à David : flottants d'une récurrence montrés comme exacts (`u(60)`).
+- **Pièges** : lancer TOUTE la suite serveur avant de pousser (2 tests de `scripts/__tests__`
+  dépassent 5 s sous charge, verts seuls) ; commitlint : en-tête ≤ 100, sujet en minuscule (pas
+  « V158… » en tête) ; dépôt principal : `git pull --rebase` refuse tout arbre modifié, même par
+  une autre session → `git fetch` + `git merge --ff-only origin/main`, puis
+  `git commit -- <mon fichier>` ; sonder par `executeTyped` / `runInput`, jamais `pnpm math` ; un
+  écart s'inscrit sur `main` (`pnpm ecarts ajouter`), APRÈS s'être mis à jour.
+- **Worktree / branche** : aucun, à créer pour la PR suivante (celui de #3511 est retiré).
 
 ---
 
