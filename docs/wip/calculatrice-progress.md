@@ -10,7 +10,9 @@ _Mis à jour le 2026-12-01, journal ouvert._
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
   plein de choses à choisir ensemble »). Cinq choix tranchés (§ Décisions).
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; en cours : n° 2, son allure.
+  question à la fois** ; en cours : n° 2, son allure, à juger par appareil (téléphone, tablette,
+  ordinateur) sur les maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (coque dessinée a),
+  petite appli b), mélange c), téléphone avec ou sans bandeau de consigne, tablette, ordinateur).
 - **En attente de David** : la réponse à la question en cours.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
