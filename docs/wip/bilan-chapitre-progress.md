@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après la publication des 48 modèles._
+_Mis à jour le 2026-12-01, PR 3 en cours (avant ouverture)._
 
-- **État** : PR 1 (#3549), PR 2 (#3555) et modèles (#3557) mergées ; migrations jouées en prod ; **48 modèles publiés en prod** (vérifié) ; code des PR 1 et 2 **pas en prod**
-- **Prochaine action** : David compose les 22 séries depuis le panier (liste exacte § « Les 22 séries à composer ») ; en parallèle PR 3 = maîtrise côté élève (phase 0 validée plus bas), puis PR 4 = tableau du prof
-- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod), puis la composition des 22 séries
-- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`) ; le lien de consultation range encore les séries typées dans leur section ; `pnpm -s` refusé, écrire `pnpm tsx …`
-- **Worktree / branche** : aucun
+- **État** : PR 1 (#3549), PR 2 (#3555), modèles (#3557) mergées, 48 modèles publiés en prod ; code des PR 1 et 2 **pas en prod**. **PR 3 (maîtrise côté élève)** : phase 0 validée, code + tests + doc commités sur la branche, vu à l'écran (§ « PR 3 — avancement ») ; tests ciblés, `check:incremental`, `types:cliquet`, `lint:fast` verts ; **pas encore poussée**
+- **Prochaine action** : revues `code-reviewer` (Sonnet) + `security-auditor` lancées avant un `/clear` : **les relancer** (résultats perdus), corriger, puis push + PR + `pnpm pr:merger`. Ensuite PR « lien de consultation → bloc » (migration, Q1), puis PR 4 = tableau du prof
+- **En attente de David** : `deploy:prod` (sans lui, ni notion, ni type, ni groupe, ni partie sur une série en prod), puis la composition des 22 séries (§ « Les 22 séries à composer »)
+- **Pièges en cours** : chapitre et séries d'essai en base LOCALE (« Probabilités conditionnelles (essai) », classe 1SPE 1, `teacher@local.test`, élève `eleve01`) ; `pnpm voir` exige `--chrome` (WebKit cassé) ; serveur de dev du worktree sur le port 5176 ; `pnpm -s` refusé, écrire `pnpm tsx …`
+- **Worktree / branche** : `ubumaths-wt-bilan-chapitre-maitrise` · `feat/bilan-chapitre-maitrise`
 - **Après ce chapitre** : écrire un skill qui refait la démarche pour un autre chapitre (demandé par David le 2026-12-01)
 
 ## Décisions de David (2026-12-01)
@@ -569,3 +569,15 @@ Questions :
 
 Réponses : M1 à M5 tels quels (seuil de M4 vérifié à l'écran, baissé si 12 ronds débordent sur iPhone) ;
 Q1 → PR à part, après celle-ci.
+
+## PR 3 — avancement (2026-12-01)
+
+- `src/lib/server/series-mastery.ts` : `templateMastery` (règle des deux derniers jours, jour de Paris
+  `schoolDay`), `seriesMastery` (chaque modèle une fois), `readStudentMastery` (traces de l'élève, par lots et
+  pages, `null` si illisibles) ; `ChapterSeries.templateIds` ; `ChapterCheckBlock` : couleur, ronds, barre,
+  « Progression indisponible ». Aucune migration.
+- Vu à l'écran (`pnpm voir --chrome`, iPhone et iPhone SE, base locale, réponses fictives d'`eleve01`
+  ajoutées puis retirées) : vert, orange, gris, M3 (un modèle réussi allume deux séries). **M4 : 12 ronds
+  débordent sur iPhone SE → seuil baissé à 10** (10 ronds tiennent, le compte passe à la ligne ; barre à 11).
+- Contraste : jetons `success` (#a3d651, ~1,7:1) et `warning` (~3,2:1) trop clairs pour du petit texte →
+  texte en `green-700` / `amber-700`, bordures en jetons.
