@@ -1,25 +1,23 @@
 # Chantier « automatismes-lycee-geometrie » — automatismes officiels du lycée, bloc « géométrie »
 
 > Cinquième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
-> des fonctions ([journal archivé](../archive/wip/automatismes-lycee-fonctions/automatismes-lycee-fonctions-progress.md)).
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
+> des fonctions ([journal archivé](../automatismes-lycee-fonctions/automatismes-lycee-fonctions-progress.md)).
 > Skill `automatismes` ; idées reprises d'ailleurs : rubrique « Géométrie » des automatismes de 1re (codes `1A-G`,
-> 29 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> 29 exercices), réservée le 2026-12-01 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3565._
+_Mis à jour le 2026-12-01, après #3575. Chantier CLOS._
 
-- **État** : gros lot fini, revu, rejoué (§ 6) ; PR des fichiers ouverte · **Prochaine action** : merge
-  de la PR, puis worktree `-rangement` et commande `create-questions` à David (chemin absolu)
-  · **En attente de David** : rien · **Pièges en cours** : aucun ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-geometrie-lot`,
-  `feat/automatismes-lycee-geometrie-lot`.
+- **État** : bloc publié (N1 b30c4428 publié, 20 variations sur 12 publiés en prod), relecture validée,
+  journal archivé · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** :
+  aucun · **Worktree / branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -98,3 +96,48 @@ pour les fonctions : le rollback efface toutes les références des deux points,
   4 dm (fiche : 2 à 6), pour rester sous 10 000π (11 tirages) ; P8 v7 couples d'unités non rééquilibrés ;
   P8 erreur « unités non converties » écrite `n/1 π` quand elle est entière (valeur juste).
 - Copies d'essai retirées de la base locale (23 lignes, par id).
+- #3571 mergée le 2026-12-01 (CI verte), worktree `-lot` retiré.
+
+## 7. Prod et migrations (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-rangement`, branche
+  `chore/automatismes-lycee-geometrie-rangement`.
+- Commande donnée à David (brouillon de N1 seulement ; les publiés passent par la migration de contenu) :
+  `pnpm tsx scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-automatismes-lycee-geometrie-rangement/scripts/questions/automatismes-lycee-geometrie-neufs --publier`
+- David a lancé `create-questions --publier` : b30c4428 (N1), brouillon au niveau 1 ; id commité.
+- Migrations : `20261201161232_…_rangement_tags` (générée), `20261201161243_…_publies_contenu` (générée, 20
+  variations sur 12 publiés, 0 corrigée), `20261201161251_…_niveaux` (à la main, gabarit des fonctions).
+- Niveau (relevé MCP, brouillons compris) : « calcul de longueurs » n'a que 1e018c93 au niveau 1 → N1 au
+  niveau 2 (fichier JSON aussi).
+- Test `questions-automatismes-lycee-geometrie-niveaux.test.ts` : 6 verts ; sans l'update, rouge (« lot
+  incohérent : niveaux 0 sur 1 »). Tests des migrations générées : verts (3 fichiers, 1 044 tests).
+- `security-auditor` (2026-12-01) : 0 bloquant, 0 moyen. Mineurs corrigés : un pluriel en commentaire, ordre
+  des rollbacks écrit (niveaux avant rangement). Contenu : 20 variations ajoutées à la fin, aucun HTML, lien
+  ni script ; personne ne gagne d'accès.
+- #3573 mergée le 2026-12-01 (merge retenu pendant un `deploy:prod`, relancé après), `migration list --linked` :
+  seules ces trois en attente ; `db:migrate` joué. Vérifié par MCP : b30c4428 brouillon, niveau 2, « calcul
+  de longueurs », sans tag ; les 12 publiés ont 6, 11, 4, 7, 3, 3, 9, 5, 6, 8, 9, 12 variations (+ 20).
+
+## 8. Relecture (2026-12-01)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-geometrie-relecture`, branche
+  `chore/automatismes-lycee-geometrie-relecture`.
+- Séries de relecture des 12 publiés complétés, une par niveau, délais des modèles :
+  `scripts/series/{2,3,4,5,6}-relecture-automatismes-geometrie-publies.json` (2, 2, 2, 4 et 2 modèles).
+  `creer-serie` lit la prod même en simulation : refusé au mode auto, commande donnée à David.
+- Brouillon N1 relu par `/dev/modeles?titre=Longueur exacte avec un angle remarquable`.
+- Séries enregistrées par David : 5d66406b (2de), d621811c (3e), f4382af6 (4e), dc58f4b2 (5e), 9d2f1090 (6e).
+- David (2026-12-01) : « je valide ». Verdicts lus en base (MCP) sur les 13 : aucun.
+- #3575 mergée le 2026-12-01 (séries de relecture et journal), worktree retiré.
+
+## 9. Publication (2026-12-01)
+
+- David a lancé `garde-niveaux-tags.ts`, puis `publier-lot.ts` (simulation, puis `--publier`) : N1
+  (b30c4428) relu `published`, niveau 2, par MCP.
+- Répartition : les 12 publiés réservés sont retirés (migration de contenu jouée avec #3573) ; rubrique 1A-G
+  « publiée (2026-12-01) ». Skill `automatismes` : bloc géométrie marqué « (publié) ».
+
+## 10. Clôture (2026-12-01)
+
+- David : pas de fiche d'automatismes ; clôture validée. Rien de neuf à verser dans `couvrir-un-niveau.md`
+  (cadrage inchangé). Journal, relevé et fiches archivés ici ; scripts laissés dans `docs/wip/questions/`.

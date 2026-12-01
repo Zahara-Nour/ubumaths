@@ -6,29 +6,24 @@ status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3569 (A4)._
+_Mis à jour le 2026-12-01, après #3574 (séparateur des morceaux ; A4 = #3569)._
 
 - **État** : A1 à A4 mergées (A4 = #3569 : la mémoire se range et se restaure — `storedGrid`,
   `restore`, `isBlank` ; l'`Atelier` n'écrit plus `cells`, `titles` ni la graine). Correctif #3566
   et #3568 (attendu de la vérif « sur ») mergés. Rien de déployé depuis #3540 (aucun `deploy:prod`
   demandé).
+- **Séparateur des morceaux : mergé (#3574)**, Atelier seul, hors étape A. Rien de déployé.
 - **Prochaine action** : PR **A5** (l'affichage passe dans la pochette ; couture laissée par A4 :
   le rappel `restored` de `ObjectMemory.restore` ; à trancher alors : les bornes du curseur
   élargi, pochette ou mémoire). Worktree à créer depuis `origin/main`.
 - **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
   (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
   worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
-- **En attente de David — il veut y RÉFLÉCHIR, ne pas trancher à sa place** :
-  `atelier-fonctions-par-morceaux.spec.ts:84`, encore rouge sur `main`. `x+1 pour x≠1,5 pour x=1`
-  tapé dans une carte est refusé (« Je n'ai pas su lire la condition ») : depuis #3351, `1,5`
-  collé est lu un et demi ; `1, 5` passe. Deux voies dites : (A) garder la lecture décimale,
-  corriger la vérif et préciser le message ; (B) réessayer en coupant à la virgule. Ses mots :
-  « ça demande réflexion et c'est à comparer avec ce qu'on a fait dans l'atelier pour les
-  fonctions composées ». FAIT le 2026-12-01 (après #3569) : relevé (rien sur la virgule côté
-  composées `f(2x)` ; par morceaux : une virgule collée entre deux chiffres est décimale, sinon
-  elle coupe — `topLevelParts`, `withDecimalCommas`) et les deux voies montrées avec l'exemple,
-  en mots simples. Question POSÉE, sans réponse : A ou B, et « composées » = par morceaux ? Si
-  A : vérifier d'abord comment on sépare deux morceaux dans une carte (espace ou ligne).
+- **Tranché le 2026-12-01 (« je valide ») — NE PAS reposer** : dans l'Atelier, **« ; » sépare les
+  morceaux** d'une fonction par morceaux ; la virgule reste lue hors de deux chiffres ; une virgule
+  entre deux chiffres reste décimale, sans réessai, et le refus dit « ; » ; le champ de la carte
+  réaffiche « ; ». « Composées » voulait dire « par morceaux ». Section « Le séparateur des
+  morceaux » en fin de journal. C'est l'Atelier seul : le registre ne lit pas de morceaux.
 - **Calculatrice — confirmé par David À LA SESSION « calc » (2026-12-01, second message ; pas
   entendu ici)** : section « Message de la session calc » en fin de journal. Étapes à l'Atelier
   seul ; statistiques, probabilités et `.tabuler` indispensables à la calculatrice (à descendre au
@@ -45,9 +40,12 @@ _Mis à jour le 2026-12-01, après #3569 (A4)._
   Découpage validé : étapes A (sortir la mémoire, identique, 6 PR), B (`pnpm math` minimal),
   C (contexte de calcul, divergences une par une, l'Atelier fait foi), D ; textes des cellules
   de la grille dans la mémoire, formats et diagrammes dans l'Atelier.
-- **En attente de David** : rien de bloquant. Dit le 2026-12-01, sans réponse encore : l'outil PRÉVENU d'un
-  renommage et d'une suppression (`ObjectMemoryOwner`, choix fait seul en A2, pour les diagrammes) ; deux vérifs à l'écran
-  rouges sur `main` (`atelier-cartes.spec.ts:66`, `atelier-fonctions-par-morceaux.spec.ts:84`).
+- **En attente de David** : rien. (Déjà réglés, la ligne était en retard : la mémoire ne prévient
+  plus l'outil d'un renommage ni d'une suppression, « je te suis » ; `atelier-cartes.spec.ts:66`
+  périmée, corrigée par #3568 ; `atelier-fonctions-par-morceaux.spec.ts:84` verte avec le « ; ».)
+  Vu, non étudié, à lui dire : dans une carte REFUSÉE à deux « pour », Ctrl+A puis Retour arrière
+  laisse un reste (`\text{our}x=1`, vu sous Playwright seulement) ; le « ; » du champ est serré
+  (`x<2;x^2`), lisible.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -82,7 +80,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui d'A4 retiré au merge) ; A5 : en créer un.
+- **Worktree / branche** : aucun (celui du séparateur retiré au merge) ; A5 : en créer un.
 
 ---
 
@@ -3166,3 +3164,50 @@ Rapporté par « calc », pas entendu de David dans cette session-ci.
 - Contexte dit par David, selon elle : la calculatrice ne viendra que dans les modèles de
   questions complexes ; le prof n'y règle que le préréglage et les applications (pour alléger,
   pas pour interdire).
+
+### Quatrième message de « calc » (2026-12-01) : l'application Fonctions au lycée
+
+Rapporté par « calc » (validé par David auprès d'elle, « je valide » ; décision 15 de
+`docs/wip/calculatrice-progress.md`), pas entendu de David dans cette session-ci.
+
+- **Outils sur la courbe** : zéros · minimum / maximum · antécédents de k · intersection de deux
+  courbes · nombre dérivé et tangente en un point (1re) · intégrale avec l'aire coloriée (Tle).
+- **Valeurs** : exactes quand le registre les trouve, avec l'approchée (`x = 2 − √3 ≈ 0,27`) ;
+  sinon l'approchée seule, cherchée sur la courbe par la calculatrice, sans message.
+- **Ce que ça demande au registre** (rien tout de suite, pour l'étape C) : résoudre `f(x) = 0`,
+  `f(x) = k`, `f(x) = g(x)` (déjà `.résoudre`) ; extremums exacts (valeur et abscisse) ; nombre
+  dérivé en un point ; intégrale sur `[a ; b]`. **La calculatrice doit savoir quand le registre
+  n'a PAS trouvé de valeur exacte**, pour se rabattre sur sa recherche numérique.
+- **Écartés** : tableau de variations automatique, coloriage de `f(x) < k`, asymptotes, courbe de
+  `f′` seule.
+
+## Le séparateur des morceaux : « ; » (2026-12-01, hors étape A — Atelier seul)
+
+**Tranché par David (« je valide ») — NE PAS reposer.** Parti de la vérif rouge
+`atelier-fonctions-par-morceaux.spec.ts:84` (`x+1 pour x≠1,5 pour x=1` refusé depuis #3351).
+
+- **Constats** (sondés sur `piecesOf`) : `x pour x<2,3x pour x>=2` était refusé aussi — tout
+  morceau qui commence par un chiffre après une borne entière, pas un cas rare ; la touche « , »
+  du clavier à l'écran écrit `{,}` (décimale), seule sa touche « ; » sépare (lu dans
+  `virtual-keyboard.ts`, pas essayé au téléphone) ; partout ailleurs l'Atelier dit déjà « « ; »
+  sépare les valeurs » (listes, points, `max(1 ; 2)`, constructions) ; la virgule n'avait jamais
+  été posée en question à la phase 0 des fonctions par morceaux (elle venait de l'exemple).
+- **Décision** : (1) « ; » sépare les morceaux ; (2) la virgule reste lue quand elle n'est pas
+  entre deux chiffres (fonctions déjà rangées) ; (3) une virgule entre deux chiffres reste
+  décimale, sans réessai, le refus dit « ; » ; (4) le champ de la carte réaffiche « ; », même
+  pour une fonction tapée avec des virgules. Écartés : « et » (relie déjà deux conditions),
+  retour à la ligne (Entrée valide), réessai en coupant à la virgule (accepterait une fonction
+  fausse sans le dire).
+- **Erreur de ma part, dite à David** : j'avais écrit que l'affichage ambigu (`x ≠ 0, 1 pour
+x = 0`) n'était pas corrigé ; il l'est AU REPOS depuis `carte-morceaux-lignes` (accolade, un
+  morceau par ligne). Le point (4) ne change que le champ en cours de modification.
+- **Code** : `piecewise.ts` — `topLevelCuts` (« ; » et virgules de premier niveau ; ni le « ; »
+  d'un ensemble, `SET_SEMICOLON`, ni `\,` / `\;`), `piecesOf` (lecture stricte ; si une virgule
+  décimale existe et que la relecture qui la prend pour séparateur donne davantage de morceaux,
+  tous bien écrits → `decimalCommaBetweenPieces`), `withPieceSeparator` ; `mathfield.ts`
+  (`PIECE_SEPARATOR`). Messages `PIECE_WITHOUT_CONDITION` et `WRITE_WITH_POUR` : exemples au « ; ».
+- **Tests** : `atelier/__tests__/morceaux-separateur.test.ts` (16, 13 rouges avant) ; vérif à
+  l'écran : la virgule collée refusée avec « ; » dans le message, puis `x+1 pour x!=1;5 pour x=1`
+  dans une autre carte ; attendu du champ de `f` passé au « ; » ; capture du champ ouvert.
+- **Limite connue** : les conditions sont des comparaisons, pas des ensembles ; si `x sur [0 ; 2[`
+  devenait une condition de morceau, `SET_SEMICOLON` protège déjà son « ; ».

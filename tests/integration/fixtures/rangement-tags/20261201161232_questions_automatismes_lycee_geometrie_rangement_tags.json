@@ -1,0 +1,16 @@
+{
+	"migration": "supabase/migrations/20261201161232_questions_automatismes_lycee_geometrie_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "b30c4428-70ef-42e1-9f18-39202a380b41",
+			"title": "Longueur exacte avec un angle remarquable",
+			"fichier": "n1-longueur-exacte-angle-remarquable.json",
+			"branche": "Géométrie",
+			"notion": "Trigonométrie du triangle rectangle",
+			"sousNotion": "calcul de longueurs",
+			"points": []
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}
