@@ -7,13 +7,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, structure tranchée._
+_Mis à jour le 2026-12-01, page à cocher de la phase 0 publiée._
 
-- **État** : [relevé](automatismes-lycee-fonctions-releve.md) fini, structure tranchée (§ 3) · **Prochaine
-  action** : phase 0, une fiche par idée et page à cocher (3 neufs, ~15 publiés complétés, F02-5) ·
-  **En attente de David** : le sens du point ⚙ pour F02-5 (question posée, réponse à reprendre) ·
-  **Pièges en cours** : `6897aa8b` et `9414e0a3` sont de 3e · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-fonctions`, `feat/automatismes-lycee-fonctions`.
+- **État** : structure tranchée (§ 3) ; phase 0 publiée (§ 4) · **Prochaine action** : lire les verdicts
+  (`ArtifactData list verdicts`), puis PR de référentiel (renvois) · **En attente de David** : verdicts des 18
+  fiches sur la page à cocher · **Pièges en cours** : `6897aa8b`, `9414e0a3`, `0d43f797`, `0612be84`, `15ddcc75`
+  sont de 3e · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-fonctions`,
+  `feat/automatismes-lycee-fonctions`.
 
 ## 1. Cadrage
 
@@ -40,6 +40,16 @@ antécédents, un seul ou aucun, nombre de solutions), `6897aa8b` (algébrique, 
 - **S2 — modèles neufs** : N2 au-dessus ou en dessous (2-331), N3 famille d'une courbe (fonctions de
   référence), N4 signes de m et p. N1 « combiner deux images » devient des variations de `cc88ebd3` et
   `15ddcc75`.
-- **S3 — F02-5** (image de −5/4 par un trinôme) : variation plus difficile rangée sur un point ⚙ (sens à
-  réexpliquer à David, question posée le 2026-12-01 ; `ddc60d24` v3 fait déjà une abscisse fractionnaire).
+- **S3 — F02-5** (image de −5/4 par un trinôme) : simple variation de `ddc60d24` (2-447 fait déjà calculer avec
+  une abscisse fractionnaire, v3) ; aucun point ⚙ dans ce bloc (David, « je valide tout »).
 - **S4 — lot** : 3 modèles neufs et environ 15 modèles publiés complétés.
+
+## 4. Phase 0 (2026-12-01)
+
+Page à cocher : <https://claude.ai/artifact/3R6gMxzSKUr6Lr2mHi6CR8> (base `verdicts`, une entrée par fiche) ;
+copie : [automatismes-lycee-fonctions-fiches.md](automatismes-lycee-fonctions-fiches.md), générée avec la page
+par `questions/automatismes-lycee-fonctions-fiches.py`. N1 au-dessus, sur ou en dessous (2-331, 3 var.) · N2
+famille d'une courbe (2-327, 2 var.) · N3 signes de m et p (2-348, 3 var.) · P1 à P14 : 23 variations de 14
+modèles publiés · R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà publiques).
+Vérifié en écrivant les fiches : `17809937` v2 couvre déjà « k au sommet », `5397c20f` v1 la parabole,
+`f381c646` v2 « relier droites et équations » (F03-3, F03-4, F03-10).
