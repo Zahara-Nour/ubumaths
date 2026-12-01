@@ -39,3 +39,4 @@ Phase 0 posée à David (message de la session), réponses à recopier ici.
 Réponses de David (2026-12-01), une question à la fois :
 
 - **V88** (cas de revue, sans élève) : **(a)** corriger. « sin est impaire » → `−sin(π/6)` (une seule parenthèse), puis valeur remarquable → `−1/2`.
+- **V89** : chaque étape ne fait que ce que dit son titre, ordre d'aujourd'hui : valeurs de sin et cos (tan intact) → « tan est π-périodique » → valeur de tan → on regroupe.
