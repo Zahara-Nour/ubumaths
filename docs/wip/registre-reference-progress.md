@@ -20,16 +20,16 @@ _Mis à jour le 2026-12-01, PR A6 écrite, commitée et poussée sur sa branche,
 atelier-cartes atelier-graphe atelier-geometrie atelier-reciproque atelier-annuler` et `pnpm
 voir "/atelier?f=x^2" --chrome --ordi` (noter le résultat dans la section « PR A6 ») ; ouvrir
   la PR ; `pnpm pr:merger <n>`. Puis découper l'étape B.
-- **À dire à David (A6)** : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures directes
-  et non une (`reciprocalOn`, `sweep`, unité d'angle) ; **l'unité d'angle est dans le rangement
-  prêté — à confirmer, puis l'écrire dans l'ADR 0048** ; l'`Atelier` avance encore le compteur.
+- **Tranché le 2026-12-01 (« je te suis ») — NE PAS reposer** : l'unité d'angle est dans le
+  rangement prêté (écrit dans l'ADR 0048) ; le mot « pochette » entre dans `CONTEXT.md` (fait).
+  Dit à David, sans objection : `calcul.ts` garde l'`Atelier` (étape C) ; trois écritures
+  directes et non une ; l'`Atelier` avance encore le compteur.
 - **Tranché le 2026-12-01 (« ok pour A et A ») — NE PAS reposer** : une VRAIE pochette (pas des
   champs à plat) ; les bornes du curseur DANS la pochette, la mémoire dit seulement « pilotable ».
   Section « PR A5 » en fin de journal.
-- **Posé à David le 2026-12-01, SANS réponse (à reposer)** : le mot « pochette » (`pouch`) entre-t-il
-  dans `CONTEXT.md`, ou un autre mot ? Dit à David, sans demande de sa part : `plottedWith` ne suit
-  pas un renommage et ne se range pas ; pas de test du changement de genre `(AB)` avec une pochette
-  réglée ; `capital-pairs-typst-empreinte.test.ts` dépasse ses 5 s en CI chargée (lot relancé).
+- **Dit à David, sans demande de sa part** : `plottedWith` ne suit pas un renommage et ne se
+  range pas ; pas de test du changement de genre `(AB)` avec une pochette réglée ;
+  `capital-pairs-typst-empreinte.test.ts` dépasse ses 5 s en CI chargée (lot relancé).
 - **Répondu par David le 2026-12-01 — NE PAS reposer** : attendu de la vérif « sur » mis à jour
   (« 1 oui ») ; le rangement prêté porte `listEntries` (« 3 oui », écrit dans l'ADR 0048) ;
   worktree `ubumaths-wt-registre-reference` supprimé (« 4 supprime »).
@@ -3361,7 +3361,7 @@ Go de David (« go ») sur le découpage validé. Aucune question de comportemen
     (`this.items = saved`) et l'unité d'angle (`this.#angleUnit = unit`).
   - **L'unité d'angle est rangée dans le rangement prêté** (`ObjectStore.angleUnit`, le `$state`
     de l'Atelier) : choix fait seul, dans la ligne du prêt validé (réglage de calcul selon
-    l'ADR 0048, écran qui le suit). **Pas écrit dans l'ADR : à confirmer par David.**
+    l'ADR 0048, écran qui le suit). Confirmé par David (« je te suis »), écrit dans l'ADR.
   - L'`Atelier` avance encore le compteur (`revision++`) après un réglage d'affichage sans
     recalcul : la garde ne porte que sur la liste, la grille et l'unité d'angle.
 
