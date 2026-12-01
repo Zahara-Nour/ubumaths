@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-01, phase 0 de l'outil 80 posée._
 
 - **État** : outil 81 livré (#3518) ; outil 80 : phase 0 écrite (§ Outil 80), rien de codé.
 - **Prochaine action** : réponse de David à la phase 0, puis tests rouges.
-- **En attente de David** : les 4 questions du § Outil 80 › Phase 0.
+- **En attente de David** : questions 3 (fractions) et 4 (variation de 7d411132), § Outil 80.
 - **Pièges en cours** : lot mathAST (règle 1 d'`outils-lots.md`) ; aujourd'hui une règle ne voit
   que sa case (`evaluateValidationRules`, `answer-validator.ts`, contexte = `answer` seul).
 - **Worktree / branche** : `../ubumaths-wt-outil-encadrements`, `feat/outil-encadrements-80`.
@@ -92,3 +92,7 @@ Questions :
 3. **Bornes en fraction** (5/4 < √2 < 7/4) : refusées (« par des décimaux », BO) ou acceptées ?
 4. **La variation du modèle 7d411132** (fiche `publies-7d411132-0`) : dans ce chantier, juste après
    l'outil (migration de contenu, PR à part), ou laissée à une session de modèles ?
+
+Réponse de David (2026-12-01) : « je te suis » → **1 : (a)** (`case1`, `case2` dans une règle
+« expression ») ; **2 : exactement h** (le tableau, 1,3 < √2 < 1,5 faux). Les questions 3 et 4
+n'avaient pas de recommandation : reposées.
