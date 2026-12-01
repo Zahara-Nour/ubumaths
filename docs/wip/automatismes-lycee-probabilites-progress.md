@@ -8,12 +8,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, phase 0 envoyée._
+_Mis à jour le 2026-12-02, phase 0 validée._
 
-- **État** : relevé fait, structure tranchée (§ 3), fiches publiées (§ 4) · **Prochaine action** : lire les
-  verdicts de la page à cocher, puis PR de référentiel (renvois S1 à S3) · **En attente de David** : verdicts de
-  la phase 0 · **Pièges en cours** : aucun · **Worktree / branche** :
-  `../ubumaths-wt-automatismes-lycee-probabilites`, `docs/automatismes-lycee-probabilites`.
+- **État** : relevé, structure (§ 3) et phase 0 (§ 4) validés · **Prochaine action** : PR de référentiel (renvois
+  S1 à S3), puis gros lot · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : `../ubumaths-wt-automatismes-lycee-probabilites`.
 
 ## 1. Cadrage
 
@@ -48,4 +47,5 @@ P1 à P10 : 17 variations de 12 modèles publiés · O1 diagramme de Venn (varia
 `figure` le dessine, sinon outil manquant) · R rien. P01-3 se juge par nos règles (`ensemble` + `rulesSuffice`) :
 pas d'outil manquant. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
 
-Verdict de David : en attente.
+Verdict de David (2026-12-02) : « je valide », les 12 fiches telles quelles, question d'accès comprise (personne
+ne gagne d'accès).
