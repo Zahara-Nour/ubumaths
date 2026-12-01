@@ -8,11 +8,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, à l'ouverture._
+_Mis à jour le 2026-12-01, phase 0 envoyée._
 
-- **État** : bloc réservé, worktree ouvert · **Prochaine action** : relevé (étape 1) · **En attente de David** :
-  rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-statistiques`,
-  `docs/automatismes-lycee-statistiques`.
+- **État** : relevé fait, structure tranchée (§ 3), fiches en ligne (§ 4) · **Prochaine action** : lire les
+  verdicts de la page (base `verdicts`), puis PR de référentiel (renvois 2-371, 2-479) et gros lot ·
+  **En attente de David** : verdicts des 16 fiches · **Pièges en cours** : journal tenu sur `main` (doc pure),
+  le worktree le reprend par `git merge origin/main` · **Worktree / branche** :
+  `../ubumaths-wt-automatismes-lycee-statistiques`, `docs/automatismes-lycee-statistiques` (rien à pousser).
 
 ## 1. Cadrage
 
@@ -28,3 +30,23 @@ Six lignes (trois en 2de, trois en 1re), toutes renvoyées et couvertes ; 13 exe
 (variations de 13 publiés), 2 modèles neufs (S02-6, S01-11), S01-6 hors programme possible, 2 exercices qui
 attendent un outil (barres empilées, second axe vertical). Aucun point ⚙. Six points voisins hors des listes
 du lycée : 2-371, 2-479, 2-480, 4-041, 5-080, 5-079.
+
+## 3. Structure tranchée (David, 2026-12-01)
+
+- **S1 — renvois** : 2-371 (moyenne après ajout ou retrait d'une valeur) et 2-479 (médiane, même chose) ajoutés
+  aux six listes (2, 1_SPE, 1_GEN, 1_TECHNO, T_SPE, T_COMP). Refusés : 4-041, 5-080, 2-480, 5-079 (restent hors
+  des listes du lycée).
+- **S2 — hors programme** : un modèle neuf de 2de, sans point : histogramme à classes inégales (S01-6).
+- **S3 — outils** : barres empilées et second axe vertical vont dans `outils-manquants.md` (n° 82 et 83) ; S01-10
+  et S01-12 restent hors du lot.
+- **S4 — modèles neufs** : A (deux séries brutes, même moyenne, même médiane ; S02-6) et B (taux d'évolution lu
+  sur une courbe ; S01-11). ⚠️ A annoncé « de 2de » : seul 4-040 le porte, il sera de 4e (dit dans la fiche N1).
+
+## 4. Phase 0 (2026-12-01)
+
+Page à cocher : <https://claude.ai/artifact/EzChdPNM1NCV4F7q1W45A6> (base `verdicts`, une entrée par fiche) ;
+copie : [automatismes-lycee-statistiques-fiches.md](automatismes-lycee-statistiques-fiches.md), générée avec la
+page par `questions/automatismes-lycee-statistiques-fiches.py` (gabarit : page de la phase 0 de la géométrie).
+N1 deux séries brutes (4e, 4-040, 3 var.) · N2 taux d'évolution lu sur une courbe (2de, 2-367, 3 var.) · N3
+histogramme à classes inégales (2de, hors programme, 2 var.) · P1 à P12 : 18 variations de 12 modèles publiés ·
+R rien. Question d'accès : personne ne gagne d'accès (listes = contenu du BO, déjà lisibles par tous).
