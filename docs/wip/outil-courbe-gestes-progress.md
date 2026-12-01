@@ -1,16 +1,16 @@
 ---
 title: Chantier outil-courbe-gestes — outils 60 et 93 (` ```courbe `)
 date: 2026-11-30
-status: outil 60 livré (#3513), outil 93 à faire
+status: outils 60 (#3513) et 93 (#3521) livrés, variation de dd286c93 à faire après la mise en prod
 ---
 
 # Chantier `outil-courbe-gestes`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-01, après #3513 (outil 93 en PR)._
+_Mis à jour le 2026-12-01, après #3521._
 
-- **État** : outil 60 livré (#3513) ; outil 93 codé (`vers B`), revue Opus sans bloquant, PR ouverte · **Prochaine action** : après le merge, variation « extrémité imposée » de dd286c93 (2-298), migration seulement après un `deploy:prod` qui livre l'outil · **En attente de David** : la mise en prod de l'outil 93, avant la variation · **Pièges en cours** : Chrome de David injoignable à distance → Playwright (`--chrome`, WebKit ne démarre plus) ; port 5176 souvent pris par une autre session · **Worktree / branche** : `ubumaths-wt-outil-courbe-gestes`, `feat/courbe-vecteur-extremite`
+- **État** : outils 60 (#3513) et 93 (#3521, `vers B`) livrés sur main, pas encore en prod · **Prochaine action** : variation « extrémité imposée » du modèle dd286c93 (2-298), migration seulement après un `deploy:prod` qui livre l'outil 93 (vérifier `origin/production`) · **En attente de David** : `pnpm deploy:prod` · **Pièges en cours** : Playwright Chromium (`--chrome`), WebKit ne démarre plus ; port 5176 souvent pris · **Worktree / branche** : aucun (à créer pour la variation)
 
 ## Outils du lot
 
