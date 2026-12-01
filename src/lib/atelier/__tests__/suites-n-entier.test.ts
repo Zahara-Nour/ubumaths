@@ -15,6 +15,7 @@ import { runInput, type CalcResult } from '../calcul';
 import { resolveCommand } from '../commands';
 import { parse } from '#lib/mathAST/cli/core/pipeline.ts';
 import { firstRankOf } from '#lib/mathAST/cli/core/integer-ranks.ts';
+import { sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
 
 // =============================================================================
 // Décor
@@ -177,15 +178,73 @@ describe('V-L3 : ni croissante ni décroissante', () => {
 	});
 });
 
-describe('V-E1 : signe non établi, refus honnête', () => {
-	it('√n : jamais l’étude sur ℝ', () => {
-		const read = both('.variations u', ['u(n) = sqrt(n)']);
+const SIGN_NOT_FOUND =
+	'Je ne sais pas trouver le signe de u(n+1) − u(n) sur les rangs : je ne conclus pas sur les variations de u.';
+
+describe('V-F : signe de la différence non trouvé, la fonction est monotone', () => {
+	it('√n : croissante, par la fonction', () => {
+		expectBoth('.variations u', ['u(n) = sqrt(n)'], {
+			reponse: 'x \\mapsto \\sqrt{x}',
+			note: 'x ↦ √x est croissante sur [0 ; +∞[, donc u est croissante. Limite en +∞ : +∞.'
+		});
+	});
+
+	it('ln(n) : à partir du rang 1', () => {
+		expectBoth('.variations u', ['u(n) = ln(n)'], {
+			reponse: 'x \\mapsto \\ln\\left( x \\right)',
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. x ↦ ln(x) est croissante sur [1 ; +∞[, donc u est croissante. Limite en +∞ : +∞."
+		});
+	});
+
+	it('3^n/n : croissante sur [1 ; +∞[', () => {
+		expectBoth('.variations u', ['u(n) = 3^n/n'], {
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. x ↦ 3^x/x est croissante sur [1 ; +∞[, donc u est croissante."
+		});
+	});
+
+	it('ln(n) − n : dérivée nulle au premier rang seulement, décroissante', () => {
+		expectBoth('.variations u', ['u(n) = ln(n) - n'], {
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. x ↦ ln(x)-x est décroissante sur [1 ; +∞[, donc u est décroissante. Limite en +∞ : −∞."
+		});
+	});
+
+	it('le signe de la différence trouvé : toujours la différence, jamais la fonction', () => {
+		const read = both('.variations u', LINEAR);
+		for (const side of [read.registre, read.atelier]) expect(side.note).not.toContain('↦');
+	});
+
+	it('rang de départ de la carte : ln(n)/n décroît sur [3 ; +∞[', () => {
+		const body = parse('ln(n)/n').ast;
+		if (body === undefined) throw new Error('lecture');
+		const from1 = sequenceVariations('u', body, 1);
+		expect(from1.ok && from1.note).not.toContain('↦');
+		const from3 = sequenceVariations('u', body, 3);
+		// u(2) existe : la phrase ne dit pas le contraire
+		expect(from3.ok && from3.note).toBe(
+			'u est étudiée à partir du rang 3. x ↦ ln(x)/x est décroissante sur [3 ; +∞[, donc u est décroissante. Limite en +∞ : 0.'
+		);
+	});
+});
+
+describe('V-E1 : fonction non monotone sur tout l’intervalle, refus honnête', () => {
+	it.each([
+		['sqrt(n) - n', 'croît puis décroît (sommet en 1/4)'],
+		['n + sin(n)', 'dérivée nulle à l’intérieur'],
+		['1/(n-250)', 'sens non déterminé']
+	])('%s : %s', (body) => {
+		const read = both('.variations u', [`u(n) = ${body}`]);
 		for (const side of [read.registre, read.atelier]) {
 			expect(side.reponse).toBeUndefined();
-			expect(side.refus).toBe(
-				'Je ne sais pas trouver le signe de u(n+1) − u(n) sur les rangs : je ne conclus pas sur les variations de u.'
-			);
+			expect(side.refus).toBe(SIGN_NOT_FOUND);
 		}
+	});
+});
+
+describe('V-L3 avant la fonction : deux écarts contraires concluent d’abord', () => {
+	it('ln(n)/n depuis le rang 1 : ni croissante ni décroissante', () => {
+		expectBoth('.variations u', ['u(n) = ln(n)/n'], {
+			note: "u est étudiée à partir du rang 1 : u(0) n'existe pas. u n'est ni croissante ni décroissante : u(2) > u(1) et u(4) < u(3). Limite en +∞ : 0."
+		});
 	});
 });
 
