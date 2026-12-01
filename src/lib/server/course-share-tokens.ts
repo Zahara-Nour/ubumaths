@@ -31,6 +31,10 @@ import { buildSeriesLink, seriesItemsSchema, totalQuestions } from '#lib/validat
 import { CHAPTER_SERIES_FORMS } from '#lib/server/validation/chapter-series.ts';
 import type { ChapterSeriesForm } from '#lib/types/database-helpers.ts';
 import { readStoredSeriesMany } from '#lib/server/series-lines.ts';
+import type { NotionRead } from '#lib/server/chapter-series.ts';
+import { buildCheckBlock } from '#lib/server/chapter-check-block.ts';
+import type { CheckPart, CheckSeries } from '#lib/types/chapters.ts';
+import { toSeriesType } from '#lib/validation/series-type.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { withBranches } from '#lib/server/worksheets/worksheet-classification.ts';
 
@@ -113,6 +117,12 @@ const publicSeriesSchema = z.object({
 	// composition abîmée ne doit pas rendre tout le cours illisible.
 	items: z.unknown(),
 	form: z.enum(CHAPTER_SERIES_FORMS),
+	// Bloc « Je vérifie que j'ai compris » (20261201152640_lien_cours_bloc_du_chapitre.sql).
+	// Facultatives : une base sans la migration rend le cours sans bloc, pas illisible.
+	series_type: z.string().nullable().optional(),
+	notion_node_id: z.string().nullable().optional(),
+	group_name: z.string().nullable().optional(),
+	part_name: z.string().nullable().optional(),
 	...placement
 });
 
@@ -210,13 +220,12 @@ export interface PublicCourseDocument {
 	googleDriveUrl: string | null;
 }
 
-/** Ce que `ChapterSeriesCard` affiche d'une série. */
-export interface PublicCourseSeries {
-	title: string | null;
-	form: ChapterSeriesForm;
-	questionCount: number;
-	launchHref: string | null;
-}
+/**
+ * Ce que `ChapterSeriesCard` (dans une section) ou `ChapterCheckBlock` (série
+ * typée) affiche d'une série, et de quoi la ranger dans le bloc. Sans maîtrise :
+ * il n'y a pas d'élève derrière le lien.
+ */
+export type PublicCourseSeries = CheckSeries & { form: ChapterSeriesForm };
 
 export type PublicPlanItem =
 	| { kind: 'document'; document: PublicCourseDocument }
@@ -237,6 +246,8 @@ export interface PublicCourseChapterView {
 	description: string | null;
 	color: string | null;
 	plan: PublicPlanSection[];
+	/** Le bloc « Je vérifie que j'ai compris » : les séries typées, rangées comme chez l'élève. */
+	checkBlock: CheckPart<PublicCourseSeries>[];
 }
 
 export interface PublicCourseView {
@@ -260,17 +271,27 @@ export function safeExternalUrl(raw: string | null): string | null {
 	}
 }
 
-function toPublicSeries(s: PublicCourseChapter['series'][number]): PublicCourseSeries {
+function toPublicSeries(
+	s: PublicCourseChapter['series'][number],
+	notions: ReadonlyMap<string, NotionRead>
+): PublicCourseSeries {
 	// `items` a été relue dans la nouvelle forme par `resolveCourseShareToken`
 	const items = seriesItemsSchema.safeParse(s.items);
 	const lisible = items.success ? items.data : null;
+	const notion = s.notion_node_id ? notions.get(s.notion_node_id) : undefined;
 	return {
+		id: s.id,
 		title: s.title,
 		form: s.form,
 		questionCount: lisible ? totalQuestions(lisible) : 0,
 		// Même lien que chez l'élève (`toChapterSeries`) : entraînement libre, sans
 		// note, la composition dans l'URL. Relatif : la même page sert tout le monde.
-		launchHref: lisible ? buildSeriesLink('', lisible, { mode: s.form }) : null
+		launchHref: lisible ? buildSeriesLink('', lisible, { mode: s.form }) : null,
+		seriesType: toSeriesType(s.series_type),
+		notion: notion ? { id: notion.id, name: notion.name } : null,
+		notionPart: notion?.part ?? null,
+		groupName: s.group_name ?? null,
+		partName: s.part_name ?? null
 	};
 }
 
@@ -282,7 +303,10 @@ function toPublicSeries(s: PublicCourseChapter['series'][number]): PublicCourseS
  * Rien n'est filtré ici : la fonction SQL n'a rendu que les contenus publiés,
  * et seulement les sections qui en portent.
  */
-function buildPublicChapterPlan(chapter: PublicCourseChapter): PublicPlanSection[] {
+function buildPublicChapterPlan(
+	chapter: PublicCourseChapter,
+	notions: ReadonlyMap<string, NotionRead>
+): PublicPlanSection[] {
 	type Place = { sectionId: string | null; order: number; item: PublicPlanItem };
 
 	// ⚠️ L'ordre d'insertion décide à `section_order` égal (tri stable ; la
@@ -310,7 +334,7 @@ function buildPublicChapterPlan(chapter: PublicCourseChapter): PublicPlanSection
 		...chapter.series.map((s) => ({
 			sectionId: s.section_id,
 			order: s.section_order,
-			item: { kind: 'series' as const, series: toPublicSeries(s) }
+			item: { kind: 'series' as const, series: toPublicSeries(s, notions) }
 		})),
 		...chapter.worksheets.map((w) => ({
 			sectionId: w.section_id,
@@ -361,20 +385,56 @@ function buildPublicChapterPlan(chapter: PublicCourseChapter): PublicPlanSection
 	return plan;
 }
 
-/** Le cours, prêt à afficher : chapitres dans leur ordre, chacun avec son plan. */
-export function buildPublicCourseView(course: PublicCourse): PublicCourseView {
+/**
+ * Sort les séries typées du plan, dans l'ordre du plan (même règle que
+ * `splitCheckSeries` chez l'élève) ; une section qui n'avait qu'elles disparaît.
+ */
+function splitPublicCheckSeries(plan: PublicPlanSection[]): {
+	plan: PublicPlanSection[];
+	checkSeries: PublicCourseSeries[];
+} {
+	const checkSeries: PublicCourseSeries[] = [];
+	const rest: PublicPlanSection[] = [];
+	for (const section of plan) {
+		const items = section.items.filter((item) => {
+			if (item.kind === 'series' && item.series.seriesType !== null) {
+				checkSeries.push(item.series);
+				return false;
+			}
+			return true;
+		});
+		if (items.length > 0) rest.push({ ...section, items });
+	}
+	return { plan: rest, checkSeries };
+}
+
+/**
+ * Le cours, prêt à afficher : chapitres dans leur ordre, chacun avec son plan
+ * et son bloc « Je vérifie que j'ai compris ».
+ *
+ * `notions` : les notions des séries, lues dans l'arbre (`readSeriesNotions`) ;
+ * vide ou incomplète, les séries restent dans le bloc, rangées sans leur notion.
+ */
+export function buildPublicCourseView(
+	course: PublicCourse,
+	notions: ReadonlyMap<string, NotionRead> = new Map()
+): PublicCourseView {
 	return {
 		className: course.class_name,
 		classGrade: course.class_grade,
 		chapters: [...course.chapters]
 			.sort((a, b) => a.display_order - b.display_order)
-			.map((ch) => ({
-				id: ch.id,
-				title: ch.title,
-				description: ch.description,
-				color: ch.color,
-				plan: buildPublicChapterPlan(ch)
-			}))
+			.map((ch) => {
+				const { plan, checkSeries } = splitPublicCheckSeries(buildPublicChapterPlan(ch, notions));
+				return {
+					id: ch.id,
+					title: ch.title,
+					description: ch.description,
+					color: ch.color,
+					plan,
+					checkBlock: buildCheckBlock(checkSeries)
+				};
+			})
 	};
 }
 

@@ -319,12 +319,20 @@ chez l'élève connecté et va dans ce bloc, en bas du chapitre (`splitCheckSeri
   sinon) ; le titre de la série est l'infobulle de sa tuile.
 
 Les séries reliées par un modèle de chapitre se rangent pareil (vérifié à l'écran). La notion de
-niveau notion est relue dans l'arbre (`readNotions` de `chapter-series.ts`, une lecture de plus
+niveau notion est relue dans l'arbre (`readSeriesNotions` de `chapter-series.ts`, une lecture de plus
 pour les parentes des sous-notions). Une section qui n'avait que des séries typées disparaît du
 plan, comme toute section vide. Une série sans type reste à sa place. Dans l'éditeur, une série
 typée porte l'étiquette « Bloc · <type> » et un crayon vers sa page de modification (titre, notion,
-type, groupe, partie). Le lien de consultation ne connaît pas encore le bloc : les séries typées y
-restent dans leur section.
+type, groupe, partie).
+
+Le **lien de consultation sans compte** montre le même bloc (2026-12-01, migration
+`20261201152640_lien_cours_bloc_du_chapitre.sql`) : `get_class_course_by_share_token` rend le type,
+la notion, le nom de groupe et la partie de chaque série publiée ; `/cours/[token]/+page.server.ts`
+relit les notions dans l'arbre (lisible par `anon`) ; `buildPublicCourseView` sort les séries typées
+du plan et les range par le même `buildCheckBlock`. Le bloc y est **sans maîtrise** (pas d'élève),
+son titre en h3 sous le chapitre (`headingLevel`). Le bloc lit une `CheckSeries` (sous-ensemble de
+`ChapterSeries`), commune aux deux pages. ⚠️ Le nom de groupe et la partie, textes libres du prof, se lisent
+donc par quiconque a le lien (et par appel direct de la fonction) : jamais de prénom d'élève dedans.
 
 **Maîtrise de l'élève** (PR 3 du 2026-12-01, `src/lib/server/series-mastery.ts`). On juge chaque
 **modèle** de la série, pas la série (tirée à neuf) : pour un modèle, on garde la dernière réponse
@@ -557,8 +565,9 @@ Ce que lit un visiteur sans compte, par trois portes seulement :
   classe **active**, et leurs contenus `published_at <= now()`. Le plan est rangé côté serveur par
   `buildPublicCourseView`, avec les règles de `buildChapterPlan` (sections dans l'ordre, objectifs
   groupés, « Non classé » à la fin sans titre). Objectifs en **texte seul**, séries vers
-  l'entraînement libre (`buildSeriesLink`, forme du rattachement). Jamais : exercices notés, quiz,
-  révisions, progression.
+  l'entraînement libre (`buildSeriesLink`, forme du rattachement) ; les séries typées dans le bloc
+  « Je vérifie que j'ai compris » (type, notion, groupe et partie de la série). Jamais : exercices
+  notés, quiz, révisions, progression.
 - `/cours/[token]/fiche/[id]` — RPC `get_course_worksheet_by_share_token` : fiche publiée dans un
   chapitre visible **et** distribuée à la classe ; PDF `reader`, sans correction, dans le style de
   la fiche (lot 4b : `style_id`, mise en page d'un style de l'auteur), avec son niveau, sa
