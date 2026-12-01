@@ -47,6 +47,7 @@ import { flattenRelationChain } from './flatten';
 import { divide, multiply, number, opposite, parentheses, superscript } from './factory';
 import { transformAST } from './visitor';
 import { format } from './units/formatter';
+import { agreeUnitWriting } from './units/plural';
 import { isLimit, isMultiplication, isNumber, isUnit } from './guards';
 import { juxtaposedTerms } from './parser/juxtaposed-quantities';
 import {
@@ -1120,7 +1121,10 @@ export class LatexGenerator {
 		this.emit('~', nodeMeta);
 
 		// Emit the unit with unitMetadata (or fallback to node metadata)
-		this.emit(`\\unit{${format(node.unit, 'original')}}`, unitMeta);
+		this.emit(
+			`\\unit{${agreeUnitWriting(format(node.unit, 'original'), node.expression)}}`,
+			unitMeta
+		);
 	}
 
 	/**
@@ -1781,7 +1785,8 @@ export class LatexGenerator {
 
 	private generateUnit(node: UnitNode): string {
 		const expr = this.generateNode(node.expression);
-		const unitStr = format(node.unit, 'original');
+		// Nom écrit en entier accordé au nombre : « 6 semaines », « 1 an » (outil 110)
+		const unitStr = agreeUnitWriting(format(node.unit, 'original'), node.expression);
 		return `${expr}~\\unit{${unitStr}}`;
 	}
 

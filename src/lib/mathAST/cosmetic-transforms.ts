@@ -61,6 +61,7 @@ import { separateSpacedCapitals } from './parser/latex/point-names';
 import { canonicalSegment, figureNameRefusal } from './common/segment-names';
 import { bareDecimalCommaToPoint } from './decimal-comma';
 import { toLatex } from './latex-generator';
+import { comparisonReadBackwards } from './comparison-backwards';
 import { compareNodes } from './normal';
 import { digitsWouldTouch } from './superflu/transforms';
 import {
@@ -1628,7 +1629,12 @@ export function checkForm(
 	const answerFinal = toLatex(withCrossMultiplication(answerAST));
 	const expectedFinal = toLatex(withCrossMultiplication(expectedAST));
 
-	if (answerFinal !== expectedFinal) {
+	// Comparaison lue de droite à gauche (`3 ⩾ x > −2` pour `−2 < x ⩽ 3`, n° 81) :
+	// la même écriture une fois retournée
+	const backwards = comparisonReadBackwards(answerAST);
+	const backwardsFinal = backwards === null ? null : toLatex(withCrossMultiplication(backwards));
+
+	if (answerFinal !== expectedFinal && backwardsFinal !== expectedFinal) {
 		return { valid: false, status: 'bad_form', violations, messages };
 	}
 

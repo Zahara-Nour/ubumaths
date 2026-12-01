@@ -39,6 +39,11 @@ import { astOf, readNumber, type Provenance } from './parse';
 import { constantOf } from './constant';
 import { perfStats, perfSwitches } from './perf-switches';
 import { transformAST } from '#lib/mathAST/visitor.ts';
+import {
+	exactRecurrenceTerm,
+	exactTermNode,
+	writesDecimal
+} from '#lib/mathAST/cli/core/recurrence-exact.ts';
 import { indexedNameOf } from '#lib/mathAST/common/indexed-names.ts';
 import {
 	computeSequenceTerms,
@@ -862,6 +867,47 @@ export function termsOf(atelier: Atelier, name: string, lastIndex: number): Term
 		lastIndex
 	);
 	return { ok: true, terms };
+}
+
+/**
+ * Le terme de rang `rank` d'une récurrence en valeur EXACTE (V159 : `1/9`,
+ * `1152921504606846976`), ou `null` quand il n'en a pas de lisible — Calcul
+ * garde alors le flottant de `termsOf`, dit « ≈ ». Le même calcul que le
+ * registre (`exactRecurrenceTerm`).
+ */
+export function exactTermOf(atelier: Atelier, name: string, rank: number): MathNode | null {
+	const object = atelier.get(name);
+	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
+	const substituted = substitutedAstOf(atelier, name);
+	const firstTerm = firstTermAst(atelier, object.firstTerm);
+	if (!substituted.ok || firstTerm === null) return null;
+	let step: MathNode;
+	try {
+		step = previousTermAsVariable(substituted.ast, name);
+	} catch {
+		return null;
+	}
+	const exact = exactRecurrenceTerm(
+		{
+			step,
+			indexName: INDEX_VARIABLE,
+			previousName: PREV_TERM_VARIABLE,
+			firstIndex: object.firstIndex,
+			firstTerm
+		},
+		rank
+	);
+	return exact === null ? null : exactTermNode(exact, writesDecimal(step, firstTerm));
+}
+
+/** L'arbre du premier terme : un nombre écrit, ou une valeur de l'atelier (sans unité). */
+function firstTermAst(atelier: Atelier, firstTerm: string): MathNode | null {
+	const written = firstTerm.replace(/\{,\}/g, ',');
+	if (readNumber(written) !== null) return astOf(written);
+	const cited = atelier.get(firstTerm);
+	if (cited?.kind !== 'value' || cited.unit !== undefined) return null;
+	const value = substitutedAstOf(atelier, firstTerm);
+	return value.ok ? value.ast : null;
 }
 
 /** La valeur numérique du premier terme : un nombre, ou une valeur de l'atelier. */

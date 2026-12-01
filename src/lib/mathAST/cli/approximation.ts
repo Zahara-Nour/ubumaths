@@ -75,6 +75,17 @@ export function isWrittenNumber(node: MathNode): boolean {
 	return isNumber(node) || (isOpposite(node) && isNumber(node.operand));
 }
 
+/** Un nombre écrit d'au plus 15 chiffres significatifs : ce qu'un flottant porte sans mentir. */
+export function isFloatWriting(node: MathNode): boolean {
+	if (!isWrittenNumber(node)) return false;
+	const written = isNumber(node)
+		? node.value
+		: isOpposite(node) && isNumber(node.operand)
+			? node.operand.value
+			: '';
+	return written.replace(/[.,]/, '').replace(/^0+/, '').length <= 15;
+}
+
 /** Les zéros inutiles d'une écriture décimale retirés : `0.2500` → `0.25`, `3.0000` → `3`. */
 function withoutTrailingZeros(digits: string): string {
 	return digits.includes('.') ? digits.replace(/\.?0+$/, '') : digits;
