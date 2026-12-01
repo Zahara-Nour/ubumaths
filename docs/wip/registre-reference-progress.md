@@ -13,15 +13,17 @@ _Mis à jour le 2026-12-01, après #3511._
   terme par `avec u(0) = 3` ou `u(0) = 3` tapé ensuite, `u_n = 2n+1` définit, `u_5` répond le
   terme, `u_{n+1}` lue dans les commandes, `.limite u` en +∞ ; l'écriture du cours, le premier
   terme et `.limite u` valent aussi dans l'Atelier. Détail : dernières sections du journal.
-- **Prochaine action** (découpage validé par David le 2026-12-01) : PR **« n entier »**, phase 0
-  d'abord — `.variations` d'une suite par le signe de u(n+1) − u(n) (« croissante à partir du
-  rang 2 »), `.résoudre` en n entier (`u(n) = 4` → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil
-  `2^n > 100` reste `n > … ≈ 6,64`, tranché). Écart V158. **Ensuite** `pnpm math` (étape 4).
-- **En attente de David** : (1) V159 — termes d'une récurrence en flottants montrés comme exacts
-  (`u(60)` de `2u(n)` → `1152921504606850000`, sans `≈`, Atelier aussi) : dans « n entier » ou à
-  part ? (2) dit le 2026-11-30, sans réponse : f définie, `f(x) = 0` REMPLACE f par 0 (pistes :
-  prévenir à la redéfinition, ou lire `f(x) = nombre` comme une équation quand f existe). Ne pas
-  traiter sans lui.
+- **Prochaine action** (ordre validé par David le 2026-12-01, « oui » à mes recos) :
+  **(1) petite PR V159** — termes d'une récurrence en EXACT tant que c'est possible (entiers,
+  fractions : `u(60)` de `2u(n)` → `1152921504606846976`, `u(n+1) = u(n)/3` → `1/9`), valeur
+  approchée seulement avec `≈` quand l'exact n'existe pas ou devient trop gros ; registre ET
+  Atelier. **(2) note de redéfinition** (peut partir avec V159) : f définie, `f(x) = 0` redéfinit
+  toujours f mais la réponse le dit (« f est remplacée (elle valait x²). Pour résoudre :
+  `.résoudre f(x) = 0` ») ; on ne lit PAS la ligne comme une équation. **(3) PR « n entier »**,
+  phase 0 d'abord — `.variations` d'une suite par le signe de u(n+1) − u(n), `.résoudre` en n
+  entier (`u(n) = 4` → aucun rang, `u(n) > 100` → n ≥ 50 ; le seuil `2^n > 100` reste
+  `n > … ≈ 6,64`, tranché), écart V158. **(4)** `pnpm math` (étape 4).
+- **En attente de David** : rien.
 - **Vus, non touchés, dits à David** : `.résoudre u_n = 11` → `S = {5}` au registre, refusé dans
   l'Atelier ; `.fns` ne liste pas les récurrences ; `a(n) = 3` remplace une valeur `a` sans rien
   dire ; `f'` seule refusée en anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ;
