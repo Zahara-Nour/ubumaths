@@ -87,3 +87,18 @@ P3 `1c443c35` (1) · P4 `60fbf773` (2) · P5 `36abc642` (1) · P6 `7a763528` (1)
   des copies « (essai) », retirées ensuite. Aperçus admin des 9 (`pnpm voir`) : 0 erreur de console hors
   analytics de Vercel, rendu lu (N1, N3, P5).
 - #3535 mergée le 2026-12-01 (CI verte).
+
+## 7. Prod et migrations (2026-12-01)
+
+- 36abc642 v1 à v3 (publiées) : consigne du taux `$?\,\%$` comme la v5, % sorti de la case et des specs (reco
+  validée par David, « je te suis ») ; `corriger_36abc642_v1_v3()` dans le script des publiés, idempotente.
+- David a lancé `create-questions --publier` (worktree de rangement) : 8dbdf966 N1, eb0a9cb2 N2, 2b2fe947 N3,
+  brouillons de 2de au niveau 1, vérifiés par MCP.
+- Nœuds (relevé MCP, ceux des publiés voisins) : N1 « Proportionnalité > Évolutions > variations en pourcentage »
+  (2-377) ; N2, N3 « … > évolutions successives et réciproque » (2-378). Niveaux suivants des nœuds (brouillons
+  compris) : N1 14, N2 12, N3 13 ; fichiers alignés.
+- Migrations : `20261201062427_…_neufs_rangement_tags` et `20261201062430_…_publies_contenu` (générées ; 8
+  variations ajoutées, 3 corrigées sur 36abc642), `20261201062445_…_niveaux` (à la main, d'après celle des
+  proportions). Test `questions-automatismes-lycee-evolutions-niveaux` : 7 verts ; rouge en posant `avant` au lieu
+  de `apres` (« lot incohérent : niveaux 0 sur 3 »), fichier restauré d'une copie. Tests des migrations générées :
+  verts.

@@ -1,8 +1,13 @@
 {
+	"id": "2b2fe947-9b44-432e-bfcb-38868a9da9c6",
+	"rangement": {
+		"noeud": "Proportionnalité > Évolutions > évolutions successives et réciproque",
+		"point": "2-378"
+	},
 	"title": "Deux évolutions : plus haut, égal ou plus bas ?",
 	"description": "Deux évolutions successives en pourcentage : le prix final est-il plus haut, égal ou plus bas que le prix de départ, sans calcul du prix ? Hausse puis baisse du même taux, évolutions réciproques (− 20 % puis + 25 %), taux proches du réciproque.",
 	"grades": ["2"],
-	"level": 1,
+	"level": 13,
 	"delay": 30,
 	"status": "draft",
 	"variations": [
