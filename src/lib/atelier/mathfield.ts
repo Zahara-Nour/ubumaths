@@ -28,7 +28,7 @@ import {
 } from './parse';
 import { INTERNAL_LETTER, renameVariable } from './letter';
 import { conditionFieldLatex, intervalFieldLatex, intervalKeyword } from './interval';
-import { piecesOf } from './piecewise';
+import { piecesOf, withPieceSeparator } from './piecewise';
 import { readNaturalQuantities } from './natural-quantities';
 import { argumentSeparatorsShown } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readArguments, readConstruction } from './construction-read';
@@ -45,6 +45,9 @@ import { normalizeStudentQuantity } from '#lib/questions/units/student-input.ts'
 
 /** Les unités d'une durée composée (`2 h 30 min`), de la plus grande à la plus petite. */
 const DURATION_UNITS: readonly string[] = ['h', 'min', 's'];
+
+/** Ce qui sépare deux morceaux dans le champ de la carte : le « ; » de tout l'Atelier. */
+const PIECE_SEPARATOR = ';';
 
 // =============================================================================
 // Fonctions
@@ -86,7 +89,14 @@ function expressionFieldLatex(
 		const composite = compositeDurationField(astOf(definition, provenance, functionNames));
 		if (composite !== null) return composite;
 	}
-	if (readingMode(provenance) === 'latex') return forMathlive(definition);
+	// Les morceaux séparés par « ; », même tapés avec des virgules (David, 2026-12-01)
+	if (readingMode(provenance) === 'latex') {
+		return forMathlive(
+			object.kind === 'function'
+				? withPieceSeparator(definition, 'latex', PIECE_SEPARATOR)
+				: definition
+		);
+	}
 	// `x pour x < 2, x^2 pour x ≥ 2` tapé dans Calcul : chaque morceau en LaTeX,
 	// « pour » et « sinon » en mots — jamais le `\begin{cases}` de `toLatex`
 	if (object.kind === 'function') {
@@ -101,7 +111,7 @@ function expressionFieldLatex(
 					`${formula(piece.body)}\\text{ pour }${conditionFieldLatex(piece.condition).replace(/(\d),(\d)/g, '$1{,}$2')}`
 			);
 			if (pieces.otherwise !== null) written.push(`${formula(pieces.otherwise)}\\text{ sinon}`);
-			return written.join(',');
+			return written.join(PIECE_SEPARATOR);
 		}
 	}
 	// Une construction tapée dans Calcul (`milieu(A, B)`, `(AB)`, lot 2) : en LaTeX

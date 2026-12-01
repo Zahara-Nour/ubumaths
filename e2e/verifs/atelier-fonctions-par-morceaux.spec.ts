@@ -21,7 +21,7 @@ test('Calcul : deux morceaux, la carte, les images', async ({ page }) => {
 
 	const f = await card(page, 'f');
 	expect(normalizeLatex(f.latex ?? '')).toBe(
-		normalizeLatex('x\\text{ pour }x<2,x^2\\text{ pour }x\\ge2')
+		normalizeLatex('x\\text{ pour }x<2;x^2\\text{ pour }x\\ge2')
 	);
 	expect(f.message).toBeNull();
 	expect((await calc(page, 'f(1)')).refused).toBe(false);
@@ -29,6 +29,10 @@ test('Calcul : deux morceaux, la carte, les images', async ({ page }) => {
 	// Q3 : une commande d'étude refusée, en français
 	expect((await calc(page, '.variations f')).refused).toBe(true);
 	await page.screenshot({ path: test.info().outputPath('calcul-morceaux.png'), fullPage: false });
+	// Le champ en cours de modification : « ; » entre les morceaux, même tapés avec une virgule
+	await page.locator('article.objet [data-latex]').first().click();
+	await expect(page.locator('article.objet math-field').first()).toBeVisible();
+	await page.screenshot({ path: test.info().outputPath('champ-point-virgule.png') });
 });
 
 test('la carte : deux morceaux tapés dans le champ', async ({ page }) => {
@@ -84,10 +88,17 @@ test('Calcul : un morceau en un point, sin(x)/x bouchée par 1', async ({ page }
 test('la carte : un point tapé dans le champ', async ({ page }) => {
 	await calc(page, 'g(x) = x');
 	// MathLive ouvre une fraction sur « / » : une formule sans fraction
+	// « ; » sépare les morceaux (David, 2026-12-01) : `1,5` collé est un et demi,
+	// refusé en le disant
 	await retypeCard(page, 'g', 'x+1 pour x!=1,5 pour x=1');
 	await page.keyboard.press('Enter');
-	await expect.poll(async () => (await card(page, 'g')).message).toBeNull();
-	expect((await calc(page, 'g(1)')).refused).toBe(false);
+	await expect.poll(async () => (await card(page, 'g')).message).toContain('« ; »');
+	// Une autre carte : vider un champ refusé par Ctrl+A laisse un reste (vu, non étudié)
+	await calc(page, 'h(x) = x');
+	await retypeCard(page, 'h', 'x+1 pour x!=1;5 pour x=1');
+	await page.keyboard.press('Enter');
+	await expect.poll(async () => (await card(page, 'h')).message).toBeNull();
+	expect((await calc(page, 'h(1)')).refused).toBe(false);
 	await page.screenshot({ path: test.info().outputPath('carte-point.png'), fullPage: false });
 });
 
