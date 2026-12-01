@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V164 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V166 · L143 · M60 · C44 · D46 · T38 · E97
 
 ## Écarts
 
@@ -399,3 +399,5 @@ Derniers numéros : V164 · L143 · M60 · C44 · D46 · T38 · E97
 - E97 · vérification à l'écran · Atelier (fonctions par morceaux) · dans une carte, « g(x) = x+1 pour x!=1,5 pour x=1 » tapé au clavier est refusé : « Je n'ai pas su lire la condition : elle compare la lettre de la fonction à des nombres… » ; la virgule qui sépare les deux morceaux semble lue comme une virgule décimale (x ≠ 1,5) ; vert le 2026-11-28 ; trouvé par la nuit du 2026-12-01 (atelier-fonctions-par-morceaux.spec.ts « la carte : un point tapé dans le champ », trois navigateurs), rejoué seul le même jour · preuve : à la main · à faire
 - ~~V163 · bug visible · Atelier · `u(n) = 2^n/n^100` puis `.variations u` ne rend pas la main (plus de 2 min, la page gèlerait) ; l'étude de fonction y prend 35 ms, le blocage est dans le calcul de la différence u(n+1) − u(n) ou de son signe (`sequence-variations.ts`, depuis #3540) ; `n^100*0.5^n` répond en 0,5 s · preuve : à la main · à faire (vu à la revue de #3548, le 2026-12-01)~~ · clos le 2026-12-01 (#3552)
 - V164 · bug visible · mathAST · « .résoudre (x-50)*e^(-x) > 0 » répond S = ∅ au lieu de ]50 ; +∞[ : sur ]50 ; +∞[ les valeurs d'essai sont sous la tolérance (10⁻²³) et le signe est lu « nul » ; au-delà de 100 la ligne est refusée (afterFarBound, #3552), en deçà la réponse fausse reste (relevé à la revue de #3552, registre-reference, 2026-12-01) · preuve : à la main · à faire
+- V165 · bug visible · mathAST · au registre, une fonction qui cite une valeur posée ne se calcule pas sur une ligne nue : « f(x) = a*x », « a := 2 », puis « f(3) » répond « Écriture non reconnue » (« .simplifier f(3) » répond 6 ; l'Atelier répond 6) (relevé à l'étude de la frontière calcul / mémoire, registre-reference, 2026-12-01) · preuve : à la main · à faire
+- V166 · bug visible · atelier · dans l'Atelier, « b <- 5 » (ou « f(x) := x^2 ») pose une valeur dans le moteur sans créer d'objet : « b+1 » répond 6 sans aucune carte, puis « b + 1 » dès qu'un objet de l'atelier change (relevé à l'étude de la frontière calcul / mémoire, registre-reference, 2026-12-01) · preuve : à la main · à faire

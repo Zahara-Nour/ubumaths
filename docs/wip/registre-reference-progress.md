@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: V162, V163 et phrase de .résoudre mergés (#3552) ; ensuite pnpm math
+status: EN ATTENTE DE DAVID — frontière calcul / mémoire à trancher (F1-F3) avant pnpm math
 ---
 
 ## Reprendre ici
@@ -11,8 +11,13 @@ _Mis à jour le 2026-12-01, après #3552._
 - **État** : PR « signe au-delà de 100, grande somme en un passage » mergée (#3552) : V162,
   V163 (barrés au registre) et la phrase de `.résoudre` corrigés. #3540, #3548 et #3552 pas
   déployées (aucun `deploy:prod` demandé).
-- **Prochaine action** : `pnpm math` (étape 4).
-- **En attente de David** : rien.
+- **Prochaine action** : **RIEN avant la réponse de David** à la question « frontière calcul /
+  mémoire » (dernière section du journal, David le 2026-12-01 : « question primordiale qu'il
+  faut trancher avant de continuer »). `pnpm math` (étape 4) attend cette réponse.
+- **En attente de David** : F1 (le registre garde-t-il une mémoire ?), F2 (quelle mémoire pour
+  la calculatrice et `pnpm math` ?), F3 (ce qu'un calcul a le droit de savoir d'un objet).
+  Ma reco, PAS une décision : F1 = non, il calcule à partir de la ligne et d'une fiche des
+  objets ; F2 = le petit sac d'aujourd'hui, hors du registre ; F3 = la liste de la section.
 - **Vus, non touchés, à dire à David (2026-12-01)** : `.résoudre (x-50)*e^(-x) > 0` répond
   `S = ∅` (faux, déjà sur `main` : en deçà de 100, une valeur minuscule est lue « nulle ») — inscrit, V164 ; `.variations` de `1,1^n/n^100` met 8 s (étude de fonction lente, pas un
   gel) ; une suite géométrique sur n (`3^n/n`) n'est jamais reconnue « homogène » par
@@ -22,7 +27,7 @@ _Mis à jour le 2026-12-01, après #3552._
   telle que tapée dans la note (`x*ln(x)`) ; pas de limite dite pour `3^n/n`, `arctan(n)` ;
   `sqrt(n) - n` refusée (monotone dès le rang 1) ; `(1+1/n)^n`, `n sin(1/n)` refusées ;
   `2^n/n^100` refusée (décroît puis croît).
-- **Inscrits, non pris** : V161 ; V164. **Vus, non touchés, dits à David** : `.fns` ne liste pas les
+- **Inscrits, non pris** : V161 ; V164 ; V165 ; V166. **Vus, non touchés, dits à David** : `.fns` ne liste pas les
   récurrences ; `a(n) = 3` remplace une valeur `a` sans rien dire ; `f'` seule refusée en
   anglais ; `f'(x) = 2x` → `faux` ; `a = 2` ne pose pas de valeur ; V157 ; `.réciproque f+1` ;
   aucun cache des termes exacts ; division par zéro dans une récurrence dite « trop grand pour
@@ -2667,3 +2672,102 @@ Les trois points validés par David (« je te suis »), un seul commit de code.
   `x > 100`, refus de `1,5^n/n^100` sans gel), capture lue.
 - **Docs** : `docs/systeme/mathast/README.md`, `docs/systeme/mathast/tidy-spec.md`,
   `docs/systeme/atelier.md`.
+
+## Frontière calcul / mémoire — étude (2026-12-01, À TRANCHER par David)
+
+David, le 2026-12-01 : « le problème dans la descente vers le registre, c'est la distinction
+entre la partie calcul du registre et la partie "mémoire" de l'atelier qui articule tous les
+objets entre eux » ; puis « question primordiale qu'il faut trancher avant de continuer ».
+Rien n'est codé. Trois inventaires par agents (mémoire de l'Atelier, mémoire du registre,
+appels entre les deux : `calcul.ts` et `engine.ts` lus en entier), puis une sonde vitest
+jetable (`executeTyped` et `runInput`, 22 suites de lignes, supprimée).
+
+### Ce qui existe
+
+- **Mémoire de l'Atelier** (`atelier.svelte.ts`, 4 575 lignes, runes Svelte) : six genres
+  d'objets (valeur, fonction, suite, liste, point, courbe), rangés par leur TEXTE tapé. Les
+  liens entre objets ne sont pas stockés : ils sont relus du texte, et tout l'atelier est
+  recalculé à chaque changement (`recomputeAll`) — statuts prêt / en attente / en erreur,
+  cycles, renommage et suppression en cascade. Ce qu'un calcul peut avoir besoin de savoir d'un
+  objet : sa formule, sa lettre (`f(t)`), son ensemble écrit (« sur [0;5] », morceaux), le
+  premier rang et le premier terme d'une suite, le paramètre qu'il attend (`f(x) = a x` sans
+  `a`). Réglages : unité d'angle, mode de domaine ; le mode exact / approché vit dans le moteur.
+- **Mémoire du registre** (`cli/core/eval-state.ts`, `WebReplEngine`) : un sac à plat —
+  valeurs, fonctions, récurrences, mode, dernière expression, dernière grandeur. Aucun lien
+  entre objets : tout est relu au moment du calcul. Elle s'écrit par des lignes (`f(x) = …`,
+  `u(n+1) = …`, `a := 2`). Elle est née de la descente (`f(x) = …` au registre, suites) pour
+  les outils sans Atelier.
+- **`pnpm math`** (`repl.ts`, `cli.ts`) : un autre chemin encore, sans `WebReplEngine` — ni
+  virgule décimale, ni fonctions dépliées, ni récurrences.
+
+### Entre les deux : trois mécanismes à la fois
+
+1. L'Atelier **recopie** ses objets prêts dans le sac du registre avant chaque calcul
+   (`syncEngine`, `atelier/engine.ts:167` ; en-tête : « l'atelier détient les noms,
+   `WebReplEngine` n'est qu'un calculateur qu'on remet en accord »). N'y entrent pas : les
+   récurrences, les listes, les ensembles « sur », les morceaux, le premier rang, les objets en
+   attente.
+2. L'Atelier **remplace lui-même** les noms dans le texte de toute commande (`substituteNames`,
+   `calcul.ts:1770`), y compris ce qu'il vient de recopier.
+3. Le registre **sait lire** `f`, `a`, `u_n` dans son sac (`withSessionFunctions`,
+   `withSessionValues`) — lecture qui ne sert jamais dans l'Atelier, la ligne arrivant déjà
+   remplacée.
+
+Plus ce qui passe à la main, argument par argument (`startsAt` pour le rang de la carte). Deux
+décisions se contredisent : « l'atelier détient les noms » (chantier de l'Atelier) et « le
+registre lit `f` tout seul » (ce chantier, pour la calculatrice). Quinze doublons relevés
+(remplacer f, termes de récurrence, premier terme, `u_3`, `avec` / `dans`, virgule, degrés, nom
+de la dérivée, refus « dépend d'un paramètre »…). L'Atelier n'appelle jamais la porte
+`executeTyped` de l'ADR 0046 : il traduit la virgule lui-même et appelle `execute`.
+
+### Mesuré (sonde du 2026-12-01)
+
+- `f(x) = a*x`, `a := 2`, `f(3)` : registre « Écriture non reconnue », Atelier `6` (V165).
+- `b <- 5` dans l'Atelier : aucune carte, `b+1` → `6`, puis `b + 1` dès qu'un objet change :
+  une valeur fantôme dans le sac du moteur (V166).
+- `a = 2` : l'Atelier crée la valeur ; le registre répond `faux` (c'est un test).
+- `.variations f` avec `f(x) = a x` : l'Atelier refuse (« dépend de a »), le registre étudie
+  avec la lettre.
+- `.dériver a^2 pour a`, a = 3 : Atelier `0`, registre `2a` (famille déjà dite « cas
+  fabriqué » le 2026-11-30).
+- `u(n+1) = 2u(n) avec u(0) = 1/3` : refusée dans l'Atelier, acceptée au registre (déjà dit).
+- `f(x) = x^2-4 sur [0;5]`, fonction par morceaux : l'Atelier seul ; le registre refuse.
+- `.variations u`, carte au rang 3 : l'Atelier étudie à partir de 3 (par `startsAt`), le
+  registre à partir de 0.
+- Pareils des deux côtés : `.dériver f` avec `f(t)`, `g` qui cite `f` redéfinie, premier terme
+  nommé, `.intégrer f` avec une valeur.
+
+### Les questions
+
+- **F1 — Le registre garde-t-il une mémoire ?**
+  - (a) **Non : il calcule.** Chaque appel reçoit la ligne ET une « fiche des objets » (ce que
+    l'appelant sait : formules, lettres, ensembles, rangs, valeurs, réglages). Il ne retient
+    rien entre deux lignes. L'Atelier remplit la fiche depuis ses objets et cesse de remplacer
+    le texte lui-même : une seule lecture des noms, celle du registre. `startsAt` disparaît
+    dans la fiche. Une ligne qui définit (`f(x) = …`, `u(0) = 3`) est LUE par le registre, qui
+    répond « ceci définit f » ; c'est l'appelant qui range.
+  - (b) **Oui : il porte la mémoire commune**, et l'Atelier n'y ajoute que l'écran (cartes,
+    couleurs, figures). Il faut alors y descendre les liens, les statuts, le renommage, la
+    suppression en cascade, l'annulation : le cœur des 4 575 lignes de l'Atelier.
+  - (c) Les deux mémoires restent, avec une règle de recopie écrite. C'est l'état actuel, mis
+    par écrit.
+- **F2 — Quelle mémoire pour la calculatrice et `pnpm math` ?** (seulement si F1 = a)
+  - (a) Le petit sac d'aujourd'hui, sorti du registre : il range et fournit la même fiche.
+  - (b) La mémoire de l'Atelier sans son écran, partagée (un seul module de mémoire pour les
+    trois outils). Plus propre à terme, gros travail (séparer la classe de Svelte).
+- **F3 — Ce qu'un calcul a le droit de savoir d'un objet** (le contenu de la fiche) : formule
+  et lettre ; ensemble écrit (« sur », morceaux) ; pour une suite, explicite ou récurrence,
+  premier rang, premier terme ; valeur ; paramètre attendu ; mode exact / approché ; unité
+  d'angle. Jamais : couleur, carte, tracé, listes de la grille tant que stats et lois restent
+  dans l'Atelier (Q1).
+
+### Reco (pas une décision)
+
+F1 (a), F2 (a) maintenant sans fermer (b), F3 telle quelle. Raisons : c'est la même forme que
+l'ADR 0046 (une porte, les outils ne traduisent rien) ; c'est ce que dit déjà l'en-tête de
+`engine.ts` ; les deux défauts mesurés (V165, V166) et `startsAt` viennent tous du sac caché ;
+(b) de F1 revient à réécrire l'Atelier. Coût de (a) : pendant la transition l'Atelier garde son
+remplacement pour ce que la fiche ne porte pas encore (en attente, `f'`, `f⁻¹`, morceaux,
+« sur »), avec une liste écrite qui se vide PR par PR ; chaque divergence mesurée ci-dessus
+devient une petite question de comportement. Si David tranche : ADR (skill `domain-modeling`),
+puis phase 0 de la première PR.
