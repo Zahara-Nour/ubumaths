@@ -16,13 +16,7 @@
  * @module ubumark/generators/courbe-typst
  */
 
-import {
-	COURBE_COLORS,
-	COURBE_DATA_COLOR,
-	type CourbeLabel,
-	type CourbeNode,
-	type CourbeSize
-} from '../types/courbe';
+import { COURBE_COLORS, type CourbeLabel, type CourbeNode, type CourbeSize } from '../types/courbe';
 import { namedColorTable, namedColorTypst } from '#lib/theme/named-colors.ts';
 import { buildCourbeScene, type ScenePoint } from '../utils/courbe-scene';
 import { solvedOverlay } from '../utils/courbe-solution';
@@ -131,9 +125,33 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	lines.push(
 		`  line((0, ${ax}), (${fmt(W + 0.35)}, ${ax}), stroke: 0.6pt, mark: (end: ">", fill: black))`
 	);
+	// Avec un axe de droite, l'axe de gauche prend la couleur de sa série (outil 115)
+	const right = scene.rightAxis;
+	// Sans axe de droite, le Typst d'avant à l'identique (ni couleur ni `fill:` en plus)
+	const leftPaint = right ? TYPST_COLORS[scene.dataColor] : null;
+	const leftStroke = leftPaint ? ` + ${leftPaint}` : '';
+	const leftFill = leftPaint ? `fill: ${leftPaint}, ` : '';
 	lines.push(
-		`  line((${ay}, 0), (${ay}, ${fmt(H + 0.35)}), stroke: 0.6pt, mark: (end: ">", fill: black))`
+		`  line((${ay}, 0), (${ay}, ${fmt(H + 0.35)}), stroke: 0.6pt${leftStroke}, mark: (end: ">", fill: ${leftPaint ?? 'black'}))`
 	);
+	if (right) {
+		const paint = TYPST_COLORS[right.color];
+		// Au-delà de la flèche de l'axe des abscisses (0,35 cm), sinon elle couvre le nombre du bas
+		const RIGHT_LABEL_GAP = 0.45;
+		lines.push('  // axe de droite');
+		lines.push(
+			`  line((${fmt(W)}, 0), (${fmt(W)}, ${fmt(H + 0.35)}), stroke: 0.6pt + ${paint}, mark: (end: ">", fill: ${paint}))`
+		);
+		for (const t of right.ticks) {
+			const y = Y(t.value);
+			lines.push(
+				`  line((${fmt(W - 0.06)}, ${y}), (${fmt(W + 0.06)}, ${y}), stroke: 0.5pt + ${paint})`
+			);
+			lines.push(
+				`  content((${fmt(W + RIGHT_LABEL_GAP)}, ${y}), anchor: "west", text(size: 6.5pt, fill: ${paint})[${t.label}])`
+			);
+		}
+	}
 
 	// Titres des axes (`axes:`) : au bout de chaque axe, du côté des flèches
 	const titles = node.spec.axisTitles;
@@ -146,9 +164,15 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	if (titles?.y) {
 		lines.push('  // titre axe y');
 		// Axe y dans la moitié droite (fenêtre toute négative) : titre à sa gauche, sinon il sort du cadre
-		const right = Number(ay) > W / 2;
+		const onRight = Number(ay) > W / 2;
 		lines.push(
-			`  content((${fmt(Number(ay) + (right ? -0.1 : 0.1))}, ${fmt(H + 0.3)}), anchor: "${right ? 'south-east' : 'south-west'}", text(size: 7.5pt, ${typstString(titles.y)}))`
+			`  content((${fmt(Number(ay) + (onRight ? -0.1 : 0.1))}, ${fmt(H + 0.3)}), anchor: "${onRight ? 'south-east' : 'south-west'}", text(size: 7.5pt, ${leftFill}${typstString(titles.y)}))`
+		);
+	}
+	if (titles?.droite && right) {
+		lines.push('  // titre axe de droite');
+		lines.push(
+			`  content((${fmt(W - 0.1)}, ${fmt(H + 0.3)}), anchor: "south-east", text(size: 7.5pt, fill: ${TYPST_COLORS[right.color]}, ${typstString(titles.droite)}))`
 		);
 	}
 
@@ -166,10 +190,10 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	for (const t of scene.ticks.y) {
 		const y = Y(t.value);
 		lines.push(
-			`  line((${fmt(Number(ay) - 0.06)}, ${y}), (${fmt(Number(ay) + 0.06)}, ${y}), stroke: 0.5pt)`
+			`  line((${fmt(Number(ay) - 0.06)}, ${y}), (${fmt(Number(ay) + 0.06)}, ${y}), stroke: 0.5pt${leftStroke})`
 		);
 		lines.push(
-			`  content((${fmt(Number(ay) - 0.1)}, ${y}), anchor: "east", text(size: 6.5pt)[${t.label}])`
+			`  content((${fmt(Number(ay) - 0.1)}, ${y}), anchor: "east", text(size: 6.5pt${leftPaint ? `, fill: ${leftPaint}` : ''})[${t.label}])`
 		);
 	}
 	if (scene.originVisible) {
@@ -201,14 +225,28 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	for (const poly of scene.data.polylines) {
 		lines.push('  // données');
 		lines.push(
-			`  line(${path(poly)}, stroke: (paint: ${TYPST_COLORS[COURBE_DATA_COLOR]}, thickness: 1.1pt, join: "round"))`
+			`  line(${path(poly)}, stroke: (paint: ${TYPST_COLORS[scene.dataColor]}, thickness: 1.1pt, join: "round"))`
 		);
 	}
 	for (const p of scene.data.marks) {
 		lines.push('  // point de données');
 		lines.push(
-			`  circle(${P(p)}, radius: 0.06, fill: ${TYPST_COLORS[COURBE_DATA_COLOR]}, stroke: none)`
+			`  circle(${P(p)}, radius: 0.06, fill: ${TYPST_COLORS[scene.dataColor]}, stroke: none)`
 		);
+	}
+	// Série de droite (outil 115), déjà ramenée à l'échelle de gauche
+	if (right) {
+		const paint = TYPST_COLORS[right.color];
+		for (const poly of right.polylines) {
+			lines.push('  // données de droite');
+			lines.push(
+				`  line(${path(poly)}, stroke: (paint: ${paint}, thickness: 1.1pt, join: "round"))`
+			);
+		}
+		for (const p of right.marks) {
+			lines.push('  // point de données de droite');
+			lines.push(`  circle(${P(p)}, radius: 0.06, fill: ${paint}, stroke: none)`);
+		}
 	}
 
 	// Tangentes : droite en pointillés (couleur de la courbe) et point de contact

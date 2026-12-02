@@ -750,7 +750,22 @@ la ligne est coupée au bord (avertissement). La courbe se **lit** : la question
 rien de plus à la correction. La description accessible donne les valeurs (`Courbe de données de 8 points :
 (6 ; 8), …`), sans quoi la question ne se lit pas au lecteur d'écran. Refusé : moins de 2 points, plus de
 `COURBE_LIMITS.dataPoints` (25), deux points de même abscisse, point mal écrit, avec `placer:` ou `tracer:`. Une
-seule série (plusieurs : plus tard, décision de David du 2026-11-08).
+seule série à gauche ; une couleur en fin de ligne (`données: … ; (20 ; 12)   vert`, `CourbeData.color`,
+`scene.dataColor`, bleu sans elle ; tout autre mot après les points est refusé).
+
+**Second axe vertical** (outil 115, chantier [outil-courbe-axes](../wip/outil-courbe-axes-progress.md), 1re
+statistiques 5-096, 5-143) — `src/lib/ubumark/__tests__/courbe/courbe-second-axe.test.ts`, `Courbe.svelte.test.ts` :
+`droite: 0 ; 1000` (fenêtre de l'axe de droite, `spec.droite`) et `données droite: (…) ; (…)` (ou `donnees droite:`,
+seconde série, `spec.donneesDroite`, rouge par défaut, `COURBE_RIGHT_DATA_COLOR`) ; titre par `axes: … ; droite = …`
+(`axisTitles.droite`). L'axe se dessine au bord droit du cadre ; ses graduations sont **en face des lignes de la
+grille de gauche** (y compris en face de y = 0 quand l'origine est visible : à gauche, le « O » y remplace le 0) (`rightAxisTicks` de `courbe-scene.ts`, correspondance affine des deux fenêtres) ; la série de droite est
+ramenée à l'échelle de gauche dans la scène (`scene.rightAxis` : couleur, graduations, lignes, disques). Chaque axe
+vertical (trait, nombres, titre) prend la couleur de sa série, à l'écran (`.courbe-axe-droite`, place en plus à
+droite du cadre) et au PDF (nombres au-delà de la flèche de l'axe des abscisses). Refusé : `droite:` sans
+`données droite:` et l'inverse, `données droite:` sans `données:`, deux séries de la même couleur, titre `droite`
+sans `droite:`, fenêtre à l'envers, graduation de droite à plus de deux décimales (`rightAxisProblem` : « ne tombent
+pas sur des nombres simples » ; ex. y de 0 à 70 de 10 en 10 et droite de 0 à 1 000). Seulement dans ` ```courbe `,
+pas dans les blocs statistiques (Q1 de la phase 0, 2026-12-02).
 
 **Repère à placer** (chantier [points-repere](../archive/wip/points-repere-progress.md), CM1-136, 5-128…) —
 `src/lib/ubumark/__tests__/courbe/courbe-placer.test.ts`, `CourbePlacer.svelte.test.ts` :

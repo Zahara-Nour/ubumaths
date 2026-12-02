@@ -26,7 +26,12 @@ import type {
 	CourbeSpec,
 	CourbeWindow
 } from '../types/courbe';
-import { COURBE_LIMITS, courbeRangeProblem } from '../types/courbe';
+import {
+	COURBE_DATA_COLOR,
+	COURBE_LIMITS,
+	COURBE_RIGHT_DATA_COLOR,
+	courbeRangeProblem
+} from '../types/courbe';
 import type { ContentLocale } from '#lib/types/locale.ts';
 import { createSafeEvaluator } from '#lib/mathAST/eval/compile.ts';
 import { sampleFunction } from '#lib/geometry-core/viewport/sampler.ts';
@@ -118,6 +123,18 @@ export interface CourbeScene {
 	tangents: SceneTangent[];
 	/** Courbe de données (`données:`) : ligne brisée découpée à la fenêtre, repères des points visibles */
 	data: { polylines: ScenePoint[][]; marks: ScenePoint[] };
+	/** Couleur de la courbe de données (et de l'axe de gauche quand il y a un axe de droite) */
+	dataColor: CourbeColor;
+	/**
+	 * Axe de droite (`droite:`, outil 115) : au bord droit du cadre, de la couleur de sa série ;
+	 * graduations et série ramenées à l'échelle de gauche (`value`, `y` : ordonnées de gauche)
+	 */
+	rightAxis: {
+		color: CourbeColor;
+		ticks: SceneTick[];
+		polylines: ScenePoint[][];
+		marks: ScenePoint[];
+	} | null;
 	curveLabels: { label: CourbeLabel; x: number; y: number; color: CourbeColor }[];
 	ariaLabel: string;
 	warnings: CourbeIssue[];
@@ -262,6 +279,70 @@ export function multiples(step: number, min: number, max: number): number[] {
 	const values: number[] = [];
 	for (let k = first; k <= last; k++) values.push(clean(k * step));
 	return values;
+}
+
+// ============================================================================
+// AXE DE DROITE (outil 115)
+// ============================================================================
+
+/** Plus de deux décimales : la graduation de droite n'est pas un nombre « simple » */
+function isSimpleTick(value: number): boolean {
+	const hundredths = value * 100;
+	return Math.abs(hundredths - Math.round(hundredths)) < 1e-6 * Math.max(1, Math.abs(hundredths));
+}
+
+/** Valeur de droite en face de l'ordonnée y de gauche (correspondance affine des deux fenêtres) */
+function rightValueAt(spec: Pick<CourbeSpec, 'window' | 'droite'>, y: number): number {
+	const w = spec.window;
+	const d = spec.droite as NonNullable<CourbeSpec['droite']>;
+	return clean(d.min + ((y - w.yMin) / (w.yMax - w.yMin)) * (d.max - d.min));
+}
+
+/** Ordonnée de gauche où se dessine la valeur v de droite */
+function leftValueOf(spec: Pick<CourbeSpec, 'window' | 'droite'>, v: number): number {
+	const w = spec.window;
+	const d = spec.droite as NonNullable<CourbeSpec['droite']>;
+	return w.yMin + ((v - d.min) / (d.max - d.min)) * (w.yMax - w.yMin);
+}
+
+/** Lignes de la grille de gauche qui portent une graduation (une sur `stride` au-delà de 12) */
+function labelledYs(spec: Pick<CourbeSpec, 'window' | 'grid' | 'size'>): number[] {
+	const step = courbeGridSteps(spec).y;
+	const ys = multiples(step, spec.window.yMin, spec.window.yMax);
+	const stride = Math.max(1, Math.ceil(ys.length / MAX_LABELS_PER_AXIS));
+	return ys.filter((v) => Math.round(v / step) % stride === 0);
+}
+
+/**
+ * Graduations de l'axe de droite : en face des graduations de gauche (Q2 de
+ * l'outil 115), `value` = ordonnée de gauche, `label` = valeur de droite.
+ */
+export function rightAxisTicks(
+	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'droite'>,
+	locale: ContentLocale = 'fr'
+): SceneTick[] {
+	if (!spec.droite) return [];
+	return labelledYs(spec).map((y) => ({
+		value: y,
+		label: formatTick(rightValueAt(spec, y), locale)
+	}));
+}
+
+/**
+ * Graduation de droite qui ne tombe pas sur un nombre simple (plus de deux
+ * décimales) : message d'erreur, sinon null.
+ */
+export function rightAxisProblem(
+	spec: Pick<CourbeSpec, 'window' | 'grid' | 'size' | 'droite'>
+): string | null {
+	if (!spec.droite) return null;
+	for (const y of labelledYs(spec)) {
+		const value = rightValueAt(spec, y);
+		if (!isSimpleTick(value)) {
+			return `les graduations de droite ne tombent pas sur des nombres simples (en face de y = ${formatTick(y)}, ${formatTick(Number(value.toPrecision(6)))}…) : choisis une fenêtre droite: qui se partage comme la grille de gauche`;
+		}
+	}
+	return null;
 }
 
 // ============================================================================
@@ -547,6 +628,14 @@ function defaultAriaLabel(spec: CourbeSpec): string {
 		const values = given.map((p) => `(${formatTick(p.x)} ; ${formatTick(p.y)})`).join(', ');
 		parts.push(`courbe de données de ${given.length} points : ${values}`);
 	}
+	if (spec.donneesDroite && spec.droite) {
+		const given = spec.donneesDroite.points.slice(0, COURBE_LIMITS.dataPoints);
+		const values = given.map((p) => `(${formatTick(p.x)} ; ${formatTick(p.y)})`).join(', ');
+		const range = `de ${formatTick(spec.droite.min)} à ${formatTick(spec.droite.max)}`;
+		parts.push(
+			`courbe de données lue sur l'axe de droite, ${range}, de ${given.length} points : ${values}`
+		);
+	}
 	if (names.length > 0) {
 		parts.push(`${names.length === 1 ? 'courbe de' : 'courbes de'} ${joinNames(names)}`);
 	}
@@ -591,6 +680,8 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
 		areas: [],
 		tangents: [],
 		data: { polylines: [], marks: [] },
+		dataColor: COURBE_DATA_COLOR,
+		rightAxis: null,
 		curveLabels: [],
 		ariaLabel: spec.description ?? 'Figure indisponible',
 		warnings: [{ message }]
@@ -854,6 +945,39 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		}
 	}
 
+	// Axe de droite : la série de droite ramenée à l'échelle de gauche, puis découpée
+	let rightAxis: CourbeScene['rightAxis'] = null;
+	if (
+		input.droite &&
+		input.donneesDroite &&
+		!courbeRangeProblem(input.droite.min, input.droite.max)
+	) {
+		const right = input.donneesDroite;
+		const d = input.droite;
+		const given = right.points.slice(0, COURBE_LIMITS.dataPoints);
+		const mapped = given.map((p) => ({ x: p.x, y: leftValueOf(input, p.y) }));
+		const marks = given
+			.filter((p) => p.x >= w.xMin - EPSILON && p.x <= w.xMax + EPSILON)
+			.filter((p) => p.y >= d.min - EPSILON && p.y <= d.max + EPSILON)
+			.map((p) => ({ x: clean(p.x), y: clean(leftValueOf(input, p.y)) }));
+		if (marks.length < given.length) {
+			const hidden = given.length - marks.length;
+			warnings.push({
+				message:
+					hidden === 1
+						? `Ligne ${right.line} : 1 point de la série de droite est hors de la fenêtre, la courbe est coupée au bord`
+						: `Ligne ${right.line} : ${hidden} points de la série de droite sont hors de la fenêtre, la courbe est coupée au bord`,
+				line: right.line
+			});
+		}
+		rightAxis = {
+			color: right.color ?? COURBE_RIGHT_DATA_COLOR,
+			ticks: rightAxisTicks(input, locale),
+			polylines: clipPolyline(mapped, w),
+			marks
+		};
+	}
+
 	return {
 		window: { ...w },
 		pixelSize: { width, height },
@@ -870,6 +994,8 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		areas,
 		tangents,
 		data,
+		dataColor: input.donnees?.color ?? COURBE_DATA_COLOR,
+		rightAxis,
 		curveLabels,
 		ariaLabel: spec.description ?? defaultAriaLabel(spec),
 		warnings
