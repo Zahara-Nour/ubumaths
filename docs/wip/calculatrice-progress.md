@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 26._
+_Mis à jour le 2026-12-02, après la décision 27._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-six choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-sept choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; le n° 11 (**clavier virtuel** : aspect, disposition, ergonomie, « réfléchir profondément » ; partir de maquettes, comme pour les décisions 6 et 9), puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : touche de validation (« = » ou ↵), fonctions secondaires, rapprochement avec le clavier des réponses de la question, clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -235,6 +235,21 @@ l'Atelier, pour des maths bien écrites.
     une grande fenêtre, morceaux) tracées par notre moteur et par le simulateur NumWorks
     (`extern/numworks-epsilon`), images côte à côte ; chaque défaut devient un écart du registre.
     Écarté : un moteur de tracé propre à la calculatrice.
+27. **Le clavier virtuel : un pavé fixe et un bloc propre à l'application** (« je valide »,
+    2026-12-02, maquette C, rangée « Clavier virtuel » de la page des maquettes). **Pavé fixe**
+    (4 rangées × 6) : chiffres, virgule, `( )`, `× ÷ + −`, `▢/▢`, `×10ⁿ`, `Ans`, ⌫, ↵, à la même
+    place dans toutes les applications, au collège comme au lycée ; une seule touche y change, **la
+    touche de l'application** (x en Calculs lycée et Fonctions, n en Suites, ⇥ dans les tableaux,
+    « ÷ reste » en Calculs collège). **Au-dessus, 12 touches propres à l'application ouverte**
+    (Calculs lycée : √, x², ▢^▢, |x|, π, e, sin, cos, tan, ln, eˣ, Outils ; collège : √, x², x³,
+    ▢^▢, π, Outils, cos, sin, tan et leurs réciproques ; Statistiques : Ligne suivante, Case →,
+    Effacer la ligne). **« Outils »** : une liste par familles (commandes, comparer, trigonométrie,
+    puissances et racines, lettres), sans onglets ; toucher insère (modèle à trous pour une
+    commande) et ramène le clavier. **Barre fine** au-dessus : ◀ ▶, ▢→ (case suivante), cacher le
+    clavier, étiquette RAD / DEG au lycée seulement. Écartés : tout visible façon NumWorks (touches
+    de 40 px, historique écrasé, pas de place pour les commandes) ; onglets façon Atelier (touches de
+    36 px de large, chiffres qui disparaissent). Le contenu exact des blocs reste à ajuster avec les
+    questions suivantes du n° 11.
 
 ## Choix à faire (un par un, avec David)
 
@@ -259,7 +274,8 @@ l'Atelier, pour des maths bien écrites.
    prof (données d'élèves, RGPD) ?
 10. ~~Le tracé~~ → décision 26. Ancien texte :
     **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
-11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
+11. **Le clavier virtuel** — organisation → décision 27 ; restent validation, fonctions secondaires,
+    clavier des réponses, ordinateur. (Demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
 12. ~~Copier la dernière ligne dans le champ réponse~~ → décision 7.
