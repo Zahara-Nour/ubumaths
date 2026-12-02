@@ -5,23 +5,24 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3608 (Q10 / Q11 mergée)._
+_Mis à jour le 2026-12-02, après #3611 (K2 mergée)._
 
-- **État** : K0 (#3605), K1 (#3606) et la petite PR Q10 / Q11 (#3608) mergées : calcul littéral
-  (factoriser / développer / simplifier) et lettres au collège, définitions « pas encore »
-  partout, saisie gardée après un refus. Page PROVISOIRE `/nouvelle-calculatrice`, 404 en prod
-  (aucun `deploy:prod` demandé). Détail : § « Q10 et Q11 — écriture ».
-- **Prochaine action** : **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
-  comportements K2-N1 à K2-E1), worktree neuf `ubumaths-wt-calculatrice-k2` depuis `origin/main`,
-  tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone. Y régler
-  aussi : après un refus, le premier ↑ rend la ligne déjà affichée ; Entrée répétée sur une ligne
-  refusée remplit l'historique.
-- **En attente de David** : rien.
+- **État** : K0 (#3605), K1 (#3606), Q10 / Q11 (#3608) et **K2 (#3611)** mergées : clavier virtuel
+  (pavé fixe, bloc de 12 touches, « Outils »), jamais le clavier de MathLive, deux colonnes en
+  tablette horizontale. Page PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun
+  `deploy:prod` demandé). Détail : § « K2 — écriture ».
+- **Prochaine action** : **K3** (dans un modèle de question : réglage du prof dans
+  `options.calculator`, bouton « Calculatrice », barre repliée, copie exacte / approchée,
+  panneau à droite et Ctrl + K ; décisions 5, 6, 7, 8, 10 ; comportements K3-*), worktree neuf
+  `ubumaths-wt-calculatrice-k3`, tests d'abord ; revue `code-reviewer` + **`security-auditor`**.
+- **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité),
+  à faire au prochain serveur de test ; téléphone à l'horizontale (clavier plus haut que
+  l'écran) : cas non décidé.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
-  ligne dans `src/lib/seo/sitemap-pages.ts` (CI rouge sinon). Pour K7 : fonction de
-  l'utilisateur en radians même en DEG. `\unit{…}` hors de `isSafeLatex` : une ligne à unité
-  tomberait du stockage. Les refus d'écriture du collège valent aussi derrière une commande.
-- **Worktree / branche** : aucun (celui de #3608 retiré par `pr:merger`).
+  ligne dans `src/lib/seo/sitemap-pages.ts`. `NaturalField` est partagé avec l'Atelier : ses
+  nouvelles props gardent les défauts d'avant. « ÷ reste » (touche du collège) attend K6. WebKit
+  de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium tactile.
+- **Worktree / branche** : aucun (celui de #3611 retiré par `pr:merger`).
 
 ---
 
@@ -687,6 +688,40 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   Euler).
 - Vu à l'écran (Playwright, WebKit iPhone 13) : factoriser, `3x+2x` → `5x`, `a=5` « pas encore »,
   `+3` refusé et resté dans le champ ; aucune erreur de console.
+
+### K2 — écriture (2026-12-02, branche `feat/calculatrice-k2`)
+
+- **Logique** : `keyboard.ts` (pavé fixe, bloc par préréglage, « Outils » par familles,
+  `isRepeatedRefusal`, `CALCULATOR_SHORTCUTS`), 14 tests. **Écran** : `CalculatorKeyboard.svelte`
+  (modes `full` et `block`), branché dans `CalculsApp.svelte` ; `NaturalField` gagne
+  `mathliveKeyboard`, `extraShortcuts` et `press(action)` (l'Atelier ne change pas : défauts
+  identiques). 8 tests de composant (`clavier.svelte.test.ts`), dont « chaque raccourci affiché
+  donne la touche » et la rotation simulée (`matchMedia` factice).
+- **Choix faits sans question** (dans le cadre des décisions) : la touche de l'application est `x`
+  aux deux préréglages, « ÷ reste » au collège viendra avec K6 (la commande n'existe pas) ; au
+  doigt, RAD / DEG et « Tout effacer » vont dans la barre fine (place libre de la maquette C), à
+  la souris ils restent au-dessus de la saisie ; raccourci de |x| = `abs`, ajouté au seul champ de
+  la calculatrice (MathLive ne l'a pas ; `|` tapé sous Playwright cassait le champ) ; eˣ insère
+  `e^{▢}`, raccourci affiché `e^` (et non `exp`, retiré en tête de ligne par l'Atelier) ; sur la
+  page publique, « deux colonnes » = saisie et historique à gauche, clavier à droite.
+- **Corrigés de la revue de Q11** : ↑ après un refus rend la ligne d'avant ; Entrée répétée sur
+  une ligne refusée ne remplit plus l'historique.
+- **Vu à l'écran** (Playwright Chromium tactile ; WebKit ne démarre plus sur macOS 27.2) :
+  360 × 740 collège, toutes les touches ≥ 44 px, historique 173 px (deux à trois calculs) ;
+  iPhone 390 × 844 ; tablette 820 × 1180 puis tournée en 1180 × 820 → deux colonnes, saisie
+  `7 +` gardée ; « Outils » puis « dériver » → modèle à trous, clavier rendu ; ordinateur 1280 px :
+  12 touches avec raccourcis, « Pavé » ; clavier de MathLive jamais visible ; aucune erreur de
+  console. Le vrai iPhone reste à essayer par `pnpm lien` (clavier du système, zone de sécurité).
+- **Revue `code-reviewer` (Sonnet)** : aucun bloquant, aucune régression de l'Atelier. Corrigés :
+  une commande d'« Outils » touchée sur une ligne déjà tapée s'insérait au bout (`2+3résoudre ▢`)
+  → elle ouvre la ligne, la saisie va dans sa première case (`factoriser x²−1`), une commande
+  déjà en tête est remplacée ; deux colonnes seulement si l'écran a 600 px de haut (pas un
+  téléphone couché) et le clavier est ouvert ; × et ÷ sortent d'un dénominateur simple
+  (`1/4 × 3`) ; `role="group"` des blocs. Laissés : `*` au clavier physique ne sort pas du
+  dénominateur (Atelier aussi, défaut antérieur) ; téléphone à l'horizontale (clavier plus haut
+  que l'écran), cas non décidé.
+- Test instable sous charge, sans lien : `liste-dans-calcul.svelte.test.ts` (Atelier), vert seul
+  trois fois sur trois.
 
 ## Choix à faire (un par un, avec David)
 
