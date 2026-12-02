@@ -6,6 +6,7 @@
  */
 
 import type { CalculationContext } from '../core/calculation-context';
+import { readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
@@ -282,6 +283,12 @@ function refusedResult(message: string): ReplExecutionResult {
 	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
 }
 
+/** « Cette ligne définit f » : la lecture seule, que l'outil range ensuite (PR C2). */
+function definitionResult(line: DefinitionLine): ReplExecutionResult {
+	const head = line.parameter === undefined ? line.name : `${line.name}(${line.parameter})`;
+	return { success: true, output: `${head} = ${line.body.trim()}`, definition: line };
+}
+
 /**
  * Une égalité ou une comparaison tranchée (`2=2`, `1<2<3`) : `\text{vrai}` /
  * `\text{faux}` dans `answer` (décision C du lot 2). Le texte reste `true` / `false`
@@ -432,6 +439,9 @@ export class WebReplEngine {
 		return this.withContext(context, () => withFrenchErrors(this.executeUnderHypotheses(input)));
 	}
 
+	/** Le contexte de calcul de la ligne en cours, ou `null` : l'appel se fait sur le sac. */
+	private context: CalculationContext | null = null;
+
 	/**
 	 * Calculer avec le contexte de calcul de l'appelant (ADR 0048), et ne rien en
 	 * retenir : le temps de la ligne, les noms lus sont ceux du contexte — pas ceux
@@ -443,6 +453,8 @@ export class WebReplEngine {
 	 */
 	private withContext<T>(context: CalculationContext, run: () => T): T {
 		const own = this.evalState;
+		const outer = this.context;
+		this.context = context;
 		this.evalState = {
 			bindings: new Map(context.values),
 			functions: { ...context.functions },
@@ -455,6 +467,7 @@ export class WebReplEngine {
 		} finally {
 			own.mode = this.evalState.mode;
 			this.evalState = own;
+			this.context = outer;
 		}
 	}
 
@@ -609,6 +622,14 @@ export class WebReplEngine {
 		);
 		if (funcDefMatch) {
 			return this.defineFunction(`${funcDefMatch[1]}(${funcDefMatch[2]}) = ${funcDefMatch[4]}`);
+		}
+
+		// Avec un contexte de calcul, une ligne qui définit est LUE, rien n'est rangé :
+		// « ceci définit f », et l'outil range dans sa mémoire (PR C2, ADR 0048)
+		if (this.context !== null) {
+			const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context.names);
+			if (reading?.reads === 'refusal') return refusedResult(reading.message);
+			if (reading?.reads === 'definition') return definitionResult(reading.line);
 		}
 
 		// Les suites : `u(n+1) = …`, son premier terme `u(0) = 3`, l'écriture du cours

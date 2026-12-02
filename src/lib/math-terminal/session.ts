@@ -8,9 +8,10 @@
  * Chaque calcul reçoit le contexte de calcul de la mémoire (étape C, PR C1) :
  * le registre ne retient rien, aucun nom ne vit à côté de la mémoire (V166).
  *
- * ⚠️ Transitoire, jusqu'à la PR C2 : la lecture d'une définition (`define`),
- * version courte de `defineObject` (`atelier/calcul.ts`), qui deviendra un geste
- * de la mémoire ; les lignes qui écriraient un sac sont refusées ici (`SACK_*`).
+ * Une ligne qui définit (PR C2) : lue par le registre (`readDefinitionLine`, la
+ * même lecture que l'Atelier), rangée par le geste commun de la mémoire
+ * (`object-memory/definition.ts`). Les lignes qui écriraient un sac sont
+ * refusées ici (`SACK_*`).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -18,20 +19,19 @@ import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
-import { astOf, readingMode, variablesOf } from '#lib/atelier/parse.ts';
+import { readingMode } from '#lib/atelier/parse.ts';
 import { splitInterval } from '#lib/atelier/interval.ts';
 import { piecesOf } from '#lib/atelier/piecewise.ts';
 import { looksLikePoint } from '#lib/atelier/geometry.ts';
 import { readNaturalQuantities } from '#lib/atelier/natural-quantities.ts';
+import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
+import type { AtelierObject } from '#lib/atelier/types.ts';
+import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
 import {
-	INTERNAL_LETTER,
-	internalDefinition,
-	letterRejection,
-	studentDefinitionOf,
-	typedLetterOf
-} from '#lib/atelier/letter.ts';
-import { nameRejectionMessage, validateName } from '#lib/atelier/names.ts';
-import type { AtelierObject, ObjectKind } from '#lib/atelier/types.ts';
+	derivativeDefinitionRefusal,
+	planDefinition,
+	storeDefinition
+} from '#lib/object-memory/definition.ts';
 
 // =============================================================================
 // Types
@@ -49,26 +49,14 @@ export interface LineOutcome {
 	readonly quit?: true;
 }
 
-/** Les genres que `pnpm math` lit à l'étape B (Q-B2). */
-type TerminalKind = Extract<ObjectKind, 'value' | 'function' | 'sequence'>;
-
 // =============================================================================
 // Constantes
 // =============================================================================
 
 const QUIT = new Set(['quit', 'exit', 'q', 'quitter']);
 
-/** `f(x) = …`, `u(n) = …`, `a = …` : la forme lue par l'Atelier (`calcul.ts`). */
-const DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*(?:\(\s*([A-Za-z])\s*\))?\s*=(?!=)\s*(.+)$/s;
-
 /** `u(n+1) = …` : une suite récurrente. */
 const RECURRENCE = /^\s*[A-Za-z](?:_\d+)?\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)/;
-
-/** `f(x, y) = …` : une fonction de plusieurs variables, que le registre rangerait dans son sac. */
-const SEVERAL_VARIABLES = /^\s*[A-Za-z](?:_\d+)?\s*\([^()=]*,[^()=]*\)\s*=(?!=)/;
-
-/** `f'(x) = …` : une dérivée ne se définit pas à la main. */
-const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)['’]+\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
 
 /** `d : y = 3x − 2` : une courbe (`a : b`, sans relation, reste la division). */
 const CURVE_DEFINITION = /^\s*[A-Za-z](?:_\d+)?\s*:(?!=)\s*.*[=<>≤≥]/s;
@@ -120,15 +108,6 @@ const SESSION_HELP = [
 	'Les commandes let, def, vars, fns, unset, undef, clear et inv listées plus bas n’y servent pas.'
 ].join('\n');
 
-const KIND_NAMES: Readonly<Record<ObjectKind, string>> = {
-	value: 'une valeur',
-	function: 'une fonction',
-	sequence: 'une suite',
-	list: 'une liste',
-	point: 'un point',
-	curve: 'une courbe'
-};
-
 // =============================================================================
 // Functions
 // =============================================================================
@@ -148,20 +127,13 @@ export function runLine(session: TerminalSession, typed: string): LineOutcome {
 	if (RECURRENCE.test(written)) return { text: notYet('Les suites récurrentes') };
 	if (SACK_ASSIGNMENT.test(written)) return { text: DEFINE_INSTEAD };
 	if (CURVE_DEFINITION.test(written)) return { text: notYet('Les courbes') };
-	if (SEVERAL_VARIABLES.test(written)) {
-		return { text: notYet('Les fonctions de plusieurs variables') };
-	}
-	const derivative = DERIVATIVE_DEFINITION.exec(written);
-	if (derivative !== null) {
-		return {
-			text: `Une dérivée ne se définit pas, elle se calcule : .dériver ${derivative[1]}`
-		};
-	}
+	const derivative = derivativeDefinitionRefusal(written);
+	if (derivative !== null) return { text: derivative };
 
-	const definition = DEFINITION.exec(written);
-	if (definition !== null) {
-		return { text: define(session, definition[1], definition[2], definition[3]) };
-	}
+	// LA lecture du registre : la forme du membre de gauche décide, « == » demande
+	const reading = readDefinitionLine(written, calculationContextOf(session.memory).names);
+	if (reading?.reads === 'refusal') return { text: reading.message };
+	if (reading?.reads === 'definition') return { text: defineStored(session, reading.line) };
 	return { text: calculate(session, written) };
 }
 
@@ -260,77 +232,32 @@ function notYet(subject: string): string {
 	return `${subject} : pas encore dans pnpm math.`;
 }
 
-/** Le genre que la ligne demande : la forme d'abord (`u(n)`, `f(x)`), le contenu sinon. */
-function kindOf(parameter: string | undefined, body: string): TerminalKind {
-	if (parameter === 'n') return 'sequence';
-	if (parameter !== undefined) return 'function';
-	const ast = astOf(body, 'text');
-	if (ast !== null && variablesOf(ast, undefined).has(INTERNAL_LETTER)) return 'function';
-	// `g = f'` désigne une fonction sans porter de variable
-	if (/[A-Za-z](?:_\d+)?['’]/.test(body)) return 'function';
-	return 'value';
-}
-
-/** Créer ou redéfinir l'objet que la ligne décrit ; rend ce que le terminal écrit. */
-function define(
-	session: TerminalSession,
-	name: string,
-	parameter: string | undefined,
-	typedBody: string
-): string {
+/**
+ * Ranger ce que la ligne définit — les deux temps du geste commun, enchaînés :
+ * un objet redéfini est toujours remplacé, et la note le dit. Rend ce que le
+ * terminal écrit.
+ */
+function defineStored(session: TerminalSession, line: DefinitionLine): string {
 	const { memory } = session;
-	const body = typedBody.trim();
+	const { parameter } = line;
+	const body = line.body.trim();
 	const mode = readingMode('text');
 
 	if (parameter === undefined && looksLikePoint(body)) return notYet('Les points');
 	if (piecesOf(body, mode) !== null) return notYet('Les fonctions par morceaux');
 	if (splitInterval(body, mode).written !== null) return notYet('Un ensemble après « sur »');
 	if (parameter === undefined && body.includes(';')) return notYet('Les listes');
-	// `d = 5 km` : l'Atelier y lit une grandeur (`defineObject`), pas cinq fois k fois m
+	// `d = 5 km` : l'Atelier y lit une grandeur, pas cinq fois k fois m
 	if (parameter === undefined && readNaturalQuantities(body, memory.names).text !== body) {
 		return notYet('Les grandeurs');
 	}
 
-	const existing = memory.get(name);
-	const wanted = kindOf(parameter, body);
-	// Sans parenthèses, `f = t + 1` redéfinit la fonction dans SA lettre
-	const keepsKind =
-		parameter === undefined && (existing?.kind === 'function' || existing?.kind === 'sequence');
-	if (existing !== undefined && existing.kind !== wanted && !keepsKind) {
-		return `« ${name} » est déjà ${KIND_NAMES[existing.kind]}.`;
-	}
-
-	// `f(t) = t^2` : la mémoire range en x et garde la lettre
-	const inherited =
-		parameter === undefined && existing?.kind === 'function' ? existing.letter : undefined;
-	const explicit = parameter !== undefined && parameter !== 'n' ? parameter : undefined;
-	const letter = explicit ?? inherited;
-	let stored = body;
-	if (letter !== undefined && letter !== INTERNAL_LETTER) {
-		const others = memory.names.filter((n) => n !== name);
-		const refused = letterRejection(letter, name, others);
-		if (refused !== null) return refused;
-		const internal = internalDefinition(stored, letter, name, 'text', memory.functionNames);
-		if (!internal.ok) return internal.message;
-		stored = internal.definition;
-	}
-
-	if (existing === undefined) {
-		const rejection = validateName(name, memory.names);
-		if (rejection !== null) return nameRejectionMessage(rejection, name);
-		const created = memory.create(
-			{ kind: wanted, name, definition: stored, ...(letter && { letter }) },
-			'text'
-		);
-		return created.ok ? describe(memory, created.object) : created.message;
-	}
-	const updated = memory.update(
-		name,
-		stored,
-		'text',
-		existing.kind === 'function' ? letter : undefined
-	);
-	return updated.ok ? describe(memory, updated.object) : updated.message;
+	const planned = planDefinition(memory, { ...line, body }, 'text');
+	if (!planned.ok) return planned.message;
+	const stored = storeDefinition(memory, planned.plan);
+	if (!stored.ok) return stored.message;
+	const shown = describe(memory, stored.object);
+	return stored.note === null ? shown : `${shown}\n${stored.note}`;
 }
 
 /** Un objet sur une ligne : `f(t) = t^2`, suivi de son état s'il n'est pas prêt. */

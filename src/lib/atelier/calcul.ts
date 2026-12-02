@@ -19,7 +19,7 @@ import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-re
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
-import { opposite, variable } from '#lib/mathAST/factory.ts';
+import { opposite } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
@@ -51,13 +51,7 @@ import {
 	mixedNotationMessage,
 	withLatexFunctionNames
 } from './parse';
-import {
-	INTERNAL_LETTER,
-	internalDefinition,
-	letterRejection,
-	renameVariable,
-	typedLetterOf
-} from './letter';
+import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
 import {
 	calculationContextOf,
 	expressionOf,
@@ -202,7 +196,18 @@ import {
 	solveOnRanks
 } from '#lib/mathAST/cli/core/integer-ranks.ts';
 import { sequenceNamed, sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
-import { redefinitionNote, type WrittenFunction } from '#lib/mathAST/cli/core/redefinition-note.ts';
+import {
+	readDefinitionLine,
+	type DefinitionLine,
+	type KnownKind
+} from '#lib/mathAST/cli/core/definition-line.ts';
+import {
+	definedKindOf,
+	derivativeDefinitionRefusal,
+	KIND_NAMES,
+	planDefinition,
+	storeDefinition
+} from '#lib/object-memory/definition.ts';
 import { radiansInLatex, radiansInText } from './angle-radians';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
@@ -513,8 +518,6 @@ function eventProbability(atelier: Atelier, input: string): CalcResult {
 		: { kind: 'refus', message: outcome.message };
 }
 
-const DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*(?:\(\s*([A-Za-z])\s*\))?\s*=\s*(.+)$/s;
-
 /**
  * Ce que la ligne de Calcul ajoute après « Dériver » : rien (`null`) si la
  * carte `f′` vient d'être créée, « existe déjà » (§2 L1), ou pourquoi elle ne
@@ -536,6 +539,9 @@ function notesOf(...notes: readonly (string | null)[]): { note?: string } {
 	const present = notes.filter((note): note is string => note !== null);
 	return present.length === 0 ? {} : { note: present.join(' ') };
 }
+
+/** Lire la seule FORME d'une ligne, sans rien savoir des objets. */
+const NO_NAMES: ReadonlyMap<string, KnownKind> = new Map();
 
 /** `u(n+1) = …` : la définition d'une suite récurrente (décision S3). */
 const RECURRENCE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)\s*(.+)$/s;
@@ -713,36 +719,9 @@ function indexedTermsInArgument(atelier: Atelier, command: string, argument: str
 	return indexedTermsAsCalls(atelier, argument.slice(0, end)) + tail;
 }
 
-/** Une « définition » de dérivée (`f'(x) = …`), refusée (§2 E1). */
-const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?'+)\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
-
 // =============================================================================
 // Fonctions
 // =============================================================================
-
-/**
- * Le type d'objet qu'annonce une définition.
- *
- * La FORME tranche quand elle le peut : `u(n) = …` est une suite, `f(x) = …`
- * une fonction. Sans paramètre, c'est le CONTENU qui décide — sans quoi
- * `g = f'` produisait une VALEUR nommée « f' », que l'atelier croyait saine et
- * à laquelle il proposait un curseur, comme à un nombre.
- */
-function kindOf(parameter: string | undefined, body: string): ObjectKind {
-	if (parameter === 'n') return 'sequence';
-	if (parameter !== undefined) return 'function';
-	if (isNumberList(body)) return 'list';
-
-	const ast = astOf(body);
-	if (ast === null) return 'value';
-	// `x_1` est un nom, pas la variable x (`variablesOf`)
-	const variables = variablesOf(ast, undefined);
-	if (variables.has('x')) return 'function';
-	// `f'` n'a pas de variable libre, mais désigne bien une fonction : c'est le
-	// nœud lui-même qui le dit (`derivativeOrder`).
-	if (/[A-Za-z](?:_\d+)?['’]/.test(body)) return 'function';
-	return 'value';
-}
 
 /**
  * `L = sin; cos; ln` : un nom sans paramètre, puis des entrées séparées par
@@ -750,41 +729,13 @@ function kindOf(parameter: string | undefined, body: string): ObjectKind {
  * pas de fonction sans parenthèses (`parseDefinition` : une liste sort avant).
  */
 function isSemicolonList(input: string): boolean {
-	const definition = DEFINITION.exec(input);
-	return definition !== null && definition[2] === undefined && definition[3].includes(';');
+	const read = readDefinitionLine(input, NO_NAMES);
+	return (
+		read?.reads === 'definition' &&
+		read.line.parameter === undefined &&
+		read.line.body.includes(';')
+	);
 }
-
-/**
- * `L = 1,5 ; 2 ; 3,5` : au moins deux nombres (ou fractions d'entiers), et
- * RIEN d'autre, séparés par « ; » (règle de #983 : la virgule entre deux
- * chiffres est décimale). Une seule valeur reste un nombre (`a = 1,5`), et un
- * membre de droite qui contient autre chose qu'un nombre n'est jamais une liste.
- */
-function isNumberList(body: string): boolean {
-	// Le découpage de la carte (`individualEntries`) : un « ; » final ne compte
-	// pas, un trou (`1 ; ; 2`) ou un mot fait que ce n'est pas une liste
-	const read = individualEntries(body, false);
-	return 'entries' in read && read.entries.length >= 2;
-}
-
-/** Ce qu'on dit d'un objet existant, pour refuser d'en faire une liste. */
-const KIND_WORDS: Readonly<Record<Exclude<ObjectKind, 'list'>, string>> = {
-	value: 'un nombre : supprime-le',
-	function: 'une fonction : supprime-la',
-	sequence: 'une suite : supprime-la',
-	point: 'un point : supprime-le',
-	curve: 'une courbe : supprime-la'
-};
-
-/** Le type d'un objet, pour refuser de le changer (V62) : « « d » est déjà une valeur. » */
-const KIND_NAMES: Readonly<Record<ObjectKind, string>> = {
-	value: 'une valeur',
-	function: 'une fonction',
-	sequence: 'une suite',
-	list: 'une liste',
-	point: 'un point',
-	curve: 'une courbe'
-};
 
 function kindKeptRefusal(name: string, kind: ObjectKind): CalcResult {
 	return { kind: 'refus', message: `« ${name} » est déjà ${KIND_NAMES[kind]}.` };
@@ -1314,20 +1265,23 @@ function naturalReadingRefusal(atelier: Atelier, reading: NaturalReading): CalcR
 }
 
 /**
+ * Une ligne qui définit, lue par le registre (`readDefinitionLine`) : la ranger
+ * dans la mémoire — les deux temps du module commun (`object-memory/definition.ts`),
+ * enchaînés : un objet redéfini est toujours remplacé — puis l'habiller pour la
+ * ligne de Calcul (grandeur écrite naturellement, tracé d'office, notes).
+ *
  * @param interval - L'ensemble écrit après « sur » (`f(x) = x^2 sur [0;+∞[`),
  *   ou `null` : une définition retapée sans « sur » retire l'intervalle (I6).
  */
-function defineObject(
+function storedDefinition(
 	session: CalcSession,
-	name: string,
-	parameter: string | undefined,
-	typedBody: string,
+	line: DefinitionLine,
 	provenance: Provenance,
 	interval: string | null = null
 ): CalcResult {
 	const { atelier } = session;
-	const existing = atelier.get(name);
-	let body = typedBody;
+	const { name, parameter } = line;
+	let body = line.body;
 
 	// Une VALEUR tapée dans Calcul s'écrit naturellement : `d = 5 km` (lot C des
 	// grandeurs) — jamais une fonction ni une suite, où une lettre est une variable
@@ -1335,7 +1289,7 @@ function defineObject(
 	if (
 		parameter === undefined &&
 		provenance === 'text' &&
-		kindOf(undefined, typedBody) === 'value'
+		definedKindOf(undefined, body) === 'value'
 	) {
 		const reading = readNaturalQuantities(
 			body,
@@ -1347,135 +1301,21 @@ function defineObject(
 		notes = reading.notes;
 	}
 
-	// Le type rangé ne change pas (règle de l'atelier) : une liste tapée sur le
-	// nom d'un autre objet le laissait en erreur, sans un mot (revue)
-	if (existing !== undefined && existing.kind !== 'list' && kindOf(parameter, body) === 'list') {
-		return {
-			kind: 'refus',
-			message: `« ${name} » est déjà ${KIND_WORDS[existing.kind]} ou choisis un autre nom pour créer une liste.`
-		};
-	}
-	// V62 : même règle entre nombre, fonction et suite — `a = 3` puis
-	// `a(x) = x^2` laissait une VALEUR de définition x², et `f(x) = a x`
-	// échappait au refus de V58 (dérivée fausse). Sans parenthèses, `f = t + 1`
-	// redéfinit la fonction dans SA lettre (#905) : seul l'écrit explicite compte.
-	const wanted = kindOf(parameter, body);
-	if (
-		existing !== undefined &&
-		existing.kind !== 'list' &&
-		wanted !== existing.kind &&
-		wanted !== 'list' &&
-		!(parameter === undefined && (existing.kind === 'function' || existing.kind === 'sequence'))
-	) {
-		return {
-			kind: 'refus',
-			message: `« ${name} » est déjà ${KIND_WORDS[existing.kind]} ou choisis un autre nom pour créer ${KIND_NAMES[wanted]}.`
-		};
-	}
-	const citedList = listCitedAsNumber(atelier, body);
-	if (citedList !== null) return { kind: 'refus', message: citedList };
-
-	// `f(t) = t^2` : la carte garde t, l'atelier range en x (`letter.ts`). La
-	// lettre est jugée AVANT le renommage : `f(a)` avec un objet `a`, ou x dans
-	// une définition en t, changeraient le sens en silence.
-	// Sans `(lettre)`, `f = …` redéfinit la fonction dans SA lettre : `f = t + 1`
-	// après `f(t)` se range x + 1, et `f = x + 1` est refusé comme `f(t) = t + x`
-	// (revue de #905 : x tapé était montré t, et t restait « en attente »).
-	const inherited =
-		parameter === undefined && existing?.kind === 'function' ? existing.letter : undefined;
-	const explicit = parameter !== undefined && parameter !== 'n' ? parameter : undefined;
-	const letter = explicit ?? inherited;
-	let stored = body.trim();
-	if (letter !== undefined && letter !== INTERNAL_LETTER) {
-		const refused = letterRejection(
-			letter,
-			name,
-			atelier.names.filter((n) => n !== name)
-		);
-		if (refused !== null) return { kind: 'refus', message: refused };
-		const internal = internalDefinition(stored, letter, name, provenance, atelier.functionNames);
-		if (!internal.ok) return { kind: 'refus', message: internal.message };
-		stored = internal.definition;
-	}
-
-	if (existing === undefined) {
-		const rejection = validateName(name, atelier.names);
-		if (rejection !== null) {
-			return { kind: 'refus', message: nameRejectionMessage(rejection, name) };
-		}
-		const created = atelier.create(
-			{
-				kind: kindOf(parameter, body),
-				name,
-				definition: stored,
-				...(letter && { letter }),
-				...(interval !== null && { interval })
-			},
-			provenance
-		);
-		if (!created.ok) return { kind: 'refus', message: created.message };
-		// Ce qui se trace (fonction, suite) et qu'on CRÉE dans Calcul est tracé
-		// d'office (décisions de David) : on le définit pour le voir. Redéfini, il
-		// garde son état — retiré du graphique, il ne revient pas en douce.
-		if (tracedOnCreation(created.object.kind)) atelier.setPlotted(name, true);
-		// Relu APRÈS le tracé : l'objet rendu doit dire qu'il est tracé (revue)
-		return {
-			kind: 'definition',
-			name,
-			object: atelier.get(name) ?? created.object,
-			...notesOf(...notes)
-		};
-	}
-
-	// A-N1 : la formule d'avant, lue AVANT la mise à jour — la note du registre
-	const before = writtenBefore(atelier, existing, wanted);
-	// Seule une fonction a une lettre : `u(n) = …` ne la touche pas
-	const updated = atelier.update(
+	const planned = planDefinition(atelier, { ...line, body }, provenance, interval);
+	if (!planned.ok) return { kind: 'refus', message: planned.message };
+	const stored = storeDefinition(atelier, planned.plan);
+	if (!stored.ok) return { kind: 'refus', message: stored.message };
+	// Ce qui se trace (fonction, suite) et qu'on CRÉE dans Calcul est tracé
+	// d'office (décisions de David) : on le définit pour le voir. Redéfini, il
+	// garde son état — retiré du graphique, il ne revient pas en douce.
+	if (stored.created && tracedOnCreation(stored.object.kind)) atelier.setPlotted(name, true);
+	return {
+		kind: 'definition',
 		name,
-		stored,
-		provenance,
-		existing.kind === 'function' ? letter : undefined,
-		existing.kind === 'function' ? interval : undefined
-	);
-	if (!updated.ok) return { kind: 'refus', message: updated.message };
-	const typedAst = astOf(body.trim(), provenance, atelier.functionNames);
-	const replaced =
-		before === null || typedAst === null
-			? null
-			: redefinitionNote(name, before, {
-					parameters: [
-						parameter ?? letter ?? (existing.kind === 'sequence' ? 'n' : INTERNAL_LETTER)
-					],
-					expression: typedAst
-				});
-	return { kind: 'definition', name, object: updated.object, ...notesOf(...notes, replaced) };
-}
-
-/**
- * La fonction (ou la suite explicite) d'avant, écrite dans SA lettre (`t^2`
- * pour f(t), rangée en x) : ce que dit la note de redéfinition (A-N1). `null`
- * quand le type change, ou pour une récurrence — pas de note.
- */
-function writtenBefore(
-	atelier: Atelier,
-	existing: AtelierObject,
-	wanted: ObjectKind
-): WrittenFunction | null {
-	if (existing.kind !== wanted || existing.status !== 'ok') return null;
-	if (existing.kind === 'sequence') {
-		if (existing.mode !== 'explicit') return null;
-		const expression = astOf(existing.definition, existing.provenance, atelier.functionNames);
-		return expression === null ? null : { parameters: ['n'], expression };
-	}
-	if (existing.kind !== 'function') return null;
-	const stored = astOf(existing.definition, existing.provenance, atelier.functionNames);
-	if (stored === null) return null;
-	const letter = existing.letter ?? INTERNAL_LETTER;
-	const expression =
-		letter === INTERNAL_LETTER
-			? stored
-			: substitute(stored, { [INTERNAL_LETTER]: variable(letter) }, { maxIterations: 1 });
-	return { parameters: [letter], expression };
+		// Relu APRÈS le tracé : l'objet rendu doit dire qu'il est tracé (revue)
+		object: stored.created ? (atelier.get(name) ?? stored.object) : stored.object,
+		...notesOf(...notes, stored.note)
+	};
 }
 
 /**
@@ -3979,15 +3819,8 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// pas. Un nom RÉSERVÉ, lui, y entre et se fait refuser par `validateName` :
 	// « x = 3 » doit expliquer pourquoi (§2 L2), pas se taire en test d'égalité.
 	// §2 E1 : `f'(x) = 3x` ne définit rien — `f′` est la dérivée de `f`
-	const derivativeDefinition = DERIVATIVE_DEFINITION.exec(input);
-	if (derivativeDefinition !== null) {
-		const typedName = derivativeDefinition[1];
-		const base = derivativeOf(typedName)?.base ?? typedName;
-		return {
-			kind: 'refus',
-			message: `${displayName(typedName)} est la dérivée de ${base} : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver ${base}`
-		};
-	}
+	const derivativeDefinition = derivativeDefinitionRefusal(input);
+	if (derivativeDefinition !== null) return { kind: 'refus', message: derivativeDefinition };
 
 	// `u_n = …`, `u_{n+1} = 0,5u_n+3` : l'écriture du cours définit comme `u(n) = …`
 	// (phase 0 des suites au registre, question 2, David, 2026-12-01)
@@ -4010,7 +3843,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		if (splitInterval(body, readingMode(provenance)).written !== null) {
 			return { kind: 'refus', message: ONLY_FUNCTIONS };
 		}
-		const result = defineObject(session, name, 'n', body, provenance);
+		const result = storedDefinition(session, { name, parameter: 'n', body }, provenance);
 		if (result.kind === 'definition' && session.atelier.get(name)?.kind === 'sequence') {
 			const set = session.atelier.setSequence(name, {
 				mode: 'recurrence',
@@ -4034,9 +3867,13 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const curve = defineCurve(session, input, provenance);
 	if (curve !== null) return curve;
 
-	const definition = DEFINITION.exec(input);
-	if (definition !== null) {
-		const [, name, parameter, typedBody] = definition;
+	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
+	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f
+	// existants est une question
+	const definition = readDefinitionLine(input, calculationContextOf(session.atelier.memory).names);
+	if (definition?.reads === 'refusal') return { kind: 'refus', message: definition.message };
+	if (definition?.reads === 'definition') {
+		const { name, parameter, body: typedBody } = definition.line;
 		const existingObject = session.atelier.get(name);
 		if (parameter === undefined) {
 			// Q1 (a) : `y` est réservé aux équations (G5) — sauf un couple, refusé comme tout nom réservé
@@ -4056,7 +3893,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		const existingKind = session.atelier.get(name)?.kind;
 		if (
 			written !== null &&
-			(kindOf(parameter, body) !== 'function' ||
+			(definedKindOf(parameter, body) !== 'function' ||
 				(existingKind !== undefined && existingKind !== 'function'))
 		) {
 			return { kind: 'refus', message: ONLY_FUNCTIONS };
@@ -4074,7 +3911,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		// `A = (1 ; 2)` : le refus d'une saisie (#983), pas un objet en erreur
 		const typed = coupleOrSetRefusal(body);
 		if (typed !== null) return { kind: 'refus', message: typed };
-		const result = defineObject(session, name, parameter, body, provenance, written);
+		const result = storedDefinition(session, { ...definition.line, body }, provenance, written);
 		// `u(n) = …` dit « explicite » (S3) : le mode d'une suite étant gardé à la
 		// modification, c'est ici qu'une récurrence retapée en explicite le devient
 		// — sinon u(3) valait 5 au lieu de 7 (revue du lot 5a, B1)
