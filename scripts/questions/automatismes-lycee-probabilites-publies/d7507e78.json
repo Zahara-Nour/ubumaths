@@ -1,0 +1,766 @@
+{
+	"id": "d7507e78-4041-441a-82fc-40de926f92cc",
+	"title": "Probabilité conditionnelle sur un arbre",
+	"description": "Lire P_Ā(B) sur une branche du second niveau ; retrouver P_A(B) à partir de P(A ∩ B)",
+	"grades": ["2"],
+	"level": 8,
+	"delay": 90,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(c)/10}}"
+				}
+			],
+			"statement": "On considère l'arbre pondéré ci-dessous.\n\n```probtree\nA:0.{{a}}\n  B:0.{{b}}\n  \\overline{B}:0.{{nb}}\n\\overline{A}:0.{{na}}\n  B:0.{{c}}\n  \\overline{B}:0.{{nc}}\n```\n\nQuelle est la probabilité de $B$ sachant $\\overline{A}$ ?\n\n$P_{\\overline{A}}(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "na",
+					"expression": "eval:10-(a)"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10-(b)"
+				},
+				{
+					"name": "nc",
+					"expression": "eval:10-(c)"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:(a)*(b)"
+				}
+			],
+			"conditions": ["b != c", "c != na"],
+			"correction": {
+				"steps": [
+					"Sur un arbre, les branches du **second niveau** portent des probabilités conditionnelles : la branche $B$ issue de $\\overline{A}$ porte $P_{\\overline{A}}(B)$.",
+					"$P_{\\overline{A}}(B)=\\textcolor{{{color:primary.0}}}{0{,}{{c}}}$."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(b)/10}}"
+				}
+			],
+			"statement": "On considère l'arbre pondéré ci-dessous, dont deux branches sont effacées.\n\n```probtree\nA:0.{{a}}\n  B:?\n  \\overline{B}:?\n\\overline{A}:0.{{na}}\n  B:0.{{c}}\n  \\overline{B}:0.{{nc}}\n```\n\nOn sait que $P(A\\cap B)={{eval:(ab)/100;d}}$. Calcule $P_A(B)$.\n\n$P_A(B)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "na",
+					"expression": "eval:10-(a)"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10-(b)"
+				},
+				{
+					"name": "nc",
+					"expression": "eval:10-(c)"
+				},
+				{
+					"name": "ab",
+					"expression": "eval:(a)*(b)"
+				}
+			],
+			"conditions": ["b != a"],
+			"correction": {
+				"steps": [
+					"Probabilité d'un chemin : $P(A\\cap B)=P(A)\\times P_A(B)$, donc $P_A(B)=\\dfrac{P(A\\cap B)}{P(A)}$.",
+					"$P_A(B)=\\dfrac{ {{eval:(ab)/100;d}} }{ 0{,}{{a}} }=\\textcolor{{{color:primary.0}}}{0{,}{{b}}}$."
+				]
+			}
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous, dont plusieurs branches sont effacées.\n\n```probtree\nA:?\n  C:?\n  \\overline{C}:?\n\\overline{A}:0.{{na}}\n  C:0.{{c}}\n  \\overline{C}:0.{{nc}}\n```\n\nOn sait que $P(A\\cap C)={{eval:a*b/100;d}}$. Calcule $P_A(\\overline{C})$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P_A(\\overline{C})=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "na",
+					"expression": "eval:10-a"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10-b"
+				},
+				{
+					"name": "nc",
+					"expression": "eval:10-c"
+				}
+			],
+			"conditions": [
+				"b != 5",
+				"a != 5",
+				"a*b != na*nb",
+				"10*a*b != na*na*nc",
+				"na*nc != 10*nb",
+				"na*nc != 10*b"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:nb/10}}",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:a*b}} }{ {{eval:10*na}} }",
+							"message": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire.",
+							"label": "Divisé par P(Ā)"
+						},
+						{
+							"answer": "{{eval:b/10}}",
+							"message": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A.",
+							"label": "P_A(C) au lieu de P_A(C̄)"
+						},
+						{
+							"answer": "{{eval:na*nc/100}}",
+							"message": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A.",
+							"label": "Mauvais chemin"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux branches issues de la racine sont contraires : $P(A)=1-P(\\overline{A})=1-{{eval:na/10;d}}={{eval:a/10;d}}$.",
+					"Un chemin se calcule par un produit : $P(A\\cap C)=P(A)\\times P_A(C)$, donc $P_A(C)=\\dfrac{P(A\\cap C)}{P(A)}=\\dfrac{ {{eval:a*b/100;d}} }{ {{eval:a/10;d}} }={{eval:b/10;d}}$.",
+					"Les deux branches issues de $A$ sont contraires : $P_A(\\overline{C})=1-P_A(C)=1-{{eval:b/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:nb/10;d}} }$."
+				]
+			},
+			"hint": "Les branches de $A$ sont effacées, mais celle de $\\overline{A}$ est écrite : commence par en déduire la probabilité de $A$."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0.7"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "P_Ā(B) = 0,7",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.6"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "Erreur : P(Ā) = 0,6",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "Erreur : P_A(B) = 0,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0.3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "P_A(B) = 0,12 / 0,4 = 0,3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.048"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "Erreur : P(A ∩ B) × P(A) (0,048)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0.12"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"a": "4",
+				"b": "3",
+				"c": "7",
+				"ab": "12",
+				"na": "6",
+				"nb": "7",
+				"nc": "3"
+			},
+			"description": "Erreur : P(A ∩ B) recopiée (0,12)",
+			"variationIndex": 1
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : \\frac{1}{5}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : décimal 0{,}2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}2"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.2"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : pourcentage refusé",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["20\\%"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : erreur divisé par P(Ā)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire."
+			},
+			"answers": ["\\frac{6}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : erreur P_A(C) au lieu de P_A(C̄)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A."
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 8 : erreur mauvais chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "8",
+				"c": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A."
+			},
+			"answers": ["\\frac{4}{25}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : \\frac{1}{10}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : décimal 0{,}1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}1"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.1"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{20}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : erreur divisé par P(Ā)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire."
+			},
+			"answers": ["\\frac{27}{20}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : erreur P_A(C) au lieu de P_A(C̄)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A."
+			},
+			"answers": ["\\frac{9}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 9 : erreur mauvais chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "9",
+				"c": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A."
+			},
+			"answers": ["\\frac{3}{25}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : \\frac{1}{5}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : décimal 0{,}2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}2"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.2"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : erreur divisé par P(Ā)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire."
+			},
+			"answers": ["\\frac{12}{35}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : erreur P_A(C) au lieu de P_A(C̄)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A."
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 8 : erreur mauvais chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "8",
+				"c": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A."
+			},
+			"answers": ["\\frac{63}{100}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : \\frac{4}{5}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : décimal 0{,}8",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}8"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.8"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{8}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : erreur divisé par P(Ā)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire."
+			},
+			"answers": ["\\frac{3}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : erreur P_A(C) au lieu de P_A(C̄)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A."
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 6, b = 2 : erreur mauvais chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "6",
+				"b": "2",
+				"c": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A."
+			},
+			"answers": ["\\frac{6}{25}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : \\frac{2}{5}",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{2}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : décimal 0{,}4",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}4"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : décimal à point",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.4"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : fraction non réduite",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{4}{10}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : erreur divisé par P(Ā)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé par la probabilité de Ā : pour une probabilité sachant A, on divise par la probabilité de A, qu'il faut d'abord retrouver à partir de celle de son contraire."
+			},
+			"answers": ["\\frac{9}{35}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : erreur P_A(C) au lieu de P_A(C̄)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de C sachant A : on demande celle de l'évènement contraire de C, toujours sachant A."
+			},
+			"answers": ["\\frac{3}{5}"]
+		},
+		{
+			"description": "P_A(C̄), a = 3, b = 6 : erreur mauvais chemin",
+			"variationIndex": 2,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié sur la branche de Ā : on demande une probabilité sachant A, les branches de Ā ne servent qu'à retrouver la probabilité de A."
+			},
+			"answers": ["\\frac{49}{100}"]
+		}
+	]
+}
