@@ -7,8 +7,8 @@
 
 _Mis à jour le 2026-12-02, après la décision 32 et « pas d'autres choix » de David._
 
-- **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Trente-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
+- **État** : **choix de conception terminés** (32 décisions, § Décisions ; plus aucun choix ouvert) ;
+  phase 0 pas encore écrite, rien n'est codé.
 - **Prochaine action** : **écrire la phase 0** (David, 2026-12-02 : « pas d'autres choix ») :
   comportements en français (nominal / limite / erreur) par application et par écran, découpage en
   PR, ordre face à `registre-reference`, puis ATTENDRE sa validation. Lu pour l'ordre : son journal,
