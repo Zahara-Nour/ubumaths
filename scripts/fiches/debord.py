@@ -31,7 +31,7 @@ COL = (INNER - GUT) / 2
 G = (M, M + COL)
 D = (M + COL + GUT, W - M)
 TOLERANCE = 5  # pt
-EN_TETE = 150  # pt : hauteur de l'en-tête pleine largeur de la 1re page
+EN_TETE = 180  # pt : hauteur de l'en-tête pleine largeur de la 1re page (corrigé : bandeau CORRECTION + titre + filet, jusqu'à ~174 pt)
 PIED = 800  # pt : pied de page
 
 

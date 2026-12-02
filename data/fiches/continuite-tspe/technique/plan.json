@@ -1,0 +1,28 @@
+{
+  "fiche": "Continuité · Entraînement technique",
+  "fiche_en": "Continuity: skills practice",
+  "grade": "T_SPE",
+  "topic": "Continuité",
+  "sections": [
+    { "id": "S1", "title": "Continuité en un point", "position": 1, "en": "Continuity at a point" },
+    { "id": "S2", "title": "Dérivable implique continue", "position": 2, "en": "Differentiable implies continuous" },
+    { "id": "S3", "title": "Théorème des valeurs intermédiaires", "position": 3, "en": "Intermediate value theorem" },
+    { "id": "S4", "title": "Fonctions continues strictement monotones", "position": 4, "en": "Continuous strictly monotonic functions" },
+    { "id": "S5", "title": "Encadrer une solution", "position": 5, "en": "Bounding a solution" },
+    { "id": "S6", "title": "Suites définies par une relation de récurrence", "position": 6, "en": "Sequences defined by a recurrence relation" }
+  ],
+  "exercises": [
+    { "key": "T01", "section": "S1", "title": "Lire la continuité sur une courbe", "en_title": "Reading continuity from a graph", "category": "automatisme", "subnotion": "lecture-graphique" },
+    { "key": "T02", "section": "S1", "title": "Fonction définie par morceaux : continue ou non ?", "en_title": "Piecewise-defined function: continuous or not?", "category": "automatisme", "subnotion": "continuite-point" },
+    { "key": "T03", "section": "S1", "title": "Choisir le paramètre", "en_title": "Choosing the parameter", "category": "automatisme", "subnotion": "continuite-point" },
+    { "key": "T04", "section": "S2", "title": "Vrai ou faux", "en_title": "True or false", "category": "automatisme", "subnotion": "continuite-point" },
+    { "key": "T05", "section": "S2", "title": "La valeur absolue en 0", "en_title": "The absolute value function at 0", "category": "automatisme", "subnotion": "continuite-point" },
+    { "key": "T06", "section": "S3", "title": "Au moins une solution", "en_title": "At least one solution", "category": "automatisme", "subnotion": "valeurs-intermediaires" },
+    { "key": "T07", "section": "S3", "title": "Pourquoi la continuité est indispensable", "en_title": "Why continuity is essential", "category": "automatisme", "subnotion": "valeurs-intermediaires" },
+    { "key": "T08", "section": "S4", "title": "Nombre de solutions lu sur un tableau de variations", "en_title": "Number of solutions read from a variation table", "category": "automatisme", "subnotion": "valeurs-intermediaires" },
+    { "key": "T09", "section": "S4", "title": "Existence et unicité", "en_title": "Existence and uniqueness", "category": "automatisme", "subnotion": "valeurs-intermediaires" },
+    { "key": "T10", "section": "S5", "title": "Encadrement par balayage", "en_title": "Bounding by systematic search", "category": "automatisme", "subnotion": "encadrement" },
+    { "key": "T11", "section": "S6", "title": "Image d'une suite convergente", "en_title": "Image of a convergent sequence", "category": "automatisme", "subnotion": null },
+    { "key": "T12", "section": "S6", "title": "Limite d'une suite récurrente", "en_title": "Limit of a recursive sequence", "category": "automatisme", "subnotion": null }
+  ]
+}
