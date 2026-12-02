@@ -1830,8 +1830,11 @@ function literalKeepingDomain(
 ): ReturnType<typeof guardedAnswer> | null {
 	if (!result.success || shown === undefined || result.quantityAst !== undefined) return null;
 	if (getVariables(shown).size === 0 || findNodes(shown, isUnit).length > 0) return null;
-	const written = astOf(typed, 'text');
-	if (written === null) return null;
+	// Lue avec le contexte de calcul (`f'(x)`, `f(x+1)` remplacés, PR C3) : la ligne
+	// lue par le registre, pas le texte tapé — `f'(x)` gardait son écriture, avec une
+	// note « on peut écrire −1/(x−2)² »
+	const written = result.contextCalls === true ? result.ast : astOf(typed, 'text');
+	if (written === null || written === undefined) return null;
 	return literalGuarded(written, shown);
 }
 

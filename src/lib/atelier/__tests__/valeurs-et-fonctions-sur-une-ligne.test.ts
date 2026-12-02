@@ -224,6 +224,54 @@ describe('C3-E1, E2 — refus', () => {
 	});
 });
 
+describe('revue de la sonde — ce que le remplacement ne doit pas casser', () => {
+	it("f'(x) d'une fonction rationnelle : la dérivée, sans note « on peut écrire »", () => {
+		const s = atelier(['f(x) = 1/(x-2)']);
+		const result = runInput(s, "f'(x)");
+		expect(result).toMatchObject({
+			kind: 'calcul',
+			latex: '-\\dfrac{1}{\\left( x - 2 \\right)^2}'
+		});
+		expect('note' in result ? result.note : undefined).toBeUndefined();
+	});
+
+	it('f(2) + x quand f(2) n’existe pas : Division par zéro', () => {
+		expect(inAtelier(['f(x) = 1/(x-2)'], 'f(2) + x')).toBe('Erreur de calcul : Division par zéro');
+	});
+
+	it('f(2)! à paramètre : la factorielle de la valeur', () => {
+		expect(inAtelier(['f(x) = a x + 1'], 'f(2)!')).toBe('\\left( 2 a + 1 \\right)!');
+	});
+
+	it("la dérivée de |x| : un refus en français, plus d'exception", () => {
+		const refusal = 'REFUS: La dérivée de « f » ne se calcule pas.';
+		expect(inAtelier(['f(x) = |x|'], "f'(2)")).toBe(refusal);
+		expect(inAtelier(['f(x) = |x|'], "f'")).toBe(refusal);
+	});
+
+	it("u'(2) d'une suite : un refus (répondait 0)", () => {
+		const message = "« u » est une suite : elle n'a pas de dérivée.";
+		expect(inAtelier(['u(n) = 2n+1'], "u'(2)")).toBe(`REFUS: ${message}`);
+		expect(inTerminal(['u(n) = 2n+1'], "u'(2)")).toBe(message);
+	});
+
+	it("g = f' : g'(x) est la dérivée seconde (répondait 0)", () => {
+		expect(inAtelier(['f(x) = x^3', "g = f'"], "g'(x)")).toBe('6 x');
+		expect(inAtelier(['f(x) = x^3', "g = f'"], 'g(x)')).toBe('3 x^2');
+	});
+
+	it('une fonction par morceaux prête : ses appels restent écrits (PR C6)', () => {
+		const setup = ['f(x) = x pour x < 2 ; x^2 pour x >= 2'];
+		expect(inAtelier(setup, 'f(x)')).toBe('f\\left( x \\right)');
+		expect(inAtelier(setup, 'f(3)')).toBe('9');
+	});
+
+	it('une récurrence et un point ne sont pas touchés', () => {
+		expect(inAtelier(['u(n+1) = 2u(n)', 'u(0) = 3'], 'u(3)')).toBe('24');
+		expect(inAtelier(['A = (1;2)', 'B = (4;6)', 'g(x) = x^2'], 'g(x) + AB')).toBe('x^2 + 5');
+	});
+});
+
 describe('garde — le remplacement ne vit plus dans calcul.ts', () => {
 	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
 	it('plus de parameterizedLine', () => {

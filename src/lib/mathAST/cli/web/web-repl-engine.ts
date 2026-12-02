@@ -447,6 +447,8 @@ export class WebReplEngine {
 	private evalState: EvalState;
 	/** Le contexte de calcul de la ligne en cours, ou `null` : l'appel se fait sur le sac. */
 	private context: CalculationContext | null = null;
+	/** Un appel de la ligne en cours a été remplacé d'après le contexte (`withContextCalls`). */
+	private contextCalls = false;
 	/** La dernière grandeur calculée, exacte : celle que `.convert` reprend. */
 	private lastQuantity: MathNode | null = null;
 	/** Ce que l'élève a vu de `lastQuantity` (une durée composée), pour `.convert` */
@@ -478,7 +480,11 @@ export class WebReplEngine {
 		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
 		// anglais (« Unexpected token: EOF ») — 2026-10-12
 		if (context === undefined) return withFrenchErrors(this.executeUnderHypotheses(input));
-		return this.withContext(context, () => withFrenchErrors(this.executeUnderHypotheses(input)));
+		return this.withContext(context, () => {
+			this.contextCalls = false;
+			const result = withFrenchErrors(this.executeUnderHypotheses(input));
+			return this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+		});
 	}
 
 	/**
@@ -1308,13 +1314,12 @@ export class WebReplEngine {
 		if (this.context === null) return { ok: true, ast, awaited: [] };
 		const called = withContextCalls(ast, this.context);
 		if (called.reads === 'refusal') {
-			const code = called.awaited === true ? VALUE_AWAITED : 'INPUT_REFUSED';
 			return {
 				ok: false,
 				result: {
 					success: false,
 					output: called.message,
-					error: { code, message: called.message }
+					error: { code: called.code, message: called.message }
 				}
 			};
 		}
@@ -1329,6 +1334,7 @@ export class WebReplEngine {
 				}
 			};
 		}
+		if (called.replaced) this.contextCalls = true;
 		return { ok: true, ast: called.ast, awaited: called.awaited };
 	}
 

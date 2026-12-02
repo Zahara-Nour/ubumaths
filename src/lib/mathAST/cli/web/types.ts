@@ -52,6 +52,13 @@ export interface ReplExecutionResult {
 	readonly definition?: DefinitionLine;
 
 	/**
+	 * La ligne de calcul a été lue avec le contexte de l'appelant : un appel, une
+	 * dérivée ou un nom y a été remplacé (`f(x+1)` → `(x+1)^2`, PR C3). `ast` porte
+	 * alors la ligne ainsi lue, pas celle qui a été tapée.
+	 */
+	readonly contextCalls?: true;
+
+	/**
 	 * Une phrase pour l'élève, À CÔTÉ de la réponse (étape H de
 	 * `registre-reference`) : l'hypothèse `avec` / `dans` ne suffit pas (« x > -1
 	 * ne garantit pas x ≠ 0 : la ligne garde l'écriture. »), ne sert pas, ou

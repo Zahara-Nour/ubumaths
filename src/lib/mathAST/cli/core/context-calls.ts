@@ -38,8 +38,10 @@ export type ContextCalls =
 			readonly ast: MathNode;
 			/** Les lettres attendues par les objets en attente que la ligne cite. */
 			readonly awaited: readonly string[];
+			/** Un appel, une dérivée ou un nom a été remplacé : l'arbre n'est plus la ligne tapée. */
+			readonly replaced: boolean;
 	  }
-	| { readonly reads: 'refusal'; readonly message: string; readonly awaited?: true }
+	| { readonly reads: 'refusal'; readonly message: string; readonly code: ErrorCode }
 	| { readonly reads: 'division-by-zero' };
 
 // =============================================================================
@@ -119,13 +121,18 @@ export function withContextCalls(ast: MathNode, context: CalculationContext): Co
 	if (isVariable(ast) && !context.values.has(ast.name)) {
 		const alone = ready[ast.name] ?? pendingFunctions[ast.name];
 		if (alone !== undefined && alone.parameters.length === 1) {
-			return { reads: 'tree', ast: alone.expression, awaited: awaitedBy?.get(ast.name) ?? [] };
+			return {
+				reads: 'tree',
+				ast: alone.expression,
+				awaited: awaitedBy?.get(ast.name) ?? [],
+				replaced: true
+			};
 		}
 	}
 
 	// Ce que la ligne cite d'en attente, et les lettres que ces objets attendent
 	const awaited: string[] = [];
-	let unknownDerivative: string | null = null;
+	let derivativeRefusal: string | null = null;
 	mapNode(ast, (node) => {
 		const cited =
 			(isFunction(node) && node.name in pendingFunctions) ||
@@ -135,33 +142,37 @@ export function withContextCalls(ast: MathNode, context: CalculationContext): Co
 				if (!awaited.includes(letter)) awaited.push(letter);
 			}
 		}
-		if (
-			isFunction(node) &&
-			(node.derivativeOrder ?? 0) >= 1 &&
-			OBJECT_NAME.test(node.name) &&
-			!context.names.has(node.name)
-		) {
-			unknownDerivative ??= node.name;
+		if (isFunction(node) && (node.derivativeOrder ?? 0) >= 1 && OBJECT_NAME.test(node.name)) {
+			const kind = context.names.get(node.name);
+			if (kind === undefined) {
+				derivativeRefusal ??= `« ${node.name} » n'existe pas : sa dérivée non plus.`;
+			} else if (kind === 'sequence') {
+				// `u'(2)` répondait 0 : la suite était dérivée par rapport à x, qu'elle n'a pas
+				derivativeRefusal ??= `« ${node.name} » est une suite : elle n'a pas de dérivée.`;
+			}
 		}
 		return node;
 	});
-	if (unknownDerivative !== null) {
-		return {
-			reads: 'refusal',
-			message: `« ${unknownDerivative} » n'existe pas : sa dérivée non plus.`
-		};
+	if (derivativeRefusal !== null) {
+		return { reads: 'refusal', message: derivativeRefusal, code: 'NOT_DIFFERENTIABLE' };
 	}
 	const pendingCited = awaited.length > 0;
 	if (pendingCited && isRelation(ast)) {
-		return { reads: 'refusal', message: dependsOnMessage(awaited), awaited: true };
+		return { reads: 'refusal', message: dependsOnMessage(awaited), code: VALUE_AWAITED };
 	}
 
 	// Une lettre libre (`f(x+1)`, `f(2) + x`) : les fonctions prêtes sont remplacées aussi
 	const free = [...getVariables(ast)].some((name) => !context.values.has(name));
 	let divisionByZero = false;
 	let underivable: string | null = null;
-	const replaced = mapNode(ast, (node) => {
-		if (isVariable(node)) return pendingValues?.get(node.name) ?? node;
+	let replaced = false;
+	const read = mapNode(ast, (node) => {
+		if (isVariable(node)) {
+			const value = pendingValues?.get(node.name);
+			if (value === undefined) return node;
+			replaced = true;
+			return value;
+		}
 		if (!isFunction(node) || node.isInverse === true || node.power !== undefined) return node;
 		const pending = node.name in pendingFunctions;
 		const definition: FunctionDefinition | undefined = pending
@@ -172,7 +183,6 @@ export function withContextCalls(ast: MathNode, context: CalculationContext): Co
 		const order = node.derivativeOrder ?? 0;
 		let body = definition.expression;
 		if (order >= 1) {
-			// La dérivée d'une suite n'existe pas : le calcul dira son refus
 			if (parameter !== 'x' || node.args.length > 1) return node;
 			try {
 				body = derivativeOf(body, order);
@@ -192,11 +202,16 @@ export function withContextCalls(ast: MathNode, context: CalculationContext): Co
 				? body
 				: substitute(body, { [parameter]: node.args[0] }, { maxIterations: 1 });
 		if (hasZeroDenominator(value)) divisionByZero = true;
+		replaced = true;
 		return pendingCited ? simplify(value).result : value;
 	});
 	if (underivable !== null) {
-		return { reads: 'refusal', message: `La dérivée de « ${underivable} » ne se calcule pas.` };
+		return {
+			reads: 'refusal',
+			message: `La dérivée de « ${underivable} » ne se calcule pas.`,
+			code: 'NOT_DIFFERENTIABLE'
+		};
 	}
 	if (divisionByZero) return { reads: 'division-by-zero' };
-	return { reads: 'tree', ast: replaced, awaited };
+	return { reads: 'tree', ast: read, awaited, replaced };
 }
