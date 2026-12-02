@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils courbe-axes (115, puis 116)
 date: 2026-12-02
-status: 115 en PR ; 116 tranché (automatique), à coder
+status: 115 livré (#3596) ; 116 tranché (automatique), à coder
 ---
 
 # Lot `courbe-axes` — outils 115 et 116
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, PR de 115 ouverte._
+_Mis à jour le 2026-12-02, après #3596._
 
-- **État** : 115 (second axe vertical) fini, revue faite et corrigée, PR ouverte · **Prochaine action** : merge de la PR de 115 ; 115 au § 4 « Livré » d'`outils-manquants.md` ; puis 116, **automatique** (décision de David, ci-dessous) : tests rouges → code · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher ; serveur de dev de ce worktree sur le port 5178 (l'arrêter par `lsof -ti tcp:5178`) ; PDF d'essai : `.captures/pdf/gen.ts` + `node scripts/fiches/compile-prod.mjs` · **Worktree / branche** : `../ubumaths-wt-outil-courbe-axes`, `feat/outil-courbe-axes`
+- **État** : 115 (second axe vertical) livré, #3596, ligne passée au § 4 d'`outils-manquants.md` · **Prochaine action** : 116 (nombres des abscisses sous le cadre), **automatique** pour les courbes de données (décision ci-dessous, § « Q4 tranchée ») : nouveau worktree `../ubumaths-wt-outil-courbe-axes` / `feat/outil-courbe-axes` depuis `origin/main` (l'ancien a été retiré par `pr:merger`), tests rouges dans `courbe-donnees.test.ts` ou un fichier voisin, puis `courbe-scene.ts` (position des graduations x), `Courbe.svelte`, `courbe-typst.ts` · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher ; PDF d'essai : générer le `.typ` avec `generateCourbeTypst`, puis `node scripts/fiches/compile-prod.mjs <f.typ>` et `pdftoppm -png` · **Worktree / branche** : à recréer pour 116
 
 ## Phase 0 — proposition (2026-12-02)
 
