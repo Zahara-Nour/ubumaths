@@ -5,19 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, K5 écrit et revu, PR à ouvrir._
+_Mis à jour le 2026-12-02, après #3620 (K5, tracé, mergée)._
 
-- **État** : K0 à K4 mergées ; K5 (deux doigts, « Ajuster », banc `/dev/banc-trace` face à
-  NumWorks) écrit, revu, corrigé sur `feat/calculatrice-k5`. Écart V178 inscrit (marques
-  d'analyse sur les courbes denses).
-- **Prochaine action** : PR de K5, CI, merge ; puis le téléphone à l'horizontale.
+- **État** : K0 à K5 et #3615 mergées. Aucun worktree ouvert. Écart V178 au registre.
+- **Prochaine action** : le téléphone à l'horizontale (worktree neuf) ; puis K6 (division
+  euclidienne, facteurs premiers), ou K7 (noms au lycée) si C4 de `registre-reference` est mergée.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
   barre repliée de K3, **zoom à deux doigts**) ; avis sur les choix K4 (fréquences décimales,
   pas %) ; V178 : plafonner les marques d'analyse sur une courbe dense ?
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-  Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k5` · `feat/calculatrice-k5`.
+  Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port). Pour K7 à K9 : C6a (#3619)
+  donne `.solve` sur les fonctions par morceaux, le refus d'une image hors ensemble
+  (`INPUT_REFUSED`) et `definition.set` / `definition.body` pour `f(x) = … sur […]`.
+- **Worktree / branche** : aucun (K5 retiré après merge).
 
 ---
 
