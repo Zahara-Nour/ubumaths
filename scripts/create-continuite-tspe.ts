@@ -257,6 +257,11 @@ function lireFiche(racineDossier: string, def: FicheDef): Contenu {
 	if (sections.size !== plan.sections.length)
 		throw new Error(`${def.cle} : deux sections portent le même id`);
 	const lettres = lettresDeclarees(base);
+	// Une clé de generic.txt absente du plan = lettres perdues sans alerte : refusé
+	const clesDuPlan = new Set(plan.exercises.map((e) => e.key));
+	for (const cle of lettres.keys())
+		if (!clesDuPlan.has(cle))
+			throw new Error(`${def.cle}/generic.txt : clé « ${cle} » absente du plan`);
 	const exos: Exo[] = plan.exercises.map((e) => {
 		if (e.category !== def.category)
 			throw new Error(
@@ -663,6 +668,17 @@ async function main() {
 			for (const chemin of imagesEnvoyees)
 				if (!retirees.has(chemin)) restes.push(`image ${chemin}`);
 		}
+		// Un échec DANS createExercise (version 1 refusée) peut laisser une ligne `exercises` que
+		// creesExercices ne connaît pas : le thème était vide avant le script, tout exercice qui
+		// porte encore un de nos titres dans ce thème est un orphelin à nommer.
+		const nosTitres = contenus.flatMap((c) => c.exos.map((e) => e.title));
+		const { data: orphelins, error: errOrphelins } = await supabase
+			.from('exercises')
+			.select('id, title')
+			.eq('topic', TOPIC)
+			.in('title', nosTitres);
+		if (errOrphelins) restes.push(`relecture des exercices impossible (${errOrphelins.message})`);
+		for (const o of orphelins ?? []) restes.push(`exercice ${o.id} « ${o.title} »`);
 		const bilan = restes.length
 			? `⚠️ NON défait, à supprimer à la main : ${restes.join(', ')}`
 			: 'tout a été défait';
