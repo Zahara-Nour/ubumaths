@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, fichier des séries prêt._
+_Mis à jour le 2026-12-02, chantier clos._
 
-- **État** : 34 modèles publiés en prod (vérifié) ; fichier `scripts/series/chapitres/T_SPE-continuite.json` (13 séries, 68 questions) généré par `docs/wip/questions/series-tspe-continuite-fichier.py` ; simulation en prod : 13 prêtes, 0 refus.
-- **Prochaine action** : après l'écriture par David, vérifier en prod (13 séries, 13 rattachements, 0 publication : aucun chapitre lié), commiter les ids, PR, merge, versement du journal.
-- **En attente de David** : `creer-series-chapitre.ts --publier` sur le fichier du worktree (chemins absolus).
-- **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 diffusion tant qu'une classe ne le prend pas). f(x + y) = f(x) + f(y) exclu (1c4204c4 non touché).
-- **Worktree / branche** : `../ubumaths-wt-series-tspe-continuite`, `feat/series-tspe-continuite-fichier`.
+- **État** : clos. 34 modèles publiés ; 13 séries écrites en prod par David, rattachées au modèle de chapitre « Continuité » (vérifié : 13 séries, 13 avec partie, 1 sans notion — bilan Continuité —, 13 rattachements, 0 publication car aucun chapitre de classe lié).
+- **En attente de David** : 1c4204c4 (f(x + y) = f(x) + f(y)) : dépublier ou en faire un exercice.
+- **Pièges** : les séries n'arrivent dans une classe que quand un chapitre de classe est lié au modèle.
 
 ## Chapitre (prod, lecture seule, 2026-12-02)
 
@@ -184,3 +182,4 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
 - 2026-12-02 : `db:migrate` lancé par David ; vérifié en prod : 34 rangés, 34 tags, 34 brouillons.
 - 2026-12-02 : relecture validée par David dans la conversation ; simulation de `publier-lot` : 16 + 18 passent.
 - 2026-12-02 : 34 modèles publiés par David ; fichier des séries généré, simulé, essayé en local.
+- 2026-12-02 : 13 séries écrites en prod par David, vérifiées ; ids commités ; journal versé.
