@@ -8,13 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3590._
+_Mis à jour le 2026-12-02, PR du lot ouverte._
 
-- **État** : renvois en prod (§ 5) ; gros lot en cours d'écriture (§ 6, trois agents) · **Prochaine action** :
-  rejouer les trois scripts, revue `code-reviewer` (Opus), essai en base locale, PR du lot · **En attente de
-  David** : rien · **Pièges en cours** : le worktree du lot a `.env` ET `.env.local` (la base locale gagne) ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-lot`,
-  `feat/automatismes-lycee-probabilites-lot`.
+- **État** : renvois en prod (§ 5) ; lot de 16 variations sur 12 publiés écrit, revu, essayé en local (§ 6), PR
+  #3599 · **Prochaine action** : après le merge, worktree de rangement, `migration-contenu.ts` (lit la prod),
+  `security-auditor`, PR, `db:migrate` · **En attente de David** : rien · **Pièges en cours** : shell avec
+  `PUBLIC_SUPABASE_URL` de prod (§ 6) · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-lot`.
 
 ## 1. Cadrage
 
@@ -80,3 +79,16 @@ T_SPE ; 4-049 dans les six listes.
 - 78dcb478 v7 : numérateur demandé (« ?/d ») au lieu de la fraction : la fraction réductible juste (2/4) perdait un
   demi-point (`reducedFractions` se règle pour tout le modèle, qu'on ne touche pas).
 - Lot ramené à 16 variations sur 12 modèles.
+- Revue `code-reviewer` (Opus, 400 tirages par variation neuve recalculés depuis l'énoncé) : 0 bloquant ; à
+  corriger : 78dcb478 v5, v6 nombres négatifs (le modèle est aussi en 6e, relatifs en 5e), 52796a6c v4 « 1 cartes » ;
+  mineurs : 5ba712bc v4 singulier, 289a085b v6 coup de pouce toujours sur A, 0bcf9fae v5 égalité vraie lisible
+  telle quelle (P_Ē(F) donnée), 247fddd1 v7 « quatre tirages ». Tout corrigé par les auteurs, rejoué par moi
+  (b5d553fcf6) : 12 fichiers importables, toutes specs vertes. Gardé : pourcentages > 100 % dans 78dcb478 (la v0
+  publiée a 120 %).
+- Essai en base locale : 16 copies « ESSAI … vN » (une par variation), créées par David (le classifieur refuse
+  `create-questions --publier`, même en local) ; aperçus capturés par `pnpm voir --chrome --ordi --compte admin`
+  (port 5178), 0 erreur de console (seule requête en échec : analytics de Vercel). Venn bien dessiné (bloc
+  `figure`). 9 aperçus relus et recalculés. 16 copies retirées ensuite (par id, titre « ESSAI », brouillon).
+- ⚠️ Piège : le shell de Claude portait `PUBLIC_SUPABASE_URL` de la PROD (variable du processus, passe devant
+  `.env.local`) : premier serveur arrêté, relancé par `env -u …` (mémoire `reference_env-local-base-locale`).
+- PR #3599 ouverte (fichiers seuls), `pr:merger` lancé.
