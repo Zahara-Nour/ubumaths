@@ -50,7 +50,7 @@ describe('la calculatrice de la page publique', () => {
 
 		await userEvent.click(button(tiles as HTMLElement, 'Calculs'));
 		await waitFor(() => first.container.querySelector('math-field'));
-		first.unmount();
+		await first.unmount();
 
 		// Rouvrir : même préréglage, même application, sans redemander
 		const second = await render(Calculator);
@@ -59,7 +59,7 @@ describe('la calculatrice de la page publique', () => {
 		expect(button(second.container, 'Lycée').getAttribute('aria-pressed')).toBe('true');
 		// Le lycée démarre en radians
 		expect(button(second.container, 'RAD')).toBeTruthy();
-		second.unmount();
+		await second.unmount();
 	});
 
 	it('une ligne validée s’affiche, et « Tout effacer » vide l’historique', async () => {
@@ -93,6 +93,6 @@ describe('la calculatrice de la page publique', () => {
 			calculators: { college: { lines: unknown[] } };
 		};
 		expect(stored.calculators.college.lines).toEqual([]);
-		screen.unmount();
+		await screen.unmount();
 	});
 });
