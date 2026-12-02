@@ -2,10 +2,10 @@
  * Courriel d'invitation de cours particulier
  * ==========================================
  *
- * Chantier `invitation-cours-particulier` (docs/wip/invitation-cours-particulier-progress.md),
+ * Chantier `invitation-cours-particulier` (docs/archive/wip/invitation-cours-particulier-progress.md),
  * PR 2. L'admin invite un élève de moins de 15 ans : le parent reçoit un lien (7 jours,
  * usage unique) qui crée le compte et la classe de l'enfant, et recueille CGU et
- * consentement en une fois (décision 1). La page du lien vient avec la PR 3.
+ * consentement en une fois (décision 1). Habillage commun : `private-lesson-layout.ts`.
  *
  * L'adresse du parent n'apparaît pas dans le courriel ; le prénom est échappé en HTML (il
  * vient d'un formulaire, même si Zod n'y laisse que lettres, espaces, tirets, apostrophes).
@@ -13,11 +13,18 @@
 
 import { escapeHtml } from '#lib/utils/html-escape.ts';
 import { getSiteUrl } from './parental-consent';
+import {
+	PRIVATE_LESSON_SIGNATURE_TEXT,
+	PRIVATE_LESSON_STYLES,
+	privateLessonButton,
+	wrapPrivateLessonEmail
+} from './private-lesson-layout';
 
 // Types
 
 export interface PrivateLessonInvitationEmailData {
 	childFirstname: string;
+	/** Toujours Akadada ; n'est plus écrit dans le courriel (David, 2026-12-02). */
 	schoolName: string;
 	/** Jeton en clair : seule son empreinte est en base. */
 	token: string;
@@ -46,7 +53,7 @@ function formatDate(date: Date): string {
 }
 
 function introSentence(data: PrivateLessonInvitationEmailData): string {
-	return `Pour les cours particuliers de ${data.childFirstname} (${data.schoolName}), voici le lien qui crée son espace sur Chiphre, une plateforme éducative de mathématiques.`;
+	return `Pour les cours particuliers de ${data.childFirstname}, voici le lien qui crée son espace sur Chiphre, la plateforme éducative personnelle de M. Le Jolly pour l'enseignement des Mathématiques.`;
 }
 
 function stepsSentence(data: PrivateLessonInvitationEmailData): string {
@@ -72,52 +79,28 @@ Ce lien sert une seule fois et expire le ${formatDate(data.expiresAt)}.
 
 ${NOT_ME_SENTENCE}
 
-Cordialement,
-L'équipe Chiphre`;
+${PRIVATE_LESSON_SIGNATURE_TEXT}`;
 }
 
-/** Version HTML : prénom et école échappés. */
+/** Version HTML : prénom échappé. */
 export function getPrivateLessonInvitationEmailHtml(
 	data: PrivateLessonInvitationEmailData
 ): string {
 	const firstname = escapeHtml(data.childFirstname);
 	const link = getPrivateLessonInvitationLink(data.token);
 
-	return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-  <div style="background-color: #f8fafc; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
-    <h1 style="color: #1e40af; margin-top: 0;">L'espace de ${firstname} sur Chiphre</h1>
-    <p>Bonjour,</p>
-    <p>${escapeHtml(introSentence(data))}</p>
-  </div>
-
-  <p>${escapeHtml(stepsSentence(data))}</p>
-
-  <div style="text-align: center; margin: 30px 0;">
-    <a href="${link}" style="display: inline-block; background-color: #2563eb; color: white; text-decoration: none; padding: 15px 30px; border-radius: 8px; font-weight: bold; font-size: 1.1em;">
-      Créer l'espace de ${firstname}
-    </a>
-  </div>
-
-  <p style="color: #64748b; font-size: 0.9em; text-align: center;">
-    Ce lien sert une seule fois et expire le <strong>${escapeHtml(formatDate(data.expiresAt))}</strong>.
-  </p>
-
-  <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0;">
-
-  <p style="color: #94a3b8; font-size: 0.85em;">
-    ${escapeHtml(NOT_ME_SENTENCE)}
-  </p>
-
-  <p style="color: #64748b; font-size: 0.9em;">
-    Cordialement,<br>
-    L'équipe Chiphre
-  </p>
-</body>
-</html>`;
+	return wrapPrivateLessonEmail(
+		`L'espace de ${firstname} sur Chiphre`,
+		`<p>Bonjour,</p>
+        <p>${escapeHtml(introSentence(data))}</p>
+        <p>${escapeHtml(stepsSentence(data))}</p>
+        <div style="text-align: center; margin: 28px 0;">
+          ${privateLessonButton(link, `Créer l'espace de ${firstname}`)}
+        </div>
+        <p style="${PRIVATE_LESSON_STYLES.muted} text-align: center;">
+          Ce lien sert une seule fois et expire le <strong>${escapeHtml(formatDate(data.expiresAt))}</strong>.
+        </p>
+        <hr style="${PRIVATE_LESSON_STYLES.rule}">
+        <p style="${PRIVATE_LESSON_STYLES.faint}">${escapeHtml(NOT_ME_SENTENCE)}</p>`
+	);
 }

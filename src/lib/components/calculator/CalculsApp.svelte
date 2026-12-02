@@ -59,7 +59,8 @@
 		} else {
 			online({ input: typed, outcome }, ans);
 		}
-		return true;
+		// Q11 : après un refus, la ligne reste dans le champ, à corriger
+		return outcome.kind !== 'refusal';
 	}
 
 	/** « Reprendre le calcul » : la ligne revient dans la saisie. */

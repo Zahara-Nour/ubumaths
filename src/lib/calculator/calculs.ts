@@ -28,7 +28,7 @@ import {
 	acceptedCommands,
 	commandStatus,
 	HELP_COMMAND,
-	LYCEE_COMMANDS,
+	PRESET_COMMANDS,
 	type Preset
 } from './presets';
 import { significant } from './significant';
@@ -142,25 +142,19 @@ export function helpLines(preset: Preset): string[] {
 		'Ans : la dernière réponse (Ans + 1).',
 		'↑ et ↓ : reprendre une ligne déjà tapée.'
 	];
-	if (preset === 'college') {
-		lines.push('Les angles sont en degrés : cos(60).');
-		return lines;
-	}
 	lines.push(
-		'DEG / RAD : l’unité des angles ; 60° est toujours en degrés.',
-		`Commandes : ${LYCEE_COMMANDS.join(', ')} (exemple : factoriser x^2 − 1).`
+		preset === 'college'
+			? 'Les angles sont en degrés : cos(60).'
+			: 'DEG / RAD : l’unité des angles ; 60° est toujours en degrés.',
+		`Commandes : ${PRESET_COMMANDS[preset].join(', ')} (exemple : factoriser x^2 − 1).`
 	);
 	return lines;
 }
 
 /** Le refus d'une commande qui n'est pas dans ce préréglage, qui dit ce qui existe. */
 function commandRefusal(french: string, preset: Preset): string {
-	const status = commandStatus(french, preset);
-	if (status === 'app-missing') return `« ${french} » n’est pas dans cette calculatrice.`;
 	const existing = acceptedCommands(preset).filter((word) => word !== HELP_COMMAND);
-	return existing.length === 0
-		? `« ${french} » n’est pas dans cette calculatrice. Tape aide pour voir ce qu’elle fait.`
-		: `« ${french} » n’est pas dans cette calculatrice. Commandes : ${existing.join(', ')}.`;
+	return `« ${french} » n’est pas dans cette calculatrice. Commandes : ${existing.join(', ')}.`;
 }
 
 /** Le refus d'une écriture que le préréglage n'a pas (décision 13), ou `null`. */
@@ -241,11 +235,8 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 
 	const kind = lineKindOf(withAns, engine.allWords);
 	if (kind === 'function-definition' || kind === 'value-definition') {
-		return refusal(
-			preset === 'college'
-				? 'Pas de variables au collège : la calculatrice calcule avec des nombres.'
-				: 'Les variables et les fonctions ne sont pas encore dans cette calculatrice.'
-		);
+		// Décision 13 révisée : les noms viendront en K7, au collège comme au lycée
+		return refusal('Les variables et les fonctions ne sont pas encore dans cette calculatrice.');
 	}
 
 	const converted = calcTextOf(withAns, engine.allWords);
@@ -265,10 +256,9 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 		if (word !== undefined) return refusal(commandRefusal(word.french, preset));
 	}
 
-	if (command === undefined) {
-		const refused = writingRefusal(text, preset);
-		if (refused !== null) return refusal(refused);
-	}
+	// Aussi derrière une commande : `simplifier ln(x)` reste refusé au collège (revue)
+	const refused = writingRefusal(text, preset);
+	if (refused !== null) return refusal(refused);
 
 	const line = command === undefined ? text : resolveCommand(text);
 	const result = engine.registry.executeTyped(line, contextOf(angleUnit));

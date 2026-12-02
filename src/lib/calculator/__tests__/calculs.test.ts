@@ -194,17 +194,59 @@ describe('K1-L1 — commande d’une application absente', () => {
 		expect(shown(run('\\text{simuler}\\,10', 'college'))).toMatch(/pas dans cette calculatrice/);
 	});
 
-	it('au collège, factoriser → même refus', () => {
-		expect(shown(run('\\text{factoriser}\\,x^2-1', 'college'))).toMatch(
+	it('au collège, dériver et limite → même refus (lycée seulement, décision 22 révisée)', () => {
+		expect(shown(run('\\text{dériver}\\,x^2', 'college'))).toMatch(
+			/^REFUS .*pas dans cette calculatrice/
+		);
+		expect(shown(run('\\text{limite}\\,x^2', 'college'))).toMatch(
 			/^REFUS .*pas dans cette calculatrice/
 		);
 	});
 });
 
+describe('Q10 — collège : commandes de calcul littéral et lettres (décisions 13 et 22 révisées)', () => {
+	it('factoriser, développer, simplifier répondent au collège', () => {
+		expect(shown(run('\\text{factoriser}\\,x^2-1', 'college'))).toBe(
+			shown(run('\\text{factoriser}\\,x^2-1', 'lycee'))
+		);
+		expect(shown(run('\\text{factoriser}\\,x^2-1', 'college'))).not.toMatch(/^REFUS/);
+		expect(shown(run('\\text{développer}\\,(x+1)^2', 'college'))).not.toMatch(/^REFUS/);
+		expect(shown(run('\\text{simplifier}\\,\\frac{2x}{4}', 'college'))).not.toMatch(/^REFUS/);
+	});
+
+	it('une commande ne fait pas passer ce que le collège n’a pas (revue)', () => {
+		for (const line of [
+			'\\text{simplifier}\\,\\ln(x)',
+			'\\text{simplifier}\\,e^{x}',
+			'\\text{simplifier}\\,\\sqrt[3]{x}',
+			'\\text{développer}\\,|x-1|',
+			'\\text{factoriser}\\,\\log(x)'
+		]) {
+			expect(shown(run(line, 'college')), line).toMatch(/^REFUS .*collège/);
+		}
+		expect(shown(run('\\text{factoriser}\\,\\log(x)', 'lycee'))).toMatch(/^REFUS .*ln/);
+	});
+
+	it('dériver au collège : le refus nomme les commandes qui y sont', () => {
+		expect(shown(run('\\text{dériver}\\,x^2', 'college'))).toMatch(/factoriser/);
+	});
+
+	it('la complétion du collège propose le calcul littéral, pas l’analyse', () => {
+		const words = engine.presetWords.college.map((word) => word.french);
+		expect(words).toEqual(expect.arrayContaining(['factoriser', 'développer', 'simplifier']));
+		expect(words).not.toContain('dériver');
+	});
+
+	it('une lettre dans un calcul : le registre répond (3x + 2x → 5x)', () => {
+		expect(shown(run('3x+2x', 'college'))).toBe('5 x');
+	});
+});
+
 describe('K1-L2 — pas de définitions', () => {
-	it('collège : a = 5, f(x) = 2x → pas de variables au collège', () => {
-		expect(shown(run('a=5', 'college'))).toMatch(/^REFUS .*[Pp]as de variables au collège/);
-		expect(shown(run('f(x)=2x', 'college'))).toMatch(/^REFUS .*[Pp]as de variables au collège/);
+	it('collège, avant K7 → pas encore, comme au lycée (décision 13 révisée)', () => {
+		expect(shown(run('a=5', 'college'))).toMatch(/^REFUS .*pas encore/);
+		expect(shown(run('f(x)=2x', 'college'))).toMatch(/^REFUS .*pas encore/);
+		expect(shown(run('a=5', 'college'))).not.toMatch(/collège/);
 	});
 
 	it('lycée, avant K7 → pas encore', () => {
@@ -226,7 +268,7 @@ describe('K1-E1 — les refus', () => {
 	it('variations, latex → refus qui nomme ce qui existe', () => {
 		expect(shown(run('\\text{variations}\\,x^2', 'lycee'))).toMatch(/^REFUS .*factoriser/);
 		expect(shown(run('latex\\,x^2', 'lycee'))).toMatch(/^REFUS .*factoriser/);
-		expect(shown(run('\\text{latex}\\,x^2', 'college'))).toMatch(/^REFUS .*aide/);
+		expect(shown(run('\\text{latex}\\,x^2', 'college'))).toMatch(/^REFUS .*factoriser/);
 	});
 
 	it('collège : ln et exp n’y sont pas (décision 13)', () => {
@@ -240,12 +282,14 @@ describe('K1-E1 — les refus', () => {
 });
 
 describe('aide', () => {
-	it('aide répond partout, et cite les commandes au lycée', () => {
+	it('aide répond partout, et cite les commandes de chaque préréglage', () => {
 		const lycee = run('\\text{aide}', 'lycee');
 		expect(lycee.kind).toBe('help');
 		expect(lycee.kind === 'help' && lycee.lines.join(' ')).toContain('factoriser');
+		expect(lycee.kind === 'help' && lycee.lines.join(' ')).toContain('dériver');
 		const college = run('\\text{aide}', 'college');
-		expect(college.kind === 'help' && college.lines.join(' ')).not.toContain('factoriser');
+		expect(college.kind === 'help' && college.lines.join(' ')).toContain('factoriser');
+		expect(college.kind === 'help' && college.lines.join(' ')).not.toContain('dériver');
 	});
 });
 

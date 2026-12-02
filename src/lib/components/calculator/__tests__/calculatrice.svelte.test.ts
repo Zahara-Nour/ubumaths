@@ -95,4 +95,34 @@ describe('la calculatrice de la page publique', () => {
 		expect(stored.calculators.college.lines).toEqual([]);
 		await screen.unmount();
 	});
+
+	it('Q11 : après un refus, la saisie reste dans le champ', async () => {
+		const screen = await render(Calculator);
+		await waitFor(() =>
+			screen.container.textContent?.includes('Quelle calculatrice') ? true : null
+		);
+		await userEvent.click(button(screen.container, 'Collège'));
+		await userEvent.click(button(screen.container, 'Calculs'));
+		const field = (await waitFor(() =>
+			screen.container.querySelector('math-field')
+		)) as MathfieldElement;
+
+		await userEvent.click(field);
+		await vi.waitFor(() => expect(document.activeElement).toBe(field));
+		await userEvent.keyboard('+3{Enter}');
+		const history = await waitFor(() =>
+			screen.container.querySelector('ol[aria-label="Historique des calculs"]')
+		);
+		// Le refus est dans l'historique, la ligne reste à corriger
+		expect(history.querySelectorAll('li')).toHaveLength(1);
+		expect(field.value.replace(/\s/g, '')).toBe('+3');
+
+		// Une ligne acceptée vide le champ
+		field.value = '2+3';
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(2));
+		expect(field.value).toBe('');
+		await screen.unmount();
+	});
 });
