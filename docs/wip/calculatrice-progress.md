@@ -887,3 +887,21 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
 - `new Array(n).fill` → `Array.from` (unicorn) dans `hasard.ts`.
 - Graduation du bord droit vue dans l'Atelier (`.fréquence L M 1000`, Chromium) : « 1000 » tient
   dans le cadre, alignée à droite ; aucune erreur de console.
+
+### K5 — écriture (2026-12-02, branche `feat/calculatrice-k5`)
+
+- **Deux doigts** (`pinchViewport`, `src/lib/grapheur/gestes-fenetre.ts`) : l'écart des doigts
+  fixe le zoom (même rapport sur les deux axes), le point sous le milieu des doigts y reste ;
+  glisser à deux doigts déplace. `GraphSVG` suit les pointeurs posés : le second doigt ouvre le
+  geste (avant, il remplaçait le premier et la vue sautait), le doigt restant reprend le
+  déplacement sans saut, `pointercancel` clôt le geste sans épingler. Doigt dont la levée s'est
+  perdue : oublié au premier doigt suivant (`isPrimary`).
+- **Zoom sur un axe** : existait déjà (glisser le long d'un axe, à 20 px près, souris ou doigt) ;
+  rien de neuf.
+- **« Ajuster »** (`fitToCurves`, bouton à côté de la maison) : abscisses gardées, ordonnées qui
+  montrent les courbes et nuages visibles (comme ZoomFit). Les 2 % d'ordonnées extrêmes sont
+  laissées hors du cadre seulement quand elles étirent la fenêtre plus de 4 fois (pôle) : x² − 40
+  et eˣ sont montrés en entier, 1/x reste lisible. Rien à cadrer → message, vue inchangée.
+  `fitViewport` de `geometry-core` (cadre sur des points) n'a pas servi : il ne sait pas écarter
+  un pôle.
+- Tests : 13 unitaires, 6 de composant (3 vérifiés rouges sur l'ancien `GraphSVG`).

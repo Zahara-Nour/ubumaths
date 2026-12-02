@@ -18,6 +18,7 @@
 	// L'instance de l'atelier qui nous contient, ou celle par défaut.
 	const grapheurStore = useGrapheurStore();
 	import { createTransformer } from '#lib/grapheur/viewport.ts';
+	import { pinchViewport } from '#lib/grapheur/gestes-fenetre.ts';
 	import type { Viewport } from '#lib/grapheur/types.ts';
 	import GridLines from './GridLines.svelte';
 	import AxisLines from './AxisLines.svelte';
@@ -265,6 +266,51 @@
 	/** Pixels of travel still counted as a click rather than a drag. */
 	const CLICK_TOLERANCE = 4;
 
+	/** Les doigts (ou le pointeur) posés sur le graphe, en coordonnées de la page. */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- lu par les gestes seulement, rien ne s'affiche d'après lui
+	const activePointers = new Map<number, { x: number; y: number }>();
+
+	/**
+	 * Le geste à deux doigts en cours : la fenêtre et la place des deux doigts
+	 * quand le second s'est posé. Tout le geste se calcule depuis ce départ.
+	 */
+	let pinch: {
+		ids: [number, number];
+		viewport: Viewport;
+		from: [{ x: number; y: number }, { x: number; y: number }];
+	} | null = null;
+
+	/** Un pointeur déjà levé ne se capture plus : le navigateur lève une erreur. */
+	function capturePointer(target: EventTarget | null, pointerId: number): void {
+		try {
+			(target as Element).setPointerCapture(pointerId);
+		} catch {
+			// Le geste continue sans capture.
+		}
+	}
+
+	function releasePointer(target: EventTarget | null, pointerId: number): void {
+		try {
+			(target as Element).releasePointerCapture(pointerId);
+		} catch {
+			// Déjà relâché.
+		}
+	}
+
+	/** Un point de la page, ramené aux pixels du graphe. */
+	function toSvg(point: { x: number; y: number }, rect: DOMRect): { x: number; y: number } {
+		return { x: point.x - rect.left, y: point.y - rect.top };
+	}
+
+	/** Commence un déplacement depuis ce point, sur la fenêtre actuelle. */
+	function startPan(clientX: number, clientY: number): void {
+		dragMode = 'pan';
+		isDragging = true;
+		dragStart = { x: clientX, y: clientY };
+		viewportStart = { ...grapheurStore.viewport };
+		scaleCenter = null;
+	}
+
 	/**
 	 * Un démontage pendant la molette clôt le geste : le magasin survit au
 	 * graphe (changement de vue de l'atelier), et un `isInteracting` resté vrai
@@ -277,6 +323,30 @@
 	 */
 	function handlePointerDown(e: PointerEvent): void {
 		if (e.button !== 0) return; // Left click only
+
+		// Le premier doigt d'un nouveau geste : un doigt dont la levée s'est
+		// perdue ne doit pas faire croire à un zoom à deux doigts.
+		if (e.isPrimary) activePointers.clear();
+		activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		capturePointer(e.target, e.pointerId);
+
+		// Second doigt : le glisser d'un doigt devient un zoom à deux doigts.
+		if (activePointers.size === 2) {
+			const [first, second] = [...activePointers.entries()];
+			pinch = {
+				ids: [first[0], second[0]],
+				viewport: { ...grapheurStore.viewport },
+				from: [first[1], second[1]]
+			};
+			press = null;
+			isDragging = false;
+			dragStart = null;
+			viewportStart = null;
+			grapheurStore.setInteracting(true);
+			return;
+		}
+		// Un troisième doigt ne change rien au geste en cours.
+		if (activePointers.size > 2) return;
 
 		press = { x: e.clientX, y: e.clientY, target: hoveredTarget };
 
@@ -293,7 +363,6 @@
 		scaleCenter = transformer.svgToMath(svgX, svgY);
 
 		grapheurStore.setInteracting(true);
-		(e.target as Element).setPointerCapture(e.pointerId);
 	}
 
 	/**
@@ -307,6 +376,25 @@
 		// Update cursor position in math coordinates
 		const mathPoint = transformer.svgToMath(svgX, svgY);
 		grapheurStore.setCursor(mathPoint);
+
+		if (activePointers.has(e.pointerId)) {
+			activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		}
+		if (pinch) {
+			const a = activePointers.get(pinch.ids[0]);
+			const b = activePointers.get(pinch.ids[1]);
+			if (a && b) {
+				grapheurStore.setViewport(
+					pinchViewport(
+						pinch.viewport,
+						{ width, height },
+						[toSvg(pinch.from[0], rect), toSvg(pinch.from[1], rect)],
+						[toSvg(a, rect), toSvg(b, rect)]
+					)
+				);
+			}
+			return;
+		}
 
 		// Update hover mode for cursor display (only when not dragging)
 		if (!isDragging) {
@@ -366,6 +454,23 @@
 	 * Handle pointer up - end dragging
 	 */
 	function handlePointerUp(e: PointerEvent): void {
+		activePointers.delete(e.pointerId);
+		releasePointer(e.target, e.pointerId);
+
+		// Un doigt se lève pendant le zoom à deux doigts : celui qui reste
+		// déplace la vue depuis là où le zoom l'a laissée, sans saut.
+		if (pinch) {
+			pinch = null;
+			const remaining = [...activePointers.values()][0];
+			if (remaining) {
+				startPan(remaining.x, remaining.y);
+				return;
+			}
+			endGesture();
+			return;
+		}
+		if (activePointers.size > 0) return;
+
 		// A press that did not travel is a click: pin what it landed on, or cycle
 		// the label already there. The target comes from the press, not from now:
 		// pressing marks the graph as interacting, which puts the analyses to
@@ -376,15 +481,31 @@
 				grapheurStore.togglePinnedLabel(press.target);
 			}
 		}
-		press = null;
+		endGesture();
+	}
 
+	/**
+	 * Un geste interrompu par le navigateur (appel entrant, défilement de la
+	 * page) : rien n'est épinglé, le geste s'arrête là où il en est.
+	 */
+	function handlePointerCancel(e: PointerEvent): void {
+		activePointers.delete(e.pointerId);
+		releasePointer(e.target, e.pointerId);
+		if (activePointers.size > 0 && !pinch) return;
+		activePointers.clear();
+		pinch = null;
+		endGesture();
+	}
+
+	/** Fin de tout geste : le graphe redevient au repos, les analyses reprennent. */
+	function endGesture(): void {
+		press = null;
 		isDragging = false;
 		dragStart = null;
 		viewportStart = null;
 		scaleCenter = null;
 		dragMode = 'pan';
 		grapheurStore.setInteracting(false);
-		(e.target as Element).releasePointerCapture(e.pointerId);
 	}
 
 	/**
@@ -460,6 +581,7 @@
 			onpointerdown={handlePointerDown}
 			onpointermove={handlePointerMove}
 			onpointerup={handlePointerUp}
+			onpointercancel={handlePointerCancel}
 			onpointerleave={handlePointerLeave}
 			onwheel={handleWheel}
 			style="touch-action: none; cursor: {cursorStyle}"
