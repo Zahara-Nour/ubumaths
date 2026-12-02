@@ -1,0 +1,182 @@
+/**
+ * L'état de la calculatrice de la page publique, dans le navigateur
+ * (décision 25 du chantier calculatrice : rien sur le serveur ; décision 9 :
+ * elle rouvre là où l'élève l'a laissée).
+ *
+ * Un état par préréglage (Collège, Lycée) : son application ouverte, son
+ * historique, son `Ans`. L'unité des angles n'est pas gardée : le lycée
+ * démarre toujours en radians (décision 23).
+ *
+ * ⚠️ SÉCURITÉ : ce qui revient du `localStorage` est NON FIABLE. Zod, bornes,
+ * et une formule n'est gardée que si elle passe la liste blanche de
+ * `safe-latex.ts` (la vue la compose en `{@html}`). Abîmé, refusé ou plein :
+ * état neuf ou rien d'écrit, sans message ni exception (K1-L4).
+ *
+ * @module calculator/storage
+ */
+
+import { z } from 'zod';
+import { isSafeLatex } from '#lib/atelier/safe-latex.ts';
+import { PRESET_APPS, PRESETS, type AppId, type Preset } from './presets';
+
+// Types
+
+/** Ce que l'écran montre d'une ligne : rien n'est recalculé à la relecture. */
+export type StoredOutcome =
+	| {
+			readonly kind: 'answer';
+			readonly exact?: string;
+			readonly relation?: '=' | '≈';
+			readonly approx?: string;
+			readonly text?: string;
+			readonly note?: string;
+	  }
+	| { readonly kind: 'refusal'; readonly message: string }
+	| { readonly kind: 'help'; readonly lines: readonly string[] };
+
+export interface CalculsLine {
+	/** La saisie, en LaTeX du champ (« reprendre le calcul » la remet) */
+	readonly input: string;
+	readonly outcome: StoredOutcome;
+}
+
+export interface PresetCalculator {
+	/** L'application ouverte ; `null` : l'accueil */
+	readonly app: AppId | null;
+	/** De la plus ancienne à la plus récente */
+	readonly lines: readonly CalculsLine[];
+	readonly ans: string | null;
+}
+
+export interface CalculatorState {
+	readonly version: typeof STATE_VERSION;
+	/** `null` : la première ouverture, le choix Collège / Lycée */
+	readonly preset: Preset | null;
+	readonly calculators: Readonly<Record<Preset, PresetCalculator>>;
+}
+
+/** Ce que lit et écrit l'état : `localStorage`, ou un double dans les tests. */
+export type StateStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+// Constantes
+
+export const CALCULATOR_STORAGE_KEY = 'chiphre-calculatrice';
+const STATE_VERSION = 1;
+
+/** K1-L3 : 100 lignes, la plus ancienne s'en va. */
+export const MAX_LINES = 100;
+const MAX_LATEX_LENGTH = 4000;
+const MAX_TEXT_LENGTH = 2000;
+const MAX_HELP_LINES = 20;
+/** Plus gros que ce qu'on écrit : forgé, on ne le lit même pas. */
+const MAX_STORED_LENGTH = 2 * MAX_LINES * (3 * MAX_LATEX_LENGTH + 2 * MAX_TEXT_LENGTH);
+
+const formula = z.string().max(MAX_LATEX_LENGTH).refine(isSafeLatex);
+const text = z.string().max(MAX_TEXT_LENGTH);
+
+const outcomeSchema = z.discriminatedUnion('kind', [
+	z.strictObject({
+		kind: z.literal('answer'),
+		exact: formula.optional(),
+		relation: z.enum(['=', '≈']).optional(),
+		approx: formula.optional(),
+		text: text.optional(),
+		note: text.optional()
+	}),
+	z.strictObject({ kind: z.literal('refusal'), message: text }),
+	z.strictObject({ kind: z.literal('help'), lines: z.array(text).max(MAX_HELP_LINES) })
+]);
+
+const lineSchema = z.strictObject({ input: formula, outcome: outcomeSchema });
+
+/** Les lignes triées une à une : une ligne abîmée tombe, les autres restent. */
+const linesSchema = z.array(z.unknown()).transform((lines) =>
+	lines
+		.slice(-MAX_LINES)
+		.map((line) => lineSchema.safeParse(line))
+		.flatMap((parsed) => (parsed.success ? [parsed.data as CalculsLine] : []))
+);
+
+function calculatorSchema(preset: Preset) {
+	return z.object({
+		app: z
+			.enum(PRESET_APPS[preset] as [AppId, ...AppId[]])
+			.nullable()
+			.catch(null),
+		lines: linesSchema,
+		ans: formula.nullable().catch(null)
+	});
+}
+
+const stateSchema = z.object({
+	version: z.literal(STATE_VERSION),
+	preset: z.enum(PRESETS as [Preset, ...Preset[]]).nullable(),
+	calculators: z.object({ college: calculatorSchema('college'), lycee: calculatorSchema('lycee') })
+});
+
+// Fonctions
+
+export function emptyState(): CalculatorState {
+	const empty: PresetCalculator = { app: null, lines: [], ans: null };
+	return { version: STATE_VERSION, preset: null, calculators: { college: empty, lycee: empty } };
+}
+
+/** Relire l'état rangé. Abîmé, illisible, refusé : état neuf, jamais d'exception. */
+export function loadState(storage: StateStorage | null): CalculatorState {
+	try {
+		const raw = storage?.getItem(CALCULATOR_STORAGE_KEY) ?? null;
+		if (raw === null || raw.length > MAX_STORED_LENGTH) return emptyState();
+		const parsed = stateSchema.safeParse(JSON.parse(raw));
+		return parsed.success ? (parsed.data as CalculatorState) : emptyState();
+	} catch {
+		return emptyState();
+	}
+}
+
+/** Ranger l'état. Refusé ou plein : rien d'écrit, en silence (K1-L4). */
+export function saveState(state: CalculatorState, storage: StateStorage | null): void {
+	try {
+		storage?.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(state));
+	} catch {
+		// Navigation privée, stockage plein : la calculatrice marche sans rouvrir son état
+	}
+}
+
+function withCalculator(
+	state: CalculatorState,
+	preset: Preset,
+	change: (calculator: PresetCalculator) => PresetCalculator
+): CalculatorState {
+	return {
+		...state,
+		calculators: { ...state.calculators, [preset]: change(state.calculators[preset]) }
+	};
+}
+
+/** Une ligne de plus (la plus ancienne s'en va au-delà de 100), et `Ans` après elle. */
+export function addLine(
+	state: CalculatorState,
+	preset: Preset,
+	line: CalculsLine,
+	ans: string | null
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({
+		...calculator,
+		lines: [...calculator.lines, line].slice(-MAX_LINES),
+		ans
+	}));
+}
+
+/** « Tout effacer » : l'historique et `Ans`. */
+export function clearLines(state: CalculatorState, preset: Preset): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, lines: [], ans: null }));
+}
+
+/** L'application ouverte (`null` : l'accueil). */
+export function openApp(
+	state: CalculatorState,
+	preset: Preset,
+	app: AppId | null
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, app }));
+}
