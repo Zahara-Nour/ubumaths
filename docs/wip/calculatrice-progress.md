@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-02, phase 0 écrite, en attente de David._
 - **Prochaine action** : après la réponse de David, ranger ses réponses sous la phase 0, puis
   (si Q1 = a) K1 dans un worktree `ubumaths-wt-calculatrice` depuis `origin/main`, tests d'abord.
 - **En attente de David** : Q1 (commencer K1 à K6 maintenant), Q2 (page masquée en prod pendant
-  la construction), suite de Q4 (garder ou vider d'une question à l'autre) ; Q3 tranchée — § « Phase 0 › Questions à David ».
+  la construction), Q3 et Q4 tranchées — § « Phase 0 › Questions à David ».
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
@@ -480,8 +480,10 @@ dépend.
   suit le modèle partout où il apparaît (cartes flash comprises), sans autre condition ; la copie
   ne se propose que s'il y a un champ réponse (K3-L1).
 - **Q4** : « revenir sur /calculatrice ce n'est pas la même chose que changer de question » → la
-  page publique a SA calculatrice, à part de celle des questions. Reste à trancher : d'une
-  question à la suivante, garder ou vider (reposée le 2026-12-02).
+  page publique a SA calculatrice, à part de celle des questions.
+  **Q4 bis** (« ok pour tes nouvelles recommandations ») : chaque question a sa calculatrice
+  neuve ; rien ne passe d'une question à la suivante (un `f` laissé fausserait la suivante).
+  L'état d'une question reste le temps qu'on y est (la barre repliée la rouvre telle quelle).
 - Q1, Q2 : sans réponse.
 
 ## Choix à faire (un par un, avec David)
