@@ -151,7 +151,7 @@ de 2nde de répondre une fois à la question d'âge.
 
 ### Admin : cours particuliers
 
-Chantier `invitation-cours-particulier` ([journal](../wip/invitation-cours-particulier-progress.md)) :
+Chantier `invitation-cours-particulier` ([journal archivé](../archive/wip/invitation-cours-particulier-progress.md), clos le 2026-12-02) :
 l'admin invite un élève de moins de 15 ans sans code de classe ; le parent reçoit un lien qui crée
 le compte et la classe (page du lien : § « Page du parent » ci-dessous). Table et accès :
 [base-de-donnees.md § Cours particuliers](base-de-donnees.md).

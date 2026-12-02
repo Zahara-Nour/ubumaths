@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-11-25, après #3138._
+_Mis à jour le 2026-12-02 : chantier clos, journal versé dans `docs/archive/wip/`._
 
-- **État** : les 4 PR mergées (#3119, #3127, #3133, #3138) ; v0.109.0 en prod (page du parent vérifiée en prod avec un lien bidon) ; la PR 4 (nettoyage de nuit des comptes orphelins) n'est PAS encore en prod · **Prochaine action** : clôture → versement (journal archivé ; le durable est dans `docs/systeme/comptes-classes-ecoles.md` et `auth.md`) · **En attente de David** : le `deploy:prod` de la PR 4 (sur sa demande) · **Pièges en cours** : base locale : réglage `is_private_lessons` posé à la main sur Akadada, invitation « Jade » utilisée (`jade373`) · **Worktree / branche** : aucun
+- **État** : **chantier clos.** Les 4 PR (#3119, #3127, #3133, #3138) sont mergées **et en prod** (`origin/production` contient les 4 merges, dont f02549efe1 pour la PR 4) · **Prochaine action** : aucune · **En attente de David** : rien · **Durable** : [comptes-classes-ecoles.md § Admin : cours particuliers](../../systeme/comptes-classes-ecoles.md#admin--cours-particuliers), [auth.md § Invitation de cours particulier](../../systeme/auth.md#invitation-de-cours-particulier-authregisterinvitationtoken), [base-de-donnees.md](../../systeme/base-de-donnees.md) · **Pièges de la base locale** : voir § « Versement » · **Worktree / branche** : aucun
 
 ## But
 
@@ -188,3 +188,12 @@ null or claimed_at < now() - interval '5 minutes') returning` atomique ; la reti
 - 2026-11-25 : `deploy:prod` demandé par David (« fais les 2 ») ; attendu que `idees-tle-integration` joue ses 2 migrations, puis lancé. Plafond des crons Vercel vérifié : Hobby = 100 par projet, une fois par jour, ±59 min (page du 2026-07-15) ; on en a 4.
 - 2026-11-25 : PR 4 écrite (marque `app_metadata.private_lesson_invitation_id`, `cleanupOrphanAccounts` dans le cron de nuit, sans migration) ; 9 tests d'intégration ; revues code-reviewer + security-auditor (aucun bloquant) corrigées : classe ancienne de même nom protégée, compte supprimé seulement si sa classe l'est, un compte en échec n'arrête pas les autres, nettoyage et purge indépendants, pagination par `nextPage`, réponse perdue à l'étape 5 relue avant de défaire.
 - 2026-11-25 : v0.109.0 en prod (PR 1 à 3) ; #3138 mergée (PR 4), en attente d'un `deploy:prod`.
+- 2026-12-02 : clôture. Vérifié : 4 PR mergées et en prod, aucun worktree ni branche restante, découpage (PR 1 à 4) livré dans le code, phrase de conservation sur la page de confidentialité, durable dans `docs/systeme/`. Journal archivé.
+
+## Versement (2026-12-02)
+
+- **Durable** : parcours admin → courriel au parent → page du parent, lien 7 jours à usage unique, consentement dans le même formulaire, purge à 30 jours, nettoyage de nuit des comptes orphelins : `docs/systeme/comptes-classes-ecoles.md` § « Admin : cours particuliers » (déroulé complet, limites, tests), `docs/systeme/auth.md` § « Invitation de cours particulier », `docs/systeme/base-de-donnees.md` (table et accès).
+- **Non livré, assumé** (limites écrites dans la doc) : un enfant ajouté à un groupe existant (décision 5 : « plus tard ») ; écran de succès perdu au rechargement ; pas de repli sans JavaScript ; jeton visible dans les journaux de requêtes de Vercel.
+- **Pièges de la base locale** (pour qui réessaie le parcours en local) :
+  - le réglage `is_private_lessons` a été posé **à la main** sur l'école Akadada de la base locale (aucune graine ne le pose) : après un `pnpm db:neuf`, il faut le reposer, sinon la page admin refuse l'envoi ;
+  - l'invitation de test « Jade » est **déjà utilisée** (compte `jade373`) : son lien répond « Ce lien n'est plus valable » ; en créer une nouvelle pour réessayer.

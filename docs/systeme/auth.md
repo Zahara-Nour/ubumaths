@@ -442,7 +442,9 @@ passe, coche CGU et consentement. Le serveur crée en clé service le compte (`c
 **sans** code de classe : la classe naît inscriptions fermées, que `handle_new_user` refuserait ;
 le profil, créé en attente par la branche « défaut », est passé `approved` par le serveur), la
 classe, l'adhésion, les CGU et le consentement accordé, puis marque l'invitation utilisée ; tout
-est défait si une étape échoue. Déroulé, garde contre la double validation et contre
+est défait si une étape échoue. Le lien vaut **7 jours**, sert **une seule fois** (l'admin peut le
+renvoyer ou l'annuler tant qu'il n'a pas servi) ; une invitation finie est effacée 30 jours après,
+et un compte resté orphelin (création interrompue) est supprimé par le cron de nuit. Déroulé, garde contre la double validation et contre
 l'annulation : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 Le jeton est dans le chemin : `<meta name="referrer" content="no-referrer">` (l'en-tête
 `Referrer-Policy` du site reste celui de `hooks.server.ts`), `X-Robots-Tag: noindex`,
