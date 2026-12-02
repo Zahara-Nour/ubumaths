@@ -26,7 +26,14 @@
 
 import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
-import { isMultiplication, isNumber, isOpposite, isSuperscript, isUnit } from '../guards';
+import {
+	isFunction,
+	isMultiplication,
+	isNumber,
+	isOpposite,
+	isSuperscript,
+	isUnit
+} from '../guards';
 import { multiply, number, opposite, power } from '../factory';
 import { findNodes } from '../transforms';
 import { getVariables } from '../eval/substitute';
@@ -273,20 +280,47 @@ function significantDigits(n: bigint, d: bigint, count: number): ApproximateDigi
  * décimales : `√34` → `5.83095189484530`, `1/4` → `0.25` (exacte), `2^64` →
  * `1.84467440737096 × 10¹⁹`.
  *
- * ⚠️ AUCUN CHIFFRE RENDU N'EST FAUX (revue de K0). Une valeur où entre un
+ * ⚠️ AUCUN CHIFFRE RENDU N'EST FAUX (revue de K0). `typed`, l'expression tapée
+ * (substituée), sert à refuser une fonction à sauts d'un flottant que le calcul
+ * a déjà réduite (`floor(e^{40})` y est encore un `floor`). Une valeur où entre un
  * flottant (π, e, fonction transcendante, puissance calculée en flottant) porte
  * une erreur que le calcul amplifie : `e^{100}` en perd deux chiffres,
  * `1.0000001^{1000000}` six. La borne de cette erreur
  * (`evaluateNodeToRationalWithError`) décide combien de chiffres sont sûrs :
  * 15 au plus, moins s'il le faut ; `null` si aucun ne l'est.
  */
-export function fullPrecisionDigitsOf(node: MathNode): ApproximateDigits | null {
+export function fullPrecisionDigitsOf(node: MathNode, typed?: MathNode): ApproximateDigits | null {
 	// Un champ de plus, additif : son échec ne doit jamais faire tomber `decimal` ni la ligne
 	try {
+		if (roundsAFloat(node) || (typed !== undefined && roundsAFloat(typed))) return null;
 		return guaranteedDigitsOf(node);
 	} catch {
 		return null;
 	}
+}
+
+/** Les fonctions à sauts : un argument à peine faux change tout le résultat. */
+const DISCONTINUOUS = new Set(['floor', 'ceil', 'round', 'sign']);
+
+/**
+ * Une fonction à sauts dont l'argument dépend d'un flottant (seconde revue de
+ * K0) : `floor(1 − π·10^{-20})` se calcule 1 par le flottant de π (vrai : 0),
+ * `floor(e^{40})` perd son dernier chiffre. Son résultat n'est pas sûr : pas de
+ * pleine précision. Un argument rationnel (`floor(7/2)`) reste exact.
+ */
+function roundsAFloat(node: MathNode): boolean {
+	const calls = findNodes(node, (n) => isFunction(n) && DISCONTINUOUS.has(n.name.toLowerCase()));
+	return calls.some((call) =>
+		isFunction(call)
+			? call.args.some((argument) => {
+					try {
+						return evaluateNodeToRationalWithError(argument).error !== 0;
+					} catch {
+						return true;
+					}
+				})
+			: false
+	);
 }
 
 /** `fullPrecisionDigitsOf`, qui peut lever. */

@@ -96,7 +96,10 @@ export interface ReplExecutionResult {
 	 * calcul amplifie l'erreur (`1.0000001^{1000000}` : `1.10517091`). Aucun
 	 * minimum : absente si aucun chiffre n'est sûr, ou sans écriture décimale.
 	 * π et e y entrent à 50 décimales (`e^{100}` : 15 chiffres justes). C'est
-	 * l'outil qui choisit combien de chiffres montrer.
+	 * l'outil qui choisit combien de chiffres montrer. **Sur demande seulement** :
+	 * le drapeau `fullPrecision` du contexte de calcul (sa borne d'erreur relance
+	 * le calcul une fois par flottant) ; une fonction à sauts (`floor`, `round`…)
+	 * d'un flottant n'en a pas.
 	 */
 	readonly fullDecimal?: string;
 

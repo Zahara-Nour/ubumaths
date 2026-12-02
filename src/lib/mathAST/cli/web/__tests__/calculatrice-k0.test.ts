@@ -25,7 +25,8 @@ function context(angleUnit?: 'deg' | 'rad'): CalculationContext {
 	return {
 		values: new Map([['a', ast('60')]]),
 		functions: {},
-		...(angleUnit !== undefined && { angleUnit })
+		...(angleUnit !== undefined && { angleUnit }),
+		fullPrecision: true
 	};
 }
 
@@ -94,7 +95,7 @@ describe('K0-N1 — la valeur approchée à pleine précision', () => {
 	});
 
 	it('par `execute`, au point', () => {
-		const result = new WebReplEngine().execute('1/8');
+		const result = new WebReplEngine().execute('1/8', context());
 		expect(result.fullDecimal).toBe('0.125');
 		expect(result.fullDecimalExact).toBe(true);
 	});
@@ -228,7 +229,7 @@ describe('revue de K0 — aucun chiffre rendu n’est faux', () => {
 
 	for (const [line, truth, exponent] of cases) {
 		it(`${line} : les chiffres rendus sont justes`, () => {
-			const result = new WebReplEngine().execute(line);
+			const result = new WebReplEngine().execute(line, context());
 			const full = result.fullDecimal;
 			expect(full).toBeDefined();
 			expect(result.fullDecimalExact).toBe(false);
@@ -312,5 +313,41 @@ describe('revue de K0 — cot, sec, csc en degrés', () => {
 	it('en radians, cot(45) reste en radians', () => {
 		expect(typed('cot(45)', 'rad').answer).toBe(typed('cot(45)').answer);
 		expect(typed('cot(45)').decimal).toBe('0{,}6174');
+	});
+});
+
+describe('seconde revue de K0 — sur demande, et honnête', () => {
+	it('sans le drapeau fullPrecision, pas de fullDecimal (l’Atelier ne paie rien)', () => {
+		const engine = new WebReplEngine();
+		expect(engine.execute('\\sqrt{34}').fullDecimal).toBeUndefined();
+		const bare = engine.executeTyped('√34', { values: new Map(), functions: {} });
+		expect(bare.fullDecimal).toBeUndefined();
+		expect(bare.fullDecimalExact).toBeUndefined();
+		expect(bare.decimal).toBe('5{,}8310');
+		const quantity = engine.executeTyped('2*5[km]/3', { values: new Map(), functions: {} });
+		expect(quantity.fullDecimal).toBeUndefined();
+		expect(quantity.decimal).toBe('3{,}3333~\\unit{km}');
+	});
+
+	it('cos(10^30) : le premier ordre ne vaut plus, pas de champ', () => {
+		expect(typed('cos(10^30)').fullDecimal).toBeUndefined();
+		expect(typed('cos(10^30)', 'deg').fullDecimal).toBeUndefined();
+	});
+
+	it('une fonction d’arrondi d’un argument flottant : pas de champ', () => {
+		expect(typed('floor(1-π·10^(-20))').fullDecimal).toBeUndefined();
+		expect(typed('floor(e^40)').fullDecimal).toBeUndefined();
+		expect(typed('round(√2)').fullDecimal).toBeUndefined();
+	});
+
+	it('une fonction d’arrondi d’un rationnel reste exacte : floor(7/2) → 3', () => {
+		const result = typed('floor(7/2)');
+		expect(result.fullDecimal).toBe('3');
+		expect(result.fullDecimalExact).toBe(true);
+	});
+
+	it('16 termes flottants : le champ est là (plafond de sources relevé)', () => {
+		const terms = Array.from({ length: 16 }, (_, k) => `sin(${k + 1})·e^(${k + 1}/7)`).join(' + ');
+		expect(typed(terms).fullDecimal).toBeDefined();
 	});
 });

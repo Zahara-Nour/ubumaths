@@ -201,7 +201,13 @@ function nonNegativeRationalPower(base: Rational, exp: Rational): Rational {
  * décale la source `target` d'un cran relatif et note de combien. Sans sonde
  * (`null`), rien ne change ; avec elle, π et e entrent par 50 décimales exactes.
  */
-let floatProbe: { target: number; seen: number; applied: number; weight: number } | null = null;
+let floatProbe: {
+	target: number;
+	scale: number;
+	seen: number;
+	applied: number;
+	weight: number;
+} | null = null;
 
 /**
  * Le décalage relatif d'une source sondée : 2⁻⁴⁰ (≈ 10⁻¹²). Assez grand pour
@@ -248,7 +254,7 @@ function probed(x: number, weight: number): number {
 	if (floatProbe === null) return x;
 	floatProbe.seen += 1;
 	if (floatProbe.seen !== floatProbe.target || x === 0) return x;
-	const shifted = x * (1 + PROBE_SHIFT);
+	const shifted = x * (1 + PROBE_SHIFT * floatProbe.scale);
 	floatProbe.applied = (shifted - x) / x;
 	floatProbe.weight = weight;
 	return shifted;
@@ -269,9 +275,9 @@ function probedConstant(constant: Rational): Rational {
 	if (floatProbe === null) return constant;
 	floatProbe.seen += 1;
 	if (floatProbe.seen !== floatProbe.target) return constant;
-	floatProbe.applied = PROBE_SHIFT;
+	floatProbe.applied = PROBE_SHIFT * floatProbe.scale;
 	floatProbe.weight = PRECISE_CONSTANT_ERROR;
-	return mulReduced(constant, { n: 2n ** 40n + 1n, d: 2n ** 40n });
+	return mulReduced(constant, { n: 2n ** 40n + BigInt(floatProbe.scale), d: 2n ** 40n });
 }
 
 /**
@@ -287,8 +293,23 @@ function probedInput(r: Rational): number {
 	return probed(x, weight);
 }
 
-/** Au-delà, la sonde coûterait trop d'évaluations : on n'en dit rien. */
-const MAX_PROBED_SOURCES = 64;
+/**
+ * Au-delà, la sonde coûterait trop d'évaluations : on n'en dit rien. Elle ne
+ * tourne que sur demande (la calculatrice, `fullPrecision`) : 16 termes
+ * `sin(k)·e^{k/7}` (64 sources) restent sous la milliseconde par source.
+ */
+const MAX_PROBED_SOURCES = 256;
+
+/**
+ * Le premier ordre ne vaut que si l'écart est proportionnel au décalage
+ * (seconde revue de K0 : `cos(10^{30})`, argument de 10³⁰ radians, rendait
+ * `-1,00`). Un écart relatif au-delà de `LINEARITY_CHECK_FROM` est vérifié en
+ * doublant le décalage : il doit doubler, à `LINEARITY_TOLERANCE` près. Au-delà
+ * de `MAX_LINEAR_GAP`, ou si l'écart ne double pas : pas de borne.
+ */
+const LINEARITY_CHECK_FROM = 1e-9;
+const LINEARITY_TOLERANCE = 0.05;
+const MAX_LINEAR_GAP = 1e-3;
 
 /**
  * La valeur rationnelle d'une expression numérique (`evaluateNodeToRational`)
@@ -302,7 +323,8 @@ const MAX_PROBED_SOURCES = 64;
  * 16ᵉ chiffre (π et e plus justes).
  *
  * `error` vaut `null` quand la borne ne se calcule pas (trop de sources, une
- * valeur nulle tirée de flottants, un calcul décalé qui échoue).
+ * valeur nulle tirée de flottants, un calcul décalé qui échoue ou qui n'est
+ * plus proportionnel : `MAX_LINEAR_GAP`).
  *
  * @throws comme `evaluateNodeToRational`
  */
@@ -311,9 +333,9 @@ export function evaluateNodeToRationalWithError(node: MathNode): {
 	readonly error: number | null;
 } {
 	type Run = { value: Rational; seen: number; applied: number; weight: number };
-	const run = (target: number): Run => {
+	const run = (target: number, scale = 1): Run => {
 		const previous = floatProbe;
-		const probe = { target, seen: 0, applied: 0, weight: 0 };
+		const probe = { target, scale, seen: 0, applied: 0, weight: 0 };
 		floatProbe = probe;
 		try {
 			const value = evaluateNodeToRational(node);
@@ -334,10 +356,25 @@ export function evaluateNodeToRationalWithError(node: MathNode): {
 		} catch {
 			return { value, error: null };
 		}
+		// Le décalage a changé le cours du calcul (une source de plus ou de moins)
+		if (shifted.seen !== reference.seen) return { value, error: null };
 		// Une source exacte, ou nulle, ne porte pas d'erreur
 		if (shifted.applied === 0 || shifted.weight === 0) continue;
-		const gap = divReduced(subReduced(shifted.value, value), value);
-		const relative = Math.abs(rationalToNumber(gap)) / Math.abs(shifted.applied);
+		const gapOf = (other: Run) =>
+			Math.abs(rationalToNumber(divReduced(subReduced(other.value, value), value)));
+		const gap = gapOf(shifted);
+		if (!(gap <= MAX_LINEAR_GAP)) return { value, error: null };
+		if (gap > LINEARITY_CHECK_FROM) {
+			let doubled: Run;
+			try {
+				doubled = run(target, 2);
+			} catch {
+				return { value, error: null };
+			}
+			const ratio = gapOf(doubled) / gap;
+			if (!(Math.abs(ratio - 2) <= 2 * LINEARITY_TOLERANCE)) return { value, error: null };
+		}
+		const relative = gap / Math.abs(shifted.applied);
 		if (!Number.isFinite(relative)) return { value, error: null };
 		error += relative * shifted.weight;
 	}

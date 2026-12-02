@@ -31,4 +31,12 @@ export interface CalculationContext {
 	 * en degrés dans les deux unités.
 	 */
 	readonly angleUnit?: AngleUnit;
+	/**
+	 * La valeur approchée à pleine précision, `fullDecimal` (K0 du chantier
+	 * calculatrice) : la calculatrice la demande. Absent ou `false` : pas de
+	 * `fullDecimal`, et aucun coût — sa borne d'erreur relance le calcul une fois
+	 * par flottant de la ligne. L'Atelier, `pnpm math` et le corpus ne la
+	 * demandent pas.
+	 */
+	readonly fullPrecision?: boolean;
 }

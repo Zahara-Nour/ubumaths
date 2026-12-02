@@ -151,7 +151,7 @@ Ce que fait `computeQuantity` en plus de `tidy` :
 - écriture décimale d'une grandeur seule, exacte ou non, dans les deux modes : `decimalWriting` de
   l'issue (posée par `both`, absente pour une conversion et une durée en h-min-s), d'où les champs
   `decimal` / `decimalExact` du registre (`0.3333~\unit{km}`, lot 2 de `registre-reference`) ;
-  sa pleine précision (`decimalWriting.full`) donne `fullDecimal` / `fullDecimalExact`
+  sur demande (`fullPrecision`), sa pleine précision (`fullDecimalWritingOf`) donne `fullDecimal` / `fullDecimalExact`
   (`3.33333333333333~\unit{km}`, K0 du chantier calculatrice).
 
 ⛔ `evaluateWithUnits` et `.unitmode`/`.mode-unités` sont **retirés** (lot A) : ne pas les

@@ -109,8 +109,6 @@ export type QuantityMode = 'exact' | 'decimal';
 export interface DecimalWriting {
 	readonly node: MathNode;
 	readonly exact: boolean;
-	/** La même à pleine précision, 15 chiffres significatifs (K0 du chantier calculatrice) */
-	readonly full?: { readonly node: MathNode; readonly exact: boolean };
 }
 
 type Shown = {
@@ -241,25 +239,33 @@ function quantityText(node: MathNode): string {
  * La valeur décimale d'une grandeur : 4 décimales (décision Q3 : la règle du
  * bouton ≈ de #1086), et si elle est exacte. `null` sans écriture lisible.
  */
-function decimalOf(
-	node: MathNode
-): { node: MathNode; text: string; exact: boolean; full: DecimalWriting | null } | null {
+function decimalOf(node: MathNode): { node: MathNode; text: string; exact: boolean } | null {
 	const quantity = quantityOf(node);
 	if (quantity === null) return null;
 	const value = quantity.negative ? opposite(quantity.unit.expression) : quantity.unit.expression;
 	const digits = approximateDigitsOf(value);
 	if (digits === null) return null;
 	const unit = quantity.unit.unit;
-	const fullDigits = fullPrecisionDigitsOf(value);
 	return {
 		node: quantityWriting(digits, unit),
 		text: `${approximationText(digits)} ${unitWriting(unit)}`,
-		exact: digits.exact,
-		full:
-			fullDigits === null
-				? null
-				: { node: quantityWriting(fullDigits, unit), exact: fullDigits.exact }
+		exact: digits.exact
 	};
+}
+
+/**
+ * L'écriture décimale à pleine précision d'une grandeur seule
+ * (`3.33333333333333 km`, K0 du chantier calculatrice), sur demande seulement :
+ * sa borne d'erreur coûte une évaluation par flottant. `null` sans écriture sûre.
+ */
+export function fullDecimalWritingOf(node: MathNode): DecimalWriting | null {
+	const quantity = quantityOf(node);
+	if (quantity === null) return null;
+	const value = quantity.negative ? opposite(quantity.unit.expression) : quantity.unit.expression;
+	const digits = fullPrecisionDigitsOf(value);
+	return digits === null
+		? null
+		: { node: quantityWriting(digits, quantity.unit.unit), exact: digits.exact };
 }
 
 /** Une valeur décimale munie de son unité, le signe devant : `-3.3333 km`. */
@@ -280,11 +286,7 @@ function both(node: MathNode): Shown {
 		exact,
 		decimal: { node: decimal.node, text: `${decimal.exact ? '' : '≈ '}${decimal.text}` },
 		approximate: decimal.exact ? null : decimal.node,
-		decimalWriting: {
-			node: decimal.node,
-			exact: decimal.exact,
-			...(decimal.full !== null && { full: decimal.full })
-		}
+		decimalWriting: { node: decimal.node, exact: decimal.exact }
 	};
 }
 

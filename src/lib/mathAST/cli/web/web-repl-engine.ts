@@ -36,6 +36,7 @@ import { equivalenceForms } from '../../normal/normalize';
 import type { EvalValue, ComplexValueResult, EvalResult } from '../../eval/types';
 import {
 	computeQuantity,
+	fullDecimalWritingOf,
 	convertQuantity,
 	type QuantityAnswer,
 	type QuantityOutcome
@@ -318,12 +319,13 @@ function saidApproximate(result: ReplExecutionResult): ReplExecutionResult {
 
 /**
  * `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale.
- * Avec eux, `fullDecimal` / `fullDecimalExact` : la même valeur à pleine précision (K0 du
- * chantier calculatrice), lue sur le même arbre.
+ * Avec eux, sur demande (`full`, le drapeau `fullPrecision` du contexte), `fullDecimal` /
+ * `fullDecimalExact` : la même valeur à pleine précision (K0 du chantier calculatrice), lue
+ * sur le même arbre — `typed`, la ligne substituée, écarte une fonction à sauts d'un flottant.
  */
 function decimalFields(
 	digits: ApproximateDigits | null,
-	node: MathNode
+	full: { readonly node: MathNode; readonly typed: MathNode } | null
 ): {
 	decimal?: string;
 	decimalExact?: boolean;
@@ -331,11 +333,14 @@ function decimalFields(
 	fullDecimalExact?: boolean;
 } {
 	if (digits === null) return {};
-	const full = fullPrecisionDigitsOf(node);
+	const fullDigits = full === null ? null : fullPrecisionDigitsOf(full.node, full.typed);
 	return {
 		decimal: approximationLatex(digits),
 		decimalExact: digits.exact,
-		...(full !== null && { fullDecimal: approximationLatex(full), fullDecimalExact: full.exact })
+		...(fullDigits !== null && {
+			fullDecimal: approximationLatex(fullDigits),
+			fullDecimalExact: fullDigits.exact
+		})
 	};
 }
 
@@ -432,6 +437,8 @@ export class WebReplEngine {
 	 * contexte (K0 du chantier calculatrice) ; les commandes ne la lisent pas encore.
 	 */
 	private angleUnit: AngleUnit = 'rad';
+	/** `fullDecimal` demandé, le temps d'un appel avec contexte (K0 du chantier calculatrice). */
+	private fullPrecision = false;
 
 	constructor() {
 		this.registry = createDefaultRegistry();
@@ -467,7 +474,9 @@ export class WebReplEngine {
 	private withContext<T>(context: CalculationContext, run: () => T): T {
 		const own = this.evalState;
 		const ownAngleUnit = this.angleUnit;
+		const ownFullPrecision = this.fullPrecision;
 		this.angleUnit = context.angleUnit ?? 'rad';
+		this.fullPrecision = context.fullPrecision === true;
 		this.evalState = {
 			bindings: new Map(context.values),
 			functions: { ...context.functions },
@@ -481,6 +490,7 @@ export class WebReplEngine {
 			own.mode = this.evalState.mode;
 			this.evalState = own;
 			this.angleUnit = ownAngleUnit;
+			this.fullPrecision = ownFullPrecision;
 		}
 	}
 
@@ -1541,7 +1551,10 @@ export class WebReplEngine {
 				// (décisions A et B du lot 2) ; une écriture gardée répond par elle-même,
 				// comme l'écran de l'Atelier (`(1+1/1000)^{1000}`, lot 2)
 				answer: toLatex(exactShown),
-				...decimalFields(digits, approximated)
+				...decimalFields(
+					digits,
+					this.fullPrecision ? { node: approximated, typed: expanded } : null
+				)
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unknown error during evaluation';
@@ -1562,6 +1575,20 @@ export class WebReplEngine {
 		return this.quantityResult(
 			convertQuantity(this.lastQuantity, targetUnitStr, mode, this.lastWritten)
 		);
+	}
+
+	/**
+	 * `fullDecimal` d'une grandeur seule, sur demande (`fullPrecision`) : présente avec
+	 * `decimal` seulement (pas pour une conversion ni une durée en h-min-s).
+	 */
+	private fullPrecisionFields(outcome: QuantityOutcome): {
+		fullDecimal?: string;
+		fullDecimalExact?: boolean;
+	} {
+		if (!this.fullPrecision || outcome.ok !== true) return {};
+		if (outcome.decimalWriting === undefined || outcome.quantity === null) return {};
+		const full = fullDecimalWritingOf(outcome.quantity);
+		return full === null ? {} : { fullDecimal: toLatex(full.node), fullDecimalExact: full.exact };
 	}
 
 	/** La réponse de la console pour un calcul ou une conversion de grandeurs. */
@@ -1605,11 +1632,7 @@ export class WebReplEngine {
 					decimal: toLatex(outcome.decimalWriting.node),
 					decimalExact: outcome.decimalWriting.exact
 				}),
-			...(typed &&
-				outcome.decimalWriting?.full !== undefined && {
-					fullDecimal: toLatex(outcome.decimalWriting.full.node),
-					fullDecimalExact: outcome.decimalWriting.full.exact
-				})
+			...(typed && this.fullPrecisionFields(outcome))
 		};
 	}
 
