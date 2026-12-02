@@ -59,6 +59,19 @@ export interface ReplExecutionResult {
 	readonly contextCalls?: true;
 
 	/**
+	 * La réponse porte sur les RANGS entiers d'une suite (`.variations u`,
+	 * `.résoudre u(n) > 10`) — ou les refuse —, pas sur ℝ (PR C5) : l'Atelier
+	 * l'habille autrement (les étapes sur ℝ au-dessus, la note).
+	 */
+	readonly onRanks?: true;
+
+	/**
+	 * Le calcul contient un terme de récurrence APPROCHÉ (V159) : `output` et
+	 * `answer` le disent déjà « ≈ » (PR C5).
+	 */
+	readonly approximateTerms?: true;
+
+	/**
 	 * Une phrase pour l'élève, À CÔTÉ de la réponse (étape H de
 	 * `registre-reference`) : l'hypothèse `avec` / `dans` ne suffit pas (« x > -1
 	 * ne garantit pas x ≠ 0 : la ligne garde l'écriture. »), ne sert pas, ou

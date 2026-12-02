@@ -21,9 +21,11 @@ import { awaitsFunction } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
 import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
+import type { RecurrenceSequence } from '#lib/mathAST/cli/core/eval-state.ts';
 import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
+import { number } from '#lib/mathAST/factory.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import {
@@ -162,9 +164,9 @@ function derivable(memory: ObjectMemory): AtelierObject[] {
  * 'f'(x) without a definition »), et une fonction par morceaux s'écrit
  * `{ x si x<2, … }`, que le parseur maison ne relit pas — d'où l'ARBRE substitué.
  *
- * N'y entrent pas encore (PR suivantes de l'étape C) : les objets en attente,
- * les récurrences (leurs termes passent par `termsOf`, Calcul les substitue :
- * `recurrenceTermsIn`), les listes, les ensembles « sur », le premier rang.
+ * Depuis la PR C5 : les récurrences (le registre itère leurs termes) et le
+ * premier rang des suites. N'y entrent pas encore (PR suivantes de l'étape C) :
+ * les listes, les ensembles « sur ».
  *
  * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
  * Calcul et les cartes le demandent à chaque ligne.
@@ -199,16 +201,77 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	const pending = pendingOf(memory);
 	const letters = lettersOf(memory);
 	const refused = refusedOf(memory);
+	const recurrences = recurrencesOf(memory);
+	const firstRanks = firstRanksOf(memory);
 	const context: CalculationContext = {
 		values,
 		functions,
 		names,
 		...(pending !== null && { pending }),
 		...(letters.size > 0 && { letters }),
-		...(refused.size > 0 && { refused })
+		...(refused.size > 0 && { refused }),
+		...(recurrences.size > 0 && { recurrences }),
+		...(firstRanks.size > 0 && { firstRanks })
 	};
 	contexts.set(memory, { mark, context });
 	return context;
+}
+
+/** Le corps et le premier terme d'une récurrence qui attend : jamais lus (`waiting`). */
+const ZERO: MathNode = number('0');
+
+/**
+ * Les suites récurrentes, pour le contexte (PR C5) : la relation (ses noms déjà
+ * remplacés), le premier rang, le premier terme. Celle qui attend une valeur y
+ * est avec la phrase de sa carte (`waiting`) : ses termes se refusent avec elle.
+ * Une récurrence en erreur n'y est pas : `refusedOf` la refuse partout.
+ */
+function recurrencesOf(memory: ObjectMemory): Map<string, RecurrenceSequence> {
+	const recurrences = new Map<string, RecurrenceSequence>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'sequence' || object.mode !== 'recurrence') continue;
+		if (object.status === 'error' || object.definition.trim() === '') continue;
+		const { firstIndex } = object;
+		const waiting = (message: string): RecurrenceSequence => ({
+			body: ZERO,
+			firstIndex,
+			firstTerm: ZERO,
+			waiting: message
+		});
+		const body = substitutedAstOf(memory, object.name);
+		if (object.status !== 'ok' || !body.ok) {
+			const message = object.message ?? (body.ok ? null : body.message);
+			recurrences.set(
+				object.name,
+				waiting(message ?? `« ${object.name} » n'est pas encore prête.`)
+			);
+			continue;
+		}
+		const firstTerm = firstTermAst(memory, object.firstTerm);
+		if (firstTerm === null) {
+			const refusal = firstTermValue(memory, object.firstTerm);
+			recurrences.set(
+				object.name,
+				waiting(
+					typeof refusal === 'string' ? refusal : `« ${object.name} » n'est pas encore prête.`
+				)
+			);
+			continue;
+		}
+		recurrences.set(object.name, { body: body.ast, firstIndex, firstTerm });
+	}
+	return recurrences;
+}
+
+/** Le premier rang des suites explicites prêtes qui ne commencent pas à 0, pour le contexte (PR C5). */
+function firstRanksOf(memory: ObjectMemory): Map<string, number> {
+	const ranks = new Map<string, number>();
+	for (const object of usable(memory)) {
+		if (object.kind === 'sequence' && object.mode === 'explicit' && object.firstIndex > 0) {
+			ranks.set(object.name, object.firstIndex);
+		}
+	}
+	return ranks;
 }
 
 /** La lettre des fonctions écrites avec une autre lettre que x (`g(t) = t^3`), pour le contexte. */

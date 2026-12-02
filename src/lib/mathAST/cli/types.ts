@@ -164,6 +164,9 @@ export interface CommandResult {
 	 * conclusion et la limite ; `.résoudre u(n) = 4` : les solutions écartées).
 	 */
 	readonly note?: string;
+
+	/** La réponse (ou le refus) porte sur les rangs entiers d'une suite, pas sur ℝ. */
+	readonly onRanks?: true;
 }
 
 // =============================================================================

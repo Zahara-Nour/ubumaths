@@ -94,6 +94,9 @@ const TERM_LINE =
 /** `u_n = …`, `u_{n+1} = …` : l'écriture du cours, en tête de ligne. */
 const COURSE_LINE = /^([A-Za-z])_(?:n|\{\s*(n(?:\s*\+\s*\d+)?)\s*\})\s*=(?![=>])/;
 
+/** `u_3`, `u_{12}` tels que tapés sur une ligne : la lettre, puis l'indice entier. */
+const TYPED_INDEXED_TERM = /(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})/g;
+
 /** « avec » qui sépare la relation de son premier terme. */
 const WITH_FIRST_TERM = /^(.*?)\s+avec\s+(.+)$/s;
 
@@ -499,7 +502,37 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 	});
 	return failure === null
 		? { ok: true, value: replaced, approximate }
-		: { ok: false, message: failure };
+		: { ok: false, message: withTypedTerms(failure, typed, state) };
+}
+
+/**
+ * Le refus d'un terme, rendu à ce qui a été tapé : `u_3 n'existe pas…` quand la
+ * ligne écrit `u_3`, pas l'appel `u(3)` qu'on y a lu — l'élève ne doit pas lire
+ * une écriture qu'il n'a pas faite.
+ */
+function withTypedTerms(message: string, typed: string, state: EvalState): string {
+	let out = message;
+	for (const [whole, name, plain, braced] of typed.matchAll(TYPED_INDEXED_TERM)) {
+		if (!state.recurrences.has(name) || state.bindings.has(`${name}_${plain ?? braced}`)) continue;
+		out = out.split(`${name}(${plain ?? braced})`).join(whole);
+	}
+	return out;
+}
+
+/**
+ * `.évaluer u en n=3` (`u(n)`, `u_n`) d'une suite récurrente : la ligne du terme,
+ * `u(3)` — ce que la commande répond (Q-C5-2, David, 2026-12-02 : « u(3), c'est
+ * comme f(3) »). `null` pour toute autre ligne.
+ */
+export function evaluatedTermLine(
+	argument: string,
+	isRecurrence: (name: string) => boolean
+): string | null {
+	const match =
+		/^\s*([A-Za-z])(?:_n|_\{\s*n\s*\}|\s*(?:\\left)?\(\s*n\s*(?:\\right)?\))?\s+en\s+n\s*=\s*([^;=]+?)\s*$/.exec(
+			argument
+		);
+	return match !== null && isRecurrence(match[1]) ? `${match[1]}(${match[2]})` : null;
 }
 
 function isWhole(value: string): boolean {
@@ -532,6 +565,7 @@ function recurrenceTerm(
 	sequence: RecurrenceSequence,
 	rank: number
 ): SequenceRead<{ readonly node: MathNode; readonly exact: boolean }> {
+	if (sequence.waiting !== undefined) return { ok: false, message: sequence.waiting };
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,

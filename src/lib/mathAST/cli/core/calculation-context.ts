@@ -6,7 +6,8 @@
  * Étape C du chantier `registre-reference`, PR C1 : il porte ce que l'Atelier
  * recopiait dans le sac du registre — les valeurs, les fonctions et les suites
  * explicites PRÊTES. Il grossit ensuite famille par famille : les objets en
- * attente d'une valeur (PR C3), puis récurrences, ensembles « sur », morceaux…
+ * attente d'une valeur (PR C3), les récurrences et le premier rang des suites
+ * (PR C5), puis ensembles « sur », morceaux…
  *
  * @module mathAST/cli/core/calculation-context
  */
@@ -15,6 +16,7 @@ import type { MathNode } from '../../types';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
+import type { RecurrenceSequence } from './eval-state';
 
 export interface CalculationContext {
 	/** Les valeurs prêtes, par nom : leur expression, les autres noms déjà remplacés. */
@@ -58,6 +60,20 @@ export interface CalculationContext {
 	 * 2026-12-02). Absent : aucun.
 	 */
 	readonly refused?: ReadonlyMap<string, string>;
+	/**
+	 * Les suites RÉCURRENTES, par nom (PR C5) : leur relation (les noms connus
+	 * déjà remplacés, le terme précédent écrit `u(n)` ou `u_n`), leur premier rang
+	 * et leur premier terme. Le registre itère leurs termes (`u(5)`, `u_5`) et les
+	 * refuse dans une commande ; `waiting` porte la phrase de la carte quand la
+	 * suite attend une valeur. Absent : aucune récurrence.
+	 */
+	readonly recurrences?: ReadonlyMap<string, RecurrenceSequence>;
+	/**
+	 * Le premier rang des suites EXPLICITES qui ne commencent pas à 0 (le réglage
+	 * de la carte) — PR C5 : `.variations u` et `.résoudre` sur les rangs partent
+	 * de là. Absent : toutes commencent au rang 0.
+	 */
+	readonly firstRanks?: ReadonlyMap<string, number>;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`

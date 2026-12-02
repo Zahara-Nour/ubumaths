@@ -107,6 +107,7 @@ import {
 	firstTermLine,
 	readRecurrenceLine,
 	recurrenceAnswer,
+	evaluatedTermLine,
 	recurrenceInCommandMessage,
 	selfCitingExplicitRefusal,
 	sequenceNameRefusal,
@@ -293,9 +294,6 @@ function refusedResult(message: string): ReplExecutionResult {
 	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
 }
 
-/** Les commandes qui lisent elles-mêmes une suite explicite citée (rangs entiers), jusqu'à la PR C5. */
-const SEQUENCE_COMMANDS: ReadonlySet<string> = new Set(['solve', 'variations', 'limit']);
-
 /** Le refus d'une commande, où l'expression lue redevient celle que l'élève a tapée. */
 function typedCited(result: ReplExecutionResult, read: string, typed: string): ReplExecutionResult {
 	if (read === typed || result.error === undefined) return result;
@@ -350,6 +348,7 @@ function saidApproximate(result: ReplExecutionResult): ReplExecutionResult {
 		output: `≈ ${toCustom(shown)}`,
 		answer: `\\approx ${toLatex(shown)}`,
 		decimalExact: false,
+		approximateTerms: true,
 		...(kept.fullDecimal !== undefined && { fullDecimalExact: false })
 	};
 }
@@ -550,7 +549,9 @@ export class WebReplEngine {
 				...Object.keys(context.pending?.functions ?? {})
 			]),
 			mode: own.mode,
-			recurrences: new Map()
+			// Les récurrences de l'appelant, et le premier rang de ses suites (PR C5)
+			recurrences: new Map(context.recurrences),
+			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks })
 		};
 		try {
 			return run();
@@ -885,17 +886,23 @@ export class WebReplEngine {
 			};
 		}
 
-		// Une récurrence ne se lit dans aucune commande de calcul : ses termes s'itèrent
-		const recurrence = this.recurrenceCitedBy(command.name, args);
+		// `.eval u en n=3` d'une récurrence : son terme, `u(3)` (Q-C5-2)
+		const term =
+			command.name === 'eval'
+				? evaluatedTermLine(args, (name) => this.evalState.recurrences.has(name))
+				: null;
+		if (term !== null) return this.executeUnderHypotheses(term);
+
+		// Une récurrence ne se lit dans aucune commande de calcul : ses termes s'itèrent.
+		// Avec un contexte, c'est la lecture de l'argument qui le dit (`withContextArgument`)
+		const recurrence = this.context === null ? this.recurrenceCitedBy(command.name, args) : null;
 		if (recurrence !== null) return refusedResult(recurrenceInCommandMessage(recurrence));
 
 		// Les noms de l'appelant, remplacés dans l'argument d'après le contexte (PR C4)
 		const read =
 			this.context === null || this.argumentRead
 				? null
-				: withContextArgument(command.name, args, this.context, {
-						keepSequences: SEQUENCE_COMMANDS.has(command.name)
-					});
+				: withContextArgument(command.name, args, this.context);
 		if (read?.reads === 'refusal') {
 			return {
 				success: false,
@@ -1488,7 +1495,8 @@ export class WebReplEngine {
 				success: true,
 				output: `≈ ${toCustom(read)}`,
 				answer: `\\approx ${toLatex(read)}`,
-				ast: read
+				ast: read,
+				approximateTerms: true
 			};
 		}
 
@@ -1943,6 +1951,7 @@ export class WebReplEngine {
 			underCondition?: UnderCondition;
 			restriction?: UnderCondition;
 			note?: string;
+			onRanks?: true;
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -1958,7 +1967,8 @@ export class WebReplEngine {
 				error: {
 					code: errorCode,
 					message: errorMessage
-				}
+				},
+				...(cmdResult.onRanks === true && { onRanks: true as const })
 			};
 		}
 
@@ -1966,6 +1976,7 @@ export class WebReplEngine {
 			success: true,
 			output: cmdResult.output,
 			ast: cmdResult.ast || ast,
+			...(cmdResult.onRanks === true && { onRanks: true as const }),
 			...(cmdResult.latex !== undefined && { latex: cmdResult.latex }),
 			...(cmdResult.answer !== undefined && { answer: cmdResult.answer }),
 			...(cmdResult.approximateLatex !== undefined && {

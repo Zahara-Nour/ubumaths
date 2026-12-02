@@ -19,7 +19,6 @@ import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-re
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
-import { opposite } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
@@ -51,16 +50,7 @@ import {
 	withLatexFunctionNames
 } from './parse';
 import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
-import {
-	calculationContextOf,
-	expressionOf,
-	expandReciprocals,
-	firstTermValue,
-	substitutedAstOf,
-	termsOf,
-	exactTermOf,
-	termBeyondFloatOf
-} from './engine';
+import { calculationContextOf, expressionOf, expandReciprocals, firstTermValue } from './engine';
 import {
 	piecewiseCitedIn,
 	piecewiseCommandMessage,
@@ -86,7 +76,6 @@ import { formatInterval } from '#lib/mathAST/domain/format.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student-domain.ts';
 import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
-import { MAX_SEQUENCE_TERMS } from '#lib/grapheur/sequence.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import {
 	approximateDigitsOf,
@@ -179,21 +168,15 @@ import {
 	withDegreeUnits
 } from '#lib/mathAST/cli/core/degrees.ts';
 import {
+	evaluatedTermLine,
 	isFirstIndex,
 	readFirstTermClause,
 	readTermLine,
-	recurrenceInCommandMessage,
 	splitFirstTerm,
 	withCallNotation
 } from '#lib/mathAST/cli/core/session-sequences.ts';
-import {
-	RANK,
-	rankSetting,
-	rankSubscriptsAsCalls,
-	sequencesCalledAtRank,
-	solveOnRanks
-} from '#lib/mathAST/cli/core/integer-ranks.ts';
-import { sequenceNamed, sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
+import { sequencesCalledAtRank } from '#lib/mathAST/cli/core/integer-ranks.ts';
+import { sequenceNamed } from '#lib/mathAST/cli/core/sequence-variations.ts';
 import {
 	NO_NAMES,
 	readDefinitionLine,
@@ -216,13 +199,14 @@ import {
 import { VALUE_AWAITED } from '#lib/mathAST/cli/core/context-calls.ts';
 import {
 	awaitedRefusalIn,
+	recurrenceRefusalIn,
 	citesName,
 	contextExpression,
 	refusedObjectIn,
 	withContextArgument
 } from '#lib/mathAST/cli/core/context-arguments.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
-import { isBoolean, isNumber, isOpposite, isRelation, isUnit } from '#lib/mathAST/guards.ts';
+import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
 import { variationsRendering } from './variations-steps';
 import { simplifySteps } from './simplify-steps';
@@ -488,7 +472,10 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 	// `2 \approx 2` : « Relation « ≈ » non évaluable… » (décision C du lot 2)
 	RELATION_UNDECIDABLE,
 	// `f(2) = 4` avec f(x) = a x : « Le résultat dépend de a… » (PR C3)
-	VALUE_AWAITED
+	VALUE_AWAITED,
+	// Un refus du registre écrit pour l'élève : le rang d'un terme de récurrence
+	// (« u(3) n'existe pas : la suite commence au rang 5. », PR C5)
+	'INPUT_REFUSED'
 ]);
 
 // `PI_IN_LETTERS` : la règle, partagée avec la grille et le registre, vit dans
@@ -554,76 +541,6 @@ const RECURRENCE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*\(\s*n\s*\+\s*1\s*\)\s*
 const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
 
 /**
- * Remplacer, dans ce que l'élève tape, chaque terme d'une RÉCURRENCE (`u(5)`)
- * par sa valeur. Les suites explicites et les fonctions sont laissées au moteur.
- *
- * Un rang avant le premier est refusé en français, pas d'erreur du moteur.
- */
-function recurrenceTermsIn(
-	atelier: Atelier,
-	input: string
-):
-	| { ok: true; text: string; approximate: boolean; scientific: MathNode | null }
-	| { ok: false; message: string } {
-	let failure: string | null = null;
-	let approximate = false;
-	let scientific: MathNode | null = null;
-	const text = input.replace(TERM, (whole, name: string, rank: string) => {
-		const object = atelier.get(name);
-		if (failure !== null || object?.kind !== 'sequence' || object.mode !== 'recurrence')
-			return whole;
-		if (!/^\s*\d+\s*$/.test(rank)) {
-			failure = `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${rank.trim()}).`;
-			return whole;
-		}
-		const n = Number(rank);
-		if (n < object.firstIndex) {
-			failure = `${name}(${n}) n'existe pas : la suite commence au rang ${object.firstIndex}.`;
-			return whole;
-		}
-		// C3 : « trop loin » et « diverge » ne se confondent pas
-		if (n - object.firstIndex >= MAX_SEQUENCE_TERMS) {
-			failure = `${name}(${n}) : le calcul est limité aux ${MAX_SEQUENCE_TERMS} premiers termes.`;
-			return whole;
-		}
-		const terms = termsOf(atelier.memory, name, n);
-		if (!terms.ok) {
-			failure = terms.message;
-			return whole;
-		}
-		// V159 : la valeur exacte tant qu'elle s'écrit (`1/9`, pas 0,111111111111111)
-		const exact = exactTermOf(atelier.memory, name, n);
-		if (exact !== null) return `(${toCustom(exact)})`;
-		approximate = true;
-		const term = terms.terms.find((t) => t.n === n);
-		if (term === undefined) {
-			// V160 : trop grand pour un flottant — la valeur approchée du terme exact,
-			// ou un refus qui le dit ; plus jamais « la suite diverge »
-			const large = termBeyondFloatOf(atelier.memory, name, n, terms.terms.at(-1));
-			if (!large.ok) {
-				failure = large.message;
-				return whole;
-			}
-			scientific = large.node;
-			return `(${toCustom(large.node)})`;
-		}
-		// 15 chiffres : au-delà, la dérive du flottant passait pour un entier exact
-		return `(${Number(term.value.toPrecision(15))})`;
-	});
-	if (failure !== null) return { ok: false, message: failure };
-	// Le terme tapé seul (`u(12)`), ou son opposé (`-u(12)`), se montre tel quel :
-	// `≈ 1,04438888141315 × 10^1233`, comme au registre
-	const alone = /^\s*(-?)\s*[A-Za-z](?:_\d+)?\s*\([^()]*\)\s*$/.exec(input);
-	const shown =
-		scientific === null || alone === null
-			? null
-			: alone[1] === '-'
-				? opposite(scientific)
-				: scientific;
-	return { ok: true, text, approximate, scientific: shown };
-}
-
-/**
  * `u(0) = 3`, `u_1 = 5` tapé seul quand u est une RÉCURRENCE : son premier terme,
  * au rang 0 ou 1 — la calculatrice n'a pas de carte, l'Atelier lit la même ligne
  * (phase 0 des suites au registre, question 1). `null` pour toute autre ligne :
@@ -646,30 +563,6 @@ function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | 
 }
 
 /**
- * `u_3`, `u_{12}` : le nom d'une suite ou d'une fonction de l'atelier, suivi d'un
- * indice entier. Pas après une lettre ni une barre oblique (`\mu_3`, `ab_3`), ni
- * devant une parenthèse (`u_3(2)` appelle la fonction `u_3`).
- */
-const INDEXED_TERM =
-	/(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})(?![\d'’]|\s*(?:\(|\\left))/g;
-
-/**
- * Chaque terme `u_3` d'une suite (ou d'une fonction) de l'atelier récrit en
- * appel `u(3)` : le sens qu'il a dans une définition (`subscriptsAsCalls`,
- * `engine.ts`). Laissés tels quels : `u_n` (la notation), et `u_3` quand un
- * objet `u_3` existe ou que `u` n'est ni une suite ni une fonction.
- */
-function indexedTermsAsCalls(atelier: Atelier, input: string): string {
-	return input.replace(
-		INDEXED_TERM,
-		(whole, base: string, plain: string | undefined, braced: string | undefined) => {
-			const term = indexedTermOf(atelier, `${base}_${plain ?? braced}`);
-			return term === null ? whole : `${term.base}(${term.index})`;
-		}
-	);
-}
-
-/**
  * `u_3` est-il le terme d'une suite (ou une valeur d'une fonction) de l'atelier ?
  * Oui quand u est une suite ou une fonction et qu'aucun objet ne s'appelle `u_3`.
  */
@@ -686,37 +579,6 @@ function indexedTermOf(
 	const kind = atelier.get(match[1])?.kind;
 	if (kind !== 'sequence' && kind !== 'function') return null;
 	return { base: match[1], index: match[2], kind };
-}
-
-/**
- * Le texte d'un refus calculé sur la ligne récrite (`u(3)`), rendu à ce que
- * l'élève a tapé (`u_3`) : il ne doit pas lire une écriture qu'il n'a pas faite.
- */
-function typedTermsIn(atelier: Atelier, typed: string, message: string): string {
-	let out = message;
-	for (const match of typed.matchAll(INDEXED_TERM)) {
-		const [whole, base, plain, braced] = match;
-		const term = indexedTermOf(atelier, `${base}_${plain ?? braced}`);
-		if (term !== null) out = out.split(`${term.base}(${term.index})`).join(whole);
-	}
-	return out;
-}
-
-/**
- * Les termes `u_3` de l'argument d'une commande de CALCUL, récrits `u(3)` comme
- * sur une ligne de calcul. Pas ce qui NOMME une variable : après « ; »
- * (`.dériver x^2 ; t`) ni la valeur posée par `.évaluer … en u_3=3`.
- */
-function indexedTermsInArgument(atelier: Atelier, command: string, argument: string): string {
-	const semicolon = argument.indexOf(';');
-	const evaluated = command === 'eval' ? argument.search(/\sen\s/) : -1;
-	const cut = [semicolon, evaluated].filter((i) => i !== -1);
-	const end = cut.length === 0 ? argument.length : Math.min(...cut);
-	// `en x=u_3` : la VALEUR posée est un calcul, le nom posé (`u_3=`) non
-	const tail = argument
-		.slice(end)
-		.replace(/=([^;=]*)/g, (_whole, value: string) => `=${indexedTermsAsCalls(atelier, value)}`);
-	return indexedTermsAsCalls(atelier, argument.slice(0, end)) + tail;
 }
 
 // =============================================================================
@@ -1688,29 +1550,37 @@ function answerShown(answer: string): string {
 }
 
 /**
- * Une commande tapée. `.variations u` d'une suite et `.résoudre` d'une ligne qui
- * appelle une suite passent d'abord par les rangs entiers (PR « n entier »,
- * calcul partagé avec le registre) ; le reste, et ce que les rangs laissent au
- * moteur (seuil en ln, refus), suit le chemin de toujours.
+ * Une commande tapée. Le registre répond ; l'Atelier habille :
+ *
+ * - `.évaluer u en n=3` d'une suite récurrente : son terme, la ligne `u(3)` (Q-C5-2) ;
+ * - `.résoudre` d'une ligne qui appelle une suite explicite au rang n : le registre
+ *   répond sur les rangs entiers (à partir du premier rang de la carte, qu'il lit
+ *   dans le contexte), et l'Atelier montre au-dessus les étapes de la résolution
+ *   sur ℝ — sauf quand la réponse du registre est déjà celle sur ℝ (seuil en ln).
  */
 function runCommand(session: CalcSession, input: string): CalcResult {
+	const typedLine = resolveCommand(input);
+	const space = typedLine.indexOf(' ');
+	const name =
+		space === -1
+			? undefined
+			: catalogCommandOf(session.engine, typedLine.slice(1, space).trim())?.name.toLowerCase();
+	if (name === 'eval') {
+		const recurrences = calculationContextOf(session.atelier.memory).recurrences;
+		const term = evaluatedTermLine(typedLine.slice(space + 1), (n) => recurrences?.has(n) === true);
+		if (term !== null) {
+			const line = computeInput(session, term, 'text');
+			return line.kind === 'calcul' ? { ...withoutSteps(line), input } : line;
+		}
+	}
 	return sequenceCommand(session, input) ?? runEngineCommand(session, input);
 }
 
-/** Le refus d'une ligne sur les rangs qui garde une autre lettre que n. */
-const OTHER_LETTERS_ON_RANKS =
-	'Je ne sais pas résoudre sur les rangs une ligne qui a une autre lettre que n.';
-
-/** Une suite explicite de l'atelier, prête à calculer ? */
-function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
-	const object = atelier.get(name);
-	return object?.kind === 'sequence' && object.mode === 'explicit' && object.status === 'ok';
-}
-
 /**
- * `.variations u` (`u(n)`, `u_n`) d'une suite de l'atelier, ou `.résoudre` d'une
- * ligne qui appelle une suite explicite au rang n : la réponse sur les rangs
- * entiers ; `null` pour toute autre ligne.
+ * `.variations u` (`u(n)`, `u_n`) d'une suite explicite de l'atelier, ou
+ * `.résoudre` d'une ligne qui en appelle une au rang n : la réponse du registre
+ * sur les rangs entiers, habillée ; `null` pour toute autre ligne, et quand le
+ * registre répond sur ℝ (seuil en ln) — le chemin de toujours.
  */
 function sequenceCommand(session: CalcSession, input: string): CalcResult | null {
 	const typedLine = resolveCommand(input);
@@ -1721,66 +1591,46 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 	if (name !== 'variations' && name !== 'solve') return null;
 	const typed = readTypedPart(typedLine.slice(space + 1), input);
 	if (!typed.ok) return null;
-	const { atelier } = session;
-
+	const explicit = (n: string): boolean => isExplicitSequenceIn(session.atelier, n);
 	if (name === 'variations') {
 		const sequence = sequenceNamed(typed.text);
-		const object = sequence === null ? undefined : atelier.get(sequence);
-		if (sequence === null || object?.kind !== 'sequence') return null;
-		if (object.mode === 'recurrence') {
-			return { kind: 'refus', message: recurrenceInCommandMessage(sequence) };
-		}
-		const body = substitutedAstOf(atelier.memory, sequence);
-		if (!body.ok || object.status !== 'ok') return null;
-		const answer = sequenceVariations(sequence, body.ast, object.firstIndex);
-		if (!answer.ok) return { kind: 'refus', message: answer.message };
-		return {
-			kind: 'commande',
-			input,
-			output: answer.text,
-			latex: answer.latex,
-			...(answer.note !== undefined && { note: answer.note })
-		};
-	}
-
-	const names = sequencesCalledAtRank(typed.text, (n) => isExplicitSequenceIn(atelier, n));
-	if (names.length === 0) return null;
-	const argument = rankSubscriptsAsCalls(typed.text, names);
-	const reading = readCommandArguments('solve', argument);
-	if (!reading.ok || (reading.args.variable !== null && reading.args.variable !== RANK))
+		if (sequence === null || !explicit(sequence)) return null;
+	} else if (sequencesCalledAtRank(typed.text, explicit).length === 0) {
 		return null;
-	const substituted = namesReplaced(session, reading.args.expression);
-	const relation =
-		substituted === null
-			? undefined
-			: parseCommandExpression(substituted.replace(/<-/g, '< -')).ast;
-	if (relation === undefined || !isRelation(relation)) return null;
-	const bodies = names.flatMap((n) => {
-		const body = substitutedAstOf(atelier.memory, n);
-		const card = atelier.get(n);
-		const startsAt = card?.kind === 'sequence' ? card.firstIndex : 0;
-		return body.ok ? [{ name: n, body: body.ast, startsAt }] : [];
-	});
-	const setting = rankSetting(bodies, reading.args.interval);
-	if (!setting.ok) return { kind: 'refus', message: setting.message };
-	const answer = solveOnRanks(relation, setting.value);
-	// Seul le seuil en ln garde la réponse du moteur (R-L4) ; jamais de repli sur ℝ
-	if (answer === 'threshold') return null;
-	if (answer === 'letters') return { kind: 'refus', message: OTHER_LETTERS_ON_RANKS };
-	if (!answer.ok) return { kind: 'refus', message: answer.message };
-	// Les étapes de la résolution sur ℝ, puis la réponse sur les rangs
-	const solved = runEngineCommand(session, `${typedLine.slice(0, space)} ${argument}`);
+	}
+	const result = calculate(session, `.${name} ${typed.text}`);
+	if (result.onRanks !== true) return null;
+	if (!result.success) {
+		return { kind: 'refus', message: result.error?.message ?? UNREADABLE_COMMAND };
+	}
 	const ranked = {
-		output: answer.text,
-		latex: answer.latex,
-		...(answer.note !== undefined && { note: answer.note })
+		output: result.output,
+		...(result.latex !== undefined && { latex: result.latex }),
+		...(result.note !== undefined && { note: result.note })
 	};
+	if (name === 'variations') return { kind: 'commande', input, ...ranked };
+	// Les étapes de la résolution sur ℝ, puis la réponse sur les rangs
+	const solved = runEngineCommand(session, input, { onReals: true });
 	if (solved.kind !== 'commande') return { kind: 'commande', input, ...ranked };
 	const { alternative: _real, note: _realNote, ...steps } = solved;
 	return { ...steps, input, ...ranked };
 }
 
-function runEngineCommand(session: CalcSession, input: string): CalcResult {
+/** Une suite explicite de l'atelier, prête à calculer ? */
+function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
+	const object = atelier.get(name);
+	return object?.kind === 'sequence' && object.mode === 'explicit' && object.status === 'ok';
+}
+
+/**
+ * @param options.onReals - La lecture sur ℝ d'une ligne qui cite une suite explicite :
+ *   pour les étapes de `.résoudre` (`runCommand`).
+ */
+function runEngineCommand(
+	session: CalcSession,
+	input: string,
+	options?: { readonly onReals?: boolean }
+): CalcResult {
 	const { engine } = session;
 	const typedLine = resolveCommand(input);
 
@@ -1950,17 +1800,15 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		);
 		if (figure !== null) return { kind: 'refus', message: figure };
 	}
-	const recurrence = session.atelier.objects.find(
-		(o) =>
-			o.kind === 'sequence' &&
-			o.mode === 'recurrence' &&
-			new RegExp(`(?<![A-Za-z_])${o.name}\\s*(?:\\(|_)`).test(typedArgument)
-	);
-	if (recurrence !== undefined) {
-		return {
-			kind: 'refus',
-			message: `« ${recurrence.name} » est une suite récurrente : les commandes ne s'en servent pas. Ses termes se calculent un par un, comme ${recurrence.name}(5).`
-		};
+	// C6 : une récurrence ne se lit dans aucune commande de calcul — le refus du
+	// registre, avant les commandes que l'Atelier sert lui-même
+	if (SIMULATIONS[known.name] === undefined) {
+		const recurrence = recurrenceRefusalIn(
+			known.name,
+			typedArgument,
+			calculationContextOf(session.atelier.memory)
+		);
+		if (recurrence !== null) return { kind: 'refus', message: recurrence };
 	}
 
 	// Un objet en attente d'une valeur cité (V56, Q-C4-5) par une commande dont
@@ -2017,12 +1865,8 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	});
 	if (!typedRead.ok) return { kind: 'refus', message: typedRead.message };
 	const typedRaw = space === -1 ? '' : withPiCommand(typedRead.text.replace(/’/g, "'"));
-	// `.dériver u_3 x^2` : le terme u_3, comme sur une ligne de calcul (2026-10-19) ;
-	// pas pour une commande d'écriture (`.latex u_3` écrit ce qui est tapé)
-	const rawArgument =
-		calculation && !WRITING_COMMANDS.has(name)
-			? indexedTermsInArgument(session.atelier, name, typedRaw)
-			: typedRaw;
+	// `.dériver u_3 x^2` : le terme u_3 est lu `u(3)` par le registre (`withContextArgument`)
+	const rawArgument = typedRaw;
 	const mixed = mixedNotationMessage(rawArgument);
 	if (mixed !== null) return { kind: 'refus', message: mixed };
 	const derived = derivedSequence(session, rawArgument);
@@ -2084,7 +1928,8 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		rawArgument,
 		calculationContextOf(session.atelier.memory),
 		{
-			prepare: (part) => prepared(session, part)
+			prepare: (part) => prepared(session, part),
+			...(options?.onReals === true && { onReals: true })
 		}
 	);
 	if (read.reads === 'refusal') return { kind: 'refus', message: read.message };
@@ -3253,7 +3098,7 @@ function outcomeWithDecimalComma(outcome: ActionOutcome): ActionOutcome {
 /**
  * `u(1,5)` sur une suite EXPLICITE : la virgule est décimale, et un rang
  * décimal n'existe pas. Le moteur, lui, rendait 3 pour `u(n) = 2n`. Même
- * message que pour une récurrence (`recurrenceTermsIn`).
+ * message que pour une récurrence (le registre, `withRecurrenceTerms`).
  */
 function decimalRankMessage(atelier: Atelier, input: string): string | null {
 	for (const [, name, rank] of input.matchAll(TERM)) {
@@ -3396,11 +3241,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// de calcul (`.filtrer L = π` lit une modalité), et l'écho reste ce qui a
 	// été tapé (revue #911)
 	if (input.startsWith('.')) {
-		const done = withListsByRow(session, input);
-		// Un refus cite `u_3` tel que tapé, pas l'argument récrit `u(3)`
-		return done.kind === 'refus'
-			? { ...done, message: typedTermsIn(session.atelier, input, done.message) }
-			: done;
+		return withListsByRow(session, input);
 	}
 
 	const conversion = naturalConversion(input);
@@ -3518,26 +3359,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		return result;
 	}
 
-	// `u_3` avec u une suite (ou une fonction) : le terme de rang 3, comme dans une
-	// définition (décision de David, 2026-10-19) — récrit `u(3)`, puis la ligne se
-	// calcule ; l'écho reste ce qui a été tapé
-	const withCalls = indexedTermsAsCalls(session.atelier, input);
-	if (withCalls !== input) {
-		const line = computeInput(session, withCalls, provenance);
-		// L'écho, et une réponse restée en lettres (`u_3 + w`), gardent `u_3`
-		if (line.kind === 'calcul') {
-			return {
-				...withoutSteps(line),
-				input,
-				output: typedTermsIn(session.atelier, input, line.output)
-			};
-		}
-		// Un refus cite ce qui a été tapé (`u_3`), pas la ligne récrite (`u(3)`)
-		return line.kind === 'refus'
-			? { ...line, message: typedTermsIn(session.atelier, input, line.message) }
-			: line;
-	}
-
 	// Lot 2, L4 : une mesure dans un calcul (`AM`, `aire(A, B, C)`, `2AE + 1`) est
 	// remplacée par sa valeur exacte, puis la ligne se calcule ; l'écho reste ce
 	// qui a été tapé. Une valeur approchée (un angle non remarquable) se dit « ≈ »
@@ -3587,21 +3408,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const outside = outsideIntervalRefusal((n) => session.atelier.get(n), input);
 	if (outside !== null) return { kind: 'refus', message: outside };
 
-	// S3 : les termes d'une récurrence (`u(5)`) sont calculés ici, puis passés au
-	// moteur comme des nombres — il ne sait pas itérer une récurrence
-	const withTerms = recurrenceTermsIn(session.atelier, input);
-	if (!withTerms.ok) return { kind: 'refus', message: withTerms.message };
-	if (withTerms.scientific !== null) {
-		const term = withTerms.scientific;
-		return {
-			kind: 'calcul',
-			input,
-			output: `≈ ${toCustom(term)}`,
-			latex: `\\approx ${toLatex(term)}`,
-			ast: term
-		};
-	}
-
 	const citedList = listCitedAsNumber(session.atelier, input);
 	if (citedList !== null) return { kind: 'refus', message: citedList };
 
@@ -3621,9 +3427,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			message: `Pour définir un point, nomme-le : ${nextName('point', session.atelier.names)} = ${input.trim()}.`
 		};
 	}
-	const typedRead = readTypedPart(withTerms.text, input, { couples: true });
+	const typedRead = readTypedPart(input, input, { couples: true });
 	if (!typedRead.ok) return { kind: 'refus', message: typedRead.message };
-	const rank = decimalRankMessage(session.atelier, withTerms.text);
+	const rank = decimalRankMessage(session.atelier, input);
 	if (rank !== null) return { kind: 'refus', message: rank };
 
 	// « un nombre, une espace, une unité » est une grandeur (lot C des grandeurs)
@@ -3656,14 +3462,23 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const guarded = literalKeepingDomain(expanded, result, rendered.ast);
 	const shownLatex = guarded === null ? rendered.latex : toLatex(guarded.shown);
 	const latex = shownLatex ? approximatedLatex(result, shownLatex) : undefined;
-	const steps = typedCalculationSteps(input, withTerms.text, result, latex);
+	const steps = typedCalculationSteps(input, input, result, latex);
 	const kept = guarded?.shown ?? result.quantityAst ?? rendered.ast ?? result.ast;
-	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — la réponse
-	// se dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
-	if (withTerms.approximate && result.success && result.decimal !== undefined && latex) {
+	// V159 : un terme de récurrence sans valeur exacte (`√`, trop long) — le registre
+	// le dit « ≈ », sans « valeur approchée » à côté : elle en est déjà une
+	if (result.success && result.approximateTerms === true) {
+		// V160 : le terme au-delà du flottant tapé seul (`u(12)`), tel que le registre l'écrit
+		if (result.decimal === undefined || !latex) {
+			return {
+				kind: 'calcul',
+				input,
+				output: result.output,
+				...(result.answer !== undefined && { latex: result.answer }),
+				...(result.ast !== undefined && { ast: result.ast })
+			};
+		}
 		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
-		// du mode décimal, comme une mesure
-		// V160 : un terme au-delà du flottant (`u(12)+1`) — l'arrondi exact, comme le registre
+		// du mode décimal, comme une mesure ; au-delà du flottant (`u(12)+1`), l'arrondi exact
 		const decimal =
 			kept !== undefined && !isFloatWriting(kept)
 				? (approximationOf(kept) ?? largeApproximationOf(kept))
@@ -3671,8 +3486,8 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		return {
 			kind: 'calcul',
 			input,
-			output: `≈ ${decimal?.text ?? rendered.text}`,
-			latex: `\\approx ${decimal?.latex ?? latex}`,
+			output: `≈ ${decimal?.text ?? rendered.text.replace(/^≈\s*/, '')}`,
+			latex: `\\approx ${decimal?.latex ?? latex.replace(/^\\approx\s*/, '')}`,
 			...(kept !== undefined && { ast: kept })
 		};
 	}

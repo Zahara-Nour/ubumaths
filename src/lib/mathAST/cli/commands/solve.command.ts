@@ -51,7 +51,13 @@ import { solveInequality } from '../../solve/inequality';
 import { formatInterval } from '../../domain/format';
 import { parse } from '../core/pipeline';
 import { explicitSequenceBody, isExplicitSequence } from '../core/session-sequences';
-import { RANK, rankSetting, sequencesCalledAtRank, solveOnRanks } from '../core/integer-ranks';
+import {
+	OTHER_LETTERS_ON_RANKS,
+	RANK,
+	rankSetting,
+	sequencesCalledAtRank,
+	solveOnRanks
+} from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
 import { isSolverFailure } from '../../solve/types';
 import {
@@ -1125,17 +1131,22 @@ export class SolveCommand extends BaseCommand {
 		const refused = (message: string): CommandResult => ({
 			success: false,
 			output: '',
-			error: { code: EQUATION_UNSOLVED, message }
+			error: { code: EQUATION_UNSOLVED, message },
+			onRanks: true
 		});
-		const bodies = sequences.flatMap(({ name, body }) => (body === null ? [] : [{ name, body }]));
+		const bodies = sequences.flatMap(({ name, body }) =>
+			body === null ? [] : [{ name, body, startsAt: state.firstRanks?.get(name) ?? 0 }]
+		);
 		const setting = rankSetting(bodies, interval);
 		if (!setting.ok) return refused(setting.message);
 		const answer = solveOnRanks(relation, setting.value);
-		// Un seuil en ln, un paramètre : la réponse (ou le refus) du moteur
-		if (answer === 'threshold' || answer === 'letters') return null;
+		// Un seuil en ln : la réponse (ou le refus) du moteur
+		if (answer === 'threshold') return null;
+		if (answer === 'letters') return refused(OTHER_LETTERS_ON_RANKS);
 		if (!answer.ok) return refused(answer.message);
 		return {
 			success: true,
+			onRanks: true,
 			output: answer.text,
 			latex: answer.latex,
 			...(answer.note !== undefined && { note: answer.note })

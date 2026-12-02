@@ -133,16 +133,18 @@ export class VariationsCommand extends BaseCommand {
 		// Les valeurs de la session remplacées : `a := 2`, `u(n) = a n`
 		const body = explicitSequenceBody(state, name);
 		if (body === null) return null;
-		const answer = sequenceVariations(name, body);
+		const answer = sequenceVariations(name, body, state.firstRanks?.get(name) ?? 0);
 		if (!answer.ok) {
 			return {
 				success: false,
 				output: '',
-				error: { code: 'VARIATIONS_UNSUPPORTED', message: answer.message }
+				error: { code: 'VARIATIONS_UNSUPPORTED', message: answer.message },
+				onRanks: true
 			};
 		}
 		return {
 			success: true,
+			onRanks: true,
 			output: answer.text,
 			latex: answer.latex,
 			answer: answer.latex,
