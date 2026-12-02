@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, fiches publiées en prod (brouillons), PR en cours._
+_Mis à jour le 2026-12-02, après #3616. Chantier clos, journal archivé._
 
-- **État** : fiches en prod, brouillons : technique `cfc5339b` (12 ex.), applications `bdd6939a` (6 ex.) ; 18 exercices rangés, 18 versions ; regen depuis la base : 12 PDF compilés, 0 débord.
-- **Prochaine action** : PR du script, des sources, des outils et de la doc ; merge ; puis versement (journal archivé, chantier clos).
+- **État** : fiches en prod en brouillon (technique `cfc5339b`, applications `bdd6939a`), script, sources et outils sur `main` ; doc § 1 de `fiches-exercices.md` à jour.
+- **Prochaine action** : aucune.
 - **En attente de David** : relecture des deux brouillons dans l'appli et publication.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-fiches-continuite-tspe` · `feat/fiches-continuite-tspe`.
+- **Worktree / branche** : retirés.
 
 ## Décisions (David, 2026-12-02)
 
