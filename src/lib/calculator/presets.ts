@@ -1,0 +1,113 @@
+/**
+ * Les deux préréglages de la calculatrice (décisions 3, 11, 13 et 22 du
+ * chantier calculatrice) : un seul moteur, deux listes d'applications et de
+ * commandes. Rien ne calcule ici : le registre répond (D1).
+ *
+ * @module calculator/presets
+ */
+
+import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+
+// Types
+
+export type Preset = 'college' | 'lycee';
+
+export type AppId =
+	'calculs' | 'fonctions' | 'suites' | 'statistiques' | 'probabilites' | 'hasard' | 'resoudre';
+
+/** Ce que devient une commande en mots dans un préréglage. */
+export type CommandStatus = 'accepted' | 'app-missing' | 'unknown';
+
+// Constantes
+
+export const PRESETS: readonly Preset[] = ['college', 'lycee'];
+
+export const PRESET_LABELS: Readonly<Record<Preset, string>> = {
+	college: 'Collège',
+	lycee: 'Lycée'
+};
+
+/** Les applications de chaque préréglage, dans l'ordre de l'accueil (décision 11). */
+export const PRESET_APPS: Readonly<Record<Preset, readonly AppId[]>> = {
+	college: ['calculs', 'fonctions', 'statistiques', 'hasard'],
+	lycee: ['calculs', 'fonctions', 'suites', 'statistiques', 'probabilites', 'resoudre']
+};
+
+export const APP_LABELS: Readonly<Record<AppId, string>> = {
+	calculs: 'Calculs',
+	fonctions: 'Fonctions',
+	suites: 'Suites',
+	statistiques: 'Statistiques',
+	probabilites: 'Probabilités',
+	hasard: 'Hasard',
+	resoudre: 'Résoudre'
+};
+
+/** Les applications déjà construites (K1 : Calculs seule ; les autres suivent, K4 à K12). */
+export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs']);
+
+/**
+ * Les commandes en mots du lycée qui n'ont pas d'application à elles
+ * (décision 22, ajout de David) : lycée seulement.
+ */
+export const LYCEE_COMMANDS: readonly string[] = [
+	'factoriser',
+	'développer',
+	'simplifier',
+	'dériver',
+	'limite',
+	'domaine',
+	'réciproque'
+];
+
+/**
+ * Les commandes qui font ce que fait une application : acceptées seulement si
+ * l'une de ces applications est là (décision 22). `intégrer` : Fonctions du
+ * lycée seulement.
+ */
+const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
+	['résoudre', ['resoudre']],
+	['tabuler', ['fonctions', 'suites']],
+	['évaluer', ['fonctions', 'suites']],
+	['intégrer', ['fonctions']],
+	['stats', ['statistiques']],
+	['ajustement', ['statistiques']],
+	['binomiale', ['probabilites']],
+	['géométrique', ['probabilites']],
+	['simuler', ['hasard']]
+]);
+
+/** Toujours là. */
+export const HELP_COMMAND = 'aide';
+
+// Fonctions
+
+/** Collège : degrés toujours ; lycée : radians au départ (décision 23). */
+export function startingAngleUnit(preset: Preset): AngleUnit {
+	return preset === 'college' ? 'deg' : 'rad';
+}
+
+/** Les applications présentes ET construites, celles dont les commandes sont acceptées. */
+function presentApps(preset: Preset): AppId[] {
+	return PRESET_APPS[preset].filter((app) => READY_APPS.has(app));
+}
+
+/**
+ * Ce que devient la commande `french` (nom du catalogue de l'Atelier) dans ce
+ * préréglage. `aide` est traitée à part (la calculatrice a son aide).
+ */
+export function commandStatus(french: string, preset: Preset): CommandStatus {
+	if (preset === 'lycee' && LYCEE_COMMANDS.includes(french)) return 'accepted';
+	const apps = APP_COMMANDS.get(french);
+	if (apps === undefined) return LYCEE_COMMANDS.includes(french) ? 'app-missing' : 'unknown';
+	if (french === 'intégrer' && preset !== 'lycee') return 'app-missing';
+	return apps.some((app) => presentApps(preset).includes(app)) ? 'accepted' : 'app-missing';
+}
+
+/** Les commandes acceptées dans ce préréglage, `aide` comprise : la complétion ne propose qu'elles. */
+export function acceptedCommands(preset: Preset): string[] {
+	const fromApps = [...APP_COMMANDS.keys()].filter(
+		(french) => commandStatus(french, preset) === 'accepted'
+	);
+	return [...(preset === 'lycee' ? LYCEE_COMMANDS : []), ...fromApps, HELP_COMMAND];
+}
