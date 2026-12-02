@@ -1,0 +1,20 @@
+{
+	"id": "c31de857-48a9-40c2-88e7-016f5c61c013",
+	"title": "Relecture — automatismes, probabilités (4e), 2 modèles publiés complétés",
+	"grade": "4",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 4e auxquels le chantier automatismes-lycee-probabilites a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Deux épreuves",
+			"templateId": "b28ed4fa-8a9c-4aaa-986f-00da7fde2215",
+			"quantity": 1,
+			"delay": 75
+		},
+		{
+			"modele": "Évènement contraire",
+			"templateId": "247fddd1-1467-46db-888a-0871b02617c5",
+			"quantity": 1,
+			"delay": 45
+		}
+	]
+}
