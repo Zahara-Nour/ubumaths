@@ -5,26 +5,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3605 (K0 mergée)._
+_Mis à jour le 2026-12-02, K1 revue et corrigée, PR en cours d'ouverture._
 
-- **État** : phase 0 validée (Q1 à Q7) ; **K0 mergée (#3605)** : le registre rend `fullDecimal`
-  (pleine précision, aucun chiffre faux, sur demande : `CalculationContext.fullPrecision`) et
-  lit `angleUnit: 'deg'` sur les lignes de calcul (cos(60) → 1/2, arccos(1/2) → 60). Pas en prod
-  (aucun `deploy:prod` demandé ; rien de visible).
-- **Prochaine action** : **K1** (coquille + Calculs sans noms, page `/calculatrice` masquée en
-  prod), worktree neuf `ubumaths-wt-calculatrice-k1` depuis `origin/main`, tests d'abord ;
-  comportements K1-N1 à K1-E2 du § « Phase 0 ». Contexte à passer : `names: new Map()`,
-  `fullPrecision: true`, `angleUnit` (collège 'deg' ; lycée 'rad' au départ).
-- **En attente de David** : rien. **Q8 tranchée** (« en degré, seulement la valeur approchée ») :
-  en degrés, quand la réponse exacte garde une réciproque (`arccos(0,6)`), la calculatrice
-  n'affiche que `≈ 53,13010` ; une exacte lisible (`arccos(1/2)` → `60`) reste. Défauts antérieurs
-  de `decimal` inscrits au registre des écarts (« inscris les défauts », V170 à V173).
-- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Pour K7 : en degrés, une
-  fonction de l'utilisateur reste en radians (`f(x) = cos(x)`, `f(60)`). Tout choix qui touche
-  le registre ou la mémoire se transmet à `registre-reference` (C2 mergée : API de la décision 32,
-  § « K0 — Réponse de registre-reference »). Maquettes
-  https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : aucun (celui de K0 retiré par `pr:merger`).
+- **État** : K1 écrite, revue (`code-reviewer` Sonnet, 3 constats corrigés, le reste noté au
+  § « K1 — écriture »), tests verts (58 + 2), `check:incremental` 0. Page PROVISOIRE
+  `/nouvelle-calculatrice`, 404 hors dev.
+- **Prochaine action** : la PR de `feat/calculatrice-k1` (voir `gh pr list --search
+"head:feat/calculatrice-k1"`) : CI, `pnpm pr:merger <n>` ; puis K2 (clavier et téléphone),
+  worktree neuf depuis `origin/main`.
+- **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q10 (lettres
+  et unités au collège), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
+  Q8 étendue aux cos / sin / tan directs en degrés à confirmer. Rien ne bloque la PR K1.
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Clavier du
+  téléphone encore celui de l'Atelier (K2). Pour K7 : fonction de l'utilisateur en radians même
+  en DEG.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k1` · `feat/calculatrice-k1`.
 
 ---
 
@@ -582,6 +577,69 @@ rad`) ; `cot`, `sec` en degrés ; un commentaire.
 - **Q8 posée à David** : en degrés, `arccos(0,6)` a pour réponse exacte `180 arccos(3/5) / π` ;
   (a) n'afficher que `≈ 53,13010` quand l'exacte garde une réciproque en degrés (reco) ; (b) les
   deux.
+
+### K1 — écriture (2026-12-02, branche `feat/calculatrice-k1`)
+
+- **Logique** (`src/lib/calculator/`, identifiants anglais) : `presets.ts` (applications, commandes
+  acceptées par préréglage, décisions 11 et 22) ; `significant.ts` (7 chiffres significatifs lus
+  sur `fullDecimal`, chaîne de chiffres, sans flottant ; zéros gardés pour un arrondi `53,13010`,
+  ôtés pour une valeur exacte `0,5`) ; `calculs.ts` (la ligne : refus d'une opération en tête,
+  `Ans` remplacé par la dernière réponse entre parenthèses, définitions refusées, commandes
+  acceptées / « pas dans cette calculatrice » / refus qui nomme ce qui existe, `log` refusé,
+  ln / exp / e / |x| / racine n-ième refusés au collège, puis `executeTyped` avec
+  `names: new Map()`, `fullPrecision: true`, `angleUnit`) ; `storage.ts` (un état par préréglage :
+  application ouverte, 100 lignes, `Ans` ; Zod ligne par ligne, `isSafeLatex`, stockage refusé =
+  silence). 57 tests (`__tests__/`), dont K1-E2 (`fetch` jamais appelé).
+- **Habillage** (décision 14) : exacte `=`/`≈` approchée ; un décimal déjà écrit seul (`5`), sauf
+  hors des bornes de la notation scientifique (`1099511627776 ≈ 1,099512 × 10¹²`) ; un décimal
+  exact sous 10⁻⁴ en notation scientifique seule (`2,5 × 10⁻⁵`). **Q8 étendue aux fonctions
+  directes** : en degrés, toute réponse exacte qui garde un cos / sin / tan (`cos(37)` →
+  `cos(37π/180)`) n'est montrée qu'en approchée, comme les réciproques — même raison (l'exacte
+  est écrite en radians). `Ans` prend alors la pleine précision (l'exacte serait relue en degrés
+  une seconde fois).
+- **Commandes** : `Ans` ne change pas après une commande (il ne suit que les calculs).
+- **Écran** (`src/lib/components/calculator/`) : `Calculator.svelte` (choix Collège / Lycée la
+  première fois, bascule en haut à droite, accueil à tuiles, les applications pas encore là
+  marquées « Bientôt » et inactives) ; `CalculsApp.svelte` (historique, `NaturalField` de
+  l'Atelier avec les seules commandes acceptées en complétion, RAD / DEG au lycée, « Tout
+  effacer », toucher une ligne la remet dans la saisie). Test du composant (choix, réouverture,
+  ligne, « Tout effacer »).
+- **Vu à l'écran** (Playwright, Chromium 1280 px et WebKit iPhone 13, serveur du worktree) :
+  choix, accueil, neuf lignes (calcul, √, Ans, `+3` refusé, factoriser, log refusé, `a = 5`
+  refusé, 2^40, aide), réouverture identique après rechargement. Au téléphone s'ouvre encore le
+  clavier de l'Atelier (onglets Calcul / Commandes, touche `log` qui sera refusée) : K2 le
+  remplace. `Ans` s'écrit en italique comme un produit A·n·s (touche `Ans` en K2).
+
+- **Revue `code-reviewer` (Sonnet)** : 7 constats, aucun bloquant. Corrigés : `Ans` garde la
+  pleine précision dès que l'exacte a une fonction trigonométrique, EN RADIANS AUSSI (`sin(1)` en
+  RAD puis bascule en DEG relisait sin(1°)) ; défilement de l'historique bloqué à 100 lignes ;
+  majuscules des refus (« Ln n'est pas… »). Laissés : `√(−1)` répondu sans refus (le registre
+  répond, D1, écart V168) ; lettres et unités au collège (Q10 ; `5 km + 300 m` y donne
+  `5 k m + 300 m`) ; un refus vide le champ (Q11) ; `\unit{…}` et `\placeholder{}` hors de la
+  liste blanche `isSafeLatex` : une ligne avec unité tomberait du stockage (pas atteint en K1, à
+  voir quand les unités viendront) ; « Quelle calculatrice ? » clignote au rechargement avant la
+  lecture du stockage (détail).
+
+**Questions à David (K1)**
+
+- **Q9 — L'adresse `/calculatrice` est prise.** Une page `(protected)/calculatrice` existe, en
+  prod : le simulateur NumWorks dans un cadre, pour les élèves et profs connectés ; aucun lien du
+  site n'y mène. Exemple : un élève qui a gardé `chiph.re/calculatrice` en favori y trouve la
+  NumWorks aujourd'hui. (a) À l'ouverture de la nôtre en prod, elle prend `/calculatrice` et la
+  page NumWorks part (le simulateur Upsilon reste sur `/upsilon`) — reco ; d'ici là, adresse
+  provisoire `/nouvelle-calculatrice`, masquée en prod ; (b) garder les deux, la nôtre sous un
+  autre nom définitif.
+- **Q10 — Des lettres dans un calcul au collège.** `3x + 2x` → le registre répond `5x`. La
+  décision 13 retire les variables au collège, et réduire est ce qu'on y apprend (comme
+  `factoriser`, refusé). (a) Refuser toute lettre au collège (« la calculatrice du collège
+  calcule avec des nombres ») — reco ; (b) laisser le registre répondre. K1 fait (b) pour
+  l'instant, sans décision.
+- **Écart vu** : en degrés, `tan(90)` est répondu `tan(π/2)` au lieu d'être refusé (K0-E1
+  l'attendait refusé), comme `√(−1)` (V168). L'inscrire au registre des écarts ?
+- **Q11 — Un refus vide la saisie.** `+3` refusé : la ligne part dans l'historique avec son
+  refus et le champ se vide ; l'élève la reprend en touchant la ligne ou par ↑. (a) Garder la
+  saisie dans le champ après un refus, le refus affiché dessous — reco, on corrige sans retaper ;
+  (b) comme aujourd'hui.
 
 ## Choix à faire (un par un, avec David)
 

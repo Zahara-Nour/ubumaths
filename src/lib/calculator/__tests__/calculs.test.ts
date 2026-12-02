@@ -1,0 +1,262 @@
+/**
+ * K1 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « Phase 0 ») :
+ * l'application Calculs, sans noms. Les lignes sont écrites comme les rend le
+ * champ MathLive (LaTeX), et la réponse vient du registre (D1).
+ */
+
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createCalculsEngine, runCalculsLine, type CalculsOutcome } from '../calculs';
+import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+import type { Preset } from '../presets';
+
+const engine = createCalculsEngine();
+
+function run(
+	latex: string,
+	preset: Preset,
+	options: { angleUnit?: AngleUnit; ans?: string | null } = {}
+): CalculsOutcome {
+	return runCalculsLine(latex, {
+		engine,
+		preset,
+		angleUnit: options.angleUnit ?? (preset === 'college' ? 'deg' : 'rad'),
+		ans: options.ans ?? null
+	});
+}
+
+/** Ce que l'écran montre, en une chaîne : `exact = approchée`, `exact ≈ approchée`, ou un seul. */
+function shown(outcome: CalculsOutcome): string {
+	if (outcome.kind === 'refusal') return `REFUS ${outcome.message}`;
+	if (outcome.kind === 'help') return 'AIDE';
+	const { exact, relation, approx, text } = outcome;
+	if (text !== undefined) return text;
+	return [exact, exact !== undefined && approx !== undefined ? relation : undefined, approx]
+		.filter((part) => part !== undefined)
+		.join(' ');
+}
+
+describe('K1-N2 — Collège', () => {
+	it('3/4 + 1/6 → 11/12 ≈ 0,9166667', () => {
+		expect(shown(run('\\frac{3}{4}+\\frac{1}{6}', 'college'))).toBe(
+			'\\dfrac{11}{12} ≈ 0{,}9166667'
+		);
+	});
+
+	it('2 + 3 → 5, seul', () => {
+		expect(shown(run('2+3', 'college'))).toBe('5');
+	});
+
+	it('√34 → √34 ≈ 5,830952', () => {
+		expect(shown(run('\\sqrt{34}', 'college'))).toBe('\\sqrt{34} ≈ 5{,}830952');
+	});
+
+	it('−2² → −4', () => {
+		expect(shown(run('-2^2', 'college'))).toBe('-4');
+	});
+
+	it('cos(60) → 1/2 = 0,5, en degrés sans réglage', () => {
+		expect(shown(run('\\cos(60)', 'college'))).toBe('\\dfrac{1}{2} = 0{,}5');
+	});
+
+	it('Q8 : arccos(0,6) en degrés → la valeur approchée seule', () => {
+		const outcome = run('\\arccos(0{,}6)', 'college');
+		// Sept chiffres significatifs, le zéro final compris : c'est un arrondi
+		expect(shown(outcome)).toBe('53{,}13010');
+		expect(outcome.kind === 'answer' && outcome.relation).toBe('≈');
+		expect(outcome.kind === 'answer' && outcome.exact).toBeUndefined();
+	});
+
+	it('arccos(1/2) en degrés → 60 (une exacte lisible reste)', () => {
+		expect(shown(run('\\arccos\\left(\\frac12\\right)', 'college'))).toBe('60');
+	});
+});
+
+describe('K1-N3 — Lycée', () => {
+	it('démarre en radians : cos(π/3) → 1/2 = 0,5', () => {
+		expect(shown(run('\\cos\\left(\\frac{\\pi}{3}\\right)', 'lycee'))).toBe(
+			'\\dfrac{1}{2} = 0{,}5'
+		);
+	});
+
+	it('en DEG : cos(60) → 1/2', () => {
+		expect(shown(run('\\cos(60)', 'lycee', { angleUnit: 'deg' }))).toBe('\\dfrac{1}{2} = 0{,}5');
+	});
+
+	it('cos(60°) → 1/2 quel que soit le réglage', () => {
+		expect(shown(run('\\cos(60\\degree)', 'lycee', { angleUnit: 'rad' }))).toBe(
+			'\\dfrac{1}{2} = 0{,}5'
+		);
+		expect(shown(run('\\cos(60\\degree)', 'lycee', { angleUnit: 'deg' }))).toBe(
+			'\\dfrac{1}{2} = 0{,}5'
+		);
+	});
+
+	it('ln(e²) → 2', () => {
+		expect(shown(run('\\ln(\\exponentialE^2)', 'lycee'))).toBe('2');
+	});
+
+	it('arccos(0,6) en radians : exacte et approchée', () => {
+		expect(shown(run('\\arccos(0{,}6)', 'lycee'))).toBe(
+			'\\arccos\\left( \\dfrac{3}{5} \\right) ≈ 0{,}9272952'
+		);
+	});
+});
+
+describe('K1-N4 — notation scientifique', () => {
+	it('0,00002 × 1,25 → 2,5 × 10⁻⁵, seul (décimal exact)', () => {
+		expect(shown(run('0{,}00002\\times1{,}25', 'college'))).toBe('2{,}5 \\times 10^{-5}');
+	});
+
+	it('2^40 → la valeur exacte et ≈ 1,099512 × 10¹²', () => {
+		expect(shown(run('2^{40}', 'college'))).toBe('1099511627776 ≈ 1{,}099512 \\times 10^{12}');
+	});
+});
+
+describe('K1-N5 — Ans, et pas d’Ans implicite', () => {
+	it('Ans + 1 reprend la dernière réponse', () => {
+		const first = run('\\frac{3}{4}+\\frac{1}{6}', 'college');
+		const ans = first.kind === 'answer' ? first.ans : null;
+		expect(ans).toBe('\\dfrac{11}{12}');
+		expect(shown(run('Ans+1', 'college', { ans }))).toBe('\\dfrac{23}{12} ≈ 1{,}916667');
+	});
+
+	it('\\text{Ans} (mot fini par le champ) se lit aussi', () => {
+		expect(shown(run('\\text{Ans}\\times2', 'college', { ans: '5' }))).toBe('10');
+	});
+
+	it('Ans sans calcul avant → refus qui le dit', () => {
+		expect(shown(run('Ans+1', 'college'))).toMatch(/^REFUS .*Ans/);
+	});
+
+	it('+3 en début de ligne → refus qui explique', () => {
+		const outcome = run('+3', 'college', { ans: '5' });
+		expect(outcome.kind).toBe('refusal');
+		expect(shown(outcome)).toContain('Ans + 3');
+		expect(shown(outcome)).toContain('ligne du dessus');
+	});
+
+	it('× 2 en début de ligne → même refus', () => {
+		expect(run('\\times2', 'college', { ans: '5' }).kind).toBe('refusal');
+	});
+
+	it('−3 en début de ligne est un nombre (décision 12)', () => {
+		expect(shown(run('-3+1', 'college'))).toBe('-2');
+	});
+
+	it('en radians aussi : Ans ne garde pas sin(1), relu en degrés après la bascule', () => {
+		const outcome = run('\\sin(1)', 'lycee', { angleUnit: 'rad' });
+		const ans = outcome.kind === 'answer' ? outcome.ans : null;
+		expect(ans).toMatch(/^0\{,\}84147098/);
+		expect(shown(run('Ans', 'lycee', { angleUnit: 'deg', ans }))).toMatch(/^0\{,\}84147098/);
+	});
+
+	it('en degrés, une réponse qui garde un cosinus donne son approchée à Ans', () => {
+		const outcome = run('\\cos(37)', 'college');
+		expect(outcome.kind === 'answer' && outcome.exact).toBeUndefined();
+		const ans = outcome.kind === 'answer' ? outcome.ans : null;
+		expect(ans).toMatch(/^0\{,\}79863551/);
+	});
+});
+
+describe('K1-N6 — Lycée, commandes sans noms', () => {
+	it('factoriser x² − 1 → réponse du registre', () => {
+		expect(shown(run('\\text{factoriser}\\,x^2-1', 'lycee'))).toBe(
+			'\\left( x - 1 \\right) \\left( x + 1 \\right)'
+		);
+	});
+
+	it('dériver x ln x, et ses graphies « derive », « dérive »', () => {
+		const expected = '\\ln\\left( x \\right) + 1';
+		expect(shown(run('\\text{dériver}\\,x\\ln x', 'lycee'))).toBe(expected);
+		expect(shown(run('\\text{derive}\\,x\\ln x', 'lycee'))).toBe(expected);
+		expect(shown(run('\\text{dérive}\\,x\\ln x', 'lycee'))).toBe(expected);
+	});
+
+	it('limite 1/x en +∞ → 0', () => {
+		expect(shown(run('\\text{limite}\\,\\frac{1}{x}\\,\\text{en}\\,+\\infty', 'lycee'))).toBe('0');
+	});
+
+	it('une commande ne change pas Ans', () => {
+		const outcome = run('\\text{développer}\\,(x+1)^2', 'lycee', { ans: '7' });
+		expect(outcome.kind === 'answer' && outcome.ans).toBe('7');
+	});
+});
+
+describe('K1-L1 — commande d’une application absente', () => {
+	it('résoudre → « pas dans cette calculatrice »', () => {
+		expect(shown(run('\\text{résoudre}\\,x^2=4', 'lycee'))).toMatch(
+			/^REFUS .*pas dans cette calculatrice/
+		);
+	});
+
+	it('stats, simuler → même refus', () => {
+		expect(shown(run('\\text{stats}\\,1;2;3', 'lycee'))).toMatch(/pas dans cette calculatrice/);
+		expect(shown(run('\\text{simuler}\\,10', 'college'))).toMatch(/pas dans cette calculatrice/);
+	});
+
+	it('au collège, factoriser → même refus', () => {
+		expect(shown(run('\\text{factoriser}\\,x^2-1', 'college'))).toMatch(
+			/^REFUS .*pas dans cette calculatrice/
+		);
+	});
+});
+
+describe('K1-L2 — pas de définitions', () => {
+	it('collège : a = 5, f(x) = 2x → pas de variables au collège', () => {
+		expect(shown(run('a=5', 'college'))).toMatch(/^REFUS .*[Pp]as de variables au collège/);
+		expect(shown(run('f(x)=2x', 'college'))).toMatch(/^REFUS .*[Pp]as de variables au collège/);
+	});
+
+	it('lycée, avant K7 → pas encore', () => {
+		expect(shown(run('a=5', 'lycee'))).toMatch(/^REFUS .*pas encore/);
+		expect(shown(run('f\\left(x\\right)=2x', 'lycee'))).toMatch(/^REFUS .*pas encore/);
+	});
+});
+
+describe('K1-E1 — les refus', () => {
+	it('1/0 → le refus du registre, mot pour mot', () => {
+		expect(shown(run('\\frac{1}{0}', 'college'))).toBe('REFUS Division par zéro');
+	});
+
+	it('log(100) → refus qui nomme ce qui existe', () => {
+		expect(shown(run('\\log(100)', 'lycee'))).toMatch(/^REFUS .*ln/);
+		expect(run('\\log(100)', 'college').kind).toBe('refusal');
+	});
+
+	it('variations, latex → refus qui nomme ce qui existe', () => {
+		expect(shown(run('\\text{variations}\\,x^2', 'lycee'))).toMatch(/^REFUS .*factoriser/);
+		expect(shown(run('latex\\,x^2', 'lycee'))).toMatch(/^REFUS .*factoriser/);
+		expect(shown(run('\\text{latex}\\,x^2', 'college'))).toMatch(/^REFUS .*aide/);
+	});
+
+	it('collège : ln et exp n’y sont pas (décision 13)', () => {
+		expect(shown(run('\\ln(2)', 'college'))).toMatch(/^REFUS .*collège/);
+		expect(shown(run('\\exp(1)', 'college'))).toMatch(/^REFUS .*collège/);
+	});
+
+	it('une case vide du modèle → refus', () => {
+		expect(run('\\frac{\\placeholder{}}{2}', 'college').kind).toBe('refusal');
+	});
+});
+
+describe('aide', () => {
+	it('aide répond partout, et cite les commandes au lycée', () => {
+		const lycee = run('\\text{aide}', 'lycee');
+		expect(lycee.kind).toBe('help');
+		expect(lycee.kind === 'help' && lycee.lines.join(' ')).toContain('factoriser');
+		const college = run('\\text{aide}', 'college');
+		expect(college.kind === 'help' && college.lines.join(' ')).not.toContain('factoriser');
+	});
+});
+
+describe('K1-E2 — rien ne part vers le serveur', () => {
+	afterEach(() => vi.restoreAllMocks());
+
+	it('aucun appel réseau pendant un calcul', () => {
+		const fetchSpy = vi.spyOn(globalThis, 'fetch');
+		run('\\frac{3}{4}+\\frac{1}{6}', 'college');
+		run('\\text{factoriser}\\,x^2-1', 'lycee');
+		run('\\frac{1}{0}', 'college');
+		expect(fetchSpy).not.toHaveBeenCalled();
+	});
+});

@@ -1,0 +1,140 @@
+/**
+ * L'état de la calculatrice dans le navigateur (décision 25, K1-N1, K1-L3, K1-L4) :
+ * relu par Zod (données non fiables), historique borné, stockage refusé sans
+ * message ni exception.
+ */
+
+import { describe, expect, it } from 'vitest';
+import {
+	addLine,
+	clearLines,
+	emptyState,
+	loadState,
+	MAX_LINES,
+	saveState,
+	CALCULATOR_STORAGE_KEY,
+	type CalculsLine,
+	type CalculatorState
+} from '../storage';
+
+class MemoryStorage {
+	readonly items = new Map<string, string>();
+	getItem(key: string): string | null {
+		return this.items.get(key) ?? null;
+	}
+	setItem(key: string, value: string): void {
+		this.items.set(key, value);
+	}
+	removeItem(key: string): void {
+		this.items.delete(key);
+	}
+}
+
+const refusing = {
+	getItem(): string | null {
+		throw new Error('SecurityError');
+	},
+	setItem(): void {
+		throw new Error('QuotaExceededError');
+	},
+	removeItem(): void {
+		throw new Error('SecurityError');
+	}
+};
+
+function line(n: number): CalculsLine {
+	return { input: `${n}+1`, outcome: { kind: 'answer', exact: String(n + 1) } };
+}
+
+describe('K1-N1 — rouvrir la page rend le même état', () => {
+	it('préréglage, application, historique et Ans reviennent', () => {
+		const storage = new MemoryStorage();
+		let state: CalculatorState = { ...emptyState(), preset: 'lycee' };
+		state = addLine(state, 'lycee', line(1), '2');
+		state = {
+			...state,
+			calculators: { ...state.calculators, lycee: { ...state.calculators.lycee, app: 'calculs' } }
+		};
+		saveState(state, storage);
+		expect(loadState(storage)).toEqual(state);
+	});
+
+	it('première ouverture : aucun préréglage', () => {
+		expect(loadState(new MemoryStorage()).preset).toBeNull();
+	});
+
+	it('Collège et Lycée gardent chacun leur historique', () => {
+		let state = emptyState();
+		state = addLine(state, 'college', line(1), '2');
+		expect(state.calculators.lycee.lines).toEqual([]);
+		expect(state.calculators.college.lines).toHaveLength(1);
+	});
+});
+
+describe('K1-L3 — historique borné, « Tout effacer »', () => {
+	it('100 lignes au plus, la plus ancienne s’en va', () => {
+		let state = emptyState();
+		for (let n = 0; n < MAX_LINES + 5; n++) state = addLine(state, 'college', line(n), null);
+		const lines = state.calculators.college.lines;
+		expect(lines).toHaveLength(MAX_LINES);
+		expect(lines[0].input).toBe('5+1');
+		expect(lines.at(-1)?.input).toBe(`${MAX_LINES + 4}+1`);
+	});
+
+	it('Tout effacer vide l’historique et Ans', () => {
+		let state = addLine(emptyState(), 'college', line(1), '2');
+		state = clearLines(state, 'college');
+		expect(state.calculators.college.lines).toEqual([]);
+		expect(state.calculators.college.ans).toBeNull();
+	});
+});
+
+describe('K1-L4 — stockage refusé, plein ou abîmé', () => {
+	it('stockage refusé : état neuf, sans exception', () => {
+		expect(loadState(refusing)).toEqual(emptyState());
+		expect(() => saveState(emptyState(), refusing)).not.toThrow();
+	});
+
+	it('pas de stockage du tout', () => {
+		expect(loadState(null)).toEqual(emptyState());
+		expect(() => saveState(emptyState(), null)).not.toThrow();
+	});
+
+	it('JSON illisible ou forme inattendue : état neuf', () => {
+		const storage = new MemoryStorage();
+		storage.setItem(CALCULATOR_STORAGE_KEY, '{pas du json');
+		expect(loadState(storage)).toEqual(emptyState());
+		storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify({ preset: 'université' }));
+		expect(loadState(storage)).toEqual(emptyState());
+	});
+
+	it('une formule hors liste blanche est écartée, le reste revient', () => {
+		const storage = new MemoryStorage();
+		const state = addLine(emptyState(), 'college', line(1), '2');
+		const stored = JSON.parse(JSON.stringify(state)) as {
+			calculators: { college: { lines: { outcome: { exact: string } }[] } };
+		};
+		stored.calculators.college.lines.push({
+			input: '1',
+			outcome: { kind: 'answer', exact: '\\href{javascript:alert(1)}{x}' }
+		} as never);
+		storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(stored));
+		const loaded = loadState(storage);
+		expect(loaded.calculators.college.lines).toHaveLength(1);
+		expect(loaded.calculators.college.lines[0]).toEqual(line(1));
+	});
+
+	it('trop de lignes rangées : les plus récentes seulement', () => {
+		const storage = new MemoryStorage();
+		const lines = Array.from({ length: MAX_LINES + 20 }, (_, n) => line(n));
+		const state = emptyState();
+		storage.setItem(
+			CALCULATOR_STORAGE_KEY,
+			JSON.stringify({
+				...state,
+				calculators: { ...state.calculators, college: { app: null, ans: null, lines } }
+			})
+		);
+		expect(loadState(storage).calculators.college.lines).toHaveLength(MAX_LINES);
+	});
+});
