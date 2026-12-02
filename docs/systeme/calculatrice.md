@@ -87,7 +87,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   modèle qui a déjà le réglage montre la case même en prod, pour ne pas le perdre en silence.
 - **Où le bouton apparaît** : prop `showCalculator` de `FlashCard` et `QuestionCard`, passée par
   les formes où l'élève répond — Flash-cards, Saisie, révision (SRS), évaluation
-  (`TestInteractive`) — et par les aperçus du prof (onglets Flash-card et Contrôle blanc,
+  (`TestInteractive` ; l'évaluation notée ne reçoit que la question publique : `toPublicQuestion`
+  y recopie le réglage relu par `readCalculatorOption`, préréglage et applications seuls,
+  `toDisplayInstance` le rend aux `options`) — et par les aperçus du prof (onglets Flash-card et Contrôle blanc,
   aperçu de l'éditeur). Jamais au verso (`hidden` quand la carte est retournée), ni dans les
   vignettes du catalogue, « En classe » ou les combats. Carte de cours dans `QuestionCard` : pas
   de bouton (son verso est dans la même carte).
