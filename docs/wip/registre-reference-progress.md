@@ -21,10 +21,12 @@ _Mis à jour le 2026-12-02, après #3610 (C4)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C5 — suites** : PHASE 0 ÉCRITE le 2026-12-02 (section « PR C5 —
-  phase 0 » en fin de journal), **À VALIDER par David** ; rien n'est codé. Après son accord :
-  tests rouges d'abord, puis le code. **C4 mergée (#3610)**, pas en prod (aucun `deploy:prod`
-  demandé).
+- **Prochaine action** : **PR C5 — suites** : phase 0 VALIDÉE le 2026-12-02 (sections « PR C5 —
+  phase 0 » et « Réponses de David » en fin de journal). À faire : tests rouges d'abord, puis le
+  code, revue `code-reviewer` Opus, PR. **C4 mergée (#3610)**, pas en prod.
+- **Tranché le 2026-12-02 (C5) — NE PAS reposer** : premier terme d'une récurrence = TOUTE
+  expression qui a une valeur (`3/2`, `sqrt(2)`, `a + 1`), une lettre sans valeur reste refusée ;
+  `.évaluer u en n=3` d'une récurrence répond le terme (31), comme `u(3)`.
 - **État après C4** : le registre remplace lui-même les noms dans l'argument d'une COMMANDE
   (`withContextArgument`, `mathAST/cli/core/context-arguments.ts`) ; le contexte porte `letters`
   et `refused` ; `substituteNames` et ses voisines ont quitté `calcul.ts`, `unreadyCitedIn` a
@@ -67,7 +69,7 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : la phase 0 de C5 (Q-C5-1, Q-C5-2, et les deux « dits »). **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
+- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
   Les listes « Changé sans demande » et « Vus, non touchés » de la section PR C3 lui ont été
   dites le 2026-12-02, après le merge.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
@@ -4525,7 +4527,7 @@ parseur (« « [ » inattendu ici »).
 - `.variations h` tapée écrit `f'(x) = …` (le bouton, lui, écrit `h'(x)`).
 - `.intégrer g de 0 à c` avec `c = b + 1` : `1/3 b³ + b² + b + 1/3`, développé (suite de Q-C4-5).
 
-## PR C5 — phase 0 : suites (rang de départ, premier terme, termes d'une récurrence, `u_3`) (2026-12-02, À VALIDER par David)
+## PR C5 — phase 0 : suites (rang de départ, premier terme, termes d'une récurrence, `u_3`) (2026-12-02, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c5`, branche `feat/registre-reference-c5`. Rien n'est codé.
 
@@ -4650,3 +4652,14 @@ données d'élèves.
   un par un, comme u(5). » (reco) ; (b) laisser.
 - **Dits, sans question** : `u(u(1))` d'une récurrence calculera (511) au lieu d'une erreur ;
   `pnpm math` garde « Les suites récurrentes : pas encore » jusqu'à l'étape D.
+
+### Réponses de David (2026-12-02) — NE PAS reposer
+
+- **Q-C5-1** — « n'importe quelle expression devrait être acceptée » : le premier terme d'une
+  récurrence est toute expression qui a une valeur (`3/2`, `1/3`, `sqrt(2)`, `a + 1` qui suit a),
+  gardée exacte. La règle S1 d'octobre (« un nombre ou le nom d'une valeur ») est levée. Dit sans
+  objection : une lettre sans valeur (`u(0) = z`) reste refusée.
+- **Q-C5-2** — « u(3) c'est comme f(3) » : ni (a) ni (b) ; `.évaluer u en n=3` d'une récurrence
+  répond le terme (31), comme pour une suite explicite (« oui »). Les autres commandes gardent
+  le refus des récurrences.
+- Dits sans objection : `u(u(1))` calculera ; `pnpm math` garde « pas encore » jusqu'à l'étape D.
