@@ -1,0 +1,146 @@
+{
+	"id": "4cd360af-e223-4f83-8848-1453c8c29f5e",
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Cours : la limite d'une suite récurrente vérifie ℓ = f(ℓ)",
+	"description": "Question de cours : uₙ₊₁ = f(uₙ) convergente et f continue, la limite vérifie ℓ = f(ℓ)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_{n+1}=f(u_n)$, où $f$ est continue sur un intervalle $I$ qui contient tous les termes $u_n$. Si $(u_n)$ converge vers un réel $\\ell$ de $I$, alors :\n\n```choix\n- $f(\\ell)=\\ell$\n- $f(\\ell)=0$\n- $\\ell=u_0$\n- $f(\\ell)=u_0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_{n+1}$ tend vers $\\ell$ ; et comme $f$ est continue en $\\ell$, $f(u_n)$ tend vers $f(\\ell)$. Par unicité de la limite, $f(\\ell)=\\ell$."
+				]
+			},
+			"hint": "Passe à la limite des deux côtés de $u_{n+1}=f(u_n)$ : $u_{n+1}$ et $u_n$ ont la même limite."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0={{u}}$ et $u_{n+1}=0{,}5u_n+{{b}}$. On admet qu\\'elle converge vers un réel $\\ell$. La fonction $x\\mapsto0{,}5x+{{b}}$ est continue sur $\\mathbb{R}$. Quelle équation vérifie $\\ell$ ?\n\n```choix\n- $\\ell=0{,}5\\ell+{{b}}$\n- $0{,}5\\ell+{{b}}=0$\n- $\\ell=0{,}5\\times{{u}}+{{b}}$\n- $\\ell={{b}}$\n```",
+			"variables": [
+				{
+					"name": "u",
+					"expression": "1..9"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["u != b"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On passe à la limite dans $u_{n+1}=0{,}5u_n+{{b}}$ : $u_{n+1}$ tend vers $\\ell$, et $0{,}5u_n+{{b}}$ tend vers $0{,}5\\ell+{{b}}$. Donc $\\ell=0{,}5\\ell+{{b}}$."
+				]
+			},
+			"hint": "Passe à la limite des deux côtés de $u_{n+1}=f(u_n)$ : $u_{n+1}$ et $u_n$ ont la même limite."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(ℓ) = ℓ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : f(ℓ) = 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℓ = u₀",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(ℓ) = u₀",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "ℓ = 0,5ℓ + b",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"b": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : = 0",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"b": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : u₁",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"b": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ℓ = b",
+			"variationIndex": 1,
+			"variables": {
+				"u": "2",
+				"b": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

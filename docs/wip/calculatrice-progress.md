@@ -5,20 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3615 (refus des suites mergé)._
+_Mis à jour le 2026-12-02, après #3618 (K4, Hasard, mergée)._
 
-- **État** : K0 à K3 mergées (#3605, #3606, #3608, #3611, #3614) ; #3615 : une seule phrase de
-  refus pour variables, fonctions et suites, `u(0) = 3` refusé (§ « Après C5 »). Tout est
-  MASQUÉ en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : **K4 (Hasard, collège)**, décidé par David (« je te suis »,
-  2026-12-02) ; comportements K4-* déjà dans la phase 0 ; worktree neuf
-  `ubumaths-wt-calculatrice-k4`, tests d'abord. Puis K5 (tracé). Téléphone à l'horizontale
-  (clavier replié au départ) : décidé, à faire avec K4 ou à part.
+- **État** : K0 à K4 et #3615 mergées. Aucun worktree ouvert.
+- **Prochaine action** : K5 (tracé), dans un worktree neuf `ubumaths-wt-calculatrice-k5`
+  (`feat/calculatrice-k5`) ; ensuite le téléphone à l'horizontale.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3) au prochain serveur de test.
-- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
-  partagé avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-- **Worktree / branche** : aucun (celui de #3615 retiré par `pr:merger`).
+  barre repliée de K3) ; avis sur les choix K4 faits sans question (fréquences décimales, pas %).
+- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
+  avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+  Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port).
+- **Worktree / branche** : aucun (K4 retiré après merge).
 
 ---
 
@@ -799,6 +796,34 @@ des nombres). Laissés, sans cas réel : `f(2) + 1 = 5` répond encore « faux �
 ligne est lu), `f(2) < 5` répond « Comparaison non évaluable » (seul `=` est visé) ; à reprendre
 avec K7 / K10.
 
+### K4 — écriture (2026-12-02, branche `feat/calculatrice-k4`)
+
+- **Logique** : `calculator/hasard.ts` — `drawBetween` (bornes comprises, ≤ 10⁹), `flipCoin`,
+  `simulate` (dé, pièce, somme de deux dés, urne avec remise ; 1 à 100 000 répétitions ;
+  fréquence de chaque issue relevée en 500 points au plus), `formatFrequency` (exacte jusqu'à
+  quatre décimales, sinon `≈`). Réglages gardés tels que tapés (`HasardSettings`, textes).
+  24 tests (`hasard.test.ts`), dont 10 000 répétitions < 1 s et « aucune probabilité » (le
+  résultat n'a que effectifs et fréquences observées).
+- **Graphique** : `buildRunningFrequencyScene` (`simulation-scene.ts`), même scène « selon n » que
+  `.fréquence` de l'Atelier, dont la droite de référence devient **facultative** (`reference?`,
+  `StatChart` et la sortie Typst la sautent si absente). Graduation du bord droit (« 10 000 »)
+  alignée à droite au lieu d'être coupée : profite aussi à l'Atelier.
+- **Écran** : `HasardApp.svelte`, deux parties l'une sous l'autre (« Tirer au hasard »,
+  « Simuler »), sans onglets ; toucher une issue du tableau fait suivre sa fréquence.
+  Branchée dans la page publique (réglages dans le `localStorage`, champ `hasard`, Zod, abîmés →
+  ceux de départ) et dans une question (état local). `READY_APPS` : Calculs et Hasard.
+- **Choix faits sans question** (dans le cadre de la décision 17) : fréquences en écriture
+  décimale (pas en %), cohérentes avec l'axe du graphique de 0 à 1 ; urne : huit couleurs au
+  plus, 0 à 1000 boules, nom libre ; `simuler` tapé dans Calculs (décision 22) → « Les
+  simulations se font dans l'application Hasard. » (le registre ne simule qu'avec des listes
+  nommées) ; la dernière simulation et les tirages ne sont pas gardés au rechargement, les
+  réglages oui ; aucune copie vers le champ réponse depuis Hasard (la barre repliée montre
+  toujours la dernière ligne de Calculs).
+- **Vu à l'écran** (Playwright Chromium, 1280 px et iPhone 13 en 390 px) : dé, pièce, entier,
+  somme de deux dés sur 10 000 (≈ 50 ms, « 7 » suivie), urne 3 / 2 sur 100 ; aucune erreur de
+  console. Corrigé après coup : `main li` impose 1rem (`app.css`, `!important`) → le dernier
+  tirage passe dans un `span` pour être en gros.
+
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.
@@ -850,3 +875,15 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
 
 **Déjà dans Chiphre** : le simulateur Upsilon (`/upsilon`, `iframe`) ; les guides calculatrices
 (NumWorks pilote, masqués en prod) ; le simulateur NumWorks compilé (`extern/numworks-epsilon`).
+
+### K4 — corrigés de la revue (2026-12-02)
+
+- Bloquant : `readWholeNumber` lisait les espaces par une classe avec une espace fine littérale
+  (`no-irregular-whitespace`) → `/\s/g`, qui couvre l'espace fine insécable.
+- Fréquence non nulle sous 0,00005 : `< 0,0001` au lieu de `≈ 0` (3 tests de plus).
+- `aria-live` : retiré du tableau et de la liste des tirages ; deux zones cachées et courtes (le
+  dernier tirage, relu par `{#key}` même s'il est égal ; « Simulation faite : … »).
+- Panneau de question : `h2` caché « Hasard » avant les `h3` de `HasardApp`.
+- `new Array(n).fill` → `Array.from` (unicorn) dans `hasard.ts`.
+- Graduation du bord droit vue dans l'Atelier (`.fréquence L M 1000`, Chromium) : « 1000 » tient
+  dans le cadre, alignée à droite ; aucune erreur de console.

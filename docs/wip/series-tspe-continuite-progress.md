@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, composition validée, phase 0 du lot proposée._
+_Mis à jour le 2026-12-02, après #3617._
 
-- **État** : découpage et composition validés ; phase 0 du lot (34 modèles) proposée ; page à cocher de la composition publiée : https://claude.ai/artifact/EfvMcJYjFaWw7ehmkWLRTD (verdicts dans la collection `verdicts`).
-- **Prochaine action** : après validation 3, worktree `series-tspe-continuite`, JSON du lot, simulation, essai local.
-- **En attente de David** : validation de la phase 0 du lot.
-- **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 diffusion tant qu'une classe ne le prend pas). La page à cocher est tirée des JSON du dépôt, pas de la prod.
-- **Worktree / branche** : pas encore.
+- **État** : 34 brouillons T_SPE en prod (ids commités) ; #3617 mergée (JSON + migration de rangement `20261202215447`) ; `security-auditor` sans finding bloquant ; CI verte.
+- **Prochaine action** : `db:migrate` fait par David, vérifié en prod (34 rangés, 34 tags, 34 brouillons) ; après la relecture dans `/dev/modeles` (`?point=TSPE-425` etc.), puis `publier-lot`, puis fichier des séries `scripts/series/chapitres/T_SPE-continuite.json` (nouveau worktree).
+- **En attente de David** : relecture validée (« je valide ») ; `publier-lot.ts --publier` sur les 2 dossiers (simulation : 16 + 18 passent).
+- **Pièges en cours** : modèle de chapitre sans chapitre de classe lié. f(x + y) = f(x) + f(y) exclu des séries (1c4204c4 non touché).
+- **Worktree / branche** : aucun (retiré au merge) ; le prochain pour le fichier des séries.
 
 ## Chapitre (prod, lecture seule, 2026-12-02)
 
@@ -158,7 +158,20 @@ d'écriture mathématique, ses erreurs prévues. Question d'accès : personne ne
 
 Bilans : un modèle publié par notion, choisis à la composition du fichier des séries.
 
+## Lot des modèles : écriture (2026-12-02)
+
+- Générateurs `docs/wip/questions/series-tspe-continuite-{a,b}.py` → `scripts/questions/tspe-series-continuite-{a,b}/` : 16 (A–E) + 18 (F–K) = **34** modèles, tous `T_SPE`.
+- Écarts à la phase 0 : B3 a une 3e variation (courbe lisse) pour que les propositions ne se devinent pas ; C1 note `c` le réel de raccord (`a` reste le paramètre) ; H2 a une 2e variation $\mathrm{e}^x - x = k$ (0 ou 2 solutions : $\mathrm{e}^x + x$ en donne toujours 1) ; I1 a une 2e variation (0 ou 2 solutions) ; G4 : l'étape « k entre les images » s'appuie sur la monotonie, pour un ordre unique.
+- Vérifié : simulation 16 + 18 verts ; `question:specs` toutes vertes ; créés en base locale (copie des fichiers) et aperçus rendus pour les 34, 0 erreur de console.
+- Corrigé à l'aperçu : le tableau de J1 (7 colonnes) cachait le changement de signe sur petit téléphone → tableau vertical.
+- Pièges : `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») → ±1 écartés des tirages ; fraction non simplifiée ou « 3,0 » = « forme non optimale » ; cocher une partie des bonnes réponses = « forme non optimale ».
+
 ## Journal
 
 - 2026-12-02 : chapitre retrouvé, points relevés, découpage proposé puis validé ; inventaire ;
   composition publiée en page à cocher.
+- 2026-12-02 : phase 0 validée ; 34 modèles écrits, simulés, essayés en local.
+- 2026-12-02 : David a créé les 34 brouillons en prod (vérifié : 34 `draft`, `T_SPE`) ; migration de rangement générée, test d'intégration vert.
+- 2026-12-02 : #3617 mergée (34 modèles + migration de rangement) ; `db:migrate` à lancer par David.
+- 2026-12-02 : `db:migrate` lancé par David ; vérifié en prod : 34 rangés, 34 tags, 34 brouillons.
+- 2026-12-02 : relecture validée par David dans la conversation ; simulation de `publier-lot` : 16 + 18 passent.

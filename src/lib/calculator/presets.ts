@@ -43,8 +43,8 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 	resoudre: 'Résoudre'
 };
 
-/** Les applications déjà construites (K1 : Calculs seule ; les autres suivent, K4 à K12). */
-export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs']);
+/** Les applications déjà construites (K1 : Calculs, K4 : Hasard ; les autres suivent, K5 à K12). */
+export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs', 'hasard']);
 
 /**
  * Les commandes en mots qui n'ont pas d'application à elles (décision 22,
@@ -69,9 +69,15 @@ const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
 	['stats', ['statistiques']],
 	['ajustement', ['statistiques']],
 	['binomiale', ['probabilites']],
-	['géométrique', ['probabilites']],
-	['simuler', ['hasard']]
+	['géométrique', ['probabilites']]
 ]);
+
+/**
+ * `simuler` (décision 22) : le tirage reste à l'application Hasard (décision
+ * 17) ; le registre ne simule qu'avec des listes nommées, que la calculatrice
+ * n'a pas. Tapée dans Calculs, la commande renvoie vers Hasard.
+ */
+export const SIMULATE_COMMAND = 'simuler';
 
 /** Toujours là. */
 export const HELP_COMMAND = 'aide';

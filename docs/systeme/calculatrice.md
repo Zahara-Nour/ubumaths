@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1)
+## Ce qui est là (K1, puis Hasard en K4)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -116,7 +116,38 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
 
+## Hasard (K4, collège)
+
+- **Où** : `hasard.ts` (tirages, simulation, refus), `HasardApp.svelte` (écran). Le tirage reste
+  à la calculatrice : rien ne passe par le registre (décision 17). `simuler` tapé dans Calculs
+  au collège renvoie vers l'application (« Les simulations se font dans l'application Hasard. ») ;
+  le registre ne simule qu'avec des listes nommées.
+- **Tirer au hasard** : un entier entre a et b, bornes comprises (au plus 10⁹ en valeur absolue) ;
+  « Lancer un dé », « Lancer une pièce ». Les huit derniers tirages restent à l'écran, le plus
+  récent en gros, avec leur origine (« dé », « entre 1 et 6 »).
+- **Simuler** : un dé, une pièce, la somme de deux dés (issues 2 à 12), une urne (8 couleurs au
+  plus, 0 à 1000 boules chacune, **tirages avec remise**). Répétitions : 10, 100, 1000, 10 000
+  ou tapées, de 1 à 100 000 (au-delà, refus qui dit la borne ; 10 000 en ≈ 50 ms). Résultat :
+  tableau issue / effectif / fréquence (exacte jusqu'à quatre décimales, sinon `≈` arrondie ;
+  une issue sortie mais trop rarement pour l'arrondi : `< 0,0001`, jamais `≈ 0`), ligne Total ; toucher une issue fait suivre sa fréquence au fil des répétitions
+  (`buildRunningFrequencyScene` de `ubumark/utils/simulation-scene.ts`, 500 points au plus,
+  cadre de 0 à 1, dessiné par `StatChart`).
+- ⚠️ **Aucune probabilité théorique** : ni dans le tableau, ni sur le graphique (la scène
+  « selon n » a une droite de référence **facultative**, absente ici).
+- **Réglages** (expérience, n, urne, a et b) gardés **tels que tapés** : page publique dans le
+  `localStorage` (champ `hasard` de l'état du préréglage, textes bornés à 20 caractères, relus
+  par Zod, abîmés → ceux de départ) ; question : le temps qu'on y est. Les tirages et la dernière
+  simulation ne sont pas gardés.
+- **Lecteur d'écran** : deux zones `aria-live` courtes et cachées, le dernier tirage seul
+  (relu même s'il est égal au précédent) et une phrase « Simulation faite : … » ; le tableau et la
+  liste des tirages ne sont pas annoncés en bloc.
+- Refus d'une phrase (K4-E1) : bornes non entières, a > b, n nul ou non entier, urne vide, couleur
+  sans nom, deux couleurs du même nom, nombre de boules non entier.
+
 ## Pièges
+
+- `main li` et `main p` ont leur taille de texte imposée (`app.css`, `!important`) : une
+  taille propre va sur un `span` ou un `div` (dernier tirage de Hasard).
 
 - Une écriture hors de la liste blanche de `isSafeLatex` (`\unit{…}`, `\placeholder{}`) fait
   tomber sa ligne du stockage à la relecture.

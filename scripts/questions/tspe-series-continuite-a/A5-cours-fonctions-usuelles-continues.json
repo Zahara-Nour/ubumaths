@@ -1,0 +1,145 @@
+{
+	"id": "3eb307ff-8dfa-42fb-91de-9d5934a89287",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Cours : fonctions usuelles continues sur ℝ",
+	"description": "Question de cours : reconnaître les fonctions usuelles continues sur ℝ",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Coche chaque fonction qui est continue sur $\\mathbb{R}$.\n\n```choix\nplusieurs: oui\n- $x\\mapsto x^3-2x+1$\n- $x\\mapsto\\mathrm{e}^x$\n- $x\\mapsto|x|$\n- $x\\mapsto\\dfrac{1}{x}$\n- $x\\mapsto\\sqrt{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;1;2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les polynômes, la fonction exponentielle et la valeur absolue sont continues sur $\\mathbb{R}$.",
+					"$x\\mapsto\\dfrac{1}{x}$ n\\'est pas définie en $0$ et $x\\mapsto\\sqrt{x}$ ne l\\'est pas pour $x<0$ : elles ne sont pas continues sur $\\mathbb{R}$ (elles le sont sur leur ensemble de définition)."
+				]
+			},
+			"hint": "Pour chaque fonction, demande-toi d'abord si elle est définie en tout réel, puis si sa courbe se trace sans lever le crayon."
+		},
+		{
+			"statement": "Coche chaque fonction qui est continue sur $\\mathbb{R}$.\n\n```choix\nplusieurs: oui\n- $x\\mapsto\\dfrac{1}{x^2+1}$\n- $x\\mapsto\\dfrac{1}{x-2}$\n- $x\\mapsto\\mathrm{e}^{-x}$\n- $x\\mapsto\\sqrt{x-1}$\n- $x\\mapsto|x-3|$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0;2;4"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x^2+1$ ne s\\'annule jamais : $x\\mapsto\\dfrac{1}{x^2+1}$ est continue sur $\\mathbb{R}$, comme $x\\mapsto\\mathrm{e}^{-x}$ et $x\\mapsto|x-3|$.",
+					"$x\\mapsto\\dfrac{1}{x-2}$ n\\'est pas définie en $2$, et $x\\mapsto\\sqrt{x-1}$ ne l\\'est pas pour $x<1$."
+				]
+			},
+			"hint": "Pour chaque fonction, demande-toi d'abord si elle est définie en tout réel, puis si sa courbe se trace sans lever le crayon."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les trois continues",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : inverse cochée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : racine carrée cochée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : valeur absolue oubliée, inverse cochée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1;3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Incomplet : valeur absolue oubliée",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0;1"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		},
+		{
+			"description": "les trois continues",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;2;4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : 1/(x − 2) cochée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : √(x − 1) cochée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : tout coché",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0;1;2;3;4"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Incomplet : quotient oublié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2;4"],
+			"expected": {
+				"status": "unoptimal_form"
+			}
+		}
+	]
+}

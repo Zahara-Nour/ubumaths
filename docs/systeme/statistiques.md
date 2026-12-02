@@ -137,7 +137,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `échantillons` comme les autres lois. Tests : `statistics/__tests__/simulation-normale.test.ts`,
   `ubumark/__tests__/stat-chart/simulation-laws.test.ts`.
 - `simulateCounts` (effectifs par valeur), `simulateDraws` (tirages bruts),
-  `simulateRunningMean` / `simulateLawRunningMean` (loi des grands nombres),
+  `simulateRunningMean` / `simulateLawRunningMean` (loi des grands nombres ; la scène
+  `MeanScene` de `stat-chart-scene.ts` a une droite y = E(X) **facultative** : absente pour la
+  fréquence observée de l'application Hasard de la calculatrice, qui n'affiche aucune
+  probabilité théorique, [calculatrice.md](calculatrice.md)),
   `simulateSamples` / `simulateLawSamples` (N échantillons de taille n, nombre de moyennes à
   au plus 2σ/√n de μ). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
   courante, 1 000 × 1 000 pour les échantillons). Les nombres des messages sont groupés par

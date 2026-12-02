@@ -501,8 +501,11 @@ export interface MeanScene extends SceneCommon {
 	xTicks: SceneTick[];
 	/** Graduations verticales, de `yMin` à `yMax` */
 	ticks: SceneTick[];
-	/** La droite y = E(X), en pointillés */
-	reference: { value: number; label: string };
+	/**
+	 * La droite y = E(X), en pointillés ; absente pour la fréquence observée de
+	 * la calculatrice (décision 17 : aucune probabilité théorique affichée)
+	 */
+	reference?: { value: number; label: string };
 	axisTitles: { x: string; y: string };
 	color: CourbeColor;
 }
