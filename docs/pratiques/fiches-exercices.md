@@ -90,6 +90,13 @@ sujet B `768f765c` (3 exercices chacun : question de cours, étude d'une fonctio
 vide — bloc `courbe` sans fonction —, expression à partir de deux images) — `create-evaluation-fonctions-affines-2nde.ts`,
 sources dans `data/fiches/eval-fonctions-affines-2nde/`. ⚠️ `sur [a ; b]` met des points aux bouts d'une droite : ne pas l'utiliser.
 
+Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
+technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
+avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
+`create-continuite-tspe.ts`, sources dans `data/fiches/continuite-tspe/` (`CONVENTIONS.md` compris).
+Premier script qui **range** fiches et exercices dans l'arbre (§ 2.5). La continuité sur un
+intervalle est admise (hors programme) ; dichotomie et prolongement en « Pour aller plus loin ».
+
 **Sources d'une fiche : sous `data/fiches/<sujet>/`, jamais dans le scratchpad ni sous `docs/`.** Le
 scratchpad disparaît avec la session (les dossiers des fiches de 1re spé et de Seconde sont perdus) ;
 sous `docs/`, le prettier du pre-commit réécrit les listes ubumark (« 1. a. … » sur une ligne).
@@ -159,6 +166,11 @@ Les illustrations citées par leur URL du bucket (pas encore envoyées) sont pri
 `<dossier>/images/` par leur nom de fichier et copiées sous `<dossier>/virtual/images/`
 (`scripts/fiches/images-locales.ts`) ; une image citée absente du dossier est signalée (⛔).
 
+`generic.txt` est lu : chaque exercice reçoit ses lettres déclarées comme fonctions, comme en base
+(`B'(x)` d'un exercice qui déclare B ne s'affiche plus « Unexpected token »). Le détecteur de débords
+ignore l'en-tête pleine largeur de la 1re page jusqu'à 180 pt (bandeau CORRECTION, titre et filet
+du corrigé descendent à ~174 pt ; à 150 pt, le filet sortait en faux débord).
+
 Puis **relire les pages**. Les détecteurs ne voient pas : une chaîne d'égalités fausse, un vecteur
 minuscule, une ligne justifiée étirée par du code, un renvoi « question 3.a » alors que l'affichage
 numérote a) 1), un identifiant Python passé en italique. Chacun de ces défauts a été trouvé à l'œil.
@@ -192,6 +204,17 @@ plus sur `exercises`. Les scripts `create-*.ts` d'avant le 2026-11-25 ne se copi
   (colonne obligatoire) ;
 - lire le contenu d'une fiche : la jointure `WORKSHEET_LINE_VERSION` (comme
   `scripts/fiches/regen-depuis-base.ts`).
+
+⚠️ **Rangement dans l'arbre** (ADR 0019, 0041) : depuis `create-continuite-tspe.ts`, le script
+pose la **catégorie** de chaque fiche et sa **notion** par `prepareClassification` puis
+`applyClassification` (`src/lib/server/worksheets/worksheet-classification.ts`, titre composé
+« Continuité · Entraînement technique », `custom_title` faux), et range chaque exercice dans
+`exercise_classifications` (champ `subnotion` du `plan.json`, résolu par nom sous la notion ;
+`null` = la notion seule). Les noms de l'arbre s'écrivent avec l'apostrophe droite (« encadrement
+d'une solution ») : le script s'arrête en simulation si un nom n'est pas trouvé. Un nœud
+**archivé** refuse tout rangement (« lecture graphique », archivée le 2026-10-10, est devenue une
+étiquette) : le script ne lit que les nœuds non archivés. Les scripts
+antérieurs ne rangent rien : les fiches restaient à ranger à la main.
 
 ### 2.6 Vérifier ce qui est en base
 
