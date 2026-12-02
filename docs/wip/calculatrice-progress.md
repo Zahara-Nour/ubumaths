@@ -5,21 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, phase 0 écrite, en attente de David._
+_Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
 
 - **État** : 32 décisions prises ; **phase 0 écrite** (§ « Phase 0 », découpage K1 à K12,
   comportements de K1 à K6) ; rien n'est codé.
-- **Prochaine action** : après la réponse de David, ranger ses réponses sous la phase 0, puis
-  (si Q1 = a) K1 dans un worktree `ubumaths-wt-calculatrice` depuis `origin/main`, tests d'abord.
-- **En attente de David** : Q1 (commencer K1 à K6 maintenant), Q2 (page masquée en prod pendant
-  la construction), Q3 et Q4 tranchées — § « Phase 0 › Questions à David ».
+- **Prochaine action** : K0 (valeur approchée pleine précision + unité d'angle dans le contexte,
+  additif) puis K1, dans le worktree `ubumaths-wt-calculatrice`, tests d'abord.
+- **En attente de David** : rien (Q1 à Q7 tranchées) ; K0 pas commencé.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
   des objets se transmet à cette session (son journal, § « Message de la session calc »).
   Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
   `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k0` (rien de commité).
 
 ---
 
@@ -474,7 +473,7 @@ dépend.
   publique, comme une vraie calculatrice qu'on garde dans son sac (reco : décision 9, « elle
   rouvre là où l'élève l'a laissée ») ; (b) non : une calculatrice neuve à chaque question.
 
-### Réponses de David (2026-12-02, en partie)
+### Réponses de David (2026-12-02)
 
 - **Q3** : « c'est l'auteur du modèle qui décide si on peut utiliser la calculatrice » → le bouton
   suit le modèle partout où il apparaît (cartes flash comprises), sans autre condition ; la copie
@@ -484,7 +483,81 @@ dépend.
   **Q4 bis** (« ok pour tes nouvelles recommandations ») : chaque question a sa calculatrice
   neuve ; rien ne passe d'une question à la suivante (un `f` laissé fausserait la suivante).
   L'état d'une question reste le temps qu'on y est (la barre repliée la rouvre telle quelle).
-- Q1, Q2 : sans réponse.
+- **Q1** et **Q2** (« oui aux deux ») : K1 à K6 commencent tout de suite ; page `/calculatrice`
+  et case du prof masquées en prod jusqu'à ce que David les ouvre après essai.
+
+### Sonde du registre pour K1 (2026-12-02, `executeTyped` sans contexte, test jetable supprimé)
+
+`3/4 + 1/6` → `11/12`, décimal `0,9167` (≈) · `2 + 3` → `5` (=) · `√34` → `√34`, `5,8310` ·
+`−2^2` → `−4` · `cos(60)` → `cos(60)`, `−0,9524` (radians) · `cos(60°)` → `1/2` · `ln(e^2)` →
+`2` · `2^40` → `1099511627776` · `1/0` → refus « Division par zéro » · `√(−1)` → `√−1` répondu,
+sans refus · `ln(0)` → `ln(0)` répondu, sans refus · `log(100)` → `2` (le log décimal existe au
+registre) · `.factor`, `.solve`, `.diff` : réponses attendues.
+
+Trois écarts avec les décisions :
+
+- **Q5 — Chiffres de la valeur approchée.** Le registre arrondit à 4 décimales pour tous
+  (`5,8310`, règle Q3 de `registre-reference`) ; la décision 14 montre `√34 ≈ 5,830952` et la 23
+  dit 7 chiffres significatifs. La calculatrice ne peut pas refaire le calcul elle-même (D1).
+- **Q6 — Les degrés.** Le registre lit `cos(60)` en radians, toujours ; seul `cos(60°)` est en
+  degrés. L'Atelier fait pareil (son réglage « Angles » ne touche que les mesures de figure). Le
+  contexte de calcul ne porte pas d'unité d'angle. Or la calculatrice du collège est en degrés
+  (décisions 13, 23) et celle du lycée a DEG / RAD.
+- **Vus** : `√(−1)` et `ln(0)` répondus tels quels au lieu d'être refusés (« pas de valeur
+  réelle ») → écart à inscrire au registre des écarts, la calculatrice montre la réponse du
+  registre. `log(100)` : la calculatrice le refuse elle-même (décision 13), sans toucher au
+  registre.
+
+### Réponses de David à Q5 et Q6 (2026-12-02)
+
+- **Q5** : « le registre calcule toujours la valeur approchée avec le plus de décimales possible,
+  c'est l'outil qui s'adapte aussi ».
+- **Q6** : « je suis ta reco » → (a), le contexte de calcul porte l'unité d'angle ; l'Atelier ne
+  change pas.
+- Transmis à `registre-reference` (dixième message, 2026-12-02).
+
+### K0 — le registre pour la calculatrice (phase 0, 2026-12-02)
+
+Une PR avant K1, branche `feat/calculatrice-k0`, **additive** pour ne pas croiser la C2 de
+`registre-reference` : rien ne change pour l'Atelier, `pnpm math` ni le corpus. Retirer l'arrondi
+à 4 décimales du registre (l'Atelier arrondit alors lui-même) revient à `registre-reference`,
+quand elle le jugera bon.
+
+- **K0-N1** Le registre rend, à côté de `decimal`, la valeur approchée à pleine précision (15
+  chiffres significatifs, calculés sur la fraction exacte quand il y en a une) et si elle est
+  exacte : `√34` → `5,83095189484530` (≈) ; `1/4` → `0,25` (=) ; `1/3` → `0,333333333333333`
+  (≈) ; `2^40` → `1099511627776` (=) ; `0,3^1000` → mantisse de 15 chiffres × 10⁻⁵²³.
+- **K0-N2** Contexte en degrés : `cos(60)` → `1/2` ; `sin(30) + 1` → `3/2` ; `tan(45)` → `1` ;
+  `cos(1)` → `≈ 0,999847695156391` ; `cos(60°)` inchangé.
+- **K0-N3** Réciproques en degrés : `arccos(1/2)` → `60`, `arctan(1)` → `45` (Q7).
+- **K0-L1** Sans unité donnée : radians, comme aujourd'hui (corpus et suites de l'Atelier verts).
+- **K0-L2** En radians, `cos(60°)` reste en degrés (décision 23).
+- **K0-L3** Les commandes (`résoudre cos(x) = 1/2`) ne lisent pas encore l'unité : K0 ne touche
+  que les lignes de calcul. Les commandes en degrés viendront avec Résoudre (K9).
+- **K0-E1** Les refus du registre, inchangés (`tan(90)` en degrés → refus comme `tan(π/2)`).
+- Revue : `code-reviewer` en Opus (mathAST).
+
+**Réponse de `registre-reference` (2026-12-02)** : K0 additive ne gêne pas C2. C2 (pas encore
+mergée) ajoute à `CalculationContext` un champ OBLIGATOIRE `names` (tous les noms pris et leur
+genre) : mettre `angleUnit?` en fin d'interface, ajouter `names` aux contextes faits à la main
+dans les tests après son merge. Dans `web-repl-engine.ts`, C2 touche `withContext` (champ privé
+`this.context`) et un bloc juste avant « Les suites : u(n+1) = … » ; pas `decimalFields` ni
+`approximation.ts`. Pour la décision 32 (K7) : `readDefinitionLine(ligne, noms)` rend
+`definition = { name, parameter?, body }` sans ranger ; `planDefinition(mémoire, définition,
+'text')` rend `existing` (l'objet qui serait remplacé) et `replacementNote` ; `storeDefinition`
+range — « Remplacer f ? » se pose entre les deux. Règle de David côté C2 : la forme du membre de
+gauche décide ; `f(x,y) = …` refusé. Elle reprendra plus tard le retrait de l'arrondi (corpus
+compris) ; elle n'inscrit pas les écarts √(−1) et ln(0) sans demande de David.
+
+**Q7 — tranchée (« a », 2026-12-02)**, après une première réponse « en radians » de David
+(« quand on utilise arccos, c'est qu'on sait manipuler les radians ») et l'objection : en 3e et en
+2de on calcule un angle de triangle en degrés avec arccos (`Â = arccos(0,6) ≈ 53,13°`), avant les
+radians (1re spé). Donc les réciproques suivent l'étiquette DEG / RAD : collège toujours en
+degrés (`arccos(0,6)` → `≈ 53,13010`) ; lycée en radians au départ (`≈ 0,9272952`), en degrés
+après la bascule. La réponse est un nombre, sans `°`.
+
+**Écarts inscrits** (« inscris les écarts ») : **V168** (`√(−1)` recopiée) et **V169** (`ln(0)`,
+`ln(−2)` recopiés), au registre comme dans l'Atelier (vérifié par `runInput`).
 
 ## Choix à faire (un par un, avec David)
 
