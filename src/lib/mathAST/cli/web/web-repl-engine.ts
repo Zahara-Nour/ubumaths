@@ -137,6 +137,7 @@ import { tidy } from '../../tidy';
 // faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
+import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { namedDerivative } from '../core/derivative-name';
 import {
 	conditionsLeft,
@@ -709,6 +710,12 @@ export class WebReplEngine {
 			return this.executeCommand(trimmedInput);
 		}
 
+		// `f(5)` avec f sur [0 ; 2] : hors de l'ensemble de la fonction, pas d'image (PR C6a)
+		if (this.context?.sets !== undefined) {
+			const outside = outsideSetRefusal(setLookupOf(this.context), trimmedInput);
+			if (outside !== null) return refusedResult(outside);
+		}
+
 		// Check for inline assignment syntax: "x := 5" or "x <- 5"
 		// Supports both := (CAS-style) and <- (R/algo-style)
 		const assignmentMatch = trimmedInput.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(:=|<-)\s*(.+)$/);
@@ -921,7 +928,12 @@ export class WebReplEngine {
 			};
 		}
 		if (read?.reads === 'unreadable') return refusedResult(UNREADABLE_ARGUMENT);
+		if (read?.reads === 'answer') return { success: true, output: read.text };
 		if (read !== null) {
+			// `.domain f(x+1)` : le domaine, croisé avec l'ensemble des fonctions citées (Q-C6-2)
+			if (command.name === 'domain' && read.study !== null) {
+				this.evalState.studiedSet = read.study.domain;
+			}
 			const executed = this.executeReadCommand(command, cmdName, read.text);
 			// Un refus qui propose une commande la cite telle que tapée : `.évaluer f en …`,
 			// pas `.évaluer ax en …`

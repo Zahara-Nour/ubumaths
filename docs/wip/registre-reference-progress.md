@@ -22,14 +22,13 @@ _Mis à jour le 2026-12-02, après #3613 (C5), phase 0 de C6 proposée._
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **PR C6 — « sur », fonctions par morceaux, réciproque** : la phase 0
-  est écrite (section « PR C6 — phase 0 », fin du journal), sonde faite, **rien n'est codé**.
-  Dès la réponse de David aux quatre questions (Q-C6-1 à Q-C6-4) : tests rouges, code, revue
-  `code-reviewer` Opus. **C4 (#3610) et C5 (#3613) ne sont pas en prod** (aucun `deploy:prod`
+  est validée (section « PR C6 — phase 0 », fin du journal). En cours : **C6a** (« sur » et
+  morceaux) — tests rouges, code, revue `code-reviewer` Opus ; puis C6b (réciproque). **C4 (#3610) et C5 (#3613) ne sont pas en prod** (aucun `deploy:prod`
   demandé).
-- **En attente de David (2026-12-02)** : Q-C6-1 (`.évaluer g en x=3` d'une fonction par
-  morceaux), Q-C6-2 (`.domaine f(x+1)` avec f « sur »), Q-C6-3 (`f(x) = x^2 si x > 0`), Q-C6-4
-  (une PR ou deux). Sondé à l'ouverture du worktree : `.résoudre u(n) > π` répond juste
-  (`n ≥ 2` pour `2n+1`, quatre lectures, cinq suites) — rien à inscrire.
+- **Phase 0 de C6 validée le 2026-12-02 (« je valide ») — NE PAS reposer** : Q-C6-1 (a)
+  `.évaluer g en x=3` répond 9 ; Q-C6-2 (a) `.domaine f(x+1)` tient compte de l'ensemble choisi ;
+  Q-C6-3 (a) `si` refusé d'une phrase (« Écris « pour » ») ; Q-C6-4 (a) DEUX PR : **C6a** « sur »
+  et morceaux, puis **C6b** réciproque. **En attente de David** : rien.
 - **Dit à David le 2026-12-02 (après #3613), pas des questions** : les listes « Écarts à la
   phase 0 » et « Vus, non touchés » de la section « PR C5 — suites ». **Dit à la session
   « calc » le même jour** (message entre sessions) : une ligne `u(n+1) = …` est rendue par la
@@ -4760,7 +4759,7 @@ Branche `feat/registre-reference-c5`. Phase 0 validée le jour même (section pr
 - `u(n+1) = u'(n)` crée une carte prête ; `u = 3` sur une récurrence change sa relation.
 - `u(1000)` d'une récurrence en fractions affiche un nombre de 400 chiffres (exact, antérieur).
 
-## PR C6 — phase 0 : « sur », fonctions par morceaux, réciproque (2026-12-02, EN ATTENTE de David)
+## PR C6 — phase 0 : « sur », fonctions par morceaux, réciproque (2026-12-02, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c6`, branche `feat/registre-reference-c6`. Rien n'est codé.
 
@@ -4936,6 +4935,16 @@ après ». Revue : `code-reviewer` en Opus (mathAST, gros diff). Pas de données
 - **Dits, sans question** : `pnpm math` gagne `p^{-1}(5)` mais garde « pas encore » pour
   « sur » et les morceaux jusqu'à l'étape D ; `p^{-1}'(2)` deviendra un refus ; la résolution
   d'une fonction par morceaux s'écrira `S = {2}` en texte (l'écran ne change pas).
+
+### Réponses de David (2026-12-02 : « je valide ») — NE PAS reposer
+
+- **Q-C6-1** (a) : `.évaluer g en x=3` d'une fonction par morceaux répond 9, comme `g(3)`.
+- **Q-C6-2** (a) : `.domaine` d'une expression qui cite f tient compte de son ensemble choisi
+  (`.domaine f(x+1)` → `D = [-1 ; +∞[`).
+- **Q-C6-3** (a) : `f(x) = x^2 si x > 0` → refus « Écris « pour » : f(x) = x^2 pour x > 0. ».
+- **Q-C6-4** (a) : deux PR, C6a (« sur » et morceaux) puis C6b (réciproque).
+- Dits sans objection : `pnpm math` et « pas encore » jusqu'à l'étape D ; `p^{-1}'(2)` refusé ;
+  `S = {2}` en texte pour les morceaux.
 
 ### Vus, non touchés, à dire à David (antérieurs)
 

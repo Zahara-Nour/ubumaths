@@ -20,7 +20,11 @@ import type { AtelierObject } from './types';
 import { awaitsFunction } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
-import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
+import type {
+	CalculationContext,
+	FunctionSet,
+	PiecewiseFunction
+} from '#lib/mathAST/cli/core/calculation-context.ts';
 import type { RecurrenceSequence } from '#lib/mathAST/cli/core/eval-state.ts';
 import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
@@ -35,9 +39,15 @@ import {
 import { radiansInTrigonometry } from './angle-radians';
 import { derivativeOf, reciprocalOf } from './names';
 import { INTERNAL_LETTER, typedLetterOf } from './letter';
-import { astOf, readNumber, referencesOf, type Provenance } from './parse';
+import { astOf, readingMode, readNumber, referencesOf, type Provenance } from './parse';
 import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
-import { outsideIntervalRefusal } from './interval';
+import {
+	intervalDomainOf,
+	outsideIntervalRefusal,
+	pieceDomainsOf,
+	piecesNamesOf
+} from './interval';
+import { piecesOf } from './piecewise';
 import { perfStats, perfSwitches } from './perf-switches';
 import { transformAST } from '#lib/mathAST/visitor.ts';
 import { indexedNameOf } from '#lib/mathAST/common/indexed-names.ts';
@@ -162,8 +172,8 @@ function derivable(memory: ObjectMemory): AtelierObject[] {
  * `{ x si x<2, … }`, que le parseur maison ne relit pas — d'où l'ARBRE substitué.
  *
  * Depuis la PR C5 : les récurrences (le registre itère leurs termes) et le
- * premier rang des suites. N'y entrent pas encore (PR suivantes de l'étape C) :
- * les listes, les ensembles « sur ».
+ * premier rang des suites ; depuis la PR C6a : les ensembles « sur ». N'y entrent pas
+ * encore (PR suivantes de l'étape C) : les listes.
  *
  * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
  * Calcul et les cartes le demandent à chaque ligne.
@@ -200,6 +210,8 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	const refused = refusedOf(memory);
 	const recurrences = recurrencesOf(memory);
 	const firstRanks = firstRanksOf(memory);
+	const sets = setsOf(memory);
+	const piecewise = piecewiseOf(memory);
 	const context: CalculationContext = {
 		values,
 		functions,
@@ -208,7 +220,9 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		...(letters.size > 0 && { letters }),
 		...(refused.size > 0 && { refused }),
 		...(recurrences.size > 0 && { recurrences }),
-		...(firstRanks.size > 0 && { firstRanks })
+		...(firstRanks.size > 0 && { firstRanks }),
+		...(sets.size > 0 && { sets }),
+		...(piecewise.size > 0 && { piecewise })
 	};
 	contexts.set(memory, { mark, context });
 	return context;
@@ -261,6 +275,99 @@ function recurrencesOf(memory: ObjectMemory): Map<string, RecurrenceSequence> {
 		recurrences.set(object.name, { body: body.ast, firstIndex, firstTerm });
 	}
 	return recurrences;
+}
+
+/**
+ * L'ensemble de définition des fonctions qui en ont un, pour le contexte (PR C6a) :
+ * écrit après « sur » ou « pour », hérité des fonctions citées, borne lue avec les
+ * valeurs du moment (`intervalDomainOf`). Les cartes `f'` et `f^-1` y sont sous
+ * leur nom.
+ */
+function setsOf(memory: ObjectMemory): Map<string, FunctionSet> {
+	const sets = new Map<string, FunctionSet>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function') continue;
+		const domain = intervalDomainOf(object);
+		if (domain === null) continue;
+		sets.set(object.name, {
+			domain,
+			origin: object.interval === undefined ? 'inherited' : 'chosen',
+			conditions: object.inheritedConditions ?? [],
+			ready: object.status === 'ok'
+		});
+	}
+	return sets;
+}
+
+/**
+ * Les fonctions par morceaux, et celles qui en citent une (`g(x) = f(x) + 1`),
+ * pour le contexte (PR C6a). `f'` compte pour f. Prête et écrite par morceaux :
+ * ses morceaux, chacun avec sa formule en x et son ensemble (les valeurs des
+ * conditions sont celles du moment) ; en attente : ce qu'elle attend.
+ */
+function piecewiseOf(memory: ObjectMemory): Map<string, PiecewiseFunction> {
+	const found = new Map<string, PiecewiseFunction>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function' || object.status === 'error') continue;
+		const name = object.name.replace(/['′]+$/, '');
+		if (found.has(name)) continue;
+		const provenance = object.provenance ?? 'url';
+		const ready = object.status === 'ok';
+		if (piecesOf(object.definition, readingMode(provenance)) === null) {
+			const substituted = substitutedAstOf(memory, object.name);
+			if (substituted.ok && hasPiecewise(substituted.ast))
+				found.set(name, { itself: false, ready });
+			continue;
+		}
+		if (object.status === 'pending') {
+			const missing = (object.missing ?? []).map((reference) => reference.name);
+			const waiting =
+				missing.length === 0
+					? `${name} est en attente : elle se calculera quand ce qu'elle cite existera.`
+					: `${name} attend ${missing.join(', ')} : définis ${missing.length === 1 ? 'cette valeur' : 'ces valeurs'} d'abord (par exemple ${missing[0]} = 2).`;
+			found.set(name, { itself: true, ready, waiting });
+			continue;
+		}
+		const pieces = ready ? piecesInX(memory, object.name, object.definition, provenance) : null;
+		found.set(name, { itself: true, ready, ...(pieces !== null && { pieces }) });
+	}
+	return found;
+}
+
+/** Chaque morceau d'une fonction par morceaux prête : sa formule en x, son ensemble ; `null` s'il ne se lit pas. */
+function piecesInX(
+	memory: ObjectMemory,
+	name: string,
+	definition: string,
+	provenance: Provenance
+): NonNullable<PiecewiseFunction['pieces']> | null {
+	// Les valeurs citées par les conditions (`x < k`) : celles du moment
+	const names = piecesNamesOf(definition, provenance);
+	const values = new Map<string, MathNode>();
+	for (const cited of names) {
+		if (memory.get(cited)?.kind !== 'value') return null;
+		const value = substitutedAstOf(memory, cited);
+		if (!value.ok) return null;
+		values.set(cited, value.ast);
+	}
+	const domains = pieceDomainsOf(definition, provenance, names.length === 0 ? undefined : values);
+	const substituted = substitutedAstOf(memory, name);
+	if (domains === null || !substituted.ok || substituted.ast.type !== 'piecewise') return null;
+	const ast = substituted.ast;
+	if (ast.pieces.length !== domains.pieces.length) return null;
+	const pieces = ast.pieces.map((piece, i) => ({ value: piece.value, domain: domains.pieces[i] }));
+	if (ast.otherwise !== undefined && domains.otherwise !== null) {
+		pieces.push({ value: ast.otherwise, domain: domains.otherwise });
+	}
+	return pieces;
+}
+
+/** L'arbre contient-il un nœud par morceaux ? */
+function hasPiecewise(node: unknown): boolean {
+	if (node === null || typeof node !== 'object') return false;
+	if (Array.isArray(node)) return node.some(hasPiecewise);
+	if ((node as MathNode).type === 'piecewise') return true;
+	return Object.values(node).some(hasPiecewise);
 }
 
 /** Le premier rang des suites explicites prêtes qui ne commencent pas à 0, pour le contexte (PR C5). */

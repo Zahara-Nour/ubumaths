@@ -59,23 +59,13 @@ import {
 } from './piecewise-refusals';
 import { piecewiseEquationOf, solvePiecewiseEquation } from './piecewise-solve';
 import {
-	chosenDomainAnswer,
-	citedIntervalDomain,
-	composedMessage,
 	intervalDomainOf,
-	intervalText,
 	ONLY_FUNCTIONS,
 	outsideIntervalMessage,
-	outsideIntervalRefusal,
-	segmentOutsideRefusal,
-	splitInterval,
-	valueOutsideRefusal
+	splitInterval
 } from './interval';
-import { containsValue, intersect, isEmpty } from '#lib/mathAST/domain/algebra.ts';
+import { containsValue } from '#lib/mathAST/domain/algebra.ts';
 import { formatInterval } from '#lib/mathAST/domain/format.ts';
-import type { Domain } from '#lib/mathAST/domain/types.ts';
-import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student-domain.ts';
-import { UNREADABLE_STUDY_DOMAIN } from '#lib/mathAST/domain/study.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import {
 	approximateDigitsOf,
@@ -227,7 +217,7 @@ import { expandExpression, type ExpandMode } from './expand';
 import { integrateRefusalSteps, integrateSteps } from './integrate-steps';
 import { typedAngleWriting } from './steps-angles';
 import { calculationSteps, evaluateSteps } from './evaluate-steps';
-import { domainLine } from './domain-steps';
+import { domainLine, domainLineWithin } from './domain-steps';
 import { limitCommand } from './limit';
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
@@ -1100,15 +1090,11 @@ function naturalReadingRefusal(atelier: Atelier, reading: NaturalReading): CalcR
  * dans la mémoire — les deux temps du module commun (`object-memory/definition.ts`),
  * enchaînés : un objet redéfini est toujours remplacé — puis l'habiller pour la
  * ligne de Calcul (grandeur écrite naturellement, tracé d'office, notes).
- *
- * @param interval - L'ensemble écrit après « sur » (`f(x) = x^2 sur [0;+∞[`),
- *   ou `null` : une définition retapée sans « sur » retire l'intervalle (I6).
  */
 function storedDefinition(
 	session: CalcSession,
 	line: DefinitionLine,
-	provenance: Provenance,
-	interval: string | null = null
+	provenance: Provenance
 ): CalcResult {
 	const { atelier } = session;
 	const { name, parameter } = line;
@@ -1132,7 +1118,7 @@ function storedDefinition(
 		notes = reading.notes;
 	}
 
-	const planned = planDefinition(atelier, { ...line, body }, provenance, interval);
+	const planned = planDefinition(atelier, { ...line, body }, provenance);
 	if (!planned.ok) return { kind: 'refus', message: planned.message };
 	const stored = storeDefinition(atelier, planned.plan);
 	if (!stored.ok) return { kind: 'refus', message: stored.message };
@@ -1905,22 +1891,24 @@ function runEngineCommand(
 		rawArgument,
 		calculationContextOf(session.atelier.memory),
 		{
+			label: `.${known.french}`,
 			prepare: (part) => prepared(session, part),
+			// `f⁻¹` : l'ensemble de départ de la réciproque, lu par l'Atelier (jusqu'à la PR C6b)
+			cited: (typed, variable, others) =>
+				citedReciprocalInterval(session.atelier.memory, typed, variable, others),
 			...(options?.onReals === true && { onReals: true })
 		}
 	);
-	if (read.reads === 'refusal') return { kind: 'refus', message: read.message };
+	if (read.reads === 'refusal') {
+		return { kind: 'refus', message: read.message, ...notesOf(read.note ?? null) };
+	}
 	if (read.reads === 'unreadable') return { kind: 'refus', message: UNREADABLE_COMMAND };
+	// Décision a : `.domaine f` d'une fonction définie sur un intervalle, ou par morceaux
+	if (read.reads === 'answer') return { kind: 'commande', input, output: read.text };
 	// Une commande de séries (`.stats L`) : le registre n'y remplace rien, les listes si
 	const argument =
 		inRadians(read.args === null ? listValuesIn(session, read.text) : read.args.expression) ??
 		UNREADABLE_COMMAND;
-	// Décision a : `.domaine f` d'une fonction définie sur un intervalle
-	const chosenDomain =
-		name === 'domain'
-			? chosenDomainAnswer((n) => session.atelier.get(n), typedArgument, argument)
-			: null;
-	if (chosenDomain !== null) return { kind: 'commande', input, output: chosenDomain };
 	// ⚠️ **Certaines commandes ne vont PAS au moteur.** Il ne les connaît pas
 	// et répondrait « Unknown command », en anglais (ou, pour `factor` et
 	// `expand`, l'Atelier appelle le même calcul que le registre et y ajoute ses
@@ -1973,14 +1961,6 @@ function runEngineCommand(
 	// x pour une fonction de l'atelier, sinon devinée (x présent → x ; une seule
 	// lettre → elle ; plusieurs sans x → refus). Le registre a récrit la formule
 	// dans la lettre de la fonction (`context-arguments.ts`)
-	// `.évaluer` : la lettre des fonctions citées est celle de la valeur tapée
-	// (`en t=2`) ; à plusieurs lettres (E6), celle qui porte leur nom
-	const evalAssignment =
-		typedArgs === null
-			? null
-			: typedArgs.assignments.length === 1
-				? typedArgs.assignments[0]
-				: (typedArgs.assignments.find((a) => a.name === (read.letter ?? INTERNAL_LETTER)) ?? null);
 	let finalArgs = args;
 	const letterNote = read.note;
 	if (finalArgs !== null && finalArgs.variable === null && name !== 'eval' && name !== 'equiv') {
@@ -1996,61 +1976,10 @@ function runEngineCommand(
 			if (guessed.variable !== 'x') finalArgs = { ...finalArgs, variable: guessed.variable };
 		}
 	}
-	// Lot 2 de l'intervalle : `.résoudre` et `.variations` travaillent sur
-	// l'ensemble des fonctions citées (`f(x) = x^2 sur [0;+∞[`), croisé avec
-	// un `dans` tapé ; le moteur le reçoit par ce mot
-	// L'ensemble des fonctions citées : `.résoudre` et `.variations` y travaillent
-	// (lot 2), `.intégrer` et `.évaluer` refusent ce qui en sort (décision b)
-	const cited =
-		(name === 'solve' || name === 'variations' || name === 'integrate' || name === 'eval') &&
-		typedArgs !== null &&
-		finalArgs !== null
-			? citedReciprocalInterval(
-					session.atelier.memory,
-					typedArgs.expression,
-					(name === 'eval' ? evalAssignment?.name : finalArgs.variable) ?? INTERNAL_LETTER,
-					(typed) =>
-						citedIntervalDomain(
-							(n) => session.atelier.get(n),
-							typed,
-							(name === 'eval' ? evalAssignment?.name : finalArgs?.variable) ?? INTERNAL_LETTER
-						)
-				)
-			: null;
-	if (cited?.kind === 'composed') {
-		return { kind: 'refus', message: composedMessage(cited), ...notesOf(letterNote) };
-	}
-	const get = (n: string) => session.atelier.get(n);
-	const outsideRefusal =
-		cited === null || typedArgs === null
-			? null
-			: name === 'eval' && evalAssignment !== null
-				? valueOutsideRefusal(get, cited, evalAssignment.value)
-				: name === 'integrate' && typedArgs.bounds !== null
-					? segmentOutsideRefusal(get, cited, typedArgs.bounds.lower, typedArgs.bounds.upper)
-					: null;
-	if (outsideRefusal !== null) {
-		return { kind: 'refus', message: outsideRefusal, ...notesOf(letterNote) };
-	}
-	let studied: Domain | null = null;
-	if (cited !== null && finalArgs !== null && (name === 'solve' || name === 'variations')) {
-		const typedWithin =
-			finalArgs.interval === null
-				? null
-				: parseStudentDomain(finalArgs.interval, finalArgs.variable ?? INTERNAL_LETTER);
-		if (typedWithin !== null && !typedWithin.success) {
-			return { kind: 'refus', message: UNREADABLE_STUDY_DOMAIN, ...notesOf(letterNote) };
-		}
-		studied = typedWithin === null ? cited.domain : intersect(typedWithin.domain, cited.domain);
-		if (isEmpty(studied)) {
-			return {
-				kind: 'refus',
-				message: `Aucun nombre de ${finalArgs.interval ?? ''} n'est dans l'ensemble de définition de ${cited.name}, ${intervalText(cited.domain)}.`,
-				...notesOf(letterNote)
-			};
-		}
-		finalArgs = { ...finalArgs, interval: formatInterval(studied) };
-	}
+	// L'ensemble des fonctions citées (`f(x) = x^2 sur [0;+∞[`) : le registre l'a lu
+	// avec l'argument (PR C6a) — `.résoudre` et `.variations` y travaillent, le
+	// `dans` est déjà dans `finalArgs`
+	const studied = read.study?.domain ?? null;
 	const commandArgument = finalArgs === null ? argument : writeCommandArguments(finalArgs);
 	// `.résoudre` reçoit les degrés tels quels : le registre les lit (valeur
 	// remarquable calculée, angle quelconque gardé — registre-reference, PR 2c)
@@ -2263,7 +2192,7 @@ function runEngineCommand(
 						? finalArgs.expression
 						: `${finalArgs.expression} ; ${finalArgs.variable}`,
 					studied ?? undefined,
-					cited?.kind === 'restricted' ? cited.conditions : []
+					read.study?.conditions ?? []
 				)
 			: null;
 	if (solved !== null) {
@@ -2406,7 +2335,12 @@ function runEngineCommand(
 	// elles concluent, par valeur, le domaine du moteur (`domain-steps.ts`).
 	// Les refus (`DOMAIN_UNRESOLVED`) sont sortis plus haut, inchangés.
 	if (name === 'domain' && result.success && result.ast !== undefined) {
-		const line = domainLine(result.ast, finalArgs?.variable ?? DEFAULT_VARIABLE);
+		const variable = finalArgs?.variable ?? DEFAULT_VARIABLE;
+		// L'ensemble choisi des fonctions citées compte (`.domaine f(x+1)`, Q-C6-2)
+		const line =
+			studied === null
+				? domainLine(result.ast, variable)
+				: domainLineWithin(result.ast, variable, studied);
 		if (line !== null) {
 			return {
 				kind: 'commande',
@@ -3243,7 +3177,11 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
 	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f
 	// existants est une question
-	const definition = readDefinitionLine(input, calculationContextOf(session.atelier.memory));
+	const definition = readDefinitionLine(
+		input,
+		calculationContextOf(session.atelier.memory),
+		readingMode(provenance)
+	);
 	if (definition?.reads === 'refusal') return { kind: 'refus', message: definition.message };
 	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
 	if (definition?.reads === 'first-term') {
@@ -3269,20 +3207,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 				return kindKeptRefusal(name, existingObject.kind);
 			}
 		}
-		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part (`interval.ts`)
-		const { body, written } = splitInterval(typedBody, readingMode(provenance));
-		// Le type rangé ne change pas : `a = x^2 sur [0;1]` sur une valeur `a` perdait « sur » en silence
-		const existingKind = session.atelier.get(name)?.kind;
-		if (
-			written !== null &&
-			(definedKindOf(parameter, body) !== 'function' ||
-				(existingKind !== undefined && existingKind !== 'function'))
-		) {
-			return { kind: 'refus', message: ONLY_FUNCTIONS };
-		}
-		// I4 aussi dans une définition : `a = f(5)` avec f sur [0 ; 2]
-		const outsideInDefinition = outsideIntervalRefusal((n) => session.atelier.get(n), body);
-		if (outsideInDefinition !== null) return { kind: 'refus', message: outsideInDefinition };
+		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part par la lecture commune
+		// (`line.set`), le rangement refuse ce qui n'est pas une fonction (PR C6a)
+		const body = typedBody;
 		const commaList = parameter === undefined ? commaListRefusal(name, body) : null;
 		if (commaList !== null) return { kind: 'refus', message: commaList };
 		const bracketed = parameter === undefined ? bracketedListRefusal(name, body) : null;
@@ -3293,7 +3220,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		// `A = (1 ; 2)` : le refus d'une saisie (#983), pas un objet en erreur
 		const typed = coupleOrSetRefusal(body);
 		if (typed !== null) return { kind: 'refus', message: typed };
-		return storedDefinition(session, { ...definition.line, body }, provenance, written);
+		return storedDefinition(session, definition.line, provenance);
 	}
 
 	// Lot 2, L4 : une mesure dans un calcul (`AM`, `aire(A, B, C)`, `2AE + 1`) est
@@ -3340,10 +3267,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// moteur, elle rendait « Unexpected token: ' » — un message de parseur.
 	const blocked = derivativeOfUnusable(session, input);
 	if (blocked !== null) return { kind: 'refus', message: blocked };
-
-	// I4 : `f(5)` avec f sur [0 ; 2] se refuse, le moteur ne connaît pas l'ensemble
-	const outside = outsideIntervalRefusal((n) => session.atelier.get(n), input);
-	if (outside !== null) return { kind: 'refus', message: outside };
 
 	const citedList = listCitedAsNumber(session.atelier, input);
 	if (citedList !== null) return { kind: 'refus', message: citedList };

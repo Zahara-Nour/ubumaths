@@ -20,6 +20,8 @@
  * @module mathAST/cli/core/definition-line
  */
 
+import { intervalWord, type ReadingMode } from './interval-words';
+import { piecesOf } from './written-pieces';
 import {
 	isFirstIndex,
 	readFirstTermClause,
@@ -39,8 +41,17 @@ export interface DefinitionLine {
 	readonly name: string;
 	/** La lettre entre parenthèses : `x` de `f(x) = …`, `n` de `u(n) = …` ; absente pour `a = …`. */
 	readonly parameter?: string;
-	/** Le membre de droite, tel que tapé (sans « avec u(0) = 3 » pour une récurrence). */
+	/**
+	 * Le membre de droite, tel que tapé — sans « avec u(0) = 3 » pour une récurrence,
+	 * sans l'ensemble écrit après « sur » ou « pour » (`set`). Une écriture par
+	 * morceaux (`x pour x < 2 ; x^2 sinon`) y reste entière.
+	 */
 	readonly body: string;
+	/**
+	 * L'ensemble écrit après « sur » (`[0;+∞[`) ou la condition après « pour »
+	 * (`x > 0`), tels que tapés — PR C6a. Absent : la ligne n'en écrit pas.
+	 */
+	readonly set?: string;
 	/**
 	 * `u(n+1) = …` : la ligne définit une suite RÉCURRENTE (`parameter` vaut `n`,
 	 * `body` est la relation) ; `first`, son premier terme écrit sur la ligne
@@ -97,6 +108,12 @@ const RECURRENCE =
 const SEVERAL_VARIABLES =
 	/^\s*[A-Za-z](?:_\d+)?\s*(?:\\left)?\(\s*[A-Za-z]\s*(?:[,;]\s*[A-Za-z]\s*)+(?:\\right)?\)\s*=(?![=>])/;
 
+/**
+ * `x^2 si x > 0` : « si » suivi d'une comparaison, là où l'Atelier écrit « pour »
+ * (Q-C6-3, David, 2026-12-02). Sans ce refus, « si » se lisait s·i.
+ */
+const SI_CONDITION = /(?<![A-Za-z\\])si\s+[^;]*?(?:[<>≤≥≠]|\\(?:le|ge|ne)q?(?![A-Za-z]))/;
+
 export const SEVERAL_VARIABLES_MESSAGE =
 	'Les fonctions de plusieurs variables ne sont pas encore lues ici.';
 
@@ -108,6 +125,8 @@ export const SEVERAL_VARIABLES_MESSAGE =
  * Lire la ligne : elle définit, elle est refusée, ou — `null` — ce n'est pas une
  * définition (une question, un calcul).
  *
+ * @param mode - La saisie est du LaTeX (un champ de maths), ou à détecter (du texte) :
+ *   « sur » et « pour » ne s'y écrivent pas pareil (`interval-words.ts`).
  * @param known - Ce que l'appelant sait de ses objets : `names`, tous les noms pris et
  *   leur genre ; `values`, les valeurs PRÊTES (celles que le calcul lira).
  *   `f(a) = 4` quand `a` est une valeur prête et `f` une fonction : `f(a)` désigne un
@@ -115,7 +134,11 @@ export const SEVERAL_VARIABLES_MESSAGE =
  *   attente (le calcul la lirait comme une lettre libre), la ligne reste une
  *   définition : c'est le rangement qui refuse la lettre déjà prise.
  */
-export function readDefinitionLine(line: string, known: KnownNames): DefinitionReading | null {
+export function readDefinitionLine(
+	line: string,
+	known: KnownNames,
+	mode: ReadingMode = 'detect'
+): DefinitionReading | null {
 	if (SEVERAL_VARIABLES.test(line)) return { reads: 'refusal', message: SEVERAL_VARIABLES_MESSAGE };
 
 	// `u(n+1) = 0,5u(n) + 3 [avec u(0) = 3]` : une récurrence, son premier terme à la suite
@@ -124,9 +147,17 @@ export function readDefinitionLine(line: string, known: KnownNames): DefinitionR
 		const [, name, written] = recurrence;
 		const { relation, clause } = splitFirstTerm(written);
 		if (clause === null) {
+			// `u(n+1) = 2u(n) sur [0;5]` : l'ensemble est lu à part, le rangement le refuse
+			const word = intervalWord(relation, mode);
 			return {
 				reads: 'definition',
-				line: { name, parameter: 'n', body: relation, recurrence: {} }
+				line: {
+					name,
+					parameter: 'n',
+					body: word === null ? relation : word.before.trim(),
+					...(word !== null && { set: word.after.trim() }),
+					recurrence: {}
+				}
 			};
 		}
 		const first = readFirstTermClause(clause, name);
@@ -156,8 +187,25 @@ export function readDefinitionLine(line: string, known: KnownNames): DefinitionR
 		const named = known.names.get(name);
 		if (named === 'function' || named === 'sequence') return null;
 	}
+	// Une écriture par morceaux garde ses conditions ; sinon l'ensemble écrit après
+	// « sur » ou « pour » est lu à part (PR C6a)
+	const pieces = piecesOf(body, mode);
+	const word = pieces === null ? intervalWord(body, mode) : null;
+	if (pieces === null && word === null && SI_CONDITION.test(body)) {
+		const head = parameter === undefined ? name : `${name}(${parameter})`;
+		const letter = parameter ?? 'x';
+		return {
+			reads: 'refusal',
+			message: `Écris « pour » : ${head} = ${letter}^2 pour ${letter} > 0.`
+		};
+	}
 	return {
 		reads: 'definition',
-		line: { name, ...(parameter !== undefined && { parameter }), body }
+		line: {
+			name,
+			...(parameter !== undefined && { parameter }),
+			body: word === null ? body : word.before.trim(),
+			...(word !== null && { set: word.after.trim() })
+		}
 	};
 }

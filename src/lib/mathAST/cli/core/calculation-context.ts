@@ -7,16 +7,41 @@
  * recopiait dans le sac du registre — les valeurs, les fonctions et les suites
  * explicites PRÊTES. Il grossit ensuite famille par famille : les objets en
  * attente d'une valeur (PR C3), les récurrences et le premier rang des suites
- * (PR C5), puis ensembles « sur », morceaux…
+ * (PR C5), les ensembles « sur » (PR C6a), puis réciproques…
  *
  * @module mathAST/cli/core/calculation-context
  */
 
 import type { MathNode } from '../../types';
+import type { Domain } from '../../domain/types';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
 import type { RecurrenceSequence } from './eval-state';
+
+/** L'ensemble de définition d'une fonction de l'appelant, quand ce n'est pas son domaine naturel. */
+export interface FunctionSet {
+	/** L'ensemble : celui écrit après « sur » ou « pour », croisé avec l'ensemble hérité. */
+	readonly domain: Domain;
+	/** Écrit par l'élève (`chosen`), ou venu des fonctions que la définition cite (`inherited`). */
+	readonly origin: 'chosen' | 'inherited';
+	/** Hérité d'une composée (`g(x) = f(2x)`) : « 2x doit être dans [0 ; +∞[ ». */
+	readonly conditions: readonly string[];
+	/** La fonction est prête : `.domain f` répond la phrase de son ensemble. */
+	readonly ready: boolean;
+}
+
+/** Une fonction par morceaux de l'appelant, ou une fonction qui en cite une. */
+export interface PiecewiseFunction {
+	/** Écrite par morceaux elle-même ; `false` : elle cite une fonction par morceaux. */
+	readonly itself: boolean;
+	/** Prête : `.domain f` répond la réunion des conditions de ses morceaux. */
+	readonly ready: boolean;
+	/** En attente d'une valeur : la phrase qui dit ce qu'elle attend. */
+	readonly waiting?: string;
+	/** Prête et écrite par morceaux : chaque morceau, sa formule en x et son ensemble. */
+	readonly pieces?: readonly { readonly value: MathNode; readonly domain: Domain }[];
+}
 
 export interface CalculationContext {
 	/** Les valeurs prêtes, par nom : leur expression, les autres noms déjà remplacés. */
@@ -74,6 +99,20 @@ export interface CalculationContext {
 	 * de là. Absent : toutes commencent au rang 0.
 	 */
 	readonly firstRanks?: ReadonlyMap<string, number>;
+	/**
+	 * L'ensemble de définition des fonctions qui en ont un, par nom d'objet (`f`,
+	 * et les cartes `f'`, `f^-1`) — PR C6a : écrit après « sur » ou « pour », hérité
+	 * des fonctions citées, borne lue avec les valeurs du moment. Une image hors de
+	 * l'ensemble se refuse, `.solve` et `.variations` étudient dessus
+	 * (`context-sets.ts`). Absent : toutes sur leur domaine naturel.
+	 */
+	readonly sets?: ReadonlyMap<string, FunctionSet>;
+	/**
+	 * Les fonctions par morceaux, et celles qui en citent une, par nom (PR C6a) :
+	 * les commandes d'étude les refusent, `.solve` résout morceau par morceau
+	 * (`context-pieces.ts`). Leur formule est dans `functions`. Absent : aucune.
+	 */
+	readonly piecewise?: ReadonlyMap<string, PiecewiseFunction>;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`

@@ -20,7 +20,6 @@ import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
 import { readingMode } from '#lib/atelier/parse.ts';
-import { splitInterval } from '#lib/atelier/interval.ts';
 import { piecesOf } from '#lib/atelier/piecewise.ts';
 import { looksLikePoint } from '#lib/atelier/geometry.ts';
 import { readNaturalQuantities } from '#lib/atelier/natural-quantities.ts';
@@ -231,7 +230,7 @@ function defineStored(session: TerminalSession, line: DefinitionLine): string {
 
 	if (parameter === undefined && looksLikePoint(body)) return notYet('Les points');
 	if (piecesOf(body, mode) !== null) return notYet('Les fonctions par morceaux');
-	if (splitInterval(body, mode).written !== null) return notYet('Un ensemble après « sur »');
+	if (line.set !== undefined) return notYet('Un ensemble après « sur »');
 	if (parameter === undefined && body.includes(';')) return notYet('Les listes');
 	// `d = 5 km` : l'Atelier y lit une grandeur, pas cinq fois k fois m
 	if (parameter === undefined && readNaturalQuantities(body, memory.names).text !== body) {
