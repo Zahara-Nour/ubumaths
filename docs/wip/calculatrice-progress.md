@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 28._
+_Mis à jour le 2026-12-02, après la décision 29._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-huit choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-neuf choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : fonctions secondaires, rapprochement avec le clavier des réponses de la question, clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : rapprochement avec le clavier des réponses de la question, clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -256,6 +256,11 @@ l'Atelier, pour des maths bien écrites.
     son « = » (`résoudre ▢ = ▢`). Écartés : une grosse touche « = » qui calcule (deux touches « = »
     aux rôles différents, le piège de la décision 12) ; « = » au collège et ↵ au lycée (la touche
     changerait en 2de).
+29. **Fonctions secondaires : dans « Outils » seulement** (« a », 2026-12-02), écrites en clair,
+    ou tapées avec la complétion (`arcsin`, `<=` → ≤). Ni appui long, ni touche « 2nde » : aucun
+    chemin caché, aucune touche qui change de sens selon un mode (même raison que la décision 12).
+    Écartés : l'appui long en raccourci (invisible, déclenché par mégarde ; à retirer du clavier de
+    l'Atelier si on le reprend pour la calculatrice) ; la touche « 2nde » des Casio, TI, NumWorks.
 
 ## Choix à faire (un par un, avec David)
 
@@ -280,7 +285,7 @@ l'Atelier, pour des maths bien écrites.
    prof (données d'élèves, RGPD) ?
 10. ~~Le tracé~~ → décision 26. Ancien texte :
     **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
-11. **Le clavier virtuel** — organisation → décision 27 ; validation → décision 28 ; restent fonctions secondaires,
+11. **Le clavier virtuel** — organisation → décision 27 ; validation → décision 28 ; fonctions secondaires → décision 29 ; restent
     clavier des réponses, ordinateur. (Demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
