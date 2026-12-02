@@ -72,7 +72,7 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 
 ## 4. Livré (pour mémoire)
 
-Nombres des abscisses sous le cadre (ancien n° 116 : ` ```courbe ` avec `données:`, quand l'axe des abscisses coupe le cadre, ses nombres s'écrivent sous le cadre, l'axe reste à y = 0 ; automatique, sans mot ; courbes de fonctions inchangées) — branche `feat/outil-courbe-axes`, 2026-12-02, lot `courbe-axes`. Débouché : 2de évolutions 2-367.
+Nombres des abscisses sous le cadre (ancien n° 116 : ` ```courbe ` avec `données:`, quand l'axe des abscisses coupe le cadre, ses nombres s'écrivent sous le cadre, l'axe reste à y = 0 ; automatique, sans mot ; courbes de fonctions inchangées) — #3597, 2026-12-02, lot `courbe-axes`. Débouché : 2de évolutions 2-367.
 
 Second axe vertical (ancien n° 115 : ` ```courbe ` `droite: 0 ; 1000` et `données droite: (…) ; (…)`, titre `axes: … ; droite = …`, graduations de droite en face des lignes de la grille de gauche — refus au-delà de deux décimales —, chaque axe de la couleur de sa série, une couleur en fin de ligne de données ; dans ` ```courbe ` seulement, pas dans les blocs statistiques) — #3596, 2026-12-02, lot `courbe-axes`. Débouchés : 1re statistiques 5-096, 5-143 (S01-12).
 

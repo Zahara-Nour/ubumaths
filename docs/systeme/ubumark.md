@@ -758,7 +758,7 @@ ses traits restent à y = 0 (`scene.axes.xLabelsY`, ordonnée des nombres ; le 0
 le « O » reste à l'origine). Automatique, sans mot à écrire (Q4, 2026-12-02) ; les courbes de fonctions ne
 changent pas.
 
-**Second axe vertical** (outil 115, chantier [outil-courbe-axes](../wip/outil-courbe-axes-progress.md), 1re
+**Second axe vertical** (outil 115, chantier [outil-courbe-axes](../archive/wip/outil-courbe-axes-progress.md), 1re
 statistiques 5-096, 5-143) — `src/lib/ubumark/__tests__/courbe/courbe-second-axe.test.ts`, `Courbe.svelte.test.ts` :
 `droite: 0 ; 1000` (fenêtre de l'axe de droite, `spec.droite`) et `données droite: (…) ; (…)` (ou `donnees droite:`,
 seconde série, `spec.donneesDroite`, rouge par défaut, `COURBE_RIGHT_DATA_COLOR`) ; titre par `axes: … ; droite = …`

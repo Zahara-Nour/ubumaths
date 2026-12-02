@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils courbe-axes (115, puis 116)
 date: 2026-12-02
-status: 115 livré (#3596) ; 116 codé (automatique), PR à ouvrir
+status: clos — 115 livré (#3596), 116 livré (#3597)
 ---
 
 # Lot `courbe-axes` — outils 115 et 116
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, 116 codé, PR à ouvrir._
+_Mis à jour le 2026-12-02, après #3597._
 
-- **État** : 115 livré (#3596) ; 116 (nombres des abscisses sous le cadre, automatique avec `données:`) codé sur `feat/outil-courbe-axes`, tests verts, vu à l'écran et au PDF · **Prochaine action** : PR, CI, merge ; après le merge, sur `main` : ligne `courbe-axes` d'`outils-lots.md` à « fait (#3596, #N) », n° de PR dans le § 4 d'`outils-manquants.md` (aujourd'hui « branche `feat/outil-courbe-axes` »), status du journal, puis versement (lot fini) · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher · **Worktree / branche** : `../ubumaths-wt-outil-courbe-axes` / `feat/outil-courbe-axes`
+- **État** : lot clos, 115 (#3596) et 116 (#3597) livrés, journal versé aux archives · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Phase 0 — proposition (2026-12-02)
 
