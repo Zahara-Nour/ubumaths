@@ -43,12 +43,7 @@
 </script>
 
 <script lang="ts">
-	import {
-		COURBE_COLORS,
-		COURBE_DATA_COLOR,
-		type CourbeLabel,
-		type CourbeNode
-	} from '#lib/ubumark/types/courbe.ts';
+	import { COURBE_COLORS, type CourbeLabel, type CourbeNode } from '#lib/ubumark/types/courbe.ts';
 	import { namedColorScreen, namedColorTable } from '#lib/theme/named-colors.ts';
 	import {
 		buildCourbeScene,
@@ -91,6 +86,12 @@
 
 	/** Marge autour du cadre, en px, pour les étiquettes */
 	const PAD = COURBE_PAD;
+
+	/** Place à droite du cadre pour les graduations de l'axe de droite (outil 115), en px */
+	const RIGHT_AXIS_EXTRA = 44;
+
+	/** Début des nombres de l'axe de droite, en px après le cadre (au-delà de la flèche de l'axe x) */
+	const RIGHT_LABEL_OFFSET = 15;
 
 	/** Décalage des rangs u_k de l'escalier sous l'axe, en px (sous les graduations) */
 	const RANK_OFFSET = 26;
@@ -172,6 +173,9 @@
 	let width = $derived(scene?.pixelSize.width ?? 0);
 	let height = $derived(scene?.pixelSize.height ?? 0);
 	/** Place sous le cadre pour les rangs u_k quand l'axe des abscisses est en bas */
+	let rightExtra = $derived(scene?.rightAxis ? RIGHT_AXIS_EXTRA : 0);
+	/** Avec un axe de droite, l'axe de gauche prend la couleur de sa série ; sinon le trait ordinaire */
+	let leftAxisColor = $derived(scene?.rightAxis ? COLOR_VAR[scene.dataColor] : undefined);
 	let bottomExtra = $derived(
 		scene?.sequences.some((s) => (s.staircase?.termLabels.length ?? 0) > 0) ? RANK_OFFSET : 0
 	);
@@ -261,8 +265,8 @@
 		<svg
 			role="img"
 			aria-label={scene.ariaLabel}
-			viewBox="0 0 {width + 2 * PAD} {height + 2 * PAD + bottomExtra}"
-			style:max-width="{width + 2 * PAD}px"
+			viewBox="0 0 {width + 2 * PAD + rightExtra} {height + 2 * PAD + bottomExtra}"
+			style:max-width="{width + 2 * PAD + rightExtra}px"
 			class="courbe-svg"
 		>
 			<!-- Grille -->
@@ -292,6 +296,7 @@
 					y1={PAD + height}
 					x2={sx(scene.axes.yAxisX)}
 					y2={PAD - 8}
+					style:stroke={leftAxisColor}
 				/>
 				<polygon
 					points="{PAD + width + 12},{sy(scene.axes.xAxisY)} {PAD + width + 5},{sy(
@@ -302,8 +307,54 @@
 					points="{sx(scene.axes.yAxisX)},{PAD - 12} {sx(scene.axes.yAxisX) - 3.5},{PAD - 5} {sx(
 						scene.axes.yAxisX
 					) + 3.5},{PAD - 5}"
+					style:fill={leftAxisColor}
 				/>
 			</g>
+
+			<!-- Axe de droite (`droite:`, outil 115) : bord droit du cadre, couleur de sa série -->
+			{#if scene.rightAxis}
+				{@const right = scene.rightAxis}
+				{@const color = COLOR_VAR[right.color]}
+				<g class="courbe-axe-droite" aria-hidden="true">
+					<line
+						x1={PAD + width}
+						y1={PAD + height}
+						x2={PAD + width}
+						y2={PAD - 8}
+						style:stroke={color}
+					/>
+					<polygon
+						points="{PAD + width},{PAD - 12} {PAD + width - 3.5},{PAD - 5} {PAD +
+							width +
+							3.5},{PAD - 5}"
+						style:fill={color}
+					/>
+					{#each right.ticks as tick, i (i)}
+						<line
+							x1={PAD + width - 3}
+							y1={sy(tick.value)}
+							x2={PAD + width + 3}
+							y2={sy(tick.value)}
+							style:stroke={color}
+						/>
+						<text
+							x={PAD + width + RIGHT_LABEL_OFFSET}
+							y={sy(tick.value) + 3.5}
+							text-anchor="start"
+							style:fill={color}>{tick.label}</text
+						>
+					{/each}
+				</g>
+				{#if axisTitles?.droite}
+					<text
+						class="courbe-titre-axe"
+						x={PAD + width + rightExtra}
+						y={PAD - 13}
+						text-anchor="end"
+						style:fill={color}>{axisTitles.droite}</text
+					>
+				{/if}
+			{/if}
 
 			<!-- Titres des axes (`axes:`), au bout de chaque axe -->
 			{#if axisTitles?.x}
@@ -321,7 +372,8 @@
 					class="courbe-titre-axe"
 					x={sx(scene.axes.yAxisX) + (yAxisRight ? -8 : 8)}
 					y={PAD - 13}
-					text-anchor={yAxisRight ? 'end' : 'start'}>{axisTitles.y}</text
+					text-anchor={yAxisRight ? 'end' : 'start'}
+					style:fill={leftAxisColor}>{axisTitles.y}</text
 				>
 			{/if}
 
@@ -344,8 +396,14 @@
 						y1={sy(tick.value)}
 						x2={sx(scene.axes.yAxisX) + 3}
 						y2={sy(tick.value)}
+						style:stroke={leftAxisColor}
 					/>
-					<text x={sx(scene.axes.yAxisX) - 5} y={sy(tick.value) + 3.5} text-anchor="end">
+					<text
+						x={sx(scene.axes.yAxisX) - 5}
+						y={sy(tick.value) + 3.5}
+						text-anchor="end"
+						style:fill={leftAxisColor}
+					>
 						{tick.label}
 					</text>
 				{/each}
@@ -382,7 +440,7 @@
 				<polyline
 					class="courbe-donnees"
 					points={pointsAttr(poly)}
-					style:stroke={COLOR_VAR[COURBE_DATA_COLOR]}
+					style:stroke={COLOR_VAR[scene.dataColor]}
 				/>
 			{/each}
 			{#each scene.data.marks as p, i (i)}
@@ -391,9 +449,28 @@
 					cx={sx(p.x)}
 					cy={sy(p.y)}
 					r="3"
-					style:fill={COLOR_VAR[COURBE_DATA_COLOR]}
+					style:fill={COLOR_VAR[scene.dataColor]}
 				/>
 			{/each}
+			{#if scene.rightAxis}
+				{@const right = scene.rightAxis}
+				{#each right.polylines as poly, i (i)}
+					<polyline
+						class="courbe-donnees courbe-donnees-droite"
+						points={pointsAttr(poly)}
+						style:stroke={COLOR_VAR[right.color]}
+					/>
+				{/each}
+				{#each right.marks as p, i (i)}
+					<circle
+						class="courbe-donnee courbe-donnee-droite"
+						cx={sx(p.x)}
+						cy={sy(p.y)}
+						r="3"
+						style:fill={COLOR_VAR[right.color]}
+					/>
+				{/each}
+			{/if}
 
 			<!-- Escaliers : droite y = x, relation, rappels, escalier, rangs u_k -->
 			{#each scene.sequences as seq, s (s)}
@@ -645,6 +722,15 @@
 
 	.courbe-graduations text {
 		fill: var(--color-foreground);
+		font-size: 10px;
+	}
+
+	/* Axe de droite (outil 115) : couleur de sa série en ligne (style:), tailles des graduations */
+	.courbe-axe-droite line {
+		stroke-width: 1.1;
+	}
+
+	.courbe-axe-droite text {
 		font-size: 10px;
 	}
 

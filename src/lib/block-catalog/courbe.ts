@@ -151,10 +151,36 @@ export const courbeEntry: BlockCatalogEntry = {
 				},
 				{
 					key: 'axes',
-					values: 'x = titre ; y = titre (un axe ou les deux)',
+					values: 'x = titre ; y = titre ; droite = titre (un axe ou plusieurs)',
 					defaultValue: 'aucun titre',
 					description:
-						'Titre de chaque axe, pour représenter des données : axes: x = Durée (min) ; y = Température (°C). 60 caractères au plus par titre.'
+						'Titre de chaque axe, pour représenter des données : axes: x = Durée (min) ; y = Température (°C). 60 caractères au plus par titre. droite = … seulement avec droite:.'
+				}
+			]
+		},
+		{
+			title: 'Des données',
+			settings: [
+				{
+					key: 'données',
+					values: '(x ; y) ; (x ; y) ; … (2 à 25 points), puis une couleur',
+					defaultValue: 'aucune',
+					description:
+						'Courbe de données : les points, reliés de gauche à droite, un disque par point. Une couleur en fin de ligne (bleu par défaut). Se lit seulement : jamais avec placer:, tracer: ni construire.'
+				},
+				{
+					key: 'droite',
+					values: 'min ; max (0 ; 1000)',
+					defaultValue: 'pas d’axe de droite',
+					description:
+						'Second axe vertical, au bord droit du repère, pour une seconde série lue sur sa propre échelle. Ses nombres tombent en face des lignes de la grille de gauche : la fenêtre doit se partager comme elle (y: 0 ; 50 de 10 en 10 et droite: 0 ; 1000 donnent 0, 200, 400…), sinon refusé. Toujours avec données: et données droite:.'
+				},
+				{
+					key: 'données droite',
+					values: 'comme données:, puis une couleur',
+					defaultValue: 'aucune',
+					description:
+						'Seconde série, lue sur l’axe de droite (rouge par défaut). Chaque axe vertical prend la couleur de sa série : les deux séries ont des couleurs différentes.'
 				}
 			]
 		},
@@ -326,6 +352,21 @@ export const courbeEntry: BlockCatalogEntry = {
 				'points: A(0 ; 5), B(2 ; 10), C(4 ; 15)'
 			),
 			explanation: 'axes: écrit le titre de chaque axe, utile pour un graphique de données.'
+		},
+		{
+			title: 'Deux séries, deux axes verticaux',
+			source: fence(
+				'courbe',
+				'x: 2016 ; 2024',
+				'y: 0 ; 50',
+				'droite: 0 ; 1000',
+				'grille: 1 ; 10',
+				'axes: x = Année ; y = Abonnés (milliers) ; droite = Recettes (k€)',
+				'données: (2016 ; 12) ; (2018 ; 20) ; (2020 ; 31) ; (2022 ; 38) ; (2024 ; 45)   bleu',
+				'données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (2024 ; 420)   rouge'
+			),
+			explanation:
+				'La série bleue se lit sur l’axe de gauche, la rouge sur celui de droite ; chaque axe a la couleur de sa série.'
 		},
 		{
 			title: 'Deux fonctions et une grille',
