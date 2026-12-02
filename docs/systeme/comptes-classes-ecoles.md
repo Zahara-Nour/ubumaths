@@ -228,8 +228,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
      pendant une réservation, mais une réservation périmée ne le retient plus) fait échouer la
      création.
   6. **Courriel final** au parent (`sendPrivateLessonWelcomeEmail`,
-     `src/lib/email-templates/private-lesson-welcome.ts`) : identifiant et adresse de connexion. Son
-     échec n'annule rien ; l'écran affiche l'identifiant dans tous les cas.
+     `src/lib/email-templates/private-lesson-welcome.ts`, objet « Chiphre : l'espace de <prénom> est
+     prêt ») : identifiant et adresse de connexion. Son échec n'annule rien ; l'écran affiche
+     l'identifiant dans tous les cas.
 
   Échec à une étape 2 à 5 : la classe puis le compte sont supprimés (le profil, l'adhésion, les CGU
   et le consentement partent avec le compte), la réservation est retirée, le lien reste valable

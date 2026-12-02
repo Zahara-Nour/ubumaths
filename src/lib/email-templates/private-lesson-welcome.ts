@@ -29,7 +29,7 @@ export interface PrivateLessonWelcomeEmailData {
 // Functions
 
 export function getPrivateLessonWelcomeSubject(data: PrivateLessonWelcomeEmailData): string {
-	return `L'espace de ${data.childFirstname} est prêt sur Chiphre`;
+	return `Chiphre : l'espace de ${data.childFirstname} est prêt`;
 }
 
 /** Page de connexion : l'enfant y tape son identifiant. */

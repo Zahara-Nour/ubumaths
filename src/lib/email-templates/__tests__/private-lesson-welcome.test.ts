@@ -11,7 +11,7 @@ const DATA: PrivateLessonWelcomeEmailData = { childFirstname: 'Jade', loginId: '
 
 describe('courriel final de cours particulier', () => {
 	it('sujet', () => {
-		expect(getPrivateLessonWelcomeSubject(DATA)).toBe("L'espace de Jade est prêt sur Chiphre");
+		expect(getPrivateLessonWelcomeSubject(DATA)).toBe("Chiphre : l'espace de Jade est prêt");
 	});
 
 	it('identifiant et adresse de connexion, signature de M. Le Jolly, dans les deux versions', () => {

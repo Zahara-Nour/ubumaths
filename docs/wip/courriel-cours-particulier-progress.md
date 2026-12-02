@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, avant la PR (premier commit de la branche)._
+_Mis à jour le 2026-12-02, avant la PR (objets changés, revue en cours)._
 
-- **État** : code commité sur la branche (phrase d'accueil + habillage B des deux courriels, logo transparent, tests verts, `check:incremental` 0 erreur, `types:cliquet` tenu, doc `comptes-classes-ecoles.md` à jour) ; **objets des courriels pas encore changés** · **Prochaine action** : changer les objets (David, 2026-12-02) : invitation → « Créez l'espace de <prénom> sur Chiphre » (inchangé), courriel final → « Chiphre : l'espace de <prénom> est prêt » (`getPrivateLessonWelcomeSubject` + son test), puis revue `code-reviewer` (Sonnet), PR, CI, merge · **En attente de David** : rien · **Pièges en cours** : le logo est servi par le site, il n'apparaît dans les vrais courriels qu'après un `deploy:prod` (pas demandé) · **Worktree / branche** : `ubumaths-wt-courriel-cours-particulier` / `feat/courriel-cours-particulier`
+- **État** : phrase d'accueil + habillage B des deux courriels, logo transparent, objet du courriel final « Chiphre : l'espace de <prénom> est prêt » (invitation inchangée : « Créez l'espace de <prénom> sur Chiphre »), tests verts, doc `comptes-classes-ecoles.md` à jour · **Prochaine action** : revue `code-reviewer` (Sonnet), PR, CI, merge · **En attente de David** : rien · **Pièges en cours** : le logo est servi par le site, il n'apparaît dans les vrais courriels qu'après un `deploy:prod` (pas demandé) · **Worktree / branche** : `ubumaths-wt-courriel-cours-particulier` / `feat/courriel-cours-particulier`
 
 ## Demande de David (2026-12-02)
 
