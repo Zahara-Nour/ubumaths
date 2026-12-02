@@ -5,23 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3614 (K3 mergée)._
+_Mis à jour le 2026-12-02, PR « refus des suites » (branche `fix/calculatrice-refus-suites`)._
 
-- **État** : K0 (#3605), K1 (#3606), Q10 / Q11 (#3608), K2 (#3611) et **K3 (#3614)** mergées :
-  calculatrice dans un modèle de question (case du prof, bouton sous l'énoncé, panneau à droite,
-  plein écran + barre repliée, copie exacte / approchée, Ctrl + K, évaluation notée comprise).
-  Case, bouton et page `/nouvelle-calculatrice` MASQUÉS en prod (aucun `deploy:prod` demandé).
-  Détail : § « K3 — écriture ».
-- **Prochaine action** : K4 (Hasard, collège) ou K5 (tracé amélioré), au choix de David ;
-  worktree neuf `ubumaths-wt-calculatrice-k<n>`, tests d'abord.
+- **État** : K0 à K3 mergées (#3605, #3606, #3608, #3611, #3614). PR en cours : refus des
+  suites et de `u(0) = 3` (§ « Après C5 »). Tout est MASQUÉ en prod (aucun `deploy:prod`).
+- **Prochaine action** : merger cette PR, puis **K4 (Hasard, collège)** — décidé par David
+  (« je te suis », 2026-12-02) ; comportements K4-* déjà dans la phase 0 ; worktree neuf
+  `ubumaths-wt-calculatrice-k4`, tests d'abord. K5 (tracé) après.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3) au prochain serveur de test ; téléphone à l'horizontale : cas non décidé ;
-  choix K4 / K5.
+  barre repliée de K3) au prochain serveur de test.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
-  partagé avec l'Atelier. L'aperçu du prof regénère son instance au chargement (carte refaite).
-  WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium. **Après C5** (#3613) :
-  deux défauts de Calculs à corriger (§ « Après C5 »).
-- **Worktree / branche** : aucun (celui de #3614 retiré par `pr:merger`).
+  partagé avec l'Atelier. Téléphone à l'horizontale : décidé (clavier replié au départ, § « Après
+  C5 »), pas encore fait. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-refus-suites` · `fix/calculatrice-refus-suites`.
 
 ---
 
@@ -784,6 +780,23 @@ lycée, radians), sur `main` après #3613 :
   À corriger : la phrase « Les variables et les fonctions ne sont pas encore… » (suites comprises).
 - `u(0)=3` → **répond « faux »** (lu comme une comparaison) au lieu d'un refus. À trancher avec
   la correction ci-dessus (petite PR avant K4/K5, ou avec K7 / K10).
+
+**Recommandations suivies** (David, 2026-12-02 : « je te suis ») :
+
+1. Petite PR tout de suite : une seule phrase pour toute définition, « Les variables, les
+   fonctions et les suites ne sont pas encore dans cette calculatrice. », aussi quand le
+   registre reconnaît la définition (plus jamais l'écho de la ligne).
+2. `u(0) = 3`, `f(2) = 5` (lettre seule + parenthèse + `=`) refusés avec la même phrase ; « vrai
+   / faux » reste pour les comparaisons de nombres (`2 + 3 = 5`, `cos(0) = 1`).
+3. Ensuite K4 (Hasard) avant K5 (tracé).
+4. **Téléphone à l'horizontale** : clavier replié au départ (saisie et historique seuls) ;
+   « Clavier » l'ouvre par-dessus l'historique, la saisie reste visible. À faire dans une PR
+   à venir (avec K4 ou à part).
+
+Revue (`code-reviewer`, Sonnet) : corrigé `e(1) = e` / `i(2) = 2i` refusés à tort (e et i sont
+des nombres). Laissés, sans cas réel : `f(2) + 1 = 5` répond encore « faux » (seul le début de
+ligne est lu), `f(2) < 5` répond « Comparaison non évaluable » (seul `=` est visé) ; à reprendre
+avec K7 / K10.
 
 ## Choix à faire (un par un, avec David)
 

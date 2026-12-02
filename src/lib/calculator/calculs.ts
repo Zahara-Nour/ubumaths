@@ -74,6 +74,17 @@ export type CalculsOutcome =
 
 // Constantes
 
+/** Les noms viendront en K7 (variables, fonctions), K10 (suites) : décision de David, 2026-12-02 */
+const NAMES_REFUSAL =
+	'Les variables, les fonctions et les suites ne sont pas encore dans cette calculatrice.';
+
+/**
+ * Une lettre seule (indice permis) suivie d'une parenthèse, puis `=` : `u(0) = 3`,
+ * `f(2) = 5`. Une fonction connue s'écrit en plusieurs lettres (`cos(0) = 1` reste
+ * une comparaison). Ni `e` ni `i` : des nombres (`e(1) = e` est le produit e × 1, revue).
+ */
+const NAMED_VALUE = /^\s*(?![ei]\s*[_(])[A-Za-z](?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
+
 /** Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le moins est un nombre. */
 const LEADING_OPERATION =
 	/^\s*(\+|\\times(?![A-Za-z])|\\cdot(?![A-Za-z])|\\div(?![A-Za-z])|\*|\/|\^|\\frac\{\\placeholder\{\}\})/;
@@ -236,12 +247,14 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 	const kind = lineKindOf(withAns, engine.allWords);
 	if (kind === 'function-definition' || kind === 'value-definition') {
 		// Décision 13 révisée : les noms viendront en K7, au collège comme au lycée
-		return refusal('Les variables et les fonctions ne sont pas encore dans cette calculatrice.');
+		return refusal(NAMES_REFUSAL);
 	}
 
 	const converted = calcTextOf(withAns, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
 	const text = converted.text;
+	// `u(0) = 3`, `f(2) = 5` : un premier terme ou une image qu'on pose, pas une comparaison
+	if (NAMED_VALUE.test(text)) return refusal(NAMES_REFUSAL);
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
@@ -262,9 +275,9 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 
 	const line = command === undefined ? text : resolveCommand(text);
 	const result = engine.registry.executeTyped(line, contextOf(angleUnit));
-	if (!result.success || result.definition !== undefined) {
-		return refusal(result.error?.message || result.output || UNREADABLE);
-	}
+	if (!result.success) return refusal(result.error?.message || result.output || UNREADABLE);
+	// Une définition que le registre a reconnue (suite par récurrence, C5) : la phrase, pas l'écho
+	if (result.definition !== undefined) return refusal(NAMES_REFUSAL);
 	const note = result.note === undefined ? {} : { note: result.note };
 
 	if (command !== undefined) {

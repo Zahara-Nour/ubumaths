@@ -30,7 +30,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   `fullPrecision: true`, `angleUnit`). **La calculatrice ne calcule rien elle-même** : elle choisit
   ce qu'elle accepte et habille la réponse.
   - Refusés avant le registre : une opération en tête (`+3` ; pas d'`Ans` implicite), les
-    définitions (`a = 5` : « pas encore », au collège comme au lycée, d'ici K7), les commandes
+    définitions (`a = 5`, `f(x) = 2x`, et depuis C5 les suites `u(n+1) = …` reconnues par le
+    registre, ainsi que `u(0) = 3` ou `f(2) = 5`, lettre seule + parenthèse + `=` : une seule
+    phrase, « Les variables, les fonctions et les suites ne sont pas encore… », d'ici K7 / K10), les commandes
     hors préréglage, `log`, et au collège ln / exp / e / valeur absolue / racine n-ième, derrière une
     commande aussi (`simplifier ln(x)`). Après un
     refus, la ligne reste dans la saisie, à corriger ; le refus s'inscrit dans l'historique.
