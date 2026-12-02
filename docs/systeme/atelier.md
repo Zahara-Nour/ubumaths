@@ -328,7 +328,7 @@ géométrie (v2, lot 1 : le modèle en PR 1, la vue Géométrie en PR 2, 𝒞f e
 | ---------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `value`    | `a = 2`, `d = 12[km]`                 | curseur (bornes `[-10 ; 10]` par défaut, D3) ; une grandeur à unité n'en a pas (D4)                                                           |
 | `function` | `f(x) = x^2`, `f(t) = t^2`            | rangée **en x** ; `letter` garde la lettre de l'élève pour l'affichage ; `interval` l'ensemble écrit après « sur » ; tracé dans la pochette   |
-| `sequence` | `u(n) = 2n+1`, `u = 2u+1`             | `mode` explicite / récurrence, `firstIndex`, `firstTerm` (nombre ou nom d'une valeur)                                                         |
+| `sequence` | `u(n) = 2n+1`, `u = 2u+1`             | `mode` explicite / récurrence, `firstIndex`, `firstTerm` (toute expression qui a une valeur)                                                  |
 | `list`     | `L = 12 ; 15 ; 9`                     | `values` numériques, ou `categories` (liste qualitative) ; `plottedWith` pour le nuage ; `column`, sa colonne dans la grille                  |
 | `point`    | `A = (1 ; 2)`, `M = (a ; 2a)`         | `definition` = le couple tel qu'écrit, parenthèses comprises ; coordonnées calculées comme des valeurs, exactes d'abord ; ni curseur ni tracé |
 | `curve`    | `d : y = 3x - 2`, `C : x^2 + y^2 = 1` | `definition` = l'équation telle qu'écrite, sans le nom ni « : » (jamais réduite, C7) ; jamais dans Graphe (G0)                                |
@@ -702,12 +702,14 @@ attendait « a ». Seul un indice ENTIER fait un nom : `u_n` reste la notation d
 `u_3` (u suite ou fonction de l'atelier, `u_3` n'en étant pas une) son terme de rang 3.
 **Les suites** (décisions de David, 2026-10-19) :
 
-- **`u_3` tapé dans Calcul** répond le terme, comme dans une définition : `indexedTermsAsCalls`
-  (`calcul.ts`) récrit `u_3`, `u_{12}` en `u(3)`, `u(12)` avant tout calcul (récurrence comprise,
-  par `recurrenceTermsIn`). L'écho, une réponse restée en lettres (`u_3 + w`) et un refus
-  (`v_0 n'existe pas…`) citent ce qui a été tapé, jamais `u(3)` (`typedTermsIn`). Pas devant une
+- **`u_3` tapé dans Calcul** répond le terme, comme dans une définition. Depuis la PR C5 de
+  `registre-reference` (2026-12-02), c'est le REGISTRE qui lit `u_3`, `u_{12}` comme `u(3)`,
+  `u(12)`, dans l'arbre de la ligne et d'après le contexte de calcul (`indexedTermsAsCalls`,
+  `mathAST/cli/core/context-calls.ts` ; pour une récurrence, `rankedTermsAsCalls` puis
+  `withRecurrenceTerms`, `session-sequences.ts`) : `calcul.ts` ne récrit plus le texte. Un refus
+  (`v_0 n'existe pas…`) cite ce qui a été tapé, jamais `u(3)` (`withTypedTerms`). Pas devant une
   parenthèse (`u_3(2)` appelle la fonction `u_3`) ni quand un objet `u_3` existe. Les commandes
-  de CALCUL aussi (`indexedTermsInArgument`) : `.dériver u_3 x^2`, `.évaluer u_3`, `.évaluer x^2
+  de CALCUL aussi (`withContextArgument`) : `.dériver u_3 x^2`, `.évaluer u_3`, `.évaluer x^2
 en x=u_3` ; pas les commandes d'écriture (`.latex u_3` écrit ce qui est tapé), ni un nom de
   variable (après « ; », ou posé par `en u_3=…`). `u_3'` : « « u_3 » est le terme de rang 3 de la
   suite u : un nombre, il n'a pas de dérivée. » Une récurrence citée dans une DÉFINITION
@@ -1713,10 +1715,28 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > rationnel d'au plus 1 000 caractères (`exactTermOf`, `engine.ts`, sur
 > `mathAST/cli/core/recurrence-exact.ts`) : `u(60)` de `u(n+1) = 2u(n)` répond
 > `1152921504606846976`, `u(n+1) = u(n)/3` répond `1/9`, une suite écrite en décimaux répond le
-> décimal exact (`5,90625`). Sans valeur exacte (`√`, terme trop long), `recurrenceTermsIn`
-> garde le flottant de `termsOf` (15 chiffres) et la ligne se dit « ≈ », sans « Valeur
-> approchée » à côté ; mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), elle montre le décimal à 4 décimales,
-> comme une mesure. La grille et le tableau de valeurs gardent leurs décimaux (`termsOf`).
+> décimal exact (`5,90625`). Sans valeur exacte (`√`, terme trop long), le registre garde le
+> flottant (15 chiffres) et le dit (`approximateTerms` sur sa réponse) : la ligne se dit « ≈ »,
+> sans « Valeur approchée » à côté ; mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres
+> (`u(1)^2`), l'Atelier montre le décimal à 4 décimales, comme une mesure. La grille et le
+> tableau de valeurs gardent leurs décimaux (`termsOf`).
+>
+> **Depuis la PR C5 (2026-12-02), le registre itère lui-même les termes d'une récurrence de
+> l'Atelier** : le contexte de calcul (`calculationContextOf`, `engine.ts`) porte `recurrences`
+> — la relation (noms déjà remplacés), le premier rang et le premier terme de chaque
+> récurrence, ou la phrase de sa carte quand elle attend une valeur (`waiting` : « En attente de
+> « b »… ») — et `firstRanks`, le premier rang des suites explicites qui ne commencent pas à 0.
+> `recurrenceTermsIn` (une lecture par motif dans le texte) a quitté `calcul.ts` : un terme dans
+> un terme se calcule (`u(u(1))`), les refus de rang sont ceux du registre (« Le rang de u doit
+> être un entier positif… », « u(3) n'existe pas : la suite commence au rang 5. », « limité aux
+> 1000 premiers termes »), montrés en refus (`INPUT_REFUSED` est dans `STUDENT_FACING_ERRORS`).
+> ⚠️ `atelierMark` (la clé du contexte mémoïsé) lit `firstIndex` et `firstTerm` : sans eux,
+> `u(0) = 3` posé après une lecture du contexte laissait `u(0)` à 0. Une récurrence dans une
+> commande : `recurrenceRefusalIn` (`context-arguments.ts`) — « Ses termes se calculent un par
+> un, comme u(5). » ; `.dériver u` et `.limite u` gardent leur phrase ; une commande d'écriture
+> (`.latex u_3`) écrit ce qui est tapé. **`.évaluer u en n=3`** (`u(n)`, `u_n`) d'une
+> récurrence répond le terme, comme `u(3)` (Q-C5-2, David : « u(3), c'est comme f(3) » ;
+> `evaluatedTermLine`). Tests : `suites-dans-le-contexte.test.ts`.
 >
 > **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
 > détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
@@ -1727,12 +1747,20 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > lecteurs de texte que le registre) : l'écriture du cours `u_n = 2n+1` et
 > `u_{n+1} = 0,5u_n+3` définit la suite (`withCallNotation` ; avant : `faux`) ; le premier terme
 > d'une récurrence s'écrit, sur la ligne (`u(n+1) = 2u(n)+1 avec u(0) = 3`) ou seul ensuite
-> (`u(0) = 3`, `u_0 = 3`, `recurrenceFirstTerm` : rang 0 ou 1 seulement, u déjà récurrente —
-> un autre rang ou une suite explicite restent un test d'égalité) ; `.limite u` sans « en … »
+> (`u(0) = 3`, `u_0 = 3` : rang 0 ou 1 seulement, u déjà récurrente — un autre rang ou une
+> suite explicite restent un test d'égalité) ; `.limite u` sans « en … »
 > d'une suite explicite répond la limite en +∞ (`limit.ts` ; une récurrence : le refus de
-> `.limite u en +∞`). Un premier terme écrit sur la ligne est vérifié AVANT de créer la carte
-> (`firstTermValue`, règle S1 : un nombre ou le nom d'une valeur — `avec u(0) = 1/3` est refusé
-> et ne crée rien). Le registre, lui, accepte `1/3` et refuse comme l'Atelier un nom déjà pris
+> `.limite u en +∞`). Depuis la PR C5, ces lignes passent par LA lecture commune
+> (`readDefinitionLine` : `recurrence` sur la ligne lue, ou `first-term`) et le rangement commun
+> (`planDefinition`, `storeDefinition`, `storeFirstTerm`, `object-memory/definition.ts`) :
+> `calcul.ts` n'a plus de lecture propre d'une récurrence. Un premier terme écrit sur la ligne
+> est vérifié AVANT de créer la carte (`firstTermRefusal`). **Le premier terme est toute
+> expression qui a une valeur** (Q-C5-1, David, 2026-12-02 : la règle S1 « un nombre ou le nom
+> d'une valeur » est levée) : `3/2`, `1/3`, `sqrt(2)`, `a + 1` — qui suit a, que la suite
+> attend si a disparaît, et qui suit son renommage (`firstTermRead`, `engine.ts`) ; exact tant
+> qu'il s'écrit en fraction, une racine s'itère en valeur approchée (« ≈ »). Une lettre sans
+> valeur (`u(0) = z`), une grandeur, un terme de la suite elle-même restent refusés, et rien ne
+> change. Le registre refuse comme l'Atelier un nom déjà pris
 > (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
 > dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
 > carte garde ses champs « premier terme » et « à partir du rang ». Tests :
@@ -1746,7 +1774,9 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > terme u(2) = -4 » ; `n^2-5n` : « plus petit terme u(2) = u(3) = -6 » ; `(-1)^n` : « ni croissante ni
 > décroissante : u(1) < u(0) et u(2) > u(1) »). Signe non trouvé (`sqrt(n)`, `ln(n)`) : refus,
 > jamais l'étude sur ℝ. `.résoudre` d'une ligne qui appelle une suite au rang n
-> (`sequenceCommand`, `calcul.ts`) garde les étapes de la résolution sur ℝ puis répond sur les
+> (`sequenceCommand`, `calcul.ts` : l'habillage seul depuis la PR C5 — le registre répond sur
+> les rangs, marqueur `onRanks`, et lit le premier rang de la carte dans le contexte) garde les
+> étapes de la résolution sur ℝ (`onReals`) puis répond sur les
 > rangs : `S = {5}`, « aucun rang » (note : « n = 3/2 n'est pas un entier. »), `n ≥ 50`,
 > `1 ≤ n ≤ 3`, « tous les rangs », `dans [0;200]` → `50 ≤ n ≤ 200`. Le premier rang est 0, ou
 > celui qui suit le dernier terme inexistant ; il s'écrit alors dans la réponse
