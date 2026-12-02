@@ -22,9 +22,10 @@ _Mis à jour le 2026-12-02, après #3607 (C3) ; phase 0 de C4 écrite._
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **PR C4 — valeurs et fonctions dans les commandes, et les boutons des
-  cartes** : **phase 0 ÉCRITE le 2026-12-02 (section « PR C4 — phase 0 » en fin de journal),
-  EN ATTENTE de la validation de David** — cinq questions Q-C4-1 à Q-C4-5 (Q-C4-1 = l'ancienne
-  Q-C3-3). Rien n'est codé. Ensuite : tests rouges, code, sonde « avant / après », revue Opus.
+  cartes** : phase 0 VALIDÉE le 2026-12-02 (« je valide tes recos ») — NE PAS reposer : Q-C4-1 à
+  Q-C4-5 toutes en (a). **Codée, revue Opus faite et corrigée, PR ouverte** (sections « PR C4 »
+  en fin de journal) : suivre la CI, merger, puis dire à David les listes « Écarts à la phase
+  0 », « Laissé » de la revue et « Vus, non touchés » de la section PR C4. Ensuite : C5 (suites).
   **C3 mergée (#3607)**, pas en prod (aucun `deploy:prod` demandé).
 - **État après C3** : le registre remplace lui-même les appels d'une LIGNE DE CALCUL d'après le
   contexte (`withContextCalls`, `mathAST/cli/core/context-calls.ts`) : dérivées, objets en
@@ -4482,6 +4483,29 @@ texte, contexte)`. Refus (objet refusé cité ; « dépend de a » pour `.solve`
   `g′(t) = 3t²`, `.simplifier c + 1` → `b + 2`, `.latex g` sans parenthèses, les refus de
   `.dériver p`, `p(2)`, `.dériver a^2 pour a`.
 - `check:incremental` 0 erreur, cliquet tenu.
+
+### Revue `code-reviewer` Opus (2026-12-02) : 3 importants, 5 mineurs
+
+~260 entrées rejouées sur la branche et sur `origin/main`. Corrigés dans la PR (7 tests rouges
+d'abord, bloc « revue Opus de C4 ») :
+
+- **`.réciproque` dans `pnpm math`** ne refusait plus rien (objet en attente, en erreur) :
+  `reciprocal` n'est pas une commande à expression, les refus passaient après ce filtre.
+- **`dans [a ; +∞[`** : un intervalle qui cite une valeur était lu comme une expression, et
+  refusé (« Je n'ai pas su lire ») — régression de l'Atelier. Les valeurs y sont remplacées mot
+  à mot (`posedValuesIn`), comme dans le point d'une limite.
+- **Q-C4-1 dans l'écriture du champ** : `p\left(x\right)=q\left(x\right)+1` (MathLive)
+  n'était pas reconnue par `awaitsFunction` — la décision n'était pas tenue à l'écran.
+- `.équivalent X === Y` qui cite un nom : chaque membre lu à part.
+- `.limite 1/x en f(a)` dans `pnpm math` : le point lu comme une expression quand il cite une
+  fonction ; la valeur d'une lettre posée n'est réduite que si elle est citée.
+- un terme indicé (`.simplifier u_3`, u en attente) dans `pnpm math` ; un nom sous un indice
+  (`u_n`) n'est jamais remplacé ; une commande d'écriture garde `u_3` tel que tapé.
+- `.réciproque c` d'une VALEUR en attente : de nouveau « Seule une fonction a une réciproque ».
+
+Laissé, à dire à David : une partie qui cite un objet mais ne se lit pas (`.simplifier [a ; 5]`
+avec a posé) répond « Je n'ai pas su lire cette expression… » au lieu du message précis du
+parseur (« « [ » inattendu ici »).
 
 ### Vus, non touchés, à dire à David (antérieurs, identiques sur `origin/main`)
 
