@@ -1910,11 +1910,12 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    irréductible d'entiers, ou entier seul (`analyzeReducedFraction`). Attendu −12/5 : `-\frac{12}{5}`,
    `\frac{-12}{5}`, `-12/5` justes ; `\frac{12}{-5}` ½ point (« Écris le signe moins devant la
    fraction. ») ; décimal de même valeur (`−2,4`, `3 × 10^{-1}`) refusé (« Écris le résultat sous forme
-   de fraction. ») ; `−24/10`, `10/5` → « Réduis la fraction. » ; `2/1`, deux signes moins, somme,
+   de fraction. ») ; `−24/10`, `10/5` → « Réduis la fraction. » ; `2/1`, `−0`, `0/5`, entier écrit en puissance de 10 (`10^3`, `1,2 × 10^3`), deux signes moins, somme,
    fraction de décimaux → « Il reste un calcul à faire. ». Parenthèses inutiles `−(12/5)` : ½ point
    par la remarque cosmétique ; la remarque « fractions réduites » est coupée pour une telle case
-   (`requiredFormCosmetics`), sinon elle donnait ½ point à −12 au numérateur. Pas de `message`
-   d'auteur. Décisions de David du 2026-12-02 (journal `outil-fraction-signe`).
+   (`requiredFormCosmetics`), sinon elle donnait ½ point à −12 au numérateur. Saisie illisible : « La réponse doit être écrite sous forme de fraction
+   irréductible. ». Pas de `message` d'auteur. Décisions de David du 2026-12-02 (journal
+   `outil-fraction-signe`).
    **Sans racine au dénominateur** (outils-manquants n° 77, `exactNoRadicalDenominator`, éditeur
    « Toute écriture exacte réduite, sans racine au dénominateur ») : la forme précédente, plus
    aucune racine (carrée ou d'indice n) sous une barre de fraction, à quelque profondeur que ce soit

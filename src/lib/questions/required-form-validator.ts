@@ -85,8 +85,8 @@ export const REQUIRED_FORM_FEEDBACK = {
 	sum: 'La réponse doit être écrite sous forme de somme.',
 	additionOnly: 'La réponse doit être une addition, sans soustraction.',
 	fraction: 'La réponse doit être écrite sous forme de fraction.',
-	// Fraction irréductible : phrase de repli, le juge dit d'habitude ce qui manque
-	reducedFraction: REDUCED_FRACTION_FEEDBACK.decimal,
+	// Fraction irréductible : phrase de repli (saisie illisible), le juge dit d'habitude ce qui manque
+	reducedFraction: 'La réponse doit être écrite sous forme de fraction irréductible.',
 	power: 'La réponse doit être écrite sous forme de puissance.',
 	// Formes d'une équation : mêmes messages que la case « équation »
 	...EQUATION_FEEDBACK.forms,
@@ -662,7 +662,9 @@ export function requiredFormVerdict(
 	requiredForm: RequiredForm,
 	options: RequiredFormOptions = {}
 ): RequiredFormVerdict {
-	if (isPrimeFactorForm(requiredForm)) {
+	// Ces formes ont leur propre verdict « acceptable » (facteurs non regroupés, signe au
+	// dénominateur) : un seul juge
+	if (isPrimeFactorForm(requiredForm) || requiredForm === 'reducedFraction') {
 		return judgeRequiredForm(answerLatex, requiredForm, options).verdict;
 	}
 	if (checkRequiredForm([answerLatex], requiredForm, options).length === 0) return 'ok';

@@ -13,6 +13,7 @@
 
 import type { MathNode } from '#lib/mathAST/index.ts';
 import { isNumber } from '#lib/mathAST/index.ts';
+import { exactRational } from '#lib/mathAST/normal/canonical-form.ts';
 import {
 	analyzeExactReduced,
 	EXACT_REDUCED_FEEDBACK,
@@ -60,6 +61,13 @@ function isDecimalWriting(node: MathNode): boolean {
 	return isPowerOfTen(node) || isScientificNotation(node);
 }
 
+/** Puissance de 10 ou notation scientifique de valeur entière (`10^3`, `1,2 × 10^3`) */
+function isIntegerPowerWriting(node: MathNode): boolean {
+	if (!isPowerOfTen(node) && !isScientificNotation(node)) return false;
+	const value = exactRational(node);
+	return value !== null && value.d === 1n;
+}
+
 /** Écriture qui commence par un signe moins (`−12`) */
 function isNegative(node: MathNode): boolean {
 	return unwrap(node).type === 'opposite';
@@ -97,7 +105,10 @@ export function analyzeReducedFraction(node: MathNode): ReducedFractionAnalysis 
 		signedOutside = true;
 	}
 	if (isNumber(n) && positiveInteger(n) !== null) return { kind: 'ok' };
-	if (isNumber(n) && n.value === '0') return { kind: 'ok' };
+	// 0 juste, −0 : un signe à retirer
+	if (isNumber(n) && n.value === '0') return { kind: signedOutside ? 'calculation' : 'ok' };
+	// 10^3 vaut un entier : à calculer, pas à écrire en fraction
+	if (isIntegerPowerWriting(n)) return { kind: 'calculation' };
 	if (isDecimalWriting(n)) return { kind: 'decimal' };
 	if (n.type === 'division') return analyzeFraction(n, signedOutside);
 	// Autre écriture : ce qu'en dit la forme exacte réduite (fraction à réduire), sinon un calcul

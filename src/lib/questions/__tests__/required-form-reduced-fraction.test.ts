@@ -18,21 +18,21 @@
 import { describe, it, expect } from 'vitest';
 import { generateInstance } from '../generator/instance-generator';
 import { questionTemplateSchema, requiredFormSchema } from '../template-schema';
-import { judgeRequiredForm } from '../required-form-validator';
+import { judgeRequiredForm, requiredFormVerdict } from '../required-form-validator';
 import { REDUCED_FRACTION_FEEDBACK } from '../reduced-fraction-form';
 import { validateAnswer } from '#lib/utils/answer-validator.ts';
 import type { QuestionInstance, QuestionTemplate, TemplateBlank } from '../types';
 
 // Fixtures
 
-function template(blanks: TemplateBlank[]): QuestionTemplate {
+function template(blanks: TemplateBlank[], statement = '$$A=?$$'): QuestionTemplate {
 	return {
 		id: 't',
 		type: 'fill_in_blanks',
 		level: 1,
 		grades: ['2'],
 		title: 't',
-		variations: [{ statement: '$$A=?$$', blanks }]
+		variations: [{ statement, blanks }]
 	} as unknown as QuestionTemplate;
 }
 
@@ -122,7 +122,11 @@ describe('fraction irréductible : juge de forme', () => {
 		'-\\frac{-12}{-5}',
 		'\\frac{-12}{-5}',
 		'\\frac{1{,}2}{0{,}5}',
-		'\\frac{12}{5}\\times1'
+		'\\frac{12}{5}\\times1',
+		'-0',
+		'\\frac{0}{5}',
+		'10^{3}',
+		'1{,}2\\times10^{3}'
 	])('%s : calcul à faire', (latex) => {
 		expect(verdict(latex)).toEqual({
 			verdict: 'violated',
@@ -138,7 +142,15 @@ describe('fraction irréductible : juge de forme', () => {
 	});
 
 	it('saisie illisible : refusée avec la phrase de repli', () => {
-		expect(verdict('\\frac{')).toMatchObject({ verdict: 'violated' });
+		expect(verdict('\\frac{')).toEqual({
+			verdict: 'violated',
+			feedback: 'La réponse doit être écrite sous forme de fraction irréductible.'
+		});
+	});
+
+	it('requiredFormVerdict dit comme le juge : 12 sur −5 perfectible', () => {
+		expect(requiredFormVerdict('\\frac{12}{-5}', 'reducedFraction')).toBe('acceptable');
+		expect(requiredFormVerdict('-2{,}4', 'reducedFraction')).toBe('violated');
 	});
 });
 
@@ -147,7 +159,7 @@ describe('fraction irréductible : juge de forme', () => {
 // =============================================================================
 
 describe('fraction irréductible : case', () => {
-	it.each(['-\\frac{12}{5}', '\\frac{-12}{5}'])('%s : juste', (latex) => {
+	it.each(['-\\frac{12}{5}', '\\frac{-12}{5}', '-12/5'])('%s : juste', (latex) => {
 		expect(judge(NEGATIVE_CASE, latex)).toMatchObject({ isCorrect: true, status: 'correct' });
 	});
 
@@ -178,6 +190,22 @@ describe('fraction irréductible : case', () => {
 		const r = judge(NEGATIVE_CASE, '\\frac{12}{5}');
 		expect(r.isCorrect).toBe(false);
 		expect(r.status).not.toBe('bad_form');
+	});
+
+	it('deux cases : 12 sur −5 → ½ point avec le message du signe', () => {
+		const instance = generate(
+			template(
+				[
+					{ expectedAnswer: '-\\frac{12}{5}', requiredForm: 'reducedFraction' },
+					{ expectedAnswer: '\\frac{1}{3}', requiredForm: 'reducedFraction' }
+				],
+				'$A(?\\,;\\,?)$'
+			)
+		);
+		const answers = ['\\frac{12}{-5}', '\\frac{1}{3}'];
+		const r = validateAnswer(answers, instance, answers);
+		expect(r.status).toBe('unoptimal_form');
+		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.signInDenominator);
 	});
 
 	it('réponse entière : 2 juste', () => {
