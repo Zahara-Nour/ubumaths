@@ -6,6 +6,7 @@
 
 import type { DefinitionLine, FirstTerm } from '../core/definition-line';
 import type { MathNode } from '../../types';
+import type { RenderedStep } from '../../common/step-renderer-base';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 
 // =============================================================================
@@ -56,6 +57,20 @@ export interface ReplExecutionResult {
 	 * (`u(0) = 3`, `u_1 = 5`), lu sans rien ranger : l'outil le pose (PR C5).
 	 */
 	readonly firstTerm?: { readonly name: string } & FirstTerm;
+
+	/**
+	 * `.reciprocal f [sur I]` d'une fonction de l'appelant (PR C6b) : la fonction
+	 * dont l'outil peut poser la carte `f⁻¹`, et l'intervalle tapé — le registre ne
+	 * range aucune réciproque.
+	 */
+	readonly reciprocal?: { readonly base: string; readonly on?: string };
+
+	/**
+	 * Les étapes que le calcul rend avec sa réponse (`.reciprocal` : résoudre
+	 * y = f(x), renommer, dire les ensembles) — PR C6b. Les autres commandes n'en
+	 * rendent pas : leurs étapes sont à l'Atelier.
+	 */
+	readonly steps?: readonly RenderedStep[];
 
 	/**
 	 * La ligne de calcul a été lue avec le contexte de l'appelant : un appel, une

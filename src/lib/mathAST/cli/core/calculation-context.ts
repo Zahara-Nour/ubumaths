@@ -7,13 +7,14 @@
  * recopiait dans le sac du registre — les valeurs, les fonctions et les suites
  * explicites PRÊTES. Il grossit ensuite famille par famille : les objets en
  * attente d'une valeur (PR C3), les récurrences et le premier rang des suites
- * (PR C5), les ensembles « sur » (PR C6a), puis réciproques…
+ * (PR C5), les ensembles « sur » (PR C6a), les réciproques (PR C6b)…
  *
  * @module mathAST/cli/core/calculation-context
  */
 
 import type { MathNode } from '../../types';
 import type { Domain } from '../../domain/types';
+import type { RenderedStep } from '../../common/step-renderer-base';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
@@ -44,6 +45,34 @@ export interface PiecewiseFunction {
 	/** Prête et écrite par morceaux : chaque morceau, sa formule en x et son ensemble. */
 	readonly pieces?: readonly { readonly value: MathNode; readonly domain: Domain }[];
 }
+
+/**
+ * La réciproque d'une fonction de l'appelant, calculée par lui : sa formule et son
+ * ensemble de départ, la ligne de `.reciprocal f` — ou la phrase du refus (f pas
+ * bijective, pas une fonction, « n'existe pas »…).
+ */
+export type ContextReciprocal =
+	| {
+			readonly ok: true;
+			/** La formule de f⁻¹, en x ; les valeurs que f cite y gardent leur lettre. */
+			readonly formula: MathNode;
+			/** L'ensemble de départ f(I) ; `null` : ℝ (ou un ensemble que l'appelant ne relit pas). */
+			readonly departure: Domain | null;
+			/** La ligne de `.reciprocal f`, en texte : `f⁻¹(x) = (x-3)/2, ℝ → ℝ`. */
+			readonly output: string;
+			/** La même, en LaTeX. */
+			readonly answer: string;
+			/** Résoudre y = f(x), renommer, dire les ensembles. */
+			readonly steps: readonly RenderedStep[];
+			/** « Étapes faites avec a = 2 ; la carte f⁻¹ suit les curseurs. » */
+			readonly note?: string;
+	  }
+	| {
+			readonly ok: false;
+			readonly message: string;
+			/** Le message cite des formules en `$…$` (réciproques par intervalle). */
+			readonly formulas?: true;
+	  };
 
 export interface CalculationContext {
 	/** Les valeurs prêtes, par nom : leur expression, les autres noms déjà remplacés. */
@@ -115,6 +144,15 @@ export interface CalculationContext {
 	 * (`context-pieces.ts`). Leur formule est dans `functions`. Absent : aucune.
 	 */
 	readonly piecewise?: ReadonlyMap<string, PiecewiseFunction>;
+	/**
+	 * La réciproque d'un objet de l'appelant, calculée QUAND une ligne la cite
+	 * (PR C6b) — `f⁻¹(5)`, `.variations f⁻¹`, `.reciprocal f sur I` : le registre
+	 * remplace `f⁻¹` par sa formule, étudie sur son ensemble de départ, dit le
+	 * refus (`context-reciprocals.ts`). Sans `on` : la réciproque telle qu'elle se
+	 * cite (celle de la carte `f⁻¹` si elle est posée sur un intervalle) ; avec :
+	 * sur l'intervalle tapé, croisé avec l'ensemble de f. Absent : pas de réciproque.
+	 */
+	readonly reciprocals?: (base: string, on?: string) => ContextReciprocal;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`

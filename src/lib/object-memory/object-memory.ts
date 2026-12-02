@@ -2073,14 +2073,15 @@ export class ObjectMemory {
 	/**
 	 * La réciproque de f telle que `f⁻¹` tapé dans une ligne la calcule, à la volée
 	 * (`engine.ts`) : sur l'intervalle tapé pour la carte `f⁻¹` quand elle
-	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose.
+	 * existe, pour que la carte et `f⁻¹(5)` disent la même chose. Avec `on`
+	 * (`.réciproque f sur I`) : sur cet intervalle, croisé avec l'ensemble de f.
 	 */
-	reciprocalOutcome(base: string): ReciprocalOutcome {
+	reciprocalOutcome(base: string, on?: string): ReciprocalOutcome {
 		const card = this.get(reciprocalName(base));
 		return reciprocalOfFunction(
 			this,
 			base,
-			card !== undefined && isFunction(card) ? card.reciprocalOn : undefined
+			on ?? (card !== undefined && isFunction(card) ? card.reciprocalOn : undefined)
 		);
 	}
 

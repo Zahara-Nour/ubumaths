@@ -6,6 +6,7 @@
  */
 
 import type { MathNode } from '../types';
+import type { RenderedStep } from '../common/step-renderer-base';
 import type { EvalState } from './core/eval-state';
 import type { UnderCondition } from '../pedagogical-simplify/under-condition';
 
@@ -66,7 +67,9 @@ export type ErrorCode =
 	/** Égalité ou comparaison qui cite un objet en attente d'une valeur (`f(2) = 4`, f(x) = a x) : message en français, destiné à l'élève */
 	| 'VALUE_AWAITED'
 	/** Comparaison que le calcul ne tranche pas (`2 ≈ 2`, `x > 1` sans valeur) : message en français, destiné à l'élève */
-	| 'RELATION_UNDECIDABLE';
+	| 'RELATION_UNDECIDABLE'
+	/** Réciproque refusée, le message cite des formules en `$…$` (`f⁻¹` par intervalle) : message en français, destiné à l'élève */
+	| 'NOT_BIJECTIVE';
 
 /**
  * Structured error for command execution
@@ -130,6 +133,8 @@ export interface CommandResult {
 	 * écriture tapée pour un résultat exact trop long (`exactTooLong`).
 	 */
 	readonly answer?: string;
+	/** Les étapes que le calcul rend avec sa réponse (`.reciprocal` : résoudre, renommer, ensembles). */
+	readonly steps?: readonly RenderedStep[];
 	/**
 	 * La simplification qui CHANGERAIT le domaine, à côté de `answer` qui le
 	 * garde (`x/x` : `1`, pour x ≠ 0) — ce que `avec` / `dans` autorisent
