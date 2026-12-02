@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 validée, C6a (« sur » et morceaux) en PR, C6b (réciproque) à suivre
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 validée, C6a (#3619 : « sur » et morceaux) mergée ; prochaine : C6b (réciproque)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3613 (C5), PR C6a ouverte._
+_Mis à jour le 2026-12-02, après #3619 (C6a)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,14 +21,22 @@ _Mis à jour le 2026-12-02, après #3613 (C5), PR C6a ouverte._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C6a (« sur » et morceaux) ouverte**, codée, revue Opus passée et
-  corrigée : attendre la CI, merger (`pnpm pr:merger <n>`), prévenir la session « calc » (la
-  résolution par morceaux s'écrit `S = {2}` en texte ; rien d'autre ne change dans `.résoudre`).
-  Puis **C6b — réciproque** (nouveau worktree, même phase 0 validée : lignes « réciproque » de
-  la section « PR C6 — phase 0 »). **C4, C5 et C6a ne sont pas en prod** (aucun `deploy:prod`
-  demandé).
-- **À dire à David au merge de C6a, pas des questions** : les listes « Écarts à la phase 0 » et
-  « Vus, non touchés » de la section « PR C6a » (fin du journal).
+- **Prochaine action** : **PR C6b — réciproque** : nouveau worktree depuis `origin/main`
+  (`ubumaths-wt-registre-reference-c6b`). La phase 0 est DÉJÀ validée (section « PR C6 — phase
+  0 », lignes « réciproque » : C6-N5, C6-N6, C6-E3) : rejouer la sonde du décor réciproque, puis
+  tests rouges, code, revue `code-reviewer` Opus. À sortir de `calcul.ts` : `expandReciprocals`
+  (et `prepared` pour `f⁻¹`), `reciprocalRefusalIn`, `reciprocalDefinitionRefusal`,
+  `withReciprocalNotation`, `reciprocalCommand`, `citedReciprocalInterval` (option `cited` de
+  `withContextArgument`, transitoire). **C4, C5 et C6a ne sont pas en prod** (aucun
+  `deploy:prod` demandé).
+- **État après C6a (#3619)** : le contexte porte `sets` (ensemble des fonctions « sur », hérité
+  compris) et `piecewise` (morceaux) ; le registre refuse l'image hors ensemble à sa porte,
+  étudie sur l'ensemble (`study`), garde `.limite`, dit `.domaine f`, refuse et résout les
+  morceaux (`context-sets.ts`, `context-pieces.ts`, `piecewise-solve.ts`) ; `readDefinitionLine`
+  rend `line.set`. Restent à l'Atelier : les étapes par morceaux (`solvePiecewiseEquation`).
+- **Dit à David le 2026-12-02 (au merge de #3619), pas des questions** : les listes « Écarts à
+  la phase 0 » et « Vus, non touchés » de la section « PR C6a ». **Dit à la session « calc »** :
+  la résolution d'une fonction par morceaux s'écrit `S = {2}` en texte.
 - **Phase 0 de C6 validée le 2026-12-02 (« je valide ») — NE PAS reposer** : Q-C6-1 (a)
   `.évaluer g en x=3` répond 9 ; Q-C6-2 (a) `.domaine f(x+1)` tient compte de l'ensemble choisi ;
   Q-C6-3 (a) `si` refusé d'une phrase (« Écris « pour » ») ; Q-C6-4 (a) DEUX PR : **C6a** « sur »
@@ -179,7 +187,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c6`, `feat/registre-reference-c6`.
+- **Worktree / branche** : aucun (celui de C6a retiré au merge de #3619) ; C6b ouvre le sien.
 
 ---
 
