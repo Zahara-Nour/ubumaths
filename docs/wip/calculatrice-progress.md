@@ -538,6 +538,18 @@ quand elle le jugera bon.
 - **K0-E1** Les refus du registre, inchangés (`tan(90)` en degrés → refus comme `tan(π/2)`).
 - Revue : `code-reviewer` en Opus (mathAST).
 
+**Réponse de `registre-reference` (2026-12-02)** : K0 additive ne gêne pas C2. C2 (pas encore
+mergée) ajoute à `CalculationContext` un champ OBLIGATOIRE `names` (tous les noms pris et leur
+genre) : mettre `angleUnit?` en fin d'interface, ajouter `names` aux contextes faits à la main
+dans les tests après son merge. Dans `web-repl-engine.ts`, C2 touche `withContext` (champ privé
+`this.context`) et un bloc juste avant « Les suites : u(n+1) = … » ; pas `decimalFields` ni
+`approximation.ts`. Pour la décision 32 (K7) : `readDefinitionLine(ligne, noms)` rend
+`definition = { name, parameter?, body }` sans ranger ; `planDefinition(mémoire, définition,
+'text')` rend `existing` (l'objet qui serait remplacé) et `replacementNote` ; `storeDefinition`
+range — « Remplacer f ? » se pose entre les deux. Règle de David côté C2 : la forme du membre de
+gauche décide ; `f(x,y) = …` refusé. Elle reprendra plus tard le retrait de l'arrondi (corpus
+compris) ; elle n'inscrit pas les écarts √(−1) et ln(0) sans demande de David.
+
 **Q7 — `arccos(1/2)` en degrés.** (a) `60`, un nombre, comme toutes les calculatrices (reco :
 la copie dans le champ réponse donne ce que la question attend) ; (b) `60°`, avec l'unité.
 
