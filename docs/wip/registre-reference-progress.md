@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé ; PR C1 ouverte (relue, corrigée)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 mergée (#3600 : le contexte de calcul passe la porte) ; prochaine : C2 (phase 0 à écrire)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C validé et PR C1 ouverte le même jour._
+_Mis à jour le 2026-12-02, après #3600 (C1, première PR de l'étape C)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,12 +21,22 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **merger la PR C1** (étape C, neuf PR C1 à C9 validées par David, section
-  « Étape C — découpage fin » en fin de journal). C1 est écrite, relue (Opus) et corrigée, section
-  « PR C1 » ; PR ouverte le 2026-12-02, `pnpm pr:merger` l'attend. Après le merge : réécrire ce
-  bloc, prévenir « calc » (rien ne change dans les réponses de `.résoudre`), puis **C2 — une
-  seule lecture d'une ligne qui définit** (phase 0 à écrire, sonde des divergences d'abord ;
-  besoin de « calc », neuvième message : savoir AVANT de ranger qu'une ligne redéfinirait un nom).
+- **Prochaine action** : **PR C2 — une seule lecture d'une ligne qui définit** (étape C, neuf PR
+  C1 à C9 validées par David, section « Étape C — découpage fin » en fin de journal ; **C1
+  mergée, #3600**). Rien n'est commencé : créer un worktree depuis `origin/main`, SONDER les
+  divergences entre les trois lectures (`defineObject` de `calcul.ts`, `define` de
+  `math-terminal/session.ts`, `typedDefinition` / `executeSequenceLine` du registre : `a(n) = 3`
+  sur une valeur `a`, `f(x,y) = …`, noms de plusieurs lettres), écrire la phase 0, puis ATTENDRE
+  David. Besoin de « calc » (neuvième message) : la lecture dit AVANT de ranger qu'une ligne
+  redéfinirait un nom existant — lire et ranger restent deux temps. Le registre répond « ceci
+  définit f », la mémoire range (ADR 0048).
+- **État après C1** : le registre reçoit le contexte de calcul (`calculationContextOf`,
+  `execute(ligne, contexte)`) et ne retient rien ; `syncEngine` retirée ; `b <- 5`, `a := 2`
+  refusés d'une phrase dans l'Atelier (V166 réglé). Pas en prod (aucun `deploy:prod` demandé).
+  Restent au registre jusqu'à C9 : mode exact / décimal, dernière expression, dernière grandeur,
+  et le sac pour les appels sans contexte.
+- **À dire à David** : une comparaison tapée seule répond `false` / `true` en anglais dans Calcul
+  (`f(2)<-1` → `false`), antérieur, non touché.
 - **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
   vérifications à l'écran (carte de `1/n` → écart **V167** inscrit ; reste `\text{our}x=1` non
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
@@ -117,8 +127,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-contexte`, branche
-  `refactor/registre-reference-contexte` (créés le 2026-12-02 ; PR C1 ouverte).
+- **Worktree / branche** : aucun après le merge de C1 (#3600) ; C2 : en créer un.
 
 ---
 
