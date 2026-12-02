@@ -1,0 +1,619 @@
+/**
+ * L'argument d'une commande, lu avec le contexte de calcul (ADR 0048 ;
+ * registre-reference, étape C, PR C4) : ce que l'Atelier faisait à la main avant
+ * d'appeler le registre (`substituteNames`, `replaceCalls`, `substituteArguments`,
+ * la lettre `f(t)`, les refus « en erreur » et « en attente »), et que
+ * `pnpm math` et la calculatrice n'avaient pas.
+ *
+ * Chaque PARTIE de l'argument — l'expression, les bornes, la valeur après `en`,
+ * l'intervalle, la seconde expression — est lue en arbre, et ses noms, ses appels
+ * et ses dérivées remplacés par leur formule ; jamais la variable, ni la lettre
+ * nommée après `en`. Les lettres attendues par un objet en attente restent des
+ * lettres (`f(x) = a x` : `.dériver f` → a).
+ *
+ * @module mathAST/cli/core/context-arguments
+ */
+
+import type { MathNode } from '../../types';
+import type { FunctionDefinition } from '../../eval/function-bindings';
+import type { CalculationContext } from './calculation-context';
+import type { ErrorCode } from '../types';
+import type { DerivativeName } from './derivative-name';
+import type { CommandArguments } from './variable-argument';
+import { substitute } from '../../eval/substitute';
+import { simplify } from '../../simplify/simplify';
+import { mapNode } from '../../transforms';
+import { transformAST } from '../../visitor';
+import { isFunction, isVariable } from '../../guards';
+import { toCustom } from '../../custom-generator';
+import { parse } from './pipeline';
+import { createEvalState } from './eval-state';
+import { VALUE_AWAITED, derivativeOf, hasPieces, indexedTermsAsCalls } from './context-calls';
+import { dependsOnMessage } from './parameter-refusal';
+import { namesTheFunction, typedFunctionName } from './derivative-name';
+import { splitLimitLine } from './limit-answer';
+import { isKeywordCommand, readCommandArguments, writeCommandArguments } from './variable-argument';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+/** L'argument d'une commande, lu avec le contexte. */
+export type ContextArgument =
+	| {
+			readonly reads: 'argument';
+			/** L'argument à donner à la commande : les noms remplacés, la variable dite. */
+			readonly text: string;
+			/** Les parties TAPÉES d'une commande à mots-clés ; `null` pour les autres. */
+			readonly typed: CommandArguments | null;
+			/** Les mêmes parties, les noms remplacés et la lettre de la fonction appliquée. */
+			readonly args: CommandArguments | null;
+			/** « Fonctions écrites avec des lettres différentes : calcul en x. », ou `null`. */
+			readonly note: string | null;
+			/** `.diff f` : la dérivée à nommer (`f'(t) = …`), ou `null` pour une expression. */
+			readonly derivative: DerivativeName | null;
+			/** La lettre des fonctions citées seules, quand le calcul se fait dans cette lettre. */
+			readonly letter: string | null;
+	  }
+	| { readonly reads: 'refusal'; readonly message: string; readonly code: ErrorCode }
+	/** Une partie cite un objet mais ne se lit pas : à l'appelant de dire son refus. */
+	| { readonly reads: 'unreadable' };
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Un objet qu'aucune ligne ne peut citer (en erreur, en attente d'une fonction), ou une lettre déjà posée. */
+export const OBJECT_REFUSED = 'INPUT_REFUSED' satisfies ErrorCode;
+
+/** La lettre dans laquelle le contexte porte la formule d'une fonction. */
+const INTERNAL_LETTER = 'x';
+
+/**
+ * Les commandes dont la réponse dépend du SIGNE ou de la valeur d'un paramètre :
+ * `.résoudre a x = 0` (a = 0 ?), `.limite e^{a x}`, `.variations` (signe de
+ * f' = a)… Avec un objet en attente d'une valeur, elles refusent plutôt que de
+ * répondre faux (V56 ; Q-C4-5 pour les valeurs et les suites).
+ */
+const PARAMETER_BLOCKED: ReadonlySet<string> = new Set([
+	'solve',
+	'variations',
+	'limit',
+	'domain',
+	'reciprocal'
+]);
+
+/**
+ * Les commandes qui lisent une EXPRESSION, où les noms du contexte sont
+ * remplacés. Les autres lisent un nom (`.reciprocal f`), des données
+ * (`.stats`), ou écrivent dans le sac (`.def`, `.let`…).
+ */
+const EXPRESSION_COMMANDS: ReadonlySet<string> = new Set([
+	'custom',
+	'diff',
+	'domain',
+	'equiv',
+	'eval',
+	'expand',
+	'factor',
+	'hash',
+	'integrate',
+	'latex',
+	'limit',
+	'normal',
+	'parse',
+	'simplify',
+	'solve',
+	'taylor',
+	'tree',
+	'variations'
+]);
+
+/** Les commandes d'écriture, qui montrent un terme indicé (`u_3`) tel que tapé. */
+const WRITING_COMMANDS: ReadonlySet<string> = new Set([
+	'custom',
+	'hash',
+	'latex',
+	'normal',
+	'parse',
+	'tree'
+]);
+
+export const MIXED_LETTERS_NOTE = 'Fonctions écrites avec des lettres différentes : calcul en x.';
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+function escaped(name: string): string {
+	return name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Un objet de l'appelant, cité (`f`, `f(2)`, `f'`) dans un texte. */
+export function citesName(typed: string, name: string): boolean {
+	return new RegExp(`(?<![A-Za-z_\\\\])${escaped(name)}(?![A-Za-z_0-9])`).test(typed);
+}
+
+/**
+ * Le refus d'un texte qui cite un objet que personne ne peut citer (en erreur,
+ * en attente d'une fonction), ou `null`. Lu dans le TEXTE : l'argument d'une
+ * commande porte des mots-clés qu'aucun parseur ne lit en entier.
+ */
+export function refusedObjectIn(typed: string, context: CalculationContext): string | null {
+	for (const [name, message] of context.refused ?? []) {
+		if (citesName(typed, name) || citesTerm(typed, name, context)) return message;
+	}
+	return null;
+}
+
+/**
+ * Une fonction ou une suite citée par un terme indicé (`u_n`, `u_3`, `u_{n+1}`),
+ * quand ce terme n'est pas lui-même un objet (`u_3 = 5` posé à part).
+ */
+function citesTerm(
+	typed: string,
+	name: string,
+	context: CalculationContext,
+	/** Seulement un rang écrit en chiffres (`u_3`), que le registre lit lui-même `u(3)`. */
+	numbered = false
+): boolean {
+	const term = new RegExp(`(?<![A-Za-z_\\\\])${escaped(name)}_(\\{[^}]*\\}|[A-Za-z0-9])`, 'g');
+	for (const match of typed.matchAll(term)) {
+		const index = match[1].replace(/[{}]/g, '');
+		if (numbered && !/^\d+$/.test(index)) continue;
+		if (!context.names.has(`${name}_${index}`)) return true;
+	}
+	return false;
+}
+
+/** Les lettres qu'attendent les objets en attente cités par le texte. */
+function awaitedIn(typed: string, context: CalculationContext, functionsOnly = false): string[] {
+	const letters: string[] = [];
+	for (const [name, awaited] of context.pending?.awaited ?? []) {
+		if (functionsOnly && context.pending?.values.has(name) === true) continue;
+		if (!citesName(typed, name) && !citesTerm(typed, name, context)) continue;
+		for (const letter of awaited) if (!letters.includes(letter)) letters.push(letter);
+	}
+	return letters;
+}
+
+/**
+ * Le refus d'une commande dont la réponse dépend d'une lettre attendue par un
+ * objet cité (« Le résultat dépend de a… »), ou `null`. `.eval`, lui, reçoit la
+ * valeur de la lettre après `en` (E6).
+ */
+export function awaitedRefusalIn(
+	command: string,
+	typed: string,
+	context: CalculationContext
+): string | null {
+	if (!PARAMETER_BLOCKED.has(command)) return null;
+	// `.reciprocal c` d'une VALEUR : le refus de nature (« Seule une fonction… ») est celui de la commande
+	const awaited = awaitedIn(typed, context, command === 'reciprocal');
+	return awaited.length === 0 ? null : dependsOnMessage(awaited);
+}
+
+/** Les fonctions (pas les suites) de l'appelant, prêtes ou en attente. */
+function functionNames(context: CalculationContext): string[] {
+	return [...context.names].filter(([, kind]) => kind === 'function').map(([name]) => name);
+}
+
+function parsed(text: string, context: CalculationContext): MathNode | undefined {
+	const state = createEvalState();
+	for (const name of Object.keys(context.functions)) state.functionNames.add(name);
+	for (const name of Object.keys(context.pending?.functions ?? {})) state.functionNames.add(name);
+	return parse(text, { evalState: state }).ast;
+}
+
+/** L'arbre où la variable `from` devient `to` ; un nom indicé (`x_1`) est un autre nom. */
+function renamed(ast: MathNode, from: string, to: string): MathNode {
+	return transformAST(ast, {
+		enterSubscript: () => 'skip',
+		enterVariable: (node) => (node.name === from ? { ...node, name: to } : undefined)
+	});
+}
+
+/**
+ * Un arbre, les noms du contexte remplacés : valeurs (prêtes ou en attente),
+ * fonctions et suites explicites citées seules (`f` → sa formule), appels
+ * (`f(2x)`), dérivées (`f'(x)`, `f''`).
+ *
+ * ⚠️ De l'INTÉRIEUR vers l'extérieur (`mapNode` est ascendant), et UNE seule
+ * passe de `substitute` : `f(f(x))` donne `a(ax)`, et x remplacé par `2x` ne
+ * l'est qu'une fois (`context-calls.ts`). Une formule remplacée n'est pas relue :
+ * le x de `f` n'est jamais pris pour une valeur posée x.
+ *
+ * `null` : une dérivée qui ne se calcule pas.
+ */
+function namesReplaced(
+	typed: MathNode,
+	context: CalculationContext,
+	terms: boolean
+): MathNode | null {
+	// Une commande d'écriture montre `u_3` tel que tapé
+	const ast = terms ? indexedTermsAsCalls(typed, context) : typed;
+	// `u_n`, `u_{n+1}` : le nom sous un indice n'est pas un nom à remplacer (les rangs
+	// d'une suite sont lus par l'appelant ou par la commande, PR C5)
+	const indexed = new Set<MathNode>();
+	transformAST(ast, {
+		enterSubscript: (subscript) => {
+			mapNode(subscript, (node) => {
+				if (isVariable(node)) indexed.add(node);
+				return node;
+			});
+			return 'skip';
+		}
+	});
+	const pendingFunctions = context.pending?.functions ?? {};
+	let underivable = false;
+	const definitionOf = (name: string): FunctionDefinition | undefined => {
+		const definition = pendingFunctions[name] ?? context.functions[name];
+		return definition?.parameters.length === 1 ? definition : undefined;
+	};
+	const replaced = mapNode(ast, (node) => {
+		if (isVariable(node)) {
+			if (indexed.has(node)) return node;
+			const value = context.values.get(node.name) ?? context.pending?.values.get(node.name);
+			if (value !== undefined) return value;
+			return definitionOf(node.name)?.expression ?? node;
+		}
+		if (!isFunction(node) || node.isInverse === true || node.power !== undefined) return node;
+		const definition = definitionOf(node.name);
+		if (definition === undefined) return node;
+		const [parameter] = definition.parameters;
+		const order = node.derivativeOrder ?? 0;
+		let body = definition.expression;
+		if (order >= 1) {
+			if (parameter !== INTERNAL_LETTER || node.args.length > 1) return node;
+			try {
+				body = derivativeOf(body, order);
+			} catch {
+				underivable = true;
+				return node;
+			}
+		} else if (node.args.length !== 1 || hasPieces(body)) {
+			// Une fonction par morceaux garde ses appels écrits (PR C6)
+			return node;
+		}
+		return node.args.length === 0
+			? body
+			: substitute(body, { [parameter]: node.args[0] }, { maxIterations: 1 });
+	});
+	return underivable ? null : replaced;
+}
+
+/**
+ * Une partie de l'argument d'une commande (une expression), les noms du
+ * contexte remplacés, en texte. Telle quelle quand elle ne cite rien du
+ * contexte ; `null` quand elle cite un objet mais ne se lit pas.
+ */
+export function contextExpression(
+	text: string,
+	context: CalculationContext,
+	/** `u_3` lu comme le terme `u(3)` ; `false` pour une commande d'écriture. */
+	terms = true
+): string | null {
+	if (text.trim() === '') return text;
+	const names = [
+		...context.values.keys(),
+		...Object.keys(context.functions),
+		...(context.pending?.values.keys() ?? []),
+		...Object.keys(context.pending?.functions ?? {})
+	];
+	const functions = [
+		...Object.keys(context.functions),
+		...Object.keys(context.pending?.functions ?? {})
+	];
+	if (
+		!names.some((name) => citesName(text, name)) &&
+		!(terms && functions.some((name) => citesTerm(text, name, context, true)))
+	) {
+		return text;
+	}
+	const ast = parsed(text, context);
+	if (ast === undefined) return null;
+	const replaced = namesReplaced(ast, context, terms);
+	return replaced === null ? null : toCustom(replaced);
+}
+
+/**
+ * La lettre des fonctions citées SEULES (`f`, `f'`, pas `f(2t)`, dont l'appel
+ * porte déjà son argument) dans une saisie : `single` si toutes ont la même
+ * lettre autre que x et que x n'est pas tapé à côté ; `mixed` si les lettres se
+ * mêlent ; `null` sinon (rien à récrire).
+ */
+function functionLetterOf(
+	typed: string,
+	context: CalculationContext
+): { readonly kind: 'single'; readonly letter: string } | { readonly kind: 'mixed' } | null {
+	const letters = new Set<string>();
+	let rest = typed;
+	for (const name of functionNames(context)) {
+		const bare = new RegExp(`(?<![A-Za-z_])${escaped(name)}'*(?![A-Za-z_0-9'(])`, 'g');
+		if (!bare.test(typed)) continue;
+		letters.add(context.letters?.get(name) ?? INTERNAL_LETTER);
+		rest = rest.replace(bare, ' ');
+	}
+	if (letters.size === 0) return null;
+	// x tapé à côté (hors appels `f(x)`) : il se mêle à la lettre de la fonction
+	const typedX = /(?<![A-Za-z\\_])x(?![A-Za-z_])/.test(
+		rest.replace(/[A-Za-z_]\w*'*\([^()]*\)/g, ' ')
+	);
+	if (typedX) letters.add(INTERNAL_LETTER);
+	if (letters.size > 1) return { kind: 'mixed' };
+	const [letter] = letters;
+	return letter === INTERNAL_LETTER ? null : { kind: 'single', letter };
+}
+
+/**
+ * La dérivée à nommer quand la cible de `.diff` est une fonction de l'appelant
+ * citée par son nom seul (`f`, `f(x)`, `f'`), dans sa lettre ; `null` pour une
+ * expression (`f(x)+1`, `f(t)` pour f en x — Q-D1).
+ */
+function derivativeNameOf(
+	typedTarget: string,
+	typedVariable: string | null,
+	context: CalculationContext
+): DerivativeName | null {
+	const typed = typedFunctionName(typedTarget);
+	if (typed === null || context.names.get(typed.name) !== 'function') return null;
+	const letter = context.letters?.get(typed.name) ?? INTERNAL_LETTER;
+	if (!namesTheFunction(typed, letter, typedVariable)) return null;
+	return { name: typed.name, order: typed.order + 1, letter };
+}
+
+/** Une suite citée par `.diff` : seule (`u`) ou à un rang qui n'est pas un nombre (`u(n)`). */
+function derivedSequenceIn(expression: string, context: CalculationContext): string | null {
+	for (const [name, kind] of context.names) {
+		if (kind !== 'sequence' || !citesName(expression, name)) continue;
+		const term = new RegExp(
+			`(?<![A-Za-z_\\\\])${escaped(name)}(?:_\\{?\\d+\\}?|\\s*\\(\\s*\\d+\\s*\\))`,
+			'g'
+		);
+		if (citesName(expression.replace(term, ' '), name)) return name;
+	}
+	return null;
+}
+
+/** La valeur d'une lettre déjà posée, comme la dit le refus : réduite (`a + 1` avec a = 2 → 3). */
+function posedValueText(value: MathNode): string {
+	return toCustom(simplify(value).result);
+}
+
+function refusal(message: string, code: ErrorCode = OBJECT_REFUSED): ContextArgument {
+	return { reads: 'refusal', message, code };
+}
+
+/**
+ * Un texte qui n'est pas une expression — le point d'une limite (`0 à droite`,
+ * `x=0+`), un intervalle (`[a ; +∞[`) — où les valeurs posées sont remplacées mot
+ * à mot. La valeur n'est réduite que si son nom est cité.
+ */
+function posedValuesIn(text: string, context: CalculationContext): string {
+	let result = text;
+	for (const [name, value] of context.values) {
+		const alone = new RegExp(`(?<![A-Za-zÀ-ÿ_\\\\])${escaped(name)}(?![A-Za-zÀ-ÿ_0-9]|\\s*=)`, 'g');
+		if (alone.test(result)) result = result.replace(alone, () => `(${posedValueText(value)})`);
+	}
+	return result;
+}
+
+/** `.limite EXPR en POINT` : l'expression et le point, chacun remplacé. */
+function limitArgument(typed: string, context: CalculationContext): ContextArgument {
+	const unchanged: ContextArgument = {
+		reads: 'argument',
+		text: typed,
+		typed: null,
+		args: null,
+		note: null,
+		derivative: null,
+		letter: null
+	};
+	const line = splitLimitLine(typed);
+	// Sans point lisible, la commande dit elle-même ce qui manque
+	if (!line.ok) return unchanged;
+	const expression = contextExpression(line.expression, context);
+	if (expression === null) return { reads: 'unreadable' };
+	// Le point : une expression (`f(a)`, `x=a`), sinon un texte à mots (`a à droite`, `a+`)
+	const side = /\s+[àaÀA]\s+(?:droite|gauche)\s*$/i.exec(line.point);
+	const place = side === null ? line.point : line.point.slice(0, side.index);
+	const calls = [
+		...Object.keys(context.functions),
+		...Object.keys(context.pending?.functions ?? {})
+	].some((name) => citesName(place, name));
+	const read = calls ? contextExpression(place, context) : null;
+	const point = (read ?? posedValuesIn(place, context)) + (side === null ? '' : side[0]);
+	// Une fonction ou une suite citée seule garde son nom : la commande la lit elle-même (L6)
+	const bare = typedFunctionName(line.expression);
+	const kept = bare !== null && bare.order === 0 && context.names.has(bare.name);
+	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}` };
+}
+
+/**
+ * L'argument d'une commande lu avec le contexte : les noms remplacés partie par
+ * partie, la lettre de la fonction appliquée, ou le refus.
+ *
+ * Refus, dans l'ordre : un objet en erreur ou en attente d'une fonction cité ;
+ * une commande dont la réponse dépend d'une lettre attendue (`.solve`,
+ * `.variations`, `.limit`, `.domain`) ; la lettre nommée (`pour a`, `en a=1`)
+ * qui vaut déjà quelque chose (Q-C4-2) ; `.diff` d'une suite (Q-C4-3).
+ *
+ * @param command le nom de la commande au registre (`diff`, `solve`…)
+ */
+export function withContextArgument(
+	command: string,
+	typed: string,
+	context: CalculationContext,
+	options?: {
+		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (`f⁻¹`, jusqu'à la PR C6). */
+		readonly prepare?: (part: string) => string;
+		/**
+		 * L'argument reste tel que tapé quand il cite une suite explicite prête : le
+		 * registre lit lui-même les suites dans `.solve`, `.variations` et `.limit`
+		 * (rangs entiers, `u(n+1) − u(n)`) — jusqu'à la PR C5.
+		 */
+		readonly keepSequences?: boolean;
+	}
+): ContextArgument {
+	const unchanged: ContextArgument = {
+		reads: 'argument',
+		text: typed,
+		typed: null,
+		args: null,
+		note: null,
+		derivative: null,
+		letter: null
+	};
+	// `.reciprocal` lit un NOM de fonction : rien n'y est remplacé, mais les refus valent
+	const reads = EXPRESSION_COMMANDS.has(command);
+	if ((!reads && command !== 'reciprocal') || typed.trim() === '') return unchanged;
+
+	const refused = refusedObjectIn(typed, context);
+	if (refused !== null) return refusal(refused);
+	const awaited = awaitedRefusalIn(command, typed, context);
+	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
+	if (!reads) return unchanged;
+
+	if (options?.keepSequences === true) {
+		const sequence = Object.entries(context.functions).some(
+			([name, definition]) =>
+				definition.parameters[0] === 'n' &&
+				(citesName(typed, name) || citesTerm(typed, name, context))
+		);
+		if (sequence) return unchanged;
+	}
+
+	if (command === 'limit') return limitArgument(typed, context);
+
+	const prepare = options?.prepare ?? ((text: string) => text);
+	if (!isKeywordCommand(command)) {
+		const text = contextExpression(prepare(typed), context, !WRITING_COMMANDS.has(command));
+		return text === null ? { reads: 'unreadable' } : { ...unchanged, text };
+	}
+
+	const reading = readCommandArguments(command, typed);
+	// Des mots-clés mal écrits : la commande dit elle-même la forme attendue
+	if (!reading.ok) return unchanged;
+	const typedArgs = reading.args;
+
+	// La lettre nommée vaut déjà quelque chose chez l'appelant
+	const posed = typedArgs.assignments.find((a) => context.values.has(a.name));
+	if (posed !== undefined) {
+		const value = context.values.get(posed.name);
+		const shown = value === undefined ? '' : posedValueText(value);
+		return refusal(
+			`${posed.name} vaut déjà ${shown} dans l'atelier : retire « ${posed.name}=${posed.value} », ou efface ${posed.name} avant.`
+		);
+	}
+	const variableValue =
+		typedArgs.variable === null ? undefined : context.values.get(typedArgs.variable);
+	if (typedArgs.variable !== null && variableValue !== undefined) {
+		return refusal(
+			`${typedArgs.variable} vaut déjà ${posedValueText(variableValue)} dans l'atelier : efface ${typedArgs.variable} avant.`
+		);
+	}
+	if (command === 'diff') {
+		const sequence = derivedSequenceIn(typedArgs.expression, context);
+		if (sequence !== null) {
+			return refusal(
+				`« ${sequence} » est une suite : elle n'a pas de dérivée.`,
+				'NOT_DIFFERENTIABLE'
+			);
+		}
+	}
+
+	// Chaque partie, les noms remplacés — jamais la variable ni la lettre après `en`
+	const part = (text: string | null): string | null | undefined =>
+		text === null ? null : (contextExpression(prepare(text), context) ?? undefined);
+	// `.equiv X === Y` : les deux membres, chacun lu
+	const sides =
+		command === 'equiv' && typedArgs.other === null ? typedArgs.expression.split('===') : null;
+	const expression =
+		sides !== null && sides.length === 2
+			? sides.map((side) => part(side.trim())).some((side) => typeof side !== 'string')
+				? undefined
+				: sides.map((side) => part(side.trim())).join(' === ')
+			: part(typedArgs.expression);
+	const lower = part(typedArgs.bounds?.lower ?? null);
+	const upper = part(typedArgs.bounds?.upper ?? null);
+	const values = typedArgs.assignments.map((assignment) => part(assignment.value));
+	// Un intervalle (`[a ; +∞[`) n'est pas une expression : ses valeurs, mot à mot
+	const interval =
+		typedArgs.interval === null ? null : posedValuesIn(prepare(typedArgs.interval), context);
+	const other = part(typedArgs.other);
+	if (
+		[expression, lower, upper, interval, other, ...values].some((read) => read === undefined) ||
+		expression === null ||
+		expression === undefined
+	) {
+		return { reads: 'unreadable' };
+	}
+	let args: CommandArguments = {
+		...typedArgs,
+		expression,
+		bounds:
+			typeof lower === 'string' && typeof upper === 'string' ? { lower, upper } : typedArgs.bounds,
+		assignments: typedArgs.assignments.map((assignment, index) => ({
+			...assignment,
+			value: values[index] ?? assignment.value
+		})),
+		interval: interval ?? null,
+		other: other ?? null
+	};
+
+	// Une fonction de l'appelant se traite dans SA lettre (#905, décision de David
+	// 2026-10-08) : portée en x, sa formule est récrite en t, et le calcul se fait
+	// en t. Plusieurs lettres mêlées : en x, et on le dit.
+	// ⚠️ Seulement si la variable n'est pas tapée, ou si c'est SA lettre : avec
+	// f(t) = t³, `.dériver f pour x` lit f en x au lieu de dériver t³ par rapport
+	// à x (revue #962).
+	const letter = command === 'equiv' ? null : functionLetterOf(typedArgs.expression, context);
+	// `.eval` : la lettre des fonctions citées est celle de la valeur tapée
+	// (`en t=2`) ; à plusieurs lettres (E6), celle qui porte leur nom
+	const evalAssignment =
+		typedArgs.assignments.length === 1
+			? typedArgs.assignments[0]
+			: (typedArgs.assignments.find(
+					(a) => a.name === (letter?.kind === 'single' ? letter.letter : INTERNAL_LETTER)
+				) ?? null);
+	const typedVariable = typedArgs.variable ?? evalAssignment?.name ?? null;
+	if (letter?.kind === 'single' && (typedVariable === null || typedVariable === letter.letter)) {
+		const ast = parsed(args.expression, context);
+		if (ast === undefined) return { reads: 'unreadable' };
+		args = {
+			...args,
+			expression: toCustom(renamed(ast, INTERNAL_LETTER, letter.letter)),
+			variable: command === 'eval' ? args.variable : (args.variable ?? letter.letter)
+		};
+	}
+	const note = letter?.kind === 'mixed' && typedVariable === null ? MIXED_LETTERS_NOTE : null;
+
+	// `.diff f` : une fonction de l'appelant est portée en x, même quand sa formule
+	// n'en contient pas — `f(x) = k` se dériverait sinon en k, et répondrait 1
+	const target = /^(.+?)\s*(?:\(\s*x\s*\))?$/.exec(typedArgs.expression)?.[1];
+	if (
+		command === 'diff' &&
+		args.variable === null &&
+		target !== undefined &&
+		context.names.get(target) === 'function'
+	) {
+		args = { ...args, variable: INTERNAL_LETTER };
+	}
+	// `.diff f + g`, lettres mêlées : en x, que la commande ne devinerait pas (f et g sont remplacées)
+	if (note !== null && args.variable === null && command !== 'eval') {
+		args = { ...args, variable: INTERNAL_LETTER };
+	}
+
+	return {
+		reads: 'argument',
+		text: writeCommandArguments(args),
+		typed: typedArgs,
+		args,
+		note,
+		derivative:
+			command === 'diff'
+				? derivativeNameOf(typedArgs.expression, typedArgs.variable, context)
+				: null,
+		letter: letter?.kind === 'single' ? letter.letter : null
+	};
+}

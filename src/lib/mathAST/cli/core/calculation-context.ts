@@ -34,8 +34,8 @@ export interface CalculationContext {
 	 * sans a, `a = b + 1` sans b. Leur formule, tout ce qui est connu déjà
 	 * remplacé : seules les lettres attendues y restent. Une ligne de calcul
 	 * répond avec ces lettres (`f(2)` → `2a`), une égalité ou une comparaison se
-	 * refuse (`context-calls.ts`). Les commandes ne les lisent pas encore (PR C4).
-	 * Absent : aucun objet en attente.
+	 * refuse (`context-calls.ts`). Les commandes les lisent de même (PR C4,
+	 * `context-arguments.ts`). Absent : aucun objet en attente.
 	 */
 	readonly pending?: {
 		/** Fonctions (en x) et suites explicites (en n). */
@@ -44,6 +44,20 @@ export interface CalculationContext {
 		/** Par nom d'objet en attente, les lettres qu'il attend. */
 		readonly awaited: ReadonlyMap<string, readonly string[]>;
 	};
+	/**
+	 * La lettre des fonctions, prêtes ou en attente, écrites avec une autre lettre
+	 * que x (`g(t) = t^3` → `g` : `t`) — PR C4. Leur formule, elle, est toujours en
+	 * x : une commande qui cite `g` seule répond dans sa lettre (`g'(t) = 3t^2`).
+	 * Absent : toutes en x.
+	 */
+	readonly letters?: ReadonlyMap<string, string>;
+	/**
+	 * Les objets qu'aucune ligne ne peut citer, et la phrase du refus (PR C4) : un
+	 * objet en erreur (« « f » est mal définie… »), une fonction en attente d'une
+	 * FONCTION (`p(x) = q(x) + 1` sans q : le message de sa carte — Q-C4-1, David,
+	 * 2026-12-02). Absent : aucun.
+	 */
+	readonly refused?: ReadonlyMap<string, string>;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`

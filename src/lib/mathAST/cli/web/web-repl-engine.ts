@@ -10,6 +10,7 @@ import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
+import type { Command } from '../core/command-registry';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
 import { hideIndexedNames } from '../../common/indexed-names';
 import { getFunctionNames, getFunction } from '../core/eval-state';
@@ -134,6 +135,8 @@ import { tidy } from '../../tidy';
 // ⚠️ Après `tidy` et les limites : importé en tête, ce module (dérivation, forme finale)
 // faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
+import { withContextArgument } from '../core/context-arguments';
+import { namedDerivative } from '../core/derivative-name';
 import {
 	conditionsLeft,
 	hypothesisVerdict,
@@ -289,6 +292,23 @@ export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
 function refusedResult(message: string): ReplExecutionResult {
 	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
 }
+
+/** Les commandes qui lisent elles-mêmes une suite explicite citée (rangs entiers), jusqu'à la PR C5. */
+const SEQUENCE_COMMANDS: ReadonlySet<string> = new Set(['solve', 'variations', 'limit']);
+
+/** Le refus d'une commande, où l'expression lue redevient celle que l'élève a tapée. */
+function typedCited(result: ReplExecutionResult, read: string, typed: string): ReplExecutionResult {
+	if (read === typed || result.error === undefined) return result;
+	const written = (text: string) => text.replace(` ${read} en `, ` ${typed} en `);
+	return {
+		...result,
+		output: written(result.output),
+		error: { ...result.error, message: written(result.error.message) }
+	};
+}
+
+/** Une partie de l'argument cite un objet de l'appelant mais ne se lit pas. */
+const UNREADABLE_ARGUMENT = 'Je n’ai pas su lire cette commande.';
 
 /** « Le résultat dépend de a… » : une égalité ou une comparaison sur un objet en attente (PR C3). */
 function awaitedResult(awaited: readonly string[]): ReplExecutionResult {
@@ -449,6 +469,12 @@ export class WebReplEngine {
 	private context: CalculationContext | null = null;
 	/** Un appel de la ligne en cours a été remplacé d'après le contexte (`withContextCalls`). */
 	private contextCalls = false;
+	/**
+	 * L'appelant a déjà lu l'argument de la commande dans le contexte
+	 * (`withContextArgument`) : l'Atelier, le temps que ses autres remplacements —
+	 * rangs, « sur », degrés — descendent ici (PR C5, C6).
+	 */
+	private argumentRead = false;
 	/** La dernière grandeur calculée, exacte : celle que `.convert` reprend. */
 	private lastQuantity: MathNode | null = null;
 	/** Ce que l'élève a vu de `lastQuantity` (une durée composée), pour `.convert` */
@@ -476,14 +502,24 @@ export class WebReplEngine {
 	 * @param input - The input string to execute
 	 * @returns Execution result with output, AST, and metadata
 	 */
-	execute(input: string, context?: CalculationContext): ReplExecutionResult {
+	execute(
+		input: string,
+		context?: CalculationContext,
+		options?: { readonly argumentRead?: boolean }
+	): ReplExecutionResult {
 		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
 		// anglais (« Unexpected token: EOF ») — 2026-10-12
 		if (context === undefined) return withFrenchErrors(this.executeUnderHypotheses(input));
 		return this.withContext(context, () => {
 			this.contextCalls = false;
-			const result = withFrenchErrors(this.executeUnderHypotheses(input));
-			return this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+			const outer = this.argumentRead;
+			this.argumentRead = options?.argumentRead === true;
+			try {
+				const result = withFrenchErrors(this.executeUnderHypotheses(input));
+				return this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+			} finally {
+				this.argumentRead = outer;
+			}
 		});
 	}
 
@@ -853,6 +889,39 @@ export class WebReplEngine {
 		const recurrence = this.recurrenceCitedBy(command.name, args);
 		if (recurrence !== null) return refusedResult(recurrenceInCommandMessage(recurrence));
 
+		// Les noms de l'appelant, remplacés dans l'argument d'après le contexte (PR C4)
+		const read =
+			this.context === null || this.argumentRead
+				? null
+				: withContextArgument(command.name, args, this.context, {
+						keepSequences: SEQUENCE_COMMANDS.has(command.name)
+					});
+		if (read?.reads === 'refusal') {
+			return {
+				success: false,
+				output: read.message,
+				error: { code: read.code, message: read.message }
+			};
+		}
+		if (read?.reads === 'unreadable') return refusedResult(UNREADABLE_ARGUMENT);
+		if (read !== null) {
+			const executed = this.executeReadCommand(command, cmdName, read.text);
+			// Un refus qui propose une commande la cite telle que tapée : `.évaluer f en …`,
+			// pas `.évaluer ax en …`
+			const result =
+				executed.success || read.args === null || read.typed === null
+					? executed
+					: typedCited(executed, read.args.expression, read.typed.expression);
+			const named = read.derivative === null ? result : namedDerivative(result, read.derivative);
+			return read.note === null || !named.success
+				? named
+				: { ...named, output: `${named.output}\n${read.note}`, note: read.note };
+		}
+		return this.executeReadCommand(command, cmdName, args);
+	}
+
+	/** Une commande du catalogue, son argument lu (les noms de l'appelant déjà remplacés). */
+	private executeReadCommand(command: Command, cmdName: string, args: string): ReplExecutionResult {
 		// Handle command with arguments
 		let ast = this.lastAst;
 		let cmdInput = args;

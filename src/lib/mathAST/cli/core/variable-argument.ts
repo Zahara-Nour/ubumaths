@@ -867,6 +867,31 @@ function readLegacy(
  * relit. L'atelier s'en sert après avoir remplacé ses noms par leurs
  * expressions, partie par partie (`a` est aussi le mot-clé `à`).
  */
+/**
+ * Les parties d'un argument à mots-clés qui sont des EXPRESSIONS — l'expression,
+ * les bornes, les valeurs après `en`, l'intervalle, la seconde expression —
+ * passées une à une par `change` ; jamais la variable ni la lettre nommée.
+ */
+export function mapCommandArguments(
+	args: CommandArguments,
+	change: (part: string) => string
+): CommandArguments {
+	return {
+		...args,
+		expression: change(args.expression),
+		bounds:
+			args.bounds === null
+				? null
+				: { lower: change(args.bounds.lower), upper: change(args.bounds.upper) },
+		assignments: args.assignments.map((assignment) => ({
+			...assignment,
+			value: change(assignment.value)
+		})),
+		interval: args.interval === null ? null : change(args.interval),
+		other: args.other === null ? null : change(args.other)
+	};
+}
+
 export function writeCommandArguments(args: CommandArguments): string {
 	const parts = [args.expression];
 	if (args.bounds !== null) parts.push(`de ${args.bounds.lower} à ${args.bounds.upper}`);

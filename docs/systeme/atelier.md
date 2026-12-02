@@ -1496,9 +1496,12 @@ pas (un export d'avant la disait réussie).
 **Un objet en erreur ne sert à rien** (V58, décision de David du 2026-10-14). Le moteur ne lie
 pas un objet en erreur (absent du contexte de calcul) : il prenait son nom pour une lettre, et sur
 `f(x) = f(x)+1` (statut `error`) `.dériver f` répondait `d/dx(f) = 0`, `.intégrer f` ½f².
-Une seule garde, `brokenObjectRefusal` (`calcul.ts`), pour **toute commande** (sauf les
-simulations, qui lisent des noms de listes) et **toute ligne de calcul** (`f(2)`, `f'(2)`,
-`a+1`). Deux refus :
+Une seule garde pour **toute commande** (sauf les simulations, qui lisent des noms de listes) et
+**toute ligne de calcul** (`f(2)`, `f'(2)`, `a+1`) : depuis la PR C4 de `registre-reference`
+(2026-12-02), la mémoire range la phrase du refus dans le contexte de calcul (`refused`, fabriqué
+par `refusedOf`, `engine.ts`) et c'est le REGISTRE qui refuse (`refusedObjectIn`,
+`mathAST/cli/core/context-arguments.ts` ; `withContextCalls` sur une ligne) — `pnpm math` dit
+donc la même phrase (avant : `brokenObjectRefusal`, dans `calcul.ts`). Deux refus :
 
 - la **ligne de l'objet** est fautive (illisible, circulaire, fonction citée comme un nombre :
   `Atelier.isMiswritten`) → _« f » est mal définie (sa ligne est en erreur) : corrige sa
@@ -3084,15 +3087,15 @@ exemple. », aussi à une seule valeur donnée), valeur interdite (« Pour $a = 
 calcul n'a pas de valeur : … »). Un « ; » final sans valeur (`en a=1 ; b`) : « Il manque la
 valeur de b : … » (« x a déjà sa valeur : retire « ; x ». » si la lettre en a une). Une
 **fonction en attente d'un paramètre** (`f(x) = a x`, `a` non posé) est remplacée
-(`substituteNames(…, pendingFunctions)` : pour `.évaluer`, toute fonction en attente ; appels par
-`pendingCall`) : `.évaluer f en x=1 ; a=2` → `2` avec ses étapes, `.évaluer f en x=1` → « Il
+(par le registre, d'après le contexte de calcul : `withContextArgument`,
+`context-arguments.ts`, PR C4) : `.évaluer f en x=1 ; a=2` → `2` avec ses étapes, `.évaluer f en x=1` → « Il
 manque la valeur de a : .évaluer f en x=1 ; a=3, par exemple. » (la commande citée telle que
 tapée). Les autres commandes : voir « Fonction à paramètre » plus bas.
 
 **Fonction à paramètre** (V56, 2026-10-14). Une fonction en attente de **valeurs** seulement
 (`parametersOf`, `types.ts` : `missing` tout en `as: 'value'`, `f(x) = a x`) se comporte comme son
-expression, le paramètre restant une lettre. Avant, `substituteNames` la sautait : le moteur
-recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer f` ½f² + C.
+expression, le paramètre restant une lettre. Avant, la substitution des noms la sautait : le
+moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer f` ½f² + C.
 
 - **Commandes qui concluent** : `.dériver f` → `a`, `.intégrer f` → ½ax² + C, `.intégrer f de 0
 à 1` → a/2 (une intégrale bornée est réduite par `simplify` quand une fonction à paramètre est
@@ -3126,13 +3129,43 @@ recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer
   (avant : 0). Refus en français : `|x|` (« La dérivée de « f » ne se calcule pas. », avant une
   exception), une suite (`u'(2)` : « « u » est une suite : elle n'a pas de dérivée. », avant 0).
   Seule la réciproque est encore traduite par l'Atelier avant l'appel (`expandReciprocals`).
-- **Substitution** (`withContextCalls` sur une ligne, `expandedCalls` dans une commande) : de l'intérieur vers l'extérieur (`f(f(x))` → a²x), puis
+- **Substitution** (`withContextCalls` sur une ligne, `withContextArgument` dans une commande) : de l'intérieur vers l'extérieur (`f(f(x))` → a²x), puis
   une seule passe (`maxIterations: 1`) : `f(2x)` itéré donnait `a·2¹⁰x`.
 - **Fonction qui en cite une à paramètre** (`g(x) = f(x)+1`) : `substitutedAstOf(…,
 { forDerivation })` remplace aussi les fonctions en attente (`engine.ts`) → `.dériver g` = a.
-- Une fonction en attente d'une **fonction** (`as: 'function'`) : la commande est refusée avec
-  le message de la carte (`pendingFunctionRefusal`). ⚠️ `p(x) = q(x)+1`, q inconnu, est lu
-  q·x par l'atelier (`as: 'value'`) : `.dériver p` répond q.
+- Une fonction (ou une suite explicite) en attente d'une **fonction** (`awaitsFunction`,
+  `types.ts`) : refusée PARTOUT — ligne de calcul, commandes, boutons — avec le message de sa
+  carte (« En attente de « q », qui n'est pas encore défini. »), par le contexte (`refused`).
+  ⚠️ `p(x) = q(x)+1`, q inconnu, en est une depuis la PR C4 (Q-C4-1, David, 2026-12-02) : la
+  grammaire y lit q·x (`as: 'value'`), mais un nom inconnu suivi de la lettre de la fonction
+  entre parenthèses (`q(x)`, `q(t)` pour p en t, `q(n)` pour une suite) est l'image de x par q
+  (avant : `p(2)` → `2q + 1`, `.dériver p` → q). Un produit reste un produit : `f(x) = a(x+1)`
+  est à paramètre a. Dès que q existe (fonction ou valeur), p se recalcule.
+- **L'argument d'une commande est lu par le registre** (PR C4, 2026-12-02 ;
+  `withContextArgument`, `context-arguments.ts`) : chaque PARTIE (l'expression, les bornes, la
+  valeur après `en`, l'intervalle, la seconde expression — jamais la variable ni la lettre
+  nommée) est lue en ARBRE, ses noms, appels et dérivées remplacés d'après le contexte, puis
+  récrite (`toCustom`). Avant : `substituteNames`, `replaceCalls`, `substituteArguments`,
+  `functionLetterOf` dans `calcul.ts`, en texte. `calcul.ts` l'appelle pour ses étapes, y ajoute
+  ce que le registre ne lit pas encore (`prepared` : `f⁻¹`, PR C6 ; les valeurs d'une liste,
+  PR C7), puis donne la commande au registre avec `argumentRead` (pas de seconde lecture).
+  - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en
+    t ; `.dériver g pour x` lit g en x ; lettres mêlées (`.dériver f + g`) : en x, avec la note.
+    Le contexte porte la lettre (`letters`).
+  - **Une valeur ou une suite explicite en attente d'une valeur** (Q-C4-5) est remplacée comme
+    sur une ligne : `c = b + 1` → `.simplifier c + 1` répond `b + 2`, `.évaluer c en b=2` → 3,
+    `u(n) = a n` → `.simplifier u(3)` → `3a` ; `.résoudre`, `.variations`, `.limite`, `.domaine`
+    refusent « Le résultat dépend de a… » (avant : c et u lues comme des lettres inconnues,
+    `.résoudre u_n = 11` → `S = {11}`).
+  - **La lettre nommée vaut déjà quelque chose** (Q-C4-2) : `a = 2` puis `.dériver a^2 pour a`
+    → « a vaut déjà 2 dans l'atelier : efface a avant. » (avant : 0), comme `.évaluer 2a en a=1`.
+  - **Une suite ne se dérive pas** (Q-C4-3) : `.dériver u` → « « u » est une suite : elle n'a
+    pas de dérivée. » (avant : 2) ; un terme (`.dériver u_3 x^2`) reste un nombre.
+  - **Commandes d'écriture** (Q-C4-4) : `.latex f` → `x^2`, `.latex f(x) + a` → `x^2 + 2`
+    (avant : `\left( x^2 \right)`, les parenthèses de la substitution en texte).
+  - **Boutons des cartes** (`computeAction`) : « Dériver » et « Variations » répondent dans la
+    lettre de la fonction, comme la commande (`g'(t) = 3t²` ; avant `g'(x) = 3x²`) ; leur formule
+    vient de la mémoire (`expressionOf`), « Résoudre f(x) = 0 » reste en x.
 - **Boutons de la carte** (Q4, David, 2026-10-14) : ils disent ce que dit la commande.
   « Dériver » répond f′(x) = a et crée la carte f′, à paramètre comme f (`createDerivative`
   accepte une base à paramètre ; `.dériver f` aussi, sans la note « En attente de a ») ;

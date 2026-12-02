@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3607 (C3)._
+_Mis à jour le 2026-12-02, après #3607 (C3) ; phase 0 de C4 écrite._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -22,10 +22,10 @@ _Mis à jour le 2026-12-02, après #3607 (C3)._
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **PR C4 — valeurs et fonctions dans les commandes, et les boutons des
-  cartes** (ligne C4 du tableau du découpage de l'étape C) : nouveau worktree
-  `ubumaths-wt-registre-reference-c4`, sonde, PHASE 0 à écrire et à faire valider. Y poser
-  **Q-C3-3** (ci-dessous) avec les refus « en attente », et l'expression logique
-  `f(2) > 1 && 2 > 1` qui ne refuse pas un objet en attente (revue de C3, antérieur).
+  cartes** : phase 0 VALIDÉE le 2026-12-02 (« je valide tes recos ») — NE PAS reposer : Q-C4-1 à
+  Q-C4-5 toutes en (a). **Codée, revue Opus faite et corrigée, PR ouverte** (sections « PR C4 »
+  en fin de journal) : suivre la CI, merger, puis dire à David les listes « Écarts à la phase
+  0 », « Laissé » de la revue et « Vus, non touchés » de la section PR C4. Ensuite : C5 (suites).
   **C3 mergée (#3607)**, pas en prod (aucun `deploy:prod` demandé).
 - **État après C3** : le registre remplace lui-même les appels d'une LIGNE DE CALCUL d'après le
   contexte (`withContextCalls`, `mathAST/cli/core/context-calls.ts`) : dérivées, objets en
@@ -59,10 +59,7 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : **Q-C3-3, à trancher en phase 0 de C4** (David : « ok je te
-  suis », 2026-12-02, sur le report en C4) — `p(x) = q(x) + 1` sans q : `p(2)` répond encore
-  `2q + 1` ; `.dériver p` répond q (ma phrase « les commandes répondent déjà ainsi » était
-  fausse). **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
+- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
   Les listes « Changé sans demande » et « Vus, non touchés » de la section PR C3 lui ont été
   dites le 2026-12-02, après le merge.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
@@ -149,7 +146,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C3 retiré au merge) ; C4 : à créer.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c4`, `feat/registre-reference-c4` ;
+  sonde jetable non commitée : `src/lib/atelier/__tests__/sonde-c4.test.ts`.
 
 ---
 
@@ -4265,3 +4263,255 @@ Laissés, à dire à David : `f(2) > 1 && 2 > 1` avec f en attente ne refuse pas
 - `f(x+1)` d'une fonction « sur [0;3] » répond `(x+1)²` sans dire l'ensemble (C6).
 - le sac du registre (sans contexte) laisse `f(x)` écrite ; retiré en C9.
 - `g` seule avec `g(t) = t²+1` répond en x ; `f(2)/f(1)` à paramètre reste `2a/a`.
+
+## PR C4 — phase 0 : valeurs et fonctions dans les commandes, boutons des cartes (2026-12-02, VALIDÉE par David)
+
+Worktree `ubumaths-wt-registre-reference-c4`, branche `feat/registre-reference-c4`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : ~150 commandes, cinq décors, trois lectures, les boutons
+
+`runInput` (Atelier), `runLine` (`pnpm math`), `executeTyped` avec le contexte de l'Atelier et le
+nom de commande traduit (le registre seul), `runAction` (boutons). Décors : objets prêts (`a = 2`,
+`f(x) = x^2`, `g(t) = t^3`, `u(n) = 2n+1`, `h(x) = a x^2`, `k(x) = 1/x`) ; à paramètre
+(`f(x) = a x`, `k(x) = a x^2 + b`, `u(n) = a n`, `c = b + 1`) ; en attente d'une fonction
+(`p(x) = q(x) + 1`) ; en erreur (`f(x) = f(x) + 1`, `g(x) = f(x) + 2`) ; valeurs seules.
+
+**Pareil dans l'Atelier et `pnpm math`** (objets prêts, à l'habillage près) : `.dériver f`,
+`f(x)`, `f(2x)`, `f'`, `h`, `k`, `f(g(x))` ; `.résoudre f(x) = 4`, `f = 4`, `f(x) = a`,
+`h(x) = 8`, `g(t) = 8`, `a x = 4`, `f(x) > a`, `u_n = 11`, `u(n) = 11`, `u_n > 10` ;
+`.variations f`, `h`, `k`, `u` ; `.intégrer` ; `.limite f en +inf` ; `.évaluer f en x=3` ;
+`.simplifier`, `.développer`, `.factoriser`, `.taylor`, `.domaine`, `.réciproque g`.
+
+**L'Atelier répond, `pnpm math` non ou autrement (l'Atelier fait foi, pas de question)** :
+
+- la lettre d'une fonction : `.dériver g` → `g'(t) = 3t²` (`pnpm math` : `g'(x) = 3x^2`) ;
+  `.dériver g(t)`, `.variations g` en t ; `.évaluer g en t=2` → 8 (`pnpm math` : « « t »
+  n'apparaît pas dans g ») ;
+- `.dériver f + g` → `2x + 3x²` et la note des lettres différentes (`pnpm math` : « Plusieurs
+  lettres (« f », « g ») », f et g lues comme des lettres) ;
+- `.résoudre f'(x) = 0` → `S = {0}` (`pnpm math` : « Je ne sais pas encore résoudre ») ;
+- `.limite k en a` → 1/2 (`pnpm math` : « Je n'ai pas su lire le point « a » ») ;
+- `.équivalent f et x^2` → vrai (`pnpm math` : faux, f lue comme une lettre) ;
+- `.évaluer 2a en a=1` avec a posé : « a vaut déjà 2 dans l'atelier… » (`pnpm math` : « « a »
+  n'apparaît pas dans 2a ») ;
+- fonction à paramètre (`f(x) = a x`) : `.dériver f` → `f'(x) = a`, `.dériver f(2x)` → `2a`,
+  `.intégrer f de 0 à 1` → `a/2`, `.simplifier f(2)` → `2a`, `.développer f(x+1)`,
+  `.évaluer f en x=1 ; a=2` → 2, `.évaluer f en x=1` → « Il manque la valeur de a… » ;
+  `.résoudre`, `.variations`, `.limite`, `.domaine` → « Le résultat dépend de a… » ; `pnpm math`
+  répond partout « f(x) = a x — En attente de « a »… » ; le registre seul lit f comme une lettre
+  (`.dériver f` → 1, `.intégrer f de 0 à 1` → 1/2, `.domaine f` → ℝ) ;
+- objet en erreur : « « f » est mal définie (sa ligne est en erreur) : corrige sa définition
+  d'abord. », ou « g : Dépend de « f », qui est en erreur. » (`pnpm math` : la définition suivie
+  du message de la carte ; le registre seul : `.dériver f` → 1).
+
+**Vus dans l'Atelier, à trancher** :
+
+- `p(x) = q(x) + 1`, q absente : q est lue comme un nombre PARTOUT (`.dériver p` → `p'(x) = q`,
+  `.simplifier p(2)` → `2q + 1`, `.intégrer p de 0 à 1` → `q/2 + 1`, `.évaluer p en x=2 ; q=3`
+  → 7, `.résoudre` → « dépend de q »), alors que la carte dit « En attente de « q » » — Q-C4-1
+  (l'ancienne Q-C3-3).
+- `a = 2` puis `.dériver a^2 pour a` : 0 dans l'Atelier, `2a` dans `pnpm math` — Q-C4-2.
+- `.dériver u` d'une suite (`u(n) = 2n+1`) : 2, alors que `u'(2)` répond « « u » est une suite :
+  elle n'a pas de dérivée. » (C3) — Q-C4-3.
+- commandes d'écriture : `.latex f` → `\left( x^2 \right)`, `.latex f(x) + a` → `(x^2) + (2)`,
+  `.latex b` → `(2 + 1)`, `.texte f` → `(x^2)` ; `pnpm math` : `f`, `f(x) + a`, `b` — Q-C4-4.
+- valeur ou suite en attente d'une valeur (`c = b + 1`, `u(n) = a n`) dans une commande : lues
+  comme des lettres inconnues — `.simplifier c + 1` → `c + 1`, `.simplifier u(3)` → `u(3)`,
+  `.dériver c` → 1, `.dériver u` → 1, `.résoudre u_n = 11` → `S = {11}` (faux),
+  `.variations u` → `f'(u) = 1`, `.limite u en +inf` → `lim u_n = u`, `.évaluer c en b=2` →
+  « « b » n'apparaît pas dans c » — Q-C4-5 (la suite de Q-C3-2).
+
+**Boutons des cartes** (fonctions seulement : une suite n'a ni « Dériver », ni « Résoudre », ni
+« Variations ») : pareils que la commande, sauf la lettre — `g(t) = t^3` : le bouton « Dériver »
+écrit `g'(x) = 3x²`, la commande `g'(t) = 3t²` ; « Variations » écrit `g'(x)`, la commande
+`f'(t)`. Objet en erreur : le bouton donne le message de la carte seul, la commande « g : … ».
+
+### Ce qui est construit
+
+- **Le contexte grossit** : la lettre de chaque fonction (`g` en t) ; les objets qu'on ne peut
+  pas citer et pourquoi (en erreur ; en attente d'une fonction, selon Q-C4-1).
+- **Le registre fait le remplacement dans les commandes** : chaque partie de l'argument (
+  l'expression, les bornes, la valeur après `en`, l'intervalle, la seconde expression) est lue en
+  ARBRE et ses noms, appels et dérivées remplacés d'après le contexte — jamais la variable ni le
+  nom après `en`. Il récrit dans la lettre de la fonction, refuse un objet en erreur, refuse
+  « dépend de a » pour `.résoudre`, `.variations`, `.limite`, `.domaine`, refuse « a vaut déjà 2 »
+  pour `.évaluer`.
+- **Sortent de `calcul.ts`** : `substituteNames`, `replaceCalls`, `substituteArguments`,
+  `expandedCalls`, `pendingCall`, `functionLetterOf`, `brokenObjectRefusal`,
+  `pendingFunctionRefusal`, le refus « vaut déjà ». Les boutons appellent la commande par le NOM
+  de la fonction (`.diff g`), plus par sa formule.
+- **`pnpm math`** perd `unreadyCitedIn` : il répond comme l'Atelier, sans code propre.
+- **Restent pour plus tard** : listes dans `.stats L` (C7, C8) ; récurrences, rangs (C5) ;
+  « sur », morceaux, `f⁻¹` (C6) ; sans contexte (corpus, `/dev/saisie-naturelle`) rien ne change
+  jusqu'à C9. L'écriture des réponses de `.résoudre` n'est pas touchée : rien à dire à « calc ».
+
+### Comportements
+
+**Nominal**
+
+- **C4-N1** objets prêts : toutes les lignes « pareil » de la sonde, inchangées, partout.
+- **C4-N2** lettre : `.dériver g` → `g'(t) = 3t²`, `.dériver g pour x` → `3x²`,
+  `.évaluer g en t=2` → 8, `.dériver f + g` → `2x + 3x²` et sa note : Atelier inchangé,
+  `pnpm math` de même.
+- **C4-N3** dérivée et valeur dans une commande : `.résoudre f'(x) = 0` → `S = {0}`,
+  `.limite k en a` → 1/2, `.équivalent f et x^2` → vrai, partout.
+- **C4-N4** fonction à paramètre : `.dériver f` → `f'(x) = a`, `.intégrer f de 0 à 1` → `a/2`,
+  `.simplifier f(2)` → `2a`, `.évaluer f en x=1 ; a=2` → 2, partout.
+- **C4-N5** boutons : « Dériver », « Résoudre f(x) = 0 », « Variations » répondent ce que
+  répond la commande tapée, lettre comprise (`g'(t) = 3t²`).
+
+**Limites**
+
+- **C4-L1** deux paramètres dont un donné : `.évaluer k en x=1 ; a=2` → « Il manque la valeur
+  de b… ».
+- **C4-L2** `.dériver a^2 pour a` avec a posé : selon Q-C4-2.
+- **C4-L3** commandes d'écriture : selon Q-C4-4.
+- **C4-L4** valeur ou suite en attente d'une valeur : selon Q-C4-5.
+
+**Erreurs**
+
+- **C4-E1** `.résoudre f(x) = 4`, `.variations f`, `.limite f en +inf`, `.domaine f` avec f à
+  paramètre → « Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier. », partout.
+- **C4-E2** objet en erreur cité, ligne de calcul ou commande : « « f » est mal définie (sa
+  ligne est en erreur) : corrige sa définition d'abord. » ou « g : Dépend de « f », qui est en
+  erreur. », partout (C3-E4).
+- **C4-E3** `.évaluer 2a en a=1` avec a posé → « a vaut déjà 2 dans l'atelier : retire
+  « a=1 », ou efface a avant. », partout.
+- **C4-E4** fonction en attente d'une fonction : selon Q-C4-1.
+- **C4-E5** `.dériver u` d'une suite : selon Q-C4-3.
+- **C4-E6** `f(2) > 1 && 2 > 1` avec f à paramètre : « Le résultat dépend de a… » (la règle
+  C3-E1, qui ne regardait que le haut de la ligne ; laissé à la revue de C3).
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier et `pnpm math` (mêmes
+réponses), le registre seul avec contexte répond comme l'Atelier ; les boutons contre la commande
+tapée ; garde : plus de `substituteNames` ni de `replaceCalls` dans `calcul.ts`, plus de
+`unreadyCitedIn` dans `session.ts`. « Identique » : suites de l'Atelier, du registre, de la
+session ; tests navigateur de l'Atelier ; sonde « avant / après » comme en C3. Revue :
+`code-reviewer` en Opus (mathAST). Pas de données d'élèves.
+
+### Questions à David
+
+- **Q-C4-1** (l'ancienne Q-C3-3) — p(x) = q(x) + 1, et q n'existe pas. Aujourd'hui q est lue
+  comme un nombre partout (`p(2)` → `2q + 1`, `.dériver p` → q), alors que la carte dit « En
+  attente de « q » ». (a) refus partout — ligne, commandes, boutons — avec le message de la
+  carte, tant que q n'existe pas (reco) ; (b) laisser : q est une lettre partout.
+- **Q-C4-2** — a = 2, puis `.dériver a^2 pour a`. Atelier : 0 ; `pnpm math` : `2a`. (a) refus,
+  comme `.évaluer 2a en a=1` : « a vaut déjà 2 dans l'atelier : efface a avant. » (reco) ;
+  (b) 0 ; (c) `2a`.
+- **Q-C4-3** — u(n) = 2n + 1, `.dériver u` répond 2, alors que `u'(2)` répond « « u » est une
+  suite : elle n'a pas de dérivée. ». (a) le même refus (reco) ; (b) laisser 2.
+- **Q-C4-4** — f(x) = x², `.latex f`. Atelier : `(x^2)`, entre parenthèses ; `pnpm math` : `f`.
+  (a) la formule, sans les parenthèses en trop : `x^2`, et `.latex f(x) + a` → `x^2 + 2`
+  (reco) ; (b) ce qui est tapé : `f`.
+- **Q-C4-5** (la suite de Q-C3-2) — c = b + 1 sans b, u(n) = a n sans a. Dans une commande, c et
+  u sont lues comme des lettres inconnues (`.résoudre u_n = 11` → `S = {11}`, faux). (a) la règle
+  des lignes de calcul : `.simplifier c + 1` → `b + 2`, `.simplifier u(3)` → `3a`, et
+  `.résoudre`, `.variations`, `.limite`, `.domaine` → « Le résultat dépend de a… » (reco) ;
+  (b) laisser.
+
+### Réponses de David (2026-12-02 : « je valide tes recos ») — NE PAS reposer
+
+- **Q-C4-1 : (a)** — fonction en attente d'une FONCTION (`p(x) = q(x) + 1` sans q) : refus
+  partout (ligne, commandes, boutons) avec le message de la carte. Clôt Q-C3-3.
+- **Q-C4-2 : (a)** — `.dériver a^2 pour a` avec a posé : refus « a vaut déjà 2 dans l'atelier… ».
+- **Q-C4-3 : (a)** — `.dériver u` d'une suite : « « u » est une suite : elle n'a pas de dérivée. ».
+- **Q-C4-4 : (a)** — commande d'écriture : la formule, sans parenthèses en trop (`.latex f` →
+  `x^2`).
+- **Q-C4-5 : (a)** — valeur ou suite en attente d'une valeur dans une commande : la règle des
+  lignes de calcul (`b + 2`, `3a`), et « dépend de a » pour `.résoudre`, `.variations`,
+  `.limite`, `.domaine`.
+- Dit sans objection : le bouton répond comme la commande, lettre comprise (`g'(t) = 3t²`) ;
+  `f(2) > 1 && 2 > 1` à paramètre refuse « dépend de a ».
+
+## PR C4 — valeurs et fonctions dans les commandes, boutons des cartes (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c4`, branche `feat/registre-reference-c4`.
+
+### Écriture
+
+- **Le contexte** (`calculation-context.ts`, fabriqué par `engine.ts`) : `letters` (la lettre
+  d'une fonction écrite `g(t)`, `lettersOf`) et `refused` (les objets qu'aucune ligne ne peut
+  citer, avec la phrase du refus, `refusedOf` : en erreur — l'ancienne `brokenObjectRefusal` —
+  et en attente d'une fonction).
+- **Le registre** : `mathAST/cli/core/context-arguments.ts`, `withContextArgument(commande,
+texte, contexte)`. Refus (objet refusé cité ; « dépend de a » pour `.solve`, `.variations`,
+  `.limit`, `.domain`, `.reciprocal` ; lettre nommée déjà posée ; `.diff` d'une suite), puis
+  chaque partie de l'argument lue en arbre, ses noms remplacés (`contextExpression`), récrite
+  par `toCustom` ; la lettre de la fonction ; la dérivée à nommer. `executeCommand` l'appelle
+  quand la porte a reçu un contexte. `withContextCalls` (lignes de calcul) refuse un objet de
+  `refused`, et une relation à n'importe quelle profondeur (`f(2) > 1 && 2 > 1`).
+- **L'Atelier** : `substituteNames`, `replaceCalls`, `expandedCalls`, `pendingCall`,
+  `substituteArguments`, `functionLetterOf`, `derivativeNameOf`, `brokenObjectRefusal`,
+  `pendingFunctionRefusal`, le refus « vaut déjà » et `expandInput` (`engine.ts`) sont retirés.
+  `runEngineCommand` appelle `withContextArgument` pour ses étapes, puis le registre.
+- **`pnpm math`** : `unreadyCitedIn` retirée ; `:/` (quotient en ligne de la langue interne)
+  écrit `/` à la sortie.
+
+### Écarts à la phase 0, à dire à David
+
+- **Q-C4-1, le critère exact** : la mémoire ne distingue pas `q(x)` d'un produit (q inconnue,
+  la grammaire lit q·x). Est « en attente d'une fonction » (`awaitsFunction`, `types.ts`) une
+  fonction ou une suite dont un nom manquant est suivi, dans la définition, de SA lettre seule
+  entre parenthèses : `q(x)`, `q(t)` pour p en t, `q(n)` pour une suite. `a(x+1)`, `a(2x)`
+  restent des produits : `f(x) = a(x+1)` est à paramètre a.
+- **Les boutons gardent la formule de la mémoire** (`expressionOf`), ils n'appellent pas la
+  commande par le nom : les cartes `f′` et `f⁻¹` ont ces boutons, et leur nom (`f^-1`) n'est pas
+  lu par le registre avant C6. Ils répondent dans la lettre de la fonction (C4-N5).
+- **`argumentRead`** : l'Atelier lit l'argument (pour ses étapes) puis le donne au registre en
+  le disant (`execute(ligne, contexte, { argumentRead: true })`) : pas de seconde lecture.
+  Transitoire : ses autres remplacements (rangs, « sur », degrés) descendent en C5, C6.
+- **Restent à l'Atelier** (`prepared`, `calcul.ts`) : `f⁻¹` (C6), les valeurs d'une liste dans
+  `.stats L` (C7). **Reste au registre** : sa propre lecture d'une suite explicite PRÊTE dans
+  `.solve`, `.variations`, `.limit` (`keepSequences`, jusqu'à C5).
+- **`2f`, `f + 1` avec f en attente dans `pnpm math`** : de nouveau `2f  (variables: f)`, comme
+  l'Atelier (`2 f`) — la revue de C3 avait rétabli « l'état de l'objet » par `unreadyCitedIn`,
+  retirée ici. f lue comme une lettre dans un calcul : antérieur dans l'Atelier, non tranché.
+
+### Tests et mesures
+
+- Rouges d'abord : `atelier/__tests__/valeurs-et-fonctions-dans-les-commandes.test.ts` (68
+  rouges sur 86 avant le code). Attendus changés : `session.test.ts` B7 (`.dériver g` répond
+  `g'(x) = b`), le test « 2f » de C3.
+- **Sonde « avant / après »** : les ~150 commandes et 33 boutons de la sonde de phase 0 rejoués
+  après le code : 200 réponses identiques ; dans l'Atelier, 40 changées, toutes dans les cinq
+  questions validées ; 21 cas limites de plus (LaTeX collé, virgule, degrés, `avec`, `dans`,
+  `f_1`, grandeurs, liste, valeurs nommées x, t, e) identiques à `origin/main` (worktree jetable).
+- « Identique » : 340 fichiers serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 705 tests verts ; navigateur Atelier : 96 fichiers, 1 010 verts (un
+  échec de `CurveSettings`, vert relancé seul, comme en C3).
+- **Écran** : `CalculView.svelte.test.ts` (Chromium) asserte sur le rendu `.dériver g` →
+  `g′(t) = 3t²`, `.simplifier c + 1` → `b + 2`, `.latex g` sans parenthèses, les refus de
+  `.dériver p`, `p(2)`, `.dériver a^2 pour a`.
+- `check:incremental` 0 erreur, cliquet tenu.
+
+### Revue `code-reviewer` Opus (2026-12-02) : 3 importants, 5 mineurs
+
+~260 entrées rejouées sur la branche et sur `origin/main`. Corrigés dans la PR (7 tests rouges
+d'abord, bloc « revue Opus de C4 ») :
+
+- **`.réciproque` dans `pnpm math`** ne refusait plus rien (objet en attente, en erreur) :
+  `reciprocal` n'est pas une commande à expression, les refus passaient après ce filtre.
+- **`dans [a ; +∞[`** : un intervalle qui cite une valeur était lu comme une expression, et
+  refusé (« Je n'ai pas su lire ») — régression de l'Atelier. Les valeurs y sont remplacées mot
+  à mot (`posedValuesIn`), comme dans le point d'une limite.
+- **Q-C4-1 dans l'écriture du champ** : `p\left(x\right)=q\left(x\right)+1` (MathLive)
+  n'était pas reconnue par `awaitsFunction` — la décision n'était pas tenue à l'écran.
+- `.équivalent X === Y` qui cite un nom : chaque membre lu à part.
+- `.limite 1/x en f(a)` dans `pnpm math` : le point lu comme une expression quand il cite une
+  fonction ; la valeur d'une lettre posée n'est réduite que si elle est citée.
+- un terme indicé (`.simplifier u_3`, u en attente) dans `pnpm math` ; un nom sous un indice
+  (`u_n`) n'est jamais remplacé ; une commande d'écriture garde `u_3` tel que tapé.
+- `.réciproque c` d'une VALEUR en attente : de nouveau « Seule une fonction a une réciproque ».
+
+Laissé, à dire à David : une partie qui cite un objet mais ne se lit pas (`.simplifier [a ; 5]`
+avec a posé) répond « Je n'ai pas su lire cette expression… » au lieu du message précis du
+parseur (« « [ » inattendu ici »).
+
+### Vus, non touchés, à dire à David (antérieurs, identiques sur `origin/main`)
+
+- `.factoriser a x + a` répond `(x + 1) a` (le facteur commun après) ; `(ax)+a` → `a(x + 1)`.
+- `.simplifier n!` avec `n = 3` répond `n!`.
+- `t = 2` puis `g(t) = t^3` : `.dériver g` répond 1.
+- `.équivalent` et `.arbre` répondent le bloc du terminal, en anglais (« Equivalent: true »).
+- `.variations h` tapée écrit `f'(x) = …` (le bouton, lui, écrit `h'(x)`).
+- `.intégrer g de 0 à c` avec `c = b + 1` : `1/3 b³ + b² + b + 1/3`, développé (suite de Q-C4-5).
