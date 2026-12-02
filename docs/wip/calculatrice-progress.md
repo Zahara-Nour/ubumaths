@@ -11,14 +11,15 @@ _Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
   comportements de K1 à K6) ; rien n'est codé.
 - **Prochaine action** : K0 (valeur approchée pleine précision + unité d'angle dans le contexte,
   additif) puis K1, dans le worktree `ubumaths-wt-calculatrice`, tests d'abord.
-- **En attente de David** : rien (Q1 à Q7 tranchées) ; K0 pas commencé.
+- **En attente de David** : Q8 (affichage de `arccos(0,6)` en degrés, pour K1). K0 écrite,
+  corrections de revue en cours (agent), puis push et PR.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
   des objets se transmet à cette session (son journal, § « Message de la session calc »).
   Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
   `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k0` (rien de commité).
+- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k0` (commit `972eaa99aa` + corrections).
 
 ---
 
@@ -558,6 +559,24 @@ après la bascule. La réponse est un nombre, sans `°`.
 
 **Écarts inscrits** (« inscris les écarts ») : **V168** (`√(−1)` recopiée) et **V169** (`ln(0)`,
 `ln(−2)` recopiés), au registre comme dans l'Atelier (vérifié par `runInput`).
+
+### K0 — écriture et revue (2026-12-02)
+
+- Commit `972eaa99aa` (agent mathast-expert) : champ `fullDecimal` / `fullDecimalExact` (15
+  chiffres significatifs), `angleUnit?` en fin de `CalculationContext`, réécriture en degrés dans
+  `mathAST/cli/core/angle-unit.ts`, 31 tests (`calculatrice-k0.test.ts`). Suites `cli` (2 227) et
+  `atelier` (8 086) vertes, corpus inchangé.
+- Revue `code-reviewer` Opus : aucune régression sans `angleUnit` ; à corriger (renvoyé à
+  l'agent) : chiffres faux de `fullDecimal` quand un flottant passe par une puissance (`e^100`,
+  `π^30`, `1.0000001^1000000` faux dès le 10ᵉ chiffre) → règle : aucun chiffre faux, moins de
+  chiffres plutôt ; imbrications en degrés (`cos(arccos(1/2))` refusé, `arccos(cos(60))` → `60
+rad`) ; `cot`, `sec` en degrés ; un commentaire.
+- **Pour K7** (pas K0) : en degrés, une fonction de l'utilisateur garde les radians
+  (`f(x) = cos(x)`, `f(60)` → `−0,9524`) ; une calculatrice en DEG donnerait `0,5` — à trancher
+  dans la phase 0 de K7.
+- **Q8 posée à David** : en degrés, `arccos(0,6)` a pour réponse exacte `180 arccos(3/5) / π` ;
+  (a) n'afficher que `≈ 53,13010` quand l'exacte garde une réciproque en degrés (reco) ; (b) les
+  deux.
 
 ## Choix à faire (un par un, avec David)
 
