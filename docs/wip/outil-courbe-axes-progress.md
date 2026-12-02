@@ -82,3 +82,5 @@ remplace qu'à gauche), doc précisée.
 - Écran (`Courbe.svelte`) et PDF (`courbe-typst.ts`) lisent `xLabelsY`. Test d'écran
   (`Courbe.svelte.test.ts`, « outil 116 ») vu rouge sans le correctif, vert avec. Vu : capture du banc de test
   navigateur et PDF du compilateur de la prod (températures de −10 à 20 : nombres 0…12 sous le cadre, axe à 0).
+- Catalogue (`block-catalog/courbe.ts`) : une phrase de plus dans la description de `données:`, ni clé ni
+  exemple neufs ; `utilitaires-et-demos.md` inchangée.
