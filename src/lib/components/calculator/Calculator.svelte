@@ -86,7 +86,11 @@
 	});
 </script>
 
-<section class="mx-auto flex h-full w-full max-w-xl flex-col gap-3" aria-label="Calculatrice">
+<!-- Tablette à l'horizontale : deux colonnes (K2), la calculatrice s'élargit -->
+<section
+	class="mx-auto flex h-full w-full max-w-xl flex-col gap-3 [@media(pointer:coarse)_and_(orientation:landscape)_and_(min-width:768px)_and_(min-height:600px)]:max-w-5xl"
+	aria-label="Calculatrice"
+>
 	{#if preset === null}
 		<div class="space-y-4 py-6 text-center">
 			<p class="text-lg">Quelle calculatrice ?</p>
