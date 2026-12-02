@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, lot des 34 modèles écrit et essayé en local._
+_Mis à jour le 2026-12-02, brouillons créés en prod, migration de rangement en PR._
 
-- **État** : phase 0 validée (« oui ») ; 34 modèles écrits (`scripts/questions/tspe-series-continuite-{a,b}/`), simulation et specs vertes, essai en base locale fait.
-- **Prochaine action** : David crée les brouillons en prod (commande ci-dessous) ; puis ids commités, PR, migration de rangement, relecture dans `/dev/modeles`.
-- **En attente de David** : `create-questions --publier` sur les deux dossiers (chemins absolus du worktree).
+- **État** : 34 brouillons T_SPE créés en prod par David (ids commités) ; migration de rangement `20261202215447_questions_tspe_series_continuite_rangement_tags.sql` générée, test d'intégration vert.
+- **Prochaine action** : `security-auditor`, CI verte, `check:migrations --pr`, merge, `db:migrate` (4 conditions), vérifier en prod ; puis relecture dans `/dev/modeles`.
+- **En attente de David** : rien avant la relecture.
 - **Pièges en cours** : modèle de chapitre sans chapitre de classe lié. f(x + y) = f(x) + f(y) exclu des séries (1c4204c4 non touché).
 - **Worktree / branche** : `../ubumaths-wt-series-tspe-continuite`, `feat/series-tspe-continuite`.
 
@@ -171,3 +171,4 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
 - 2026-12-02 : chapitre retrouvé, points relevés, découpage proposé puis validé ; inventaire ;
   composition publiée en page à cocher.
 - 2026-12-02 : phase 0 validée ; 34 modèles écrits, simulés, essayés en local.
+- 2026-12-02 : David a créé les 34 brouillons en prod (vérifié : 34 `draft`, `T_SPE`) ; migration de rangement générée, test d'intégration vert.
