@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 écrite et revue (PR en cours) ; prochaine : C6
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 écrite et revue (PR #3613 ouverte, CI en attente de GitHub) ; prochaine : C6
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3610 (C4)._
+_Mis à jour le 2026-12-02 (19 h 20), après #3610 (C4) ; PR C5 = #3613, OUVERTE, pas mergée._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,10 +21,17 @@ _Mis à jour le 2026-12-02, après #3610 (C4)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C5 — suites** : code écrit, revu (`code-reviewer` Opus), vérifié à
-  l'écran ; PR à ouvrir / CI à suivre / `pnpm pr:merger` (voir « Worktree / branche »). Après le
-  merge : **PR C6 — « sur », fonctions par morceaux, réciproque** (nouveau worktree, sonde,
-  phase 0). **C4 (#3610) et C5 mergées ne sont pas en prod** (aucun `deploy:prod` demandé).
+- **Prochaine action** : **merger la PR C5, #3613** (ouverte le 2026-12-02 à 17:39 UTC, tout est
+  poussé, revue faite et corrigée). ⚠️ Sa CI n'a JAMAIS démarré : panne de GitHub (« Incident
+  with Webhooks and Actions », Actions en panne majeure, encore en cours à 18:14 UTC). À la
+  reprise : `gh pr checks 3613` ; s'il n'y a toujours aucun contrôle et que
+  githubstatus.com dit Actions rétabli, redéclencher par un commit vide poussé sur la branche
+  (`git -C <worktree> commit --allow-empty -m "ci: relance après la panne de GitHub"`, puis
+  push) ; puis `pnpm pr:merger 3613` depuis le dépôt principal (il attend la CI, merge, retire
+  worktree et branche). Aucune tâche de fond ne survit au `/clear`. Après le merge : dire à
+  David les listes ci-dessous, prévenir la session « calc », réécrire ce bloc, puis **PR C6 —
+  « sur », fonctions par morceaux, réciproque** (nouveau worktree, sonde, phase 0).
+  **C4 (#3610) n'est pas en prod** (aucun `deploy:prod` demandé).
 - **À dire à David après le merge de C5 (pas des questions)** : les listes « Écarts à la
   phase 0 » et « Vus, non touchés » de la section « PR C5 — suites » (racine en premier terme
   approchée ; `.latex u_3` écrit ; `.évaluer u en n=3` aussi sans contexte ; calculatrice).
@@ -167,8 +174,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c5`, `feat/registre-reference-c5`
-  (retirés par `pnpm pr:merger` au merge de C5).
+- **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-registre-reference-c5`,
+  `feat/registre-reference-c5`, propre et poussée (retirés par `pnpm pr:merger` au merge de C5).
 
 ---
 
