@@ -10,6 +10,8 @@ couvre:
   - src/lib/server/validation/private-lessons.ts
   - src/lib/email-templates/private-lesson-invitation.ts
   - src/lib/email-templates/private-lesson-welcome.ts
+  - src/lib/email-templates/private-lesson-layout.ts
+  - static/images/email/**
   - src/routes/api/cron/invitations-cours-particulier/**
   - 'src/routes/(protected)/dashboard/teacher/{classes,students,welcome-email,settings}/**'
   - 'src/routes/(protected)/dashboard/profile/**'
@@ -187,7 +189,16 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   le quota de Brevo (300 courriels par jour) sert aussi aux consentements et au carnet.
 - Courriel : `src/lib/email-templates/private-lesson-invitation.ts` (« Créez l'espace de <prénom>
   sur Chiphre »), envoyé par `sendPrivateLessonInvitationEmail` (`src/lib/server/email/brevo.ts`).
-  Lien `https://www.chiph.re/auth/register/invitation/<jeton>`.
+  Lien `https://www.chiph.re/auth/register/invitation/<jeton>`. Le courriel ne nomme pas l'école ;
+  il présente Chiphre comme « la plateforme éducative personnelle de M. Le Jolly » (David, 2026-12-02).
+- **Habillage des deux courriels** (invitation et courriel final, maquette B choisie par David le
+  2026-12-02) : `src/lib/email-templates/private-lesson-layout.ts` (`wrapPrivateLessonEmail`) —
+  bandeau crème avec la spirale (`static/images/email/logo-chiphre.png`, fond transparent, servie
+  par le site : rien avant la mise en prod) et « Chiphre », titre à empattements, bouton orange,
+  signature « M. Le Jolly, Professeur de mathématiques ». Mise en page par tableaux et styles en
+  ligne ; image bloquée par la messagerie → texte et bouton restent lisibles. Orange cuivré
+  `#b85309` (texte blanc à 4,9 : 1, David, 2026-12-02) ; cadre de 600 px entre commentaires
+  conditionnels `<!--[if mso]>` pour Outlook de bureau, qui ignore `max-width`.
 - **Purge à 30 jours** (décision 8 de David, 2026-11-25) : `purgeEndedInvitations` efface les
   invitations utilisées, annulées ou expirées depuis plus de 30 jours (date d'utilisation,
   d'annulation, sinon d'expiration). Cron Vercel quotidien `src/routes/api/cron/invitations-cours-particulier/+server.ts`
@@ -219,8 +230,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
      pendant une réservation, mais une réservation périmée ne le retient plus) fait échouer la
      création.
   6. **Courriel final** au parent (`sendPrivateLessonWelcomeEmail`,
-     `src/lib/email-templates/private-lesson-welcome.ts`) : identifiant et adresse de connexion. Son
-     échec n'annule rien ; l'écran affiche l'identifiant dans tous les cas.
+     `src/lib/email-templates/private-lesson-welcome.ts`, objet « Chiphre : l'espace de <prénom> est
+     prêt ») : identifiant et adresse de connexion. Son échec n'annule rien ; l'écran affiche
+     l'identifiant dans tous les cas.
 
   Échec à une étape 2 à 5 : la classe puis le compte sont supprimés (le profil, l'adhésion, les CGU
   et le consentement partent avec le compte), la réservation est retirée, le lien reste valable
