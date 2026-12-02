@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées ; prochaine : C5
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 écrite et revue (PR en cours) ; prochaine : C6
 ---
 
 ## Reprendre ici
@@ -21,9 +21,20 @@ _Mis à jour le 2026-12-02, après #3610 (C4)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C5 — suites** : phase 0 VALIDÉE le 2026-12-02 (sections « PR C5 —
-  phase 0 » et « Réponses de David » en fin de journal). À faire : tests rouges d'abord, puis le
-  code, revue `code-reviewer` Opus, PR. **C4 mergée (#3610)**, pas en prod.
+- **Prochaine action** : **PR C5 — suites** : code écrit, revu (`code-reviewer` Opus), vérifié à
+  l'écran ; PR à ouvrir / CI à suivre / `pnpm pr:merger` (voir « Worktree / branche »). Après le
+  merge : **PR C6 — « sur », fonctions par morceaux, réciproque** (nouveau worktree, sonde,
+  phase 0). **C4 (#3610) et C5 mergées ne sont pas en prod** (aucun `deploy:prod` demandé).
+- **À dire à David après le merge de C5 (pas des questions)** : les listes « Écarts à la
+  phase 0 » et « Vus, non touchés » de la section « PR C5 — suites » (racine en premier terme
+  approchée ; `.latex u_3` écrit ; `.évaluer u en n=3` aussi sans contexte ; calculatrice).
+  **À dire à la session « calc »** : une ligne `u(n+1) = …` est rendue par la porte du registre
+  comme une définition (`definition`, `recurrence`), `u(0) = 3` comme `firstTerm` ; l'écriture
+  des réponses de `.résoudre` n'a pas changé.
+- **État après C5** : le contexte porte `recurrences` et `firstRanks` ; le registre itère les
+  termes, refuse une récurrence dans une commande (`recurrenceRefusalIn`), lit le premier rang ;
+  UNE lecture d'une récurrence (`readDefinitionLine`, `storeFirstTerm`). Reste dans `calcul.ts` :
+  l'habillage de `sequenceCommand` (étapes sur ℝ), les lectures par motif de « sur » (C6).
 - **Tranché le 2026-12-02 (C5) — NE PAS reposer** : premier terme d'une récurrence = TOUTE
   expression qui a une valeur (`3/2`, `sqrt(2)`, `a + 1`), une lettre sans valeur reste refusée ;
   `.évaluer u en n=3` d'une récurrence répond le terme (31), comme `u(3)`.
@@ -156,9 +167,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c5`, `feat/registre-reference-c5` ; la
-  sonde `src/lib/atelier/__tests__/sonde-c5.test.ts` y est, NON suivie, jetable (à rejouer
-  « avant / après », puis à retirer avant la PR).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c5`, `feat/registre-reference-c5`
+  (retirés par `pnpm pr:merger` au merge de C5).
 
 ---
 
@@ -4663,3 +4673,81 @@ données d'élèves.
   répond le terme (31), comme pour une suite explicite (« oui »). Les autres commandes gardent
   le refus des récurrences.
 - Dits sans objection : `u(u(1))` calculera ; `pnpm math` garde « pas encore » jusqu'à l'étape D.
+
+## PR C5 — suites : rang de départ, premier terme, termes d'une récurrence, `u_3` (2026-12-02)
+
+Branche `feat/registre-reference-c5`. Phase 0 validée le jour même (section précédente).
+
+### Écriture
+
+- **Tests d'abord** : `atelier/__tests__/suites-dans-le-contexte.test.ts`, 58 rouges avant le
+  code ; 101 à la fin (12 de revue, rouges avant correctif). `definition-line.test.ts` : 9 de
+  plus. Vérification à l'écran : `e2e/verifs/atelier-suites-contexte.spec.ts` (2 tests, Chrome).
+- **Contexte** (`calculation-context.ts`, `calculationContextOf`) : `recurrences` (relation aux
+  noms remplacés, premier rang, premier terme ; `waiting` = la phrase de la carte quand la suite
+  attend ou est en erreur) et `firstRanks`. ⚠️ `atelierMark` lit maintenant `firstIndex` et
+  `firstTerm` : sans eux le contexte mémoïsé gardait l'ancien premier terme.
+- **Registre** : `withContext` remplit `EvalState.recurrences` et `firstRanks` ; les termes sont
+  itérés par `withRecurrenceTerms` (un refus cite `u_3` tel que tapé, `withTypedTerms`) ;
+  `recurrenceRefusalIn` (dans `withContextArgument`) ; `evaluatedTermLine` ; `.variations` et
+  `.solve` lisent `firstRanks` ; marqueurs `onRanks` et `approximateTerms` sur la réponse.
+  `keepSequences` est devenu la règle interne `RANK_COMMANDS`, avec l'option inverse `onReals`.
+- **Une lecture d'une récurrence** : `readDefinitionLine` (`DefinitionLine.recurrence`,
+  `first-term`) ; `planDefinition` / `storeDefinition` posent le mode et le premier terme
+  (`sequence` du plan), `storeFirstTerm` pose `u(0) = 3` ; `firstTermRefusal` sur la mémoire.
+- **Premier terme = toute expression qui a une valeur** (`firstTermRead`, `engine.ts`) : schéma
+  zod (60 caractères), dépendances (`#readRefsOf`), renommage, `merge.ts`, export Python, carte.
+- **Sortis de `calcul.ts`** : `recurrenceTermsIn`, `indexedTermsAsCalls`, `typedTermsIn`,
+  `indexedTermsInArgument`, `recurrenceFirstTerm`, `RECURRENCE_DEFINITION`, le calcul des rangs
+  (`sequenceVariations`, `rankSetting`, `solveOnRanks`, `startsAt`) ; d'`engine.ts` :
+  `exactTermOf`, `termBeyondFloatOf`. `calcul.ts` : 4070 → 3822 lignes.
+
+### Écarts à la phase 0, à dire à David
+
+- `sequenceCommand` reste dans `calcul.ts`, réduite à l'habillage : elle demande la réponse au
+  registre et met au-dessus les étapes de la résolution sur ℝ.
+- `u(0) = sqrt(2)` est accepté, mais les termes suivants sont approchés (`≈ 2,828…`) : seules
+  les fractions s'itèrent en exact.
+- `.évaluer u en n=3` répond aussi le terme SANS contexte (le sac), alors que « sans contexte
+  rien ne change jusqu'à C9 » ; de même le refus `.résoudre u(n) > b`.
+- Une commande d'écriture écrit une récurrence au lieu de la refuser (`.latex u_3`,
+  `.latex u(3)`) ; `.simplifier u + 1` (u récurrente, nom seul) passe de `u+1` au refus des
+  récurrences ; `.résoudre u(n) > π` répond « tous les rangs » (refusait « autre lettre »).
+- `'INPUT_REFUSED'` est maintenant un refus montré en rouge dans l'Atelier (`u(n+2) = …` :
+  même phrase, plus une ligne de calcul).
+- La porte du registre avec contexte rend une ligne `u(n+1) = …` comme une définition (plus la
+  réponse du sac) : la calculatrice la refuse comme toute définition. À dire à « calc ».
+
+### Tests et mesures
+
+- Atelier, registre, terminal, calculatrice, mémoire : 10 886 verts ; suite serveur complète
+  verte (un test chronométré, `ci-lint-fichiers`, tombé sous charge, vert seul).
+- `check:incremental` 0 erreur ; cliquet tenu ; `lint:fast` rien ; garde de doc verte.
+- Sonde « avant / après » (440 lignes, quatre lectures) : dans l'Atelier, seuls changent
+  `u(u(1))`, `.évaluer u en n=3`, `.latex u_3`, le premier terme écrit comme un calcul, et
+  `u(n+2) = …` en refus ; `pnpm math` : rien.
+- À l'écran (`pnpm test:verifs`, Chrome) : premier terme `3/2` puis `a + 1` dans la carte, le
+  graphique suit, refus en rouge, premier rang réglé sur la carte lu par `.variations` et
+  `.résoudre`.
+
+### Revue `code-reviewer` Opus (2026-12-02) : 1 bloquant, 3 importants, 7 mineurs
+
+- **B1 corrigé** : `f_3` avec `f(x) = x^2 sur [0;2]` répondait 9 (la réécriture `f_3` → `f(3)`
+  retirée, le refus « sur » ne voyait plus le terme) → `outsideIntervalRefusal` lit le terme
+  indicé, jusqu'à C6.
+- **I1 corrigé** : `u(0) = f(3)` hors de l'ensemble de f était accepté. **I2 corrigé** :
+  `.résoudre u(n) > b` conseillait « pour n », qui menait au refus des rangs. **I3 corrigé** :
+  l'écho d'une récurrence par la porte disait `u(n) = …`.
+- Mineurs corrigés : « pas u(…) » (`u(u(1))` à rang non entier → « u(5), par exemple. ») ;
+  `.évaluer u en n=3` rend une ligne de commande ; code mort d'`engine.ts` ; commentaires et doc
+  qui citaient les fonctions retirées ; conversion forcée du renommage.
+- Trouvé sain (≈ 230 entrées, avant / après) : `f_3` et ses variantes sans « sur », les refus
+  `INPUT_REFUSED`, l'ordre des refus, les rangs (seuil en ln, `dans`, premier rang), la branche
+  « ≈ », le premier terme (grandeur, liste, point, cycle impossible), renommage, suppression,
+  `readDefinitionLine` (ne vole aucune ligne), `pnpm math`.
+
+### Vus, non touchés, à dire à David
+
+- Suite explicite réglée au rang 3 : `u(1)` répond quand même 3 (une récurrence refuse).
+- `u(n+1) = u'(n)` crée une carte prête ; `u = 3` sur une récurrence change sa relation.
+- `u(1000)` d'une récurrence en fractions affiche un nombre de 400 chiffres (exact, antérieur).
