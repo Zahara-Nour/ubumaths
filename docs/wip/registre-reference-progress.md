@@ -58,10 +58,7 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : **Q-C3-3, à trancher en phase 0 de C4** (David : « ok je te
-  suis », 2026-12-02, sur le report en C4) — `p(x) = q(x) + 1` sans q : `p(2)` répond encore
-  `2q + 1` ; `.dériver p` répond q (ma phrase « les commandes répondent déjà ainsi » était
-  fausse). **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
+- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
   Les listes « Changé sans demande » et « Vus, non touchés » de la section PR C3 lui ont été
   dites le 2026-12-02, après le merge.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
@@ -4266,7 +4263,7 @@ Laissés, à dire à David : `f(2) > 1 && 2 > 1` avec f en attente ne refuse pas
 - le sac du registre (sans contexte) laisse `f(x)` écrite ; retiré en C9.
 - `g` seule avec `g(t) = t²+1` répond en x ; `f(2)/f(1)` à paramètre reste `2a/a`.
 
-## PR C4 — phase 0 : valeurs et fonctions dans les commandes, boutons des cartes (2026-12-02, EN ATTENTE de David)
+## PR C4 — phase 0 : valeurs et fonctions dans les commandes, boutons des cartes (2026-12-02, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c4`, branche `feat/registre-reference-c4`. Rien n'est codé.
 
@@ -4410,3 +4407,17 @@ session ; tests navigateur de l'Atelier ; sonde « avant / après » comme en C3
   des lignes de calcul : `.simplifier c + 1` → `b + 2`, `.simplifier u(3)` → `3a`, et
   `.résoudre`, `.variations`, `.limite`, `.domaine` → « Le résultat dépend de a… » (reco) ;
   (b) laisser.
+
+### Réponses de David (2026-12-02 : « je valide tes recos ») — NE PAS reposer
+
+- **Q-C4-1 : (a)** — fonction en attente d'une FONCTION (`p(x) = q(x) + 1` sans q) : refus
+  partout (ligne, commandes, boutons) avec le message de la carte. Clôt Q-C3-3.
+- **Q-C4-2 : (a)** — `.dériver a^2 pour a` avec a posé : refus « a vaut déjà 2 dans l'atelier… ».
+- **Q-C4-3 : (a)** — `.dériver u` d'une suite : « « u » est une suite : elle n'a pas de dérivée. ».
+- **Q-C4-4 : (a)** — commande d'écriture : la formule, sans parenthèses en trop (`.latex f` →
+  `x^2`).
+- **Q-C4-5 : (a)** — valeur ou suite en attente d'une valeur dans une commande : la règle des
+  lignes de calcul (`b + 2`, `3a`), et « dépend de a » pour `.résoudre`, `.variations`,
+  `.limite`, `.domaine`.
+- Dit sans objection : le bouton répond comme la commande, lettre comprise (`g'(t) = 3t²`) ;
+  `f(2) > 1 && 2 > 1` à paramètre refuse « dépend de a ».
