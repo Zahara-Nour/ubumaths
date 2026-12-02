@@ -5,8 +5,10 @@
 	},
 	"grade": "T_SPE",
 	"niveauxAcceptes": [],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "f1cde0d9-c059-47bb-a3d8-2246690038d4",
 			"title": "Term Spé · Continuité en un point · Cours",
 			"series_type": "course",
 			"notion": "continuité en un point",
@@ -54,6 +56,7 @@
 			]
 		},
 		{
+			"id": "8ac1bbc2-f478-445c-8565-bf64b261ca4f",
 			"title": "Term Spé · Continuité en un point · Méthodes",
 			"series_type": "methods",
 			"notion": "continuité en un point",
@@ -95,6 +98,7 @@
 			]
 		},
 		{
+			"id": "849834fd-29b0-44d5-8a1c-c0708effb5fa",
 			"title": "Term Spé · Continuité en un point · Applications",
 			"series_type": "applications",
 			"notion": "continuité en un point",
@@ -130,6 +134,7 @@
 			]
 		},
 		{
+			"id": "7a75d02f-057f-4cb5-acda-bfd893d17aa0",
 			"title": "Term Spé · Suites et fonctions continues · Cours",
 			"series_type": "course",
 			"notion": "Suites récurrentes",
@@ -165,6 +170,7 @@
 			]
 		},
 		{
+			"id": "336deb9c-aad3-415e-947c-ad7cce1d313d",
 			"title": "Term Spé · Suites et fonctions continues · Applications",
 			"series_type": "applications",
 			"notion": "Suites récurrentes",
@@ -200,6 +206,7 @@
 			]
 		},
 		{
+			"id": "38d50f83-65e7-428f-a37a-fdb75a837b18",
 			"title": "Term Spé · Continuité · Bilan",
 			"series_type": "review",
 			"notion_node_id": null,
@@ -270,6 +277,7 @@
 			]
 		},
 		{
+			"id": "5acf58ef-7f7f-4fc6-a827-4972bf324770",
 			"title": "Term Spé · Théorème des valeurs intermédiaires · Cours",
 			"series_type": "course",
 			"notion": "valeurs intermédiaires",
@@ -311,6 +319,7 @@
 			]
 		},
 		{
+			"id": "a55415c0-4ffd-4830-ac45-ed2ee389da65",
 			"title": "Term Spé · Théorème des valeurs intermédiaires · Méthodes",
 			"series_type": "methods",
 			"notion": "valeurs intermédiaires",
@@ -352,6 +361,7 @@
 			]
 		},
 		{
+			"id": "052148fa-83d0-45ae-9c33-fc53e98226a1",
 			"title": "Term Spé · Théorème des valeurs intermédiaires · Applications",
 			"series_type": "applications",
 			"notion": "valeurs intermédiaires",
@@ -387,6 +397,7 @@
 			]
 		},
 		{
+			"id": "f2613b79-aca4-42fb-8216-729b39a5ad22",
 			"title": "Term Spé · Théorème des valeurs intermédiaires · Problèmes",
 			"series_type": "problems",
 			"notion": "valeurs intermédiaires",
@@ -422,6 +433,7 @@
 			]
 		},
 		{
+			"id": "4e770d32-3b23-4cb8-8457-3ed4683686be",
 			"title": "Term Spé · Encadrer une solution · Applications",
 			"series_type": "applications",
 			"notion": "encadrement d'une solution",
@@ -457,6 +469,7 @@
 			]
 		},
 		{
+			"id": "89443317-b176-4bf0-ae70-6febf6f8155d",
 			"title": "Term Spé · Encadrer une solution · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "encadrement d'une solution",
@@ -486,6 +499,7 @@
 			]
 		},
 		{
+			"id": "bd102e55-1960-486f-8d1e-2258f3e65318",
 			"title": "Term Spé · Valeurs intermédiaires · Bilan",
 			"series_type": "review",
 			"notion": "Continuité",
