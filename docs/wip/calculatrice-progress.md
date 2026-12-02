@@ -11,7 +11,8 @@ _Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
   comportements de K1 à K6) ; rien n'est codé.
 - **Prochaine action** : K1 (coquille + Calculs sans noms) dans le worktree
   `ubumaths-wt-calculatrice`, branche `feat/calculatrice-k1`, tests d'abord.
-- **En attente de David** : rien (phase 0 validée, Q1 à Q4 tranchées) — § « Phase 0 › Questions à David ».
+- **En attente de David** : Q5 (chiffres de l'approchée) et Q6 (degrés), § « Sonde du registre
+  pour K1 » ; elles bloquent K1 (rien n'est codé dans le worktree).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
@@ -485,6 +486,28 @@ dépend.
   L'état d'une question reste le temps qu'on y est (la barre repliée la rouvre telle quelle).
 - **Q1** et **Q2** (« oui aux deux ») : K1 à K6 commencent tout de suite ; page `/calculatrice`
   et case du prof masquées en prod jusqu'à ce que David les ouvre après essai.
+
+### Sonde du registre pour K1 (2026-12-02, `executeTyped` sans contexte, test jetable supprimé)
+
+`3/4 + 1/6` → `11/12`, décimal `0,9167` (≈) · `2 + 3` → `5` (=) · `√34` → `√34`, `5,8310` ·
+`−2^2` → `−4` · `cos(60)` → `cos(60)`, `−0,9524` (radians) · `cos(60°)` → `1/2` · `ln(e^2)` →
+`2` · `2^40` → `1099511627776` · `1/0` → refus « Division par zéro » · `√(−1)` → `√−1` répondu,
+sans refus · `ln(0)` → `ln(0)` répondu, sans refus · `log(100)` → `2` (le log décimal existe au
+registre) · `.factor`, `.solve`, `.diff` : réponses attendues.
+
+Trois écarts avec les décisions :
+
+- **Q5 — Chiffres de la valeur approchée.** Le registre arrondit à 4 décimales pour tous
+  (`5,8310`, règle Q3 de `registre-reference`) ; la décision 14 montre `√34 ≈ 5,830952` et la 23
+  dit 7 chiffres significatifs. La calculatrice ne peut pas refaire le calcul elle-même (D1).
+- **Q6 — Les degrés.** Le registre lit `cos(60)` en radians, toujours ; seul `cos(60°)` est en
+  degrés. L'Atelier fait pareil (son réglage « Angles » ne touche que les mesures de figure). Le
+  contexte de calcul ne porte pas d'unité d'angle. Or la calculatrice du collège est en degrés
+  (décisions 13, 23) et celle du lycée a DEG / RAD.
+- **Vus** : `√(−1)` et `ln(0)` répondus tels quels au lieu d'être refusés (« pas de valeur
+  réelle ») → écart à inscrire au registre des écarts, la calculatrice montre la réponse du
+  registre. `log(100)` : la calculatrice le refuse elle-même (décision 13), sans toucher au
+  registre.
 
 ## Choix à faire (un par un, avec David)
 
