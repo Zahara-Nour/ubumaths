@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3609._
+_Mis à jour le 2026-12-02, après #3609 et la mise en prod v0.128.0._
 
-- **État** : tout est mergé (#3609) : phrase d'accueil, habillage B des deux courriels, logo transparent, objet du courriel final « Chiphre : l'espace de <prénom> est prêt », orange cuivré `#b85309`, cadre de 600 px pour Outlook de bureau · **Prochaine action** : rien côté code ; clore le chantier (versement : la doc `comptes-classes-ecoles.md` est déjà à jour, archiver ce journal) quand David le dit · **En attente de David** : `deploy:prod` quand il le voudra (le logo n'apparaît dans les vrais courriels qu'après) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés)
+- **État** : tout est mergé (#3609) : phrase d'accueil, habillage B des deux courriels, logo transparent, objet du courriel final « Chiphre : l'espace de <prénom> est prêt », orange cuivré `#b85309`, cadre de 600 px pour Outlook de bureau · **Prochaine action** : rien côté code ; clore le chantier (versement : la doc `comptes-classes-ecoles.md` est déjà à jour, archiver ce journal) quand David le dit · **En attente de David** : rien (en prod depuis v0.128.0, logo servi par le site) · **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés)
 
 ## Demande de David (2026-12-02)
 
