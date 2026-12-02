@@ -1,0 +1,19 @@
+{
+	"title": "Relecture — automatismes, probabilités (1re spé), 2 modèles publiés complétés",
+	"grade": "1_SPE",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 1re spé auxquels le chantier automatismes-lycee-probabilites a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Formule des probabilités totales",
+			"templateId": "5ba712bc-fda7-4d3c-80ee-b2aa8de6cc4f",
+			"quantity": 1,
+			"delay": 60
+		},
+		{
+			"modele": "Retrouver P(A) par la formule des probabilités totales",
+			"templateId": "0bcf9fae-bd15-43c8-94c8-92c1cb1ffa93",
+			"quantity": 1,
+			"delay": 150
+		}
+	]
+}

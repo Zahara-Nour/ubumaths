@@ -1,0 +1,13 @@
+{
+	"title": "Relecture — automatismes, probabilités (6e), 1 modèle publié complété",
+	"grade": "6",
+	"description": "Relecture dans /dev/modeles des modèles publiés de 6e auxquels le chantier automatismes-lycee-probabilites a ajouté des variations (à la fin de chaque modèle).",
+	"items": [
+		{
+			"modele": "Une probabilité est comprise entre 0 et 1",
+			"templateId": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+			"quantity": 1,
+			"delay": 30
+		}
+	]
+}
