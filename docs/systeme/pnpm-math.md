@@ -55,15 +55,24 @@ argument est une ligne à rejouer.
   par morceaux et suites récurrentes sont refusés d'une phrase (« … : pas encore dans pnpm math. »).
 - **Le contexte de calcul** (étape C, PR C1) : chaque calcul passe la porte avec le contexte que
   la mémoire fabrique (`calculationContextOf`, `atelier/engine.ts` : les objets prêts). Le
-  registre ne retient rien. Un objet en erreur, ou en attente d'une fonction, n'est pas dans le
-  contexte : une ligne qui le cite reçoit sa ligne et son état, sans aller au registre
-  (`unreadyCitedIn`, lu sur le texte). Un objet **en attente d'une valeur** y est (`pending`,
+  registre ne retient rien. Un objet en erreur, ou en attente d'une fonction, est dans le
+  contexte avec la phrase de son refus (`refused`, PR C4) : une ligne ou une commande qui le
+  cite reçoit la phrase de l'Atelier (« « f » est mal définie (sa ligne est en erreur) :
+  corrige sa définition d'abord. », « En attente de « q », qui n'est pas encore défini. »). Un objet **en attente d'une valeur** y est (`pending`,
   PR C3) : `g(x) = b x`, `a = b + 1`, `u(n) = b n`. Une ligne de CALCUL répond alors avec la
   lettre attendue, comme l'Atelier : `g(2)` → `2b  (variables: b)`, `g'(1)` → `b`, et
-  `g(2) = 4` → « Le résultat dépend de b… ». Une fonction ou une suite en attente ne répond
-  que par ses APPELS (`g(2)`, `g'(1)`, `u_3`) ou tapée seule : dans `2g`, `g + 1`, le registre
-  la lirait comme une lettre, la ligne reçoit donc l'état de l'objet. Une COMMANDE
-  (`.dériver g`) reçoit encore l'état de l'objet (« En attente de « b », … ») jusqu'à la PR C4.
+  `g(2) = 4` → « Le résultat dépend de b… ». Dans `2g`, `g + 1`, g est lue comme une lettre,
+  comme dans l'Atelier (`2g  (variables: g)`).
+- **Les commandes lisent le contexte** (PR C4, `withContextArgument`,
+  `mathAST/cli/core/context-arguments.ts`) : `pnpm math` n'a plus de refus à lui
+  (`unreadyCitedIn` retirée) et répond comme l'Atelier. `.dériver g` → `g'(x) = b` ;
+  `.résoudre g(x) = 4`, `.variations g`, `.limite`, `.domaine` → « Le résultat dépend de b… » ;
+  `.évaluer g en x=1 ; b=2` → 2 ; la lettre de la fonction (`h(t) = t^3` : `.dériver h` →
+  `h'(t) = 3t^2`, `.évaluer h en t=2`) ; `.résoudre f'(x) = 0`, `.limite k en a`,
+  `.équivalent f et x^2` ; `.dériver a^2 pour a` avec a posé → « a vaut déjà 2… » ;
+  `.dériver u` d'une suite → refus ; `.latex f` → `x^2`. Une suite explicite PRÊTE citée dans
+  `.résoudre`, `.variations`, `.limite` garde la lecture propre du registre (rangs entiers)
+  jusqu'à la PR C5. Le quotient en ligne de la langue interne (`:/`) est écrit `/`.
 - **Appels et dérivées** (PR C3) : `f'(2)`, `f''(x)`, `f'` répondent (avant : « Dérivée f' sans
   définition ») ; `f(x+1)` répond `(x+1)^2`, `f` seule sa formule (`x^2  (variables: x)`, avant
   « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`). Le

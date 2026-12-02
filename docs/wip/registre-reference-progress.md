@@ -4421,3 +4421,73 @@ session ; tests navigateur de l'Atelier ; sonde « avant / après » comme en C3
   `.limite`, `.domaine`.
 - Dit sans objection : le bouton répond comme la commande, lettre comprise (`g'(t) = 3t²`) ;
   `f(2) > 1 && 2 > 1` à paramètre refuse « dépend de a ».
+
+## PR C4 — valeurs et fonctions dans les commandes, boutons des cartes (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c4`, branche `feat/registre-reference-c4`.
+
+### Écriture
+
+- **Le contexte** (`calculation-context.ts`, fabriqué par `engine.ts`) : `letters` (la lettre
+  d'une fonction écrite `g(t)`, `lettersOf`) et `refused` (les objets qu'aucune ligne ne peut
+  citer, avec la phrase du refus, `refusedOf` : en erreur — l'ancienne `brokenObjectRefusal` —
+  et en attente d'une fonction).
+- **Le registre** : `mathAST/cli/core/context-arguments.ts`, `withContextArgument(commande,
+texte, contexte)`. Refus (objet refusé cité ; « dépend de a » pour `.solve`, `.variations`,
+  `.limit`, `.domain`, `.reciprocal` ; lettre nommée déjà posée ; `.diff` d'une suite), puis
+  chaque partie de l'argument lue en arbre, ses noms remplacés (`contextExpression`), récrite
+  par `toCustom` ; la lettre de la fonction ; la dérivée à nommer. `executeCommand` l'appelle
+  quand la porte a reçu un contexte. `withContextCalls` (lignes de calcul) refuse un objet de
+  `refused`, et une relation à n'importe quelle profondeur (`f(2) > 1 && 2 > 1`).
+- **L'Atelier** : `substituteNames`, `replaceCalls`, `expandedCalls`, `pendingCall`,
+  `substituteArguments`, `functionLetterOf`, `derivativeNameOf`, `brokenObjectRefusal`,
+  `pendingFunctionRefusal`, le refus « vaut déjà » et `expandInput` (`engine.ts`) sont retirés.
+  `runEngineCommand` appelle `withContextArgument` pour ses étapes, puis le registre.
+- **`pnpm math`** : `unreadyCitedIn` retirée ; `:/` (quotient en ligne de la langue interne)
+  écrit `/` à la sortie.
+
+### Écarts à la phase 0, à dire à David
+
+- **Q-C4-1, le critère exact** : la mémoire ne distingue pas `q(x)` d'un produit (q inconnue,
+  la grammaire lit q·x). Est « en attente d'une fonction » (`awaitsFunction`, `types.ts`) une
+  fonction ou une suite dont un nom manquant est suivi, dans la définition, de SA lettre seule
+  entre parenthèses : `q(x)`, `q(t)` pour p en t, `q(n)` pour une suite. `a(x+1)`, `a(2x)`
+  restent des produits : `f(x) = a(x+1)` est à paramètre a.
+- **Les boutons gardent la formule de la mémoire** (`expressionOf`), ils n'appellent pas la
+  commande par le nom : les cartes `f′` et `f⁻¹` ont ces boutons, et leur nom (`f^-1`) n'est pas
+  lu par le registre avant C6. Ils répondent dans la lettre de la fonction (C4-N5).
+- **`argumentRead`** : l'Atelier lit l'argument (pour ses étapes) puis le donne au registre en
+  le disant (`execute(ligne, contexte, { argumentRead: true })`) : pas de seconde lecture.
+  Transitoire : ses autres remplacements (rangs, « sur », degrés) descendent en C5, C6.
+- **Restent à l'Atelier** (`prepared`, `calcul.ts`) : `f⁻¹` (C6), les valeurs d'une liste dans
+  `.stats L` (C7). **Reste au registre** : sa propre lecture d'une suite explicite PRÊTE dans
+  `.solve`, `.variations`, `.limit` (`keepSequences`, jusqu'à C5).
+- **`2f`, `f + 1` avec f en attente dans `pnpm math`** : de nouveau `2f  (variables: f)`, comme
+  l'Atelier (`2 f`) — la revue de C3 avait rétabli « l'état de l'objet » par `unreadyCitedIn`,
+  retirée ici. f lue comme une lettre dans un calcul : antérieur dans l'Atelier, non tranché.
+
+### Tests et mesures
+
+- Rouges d'abord : `atelier/__tests__/valeurs-et-fonctions-dans-les-commandes.test.ts` (68
+  rouges sur 86 avant le code). Attendus changés : `session.test.ts` B7 (`.dériver g` répond
+  `g'(x) = b`), le test « 2f » de C3.
+- **Sonde « avant / après »** : les ~150 commandes et 33 boutons de la sonde de phase 0 rejoués
+  après le code : 200 réponses identiques ; dans l'Atelier, 40 changées, toutes dans les cinq
+  questions validées ; 21 cas limites de plus (LaTeX collé, virgule, degrés, `avec`, `dans`,
+  `f_1`, grandeurs, liste, valeurs nommées x, t, e) identiques à `origin/main` (worktree jetable).
+- « Identique » : 340 fichiers serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 705 tests verts ; navigateur Atelier : 96 fichiers, 1 010 verts (un
+  échec de `CurveSettings`, vert relancé seul, comme en C3).
+- **Écran** : `CalculView.svelte.test.ts` (Chromium) asserte sur le rendu `.dériver g` →
+  `g′(t) = 3t²`, `.simplifier c + 1` → `b + 2`, `.latex g` sans parenthèses, les refus de
+  `.dériver p`, `p(2)`, `.dériver a^2 pour a`.
+- `check:incremental` 0 erreur, cliquet tenu.
+
+### Vus, non touchés, à dire à David (antérieurs, identiques sur `origin/main`)
+
+- `.factoriser a x + a` répond `(x + 1) a` (le facteur commun après) ; `(ax)+a` → `a(x + 1)`.
+- `.simplifier n!` avec `n = 3` répond `n!`.
+- `t = 2` puis `g(t) = t^3` : `.dériver g` répond 1.
+- `.équivalent` et `.arbre` répondent le bloc du terminal, en anglais (« Equivalent: true »).
+- `.variations h` tapée écrit `f'(x) = …` (le bouton, lui, écrit `h'(x)`).
+- `.intégrer g de 0 à c` avec `c = b + 1` : `1/3 b³ + b² + b + 1/3`, développé (suite de Q-C4-5).
