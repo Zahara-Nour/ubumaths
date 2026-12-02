@@ -5,22 +5,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3606 (K1 mergée)._
+_Mis à jour le 2026-12-02, après #3608 (Q10 / Q11 mergée)._
 
-- **État** : K0 (#3605) et **K1 (#3606) mergées** : coquille, accueil à tuiles, application
-  Calculs sans noms, état dans le navigateur, doc `docs/systeme/calculatrice.md`. Page
-  PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun `deploy:prod` demandé). Détail et revue :
-  § « K1 — écriture ».
-- **Prochaine action** : d'abord la petite PR de § « Q10 tranchée » (commandes factoriser /
-  développer / simplifier et définitions « pas encore » au collège ; Q11 : la saisie reste après un refus), puis **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
+- **État** : K0 (#3605), K1 (#3606) et la petite PR Q10 / Q11 (#3608) mergées : calcul littéral
+  (factoriser / développer / simplifier) et lettres au collège, définitions « pas encore »
+  partout, saisie gardée après un refus. Page PROVISOIRE `/nouvelle-calculatrice`, 404 en prod
+  (aucun `deploy:prod` demandé). Détail : § « Q10 et Q11 — écriture ».
+- **Prochaine action** : **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
   comportements K2-N1 à K2-E1), worktree neuf `ubumaths-wt-calculatrice-k2` depuis `origin/main`,
-  tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone.
-- **En attente de David** : rien (Q8 à Q11 tranchées, V175 inscrit).
+  tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone. Y régler
+  aussi : après un refus, le premier ↑ rend la ligne déjà affichée ; Entrée répétée sur une ligne
+  refusée remplit l'historique.
+- **En attente de David** : rien.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
   ligne dans `src/lib/seo/sitemap-pages.ts` (CI rouge sinon). Pour K7 : fonction de
   l'utilisateur en radians même en DEG. `\unit{…}` hors de `isSafeLatex` : une ligne à unité
-  tomberait du stockage.
-- **Worktree / branche** : aucun (celui de K1 retiré par `pr:merger`).
+  tomberait du stockage. Les refus d'écriture du collège valent aussi derrière une commande.
+- **Worktree / branche** : aucun (celui de #3608 retiré par `pr:merger`).
 
 ---
 
