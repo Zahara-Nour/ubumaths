@@ -80,6 +80,47 @@ describe('StatChart — barres', () => {
 	});
 });
 
+// Outil 114 : barres empilées, un morceau par couche, posés l'un sur l'autre
+describe('StatChart — barres empilées', () => {
+	const STACKED =
+		'couches: Loyer ; Courses ; Loisirs\n2021 = 600 ; 300 ; 100\n2022 = 620 ; 0 ; 150';
+
+	it('un morceau visible par couche non nulle, chacun posé sur celui du dessous', async () => {
+		const node = parseStatChartContent('barres', STACKED);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const pieces = [...screen.container.querySelectorAll<SVGRectElement>('.stat-couche')];
+
+		// 3 + 2 (la couche à 0 n'a pas de morceau)
+		expect(pieces.length).toBe(5);
+		for (const piece of pieces) {
+			expect(getComputedStyle(piece).fill).not.toBe('none');
+			expect(piece.getBoundingClientRect().height).toBeGreaterThan(0);
+		}
+		// Le haut du loyer est le bas des courses (même barre 2021)
+		const [loyer, courses] = pieces.map((p) => p.getBoundingClientRect());
+		expect(Math.abs(loyer.top - courses.bottom)).toBeLessThan(0.5);
+		expect(screen.container.querySelectorAll('.stat-barre').length).toBe(0);
+	});
+
+	it('la légende nomme les trois couches, un motif chacune', async () => {
+		const node = parseStatChartContent('barres', STACKED);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const items = [...screen.container.querySelectorAll('.stat-legende-series li')];
+
+		expect(items.map((li) => li.textContent?.trim())).toEqual(['Loyer', 'Courses', 'Loisirs']);
+		// La couche du bas est pleine, les deux autres hachurées (deux motifs)
+		expect(screen.container.querySelectorAll('pattern[id*="-couche-"]').length).toBe(2);
+	});
+
+	it('valeurs: oui écrit chaque morceau, jamais le total', async () => {
+		const node = parseStatChartContent('barres', `${STACKED}\nvaleurs: oui`);
+		const screen = await render(StatChart, { target: mainElement(), props: { node } });
+		const values = [...screen.container.querySelectorAll('.stat-valeur')].map((t) => t.textContent);
+
+		expect(values).toEqual(['600', '300', '100', '620', '150']);
+	});
+});
+
 describe('StatChart — circulaire', () => {
 	// Outil 88 : diagramme semi-circulaire, le dessin s'arrête au diamètre
 	it('demi-disque : dessin moins haut que large, nommé « semi-circulaire »', async () => {

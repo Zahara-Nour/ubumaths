@@ -619,3 +619,41 @@ export function nightVerifsArgs(
 	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
 	return [...played.map((project) => `--project=${project.name}`), ...filter];
 }
+
+/**
+ * Rejoue `attempt` jusqu'à ce qu'il réussisse (`null`), au plus `tries` fois, avec une pause
+ * entre deux essais. Rend `null`, ou la dernière cause avec le nombre d'essais. Une cause
+ * que `hopeless` reconnaît (attendre n'y changera rien) arrête tout de suite. Défaut 12
+ * (2026-12-02) : internet coupé une heure à 2 h, le `git fetch` de la préparation tuait la nuit.
+ */
+export async function withPatience(
+	attempt: () => Promise<string | null>,
+	options: {
+		tries: number;
+		pauseMs: number;
+		sleep: (ms: number) => Promise<void>;
+		hopeless?: (failure: string) => boolean;
+		onFailure?: (failure: string, rank: number) => void;
+	}
+): Promise<string | null> {
+	if (options.tries < 1) throw new Error('withPatience : au moins un essai');
+	let failure: string | null = null;
+	let rank = 0;
+	while (rank < options.tries) {
+		rank++;
+		failure = await attempt();
+		if (failure === null) return null;
+		options.onFailure?.(failure, rank);
+		if (options.hopeless?.(failure) === true) break;
+		if (rank < options.tries) await options.sleep(options.pauseMs);
+	}
+	return rank > 1 ? `${failure} (${rank} essais)` : failure;
+}
+
+/**
+ * Un `.lock` laissé dans le dépôt (git tué en pleine écriture) : réessayer ne sert à rien, et
+ * la tâche ne l'efface jamais à l'aveugle.
+ */
+export function gitLockLeft(failure: string): boolean {
+	return /\.lock'?: File exists/.test(failure);
+}
