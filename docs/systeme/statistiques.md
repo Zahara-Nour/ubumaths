@@ -226,6 +226,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/ubumark/utils/comparison-scene.ts`, `src/lib/ubumark/types/stat-chart.ts`.
   À l'écran, barres et boîtes à moustaches sont redessinées à la largeur disponible
   (`src/lib/ubumark/utils/stat-chart-fit.ts`, option `plotWidth` de la scène).
+  Barres empilées (`couches:`, outil 114) : `spec.layers`, une scène à part
+  (`buildStackedBarScene`, un morceau par couche non nulle), jamais à construire.
   Détails : [ubumark.md](ubumark.md).
 - **Questions** : aucun import direct (`git grep` sur `src/lib/questions`, `src/lib/exercises`).
   Une question qui affiche un bloc statistique passe par ubumark ; un diagramme en barres à

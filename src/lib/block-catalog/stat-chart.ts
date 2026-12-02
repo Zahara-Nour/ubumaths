@@ -104,6 +104,13 @@ export const statChartEntry: BlockCatalogEntry = {
 					defaultValue: 'calculé sur les données',
 					description:
 						'Axe vertical fixé : il part de 0, son haut est un multiple du pas, au plus 40 graduations. Une barre plus haute que l’axe est refusée. « à choisir » (avec placer: toutes) : 10 graduations sans nombres, l’élève choisit ce que vaut une graduation (1, 2, 5 ou 10 ; une donnée au-delà de 100 : 10, 20, 25, 50 ou 100) ; juste = la plus petite échelle où tout rentre ; une case pour l’échelle avant celles des barres ; données jusqu’à 1000. Sur les échelles 20, 25, 50, 100, les barres montent de 2, 5, 5, 10 : chaque donnée est un multiple du pas de l’échelle juste. Sur le PDF, l’enfant écrit l’échelle.'
+				},
+				{
+					key: 'couches',
+					values: 'les couches de chaque barre, de bas en haut : Loyer ; Courses ; Loisirs',
+					defaultValue: 'aucune',
+					description:
+						'Barres empilées : chaque ligne donne une valeur par couche (2021 = 600 ; 300 ; 100), chaque barre fait leur total. De 2 à 4 couches, chacune sa couleur et son motif (lisible en noir et blanc), légende sous le dessin ; couleur: donne celle de la couche du bas. Avec des pourcentages, chaque barre fait 100 %. valeurs: oui écrit chaque morceau, jamais le total. Refusé avec placer:, données:, indicateurs: et afficher:.'
 				}
 			]
 		},
@@ -432,6 +439,20 @@ export const statChartEntry: BlockCatalogEntry = {
 				'indicateurs: moyenne ; médiane'
 			),
 			explanation: 'Le bloc compte les valeurs lui-même et calcule les indicateurs.'
+		},
+		{
+			title: 'Barres empilées',
+			source: fence(
+				'barres',
+				'titre: Dépenses de la famille (en €)',
+				'axes: Année ; Montant (€)',
+				'couches: Loyer ; Courses ; Loisirs',
+				'2021 = 600 ; 300 ; 100',
+				'2022 = 620 ; 280 ; 150',
+				'2023 = 650 ; 320 ; 80'
+			),
+			explanation:
+				'Chaque barre est faite de trois morceaux posés l’un sur l’autre, le loyer en bas. Pour lire une couche qui ne part pas de l’axe, l’élève lit son bas et son haut : en 2023, les loisirs vont de 970 à 1050, soit 80 €.'
 		},
 		{
 			title: 'Construire des barres (question)',
