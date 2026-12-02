@@ -90,7 +90,7 @@ function hasZeroDenominator(ast: MathNode): boolean {
  * n'est ni une fonction ni une suite explicite du contexte (une récurrence : ses
  * termes sont lus après, `withSequenceTerms`).
  */
-function indexedTermsAsCalls(ast: MathNode, context: CalculationContext): MathNode {
+export function indexedTermsAsCalls(ast: MathNode, context: CalculationContext): MathNode {
 	return mapNode(ast, (node) => {
 		if (!isVariable(node) || context.names.has(node.name)) return node;
 		const indexed = INDEXED_TERM.exec(node.name);
@@ -102,7 +102,7 @@ function indexedTermsAsCalls(ast: MathNode, context: CalculationContext): MathNo
 }
 
 /** L'arbre porte-t-il une fonction par morceaux ? Ses appels attendent la PR C6. */
-function hasPieces(ast: MathNode): boolean {
+export function hasPieces(ast: MathNode): boolean {
 	let found = false;
 	mapNode(ast, (node) => {
 		if (isPiecewise(node)) found = true;
@@ -111,8 +111,18 @@ function hasPieces(ast: MathNode): boolean {
 	return found;
 }
 
+/** L'arbre porte-t-il une égalité ou une comparaison, à n'importe quelle profondeur ? */
+function holdsRelation(ast: MathNode): boolean {
+	let found = false;
+	mapNode(ast, (node) => {
+		if (isRelation(node)) found = true;
+		return node;
+	});
+	return found;
+}
+
 /** La dérivée d'ordre `order` d'une formule en x, dans la forme finale des cartes `f′`. */
-function derivativeOf(expression: MathNode, order: number): MathNode {
+export function derivativeOf(expression: MathNode, order: number): MathNode {
 	let derived = expression;
 	for (let done = 0; done < order; done++) {
 		derived = finalDerivative(differentiate(derived), expression);
@@ -139,6 +149,22 @@ function derivativeOf(expression: MathNode, order: number): MathNode {
  * en 0) : « Division par zéro », comme sans paramètre.
  */
 export function withContextCalls(typed: MathNode, context: CalculationContext): ContextCalls {
+	// Un objet en erreur, ou en attente d'une fonction, cité : le refus de l'appelant (PR C4)
+	if (context.refused !== undefined) {
+		let refused: string | null = null;
+		mapNode(typed, (node) => {
+			if (isVariable(node) || isFunction(node)) {
+				refused ??= context.refused?.get(node.name) ?? null;
+				// `f_3` : le terme d'une suite refusée, `f'` : sa dérivée
+				const indexed = INDEXED_TERM.exec(node.name);
+				if (indexed !== null && !context.names.has(node.name)) {
+					refused ??= context.refused?.get(indexed[1]) ?? null;
+				}
+			}
+			return node;
+		});
+		if (refused !== null) return { reads: 'refusal', message: refused, code: 'INPUT_REFUSED' };
+	}
 	const ast = indexedTermsAsCalls(typed, context);
 	const ready = context.functions;
 	const pendingFunctions = context.pending?.functions ?? {};
@@ -185,7 +211,8 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 		return { reads: 'refusal', message: derivativeRefusal, code: 'NOT_DIFFERENTIABLE' };
 	}
 	const pendingCited = awaited.length > 0;
-	if (pendingCited && isRelation(ast)) {
+	// Une relation n'importe où dans la ligne : `f(2) > 1 && 2 > 1` répondait `2a > 1 ∧ 2 > 1`
+	if (pendingCited && holdsRelation(ast)) {
 		return { reads: 'refusal', message: dependsOnMessage(awaited), code: VALUE_AWAITED };
 	}
 

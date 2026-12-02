@@ -194,41 +194,14 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
  * seul ce que la mémoire porte existe. Le mode exact / décimal, lui, reste.
  */
 function calculate(session: TerminalSession, line: string): string {
-	// Un objet en attente ou en erreur n'est pas dans le contexte : le registre le
-	// dirait « inconnu », ou le lirait comme une lettre (`.dériver g` → 0)
-	const context = calculationContextOf(session.memory);
-	// … sauf, sur une ligne de calcul, un objet en attente d'une VALEUR : le registre
-	// répond avec la lettre attendue (`f(2)` → `2a`, PR C3). Les commandes : PR C4
-	const answered = line.startsWith('.') ? undefined : context.pending?.awaited;
-	const unready = unreadyCitedIn(session.memory, line, answered);
-	if (unready !== null) return describe(session.memory, unready);
-	const result = session.engine.executeTyped(line, context);
+	// Un objet en attente ou en erreur cité : le registre le lit dans le contexte, et
+	// répond avec la lettre attendue ou refuse comme l'Atelier (PR C3, C4)
+	const result = session.engine.executeTyped(line, calculationContextOf(session.memory));
 	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
-	return result.output || result.error?.message || (result.success ? '' : UNREADABLE);
-}
-
-/**
- * Le premier objet cité par la ligne qui n'est pas prêt, ou `null`. Lu sur le
- * texte, après le nom de la commande : le nom, seul entre deux caractères qui
- * ne sont pas des lettres (`2g(3)`, `g'(1)`, `a + 1` ; pas le s de `sin`).
- */
-function unreadyCitedIn(
-	memory: ObjectMemory,
-	line: string,
-	answered?: ReadonlyMap<string, unknown>
-): AtelierObject | null {
-	const text = line.replace(/^\.\S+/, '');
-	for (const object of memory.objects) {
-		if (object.status === 'ok') continue;
-		const name = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		// Un objet auquel le registre répond (PR C3) : une fonction ou une suite l'est par
-		// ses APPELS (`f(2)`, `f'(2)`) ou tapée seule ; `2f` la lirait comme une lettre
-		const answers = answered?.has(object.name) === true;
-		if (answers && (object.kind === 'value' || text.trim() === object.name)) continue;
-		const after = answers ? `(?![A-Za-z_0-9'’]|\\s*(?:\\(|\\\\left))` : '(?![A-Za-z_0-9])';
-		if (new RegExp(`(?<![A-Za-z_\\\\])${name}${after}`).test(text)) return object;
-	}
-	return null;
+	const text = result.output || result.error?.message || (result.success ? '' : UNREADABLE);
+	// Une formule remplacée dans une commande s'écrit en langue interne, où le quotient
+	// en ligne est `:/` : le terminal montre `1/x`, comme l'Atelier (`render.ts`)
+	return text.replace(/:\//g, '/');
 }
 
 /** La réponse sans ses lignes « LaTeX: », « Custom: », « Hash: », ni les blancs qu'elles laissent. */

@@ -23,7 +23,6 @@ import { opposite } from '#lib/mathAST/factory.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
 	citedReciprocalInterval,
-	citesReciprocal,
 	reciprocalDefinitionRefusal,
 	reciprocalRefusalIn,
 	withReciprocalNotation
@@ -55,9 +54,7 @@ import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
 import {
 	calculationContextOf,
 	expressionOf,
-	expandInput,
 	expandReciprocals,
-	expandCommandArgument,
 	firstTermValue,
 	substitutedAstOf,
 	termsOf,
@@ -98,7 +95,7 @@ import {
 } from '#lib/mathAST/cli/approximation.ts';
 import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
-import { findNodes, mapNode } from '#lib/mathAST/transforms.ts';
+import { findNodes } from '#lib/mathAST/transforms.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
 import {
 	resolveCommand,
@@ -217,6 +214,13 @@ import {
 	PARAMETER_DEPENDS
 } from '#lib/mathAST/cli/commands/solve.command.ts';
 import { VALUE_AWAITED } from '#lib/mathAST/cli/core/context-calls.ts';
+import {
+	awaitedRefusalIn,
+	citesName,
+	contextExpression,
+	refusedObjectIn,
+	withContextArgument
+} from '#lib/mathAST/cli/core/context-arguments.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
 import { isBoolean, isNumber, isOpposite, isRelation, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
@@ -253,10 +257,10 @@ import {
 	DEFAULT_VARIABLE,
 	bareFunctionRefusal,
 	guessedVariable,
+	mapCommandArguments,
 	isKeywordCommand,
 	readCommandArguments,
-	writeCommandArguments,
-	type CommandArguments
+	writeCommandArguments
 } from '#lib/mathAST/cli/core/variable-argument.ts';
 import { parse as parseCommandExpression } from '#lib/mathAST/cli/core/pipeline.ts';
 import {
@@ -275,12 +279,7 @@ import {
 	coupleOrSetRefusal
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
-import {
-	namedDerivative,
-	namesTheFunction,
-	typedFunctionName
-} from '#lib/mathAST/cli/core/derivative-name.ts';
-import type { DerivativeName } from '#lib/mathAST/cli/core/derivative-name.ts';
+import { namedDerivative } from '#lib/mathAST/cli/core/derivative-name.ts';
 import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';
@@ -1341,252 +1340,6 @@ function derivedSequence(session: CalcSession, argument: string): string | null 
 }
 
 /**
- * Remplacer chaque appel `name(…)` (ou `name'(…)`) par son expression COMPOSÉE.
- *
- * ⚠️ Dans l'ARBRE, appel par appel : `f(2x)` doit devenir sin(2x), et non
- * l'expression de f collée devant son argument. Seul l'appel est relu — le
- * reste de l'argument d'une commande (`; x`, l'ordre de
- * `.taylor`) n'est pas une expression et ne passerait pas le parseur.
- *
- * `null` si un appel est repéré mais ne se compose pas : retomber sur le nom
- * seul recollerait l'expression devant l'argument, et `f_1(2x)` se lirait de
- * nouveau comme un PRODUIT, sans rien dire (revue de #901).
- */
-function replaceCalls(
-	session: CalcSession,
-	text: string,
-	name: string,
-	compose: (call: string) => string | null = (call) =>
-		expandCommandArgument(session.atelier.memory, call)
-): string | null {
-	const start = new RegExp(`(?<![A-Za-z_])${name}'*\\s*\\(`, 'g');
-	let result = '';
-	let cursor = 0;
-	for (let match = start.exec(text); match !== null; match = start.exec(text)) {
-		// La parenthèse fermante qui répond à celle de l'appel
-		let depth = 0;
-		let end = -1;
-		for (let i = match.index + match[0].length - 1; i < text.length; i++) {
-			if (text[i] === '(') depth++;
-			else if (text[i] === ')' && --depth === 0) {
-				end = i;
-				break;
-			}
-		}
-		if (end === -1) break;
-		const call = text.slice(match.index, end + 1);
-		// Le parseur doit y lire un APPEL : `f_1(2x)` se lit f₁·(2x), et sa
-		// « composition » rendait encore le produit (x^2)(2x)
-		if (astOf(call, 'url', session.atelier.functionNames)?.type !== 'function') return null;
-		const composed = compose(call);
-		if (composed === null) return null;
-		result += `${text.slice(cursor, match.index)}(${composed})`;
-		cursor = end + 1;
-		start.lastIndex = cursor;
-	}
-	return result + text.slice(cursor);
-}
-
-/**
- * Les appels des fonctions `names` dans l'argument d'une commande, remplacés
- * par leur expression, x remplacé par l'argument — les paramètres restent des
- * lettres. Les lignes de calcul, elles, sont lues par le registre
- * (`context-calls.ts`, PR C3) ; les commandes suivront (PR C4).
- *
- * ⚠️ De l'INTÉRIEUR vers l'extérieur (`mapNode` est ascendant) : l'argument
- * est déjà développé quand l'appel qui le contient l'est — `f(f(x))` donne
- * `a(ax)`, et non `a f(x)`. Puis UNE seule passe de `substitute` : itéré, x
- * remplacé par `2x` l'était dix fois (`f(2x)` → 1024a).
- */
-function expandedCalls(
-	session: CalcSession,
-	ast: MathNode,
-	names: ReadonlySet<string>
-): { readonly ast: MathNode; readonly cited: readonly string[] } {
-	const cited: string[] = [];
-	const expanded = mapNode(ast, (node) => {
-		if (
-			node.type !== 'function' ||
-			!names.has(node.name) ||
-			node.args.length !== 1 ||
-			node.isInverse === true ||
-			node.power !== undefined ||
-			node.derivativeOrder !== undefined
-		) {
-			return node;
-		}
-		const body = substitutedAstOf(session.atelier.memory, node.name, { forDerivation: true });
-		if (!body.ok) return node;
-		if (!cited.includes(node.name)) cited.push(node.name);
-		return substitute(body.ast, { [INTERNAL_LETTER]: node.args[0] }, { maxIterations: 1 });
-	});
-	return { ast: expanded, cited };
-}
-
-/**
- * L'appel `f(2)` d'une fonction en attente d'un paramètre (`f(x) = a x`) :
- * son expression, x remplacé par l'argument — `a` reste une lettre, que
- * `.évaluer` reçoit après `en`. Les appels imbriqués des fonctions `names`
- * aussi (`f(f(x))`). `null` si l'appel ne se lit pas.
- */
-function pendingCall(
-	session: CalcSession,
-	names: ReadonlySet<string>,
-	call: string
-): string | null {
-	const node = astOf(call, 'url', session.atelier.functionNames);
-	if (node?.type !== 'function' || node.args.length !== 1) return null;
-	const expanded = expandedCalls(session, node, names);
-	return expanded.cited.length === 0 ? null : toCustom(expanded.ast);
-}
-
-/** Une fonction de l'atelier, citée (`f`, `f(2)`, `f'`) dans une saisie. */
-function citesName(typed: string, name: string): boolean {
-	return new RegExp(`(?<![A-Za-z_\\\\])${name}(?![A-Za-z_0-9])`).test(typed);
-}
-
-/**
- * Le refus d'une saisie qui cite un objet EN ERREUR (V58), ou `null`.
- *
- * Un objet en erreur n'entre pas dans le contexte de calcul : le moteur prenait son nom
- * pour une lettre, et `.dériver f` répondait `d/dx(f) = 0` sur
- * `f(x) = f(x)+1`. Un seul garde, pour toute commande et toute ligne de
- * calcul ; un objet qui dépend d'un objet en erreur l'est lui-même (le
- * recalcul de l'atelier le propage), il est donc refusé aussi.
- *
- * Deux refus : « mal définie… corrige sa définition » quand c'est SA ligne
- * qui est fautive (`isMiswritten`) ; sinon « g : » + le message de la carte
- * (`Dépend de « f »…`, f⁻¹ impossible…), qui dit quoi corriger.
- *
- * Exceptions :
- * - les cartes `f′` et `f⁻¹` suivent f : leurs refus disent pourquoi la
- *   dérivée ou la réciproque manque (`derivativeOfUnusable`,
- *   `reciprocalRefusalIn`), pas que l'élève a mal écrit une ligne ;
- * - les listes : ce sont des données, que les simulations lisent par nom.
- */
-function brokenObjectRefusal(atelier: Atelier, typed: string): string | null {
-	for (const object of atelier.objects) {
-		if (object.status !== 'error' || object.kind === 'list') continue;
-		if (derivativeOf(object.name) !== null || reciprocalOf(object.name) !== null) continue;
-		if (!citesName(typed, object.name)) continue;
-		// Une erreur qui ne vient pas de sa ligne (`Dépend de « f »…`, f⁻¹
-		// impossible, ce que l'atelier ne sait pas encore faire) : la carte dit
-		// quoi corriger, et ce n'est pas sa définition
-		if (object.message !== undefined && !atelier.isMiswritten(object.name)) {
-			return `${object.name} : ${object.message}`;
-		}
-		const feminine = object.kind === 'function' || object.kind === 'sequence';
-		return `« ${object.name} » est mal défini${feminine ? 'e' : ''} (sa ligne est en erreur) : corrige sa définition d'abord.`;
-	}
-	return null;
-}
-
-/**
- * Les commandes dont la réponse dépend du SIGNE ou de la valeur d'un
- * paramètre : `.résoudre a x = 0` (a = 0 ?), `.limite e^{a x}`, `.variations`
- * (signe de f' = a)… Avec une fonction à paramètre, elles refusent plutôt que
- * de répondre faux (V56).
- */
-const PARAMETER_BLOCKED = new Set(['solve', 'variations', 'limit', 'domain', 'reciprocal']);
-
-/**
- * Le refus d'une commande qui cite une fonction en attente (V56), ou `null` :
- * - en attente d'une FONCTION (`p(x) = q(x)+1`) : le message de la carte —
- *   le moteur recevait le symbole p, et `.dériver p` répondait 0 ;
- * - à paramètre, pour une commande de `PARAMETER_BLOCKED` : le résultat
- *   dépend du paramètre, on le nomme.
- */
-function pendingFunctionRefusal(
-	session: CalcSession,
-	typed: string,
-	command: string
-): string | null {
-	const parameters: string[] = [];
-	for (const object of session.atelier.objects) {
-		if (object.kind !== 'function' || object.status !== 'pending') continue;
-		if (!citesName(typed, object.name)) continue;
-		const own = parametersOf(object);
-		if (own === null) {
-			if (object.message !== undefined) return object.message;
-			continue;
-		}
-		if (!PARAMETER_BLOCKED.has(command)) continue;
-		for (const parameter of own) if (!parameters.includes(parameter)) parameters.push(parameter);
-	}
-	return parameters.length === 0 ? null : dependsOnMessage(parameters);
-}
-
-/**
- * Une fonction à paramètre (`f(x) = a x`, `a` non posé) est remplacée comme
- * une fonction prête : le paramètre reste une lettre, `.dériver f` répond a
- * (V56 — le moteur recevait le symbole f et répondait 0).
- *
- * `pendingFunctions` (`.évaluer`, E6) : toute fonction en attente est
- * remplacée — la valeur de `a` arrive après `en` (`en x=1 ; a=2`), et sans
- * elle le moteur le dit (« Il manque la valeur de a »).
- */
-function substituteNames(
-	session: CalcSession,
-	argument: string,
-	pendingFunctions = false
-): string | null {
-	if (argument.trim() === '') return argument;
-
-	// Les fonctions que remplace l'appel d'une fonction en attente : en attente
-	// (`f(f(x))`) et PRÊTES (`f(g(x))`) — sinon le sort de `g(x)` dépendait de
-	// l'ordre de définition (g après f : « Je n'ai pas su lire »)
-	const callNames = new Set(
-		session.atelier.objects
-			.filter(
-				(o) =>
-					o.kind === 'function' &&
-					(o.status === 'ok' ||
-						(o.status === 'pending' && (pendingFunctions || parametersOf(o) !== null)))
-			)
-			.map((o) => o.name)
-	);
-	let result = argument;
-	for (const object of session.atelier.objects) {
-		const usable =
-			object.status === 'ok' ||
-			(object.status === 'pending' &&
-				object.kind === 'function' &&
-				(pendingFunctions || parametersOf(object) !== null));
-		if (!usable) continue;
-		// Une liste n'a pas d'expression : ce sont ses VALEURS que lit une
-		// commande de séries (`.stats L` répondait « certaines valeurs ne sont
-		// pas des nombres valides »)
-		if (object.kind === 'list') {
-			if (object.values.length === 0) continue;
-			const alone = new RegExp(`(?<![A-Za-z_])${object.name}(?![A-Za-z_0-9(])`, 'g');
-			result = result.replace(alone, object.values.join(' ; '));
-			continue;
-		}
-		const pending = object.status === 'pending';
-		const expression = expressionOf(session.atelier.memory, object.name, {
-			forDerivation: pending
-		});
-		if (!expression.ok) continue;
-
-		// Les APPELS d'abord : sinon le `f` seul de `f(2x)` serait remplacé, et
-		// `(sin(x))(2x)` se lirait comme un PRODUIT — `.taylor f(2x) 4` rendait
-		// 2x² (2026-10-06).
-		if (object.kind === 'function' || object.kind === 'sequence') {
-			const replaced = pending
-				? replaceCalls(session, result, object.name, (call) =>
-						pendingCall(session, callNames, call)
-					)
-				: replaceCalls(session, result, object.name);
-			if (replaced === null) return null;
-			result = replaced;
-		}
-		const alone = new RegExp(`(?<![A-Za-z_])${object.name}(?![A-Za-z_0-9])`, 'g');
-		result = result.replace(alone, `(${expression.expression})`);
-	}
-	return result;
-}
-
-/**
  * Exécuter une commande que l'atelier sert lui-même.
  *
  * ⚠️ Les trois issues de `factorSteps` donnent trois lignes DIFFÉRENTES, et
@@ -1688,93 +1441,6 @@ const SIMULATIONS: Readonly<Record<string, typeof simulateCommand>> = {
 	// mesures (`AM`) que la substitution des noms défigurerait ; crée deux listes
 	survey: (atelier, argument) => surveyCommand(atelier, argument)
 };
-
-/**
- * Remplacer les noms de l'atelier dans chaque PARTIE d'un argument à
- * mots-clés : l'expression, les bornes, la valeur, l'intervalle, la seconde
- * expression — jamais la variable ni le nom remplacé (`en x=3`).
- * `null` si une partie ne se compose pas.
- */
-function substituteArguments(
-	args: CommandArguments,
-	substitute: (text: string) => string | null
-): CommandArguments | null {
-	const expression = substitute(args.expression);
-	const lower = args.bounds === null ? null : substitute(args.bounds.lower);
-	const upper = args.bounds === null ? null : substitute(args.bounds.upper);
-	const values = args.assignments.map((assignment) => substitute(assignment.value));
-	const interval = args.interval === null ? null : substitute(args.interval);
-	const other = args.other === null ? null : substitute(args.other);
-	if (expression === null) return null;
-	if (args.bounds !== null && (lower === null || upper === null)) return null;
-	if (values.some((value) => value === null)) return null;
-	if (
-		[args.interval, args.other].some((part, i) => part !== null && [interval, other][i] === null)
-	) {
-		return null;
-	}
-	return {
-		...args,
-		expression,
-		bounds: lower === null || upper === null ? null : { lower, upper },
-		assignments: args.assignments.map((assignment, i) => ({
-			...assignment,
-			value: values[i] ?? assignment.value
-		})),
-		interval,
-		other
-	};
-}
-
-/**
- * La lettre des fonctions de l'atelier citées SEULES (`f`, `f'`, pas `f(2t)`,
- * dont l'appel porte déjà son argument) dans une saisie : `single` si toutes
- * ont la même lettre autre que x et que x n'est pas tapé à côté ; `mixed` si
- * les lettres se mêlent ; `null` sinon (rien à récrire).
- */
-function functionLetterOf(
-	session: CalcSession,
-	typed: string
-): { kind: 'single'; letter: string } | { kind: 'mixed' } | null {
-	const letters = new Set<string>();
-	let rest = typed;
-	for (const object of session.atelier.objects) {
-		if (object.kind !== 'function') continue;
-		const escaped = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		const bare = new RegExp(`(?<![A-Za-z_])${escaped}'*(?![A-Za-z_0-9'(])`, 'g');
-		if (!bare.test(typed)) continue;
-		letters.add(typedLetterOf(session.atelier, object));
-		rest = rest.replace(bare, ' ');
-	}
-	if (letters.size === 0) return null;
-	// x tapé à côté (hors appels `f(x)`) : il se mêle à la lettre de la fonction
-	const typedX = /(?<![A-Za-z\\_])x(?![A-Za-z_])/.test(
-		rest.replace(/[A-Za-z_]\w*'*\([^()]*\)/g, ' ')
-	);
-	if (typedX) letters.add(INTERNAL_LETTER);
-	if (letters.size > 1) return { kind: 'mixed' };
-	const [letter] = letters;
-	return letter === INTERNAL_LETTER ? null : { kind: 'single', letter };
-}
-
-/**
- * La dérivée à nommer quand la cible de `.dériver` est une fonction de
- * l'atelier citée par son nom seul (`f`, `f(x)`, `f'`), dans sa lettre ;
- * `null` pour une expression (`f(x)+1`, `f(t)` pour f en x — Q-D1).
- */
-function derivativeNameOf(
-	session: CalcSession,
-	typedTarget: string,
-	typedVariable: string | null
-): DerivativeName | null {
-	const typed = typedFunctionName(typedTarget);
-	if (typed === null) return null;
-	const object = session.atelier.get(typed.name);
-	if (object?.kind !== 'function') return null;
-	const letter = typedLetterOf(session.atelier, object);
-	if (!namesTheFunction(typed, letter, typedVariable)) return null;
-	return { name: typed.name, order: typed.order + 1, letter };
-}
 
 /** Ce que répond `.mode`, en français. */
 const MODE_MESSAGES: Readonly<Record<'exact' | 'decimal', string>> = {
@@ -1911,8 +1577,46 @@ function withListsByRow(session: CalcSession, input: string): CalcResult {
  * (ADR 0048 ; étape C, PR C1) : le registre lit les objets PRÊTS dans ce
  * contexte, et ne retient rien de la ligne. Plus de recopie dans son sac.
  */
-function calculate(session: CalcSession, line: string): ReplExecutionResult {
-	return session.engine.execute(line, calculationContextOf(session.atelier.memory));
+function calculate(
+	session: CalcSession,
+	line: string,
+	options?: { readonly argumentRead?: boolean }
+): ReplExecutionResult {
+	return session.engine.execute(line, calculationContextOf(session.atelier.memory), options);
+}
+
+/**
+ * Une expression tapée dans une commande, prête pour les étapes de l'Atelier : les
+ * noms, les appels et les dérivées remplacés par le registre d'après le contexte
+ * de calcul (`context-arguments.ts`, PR C4), `f⁻¹` par l'Atelier (jusqu'à la PR
+ * C6). `null` si elle cite un objet mais ne se lit pas.
+ */
+function namesReplaced(session: CalcSession, text: string): string | null {
+	const { memory } = session.atelier;
+	return contextExpression(prepared(session, text), calculationContextOf(memory));
+}
+
+/**
+ * Ce que l'Atelier remplace encore lui-même dans une partie d'argument, avant le
+ * registre : `f⁻¹` (jusqu'à la PR C6) et les listes (PR C7).
+ */
+function prepared(session: CalcSession, part: string): string {
+	return listValuesIn(session, expandReciprocals(session.atelier.memory, part));
+}
+
+/**
+ * Une liste n'a pas d'expression : ce sont ses VALEURS que lit une commande de
+ * séries (`.stats L` répondait « certaines valeurs ne sont pas des nombres
+ * valides »). Le registre ne lit pas encore les listes dans le contexte (PR C7).
+ */
+function listValuesIn(session: CalcSession, text: string): string {
+	let result = text;
+	for (const object of session.atelier.objects) {
+		if (object.kind !== 'list' || object.status !== 'ok' || object.values.length === 0) continue;
+		const alone = new RegExp(`(?<![A-Za-z_])${object.name}(?![A-Za-z_0-9(])`, 'g');
+		result = result.replace(alone, object.values.join(' ; '));
+	}
+	return result;
 }
 
 /**
@@ -2045,7 +1749,7 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 	const reading = readCommandArguments('solve', argument);
 	if (!reading.ok || (reading.args.variable !== null && reading.args.variable !== RANK))
 		return null;
-	const substituted = substituteNames(session, reading.args.expression);
+	const substituted = namesReplaced(session, reading.args.expression);
 	const relation =
 		substituted === null
 			? undefined
@@ -2235,7 +1939,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	// V58 : `.dériver f` avec f en erreur répondait `d/dx(f) = 0`. Les
 	// simulations lisent des noms de listes, pas des objets à calculer
 	if (SIMULATIONS[known.name] === undefined) {
-		const broken = brokenObjectRefusal(session.atelier, typedArgument);
+		const broken = refusedObjectIn(typedArgument, calculationContextOf(session.atelier.memory));
 		if (broken !== null) return { kind: 'refus', message: broken };
 		// P9 : `.dériver A` répondait `d/dA(A) = 1` — le refus d'un calcul. Lu dans
 		// le TEXTE : l'argument porte des mots-clés (`en x=1`, `; t`) qu'aucun
@@ -2259,11 +1963,15 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		};
 	}
 
-	// Une fonction en attente citée (V56) : refus, avant toute substitution.
-	// `.évaluer` reçoit la valeur du paramètre après `en` (E6) ; les
-	// simulations lisent des noms de listes
-	if (name !== 'eval' && SIMULATIONS[known.name] === undefined) {
-		const pendingRefused = pendingFunctionRefusal(session, typedArgument, known.name);
+	// Un objet en attente d'une valeur cité (V56, Q-C4-5) par une commande dont
+	// la réponse en dépend : refus, avant toute substitution. Les simulations
+	// lisent des noms de listes
+	if (SIMULATIONS[known.name] === undefined) {
+		const pendingRefused = awaitedRefusalIn(
+			known.name,
+			typedArgument,
+			calculationContextOf(session.atelier.memory)
+		);
 		if (pendingRefused !== null) return { kind: 'refus', message: pendingRefused };
 	}
 
@@ -2342,13 +2050,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	// comme le moteur les lisait avant que le registre ne lise les degrés lui-même
 	const stepsInRadians = (text: string): string =>
 		radiansInText(text, session.atelier.functionNames);
-	const substitute = (text: string): string | null =>
-		inRadians(
-			!text.includes("'") && !citesReciprocal(session.atelier.memory, text)
-				? substituteNames(session, text)
-				: (expandCommandArgument(session.atelier.memory, text) ??
-						substituteNames(session, expandInput(session.atelier.memory, text)))
-		);
+	const substitute = (text: string): string | null => inRadians(namesReplaced(session, text));
 	// `.limite EXPR en POINT` : lue AVANT la substitution des noms — `en 0 à
 	// droite` n'est pas une expression, et `a` (une valeur) y est le mot `à`
 	if (known.name === 'limit') {
@@ -2374,8 +2076,23 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 			steps: outcome.solved.steps
 		};
 	}
-	const argument = substitute(rawArgument);
-	if (argument === null) return { kind: 'refus', message: UNREADABLE_COMMAND };
+	// L'argument lu par le registre avec le contexte de calcul (PR C4) : les noms
+	// remplacés partie par partie, la lettre de la fonction, les refus (une lettre
+	// nommée qui vaut déjà quelque chose, la dérivée d'une suite)
+	const read = withContextArgument(
+		name,
+		rawArgument,
+		calculationContextOf(session.atelier.memory),
+		{
+			prepare: (part) => prepared(session, part)
+		}
+	);
+	if (read.reads === 'refusal') return { kind: 'refus', message: read.message };
+	if (read.reads === 'unreadable') return { kind: 'refus', message: UNREADABLE_COMMAND };
+	// Une commande de séries (`.stats L`) : le registre n'y remplace rien, les listes si
+	const argument =
+		inRadians(read.args === null ? listValuesIn(session, read.text) : read.args.expression) ??
+		UNREADABLE_COMMAND;
 	// Décision a : `.domaine f` d'une fonction définie sur un intervalle
 	const chosenDomain =
 		name === 'domain'
@@ -2419,30 +2136,9 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 			message: 'Écris « et » entre les deux expressions : .équivalent (x+1)^2 et x^2+2x+1'
 		};
 	}
-	// `.évaluer 2a en a=1` alors que `a` est posé dans l'atelier : l'atelier
-	// le remplace avant le moteur, qui répondait « « a » n'apparaît pas dans
-	// 2(5) », illisible (décision de David, 2026-10-14)
-	const posed =
-		name === 'eval'
-			? typedArgs?.assignments.find((a) => session.atelier.get(a.name)?.kind === 'value')
-			: undefined;
-	if (posed !== undefined) {
-		const definition = session.atelier.get(posed.name)?.definition ?? '';
-		return {
-			kind: 'refus',
-			message: `${posed.name} vaut déjà ${definition} dans l'atelier : retire « ${posed.name}=${posed.value} », ou efface ${posed.name} avant.`
-		};
-	}
-	// `.évaluer` remplace aussi une fonction en attente d'un paramètre (E6)
-	const substituteArgument =
-		name === 'eval'
-			? (text: string): string | null =>
-					!text.includes("'") && !citesReciprocal(session.atelier.memory, text)
-						? inRadians(substituteNames(session, text, true))
-						: substitute(text)
-			: substitute;
-	const args = typedArgs === null ? null : substituteArguments(typedArgs, substituteArgument);
-	if (typedArgs !== null && args === null) return { kind: 'refus', message: UNREADABLE_COMMAND };
+	// Chaque partie, un angle pris par un sin, cos, tan en nombre de radians
+	const args =
+		read.args === null ? null : mapCommandArguments(read.args, (part) => inRadians(part) ?? part);
 
 	// `.dériver f` : la cible tapée, sans sa variable ni son `(x)`. Une
 	// fonction de l'atelier est rangée en x (#905), même quand son expression
@@ -2451,16 +2147,10 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 	const diffTarget = /^(.+?)\s*(?:\(\s*x\s*\))?$/.exec(typedTarget)?.[1] ?? typedTarget;
 	const derivesFunction = name === 'diff' && session.atelier.get(diffTarget)?.kind === 'function';
 
-	// La variable : tapée, sinon x pour une fonction de l'atelier, sinon devinée
-	// (x présent → x ; une seule lettre → elle ; plusieurs sans x → refus)
-	// Une fonction de l'atelier se traite dans SA lettre (#905, décision de
-	// David 2026-10-08) : rangée en x, son expression est récrite en t, et le
-	// calcul se fait en t. Plusieurs lettres mêlées : en x, et on le dit.
-	// ⚠️ Seulement si la variable n'est pas tapée, ou si c'est SA lettre : avec
-	// f(t) = t³, `.dériver f pour x` lit f en x (comme sur main, f est rangée
-	// en x) au lieu de dériver t³ par rapport à x (revue #962).
-	const letter =
-		typedArgs === null || name === 'equiv' ? null : functionLetterOf(session, typedArgs.expression);
+	// La variable : tapée, sinon la lettre de la fonction citée seule (#905), sinon
+	// x pour une fonction de l'atelier, sinon devinée (x présent → x ; une seule
+	// lettre → elle ; plusieurs sans x → refus). Le registre a récrit la formule
+	// dans la lettre de la fonction (`context-arguments.ts`)
 	// `.évaluer` : la lettre des fonctions citées est celle de la valeur tapée
 	// (`en t=2`) ; à plusieurs lettres (E6), celle qui porte leur nom
 	const evalAssignment =
@@ -2468,30 +2158,9 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 			? null
 			: typedArgs.assignments.length === 1
 				? typedArgs.assignments[0]
-				: (typedArgs.assignments.find(
-						(a) => a.name === (letter?.kind === 'single' ? letter.letter : INTERNAL_LETTER)
-					) ?? null);
-	const typedVariable = typedArgs?.variable ?? evalAssignment?.name ?? null;
-	const rewrites =
-		letter?.kind === 'single' && (typedVariable === null || typedVariable === letter.letter);
-	let finalArgs =
-		args === null || !rewrites || letter?.kind !== 'single'
-			? args
-			: {
-					...args,
-					expression: renameVariable(
-						args.expression,
-						INTERNAL_LETTER,
-						letter.letter,
-						'url',
-						session.atelier.functionNames
-					),
-					variable: name === 'eval' ? args.variable : (args.variable ?? letter.letter)
-				};
-	const letterNote =
-		letter?.kind === 'mixed' && typedVariable === null
-			? 'Fonctions écrites avec des lettres différentes : calcul en x.'
-			: null;
+				: (typedArgs.assignments.find((a) => a.name === (read.letter ?? INTERNAL_LETTER)) ?? null);
+	let finalArgs = args;
+	const letterNote = read.note;
 	if (finalArgs !== null && finalArgs.variable === null && name !== 'eval' && name !== 'equiv') {
 		const parsed = parseCommandExpression(finalArgs.expression).ast;
 		if (derivesFunction) finalArgs = { ...finalArgs, variable: INTERNAL_LETTER };
@@ -2568,11 +2237,10 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 
 	// `.évaluer sin(x) en x=30°` : le moteur remplace x et rend `sin((π/6)[rad])`,
 	// non calculé ; l'angle y devient un nombre de radians (revue de la PR « 60° »)
-	const executedResult = calculate(session, executed);
+	const executedResult = calculate(session, executed, { argumentRead: true });
 	// `.dériver f` : la fonction citée par son nom seul garde son nom, `f'(x) = 2x`
 	// (David, 2026-11-30) ; l'Atelier a remplacé f par sa formule, il la nomme lui-même
-	const derivativeName =
-		name === 'diff' ? derivativeNameOf(session, typedTarget, typedArgs?.variable ?? null) : null;
+	const derivativeName = read.derivative;
 	const result =
 		name === 'eval'
 			? evaluatedInRadians(executedResult)
@@ -3905,7 +3573,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// V58 : un objet en erreur cité (`f(2)`, `f'(2)`, `a+1`) — le moteur ne le
 	// connaît pas et disait « Fonction inconnue : f — définis-la d'abord ».
 	// `g(x) = f⁻¹(x)` en erreur (f plus bijective) : la carte g porte la raison
-	const broken = brokenObjectRefusal(session.atelier, input);
+	const broken = refusedObjectIn(input, calculationContextOf(session.atelier.memory));
 	if (broken !== null) return { kind: 'refus', message: broken };
 	// Une fonction par morceaux en attente (`k` pas encore là) : dit ce qu'elle attend
 	const waiting = pendingPiecewiseRefusal(session.atelier, input);
@@ -4165,11 +3833,11 @@ function tracedOnCreation(kind: ObjectKind): boolean {
 // =============================================================================
 
 /** Ce que chaque action demande au moteur, à partir de l'expression substituée. */
-const ACTION_COMMANDS: Readonly<Record<string, (expression: string) => string>> = {
-	// Une fonction de l'atelier est en x : la variable est dite, pas devinée
-	derive: (e) => `.diff ${e} ; x`,
+const ACTION_COMMANDS: Readonly<Record<string, (expression: string, letter: string) => string>> = {
+	// La variable est dite, pas devinée : la lettre de la fonction (`g(t) = t^3`)
+	derive: (e, letter) => `.diff ${e} ; ${letter}`,
 	solve: (e) => `.solve ${e}=0`,
-	variations: (e) => `.variations ${e}`
+	variations: (e, letter) => `.variations ${e} ; ${letter}`
 };
 
 /**
@@ -4220,7 +3888,7 @@ function computeAction(
 				atelier,
 				equation,
 				`${name}(${equation.letter}) = 0`,
-				(text) => substituteNames(session, text)
+				(text) => namesReplaced(session, text)
 			);
 			if (!outcome.ok) return { ok: false, message: outcome.message };
 			return {
@@ -4305,8 +3973,22 @@ function computeAction(
 	const studied =
 		actionId === 'solve' || actionId === 'variations' ? intervalDomainOf(atelier.get(name)) : null;
 	const within = studied === null ? null : formatInterval(studied);
-	const command = build(substituted.expression) + (within === null ? '' : ` dans ${within}`);
-	const result = calculate(session, command);
+	// « Dériver » et « Variations » répondent dans la lettre de la fonction, comme
+	// la commande tapée (`g'(t) = 3t^2`, PR C4) ; « Résoudre f(x) = 0 » reste en x
+	const letter =
+		object === undefined || actionId === 'solve' ? INTERNAL_LETTER : typedLetterOf(atelier, object);
+	const expression = renameVariable(
+		substituted.expression,
+		INTERNAL_LETTER,
+		letter,
+		'url',
+		atelier.functionNames
+	);
+	const built = build(expression, letter);
+	// `dans` avant la variable : `.variations e dans I ; t`
+	const command = within === null ? built : built.replace(/( ; [A-Za-z])?$/, ` dans ${within}$1`);
+	// La formule vient de la mémoire, les noms déjà remplacés
+	const result = calculate(session, command, { argumentRead: true });
 	const rendered = renderResult(result, { fromCommand: true });
 
 	// ⚠️ **Le bouton et la commande doivent dire la MÊME chose.** Depuis que
@@ -4346,7 +4028,7 @@ function computeAction(
 	// ⚠️ « Dériver » rendait la notation d'un terminal : `d/dx(x^2*sin(x)) = …`,
 	// avec un `:/` parasite sur les quotients et aucune règle nommée.
 	if (actionId === 'derive') {
-		const derived = deriveSteps(substituted.expression, latexName(name));
+		const derived = deriveSteps(expression, latexName(name), letter);
 		if (derived !== null) {
 			return {
 				ok: true,
@@ -4354,7 +4036,7 @@ function computeAction(
 				// La réponse du registre, comme `.dériver` tapé (registre-reference, D1)
 				latex:
 					result.success && result.answer !== undefined
-						? `${latexName(name)}'(x) = ${result.answer}`
+						? `${latexName(name)}'(${letter}) = ${result.answer}`
 						: derived.answer,
 				steps: derived.steps,
 				...summaryField(derived)
@@ -4364,7 +4046,7 @@ function computeAction(
 
 	// Le même rendu que `.variations` tapé : dérivée, détail, tableau
 	if (actionId === 'variations') {
-		const rendering = variationsRendering(substituted.expression, latexName(name), 'x', within);
+		const rendering = variationsRendering(expression, latexName(name), letter, within);
 		if (rendering !== null) {
 			return {
 				ok: true,

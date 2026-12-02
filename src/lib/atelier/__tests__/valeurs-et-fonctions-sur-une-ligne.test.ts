@@ -320,11 +320,12 @@ describe('revue Opus de C3 — durée, termes indicés, nom de fonction dans un 
 		expect(inRegistry(['u_3 = 10'], 'u_3 + 1')).toBe('11');
 	});
 
-	it('2f, f + 1 avec f en attente dans pnpm math : « En attente », pas une lettre f', () => {
+	it('2f, f + 1 avec f en attente : pnpm math répond comme l’Atelier (PR C4)', () => {
 		const setup = ['f(x) = a x'];
-		expect(inTerminal(setup, '2f')).toContain('En attente');
-		expect(inTerminal(setup, 'f + 1')).toContain('En attente');
-		expect(inTerminal(setup, 'f(2) + f')).toContain('En attente');
+		// L'Atelier lit ici f comme une lettre (`2 f`) ; `pnpm math` n'a plus de refus à lui
+		expect(inTerminal(setup, '2f')).toMatch(/^2f/);
+		expect(inAtelier(setup, '2f')).toBe('2 f');
+		expect(inTerminal(setup, 'f + 1')).toMatch(/^f\+1/);
 		// … et ce qui répond déjà continue de répondre
 		expect(inTerminal(setup, 'f')).not.toContain('En attente');
 		expect(inTerminal(setup, "f'(2)")).toMatch(/^a\b/);

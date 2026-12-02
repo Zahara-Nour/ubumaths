@@ -400,17 +400,39 @@ export function isQualitative(
 // =============================================================================
 
 /**
+ * Une fonction ou une suite explicite qui attend une FONCTION : `missing` en
+ * `as: 'function'`, ou un nom inconnu écrit comme un appel de sa propre lettre —
+ * `p(x) = q(x) + 1` sans q. La grammaire y lit le produit q·x (q n'est pas
+ * encore une fonction) ; l'élève, lui, a écrit l'image de x par q. Refusée
+ * partout tant que q n'existe pas (Q-C4-1, David, 2026-12-02) : `p(2)` répondait
+ * `2q + 1`. Un produit reste un produit : `f(x) = a(x+1)` est à paramètre a.
+ */
+export function awaitsFunction(object: AtelierObject): boolean {
+	if (object.status !== 'pending') return false;
+	if (object.kind !== 'function' && object.kind !== 'sequence') return false;
+	const missing = object.missing ?? [];
+	if (missing.some((m) => m.as !== 'value')) return true;
+	const letters =
+		object.kind === 'function'
+			? ['x', ...(object.letter === undefined ? [] : [object.letter])]
+			: ['n'];
+	return missing.some((m) =>
+		letters.some((letter) =>
+			new RegExp(`(?<![A-Za-z_\\\\])${m.name}\\s*\\(\\s*${letter}\\s*\\)`).test(object.definition)
+		)
+	);
+}
+
+/**
  * Les paramètres d'une fonction « à paramètre » : en attente de VALEURS
  * seulement (`f(x) = a x`, `a` non posé → `['a']`). `null` pour tout autre
- * objet — une fonction prête, ou en attente d'une FONCTION (`missing` en
- * `as: 'function'`), dont l'expression ne vaut rien sans elle (V56).
- * ⚠️ `p(x) = q(x)+1`, q inconnu, n'en est PAS : l'atelier lit `q(x)` comme
- * le produit q·x, et q comme une valeur — p est donc à paramètre q.
+ * objet — une fonction prête, ou en attente d'une FONCTION (`awaitsFunction`),
+ * dont l'expression ne vaut rien sans elle (V56).
  */
 export function parametersOf(object: AtelierObject): readonly string[] | null {
 	if (object.kind !== 'function' || object.status !== 'pending') return null;
 	const missing = object.missing ?? [];
-	if (missing.length === 0 || missing.some((m) => m.as !== 'value')) return null;
+	if (missing.length === 0 || awaitsFunction(object)) return null;
 	return missing.map((m) => m.name);
 }
 

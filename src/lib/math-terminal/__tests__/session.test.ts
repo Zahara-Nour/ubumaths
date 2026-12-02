@@ -148,9 +148,13 @@ describe('B7 — un objet en attente', () => {
 		expect(session.memory.get('g')?.status).toBe('pending');
 	});
 
-	it('.dériver g dit ce que g attend, pas « fonction inconnue »', () => {
-		expect(last('g(x) = b x', '.dériver g')).toBe(
-			"g(x) = b x — En attente de « b », qui n'est pas encore défini."
+	it('.dériver g répond avec la lettre attendue, comme l’Atelier (PR C4)', () => {
+		expect(last('g(x) = b x', '.dériver g')).toBe("g'(x) = b");
+	});
+
+	it('.résoudre g(x) = 4 dit que le résultat dépend de b', () => {
+		expect(last('g(x) = b x', '.résoudre g(x) = 4')).toBe(
+			"Le résultat dépend de b : donne-lui une valeur (b = 2) pour l'étudier."
 		);
 	});
 

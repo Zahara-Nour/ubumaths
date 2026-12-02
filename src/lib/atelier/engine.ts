@@ -17,6 +17,7 @@
 
 import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
+import { awaitsFunction } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
 import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
@@ -30,8 +31,8 @@ import {
 	finalDerivativeOf
 } from '#lib/mathAST/pedagogical-differentiation/final-form.ts';
 import { radiansInTrigonometry } from './angle-radians';
-import { derivativeOf } from './names';
-import { INTERNAL_LETTER } from './letter';
+import { derivativeOf, reciprocalOf } from './names';
+import { INTERNAL_LETTER, typedLetterOf } from './letter';
 import { astOf, readNumber, type Provenance } from './parse';
 import { constantOf } from './constant';
 import { perfStats, perfSwitches } from './perf-switches';
@@ -196,14 +197,66 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	// Tous les noms pris, prêts ou non : la lecture d'une ligne qui définit (PR C2)
 	const names = new Map(memory.objects.map((object) => [object.name, object.kind]));
 	const pending = pendingOf(memory);
+	const letters = lettersOf(memory);
+	const refused = refusedOf(memory);
 	const context: CalculationContext = {
 		values,
 		functions,
 		names,
-		...(pending !== null && { pending })
+		...(pending !== null && { pending }),
+		...(letters.size > 0 && { letters }),
+		...(refused.size > 0 && { refused })
 	};
 	contexts.set(memory, { mark, context });
 	return context;
+}
+
+/** La lettre des fonctions écrites avec une autre lettre que x (`g(t) = t^3`), pour le contexte. */
+function lettersOf(memory: ObjectMemory): Map<string, string> {
+	const letters = new Map<string, string>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'function' || object.status === 'error') continue;
+		const letter = typedLetterOf(memory, object);
+		if (letter !== INTERNAL_LETTER) letters.set(object.name, letter);
+	}
+	return letters;
+}
+
+/**
+ * Les objets qu'aucune ligne ne peut citer, et la phrase du refus (PR C4 ; V58) :
+ *
+ * - un objet EN ERREUR : le calcul prenait son nom pour une lettre, et
+ *   `.dériver f` répondait `d/dx(f) = 0` sur `f(x) = f(x)+1`. « mal définie…
+ *   corrige sa définition » quand c'est SA ligne qui est fautive
+ *   (`isMiswritten`) ; sinon « g : » + le message de la carte (`Dépend de
+ *   « f »…`), qui dit quoi corriger ;
+ * - une fonction ou une suite en attente d'une FONCTION (`awaitsFunction`) : le
+ *   message de sa carte.
+ *
+ * N'y sont pas : les cartes `f′` et `f⁻¹`, qui suivent f — leurs refus disent
+ * pourquoi la dérivée ou la réciproque manque ; les listes, des données que
+ * les simulations lisent par nom.
+ */
+function refusedOf(memory: ObjectMemory): Map<string, string> {
+	const refused = new Map<string, string>();
+	for (const object of memory.objects) {
+		if (awaitsFunction(object)) {
+			if (object.message !== undefined) refused.set(object.name, object.message);
+			continue;
+		}
+		if (object.status !== 'error' || object.kind === 'list') continue;
+		if (derivativeOf(object.name) !== null || reciprocalOf(object.name) !== null) continue;
+		if (object.message !== undefined && !memory.isMiswritten(object.name)) {
+			refused.set(object.name, `${object.name} : ${object.message}`);
+			continue;
+		}
+		const feminine = object.kind === 'function' || object.kind === 'sequence';
+		refused.set(
+			object.name,
+			`« ${object.name} » est mal défini${feminine ? 'e' : ''} (sa ligne est en erreur) : corrige sa définition d'abord.`
+		);
+	}
+	return refused;
 }
 
 /**
@@ -223,6 +276,7 @@ function pendingOf(memory: ObjectMemory): CalculationContext['pending'] | null {
 		if (object.status !== 'pending') continue;
 		const missing = object.missing ?? [];
 		if (missing.length === 0 || missing.some((m) => m.as !== 'value')) continue;
+		if (awaitsFunction(object)) continue;
 		const parameter =
 			object.kind === 'function'
 				? 'x'
@@ -589,26 +643,6 @@ function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
  * La substitution est **récursive** (`substituteAll` itère) : sans ça, `f` qui
  * cite `g` reproduirait le défaut un étage plus bas.
  */
-/**
- * Développer les dérivées d'une saisie libre, avant de la donner au moteur.
- *
- * ⚠️ Le moteur ne connaît pas `f'` : `f'` n'est pas un identifiant qu'il puisse
- * lier. C'est donc à l'atelier de traduire avant d'appeler, comme pour les noms
- * d'objets.
- */
-export function expandInput(memory: ObjectMemory, text: string): string {
-	if (!text.includes("'") && !text.includes('’') && !INVERSE_WRITTEN.test(text)) return text;
-
-	const ast = astOf(text, 'url', memory.functionNames);
-	if (ast === null) return text;
-
-	// ⚠️ Les bindings DÉRIVABLES, pas ceux de l'évaluation : `k(x) = bx` ne
-	// s'évalue pas mais se dérive, et `k'` doit valoir `b`.
-	const { derivableFunctions, reciprocals } = bindingsOf(memory, '');
-	const expanded = expandedOrSkipped(ast, derivableFunctions, reciprocals);
-	return expanded === null ? text : toCustom(expanded);
-}
-
 /**
  * Les réciproques (`f⁻¹(5)`) d'une ligne de calcul, développées avant de la
  * donner au registre, qui ne les lit pas encore dans le contexte (PR C6). Les
