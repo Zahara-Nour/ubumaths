@@ -81,9 +81,9 @@ const NAMES_REFUSAL =
 /**
  * Une lettre seule (indice permis) suivie d'une parenthèse, puis `=` : `u(0) = 3`,
  * `f(2) = 5`. Une fonction connue s'écrit en plusieurs lettres (`cos(0) = 1` reste
- * une comparaison).
+ * une comparaison). Ni `e` ni `i` : des nombres (`e(1) = e` est le produit e × 1, revue).
  */
-const NAMED_VALUE = /^\s*[A-Za-z](?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
+const NAMED_VALUE = /^\s*(?![ei]\s*[_(])[A-Za-z](?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
 
 /** Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le moins est un nombre. */
 const LEADING_OPERATION =

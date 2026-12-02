@@ -793,6 +793,11 @@ lycée, radians), sur `main` après #3613 :
    « Clavier » l'ouvre par-dessus l'historique, la saisie reste visible. À faire dans une PR
    à venir (avec K4 ou à part).
 
+Revue (`code-reviewer`, Sonnet) : corrigé `e(1) = e` / `i(2) = 2i` refusés à tort (e et i sont
+des nombres). Laissés, sans cas réel : `f(2) + 1 = 5` répond encore « faux » (seul le début de
+ligne est lu), `f(2) < 5` répond « Comparaison non évaluable » (seul `=` est visé) ; à reprendre
+avec K7 / K10.
+
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.

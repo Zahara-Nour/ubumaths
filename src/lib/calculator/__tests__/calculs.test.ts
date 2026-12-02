@@ -274,6 +274,9 @@ describe('K1-L2 — pas de définitions', () => {
 	it('les comparaisons de nombres restent jugées ; une fonction connue aussi', () => {
 		expect(shown(run('2+3=5', 'college'))).not.toMatch(/^REFUS/);
 		expect(shown(run('\\cos(0)=1', 'lycee'))).not.toMatch(/^REFUS/);
+		// `e` est le nombre d'Euler : e(1) = e × 1, une comparaison de nombres (revue)
+		expect(shown(run('e(1)=e', 'lycee'))).not.toMatch(/^REFUS/);
+		expect(shown(run('\\exponentialE(1)=\\exponentialE', 'lycee'))).not.toMatch(/^REFUS/);
 	});
 });
 
