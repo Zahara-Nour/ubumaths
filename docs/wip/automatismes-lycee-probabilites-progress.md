@@ -8,12 +8,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, PR du lot ouverte._
+_Mis à jour le 2026-12-02, après #3601 et `db:migrate`._
 
-- **État** : renvois en prod (§ 5) ; lot de 16 variations sur 12 publiés écrit, revu, essayé en local (§ 6), PR
-  #3599 · **Prochaine action** : après le merge, worktree de rangement, `migration-contenu.ts` (lit la prod),
-  `security-auditor`, PR, `db:migrate` · **En attente de David** : rien · **Pièges en cours** : shell avec
-  `PUBLIC_SUPABASE_URL` de prod (§ 6) · **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-lot`.
+- **État** : 16 variations en prod sur 12 publiés (§ 7) · **Prochaine action** : commiter les ids des séries de
+  relecture, PR, puis lire les verdicts · **En attente de David** : les quatre `creer-serie --publier` (§ 8), puis
+  la relecture dans `/dev/modeles` · **Pièges en cours** : shell avec `PUBLIC_SUPABASE_URL` de prod (§ 6) ·
+  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-relecture`.
 
 ## 1. Cadrage
 
@@ -92,3 +92,25 @@ T_SPE ; 4-049 dans les six listes.
 - ⚠️ Piège : le shell de Claude portait `PUBLIC_SUPABASE_URL` de la PROD (variable du processus, passe devant
   `.env.local`) : premier serveur arrêté, relancé par `env -u …` (mémoire `reference_env-local-base-locale`).
 - PR #3599 ouverte (fichiers seuls), `pr:merger` lancé.
+- #3599 mergée le 2026-12-02, worktree `-lot` retiré.
+
+## 7. Prod et migration de contenu (2026-12-02)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-probabilites-rangement`, branche
+  `chore/automatismes-lycee-probabilites-rangement`. Aucun modèle neuf : ni brouillon, ni rangement, ni niveaux.
+- Migration `20261202072554_questions_automatismes_lycee_probabilites_publies_contenu.sql`, générée (16 variations
+  sur 12 publiés, 0 corrigée, 89e928a4 inchangé). Test `migrations-contenu-publie.test.ts` : 679 verts.
+- `security-auditor` : 0 bloquant, 0 moyen ; 36 empreintes de garde égales à la prod (MCP).
+- Outils en prod : les 12 fichiers rejoués avec le code de `origin/production` (0.127.0, worktree détaché
+  temporaire) : specs toutes vertes, tirages tous réussis. Rien d'absent de la prod n'est utilisé.
+- #3601 mergée ; `migration list --linked` : seule celle-ci en attente ; `db:migrate` joué. Vérifié par MCP : 0bcf9fae
+  5, 1b8ae7a8 4, 1cfc575d 4, 247fddd1 7, 289a085b 6, 4016b05c 3, 406224a9 5, 52796a6c 4, 5ba712bc 4, 78dcb478 7,
+  b28ed4fa 9, d7507e78 3 variations (+16) ; 89e928a4 2 (inchangé) ; tous publiés.
+
+## 8. Relecture (commencée le 2026-12-02)
+
+- Worktree `../ubumaths-wt-automatismes-lycee-probabilites-relecture`, branche
+  `chore/automatismes-lycee-probabilites-relecture`.
+- Séries de relecture des 12 publiés complétés, une par niveau le plus bas du modèle :
+  `scripts/series/{6,4,2,1_SPE}-relecture-automatismes-probabilites-publies.json` (1, 2, 7 et 2 modèles).
+  `creer-serie` lit la prod même en simulation : commandes données à David.
