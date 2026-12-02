@@ -16,9 +16,11 @@
 	let { onclick, class: className }: Props = $props();
 </script>
 
+<!-- `data-sous-calculatrice` : masqué pendant que la calculatrice d'une question est ouverte -->
 <button
 	type="button"
 	{onclick}
+	data-sous-calculatrice
 	class={cn(
 		'fixed right-6 bottom-6 z-50',
 		'flex h-12 w-12 items-center justify-center',

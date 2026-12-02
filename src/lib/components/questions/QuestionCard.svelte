@@ -50,6 +50,7 @@
 
 	// Input components
 	import FillBlanksInput from '#lib/components/question-inputs/FillBlanksInput.svelte';
+	import QuestionCalculator from '#lib/components/calculator/QuestionCalculator.svelte';
 	import { provideAnswerPreparations } from '#lib/components/question-inputs/answer-preparations.ts';
 	import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 	import CourseCardView from './CourseCardView.svelte';
@@ -65,6 +66,8 @@
 		size?: 'sm' | 'md' | 'lg';
 		collectOnly?: boolean;
 		unitKeys?: string[];
+		/** Bouton « Calculatrice » permis par l'hôte si le modèle la règle (K3) ; défaut : non */
+		showCalculator?: boolean;
 	}
 
 	let {
@@ -74,8 +77,12 @@
 		_onAnswerChange,
 		size = 'md',
 		collectOnly = false,
-		unitKeys
+		unitKeys,
+		showCalculator = false
 	}: Props = $props();
+
+	// La calculatrice y cherche le champ réponse (K3)
+	let cardElement = $state<HTMLElement>();
 
 	// Mots cliquables : jamais en évaluation notée (décision de David, 2026-10-08) ;
 	// question de cours : seuls les mots marqués `{.def}` (R4, chantier mots-cliquables)
@@ -317,7 +324,7 @@
 </script>
 
 <!-- Question Display Component -->
-<div class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])}>
+<div class={cn('question-card-wrapper mx-auto w-full', sizeClasses[size])} bind:this={cardElement}>
 	<!-- Carte allégée (2026-09-30), comme le recto de la flash-card : ni titre, ni badge,
 	     ni intitulés « Énoncé » / « Votre réponse », ni encadré -->
 	<Card.Root class="h-full">
@@ -345,6 +352,11 @@
 					</div>
 				{/if}
 
+				<!-- Calculatrice (K3) : réglée par le modèle, sous l'énoncé -->
+				{#if showCalculator && !(interactive && getQuestionType(instance) === 'fill_in_blanks')}
+					<QuestionCalculator options={instance.options} answerArea={cardElement} />
+				{/if}
+
 				<!-- Answer Input (Interactive Mode Only) -->
 				{#if interactive}
 					<div class="answer-section">
@@ -367,6 +379,13 @@
 								{genericFunctions}
 								grades={instance.grades}
 							/>
+						{/if}
+
+						<!-- Question à trous : l'énoncé est la zone de saisie, la calculatrice vient dessous -->
+						{#if showCalculator && getQuestionType(instance) === 'fill_in_blanks'}
+							<div class="mt-4">
+								<QuestionCalculator options={instance.options} answerArea={cardElement} />
+							</div>
 						{/if}
 
 						<!-- Submit Button -->

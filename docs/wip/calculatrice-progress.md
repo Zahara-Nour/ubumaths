@@ -5,24 +5,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3611 (K2 mergée)._
+_Mis à jour le 2026-12-02, K3 écrite (branche `feat/calculatrice-k3`), avant la PR._
 
-- **État** : K0 (#3605), K1 (#3606), Q10 / Q11 (#3608) et **K2 (#3611)** mergées : clavier virtuel
-  (pavé fixe, bloc de 12 touches, « Outils »), jamais le clavier de MathLive, deux colonnes en
-  tablette horizontale. Page PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun
-  `deploy:prod` demandé). Détail : § « K2 — écriture ».
-- **Prochaine action** : **K3** (dans un modèle de question : réglage du prof dans
-  `options.calculator`, bouton « Calculatrice », barre repliée, copie exacte / approchée,
-  panneau à droite et Ctrl + K ; décisions 5, 6, 7, 8, 10 ; comportements K3-*), worktree neuf
-  `ubumaths-wt-calculatrice-k3`, tests d'abord ; revue `code-reviewer` + **`security-auditor`**.
-- **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité),
-  à faire au prochain serveur de test ; téléphone à l'horizontale (clavier plus haut que
-  l'écran) : cas non décidé.
-- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
-  ligne dans `src/lib/seo/sitemap-pages.ts`. `NaturalField` est partagé avec l'Atelier : ses
-  nouvelles props gardent les défauts d'avant. « ÷ reste » (touche du collège) attend K6. WebKit
-  de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium tactile.
-- **Worktree / branche** : aucun (celui de #3611 retiré par `pr:merger`).
+- **État** : K0, K1, Q10 / Q11, K2 mergées ; **K3 écrite** (calculatrice dans un modèle de
+  question : case du prof, bouton sous l'énoncé, panneau à droite, plein écran + barre repliée,
+  copie exacte / approchée, Ctrl + K). Case et bouton MASQUÉS en prod (`question-open.ts`,
+  Q2). Détail : § « K3 — écriture ».
+- **Prochaine action** : revue `code-reviewer` + `security-auditor`, puis PR et merge ; ensuite
+  K4 (Hasard) ou K5 (tracé), au choix de David.
+- **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
+  barre repliée de K3) au prochain serveur de test ; téléphone à l'horizontale : cas non décidé.
+- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
+  partagé avec l'Atelier. L'aperçu du prof regénère son instance au chargement : un clic trop
+  tôt sur « Calculatrice » est perdu (la carte est refaite), pas un défaut de K3. WebKit de
+  Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k3` · `feat/calculatrice-k3`.
 
 ---
 
@@ -722,6 +719,44 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   que l'écran), cas non décidé.
 - Test instable sous charge, sans lien : `liste-dans-calcul.svelte.test.ts` (Atelier), vert seul
   trois fois sur trois.
+
+### K3 — écriture (2026-12-02, branche `feat/calculatrice-k3`)
+
+- **Réglage** : `options.calculator = { preset, apps }` (jsonb existant, pas de migration).
+  `calculator/question.ts` : `calculatorOptionSchema` strict à l'écriture (branché dans
+  `optionsSchema` et la version stricte des modèles : préréglage parmi deux, applications du
+  préréglage, sans doublon, au moins une), `readCalculatorOption` indulgente à la lecture
+  (application inconnue ou retirée ignorée, valeur fausse → pas de calculatrice), préréglage
+  proposé (Lycée si tous les niveaux sont au lycée, Collège sinon), `copyChoices`.
+- **Éditeur** : `CalculatorOptionEditor.svelte` sous « Question de cours ». Les applications pas
+  encore construites se cochent, marquées « (bientôt) » : l'élève les verra quand elles
+  arriveront ; d'ici là il ne voit que les construites (Calculs), avertissement si aucune.
+- **Élève** : `QuestionCalculator.svelte` (bouton, Ctrl + K, champ réponse visé, insertion) et
+  `QuestionCalculatorPanel.svelte` (chargé à la première ouverture, rendu par portail dans
+  `body` : la carte retournable est transformée). ≥ 1024 px : panneau de 24 rem à droite, la page
+  se décale (`body.calculatrice-panneau`), chaque ligne de l'historique se copie (survol ; la
+  dernière toujours). Sinon : plein écran, « ▾ Question » (ou glisser vers le bas, ou Échap)
+  → barre repliée (dernière saisie à gauche, dernière valeur à droite) ; toucher la valeur →
+  « Valeur exacte » / « Valeur approchée » (ou « Écriture décimale » si `=`), une seule → copiée
+  tout de suite. Une calculatrice neuve par question, rien dans le navigateur (Q4 bis).
+- **Où** (opt-in `showCalculator`, Q3) : Flash-cards, Saisie (cartes de cours comprises),
+  révision, évaluation (`TestInteractive`), aperçus du prof (onglets Flash-card et Contrôle
+  blanc, aperçu de l'éditeur). Pas dans les vignettes du catalogue, « En classe », combats.
+  Carte de cours dans `QuestionCard` : pas de bouton (son verso est dans la même carte).
+- **Copie** : dans le dernier champ réponse touché de la carte, sinon le premier ; case à trous
+  pas sélectionnée → la première case vide. `insert` de MathLive, puis un `input` de plus.
+- **Ctrl + K** : la dernière calculatrice montée dont le bouton se voit (l'aperçu garde ses
+  onglets cachés montés).
+- **Boutons flottants** (signaler un bug, compagnon) masqués tant qu'elle est ouverte
+  (`data-sous-calculatrice`) ; « Signaler » du serveur de dev remonté au-dessus de la barre.
+- **Tests** : `question.test.ts` (22), `question-calculatrice.svelte.test.ts` (7 : K3-L3, E1,
+  E2, forme sans calculatrice, ordinateur avec copie et Ctrl + K, K3-L1 carte de cours,
+  téléphone avec barre et copie), `reglage-calculatrice.svelte.test.ts` (2).
+- **Vu à l'écran** (Playwright Chromium, brouillon LOCAL créé par l'API, `options.calculator`
+  bien rangé) : ordinateur 1280 px, panneau à droite, page décalée de 384 px, `√34` puis
+  « approchée » → `5,830952` dans la case, Ctrl + K ferme ; iPhone 13 : Calculs ouverte
+  directement (Fonctions pas prête), barre repliée, choix exacte / approchée, copie dans la
+  case ; éditeur : réglage relu. Aucune erreur de console.
 
 ## Choix à faire (un par un, avec David)
 

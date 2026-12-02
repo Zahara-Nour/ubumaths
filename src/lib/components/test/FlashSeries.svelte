@@ -259,6 +259,7 @@
 					interactive={false}
 					size="lg"
 					showHint
+					showCalculator
 					onHintOpen={() => (helped = true)}
 					onFlip={handleFlip}
 				/>

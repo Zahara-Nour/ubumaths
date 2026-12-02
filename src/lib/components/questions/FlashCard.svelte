@@ -67,6 +67,7 @@
 
 	// Input components
 	import FillBlanksInput from '#lib/components/question-inputs/FillBlanksInput.svelte';
+	import QuestionCalculator from '#lib/components/calculator/QuestionCalculator.svelte';
 	import { toFrenchDecimal } from '#lib/utils/french-math.ts';
 	import CourseCardBack from './CourseCardBack.svelte';
 	import CorrectionView from './CorrectionView.svelte';
@@ -107,6 +108,8 @@
 		onHintOpen?: () => void;
 		/** Bouton de retournement réduit à 32 px (tuiles du catalogue et de Ma série) */
 		compactFlip?: boolean;
+		/** Bouton « Calculatrice » permis par la forme si le modèle la règle (K3) ; défaut : non */
+		showCalculator?: boolean;
 	}
 
 	let {
@@ -126,8 +129,12 @@
 		flipOnSubmit = false,
 		showHint = false,
 		onHintOpen,
-		compactFlip = false
+		compactFlip = false,
+		showCalculator = false
 	}: Props = $props();
+
+	// Recto : la calculatrice y cherche le champ réponse (K3)
+	let frontCard = $state<HTMLElement>();
 
 	// Mots cliquables dans l'énoncé du recto ; le verso n'en a aucun (R2, `LexiconOff`)
 	// Question de cours : seuls les mots marqués `{.def}` (R4, chantier mots-cliquables)
@@ -423,7 +430,7 @@
 >
 	<FlipCard bind:flipped={isFlipped} {height}>
 		{#snippet front()}
-			<div class="face relative h-full">
+			<div class="face relative h-full" bind:this={frontCard}>
 				<!-- Recto allégé : ni titre, ni badge du type, ni sous-titre, ni encadré.
 				     Hauteur imposée : la carte défile. Carte retournable : place réservée en bas au
 				     bouton de retournement (frère de la carte, il ne défile pas). -->
@@ -466,6 +473,15 @@
 								{/if}
 							</div>
 						</div>
+
+						<!-- Calculatrice (K3) : réglée par le modèle ; le verso ne la montre pas (K3-E2) -->
+						{#if showCalculator}
+							<QuestionCalculator
+								options={instance.options}
+								answerArea={frontCard}
+								hidden={isFlipped}
+							/>
+						{/if}
 
 						<!-- Coup de pouce (idée 5) : fermé au départ, ouvert pour de bon -->
 						{#if hintMarkdown}

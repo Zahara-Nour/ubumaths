@@ -291,7 +291,13 @@
 		<div data-testid="typing-card">
 			{#key cardKey}
 				{#if currentIsCourseCard}
-					<FlashCard instance={currentInstance} interactive={false} size="lg" onFlip={handleFlip} />
+					<FlashCard
+						instance={currentInstance}
+						interactive={false}
+						size="lg"
+						showCalculator
+						onFlip={handleFlip}
+					/>
 				{:else}
 					<FlashCard
 						instance={currentInstance}
@@ -300,6 +306,7 @@
 						flippable={currentAnswer !== null}
 						size="lg"
 						showHint
+						showCalculator
 						onHintOpen={() => (helped = true)}
 						onAnswerSubmit={handleAnswerSubmit}
 					/>

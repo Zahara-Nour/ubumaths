@@ -16,14 +16,13 @@
 -->
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
-	import { convertLatexToMarkup } from 'mathlive';
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, type Snippet } from 'svelte';
 	import { on } from 'svelte/events';
 	import KeyboardIcon from '@lucide/svelte/icons/keyboard';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
-	import { isSafeLatex } from '#lib/atelier/safe-latex.ts';
+	import { calculatorMarkup } from '#lib/calculator/markup.ts';
 	import { runCalculsLine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		CALCULATOR_SHORTCUTS,
@@ -45,9 +44,24 @@
 		online: (line: CalculsLine, ans: string | null) => void;
 		onclear: () => void;
 		onangleunit: (unit: AngleUnit) => void;
+		/** Sous chaque ligne (K3 : copier dans la réponse) ; `last` : la plus récente */
+		lineActions?: Snippet<[line: CalculsLine, last: boolean]>;
+		/** Tablette à l'horizontale : deux colonnes ; `false` dans le panneau d'une question */
+		allowTwoColumns?: boolean;
 	}
 
-	let { engine, preset, angleUnit, lines, ans, online, onclear, onangleunit }: Props = $props();
+	let {
+		engine,
+		preset,
+		angleUnit,
+		lines,
+		ans,
+		online,
+		onclear,
+		onangleunit,
+		lineActions,
+		allowTwoColumns = true
+	}: Props = $props();
 
 	// Constantes
 	/** Au doigt : téléphone et tablette */
@@ -77,15 +91,6 @@
 	const keyboardInBar = $derived(touch && keyboardMode === 'full');
 
 	// Fonctions
-	function markup(source: string): string | null {
-		if (source === '' || !isSafeLatex(source)) return null;
-		try {
-			return convertLatexToMarkup(source, { defaultMode: 'inline-math' });
-		} catch {
-			return null;
-		}
-	}
-
 	function handleSubmit(typed: string): boolean {
 		const outcome = runCalculsLine(typed, { engine, preset, angleUnit, ans });
 		// Entrée répétée sur une ligne refusée : l'historique ne se remplit pas
@@ -122,7 +127,7 @@
 		const columnsQuery = window.matchMedia(TWO_COLUMNS_QUERY);
 		const read = () => {
 			touch = touchQuery.matches;
-			twoColumns = columnsQuery.matches;
+			twoColumns = allowTwoColumns && columnsQuery.matches;
 		};
 		read();
 		const stops = [on(touchQuery, 'change', read), on(columnsQuery, 'change', read)];
@@ -140,9 +145,9 @@
 </script>
 
 {#snippet math(source: string)}
-	{@const html = markup(source)}
+	{@const html = calculatorMarkup(source)}
 	{#if html}
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- liste blanche `isSafeLatex` -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- liste blanche `isSafeLatex` (calculatorMarkup) -->
 		{@html html}
 	{:else}
 		<span class="font-mono text-sm">{source}</span>
@@ -201,7 +206,7 @@
 				aria-label="Historique des calculs"
 			>
 				{#each lines as line, index (index)}
-					<li>
+					<li class="group">
 						<button
 							type="button"
 							class="w-full rounded-lg px-2 py-1.5 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
@@ -239,6 +244,7 @@
 								</span>
 							{/if}
 						</button>
+						{@render lineActions?.(line, index === lines.length - 1)}
 					</li>
 				{/each}
 			</ol>
