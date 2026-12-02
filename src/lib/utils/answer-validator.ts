@@ -739,9 +739,16 @@ function requiredFormCosmetics(
 	reading: FormulaReading = {}
 ): { status: ValidationStatus; violations: NonNullable<ValidationResult['constraintViolations']> } {
 	// Produit de facteurs premiers : 2² × 3 × 7 s'écrit avec ses ×, la remarque
-	// « produits » est coupée pour cette case (outils-manquants n° 76)
+	// « produits » est coupée pour cette case (outils-manquants n° 76).
+	// Fraction irréductible : la forme juge déjà la réduction et la place du signe (−12 au
+	// numérateur juste, phase 0 du 2026-12-02), la remarque « fractions réduites » est coupée
+	// (outils-manquants n° 113)
 	const severities = buildConstraintSeverities(
-		isPrimeFactorForm(requiredForm) ? { ...constraints, products: 'off' } : constraints
+		isPrimeFactorForm(requiredForm)
+			? { ...constraints, products: 'off' }
+			: requiredForm === 'reducedFraction'
+				? { ...constraints, reducedFractions: 'off' }
+				: constraints
 	);
 	const formOptions = formOptionsOf(constraints, reading);
 	return mapCosmeticViolations(cosmeticViolations(latex, severities, formOptions), false);

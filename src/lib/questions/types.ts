@@ -1308,6 +1308,8 @@ export interface ConstraintOptions extends Partial<Record<SuperfluRuleId, Constr
  * - 'additionOnly': somme dont aucun terme n'est soustrait (2+(-9), -7+3) ;
  *   refuse 2-9, 2-12+3, 5+(-3)-2. Pour « réécris la soustraction en addition ».
  * - 'fraction': Must be a fraction (e.g., 1/2, a/b)
+ * - 'reducedFraction': fraction irréductible d'entiers, signe devant ou au numérateur, ou entier
+ *   seul ; décimal refusé (outils-manquants n° 113, `questions/reduced-fraction-form.ts`)
  * - 'power': Must be a power/exponent (e.g., x², 2³)
  *
  * Formes d'une ÉQUATION (`EquationForm`, case `answerKind: 'equation'` surtout) :
@@ -1338,6 +1340,7 @@ export type RequiredForm =
 	| 'sum'
 	| 'additionOnly'
 	| 'fraction'
+	| 'reducedFraction'
 	| 'power'
 	| EquationForm
 	| ComplexForm

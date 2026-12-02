@@ -422,6 +422,7 @@
 		'sum',
 		'additionOnly',
 		'fraction',
+		'reducedFraction',
 		'power',
 		...EQUATION_FORMS,
 		...COMPLEX_FORMS,
