@@ -21,12 +21,10 @@ _Mis à jour le 2026-12-02, après #3610 (C4)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C5 — suites : rang de départ, premier terme, termes d'une
-  récurrence, `u_3`** (ligne C5 du tableau du découpage de l'étape C) : nouveau worktree
-  `ubumaths-wt-registre-reference-c5`, sonde, PHASE 0 à écrire et à faire valider. Y reprendre
-  `keepSequences` (le registre garde sa lecture d'une suite explicite prête dans `.solve`,
-  `.variations`, `.limit`) et les rangs que `calcul.ts` lit encore (`sequenceCommand`).
-  **C4 mergée (#3610)**, pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR C5 — suites** : PHASE 0 ÉCRITE le 2026-12-02 (section « PR C5 —
+  phase 0 » en fin de journal), **À VALIDER par David** ; rien n'est codé. Après son accord :
+  tests rouges d'abord, puis le code. **C4 mergée (#3610)**, pas en prod (aucun `deploy:prod`
+  demandé).
 - **État après C4** : le registre remplace lui-même les noms dans l'argument d'une COMMANDE
   (`withContextArgument`, `mathAST/cli/core/context-arguments.ts`) ; le contexte porte `letters`
   et `refused` ; `substituteNames` et ses voisines ont quitté `calcul.ts`, `unreadyCitedIn` a
@@ -69,7 +67,7 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
+- **En attente de David** : la phase 0 de C5 (Q-C5-1, Q-C5-2, et les deux « dits »). **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
   Les listes « Changé sans demande » et « Vus, non touchés » de la section PR C3 lui ont été
   dites le 2026-12-02, après le merge.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
@@ -156,7 +154,9 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C4 retiré au merge) ; C5 : à créer.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c5`, `feat/registre-reference-c5` ; la
+  sonde `src/lib/atelier/__tests__/sonde-c5.test.ts` y est, NON suivie, jetable (à rejouer
+  « avant / après », puis à retirer avant la PR).
 
 ---
 
@@ -4524,3 +4524,129 @@ parseur (« « [ » inattendu ici »).
 - `.équivalent` et `.arbre` répondent le bloc du terminal, en anglais (« Equivalent: true »).
 - `.variations h` tapée écrit `f'(x) = …` (le bouton, lui, écrit `h'(x)`).
 - `.intégrer g de 0 à c` avec `c = b + 1` : `1/3 b³ + b² + b + 1/3`, développé (suite de Q-C4-5).
+
+## PR C5 — phase 0 : suites (rang de départ, premier terme, termes d'une récurrence, `u_3`) (2026-12-02, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c5`, branche `feat/registre-reference-c5`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : ~440 lignes, dix décors, quatre lectures
+
+`runInput` (Atelier), `runLine` (`pnpm math`), `executeTyped` avec le contexte de l'Atelier (le
+registre seul), `executeTyped` sans contexte (le sac du registre, ses doublons). Décors : suite
+explicite prête (`u(n) = 2n+1`) ; la même, carte réglée au rang 3 ; avec un trou (`1/(n-3)`) ;
+récurrence (`u(n+1) = 2u(n)+1`, `u(0) = 3`) ; récurrence au rang 1, premier terme `3/2` posé par
+la carte ; au rang 5 ; à lettre sans valeur (`b u(n)`) ; premier terme = la valeur `a` ;
+décimale ; qui explose (`u(n)^2`). Plus les lignes qui définissent et le premier terme tapé seul.
+
+**Suite explicite : pareil partout** (Atelier, `pnpm math`, registre avec contexte) : `u(3)`,
+`u_3`, `u_{12}`, `2u(3)+1`, `u(3) + a`, `u(a)`, `u(u(1))`, `u(n+1) - u(n)`, `u_n` (reste écrit),
+`u(2,5)` (refus du rang), `u'(3)`, `.dériver u` (refus), `.variations u`, `.résoudre u_n = 11`,
+`.résoudre u(n) > 10`, `.développer u(n+1)`, `.simplifier u_3 + 1`.
+
+**L'Atelier sait, le registre avec contexte ne sait pas (l'Atelier fait foi, pas de question)** :
+
+- carte réglée au rang 3 : `.variations u` → « u est étudiée à partir du rang 3… pour tout
+  n ≥ 3 » ; le registre répond « pour tout n » (il ne connaît pas le rang) ;
+- récurrence, tout : `u(3)` → 31, `u_3`, `2u(3)+1` → 63, `u(3)/u(2)` → 31/15, `u_3 > 5` → vrai ;
+  le registre avec contexte répond « Fonction inconnue : u » ou lit `u_3` comme une lettre (le
+  contexte ne porte pas les récurrences) ;
+- refus des rangs : `u(2,5)`, `u(-1)`, `u(n)`, `u(a)` → « Le rang de u doit être un entier
+  positif : u(5), pas u(…). » ; `u(1000)` → « limité aux 1000 premiers termes » (comptés depuis
+  le premier rang : au rang 5, `u(1000)` → 1991) ; rang 5 : `u(3)` → « u(3) n'existe pas : la
+  suite commence au rang 5. », et `u_3` → le même refus avec `u_3`, tel que tapé ;
+- lettre sans valeur (`u(n+1) = b u(n)`) : « En attente de « b », qui n'est pas encore défini. »
+  (le sac : « u(n+1) cite b, qui n'a pas de valeur. ») ;
+- premier terme = la valeur `a` : il suit a (`u(3)` → 5 avec a = 2) ;
+- récurrence dans une commande : « « u » est une suite récurrente : les commandes ne s'en
+  servent pas. Ses termes se calculent un par un, comme u(5). » ; `.limite u` : « u est une suite
+  récurrente : .limite ne sait pas encore en calculer la limite. » ; `.dériver u`, `u'(3)` :
+  « « u » est une suite : elle n'a pas de dérivée. » ;
+- lignes qui définissent : `u(n+1) = 2u(n)+1`, `u_{n+1} = 2u_n+1`, `… avec u(0) = 3`,
+  `u(0) = 3` / `u_1 = 5` tapés seuls, `u(2) = 5` (un test), ordre 2 refusé, `f(n+1) = …` et
+  `a(n+1) = …` refusés (nom pris), `u(x) = x^2` sur une suite refusé : Atelier et sac pareils.
+
+**Vus dans l'Atelier, à trancher ou à dire** :
+
+- premier terme écrit comme un calcul : `u(0) = 3/2`, `sqrt(2)`, `a + 1` → « Le premier terme
+  « 3/2 » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur. » (règle S1 du
+  2026-10-04) ; `1,5` et `a` passent ; le sac accepte `3/2` et `sqrt(2)` — Q-C5-1 ;
+- `.évaluer u en n=3` d'une récurrence → « « n » n'apparaît pas dans u. » — Q-C5-2 ;
+- `u(u(1))` d'une récurrence → « Erreur de calcul : Fonction inconnue : u » (le sac : 511) : la
+  lecture par motif de l'Atelier ne voit pas un terme dans un terme — corrigé d'office (dit) ;
+- vus, laissés : suite explicite réglée au rang 3, `u(1)` répond 3 (une récurrence refuse
+  « n'existe pas ») ; `u(n+1) = u'(n)` crée une carte prête ; `u = 3` sur une récurrence change
+  sa relation en `u(n+1) = 3` ; `.limite u` écrit `lim u_n` dans l'Atelier, `lim (2n+1)` au
+  registre (habillage) ; le sac écrit `u(1)=3:/2`.
+
+### Ce qui est construit
+
+- **Le contexte grossit** : le premier rang de chaque suite ; les récurrences (relation, premier
+  rang, premier terme, les noms connus déjà remplacés) ; celles qui attendent une valeur, avec
+  la phrase de leur carte.
+- **Le registre calcule lui-même, d'après le contexte** : les termes d'une récurrence dans
+  l'ARBRE de la ligne (plus par motif dans le texte), exacts tant qu'ils s'écrivent ; `u_3` lu
+  `u(3)` ; les refus de rang ; le refus d'une récurrence dans une commande ; `.variations` et
+  `.résoudre` sur les rangs à partir du premier rang de la carte.
+- **Une seule lecture d'une ligne qui définit une récurrence** (`u(n+1) = … [avec u(0) = 3]`,
+  `u(0) = 3` seul) : la lecture commune de C2 la reconnaît, la mémoire range.
+- **Sortent de `calcul.ts`** : `recurrenceTermsIn`, `indexedTermsAsCalls`, `typedTermsIn`,
+  `indexedTermsInArgument`, `sequenceCommand` (et son `startsAt`), `recurrenceFirstTerm`, le bloc
+  `RECURRENCE_DEFINITION` ; du registre : `keepSequences`.
+- **Restent** : `pnpm math` répond toujours « Les suites récurrentes : pas encore » (écart D30,
+  étape D, tranché) ; sans contexte (corpus, `/dev/saisie-naturelle`) le sac ne change pas
+  jusqu'à C9 ; « sur », morceaux, `f⁻¹` (C6). L'écriture des réponses de `.résoudre` n'est pas
+  touchée : rien à dire à « calc ».
+
+### Comportements
+
+**Nominal**
+
+- **C5-N1** suite explicite : toutes les lignes « pareil » de la sonde, inchangées, partout.
+- **C5-N2** termes d'une récurrence (`u(n+1) = 2u(n)+1`, `u(0) = 3`) : `u(3)` → 31, `u_3` → 31,
+  `u_{12}` → 16383, `2u(3)+1` → 63, `u(3)/u(2)` → 31/15, `u(3) + a` → 33, `u_3 > 5` → vrai,
+  `u_3 + z` → `31+z` : Atelier inchangé, le registre avec contexte de même.
+- **C5-N3** définir : `u(n+1) = 2u(n)+1` (u₀ = 0), `u_{n+1} = 2u_n+1`, `… avec u(0) = 3`,
+  `u(0) = 3`, `u_1 = 5` tapés seuls ; une relation retapée garde son premier terme : inchangé.
+- **C5-N4** premier rang : carte au rang 3, `.variations u` → « à partir du rang 3 », Atelier
+  inchangé, le registre avec contexte de même ; `.résoudre u(n) > 10` part du même rang.
+- **C5-N5** premier terme = la valeur `a` : `u(3)` suit a.
+
+**Limites**
+
+- **C5-L1** terme exact tant qu'il s'écrit (`1/9`), décimal pour une suite écrite en décimaux,
+  « ≈ » et écriture scientifique au-delà (`u(12)` de `u(n)^2`) : inchangé.
+- **C5-L2** `u(u(1))` d'une récurrence → 511 (aujourd'hui : erreur) ; hors rang, le refus du rang.
+- **C5-L3** `u(2) = 5`, `u(3) == 7` restent des tests ; `u_n` seule reste écrite.
+- **C5-L4** premier terme écrit comme un calcul : selon Q-C5-1.
+
+**Erreurs**
+
+- **C5-E1** rang : `u(2,5)`, `u(-1)`, `u(n)`, `u(a)` → « Le rang de u doit être un entier
+  positif… » ; `u(1000)` → « limité aux 1000 premiers termes » ; avant le premier rang →
+  « u(3) n'existe pas : la suite commence au rang 5. », avec `u_3` si c'est ce qui est tapé.
+- **C5-E2** récurrence dans une commande : le refus des récurrences ; `.limite u` et
+  `.dériver u` gardent leur phrase ; `.évaluer u en n=3` : selon Q-C5-2.
+- **C5-E3** récurrence en attente d'une valeur : « En attente de « b », qui n'est pas encore
+  défini. », ligne de calcul et commandes.
+- **C5-E4** définir : ordre 2, `u(n) = u(n-1)+2`, nom pris (`f`, `a`), `avec u(2) = 3`, premier
+  terme sans valeur (`u(0) = z`) : les refus d'aujourd'hui.
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier et sur le registre avec
+contexte (mêmes réponses) ; garde : plus de `recurrenceTermsIn`, `indexedTermsAsCalls`,
+`sequenceCommand` dans `calcul.ts`, plus de `keepSequences`. « Identique » : suites de l'Atelier
+(`suites*.test.ts`, `noms-indices-suites.test.ts`), du registre, de la session ; tests navigateur
+de l'Atelier ; sonde « avant / après ». Revue : `code-reviewer` en Opus (mathAST). Pas de
+données d'élèves.
+
+### Questions à David
+
+- **Q-C5-1** — le premier terme d'une récurrence écrit comme un calcul : `u(0) = 3/2`.
+  Aujourd'hui l'Atelier refuse (« il faut un nombre, ou le nom d'une valeur »), il faut taper
+  `1,5` ; `1/3` ne peut pas s'écrire du tout. (a) accepter tout calcul qui a une valeur :
+  `3/2`, `1/3`, `sqrt(2)`, `a + 1` (qui suit a), gardé exact (reco) ; (b) laisser : un nombre ou
+  un nom, et le registre refuse comme l'Atelier.
+- **Q-C5-2** — u est une récurrence, `.évaluer u en n=3` répond « « n » n'apparaît pas dans
+  u. ». (a) la phrase des récurrences, comme les autres commandes : « … Ses termes se calculent
+  un par un, comme u(5). » (reco) ; (b) laisser.
+- **Dits, sans question** : `u(u(1))` d'une récurrence calculera (511) au lieu d'une erreur ;
+  `pnpm math` garde « Les suites récurrentes : pas encore » jusqu'à l'étape D.
