@@ -37,6 +37,13 @@ _Mis à jour le 2026-12-02, après #3619 (C6a)._
 - **Dit à David le 2026-12-02 (au merge de #3619), pas des questions** : les listes « Écarts à
   la phase 0 » et « Vus, non touchés » de la section « PR C6a ». **Dit à la session « calc »** :
   la résolution d'une fonction par morceaux s'écrit `S = {2}` en texte.
+- **Tranché le 2026-12-02 (« je te suis », après #3619) — NE PAS reposer** : inscrits hors de
+  ce chantier, **V179** (image hors ensemble non refusée avec parenthèses ou champ de maths)
+  et **V180** (`.domaine k`, k citant des morceaux) ; **à faire dans C6b** : le bouton
+  « Résoudre » d'une carte par morceaux écrit `S = {2}` en texte, comme la commande ; laissés :
+  suites de Q-C6-2 (`.domaine f'`, `.domaine f(x^2)`), « si » refusé dans une fonction seulement,
+  ordre des refus (`f(3) + L`, `y = 2 sur …`), nom anglais d'une commande au registre seul
+  (jusqu'à l'étape D) ; **`deploy:prod` : attendre C6b**, sauf demande de David.
 - **Phase 0 de C6 validée le 2026-12-02 (« je valide ») — NE PAS reposer** : Q-C6-1 (a)
   `.évaluer g en x=3` répond 9 ; Q-C6-2 (a) `.domaine f(x+1)` tient compte de l'ensemble choisi ;
   Q-C6-3 (a) `si` refusé d'une phrase (« Écris « pour » ») ; Q-C6-4 (a) DEUX PR : **C6a** « sur »
