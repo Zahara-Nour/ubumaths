@@ -6,8 +6,8 @@
  *   l'écriture du cours `u_n = 2n+1`), rangée dans `functions` ;
  * - une suite RÉCURRENTE d'ordre 1 (`u(n+1) = 0,5u(n)+3 avec u(0) = 3`) est
  *   rangée à part (`EvalState.recurrences`) : ce n'est pas une fonction de n,
- *   ses termes s'itèrent un par un, comme dans l'Atelier (`recurrenceTermsIn`,
- *   `atelier/calcul.ts`).
+ *   ses termes s'itèrent un par un (`withRecurrenceTerms`) — l'Atelier les lit
+ *   ici depuis la PR C5.
  *
  * `u_5`, `u_{n+1}` se lisent `u(5)`, `u(n+1)` dès la lecture de la ligne. La
  * calculatrice et `pnpm math` n'ont pas d'Atelier devant eux : c'est ici que se
@@ -93,6 +93,9 @@ const TERM_LINE =
 
 /** `u_n = …`, `u_{n+1} = …` : l'écriture du cours, en tête de ligne. */
 const COURSE_LINE = /^([A-Za-z])_(?:n|\{\s*(n(?:\s*\+\s*\d+)?)\s*\})\s*=(?![=>])/;
+
+/** `u_3`, `u_{12}` tels que tapés sur une ligne : la lettre, puis l'indice entier. */
+const TYPED_INDEXED_TERM = /(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})/g;
 
 /** « avec » qui sépare la relation de son premier terme. */
 const WITH_FIRST_TERM = /^(.*?)\s+avec\s+(.+)$/s;
@@ -264,7 +267,7 @@ export function sequenceTermsAsCalls(node: MathNode, state: EvalState): MathNode
 
 /**
  * `u_5`, `u_{12}` d'une suite ou d'une fonction de la session : le terme de
- * rang 5, `u(5)`, comme dans l'Atelier (`indexedTermsAsCalls`). Sur une ligne de
+ * rang 5, `u(5)` (le sens qu'il a dans une définition de l'Atelier). Sur une ligne de
  * calcul, `u_n` seul garde son écriture : c'est la notation, pas un calcul. `u_5`
  * reste un nom quand la session lui donne une valeur (`u_5 := 3`).
  */
@@ -499,7 +502,37 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 	});
 	return failure === null
 		? { ok: true, value: replaced, approximate }
-		: { ok: false, message: failure };
+		: { ok: false, message: withTypedTerms(failure, typed, state) };
+}
+
+/**
+ * Le refus d'un terme, rendu à ce qui a été tapé : `u_3 n'existe pas…` quand la
+ * ligne écrit `u_3`, pas l'appel `u(3)` qu'on y a lu — l'élève ne doit pas lire
+ * une écriture qu'il n'a pas faite.
+ */
+function withTypedTerms(message: string, typed: string, state: EvalState): string {
+	let out = message;
+	for (const [whole, name, plain, braced] of typed.matchAll(TYPED_INDEXED_TERM)) {
+		if (!state.recurrences.has(name) || state.bindings.has(`${name}_${plain ?? braced}`)) continue;
+		out = out.split(`${name}(${plain ?? braced})`).join(whole);
+	}
+	return out;
+}
+
+/**
+ * `.évaluer u en n=3` (`u(n)`, `u_n`) d'une suite récurrente : la ligne du terme,
+ * `u(3)` — ce que la commande répond (Q-C5-2, David, 2026-12-02 : « u(3), c'est
+ * comme f(3) »). `null` pour toute autre ligne.
+ */
+export function evaluatedTermLine(
+	argument: string,
+	isRecurrence: (name: string) => boolean
+): string | null {
+	const match =
+		/^\s*([A-Za-z])(?:_n|_\{\s*n\s*\}|\s*(?:\\left)?\(\s*n\s*(?:\\right)?\))?\s+en\s+n\s*=\s*([^;=]+?)\s*$/.exec(
+			argument
+		);
+	return match !== null && isRecurrence(match[1]) ? `${match[1]}(${match[2]})` : null;
 }
 
 function isWhole(value: string): boolean {
@@ -517,8 +550,11 @@ function rankOf(argument: MathNode): number | null {
  */
 function rankMessage(name: string, typed: string, refused: (rank: string) => boolean): string {
 	const calls = typed.matchAll(new RegExp(`(?<![A-Za-z\\\\])${name}\\s*\\(([^()]*)\\)`, 'g'));
-	const shown = [...calls].map((call) => call[1].trim()).find(refused) ?? '…';
-	return `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
+	const shown = [...calls].map((call) => call[1].trim()).find(refused);
+	// Un rang calculé (`u(u(1))`, `u(f(2))`) ne se retrouve pas tel quel dans la ligne
+	return shown === undefined
+		? `Le rang de ${name} doit être un entier positif : ${name}(5), par exemple.`
+		: `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
 }
 
 /**
@@ -532,6 +568,7 @@ function recurrenceTerm(
 	sequence: RecurrenceSequence,
 	rank: number
 ): SequenceRead<{ readonly node: MathNode; readonly exact: boolean }> {
+	if (sequence.waiting !== undefined) return { ok: false, message: sequence.waiting };
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,

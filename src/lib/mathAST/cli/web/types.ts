@@ -4,7 +4,7 @@
  * Type definitions specific to the browser-based REPL interface.
  */
 
-import type { DefinitionLine } from '../core/definition-line';
+import type { DefinitionLine, FirstTerm } from '../core/definition-line';
 import type { MathNode } from '../../types';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 
@@ -52,11 +52,30 @@ export interface ReplExecutionResult {
 	readonly definition?: DefinitionLine;
 
 	/**
+	 * La ligne pose le PREMIER TERME d'une suite récurrente de l'appelant
+	 * (`u(0) = 3`, `u_1 = 5`), lu sans rien ranger : l'outil le pose (PR C5).
+	 */
+	readonly firstTerm?: { readonly name: string } & FirstTerm;
+
+	/**
 	 * La ligne de calcul a été lue avec le contexte de l'appelant : un appel, une
 	 * dérivée ou un nom y a été remplacé (`f(x+1)` → `(x+1)^2`, PR C3). `ast` porte
 	 * alors la ligne ainsi lue, pas celle qui a été tapée.
 	 */
 	readonly contextCalls?: true;
+
+	/**
+	 * La réponse porte sur les RANGS entiers d'une suite (`.variations u`,
+	 * `.résoudre u(n) > 10`) — ou les refuse —, pas sur ℝ (PR C5) : l'Atelier
+	 * l'habille autrement (les étapes sur ℝ au-dessus, la note).
+	 */
+	readonly onRanks?: true;
+
+	/**
+	 * Le calcul contient un terme de récurrence APPROCHÉ (V159) : `output` et
+	 * `answer` le disent déjà « ≈ » (PR C5).
+	 */
+	readonly approximateTerms?: true;
 
 	/**
 	 * Une phrase pour l'élève, À CÔTÉ de la réponse (étape H de

@@ -85,8 +85,7 @@ function hasZeroDenominator(ast: MathNode): boolean {
 
 /**
  * Les termes indicés d'une fonction ou d'une suite du contexte, lus comme des
- * appels : `u_3` est `u(3)`, le sens qu'il a dans l'Atelier (`indexedTermsAsCalls`,
- * `atelier/calcul.ts`). Laissé tel quel quand un objet `u_3` existe, ou que `u`
+ * appels : `u_3` est `u(3)`, le sens qu'il a dans une définition de l'Atelier. Laissé tel quel quand un objet `u_3` existe, ou que `u`
  * n'est ni une fonction ni une suite explicite du contexte (une récurrence : ses
  * termes sont lus après, `withSequenceTerms`).
  */

@@ -44,6 +44,12 @@ export interface EvalState {
 	 * la lettre n, dans `functions`.
 	 */
 	recurrences: Map<string, RecurrenceSequence>;
+	/**
+	 * Le premier rang des suites réglé chez l'appelant (la carte de l'Atelier),
+	 * quand il n'est pas 0 : `.variations u` et `.résoudre` sur les rangs partent
+	 * de là. Donné par le contexte de calcul (PR C5) ; absent dans le sac.
+	 */
+	firstRanks?: ReadonlyMap<string, number>;
 }
 
 /**
@@ -54,6 +60,12 @@ export interface RecurrenceSequence {
 	readonly body: MathNode;
 	readonly firstIndex: number;
 	readonly firstTerm: MathNode;
+	/**
+	 * La phrase de l'appelant quand la suite ne peut pas encore se calculer : sa
+	 * relation ou son premier terme attend une valeur (« En attente de « b »… »,
+	 * le message de sa carte). Ses termes se refusent avec elle (PR C5).
+	 */
+	readonly waiting?: string;
 }
 
 // =============================================================================

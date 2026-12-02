@@ -287,7 +287,7 @@
 				onchange={commit('firstTerm')}
 				onkeydown={cancel('firstTerm')}
 				class="h-7 w-20 text-sm"
-				placeholder="0 ou a"
+				placeholder="0, 3/2 ou a"
 				aria-label={`${name}(${object.firstIndex}) =, premier terme de ${name}`}
 				aria-invalid={refusal?.field === 'firstTerm'}
 				aria-describedby={describedBy('firstTerm')}

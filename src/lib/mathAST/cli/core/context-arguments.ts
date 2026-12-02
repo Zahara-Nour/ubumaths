@@ -29,6 +29,7 @@ import { toCustom } from '../../custom-generator';
 import { parse } from './pipeline';
 import { createEvalState } from './eval-state';
 import { VALUE_AWAITED, derivativeOf, hasPieces, indexedTermsAsCalls } from './context-calls';
+import { recurrenceInCommandMessage } from './session-sequences';
 import { dependsOnMessage } from './parameter-refusal';
 import { namesTheFunction, typedFunctionName } from './derivative-name';
 import { splitLimitLine } from './limit-answer';
@@ -164,6 +165,39 @@ function citesTerm(
 		if (!context.names.has(`${name}_${index}`)) return true;
 	}
 	return false;
+}
+
+/**
+ * `.résoudre`, `.variations` et `.limite` lisent elles-mêmes une suite explicite
+ * prête : sur les rangs entiers, à partir du premier rang (`u(n+1) − u(n)`,
+ * `integer-ranks.ts`). L'argument qui en cite une leur arrive tel que tapé.
+ */
+const RANK_COMMANDS: ReadonlySet<string> = new Set(['solve', 'variations', 'limit']);
+
+/**
+ * Le refus d'une commande de calcul qui cite une suite RÉCURRENTE (PR C5), ou
+ * `null` : ses termes s'itèrent un par un, aucune commande ne l'étudie. `.dériver`
+ * et `.limite` gardent leur phrase ; une commande d'écriture écrit ce qui est tapé.
+ */
+export function recurrenceRefusalIn(
+	command: string,
+	typed: string,
+	context: CalculationContext
+): string | null {
+	if (context.recurrences === undefined || WRITING_COMMANDS.has(command)) return null;
+	for (const name of context.recurrences.keys()) {
+		if (!citesName(typed, name) && !citesTerm(typed, name, context)) continue;
+		// `.dériver u` : la suite elle-même ; `.dériver u(2)`, un terme : le refus des récurrences
+		const term = new RegExp(`(?<![A-Za-z_\\\\])${escaped(name)}\\s*(?:\\(|_|\\\\left)`).test(typed);
+		if (command === 'diff' && !term) {
+			return `« ${name} » est une suite : elle n'a pas de dérivée.`;
+		}
+		if (command === 'limit') {
+			return `${name} est une suite récurrente : .limite ne sait pas encore en calculer la limite.`;
+		}
+		return recurrenceInCommandMessage(name);
+	}
+	return null;
 }
 
 /** Les lettres qu'attendent les objets en attente cités par le texte. */
@@ -448,11 +482,11 @@ export function withContextArgument(
 		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (`f⁻¹`, jusqu'à la PR C6). */
 		readonly prepare?: (part: string) => string;
 		/**
-		 * L'argument reste tel que tapé quand il cite une suite explicite prête : le
-		 * registre lit lui-même les suites dans `.solve`, `.variations` et `.limit`
-		 * (rangs entiers, `u(n+1) − u(n)`) — jusqu'à la PR C5.
+		 * La lecture sur ℝ d'une ligne qui cite une suite explicite (`RANK_COMMANDS`) :
+		 * la suite est remplacée par sa formule, comme une fonction. L'Atelier la
+		 * demande pour les ÉTAPES de `.résoudre`, à côté de la réponse sur les rangs.
 		 */
-		readonly keepSequences?: boolean;
+		readonly onReals?: boolean;
 	}
 ): ContextArgument {
 	const unchanged: ContextArgument = {
@@ -472,9 +506,11 @@ export function withContextArgument(
 	if (refused !== null) return refusal(refused);
 	const awaited = awaitedRefusalIn(command, typed, context);
 	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
+	const recurrence = recurrenceRefusalIn(command, typed, context);
+	if (recurrence !== null) return refusal(recurrence);
 	if (!reads) return unchanged;
 
-	if (options?.keepSequences === true) {
+	if (RANK_COMMANDS.has(command) && options?.onReals !== true) {
 		const sequence = Object.entries(context.functions).some(
 			([name, definition]) =>
 				definition.parameters[0] === 'n' &&
