@@ -115,6 +115,9 @@ function atelierMark(memory: ObjectMemory): string {
 			o.status,
 			o.provenance,
 			// Une suite n'entre dans le contexte de calcul qu'explicite (revue de C1)
+			// La lettre d'une fonction est dans le contexte (`letters`, `piecewise`) : `g(t) = …`
+			// réécrite `g(x) = …` range la même définition (revue de la PR C6a)
+			'letter' in o ? o.letter : null,
 			'mode' in o ? o.mode : null,
 			// Le premier rang et le premier terme d'une suite sont dans le contexte (PR C5) :
 			// sans eux ici, `u(0) = 3` posé après une lecture du contexte laissait u(0) à 0

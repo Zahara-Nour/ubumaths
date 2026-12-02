@@ -35,6 +35,8 @@ import { getVariables, substitute } from '../../eval/substitute';
 import { hideIndexedNames } from '../../common/indexed-names';
 import { evaluateNodeToApproximatedNumber } from '../../eval/evaluate';
 import { pointTextOf, type LimitPoint } from './limit-answer';
+import { findNodes } from '../../transforms';
+import { isUnit } from '../../guards';
 import { parse } from './pipeline';
 import { createEvalState } from './eval-state';
 
@@ -141,7 +143,7 @@ export function outsideSetRefusal(lookup: SetLookup, input: string): string | nu
 		if (domain === null) continue;
 		const value = lookup.constant(argument);
 		if (value === null || containsValue(domain, value)) continue;
-		return outsideIntervalMessage(shownName(name, primes.length), argument.trim(), domain);
+		return outsideIntervalMessage(shownName(name, primes.length), shownWritten(argument), domain);
 	}
 	// `f_3` : f(3), que le registre lit lui-même dans l'arbre (PR C5)
 	for (const [, name, plain, braced] of input.matchAll(INDEXED_CALL)) {
@@ -518,7 +520,8 @@ export function setLookupOf(context: CalculationContext): SetLookup {
 			const bindings: Record<string, MathNode> = {};
 			for (const variable of getVariables(hidden.node)) {
 				const value = context.values.get(variable);
-				if (value === undefined) return null;
+				// Une grandeur (`d = 3 km`) n'est pas un nombre : l'appel dira son refus de l'unité
+				if (value === undefined || findNodes(value, isUnit).length > 0) return null;
 				bindings[variable] = value;
 			}
 			return numericValue(substitute(hidden.node, bindings));

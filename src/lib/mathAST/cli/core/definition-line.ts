@@ -191,9 +191,16 @@ export function readDefinitionLine(
 	// « sur » ou « pour » est lu à part (PR C6a)
 	const pieces = piecesOf(body, mode);
 	const word = pieces === null ? intervalWord(body, mode) : null;
-	if (pieces === null && word === null && SI_CONDITION.test(body)) {
-		const head = parameter === undefined ? name : `${name}(${parameter})`;
-		const letter = parameter ?? 'x';
+	// Une fonction seulement : `b = si > 4` est un produit s·i, une suite n'a pas d'ensemble
+	if (
+		pieces === null &&
+		word === null &&
+		parameter !== undefined &&
+		parameter !== 'n' &&
+		SI_CONDITION.test(body)
+	) {
+		const head = `${name}(${parameter})`;
+		const letter = parameter;
 		return {
 			reads: 'refusal',
 			message: `Écris « pour » : ${head} = ${letter}^2 pour ${letter} > 0.`

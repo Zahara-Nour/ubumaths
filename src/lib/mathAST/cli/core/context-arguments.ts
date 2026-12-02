@@ -45,7 +45,12 @@ import { intersect, isEmpty } from '../../domain/algebra';
 import { formatInterval } from '../../domain/format';
 import { parseStudentDomain } from '../../domain/validation/parse-student-domain';
 import { UNREADABLE_STUDY_DOMAIN } from '../../domain/study';
-import { piecewiseCommandRefusal } from './context-pieces';
+import {
+	pendingPiecewiseRefusal,
+	piecewiseCommandMessage,
+	piecewiseCommandRefusal,
+	piecewiseFunctionsCitedIn
+} from './context-pieces';
 import { piecewiseEquationOf } from './piecewise-solve';
 import {
 	chosenSetAnswer,
@@ -626,6 +631,14 @@ export function piecewiseRefusalIn(
 		const equation = piecewiseEquationOf(context.piecewise, typed, label);
 		return equation.kind === 'refusal' ? equation.message : null;
 	}
+	if (command === 'eval') {
+		// L'image d'une fonction en attente ne se calcule pas ; une fonction qui CITE des
+		// morceaux ne s'écrit pas en appel (revue de la PR C6a)
+		const waiting = pendingPiecewiseRefusal(context, typed);
+		if (waiting !== null) return waiting;
+		const citing = piecewiseFunctionsCitedIn(context, typed).find((cited) => !cited.itself);
+		return citing === undefined ? null : piecewiseCommandMessage(citing, label);
+	}
 	if (PIECEWISE_COMMANDS.has(command)) return null;
 	return piecewiseCommandRefusal(context, label, typed);
 }
@@ -744,9 +757,6 @@ export function withContextArgument(
 	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
 	const recurrence = recurrenceRefusalIn(command, typed, context);
 	if (recurrence !== null) return refusal(recurrence);
-	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
-	// seuls son ensemble (`.domain f`), ses images (`.eval`, Q-C6-1) et une équation
-	// (`.solve f(x) = 4`, que la commande résout ou refuse elle-même) se calculent
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
 	// `.solve f(x) = 4` se résout morceau par morceau, ou dit pourquoi non
 	const label = options?.label ?? labelOf(command);

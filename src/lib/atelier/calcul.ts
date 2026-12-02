@@ -3181,6 +3181,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			if (name === 'y' && !looksLikePoint(typedBody)) {
 				return { kind: 'refus', message: reservedYDefinition(session.atelier, typedBody) };
 			}
+			// `A = (1;2) sur [0;1]` : la lecture commune a mis l'ensemble à part, un point n'en a pas
+			if (definition.line.set !== undefined && looksLikePoint(typedBody)) {
+				return { kind: 'refus', message: ONLY_FUNCTIONS };
+			}
 			// `A = (1 ; 2)` : un point (G3), plus le refus des couples (#983)
 			if (looksLikePoint(typedBody)) return definePoint(session, name, typedBody, provenance);
 			// Un point, une courbe gardent leur type (V62) : `A = 5` ne les change pas

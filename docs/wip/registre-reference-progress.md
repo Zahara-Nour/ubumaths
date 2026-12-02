@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 proposée, en attente de David
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 validée, C6a (« sur » et morceaux) en PR, C6b (réciproque) à suivre
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3613 (C5), phase 0 de C6 proposée._
+_Mis à jour le 2026-12-02, après #3613 (C5), PR C6a ouverte._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,10 +21,14 @@ _Mis à jour le 2026-12-02, après #3613 (C5), phase 0 de C6 proposée._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C6 — « sur », fonctions par morceaux, réciproque** : la phase 0
-  est validée (section « PR C6 — phase 0 », fin du journal). En cours : **C6a** (« sur » et
-  morceaux) — tests rouges, code, revue `code-reviewer` Opus ; puis C6b (réciproque). **C4 (#3610) et C5 (#3613) ne sont pas en prod** (aucun `deploy:prod`
+- **Prochaine action** : **PR C6a (« sur » et morceaux) ouverte**, codée, revue Opus passée et
+  corrigée : attendre la CI, merger (`pnpm pr:merger <n>`), prévenir la session « calc » (la
+  résolution par morceaux s'écrit `S = {2}` en texte ; rien d'autre ne change dans `.résoudre`).
+  Puis **C6b — réciproque** (nouveau worktree, même phase 0 validée : lignes « réciproque » de
+  la section « PR C6 — phase 0 »). **C4, C5 et C6a ne sont pas en prod** (aucun `deploy:prod`
   demandé).
+- **À dire à David au merge de C6a, pas des questions** : les listes « Écarts à la phase 0 » et
+  « Vus, non touchés » de la section « PR C6a » (fin du journal).
 - **Phase 0 de C6 validée le 2026-12-02 (« je valide ») — NE PAS reposer** : Q-C6-1 (a)
   `.évaluer g en x=3` répond 9 ; Q-C6-2 (a) `.domaine f(x+1)` tient compte de l'ensemble choisi ;
   Q-C6-3 (a) `si` refusé d'une phrase (« Écris « pour » ») ; Q-C6-4 (a) DEUX PR : **C6a** « sur »
@@ -4958,3 +4962,78 @@ après ». Revue : `code-reviewer` en Opus (mathAST, gros diff). Pas de données
   (« ne l'étudie pas encore »), laissées.
 - `.résoudre f(x) < 0` (f sur `[0;+∞[`) répond « Pas de solution dans cet intervalle », pas
   `S = ∅`.
+
+## PR C6a — « sur » et fonctions par morceaux (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c6`, branche `feat/registre-reference-c6`.
+
+### Écriture
+
+- **Le contexte grossit** (`calculation-context.ts`, fabriqué par `engine.ts`) : `sets` — par nom
+  de fonction, l'ensemble (choisi ou hérité, conditions, cartes `f'` et `f^-1` comprises) ;
+  `piecewise` — les fonctions par morceaux et celles qui en citent une (lettre, morceaux en x
+  avec leur ensemble, phrase de celle qui attend).
+- **Modules neufs du registre** (`mathAST/cli/core/`) : `context-sets.ts` (refus d'une image
+  hors ensemble, ensemble étudié par une commande, composées, `.eval` / `.integrate` / `.limit`
+  hors ensemble, phrase de `.domain f`) ; `context-pieces.ts` (refus des commandes d'étude,
+  fonction en attente) ; `piecewise-solve.ts` (la RÉPONSE de `.solve f(x) = 4`, morceau par
+  morceau, par `solve` et `solveInequality`) ; `written-pieces.ts` (ex-`atelier/piecewise.ts`).
+- **Branchements** : la porte (`executeInput`) refuse l'image hors ensemble et la fonction en
+  attente ; `withContextArgument` rend `study`, `pieces`, la variante `answer`, et refuse les
+  morceaux (`piecewiseRefusalIn`) ; `withContextCalls` refuse `g'(1)` ; `SolveCommand` résout
+  par morceaux, `DomainCommand` croise avec `EvalState.studiedSet` ; `readDefinitionLine` rend
+  `line.set` et refuse « si » ; `planDefinition` refuse `ONLY_FUNCTIONS` et l'image hors ensemble.
+- **Une seule implémentation** : `atelier/interval.ts` délègue à `context-sets.ts`
+  (`setLookupFrom`) — la mémoire hérite les ensembles avec le même `citedSet` ;
+  `atelier/limit.ts` appelle `sideWithinSet` ; `atelier/piecewise-refusals.ts` supprimé.
+- `calcul.ts` : 3822 → 3726 lignes.
+
+### Écarts à la phase 0, à dire à David
+
+- `solvePiecewiseEquation` reste appelé depuis `calcul.ts` : ce sont les ÉTAPES (une par
+  morceau), à l'Atelier ; la réponse texte vient du registre. Le bouton « Résoudre » d'une carte
+  par morceaux écrit toujours sa réponse en LaTeX (non touché).
+- `splitInterval` reste dans `calcul.ts` pour les courbes (`d : y = … sur …` refusé) ;
+  `intervalDomainOf` pour le bouton « image » et les boutons « Résoudre » / « Variations ».
+- L'ensemble de départ d'une réciproque citée dans une commande est encore lu par l'Atelier
+  (option `cited` de `withContextArgument`), jusqu'à C6b.
+- Le registre SEUL nomme une commande sans mots-clés par son nom anglais dans le refus des
+  morceaux (`.simplify ne l'étudie pas encore`) ; l'Atelier passe son mot (`.simplifier`).
+- Suites de Q-C6-2 : `.domaine f'` (sans carte f′) répond l'ensemble de f (`D = [0 ; 2]`,
+  avant ℝ) ; `.domaine f(x^2)` reçoit le refus des composées (avant `D = ℝ`).
+- Ordre des refus : `f(3) + L` (L une liste, 3 hors ensemble) dit maintenant « L est une
+  liste… » avant le refus de l'ensemble ; `y = 2 sur [0;1]` propose sa phrase sans le « sur ».
+- `si` n'est refusé que dans une FONCTION (`f(x) = … si …`) : `b = si > 4` reste un produit,
+  `u(n) = n si n > 0` garde sa réponse d'avant.
+
+### Tests et mesures
+
+- `atelier/__tests__/sur-et-morceaux-dans-le-contexte.test.ts` : 111 tests (rouges d'abord),
+  Atelier et registre avec contexte, gardes de `calcul.ts`.
+- Sonde du début rejouée « avant / après » (~250 lignes) : 13 réponses de l'Atelier changent,
+  toutes voulues (Q-C6-1, Q-C6-2, Q-C6-3, texte `S = {2}`) ; `pnpm math` : `si` seulement.
+- Suites `atelier`, `mathAST`, `object-memory`, `math-terminal` : 35 893 verts ; suite serveur
+  entière verte (2 tests chronométrés de `scripts/` rejoués seuls) ; `check:incremental` 0
+  erreur ; cliquet des types tenu. `fonctions-par-morceaux.test.ts` : un test récrit (Q-C6-1).
+
+### Revue `code-reviewer` Opus (2026-12-02) : 3 importants, 6 mineurs
+
+- Importants, corrigés avec leur test : le cache du contexte gardait la LETTRE d'une fonction
+  réécrite (`g(t)` puis `g(x)` : `atelierMark` porte maintenant `letter`) ; `.évaluer` d'une
+  fonction qui CITE des morceaux ou en attente rendait « Je n'ai pas su lire » (refus clairs
+  rendus) ; `A = (1;2) sur [0;1]` créait le point en perdant « sur » (refusé).
+- Mineurs corrigés : `\pi` dans le refus (écrit π) ; une grandeur en argument (`f(d)`, d = 3 km)
+  garde le refus de l'unité ; `si` limité aux fonctions ; commentaire en double.
+- Laissés, dits ci-dessus : ordre des refus avec une liste, `y = … sur`, bouton « Résoudre ».
+- Trouvé sain (290 lignes avant / après) : images, définitions en LaTeX, `.évaluer`,
+  `.résoudre`, `.variations`, `.intégrer`, `.limite`, 24 équations par morceaux (étapes et
+  registre d'accord), boutons, pas de fuite de `studiedSet`, pas d'import de l'Atelier.
+
+### Vus, non touchés, à dire à David (antérieurs)
+
+- Une image hors ensemble n'est PAS refusée quand l'argument porte des parenthèses ou vient du
+  champ de maths : `f\left(-1\right)`, `f(sqrt(9))`, `f(p(-3))`, `f(AB)` (la lecture par motif
+  ne juge que `f(…)` sans parenthèse dedans) ; `f(−1)` avec un moins typographique rend le
+  message du parseur. Candidats à un écart.
+- `.domaine k` d'une fonction qui cite des morceaux : « Je n'ai pas su lire cette expression ».
+- Ceux de la phase 0 : `sur N`, `avec x > 0`, `a = 1 pour x < 2 ; 2 sinon`, `.limite g en 2`.

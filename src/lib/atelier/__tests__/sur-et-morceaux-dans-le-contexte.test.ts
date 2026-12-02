@@ -412,6 +412,51 @@ describe('C6-N7, C6-E4 — une ligne qui définit', () => {
 	});
 });
 
+describe('revue de la PR C6a', () => {
+	it('une fonction par morceaux réécrite dans une autre lettre : le contexte suit', () => {
+		const s = atelier(['g(t) = t pour t < 2 ; t^2 sinon', 'g(x) = x pour x < 2 ; x^2 sinon']);
+		const result = runInput(s, '.évaluer g en x=3');
+		expect(result.kind === 'commande' ? result.output : result.kind).toBe('g(3) = 9');
+	});
+	it('.évaluer : une fonction qui cite des morceaux, une fonction en attente', () => {
+		const citing = ['g(x) = x pour x < 2 ; x^2 sinon', 'k(x) = g(x)+1'];
+		const refusal =
+			"REFUS: k cite une fonction définie par morceaux : .évaluer ne l'étudie pas encore. Calcule ses images, par exemple k(3), ou son ensemble avec .domaine k.";
+		expect(inAtelier(citing, '.évaluer k en x=3')).toBe(refusal);
+		expect(inRegistry(citing, '.évaluer k en x=3')).toBe(refusal);
+		const waiting = ['g(x) = x pour x < k ; x^2 sinon'];
+		const awaited = "REFUS: g attend k : définis cette valeur d'abord (par exemple k = 2).";
+		expect(inAtelier(waiting, '.évaluer g en x=1')).toBe(awaited);
+		expect(inAtelier(waiting, '.évaluer g(x) en x=1')).toBe(awaited);
+		expect(inRegistry(waiting, '.évaluer g en x=1')).toBe(awaited);
+	});
+	it('un point suivi de « sur » : refusé, rien n’est créé', () => {
+		for (const line of ['A = (1;2) sur [0;1]', 'A = (1;2) pour x > 0']) {
+			const s = atelier();
+			const result = runInput(s, line);
+			expect(result.kind === 'refus' ? result.message : result.kind).toBe(
+				'Seule une fonction se définit sur un intervalle.'
+			);
+			expect(s.atelier.get('A')).toBeUndefined();
+		}
+	});
+	it('π dans le refus s’écrit π', () => {
+		const set = ['f(x) = x^2 sur [0;2]'];
+		expect(inAtelier(set, 'f(π)')).toBe(OUTSIDE('π', 'f', '[0 ; 2]'));
+		expect(inAtelier(set, 'f(π)')).not.toContain('pi');
+	});
+	it('une grandeur en argument : le refus de l’unité, pas celui de l’ensemble', () => {
+		const set = ['f(x) = x^2 sur [0;2]', 'd = 3 km'];
+		expect(inAtelier(set, 'f(d)')).not.toContain("n'est pas dans l'ensemble");
+	});
+	it('« si » : seulement dans une fonction ; s·i reste un produit dans une valeur', () => {
+		const s = atelier(['s = 2', 'i = 3']);
+		expect(runInput(s, 'b = si > 4').kind).not.toBe('refus');
+		const sequence = runInput(atelier(), 'u(n) = n si n > 0');
+		expect(sequence.kind === 'refus' ? sequence.message : '').not.toContain('Écris « pour »');
+	});
+});
+
 describe('garde — ce qui est sorti de calcul.ts', () => {
 	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
 	it.each([
