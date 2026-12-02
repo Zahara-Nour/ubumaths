@@ -8,7 +8,9 @@
  * @module stores/grapheur
  */
 
-import { parseFunction } from '#lib/grapheur/evaluator.ts';
+import { createEvaluator, parseFunction } from '#lib/grapheur/evaluator.ts';
+import { fitToCurves, type CurveEvaluator } from '#lib/grapheur/gestes-fenetre.ts';
+import { isInsideRestriction } from '#lib/grapheur/restriction.ts';
 import { DEFAULT_VIEWPORT, panViewport, zoomViewport } from '#lib/grapheur/viewport.ts';
 import { getNextSlot } from '#lib/grapheur/colors.ts';
 import type {
@@ -26,13 +28,18 @@ import type {
 import {
 	DEFAULT_PARAMETER_MAX,
 	DEFAULT_PARAMETER_MIN,
+	isCobwebEnabled,
+	isExplicitFunction,
+	isScatter,
 	isSequence,
 	nextParameterName,
 	RESERVED_PARAMETER_NAMES
 } from '#lib/grapheur/types.ts';
 import {
+	computeSequenceTerms,
 	DEFAULT_COBWEB_STEPS,
 	nextSequenceName,
+	toComputeSpec,
 	parseSequence,
 	DEFAULT_FIRST_TERM_MIN,
 	DEFAULT_FIRST_TERM_MAX
@@ -610,6 +617,39 @@ class GrapheurStore {
 	 */
 	resetViewport(): void {
 		this.viewport = { ...DEFAULT_VIEWPORT };
+	}
+
+	/**
+	 * « Ajuster » : garde les abscisses et choisit les ordonnées qui montrent les
+	 * courbes, les nuages et les suites (en rangs) visibles (`fitToCurves`).
+	 *
+	 * @returns `false` si rien de visible n'a de point dans ces abscisses : la vue ne change pas
+	 */
+	fitViewport(): boolean {
+		const curves: CurveEvaluator[] = [];
+		const points: Point[] = [];
+		for (const plot of this.visibleFunctions) {
+			if (isExplicitFunction(plot) && plot.ast) {
+				const evaluate = createEvaluator(plot.ast, this.parameterBindings);
+				const restriction = plot.restriction;
+				curves.push((x) => (isInsideRestriction(restriction, x) ? evaluate(x) : null));
+			} else if (isScatter(plot)) {
+				const count = Math.min(plot.xs.length, plot.ys.length);
+				for (let i = 0; i < count; i++) points.push({ x: plot.xs[i], y: plot.ys[i] });
+			} else if (isSequence(plot) && !isCobwebEnabled(plot)) {
+				// Les termes aux rangs de la fenêtre. L'escalier vit dans le plan
+				// (uₙ ; uₙ₊₁), où les abscisses ne sont pas des rangs : il n'est pas cadré.
+				const spec = toComputeSpec(plot, this.parameterBindings);
+				if (!spec) continue;
+				for (const term of computeSequenceTerms(spec, Math.floor(this.viewport.xMax))) {
+					points.push({ x: term.n, y: term.value });
+				}
+			}
+		}
+		const fitted = fitToCurves(this.viewport, curves, points);
+		if (!fitted) return false;
+		this.viewport = fitted;
+		return true;
 	}
 
 	/**

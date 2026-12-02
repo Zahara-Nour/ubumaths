@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V177 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V178 · L143 · M60 · C44 · D46 · T38 · E97
 
 ## Écarts
 
@@ -412,3 +412,4 @@ Derniers numéros : V177 · L143 · M60 · C44 · D46 · T38 · E97
 - V175 · bug visible · mathAST · en degrés (contexte de calcul angleUnit: 'deg', calculatrice), « tan(90) » est répondu tan(π/2) au lieu d'être refusé (attendu : un refus, tan n'est pas définie en 90° ; K0-E1 l'attendait) ; même famille que V168 (relevé à K1, chantier calculatrice, 2026-12-02) · preuve : à la main · à faire
 - V176 · bug visible · Atelier (suites) · une suite explicite dont la carte est réglée au rang 3 (u(n) = 2n+1, premier rang 3) répond quand même « u(1) » = 3, alors qu'une suite récurrente réglée de même refuse (« u(1) n'existe pas : la suite commence au rang 3. ») : les deux devraient refuser pareil (vu à la sonde de la PR C5, #3613, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V177 · bug visible · Atelier (suites) · taper « u = 3 » alors que u est une suite récurrente change sa relation en u(n+1) = 3 sans rien dire : la suite de l'élève est perdue sur une faute de frappe, là où une phrase de refus ou de confirmation est attendue (vu à la sonde de la PR C5, #3613, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
+- V178 · bug visible · grapheur · sur une courbe dense, les marques de l'analyse couvrent les courbes : six étiquettes d'asymptotes sur tan x entre −10 et 10, des dizaines de zéros et d'extremums marqués sur x sin x entre −100 et 100 ou sin(1/x) ; NumWorks n'en montre aucune (banc /dev/banc-trace, K5 de la calculatrice) · preuve : à la main · en attente de David (plafonner les marques ?)

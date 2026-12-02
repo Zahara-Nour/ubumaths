@@ -19,6 +19,8 @@
  * - --quiet or -q: Show only result
  */
 
+import { piecewiseEquationOf, solveOnPieces } from '../core/piecewise-solve';
+import { piecewiseCommandMessage } from '../core/context-pieces';
 import { BaseCommand, type OptionDefinition } from './base-command';
 import type { CommandContext, CommandResult, ErrorCode } from '../types';
 import { toCustom } from '../../custom-generator';
@@ -999,6 +1001,10 @@ export class SolveCommand extends BaseCommand {
 		// `sqrt(x)<-1` répondait « Je n'ai pas su lire » (2026-10-08).
 		const expression = reading.args.expression.replace(/<-/g, '< -');
 
+		// Une fonction par morceaux de l'appelant : morceau par morceau, ou le refus (PR C6a)
+		const onPieces = this.solveOnPiecewise(expression, reading.args.interval, ctx);
+		if (onPieces !== null) return onPieces;
+
 		// Parse the expression with state-aware parser options
 		const parserOptions = ctx.evalState
 			? { evalState: ctx.evalState, expandFunctions: true }
@@ -1123,6 +1129,38 @@ export class SolveCommand extends BaseCommand {
 		return this.refusedForParameter(solved, relation, chosen.variable, ctx, {
 			inInterval: reading.args.interval !== null
 		});
+	}
+
+	/**
+	 * `.résoudre f(x) = 4` quand f est par morceaux chez l'appelant : la réponse,
+	 * morceau par morceau (`piecewise-solve.ts`), ou le refus de ce qui ne se résout
+	 * pas ainsi ; `null` : la ligne ne cite aucune fonction par morceaux.
+	 */
+	private solveOnPiecewise(
+		expression: string,
+		interval: string | null,
+		ctx: CommandContext
+	): CommandResult | null {
+		const piecewise = ctx.evalState?.piecewise;
+		if (piecewise === undefined) return null;
+		const label = keywordCommandLabel('solve');
+		const typed = interval === null ? expression : `${expression} dans ${interval}`;
+		const equation = piecewiseEquationOf(piecewise, typed, label);
+		if (equation.kind === 'none') return null;
+		const refused = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: EQUATION_UNSOLVED, message }
+		});
+		if (equation.kind === 'refusal') return refused(equation.message);
+		const pieces = piecewise.get(equation.name)?.pieces;
+		const tree = parse(expression, { evalState: ctx.evalState }).ast;
+		if (pieces === undefined || tree === undefined) {
+			return refused(piecewiseCommandMessage({ name: equation.name, itself: true }, label));
+		}
+		const solved = solveOnPieces(tree, equation, pieces, EQUATION_UNSOLVED_MESSAGE);
+		if (!solved.ok) return refused(solved.message);
+		return { success: true, output: solved.solved.text, latex: solved.solved.latex };
 	}
 
 	/**

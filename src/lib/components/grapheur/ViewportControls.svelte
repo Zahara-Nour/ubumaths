@@ -22,6 +22,7 @@
 		ZoomIn,
 		ZoomOut,
 		House,
+		UnfoldVertical,
 		Grid3x3,
 		Maximize2,
 		Minimize2,
@@ -29,6 +30,7 @@
 		ChevronRight
 	} from '@lucide/svelte';
 	import ExportButton from './ExportButton.svelte';
+	import { toaster } from '#lib/stores/toaster.svelte.ts';
 
 	// Props
 	let {
@@ -118,6 +120,15 @@
 	}
 
 	/**
+	 * « Ajuster » : mêmes abscisses, ordonnées qui montrent les courbes.
+	 */
+	function handleFit(): void {
+		if (!grapheurStore.fitViewport()) {
+			toaster.info('Aucune courbe à cadrer entre ces abscisses.');
+		}
+	}
+
+	/**
 	 * Toggle grid visibility
 	 */
 	function handleToggleGrid(): void {
@@ -125,7 +136,7 @@
 	}
 </script>
 
-<div class="viewport-controls flex gap-2">
+<div class="viewport-controls flex gap-1 sm:gap-2">
 	{#if !collapsed}
 		<Button
 			variant="outline"
@@ -156,6 +167,15 @@
 		>
 			<!-- La maison, comme ailleurs : la flèche ⤢ se lisait « plein écran » -->
 			<House class="h-4 w-4" />
+		</Button>
+		<Button
+			variant="outline"
+			size="icon"
+			onclick={handleFit}
+			title="Ajuster : cadrer les courbes en hauteur"
+			aria-label="Ajuster"
+		>
+			<UnfoldVertical class="h-4 w-4" />
 		</Button>
 
 		<Button

@@ -58,6 +58,12 @@
 				'Banc de contrôle des cadres autour d’une formule, à chaque mise à jour de MathLive.'
 		},
 		{
+			href: '/dev/banc-trace',
+			title: 'Banc des courbes difficiles',
+			description:
+				'Notre tracé à côté de celui du simulateur NumWorks : sin(1/x), ln x, √x, tan x, morceaux…'
+		},
+		{
 			href: '/dev/polices',
 			title: 'Polices des formules',
 			description: 'Comparaison des polices de rendu, et PDF de démonstration du corrigé.'

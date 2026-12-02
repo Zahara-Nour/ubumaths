@@ -137,6 +137,8 @@ import { tidy } from '../../tidy';
 // faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
+import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
+import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import { namedDerivative } from '../core/derivative-name';
 import {
 	conditionsLeft,
@@ -553,7 +555,9 @@ export class WebReplEngine {
 			mode: own.mode,
 			// Les récurrences de l'appelant, et le premier rang de ses suites (PR C5)
 			recurrences: new Map(context.recurrences),
-			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks })
+			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks }),
+			// Les fonctions par morceaux : `.solve` les résout morceau par morceau (PR C6a)
+			...(context.piecewise !== undefined && { piecewise: context.piecewise })
 		};
 		try {
 			return run();
@@ -707,6 +711,17 @@ export class WebReplEngine {
 		// Handle dot-commands
 		if (trimmedInput.startsWith('.')) {
 			return this.executeCommand(trimmedInput);
+		}
+
+		// Une fonction par morceaux en attente d'une valeur : dit ce qu'elle attend (PR C6a)
+		if (this.context?.piecewise !== undefined) {
+			const waiting = pendingPiecewiseRefusal(this.context, trimmedInput);
+			if (waiting !== null) return refusedResult(waiting);
+		}
+		// `f(5)` avec f sur [0 ; 2] : hors de l'ensemble de la fonction, pas d'image (PR C6a)
+		if (this.context?.sets !== undefined) {
+			const outside = outsideSetRefusal(setLookupOf(this.context), trimmedInput);
+			if (outside !== null) return refusedResult(outside);
 		}
 
 		// Check for inline assignment syntax: "x := 5" or "x <- 5"
@@ -921,7 +936,12 @@ export class WebReplEngine {
 			};
 		}
 		if (read?.reads === 'unreadable') return refusedResult(UNREADABLE_ARGUMENT);
+		if (read?.reads === 'answer') return { success: true, output: read.text };
 		if (read !== null) {
+			// `.domain f(x+1)` : le domaine, croisé avec l'ensemble des fonctions citées (Q-C6-2)
+			if (command.name === 'domain' && read.study !== null) {
+				this.evalState.studiedSet = read.study.domain;
+			}
 			const executed = this.executeReadCommand(command, cmdName, read.text);
 			// Un refus qui propose une commande la cite telle que tapée : `.évaluer f en …`,
 			// pas `.évaluer ax en …`

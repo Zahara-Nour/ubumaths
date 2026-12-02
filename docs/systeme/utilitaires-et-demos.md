@@ -17,6 +17,7 @@ couvre:
   - 'src/lib/block-catalog/**'
   - 'src/lib/components/block-catalog/**'
   - 'src/routes/(protected)/dev/cadres/+page.svelte'
+  - 'src/routes/(protected)/dev/banc-trace/*.svelte'
   - 'src/routes/(protected)/dev/structure/+page.svelte'
   - 'src/routes/(protected)/dev/structure/*.svelte'
   - 'src/routes/(protected)/dev/structure/*.ts'
@@ -175,6 +176,7 @@ sont de vraies pages.
 - `/aide-ecriture/blocs` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture` · Contenu : Catalogue des blocs spéciaux d'ubumark : une carte par bloc (`BLOCK_CATALOG`) · Statut : Aide à l'écriture
 - `/aide-ecriture/blocs/<bloc>` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture/blocs` · Contenu : Fiche d'un bloc : réglages, exemples à copier, erreurs fréquentes, zone « Essayer » · Statut : Aide à l'écriture
 - `/dev/cadres` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Cadres arrondis autour d'une formule : `\htmlStyle` (`colorLatex`) contre `\enclose{roundedbox}` · Statut : Mise au point, gardée
+- `/dev/banc-trace` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Banc des courbes difficiles : notre tracé en direct à côté des captures du simulateur NumWorks, même fenêtre (voir [grapheur.md](grapheur.md#banc-des-courbes-difficiles)) · Statut : Mise au point, gardée
 - `/dev/polices` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Bascule des polices de formules KaTeX ↔ Shantell ↔ Luciole Math (`mathlive-fonts.ts`) · Statut : Mise au point, gardée
 - `/dev/polices/luciole` — Servie à : admin (`/dev`) · Liens entrants : `/dev`, `/dev/polices` · Contenu : Essai « Lecture facilitée » : consignes en Luciole, formules en Luciole Math (écran en MathML, PDF Typst) · Statut : **Chantier vivant**
 - `/dev/structure` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : « Structure d'une expression » au survol (`#lib/mathAST/structure/index.ts`) · Statut : **Chantier vivant**
