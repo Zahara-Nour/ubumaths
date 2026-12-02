@@ -8,15 +8,15 @@
 _Mis à jour le 2026-12-02, après #3620 (K5, tracé, mergée)._
 
 - **État** : K0 à K5 et #3615 mergées. Aucun worktree ouvert. Écart V178 au registre.
-- **Prochaine action** : le téléphone à l'horizontale (worktree neuf) ; puis K6 (division
-  euclidienne, facteurs premiers), ou K7 (noms au lycée) si C4 de `registre-reference` est mergée.
-- **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3, **zoom à deux doigts**) ; avis sur les choix K4 (fréquences décimales,
-  pas %) ; V178 : plafonner les marques d'analyse sur une courbe dense ? Recos données le
-  2026-12-02 (sans réponse) : essai téléphone groupé avec l'horizontale ; K4 garder le décimal ;
-  V178 = au-delà de 3 étiquettes d'asymptotes, pointillés seuls (étiquette au survol), au-delà
-  d'une douzaine de zéros/extremums par courbe, pas de marque au repos (aimant et clic gardés) ;
-  ordre : horizontale, V178 (petite PR), K6.
+- **Prochaine action** : le téléphone à l'horizontale (worktree neuf
+  `ubumaths-wt-calculatrice-horizontale`), lien `pnpm lien` à David pour l'essai groupé ; puis
+  V178 ; puis K6 (ou K7 si C4 de `registre-reference` est mergée).
+- **Tranché par David (« je te suis », 2026-12-02)** : essai téléphone groupé avec
+  l'horizontale (serveur de la branche + `pnpm lien`) ; K4 garde les fréquences décimales, sans % ;
+  V178 = au-delà de 3 étiquettes d'asymptotes dans la fenêtre, pointillés seuls (étiquette au
+  survol) ; au-delà de 12 zéros/extremums par courbe, pas de marque au repos (aimant et clic
+  gardés) ; ordre : horizontale, puis V178 (petite PR, touche l'atelier), puis K6.
+- **En attente de David** : l'essai sur le vrai téléphone, quand le lien de l'horizontale sera prêt.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
   Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port). Pour K7 à K9 : C6a (#3619)
