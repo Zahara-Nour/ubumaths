@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; C3 codée sur sa branche (revue Opus en cours, PR à ouvrir)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) et C3 (#3607 : valeurs et fonctions sur une ligne de calcul) mergées ; prochaine : C4
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3604 (C2) ; C3 codée sur sa branche, revue en cours._
+_Mis à jour le 2026-12-02, après #3607 (C3)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,17 +21,16 @@ _Mis à jour le 2026-12-02, après #3604 (C2) ; C3 codée sur sa branche, revue 
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul** : CODÉE et
-  commitée sur la branche (3 commits + ce journal, PAS ENCORE POUSSÉS, pas de PR ouverte). Reste,
-  dans l'ordre : (1) lire le rapport de la revue `code-reviewer` Opus lancée en tâche de fond le
-  2026-12-02 (si la session a été vidée avant son retour : la RELANCER, brief = diff
-  `origin/main -- src`, sonde avant/après) et corriger ; (2) supprimer les sondes laissées par
-  la revue si elles traînent (`src/lib/atelier/__tests__/zz-sonde*.test.ts`, non suivies, à
-  elle) ; (3) TOUTE la suite serveur, `check:incremental`, `lint:fast`, `types:cliquet`,
-  `docs:check-a-jour --depuis origin/main` ; (4) compléter la section « PR C3 » (revue), un seul
-  push, PR, `pnpm pr:merger <n>` ; (5) après merge : bloc à jour, « Bon moment pour /clear ».
-  Détail : section « PR C3 — valeurs et fonctions sur une ligne de calcul » en fin de journal.
-  **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR C4 — valeurs et fonctions dans les commandes, et les boutons des
+  cartes** (ligne C4 du tableau du découpage de l'étape C) : nouveau worktree
+  `ubumaths-wt-registre-reference-c4`, sonde, PHASE 0 à écrire et à faire valider. Y poser
+  **Q-C3-3** (ci-dessous) avec les refus « en attente », et l'expression logique
+  `f(2) > 1 && 2 > 1` qui ne refuse pas un objet en attente (revue de C3, antérieur).
+  **C3 mergée (#3607)**, pas en prod (aucun `deploy:prod` demandé).
+- **État après C3** : le registre remplace lui-même les appels d'une LIGNE DE CALCUL d'après le
+  contexte (`withContextCalls`, `mathAST/cli/core/context-calls.ts`) : dérivées, objets en
+  attente d'une valeur (`context.pending`), appel à lettre libre, `u_3` lu `u(3)` ;
+  `parameterizedLine` retirée de `calcul.ts`. Les commandes ne passent pas par là (C4).
 - **État après C2** : UNE lecture d'une ligne qui définit (`readDefinitionLine`,
   `mathAST/cli/core/definition-line.ts`) et UN rangement en deux temps (`planDefinition`,
   `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
@@ -60,12 +59,12 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : **Q-C3-3 à REPOSER** — sa réponse « ok pour a » reposait sur une
-  phrase fausse de ma part (« les commandes répondent déjà ainsi » : non, `.dériver p` répond q).
-  Non codée : `p(2)` répond encore `2q + 1`. Lui dire le fait et proposer de la trancher en C4,
-  avec les refus « en attente ». **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** :
-  Q-C3-1 (a), Q-C3-2 (a). Lui dire aussi les listes « Changé sans demande » et « Vus, non
-  touchés » de la section PR C3.
+- **En attente de David** : **Q-C3-3, à trancher en phase 0 de C4** (David : « ok je te
+  suis », 2026-12-02, sur le report en C4) — `p(x) = q(x) + 1` sans q : `p(2)` répond encore
+  `2q + 1` ; `.dériver p` répond q (ma phrase « les commandes répondent déjà ainsi » était
+  fausse). **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** : Q-C3-1 (a), Q-C3-2 (a).
+  Les listes « Changé sans demande » et « Vus, non touchés » de la section PR C3 lui ont été
+  dites le 2026-12-02, après le merge.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
   NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
   l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
@@ -150,7 +149,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c3`, `feat/registre-reference-c3`.
+- **Worktree / branche** : aucun (celui de C3 retiré au merge) ; C4 : à créer.
 
 ---
 
