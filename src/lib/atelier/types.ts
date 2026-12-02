@@ -418,7 +418,10 @@ export function awaitsFunction(object: AtelierObject): boolean {
 			: ['n'];
 	return missing.some((m) =>
 		letters.some((letter) =>
-			new RegExp(`(?<![A-Za-z_\\\\])${m.name}\\s*\\(\\s*${letter}\\s*\\)`).test(object.definition)
+			// `q(x)`, et l'écriture du champ : `q\\left(x\\right)`
+			new RegExp(
+				`(?<![A-Za-z_\\\\])${m.name}\\s*(?:\\\\left)?\\(\\s*${letter}\\s*(?:\\\\right)?\\)`
+			).test(object.definition)
 		)
 	);
 }

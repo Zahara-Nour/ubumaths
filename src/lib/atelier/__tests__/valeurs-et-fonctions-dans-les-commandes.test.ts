@@ -299,6 +299,48 @@ describe('C4-N5 — le bouton répond comme la commande', () => {
 	});
 });
 
+describe('revue Opus de C4', () => {
+	it('.réciproque refuse aussi dans pnpm math (objet en attente, en erreur)', () => {
+		expect(inTerminal(['f(x) = a x'], '.réciproque f')).toBe(DEPENDS_ON_A);
+		expect(inTerminal(['p(x) = q(x) + 1'], '.réciproque p')).toContain('En attente de « q »');
+		expect(inTerminal(['f(x) = f(x) + 1'], '.réciproque f')).toContain('mal définie');
+	});
+	it('.réciproque d’une valeur en attente : le refus de nature, pas « dépend de b »', () => {
+		expect(inAtelier(['c = b + 1'], '.réciproque c')).toContain('Seule une fonction');
+	});
+	it('`dans` un intervalle qui cite une valeur', () => {
+		const setup = ['a = 2', 'f(x) = x^2', 'b = 3'];
+		expect(inAtelier(setup, '.résoudre x^2 = 9 dans [a ; +\\infty[')).toBe(
+			'S = \\left\\{ 3 \\right\\}'
+		);
+		expect(inAtelier(setup, '.résoudre x^2 > 1 dans ]-a ; a[')).toContain(']1 ; 2[');
+		expect(inAtelier(setup, '.variations x^2 dans [0 ; a]')).toContain('2 x');
+		expect(inAtelier(setup, '.variations f dans [-b ; b]')).toContain('2 x');
+		expect(inTerminal(setup, '.résoudre x^2 = 9 dans [a ; +inf[')).toContain('S = {3}');
+	});
+	it('Q-C4-1 dans l’écriture du champ (MathLive)', () => {
+		const setup = ['p\\left(x\\right)=q\\left(x\\right)+1'];
+		const AWAITS = "REFUS: En attente de « q », qui n'est pas encore défini.";
+		expect(inAtelier(setup, 'p\\left(2\\right)')).toBe(AWAITS);
+		expect(inAtelier(setup, '.dériver p')).toBe(AWAITS);
+		expect(inAtelier(setup, '.résoudre p(x) = 0')).toBe(AWAITS);
+	});
+	it('.équivalent X === Y qui cite un nom', () => {
+		const setup = ['a = 2', 'f(x) = x^2'];
+		expect(inAtelier(setup, '.équivalent f(x+a) === x^2+4x+4')).toContain('Equivalent: true');
+		expect(inTerminal(setup, '.équivalent f(x+a) === x^2+4x+4')).toContain('Equivalent: true');
+	});
+	it('.limite en un point qui cite une fonction, dans pnpm math', () => {
+		expect(inTerminal(['a = 2', 'f(x) = x+1'], '.limite 1/x en f(a)')).toContain('= 1/3');
+		expect(inTerminal(['a = 2', 'k(x) = 1/x'], '.limite k en a à droite')).toContain('1/2');
+	});
+	it('un terme indicé dans une commande, dans pnpm math', () => {
+		expect(inTerminal(['u(n) = a n'], '.simplifier u_3')).toContain('3a');
+		expect(inTerminal(['f(x) = a x'], '.simplifier f_2')).toContain('2a');
+		expect(inTerminal(['u(n) = 2n+1'], '.simplifier u_3')).toContain('7');
+	});
+});
+
 describe('garde — le remplacement des commandes a quitté calcul.ts et pnpm math', () => {
 	const calcul = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
 	const session = readFileSync(new URL('../../math-terminal/session.ts', import.meta.url), 'utf8');

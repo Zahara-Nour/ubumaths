@@ -109,6 +109,16 @@ const EXPRESSION_COMMANDS: ReadonlySet<string> = new Set([
 	'variations'
 ]);
 
+/** Les commandes d'écriture, qui montrent un terme indicé (`u_3`) tel que tapé. */
+const WRITING_COMMANDS: ReadonlySet<string> = new Set([
+	'custom',
+	'hash',
+	'latex',
+	'normal',
+	'parse',
+	'tree'
+]);
+
 export const MIXED_LETTERS_NOTE = 'Fonctions écrites avec des lettres différentes : calcul en x.';
 
 // =============================================================================
@@ -140,19 +150,27 @@ export function refusedObjectIn(typed: string, context: CalculationContext): str
  * Une fonction ou une suite citée par un terme indicé (`u_n`, `u_3`, `u_{n+1}`),
  * quand ce terme n'est pas lui-même un objet (`u_3 = 5` posé à part).
  */
-function citesTerm(typed: string, name: string, context: CalculationContext): boolean {
+function citesTerm(
+	typed: string,
+	name: string,
+	context: CalculationContext,
+	/** Seulement un rang écrit en chiffres (`u_3`), que le registre lit lui-même `u(3)`. */
+	numbered = false
+): boolean {
 	const term = new RegExp(`(?<![A-Za-z_\\\\])${escaped(name)}_(\\{[^}]*\\}|[A-Za-z0-9])`, 'g');
 	for (const match of typed.matchAll(term)) {
 		const index = match[1].replace(/[{}]/g, '');
+		if (numbered && !/^\d+$/.test(index)) continue;
 		if (!context.names.has(`${name}_${index}`)) return true;
 	}
 	return false;
 }
 
 /** Les lettres qu'attendent les objets en attente cités par le texte. */
-function awaitedIn(typed: string, context: CalculationContext): string[] {
+function awaitedIn(typed: string, context: CalculationContext, functionsOnly = false): string[] {
 	const letters: string[] = [];
 	for (const [name, awaited] of context.pending?.awaited ?? []) {
+		if (functionsOnly && context.pending?.values.has(name) === true) continue;
 		if (!citesName(typed, name) && !citesTerm(typed, name, context)) continue;
 		for (const letter of awaited) if (!letters.includes(letter)) letters.push(letter);
 	}
@@ -170,7 +188,8 @@ export function awaitedRefusalIn(
 	context: CalculationContext
 ): string | null {
 	if (!PARAMETER_BLOCKED.has(command)) return null;
-	const awaited = awaitedIn(typed, context);
+	// `.reciprocal c` d'une VALEUR : le refus de nature (« Seule une fonction… ») est celui de la commande
+	const awaited = awaitedIn(typed, context, command === 'reciprocal');
 	return awaited.length === 0 ? null : dependsOnMessage(awaited);
 }
 
@@ -206,8 +225,25 @@ function renamed(ast: MathNode, from: string, to: string): MathNode {
  *
  * `null` : une dérivée qui ne se calcule pas.
  */
-function namesReplaced(typed: MathNode, context: CalculationContext): MathNode | null {
-	const ast = indexedTermsAsCalls(typed, context);
+function namesReplaced(
+	typed: MathNode,
+	context: CalculationContext,
+	terms: boolean
+): MathNode | null {
+	// Une commande d'écriture montre `u_3` tel que tapé
+	const ast = terms ? indexedTermsAsCalls(typed, context) : typed;
+	// `u_n`, `u_{n+1}` : le nom sous un indice n'est pas un nom à remplacer (les rangs
+	// d'une suite sont lus par l'appelant ou par la commande, PR C5)
+	const indexed = new Set<MathNode>();
+	transformAST(ast, {
+		enterSubscript: (subscript) => {
+			mapNode(subscript, (node) => {
+				if (isVariable(node)) indexed.add(node);
+				return node;
+			});
+			return 'skip';
+		}
+	});
 	const pendingFunctions = context.pending?.functions ?? {};
 	let underivable = false;
 	const definitionOf = (name: string): FunctionDefinition | undefined => {
@@ -216,6 +252,7 @@ function namesReplaced(typed: MathNode, context: CalculationContext): MathNode |
 	};
 	const replaced = mapNode(ast, (node) => {
 		if (isVariable(node)) {
+			if (indexed.has(node)) return node;
 			const value = context.values.get(node.name) ?? context.pending?.values.get(node.name);
 			if (value !== undefined) return value;
 			return definitionOf(node.name)?.expression ?? node;
@@ -250,7 +287,12 @@ function namesReplaced(typed: MathNode, context: CalculationContext): MathNode |
  * contexte remplacés, en texte. Telle quelle quand elle ne cite rien du
  * contexte ; `null` quand elle cite un objet mais ne se lit pas.
  */
-export function contextExpression(text: string, context: CalculationContext): string | null {
+export function contextExpression(
+	text: string,
+	context: CalculationContext,
+	/** `u_3` lu comme le terme `u(3)` ; `false` pour une commande d'écriture. */
+	terms = true
+): string | null {
 	if (text.trim() === '') return text;
 	const names = [
 		...context.values.keys(),
@@ -258,10 +300,19 @@ export function contextExpression(text: string, context: CalculationContext): st
 		...(context.pending?.values.keys() ?? []),
 		...Object.keys(context.pending?.functions ?? {})
 	];
-	if (!names.some((name) => citesName(text, name))) return text;
+	const functions = [
+		...Object.keys(context.functions),
+		...Object.keys(context.pending?.functions ?? {})
+	];
+	if (
+		!names.some((name) => citesName(text, name)) &&
+		!(terms && functions.some((name) => citesTerm(text, name, context, true)))
+	) {
+		return text;
+	}
 	const ast = parsed(text, context);
 	if (ast === undefined) return null;
-	const replaced = namesReplaced(ast, context);
+	const replaced = namesReplaced(ast, context, terms);
 	return replaced === null ? null : toCustom(replaced);
 }
 
@@ -333,6 +384,20 @@ function refusal(message: string, code: ErrorCode = OBJECT_REFUSED): ContextArgu
 	return { reads: 'refusal', message, code };
 }
 
+/**
+ * Un texte qui n'est pas une expression — le point d'une limite (`0 à droite`,
+ * `x=0+`), un intervalle (`[a ; +∞[`) — où les valeurs posées sont remplacées mot
+ * à mot. La valeur n'est réduite que si son nom est cité.
+ */
+function posedValuesIn(text: string, context: CalculationContext): string {
+	let result = text;
+	for (const [name, value] of context.values) {
+		const alone = new RegExp(`(?<![A-Za-zÀ-ÿ_\\\\])${escaped(name)}(?![A-Za-zÀ-ÿ_0-9]|\\s*=)`, 'g');
+		if (alone.test(result)) result = result.replace(alone, () => `(${posedValueText(value)})`);
+	}
+	return result;
+}
+
 /** `.limite EXPR en POINT` : l'expression et le point, chacun remplacé. */
 function limitArgument(typed: string, context: CalculationContext): ContextArgument {
 	const unchanged: ContextArgument = {
@@ -349,12 +414,15 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 	if (!line.ok) return unchanged;
 	const expression = contextExpression(line.expression, context);
 	if (expression === null) return { reads: 'unreadable' };
-	// Le point porte des mots (`à droite`, `x=0+`) : seules les valeurs posées y sont remplacées
-	let point = line.point;
-	for (const [name, value] of context.values) {
-		const alone = new RegExp(`(?<![A-Za-zÀ-ÿ_\\\\])${escaped(name)}(?![A-Za-zÀ-ÿ_0-9]|\\s*=)`, 'g');
-		point = point.replace(alone, `(${posedValueText(value)})`);
-	}
+	// Le point : une expression (`f(a)`, `x=a`), sinon un texte à mots (`a à droite`, `a+`)
+	const side = /\s+[àaÀA]\s+(?:droite|gauche)\s*$/i.exec(line.point);
+	const place = side === null ? line.point : line.point.slice(0, side.index);
+	const calls = [
+		...Object.keys(context.functions),
+		...Object.keys(context.pending?.functions ?? {})
+	].some((name) => citesName(place, name));
+	const read = calls ? contextExpression(place, context) : null;
+	const point = (read ?? posedValuesIn(place, context)) + (side === null ? '' : side[0]);
 	// Une fonction ou une suite citée seule garde son nom : la commande la lit elle-même (L6)
 	const bare = typedFunctionName(line.expression);
 	const kept = bare !== null && bare.order === 0 && context.names.has(bare.name);
@@ -396,12 +464,15 @@ export function withContextArgument(
 		derivative: null,
 		letter: null
 	};
-	if (!EXPRESSION_COMMANDS.has(command) || typed.trim() === '') return unchanged;
+	// `.reciprocal` lit un NOM de fonction : rien n'y est remplacé, mais les refus valent
+	const reads = EXPRESSION_COMMANDS.has(command);
+	if ((!reads && command !== 'reciprocal') || typed.trim() === '') return unchanged;
 
 	const refused = refusedObjectIn(typed, context);
 	if (refused !== null) return refusal(refused);
 	const awaited = awaitedRefusalIn(command, typed, context);
 	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
+	if (!reads) return unchanged;
 
 	if (options?.keepSequences === true) {
 		const sequence = Object.entries(context.functions).some(
@@ -416,7 +487,7 @@ export function withContextArgument(
 
 	const prepare = options?.prepare ?? ((text: string) => text);
 	if (!isKeywordCommand(command)) {
-		const text = contextExpression(prepare(typed), context);
+		const text = contextExpression(prepare(typed), context, !WRITING_COMMANDS.has(command));
 		return text === null ? { reads: 'unreadable' } : { ...unchanged, text };
 	}
 
@@ -454,11 +525,21 @@ export function withContextArgument(
 	// Chaque partie, les noms remplacés — jamais la variable ni la lettre après `en`
 	const part = (text: string | null): string | null | undefined =>
 		text === null ? null : (contextExpression(prepare(text), context) ?? undefined);
-	const expression = part(typedArgs.expression);
+	// `.equiv X === Y` : les deux membres, chacun lu
+	const sides =
+		command === 'equiv' && typedArgs.other === null ? typedArgs.expression.split('===') : null;
+	const expression =
+		sides !== null && sides.length === 2
+			? sides.map((side) => part(side.trim())).some((side) => typeof side !== 'string')
+				? undefined
+				: sides.map((side) => part(side.trim())).join(' === ')
+			: part(typedArgs.expression);
 	const lower = part(typedArgs.bounds?.lower ?? null);
 	const upper = part(typedArgs.bounds?.upper ?? null);
 	const values = typedArgs.assignments.map((assignment) => part(assignment.value));
-	const interval = part(typedArgs.interval);
+	// Un intervalle (`[a ; +∞[`) n'est pas une expression : ses valeurs, mot à mot
+	const interval =
+		typedArgs.interval === null ? null : posedValuesIn(prepare(typedArgs.interval), context);
 	const other = part(typedArgs.other);
 	if (
 		[expression, lower, upper, interval, other, ...values].some((read) => read === undefined) ||
