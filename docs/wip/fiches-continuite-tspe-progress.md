@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, fiches rédigées et vérifiées, simulation OK (commit f1b79409dd, pas encore poussé)._
+_Mis à jour le 2026-12-02, fiches publiées en prod (brouillons), PR en cours._
 
-- **État** : 2 fiches rédigées (technique 12 ex. / 6 sections, applications 6 ex. / 5 sections), `assert_all` verts (72 + 82), `check:ubumark` 0, `fiche:verifier` 0 débord, pages relues ; simulation du script OK.
-- **Prochaine action** : relecture `code-reviewer` du script, puis `--publier` **sur accord de David**, `regen-depuis-base` (§ 2.6), ids dans la doc § 1, push + PR.
-- **En attente de David** : accord pour `--publier` (écrit en prod 18 exercices + 2 fiches brouillons).
-- **Pièges en cours** : noms de l'arbre en apostrophe droite ; `git add -f` des sources prend aussi les sorties (désindexer png/pdf/typ).
+- **État** : fiches en prod, brouillons : technique `cfc5339b` (12 ex.), applications `bdd6939a` (6 ex.) ; 18 exercices rangés, 18 versions ; regen depuis la base : 12 PDF compilés, 0 débord.
+- **Prochaine action** : PR du script, des sources, des outils et de la doc ; merge ; puis versement (journal archivé, chantier clos).
+- **En attente de David** : relecture des deux brouillons dans l'appli et publication.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-fiches-continuite-tspe` · `feat/fiches-continuite-tspe`.
 
 ## Décisions (David, 2026-12-02)
 
 - Grade `T_SPE`. Rangement dans l'arbre : branche Fonctions → notion **Continuité** (`923c4069`),
-  sous-notions existantes : continuité en un point (`27cfa383`), lecture graphique, valeurs
+  sous-notions existantes : continuité en un point (`27cfa383`), lecture graphique (archivée : T01 rangé
+  sous continuité en un point), valeurs
   intermédiaires (`5e07bbe6`), fonction réciproque (vide : hors programme), encadrement d'une solution.
   Suites récurrentes et dichotomie : notion Continuité seule.
 - `exercises.topic` (colonne encore lue) : « Continuité ».
@@ -46,3 +47,6 @@ Détail exercice par exercice : `data/fiches/continuite-tspe/CONVENTIONS.md` et 
   saut. Outils : `rendu-fiche.ts` lit `generic.txt` ; `debord.py` en-tête 180 pt (faux débord du
   filet du corrigé). Script `create-continuite-tspe.ts` : catégorie + notion des fiches, sous-notion
   des exercices, contenu en version 1.
+- 2026-12-02 : accord de David pour `--publier`. 1er essai refusé par la base (« lecture graphique »
+  archivée), tout défait, 0 reste vérifié ; T01 → continuité en un point, script filtre les archivés.
+  2e essai : fiches `cfc5339b-7d07-4324-bed8-c1a1d4bce8a0` et `bdd6939a-4f0e-4b66-8131-f24c5d8d1354`.

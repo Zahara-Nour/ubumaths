@@ -20,7 +20,8 @@
  * au titre composé calculé d'avance (`composedTitle`), affiché en simulation.
  *
  * Classement des exercices : le champ `subnotion` de chaque exercice du `plan.json`
- * (`continuite-point`, `lecture-graphique`, `valeurs-intermediaires`, `encadrement` ou null)
+ * (`continuite-point`, `valeurs-intermediaires`, `encadrement` ou null ; « lecture graphique »
+ * est archivée depuis le 2026-10-10 : la base refuse d'y ranger un contenu)
  * est résolu en nœud : sous-notions de « Continuité » lues par leur `name`, null → la notion
  * « Continuité » elle-même. Chaque exercice reçoit une ligne `exercise_classifications`
  * (rangement principal, position 0). La FK `exercise_classifications.exercise_id` est
@@ -141,14 +142,12 @@ const FICHES: FicheDef[] = [
 /** Valeur de `subnotion` dans plan.json → `name` de la sous-notion de « Continuité » */
 const SOUS_NOTIONS = {
 	'continuite-point': 'continuité en un point',
-	'lecture-graphique': 'lecture graphique',
 	'valeurs-intermediaires': 'valeurs intermédiaires',
 	encadrement: "encadrement d'une solution"
 } as const;
 type CleSousNotion = keyof typeof SOUS_NOTIONS;
 const CLES_SOUS_NOTIONS = [
 	'continuite-point',
-	'lecture-graphique',
 	'valeurs-intermediaires',
 	'encadrement'
 ] as const satisfies readonly CleSousNotion[];
@@ -321,16 +320,19 @@ async function main() {
 	const { data: notion, error: en } = await supabase
 		.from('classification_nodes')
 		.select('id, name, kind')
-		.eq('id', NOEUD_CONTINUITE);
+		.eq('id', NOEUD_CONTINUITE)
+		.is('archived_at', null);
 	if (en) throw new Error(`Lecture de l'arbre impossible : ${en.message}`);
 	if (notion?.length !== 1 || notion[0].kind !== 'notion')
-		throw new Error(`Nœud ${NOEUD_CONTINUITE} introuvable ou ce n'est pas une notion`);
+		throw new Error(`Nœud ${NOEUD_CONTINUITE} introuvable, archivé, ou ce n'est pas une notion`);
 	const nomNotion = notion[0].name;
 	const { data: enfants, error: ee } = await supabase
 		.from('classification_nodes')
 		.select('id, name, kind')
 		.eq('parent_id', NOEUD_CONTINUITE)
-		.eq('kind', 'subnotion');
+		.eq('kind', 'subnotion')
+		// Un nœud archivé refuse tout rangement : il est arrêté dès la simulation
+		.is('archived_at', null);
 	if (ee) throw new Error(`Lecture des sous-notions impossible : ${ee.message}`);
 	const noeudsSousNotions = new Map<CleSousNotion, string>();
 	for (const cleSn of CLES_SOUS_NOTIONS) {

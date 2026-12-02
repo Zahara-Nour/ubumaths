@@ -31,7 +31,7 @@ corrigés, `plan.json`), pas son contenu.
 
 ## Rangement (pour le script, pas dans les fichiers)
 
-Chaque exercice a un champ `subnotion` dans `plan.json` : `continuite-point`, `lecture-graphique`,
+Chaque exercice a un champ `subnotion` dans `plan.json` : `continuite-point`,
 `valeurs-intermediaires`, `encadrement` ou `null` (notion Continuité seule).
 
 ## Écriture

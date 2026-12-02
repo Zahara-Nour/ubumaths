@@ -91,8 +91,8 @@ vide — bloc `courbe` sans fonction —, expression à partir de deux images) �
 sources dans `data/fiches/eval-fonctions-affines-2nde/`. ⚠️ `sur [a ; b]` met des points aux bouts d'une droite : ne pas l'utiliser.
 
 Terminale spécialité : **« Continuité »** (2026-12-02, notion Continuité de la branche Fonctions) —
-technique (6 sections, 12 ex.) et applications (5 sections, 6 ex., dont 3 avec une variante
-`autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons à écrire en prod —
+technique `cfc5339b` (6 sections, 12 ex.) et applications `bdd6939a` (5 sections, 6 ex., dont 3
+avec une variante `autonomous` ; courbes et tableaux en blocs natifs, sans image), brouillons —
 `create-continuite-tspe.ts`, sources dans `data/fiches/continuite-tspe/` (`CONVENTIONS.md` compris).
 Premier script qui **range** fiches et exercices dans l'arbre (§ 2.5). La continuité sur un
 intervalle est admise (hors programme) ; dichotomie et prolongement en « Pour aller plus loin ».
@@ -211,7 +211,9 @@ pose la **catégorie** de chaque fiche et sa **notion** par `prepareClassificati
 « Continuité · Entraînement technique », `custom_title` faux), et range chaque exercice dans
 `exercise_classifications` (champ `subnotion` du `plan.json`, résolu par nom sous la notion ;
 `null` = la notion seule). Les noms de l'arbre s'écrivent avec l'apostrophe droite (« encadrement
-d'une solution ») : le script s'arrête en simulation si un nom n'est pas trouvé. Les scripts
+d'une solution ») : le script s'arrête en simulation si un nom n'est pas trouvé. Un nœud
+**archivé** refuse tout rangement (« lecture graphique », archivée le 2026-10-10, est devenue une
+étiquette) : le script ne lit que les nœuds non archivés. Les scripts
 antérieurs ne rangent rien : les fiches restaient à ranger à la main.
 
 ### 2.6 Vérifier ce qui est en base

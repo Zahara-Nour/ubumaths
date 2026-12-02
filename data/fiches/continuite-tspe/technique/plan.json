@@ -12,7 +12,7 @@
     { "id": "S6", "title": "Suites définies par une relation de récurrence", "position": 6, "en": "Sequences defined by a recurrence relation" }
   ],
   "exercises": [
-    { "key": "T01", "section": "S1", "title": "Lire la continuité sur une courbe", "en_title": "Reading continuity from a graph", "category": "automatisme", "subnotion": "lecture-graphique" },
+    { "key": "T01", "section": "S1", "title": "Lire la continuité sur une courbe", "en_title": "Reading continuity from a graph", "category": "automatisme", "subnotion": "continuite-point" },
     { "key": "T02", "section": "S1", "title": "Fonction définie par morceaux : continue ou non ?", "en_title": "Piecewise-defined function: continuous or not?", "category": "automatisme", "subnotion": "continuite-point" },
     { "key": "T03", "section": "S1", "title": "Choisir le paramètre", "en_title": "Choosing the parameter", "category": "automatisme", "subnotion": "continuite-point" },
     { "key": "T04", "section": "S2", "title": "Vrai ou faux", "en_title": "True or false", "category": "automatisme", "subnotion": "continuite-point" },
