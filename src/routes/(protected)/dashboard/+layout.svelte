@@ -71,6 +71,7 @@
 	} from '#lib/utils/freezeDetection.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { bugReportsConfigStore } from '#lib/stores/bugReportsConfig.svelte.ts';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
 
 	import type { Snippet } from 'svelte';
 
@@ -490,6 +491,7 @@
 			id="contenu-principal"
 			tabindex="-1"
 			class="dashboard-content min-h-0 flex-1 overflow-y-auto bg-background focus:outline-none"
+			{@attach barreAuBord}
 		>
 			<!-- Notification Banner (sticky at top) -->
 			{#if !isFullWidthRoute}

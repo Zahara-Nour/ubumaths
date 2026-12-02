@@ -66,6 +66,7 @@
 	import ModalStackRenderer from '#lib/components/modals/ModalStackRenderer.svelte';
 	import MathKeyboardClose from '#lib/components/MathKeyboardClose.svelte';
 	import { provideReaderGrade } from '#lib/dictionary/reader-grade.ts';
+	import { barreAuBord } from '#lib/utils/barre-de-defilement-au-bord.ts';
 	import type { Component } from 'svelte';
 
 	let { children, data }: { children: import('svelte').Snippet; data: LayoutData } = $props();
@@ -218,6 +219,7 @@
 			class="relative flex-1 focus:outline-none"
 			class:overflow-y-auto={!isWhiteboardRoute && !isDashboardRoute}
 			class:overflow-hidden={isWhiteboardRoute || isDashboardRoute}
+			{@attach barreAuBord}
 		>
 			<!-- Always render children so page can load -->
 			<div
