@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3617._
+_Mis à jour le 2026-12-02, chantier clos._
 
-- **État** : 34 brouillons T_SPE en prod (ids commités) ; #3617 mergée (JSON + migration de rangement `20261202215447`) ; `security-auditor` sans finding bloquant ; CI verte.
-- **Prochaine action** : `db:migrate` fait par David, vérifié en prod (34 rangés, 34 tags, 34 brouillons) ; après la relecture dans `/dev/modeles` (`?point=TSPE-425` etc.), puis `publier-lot`, puis fichier des séries `scripts/series/chapitres/T_SPE-continuite.json` (nouveau worktree).
-- **En attente de David** : relecture validée (« je valide ») ; `publier-lot.ts --publier` sur les 2 dossiers (simulation : 16 + 18 passent).
-- **Pièges en cours** : modèle de chapitre sans chapitre de classe lié. f(x + y) = f(x) + f(y) exclu des séries (1c4204c4 non touché).
-- **Worktree / branche** : aucun (retiré au merge) ; le prochain pour le fichier des séries.
+- **État** : clos. 34 modèles publiés ; 13 séries écrites en prod par David, rattachées au modèle de chapitre « Continuité » (vérifié : 13 séries, 13 avec partie, 1 sans notion — bilan Continuité —, 13 rattachements, 0 publication car aucun chapitre de classe lié).
+- **En attente de David** : 1c4204c4 (f(x + y) = f(x) + f(y)) : dépublier ou en faire un exercice.
+- **Pièges** : les séries n'arrivent dans une classe que quand un chapitre de classe est lié au modèle.
 
 ## Chapitre (prod, lecture seule, 2026-12-02)
 
@@ -166,6 +164,14 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
 - Corrigé à l'aperçu : le tableau de J1 (7 colonnes) cachait le changement de signe sur petit téléphone → tableau vertical.
 - Pièges : `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») → ±1 écartés des tirages ; fraction non simplifiée ou « 3,0 » = « forme non optimale » ; cocher une partie des bonnes réponses = « forme non optimale ».
 
+## Fichier des séries (2026-12-02)
+
+- 13 séries dans l'ordre du découpage ; partie toujours écrite ; groupe écrit sauf pour les bilans. Notions : continuité en un point, Suites récurrentes, valeurs intermédiaires, encadrement d'une solution ; bilan « Continuité » sans notion (continuité en un point + Suites récurrentes : rien de commun), bilan « Valeurs intermédiaires » sur la notion Continuité.
+- Bilans (10 questions chacun, pas de carte) : Continuité = A1, A4, B2, `10393ff9`, `a94acfec`, C1, `ec4fa70f`, D2, `3603141b`, `57063ada` ; Valeurs intermédiaires = F1, G2, G3, `bb7dc033`, `2491dd75`, H2, I1, J1, `d3ae0f61`, K1.
+- Séries de moins de 5 questions, comme la composition validée : Continuité en un point · Applications (4), Suites · Cours (4), Suites · Applications (4), TVI · Applications (4), TVI · Problèmes (4), Encadrer · Applications (4), Encadrer · Algorithmes (3).
+- `niveauxAcceptes` vide : tous les modèles retenus sont T_SPE.
+- Simulation en prod : 13 prêtes, 0 refus, 0 chapitre lié. Essai local (copie sans ids, modèle d'essai « Continuité (essai) » `daafa0ef…` lié à un chapitre de la classe locale de Terminale spé, 34 brouillons locaux publiés, 4 modèles absents en local retirés de la copie) : 13 enregistrées, rattachées, publiées ; relance = 0 écriture ; vu côté prof (`pnpm voir --compte prof`) : bloc, deux parties, groupes, bilans en fin de partie, 0 erreur de console.
+
 ## Journal
 
 - 2026-12-02 : chapitre retrouvé, points relevés, découpage proposé puis validé ; inventaire ;
@@ -175,3 +181,5 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
 - 2026-12-02 : #3617 mergée (34 modèles + migration de rangement) ; `db:migrate` à lancer par David.
 - 2026-12-02 : `db:migrate` lancé par David ; vérifié en prod : 34 rangés, 34 tags, 34 brouillons.
 - 2026-12-02 : relecture validée par David dans la conversation ; simulation de `publier-lot` : 16 + 18 passent.
+- 2026-12-02 : 34 modèles publiés par David ; fichier des séries généré, simulé, essayé en local.
+- 2026-12-02 : 13 séries écrites en prod par David, vérifiées ; ids commités ; journal versé.
