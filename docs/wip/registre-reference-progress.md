@@ -4029,3 +4029,14 @@ Worktree `ubumaths-wt-registre-reference-c2`, branche `feat/registre-reference-c
   (antérieur ; `f(1,5) - 2,25` → 0) ; `f(a) = 4 avec a > 0` rend du charabia (antérieur pour
   `f(2) = 4 avec x > 0`) ; `a + 1 = 3` avec a en attente répond « faux » (antérieur) ;
   `f(x) == x^2` recopie l'égalité au lieu de « vrai ».
+
+### Message de la session calc (douzième, 2026-12-02) — rapporté
+
+K0 de « calc » mergée (#3605, après C2). `CalculationContext` gagne `angleUnit?: 'deg' | 'rad'`
+et `fullPrecision?: boolean` ; `ReplExecutionResult` gagne `fullDecimal` / `fullDecimalExact`
+(calculés seulement sous `fullPrecision`) ; réécriture en degrés dans
+`mathAST/cli/core/angle-unit.ts`, lignes de calcul seulement ; `decimal` et le corpus inchangés.
+Défauts antérieurs de `decimal` vus par sa revue, NON inscrits (David n'a pas répondu) :
+`ln(1+10^(-12))` → 1,0001×10⁻¹², `e^(10^(-10))-1` déclaré exact, `tan(1,5707963)`,
+`floor(e^40)`. À garder en tête pour le retrait de l'arrondi du registre (Q5), qui revient à ce
+chantier.
