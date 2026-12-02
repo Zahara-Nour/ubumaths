@@ -51,7 +51,20 @@ describe("courriel d'invitation de cours particulier", () => {
 	it('bandeau : logo hébergé sur le site, bouton orange', () => {
 		const html = getPrivateLessonInvitationEmailHtml(DATA);
 		expect(html).toContain('src="https://www.chiph.re/images/email/logo-chiphre.png"');
-		expect(html).toContain('background-color: #e8820c');
+		expect(html).toContain('background-color: #b85309');
+		expect(html).not.toContain('#e8820c');
+	});
+
+	it('Outlook de bureau : cadre de 600 px réservé à Outlook, ouvert puis fermé', () => {
+		const html = getPrivateLessonInvitationEmailHtml(DATA);
+		const opening = html.indexOf(
+			'<!--[if mso]><table role="presentation" width="600" align="center"'
+		);
+		const content = html.indexOf('max-width: 600px');
+		const closing = html.indexOf('<!--[if mso]></td></tr></table><![endif]-->');
+		expect(opening).toBeGreaterThan(-1);
+		expect(content).toBeGreaterThan(opening);
+		expect(closing).toBeGreaterThan(content);
 	});
 
 	it("l'échéance est dite à l'heure de Paris (23 h 30 UTC = le lendemain)", () => {

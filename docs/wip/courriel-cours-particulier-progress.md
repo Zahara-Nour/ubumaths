@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, avant la PR (objets changés, revue en cours)._
+_Mis à jour le 2026-12-02, PR #3609 ouverte (orange B et cadre Outlook ajoutés)._
 
-- **État** : phrase d'accueil + habillage B des deux courriels, logo transparent, objet du courriel final « Chiphre : l'espace de <prénom> est prêt » (invitation inchangée : « Créez l'espace de <prénom> sur Chiphre »), tests verts, doc `comptes-classes-ecoles.md` à jour · **Prochaine action** : revue `code-reviewer` (Sonnet), PR, CI, merge · **En attente de David** : rien · **Pièges en cours** : le logo est servi par le site, il n'apparaît dans les vrais courriels qu'après un `deploy:prod` (pas demandé) · **Worktree / branche** : `ubumaths-wt-courriel-cours-particulier` / `feat/courriel-cours-particulier`
+- **État** : phrase d'accueil + habillage B des deux courriels, logo transparent, objet du courriel final « Chiphre : l'espace de <prénom> est prêt » (invitation inchangée : « Créez l'espace de <prénom> sur Chiphre »), orange cuivré `#b85309` (maquette B, David), cadre de 600 px pour Outlook de bureau, tests verts, doc `comptes-classes-ecoles.md` à jour · **Prochaine action** : CI de #3609 puis merge (`pnpm pr:merger 3609`) ; revue faite, rien de bloquant · **En attente de David** : rien · **Pièges en cours** : le logo est servi par le site, il n'apparaît dans les vrais courriels qu'après un `deploy:prod` (pas demandé) · **Worktree / branche** : `ubumaths-wt-courriel-cours-particulier` / `feat/courriel-cours-particulier`
 
 ## Demande de David (2026-12-02)
 

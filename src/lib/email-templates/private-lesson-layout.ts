@@ -20,7 +20,8 @@ const CREAM = '#f9f7f3';
 const INK = '#1f1d1a';
 const TEXT = '#3a3632';
 const MUTED = '#6b6560';
-const ORANGE = '#e8820c';
+/** Orange cuivré : texte blanc à 4,9 : 1 (David, 2026-12-02, maquette B). */
+const ORANGE = '#b85309';
 const SERIF = "Georgia, 'Times New Roman', serif";
 
 /** Signature de la version texte. */
@@ -48,8 +49,10 @@ export function privateLessonButton(href: string, label: string): string {
 }
 
 /**
- * Page complète du courriel. `titleHtml` et `bodyHtml` doivent être déjà échappés :
- * l'habillage n'insère aucune donnée.
+ * Page complète du courriel. Outlook de bureau (moteur de Word) ignore `max-width` : un
+ * cadre de 600 px entre commentaires conditionnels, lu par lui seul, l'empêche d'étirer
+ * le courriel sur toute la fenêtre ; les autres messageries ne voient que des commentaires.
+ * `titleHtml` et `bodyHtml` doivent être déjà échappés : l'habillage n'insère aucune donnée.
  */
 export function wrapPrivateLessonEmail(titleHtml: string, bodyHtml: string): string {
 	const site = getSiteUrl();
@@ -60,6 +63,7 @@ export function wrapPrivateLessonEmail(titleHtml: string, bodyHtml: string): str
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body style="margin: 0; padding: 24px 12px; background-color: #ece8e1;">
+  <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; font-family: Arial, sans-serif; color: ${TEXT}; line-height: 1.6;">
     <tr>
       <td style="background-color: ${CREAM}; border-radius: 12px 12px 0 0; border-bottom: 3px solid ${ORANGE}; padding: 20px 24px;">
@@ -79,6 +83,7 @@ export function wrapPrivateLessonEmail(titleHtml: string, bodyHtml: string): str
       </td>
     </tr>
   </table>
+  <!--[if mso]></td></tr></table><![endif]-->
 </body>
 </html>`;
 }

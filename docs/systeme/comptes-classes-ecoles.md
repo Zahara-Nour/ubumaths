@@ -196,7 +196,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   bandeau crème avec la spirale (`static/images/email/logo-chiphre.png`, fond transparent, servie
   par le site : rien avant la mise en prod) et « Chiphre », titre à empattements, bouton orange,
   signature « M. Le Jolly, Professeur de mathématiques ». Mise en page par tableaux et styles en
-  ligne ; image bloquée par la messagerie → texte et bouton restent lisibles.
+  ligne ; image bloquée par la messagerie → texte et bouton restent lisibles. Orange cuivré
+  `#b85309` (texte blanc à 4,9 : 1, David, 2026-12-02) ; cadre de 600 px entre commentaires
+  conditionnels `<!--[if mso]>` pour Outlook de bureau, qui ignore `max-width`.
 - **Purge à 30 jours** (décision 8 de David, 2026-11-25) : `purgeEndedInvitations` efface les
   invitations utilisées, annulées ou expirées depuis plus de 30 jours (date d'utilisation,
   d'annulation, sinon d'expiration). Cron Vercel quotidien `src/routes/api/cron/invitations-cours-particulier/+server.ts`
