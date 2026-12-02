@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils fraction-signe (outil n° 113)
 date: 2026-12-02
-status: outil 113 codé, décisions prises, PR à ouvrir
+status: outil 113 livré (#3595), exception en ligne retirée
 ---
 
 # Lot `fraction-signe`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, outil 113 codé, avant la PR._
+_Mis à jour le 2026-12-02, après #3595._
 
-- **État** : outil 113 codé et relu (3 commits sur la branche, non poussés), tests verts, typecheck 0
-- **Prochaine action** : push + PR + `pnpm pr:merger`, puis ligne 113 au § 4 d'`outils-manquants.md` et clôture du lot
+- **État** : outil 113 livré (#3595) ; petite PR qui retire l'exception `-12/5` en ligne (branche `fix/outil-fraction-signe-en-ligne`)
+- **Prochaine action** : merger cette PR, puis ligne 113 au § 4 d'`outils-manquants.md`, lot `fait`, journal archivé
 - **En attente de David** : rien
-- **Pièges en cours** : la remarque cosmétique `reducedFractions` donnait ½ point à −12 au numérateur → coupée pour cette forme
-- **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `feat/outil-fraction-signe` ; serveur de dev sur 5176
+- **Pièges en cours** : aucun
+- **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `fix/outil-fraction-signe-en-ligne`
 
 ## 1. Outil 113 : fraction irréductible, signe devant, décimal refusé (2026-12-02)
 
@@ -65,3 +65,11 @@ Réponse de David (2026-12-02), après la revue :
   devant la barre seulement ; au numérateur ½ point (Q1 révisée). `-12/5` tapé en ligne reste juste :
   le parseur met le signe sur 12, mais à l'écran il est devant toute l'écriture (mon choix, à dire).
 - `÷` / `:` : « je suis d'accord » → refusés, « Il reste un calcul à faire. ».
+
+## 3. Après #3595 (2026-12-02)
+
+- #3595 mergée le 2026-12-02.
+- David : « comment l'élève peut écrire avec une barre oblique : -12/5 ???? » → il ne peut pas : le clavier
+  de maths fait une fraction empilée de `/` (le signe tapé avant reste devant la barre). L'exception
+  « `-12/5` en ligne juste » ne servait à rien ; David : « oui » pour la retirer. `-12/5` en ligne
+  (signe lu sur 12) a maintenant ½ point, comme le signe au numérateur.

@@ -5,8 +5,7 @@
  * Phase 0 du 2026-12-02 (journal `outil-fraction-signe`, David : « je te suis » sur les quatre
  * propositions) :
  *
- * - nominal : −12/5, signe devant la barre, est juste (`-12/5` en ligne aussi : le signe y est
- *   devant toute l'écriture) ;
+ * - nominal : −12/5, signe devant la barre, est juste ;
  * - Q1-Q2 (reprises par David après coup) : signe au numérateur (−12 sur 5) ou au dénominateur
  *   (12 sur −5) → ½ point, « Écris le signe moins devant la fraction. » ;
  * - `−12 ÷ 5`, `12 : 5` : une division à faire, refusée (« Il reste un calcul à faire. ») ;
@@ -85,7 +84,7 @@ describe('fraction irréductible : schéma', () => {
 // =============================================================================
 
 describe('fraction irréductible : juge de forme', () => {
-	it.each(['-\\frac{12}{5}', '\\frac{12}{5}', '-12/5', '\\frac{1}{4}', '2', '-2', '0'])(
+	it.each(['-\\frac{12}{5}', '\\frac{12}{5}', '\\frac{1}{4}', '2', '-2', '0'])(
 		'%s : forme respectée',
 		(latex) => {
 			expect(verdict(latex)).toEqual({ verdict: 'ok' });
@@ -133,12 +132,15 @@ describe('fraction irréductible : juge de forme', () => {
 		});
 	});
 
-	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}'])('%s : ½ point, signe à écrire devant', (latex) => {
-		expect(verdict(latex)).toEqual({
-			verdict: 'acceptable',
-			feedback: REDUCED_FRACTION_FEEDBACK.misplacedSign
-		});
-	});
+	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}', '-12/5'])(
+		'%s : ½ point, signe à écrire devant',
+		(latex) => {
+			expect(verdict(latex)).toEqual({
+				verdict: 'acceptable',
+				feedback: REDUCED_FRACTION_FEEDBACK.misplacedSign
+			});
+		}
+	);
 
 	it('saisie illisible : refusée avec la phrase de repli', () => {
 		expect(verdict('\\frac{')).toEqual({
@@ -158,7 +160,7 @@ describe('fraction irréductible : juge de forme', () => {
 // =============================================================================
 
 describe('fraction irréductible : case', () => {
-	it.each(['-\\frac{12}{5}', '-12/5'])('%s : juste', (latex) => {
+	it.each(['-\\frac{12}{5}'])('%s : juste', (latex) => {
 		expect(judge(NEGATIVE_CASE, latex)).toMatchObject({ isCorrect: true, status: 'correct' });
 	});
 
@@ -174,7 +176,7 @@ describe('fraction irréductible : case', () => {
 		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.fraction);
 	});
 
-	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}'])(
+	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}', '-12/5'])(
 		'%s : ½ point, avec le message du signe',
 		(latex) => {
 			const r = judge(NEGATIVE_CASE, latex);
