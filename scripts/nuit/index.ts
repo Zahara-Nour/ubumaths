@@ -72,6 +72,7 @@ import {
 	readReplay,
 	redsToNotify,
 	staleDays,
+	withPatience,
 	struckIds,
 	type BrokenProof,
 	type Guard,
@@ -111,6 +112,13 @@ const REGISTRY = 'docs/ecarts/registre.md';
 const NIGHT_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
 const NIGHTS_KEPT = 60;
 const MINUTE = 60_000;
+/**
+ * `git fetch` de la préparation : un essai de 2 minutes au plus, puis 3 minutes de pause,
+ * 18 fois (1 h 27 au plus) avant de dire la nuit en panne (défaut 12, David, 2026-12-02).
+ */
+const FETCH_TRY_MINUTES = 2;
+const FETCH_PAUSE_MINUTES = 3;
+const FETCH_TRIES = 18;
 /** Ce qui est gardé de la sortie d'une commande : la fin suffit à dire la cause. */
 const OUTPUT_KEPT = 200_000;
 /** Démarrage à froid du serveur de dev (migrations locales comprises). */
@@ -261,8 +269,21 @@ async function prepare(depot: string, worktree: string): Promise<string | null> 
 	// Sans `.env.local`, le serveur de dev parlerait à la base DISTANTE : on n'y va pas.
 	if (!existsSync(join(depot, '.env.local'))) return '.env.local absent du dépôt principal';
 
-	const fetched = await run('git', ['fetch', '--quiet', 'origin', 'main'], depot, { minutes: 5 });
-	if (fetched.status !== 0) return `git fetch : ${cause(fetched)}`;
+	// Internet coupé à 2 h (nuit du 2026-12-02) : on attend qu'il revienne, 1 h 30 au plus.
+	const fetchFailure = await withPatience(
+		async () => {
+			const fetched = await run('git', ['fetch', '--quiet', 'origin', 'main'], depot, {
+				minutes: FETCH_TRY_MINUTES
+			});
+			return fetched.status === 0 ? null : cause(fetched);
+		},
+		{
+			tries: FETCH_TRIES,
+			pauseMs: FETCH_PAUSE_MINUTES * MINUTE,
+			sleep: (ms) => new Promise((done) => setTimeout(done, ms))
+		}
+	);
+	if (fetchFailure !== null) return `git fetch : ${fetchFailure}`;
 
 	if (!existsSync(worktree)) {
 		const added = await run('git', ['worktree', 'add', '--detach', worktree, REF], depot, {

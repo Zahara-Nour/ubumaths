@@ -619,3 +619,21 @@ export function nightVerifsArgs(
 	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
 	return [...played.map((project) => `--project=${project.name}`), ...filter];
 }
+
+/**
+ * Rejoue `attempt` jusqu'à ce qu'il réussisse (`null`), au plus `tries` fois, avec une pause
+ * entre deux essais. Rend `null`, ou la dernière cause avec le nombre d'essais. Défaut 12
+ * (2026-12-02) : internet coupé une heure à 2 h, le `git fetch` de la préparation tuait la nuit.
+ */
+export async function withPatience(
+	attempt: () => Promise<string | null>,
+	options: { tries: number; pauseMs: number; sleep: (ms: number) => Promise<void> }
+): Promise<string | null> {
+	let failure: string | null = null;
+	for (let i = 1; i <= options.tries; i++) {
+		failure = await attempt();
+		if (failure === null) return null;
+		if (i < options.tries) await options.sleep(options.pauseMs);
+	}
+	return options.tries > 1 ? `${failure} (${options.tries} essais)` : failure;
+}

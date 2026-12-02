@@ -29,6 +29,12 @@
  *   deux nuits mortes de suite ne laissent plus David sans nouvelle ;
  * - notifiée au départ, elle ne l'est pas une seconde fois à la fin ; la
  *   notification de départ ratée, la fin la reprend (comme avant).
+ *
+ * Défaut 12 (validé par David le 2026-12-02 : « je te suis ») :
+ * - internet coupé à 2 h (nuit du 2026-12-02, coupure d'une heure) : le
+ *   `git fetch` de la préparation est réessayé, pause entre deux essais, pendant
+ *   1 h 30 au plus, avant de dire la nuit en panne ; la panne dit combien
+ *   d'essais ont été faits.
  */
 
 import { spawn, spawnSync } from 'node:child_process';
@@ -58,6 +64,7 @@ import {
 	readReplay,
 	redsToNotify,
 	staleDays,
+	withPatience,
 	type Night
 } from '../nuit/logique.ts';
 import { parseArgs as parsePrevenirArgs } from '../prevenir/logique.ts';
@@ -588,6 +595,50 @@ describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
 			'--project',
 			'ordi-safari'
 		]);
+	});
+});
+
+describe('réseau coupé à la préparation (défaut 12)', () => {
+	const pauses: number[] = [];
+	const sleep = async (ms: number): Promise<void> => {
+		pauses.push(ms);
+	};
+	afterEach(() => {
+		pauses.length = 0;
+	});
+
+	it('réseau revenu au troisième essai : réussite, deux pauses', async () => {
+		let tries = 0;
+		const result = await withPatience(
+			async () => (++tries === 3 ? null : 'arrêtée (délai dépassé)'),
+			{ tries: 18, pauseMs: 1000, sleep }
+		);
+		expect(result).toBeNull();
+		expect(tries).toBe(3);
+		expect(pauses).toEqual([1000, 1000]);
+	});
+
+	it('premier essai bon : aucune pause', async () => {
+		const result = await withPatience(async () => null, { tries: 18, pauseMs: 1000, sleep });
+		expect(result).toBeNull();
+		expect(pauses).toEqual([]);
+	});
+
+	it('réseau jamais revenu : la dernière cause, avec le nombre d’essais, pas de pause après le dernier', async () => {
+		let tries = 0;
+		const result = await withPatience(async () => `cause ${++tries}`, {
+			tries: 4,
+			pauseMs: 1000,
+			sleep
+		});
+		expect(result).toBe('cause 4 (4 essais)');
+		expect(tries).toBe(4);
+		expect(pauses).toHaveLength(3);
+	});
+
+	it('un seul essai permis : la cause telle quelle', async () => {
+		const result = await withPatience(async () => 'cause', { tries: 1, pauseMs: 1000, sleep });
+		expect(result).toBe('cause');
 	});
 });
 
