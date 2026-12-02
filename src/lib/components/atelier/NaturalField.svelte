@@ -33,6 +33,7 @@
 		type Proposal
 	} from '#lib/atelier/natural-input.ts';
 	import { CALC_LAYOUT, commandsLayout } from '#lib/atelier/virtual-keyboard.ts';
+	import type { KeyAction } from '#lib/calculator/keyboard.ts';
 
 	// Types
 	interface Props {
@@ -48,6 +49,14 @@
 		placeholder?: string;
 		/** Prendre le focus à l'ouverture (la page d'essai ; pas l'atelier) */
 		focusOnMount?: boolean;
+		/**
+		 * `false` : le clavier de MathLive ne s'ouvre jamais (la calculatrice a le
+		 * sien, qui passe par `press`) ; le clavier du téléphone non plus
+		 * (MathLive écoute un élément `inputmode="none"`).
+		 */
+		mathliveKeyboard?: boolean;
+		/** Des raccourcis en plus de ceux du champ (la calculatrice : `abs` → |▢|) */
+		extraShortcuts?: Readonly<Record<string, string>>;
 	}
 
 	let {
@@ -57,7 +66,9 @@
 		onsubmit,
 		label = 'Saisie de Calcul',
 		placeholder,
-		focusOnMount = false
+		focusOnMount = false,
+		mathliveKeyboard = true,
+		extraShortcuts = {}
 	}: Props = $props();
 
 	// Constantes
@@ -205,6 +216,38 @@
 		if (thenSubmit && !hole && proposal.latex.startsWith('\\text{')) submit();
 	}
 
+	/**
+	 * Une touche d'un clavier dessiné hors de MathLive (la calculatrice, K2).
+	 * Le champ reprend le focus s'il l'avait perdu ; un opérateur finit le mot
+	 * et sort d'un dénominateur simple, comme au clavier physique.
+	 */
+	export function press(action: KeyAction) {
+		if (!field) return;
+		if (!field.hasFocus()) field.focus();
+		if (action.kind === 'submit') return submit();
+		if (action.kind === 'command') {
+			field.executeCommand(action.command);
+			latex = field.value;
+			proposals = [];
+			return;
+		}
+		if (action.kind === 'template') {
+			const template = words.find((word) => word.french === action.french)?.template;
+			if (template === undefined) return;
+			const hole = template.includes('\\placeholder');
+			insert(hole ? template : `${template}\\,`, undefined, hole);
+			proposals = [];
+			return;
+		}
+		if (action.kind !== 'insert') return;
+		const terminator = action.latex.length === 1 && '+-=<>'.includes(action.latex);
+		if (terminator) leaveSimpleDenominator();
+		// Le curseur dans la case (`#0`) ou la première case vide (`#?`) de la touche
+		insert(action.latex, undefined, /#[0?]/.test(action.latex));
+		if (terminator) finishWord(null);
+		proposals = [];
+	}
+
 	/** Valider la ligne : Entrée, le ⏎ du clavier virtuel, ou le bouton du parent. */
 	export function submit() {
 		if (!field) return;
@@ -240,6 +283,9 @@
 		if (step === -1) {
 			if (changed) draftBeforeRecall = field.value;
 			recalled = changed ? list.length - 1 : Math.max(0, (recalled ?? 0) - 1);
+			// Une ligne refusée reste dans le champ (calculatrice, Q11) : le premier ↑
+			// rendrait la ligne déjà affichée — on passe à celle d'avant
+			if (changed && recalled > 0 && list[recalled] === field.value) recalled -= 1;
 			setField(list[recalled]);
 		} else if (changed || recalled === list.length - 1) {
 			if (!changed) setField(draftBeforeRecall);
@@ -352,10 +398,11 @@
 		element.smartMode = false;
 		// L'espace tapée reste `\,`, comme dans les cartes : elle fait l'unité (ADR 0026)
 		element.mathModeSpace = '\\,';
-		element.inlineShortcuts = cleanedShortcuts(element.inlineShortcuts);
+		element.inlineShortcuts = { ...cleanedShortcuts(element.inlineShortcuts), ...extraShortcuts };
 		// Pas de menu ☰ (ni au clic droit) : mode texte ou LaTeX, couleur, style,
 		// matrice donnent des lignes que le moteur ne lit pas (David, 2026-10-15)
 		element.menuItems = [];
+		if (!mathliveKeyboard) element.mathVirtualKeyboardPolicy = 'manual';
 		// Le clavier virtuel est UN pour toute la page (les cartes de l'atelier ont
 		// aussi des champs MathLive) : nos onglets le temps du focus seulement,
 		// comme `FillBlanksInput.svelte`
@@ -363,6 +410,7 @@
 		const alphabeticBefore = keyboard.alphabeticLayout;
 		let applied = false;
 		const applyLayouts = () => {
+			if (!mathliveKeyboard) return;
 			keyboard.layouts = [CALC_LAYOUT, commandsLayout(words), 'alphabetic'];
 			keyboard.alphabeticLayout = 'azerty';
 			applied = true;
@@ -396,6 +444,7 @@
 <math-field
 	bind:this={field}
 	data-sans-menu
+	data-sans-clavier-mathlive={mathliveKeyboard ? undefined : ''}
 	aria-label={label}
 	{placeholder}
 	class="block w-full rounded-lg border border-border bg-background px-2 py-1.5 text-[1.375rem] text-foreground focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-ring"
@@ -441,6 +490,11 @@
 <style>
 	/* Le bouton ☰ : MathLive le laisse affiché même quand son menu est vide */
 	math-field[data-sans-menu]::part(menu-toggle) {
+		display: none;
+	}
+
+	/* La calculatrice a son clavier : pas d'icône ⌨ de MathLive dans la saisie */
+	math-field[data-sans-clavier-mathlive]::part(virtual-keyboard-toggle) {
 		display: none;
 	}
 
