@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-02, après #3593._
 
-- **État** : contenu rédigé et vérifié (sympy, `check:ubumark` 0 problème, PDF compilés au compilateur de prod, 1 page par sujet), script `scripts/create-evaluation-fonctions-affines-2nde.ts` simulé OK, relu (aucun finding).
-- **Prochaine action** : PR mergée → David lance `--publier` (écriture en prod = David) → vérifier en base les 2 fiches et leurs 3 exercices dans l'ordre.
-- **En attente de David** : `! pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --publier` depuis le dépôt principal, après le merge ; barème dans l'appli.
+- **État** : #3593 mergée (sources, script, journal) ; rien en base encore ; worktree et branche retirés.
+- **Prochaine action** : après la publication par David, vérifier en base (SQL lecture seule) les 2 fiches et leurs 3 exercices dans l'ordre, puis archiver ce journal (`docs/archive/`).
+- **En attente de David** : `! pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --publier` depuis le dépôt principal ; barème dans l'appli.
 - **Pièges en cours** : `data/` ignoré → `git add -f` ; `sur [a ; b]` dans un bloc `courbe` met des points aux bouts (fait croire à un segment) : ne pas l'utiliser pour une droite ; `debord.py` signale l'en-tête « CORRECTION » (174 pt > 150 pt) : faux positif.
-- **Worktree / branche** : `../ubumaths-wt-eval-fonctions-affines-2nde` / `feat/eval-fonctions-affines-2nde`.
+- **Worktree / branche** : aucun, tout se fait depuis le dépôt principal.
 
 ## Décisions de David (2026-12-02)
 
@@ -30,3 +30,4 @@ Repère vide : bloc `courbe` sans fonction (`grille: 1 ; 1`, `taille: grande`). 
 ## Journal
 
 - 2026-12-02 : rédaction, `verif/assert_all.py`, `check:ubumark`, `fiche:verifier` (plan adapté par sujet dans le scratchpad, EN = copie FR pour l'outil), script + simulation, relecture Sonnet sans finding.
+- 2026-12-02 : #3593 mergée ; publication en attente de David.
