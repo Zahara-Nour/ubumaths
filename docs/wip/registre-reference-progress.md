@@ -1,20 +1,27 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 validée, C6a (#3619 : « sur » et morceaux) mergée ; prochaine : C6b (réciproque)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux) et C6b (#3622 : réciproque) mergées ; prochaine : C7 (figure et grille dans une ligne)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C6b POUSSÉE (revue faite et corrigée), en attente de CI puis de merge._
+_Mis à jour le 2026-12-03, après #3622 (C6b)._
 
-- **C6b — où j'en suis (2026-12-03)** : worktree `ubumaths-wt-registre-reference-c6b`, branche
-  `feat/registre-reference-c6b`, PR ouverte, `pnpm pr:merger` lancé (il attend la CI et merge).
-  Détail : section « PR C6b — la réciproque » en fin de journal (revue comprise). **Reste** :
-  vérifier `MERGED` (`gh pr list --search "head:feat/registre-reference-c6b" --state all`) ;
-  au merge : dire à David les listes « Écarts à la phase 0 » et « Vus, non touchés » de la
-  section, dire à la session « calc » que l'écriture de `.résoudre` n'a pas changé, récrire ce
-  bloc (prochaine : C7, listes — phase 0 à écrire). `deploy:prod` : attendre la demande de David.
+- **Prochaine action** : **PR C7 — la figure et la grille dans une ligne** (`AM`, `A`, `(AB)`,
+  `.stats L`, `L : M` ; ligne C7 du tableau de la section « Étape C — découpage fin ») : nouveau
+  worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c7`), sonde, puis **phase 0 à
+  écrire et à faire valider par David avant de coder**. La « prochaine action » C6b écrite plus
+  bas est FAITE. **C4, C5, C6a, C6b ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **État après C6b (#3622)** : le contexte porte `reciprocals(base, on?)` (accès servi par la
+  mémoire quand une ligne cite `f⁻¹`) ; le registre écrit `f^{-1}`, remplace, refuse, étudie
+  sur l'ensemble de départ, répond à `.reciprocal f` (`context-reciprocals.ts`). Transitoire :
+  `calcul.ts` appelle encore `reciprocalsWrittenIn` et `citedReciprocalRefusal` à sa porte.
+  À une PR suivante : deux caches de la même réciproque dans `engine.ts`.
+- **Dit à David le 2026-12-03 (au merge de #3622), pas des questions** : les listes « Écarts à
+  la phase 0 » et « Vus, non touchés » de la section « PR C6b ». **À dire à la session
+  « calc »** : l'écriture des réponses de `.résoudre` n'a pas changé (non fait si aucune
+  session « calc » n'est ouverte).
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
   `ObjectMemory`, plus l'`Atelier` ; `new ObjectMemory()` vit seule, avec son propre rangement ;
@@ -201,7 +208,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c6b` / `feat/registre-reference-c6b`.
+- **Worktree / branche** : aucun (celui de C6b retiré au merge de #3622) ; C7 ouvre le sien.
 
 ---
 
