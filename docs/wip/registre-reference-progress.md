@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; prochaine : C6
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6 : phase 0 proposée, en attente de David
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3613 (C5)._
+_Mis à jour le 2026-12-02, après #3613 (C5), phase 0 de C6 proposée._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,12 +21,15 @@ _Mis à jour le 2026-12-02, après #3613 (C5)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C6 — « sur », fonctions par morceaux, réciproque** : nouveau
-  worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c6`), sonde (Atelier,
-  `pnpm math`, registre avec et sans contexte), phase 0 à faire valider par David, puis tests
-  rouges, code, revue `code-reviewer` Opus. Ligne C6 du tableau de la section « Étape C —
-  découpage fin ». **C4 (#3610) et C5 (#3613) ne sont pas en prod** (aucun `deploy:prod`
+- **Prochaine action** : **PR C6 — « sur », fonctions par morceaux, réciproque** : la phase 0
+  est écrite (section « PR C6 — phase 0 », fin du journal), sonde faite, **rien n'est codé**.
+  Dès la réponse de David aux quatre questions (Q-C6-1 à Q-C6-4) : tests rouges, code, revue
+  `code-reviewer` Opus. **C4 (#3610) et C5 (#3613) ne sont pas en prod** (aucun `deploy:prod`
   demandé).
+- **En attente de David (2026-12-02)** : Q-C6-1 (`.évaluer g en x=3` d'une fonction par
+  morceaux), Q-C6-2 (`.domaine f(x+1)` avec f « sur »), Q-C6-3 (`f(x) = x^2 si x > 0`), Q-C6-4
+  (une PR ou deux). Sondé à l'ouverture du worktree : `.résoudre u(n) > π` répond juste
+  (`n ≥ 2` pour `2n+1`, quatre lectures, cinq suites) — rien à inscrire.
 - **Dit à David le 2026-12-02 (après #3613), pas des questions** : les listes « Écarts à la
   phase 0 » et « Vus, non touchés » de la section « PR C5 — suites ». **Dit à la session
   « calc » le même jour** (message entre sessions) : une ligne `u(n+1) = …` est rendue par la
@@ -173,7 +176,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C5 retiré au merge de #3613) ; C6 ouvre le sien.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c6`, `feat/registre-reference-c6`.
 
 ---
 
@@ -4756,3 +4759,193 @@ Branche `feat/registre-reference-c5`. Phase 0 validée le jour même (section pr
 - Suite explicite réglée au rang 3 : `u(1)` répond quand même 3 (une récurrence refuse).
 - `u(n+1) = u'(n)` crée une carte prête ; `u = 3` sur une récurrence change sa relation.
 - `u(1000)` d'une récurrence en fractions affiche un nombre de 400 chiffres (exact, antérieur).
+
+## PR C6 — phase 0 : « sur », fonctions par morceaux, réciproque (2026-12-02, EN ATTENTE de David)
+
+Worktree `ubumaths-wt-registre-reference-c6`, branche `feat/registre-reference-c6`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : ~250 lignes, sept décors, quatre lectures
+
+`runInput` (Atelier), `runLine` (`pnpm math`), `executeTyped` avec le contexte de l'Atelier (le
+registre seul), `executeTyped` sans contexte (le sac). Décors : « sur » (`f(x) = x^2 sur [0;+∞[`,
+`h(x) = 1/x sur ]0;+∞[`) ; ensemble hérité (`k(x) = f(x-2) + 1`, f sur `[1;+∞[`) ; borne qui cite
+une valeur (`sur [a;+∞[`) et autre lettre (`g(t) = t^2 sur [0;5]`) ; « pour » à un morceau
+(`x^2 pour x > 0`, `x+1 pour x ≠ 2`) ; morceaux (`g(x) = x pour x < 2 ; x^2 sinon`, et un trou :
+`q(x) = 1 pour x < 0 ; 2 pour x > 1`) ; réciproque à la volée (`p(x) = 2x+3`, `f(x) = x^2`,
+`c(x) = x^2 sur [0;+∞[`) ; cartes `p⁻¹` et `f⁻¹` posées par `.réciproque`. Plus 46 lignes qui
+définissent.
+
+**Pareil dans l'Atelier et au registre avec contexte** : les images DANS l'ensemble (`f(2)`,
+`f(a)`, `f(p(1))`, `k(3)`), `f(x)`, `f(x+1)`, `f'(2)` ; les images d'une fonction par morceaux
+(`g(1)`, `g(3)`, `g(2)`, `g(a)`, `g(p(1))`, `g(1) = 1`) ; `.dériver f`, `.intégrer f de 0 à 1`,
+`.développer f(x+1)`, `.factoriser f(x) - 4` ; `.réciproque p`, `.réciproque f sur [0;+∞[`,
+`.réciproque 2x+3`, les refus « pas bijective » d'une fonction sans « sur ».
+
+**L'Atelier sait, le registre avec contexte ne sait pas (l'Atelier fait foi, pas de question)** :
+
+- hors de l'ensemble, une ligne de calcul : `f(-1)`, `f(-a)`, `f(-1) + f(2)`, `p(f(-1))`,
+  `f(-1) = 1`, `f'(-1)`, `h(0)`, `k(2)` (hérité), `g(6)` → « -1 n'est pas dans l'ensemble de
+  définition de f, [0 ; +∞[. » ; le registre répond 1 (il ne connaît pas l'ensemble) ;
+- commandes sur l'ensemble : `.résoudre f(x) = 4` → `S = {2}` (registre : -2 et 2),
+  `.résoudre f(x) > 1` → `]1 ; +∞[`, `… dans [-5;1]` croisé, `… dans [-5;-1]` → « Aucun nombre
+  de [-5;-1] n'est dans l'ensemble de définition de f » ; `.variations f` sur `[0 ; +∞[`, `dans
+[-2;2]` croisé ; `.intégrer f de -1 à 1`, `.évaluer f en x=-1`, `.limite f en -inf`, `.limite h
+en 0 à gauche`, `.limite f en -3` refusés ; `.limite h en 0` → limite à droite ; `.domaine f` →
+  « f est définie sur [0 ; +∞[ (ensemble choisi) ; sans ce choix, elle le serait sur ℝ. »,
+  hérité : « (ensemble hérité : x−2 doit être dans [1 ; +∞[) » ; `f(x^2)` dans une commande →
+  le refus des composées (« … que pour une expression de la forme ax + b ») ;
+- morceaux : `g'(1)`, `g'(x)`, et toute commande sauf `.domaine`, `.tabuler`, `.résoudre` →
+  « g est définie par morceaux : .variations ne l'étudie pas encore. Calcule ses images, par
+  exemple g(3), ou son ensemble avec .domaine g. » (le registre dérive, ou répond « Il manque
+  « } » ») ; `.résoudre g(x) = 4`, `g(x) > 1`, `g(x) = p(x)`, `2g(x) = 8` résolus morceau par
+  morceau (registre : « Je ne sais pas encore ») ; `.domaine g` → « réunion des conditions de
+  ses morceaux » ; `q(1/2)` (dans le trou) → le refus de l'ensemble ;
+- réciproque : `p^{-1}(5)`, `p⁻¹(5)`, `p^(-1)(5)` → 1, `p^{-1}(x)` → `(x-3)/2`,
+  `p(p^{-1}(7))` → 7, `c^{-1}(4)` → 2, `c^{-1}(-4)` → refus de l'ensemble de c⁻¹, `f^{-1}(4)` →
+  le refus « pas bijective » ; `.variations c^{-1}`, `.dériver p^{-1}`, `.résoudre c^{-1}(x) =
+2`, `.domaine c^{-1}`, `.intégrer c^{-1} de 0 à 4` ; `.réciproque c` (c « sur » `[0;+∞[`) →
+  `c⁻¹(x) = sqrt(x)` ; `.réciproque z` → « « z » n'existe pas », `.réciproque a` → « Seule une
+  fonction a une réciproque : « a » est une valeur. » Le registre lit `p^{-1}(5)` « Écriture non
+  reconnue », `p⁻¹(5)` comme un produit, `.réciproque c` « pas bijective sur ℝ » ;
+- lignes qui définissent : `f(x) = x^2 sur [0;+∞[`, `sur R`, `sur [0;1] ∪ [2;3]`, `sur R*`,
+  `pour x > 0`, `pour x ≥ 0 et x < 3`, `f(t) = t^2 sur [0;5]`, `sur [a;+∞[` (suit a), `sur
+[b;+∞[` (en attente de b), les morceaux (« ; » ou virgule), et leurs refus : intervalle vide,
+  illisible, `1/x sur [0;1]`, « Seule une fonction se définit sur un intervalle. » (`a = 2 sur
+[0;1]`, `u(n) = n sur [0;5]`), morceau sans condition, « sinon » pas en dernier,
+  chevauchement, suite par morceaux, `p^{-1}(x) = 2x` (« elle se calcule, elle ne se définit
+  pas »), `k(x) = f^{-1}(x)` avec f non bijective. Le sac : « « sur » n'est pas encore lu ici ».
+
+**`.résoudre u(n) > π`** (à sonder d'après le bloc « Reprendre ici ») : `n ≥ 2` pour
+`u(n) = 2n+1`, juste, dans les quatre lectures et pour cinq suites. Rien à inscrire.
+
+**Vus dans l'Atelier, à trancher ou à dire** :
+
+- `.évaluer g en x=3` d'une fonction par morceaux est refusée (« ne l'étudie pas encore »),
+  alors que `g(3)` répond 9 — Q-C6-1 ;
+- `.domaine f(x+1)`, `.domaine f(x) + h(x)`, `.domaine 2f(x)` ignorent les ensembles choisis
+  (`D = ℝ`, `D = ℝ \ {0}`), alors que `.variations f(x) + h(x)` étudie bien sur `]0 ; +∞[` —
+  Q-C6-2 ;
+- `f(x) = x^2 si x > 0` crée une carte « en attente de « s » » (s·i lu en lettres) — Q-C6-3 ;
+- `p^{-1}'(2)` répond « « ' » inattendu ici » comme un RÉSULTAT (ligne noire, pas un refus) —
+  deviendra un refus, dit ;
+- `.résoudre g(x) = 4` (morceaux) écrit sa réponse en LaTeX (`S = \left\{ 2 \right\}`) jusque
+  dans le texte, là où toute autre résolution écrit `S = {2}`.
+
+### Ce qui est construit
+
+- **Le contexte grossit** : pour chaque fonction, son ensemble de définition quand il n'est pas
+  le domaine naturel (choisi après « sur » ou « pour », hérité d'une fonction citée, borne qui
+  suit une valeur) et d'où il vient ; les fonctions par morceaux, dites telles (leur formule y
+  est déjà) ; la réciproque de chaque fonction — sa formule et son ensemble, ou la phrase du
+  refus —, calculée seulement quand une ligne la cite.
+- **Le registre fait lui-même, d'après le contexte** : sur une ligne de calcul, le refus d'une
+  image hors de l'ensemble et la lecture de `p^{-1}(5)`, `p⁻¹(5)`, `p^(-1)(5)` ; dans une
+  commande, l'étude sur l'ensemble (`.résoudre`, `.variations`, croisé avec `dans`), les refus
+  hors de l'ensemble (`.intégrer`, `.évaluer`, `.limite`), la phrase de `.domaine f`, le refus
+  des composées, le refus des fonctions par morceaux et leur résolution morceau par morceau,
+  `.réciproque f` avec l'ensemble de f, `f⁻¹` dans toute commande.
+- **Une seule lecture d'une ligne qui définit** avec « sur », « pour » ou des morceaux : la
+  lecture commune de C2 la reconnaît (ensemble et morceaux à part), la mémoire range.
+- **Sortent de `calcul.ts`** : `outsideIntervalRefusal`, `citedIntervalDomain`,
+  `citedReciprocalInterval`, `valueOutsideRefusal`, `segmentOutsideRefusal`,
+  `chosenDomainAnswer`, `composedMessage`, `splitInterval` ; `piecewiseEquationOf`,
+  `solvePiecewiseEquation`, `piecewiseCommandRefusal`, `pendingPiecewiseRefusal`,
+  `piecewiseCitedIn` ; `expandReciprocals` (et `prepared` pour `f⁻¹`), `reciprocalRefusalIn`,
+  `reciprocalDefinitionRefusal`, `withReciprocalNotation`, `reciprocalCommand`. `calcul.ts`
+  garde l'habillage : étapes, carte `f⁻¹` posée, bouton ≈, écriture LaTeX.
+- **`pnpm math`** : gagne sans code propre `p^{-1}(5)` et `f⁻¹` dans les commandes (aujourd'hui
+  « Écriture non reconnue »), `.réciproque a` refusée comme dans l'Atelier ; garde « Un ensemble
+  après « sur » : pas encore dans pnpm math. » et « Les fonctions par morceaux : pas encore »
+  jusqu'à l'étape D, comme les récurrences. Sans contexte (corpus, `/dev/saisie-naturelle`), le
+  sac ne change pas jusqu'à C9.
+- **Session « calc »** : l'écriture des réponses de `.résoudre` existantes ne change pas ; la
+  résolution d'une fonction par morceaux, nouvelle au registre, s'écrira `S = {2}` en texte
+  comme les autres (le LaTeX reste pour l'écran). À lui dire au merge.
+
+### Comportements
+
+**Nominal**
+
+- **C6-N1** images dans l'ensemble, `f(x)`, `f'(2)`, images d'une fonction par morceaux : les
+  lignes « pareil » de la sonde, inchangées, Atelier et registre avec contexte.
+- **C6-N2** `.résoudre f(x) = 4` (f sur `[0;+∞[`) → `S = {2}` ; `f(x) > 1` → `]1 ; +∞[` ;
+  `.variations f` sur `[0 ; +∞[` ; `dans` croisé avec l'ensemble : Atelier inchangé, le registre
+  avec contexte de même. Pareil pour un ensemble hérité (`k`), une borne `a`, la lettre `t`.
+- **C6-N3** `.domaine f` → la phrase de l'ensemble choisi ; hérité → sa phrase ; morceaux →
+  « réunion des conditions de ses morceaux ».
+- **C6-N4** `.résoudre g(x) = 4`, `g(x) > 1`, `g(x) = p(x)`, `2g(x) = 8`, `q(x) = 2` : morceau
+  par morceau, mêmes solutions, mêmes étapes dans l'Atelier.
+- **C6-N5** `p^{-1}(5)` → 1 dans les trois écritures et depuis le champ mathématique ;
+  `p^{-1}(x)`, `p(p^{-1}(7))`, `2p^{-1}(5) + 1`, `c^{-1}(4)` ; `f⁻¹` dans `.variations`,
+  `.dériver`, `.résoudre`, `.domaine`, `.intégrer`, `.évaluer`, `.simplifier`, `.développer`.
+- **C6-N6** `.réciproque p`, `.réciproque c` (ensemble de c), `.réciproque f sur [0;+∞[`,
+  `.réciproque 2x+3` : mêmes réponses, la carte `f⁻¹` posée comme aujourd'hui.
+- **C6-N7** définir : toutes les lignes « sur », « pour », morceaux de la sonde rangent le même
+  objet qu'aujourd'hui ; retaper `f(x) = x^3` sans « sur » retire l'ensemble.
+
+**Limites**
+
+- **C6-L1** borne de l'ensemble : `f(0)` → 0 (fermée), `h(0)` refusé (ouverte) ; `g(2)` → 4 (le
+  morceau « sinon ») ; `.limite f en 0` → la limite à droite, `.limite h en 0` → +∞.
+- **C6-L2** borne qui suit une valeur : a passe de 2 à 0, `f(1)` refusé devient 1 ; borne sans
+  valeur (`sur [b;+∞[`) : la carte attend b, et ses lignes disent ce qu'elle attend.
+- **C6-L3** composée affine (`f(2x) = 2`, `k(x) = f(x-2) + 1`) : l'ensemble se déduit ; autre
+  composée (`f(x^2)`) dans une commande : le refus des composées.
+- **C6-L4** `.résoudre f(x) = 4 dans [-5;1]` → « Pas de solution dans cet intervalle ».
+- **C6-L5** `.évaluer g en x=3` (morceaux) : selon Q-C6-1 ; `.domaine f(x+1)` : selon Q-C6-2.
+
+**Erreurs**
+
+- **C6-E1** hors de l'ensemble : ligne de calcul, `.évaluer`, `.intégrer`, `.limite`, bouton
+  « image » de la carte, définition (`b = f(-1)`) → « … n'est pas dans l'ensemble de définition
+  de f, [0 ; +∞[. » (`f′`, `c⁻¹`, `k` nommés dans la phrase).
+- **C6-E2** fonction par morceaux : `g'(1)`, et toute commande sauf `.domaine`, `.tabuler`,
+  `.résoudre` (sans `dans`) → « g est définie par morceaux : … ne l'étudie pas encore. … » ;
+  morceaux en attente d'une valeur → ce qu'elle attend.
+- **C6-E3** réciproque : `f^{-1}(4)` et `.variations f^{-1}` avec f non bijective → le refus
+  « pas bijective… Choisis un intervalle » ; `c^{-1}(-4)` → hors de l'ensemble de c⁻¹ ;
+  `.réciproque z`, `.réciproque a`, `.réciproque g` (morceaux) ; `p^{-1}(x) = 2x` → « elle se
+  calcule, elle ne se définit pas » ; `p^{-1}'(2)` → un refus (aujourd'hui un faux résultat).
+- **C6-E4** définir : intervalle vide, illisible, formule non définie sur tout l'ensemble,
+  « Seule une fonction se définit sur un intervalle. », morceau sans condition, « sinon » mal
+  placé, chevauchement, suite par morceaux : les refus d'aujourd'hui ; `si` : selon Q-C6-3.
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier et sur le registre avec
+contexte (mêmes réponses) ; garde : plus aucun des noms listés dans « Sortent de `calcul.ts` ».
+« Identique » : `intervalle-*.test.ts`, `fonctions-par-morceaux*.test.ts`, `morceaux-*.test.ts`,
+`reciproque-*.test.ts`, les tests navigateur de l'Atelier (cartes, boutons) ; sonde « avant /
+après ». Revue : `code-reviewer` en Opus (mathAST, gros diff). Pas de données d'élèves.
+
+### Questions à David
+
+- **Q-C6-1** — g est par morceaux (`x pour x < 2 ; x^2 sinon`). `g(3)` répond 9, mais
+  `.évaluer g en x=3` répond « g est définie par morceaux : .évaluer ne l'étudie pas encore ».
+  (a) `.évaluer g en x=3` répond 9, comme `g(3)` (reco : c'est ta réponse pour les suites,
+  « u(3) c'est comme f(3) ») ; (b) laisser le refus.
+- **Q-C6-2** — f est définie sur `[0;+∞[`. `.domaine f` répond bien `[0 ; +∞[`, mais
+  `.domaine f(x+1)` répond `D = ℝ` alors que `f(x+1)` n'existe que pour x ≥ -1 ; de même
+  `.domaine f(x) + h(x)`. (a) le registre tient compte des ensembles choisis : `.domaine f(x+1)`
+  → `D = [-1 ; +∞[` (reco) ; (b) laisser, et l'inscrire comme écart.
+- **Q-C6-3** — un élève tape `f(x) = x^2 si x > 0`. Aujourd'hui : une carte « en attente de
+  « s » ». (a) un refus d'une phrase : « Écris « pour » : f(x) = x^2 pour x > 0. », comme le
+  refus des morceaux écrits avec « si » (reco) ; (b) lire « si » comme « pour » ; (c) laisser.
+- **Q-C6-4** — taille : C6 touche trois familles (ensembles, morceaux, réciproque), environ
+  2 500 lignes de modules lus par `calcul.ts`. (a) deux PR dans l'ordre : C6a « sur » et
+  morceaux, puis C6b réciproque — revues plus petites (reco) ; (b) une seule PR, comme écrit
+  dans le découpage.
+- **Dits, sans question** : `pnpm math` gagne `p^{-1}(5)` mais garde « pas encore » pour
+  « sur » et les morceaux jusqu'à l'étape D ; `p^{-1}'(2)` deviendra un refus ; la résolution
+  d'une fonction par morceaux s'écrira `S = {2}` en texte (l'écran ne change pas).
+
+### Vus, non touchés, à dire à David (antérieurs)
+
+- `f(x) = x^2 sur N` crée une carte « en attente de 4 noms » ; `f(x) = x^2 avec x > 0` attend
+  « a », « v », « c » ; `f(x) = x^2 dans [0;1]` crée une carte en erreur.
+- `a = 1 pour x < 2 ; 2 sinon` crée une FONCTION nommée a (sans `(x)`) ; `k = p^{-1}` crée une
+  valeur.
+- `.tabuler p^{-1}` : « « p^-1 » n'existe pas dans l'atelier : … par exemple p^-1(x) = x^2. »
+- `.réciproque p+1` répond `p-1` (p lu comme une lettre) — déjà dit le 2026-12-01.
+- `.résoudre g(x) = 4 dans [0;1]` et `.limite g en 2` d'une fonction par morceaux : refusées
+  (« ne l'étudie pas encore »), laissées.
+- `.résoudre f(x) < 0` (f sur `[0;+∞[`) répond « Pas de solution dans cet intervalle », pas
+  `S = ∅`.
