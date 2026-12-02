@@ -130,7 +130,7 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 - **préparation** (les trois étapes) : `.env.local` absent du dépôt principal (le serveur de dev
   parlerait à la base distante : la tâche n'y va pas), `git fetch` en échec après 1 h 30 d'essais
   (internet coupé : un essai de 2 minutes toutes les 5 minutes, 18 fois, puis la panne dit
-  « (18 essais) » ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
+  « (18 essais) » ; un `.lock` laissé par un git tué arrête les essais aussitôt, la tâche ne l'efface pas ; chaque essai raté est écrit dans `launchd.log` ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
   échec, ou worktree de la nuit **pas propre** : la tâche ne fait jamais le ménage à l'aveugle,
   regarder `git -C ../ubumaths-wt-nuit status` ;
 - **vérifications à l'écran** : port 5190 déjà pris (un serveur déjà là serait réutilisé par

@@ -47,6 +47,7 @@ import {
 	deliveredNotice,
 	deadNight,
 	formatSummary,
+	gitLockLeft,
 	isNight,
 	lockIsStale,
 	lockText,
@@ -634,6 +635,56 @@ describe('réseau coupé à la préparation (défaut 12)', () => {
 		expect(result).toBe('cause 4 (4 essais)');
 		expect(tries).toBe(4);
 		expect(pauses).toHaveLength(3);
+	});
+
+	it('un .lock laissé dans le dépôt : arrêt au premier essai, sans attendre', async () => {
+		let tries = 0;
+		const failure =
+			"error: cannot lock ref 'refs/remotes/origin/main': Unable to create '/depot/.git/refs/remotes/origin/main.lock': File exists.";
+		const seen: number[] = [];
+		const result = await withPatience(
+			async () => {
+				tries++;
+				return failure;
+			},
+			{
+				tries: 18,
+				pauseMs: 1000,
+				sleep,
+				hopeless: gitLockLeft,
+				onFailure: (_, rank) => seen.push(rank)
+			}
+		);
+		expect(result).toBe(failure);
+		expect(tries).toBe(1);
+		expect(pauses).toEqual([]);
+		expect(seen).toEqual([1]);
+	});
+
+	it('une coupure de réseau n’est pas un .lock laissé', () => {
+		expect(gitLockLeft('arrêtée (délai dépassé)')).toBe(false);
+		expect(
+			gitLockLeft(
+				"fatal: unable to access 'https://github.com/x/y.git/': Could not resolve host: github.com"
+			)
+		).toBe(false);
+	});
+
+	it('chaque essai raté est dit, avec son rang', async () => {
+		const seen: string[] = [];
+		await withPatience(async () => 'coupé', {
+			tries: 3,
+			pauseMs: 1000,
+			sleep,
+			onFailure: (failure, rank) => seen.push(`${rank} ${failure}`)
+		});
+		expect(seen).toEqual(['1 coupé', '2 coupé', '3 coupé']);
+	});
+
+	it('zéro essai : refusé', async () => {
+		await expect(
+			withPatience(async () => null, { tries: 0, pauseMs: 1000, sleep })
+		).rejects.toThrow();
 	});
 
 	it('un seul essai permis : la cause telle quelle', async () => {

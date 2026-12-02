@@ -58,6 +58,7 @@ import {
 	deadNightLine,
 	deliveredNotice,
 	formatSummary,
+	gitLockLeft,
 	nightVerifsArgs,
 	isNight,
 	lockIsStale,
@@ -72,8 +73,8 @@ import {
 	readReplay,
 	redsToNotify,
 	staleDays,
-	withPatience,
 	struckIds,
+	withPatience,
 	type BrokenProof,
 	type Guard,
 	type Night,
@@ -280,7 +281,10 @@ async function prepare(depot: string, worktree: string): Promise<string | null> 
 		{
 			tries: FETCH_TRIES,
 			pauseMs: FETCH_PAUSE_MINUTES * MINUTE,
-			sleep: (ms) => new Promise((done) => setTimeout(done, ms))
+			sleep: (ms) => new Promise((done) => setTimeout(done, ms)),
+			hopeless: gitLockLeft,
+			onFailure: (failure, rank) =>
+				console.log(`git fetch : essai ${rank}/${FETCH_TRIES} : ${failure}`)
 		}
 	);
 	if (fetchFailure !== null) return `git fetch : ${fetchFailure}`;
