@@ -1908,8 +1908,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    **Fraction irréductible** (outils-manquants n° 113, `reduced-fraction-form.ts`,
    `reducedFraction`, éditeur « Fraction irréductible (−12/5 ; décimal refusé) ») : fraction
    irréductible d'entiers, signe devant la barre, ou entier seul (`analyzeReducedFraction`). Attendu
-   −12/5 : `-\frac{12}{5}` et `-12/5` (en ligne, le signe est devant toute l'écriture) justes ;
-   signe au numérateur (`\frac{-12}{5}`) ou au dénominateur (`\frac{12}{-5}`) ½ point (« Écris le
+   −12/5 : `-\frac{12}{5}` juste ;
+   signe au numérateur (`\frac{-12}{5}`, `-12/5` en ligne) ou au dénominateur (`\frac{12}{-5}`) ½ point (« Écris le
    signe moins devant la fraction. ») ; décimal de même valeur (`−2,4`, `3 × 10^{-1}`) refusé
    (« Écris le résultat sous forme de fraction. ») ; `−24/10`, `10/5` → « Réduis la fraction. » ;
    `12 ÷ 5`, `12 : 5` (une division à faire), `2/1`, `−0`, `0/5`, entier écrit en puissance de 10
