@@ -205,6 +205,54 @@
 					"{{if:k==0|La probabilité cherchée est $\\textcolor{{{color:primary.0}}}{ {{eval:(g+n)/100;d}} }$.|« Perdre » est l'évènement contraire de « ne pas perdre » : $P(\\text{perdre}) = 1 - {{eval:(g+n)/100;d}} = \\textcolor{{{color:primary.0}}}{ {{eval:1-(g+n)/100;d}} }$.}}"
 				]
 			}
+		},
+		{
+			"statement": "{{if:t==0|Un archer tire quatre flèches sur une cible.|{{if:t==1|On lance quatre fois une pièce truquée.|{{if:t==2|Un contrôle examine quatre pièces prises au hasard.|On observe la météo pendant quatre jours de suite.}}}}}}\n\nLa probabilité {{if:s==0|{{if:t==0|que l'archer atteigne la cible au moins une fois|{{if:t==1|qu'on obtienne au moins une fois pile|{{if:t==2|qu'au moins une des quatre pièces soit défectueuse|qu'il pleuve au moins un jour}}}}}}|{{if:t==0|que l'archer n'atteigne jamais la cible|{{if:t==1|qu'on n'obtienne jamais pile|{{if:t==2|qu'aucune des quatre pièces ne soit défectueuse|qu'il ne pleuve aucun jour}}}}}}}} est ${{eval:a/100;d}}$.\n\nQuelle est la probabilité {{if:s==0|{{if:t==0|que l'archer n'atteigne jamais la cible|{{if:t==1|qu'on n'obtienne jamais pile|{{if:t==2|qu'aucune des quatre pièces ne soit défectueuse|qu'il ne pleuve aucun jour}}}}}}|{{if:t==0|que l'archer atteigne la cible au moins une fois|{{if:t==1|qu'on obtienne au moins une fois pile|{{if:t==2|qu'au moins une des quatre pièces soit défectueuse|qu'il pleuve au moins un jour}}}}}}}} ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "s",
+					"expression": "0..1"
+				},
+				{
+					"name": "a",
+					"expression": "11..89"
+				}
+			],
+			"conditions": ["mod(a,10) != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:1-a/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:a/100;d}}",
+							"message": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire.",
+							"label": "Probabilité donnée recopiée"
+						},
+						{
+							"answer": "{{eval:1-a/400;d}}",
+							"message": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre.",
+							"label": "Probabilité partagée entre les quatre tirages"
+						},
+						{
+							"answer": "{{eval:100-a}}",
+							"message": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage.",
+							"label": "Pourcentage au lieu d'une probabilité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Évènement contraire.** $P(\\text{non } A) = 1 - P(A)$ : un évènement et son contraire ont des probabilités de somme $1$.",
+					"Le contraire de « au moins une fois » est « aucune fois » (et inversement) : les deux évènements ne peuvent pas se produire ensemble et, à eux deux, ils couvrent tous les cas. On n'a pas à étudier chaque tirage un par un.",
+					"$1 - {{eval:a/100;d}} = \\textcolor{{{color:primary.0}}}{{{eval:1-a/100;d}}}$."
+				]
+			},
+			"hint": "Quel est l'évènement contraire de celui dont on te donne la probabilité ? Les quatre tirages ne se traitent pas un par un."
 		}
 	],
 	"testSpecs": [
@@ -627,6 +675,453 @@
 			},
 			"description": "Perdre g=45 n=25 : 1 − nul",
 			"variationIndex": 5
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : 0{,}63",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}63"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : virgule simple",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,63"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : fraction irréductible",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{63}{100}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : erreur recopie",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire."
+			},
+			"answers": ["0{,}37"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : erreur partage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+			},
+			"answers": ["0{,}9075"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 0, sens 0, p = 37 % : erreur pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "0",
+				"s": "0",
+				"a": "37"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+			},
+			"answers": ["63"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : 0{,}36",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}36"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : virgule simple",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,36"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : fraction irréductible",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{25}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : fraction non réduite, demi-point",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{36}{100}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : erreur recopie",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire."
+			},
+			"answers": ["0{,}64"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : erreur partage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+			},
+			"answers": ["0{,}84"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 1, sens 1, p = 64 % : erreur pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "1",
+				"s": "1",
+				"a": "64"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+			},
+			"answers": ["36"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : 0{,}18",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}18"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : virgule simple",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,18"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : fraction irréductible",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{50}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : fraction non réduite, demi-point",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{18}{100}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : erreur recopie",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire."
+			},
+			"answers": ["0{,}82"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : erreur partage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+			},
+			"answers": ["0{,}795"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 0, p = 82 % : erreur pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "0",
+				"a": "82"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+			},
+			"answers": ["18"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : 0{,}81",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}81"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : virgule simple",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,81"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : fraction irréductible",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{81}{100}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : erreur recopie",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire."
+			},
+			"answers": ["0{,}19"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : erreur partage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+			},
+			"answers": ["0{,}9525"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 3, sens 1, p = 19 % : erreur pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "3",
+				"s": "1",
+				"a": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+			},
+			"answers": ["81"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : 0{,}45",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}45"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : virgule simple",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0,45"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : fraction irréductible",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{20}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : fraction non réduite, demi-point",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{45}{100}"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : erreur recopie",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as recopié la probabilité donnée : on demande celle de l'évènement contraire."
+			},
+			"answers": ["0{,}55"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : erreur partage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+			},
+			"answers": ["0{,}8625"]
+		},
+		{
+			"description": "Au moins une / aucune, contexte 2, sens 1, p = 55 % : erreur pourcentage",
+			"variationIndex": 6,
+			"variables": {
+				"t": "2",
+				"s": "1",
+				"a": "55"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+			},
+			"answers": ["45"]
 		}
 	]
 }

@@ -332,6 +332,66 @@
 					"L'évènement est réalisé dans ${{n}}$ cases : $P=\\dfrac{ {{n}} }{24}=\\textcolor{{{color:primary.0}}}{ {{solution}} }$."
 				]
 			}
+		},
+		{
+			"statement": "On lance deux dés équilibrés à quatre faces (numérotées de $1$ à $4$) et on additionne les deux nombres obtenus.\n\nQuelle est la probabilité d'obtenir une somme égale à ${{s}}$ ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "s",
+					"expression": "2..8"
+				},
+				{
+					"name": "k",
+					"expression": "eval:min(s-1,9-s)"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(k,16)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:k/g"
+				},
+				{
+					"name": "Td",
+					"expression": "eval:16/g"
+				},
+				{
+					"name": "E3d",
+					"expression": "{{if:k==1|4|16}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Td}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{1}{7}",
+							"message": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples.",
+							"label": "Sept sommes prises pour des issues"
+						},
+						{
+							"answer": "\\frac{ {{k}} }{8}",
+							"message": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8.",
+							"label": "Dénominateur 4 + 4"
+						},
+						{
+							"answer": "\\frac{1}{ {{E3d}} }",
+							"message": "{{if:k==1|Il y a 16 couples de faces, pas 4 : chaque dé a 4 faces et on lance les deux dés.|Plusieurs couples de faces donnent cette somme, et deux couples dans un ordre différent sont deux issues différentes : compte-les tous.}}",
+							"label": "Une seule issue, ou dénominateur 4"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Deux épreuves.** On écrit toutes les issues (tableau ou arbre) : elles sont équiprobables, puis on compte celles qui réalisent l'évènement.",
+					"Chaque dé a $4$ faces : le tableau a $4 \\times 4 = 16$ cases, donc $16$ issues équiprobables. Dans la case de la ligne $x$ et de la colonne $y$, on écrit $x+y$.",
+					"La somme ${{s}}$ apparaît ${{k}}$ fois : $P=\\dfrac{ {{k}} }{16}{{if:g>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$, soit $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Td}} } }$."
+				]
+			},
+			"hint": "Dresse le tableau des $16$ issues : un dé en lignes, l'autre en colonnes, la somme dans chaque case. Compte ensuite les cases où elle vaut la somme demandée."
 		}
 	],
 	"testSpecs": [
@@ -1101,6 +1161,320 @@
 			},
 			"description": "Dés 4 et 6, k=3 : 10",
 			"variationIndex": 7
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 2 : 1/16",
+			"variationIndex": 8,
+			"variables": {
+				"s": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 2 : écriture décimale 0.0625",
+			"variationIndex": 8,
+			"variables": {
+				"s": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.0625"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 2 : erreur sept sommes",
+			"variationIndex": 8,
+			"variables": {
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 2 : erreur dénominateur 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8."
+			},
+			"answers": ["\\frac{1}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 2 : erreur une seule issue ou dénominateur 4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 16 couples de faces, pas 4 : chaque dé a 4 faces et on lance les deux dés."
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : 1/8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : écriture décimale 0.125",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.125"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : fraction non réduite",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : erreur sept sommes",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : erreur dénominateur 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8."
+			},
+			"answers": ["\\frac{2}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 3 : erreur une seule issue ou dénominateur 4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples de faces donnent cette somme, et deux couples dans un ordre différent sont deux issues différentes : compte-les tous."
+			},
+			"answers": ["\\frac{1}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : 1/4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{4}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : écriture décimale 0.25",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.25"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : fraction non réduite",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{4}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : erreur sept sommes",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : erreur dénominateur 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8."
+			},
+			"answers": ["\\frac{4}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 5 : erreur une seule issue ou dénominateur 4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples de faces donnent cette somme, et deux couples dans un ordre différent sont deux issues différentes : compte-les tous."
+			},
+			"answers": ["\\frac{1}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 6 : 3/16",
+			"variationIndex": 8,
+			"variables": {
+				"s": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 6 : écriture décimale 0.1875",
+			"variationIndex": 8,
+			"variables": {
+				"s": "6"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.1875"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 6 : erreur sept sommes",
+			"variationIndex": 8,
+			"variables": {
+				"s": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 6 : erreur dénominateur 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8."
+			},
+			"answers": ["\\frac{3}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 6 : erreur une seule issue ou dénominateur 4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "6"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Plusieurs couples de faces donnent cette somme, et deux couples dans un ordre différent sont deux issues différentes : compte-les tous."
+			},
+			"answers": ["\\frac{1}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 8 : 1/16",
+			"variationIndex": 8,
+			"variables": {
+				"s": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{16}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 8 : écriture décimale 0.0625",
+			"variationIndex": 8,
+			"variables": {
+				"s": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.0625"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 8 : erreur sept sommes",
+			"variationIndex": 8,
+			"variables": {
+				"s": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Les sommes possibles (de 2 à 8) ne sont pas équiprobables : ce sont les couples de faces qui le sont. Dresse le tableau de tous les couples."
+			},
+			"answers": ["\\frac{1}{7}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 8 : erreur dénominateur 8",
+			"variationIndex": 8,
+			"variables": {
+				"s": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 4 × 4 = 16 issues possibles, pas 4 + 4 = 8."
+			},
+			"answers": ["\\frac{1}{8}"]
+		},
+		{
+			"description": "Deux dés à 4 faces, somme 8 : erreur une seule issue ou dénominateur 4",
+			"variationIndex": 8,
+			"variables": {
+				"s": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a 16 couples de faces, pas 4 : chaque dé a 4 faces et on lance les deux dés."
+			},
+			"answers": ["\\frac{1}{4}"]
 		}
 	]
 }

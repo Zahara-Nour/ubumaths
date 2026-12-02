@@ -130,6 +130,102 @@
 					"$P(B)={{eval:n*r/(d*s)}}+{{eval:(d-n)*m/(d*q)}}={{eval:n*r/(d*s)+(d-n)*m/(d*q)}}$"
 				]
 			}
+		},
+		{
+			"statement": "Deux urnes contiennent des boules indiscernables au toucher, chacune portant un numéro.\n\nL'urne $A$ contient ${{nA}}$ boules, numérotées : {{if:t==0|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==1|$3 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==2|$1 \\; ; \\; 2 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 12$|{{if:t==3|$2 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11$|{{if:t==4|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==5|$1 \\; ; \\; 2 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==6|$1 \\; ; \\; 2 \\; ; \\; 4 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 12$|{{if:t==7|$1 \\; ; \\; 3 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==8|$3 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 10$|{{if:t==9|$1 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 10$|{{if:t==10|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==11|$2 \\; ; \\; 3 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==12|$3 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 10 \\; ; \\; 11$|{{if:t==13|$2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==14|$2 \\; ; \\; 4 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11$|{{if:t==15|$1 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 11$|{{if:t==16|$6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 12$|{{if:t==17|$2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 7 \\; ; \\; 9$|{{if:t==18|$4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 12$|$1 \\; ; \\; 2 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 9$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}.\n\nL'urne $B$ contient ${{nB}}$ boules, numérotées : {{if:t==0|$1 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 11$|{{if:t==1|$5 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==2|$1 \\; ; \\; 3 \\; ; \\; 7 \\; ; \\; 8 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==3|$1 \\; ; \\; 2 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==4|$1 \\; ; \\; 2 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 9$|{{if:t==5|$4 \\; ; \\; 5 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==6|$5 \\; ; \\; 6 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==7|$2 \\; ; \\; 8 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==8|$2 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 8$|{{if:t==9|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 6 \\; ; \\; 9$|{{if:t==10|$3 \\; ; \\; 4 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 8$|{{if:t==11|$3 \\; ; \\; 4 \\; ; \\; 7 \\; ; \\; 9 \\; ; \\; 10 \\; ; \\; 11$|{{if:t==12|$2 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==13|$2 \\; ; \\; 3 \\; ; \\; 4 \\; ; \\; 12$|{{if:t==14|$2 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 9$|{{if:t==15|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 7 \\; ; \\; 11 \\; ; \\; 12$|{{if:t==16|$1 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==17|$1 \\; ; \\; 2 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==18|$1 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 12$|$4 \\; ; \\; 5 \\; ; \\; 6 \\; ; \\; 10 \\; ; \\; 11 \\; ; \\; 12$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}.\n\nOn lance une pièce équilibrée : sur Pile, on tire une boule au hasard dans l'urne $A$ ; sur Face, dans l'urne $B$.\n\nQuelle est la probabilité que le numéro de la boule tirée soit {{if:c==0|pair|{{if:c==1|impair|{{if:c==2|un multiple de $3$|un nombre premier}}}}}} ? Donne le résultat en fraction irréductible.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "t",
+					"expression": "0..19"
+				},
+				{
+					"name": "c",
+					"expression": "{{if:t==0|0|{{if:t==1|0|{{if:t==2|0|{{if:t==3|0|{{if:t==4|0|{{if:t==5|1|{{if:t==6|1|{{if:t==7|1|{{if:t==8|1|{{if:t==9|1|{{if:t==10|2|{{if:t==11|2|{{if:t==12|2|{{if:t==13|2|{{if:t==14|2|{{if:t==15|3|{{if:t==16|3|{{if:t==17|3|{{if:t==18|3|3}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nA",
+					"expression": "{{if:t==0|7|{{if:t==1|7|{{if:t==2|6|{{if:t==3|5|{{if:t==4|6|{{if:t==5|6|{{if:t==6|6|{{if:t==7|6|{{if:t==8|5|{{if:t==9|5|{{if:t==10|7|{{if:t==11|5|{{if:t==12|5|{{if:t==13|7|{{if:t==14|5|{{if:t==15|4|{{if:t==16|4|{{if:t==17|5|{{if:t==18|7|5}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "fA",
+					"expression": "{{if:t==0|2|{{if:t==1|3|{{if:t==2|4|{{if:t==3|3|{{if:t==4|2|{{if:t==5|2|{{if:t==6|2|{{if:t==7|3|{{if:t==8|3|{{if:t==9|3|{{if:t==10|2|{{if:t==11|3|{{if:t==12|1|{{if:t==13|3|{{if:t==14|1|{{if:t==15|2|{{if:t==16|1|{{if:t==17|3|{{if:t==18|2|2}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "nB",
+					"expression": "{{if:t==0|5|{{if:t==1|5|{{if:t==2|7|{{if:t==3|7|{{if:t==4|7|{{if:t==5|5|{{if:t==6|4|{{if:t==7|4|{{if:t==8|4|{{if:t==9|6|{{if:t==10|5|{{if:t==11|6|{{if:t==12|7|{{if:t==13|4|{{if:t==14|6|{{if:t==15|6|{{if:t==16|5|{{if:t==17|7|{{if:t==18|4|6}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "fB",
+					"expression": "{{if:t==0|2|{{if:t==1|1|{{if:t==2|3|{{if:t==3|4|{{if:t==4|3|{{if:t==5|2|{{if:t==6|2|{{if:t==7|1|{{if:t==8|2|{{if:t==9|3|{{if:t==10|1|{{if:t==11|2|{{if:t==12|2|{{if:t==13|2|{{if:t==14|3|{{if:t==15|4|{{if:t==16|3|{{if:t==17|5|{{if:t==18|1|2}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "oA",
+					"expression": "{{if:t==0|0|{{if:t==1|0|{{if:t==2|0|{{if:t==3|0|{{if:t==4|0|{{if:t==5|0|{{if:t==6|0|{{if:t==7|0|{{if:t==8|0|{{if:t==9|0|{{if:t==10|0|{{if:t==11|0|{{if:t==12|0|{{if:t==13|0|{{if:t==14|0|{{if:t==15|1|{{if:t==16|0|{{if:t==17|0|{{if:t==18|0|1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "oB",
+					"expression": "{{if:t==0|0|{{if:t==1|0|{{if:t==2|0|{{if:t==3|0|{{if:t==4|0|{{if:t==5|0|{{if:t==6|0|{{if:t==7|0|{{if:t==8|0|{{if:t==9|0|{{if:t==10|0|{{if:t==11|0|{{if:t==12|0|{{if:t==13|0|{{if:t==14|0|{{if:t==15|1|{{if:t==16|1|{{if:t==17|1|{{if:t==18|1|0}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+				},
+				{
+					"name": "Num",
+					"expression": "eval:fA*nB+fB*nA"
+				},
+				{
+					"name": "Den",
+					"expression": "eval:2*nA*nB"
+				},
+				{
+					"name": "g",
+					"expression": "eval:gcd(Num,Den)"
+				},
+				{
+					"name": "Rn",
+					"expression": "eval:Num/g"
+				},
+				{
+					"name": "Td",
+					"expression": "eval:Den/g"
+				},
+				{
+					"name": "X3n",
+					"expression": "{{if:c==3|{{eval:(fA+oA)*nB+(fB+oB)*nA}}|{{eval:fA}}}}"
+				},
+				{
+					"name": "X3d",
+					"expression": "{{if:c==3|{{eval:2*nA*nB}}|{{eval:nA}}}}"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "\\frac{ {{Rn}} }{ {{Td}} }",
+					"expectedErrors": [
+						{
+							"answer": "\\frac{ {{eval:fA+fB}} }{ {{eval:nA+nB}} }",
+							"message": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne.",
+							"label": "Boules mises ensemble"
+						},
+						{
+							"answer": "\\frac{ {{Num}} }{ {{eval:nA*nB}} }",
+							"message": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne.",
+							"label": "Probabilités additionnées"
+						},
+						{
+							"answer": "\\frac{ {{X3n}} }{ {{X3d}} }",
+							"message": "{{if:c==3|Un n'est pas un nombre premier : il n'a qu'un seul diviseur.|Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B.}}",
+							"label": "Un compté premier, ou urne A seule"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pile et Face forment une partition de l'univers : d'après la formule des probabilités totales, $P(N)=\\dfrac{1}{2}\\times P_A(N)+\\dfrac{1}{2}\\times P_B(N)$, où $N$ est l'évènement « le numéro tiré est {{if:c==0|pair|{{if:c==1|impair|{{if:c==2|un multiple de $3$|un nombre premier}}}}}} ».",
+					"Urne $A$ : les numéros qui conviennent sont {{if:t==0|$2 \\; ; \\; 12$|{{if:t==1|$6 \\; ; \\; 8 \\; ; \\; 12$|{{if:t==2|$2 \\; ; \\; 6 \\; ; \\; 8 \\; ; \\; 12$|{{if:t==3|$2 \\; ; \\; 8 \\; ; \\; 10$|{{if:t==4|$2 \\; ; \\; 6$|{{if:t==5|$1 \\; ; \\; 7$|{{if:t==6|$1 \\; ; \\; 7$|{{if:t==7|$1 \\; ; \\; 3 \\; ; \\; 9$|{{if:t==8|$3 \\; ; \\; 5 \\; ; \\; 7$|{{if:t==9|$1 \\; ; \\; 5 \\; ; \\; 9$|{{if:t==10|$3 \\; ; \\; 12$|{{if:t==11|$3 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==12|$3$|{{if:t==13|$3 \\; ; \\; 9 \\; ; \\; 12$|{{if:t==14|$9$|{{if:t==15|$5 \\; ; \\; 11$|{{if:t==16|$7$|{{if:t==17|$2 \\; ; \\; 3 \\; ; \\; 7$|{{if:t==18|$5 \\; ; \\; 7$|$2 \\; ; \\; 7$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}, soit ${{fA}}$ {{if:fA==1|boule|boules}} sur ${{nA}}$ : $P_A(N)=\\dfrac{ {{fA}} }{ {{nA}} }$. Urne $B$ : {{if:t==0|$4 \\; ; \\; 6$|{{if:t==1|$12$|{{if:t==2|$8 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==3|$2 \\; ; \\; 6 \\; ; \\; 10 \\; ; \\; 12$|{{if:t==4|$2 \\; ; \\; 4 \\; ; \\; 6$|{{if:t==5|$5 \\; ; \\; 11$|{{if:t==6|$5 \\; ; \\; 9$|{{if:t==7|$11$|{{if:t==8|$3 \\; ; \\; 5$|{{if:t==9|$1 \\; ; \\; 3 \\; ; \\; 9$|{{if:t==10|$3$|{{if:t==11|$3 \\; ; \\; 9$|{{if:t==12|$6 \\; ; \\; 12$|{{if:t==13|$3 \\; ; \\; 12$|{{if:t==14|$3 \\; ; \\; 6 \\; ; \\; 9$|{{if:t==15|$2 \\; ; \\; 3 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==16|$5 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==17|$2 \\; ; \\; 3 \\; ; \\; 5 \\; ; \\; 7 \\; ; \\; 11$|{{if:t==18|$5$|$5 \\; ; \\; 11$}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}, soit ${{fB}}$ {{if:fB==1|boule|boules}} sur ${{nB}}$ : $P_B(N)=\\dfrac{ {{fB}} }{ {{nB}} }$.{{if:c==3| (Le numéro $1$ n'est pas un nombre premier.)}}",
+					"$P(N)=\\dfrac{1}{2}\\times\\dfrac{ {{fA}} }{ {{nA}} }+\\dfrac{1}{2}\\times\\dfrac{ {{fB}} }{ {{nB}} }=\\dfrac{ {{Num}} }{ {{Den}} }{{if:g>1|=\\dfrac{ {{Rn}} }{ {{Td}} } }}$, soit $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Td}} } }$."
+				]
+			},
+			"hint": "La pièce choisit l'urne : écris la probabilité de l'évènement dans chaque urne (une fraction), puis combine-les avec la probabilité de choisir chaque urne."
 		}
 	],
 	"testSpecs": [
@@ -367,6 +463,712 @@
 			},
 			"description": "variation 2 : fraction non réduite 21/35",
 			"variationIndex": 2
+		},
+		{
+			"description": "Urnes 0 (évènement 0) : 12/35",
+			"variationIndex": 3,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{12}{35}"]
+		},
+		{
+			"description": "Urnes 0 (évènement 0) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{24}{70}"]
+		},
+		{
+			"description": "Urnes 0 (évènement 0) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{4}{12}"]
+		},
+		{
+			"description": "Urnes 0 (évènement 0) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{24}{35}"]
+		},
+		{
+			"description": "Urnes 0 (évènement 0) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{2}{7}"]
+		},
+		{
+			"description": "Urnes 2 (évènement 0) : 23/42",
+			"variationIndex": 3,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{23}{42}"]
+		},
+		{
+			"description": "Urnes 2 (évènement 0) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{46}{84}"]
+		},
+		{
+			"description": "Urnes 2 (évènement 0) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{7}{13}"]
+		},
+		{
+			"description": "Urnes 2 (évènement 0) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{46}{42}"]
+		},
+		{
+			"description": "Urnes 2 (évènement 0) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{4}{6}"]
+		},
+		{
+			"description": "Urnes 4 (évènement 0) : 8/21",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{8}{21}"]
+		},
+		{
+			"description": "Urnes 4 (évènement 0) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{32}{84}"]
+		},
+		{
+			"description": "Urnes 4 (évènement 0) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{5}{13}"]
+		},
+		{
+			"description": "Urnes 4 (évènement 0) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{32}{42}"]
+		},
+		{
+			"description": "Urnes 4 (évènement 0) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{2}{6}"]
+		},
+		{
+			"description": "Urnes 5 (évènement 1) : 11/30",
+			"variationIndex": 3,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{30}"]
+		},
+		{
+			"description": "Urnes 5 (évènement 1) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{22}{60}"]
+		},
+		{
+			"description": "Urnes 5 (évènement 1) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{4}{11}"]
+		},
+		{
+			"description": "Urnes 5 (évènement 1) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{22}{30}"]
+		},
+		{
+			"description": "Urnes 5 (évènement 1) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "5"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{2}{6}"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : 3/8",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{8}"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : écriture décimale 0.375",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.375"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{18}{48}"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{4}{10}"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{18}{24}"]
+		},
+		{
+			"description": "Urnes 7 (évènement 1) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{3}{6}"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : 11/20",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{20}"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : écriture décimale 0.55",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.55"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{33}{60}"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{6}{11}"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{33}{30}"]
+		},
+		{
+			"description": "Urnes 9 (évènement 1) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{3}{5}"]
+		},
+		{
+			"description": "Urnes 10 (évènement 2) : 17/70",
+			"variationIndex": 3,
+			"variables": {
+				"t": "10"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{17}{70}"]
+		},
+		{
+			"description": "Urnes 10 (évènement 2) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{3}{12}"]
+		},
+		{
+			"description": "Urnes 10 (évènement 2) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{17}{35}"]
+		},
+		{
+			"description": "Urnes 10 (évènement 2) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "10"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{2}{7}"]
+		},
+		{
+			"description": "Urnes 13 (évènement 2) : 13/28",
+			"variationIndex": 3,
+			"variables": {
+				"t": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{13}{28}"]
+		},
+		{
+			"description": "Urnes 13 (évènement 2) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "13"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{26}{56}"]
+		},
+		{
+			"description": "Urnes 13 (évènement 2) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{5}{11}"]
+		},
+		{
+			"description": "Urnes 13 (évènement 2) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{26}{28}"]
+		},
+		{
+			"description": "Urnes 13 (évènement 2) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as regardé que l'urne A : la pièce peut aussi désigner l'urne B."
+			},
+			"answers": ["\\frac{3}{7}"]
+		},
+		{
+			"description": "Urnes 15 (évènement 3) : 7/12",
+			"variationIndex": 3,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{12}"]
+		},
+		{
+			"description": "Urnes 15 (évènement 3) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{28}{48}"]
+		},
+		{
+			"description": "Urnes 15 (évènement 3) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{6}{10}"]
+		},
+		{
+			"description": "Urnes 15 (évènement 3) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{28}{24}"]
+		},
+		{
+			"description": "Urnes 15 (évènement 3) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "15"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{38}{48}"]
+		},
+		{
+			"description": "Urnes 17 (évènement 3) : 23/35",
+			"variationIndex": 3,
+			"variables": {
+				"t": "17"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{23}{35}"]
+		},
+		{
+			"description": "Urnes 17 (évènement 3) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "17"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{46}{70}"]
+		},
+		{
+			"description": "Urnes 17 (évènement 3) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{8}{12}"]
+		},
+		{
+			"description": "Urnes 17 (évènement 3) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{46}{35}"]
+		},
+		{
+			"description": "Urnes 17 (évènement 3) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "17"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{51}{70}"]
+		},
+		{
+			"description": "Urnes 18 (évènement 3) : 15/56",
+			"variationIndex": 3,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{15}{56}"]
+		},
+		{
+			"description": "Urnes 18 (évènement 3) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{3}{11}"]
+		},
+		{
+			"description": "Urnes 18 (évènement 3) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{15}{28}"]
+		},
+		{
+			"description": "Urnes 18 (évènement 3) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "18"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{22}{56}"]
+		},
+		{
+			"description": "Urnes 19 (évènement 3) : 11/30",
+			"variationIndex": 3,
+			"variables": {
+				"t": "19"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{11}{30}"]
+		},
+		{
+			"description": "Urnes 19 (évènement 3) : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"t": "19"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{22}{60}"]
+		},
+		{
+			"description": "Urnes 19 (évènement 3) : erreur boules ensemble",
+			"variationIndex": 3,
+			"variables": {
+				"t": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as mis toutes les boules des deux urnes ensemble : on ne tire pas dans une urne unique, la pièce désigne d'abord l'urne."
+			},
+			"answers": ["\\frac{4}{11}"]
+		},
+		{
+			"description": "Urnes 19 (évènement 3) : erreur probabilités additionnées",
+			"variationIndex": 3,
+			"variables": {
+				"t": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as additionné les deux probabilités : chaque urne n'est choisie qu'une fois sur deux, il faut en faire la moyenne."
+			},
+			"answers": ["\\frac{22}{30}"]
+		},
+		{
+			"description": "Urnes 19 (évènement 3) : erreur un compté premier ou urne A seule",
+			"variationIndex": 3,
+			"variables": {
+				"t": "19"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un n'est pas un nombre premier : il n'a qu'un seul diviseur."
+			},
+			"answers": ["\\frac{28}{60}"]
 		}
 	]
 }

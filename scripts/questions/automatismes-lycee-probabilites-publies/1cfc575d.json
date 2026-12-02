@@ -127,6 +127,58 @@
 					"$P(A\\cap \\overline{B})=P(A)\\times P_A(\\overline{B})=\\dfrac{ {{n}} }{ {{d}} }\\times\\dfrac{ {{eval:s-r}} }{ {{s}} }={{eval:n*(s-r)/(d*s)}}$"
 				]
 			}
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous, dont plusieurs branches sont effacées.\n\n```probtree\nA:?\n  C:?\n  \\overline{C}:0.{{nb}}\n\\overline{A}:0.{{na}}\n  C:?\n  \\overline{C}:?\n```\n\nCalcule $P(A\\cap C)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A\\cap C)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "2..8"
+				},
+				{
+					"name": "na",
+					"expression": "eval:10-a"
+				},
+				{
+					"name": "nb",
+					"expression": "eval:10-b"
+				}
+			],
+			"conditions": ["a != 5", "b != 5", "a != b", "a + b != 10"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a*b/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:na*b/100}}",
+							"message": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā.",
+							"label": "P(Ā) au lieu de P(A)"
+						},
+						{
+							"answer": "{{eval:a*nb/100}}",
+							"message": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là.",
+							"label": "Branche de C̄ au lieu de C"
+						},
+						{
+							"answer": "{{eval:na*nb/100}}",
+							"message": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin.",
+							"label": "Les deux nombres écrits"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Un chemin se calcule par un produit : $P(A\\cap C)=P(A)\\times P_A(C)$. Aucune de ces deux probabilités n'est écrite, mais on peut les déduire de celles qui le sont.",
+					"Les branches issues de la racine sont contraires : $P(A)=1-P(\\overline{A})=1-{{eval:na/10;d}}={{eval:a/10;d}}$. Les deux branches issues de $A$ aussi : $P_A(C)=1-P_A(\\overline{C})=1-{{eval:nb/10;d}}={{eval:b/10;d}}$.",
+					"$P(A\\cap C)={{eval:a/10;d}}\\times{{eval:b/10;d}}=\\textcolor{{{color:primary.0}}}{ {{eval:a*b/100;d}} }$."
+				]
+			},
+			"hint": "Pour le chemin qui passe par $A$ puis par $C$, il te faut $P(A)$ et $P_A(C)$ : aucune n'est écrite, mais les branches contraires s'ajoutent à $1$."
 		}
 	],
 	"testSpecs": [
@@ -345,6 +397,459 @@
 			},
 			"description": "variation 2 : pourcentage refusé",
 			"variationIndex": 2
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : \\frac{6}{25}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{6}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : décimal 0{,}24",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}24"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : décimal à point",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.24"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{12}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : pourcentage refusé",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "bad_form",
+				"constraintViolations": ["form"]
+			},
+			"answers": ["24\\%"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : erreur P(Ā) au lieu de P(A)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā."
+			},
+			"answers": ["\\frac{14}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : erreur branche de C̄ au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là."
+			},
+			"answers": ["\\frac{3}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 8 : erreur les deux nombres écrits",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin."
+			},
+			"answers": ["\\frac{7}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : \\frac{8}{25}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{8}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : décimal 0{,}32",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}32"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : décimal à point",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.32"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{16}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : erreur P(Ā) au lieu de P(A)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā."
+			},
+			"answers": ["\\frac{12}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : erreur branche de C̄ au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là."
+			},
+			"answers": ["\\frac{2}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 4, b = 8 : erreur les deux nombres écrits",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin."
+			},
+			"answers": ["\\frac{3}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : \\frac{6}{25}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{6}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : décimal 0{,}24",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}24"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : décimal à point",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.24"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{12}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : erreur P(Ā) au lieu de P(A)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā."
+			},
+			"answers": ["\\frac{3}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : erreur branche de C̄ au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là."
+			},
+			"answers": ["\\frac{14}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 8, b = 3 : erreur les deux nombres écrits",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin."
+			},
+			"answers": ["\\frac{7}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : \\frac{7}{25}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : décimal 0{,}28",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}28"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : décimal à point",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.28"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{14}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : erreur P(Ā) au lieu de P(A)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā."
+			},
+			"answers": ["\\frac{3}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : erreur branche de C̄ au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là."
+			},
+			"answers": ["\\frac{21}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 7, b = 4 : erreur les deux nombres écrits",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin."
+			},
+			"answers": ["\\frac{9}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : \\frac{3}{25}",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : décimal 0{,}12",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}12"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : décimal à point",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0.12"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{6}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : erreur P(Ā) au lieu de P(A)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la probabilité de Ā écrite sur l'arbre : celle du chemin demandé commence par A, dont la probabilité se déduit de celle de Ā."
+			},
+			"answers": ["\\frac{7}{25}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : erreur branche de C̄ au lieu de C",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as utilisé la branche écrite, qui mène à l'évènement contraire de C : le chemin demandé passe par C, dont la probabilité sachant A se déduit de celle-là."
+			},
+			"answers": ["\\frac{9}{50}"]
+		},
+		{
+			"description": "P(A∩C), a = 3, b = 4 : erreur les deux nombres écrits",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié les deux nombres écrits sur l'arbre : ils ne sont pas sur le chemin demandé. Il faut d'abord retrouver les deux probabilités de ce chemin."
+			},
+			"answers": ["\\frac{21}{50}"]
 		}
 	]
 }

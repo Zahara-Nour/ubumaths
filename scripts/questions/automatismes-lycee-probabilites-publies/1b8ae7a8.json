@@ -203,6 +203,102 @@
 					"$P={{if:k==0|{{eval:q2/100;d}}+{{eval:q4/100;d}}+{{eval:q6/100;d}}|{{eval:q5/100;d}}+{{eval:q6/100;d}}}}=\\textcolor{{{color:primary.0}}}{ {{eval:((1-k)*(q2+q4+q6)+k*(q5+q6))/100;d}} }$."
 				]
 			}
+		},
+		{
+			"statement": "On lance un dé truqué à quatre faces. Le tableau donne la probabilité d'obtenir chacune des trois premières faces ; celle de la face $4$ est effacée.\n\n| Face | Probabilité |\n|---|---|\n| $1$ | {{if:o==0|${{eval:c/100;d}}$|$\\dfrac{ {{n1}} }{ {{dd1}} }$}} |\n| $2$ | {{if:o==0|$\\dfrac{ {{n1}} }{ {{dd1}} }$|{{if:o==1|${{eval:c/100;d}}$|$\\dfrac{ {{n2}} }{ {{dd2}} }$}}}} |\n| $3$ | {{if:o==2|${{eval:c/100;d}}$|$\\dfrac{ {{n2}} }{ {{dd2}} }$}} |\n| $4$ | … |\n\nQuelle est la probabilité d'obtenir la face $4$ ? Donne le résultat sous la forme d'une fraction irréductible ou d'un nombre décimal.\n\n$$?$$",
+			"variables": [
+				{
+					"name": "o",
+					"expression": "0..2"
+				},
+				{
+					"name": "dd1",
+					"expression": "4|5|10"
+				},
+				{
+					"name": "dd2",
+					"expression": "4|5|10"
+				},
+				{
+					"name": "n1",
+					"expression": "1..3"
+				},
+				{
+					"name": "n2",
+					"expression": "1..3"
+				},
+				{
+					"name": "cj",
+					"expression": "1..7"
+				},
+				{
+					"name": "c",
+					"expression": "eval:5*cj"
+				},
+				{
+					"name": "fA",
+					"expression": "eval:n1*100/dd1"
+				},
+				{
+					"name": "fB",
+					"expression": "eval:n2*100/dd2"
+				},
+				{
+					"name": "S",
+					"expression": "eval:fA+fB+c"
+				},
+				{
+					"name": "R",
+					"expression": "eval:100-S"
+				},
+				{
+					"name": "dern",
+					"expression": "{{if:o==2|{{c}}|{{fB}}}}"
+				}
+			],
+			"conditions": [
+				"gcd(n1,dd1) == 1",
+				"gcd(n2,dd2) == 1",
+				"dd1 != dd2",
+				"S >= 40",
+				"S <= 90",
+				"S != 50",
+				"dern != S",
+				"(n1+n2+c) != S",
+				"(n1+n2+c) != 100-dern",
+				"S != 100-dern",
+				"1-(n1+n2+c)/100 != 1-dern/100"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:R/100}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:1-dern/100;d}}",
+							"message": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues.",
+							"label": "Une seule probabilité retirée"
+						},
+						{
+							"answer": "{{eval:S/100;d}}",
+							"message": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1.",
+							"label": "Somme des trois donnée"
+						},
+						{
+							"answer": "{{eval:1-(n1+n2+c)/100;d}}",
+							"message": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal.",
+							"label": "Numérateurs lus comme des centièmes"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Somme des issues.** Les probabilités de toutes les issues d'une expérience ont pour somme $1$.",
+					"On écrit les trois probabilités connues en décimaux : $\\dfrac{ {{n1}} }{ {{dd1}} }={{eval:fA/100;d}}$, $\\dfrac{ {{n2}} }{ {{dd2}} }={{eval:fB/100;d}}$ et ${{eval:c/100;d}}$. Leur somme est ${{eval:S/100;d}}$.",
+					"$P(\\text{face } 4)=1-{{eval:S/100;d}}=\\textcolor{{{color:primary.0}}}{{{eval:R/100;d}}}$."
+				]
+			},
+			"hint": "La somme des probabilités des quatre faces vaut $1$. Commence par écrire les trois probabilités connues sous la même forme (par exemple en décimaux)."
 		}
 	],
 	"testSpecs": [
@@ -570,6 +666,421 @@
 			},
 			"description": "Au moins 5 : contraire",
 			"variationIndex": 2
+		},
+		{
+			"description": "dé à 4 faces, 1/4, 1/5, 0{,}1 : 0{,}45",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"dd1": "4",
+				"dd2": "5",
+				"n1": "1",
+				"n2": "1",
+				"cj": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}45"]
+		},
+		{
+			"description": "dé à 4 faces, 1/4, 1/5, 0{,}1 : fraction irréductible 9/20",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"dd1": "4",
+				"dd2": "5",
+				"n1": "1",
+				"n2": "1",
+				"cj": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{20}"]
+		},
+		{
+			"description": "dé à 4 faces, 1/4, 1/5, 0{,}1 : erreur une seule probabilité retirée",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"dd1": "4",
+				"dd2": "5",
+				"n1": "1",
+				"n2": "1",
+				"cj": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues."
+			},
+			"answers": ["0{,}8"]
+		},
+		{
+			"description": "dé à 4 faces, 1/4, 1/5, 0{,}1 : erreur somme des trois",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"dd1": "4",
+				"dd2": "5",
+				"n1": "1",
+				"n2": "1",
+				"cj": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1."
+			},
+			"answers": ["0{,}55"]
+		},
+		{
+			"description": "dé à 4 faces, 1/4, 1/5, 0{,}1 : erreur numérateurs lus comme des centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"o": "0",
+				"dd1": "4",
+				"dd2": "5",
+				"n1": "1",
+				"n2": "1",
+				"cj": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal."
+			},
+			"answers": ["0{,}88"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}35 : 0{,}15",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}15"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}35 : fraction irréductible 3/20",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{20}"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}35 : erreur une seule probabilité retirée",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues."
+			},
+			"answers": ["0{,}9"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}35 : erreur somme des trois",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1."
+			},
+			"answers": ["0{,}85"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}35 : erreur numérateurs lus comme des centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal."
+			},
+			"answers": ["0{,}62"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}15 : 0{,}35",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}35"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}15 : fraction irréductible 7/20",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{20}"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}15 : erreur une seule probabilité retirée",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues."
+			},
+			"answers": ["0{,}85"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}15 : erreur somme des trois",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1."
+			},
+			"answers": ["0{,}65"]
+		},
+		{
+			"description": "dé à 4 faces, 2/5, 1/10, 0{,}15 : erreur numérateurs lus comme des centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "5",
+				"dd2": "10",
+				"n1": "2",
+				"n2": "1",
+				"cj": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal."
+			},
+			"answers": ["0{,}82"]
+		},
+		{
+			"description": "dé à 4 faces, 1/5, 1/4, 0{,}2 : 0{,}35",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "4",
+				"n1": "1",
+				"n2": "1",
+				"cj": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}35"]
+		},
+		{
+			"description": "dé à 4 faces, 1/5, 1/4, 0{,}2 : fraction irréductible 7/20",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "4",
+				"n1": "1",
+				"n2": "1",
+				"cj": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{20}"]
+		},
+		{
+			"description": "dé à 4 faces, 1/5, 1/4, 0{,}2 : erreur une seule probabilité retirée",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "4",
+				"n1": "1",
+				"n2": "1",
+				"cj": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues."
+			},
+			"answers": ["0{,}75"]
+		},
+		{
+			"description": "dé à 4 faces, 1/5, 1/4, 0{,}2 : erreur somme des trois",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "4",
+				"n1": "1",
+				"n2": "1",
+				"cj": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1."
+			},
+			"answers": ["0{,}65"]
+		},
+		{
+			"description": "dé à 4 faces, 1/5, 1/4, 0{,}2 : erreur numérateurs lus comme des centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"o": "1",
+				"dd1": "5",
+				"dd2": "4",
+				"n1": "1",
+				"n2": "1",
+				"cj": "4"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal."
+			},
+			"answers": ["0{,}78"]
+		},
+		{
+			"description": "dé à 4 faces, 3/4, 1/10, 0{,}05 : 0{,}1",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "4",
+				"dd2": "10",
+				"n1": "3",
+				"n2": "1",
+				"cj": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}1"]
+		},
+		{
+			"description": "dé à 4 faces, 3/4, 1/10, 0{,}05 : fraction irréductible 1/10",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "4",
+				"dd2": "10",
+				"n1": "3",
+				"n2": "1",
+				"cj": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{10}"]
+		},
+		{
+			"description": "dé à 4 faces, 3/4, 1/10, 0{,}05 : erreur une seule probabilité retirée",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "4",
+				"dd2": "10",
+				"n1": "3",
+				"n2": "1",
+				"cj": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as retiré de 1 une seule probabilité : il faut retirer les trois probabilités connues."
+			},
+			"answers": ["0{,}95"]
+		},
+		{
+			"description": "dé à 4 faces, 3/4, 1/10, 0{,}05 : erreur somme des trois",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "4",
+				"dd2": "10",
+				"n1": "3",
+				"n2": "1",
+				"cj": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la somme des trois probabilités connues : la probabilité cherchée est ce qu'il manque pour arriver à 1."
+			},
+			"answers": ["0{,}9"]
+		},
+		{
+			"description": "dé à 4 faces, 3/4, 1/10, 0{,}05 : erreur numérateurs lus comme des centièmes",
+			"variationIndex": 3,
+			"variables": {
+				"o": "2",
+				"dd1": "4",
+				"dd2": "10",
+				"n1": "3",
+				"n2": "1",
+				"cj": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as pris les numérateurs des fractions pour des centièmes : convertis d'abord chaque fraction en décimal."
+			},
+			"answers": ["0{,}91"]
 		}
 	]
 }
