@@ -5,21 +5,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, K1 revue et corrigée, PR en cours d'ouverture._
+_Mis à jour le 2026-12-02, après #3606 (K1 mergée)._
 
-- **État** : K1 écrite, revue (`code-reviewer` Sonnet, 3 constats corrigés, le reste noté au
-  § « K1 — écriture »), tests verts (58 + 2), `check:incremental` 0. Page PROVISOIRE
-  `/nouvelle-calculatrice`, 404 hors dev.
-- **Prochaine action** : la PR de `feat/calculatrice-k1` (voir `gh pr list --search
-"head:feat/calculatrice-k1"`) : CI, `pnpm pr:merger <n>` ; puis K2 (clavier et téléphone),
-  worktree neuf depuis `origin/main`.
+- **État** : K0 (#3605) et **K1 (#3606) mergées** : coquille, accueil à tuiles, application
+  Calculs sans noms, état dans le navigateur, doc `docs/systeme/calculatrice.md`. Page
+  PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun `deploy:prod` demandé). Détail et revue :
+  § « K1 — écriture ».
+- **Prochaine action** : **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
+  comportements K2-N1 à K2-E1), worktree neuf `ubumaths-wt-calculatrice-k2` depuis `origin/main`,
+  tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone.
 - **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q10 (lettres
   et unités au collège), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
-  Q8 étendue aux cos / sin / tan directs en degrés à confirmer. Rien ne bloque la PR K1.
-- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Clavier du
-  téléphone encore celui de l'Atelier (K2). Pour K7 : fonction de l'utilisateur en radians même
-  en DEG.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k1` · `feat/calculatrice-k1`.
+  Q8 étendue aux cos / sin / tan directs en degrés à confirmer (§ « K1 — écriture »).
+- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
+  ligne dans `src/lib/seo/sitemap-pages.ts` (CI rouge sinon). Pour K7 : fonction de
+  l'utilisateur en radians même en DEG. `\unit{…}` hors de `isSafeLatex` : une ligne à unité
+  tomberait du stockage.
+- **Worktree / branche** : aucun (celui de K1 retiré par `pr:merger`).
 
 ---
 
