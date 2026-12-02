@@ -9,17 +9,17 @@ _Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
 
 - **État** : 32 décisions prises ; **phase 0 écrite** (§ « Phase 0 », découpage K1 à K12,
   comportements de K1 à K6) ; rien n'est codé.
-- **Prochaine action** : K1 (coquille + Calculs sans noms) dans le worktree
-  `ubumaths-wt-calculatrice`, branche `feat/calculatrice-k1`, tests d'abord.
-- **En attente de David** : Q5 (chiffres de l'approchée) et Q6 (degrés), § « Sonde du registre
-  pour K1 » ; elles bloquent K1 (rien n'est codé dans le worktree).
+- **Prochaine action** : K0 (valeur approchée pleine précision + unité d'angle dans le contexte,
+  additif) puis K1, dans le worktree `ubumaths-wt-calculatrice`, tests d'abord.
+- **En attente de David** : Q7 (`arccos(1/2)` en degrés : `60` ou `60°`), § « K0 » ; K0 n'est
+  pas commencé.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
   des objets se transmet à cette session (son journal, § « Message de la session calc »).
   Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
   `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k1`.
+- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k0` (rien de commité).
 
 ---
 
@@ -508,6 +508,38 @@ Trois écarts avec les décisions :
   réelle ») → écart à inscrire au registre des écarts, la calculatrice montre la réponse du
   registre. `log(100)` : la calculatrice le refuse elle-même (décision 13), sans toucher au
   registre.
+
+### Réponses de David à Q5 et Q6 (2026-12-02)
+
+- **Q5** : « le registre calcule toujours la valeur approchée avec le plus de décimales possible,
+  c'est l'outil qui s'adapte aussi ».
+- **Q6** : « je suis ta reco » → (a), le contexte de calcul porte l'unité d'angle ; l'Atelier ne
+  change pas.
+- Transmis à `registre-reference` (dixième message, 2026-12-02).
+
+### K0 — le registre pour la calculatrice (phase 0, 2026-12-02)
+
+Une PR avant K1, branche `feat/calculatrice-k0`, **additive** pour ne pas croiser la C2 de
+`registre-reference` : rien ne change pour l'Atelier, `pnpm math` ni le corpus. Retirer l'arrondi
+à 4 décimales du registre (l'Atelier arrondit alors lui-même) revient à `registre-reference`,
+quand elle le jugera bon.
+
+- **K0-N1** Le registre rend, à côté de `decimal`, la valeur approchée à pleine précision (15
+  chiffres significatifs, calculés sur la fraction exacte quand il y en a une) et si elle est
+  exacte : `√34` → `5,83095189484530` (≈) ; `1/4` → `0,25` (=) ; `1/3` → `0,333333333333333`
+  (≈) ; `2^40` → `1099511627776` (=) ; `0,3^1000` → mantisse de 15 chiffres × 10⁻⁵²³.
+- **K0-N2** Contexte en degrés : `cos(60)` → `1/2` ; `sin(30) + 1` → `3/2` ; `tan(45)` → `1` ;
+  `cos(1)` → `≈ 0,999847695156391` ; `cos(60°)` inchangé.
+- **K0-N3** Réciproques en degrés : `arccos(1/2)` → voir Q7.
+- **K0-L1** Sans unité donnée : radians, comme aujourd'hui (corpus et suites de l'Atelier verts).
+- **K0-L2** En radians, `cos(60°)` reste en degrés (décision 23).
+- **K0-L3** Les commandes (`résoudre cos(x) = 1/2`) ne lisent pas encore l'unité : K0 ne touche
+  que les lignes de calcul. Les commandes en degrés viendront avec Résoudre (K9).
+- **K0-E1** Les refus du registre, inchangés (`tan(90)` en degrés → refus comme `tan(π/2)`).
+- Revue : `code-reviewer` en Opus (mathAST).
+
+**Q7 — `arccos(1/2)` en degrés.** (a) `60`, un nombre, comme toutes les calculatrices (reco :
+la copie dans le champ réponse donne ce que la question attend) ; (b) `60°`, avec l'unité.
 
 ## Choix à faire (un par un, avec David)
 
