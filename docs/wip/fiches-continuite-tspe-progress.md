@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, ouverture du chantier._
+_Mis à jour le 2026-12-02, fiches rédigées et vérifiées, simulation OK (commit f1b79409dd, pas encore poussé)._
 
-- **État** : plan validé par David, rédaction des deux fiches confiée à deux agents `pedagogy-expert` (Opus).
-- **Prochaine action** : relire les écarts des agents, `pnpm fiche:verifier`, relire les pages, script de création (simulation).
-- **En attente de David** : rien (la simulation lui sera montrée avant `--publier`).
-- **Pièges en cours** : le script doit poser catégorie + notions (ADR 0041) et écrire le contenu dans `exercise_versions` (ADR 0044) ; les scripts `create-*` anciens ne le font pas.
+- **État** : 2 fiches rédigées (technique 12 ex. / 6 sections, applications 6 ex. / 5 sections), `assert_all` verts (72 + 82), `check:ubumark` 0, `fiche:verifier` 0 débord, pages relues ; simulation du script OK.
+- **Prochaine action** : relecture `code-reviewer` du script, puis `--publier` **sur accord de David**, `regen-depuis-base` (§ 2.6), ids dans la doc § 1, push + PR.
+- **En attente de David** : accord pour `--publier` (écrit en prod 18 exercices + 2 fiches brouillons).
+- **Pièges en cours** : noms de l'arbre en apostrophe droite ; `git add -f` des sources prend aussi les sorties (désindexer png/pdf/typ).
 - **Worktree / branche** : `../ubumaths-wt-fiches-continuite-tspe` · `feat/fiches-continuite-tspe`.
 
 ## Décisions (David, 2026-12-02)
@@ -40,3 +40,9 @@ Détail exercice par exercice : `data/fiches/continuite-tspe/CONVENTIONS.md` et 
 ## Journal
 
 - 2026-12-02 : inventaire, cadrage, plan validé, worktree ouvert.
+- 2026-12-02 : rédaction par 2 agents Opus ; écarts relus (aucune donnée fausse ; escalier de A03
+  avancé avant la récurrence). Retouches : titres de section sans formule (petites capitales
+  illisibles), tableau de dichotomie à 4 colonnes (débordait), points A/B retirés du graphique du
+  saut. Outils : `rendu-fiche.ts` lit `generic.txt` ; `debord.py` en-tête 180 pt (faux débord du
+  filet du corrigé). Script `create-continuite-tspe.ts` : catégorie + notion des fiches, sous-notion
+  des exercices, contenu en version 1.
