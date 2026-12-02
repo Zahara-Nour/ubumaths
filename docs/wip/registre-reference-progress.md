@@ -6,22 +6,15 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C6b EN COURS (codée, commitée en local, ni poussée ni ouverte)._
+_Mis à jour le 2026-12-03, PR C6b POUSSÉE (revue faite et corrigée), en attente de CI puis de merge._
 
 - **C6b — où j'en suis (2026-12-03)** : worktree `ubumaths-wt-registre-reference-c6b`, branche
-  `feat/registre-reference-c6b`, code + tests + docs système + journal commités EN LOCAL (rien
-  de poussé). Détail : section « PR C6b — la réciproque » en fin de journal. **Reste, dans
-  l'ordre** : (1) lire le rapport de la revue `code-reviewer` Opus lancée sur le commit (si la
-  session a été vidée avant son retour : la RELANCER, même brief — régressions de l'Atelier hors
-  sonde, `context-reciprocals.ts`, cache de `reciprocalsOf`, imports) et corriger ; (2) rejouer
-  la sonde avant / après (`src/lib/atelier/__tests__/sonde-c6b.test.ts`, NON suivie, jetable :
-  la supprimer avant le push ; « avant » perdu avec le scratchpad → comparer aux attendus des
-  tests) ; (3) TOUTE la suite serveur, `check:incremental`, `types:cliquet`,
-  `docs:check-a-jour --depuis origin/main` ; (4) noter la revue dans la section, UN push, PR,
-  `pnpm pr:merger` ; (5) au merge : dire à David les listes « Écarts à la phase 0 » et « Vus,
-  non touchés » de la section, dire à la session « calc » que rien ne change dans l'écriture de
-  `.résoudre`, récrire ce bloc. `deploy:prod` : attendre la demande de David.
-
+  `feat/registre-reference-c6b`, PR ouverte, `pnpm pr:merger` lancé (il attend la CI et merge).
+  Détail : section « PR C6b — la réciproque » en fin de journal (revue comprise). **Reste** :
+  vérifier `MERGED` (`gh pr list --search "head:feat/registre-reference-c6b" --state all`) ;
+  au merge : dire à David les listes « Écarts à la phase 0 » et « Vus, non touchés » de la
+  section, dire à la session « calc » que l'écriture de `.résoudre` n'a pas changé, récrire ce
+  bloc (prochaine : C7, listes — phase 0 à écrire). `deploy:prod` : attendre la demande de David.
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
   `ObjectMemory`, plus l'`Atelier` ; `new ObjectMemory()` vit seule, avec son propre rangement ;
