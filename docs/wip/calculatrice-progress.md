@@ -688,6 +688,40 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
 - Vu à l'écran (Playwright, WebKit iPhone 13) : factoriser, `3x+2x` → `5x`, `a=5` « pas encore »,
   `+3` refusé et resté dans le champ ; aucune erreur de console.
 
+### K2 — écriture (2026-12-02, branche `feat/calculatrice-k2`)
+
+- **Logique** : `keyboard.ts` (pavé fixe, bloc par préréglage, « Outils » par familles,
+  `isRepeatedRefusal`, `CALCULATOR_SHORTCUTS`), 14 tests. **Écran** : `CalculatorKeyboard.svelte`
+  (modes `full` et `block`), branché dans `CalculsApp.svelte` ; `NaturalField` gagne
+  `mathliveKeyboard`, `extraShortcuts` et `press(action)` (l'Atelier ne change pas : défauts
+  identiques). 8 tests de composant (`clavier.svelte.test.ts`), dont « chaque raccourci affiché
+  donne la touche » et la rotation simulée (`matchMedia` factice).
+- **Choix faits sans question** (dans le cadre des décisions) : la touche de l'application est `x`
+  aux deux préréglages, « ÷ reste » au collège viendra avec K6 (la commande n'existe pas) ; au
+  doigt, RAD / DEG et « Tout effacer » vont dans la barre fine (place libre de la maquette C), à
+  la souris ils restent au-dessus de la saisie ; raccourci de |x| = `abs`, ajouté au seul champ de
+  la calculatrice (MathLive ne l'a pas ; `|` tapé sous Playwright cassait le champ) ; eˣ insère
+  `e^{▢}`, raccourci affiché `e^` (et non `exp`, retiré en tête de ligne par l'Atelier) ; sur la
+  page publique, « deux colonnes » = saisie et historique à gauche, clavier à droite.
+- **Corrigés de la revue de Q11** : ↑ après un refus rend la ligne d'avant ; Entrée répétée sur
+  une ligne refusée ne remplit plus l'historique.
+- **Vu à l'écran** (Playwright Chromium tactile ; WebKit ne démarre plus sur macOS 27.2) :
+  360 × 740 collège, toutes les touches ≥ 44 px, historique 173 px (deux à trois calculs) ;
+  iPhone 390 × 844 ; tablette 820 × 1180 puis tournée en 1180 × 820 → deux colonnes, saisie
+  `7 +` gardée ; « Outils » puis « dériver » → modèle à trous, clavier rendu ; ordinateur 1280 px :
+  12 touches avec raccourcis, « Pavé » ; clavier de MathLive jamais visible ; aucune erreur de
+  console. Le vrai iPhone reste à essayer par `pnpm lien` (clavier du système, zone de sécurité).
+- **Revue `code-reviewer` (Sonnet)** : aucun bloquant, aucune régression de l'Atelier. Corrigés :
+  une commande d'« Outils » touchée sur une ligne déjà tapée s'insérait au bout (`2+3résoudre ▢`)
+  → elle ouvre la ligne, la saisie va dans sa première case (`factoriser x²−1`), une commande
+  déjà en tête est remplacée ; deux colonnes seulement si l'écran a 600 px de haut (pas un
+  téléphone couché) et le clavier est ouvert ; × et ÷ sortent d'un dénominateur simple
+  (`1/4 × 3`) ; `role="group"` des blocs. Laissés : `*` au clavier physique ne sort pas du
+  dénominateur (Atelier aussi, défaut antérieur) ; téléphone à l'horizontale (clavier plus haut
+  que l'écran), cas non décidé.
+- Test instable sous charge, sans lien : `liste-dans-calcul.svelte.test.ts` (Atelier), vert seul
+  trois fois sur trois.
+
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.

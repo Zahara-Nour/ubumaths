@@ -47,6 +47,29 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   préréglage (application ouverte, 100 lignes, `Ans`) ; relu par Zod ligne par ligne, chaque
   formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
 
+## Le clavier (K2)
+
+- **Jamais le clavier de MathLive** sur la saisie : `NaturalField` reçoit `mathliveKeyboard={false}`
+  (`mathVirtualKeyboardPolicy = 'manual'`, icône ⌨ cachée) ; le clavier du téléphone ne s'ouvre pas
+  non plus (MathLive écoute un élément `inputmode="none"`). Les touches passent par
+  `NaturalField.press(action)`, qui insère comme une frappe (un opérateur finit le mot et sort d'un
+  dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
+- **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
+  - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` ; « ÷ reste » au collège
+    viendra avec K6) ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles
+    (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines, lettres).
+    Ni appui long, ni « 2nde ».
+- **Selon l'appareil** (`CalculsApp.svelte`, `matchMedia`) : au doigt (`pointer: coarse`), le
+  clavier entier sous la saisie, ⌄ le cache, « Clavier » le rend, RAD / DEG et « Tout effacer »
+  dans sa barre fine ; tablette à l'horizontale (≥ 768 px), saisie à gauche et clavier à droite,
+  sans refaire le champ (la saisie survit à la rotation). À la souris : les 12 touches sous la
+  saisie avec leur raccourci en petit (`sqrt`, `^2`, `abs`…), « Pavé » ouvre le clavier entier.
+- **Raccourcis** : chaque raccourci affiché donne la touche (test de composant) ; `abs`, absent de
+  MathLive, est ajouté au seul champ de la calculatrice (`CALCULATOR_SHORTCUTS`, prop
+  `extraShortcuts` de `NaturalField`).
+- Entrée répétée sur une ligne refusée ne la remet pas dans l'historique (`isRepeatedRefusal`) ;
+  ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`NaturalField.recall`).
+
 ## Pièges
 
 - Une écriture hors de la liste blanche de `isSafeLatex` (`\unit{…}`, `\placeholder{}`) fait
