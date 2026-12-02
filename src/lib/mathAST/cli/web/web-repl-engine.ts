@@ -18,6 +18,7 @@ import { readTypedLine } from '../core/typed-line';
 import { readCommandArguments } from '../core/variable-argument';
 import { readTyped, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
+import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
 import type { ReplExecutionResult, WebFunctionInfo } from './types';
 import {
 	toCustom,
@@ -114,6 +115,7 @@ import {
 } from '../core/session-sequences';
 import {
 	approximateDigitsOf,
+	fullPrecisionDigitsOf,
 	approximateLatexOf,
 	approximationLatex,
 	approximationNode,
@@ -309,16 +311,32 @@ function saidApproximate(result: ReplExecutionResult): ReplExecutionResult {
 		...kept,
 		output: `≈ ${toCustom(shown)}`,
 		answer: `\\approx ${toLatex(shown)}`,
-		decimalExact: false
+		decimalExact: false,
+		...(kept.fullDecimal !== undefined && { fullDecimalExact: false })
 	};
 }
 
-/** `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale. */
-function decimalFields(digits: ApproximateDigits | null): {
+/**
+ * `decimal` / `decimalExact` d'un calcul (décision A du lot 2) ; rien sans écriture décimale.
+ * Avec eux, `fullDecimal` / `fullDecimalExact` : la même valeur à pleine précision (K0 du
+ * chantier calculatrice), lue sur le même arbre.
+ */
+function decimalFields(
+	digits: ApproximateDigits | null,
+	node: MathNode
+): {
 	decimal?: string;
 	decimalExact?: boolean;
+	fullDecimal?: string;
+	fullDecimalExact?: boolean;
 } {
-	return digits === null ? {} : { decimal: approximationLatex(digits), decimalExact: digits.exact };
+	if (digits === null) return {};
+	const full = fullPrecisionDigitsOf(node);
+	return {
+		decimal: approximationLatex(digits),
+		decimalExact: digits.exact,
+		...(full !== null && { fullDecimal: approximationLatex(full), fullDecimalExact: full.exact })
+	};
 }
 
 /**
@@ -409,6 +427,11 @@ export class WebReplEngine {
 	private lastQuantity: MathNode | null = null;
 	/** Ce que l'élève a vu de `lastQuantity` (une durée composée), pour `.convert` */
 	private lastWritten: QuantityAnswer | undefined = undefined;
+	/**
+	 * L'unité des angles sans unité des LIGNES DE CALCUL, le temps d'un appel avec
+	 * contexte (K0 du chantier calculatrice) ; les commandes ne la lisent pas encore.
+	 */
+	private angleUnit: AngleUnit = 'rad';
 
 	constructor() {
 		this.registry = createDefaultRegistry();
@@ -443,6 +466,8 @@ export class WebReplEngine {
 	 */
 	private withContext<T>(context: CalculationContext, run: () => T): T {
 		const own = this.evalState;
+		const ownAngleUnit = this.angleUnit;
+		this.angleUnit = context.angleUnit ?? 'rad';
 		this.evalState = {
 			bindings: new Map(context.values),
 			functions: { ...context.functions },
@@ -455,6 +480,7 @@ export class WebReplEngine {
 		} finally {
 			own.mode = this.evalState.mode;
 			this.evalState = own;
+			this.angleUnit = ownAngleUnit;
 		}
 	}
 
@@ -1061,8 +1087,8 @@ export class WebReplEngine {
 		}
 
 		// Parse both expressions
-		const result1 = parse(expr1Str, this.parseOptions());
-		const result2 = parse(expr2Str, this.parseOptions());
+		const result1 = this.parseCalculation(expr1Str);
+		const result2 = this.parseCalculation(expr2Str);
 
 		if (!result1.ast) {
 			const error = result1.errors[0];
@@ -1200,11 +1226,22 @@ export class WebReplEngine {
 	}
 
 	/**
+	 * Une ligne de calcul lue, dans l'unité d'angle du contexte : en degrés,
+	 * `cos(60)` se lit `cos(60°)` et `arccos(1/2)` répond `60` (`angle-unit.ts`).
+	 */
+	private parseCalculation(input: string): ReturnType<typeof parse> {
+		const result = parse(input, this.parseOptions());
+		if (this.angleUnit === 'rad' || result.ast === undefined) return result;
+		const known = new Set(this.evalState.bindings.keys());
+		return { ...result, ast: inAngleUnit(result.ast, this.angleUnit, known) };
+	}
+
+	/**
 	 * Parse and display a mathematical expression.
 	 * If the expression contains variables and all are bound, auto-evaluates it.
 	 */
 	private executeExpression(input: string): ReplExecutionResult {
-		const result = parse(input, this.parseOptions());
+		const result = this.parseCalculation(input);
 
 		// Display any errors
 		if (result.errors.length > 0) {
@@ -1450,9 +1487,8 @@ export class WebReplEngine {
 			// exactes, il refuse honnêtement, et la valeur se lit sur le résultat exact
 			// … lue sur le résultat CALCULÉ, même gardé : `\sqrt{2}^{100000}` n'a pas de valeur
 			// approchée tapé tel quel (√2 y entre par son flottant, dont la puissance déborde)
-			const digits = approximateDigitsOf(
-				computed.status === 'value' ? computed.node : exactResult.node
-			);
+			const approximated = computed.status === 'value' ? computed.node : exactResult.node;
+			const digits = approximateDigitsOf(approximated);
 			const currentMode = this.evalState.mode;
 			let decimal: { readonly str: string; readonly exact: boolean } | null = null;
 			if (digits !== null) {
@@ -1505,7 +1541,7 @@ export class WebReplEngine {
 				// (décisions A et B du lot 2) ; une écriture gardée répond par elle-même,
 				// comme l'écran de l'Atelier (`(1+1/1000)^{1000}`, lot 2)
 				answer: toLatex(exactShown),
-				...decimalFields(digits)
+				...decimalFields(digits, approximated)
 			};
 		} catch (err) {
 			const message = err instanceof Error ? err.message : 'Unknown error during evaluation';
@@ -1568,6 +1604,11 @@ export class WebReplEngine {
 				outcome.decimalWriting !== undefined && {
 					decimal: toLatex(outcome.decimalWriting.node),
 					decimalExact: outcome.decimalWriting.exact
+				}),
+			...(typed &&
+				outcome.decimalWriting?.full !== undefined && {
+					fullDecimal: toLatex(outcome.decimalWriting.full.node),
+					fullDecimalExact: outcome.decimalWriting.full.exact
 				})
 		};
 	}

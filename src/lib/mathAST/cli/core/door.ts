@@ -92,6 +92,7 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 		latex: latex(result.latex),
 		answer: latex(result.answer),
 		decimal: latex(result.decimal),
+		fullDecimal: latex(result.fullDecimal),
 		approximateLatex: latex(result.approximateLatex),
 		exactLatex: latex(result.exactLatex)
 	};

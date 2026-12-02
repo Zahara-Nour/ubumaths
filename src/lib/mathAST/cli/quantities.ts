@@ -52,7 +52,13 @@ import { addRational, divRational, mulRational, subRational } from '../normal/ra
 import { decimalString } from '../tidy/decimal';
 import { durationParts, isCompositeDuration } from '../tidy/duration';
 import { rationalOf, valueIn } from '../eval/evaluate-with-modifiers';
-import { approximateDigitsOf, approximationNode, approximationText } from './approximation';
+import {
+	approximateDigitsOf,
+	approximationNode,
+	approximationText,
+	fullPrecisionDigitsOf,
+	type ApproximateDigits
+} from './approximation';
 
 // =============================================================================
 // Types
@@ -103,6 +109,8 @@ export type QuantityMode = 'exact' | 'decimal';
 export interface DecimalWriting {
 	readonly node: MathNode;
 	readonly exact: boolean;
+	/** La même à pleine précision, 15 chiffres significatifs (K0 du chantier calculatrice) */
+	readonly full?: { readonly node: MathNode; readonly exact: boolean };
 }
 
 type Shown = {
@@ -233,21 +241,34 @@ function quantityText(node: MathNode): string {
  * La valeur décimale d'une grandeur : 4 décimales (décision Q3 : la règle du
  * bouton ≈ de #1086), et si elle est exacte. `null` sans écriture lisible.
  */
-function decimalOf(node: MathNode): { node: MathNode; text: string; exact: boolean } | null {
+function decimalOf(
+	node: MathNode
+): { node: MathNode; text: string; exact: boolean; full: DecimalWriting | null } | null {
 	const quantity = quantityOf(node);
 	if (quantity === null) return null;
 	const value = quantity.negative ? opposite(quantity.unit.expression) : quantity.unit.expression;
 	const digits = approximateDigitsOf(value);
 	if (digits === null) return null;
+	const unit = quantity.unit.unit;
+	const fullDigits = fullPrecisionDigitsOf(value);
+	return {
+		node: quantityWriting(digits, unit),
+		text: `${approximationText(digits)} ${unitWriting(unit)}`,
+		exact: digits.exact,
+		full:
+			fullDigits === null
+				? null
+				: { node: quantityWriting(fullDigits, unit), exact: fullDigits.exact }
+	};
+}
+
+/** Une valeur décimale munie de son unité, le signe devant : `-3.3333 km`. */
+function quantityWriting(digits: ApproximateDigits, unit: Unit): MathNode {
 	// Hors de [10⁻⁶ ; 10⁹[, la notation scientifique (`9.4607*10^15 m`, décision a)
 	const negative = digits.digits.startsWith('-');
 	const magnitude = approximationNode({ ...digits, digits: digits.digits.replace(/^-/, '') });
-	const written = withUnit(magnitude, quantity.unit.unit);
-	return {
-		node: negative ? opposite(written) : written,
-		text: `${approximationText(digits)} ${unitWriting(quantity.unit.unit)}`,
-		exact: digits.exact
-	};
+	const written = withUnit(magnitude, unit);
+	return negative ? opposite(written) : written;
 }
 
 /** Une grandeur exacte et sa version décimale (`≈` dans le texte si elle n'est pas exacte). */
@@ -259,7 +280,11 @@ function both(node: MathNode): Shown {
 		exact,
 		decimal: { node: decimal.node, text: `${decimal.exact ? '' : '≈ '}${decimal.text}` },
 		approximate: decimal.exact ? null : decimal.node,
-		decimalWriting: { node: decimal.node, exact: decimal.exact }
+		decimalWriting: {
+			node: decimal.node,
+			exact: decimal.exact,
+			...(decimal.full !== null && { full: decimal.full })
+		}
 	};
 }
 

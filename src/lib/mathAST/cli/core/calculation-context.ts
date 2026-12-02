@@ -13,6 +13,7 @@
 
 import type { MathNode } from '../../types';
 import type { FunctionBindings } from '../../eval/function-bindings';
+import type { AngleUnit } from './angle-unit';
 
 export interface CalculationContext {
 	/** Les valeurs prêtes, par nom : leur expression, les autres noms déjà remplacés. */
@@ -22,4 +23,12 @@ export interface CalculationContext {
 	 * formule, `f'` et `f⁻¹` déjà dépliées.
 	 */
 	readonly functions: Readonly<FunctionBindings>;
+	/**
+	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
+	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`
+	 * (un nombre, sans `°`). Absente ou `'rad'` : radians, comme avant. Les
+	 * commandes (`.solve`, `.diff`…) ne la lisent pas encore ; `cos(60°)` reste
+	 * en degrés dans les deux unités.
+	 */
+	readonly angleUnit?: AngleUnit;
 }

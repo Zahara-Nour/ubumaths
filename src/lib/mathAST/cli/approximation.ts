@@ -60,6 +60,14 @@ const SCALE = 10n ** BigInt(PLACES);
  */
 const SCIENTIFIC_FROM = 10n ** 9n;
 
+/**
+ * La pleine précision (K0 du chantier calculatrice, Q5 de David, 2026-12-02 :
+ * « le registre calcule toujours la valeur approchée avec le plus de décimales
+ * possible, c'est l'outil qui s'adapte ») : 15 chiffres significatifs, ce
+ * qu'un flottant porte sans mentir.
+ */
+const FULL_SIGNIFICANT = 15;
+
 /** Sous 10⁻⁶ (10⁶ × valeur < 1), la notation scientifique. */
 const SCIENTIFIC_BELOW_INVERSE = 10n ** 6n;
 
@@ -105,11 +113,12 @@ function rationalOf(node: MathNode): Rational | null {
 	}
 }
 
-/** `q` dix-millièmes, écrits avec leurs 4 décimales : `-14142` → `-1.4142`. */
-function withPlaces(q: bigint): string {
+/** `q` dix-millièmes (par défaut), écrits avec leurs 4 décimales : `-14142` → `-1.4142`. */
+function withPlaces(q: bigint, places = PLACES): string {
+	const scale = 10n ** BigInt(places);
 	const size = q < 0n ? -q : q;
-	const units = (size / SCALE).toString();
-	const decimals = (size % SCALE).toString().padStart(PLACES, '0');
+	const units = (size / scale).toString();
+	const decimals = (size % scale).toString().padStart(places, '0');
 	return `${q < 0n ? '-' : ''}${units}.${decimals}`;
 }
 
@@ -135,25 +144,27 @@ function decimalExponent(size: bigint, d: bigint): number {
 }
 
 /**
- * La notation scientifique de n / d (d > 0) : mantisse arrondie à 4 décimales
- * (demi loin de zéro), en entiers exacts. Une retenue garde la mantisse sous 10 :
- * 9,99996 × 10⁹ s'écrit 1,0000 × 10¹⁰.
+ * La notation scientifique de n / d (d > 0) : mantisse arrondie à `places`
+ * décimales (4 par défaut ; 14 pour la pleine précision), demi loin de zéro, en
+ * entiers exacts. Une retenue garde la mantisse sous 10 : 9,99996 × 10⁹ s'écrit
+ * 1,0000 × 10¹⁰.
  */
-function scientific(n: bigint, d: bigint): ApproximateDigits {
+function scientific(n: bigint, d: bigint, places = PLACES): ApproximateDigits {
+	const scale = 10n ** BigInt(places);
 	const negative = n < 0n;
 	const size = negative ? -n : n;
 	let exponent = decimalExponent(size, d);
-	// mantisse × 10⁴ = size × 10^(4 − exponent) / d
-	const shift = PLACES - exponent;
+	// mantisse × 10^places = size × 10^(places − exponent) / d
+	const shift = places - exponent;
 	const numerator = shift >= 0 ? size * 10n ** BigInt(shift) : size;
 	const denominator = shift >= 0 ? d : d * 10n ** BigInt(-shift);
 	const remainder = numerator % denominator;
 	let q = numerator / denominator + (2n * remainder >= denominator ? 1n : 0n);
-	if (q === 10n * SCALE) {
-		q = SCALE;
+	if (q === 10n * scale) {
+		q = scale;
 		exponent += 1;
 	}
-	const mantissa = withPlaces(negative ? -q : q);
+	const mantissa = withPlaces(negative ? -q : q, places);
 	const exact = remainder === 0n;
 	return { digits: exact ? withoutTrailingZeros(mantissa) : mantissa, exponent, exact };
 }
@@ -213,6 +224,56 @@ export function approximateDigitsOf(node: MathNode): ApproximateDigits | null {
 	// Ici |valeur| ⩾ 10⁻⁴ : l'arrondi ne tombe jamais sur « -0.0000 »
 	const q = scaled / d + (half ? (n < 0n ? -1n : 1n) : 0n);
 	return { digits: withPlaces(q), exponent: null, exact: false };
+}
+
+/**
+ * `count` chiffres significatifs de n / d (d > 0 ; valeur sous 10^count, donc
+ * au moins un chiffre après la virgule ici), demi loin de zéro, en entiers
+ * exacts. Exacte si ces chiffres disent toute la valeur, et alors sans zéros
+ * inutiles.
+ */
+function significantDigits(n: bigint, d: bigint, count: number): ApproximateDigits {
+	const negative = n < 0n;
+	const size = negative ? -n : n;
+	// 10^k ⩽ valeur < 10^(k+1) : les chiffres vont jusqu'à 10^(k − count + 1)
+	let places = count - 1 - decimalExponent(size, d);
+	const scaled = size * 10n ** BigInt(places);
+	const remainder = scaled % d;
+	let q = scaled / d + (2n * remainder >= d ? 1n : 0n);
+	// Retenue : 0,999…96 s'arrondit à 1,00…0 (toujours `count` chiffres)
+	if (q === 10n ** BigInt(count)) {
+		q /= 10n;
+		places -= 1;
+	}
+	const text = places > 0 ? withPlaces(q, places) : q.toString();
+	const exact = remainder === 0n;
+	return {
+		digits: `${negative ? '-' : ''}${exact ? withoutTrailingZeros(text) : text}`,
+		exponent: null,
+		exact
+	};
+}
+
+/**
+ * La valeur approchée à PLEINE PRÉCISION (K0 du chantier calculatrice) : la
+ * règle d'`approximateDigitsOf` — fraction exacte quand il y en a une, entier
+ * exact en entier jusqu'à 15 chiffres, notation scientifique hors de
+ * [10⁻⁶ ; 10⁹[ —, mais 15 chiffres significatifs au lieu de 4 décimales :
+ * `√34` → `5.83095189484530`, `1/4` → `0.25` (exacte), `2^64` →
+ * `1.84467440737096 × 10¹⁹`. Une fonction transcendante y entre par son
+ * flottant, dont les 15 premiers chiffres sont sûrs.
+ */
+export function fullPrecisionDigitsOf(node: MathNode): ApproximateDigits | null {
+	const rational = rationalOf(node);
+	if (rational === null) return null;
+	const { n, d } = rational;
+	if (n === 0n) return { digits: '0', exponent: null, exact: true };
+	const size = n < 0n ? -n : n;
+	if (d === 1n && size < WHOLE_BELOW) return { digits: n.toString(), exponent: null, exact: true };
+	if (size >= d * SCIENTIFIC_FROM || size * SCIENTIFIC_BELOW_INVERSE < d) {
+		return scientific(n, d, FULL_SIGNIFICANT - 1);
+	}
+	return significantDigits(n, d, FULL_SIGNIFICANT);
 }
 
 /** Le texte, qui se retape dans la console : `0.25`, `8.7700*10^9`, `1.4286*10^-7`. */

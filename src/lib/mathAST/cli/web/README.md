@@ -32,6 +32,10 @@ mènent à `/atelier`.
   rangée (`tidiedExpression` : `tidy`, ordre de l'élève, comme l'écran de l'Atelier ; décision D),
   dans `answer` et `output` ; son `ast` reste l'entrée lue. Seul lecteur à ce jour ; l'Atelier lit encore
   `approximateLatex` pour son bouton ≈.
+- **Calculatrice** (K0 du chantier calculatrice, 2026-12-02, additif) : `fullDecimal` /
+  `fullDecimalExact`, la valeur de `decimal` à 15 chiffres significatifs (même porte, même LaTeX) ;
+  `executeTyped(ligne, { …, angleUnit: 'deg' })` lit les lignes de calcul en degrés
+  (`core/angle-unit.ts`). Ni le corpus ni l'Atelier ne les lisent.
 - `getFunctions` n'est lu que par des tests (`atelier/__tests__/engine.test.ts` s'en sert pour
   vérifier `syncEngine`).
 
