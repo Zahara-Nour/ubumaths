@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé, C1 en cours
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé ; C1 écrite sur sa branche, revue en cours, pas de PR ouverte
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C écrit le même jour._
+_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C validé et PR C1 écrite le même jour (pas encore poussée)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,12 +21,18 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **étape C — le contexte de calcul**. Découpage fin (neuf PR, C1 à C9)
-  et phase 0 de C1 ÉCRITS le 2026-12-02, section « Étape C — découpage fin et phase 0 de C1 » en
-  fin de journal : validés par David (« je te suis »). **C1 en cours** :
-  tests rouges, le contexte passe la porte, `syncEngine` disparaît. À garder en tête : les
-  besoins de la calculatrice (sections « Message de la session calc ») ; prévenir « calc » avant
-  de changer l'écriture d'une réponse de `.résoudre`.
+- **Prochaine action** : **finir la PR C1** (étape C, neuf PR C1 à C9 validées par David, section
+  « Étape C — découpage fin » en fin de journal). C1 est ÉCRITE et COMMITÉE sur la branche, PAS
+  POUSSÉE, PAS de PR ouverte : tests serveur, typecheck, lint, cliquet verts (section « PR C1 »).
+  Reste, dans l'ordre : (1) la revue `code-reviewer` en Opus — lancée le 2026-12-02, rapport non
+  lu ; s'il est perdu (`/clear`), la RELANCER sur `git diff origin/main...HEAD`, brief : état qui
+  dépendait du sac entre deux appels, fuite dans `withContext`, cache de `calculationContextOf`,
+  faux positifs de `engineAssignmentRefusal` ; (2) corriger, noter la revue dans le journal ;
+  (3) voir à l'écran le refus de `b <- 5` dans Calcul (serveur du worktree, port 5176+) ;
+  (4) `git merge origin/main`, un seul push, PR, `pnpm pr:merger <n>` ; (5) prévenir « calc » :
+  rien ne change dans les réponses de `.résoudre`. Ensuite C2 (une seule lecture d'une ligne qui
+  définit), avec le besoin de « calc » (neuvième message : savoir AVANT de ranger qu'une ligne
+  redéfinirait un nom).
 - **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
   vérifications à l'écran (carte de `1/n` → écart **V167** inscrit ; reste `\text{our}x=1` non
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
@@ -118,7 +124,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
 - **Worktree / branche** : `ubumaths-wt-registre-reference-contexte`, branche
-  `refactor/registre-reference-contexte` (créés le 2026-12-02 depuis `origin/main`, aucun commit).
+  `refactor/registre-reference-contexte` (créés le 2026-12-02 ; C1 commitée, pas poussée).
 
 ---
 
@@ -3726,3 +3732,61 @@ Après « je ne comprends rien à ce que veut faire l'étape C » et une explica
 (le bricolage d'aujourd'hui : l'Atelier recopie ses objets dans un carnet caché du registre et
 réécrit la ligne ; l'étape C le remplace par une fiche donnée à chaque calcul). Q-C1 : les neuf
 PR dans cet ordre. Q-C2 : (a), refus d'une phrase. Q-C3 : (a), famille C8.
+
+### Message de la session calc (neuvième, 2026-12-02)
+
+Rapporté par « calc » (décisions 22 et 32 de `docs/wip/calculatrice-progress.md`), pas entendu de
+David dans cette session-ci.
+
+- **Commandes en mots acceptées dans la ligne de Calculs de la calculatrice** : résoudre, tabuler,
+  évaluer, intégrer, stats, ajustement, binomiale, géométrique, simuler, aide ; au lycée seulement
+  factoriser, développer, simplifier, dériver, limite, domaine, réciproque. Graphies sans accent
+  et conjuguées, la liste de l'Atelier (`CONJUGATIONS`, `atelier/natural-input.ts`). Refusées :
+  variations, équivalent, taylor, normale, uniforme, exponentielle, exact, décimal, et les outils
+  de l'Atelier (latex, arbre, analyser, empreinte, exporter, mode).
+- **`f(x) = …` quand f existe** : la calculatrice ne remplace jamais en silence, elle demande
+  (« Remplacer f ou résoudre f(x) = 0 ? »). **Besoin pour la PR C2** : que la lecture d'une ligne
+  dise, AVANT de ranger, qu'elle redéfinirait un nom existant, et lequel — la lecture (« ceci
+  définit f ») et le geste de la mémoire doivent rester deux temps que l'outil peut séparer.
+- Q-H1 : la calculatrice montre la phrase « On peut simplifier davantage pour x ≠ 0 » du
+  registre ; rien à faire.
+
+## PR C1 — le contexte de calcul passe la porte (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-contexte`, branche `refactor/registre-reference-contexte`.
+
+### Écriture
+
+- **Le contexte** : `mathAST/cli/core/calculation-context.ts` (`CalculationContext` : `values`,
+  `functions`). `WebReplEngine.execute(ligne, contexte)` et `executeTyped(ligne, contexte)` :
+  le temps de la ligne, le registre lit les noms du contexte et pas ceux du sac (`withContext`) ;
+  ce que la ligne écrirait part avec elle ; le contexte donné n'est pas modifié. Sans contexte,
+  le sac d'avant sert encore (corpus du registre, `/dev/saisie-naturelle`), jusqu'à C9.
+- **La mémoire le fabrique** : `calculationContextOf(memory)` (`atelier/engine.ts`) remplace
+  `syncEngine` — même contenu (valeurs, fonctions, suites explicites PRÊTES, `f'` et `f⁻¹`
+  dépliées), refabriqué seulement quand l'empreinte de la mémoire change.
+- **L'Atelier** : `calculate(session, ligne)` dans `calcul.ts`, les neuf appels à `syncEngine`
+  retirés ; la variable devinée d'une commande lit les valeurs du contexte.
+- **`pnpm math`** : `calculate` donne le contexte à la porte ; la sauvegarde et la remise en
+  l'état du sac disparaissent.
+- **V166 (tranché, Q-C2)** : `b <- 5`, `a := 2`, `f(x) := x^2` tapés dans l'Atelier sont refusés
+  (`engineAssignmentRefusal`) : « Pour définir « b », écris b = 5. Pour comparer, laisse une
+  espace : b < -5. » (la seconde phrase pour `<-` seulement).
+- Reste au registre jusqu'à C9 : le mode exact / décimal, la dernière expression, la dernière
+  grandeur.
+
+### Tests et mesures
+
+- Rouges d'abord : `cli/web/__tests__/calculation-context.test.ts` (9, dont 4 rouges avant) et
+  `atelier/__tests__/sans-recopie.test.ts` (7, dont 5 rouges avant : plus aucun appel à
+  `syncEngine` dans `src`, sac vide après des calculs, les trois refus).
+- « Identique » : 333 fichiers de tests serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 435 tests verts ; `engine.test.ts` récrit sur le contexte ; un test de la
+  session de `pnpm math` change de sens (le sac reste vide après un calcul).
+- Tests navigateur de l'Atelier (96 fichiers) : 6 fichiers tombés sur des délais dans le lot
+  (machine chargée, pas les mêmes d'un passage à l'autre), verts rejoués seuls.
+- Vitesse (banc jetable, node, 24 objets) : un appel au registre avec contexte coûte environ
+  2,5 µs de plus que sans (13,6 µs contre 11,3 µs) ; un cran du curseur `a` avec une carte de
+  valeur et une ligne recalculées : 1,3 ms. Pas de mesure « avant » sur `origin/main` : la
+  différence est bornée par ces 2,5 µs par appel.
+- `check:incremental` 0 erreur, lint rapide, cliquet des types tenu.
