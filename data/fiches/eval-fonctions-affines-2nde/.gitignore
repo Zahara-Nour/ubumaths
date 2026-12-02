@@ -1,0 +1,5 @@
+*.typ
+*.pdf
+fiche-*.png
+corrige-*.png
+virtual/
