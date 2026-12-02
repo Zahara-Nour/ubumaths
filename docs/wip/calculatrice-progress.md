@@ -5,13 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 32._
+_Mis à jour le 2026-12-02, après la décision 32 et « pas d'autres choix » de David._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
   plein de choses à choisir ensemble »). Trente-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
-- **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; le clavier (n° 11) est tranché (décisions 27 à 31) ; les questions laissées par `registre-reference` sont closes (décision 32, Q-H1 déjà tranchée) ; **plus aucun choix ouvert** : demander à David s'il voit d'autres choix avant d'écrire la phase 0 (comportements en français, découpage en PR, ordre vis-à-vis de l'étape D de `registre-reference`). Maquettes :
-  https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
+- **Prochaine action** : **écrire la phase 0** (David, 2026-12-02 : « pas d'autres choix ») :
+  comportements en français (nominal / limite / erreur) par application et par écran, découpage en
+  PR, ordre face à `registre-reference`, puis ATTENDRE sa validation. Lu pour l'ordre : son journal,
+  § « Étape C — découpage fin » (C2 à C9 à venir ; C8 = statistiques, lois, `.tabuler` ; après C7,
+  l'essentiel de l'étape D est fait). À poser à David : attendre la fin de D, ou commencer tout de
+  suite ce qui n'en dépend pas (écrans, clavier, Hasard, Calculs de base, améliorations du tracé
+  de la décision 26). Existent déjà : `src/lib/object-memory/object-memory.ts` (mémoire seule),
+  `NaturalField.svelte`, `GraphSVG.svelte`, simulations dans `atelier/calcul.ts` (`SIMULATIONS`).
+  Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (clavier : rangées « Clavier
+  virtuel » et « Ordinateur »).
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
