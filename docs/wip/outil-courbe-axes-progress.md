@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils courbe-axes (115, puis 116)
 date: 2026-12-02
-status: 115 livré (#3596) ; 116 tranché (automatique), à coder
+status: 115 livré (#3596) ; 116 codé (automatique), PR à ouvrir
 ---
 
 # Lot `courbe-axes` — outils 115 et 116
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3596._
+_Mis à jour le 2026-12-02, 116 codé, PR à ouvrir._
 
-- **État** : 115 (second axe vertical) livré, #3596, ligne passée au § 4 d'`outils-manquants.md` · **Prochaine action** : 116 (nombres des abscisses sous le cadre), **automatique** pour les courbes de données (décision ci-dessous, § « Q4 tranchée ») : nouveau worktree `../ubumaths-wt-outil-courbe-axes` / `feat/outil-courbe-axes` depuis `origin/main` (l'ancien a été retiré par `pr:merger`), tests rouges dans `courbe-donnees.test.ts` ou un fichier voisin, puis `courbe-scene.ts` (position des graduations x), `Courbe.svelte`, `courbe-typst.ts` · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher ; PDF d'essai : générer le `.typ` avec `generateCourbeTypst`, puis `node scripts/fiches/compile-prod.mjs <f.typ>` et `pdftoppm -png` · **Worktree / branche** : à recréer pour 116
+- **État** : 115 livré (#3596) ; 116 (nombres des abscisses sous le cadre, automatique avec `données:`) codé sur `feat/outil-courbe-axes`, tests verts, vu à l'écran et au PDF · **Prochaine action** : PR, CI, merge ; après le merge, sur `main` : ligne `courbe-axes` d'`outils-lots.md` à « fait (#3596, #N) », n° de PR dans le § 4 d'`outils-manquants.md` (aujourd'hui « branche `feat/outil-courbe-axes` »), status du journal, puis versement (lot fini) · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher · **Worktree / branche** : `../ubumaths-wt-outil-courbe-axes` / `feat/outil-courbe-axes`
 
 ## Phase 0 — proposition (2026-12-02)
 
@@ -72,3 +72,15 @@ sur l'existant : les courbes de données publiées qui passent sous 0 (2-367) se
 Revue de 115 (même réponse) : prose « Droite : … » non avalée (point-virgule exigé) ; PDF identique à
 avant sans axe de droite ; graduation de droite en face de y = 0 gardée (vraie valeur, le « O » ne la
 remplace qu'à gauche), doc précisée.
+
+## 116 — fait (2026-12-02)
+
+- Scène : `axes.xLabelsY` = bas du cadre quand le bloc a `données:` et que l'axe des abscisses n'y est pas
+  (valeurs sous 0, ou toutes négatives : axe en haut), sinon l'axe. Les traits des graduations restent sur l'axe.
+- Choix fait en codant : nombres sous le cadre → le 0 des abscisses garde son nombre (le « O » reste à
+  l'origine, il ne remplace plus que le 0 des ordonnées).
+- Écran (`Courbe.svelte`) et PDF (`courbe-typst.ts`) lisent `xLabelsY`. Test d'écran
+  (`Courbe.svelte.test.ts`, « outil 116 ») vu rouge sans le correctif, vert avec. Vu : capture du banc de test
+  navigateur et PDF du compilateur de la prod (températures de −10 à 20 : nombres 0…12 sous le cadre, axe à 0).
+- Catalogue (`block-catalog/courbe.ts`) : une phrase de plus dans la description de `données:`, ni clé ni
+  exemple neufs ; `utilitaires-et-demos.md` inchangée.

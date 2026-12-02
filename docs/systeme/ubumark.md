@@ -751,7 +751,12 @@ rien de plus à la correction. La description accessible donne les valeurs (`Cou
 (6 ; 8), …`), sans quoi la question ne se lit pas au lecteur d'écran. Refusé : moins de 2 points, plus de
 `COURBE_LIMITS.dataPoints` (25), deux points de même abscisse, point mal écrit, avec `placer:` ou `tracer:`. Une
 seule série à gauche ; une couleur en fin de ligne (`données: … ; (20 ; 12)   vert`, `CourbeData.color`,
-`scene.dataColor`, bleu sans elle ; tout autre mot après les points est refusé).
+`scene.dataColor`, bleu sans elle ; tout autre mot après les points est refusé). **Nombres des abscisses sous le
+cadre** (outil 116, 2de 2-367, `courbe-abscisses-en-bas.test.ts`) : avec `données:`, quand l'axe des abscisses
+n'est pas au bas du cadre (valeurs sous 0), ses nombres s'écrivent sous le cadre, à l'écran et au PDF ; l'axe et
+ses traits restent à y = 0 (`scene.axes.xLabelsY`, ordonnée des nombres ; le 0 des abscisses y garde son nombre,
+le « O » reste à l'origine). Automatique, sans mot à écrire (Q4, 2026-12-02) ; les courbes de fonctions ne
+changent pas.
 
 **Second axe vertical** (outil 115, chantier [outil-courbe-axes](../wip/outil-courbe-axes-progress.md), 1re
 statistiques 5-096, 5-143) — `src/lib/ubumark/__tests__/courbe/courbe-second-axe.test.ts`, `Courbe.svelte.test.ts` :

@@ -178,13 +178,15 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 
 	// Graduations
 	lines.push('  // graduations');
+	// Courbe de données sous 0 : les nombres sous le cadre, les traits sur l'axe (outil 116)
+	const xLabels = Y(scene.axes.xLabelsY);
 	for (const t of scene.ticks.x) {
 		const x = X(t.value);
 		lines.push(
 			`  line((${x}, ${fmt(Number(ax) - 0.06)}), (${x}, ${fmt(Number(ax) + 0.06)}), stroke: 0.5pt)`
 		);
 		lines.push(
-			`  content((${x}, ${fmt(Number(ax) - 0.1)}), anchor: "north", text(size: 6.5pt)[${t.label}])`
+			`  content((${x}, ${fmt(Number(xLabels) - 0.1)}), anchor: "north", text(size: 6.5pt)[${t.label}])`
 		);
 	}
 	for (const t of scene.ticks.y) {

@@ -166,7 +166,7 @@ export const courbeEntry: BlockCatalogEntry = {
 					values: '(x ; y) ; (x ; y) ; … (2 à 25 points), puis une couleur',
 					defaultValue: 'aucune',
 					description:
-						'Courbe de données : les points, reliés de gauche à droite, un disque par point. Une couleur en fin de ligne (bleu par défaut). Se lit seulement : jamais avec placer:, tracer: ni construire.'
+						'Courbe de données : les points, reliés de gauche à droite, un disque par point. Une couleur en fin de ligne (bleu par défaut). Quand la courbe passe sous 0, les nombres des abscisses s’écrivent sous le repère. Se lit seulement : jamais avec placer:, tracer: ni construire.'
 				},
 				{
 					key: 'droite',
