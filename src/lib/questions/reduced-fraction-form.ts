@@ -91,9 +91,9 @@ function analyzeFraction(
 	if (denominator === 1n) return { kind: 'calculation' };
 	if (gcd(numerator, denominator) !== 1n) return { kind: 'fraction' };
 	// Signe devant la barre seulement (David, 2026-12-02) : au numérateur ou au dénominateur,
-	// ½ point. `-12/5` écrit en ligne a son signe devant toute l'écriture : juste
-	if (isNegative(division.denominator)) return { kind: 'misplacedSign' };
-	if (isNegative(division.numerator) && division.displayStyle !== 'inline') {
+	// ½ point. `-12/5` en ligne (signe lu sur 12) aussi : un élève ne l'écrit pas, le clavier de
+	// maths fait une fraction empilée de `/`
+	if (isNegative(division.numerator) || isNegative(division.denominator)) {
 		return { kind: 'misplacedSign' };
 	}
 	return { kind: 'ok' };
