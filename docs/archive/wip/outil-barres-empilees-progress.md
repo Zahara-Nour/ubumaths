@@ -1,23 +1,16 @@
 ---
 title: Lot d'outils barres-empilees (outil 114)
 date: 2026-12-02
-status: outil 114 codé, PR à ouvrir
+status: lot clos le 2026-12-02 (#3592), journal archivé
 ---
 
 # Lot `barres-empilees` : outil 114
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, avant la PR de l'outil 114._
+_Mis à jour le 2026-12-02, après #3592._
 
-- **État** : outil 114 codé, testé (27 tests de parseur/scène/PDF, 1 d'ajustement, 3 de rendu), PDF
-  compilé par le compilateur de prod, écran vu en clair et en sombre ; revue faite et corrigée ; PR ouverte.
-- **Prochaine action** : CI verte → `pnpm pr:merger`, `pnpm pr:merger`, passer la ligne 114 au
-  § 4 « Livré » d'`outils-manquants.md`, puis clore le lot (seul outil du lot).
-- **En attente de David** : rien.
-- **Pièges en cours** : `courbe-axes` touchera peut-être ` ```barres ` (second axe) :
-  `merge origin/main` avant la PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-barres-empilees` · `feat/outil-barres-empilees`.
+- **État** : lot clos, outil 114 livré (#3592) · **Prochaine action** : aucune · **En attente de David** : rien.
 
 ## Outil 114 : diagramme en barres empilées
 
