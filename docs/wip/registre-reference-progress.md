@@ -31,9 +31,10 @@ _Mis à jour le 2026-12-02, après #3604 (C2)._
   `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
   `defineObject` et `define` n'existent plus. Récurrences (C5), « sur » et morceaux (C6),
   points, courbes, listes tapées, grandeurs (C7) gardent leur lecture dans `calcul.ts`.
-- **Question posée à David, sans réponse** : inscrire au registre des écarts `f(1,5) = 2,25` →
-  « faux » avec `f(x) = x^2` ? Et : `a => 2`, `f’(x) = …`, `f(x;y) = …` ont changé sans demande
-  (en mieux) — lui ont été dits, pas d'objection reçue.
+- **Répondu par David le 2026-12-02 — NE PAS reposer** : `f(1,5) = 2,25` → « faux » inscrit,
+  écart **V174** (« oui ») ; `a => 2` (refusée, plus de carte en erreur), `f’(x) = …` avec
+  apostrophe courbe (refus de la dérivée) et `f(x;y) = …` (phrase des plusieurs variables) :
+  « valide les réponses de maintenant ».
 - **Tranché le 2026-12-02 — NE PAS reposer** : « = » définit selon la FORME du membre de gauche
   (nom seul ou `f(lettre libre)`), la redéfinition reste ; « == » demande toujours ; `f(a) = 4`
   avec a et f existants = question ; `f(x,y) = …` refusé d'une phrase.
