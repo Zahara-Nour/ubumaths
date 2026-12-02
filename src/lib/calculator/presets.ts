@@ -47,18 +47,14 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs']);
 
 /**
- * Les commandes en mots du lycée qui n'ont pas d'application à elles
- * (décision 22, ajout de David) : lycée seulement.
+ * Les commandes en mots qui n'ont pas d'application à elles (décision 22,
+ * révisée le 2026-12-02) : le calcul littéral au collège et au lycée ;
+ * l'analyse au lycée seulement (hors programme au collège).
  */
-export const LYCEE_COMMANDS: readonly string[] = [
-	'factoriser',
-	'développer',
-	'simplifier',
-	'dériver',
-	'limite',
-	'domaine',
-	'réciproque'
-];
+export const PRESET_COMMANDS: Readonly<Record<Preset, readonly string[]>> = {
+	college: ['factoriser', 'développer', 'simplifier'],
+	lycee: ['factoriser', 'développer', 'simplifier', 'dériver', 'limite', 'domaine', 'réciproque']
+};
 
 /**
  * Les commandes qui font ce que fait une application : acceptées seulement si
@@ -97,9 +93,9 @@ function presentApps(preset: Preset): AppId[] {
  * préréglage. `aide` est traitée à part (la calculatrice a son aide).
  */
 export function commandStatus(french: string, preset: Preset): CommandStatus {
-	if (preset === 'lycee' && LYCEE_COMMANDS.includes(french)) return 'accepted';
+	if (PRESET_COMMANDS[preset].includes(french)) return 'accepted';
 	const apps = APP_COMMANDS.get(french);
-	if (apps === undefined) return LYCEE_COMMANDS.includes(french) ? 'app-missing' : 'unknown';
+	if (apps === undefined) return PRESET_COMMANDS.lycee.includes(french) ? 'app-missing' : 'unknown';
 	if (french === 'intégrer' && preset !== 'lycee') return 'app-missing';
 	return apps.some((app) => presentApps(preset).includes(app)) ? 'accepted' : 'app-missing';
 }
@@ -109,5 +105,5 @@ export function acceptedCommands(preset: Preset): string[] {
 	const fromApps = [...APP_COMMANDS.keys()].filter(
 		(french) => commandStatus(french, preset) === 'accepted'
 	);
-	return [...(preset === 'lycee' ? LYCEE_COMMANDS : []), ...fromApps, HELP_COMMAND];
+	return [...PRESET_COMMANDS[preset], ...fromApps, HELP_COMMAND];
 }
