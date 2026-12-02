@@ -672,6 +672,21 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   rend `false` sur un refus (`NaturalField` garde alors la ligne).
 - **Écart inscrit** : **V175** (`tan(90)` en degrés répondu `tan(π/2)` au lieu d'être refusé).
 
+### Q10 et Q11 — écriture (2026-12-02, branche `feat/calculatrice-commandes-college`)
+
+- `PRESET_COMMANDS` remplace `LYCEE_COMMANDS` : factoriser / développer / simplifier aux deux
+  préréglages, l'analyse au lycée. Aide des deux préréglages avec ses commandes. Définitions :
+  « pas encore » partout. Refus d'une commande : nomme toujours les commandes présentes.
+- Q11 : `onsubmit` rend `false` sur un refus (l'aide et une réponse vident le champ).
+- **Revue `code-reviewer` (Sonnet)** : constat important corrigé — les refus d'écriture du
+  collège (ln, exp, e, |x|, racine n-ième, log) ne s'appliquaient pas derrière une commande
+  (`simplifier ln(x)` répondait) ; ils s'appliquent maintenant à toute ligne. Laissés : après un
+  refus, le premier ↑ rend la ligne déjà affichée, et Entrée répétée sur une ligne refusée remplit
+  l'historique de refus (à voir en K2 avec le clavier). `3e + 2e` reste refusé au collège (`e` =
+  Euler).
+- Vu à l'écran (Playwright, WebKit iPhone 13) : factoriser, `3x+2x` → `5x`, `a=5` « pas encore »,
+  `+3` refusé et resté dans le champ ; aucune erreur de console.
+
 ## Choix à faire (un par un, avec David)
 
 1. ~~Où vit la calculatrice~~ → décision 5.

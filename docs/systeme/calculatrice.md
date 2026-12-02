@@ -30,8 +30,14 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   `fullPrecision: true`, `angleUnit`). **La calculatrice ne calcule rien elle-même** : elle choisit
   ce qu'elle accepte et habille la réponse.
   - Refusés avant le registre : une opération en tête (`+3` ; pas d'`Ans` implicite), les
-    définitions (`a = 5`), les commandes hors préréglage, `log`, et au collège ln / exp / e /
-    valeur absolue / racine n-ième.
+    définitions (`a = 5` : « pas encore », au collège comme au lycée, d'ici K7), les commandes
+    hors préréglage, `log`, et au collège ln / exp / e / valeur absolue / racine n-ième, derrière une
+    commande aussi (`simplifier ln(x)`). Après un
+    refus, la ligne reste dans la saisie, à corriger ; le refus s'inscrit dans l'historique.
+  - Commandes en mots (`PRESET_COMMANDS`) : factoriser, développer, simplifier dans les deux
+    préréglages ; dériver, limite, domaine, réciproque au lycée seulement. Les lettres d'un
+    calcul passent aux deux (`3x + 2x` → `5x`, réponse du registre), sauf `e`, toujours le nombre
+    d'Euler, refusé au collège.
   - `Ans` : la dernière réponse de calcul, entre parenthèses ; la pleine précision quand l'exacte
     garde une fonction trigonométrique (elle serait relue dans l'unité du moment).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
