@@ -1,0 +1,331 @@
+/**
+ * Ranger ce qu'une ligne définit (registre-reference, étape C, PR C2 ; ADR 0048).
+ *
+ * Deux temps, que l'outil peut séparer :
+ * 1. `planDefinition` — ce que la ligne lue par le registre (`readDefinitionLine`)
+ *    ferait à la mémoire : quel objet, de quel genre, et lequel il remplacerait ;
+ *    ou pourquoi elle est refusée. Rien n'est écrit.
+ * 2. `storeDefinition` — le geste : créer ou redéfinir.
+ *
+ * L'Atelier et `pnpm math` enchaînent les deux (un objet redéfini est toujours
+ * remplacé, David, 2026-12-01) ; la calculatrice demandera entre les deux.
+ * Sans écran : l'habillage (cartes, tracé d'office, notes) reste à l'outil.
+ *
+ * Genres rangés ici : valeur, fonction, suite explicite, liste de nombres. Les
+ * récurrences, « sur », les points et les courbes gardent leur lecture dans
+ * l'Atelier jusqu'à leurs PR (C5 à C7).
+ */
+
+import { astOf, individualEntries, variablesOf, type Provenance } from '#lib/atelier/parse.ts';
+import { INTERNAL_LETTER, internalDefinition, letterRejection } from '#lib/atelier/letter.ts';
+import { listCitedMessage } from '#lib/atelier/list-cited.ts';
+import {
+	derivativeOf,
+	displayName,
+	nameRejectionMessage,
+	validateName
+} from '#lib/atelier/names.ts';
+import type { AtelierObject, ObjectKind } from '#lib/atelier/types.ts';
+import type { DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { redefinitionNote, type WrittenFunction } from '#lib/mathAST/cli/core/redefinition-note.ts';
+import { substitute } from '#lib/mathAST/eval/substitute.ts';
+import { variable } from '#lib/mathAST/factory.ts';
+import type { Created, CreateInput, Refused, Updated } from './object-memory.ts';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+/** Ce qui range : la mémoire des objets, ou l'outil qui la tient (l'Atelier, pour son historique). */
+export interface DefinitionHolder {
+	readonly names: readonly string[];
+	readonly functionNames: readonly string[];
+	readonly objects: readonly AtelierObject[];
+	get(name: string): AtelierObject | undefined;
+	create(input: CreateInput, provenance?: Provenance): Created | Refused;
+	update(
+		name: string,
+		definition: string,
+		provenance?: Provenance,
+		letter?: string,
+		interval?: string | null
+	): Updated | Refused;
+}
+
+/** Ce que la ligne ferait à la mémoire, avant de le faire. */
+export interface DefinitionPlan {
+	readonly name: string;
+	/** Le genre de l'objet après le geste. */
+	readonly kind: ObjectKind;
+	/** La formule à ranger : en x pour une fonction, quelle que soit la lettre tapée. */
+	readonly definition: string;
+	/** Pour une fonction : la lettre de l'élève (`f(t) = …`), tapée ou héritée. */
+	readonly letter?: string;
+	/** Pour une fonction : l'ensemble écrit après « sur », ou `null`. */
+	readonly interval: string | null;
+	readonly provenance: Provenance;
+	/** L'objet de ce nom qui existe déjà : la ligne le REDÉFINIT. Absent : elle crée. */
+	readonly existing?: AtelierObject;
+	/** « f est remplacée (elle valait x^2)… », ou `null` : rien à dire. */
+	readonly replacementNote: string | null;
+}
+
+export type Planned = { readonly ok: true; readonly plan: DefinitionPlan } | Refused;
+
+export interface Stored {
+	readonly ok: true;
+	readonly object: AtelierObject;
+	/** L'objet vient d'être créé (sinon : redéfini). */
+	readonly created: boolean;
+	readonly note: string | null;
+}
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Ce qu'on dit d'un objet existant, pour refuser d'en changer le genre. */
+const KIND_WORDS: Readonly<Record<Exclude<ObjectKind, 'list'>, string>> = {
+	value: 'un nombre : supprime-le',
+	function: 'une fonction : supprime-la',
+	sequence: 'une suite : supprime-la',
+	point: 'un point : supprime-le',
+	curve: 'une courbe : supprime-la'
+};
+
+/** Le genre d'un objet : « « d » est déjà une valeur. » */
+export const KIND_NAMES: Readonly<Record<ObjectKind, string>> = {
+	value: 'une valeur',
+	function: 'une fonction',
+	sequence: 'une suite',
+	list: 'une liste',
+	point: 'un point',
+	curve: 'une courbe'
+};
+
+/** `f'(x) = …`, `f’ = …` : une dérivée au membre de gauche. */
+const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?['’]+)\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+/**
+ * `L = 1,5 ; 2 ; 3,5` : au moins deux nombres (ou fractions d'entiers), et
+ * RIEN d'autre, séparés par « ; » (règle de #983 : la virgule entre deux
+ * chiffres est décimale). Une seule valeur reste un nombre (`a = 1,5`), et un
+ * membre de droite qui contient autre chose qu'un nombre n'est jamais une liste.
+ */
+function isNumberList(body: string): boolean {
+	// Le découpage de la carte (`individualEntries`) : un « ; » final ne compte
+	// pas, un trou (`1 ; ; 2`) ou un mot fait que ce n'est pas une liste
+	const read = individualEntries(body, false);
+	return 'entries' in read && read.entries.length >= 2;
+}
+
+/**
+ * Le genre d'objet qu'annonce une définition.
+ *
+ * La FORME tranche quand elle le peut : `u(n) = …` est une suite, `f(x) = …`
+ * une fonction. Sans paramètre, c'est le CONTENU qui décide — sans quoi
+ * `g = f'` produisait une VALEUR nommée « f' », que l'atelier croyait saine et
+ * à laquelle il proposait un curseur, comme à un nombre.
+ */
+export function definedKindOf(parameter: string | undefined, body: string): ObjectKind {
+	if (parameter === 'n') return 'sequence';
+	if (parameter !== undefined) return 'function';
+	if (isNumberList(body)) return 'list';
+
+	const ast = astOf(body);
+	if (ast === null) return 'value';
+	// `x_1` est un nom, pas la variable x (`variablesOf`)
+	const variables = variablesOf(ast, undefined);
+	if (variables.has('x')) return 'function';
+	// `f'` n'a pas de variable libre, mais désigne bien une fonction : c'est le
+	// nœud lui-même qui le dit (`derivativeOrder`).
+	if (/[A-Za-z](?:_\d+)?['’]/.test(body)) return 'function';
+	return 'value';
+}
+
+/**
+ * §2 E1 : `f'(x) = 3x` ne définit rien — `f′` est la dérivée de `f`. Le refus,
+ * ou `null` : la ligne n'a pas cette forme.
+ */
+export function derivativeDefinitionRefusal(line: string): string | null {
+	const match = DERIVATIVE_DEFINITION.exec(line);
+	if (match === null) return null;
+	const typedName = match[1].replace(/’/g, "'");
+	const base = derivativeOf(typedName)?.base ?? typedName;
+	return `${displayName(typedName)} est la dérivée de ${base} : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver ${base}`;
+}
+
+/**
+ * La fonction (ou la suite explicite) d'avant, écrite dans SA lettre (`t^2`
+ * pour f(t), rangée en x) : ce que dit la note de redéfinition (A-N1). `null`
+ * quand le genre change, ou pour une récurrence — pas de note.
+ */
+function writtenBefore(
+	holder: DefinitionHolder,
+	existing: AtelierObject,
+	wanted: ObjectKind
+): WrittenFunction | null {
+	if (existing.kind !== wanted || existing.status !== 'ok') return null;
+	if (existing.kind === 'sequence') {
+		if (existing.mode !== 'explicit') return null;
+		const expression = astOf(existing.definition, existing.provenance, holder.functionNames);
+		return expression === null ? null : { parameters: ['n'], expression };
+	}
+	if (existing.kind !== 'function') return null;
+	const stored = astOf(existing.definition, existing.provenance, holder.functionNames);
+	if (stored === null) return null;
+	const letter = existing.letter ?? INTERNAL_LETTER;
+	const expression =
+		letter === INTERNAL_LETTER
+			? stored
+			: substitute(stored, { [INTERNAL_LETTER]: variable(letter) }, { maxIterations: 1 });
+	return { parameters: [letter], expression };
+}
+
+/**
+ * Premier temps : ce que la ligne ferait, sans rien écrire.
+ *
+ * @param interval - L'ensemble écrit après « sur » (`f(x) = x^2 sur [0;+∞[`),
+ *   ou `null` : une définition retapée sans « sur » retire l'intervalle (I6).
+ */
+export function planDefinition(
+	holder: DefinitionHolder,
+	line: DefinitionLine,
+	provenance: Provenance,
+	interval: string | null = null
+): Planned {
+	const { name, parameter, body } = line;
+	const existing = holder.get(name);
+	const wanted = definedKindOf(parameter, body);
+
+	// Le genre rangé ne change pas (règle de l'atelier) : une liste tapée sur le
+	// nom d'un autre objet le laissait en erreur, sans un mot (revue)
+	if (existing !== undefined && existing.kind !== 'list' && wanted === 'list') {
+		return {
+			ok: false,
+			message: `« ${name} » est déjà ${KIND_WORDS[existing.kind]} ou choisis un autre nom pour créer une liste.`
+		};
+	}
+	// V62 : même règle entre nombre, fonction et suite — `a = 3` puis
+	// `a(x) = x^2` laissait une VALEUR de définition x², et `f(x) = a x`
+	// échappait au refus de V58 (dérivée fausse). Sans parenthèses, `f = t + 1`
+	// redéfinit la fonction dans SA lettre (#905) : seul l'écrit explicite compte.
+	if (
+		existing !== undefined &&
+		existing.kind !== 'list' &&
+		wanted !== existing.kind &&
+		wanted !== 'list' &&
+		!(parameter === undefined && (existing.kind === 'function' || existing.kind === 'sequence'))
+	) {
+		return {
+			ok: false,
+			message: `« ${name} » est déjà ${KIND_WORDS[existing.kind]} ou choisis un autre nom pour créer ${KIND_NAMES[wanted]}.`
+		};
+	}
+	// `M = L`, `2L + 1` : une liste lue comme un nombre — la règle des cartes
+	const read = astOf(body, 'text', holder.functionNames);
+	const citedList =
+		read === null
+			? null
+			: listCitedMessage(holder.objects, variablesOf(read, holder.functionNames));
+	if (citedList !== null) return { ok: false, message: citedList };
+
+	// `f(t) = t^2` : la carte garde t, la mémoire range en x (`letter.ts`). La
+	// lettre est jugée AVANT le renommage : `f(a)` avec un objet `a`, ou x dans
+	// une définition en t, changeraient le sens en silence.
+	// Sans `(lettre)`, `f = …` redéfinit la fonction dans SA lettre : `f = t + 1`
+	// après `f(t)` se range x + 1, et `f = x + 1` est refusé comme `f(t) = t + x`
+	// (revue de #905 : x tapé était montré t, et t restait « en attente »).
+	const inherited =
+		parameter === undefined && existing?.kind === 'function' ? existing.letter : undefined;
+	const explicit = parameter !== undefined && parameter !== 'n' ? parameter : undefined;
+	const letter = explicit ?? inherited;
+	let stored = body.trim();
+	if (letter !== undefined && letter !== INTERNAL_LETTER) {
+		const refused = letterRejection(
+			letter,
+			name,
+			holder.names.filter((n) => n !== name)
+		);
+		if (refused !== null) return { ok: false, message: refused };
+		const internal = internalDefinition(stored, letter, name, provenance, holder.functionNames);
+		if (!internal.ok) return { ok: false, message: internal.message };
+		stored = internal.definition;
+	}
+
+	if (existing === undefined) {
+		const rejection = validateName(name, holder.names);
+		if (rejection !== null) return { ok: false, message: nameRejectionMessage(rejection, name) };
+		return {
+			ok: true,
+			plan: {
+				name,
+				kind: wanted,
+				definition: stored,
+				...(letter !== undefined && { letter }),
+				interval,
+				provenance,
+				replacementNote: null
+			}
+		};
+	}
+
+	// A-N1 : la formule d'avant, lue AVANT la mise à jour — la note du registre
+	const before = writtenBefore(holder, existing, wanted);
+	const typed = astOf(body.trim(), provenance, holder.functionNames);
+	const replacementNote =
+		before === null || typed === null
+			? null
+			: redefinitionNote(name, before, {
+					parameters: [
+						parameter ?? letter ?? (existing.kind === 'sequence' ? 'n' : INTERNAL_LETTER)
+					],
+					expression: typed
+				});
+	return {
+		ok: true,
+		plan: {
+			name,
+			kind: existing.kind,
+			definition: stored,
+			...(letter !== undefined && { letter }),
+			interval,
+			provenance,
+			existing,
+			replacementNote
+		}
+	};
+}
+
+/** Second temps : créer l'objet, ou redéfinir celui qui existe. */
+export function storeDefinition(holder: DefinitionHolder, plan: DefinitionPlan): Stored | Refused {
+	const { name, existing, letter, interval, provenance } = plan;
+	if (existing === undefined) {
+		const created = holder.create(
+			{
+				kind: plan.kind,
+				name,
+				definition: plan.definition,
+				...(letter && { letter }),
+				...(interval !== null && { interval })
+			},
+			provenance
+		);
+		return created.ok ? { ok: true, object: created.object, created: true, note: null } : created;
+	}
+	// Seule une fonction a une lettre et un ensemble : `u(n) = …` ne les touche pas
+	const updated = holder.update(
+		name,
+		plan.definition,
+		provenance,
+		existing.kind === 'function' ? letter : undefined,
+		existing.kind === 'function' ? interval : undefined
+	);
+	return updated.ok
+		? { ok: true, object: updated.object, created: false, note: plan.replacementNote }
+		: updated;
+}

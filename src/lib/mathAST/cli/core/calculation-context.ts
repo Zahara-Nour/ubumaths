@@ -13,6 +13,7 @@
 
 import type { MathNode } from '../../types';
 import type { FunctionBindings } from '../../eval/function-bindings';
+import type { KnownKind } from './definition-line';
 
 export interface CalculationContext {
 	/** Les valeurs prêtes, par nom : leur expression, les autres noms déjà remplacés. */
@@ -22,4 +23,9 @@ export interface CalculationContext {
 	 * formule, `f'` et `f⁻¹` déjà dépliées.
 	 */
 	readonly functions: Readonly<FunctionBindings>;
+	/**
+	 * TOUS les noms pris chez l'appelant et leur genre, prêts ou non (PR C2) : ce
+	 * que la lecture d'une ligne qui définit a besoin de savoir (`definition-line.ts`).
+	 */
+	readonly names: ReadonlyMap<string, KnownKind>;
 }

@@ -63,14 +63,22 @@ En attente de « b », …`), sans aller au registre (`unreadyCitedIn`, lu sur l
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
   Ce qu'une autre ligne écrirait part avec elle ; le mode exact / décimal, lui, reste (jusqu'à C9).
 - **Refusés aussi d'une phrase** : courbe (`d : y = 3x-2` ; `6 : 3` reste la division), fonction
-  de plusieurs variables (`f(x,y) = …`), grandeur
-  (`d = 5 km`), dérivée définie à la main (`f'(x) = …` → « elle se calcule : .dériver f »).
+  de plusieurs variables (`f(x,y) = …` → « Les fonctions de plusieurs variables ne sont pas
+  encore lues ici. », la phrase du registre), grandeur (`d = 5 km`), dérivée définie à la main
+  (`f'(x) = …` → la phrase de l'Atelier : « f′ est la dérivée de f : elle se calcule… »).
 - Un refus du registre qui ne porte son message que dans `error` (`.résoudre 2+2`) est écrit.
 - **Habillage** : une commande de calcul n'écrit pas ses lignes « LaTeX: », « Custom: »,
   « Hash: » (`withoutOtherWritings`) ; les commandes d'écriture (`parse`, `tree`, `latex`,
   `custom`, `normal`, `hash`) gardent tout.
-- **La lecture d'une définition** (`define`) est une version courte de `defineObject`
-  (`atelier/calcul.ts`), qui deviendra un geste de la mémoire.
+- **Une ligne qui définit** (étape C, PR C2) : lue par le registre (`readDefinitionLine`,
+  `mathAST/cli/core/definition-line.ts` — la même lecture que l'Atelier), rangée par le geste
+  commun de la mémoire (`planDefinition` puis `storeDefinition`, `object-memory/definition.ts`,
+  enchaînés dans `defineStored`). La forme du membre de gauche décide : un nom seul ou
+  `f(lettre)` définit et redéfinit ; `a == 3` demande toujours ; `f(a) = 4` avec a et f
+  existants est une question. Les refus sont les phrases de l'Atelier (« « a » est déjà un
+  nombre : supprime-le ou choisis un autre nom pour créer une fonction. ») ; une fonction ou une
+  suite redéfinie le dit sur une seconde ligne (« f est remplacée (elle valait x^2)… »). Seul
+  `y = 3` garde la phrase générale des noms réservés (pas de courbe dans `pnpm math`).
 
 ## Tests
 
