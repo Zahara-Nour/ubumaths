@@ -127,9 +127,12 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	);
 	// Avec un axe de droite, l'axe de gauche prend la couleur de sa série (outil 115)
 	const right = scene.rightAxis;
-	const leftPaint = right ? TYPST_COLORS[scene.dataColor] : 'black';
+	// Sans axe de droite, le Typst d'avant à l'identique (ni couleur ni `fill:` en plus)
+	const leftPaint = right ? TYPST_COLORS[scene.dataColor] : null;
+	const leftStroke = leftPaint ? ` + ${leftPaint}` : '';
+	const leftFill = leftPaint ? `fill: ${leftPaint}, ` : '';
 	lines.push(
-		`  line((${ay}, 0), (${ay}, ${fmt(H + 0.35)}), stroke: 0.6pt + ${leftPaint}, mark: (end: ">", fill: ${leftPaint}))`
+		`  line((${ay}, 0), (${ay}, ${fmt(H + 0.35)}), stroke: 0.6pt${leftStroke}, mark: (end: ">", fill: ${leftPaint ?? 'black'}))`
 	);
 	if (right) {
 		const paint = TYPST_COLORS[right.color];
@@ -163,7 +166,7 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 		// Axe y dans la moitié droite (fenêtre toute négative) : titre à sa gauche, sinon il sort du cadre
 		const onRight = Number(ay) > W / 2;
 		lines.push(
-			`  content((${fmt(Number(ay) + (onRight ? -0.1 : 0.1))}, ${fmt(H + 0.3)}), anchor: "${onRight ? 'south-east' : 'south-west'}", text(size: 7.5pt, fill: ${leftPaint}, ${typstString(titles.y)}))`
+			`  content((${fmt(Number(ay) + (onRight ? -0.1 : 0.1))}, ${fmt(H + 0.3)}), anchor: "${onRight ? 'south-east' : 'south-west'}", text(size: 7.5pt, ${leftFill}${typstString(titles.y)}))`
 		);
 	}
 	if (titles?.droite && right) {
@@ -187,10 +190,10 @@ export function generateCourbeTypst(node: CourbeNode, options: CourbeTypstOption
 	for (const t of scene.ticks.y) {
 		const y = Y(t.value);
 		lines.push(
-			`  line((${fmt(Number(ay) - 0.06)}, ${y}), (${fmt(Number(ay) + 0.06)}, ${y}), stroke: 0.5pt + ${leftPaint})`
+			`  line((${fmt(Number(ay) - 0.06)}, ${y}), (${fmt(Number(ay) + 0.06)}, ${y}), stroke: 0.5pt${leftStroke})`
 		);
 		lines.push(
-			`  content((${fmt(Number(ay) - 0.1)}, ${y}), anchor: "east", text(size: 6.5pt, fill: ${leftPaint})[${t.label}])`
+			`  content((${fmt(Number(ay) - 0.1)}, ${y}), anchor: "east", text(size: 6.5pt${leftPaint ? `, fill: ${leftPaint}` : ''})[${t.label}])`
 		);
 	}
 	if (scene.originVisible) {

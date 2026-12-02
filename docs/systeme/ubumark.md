@@ -757,8 +757,8 @@ seule série à gauche ; une couleur en fin de ligne (`données: … ; (20 ; 12)
 statistiques 5-096, 5-143) — `src/lib/ubumark/__tests__/courbe/courbe-second-axe.test.ts`, `Courbe.svelte.test.ts` :
 `droite: 0 ; 1000` (fenêtre de l'axe de droite, `spec.droite`) et `données droite: (…) ; (…)` (ou `donnees droite:`,
 seconde série, `spec.donneesDroite`, rouge par défaut, `COURBE_RIGHT_DATA_COLOR`) ; titre par `axes: … ; droite = …`
-(`axisTitles.droite`). L'axe se dessine au bord droit du cadre ; ses graduations sont **en face de celles de
-gauche** (`rightAxisTicks` de `courbe-scene.ts`, correspondance affine des deux fenêtres) ; la série de droite est
+(`axisTitles.droite`). L'axe se dessine au bord droit du cadre ; ses graduations sont **en face des lignes de la
+grille de gauche** (y compris en face de y = 0 quand l'origine est visible : à gauche, le « O » y remplace le 0) (`rightAxisTicks` de `courbe-scene.ts`, correspondance affine des deux fenêtres) ; la série de droite est
 ramenée à l'échelle de gauche dans la scène (`scene.rightAxis` : couleur, graduations, lignes, disques). Chaque axe
 vertical (trait, nombres, titre) prend la couleur de sa série, à l'écran (`.courbe-axe-droite`, place en plus à
 droite du cadre) et au PDF (nombres au-delà de la flèche de l'axe des abscisses). Refusé : `droite:` sans

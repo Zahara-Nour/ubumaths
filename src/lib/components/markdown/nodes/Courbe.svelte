@@ -172,10 +172,11 @@
 	let axisTitles = $derived(node.spec?.axisTitles);
 	let width = $derived(scene?.pixelSize.width ?? 0);
 	let height = $derived(scene?.pixelSize.height ?? 0);
-	/** Place sous le cadre pour les rangs u_k quand l'axe des abscisses est en bas */
+	/** Place à droite du cadre pour les nombres de l'axe de droite */
 	let rightExtra = $derived(scene?.rightAxis ? RIGHT_AXIS_EXTRA : 0);
 	/** Avec un axe de droite, l'axe de gauche prend la couleur de sa série ; sinon le trait ordinaire */
 	let leftAxisColor = $derived(scene?.rightAxis ? COLOR_VAR[scene.dataColor] : undefined);
+	/** Place sous le cadre pour les rangs u_k quand l'axe des abscisses est en bas */
 	let bottomExtra = $derived(
 		scene?.sequences.some((s) => (s.staircase?.termLabels.length ?? 0) > 0) ? RANK_OFFSET : 0
 	);

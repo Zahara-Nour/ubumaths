@@ -234,6 +234,8 @@ function looksLikeCourbeLine(line: string): boolean {
 	const key = canonicalKey(kv[1]);
 	// « Données : voir le tableau » est de la prose : la clé n'est reconnue que suivie d'un point
 	if (key === 'données') return kv[2].trim().startsWith('(');
+	// « Droite : voir la figure » est de la prose : `droite: 0 ; 1000` a toujours un point-virgule
+	if (key === 'droite') return kv[2].includes(';');
 	return (KNOWN_KEYS as readonly string[]).includes(key);
 }
 

@@ -7,7 +7,7 @@
  * mots `droite:` et `données droite:` (Q3). Débouchés : 1re statistiques 5-096, 5-143 (S01-12).
  */
 import { describe, it, expect } from 'vitest';
-import { parseCourbeContent } from '../../parser/courbe-parser';
+import { findCourbeBlocks, parseCourbeContent } from '../../parser/courbe-parser';
 import { buildCourbeScene } from '../../utils/courbe-scene';
 import { generateCourbeTypst } from '../../generators/courbe-typst';
 import type { CourbeNode, CourbeSpec } from '../../types/courbe';
@@ -117,6 +117,13 @@ describe('second axe — analyse', () => {
 			RIGHT_DATA
 		);
 		expect(errorsOf(node)).toMatch(/nombres simples/);
+	});
+
+	it('bloc non fermé : « Droite : … » en prose n’est pas avalé', () => {
+		const lines = ['```courbe', ...TWO_SERIES, '', 'Droite : voir la figure 2.'];
+		const [range] = findCourbeBlocks(lines);
+		expect(range.closed).toBe(false);
+		expect(range.endIndex).toBe(TWO_SERIES.length);
 	});
 
 	it('refuse la série de droite avec un geste', () => {
