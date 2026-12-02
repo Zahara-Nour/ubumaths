@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V174 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V175 · L143 · M60 · C44 · D46 · T38 · E97
 
 ## Écarts
 
@@ -409,3 +409,4 @@ Derniers numéros : V174 · L143 · M60 · C44 · D46 · T38 · E97
 - V172 · bug visible · mathAST · la valeur approchée (decimal) de « tan(1,5707963) » est 37320539,6344 au lieu de 37320539,5867… (valeur mal conditionnée près de π/2), au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire
 - V173 · bug visible · mathAST · les fonctions d'arrondi d'une valeur venue d'un flottant donnent un entier faux : « floor(e^40) » répond 235385266837019168 (vrai 235385266837019985), « floor(1 - π·10^(-20)) » répond 1 (vrai 0), au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire
 - V174 · bug visible · mathAST · une égalité dont un membre appelle une fonction sur un décimal à virgule répond « faux » alors qu'elle est vraie : avec f(x) = x^2, « f(1,5) = 2,25 » répond faux dans l'Atelier, alors que « f(1,5) » répond 2,25 et « f(1,5) - 2,25 » répond 0 ; « f(2) = 4 » répond bien vrai (vu à la PR C2 de registre-reference, antérieur, 2026-12-02) · preuve : à la main · à faire
+- V175 · bug visible · mathAST · en degrés (contexte de calcul angleUnit: 'deg', calculatrice), « tan(90) » est répondu tan(π/2) au lieu d'être refusé (attendu : un refus, tan n'est pas définie en 90° ; K0-E1 l'attendait) ; même famille que V168 (relevé à K1, chantier calculatrice, 2026-12-02) · preuve : à la main · à faire

@@ -12,11 +12,10 @@ _Mis à jour le 2026-12-02, après #3606 (K1 mergée)._
   PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun `deploy:prod` demandé). Détail et revue :
   § « K1 — écriture ».
 - **Prochaine action** : d'abord la petite PR de § « Q10 tranchée » (commandes factoriser /
-  développer / simplifier et définitions « pas encore » au collège), puis **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
+  développer / simplifier et définitions « pas encore » au collège ; Q11 : la saisie reste après un refus), puis **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
   comportements K2-N1 à K2-E1), worktree neuf `ubumaths-wt-calculatrice-k2` depuis `origin/main`,
   tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone.
-- **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
-  Q8 étendue aux cos / sin / tan directs en degrés à confirmer (§ « K1 — écriture »).
+- **En attente de David** : rien (Q8 à Q11 tranchées, V175 inscrit).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
   ligne dans `src/lib/seo/sitemap-pages.ts` (CI rouge sinon). Pour K7 : fonction de
   l'utilisateur en radians même en DEG. `\unit{…}` hors de `isSafeLatex` : une ligne à unité
@@ -659,6 +658,19 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   décision 10).
 - **À coder** (petite PR, avant ou avec K2) : `presets.ts` (commandes du collège), `calculs.ts`
   (message des définitions), leurs tests (K1-L1, K1-L2, aide), `docs/systeme/calculatrice.md`.
+
+### Q8 étendue, Q9, Q11, écart tan(90) — tranchés (David, 2026-12-02 : « je te suis pour les questions restantes »)
+
+- **Q8 étendue confirmée** : en degrés, une exacte qui garde cos / sin / tan (directs ou
+  réciproques) n'est montrée qu'en approchée (`cos(37)` → `≈ 0,7986355`). Déjà codé (K1).
+- **Q9 → (a)** : à l'ouverture en prod, notre calculatrice prend `/calculatrice` et la page
+  NumWorks `(protected)/calculatrice` part (Upsilon reste sur `/upsilon`). D'ici là,
+  `/nouvelle-calculatrice`, 404 en prod. À faire dans la PR d'ouverture (fin du chantier) :
+  déplacer la route, retirer la page NumWorks, mettre à jour `sitemap-pages.ts`.
+- **Q11 → (a)** : après un refus, la saisie reste dans le champ, le refus affiché (dans
+  l'historique, comme aujourd'hui). À coder dans la petite PR de § « Q10 tranchée » : `onsubmit`
+  rend `false` sur un refus (`NaturalField` garde alors la ligne).
+- **Écart inscrit** : **V175** (`tan(90)` en degrés répondu `tan(π/2)` au lieu d'être refusé).
 
 ## Choix à faire (un par un, avec David)
 
