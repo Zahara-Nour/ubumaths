@@ -4,7 +4,7 @@
  * objets, il calcule, il ne retient rien d'un appel à l'autre.
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
 import type { CalculationContext } from '../../core/calculation-context';
 import { parse } from '../../core/pipeline';
@@ -58,25 +58,32 @@ describe('le registre ne retient rien (C1-N3)', () => {
 	it('le contexte donné n’est pas modifié', () => {
 		const engine = new WebReplEngine();
 		const given = context();
+		const f = given.functions.f;
 		engine.execute('a := 10', given);
 		engine.execute('.def f(x) = 0', given);
 		engine.execute('c := 1', given);
 		expect([...given.values.keys()]).toEqual(['a']);
 		expect(Object.keys(given.functions)).toEqual(['f']);
+		expect(given.functions.f).toBe(f);
 		expect(engine.execute('f(2) + a', given).output).toBe('8');
 	});
 
-	it('deux appels avec le même contexte donnent la même réponse', () => {
+	it('une ligne qui LÈVE ne laisse pas le contexte dans le registre', () => {
 		const engine = new WebReplEngine();
-		const given = context();
-		const first = engine.execute('.diff f', given).output;
-		expect(engine.execute('.diff f', given).output).toBe(first);
-	});
-
-	it('une ligne qui lève une erreur ne laisse pas le contexte dans le registre', () => {
-		const engine = new WebReplEngine();
-		engine.execute('f(', context());
-		expect(engine.execute('a + 1').output).not.toBe('4');
+		engine.execute('z := 9');
+		const failing = vi
+			.spyOn(
+				engine as unknown as { executeUnderHypotheses: (input: string) => unknown },
+				'executeUnderHypotheses'
+			)
+			.mockImplementation(() => {
+				throw new Error('panne');
+			});
+		expect(() => engine.execute('a + 1', context())).toThrow('panne');
+		failing.mockRestore();
+		// Le sac d'avant est revenu, sans rien du contexte
+		expect([...engine.getState().bindings.keys()]).toEqual(['z']);
+		expect(Object.keys(engine.getState().functions)).toEqual([]);
 	});
 });
 

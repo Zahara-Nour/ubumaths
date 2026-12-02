@@ -108,6 +108,8 @@ function atelierMark(memory: ObjectMemory): string {
 			o.definition,
 			o.status,
 			o.provenance,
+			// Une suite n'entre dans le contexte de calcul qu'explicite (revue de C1)
+			'mode' in o ? o.mode : null,
 			'interval' in o ? o.interval : null,
 			'reciprocalOn' in o ? o.reciprocalOn : null,
 			'inheritedInterval' in o ? o.inheritedInterval : null,

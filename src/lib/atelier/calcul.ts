@@ -2152,8 +2152,13 @@ function calculate(session: CalcSession, line: string): ReplExecutionResult {
 	return session.engine.execute(line, calculationContextOf(session.atelier.memory));
 }
 
-/** `b <- 5`, `a := 2`, `f(x) := x^2` : les affectations du registre, que l'Atelier ne lit pas. */
-const ENGINE_ASSIGNMENT = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\([^()]*\))?\s*(:=|<-)\s*(.+)$/s;
+/**
+ * `b <- 5`, `a := 2`, `f(x) := x^2` : les affectations du registre, que l'Atelier
+ * ne lit pas. Entre parenthèses, seulement des PARAMÈTRES (des noms), comme au
+ * registre : `f(2)<-1` est une comparaison (revue de C1).
+ */
+const ENGINE_ASSIGNMENT =
+	/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\(\s*[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*\s*\))?\s*(:=|<-)\s*(.+)$/s;
 
 /**
  * Le refus d'une affectation écrite `:=` ou `<-` (V166, tranché par David le
@@ -2166,9 +2171,10 @@ function engineAssignmentRefusal(input: string): string | null {
 	if (match === null) return null;
 	const [, name, parameters = '', sign, typedValue] = match;
 	const value = typedValue.trim();
-	const define = `Pour définir « ${name} », écris ${name}${parameters} = ${value}.`;
-	return sign === '<-' && parameters === ''
-		? `${define} Pour comparer, laisse une espace : ${name} < -${value}.`
+	const head = `${name}${parameters.replace(/\s+/g, '')}`;
+	const define = `Pour définir « ${name} », écris ${head} = ${value}.`;
+	return sign === '<-'
+		? `${define} Pour comparer, laisse une espace : ${head} < -${value}.`
 		: define;
 }
 

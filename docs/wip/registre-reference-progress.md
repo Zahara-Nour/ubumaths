@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé ; C1 écrite sur sa branche, revue en cours, pas de PR ouverte
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé ; PR C1 ouverte (relue, corrigée)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C validé et PR C1 écrite le même jour (pas encore poussée)._
+_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C validé et PR C1 ouverte le même jour._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,18 +21,12 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **finir la PR C1** (étape C, neuf PR C1 à C9 validées par David, section
-  « Étape C — découpage fin » en fin de journal). C1 est ÉCRITE et COMMITÉE sur la branche, PAS
-  POUSSÉE, PAS de PR ouverte : tests serveur, typecheck, lint, cliquet verts (section « PR C1 »).
-  Reste, dans l'ordre : (1) la revue `code-reviewer` en Opus — lancée le 2026-12-02, rapport non
-  lu ; s'il est perdu (`/clear`), la RELANCER sur `git diff origin/main...HEAD`, brief : état qui
-  dépendait du sac entre deux appels, fuite dans `withContext`, cache de `calculationContextOf`,
-  faux positifs de `engineAssignmentRefusal` ; (2) corriger, noter la revue dans le journal ;
-  (3) voir à l'écran le refus de `b <- 5` dans Calcul (serveur du worktree, port 5176+) ;
-  (4) `git merge origin/main`, un seul push, PR, `pnpm pr:merger <n>` ; (5) prévenir « calc » :
-  rien ne change dans les réponses de `.résoudre`. Ensuite C2 (une seule lecture d'une ligne qui
-  définit), avec le besoin de « calc » (neuvième message : savoir AVANT de ranger qu'une ligne
-  redéfinirait un nom).
+- **Prochaine action** : **merger la PR C1** (étape C, neuf PR C1 à C9 validées par David, section
+  « Étape C — découpage fin » en fin de journal). C1 est écrite, relue (Opus) et corrigée, section
+  « PR C1 » ; PR ouverte le 2026-12-02, `pnpm pr:merger` l'attend. Après le merge : réécrire ce
+  bloc, prévenir « calc » (rien ne change dans les réponses de `.résoudre`), puis **C2 — une
+  seule lecture d'une ligne qui définit** (phase 0 à écrire, sonde des divergences d'abord ;
+  besoin de « calc », neuvième message : savoir AVANT de ranger qu'une ligne redéfinirait un nom).
 - **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
   vérifications à l'écran (carte de `1/n` → écart **V167** inscrit ; reste `\text{our}x=1` non
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
@@ -124,7 +118,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
 - **Worktree / branche** : `ubumaths-wt-registre-reference-contexte`, branche
-  `refactor/registre-reference-contexte` (créés le 2026-12-02 ; C1 commitée, pas poussée).
+  `refactor/registre-reference-contexte` (créés le 2026-12-02 ; PR C1 ouverte).
 
 ---
 
@@ -3790,3 +3784,25 @@ Worktree `ubumaths-wt-registre-reference-contexte`, branche `refactor/registre-r
   valeur et une ligne recalculées : 1,3 ms. Pas de mesure « avant » sur `origin/main` : la
   différence est bornée par ces 2,5 µs par appel.
 - `check:incremental` 0 erreur, lint rapide, cliquet des types tenu.
+
+### Revue (`code-reviewer`, Opus, 2026-12-02) et écran
+
+- **Bloquant, corrigé (test rouge d'abord)** : `ENGINE_ASSIGNMENT` prenait tout ce qui est entre
+  parenthèses pour un paramètre — `f(2)<-1`, une comparaison qui répondait, était refusée par
+  « écris f(2) = 1 ». Seuls des NOMS entre parenthèses font une affectation, comme au registre ;
+  avec `<-`, la phrase dit toujours aussi comment comparer (`f(x) < -x^2`).
+- **Important, antérieur, corrigé** : le mode d'une suite n'était pas dans l'empreinte de la
+  mémoire (`atelierMark`). Une récurrence retapée en explicite sans changer sa formule
+  (`u(n+1) = 3n`, `u(0) = 1`, `u(2)`, puis `u(n) = 3n`, `u(2)`) répondait « Fonction inconnue :
+  u » — sur `main` aussi. Le mode entre dans l'empreinte ; `u(2)` répond 6.
+- **Tests renforcés** : la ligne qui LÈVE (espion, le sac d'avant revient) ; le contexte donné
+  garde le même objet `f` ; le test « deux appels, même réponse », qui ne prouvait rien, retiré.
+- **Vérifié sans finding** : rien dans l'Atelier ne dépendait du sac entre deux appels
+  (`.convertir` après une grandeur, récurrences, cartes, boutons, « Garder ») ; `.help`,
+  `.exact`, `.decimal` sans contexte sont justes ; `withContext` ne fuit pas (pile, copie
+  superficielle suffisante : les `set…` remplacent l'entrée, ne la modifient pas).
+- **Écran** : le refus de `b <- 5` est asserté sur le RENDU, dans Chromium
+  (`CalculView.svelte.test.ts` : la ligne `.refus` porte la phrase, puis `b + 1` ne répond pas 6).
+- **Vu, non touché, à dire à David** : une comparaison tapée seule répond `false` / `true` en
+  anglais dans Calcul (`f(2)<-1` → `false`), antérieur.
+- Après corrections : 10 437 tests serveur verts sur les quatre dossiers, typecheck 0 erreur.

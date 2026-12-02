@@ -83,9 +83,37 @@ describe('plus de valeur fantôme (V166, Q-C2)', () => {
 		expect(s.atelier.get('f')).toBeUndefined();
 	});
 
+	it('`f(x) <- x^2` dit aussi comment comparer', () => {
+		const s = session();
+		expect(runInput(s, 'f(x) <- x^2')).toEqual({
+			kind: 'refus',
+			message:
+				'Pour définir « f », écris f(x) = x^2. Pour comparer, laisse une espace : f(x) < -x^2.'
+		});
+	});
+
+	// Revue de C1 : seul un PARAMÈTRE entre parenthèses fait une affectation, comme au registre
+	it('`f(2)<-1` reste une comparaison, comme avant', () => {
+		const s = session();
+		runInput(s, 'f(x) = x^2');
+		expect(runInput(s, 'f(2)<-1')).toMatchObject({ kind: 'calcul', output: 'false' });
+		expect(runInput(s, 'f(-3)<-1')).toMatchObject({ kind: 'calcul', output: 'false' });
+	});
+
 	it('une comparaison écrite avec une espace reste une comparaison', () => {
 		const s = session();
 		runInput(s, 'a = 1');
 		expect(runInput(s, 'a < -3')).toMatchObject({ kind: 'calcul' });
+	});
+});
+
+describe('le contexte suit le mode d’une suite (revue de C1)', () => {
+	it('une récurrence retapée en explicite, sans changer sa formule, se calcule', () => {
+		const s = session();
+		runInput(s, 'u(n+1) = 3n');
+		runInput(s, 'u(0) = 1');
+		runInput(s, 'u(2)');
+		runInput(s, 'u(n) = 3n');
+		expect(runInput(s, 'u(2)')).toMatchObject({ kind: 'calcul', output: '6' });
 	});
 });
