@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) et C3 (#3607 : valeurs et fonctions sur une ligne de calcul) mergées ; prochaine : C4
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées ; prochaine : C5
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3607 (C3) ; phase 0 de C4 écrite._
+_Mis à jour le 2026-12-02, après #3610 (C4)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,12 +21,22 @@ _Mis à jour le 2026-12-02, après #3607 (C3) ; phase 0 de C4 écrite._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C4 — valeurs et fonctions dans les commandes, et les boutons des
-  cartes** : phase 0 VALIDÉE le 2026-12-02 (« je valide tes recos ») — NE PAS reposer : Q-C4-1 à
-  Q-C4-5 toutes en (a). **Codée, revue Opus faite et corrigée, PR ouverte** (sections « PR C4 »
-  en fin de journal) : suivre la CI, merger, puis dire à David les listes « Écarts à la phase
-  0 », « Laissé » de la revue et « Vus, non touchés » de la section PR C4. Ensuite : C5 (suites).
-  **C3 mergée (#3607)**, pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR C5 — suites : rang de départ, premier terme, termes d'une
+  récurrence, `u_3`** (ligne C5 du tableau du découpage de l'étape C) : nouveau worktree
+  `ubumaths-wt-registre-reference-c5`, sonde, PHASE 0 à écrire et à faire valider. Y reprendre
+  `keepSequences` (le registre garde sa lecture d'une suite explicite prête dans `.solve`,
+  `.variations`, `.limit`) et les rangs que `calcul.ts` lit encore (`sequenceCommand`).
+  **C4 mergée (#3610)**, pas en prod (aucun `deploy:prod` demandé).
+- **État après C4** : le registre remplace lui-même les noms dans l'argument d'une COMMANDE
+  (`withContextArgument`, `mathAST/cli/core/context-arguments.ts`) ; le contexte porte `letters`
+  et `refused` ; `substituteNames` et ses voisines ont quitté `calcul.ts`, `unreadyCitedIn` a
+  quitté `pnpm math`. Transitoire : `argumentRead` (l'Atelier lit l'argument puis le dit au
+  registre), `prepared` dans `calcul.ts` (`f⁻¹` jusqu'à C6, listes jusqu'à C7).
+- **Dit à David le 2026-12-02 (après #3610), sans réponse de sa part — pas des questions** :
+  les trois écarts à la phase 0 de C4 (critère exact de Q-C4-1 : `q(x)` avec la lettre seule ;
+  boutons sur la formule de la mémoire ; `2f` avec f en attente relu comme une lettre dans
+  `pnpm math`), le message moins précis de `.simplifier [a ; 5]`, et la liste « Vus, non
+  touchés » de la section PR C4.
 - **État après C3** : le registre remplace lui-même les appels d'une LIGNE DE CALCUL d'après le
   contexte (`withContextCalls`, `mathAST/cli/core/context-calls.ts`) : dérivées, objets en
   attente d'une valeur (`context.pending`), appel à lettre libre, `u_3` lu `u(3)` ;
@@ -146,8 +156,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c4`, `feat/registre-reference-c4` ;
-  sonde jetable non commitée : `src/lib/atelier/__tests__/sonde-c4.test.ts`.
+- **Worktree / branche** : aucun (celui de C4 retiré au merge) ; C5 : à créer.
 
 ---
 
