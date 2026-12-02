@@ -20,7 +20,7 @@ const CREAM = '#f9f7f3';
 const INK = '#1f1d1a';
 const TEXT = '#3a3632';
 const MUTED = '#6b6560';
-export const ORANGE = '#e8820c';
+const ORANGE = '#e8820c';
 const SERIF = "Georgia, 'Times New Roman', serif";
 
 /** Signature de la version texte. */
