@@ -3931,3 +3931,23 @@ qui retirerait la redéfinition : non retenue, « oui ça me convient » sur la 
 - **Q-C2-2 : (a)** — `a == 2` répond « vrai », a garde sa valeur.
 - **Q-C2-3 : (a)** — `f(x,y) = x+y` refusé : « Les fonctions de plusieurs variables ne sont pas
   encore lues ici. »
+
+### Message de la session calc (dixième, 2026-12-02)
+
+Rapporté par « calc » (`docs/wip/calculatrice-progress.md`, § « Sonde du registre pour K1 », Q5
+et Q6), pas entendu de David dans cette session-ci.
+
+- **Q5** — David : « le registre calcule toujours la valeur approchée avec le plus de décimales
+  possible, c'est l'outil qui s'adapte aussi ». Aujourd'hui `decimal` est arrondi à 4 décimales ;
+  la calculatrice veut 7 chiffres significatifs.
+- **Q6** — le contexte de calcul porte une unité d'angle facultative ; en degrés, `cos(60)` se
+  lit `cos(60°)`. Sans unité : radians, l'Atelier ne change pas.
+- « calc » fait une PR « K0 » ADDITIVE (branche `feat/calculatrice-k0`) : un champ neuf de
+  `ReplExecutionResult` (valeur approchée à pleine précision, sans toucher `decimal` ni le
+  corpus) et `angleUnit?` dans `CalculationContext`. Fichiers : `web-repl-engine.ts` (autour de
+  `decimalFields` / `withContext`), `approximation.ts`, `calculation-context.ts` — les deux
+  premiers et le dernier sont aussi touchés par C2 (`names`, `this.context`) : conflit possible,
+  petit. **À reprendre par ce chantier plus tard** : retirer l'arrondi du registre (l'outil
+  arrondit lui-même), corpus compris.
+- **Vus par « calc », à inscrire au registre des écarts** : `√(−1)` → `√−1` et `ln(0)` → `ln(0)`
+  répondus au lieu d'un refus « pas de valeur réelle ».
