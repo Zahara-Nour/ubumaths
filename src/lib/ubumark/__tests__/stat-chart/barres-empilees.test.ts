@@ -225,3 +225,29 @@ describe('barres empilées — PDF', () => {
 		for (const name of ['Loyer', 'Courses', 'Loisirs']) expect(typst).toContain(name);
 	});
 });
+
+// =============================================================================
+// Revue de la PR
+// =============================================================================
+
+describe('barres empilées — revue', () => {
+	it('des pourcentages décimaux qui font 100 % tiennent sous `axe: 0 à 100`', () => {
+		// 2,2 + 85,9 + 11,9 fait 100,00000000000001 en flottant
+		const spec = specOf(
+			'axe: 0 à 100, de 10 en 10\ncouches: A ; B ; C\nX = 2,2 % ; 85,9 % ; 11,9 %'
+		);
+		expect(spec.data[0].value).toBe(100);
+	});
+
+	it('un morceau trop mince n’écrit pas sa valeur (elle chevaucherait la voisine)', () => {
+		const scene = sceneOf('couches: A ; B ; C\nX = 1000 ; 1 ; 1\nvaleurs: oui');
+		expect(scene.bars.map((b) => b.valueLabel)).toEqual(['1000', '', '']);
+	});
+
+	it('PDF : la légende dans le même bloc insécable que le dessin', () => {
+		const typst = generateStatChartTypst(parseStatChartContent('barres', BLOCK));
+		const block = typst.slice(typst.indexOf('#block(breakable: false'));
+		expect(block).toContain('// légende des couches');
+		expect(block.trimEnd().endsWith(']')).toBe(true);
+	});
+});

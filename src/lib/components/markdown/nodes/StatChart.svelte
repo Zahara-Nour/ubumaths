@@ -642,7 +642,7 @@
 						{/each}
 						{#if bars.showValues}
 							<!-- Après tous les morceaux : aucune valeur cachée par le morceau du dessus -->
-							{#each bars.bars as bar, i (i)}
+							{#each bars.bars.filter((b) => b.valueLabel !== '') as bar, i (i)}
 								{@const base = bar.base ?? 0}
 								<text
 									class="stat-valeur stat-valeur-couche"

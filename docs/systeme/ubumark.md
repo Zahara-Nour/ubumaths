@@ -1168,7 +1168,10 @@ Danse = 7            ```                                     ```
   morceau), `BarScene.layers` (`SceneLayer` : nom, teinte, motif `plein` · `obliques` ·
   `horizontales` · `croisillons`) ; couche du bas dans la teinte de `couleur:`, les autres dans
   `LAYER_COLORS` sans doublon ; une couche à 0 n'a pas de morceau, la légende la garde.
-  `valeurs: oui` écrit chaque morceau en son milieu, jamais le total. Description accessible
+  `valeurs: oui` écrit chaque morceau en son milieu, jamais le total ; un morceau de moins de 12 px
+  (`LAYER_VALUE_MIN_PX`) n'écrit pas sa valeur, qui chevaucherait la voisine. Total d'une barre
+  arrondi au millionième (2,2 % + 85,9 % + 11,9 % = 100, pas 100,00000000000001 refusé par `axe:`).
+  PDF : légende dans le bloc insécable du dessin. Description accessible
   « Diagramme en barres empilées : 2021 — Loyer 600, Courses 300, Loisirs 100 ; … ». Écran
   (`StatChart`, `.stat-couche`, un `<pattern>` par couche hachurée, légende sous le dessin) et
   PDF (`stackedBarsTypst`, `tiling` par couche, valeur sur pastille blanche) lisent la même

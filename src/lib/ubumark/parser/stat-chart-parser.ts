@@ -3873,7 +3873,10 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 						return parsed.value;
 					});
 				layerRows.set(data.length, values);
-				data.push({ label, value: values.reduce((a, b) => a + b, 0), interval, line });
+				// Total arrondi : 2,2 % + 85,9 % + 11,9 % fait 100,00000000000001 en flottant,
+				// et `axe: 0 à 100` refuserait la barre (revue)
+				const total = Math.round(values.reduce((a, b) => a + b, 0) * 1e6) / 1e6;
+				data.push({ label, value: total, interval, line });
 				return;
 			}
 

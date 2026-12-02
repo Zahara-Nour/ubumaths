@@ -189,7 +189,8 @@ function stackedBarsTypst(
 		lines.push(
 			`  rect((${X(bar.left)}, ${Y(base)}), (${X(bar.right)}, ${Y(top)}), fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]})`
 		);
-		if (scene.showValues) {
+		// Morceau trop mince : la scène n'écrit pas sa valeur (`valueLabel` vide)
+		if (scene.showValues && bar.valueLabel !== '') {
 			// Au milieu du morceau, sur une pastille blanche lisible sur les hachures
 			lines.push(
 				`  content((${X((bar.left + bar.right) / 2)}, ${Y((base + top) / 2)}), box(fill: white, inset: 1pt, text(size: 5.5pt)${textContent(bar.valueLabel)}))`
@@ -224,8 +225,10 @@ function stackedBarsTypst(
 		(layer, k) =>
 			`#box(width: 8pt, height: 8pt, fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]}) #h(3pt) #${typstString(layer.name)}`
 	);
+	// La légende reste avec le dessin : sans elle, les couches ne se lisent pas
 	const legend = `\n// légende des couches\n#align(center, text(size: 7.5pt)[${items.join(' #h(10pt) ')}])`;
-	return `${CETZ_IMPORT}\n${layerTilings(layers)}\n${keptWithTitle(headOf(scene), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}${legend}`;
+	const figure = `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))${legend}`;
+	return `${CETZ_IMPORT}\n${layerTilings(layers)}\n#block(breakable: false, width: 100%)[\n${headOf(scene)}${figure}\n]`;
 }
 
 function barsTypst(scene: BarScene, size: CourbeSize): string {

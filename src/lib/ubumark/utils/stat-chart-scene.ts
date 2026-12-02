@@ -748,6 +748,8 @@ const INDICATOR_ROWS: Record<StatChartIndicator, IndicatorRowId[]> = {
 	'classe-mediane': []
 };
 
+/** Hauteur d'écran sous laquelle un morceau empilé n'écrit pas sa valeur (texte de 12 px) */
+const LAYER_VALUE_MIN_PX = 12;
 /** Motifs des couches, de bas en haut (outil 114) */
 const LAYER_MOTIFS: readonly LayerMotif[] = ['plein', 'obliques', 'horizontales', 'croisillons'];
 /** Teintes des couches : celle de `couleur:` d'abord, puis les suivantes, sans doublon */
@@ -786,13 +788,15 @@ function buildStackedBarScene(
 			const bottom = base;
 			base += value;
 			if (value === 0) return [];
+			// Morceau trop mince pour sa valeur : elle chevaucherait celle du voisin
+			const tall = (value / yMax) * height >= LAYER_VALUE_MIN_PX;
 			return [
 				{
 					label: shownLabel(d.label, locale),
 					layer: k,
 					...(bottom > 0 && { base: bottom }),
 					value,
-					valueLabel: formatValue(value, spec.unit, locale),
+					valueLabel: tall ? formatValue(value, spec.unit, locale) : '',
 					left: i + margin,
 					right: i + margin + BAR_WIDTH
 				}

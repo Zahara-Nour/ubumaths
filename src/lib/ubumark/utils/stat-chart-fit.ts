@@ -174,7 +174,8 @@ function barPadLeftInView(scene: BarScene, viewWidth: number): number {
  */
 function barMinView(scene: BarScene, canRebuild: boolean): number {
 	const flat = scene.rotateLabels || canRebuild ? 0 : scene.longestLabel * BAR_LABEL_CHAR_PX + 4;
-	const perBand = scene.bars.length / scene.labels.length;
+	// Barres empilées : les morceaux sont l'un sur l'autre, une seule valeur de large
+	const perBand = scene.layers ? 1 : scene.bars.length / scene.labels.length;
 	// Deux séries : valeurs écrites en 8 px (`.stat-valeur-serree`)
 	const valueChar = scene.legend !== null ? BAR_SMALL_VALUE_CHAR_PX : BAR_TICK_CHAR_PX;
 	const values = scene.showValues
