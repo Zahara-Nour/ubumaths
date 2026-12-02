@@ -2253,7 +2253,7 @@ export class Atelier {
 	 * Régler le mode, le rang du premier terme et le premier terme d'une suite
 	 * (phase 0 `/grapheur` §5 U1, décisions S1 à S4).
 	 *
-	 * Le premier terme est un nombre ou le nom d'une valeur ; une valeur absente
+	 * Le premier terme est toute expression qui a une valeur (Q-C5-1) ; une valeur absente
 	 * met la suite en attente, comme tout nom manquant.
 	 */
 	setSequence(
@@ -2261,6 +2261,11 @@ export class Atelier {
 		patch: Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>
 	): { ok: true } | Refused {
 		return this.step(`modifier ${displayName(name)}`, () => this.#memory.setSequence(name, patch));
+	}
+
+	/** Pourquoi ce premier terme n'a pas de valeur, ou `null` (`ObjectMemory.firstTermRefusal`). */
+	firstTermRefusal(term: string): string | null {
+		return this.#memory.firstTermRefusal(term);
 	}
 
 	/** Ranger la pochette d'un objet : le seul chemin par lequel l'Atelier écrit son affichage. */

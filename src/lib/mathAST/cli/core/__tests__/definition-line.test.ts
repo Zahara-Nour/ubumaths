@@ -48,7 +48,7 @@ describe('une ligne qui définit', () => {
 });
 
 describe('une question, pas une définition', () => {
-	it.each(['f(2) = 4', '2a = 4', 'a + 1 = 3', 'sin(x) = 2', 'ab = 3', '3 = a', 'u(n+1) = 2u(n)'])(
+	it.each(['f(2) = 4', '2a = 4', 'a + 1 = 3', 'sin(x) = 2', 'ab = 3', '3 = a', 'u(0) = 3'])(
 		'%s',
 		(line) => {
 			expect(readDefinitionLine(line, NONE)).toBeNull();
@@ -91,5 +91,65 @@ describe('plusieurs variables', () => {
 
 	it('f(1,5) = 2,25 : une virgule décimale, une question', () => {
 		expect(readDefinitionLine('f(1,5) = 2,25', NONE)).toBeNull();
+	});
+});
+
+describe('une suite récurrente (PR C5)', () => {
+	const RECURRENT: KnownNames = {
+		...known({ u: 'sequence', a: 'value' }),
+		recurrences: new Map([['u', null]])
+	};
+
+	it('u(n+1) = … définit une récurrence', () => {
+		expect(readDefinitionLine('u(n+1) = 2u(n) + 1', NONE)).toEqual({
+			reads: 'definition',
+			line: { name: 'u', parameter: 'n', body: '2u(n) + 1', recurrence: {} }
+		});
+		expect(readDefinitionLine('u\\left(n+1\\right)=2u(n)', NONE)?.reads).toBe('definition');
+	});
+
+	it('avec u(0) = 3/2 : le premier terme, tel que tapé', () => {
+		expect(readDefinitionLine('u(n+1) = 2u(n) avec u_1 = 3/2', NONE)).toEqual({
+			reads: 'definition',
+			line: {
+				name: 'u',
+				parameter: 'n',
+				body: '2u(n)',
+				recurrence: { first: { index: 1, term: '3/2' } }
+			}
+		});
+	});
+
+	it('après « avec », un autre rang ou une autre suite : refus', () => {
+		for (const line of ['u(n+1) = 2u(n) avec u(2) = 3', 'u(n+1) = 2u(n) avec v(0) = 3']) {
+			expect(readDefinitionLine(line, NONE)).toEqual({
+				reads: 'refusal',
+				message: 'Après « avec », écris le premier terme : u(0) = 3, par exemple.'
+			});
+		}
+	});
+
+	it('u(n+1) == 7 demande', () => {
+		expect(readDefinitionLine('u(n+1) == 7', NONE)).toBeNull();
+	});
+
+	it.each([
+		['u(0) = 3', 0, '3'],
+		['u_0 = a + 1', 0, 'a + 1'],
+		['u(1) = 3/2', 1, '3/2'],
+		['u_{1} = 5', 1, '5']
+	])('%s : le premier terme d’une récurrence qui existe', (line, index, term) => {
+		expect(readDefinitionLine(line, RECURRENT)).toEqual({
+			reads: 'first-term',
+			name: 'u',
+			index,
+			term
+		});
+	});
+
+	it('un autre rang, une suite explicite : pas un premier terme', () => {
+		expect(readDefinitionLine('u(2) = 5', RECURRENT)).toBeNull();
+		expect(readDefinitionLine('u(0) = 3', known({ u: 'sequence' }))).toBeNull();
+		expect(readDefinitionLine('u(0) == 3', RECURRENT)).toBeNull();
 	});
 });

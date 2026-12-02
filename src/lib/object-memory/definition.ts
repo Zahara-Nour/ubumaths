@@ -11,9 +11,9 @@
  * remplacé, David, 2026-12-01) ; la calculatrice demandera entre les deux.
  * Sans écran : l'habillage (cartes, tracé d'office, notes) reste à l'outil.
  *
- * Genres rangés ici : valeur, fonction, suite explicite, liste de nombres. Les
- * récurrences, « sur », les points et les courbes gardent leur lecture dans
- * l'Atelier jusqu'à leurs PR (C5 à C7).
+ * Genres rangés ici : valeur, fonction, suite explicite ou récurrente (PR C5,
+ * premier terme compris), liste de nombres. « sur », les points et les courbes
+ * gardent leur lecture dans l'Atelier jusqu'à leurs PR (C6, C7).
  */
 
 import { astOf, individualEntries, variablesOf, type Provenance } from '#lib/atelier/parse.ts';
@@ -25,8 +25,8 @@ import {
 	nameRejectionMessage,
 	validateName
 } from '#lib/atelier/names.ts';
-import type { AtelierObject, ObjectKind } from '#lib/atelier/types.ts';
-import type { DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import type { AtelierObject, ObjectKind, SequenceObject } from '#lib/atelier/types.ts';
+import type { DefinitionLine, FirstTerm } from '#lib/mathAST/cli/core/definition-line.ts';
 import { redefinitionNote, type WrittenFunction } from '#lib/mathAST/cli/core/redefinition-note.ts';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
 import { variable } from '#lib/mathAST/factory.ts';
@@ -50,7 +50,14 @@ export interface DefinitionHolder {
 		letter?: string,
 		interval?: string | null
 	): Updated | Refused;
+	/** Régler le mode, le premier rang, le premier terme d'une suite. */
+	setSequence(name: string, patch: SequenceSettings): { ok: true } | Refused;
+	/** Pourquoi ce premier terme n'a pas de valeur (`z`, une grandeur), ou `null`. */
+	firstTermRefusal(term: string): string | null;
 }
+
+/** Les réglages d'une suite qu'une ligne peut poser. */
+type SequenceSettings = Partial<Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'>>;
 
 /** Ce que la ligne ferait à la mémoire, avant de le faire. */
 export interface DefinitionPlan {
@@ -68,6 +75,12 @@ export interface DefinitionPlan {
 	readonly existing?: AtelierObject;
 	/** « f est remplacée (elle valait x^2)… », ou `null` : rien à dire. */
 	readonly replacementNote: string | null;
+	/**
+	 * Pour une suite, ce que la ligne règle en plus de la formule : `u(n+1) = …`
+	 * la dit récurrente (et pose son premier terme écrit après « avec ») ;
+	 * `u(n) = …` tapée sur une récurrence la rend explicite (S3).
+	 */
+	readonly sequence?: SequenceSettings;
 }
 
 export type Planned = { readonly ok: true; readonly plan: DefinitionPlan } | Refused;
@@ -202,6 +215,24 @@ export function planDefinition(
 	const existing = holder.get(name);
 	const wanted = definedKindOf(parameter, body);
 
+	// Le premier terme écrit sur la ligne (`avec u(0) = 3`) est vérifié AVANT tout :
+	// refusé, rien n'est créé
+	const first = line.recurrence?.first;
+	const firstRefused = first === undefined ? null : holder.firstTermRefusal(first.term);
+	if (firstRefused !== null) return { ok: false, message: firstRefused };
+	// `u(n+1) = …` dit « récurrente » ; `u(n) = …` dit « explicite » (S3) : le mode
+	// d'une suite étant gardé à la modification, c'est la ligne qui le change — sinon
+	// u(3) valait 5 au lieu de 7 (revue du lot 5a, B1)
+	const sequence: SequenceSettings | undefined =
+		line.recurrence !== undefined
+			? {
+					mode: 'recurrence',
+					...(first !== undefined && { firstIndex: first.index, firstTerm: first.term })
+				}
+			: parameter === 'n' && existing?.kind === 'sequence' && existing.mode === 'recurrence'
+				? { mode: 'explicit' }
+				: undefined;
+
 	// Le genre rangé ne change pas (règle de l'atelier) : une liste tapée sur le
 	// nom d'un autre objet le laissait en erreur, sans un mot (revue)
 	if (existing !== undefined && existing.kind !== 'list' && wanted === 'list') {
@@ -269,7 +300,8 @@ export function planDefinition(
 				...(letter !== undefined && { letter }),
 				interval,
 				provenance,
-				replacementNote: null
+				replacementNote: null,
+				...(sequence !== undefined && { sequence })
 			}
 		};
 	}
@@ -296,7 +328,8 @@ export function planDefinition(
 			interval,
 			provenance,
 			existing,
-			replacementNote
+			replacementNote,
+			...(sequence !== undefined && { sequence })
 		}
 	};
 }
@@ -315,7 +348,9 @@ export function storeDefinition(holder: DefinitionHolder, plan: DefinitionPlan):
 			},
 			provenance
 		);
-		return created.ok ? { ok: true, object: created.object, created: true, note: null } : created;
+		if (!created.ok) return created;
+		const settled = settledSequence(holder, plan, created.object);
+		return settled.ok ? { ok: true, object: settled.object, created: true, note: null } : settled;
 	}
 	// Seule une fonction a une lettre et un ensemble : `u(n) = …` ne les touche pas
 	const updated = holder.update(
@@ -325,7 +360,39 @@ export function storeDefinition(holder: DefinitionHolder, plan: DefinitionPlan):
 		existing.kind === 'function' ? letter : undefined,
 		existing.kind === 'function' ? interval : undefined
 	);
-	return updated.ok
-		? { ok: true, object: updated.object, created: false, note: plan.replacementNote }
-		: updated;
+	if (!updated.ok) return updated;
+	const settled = settledSequence(holder, plan, updated.object);
+	return settled.ok
+		? { ok: true, object: settled.object, created: false, note: plan.replacementNote }
+		: settled;
+}
+
+/** Les réglages de suite de la ligne (mode, premier terme), posés sur l'objet rangé. */
+function settledSequence(
+	holder: DefinitionHolder,
+	plan: DefinitionPlan,
+	object: AtelierObject
+): { readonly ok: true; readonly object: AtelierObject } | Refused {
+	if (plan.sequence === undefined || object.kind !== 'sequence') return { ok: true, object };
+	const set = holder.setSequence(plan.name, plan.sequence);
+	return set.ok ? { ok: true, object: holder.get(plan.name) ?? object } : set;
+}
+
+/**
+ * `u(0) = 3`, `u_1 = 5` tapé seul : poser le premier terme d'une récurrence qui
+ * existe (`readDefinitionLine`, `first-term`). Toute expression qui a une
+ * valeur (Q-C5-1) ; refusé, rien ne change.
+ */
+export function storeFirstTerm(
+	holder: DefinitionHolder,
+	name: string,
+	first: FirstTerm
+): { readonly ok: true; readonly object: AtelierObject } | Refused {
+	const object = holder.get(name);
+	if (object?.kind !== 'sequence')
+		return { ok: false, message: `« ${name} » n'est pas une suite.` };
+	const refused = holder.firstTermRefusal(first.term);
+	if (refused !== null) return { ok: false, message: refused };
+	const set = holder.setSequence(name, { firstIndex: first.index, firstTerm: first.term });
+	return set.ok ? { ok: true, object: holder.get(name) ?? object } : set;
 }

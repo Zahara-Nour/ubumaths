@@ -298,7 +298,7 @@ function loopVariable(atelier: Atelier): string {
 	return free;
 }
 
-/** Le premier terme : un nombre écrit, ou le nom d'une valeur (qui part avec la suite). */
+/** Le premier terme : un nombre, un calcul, ou le nom d'une valeur (qui part avec la suite). */
 function firstTermCode(context: Context, object: SequenceObject): string {
 	const cited = context.atelier.get(object.firstTerm);
 	if (cited !== undefined) {

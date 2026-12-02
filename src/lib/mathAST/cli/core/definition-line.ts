@@ -7,6 +7,9 @@
  * La FORME du membre de gauche décide (David, 2026-12-02) :
  * - un nom seul (`a = 2`, `u_1 = 3`) ou `f(lettre libre)` (`f(x) = 2x+3`,
  *   `u(n) = 2n+1`) → la ligne définit, ou redéfinit ;
+ * - `u(n+1) = … [avec u(0) = 3]` → elle définit une suite RÉCURRENTE, et
+ *   `u(0) = 3`, `u_1 = 5` tapés seuls posent le premier terme d'une récurrence
+ *   qui existe (PR C5) ;
  * - autre chose (`f(2) = 4`, `2a = 4`, `sin(x) = 2`) → une question ;
  * - « == » demande toujours (`a == 3`) : il ne définit jamais.
  *
@@ -16,6 +19,13 @@
  *
  * @module mathAST/cli/core/definition-line
  */
+
+import {
+	isFirstIndex,
+	readFirstTermClause,
+	readTermLine,
+	splitFirstTerm
+} from './session-sequences';
 
 // =============================================================================
 // Types
@@ -29,8 +39,20 @@ export interface DefinitionLine {
 	readonly name: string;
 	/** La lettre entre parenthèses : `x` de `f(x) = …`, `n` de `u(n) = …` ; absente pour `a = …`. */
 	readonly parameter?: string;
-	/** Le membre de droite, tel que tapé. */
+	/** Le membre de droite, tel que tapé (sans « avec u(0) = 3 » pour une récurrence). */
 	readonly body: string;
+	/**
+	 * `u(n+1) = …` : la ligne définit une suite RÉCURRENTE (`parameter` vaut `n`,
+	 * `body` est la relation) ; `first`, son premier terme écrit sur la ligne
+	 * (`avec u(0) = 3`), tel que tapé.
+	 */
+	readonly recurrence?: { readonly first?: FirstTerm };
+}
+
+/** Le premier terme d'une récurrence : son rang (0 ou 1) et ce qui est tapé. */
+export interface FirstTerm {
+	readonly index: number;
+	readonly term: string;
 }
 
 /** Ce que la lecture a besoin de savoir de l'appelant : une partie du contexte de calcul. */
@@ -39,6 +61,8 @@ export interface KnownNames {
 	readonly names: ReadonlyMap<string, KnownKind>;
 	/** Les valeurs prêtes, par nom (seuls les noms sont lus). */
 	readonly values: ReadonlyMap<string, unknown>;
+	/** Les suites récurrentes, par nom (seuls les noms sont lus) : `u(0) = 3` pose leur premier terme. */
+	readonly recurrences?: ReadonlyMap<string, unknown>;
 }
 
 /** Aucun objet : lire la seule forme d'une ligne. */
@@ -46,6 +70,8 @@ export const NO_NAMES: KnownNames = { names: new Map(), values: new Map() };
 
 export type DefinitionReading =
 	| { readonly reads: 'definition'; readonly line: DefinitionLine }
+	/** `u(0) = 3` tapé seul, u déjà récurrente : son premier terme. */
+	| ({ readonly reads: 'first-term'; readonly name: string } & FirstTerm)
 	| { readonly reads: 'refusal'; readonly message: string };
 
 // =============================================================================
@@ -59,6 +85,10 @@ export type DefinitionReading =
  */
 const DEFINITION =
 	/^\s*([A-Za-z](?:_\d+)?)\s*(?:(?:\\left)?\(\s*([A-Za-z])\s*(?:\\right)?\))?\s*=(?![=>])\s*(.+)$/s;
+
+/** `u(n+1) = …` : la relation d'une suite récurrente d'ordre 1 (décision S3). */
+const RECURRENCE =
+	/^\s*([A-Za-z](?:_\d+)?)\s*(?:\\left)?\(\s*n\s*\+\s*1\s*(?:\\right)?\)\s*=(?![=>])\s*(.+)$/s;
 
 /**
  * `f(x, y) = …` : plusieurs LETTRES entre parenthèses. `f(1,5) = 2,25` n'en est
@@ -87,6 +117,38 @@ export const SEVERAL_VARIABLES_MESSAGE =
  */
 export function readDefinitionLine(line: string, known: KnownNames): DefinitionReading | null {
 	if (SEVERAL_VARIABLES.test(line)) return { reads: 'refusal', message: SEVERAL_VARIABLES_MESSAGE };
+
+	// `u(n+1) = 0,5u(n) + 3 [avec u(0) = 3]` : une récurrence, son premier terme à la suite
+	const recurrence = RECURRENCE.exec(line);
+	if (recurrence !== null) {
+		const [, name, written] = recurrence;
+		const { relation, clause } = splitFirstTerm(written);
+		if (clause === null) {
+			return {
+				reads: 'definition',
+				line: { name, parameter: 'n', body: relation, recurrence: {} }
+			};
+		}
+		const first = readFirstTermClause(clause, name);
+		if (!first.ok) return { reads: 'refusal', message: first.message };
+		const { index, termText } = first.value;
+		return {
+			reads: 'definition',
+			line: {
+				name,
+				parameter: 'n',
+				body: relation,
+				recurrence: { first: { index, term: termText.trim() } }
+			}
+		};
+	}
+	// `u(0) = 3`, `u_1 = 5` quand u est une récurrence : son premier terme, au rang 0 ou 1.
+	// Un autre rang, une suite explicite : un test d'égalité
+	const term = readTermLine(line.trim());
+	if (term !== null && isFirstIndex(term.index) && known.recurrences?.has(term.name) === true) {
+		return { reads: 'first-term', name: term.name, index: term.index, term: term.termText.trim() };
+	}
+
 	const match = DEFINITION.exec(line);
 	if (match === null) return null;
 	const [, name, parameter, body] = match;

@@ -50,7 +50,7 @@ import {
 	withLatexFunctionNames
 } from './parse';
 import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
-import { calculationContextOf, expressionOf, expandReciprocals, firstTermValue } from './engine';
+import { calculationContextOf, expressionOf, expandReciprocals } from './engine';
 import {
 	piecewiseCitedIn,
 	piecewiseCommandMessage,
@@ -167,14 +167,7 @@ import {
 	strayDegreeRefusal,
 	withDegreeUnits
 } from '#lib/mathAST/cli/core/degrees.ts';
-import {
-	evaluatedTermLine,
-	isFirstIndex,
-	readFirstTermClause,
-	readTermLine,
-	splitFirstTerm,
-	withCallNotation
-} from '#lib/mathAST/cli/core/session-sequences.ts';
+import { evaluatedTermLine, withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { sequencesCalledAtRank } from '#lib/mathAST/cli/core/integer-ranks.ts';
 import { sequenceNamed } from '#lib/mathAST/cli/core/sequence-variations.ts';
 import {
@@ -187,7 +180,8 @@ import {
 	derivativeDefinitionRefusal,
 	KIND_NAMES,
 	planDefinition,
-	storeDefinition
+	storeDefinition,
+	storeFirstTerm
 } from '#lib/object-memory/definition.ts';
 import { radiansInLatex, radiansInText } from './angle-radians';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
@@ -530,37 +524,12 @@ function notesOf(...notes: readonly (string | null)[]): { note?: string } {
 	return present.length === 0 ? {} : { note: present.join(' ') };
 }
 
-/** `u(n+1) = …` : la définition d'une suite récurrente (décision S3). */
-const RECURRENCE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)\s*(.+)$/s;
-
 /**
  * `u(5)`, `2u(3)` : un nom suivi d'une parenthèse. ⚠️ Pas de `\b` devant : il ne
  * coupe pas entre `2` et `u`, et `2u(3)` repartait en erreur anglaise (revue
  * du lot 5a, C2). L'argument est lu à part : un rang non entier se refuse.
  */
 const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
-
-/**
- * `u(0) = 3`, `u_1 = 5` tapé seul quand u est une RÉCURRENCE : son premier terme,
- * au rang 0 ou 1 — la calculatrice n'a pas de carte, l'Atelier lit la même ligne
- * (phase 0 des suites au registre, question 1). `null` pour toute autre ligne :
- * un autre rang, une suite explicite, restent des tests d'égalité.
- */
-function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | null {
-	const term = readTermLine(input.trim());
-	if (term === null || !isFirstIndex(term.index)) return null;
-	const object = session.atelier.get(term.name);
-	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
-	const value = firstTermValue(session.atelier.memory, term.termText.trim());
-	if (typeof value === 'string') return { kind: 'refus', message: value };
-	const set = session.atelier.setSequence(term.name, {
-		firstIndex: term.index,
-		firstTerm: term.termText.trim()
-	});
-	if (!set.ok) return { kind: 'refus', message: set.message };
-	const updated = session.atelier.get(term.name) ?? object;
-	return { kind: 'definition', name: term.name, object: updated };
-}
 
 /**
  * `u_3` est-il le terme d'une suite (ou une valeur d'une fonction) de l'atelier ?
@@ -3259,42 +3228,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const courseNotation = withCallNotation(input);
 	if (courseNotation !== input) return computeInput(session, courseNotation, provenance);
 
-	// S3 : `u(n+1) = 0,5u(n) + 3` crée (ou modifie) une suite RÉCURRENTE ; son premier
-	// terme peut suivre sur la ligne (`avec u(0) = 3`, question 1)
-	const recurrence = RECURRENCE_DEFINITION.exec(input);
-	if (recurrence !== null) {
-		const [, name] = recurrence;
-		const { relation: body, clause } = splitFirstTerm(recurrence[2]);
-		const first = clause === null ? null : readFirstTermClause(clause, name);
-		if (first !== null && !first.ok) return { kind: 'refus', message: first.message };
-		// Le premier terme vérifié AVANT de créer la carte : refusé, rien n'est créé (S1)
-		const firstValue =
-			first === null ? null : firstTermValue(session.atelier.memory, first.value.termText.trim());
-		if (typeof firstValue === 'string') return { kind: 'refus', message: firstValue };
-		// Une suite se règle par son premier indice, pas par un ensemble
-		if (splitInterval(body, readingMode(provenance)).written !== null) {
-			return { kind: 'refus', message: ONLY_FUNCTIONS };
-		}
-		const result = storedDefinition(session, { name, parameter: 'n', body }, provenance);
-		if (result.kind === 'definition' && session.atelier.get(name)?.kind === 'sequence') {
-			const set = session.atelier.setSequence(name, {
-				mode: 'recurrence',
-				...(first !== null && {
-					firstIndex: first.value.index,
-					firstTerm: first.value.termText.trim()
-				})
-			});
-			if (!set.ok) return { kind: 'refus', message: set.message };
-		}
-		return result.kind === 'definition'
-			? { ...result, object: session.atelier.get(name) ?? result.object }
-			: result;
-	}
-
-	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
-	const firstTerm = recurrenceFirstTerm(session, input);
-	if (firstTerm !== null) return firstTerm;
-
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
 	const curve = defineCurve(session, input, provenance);
 	if (curve !== null) return curve;
@@ -3304,6 +3237,15 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// existants est une question
 	const definition = readDefinitionLine(input, calculationContextOf(session.atelier.memory));
 	if (definition?.reads === 'refusal') return { kind: 'refus', message: definition.message };
+	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
+	if (definition?.reads === 'first-term') {
+		const set = storeFirstTerm(session.atelier, definition.name, definition);
+		return set.ok
+			? { kind: 'definition', name: definition.name, object: set.object }
+			: { kind: 'refus', message: set.message };
+	}
+	// `u(n+1) = 0,5u(n) + 3 [avec u(0) = 3]` crée (ou modifie) une suite RÉCURRENTE (S3) :
+	// la même lecture, le rangement commun la dit récurrente et pose son premier terme
 	if (definition?.reads === 'definition') {
 		const { name, parameter, body: typedBody } = definition.line;
 		const existingObject = session.atelier.get(name);
@@ -3343,20 +3285,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		// `A = (1 ; 2)` : le refus d'une saisie (#983), pas un objet en erreur
 		const typed = coupleOrSetRefusal(body);
 		if (typed !== null) return { kind: 'refus', message: typed };
-		const result = storedDefinition(session, { ...definition.line, body }, provenance, written);
-		// `u(n) = …` dit « explicite » (S3) : le mode d'une suite étant gardé à la
-		// modification, c'est ici qu'une récurrence retapée en explicite le devient
-		// — sinon u(3) valait 5 au lieu de 7 (revue du lot 5a, B1)
-		const defined = session.atelier.get(name);
-		if (
-			result.kind === 'definition' &&
-			parameter === 'n' &&
-			defined?.kind === 'sequence' &&
-			defined.mode === 'recurrence'
-		) {
-			session.atelier.setSequence(name, { mode: 'explicit' });
-		}
-		return result;
+		return storedDefinition(session, { ...definition.line, body }, provenance, written);
 	}
 
 	// Lot 2, L4 : une mesure dans un calcul (`AM`, `aire(A, B, C)`, `2AE + 1`) est

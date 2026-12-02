@@ -96,7 +96,13 @@ import {
 	readNumber,
 	referencesOf
 } from '#lib/atelier/parse.ts';
-import { expressionOf, graphLatexOf, substitutedAstOf, termsOf } from '#lib/atelier/engine.ts';
+import {
+	expressionOf,
+	firstTermValue,
+	graphLatexOf,
+	substitutedAstOf,
+	termsOf
+} from '#lib/atelier/engine.ts';
 import { isUnit } from '#lib/mathAST/guards.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
 import { INTERNAL_LETTER, letterRejection } from '#lib/atelier/letter.ts';
@@ -289,16 +295,24 @@ export interface CreateInput {
 /** Plus grand rang de départ accepté : au-delà, rien ne s'afficherait. */
 const MAX_FIRST_INDEX = 1000;
 
+/** Le premier terme d'une récurrence, au plus : un calcul court (`3/2`, `sqrt(2) + a`). */
+export const MAX_FIRST_TERM_LENGTH = 60;
+
 /** Ce qu'un réglage de suite peut changer (S1, U1). */
 const sequencePatchSchema = z
 	.object({
 		mode: z.enum(['explicit', 'recurrence']),
 		firstIndex: z.number().int().min(0).max(MAX_FIRST_INDEX),
+		// Toute expression qui se lit (Q-C5-1) : sa valeur est jugée au calcul (`firstTermValue`)
 		firstTerm: z
 			.string()
 			.trim()
-			.max(20)
-			.refine((t) => readNumber(t) !== null || hasObjectNameShape(t))
+			.min(1)
+			.max(MAX_FIRST_TERM_LENGTH)
+			.refine(
+				(t) =>
+					readNumber(t) !== null || hasObjectNameShape(t) || astOfDefinition(t, 'text') !== null
+			)
 	})
 	.partial()
 	.strict();
@@ -783,7 +797,7 @@ export class ObjectMemory {
 
 	/**
 	 * Tout ce qu'un objet cite : sa définition, ET le premier terme d'une
-	 * récurrence quand c'est le nom d'une valeur (`u₀ = a`, décision S1) — sans
+	 * récurrence, qui peut citer des valeurs (`u₀ = a`, `a + 1` — Q-C5-1) — sans
 	 * quoi supprimer `a` laisserait la suite « ok » et muette.
 	 */
 	#refsOf(o: AtelierObject): readonly MissingReference[] {
@@ -818,8 +832,11 @@ export class ObjectMemory {
 		const base = reciprocalOf(o.name);
 		if (base !== null) return [{ name: base, as: 'function' }];
 		const refs = [...this.cited(o.kind, o.definition, o.provenance)];
-		if (isSequence(o) && o.mode === 'recurrence' && hasObjectNameShape(o.firstTerm)) {
-			if (!refs.some((r) => r.name === o.firstTerm)) refs.push({ name: o.firstTerm, as: 'value' });
+		// Le premier terme d'une récurrence cite ce qu'il veut (`a + 1`, Q-C5-1) : la suite le suit
+		if (isSequence(o) && o.mode === 'recurrence') {
+			for (const ref of this.cited('value', o.firstTerm, 'text')) {
+				if (!refs.some((r) => r.name === ref.name)) refs.push(ref);
+			}
 		}
 		// Les valeurs des bornes (`f(x) = x sur [k;5]`) : f attend k, et suit son curseur
 		if (isFunction(o) && o.interval !== undefined) {
@@ -1216,8 +1233,15 @@ export class ObjectMemory {
 				return;
 			}
 			const rewritten = this.#renamedIn(o, from, to);
-			// Le premier terme d'une suite peut citer la valeur renommée (S1)
-			const firstTerm = isSequence(o) && o.firstTerm === from ? to : undefined;
+			// Le premier terme d'une suite peut citer l'objet renommé (`a + 1`)
+			const renamedFirst = isSequence(o)
+				? this.#renamedIn(
+						{ ...o, kind: 'value', definition: o.firstTerm } as AtelierObject,
+						from,
+						to
+					)
+				: undefined;
+			const firstTerm = isSequence(o) && renamedFirst !== o.firstTerm ? renamedFirst : undefined;
 			// Les bornes d'un ensemble aussi (`[k;5]` → `[m;5]`)
 			const interval =
 				isFunction(o) && o.interval !== undefined
@@ -1392,9 +1416,15 @@ export class ObjectMemory {
 		return { ok: true, removed };
 	}
 
+	/** Pourquoi ce premier terme n'a pas de valeur (`z`, une grandeur), ou `null` : il en a une. */
+	firstTermRefusal(term: string): string | null {
+		const value = firstTermValue(this, term);
+		return typeof value === 'string' ? value : null;
+	}
+
 	/**
 	 * Régler le mode, le rang du premier terme et le premier terme d'une suite
-	 * (S1 à S4). Le premier terme est un nombre ou le nom d'une valeur.
+	 * (S1 à S4). Le premier terme est toute expression qui a une valeur (Q-C5-1).
 	 */
 	setSequence(
 		name: string,
@@ -1410,11 +1440,14 @@ export class ObjectMemory {
 			return {
 				ok: false,
 				message:
-					'Le rang doit être un entier positif, le premier terme un nombre ou le nom d’une valeur.'
+					'Le rang doit être un entier positif, le premier terme un nombre ou un calcul (3/2, a + 1).'
 			};
 		}
 		const next = { ...current, ...read.data };
-		if (next.firstTerm === name) {
+		if (
+			next.firstTerm === name ||
+			this.cited('value', next.firstTerm, 'text').some((ref) => ref.name === name)
+		) {
 			return {
 				ok: false,
 				message: `Le premier terme de « ${name} » ne peut pas être la suite elle-même.`

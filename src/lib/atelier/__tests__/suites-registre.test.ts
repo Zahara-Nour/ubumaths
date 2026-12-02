@@ -393,13 +393,19 @@ describe('revue', () => {
 	});
 
 	describe('6. Atelier : un premier terme refusé ne crée pas la carte', () => {
-		it('`u(n+1) = 2u(n) avec u(0) = 1/3`', () => {
-			const read = atelier('u(n+1) = 2u(n) avec u(0) = 1/3');
+		// `1/3` est accepté depuis la PR C5 (Q-C5-1) : une lettre sans valeur reste refusée
+		it('`u(n+1) = 2u(n) avec u(0) = z`', () => {
+			const read = atelier('u(n+1) = 2u(n) avec u(0) = z');
 			expect(read.result.kind).toBe('refus');
 			expect(read.result.kind === 'refus' && read.result.message).toBe(
-				"Le premier terme « 1/3 » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur."
+				"Le premier terme « z » n'a pas de valeur : il faut un nombre, ou un calcul qui en donne un (3/2, a + 1)."
 			);
 			expect(read.atelier.get('u')).toBeUndefined();
+		});
+		it('`u(n+1) = 2u(n) avec u(0) = 1/3` crée la carte', () => {
+			const read = atelier('u(n+1) = 2u(n) avec u(0) = 1/3');
+			expect(read.result.kind).toBe('definition');
+			expect(read.atelier.get('u')).toMatchObject({ firstTerm: '1/3', status: 'ok' });
 		});
 	});
 

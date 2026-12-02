@@ -35,8 +35,8 @@ import {
 import { radiansInTrigonometry } from './angle-radians';
 import { derivativeOf, reciprocalOf } from './names';
 import { INTERNAL_LETTER, typedLetterOf } from './letter';
-import { astOf, readNumber, type Provenance } from './parse';
-import { constantOf } from './constant';
+import { astOf, readNumber, referencesOf, type Provenance } from './parse';
+import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
 import { perfStats, perfSwitches } from './perf-switches';
 import { transformAST } from '#lib/mathAST/visitor.ts';
 import {
@@ -113,6 +113,10 @@ function atelierMark(memory: ObjectMemory): string {
 			o.provenance,
 			// Une suite n'entre dans le contexte de calcul qu'explicite (revue de C1)
 			'mode' in o ? o.mode : null,
+			// Le premier rang et le premier terme d'une suite sont dans le contexte (PR C5) :
+			// sans eux ici, `u(0) = 3` posé après une lecture du contexte laissait u(0) à 0
+			'firstIndex' in o ? o.firstIndex : null,
+			'firstTerm' in o ? o.firstTerm : null,
 			'interval' in o ? o.interval : null,
 			'reciprocalOn' in o ? o.reciprocalOn : null,
 			'inheritedInterval' in o ? o.inheritedInterval : null,
@@ -224,13 +228,13 @@ const ZERO: MathNode = number('0');
  * Les suites récurrentes, pour le contexte (PR C5) : la relation (ses noms déjà
  * remplacés), le premier rang, le premier terme. Celle qui attend une valeur y
  * est avec la phrase de sa carte (`waiting`) : ses termes se refusent avec elle.
- * Une récurrence en erreur n'y est pas : `refusedOf` la refuse partout.
+ * Une récurrence en erreur y est aussi (son nom dit « récurrence » à la lecture
+ * d'une ligne : `u(0) = 3` pose son premier terme) ; `refusedOf` la refuse partout.
  */
 function recurrencesOf(memory: ObjectMemory): Map<string, RecurrenceSequence> {
 	const recurrences = new Map<string, RecurrenceSequence>();
 	for (const object of memory.objects) {
 		if (object.kind !== 'sequence' || object.mode !== 'recurrence') continue;
-		if (object.status === 'error' || object.definition.trim() === '') continue;
 		const { firstIndex } = object;
 		const waiting = (message: string): RecurrenceSequence => ({
 			body: ZERO,
@@ -238,9 +242,12 @@ function recurrencesOf(memory: ObjectMemory): Map<string, RecurrenceSequence> {
 			firstTerm: ZERO,
 			waiting: message
 		});
-		const body = substitutedAstOf(memory, object.name);
-		if (object.status !== 'ok' || !body.ok) {
-			const message = object.message ?? (body.ok ? null : body.message);
+		const body =
+			object.status === 'ok' && object.definition.trim() !== ''
+				? substitutedAstOf(memory, object.name)
+				: { ok: false as const, message: null };
+		if (!body.ok) {
+			const message = object.message ?? body.message;
 			recurrences.set(
 				object.name,
 				waiting(message ?? `« ${object.name} » n'est pas encore prête.`)
@@ -997,7 +1004,7 @@ export type Terms =
  * Réutilise le calcul du grapheur (`computeSequenceTerms`) : la définition
  * reçoit d'abord ses noms (valeurs, fonctions), puis le terme précédent —
  * écrit `u_n` ou `u(n)`, les deux (décision S2) — devient la variable que le
- * grapheur itère. Le premier terme est un nombre ou une valeur (S1).
+ * grapheur itère. Le premier terme est toute expression qui a une valeur (Q-C5-1).
  */
 export function termsOf(memory: ObjectMemory, name: string, lastIndex: number): Terms {
 	const object = memory.get(name);
@@ -1095,30 +1102,58 @@ export function termBeyondFloatOf(
 	return termBeyondFloat(recurrence, name, rank, overflow);
 }
 
-/** L'arbre du premier terme : un nombre écrit, ou une valeur de l'atelier (sans unité). */
-function firstTermAst(memory: ObjectMemory, firstTerm: string): MathNode | null {
+/**
+ * Le premier terme d'une récurrence, lu : TOUTE expression qui a une valeur
+ * (Q-C5-1, David, 2026-12-02 — `3/2`, `sqrt(2)`, `a + 1` qui suit a), ses noms
+ * remplacés par les objets prêts de l'atelier. Le refus sinon : une lettre sans
+ * valeur (`z`), une grandeur (elle perdrait son unité en silence — revue du lot
+ * 5a, M1), un terme de la suite elle-même.
+ */
+function firstTermRead(
+	memory: ObjectMemory,
+	firstTerm: string
+): { readonly ast: MathNode; readonly value: number } | string {
 	const written = firstTerm.replace(/\{,\}/g, ',');
-	if (readNumber(written) !== null) return astOf(written);
-	const cited = memory.get(firstTerm);
-	if (cited?.kind !== 'value' || cited.unit !== undefined) return null;
-	const value = substitutedAstOf(memory, firstTerm);
-	return value.ok ? value.ast : null;
+	const plain = readNumber(written);
+	const number = plain === null ? null : astOf(written);
+	if (plain !== null && number !== null) return { ast: number, value: plain };
+	const noValue = `Le premier terme « ${firstTerm} » n'a pas de valeur : il faut un nombre, ou un calcul qui en donne un (3/2, a + 1).`;
+	for (const { name } of referencesOf(firstTerm, 'text', memory.functionNames)) {
+		const cited = memory.get(name);
+		if (cited?.kind === 'value' && cited.unit !== undefined) {
+			return `Le premier terme « ${firstTerm} » est une grandeur en ${cited.unit} : une suite prend un nombre.`;
+		}
+		const ready =
+			cited?.status === 'ok' &&
+			(cited.kind === 'value' ||
+				cited.kind === 'function' ||
+				(cited.kind === 'sequence' && cited.mode === 'explicit'));
+		if (!ready) return noValue;
+	}
+	const substituted = substitutedTextOf(memory, firstTerm, 'text');
+	if (!substituted.ok) return noValue;
+	let value: unknown;
+	try {
+		const result = evaluate(substituted.ast, { mode: 'decimal' });
+		value = result.status === 'value' ? result.value : null;
+	} catch {
+		return noValue;
+	}
+	return typeof value === 'number' && Number.isFinite(value)
+		? { ast: substituted.ast, value }
+		: noValue;
 }
 
-/** La valeur numérique du premier terme : un nombre, ou une valeur de l'atelier. */
+/** L'arbre du premier terme, ses noms remplacés ; `null` s'il n'a pas de valeur. */
+function firstTermAst(memory: ObjectMemory, firstTerm: string): MathNode | null {
+	const read = firstTermRead(memory, firstTerm);
+	return typeof read === 'string' ? null : read.ast;
+}
+
+/** La valeur numérique du premier terme, ou la phrase du refus. */
 export function firstTermValue(memory: ObjectMemory, firstTerm: string): number | string {
-	const plain = readNumber(firstTerm.replace(/\{,\}/g, ','));
-	if (plain !== null) return plain;
-	const cited = memory.get(firstTerm);
-	// Une grandeur perdrait son unité en silence (revue du lot 5a, M1)
-	if (cited?.kind === 'value' && cited.unit !== undefined) {
-		return `Le premier terme « ${firstTerm} » est une grandeur en ${cited.unit} : une suite prend un nombre.`;
-	}
-	const noValue = `Le premier terme « ${firstTerm} » n'a pas de valeur : il faut un nombre, ou le nom d'une valeur.`;
-	if (cited?.kind !== 'value') return noValue;
-	const value = expressionOf(memory, firstTerm);
-	if (!value.ok) return noValue;
-	return constantOf(value.expression, 'text', memory.functionNames) ?? noValue;
+	const read = firstTermRead(memory, firstTerm);
+	return typeof read === 'string' ? read : read.value;
 }
 
 /**

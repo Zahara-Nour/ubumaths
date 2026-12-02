@@ -4,7 +4,7 @@
  * Type definitions specific to the browser-based REPL interface.
  */
 
-import type { DefinitionLine } from '../core/definition-line';
+import type { DefinitionLine, FirstTerm } from '../core/definition-line';
 import type { MathNode } from '../../types';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 
@@ -50,6 +50,12 @@ export interface ReplExecutionResult {
 	 * Présent seulement quand la porte a reçu un contexte de calcul.
 	 */
 	readonly definition?: DefinitionLine;
+
+	/**
+	 * La ligne pose le PREMIER TERME d'une suite récurrente de l'appelant
+	 * (`u(0) = 3`, `u_1 = 5`), lu sans rien ranger : l'outil le pose (PR C5).
+	 */
+	readonly firstTerm?: { readonly name: string } & FirstTerm;
 
 	/**
 	 * La ligne de calcul a été lue avec le contexte de l'appelant : un appel, une

@@ -179,7 +179,8 @@ describe('C5-L4 — le premier terme est toute expression qui a une valeur (Q-C5
 		['u(0) = 3/2', 'u(2)', '6'],
 		['u(0) = 1/3', 'u(1)', '2/3'],
 		['u(0) = a + 1', 'u(1)', '6'],
-		['u(0) = sqrt(2)', 'u(1)', '2sqrt(2)'],
+		// Exact tant qu'il s'écrit en fraction ; une racine s'itère en valeur approchée
+		['u(0) = sqrt(2)', 'u(1)', '≈ 2,82842712474619'],
 		['u_1 = 3/2', 'u(2)', '3']
 	])('%s puis %s → %s', (first, line, answer) => {
 		const setup = [...RELATION, first];
@@ -199,6 +200,22 @@ describe('C5-L4 — le premier terme est toute expression qui a une valeur (Q-C5
 	});
 	it('par la carte aussi', () => {
 		expect(inAtelier([...RELATION, { name: 'u', firstTerm: '3/2' }], 'u(1)')).toBe('3');
+	});
+	it('renommer a : le premier terme suit', () => {
+		const s = atelier([...RELATION, 'u(0) = a + 1']);
+		expect(s.atelier.rename('a', 'k').ok).toBe(true);
+		expect(s.atelier.get('u')).toMatchObject({ firstTerm: 'k + 1', status: 'ok' });
+	});
+	it('supprimer a : la suite attend, ses termes le disent', () => {
+		const s = atelier([...RELATION, 'u(0) = a + 1']);
+		s.atelier.remove('a');
+		expect(s.atelier.get('u')?.status).toBe('pending');
+		const result = runInput(s, 'u(1)');
+		expect(result.kind === 'refus' && result.message).toContain('« a »');
+	});
+	it('la suite ne peut pas être son propre premier terme', () => {
+		const s = atelier(RELATION);
+		expect(s.atelier.setSequence('u', { firstTerm: 'u(1) + 1' }).ok).toBe(false);
 	});
 	it('une lettre sans valeur reste refusée, rien ne change', () => {
 		const { result, object } = defined([...RELATION, 'u(0) = 5'], 'u(0) = z');

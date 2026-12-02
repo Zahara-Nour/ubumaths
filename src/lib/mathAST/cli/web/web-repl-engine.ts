@@ -729,6 +729,14 @@ export class WebReplEngine {
 			const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context);
 			if (reading?.reads === 'refusal') return refusedResult(reading.message);
 			if (reading?.reads === 'definition') return definitionResult(reading.line);
+			// `u(0) = 3` d'une récurrence : son premier terme, que l'outil pose (PR C5)
+			if (reading?.reads === 'first-term') {
+				return {
+					success: true,
+					output: `${reading.name}(${reading.index}) = ${reading.term}`,
+					firstTerm: { name: reading.name, index: reading.index, term: reading.term }
+				};
+			}
 		}
 
 		// Les suites : `u(n+1) = …`, son premier terme `u(0) = 3`, l'écriture du cours

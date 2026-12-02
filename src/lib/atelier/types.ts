@@ -217,9 +217,9 @@ export interface SequenceObject extends AtelierObjectBase {
 	/** Le rang du premier terme (n₀), entier positif ou nul. */
 	readonly firstIndex: number;
 	/**
-	 * Le premier terme d'une récurrence : un NOMBRE, ou le NOM d'une valeur de
-	 * l'atelier — dont le curseur fait alors varier u₀ (décision S1). Ignoré
-	 * pour une suite explicite.
+	 * Le premier terme d'une récurrence : toute expression qui a une valeur
+	 * (`3`, `3/2`, `a + 1` — Q-C5-1, David, 2026-12-02). Quand il cite une valeur
+	 * de l'atelier, son curseur fait varier u₀. Ignoré pour une suite explicite.
 	 */
 	readonly firstTerm: string;
 }
