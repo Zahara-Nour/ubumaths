@@ -183,6 +183,16 @@ describe('ordinateur : panneau à droite (K3-N2, K3-N4)', () => {
 		await userEvent.click(decimal);
 		const field = answerField(container);
 		await vi.waitFor(() => expect(field.getPromptValue('0')).toMatch(/^0(\{,\}|,)75$/));
+		// La carte a vu la réponse : « Valider » s'active
+		await vi.waitFor(() => expect(buttonByText(container, 'Valider')?.disabled).toBe(false));
+
+		// Réponse validée, case verrouillée : la copie ne se propose plus
+		const validate = buttonByText(container, 'Valider');
+		if (!validate) throw new Error('pas de « Valider »');
+		await userEvent.click(validate);
+		await vi.waitFor(() =>
+			expect(panel()?.querySelector('button[aria-label^="Copier"]')).toBeNull()
+		);
 
 		// Ctrl + K ferme, puis rouvre telle qu'elle était
 		await userEvent.keyboard('{Control>}k{/Control}');
@@ -206,6 +216,30 @@ describe('ordinateur : panneau à droite (K3-N2, K3-N4)', () => {
 		await typeInCalculator('3/4{Enter}');
 		await waitFor(() => panel()?.querySelector('ol[aria-label="Historique des calculs"] li'));
 		expect(panel()?.querySelector('button[aria-label^="Copier"]')).toBeNull();
+	});
+});
+
+describe('aperçu du prof : onglet caché', () => {
+	it('le bouton n’est plus affiché : la calculatrice se cache avec lui', async () => {
+		await page.viewport(1280, 900);
+		const { container } = await render(QuestionCard, {
+			instance: question(CALCULS_ONLY),
+			interactive: true,
+			showCalculator: true
+		});
+		const open = await waitFor(() =>
+			container.querySelector<HTMLButtonElement>('[data-testid="calculator-button"]')
+		);
+		await userEvent.click(open);
+		await calculatorField();
+		expect(isShown(panel())).toBe(true);
+
+		// Comme un onglet de l'aperçu qu'on quitte : la carte reste montée, cachée
+		container.style.display = 'none';
+		await vi.waitFor(() => expect(isShown(panel())).toBe(false));
+		expect(document.body.classList.contains('calculatrice-panneau')).toBe(false);
+		container.style.display = '';
+		await vi.waitFor(() => expect(isShown(panel())).toBe(true));
 	});
 });
 
@@ -248,6 +282,7 @@ describe('téléphone : plein écran et barre repliée (K3-N3)', () => {
 		await userEvent.click(exact);
 		const field = answerField(container);
 		await vi.waitFor(() => expect(field.getPromptValue('0')).toContain('frac'));
+		await vi.waitFor(() => expect(buttonByText(container, 'Valider')?.disabled).toBe(false));
 
 		// Toucher la barre la remonte, dans l'état laissé
 		const reopen = bar.querySelector<HTMLButtonElement>(

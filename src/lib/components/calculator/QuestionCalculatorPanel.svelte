@@ -17,8 +17,31 @@
 	jamais dans le navigateur. Il reste monté quand elle est fermée ou repliée :
 	la saisie en cours survit.
 -->
+<script module lang="ts">
+	/**
+	 * Classes de `body` comptées : deux calculatrices montées (onglets de l'aperçu)
+	 * ne s'enlèvent pas leurs classes l'une à l'autre.
+	 */
+	const bodyClassCount = new Map<string, number>();
+
+	function holdBodyClasses(classNames: readonly string[]): () => void {
+		for (const name of classNames) {
+			const count = (bodyClassCount.get(name) ?? 0) + 1;
+			bodyClassCount.set(name, count);
+			if (count === 1) document.body.classList.add(name);
+		}
+		return () => {
+			for (const name of classNames) {
+				const count = (bodyClassCount.get(name) ?? 1) - 1;
+				bodyClassCount.set(name, count);
+				if (count === 0) document.body.classList.remove(name);
+			}
+		};
+	}
+</script>
+
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { on } from 'svelte/events';
 	import { Portal } from 'bits-ui';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
@@ -159,8 +182,15 @@
 			'calculatrice-ouverte',
 			...(wide ? ['calculatrice-panneau'] : bar ? ['calculatrice-barre'] : [])
 		];
-		document.body.classList.add(...classNames);
-		return () => document.body.classList.remove(...classNames);
+		return holdBodyClasses(classNames);
+	});
+
+	// Rouverte (Ctrl + K, « Calculatrice », barre touchée) : le curseur revient dans la saisie
+	$effect(() => {
+		if (!open || (!wide && collapsed)) return;
+		void tick().then(() =>
+			document.querySelector<HTMLElement>('.calculatrice-question:not(.hidden) math-field')?.focus()
+		);
 	});
 
 	// Plein écran : Échap réduit, comme « ▾ Question »
@@ -256,7 +286,6 @@
 			: 'calculatrice-question fixed inset-0 z-50 flex flex-col gap-2 bg-background px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]'}
 		class:hidden={!open || (!wide && collapsed)}
 		role={wide ? 'complementary' : 'dialog'}
-		aria-modal={wide ? undefined : 'true'}
 		aria-label="Calculatrice"
 		data-testid="calculatrice-question"
 	>

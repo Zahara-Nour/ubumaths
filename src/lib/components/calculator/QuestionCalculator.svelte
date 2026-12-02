@@ -61,6 +61,8 @@
 	let collapsed = $state(false);
 	let wide = $state(false);
 	let canCopy = $state(false);
+	/** Le bouton est-il affiché ? Un onglet caché de l'aperçu le garde monté, sans taille */
+	let buttonShown = $state(true);
 	/** Le dernier champ réponse où était le curseur */
 	let lastField: MathfieldElement | null = null;
 
@@ -68,7 +70,18 @@
 	const apps = $derived(questionApps(option));
 	const available = $derived(CALCULATOR_IN_QUESTIONS_OPEN && option !== null && apps.length > 0);
 	// Verso, correction : cachée (K3-E2) ; revenue au recto, telle qu'elle était
-	const visible = $derived(open && !hidden);
+	const visible = $derived(open && !hidden && buttonShown);
+
+	// Le bouton disparaît (onglet caché, verso) : la calculatrice se cache avec lui
+	$effect(() => {
+		const element = buttonElement;
+		if (!element) return;
+		const observer = new ResizeObserver(([entry]) => {
+			buttonShown = entry.contentRect.width > 0;
+		});
+		observer.observe(element);
+		return () => observer.disconnect();
+	});
 
 	// Fonctions
 	function isMathField(target: EventTarget | null): target is MathfieldElement {
@@ -122,9 +135,11 @@
 			format: 'latex',
 			feedback: false
 		});
-		// Le parent lit la case sur `input` : dit une fois de plus, sans risque
-		field.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
 		lastField = field;
+	}
+
+	function refreshCanCopy() {
+		if (open) canCopy = answerFields().length > 0;
 	}
 
 	async function show() {
@@ -148,10 +163,14 @@
 		const stops = [
 			on(query, 'change', () => (wide = query.matches)),
 			on(document, 'focusin', (event) => {
-				if (isMathField(event.target) && answerArea?.contains(event.target)) {
-					lastField = event.target;
+				const target = event.target;
+				if (isMathField(target) && answerArea?.contains(target) && isAnswerField(target)) {
+					lastField = target;
 				}
+				refreshCanCopy();
 			}),
+			// « Valider » met la case en lecture seule : la copie ne se propose plus
+			on(document, 'click', () => requestAnimationFrame(refreshCanCopy)),
 			on(window, 'keydown', (event) => {
 				if (!available || hidden || shortcutOwner() !== me) return;
 				if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
@@ -184,16 +203,19 @@
 {/if}
 
 {#if Panel !== null && available && option !== null}
-	<Panel
-		preset={option.preset}
-		{apps}
-		open={visible}
-		{collapsed}
-		{wide}
-		{canCopy}
-		oncopy={copyToAnswer}
-		onclose={() => (open = false)}
-		oncollapse={() => (collapsed = true)}
-		onexpand={() => (collapsed = false)}
-	/>
+	<!-- Réglage changé (aperçu de l'éditeur) : une calculatrice neuve -->
+	{#key `${option.preset}:${apps.join(',')}`}
+		<Panel
+			preset={option.preset}
+			{apps}
+			open={visible}
+			{collapsed}
+			{wide}
+			{canCopy}
+			oncopy={copyToAnswer}
+			onclose={() => (open = false)}
+			oncollapse={() => (collapsed = true)}
+			onexpand={() => (collapsed = false)}
+		/>
+	{/key}
 {/if}

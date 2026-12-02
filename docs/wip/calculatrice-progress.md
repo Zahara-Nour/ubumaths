@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-02, K3 écrite (branche `feat/calculatrice-k3`), avant l
   question : case du prof, bouton sous l'énoncé, panneau à droite, plein écran + barre repliée,
   copie exacte / approchée, Ctrl + K). Case et bouton MASQUÉS en prod (`question-open.ts`,
   Q2). Détail : § « K3 — écriture ».
-- **Prochaine action** : revue `code-reviewer` + `security-auditor`, puis PR et merge ; ensuite
-  K4 (Hasard) ou K5 (tracé), au choix de David.
+- **Prochaine action** : PR de K3 ouverte, revues faites et corrigées → merge à la CI verte ;
+  ensuite K4 (Hasard) ou K5 (tracé), au choix de David.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
   barre repliée de K3) au prochain serveur de test ; téléphone à l'horizontale : cas non décidé.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
@@ -757,6 +757,19 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   « approchée » → `5,830952` dans la case, Ctrl + K ferme ; iPhone 13 : Calculs ouverte
   directement (Fonctions pas prête), barre repliée, choix exacte / approchée, copie dans la
   case ; éditeur : réglage relu. Aucune erreur de console.
+
+- **Revues** : `security-auditor` (Opus) sans finding bloquant ; il a vu que l'évaluation notée
+  ne reçoit que la question publique (`toPublicQuestion`, liste blanche) → le réglage y passe
+  maintenant, relu par `readCalculatorOption` (identifiants de la liste fixe seuls), et
+  `toDisplayInstance` le rend aux `options`. `code-reviewer` (Sonnet), sans bloquant ; corrigés :
+  panneau orphelin d'un onglet caché de l'aperçu (il se cache avec son bouton, `ResizeObserver`)
+  et classes de `body` comptées ; panneau reclé quand le réglage change ; copie retirée après
+  « Valider » (case verrouillée) ; seul un champ réponse est mémorisé ; `input` manuel retiré
+  (MathLive émet le sien, « Valider » s'active : testé) ; `aria-modal` retiré (pas de piège à
+  focus) ; le curseur revient dans la saisie à la réouverture.
+- Suite client des cartes et séries : 6 échecs sous charge (revues en parallèle), verts seuls
+  (59 / 59), sans lien avec K3.
+- Brouillons LOCAUX « Sonde calculatrice K3 » laissés dans la base de dev (sondes Playwright).
 
 ## Choix à faire (un par un, avec David)
 
