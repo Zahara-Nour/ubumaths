@@ -170,6 +170,44 @@ describe('le parcours de la vue Calcul', () => {
 		);
 	});
 
+	// registre-reference, PR C3 : le registre remplace les appels d'après le contexte
+	it('`f(2)` d’une fonction à paramètre montre `2a`, et `f(2) = 4` est refusée', async () => {
+		const { submit, container } = await open();
+		await submit('f(x) = a x');
+
+		await submit('f(2)');
+		const lines = [...container.querySelectorAll('.historique li')];
+		const answer = lines.at(-1)?.querySelector('.reponse');
+		expect(answer?.querySelector('.math')).toBeTruthy();
+		expect(answer?.textContent?.replace(/\s/g, '')).toContain('2a');
+
+		await submit('f(2) = 4');
+		expect(container.querySelector('.refus')?.textContent).toContain('Le résultat dépend de a');
+	});
+
+	// PR C3, Q-C3-1 et Q-C3-2 (David, 2026-12-02)
+	it('`f(x+1)` montre la formule, `a + 1` la lettre attendue', async () => {
+		const { submit, container } = await open();
+		await submit('f(x) = x^2');
+		await submit('a = b + 1');
+		const last = () =>
+			[...container.querySelectorAll('.historique li')]
+				.at(-1)
+				?.querySelector('.reponse')
+				?.textContent?.replace(/\s/g, '') ?? '';
+
+		await submit('f(x+1)');
+		expect(last()).toContain('(x+1)2');
+		expect(last()).not.toContain('f');
+
+		await submit('a + 1');
+		expect(last()).toContain('b+2');
+
+		await submit("f'(3)");
+		expect(last()).toContain('6');
+		expect(container.querySelector('.refus')).toBeNull();
+	});
+
 	// Décision de David (2026-10-08, Q1) : une seule lettre est la variable.
 	// L'ancienne indication « Calcul par rapport à x » n'a plus lieu d'être ;
 	// une note visible avec la réponse reste couverte par « f′ existe déjà ».
