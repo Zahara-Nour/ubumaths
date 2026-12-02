@@ -233,10 +233,10 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 		expect(sackNames(session)).toEqual([]);
 	});
 
-	it('après un calcul, le sac ne porte que ce que la mémoire y a recopié', () => {
+	it('après un calcul, le sac du registre reste vide : le contexte part avec la ligne (C1)', () => {
 		const { texts, session } = play('f(x) = x+1', 'a = 2', '.dériver f', 'f(a)');
 		expect(texts.slice(2)).toEqual([expect.stringContaining("f'(x) = 1"), '3']);
-		expect(sackNames(session).sort()).toEqual(['a', 'f']);
+		expect(sackNames(session)).toEqual([]);
 	});
 
 	it('le mode exact ou décimal, lui, reste d’une ligne à l’autre', () => {

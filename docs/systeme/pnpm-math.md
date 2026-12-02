@@ -31,7 +31,7 @@ argument est une ligne à rejouer.
 - `cli.ts` — l'entrée (`"math"` de `package.json`) : choisit entre terminal, rejeu et sous-commande.
 - `terminal.ts` — `startTerminal` (readline, invite `math> `) et `replay` : lisent et écrivent,
   rien d'autre.
-- `session.ts` — `createSession()` (une `ObjectMemory`, un `WebReplEngine`) et
+- `session.ts` — `createSession()` (une `ObjectMemory`, un `WebReplEngine` sans mémoire) et
   `runLine(session, ligne)` → `{ text, quit? }`. Toute la conduite est là, testée sans terminal.
 
 ## Ce que fait une ligne
@@ -49,20 +49,19 @@ argument est une ligne à rejouer.
    au retour), après traduction du nom français de la commande (`resolveCommand`). `.aide` seule
    fait précéder l'aide du registre des mots de la session.
 
-## Limites de l'étape B (écrites dans le code, levées à l'étape C)
+## Limites (écrites dans le code, levées au fil de l'étape C)
 
 - **Genres lus** : valeur, fonction, suite explicite. Points, listes, « sur [0;5] », fonctions
   par morceaux et suites récurrentes sont refusés d'une phrase (« … : pas encore dans pnpm math. »).
-- **La recopie** : avant chaque calcul, `syncEngine` (`atelier/engine.ts`) recopie les objets
-  prêts de la mémoire dans le sac du registre — le mécanisme de l'Atelier, que le contexte de
-  calcul remplacera. Un objet en attente ou en erreur n'est pas recopié : une ligne de calcul qui
-  le cite (`g(2)`, `.dériver g`) reçoit sa ligne et son état (`g(x) = b x — En attente de « b »,
-…`), sans aller au registre (`unreadyCitedIn`, lu sur le texte).
-- **Rien à côté de la mémoire** : les lignes qui écriraient le sac du registre sont refusées avec
-  ce qu'il faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
+- **Le contexte de calcul** (étape C, PR C1) : chaque calcul passe la porte avec le contexte que
+  la mémoire fabrique (`calculationContextOf`, `atelier/engine.ts` : les objets prêts). Le
+  registre ne retient rien. Un objet en attente ou en erreur n'est pas dans le contexte : une
+  ligne de calcul qui le cite (`g(2)`, `.dériver g`) reçoit sa ligne et son état (`g(x) = b x —
+En attente de « b », …`), sans aller au registre (`unreadyCitedIn`, lu sur le texte).
+- **Rien à côté de la mémoire** : les lignes qui écriraient un sac sont refusées avec ce qu'il
+  faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
-  Après chaque calcul, le sac est remis tel que la recopie l'avait laissé (`calculate`) : un nom
-  que le registre rangerait ou réécrirait de lui-même ne reste pas ; le mode exact / décimal, si.
+  Ce qu'une autre ligne écrirait part avec elle ; le mode exact / décimal, lui, reste (jusqu'à C9).
 - **Refusés aussi d'une phrase** : courbe (`d : y = 3x-2` ; `6 : 3` reste la division), fonction
   de plusieurs variables (`f(x,y) = …`), grandeur
   (`d = 5 km`), dérivée définie à la main (`f'(x) = …` → « elle se calcule : .dériver f »).

@@ -5,19 +5,18 @@
  * Une ligne tapée → un texte. Une ligne qui définit est un geste de la mémoire ;
  * tout le reste passe par la porte du registre (`executeTyped`, ADR 0046).
  *
- * ⚠️ Transitoire, jusqu'à l'étape C (le contexte de calcul) :
- * - la recopie `syncEngine` avant chaque calcul, comme dans l'Atelier ;
- * - la lecture d'une définition (`define`), version courte de `defineObject`
- *   (`atelier/calcul.ts`), qui deviendra un geste de la mémoire ;
- * - les lignes qui écriraient le sac du registre sont refusées ici (`SACK_*`), et
- *   le sac est remis en l'état après chaque calcul (`calculate`), pour qu'aucun
- *   nom ne vive à côté de la mémoire (la valeur fantôme, V166).
+ * Chaque calcul reçoit le contexte de calcul de la mémoire (étape C, PR C1) :
+ * le registre ne retient rien, aucun nom ne vit à côté de la mémoire (V166).
+ *
+ * ⚠️ Transitoire, jusqu'à la PR C2 : la lecture d'une définition (`define`),
+ * version courte de `defineObject` (`atelier/calcul.ts`), qui deviendra un geste
+ * de la mémoire ; les lignes qui écriraient un sac sont refusées ici (`SACK_*`).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
-import { syncEngine } from '#lib/atelier/engine.ts';
+import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
 import { astOf, readingMode, variablesOf } from '#lib/atelier/parse.ts';
 import { splitInterval } from '#lib/atelier/interval.ts';
@@ -217,39 +216,17 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
 }
 
 /**
- * Une ligne de calcul : le registre, par sa porte, après la recopie des objets
- * prêts de la mémoire.
- *
- * ⚠️ Le sac du registre est remis tel qu'il était avant la ligne : une écriture
- * que la session n'a pas reconnue et que le registre rangerait (ou qui
- * RÉÉCRIRAIT un nom recopié, que `syncEngine` ne repousserait pas tant que la
- * mémoire ne change pas) ne laisse rien — seul ce que la mémoire porte existe.
- * Le mode exact / décimal, lui, reste.
+ * Une ligne de calcul : le registre, par sa porte, avec le contexte de calcul de
+ * la mémoire (ADR 0048 ; étape C, PR C1). Le registre ne retient rien : une
+ * écriture que la session n'a pas reconnue et qu'il rangerait ne laisse rien —
+ * seul ce que la mémoire porte existe. Le mode exact / décimal, lui, reste.
  */
 function calculate(session: TerminalSession, line: string): string {
-	// Un objet en attente ou en erreur n'est pas recopié : le registre le dirait
-	// « inconnu », ou le lirait comme une lettre (`.dériver g` → 0)
+	// Un objet en attente ou en erreur n'est pas dans le contexte : le registre le
+	// dirait « inconnu », ou le lirait comme une lettre (`.dériver g` → 0)
 	const unready = unreadyCitedIn(session.memory, line);
 	if (unready !== null) return describe(session.memory, unready);
-	syncEngine(session.memory, session.engine);
-	const state = session.engine.getState();
-	const before = {
-		bindings: new Map(state.bindings),
-		functions: { ...state.functions },
-		functionNames: new Set(state.functionNames),
-		recurrences: new Map(state.recurrences)
-	};
-	const result = session.engine.executeTyped(line);
-
-	state.bindings.clear();
-	for (const [name, value] of before.bindings) state.bindings.set(name, value);
-	for (const name of Object.keys(state.functions)) delete state.functions[name];
-	Object.assign(state.functions, before.functions);
-	state.functionNames.clear();
-	for (const name of before.functionNames) state.functionNames.add(name);
-	state.recurrences.clear();
-	for (const [name, sequence] of before.recurrences) state.recurrences.set(name, sequence);
-
+	const result = session.engine.executeTyped(line, calculationContextOf(session.memory));
 	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
 	return result.output || result.error?.message || (result.success ? '' : UNREADABLE);
 }

@@ -59,7 +59,7 @@ import {
 	typedLetterOf
 } from './letter';
 import {
-	syncEngine,
+	calculationContextOf,
 	expressionOf,
 	expandInput,
 	expandCommandArgument,
@@ -635,7 +635,6 @@ function recurrenceFirstTerm(session: CalcSession, input: string): CalcResult | 
 		firstTerm: term.termText.trim()
 	});
 	if (!set.ok) return { kind: 'refus', message: set.message };
-	syncEngine(session.atelier.memory, session.engine);
 	const updated = session.atelier.get(term.name) ?? object;
 	return { kind: 'definition', name: term.name, object: updated };
 }
@@ -1034,7 +1033,6 @@ function defineConstruction(
 			? atelier.create({ kind, name, definition: body }, provenance)
 			: atelier.update(name, body, provenance);
 	if (!done.ok) return { kind: 'refus', message: done.message };
-	syncEngine(atelier.memory, session.engine);
 	return { kind: 'definition', name, object: atelier.get(name) ?? done.object };
 }
 
@@ -1638,7 +1636,7 @@ function citesName(typed: string, name: string): boolean {
 /**
  * Le refus d'une saisie qui cite un objet EN ERREUR (V58), ou `null`.
  *
- * Le moteur ne lie pas un objet en erreur (`syncEngine`) : il prenait son nom
+ * Un objet en erreur n'entre pas dans le contexte de calcul : le moteur prenait son nom
  * pour une lettre, et `.dériver f` répondait `d/dx(f) = 0` sur
  * `f(x) = f(x)+1`. Un seul garde, pour toute commande et toute ligne de
  * calcul ; un objet qui dépend d'un objet en erreur l'est lui-même (le
@@ -2143,6 +2141,35 @@ function withListsByRow(session: CalcSession, input: string): CalcResult {
 		input,
 		...(dropped > 0 && notesOf(result.note ?? null, droppedNote(dropped)))
 	};
+}
+
+/**
+ * Un calcul du registre, avec le contexte de calcul de la mémoire des objets
+ * (ADR 0048 ; étape C, PR C1) : le registre lit les objets PRÊTS dans ce
+ * contexte, et ne retient rien de la ligne. Plus de recopie dans son sac.
+ */
+function calculate(session: CalcSession, line: string): ReplExecutionResult {
+	return session.engine.execute(line, calculationContextOf(session.atelier.memory));
+}
+
+/** `b <- 5`, `a := 2`, `f(x) := x^2` : les affectations du registre, que l'Atelier ne lit pas. */
+const ENGINE_ASSIGNMENT = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\([^()]*\))?\s*(:=|<-)\s*(.+)$/s;
+
+/**
+ * Le refus d'une affectation écrite `:=` ou `<-` (V166, tranché par David le
+ * 2026-12-02) : une seule écriture définit, `b = 5`. Le registre la rangeait dans
+ * son sac sans créer de carte, et `b + 1` répondait 6 un moment (valeur fantôme).
+ * `b<-5` peut aussi être une comparaison collée : la phrase dit les deux.
+ */
+function engineAssignmentRefusal(input: string): string | null {
+	const match = ENGINE_ASSIGNMENT.exec(input);
+	if (match === null) return null;
+	const [, name, parameters = '', sign, typedValue] = match;
+	const value = typedValue.trim();
+	const define = `Pour définir « ${name} », écris ${name}${parameters} = ${value}.`;
+	return sign === '<-' && parameters === ''
+		? `${define} Pour comparer, laisse une espace : ${name} < -${value}.`
+		: define;
 }
 
 /** Exécuter une commande, après l'avoir traduite vers ce que comprend le moteur. */
@@ -2702,7 +2729,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 		else if (parsed !== undefined) {
 			const guessed = guessedVariable(
 				parsed,
-				engine.getEvalState().bindings.keys(),
+				calculationContextOf(session.atelier.memory).values.keys(),
 				`.${known.french}`
 			);
 			if (!guessed.ok) return { kind: 'refus', message: guessed.message };
@@ -2772,7 +2799,7 @@ function runEngineCommand(session: CalcSession, input: string): CalcResult {
 
 	// `.évaluer sin(x) en x=30°` : le moteur remplace x et rend `sin((π/6)[rad])`,
 	// non calculé ; l'angle y devient un nombre de radians (revue de la PR « 60° »)
-	const executedResult = engine.execute(executed);
+	const executedResult = calculate(session, executed);
 	// `.dériver f` : la fonction citée par son nom seul garde son nom, `f'(x) = 2x`
 	// (David, 2026-11-30) ; l'Atelier a remplacé f par sa formule, il la nomme lui-même
 	const derivativeName =
@@ -3315,9 +3342,9 @@ function derivativeOfUnusable(session: CalcSession, input: string): string | nul
 /**
  * Traiter ce que l'élève vient de taper.
  *
- * ⚠️ Le moteur est remis en accord avec l'atelier **avant** toute évaluation :
- * c'est ce qui fait que `f(2)` répond sans que l'élève redéclare `f` (§2 N3,
- * option B).
+ * ⚠️ Chaque calcul reçoit le contexte de calcul de la mémoire des objets
+ * (`calculate`, ADR 0048) : c'est ce qui fait que `f(2)` répond sans que l'élève
+ * redéclare `f` (§2 N3, option B).
  */
 export function runInput(
 	session: CalcSession,
@@ -3767,7 +3794,6 @@ function latexName(name: string): string {
  * (carte `f⁻¹` comprise), décimaux à la française.
  */
 export function runReciprocal(session: CalcSession, name: string): CalcResult {
-	syncEngine(session.atelier.memory, session.engine);
 	return resultWithDecimalComma(
 		reciprocalResult(session.atelier, name, undefined, `.réciproque ${name}`)
 	);
@@ -3822,7 +3848,7 @@ function naturalConversion(input: string): { quantity: string; unit: string } | 
  * sur le moteur de l'élève change sa dernière grandeur (`3` l'efface), et une
  * ligne refusée ne doit rien changer (revue : `5 km`, `3 en m` refusé, puis
  * `.convertir m` ne trouvait plus les 5 km). Les objets de l'atelier y sont
- * poussés par `syncEngine`, comme sur tout moteur.
+ * donnés par le contexte de calcul, comme à tout moteur.
  */
 let probeEngine: WebReplEngine | null = null;
 
@@ -3876,6 +3902,12 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// Avant tout chemin — commande, définition, calcul : tous lisent `pi` p·i
 	if (PI_IN_LETTERS.test(input)) return { kind: 'refus', message: PI_IN_LETTERS_MESSAGE };
 
+	// `b <- 5`, `a := 2` : l'Atelier définit par « = » seulement (V166)
+	if (!input.startsWith('.')) {
+		const assignment = engineAssignmentRefusal(input);
+		if (assignment !== null) return { kind: 'refus', message: assignment };
+	}
+
 	// Avant tout chemin aussi : `racine(x)`, `acoss(x)` se lisaient en produits
 	// de lettres, sans erreur. Une commande le vérifie sur son argument de
 	// CALCUL (`runCommand`) : les commandes de données lisent des modalités.
@@ -3922,8 +3954,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			return { kind: 'refus', message: grid ?? unknownFunctionMessage(unknown) };
 		}
 	}
-
-	syncEngine(session.atelier.memory, session.engine);
 
 	// Entrée BRUTE : `runCommand` ne réécrit `π` qu'en argument d'une commande
 	// de calcul (`.filtrer L = π` lit une modalité), et l'écho reste ce qui a
@@ -3985,7 +4015,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			});
 			if (!set.ok) return { kind: 'refus', message: set.message };
 		}
-		syncEngine(session.atelier.memory, session.engine);
 		return result.kind === 'definition'
 			? { ...result, object: session.atelier.get(name) ?? result.object }
 			: result;
@@ -4052,8 +4081,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		) {
 			session.atelier.setSequence(name, { mode: 'explicit' });
 		}
-		// L'objet a changé : le moteur doit le savoir pour le calcul suivant.
-		syncEngine(session.atelier.memory, session.engine);
 		return result;
 	}
 
@@ -4177,10 +4204,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		return { kind: 'calcul', input, output: 'Erreur de calcul : Division par zéro' };
 	}
 	const expanded = expandInput(session.atelier.memory, line.text);
-	const first = session.engine.execute(expanded);
+	const first = calculate(session, expanded);
 	// `(2\pi )[m]` : lue en LaTeX, la ligne refuse ses crochets — relue en `\unit{m}`
 	const rewritten = first.success ? expanded : latexUnitsWithPi(expanded);
-	const result = rewritten === expanded ? first : session.engine.execute(rewritten);
+	const result = rewritten === expanded ? first : calculate(session, rewritten);
 	// Une cellule de la grille (`B2+1`) : Calcul ne la lit pas (tableur, Q1). Dit
 	// seulement quand le calcul échoue — « Nombre 2 écrit après un facteur »
 	// faisait chercher une faute de frappe
@@ -4314,7 +4341,6 @@ export function promote(
 			{ kind: 'value', name: chosen, definition: result.measure.definition },
 			result.measure.provenance
 		);
-		if (created.ok) syncEngine(atelier.memory, session.engine);
 		return created.ok ? { ...created, object: atelier.get(chosen) ?? created.object } : created;
 	}
 
@@ -4362,7 +4388,6 @@ export function promote(
 
 	const created = atelier.create({ kind, name: chosen, definition });
 	if (!created.ok) return created;
-	syncEngine(atelier.memory, session.engine);
 	// « Garder… » suit la même règle que la frappe : une fonction ou une suite
 	// gardée se voit tout de suite (décision de David, 2026-10-04)
 	if (tracedOnCreation(kind)) atelier.setPlotted(chosen, true);
@@ -4414,8 +4439,7 @@ function computeAction(
 	name: string,
 	argument?: string
 ): ActionOutcome {
-	const { atelier, engine } = session;
-	syncEngine(atelier.memory, engine);
+	const { atelier } = session;
 
 	// Une fonction à paramètre (`f(x) = a x`) : son expression, a gardé en
 	// lettre — le bouton dit ce que dit la commande (Q4, David, 2026-10-14)
@@ -4474,7 +4498,7 @@ function computeAction(
 		if (parameters !== null) {
 			const line = parameterizedLine(session, `${name}(${value})`);
 			if (line.kind === 'refus') return { ok: false, message: line.message };
-			const computed = line.kind === 'text' ? engine.execute(line.text) : null;
+			const computed = line.kind === 'text' ? calculate(session, line.text) : null;
 			if (computed === null || !computed.success) {
 				return { ok: false, message: `Impossible de calculer ${displayName(name)}(${argument}).` };
 			}
@@ -4492,7 +4516,8 @@ function computeAction(
 		if (byFormula && formula === null) {
 			return { ok: false, message: `Impossible de calculer ${displayName(name)}(${argument}).` };
 		}
-		const result = engine.execute(
+		const result = calculate(
+			session,
 			formula === null
 				? `${name}(${value})`
 				: toCustom(substitute(formula, { [INTERNAL_LETTER]: numericNode(value) }))
@@ -4521,7 +4546,7 @@ function computeAction(
 		actionId === 'solve' || actionId === 'variations' ? intervalDomainOf(atelier.get(name)) : null;
 	const within = studied === null ? null : formatInterval(studied);
 	const command = build(substituted.expression) + (within === null ? '' : ` dans ${within}`);
-	const result = engine.execute(command);
+	const result = calculate(session, command);
 	const rendered = renderResult(result, { fromCommand: true });
 
 	// ⚠️ **Le bouton et la commande doivent dire la MÊME chose.** Depuis que

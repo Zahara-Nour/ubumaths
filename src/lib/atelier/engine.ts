@@ -1,9 +1,12 @@
 /**
- * Atelier — le moteur reflète les objets
+ * Atelier — ce que le registre sait des objets
  *
- * **Q1, option B**, tranchée le 2026-09-16 : l'atelier détient les noms,
- * `WebReplEngine` n'est qu'un calculateur qu'on remet en accord avant de s'en
- * servir. Un seul sens, comme `plot-sync` pour le grapheur.
+ * **Q1, option B**, tranchée le 2026-09-16 : l'atelier détient les noms — c'est
+ * désormais sa mémoire des objets (ADR 0048) —, le registre n'est qu'un
+ * calculateur. Il ne retient rien : la mémoire lui donne son **contexte de
+ * calcul** à chaque appel (`calculationContextOf`), là où l'Atelier recopiait
+ * ses objets dans le sac du registre avant de s'en servir (`syncEngine`, retirée
+ * à l'étape C du chantier `registre-reference`).
  *
  * Sans ce pont, `f` défini dans le panneau et `f` défini au clavier sont deux
  * `f` différents — le défaut n° 2 du cadrage, reproduit à l'intérieur de
@@ -16,13 +19,7 @@ import type { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import type { AtelierObject } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
-import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import {
-	setBinding,
-	createFunctionBinding,
-	clearBindings,
-	clearFunctions
-} from '#lib/mathAST/cli/core/eval-state.ts';
+import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
@@ -72,16 +69,13 @@ export type Substituted =
 	| { readonly ok: false; readonly message: string };
 
 /**
- * Ce que le moteur connaît de l'atelier, par couple (atelier, moteur).
- *
- * Tenu à part pour ne rien refaire quand rien n'a changé : la vue Calcul
- * synchronisera à chaque frappe.
- *
- * ⚠️ Clé sur le COUPLE, pour la même raison qu'au lot 2 : deux moteurs pour un
- * même atelier ne doivent pas partager un état de synchronisation qui ne décrit
- * ni l'un ni l'autre.
+ * Le contexte de calcul déjà fabriqué, par mémoire, valable tant que son
+ * empreinte (`atelierMark`) ne change pas.
  */
-const pushed = new WeakMap<ObjectMemory, WeakMap<WebReplEngine, string>>();
+const contexts = new WeakMap<
+	ObjectMemory,
+	{ readonly mark: string; readonly context: CalculationContext }
+>();
 
 /**
  * Les réciproques en cours de calcul, par atelier. Calculer `f⁻¹` relit f
@@ -155,57 +149,51 @@ function derivable(memory: ObjectMemory): AtelierObject[] {
 }
 
 /**
- * Mettre le moteur en accord avec l'atelier.
+ * Le contexte de calcul d'une mémoire des objets (ADR 0048 ; registre-reference,
+ * étape C, PR C1) : ce que le registre reçoit avec chaque ligne, à la place de
+ * la recopie des objets dans son sac (`syncEngine`, retirée).
  *
- * ⚠️ **Idempotente**, comme `syncPlots` : appelée deux fois sans changement,
- * elle ne fait rien.
+ * Il porte les objets PRÊTS — valeurs, fonctions, suites explicites — par leur
+ * expression DÉVELOPPÉE, jamais la définition brute : le registre ne sait pas
+ * lier `f'` (`g = f'` puis `g(3)` rendait « Cannot evaluate derivative function
+ * 'f'(x) without a definition »), et une fonction par morceaux s'écrit
+ * `{ x si x<2, … }`, que le parseur maison ne relit pas — d'où l'ARBRE substitué.
  *
- * ⚠️ Vide les liaisons une par une plutôt qu'avec `clearAllState`, qui remet
- * aussi le mode à `exact` : l'élève qui bascule en décimal y serait ramené à la
- * frappe suivante, sans rien avoir demandé.
+ * N'y entrent pas encore (PR suivantes de l'étape C) : les objets en attente,
+ * les récurrences (leurs termes passent par `termsOf`, Calcul les substitue :
+ * `recurrenceTermsIn`), les listes, les ensembles « sur », le premier rang.
+ *
+ * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
+ * Calcul et les cartes le demandent à chaque ligne.
  */
-export function syncEngine(memory: ObjectMemory, engine: WebReplEngine): void {
-	const objects = usable(memory);
+export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	// ⚠️ Pas seulement les définitions : `g(x) = f⁻¹(x)` change avec l'ensemble
 	// de f (`interval`, `reciprocalOn`, `inheritedInterval`) — revue de #1338
 	const mark = atelierMark(memory);
+	const known = contexts.get(memory);
+	if (known?.mark === mark) return known.context;
 
-	const perEngine = pushed.get(memory) ?? new WeakMap<WebReplEngine, string>();
-	if (perEngine.get(engine) === mark) return;
-
-	const state = engine.getState();
-	clearBindings(state);
-	clearFunctions(state);
-
-	for (const object of objects) {
-		// ⚠️ Le moteur reçoit l'expression DÉVELOPPÉE, jamais la définition brute.
-		//
-		// Vu à l'écran : après `g = f'`, taper `g(3)` rendait « Evaluation error:
-		// Cannot evaluate derivative function 'f'(x) without a definition » — le
-		// moteur ne sait pas lier `f'`. C'est le §6 bis appliqué à la
-		// synchronisation, au troisième endroit où il manquait après les commandes
-		// et les actions.
-		// L'ARBRE substitué, sans repasser par le texte maison : une fonction par
-		// morceaux s'écrit `{ x si x<2, … }`, que le parseur maison ne relit pas
+	const values = new Map<string, MathNode>();
+	const functions: FunctionBindings = {};
+	for (const object of usable(memory)) {
 		const substituted = substitutedAstOf(memory, object.name);
 		const ast = substituted.ok ? substituted.ast : astOf(object.definition);
 		if (ast === null) continue;
 		if (object.kind === 'function') {
-			createFunctionBinding(state, object.name, ['x'], ast);
+			functions[object.name] = { expression: ast, parameters: ['x'] };
 		} else if (object.kind === 'sequence') {
 			// ⚠️ Une récurrence n'est PAS une fonction de n : la lier ainsi rendait
-			// une erreur en anglais (« free variables: u »). Ses termes passent par
-			// `termsOf`, et Calcul les substitue (`recurrenceTermsIn`, calcul.ts).
-			if (object.mode === 'explicit') createFunctionBinding(state, object.name, ['n'], ast);
+			// une erreur en anglais (« free variables: u »)
+			if (object.mode === 'explicit')
+				functions[object.name] = { expression: ast, parameters: ['n'] };
 		} else if (object.kind === 'value') {
-			setBinding(state, object.name, ast);
+			values.set(object.name, ast);
 		}
-		// Les listes n'ont pas de place dans l'`EvalState` : elles arrivent au
-		// lot 4, avec leurs propres commandes (`.stats`, `.linreg`).
 	}
 
-	perEngine.set(engine, mark);
-	pushed.set(memory, perEngine);
+	const context: CalculationContext = { values, functions };
+	contexts.set(memory, { mark, context });
+	return context;
 }
 
 /**

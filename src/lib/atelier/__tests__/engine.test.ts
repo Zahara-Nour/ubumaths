@@ -10,18 +10,16 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { syncEngine, expressionOf } from '../engine';
+import { calculationContextOf, expressionOf } from '../engine';
 
-describe('report des objets vers le moteur', () => {
+describe('le contexte de calcul donne les objets au moteur', () => {
 	it('rend une fonction du panneau évaluable au clavier', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
 
-		syncEngine(atelier.memory, engine);
-
 		// LE point du lot : l'élève ne redéclare rien pour évaluer ce qu'il a nommé
-		expect(engine.execute('f(2)').output).toBe('-1');
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('-1');
 	});
 
 	it('rend une valeur du panneau utilisable dans un calcul', () => {
@@ -29,35 +27,31 @@ describe('report des objets vers le moteur', () => {
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'a', definition: '3' });
 
-		syncEngine(atelier.memory, engine);
-
-		expect(engine.execute('a + 1').output).toBe('4');
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).toBe('4');
 	});
 
 	it('suit la définition quand elle change', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' });
-		syncEngine(atelier.memory, engine);
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('4');
 
 		atelier.update('f', 'x^3');
-		syncEngine(atelier.memory, engine);
 
-		expect(engine.execute('f(2)').output).toBe('8');
+		expect(engine.execute('f(2)', calculationContextOf(atelier.memory)).output).toBe('8');
 	});
 
 	it('oublie un objet supprimé', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'a', definition: '3' });
-		syncEngine(atelier.memory, engine);
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).toBe('4');
 
 		atelier.remove('a');
-		syncEngine(atelier.memory, engine);
 
 		// `a` ne doit plus valoir 3 : un nom supprimé qui continue de répondre est
 		// pire qu'une erreur, l'élève croit avoir effacé
-		expect(engine.execute('a + 1').output).not.toBe('4');
+		expect(engine.execute('a + 1', calculationContextOf(atelier.memory)).output).not.toBe('4');
 	});
 
 	// Un objet qui ne peut rien produire ne doit pas entrer dans le moteur : le
@@ -70,45 +64,38 @@ describe('report des objets vers le moteur', () => {
 	// c'est que le moteur ne connaisse pas le nom du tout.
 	it('ne pousse pas un objet en erreur', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^^2' });
 
-		syncEngine(atelier.memory, engine);
-
-		expect(engine.getFunctions().map((f) => f.name)).not.toContain('f');
+		expect(Object.keys(calculationContextOf(atelier.memory).functions)).not.toContain('f');
 	});
 
 	it('ne pousse pas un objet en attente d’un nom inconnu', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'a*x' });
 		expect(atelier.get('f')?.status).toBe('pending');
 
-		syncEngine(atelier.memory, engine);
-
-		expect(engine.getFunctions().map((f) => f.name)).not.toContain('f');
+		expect(Object.keys(calculationContextOf(atelier.memory).functions)).not.toContain('f');
 	});
 
 	it('ne pousse pas une valeur en attente', () => {
 		const atelier = new Atelier();
-		const engine = new WebReplEngine();
 		atelier.create({ kind: 'value', name: 'b', definition: 'c + 1' });
 
-		syncEngine(atelier.memory, engine);
-
-		expect([...engine.getState().bindings.keys()]).not.toContain('b');
+		expect([...calculationContextOf(atelier.memory).values.keys()]).not.toContain('b');
 	});
 
-	// Même raison qu'au lot 2 : l'effet qui appellera cette fonction la rejoue
-	it('est idempotente', () => {
+	// Refabriqué seulement quand la mémoire change : chaque ligne le demande
+	it('rend le même contexte tant que rien ne change, un autre ensuite', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2' });
 
-		syncEngine(atelier.memory, engine);
-		syncEngine(atelier.memory, engine);
+		const first = calculationContextOf(atelier.memory);
+		expect(calculationContextOf(atelier.memory)).toBe(first);
+		expect(engine.execute('f(3)', first).output).toBe('9');
 
-		expect(engine.execute('f(3)').output).toBe('9');
+		atelier.create({ kind: 'value', name: 'a', definition: '2' });
+		expect(calculationContextOf(atelier.memory)).not.toBe(first);
 	});
 });
 
@@ -211,9 +198,7 @@ describe('le nom et la formule, sur le moteur réel', () => {
 		const atelier = new Atelier();
 		const engine = new WebReplEngine();
 		atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' });
-		syncEngine(atelier.memory, engine);
-
-		const cite = engine.execute('.variations f(x)').output;
+		const cite = engine.execute('.variations f(x)', calculationContextOf(atelier.memory)).output;
 		const result = expressionOf(atelier.memory, 'f');
 		const substitue = engine.execute(`.variations ${result.ok ? result.expression : ''}`).output;
 
