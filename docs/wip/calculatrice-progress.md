@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 30._
+_Mis à jour le 2026-12-02, après la décision 31._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Trente choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Trente et un choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; le clavier (n° 11) est tranché (décisions 27 à 31) ; restent les deux questions laissées par `registre-reference` (`f(x) = 0` quand f est définie ; « on peut simplifier davantage pour x ≠ 0 »), puis la phase 0. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -267,6 +267,13 @@ l'Atelier, pour des maths bien écrites.
     fois la calculatrice en service, ce sera un chantier à part (même pavé fixe pour les réponses,
     toutes les questions en prod). Écarté : le pavé fixe seulement dans les questions qui ont la
     calculatrice (deux claviers de réponse selon la question).
+31. **Ordinateur : le bloc de l'application toujours visible sous la saisie** (« ok pour b »,
+    2026-12-02, maquette « Ordinateur (b) »). Les 12 touches du bloc (décision 27) restent sous la
+    saisie, chacune avec en petit ce qu'on tape au clavier pour l'obtenir (`sqrt`, `^2`, `abs`,
+    `pi`, `exp`) ; chiffres et opérations au clavier physique ; un bouton « Pavé » ouvre le clavier
+    entier. La courbe garde 420 px (540 sans rien, 200 clavier entier ouvert). Écartés : le clavier
+    entier fermé par défaut (fonctions introuvables sans l'ouvrir) ; rien de dessiné, raccourcis
+    seulement (il faut connaître les noms).
 
 ## Choix à faire (un par un, avec David)
 
@@ -291,8 +298,7 @@ l'Atelier, pour des maths bien écrites.
    prof (données d'élèves, RGPD) ?
 10. ~~Le tracé~~ → décision 26. Ancien texte :
     **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
-11. **Le clavier virtuel** — organisation → décision 27 ; validation → décision 28 ; fonctions secondaires → décision 29 ;
-    clavier des réponses → décision 30 ; reste l'ordinateur. (Demande de David : « réfléchir profondément sur l'aspect, la
+11. ~~Le clavier virtuel~~ → décisions 27 à 31. (Demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
 12. ~~Copier la dernière ligne dans le champ réponse~~ → décision 7.
