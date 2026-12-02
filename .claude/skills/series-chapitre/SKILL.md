@@ -103,6 +103,11 @@ Pièges propres à ces modèles :
   réécrits à la résolution.
 - Bloc ```python : jamais `{{eval:…}}` dedans (il rend du LaTeX dans le code), écrire `0.{{p}}`.
 - `pnpm -s tsx` est refusé ici : écrire `pnpm tsx …`.
+- `cleanCoefficients` ne nettoie pas l'intérieur d'un `\begin{cases}` (« 1x ») : écarter ±1 des tirages ou
+  écrire les signes avec des `{{if}}`.
+- Tableau de valeurs de plus de 4 colonnes : sur petit téléphone, le changement de signe sort de l'écran.
+  Tableau **vertical** (`| x | f(x) |`, une ligne par valeur), vérifié par `pnpm voir --petit`.
+- `db:migrate` et `publier-lot --publier` sont des écritures en prod : refusées à Claude, David les lance.
 
 ## 5. Le fichier des séries
 
@@ -125,7 +130,9 @@ Générer le fichier à partir de la composition validée et des ids lus en prod
 2. **Essai en base locale**, sur une **copie** du fichier sans ids, dans le scratchpad
    (`set -a; . ./.env.local; set +a`, `--modele-de-chapitre <modèle local>`, `--modeles-par-titre`) :
    enregistrées, rattachées, publiées ; une relance n'écrit rien ; puis `pnpm voir` de la page du chapitre
-   avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. ⛔ Jamais
+   avec un élève local : parties, groupes, bilans en fin de partie, 0 erreur de console. Pas de modèle de
+   chapitre du niveau en local : en créer un « (essai) » lié à un chapitre de la classe locale du niveau
+   (service role, base locale seulement) ; classe sans élève → page du chapitre côté prof (`--compte prof`). ⛔ Jamais
    `--publier` en local sur le fichier du dépôt (le script refuse).
 3. **David lance l'écriture en prod** (`!`) sur le fichier **de ma branche**, avec des **chemins
    absolus** vers le worktree. Le script écrit les ids et `base` dans ce fichier, donc sur ma branche :
