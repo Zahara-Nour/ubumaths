@@ -341,6 +341,70 @@ describe('C5-N3, C5-E4 — définir, comme avant', () => {
 	});
 });
 
+describe('revue de la PR C5', () => {
+	const ON_INTERVAL: readonly Step[] = ['f(x) = x^2 sur [0;2]', 'g(x) = x^2'];
+	const OUTSIDE = "REFUS: 3 n'est pas dans l'ensemble de définition de f, [0 ; 2].";
+
+	// B1 : la réécriture `f_3` → `f(3)` retirée, le refus « sur » ne voyait plus le terme indicé
+	it.each(['f_3', 'f_{3}', 'f_3 + 1', '2f_3', 'f_3 > 1', 'f(3)'])(
+		'%s hors de l’ensemble de f : refusé',
+		(line) => {
+			expect(inAtelier(ON_INTERVAL, line)).toBe(OUTSIDE);
+		}
+	);
+	it('f_1, g_3 : dans l’ensemble, ou sans ensemble', () => {
+		expect(inAtelier(ON_INTERVAL, 'f_1')).toBe('1');
+		expect(inAtelier(ON_INTERVAL, 'g_3')).toBe('9');
+	});
+
+	// I1 : un premier terme sans valeur (f(3) hors de l'ensemble de f) était accepté
+	it('u(0) = f(3) avec f sur [0;2] : refusé', () => {
+		const { result, object } = defined(
+			[...ON_INTERVAL, 'u(n+1) = 2u(n)', 'u(0) = 5'],
+			'u(0) = f(3)'
+		);
+		expect(result.kind).toBe('refus');
+		expect(object).toMatchObject({ firstTerm: '5' });
+		expect(defined([...ON_INTERVAL, 'u(n+1) = 2u(n)'], 'u(0) = f(1)').object).toMatchObject({
+			firstTerm: 'f(1)',
+			status: 'ok'
+		});
+	});
+
+	// I2 : le conseil « précise la variable … pour n » menait au refus des rangs
+	it.each(['.résoudre u(n) > b', '.résoudre u(n) + b > 3', '.résoudre u(n) > b pour n'])(
+		'%s : le refus des rangs, tout de suite',
+		(line) => {
+			const refusal =
+				'REFUS: Je ne sais pas résoudre sur les rangs une ligne qui a une autre lettre que n.';
+			expect(inAtelier(EXPLICIT, line)).toBe(refusal);
+			expect(inRegistry(EXPLICIT, line)).toBe(refusal);
+		}
+	);
+
+	// I3 : l'écho d'une récurrence lue par la porte du registre disait `u(n) = …`
+	it('la porte du registre dit « u(n+1) = … » d’une récurrence', () => {
+		expect(inRegistry(['a = 2'], 'u(n+1) = 2u(n) + 1')).toBe('u(n+1) = 2u(n) + 1');
+	});
+
+	// M2 : « pas u(…) » quand le rang tapé ne se retrouve pas dans la ligne
+	it('u(u(1)) avec un rang non entier : pas de « … » dans le refus', () => {
+		const thirds: readonly Step[] = ['u(n+1) = u(n)/3', 'u_1 = 3/2'];
+		expect(inAtelier(thirds, 'u(u(1))')).toBe(
+			'REFUS: Le rang de u doit être un entier positif : u(5), par exemple.'
+		);
+	});
+
+	// M3 : `.évaluer u en n=3` est une commande, récurrence ou non
+	it('.évaluer u en n=3 d’une récurrence rend une ligne de commande', () => {
+		expect(runInput(atelier(RECURRENCE), '.évaluer u en n=3')).toMatchObject({
+			kind: 'commande',
+			input: '.évaluer u en n=3',
+			output: '31'
+		});
+	});
+});
+
 describe('garde : ce qui a quitté l’Atelier', () => {
 	const calcul = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
 	const argumentsFile = readFileSync(

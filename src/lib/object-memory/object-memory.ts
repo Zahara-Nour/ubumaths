@@ -1235,11 +1235,7 @@ export class ObjectMemory {
 			const rewritten = this.#renamedIn(o, from, to);
 			// Le premier terme d'une suite peut citer l'objet renommé (`a + 1`)
 			const renamedFirst = isSequence(o)
-				? this.#renamedIn(
-						{ ...o, kind: 'value', definition: o.firstTerm } as AtelierObject,
-						from,
-						to
-					)
+				? renameInObject({ kind: 'value', definition: o.firstTerm }, from, to, () => false)
 				: undefined;
 			const firstTerm = isSequence(o) && renamedFirst !== o.firstTerm ? renamedFirst : undefined;
 			// Les bornes d'un ensemble aussi (`[k;5]` → `[m;5]`)

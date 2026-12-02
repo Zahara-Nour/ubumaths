@@ -1047,11 +1047,25 @@ export class SolveCommand extends BaseCommand {
 			label: keywordCommandLabel('solve')
 		});
 		if (!chosen.ok) {
-			return {
-				success: false,
-				output: '',
-				error: { code: 'AMBIGUOUS_VARIABLE', message: chosen.message }
-			};
+			// Une suite appelée au rang n, et une autre lettre (`u(n) > b`) : « précise la
+			// variable … pour n » menait au refus des rangs — on le dit tout de suite
+			const state = ctx.evalState;
+			const onRanks =
+				explicitVariable === null &&
+				state !== undefined &&
+				sequencesCalledAtRank(expression, (name) => isExplicitSequence(state, name)).length > 0;
+			return onRanks
+				? {
+						success: false,
+						output: '',
+						error: { code: EQUATION_UNSOLVED, message: OTHER_LETTERS_ON_RANKS },
+						onRanks: true
+					}
+				: {
+						success: false,
+						output: '',
+						error: { code: 'AMBIGUOUS_VARIABLE', message: chosen.message }
+					};
 		}
 		// Variable tapée absente d'une équation qui en contient d'autres : on ne
 		// résout pas « en t » ce qui n'a pas de t (revue #962)

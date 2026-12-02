@@ -6,8 +6,8 @@
  *   l'écriture du cours `u_n = 2n+1`), rangée dans `functions` ;
  * - une suite RÉCURRENTE d'ordre 1 (`u(n+1) = 0,5u(n)+3 avec u(0) = 3`) est
  *   rangée à part (`EvalState.recurrences`) : ce n'est pas une fonction de n,
- *   ses termes s'itèrent un par un, comme dans l'Atelier (`recurrenceTermsIn`,
- *   `atelier/calcul.ts`).
+ *   ses termes s'itèrent un par un (`withRecurrenceTerms`) — l'Atelier les lit
+ *   ici depuis la PR C5.
  *
  * `u_5`, `u_{n+1}` se lisent `u(5)`, `u(n+1)` dès la lecture de la ligne. La
  * calculatrice et `pnpm math` n'ont pas d'Atelier devant eux : c'est ici que se
@@ -267,7 +267,7 @@ export function sequenceTermsAsCalls(node: MathNode, state: EvalState): MathNode
 
 /**
  * `u_5`, `u_{12}` d'une suite ou d'une fonction de la session : le terme de
- * rang 5, `u(5)`, comme dans l'Atelier (`indexedTermsAsCalls`). Sur une ligne de
+ * rang 5, `u(5)` (le sens qu'il a dans une définition de l'Atelier). Sur une ligne de
  * calcul, `u_n` seul garde son écriture : c'est la notation, pas un calcul. `u_5`
  * reste un nom quand la session lui donne une valeur (`u_5 := 3`).
  */
@@ -550,8 +550,11 @@ function rankOf(argument: MathNode): number | null {
  */
 function rankMessage(name: string, typed: string, refused: (rank: string) => boolean): string {
 	const calls = typed.matchAll(new RegExp(`(?<![A-Za-z\\\\])${name}\\s*\\(([^()]*)\\)`, 'g'));
-	const shown = [...calls].map((call) => call[1].trim()).find(refused) ?? '…';
-	return `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
+	const shown = [...calls].map((call) => call[1].trim()).find(refused);
+	// Un rang calculé (`u(u(1))`, `u(f(2))`) ne se retrouve pas tel quel dans la ligne
+	return shown === undefined
+		? `Le rang de ${name} doit être un entier positif : ${name}(5), par exemple.`
+		: `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
 }
 
 /**

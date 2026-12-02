@@ -124,6 +124,13 @@ export const ONLY_FUNCTIONS = 'Seule une fonction se définit sur un intervalle.
  */
 const CALL = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)\(([^()]*)\)/g;
 
+/**
+ * `f_3`, `f_{12}` : la valeur f(3) écrite avec un indice — pas après une lettre
+ * (`ab_3`, `\\mu_3`), ni devant une parenthèse (`f_3(2)` appelle la fonction `f_3`).
+ */
+const INDEXED_CALL =
+	/(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})(?![\d'’]|\s*(?:\(|\\left))/g;
+
 /** Un nom de fonction cité, dérivée comprise : `f`, `f'`, `f′`, `f_1`. */
 const CITED_NAME = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)/g;
 
@@ -725,6 +732,15 @@ export function outsideIntervalRefusal(
 			argument.trim(),
 			domain
 		);
+	}
+	// `f_3` : f(3), que le registre lit lui-même dans l'arbre (PR C5) — l'ensemble
+	// de f n'est pas encore dans le contexte de calcul (PR C6), il se vérifie ici
+	for (const [, name, plain, braced] of input.matchAll(INDEXED_CALL)) {
+		const index = plain ?? braced;
+		if (get(`${name}_${index}`) !== undefined) continue;
+		const domain = intervalDomainOf(get(name));
+		if (domain === null || containsValue(domain, Number(index))) continue;
+		return outsideIntervalMessage(displayName(name), index, domain);
 	}
 	return null;
 }

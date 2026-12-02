@@ -37,16 +37,9 @@ import { derivativeOf, reciprocalOf } from './names';
 import { INTERNAL_LETTER, typedLetterOf } from './letter';
 import { astOf, readNumber, referencesOf, type Provenance } from './parse';
 import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
+import { outsideIntervalRefusal } from './interval';
 import { perfStats, perfSwitches } from './perf-switches';
 import { transformAST } from '#lib/mathAST/visitor.ts';
-import {
-	exactRecurrenceTerm,
-	exactTermNode,
-	termBeyondFloat,
-	writesDecimal,
-	type ExactRecurrence
-} from '#lib/mathAST/cli/core/recurrence-exact.ts';
-import { compile } from '#lib/mathAST/eval/compile.ts';
 import { indexedNameOf } from '#lib/mathAST/common/indexed-names.ts';
 import {
 	computeSequenceTerms,
@@ -1037,72 +1030,6 @@ export function termsOf(memory: ObjectMemory, name: string, lastIndex: number): 
 }
 
 /**
- * Le terme de rang `rank` d'une récurrence en valeur EXACTE (V159 : `1/9`,
- * `1152921504606846976`), ou `null` quand il n'en a pas de lisible — Calcul
- * garde alors le flottant de `termsOf`, dit « ≈ ». Le même calcul que le
- * registre (`exactRecurrenceTerm`).
- */
-export function exactTermOf(memory: ObjectMemory, name: string, rank: number): MathNode | null {
-	const recurrence = exactRecurrenceOf(memory, name);
-	if (recurrence === null) return null;
-	const exact = exactRecurrenceTerm(recurrence, rank);
-	return exact === null
-		? null
-		: exactTermNode(exact, writesDecimal(recurrence.step, recurrence.firstTerm));
-}
-
-/** La récurrence prête à itérer en fractions : le corps (rang, terme précédent) et le premier terme. */
-function exactRecurrenceOf(memory: ObjectMemory, name: string): ExactRecurrence | null {
-	const object = memory.get(name);
-	if (object?.kind !== 'sequence' || object.mode !== 'recurrence') return null;
-	const substituted = substitutedAstOf(memory, name);
-	const firstTerm = firstTermAst(memory, object.firstTerm);
-	if (!substituted.ok || firstTerm === null) return null;
-	try {
-		const step = previousTermAsVariable(substituted.ast, name);
-		return {
-			step,
-			indexName: INDEX_VARIABLE,
-			previousName: PREV_TERM_VARIABLE,
-			firstIndex: object.firstIndex,
-			firstTerm
-		};
-	} catch {
-		return null;
-	}
-}
-
-/**
- * V160 : le terme de rang `rank` quand le flottant a cessé après `last` (le
- * dernier terme fini) — la valeur approchée tirée du terme exact, ou le refus
- * (« trop grand pour être calculé », « … n'est pas un nombre réel »). Le même
- * calcul que le registre (`termBeyondFloat`).
- */
-export function termBeyondFloatOf(
-	memory: ObjectMemory,
-	name: string,
-	rank: number,
-	last: SequenceTerm | undefined
-):
-	| { readonly ok: true; readonly node: MathNode }
-	| { readonly ok: false; readonly message: string } {
-	const recurrence = exactRecurrenceOf(memory, name);
-	let overflow = true;
-	if (recurrence !== null && last !== undefined) {
-		try {
-			const next = compile(recurrence.step)({
-				[INDEX_VARIABLE]: last.n,
-				[PREV_TERM_VARIABLE]: last.value
-			});
-			overflow = !Number.isNaN(next);
-		} catch {
-			overflow = true;
-		}
-	}
-	return termBeyondFloat(recurrence, name, rank, overflow);
-}
-
-/**
  * Le premier terme d'une récurrence, lu : TOUTE expression qui a une valeur
  * (Q-C5-1, David, 2026-12-02 — `3/2`, `sqrt(2)`, `a + 1` qui suit a), ses noms
  * remplacés par les objets prêts de l'atelier. Le refus sinon : une lettre sans
@@ -1130,6 +1057,9 @@ function firstTermRead(
 				(cited.kind === 'sequence' && cited.mode === 'explicit'));
 		if (!ready) return noValue;
 	}
+	// `f(3)` avec f sur [0 ; 2] : pas de valeur — l'ensemble n'est pas dans la formule
+	const outside = outsideIntervalRefusal((name) => memory.get(name), firstTerm);
+	if (outside !== null) return outside;
 	const substituted = substitutedTextOf(memory, firstTerm, 'text');
 	if (!substituted.ok) return noValue;
 	let value: unknown;

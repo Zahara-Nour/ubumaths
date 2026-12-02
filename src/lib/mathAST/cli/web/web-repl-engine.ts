@@ -316,7 +316,9 @@ function awaitedResult(awaited: readonly string[]): ReplExecutionResult {
 
 /** « Cette ligne définit f » : la lecture seule, que l'outil range ensuite (PR C2). */
 function definitionResult(line: DefinitionLine): ReplExecutionResult {
-	const head = line.parameter === undefined ? line.name : `${line.name}(${line.parameter})`;
+	// Une récurrence : `u(n+1) = …`, pas `u(n) = …`
+	const parameter = line.recurrence === undefined ? line.parameter : `${line.parameter}+1`;
+	const head = parameter === undefined ? line.name : `${line.name}(${parameter})`;
 	return { success: true, output: `${head} = ${line.body.trim()}`, definition: line };
 }
 

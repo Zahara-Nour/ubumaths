@@ -1760,7 +1760,9 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > attend si a disparaît, et qui suit son renommage (`firstTermRead`, `engine.ts`) ; exact tant
 > qu'il s'écrit en fraction, une racine s'itère en valeur approchée (« ≈ »). Une lettre sans
 > valeur (`u(0) = z`), une grandeur, un terme de la suite elle-même restent refusés, et rien ne
-> change. Le registre refuse comme l'Atelier un nom déjà pris
+> change ; de même `u(0) = f(3)` quand 3 est hors de l'ensemble de f (`outsideIntervalRefusal`,
+> qui lit aussi le terme indicé `f_3` depuis que `calcul.ts` ne le récrit plus). Le registre
+> refuse comme l'Atelier un nom déjà pris
 > (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
 > dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
 > carte garde ses champs « premier terme » et « à partir du rang ». Tests :

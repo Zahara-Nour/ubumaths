@@ -1539,7 +1539,15 @@ function runCommand(session: CalcSession, input: string): CalcResult {
 		const term = evaluatedTermLine(typedLine.slice(space + 1), (n) => recurrences?.has(n) === true);
 		if (term !== null) {
 			const line = computeInput(session, term, 'text');
-			return line.kind === 'calcul' ? { ...withoutSteps(line), input } : line;
+			// Une ligne de commande, comme `.évaluer u en n=3` d'une suite explicite
+			return line.kind === 'calcul'
+				? {
+						kind: 'commande',
+						input,
+						output: line.output,
+						...(line.latex !== undefined && { latex: line.latex })
+					}
+				: line;
 		}
 	}
 	return sequenceCommand(session, input) ?? runEngineCommand(session, input);
