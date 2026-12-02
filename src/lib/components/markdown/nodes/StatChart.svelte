@@ -25,6 +25,7 @@
 		buildStatChartScene,
 		type BarScene,
 		type BoxPlotScene,
+		type SceneLayer,
 		type ScenePoint,
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
@@ -80,6 +81,8 @@
 	const uid = $props.id();
 	/** Motif des hachures de la seconde série (Q117) */
 	const hatchId = `${uid}-hachures`;
+	/** Motif de la couche k d'un diagramme en barres empilées (outil 114) */
+	const layerPatternId = (k: number) => `${uid}-couche-${k}`;
 	const titleId = `${uid}-titre`;
 	const captionId = `${uid}-legende-tableau`;
 	const descId = `${uid}-description`;
@@ -216,6 +219,11 @@
 	/** Ordonnée d'écran d'une valeur */
 	function sy(value: number): number {
 		return barFit ? barFit.padTop + (1 - value / barFit.scene.yMax) * barFit.plotHeight : 0;
+	}
+
+	/** Remplissage d'une couche empilée : sa teinte pleine, ou son motif */
+	function layerFill(layer: SceneLayer, k: number): string {
+		return layer.motif === 'plein' ? COLOR_VAR[layer.color] : `url(#${layerPatternId(k)})`;
 	}
 
 	/** Abscisse d'écran, dans l'unité des classes */
@@ -555,6 +563,48 @@
 							</pattern>
 						</defs>
 					{/if}
+					{#if bars.layers}
+						<!-- Barres empilées (outil 114) : un motif par couche, dans sa teinte -->
+						<defs>
+							{#each bars.layers as layer, k (k)}
+								{#if layer.motif !== 'plein'}
+									<pattern
+										id={layerPatternId(k)}
+										width="6"
+										height="6"
+										patternUnits="userSpaceOnUse"
+										patternTransform={layer.motif === 'obliques' ? 'rotate(45)' : undefined}
+									>
+										{#if layer.motif === 'horizontales'}
+											<line
+												x1="0"
+												y1="3"
+												x2="6"
+												y2="3"
+												stroke-width="1.5"
+												style:stroke={COLOR_VAR[layer.color]}
+											/>
+										{:else if layer.motif === 'obliques'}
+											<line
+												x1="0"
+												y1="0"
+												x2="0"
+												y2="6"
+												stroke-width="2.5"
+												style:stroke={COLOR_VAR[layer.color]}
+											/>
+										{:else}
+											<path
+												d="M0,0 L6,6 M6,0 L0,6"
+												stroke-width="1.2"
+												style:stroke={COLOR_VAR[layer.color]}
+											/>
+										{/if}
+									</pattern>
+								{/if}
+							{/each}
+						</defs>
+					{/if}
 
 					<!-- Graduations -->
 					<g class="stat-graduations" aria-hidden="true">
@@ -574,7 +624,37 @@
 					</g>
 
 					<!-- Barres -->
-					{#each bars.bars as bar, i (i)}
+					{#if bars.layers}
+						{@const layers = bars.layers}
+						<!-- Barres empilées : un rectangle par morceau, de son bas à son haut -->
+						{#each bars.bars as bar, i (i)}
+							{@const k = bar.layer ?? 0}
+							{@const base = bar.base ?? 0}
+							<rect
+								class="stat-couche"
+								x={sx(bar.left)}
+								y={sy(base + bar.value)}
+								width={sx(bar.right) - sx(bar.left)}
+								height={sy(base) - sy(base + bar.value)}
+								style:fill={layerFill(layers[k], k)}
+								style:stroke={COLOR_VAR[layers[k].color]}
+							/>
+						{/each}
+						{#if bars.showValues}
+							<!-- Après tous les morceaux : aucune valeur cachée par le morceau du dessus -->
+							{#each bars.bars.filter((b) => b.valueLabel !== '') as bar, i (i)}
+								{@const base = bar.base ?? 0}
+								<text
+									class="stat-valeur stat-valeur-couche"
+									x={(sx(bar.left) + sx(bar.right)) / 2}
+									y={(sy(base) + sy(base + bar.value)) / 2}
+									text-anchor="middle"
+									dominant-baseline="middle">{bar.valueLabel}</text
+								>
+							{/each}
+						{/if}
+					{/if}
+					{#each bars.layers ? [] : bars.bars as bar, i (i)}
 						<rect
 							class="stat-barre"
 							x={sx(bar.left)}
@@ -644,6 +724,26 @@
 					</g>
 				</svg>
 			</div>
+			{#if bars.layers}
+				<!-- Légende des couches (outil 114) : la teinte et le motif de chacune -->
+				<ul class="stat-legende-series">
+					{#each bars.layers as layer, k (k)}
+						<li>
+							<svg width="12" height="12" aria-hidden="true">
+								<rect
+									x="0.5"
+									y="0.5"
+									width="11"
+									height="11"
+									style:fill={layerFill(layer, k)}
+									style:stroke={COLOR_VAR[layer.color]}
+								/>
+							</svg>
+							{layer.name}
+						</li>
+					{/each}
+				</ul>
+			{/if}
 			{#if bars.legend && bars.secondColor}
 				<!-- Légende des deux séries (Q117) : la couleur, puis les hachures -->
 				<ul class="stat-legende-series">
@@ -1387,6 +1487,18 @@
 	/* Deux barres par bande : des valeurs plus petites, comme dans le PDF (revue) */
 	.stat-svg.stat-barres .stat-valeur-serree {
 		font-size: 8px;
+	}
+
+	/* Barres empilées : un liseré par morceau, la valeur lisible sur les hachures */
+	.stat-couche {
+		stroke-width: 1;
+	}
+
+	.stat-svg.stat-barres .stat-valeur-couche {
+		paint-order: stroke;
+		stroke: var(--color-background);
+		stroke-width: 3px;
+		stroke-linejoin: round;
 	}
 
 	.stat-nom-serie {

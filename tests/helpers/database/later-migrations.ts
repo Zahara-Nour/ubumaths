@@ -67,8 +67,12 @@ export const AUTOMATISMES_LYCEE_GEOMETRIE =
 /** Renvois 2-371, 2-479 du bloc « statistiques », chantier automatismes-lycee-statistiques. */
 export const AUTOMATISMES_LYCEE_STATISTIQUES =
 	'supabase/migrations/20261201191229_automatismes_lycee_statistiques_renvois.sql';
+/** Renvois 1SPE-340, 4-049, 2-390, 2-383 du bloc « probabilités », chantier automatismes-lycee-probabilites. */
+export const AUTOMATISMES_LYCEE_PROBABILITES =
+	'supabase/migrations/20261201233723_automatismes_lycee_probabilites_renvois.sql';
 /** Du plus récent au plus ancien. */
 const LATER = [
+	AUTOMATISMES_LYCEE_PROBABILITES,
 	AUTOMATISMES_LYCEE_STATISTIQUES,
 	AUTOMATISMES_LYCEE_GEOMETRIE,
 	AUTOMATISMES_LYCEE_FONCTIONS,

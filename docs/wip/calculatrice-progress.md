@@ -5,17 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 25._
+_Mis à jour le 2026-12-02, après la décision 26._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-cinq choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-six choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; les n° 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; le n° 11 (**clavier virtuel** : aspect, disposition, ergonomie, « réfléchir profondément » ; partir de maquettes, comme pour les décisions 6 et 9), puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
-  « calc » »).
+  « calc » »). Décisions 15, 16, 18, 19, 20 envoyées le 2026-12-01/02 par message (non lues à
+  l'envoi) : vérifier qu'elles figurent dans son journal avant de les y supposer.
 - **Worktree / branche** : aucun.
 
 ---
@@ -223,6 +224,17 @@ l'Atelier, pour des maths bien écrites.
     (ce qui permet de rouvrir là où il l'a laissée, décision 9). Raisons : données d'élèves mineurs
     (RGPD), droit de tâtonner sans être observé, aucun besoin réel. Un besoin futur se rouvrira par
     la question d'accès des migrations.
+26. **Le tracé : le moteur de l'Atelier, amélioré** (« je valide », 2026-12-02). Constat
+    (`docs/systeme/grapheur.md`, `GraphSVG.svelte`) : tracé déjà fidèle (subdivision ≈ 1 px,
+    pôles sans pont, spline sans crochet) ; les six outils de la décision 15 existent déjà
+    (`analysis.ts`, `intersections.ts`, `image-reading.ts`). Manques retenus, à faire dans le
+    moteur commun (profitent aussi à l'Atelier, décision 3) : (1) **zoom à deux doigts** et zoom
+    sur un axe (aujourd'hui molette, boutons, un doigt pour déplacer) ; (2) touche **« Ajuster »**
+    qui cadre la fenêtre sur la courbe (`fitViewport` de `geometry-core` existe, appelée nulle
+    part) ; (3) **banc de courbes difficiles** (sin(1/x), ln près de 0, √x au bord, x·sin x sur
+    une grande fenêtre, morceaux) tracées par notre moteur et par le simulateur NumWorks
+    (`extern/numworks-epsilon`), images côte à côte ; chaque défaut devient un écart du registre.
+    Écarté : un moteur de tracé propre à la calculatrice.
 
 ## Choix à faire (un par un, avec David)
 
@@ -245,7 +257,8 @@ l'Atelier, pour des maths bien écrites.
 9. ~~Ce qu'elle laisse derrière elle~~ → décisions 7 et 25. Ancien texte :
    **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
-10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
+10. ~~Le tracé~~ → décision 26. Ancien texte :
+    **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
 11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.

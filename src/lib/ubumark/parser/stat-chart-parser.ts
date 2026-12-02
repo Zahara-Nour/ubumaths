@@ -171,6 +171,8 @@ interface Options {
 	caseIndex: number | undefined;
 	/** Barres : `solution: oui`, les barres à construire dessinées (corrigé d'une série, V109) */
 	solution: boolean;
+	/** Barres empilées : `couches: Loyer ; Courses` (outil 114), de bas en haut */
+	layers: string[] | null;
 }
 
 /** Une série nommée (`données Garçons: …`), lue ligne par ligne */
@@ -270,7 +272,8 @@ const OPTION_KEYS = [
 	'axe',
 	'placer',
 	'case',
-	'solution'
+	'solution',
+	'couches'
 ] as const;
 type OptionKey = (typeof OPTION_KEYS)[number];
 
@@ -323,7 +326,9 @@ const OPTION_KINDS: Partial<Record<OptionKey, readonly StatChartKind[]>> = {
 	axe: ['barres'],
 	placer: ['barres'],
 	case: ['barres'],
-	solution: ['barres']
+	solution: ['barres'],
+	// Barres empilées (outil 114)
+	couches: ['barres']
 };
 
 /** Options dont l'auteur écrit l'accent */
@@ -870,6 +875,19 @@ function applyOption(kind: StatChartKind, key: OptionKey, value: string, options
 		case 'colonnes':
 			options.columns = parseNames(value, 'colonnes');
 			return;
+		case 'couches': {
+			const names = parseNames(value, 'couches');
+			if (names.length < 2) {
+				throw new LineError(
+					'couches : au moins deux couches (sinon, un diagramme en barres ordinaire)'
+				);
+			}
+			if (names.length > STAT_CHART_LIMITS.layers) {
+				throw new LineError(`couches : au plus ${STAT_CHART_LIMITS.layers} couches`);
+			}
+			options.layers = names;
+			return;
+		}
 		case 'afficher': {
 			if (kind === 'barres' || kind === 'histogramme') {
 				const shown = (['effectifs', 'fréquences'] as const).find(
@@ -987,6 +1005,61 @@ function parseAxis(raw: string): StatChartAxis {
 		);
 	}
 	return { max, step };
+}
+
+/**
+ * Barres empilées (`couches:`, outil 114), une fois tout lu : chaque barre a
+ * autant de nombres que de couches ; des pourcentages font 100 % par barre ;
+ * ni barres à construire, ni données brutes, ni indicateurs. Le premier
+ * problème, situé ; sinon les couches du nœud.
+ */
+function checkLayers(
+	data: readonly StatChartDatum[],
+	layerRows: ReadonlyMap<number, number[]>,
+	options: Options,
+	optionLines: Partial<Record<OptionKey, number>>,
+	context: { percentages: boolean; rawData: boolean }
+): { layers: NonNullable<StatChartSpec['layers']> } | { error: StatChartIssue } {
+	const fail = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	const names = options.layers;
+	if (names === null) {
+		const [first] = layerRows.keys();
+		return fail(
+			data[first].line,
+			'plusieurs nombres : écrire les couches de la barre (couches: A ; B), ou un seul nombre'
+		);
+	}
+	const line = optionLines.couches ?? 0;
+	if (context.rawData)
+		return fail(line, 'couches : pas avec données: (écrire les valeurs de chaque couche)');
+	if (options.placer !== null || options.chooseScale) {
+		return fail(line, 'couches : pas de barres empilées à construire (placer:, axe: à choisir)');
+	}
+	if (options.indicators.length > 0) return fail(line, 'couches : pas avec indicateurs:');
+	if (options.barDisplay !== null) return fail(line, 'couches : pas avec afficher:');
+	const values: number[][] = [];
+	for (const [i, datum] of data.entries()) {
+		const row = layerRows.get(i) ?? [datum.value];
+		if (row.length !== names.length) {
+			const received = `${row.length} ${row.length > 1 ? 'reçus' : 'reçu'}`;
+			return fail(
+				datum.line,
+				`${datum.label} : ${names.length} nombres attendus (${names.join(' ; ')}), ${received}`
+			);
+		}
+		const total = row.reduce((a, b) => a + b, 0);
+		if (context.percentages && Math.abs(total - 100) > STAT_CHART_LIMITS.percentTolerance) {
+			const rounded = Math.round(total * 10) / 10;
+			return fail(
+				datum.line,
+				`${datum.label} : la somme des pourcentages fait ${formatForMessage(rounded)} %, pas 100 %`
+			);
+		}
+		values.push(row);
+	}
+	return { layers: { names, values } };
 }
 
 /**
@@ -3507,7 +3580,8 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		chooseScale: false,
 		placer: null,
 		caseIndex: undefined,
-		solution: false
+		solution: false,
+		layers: null
 	};
 	let lawVariable = null as ({ name: string } & LawLine) | null;
 	// `X ~ B(n ; p)` (manche 11) : la loi binomiale remplace `X =` / `P =`
@@ -3523,6 +3597,9 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 	const raw: { text: string; line: number }[] = [];
 	// Séries nommées (`données Garçons: …`, Q115), dans l'ordre d'apparition
 	const named: NamedSeries[] = [];
+	// Barres empilées (outil 114) : rang dans `data` → valeurs de ses couches,
+	// vérifiées contre `couches:` une fois tout lu (l'option peut venir après)
+	const layerRows = new Map<number, number[]>();
 	const isTable = kind === 'tableau-croise';
 	const isClasses = CLASS_CHART_KINDS.includes(kind);
 	const maxCategories = isClasses
@@ -3780,6 +3857,29 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 				throw new LineError(`au plus ${limit} ${what} dans les ${KIND_NAME[kind]}`);
 			}
 
+			// Barre empilée : `2021 = 600 ; 300 ; 100`, une valeur par couche
+			if (kind === 'barres' && content.slice(separator + 1).includes(';')) {
+				const values = content
+					.slice(separator + 1)
+					.split(';')
+					.map((cell) => {
+						const parsed = parseValue(cell);
+						if (unit !== null && unit.value !== parsed.unit) {
+							throw new LineError(
+								`effectifs et pourcentages mélangés (la ligne ${unit.line} donne des ${unit.value})`
+							);
+						}
+						unit ??= { value: parsed.unit, line };
+						return parsed.value;
+					});
+				layerRows.set(data.length, values);
+				// Total arrondi : 2,2 % + 85,9 % + 11,9 % fait 100,00000000000001 en flottant,
+				// et `axe: 0 à 100` refuserait la barre (revue)
+				const total = Math.round(values.reduce((a, b) => a + b, 0) * 1e6) / 1e6;
+				data.push({ label, value: total, interval, line });
+				return;
+			}
+
 			// Barre à construire d'un énoncé d'évaluation notée : effectif de remplacement
 			// (`masked-value.ts`), la barre se dessine en pointillés comme avant
 			if (kind === 'barres' && isMaskedValue(content.slice(separator + 1))) {
@@ -3799,6 +3899,16 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			errors.push({ message: `Ligne ${line} : ${message}`, line, content });
 		}
 	});
+
+	let layers: StatChartSpec['layers'] = null;
+	if (errors.length === 0 && (options.layers !== null || layerRows.size > 0)) {
+		const checked = checkLayers(data, layerRows, options, optionLines, {
+			percentages: unit?.value === 'pourcentages',
+			rawData: raw.length > 0 || named.length > 0
+		});
+		if ('error' in checked) errors.push(checked.error);
+		else layers = checked.layers;
+	}
 
 	let twoSeries: StatChartSpec['twoSeries'] = null;
 	if (errors.length === 0 && named.length > 0) {
@@ -4152,6 +4262,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 					toPlace,
 					chooseScale,
 					...(solvedBars !== undefined && { solvedBars }),
+					...(layers !== null && { layers }),
 					...(options.pieShape === 'demi-disque' && { pieShape: 'demi-disque' as const })
 				}
 			: null;

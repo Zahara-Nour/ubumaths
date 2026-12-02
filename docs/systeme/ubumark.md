@@ -1155,6 +1155,28 @@ Danse = 7            ```                                     ```
 ```
 ````
 
+- ` ```barres ` **empilées** (outil 114, 1re statistiques 5-110, 5-137 ; phase 0 validée le
+  2026-12-02) : `couches: Loyer ; Courses ; Loisirs` (de bas en haut, 2 à 4,
+  `STAT_CHART_LIMITS.layers`) puis une ligne par barre, une valeur par couche
+  (`2021 = 600 ; 300 ; 100`) ; `couches:` avant ou après les données. Nœud : `spec.layers`
+  (`{ names, values[barre][couche] }`), `data[i].value` = total de la barre (axe, `axe:` écrit).
+  Refus situés (`checkLayers`) : nombre de valeurs ≠ nombre de couches (« 2024 : 3 nombres
+  attendus (Loyer ; Courses ; Loisirs), 2 reçus »), plusieurs nombres sans `couches:`, une seule
+  couche, pourcentages dont une barre ne fait pas 100 %, effectifs et pourcentages mélangés, avec
+  `placer:` / `axe: à choisir`, `données:`, `indicateurs:`, `afficher:`. Scène
+  (`buildStackedBarScene`) : un `SceneBar` par morceau non nul (`layer`, `base` = bas du
+  morceau), `BarScene.layers` (`SceneLayer` : nom, teinte, motif `plein` · `obliques` ·
+  `horizontales` · `croisillons`) ; couche du bas dans la teinte de `couleur:`, les autres dans
+  `LAYER_COLORS` sans doublon ; une couche à 0 n'a pas de morceau, la légende la garde.
+  `valeurs: oui` écrit chaque morceau en son milieu, jamais le total ; un morceau de moins de 12 px
+  (`LAYER_VALUE_MIN_PX`) n'écrit pas sa valeur, qui chevaucherait la voisine. Total d'une barre
+  arrondi au millionième (2,2 % + 85,9 % + 11,9 % = 100, pas 100,00000000000001 refusé par `axe:`).
+  PDF : légende dans le bloc insécable du dessin. Description accessible
+  « Diagramme en barres empilées : 2021 — Loyer 600, Courses 300, Loisirs 100 ; … ». Écran
+  (`StatChart`, `.stat-couche`, un `<pattern>` par couche hachurée, légende sous le dessin) et
+  PDF (`stackedBarsTypst`, `tiling` par couche, valeur sur pastille blanche) lisent la même
+  scène — `src/lib/ubumark/__tests__/stat-chart/barres-empilees.test.ts`, rendu
+  `StatChart.svelte.test.ts` (« barres empilées »).
 - ` ```circulaire ` en **demi-disque** (outil 88, 5-111, 5-113) : `forme: demi-disque` (défaut
   `disque`, nœud : `spec.pieShape`, absent pour le disque) — diagramme semi-circulaire, diamètre en
   bas, secteurs de gauche à droite par le haut (scène : de 270° à 450° depuis midi, `PieScene.half`),
