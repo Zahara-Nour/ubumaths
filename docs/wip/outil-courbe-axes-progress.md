@@ -1,16 +1,16 @@
 ---
 title: Lot d'outils courbe-axes (115, puis 116)
 date: 2026-12-02
-status: 115 codé (Q1 à Q3 validées le 2026-12-02), Q4 (116) ouverte
+status: 115 en PR ; 116 tranché (automatique), à coder
 ---
 
 # Lot `courbe-axes` — outils 115 et 116
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, 115 codé et commité, PR pas encore ouverte._
+_Mis à jour le 2026-12-02, PR de 115 ouverte._
 
-- **État** : 115 (second axe vertical) codé et commité sur la branche ; `check:incremental` 0 erreur ; revue `code-reviewer` faite (aucun bloquant) ; rendu vu à l'écran et au PDF · **Prochaine action**, dans l'ordre : (1) corriger `src/lib/ubumark/__tests__/generators/courbe-typst.test.ts` « titre de l'axe y : à gauche de l'axe quand il est au bord droit » : la regex attend `text(size: 7.5pt, "…")`, le titre y porte maintenant `fill: black` → l'ajuster (ou ne mettre `fill:` qu'avec un axe de droite) ; (2) revue n° 2 : `looksLikeCourbeLine` avale une ligne de prose « Droite : … » → exiger `;` dans la valeur de `droite:` ; (3) revue n° 3 : commentaire de `bottomExtra` déplacé par erreur au-dessus de `rightExtra` (`Courbe.svelte`) ; (4) revue n° 4 : graduation de droite en face de y = 0 affichée seule quand l'origine est visible → appliquer le même filtre qu'à gauche ou le dire dans la doc ; (5) `git merge origin/main`, `pnpm types:cliquet`, `pnpm test:server src/lib/ubumark`, test client `Courbe.svelte.test.ts` ; (6) PR (`Doc-inchangée` inutile : `docs/systeme/ubumark.md` à jour), `pnpm pr:merger <n>` ; (7) après merge : 115 au § 4 « Livré » d'`outils-manquants.md` · **En attente de David** : Q4 (116 : mot `en bas` sur `axes:`, ou automatique ?), pas tranchée · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher ; serveur de dev de ce worktree sur le port 5178 (l'arrêter par `lsof -ti tcp:5178`) ; captures dans `.captures/` (ignoré) · **Worktree / branche** : `../ubumaths-wt-outil-courbe-axes`, `feat/outil-courbe-axes`
+- **État** : 115 (second axe vertical) fini, revue faite et corrigée, PR ouverte · **Prochaine action** : merge de la PR de 115 ; 115 au § 4 « Livré » d'`outils-manquants.md` ; puis 116, **automatique** (décision de David, ci-dessous) : tests rouges → code · **En attente de David** : rien · **Pièges en cours** : lot `barres-empilees` sur `stat-chart` : n'y rien toucher ; serveur de dev de ce worktree sur le port 5178 (l'arrêter par `lsof -ti tcp:5178`) ; PDF d'essai : `.captures/pdf/gen.ts` + `node scripts/fiches/compile-prod.mjs` · **Worktree / branche** : `../ubumaths-wt-outil-courbe-axes`, `feat/outil-courbe-axes`
 
 ## Phase 0 — proposition (2026-12-02)
 
@@ -61,3 +61,14 @@ tranchée**, à reposer avant de coder 116.
 - Vu à l'écran (tailles moyenne et petite, capture du navigateur de test) et au PDF (compilateur de la
   prod, `scripts/fiches/compile-prod.mjs`) : au PDF, le 0 de droite était caché par la flèche de l'axe x,
   nombres décalés au-delà.
+
+### Q4 tranchée (2026-12-02)
+
+Recommandation proposée puis « je te suis » de David : **automatique**, seulement pour les courbes de
+données. Dès qu'un bloc a `données:` et que l'axe des abscisses n'est pas au bas du cadre, ses nombres
+s'écrivent sous le cadre (l'axe reste tracé à y = 0). Les courbes de fonctions ne changent pas. Effet voulu
+sur l'existant : les courbes de données publiées qui passent sous 0 (2-367) se corrigent sans retouche.
+
+Revue de 115 (même réponse) : prose « Droite : … » non avalée (point-virgule exigé) ; PDF identique à
+avant sans axe de droite ; graduation de droite en face de y = 0 gardée (vraie valeur, le « O » ne la
+remplace qu'à gauche), doc précisée.
