@@ -1,19 +1,20 @@
 ---
 title: Lot d'outils fraction-signe (outil n° 113)
 date: 2026-12-02
-status: phase 0 de l'outil 113 posée, en attente de David
+status: outil 113 codé, question ÷ en attente
 ---
 
 # Lot `fraction-signe`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, ouverture du lot._
+_Mis à jour le 2026-12-02, outil 113 codé, avant la PR._
 
-- **État** : phase 0 de l'outil 113 envoyée à David (§ 1) · **Prochaine action** : sa réponse, puis tests rouges
-- **En attente de David** : les 4 questions du § 1
-- **Pièges en cours** : aucun
-- **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `feat/outil-fraction-signe`
+- **État** : outil 113 codé et relu (3 commits sur la branche, non poussés), tests verts, typecheck 0
+- **Prochaine action** : réponse de David sur `÷` / `:` (§ 2), puis push + PR + `pnpm pr:merger`
+- **En attente de David** : `-12 ÷ 5` et `12 : 5` justes ou refusés pour cette forme ?
+- **Pièges en cours** : la remarque cosmétique `reducedFractions` donnait ½ point à −12 au numérateur → coupée pour cette forme
+- **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `feat/outil-fraction-signe` ; serveur de dev sur 5176
 
 ## 1. Outil 113 : fraction irréductible, signe devant, décimal refusé (2026-12-02)
 
@@ -39,3 +40,21 @@ fichier `questions/reduced-fraction-form.ts` ; `fraction` et `exactReduced` inch
 
 Questions posées à David : voir le message du 2026-12-02 (signe au dénominateur, entier, parenthèses,
 message du décimal).
+
+Réponse de David (2026-12-02) : « je te suis », sur les quatre propositions (Q1 signe au numérateur juste,
+Q2 signe au dénominateur ½ point, Q3 entier juste / n sur 1 refusé, Q4 parenthèses ½ point). Bascule de
+2-249 v8 et 5-047 v6 : sans réponse, donc hors du lot.
+
+## 2. Code et revue (2026-12-02)
+
+- `questions/reduced-fraction-form.ts` (`analyzeReducedFraction`), `reducedFraction` dans `RequiredForm`,
+  schémas Zod, éditeur (« Fraction irréductible (−12/5 ; décimal refusé) »), juge.
+- Piège : la remarque cosmétique `reducedFractions` jugeait `\frac{-12}{5}` « peut être simplifiée » (½
+  point, déjà le cas avec `exactReduced`) → coupée pour cette forme dans `requiredFormCosmetics`.
+- Revue `code-reviewer` (Opus) : 0 bloquant. Corrigé : `−0` et `10^3` → calcul, phrase de repli
+  neutre, `requiredFormVerdict` passe par le juge (verdict `acceptable` du signe), tests à deux cases.
+- **Question ouverte** : `-12 ÷ 5` et `12 : 5` sont acceptés (même nœud que la fraction ; déjà le cas
+  avec `fraction` et `exactReduced`). Proposition : les refuser (« Il reste un calcul à faire. »),
+  garder `-12/5`.
+- Écran : `pnpm voir` s'arrête à l'écran d'accès administration, Claude dans Chrome a lâché ; ligne
+  dans `verifications-manuelles.md` pour la liste de l'éditeur.
