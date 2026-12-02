@@ -138,6 +138,7 @@ import { tidy } from '../../tidy';
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
+import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import { namedDerivative } from '../core/derivative-name';
 import {
 	conditionsLeft,
@@ -554,7 +555,9 @@ export class WebReplEngine {
 			mode: own.mode,
 			// Les récurrences de l'appelant, et le premier rang de ses suites (PR C5)
 			recurrences: new Map(context.recurrences),
-			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks })
+			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks }),
+			// Les fonctions par morceaux : `.solve` les résout morceau par morceau (PR C6a)
+			...(context.piecewise !== undefined && { piecewise: context.piecewise })
 		};
 		try {
 			return run();
@@ -710,6 +713,11 @@ export class WebReplEngine {
 			return this.executeCommand(trimmedInput);
 		}
 
+		// Une fonction par morceaux en attente d'une valeur : dit ce qu'elle attend (PR C6a)
+		if (this.context?.piecewise !== undefined) {
+			const waiting = pendingPiecewiseRefusal(this.context, trimmedInput);
+			if (waiting !== null) return refusedResult(waiting);
+		}
 		// `f(5)` avec f sur [0 ; 2] : hors de l'ensemble de la fonction, pas d'image (PR C6a)
 		if (this.context?.sets !== undefined) {
 			const outside = outsideSetRefusal(setLookupOf(this.context), trimmedInput);

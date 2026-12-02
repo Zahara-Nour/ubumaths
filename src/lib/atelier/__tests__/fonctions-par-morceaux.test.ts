@@ -320,11 +320,12 @@ describe('Q3 : les commandes d’étude sont refusées clairement', () => {
 		expect(refused.text).toContain('f est définie par morceaux');
 	});
 
-	it('.évaluer aussi : le refus montre l’image à taper', () => {
+	it('.évaluer répond l’image, comme f(3) (Q-C6-1, David, 2026-12-02)', () => {
 		const d = desk(TWO_PIECES);
-		const refused = answer(d, '.évaluer f(x) en x = 3');
-		expect(refused.failed).toBe(true);
-		expect(refused.text).toContain('f(3)');
+		const evaluated = answer(d, '.évaluer f(x) en x = 3');
+		expect(evaluated.failed).toBe(false);
+		expect(evaluated.text).toBe(answer(d, '.évaluer f en x = 3').text);
+		expect(evaluated.text).toContain(answer(d, 'f(3)').text);
 	});
 
 	it('une fonction qui cite une fonction par morceaux : refusée aussi', () => {

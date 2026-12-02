@@ -313,10 +313,11 @@ function piecewiseOf(memory: ObjectMemory): Map<string, PiecewiseFunction> {
 		if (found.has(name)) continue;
 		const provenance = object.provenance ?? 'url';
 		const ready = object.status === 'ok';
+		const letter = object.letter ?? INTERNAL_LETTER;
 		if (piecesOf(object.definition, readingMode(provenance)) === null) {
 			const substituted = substitutedAstOf(memory, object.name);
 			if (substituted.ok && hasPiecewise(substituted.ast))
-				found.set(name, { itself: false, ready });
+				found.set(name, { itself: false, ready, letter });
 			continue;
 		}
 		if (object.status === 'pending') {
@@ -325,11 +326,11 @@ function piecewiseOf(memory: ObjectMemory): Map<string, PiecewiseFunction> {
 				missing.length === 0
 					? `${name} est en attente : elle se calculera quand ce qu'elle cite existera.`
 					: `${name} attend ${missing.join(', ')} : définis ${missing.length === 1 ? 'cette valeur' : 'ces valeurs'} d'abord (par exemple ${missing[0]} = 2).`;
-			found.set(name, { itself: true, ready, waiting });
+			found.set(name, { itself: true, ready, letter, waiting });
 			continue;
 		}
 		const pieces = ready ? piecesInX(memory, object.name, object.definition, provenance) : null;
-		found.set(name, { itself: true, ready, ...(pieces !== null && { pieces }) });
+		found.set(name, { itself: true, ready, letter, ...(pieces !== null && { pieces }) });
 	}
 	return found;
 }

@@ -37,6 +37,8 @@ export interface PiecewiseFunction {
 	readonly itself: boolean;
 	/** Prête : `.domain f` répond la réunion des conditions de ses morceaux. */
 	readonly ready: boolean;
+	/** La lettre dans laquelle elle est écrite (`g(t) = …` : `t`). */
+	readonly letter: string;
 	/** En attente d'une valeur : la phrase qui dit ce qu'elle attend. */
 	readonly waiting?: string;
 	/** Prête et écrite par morceaux : chaque morceau, sa formule en x et son ensemble. */

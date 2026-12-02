@@ -207,6 +207,185 @@ describe('C6-N3 — .domaine', () => {
 	});
 });
 
+const PIECES: readonly string[] = [
+	'a = 2',
+	'g(x) = x pour x < 2 ; x^2 sinon',
+	'p(x) = 2x+3',
+	'q(x) = 1 pour x < 0 ; 2 pour x > 1'
+];
+const NOT_STUDIED = (what: string, name = 'g') =>
+	`REFUS: ${name} est définie par morceaux : ${what} ne l'étudie pas encore. Calcule ses images, par exemple ${name}(3), ou son ensemble avec .domaine ${name}.`;
+
+describe('C6-N1 — les images d’une fonction par morceaux', () => {
+	it.each([
+		['g(1)', '1'],
+		['g(3)', '9'],
+		['g(2)', '4'],
+		['g(a)', '4'],
+		['g(1) + g(3)', '10'],
+		['g(p(1))', '25'],
+		['q(-1)', '1'],
+		['g(3) > 5', 'true']
+	])('%s → %s', (line, answer) => {
+		expect(inAtelier(PIECES, line)).toBe(answer);
+		expect(inRegistry(PIECES, line)).toBe(answer);
+	});
+	it('dans un trou entre deux morceaux : le refus de l’ensemble', () => {
+		const refusal = OUTSIDE('1/2', 'q', ']−∞ ; 0[ ∪ ]1 ; +∞[');
+		expect(inAtelier(PIECES, 'q(1/2)')).toBe(refusal);
+		expect(inRegistry(PIECES, 'q(1/2)')).toBe(refusal);
+	});
+	it('Q-C6-1 — .évaluer g en x=3 répond l’image, comme g(3)', () => {
+		expect(inAtelier(PIECES, '.évaluer g en x=3')).toBe('g(3) = 9');
+		expect(inAtelier(PIECES, '.évaluer g en x=1')).toBe('g(1) = 1');
+		expect(inRegistry(PIECES, '.évaluer g en x=3')).toContain('9');
+		expect(inRegistry(PIECES, '.évaluer g(x)+1 en x=3')).toContain('10');
+		expect(inAtelier(PIECES, '.évaluer q en x=1/2')).toBe(
+			OUTSIDE('1/2', 'q', ']−∞ ; 0[ ∪ ]1 ; +∞[')
+		);
+	});
+});
+
+describe('C6-E2 — une fonction par morceaux ne s’étudie pas encore', () => {
+	it.each([
+		["g'(1)", NOT_STUDIED('la dérivée')],
+		["g'(x)", NOT_STUDIED('la dérivée')],
+		['.variations g', NOT_STUDIED('.variations')],
+		['.dériver g', NOT_STUDIED('.dériver')],
+		['.intégrer g de 0 à 3', NOT_STUDIED('.intégrer')],
+		['.résoudre g(x) = 4 dans [0;1]', NOT_STUDIED('.résoudre')],
+		['.résoudre g(2x) = 4', NOT_STUDIED('.résoudre')],
+		[".résoudre g'(x) = 1", NOT_STUDIED('.résoudre')]
+	])('%s', (line, refusal) => {
+		expect(inAtelier(PIECES, line)).toBe(refusal);
+		expect(inRegistry(PIECES, line)).toBe(refusal);
+	});
+	it.each([
+		['.limite g en 2', '.limite'],
+		['.simplifier g(x)', '.simplifier'],
+		['.développer g(x+1)', '.développer'],
+		['.factoriser g(x)', '.factoriser'],
+		['.réciproque g', '.réciproque'],
+		['.latex g(x)', '.latex']
+	])('%s : le mot de l’Atelier', (line, word) => {
+		expect(inAtelier(PIECES, line)).toBe(NOT_STUDIED(word));
+		expect(inRegistry(PIECES, line)).toContain("ne l'étudie pas encore");
+	});
+	it('une fonction qui cite une fonction par morceaux, deux fonctions par morceaux', () => {
+		const set = [...PIECES, 'k(x) = g(x) + 1'];
+		const refusal = inAtelier(set, '.variations k');
+		expect(refusal).toContain('k cite une fonction définie par morceaux');
+		expect(inRegistry(set, '.variations k')).toBe(refusal);
+		const two = inAtelier(PIECES, '.résoudre g(x) = q(x)');
+		expect(two).toContain('g et q sont définies par morceaux');
+		expect(inRegistry(PIECES, '.résoudre g(x) = q(x)')).toBe(two);
+	});
+	it('en attente d’une valeur : ce qu’elle attend', () => {
+		const set = ['g(x) = x pour x < k ; x^2 sinon'];
+		const refusal = "REFUS: g attend k : définis cette valeur d'abord (par exemple k = 2).";
+		expect(inAtelier(set, 'g(1)')).toBe(refusal);
+		expect(inRegistry(set, 'g(1)')).toBe(refusal);
+	});
+});
+
+describe('C6-N3 — .domaine d’une fonction par morceaux', () => {
+	it.each([
+		['.domaine g', 'g est définie sur ℝ (réunion des conditions de ses morceaux).'],
+		[
+			'.domaine q',
+			'q est définie sur ]−∞ ; 0[ ∪ ]1 ; +∞[ (réunion des conditions de ses morceaux).'
+		]
+	])('%s', (line, answer) => {
+		expect(inAtelier(PIECES, line)).toBe(answer);
+		expect(inRegistry(PIECES, line)).toBe(answer);
+	});
+});
+
+describe('C6-N4 — .résoudre, morceau par morceau', () => {
+	it.each([
+		['.résoudre g(x) = 4', 'S = {2}', 'S = \\left\\{ 2 \\right\\}'],
+		['.résoudre g(x) = 1', 'S = {1}', 'S = \\left\\{ 1 \\right\\}'],
+		['.résoudre g(x) = p(x)', 'S = {-3 ; 3}', 'S = \\left\\{ -3 \\,;\\, 3 \\right\\}'],
+		['.résoudre g(x) + 1 = 5', 'S = {2}', 'S = \\left\\{ 2 \\right\\}'],
+		['.résoudre 2g(x) = 8', 'S = {2}', 'S = \\left\\{ 2 \\right\\}'],
+		['.résoudre g(x) = -5', 'S = {-5}', 'S = \\left\\{ -5 \\right\\}'],
+		['.résoudre g(x) > 1', 'S = ]1 ; +∞[', 'S = ]1 ; +\\infty['],
+		['.résoudre g(x) ≥ 1', 'S = [1 ; +∞[', 'S = [1 ; +\\infty['],
+		['.résoudre q(x) = 2', 'S = ]1 ; +∞[', 'S = ]1 ; +\\infty['],
+		['.résoudre q(x) = 3', 'S = ∅', 'S = \\emptyset']
+	])('%s → %s', (line, text, latex) => {
+		expect(inRegistry(PIECES, line)).toBe(text);
+		expect(registryAnswer(PIECES, line)).toBe(latex);
+		const result = runInput(atelier(PIECES), line);
+		if (result.kind !== 'commande') throw new Error(`reçu ${result.kind}`);
+		expect(result.output).toBe(text);
+		expect(result.latex).toBe(latex);
+		expect(result.steps?.length).toBeGreaterThan(1);
+	});
+	it('la lettre de la fonction', () => {
+		const set = ['h(t) = t pour t < 0 ; t^2 sinon'];
+		expect(inRegistry(set, '.résoudre h(t) = 4')).toBe('S = {2}');
+		expect(inAtelier(set, '.résoudre h(t) = 4')).toBe('S = {2}');
+	});
+});
+
+describe('C6-N7, C6-E4 — une ligne qui définit', () => {
+	it.each([
+		['f(x) = x^2 sur [0;+∞[', 'x^2', '[0;+∞['],
+		['f(x) = x^2 pour x > 0', 'x^2', 'x > 0'],
+		['f(x) = x^2 sur R', 'x^2', undefined],
+		['f(t) = t^2 sur [0;5]', 'x^2', '[0;5]']
+	])('%s', (line, definition, interval) => {
+		const s = atelier();
+		expect(runInput(s, line).kind).toBe('definition');
+		const object = s.atelier.get('f');
+		expect(object?.definition).toBe(definition);
+		expect(object?.kind === 'function' ? object.interval : 'pas une fonction').toBe(interval);
+	});
+	it('retaper sans « sur » retire l’ensemble', () => {
+		const s = atelier(['f(x) = x^2 sur [0;+∞[']);
+		runInput(s, 'f(x) = x^3');
+		const object = s.atelier.get('f');
+		expect(object?.kind === 'function' ? object.interval : 'pas une fonction').toBeUndefined();
+	});
+	it.each([
+		['a = 2 sur [0;1]', 'REFUS: Seule une fonction se définit sur un intervalle.'],
+		['u(n) = n sur [0;5]', 'REFUS: Seule une fonction se définit sur un intervalle.'],
+		['u(n+1) = 2u(n) sur [0;5]', 'REFUS: Seule une fonction se définit sur un intervalle.'],
+		['f(x) = x^2 sur [1;0]', "REFUS: L'intervalle est vide."],
+		['f(x) = 1/x sur [0;1]', "REFUS: 1/x n'est pas défini sur tout [0 ; 1] (pas en 0)."],
+		[
+			'g(x) = x pour x < 2 ; x^2 pour x > 1',
+			'REFUS: Les conditions se chevauchent sur ]1 ; 2[ : chaque nombre doit appartenir à un seul morceau.'
+		],
+		[
+			'u(n) = n pour n < 2 ; n^2 sinon',
+			'REFUS: Une suite ne s’écrit pas encore par morceaux : seule une fonction.'
+		]
+	])('%s', (line, refusal) => {
+		const result = runInput(atelier(), line);
+		expect(result.kind === 'refus' ? `REFUS: ${result.message}` : result.kind).toBe(refusal);
+	});
+	it('b = f(-1) : hors de l’ensemble, rien n’est créé', () => {
+		const s = atelier(['f(x) = x^2 sur [0;+∞[']);
+		const result = runInput(s, 'b = f(-1)');
+		expect(result.kind === 'refus' ? `REFUS: ${result.message}` : result.kind).toBe(OUTSIDE('-1'));
+		expect(s.atelier.get('b')).toBeUndefined();
+	});
+	it('Q-C6-3 — « si » au lieu de « pour » : un refus d’une phrase', () => {
+		const s = atelier();
+		const result = runInput(s, 'f(x) = x^2 si x > 0');
+		expect(result.kind === 'refus' ? result.message : result.kind).toBe(
+			'Écris « pour » : f(x) = x^2 pour x > 0.'
+		);
+		expect(s.atelier.get('f')).toBeUndefined();
+		const typed = runInput(atelier(), 'g(t) = 2t si t ≥ 1');
+		expect(typed.kind === 'refus' ? typed.message : typed.kind).toBe(
+			'Écris « pour » : g(t) = t^2 pour t > 0.'
+		);
+	});
+});
+
 describe('garde — ce qui est sorti de calcul.ts', () => {
 	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
 	it.each([
@@ -215,7 +394,11 @@ describe('garde — ce qui est sorti de calcul.ts', () => {
 		'valueOutsideRefusal',
 		'segmentOutsideRefusal',
 		'chosenDomainAnswer',
-		'composedMessage'
+		'composedMessage',
+		'piecewise-refusals',
+		'piecewiseCommandRefusal',
+		'pendingPiecewiseRefusal',
+		'piecewiseCitedIn'
 	])('%s', (name) => {
 		expect(source).not.toContain(name);
 	});

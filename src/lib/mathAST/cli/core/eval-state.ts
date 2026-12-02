@@ -12,6 +12,7 @@ import type { MathNode } from '../../types';
 import type { EvalBindings } from '../../eval';
 import type { FunctionBindings, FunctionDefinition } from '../../eval/function-bindings';
 import type { Domain } from '../../domain/types';
+import type { PiecewiseFunction } from './calculation-context';
 
 // =============================================================================
 // Types
@@ -56,6 +57,11 @@ export interface EvalState {
 	 * Posé par le registre le temps de la commande, d'après le contexte de calcul.
 	 */
 	studiedSet?: Domain;
+	/**
+	 * Les fonctions par morceaux de l'appelant (PR C6a) : `.solve` résout morceau par
+	 * morceau (`piecewise-solve.ts`). Posées d'après le contexte de calcul.
+	 */
+	piecewise?: ReadonlyMap<string, PiecewiseFunction>;
 }
 
 /**

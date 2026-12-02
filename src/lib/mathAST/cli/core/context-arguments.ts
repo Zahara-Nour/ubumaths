@@ -46,6 +46,7 @@ import { formatInterval } from '../../domain/format';
 import { parseStudentDomain } from '../../domain/validation/parse-student-domain';
 import { UNREADABLE_STUDY_DOMAIN } from '../../domain/study';
 import { piecewiseCommandRefusal } from './context-pieces';
+import { piecewiseEquationOf } from './piecewise-solve';
 import {
 	chosenSetAnswer,
 	citedSet,
@@ -85,6 +86,12 @@ export type ContextArgument =
 			 * avec les conditions des composées (`f(2x)`). `null` : aucune n'a d'ensemble.
 			 */
 			readonly study: StudiedSet | null;
+			/**
+			 * `.solve f(x) = 4`, f par morceaux : la commande résout morceau par morceau
+			 * (`piecewise-solve.ts`) — la fonction et sa lettre, pour les étapes de
+			 * l'appelant. `null` : aucune fonction par morceaux.
+			 */
+			readonly pieces: { readonly name: string; readonly letter: string } | null;
 	  }
 	| {
 			readonly reads: 'refusal';
@@ -122,7 +129,7 @@ const SET_COMMANDS: ReadonlySet<string> = new Set([
 ]);
 
 /** Les commandes qui savent lire une fonction par morceaux (`context-pieces.ts`). */
-const PIECEWISE_COMMANDS: ReadonlySet<string> = new Set(['domain', 'eval', 'solve']);
+const PIECEWISE_COMMANDS: ReadonlySet<string> = new Set(['domain', 'eval', 'solve', 'tabulate']);
 
 /** Un objet qu'aucune ligne ne peut citer (en erreur, en attente d'une fonction), ou une lettre déjà posée. */
 export const OBJECT_REFUSED = 'INPUT_REFUSED' satisfies ErrorCode;
@@ -502,7 +509,8 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 		note: null,
 		derivative: null,
 		letter: null,
-		study: null
+		study: null,
+		pieces: null
 	};
 	const line = splitLimitLine(typed);
 	// Sans point lisible, la commande dit elle-même ce qui manque
@@ -522,6 +530,51 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 	const bare = typedFunctionName(line.expression);
 	const kept = bare !== null && bare.order === 0 && context.names.has(bare.name);
 	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}` };
+}
+
+/**
+ * Une fonction par morceaux citée SEULE (`g`) écrite comme un appel (`g(x)`, dans
+ * sa lettre) : sa formule ne se récrit pas en texte, l'appel se calcule
+ * (`.eval g en x=3` → 9, Q-C6-1).
+ */
+function piecewiseAsCalls(text: string, context: CalculationContext): string {
+	let written = text;
+	for (const [name, piecewise] of context.piecewise ?? []) {
+		if (!piecewise.itself) continue;
+		const alone = new RegExp(
+			`(?<![A-Za-z_\\\\])${escaped(name)}(?![A-Za-z0-9_'′]|\\s*(?:\\(|\\\\left))`,
+			'g'
+		);
+		written = written.replace(alone, `${name}(${piecewise.letter})`);
+	}
+	return written;
+}
+
+/** Le mot d'une commande dans un refus : `.résoudre` pour les commandes à mots-clés, son nom sinon. */
+function labelOf(command: string): string {
+	return isKeywordCommand(command) ? keywordCommandLabel(command) : `.${command}`;
+}
+
+/**
+ * Le refus d'une commande dont l'argument cite une fonction par morceaux, ou
+ * `null` (Q3 du chantier `fonctions-par-morceaux`). Se calculent : son ensemble
+ * (`.domain f`), ses images (`.eval f en x=3`, Q-C6-1) et une équation en `f(x)`
+ * (`.solve f(x) = 4`, morceau par morceau) ; `.tabulate` est servie par l'appelant.
+ *
+ * @param label - Le mot de l'appelant pour la commande (`.résoudre`, « ce bouton »)
+ */
+export function piecewiseRefusalIn(
+	command: string,
+	typed: string,
+	context: CalculationContext,
+	label: string
+): string | null {
+	if (command === 'solve') {
+		const equation = piecewiseEquationOf(context.piecewise, typed, label);
+		return equation.kind === 'refusal' ? equation.message : null;
+	}
+	if (PIECEWISE_COMMANDS.has(command)) return null;
+	return piecewiseCommandRefusal(context, label, typed);
 }
 
 /** La variable d'une commande qui n'en dit pas : devinée (x s'il apparaît, sinon la seule lettre). */
@@ -625,7 +678,8 @@ export function withContextArgument(
 		note: null,
 		derivative: null,
 		letter: null,
-		study: null
+		study: null,
+		pieces: null
 	};
 	// `.reciprocal` lit un NOM de fonction : rien n'y est remplacé, mais les refus valent
 	const reads = EXPRESSION_COMMANDS.has(command);
@@ -640,12 +694,15 @@ export function withContextArgument(
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
 	// seuls son ensemble (`.domain f`), ses images (`.eval`, Q-C6-1) et une équation
 	// (`.solve f(x) = 4`, que la commande résout ou refuse elle-même) se calculent
-	if (!PIECEWISE_COMMANDS.has(command)) {
-		const label =
-			options?.label ?? (isKeywordCommand(command) ? keywordCommandLabel(command) : `.${command}`);
-		const piecewise = piecewiseCommandRefusal(context, label, typed);
-		if (piecewise !== null) return refusal(piecewise);
-	}
+	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
+	// `.solve f(x) = 4` se résout morceau par morceau, ou dit pourquoi non
+	const label = options?.label ?? labelOf(command);
+	const piecewise = piecewiseRefusalIn(command, typed, context, label);
+	if (piecewise !== null) return refusal(piecewise);
+	const equation =
+		command === 'solve' ? piecewiseEquationOf(context.piecewise, typed, label) : null;
+	const pieces =
+		equation?.kind === 'solvable' ? { name: equation.name, letter: equation.letter } : null;
 	if (!reads) return unchanged;
 
 	if (RANK_COMMANDS.has(command) && options?.onReals !== true) {
@@ -698,7 +755,9 @@ export function withContextArgument(
 
 	// Chaque partie, les noms remplacés — jamais la variable ni la lettre après `en`
 	const part = (text: string | null): string | null | undefined =>
-		text === null ? null : (contextExpression(prepare(text), context) ?? undefined);
+		text === null
+			? null
+			: (contextExpression(prepare(piecewiseAsCalls(text, context)), context) ?? undefined);
 	// `.equiv X === Y` : les deux membres, chacun lu
 	const sides =
 		command === 'equiv' && typedArgs.other === null ? typedArgs.expression.split('===') : null;
@@ -787,7 +846,12 @@ export function withContextArgument(
 	// L'ensemble des fonctions citées (`f(x) = x^2 sur [0;+∞[`) : la commande y étudie,
 	// ou refuse ce qui en sort (PR C6a)
 	let study: StudiedSet | null = null;
-	if (SET_COMMANDS.has(command) && (context.sets !== undefined || options?.cited !== undefined)) {
+	// Une équation résolue morceau par morceau : chaque morceau porte son ensemble
+	if (
+		pieces === null &&
+		SET_COMMANDS.has(command) &&
+		(context.sets !== undefined || options?.cited !== undefined)
+	) {
 		const lookup = setLookupOf(context);
 		const variable =
 			command === 'eval'
@@ -815,6 +879,7 @@ export function withContextArgument(
 		typed: typedArgs,
 		args,
 		study,
+		pieces,
 		note,
 		derivative:
 			command === 'diff'

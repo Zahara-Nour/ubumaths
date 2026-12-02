@@ -28,6 +28,7 @@ import { isFunction, isNumber, isPiecewise, isRelation, isVariable } from '../..
 import { func, number } from '../../factory';
 import { isTooLongToCompute } from '../exact-size';
 import { dependsOnMessage } from './parameter-refusal';
+import { piecewiseCommandMessage } from './context-pieces';
 
 // =============================================================================
 // Types
@@ -202,6 +203,15 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 			} else if (kind === 'sequence') {
 				// `u'(2)` répondait 0 : la suite était dérivée par rapport à x, qu'elle n'a pas
 				derivativeRefusal ??= `« ${node.name} » est une suite : elle n'a pas de dérivée.`;
+			} else {
+				// Q3 (fonctions-par-morceaux) : la dérivée d'une fonction par morceaux, pas encore
+				const piecewise = context.piecewise?.get(node.name);
+				if (piecewise !== undefined) {
+					derivativeRefusal ??= piecewiseCommandMessage(
+						{ name: node.name, itself: piecewise.itself },
+						'la dérivée'
+					);
+				}
 			}
 		}
 		return node;

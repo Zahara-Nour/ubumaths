@@ -51,13 +51,8 @@ import {
 } from './parse';
 import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
 import { calculationContextOf, expressionOf, expandReciprocals } from './engine';
-import {
-	piecewiseCitedIn,
-	piecewiseCommandMessage,
-	piecewiseCommandRefusal,
-	pendingPiecewiseRefusal
-} from './piecewise-refusals';
-import { piecewiseEquationOf, solvePiecewiseEquation } from './piecewise-solve';
+import { solvePiecewiseEquation } from './piecewise-solve';
+import { piecewiseEquationOf } from '#lib/mathAST/cli/core/piecewise-solve.ts';
 import {
 	intervalDomainOf,
 	ONLY_FUNCTIONS,
@@ -186,6 +181,7 @@ import {
 	recurrenceRefusalIn,
 	citesName,
 	contextExpression,
+	piecewiseRefusalIn,
 	refusedObjectIn,
 	withContextArgument
 } from '#lib/mathAST/cli/core/context-arguments.ts';
@@ -1643,27 +1639,17 @@ function runEngineCommand(
 	const resolved = calculation ? withDegreeUnits(typedLine, 'detect') : typedLine;
 	const stray = calculation && space !== -1 ? strayDegreeRefusal(resolved.slice(space + 1)) : null;
 	if (stray !== null) return { kind: 'refus', message: stray };
-	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore,
-	// seuls son ensemble (`.domaine f`) et son tableau de valeurs (`.tabuler f`,
-	// chantier morceaux-etude, PR 1 : la grille calcule chaque image dans son morceau)
-	// `.résoudre f(x) = 4` se résout morceau par morceau (PR 2, `piecewise-solve.ts`)
-	const piecewiseEquation =
-		name === 'solve' && space !== -1
-			? piecewiseEquationOf(session.atelier, resolved.slice(space + 1))
-			: null;
-	if (piecewiseEquation?.kind === 'refusal') {
-		return { kind: 'refus', message: piecewiseEquation.message };
-	}
-	if (
-		name !== 'domain' &&
-		name !== 'tabulate' &&
-		piecewiseEquation?.kind !== 'solvable' &&
-		space !== -1
-	) {
-		const piecewise = piecewiseCommandRefusal(
-			session.atelier,
-			known.french,
-			resolved.slice(space + 1)
+	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore —
+	// le refus du registre (`piecewiseRefusalIn`), avant les commandes que l'Atelier
+	// sert lui-même. Se calculent : son ensemble (`.domaine f`), ses images
+	// (`.évaluer`, Q-C6-1), son tableau de valeurs (`.tabuler f`), une équation
+	// (`.résoudre f(x) = 4`, morceau par morceau)
+	if (space !== -1) {
+		const piecewise = piecewiseRefusalIn(
+			name,
+			resolved.slice(space + 1),
+			calculationContextOf(session.atelier.memory),
+			`.${known.french}`
 		);
 		if (piecewise !== null) return { kind: 'refus', message: piecewise };
 	}
@@ -1867,22 +1853,6 @@ function runEngineCommand(
 			rawArgument
 		);
 	}
-	if (piecewiseEquation?.kind === 'solvable') {
-		const outcome = solvePiecewiseEquation(
-			session.atelier,
-			piecewiseEquation,
-			rawArgument,
-			substitute
-		);
-		if (!outcome.ok) return { kind: 'refus', message: outcome.message };
-		return {
-			kind: 'commande',
-			input,
-			output: outcome.solved.answer,
-			latex: outcome.solved.answer,
-			steps: outcome.solved.steps
-		};
-	}
 	// L'argument lu par le registre avec le contexte de calcul (PR C4) : les noms
 	// remplacés partie par partie, la lettre de la fonction, les refus (une lettre
 	// nommée qui vaut déjà quelque chose, la dérivée d'une suite)
@@ -1905,6 +1875,20 @@ function runEngineCommand(
 	if (read.reads === 'unreadable') return { kind: 'refus', message: UNREADABLE_COMMAND };
 	// Décision a : `.domaine f` d'une fonction définie sur un intervalle, ou par morceaux
 	if (read.reads === 'answer') return { kind: 'commande', input, output: read.text };
+	// `.résoudre f(x) = 4`, f par morceaux : la réponse du registre, les étapes de
+	// l'Atelier, une par morceau (`piecewise-solve.ts`)
+	if (read.pieces !== null) {
+		const outcome = solvePiecewiseEquation(session.atelier, read.pieces, rawArgument, substitute);
+		if (!outcome.ok) return { kind: 'refus', message: outcome.message };
+		const answered = calculate(session, `.${known.name} ${read.text}`, { argumentRead: true });
+		return {
+			kind: 'commande',
+			input,
+			output: answered.success ? answered.output : outcome.solved.answer,
+			latex: outcome.solved.answer,
+			steps: outcome.solved.steps
+		};
+	}
 	// Une commande de séries (`.stats L`) : le registre n'y remplace rien, les listes si
 	const argument =
 		inRadians(read.args === null ? listValuesIn(session, read.text) : read.args.expression) ??
@@ -2525,9 +2509,6 @@ function derivativeOfUnusable(session: CalcSession, input: string): string | nul
 		if (object.status === 'error') {
 			return object.message ?? `« ${match[1]} » ne se lit pas : sa dérivée non plus.`;
 		}
-		// Q3 (fonctions-par-morceaux) : la dérivée d'une fonction par morceaux, pas encore
-		const piecewise = piecewiseCitedIn(session.atelier, match[1]);
-		if (piecewise !== null) return piecewiseCommandMessage(piecewise, 'la dérivée');
 	}
 	return null;
 }
@@ -3260,9 +3241,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// `g(x) = f⁻¹(x)` en erreur (f plus bijective) : la carte g porte la raison
 	const broken = refusedObjectIn(input, calculationContextOf(session.atelier.memory));
 	if (broken !== null) return { kind: 'refus', message: broken };
-	// Une fonction par morceaux en attente (`k` pas encore là) : dit ce qu'elle attend
-	const waiting = pendingPiecewiseRefusal(session.atelier, input);
-	if (waiting !== null) return { kind: 'refus', message: waiting };
 	// ⚠️ Une dérivée d'objet indisponible se refuse ICI, en français : laissée au
 	// moteur, elle rendait « Unexpected token: ' » — un message de parseur.
 	const blocked = derivativeOfUnusable(session, input);
@@ -3554,9 +3532,10 @@ function computeAction(
 	if (!substituted.ok) return { ok: false, message: substituted.message };
 	// « Résoudre f(x) = 0 » d'une fonction par morceaux : morceau par morceau,
 	// comme `.résoudre f(x) = 0` (PR 2, `piecewise-solve.ts`)
+	const context = calculationContextOf(atelier.memory);
 	if (actionId === 'solve') {
 		const letter = (object?.kind === 'function' ? object.letter : undefined) ?? INTERNAL_LETTER;
-		const equation = piecewiseEquationOf(atelier, `${name}(${letter}) = 0`);
+		const equation = piecewiseEquationOf(context.piecewise, `${name}(${letter}) = 0`, '.résoudre');
 		if (equation.kind === 'refusal') return { ok: false, message: equation.message };
 		if (equation.kind === 'solvable') {
 			const outcome = solvePiecewiseEquation(
@@ -3576,10 +3555,8 @@ function computeAction(
 	}
 	// Q3 (fonctions-par-morceaux) : seule l'image d'une fonction par morceaux se calcule
 	if (actionId !== 'image') {
-		const piecewise = piecewiseCitedIn(atelier, name);
-		if (piecewise !== null) {
-			return { ok: false, message: piecewiseCommandMessage(piecewise, 'ce bouton') };
-		}
+		const piecewise = piecewiseRefusalIn('action', name, context, 'ce bouton');
+		if (piecewise !== null) return { ok: false, message: piecewise };
 	}
 	if (parameters !== null && (actionId === 'solve' || actionId === 'variations')) {
 		return { ok: false, message: dependsOnMessage(parameters) };
