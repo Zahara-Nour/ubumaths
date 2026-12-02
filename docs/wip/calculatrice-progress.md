@@ -5,19 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, PR « refus des suites » (branche `fix/calculatrice-refus-suites`)._
+_Mis à jour le 2026-12-02, après #3615 (refus des suites mergé)._
 
-- **État** : K0 à K3 mergées (#3605, #3606, #3608, #3611, #3614). PR en cours : refus des
-  suites et de `u(0) = 3` (§ « Après C5 »). Tout est MASQUÉ en prod (aucun `deploy:prod`).
-- **Prochaine action** : merger cette PR, puis **K4 (Hasard, collège)** — décidé par David
-  (« je te suis », 2026-12-02) ; comportements K4-* déjà dans la phase 0 ; worktree neuf
-  `ubumaths-wt-calculatrice-k4`, tests d'abord. K5 (tracé) après.
+- **État** : K0 à K3 mergées (#3605, #3606, #3608, #3611, #3614) ; #3615 : une seule phrase de
+  refus pour variables, fonctions et suites, `u(0) = 3` refusé (§ « Après C5 »). Tout est
+  MASQUÉ en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **K4 (Hasard, collège)**, décidé par David (« je te suis »,
+  2026-12-02) ; comportements K4-* déjà dans la phase 0 ; worktree neuf
+  `ubumaths-wt-calculatrice-k4`, tests d'abord. Puis K5 (tracé). Téléphone à l'horizontale
+  (clavier replié au départ) : décidé, à faire avec K4 ou à part.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
   barre repliée de K3) au prochain serveur de test.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
-  partagé avec l'Atelier. Téléphone à l'horizontale : décidé (clavier replié au départ, § « Après
-  C5 »), pas encore fait. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-refus-suites` · `fix/calculatrice-refus-suites`.
+  partagé avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+- **Worktree / branche** : aucun (celui de #3615 retiré par `pr:merger`).
 
 ---
 
