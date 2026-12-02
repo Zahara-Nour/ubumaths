@@ -38,6 +38,7 @@ import {
 	type SimulationScene,
 	type MeanScene,
 	type PieScene,
+	type SceneLayer,
 	type SceneLegendItem,
 	type ScatterScene,
 	type ScenePoint,
@@ -132,7 +133,103 @@ function titleBlock(title: string | null): string {
 // BARRES
 // ============================================================================
 
+/** Remplissage Typst d'une couche empilée : `couche1`… pour les motifs (définis par `layerTilings`) */
+function layerFill(layer: SceneLayer, k: number): string {
+	return layer.motif === 'plein' ? TYPST_COLORS[layer.color] : `couche${k}`;
+}
+
+/** Motifs des couches hachurées (outil 114), dans leur teinte, sur fond blanc */
+function layerTilings(layers: readonly SceneLayer[]): string {
+	return layers
+		.map((layer, k) => {
+			const stroke = `stroke: 0.8pt + ${TYPST_COLORS[layer.color]}`;
+			const lines: Record<SceneLayer['motif'], string[]> = {
+				plein: [],
+				obliques: [`line(start: (0pt, 4pt), end: (4pt, 0pt), ${stroke})`],
+				horizontales: [`line(start: (0pt, 2pt), end: (4pt, 2pt), ${stroke})`],
+				croisillons: [
+					`line(start: (0pt, 4pt), end: (4pt, 0pt), ${stroke})`,
+					`line(start: (0pt, 0pt), end: (4pt, 4pt), ${stroke})`
+				]
+			};
+			if (layer.motif === 'plein') return '';
+			return `#let couche${k} = tiling(size: (4pt, 4pt))[${lines[layer.motif].map((l) => `#place(${l})`).join('')}]\n`;
+		})
+		.join('');
+}
+
+/** Barres empilées (outil 114) : un rectangle par morceau, la légende des couches */
+function stackedBarsTypst(
+	scene: BarScene,
+	layers: readonly SceneLayer[],
+	size: CourbeSize
+): string {
+	const W = WIDTH_CM[size];
+	const H = W * STAT_CHART_ASPECT_RATIO;
+	const n = scene.labels.length;
+	const X = (x: number) => fmt((x / n) * W);
+	const Y = (y: number) => fmt((y / scene.yMax) * H);
+	const lines: string[] = ['  import cetz.draw: *'];
+
+	lines.push('  // graduations');
+	for (const tick of scene.ticks) {
+		const y = Y(tick.value);
+		lines.push(`  line((0, ${y}), (${fmt(W)}, ${y}), stroke: 0.3pt + luma(215))`);
+		lines.push(`  line((-0.06, ${y}), (0, ${y}), stroke: 0.5pt)`);
+		lines.push(`  content((-0.1, ${y}), anchor: "east", text(size: 6.5pt)[${tick.label}])`);
+	}
+
+	for (const bar of scene.bars) {
+		const k = bar.layer ?? 0;
+		const layer = layers[k];
+		const base = bar.base ?? 0;
+		const top = base + bar.value;
+		// Un liseré de la teinte de la couche : deux morceaux voisins restent distincts
+		lines.push('  // couche');
+		lines.push(
+			`  rect((${X(bar.left)}, ${Y(base)}), (${X(bar.right)}, ${Y(top)}), fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]})`
+		);
+		if (scene.showValues) {
+			// Au milieu du morceau, sur une pastille blanche lisible sur les hachures
+			lines.push(
+				`  content((${X((bar.left + bar.right) / 2)}, ${Y((base + top) / 2)}), box(fill: white, inset: 1pt, text(size: 5.5pt)${textContent(bar.valueLabel)}))`
+			);
+		}
+	}
+
+	for (const label of scene.labels) {
+		const center = X(label.center);
+		const text = `text(size: 6.5pt)${textContent(label.text)}`;
+		lines.push(
+			scene.rotateLabels
+				? `  content((${center}, -0.1), anchor: "east", angle: 45deg, ${text})`
+				: `  content((${center}, -0.1), anchor: "north", ${text})`
+		);
+	}
+
+	lines.push('  // axes');
+	lines.push(`  line((0, 0), (${fmt(W + 0.2)}, 0), stroke: 0.6pt)`);
+	lines.push(`  line((0, 0), (0, ${fmt(H + 0.35)}), stroke: 0.6pt, mark: (end: ">", fill: black))`);
+	lines.push(
+		`  content((0, ${fmt(H + 0.45)}), anchor: "south", text(size: 7pt)${textContent(scene.axisTitles.y)})`
+	);
+	if (scene.axisTitles.x !== null) {
+		const below = scene.rotateLabels ? 0.35 + scene.longestLabel * 0.085 : 0.5;
+		lines.push(
+			`  content((${fmt(W / 2)}, ${fmt(-below)}), anchor: "north", text(size: 7pt)${textContent(scene.axisTitles.x)})`
+		);
+	}
+
+	const items = layers.map(
+		(layer, k) =>
+			`#box(width: 8pt, height: 8pt, fill: ${layerFill(layer, k)}, stroke: 0.6pt + ${TYPST_COLORS[layer.color]}) #h(3pt) #${typstString(layer.name)}`
+	);
+	const legend = `\n// légende des couches\n#align(center, text(size: 7.5pt)[${items.join(' #h(10pt) ')}])`;
+	return `${CETZ_IMPORT}\n${layerTilings(layers)}\n${keptWithTitle(headOf(scene), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}${legend}`;
+}
+
 function barsTypst(scene: BarScene, size: CourbeSize): string {
+	if (scene.layers) return stackedBarsTypst(scene, scene.layers, size);
 	const W = WIDTH_CM[size];
 	const H = W * STAT_CHART_ASPECT_RATIO;
 	const n = scene.labels.length;

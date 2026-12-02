@@ -438,6 +438,12 @@ export interface StatChartSpec {
 		/** Valeurs brutes, pour les indicateurs (null pour des mots) */
 		values: [number[], number[]] | null;
 	} | null;
+	/**
+	 * Barres empilées (`couches: A ; B`, outil 114) : les noms des couches, de bas
+	 * en haut, et `values[i][k]` la couche k de la barre i ; `data[i].value` en est
+	 * le total. Absent ou null : une valeur par barre.
+	 */
+	layers?: { names: string[]; values: number[][] } | null;
 	/** Bloc ```nuage (manche 15) : les deux séries et les options, sinon null */
 	scatter: ScatterData | null;
 	/** Bloc ```boite-a-moustaches : les boîtes et l'axe ; absent ou null ailleurs */
@@ -577,6 +583,8 @@ export const STAT_CHART_LIMITS = {
 	textLength: 300,
 	/** Valeur absolue maximale d'un effectif */
 	maxValue: 1e9,
+	/** Couches d'une barre empilée (`couches:`, outil 114) : de 2 à 4 */
+	layers: 4,
 	/** Écart toléré entre la somme des pourcentages et 100 (Q22) */
 	percentTolerance: 0.5
 } as const;

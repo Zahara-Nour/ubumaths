@@ -33,6 +33,8 @@ export type IndicatorRowId =
 interface StatText {
 	kind: {
 		barres: string;
+		/** Barres empilées (outil 114) */
+		stacked: string;
 		circulaire: string;
 		histogramme: string;
 		'frequences-cumulees': string;
@@ -173,6 +175,7 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 	fr: {
 		kind: {
 			barres: 'Diagramme en barres',
+			stacked: 'Diagramme en barres empilées',
 			circulaire: 'Diagramme circulaire',
 			histogramme: 'Histogramme',
 			'frequences-cumulees': 'Polygone des fréquences cumulées',
@@ -295,6 +298,7 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 	en: {
 		kind: {
 			barres: 'Bar chart',
+			stacked: 'Stacked bar chart',
 			circulaire: 'Pie chart',
 			histogramme: 'Histogram',
 			// Q122 : le polygone trace des FRÉQUENCES, pas des effectifs cumulés (revue)
