@@ -1,13 +1,13 @@
 /**
  * Forme exigée « fraction irréductible » (outils-manquants n° 113).
  *
- * Un nombre écrit en fraction irréductible d'entiers, quel que soit son signe : −12/5 (signe
- * devant) ou −12 sur 5 (signe au numérateur), ou un entier seul (2). Le décimal de même valeur
+ * Un nombre écrit en fraction irréductible d'entiers, signe devant la barre (−12/5),
+ * ou un entier seul (2). Le décimal de même valeur
  * (−2,4) est refusé : c'est ce que « exactReduced » laissait passer et que « fraction » ne savait
  * pas faire avec un signe devant. La valeur est jugée ailleurs.
  *
- * Décisions de David, phase 0 du 2026-12-02 (journal `outil-fraction-signe`) : signe au
- * numérateur juste ; signe au dénominateur ½ point ; entier seul juste, n/1 refusé ; parenthèses
+ * Décisions de David, phase 0 du 2026-12-02 (journal `outil-fraction-signe`) : signe devant
+ * la barre seulement, au numérateur ou au dénominateur ½ point ; `÷` et `:` refusés ; entier seul juste, n/1 refusé ; parenthèses
  * inutiles ½ point (remarque cosmétique de la case, pas ce module).
  */
 
@@ -32,7 +32,7 @@ import {
 /** Ce qui manque à l'écriture (`ok` : rien) */
 export type ReducedFractionAnalysis =
 	| { kind: 'ok' }
-	| { kind: 'signInDenominator' }
+	| { kind: 'misplacedSign' }
 	| { kind: 'decimal' }
 	| { kind: 'fraction' }
 	| { kind: 'calculation' };
@@ -45,7 +45,7 @@ type Fault = Exclude<ReducedFractionAnalysis['kind'], 'ok'>;
 
 /** Message lu par l'élève, selon ce qui manque */
 export const REDUCED_FRACTION_FEEDBACK = {
-	signInDenominator: 'Écris le signe moins devant la fraction.',
+	misplacedSign: 'Écris le signe moins devant la fraction.',
 	decimal: 'Écris le résultat sous forme de fraction.',
 	fraction: EXACT_REDUCED_FEEDBACK.fraction,
 	calculation: EXACT_REDUCED_FEEDBACK.calculation
@@ -81,6 +81,8 @@ function analyzeFraction(
 	const numerator = signedIntegerMagnitude(division.numerator);
 	const denominator = signedIntegerMagnitude(division.denominator);
 	if (numerator === null || denominator === null) return { kind: 'calculation' };
+	// `12 ÷ 5`, `12 : 5` : une division à faire, pas une fraction (David, 2026-12-02)
+	if (division.displayStyle === 'ratio') return { kind: 'calculation' };
 	const signs =
 		Number(signedOutside) +
 		Number(isNegative(division.numerator)) +
@@ -88,7 +90,12 @@ function analyzeFraction(
 	if (signs > 1) return { kind: 'calculation' };
 	if (denominator === 1n) return { kind: 'calculation' };
 	if (gcd(numerator, denominator) !== 1n) return { kind: 'fraction' };
-	if (isNegative(division.denominator)) return { kind: 'signInDenominator' };
+	// Signe devant la barre seulement (David, 2026-12-02) : au numérateur ou au dénominateur,
+	// ½ point. `-12/5` écrit en ligne a son signe devant toute l'écriture : juste
+	if (isNegative(division.denominator)) return { kind: 'misplacedSign' };
+	if (isNegative(division.numerator) && division.displayStyle !== 'inline') {
+		return { kind: 'misplacedSign' };
+	}
 	return { kind: 'ok' };
 }
 

@@ -662,8 +662,8 @@ export function requiredFormVerdict(
 	requiredForm: RequiredForm,
 	options: RequiredFormOptions = {}
 ): RequiredFormVerdict {
-	// Ces formes ont leur propre verdict « acceptable » (facteurs non regroupés, signe au
-	// dénominateur) : un seul juge
+	// Ces formes ont leur propre verdict « acceptable » (facteurs non regroupés, signe pas
+	// devant la barre) : un seul juge
 	if (isPrimeFactorForm(requiredForm) || requiredForm === 'reducedFraction') {
 		return judgeRequiredForm(answerLatex, requiredForm, options).verdict;
 	}
@@ -739,8 +739,8 @@ export function judgeRequiredForm(
 			return { verdict: 'violated', feedback: getRequiredFormFeedback(requiredForm, false) };
 		}
 		if (analysis.kind === 'ok') return { verdict: 'ok' };
-		// Signe au dénominateur : juste, mais pas à sa place (½ point, phase 0 du 2026-12-02)
-		const verdict = analysis.kind === 'signInDenominator' ? 'acceptable' : 'violated';
+		// Signe au numérateur ou au dénominateur : juste, mais pas à sa place (½ point, phase 0 du 2026-12-02)
+		const verdict = analysis.kind === 'misplacedSign' ? 'acceptable' : 'violated';
 		return { verdict, feedback: REDUCED_FRACTION_FEEDBACK[analysis.kind] };
 	}
 	if (requiredForm === 'exactNoRadicalDenominator') {

@@ -5,9 +5,11 @@
  * Phase 0 du 2026-12-02 (journal `outil-fraction-signe`, David : « je te suis » sur les quatre
  * propositions) :
  *
- * - nominal : −12/5 avec le signe devant, ou au numérateur, est juste ;
- * - Q1 : signe au numérateur (−12 sur 5) juste ;
- * - Q2 : signe au dénominateur (12 sur −5) → ½ point, « Écris le signe moins devant la fraction. » ;
+ * - nominal : −12/5, signe devant la barre, est juste (`-12/5` en ligne aussi : le signe y est
+ *   devant toute l'écriture) ;
+ * - Q1-Q2 (reprises par David après coup) : signe au numérateur (−12 sur 5) ou au dénominateur
+ *   (12 sur −5) → ½ point, « Écris le signe moins devant la fraction. » ;
+ * - `−12 ÷ 5`, `12 : 5` : une division à faire, refusée (« Il reste un calcul à faire. ») ;
  * - Q3 : réponse entière : `2` juste ; 10/5 « Réduis la fraction. », 2/1 « Il reste un calcul à faire. » ;
  * - Q4 : parenthèses inutiles −(12/5) → ½ point (remarque des parenthèses) ;
  * - refus : le décimal de même valeur (−2,4), « Écris le résultat sous forme de fraction. » ;
@@ -83,18 +85,12 @@ describe('fraction irréductible : schéma', () => {
 // =============================================================================
 
 describe('fraction irréductible : juge de forme', () => {
-	it.each([
-		'-\\frac{12}{5}',
-		'\\frac{-12}{5}',
-		'\\frac{12}{5}',
-		'-12/5',
-		'\\frac{1}{4}',
-		'2',
-		'-2',
-		'0'
-	])('%s : forme respectée', (latex) => {
-		expect(verdict(latex)).toEqual({ verdict: 'ok' });
-	});
+	it.each(['-\\frac{12}{5}', '\\frac{12}{5}', '-12/5', '\\frac{1}{4}', '2', '-2', '0'])(
+		'%s : forme respectée',
+		(latex) => {
+			expect(verdict(latex)).toEqual({ verdict: 'ok' });
+		}
+	);
 
 	it.each(['-2{,}4', '-2.4', '0{,}25', '2{,}0', '3\\times10^{-1}'])(
 		'%s : décimal refusé',
@@ -124,6 +120,9 @@ describe('fraction irréductible : juge de forme', () => {
 		'\\frac{1{,}2}{0{,}5}',
 		'\\frac{12}{5}\\times1',
 		'-0',
+		'-12\\div5',
+		'12\\div5',
+		'12:5',
 		'\\frac{0}{5}',
 		'10^{3}',
 		'1{,}2\\times10^{3}'
@@ -134,10 +133,10 @@ describe('fraction irréductible : juge de forme', () => {
 		});
 	});
 
-	it('12 sur −5 : ½ point, signe à écrire devant', () => {
-		expect(verdict('\\frac{12}{-5}')).toEqual({
+	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}'])('%s : ½ point, signe à écrire devant', (latex) => {
+		expect(verdict(latex)).toEqual({
 			verdict: 'acceptable',
-			feedback: REDUCED_FRACTION_FEEDBACK.signInDenominator
+			feedback: REDUCED_FRACTION_FEEDBACK.misplacedSign
 		});
 	});
 
@@ -159,7 +158,7 @@ describe('fraction irréductible : juge de forme', () => {
 // =============================================================================
 
 describe('fraction irréductible : case', () => {
-	it.each(['-\\frac{12}{5}', '\\frac{-12}{5}', '-12/5'])('%s : juste', (latex) => {
+	it.each(['-\\frac{12}{5}', '-12/5'])('%s : juste', (latex) => {
 		expect(judge(NEGATIVE_CASE, latex)).toMatchObject({ isCorrect: true, status: 'correct' });
 	});
 
@@ -175,11 +174,14 @@ describe('fraction irréductible : case', () => {
 		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.fraction);
 	});
 
-	it('12 sur −5 : ½ point, avec le message du signe', () => {
-		const r = judge(NEGATIVE_CASE, '\\frac{12}{-5}');
-		expect(r.status).toBe('unoptimal_form');
-		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.signInDenominator);
-	});
+	it.each(['\\frac{12}{-5}', '\\frac{-12}{5}'])(
+		'%s : ½ point, avec le message du signe',
+		(latex) => {
+			const r = judge(NEGATIVE_CASE, latex);
+			expect(r.status).toBe('unoptimal_form');
+			expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.misplacedSign);
+		}
+	);
 
 	it('−(12/5) : ½ point, parenthèses inutiles', () => {
 		const r = judge(NEGATIVE_CASE, '-\\left(\\frac{12}{5}\\right)');
@@ -205,7 +207,7 @@ describe('fraction irréductible : case', () => {
 		const answers = ['\\frac{12}{-5}', '\\frac{1}{3}'];
 		const r = validateAnswer(answers, instance, answers);
 		expect(r.status).toBe('unoptimal_form');
-		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.signInDenominator);
+		expect(r.feedback).toContain(REDUCED_FRACTION_FEEDBACK.misplacedSign);
 	});
 
 	it('réponse entière : 2 juste', () => {

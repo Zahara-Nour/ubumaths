@@ -1,7 +1,7 @@
 ---
 title: Lot d'outils fraction-signe (outil n° 113)
 date: 2026-12-02
-status: outil 113 codé, question ÷ en attente
+status: outil 113 codé, décisions prises, PR à ouvrir
 ---
 
 # Lot `fraction-signe`
@@ -11,8 +11,8 @@ status: outil 113 codé, question ÷ en attente
 _Mis à jour le 2026-12-02, outil 113 codé, avant la PR._
 
 - **État** : outil 113 codé et relu (3 commits sur la branche, non poussés), tests verts, typecheck 0
-- **Prochaine action** : réponse de David sur `÷` / `:` (§ 2), puis push + PR + `pnpm pr:merger`
-- **En attente de David** : `-12 ÷ 5` et `12 : 5` justes ou refusés pour cette forme ?
+- **Prochaine action** : push + PR + `pnpm pr:merger`, puis ligne 113 au § 4 d'`outils-manquants.md` et clôture du lot
+- **En attente de David** : rien
 - **Pièges en cours** : la remarque cosmétique `reducedFractions` donnait ½ point à −12 au numérateur → coupée pour cette forme
 - **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `feat/outil-fraction-signe` ; serveur de dev sur 5176
 
@@ -58,3 +58,10 @@ Q2 signe au dénominateur ½ point, Q3 entier juste / n sur 1 refusé, Q4 parent
   garder `-12/5`.
 - Écran : `pnpm voir` s'arrête à l'écran d'accès administration, Claude dans Chrome a lâché ; ligne
   dans `verifications-manuelles.md` pour la liste de l'éditeur.
+
+Réponse de David (2026-12-02), après la revue :
+
+- « "−12/5, ou −12 au numérateur" devrait avoir le même traitement que "12 sur -5" » → signe juste
+  devant la barre seulement ; au numérateur ½ point (Q1 révisée). `-12/5` tapé en ligne reste juste :
+  le parseur met le signe sur 12, mais à l'écran il est devant toute l'écriture (mon choix, à dire).
+- `÷` / `:` : « je suis d'accord » → refusés, « Il reste un calcul à faire. ».
