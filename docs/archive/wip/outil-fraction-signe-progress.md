@@ -1,20 +1,17 @@
 ---
 title: Lot d'outils fraction-signe (outil n° 113)
 date: 2026-12-02
-status: outil 113 livré (#3595), exception en ligne retirée
+status: lot clos le 2026-12-02 (#3595, #3598)
 ---
 
 # Lot `fraction-signe`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3595._
+_Mis à jour le 2026-12-02, après #3598. Lot clos, journal archivé._
 
-- **État** : outil 113 livré (#3595) ; petite PR qui retire l'exception `-12/5` en ligne (branche `fix/outil-fraction-signe-en-ligne`)
-- **Prochaine action** : merger cette PR, puis ligne 113 au § 4 d'`outils-manquants.md`, lot `fait`, journal archivé
-- **En attente de David** : rien
-- **Pièges en cours** : aucun
-- **Worktree / branche** : `../ubumaths-wt-outil-fraction-signe`, `fix/outil-fraction-signe-en-ligne`
+- **État** : outil 113 livré (#3595, #3598), lot `fraction-signe` fait · **Prochaine action** : aucune
+- **En attente de David** : rien · **Reste hors lot** : basculer 2-249 v8 et 5-047 v6 sur `reducedFraction`
 
 ## 1. Outil 113 : fraction irréductible, signe devant, décimal refusé (2026-12-02)
 
@@ -73,3 +70,5 @@ Réponse de David (2026-12-02), après la revue :
   de maths fait une fraction empilée de `/` (le signe tapé avant reste devant la barre). L'exception
   « `-12/5` en ligne juste » ne servait à rien ; David : « oui » pour la retirer. `-12/5` en ligne
   (signe lu sur 12) a maintenant ½ point, comme le signe au numérateur.
+
+- #3598 mergée le 2026-12-02. Lot clos : ligne 113 au § 4 d'`outils-manquants.md`, `fait` dans `outils-lots.md`.

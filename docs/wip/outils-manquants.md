@@ -19,9 +19,8 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                                                                                                                                         | Points                                              | Où c'est écrit                                                                                                                                            | État                                                |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| 113 | **Fraction irréductible de signe tiré, décimal refusé** : un motif de forme (`requiredForm.pattern`) ne gère qu'un signe (`-(7/5)` ou `7/5`), `{{if:…}}` n'y est pas résolu, et `exactReduced` accepte le décimal de même valeur (−2,4 pour −12/5). Il manque une forme « fraction irréductible, signe devant » qui refuse le décimal | 2de, repère (2-249 a692569a v8 ; 5-047 d4f38d30 v6) | revue du lot `automatismes-lycee-geometrie` ([journal archivé](../archive/wip/automatismes-lycee-geometrie/automatismes-lycee-geometrie-progress.md) § 6) | À faire ; en attendant, le décimal est compté juste |
+| #   | Outil / geste | Points | Où c'est écrit | État |
+| --- | ------------- | ------ | -------------- | ---- |
 
 ## 2. Transformations géométriques
 
@@ -71,6 +70,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Fraction irréductible, décimal refusé (ancien n° 113 : forme exigée `reducedFraction`, éditeur « Fraction irréductible (−12/5 ; décimal refusé) » ; signe devant la barre juste, au numérateur ou au dénominateur ½ point ; décimal de même valeur refusé ; fraction à réduire, `÷`, `:`, n/1 refusés ; entier seul juste) — #3595, #3598, 2026-12-02, lot `fraction-signe`. Débouchés : 2-249 a692569a v8, 5-047 d4f38d30 v6 (bascule à faire par migration de contenu).
 
 Nombres des abscisses sous le cadre (ancien n° 116 : ` ```courbe ` avec `données:`, quand l'axe des abscisses coupe le cadre, ses nombres s'écrivent sous le cadre, l'axe reste à y = 0 ; automatique, sans mot ; courbes de fonctions inchangées) — #3597, 2026-12-02, lot `courbe-axes`. Débouché : 2de évolutions 2-367.
 
