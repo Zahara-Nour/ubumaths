@@ -5,12 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 27._
+_Mis à jour le 2026-12-02, après la décision 28._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-sept choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Vingt-huit choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : touche de validation (« = » ou ↵), fonctions secondaires, rapprochement avec le clavier des réponses de la question, clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; la suite du n° 11 (**clavier virtuel**, organisation tranchée par la décision 27) : fonctions secondaires, rapprochement avec le clavier des réponses de la question, clavier dessiné sur ordinateur ; puis les trois questions laissées par `registre-reference`. Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
@@ -250,6 +250,12 @@ l'Atelier, pour des maths bien écrites.
     de 40 px, historique écrasé, pas de place pour les commandes) ; onglets façon Atelier (touches de
     36 px de large, chiffres qui disparaissent). Le contenu exact des blocs reste à ajuster avec les
     questions suivantes du n° 11.
+28. **La touche qui calcule : ↵ partout** (« a », 2026-12-02), au collège comme au lycée, comme
+    Entrée au clavier de l'ordinateur. Le signe « = » est une touche ordinaire : bloc de Résoudre
+    et de Fonctions, « Outils › Comparer » en Calculs ; une commande prise dans « Outils » apporte
+    son « = » (`résoudre ▢ = ▢`). Écartés : une grosse touche « = » qui calcule (deux touches « = »
+    aux rôles différents, le piège de la décision 12) ; « = » au collège et ↵ au lycée (la touche
+    changerait en 2de).
 
 ## Choix à faire (un par un, avec David)
 
@@ -274,7 +280,7 @@ l'Atelier, pour des maths bien écrites.
    prof (données d'élèves, RGPD) ?
 10. ~~Le tracé~~ → décision 26. Ancien texte :
     **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
-11. **Le clavier virtuel** — organisation → décision 27 ; restent validation, fonctions secondaires,
+11. **Le clavier virtuel** — organisation → décision 27 ; validation → décision 28 ; restent fonctions secondaires,
     clavier des réponses, ordinateur. (Demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
