@@ -136,7 +136,7 @@
 	}
 </script>
 
-<div class="viewport-controls flex gap-2">
+<div class="viewport-controls flex gap-1 sm:gap-2">
 	{#if !collapsed}
 		<Button
 			variant="outline"

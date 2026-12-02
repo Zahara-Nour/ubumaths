@@ -905,3 +905,17 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
   `fitViewport` de `geometry-core` (cadre sur des points) n'a pas servi : il ne sait pas écarter
   un pôle.
 - Tests : 13 unitaires, 6 de composant (3 vérifiés rouges sur l'ancien `GraphSVG`).
+- **Banc** (K5-N2) : `/dev/banc-trace`, six cas de `banc-trace.ts` (sin(1/x), ln x près de 0,
+  √x au bord, x sin x sur [−100 ; 100], tan x, morceaux) tracés en direct à côté des captures
+  du simulateur NumWorks (`scripts/banc-trace-numworks.ts` → `static/dev/banc-trace/`, même
+  fenêtre imposée par le menu Axes). Simulateur recompilé ce jour (binaire dans
+  `extern/numworks-epsilon/epsilon/output/…`, pas `output/…` comme le disait la mémoire).
+- **Vu sur le banc** : tracé fidèle partout (ln descend au bas du cadre, √x touche l'origine,
+  tan x sans barre entre branches, x sin x touche ses enveloppes, saut avec rond creux). Seul
+  défaut : sur une courbe dense (tan x : six étiquettes d'asymptotes ; x sin x et sin(1/x) : des
+  dizaines de zéros et extremums marqués), les marques de l'analyse couvrent les courbes →
+  écart du registre, question à David (plafonner ?).
+- **Vu à l'écran** : Chromium tactile (Pixel 7, événements tactiles CDP) sur
+  `/grapheur?f=x^2-40` : écart des doigts ×4 → fenêtre de ±10 à ±2,5 ; « Ajuster » ensuite →
+  y de −40 à −34 sur ces abscisses ; aucune erreur de console. iPhone SE (375 px) : la barre à
+  huit boutons débordait de quelques pixels → espaces resserrés sous 640 px.
