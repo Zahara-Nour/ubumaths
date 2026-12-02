@@ -5,21 +5,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, K3 écrite (branche `feat/calculatrice-k3`), avant la PR._
+_Mis à jour le 2026-12-02, après #3614 (K3 mergée)._
 
-- **État** : K0, K1, Q10 / Q11, K2 mergées ; **K3 écrite** (calculatrice dans un modèle de
-  question : case du prof, bouton sous l'énoncé, panneau à droite, plein écran + barre repliée,
-  copie exacte / approchée, Ctrl + K). Case et bouton MASQUÉS en prod (`question-open.ts`,
-  Q2). Détail : § « K3 — écriture ».
-- **Prochaine action** : PR de K3 ouverte, revues faites et corrigées → merge à la CI verte ;
-  ensuite K4 (Hasard) ou K5 (tracé), au choix de David.
+- **État** : K0 (#3605), K1 (#3606), Q10 / Q11 (#3608), K2 (#3611) et **K3 (#3614)** mergées :
+  calculatrice dans un modèle de question (case du prof, bouton sous l'énoncé, panneau à droite,
+  plein écran + barre repliée, copie exacte / approchée, Ctrl + K, évaluation notée comprise).
+  Case, bouton et page `/nouvelle-calculatrice` MASQUÉS en prod (aucun `deploy:prod` demandé).
+  Détail : § « K3 — écriture ».
+- **Prochaine action** : K4 (Hasard, collège) ou K5 (tracé amélioré), au choix de David ;
+  worktree neuf `ubumaths-wt-calculatrice-k<n>`, tests d'abord.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3) au prochain serveur de test ; téléphone à l'horizontale : cas non décidé.
+  barre repliée de K3) au prochain serveur de test ; téléphone à l'horizontale : cas non décidé ;
+  choix K4 / K5.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
-  partagé avec l'Atelier. L'aperçu du prof regénère son instance au chargement : un clic trop
-  tôt sur « Calculatrice » est perdu (la carte est refaite), pas un défaut de K3. WebKit de
-  Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k3` · `feat/calculatrice-k3`.
+  partagé avec l'Atelier. L'aperçu du prof regénère son instance au chargement (carte refaite).
+  WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+- **Worktree / branche** : aucun (celui de #3614 retiré par `pr:merger`).
 
 ---
 
