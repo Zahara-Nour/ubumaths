@@ -253,6 +253,28 @@ describe('K1-L2 — pas de définitions', () => {
 		expect(shown(run('a=5', 'lycee'))).toMatch(/^REFUS .*pas encore/);
 		expect(shown(run('f\\left(x\\right)=2x', 'lycee'))).toMatch(/^REFUS .*pas encore/);
 	});
+
+	// Après C5 de `registre-reference` (#3613) : décision de David, 2026-12-02
+	const NAMES =
+		'REFUS Les variables, les fonctions et les suites ne sont pas encore dans cette calculatrice.';
+
+	it('une suite définie par récurrence → la phrase, jamais l’écho de la ligne', () => {
+		expect(shown(run('u(n+1)=2u(n)+1', 'lycee'))).toBe(NAMES);
+		expect(shown(run('u_{n+1}=2u_n', 'lycee'))).toBe(NAMES);
+		expect(shown(run('u\\left(n+1\\right)=2u\\left(n\\right)+1', 'lycee'))).toBe(NAMES);
+	});
+
+	it('un premier terme (u(0) = 3) → refusé, pas « faux »', () => {
+		expect(shown(run('u(0)=3', 'lycee'))).toBe(NAMES);
+		expect(shown(run('u\\left(0\\right)=3', 'lycee'))).toBe(NAMES);
+		expect(shown(run('u_0=3', 'lycee'))).toBe(NAMES);
+		expect(shown(run('f(2)=5', 'college'))).toBe(NAMES);
+	});
+
+	it('les comparaisons de nombres restent jugées ; une fonction connue aussi', () => {
+		expect(shown(run('2+3=5', 'college'))).not.toMatch(/^REFUS/);
+		expect(shown(run('\\cos(0)=1', 'lycee'))).not.toMatch(/^REFUS/);
+	});
 });
 
 describe('K1-E1 — les refus', () => {
