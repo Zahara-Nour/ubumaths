@@ -5,21 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, phase 0 écrite, en attente de David._
+_Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
 
 - **État** : 32 décisions prises ; **phase 0 écrite** (§ « Phase 0 », découpage K1 à K12,
   comportements de K1 à K6) ; rien n'est codé.
-- **Prochaine action** : après la réponse de David, ranger ses réponses sous la phase 0, puis
-  (si Q1 = a) K1 dans un worktree `ubumaths-wt-calculatrice` depuis `origin/main`, tests d'abord.
-- **En attente de David** : Q1 (commencer K1 à K6 maintenant), Q2 (page masquée en prod pendant
-  la construction), Q3 et Q4 tranchées — § « Phase 0 › Questions à David ».
+- **Prochaine action** : K1 (coquille + Calculs sans noms) dans le worktree
+  `ubumaths-wt-calculatrice`, branche `feat/calculatrice-k1`, tests d'abord.
+- **En attente de David** : rien (phase 0 validée, Q1 à Q4 tranchées) — § « Phase 0 › Questions à David ».
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
   des objets se transmet à cette session (son journal, § « Message de la session calc »).
   Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
   `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k1`.
 
 ---
 
@@ -474,7 +473,7 @@ dépend.
   publique, comme une vraie calculatrice qu'on garde dans son sac (reco : décision 9, « elle
   rouvre là où l'élève l'a laissée ») ; (b) non : une calculatrice neuve à chaque question.
 
-### Réponses de David (2026-12-02, en partie)
+### Réponses de David (2026-12-02)
 
 - **Q3** : « c'est l'auteur du modèle qui décide si on peut utiliser la calculatrice » → le bouton
   suit le modèle partout où il apparaît (cartes flash comprises), sans autre condition ; la copie
@@ -484,7 +483,8 @@ dépend.
   **Q4 bis** (« ok pour tes nouvelles recommandations ») : chaque question a sa calculatrice
   neuve ; rien ne passe d'une question à la suivante (un `f` laissé fausserait la suivante).
   L'état d'une question reste le temps qu'on y est (la barre repliée la rouvre telle quelle).
-- Q1, Q2 : sans réponse.
+- **Q1** et **Q2** (« oui aux deux ») : K1 à K6 commencent tout de suite ; page `/calculatrice`
+  et case du prof masquées en prod jusqu'à ce que David les ouvre après essai.
 
 ## Choix à faire (un par un, avec David)
 
