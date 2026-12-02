@@ -71,28 +71,28 @@ const MAX_SQUARE_FACTOR_ROOT = 10_000n;
 // =============================================================================
 
 /** Parenthèses retirées (le regroupement est porté par l'arbre) */
-function unwrap(node: MathNode): MathNode {
+export function unwrap(node: MathNode): MathNode {
 	return node.type === 'delimiter' && node.delimiters === 'parentheses'
 		? unwrap(node.content)
 		: node;
 }
 
 /** Entier positif porté par un littéral (`4`), sinon `null` */
-function positiveInteger(node: MathNode): bigint | null {
+export function positiveInteger(node: MathNode): bigint | null {
 	const n = unwrap(node);
 	if (!isNumber(n) || !/^\d+$/.test(n.value)) return null;
 	const value = BigInt(n.value);
 	return value > 0n ? value : null;
 }
 
-function gcd(a: bigint, b: bigint): bigint {
+export function gcd(a: bigint, b: bigint): bigint {
 	let [x, y] = [a < 0n ? -a : a, b < 0n ? -b : b];
 	while (y !== 0n) [x, y] = [y, x % y];
 	return x;
 }
 
 /** Entier positif, ou son opposé (`−5`) : la valeur absolue, sinon `null` */
-function signedIntegerMagnitude(node: MathNode): bigint | null {
+export function signedIntegerMagnitude(node: MathNode): bigint | null {
 	const n = unwrap(node);
 	return n.type === 'opposite' ? positiveInteger(n.operand) : positiveInteger(n);
 }
@@ -118,7 +118,7 @@ function isRationalLiteral(node: MathNode): boolean {
  * Puissance de 10 d'exposant entier autre que 0 et 1 (`10^{-3}`, `10^{6}`) : écriture exacte
  * usuelle, gardée telle quelle (décision de David du 2026-11-29). `2^{10}`, `3^{-1}` ne le sont pas.
  */
-function isPowerOfTen(node: MathNode): boolean {
+export function isPowerOfTen(node: MathNode): boolean {
 	const n = unwrap(node);
 	if (n.type !== 'superscript') return false;
 	const base = unwrap(n.base);
@@ -140,7 +140,7 @@ function isScientificMantissa(node: MathNode): boolean {
  * (`3 \times 10^{-3}`, `-2,5 \times 10^{6}`). `12 \times 10^3`, `0,5 \times 10^{-3}`, `1 \times 10^3`
  * n'en sont pas : un calcul reste à faire.
  */
-function isScientificNotation(node: MathNode): boolean {
+export function isScientificNotation(node: MathNode): boolean {
 	const n = unwrap(node);
 	if (n.type !== 'multiplication') return false;
 	const factors = flattenProductShallow(n).map(({ factor }) => factor);

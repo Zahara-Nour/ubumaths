@@ -6,6 +6,8 @@ export const REQUIRED_FORM_OPTIONS = [
 	{ value: 'sum', label: 'Somme' },
 	{ value: 'additionOnly', label: 'Somme sans soustraction' },
 	{ value: 'fraction', label: 'Fraction' },
+	// Fraction irréductible, décimal refusé (outils-manquants n° 113)
+	{ value: 'reducedFraction', label: 'Fraction irréductible (−12/5 ; décimal refusé)' },
 	{ value: 'power', label: 'Puissance' },
 	// Formes d'une équation (case « équation » : droite, cercle)
 	{ value: 'reduite', label: 'Équation réduite (y = mx + p)' },

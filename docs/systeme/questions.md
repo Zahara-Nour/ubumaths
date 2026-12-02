@@ -1862,7 +1862,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    la carte le dit (`numberAfterFactorFeedback` : « Nombre « 4 » écrit après un facteur : écris le
    nombre devant, ou mets un signe × entre les deux. »), en ordre fixé (`validateSingleBlank`)
    comme en ordre libre ; le verdict reste faux (écart E76).
-4. **`requiredForm`** : `product`, `sum`, `additionOnly`, `fraction`, `power`, formes d'équation,
+4. **`requiredForm`** : `product`, `sum`, `additionOnly`, `fraction`, `reducedFraction`, `power`, formes d'équation,
    formes complexes (`exponentielle`, `algebrique`), produit de facteurs premiers, écriture exacte réduite (`exactReduced`, `exactNoRadicalDenominator`), ou motif `{ pattern, acceptable?, message? }`
    (motifs `mathAST/pattern`). Violée → `bad_form` ; forme `acceptable` → `unoptimal_form`.
    `message` (outils-manquants n° 75, motif seulement, 500 caractères au plus) : la phrase que
@@ -1905,6 +1905,20 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    refusées (calcul). Exposant entier au-delà de 1000 : refusé sans calcul (`exactRational` y
    coûterait des secondes). `1/√2` reste juste (rationaliser = forme suivante). Pas de `message`
    d'auteur. Décisions de David du 2026-11-29 (journal `outil-ecritures-exactes`).
+   **Fraction irréductible** (outils-manquants n° 113, `reduced-fraction-form.ts`,
+   `reducedFraction`, éditeur « Fraction irréductible (−12/5 ; décimal refusé) ») : fraction
+   irréductible d'entiers, signe devant la barre, ou entier seul (`analyzeReducedFraction`). Attendu
+   −12/5 : `-\frac{12}{5}` et `-12/5` (en ligne, le signe est devant toute l'écriture) justes ;
+   signe au numérateur (`\frac{-12}{5}`) ou au dénominateur (`\frac{12}{-5}`) ½ point (« Écris le
+   signe moins devant la fraction. ») ; décimal de même valeur (`−2,4`, `3 × 10^{-1}`) refusé
+   (« Écris le résultat sous forme de fraction. ») ; `−24/10`, `10/5` → « Réduis la fraction. » ;
+   `12 ÷ 5`, `12 : 5` (une division à faire), `2/1`, `−0`, `0/5`, entier écrit en puissance de 10
+   (`10^3`, `1,2 × 10^3`), deux signes moins, somme, fraction de décimaux → « Il reste un calcul à
+   faire. ». Parenthèses inutiles `−(12/5)` : ½ point par la remarque cosmétique ; la remarque
+   « fractions réduites » est coupée pour une telle case (`requiredFormCosmetics`) : elle disait
+   « La fraction peut être simplifiée. » du signe au numérateur, à la place du message de la forme.
+   Saisie illisible : « La réponse doit être écrite sous forme de fraction irréductible. ». Pas de
+   `message` d'auteur. Décisions de David du 2026-12-02 (journal `outil-fraction-signe`).
    **Sans racine au dénominateur** (outils-manquants n° 77, `exactNoRadicalDenominator`, éditeur
    « Toute écriture exacte réduite, sans racine au dénominateur ») : la forme précédente, plus
    aucune racine (carrée ou d'indice n) sous une barre de fraction, à quelque profondeur que ce soit
