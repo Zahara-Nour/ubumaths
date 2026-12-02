@@ -11,11 +11,11 @@ _Mis à jour le 2026-12-02, après #3606 (K1 mergée)._
   Calculs sans noms, état dans le navigateur, doc `docs/systeme/calculatrice.md`. Page
   PROVISOIRE `/nouvelle-calculatrice`, 404 en prod (aucun `deploy:prod` demandé). Détail et revue :
   § « K1 — écriture ».
-- **Prochaine action** : **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
+- **Prochaine action** : d'abord la petite PR de § « Q10 tranchée » (commandes factoriser /
+  développer / simplifier et définitions « pas encore » au collège), puis **K2** (clavier virtuel et téléphone, décisions 6, 8, 27 à 31 ;
   comportements K2-N1 à K2-E1), worktree neuf `ubumaths-wt-calculatrice-k2` depuis `origin/main`,
   tests d'abord. Le clavier de l'Atelier (touche `log`) s'ouvre encore au téléphone.
-- **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q10 (lettres
-  et unités au collège), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
+- **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
   Q8 étendue aux cos / sin / tan directs en degrés à confirmer (§ « K1 — écriture »).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Nouvelle page publique =
   ligne dans `src/lib/seo/sitemap-pages.ts` (CI rouge sinon). Pour K7 : fonction de
@@ -642,6 +642,23 @@ rad`) ; `cot`, `sec` en degrés ; un commentaire.
   refus et le champ se vide ; l'élève la reprend en touchant la ligne ou par ↑. (a) Garder la
   saisie dans le champ après un refus, le refus affiché dessous — reco, on corrige sans retaper ;
   (b) comme aujourd'hui.
+
+### Q10 tranchée, décisions 13 et 22 révisées (David, 2026-12-02)
+
+Question de David : « pourquoi refuser les variables et les fonctions au collège ? Les fonctions
+font partie du programme de 3e. Le calcul littéral est commencé dès la 5e. » La décision 13 n'en
+donnait aucune raison écrite, et la reco (a) de Q10 (« la calculatrice ferait l'exercice ») était
+l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ouvre aussi au collège ».
+
+- **Q10 → (b)** : les lettres d'un calcul passent au collège, le registre répond (`3x + 2x` → `5x`).
+- **Décision 13 révisée** : variables et fonctions nommées dans les **deux** préréglages, faites en
+  K7 pour les deux (la Fonctions du collège, décision 11, en a besoin). D'ici K7, au collège comme
+  au lycée, `a = 5` → « pas encore » (et non plus « pas de variables au collège »).
+- **Décision 22 révisée** : `factoriser`, `développer`, `simplifier` aussi au collège. `dériver`,
+  `limite`, `domaine`, `réciproque` restent au lycée (hors programme au collège : allègement,
+  décision 10).
+- **À coder** (petite PR, avant ou avec K2) : `presets.ts` (commandes du collège), `calculs.ts`
+  (message des définitions), leurs tests (K1-L1, K1-L2, aide), `docs/systeme/calculatrice.md`.
 
 ## Choix à faire (un par un, avec David)
 
