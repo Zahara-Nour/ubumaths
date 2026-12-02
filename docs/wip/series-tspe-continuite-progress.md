@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, brouillons créés en prod, migration de rangement en PR._
+_Mis à jour le 2026-12-02, après #3617._
 
-- **État** : 34 brouillons T_SPE créés en prod par David (ids commités) ; migration de rangement `20261202215447_questions_tspe_series_continuite_rangement_tags.sql` générée, test d'intégration vert.
-- **Prochaine action** : `security-auditor`, CI verte, `check:migrations --pr`, merge, `db:migrate` (4 conditions), vérifier en prod ; puis relecture dans `/dev/modeles`.
-- **En attente de David** : rien avant la relecture.
+- **État** : 34 brouillons T_SPE en prod (ids commités) ; #3617 mergée (JSON + migration de rangement `20261202215447`) ; `security-auditor` sans finding bloquant ; CI verte.
+- **Prochaine action** : après le `db:migrate`, vérifier en prod (34 rangés, 34 tags, brouillons), puis relecture dans `/dev/modeles` (`?point=TSPE-425` etc.), puis `publier-lot`, puis fichier des séries `scripts/series/chapitres/T_SPE-continuite.json` (nouveau worktree).
+- **En attente de David** : `! pnpm db:migrate` depuis le dépôt principal (seule migration en attente : la nôtre ; refusé à Claude, écriture en prod).
 - **Pièges en cours** : modèle de chapitre sans chapitre de classe lié. f(x + y) = f(x) + f(y) exclu des séries (1c4204c4 non touché).
-- **Worktree / branche** : `../ubumaths-wt-series-tspe-continuite`, `feat/series-tspe-continuite`.
+- **Worktree / branche** : aucun (retiré au merge) ; le prochain pour le fichier des séries.
 
 ## Chapitre (prod, lecture seule, 2026-12-02)
 
@@ -172,3 +172,4 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
   composition publiée en page à cocher.
 - 2026-12-02 : phase 0 validée ; 34 modèles écrits, simulés, essayés en local.
 - 2026-12-02 : David a créé les 34 brouillons en prod (vérifié : 34 `draft`, `T_SPE`) ; migration de rangement générée, test d'intégration vert.
+- 2026-12-02 : #3617 mergée (34 modèles + migration de rangement) ; `db:migrate` à lancer par David.
