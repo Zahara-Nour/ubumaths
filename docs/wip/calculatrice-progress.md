@@ -5,24 +5,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 32 et « pas d'autres choix » de David._
+_Mis à jour le 2026-12-02, phase 0 écrite, en attente de David._
 
-- **État** : **choix de conception terminés** (32 décisions, § Décisions ; plus aucun choix ouvert) ;
-  phase 0 pas encore écrite, rien n'est codé.
-- **Prochaine action** : **écrire la phase 0** (David, 2026-12-02 : « pas d'autres choix ») :
-  comportements en français (nominal / limite / erreur) par application et par écran, découpage en
-  PR, ordre face à `registre-reference`, puis ATTENDRE sa validation. Lu pour l'ordre : son journal,
-  § « Étape C — découpage fin » (C2 à C9 à venir ; C8 = statistiques, lois, `.tabuler` ; après C7,
-  l'essentiel de l'étape D est fait). À poser à David : attendre la fin de D, ou commencer tout de
-  suite ce qui n'en dépend pas (écrans, clavier, Hasard, Calculs de base, améliorations du tracé
-  de la décision 26). Existent déjà : `src/lib/object-memory/object-memory.ts` (mémoire seule),
-  `NaturalField.svelte`, `GraphSVG.svelte`, simulations dans `atelier/calcul.ts` (`SIMULATIONS`).
-  Maquettes : https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF (clavier : rangées « Clavier
-  virtuel » et « Ordinateur »).
-- **En attente de David** : rien.
-- **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
-  la session `registre-reference` (elle le note dans son journal, § « Message de la session
-  « calc » »). Décisions 15 à 20 vérifiées dans son journal le 2026-12-02 (messages 1 à 8). Décisions 22 et 32 notées par elle le 2026-12-02 (neuvième message) ; le besoin de la décision 32 (savoir avant de ranger qu'une ligne redéfinit un nom) est inscrit pour sa PR C2. Son étape C compte neuf PR (C1 mergée, #3600) ; statistiques, lois et `.tabuler` = C8.
+- **État** : 32 décisions prises ; **phase 0 écrite** (§ « Phase 0 », découpage K1 à K12,
+  comportements de K1 à K6) ; rien n'est codé.
+- **Prochaine action** : après la réponse de David, ranger ses réponses sous la phase 0, puis
+  (si Q1 = a) K1 dans un worktree `ubumaths-wt-calculatrice` depuis `origin/main`, tests d'abord.
+- **En attente de David** : Q1 (commencer K1 à K6 maintenant), Q2 (page masquée en prod pendant
+  la construction), Q3 (où apparaît le bouton), Q4 (une mémoire par préréglage pour toutes les
+  questions) — § « Phase 0 › Questions à David ».
+- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
+  de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
+  registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
+  des objets se transmet à cette session (son journal, § « Message de la session calc »).
+  Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
+  `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **Worktree / branche** : aucun.
 
 ---
@@ -288,6 +285,195 @@ l'Atelier, pour des maths bien écrites.
     ligne `f(x) = …` (`f(x) = x` peut aussi être une équation). Écartés : la redéfinition muette
     de l'Atelier (l'élève perd sa fonction et ses calculs suivants sont faux) ; redéfinir puis
     prévenir avec « Annuler ».
+
+## Phase 0 (2026-12-02, À VALIDER par David)
+
+Écrite d'après les décisions 1 à 32 et le découpage de l'étape C de `registre-reference` (son
+journal, § « Étape C — découpage fin »). Lu dans le code : `object-memory.ts` (rangement prêté
+`ObjectStore`, `plainStore`), `natural-input.ts`, `NaturalField.svelte`, `GraphSVG.svelte`,
+`viewport.ts`, le type `QuestionTemplate` (`questions/types.ts`), la colonne `options` (jsonb)
+de `question_templates`, les commandes du registre (`mathAST/cli/commands/`).
+
+### Ce qui dépend du registre, ce qui n'en dépend pas
+
+| Partie de la calculatrice                                                     | A besoin de                                                                   |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Coquille, écrans, clavier, page publique, réglage dans un modèle, copie       | rien                                                                          |
+| Calculs **sans noms** (`√34`, `3/4 + 1/6`, `cos(60°)`, `résoudre x² = 4`)     | rien : le registre répond déjà sans contexte (`execute(ligne, contexte)`, C1) |
+| Hasard (tirages, simulations)                                                 | rien : le tirage reste à la calculatrice (décision 17)                        |
+| Tracé amélioré (zoom à deux doigts, « Ajuster », banc NumWorks)               | rien : moteur commun du grapheur                                              |
+| Division euclidienne, facteurs premiers (Calculs collège)                     | **deux commandes neuves au registre** (aucune n'existe ; sans mémoire)        |
+| Variables et fonctions nommées dans Calculs, `f(x) = …` qui demande (déc. 32) | **C2** (lecture qui dit « ceci redéfinirait f ») et **C3**                    |
+| Fonctions (courbe de f, image, « Sur la courbe »), Résoudre avec f            | **C3, C4** ; tableau de valeurs : **C8** (`.tabuler`)                         |
+| Suites                                                                        | **C5** (et C8 pour le tableau des termes s'il passe par `.tabuler`)           |
+| Statistiques, Probabilités                                                    | **C8**                                                                        |
+
+La calculatrice ne calcule rien elle-même (D1) : sans la PR de `registre-reference` qui lui
+manque, une partie attend, elle ne se contourne pas par un remplacement de texte maison (c'est ce
+que l'étape C retire de l'Atelier).
+
+### Découpage proposé (une PR = une session)
+
+**Tout de suite (rien n'attend `registre-reference`)**
+
+- **K1 — La coquille et Calculs sans noms.** Moteur commun aux deux préréglages ; page
+  `/calculatrice` (masquée en prod, Q2) ; accueil à tuiles ; ligne de Calculs = saisie de
+  l'Atelier (décision 24) bornée par les décisions 13 et 22 ; exact et approché (14) ; DEG / RAD
+  (23) ; historique, ↑ ↓, « reprendre le calcul » (21) ; état dans le navigateur (25) ; mise en
+  page ordinateur (31). Mémoire des objets : `new ObjectMemory()` avec son tableau, vide pour
+  l'instant (les noms viennent en K7).
+- **K2 — Le clavier virtuel et le téléphone.** Pavé fixe + bloc de l'application + « Outils » +
+  barre fine (27 à 29) ; plein écran au téléphone, tablette verticale / horizontale (6, 8).
+- **K3 — Dans un modèle de question.** Réglage du prof (préréglage + applications, décision 10)
+  rangé dans `options.calculator` (colonne jsonb existante : **pas de migration**) ; bouton
+  « Calculatrice » sous l'énoncé (Q3) ; barre repliée qui montre la dernière ligne ; copie
+  exacte / approchée dans le champ réponse (7) ; panneau à droite et Ctrl + K à l'ordinateur (8).
+- **K4 — Hasard (collège).** Décision 17.
+- **K5 — Le tracé amélioré** (décision 26), dans le moteur commun : zoom à deux doigts et sur un
+  axe, « Ajuster » (`fitViewport`), banc de courbes difficiles face au simulateur NumWorks, chaque
+  défaut inscrit au registre des écarts. Profite aussi à l'Atelier.
+- **K6 — Division euclidienne et facteurs premiers au registre**, puis leurs touches au collège
+  (« ÷ reste », `Outils`). Deux commandes neuves, sans contexte ; prévenir `registre-reference`
+  avant (fichiers voisins des siens).
+
+**Après C4 de `registre-reference`**
+
+- **K7 — Les noms au lycée** : `a = 5`, `f(x) = …`, `f(2)`, la question de la décision 32 ;
+  commandes en mots avec des noms (`résoudre f(x) = 0`).
+- **K8 — Fonctions** (collège allégée et lycée, « Sur la courbe », décision 15), sans le tableau
+  de valeurs s'il attend C8.
+- **K9 — Résoudre** (lycée, décision 20).
+
+**Après C5** : **K10 — Suites** (décision 18). **Après C8** : **K11 — Statistiques** (16),
+**K12 — Probabilités** (19), et le tableau de valeurs de Fonctions et Suites.
+
+**Fin** : ouvrir la page en prod (Q2), doc système `docs/systeme/calculatrice.md`, versement du
+journal.
+
+### Comportements — nominal / limite / erreur
+
+Les numéros suivent les PR. Les exemples sont ceux que les tests rejoueront.
+
+**K1 — Coquille et Calculs**
+
+- **K1-N1** `/calculatrice` → choix Collège / Lycée la première fois, puis l'accueil du préréglage
+  retenu (changeable). Rouvrir la page → même préréglage, même application, même historique.
+- **K1-N2** Collège : `3/4 + 1/6` ↵ → `11/12 ≈ 0,9166667` ; `2 + 3` → `5` seul ; `√34` →
+  `√34 ≈ 5,830952` ; `−2²` → `−4` ; `cos(60)` → `1/2 = 0,5` (degrés, sans réglage).
+- **K1-N3** Lycée : démarre en RAD ; `cos(π/3)` → `1/2 = 0,5` ; touche DEG puis `cos(60)` → même
+  réponse ; `cos(60°)` → `1/2` quel que soit le réglage ; `ln(e²)` → `2`.
+- **K1-N4** Notation scientifique : `0,00002 × 1,25` → `2,5 × 10⁻⁵` ; `2^40` → la valeur exacte
+  et `≈ 1,099512 × 10¹²`.
+- **K1-N5** `Ans + 1` reprend la dernière réponse ; `+3` en début de ligne → refus qui explique
+  (« tape Ans + 3 ou touche la ligne du dessus ») ; ↑ remet la ligne précédente dans la saisie.
+- **K1-N6** Lycée, commandes sans noms : `factoriser x² − 1`, `dériver x ln x`, `limite …` →
+  réponse du registre, mot pour mot ; `derive x ln x` et `dérive` acceptés (`CONJUGATIONS`).
+- **K1-L1** Une commande dont l'application n'est pas encore là (`résoudre`, `stats`…) → refus
+  d'une phrase (« pas dans cette calculatrice ») ; au collège, `factoriser` → même refus.
+- **K1-L2** Collège, `a = 5` ou `f(x) = 2x` → « pas de variables au collège ». Lycée, avant K7 →
+  « pas encore » (provisoire).
+- **K1-L3** Historique borné (100 lignes, la plus ancienne s'en va) ; bouton « Tout effacer ».
+- **K1-L4** `localStorage` refusé ou plein (navigation privée) → la calculatrice marche, ne
+  rouvre pas l'état, sans message d'erreur. Ce qui est relu est vérifié par Zod (données non
+  fiables).
+- **K1-E1** `1/0`, `√(−1)`, `ln(0)` → le refus du registre, mot pour mot ; `log(100)`,
+  `variations …`, `latex …` → refus qui nomme ce qui existe.
+- **K1-E2** Rien ne part vers le serveur : aucun appel réseau pendant un calcul (test).
+
+**K2 — Clavier et téléphone**
+
+- **K2-N1** Téléphone : plein écran, pavé fixe 4 × 6, 12 touches de l'application, « Outils »
+  liste par familles ; toucher une commande insère son modèle à trous (`résoudre ▢ = ▢`) et rend
+  le clavier.
+- **K2-N2** Le clavier de MathLive ne s'ouvre jamais sur la ligne de la calculatrice.
+- **K2-N3** Ordinateur : bloc de 12 touches sous la saisie avec le raccourci en petit (`sqrt`) ;
+  « Pavé » ouvre le clavier entier ; la saisie au clavier physique reste la première.
+- **K2-L1** Petit téléphone (largeur 360 px) : toutes les touches restent ≥ 44 px de haut,
+  historique visible au-dessus (au moins trois lignes).
+- **K2-L2** Rotation de la tablette : passage plein écran ↔ deux colonnes sans perte de saisie.
+- **K2-E1** Aucun appui long, aucune touche « 2nde » (29) : test que le bloc n'en a pas.
+
+**K3 — Dans un modèle de question**
+
+- **K3-N1** Éditeur de modèle : case « Calculatrice » ; cochée → préréglage (Collège / Lycée,
+  proposé d'après les niveaux du modèle) et applications à cocher, toutes cochées au départ.
+- **K3-N2** Élève : bouton « Calculatrice » sous l'énoncé ; une application → elle s'ouvre
+  dedans ; plusieurs → accueil avec celles-là seulement.
+- **K3-N3** Téléphone : « ▾ Question » réduit en barre qui montre la dernière ligne ; toucher la
+  barre la remonte dans l'état laissé. Toucher la valeur → « exacte » / « approchée » → elle va
+  dans le champ réponse où est le curseur.
+- **K3-N4** Ordinateur : panneau fixe à droite, jamais par-dessus ; Ctrl + K ouvre et ferme ;
+  chaque ligne de l'historique copiable dans la réponse.
+- **K3-N5** L'aperçu du prof (éditeur, `/dev/modeles`) montre le bouton, pour essayer.
+- **K3-L1** Aucun champ réponse (QCM, carte de cours) → la copie ne se propose pas, la
+  calculatrice reste.
+- **K3-L2** Le réglage ne cite que des applications existantes ; une application retirée plus
+  tard est ignorée sans casser la question.
+- **K3-L3** Un modèle sans réglage → aucun bouton (toutes les questions en prod aujourd'hui).
+- **K3-E1** `options.calculator` validé par Zod à l'enregistrement (préréglage parmi deux
+  valeurs, applications parmi la liste, tableau borné) ; une valeur fausse en base → pas de
+  calculatrice, la question s'affiche.
+- **K3-E2** La correction et le verso ne montrent pas la calculatrice.
+
+**K4 — Hasard**
+
+- **K4-N1** Entier entre 1 et 6 (raccourci dé), pile ou face ; simuler 1 000 lancers de dé →
+  tableau effectifs / fréquences, total 1 000 ; graphique de la fréquence d'une issue au fil des
+  lancers.
+- **K4-N2** Urne 3 rouges, 2 bleues, 100 tirages → issues « rouge », « bleue ».
+- **K4-L1** n = 10 000 : réponse sans gel (< 1 s sur le téléphone de test) ; n > 100 000 → refus
+  qui dit la borne.
+- **K4-E1** a > b, n nul ou non entier, urne vide → refus d'une phrase. Aucune probabilité
+  théorique affichée.
+
+**K5 — Tracé**
+
+- **K5-N1** Deux doigts écartent → zoom centré entre les doigts ; geste sur un axe → zoom sur cet
+  axe seul. « Ajuster » cadre `x² − 40` sans qu'il faille chercher.
+- **K5-N2** Banc : `sin(1/x)`, `ln x` près de 0, `√x` au bord, `x sin x` sur [−100 ; 100], une
+  fonction par morceaux ; images de notre tracé et du simulateur NumWorks côte à côte, sur une
+  page à regarder ; chaque défaut vu → un écart du registre (pas de correctif dans K5 sans cas
+  réel).
+- **K5-L1** L'Atelier garde ses gestes (molette, boutons, un doigt pour déplacer) : sa suite
+  reste verte.
+
+**K6 — Division euclidienne, facteurs premiers**
+
+- **K6-N1** `17 ÷ reste 5` (touche « ÷ reste ») → `17 = 5 × 3 + 2`, quotient 3, reste 2 ;
+  `360` dans « facteurs premiers » → `2³ × 3² × 5`.
+- **K6-E1** Diviseur nul, nombre non entier ou négatif → refus d'une phrase ; nombre trop grand
+  (> 10¹²) → refus qui dit la borne.
+
+**K7 à K12** : chacun aura sa phase 0 courte au moment venu (les décisions 15 à 20 et 32 en
+donnent déjà l'essentiel) ; elle reprendra la sonde de la PR de `registre-reference` dont il
+dépend.
+
+### Tests, revue, vérification
+
+- Tests d'abord : unités pour la conduite (préréglage → commandes acceptées, habillage exact /
+  approché, état relu par Zod), composants pour les claviers, Playwright téléphone et ordinateur
+  pour l'ouverture, la barre repliée et la copie.
+- Revue : `code-reviewer` (Sonnet) pour K1, K2, K4, K5 ; **K3 avec `security-auditor`** (élèves,
+  stockage dans le navigateur, entrée du prof en base) ; K6 en Opus (mathAST).
+- Rendu vu par la session : `pnpm voir` (iPhone) et Claude dans Chrome par `pnpm lien`.
+
+### Questions à David
+
+- **Q1 — Commencer maintenant ?** (a) Commencer tout de suite K1 à K6, qui n'attendent rien
+  (reco : six PR utiles sans toucher au travail de `registre-reference`, qui avance en
+  parallèle) ; (b) attendre la fin de l'étape D.
+- **Q2 — Visible en prod pendant la construction ?** Exemple : après K1, un élève qui tape
+  `/calculatrice` verrait une calculatrice sans courbes. (a) Page masquée en prod (pas de lien,
+  pas dans Google) et case du prof masquée, jusqu'à ce que vous l'ouvriez après l'avoir essayée
+  (reco) ; (b) ouverte dès K1.
+- **Q3 — Où le bouton « Calculatrice » apparaît.** (a) Partout où l'élève voit l'énoncé pour
+  répondre — séries, évaluations, cartes flash, panier — et dans l'aperçu du prof (reco : c'est
+  le modèle qui décide, décision 5) ; (b) seulement dans les séries avec un champ réponse.
+- **Q4 — Une mémoire ou plusieurs ?** Exemple : l'élève tape `f(x) = x² − 3` dans la question 3,
+  passe à la question 4 qui a aussi la calculatrice Lycée : f est-elle encore là ? (a) Oui :
+  une calculatrice par préréglage dans le navigateur, la même pour toutes les questions et la page
+  publique, comme une vraie calculatrice qu'on garde dans son sac (reco : décision 9, « elle
+  rouvre là où l'élève l'a laissée ») ; (b) non : une calculatrice neuve à chaque question.
 
 ## Choix à faire (un par un, avec David)
 
