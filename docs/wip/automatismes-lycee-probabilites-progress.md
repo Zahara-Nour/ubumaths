@@ -73,3 +73,10 @@ T_SPE ; 4-049 dans les six listes.
   `scripts/questions/automatismes-lycee-probabilites-publies/` (commit a609ffa9c2, non poussé).
 - Trois agents `pedagogy-expert` (Sonnet), un script chacun : `-publies-a` (P1 à P3), `-publies-b` (P4 à P7),
   `-publies-c` (P8 à P10, O1 Venn à essayer avec le bloc `figure`).
+- Rendus : A (6 variations), B (6), C (6, Venn fait avec le bloc `figure` : rectangle, deux cercles, textes).
+- Décisions de David (2026-12-02) : 78dcb478 « (a + b)/d » retirée (le modèle est aussi en 6e, une variation ne
+  se réserve pas à un niveau) ; 89e928a4 tableau de probabilités retiré (borne l2-10 du 2026-10-22, que la fiche
+  P10 ne signalait pas : oubli de ma part). Les deux dans « Idées en attente » ; réservation de 89e928a4 levée.
+- 78dcb478 v7 : numérateur demandé (« ?/d ») au lieu de la fraction : la fraction réductible juste (2/4) perdait un
+  demi-point (`reducedFractions` se règle pour tout le modèle, qu'on ne touche pas).
+- Lot ramené à 16 variations sur 12 modèles.
