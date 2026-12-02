@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 mergée (#3600 : le contexte de calcul passe la porte) ; prochaine : C2 (phase 0 à écrire)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; prochaine : C3 (phase 0 à écrire)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3600 (C1) ; C2 codée et relue, PR ouverte._
+_Mis à jour le 2026-12-02, après #3604 (C2)._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,10 +21,19 @@ _Mis à jour le 2026-12-02, après #3600 (C1) ; C2 codée et relue, PR ouverte._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C2 codée, revue faite, PR ouverte** (section « PR C2 » en fin de
-  journal) : la merger dès la CI verte (`pnpm pr:merger`), puis réécrire ce bloc. Ensuite **C3**
-  (valeurs et fonctions sur une ligne de calcul : `parameterizedLine`, `expandedCalls`,
-  `expandInput` ; V165), phase 0 à écrire, une nouvelle session.
+- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul** (`f(2)`,
+  `a+1`, `f'(2)`, fonction à paramètre ; sortent de `calcul.ts` : `parameterizedLine`,
+  `expandedCalls`, `expandInput` côté ligne ; divergences connues : V165, `f(2) = 4` à
+  paramètre). Rien n'est commencé : worktree depuis `origin/main`, sonde, phase 0, puis ATTENDRE
+  David. **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
+- **État après C2** : UNE lecture d'une ligne qui définit (`readDefinitionLine`,
+  `mathAST/cli/core/definition-line.ts`) et UN rangement en deux temps (`planDefinition`,
+  `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
+  `defineObject` et `define` n'existent plus. Récurrences (C5), « sur » et morceaux (C6),
+  points, courbes, listes tapées, grandeurs (C7) gardent leur lecture dans `calcul.ts`.
+- **Question posée à David, sans réponse** : inscrire au registre des écarts `f(1,5) = 2,25` →
+  « faux » avec `f(x) = x^2` ? Et : `a => 2`, `f’(x) = …`, `f(x;y) = …` ont changé sans demande
+  (en mieux) — lui ont été dits, pas d'objection reçue.
 - **Tranché le 2026-12-02 — NE PAS reposer** : « = » définit selon la FORME du membre de gauche
   (nom seul ou `f(lettre libre)`), la redéfinition reste ; « == » demande toujours ; `f(a) = 4`
   avec a et f existants = question ; `f(x,y) = …` refusé d'une phrase.
@@ -129,7 +138,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c2` / `feat/registre-reference-c2`.
+- **Worktree / branche** : aucun après le merge de C2 (#3604) ; C3 : en créer un.
 
 ---
 
