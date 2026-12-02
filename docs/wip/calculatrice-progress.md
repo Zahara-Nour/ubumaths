@@ -15,7 +15,7 @@ _Mis à jour le 2026-12-02, après la décision 32._
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
-  « calc » »). Décisions 15 à 20 vérifiées dans son journal le 2026-12-02 (messages 1 à 8). Décisions 22 et 32 envoyées par message le 2026-12-02 : vérifier qu'elles y figurent.
+  « calc » »). Décisions 15 à 20 vérifiées dans son journal le 2026-12-02 (messages 1 à 8). Décisions 22 et 32 notées par elle le 2026-12-02 (neuvième message) ; le besoin de la décision 32 (savoir avant de ranger qu'une ligne redéfinit un nom) est inscrit pour sa PR C2. Son étape C compte neuf PR (C1 mergée, #3600) ; statistiques, lois et `.tabuler` = C8.
 - **Worktree / branche** : aucun.
 
 ---
