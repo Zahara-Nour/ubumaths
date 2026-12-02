@@ -3141,6 +3141,10 @@ Points à retenir :
     question réglée « Espaces dès 4 chiffres » (`content-digit-grouping.ts`). Même règle pour les nombres
     des légendes et résumés de simulation (`simulation-scene.ts`, `stat-chart-scene.ts`) et pour
     `\np` à l'import LaTeX (`importers/latex/converters/`).
+    Courbe « selon n » (`MeanScene`, `.fréquence` de l'Atelier, `buildRunningFrequencyScene` de
+    la calculatrice) : droite de référence facultative (`StatChart` et `stat-chart-typst.ts` la
+    sautent si absente) ; la graduation du bord droit (`1000`, `10 000`) est alignée à droite
+    à l'écran, sinon elle sortait du cadre.
 11. **`builders/` ne calcule rien** : le tableau affiché vient de la grille de `mathAST` qui écrit
     aussi la conclusion ; recalculer les ferait diverger.
 12. **Valeur masquée `?` d'un bloc à geste** (chantier [fuite-enonce](../archive/wip/fuite-enonce-progress.md)) :

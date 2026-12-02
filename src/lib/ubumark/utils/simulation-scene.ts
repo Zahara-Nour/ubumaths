@@ -266,3 +266,50 @@ export function buildRunningMeanScene(
 		color: 'bleu'
 	};
 }
+
+/**
+ * Fréquence observée d'une issue selon le nombre de répétitions (calculatrice,
+ * application Hasard, K4) : la stabilisation des fréquences (3e). Cadre de 0
+ * à 1 ; aucune droite de probabilité (décision 17 : ce serait l'exercice).
+ *
+ * @param steps les rangs relevés, croissants, de 1 à n
+ * @param issue l'issue telle qu'on l'écrit (`« 6 »`)
+ * @param repetitions le nom des répétitions (`lancers`, `tirages`)
+ */
+export function buildRunningFrequencyScene(
+	steps: readonly number[],
+	frequencies: readonly number[],
+	issue: string,
+	repetitions: string
+): MeanScene {
+	const n = steps.at(-1) ?? 1;
+	const width = COURBE_PIXEL_WIDTH.moyenne;
+	const height = width * STAT_CHART_ASPECT_RATIO;
+	const xMax = Math.max(n, 2);
+	const xStep = Math.max(
+		1,
+		computeGridStep(width / Math.max(1, n - 1), { targetPx: TICK_TARGET_PX * 2 }).major || 1
+	);
+	const last = frequencies.at(-1) ?? 0;
+
+	return {
+		kind: 'moyenne-selon-n',
+		title: null,
+		accessibleTitle: `Fréquence de ${issue} selon le nombre de ${repetitions}`,
+		description: `Fréquence de ${issue} au fil des ${grouped(n)} ${repetitions} : ${rounded(
+			frequencies[0] ?? 0,
+			'fr'
+		)} après le premier, ${rounded(last, 'fr')} à la fin.`,
+		pixelSize: { width, height },
+		indicators: [],
+		xMin: 1,
+		xMax,
+		yMin: 0,
+		yMax: 1,
+		points: steps.map((x, i) => ({ x, y: frequencies[i] })),
+		xTicks: ticksBetween(1, xMax, xStep, 'fr').map((t) => ({ ...t, label: grouped(t.value) })),
+		ticks: ticksBetween(0, 1, 0.2, 'fr'),
+		axisTitles: { x: `Nombre de ${repetitions}`, y: `Fréquence de ${issue}` },
+		color: 'bleu'
+	};
+}

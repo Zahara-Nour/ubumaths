@@ -28,7 +28,9 @@ import {
 	acceptedCommands,
 	commandStatus,
 	HELP_COMMAND,
+	PRESET_APPS,
 	PRESET_COMMANDS,
+	SIMULATE_COMMAND,
 	type Preset
 } from './presets';
 import { significant } from './significant';
@@ -259,6 +261,9 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
 	if (command === HELP_COMMAND) return { kind: 'help', lines: helpLines(preset) };
+	if (command === SIMULATE_COMMAND && PRESET_APPS[preset].includes('hasard')) {
+		return refusal('Les simulations se font dans l’application Hasard.');
+	}
 	if (command !== undefined && commandStatus(command, preset) !== 'accepted') {
 		return refusal(commandRefusal(command, preset));
 	}
