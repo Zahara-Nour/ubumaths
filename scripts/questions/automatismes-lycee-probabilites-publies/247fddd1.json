@@ -234,12 +234,12 @@
 						},
 						{
 							"answer": "{{eval:1-a/400;d}}",
-							"message": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre.",
+							"message": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre.",
 							"label": "Probabilité partagée entre les quatre tirages"
 						},
 						{
 							"answer": "{{eval:100-a}}",
-							"message": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage.",
+							"message": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage.",
 							"label": "Pourcentage au lieu d'une probabilité"
 						}
 					]
@@ -252,7 +252,7 @@
 					"$1 - {{eval:a/100;d}} = \\textcolor{{{color:primary.0}}}{{{eval:1-a/100;d}}}$."
 				]
 			},
-			"hint": "Quel est l'évènement contraire de celui dont on te donne la probabilité ? Les quatre tirages ne se traitent pas un par un."
+			"hint": "Quel est l'évènement contraire de celui dont on te donne la probabilité ? Les quatre épreuves ne se traitent pas une par une."
 		}
 	],
 	"testSpecs": [
@@ -739,7 +739,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre."
 			},
 			"answers": ["0{,}9075"]
 		},
@@ -753,7 +753,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage."
 			},
 			"answers": ["63"]
 		},
@@ -834,7 +834,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre."
 			},
 			"answers": ["0{,}84"]
 		},
@@ -848,7 +848,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage."
 			},
 			"answers": ["36"]
 		},
@@ -929,7 +929,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre."
 			},
 			"answers": ["0{,}795"]
 		},
@@ -943,7 +943,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage."
 			},
 			"answers": ["18"]
 		},
@@ -1010,7 +1010,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre."
 			},
 			"answers": ["0{,}9525"]
 		},
@@ -1024,7 +1024,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage."
 			},
 			"answers": ["81"]
 		},
@@ -1105,7 +1105,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut pas la partager entre les quatre."
+				"expectedErrorMessage": "La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut pas la partager entre les quatre."
 			},
 			"answers": ["0{,}8625"]
 		},
@@ -1119,7 +1119,7 @@
 			},
 			"expected": {
 				"status": "incorrect",
-				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en pourcentage."
+				"expectedErrorMessage": "Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 et 1, pas en pourcentage."
 			},
 			"answers": ["45"]
 		}

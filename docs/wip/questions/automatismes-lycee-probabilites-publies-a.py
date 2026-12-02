@@ -21,7 +21,7 @@ Décisions et pièges du lot :
   hasard (graine fixe) au lieu de tout énumérer. Une case d'intervalle est comparée comme un texte.
 - P1 (78dcb478, 6e et 2de, point 2-497) : v5 QCM « lequel peut être une probabilité ? » (un bon
   nombre décimal, fraction ou pourcentage ; trois faux de trois familles parmi : décimal > 1,
-  fraction > 1, pourcentage > 100 %, négatif). v6 six nombres tirés parmi 24 écritures (6 familles
+  fraction > 1, pourcentage > 100 %, second décimal > 1). v6 six nombres tirés parmi 24 écritures (6 familles
   × 4), 2 à 4 convenables (pas 3), au moins une valeur de bord (0 ou 1) et un pourcentage > 100 % ;
   erreurs : le complément, 0 et 1 écartés, pourcentage > 100 % accepté. v7 énoncé « dfrac{?}{d} » (d de 3 à 9) : l'élève
   donne le numérateur, entier de 1 à d − 1, jugé par règles seules (`rulesSuffice` : `predicate`
@@ -308,7 +308,7 @@ INVALIDES = [
     ['1{,}2', '1{,}05', '2{,}5', '1{,}5'],                       # 0 décimaux plus grands que 1
     ['\\dfrac{3}{2}', '\\dfrac{7}{5}', '\\dfrac{9}{8}', '\\dfrac{5}{3}'],  # 1 fractions plus grandes que 1
     ['120\\,\\%', '150\\,\\%', '105\\,\\%', '200\\,\\%'],         # 2 pourcentages au-delà de 100
-    ['-0{,}3', '-0{,}5', '-\\dfrac{1}{4}', '-10\\,\\%'],         # 3 négatifs
+    ['1{,}8', '3{,}2', '1{,}25', '2{,}1'],                       # 3 autres décimaux plus grands que 1
 ]
 def texte_qcm_valide():
     """Le bon nombre du QCM : famille `f`, tirage `p` (les 4 tirages hors valeurs de bord)"""
@@ -336,11 +336,11 @@ P1_QCM = variation(
         ETAPE_PROBA,
         'Un pourcentage se compare à $100\\,\\%$ : $100\\,\\%$ correspond à $1$. Un seul nombre est '
         'compris entre $0$ et $1$ : ' + texte_qcm_valide() + '.',
-        'Les trois autres sont plus grands que $1$ (ou que $100\\,\\%$), ou bien négatifs : ils ne '
+        'Les trois autres sont plus grands que $1$ (ou que $100\\,\\%$) : ils ne '
         'peuvent pas être une probabilité.',
     ],
     'Compare chaque nombre à $0$ et à $1$ (un pourcentage se compare à $100\\,\\%$). Une probabilité '
-    'ne peut être ni négative ni plus grande que $1$.',
+    'ne peut pas être plus grande que $1$.',
 )
 
 
@@ -359,8 +359,8 @@ def specs_p1_qcm():
 
 # Six nombres : la case 3-1 de la famille `k` (0 à 2 valides, 3 à 5 non) et le tirage `p`.
 FAMILLES6 = [VALIDES[0], VALIDES[1], VALIDES[2],
-             ['1{,}2', '-0{,}3', '2{,}5', '1{,}05'],
-             ['\\dfrac{3}{2}', '-\\dfrac{1}{4}', '\\dfrac{7}{5}', '\\dfrac{9}{8}'],
+             ['1{,}2', '3{,}2', '2{,}5', '1{,}05'],
+             ['\\dfrac{3}{2}', '\\dfrac{11}{10}', '\\dfrac{7}{5}', '\\dfrac{9}{8}'],
              ['120\\,\\%', '150\\,\\%', '105\\,\\%', '200\\,\\%']]
 
 
@@ -482,10 +482,10 @@ def specs_p1_fraction():
 
 MSG_P2_RECOPIE = ('Tu as recopié la probabilité donnée : on demande celle de l\'évènement '
                   'contraire.')
-MSG_P2_PARTAGE = ('La probabilité donnée concerne déjà les quatre tirages ensemble : il ne faut '
+MSG_P2_PARTAGE = ('La probabilité donnée concerne déjà les quatre épreuves ensemble : il ne faut '
                   'pas la partager entre les quatre.')
-MSG_P2_POURCENT = ('Une probabilité est un nombre entre 0 et 1 : écris-la en décimal, pas en '
-                   'pourcentage.')
+MSG_P2_POURCENT = ('Une probabilité est un nombre entre 0 et 1 : écris-la comme un nombre entre 0 '
+                   'et 1, pas en pourcentage.')
 
 CONTEXTES_P2 = ['Un archer tire quatre flèches sur une cible.',
                 'On lance quatre fois une pièce truquée.',
@@ -519,8 +519,8 @@ P2_AUCUNE = variation(
         'On n\'a pas à étudier chaque tirage un par un.',
         '$1 - {{eval:a/100;d}} = ' + couleur('{{eval:1-a/100;d}}') + '$.',
     ],
-    'Quel est l\'évènement contraire de celui dont on te donne la probabilité ? Les quatre tirages '
-    'ne se traitent pas un par un.',
+    'Quel est l\'évènement contraire de celui dont on te donne la probabilité ? Les quatre épreuves '
+    'ne se traitent pas une par une.',
     ['mod(a,10) != 0'],
 )
 

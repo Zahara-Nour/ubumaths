@@ -475,10 +475,10 @@ P4_CARTES = variation(
         'Il y a ${{N}}$ cartes équiprobables : $P=\\dfrac{\\text{nombre de cartes qui conviennent}}{ {{N}} }$.',
         '$A$ : les {{if:d==2|nombres pairs|multiples de $3$}} de $1$ à ${{N}}$, il y en a ${{cA}}$. $B$ : '
         '{{if:b==0|les numéros de ${{s}}$ à ${{N}}$|les numéros de $1$ à ${{eval:s-1}}$}}, soit ${{cB}}$ '
-        'cartes. Les cartes qui sont dans $A$ et dans $B$ à la fois : ${{cI}}$.',
+        '{{if:cB==1|carte|cartes}}. Les cartes qui sont dans $A$ et dans $B$ à la fois : ${{cI}}$.',
         '{{if:op==0|« $A$ ou $B$ » : une carte qui est dans les deux ne compte qu\'une fois, donc '
-        '${{cA}}+{{cB}}-{{cI}}={{cU}}$ cartes.|« $A$ et $B$ » : les cartes qui sont dans les deux, soit '
-        '${{cI}}$ cartes.}}',
+        '${{cA}}+{{cB}}-{{cI}}={{cU}}$ {{if:cU==1|carte|cartes}}.|« $A$ et $B$ » : les cartes qui sont dans les deux, soit '
+        '${{cI}}$ {{if:cI==1|carte|cartes}}.}}',
         '$P=\\dfrac{ {{R}} }{ {{N}} }{{if:g>1|=\\dfrac{ {{Rn}} }{ {{Nd}} } }}$, soit $'
         + couleur(' \\dfrac{ {{Rn}} }{ {{Nd}} } ') + '$.',
     ],
@@ -682,8 +682,8 @@ P6_COUPLES = variation(
         'Pile et Face forment une partition de l\'univers : d\'après la formule des probabilités '
         'totales, $P(N)=\\dfrac{1}{2}\\times P_A(N)+\\dfrac{1}{2}\\times P_B(N)$, où $N$ est '
         'l\'évènement « le numéro tiré est ' + EV_COUPLES + ' ».',
-        'Urne $A$ : les numéros qui conviennent sont ' + table_texte([liste_texte(u['VA']) for u in COUPLES])
-        + ', soit ${{fA}}$ {{if:fA==1|boule|boules}} sur ${{nA}}$ : $P_A(N)=\\dfrac{ {{fA}} }{ {{nA}} }$. Urne $B$ : '
+        'Urne $A$ : {{if:fA==1|le numéro qui convient est|les numéros qui conviennent sont}} ' + table_texte([liste_texte(u['VA']) for u in COUPLES])
+        + ', soit ${{fA}}$ {{if:fA==1|boule|boules}} sur ${{nA}}$ : $P_A(N)=\\dfrac{ {{fA}} }{ {{nA}} }$. Urne $B$ : {{if:fB==1|le numéro qui convient est|les numéros qui conviennent sont}} '
         + table_texte([liste_texte(u['VB']) for u in COUPLES]) + ', soit ${{fB}}$ {{if:fB==1|boule|boules}} sur ${{nB}}$ : '
         '$P_B(N)=\\dfrac{ {{fB}} }{ {{nB}} }$.{{if:c==3| (Le numéro $1$ n\'est pas un nombre premier.)}}',
         '$P(N)=\\dfrac{1}{2}\\times\\dfrac{ {{fA}} }{ {{nA}} }+\\dfrac{1}{2}\\times\\dfrac{ {{fB}} }{ {{nB}} }'
@@ -816,9 +816,9 @@ P7_EGALITE = variation(
      var('j1', 'eval:mod(w+1,4)'), var('j2', 'eval:mod(w+2,4)'), var('j3', 'eval:mod(w+3,4)')],
     [case('0')],
     [
-        'Les données sont $P(E)=0,{{a}}$, $P_E(F)=0,{{b}}$ et $P_{\\overline{E} }(F)=0,{{c}}$ ; quand '
-        'l\'énoncé donne la probabilité du contraire, on passe au complément : '
-        '$P_E(F)=1-P_E(\\overline{F})$.',
+        'Les données sont $P(E)=0,{{a}}$, $P_E(F)=0,{{b}}$ et $P_{\\overline{E} }(F)=0,{{c}}$.'
+        '{{if:u==1| L\'énoncé donne le contraire de $P_E(F)$ : $P_E(F)=1-P_E(\\overline{F})=1-0,{{eval:10-b}}$.|'
+        '{{if:u==2| L\'énoncé donne le contraire de $P_{\\overline{E} }(F)$ : $P_{\\overline{E} }(F)=1-P_{\\overline{E} }(\\overline{F})=1-0,{{eval:10-c}}$.}}}}',
         '$P(E\\cap F)=P(E)\\times P_E(F)=0,{{a}}\\times0,{{b}}={{V0}}\\,\\%$ et '
         '$P(E\\cap\\overline{F})=0,{{a}}\\times0,{{eval:10-b}}={{V1}}\\,\\%$.',
         '$P(\\overline{E}\\cap F)=0,{{eval:10-a}}\\times0,{{c}}={{eval:(10-a)*c}}\\,\\%$ ; par les '
@@ -830,14 +830,14 @@ P7_EGALITE = variation(
     ],
     'Dessine l\'arbre pondéré de la situation, puis calcule ce que demande chaque égalité : une '
     'intersection se calcule par un produit.',
-    ['c != 5', 'F3 <= 100'],
+    ['c != 5', 'F3 <= 100', 'u == 2 || w != 2'],
 )
 
 
 def specs_p7_egalite():
     out = []
     for a, b, c, u, w in [(3, 6, 2, 0, 0), (7, 2, 8, 1, 1), (4, 9, 3, 2, 2), (6, 1, 7, 0, 3),
-                          (2, 4, 9, 1, 3), (8, 3, 1, 2, 0), (5, 5, 4, 1, 2), (3, 7, 6, 0, 1)]:
+                          (2, 4, 9, 1, 3), (8, 3, 1, 2, 0), (5, 5, 4, 2, 2), (3, 7, 6, 0, 1)]:
         v = {'a': a, 'b': b, 'c': c, 'u': u, 'w': w}
         nom = 'Égalités, P(E) = %d %%, tirage u=%d, vraie : type %d' % (10 * a, u, w)
         out += [

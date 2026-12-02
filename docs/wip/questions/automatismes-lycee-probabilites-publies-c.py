@@ -889,8 +889,7 @@ P_VENN = variation(
             '(${{b}}+{{c}}={{eval:b+c}}$ élèves), dont ${{c}}$ sont aussi dans $A$.']),
         '$\\dfrac{ {{num}} }{ {{den}} }{{if:G>1|=\\dfrac{ {{Rn}} }{ {{Rd}} } }}$ : la réponse est $' + coul('\\dfrac{ {{Rn}} }{ {{Rd}} }') + '$.',
     ],
-    'Le cercle de $A$ contient deux zones : celle de « $A$ seulement » et la zone commune. Compte '
-    'bien les élèves du groupe sur lequel porte la probabilité.',
+    '{{if:t==0|Les élèves de $A\\cap B$ sont dans la zone commune aux deux cercles : compare leur nombre à celui de tous les élèves interrogés, y compris ceux qui sont hors des deux cercles.|{{if:t==1|Sachant $A$, on se restreint au cercle de $A$ : il contient deux zones, compte les deux. Parmi ces élèves, combien sont aussi dans $B$ ?|Sachant $B$, on se restreint au cercle de $B$ : il contient deux zones, compte les deux. Parmi ces élèves, combien sont aussi dans $A$ ?}}}}',
     ['a != b', 'a != b + c', 'b != a + c'],
 )
 

@@ -283,8 +283,8 @@
 			"correction": {
 				"steps": [
 					"Il y a ${{N}}$ cartes équiprobables : $P=\\dfrac{\\text{nombre de cartes qui conviennent}}{ {{N}} }$.",
-					"$A$ : les {{if:d==2|nombres pairs|multiples de $3$}} de $1$ à ${{N}}$, il y en a ${{cA}}$. $B$ : {{if:b==0|les numéros de ${{s}}$ à ${{N}}$|les numéros de $1$ à ${{eval:s-1}}$}}, soit ${{cB}}$ cartes. Les cartes qui sont dans $A$ et dans $B$ à la fois : ${{cI}}$.",
-					"{{if:op==0|« $A$ ou $B$ » : une carte qui est dans les deux ne compte qu'une fois, donc ${{cA}}+{{cB}}-{{cI}}={{cU}}$ cartes.|« $A$ et $B$ » : les cartes qui sont dans les deux, soit ${{cI}}$ cartes.}}",
+					"$A$ : les {{if:d==2|nombres pairs|multiples de $3$}} de $1$ à ${{N}}$, il y en a ${{cA}}$. $B$ : {{if:b==0|les numéros de ${{s}}$ à ${{N}}$|les numéros de $1$ à ${{eval:s-1}}$}}, soit ${{cB}}$ {{if:cB==1|carte|cartes}}. Les cartes qui sont dans $A$ et dans $B$ à la fois : ${{cI}}$.",
+					"{{if:op==0|« $A$ ou $B$ » : une carte qui est dans les deux ne compte qu'une fois, donc ${{cA}}+{{cB}}-{{cI}}={{cU}}$ {{if:cU==1|carte|cartes}}.|« $A$ et $B$ » : les cartes qui sont dans les deux, soit ${{cI}}$ {{if:cI==1|carte|cartes}}.}}",
 					"$P=\\dfrac{ {{R}} }{ {{N}} }{{if:g>1|=\\dfrac{ {{Rn}} }{ {{Nd}} } }}$, soit $\\textcolor{{{color:primary.0}}}{ \\dfrac{ {{Rn}} }{ {{Nd}} } }$."
 				]
 			},

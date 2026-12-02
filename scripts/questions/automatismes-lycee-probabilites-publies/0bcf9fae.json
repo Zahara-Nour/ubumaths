@@ -301,7 +301,7 @@
 					"expression": "eval:mod(w+3,4)"
 				}
 			],
-			"conditions": ["c != 5", "F3 <= 100"],
+			"conditions": ["c != 5", "F3 <= 100", "u == 2 || w != 2"],
 			"blanks": [
 				{
 					"expectedAnswer": "0"
@@ -309,7 +309,7 @@
 			],
 			"correction": {
 				"steps": [
-					"Les données sont $P(E)=0,{{a}}$, $P_E(F)=0,{{b}}$ et $P_{\\overline{E} }(F)=0,{{c}}$ ; quand l'énoncé donne la probabilité du contraire, on passe au complément : $P_E(F)=1-P_E(\\overline{F})$.",
+					"Les données sont $P(E)=0,{{a}}$, $P_E(F)=0,{{b}}$ et $P_{\\overline{E} }(F)=0,{{c}}$.{{if:u==1| L'énoncé donne le contraire de $P_E(F)$ : $P_E(F)=1-P_E(\\overline{F})=1-0,{{eval:10-b}}$.|{{if:u==2| L'énoncé donne le contraire de $P_{\\overline{E} }(F)$ : $P_{\\overline{E} }(F)=1-P_{\\overline{E} }(\\overline{F})=1-0,{{eval:10-c}}$.}}}}",
 					"$P(E\\cap F)=P(E)\\times P_E(F)=0,{{a}}\\times0,{{b}}={{V0}}\\,\\%$ et $P(E\\cap\\overline{F})=0,{{a}}\\times0,{{eval:10-b}}={{V1}}\\,\\%$.",
 					"$P(\\overline{E}\\cap F)=0,{{eval:10-a}}\\times0,{{c}}={{eval:(10-a)*c}}\\,\\%$ ; par les probabilités totales, $P(F)=P(E\\cap F)+P(\\overline{E}\\cap F)={{V0}}+{{eval:(10-a)*c}}={{V3}}\\,\\%$.",
 					"Les quatre valeurs justes sont donc $P(E\\cap F)={{V0}}\\,\\%$, $P(E\\cap\\overline{F})={{V1}}\\,\\%$, $P_{\\overline{E} }(F)={{V2}}\\,\\%$ et $P(F)={{V3}}\\,\\%$ : la seule égalité vraie est {{if:w==0|$P(E \\cap F)={{V0}}\\,\\%$|{{if:w==1|$P(E \\cap \\overline{F})={{V1}}\\,\\%$|{{if:w==2|$P_{\\overline{E} }(F)={{V2}}\\,\\%$|$P(F)={{V3}}\\,\\%$}}}}}}."
@@ -1362,13 +1362,13 @@
 			"answers": ["3"]
 		},
 		{
-			"description": "Égalités, P(E) = 50 %, tirage u=1, vraie : type 2 : la bonne",
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : la bonne",
 			"variationIndex": 4,
 			"variables": {
 				"a": "5",
 				"b": "5",
 				"c": "4",
-				"u": "1",
+				"u": "2",
 				"w": "2"
 			},
 			"expected": {
@@ -1377,13 +1377,13 @@
 			"answers": ["0"]
 		},
 		{
-			"description": "Égalités, P(E) = 50 %, tirage u=1, vraie : type 2 : une fausse (1)",
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (1)",
 			"variationIndex": 4,
 			"variables": {
 				"a": "5",
 				"b": "5",
 				"c": "4",
-				"u": "1",
+				"u": "2",
 				"w": "2"
 			},
 			"expected": {
@@ -1392,13 +1392,13 @@
 			"answers": ["1"]
 		},
 		{
-			"description": "Égalités, P(E) = 50 %, tirage u=1, vraie : type 2 : une fausse (2)",
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (2)",
 			"variationIndex": 4,
 			"variables": {
 				"a": "5",
 				"b": "5",
 				"c": "4",
-				"u": "1",
+				"u": "2",
 				"w": "2"
 			},
 			"expected": {
@@ -1407,13 +1407,13 @@
 			"answers": ["2"]
 		},
 		{
-			"description": "Égalités, P(E) = 50 %, tirage u=1, vraie : type 2 : une fausse (3)",
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (3)",
 			"variationIndex": 4,
 			"variables": {
 				"a": "5",
 				"b": "5",
 				"c": "4",
-				"u": "1",
+				"u": "2",
 				"w": "2"
 			},
 			"expected": {
