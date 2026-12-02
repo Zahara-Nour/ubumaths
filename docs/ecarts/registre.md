@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V169 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V173 · L143 · M60 · C44 · D46 · T38 · E97
 
 ## Écarts
 
@@ -404,3 +404,7 @@ Derniers numéros : V169 · L143 · M60 · C44 · D46 · T38 · E97
 - V167 · bug visible · Atelier (suites) · la carte d'une suite sans terme de rang 0 (s(n) = 1/n, tapée dans la console) affiche « à partir du rang 0 » alors que s(0) n'existe pas : le graphique part bien du rang 1 et .variations dit « étudiée à partir du rang 1 », mais l'objet range firstIndex 0 (règle validée le 2026-12-01 : premier rang 0 sauf terme inexistant) ; vu à l'écran dans Chrome le 2026-12-02 (chantier registre-reference) · preuve : à la main · à faire
 - V168 · bug visible · mathAST · la racine carrée d'un nombre négatif est recopiée au lieu d'être refusée : « √(−1) » répond √−1, « √(−4) + 1 » répond 1 + √−4, au registre comme dans l'Atelier (attendu : un refus « pas de valeur réelle ») ; la calculatrice montrera la réponse du registre (relevé à la sonde de K0, chantier calculatrice, 2026-12-02) · preuve : à la main · à faire
 - V169 · bug visible · mathAST · le logarithme d'un nombre négatif ou nul est recopié au lieu d'être refusé : « ln(0) » répond ln(0), « ln(−2) » répond ln(−2), au registre comme dans l'Atelier (attendu : un refus « pas de valeur réelle ») ; la calculatrice montrera la réponse du registre (relevé à la sonde de K0, chantier calculatrice, 2026-12-02) · preuve : à la main · à faire
+- V170 · bug visible · mathAST · la valeur approchée (decimal) de « ln(1+10^(-12)) » est 1,0001 × 10⁻¹² au lieu de 1,0000 × 10⁻¹² : l'erreur du flottant n'est pas bornée, au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire
+- V171 · bug visible · mathAST · « e^(10^(-10)) - 1 » a sa valeur approchée (decimal) déclarée exacte (« = ») alors qu'elle est arrondie, au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire
+- V172 · bug visible · mathAST · la valeur approchée (decimal) de « tan(1,5707963) » est 37320539,6344 au lieu de 37320539,5867… (valeur mal conditionnée près de π/2), au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire
+- V173 · bug visible · mathAST · les fonctions d'arrondi d'une valeur venue d'un flottant donnent un entier faux : « floor(e^40) » répond 235385266837019168 (vrai 235385266837019985), « floor(1 - π·10^(-20)) » répond 1 (vrai 0), au registre comme dans l'Atelier (relevé à la revue de #3605, chantier calculatrice, 2026-12-02 ; le champ fullDecimal du registre, lui, est juste) · preuve : à la main · à faire

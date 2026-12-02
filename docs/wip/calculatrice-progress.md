@@ -15,10 +15,10 @@ _Mis à jour le 2026-12-02, après #3605 (K0 mergée)._
   prod), worktree neuf `ubumaths-wt-calculatrice-k1` depuis `origin/main`, tests d'abord ;
   comportements K1-N1 à K1-E2 du § « Phase 0 ». Contexte à passer : `names: new Map()`,
   `fullPrecision: true`, `angleUnit` (collège 'deg' ; lycée 'rad' au départ).
-- **En attente de David** : **Q8** — en degrés, `arccos(0,6)` : afficher seulement
-  `≈ 53,13010` (reco) ou aussi `180 arccos(3/5)/π` ; et s'il veut inscrire les défauts
-  antérieurs de `decimal` vus en revue (`ln(1+10^(-12))`, `e^(10^(-10))-1` dit exact,
-  `tan(1,5707963)`, `floor(e^40)`) — non inscrits, aucun élève n'y tombe.
+- **En attente de David** : rien. **Q8 tranchée** (« en degré, seulement la valeur approchée ») :
+  en degrés, quand la réponse exacte garde une réciproque (`arccos(0,6)`), la calculatrice
+  n'affiche que `≈ 53,13010` ; une exacte lisible (`arccos(1/2)` → `60`) reste. Défauts antérieurs
+  de `decimal` inscrits au registre des écarts (« inscris les défauts », V170 à V173).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Pour K7 : en degrés, une
   fonction de l'utilisateur reste en radians (`f(x) = cos(x)`, `f(60)`). Tout choix qui touche
   le registre ou la mémoire se transmet à `registre-reference` (C2 mergée : API de la décision 32,
