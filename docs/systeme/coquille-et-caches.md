@@ -11,6 +11,7 @@ couvre:
   - 'src/lib/types/{student-cache,teacher-cache,cache-context}.ts'
   - src/lib/utils/cache-sync.ts
   - src/lib/utils/app-version.ts
+  - src/lib/utils/barre-de-defilement-au-bord.ts
   - 'src/routes/(protected)/dashboard/teacher/{recherche,documents}/**'
 ---
 
@@ -117,6 +118,17 @@ tableau de bord, il rend `Header` et `Sidebar`, son `<main>` défile et porte l'
 `contenu-principal`. Sous `/dashboard`, il ne rend ni l'un ni l'autre, cède l'ancre au `<main>` du
 layout du tableau de bord et ne masque plus la page pendant une navigation : c'est ce layout-là qui
 pose son propre squelette.
+
+**Barre de défilement au bord droit.** Les deux `<main>` qui défilent (racine et tableau de bord)
+portent l'attache `barreAuBord` (`#lib/utils/barre-de-defilement-au-bord.ts`). Souris ou trackpad
+seulement (`@media (hover: hover) and (pointer: fine)` dans `app.css`) : leur barre est invisible et
+se montre quand le curseur arrive dans les 24 px du bord droit (on peut alors la tirer) ou pendant un
+défilement, puis se cache 1 s après. Pourquoi : la barre superposée de macOS n'apparaît qu'en
+défilant, et une élève qui ne sait pas défiler à deux doigts restait bloquée sur une carte agrandie.
+Pas de barre permanente (choix de David, 2026-12-02). Les règles visent `[data-barre-au-bord]`, que
+pose l'attache : un élément sans elle garde la barre du système. Firefox n'est pas concerné (il ne
+lit pas `::-webkit-scrollbar`) ; aucun `scrollbar-color` / `scrollbar-width` sur ces `<main>`, sinon
+Chrome ignore ces règles.
 
 Les liens publics vivent dans une seule liste, `#lib/navigation/public-nav-items.ts` : `Sidebar`
 (barre, grand écran) et le tiroir mobile de `Header` la lisent toutes les deux. Un lien s'ajoute

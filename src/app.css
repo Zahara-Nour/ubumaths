@@ -278,6 +278,39 @@ body {
 }
 
 /*
+ * Barre de défilement des zones de contenu (souris ou trackpad seulement)
+ * La barre superposée de macOS n'apparaît qu'en faisant défiler : un élève qui
+ * ne sait pas faire défiler à deux doigts restait bloqué. Ici, la barre est
+ * invisible et se montre quand le curseur arrive au bord droit (ou pendant un
+ * défilement). `data-barre-au-bord` et `data-barre-visible` sont posés par l'attache
+ * #lib/utils/barre-de-defilement-au-bord.ts (layout racine et tableau de bord).
+ * Pas de `scrollbar-color` / `scrollbar-width` sur ces éléments : Chrome
+ * ignorerait alors ces pseudo-éléments.
+ */
+@media (hover: hover) and (pointer: fine) {
+	[data-barre-au-bord]::-webkit-scrollbar {
+		width: 14px;
+		background: transparent;
+	}
+
+	[data-barre-au-bord]::-webkit-scrollbar-thumb {
+		background-color: transparent;
+		background-clip: content-box;
+		border: 3px solid transparent;
+		border-radius: 9999px;
+	}
+
+	[data-barre-au-bord][data-barre-visible]::-webkit-scrollbar-thumb {
+		background-color: color-mix(in oklab, var(--color-foreground) 35%, transparent);
+	}
+
+	[data-barre-au-bord][data-barre-visible]::-webkit-scrollbar-thumb:hover,
+	[data-barre-au-bord][data-barre-visible]::-webkit-scrollbar-thumb:active {
+		background-color: color-mix(in oklab, var(--color-foreground) 55%, transparent);
+	}
+}
+
+/*
  * Font Scaling System for Main Content
  * =====================================
  *
