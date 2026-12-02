@@ -1,0 +1,186 @@
+{
+	"id": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
+	"description": "Altitude continue, strictement décroissante après le sommet : instant unique pendant la descente, puis nombre total de passages.",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On lance un objet depuis le haut d'un bâtiment. Son altitude (en mètres) à l'instant $t$ (en secondes) est $h(t)$, pour $t\\in\\left[0\\,;{{tf}}\\right]$, où ${{tf}}$ est l'instant où l'objet touche le sol. On admet que $h$ est continue ; son tableau de variations est le suivant.\n\n```variation\nvariable: t\ndomain: 0, {{ts}}, {{tf}}\n\nvariation: h(t)\n  0: {{h0}}, bottom\n  {{ts}}: {{hm}}, top\n  {{tf}}: 0, bottom\n```\n\nPourquoi l'objet passe-t-il **une seule fois** à l'altitude ${{k}}$ m pendant la descente, c'est-à-dire sur $\\left[{{ts}}\\,;{{tf}}\\right]$ ?\n\n```choix\n- $h$ est continue et strictement décroissante sur $\\left[{{ts}}\\,;{{tf}}\\right]$, et ${{k}}$ est compris entre $h({{tf}})=0$ et $h({{ts}})={{hm}}$\n- $h$ est continue sur $\\left[{{ts}}\\,;{{tf}}\\right]$ et ${{k}}$ est compris entre $0$ et ${{hm}}$\n- $h$ est strictement décroissante sur $\\left[{{ts}}\\,;{{tf}}\\right]$\n- ${{k}}$ est compris entre ${{ts}}$ et ${{tf}}$\n```\n\nCombien de fois, entre $0$ et ${{tf}}$ s, l'objet est-il à l'altitude ${{k}}$ m ?\n\n$?$",
+			"variables": [
+				{
+					"name": "ts",
+					"expression": "1..3"
+				},
+				{
+					"name": "d",
+					"expression": "2..4"
+				},
+				{
+					"name": "tf",
+					"expression": "{{eval:ts+d}}"
+				},
+				{
+					"name": "h0",
+					"expression": "6..20"
+				},
+				{
+					"name": "dh",
+					"expression": "5..30"
+				},
+				{
+					"name": "hm",
+					"expression": "{{eval:h0+dh}}"
+				},
+				{
+					"name": "k",
+					"expression": "2..40"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:(3+sign(k-h0))/2}}"
+				}
+			],
+			"conditions": ["k != h0", "k < hm"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:3-n}}",
+							"message": "{{if:n==1|Pendant la montée, l'altitude part de ${{h0}}$ m, au-dessus de ${{k}}$ m : elle ne passe pas par ${{k}}$ m.|Pendant la montée aussi, l'altitude passe de ${{h0}}$ m à ${{hm}}$ m, et ${{k}}$ est entre les deux.}}",
+							"label": "Montée mal traitée"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur $\\left[{{ts}}\\,;{{tf}}\\right]$, $h$ est continue et strictement décroissante, de ${{hm}}$ à $0$, et ${{k}}$ est compris entre $0$ et ${{hm}}$ : d'après le corollaire du théorème des valeurs intermédiaires, l'objet passe une seule fois à ${{k}}$ m pendant la descente.",
+					"Sur $\\left[0\\,;{{ts}}\\right]$, $h$ est strictement croissante de ${{h0}}$ à ${{hm}}$ : {{if:n==2|${{k}}$ est compris entre ces valeurs, l'objet y passe aussi une fois pendant la montée.|${{k}}<{{h0}}$, l'objet n'y passe pas pendant la montée.}}",
+					"Au total, l'objet est à l'altitude ${{k}}$ m $\\textcolor{{{color:primary.0}}}{ {{n}} }$ fois."
+				]
+			},
+			"hint": "L'unicité demande une hypothèse de plus que la continuité. Pour le nombre total, traite la montée et la descente à part."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "k = 5 sous le point de départ : une fois",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "5"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = 18 : deux fois",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "18"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : monotonie oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "5"
+			},
+			"answers": ["1", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : continuité oubliée",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "5"
+			},
+			"answers": ["2", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : k comparé aux instants",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "5"
+			},
+			"answers": ["3", "1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : deux fois sous le départ",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "5"
+			},
+			"answers": ["0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pendant la montée, l'altitude part de $10$ m, au-dessus de $5$ m : elle ne passe pas par $5$ m."
+			}
+		},
+		{
+			"description": "Erreur : une fois au-dessus du départ",
+			"variationIndex": 0,
+			"variables": {
+				"ts": "2",
+				"d": "3",
+				"h0": "10",
+				"dh": "15",
+				"k": "18"
+			},
+			"answers": ["0", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Pendant la montée aussi, l'altitude passe de $10$ m à $25$ m, et $18$ est entre les deux."
+			}
+		}
+	]
+}

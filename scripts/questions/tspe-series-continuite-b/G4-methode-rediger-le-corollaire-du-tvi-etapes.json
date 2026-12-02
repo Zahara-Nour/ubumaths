@@ -1,0 +1,98 @@
+{
+	"id": "3bc9090d-f21e-48c9-91fa-17c526dc80f9",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Méthode : rédiger le corollaire du TVI (étapes)",
+	"description": "Remettre dans l'ordre la rédaction du cas strictement monotone : continuité, monotonie, k entre les images, conclusion.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 90,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On veut rédiger que l'équation $x^3+3x-5=0$ admet une unique solution dans $\\left[0\\,;2\\right]$. On note $f(x)=x^3+3x-5$. Remets les étapes de la rédaction dans l'ordre.\n\n```ranger\nsigne: aucun\n- $f$ est dérivable sur $\\left[0\\,;2\\right]$ (c'est un polynôme), donc continue sur $\\left[0\\,;2\\right]$.\n- Pour tout $x$, $f'(x)=3x^2+3>0$, donc $f$ est strictement croissante sur $\\left[0\\,;2\\right]$.\n- Comme $f$ est strictement croissante, elle va de $f(0)=-5$ à $f(2)=9$ sur $\\left[0\\,;2\\right]$ : $0$ est compris entre $f(0)$ et $f(2)$.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $f(x)=0$ admet une unique solution dans $\\left[0\\,;2\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On justifie d'abord la dérivabilité, qui donne la continuité et permet de calculer $f'$.",
+					"Le signe de $f'$ donne la stricte monotonie, puis les valeurs aux bornes situent $0$.",
+					"Les trois hypothèses réunies (continuité, stricte monotonie, $0$ entre les images), on conclut."
+				]
+			},
+			"hint": "Chaque étape s'appuie sur la précédente : par quoi faut-il commencer pour pouvoir parler du signe de la dérivée ?"
+		},
+		{
+			"statement": "On veut rédiger que l'équation $\\mathrm{e}^x+x=2$ admet une unique solution dans $\\left[-1\\,;1\\right]$. On note $g(x)=\\mathrm{e}^x+x$. Remets les étapes de la rédaction dans l'ordre.\n\n```ranger\nsigne: aucun\n- $g$ est dérivable sur $\\mathbb{R}$, donc continue sur $\\left[-1\\,;1\\right]$.\n- Pour tout $x$, $g'(x)=\\mathrm{e}^x+1>0$, donc $g$ est strictement croissante sur $\\left[-1\\,;1\\right]$.\n- Comme $g$ est strictement croissante, elle va de $g(-1)=\\mathrm{e}^{-1}-1$ à $g(1)=\\mathrm{e}+1$ sur $\\left[-1\\,;1\\right]$ : $2$ est compris entre ces deux valeurs.\n- D'après le corollaire du théorème des valeurs intermédiaires, l'équation $g(x)=2$ admet une unique solution dans $\\left[-1\\,;1\\right]$.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On justifie d'abord la dérivabilité, qui donne la continuité et permet de calculer $g'$.",
+					"Le signe de $g'$ donne la stricte monotonie ; $g(-1)\\approx-0{,}63$ et $g(1)\\approx3{,}72$ encadrent $2$.",
+					"Les trois hypothèses réunies, on conclut."
+				]
+			},
+			"hint": "Chaque étape s'appuie sur la précédente : par quoi faut-il commencer pour pouvoir parler du signe de la dérivée ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

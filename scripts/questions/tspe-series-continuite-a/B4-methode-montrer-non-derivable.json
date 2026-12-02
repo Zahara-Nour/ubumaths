@@ -1,0 +1,176 @@
+{
+	"id": "8662c94c-1c09-4fb5-bb19-32012e5e8a55",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-426"
+	},
+	"title": "Méthode : montrer qu'une fonction n'est pas dérivable en a",
+	"description": "Choisir la démarche sans calculer : le taux d'accroissement pour la non-dérivabilité",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Sans faire de calcul : pour montrer qu\\'une fonction $f$, continue en $a$, n\\'est pas dérivable en $a$, quelle limite faut-il étudier ?\n\n```choix\n- la limite de $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers $0$, pour montrer qu'elle n'existe pas ou qu'elle est infinie\n- la limite de $f(x)$ quand $x$ tend vers $a$\n- la limite de $\\dfrac{f(a+h)-f(a)}{h}$ quand $h$ tend vers $+\\infty$\n- la limite de $f(x)$ quand $x$ tend vers $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est dérivable en $a$ lorsque le taux d\\'accroissement $\\dfrac{f(a+h)-f(a)}{h}$ a une limite finie quand $h$ tend vers $0$. On montre que ce n'est pas le cas.",
+					"La limite de $f(x)$ en $a$ ne renseigne que sur la continuité."
+				]
+			},
+			"hint": "Dérivable en $a$ veut dire : le taux d'accroissement en $a$ a une limite finie quand $h$ tend vers $0$."
+		},
+		{
+			"statement": "On veut montrer que $x\\mapsto\\sqrt{x}$ n\\'est pas dérivable en $0$. Sans faire de calcul : quelle limite faut-il étudier ?\n\n```choix\n- la limite de $\\dfrac{\\sqrt{h}}{h}$ quand $h$ tend vers $0$, avec $h>0$\n- la limite de $\\sqrt{x}$ quand $x$ tend vers $0$\n- la valeur de $\\sqrt{0}$\n- la limite de $\\dfrac{\\sqrt{h}}{h}$ quand $h$ tend vers $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le taux d\\'accroissement en $0$ est $\\dfrac{\\sqrt{0+h}-\\sqrt{0}}{h}=\\dfrac{\\sqrt{h}}{h}$ ; on étudie sa limite quand $h$ tend vers $0$ ($h>0$)."
+				]
+			},
+			"hint": "Dérivable en $a$ veut dire : le taux d'accroissement en $a$ a une limite finie quand $h$ tend vers $0$."
+		},
+		{
+			"statement": "On veut montrer que $x\\mapsto|x|$ n\\'est pas dérivable en $0$. On étudie $\\dfrac{|h|}{h}$ quand $h$ tend vers $0$. Sans faire de calcul : que faut-il montrer ?\n\n```choix\n- que ses limites à gauche et à droite de $0$ sont différentes\n- que sa limite en $0$ est nulle\n- que $x\\mapsto|x|$ n\\'est pas continue en $0$\n- que $\\dfrac{|h|}{h}$ n\\'est pas défini pour $h=0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $h<0$, $\\dfrac{|h|}{h}$ vaut $-1$ ; pour $h>0$, il vaut $1$. Les deux limites diffèrent : le taux d\\'accroissement n\\'a pas de limite en $0$.",
+					"Le taux d\\'accroissement n\\'est jamais défini pour $h=0$ : ce n\\'est pas une raison."
+				]
+			},
+			"hint": "Dérivable en $a$ veut dire : le taux d'accroissement en $a$ a une limite finie quand $h$ tend vers $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "taux d'accroissement en 0",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite de f",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : h vers l'infini",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f en l'infini",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "taux en 0 à droite",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite de f",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : image",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : h vers l'infini",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "limites à gauche et à droite",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite nulle",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non continue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : non défini en 0",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

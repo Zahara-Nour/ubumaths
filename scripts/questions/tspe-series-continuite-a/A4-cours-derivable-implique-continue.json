@@ -1,0 +1,179 @@
+{
+	"id": "9c7c30db-ffe0-4f36-8330-b2a633f9b8cd",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-426"
+	},
+	"title": "Cours : dérivable implique continue, la réciproque est fausse",
+	"description": "Question de cours : dérivable en a entraîne continue en a, contre-exemples |x| et √x en 0",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Toute fonction dérivable en $a$ est continue en $a$, mais la réciproque est fausse. Laquelle de ces fonctions est continue en $0$ sans être dérivable en $0$ ?\n\n```choix\n- $x\\mapsto|x|$\n- $x\\mapsto x^2$\n- $x\\mapsto\\mathrm{e}^x$\n- $x\\mapsto\\dfrac{1}{x}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x\\mapsto|x|$ est continue en $0$ (sa courbe ne fait pas de saut), mais $\\dfrac{|h|}{h}$ vaut $-1$ pour $h<0$ et $1$ pour $h>0$ : le taux d\\'accroissement n\\'a pas de limite en $0$. La courbe a un point anguleux.",
+					"$x\\mapsto x^2$ et $x\\mapsto\\mathrm{e}^x$ sont dérivables en $0$ ; $x\\mapsto\\dfrac{1}{x}$ n\\'est pas définie en $0$."
+				]
+			},
+			"hint": "Dérivable en $a$ entraîne continue en $a$. Pour la réciproque, cherche une courbe sans saut mais avec une pointe, ou une tangente verticale, en $0$."
+		},
+		{
+			"statement": "Laquelle de ces fonctions, définies sur $[0\\,;+\\infty[$, est continue en $0$ sans être dérivable en $0$ ?\n\n```choix\n- $x\\mapsto\\sqrt{x}$\n- $x\\mapsto x^3$\n- $x\\mapsto 2x+1$\n- $x\\mapsto x^2-x$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$x\\mapsto\\sqrt{x}$ est continue en $0$, mais pour $h>0$, $\\dfrac{\\sqrt{h}-\\sqrt{0}}{h}=\\dfrac{1}{\\sqrt{h}}$ tend vers $+\\infty$ : la courbe a une tangente verticale en $0$.",
+					"Les trois autres fonctions sont des polynômes, dérivables en $0$."
+				]
+			},
+			"hint": "Dérivable en $a$ entraîne continue en $a$. Pour la réciproque, cherche une courbe sans saut mais avec une pointe, ou une tangente verticale, en $0$."
+		},
+		{
+			"statement": "Laquelle de ces affirmations est vraie ?\n\n```choix\n- Toute fonction dérivable en $a$ est continue en $a$.\n- Toute fonction continue en $a$ est dérivable en $a$.\n- Une fonction continue en $a$ n\\'est jamais dérivable en $a$.\n- Être continue en $a$ et être dérivable en $a$, c\\'est la même chose.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dérivable en $a$ entraîne continue en $a$ ; la réciproque est fausse : $x\\mapsto|x|$ est continue en $0$ sans y être dérivable."
+				]
+			},
+			"hint": "Pense à la fonction valeur absolue en $0$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "valeur absolue",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : carré",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : exponentielle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : inverse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "racine carrée",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : cube",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : affine",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : second degré",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "dérivable ⇒ continue",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : réciproque",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : jamais",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : équivalence",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,313 @@
+{
+	"migration": "supabase/migrations/20261202215447_questions_tspe_series_continuite_rangement_tags.sql",
+	"ranges": [
+		{
+			"id": "ec0ce402-b60a-4d38-b798-aa8ed4c7222e",
+			"title": "Cours : définition de la continuité en un point",
+			"fichier": "tspe-series-continuite-a/A1-cours-definition-continuite-en-un-point.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "c978953c-a2a7-4adf-b993-ece1d005ef70",
+			"title": "Cours : énoncer la définition de la continuité en un point",
+			"fichier": "tspe-series-continuite-a/A2-cours-carte-definition-continuite.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "5923b589-7ca2-4273-ba79-e45329e8d63f",
+			"title": "Cours : vrai ou faux sur la continuité d'une fonction définie par morceaux",
+			"fichier": "tspe-series-continuite-a/A3-cours-vrai-faux-fonction-par-morceaux.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "9c7c30db-ffe0-4f36-8330-b2a633f9b8cd",
+			"title": "Cours : dérivable implique continue, la réciproque est fausse",
+			"fichier": "tspe-series-continuite-a/A4-cours-derivable-implique-continue.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-426"]
+		},
+		{
+			"id": "3eb307ff-8dfa-42fb-91de-9d5934a89287",
+			"title": "Cours : fonctions usuelles continues sur ℝ",
+			"fichier": "tspe-series-continuite-a/A5-cours-fonctions-usuelles-continues.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "3aa3d33d-8ed7-4133-9819-03382a48c5ea",
+			"title": "Méthode : étudier la continuité d'une fonction par morceaux",
+			"fichier": "tspe-series-continuite-a/B1-methode-continuite-fonction-par-morceaux.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "6e884659-b301-483e-9110-5fd32f8af8a1",
+			"title": "Méthode : trouver le paramètre qui rend une fonction continue",
+			"fichier": "tspe-series-continuite-a/B2-methode-parametre-continuite.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "382698b8-2b2c-458c-8ec7-3c319df4821c",
+			"title": "Méthode : saut ou point anguleux sur une courbe ?",
+			"fichier": "tspe-series-continuite-a/B3-methode-saut-ou-point-anguleux.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "8662c94c-1c09-4fb5-bb19-32012e5e8a55",
+			"title": "Méthode : montrer qu'une fonction n'est pas dérivable en a",
+			"fichier": "tspe-series-continuite-a/B4-methode-montrer-non-derivable.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-426"]
+		},
+		{
+			"id": "e10ddab1-4304-4023-9aca-ac1da9dc52ab",
+			"title": "Méthode : prolonger une fonction par continuité",
+			"fichier": "tspe-series-continuite-a/B5-methode-prolonger-par-continuite.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-437"]
+		},
+		{
+			"id": "c14ffe55-c8c9-417f-83f5-5c60c6004249",
+			"title": "Trouver le paramètre qui rend une fonction par morceaux continue",
+			"fichier": "tspe-series-continuite-a/C1-application-parametre-continuite.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "continuité en un point",
+			"points": ["TSPE-425"]
+		},
+		{
+			"id": "5c0555c3-db24-4799-afbf-a9a596024b14",
+			"title": "Cours : image d'une suite convergente par une fonction continue",
+			"fichier": "tspe-series-continuite-a/D1-cours-image-d-une-suite-convergente.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": "point fixe",
+			"points": ["TSPE-427"]
+		},
+		{
+			"id": "4cd360af-e223-4f83-8848-1453c8c29f5e",
+			"title": "Cours : la limite d'une suite récurrente vérifie ℓ = f(ℓ)",
+			"fichier": "tspe-series-continuite-a/D2-cours-limite-point-fixe.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "77e32237-9cf4-4a11-939d-e575b8c82db2",
+			"title": "Cours : vrai ou faux sur la limite d'une suite récurrente",
+			"fichier": "tspe-series-continuite-a/D3-cours-vrai-faux-point-fixe.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "f8782027-9255-49bd-a542-f41798006593",
+			"title": "Cours : intervalle stable et suite récurrente",
+			"fichier": "tspe-series-continuite-a/D4-cours-intervalle-stable.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "b0dea00d-feea-46fa-90b1-c3391fd5d569",
+			"title": "Limite d'une suite récurrente : résoudre ℓ = f(ℓ) et choisir la bonne solution",
+			"fichier": "tspe-series-continuite-a/E1-application-limite-point-fixe-homographique.json",
+			"branche": "Suites",
+			"notion": "Suites récurrentes",
+			"sousNotion": null,
+			"points": ["TSPE-432"]
+		},
+		{
+			"id": "a1795515-c129-49bb-8c34-64ade62c5dbc",
+			"title": "Cours : ce que conclut le théorème des valeurs intermédiaires",
+			"fichier": "tspe-series-continuite-b/F1-cours-conclusion-du-tvi.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "a3184052-469a-4aff-91ae-36d52139ece2",
+			"title": "Cours : énoncer le théorème des valeurs intermédiaires",
+			"fichier": "tspe-series-continuite-b/F2-cours-carte-theoreme-des-valeurs-intermediaires.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "928de202-55f4-40f3-82f2-8305aacd932f",
+			"title": "Cours : le théorème des valeurs intermédiaires sans continuité",
+			"fichier": "tspe-series-continuite-b/F3-cours-tvi-sans-continuite.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "3207b0f8-92cb-4315-aa8b-cd4307802677",
+			"title": "Méthode : montrer qu'une équation a au moins une solution",
+			"fichier": "tspe-series-continuite-b/G1-methode-montrer-l-existence-d-une-solution.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "f3957863-98db-49b8-a739-c32c1c974e21",
+			"title": "Méthode : montrer qu'une équation a exactement une solution",
+			"fichier": "tspe-series-continuite-b/G2-methode-montrer-l-unicite-d-une-solution.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "8f1bf0e5-8fd0-435f-ace1-2d96f1fa9efb",
+			"title": "Méthode : compter les solutions de f(x) = k avec un tableau de variations",
+			"fichier": "tspe-series-continuite-b/G3-methode-nombre-de-solutions-tableau-de-variations.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "3bc9090d-f21e-48c9-91fa-17c526dc80f9",
+			"title": "Méthode : rédiger le corollaire du TVI (étapes)",
+			"fichier": "tspe-series-continuite-b/G4-methode-rediger-le-corollaire-du-tvi-etapes.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "1cebdc08-eab1-43c4-945a-f1f521bdecf1",
+			"title": "Méthode : théorème des valeurs intermédiaires sur un intervalle ouvert ou infini",
+			"fichier": "tspe-series-continuite-b/G5-methode-tvi-sur-un-intervalle-ouvert-ou-infini.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-429"]
+		},
+		{
+			"id": "8edbace3-1b39-4464-a079-42cab3fb710e",
+			"title": "Théorème des valeurs intermédiaires : x³ + 3x − c sur un intervalle",
+			"fichier": "tspe-series-continuite-b/H1-application-x3-plus-3x-moins-c.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "b838be78-2d94-48dc-bee1-c6a25faafc2e",
+			"title": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
+			"fichier": "tspe-series-continuite-b/H2-application-exponentielle-plus-x-sur-r.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "18d38677-078e-4c6e-91d9-913b2b6b5b99",
+			"title": "Problème : pour quelles productions le bénéfice est-il nul ?",
+			"fichier": "tspe-series-continuite-b/I1-probleme-benefice-nul.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "a476f893-47ad-40f1-ba6a-4ff3e8106a67",
+			"title": "Problème : la température a-t-elle valu 20 °C ?",
+			"fichier": "tspe-series-continuite-b/I2-probleme-temperature-a-t-elle-valu-20-degres.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-428"]
+		},
+		{
+			"id": "0c7c7952-4752-44cf-9a93-c95f93442ef6",
+			"title": "Problème : quand la population atteint-elle un seuil ?",
+			"fichier": "tspe-series-continuite-b/I3-probleme-population-seuil-atteint-une-fois.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "86a9382a-cbe1-4243-9a6c-c077579f7d38",
+			"title": "Problème : à quels instants l'objet est-il à une altitude donnée ?",
+			"fichier": "tspe-series-continuite-b/I4-probleme-altitude-d-un-objet-lance.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "valeurs intermédiaires",
+			"points": ["TSPE-430"]
+		},
+		{
+			"id": "d5252b76-af91-4581-85c1-86725c5527d3",
+			"title": "Encadrer une solution par balayage au pas 0,01",
+			"fichier": "tspe-series-continuite-b/J1-application-balayage-au-centieme.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "2874ad8b-a562-4847-b684-2fd226e3ae0c",
+			"title": "Une étape de dichotomie à la main",
+			"fichier": "tspe-series-continuite-b/J2-application-une-etape-de-dichotomie.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "4e5a9b4b-f333-4b21-9c37-3c74b9811054",
+			"title": "Arrondi au centième d'une solution",
+			"fichier": "tspe-series-continuite-b/J3-application-arrondi-au-centieme.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-431"]
+		},
+		{
+			"id": "857e8a44-8cb0-43b7-a301-ef53de360bdf",
+			"title": "Dichotomie : combien d'étapes pour une précision donnée ?",
+			"fichier": "tspe-series-continuite-b/K1-algorithme-nombre-d-etapes-de-dichotomie.json",
+			"branche": "Fonctions",
+			"notion": "Continuité",
+			"sousNotion": "encadrement d'une solution",
+			"points": ["TSPE-433"]
+		}
+	],
+	"niveaux": [],
+	"tags": []
+}

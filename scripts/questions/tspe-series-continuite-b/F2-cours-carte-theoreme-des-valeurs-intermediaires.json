@@ -1,0 +1,45 @@
+{
+	"id": "a3184052-469a-4aff-91ae-36d52139ece2",
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-428"
+	},
+	"title": "Cours : énoncer le théorème des valeurs intermédiaires",
+	"description": "Carte de cours : théorème des valeurs intermédiaires et cas strictement monotone.",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce le théorème des valeurs intermédiaires.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Théorème des valeurs intermédiaires.** Soit $f$ une fonction **continue** sur un intervalle $\\left[a\\,;b\\right]$. Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet **au moins une** solution dans $\\left[a\\,;b\\right]$.",
+					"Autrement dit, $f$ prend sur $\\left[a\\,;b\\right]$ toutes les valeurs comprises entre $f(a)$ et $f(b)$.",
+					"Si de plus $f$ est **strictement monotone** sur $\\left[a\\,;b\\right]$, la solution est **unique**."
+				]
+			},
+			"hint": "Commence par l'hypothèse sur $f$, puis dis ce que l'on sait de l'équation $f(x)=k$."
+		},
+		{
+			"statement": "$f$ est continue sur $\\left[a\\,;b\\right]$ et $k$ est compris entre $f(a)$ et $f(b)$. Que peut-on dire de l'équation $f(x)=k$ ? Et si $f$ est de plus strictement monotone ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"**Théorème des valeurs intermédiaires.** Soit $f$ une fonction **continue** sur un intervalle $\\left[a\\,;b\\right]$. Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet **au moins une** solution dans $\\left[a\\,;b\\right]$.",
+					"Autrement dit, $f$ prend sur $\\left[a\\,;b\\right]$ toutes les valeurs comprises entre $f(a)$ et $f(b)$.",
+					"Si de plus $f$ est **strictement monotone** sur $\\left[a\\,;b\\right]$, la solution est **unique**."
+				]
+			},
+			"hint": "Distingue « au moins une » et « exactement une » solution."
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}
