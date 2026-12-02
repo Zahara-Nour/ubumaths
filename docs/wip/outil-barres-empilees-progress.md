@@ -10,9 +10,9 @@ status: outil 114 codé, PR à ouvrir
 
 _Mis à jour le 2026-12-02, avant la PR de l'outil 114._
 
-- **État** : outil 114 codé, testé (24 tests de parseur/scène/PDF, 3 de rendu), PDF compilé par le
-  compilateur de prod, écran vu en clair et en sombre ; revue `code-reviewer` en cours.
-- **Prochaine action** : corriger la revue, ouvrir la PR, `pnpm pr:merger`, passer la ligne 114 au
+- **État** : outil 114 codé, testé (27 tests de parseur/scène/PDF, 1 d'ajustement, 3 de rendu), PDF
+  compilé par le compilateur de prod, écran vu en clair et en sombre ; revue faite et corrigée ; PR ouverte.
+- **Prochaine action** : CI verte → `pnpm pr:merger`, `pnpm pr:merger`, passer la ligne 114 au
   § 4 « Livré » d'`outils-manquants.md`, puis clore le lot (seul outil du lot).
 - **En attente de David** : rien.
 - **Pièges en cours** : `courbe-axes` touchera peut-être ` ```barres ` (second axe) :
@@ -74,3 +74,6 @@ quelles.
   `statistiques.md`, `utilitaires-et-demos.md`.
 - Vu : PDF du compilateur de prod (4 couches, `valeurs: oui`) ; écran iPhone clair et sombre sur
   `/aide-ecriture/blocs/statistiques`, 0 erreur de console.
+- Revue (`code-reviewer`, Sonnet) : 1 bug (total flottant 100,00000000000001 refusé par `axe:`),
+  3 mineurs (largeur minimale avec `valeurs: oui`, valeurs de morceaux minces superposées, légende
+  PDF hors du bloc insécable) : les quatre corrigés, avec un test chacun.
