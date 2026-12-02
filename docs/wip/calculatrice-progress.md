@@ -11,8 +11,7 @@ _Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
   comportements de K1 à K6) ; rien n'est codé.
 - **Prochaine action** : K0 (valeur approchée pleine précision + unité d'angle dans le contexte,
   additif) puis K1, dans le worktree `ubumaths-wt-calculatrice`, tests d'abord.
-- **En attente de David** : Q7 (`arccos(1/2)` en degrés : `60` ou `60°`), § « K0 » ; K0 n'est
-  pas commencé.
+- **En attente de David** : rien (Q1 à Q7 tranchées) ; K0 pas commencé.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
   de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
   registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
@@ -530,7 +529,7 @@ quand elle le jugera bon.
   (≈) ; `2^40` → `1099511627776` (=) ; `0,3^1000` → mantisse de 15 chiffres × 10⁻⁵²³.
 - **K0-N2** Contexte en degrés : `cos(60)` → `1/2` ; `sin(30) + 1` → `3/2` ; `tan(45)` → `1` ;
   `cos(1)` → `≈ 0,999847695156391` ; `cos(60°)` inchangé.
-- **K0-N3** Réciproques en degrés : `arccos(1/2)` → voir Q7.
+- **K0-N3** Réciproques en degrés : `arccos(1/2)` → `60`, `arctan(1)` → `45` (Q7).
 - **K0-L1** Sans unité donnée : radians, comme aujourd'hui (corpus et suites de l'Atelier verts).
 - **K0-L2** En radians, `cos(60°)` reste en degrés (décision 23).
 - **K0-L3** Les commandes (`résoudre cos(x) = 1/2`) ne lisent pas encore l'unité : K0 ne touche
@@ -550,8 +549,15 @@ range — « Remplacer f ? » se pose entre les deux. Règle de David côté C2 
 gauche décide ; `f(x,y) = …` refusé. Elle reprendra plus tard le retrait de l'arrondi (corpus
 compris) ; elle n'inscrit pas les écarts √(−1) et ln(0) sans demande de David.
 
-**Q7 — `arccos(1/2)` en degrés.** (a) `60`, un nombre, comme toutes les calculatrices (reco :
-la copie dans le champ réponse donne ce que la question attend) ; (b) `60°`, avec l'unité.
+**Q7 — tranchée (« a », 2026-12-02)**, après une première réponse « en radians » de David
+(« quand on utilise arccos, c'est qu'on sait manipuler les radians ») et l'objection : en 3e et en
+2de on calcule un angle de triangle en degrés avec arccos (`Â = arccos(0,6) ≈ 53,13°`), avant les
+radians (1re spé). Donc les réciproques suivent l'étiquette DEG / RAD : collège toujours en
+degrés (`arccos(0,6)` → `≈ 53,13010`) ; lycée en radians au départ (`≈ 0,9272952`), en degrés
+après la bascule. La réponse est un nombre, sans `°`.
+
+**Écarts inscrits** (« inscris les écarts ») : **V168** (`√(−1)` recopiée) et **V169** (`ln(0)`,
+`ln(−2)` recopiés), au registre comme dans l'Atelier (vérifié par `runInput`).
 
 ## Choix à faire (un par un, avec David)
 
