@@ -14,8 +14,8 @@ couvre:
 
 ## À quoi ça sert
 
-Une calculatrice à nous : sur une page publique (devoirs à la maison) et, plus tard, dans un modèle
-de question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
+Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans un modèle de
+question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
 ## Ce qui est là (K1)
@@ -70,8 +70,54 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
 - Entrée répétée sur une ligne refusée ne la remet pas dans l'historique (`isRepeatedRefusal`) ;
   ↑ après un refus rend la ligne d'avant, pas celle déjà affichée (`NaturalField.recall`).
 
+## Dans une question (K3)
+
+- **Réglage du prof** : `options.calculator = { preset, apps }` du modèle (colonne jsonb
+  `options`, recopiée par l'instance). Le prof règle le préréglage et les applications, rien
+  d'autre (`CalculatorOptionEditor.svelte`, sous « Question de cours » dans l'éditeur ; Lycée
+  proposé si tous les niveaux du modèle sont au lycée, toutes les applications cochées au départ ;
+  celles pas encore construites se cochent, marquées « (bientôt) »).
+- **Validation** (`question.ts`) : `calculatorOptionSchema`, strict, branché dans `optionsSchema`
+  (API) et la version stricte des modèles : préréglage parmi deux, applications du préréglage,
+  au moins une, sans doublon. À la lecture, `readCalculatorOption` est indulgente : application
+  inconnue ou retirée ignorée, valeur fausse → pas de calculatrice, la question s'affiche.
+  L'élève ne voit que les applications construites (`questionApps`) ; aucune → pas de bouton.
+- **Masquée en production** (case du prof et bouton de l'élève) : `CALCULATOR_IN_QUESTIONS_OPEN`
+  (`question-open.ts`, `dev`), à part de `question.ts` que lisent des scripts hors SvelteKit. Un
+  modèle qui a déjà le réglage montre la case même en prod, pour ne pas le perdre en silence.
+- **Où le bouton apparaît** : prop `showCalculator` de `FlashCard` et `QuestionCard`, passée par
+  les formes où l'élève répond — Flash-cards, Saisie, révision (SRS), évaluation
+  (`TestInteractive` ; l'évaluation notée ne reçoit que la question publique : `toPublicQuestion`
+  y recopie le réglage relu par `readCalculatorOption`, préréglage et applications seuls,
+  `toDisplayInstance` le rend aux `options`) — et par les aperçus du prof (onglets Flash-card et Contrôle blanc,
+  aperçu de l'éditeur). Jamais au verso (`hidden` quand la carte est retournée), ni dans les
+  vignettes du catalogue, « En classe » ou les combats. Carte de cours dans `QuestionCard` : pas
+  de bouton (son verso est dans la même carte).
+- **Composants** : `QuestionCalculator.svelte` (léger : bouton, Ctrl + K, insertion) charge
+  `QuestionCalculatorPanel.svelte` à la première ouverture, rendu par portail dans `body` (une
+  carte retournable est transformée : `position: fixed` y serait relatif à la carte).
+  - ≥ 1024 px : panneau de 24 rem à droite ; la page se décale (`body.calculatrice-panneau`,
+    jamais par-dessus) ; chaque ligne de l'historique se copie (prop `lineActions` de
+    `CalculsApp`, au survol, la dernière toujours).
+  - Sinon : plein écran ; « ▾ Question », glisser vers le bas ou Échap → barre repliée en bas
+    (`body.calculatrice-barre`) : dernière saisie à gauche (la toucher rouvre), dernière valeur
+    à droite (la toucher copie ; deux valeurs → « Valeur exacte » / « Valeur approchée », ou
+    « Écriture décimale » quand c'est `=`).
+  - Une calculatrice **neuve par question**, rien dans le navigateur ; fermée ou repliée, elle
+    reste montée (la saisie en cours survit).
+- **Copie** (`copyChoices`) : dans le dernier champ réponse touché de la carte, sinon le premier ;
+  case à trous sans curseur → la première case vide ; `insert` de MathLive puis un `input`. Sans
+  champ réponse (carte de cours), pas de copie. Une réponse en texte, un refus, l'aide : rien.
+- **Ctrl + K** : la dernière calculatrice montée dont le bouton se voit (l'aperçu garde ses
+  onglets cachés montés).
+- **Boutons flottants** marqués `data-sous-calculatrice` (signaler un bug, compagnon) : masqués
+  tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
+  (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
+
 ## Pièges
 
 - Une écriture hors de la liste blanche de `isSafeLatex` (`\unit{…}`, `\placeholder{}`) fait
   tomber sa ligne du stockage à la relecture.
 - L'unité des angles n'est pas gardée : le lycée rouvre toujours en radians (décision 23).
+- Aperçu du prof : la page regénère son instance au chargement, ce qui refait la carte ; une
+  calculatrice ouverte avant est perdue (sonde Playwright trop rapide, 2026-12-02).

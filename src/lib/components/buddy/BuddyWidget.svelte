@@ -262,7 +262,8 @@
 </script>
 
 {#if buddy}
-	<div class="fixed right-6 bottom-20 z-40">
+	<!-- `data-sous-calculatrice` : masqué pendant que la calculatrice d'une question est ouverte -->
+	<div class="fixed right-6 bottom-20 z-40" data-sous-calculatrice>
 		<!-- Speech bubble -->
 		<BuddySpeechBubble
 			message={currentMessage}

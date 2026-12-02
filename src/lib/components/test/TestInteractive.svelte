@@ -394,6 +394,7 @@
 						size="lg"
 						{collectOnly}
 						unitKeys={currentItem.unitKeys}
+						showCalculator
 					/>
 				</div>
 			{/key}

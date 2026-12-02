@@ -26,6 +26,7 @@ import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import type { ConstraintMode, GradeLevel, InstanceBlank, QuestionInstance } from './types';
 import { isWorkFigureBlank } from './graded-part';
 import { findUnmaskedAnswers, maskGestureAnswers } from './masked-statement';
+import { readCalculatorOption, type CalculatorOption } from '#lib/calculator/question.ts';
 
 // Types
 export interface PublicBlank {
@@ -81,6 +82,11 @@ export interface PublicQuestion {
 	capitalPairs?: CapitalPairs;
 	/** Niveaux de la carte (clavier : onglet « n! » en Terminale) : aucune réponse, aucun indice */
 	grades?: GradeLevel[];
+	/**
+	 * Calculatrice réglée par le prof (chantier calculatrice, K3) : préréglage et
+	 * applications seuls, relus par la liste fixe ; ne dit rien de la réponse
+	 */
+	calculator?: CalculatorOption;
 }
 
 // Functions
@@ -145,6 +151,8 @@ export function toPublicQuestion(
 	if (instance.genericFunctions?.length) question.genericFunctions = [...instance.genericFunctions];
 	if (instance.capitalPairs) question.capitalPairs = instance.capitalPairs;
 	if (instance.grades?.length) question.grades = [...instance.grades];
+	const calculator = readCalculatorOption(instance.options);
+	if (calculator) question.calculator = { preset: calculator.preset, apps: [...calculator.apps] };
 
 	question.blanks = (instance.blanks ?? []).map(publicBlank);
 	if (instance.expressions?.length) {
@@ -171,7 +179,12 @@ export function toDisplayInstance(question: PublicQuestion): QuestionInstance {
 		level: 0,
 		generatedAt: '',
 		...(question.exerciseInstruction && { exerciseInstruction: question.exerciseInstruction }),
-		...(question.spaces && { options: { constraints: { spaces: question.spaces } } }),
+		...((question.spaces || question.calculator) && {
+			options: {
+				...(question.spaces && { constraints: { spaces: question.spaces } }),
+				...(question.calculator && { calculator: question.calculator })
+			}
+		}),
 		...(question.genericFunctions?.length && { genericFunctions: question.genericFunctions }),
 		...(question.capitalPairs && { capitalPairs: question.capitalPairs })
 	};

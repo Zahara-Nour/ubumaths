@@ -49,6 +49,7 @@ export { GRADE_CODES, GRADES, type GradeCode } from '#lib/types/grades.ts';
 import type { RenderedStep, SchoolLevel } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { CapitalPairs } from '#lib/mathAST/parser/types.ts';
 import type { SuperfluRuleId } from '#lib/mathAST/superflu/rules.ts';
+import type { CalculatorOption } from '#lib/calculator/question.ts';
 import type { ConstructionCheck } from '#lib/ubumark/types/construction.ts';
 import type { HiddenCellKind } from '#lib/ubumark/types/variation-table.ts';
 
@@ -700,6 +701,10 @@ export interface QuestionTemplate {
 		 *  réponse : `{ x: 'positive', n: 'natural' }`. Transmises à
 		 *  `areEquivalent` par la correction ; jamais sur une variable tirée. */
 		answerAssumptions?: AnswerAssumptions;
+
+		/** Calculatrice (chantier calculatrice, K3) : préréglage et applications
+		 *  choisis par le prof. Lue côté élève par `readCalculatorOption`. */
+		calculator?: CalculatorOption;
 	};
 
 	// ---- Metadata (shared across all variations) ----

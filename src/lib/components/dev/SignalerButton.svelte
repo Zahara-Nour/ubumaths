@@ -89,6 +89,7 @@
 {#if available}
 	<button
 		type="button"
+		data-au-dessus-de-la-barre
 		class="fixed bottom-2 left-2 z-[250] rounded-full border border-border bg-background/90 px-3 py-1 text-xs font-medium text-muted-foreground shadow-md backdrop-blur hover:text-foreground"
 		aria-expanded={open}
 		aria-controls="signaler-dev"

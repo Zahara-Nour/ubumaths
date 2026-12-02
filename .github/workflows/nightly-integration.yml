@@ -74,6 +74,7 @@ on:
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
       # src/lib : dossiers atteints par la suite
+      - 'src/lib/calculator/**'
       - 'src/lib/dictionary/**'
       - 'src/lib/math/**'
       # Passage quotidien du carnet de liaison (courriels, forme du carnet)
