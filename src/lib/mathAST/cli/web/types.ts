@@ -4,6 +4,7 @@
  * Type definitions specific to the browser-based REPL interface.
  */
 
+import type { DefinitionLine } from '../core/definition-line';
 import type { MathNode } from '../../types';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 
@@ -42,6 +43,13 @@ export interface ReplExecutionResult {
 	 * (`x+1` recopiée) seront tranchées par les PR suivantes du lot 2.
 	 */
 	readonly answer?: string;
+
+	/**
+	 * La ligne DÉFINIT un objet (`f(x) = 2x+3`, `a = 2`) : ce qu'elle écrit, lu sans
+	 * rien ranger — l'outil le range dans sa mémoire des objets (PR C2, ADR 0048).
+	 * Présent seulement quand la porte a reçu un contexte de calcul.
+	 */
+	readonly definition?: DefinitionLine;
 
 	/**
 	 * Une phrase pour l'élève, À CÔTÉ de la réponse (étape H de

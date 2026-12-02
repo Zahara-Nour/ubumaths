@@ -178,7 +178,6 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 		['f(x) = x pour x<2 ; x^2 pour x>=2', 'Les fonctions par morceaux'],
 		['u(n+1) = 2u(n)', 'Les suites récurrentes'],
 		['u_{n+1} = 2u_n', 'Les suites récurrentes'],
-		['f(x,y) = x+y', 'Les fonctions de plusieurs variables'],
 		['d : y = 3x-2', 'Les courbes'],
 		['d = 5 km', 'Les grandeurs']
 	])('%s', (line, subject) => {
@@ -265,12 +264,23 @@ describe('B11 — les refus de la mémoire', () => {
 		expect(last('.renommer g h')).toBe("« g » n'existe pas.");
 	});
 
-	it('un genre ne change pas', () => {
-		expect(last('a = 2', 'a(x) = x^2')).toBe('« a » est déjà une valeur.');
+	it("un genre ne change pas : la phrase de l'Atelier (PR C2)", () => {
+		expect(last('a = 2', 'a(x) = x^2')).toBe(
+			'« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer une fonction.'
+		);
 	});
 
-	it('une dérivée ne se définit pas', () => {
-		expect(last("f'(x) = 3x")).toBe('Une dérivée ne se définit pas, elle se calcule : .dériver f');
+	it("une dérivée ne se définit pas : la phrase de l'Atelier (PR C2)", () => {
+		expect(last("f'(x) = 3x")).toBe(
+			"f′ est la dérivée de f : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver f"
+		);
+	});
+
+	it('une fonction de plusieurs variables est refusée, rien ne reste (Q-C2-3)', () => {
+		const { texts, session } = play('f(x,y) = x+y');
+		expect(texts[0]).toBe('Les fonctions de plusieurs variables ne sont pas encore lues ici.');
+		expect(session.memory.names).toEqual([]);
+		expect(sackNames(session)).toEqual([]);
 	});
 
 	it('un refus du registre sans texte dit quand même son message', () => {

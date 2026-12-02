@@ -193,7 +193,9 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		}
 	}
 
-	const context: CalculationContext = { values, functions };
+	// Tous les noms pris, prêts ou non : la lecture d'une ligne qui définit (PR C2)
+	const names = new Map(memory.objects.map((object) => [object.name, object.kind]));
+	const context: CalculationContext = { values, functions, names };
 	contexts.set(memory, { mark, context });
 	return context;
 }

@@ -686,7 +686,7 @@ lettre._ La suggestion suit la variable de l'objet qui cite (`a(t)`, `a(n)` pour
 pour une valeur, _Écris une de ses valeurs, comme a(2)…_ ; une suite citée dans une fonction ou
 une valeur, _Écris un de ses termes, comme u(2)…_ Les cartes `f′` et `f⁻¹` n'y passent pas
 (elles suivent f). **Redéfinir un nom sous un autre type est refusé** (V62, corrigé le
-2026-10-20, `defineObject`, `calcul.ts`) : `a = 3` puis `a(x) = x^2`, `a = x^2` ou `a(n) = 2n` →
+2026-10-20 ; depuis la PR C2, `planDefinition`, `object-memory/definition.ts`) : `a = 3` puis `a(x) = x^2`, `a = x^2` ou `a(n) = 2n` →
 _« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer une fonction._ ; de même
 entre fonction et suite. Avant, l'objet gardait son type rangé avec la nouvelle définition (une
 valeur a = x²), et `a = 3`, `f(x) = a x`, `a(x) = x^2` échappait au refus ci-dessus : `.dériver f`
@@ -2241,6 +2241,20 @@ Trois ponts à **sens unique**, tous idempotents (une empreinte évite de refair
   (« Pour définir « b », écris b = 5. », V166 : plus de valeur fantôme). Une fonction liée s'y lit
   comme une fonction quel que soit son nom (`k(x) = x+1` puis `k(0)` → 1 ; avant le 2026-10-13,
   seuls f, g, h, u, v, w l'étaient) : le moteur passe son état à chaque lecture ;
+  **Une ligne qui définit** (PR C2 de `registre-reference`, 2026-12-02) n'a plus qu'une lecture
+  et un rangement, communs à l'Atelier, à `pnpm math` et à la calculatrice. La lecture est au
+  registre (`readDefinitionLine`, `mathAST/cli/core/definition-line.ts`) : la FORME du membre de
+  gauche décide — un nom seul ou `f(lettre)` définit et redéfinit, tout le reste est une
+  question ; `a == 2` demande toujours (« vrai », a garde sa valeur ; avant, la carte a passait
+  en erreur) ; `f(a) = 4` quand a est une valeur et f existe est une question (avant : refus de
+  la lettre, qui reste quand f n'existe pas) ; `f(x,y) = x+y` est refusée (« Les fonctions de
+  plusieurs variables ne sont pas encore lues ici. » ; avant, la ligne était recopiée et rien
+  n'était créé). Le rangement est en deux temps (`object-memory/definition.ts`) :
+  `planDefinition` dit ce que la ligne ferait — genre, formule rangée en x, lettre, objet
+  existant qu'elle remplacerait, note « f est remplacée… » — ou la refuse, sans rien écrire ;
+  `storeDefinition` crée ou redéfinit. `storedDefinition` (`calcul.ts`) enchaîne les deux et
+  habille (grandeur `d = 5 km`, tracé d'office, notes). Récurrences, « sur », morceaux, points,
+  courbes et constructions gardent leur lecture dans `calcul.ts` jusqu'aux PR C5 à C7 ;
 - `syncPlots` (`plot-sync.ts`) : l'atelier détient l'état, le grapheur le reflète. Rien de ce qui
   se passe dans le grapheur ne remonte. ⚠️ L'effet qui l'appelle lit et écrit le store : s'il
   cessait d'être idempotent, il bouclerait. Il reçoit aussi les abscisses lues dans la console

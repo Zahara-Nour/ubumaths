@@ -20,7 +20,11 @@ function ast(text: string): MathNode {
 function context(): CalculationContext {
 	return {
 		values: new Map([['a', ast('3')]]),
-		functions: { f: { parameters: ['x'], expression: ast('2x+1') } }
+		functions: { f: { parameters: ['x'], expression: ast('2x+1') } },
+		names: new Map([
+			['a', 'value'],
+			['f', 'function']
+		])
 	};
 }
 

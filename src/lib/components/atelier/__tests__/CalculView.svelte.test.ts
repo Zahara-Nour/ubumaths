@@ -131,6 +131,45 @@ describe('le parcours de la vue Calcul', () => {
 		expect(lines.at(-1)?.textContent).not.toMatch(/=\s*6|^6$/);
 	});
 
+	// registre-reference, PR C2 (David, 2026-12-02) : « == » demande, ne définit jamais
+	it('`a == 2` répond vrai et la carte a garde sa valeur', async () => {
+		const { atelier, submit, container } = await open();
+		await submit('a = 2');
+
+		await submit('a == 2');
+
+		expect(atelier.get('a')).toMatchObject({ definition: '2', status: 'ok' });
+		expect(container.querySelector('.refus')).toBeNull();
+		const lines = [...container.querySelectorAll('.historique li')];
+		expect(lines.at(-1)?.textContent).toContain('vrai');
+	});
+
+	// PR C2, Q-C2-1 : `f(a) = 4` avec a et f existants est une question
+	it('`f(a) = 4` répond vrai quand a et f existent, f reste x^2', async () => {
+		const { atelier, submit, container } = await open();
+		await submit('a = 2');
+		await submit('f(x) = x^2');
+
+		await submit('f(a) = 4');
+
+		expect(atelier.get('f')?.definition).toBe('x^2');
+		expect(container.querySelector('.refus')).toBeNull();
+		const lines = [...container.querySelectorAll('.historique li')];
+		expect(lines.at(-1)?.textContent).toContain('vrai');
+	});
+
+	// PR C2, Q-C2-3 : la ligne était recopiée comme si f existait
+	it("refuse `f(x,y) = x+y` d'une phrase, sans rien créer", async () => {
+		const { atelier, submit, container } = await open();
+
+		await submit('f(x,y) = x+y');
+
+		expect(atelier.names).toEqual([]);
+		expect(container.querySelector('.refus')?.textContent).toContain(
+			'Les fonctions de plusieurs variables ne sont pas encore lues ici.'
+		);
+	});
+
 	// Décision de David (2026-10-08, Q1) : une seule lettre est la variable.
 	// L'ancienne indication « Calcul par rapport à x » n'a plus lieu d'être ;
 	// une note visible avec la réponse reste couverte par « f′ existe déjà ».

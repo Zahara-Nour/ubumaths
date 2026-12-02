@@ -25,6 +25,7 @@ function context(angleUnit?: 'deg' | 'rad'): CalculationContext {
 	return {
 		values: new Map([['a', ast('60')]]),
 		functions: {},
+		names: new Map([['a', 'value']]),
 		...(angleUnit !== undefined && { angleUnit }),
 		fullPrecision: true
 	};
@@ -320,11 +321,15 @@ describe('seconde revue de K0 — sur demande, et honnête', () => {
 	it('sans le drapeau fullPrecision, pas de fullDecimal (l’Atelier ne paie rien)', () => {
 		const engine = new WebReplEngine();
 		expect(engine.execute('\\sqrt{34}').fullDecimal).toBeUndefined();
-		const bare = engine.executeTyped('√34', { values: new Map(), functions: {} });
+		const bare = engine.executeTyped('√34', { values: new Map(), functions: {}, names: new Map() });
 		expect(bare.fullDecimal).toBeUndefined();
 		expect(bare.fullDecimalExact).toBeUndefined();
 		expect(bare.decimal).toBe('5{,}8310');
-		const quantity = engine.executeTyped('2*5[km]/3', { values: new Map(), functions: {} });
+		const quantity = engine.executeTyped('2*5[km]/3', {
+			values: new Map(),
+			functions: {},
+			names: new Map()
+		});
 		expect(quantity.fullDecimal).toBeUndefined();
 		expect(quantity.decimal).toBe('3{,}3333~\\unit{km}');
 	});

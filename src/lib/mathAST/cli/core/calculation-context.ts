@@ -13,6 +13,7 @@
 
 import type { MathNode } from '../../types';
 import type { FunctionBindings } from '../../eval/function-bindings';
+import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
 
 export interface CalculationContext {
@@ -23,6 +24,11 @@ export interface CalculationContext {
 	 * formule, `f'` et `f⁻¹` déjà dépliées.
 	 */
 	readonly functions: Readonly<FunctionBindings>;
+	/**
+	 * TOUS les noms pris chez l'appelant et leur genre, prêts ou non (PR C2) : ce
+	 * que la lecture d'une ligne qui définit a besoin de savoir (`definition-line.ts`).
+	 */
+	readonly names: ReadonlyMap<string, KnownKind>;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`
