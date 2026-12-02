@@ -1,7 +1,7 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage fin et phase 0 de C1 écrits, à valider par David
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé, C1 en cours
 ---
 
 ## Reprendre ici
@@ -23,8 +23,8 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **étape C — le contexte de calcul**. Découpage fin (neuf PR, C1 à C9)
   et phase 0 de C1 ÉCRITS le 2026-12-02, section « Étape C — découpage fin et phase 0 de C1 » en
-  fin de journal : **rien n'est codé, ATTENDRE les réponses de David à Q-C1, Q-C2, Q-C3**. Puis
-  C1 : tests rouges, le contexte passe la porte, `syncEngine` disparaît. À garder en tête : les
+  fin de journal : validés par David (« je te suis »). **C1 en cours** :
+  tests rouges, le contexte passe la porte, `syncEngine` disparaît. À garder en tête : les
   besoins de la calculatrice (sections « Message de la session calc ») ; prévenir « calc » avant
   de changer l'écriture d'une réponse de `.résoudre`.
 - **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
@@ -32,9 +32,11 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : Q-C1 (le découpage en neuf PR et leur ordre), Q-C2 (`b <- 5` dans
-  l'Atelier : refus d'une phrase, ou carte créée), Q-C3 (statistiques, lois, `.tabuler` : dans
-  l'étape C, ou après D).
+- **En attente de David** : rien.
+- **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
+  NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
+  l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
+  lois et `.tabuler` sont la famille C8 de l'étape C.
 - **Tranché le 2026-12-02 (« je valide », sur les six questions de la phase 0 de B) — NE PAS
   reposer** : `a = 2` crée la valeur dans `pnpm math` ; genres lus à l'étape B = valeur,
   fonction, suite explicite ; mots `.objets`, `.supprimer f` (emporte ce qui en dépend et le
@@ -3604,7 +3606,7 @@ définition ; le build de prod non lancé pour `import.meta.env?.DEV`.
 - Rangement signalé par `pnpm pr:merger 3587` (« Cannot fast-forward your working tree ») : le
   dépôt principal est propre et à jour après coup (`git status -sb`), rien à récupérer.
 
-## Étape C — découpage fin et phase 0 de C1 (2026-12-02, À VALIDER par David, rien n'est codé)
+## Étape C — découpage fin et phase 0 de C1 (2026-12-02, VALIDÉS par David : « je te suis »)
 
 Go de David (« go »). Worktree `ubumaths-wt-registre-reference-contexte`, branche
 `refactor/registre-reference-contexte`.
@@ -3717,3 +3719,10 @@ Revue : `code-reviewer` en Opus (mathAST). Pas de données d'élèves.
 - **Q-C3 — statistiques, lois, `.tabuler`.** (a) dernière famille de l'étape C (C8), avant de
   finir `pnpm math` (reco : la calculatrice en a besoin, et sans elles `pnpm math` ne rejoue pas
   un Atelier entier) ; (b) après l'étape D, dans un chantier à part avec la calculatrice.
+
+### Réponses de David (2026-12-02 : « je te suis »)
+
+Après « je ne comprends rien à ce que veut faire l'étape C » et une explication en mots simples
+(le bricolage d'aujourd'hui : l'Atelier recopie ses objets dans un carnet caché du registre et
+réécrit la ligne ; l'étape C le remplace par une fiche donnée à chaque calcul). Q-C1 : les neuf
+PR dans cet ordre. Q-C2 : (a), refus d'une phrase. Q-C3 : (a), famille C8.
