@@ -5,17 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3618 (K4, Hasard, mergée)._
+_Mis à jour le 2026-12-02, K5 écrit et revu, PR à ouvrir._
 
-- **État** : K0 à K4 et #3615 mergées. Aucun worktree ouvert.
-- **Prochaine action** : K5 (tracé), dans un worktree neuf `ubumaths-wt-calculatrice-k5`
-  (`feat/calculatrice-k5`) ; ensuite le téléphone à l'horizontale.
+- **État** : K0 à K4 mergées ; K5 (deux doigts, « Ajuster », banc `/dev/banc-trace` face à
+  NumWorks) écrit, revu, corrigé sur `feat/calculatrice-k5`. Écart V178 inscrit (marques
+  d'analyse sur les courbes denses).
+- **Prochaine action** : PR de K5, CI, merge ; puis le téléphone à l'horizontale.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3) ; avis sur les choix K4 faits sans question (fréquences décimales, pas %).
+  barre repliée de K3, **zoom à deux doigts**) ; avis sur les choix K4 (fréquences décimales,
+  pas %) ; V178 : plafonner les marques d'analyse sur une courbe dense ?
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
   Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port).
-- **Worktree / branche** : aucun (K4 retiré après merge).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k5` · `feat/calculatrice-k5`.
 
 ---
 
@@ -919,3 +921,17 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
   `/grapheur?f=x^2-40` : écart des doigts ×4 → fenêtre de ±10 à ±2,5 ; « Ajuster » ensuite →
   y de −40 à −34 sur ces abscisses ; aucune erreur de console. iPhone SE (375 px) : la barre à
   huit boutons débordait de quelques pixels → espaces resserrés sous 640 px.
+
+### K5 — corrigés de la revue (2026-12-02, `code-reviewer` Sonnet, aucun bloquant)
+
+- Un troisième doigt qui se levait cassait le zoom (le pinch passait en déplacement) : seule la
+  levée d'un doigt du zoom le termine, même garde sur `pointercancel`.
+- `isPrimary` vaut par type de pointeur : la souris effaçait les doigts posés → on n'oublie que
+  les pointeurs du même type.
+- « Ajuster » écrêtait aussi les points des nuages (droite y = 2 + point (3 ; 50) : point hors
+  cadre) → l'écrêtage ne porte que sur les courbes, points ajoutés ensuite, tous montrés.
+- « Ajuster » ignorait les suites → termes des suites en rangs cadrés ; l'escalier non.
+- Assumé et écrit (doc, commentaire) : un pic plus étroit que 4 % de la fenêtre passe pour un
+  pôle. Laissé : dérive de l'ancre au-delà de 10¹⁰ ou sous 10⁻⁶ de large.
+- 5 tests de plus (4 rouges sans la correction ; celui de l'épinglage après un zoom protège un
+  comportement déjà juste). Doc : `grapheur.md`, `utilitaires-et-demos.md` (`/dev/banc-trace`).

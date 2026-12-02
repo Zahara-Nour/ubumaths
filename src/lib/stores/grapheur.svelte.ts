@@ -28,6 +28,7 @@ import type {
 import {
 	DEFAULT_PARAMETER_MAX,
 	DEFAULT_PARAMETER_MIN,
+	isCobwebEnabled,
 	isExplicitFunction,
 	isScatter,
 	isSequence,
@@ -35,8 +36,10 @@ import {
 	RESERVED_PARAMETER_NAMES
 } from '#lib/grapheur/types.ts';
 import {
+	computeSequenceTerms,
 	DEFAULT_COBWEB_STEPS,
 	nextSequenceName,
+	toComputeSpec,
 	parseSequence,
 	DEFAULT_FIRST_TERM_MIN,
 	DEFAULT_FIRST_TERM_MAX
@@ -618,7 +621,7 @@ class GrapheurStore {
 
 	/**
 	 * « Ajuster » : garde les abscisses et choisit les ordonnées qui montrent les
-	 * courbes et les nuages visibles (`fitToCurves`).
+	 * courbes, les nuages et les suites (en rangs) visibles (`fitToCurves`).
 	 *
 	 * @returns `false` si rien de visible n'a de point dans ces abscisses : la vue ne change pas
 	 */
@@ -633,6 +636,14 @@ class GrapheurStore {
 			} else if (isScatter(plot)) {
 				const count = Math.min(plot.xs.length, plot.ys.length);
 				for (let i = 0; i < count; i++) points.push({ x: plot.xs[i], y: plot.ys[i] });
+			} else if (isSequence(plot) && !isCobwebEnabled(plot)) {
+				// Les termes aux rangs de la fenêtre. L'escalier vit dans le plan
+				// (uₙ ; uₙ₊₁), où les abscisses ne sont pas des rangs : il n'est pas cadré.
+				const spec = toComputeSpec(plot, this.parameterBindings);
+				if (!spec) continue;
+				for (const term of computeSequenceTerms(spec, Math.floor(this.viewport.xMax))) {
+					points.push({ x: term.n, y: term.value });
+				}
 			}
 		}
 		const fitted = fitToCurves(this.viewport, curves, points);

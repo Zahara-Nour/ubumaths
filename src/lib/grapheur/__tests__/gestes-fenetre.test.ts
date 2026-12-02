@@ -153,6 +153,12 @@ describe('fitToCurves — « Ajuster »', () => {
 		expect(vp!.yMin).toBeGreaterThan(-100);
 	});
 
+	it('limite : un point de nuage loin d’une droite plate reste dans le cadre', () => {
+		const vp = fitToCurves(SQUARE, [() => 2], [{ x: 3, y: 50 }]);
+		expect(vp!.yMax).toBeGreaterThan(50);
+		expect(vp!.yMin).toBeLessThan(2);
+	});
+
 	it('erreur : aucune courbe définie dans la fenêtre → rien à cadrer', () => {
 		expect(fitToCurves(SQUARE, [(x) => (x > 100 ? x : null)])).toBeNull();
 		expect(fitToCurves(SQUARE, [])).toBeNull();

@@ -98,6 +98,67 @@ describe('GraphSVG — zoom à deux doigts', () => {
 		expect(grapheurStore.isInteracting).toBe(false);
 	});
 
+	it('un troisième doigt qui se pose puis se lève ne casse pas le zoom', async () => {
+		const svg = await mount();
+		const before = width();
+
+		finger(svg, 'pointerdown', 51, 300, 300, true);
+		finger(svg, 'pointerdown', 52, 400, 300);
+		finger(svg, 'pointerdown', 53, 100, 100);
+		finger(svg, 'pointerup', 53, 100, 100);
+		finger(svg, 'pointermove', 51, 250, 300);
+		finger(svg, 'pointermove', 52, 450, 300);
+
+		expect(width()).toBeCloseTo(before / 2, 5);
+		finger(svg, 'pointerup', 51, 250, 300);
+		finger(svg, 'pointerup', 52, 450, 300);
+		expect(grapheurStore.isInteracting).toBe(false);
+	});
+
+	it('un zoom commencé sur un terme de suite n’épingle rien en se terminant', async () => {
+		const id = grapheurStore.addSequence('explicit', '2n');
+		grapheurStore.updateSequence(id, { firstIndex: 0 });
+		grapheurStore.setViewport({ xMin: -1, xMax: 6, yMin: -2, yMax: 12 });
+		const svg = await mount();
+		await new Promise((resolve) => setTimeout(resolve, 50));
+		// Le terme (2 ; 4) dans le graphe de 800 × 600 du test.
+		const tx = (3 / 7) * 800;
+		const ty = (8 / 14) * 600;
+
+		finger(svg, 'pointermove', 61, tx, ty);
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		finger(svg, 'pointerdown', 61, tx, ty, true);
+		finger(svg, 'pointerdown', 62, tx + 100, ty);
+		finger(svg, 'pointerup', 62, tx + 100, ty);
+		finger(svg, 'pointerup', 61, tx, ty);
+
+		expect(grapheurStore.pinnedLabels).toEqual([]);
+	});
+
+	it('la souris qui appuie pendant un zoom n’efface pas les doigts posés', async () => {
+		const svg = await mount();
+		const before = width();
+
+		finger(svg, 'pointerdown', 71, 300, 300, true);
+		finger(svg, 'pointerdown', 72, 400, 300);
+		const rect = svg.getBoundingClientRect();
+		svg.dispatchEvent(
+			new PointerEvent('pointerdown', {
+				clientX: rect.left + 50,
+				clientY: rect.top + 50,
+				bubbles: true,
+				pointerId: 1,
+				pointerType: 'mouse',
+				isPrimary: true,
+				button: 0
+			})
+		);
+		finger(svg, 'pointermove', 71, 250, 300);
+		finger(svg, 'pointermove', 72, 450, 300);
+
+		expect(width()).toBeCloseTo(before / 2, 5);
+	});
+
 	it('un doigt seul déplace toujours la vue (gestes de l’atelier gardés)', async () => {
 		const svg = await mount();
 		const before = { ...grapheurStore.viewport };
@@ -134,6 +195,17 @@ describe('ViewportControls — « Ajuster »', () => {
 		expect(grapheurStore.viewport.xMax).toBe(before.xMax);
 		expect(grapheurStore.viewport.yMin).toBeLessThan(-40);
 		expect(grapheurStore.viewport.yMax).toBeGreaterThan(60);
+	});
+
+	it('une suite en rangs est cadrée par ses termes', async () => {
+		const id = grapheurStore.addSequence('explicit', 'n^2');
+		grapheurStore.updateSequence(id, { firstIndex: 0 });
+
+		await clickFit();
+
+		// Termes 0, 1, 4, … 100 aux rangs 0 à 10.
+		expect(grapheurStore.viewport.yMax).toBeGreaterThan(100);
+		expect(grapheurStore.viewport.yMin).toBeLessThan(0);
 	});
 
 	it('une courbe cachée ne compte pas ; sans courbe, la vue ne bouge pas', async () => {

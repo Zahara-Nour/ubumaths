@@ -239,16 +239,20 @@ Chantier calculatrice, K5 (décision 26), dans le graphe commun à l'atelier et 
   geste ; `pinchViewport` calcule toute la fenêtre depuis son départ : l'écart des doigts fixe le
   zoom (même rapport sur les deux axes), le point du repère sous le milieu des doigts y reste,
   glisser à deux doigts déplace. Le doigt qui reste reprend le déplacement sans saut ; un
-  troisième ne change rien ; `pointercancel` clôt le geste sans rien épingler ; le premier doigt
-  d'un nouveau geste (`isPrimary`) oublie un doigt dont la levée s'est perdue. Les analyses
+  troisième ne change rien, ni en se posant ni en se levant ; `pointercancel` clôt le geste sans
+  rien épingler ; le premier doigt d'un nouveau geste (`isPrimary`, par type de pointeur : la
+  souris n'efface pas les doigts) oublie un doigt dont la levée s'est perdue. Les analyses
   dorment pendant le geste, comme pendant un glisser.
 - **« Ajuster »** (bouton après la maison, `GrapheurStore.fitViewport`, `fitToCurves`) : les
-  abscisses restent, les ordonnées montrent les courbes et nuages visibles (comme ZoomFit), avec
-  10 % de marge. Chaque courbe est lue en 401 abscisses, restriction comprise. Les 2 % d'ordonnées
-  extrêmes sortent du cadre seulement quand elles étirent la fenêtre plus de 4 fois (un pôle) :
-  x² − 40 et eˣ sont montrés en entier, 1/x reste lisible. Courbe plate : une unité de part et
-  d'autre. Rien de visible entre ces abscisses : message, vue inchangée. `fitViewport` de
-  `geometry-core` (cadre sur des points) n'y sert pas : il ne sait pas écarter un pôle.
+  abscisses restent, les ordonnées montrent ce qui est visible (comme ZoomFit), avec 10 % de
+  marge. Chaque courbe est lue en 401 abscisses, restriction comprise ; parmi ces ordonnées, les
+  2 % extrêmes sortent du cadre seulement quand elles étirent la fenêtre plus de 4 fois (un
+  pôle) : x² − 40 et eˣ sont montrés en entier, 1/x reste lisible. Prix assumé : un pic plus
+  étroit que 4 % de la fenêtre (e^(−x²) entre −100 et 100) sort aussi. Les points des nuages et
+  les termes des suites en rangs sont **tous** montrés ; l'escalier n'est pas cadré (ses abscisses
+  ne sont pas des rangs). Courbe plate : une unité de part et d'autre. Rien de visible entre ces
+  abscisses : message, vue inchangée. `fitViewport` de `geometry-core` (cadre sur des points) n'y
+  sert pas : il ne sait pas écarter un pôle.
 - La barre des boutons resserre ses espaces sous 640 px : ses huit boutons tiennent sur un
   téléphone de 375 px.
 

@@ -93,7 +93,7 @@ export function pinchViewport(
  *
  * @param viewport - La fenêtre actuelle, dont les abscisses sont gardées
  * @param curves - Les courbes visibles
- * @param points - Les points des nuages visibles
+ * @param points - Les points visibles (nuages, termes de suites), tous montrés
  * @returns La fenêtre, ou `null` si aucune courbe n'a de point dans ces abscisses
  */
 export function fitToCurves(
@@ -101,28 +101,17 @@ export function fitToCurves(
 	curves: readonly CurveEvaluator[],
 	points: readonly Point[] = []
 ): Viewport | null {
-	const ys: number[] = [];
-	const step = (viewport.xMax - viewport.xMin) / (FIT_SAMPLES - 1);
-	for (const curve of curves) {
-		for (let i = 0; i < FIT_SAMPLES; i++) {
-			const y = curve(viewport.xMin + i * step);
-			if (y !== null && Number.isFinite(y)) ys.push(y);
-		}
-	}
+	const range = curvesRange(viewport, curves);
+	// Les points (nuages, termes de suites) sont tous montrés : seul un pôle
+	// de courbe a des valeurs à laisser hors du cadre.
+	let low = range?.low ?? Infinity;
+	let high = range?.high ?? -Infinity;
 	for (const p of points) {
-		if (p.x >= viewport.xMin && p.x <= viewport.xMax && Number.isFinite(p.y)) ys.push(p.y);
+		if (p.x < viewport.xMin || p.x > viewport.xMax || !Number.isFinite(p.y)) continue;
+		low = Math.min(low, p.y);
+		high = Math.max(high, p.y);
 	}
-	if (ys.length === 0) return null;
-
-	ys.sort((a, b) => a - b);
-	let low = ys[0];
-	let high = ys.at(-1) ?? low;
-	const trimmedLow = ys[Math.floor(FIT_TRIM * (ys.length - 1))];
-	const trimmedHigh = ys[Math.ceil((1 - FIT_TRIM) * (ys.length - 1))];
-	if (high - low > FIT_OUTLIER_RATIO * (trimmedHigh - trimmedLow)) {
-		low = trimmedLow;
-		high = trimmedHigh;
-	}
+	if (low > high) return null;
 
 	if (high - low < 1e-9) {
 		// Courbe plate : une unité de part et d'autre.
@@ -140,4 +129,36 @@ export function fitToCurves(
 		yMin: low - margin,
 		yMax: high + margin
 	});
+}
+
+/**
+ * Les ordonnées à montrer pour les courbes, valeurs d'un pôle écartées ;
+ * `null` si aucune n'a de point entre ces abscisses.
+ *
+ * Prix assumé de l'écrêtage : un pic plus étroit que 4 % de la fenêtre
+ * (e^(−x²) entre −100 et 100) passe pour un pôle et sort du cadre.
+ */
+function curvesRange(
+	viewport: Viewport,
+	curves: readonly CurveEvaluator[]
+): { low: number; high: number } | null {
+	const ys: number[] = [];
+	const step = (viewport.xMax - viewport.xMin) / (FIT_SAMPLES - 1);
+	for (const curve of curves) {
+		for (let i = 0; i < FIT_SAMPLES; i++) {
+			const y = curve(viewport.xMin + i * step);
+			if (y !== null && Number.isFinite(y)) ys.push(y);
+		}
+	}
+	if (ys.length === 0) return null;
+
+	ys.sort((a, b) => a - b);
+	const low = ys[0];
+	const high = ys.at(-1) ?? low;
+	const trimmedLow = ys[Math.floor(FIT_TRIM * (ys.length - 1))];
+	const trimmedHigh = ys[Math.ceil((1 - FIT_TRIM) * (ys.length - 1))];
+	if (high - low > FIT_OUTLIER_RATIO * (trimmedHigh - trimmedLow)) {
+		return { low: trimmedLow, high: trimmedHigh };
+	}
+	return { low, high };
 }

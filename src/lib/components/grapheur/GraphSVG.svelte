@@ -268,7 +268,7 @@
 
 	/** Les doigts (ou le pointeur) posés sur le graphe, en coordonnées de la page. */
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- lu par les gestes seulement, rien ne s'affiche d'après lui
-	const activePointers = new Map<number, { x: number; y: number }>();
+	const activePointers = new Map<number, { x: number; y: number; type: string }>();
 
 	/**
 	 * Le geste à deux doigts en cours : la fenêtre et la place des deux doigts
@@ -325,9 +325,14 @@
 		if (e.button !== 0) return; // Left click only
 
 		// Le premier doigt d'un nouveau geste : un doigt dont la levée s'est
-		// perdue ne doit pas faire croire à un zoom à deux doigts.
-		if (e.isPrimary) activePointers.clear();
-		activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		// perdue ne doit pas faire croire à un zoom à deux doigts. `isPrimary`
+		// vaut par type de pointeur : la souris n'efface pas les doigts posés.
+		if (e.isPrimary) {
+			for (const [id, pointer] of activePointers) {
+				if (pointer.type === e.pointerType) activePointers.delete(id);
+			}
+		}
+		activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
 		capturePointer(e.target, e.pointerId);
 
 		// Second doigt : le glisser d'un doigt devient un zoom à deux doigts.
@@ -378,7 +383,7 @@
 		grapheurStore.setCursor(mathPoint);
 
 		if (activePointers.has(e.pointerId)) {
-			activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+			activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
 		}
 		if (pinch) {
 			const a = activePointers.get(pinch.ids[0]);
@@ -457,11 +462,13 @@
 		activePointers.delete(e.pointerId);
 		releasePointer(e.target, e.pointerId);
 
-		// Un doigt se lève pendant le zoom à deux doigts : celui qui reste
-		// déplace la vue depuis là où le zoom l'a laissée, sans saut.
+		// Un doigt du zoom se lève : celui qui reste déplace la vue depuis là où
+		// le zoom l'a laissée, sans saut. Un autre doigt qui se lève n'y change rien.
 		if (pinch) {
+			if (!pinch.ids.includes(e.pointerId)) return;
+			const other = pinch.ids.find((id) => id !== e.pointerId);
 			pinch = null;
-			const remaining = [...activePointers.values()][0];
+			const remaining = other === undefined ? undefined : activePointers.get(other);
 			if (remaining) {
 				startPan(remaining.x, remaining.y);
 				return;
@@ -491,6 +498,7 @@
 	function handlePointerCancel(e: PointerEvent): void {
 		activePointers.delete(e.pointerId);
 		releasePointer(e.target, e.pointerId);
+		if (pinch && !pinch.ids.includes(e.pointerId)) return;
 		if (activePointers.size > 0 && !pinch) return;
 		activePointers.clear();
 		pinch = null;
