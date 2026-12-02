@@ -240,6 +240,13 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 		reason: 'aucun guide relu sur la machine : la page n’annonce que « Bientôt »'
 	},
 
+	// La calculatrice (chantier calculatrice, Q2) : adresse provisoire, 404 en production
+	// jusqu'à ce que David l'ouvre après essai (docs/systeme/calculatrice.md)
+	{
+		pattern: '/nouvelle-calculatrice',
+		reason: 'en construction : 404 en production jusqu’à son ouverture par David'
+	},
+
 	// Routes dynamiques sans source dans le plan
 	{
 		pattern: '/python-exercises/[id]',
