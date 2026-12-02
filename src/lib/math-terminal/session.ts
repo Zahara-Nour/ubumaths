@@ -131,7 +131,7 @@ export function runLine(session: TerminalSession, typed: string): LineOutcome {
 	if (derivative !== null) return { text: derivative };
 
 	// LA lecture du registre : la forme du membre de gauche décide, « == » demande
-	const reading = readDefinitionLine(written, calculationContextOf(session.memory).names);
+	const reading = readDefinitionLine(written, calculationContextOf(session.memory));
 	if (reading?.reads === 'refusal') return { text: reading.message };
 	if (reading?.reads === 'definition') return { text: defineStored(session, reading.line) };
 	return { text: calculate(session, written) };

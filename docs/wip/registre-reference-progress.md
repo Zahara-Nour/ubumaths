@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 validée, code à écrire._
+_Mis à jour le 2026-12-02, après #3600 (C1) ; C2 codée et relue, PR ouverte._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,11 +21,17 @@ _Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 validée, code à 
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C2 — une seule lecture d'une ligne qui définit**. Phase 0 VALIDÉE
-  (section « PR C2 — phase 0 » en fin de journal, réponses comprises) : tests rouges, code, revue
-  Opus, une PR. **Tranché le 2026-12-02 — NE PAS reposer** : « = » définit selon la FORME du
-  membre de gauche (nom seul ou `f(lettre libre)`), la redéfinition reste ; « == » demande
-  toujours ; `f(a) = 4` avec a et f existants = question ; `f(x,y) = …` refusé d'une phrase.
+- **Prochaine action** : **PR C2 codée, revue faite, PR ouverte** (section « PR C2 » en fin de
+  journal) : la merger dès la CI verte (`pnpm pr:merger`), puis réécrire ce bloc. Ensuite **C3**
+  (valeurs et fonctions sur une ligne de calcul : `parameterizedLine`, `expandedCalls`,
+  `expandInput` ; V165), phase 0 à écrire, une nouvelle session.
+- **Tranché le 2026-12-02 — NE PAS reposer** : « = » définit selon la FORME du membre de gauche
+  (nom seul ou `f(lettre libre)`), la redéfinition reste ; « == » demande toujours ; `f(a) = 4`
+  avec a et f existants = question ; `f(x,y) = …` refusé d'une phrase.
+- **À dire à David (vus en C2, non touchés)** : `f(1,5) = 2,25` répond « faux » ; `f(a) = 4 avec
+a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(x) == x^2`
+  recopie l'égalité ; `a => 2` et `f’(x) = …` ont changé sans demande (en mieux). « calc » : le
+  retrait de l'arrondi du registre (Q5) revient à ce chantier, plus tard.
 - **État après C1** : le registre reçoit le contexte de calcul (`calculationContextOf`,
   `execute(ligne, contexte)`) et ne retient rien ; `syncEngine` retirée ; `b <- 5`, `a := 2`
   refusés d'une phrase dans l'Atelier (V166 réglé). Pas en prod (aucun `deploy:prod` demandé).
@@ -3951,3 +3957,66 @@ et Q6), pas entendu de David dans cette session-ci.
   arrondit lui-même), corpus compris.
 - **Vus par « calc », à inscrire au registre des écarts** : `√(−1)` → `√−1` et `ln(0)` → `ln(0)`
   répondus au lieu d'un refus « pas de valeur réelle ».
+- **Onzième message de « calc » (2026-12-02)**, rapporté : David a demandé l'inscription —
+  **V168** (√ d'un négatif recopiée) et **V169** (ln d'un négatif ou nul recopié) sont au
+  registre des écarts (`main`). Q7 : en degrés, les réciproques répondent en degrés, sans °
+  (`arccos(1/2)` → 60), seulement quand le contexte porte `angleUnit: 'deg'` (PR K0 de « calc »).
+
+## PR C2 — une seule lecture d'une ligne qui définit (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c2`, branche `feat/registre-reference-c2`.
+
+### Écriture
+
+- **La lecture, au registre** : `mathAST/cli/core/definition-line.ts`, `readDefinitionLine(ligne,
+{ names, values })` → « ceci définit f » (`DefinitionLine` : nom, paramètre, membre de droite),
+  un refus, ou `null`. La forme du membre de gauche décide ; ni `==` ni `=>` ne définissent ;
+  `f(a) = 4` est une question quand a est une valeur PRÊTE et f une fonction ou une suite ;
+  plusieurs lettres entre parenthèses → refus. `CalculationContext.names` : tous les noms pris
+  et leur genre (`calculationContextOf`).
+- **La porte** : avec un contexte, `execute` / `executeTyped` rendent `definition` et ne rangent
+  rien ; `executeTyped` rend le membre de droite tel que tapé (`1,5`). Sans contexte, le sac
+  d'avant (`typedDefinition`, `:=`) jusqu'à C9.
+- **Le rangement, à côté de la mémoire** : `object-memory/definition.ts` — `planDefinition` (genre,
+  formule en x, lettre, objet existant, note de remplacement, ou refus ; rien n'est écrit),
+  `storeDefinition` (crée ou redéfinit). `DefinitionHolder` : la mémoire, ou l'Atelier (pour son
+  historique). `definedKindOf`, `derivativeDefinitionRefusal`, `KIND_NAMES` y vivent.
+- **L'Atelier** : `defineObject`, `writtenBefore`, `kindOf`, `DEFINITION`, `DERIVATIVE_DEFINITION`
+  retirés de `calcul.ts` ; `storedDefinition` enchaîne les deux temps et habille (grandeur,
+  tracé d'office, notes). Récurrences, « sur », points, courbes : lecture inchangée (C5 à C7).
+- **`pnpm math`** : `define`, `kindOf` et quatre regex retirés ; `defineStored`. Phrases de
+  l'Atelier pour le genre gardé et la dérivée ; note de remplacement sur une seconde ligne ;
+  `y = 3` garde la phrase générale des noms réservés.
+
+### Tests et mesures
+
+- Rouges d'abord : `atelier/__tests__/une-seule-lecture.test.ts` (16 rouges sur 20 avant le
+  code : Q-C2-1 à 3, mêmes phrases Atelier / `pnpm math`, garde « plus de `defineObject` ni de
+  `define` ni de regex `DEFINITION` »). Puis `definition-line.test.ts` (27),
+  `definition-reading.test.ts` (la porte), `object-memory/__tests__/definition.test.ts` (les
+  deux temps). Trois tests de `session.test.ts` changent de phrase.
+- « Identique » : 337 fichiers serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 500 tests verts ; tests navigateur de l'Atelier, 60 fichiers, 709 verts.
+- **Écran** : `CalculView.svelte.test.ts` (Chromium) asserte sur le rendu `a == 2` → « vrai » et
+  carte intacte, `f(a) = 4` → « vrai », `f(x,y) = x+y` → la ligne `.refus`.
+- `check:incremental` 0 erreur, lint rapide, cliquet tenu, garde de doc verte.
+
+### Revue (`code-reviewer`, Opus) — ~90 lignes rejouées sur `origin/main` et sur la branche
+
+- **Important, corrigé (test rouge d'abord)** : `f(a) = 4` avec a EN ATTENTE (`a = b`) devenait
+  une question, et le registre, qui ne reçoit pas a, répondait « 4 ». La règle exige une valeur
+  prête (`values` du contexte) ; sinon le refus de la lettre reste.
+- **Corrigé** : `definition.body` rendu tel que tapé par `executeTyped` (`1,5`, pas `1.5`) ;
+  test `g(2)` qui ne prouvait rien → « Fonction inconnue : g » ; champ `context` rangé avec les
+  autres.
+- **Différences non demandées, à dire à David** : `a => 2` ne crée plus de carte en erreur
+  (« > 2 »), la ligne est refusée par le calcul (test ajouté) ; `f’(x) = 3x` avec apostrophe
+  typographique reçoit le refus de la dérivée ; `f(x;y) = …` reçoit la phrase des plusieurs
+  variables ; `f\left(x\right)=…` définirait (aucun écran ne l'envoie).
+- **Vérifié sans finding** : ordre des refus, lettre héritée, « sur » posé puis retiré,
+  récurrences, listes, grandeurs, notes, tracé d'office, fraîcheur de `names` (l'empreinte porte
+  nom et genre), `this.context` remis dans le `finally`.
+- **Vus, non touchés, à dire à David** : `f(1,5) = 2,25` répond « faux » avec `f(x) = x^2`
+  (antérieur ; `f(1,5) - 2,25` → 0) ; `f(a) = 4 avec a > 0` rend du charabia (antérieur pour
+  `f(2) = 4 avec x > 0`) ; `a + 1 = 3` avec a en attente répond « faux » (antérieur) ;
+  `f(x) == x^2` recopie l'égalité au lieu de « vrai ».

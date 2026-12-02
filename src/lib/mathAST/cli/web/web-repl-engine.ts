@@ -6,7 +6,7 @@
  */
 
 import type { CalculationContext } from '../core/calculation-context';
-import { readDefinitionLine, type DefinitionLine } from '../core/definition-line';
+import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
@@ -412,6 +412,8 @@ export class WebReplEngine {
 	private registry: CommandRegistry;
 	private lastAst: MathNode | undefined;
 	private evalState: EvalState;
+	/** Le contexte de calcul de la ligne en cours, ou `null` : l'appel se fait sur le sac. */
+	private context: CalculationContext | null = null;
 	/** La dernière grandeur calculée, exacte : celle que `.convert` reprend. */
 	private lastQuantity: MathNode | null = null;
 	/** Ce que l'élève a vu de `lastQuantity` (une durée composée), pour `.convert` */
@@ -438,9 +440,6 @@ export class WebReplEngine {
 		if (context === undefined) return withFrenchErrors(this.executeUnderHypotheses(input));
 		return this.withContext(context, () => withFrenchErrors(this.executeUnderHypotheses(input)));
 	}
-
-	/** Le contexte de calcul de la ligne en cours, ou `null` : l'appel se fait sur le sac. */
-	private context: CalculationContext | null = null;
 
 	/**
 	 * Calculer avec le contexte de calcul de l'appelant (ADR 0048), et ne rien en
@@ -575,7 +574,13 @@ export class WebReplEngine {
 				error: { code: 'INPUT_REFUSED', message: read.message }
 			};
 		}
-		return writeTyped(this.execute(read.text, context));
+		const result = writeTyped(this.execute(read.text, context));
+		if (result.definition === undefined) return result;
+		// Le membre de droite TEL QUE TAPÉ (`1,5`, pas `1.5`) : c'est ce que l'outil range
+		const typed = readDefinitionLine(withCallNotation(input.trim()), NO_NAMES);
+		return typed?.reads === 'definition'
+			? { ...result, definition: { ...result.definition, body: typed.line.body } }
+			: result;
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
@@ -627,7 +632,7 @@ export class WebReplEngine {
 		// Avec un contexte de calcul, une ligne qui définit est LUE, rien n'est rangé :
 		// « ceci définit f », et l'outil range dans sa mémoire (PR C2, ADR 0048)
 		if (this.context !== null) {
-			const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context.names);
+			const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context);
 			if (reading?.reads === 'refusal') return refusedResult(reading.message);
 			if (reading?.reads === 'definition') return definitionResult(reading.line);
 		}

@@ -197,9 +197,9 @@ import {
 } from '#lib/mathAST/cli/core/integer-ranks.ts';
 import { sequenceNamed, sequenceVariations } from '#lib/mathAST/cli/core/sequence-variations.ts';
 import {
+	NO_NAMES,
 	readDefinitionLine,
-	type DefinitionLine,
-	type KnownKind
+	type DefinitionLine
 } from '#lib/mathAST/cli/core/definition-line.ts';
 import {
 	definedKindOf,
@@ -539,9 +539,6 @@ function notesOf(...notes: readonly (string | null)[]): { note?: string } {
 	const present = notes.filter((note): note is string => note !== null);
 	return present.length === 0 ? {} : { note: present.join(' ') };
 }
-
-/** Lire la seule FORME d'une ligne, sans rien savoir des objets. */
-const NO_NAMES: ReadonlyMap<string, KnownKind> = new Map();
 
 /** `u(n+1) = …` : la définition d'une suite récurrente (décision S3). */
 const RECURRENCE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)\s*(.+)$/s;
@@ -3870,7 +3867,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
 	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f
 	// existants est une question
-	const definition = readDefinitionLine(input, calculationContextOf(session.atelier.memory).names);
+	const definition = readDefinitionLine(input, calculationContextOf(session.atelier.memory));
 	if (definition?.reads === 'refusal') return { kind: 'refus', message: definition.message };
 	if (definition?.reads === 'definition') {
 		const { name, parameter, body: typedBody } = definition.line;

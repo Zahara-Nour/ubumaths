@@ -4,12 +4,25 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { readDefinitionLine, SEVERAL_VARIABLES_MESSAGE, type KnownKind } from '../definition-line';
+import {
+	NO_NAMES,
+	readDefinitionLine,
+	SEVERAL_VARIABLES_MESSAGE,
+	type KnownKind,
+	type KnownNames
+} from '../definition-line';
 
-const NONE: ReadonlyMap<string, KnownKind> = new Map();
+const NONE = NO_NAMES;
 
-function known(entries: Readonly<Record<string, KnownKind>>): ReadonlyMap<string, KnownKind> {
-	return new Map(Object.entries(entries));
+/** Les objets de l'appelant ; `ready` : les valeurs prêtes (par défaut, toutes). */
+function known(
+	entries: Readonly<Record<string, KnownKind>>,
+	ready: readonly string[] = Object.keys(entries).filter((name) => entries[name] === 'value')
+): KnownNames {
+	return {
+		names: new Map(Object.entries(entries)),
+		values: new Map(ready.map((name) => [name, null]))
+	};
 }
 
 describe('une ligne qui définit', () => {
@@ -49,6 +62,11 @@ describe('une question, pas une définition', () => {
 	it('f(a) = 4 quand a est une valeur et f une fonction (ou une suite)', () => {
 		expect(readDefinitionLine('f(a) = 4', known({ a: 'value', f: 'function' }))).toBeNull();
 		expect(readDefinitionLine('u(a) = 4', known({ a: 'value', u: 'sequence' }))).toBeNull();
+	});
+
+	it('f(a) = 4 quand a est en attente reste une définition : le calcul lirait a comme une lettre', () => {
+		const pending = known({ a: 'value', f: 'function' }, []);
+		expect(readDefinitionLine('f(a) = 4', pending)?.reads).toBe('definition');
 	});
 
 	it('f(a) = 4 quand f n’existe pas reste une définition : le rangement refusera la lettre', () => {

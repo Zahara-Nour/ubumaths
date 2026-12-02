@@ -33,6 +33,17 @@ export interface DefinitionLine {
 	readonly body: string;
 }
 
+/** Ce que la lecture a besoin de savoir de l'appelant : une partie du contexte de calcul. */
+export interface KnownNames {
+	/** Tous les noms pris et leur genre, prêts ou non. */
+	readonly names: ReadonlyMap<string, KnownKind>;
+	/** Les valeurs prêtes, par nom (seuls les noms sont lus). */
+	readonly values: ReadonlyMap<string, unknown>;
+}
+
+/** Aucun objet : lire la seule forme d'une ligne. */
+export const NO_NAMES: KnownNames = { names: new Map(), values: new Map() };
+
 export type DefinitionReading =
 	| { readonly reads: 'definition'; readonly line: DefinitionLine }
 	| { readonly reads: 'refusal'; readonly message: string };
@@ -67,21 +78,20 @@ export const SEVERAL_VARIABLES_MESSAGE =
  * Lire la ligne : elle définit, elle est refusée, ou — `null` — ce n'est pas une
  * définition (une question, un calcul).
  *
- * @param known - Les noms déjà pris chez l'appelant et leur genre, prêts ou non.
- *   `f(a) = 4` quand `a` est une valeur et `f` une fonction : `f(a)` désigne un
- *   nombre, comme `f(2)` — une question. Quand `f` n'existe pas, la ligne reste
- *   une définition : c'est le rangement qui refuse la lettre déjà prise.
+ * @param known - Ce que l'appelant sait de ses objets : `names`, tous les noms pris et
+ *   leur genre ; `values`, les valeurs PRÊTES (celles que le calcul lira).
+ *   `f(a) = 4` quand `a` est une valeur prête et `f` une fonction : `f(a)` désigne un
+ *   nombre, comme `f(2)` — une question. Quand `f` n'existe pas, ou que `a` est en
+ *   attente (le calcul la lirait comme une lettre libre), la ligne reste une
+ *   définition : c'est le rangement qui refuse la lettre déjà prise.
  */
-export function readDefinitionLine(
-	line: string,
-	known: ReadonlyMap<string, KnownKind>
-): DefinitionReading | null {
+export function readDefinitionLine(line: string, known: KnownNames): DefinitionReading | null {
 	if (SEVERAL_VARIABLES.test(line)) return { reads: 'refusal', message: SEVERAL_VARIABLES_MESSAGE };
 	const match = DEFINITION.exec(line);
 	if (match === null) return null;
 	const [, name, parameter, body] = match;
-	if (parameter !== undefined && known.get(parameter) === 'value') {
-		const named = known.get(name);
+	if (parameter !== undefined && known.values.has(parameter)) {
+		const named = known.names.get(name);
 		if (named === 'function' || named === 'sequence') return null;
 	}
 	return {

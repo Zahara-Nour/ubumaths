@@ -51,6 +51,14 @@ describe('Q-C2-1 — f(a) = 4 quand a et f existent : une question', () => {
 		expect(t.memory.get('f')?.definition).toBe('x^2');
 	});
 
+	// Revue : une valeur en attente n'est pas dans le contexte de calcul — le registre
+	// lisait a comme une lettre libre et répondait « 4 »
+	it('a en attente (a = b) : pas une question, le refus de la lettre reste', () => {
+		const s = atelier(['a = b', 'f(x) = x^2']);
+		expect(refusalOf(runInput(s, 'f(a) = 4'))).toContain('il ne peut pas être la variable de f');
+		expect(s.atelier.get('f')?.definition).toBe('x^2');
+	});
+
 	it("f n'existe pas : le refus de la lettre reste", () => {
 		expect(refusalOf(runInput(atelier(['a = 2']), 'f(a) = 4'))).toContain(
 			'il ne peut pas être la variable de f'
@@ -78,6 +86,14 @@ describe('Q-C2-2 — « == » demande, ne définit jamais', () => {
 	it('a == 2 sans objet a ne crée rien', () => {
 		const s = atelier();
 		runInput(s, 'a == 2');
+		expect(s.atelier.get('a')).toBeUndefined();
+	});
+});
+
+describe('« => » ne définit pas non plus', () => {
+	it('a => 2 ne crée pas de carte en erreur', () => {
+		const s = atelier();
+		expect(runInput(s, 'a => 2').kind).not.toBe('definition');
 		expect(s.atelier.get('a')).toBeUndefined();
 	});
 });

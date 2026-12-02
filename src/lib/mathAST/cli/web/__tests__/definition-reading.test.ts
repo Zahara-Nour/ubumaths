@@ -39,7 +39,7 @@ describe('avec un contexte : la ligne est lue, rien n’est rangé', () => {
 		});
 		expect(Object.keys(engine.getEvalState().functions)).toEqual([]);
 		// La ligne suivante, avec le même contexte, ne connaît pas g
-		expect(engine.executeTyped('g(2)', context()).output).not.toBe('5');
+		expect(engine.executeTyped('g(2)', context()).output).toContain('Fonction inconnue : g');
 	});
 
 	it('a = 3 se lit « définit a », et le contexte donné garde a = 2', () => {
@@ -47,6 +47,15 @@ describe('avec un contexte : la ligne est lue, rien n’est rangé', () => {
 		const given = context();
 		expect(engine.executeTyped('a = 3', given).definition).toEqual({ name: 'a', body: '3' });
 		expect(engine.executeTyped('a + 1', given).output).toBe('3');
+	});
+
+	it('le membre de droite est rendu tel que tapé : la virgule décimale reste', () => {
+		const engine = new WebReplEngine();
+		expect(engine.executeTyped('b = 1,5', context()).definition).toEqual({
+			name: 'b',
+			body: '1,5'
+		});
+		expect(engine.executeTyped('g(x) = 2,5x', context()).definition?.body).toBe('2,5x');
 	});
 
 	it('u_n = 2n+1 : l’écriture du cours', () => {
