@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-02, après #3617._
 
 - **État** : 34 brouillons T_SPE en prod (ids commités) ; #3617 mergée (JSON + migration de rangement `20261202215447`) ; `security-auditor` sans finding bloquant ; CI verte.
 - **Prochaine action** : `db:migrate` fait par David, vérifié en prod (34 rangés, 34 tags, 34 brouillons) ; après la relecture dans `/dev/modeles` (`?point=TSPE-425` etc.), puis `publier-lot`, puis fichier des séries `scripts/series/chapitres/T_SPE-continuite.json` (nouveau worktree).
-- **En attente de David** : relecture des 34 brouillons dans `/dev/modeles` (filtre par point TSPE-425 à 433, 437).
+- **En attente de David** : relecture validée (« je valide ») ; `publier-lot.ts --publier` sur les 2 dossiers (simulation : 16 + 18 passent).
 - **Pièges en cours** : modèle de chapitre sans chapitre de classe lié. f(x + y) = f(x) + f(y) exclu des séries (1c4204c4 non touché).
 - **Worktree / branche** : aucun (retiré au merge) ; le prochain pour le fichier des séries.
 
@@ -174,3 +174,4 @@ Bilans : un modèle publié par notion, choisis à la composition du fichier des
 - 2026-12-02 : David a créé les 34 brouillons en prod (vérifié : 34 `draft`, `T_SPE`) ; migration de rangement générée, test d'intégration vert.
 - 2026-12-02 : #3617 mergée (34 modèles + migration de rangement) ; `db:migrate` à lancer par David.
 - 2026-12-02 : `db:migrate` lancé par David ; vérifié en prod : 34 rangés, 34 tags, 34 brouillons.
+- 2026-12-02 : relecture validée par David dans la conversation ; simulation de `publier-lot` : 16 + 18 passent.
