@@ -113,7 +113,7 @@ T_SPE ; 4-049 dans les six listes.
 - Séries de relecture des 12 publiés complétés, une par niveau le plus bas du modèle :
   `scripts/series/{6,4,2,1_SPE}-relecture-automatismes-probabilites-publies.json` (1, 2, 7 et 2 modèles).
   `creer-serie` lit la prod même en simulation : commandes données à David.
-- #3602 (ids des séries : b3650483 6e, c31de857 4e, c0474592 2de, 1786a344 1re spé, vérifiés en prod par MCP).
+- #3602 mergée le 2026-12-02, worktree `-relecture` retiré (ids des séries : b3650483 6e, c31de857 4e, c0474592 2de, 1786a344 1re spé, vérifiés en prod par MCP).
   Premier essai de David parti en base LOCALE (variable de la base locale restée exportée dans son shell par la
   commande de l'essai) : 6e et 4e créées en local, 2de et 1re spé refusées ; ids locaux retirés des fichiers ;
   commande refaite avec `unset` des variables Supabase.
