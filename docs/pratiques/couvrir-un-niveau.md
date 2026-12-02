@@ -128,8 +128,20 @@ ne trouve rien, on relit **chaque ligne du BO**. Skill : `/automatismes` (liste 
 - **Cas en plus d'une ligne déjà couverte** (abscisse fractionnaire, deux images combinées) : variation du
   modèle publié, pas de point ⚙ ; le délai du modèle reste le sien sauf décision de David (20 s gardées
   pour `15ddcc75`).
+- **Modèle publié rangé à plusieurs niveaux** (chantier `automatismes-lycee-probabilites`, journal dans
+  `docs/archive/wip/automatismes-lycee-probabilites/` ; 78dcb478, en 6e et en 2de) : une variation ne se réserve
+  pas à un niveau. Toute variation ajoutée tient dans les bornes du niveau **le plus bas** du modèle (ni relatif,
+  ni intervalle en 6e) ; sinon l'idée part dans « Idées en attente » de la table de répartition.
+- **Bornes relues avant la phase 0**, pas seulement avant la migration : une fiche validée peut buter sur une
+  décision antérieure (borne l2-10, « le tableau de probabilités n'a pas de point en 2de » : fiche retirée après
+  coup). La fiche cite la borne qui la permet.
+- **Renvois par couples (point, liste)** quand un point est déjà dans certaines listes (2-390, 2-383, déjà en
+  1_GEN) : la garde et le rollback portent sur les couples visés, jamais sur toutes les références du point.
+- **Variations de modèles publiés** : la migration de contenu les montre aux élèves sans brouillon. Avant
+  `db:migrate`, rejouer le lot avec le code de `origin/production` (worktree détaché temporaire,
+  `question:specs`) : un outil de `main` pas encore livré y échoue.
 - **Fiche d'automatismes** (série figée) : un bloc publié est signalé à David, qui décide. Pour
-  le calcul, les proportions et les fonctions, il a répondu non.
+  le calcul, les proportions, les fonctions, les statistiques et les probabilités, il a répondu non.
 
 ## 3 bis. Les outils qui existent déjà
 

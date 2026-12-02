@@ -1,24 +1,23 @@
 # Chantier « automatismes-lycee-probabilites » — automatismes officiels du lycée, bloc « probabilités »
 
 > Septième bloc de la couverture des automatismes officiels de 2de, 1re et Tle, sur le modèle du bloc du calcul
-> ([journal archivé](../archive/wip/automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
-> des statistiques ([journal archivé](../archive/wip/automatismes-lycee-statistiques/automatismes-lycee-statistiques-progress.md)).
+> ([journal archivé](../automatismes-lycee-calcul/automatismes-lycee-calcul-progress.md)) et du bloc
+> des statistiques ([journal archivé](../automatismes-lycee-statistiques/automatismes-lycee-statistiques-progress.md)).
 > Skill `automatismes` ; idées reprises d'ailleurs : rubrique « Probabilités » des automatismes de 1re (codes
-> `1A-P`, 27 exercices), réservée le 2026-12-02 dans [idees-ailleurs-repartition.md](idees-ailleurs-repartition.md).
+> `1A-P`, 27 exercices), réservée le 2026-12-02 dans [idees-ailleurs-repartition.md](../../../wip/idees-ailleurs-repartition.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3601 et `db:migrate`._
+_Mis à jour le 2026-12-02, chantier CLOS._
 
-- **État** : 16 variations en prod sur 12 publiés (§ 7) · **Prochaine action** : commiter les ids des séries de
-  relecture, PR, puis lire les verdicts · **En attente de David** : les quatre `creer-serie --publier` (§ 8), puis
-  la relecture dans `/dev/modeles` · **Pièges en cours** : shell avec `PUBLIC_SUPABASE_URL` de prod (§ 6) ·
-  **Worktree / branche** : `../ubumaths-wt-automatismes-lycee-probabilites-relecture`.
+- **État** : bloc publié (16 variations sur 12 publiés en prod, 17 renvois), relecture validée, journal archivé ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree /
+  branche** : aucun.
 
 ## 1. Cadrage
 
 Celui des automatismes du lycée, déjà tranché : [couvrir-un-niveau.md § 3, « Automatismes du
-lycée »](../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
+lycée »](../../../pratiques/couvrir-un-niveau.md) (2de, 1re et Tle d'un coup ; ligne du BO par ligne ; verdicts ✅
 renvoi / ⚙ point neuf / hors programme / rien ; un seul niveau par modèle ; un seul gros lot ; fiche
 d'automatismes hors chantier). Rien n'est recopié ici.
 
@@ -114,3 +113,21 @@ T_SPE ; 4-049 dans les six listes.
 - Séries de relecture des 12 publiés complétés, une par niveau le plus bas du modèle :
   `scripts/series/{6,4,2,1_SPE}-relecture-automatismes-probabilites-publies.json` (1, 2, 7 et 2 modèles).
   `creer-serie` lit la prod même en simulation : commandes données à David.
+- #3602 (ids des séries : b3650483 6e, c31de857 4e, c0474592 2de, 1786a344 1re spé, vérifiés en prod par MCP).
+  Premier essai de David parti en base LOCALE (variable de la base locale restée exportée dans son shell par la
+  commande de l'essai) : 6e et 4e créées en local, 2de et 1re spé refusées ; ids locaux retirés des fichiers ;
+  commande refaite avec `unset` des variables Supabase.
+- David (2026-12-02) : « je valide » la relecture. Verdicts lus en base (MCP, `question_template_reviews`) sur
+  les 12 : aucun.
+
+## 9. Publication
+
+Rien à publier : aucun modèle neuf, les 16 variations sont en prod depuis la migration de contenu (§ 7). Table de
+répartition : bloc « publiée » ; les 12 réservations levées.
+
+## 10. Clôture (2026-12-02)
+
+David : pas de fiche d'automatismes ; chantier clos. Cadrage versé dans `couvrir-un-niveau.md` § 3 (« Automatismes
+du lycée » : modèle publié rangé à plusieurs niveaux, bornes relues avant la phase 0, renvois par couples (point,
+liste), lot rejoué avec le code de production avant `db:migrate`). Journal, relevé et fiches archivés dans
+`docs/archive/wip/automatismes-lycee-probabilites/`.

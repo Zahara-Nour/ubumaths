@@ -26,8 +26,8 @@ Lire la table « Automatismes de l'épreuve anticipée » de
 | Évolutions et variations       | 1A-E  | `automatismes-lycee-evolutions` (publié) |
 | Fonctions et représentations   | 1A-F  | `automatismes-lycee-fonctions` (publié) |
 | Géométrie                      | 1A-G  | `automatismes-lycee-geometrie` (publié) |
-| Statistiques                   | 1A-S  | `automatismes-lycee-statistiques`   |
-| Probabilités                   | 1A-P  | `automatismes-lycee-probabilites`   |
+| Statistiques                   | 1A-S  | `automatismes-lycee-statistiques` (publié) |
+| Probabilités                   | 1A-P  | `automatismes-lycee-probabilites` (publié) |
 | Annales (mélange), en dernier  | 1A-A  | `automatismes-lycee-annales`        |
 | Techno, sur ses différences    | —     | `automatismes-lycee-techno`         |
 
