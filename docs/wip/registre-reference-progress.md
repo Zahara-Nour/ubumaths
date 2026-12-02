@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; prochaine : C3 (phase 0 à écrire)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; C3 codée sur sa branche (revue Opus en cours, PR à ouvrir)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3604 (C2)._
+_Mis à jour le 2026-12-02, après #3604 (C2) ; C3 codée sur sa branche, revue en cours._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,11 +21,17 @@ _Mis à jour le 2026-12-02, après #3604 (C2)._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul** (`f(2)`,
-  `a+1`, `f'(2)`, fonction à paramètre ; sortent de `calcul.ts` : `parameterizedLine`,
-  `expandedCalls`, `expandInput` côté ligne ; divergences connues : V165, `f(2) = 4` à
-  paramètre). Rien n'est commencé : worktree depuis `origin/main`, sonde, phase 0, puis ATTENDRE
-  David. **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul** : CODÉE et
+  commitée sur la branche (3 commits + ce journal, PAS ENCORE POUSSÉS, pas de PR ouverte). Reste,
+  dans l'ordre : (1) lire le rapport de la revue `code-reviewer` Opus lancée en tâche de fond le
+  2026-12-02 (si la session a été vidée avant son retour : la RELANCER, brief = diff
+  `origin/main -- src`, sonde avant/après) et corriger ; (2) supprimer les sondes laissées par
+  la revue si elles traînent (`src/lib/atelier/__tests__/zz-sonde*.test.ts`, non suivies, à
+  elle) ; (3) TOUTE la suite serveur, `check:incremental`, `lint:fast`, `types:cliquet`,
+  `docs:check-a-jour --depuis origin/main` ; (4) compléter la section « PR C3 » (revue), un seul
+  push, PR, `pnpm pr:merger <n>` ; (5) après merge : bloc à jour, « Bon moment pour /clear ».
+  Détail : section « PR C3 — valeurs et fonctions sur une ligne de calcul » en fin de journal.
+  **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
 - **État après C2** : UNE lecture d'une ligne qui définit (`readDefinitionLine`,
   `mathAST/cli/core/definition-line.ts`) et UN rangement en deux temps (`planDefinition`,
   `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
@@ -54,7 +60,12 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : rien.
+- **En attente de David** : **Q-C3-3 à REPOSER** — sa réponse « ok pour a » reposait sur une
+  phrase fausse de ma part (« les commandes répondent déjà ainsi » : non, `.dériver p` répond q).
+  Non codée : `p(2)` répond encore `2q + 1`. Lui dire le fait et proposer de la trancher en C4,
+  avec les refus « en attente ». **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** :
+  Q-C3-1 (a), Q-C3-2 (a). Lui dire aussi les listes « Changé sans demande » et « Vus, non
+  touchés » de la section PR C3.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
   NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
   l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
@@ -139,7 +150,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun après le merge de C2 (#3604) ; C3 : en créer un.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c3`, `feat/registre-reference-c3`.
 
 ---
 
@@ -4041,3 +4052,217 @@ Défauts antérieurs de `decimal` vus par sa revue, NON inscrits (David n'a pas 
 `ln(1+10^(-12))` → 1,0001×10⁻¹², `e^(10^(-10))-1` déclaré exact, `tan(1,5707963)`,
 `floor(e^40)`. À garder en tête pour le retrait de l'arrondi du registre (Q5), qui revient à ce
 chantier.
+
+## PR C3 — phase 0 : valeurs et fonctions sur une ligne de calcul (2026-12-02, VALIDÉE par David)
+
+Worktree `ubumaths-wt-registre-reference-c3`, branche `feat/registre-reference-c3`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : 105 lignes, douze décors, trois lectures
+
+`runInput` (Atelier), `runLine` (`pnpm math`), `executeTyped` avec le contexte de l'Atelier mais
+sans aucun remplacement de `calcul.ts` (le registre seul).
+
+**Pareil partout** (objets prêts) : `f(2)`, `a+1`, `2a`, `f(a)`, `g(f(2))`, `f(2)a`, `f(1/3)`,
+`f(1,5)`, `f(2) = 4`, `f(2) > 3`, `u(3)`, `u(1,5)` (refus du rang). **V165 ne se reproduit plus
+avec un contexte** : `a = 2`, `f(x) = a x`, `f(3)` → 6 dans l'Atelier, `pnpm math` et le registre
+seul (le contexte porte la formule déjà remplacée). Il reste vrai dans le sac (`:=`), retiré en C9.
+
+**L'Atelier répond, le registre non (l'Atelier fait foi, pas de question)** :
+
+- dérivées : `f'(2)` → 4, `f'(a)`, `f''(2)` → 2, `f'` → `2x`, `f'(x)` → `2x`, `g'(2)` avec g(t) ;
+  le registre : « Dérivée f' sans définition » ; `h'(2)` sans h : « « h » n'existe pas : sa
+  dérivée non plus. » ;
+- fonction à paramètre (`f(x) = a x`, a non posé) : `f(2)` → `2a`, `f(2)+1`, `f'(2)` → a,
+  `h(2)` → `a/2`, `g(f(2))` → `4a²`, `f(2) - 2a` → 0, `f(1,5)` → `1,5a`, `f` → `a x` ; `h(0)` →
+  « Division par zéro » ; `f(2) = 4`, `f(2) > 1` → « Le résultat dépend de a : donne-lui une
+  valeur (a = 2) pour l'étudier. » ; `pnpm math` répond partout « f(x) = a x — En attente de a » ;
+- `f` seule : l'Atelier montre `x^2`, `pnpm math` « Fonction: f(x) = x^2 ».
+
+**Vus dans l'Atelier, à trancher** :
+
+- `f(x)`, `f(x+1)`, `f(2x)`, `f(t)` avec f PRÊTE : recopiés (`f(x+1)`), alors que `f'(x)` répond
+  `2x` et qu'avec une fonction à paramètre `f(x)` répond `a x`, `f(f(x))` → `a²x` — Q-C3-1.
+- valeur en attente (`a = b + 1`, b non posé) : `a` → `a`, `a+1` → `a + 1`, `a + 1 = 3` →
+  « faux » ; `pnpm math` : « a = b + 1 — En attente de b » — Q-C3-2.
+- suite explicite à paramètre (`u(n) = a n`) : `u(3)` → « Fonction inconnue : u — définis-la
+  d'abord », `u(3) = 6` → « faux » — Q-C3-2.
+- fonction en attente d'une FONCTION (`p(x) = q(x)+1`, q absente) : `p(2)` → `2q + 1`, `p` →
+  `q x + 1`, `p'(2)` → q (q lue comme un nombre) ; `pnpm math` donne le message de la carte —
+  Q-C3-3.
+
+**Vus, laissés, à dire** : `g` seule avec `g(t) = t^2+1` répond `x^2 + 1` (en x, pas en t) ;
+`f(2)/f(1)` à paramètre reste `2a/a` (non réduit, a peut être nul) ; un objet en erreur cité
+(`f(2)`) : « mal définie » dans l'Atelier, message de la carte dans `pnpm math` — c'est C4.
+
+### Ce qui est construit
+
+- **Le contexte grossit** : il porte aussi les fonctions (et suites explicites) à paramètre, avec
+  leurs lettres en attente, et de quoi dériver (`f'`, `f''`) — ce que `bindingsOf` fabrique déjà
+  dans `engine.ts` (`derivableFunctions`).
+- **Le registre fait le remplacement** : un module de `mathAST/cli/core` remplace dans l'ARBRE les
+  appels (`f(2)`, `f'(2)`, `g(f(2))`), réduit chaque appel remplacé, dit « dépend de a » pour une
+  égalité ou une comparaison, et « Division par zéro ». Sortent de `calcul.ts` :
+  `parameterizedLine`, `expandedCalls` côté ligne, l'appel de `expandInput` sur la ligne. Les
+  commandes (`substituteNames`, `pendingCall`) attendent C4 ; `f⁻¹` attend C6.
+- **`pnpm math` répond comme l'Atelier** sans code propre : dérivées, fonctions à paramètre.
+- Sans contexte (corpus, `/dev/saisie-naturelle`) : rien ne change jusqu'à C9. Aucune réponse de
+  `.résoudre` n'est touchée : rien à dire à la session « calc ».
+
+### Comportements
+
+**Nominal**
+
+- **C3-N1** a = 2, f(x) = x², g(x) = 2x+1 : `f(2)` → 4, `a+1` → 3, `f(a)` → 4, `g(f(2))` → 9,
+  `f(1/3)` → 1/9, `f(2) = 4` → vrai. Inchangé, partout.
+- **C3-N2** `f'(2)` → 4, `f''(2)` → 2, `f'` → `2x`, `f'(x)` → `2x`, `g'(2)` avec g(t) = t²+1 → 4 :
+  Atelier inchangé ; `pnpm math` répond désormais de même.
+- **C3-N3** f(x) = a x, a non posé : `f(2)` → `2a`, `f(2)+1` → `2a + 1`, `f'(2)` → a,
+  `g(f(2))` → `4a²`, `f` → `a x` : Atelier inchangé ; `pnpm math` de même.
+- **C3-N4** a = 2 puis f(x) = a x : `f(3)` → 6 partout (V165 clos pour qui donne un contexte).
+- **C3-N5** `f` seule : la formule (`x^2`), aussi dans `pnpm math`.
+
+**Limites**
+
+- **C3-L1** `h(0)` avec h(x) = a/x → « Division par zéro », partout.
+- **C3-L2** deux paramètres dont un posé (`f(x) = a x + b`, a = 2) : `f(3)` → `b + 6`.
+- **C3-L3** `f(x)`, `f(x+1)` avec f prête : selon Q-C3-1.
+- **C3-L4** valeur ou suite en attente d'une valeur : selon Q-C3-2.
+
+**Erreurs**
+
+- **C3-E1** `f(2) = 4`, `f(2) > 1` avec f à paramètre → « Le résultat dépend de a : donne-lui une
+  valeur (a = 2) pour l'étudier. », partout.
+- **C3-E2** `h'(2)` sans h → « « h » n'existe pas : sa dérivée non plus. », partout.
+- **C3-E3** fonction en attente d'une fonction : selon Q-C3-3.
+- **C3-E4** objet en erreur cité : inchangé (C4).
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier et `pnpm math` (mêmes
+réponses) ; le registre seul avec contexte répond comme l'Atelier ; garde : plus de
+`parameterizedLine` ni d'`expandInput` sur la ligne dans `calcul.ts`. « Identique » : suites de
+l'Atelier, du registre, de la session ; tests navigateur de l'Atelier. Revue : `code-reviewer` en
+Opus (mathAST). Pas de données d'élèves.
+
+### Questions à David
+
+- **Q-C3-1** — f(x) = x². L'élève tape `f(x+1)`. Aujourd'hui l'Atelier recopie `f(x+1)` (et
+  `f(x)` → `f(x)`), alors que `f'(x)` répond `2x`. (a) répondre la formule : `f(x)` → `x²`,
+  `f(x+1)` → `(x+1)²`, `f(2x)` → `4x²` (reco : c'est déjà ce qui se passe pour une fonction à
+  paramètre et pour `f'(x)`) ; (b) laisser recopié.
+- **Q-C3-2** — a = b + 1, et b n'existe pas encore. L'élève tape `a + 1`. Aujourd'hui : `a + 1`
+  (recopié), et `a + 1 = 3` répond « faux ». Pour une FONCTION qui attend b, on répond déjà avec
+  la lettre (`f(2)` → `2b`). (a) même règle pour les valeurs et les suites : `a + 1` → `b + 2`,
+  `u(3)` → `3a` avec u(n) = a n, et `a + 1 = 3` → « Le résultat dépend de b… » (reco) ;
+  (b) refus : « a attend b, qui n'est pas encore défini » ; (c) laisser.
+- **Q-C3-3** — p(x) = q(x) + 1, et q n'existe pas. L'élève tape `p(2)`. Aujourd'hui : `2q + 1`
+  (q lue comme un nombre, c'est faux). (a) refus avec le message de la carte : « En attente de
+  « q », qui n'est pas encore défini. » (reco, c'est ce que répondent déjà les commandes) ;
+  (b) laisser.
+
+### Réponses de David (2026-12-02) — NE PAS reposer
+
+- **Q-C3-1 : (a)** (« je valide ») — `f(x)` → `x²`, `f(x+1)` → `(x+1)²`, `f(2x)` → `4x²`.
+- **Q-C3-2 : (a)** (« je valide ») — une valeur ou une suite explicite en attente d'une valeur
+  répond avec la lettre (`a + 1` → `b + 2`, `u(3)` → `3a`) ; égalité ou comparaison → « Le
+  résultat dépend de b… ».
+- **Q-C3-3 : (a)** (« ok pour a ») — `p(2)` quand p attend une FONCTION : refus avec le message
+  de la carte. David avait proposé `q(2) + 1` avec une note ; écarté pour C3 parce que
+  `p(x) = q(x)+1` puis `q = 3` est accepté aujourd'hui (p(2) → 7, `q(x)` lu q × x) : tant que q
+  n'existe pas, on ne sait pas si c'est une fonction. Non inscrit comme question à part (il n'a
+  pas demandé).
+
+## PR C3 — valeurs et fonctions sur une ligne de calcul (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c3`, branche `feat/registre-reference-c3`.
+
+### ⚠️ Q-C3-3 : NON codée, à reposer à David
+
+Ma phrase « les commandes répondent déjà ainsi » était FAUSSE (vérifié après sa réponse) : avec
+`p(x) = q(x)+1` et q absente, `.dériver p` répond `p'(x) = q`, `.résoudre p(x) = 0` « Le résultat
+dépend de q ». L'Atelier lit `q(x)` comme q × x PARTOUT, et le dit (`parametersOf`, `types.ts` :
+« p est donc à paramètre q »). Un refus sur la seule ligne de calcul contredirait les commandes.
+Sa réponse « ok pour a » reposait sur cette phrase : je ne l'ai pas codée (`p(2)` répond encore
+`2q + 1`, inchangé), et le refus d'un objet en attente relève de C4. À lui redire, avec le fait.
+
+### Écriture
+
+- **Le contexte** : `CalculationContext.pending` (facultatif) — fonctions, suites explicites et
+  valeurs en attente de VALEURS seulement, leur formule avec les seules lettres attendues, et
+  `awaited` (les lettres, par nom). Fabriqué par `pendingOf` (`atelier/engine.ts`) : valeurs en
+  attente remplacées entre elles (`c = a + 2` → `b + 3`).
+- **Le registre** : `mathAST/cli/core/context-calls.ts`, `withContextCalls(arbre, contexte)` →
+  l'arbre lu, un refus (avec son code) ou « division par zéro ». Appelé par `executeExpression`
+  et `executeEquality` (`inContext`) quand la porte a reçu un contexte. Le résultat porte
+  `contextCalls: true` quand un appel a été remplacé : `ast` est alors la ligne LUE.
+  Code d'erreur neuf `VALUE_AWAITED` (« Le résultat dépend de a… »), ajouté aux refus destinés à
+  l'élève de `calcul.ts`. `withContext` : les fonctions en attente sont des noms de fonction pour
+  le parseur, sans être liées.
+- **L'Atelier** : `parameterizedLine` retirée ; `expandedCalls` réduite aux commandes
+  (`pendingCall`, C4) ; sur la ligne, `expandInput` remplacée par `expandReciprocals` (f⁻¹ seule,
+  C6) ; le champ « image » d'une carte à paramètre appelle le registre ; `literalKeepingDomain`
+  lit `result.ast` quand `contextCalls`.
+- **`pnpm math`** : `unreadyCitedIn` laisse passer, sur une ligne de calcul, un objet que le
+  contexte porte en attente d'une valeur.
+- `readTypedLine` lit l'apostrophe typographique (`f’(2)`), que `expandInput` lisait.
+
+### Règles tenues (au-delà de la phase 0)
+
+- Appel à lettre libre : la formule est POSÉE, pas réduite (comme tapée) — la garde du domaine
+  joue (`f(x)/x` → `x²/x` et sa note). Objet en attente cité : chaque appel réduit (`simplify`),
+  comme avant.
+- Sans lettre libre ni objet en attente, `f(2)` n'est pas remplacé : le calcul l'évalue comme
+  avant (étapes « Comment ? », plafonds).
+- Une fonction par morceaux prête garde ses appels écrits (C6).
+
+### Tests et mesures
+
+- Rouges d'abord : `atelier/__tests__/valeurs-et-fonctions-sur-une-ligne.test.ts` (44 rouges sur
+  51 avant le code), puis 8 cas de la sonde. Quatre attendus changent : `f(x)` dans l'Atelier
+  (`definition-registre`), `g(x)` avec `g = f'` (`engine-derivative`), `u_3 + w` → `7+w`
+  (`noms-indices-suites`), les trois lignes de B7 de `session.test.ts`.
+- **Sonde « avant / après »** : 652 lignes, 18 décors, rejouées sur `origin/main` (worktree
+  jetable) et sur la branche. Régressions trouvées et corrigées : `f'(x)` de `1/(x−2)` gardait
+  son écriture avec une note « on peut écrire… » (la garde du domaine lisait le texte tapé) ;
+  `f(2)!` à paramètre ; ordre d'import (`structurallyEqual is not a function` dans les limites :
+  `context-calls.ts` importé après `tidy`).
+- « Identique » : 338 fichiers serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 610 tests verts ; navigateur Atelier : 94 fichiers, 1 009 verts (un
+  « Frame was detached » de `CurveSettings`, vert seul).
+- **Écran** : `CalculView.svelte.test.ts` (Chromium) asserte sur le rendu `f(2)` → `2a`,
+  `f(2) = 4` → la ligne `.refus`, `f(x+1)` → `(x+1)²`, `a + 1` → `b + 2`, `f'(3)` → 6.
+- `check:incremental` 0 erreur, lint rapide, cliquet tenu, garde de doc verte.
+
+### Revue `code-reviewer` Opus (2026-12-02) : 2 importants, 4 mineurs
+
+Corrigés dans la PR (7 tests rouges d'abord, bloc « revue Opus de C3 » du fichier de tests) :
+
+- **Durée** : `f(2^{30000000}) + x` avec `f(x) = 1/x` figeait 18 s (`hasZeroDenominator`
+  réduisait le dénominateur hors plafond), et `h(2^{30000000}) + 1` avec `h(x) = a/x` 51 s (le
+  `simplify` de l'appel remplacé). Les deux passent par `isTooLongToCompute`.
+- **`u_3` hors de l'Atelier** : le registre lit lui-même `u_3` comme `u(3)` avant de remplacer
+  (`indexedTermsAsCalls`, `context-calls.ts`). `u_3 + 1 = 4` avec `u(n) = a n` : « dépend de a »
+  dans `pnpm math` (répondait `false`) ; `u_3 + x` avec u prête : `7 + x`.
+- **`2f`, `f + 1` avec f en attente dans `pnpm math`** : de nouveau l'état de l'objet (répondait
+  `2f (variables: f)`) ; seuls les appels, les dérivées et `f` seule vont au registre.
+- **Tests** : la valeur rendue par `pnpm math` est assertée pour Q-C3-2.
+
+Laissés, à dire à David : `f(2) > 1 && 2 > 1` avec f en attente ne refuse pas (répond
+`2a > 1 ∧ 2 > 1`, antérieur à C3) ; `f(x) - f(x)` et `g` seule en x (déjà ci-dessous).
+
+### Changé sans demande (en mieux), à dire à David
+
+- `f'(x)` avec `a = 2`, `f(x) = a x²` : `4x` (avant `2 a x`, a restait une lettre).
+- `g = f'` puis `g'(x)` : `6x` pour f = x³ (avant 0) ; `h'(2)` de même.
+- `f(sin(x))` avec f à paramètre : `a sin(x) + 1` (avant `arcsin(x) + 1`, faux).
+- dérivée de `|x|` : « La dérivée de « f » ne se calcule pas. » (avant une exception) ;
+  `u'(2)` d'une suite : « « u » est une suite : elle n'a pas de dérivée. » (avant 0).
+- `f(2) == 4` à paramètre : refus « dépend de a » (avant « faux »).
+- `f(2) + x` : `4 + x` ; `u_3 + w` : `7 + w` (avant recopiés ; suite de Q-C3-1).
+
+### Vus, non touchés, à dire à David
+
+- `u(n+1) - u(n)` avec `u(n) = 2n+1` répond `2(n+1) + 1 - (2n+1)`, pas 2 : la formule est posée
+  comme tapée, et une ligne à lettres n'est pas réduite. `f(x) - f(x)` avec `f(x) = 3x+1`
+  répond `3x + 1 - (3x + 1)` (avant 0, les deux `f(x)` identiques s'annulaient).
+- `f(x+1)` d'une fonction « sur [0;3] » répond `(x+1)²` sans dire l'ensemble (C6).
+- le sac du registre (sans contexte) laisse `f(x)` écrite ; retiré en C9.
+- `g` seule avec `g(t) = t²+1` répond en x ; `f(2)/f(1)` à paramètre reste `2a/a`.

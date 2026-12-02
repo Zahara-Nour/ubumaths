@@ -3103,13 +3103,30 @@ recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer
   valeur (a = 2) pour l'étudier. » (« de a et b : donne-leur … » à plusieurs). Mesuré avant :
   `.résoudre a x = 0` → x = 0, `.limite e^{a x} en +∞` → +∞, faux pour a ≤ 0. Le refus est large
   (`.résoudre g(x)=0` de `g(x) = x^2 + k` y passe aussi). `.évaluer` n'y passe pas (E6).
-- **Ligne de calcul** (`parameterizedLine`, avant `expandInput`) : `f(2)` → `2a`, `f` seul →
-  `a x`, `f'(2)` de `a x^2` → `4a`, `g(f(2))` → `4a²` avec g prête ; appels réduits par
-  `simplify` dans l'arbre (le moteur rend tel quel un calcul qui garde des lettres ; avant :
-  « Fonction inconnue : f — définis-la d'abord »). Une égalité ou une comparaison (`f(2)=4`,
-  qui répondait `false`) est refusée (« Le résultat dépend de a… ») ; un dénominateur nul après
-  substitution (`a/x` en 0) rend « Erreur de calcul : Division par zéro », comme sans paramètre.
-- **Substitution** (`expandedCalls`) : de l'intérieur vers l'extérieur (`f(f(x))` → a²x), puis
+- **Ligne de calcul** (depuis la PR C3 de `registre-reference`, 2026-12-02 : le REGISTRE, à
+  partir du contexte de calcul — `withContextCalls`, `mathAST/cli/core/context-calls.ts` ; avant,
+  `parameterizedLine` et `expandInput` dans `calcul.ts`) : `f(2)` → `2a`, `f` seul → `a x`,
+  `f'(2)` de `a x^2` → `4a`, `g(f(2))` → `4a²` avec g prête ; appels réduits par `simplify` dans
+  l'arbre (le moteur rend tel quel un calcul qui garde des lettres ; avant : « Fonction
+  inconnue : f — définis-la d'abord »). Une égalité ou une comparaison (`f(2)=4`, qui répondait
+  `false`) est refusée (« Le résultat dépend de a… », code `VALUE_AWAITED`) ; un dénominateur
+  nul après substitution (`a/x` en 0) rend « Erreur de calcul : Division par zéro », comme sans
+  paramètre. **De même une valeur et une suite explicite en attente d'une valeur** (Q-C3-2,
+  David, 2026-12-02) : `a = b + 1` sans b → `a + 1` répond `b + 2`, `c = a + 2` → `b + 3` ;
+  `u(n) = a n` → `u(3)` répond `3a` (avant : `a + 1` recopié, « Fonction inconnue : u »).
+  Le contexte porte ces objets dans `pending` (`pendingOf`, `engine.ts`).
+- **Appel à lettre libre d'une fonction prête** (Q-C3-1, David, 2026-12-02) : `f(x)` → `x²`,
+  `f(x+1)` → `(x+1)²`, `f(2) + x` → `4 + x`, `u(n)` → `2n + 1` (avant : recopiés). La formule est
+  posée telle quelle, comme si l'élève l'avait tapée : `u(n+1) - u(n)` répond
+  `2(n+1) + 1 - (2n+1)`, la garde du domaine s'applique (`f(x)/x`). Sans lettre libre (`f(2)`),
+  le calcul évalue l'appel comme avant. Une fonction par morceaux garde ses appels écrits.
+- **Dérivées sur une ligne** (`f'(2)`, `f''(x)`, `f'`) : la dérivée de la formule du contexte,
+  dans la forme finale des cartes `f′` (`finalDerivative`) — `f'(x)` avec `a = 2`,
+  `f(x) = a x²` répond `4x` (avant : `2 a x`), `g = f'` puis `g'(x)` la dérivée seconde
+  (avant : 0). Refus en français : `|x|` (« La dérivée de « f » ne se calcule pas. », avant une
+  exception), une suite (`u'(2)` : « « u » est une suite : elle n'a pas de dérivée. », avant 0).
+  Seule la réciproque est encore traduite par l'Atelier avant l'appel (`expandReciprocals`).
+- **Substitution** (`withContextCalls` sur une ligne, `expandedCalls` dans une commande) : de l'intérieur vers l'extérieur (`f(f(x))` → a²x), puis
   une seule passe (`maxIterations: 1`) : `f(2x)` itéré donnait `a·2¹⁰x`.
 - **Fonction qui en cite une à paramètre** (`g(x) = f(x)+1`) : `substitutedAstOf(…,
 { forDerivation })` remplace aussi les fonctions en attente (`engine.ts`) → `.dériver g` = a.
@@ -3121,7 +3138,7 @@ recevait le symbole f, une constante, et `.dériver f` répondait 0, `.intégrer
   accepte une base à paramètre ; `.dériver f` aussi, sans la note « En attente de a ») ;
   « Résoudre f(x) = 0 », « Variations », « Réciproque » sont désactivés avec « Le résultat dépend
   de a… » (`parameterReason`, `actions.ts`) ; « Tracer » garde le message de la carte. Le champ
-  « image » rend `2a` pour f(2), comme la ligne tapée (`runAction` → `parameterizedLine`).
+  « image » rend `2a` pour f(2), comme la ligne tapée (`runAction` appelle le registre).
 - **Condition d'une primitive** (Q3 ; écrite par le REGISTRE depuis la PR `.intégrer` de
   registre-reference, 2026-11-29 : `mathAST/cli/core/integral-parameters.ts`, appelé par
   `integrate.command.ts`, dont la réponse `answer` porte `… \quad (a \neq 0)` ; l'Atelier l'affiche

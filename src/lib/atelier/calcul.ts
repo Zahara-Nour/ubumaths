@@ -56,6 +56,7 @@ import {
 	calculationContextOf,
 	expressionOf,
 	expandInput,
+	expandReciprocals,
 	expandCommandArgument,
 	firstTermValue,
 	substitutedAstOf,
@@ -215,6 +216,7 @@ import {
 	INEQUALITY_UNSOLVED,
 	PARAMETER_DEPENDS
 } from '#lib/mathAST/cli/commands/solve.command.ts';
+import { VALUE_AWAITED } from '#lib/mathAST/cli/core/context-calls.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
 import { isBoolean, isNumber, isOpposite, isRelation, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
@@ -485,7 +487,9 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 	// `.évaluer \frac{x+1}{x-1} en x=1` : « $x = 1$ est une valeur interdite… »
 	VALUE_FORBIDDEN,
 	// `2 \approx 2` : « Relation « ≈ » non évaluable… » (décision C du lot 2)
-	RELATION_UNDECIDABLE
+	RELATION_UNDECIDABLE,
+	// `f(2) = 4` avec f(x) = a x : « Le résultat dépend de a… » (PR C3)
+	VALUE_AWAITED
 ]);
 
 // `PI_IN_LETTERS` : la règle, partagée avec la grille et le registre, vit dans
@@ -1384,68 +1388,39 @@ function replaceCalls(
 }
 
 /**
- * Les appels des fonctions `names` dans un arbre, remplacés par leur
- * expression, x remplacé par l'argument — les paramètres restent des lettres.
+ * Les appels des fonctions `names` dans l'argument d'une commande, remplacés
+ * par leur expression, x remplacé par l'argument — les paramètres restent des
+ * lettres. Les lignes de calcul, elles, sont lues par le registre
+ * (`context-calls.ts`, PR C3) ; les commandes suivront (PR C4).
  *
  * ⚠️ De l'INTÉRIEUR vers l'extérieur (`mapNode` est ascendant) : l'argument
  * est déjà développé quand l'appel qui le contient l'est — `f(f(x))` donne
  * `a(ax)`, et non `a f(x)`. Puis UNE seule passe de `substitute` : itéré, x
  * remplacé par `2x` l'était dix fois (`f(2x)` → 1024a).
- *
- * `reduce` : chaque appel remplacé est réduit (`simplify`) — la ligne de
- * calcul, que le moteur rend telle quelle dès qu'une lettre y reste.
- * `divisionByZero` : un dénominateur nul APRÈS la substitution (`a/x` en 0),
- * que `simplify` aurait écrit `a/0` sans rien dire.
  */
 function expandedCalls(
 	session: CalcSession,
 	ast: MathNode,
-	names: ReadonlySet<string>,
-	reduce: boolean
-): { readonly ast: MathNode; readonly cited: readonly string[]; readonly divisionByZero: boolean } {
+	names: ReadonlySet<string>
+): { readonly ast: MathNode; readonly cited: readonly string[] } {
 	const cited: string[] = [];
-	let divisionByZero = false;
 	const expanded = mapNode(ast, (node) => {
 		if (
 			node.type !== 'function' ||
 			!names.has(node.name) ||
 			node.args.length !== 1 ||
 			node.isInverse === true ||
-			node.power !== undefined
+			node.power !== undefined ||
+			node.derivativeOrder !== undefined
 		) {
 			return node;
 		}
-		let value: MathNode;
-		if (node.derivativeOrder !== undefined) {
-			// `f'(2)` : la dérivée développée par `expandInput`, puis réduite
-			// (sans quoi `2 a * 2` restait affiché)
-			if (!reduce) return node;
-			const derived = astOf(expandInput(session.atelier.memory, toCustom(node)), 'url');
-			if (derived === null) return node;
-			value = derived;
-		} else {
-			const body = substitutedAstOf(session.atelier.memory, node.name, { forDerivation: true });
-			if (!body.ok) return node;
-			value = substitute(body.ast, { [INTERNAL_LETTER]: node.args[0] }, { maxIterations: 1 });
-		}
-		if (hasZeroDenominator(value)) divisionByZero = true;
+		const body = substitutedAstOf(session.atelier.memory, node.name, { forDerivation: true });
+		if (!body.ok) return node;
 		if (!cited.includes(node.name)) cited.push(node.name);
-		return reduce ? simplify(value).result : value;
+		return substitute(body.ast, { [INTERNAL_LETTER]: node.args[0] }, { maxIterations: 1 });
 	});
-	return { ast: expanded, cited, divisionByZero };
-}
-
-/** Un dénominateur qui vaut 0, une fois réduit (`a/(1-1)`). */
-function hasZeroDenominator(ast: MathNode): boolean {
-	let found = false;
-	mapNode(ast, (node) => {
-		if (!found && node.type === 'division') {
-			const denominator = simplify(node.denominator).result;
-			found = isNumber(denominator) && Number(denominator.value) === 0;
-		}
-		return node;
-	});
-	return found;
+	return { ast: expanded, cited };
 }
 
 /**
@@ -1461,7 +1436,7 @@ function pendingCall(
 ): string | null {
 	const node = astOf(call, 'url', session.atelier.functionNames);
 	if (node?.type !== 'function' || node.args.length !== 1) return null;
-	const expanded = expandedCalls(session, node, names, false);
+	const expanded = expandedCalls(session, node, names);
 	return expanded.cited.length === 0 ? null : toCustom(expanded.ast);
 }
 
@@ -1539,58 +1514,6 @@ function pendingFunctionRefusal(
 		for (const parameter of own) if (!parameters.includes(parameter)) parameters.push(parameter);
 	}
 	return parameters.length === 0 ? null : dependsOnMessage(parameters);
-}
-
-/** Ce que devient une ligne de calcul qui cite une fonction à paramètre. */
-type ParameterizedLine =
-	| { readonly kind: 'text'; readonly text: string }
-	| { readonly kind: 'refus'; readonly message: string }
-	| { readonly kind: 'division-by-zero' };
-
-/**
- * Les APPELS d'une fonction à paramètre dans une ligne de calcul : `f(2)` →
- * `2a`. Le moteur ne lie que les objets prêts, et répondait « Fonction
- * inconnue : f — définis-la d'abord », alors que f est dans l'atelier (V56).
- *
- * ⚠️ Dans l'ARBRE, et réduit ICI (`simplify`) : une ligne de calcul qui garde
- * des lettres est rendue telle quelle par le moteur — en texte, `f(2)+1`
- * affichait `(a*2)+1`. Seuls les appels sont réduits : `x+x` tapé reste tel
- * quel, comme avant. La ligne n'est récrite que si elle cite un tel appel ;
- * les fonctions prêtes y sont alors remplacées aussi (`g(f(2))` → 4a²), et
- * `f'(2)` développée et réduite (4a).
- *
- * Refus : une égalité ou une comparaison (`f(2)=4` répondait `false`, vrai
- * pour a = 2). Un dénominateur nul (`a/x` en 0) : « Division par zéro »,
- * comme sans paramètre — `simplify` aurait écrit `a/0`.
- */
-function parameterizedLine(session: CalcSession, text: string): ParameterizedLine {
-	const parameterized = session.atelier.objects.filter((o) => parametersOf(o) !== null);
-	if (parameterized.length === 0) return { kind: 'text', text };
-	// `f` seul : son expression, comme pour une fonction prête (`2x`)
-	const alone = parameterized.find((o) => o.name === text.trim());
-	if (alone !== undefined) {
-		const body = substitutedAstOf(session.atelier.memory, alone.name, { forDerivation: true });
-		return { kind: 'text', text: body.ok ? toCustom(body.ast) : text };
-	}
-	const ast = astOf(text, 'url', session.atelier.functionNames);
-	if (ast === null) return { kind: 'text', text };
-	const names = new Set(
-		session.atelier.objects
-			.filter((o) => o.kind === 'function' && (o.status === 'ok' || parametersOf(o) !== null))
-			.map((o) => o.name)
-	);
-	const expanded = expandedCalls(session, ast, names, true);
-	const parameters = [
-		...new Set(
-			parameterized
-				.filter((o) => expanded.cited.includes(o.name))
-				.flatMap((o) => parametersOf(o) ?? [])
-		)
-	];
-	if (parameters.length === 0) return { kind: 'text', text };
-	if (expanded.divisionByZero) return { kind: 'division-by-zero' };
-	if (isRelation(ast)) return { kind: 'refus', message: dependsOnMessage(parameters) };
-	return { kind: 'text', text: toCustom(expanded.ast) };
 }
 
 /**
@@ -1907,8 +1830,11 @@ function literalKeepingDomain(
 ): ReturnType<typeof guardedAnswer> | null {
 	if (!result.success || shown === undefined || result.quantityAst !== undefined) return null;
 	if (getVariables(shown).size === 0 || findNodes(shown, isUnit).length > 0) return null;
-	const written = astOf(typed, 'text');
-	if (written === null) return null;
+	// Lue avec le contexte de calcul (`f'(x)`, `f(x+1)` remplacés, PR C3) : la ligne
+	// lue par le registre, pas le texte tapé — `f'(x)` gardait son écriture, avec une
+	// note « on peut écrire −1/(x−2)² »
+	const written = result.contextCalls === true ? result.ast : astOf(typed, 'text');
+	if (written === null || written === undefined) return null;
 	return literalGuarded(written, shown);
 }
 
@@ -4036,14 +3962,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const reading = readNaturalQuantities(typedRead.text, session.atelier.names);
 	const misread = naturalReadingRefusal(session.atelier, reading);
 	if (misread !== null) return misread;
-	// `f(2)` d'une fonction à paramètre → `2a` (V56) ; AVANT `expandInput`,
-	// qui développerait `f'(2)` en `2 a * 2`, sans le réduire
-	const line = parameterizedLine(session, withPiCommand(reading.text));
-	if (line.kind === 'refus') return { kind: 'refus', message: line.message };
-	if (line.kind === 'division-by-zero') {
-		return { kind: 'calcul', input, output: 'Erreur de calcul : Division par zéro' };
-	}
-	const expanded = expandInput(session.atelier.memory, line.text);
+	// `f'(2)`, `f(2)` d'une fonction à paramètre (`2a`, V56), `f(x+1)` : le registre les
+	// lit dans le contexte de calcul (PR C3). Seule la réciproque est encore traduite ici
+	const expanded = expandReciprocals(session.atelier.memory, withPiCommand(reading.text));
 	const first = calculate(session, expanded);
 	// `(2\pi )[m]` : lue en LaTeX, la ligne refuse ses crochets — relue en `\unit{m}`
 	const rewritten = first.success ? expanded : latexUnitsWithPi(expanded);
@@ -4334,12 +4255,11 @@ function computeAction(
 				message: outsideIntervalMessage(displayName(name), (argument ?? '').trim(), domain)
 			};
 		}
-		// À paramètre : `f(2)` → `2a`, comme la ligne tapée (`parameterizedLine`)
+		// À paramètre : `f(2)` → `2a`, comme la ligne tapée — le registre remplace
+		// l'appel d'après le contexte de calcul (PR C3)
 		if (parameters !== null) {
-			const line = parameterizedLine(session, `${name}(${value})`);
-			if (line.kind === 'refus') return { ok: false, message: line.message };
-			const computed = line.kind === 'text' ? calculate(session, line.text) : null;
-			if (computed === null || !computed.success) {
+			const computed = calculate(session, `${name}(${value})`);
+			if (!computed.success) {
 				return { ok: false, message: `Impossible de calculer ${displayName(name)}(${argument}).` };
 			}
 			return { ok: true, output: renderResult(computed).text };

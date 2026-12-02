@@ -206,9 +206,11 @@ describe('`f′(x)` tapée seule (N4)', () => {
 		expect(registre('.évaluer f(x) en x=2', setup).reponse).toBe('-4');
 	});
 
-	it('`f(x)` tapée seule reste écrite, comme dans l’Atelier', () => {
+	// Q-C3-1 (David, 2026-12-02) : avec un contexte de calcul, `f(x)` répond sa formule ;
+	// le sac du registre, sans contexte, la laisse écrite jusqu'à son retrait (PR C9)
+	it('`f(x)` tapée seule : la formule dans l’Atelier, écrite dans le sac', () => {
 		expect(registre('f(x)', F).reponse).toBe('f\\left( x \\right)');
-		expect(atelier('f(x)', F)).toBe('f\\left( x \\right)');
+		expect(atelier('f(x)', F)).toBe('x^2');
 	});
 });
 

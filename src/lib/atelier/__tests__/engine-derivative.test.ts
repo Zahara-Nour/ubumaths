@@ -46,16 +46,16 @@ describe('un objet défini par une dérivée s’évalue', () => {
 	});
 
 	/**
-	 * ⚠️ `g(x)` rend « g(x) » — et c'est le comportement ATTENDU : `f(x)` rend
-	 * « f(x) » de la même façon. Le moteur n'évalue pas un appel dont l'argument
-	 * est une variable libre. Mon premier test demandait à `g` de faire mieux
-	 * que `f` : il aurait figé une différence que rien ne justifie.
+	 * `g(x)` répond la formule de g, comme `f(x)` celle de f (Q-C3-1, David,
+	 * 2026-12-02 — avant, les deux restaient écrites) : `g` ne fait ni mieux ni
+	 * moins bien que `f`.
 	 */
 	it('se comporte comme une fonction ordinaire sur un argument libre', () => {
 		const s = session();
 		runInput(s, "g=f'");
 
-		expect(outputOf(runInput(s, 'g(x)'))).toBe(outputOf(runInput(s, 'f(x)')).replace('f', 'g'));
+		expect(outputOf(runInput(s, 'f(x)'))).toBe('x^2-3x+1');
+		expect(outputOf(runInput(s, 'g(x)'))).toBe('2x-3');
 	});
 
 	it('g suit f jusque dans le moteur', () => {

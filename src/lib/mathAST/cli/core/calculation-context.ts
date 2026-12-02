@@ -5,8 +5,8 @@
  *
  * Étape C du chantier `registre-reference`, PR C1 : il porte ce que l'Atelier
  * recopiait dans le sac du registre — les valeurs, les fonctions et les suites
- * explicites PRÊTES. Il grossit ensuite famille par famille (objets en attente,
- * récurrences, ensembles « sur », morceaux…).
+ * explicites PRÊTES. Il grossit ensuite famille par famille : les objets en
+ * attente d'une valeur (PR C3), puis récurrences, ensembles « sur », morceaux…
  *
  * @module mathAST/cli/core/calculation-context
  */
@@ -29,6 +29,21 @@ export interface CalculationContext {
 	 * que la lecture d'une ligne qui définit a besoin de savoir (`definition-line.ts`).
 	 */
 	readonly names: ReadonlyMap<string, KnownKind>;
+	/**
+	 * Les objets EN ATTENTE d'une valeur (PR C3) : `f(x) = a x` et `u(n) = a n`
+	 * sans a, `a = b + 1` sans b. Leur formule, tout ce qui est connu déjà
+	 * remplacé : seules les lettres attendues y restent. Une ligne de calcul
+	 * répond avec ces lettres (`f(2)` → `2a`), une égalité ou une comparaison se
+	 * refuse (`context-calls.ts`). Les commandes ne les lisent pas encore (PR C4).
+	 * Absent : aucun objet en attente.
+	 */
+	readonly pending?: {
+		/** Fonctions (en x) et suites explicites (en n). */
+		readonly functions: Readonly<FunctionBindings>;
+		readonly values: ReadonlyMap<string, MathNode>;
+		/** Par nom d'objet en attente, les lettres qu'il attend. */
+		readonly awaited: ReadonlyMap<string, readonly string[]>;
+	};
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`
