@@ -1,0 +1,944 @@
+{
+	"id": "406224a9-22e5-4f95-b70d-65be50c5885f",
+	"title": "Méthode : un pourcentage, quelle probabilité ?",
+	"description": "Traduire « x % des A sont B », « x % des adhérents sont A et B », « parmi les B » en P_A(B), P(A ∩ B) ou P_B(A).",
+	"grades": ["2"],
+	"level": 1,
+	"delay": 60,
+	"status": "published",
+	"shared": {},
+	"variations": [
+		{
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des mineurs du club font de la compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_M(C)$\n- $P(M\\cap C)$\n- $P_C(M)$\n- $P(C)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"« des mineurs » : le groupe de référence est celui des mineurs, la condition est $M$. C'est $P_M(C)$."
+				]
+			}
+		},
+		{
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des adhérents du club sont des mineurs qui font de la compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P(M\\cap C)$\n- $P_M(C)$\n- $P_C(M)$\n- $P(M)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"« des adhérents du club » : le groupe de référence est tout le club. L'adhérent est mineur **et** fait de la compétition : c'est $P(M\\cap C)$."
+				]
+			}
+		},
+		{
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\nParmi les adhérents qui font de la compétition, ${{x}}\\,\\%$ sont mineurs. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_C(M)$\n- $P_M(C)$\n- $P(M\\cap C)$\n- $P(M)$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "20..60"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"« Parmi les adhérents qui font de la compétition » : la condition est $C$. C'est $P_C(M)$."
+				]
+			}
+		},
+		{
+			"hint": "Dans la phrase, repère le groupe de référence (« des mineurs », « des adhérents », « parmi… ») : si ce n'est pas tout le club, c'est une probabilité conditionnelle.",
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Dans un club de sport, on choisit un adhérent au hasard. On note $M$ l'évènement « l'adhérent est mineur » et $C$ l'évènement « l'adhérent fait de la compétition ».\n\n${{x}}\\,\\%$ des adultes du club ne font pas de compétition. Le nombre ${{eval:x/100;d}}$ est :\n\n```choix\n- $P_{\\overline{M}}(\\overline{C})$\n- $P(\\overline{M}\\cap\\overline{C})$\n- $P_{\\overline{C}}(\\overline{M})$\n- $P_M(\\overline{C})$\n```",
+			"variables": [
+				{
+					"name": "x",
+					"expression": "40..80"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"Les adultes sont les adhérents non mineurs : la condition est $\\overline{M}$. Ils ne font pas de compétition : c'est $P_{\\overline{M}}(\\overline{C})$."
+				]
+			}
+		},
+		{
+			"statement": "On a interrogé des habitants d'une ville sur leur pratique sportive. On note $A_1$ l'évènement « la personne a moins de 25 ans », $A_2$ l'évènement « elle a de 25 à 49 ans », $A_3$ l'évènement « elle a 50 ans ou plus » et $S$ l'évènement « elle pratique un sport ». Le tableau donne les effectifs.\n\n```tableau-croise\nlignes: Moins de 25 ans ; De 25 à 49 ans ; 50 ans ou plus\ncolonnes: Sport ; Pas de sport\nMoins de 25 ans = {{s1}} ; {{n1}}\nDe 25 à 49 ans = {{s2}} ; {{n2}}\n50 ans ou plus = {{s3}} ; {{n3}}\ncoin: Âge \\ Pratique\n```\n\nOn choisit au hasard une personne parmi celles interrogées. On calcule une fraction avec les nombres du tableau, sans la simplifier : $\\dfrac{ {{fn}} }{ {{fd}} }$. Ce nombre est :\n\n```choix\n- $P_{A_{{r}} }(S)$\n- $P_S(A_{{r}})$\n- $P(S\\cap A_{{r}})$\n- $P(A_{{r}})$\n```",
+			"variables": [
+				{
+					"name": "s1",
+					"expression": "6..30"
+				},
+				{
+					"name": "s2",
+					"expression": "6..30"
+				},
+				{
+					"name": "s3",
+					"expression": "6..30"
+				},
+				{
+					"name": "n1",
+					"expression": "6..30"
+				},
+				{
+					"name": "n2",
+					"expression": "6..30"
+				},
+				{
+					"name": "n3",
+					"expression": "6..30"
+				},
+				{
+					"name": "r",
+					"expression": "1..3"
+				},
+				{
+					"name": "t",
+					"expression": "0..3"
+				},
+				{
+					"name": "T1",
+					"expression": "eval:s1+n1"
+				},
+				{
+					"name": "T2",
+					"expression": "eval:s2+n2"
+				},
+				{
+					"name": "T3",
+					"expression": "eval:s3+n3"
+				},
+				{
+					"name": "N",
+					"expression": "eval:T1+T2+T3"
+				},
+				{
+					"name": "Cs",
+					"expression": "eval:s1+s2+s3"
+				},
+				{
+					"name": "Cn",
+					"expression": "eval:n1+n2+n3"
+				},
+				{
+					"name": "sx",
+					"expression": "{{if:r==1|{{s1}}|{{if:r==2|{{s2}}|{{s3}}}}}}"
+				},
+				{
+					"name": "nx",
+					"expression": "{{if:r==1|{{n1}}|{{if:r==2|{{n2}}|{{n3}}}}}}"
+				},
+				{
+					"name": "Tx",
+					"expression": "{{if:r==1|{{T1}}|{{if:r==2|{{T2}}|{{T3}}}}}}"
+				},
+				{
+					"name": "fn",
+					"expression": "{{if:t==0|{{sx}}|{{if:t==1|{{sx}}|{{if:t==2|{{sx}}|{{Tx}}}}}}}}"
+				},
+				{
+					"name": "fd",
+					"expression": "{{if:t==0|{{Tx}}|{{if:t==1|{{Cs}}|{{if:t==2|{{N}}|{{N}}}}}}}}"
+				}
+			],
+			"conditions": ["Tx != Cs", "Tx != Cn", "sx != nx", "gcd(fn, fd) == 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{t}}"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Dans le tableau, la tranche $A_{{r}}$ compte ${{Tx}}$ personnes (total de sa ligne), ${{Cs}}$ personnes pratiquent un sport (total de la colonne « sport »), et ${{N}}$ personnes sont interrogées (effectif total). Parmi les personnes de la tranche, ${{sx}}$ pratiquent un sport.",
+					"{{if:t==0|Le numérateur ${{sx}}$ est la case « tranche et sport » ; le dénominateur ${{Tx}}$ est le total de la ligne de la tranche : on ne garde que la tranche, c'est une probabilité sachant $A_{{r}}$. Le nombre est $P_{A_{{r}} }(S)$.|{{if:t==1|Le numérateur ${{sx}}$ est la case « tranche et sport » ; le dénominateur ${{Cs}}$ est le total de la colonne « sport » : on ne garde que les personnes qui pratiquent un sport, c'est une probabilité sachant $S$. Le nombre est $P_S(A_{{r}})$.|{{if:t==2|Le numérateur ${{sx}}$ est la case « tranche et sport » ; le dénominateur ${{N}}$ est l'effectif total : c'est la probabilité de l'intersection. Le nombre est $P(S\\cap A_{{r}})$.|Le numérateur ${{Tx}}$ est le total de la ligne de la tranche ; le dénominateur ${{N}}$ est l'effectif total : c'est la probabilité de la tranche. Le nombre est $P(A_{{r}})$.}}}}}}"
+				]
+			},
+			"hint": "Regarde d'où viennent le numérateur et le dénominateur : une case, le total d'une ligne, le total d'une colonne, ou l'effectif total ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "40"
+			},
+			"description": "Bonne démarche",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "40"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "40"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "40"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "12"
+			},
+			"description": "Bonne démarche",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "12"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "12"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "12"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "25"
+			},
+			"description": "Bonne démarche",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "25"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "25"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "25"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"x": "70"
+			},
+			"description": "Bonne démarche",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "70"
+			},
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "70"
+			},
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"x": "70"
+			},
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P_A(S) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "19",
+				"s2": "22",
+				"s3": "24",
+				"n1": "23",
+				"n2": "23",
+				"n3": "24",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P_A(S) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "19",
+				"s2": "22",
+				"s3": "24",
+				"n1": "23",
+				"n2": "23",
+				"n3": "24",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P_A(S) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "19",
+				"s2": "22",
+				"s3": "24",
+				"n1": "23",
+				"n2": "23",
+				"n3": "24",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P_A(S) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "19",
+				"s2": "22",
+				"s3": "24",
+				"n1": "23",
+				"n2": "23",
+				"n3": "24",
+				"r": "1",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_S(A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "24",
+				"s2": "22",
+				"s3": "21",
+				"n1": "11",
+				"n2": "8",
+				"n3": "24",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_S(A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "24",
+				"s2": "22",
+				"s3": "21",
+				"n1": "11",
+				"n2": "8",
+				"n3": "24",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_S(A) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "24",
+				"s2": "22",
+				"s3": "21",
+				"n1": "11",
+				"n2": "8",
+				"n3": "24",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_S(A) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "24",
+				"s2": "22",
+				"s3": "21",
+				"n1": "11",
+				"n2": "8",
+				"n3": "24",
+				"r": "2",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P(S∩A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "7",
+				"s2": "7",
+				"s3": "6",
+				"n1": "26",
+				"n2": "26",
+				"n3": "11",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P(S∩A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "7",
+				"s2": "7",
+				"s3": "6",
+				"n1": "26",
+				"n2": "26",
+				"n3": "11",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P(S∩A) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "7",
+				"s2": "7",
+				"s3": "6",
+				"n1": "26",
+				"n2": "26",
+				"n3": "11",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P(S∩A) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "7",
+				"s2": "7",
+				"s3": "6",
+				"n1": "26",
+				"n2": "26",
+				"n3": "11",
+				"r": "3",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "13",
+				"s2": "25",
+				"s3": "10",
+				"n1": "21",
+				"n2": "6",
+				"n3": "18",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "13",
+				"s2": "25",
+				"s3": "10",
+				"n1": "21",
+				"n2": "6",
+				"n3": "18",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(A) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "13",
+				"s2": "25",
+				"s3": "10",
+				"n1": "21",
+				"n2": "6",
+				"n3": "18",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(A) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "13",
+				"s2": "25",
+				"s3": "10",
+				"n1": "21",
+				"n2": "6",
+				"n3": "18",
+				"r": "1",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_A(S) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "17",
+				"s2": "18",
+				"s3": "10",
+				"n1": "25",
+				"n2": "25",
+				"n3": "15",
+				"r": "2",
+				"t": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_A(S) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "17",
+				"s2": "18",
+				"s3": "10",
+				"n1": "25",
+				"n2": "25",
+				"n3": "15",
+				"r": "2",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_A(S) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "17",
+				"s2": "18",
+				"s3": "10",
+				"n1": "25",
+				"n2": "25",
+				"n3": "15",
+				"r": "2",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P_A(S) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "17",
+				"s2": "18",
+				"s3": "10",
+				"n1": "25",
+				"n2": "25",
+				"n3": "15",
+				"r": "2",
+				"t": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P_S(A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "30",
+				"s2": "17",
+				"s3": "13",
+				"n1": "23",
+				"n2": "23",
+				"n3": "21",
+				"r": "3",
+				"t": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P_S(A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "30",
+				"s2": "17",
+				"s3": "13",
+				"n1": "23",
+				"n2": "23",
+				"n3": "21",
+				"r": "3",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P_S(A) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "30",
+				"s2": "17",
+				"s3": "13",
+				"n1": "23",
+				"n2": "23",
+				"n3": "21",
+				"r": "3",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 3, P_S(A) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "30",
+				"s2": "17",
+				"s3": "13",
+				"n1": "23",
+				"n2": "23",
+				"n3": "21",
+				"r": "3",
+				"t": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(S∩A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "27",
+				"s2": "26",
+				"s3": "13",
+				"n1": "17",
+				"n2": "20",
+				"n3": "19",
+				"r": "1",
+				"t": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(S∩A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "27",
+				"s2": "26",
+				"s3": "13",
+				"n1": "17",
+				"n2": "20",
+				"n3": "19",
+				"r": "1",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(S∩A) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "27",
+				"s2": "26",
+				"s3": "13",
+				"n1": "17",
+				"n2": "20",
+				"n3": "19",
+				"r": "1",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 1, P(S∩A) : proposition 3 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "27",
+				"s2": "26",
+				"s3": "13",
+				"n1": "17",
+				"n2": "20",
+				"n3": "19",
+				"r": "1",
+				"t": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P(A) : le bon choix",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "11",
+				"s2": "29",
+				"s3": "12",
+				"n1": "26",
+				"n2": "19",
+				"n3": "28",
+				"r": "2",
+				"t": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P(A) : proposition 0 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "11",
+				"s2": "29",
+				"s3": "12",
+				"n1": "26",
+				"n2": "19",
+				"n3": "28",
+				"r": "2",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P(A) : proposition 1 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "11",
+				"s2": "29",
+				"s3": "12",
+				"n1": "26",
+				"n2": "19",
+				"n3": "28",
+				"r": "2",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Fraction du tableau, ligne 2, P(A) : proposition 2 refusée",
+			"variationIndex": 4,
+			"variables": {
+				"s1": "11",
+				"s2": "29",
+				"s3": "12",
+				"n1": "26",
+				"n2": "19",
+				"n3": "28",
+				"r": "2",
+				"t": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		}
+	]
+}

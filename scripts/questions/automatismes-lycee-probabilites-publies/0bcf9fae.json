@@ -1,0 +1,1485 @@
+{
+	"id": "0bcf9fae-bd15-43c8-94c8-92c1cb1ffa93",
+	"title": "Retrouver P(A) par la formule des probabilités totales",
+	"description": "P(B), P_A(B) et P_Ā(B) (ou P_Ā(B̄)) connues : poser x = P(A) et résoudre l'équation donnée par la formule des probabilités totales ; sans arbre, avec l'arbre, en situation.",
+	"grades": ["1_SPE"],
+	"level": 3,
+	"delay": 150,
+	"status": "published",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"options": {
+		"constraints": {
+			"spaces": "off"
+		}
+	},
+	"variations": [
+		{
+			"hint": "Note $x=P(A)$ et écris $P(B)$ avec la formule des probabilités totales : tu obtiens une équation d'inconnue $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10}}",
+					"expectedErrors": [
+						{
+							"label": "P(B) divisée par P_A(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*b)}}",
+							"message": "Tu as divisé $P(B)$ par $P_A(B)$ : c'est oublier le chemin qui passe par $\\overline{A}$."
+						},
+						{
+							"label": "Division oubliée",
+							"answer": "{{eval:a*(b-k)/100}}",
+							"message": "Tu as soustrait $P_{\\overline{A}}(B)$ sans finir : l'équation donne $x\\left(P_A(B)-P_{\\overline{A}}(B)\\right)=P(B)-P_{\\overline{A}}(B)$, il reste à diviser."
+						},
+						{
+							"label": "P(Ā) au lieu de P(A)",
+							"answer": "{{eval:(10-a)/10}}",
+							"message": "C'est la probabilité de $\\overline{A}$ : on demande celle de $A$."
+						},
+						{
+							"label": "P(B) × P_A(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)*b/1000}}",
+							"message": "Tu as multiplié $P(B)$ par $P_A(B)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+						}
+					]
+				}
+			],
+			"statement": "On considère deux évènements $A$ et $B$ tels que $P(B)={{eval:(a*b+(10-a)*k)/100;d}}$, $P_A(B)={{eval:b/10;d}}$ et $P_{\\overline{A}}(\\overline{B})={{eval:(10-k)/10;d}}$.\n\nCalcule $P(A)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5", "b != k", "(a*b+(10-a)*k)*b != 100*a", "a*(b-k) != 10*(10-a)"],
+			"correction": {
+				"steps": [
+					"$P_{\\overline{A}}(B)=1-P_{\\overline{A}}(\\overline{B})=1-{{eval:(10-k)/10;d}}={{eval:k/10;d}}$.",
+					"On note $x=P(A)$ ; alors $P(\\overline{A})=1-x$. D'après la formule des probabilités totales, $P(B)=P(A)\\times P_{A}(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$.",
+					"${{eval:(a*b+(10-a)*k)/100;d}}={{eval:b/10;d}}\\,x+{{eval:k/10;d}}\\,(1-x)$, soit ${{eval:(a*b+(10-a)*k)/100;d}}-{{eval:k/10;d}}={{eval:(b-k)/10;d}}\\,x$.",
+					"Donc $x=\\dfrac{ {{eval:a*(b-k)/100;d}} }{ {{eval:(b-k)/10;d}} }$ et $P(A)=\\textcolor{{{color:primary.0}}}{ {{eval:a/10;d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Note $x=P(A)$ et écris $P(B)$ avec la formule des probabilités totales : tu obtiens une équation d'inconnue $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10}}",
+					"expectedErrors": [
+						{
+							"label": "P(B) divisée par P_A(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*b)}}",
+							"message": "Tu as divisé $P(B)$ par $P_A(B)$ : c'est oublier le chemin qui passe par $\\overline{A}$."
+						},
+						{
+							"label": "Division oubliée",
+							"answer": "{{eval:a*(b-k)/100}}",
+							"message": "Tu as soustrait $P_{\\overline{A}}(B)$ sans finir : l'équation donne $x\\left(P_A(B)-P_{\\overline{A}}(B)\\right)=P(B)-P_{\\overline{A}}(B)$, il reste à diviser."
+						},
+						{
+							"label": "P(Ā) au lieu de P(A)",
+							"answer": "{{eval:(10-a)/10}}",
+							"message": "C'est la probabilité de $\\overline{A}$ : on demande celle de $A$."
+						},
+						{
+							"label": "P(B) × P_A(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)*b/1000}}",
+							"message": "Tu as multiplié $P(B)$ par $P_A(B)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+						}
+					]
+				}
+			],
+			"statement": "On considère l'arbre pondéré ci-dessous, dont on ne connaît pas les deux premières pondérations.\n\n```probtree\nA:?\n  B:0.{{b}}\n  \\overline{B}:0.{{eval:10-b}}\n\\overline{A}:?\n  B:0.{{k}}\n  \\overline{B}:0.{{eval:10-k}}\n```\n\nOn sait de plus que $P(B)={{eval:(a*b+(10-a)*k)/100;d}}$.\n\nCalcule $P(A)$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(A)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5", "b != k", "(a*b+(10-a)*k)*b != 100*a", "a*(b-k) != 10*(10-a)"],
+			"correction": {
+				"steps": [
+					"On note $x=P(A)$ ; alors $P(\\overline{A})=1-x$. D'après la formule des probabilités totales, $P(B)=P(A)\\times P_{A}(B)+P(\\overline{A})\\times P_{\\overline{A}}(B)$.",
+					"${{eval:(a*b+(10-a)*k)/100;d}}={{eval:b/10;d}}\\,x+{{eval:k/10;d}}\\,(1-x)$, soit ${{eval:(a*b+(10-a)*k)/100;d}}-{{eval:k/10;d}}={{eval:(b-k)/10;d}}\\,x$.",
+					"Donc $x=\\dfrac{ {{eval:a*(b-k)/100;d}} }{ {{eval:(b-k)/10;d}} }$ et $P(A)=\\textcolor{{{color:primary.0}}}{ {{eval:a/10;d}} }$."
+				]
+			}
+		},
+		{
+			"hint": "Note $x=P(D)$ et écris $P(B)$ avec la formule des probabilités totales : tu obtiens une équation d'inconnue $x$.",
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a/10}}",
+					"expectedErrors": [
+						{
+							"label": "P(B) divisée par P_D(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*b)}}",
+							"message": "Tu as divisé $P(B)$ par $P_D(B)$ : c'est oublier les externes qui viennent en bus."
+						},
+						{
+							"label": "Division oubliée",
+							"answer": "{{eval:a*(b-k)/100}}",
+							"message": "Tu as soustrait $P_{\\overline{D}}(B)$ sans finir : l'équation donne $x\\left(P_D(B)-P_{\\overline{D}}(B)\\right)=P(B)-P_{\\overline{D}}(B)$, il reste à diviser."
+						},
+						{
+							"label": "Proportion d'externes",
+							"answer": "{{eval:(10-a)/10}}",
+							"message": "C'est la proportion d'externes : on demande celle des demi-pensionnaires."
+						},
+						{
+							"label": "P(B) × P_D(B)",
+							"answer": "{{eval:(a*b+(10-a)*k)*b/1000}}",
+							"message": "Tu as multiplié $P(B)$ par $P_D(B)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+						}
+					]
+				}
+			],
+			"statement": "Dans un lycée, ${{eval:a*b+(10-a)*k}}\\,\\%$ des élèves viennent en bus. Parmi les demi-pensionnaires, ${{b}}0\\,\\%$ viennent en bus ; parmi les externes, ${{k}}0\\,\\%$ viennent en bus. Chaque élève est demi-pensionnaire ou externe.\n\nOn choisit un élève au hasard. On note $D$ l'évènement « l'élève est demi-pensionnaire » et $B$ l'évènement « l'élève vient en bus ».\n\nQuelle est la probabilité que l'élève soit demi-pensionnaire ? Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$P(D)=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": ["a != 5", "b != k", "(a*b+(10-a)*k)*b != 100*a", "a*(b-k) != 10*(10-a)"],
+			"correction": {
+				"steps": [
+					"L'énoncé donne $P(B)={{eval:(a*b+(10-a)*k)/100;d}}$, $P_D(B)={{eval:b/10;d}}$ et $P_{\\overline{D}}(B)={{eval:k/10;d}}$.",
+					"On note $x=P(D)$ ; alors $P(\\overline{D})=1-x$. D'après la formule des probabilités totales, $P(B)=P(D)\\times P_{D}(B)+P(\\overline{D})\\times P_{\\overline{D}}(B)$.",
+					"${{eval:(a*b+(10-a)*k)/100;d}}={{eval:b/10;d}}\\,x+{{eval:k/10;d}}\\,(1-x)$, soit ${{eval:(a*b+(10-a)*k)/100;d}}-{{eval:k/10;d}}={{eval:(b-k)/10;d}}\\,x$.",
+					"Donc $x=\\dfrac{ {{eval:a*(b-k)/100;d}} }{ {{eval:(b-k)/10;d}} }$ et $P(D)=\\textcolor{{{color:primary.0}}}{ {{eval:a/10;d}} }$."
+				]
+			}
+		},
+		{
+			"statement": "On considère l'arbre pondéré ci-dessous, où $x$ est une probabilité inconnue.\n\n```probtree\nA:0.{{a}}\n  C:0.{{b}}\n  \\overline{C}:0.{{eval:10-b}}\n\\overline{A}:0.{{eval:10-a}}\n  C:x\n  \\overline{C}:1-x\n```\n\nOn sait de plus que $P(C)={{eval:(a*b+(10-a)*k)/100;d}}$.\n\nCalcule $x$. Réponds par une fraction irréductible ou par un nombre décimal exact.\n\n$x=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "k",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [
+				"a != 5",
+				"k != 5",
+				"b != k",
+				"(10-a)*k != 10*(10-k)",
+				"(10-a)*(10-a)*k != 10*(a*b+(10-a)*k)",
+				"(a*b+(10-a)*k) != (10-k)*(10-a)"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:k/10}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(10-a)*k/100}}",
+							"message": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre).",
+							"label": "P(A barre ∩ C), sans diviser"
+						},
+						{
+							"answer": "{{eval:(10-k)/10}}",
+							"message": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C.",
+							"label": "Branche vers C barre"
+						},
+						{
+							"answer": "{{eval:(a*b+(10-a)*k)/(10*(10-a))}}",
+							"message": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A.",
+							"label": "P(C) divisé par P(A barre)"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$P(A\\cap C)=P(A)\\times P_A(C)=0.{{a}}\\times0.{{b}}={{eval:a*b/100;d}}$.",
+					"D'après la formule des probabilités totales, $P(C)=P(A\\cap C)+P(\\overline{A})\\times x$, soit ${{eval:(a*b+(10-a)*k)/100;d}}={{eval:a*b/100;d}}+0.{{eval:10-a}}\\,x$.",
+					"Donc $0.{{eval:10-a}}\\,x={{eval:(10-a)*k/100;d}}$ et $x=\\dfrac{ {{eval:(10-a)*k/100;d}} }{0.{{eval:10-a}} }=\\textcolor{{{color:primary.0}}}{ {{eval:k/10;d}} }$."
+				]
+			},
+			"hint": "Écris $P(C)$ avec la formule des probabilités totales : tu obtiens une équation d'inconnue $x$."
+		},
+		{
+			"statement": "Dans une médiathèque, ${{eval:10*a}}\\,\\%$ des abonnés sont des enfants. {{if:u==1|Parmi les enfants, ${{F1}}\\,\\%$ n'empruntent pas de livre numérique.|Parmi les enfants, ${{F0}}\\,\\%$ empruntent un livre numérique.}} {{if:u==2|Parmi les autres abonnés, ${{F2}}\\,\\%$ n'empruntent pas de livre numérique.|Parmi les autres abonnés, ${{V2}}\\,\\%$ empruntent un livre numérique.}}\n\nOn choisit un abonné au hasard. On note $E$ l'évènement « l'abonné est un enfant » et $F$ l'évènement « l'abonné emprunte un livre numérique ».\n\nQuelle égalité est vraie ?\n\n```choix\n- {{if:w==0|$P(E \\cap F)={{V0}}\\,\\%$|{{if:w==1|$P(E \\cap \\overline{F})={{V1}}\\,\\%$|{{if:w==2|$P_{\\overline{E} }(F)={{V2}}\\,\\%$|$P(F)={{V3}}\\,\\%$}}}}}}\n- {{if:j1==0|$P(E \\cap F)={{F0}}\\,\\%$|{{if:j1==1|$P(E \\cap \\overline{F})={{F1}}\\,\\%$|{{if:j1==2|$P_{\\overline{E} }(F)={{F2}}\\,\\%$|$P(F)={{F3}}\\,\\%$}}}}}}\n- {{if:j2==0|$P(E \\cap F)={{F0}}\\,\\%$|{{if:j2==1|$P(E \\cap \\overline{F})={{F1}}\\,\\%$|{{if:j2==2|$P_{\\overline{E} }(F)={{F2}}\\,\\%$|$P(F)={{F3}}\\,\\%$}}}}}}\n- {{if:j3==0|$P(E \\cap F)={{F0}}\\,\\%$|{{if:j3==1|$P(E \\cap \\overline{F})={{F1}}\\,\\%$|{{if:j3==2|$P_{\\overline{E} }(F)={{F2}}\\,\\%$|$P(F)={{F3}}\\,\\%$}}}}}}\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..8"
+				},
+				{
+					"name": "b",
+					"expression": "1..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..9"
+				},
+				{
+					"name": "u",
+					"expression": "0..2"
+				},
+				{
+					"name": "w",
+					"expression": "0..3"
+				},
+				{
+					"name": "V0",
+					"expression": "eval:a*b"
+				},
+				{
+					"name": "V1",
+					"expression": "eval:a*(10-b)"
+				},
+				{
+					"name": "V2",
+					"expression": "eval:10*c"
+				},
+				{
+					"name": "V3",
+					"expression": "eval:a*b+(10-a)*c"
+				},
+				{
+					"name": "F0",
+					"expression": "eval:10*b"
+				},
+				{
+					"name": "F1",
+					"expression": "eval:10*(10-b)"
+				},
+				{
+					"name": "F2",
+					"expression": "eval:10*(10-c)"
+				},
+				{
+					"name": "F3",
+					"expression": "eval:a*b+10*c"
+				},
+				{
+					"name": "j1",
+					"expression": "eval:mod(w+1,4)"
+				},
+				{
+					"name": "j2",
+					"expression": "eval:mod(w+2,4)"
+				},
+				{
+					"name": "j3",
+					"expression": "eval:mod(w+3,4)"
+				}
+			],
+			"conditions": ["c != 5", "F3 <= 100", "u == 2 || w != 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les données sont $P(E)=0,{{a}}$, $P_E(F)=0,{{b}}$ et $P_{\\overline{E} }(F)=0,{{c}}$.{{if:u==1| L'énoncé donne le contraire de $P_E(F)$ : $P_E(F)=1-P_E(\\overline{F})=1-0,{{eval:10-b}}$.|{{if:u==2| L'énoncé donne le contraire de $P_{\\overline{E} }(F)$ : $P_{\\overline{E} }(F)=1-P_{\\overline{E} }(\\overline{F})=1-0,{{eval:10-c}}$.}}}}",
+					"$P(E\\cap F)=P(E)\\times P_E(F)=0,{{a}}\\times0,{{b}}={{V0}}\\,\\%$ et $P(E\\cap\\overline{F})=0,{{a}}\\times0,{{eval:10-b}}={{V1}}\\,\\%$.",
+					"$P(\\overline{E}\\cap F)=0,{{eval:10-a}}\\times0,{{c}}={{eval:(10-a)*c}}\\,\\%$ ; par les probabilités totales, $P(F)=P(E\\cap F)+P(\\overline{E}\\cap F)={{V0}}+{{eval:(10-a)*c}}={{V3}}\\,\\%$.",
+					"Les quatre valeurs justes sont donc $P(E\\cap F)={{V0}}\\,\\%$, $P(E\\cap\\overline{F})={{V1}}\\,\\%$, $P_{\\overline{E} }(F)={{V2}}\\,\\%$ et $P(F)={{V3}}\\,\\%$ : la seule égalité vraie est {{if:w==0|$P(E \\cap F)={{V0}}\\,\\%$|{{if:w==1|$P(E \\cap \\overline{F})={{V1}}\\,\\%$|{{if:w==2|$P_{\\overline{E} }(F)={{V2}}\\,\\%$|$P(F)={{V3}}\\,\\%$}}}}}}."
+				]
+			},
+			"hint": "Dessine l'arbre pondéré de la situation, puis calcule ce que demande chaque égalité : une intersection se calcule par un produit."
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "P(B) = 0,32, P_A(B) = 0,6, P_Ā(B̄) = 0,8 : P(A) = 0,3",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{3}{10}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "Fraction 3/10",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["\\frac{8}{15}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $P \\left( B \\right)$ par $P_A \\left( B \\right)$ : c'est oublier le chemin qui passe par $\\overline{A}$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "P(B) / P_A(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}12"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $P_{\\overline{A}}(B)$ sans finir : l'équation donne $x\\left(P_A(B)-P_{\\overline{A}}(B)\\right)=P(B)-P_{\\overline{A}}(B)$, il reste à diviser."
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "Division oubliée",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}7"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de $\\overline{A}$ : on demande celle de $A$."
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "P(Ā)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}192"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $P \\left( B \\right)$ par $P_A \\left( B \\right)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+			},
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"description": "P(B) × P_A(B)",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "P(B) = 0,5 : P(A) = 0,6",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{3}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "Fraction 3/5",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["\\frac{5}{7}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $P \\left( B \\right)$ par $P_A \\left( B \\right)$ : c'est oublier le chemin qui passe par $\\overline{A}$."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "P(B) / P_A(B)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}3"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $P_{\\overline{A}}(B)$ sans finir : l'équation donne $x\\left(P_A(B)-P_{\\overline{A}}(B)\\right)=P(B)-P_{\\overline{A}}(B)$, il reste à diviser."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "Division oubliée",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la probabilité de $\\overline{A}$ : on demande celle de $A$."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "P(Ā)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}35"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $P \\left( B \\right)$ par $P_A \\left( B \\right)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+			},
+			"variables": {
+				"a": "6",
+				"b": "7",
+				"k": "2"
+			},
+			"description": "P(B) × P_A(B)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0{,}4"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "44 % en bus : P(D) = 0,4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{2}{5}"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "Fraction 2/5",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["\\frac{11}{20}"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé $P \\left( B \\right)$ par $P_D \\left( B \\right)$ : c'est oublier les externes qui viennent en bus."
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "P(B) / P_D(B)",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as soustrait $P_{\\overline{D}}(B)$ sans finir : l'équation donne $x\\left(P_D(B)-P_{\\overline{D}}(B)\\right)=P(B)-P_{\\overline{D}}(B)$, il reste à diviser."
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "Division oubliée",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}6"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la proportion d'externes : on demande celle des demi-pensionnaires."
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "Externes",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0{,}352"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as multiplié $P \\left( B \\right)$ par $P_D \\left( B \\right)$ : écris plutôt l'équation donnée par la formule des probabilités totales."
+			},
+			"variables": {
+				"a": "4",
+				"b": "8",
+				"k": "2"
+			},
+			"description": "P(B) × P_D(B)",
+			"variationIndex": 2
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : 0,2",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}2"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : fraction 1/5",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{5}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{2}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}14"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}8"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,3, P_A(C) = 0,6, x = 0,2 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"k": "2"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{16}{35}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : 0,8",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}8"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : fraction 4/5",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{4}{5}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : fraction non réduite",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			},
+			"answers": ["\\frac{8}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}24"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}2"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,7, P_A(C) = 0,2, x = 0,8 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"k": "8"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{19}{15}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,4, P_A(C) = 0,9, x = 0,3 : 0,3",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}3"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,4, P_A(C) = 0,9, x = 0,3 : fraction 3/10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"k": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{3}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,4, P_A(C) = 0,9, x = 0,3 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}18"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,4, P_A(C) = 0,9, x = 0,3 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}7"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,4, P_A(C) = 0,9, x = 0,3 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"k": "3"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{9}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,6, P_A(C) = 0,1, x = 0,7 : 0,7",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"k": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}7"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,6, P_A(C) = 0,1, x = 0,7 : fraction 7/10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"k": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{7}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,6, P_A(C) = 0,1, x = 0,7 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"k": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}28"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,6, P_A(C) = 0,1, x = 0,7 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"k": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}3"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,6, P_A(C) = 0,1, x = 0,7 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"k": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{17}{20}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,2, P_A(C) = 0,4, x = 0,9 : 0,9",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"k": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}9"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,2, P_A(C) = 0,4, x = 0,9 : fraction 9/10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"k": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{9}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,2, P_A(C) = 0,4, x = 0,9 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"k": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}72"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,2, P_A(C) = 0,4, x = 0,9 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"k": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}1"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,2, P_A(C) = 0,4, x = 0,9 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"k": "9"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{1}{1}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,8, P_A(C) = 0,3, x = 0,1 : 0,1",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0{,}1"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,8, P_A(C) = 0,3, x = 0,1 : fraction 1/10",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"k": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["\\frac{1}{10}"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,8, P_A(C) = 0,3, x = 0,1 : erreur sans diviser par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as trouvé la probabilité de l'intersection de A barre et de C, pas celle de la branche : il reste à diviser par P(A barre)."
+			},
+			"answers": ["0{,}02"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,8, P_A(C) = 0,3, x = 0,1 : erreur branche vers C barre",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné la probabilité de la branche qui mène à C barre : on demande celle qui mène à C."
+			},
+			"answers": ["0{,}9"]
+		},
+		{
+			"description": "Arbre, P(A) = 0,8, P_A(C) = 0,3, x = 0,1 : erreur P(C) divisé par P(A barre)",
+			"variationIndex": 3,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"k": "1"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as divisé P(C) par P(A barre) : mais une partie de P(C) vient du chemin qui passe par A."
+			},
+			"answers": ["\\frac{13}{10}"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 0 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "2",
+				"u": "0",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 0 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "2",
+				"u": "0",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 0 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "2",
+				"u": "0",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 0 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "6",
+				"c": "2",
+				"u": "0",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 70 %, tirage u=1, vraie : type 1 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"c": "8",
+				"u": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 70 %, tirage u=1, vraie : type 1 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"c": "8",
+				"u": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 70 %, tirage u=1, vraie : type 1 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"c": "8",
+				"u": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 70 %, tirage u=1, vraie : type 1 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "7",
+				"b": "2",
+				"c": "8",
+				"u": "1",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 40 %, tirage u=2, vraie : type 2 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "3",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 40 %, tirage u=2, vraie : type 2 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "3",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 40 %, tirage u=2, vraie : type 2 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "3",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 40 %, tirage u=2, vraie : type 2 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "4",
+				"b": "9",
+				"c": "3",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 60 %, tirage u=0, vraie : type 3 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"c": "7",
+				"u": "0",
+				"w": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 60 %, tirage u=0, vraie : type 3 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"c": "7",
+				"u": "0",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 60 %, tirage u=0, vraie : type 3 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"c": "7",
+				"u": "0",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 60 %, tirage u=0, vraie : type 3 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "6",
+				"b": "1",
+				"c": "7",
+				"u": "0",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 20 %, tirage u=1, vraie : type 3 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "9",
+				"u": "1",
+				"w": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 20 %, tirage u=1, vraie : type 3 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "9",
+				"u": "1",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 20 %, tirage u=1, vraie : type 3 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "9",
+				"u": "1",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 20 %, tirage u=1, vraie : type 3 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "2",
+				"b": "4",
+				"c": "9",
+				"u": "1",
+				"w": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 80 %, tirage u=2, vraie : type 0 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "1",
+				"u": "2",
+				"w": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 80 %, tirage u=2, vraie : type 0 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "1",
+				"u": "2",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 80 %, tirage u=2, vraie : type 0 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "1",
+				"u": "2",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 80 %, tirage u=2, vraie : type 0 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "8",
+				"b": "3",
+				"c": "1",
+				"u": "2",
+				"w": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "5",
+				"c": "4",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "5",
+				"c": "4",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "5",
+				"c": "4",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 50 %, tirage u=2, vraie : type 2 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "5",
+				"b": "5",
+				"c": "4",
+				"u": "2",
+				"w": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 1 : la bonne",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "6",
+				"u": "0",
+				"w": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 1 : une fausse (1)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "6",
+				"u": "0",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 1 : une fausse (2)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "6",
+				"u": "0",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Égalités, P(E) = 30 %, tirage u=0, vraie : type 1 : une fausse (3)",
+			"variationIndex": 4,
+			"variables": {
+				"a": "3",
+				"b": "7",
+				"c": "6",
+				"u": "0",
+				"w": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		}
+	]
+}

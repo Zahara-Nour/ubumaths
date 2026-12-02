@@ -1,0 +1,1487 @@
+{
+	"id": "78dcb478-bcde-4234-99bf-4f396d1511e6",
+	"title": "Une probabilité est comprise entre 0 et 1",
+	"description": "Savoir qu'une probabilité est un nombre entre 0 et 1 : écarter 1,2 ou 120 % ; un évènement certain a pour probabilité 1, un évènement impossible 0",
+	"grades": ["6", "2"],
+	"level": 2,
+	"delay": 30,
+	"status": "published",
+	"variations": [
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"statement": "Lequel de ces nombres ne peut pas être une probabilité ?\n\n```choix\n- {{if:l==0|$1.2$|{{if:l==1|$\\dfrac{3}{2}$|$120\\,\\%$}}}}\n- $0.5$\n- $1$\n- $0$\n```",
+			"variables": [
+				{
+					"name": "l",
+					"expression": "0..2"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain.",
+					"$0$, $0.5$ et $1$ sont compris entre $0$ et $1$ ; {{if:l==0|$1.2$|{{if:l==1|$\\dfrac{3}{2}$|$120\\,\\%$}}}} est plus grand que $1$ : ce n'est pas une probabilité."
+				]
+			}
+		},
+		{
+			"blanks": [
+				{
+					"expectedAnswer": "{{if:c==0|1|0}}"
+				}
+			],
+			"statement": "Un sac contient ${{n}}$ boules, toutes rouges. On tire une boule au hasard.\n\nQuelle est la probabilité de tirer une boule {{if:c==0|rouge|verte}} ?\n\n$$?$$",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "0..1"
+				},
+				{
+					"name": "n",
+					"expression": "3..12"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain.",
+					"{{if:c==0|Toutes les boules sont rouges : tirer une boule rouge est certain. La probabilité est $\\textcolor{{{color:primary.0}}}{1}$.|Aucune boule n'est verte : tirer une boule verte est impossible. La probabilité est $\\textcolor{{{color:primary.0}}}{0}$.}}"
+				]
+			}
+		},
+		{
+			"hint": "$0$ : ça ne peut pas arriver. $1$ : ça arrive à coup sûr. $\\dfrac{1}{2}$ : une chance sur deux.",
+			"blanks": [],
+			"statement": "Une probabilité est un nombre de $0$ à $1$. Relie chaque évènement à sa probabilité. Une étiquette ne sert pas.\n\n````associer\n{{if:p==0|{{if:z==2|- -> égale à $\\frac{1}{2}$|- {{if:k==0|obtenir pile en lançant une pièce|{{if:k==1|tirer une carte rouge dans un jeu de $52$ cartes|obtenir un nombre pair avec un dé à $6$ faces}}}} -> égale à $\\frac{1}{2}$}}|{{if:p==1|{{if:z==3|- -> entre $\\frac{1}{2}$ et $1$|- {{if:k==0|obtenir au moins $2$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de $1$ boule rouge et $3$ boules vertes|tirer une carte qui n'est pas un as dans un jeu de $52$ cartes}}}} -> entre $\\frac{1}{2}$ et $1$}}|{{if:z==1|- -> entre $0$ et $\\frac{1}{2}$|- {{if:k==0|obtenir $6$ avec un dé à $6$ faces|{{if:k==1|tirer un as dans un jeu de $52$ cartes|tirer la boule rouge d'un sac de $1$ boule rouge et $3$ boules vertes}}}} -> entre $0$ et $\\frac{1}{2}$}}}}}}\n{{if:p==0|{{if:z==0|- -> égale à $0$|- {{if:k==0|obtenir $7$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de boules rouges et bleues|obtenir un nombre plus grand que $6$ avec un dé à $6$ faces}}}} -> égale à $0$}}|{{if:p==1|{{if:z==1|- -> entre $0$ et $\\frac{1}{2}$|- {{if:k==0|obtenir $6$ avec un dé à $6$ faces|{{if:k==1|tirer un as dans un jeu de $52$ cartes|tirer la boule rouge d'un sac de $1$ boule rouge et $3$ boules vertes}}}} -> entre $0$ et $\\frac{1}{2}$}}|{{if:z==4|- -> égale à $1$|- {{if:k==0|obtenir un nombre plus petit que $7$ avec un dé à $6$ faces|{{if:k==1|tirer une carte rouge ou noire dans un jeu de $52$ cartes|le point $M$ placé à $4~\\text{cm}$ du point $A$ est sur le cercle de centre $A$ et de rayon $4~\\text{cm}$}}}} -> égale à $1$}}}}}}\n{{if:p==0|{{if:z==4|- -> égale à $1$|- {{if:k==0|obtenir un nombre plus petit que $7$ avec un dé à $6$ faces|{{if:k==1|tirer une carte rouge ou noire dans un jeu de $52$ cartes|le point $M$ placé à $4~\\text{cm}$ du point $A$ est sur le cercle de centre $A$ et de rayon $4~\\text{cm}$}}}} -> égale à $1$}}|{{if:p==1|{{if:z==0|- -> égale à $0$|- {{if:k==0|obtenir $7$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de boules rouges et bleues|obtenir un nombre plus grand que $6$ avec un dé à $6$ faces}}}} -> égale à $0$}}|{{if:z==2|- -> égale à $\\frac{1}{2}$|- {{if:k==0|obtenir pile en lançant une pièce|{{if:k==1|tirer une carte rouge dans un jeu de $52$ cartes|obtenir un nombre pair avec un dé à $6$ faces}}}} -> égale à $\\frac{1}{2}$}}}}}}\n{{if:p==0|{{if:z==1|- -> entre $0$ et $\\frac{1}{2}$|- {{if:k==0|obtenir $6$ avec un dé à $6$ faces|{{if:k==1|tirer un as dans un jeu de $52$ cartes|tirer la boule rouge d'un sac de $1$ boule rouge et $3$ boules vertes}}}} -> entre $0$ et $\\frac{1}{2}$}}|{{if:p==1|{{if:z==4|- -> égale à $1$|- {{if:k==0|obtenir un nombre plus petit que $7$ avec un dé à $6$ faces|{{if:k==1|tirer une carte rouge ou noire dans un jeu de $52$ cartes|le point $M$ placé à $4~\\text{cm}$ du point $A$ est sur le cercle de centre $A$ et de rayon $4~\\text{cm}$}}}} -> égale à $1$}}|{{if:z==0|- -> égale à $0$|- {{if:k==0|obtenir $7$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de boules rouges et bleues|obtenir un nombre plus grand que $6$ avec un dé à $6$ faces}}}} -> égale à $0$}}}}}}\n{{if:p==0|{{if:z==3|- -> entre $\\frac{1}{2}$ et $1$|- {{if:k==0|obtenir au moins $2$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de $1$ boule rouge et $3$ boules vertes|tirer une carte qui n'est pas un as dans un jeu de $52$ cartes}}}} -> entre $\\frac{1}{2}$ et $1$}}|{{if:p==1|{{if:z==2|- -> égale à $\\frac{1}{2}$|- {{if:k==0|obtenir pile en lançant une pièce|{{if:k==1|tirer une carte rouge dans un jeu de $52$ cartes|obtenir un nombre pair avec un dé à $6$ faces}}}} -> égale à $\\frac{1}{2}$}}|{{if:z==3|- -> entre $\\frac{1}{2}$ et $1$|- {{if:k==0|obtenir au moins $2$ avec un dé à $6$ faces|{{if:k==1|tirer une boule verte dans un sac de $1$ boule rouge et $3$ boules vertes|tirer une carte qui n'est pas un as dans un jeu de $52$ cartes}}}} -> entre $\\frac{1}{2}$ et $1$}}}}}}\n````",
+			"variables": [
+				{
+					"name": "z",
+					"expression": "0..4"
+				},
+				{
+					"name": "k",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "0..2"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain, $\\dfrac{1}{2}$ pour une chance sur deux.",
+					"{{if:z==0|Aucun évènement n'est égale à $0$.|{{if:k==0|Obtenir $7$ avec un dé à $6$ faces : aucune face ne porte $7$ : impossible, $0$.|{{if:k==1|Tirer une boule verte dans un sac de boules rouges et bleues : il n'y a aucune boule verte : impossible, $0$.|Obtenir un nombre plus grand que $6$ avec un dé à $6$ faces : aucune face ne dépasse $6$ : impossible, $0$.}}}}}} {{if:z==1|Aucun évènement n'est entre $0$ et $\\frac{1}{2}$.|{{if:k==0|Obtenir $6$ avec un dé à $6$ faces : $1$ chance sur $6$ : $\\dfrac{1}{6}$.|{{if:k==1|Tirer un as dans un jeu de $52$ cartes : $4$ chances sur $52$ : $\\dfrac{4}{52}$.|Tirer la boule rouge d'un sac de $1$ boule rouge et $3$ boules vertes : $1$ chance sur $4$ : $\\dfrac{1}{4}$.}}}}}} {{if:z==2|Aucun évènement n'est égale à $\\frac{1}{2}$.|{{if:k==0|Obtenir pile en lançant une pièce : $1$ chance sur $2$ : $\\dfrac{1}{2}$.|{{if:k==1|Tirer une carte rouge dans un jeu de $52$ cartes : $26$ chances sur $52$ : $\\dfrac{1}{2}$.|Obtenir un nombre pair avec un dé à $6$ faces : $3$ chances sur $6$ : $\\dfrac{1}{2}$.}}}}}} {{if:z==3|Aucun évènement n'est entre $\\frac{1}{2}$ et $1$.|{{if:k==0|Obtenir au moins $2$ avec un dé à $6$ faces : $5$ chances sur $6$ : $\\dfrac{5}{6}$.|{{if:k==1|Tirer une boule verte dans un sac de $1$ boule rouge et $3$ boules vertes : $3$ chances sur $4$ : $\\dfrac{3}{4}$.|Tirer une carte qui n'est pas un as dans un jeu de $52$ cartes : $48$ chances sur $52$ : $\\dfrac{48}{52}$.}}}}}} {{if:z==4|Aucun évènement n'est égale à $1$.|{{if:k==0|Obtenir un nombre plus petit que $7$ avec un dé à $6$ faces : toutes les faces conviennent : certain, $1$.|{{if:k==1|Tirer une carte rouge ou noire dans un jeu de $52$ cartes : toutes les cartes conviennent : certain, $1$.|Le point $M$ placé à $4~\\text{cm}$ du point $A$ est sur le cercle de centre $A$ et de rayon $4~\\text{cm}$ : c'est la définition du cercle : certain, $1$.}}}}}}"
+				]
+			}
+		},
+		{
+			"hint": "La probabilité, c'est le nombre de boules rouges sur le nombre total de boules. Sur la droite, chaque petit intervalle vaut $\\dfrac{1}{{{n}}}$.",
+			"blanks": [],
+			"statement": "Un sac contient ${{n}}$ boules : ${{r}}$ {{if:r==1|rouge|rouges}} et ${{v}}$ {{if:v==1|verte|vertes}}. On tire une boule au hasard.\n\nPlace sur la droite graduée la probabilité de tirer une boule rouge.\n\n```line\nstart: 0\nend: 1\nstep: 1/{{n}}\nmajor: {{n}}\nplacer: {{r}}/{{n}}\n```",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "4|5|8|10"
+				},
+				{
+					"name": "r",
+					"expression": "1..{{eval:n-1}}"
+				},
+				{
+					"name": "v",
+					"expression": "eval:n-r"
+				}
+			],
+			"conditions": ["2*r != n"],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain, $\\dfrac{1}{2}$ pour une chance sur deux.",
+					"Il y a ${{r}}$ {{if:r==1|boule rouge|boules rouges}} sur ${{n}}$ : ${{r}}$ {{if:r==1|chance|chances}} sur ${{n}}$. La probabilité est $\\textcolor{{{color:primary.0}}}{\\dfrac{{{r}}}{{{n}}}}$.",
+					"La droite est partagée en ${{n}}$ parts égales de $0$ à $1$ : on compte ${{r}}$ {{if:r==1|petit intervalle|petits intervalles}} à partir de $0$."
+				]
+			}
+		},
+		{
+			"statement": "Lequel de ces nombres peut être une probabilité ?\n\n```choix\n- {{if:f==0|{{if:p==0|$0{,}35$|{{if:p==1|$0{,}8$|{{if:p==2|$0{,}05$|$0{,}6$}}}}}}|{{if:f==1|{{if:p==0|$\\dfrac{3}{8}$|{{if:p==1|$\\dfrac{7}{10}$|{{if:p==2|$\\dfrac{1}{6}$|$\\dfrac{5}{9}$}}}}}}|{{if:p==0|$35\\,\\%$|{{if:p==1|$80\\,\\%$|{{if:p==2|$5\\,\\%$|$60\\,\\%$}}}}}}}}}}\n- {{if:g1==0|{{if:q1==0|$1{,}2$|{{if:q1==1|$1{,}05$|{{if:q1==2|$2{,}5$|$1{,}5$}}}}}}|{{if:g1==1|{{if:q1==0|$\\dfrac{3}{2}$|{{if:q1==1|$\\dfrac{7}{5}$|{{if:q1==2|$\\dfrac{9}{8}$|$\\dfrac{5}{3}$}}}}}}|{{if:g1==2|{{if:q1==0|$120\\,\\%$|{{if:q1==1|$150\\,\\%$|{{if:q1==2|$105\\,\\%$|$200\\,\\%$}}}}}}|{{if:q1==0|$1{,}8$|{{if:q1==1|$3{,}2$|{{if:q1==2|$1{,}25$|$2{,}1$}}}}}}}}}}}}\n- {{if:g2==0|{{if:q2==0|$1{,}2$|{{if:q2==1|$1{,}05$|{{if:q2==2|$2{,}5$|$1{,}5$}}}}}}|{{if:g2==1|{{if:q2==0|$\\dfrac{3}{2}$|{{if:q2==1|$\\dfrac{7}{5}$|{{if:q2==2|$\\dfrac{9}{8}$|$\\dfrac{5}{3}$}}}}}}|{{if:g2==2|{{if:q2==0|$120\\,\\%$|{{if:q2==1|$150\\,\\%$|{{if:q2==2|$105\\,\\%$|$200\\,\\%$}}}}}}|{{if:q2==0|$1{,}8$|{{if:q2==1|$3{,}2$|{{if:q2==2|$1{,}25$|$2{,}1$}}}}}}}}}}}}\n- {{if:g3==0|{{if:q3==0|$1{,}2$|{{if:q3==1|$1{,}05$|{{if:q3==2|$2{,}5$|$1{,}5$}}}}}}|{{if:g3==1|{{if:q3==0|$\\dfrac{3}{2}$|{{if:q3==1|$\\dfrac{7}{5}$|{{if:q3==2|$\\dfrac{9}{8}$|$\\dfrac{5}{3}$}}}}}}|{{if:g3==2|{{if:q3==0|$120\\,\\%$|{{if:q3==1|$150\\,\\%$|{{if:q3==2|$105\\,\\%$|$200\\,\\%$}}}}}}|{{if:q3==0|$1{,}8$|{{if:q3==1|$3{,}2$|{{if:q3==2|$1{,}25$|$2{,}1$}}}}}}}}}}}}\n```",
+			"variables": [
+				{
+					"name": "f",
+					"expression": "0..2"
+				},
+				{
+					"name": "p",
+					"expression": "0..3"
+				},
+				{
+					"name": "x",
+					"expression": "0..3"
+				},
+				{
+					"name": "q1",
+					"expression": "0..3"
+				},
+				{
+					"name": "q2",
+					"expression": "0..3"
+				},
+				{
+					"name": "q3",
+					"expression": "0..3"
+				},
+				{
+					"name": "g1",
+					"expression": "eval:mod(x+1,4)"
+				},
+				{
+					"name": "g2",
+					"expression": "eval:mod(x+2,4)"
+				},
+				{
+					"name": "g3",
+					"expression": "eval:mod(x+3,4)"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain.",
+					"Un pourcentage se compare à $100\\,\\%$ : $100\\,\\%$ correspond à $1$. Un seul nombre est compris entre $0$ et $1$ : {{if:f==0|{{if:p==0|$0{,}35$|{{if:p==1|$0{,}8$|{{if:p==2|$0{,}05$|$0{,}6$}}}}}}|{{if:f==1|{{if:p==0|$\\dfrac{3}{8}$|{{if:p==1|$\\dfrac{7}{10}$|{{if:p==2|$\\dfrac{1}{6}$|$\\dfrac{5}{9}$}}}}}}|{{if:p==0|$35\\,\\%$|{{if:p==1|$80\\,\\%$|{{if:p==2|$5\\,\\%$|$60\\,\\%$}}}}}}}}}}.",
+					"Les trois autres sont plus grands que $1$ (ou que $100\\,\\%$) : ils ne peuvent pas être une probabilité."
+				]
+			},
+			"hint": "Compare chaque nombre à $0$ et à $1$ (un pourcentage se compare à $100\\,\\%$). Une probabilité ne peut pas être plus grande que $1$."
+		},
+		{
+			"statement": "Parmi ces six nombres, combien peuvent être la probabilité d'un évènement ?\n\n{{if:k1==0|{{if:p1==0|$0{,}35$|{{if:p1==1|$0{,}8$|{{if:p1==2|$0$|$1$}}}}}}|{{if:k1==1|{{if:p1==0|$\\dfrac{3}{8}$|{{if:p1==1|$\\dfrac{7}{10}$|{{if:p1==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k1==2|{{if:p1==0|$35\\,\\%$|{{if:p1==1|$80\\,\\%$|{{if:p1==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k1==3|{{if:p1==0|$1{,}2$|{{if:p1==1|$3{,}2$|{{if:p1==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k1==4|{{if:p1==0|$\\dfrac{3}{2}$|{{if:p1==1|$\\dfrac{11}{10}$|{{if:p1==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p1==0|$120\\,\\%$|{{if:p1==1|$150\\,\\%$|{{if:p1==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} ; {{if:k2==0|{{if:p2==0|$0{,}35$|{{if:p2==1|$0{,}8$|{{if:p2==2|$0$|$1$}}}}}}|{{if:k2==1|{{if:p2==0|$\\dfrac{3}{8}$|{{if:p2==1|$\\dfrac{7}{10}$|{{if:p2==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k2==2|{{if:p2==0|$35\\,\\%$|{{if:p2==1|$80\\,\\%$|{{if:p2==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k2==3|{{if:p2==0|$1{,}2$|{{if:p2==1|$3{,}2$|{{if:p2==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k2==4|{{if:p2==0|$\\dfrac{3}{2}$|{{if:p2==1|$\\dfrac{11}{10}$|{{if:p2==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p2==0|$120\\,\\%$|{{if:p2==1|$150\\,\\%$|{{if:p2==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} ; {{if:k3==0|{{if:p3==0|$0{,}35$|{{if:p3==1|$0{,}8$|{{if:p3==2|$0$|$1$}}}}}}|{{if:k3==1|{{if:p3==0|$\\dfrac{3}{8}$|{{if:p3==1|$\\dfrac{7}{10}$|{{if:p3==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k3==2|{{if:p3==0|$35\\,\\%$|{{if:p3==1|$80\\,\\%$|{{if:p3==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k3==3|{{if:p3==0|$1{,}2$|{{if:p3==1|$3{,}2$|{{if:p3==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k3==4|{{if:p3==0|$\\dfrac{3}{2}$|{{if:p3==1|$\\dfrac{11}{10}$|{{if:p3==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p3==0|$120\\,\\%$|{{if:p3==1|$150\\,\\%$|{{if:p3==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} ; {{if:k4==0|{{if:p4==0|$0{,}35$|{{if:p4==1|$0{,}8$|{{if:p4==2|$0$|$1$}}}}}}|{{if:k4==1|{{if:p4==0|$\\dfrac{3}{8}$|{{if:p4==1|$\\dfrac{7}{10}$|{{if:p4==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k4==2|{{if:p4==0|$35\\,\\%$|{{if:p4==1|$80\\,\\%$|{{if:p4==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k4==3|{{if:p4==0|$1{,}2$|{{if:p4==1|$3{,}2$|{{if:p4==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k4==4|{{if:p4==0|$\\dfrac{3}{2}$|{{if:p4==1|$\\dfrac{11}{10}$|{{if:p4==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p4==0|$120\\,\\%$|{{if:p4==1|$150\\,\\%$|{{if:p4==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} ; {{if:k5==0|{{if:p5==0|$0{,}35$|{{if:p5==1|$0{,}8$|{{if:p5==2|$0$|$1$}}}}}}|{{if:k5==1|{{if:p5==0|$\\dfrac{3}{8}$|{{if:p5==1|$\\dfrac{7}{10}$|{{if:p5==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k5==2|{{if:p5==0|$35\\,\\%$|{{if:p5==1|$80\\,\\%$|{{if:p5==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k5==3|{{if:p5==0|$1{,}2$|{{if:p5==1|$3{,}2$|{{if:p5==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k5==4|{{if:p5==0|$\\dfrac{3}{2}$|{{if:p5==1|$\\dfrac{11}{10}$|{{if:p5==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p5==0|$120\\,\\%$|{{if:p5==1|$150\\,\\%$|{{if:p5==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} ; {{if:k6==0|{{if:p6==0|$0{,}35$|{{if:p6==1|$0{,}8$|{{if:p6==2|$0$|$1$}}}}}}|{{if:k6==1|{{if:p6==0|$\\dfrac{3}{8}$|{{if:p6==1|$\\dfrac{7}{10}$|{{if:p6==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k6==2|{{if:p6==0|$35\\,\\%$|{{if:p6==1|$80\\,\\%$|{{if:p6==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k6==3|{{if:p6==0|$1{,}2$|{{if:p6==1|$3{,}2$|{{if:p6==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k6==4|{{if:p6==0|$\\dfrac{3}{2}$|{{if:p6==1|$\\dfrac{11}{10}$|{{if:p6==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p6==0|$120\\,\\%$|{{if:p6==1|$150\\,\\%$|{{if:p6==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}}\n\n$?$ nombres",
+			"variables": [
+				{
+					"name": "c1",
+					"expression": "0..23"
+				},
+				{
+					"name": "c2",
+					"expression": "0..23"
+				},
+				{
+					"name": "c3",
+					"expression": "0..23"
+				},
+				{
+					"name": "c4",
+					"expression": "0..23"
+				},
+				{
+					"name": "c5",
+					"expression": "0..23"
+				},
+				{
+					"name": "c6",
+					"expression": "0..23"
+				},
+				{
+					"name": "k1",
+					"expression": "eval:floor(c1/4)"
+				},
+				{
+					"name": "k2",
+					"expression": "eval:floor(c2/4)"
+				},
+				{
+					"name": "k3",
+					"expression": "eval:floor(c3/4)"
+				},
+				{
+					"name": "k4",
+					"expression": "eval:floor(c4/4)"
+				},
+				{
+					"name": "k5",
+					"expression": "eval:floor(c5/4)"
+				},
+				{
+					"name": "k6",
+					"expression": "eval:floor(c6/4)"
+				},
+				{
+					"name": "p1",
+					"expression": "eval:mod(c1,4)"
+				},
+				{
+					"name": "p2",
+					"expression": "eval:mod(c2,4)"
+				},
+				{
+					"name": "p3",
+					"expression": "eval:mod(c3,4)"
+				},
+				{
+					"name": "p4",
+					"expression": "eval:mod(c4,4)"
+				},
+				{
+					"name": "p5",
+					"expression": "eval:mod(c5,4)"
+				},
+				{
+					"name": "p6",
+					"expression": "eval:mod(c6,4)"
+				},
+				{
+					"name": "v1",
+					"expression": "{{if:k1<=2|1|0}}"
+				},
+				{
+					"name": "v2",
+					"expression": "{{if:k2<=2|1|0}}"
+				},
+				{
+					"name": "v3",
+					"expression": "{{if:k3<=2|1|0}}"
+				},
+				{
+					"name": "v4",
+					"expression": "{{if:k4<=2|1|0}}"
+				},
+				{
+					"name": "v5",
+					"expression": "{{if:k5<=2|1|0}}"
+				},
+				{
+					"name": "v6",
+					"expression": "{{if:k6<=2|1|0}}"
+				},
+				{
+					"name": "b1",
+					"expression": "{{if:k1<=2|{{if:p1>=2|1|0}}|0}}"
+				},
+				{
+					"name": "b2",
+					"expression": "{{if:k2<=2|{{if:p2>=2|1|0}}|0}}"
+				},
+				{
+					"name": "b3",
+					"expression": "{{if:k3<=2|{{if:p3>=2|1|0}}|0}}"
+				},
+				{
+					"name": "b4",
+					"expression": "{{if:k4<=2|{{if:p4>=2|1|0}}|0}}"
+				},
+				{
+					"name": "b5",
+					"expression": "{{if:k5<=2|{{if:p5>=2|1|0}}|0}}"
+				},
+				{
+					"name": "b6",
+					"expression": "{{if:k6<=2|{{if:p6>=2|1|0}}|0}}"
+				},
+				{
+					"name": "z1",
+					"expression": "{{if:k1==5|1|0}}"
+				},
+				{
+					"name": "z2",
+					"expression": "{{if:k2==5|1|0}}"
+				},
+				{
+					"name": "z3",
+					"expression": "{{if:k3==5|1|0}}"
+				},
+				{
+					"name": "z4",
+					"expression": "{{if:k4==5|1|0}}"
+				},
+				{
+					"name": "z5",
+					"expression": "{{if:k5==5|1|0}}"
+				},
+				{
+					"name": "z6",
+					"expression": "{{if:k6==5|1|0}}"
+				},
+				{
+					"name": "cnt",
+					"expression": "eval:v1+v2+v3+v4+v5+v6"
+				},
+				{
+					"name": "bdc",
+					"expression": "eval:b1+b2+b3+b4+b5+b6"
+				},
+				{
+					"name": "zc",
+					"expression": "eval:z1+z2+z3+z4+z5+z6"
+				}
+			],
+			"conditions": [
+				"c1 != c2",
+				"c1 != c3",
+				"c1 != c4",
+				"c1 != c5",
+				"c1 != c6",
+				"c2 != c3",
+				"c2 != c4",
+				"c2 != c5",
+				"c2 != c6",
+				"c3 != c4",
+				"c3 != c5",
+				"c3 != c6",
+				"c4 != c5",
+				"c4 != c6",
+				"c5 != c6",
+				"cnt >= 2",
+				"cnt <= 4",
+				"cnt != 3",
+				"bdc >= 1",
+				"zc >= 1",
+				"cnt - bdc >= 1",
+				"cnt - bdc != 6 - cnt",
+				"cnt + zc != 6 - cnt",
+				"cnt - bdc != cnt + zc"
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "{{cnt}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:6-cnt}}",
+							"message": "Tu as compté les nombres qui ne peuvent pas être une probabilité : on demande ceux qui le peuvent.",
+							"label": "Les nombres qui ne conviennent pas"
+						},
+						{
+							"answer": "{{eval:cnt-bdc}}",
+							"message": "Tu n'as pas compté 0 ni 1 : une probabilité peut valoir 0 (évènement impossible) ou 1 (évènement certain).",
+							"label": "0 et 1 écartés"
+						},
+						{
+							"answer": "{{eval:cnt+zc}}",
+							"message": "Un pourcentage au-delà de 100 % n'est pas une probabilité : 100 % correspond à 1, le maximum.",
+							"label": "Pourcentage supérieur à 100 accepté"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain.",
+					"Un pourcentage se compare à $100\\,\\%$ ($100\\,\\%$ correspond à $1$). On regarde chaque nombre : {{if:k1==0|{{if:p1==0|$0{,}35$|{{if:p1==1|$0{,}8$|{{if:p1==2|$0$|$1$}}}}}}|{{if:k1==1|{{if:p1==0|$\\dfrac{3}{8}$|{{if:p1==1|$\\dfrac{7}{10}$|{{if:p1==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k1==2|{{if:p1==0|$35\\,\\%$|{{if:p1==1|$80\\,\\%$|{{if:p1==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k1==3|{{if:p1==0|$1{,}2$|{{if:p1==1|$3{,}2$|{{if:p1==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k1==4|{{if:p1==0|$\\dfrac{3}{2}$|{{if:p1==1|$\\dfrac{11}{10}$|{{if:p1==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p1==0|$120\\,\\%$|{{if:p1==1|$150\\,\\%$|{{if:p1==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v1==1|oui|non}} ; {{if:k2==0|{{if:p2==0|$0{,}35$|{{if:p2==1|$0{,}8$|{{if:p2==2|$0$|$1$}}}}}}|{{if:k2==1|{{if:p2==0|$\\dfrac{3}{8}$|{{if:p2==1|$\\dfrac{7}{10}$|{{if:p2==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k2==2|{{if:p2==0|$35\\,\\%$|{{if:p2==1|$80\\,\\%$|{{if:p2==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k2==3|{{if:p2==0|$1{,}2$|{{if:p2==1|$3{,}2$|{{if:p2==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k2==4|{{if:p2==0|$\\dfrac{3}{2}$|{{if:p2==1|$\\dfrac{11}{10}$|{{if:p2==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p2==0|$120\\,\\%$|{{if:p2==1|$150\\,\\%$|{{if:p2==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v2==1|oui|non}} ; {{if:k3==0|{{if:p3==0|$0{,}35$|{{if:p3==1|$0{,}8$|{{if:p3==2|$0$|$1$}}}}}}|{{if:k3==1|{{if:p3==0|$\\dfrac{3}{8}$|{{if:p3==1|$\\dfrac{7}{10}$|{{if:p3==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k3==2|{{if:p3==0|$35\\,\\%$|{{if:p3==1|$80\\,\\%$|{{if:p3==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k3==3|{{if:p3==0|$1{,}2$|{{if:p3==1|$3{,}2$|{{if:p3==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k3==4|{{if:p3==0|$\\dfrac{3}{2}$|{{if:p3==1|$\\dfrac{11}{10}$|{{if:p3==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p3==0|$120\\,\\%$|{{if:p3==1|$150\\,\\%$|{{if:p3==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v3==1|oui|non}} ; {{if:k4==0|{{if:p4==0|$0{,}35$|{{if:p4==1|$0{,}8$|{{if:p4==2|$0$|$1$}}}}}}|{{if:k4==1|{{if:p4==0|$\\dfrac{3}{8}$|{{if:p4==1|$\\dfrac{7}{10}$|{{if:p4==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k4==2|{{if:p4==0|$35\\,\\%$|{{if:p4==1|$80\\,\\%$|{{if:p4==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k4==3|{{if:p4==0|$1{,}2$|{{if:p4==1|$3{,}2$|{{if:p4==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k4==4|{{if:p4==0|$\\dfrac{3}{2}$|{{if:p4==1|$\\dfrac{11}{10}$|{{if:p4==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p4==0|$120\\,\\%$|{{if:p4==1|$150\\,\\%$|{{if:p4==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v4==1|oui|non}} ; {{if:k5==0|{{if:p5==0|$0{,}35$|{{if:p5==1|$0{,}8$|{{if:p5==2|$0$|$1$}}}}}}|{{if:k5==1|{{if:p5==0|$\\dfrac{3}{8}$|{{if:p5==1|$\\dfrac{7}{10}$|{{if:p5==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k5==2|{{if:p5==0|$35\\,\\%$|{{if:p5==1|$80\\,\\%$|{{if:p5==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k5==3|{{if:p5==0|$1{,}2$|{{if:p5==1|$3{,}2$|{{if:p5==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k5==4|{{if:p5==0|$\\dfrac{3}{2}$|{{if:p5==1|$\\dfrac{11}{10}$|{{if:p5==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p5==0|$120\\,\\%$|{{if:p5==1|$150\\,\\%$|{{if:p5==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v5==1|oui|non}} ; {{if:k6==0|{{if:p6==0|$0{,}35$|{{if:p6==1|$0{,}8$|{{if:p6==2|$0$|$1$}}}}}}|{{if:k6==1|{{if:p6==0|$\\dfrac{3}{8}$|{{if:p6==1|$\\dfrac{7}{10}$|{{if:p6==2|$\\dfrac{5}{5}$|$\\dfrac{0}{7}$}}}}}}|{{if:k6==2|{{if:p6==0|$35\\,\\%$|{{if:p6==1|$80\\,\\%$|{{if:p6==2|$0\\,\\%$|$100\\,\\%$}}}}}}|{{if:k6==3|{{if:p6==0|$1{,}2$|{{if:p6==1|$3{,}2$|{{if:p6==2|$2{,}5$|$1{,}05$}}}}}}|{{if:k6==4|{{if:p6==0|$\\dfrac{3}{2}$|{{if:p6==1|$\\dfrac{11}{10}$|{{if:p6==2|$\\dfrac{7}{5}$|$\\dfrac{9}{8}$}}}}}}|{{if:p6==0|$120\\,\\%$|{{if:p6==1|$150\\,\\%$|{{if:p6==2|$105\\,\\%$|$200\\,\\%$}}}}}}}}}}}}}}}} : {{if:v6==1|oui|non}}.",
+					"Il y en a ${{cnt}}$ qui sont compris entre $0$ et $1$ (bornes comprises) : $\\textcolor{{{color:primary.0}}}{{{cnt}}}$ nombres."
+				]
+			},
+			"hint": "Compare chaque nombre à $0$ et à $1$ (un pourcentage se compare à $100\\,\\%$). Les nombres $0$ et $1$ eux-mêmes peuvent-ils être des probabilités ?"
+		},
+		{
+			"statement": "Complète pour que cette fraction puisse être la probabilité d'un évènement ni certain ni impossible : donne le numérateur.\n\n$$\\dfrac{?}{ {{d}} }$$",
+			"variables": [
+				{
+					"name": "d",
+					"expression": "3..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1",
+					"rulesSuffice": true,
+					"validationRules": [
+						{
+							"type": "predicate",
+							"predicate": "isInteger"
+						},
+						{
+							"type": "ensemble",
+							"ensemble": "]0;{{d}}[",
+							"description": "Un évènement ni certain ni impossible a une probabilité strictement comprise entre 0 et 1 : ni 0, ni 1, ni plus que 1."
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"**Probabilité.** La probabilité d'un évènement est un nombre compris entre $0$ et $1$ : $0$ pour un évènement impossible, $1$ pour un évènement certain.",
+					"L'évènement n'est ni certain ni impossible : sa probabilité n'est ni $0$ ni $1$. La fraction doit donc être strictement comprise entre $0$ et $1$ : le numérateur est strictement compris entre $0$ et ${{d}}$.",
+					"Par exemple $\\textcolor{{{color:primary.0}}}{1}$. Tout entier de $1$ à ${{eval:d-1}}$ convient."
+				]
+			},
+			"hint": "Une probabilité est entre $0$ et $1$. Ici l'évènement ne peut être ni impossible ni certain : quelles valeurs du numérateur éviter, des deux côtés ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"l": "0"
+			},
+			"description": "1,2 n'est pas une probabilité",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "0"
+			},
+			"description": "Erreur : 1",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"l": "2"
+			},
+			"description": "Erreur : 0",
+			"variationIndex": 0
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "0",
+				"n": "5"
+			},
+			"description": "Toutes rouges : rouge certain, 1",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["100"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"n": "5"
+			},
+			"description": "Erreur : 100",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["5"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "0",
+				"n": "5"
+			},
+			"description": "Erreur : 5 (nombre de boules)",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"c": "1",
+				"n": "5"
+			},
+			"description": "Verte impossible : 0",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"c": "1",
+				"n": "5"
+			},
+			"description": "Erreur : 1 pour la verte",
+			"variationIndex": 1
+		},
+		{
+			"answers": ["4", "0", "1", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "0",
+				"p": "0",
+				"z": "1"
+			},
+			"description": "Zones : pile ½, 7 → 0, < 7 → 1, au moins 2 entre ½ et 1",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0",
+				"p": "0",
+				"z": "1"
+			},
+			"description": "Erreur : pile mis sous ½",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4", "0", "1", "1"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "0",
+				"p": "0",
+				"z": "1"
+			},
+			"description": "Erreur : « au moins 2 » jugé certain",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4", "0", "1", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "2",
+				"p": "1",
+				"z": "4"
+			},
+			"description": "Zones : pas un as, boule rouge sur 4, plus grand que 6, pair",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["2", "0", "1", "3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "2",
+				"p": "1",
+				"z": "4"
+			},
+			"description": "Erreur : « pas un as » jugé certain",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["4", "0", "2", "3"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"k": "1",
+				"p": "2",
+				"z": "2"
+			},
+			"description": "Zones : as, rouge ou noire, verte absente, verte 3 sur 4",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["3", "0", "2", "4"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"k": "1",
+				"p": "2",
+				"z": "2"
+			},
+			"description": "Erreur : as et verte 3 sur 4 échangés",
+			"variationIndex": 2
+		},
+		{
+			"answers": ["0.375"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "8",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "Placer 3/8",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0.625"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "8",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "Erreur : la verte 5/8",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0.3"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "8",
+				"r": "3",
+				"v": "5"
+			},
+			"description": "Erreur : 3 graduations de 1/10 (0,3)",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0.8"],
+			"expected": {
+				"status": "correct"
+			},
+			"variables": {
+				"n": "5",
+				"r": "4",
+				"v": "1"
+			},
+			"description": "Placer 4/5",
+			"variationIndex": 3
+		},
+		{
+			"answers": ["0.2"],
+			"expected": {
+				"status": "incorrect"
+			},
+			"variables": {
+				"n": "5",
+				"r": "4",
+				"v": "1"
+			},
+			"description": "Erreur : la verte 1/5",
+			"variationIndex": 3
+		},
+		{
+			"description": "QCM, famille 0, tirage 1 : le bon nombre",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "1",
+				"x": "3",
+				"q1": "0",
+				"q2": "1",
+				"q3": "2"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 1 : nombre hors de [0 ; 1], choix 1",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "1",
+				"x": "3",
+				"q1": "0",
+				"q2": "1",
+				"q3": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 1 : nombre hors de [0 ; 1], choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "1",
+				"x": "3",
+				"q1": "0",
+				"q2": "1",
+				"q3": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 1 : nombre hors de [0 ; 1], choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "1",
+				"x": "3",
+				"q1": "0",
+				"q2": "1",
+				"q3": "2"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "QCM, famille 1, tirage 2 : le bon nombre",
+			"variationIndex": 4,
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"x": "0",
+				"q1": "3",
+				"q2": "0",
+				"q3": "1"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "QCM, famille 1, tirage 2 : nombre hors de [0 ; 1], choix 1",
+			"variationIndex": 4,
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"x": "0",
+				"q1": "3",
+				"q2": "0",
+				"q3": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "QCM, famille 1, tirage 2 : nombre hors de [0 ; 1], choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"x": "0",
+				"q1": "3",
+				"q2": "0",
+				"q3": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "QCM, famille 1, tirage 2 : nombre hors de [0 ; 1], choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"f": "1",
+				"p": "2",
+				"x": "0",
+				"q1": "3",
+				"q2": "0",
+				"q3": "1"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "QCM, famille 2, tirage 0 : le bon nombre",
+			"variationIndex": 4,
+			"variables": {
+				"f": "2",
+				"p": "0",
+				"x": "2",
+				"q1": "2",
+				"q2": "2",
+				"q3": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "QCM, famille 2, tirage 0 : nombre hors de [0 ; 1], choix 1",
+			"variationIndex": 4,
+			"variables": {
+				"f": "2",
+				"p": "0",
+				"x": "2",
+				"q1": "2",
+				"q2": "2",
+				"q3": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "QCM, famille 2, tirage 0 : nombre hors de [0 ; 1], choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"f": "2",
+				"p": "0",
+				"x": "2",
+				"q1": "2",
+				"q2": "2",
+				"q3": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "QCM, famille 2, tirage 0 : nombre hors de [0 ; 1], choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"f": "2",
+				"p": "0",
+				"x": "2",
+				"q1": "2",
+				"q2": "2",
+				"q3": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 3 : le bon nombre",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "3",
+				"x": "1",
+				"q1": "1",
+				"q2": "3",
+				"q3": "0"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 3 : nombre hors de [0 ; 1], choix 1",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "3",
+				"x": "1",
+				"q1": "1",
+				"q2": "3",
+				"q3": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 3 : nombre hors de [0 ; 1], choix 2",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "3",
+				"x": "1",
+				"q1": "1",
+				"q2": "3",
+				"q3": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "QCM, famille 0, tirage 3 : nombre hors de [0 ; 1], choix 3",
+			"variationIndex": 4,
+			"variables": {
+				"f": "0",
+				"p": "3",
+				"x": "1",
+				"q1": "1",
+				"q2": "3",
+				"q3": "0"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "six nombres, 2 convenables : 2",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "21",
+				"c2": "20",
+				"c3": "6",
+				"c4": "5",
+				"c5": "23",
+				"c6": "12"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur nombres qui ne conviennent pas",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "21",
+				"c2": "20",
+				"c3": "6",
+				"c4": "5",
+				"c5": "23",
+				"c6": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres qui ne peuvent pas être une probabilité : on demande ceux qui le peuvent."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur 0 et 1 écartés",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "21",
+				"c2": "20",
+				"c3": "6",
+				"c4": "5",
+				"c5": "23",
+				"c6": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté 0 ni 1 : une probabilité peut valoir 0 (évènement impossible) ou 1 (évènement certain)."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur pourcentage au-delà de 100",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "21",
+				"c2": "20",
+				"c3": "6",
+				"c4": "5",
+				"c5": "23",
+				"c6": "12"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage au-delà de 100 % n'est pas une probabilité : 100 % correspond à 1, le maximum."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "six nombres, 2 convenables : 2",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "23",
+				"c2": "11",
+				"c3": "12",
+				"c4": "0",
+				"c5": "17",
+				"c6": "13"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur nombres qui ne conviennent pas",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "23",
+				"c2": "11",
+				"c3": "12",
+				"c4": "0",
+				"c5": "17",
+				"c6": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres qui ne peuvent pas être une probabilité : on demande ceux qui le peuvent."
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur 0 et 1 écartés",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "23",
+				"c2": "11",
+				"c3": "12",
+				"c4": "0",
+				"c5": "17",
+				"c6": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté 0 ni 1 : une probabilité peut valoir 0 (évènement impossible) ou 1 (évènement certain)."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "six nombres, 2 convenables : erreur pourcentage au-delà de 100",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "23",
+				"c2": "11",
+				"c3": "12",
+				"c4": "0",
+				"c5": "17",
+				"c6": "13"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage au-delà de 100 % n'est pas une probabilité : 100 % correspond à 1, le maximum."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "six nombres, 4 convenables : 4",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "22",
+				"c2": "5",
+				"c3": "19",
+				"c4": "6",
+				"c5": "3",
+				"c6": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur nombres qui ne conviennent pas",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "22",
+				"c2": "5",
+				"c3": "19",
+				"c4": "6",
+				"c5": "3",
+				"c6": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres qui ne peuvent pas être une probabilité : on demande ceux qui le peuvent."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur 0 et 1 écartés",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "22",
+				"c2": "5",
+				"c3": "19",
+				"c4": "6",
+				"c5": "3",
+				"c6": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté 0 ni 1 : une probabilité peut valoir 0 (évènement impossible) ou 1 (évènement certain)."
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur pourcentage au-delà de 100",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "22",
+				"c2": "5",
+				"c3": "19",
+				"c4": "6",
+				"c5": "3",
+				"c6": "7"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage au-delà de 100 % n'est pas une probabilité : 100 % correspond à 1, le maximum."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "six nombres, 4 convenables : 4",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "5",
+				"c2": "13",
+				"c3": "11",
+				"c4": "4",
+				"c5": "1",
+				"c6": "22"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur nombres qui ne conviennent pas",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "5",
+				"c2": "13",
+				"c3": "11",
+				"c4": "4",
+				"c5": "1",
+				"c6": "22"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as compté les nombres qui ne peuvent pas être une probabilité : on demande ceux qui le peuvent."
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur 0 et 1 écartés",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "5",
+				"c2": "13",
+				"c3": "11",
+				"c4": "4",
+				"c5": "1",
+				"c6": "22"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu n'as pas compté 0 ni 1 : une probabilité peut valoir 0 (évènement impossible) ou 1 (évènement certain)."
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "six nombres, 4 convenables : erreur pourcentage au-delà de 100",
+			"variationIndex": 5,
+			"variables": {
+				"c1": "5",
+				"c2": "13",
+				"c3": "11",
+				"c4": "4",
+				"c5": "1",
+				"c6": "22"
+			},
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Un pourcentage au-delà de 100 % n'est pas une probabilité : 100 % correspond à 1, le maximum."
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : 1 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : 2 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : 0 (impossible) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : 3 (certain) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : 4 (plus grand que 1) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Numérateur, dénominateur 3 : décimal refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "3"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1{,}5"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 1 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 2 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 3 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["3"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 0 (impossible) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 4 (certain) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["4"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : 5 (plus grand que 1) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["5"]
+		},
+		{
+			"description": "Numérateur, dénominateur 4 : décimal refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "4"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1{,}5"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 1 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 2 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 6 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["6"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 0 (impossible) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 7 (certain) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["7"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : 8 (plus grand que 1) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Numérateur, dénominateur 7 : décimal refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "7"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1{,}5"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 1 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["1"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 2 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["2"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 8 accepté",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "correct"
+			},
+			"answers": ["8"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 0 (impossible) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["0"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 9 (certain) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["9"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : 10 (plus grand que 1) refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["10"]
+		},
+		{
+			"description": "Numérateur, dénominateur 9 : décimal refusé",
+			"variationIndex": 6,
+			"variables": {
+				"d": "9"
+			},
+			"expected": {
+				"status": "incorrect"
+			},
+			"answers": ["1{,}5"]
+		}
+	]
+}
