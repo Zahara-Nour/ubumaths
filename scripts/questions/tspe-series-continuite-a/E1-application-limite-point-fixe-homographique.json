@@ -1,0 +1,139 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Limite d'une suite récurrente : résoudre ℓ = f(ℓ) et choisir la bonne solution",
+	"description": "La limite d'une suite uₙ₊₁ = axₙ/(xₙ + c) vérifie ℓ = f(ℓ) : deux solutions, garder celle compatible avec la minoration",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 90,
+	"status": "draft",
+	"shared": {
+		"cleanCoefficients": true
+	},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ est définie par $u_0=1$ et $u_{n+1}=f(u_n)$, où $f(x)=\\dfrac{ {{a}}x}{x+{{c}}}$.\n\nOn admet que, pour tout entier naturel $n$, $u_n\\geqslant1$, et que la suite $(u_n)$ converge vers un réel $\\ell$. La fonction $f$ est continue sur $[1\\,;+\\infty[$.\n\nDétermine $\\ell$.\n\n$\\ell=?$",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..9"
+				},
+				{
+					"name": "c",
+					"expression": "1..4"
+				}
+			],
+			"conditions": ["a-c >= 2"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:a-c}}",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$0$ est bien une solution de l'équation, mais elle ne respecte pas la minoration de la suite.",
+							"label": "Solution 0 gardée"
+						},
+						{
+							"answer": "{{eval:a+c}}",
+							"message": "Vérifie le signe quand tu isoles $\\ell$ dans le facteur qui reste.",
+							"label": "Erreur de signe"
+						},
+						{
+							"answer": "{{eval:c-a}}",
+							"message": "Ta valeur est négative : elle ne respecte pas la minoration de la suite.",
+							"label": "Solution négative"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue en $\\ell$, donc $\\ell$ vérifie $f(\\ell)=\\ell$ : $\\dfrac{ {{a}}\\ell}{\\ell+{{c}}}=\\ell$, soit ${{a}}\\ell=\\ell^2+{{c}}\\ell$.",
+					"$\\ell^2-{{eval:a-c}}\\ell=0$, soit $\\ell(\\ell-{{eval:a-c}})=0$ : $\\ell=0$ ou $\\ell={{eval:a-c}}$.",
+					"Comme $u_n\\geqslant1$ pour tout $n$, $\\ell\\geqslant1$ : on écarte $0$, et $\\ell=\\textcolor{{{color:primary.0}}}{ {{eval:a-c}} }$."
+				]
+			},
+			"hint": "Écris $f(\\ell)=\\ell$, chasse le dénominateur et factorise par $\\ell$ ; la minoration de la suite permet ensuite de choisir."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "a = 7, c = 3 → 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "8/2, fraction non simplifiée",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3"
+			},
+			"answers": ["\\frac{8}{2}"],
+			"expected": {
+				"status": "unoptimal_form",
+				"constraintViolations": ["reducedFractions"]
+			}
+		},
+		{
+			"description": "Erreur : 0 gardé",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$0$ est bien une solution de l'équation, mais elle ne respecte pas la minoration de la suite."
+			}
+		},
+		{
+			"description": "Erreur : signe",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3"
+			},
+			"answers": ["10"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Vérifie le signe quand tu isoles $\\ell$ dans le facteur qui reste."
+			}
+		},
+		{
+			"description": "Erreur : solution négative",
+			"variationIndex": 0,
+			"variables": {
+				"a": "7",
+				"c": "3"
+			},
+			"answers": ["-4"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Ta valeur est négative : elle ne respecte pas la minoration de la suite."
+			}
+		},
+		{
+			"description": "a = 5, c = 1 → 4",
+			"variationIndex": 0,
+			"variables": {
+				"a": "5",
+				"c": "1"
+			},
+			"answers": ["4"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

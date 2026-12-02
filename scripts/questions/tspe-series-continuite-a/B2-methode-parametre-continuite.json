@@ -1,0 +1,164 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Méthode : trouver le paramètre qui rend une fonction continue",
+	"description": "Choisir la démarche sans calculer : l'égalité en a qui donne le paramètre",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $m$ un réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2+m & \\text{si } x\\leqslant {{a}}\\\\{{p}}x+{{q}} & \\text{si } x>{{a}}\\end{cases}$$\n\nSans faire de calcul : pour trouver la valeur de $m$ qui rend $f$ continue en ${{a}}$, quelle égalité faut-il écrire ?\n\n```choix\n- ${{a}}^2+m={{p}}\\times{{a}}+{{q}}$\n- $x^2+m={{p}}x+{{q}}$ pour tout réel $x$\n- $m={{p}}\\times{{a}}+{{q}}$\n- $2\\times{{a}}={{p}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "q",
+					"expression": "1..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f({{a}})={{a}}^2+m$ et la limite à droite en ${{a}}$ est ${{p}}\\times{{a}}+{{q}}$ : $f$ est continue en ${{a}}$ quand ${{a}}^2+m={{p}}\\times{{a}}+{{q}}$, une équation d\\'inconnue $m$.",
+					"L\\'égalité des dérivées, $2\\times{{a}}={{p}}$, servirait à la dérivabilité, pas à la continuité."
+				]
+			},
+			"hint": "La fonction est continue en ce réel quand les deux expressions y donnent la même valeur : écris cette égalité, l'inconnue est le paramètre."
+		},
+		{
+			"statement": "Soit $m$ un réel et $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}\\mathrm{e}^x+m & \\text{si } x<0\\\\x^2+{{q}} & \\text{si } x\\geqslant 0\\end{cases}$$\n\nSans faire de calcul : pour trouver la valeur de $m$ qui rend $f$ continue en $0$, quelle égalité faut-il écrire ?\n\n```choix\n- $\\mathrm{e}^0+m=0^2+{{q}}$\n- $m={{q}}$\n- $\\mathrm{e}^x+m=x^2+{{q}}$ pour tout réel $x$\n- $\\mathrm{e}^0+m=0$\n```",
+			"variables": [
+				{
+					"name": "q",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À gauche, $\\mathrm{e}^x+m$ tend vers $\\mathrm{e}^0+m$ ; et $f(0)=0^2+{{q}}$. $f$ est continue en $0$ quand $\\mathrm{e}^0+m=0^2+{{q}}$."
+				]
+			},
+			"hint": "La fonction est continue en ce réel quand les deux expressions y donnent la même valeur : écris cette égalité, l'inconnue est le paramètre."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "égalité en a",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : pour tout x",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : carré oublié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dérivées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "2",
+				"p": "3",
+				"q": "1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "égalité en 0",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : exponentielle oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pour tout x",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : image oubliée",
+			"variationIndex": 1,
+			"variables": {
+				"q": "4"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,40 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Cours : énoncer la définition de la continuité en un point",
+	"description": "Carte de cours : définition de la continuité en a et sur un intervalle",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Énonce la définition de la continuité d'une fonction $f$ en un réel $a$.",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu\\'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
+				]
+			},
+			"hint": "Pense à deux nombres à comparer : une limite et une image."
+		},
+		{
+			"statement": "Que signifie « $f$ est continue sur l'intervalle $I$ » ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est **continue en $a$** lorsque $f$ admet une limite en $a$ égale à $f(a)$ :\n\n$$\\lim_{x\\to a}f(x)=f(a).$$\n\n$f$ est **continue sur $I$** lorsqu\\'elle est continue en tout réel de $I$ : sa courbe se trace sans lever le crayon."
+				]
+			},
+			"hint": "Commence par la continuité en un seul réel $a$ de $I$."
+		}
+	],
+	"testSpecs": []
+}

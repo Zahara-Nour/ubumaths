@@ -1,0 +1,159 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Méthode : étudier la continuité d'une fonction par morceaux",
+	"description": "Choisir la démarche sans calculer : limite à gauche, limite à droite et image en a",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie par une expression pour $x<a$ et par une autre pour $x\\geqslant a$. Sans faire de calcul : pour savoir si $f$ est continue en $a$, que faut-il faire ?\n\n```choix\n- calculer la limite à gauche en $a$, la limite à droite en $a$ et $f(a)$, puis vérifier qu'elles sont égales\n- calculer seulement $f(a)$\n- calculer le nombre dérivé de $f$ en $a$\n- calculer la limite de $f$ en $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue en $a$ lorsque $\\displaystyle\\lim_{x\\to a}f(x)=f(a)$. Pour une fonction par morceaux, on calcule la limite de chaque côté avec la bonne expression, et on compare à $f(a)$."
+				]
+			},
+			"hint": "Une fonction est continue en $a$ quand sa limite en $a$ existe et vaut $f(a)$ : de chaque côté de $a$, utilise l'expression qui y est valable."
+		},
+		{
+			"statement": "Soit $f$ la fonction définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2+{{q}} & \\text{si } x<{{a}}\\\\{{p}}x{{if:r==0||{{if:r>0|+}}{{r}}}} & \\text{si } x\\geqslant {{a}}\\end{cases}$$\n\nSans faire de calcul : quels nombres faut-il comparer pour savoir si $f$ est continue en ${{a}}$ ?\n\n```choix\n- ${{a}}^2+{{q}}$ (limite à gauche) et ${{p}}\\times{{a}}{{if:r==0||{{if:r>0|+}}{{r}}}}$ (limite à droite, égale à $f({{a}})$)\n- $f({{a}})$ seulement\n- $f({{eval:a-1}})$ et $f({{eval:a+1}})$\n- les dérivées des deux expressions en ${{a}}$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..3"
+				},
+				{
+					"name": "q",
+					"expression": "1..5"
+				},
+				{
+					"name": "p",
+					"expression": "2..4"
+				},
+				{
+					"name": "r",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les deux expressions sont des polynômes, donc continues : la limite à gauche en ${{a}}$ est ${{a}}^2+{{q}}$, la limite à droite est ${{p}}\\times{{a}}{{if:r==0||{{if:r>0|+}}{{r}}}}$, qui est aussi $f({{a}})$.",
+					"$f$ est continue en ${{a}}$ si ces deux nombres sont égaux."
+				]
+			},
+			"hint": "Une fonction est continue en $a$ quand sa limite en $a$ existe et vaut $f(a)$ : de chaque côté de $a$, utilise l'expression qui y est valable."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "les trois nombres",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : nombre dérivé",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : limite en l'infini",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "valeurs des deux expressions en a",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"q": "1",
+				"p": "3",
+				"r": "-1"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image en 0",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"q": "1",
+				"p": "3",
+				"r": "-1"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : images voisines",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"q": "1",
+				"p": "3",
+				"r": "-1"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : dérivées",
+			"variationIndex": 1,
+			"variables": {
+				"a": "2",
+				"q": "1",
+				"p": "3",
+				"r": "-1"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes",
+		"point": "TSPE-432"
+	},
+	"title": "Cours : vrai ou faux sur la limite d'une suite récurrente",
+	"description": "Question de cours : une solution de f(x) = x n'est pas forcément la limite ; sans continuité, ℓ = f(ℓ) peut tomber",
+	"grades": ["T_SPE"],
+	"level": 3,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $\\alpha$ est une solution de l\\'équation $f(x)=x$, alors la suite définie par $u_0$ et $u_{n+1}=f(u_n)$ converge vers $\\alpha$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : la suite peut diverger, ou converger vers une autre solution. Le théorème dit seulement que **si** la suite converge vers $\\ell$ (avec $f$ continue), alors $f(\\ell)=\\ell$."
+				]
+			},
+			"hint": "Le théorème part d'une suite qui converge et d'une fonction continue ; il ne dit pas qu'une solution de $f(x)=x$ est forcément une limite."
+		},
+		{
+			"statement": "La suite définie par $u_0=2$ et $u_{n+1}=u_n^2$ converge vers $0$ ou vers $1$, car ce sont les solutions de $x^2=x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $u_1=4$, $u_2=16$… la suite tend vers $+\\infty$. Les solutions de $x^2=x$ ne sont que les limites **possibles**, si la suite converge."
+				]
+			},
+			"hint": "Le théorème part d'une suite qui converge et d'une fonction continue ; il ne dit pas qu'une solution de $f(x)=x$ est forcément une limite."
+		},
+		{
+			"statement": "La fonction $f$ est continue sur $\\mathbb{R}$. Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $\\ell$ est une solution de l\\'équation $f(x)=x$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $f$ est continue en $\\ell$, donc $f(u_n)$ tend vers $f(\\ell)$ ; et $u_{n+1}$ tend vers $\\ell$. Donc $f(\\ell)=\\ell$."
+				]
+			},
+			"hint": "Le théorème part d'une suite qui converge et d'une fonction continue ; il ne dit pas qu'une solution de $f(x)=x$ est forcément une limite."
+		},
+		{
+			"statement": "Si la suite définie par $u_{n+1}=f(u_n)$ converge vers $\\ell$, alors $f(\\ell)=\\ell$, même si $f$ n\\'est pas continue en $\\ell$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : sans continuité, $f(u_n)$ peut tendre vers un autre nombre que $f(\\ell)$. Exemple : $f(x)=\\dfrac{x}{2}$ pour $x\\neq0$ et $f(0)=1$, avec $u_0=1$ : $u_n=\\dfrac{1}{2^n}$ tend vers $0$, mais $f(0)=1\\neq0$."
+				]
+			},
+			"hint": "Quelle hypothèse sur $f$ sert à passer à la limite dans $f(u_n)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

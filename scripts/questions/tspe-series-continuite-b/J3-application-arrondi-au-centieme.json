@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > encadrement d'une solution",
+		"point": "TSPE-431"
+	},
+	"title": "Arrondi au centième d'une solution",
+	"description": "D'un encadrement d'amplitude 0,01 et du signe de f au milieu, déduire l'arrondi au centième de la solution (fonction croissante ou décroissante).",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {
+		"blankDefaults": {
+			"acceptDecimal": true
+		}
+	},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est continue et strictement croissante sur $\\mathbb{R}$, et l'équation $f(x)=0$ admet une unique solution $\\alpha$, avec ${{eval:n/100;d}}<\\alpha<{{eval:(n+1)/100;d}}$.\n\nOn calcule $f({{eval:(2*n+1)/200;d}})$ et on trouve un nombre {{if:s>0|strictement positif|strictement négatif}}.\n\nDonne l'arrondi de $\\alpha$ au centième.\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..299"
+				},
+				{
+					"name": "s",
+					"expression": "-1|1"
+				}
+			],
+			"conditions": ["floor(n/10)*10 != n", "floor((n+1)/10)*10 != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1-(1+sign(s))/2)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+(1+sign(s))/2)/100}}",
+							"message": "{{if:s>0|$f$ est positive au milieu, donc $\\alpha$ est dans la moitié de gauche de l'encadrement.|$f$ est négative au milieu, donc $\\alpha$ est dans la moitié de droite de l'encadrement.}}",
+							"label": "Mauvaise moitié"
+						},
+						{
+							"answer": "{{eval:(2*n+1)/200}}",
+							"message": "Tu as donné le milieu de l'encadrement : on demande un arrondi au centième.",
+							"label": "Milieu donné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(2*n+1)/200;d}}$ est le milieu de l'encadrement. $f$ est strictement croissante et $f({{eval:(2*n+1)/200;d}})$ est {{if:s>0|positif|négatif}}, alors que $f(\\alpha)=0$ : {{if:s>0|$\\alpha<{{eval:(2*n+1)/200;d}}$|$\\alpha>{{eval:(2*n+1)/200;d}}$}}.",
+					"$\\alpha$ est donc plus proche de ${{eval:(n+1-(1+sign(s))/2)/100;d}}$ : son arrondi au centième est $\\textcolor{{{color:primary.0}}}{{{eval:(n+1-(1+sign(s))/2)/100;d}}}$."
+				]
+			},
+			"hint": "Compare le signe de $f$ au milieu avec celui de $f(\\alpha)=0$ : de quel côté du milieu se trouve $\\alpha$ ?"
+		},
+		{
+			"statement": "La fonction $f$ est continue et strictement décroissante sur $\\mathbb{R}$, et l'équation $f(x)=0$ admet une unique solution $\\alpha$, avec ${{eval:n/100;d}}<\\alpha<{{eval:(n+1)/100;d}}$.\n\nOn calcule $f({{eval:(2*n+1)/200;d}})$ et on trouve un nombre {{if:s>0|strictement positif|strictement négatif}}.\n\nDonne l'arrondi de $\\alpha$ au centième.\n\n$?$",
+			"variables": [
+				{
+					"name": "n",
+					"expression": "101..299"
+				},
+				{
+					"name": "s",
+					"expression": "-1|1"
+				}
+			],
+			"conditions": ["floor(n/10)*10 != n", "floor((n+1)/10)*10 != n+1"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:(n+1-(1-sign(s))/2)/100;d}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(n+(1-sign(s))/2)/100}}",
+							"message": "{{if:s>0|$f$ est positive au milieu et décroissante, donc $\\alpha$ est dans la moitié de droite de l'encadrement.|$f$ est négative au milieu et décroissante, donc $\\alpha$ est dans la moitié de gauche de l'encadrement.}}",
+							"label": "Mauvaise moitié"
+						},
+						{
+							"answer": "{{eval:(2*n+1)/200}}",
+							"message": "Tu as donné le milieu de l'encadrement : on demande un arrondi au centième.",
+							"label": "Milieu donné"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"${{eval:(2*n+1)/200;d}}$ est le milieu de l'encadrement. $f$ est strictement décroissante et $f({{eval:(2*n+1)/200;d}})$ est {{if:s>0|positif|négatif}}, alors que $f(\\alpha)=0$ : {{if:s>0|$\\alpha>{{eval:(2*n+1)/200;d}}$|$\\alpha<{{eval:(2*n+1)/200;d}}$}}.",
+					"$\\alpha$ est donc plus proche de ${{eval:(n+1-(1-sign(s))/2)/100;d}}$ : son arrondi au centième est $\\textcolor{{{color:primary.0}}}{{{eval:(n+1-(1-sign(s))/2)/100;d}}}$."
+				]
+			},
+			"hint": "Compare le signe de $f$ au milieu avec celui de $f(\\alpha)=0$ : de quel côté du milieu se trouve $\\alpha$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Croissante, f(1,235) > 0 → 1,23",
+			"variationIndex": 0,
+			"variables": {
+				"n": "123",
+				"s": "1"
+			},
+			"answers": ["1{,}23"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : mauvaise moitié",
+			"variationIndex": 0,
+			"variables": {
+				"n": "123",
+				"s": "1"
+			},
+			"answers": ["1{,}24"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est positive au milieu, donc $\\alpha$ est dans la moitié de gauche de l'encadrement."
+			}
+		},
+		{
+			"description": "Erreur : milieu donné",
+			"variationIndex": 0,
+			"variables": {
+				"n": "123",
+				"s": "1"
+			},
+			"answers": ["1{,}235"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Tu as donné le milieu de l'encadrement : on demande un arrondi au centième."
+			}
+		},
+		{
+			"description": "Croissante, f(1,235) < 0 → 1,24",
+			"variationIndex": 0,
+			"variables": {
+				"n": "123",
+				"s": "-1"
+			},
+			"answers": ["1{,}24"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : troncature",
+			"variationIndex": 0,
+			"variables": {
+				"n": "123",
+				"s": "-1"
+			},
+			"answers": ["1{,}23"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est négative au milieu, donc $\\alpha$ est dans la moitié de droite de l'encadrement."
+			}
+		},
+		{
+			"description": "Décroissante, f(2,575) > 0 → 2,58",
+			"variationIndex": 1,
+			"variables": {
+				"n": "257",
+				"s": "1"
+			},
+			"answers": ["2{,}58"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : sens oublié",
+			"variationIndex": 1,
+			"variables": {
+				"n": "257",
+				"s": "1"
+			},
+			"answers": ["2{,}57"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$f$ est positive au milieu et décroissante, donc $\\alpha$ est dans la moitié de droite de l'encadrement."
+			}
+		},
+		{
+			"description": "Décroissante, f(2,575) < 0 → 2,57",
+			"variationIndex": 1,
+			"variables": {
+				"n": "257",
+				"s": "-1"
+			},
+			"answers": ["2{,}57"],
+			"expected": {
+				"status": "correct"
+			}
+		}
+	]
+}

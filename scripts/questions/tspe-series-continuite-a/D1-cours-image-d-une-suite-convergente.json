@@ -1,0 +1,190 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites récurrentes > point fixe",
+		"point": "TSPE-427"
+	},
+	"title": "Cours : image d'une suite convergente par une fonction continue",
+	"description": "Question de cours : si uₙ → ℓ et f continue en ℓ, alors f(uₙ) → f(ℓ)",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La suite $(u_n)$ converge vers un réel $\\ell$ et la fonction $f$ est continue en $\\ell$. Alors :\n\n```choix\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(\\ell)$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=\\ell$\n- $\\displaystyle\\lim_{n\\to+\\infty}f(u_n)=f(u_0)$\n- la suite $\\big(f(u_n)\\big)$ n\\'a pas forcément de limite\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"C\\'est le théorème : si $u_n$ tend vers $\\ell$ et si $f$ est continue en $\\ell$, alors $f(u_n)$ tend vers $f(\\ell)$."
+				]
+			},
+			"hint": "Une fonction continue en $\\ell$ « transporte » les limites : si $u_n$ s'approche de $\\ell$, $f(u_n)$ s'approche de $f(\\ell)$."
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n={{k}}+\\dfrac{1}{n+1}$. Alors $\\displaystyle\\lim_{n\\to+\\infty}\\mathrm{e}^{u_n}$ est égale à :\n\n```choix\n- $\\mathrm{e}^{ {{k}} }$\n- ${{k}}$\n- $+\\infty$\n- $\\mathrm{e}^{ {{eval:k+1}} }$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{1}{n+1}$ tend vers $0$, donc $u_n$ tend vers ${{k}}$.",
+					"La fonction exponentielle est continue en ${{k}}$, donc $\\mathrm{e}^{u_n}$ tend vers $\\mathrm{e}^{ {{k}} }$."
+				]
+			},
+			"hint": "Une fonction continue en $\\ell$ « transporte » les limites : si $u_n$ s'approche de $\\ell$, $f(u_n)$ s'approche de $f(\\ell)$."
+		},
+		{
+			"statement": "La suite $(u_n)$ converge vers $\\ell$. Pour affirmer que $f(u_n)$ tend vers $f(\\ell)$, il faut que :\n\n```choix\n- $f$ soit continue en $\\ell$\n- $f$ soit croissante\n- la suite $(u_n)$ soit croissante\n- $f(\\ell)=\\ell$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"L\\'hypothèse du théorème est la continuité de $f$ en $\\ell$ : sans elle, $f(u_n)$ peut tendre vers autre chose que $f(\\ell)$, ou ne pas avoir de limite."
+				]
+			},
+			"hint": "Quelle propriété de $f$ fait le lien entre une limite et une image ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(ℓ)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : ℓ",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : f(u₀)",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : pas de limite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "e^k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : k",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : +∞",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e^(k+1)",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "continue en ℓ",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : suite croissante",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : point fixe",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

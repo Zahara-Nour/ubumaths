@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-428"
+	},
+	"title": "Cours : le théorème des valeurs intermédiaires sans continuité",
+	"description": "Vrai ou faux : sans continuité, f(a) < 0 < f(b) ne garantit pas que f s'annule ; le TVI ne s'applique pas à une fonction qui saute.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction définie sur $\\left[a\\,;b\\right]$ telle que $f(a)<0<f(b)$. Même si $f$ n'est pas continue sur $\\left[a\\,;b\\right]$, $f$ s'annule forcément sur $\\left[a\\,;b\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : sans continuité, $f$ peut « sauter » par-dessus $0$. Par exemple, $f$ est définie sur $\\left[-1\\,;1\\right]$ par $f(x)=-1$ si $x<0$ et $f(x)=1$ si $x\\geqslant0$ : $f(-1)<0<f(1)$, mais $f$ ne prend jamais la valeur $0$."
+				]
+			},
+			"hint": "Pense à une fonction « en escalier » qui saute de $-1$ à $1$ en $0$ : est-elle continue ? s'annule-t-elle ?"
+		},
+		{
+			"statement": "$f$ est définie sur $\\left[-1\\,;1\\right]$ par $f(x)=-1$ si $x<0$ et $f(x)=1$ si $x\\geqslant0$. Comme $f(-1)<0<f(1)$, le théorème des valeurs intermédiaires prouve que $f$ s'annule sur $\\left[-1\\,;1\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $f$ n'est pas continue en $0$ (elle saute de $-1$ à $1$), donc le théorème des valeurs intermédiaires ne s'applique pas. D'ailleurs, $f$ ne prend que les valeurs $-1$ et $1$ : elle ne s'annule jamais."
+				]
+			},
+			"hint": "Vérifie d'abord l'hypothèse du théorème : $f$ est-elle continue sur $\\left[-1\\,;1\\right]$ ?"
+		},
+		{
+			"statement": "Une fonction $f$ **non continue** sur $\\left[a\\,;b\\right]$, avec $f(a)<0<f(b)$, peut quand même s'annuler sur $\\left[a\\,;b\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : le théorème des valeurs intermédiaires ne s'applique pas, mais cela ne prouve pas que $f$ ne s'annule pas. Par exemple, une fonction égale à $x$ sur $\\left[-1\\,;0{,}5\\right]$ et à $1$ sur $\\left]0{,}5\\,;1\\right]$ n'est pas continue en $0{,}5$, et pourtant elle s'annule en $0$."
+				]
+			},
+			"hint": "Quand l'hypothèse d'un théorème manque, le théorème ne conclut rien : ni oui, ni non."
+		},
+		{
+			"statement": "Si $f$ est continue sur $\\left[a\\,;b\\right]$ et si $f(a)\\times f(b)<0$, alors $f$ s'annule au moins une fois sur $\\left[a\\,;b\\right]$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $f(a)\\times f(b)<0$ signifie que $f(a)$ et $f(b)$ sont de signes contraires, donc $0$ est compris entre $f(a)$ et $f(b)$. $f$ est continue : d'après le théorème des valeurs intermédiaires, $f(x)=0$ a au moins une solution dans $\\left[a\\,;b\\right]$."
+				]
+			},
+			"hint": "Que signifie un produit strictement négatif pour les signes de $f(a)$ et $f(b)$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

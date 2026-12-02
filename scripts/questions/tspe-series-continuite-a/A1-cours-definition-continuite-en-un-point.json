@@ -1,0 +1,197 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Cours : définition de la continuité en un point",
+	"description": "Question de cours : lim f(x) = f(a) quand x tend vers a, continuité sur un intervalle",
+	"grades": ["T_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $f$ une fonction définie sur un intervalle $I$ et $a$ un réel de $I$. La fonction $f$ est continue en $a$ lorsque :\n\n```choix\n- $\\displaystyle\\lim_{x\\to a}f(x)=f(a)$\n- $f(a)$ existe\n- $\\displaystyle\\lim_{x\\to a}f(x)=0$\n- $\\displaystyle\\lim_{x\\to+\\infty}f(x)=f(a)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Par définition, $f$ est continue en $a$ lorsque $f$ admet une limite en $a$ égale à $f(a)$ : $\\displaystyle\\lim_{x\\to a}f(x)=f(a)$."
+				]
+			},
+			"hint": "La continuité en $a$ relie deux nombres : la limite de $f$ en $a$ et l'image de $a$."
+		},
+		{
+			"statement": "Dire qu\\'une fonction $f$ est continue sur un intervalle $I$ signifie que :\n\n```choix\n- $f$ est continue en chaque réel de $I$\n- $f$ est continue en au moins un réel de $I$\n- $f$ est définie en chaque réel de $I$\n- $f$ est croissante sur $I$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue sur $I$ lorsqu\\'elle est continue en **tout** réel $a$ de $I$ : sa courbe se trace sans lever le crayon."
+				]
+			},
+			"hint": "Une propriété « sur un intervalle » doit être vraie en chacun de ses points."
+		},
+		{
+			"statement": "La fonction $f$ est continue en ${{a}}$ et $f({{a}})={{b}}$. Alors $\\displaystyle\\lim_{x\\to {{a}}}f(x)$ est égale à :\n\n```choix\n- ${{b}}$\n- ${{a}}$\n- $0$\n- on ne peut pas le savoir sans l'expression de $f$\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "-5..5"
+				},
+				{
+					"name": "b",
+					"expression": "-5..5"
+				}
+			],
+			"conditions": ["a != b", "a != 0", "b != 0"],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ est continue en ${{a}}$, donc $\\displaystyle\\lim_{x\\to {{a}}}f(x)=f({{a}})={{b}}$."
+				]
+			},
+			"hint": "La continuité en $a$ relie deux nombres : la limite de $f$ en $a$ et l'image de $a$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "limite égale à l'image",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : image seule",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : limite nulle",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : limite en l'infini",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "en chaque réel",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : un seul réel",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : définie",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : croissante",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "f(a)",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : a",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : on ne peut pas savoir",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "-3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

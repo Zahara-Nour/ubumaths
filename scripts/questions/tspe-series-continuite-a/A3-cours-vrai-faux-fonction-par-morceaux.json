@@ -1,0 +1,156 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-425"
+	},
+	"title": "Cours : vrai ou faux sur la continuité d'une fonction définie par morceaux",
+	"description": "Question de cours : limites à gauche, à droite et image pour une fonction par morceaux",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 30,
+	"status": "draft",
+	"options": {
+		"courseQuestion": true
+	},
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une fonction $f$ est définie par une expression pour $x<a$ et par une autre pour $x\\geqslant a$. Elle est continue en $a$ si et seulement si sa limite à gauche en $a$ et sa limite à droite en $a$ sont toutes les deux égales à $f(a)$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : $f$ admet une limite en $a$ égale à $f(a)$ exactement quand les limites à gauche et à droite existent et valent toutes les deux $f(a)$."
+				]
+			},
+			"hint": "Pour une fonction définie par morceaux, compare trois nombres en $a$ : la limite à gauche, la limite à droite et l'image."
+		},
+		{
+			"statement": "Si la limite à gauche et la limite à droite de $f$ en $a$ sont égales, alors $f$ est continue en $a$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : il faut aussi que cette limite commune soit égale à $f(a)$. Exemple : $f(x)=0$ pour $x\\neq0$ et $f(0)=1$ ; les deux limites en $0$ valent $0$, mais $f(0)=1$."
+				]
+			},
+			"hint": "Pour une fonction définie par morceaux, compare trois nombres en $a$ : la limite à gauche, la limite à droite et l'image."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x+1 & \\text{si } x<1\\\\2x & \\text{si } x\\geqslant 1\\end{cases}$$\n\nest continue en $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : à gauche, $x+1$ tend vers $2$ ; à droite, $2x$ tend vers $2$ ; et $f(1)=2\\times1=2$. Les trois nombres sont égaux."
+				]
+			},
+			"hint": "Pour une fonction définie par morceaux, compare trois nombres en $a$ : la limite à gauche, la limite à droite et l'image."
+		},
+		{
+			"statement": "La fonction $f$ définie sur $\\mathbb{R}$ par\n\n$$f(x)=\\begin{cases}x^2 & \\text{si } x<1\\\\x+1 & \\text{si } x\\geqslant 1\\end{cases}$$\n\nest continue en $1$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : à gauche, $x^2$ tend vers $1$, alors que $f(1)=1+1=2$. La courbe fait un saut en $1$."
+				]
+			},
+			"hint": "Pour une fonction définie par morceaux, compare trois nombres en $a$ : la limite à gauche, la limite à droite et l'image."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

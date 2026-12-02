@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-429"
+	},
+	"title": "Méthode : théorème des valeurs intermédiaires sur un intervalle ouvert ou infini",
+	"description": "Choisir la démarche : remplacer f(a), f(b) par les limites aux bornes ouvertes ; une limite n'est pas atteinte.",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$f$ est continue et strictement croissante sur $\\mathbb{R}$. Pour appliquer le corollaire du théorème des valeurs intermédiaires à l'équation $f(x)=k$ sur $\\mathbb{R}$, on remplace $f(a)$ et $f(b)$ par :\n\n```choix\n- les limites de $f$ en $-\\infty$ et en $+\\infty$\n- $f(0)$ et $f(1)$\n- les valeurs $f(-1000)$ et $f(1000)$\n- les valeurs de $f'$ en $-\\infty$ et en $+\\infty$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Sur un intervalle infini, on utilise les limites aux bornes : si $k$ est strictement compris entre $\\displaystyle\\lim_{x\\to-\\infty}f(x)$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)$, l'équation a une unique solution."
+				]
+			},
+			"hint": "Sur un intervalle ouvert ou infini, $f(a)$ ou $f(b)$ n'existe pas : par quoi le remplacer ?"
+		},
+		{
+			"statement": "$f$ est continue et strictement décroissante sur $\\left]0\\,;+\\infty\\right[$, avec $\\displaystyle\\lim_{x\\to0}f(x)=+\\infty$ et $\\displaystyle\\lim_{x\\to+\\infty}f(x)={{L}}$. Pour quels réels $k$ l'équation $f(x)=k$ admet-elle une unique solution sur $\\left]0\\,;+\\infty\\right[$ ?\n\n```choix\n- pour $k>{{L}}$\n- pour $k\\geqslant{{L}}$\n- pour $k<{{L}}$\n- pour tout réel $k$\n```",
+			"variables": [
+				{
+					"name": "L",
+					"expression": "-3..3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$f$ prend toutes les valeurs strictement comprises entre ses limites ${{L}}$ et $+\\infty$.",
+					"La limite ${{L}}$ n'est **pas atteinte** : $f(x)={{L}}$ n'a pas de solution. L'équation a une unique solution exactement quand $k>{{L}}$."
+				]
+			},
+			"hint": "Une limite en $+\\infty$ est-elle une valeur prise par la fonction ?"
+		},
+		{
+			"statement": "$f$ est continue et strictement croissante sur $\\left]a\\,;b\\right]$ (elle n'est pas définie en $a$). Pour appliquer le corollaire du théorème des valeurs intermédiaires sur $\\left]a\\,;b\\right]$, on utilise :\n\n```choix\n- la limite de $f$ en $a$ et la valeur $f(b)$\n- $f(a)$ et $f(b)$\n- la limite de $f$ en $b$ et la valeur $f(a)$\n- les valeurs $f'(a)$ et $f'(b)$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $b$, $f$ est définie : on utilise $f(b)$. En $a$, la borne est ouverte : on remplace $f(a)$ par la limite de $f$ en $a$."
+				]
+			},
+			"hint": "Sur un intervalle ouvert ou infini, $f(a)$ ou $f(b)$ n'existe pas : par quoi le remplacer ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"L": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

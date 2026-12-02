@@ -1,0 +1,187 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > continuité en un point",
+		"point": "TSPE-437"
+	},
+	"title": "Méthode : prolonger une fonction par continuité",
+	"description": "Choisir la démarche sans calculer : f(a) = limite de f en a pour prolonger par continuité",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}\\setminus\\{a\\}$ et admet une limite finie $\\ell$ en $a$. Sans faire de calcul : comment prolonger $f$ par continuité en $a$ ?\n\n```choix\n- on pose $f(a)=\\ell$, la limite de $f$ en $a$\n- on pose $f(a)=0$\n- on remplace $x$ par $a$ dans l\\'expression de $f$\n- c\\'est impossible, puisque $f$ n\\'est pas définie en $a$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Avec $f(a)=\\ell$, on a $\\displaystyle\\lim_{x\\to a}f(x)=f(a)$ : la fonction prolongée est continue en $a$."
+				]
+			},
+			"hint": "Prolonger par continuité, c'est donner à $f(a)$ la seule valeur qui rend $f$ continue en $a$ : pense à la définition de la continuité."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}\\setminus\\{ {{k}} \\}$ par $f(x)=\\dfrac{x^2-{{eval:k*k}}}{x-{{k}}}$. Sans faire de calcul : comment la prolonger par continuité en ${{k}}$ ?\n\n```choix\n- simplifier par $x-{{k}}$, calculer la limite de $f$ en ${{k}}$, et prendre cette limite comme valeur en ${{k}}$\n- poser $f({{k}})=0$, car le numérateur s\\'annule en ${{k}}$\n- remplacer $x$ par ${{k}}$ dans l\\'expression de $f$\n- c\\'est impossible, car le dénominateur s\\'annule en ${{k}}$\n```",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour $x\\neq{{k}}$, $x^2-{{eval:k*k}}=(x-{{k}})(x+{{k}})$ : $f(x)=x+{{k}}$, qui a une limite finie en ${{k}}$.",
+					"On prolonge $f$ en lui donnant cette limite comme valeur en ${{k}}$."
+				]
+			},
+			"hint": "Prolonger par continuité, c'est donner à $f(a)$ la seule valeur qui rend $f$ continue en $a$ : pense à la définition de la continuité."
+		},
+		{
+			"statement": "La fonction $f$ est définie sur $\\mathbb{R}\\setminus\\{0\\}$ par $f(x)=\\dfrac{\\mathrm{e}^x-1}{x}$. Sans faire de calcul : quelle valeur donner à $f(0)$ pour la prolonger par continuité en $0$ ?\n\n```choix\n- la limite de $f$ en $0$, qui est le nombre dérivé de $x\\mapsto\\mathrm{e}^x$ en $0$\n- $0$, car le numérateur s\\'annule en $0$\n- $\\mathrm{e}^0$, en remplaçant $x$ par $0$ au numérateur seulement\n- aucune : $f$ n\\'est pas définie en $0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$\\dfrac{\\mathrm{e}^x-1}{x}=\\dfrac{\\mathrm{e}^{0+x}-\\mathrm{e}^0}{x}$ est le taux d\\'accroissement de $x\\mapsto\\mathrm{e}^x$ en $0$ : sa limite en $0$ est le nombre dérivé, que l'on prend comme valeur de $f(0)$."
+				]
+			},
+			"hint": "Prolonger par continuité, c'est donner à $f(a)$ la seule valeur qui rend $f$ continue en $a$ : pense à la définition de la continuité."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "f(a) = limite",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : remplacer x",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "simplifier puis limite",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : remplacer x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : impossible",
+			"variationIndex": 1,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "nombre dérivé",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : zéro",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : e⁰",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : aucune",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

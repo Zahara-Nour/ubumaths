@@ -1,0 +1,272 @@
+{
+	"rangement": {
+		"noeud": "Fonctions > Continuité > valeurs intermédiaires",
+		"point": "TSPE-430"
+	},
+	"title": "Théorème des valeurs intermédiaires sur ℝ : eˣ + x et eˣ − x",
+	"description": "Limites aux bornes de ℝ, puis nombre de solutions de g(x) = k (corollaire du TVI sur un intervalle infini).",
+	"grades": ["T_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Soit $g$ la fonction définie sur $\\mathbb{R}$ par $g(x)=\\mathrm{e}^x+x$. Elle est continue, et strictement croissante car $g'(x)=\\mathrm{e}^x+1>0$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}g(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}g(x)=?$\n\nCombien de solutions l'équation $g(x)={{k}}$ admet-elle sur $\\mathbb{R}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-6..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "-\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$\\mathrm{e}^x$ tend vers $0$, mais $x$ tend vers $-\\infty$ : la somme tend vers $-\\infty$.",
+							"label": "Limite de e^x prise pour celle de g"
+						},
+						{
+							"answer": "+\\infty",
+							"message": "$\\mathrm{e}^x$ tend vers $0$, mais $x$ tend vers $-\\infty$ : la somme tend vers $-\\infty$.",
+							"label": "Signe de la limite"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "+\\infty"
+				},
+				{
+					"expectedAnswer": "1",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "$g$ est strictement croissante : elle ne prend jamais deux fois la même valeur, et ses limites lui font prendre toutes les valeurs.",
+							"label": "Aucune solution"
+						},
+						{
+							"answer": "2",
+							"message": "$g$ est strictement croissante : elle ne prend jamais deux fois la même valeur, et ses limites lui font prendre toutes les valeurs.",
+							"label": "Deux solutions"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$ : $\\mathrm{e}^x\\to0$ et $x\\to-\\infty$, donc $g(x)\\to-\\infty$. En $+\\infty$ : $\\mathrm{e}^x\\to+\\infty$ et $x\\to+\\infty$, donc $g(x)\\to+\\infty$.",
+					"$g$ est continue et strictement croissante sur $\\mathbb{R}$, et ${{k}}$ est compris entre $-\\infty$ et $+\\infty$ : l'équation $g(x)={{k}}$ admet $\\textcolor{{{color:primary.0}}}{\\text{exactement une solution}}$ (corollaire du théorème des valeurs intermédiaires)."
+				]
+			},
+			"hint": "Sur $\\mathbb{R}$, on remplace $g(a)$ et $g(b)$ par les limites de $g$ en $-\\infty$ et en $+\\infty$."
+		},
+		{
+			"statement": "Soit $g$ la fonction définie sur $\\mathbb{R}$ par $g(x)=\\mathrm{e}^x-x$. Elle est continue ; $g'(x)=\\mathrm{e}^x-1$, donc $g$ est strictement décroissante sur $\\left]-\\infty\\,;0\\right]$, strictement croissante sur $\\left[0\\,;+\\infty\\right[$, et $g(0)=1$.\n\n$\\displaystyle\\lim_{x\\to-\\infty}g(x)=?$\n\n$\\displaystyle\\lim_{x\\to+\\infty}g(x)=?$\n\nCombien de solutions l'équation $g(x)={{k}}$ admet-elle sur $\\mathbb{R}$ ?\n\n$?$",
+			"variables": [
+				{
+					"name": "k",
+					"expression": "-4..6"
+				},
+				{
+					"name": "n",
+					"expression": "{{eval:1+sign(k-1)}}"
+				}
+			],
+			"conditions": ["k != 1"],
+			"blanks": [
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "-\\infty",
+							"message": "Quand $x$ tend vers $-\\infty$, $-x$ tend vers $+\\infty$.",
+							"label": "Signe de −x"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "+\\infty",
+					"expectedErrors": [
+						{
+							"answer": "0",
+							"message": "C'est une forme indéterminée : factorise par $x$ pour voir quel terme l'emporte.",
+							"label": "Forme indéterminée"
+						},
+						{
+							"answer": "-\\infty",
+							"message": "C'est une forme indéterminée : factorise par $x$ pour voir quel terme l'emporte.",
+							"label": "Forme indéterminée"
+						}
+					]
+				},
+				{
+					"expectedAnswer": "{{n}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:2-n}}",
+							"message": "Traite à part chacun des deux intervalles où $g$ est strictement monotone, et compare ${{k}}$ au minimum $1$.",
+							"label": "Minimum mal utilisé"
+						},
+						{
+							"answer": "1",
+							"message": "Il y a deux intervalles où $g$ est strictement monotone : chacun peut donner une solution.",
+							"label": "Un seul intervalle traité"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"En $-\\infty$ : $\\mathrm{e}^x\\to0$ et $-x\\to+\\infty$, donc $g(x)\\to+\\infty$. En $+\\infty$ : $g(x)=x\\left(\\dfrac{\\mathrm{e}^x}{x}-1\\right)$ et $\\dfrac{\\mathrm{e}^x}{x}\\to+\\infty$, donc $g(x)\\to+\\infty$.",
+					"Sur $\\left]-\\infty\\,;0\\right]$, $g$ décroît de $+\\infty$ à $1$ ; sur $\\left[0\\,;+\\infty\\right[$, elle croît de $1$ à $+\\infty$.",
+					"{{if:k>1|${{k}}>1$ : une solution sur chaque intervalle, soit $\\textcolor{{{color:primary.0}}}{2}$ solutions.|${{k}}<1$ : ${{k}}$ est plus petit que le minimum de $g$, $\\textcolor{{{color:primary.0}}}{0}$ solution.}}"
+				]
+			},
+			"hint": "Applique le corollaire du théorème des valeurs intermédiaires sur chacun des deux intervalles de monotonie, avec les limites et le minimum."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "k = 3 : −∞, +∞, 1",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\infty", "+\\infty", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = −2 : une solution aussi",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["-\\infty", "+\\infty", "1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : limite 0 en −∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["0", "+\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$, mais $x$ tend vers $-\\infty$ : la somme tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Erreur : +∞ en −∞",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["+\\infty", "+\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$\\mathrm{e}^x$ tend vers $0$, mais $x$ tend vers $-\\infty$ : la somme tend vers $-\\infty$."
+			}
+		},
+		{
+			"description": "Erreur : aucune solution pour k négatif",
+			"variationIndex": 0,
+			"variables": {
+				"k": "-2"
+			},
+			"answers": ["-\\infty", "+\\infty", "0"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ est strictement croissante : elle ne prend jamais deux fois la même valeur, et ses limites lui font prendre toutes les valeurs."
+			}
+		},
+		{
+			"description": "Erreur : deux solutions",
+			"variationIndex": 0,
+			"variables": {
+				"k": "3"
+			},
+			"answers": ["-\\infty", "+\\infty", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "$g$ est strictement croissante : elle ne prend jamais deux fois la même valeur, et ses limites lui font prendre toutes les valeurs."
+			}
+		},
+		{
+			"description": "k = 4 : deux solutions",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["+\\infty", "+\\infty", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "k = −1 : aucune solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1"
+			},
+			"answers": ["+\\infty", "+\\infty", "0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : signe de −x",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["-\\infty", "+\\infty", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Quand $x$ tend vers $-\\infty$, $-x$ tend vers $+\\infty$."
+			}
+		},
+		{
+			"description": "Erreur : forme indéterminée lue 0",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["+\\infty", "0", "2"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est une forme indéterminée : factorise par $x$ pour voir quel terme l'emporte."
+			}
+		},
+		{
+			"description": "Erreur : une seule solution",
+			"variationIndex": 1,
+			"variables": {
+				"k": "4"
+			},
+			"answers": ["+\\infty", "+\\infty", "1"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a deux intervalles où $g$ est strictement monotone : chacun peut donner une solution."
+			}
+		},
+		{
+			"description": "Erreur : deux solutions sous le minimum",
+			"variationIndex": 1,
+			"variables": {
+				"k": "-1"
+			},
+			"answers": ["+\\infty", "+\\infty", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}
