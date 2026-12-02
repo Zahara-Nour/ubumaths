@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; prochaine : C3 (phase 0 écrite, en attente de David)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604 : une seule lecture d'une ligne qui définit) mergées ; C3 codée sur sa branche (revue Opus en cours, PR à ouvrir)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3604 (C2), phase 0 de C3 écrite._
+_Mis à jour le 2026-12-02, après #3604 (C2) ; C3 codée sur sa branche, revue en cours._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,9 +21,17 @@ _Mis à jour le 2026-12-02, après #3604 (C2), phase 0 de C3 écrite._
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul**. **Phase 0
-  écrite le 2026-12-02** (section « PR C3 — phase 0 » en fin de journal : sonde, comportements,
-  trois questions) : VALIDÉE ; suite : tests rouges, code, revue Opus, PR. **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul** : CODÉE et
+  commitée sur la branche (3 commits + ce journal, PAS ENCORE POUSSÉS, pas de PR ouverte). Reste,
+  dans l'ordre : (1) lire le rapport de la revue `code-reviewer` Opus lancée en tâche de fond le
+  2026-12-02 (si la session a été vidée avant son retour : la RELANCER, brief = diff
+  `origin/main -- src`, sonde avant/après) et corriger ; (2) supprimer les sondes laissées par
+  la revue si elles traînent (`src/lib/atelier/__tests__/zz-sonde*.test.ts`, non suivies, à
+  elle) ; (3) TOUTE la suite serveur, `check:incremental`, `lint:fast`, `types:cliquet`,
+  `docs:check-a-jour --depuis origin/main` ; (4) compléter la section « PR C3 » (revue), un seul
+  push, PR, `pnpm pr:merger <n>` ; (5) après merge : bloc à jour, « Bon moment pour /clear ».
+  Détail : section « PR C3 — valeurs et fonctions sur une ligne de calcul » en fin de journal.
+  **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
 - **État après C2** : UNE lecture d'une ligne qui définit (`readDefinitionLine`,
   `mathAST/cli/core/definition-line.ts`) et UN rangement en deux temps (`planDefinition`,
   `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
@@ -52,8 +60,12 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** :
-  Q-C3-1 (a), Q-C3-2 (a), Q-C3-3 (a) ; réponses en fin de journal.
+- **En attente de David** : **Q-C3-3 à REPOSER** — sa réponse « ok pour a » reposait sur une
+  phrase fausse de ma part (« les commandes répondent déjà ainsi » : non, `.dériver p` répond q).
+  Non codée : `p(2)` répond encore `2q + 1`. Lui dire le fait et proposer de la trancher en C4,
+  avec les refus « en attente ». **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** :
+  Q-C3-1 (a), Q-C3-2 (a). Lui dire aussi les listes « Changé sans demande » et « Vus, non
+  touchés » de la section PR C3.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
   NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
   l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
@@ -4157,3 +4169,83 @@ Opus (mathAST). Pas de données d'élèves.
   `p(x) = q(x)+1` puis `q = 3` est accepté aujourd'hui (p(2) → 7, `q(x)` lu q × x) : tant que q
   n'existe pas, on ne sait pas si c'est une fonction. Non inscrit comme question à part (il n'a
   pas demandé).
+
+## PR C3 — valeurs et fonctions sur une ligne de calcul (2026-12-02)
+
+Worktree `ubumaths-wt-registre-reference-c3`, branche `feat/registre-reference-c3`.
+
+### ⚠️ Q-C3-3 : NON codée, à reposer à David
+
+Ma phrase « les commandes répondent déjà ainsi » était FAUSSE (vérifié après sa réponse) : avec
+`p(x) = q(x)+1` et q absente, `.dériver p` répond `p'(x) = q`, `.résoudre p(x) = 0` « Le résultat
+dépend de q ». L'Atelier lit `q(x)` comme q × x PARTOUT, et le dit (`parametersOf`, `types.ts` :
+« p est donc à paramètre q »). Un refus sur la seule ligne de calcul contredirait les commandes.
+Sa réponse « ok pour a » reposait sur cette phrase : je ne l'ai pas codée (`p(2)` répond encore
+`2q + 1`, inchangé), et le refus d'un objet en attente relève de C4. À lui redire, avec le fait.
+
+### Écriture
+
+- **Le contexte** : `CalculationContext.pending` (facultatif) — fonctions, suites explicites et
+  valeurs en attente de VALEURS seulement, leur formule avec les seules lettres attendues, et
+  `awaited` (les lettres, par nom). Fabriqué par `pendingOf` (`atelier/engine.ts`) : valeurs en
+  attente remplacées entre elles (`c = a + 2` → `b + 3`).
+- **Le registre** : `mathAST/cli/core/context-calls.ts`, `withContextCalls(arbre, contexte)` →
+  l'arbre lu, un refus (avec son code) ou « division par zéro ». Appelé par `executeExpression`
+  et `executeEquality` (`inContext`) quand la porte a reçu un contexte. Le résultat porte
+  `contextCalls: true` quand un appel a été remplacé : `ast` est alors la ligne LUE.
+  Code d'erreur neuf `VALUE_AWAITED` (« Le résultat dépend de a… »), ajouté aux refus destinés à
+  l'élève de `calcul.ts`. `withContext` : les fonctions en attente sont des noms de fonction pour
+  le parseur, sans être liées.
+- **L'Atelier** : `parameterizedLine` retirée ; `expandedCalls` réduite aux commandes
+  (`pendingCall`, C4) ; sur la ligne, `expandInput` remplacée par `expandReciprocals` (f⁻¹ seule,
+  C6) ; le champ « image » d'une carte à paramètre appelle le registre ; `literalKeepingDomain`
+  lit `result.ast` quand `contextCalls`.
+- **`pnpm math`** : `unreadyCitedIn` laisse passer, sur une ligne de calcul, un objet que le
+  contexte porte en attente d'une valeur.
+- `readTypedLine` lit l'apostrophe typographique (`f’(2)`), que `expandInput` lisait.
+
+### Règles tenues (au-delà de la phase 0)
+
+- Appel à lettre libre : la formule est POSÉE, pas réduite (comme tapée) — la garde du domaine
+  joue (`f(x)/x` → `x²/x` et sa note). Objet en attente cité : chaque appel réduit (`simplify`),
+  comme avant.
+- Sans lettre libre ni objet en attente, `f(2)` n'est pas remplacé : le calcul l'évalue comme
+  avant (étapes « Comment ? », plafonds).
+- Une fonction par morceaux prête garde ses appels écrits (C6).
+
+### Tests et mesures
+
+- Rouges d'abord : `atelier/__tests__/valeurs-et-fonctions-sur-une-ligne.test.ts` (44 rouges sur
+  51 avant le code), puis 8 cas de la sonde. Quatre attendus changent : `f(x)` dans l'Atelier
+  (`definition-registre`), `g(x)` avec `g = f'` (`engine-derivative`), `u_3 + w` → `7+w`
+  (`noms-indices-suites`), les trois lignes de B7 de `session.test.ts`.
+- **Sonde « avant / après »** : 652 lignes, 18 décors, rejouées sur `origin/main` (worktree
+  jetable) et sur la branche. Régressions trouvées et corrigées : `f'(x)` de `1/(x−2)` gardait
+  son écriture avec une note « on peut écrire… » (la garde du domaine lisait le texte tapé) ;
+  `f(2)!` à paramètre ; ordre d'import (`structurallyEqual is not a function` dans les limites :
+  `context-calls.ts` importé après `tidy`).
+- « Identique » : 338 fichiers serveur (`atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`), 10 610 tests verts ; navigateur Atelier : 94 fichiers, 1 009 verts (un
+  « Frame was detached » de `CurveSettings`, vert seul).
+- **Écran** : `CalculView.svelte.test.ts` (Chromium) asserte sur le rendu `f(2)` → `2a`,
+  `f(2) = 4` → la ligne `.refus`, `f(x+1)` → `(x+1)²`, `a + 1` → `b + 2`, `f'(3)` → 6.
+- `check:incremental` 0 erreur, lint rapide, cliquet tenu, garde de doc verte.
+
+### Changé sans demande (en mieux), à dire à David
+
+- `f'(x)` avec `a = 2`, `f(x) = a x²` : `4x` (avant `2 a x`, a restait une lettre).
+- `g = f'` puis `g'(x)` : `6x` pour f = x³ (avant 0) ; `h'(2)` de même.
+- `f(sin(x))` avec f à paramètre : `a sin(x) + 1` (avant `arcsin(x) + 1`, faux).
+- dérivée de `|x|` : « La dérivée de « f » ne se calcule pas. » (avant une exception) ;
+  `u'(2)` d'une suite : « « u » est une suite : elle n'a pas de dérivée. » (avant 0).
+- `f(2) == 4` à paramètre : refus « dépend de a » (avant « faux »).
+- `f(2) + x` : `4 + x` ; `u_3 + w` : `7 + w` (avant recopiés ; suite de Q-C3-1).
+
+### Vus, non touchés, à dire à David
+
+- `u(n+1) - u(n)` avec `u(n) = 2n+1` répond `2(n+1) + 1 - (2n+1)`, pas 2 : la formule est posée
+  comme tapée, et une ligne à lettres n'est pas réduite. `f(x) - f(x)` avec `f(x) = 3x+1`
+  répond `3x + 1 - (3x + 1)` (avant 0, les deux `f(x)` identiques s'annulaient).
+- `f(x+1)` d'une fonction « sur [0;3] » répond `(x+1)²` sans dire l'ensemble (C6).
+- le sac du registre (sans contexte) laisse `f(x)` écrite ; retiré en C9.
+- `g` seule avec `g(t) = t²+1` répond en x ; `f(2)/f(1)` à paramètre reste `2a/a`.
