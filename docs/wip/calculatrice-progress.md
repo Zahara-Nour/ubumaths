@@ -5,18 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, K4 commitée, revue corrigée, PR à ouvrir._
+_Mis à jour le 2026-12-02, après #3618 (K4, Hasard, mergée)._
 
-- **État** : K0 à K3 et #3615 mergées. **K4 (Hasard)** commitée sur `feat/calculatrice-k4`,
-  revue corrigée (§ « K4 — corrigés de la revue ») ; PR ouverte puis `pr:merger`.
-- **Prochaine action** : si la PR K4 n'est pas mergée, la suivre ; sinon K5 (tracé), puis le
-  téléphone à l'horizontale.
+- **État** : K0 à K4 et #3615 mergées. Aucun worktree ouvert.
+- **Prochaine action** : K5 (tracé), dans un worktree neuf `ubumaths-wt-calculatrice-k5`
+  (`feat/calculatrice-k5`) ; ensuite le téléphone à l'horizontale.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
   barre repliée de K3) ; avis sur les choix K4 faits sans question (fréquences décimales, pas %).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-  Serveur de dev du worktree sur 5176 (l'arrêter par le port).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k4` · `feat/calculatrice-k4`.
+  Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port).
+- **Worktree / branche** : aucun (K4 retiré après merge).
 
 ---
 
