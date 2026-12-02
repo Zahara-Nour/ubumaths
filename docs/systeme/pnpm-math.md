@@ -53,6 +53,8 @@ argument est une ligne à rejouer.
 
 - **Genres lus** : valeur, fonction, suite explicite. Points, listes, « sur [0;5] », fonctions
   par morceaux et suites récurrentes sont refusés d'une phrase (« … : pas encore dans pnpm math. »).
+  Depuis la PR C6a, « sur » est reconnu par la lecture commune (`DefinitionLine.set`) et refusé
+  ici ; `f(x) = x^2 si x > 0` reçoit le refus commun (« Écris « pour » : … »).
 - **Le contexte de calcul** (étape C, PR C1) : chaque calcul passe la porte avec le contexte que
   la mémoire fabrique (`calculationContextOf`, `atelier/engine.ts` : les objets prêts). Le
   registre ne retient rien. Un objet en erreur, ou en attente d'une fonction, est dans le

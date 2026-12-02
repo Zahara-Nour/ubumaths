@@ -19,6 +19,7 @@
 import { astOf, individualEntries, variablesOf, type Provenance } from '#lib/atelier/parse.ts';
 import { INTERNAL_LETTER, internalDefinition, letterRejection } from '#lib/atelier/letter.ts';
 import { listCitedMessage } from '#lib/atelier/list-cited.ts';
+import { ONLY_FUNCTIONS, outsideIntervalRefusal } from '#lib/atelier/interval.ts';
 import {
 	derivativeOf,
 	displayName,
@@ -202,18 +203,30 @@ function writtenBefore(
 /**
  * Premier temps : ce que la ligne ferait, sans rien écrire.
  *
- * @param interval - L'ensemble écrit après « sur » (`f(x) = x^2 sur [0;+∞[`),
- *   ou `null` : une définition retapée sans « sur » retire l'intervalle (I6).
+ * L'ensemble écrit après « sur » (`f(x) = x^2 sur [0;+∞[`) vient avec la ligne
+ * (`line.set`, lu par `readDefinitionLine`) ; une définition retapée sans « sur »
+ * retire l'intervalle (I6).
  */
 export function planDefinition(
 	holder: DefinitionHolder,
 	line: DefinitionLine,
-	provenance: Provenance,
-	interval: string | null = null
+	provenance: Provenance
 ): Planned {
 	const { name, parameter, body } = line;
+	const interval = line.set ?? null;
 	const existing = holder.get(name);
 	const wanted = definedKindOf(parameter, body);
+
+	// Le type rangé ne change pas : `a = x^2 sur [0;1]` sur une valeur `a` perdait « sur » en silence
+	if (
+		interval !== null &&
+		(wanted !== 'function' || (existing !== undefined && existing.kind !== 'function'))
+	) {
+		return { ok: false, message: ONLY_FUNCTIONS };
+	}
+	// I4 aussi dans une définition : `a = f(5)` avec f sur [0 ; 2]
+	const outside = outsideIntervalRefusal((n) => holder.get(n), body);
+	if (outside !== null) return { ok: false, message: outside };
 
 	// Le premier terme écrit sur la ligne (`avec u(0) = 3`) est vérifié AVANT tout :
 	// refusé, rien n'est créé

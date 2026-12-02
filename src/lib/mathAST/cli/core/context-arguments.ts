@@ -32,8 +32,39 @@ import { VALUE_AWAITED, derivativeOf, hasPieces, indexedTermsAsCalls } from './c
 import { recurrenceInCommandMessage } from './session-sequences';
 import { dependsOnMessage } from './parameter-refusal';
 import { namesTheFunction, typedFunctionName } from './derivative-name';
-import { splitLimitLine } from './limit-answer';
-import { isKeywordCommand, readCommandArguments, writeCommandArguments } from './variable-argument';
+import { readLimitPoint, splitLimitLine } from './limit-answer';
+import {
+	guessedVariable,
+	isKeywordCommand,
+	keywordCommandLabel,
+	readCommandArguments,
+	writeCommandArguments
+} from './variable-argument';
+import type { Domain } from '../../domain/types';
+import { intersect, isEmpty } from '../../domain/algebra';
+import { formatInterval } from '../../domain/format';
+import { parseStudentDomain } from '../../domain/validation/parse-student-domain';
+import { UNREADABLE_STUDY_DOMAIN } from '../../domain/study';
+import {
+	pendingPiecewiseRefusal,
+	piecewiseCommandMessage,
+	piecewiseCommandRefusal,
+	piecewiseFunctionsCitedIn
+} from './context-pieces';
+import { piecewiseEquationOf } from './piecewise-solve';
+import {
+	chosenSetAnswer,
+	citedSet,
+	composedMessage,
+	intervalText,
+	segmentOutsideRefusal,
+	setLookupOf,
+	sideWithinSet,
+	valueOutsideRefusal,
+	type CitedSet,
+	type ComposedCondition,
+	type SetLookup
+} from './context-sets';
 
 // =============================================================================
 // Types
@@ -55,14 +86,56 @@ export type ContextArgument =
 			readonly derivative: DerivativeName | null;
 			/** La lettre des fonctions citées seules, quand le calcul se fait dans cette lettre. */
 			readonly letter: string | null;
+			/**
+			 * L'ensemble des fonctions citées sur lequel la commande étudie (PR C6a) :
+			 * `.solve`, `.variations` et `.domain` le reçoivent (`dans`, déjà dans `args`),
+			 * avec les conditions des composées (`f(2x)`). `null` : aucune n'a d'ensemble.
+			 */
+			readonly study: StudiedSet | null;
+			/**
+			 * `.solve f(x) = 4`, f par morceaux : la commande résout morceau par morceau
+			 * (`piecewise-solve.ts`) — la fonction et sa lettre, pour les étapes de
+			 * l'appelant. `null` : aucune fonction par morceaux.
+			 */
+			readonly pieces: { readonly name: string; readonly letter: string } | null;
 	  }
-	| { readonly reads: 'refusal'; readonly message: string; readonly code: ErrorCode }
+	| {
+			readonly reads: 'refusal';
+			readonly message: string;
+			readonly code: ErrorCode;
+			/** « Fonctions écrites avec des lettres différentes : calcul en x. », à dire avec le refus. */
+			readonly note?: string;
+	  }
+	/** La réponse est dite d'après le contexte seul (`.domain f` : la phrase de son ensemble). */
+	| { readonly reads: 'answer'; readonly text: string }
 	/** Une partie cite un objet mais ne se lit pas : à l'appelant de dire son refus. */
 	| { readonly reads: 'unreadable' };
+
+/** L'ensemble sur lequel une commande étudie les fonctions qu'elle cite. */
+export interface StudiedSet {
+	readonly domain: Domain;
+	readonly conditions: readonly ComposedCondition[];
+}
 
 // =============================================================================
 // Constantes
 // =============================================================================
+
+/**
+ * Les commandes qui lisent l'ensemble des fonctions citées (PR C6a) : `.solve`
+ * et `.variations` étudient dessus (lot 2), `.domain` le croise avec le domaine
+ * (Q-C6-2), `.integrate` et `.eval` refusent ce qui en sort (décision b).
+ */
+const SET_COMMANDS: ReadonlySet<string> = new Set([
+	'solve',
+	'variations',
+	'domain',
+	'integrate',
+	'eval'
+]);
+
+/** Les commandes qui savent lire une fonction par morceaux (`context-pieces.ts`). */
+const PIECEWISE_COMMANDS: ReadonlySet<string> = new Set(['domain', 'eval', 'solve', 'tabulate']);
 
 /** Un objet qu'aucune ligne ne peut citer (en erreur, en attente d'une fonction), ou une lettre déjà posée. */
 export const OBJECT_REFUSED = 'INPUT_REFUSED' satisfies ErrorCode;
@@ -432,6 +505,53 @@ function posedValuesIn(text: string, context: CalculationContext): string {
 	return result;
 }
 
+/**
+ * `.limite` et l'ensemble des fonctions citées : le refus, ou le côté intérieur à
+ * ajouter au point (` à droite`) quand il est au bord et qu'aucun côté n'est tapé.
+ * `null` : aucune fonction citée n'a d'ensemble, ou le point ne se lit pas (la
+ * commande le dira).
+ */
+function limitWithinSets(
+	line: { readonly expression: string; readonly point: string },
+	bare: ReturnType<typeof typedFunctionName>,
+	context: CalculationContext
+):
+	| { readonly ok: true; readonly side: string | null }
+	| { readonly ok: false; readonly message: string }
+	| null {
+	const lookup = setLookupOf(context);
+	const reading = readLimitPoint(line.point, (text) => posedValuesIn(text, context));
+	if (!reading.ok) return null;
+	// Une fonction citée seule (`f`, `f'`, `f(t)` dans sa lettre) : son ensemble ; sinon
+	// celui des fonctions de l'expression, une composée non affine refusée
+	const letter =
+		reading.value.variable ??
+		(bare === null ? null : (context.letters?.get(bare.name) ?? INTERNAL_LETTER)) ??
+		guessedLetter(line.expression, context);
+	const alone =
+		bare !== null &&
+		context.names.get(bare.name) === 'function' &&
+		(bare.argument === undefined || bare.argument.trim() === letter);
+	let cited: CitedSet | null;
+	if (alone && bare !== null) {
+		const domain = lookup.domainOf(bare.name);
+		const primes = bare.order === 0 ? '' : '′'.repeat(bare.order);
+		cited =
+			domain === null
+				? null
+				: { kind: 'restricted', domain, name: `${bare.name}${primes}`, conditions: [] };
+	} else {
+		cited = citedSet(lookup, line.expression, letter);
+	}
+	if (cited === null) return null;
+	if (cited.kind === 'composed') return { ok: false, message: composedMessage(cited) };
+	const { point, side } = reading.value;
+	const guarded = sideWithinSet(cited, point, side, reading.pointText);
+	if (!guarded.ok) return guarded;
+	if (side !== null || guarded.side === null) return { ok: true, side: null };
+	return { ok: true, side: guarded.side === 'left' ? ' à gauche' : ' à droite' };
+}
+
 /** `.limite EXPR en POINT` : l'expression et le point, chacun remplacé. */
 function limitArgument(typed: string, context: CalculationContext): ContextArgument {
 	const unchanged: ContextArgument = {
@@ -441,7 +561,9 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 		args: null,
 		note: null,
 		derivative: null,
-		letter: null
+		letter: null,
+		study: null,
+		pieces: null
 	};
 	const line = splitLimitLine(typed);
 	// Sans point lisible, la commande dit elle-même ce qui manque
@@ -460,7 +582,121 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 	// Une fonction ou une suite citée seule garde son nom : la commande la lit elle-même (L6)
 	const bare = typedFunctionName(line.expression);
 	const kept = bare !== null && bare.order === 0 && context.names.has(bare.name);
-	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}` };
+	// I4 : l'ensemble choisi des fonctions citées — un point hors de l'ensemble, un côté
+	// qui en sort se refusent ; un bord se prend du côté intérieur (PR C6a)
+	const guarded = context.sets === undefined ? null : limitWithinSets(line, bare, context);
+	if (guarded !== null && !guarded.ok) return refusal(guarded.message);
+	const inner = guarded === null || guarded.side === null ? '' : guarded.side;
+	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}${inner}` };
+}
+
+/**
+ * Une fonction par morceaux citée SEULE (`g`) écrite comme un appel (`g(x)`, dans
+ * sa lettre) : sa formule ne se récrit pas en texte, l'appel se calcule
+ * (`.eval g en x=3` → 9, Q-C6-1).
+ */
+function piecewiseAsCalls(text: string, context: CalculationContext): string {
+	let written = text;
+	for (const [name, piecewise] of context.piecewise ?? []) {
+		if (!piecewise.itself) continue;
+		const alone = new RegExp(
+			`(?<![A-Za-z_\\\\])${escaped(name)}(?![A-Za-z0-9_'′]|\\s*(?:\\(|\\\\left))`,
+			'g'
+		);
+		written = written.replace(alone, `${name}(${piecewise.letter})`);
+	}
+	return written;
+}
+
+/** Le mot d'une commande dans un refus : `.résoudre` pour les commandes à mots-clés, son nom sinon. */
+function labelOf(command: string): string {
+	return isKeywordCommand(command) ? keywordCommandLabel(command) : `.${command}`;
+}
+
+/**
+ * Le refus d'une commande dont l'argument cite une fonction par morceaux, ou
+ * `null` (Q3 du chantier `fonctions-par-morceaux`). Se calculent : son ensemble
+ * (`.domain f`), ses images (`.eval f en x=3`, Q-C6-1) et une équation en `f(x)`
+ * (`.solve f(x) = 4`, morceau par morceau) ; `.tabulate` est servie par l'appelant.
+ *
+ * @param label - Le mot de l'appelant pour la commande (`.résoudre`, « ce bouton »)
+ */
+export function piecewiseRefusalIn(
+	command: string,
+	typed: string,
+	context: CalculationContext,
+	label: string
+): string | null {
+	if (command === 'solve') {
+		const equation = piecewiseEquationOf(context.piecewise, typed, label);
+		return equation.kind === 'refusal' ? equation.message : null;
+	}
+	if (command === 'eval') {
+		// L'image d'une fonction en attente ne se calcule pas ; une fonction qui CITE des
+		// morceaux ne s'écrit pas en appel (revue de la PR C6a)
+		const waiting = pendingPiecewiseRefusal(context, typed);
+		if (waiting !== null) return waiting;
+		const citing = piecewiseFunctionsCitedIn(context, typed).find((cited) => !cited.itself);
+		return citing === undefined ? null : piecewiseCommandMessage(citing, label);
+	}
+	if (PIECEWISE_COMMANDS.has(command)) return null;
+	return piecewiseCommandRefusal(context, label, typed);
+}
+
+/** La variable d'une commande qui n'en dit pas : devinée (x s'il apparaît, sinon la seule lettre). */
+function guessedLetter(expression: string, context: CalculationContext): string {
+	const ast = parsed(expression, context);
+	const guessed = ast === undefined ? null : guessedVariable(ast, context.values.keys());
+	return guessed?.ok === true ? guessed.variable : INTERNAL_LETTER;
+}
+
+/**
+ * Ce que l'ensemble des fonctions citées fait à une commande : un refus (une
+ * composée non affine, une valeur ou une borne hors de l'ensemble, un `dans`
+ * sans nombre commun), sinon l'ensemble étudié et le `dans` à donner à la
+ * commande.
+ */
+function studiedSet(
+	command: string,
+	cited: CitedSet | null,
+	lookup: SetLookup,
+	typed: CommandArguments,
+	evaluatedAt: string | null,
+	read: { readonly interval: string | null; readonly variable: string }
+): {
+	readonly refusal: string | null;
+	readonly study: StudiedSet | null;
+	readonly interval: string | null;
+} {
+	const none = { refusal: null, study: null, interval: null };
+	if (cited === null) return none;
+	if (cited.kind === 'composed') return { ...none, refusal: composedMessage(cited) };
+	if (command === 'eval') {
+		const outside = evaluatedAt === null ? null : valueOutsideRefusal(lookup, cited, evaluatedAt);
+		return { ...none, refusal: outside };
+	}
+	if (command === 'integrate') {
+		const outside =
+			typed.bounds === null
+				? null
+				: segmentOutsideRefusal(lookup, cited, typed.bounds.lower, typed.bounds.upper);
+		return { ...none, refusal: outside };
+	}
+	const within = read.interval === null ? null : parseStudentDomain(read.interval, read.variable);
+	if (within !== null && !within.success) return { ...none, refusal: UNREADABLE_STUDY_DOMAIN };
+	const domain = within === null ? cited.domain : intersect(within.domain, cited.domain);
+	if (isEmpty(domain)) {
+		return {
+			...none,
+			refusal: `Aucun nombre de ${read.interval ?? ''} n'est dans l'ensemble de définition de ${cited.name}, ${intervalText(cited.domain)}.`
+		};
+	}
+	return {
+		refusal: null,
+		study: { domain, conditions: cited.conditions },
+		// `.domain` ne lit pas `dans` : la commande reçoit l'ensemble par le registre
+		interval: command === 'domain' ? null : formatInterval(domain)
+	};
 }
 
 /**
@@ -479,8 +715,19 @@ export function withContextArgument(
 	typed: string,
 	context: CalculationContext,
 	options?: {
-		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (`f⁻¹`, jusqu'à la PR C6). */
+		/** Le mot de l'appelant pour la commande, dans un refus (`.résoudre`) ; à défaut, le sien. */
+		readonly label?: string;
+		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (`f⁻¹`, jusqu'à la PR C6b). */
 		readonly prepare?: (part: string) => string;
+		/**
+		 * L'ensemble des fonctions citées, lu par l'appelant quand la ligne cite `f⁻¹`
+		 * (jusqu'à la PR C6b) : il reçoit la lecture du registre pour le reste.
+		 */
+		readonly cited?: (
+			typed: string,
+			variable: string,
+			others: (typed: string) => CitedSet | null
+		) => CitedSet | null;
 		/**
 		 * La lecture sur ℝ d'une ligne qui cite une suite explicite (`RANK_COMMANDS`) :
 		 * la suite est remplacée par sa formule, comme une fonction. L'Atelier la
@@ -496,7 +743,9 @@ export function withContextArgument(
 		args: null,
 		note: null,
 		derivative: null,
-		letter: null
+		letter: null,
+		study: null,
+		pieces: null
 	};
 	// `.reciprocal` lit un NOM de fonction : rien n'y est remplacé, mais les refus valent
 	const reads = EXPRESSION_COMMANDS.has(command);
@@ -508,6 +757,15 @@ export function withContextArgument(
 	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
 	const recurrence = recurrenceRefusalIn(command, typed, context);
 	if (recurrence !== null) return refusal(recurrence);
+	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
+	// `.solve f(x) = 4` se résout morceau par morceau, ou dit pourquoi non
+	const label = options?.label ?? labelOf(command);
+	const piecewise = piecewiseRefusalIn(command, typed, context, label);
+	if (piecewise !== null) return refusal(piecewise);
+	const equation =
+		command === 'solve' ? piecewiseEquationOf(context.piecewise, typed, label) : null;
+	const pieces =
+		equation?.kind === 'solvable' ? { name: equation.name, letter: equation.letter } : null;
 	if (!reads) return unchanged;
 
 	if (RANK_COMMANDS.has(command) && options?.onReals !== true) {
@@ -560,7 +818,9 @@ export function withContextArgument(
 
 	// Chaque partie, les noms remplacés — jamais la variable ni la lettre après `en`
 	const part = (text: string | null): string | null | undefined =>
-		text === null ? null : (contextExpression(prepare(text), context) ?? undefined);
+		text === null
+			? null
+			: (contextExpression(prepare(piecewiseAsCalls(text, context)), context) ?? undefined);
 	// `.equiv X === Y` : les deux membres, chacun lu
 	const sides =
 		command === 'equiv' && typedArgs.other === null ? typedArgs.expression.split('===') : null;
@@ -640,11 +900,49 @@ export function withContextArgument(
 		args = { ...args, variable: INTERNAL_LETTER };
 	}
 
+	// Décision a : `.domain f` d'une fonction à ensemble, ou par morceaux — sa phrase
+	if (command === 'domain') {
+		const chosen = chosenSetAnswer(context, typedArgs.expression, args.expression);
+		if (chosen !== null) return { reads: 'answer', text: chosen };
+	}
+
+	// L'ensemble des fonctions citées (`f(x) = x^2 sur [0;+∞[`) : la commande y étudie,
+	// ou refuse ce qui en sort (PR C6a)
+	let study: StudiedSet | null = null;
+	// Une équation résolue morceau par morceau : chaque morceau porte son ensemble
+	if (
+		pieces === null &&
+		SET_COMMANDS.has(command) &&
+		(context.sets !== undefined || options?.cited !== undefined)
+	) {
+		const lookup = setLookupOf(context);
+		const variable =
+			command === 'eval'
+				? (evalAssignment?.name ?? INTERNAL_LETTER)
+				: (args.variable ?? guessedLetter(args.expression, context));
+		const others = (text: string) => citedSet(lookup, text, variable);
+		const cited =
+			options?.cited === undefined
+				? others(typedArgs.expression)
+				: options.cited(typedArgs.expression, variable, others);
+		const set = studiedSet(command, cited, lookup, typedArgs, evalAssignment?.value ?? null, {
+			interval: args.interval,
+			variable
+		});
+		if (set.refusal !== null) {
+			return { ...refusal(set.refusal), ...(note !== null && { note }) };
+		}
+		study = set.study;
+		if (set.interval !== null) args = { ...args, interval: set.interval };
+	}
+
 	return {
 		reads: 'argument',
 		text: writeCommandArguments(args),
 		typed: typedArgs,
 		args,
+		study,
+		pieces,
 		note,
 		derivative:
 			command === 'diff'

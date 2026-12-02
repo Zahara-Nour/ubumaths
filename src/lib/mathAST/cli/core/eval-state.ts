@@ -12,6 +12,7 @@ import type { MathNode } from '../../types';
 import type { EvalBindings } from '../../eval';
 import type { FunctionBindings, FunctionDefinition } from '../../eval/function-bindings';
 import type { Domain } from '../../domain/types';
+import type { PiecewiseFunction } from './calculation-context';
 
 // =============================================================================
 // Types
@@ -50,6 +51,17 @@ export interface EvalState {
 	 * de là. Donné par le contexte de calcul (PR C5) ; absent dans le sac.
 	 */
 	firstRanks?: ReadonlyMap<string, number>;
+	/**
+	 * L'ensemble des fonctions citées par la commande en cours (PR C6a) : `.domain`
+	 * le croise avec le domaine de l'expression (`.domain f(x+1)`, f sur [0 ; +∞[).
+	 * Posé par le registre le temps de la commande, d'après le contexte de calcul.
+	 */
+	studiedSet?: Domain;
+	/**
+	 * Les fonctions par morceaux de l'appelant (PR C6a) : `.solve` résout morceau par
+	 * morceau (`piecewise-solve.ts`). Posées d'après le contexte de calcul.
+	 */
+	piecewise?: ReadonlyMap<string, PiecewiseFunction>;
 }
 
 /**

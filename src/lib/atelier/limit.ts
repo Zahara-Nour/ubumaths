@@ -28,30 +28,24 @@ import {
 	expressionBody,
 	limitApproach,
 	limitLetter,
-	pointTextOf,
 	readLimitPoint,
 	relationRefusal,
 	splitLimitLine,
 	typedExpressionRefusal,
-	type LimitBody,
-	type LimitPoint
+	type LimitBody
 } from '#lib/mathAST/cli/core/limit-answer.ts';
 import { parse as parseCommandExpression } from '#lib/mathAST/cli/core/pipeline.ts';
 import { getVariables } from '#lib/mathAST/eval/substitute.ts';
-import type { Domain } from '#lib/mathAST/domain/types.ts';
-import { containsValue } from '#lib/mathAST/domain/algebra.ts';
-import { evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
 import { astOf } from './parse';
 import { listCitedMessage } from './list-cited';
 import {
 	citedIntervalDomain,
 	composedMessage,
 	intervalDomainOf,
-	intervalText,
-	outsideIntervalMessage,
 	type CitedInterval
 } from './interval';
 import { INTERNAL_LETTER, typedLetterOf } from './letter';
+import { sideWithinSet } from '#lib/mathAST/cli/core/context-sets.ts';
 import { limitSteps, type LimitQuestion as StepsQuestion, type LimitSteps } from './limit-steps';
 
 // =============================================================================
@@ -151,7 +145,7 @@ export function limitCommand(context: LimitContext, input: string, typed: string
 		return { kind: 'refus', message: composedMessage(restricted) };
 	}
 	if (restricted !== null) {
-		const guarded = sideWithin(restricted, point, side, reading.pointText);
+		const guarded = sideWithinSet(restricted, point, side, reading.pointText);
 		if (!guarded.ok) return { kind: 'refus', message: guarded.message };
 		side = guarded.side;
 	}
@@ -299,52 +293,6 @@ function restrictedDomain(
 	}
 	if (cited !== null) return null;
 	return citedIntervalDomain(get, typed, letter);
-}
-
-/**
- * Le point est-il au bord ou dans l'ensemble choisi ? Le côté, s'il n'est
- * pas tapé, devient le côté intérieur d'un bord (`en 0` sur [0 ; +∞[ → 0⁺) ;
- * un côté tapé hors de l'ensemble, un point loin de lui : refus.
- */
-function sideWithin(
-	cited: { readonly domain: Domain; readonly name: string },
-	point: LimitPoint,
-	side: 'left' | 'right' | null,
-	pointText: string
-): { ok: true; side: 'left' | 'right' | null } | { ok: false; message: string } {
-	const set = intervalText(cited.domain);
-	if (point.kind === 'infinite') {
-		// Un grand nombre du bon signe : un ensemble borné de ce côté ne le contient pas
-		const far = point.sign === 'positive' ? 1e12 : -1e12;
-		return containsValue(cited.domain, far)
-			? { ok: true, side }
-			: {
-					ok: false,
-					message: `${cited.name} n'est pas définie au voisinage de ${pointText} : son ensemble de définition est ${set}.`
-				};
-	}
-	let at: number;
-	try {
-		at = evaluateNodeToApproximatedNumber(point.node);
-	} catch {
-		return { ok: true, side };
-	}
-	const step = 1e-9 * Math.max(1, Math.abs(at));
-	const leftIn = containsValue(cited.domain, at - step);
-	const rightIn = containsValue(cited.domain, at + step);
-	const shown = pointTextOf(point, null);
-	if (!leftIn && !rightIn) {
-		return { ok: false, message: outsideIntervalMessage(cited.name, shown, cited.domain) };
-	}
-	if ((side === 'left' && !leftIn) || (side === 'right' && !rightIn)) {
-		const where = side === 'left' ? 'à gauche' : 'à droite';
-		return {
-			ok: false,
-			message: `${cited.name} n'est pas définie ${where} de ${shown} : son ensemble de définition est ${set}.`
-		};
-	}
-	if (side !== null || (leftIn && rightIn)) return { ok: true, side };
-	return { ok: true, side: leftIn ? 'left' : 'right' };
 }
 
 /** Ce qui suit `\lim` : `f(t)`, `f'(x)`, `u_n`, sinon l'expression tapée. */

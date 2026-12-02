@@ -26,7 +26,7 @@
 
 import type { AtelierObject } from './types';
 import { MAX_INTERVAL_LENGTH } from './types';
-import type { Domain, Endpoint, Interval } from '#lib/mathAST/domain/types.ts';
+import type { Domain, Interval } from '#lib/mathAST/domain/types.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { parseStudentDomain } from '#lib/mathAST/domain/validation/parse-student-domain.ts';
 import { expandExcludedPoints } from '#lib/mathAST/domain/validation/compare-domains.ts';
@@ -42,13 +42,10 @@ import {
 } from '#lib/mathAST/domain/algebra.ts';
 import { formatEndpointValue, formatInterval } from '#lib/mathAST/domain/format.ts';
 import { UNIVERSAL_DOMAIN } from '#lib/mathAST/domain/factory.ts';
-import { bound, endpointToNumber } from '#lib/math/intervals/index.ts';
-import { divide, number, subtract } from '#lib/mathAST/factory.ts';
-import { polynomialCoefficients } from '#lib/mathAST/normal/canonical-form.ts';
+import { endpointToNumber } from '#lib/math/intervals/index.ts';
+import { number } from '#lib/mathAST/factory.ts';
 import { computeNumericValue } from '#lib/mathAST/eval/numeric-value.ts';
-import { exactValueToShow } from '#lib/mathAST/eval/exact-value.ts';
 import type { CurvePiece } from '#lib/grapheur/restriction.ts';
-import { evaluate } from '#lib/mathAST/eval/index.ts';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
 import { constantOf } from './constant';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
@@ -83,6 +80,22 @@ import {
 export { intervalKeyword, intervalWord, isConditionWritten, UNREADABLE_CONDITION };
 export { POINTS_ONLY, UNREADABLE_INTERVAL };
 import { derivativeOf, displayName, reciprocalOf } from './names';
+import {
+	affinePreimage,
+	citedSet,
+	composedMessage,
+	conditionText,
+	intervalText,
+	numericValue,
+	outsideIntervalMessage,
+	outsideSetRefusal,
+	segmentRefusal,
+	type CitedSet,
+	type ComposedCondition,
+	type SetLookup
+} from '#lib/mathAST/cli/core/context-sets.ts';
+
+export { affinePreimage, composedMessage, conditionText, intervalText, outsideIntervalMessage };
 
 // =============================================================================
 // Types
@@ -116,23 +129,6 @@ export type CheckedInterval =
 // =============================================================================
 
 export const ONLY_FUNCTIONS = 'Seule une fonction se définit sur un intervalle.';
-
-/**
- * Un appel `f(…)` sans parenthèse dans l'argument — la forme de `TERM`
- * (`calcul.ts`) —, dérivée comprise (`f'(5)`, `f′(5)` : f′ hérite de
- * l'ensemble de f, lot 2).
- */
-const CALL = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)\(([^()]*)\)/g;
-
-/**
- * `f_3`, `f_{12}` : la valeur f(3) écrite avec un indice — pas après une lettre
- * (`ab_3`, `\\mu_3`), ni devant une parenthèse (`f_3(2)` appelle la fonction `f_3`).
- */
-const INDEXED_CALL =
-	/(?<![A-Za-z_\\])([A-Za-z])_(?:(\d+)|\{\s*(\d+)\s*\})(?![\d'’]|\s*(?:\(|\\left))/g;
-
-/** Un nom de fonction cité, dérivée comprise : `f`, `f'`, `f′`, `f_1`. */
-const CITED_NAME = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)/g;
 
 // =============================================================================
 // Fonctions
@@ -587,31 +583,11 @@ export function chosenDomainAnswer(
 		: `${chosen} ; sans ${origin === 'ensemble hérité' ? 'cet héritage' : 'ce choix'}, elle le serait sur ${intervalText(natural.domain)}.`;
 }
 
-/**
- * `f(x²)` quand f a un ensemble : x² devrait y être, mais seule une expression
- * affine se traduit en un ensemble pour x (chantier composees, Q1 ; E1 : le
- * message dit quelle expression, et dans quel ensemble).
- */
-export function composedMessage(cited: {
-	readonly call: string;
-	readonly name: string;
-	readonly argument: string;
-	readonly set: Domain;
-}): string {
-	const call = cited.call.replace(/-/g, '−');
-	return `${cited.name} est définie sur ${intervalText(cited.set)} : dans ${call}, ${cited.argument.replace(/-/g, '−')} doit y être, et l'atelier ne sait en tirer l'ensemble de l'inconnue que pour une expression de la forme ax + b (2x, x − 3, 2x + 1). Écris l'expression de ${call} en toutes lettres.`;
-}
-
 /** `2x` relu dans la lettre de l'élève (`2t`), tel quel s'il ne se relit pas. */
 function inLetter(argument: string, letter: string): string {
 	if (letter === INTERNAL_LETTER) return argument;
 	const ast = astOf(argument, 'text');
 	return ast === null ? argument : toCustom(renameVariableIn(ast, INTERNAL_LETTER, letter));
-}
-
-/** La condition d'une composée, en français : « 2x doit être dans [0 ; +∞[ ». */
-export function conditionText(condition: ComposedCondition): string {
-	return `${condition.argument.replace(/-/g, '−')} doit être dans ${intervalText(condition.set)}`;
 }
 
 /**
@@ -634,17 +610,6 @@ export function plotRestrictionOf(object: AtelierObject | undefined): CurvePiece
 	}));
 	if (pieces.some((p) => Number.isNaN(p.from) || Number.isNaN(p.to))) return undefined;
 	return pieces.sort((a, b) => a.from - b.from);
-}
-
-/**
- * L'ensemble à l'écran : `[0 ; +∞[`, signe moins typographique, virgule
- * décimale (`]1,5 ; +∞[` — le moteur écrit `1.5`). Les bornes sont séparées
- * par « ; » : la virgule ne s'y confond pas.
- */
-export function intervalText(domain: Domain): string {
-	return formatInterval(domain)
-		.replace(/-/g, '−')
-		.replace(/(\d)\.(\d)/g, '$1,$2');
 }
 
 /** L'ensemble d'une fonction à l'écran, ou `null`. */
@@ -713,234 +678,41 @@ export function conditionFieldLatex(written: string): string {
 		.join('');
 }
 
+/** La lecture des ensembles (`context-sets.ts`) d'après les objets de la mémoire. */
+export function setLookupFrom(get: (name: string) => AtelierObject | undefined): SetLookup {
+	return {
+		domainOf: (name) => intervalDomainOf(get(name)),
+		constant: (written) => constantValue(written, get),
+		has: (name) => get(name) !== undefined,
+		parse: (written) => astOf(written, 'text')
+	};
+}
+
 /**
  * I4 : le refus d'un calcul qui évalue une fonction hors de son ensemble
- * (`f(5)` avec f sur [0 ; 2]), ou `null`. Seuls les arguments NOMBRES sont
- * jugés (`f(2+3)` compris) ; `f(x+1)` est une expression, pas une image.
+ * (`f(5)` avec f sur [0 ; 2]), ou `null` — `outsideSetRefusal`, d'après les objets.
  */
 export function outsideIntervalRefusal(
 	get: (name: string) => AtelierObject | undefined,
 	input: string
 ): string | null {
-	for (const [, name, primes, argument] of input.matchAll(CALL)) {
-		const domain = intervalDomainOf(get(name));
-		if (domain === null) continue;
-		const value = constantValue(argument, get);
-		if (value === null || containsValue(domain, value)) continue;
-		return outsideIntervalMessage(
-			displayName(name + "'".repeat(primes.length)),
-			argument.trim(),
-			domain
-		);
-	}
-	// `f_3` : f(3), que le registre lit lui-même dans l'arbre (PR C5) — l'ensemble
-	// de f n'est pas encore dans le contexte de calcul (PR C6), il se vérifie ici
-	for (const [, name, plain, braced] of input.matchAll(INDEXED_CALL)) {
-		const index = plain ?? braced;
-		if (get(`${name}_${index}`) !== undefined) continue;
-		const domain = intervalDomainOf(get(name));
-		if (domain === null || containsValue(domain, Number(index))) continue;
-		return outsideIntervalMessage(displayName(name), index, domain);
-	}
-	return null;
+	return outsideSetRefusal(setLookupFrom(get), input);
 }
 
-/** Ce que l'étude d'une commande tire des fonctions qu'elle cite (`citedIntervalDomain`). */
-export type CitedInterval =
-	| {
-			readonly kind: 'restricted';
-			readonly domain: Domain;
-			readonly name: string;
-			/** Les composées traduites (`f(2x)`, u affine) : la condition de chacune */
-			readonly conditions: readonly ComposedCondition[];
-	  }
-	/** `f(x²)` : u n'est pas affine, l'ensemble de x ne se calcule pas — refusé (Q1) */
-	| {
-			readonly kind: 'composed';
-			readonly call: string;
-			readonly name: string;
-			readonly argument: string;
-			readonly set: Domain;
-	  };
+/** Ce que l'étude d'une commande tire des fonctions qu'elle cite (`citedSet`). */
+export type CitedInterval = CitedSet;
+export type { ComposedCondition };
 
 /**
- * Chantier composees (2026-10-26) : dans `f(2x)`, avec f définie sur I,
- * `argument` (2x) doit être dans `set` (I), donc x dans `within`.
- */
-export interface ComposedCondition {
-	readonly argument: string;
-	readonly set: Domain;
-	readonly within: Domain;
-}
-
-/**
- * Lot 2 : l'ensemble sur lequel une commande étudie les fonctions qu'elle cite
- * (`.variations f`, `.résoudre f(x) = 4`, `f′` compris) — l'intersection de
- * leurs ensembles —, ou `null` si aucune n'en a.
- *
- * Une fonction citée SEULE ou appelée sur l'inconnue (`f`, `f(x)`, `f'(t)`)
- * restreint l'inconnue. Appelée sur un nombre ou une autre lettre (`f(a)`),
- * elle vaut un nombre : rien à restreindre. Appelée sur une expression de
- * l'inconnue (`f(2x)`), c'est 2x qui devrait être dans l'ensemble : refus
- * (`composed`) plutôt qu'une réponse sur tout le domaine (revue du lot 2).
- *
- * @param typed - L'expression tapée, AVANT le remplacement des noms
- * @param variable - L'inconnue étudiée
+ * Lot 2 : l'ensemble sur lequel une commande étudie les fonctions qu'elle cite —
+ * `citedSet`, d'après les objets.
  */
 export function citedIntervalDomain(
 	get: (name: string) => AtelierObject | undefined,
 	typed: string,
 	variable: string
 ): CitedInterval | null {
-	const unknown = new RegExp(`(?<![A-Za-z_\\\\])${variable}(?![A-Za-z_0-9])`);
-	let domain: Domain | null = null;
-	let first: string | null = null;
-	const conditions: ComposedCondition[] = [];
-	for (const match of typed.matchAll(CITED_NAME)) {
-		const [whole, name, primes] = match;
-		const after = typed.slice(match.index + whole.length);
-		// Un mot plus long (`sin`, `ln`) n'est pas un nom
-		if (/^[A-Za-z0-9_]/.test(after)) continue;
-		const own = intervalDomainOf(get(name));
-		if (own === null) continue;
-		const shown = displayName(name + "'".repeat(primes.length));
-		const argument = callArgument(after);
-		let within = own;
-		if (argument !== null && argument !== variable) {
-			if (!unknown.test(argument)) continue;
-			const node = astOf(argument, 'text');
-			const preimage = node === null ? null : affinePreimage(node, variable, own);
-			if (preimage === null) {
-				return { kind: 'composed', call: `${shown}(${argument})`, name: shown, argument, set: own };
-			}
-			within = preimage;
-			conditions.push({ argument, set: own, within });
-		}
-		domain = domain === null ? within : intersect(domain, within);
-		first ??= shown;
-	}
-	return domain === null || first === null
-		? null
-		: { kind: 'restricted', domain, name: first, conditions };
-}
-
-/**
- * Chantier composees (Q1) : {x : ax + b ∈ I}, bornes EXACTES — chaque borne e
- * devient (e − b)/a, les bornes échangées quand a < 0. `null` quand u n'est pas
- * affine à coefficients nombres (`x²`, `ln x`, `ax` avec a libre) ou que I
- * n'est pas une réunion d'intervalles.
- */
-export function affinePreimage(u: MathNode, variable: string, set: Domain): Domain | null {
-	let coefficients: MathNode[] | null;
-	try {
-		coefficients = polynomialCoefficients(u, variable, 1);
-	} catch {
-		return null;
-	}
-	if (coefficients === null) return null;
-	const [b, a] = coefficients;
-	const slope = computeNumericValue(a);
-	const intercept = computeNumericValue(b);
-	if (slope === null || intercept === null || Math.abs(slope) < 1e-12) return null;
-	// La forme lue doit VALOIR u : un terme mal classé (`ln x` pris pour une constante) ne passe pas
-	for (const t of [0.37, 2.9]) {
-		const value = computeNumericValue(substitute(u, { [variable]: number(String(t)) }));
-		if (value === null || Math.abs(value - (slope * t + intercept)) > 1e-9) return null;
-	}
-	const image = (value: MathNode): MathNode => {
-		const infinite = endpointToNumber(value);
-		if (infinite === Infinity || infinite === -Infinity) {
-			return slope > 0 ? value : bound(infinite > 0 ? '-inf' : '+inf');
-		}
-		const result = evaluate(divide(subtract(value, b), a, 'fraction'), { mode: 'exact' });
-		return result.status === 'value'
-			? exactValueToShow(result.node)
-			: divide(subtract(value, b), a, 'fraction');
-	};
-	const endpointOf = (e: Endpoint): Endpoint => ({ value: image(e.value), type: e.type });
-	// La forme lue est SIMPLIFIÉE : `(x²−1)/(x−1)` y vaut x + 1, mais pas en 1
-	// (revue) — l'ensemble se croise avec le domaine de u tel qu'écrit
-	const natural = computeDomain(u, variable);
-	if (natural.unresolved !== undefined) return null;
-	const preimage = preimageOf(set, slope > 0, endpointOf, image);
-	return preimage === null ? null : intersect(preimage, natural.domain);
-}
-
-/** L'image de `set` par x ↦ (x − b)/a, bornes données par `endpointOf` / `image`. */
-function preimageOf(
-	set: Domain,
-	increasing: boolean,
-	endpointOf: (e: Endpoint) => Endpoint,
-	image: (value: MathNode) => MathNode
-): Domain | null {
-	const slope = increasing ? 1 : -1;
-	switch (set.kind) {
-		case 'empty':
-		case 'universal':
-			return set;
-		case 'interval_set': {
-			const intervals = set.intervals.map((i): Interval =>
-				slope > 0
-					? { kind: 'interval', lower: endpointOf(i.lower), upper: endpointOf(i.upper) }
-					: { kind: 'interval', lower: endpointOf(i.upper), upper: endpointOf(i.lower) }
-			);
-			return {
-				kind: 'interval_set',
-				intervals: slope > 0 ? intervals : intervals.reverse(),
-				// a < 0 renverse l'ordre : remis croissant pour l'affichage (revue)
-				excludedPoints: set.excludedPoints
-					.map((p) => ({ ...p, value: image(p.value) }))
-					.sort((p, q) => (computeNumericValue(p.value) ?? 0) - (computeNumericValue(q.value) ?? 0))
-			};
-		}
-		default:
-			return null;
-	}
-}
-
-/** L'argument de l'appel qui ouvre `after` (`(2x)…` → `2x`, parenthèses imbriquées comprises), ou `null`. */
-function callArgument(after: string): string | null {
-	const open = /^\s*\(/.exec(after);
-	if (open === null) return null;
-	let depth = 0;
-	for (let i = open[0].length - 1; i < after.length; i++) {
-		if (after[i] === '(') depth++;
-		else if (after[i] === ')' && --depth === 0) return after.slice(open[0].length, i).trim();
-	}
-	return null;
-}
-
-/**
- * Décision b : `.évaluer f en x=5` hors de l'ensemble — même refus que `f(5)`,
- * ou `null` (valeur dedans, ou qui dépend d'une lettre libre).
- */
-export function valueOutsideRefusal(
-	get: (name: string) => AtelierObject | undefined,
-	cited: { readonly domain: Domain; readonly name: string },
-	written: string
-): string | null {
-	const value = constantValue(written, get);
-	if (value === null || containsValue(cited.domain, value)) return null;
-	return outsideIntervalMessage(cited.name, shownWritten(written), cited.domain);
-}
-
-/**
- * Décision b : `.intégrer f de a à b` — la borne qui sort, sinon la partie de
- * [a ; b] qui sort (un trou entre deux morceaux), ou `null`.
- */
-export function segmentOutsideRefusal(
-	get: (name: string) => AtelierObject | undefined,
-	cited: { readonly domain: Domain; readonly name: string },
-	lower: string,
-	upper: string
-): string | null {
-	const a = constantValue(lower, get);
-	const b = constantValue(upper, get);
-	if (a === null || b === null) return null;
-	return segmentRefusal(cited, [
-		{ written: shownWritten(lower), value: a },
-		{ written: shownWritten(upper), value: b }
-	]);
+	return citedSet(setLookupFrom(get), typed, variable);
 }
 
 /**
@@ -987,11 +759,6 @@ export function allowedDisplay<
 	};
 }
 
-/** « 5 n'est pas dans l'ensemble de définition de f, [0 ; 2]. » */
-export function outsideIntervalMessage(name: string, written: string, domain: Domain): string {
-	return `${written} n'est pas dans l'ensemble de définition de ${name}, ${intervalText(domain)}.`;
-}
-
 /**
  * La valeur d'un argument, ou `null` s'il dépend d'une variable. Les VALEURS de
  * l'atelier y sont remplacées par la leur (`f(b)` avec b = 5, revue du lot 1).
@@ -1016,65 +783,6 @@ function constantValue(
 		bindings[variable] = value;
 	}
 	return numericValue(substitute(ast, bindings));
-}
-
-function numericValue(node: MathNode): number | null {
-	try {
-		const result = evaluate(node, { mode: 'decimal' });
-		return result.status === 'value' &&
-			typeof result.value === 'number' &&
-			Number.isFinite(result.value)
-			? result.value
-			: null;
-	} catch {
-		return null;
-	}
-}
-
-/** Une borne hors de l'ensemble (nommée), sinon la partie de [a ; b] qui sort, sinon `null`. */
-function segmentRefusal(
-	cited: { readonly domain: Domain; readonly name: string },
-	bounds: readonly { readonly written: string; readonly value: number }[]
-): string | null {
-	const [low, high] = [...bounds].sort((p, q) => p.value - q.value);
-	const endpoint = (value: number) => ({
-		type: 'closed' as const,
-		value: { type: 'number' as const, value: String(value) }
-	});
-	const segment: Domain = {
-		kind: 'interval_set',
-		intervals: [{ kind: 'interval', lower: endpoint(low.value), upper: endpoint(high.value) }],
-		excludedPoints: []
-	};
-	const outside = difference(segment, expandExcludedPoints(cited.domain));
-	if (isEmpty(outside)) return null;
-	// Seule une partie de longueur NON NULLE compte : une borne ouverte ou un point
-	// exclu ne changent pas l'intégrale (]0;2] de 0 à 2 vaut 8/3) ; une divergence
-	// en un point, `.intégrer` la dit lui-même (revue de #1337)
-	if (outside.kind === 'interval_set') {
-		const pieces = outside.intervals.map((interval) => ({
-			from: numericValue(interval.lower.value),
-			to: numericValue(interval.upper.value)
-		}));
-		const long = pieces.filter((p) => p.from === null || p.to === null || p.to > p.from);
-		if (long.length === 0) return null;
-		// Une borne dans une partie qui sort : c'est elle qu'on nomme
-		for (const bound of bounds) {
-			const inside = long.some(
-				(p) => p.from !== null && p.to !== null && p.from <= bound.value && bound.value <= p.to
-			);
-			if (inside && !containsValue(cited.domain, bound.value)) {
-				return outsideIntervalMessage(cited.name, bound.written, cited.domain);
-			}
-		}
-	}
-	const whole = `[${low.written} ; ${high.written}]`.replace(/-/g, '−');
-	return `Une partie de ${whole}, ${intervalText(outside)}, n'est pas dans l'ensemble de définition de ${cited.name}, ${intervalText(cited.domain)}.`;
-}
-
-/** Une valeur tapée dans une commande, à l'écran : `\pi` (relu ainsi par Calcul) redevient π. */
-function shownWritten(written: string): string {
-	return written.trim().replace(/\\pi(?![A-Za-z])/g, 'π');
 }
 
 /** Un nombre à l'écran : virgule décimale, signe moins typographique. */
