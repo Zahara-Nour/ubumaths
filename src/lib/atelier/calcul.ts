@@ -21,12 +21,12 @@ import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
 import {
-	citedReciprocalInterval,
-	reciprocalDefinitionRefusal,
-	reciprocalRefusalIn,
-	withReciprocalNotation
-} from './reciprocal';
-import { reciprocalCommand, reciprocalResult } from './reciprocal-command';
+	citedReciprocalRefusal,
+	NOT_BIJECTIVE,
+	reciprocalsWrittenIn
+} from '#lib/mathAST/cli/core/context-reciprocals.ts';
+import { intervalWord } from '#lib/mathAST/cli/core/interval-words.ts';
+import { reciprocalLine, reciprocalResult } from './reciprocal-command';
 import {
 	validateName,
 	nameRejectionMessage,
@@ -50,7 +50,7 @@ import {
 	withLatexFunctionNames
 } from './parse';
 import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
-import { calculationContextOf, expressionOf, expandReciprocals } from './engine';
+import { calculationContextOf, expressionOf } from './engine';
 import { solvePiecewiseEquation } from './piecewise-solve';
 import { piecewiseEquationOf } from '#lib/mathAST/cli/core/piecewise-solve.ts';
 import {
@@ -1400,9 +1400,9 @@ function calculate(
 
 /**
  * Une expression tapée dans une commande, prête pour les étapes de l'Atelier : les
- * noms, les appels et les dérivées remplacés par le registre d'après le contexte
- * de calcul (`context-arguments.ts`, PR C4), `f⁻¹` par l'Atelier (jusqu'à la PR
- * C6). `null` si elle cite un objet mais ne se lit pas.
+ * noms, les appels, les dérivées et les réciproques remplacés par le registre
+ * d'après le contexte de calcul (`context-arguments.ts`, PR C4 et C6b). `null` si
+ * elle cite un objet mais ne se lit pas.
  */
 function namesReplaced(session: CalcSession, text: string): string | null {
 	const { memory } = session.atelier;
@@ -1411,10 +1411,10 @@ function namesReplaced(session: CalcSession, text: string): string | null {
 
 /**
  * Ce que l'Atelier remplace encore lui-même dans une partie d'argument, avant le
- * registre : `f⁻¹` (jusqu'à la PR C6) et les listes (PR C7).
+ * registre : les listes (PR C7).
  */
 function prepared(session: CalcSession, part: string): string {
-	return listValuesIn(session, expandReciprocals(session.atelier.memory, part));
+	return listValuesIn(session, part);
 }
 
 /**
@@ -1772,17 +1772,15 @@ function runEngineCommand(
 		if (pendingRefused !== null) return { kind: 'refus', message: pendingRefused };
 	}
 
-	// `.variations f⁻¹` : f sans réciproque, le refus de `.réciproque f`
-	if (known.name !== 'reciprocal') {
-		const inverse = reciprocalRefusalIn(session.atelier.memory, typedArgument);
-		if (inverse !== null) return { kind: 'refus', ...inverse };
-	}
-	// `.réciproque f [sur I]` lit un NOM de fonction : avant la substitution des
-	// noms, qui en ferait une expression (lot 3 de la réciproque)
+	// `.réciproque f [sur I]` lit un NOM de fonction ou une expression : le registre
+	// répond (`context-reciprocals.ts`, PR C6b), l'Atelier pose la carte `f⁻¹`.
+	// L'expression est mise au propre (virgule décimale, π), pas l'intervalle
 	if (known.name === 'reciprocal') {
-		return reciprocalCommand(session.atelier, input, typedArgument, (text) =>
-			withPiCommand(decimalCommaInput(text))
-		);
+		const word = intervalWord(typedArgument, 'detect');
+		const clean = (text: string) => withPiCommand(decimalCommaInput(text));
+		const set = word !== null && typedArgument.endsWith(word.after) ? word.after : '';
+		const argument = clean(typedArgument.slice(0, typedArgument.length - set.length)) + set;
+		return reciprocalLine(session.atelier, input, calculate(session, `.reciprocal ${argument}`));
 	}
 
 	const simulation = SIMULATIONS[known.name];
@@ -1863,14 +1861,17 @@ function runEngineCommand(
 		{
 			label: `.${known.french}`,
 			prepare: (part) => prepared(session, part),
-			// `f⁻¹` : l'ensemble de départ de la réciproque, lu par l'Atelier (jusqu'à la PR C6b)
-			cited: (typed, variable, others) =>
-				citedReciprocalInterval(session.atelier.memory, typed, variable, others),
 			...(options?.onReals === true && { onReals: true })
 		}
 	);
 	if (read.reads === 'refusal') {
-		return { kind: 'refus', message: read.message, ...notesOf(read.note ?? null) };
+		return {
+			kind: 'refus',
+			message: read.message,
+			// `.variations f⁻¹`, f pas bijective : le refus cite ses réciproques en formules
+			...(read.code === NOT_BIJECTIVE && { formulas: true as const }),
+			...notesOf(read.note ?? null)
+		};
 	}
 	if (read.reads === 'unreadable') return { kind: 'refus', message: UNREADABLE_COMMAND };
 	// Décision a : `.domaine f` d'une fonction définie sur un intervalle, ou par morceaux
@@ -3057,9 +3058,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'atelier : écrits `f^{-1}`, la
 	// réciproque que lisent les parseurs (décision (1) de David, 2026-10-13)
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
-	const written = withReciprocalNotation(
-		session.atelier.memory,
-		withLatexFunctionNames(text.trim())
+	const written = reciprocalsWrittenIn(
+		withLatexFunctionNames(text.trim()),
+		calculationContextOf(session.atelier.memory)
 	);
 	if (written === '') return { kind: 'vide' };
 	// `cos(60°)`, `\cos(60^{\circ})` : l'unité degré, avant toute lecture (`degrees.ts`).
@@ -3100,10 +3101,19 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		if (bare !== null) return { kind: 'refus', message: bare };
 		if (EVENT_PROBABILITY.test(input)) return eventProbability(session.atelier, input);
 		// `f⁻¹(5)` : f sans réciproque, ou 5 hors de l'ensemble de départ de f⁻¹
-		const defined = reciprocalDefinitionRefusal(session.atelier.memory, input);
-		if (defined !== null) return { kind: 'refus', message: defined };
-		const inverse = reciprocalRefusalIn(session.atelier.memory, input, provenance);
-		if (inverse !== null) return { kind: 'refus', ...inverse };
+		// `f⁻¹(x) = 2x` ne définit rien — la lecture du registre (`context-reciprocals.ts`)
+		const inverse = citedReciprocalRefusal(
+			input,
+			calculationContextOf(session.atelier.memory),
+			true
+		);
+		if (inverse !== null) {
+			return {
+				kind: 'refus',
+				message: inverse.message,
+				...(inverse.code === NOT_BIJECTIVE && { formulas: true as const })
+			};
+		}
 		// Une fonction de la grille (`mediane(L)`, `médiane(L)`, `nb.si(…)`) : le
 		// moteur la recopiait sans la calculer, ou lisait « diane » (2026-10-15)
 		const gridCall = gridFunctionCalledIn(input);
@@ -3279,8 +3289,8 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	const misread = naturalReadingRefusal(session.atelier, reading);
 	if (misread !== null) return misread;
 	// `f'(2)`, `f(2)` d'une fonction à paramètre (`2a`, V56), `f(x+1)` : le registre les
-	// lit dans le contexte de calcul (PR C3). Seule la réciproque est encore traduite ici
-	const expanded = expandReciprocals(session.atelier.memory, withPiCommand(reading.text));
+	// lit dans le contexte de calcul (PR C3), la réciproque `f⁻¹(5)` aussi (PR C6b)
+	const expanded = withPiCommand(reading.text);
 	const first = calculate(session, expanded);
 	// `(2\pi )[m]` : lue en LaTeX, la ligne refuse ses crochets — relue en `\unit{m}`
 	const rewritten = first.success ? expanded : latexUnitsWithPi(expanded);
@@ -3549,9 +3559,11 @@ function computeAction(
 				(text) => namesReplaced(session, text)
 			);
 			if (!outcome.ok) return { ok: false, message: outcome.message };
+			// La réponse en texte (`S = {2}`) est celle du registre, comme pour la commande
+			const answered = calculate(session, `.solve ${name}(${equation.letter}) = 0`);
 			return {
 				ok: true,
-				output: outcome.solved.answer,
+				output: answered.success ? answered.output : outcome.solved.answer,
 				latex: outcome.solved.answer,
 				steps: outcome.solved.steps
 			};

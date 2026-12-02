@@ -26,6 +26,7 @@ import { readNaturalQuantities } from '#lib/atelier/natural-quantities.ts';
 import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
 import type { AtelierObject } from '#lib/atelier/types.ts';
 import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { reciprocalsWrittenIn } from '#lib/mathAST/cli/core/context-reciprocals.ts';
 import {
 	derivativeDefinitionRefusal,
 	planDefinition,
@@ -117,7 +118,8 @@ export function createSession(): TerminalSession {
 
 /** Traiter une ligne tapée dans `pnpm math`. */
 export function runLine(session: TerminalSession, typed: string): LineOutcome {
-	const line = typed.trim();
+	// `f⁻¹`, `f^-1` d'une fonction de la session : écrits `f^{-1}`, la forme rangée
+	const line = reciprocalsWrittenIn(typed.trim(), calculationContextOf(session.memory));
 	if (line === '') return { text: '' };
 	if (line.startsWith('.')) return runCommand(session, line);
 

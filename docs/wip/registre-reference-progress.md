@@ -6,8 +6,15 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3619 (C6a)._
+_Mis à jour le 2026-12-03, PR C6b POUSSÉE (revue faite et corrigée), en attente de CI puis de merge._
 
+- **C6b — où j'en suis (2026-12-03)** : worktree `ubumaths-wt-registre-reference-c6b`, branche
+  `feat/registre-reference-c6b`, PR ouverte, `pnpm pr:merger` lancé (il attend la CI et merge).
+  Détail : section « PR C6b — la réciproque » en fin de journal (revue comprise). **Reste** :
+  vérifier `MERGED` (`gh pr list --search "head:feat/registre-reference-c6b" --state all`) ;
+  au merge : dire à David les listes « Écarts à la phase 0 » et « Vus, non touchés » de la
+  section, dire à la session « calc » que l'écriture de `.résoudre` n'a pas changé, récrire ce
+  bloc (prochaine : C7, listes — phase 0 à écrire). `deploy:prod` : attendre la demande de David.
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
   `ObjectMemory`, plus l'`Atelier` ; `new ObjectMemory()` vit seule, avec son propre rangement ;
@@ -194,7 +201,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C6a retiré au merge de #3619) ; C6b ouvre le sien.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c6b` / `feat/registre-reference-c6b`.
 
 ---
 
@@ -5052,3 +5059,90 @@ Worktree `ubumaths-wt-registre-reference-c6`, branche `feat/registre-reference-c
   message du parseur. Candidats à un écart.
 - `.domaine k` d'une fonction qui cite des morceaux : « Je n'ai pas su lire cette expression ».
 - Ceux de la phase 0 : `sur N`, `avec x > 0`, `a = 1 pour x < 2 ; 2 sinon`, `.limite g en 2`.
+
+## PR C6b — la réciproque (2026-12-03)
+
+Worktree `ubumaths-wt-registre-reference-c6b`, branche `feat/registre-reference-c6b`.
+
+### Sonde (jetable, non commitée) : 121 lignes, trois décors, trois lectures
+
+`runInput` (Atelier, avec les cartes posées), `executeTyped` avec le contexte de l'Atelier (le
+registre seul), `runLine` (`pnpm math`). Décors : dix objets (valeur, affine, `x^2`, `x^2 sur
+[0;+∞[`, morceaux, suite, fonction en t, fonction à paramètre, fonction en attente, nom à
+indice) ; les cartes `p⁻¹`, `c⁻¹`, `f⁻¹` posées ; des fonctions qui citent `f⁻¹`. Avant : le
+registre répondait « Écriture non reconnue » à `p^{-1}(5)`, un produit à `p⁻¹(5)`, `5/p` à
+`p^(-1)(5)`, « pas bijective sur ℝ » à `.réciproque c` (c « sur » `[0;+∞[`).
+
+### Écriture
+
+- **Le contexte grossit** (`calculation-context.ts`) : `reciprocals(base, on?)`, un ACCÈS que la
+  mémoire sert quand une ligne cite `f⁻¹` (`reciprocalsOf`, `engine.ts`) — la formule en x,
+  l'ensemble de départ, la ligne de `.réciproque f` et ses étapes, ou la phrase du refus. Rien
+  n'est calculé avant ; celle qui se cite est gardée tant que la mémoire ne change pas.
+- **Module neuf du registre** : `mathAST/cli/core/context-reciprocals.ts` — l'écriture `f^{-1}`
+  (`reciprocalsWritten`), le remplacement dans un arbre (`reciprocalsReplaced`), les refus
+  (`citedReciprocalRefusal`), l'ensemble étudié (`citedReciprocalSet`), `.reciprocal f [sur I]`
+  d'une fonction de l'appelant (`reciprocalOfCallerFunction`).
+- **Branchements** : la porte (`executeInput`) écrit `f^{-1}` et refuse ; `withContextCalls`
+  (ligne de calcul) et `contextExpression` (commande) remplacent ; `withContextArgument` refuse
+  et lit l'ensemble de départ (plus d'option `cited`) ; `executeCommand` répond à `.reciprocal f`
+  et rend `reciprocal: { base, on }` ; la commande `.reciprocal` rend ses étapes (`steps`) ; code
+  d'erreur `NOT_BIJECTIVE` (le refus cite des formules).
+- **Une seule implémentation** : `atelier/reciprocal.ts` garde le calcul de la carte
+  (`reciprocalOfFunction`) et délègue `citedReciprocalInterval` au registre (la mémoire hérite
+  les ensembles avec la même lecture) ; `reciprocal-command.ts` habille (`reciprocalLine` : la
+  carte posée, la note) ; `expandReciprocals`, `expandCommandArgument` (`engine.ts`) supprimés.
+- **Sortis de `calcul.ts`** : `expandReciprocals` (et `f⁻¹` dans `prepared`),
+  `reciprocalRefusalIn`, `reciprocalDefinitionRefusal`, `withReciprocalNotation`,
+  `reciprocalCommand`, `citedReciprocalInterval`.
+- **`pnpm math`** : gagne `p^{-1}(5)`, `f⁻¹` dans les commandes, les refus de `.réciproque a` et
+  `.réciproque z`, sans code propre (une ligne : écrire `f^{-1}` à l'entrée de `runLine`).
+- **Tranché après C6a, fait** : le bouton « Résoudre » d'une carte par morceaux écrit `S = {0}`
+  en texte, comme la commande.
+
+### Écarts à la phase 0, à dire à David
+
+- `calcul.ts` appelle encore DEUX lectures du registre à sa propre porte (`reciprocalsWrittenIn`,
+  `citedReciprocalRefusal`) : ses lectures de figure, de grille et de définition passent avant le
+  registre, et doivent recevoir `f^{-1}` déjà écrit. Le registre fait les mêmes à la sienne.
+- `p^{-1}'(2)` : le refus dit « La dérivée de p⁻¹ ne s'écrit pas ainsi : tape .dériver p^{-1}. »
+  (la phrase n'était pas dans la phase 0 ; avant : « « ' » inattendu ici », rendu comme un
+  résultat).
+- `.réciproque foo(x)` rend maintenant le refus du registre (« Fonction inconnue : foo.
+  Fonctions disponibles : … »), comme `.dériver foo(x)` ; avant : « Je n'ai pas su lire
+  « foo(x) ». » Un test de `reciproque-registre.test.ts` récrit.
+- `pnpm math` dit « « z » n'existe pas dans l'atelier. » : le mot de l'Atelier, jusqu'à l'étape D.
+- Le registre SEUL écrit `(x-3):/2` (quotient en ligne de la langue interne) dans le texte de
+  `.variations p^{-1}` ; l'Atelier et `pnpm math` l'affichent `/`, comme pour toute formule
+  remplacée dans une commande (C4).
+- Rouge d'abord : attesté par la sonde « avant » (les réponses du registre ci-dessus), pas par un
+  lancement du fichier de tests avant le code — il n'aurait pas compilé (`reciprocal`, `steps`).
+
+### Revue `code-reviewer` Opus (2026-12-03) : 2 importants, 3 mineurs
+
+Elle a comparé `origin/main` et la branche sur ~470 lignes, sept décors (LaTeX, définitions
+enchaînées, mutations de la mémoire, virgule, cartes reposées, cycle, boutons).
+
+- Importants, corrigés avec leur test : `s^{-1}(0,25)` (s sur `]0;1]`) était refusé à tort — la
+  virgule décimale lue comme deux arguments, 0 jugé ; un appel à plusieurs arguments n'est plus
+  jugé à la porte de l'Atelier, le registre le rejuge sur la ligne au point. `.réciproque
+p^{-1}(x) + 1` (une EXPRESSION qui cite `f⁻¹`) ne se calculait plus : `reciprocalExpressionRead`
+  remplace `f⁻¹` avant la commande, et rend le refus de f quand elle n'est pas bijective.
+- Mineur corrigé : `departureOf` n'est plus exporté.
+- Laissés, à une PR suivante : deux caches de la même réciproque dans `engine.ts`
+  (`reciprocalResolver` pour les définitions, `reciprocalsOf` pour les lignes) — rien de périmé,
+  un calcul en double ; `.réciproque f sur I` et le bouton « Résoudre » par morceaux calculent
+  deux fois (réponse du registre, puis habillage).
+- Trouvé sain : aucun import de l'Atelier ni de la mémoire dans `mathAST/cli/core` ; cache non
+  périmé après une carte reposée ou une redéfinition ; pas de boucle sur un cycle.
+
+### Vus, non touchés, à dire à David (antérieurs)
+
+- `.limite c^{-1} en -1` refuse en nommant c, pas c⁻¹ (« … l'ensemble de définition de c ») ;
+  `.limite c^{-1} en +inf` écrit `lim x→+∞ c^(-1)` dans son texte.
+- `u^{-1}(3)` (u une suite) répond « Erreur de calcul : Écriture non reconnue » comme un
+  RÉSULTAT (ligne noire) ; `j(3)` avec `j(x) = f⁻¹(x)` refusée à la définition répond `3j`.
+- `k = p^{-1}` crée une valeur ; `.réciproque p+1` répond `p-1` ; `.tabuler p^{-1}` : « « p^-1 »
+  n'existe pas… par exemple p^-1(x) = x^2 » (déjà dits).
+- `tabuler.test.ts` (« abscisses et images d'un tableau ») tombe une fois en machine chargée
+  (`≈ 6,75` au lieu de `6,75`), vert seul.

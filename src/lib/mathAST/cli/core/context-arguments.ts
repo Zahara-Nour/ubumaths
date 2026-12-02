@@ -65,6 +65,13 @@ import {
 	type ComposedCondition,
 	type SetLookup
 } from './context-sets';
+import {
+	citedReciprocalRefusal,
+	citedReciprocalSet,
+	citesReciprocal,
+	reciprocalLookupOf,
+	reciprocalsReplaced
+} from './context-reciprocals';
 
 // =============================================================================
 // Types
@@ -337,8 +344,11 @@ function namesReplaced(
 	context: CalculationContext,
 	terms: boolean
 ): MathNode | null {
+	// `f⁻¹(x)`, `f⁻¹` : la formule de la réciproque (PR C6b)
+	const inverses = reciprocalsReplaced(typed, context);
+	if (!inverses.ok) return null;
 	// Une commande d'écriture montre `u_3` tel que tapé
-	const ast = terms ? indexedTermsAsCalls(typed, context) : typed;
+	const ast = terms ? indexedTermsAsCalls(inverses.ast, context) : inverses.ast;
 	// `u_n`, `u_{n+1}` : le nom sous un indice n'est pas un nom à remplacer (les rangs
 	// d'une suite sont lus par l'appelant ou par la commande, PR C5)
 	const indexed = new Set<MathNode>();
@@ -717,17 +727,8 @@ export function withContextArgument(
 	options?: {
 		/** Le mot de l'appelant pour la commande, dans un refus (`.résoudre`) ; à défaut, le sien. */
 		readonly label?: string;
-		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (`f⁻¹`, jusqu'à la PR C6b). */
+		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (les listes, jusqu'à la PR C7). */
 		readonly prepare?: (part: string) => string;
-		/**
-		 * L'ensemble des fonctions citées, lu par l'appelant quand la ligne cite `f⁻¹`
-		 * (jusqu'à la PR C6b) : il reçoit la lecture du registre pour le reste.
-		 */
-		readonly cited?: (
-			typed: string,
-			variable: string,
-			others: (typed: string) => CitedSet | null
-		) => CitedSet | null;
 		/**
 		 * La lecture sur ℝ d'une ligne qui cite une suite explicite (`RANK_COMMANDS`) :
 		 * la suite est remplacée par sa formule, comme une fonction. L'Atelier la
@@ -757,6 +758,12 @@ export function withContextArgument(
 	if (awaited !== null) return refusal(awaited, VALUE_AWAITED);
 	const recurrence = recurrenceRefusalIn(command, typed, context);
 	if (recurrence !== null) return refusal(recurrence);
+	// `.variations f⁻¹` : f sans réciproque, le refus de `.reciprocal f` (PR C6b) ;
+	// `.reciprocal` lit un nom, et dit elle-même « la réciproque de f⁻¹, c'est f »
+	if (command !== 'reciprocal') {
+		const inverse = citedReciprocalRefusal(typed, context);
+		if (inverse !== null) return refusal(inverse.message, inverse.code);
+	}
 	// Q3 (fonctions-par-morceaux) : une fonction par morceaux ne s'étudie pas encore ;
 	// `.solve f(x) = 4` se résout morceau par morceau, ou dit pourquoi non
 	const label = options?.label ?? labelOf(command);
@@ -910,10 +917,12 @@ export function withContextArgument(
 	// ou refuse ce qui en sort (PR C6a)
 	let study: StudiedSet | null = null;
 	// Une équation résolue morceau par morceau : chaque morceau porte son ensemble
+	// `f⁻¹` : l'ensemble de départ de la réciproque (PR C6b)
+	const inverses = reciprocalLookupOf(context);
 	if (
 		pieces === null &&
 		SET_COMMANDS.has(command) &&
-		(context.sets !== undefined || options?.cited !== undefined)
+		(context.sets !== undefined || citesReciprocal(typedArgs.expression, inverses.isFunction))
 	) {
 		const lookup = setLookupOf(context);
 		const variable =
@@ -921,10 +930,7 @@ export function withContextArgument(
 				? (evalAssignment?.name ?? INTERNAL_LETTER)
 				: (args.variable ?? guessedLetter(args.expression, context));
 		const others = (text: string) => citedSet(lookup, text, variable);
-		const cited =
-			options?.cited === undefined
-				? others(typedArgs.expression)
-				: options.cited(typedArgs.expression, variable, others);
+		const cited = citedReciprocalSet(inverses, typedArgs.expression, variable, others);
 		const set = studiedSet(command, cited, lookup, typedArgs, evalAssignment?.value ?? null, {
 			interval: args.interval,
 			variable

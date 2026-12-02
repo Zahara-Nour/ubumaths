@@ -9,6 +9,7 @@ import type { CalculationContext } from '../core/calculation-context';
 import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
+import type { RenderedStep } from '../../common/step-renderer-base';
 import type { CommandContext, ErrorCode } from '../types';
 import type { Command } from '../core/command-registry';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
@@ -139,6 +140,12 @@ import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
+import {
+	citedReciprocalRefusal,
+	reciprocalExpressionRead,
+	reciprocalOfCallerFunction,
+	reciprocalsWrittenIn
+} from '../core/context-reciprocals';
 import { namedDerivative } from '../core/derivative-name';
 import {
 	conditionsLeft,
@@ -677,14 +684,18 @@ export class WebReplEngine {
 		const result = writeTyped(this.execute(read.text, context));
 		if (result.definition === undefined) return result;
 		// Le membre de droite TEL QUE TAPÉ (`1,5`, pas `1.5`) : c'est ce que l'outil range
-		const typed = readDefinitionLine(withCallNotation(input.trim()), NO_NAMES);
+		const written = context === undefined ? input : reciprocalsWrittenIn(input, context);
+		const typed = readDefinitionLine(withCallNotation(written.trim()), NO_NAMES);
 		return typed?.reads === 'definition'
 			? { ...result, definition: { ...result.definition, body: typed.line.body } }
 			: result;
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
-		const trimmed = input.trim();
+		// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'appelant : écrits `f^{-1}`, la
+		// réciproque que lisent les parseurs (PR C6b)
+		const trimmed =
+			this.context === null ? input.trim() : reciprocalsWrittenIn(input.trim(), this.context);
 
 		if (!trimmed) {
 			return {
@@ -713,6 +724,14 @@ export class WebReplEngine {
 			return this.executeCommand(trimmedInput);
 		}
 
+		// `f⁻¹(5)` : f sans réciproque, 5 hors de l'ensemble de départ de f⁻¹ ; `f⁻¹(x) = 2x`
+		// ne définit rien (PR C6b)
+		if (this.context !== null) {
+			const inverse = citedReciprocalRefusal(trimmedInput, this.context, true);
+			if (inverse !== null) {
+				return { success: false, output: inverse.message, error: inverse };
+			}
+		}
 		// Une fonction par morceaux en attente d'une valeur : dit ce qu'elle attend (PR C6a)
 		if (this.context?.piecewise !== undefined) {
 			const waiting = pendingPiecewiseRefusal(this.context, trimmedInput);
@@ -937,6 +956,34 @@ export class WebReplEngine {
 		}
 		if (read?.reads === 'unreadable') return refusedResult(UNREADABLE_ARGUMENT);
 		if (read?.reads === 'answer') return { success: true, output: read.text };
+		// `.reciprocal f [sur I]` d'une fonction de l'appelant : sa réciproque, avec son
+		// ensemble, calculée par l'appelant ; l'outil pose la carte `f⁻¹` (PR C6b)
+		if (command.name === 'reciprocal' && this.context !== null) {
+			const named = reciprocalOfCallerFunction(args, this.context);
+			if (named?.ok === false) {
+				return { success: false, output: named.refusal.message, error: named.refusal };
+			}
+			if (named !== null) {
+				return {
+					success: true,
+					output: named.output,
+					answer: named.answer,
+					steps: named.steps,
+					reciprocal: named.reciprocal,
+					...(named.note !== undefined && { note: named.note })
+				};
+			}
+			// Une expression qui cite `f⁻¹` (`.reciprocal p⁻¹(x) + 1`) : sa formule d'abord
+			const expression = reciprocalExpressionRead(args, this.context);
+			if (!expression.ok) {
+				return {
+					success: false,
+					output: expression.refusal.message,
+					error: expression.refusal
+				};
+			}
+			return this.executeReadCommand(command, cmdName, expression.text);
+		}
 		if (read !== null) {
 			// `.domain f(x+1)` : le domaine, croisé avec l'ensemble des fonctions citées (Q-C6-2)
 			if (command.name === 'domain' && read.study !== null) {
@@ -1982,6 +2029,7 @@ export class WebReplEngine {
 			restriction?: UnderCondition;
 			note?: string;
 			onRanks?: true;
+			steps?: readonly RenderedStep[];
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -2014,7 +2062,8 @@ export class WebReplEngine {
 			}),
 			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition }),
 			...(cmdResult.restriction !== undefined && { restriction: cmdResult.restriction }),
-			...(cmdResult.note !== undefined && { note: cmdResult.note })
+			...(cmdResult.note !== undefined && { note: cmdResult.note }),
+			...(cmdResult.steps !== undefined && { steps: cmdResult.steps })
 		};
 	}
 

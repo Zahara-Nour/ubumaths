@@ -308,6 +308,7 @@ describe('.réciproque : ce qui reste à l’Atelier, et les différences gardé
 			refus: '« ln x » : écris ln(x) avec des parenthèses.'
 		});
 		expect(registre('.réciproque foo(x)').refus).toMatch(/^Fonction inconnue : foo\./);
-		expect(atelier('.réciproque foo(x)')).toEqual({ refus: "Je n'ai pas su lire « foo(x) »." });
+		// Depuis la PR C6b, l'Atelier rend le refus du registre, comme pour `.dériver foo(x)`
+		expect(atelier('.réciproque foo(x)').refus).toMatch(/^Fonction inconnue : foo\./);
 	});
 });
