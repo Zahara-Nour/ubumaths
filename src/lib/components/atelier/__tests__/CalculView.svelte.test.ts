@@ -115,6 +115,22 @@ describe('le parcours de la vue Calcul', () => {
 		expect(container.querySelector('.refus')).toBeTruthy();
 	});
 
+	// V166 (registre-reference, PR C1) : `b <- 5` ne pose plus de valeur fantôme
+	it('refuse `b <- 5` en disant quoi écrire, et b ne vaut rien ensuite', async () => {
+		const { atelier, submit, container } = await open();
+
+		await submit('b <- 5');
+
+		expect(atelier.names).toEqual([]);
+		expect(container.querySelector('.refus')?.textContent).toContain(
+			'Pour définir « b », écris b = 5.'
+		);
+
+		await submit('b + 1');
+		const lines = [...container.querySelectorAll('.historique li')];
+		expect(lines.at(-1)?.textContent).not.toMatch(/=\s*6|^6$/);
+	});
+
 	// Décision de David (2026-10-08, Q1) : une seule lettre est la variable.
 	// L'ancienne indication « Calcul par rapport à x » n'a plus lieu d'être ;
 	// une note visible avec la réponse reste couverte par « f′ existe déjà ».

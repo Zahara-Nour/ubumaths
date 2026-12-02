@@ -5,6 +5,7 @@
  * and parsing pipeline but adapts output for HTML display.
  */
 
+import type { CalculationContext } from '../core/calculation-context';
 import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
 import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
@@ -424,10 +425,37 @@ export class WebReplEngine {
 	 * @param input - The input string to execute
 	 * @returns Execution result with output, AST, and metadata
 	 */
-	execute(input: string): ReplExecutionResult {
+	execute(input: string, context?: CalculationContext): ReplExecutionResult {
 		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
 		// anglais (« Unexpected token: EOF ») — 2026-10-12
-		return withFrenchErrors(this.executeUnderHypotheses(input));
+		if (context === undefined) return withFrenchErrors(this.executeUnderHypotheses(input));
+		return this.withContext(context, () => withFrenchErrors(this.executeUnderHypotheses(input)));
+	}
+
+	/**
+	 * Calculer avec le contexte de calcul de l'appelant (ADR 0048), et ne rien en
+	 * retenir : le temps de la ligne, les noms lus sont ceux du contexte — pas ceux
+	 * du sac — et ce que la ligne écrirait (`b := 5`, `.def g(x) = …`) part avec elle.
+	 * Le contexte donné n'est pas modifié.
+	 *
+	 * ⚠️ Restent au registre jusqu'à la PR C9 : le mode exact / décimal, la dernière
+	 * expression et la dernière grandeur (`.convert`).
+	 */
+	private withContext<T>(context: CalculationContext, run: () => T): T {
+		const own = this.evalState;
+		this.evalState = {
+			bindings: new Map(context.values),
+			functions: { ...context.functions },
+			functionNames: new Set(Object.keys(context.functions)),
+			mode: own.mode,
+			recurrences: new Map()
+		};
+		try {
+			return run();
+		} finally {
+			own.mode = this.evalState.mode;
+			this.evalState = own;
+		}
 	}
 
 	/**
@@ -525,7 +553,7 @@ export class WebReplEngine {
 	 * engine.executeTyped('.solve 2x = 0,6').answer  // S = {0{,}3}
 	 * engine.execute('.solve 2x = 0.6').answer       // S = {0.3}
 	 */
-	executeTyped(input: string): ReplExecutionResult {
+	executeTyped(input: string, context?: CalculationContext): ReplExecutionResult {
 		const read = readTyped(input);
 		if (!read.ok) {
 			return {
@@ -534,7 +562,7 @@ export class WebReplEngine {
 				error: { code: 'INPUT_REFUSED', message: read.message }
 			};
 		}
-		return writeTyped(this.execute(read.text));
+		return writeTyped(this.execute(read.text, context));
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
