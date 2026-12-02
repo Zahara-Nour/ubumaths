@@ -75,6 +75,14 @@ argument est une ligne à rejouer.
   `.dériver u` d'une suite → refus ; `.latex f` → `x^2`. Une suite explicite PRÊTE citée dans
   `.résoudre`, `.variations`, `.limite` garde la lecture propre du registre (rangs entiers)
   jusqu'à la PR C5. Le quotient en ligne de la langue interne (`:/`) est écrit `/`.
+- **La réciproque** (PR C6b, `mathAST/cli/core/context-reciprocals.ts`) : `p^{-1}(5)`,
+  `p⁻¹(5)`, `p^(-1)(5)` répondent 1 pour `p(x) = 2x+3` (avant : « Écriture non reconnue », ou un
+  produit) ; `f⁻¹` se lit dans toute commande (`.dériver p^{-1}`, `.résoudre p^{-1}(x) = 1`) ;
+  `f^{-1}(4)` d'une fonction pas bijective reçoit le refus de `.réciproque f` ; `.réciproque a`
+  d'une valeur, `.réciproque z` d'un nom que personne ne porte sont refusés comme dans l'Atelier
+  (« … n'existe pas dans l'atelier. » : le mot de l'Atelier, jusqu'à l'étape D) ; `.réciproque m`
+  d'une fonction qui cite une valeur garde sa lettre (`(x-1)/a`). La ligne tapée est d'abord
+  écrite `f^{-1}` (`reciprocalsWrittenIn`), la forme que range une définition.
 - **Appels et dérivées** (PR C3) : `f'(2)`, `f''(x)`, `f'` répondent (avant : « Dérivée f' sans
   définition ») ; `f(x+1)` répond `(x+1)^2`, `f` seule sa formule (`x^2  (variables: x)`, avant
   « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`). Le

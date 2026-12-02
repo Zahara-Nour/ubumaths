@@ -142,7 +142,7 @@ describe('C6-N5 — f⁻¹ sur une ligne de calcul, Atelier et registre avec con
 	});
 	it('depuis le champ mathématique', () => {
 		const s = atelier(BASE);
-		const result = runInput(s, 'p^{-1}\\left(5\\right)', 'latex');
+		const result = runInput(s, 'p^{-1}\\left(5\\right)', 'mathfield');
 		expect(result.kind === 'calcul' ? result.output : result.kind).toBe('1');
 	});
 	it('pnpm math lit f⁻¹ sans code propre', () => {
