@@ -185,17 +185,18 @@ describe('Q-C3-1 — un appel à lettre libre répond la formule', () => {
 
 describe('Q-C3-2 — valeur ou suite en attente d’une valeur : la lettre attendue', () => {
 	it.each([
-		[['a = b + 1'], 'a', 'b + 1'],
-		[['a = b + 1'], 'a + 1', 'b + 2'],
-		[['a = b + 1'], '2a', '2 \\left( b + 1 \\right)'],
-		[['a = b + 1', 'c = a + 2'], 'c', 'b + 3'],
-		[['a = b + 1', 'c = a + 2', 'g(x) = c x'], 'g(2)', '2 \\left( b + 3 \\right)'],
-		[['u(n) = a n'], 'u(3)', '3 a'],
-		[['u(n) = a n'], 'u(3) + 1', '3 a + 1']
-	])('%j : %s → %s', (setup, line, expected) => {
+		[['a = b + 1'], 'a', 'b + 1', 'b+1'],
+		[['a = b + 1'], 'a + 1', 'b + 2', 'b+2'],
+		[['a = b + 1'], '2a', '2 \\left( b + 1 \\right)', '2(b+1)'],
+		[['a = b + 1', 'c = a + 2'], 'c', 'b + 3', 'b+3'],
+		[['a = b + 1', 'c = a + 2', 'g(x) = c x'], 'g(2)', '2 \\left( b + 3 \\right)', '2(b+3)'],
+		[['u(n) = a n'], 'u(3)', '3 a', '3a'],
+		[['u(n) = a n'], 'u(3) + 1', '3 a + 1', '3a+1']
+	])('%j : %s → %s', (setup, line, expected, written) => {
 		expect(inAtelier(setup, line)).toBe(expected);
 		expect(inRegistry(setup, line)).toBe(expected);
-		expect(inTerminal(setup, line)).not.toContain('En attente');
+		// La VALEUR rendue par pnpm math, pas seulement l'absence de « En attente » (revue)
+		expect(inTerminal(setup, line).split('  (variables')[0]).toBe(written);
 	});
 
 	it('égalité ou comparaison : « Le résultat dépend de … », partout', () => {
@@ -269,6 +270,65 @@ describe('revue de la sonde — ce que le remplacement ne doit pas casser', () =
 	it('une récurrence et un point ne sont pas touchés', () => {
 		expect(inAtelier(['u(n+1) = 2u(n)', 'u(0) = 3'], 'u(3)')).toBe('24');
 		expect(inAtelier(['A = (1;2)', 'B = (4;6)', 'g(x) = x^2'], 'g(x) + AB')).toBe('x^2 + 5');
+	});
+});
+
+describe('revue Opus de C3 — durée, termes indicés, nom de fonction dans un calcul', () => {
+	it('f(2^{30000000}) + x avec f(x) = 1/x : pas de calcul qui fige (répondait en 18 s)', () => {
+		const s = atelier(['f(x) = 1/x']);
+		const context = calculationContextOf(s.atelier.memory);
+		const start = performance.now();
+		s.engine.executeTyped('f(2^{30000000}) + x', context);
+		expect(performance.now() - start).toBeLessThan(2000);
+	});
+
+	it('h(2^{30000000}) avec h(x) = a/x en attente : pas de calcul qui fige', () => {
+		const s = atelier(['h(x) = a/x']);
+		const context = calculationContextOf(s.atelier.memory);
+		const start = performance.now();
+		s.engine.executeTyped('h(2^{30000000}) + 1', context);
+		expect(performance.now() - start).toBeLessThan(2000);
+	});
+
+	it('u_3 d’une suite en attente : la lettre attendue, comme u(3)', () => {
+		const setup = ['u(n) = a n'];
+		expect(inRegistry(setup, 'u_3')).toBe('3 a');
+		expect(inTerminal(setup, 'u_3')).toBe(inTerminal(setup, 'u(3)'));
+		expect(inTerminal(setup, 'u_3')).toMatch(/^3a\b/);
+		expect(inTerminal(setup, '2u_3')).toBe(inTerminal(setup, '2u(3)'));
+		expect(inAtelier(setup, 'u_3')).toBe('3 a');
+	});
+
+	it('u_3 + 1 = 4 d’une suite en attente : dépend de a (répondait false)', () => {
+		const setup = ['u(n) = a n'];
+		expect(inTerminal(setup, 'u_3 + 1 = 4')).toBe(DEPENDS_ON_A);
+		expect(inRegistry(setup, 'u_3 + 1 = 4')).toBe(`ÉCHEC: ${DEPENDS_ON_A}`);
+		expect(inAtelier(setup, 'u_3 + 1 = 4')).toBe(`REFUS: ${DEPENDS_ON_A}`);
+	});
+
+	it('u_3 + x d’une suite prête : le terme, comme u(3) + x (Q-C3-1)', () => {
+		const setup = ['u(n) = 2n+1', 'f(x) = x^2'];
+		expect(inRegistry(setup, 'u_3 + x')).toBe('7 + x');
+		expect(inRegistry(setup, 'u_3 + x')).toBe(inRegistry(setup, 'u(3) + x'));
+		expect(inTerminal(setup, 'u_3 + x')).toBe(inTerminal(setup, 'u(3) + x'));
+		expect(inTerminal(setup, 'f(u_3) + x')).toBe(inTerminal(setup, 'f(u(3)) + x'));
+		expect(inTerminal(setup, 'f(u_3) + x')).toContain('49');
+	});
+
+	it('u_3 quand un objet u_3 existe (alors u ne peut pas être une suite) : pas un terme', () => {
+		expect(inRegistry(['u_3 = 10'], 'u_3 + x')).toBe('u_3 + x');
+		expect(inRegistry(['u_3 = 10'], 'u_3 + 1')).toBe('11');
+	});
+
+	it('2f, f + 1 avec f en attente dans pnpm math : « En attente », pas une lettre f', () => {
+		const setup = ['f(x) = a x'];
+		expect(inTerminal(setup, '2f')).toContain('En attente');
+		expect(inTerminal(setup, 'f + 1')).toContain('En attente');
+		expect(inTerminal(setup, 'f(2) + f')).toContain('En attente');
+		// … et ce qui répond déjà continue de répondre
+		expect(inTerminal(setup, 'f')).not.toContain('En attente');
+		expect(inTerminal(setup, "f'(2)")).toMatch(/^a\b/);
+		expect(inTerminal(setup, 'f(2)')).toMatch(/^2a\b/);
 	});
 });
 

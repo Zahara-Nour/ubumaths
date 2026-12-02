@@ -219,9 +219,14 @@ function unreadyCitedIn(
 ): AtelierObject | null {
 	const text = line.replace(/^\.\S+/, '');
 	for (const object of memory.objects) {
-		if (object.status === 'ok' || answered?.has(object.name) === true) continue;
+		if (object.status === 'ok') continue;
 		const name = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		if (new RegExp(`(?<![A-Za-z_\\\\])${name}(?![A-Za-z_0-9])`).test(text)) return object;
+		// Un objet auquel le registre répond (PR C3) : une fonction ou une suite l'est par
+		// ses APPELS (`f(2)`, `f'(2)`) ou tapée seule ; `2f` la lirait comme une lettre
+		const answers = answered?.has(object.name) === true;
+		if (answers && (object.kind === 'value' || text.trim() === object.name)) continue;
+		const after = answers ? `(?![A-Za-z_0-9'’]|\\s*(?:\\(|\\\\left))` : '(?![A-Za-z_0-9])';
+		if (new RegExp(`(?<![A-Za-z_\\\\])${name}${after}`).test(text)) return object;
 	}
 	return null;
 }

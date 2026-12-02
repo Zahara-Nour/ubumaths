@@ -60,11 +60,15 @@ argument est une ligne à rejouer.
   (`unreadyCitedIn`, lu sur le texte). Un objet **en attente d'une valeur** y est (`pending`,
   PR C3) : `g(x) = b x`, `a = b + 1`, `u(n) = b n`. Une ligne de CALCUL répond alors avec la
   lettre attendue, comme l'Atelier : `g(2)` → `2b  (variables: b)`, `g'(1)` → `b`, et
-  `g(2) = 4` → « Le résultat dépend de b… ». Une COMMANDE (`.dériver g`) reçoit encore l'état
-  de l'objet (« En attente de « b », … ») jusqu'à la PR C4.
+  `g(2) = 4` → « Le résultat dépend de b… ». Une fonction ou une suite en attente ne répond
+  que par ses APPELS (`g(2)`, `g'(1)`, `u_3`) ou tapée seule : dans `2g`, `g + 1`, le registre
+  la lirait comme une lettre, la ligne reçoit donc l'état de l'objet. Une COMMANDE
+  (`.dériver g`) reçoit encore l'état de l'objet (« En attente de « b », … ») jusqu'à la PR C4.
 - **Appels et dérivées** (PR C3) : `f'(2)`, `f''(x)`, `f'` répondent (avant : « Dérivée f' sans
   définition ») ; `f(x+1)` répond `(x+1)^2`, `f` seule sa formule (`x^2  (variables: x)`, avant
-  « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`).
+  « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`). Le
+  terme indicé d'une suite explicite ou d'une fonction (`u_3`) y est lu comme `u(3)`, comme
+  dans l'Atelier.
 - **Rien à côté de la mémoire** : les lignes qui écriraient un sac sont refusées avec ce qu'il
   faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.

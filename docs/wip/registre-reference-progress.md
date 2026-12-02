@@ -4231,6 +4231,23 @@ Sa réponse « ok pour a » reposait sur cette phrase : je ne l'ai pas codée (`
   `f(2) = 4` → la ligne `.refus`, `f(x+1)` → `(x+1)²`, `a + 1` → `b + 2`, `f'(3)` → 6.
 - `check:incremental` 0 erreur, lint rapide, cliquet tenu, garde de doc verte.
 
+### Revue `code-reviewer` Opus (2026-12-02) : 2 importants, 4 mineurs
+
+Corrigés dans la PR (7 tests rouges d'abord, bloc « revue Opus de C3 » du fichier de tests) :
+
+- **Durée** : `f(2^{30000000}) + x` avec `f(x) = 1/x` figeait 18 s (`hasZeroDenominator`
+  réduisait le dénominateur hors plafond), et `h(2^{30000000}) + 1` avec `h(x) = a/x` 51 s (le
+  `simplify` de l'appel remplacé). Les deux passent par `isTooLongToCompute`.
+- **`u_3` hors de l'Atelier** : le registre lit lui-même `u_3` comme `u(3)` avant de remplacer
+  (`indexedTermsAsCalls`, `context-calls.ts`). `u_3 + 1 = 4` avec `u(n) = a n` : « dépend de a »
+  dans `pnpm math` (répondait `false`) ; `u_3 + x` avec u prête : `7 + x`.
+- **`2f`, `f + 1` avec f en attente dans `pnpm math`** : de nouveau l'état de l'objet (répondait
+  `2f (variables: f)`) ; seuls les appels, les dérivées et `f` seule vont au registre.
+- **Tests** : la valeur rendue par `pnpm math` est assertée pour Q-C3-2.
+
+Laissés, à dire à David : `f(2) > 1 && 2 > 1` avec f en attente ne refuse pas (répond
+`2a > 1 ∧ 2 > 1`, antérieur à C3) ; `f(x) - f(x)` et `g` seule en x (déjà ci-dessous).
+
 ### Changé sans demande (en mieux), à dire à David
 
 - `f'(x)` avec `a = 2`, `f(x) = a x²` : `4x` (avant `2 a x`, a restait une lettre).

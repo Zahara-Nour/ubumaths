@@ -25,6 +25,8 @@ import { finalDerivative } from '../../pedagogical-differentiation/final-form';
 import { simplify } from '../../simplify/simplify';
 import { mapNode } from '../../transforms';
 import { isFunction, isNumber, isPiecewise, isRelation, isVariable } from '../../guards';
+import { func, number } from '../../factory';
+import { isTooLongToCompute } from '../exact-size';
 import { dependsOnMessage } from './parameter-refusal';
 
 // =============================================================================
@@ -57,21 +59,46 @@ export const VALUE_AWAITED = 'VALUE_AWAITED' satisfies ErrorCode;
 /** Le nom d'un objet de l'appelant : une lettre, un indice éventuel (`f`, `f_1`). */
 const OBJECT_NAME = /^[A-Za-z](?:_\d+)?$/;
 
+/** Le terme d'une suite écrit avec un indice : `u_3`. */
+const INDEXED_TERM = /^([A-Za-z])_(\d+)$/;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
 
-/** Un dénominateur qui vaut 0, une fois réduit (`a/(1-1)`). */
+/**
+ * Un dénominateur qui vaut 0, une fois réduit (`a/(1-1)`). Un dénominateur hors
+ * du plafond de calcul n'est pas réduit (`1/2^{30000000}` figeait 18 s) : le
+ * calcul qui suit a son propre plafond.
+ */
 function hasZeroDenominator(ast: MathNode): boolean {
 	let found = false;
 	mapNode(ast, (node) => {
-		if (!found && node.type === 'division') {
+		if (!found && node.type === 'division' && !isTooLongToCompute(node.denominator)) {
 			const denominator = simplify(node.denominator).result;
 			found = isNumber(denominator) && Number(denominator.value) === 0;
 		}
 		return node;
 	});
 	return found;
+}
+
+/**
+ * Les termes indicés d'une fonction ou d'une suite du contexte, lus comme des
+ * appels : `u_3` est `u(3)`, le sens qu'il a dans l'Atelier (`indexedTermsAsCalls`,
+ * `atelier/calcul.ts`). Laissé tel quel quand un objet `u_3` existe, ou que `u`
+ * n'est ni une fonction ni une suite explicite du contexte (une récurrence : ses
+ * termes sont lus après, `withSequenceTerms`).
+ */
+function indexedTermsAsCalls(ast: MathNode, context: CalculationContext): MathNode {
+	return mapNode(ast, (node) => {
+		if (!isVariable(node) || context.names.has(node.name)) return node;
+		const indexed = INDEXED_TERM.exec(node.name);
+		if (indexed === null) return node;
+		const [, name, rank] = indexed;
+		const definition = context.functions[name] ?? context.pending?.functions[name];
+		return definition?.parameters.length === 1 ? func(name, [number(rank)]) : node;
+	});
 }
 
 /** L'arbre porte-t-il une fonction par morceaux ? Ses appels attendent la PR C6. */
@@ -111,7 +138,8 @@ function derivativeOf(expression: MathNode, order: number): MathNode {
  * l'appelant ne connaît pas. Un dénominateur nul après le remplacement (`a/x`
  * en 0) : « Division par zéro », comme sans paramètre.
  */
-export function withContextCalls(ast: MathNode, context: CalculationContext): ContextCalls {
+export function withContextCalls(typed: MathNode, context: CalculationContext): ContextCalls {
+	const ast = indexedTermsAsCalls(typed, context);
 	const ready = context.functions;
 	const pendingFunctions = context.pending?.functions ?? {};
 	const pendingValues = context.pending?.values;
@@ -203,7 +231,8 @@ export function withContextCalls(ast: MathNode, context: CalculationContext): Co
 				: substitute(body, { [parameter]: node.args[0] }, { maxIterations: 1 });
 		if (hasZeroDenominator(value)) divisionByZero = true;
 		replaced = true;
-		return pendingCited ? simplify(value).result : value;
+		// Hors du plafond de calcul, l'appel reste écrit (`a/2^{30000000}` figeait 51 s)
+		return pendingCited && !isTooLongToCompute(value) ? simplify(value).result : value;
 	});
 	if (underivable !== null) {
 		return {
