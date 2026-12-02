@@ -2,13 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3593._
+_Mis à jour le 2026-12-02 : chantier clos._
 
-- **État** : #3593 mergée (sources, script, journal) ; rien en base encore ; worktree et branche retirés.
-- **Prochaine action** : après la publication par David, vérifier en base (SQL lecture seule) les 2 fiches et leurs 3 exercices dans l'ordre, puis archiver ce journal (`docs/archive/`).
-- **En attente de David** : `! pnpm tsx scripts/create-evaluation-fonctions-affines-2nde.ts --publier` depuis le dépôt principal ; barème dans l'appli.
-- **Pièges en cours** : `data/` ignoré → `git add -f` ; `sur [a ; b]` dans un bloc `courbe` met des points aux bouts (fait croire à un segment) : ne pas l'utiliser pour une droite ; `debord.py` signale l'en-tête « CORRECTION » (174 pt > 150 pt) : faux positif.
-- **Worktree / branche** : aucun, tout se fait depuis le dépôt principal.
+- **État** : publié par David et vérifié en base (lecture seule) : sujet A `ce23372a`, sujet B `768f765c`, `assessment`, brouillons, 20 min, calculatrice interdite, 3 exercices chacun dans l'ordre, lignes sur la dernière version, fonctions déclarées (f, g).
+- **Prochaine action** : aucune (barème fixé par David dans l'appli).
 
 ## Décisions de David (2026-12-02)
 
@@ -31,3 +28,4 @@ Repère vide : bloc `courbe` sans fonction (`grille: 1 ; 1`, `taille: grande`). 
 
 - 2026-12-02 : rédaction, `verif/assert_all.py`, `check:ubumark`, `fiche:verifier` (plan adapté par sujet dans le scratchpad, EN = copie FR pour l'outil), script + simulation, relecture Sonnet sans finding.
 - 2026-12-02 : #3593 mergée ; publication en attente de David.
+- 2026-12-02 : publié par David (`ce23372a`, `768f765c`), vérifié en base ; chantier clos, journal archivé.
