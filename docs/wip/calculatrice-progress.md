@@ -23,7 +23,9 @@ _Mis à jour le 2026-12-03, branche « téléphone couché » poussée, PR pas e
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
   Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/<brouillon « Sonde
 calculatrice K3 »>/preview`. Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
-  `INPUT_REFUSED`, `definition.set` / `definition.body`).
+  `INPUT_REFUSED`, `definition.set` / `definition.body`). C6b (#3622) : `p⁻¹(5)` répond avec
+  `context.reciprocals`, `.reciprocal f` rend `reciprocal: { base, on }` + `steps`, code
+  `NOT_BIJECTIVE` (message avec `$…$`) ; `.résoudre` inchangé.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-horizontale` · `feat/calculatrice-horizontale`.
 
 ---
