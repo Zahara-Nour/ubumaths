@@ -998,20 +998,22 @@
 				{/if}
 
 				{#if mean}
-					<!-- Moyenne des tirages selon n (Q81), et la droite y = E(X) -->
-					<line
-						class="stat-reference"
-						x1={cx(mean.xMin)}
-						y1={cy(mean.reference.value)}
-						x2={cx(mean.xMax)}
-						y2={cy(mean.reference.value)}
-					/>
-					<text
-						class="stat-reference-texte"
-						x={cx(mean.xMax)}
-						y={cy(mean.reference.value) - 4}
-						text-anchor="end">{mean.reference.label}</text
-					>
+					<!-- Moyenne des tirages selon n (Q81), et la droite y = E(X) s'il y en a une -->
+					{#if mean.reference}
+						<line
+							class="stat-reference"
+							x1={cx(mean.xMin)}
+							y1={cy(mean.reference.value)}
+							x2={cx(mean.xMax)}
+							y2={cy(mean.reference.value)}
+						/>
+						<text
+							class="stat-reference-texte"
+							x={cx(mean.xMax)}
+							y={cy(mean.reference.value) - 4}
+							text-anchor="end">{mean.reference.label}</text
+						>
+					{/if}
 					<polyline
 						class="stat-polygone"
 						points={mean.points.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`).join(' ')}
@@ -1072,7 +1074,12 @@
 							x2={cx(tick.value)}
 							y2={cy(classYMin) + 4}
 						/>
-						<text x={cx(tick.value)} y={cy(classYMin) + 16} text-anchor="middle">{tick.label}</text>
+						<!-- « 10 000 » au bord droit d'une courbe selon n : aligné à droite, sinon coupé -->
+						<text
+							x={cx(tick.value)}
+							y={cy(classYMin) + 16}
+							text-anchor={mean && tick.value === mean.xMax ? 'end' : 'middle'}>{tick.label}</text
+						>
 					{/each}
 					<line
 						x1={classPadLeft}

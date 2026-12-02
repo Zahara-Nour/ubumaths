@@ -7,13 +7,15 @@
 	Elle rouvre là où l'élève l'a laissée : l'état reste dans le navigateur
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
-	K1 : Calculs seule ; les autres tuiles annoncent leur arrivée.
+	K1 : Calculs ; K4 : Hasard ; les autres tuiles annoncent leur arrivée.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import CalculsApp from './CalculsApp.svelte';
+	import HasardApp from './HasardApp.svelte';
+	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		APP_LABELS,
@@ -32,6 +34,7 @@
 		loadState,
 		openApp,
 		saveState,
+		setHasard,
 		type CalculatorState,
 		type CalculsLine,
 		type StateStorage
@@ -66,6 +69,11 @@
 	function addCalculsLine(line: CalculsLine, ans: string | null) {
 		if (preset === null) return;
 		update(addLine(calculator, preset, line, ans));
+	}
+
+	function changeHasard(settings: HasardSettings) {
+		if (preset === null) return;
+		update(setHasard(calculator, preset, settings));
 	}
 
 	function clear() {
@@ -151,6 +159,9 @@
 					</li>
 				{/each}
 			</ul>
+		{:else if current.app === 'hasard'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<HasardApp settings={current.hasard ?? DEFAULT_HASARD} onsettings={changeHasard} />
 		{:else if engine === null}
 			<p class="py-6 text-center text-muted-foreground">Chargement…</p>
 		{:else}

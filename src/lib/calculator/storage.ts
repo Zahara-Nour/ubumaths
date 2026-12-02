@@ -18,6 +18,13 @@
 import { z } from 'zod';
 import { isSafeLatex } from '#lib/atelier/safe-latex.ts';
 import { PRESET_APPS, PRESETS, type AppId, type Preset } from './presets';
+import {
+	EXPERIMENTS,
+	MAX_FIELD_LENGTH,
+	MAX_URN_COLORS,
+	type Experiment,
+	type HasardSettings
+} from './hasard';
 
 // Types
 
@@ -46,6 +53,8 @@ export interface PresetCalculator {
 	/** De la plus ancienne à la plus récente */
 	readonly lines: readonly CalculsLine[];
 	readonly ans: string | null;
+	/** Les réglages de Hasard (K4), tels que tapés ; absents : ceux de départ */
+	readonly hasard?: HasardSettings;
 }
 
 export interface CalculatorState {
@@ -97,6 +106,17 @@ const linesSchema = z.array(z.unknown()).transform((lines) =>
 		.flatMap((parsed) => (parsed.success ? [parsed.data as CalculsLine] : []))
 );
 
+/** Des textes courts, affichés en texte (jamais en `{@html}`) : bornés, sans plus. */
+const field = z.string().max(MAX_FIELD_LENGTH);
+
+const hasardSchema = z.strictObject({
+	low: field,
+	high: field,
+	experiment: z.enum(EXPERIMENTS as [Experiment, ...Experiment[]]),
+	repetitions: field,
+	urn: z.array(z.strictObject({ name: field, count: field })).max(MAX_URN_COLORS)
+});
+
 function calculatorSchema(preset: Preset) {
 	return z.object({
 		app: z
@@ -104,7 +124,9 @@ function calculatorSchema(preset: Preset) {
 			.nullable()
 			.catch(null),
 		lines: linesSchema,
-		ans: formula.nullable().catch(null)
+		ans: formula.nullable().catch(null),
+		// Abîmés : ceux de départ, le reste de l'état est gardé
+		hasard: hasardSchema.optional().catch(undefined)
 	});
 }
 
@@ -179,4 +201,13 @@ export function openApp(
 	app: AppId | null
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, app }));
+}
+
+/** Les réglages de Hasard (K4), à rouvrir tels quels. */
+export function setHasard(
+	state: CalculatorState,
+	preset: Preset,
+	hasard: HasardSettings
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, hasard }));
 }

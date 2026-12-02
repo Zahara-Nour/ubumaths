@@ -5,17 +5,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, K4 écrite, pas encore commitée (sauf ce journal)._
+_Mis à jour le 2026-12-02, K4 commitée, revue corrigée, PR à ouvrir._
 
-- **État** : K0 à K3 et #3615 mergées. **K4 (Hasard) écrite** dans `ubumaths-wt-calculatrice-k4`
-  (branche `feat/calculatrice-k4`), code NON commité (fichiers modifiés / non suivis du worktree,
-  ne rien supprimer) ; tests verts, `check:incremental` 0 erreur, vue à l'écran (§ « K4 — écriture »).
-  Revue `code-reviewer` faite.
-- **Prochaine action** : corriger la revue — BLOQUANT `hasard.ts` `readWholeNumber` : espace fine
-  littérale dans la regex (lint `no-irregular-whitespace`) → `/\s/g` ; mineurs : `≈ 0` pour une
-  fréquence non nulle (< 0,0001), `aria-live` trop large (tableau, liste des tirages), `h3` sans
-  `h2` dans le panneau de question, `new Array().fill` (unicorn), graduation de bord de l'Atelier à
-  voir. Puis `lint:fast`, commit, PR, `pr:merger`. Ensuite K5 (tracé) ; téléphone à l'horizontale.
+- **État** : K0 à K3 et #3615 mergées. **K4 (Hasard)** commitée sur `feat/calculatrice-k4`,
+  revue corrigée (§ « K4 — corrigés de la revue ») ; PR ouverte puis `pr:merger`.
+- **Prochaine action** : si la PR K4 n'est pas mergée, la suivre ; sinon K5 (tracé), puis le
+  téléphone à l'horizontale.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
   barre repliée de K3) ; avis sur les choix K4 faits sans question (fréquences décimales, pas %).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
@@ -881,3 +876,15 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
 
 **Déjà dans Chiphre** : le simulateur Upsilon (`/upsilon`, `iframe`) ; les guides calculatrices
 (NumWorks pilote, masqués en prod) ; le simulateur NumWorks compilé (`extern/numworks-epsilon`).
+
+### K4 — corrigés de la revue (2026-12-02)
+
+- Bloquant : `readWholeNumber` lisait les espaces par une classe avec une espace fine littérale
+  (`no-irregular-whitespace`) → `/\s/g`, qui couvre l'espace fine insécable.
+- Fréquence non nulle sous 0,00005 : `< 0,0001` au lieu de `≈ 0` (3 tests de plus).
+- `aria-live` : retiré du tableau et de la liste des tirages ; deux zones cachées et courtes (le
+  dernier tirage, relu par `{#key}` même s'il est égal ; « Simulation faite : … »).
+- Panneau de question : `h2` caché « Hasard » avant les `h3` de `HasardApp`.
+- `new Array(n).fill` → `Array.from` (unicorn) dans `hasard.ts`.
+- Graduation du bord droit vue dans l'Atelier (`.fréquence L M 1000`, Chromium) : « 1000 » tient
+  dans le cadre, alignée à droite ; aucune erreur de console.

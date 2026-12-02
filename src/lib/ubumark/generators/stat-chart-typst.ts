@@ -601,16 +601,20 @@ function meanTypst(scene: MeanScene, size: CourbeSize): string {
 	const Y = (y: number) => fmt(((y - scene.yMin) / (scene.yMax - scene.yMin || 1)) * H);
 	const color = TYPST_COLORS[scene.color];
 	const path = scene.points.map((p) => `(${X(p.x)}, ${Y(p.y)})`).join(', ');
-	const reference = Y(scene.reference.value);
+	const reference = scene.reference === undefined ? null : Y(scene.reference.value);
 	const lines = [
 		'  import cetz.draw: *',
 		'  // graduations',
 		...valueTicks(scene.ticks, W, Y),
 		'  // courbe',
 		`  line(${path}, stroke: (paint: ${color}, thickness: 1pt, join: "round"))`,
-		'  // espérance',
-		`  line((0, ${reference}), (${fmt(W)}, ${reference}), stroke: (paint: luma(90), thickness: 0.6pt, dash: "dashed"))`,
-		`  content((${fmt(W)}, ${reference}), anchor: "south-east", text(size: 6.5pt)${textContent(scene.reference.label)})`,
+		...(scene.reference === undefined || reference === null
+			? []
+			: [
+					'  // espérance',
+					`  line((0, ${reference}), (${fmt(W)}, ${reference}), stroke: (paint: luma(90), thickness: 0.6pt, dash: "dashed"))`,
+					`  content((${fmt(W)}, ${reference}), anchor: "south-east", text(size: 6.5pt)${textContent(scene.reference.label)})`
+				]),
 		...boundLabels(scene.xTicks, X),
 		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)
 	];

@@ -12,10 +12,12 @@ import {
 	loadState,
 	MAX_LINES,
 	saveState,
+	setHasard,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
 	type CalculatorState
 } from '../storage';
+import { DEFAULT_HASARD } from '../hasard';
 
 class MemoryStorage {
 	readonly items = new Map<string, string>();
@@ -136,5 +138,58 @@ describe('K1-L4 — stockage refusé, plein ou abîmé', () => {
 			})
 		);
 		expect(loadState(storage).calculators.college.lines).toHaveLength(MAX_LINES);
+	});
+});
+
+describe('K4 — les réglages de Hasard rouvrent tels que tapés', () => {
+	const typed = {
+		low: '−5',
+		high: '12',
+		experiment: 'urn' as const,
+		repetitions: '2,5',
+		urn: [
+			{ name: 'verte', count: '4' },
+			{ name: '', count: '' }
+		]
+	};
+
+	it('rangés puis relus à l’identique, même faux (le refus se dira à la simulation)', () => {
+		const storage = new MemoryStorage();
+		const state = setHasard({ ...emptyState(), preset: 'college' }, 'college', typed);
+		saveState(state, storage);
+		expect(loadState(storage).calculators.college.hasard).toEqual(typed);
+	});
+
+	it('un état sans réglages de Hasard (avant K4) se relit', () => {
+		const storage = new MemoryStorage();
+		const state = addLine({ ...emptyState(), preset: 'college' }, 'college', line(1), '2');
+		saveState(state, storage);
+		expect(loadState(storage)).toEqual(state);
+	});
+
+	it('réglages abîmés : écartés, le reste de l’état revient', () => {
+		const storage = new MemoryStorage();
+		const state = addLine({ ...emptyState(), preset: 'college' }, 'college', line(1), '2');
+		const stored = JSON.parse(JSON.stringify(state));
+		stored.calculators.college.hasard = {
+			...DEFAULT_HASARD,
+			repetitions: 'x'.repeat(500),
+			experiment: 'roulette'
+		};
+		storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(stored));
+		const loaded = loadState(storage);
+		expect(loaded.calculators.college.hasard).toBeUndefined();
+		expect(loaded.calculators.college.lines).toHaveLength(1);
+	});
+
+	it('trop de couleurs : écartés', () => {
+		const storage = new MemoryStorage();
+		const urn = Array.from({ length: 9 }, (_, k) => ({ name: `c${k}`, count: '1' }));
+		const state = setHasard({ ...emptyState(), preset: 'college' }, 'college', {
+			...DEFAULT_HASARD,
+			urn
+		});
+		saveState(state, storage);
+		expect(loadState(storage).calculators.college.hasard).toBeUndefined();
 	});
 });

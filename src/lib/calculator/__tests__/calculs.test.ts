@@ -189,9 +189,15 @@ describe('K1-L1 — commande d’une application absente', () => {
 		);
 	});
 
-	it('stats, simuler → même refus', () => {
+	it('stats → même refus ; simuler au lycée → même refus', () => {
 		expect(shown(run('\\text{stats}\\,1;2;3', 'lycee'))).toMatch(/pas dans cette calculatrice/);
-		expect(shown(run('\\text{simuler}\\,10', 'college'))).toMatch(/pas dans cette calculatrice/);
+		expect(shown(run('\\text{simuler}\\,10', 'lycee'))).toMatch(/pas dans cette calculatrice/);
+	});
+
+	it('K4 : simuler au collège → l’application Hasard, sans passer par le registre', () => {
+		expect(shown(run('\\text{simuler}\\,10', 'college'))).toBe(
+			'REFUS Les simulations se font dans l’application Hasard.'
+		);
 	});
 
 	it('au collège, dériver et limite → même refus (lycée seulement, décision 22 révisée)', () => {

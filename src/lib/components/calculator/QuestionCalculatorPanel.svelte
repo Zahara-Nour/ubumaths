@@ -50,6 +50,8 @@
 	import X from '@lucide/svelte/icons/x';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import CalculsApp from './CalculsApp.svelte';
+	import HasardApp from './HasardApp.svelte';
+	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
 	import {
@@ -108,6 +110,7 @@
 	let engine = $state<CalculsEngine | null>(null);
 	let lines = $state<CalculsLine[]>([]);
 	let ans = $state<string | null>(null);
+	let hasard = $state<HasardSettings>(DEFAULT_HASARD);
 	// Une seule application : ouverte directement, sans accueil (décision 9)
 	// svelte-ignore state_referenced_locally
 	let app = $state<AppId | null>(apps.length === 1 ? apps[0] : null);
@@ -260,6 +263,9 @@
 				</li>
 			{/each}
 		</ul>
+	{:else if app === 'hasard'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<HasardApp settings={hasard} onsettings={(next) => (hasard = next)} />
 	{:else if engine === null}
 		<p class="py-6 text-center text-muted-foreground">Chargement…</p>
 	{:else}
