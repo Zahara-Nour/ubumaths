@@ -68,9 +68,10 @@
 		document.querySelector<HTMLElement>('.calculatrice-saisie math-field')?.focus();
 	}
 
-	// La dernière ligne reste visible
+	// La dernière ligne reste visible ; lue par la DERNIÈRE ligne, pas la longueur,
+	// qui ne bouge plus une fois les 100 lignes atteintes (revue de K1)
 	$effect(() => {
-		void lines.length;
+		void lines.at(-1);
 		tick().then(() => {
 			historyElement?.lastElementChild?.scrollIntoView({ block: 'nearest' });
 		});

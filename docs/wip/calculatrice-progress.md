@@ -5,21 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, pendant K1 (branche `feat/calculatrice-k1`, pas encore poussée)._
+_Mis à jour le 2026-12-02, K1 revue et corrigée, PR en cours d'ouverture._
 
-- **État** : K1 écrite et commitée dans le worktree (logique `src/lib/calculator/`, écran
-  `src/lib/components/calculator/`, page PROVISOIRE `/nouvelle-calculatrice`, 404 hors dev) ;
-  tests verts (57 + 2), `check:incremental` 0, `types:cliquet`, `lint:fast`, garde de doc verts ;
-  vu à l'écran ordinateur + iPhone. Détail : § « K1 — écriture ».
-- **Prochaine action** : la revue `code-reviewer` (Sonnet) a été lancée avant le `/clear` ; son
-  rapport est perdu → la RELANCER sur `git diff origin/main...HEAD`, corriger, puis pousser,
-  ouvrir la PR (`Doc-reportée:` inutile, garde verte) et `pnpm pr:merger <n>`.
+- **État** : K1 écrite, revue (`code-reviewer` Sonnet, 3 constats corrigés, le reste noté au
+  § « K1 — écriture »), tests verts (58 + 2), `check:incremental` 0. Page PROVISOIRE
+  `/nouvelle-calculatrice`, 404 hors dev.
+- **Prochaine action** : la PR de `feat/calculatrice-k1` (voir `gh pr list --search
+"head:feat/calculatrice-k1"`) : CI, `pnpm pr:merger <n>` ; puis K2 (clavier et téléphone),
+  worktree neuf depuis `origin/main`.
 - **En attente de David** : Q9 (adresse `/calculatrice` prise par la page NumWorks), Q10 (lettres
-  au collège), écart `tan(90)` en degrés à inscrire ? Q8 étendue aux cos / sin / tan directs en
-  degrés, à confirmer. Rien de cela ne bloque la PR K1.
-- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Le clavier
-  du téléphone est encore celui de l'Atelier (K2). Pour K7 : fonction de l'utilisateur en
-  radians même en DEG.
+  et unités au collège), Q11 (un refus vide la saisie), écart `tan(90)` en degrés à inscrire ?,
+  Q8 étendue aux cos / sin / tan directs en degrés à confirmer. Rien ne bloque la PR K1.
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Clavier du
+  téléphone encore celui de l'Atelier (K2). Pour K7 : fonction de l'utilisateur en radians même
+  en DEG.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k1` · `feat/calculatrice-k1`.
 
 ---
@@ -611,6 +610,16 @@ rad`) ; `cot`, `sec` en degrés ; un commentaire.
   clavier de l'Atelier (onglets Calcul / Commandes, touche `log` qui sera refusée) : K2 le
   remplace. `Ans` s'écrit en italique comme un produit A·n·s (touche `Ans` en K2).
 
+- **Revue `code-reviewer` (Sonnet)** : 7 constats, aucun bloquant. Corrigés : `Ans` garde la
+  pleine précision dès que l'exacte a une fonction trigonométrique, EN RADIANS AUSSI (`sin(1)` en
+  RAD puis bascule en DEG relisait sin(1°)) ; défilement de l'historique bloqué à 100 lignes ;
+  majuscules des refus (« Ln n'est pas… »). Laissés : `√(−1)` répondu sans refus (le registre
+  répond, D1, écart V168) ; lettres et unités au collège (Q10 ; `5 km + 300 m` y donne
+  `5 k m + 300 m`) ; un refus vide le champ (Q11) ; `\unit{…}` et `\placeholder{}` hors de la
+  liste blanche `isSafeLatex` : une ligne avec unité tomberait du stockage (pas atteint en K1, à
+  voir quand les unités viendront) ; « Quelle calculatrice ? » clignote au rechargement avant la
+  lecture du stockage (détail).
+
 **Questions à David (K1)**
 
 - **Q9 — L'adresse `/calculatrice` est prise.** Une page `(protected)/calculatrice` existe, en
@@ -627,6 +636,10 @@ rad`) ; `cot`, `sec` en degrés ; un commentaire.
   l'instant, sans décision.
 - **Écart vu** : en degrés, `tan(90)` est répondu `tan(π/2)` au lieu d'être refusé (K0-E1
   l'attendait refusé), comme `√(−1)` (V168). L'inscrire au registre des écarts ?
+- **Q11 — Un refus vide la saisie.** `+3` refusé : la ligne part dans l'historique avec son
+  refus et le champ se vide ; l'élève la reprend en touchant la ligne ou par ↑. (a) Garder la
+  saisie dans le champ après un refus, le refus affiché dessous — reco, on corrige sans retaper ;
+  (b) comme aujourd'hui.
 
 ## Choix à faire (un par un, avec David)
 

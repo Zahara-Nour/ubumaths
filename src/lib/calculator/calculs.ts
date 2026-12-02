@@ -174,7 +174,7 @@ function writingRefusal(text: string, preset: Preset): string | null {
 	const missing = COLLEGE_ONLY_NOT.find(({ pattern }) => pattern.test(text));
 	return missing === undefined
 		? null
-		: `${missing.name === 'e' ? 'Le nombre e' : missing.name.charAt(0).toUpperCase() + missing.name.slice(1)} n’est pas dans la calculatrice du collège.`;
+		: `${missing.name === 'e' ? 'Le nombre e' : missing.name} n’est pas dans la calculatrice du collège.`;
 }
 
 /**
@@ -206,18 +206,15 @@ function dressed(
 
 /**
  * Ce que devient `Ans` après une ligne de calcul : la réponse exacte, ou la
- * pleine précision quand l'exacte ne se relit pas telle quelle (en degrés,
- * `\cos\left(\dfrac{37\pi}{180}\right)` serait relu en degrés une seconde fois).
+ * pleine précision quand l'exacte garde une fonction trigonométrique. Elle
+ * serait relue dans l'unité du MOMENT : `\cos\left(\dfrac{37\pi}{180}\right)`
+ * relu en degrés une seconde fois, ou `\sin(1)` calculé en RAD puis relu en
+ * DEG après la bascule (revue de K1).
  */
-function nextAns(
-	result: ReplExecutionResult,
-	angleUnit: AngleUnit,
-	ans: string | null
-): string | null {
+function nextAns(result: ReplExecutionResult, ans: string | null): string | null {
 	const exact = result.answer;
-	const full = result.fullDecimal;
-	if (exact !== undefined && !(angleUnit === 'deg' && TRIGONOMETRY.test(exact))) return exact;
-	return full ?? ans;
+	if (exact !== undefined && !TRIGONOMETRY.test(exact)) return exact;
+	return result.fullDecimal ?? ans;
 }
 
 /**
@@ -290,5 +287,5 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 	if (shown.exact === undefined && shown.approx === undefined) {
 		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
 	}
-	return { kind: 'answer', ...shown, ans: nextAns(result, angleUnit, ans), ...note };
+	return { kind: 'answer', ...shown, ans: nextAns(result, ans), ...note };
 }

@@ -143,6 +143,13 @@ describe('K1-N5 — Ans, et pas d’Ans implicite', () => {
 		expect(shown(run('-3+1', 'college'))).toBe('-2');
 	});
 
+	it('en radians aussi : Ans ne garde pas sin(1), relu en degrés après la bascule', () => {
+		const outcome = run('\\sin(1)', 'lycee', { angleUnit: 'rad' });
+		const ans = outcome.kind === 'answer' ? outcome.ans : null;
+		expect(ans).toMatch(/^0\{,\}84147098/);
+		expect(shown(run('Ans', 'lycee', { angleUnit: 'deg', ans }))).toMatch(/^0\{,\}84147098/);
+	});
+
 	it('en degrés, une réponse qui garde un cosinus donne son approchée à Ans', () => {
 		const outcome = run('\\cos(37)', 'college');
 		expect(outcome.kind === 'answer' && outcome.exact).toBeUndefined();
