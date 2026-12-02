@@ -187,6 +187,32 @@ describe('C6-E1 — les commandes refusent hors de l’ensemble', () => {
 	});
 });
 
+describe('C6-E1, C6-L1 — .limite et l’ensemble', () => {
+	it.each([
+		[
+			'.limite f en -inf',
+			"REFUS: f n'est pas définie au voisinage de -inf : son ensemble de définition est [0 ; +∞[."
+		],
+		['.limite f en -3', OUTSIDE('-3')],
+		[
+			'.limite h en 0 à gauche',
+			"REFUS: h n'est pas définie à gauche de 0 : son ensemble de définition est ]0 ; +∞[."
+		],
+		['.limite f(x) + 1 en -3', OUTSIDE('-3')]
+	])('%s', (line, refusal) => {
+		expect(inAtelier(SUR, line)).toBe(refusal);
+		expect(inRegistry(SUR, line)).toBe(refusal);
+	});
+	it('un bord se prend du côté intérieur', () => {
+		expect(inAtelier(SUR, '.limite h en 0')).toBe('lim x→0+ h(x) = +∞');
+		expect(inRegistry(SUR, '.limite h en 0')).toContain('= +∞');
+		expect(inRegistry(SUR, '.limite h en 0')).toContain('0+');
+		expect(inRegistry(SUR, '.limite f en 0')).toContain('= 0');
+		expect(inRegistry(SUR, '.limite f en +inf')).toContain('= +∞');
+		expect(inRegistry(SUR, '.limite p en -inf')).toContain('= -∞');
+	});
+});
+
 describe('C6-N3 — .domaine', () => {
 	it('la phrase de l’ensemble choisi, hérité', () => {
 		const chosen =

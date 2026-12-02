@@ -33,6 +33,8 @@ import { exactValueToShow } from '../../eval/exact-value';
 import { evaluate } from '../../eval';
 import { getVariables, substitute } from '../../eval/substitute';
 import { hideIndexedNames } from '../../common/indexed-names';
+import { evaluateNodeToApproximatedNumber } from '../../eval/evaluate';
+import { pointTextOf, type LimitPoint } from './limit-answer';
 import { parse } from './pipeline';
 import { createEvalState } from './eval-state';
 
@@ -396,6 +398,52 @@ export function segmentRefusal(
 /** Une valeur tapée dans une commande, à l'écran : `\pi` (relu ainsi par Calcul) redevient π. */
 function shownWritten(written: string): string {
 	return written.trim().replace(/\\pi(?![A-Za-z])/g, 'π');
+}
+
+/**
+ * Le point est-il au bord ou dans l'ensemble choisi ? Le côté, s'il n'est
+ * pas tapé, devient le côté intérieur d'un bord (`.limit`, I4) (`en 0` sur [0 ; +∞[ → 0⁺) ;
+ * un côté tapé hors de l'ensemble, un point loin de lui : refus.
+ */
+export function sideWithinSet(
+	cited: { readonly domain: Domain; readonly name: string },
+	point: LimitPoint,
+	side: 'left' | 'right' | null,
+	pointText: string
+): { ok: true; side: 'left' | 'right' | null } | { ok: false; message: string } {
+	const set = intervalText(cited.domain);
+	if (point.kind === 'infinite') {
+		// Un grand nombre du bon signe : un ensemble borné de ce côté ne le contient pas
+		const far = point.sign === 'positive' ? 1e12 : -1e12;
+		return containsValue(cited.domain, far)
+			? { ok: true, side }
+			: {
+					ok: false,
+					message: `${cited.name} n'est pas définie au voisinage de ${pointText} : son ensemble de définition est ${set}.`
+				};
+	}
+	let at: number;
+	try {
+		at = evaluateNodeToApproximatedNumber(point.node);
+	} catch {
+		return { ok: true, side };
+	}
+	const step = 1e-9 * Math.max(1, Math.abs(at));
+	const leftIn = containsValue(cited.domain, at - step);
+	const rightIn = containsValue(cited.domain, at + step);
+	const shown = pointTextOf(point, null);
+	if (!leftIn && !rightIn) {
+		return { ok: false, message: outsideIntervalMessage(cited.name, shown, cited.domain) };
+	}
+	if ((side === 'left' && !leftIn) || (side === 'right' && !rightIn)) {
+		const where = side === 'left' ? 'à gauche' : 'à droite';
+		return {
+			ok: false,
+			message: `${cited.name} n'est pas définie ${where} de ${shown} : son ensemble de définition est ${set}.`
+		};
+	}
+	if (side !== null || (leftIn && rightIn)) return { ok: true, side };
+	return { ok: true, side: leftIn ? 'left' : 'right' };
 }
 
 /** `.domaine f`, `.domaine f(x)`, `.domaine f'` : le nom visé. */

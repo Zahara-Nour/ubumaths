@@ -32,7 +32,7 @@ import { VALUE_AWAITED, derivativeOf, hasPieces, indexedTermsAsCalls } from './c
 import { recurrenceInCommandMessage } from './session-sequences';
 import { dependsOnMessage } from './parameter-refusal';
 import { namesTheFunction, typedFunctionName } from './derivative-name';
-import { splitLimitLine } from './limit-answer';
+import { readLimitPoint, splitLimitLine } from './limit-answer';
 import {
 	guessedVariable,
 	isKeywordCommand,
@@ -54,6 +54,7 @@ import {
 	intervalText,
 	segmentOutsideRefusal,
 	setLookupOf,
+	sideWithinSet,
 	valueOutsideRefusal,
 	type CitedSet,
 	type ComposedCondition,
@@ -499,6 +500,53 @@ function posedValuesIn(text: string, context: CalculationContext): string {
 	return result;
 }
 
+/**
+ * `.limite` et l'ensemble des fonctions citées : le refus, ou le côté intérieur à
+ * ajouter au point (` à droite`) quand il est au bord et qu'aucun côté n'est tapé.
+ * `null` : aucune fonction citée n'a d'ensemble, ou le point ne se lit pas (la
+ * commande le dira).
+ */
+function limitWithinSets(
+	line: { readonly expression: string; readonly point: string },
+	bare: ReturnType<typeof typedFunctionName>,
+	context: CalculationContext
+):
+	| { readonly ok: true; readonly side: string | null }
+	| { readonly ok: false; readonly message: string }
+	| null {
+	const lookup = setLookupOf(context);
+	const reading = readLimitPoint(line.point, (text) => posedValuesIn(text, context));
+	if (!reading.ok) return null;
+	// Une fonction citée seule (`f`, `f'`, `f(t)` dans sa lettre) : son ensemble ; sinon
+	// celui des fonctions de l'expression, une composée non affine refusée
+	const letter =
+		reading.value.variable ??
+		(bare === null ? null : (context.letters?.get(bare.name) ?? INTERNAL_LETTER)) ??
+		guessedLetter(line.expression, context);
+	const alone =
+		bare !== null &&
+		context.names.get(bare.name) === 'function' &&
+		(bare.argument === undefined || bare.argument.trim() === letter);
+	let cited: CitedSet | null;
+	if (alone && bare !== null) {
+		const domain = lookup.domainOf(bare.name);
+		const primes = bare.order === 0 ? '' : '′'.repeat(bare.order);
+		cited =
+			domain === null
+				? null
+				: { kind: 'restricted', domain, name: `${bare.name}${primes}`, conditions: [] };
+	} else {
+		cited = citedSet(lookup, line.expression, letter);
+	}
+	if (cited === null) return null;
+	if (cited.kind === 'composed') return { ok: false, message: composedMessage(cited) };
+	const { point, side } = reading.value;
+	const guarded = sideWithinSet(cited, point, side, reading.pointText);
+	if (!guarded.ok) return guarded;
+	if (side !== null || guarded.side === null) return { ok: true, side: null };
+	return { ok: true, side: guarded.side === 'left' ? ' à gauche' : ' à droite' };
+}
+
 /** `.limite EXPR en POINT` : l'expression et le point, chacun remplacé. */
 function limitArgument(typed: string, context: CalculationContext): ContextArgument {
 	const unchanged: ContextArgument = {
@@ -529,7 +577,12 @@ function limitArgument(typed: string, context: CalculationContext): ContextArgum
 	// Une fonction ou une suite citée seule garde son nom : la commande la lit elle-même (L6)
 	const bare = typedFunctionName(line.expression);
 	const kept = bare !== null && bare.order === 0 && context.names.has(bare.name);
-	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}` };
+	// I4 : l'ensemble choisi des fonctions citées — un point hors de l'ensemble, un côté
+	// qui en sort se refusent ; un bord se prend du côté intérieur (PR C6a)
+	const guarded = context.sets === undefined ? null : limitWithinSets(line, bare, context);
+	if (guarded !== null && !guarded.ok) return refusal(guarded.message);
+	const inner = guarded === null || guarded.side === null ? '' : guarded.side;
+	return { ...unchanged, text: `${kept ? line.expression : expression} en ${point}${inner}` };
 }
 
 /**
