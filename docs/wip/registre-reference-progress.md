@@ -32,6 +32,11 @@ _Mis à jour le 2026-12-02, après #3613 (C5)._
   « calc » le même jour** (message entre sessions) : une ligne `u(n+1) = …` est rendue par la
   porte du registre comme une définition, `u(0) = 3` comme `firstTerm` ; l'écriture des réponses
   de `.résoudre` n'a pas changé.
+- **Inscrits le 2026-12-02 (« je te suis »), hors de ce chantier (lots d'écarts)** : **V176**
+  (suite explicite réglée au rang 3, `u(1)` répond 3) ; **V177** (`u = 3` sur une récurrence
+  change sa relation sans rien dire). **À sonder à l'ouverture du worktree de C6** :
+  `.résoudre u(n) > π` répond « tous les rangs » — faux si `u(n) = 2n+1` ; l'inscrire si c'est
+  faux. Laissés, dits à David : le reste des deux listes de la section « PR C5 — suites ».
 - **État après C5** : le contexte porte `recurrences` et `firstRanks` ; le registre itère les
   termes, refuse une récurrence dans une commande (`recurrenceRefusalIn`), lit le premier rang ;
   UNE lecture d'une récurrence (`readDefinitionLine`, `storeFirstTerm`). Reste dans `calcul.ts` :
