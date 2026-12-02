@@ -3085,6 +3085,22 @@
 		{
 			"code": "2-479",
 			"grade": "T_COMP"
+		},
+		{
+			"code": "1SPE-340",
+			"grade": "T_COMP"
+		},
+		{
+			"code": "4-049",
+			"grade": "T_COMP"
+		},
+		{
+			"code": "2-390",
+			"grade": "T_COMP"
+		},
+		{
+			"code": "2-383",
+			"grade": "T_COMP"
 		}
 	]
 }

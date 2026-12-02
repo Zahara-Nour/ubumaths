@@ -750,7 +750,22 @@ la ligne est coupée au bord (avertissement). La courbe se **lit** : la question
 rien de plus à la correction. La description accessible donne les valeurs (`Courbe de données de 8 points :
 (6 ; 8), …`), sans quoi la question ne se lit pas au lecteur d'écran. Refusé : moins de 2 points, plus de
 `COURBE_LIMITS.dataPoints` (25), deux points de même abscisse, point mal écrit, avec `placer:` ou `tracer:`. Une
-seule série (plusieurs : plus tard, décision de David du 2026-11-08).
+seule série à gauche ; une couleur en fin de ligne (`données: … ; (20 ; 12)   vert`, `CourbeData.color`,
+`scene.dataColor`, bleu sans elle ; tout autre mot après les points est refusé).
+
+**Second axe vertical** (outil 115, chantier [outil-courbe-axes](../wip/outil-courbe-axes-progress.md), 1re
+statistiques 5-096, 5-143) — `src/lib/ubumark/__tests__/courbe/courbe-second-axe.test.ts`, `Courbe.svelte.test.ts` :
+`droite: 0 ; 1000` (fenêtre de l'axe de droite, `spec.droite`) et `données droite: (…) ; (…)` (ou `donnees droite:`,
+seconde série, `spec.donneesDroite`, rouge par défaut, `COURBE_RIGHT_DATA_COLOR`) ; titre par `axes: … ; droite = …`
+(`axisTitles.droite`). L'axe se dessine au bord droit du cadre ; ses graduations sont **en face des lignes de la
+grille de gauche** (y compris en face de y = 0 quand l'origine est visible : à gauche, le « O » y remplace le 0) (`rightAxisTicks` de `courbe-scene.ts`, correspondance affine des deux fenêtres) ; la série de droite est
+ramenée à l'échelle de gauche dans la scène (`scene.rightAxis` : couleur, graduations, lignes, disques). Chaque axe
+vertical (trait, nombres, titre) prend la couleur de sa série, à l'écran (`.courbe-axe-droite`, place en plus à
+droite du cadre) et au PDF (nombres au-delà de la flèche de l'axe des abscisses). Refusé : `droite:` sans
+`données droite:` et l'inverse, `données droite:` sans `données:`, deux séries de la même couleur, titre `droite`
+sans `droite:`, fenêtre à l'envers, graduation de droite à plus de deux décimales (`rightAxisProblem` : « ne tombent
+pas sur des nombres simples » ; ex. y de 0 à 70 de 10 en 10 et droite de 0 à 1 000). Seulement dans ` ```courbe `,
+pas dans les blocs statistiques (Q1 de la phase 0, 2026-12-02).
 
 **Repère à placer** (chantier [points-repere](../archive/wip/points-repere-progress.md), CM1-136, 5-128…) —
 `src/lib/ubumark/__tests__/courbe/courbe-placer.test.ts`, `CourbePlacer.svelte.test.ts` :
@@ -1155,6 +1170,28 @@ Danse = 7            ```                                     ```
 ```
 ````
 
+- ` ```barres ` **empilées** (outil 114, 1re statistiques 5-110, 5-137 ; phase 0 validée le
+  2026-12-02) : `couches: Loyer ; Courses ; Loisirs` (de bas en haut, 2 à 4,
+  `STAT_CHART_LIMITS.layers`) puis une ligne par barre, une valeur par couche
+  (`2021 = 600 ; 300 ; 100`) ; `couches:` avant ou après les données. Nœud : `spec.layers`
+  (`{ names, values[barre][couche] }`), `data[i].value` = total de la barre (axe, `axe:` écrit).
+  Refus situés (`checkLayers`) : nombre de valeurs ≠ nombre de couches (« 2024 : 3 nombres
+  attendus (Loyer ; Courses ; Loisirs), 2 reçus »), plusieurs nombres sans `couches:`, une seule
+  couche, pourcentages dont une barre ne fait pas 100 %, effectifs et pourcentages mélangés, avec
+  `placer:` / `axe: à choisir`, `données:`, `indicateurs:`, `afficher:`. Scène
+  (`buildStackedBarScene`) : un `SceneBar` par morceau non nul (`layer`, `base` = bas du
+  morceau), `BarScene.layers` (`SceneLayer` : nom, teinte, motif `plein` · `obliques` ·
+  `horizontales` · `croisillons`) ; couche du bas dans la teinte de `couleur:`, les autres dans
+  `LAYER_COLORS` sans doublon ; une couche à 0 n'a pas de morceau, la légende la garde.
+  `valeurs: oui` écrit chaque morceau en son milieu, jamais le total ; un morceau de moins de 12 px
+  (`LAYER_VALUE_MIN_PX`) n'écrit pas sa valeur, qui chevaucherait la voisine. Total d'une barre
+  arrondi au millionième (2,2 % + 85,9 % + 11,9 % = 100, pas 100,00000000000001 refusé par `axe:`).
+  PDF : légende dans le bloc insécable du dessin. Description accessible
+  « Diagramme en barres empilées : 2021 — Loyer 600, Courses 300, Loisirs 100 ; … ». Écran
+  (`StatChart`, `.stat-couche`, un `<pattern>` par couche hachurée, légende sous le dessin) et
+  PDF (`stackedBarsTypst`, `tiling` par couche, valeur sur pastille blanche) lisent la même
+  scène — `src/lib/ubumark/__tests__/stat-chart/barres-empilees.test.ts`, rendu
+  `StatChart.svelte.test.ts` (« barres empilées »).
 - ` ```circulaire ` en **demi-disque** (outil 88, 5-111, 5-113) : `forme: demi-disque` (défaut
   `disque`, nœud : `spec.pieShape`, absent pour le disque) — diagramme semi-circulaire, diamètre en
   bas, secteurs de gauche à droite par le haut (scène : de 270° à 450° depuis midi, `PieScene.half`),

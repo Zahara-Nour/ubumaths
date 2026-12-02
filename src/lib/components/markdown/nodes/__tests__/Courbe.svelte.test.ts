@@ -327,3 +327,53 @@ données: (6 ; 8) ; (8 ; 11) ; (10 ; 15) ; (12 ; 19) ; (14 ; 21) ; (16 ; 20) ; (
 		expect(svg!.getAttribute('aria-label')).toMatch(/^Courbe de données de 8 points : \(6 ; 8\)/);
 	});
 });
+
+describe('Courbe — second axe vertical (outil 115)', () => {
+	const DEUX_SERIES = `x: 2016 ; 2024
+y: 0 ; 50
+droite: 0 ; 1000
+grille: 1 ; 10
+axes: x = Année ; y = Abonnés (milliers) ; droite = Recettes (k€)
+données: (2016 ; 12) ; (2018 ; 20) ; (2020 ; 31) ; (2022 ; 38) ; (2024 ; 45)
+données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (2024 ; 420)`;
+
+	it('deux séries, l’axe de droite gradué et titré, de la couleur de sa série', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: `\`\`\`courbe\n${DEUX_SERIES}\n\`\`\`` }
+		});
+		const root = screen.container;
+		const left = root.querySelector<SVGPolylineElement>(
+			'polyline.courbe-donnees:not(.courbe-donnees-droite)'
+		);
+		const right = root.querySelector<SVGPolylineElement>('polyline.courbe-donnees-droite');
+		expect(left).not.toBeNull();
+		expect(right).not.toBeNull();
+		const rightColor = getComputedStyle(right!).stroke;
+		expect(rightColor).not.toBe(getComputedStyle(left!).stroke);
+		expect(root.querySelectorAll('circle.courbe-donnee-droite').length).toBe(5);
+
+		const axis = root.querySelector('g.courbe-axe-droite');
+		const labels = [...axis!.querySelectorAll('text')].map((t) => t.textContent?.trim());
+		expect(labels).toEqual(['0', '200', '400', '600', '800', '1000']);
+		expect(getComputedStyle(axis!.querySelector('line')!).stroke).toBe(rightColor);
+		// Même taille que les nombres de l'axe de gauche
+		const leftLabel = root.querySelector('g.courbe-graduations text')!;
+		expect(getComputedStyle(axis!.querySelector('text')!).fontSize).toBe(
+			getComputedStyle(leftLabel).fontSize
+		);
+
+		const title = [...root.querySelectorAll('text.courbe-titre-axe')].find(
+			(t) => t.textContent === 'Recettes (k€)'
+		);
+		expect(title).toBeDefined();
+		expect(getComputedStyle(title!).fill).toBe(rightColor);
+
+		// Les nombres de droite tiennent dans la figure
+		const svg = root.querySelector<SVGSVGElement>('svg[role="img"]')!;
+		const box = svg.getBoundingClientRect();
+		for (const t of axis!.querySelectorAll('text')) {
+			expect(t.getBoundingClientRect().right).toBeLessThanOrEqual(box.right + 0.5);
+		}
+	});
+});

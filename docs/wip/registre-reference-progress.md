@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; prochaine : étape C (phase 0 à écrire)
+status: ADR 0048 et 0049 acceptées, découpage validé ; A1 à A4 mergées (mémoire des objets : liens, états, gestes, grille, photo et restauration) ; A5 (pochette, #3578) et A6 (#3582) mergées, étape A close ; étape B mergée (#3587, #3589 : `pnpm math` sur la mémoire) ; étape C : découpage en neuf PR validé, C1 en cours
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589)._
+_Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en prod v0.127.0 et l'étape B (#3587) et ses retouches (#3589) ; découpage de l'étape C écrit le même jour._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,18 +21,22 @@ _Mis à jour le 2026-12-02, après #3582 (A6, fin de l'étape A), la mise en pro
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **étape C — le contexte de calcul**. Rien n'est découpé : créer un
-  worktree depuis `origin/main`, lire `calcul.ts` en entier (4 600 lignes), écrire le découpage
-  fin (une PR par famille, avec ses divergences) et la phase 0, puis ATTENDRE David. À garder en
-  tête : les besoins de la calculatrice (sections « Message de la session calc », septième et
-  huitième compris) ; ce que l'étape B a laissé de transitoire dans `math-terminal/session.ts`
-  (recopie `syncEngine`, `define`, sac remis en l'état) ; `docs/systeme/pnpm-math.md`.
+- **Prochaine action** : **étape C — le contexte de calcul**. Découpage fin (neuf PR, C1 à C9)
+  et phase 0 de C1 ÉCRITS le 2026-12-02, section « Étape C — découpage fin et phase 0 de C1 » en
+  fin de journal : validés par David (« je te suis »). **C1 en cours** :
+  tests rouges, le contexte passe la porte, `syncEngine` disparaît. À garder en tête : les
+  besoins de la calculatrice (sections « Message de la session calc ») ; prévenir « calc » avant
+  de changer l'écriture d'une réponse de `.résoudre`.
 - **Fait le 2026-12-02** : étape B (#3587) et ses retouches (#3589) mergées ; les deux
   vérifications à l'écran (carte de `1/n` → écart **V167** inscrit ; reste `\text{our}x=1` non
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
 - **En attente de David** : rien.
+- **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
+  NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
+  l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
+  lois et `.tabuler` sont la famille C8 de l'étape C.
 - **Tranché le 2026-12-02 (« je valide », sur les six questions de la phase 0 de B) — NE PAS
   reposer** : `a = 2` crée la valeur dans `pnpm math` ; genres lus à l'étape B = valeur,
   fonction, suite explicite ; mots `.objets`, `.supprimer f` (emporte ce qui en dépend et le
@@ -113,7 +117,8 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun après le merge des retouches ; étape C : en créer un.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-contexte`, branche
+  `refactor/registre-reference-contexte` (créés le 2026-12-02 depuis `origin/main`, aucun commit).
 
 ---
 
@@ -3600,3 +3605,124 @@ définition ; le build de prod non lancé pour `import.meta.env?.DEV`.
   le champ est vide, aucun reste `\text{our}x=1`. Vu sous Playwright seulement : oublié.
 - Rangement signalé par `pnpm pr:merger 3587` (« Cannot fast-forward your working tree ») : le
   dépôt principal est propre et à jour après coup (`git status -sb`), rien à récupérer.
+
+## Étape C — découpage fin et phase 0 de C1 (2026-12-02, VALIDÉS par David : « je te suis »)
+
+Go de David (« go »). Worktree `ubumaths-wt-registre-reference-contexte`, branche
+`refactor/registre-reference-contexte`.
+
+### Lu
+
+`atelier/calcul.ts` en entier (4 603 lignes) ; la porte et la conduite d'une ligne du registre
+(`web-repl-engine.ts` : `execute`, `executeTyped`, `executeInput`, `executeCommand`,
+`executeSequenceLine`, `typedDefinition`) ; `eval-state.ts`, `session-values.ts`,
+`session-functions.ts` ; `atelier/engine.ts` (`syncEngine`) ; `math-terminal/session.ts` ;
+ADR 0048 et 0049 ; les messages de la session « calc ».
+
+### Ce que `calcul.ts` fait aujourd'hui autour du registre
+
+Pour une ligne tapée, `computeInput` fait dans l'ordre : (1) des refus de lecture ; (2) **lit
+lui-même les lignes qui définissent** (`defineObject`, `defineCurve`, `definePoint`,
+`constructionLine`, récurrence, premier terme) ; (3) **remplace lui-même** dans le texte ce que le
+registre ne connaît pas — termes d'une récurrence, `u_3`, mesures (`AM`), fonctions à paramètre,
+`f'`, `f⁻¹` ; (4) refuse d'après l'état des objets (en erreur, en attente, hors de l'ensemble
+« sur », liste ou point cité) ; (5) recopie les objets prêts dans le sac (`syncEngine`) et appelle
+le registre ; (6) habille la réponse (étapes, bouton ≈, cartes `f′`, tracé d'office, réglage du
+domaine). Pour une commande, `runEngineCommand` ajoute `substituteNames` (les noms remplacés par
+leur formule, partie par partie), la lettre de la fonction (`f(t)`), l'ensemble « sur » passé par
+`dans`, et les rangs d'une suite (`startsAt`).
+
+Trois lectures d'une ligne qui définit existent : celle-ci, celle du registre
+(`typedDefinition`, `executeSequenceLine`, `:=`) et la version courte de `pnpm math` (`define`).
+
+État caché du registre, à faire disparaître : valeurs, fonctions, récurrences (le sac), le mode
+exact / décimal, la dernière expression (`.arbre` nu), la dernière grandeur (`.convertir m`).
+Hors du registre mais du même genre : la loi retenue d'une variable aléatoire (`#laws`, dans la
+classe `Atelier`).
+
+### Principe de la transition
+
+- Le **contexte de calcul** est fabriqué par la mémoire et donné à chaque appel. Il **grossit PR
+  par PR** : à chaque famille, le registre apprend à lire dans le contexte ce que l'Atelier
+  remplaçait à la main, et ce remplacement sort de `calcul.ts`. L'Atelier marche à chaque PR.
+- La **conduite d'une ligne** (définir → geste de la mémoire ; sinon calculer) devient un module
+  commun sans écran, à côté de la mémoire (ADR 0048 : « elle appelle le calcul »). L'Atelier,
+  `pnpm math` et la calculatrice l'appellent ; `calcul.ts` ne garde que l'habillage (étapes,
+  cartes, tracés, réglage du domaine, « Garder », boutons).
+- L'ancien sac reste pour les appels SANS contexte (corpus du registre, `/dev/saisie-naturelle`)
+  jusqu'à la dernière PR, qui le retire.
+- Règle par défaut : la réponse de l'Atelier fait foi. Chaque PR a sa phase 0, avec ses
+  divergences mesurées par une sonde ; seules celles que la règle ne tranche pas deviennent une
+  question.
+
+### Les PR (une PR = une session)
+
+| PR     | Famille                                                                                             | Ce qui sort de `calcul.ts` / du registre                                                                                                    | Divergences connues                                                                           |
+| ------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **C1** | Le contexte passe la porte, contenu identique à la recopie d'aujourd'hui                            | `syncEngine` ; le sac remis en l'état de `pnpm math`                                                                                        | `b <- 5`, `a := 2` dans l'Atelier (V166)                                                      |
+| **C2** | Une seule lecture d'une ligne qui définit : le registre répond « ceci définit f », la mémoire range | `defineObject` et ses voisines ; `define` de `pnpm math` ; `typedDefinition` / `:=` du registre                                             | `a = 2` (réglé : crée) ; `a(n) = 3` sur une valeur `a` ; `f(x,y) = …`                         |
+| **C3** | Valeurs et fonctions sur une ligne de calcul : `f(2)`, `a+1`, `f'(2)`, fonction à paramètre         | `parameterizedLine`, `expandedCalls`, `expandInput` côté ligne                                                                              | V165 (`f(3)` avec `f(x) = a x`) ; `f(2) = 4` à paramètre                                      |
+| **C4** | Valeurs et fonctions dans les commandes, et les boutons des cartes                                  | `substituteNames`, `replaceCalls`, `substituteArguments`, la lettre `f(t)`, les refus « en erreur » / « en attente »                        | `.variations f` à paramètre ; `.dériver a^2 pour a` ; `.résoudre u_n = 11`                    |
+| **C5** | Suites : rang de départ, premier terme, termes d'une récurrence, `u_3`                              | `recurrenceTermsIn`, `indexedTermsAsCalls`, `startsAt` ; leurs doublons du registre                                                         | carte au rang 3 ; premier terme `3/2`                                                         |
+| **C6** | « sur », fonctions par morceaux, réciproque                                                         | les appels à `interval.ts`, `piecewise-*`, `reciprocal*` depuis `calcul.ts`                                                                 | tout ce que le registre refuse aujourd'hui (« sur n'est pas encore lu ici »)                  |
+| **C7** | La figure et la grille dans une ligne : `AM`, `A`, `(AB)`, `.stats L`, `L : M`                      | `measuredText`, `figureLine`, `constructionLine`, `withListsByRow` passent dans la conduite commune                                         | aucune attendue (le registre ne les lit pas)                                                  |
+| **C8** | Statistiques, lois, `.tabuler`, `.relever`, simulations (indispensables à la calculatrice)          | `SIMULATIONS` : elles reçoivent la mémoire, plus l'`Atelier` ; la loi retenue                                                               | phase 0 propre, avec les besoins de « calc » (valeurs + effectifs, binomiale, deux variables) |
+| **C9** | Le dernier état caché, et la clôture                                                                | mode, dernière expression, dernière grandeur ; le sac ; `.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'` ; gardes ; doc versée | `.convertir m` après une grandeur                                                             |
+
+Après C7, `pnpm math` lit les six genres sans code propre : c'est l'essentiel de l'étape D.
+À chaque PR qui touche l'écriture d'une réponse de `.résoudre` : prévenir la session « calc ».
+
+### Phase 0 de C1 — le contexte passe la porte
+
+Ce qui est construit : la mémoire fabrique le contexte (`contexte de calcul`, ADR 0048) avec ce
+que `syncEngine` recopie aujourd'hui — les valeurs, les fonctions et les suites explicites
+PRÊTES, `f'` et `f⁻¹` déjà dépliées — plus le mode exact / décimal. La porte du registre le reçoit
+à chaque appel et ne garde rien après. L'Atelier et `pnpm math` passent par là.
+
+**Nominal**
+
+- **C1-N1** Atelier : `a = 3`, `f(x) = a x + 1`, puis `f(2)` → `7` ; a passe à 5, `f(2)` → `11`.
+  Comme aujourd'hui.
+- **C1-N2** `pnpm math` : les douze comportements de l'étape B (B1 à B12), inchangés.
+- **C1-N3** Le registre ne retient rien : deux appels de suite avec le même contexte donnent la
+  même réponse, et rien de ce que la première ligne aurait écrit ne se lit à la seconde.
+- **C1-N4** `.mode décimal` puis `1/3` → `≈ 0,3333` ; le mode reste d'une ligne à l'autre (il
+  est encore tenu là où il l'est aujourd'hui ; il bouge en C9).
+
+**Limites**
+
+- **C1-L1** Un objet en attente ou en erreur n'entre pas dans le contexte, comme il n'entrait pas
+  dans le sac : mêmes refus, mot pour mot.
+- **C1-L2** Vitesse : le contexte n'est refabriqué que si un objet a changé (comme la recopie).
+  Mesure avant / après sur la figure de 24 objets, un cran du curseur `a` (la mesure de A1).
+- **C1-L3** `b <- 5` ou `a := 2` tapé dans l'Atelier : voir Q-C2.
+
+**Erreurs**
+
+- **C1-E1** Tous les refus de l'Atelier et du registre, inchangés (corpus du registre, suite de
+  l'Atelier).
+
+**Tests (rouges d'abord)** : le registre appelé avec un contexte ne garde rien ; une garde : plus
+aucun `syncEngine` dans `src` ; `pnpm math` ne remet plus le sac en l'état (il n'y en a plus).
+« Identique » : toute la suite de l'Atelier, le corpus du registre, les tests de la session.
+Revue : `code-reviewer` en Opus (mathAST). Pas de données d'élèves.
+
+### Questions à David
+
+- **Q-C1 — le découpage.** Neuf PR dans cet ordre, une session chacune. D'accord, ou un autre
+  ordre (par exemple les suites avant les commandes) ?
+- **Q-C2 — `b <- 5` et `a := 2` tapés dans l'Atelier.** Aujourd'hui : aucune carte n'apparaît,
+  mais `b + 1` répond `6` jusqu'à ce qu'un objet change (la valeur fantôme, V166). (a) L'Atelier
+  refuse d'une phrase, comme `pnpm math` depuis l'étape B : « écris b = 5 » (reco : une seule
+  écriture pour définir, aucun élève ne tape `<-`) ; (b) `b <- 5` fait comme `b = 5` : la carte
+  b est créée.
+- **Q-C3 — statistiques, lois, `.tabuler`.** (a) dernière famille de l'étape C (C8), avant de
+  finir `pnpm math` (reco : la calculatrice en a besoin, et sans elles `pnpm math` ne rejoue pas
+  un Atelier entier) ; (b) après l'étape D, dans un chantier à part avec la calculatrice.
+
+### Réponses de David (2026-12-02 : « je te suis »)
+
+Après « je ne comprends rien à ce que veut faire l'étape C » et une explication en mots simples
+(le bricolage d'aujourd'hui : l'Atelier recopie ses objets dans un carnet caché du registre et
+réécrit la ligne ; l'étape C le remplace par une fiche donnée à chaque calcul). Q-C1 : les neuf
+PR dans cet ordre. Q-C2 : (a), refus d'une phrase. Q-C3 : (a), famille C8.

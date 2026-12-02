@@ -64,6 +64,7 @@ import type {
 	CourbeAxisTitles,
 	CourbeBlockRange,
 	CourbeData,
+	CourbeRightAxis,
 	CourbeColor,
 	CourbeDomain,
 	CourbeFunction,
@@ -85,7 +86,14 @@ import type {
 	CourbeTarget,
 	CourbeWindow
 } from '../types/courbe';
-import { COURBE_LIMITS, COURBE_SIZES, courbeRangeProblem } from '../types/courbe';
+import {
+	COURBE_DATA_COLOR,
+	COURBE_LIMITS,
+	COURBE_RIGHT_DATA_COLOR,
+	COURBE_SIZES,
+	courbeRangeProblem
+} from '../types/courbe';
+import { rightAxisProblem } from '../utils/courbe-scene';
 import { resolveNamedColor } from '#lib/theme/named-colors.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
@@ -166,11 +174,16 @@ const KNOWN_KEYS = [
 	'case',
 	'vecteurs',
 	'données',
+	'données droite',
+	'droite',
 	'solution'
 ] as const;
 
 /** Clé écrite sans accent, lue comme la clé accentuée */
 const KEY_ALIASES: Record<string, string> = { donnees: 'données' };
+
+/** `données droite: (…) ; (…)` : série lue sur l'axe de droite (outil 115), clé de deux mots */
+const RIGHT_DATA_LINE_REGEX = /^(donn[ée]es\s+droite)\s*:\s*(.*)$/i;
 
 /** `A=(2 ; 3)`, ou `(2 ; 3)` pour un point seul : nom éventuel, coordonnées */
 const TARGET_REGEX = /^(?:([^=\s()]+)\s*=\s*)?\((.*)\)$/;
@@ -214,11 +227,15 @@ export function isCourbeBlockStart(line: string): boolean {
 function looksLikeCourbeLine(line: string): boolean {
 	const trimmed = line.trim();
 	if (FUNCTION_LINE_REGEX.test(trimmed) || SEQUENCE_TERM_LINE_REGEX.test(trimmed)) return true;
+	const right = RIGHT_DATA_LINE_REGEX.exec(trimmed);
+	if (right !== null) return right[2].trim().startsWith('(');
 	const kv = KEY_LINE_REGEX.exec(trimmed);
 	if (kv === null) return false;
 	const key = canonicalKey(kv[1]);
 	// « Données : voir le tableau » est de la prose : la clé n'est reconnue que suivie d'un point
 	if (key === 'données') return kv[2].trim().startsWith('(');
+	// « Droite : voir la figure » est de la prose : `droite: 0 ; 1000` a toujours un point-virgule
+	if (key === 'droite') return kv[2].includes(';');
 	return (KNOWN_KEYS as readonly string[]).includes(key);
 }
 
@@ -669,18 +686,19 @@ function canonicalKey(raw: string): string {
  * `données: (6 ; 8) ; (8 ; 11) ; …` : 2 à `COURBE_LIMITS.dataPoints` points, abscisses
  * distinctes, rendus triés par abscisse (une courbe de données se lit de gauche à droite).
  */
-function parseData(value: string, line: number): CourbeData {
+function parseData(raw: string, line: number, key = 'données'): CourbeData {
+	const { body: value, color } = splitDataColor(raw, key);
 	const items = splitTopLevel(decimalPoint(value), ';').filter((item) => item !== '');
 	if (items.length > COURBE_LIMITS.dataPoints) {
-		throw new LineError(`données : au plus ${COURBE_LIMITS.dataPoints} points`);
+		throw new LineError(`${key} : au plus ${COURBE_LIMITS.dataPoints} points`);
 	}
 	const points = items.map((item) => {
 		if (!item.startsWith('(') || !item.endsWith(')')) {
-			throw new LineError(`données : point « ${item} » mal écrit (ex. (6 ; 8))`);
+			throw new LineError(`${key} : point « ${item} » mal écrit (ex. (6 ; 8))`);
 		}
 		const coords = splitTopLevel(item.slice(1, -1), ';');
 		if (coords.length !== 2 || coords.some((c) => c === '')) {
-			throw new LineError(`données : point « ${item} » : deux coordonnées séparées par « ; »`);
+			throw new LineError(`${key} : point « ${item} » : deux coordonnées séparées par « ; »`);
 		}
 		// Arrondi à 12 chiffres : `0,1+0,2` et `0,3` sont la même abscisse
 		return {
@@ -689,17 +707,30 @@ function parseData(value: string, line: number): CourbeData {
 		};
 	});
 	if (points.length < 2) {
-		throw new LineError('données : au moins deux points à relier (ex. (6 ; 8) ; (8 ; 11))');
+		throw new LineError(`${key} : au moins deux points à relier (ex. (6 ; 8) ; (8 ; 11))`);
 	}
 	points.sort((a, b) => a.x - b.x);
 	for (let i = 1; i < points.length; i++) {
 		if (points[i].x === points[i - 1].x) {
 			throw new LineError(
-				`données : deux points de même abscisse (${formatPlain(points[i].x)}) : une courbe de données n'en a qu'un par abscisse`
+				`${key} : deux points de même abscisse (${formatPlain(points[i].x)}) : une courbe de données n'en a qu'un par abscisse`
 			);
 		}
 	}
-	return { points, line };
+	return { points, line, ...(color !== undefined && { color }) };
+}
+
+/** Couleur en fin de ligne de données (`… ; (2024 ; 45)   rouge`), seul mot permis après les points */
+function splitDataColor(value: string, key: string): { body: string; color?: CourbeColor } {
+	const match = /^(.*\))\s+([^\s()]+)$/.exec(value.trim());
+	if (match === null) return { body: value };
+	const color = resolveNamedColor(match[2]);
+	if (color === null) {
+		throw new LineError(
+			`${key} : « ${match[2]} » n'est pas une couleur (bleu, rouge, vert…), seul mot permis après les points`
+		);
+	}
+	return { body: match[1], color };
 }
 
 function parseAsymptotes(value: string, line: number): CourbeAsymptote[] {
@@ -1366,11 +1397,11 @@ function parseAxisTitles(value: string): CourbeAxisTitles {
 	const example = 'ex. axes: x = Durée (min) ; y = Température (°C)';
 	const titles: CourbeAxisTitles = { x: null, y: null };
 	const parts = splitTopLevel(value, ';');
-	if (value === '' || parts.length > 2) throw new LineError(`axes : un titre par axe (${example})`);
+	if (value === '' || parts.length > 3) throw new LineError(`axes : un titre par axe (${example})`);
 	for (const part of parts) {
 		const match = AXIS_TITLE_REGEX.exec(part);
 		const axis = match?.[1].toLowerCase();
-		if (!match || (axis !== 'x' && axis !== 'y')) {
+		if (!match || (axis !== 'x' && axis !== 'y' && axis !== 'droite')) {
 			throw new LineError(`axes : « ${part} » mal écrit (${example})`);
 		}
 		const title = match[2].trim();
@@ -1380,10 +1411,60 @@ function parseAxisTitles(value: string): CourbeAxisTitles {
 				`axes : titre de l'axe ${axis} trop long (${COURBE_LIMITS.axisTitle} caractères au plus)`
 			);
 		}
-		if (titles[axis] !== null) throw new LineError(`axes : axe ${axis} nommé deux fois`);
+		if ((titles[axis] ?? null) !== null) throw new LineError(`axes : axe ${axis} nommé deux fois`);
 		titles[axis] = title;
 	}
 	return titles;
+}
+
+/**
+ * Axe de droite incomplet (outil 115) : `droite:` sans sa série, la série sans
+ * `droite:` ou sans série à gauche, deux séries de la même couleur, titre de
+ * droite sans axe de droite. null : rien à redire.
+ */
+function rightAxisError(
+	droite: CourbeRightAxis | undefined,
+	right: CourbeData | undefined,
+	left: CourbeData | undefined,
+	titles: CourbeAxisTitles | undefined,
+	axesLine: number
+): { line: number; message: string } | null {
+	if (right !== undefined && droite === undefined) {
+		return {
+			line: right.line,
+			message:
+				"données droite: se lit sur l'axe de droite : ajoute sa fenêtre (ex. droite: 0 ; 1000)"
+		};
+	}
+	if (droite !== undefined && right === undefined) {
+		return {
+			line: droite.line,
+			message: 'droite: sans série à lire : ajoute données droite: (…) ; (…)'
+		};
+	}
+	if (right !== undefined && left === undefined) {
+		return {
+			line: right.line,
+			message: 'données droite: va avec une série lue à gauche (données: …)'
+		};
+	}
+	if (right !== undefined && left !== undefined) {
+		const leftColor = left.color ?? COURBE_DATA_COLOR;
+		const rightColor = right.color ?? COURBE_RIGHT_DATA_COLOR;
+		if (leftColor === rightColor) {
+			return {
+				line: right.line,
+				message: `les deux séries sont de la même couleur (${rightColor}) : chaque axe prend la couleur de sa série, choisis-en une autre`
+			};
+		}
+	}
+	if ((titles?.droite ?? null) !== null && droite === undefined) {
+		return {
+			line: axesLine,
+			message: 'axes : titre droite sans axe de droite (ajoute droite: et données droite:)'
+		};
+	}
+	return null;
 }
 
 // ============================================================================
@@ -1427,6 +1508,10 @@ export function parseCourbeContent(source: string): CourbeNode {
 	/** `vecteurs:`, lu après points: */
 	let givenLine: { value: string; line: number } | undefined;
 	let donnees: CourbeData | undefined;
+	/** Axe de droite (outil 115) : fenêtre et série, vérifiées ensemble une fois tout lu */
+	let droite: CourbeRightAxis | undefined;
+	let donneesDroite: CourbeData | undefined;
+	let axesLine = 0;
 	/** `construire N` : la marge se calcule une fois la fenêtre lue */
 	let build: ParsedBuild | undefined;
 	let caseIndex: number | undefined;
@@ -1485,9 +1570,10 @@ export function parseCourbeContent(source: string): CourbeNode {
 				return;
 			}
 
-			const kv = KEY_LINE_REGEX.exec(content);
+			const rightData = RIGHT_DATA_LINE_REGEX.exec(content);
+			const kv = rightData ?? KEY_LINE_REGEX.exec(content);
 			if (!kv) throw new LineError(`ligne incomprise « ${content} »`);
-			const key = canonicalKey(kv[1]);
+			const key = rightData ? 'données droite' : canonicalKey(kv[1]);
 			const value = kv[2].trim();
 			if (!(KNOWN_KEYS as readonly string[]).includes(key)) {
 				throw new LineError(
@@ -1548,6 +1634,7 @@ export function parseCourbeContent(source: string): CourbeNode {
 					break;
 				case 'axes':
 					axisTitles = parseAxisTitles(value);
+					axesLine = line;
 					break;
 				case 'tracer':
 					if (isCurveLine(value)) curve = parseCurveToTrace(value, line);
@@ -1575,6 +1662,20 @@ export function parseCourbeContent(source: string): CourbeNode {
 				case 'données':
 					donnees = parseData(value, line);
 					break;
+				case 'données droite':
+					donneesDroite = parseData(value, line, 'données droite');
+					break;
+				case 'droite': {
+					const [min, max] = parsePair(value, 'droite');
+					if (!(min < max))
+						throw new LineError(
+							`droite : la borne du bas (${formatPlain(min)}) doit être inférieure à celle du haut (${formatPlain(max)})`
+						);
+					const problem = courbeRangeProblem(min, max);
+					if (problem) throw new LineError(`droite : ${problem}`);
+					droite = { min, max, line };
+					break;
+				}
 				case 'solution': {
 					const answer = value.toLowerCase();
 					if (answer !== 'oui' && answer !== 'non') {
@@ -1760,6 +1861,33 @@ export function parseCourbeContent(source: string): CourbeNode {
 		}
 	}
 
+	// Axe de droite (outil 115) : la fenêtre, sa série et une série à gauche vont ensemble
+	if (errors.length === 0) {
+		const problem = rightAxisError(droite, donneesDroite, donnees, axisTitles, axesLine);
+		if (problem !== null) {
+			errors.push({
+				message: `Ligne ${problem.line} : ${problem.message}`,
+				line: problem.line,
+				content: lines[problem.line - 1].trim()
+			});
+		}
+	}
+	if (
+		errors.length === 0 &&
+		droite !== undefined &&
+		window.xMin !== undefined &&
+		window.yMin !== undefined
+	) {
+		const message = rightAxisProblem({ window: window as CourbeWindow, grid, size, droite });
+		if (message !== null) {
+			errors.push({
+				message: `Ligne ${droite.line} : droite : ${message}`,
+				line: droite.line,
+				content: lines[droite.line - 1].trim()
+			});
+		}
+	}
+
 	// Vecteurs donnés : entre points de points:
 	let vecteurs: CourbeGivenVector[] | undefined;
 	if (errors.length === 0 && givenLine !== undefined) {
@@ -1890,6 +2018,8 @@ export function parseCourbeContent(source: string): CourbeNode {
 					...(construire !== undefined && { construire }),
 					...(axisTitles !== undefined && { axisTitles }),
 					...(donnees !== undefined && { donnees }),
+					...(droite !== undefined && { droite }),
+					...(donneesDroite !== undefined && { donneesDroite }),
 					...(solution ? { solution: true as const } : {})
 				}
 			: null;

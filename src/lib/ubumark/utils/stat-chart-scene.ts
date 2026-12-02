@@ -190,6 +190,10 @@ export interface SceneBar {
 	label: string;
 	/** Deux séries (Q115) : 1 pour la seconde, hachurée ; absente sinon */
 	series?: 0 | 1;
+	/** Barres empilées (outil 114) : rang de la couche dans `layers` ; absente sinon */
+	layer?: number;
+	/** Barres empilées : bas du morceau (somme des couches du dessous) ; absente = 0 */
+	base?: number;
 	/** Loi binomiale avec `intervalle:` : false hors de I (gris) ; absente sinon */
 	highlighted?: boolean;
 	/**
@@ -230,6 +234,20 @@ export interface BarScene extends SceneCommon {
 	secondColor: CourbeColor | null;
 	/** Deux séries + `indicateurs:` (Q118) : le tableau, une colonne par série */
 	indicatorTable: ComparisonScene | null;
+	/**
+	 * Barres empilées (outil 114) : les couches de bas en haut, chacune sa couleur
+	 * ET son motif (lisible en noir et blanc), pour la légende ; absente sinon
+	 */
+	layers?: SceneLayer[];
+}
+
+/** Motif d'une couche de barres empilées, du plein aux croisillons */
+export type LayerMotif = 'plein' | 'obliques' | 'horizontales' | 'croisillons';
+
+export interface SceneLayer {
+	name: string;
+	color: CourbeColor;
+	motif: LayerMotif;
 }
 
 export interface SceneSector {
@@ -730,11 +748,109 @@ const INDICATOR_ROWS: Record<StatChartIndicator, IndicatorRowId[]> = {
 	'classe-mediane': []
 };
 
+/** Hauteur d'écran sous laquelle un morceau empilé n'écrit pas sa valeur (texte de 12 px) */
+const LAYER_VALUE_MIN_PX = 12;
+/** Motifs des couches, de bas en haut (outil 114) */
+const LAYER_MOTIFS: readonly LayerMotif[] = ['plein', 'obliques', 'horizontales', 'croisillons'];
+/** Teintes des couches : celle de `couleur:` d'abord, puis les suivantes, sans doublon */
+const LAYER_COLORS: readonly CourbeColor[] = ['bleu', 'orange', 'vert', 'violet', 'rouge'];
+
+/** Couleurs et motifs des couches d'un diagramme empilé */
+function sceneLayers(names: readonly string[], first: CourbeColor): SceneLayer[] {
+	const colors = [first, ...LAYER_COLORS.filter((c) => c !== first)];
+	return names.map((name, k) => ({ name, color: colors[k], motif: LAYER_MOTIFS[k] }));
+}
+
+/**
+ * Barres empilées (outil 114) : une barre par catégorie, faite de ses morceaux
+ * posés l'un sur l'autre ; l'axe monte jusqu'au plus grand total. Une couche à
+ * 0 n'a pas de morceau ; `valeurs: oui` écrit chaque morceau, jamais le total.
+ */
+function buildStackedBarScene(
+	spec: StatChartSpec,
+	layers: NonNullable<StatChartSpec['layers']>,
+	locale: ContentLocale,
+	options: StatChartSceneOptions
+): BarScene {
+	const height = COURBE_PIXEL_WIDTH[spec.size] * STAT_CHART_ASPECT_RATIO;
+	const width = options.plotWidth ?? COURBE_PIXEL_WIDTH[spec.size];
+	const labelCharPx = options.labelCharPx ?? STAT_CHART_CHAR_PX;
+	const count = spec.data.length;
+	const maxValue = Math.max(...spec.data.map((d) => d.value)) || 1;
+	const { yMax, ticks } = spec.axis
+		? writtenAxis(spec.axis, locale)
+		: valueAxis(maxValue, height, spec.unit, locale);
+
+	const margin = (1 - BAR_WIDTH) / 2;
+	const bars: SceneBar[] = spec.data.flatMap((d, i) => {
+		let base = 0;
+		return layers.values[i].flatMap((value, k) => {
+			const bottom = base;
+			base += value;
+			if (value === 0) return [];
+			// Morceau trop mince pour sa valeur : elle chevaucherait celle du voisin
+			const tall = (value / yMax) * height >= LAYER_VALUE_MIN_PX;
+			return [
+				{
+					label: shownLabel(d.label, locale),
+					layer: k,
+					...(bottom > 0 && { base: bottom }),
+					value,
+					valueLabel: tall ? formatValue(value, spec.unit, locale) : '',
+					left: i + margin,
+					right: i + margin + BAR_WIDTH
+				}
+			];
+		});
+	});
+	const labels = spec.data.map((d, i) => ({ text: shownLabel(d.label, locale), center: i + 0.5 }));
+	const longest = Math.max(...spec.data.map((d) => d.label.length));
+	const rotateLabels = count > FLAT_LABELS_MAX || longest * labelCharPx > width / count;
+	const listed = spec.data.map(
+		(d, i) =>
+			`${shownLabel(d.label, locale)} — ${layers.names
+				.map((name, k) => `${name} ${formatValue(layers.values[i][k], spec.unit, locale)}`)
+				.join(', ')}`
+	);
+
+	return {
+		kind: 'barres',
+		title: spec.title,
+		accessibleTitle: STAT_TEXT[locale].kind.stacked,
+		description:
+			spec.description ??
+			`${STAT_TEXT[locale].kind.stacked}${STAT_TEXT[locale].colon}${listed.join(' ; ')}.`,
+		pixelSize: { width, height },
+		bars,
+		yMax,
+		ticks,
+		axisTitles: {
+			x: spec.axes.x,
+			y:
+				spec.axes.y ??
+				(spec.unit === 'pourcentages'
+					? STAT_TEXT[locale].axis.relative
+					: STAT_TEXT[locale].axis.count)
+		},
+		color: spec.color,
+		showValues: spec.showValues,
+		rotateLabels,
+		longestLabel: longest,
+		labels,
+		legend: null,
+		secondColor: null,
+		indicatorTable: null,
+		indicators: [],
+		layers: sceneLayers(layers.names, spec.color)
+	};
+}
+
 function buildBarScene(
 	spec: StatChartSpec,
 	locale: ContentLocale,
 	options: StatChartSceneOptions = {}
 ): BarScene {
+	if (spec.layers) return buildStackedBarScene(spec, spec.layers, locale, options);
 	// La hauteur reste celle de `taille:` : seul le cadre se resserre (`plotWidth`)
 	const height = COURBE_PIXEL_WIDTH[spec.size] * STAT_CHART_ASPECT_RATIO;
 	const width = options.plotWidth ?? COURBE_PIXEL_WIDTH[spec.size];

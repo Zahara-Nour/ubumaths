@@ -85,6 +85,10 @@ sur un nœud de la grille (vérifié par sympy) ; une cubique ne le permet qu'av
 9 ex. dont 3 `autonomous`, 3 illustrations) — `create-fonctions-affines-2nde.ts`, sources versionnées
 dans `data/fiches/fonctions-affines-2nde/`. Côté fonctions seulement (équations de droite, parallélisme
 → future fiche « Droites du plan ») ; tableaux de signes de mx + p seulement.
+**Évaluation « fonctions affines »** (2026-12-02) — deux sujets `assessment` de 20 min, sujet A `ce23372a`,
+sujet B `768f765c` (3 exercices chacun : question de cours, étude d'une fonction affine avec repère quadrillé
+vide — bloc `courbe` sans fonction —, expression à partir de deux images) — `create-evaluation-fonctions-affines-2nde.ts`,
+sources dans `data/fiches/eval-fonctions-affines-2nde/`. ⚠️ `sur [a ; b]` met des points aux bouts d'une droite : ne pas l'utiliser.
 
 **Sources d'une fiche : sous `data/fiches/<sujet>/`, jamais dans le scratchpad ni sous `docs/`.** Le
 scratchpad disparaît avec la session (les dossiers des fiches de 1re spé et de Seconde sont perdus) ;

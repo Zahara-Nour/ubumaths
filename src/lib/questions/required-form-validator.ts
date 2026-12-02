@@ -67,6 +67,11 @@ import {
 	type ExactNoRadicalDenominatorAnalysis,
 	type ExactReducedAnalysis
 } from './exact-reduced-form';
+import {
+	analyzeReducedFraction,
+	REDUCED_FRACTION_FEEDBACK,
+	type ReducedFractionAnalysis
+} from './reduced-fraction-form';
 
 // =============================================================================
 // CONSTANTS
@@ -80,6 +85,8 @@ export const REQUIRED_FORM_FEEDBACK = {
 	sum: 'La réponse doit être écrite sous forme de somme.',
 	additionOnly: 'La réponse doit être une addition, sans soustraction.',
 	fraction: 'La réponse doit être écrite sous forme de fraction.',
+	// Fraction irréductible : phrase de repli (saisie illisible), le juge dit d'habitude ce qui manque
+	reducedFraction: 'La réponse doit être écrite sous forme de fraction irréductible.',
 	power: 'La réponse doit être écrite sous forme de puissance.',
 	// Formes d'une équation : mêmes messages que la case « équation »
 	...EQUATION_FEEDBACK.forms,
@@ -228,6 +235,8 @@ function matchesPredefinedForm(
 			return isValidAdditionOnly(node);
 		case 'fraction':
 			return isValidFraction(node);
+		case 'reducedFraction':
+			return analyzeReducedFraction(node).kind === 'ok';
 		case 'power':
 			return isValidPower(node);
 		case 'reduite':
@@ -653,7 +662,9 @@ export function requiredFormVerdict(
 	requiredForm: RequiredForm,
 	options: RequiredFormOptions = {}
 ): RequiredFormVerdict {
-	if (isPrimeFactorForm(requiredForm)) {
+	// Ces formes ont leur propre verdict « acceptable » (facteurs non regroupés, signe pas
+	// devant la barre) : un seul juge
+	if (isPrimeFactorForm(requiredForm) || requiredForm === 'reducedFraction') {
 		return judgeRequiredForm(answerLatex, requiredForm, options).verdict;
 	}
 	if (checkRequiredForm([answerLatex], requiredForm, options).length === 0) return 'ok';
@@ -719,6 +730,18 @@ export function judgeRequiredForm(
 		return analysis.kind === 'ok'
 			? { verdict: 'ok' }
 			: { verdict: 'violated', feedback: EXACT_REDUCED_FEEDBACK[analysis.kind] };
+	}
+	if (requiredForm === 'reducedFraction') {
+		let analysis: ReducedFractionAnalysis;
+		try {
+			analysis = analyzeReducedFraction(parseFormAnswer(answerLatex, options));
+		} catch {
+			return { verdict: 'violated', feedback: getRequiredFormFeedback(requiredForm, false) };
+		}
+		if (analysis.kind === 'ok') return { verdict: 'ok' };
+		// Signe au numérateur ou au dénominateur : juste, mais pas à sa place (½ point, phase 0 du 2026-12-02)
+		const verdict = analysis.kind === 'misplacedSign' ? 'acceptable' : 'violated';
+		return { verdict, feedback: REDUCED_FRACTION_FEEDBACK[analysis.kind] };
 	}
 	if (requiredForm === 'exactNoRadicalDenominator') {
 		let analysis: ExactNoRadicalDenominatorAnalysis;

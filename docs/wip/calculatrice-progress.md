@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après la décision 25._
+_Mis à jour le 2026-12-02, après la décision 32._
 
 - **État** : choix de conception en cours, **pas de phase 0** (demande de David : « il y a d'abord
-  plein de choses à choisir ensemble »). Vingt-cinq choix tranchés (§ Décisions) ; les six applications sont décrites.
+  plein de choses à choisir ensemble »). Trente-deux choix tranchés (§ Décisions) ; les six applications sont décrites.
 - **Prochaine action** : passer en revue avec David les choix ouverts (§ Choix à faire), **une
-  question à la fois** ; les n° 10 (tracé), 11 (clavier virtuel), puis les trois questions laissées par `registre-reference`. Maquettes :
+  question à la fois** ; le clavier (n° 11) est tranché (décisions 27 à 31) ; les questions laissées par `registre-reference` sont closes (décision 32, Q-H1 déjà tranchée) ; **plus aucun choix ouvert** : demander à David s'il voit d'autres choix avant d'écrire la phase 0 (comportements en français, découpage en PR, ordre vis-à-vis de l'étape D de `registre-reference`). Maquettes :
   https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
 - **En attente de David** : rien.
 - **Pièges en cours** : chaque choix qui touche le registre ou la mémoire des objets se transmet à
   la session `registre-reference` (elle le note dans son journal, § « Message de la session
-  « calc » »).
+  « calc » »). Décisions 15 à 20 vérifiées dans son journal le 2026-12-02 (messages 1 à 8). Décisions 22 et 32 envoyées par message le 2026-12-02 : vérifier qu'elles y figurent.
 - **Worktree / branche** : aucun.
 
 ---
@@ -223,6 +223,64 @@ l'Atelier, pour des maths bien écrites.
     (ce qui permet de rouvrir là où il l'a laissée, décision 9). Raisons : données d'élèves mineurs
     (RGPD), droit de tâtonner sans être observé, aucun besoin réel. Un besoin futur se rouvrira par
     la question d'accès des migrations.
+26. **Le tracé : le moteur de l'Atelier, amélioré** (« je valide », 2026-12-02). Constat
+    (`docs/systeme/grapheur.md`, `GraphSVG.svelte`) : tracé déjà fidèle (subdivision ≈ 1 px,
+    pôles sans pont, spline sans crochet) ; les six outils de la décision 15 existent déjà
+    (`analysis.ts`, `intersections.ts`, `image-reading.ts`). Manques retenus, à faire dans le
+    moteur commun (profitent aussi à l'Atelier, décision 3) : (1) **zoom à deux doigts** et zoom
+    sur un axe (aujourd'hui molette, boutons, un doigt pour déplacer) ; (2) touche **« Ajuster »**
+    qui cadre la fenêtre sur la courbe (`fitViewport` de `geometry-core` existe, appelée nulle
+    part) ; (3) **banc de courbes difficiles** (sin(1/x), ln près de 0, √x au bord, x·sin x sur
+    une grande fenêtre, morceaux) tracées par notre moteur et par le simulateur NumWorks
+    (`extern/numworks-epsilon`), images côte à côte ; chaque défaut devient un écart du registre.
+    Écarté : un moteur de tracé propre à la calculatrice.
+27. **Le clavier virtuel : un pavé fixe et un bloc propre à l'application** (« je valide »,
+    2026-12-02, maquette C, rangée « Clavier virtuel » de la page des maquettes). **Pavé fixe**
+    (4 rangées × 6) : chiffres, virgule, `( )`, `× ÷ + −`, `▢/▢`, `×10ⁿ`, `Ans`, ⌫, ↵, à la même
+    place dans toutes les applications, au collège comme au lycée ; une seule touche y change, **la
+    touche de l'application** (x en Calculs lycée et Fonctions, n en Suites, ⇥ dans les tableaux,
+    « ÷ reste » en Calculs collège). **Au-dessus, 12 touches propres à l'application ouverte**
+    (Calculs lycée : √, x², ▢^▢, |x|, π, e, sin, cos, tan, ln, eˣ, Outils ; collège : √, x², x³,
+    ▢^▢, π, Outils, cos, sin, tan et leurs réciproques ; Statistiques : Ligne suivante, Case →,
+    Effacer la ligne). **« Outils »** : une liste par familles (commandes, comparer, trigonométrie,
+    puissances et racines, lettres), sans onglets ; toucher insère (modèle à trous pour une
+    commande) et ramène le clavier. **Barre fine** au-dessus : ◀ ▶, ▢→ (case suivante), cacher le
+    clavier, étiquette RAD / DEG au lycée seulement. Écartés : tout visible façon NumWorks (touches
+    de 40 px, historique écrasé, pas de place pour les commandes) ; onglets façon Atelier (touches de
+    36 px de large, chiffres qui disparaissent). Le contenu exact des blocs reste à ajuster avec les
+    questions suivantes du n° 11.
+28. **La touche qui calcule : ↵ partout** (« a », 2026-12-02), au collège comme au lycée, comme
+    Entrée au clavier de l'ordinateur. Le signe « = » est une touche ordinaire : bloc de Résoudre
+    et de Fonctions, « Outils › Comparer » en Calculs ; une commande prise dans « Outils » apporte
+    son « = » (`résoudre ▢ = ▢`). Écartés : une grosse touche « = » qui calcule (deux touches « = »
+    aux rôles différents, le piège de la décision 12) ; « = » au collège et ↵ au lycée (la touche
+    changerait en 2de).
+29. **Fonctions secondaires : dans « Outils » seulement** (« a », 2026-12-02), écrites en clair,
+    ou tapées avec la complétion (`arcsin`, `<=` → ≤). Ni appui long, ni touche « 2nde » : aucun
+    chemin caché, aucune touche qui change de sens selon un mode (même raison que la décision 12).
+    Écartés : l'appui long en raccourci (invisible, déclenché par mégarde ; à retirer du clavier de
+    l'Atelier si on le reprend pour la calculatrice) ; la touche « 2nde » des Casio, TI, NumWorks.
+30. **Le clavier du champ réponse de la question ne change pas** (« a », 2026-12-02) : il reste
+    celui de MathLive (onglets par défaut et ceux de la question). La copie d'un résultat
+    (décision 7) évite déjà de retaper. Si l'écart entre les deux claviers gêne des élèves réels une
+    fois la calculatrice en service, ce sera un chantier à part (même pavé fixe pour les réponses,
+    toutes les questions en prod). Écarté : le pavé fixe seulement dans les questions qui ont la
+    calculatrice (deux claviers de réponse selon la question).
+31. **Ordinateur : le bloc de l'application toujours visible sous la saisie** (« ok pour b »,
+    2026-12-02, maquette « Ordinateur (b) »). Les 12 touches du bloc (décision 27) restent sous la
+    saisie, chacune avec en petit ce qu'on tape au clavier pour l'obtenir (`sqrt`, `^2`, `abs`,
+    `pi`, `exp`) ; chiffres et opérations au clavier physique ; un bouton « Pavé » ouvre le clavier
+    entier. La courbe garde 420 px (540 sans rien, 200 clavier entier ouvert). Écartés : le clavier
+    entier fermé par défaut (fonctions introuvables sans l'ouvrir) ; rien de dessiné, raccourcis
+    seulement (il faut connaître les noms).
+32. **`f(x) = …` quand f existe déjà : demander, jamais remplacer en silence** (« c »,
+    2026-12-02 ; question laissée par `registre-reference`). Exemple : f définie par
+    `f(x) = x³ − 3x + 1`, l'élève tape `f(x) = 0` → « f est déjà définie : f(x) = x³ − 3x + 1.
+    Remplacer f ou résoudre f(x) = 0 ? », deux boutons ; « Résoudre » seulement si l'application
+    Résoudre est présente (décision 22), sinon « Remplacer f » et « Annuler ». Vaut pour toute
+    ligne `f(x) = …` (`f(x) = x` peut aussi être une équation). Écartés : la redéfinition muette
+    de l'Atelier (l'élève perd sa fonction et ses calculs suivants sont faux) ; redéfinir puis
+    prévenir avec « Annuler ».
 
 ## Choix à faire (un par un, avec David)
 
@@ -245,18 +303,19 @@ l'Atelier, pour des maths bien écrites.
 9. ~~Ce qu'elle laisse derrière elle~~ → décisions 7 et 25. Ancien texte :
    **Ce qu'elle laisse derrière elle** : copier un résultat dans la réponse ? traces vues par le
    prof (données d'élèves, RGPD) ?
-10. **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
-11. **Le clavier virtuel** (demande de David : « réfléchir profondément sur l'aspect, la
+10. ~~Le tracé~~ → décision 26. Ancien texte :
+    **Le tracé** : repartir du moteur du grapheur de l'Atelier, ou viser plus haut, et sur quoi ?
+11. ~~Le clavier virtuel~~ → décisions 27 à 31. (Demande de David : « réfléchir profondément sur l'aspect, la
     disposition et l'ergonomie ») : touches, onglets, taille, ce qui change selon l'application et
     le préréglage.
 12. ~~Copier la dernière ligne dans le champ réponse~~ → décision 7.
 
 Questions laissées par `registre-reference` « pour la calculatrice » :
 
-- `f` définie, l'élève tape `f(x) = 0` : f est remplacée par 0 (comme l'Atelier). Prévenir, ou lire
-  la ligne comme une équation quand f existe ?
-- « On peut simplifier davantage pour x ≠ 0 » : dite par le registre (donc la calculatrice) ou
-  l'Atelier seul ? (Q-H1)
+- ~~`f` définie, l'élève tape `f(x) = 0`~~ → décision 32.
+- ~~« On peut simplifier davantage pour x ≠ 0 »~~ → déjà tranchée par David le 2026-11-29 (Q-H1 de
+  `registre-reference` : la phrase vient du registre, donc la calculatrice la montre, D1 ; bouton
+  et réglage restent à l'Atelier).
 - ~~Premier terme d'une suite par récurrence~~ → décision 18 (champ de la définition).
 
 ## Ce qu'on reprend des essais passés

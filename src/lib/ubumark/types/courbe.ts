@@ -89,13 +89,25 @@ export interface CourbePoint {
 	line: number;
 }
 
-/** Couleur de la courbe de données (une seule série, Q3 de `relier-points`) */
+/** Couleur par défaut de la courbe de données (`données:`) */
 export const COURBE_DATA_COLOR: CourbeColor = 'bleu';
+
+/** Couleur par défaut de la série de droite (`données droite:`, outil 115) */
+export const COURBE_RIGHT_DATA_COLOR: CourbeColor = 'rouge';
 
 /** Courbe de données (`données:`) : points donnés, reliés dans l'ordre des abscisses */
 export interface CourbeData {
 	/** Triés par abscisse croissante, abscisses distinctes, 2 à `COURBE_LIMITS.dataPoints` */
 	points: { x: number; y: number }[];
+	line: number;
+	/** Couleur écrite en fin de ligne ; absente : `COURBE_DATA_COLOR` (gauche), `COURBE_RIGHT_DATA_COLOR` (droite) */
+	color?: CourbeColor;
+}
+
+/** Fenêtre de l'axe de droite (`droite: 0 ; 1000`, outil 115) : la série de droite s'y lit */
+export interface CourbeRightAxis {
+	min: number;
+	max: number;
 	line: number;
 }
 
@@ -303,6 +315,8 @@ export interface CourbeCurveToTrace {
 export interface CourbeAxisTitles {
 	x: string | null;
 	y: string | null;
+	/** Axe de droite (`droite = …`, seulement avec `droite:`) ; absent sans titre */
+	droite?: string | null;
 }
 
 /** Figure complète, valide : tout ce qu'il faut pour construire la scène. */
@@ -351,6 +365,10 @@ export interface CourbeSpec {
 	axisTitles?: CourbeAxisTitles;
 	/** Courbe de données (`données:`, jamais avec `placer:` ni `tracer:`) ; absente sans la clé */
 	donnees?: CourbeData;
+	/** Fenêtre de l'axe de droite (`droite:`, toujours avec `données droite:`) ; absente sans la clé */
+	droite?: CourbeRightAxis;
+	/** Série de droite (`données droite:`), lue sur l'axe de droite ; absente sans la clé */
+	donneesDroite?: CourbeData;
 	/**
 	 * `solution: oui` (avec `placer:` ou `tracer:`, sans `case:`) : la réponse
 	 * attendue est dessinée en vert, à l'écran comme au PDF ; rien à faire pour
