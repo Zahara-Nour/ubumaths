@@ -6,7 +6,7 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 écrite, en attente de David._
+_Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 validée, code à écrire._
 
 - **État** : **étape A close** (A1 à A6 mergées). A6 = #3582 : les six calculateurs voisins
   (`engine`, `construction`, `measures`, `reciprocal`, `formula`, `figure-sync`) prennent
@@ -21,9 +21,11 @@ _Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 écrite, en attent
   « ; » serré. À faire dès qu'un serveur de dev existe (worktree de l'étape B) : revoir à l'écran
   la carte de `1/n` « à partir du rang 0 » (l'inscrire si confirmé) et rejouer dans Chrome le
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
-- **Prochaine action** : **PR C2 — une seule lecture d'une ligne qui définit**. Sonde faite et
-  phase 0 écrite (section « PR C2 — phase 0 » en fin de journal), RIEN n'est codé : ATTENDRE les
-  réponses de David à Q-C2-1, Q-C2-2, Q-C2-3, puis tests rouges, code, revue Opus, une PR.
+- **Prochaine action** : **PR C2 — une seule lecture d'une ligne qui définit**. Phase 0 VALIDÉE
+  (section « PR C2 — phase 0 » en fin de journal, réponses comprises) : tests rouges, code, revue
+  Opus, une PR. **Tranché le 2026-12-02 — NE PAS reposer** : « = » définit selon la FORME du
+  membre de gauche (nom seul ou `f(lettre libre)`), la redéfinition reste ; « == » demande
+  toujours ; `f(a) = 4` avec a et f existants = question ; `f(x,y) = …` refusé d'une phrase.
 - **État après C1** : le registre reçoit le contexte de calcul (`calculationContextOf`,
   `execute(ligne, contexte)`) et ne retient rien ; `syncEngine` retirée ; `b <- 5`, `a := 2`
   refusés d'une phrase dans l'Atelier (V166 réglé). Pas en prod (aucun `deploy:prod` demandé).
@@ -36,8 +38,7 @@ _Mis à jour le 2026-12-02, après #3600 (C1) ; phase 0 de C2 écrite, en attent
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : Q-C2-1 (`f(a) = 4` avec a = 2 : test ou refus), Q-C2-2 (`a == 2` :
-  question ou refus), Q-C2-3 (`f(x,y) = …` : refus d'une phrase ou laisser).
+- **En attente de David** : rien.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
   NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
   l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
@@ -3811,7 +3812,7 @@ Worktree `ubumaths-wt-registre-reference-contexte`, branche `refactor/registre-r
   anglais dans Calcul (`f(2)<-1` → `false`), antérieur.
 - Après corrections : 10 437 tests serveur verts sur les quatre dossiers, typecheck 0 erreur.
 
-## PR C2 — phase 0 : une seule lecture d'une ligne qui définit (2026-12-02, EN ATTENTE de David)
+## PR C2 — phase 0 : une seule lecture d'une ligne qui définit (2026-12-02, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c2`, branche `feat/registre-reference-c2`. Rien n'est codé.
 
@@ -3914,3 +3915,19 @@ registre, de la session. Revue : `code-reviewer` en Opus (mathAST). Pas de donn�
 - **Q-C2-3** — `f(x,y) = x+y`. Aujourd'hui l'Atelier recopie la ligne comme si elle avait
   marché, et f n'existe pas. (a) refus d'une phrase, comme `pnpm math` : « Les fonctions de
   plusieurs variables ne sont pas encore lues ici. » (reco) ; (b) laisser.
+
+### Réponses de David (2026-12-02) — NE PAS reposer
+
+Après deux explications (ce que « le registre diverge » veut dire ; la règle « = définit, ==
+demande ») et sa propre proposition — « objet déjà défini à gauche → test, sinon définition »,
+qui retirerait la redéfinition : non retenue, « oui ça me convient » sur la recommandation.
+
+- **La règle** : la FORME du membre de gauche décide. Un nom seul ou `f(lettre libre)` → la
+  ligne définit (et redéfinit : tranché le 2026-12-01, inchangé). Autre chose → une question.
+  `==` pose toujours une question, ne définit jamais ; il n'est indispensable que lorsque le
+  membre de gauche est exactement le nom d'un objet (`a == 3`, `f(x) == 2x`).
+- **Q-C2-1 : (a)** — `f(a) = 4` avec a un objet ET f qui existe : une question (« vrai »). Si f
+  n'existe pas, le refus d'aujourd'hui reste.
+- **Q-C2-2 : (a)** — `a == 2` répond « vrai », a garde sa valeur.
+- **Q-C2-3 : (a)** — `f(x,y) = x+y` refusé : « Les fonctions de plusieurs variables ne sont pas
+  encore lues ici. »
