@@ -84,15 +84,19 @@ export interface ReplExecutionResult {
 
 	/**
 	 * La même valeur que `decimal`, à **pleine précision** (K0 du chantier
-	 * calculatrice, Q5 de David, 2026-12-02) : 15 chiffres significatifs, au
-	 * point, en LaTeX, calculés sur la fraction exacte quand il y en a une (une
-	 * fonction transcendante passe par son flottant) — `5.83095189484530`,
-	 * `0.25`, `1099511627776`, `1.84467440737096 \times 10^{19}`,
-	 * `3.33333333333333~\unit{km}`. Mêmes seuils que `decimal` (entier exact
-	 * jusqu'à 15 chiffres, notation scientifique hors de [10⁻⁶ ; 10⁹[). Présente
-	 * quand `decimal` l'est et que la valeur se lit (pas pour une écriture
-	 * décimale tirée du seul calcul flottant, valeur non réelle). C'est l'outil
-	 * qui choisit combien de chiffres montrer.
+	 * calculatrice, Q5 de David, 2026-12-02) : au point, en LaTeX, mêmes seuils
+	 * que `decimal` (entier exact jusqu'à 15 chiffres, notation scientifique hors
+	 * de [10⁻⁶ ; 10⁹[) — `5.83095189484530`, `0.25`, `1099511627776`,
+	 * `1.84467440737096 \times 10^{19}`, `3.33333333333333~\unit{km}`.
+	 *
+	 * ⚠️ **Chaque chiffre rendu est juste** (arrondi au plus proche) : 15 chiffres
+	 * significatifs pour une valeur exacte (fraction), et pour une valeur où entre
+	 * un flottant (fonction transcendante, puissance calculée en flottant) autant
+	 * que la borne de son erreur en garantit — 15 d'ordinaire, moins quand le
+	 * calcul amplifie l'erreur (`1.0000001^{1000000}` : `1.10517091`). Aucun
+	 * minimum : absente si aucun chiffre n'est sûr, ou sans écriture décimale.
+	 * π et e y entrent à 50 décimales (`e^{100}` : 15 chiffres justes). C'est
+	 * l'outil qui choisit combien de chiffres montrer.
 	 */
 	readonly fullDecimal?: string;
 

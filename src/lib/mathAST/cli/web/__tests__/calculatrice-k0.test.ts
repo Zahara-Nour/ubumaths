@@ -206,3 +206,111 @@ describe('K0-L3 — les commandes ne lisent pas encore l’unité', () => {
 		expect(typed('.solve cos(x) = 1/2', 'deg').answer).toBe(typed('.solve cos(x) = 1/2').answer);
 	});
 });
+
+describe('revue de K0 — aucun chiffre rendu n’est faux', () => {
+	// Valeurs de référence calculées à haute précision ; un chiffre rendu doit en être un préfixe
+	// (arrondi compris), quitte à en rendre moins de 15
+	const cases: ReadonlyArray<readonly [string, string, number]> = [
+		// [ligne, valeur juste (chiffres significatifs, sans virgule), exposant décimal]
+		['e^100', '26881171418161354484', 43],
+		['e^50', '51847055285870724641', 21],
+		['e^20', '48516519540979027797', 8],
+		['\\pi^30', '82128933040274958159', 14],
+		['1.0000001^1000000', '11051709125497934166', 0]
+	];
+
+	/** La valeur juste arrondie à `count` chiffres significatifs. */
+	function roundedTruth(truth: string, count: number): string {
+		const head = BigInt(truth.slice(0, count));
+		const next = Number(truth[count]);
+		return (next >= 5 ? head + 1n : head).toString();
+	}
+
+	for (const [line, truth, exponent] of cases) {
+		it(`${line} : les chiffres rendus sont justes`, () => {
+			const result = new WebReplEngine().execute(line);
+			const full = result.fullDecimal;
+			expect(full).toBeDefined();
+			expect(result.fullDecimalExact).toBe(false);
+			const match = /^(\d+)(?:\.(\d+))?(?: \\times 10\^\{(-?\d+)\})?$/.exec(full ?? '');
+			expect(match).not.toBeNull();
+			const [, units, decimals = '', power] = match ?? [];
+			const digits = `${units}${decimals}`.replace(/^0+/, '');
+			// L'exposant de la première décimale significative
+			const shownExponent = power === undefined ? units.length - 1 : Number(power);
+			expect(shownExponent).toBe(exponent);
+			expect(digits.length).toBeGreaterThanOrEqual(6);
+			expect(digits).toBe(roundedTruth(truth, digits.length));
+		});
+	}
+
+	it('une valeur mal conditionnée garde ses seuls chiffres sûrs : tan(1,5707963)', () => {
+		const result = typed('tan(1,5707963)');
+		// La vraie valeur : 37320539,5867… (le flottant de 1,5707963 fausse déjà le 9ᵉ chiffre)
+		const full = result.fullDecimal ?? '';
+		const digits = full.split(' ')[0].replace(/\D/g, '');
+		expect(digits.length).toBeGreaterThanOrEqual(5);
+		expect(digits.length).toBeLessThan(15);
+		expect(digits).toBe(roundedTruth('37320539586716541320', digits.length));
+	});
+
+	it('un calcul exact garde ses 15 chiffres : 0,3^1000, 2^64', () => {
+		expect(typed('2^64').fullDecimal).toBe('1{,}84467440737096 \\times 10^{19}');
+		expect(typed('1/3').fullDecimal).toBe('0{,}333333333333333');
+	});
+});
+
+describe('revue de K0 — imbrications en degrés', () => {
+	it('cos(arccos(1/2)) → 1/2', () => {
+		expect(typed('cos(arccos(1/2))', 'deg').answer).toBe('\\dfrac{1}{2}');
+	});
+
+	it('sin(arcsin(0,3)) → 0,3, comme en radians', () => {
+		const result = typed('sin(arcsin(0,3))', 'deg');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe(typed('sin(arcsin(0,3))').answer);
+		expect(result.fullDecimal).toMatch(/^0\{,\}30*$/);
+	});
+
+	it('tan(arctan(2)) → 2, comme en radians (le moteur ne simplifie pas tan(arctan(2)))', () => {
+		const result = typed('tan(arctan(2))', 'deg');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe(typed('tan(arctan(2))').answer);
+		expect(result.fullDecimal).toMatch(/^2(?:\{,\}0+)?$/);
+	});
+
+	it('arccos(cos(60)) → 60, arcsin(sin(30)) → 30, sans unité', () => {
+		expect(typed('arccos(cos(60))', 'deg').answer).toBe('60');
+		expect(typed('arcsin(sin(30))', 'deg').answer).toBe('30');
+	});
+
+	it('cos(1) et tan(90) répondent comme cos(1°) et tan(90°)', () => {
+		for (const [bare, measured] of [
+			['cos(1)', 'cos(1°)'],
+			['tan(90)', 'tan(90°)']
+		]) {
+			const deg = typed(bare, 'deg');
+			const today = typed(measured);
+			expect(deg.answer).toBe(today.answer);
+			expect(deg.decimal).toBe(today.decimal);
+		}
+	});
+});
+
+describe('revue de K0 — cot, sec, csc en degrés', () => {
+	it('cot(45) → 1, sec(60) → 2, csc(30) → 2', () => {
+		// Le moteur calcule sec(π/3) par son flottant : 2, ou 2,000… arrondi
+		for (const [line, value] of [
+			['cot(45)', '1'],
+			['sec(60)', '2'],
+			['csc(30)', '2']
+		]) {
+			expect(typed(line, 'deg').fullDecimal).toMatch(new RegExp(`^${value}(?:\\{,\\}0+)?$`));
+		}
+	});
+
+	it('en radians, cot(45) reste en radians', () => {
+		expect(typed('cot(45)', 'rad').answer).toBe(typed('cot(45)').answer);
+		expect(typed('cot(45)').decimal).toBe('0{,}6174');
+	});
+});
