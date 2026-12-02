@@ -367,7 +367,7 @@ export function citesReciprocal(memory: ObjectMemory, text: string): boolean {
 }
 
 /** L'ensemble de départ de f⁻¹ calculée, ou `null` (ℝ, ou un ensemble que l'atelier ne relit pas). */
-export function departureOf(outcome: ReciprocalOutcome): Domain | null {
+function departureOf(outcome: ReciprocalOutcome): Domain | null {
 	if (!outcome.ok || outcome.interval === undefined) return null;
 	const read = readInterval(outcome.interval);
 	return read.ok ? read.domain : null;

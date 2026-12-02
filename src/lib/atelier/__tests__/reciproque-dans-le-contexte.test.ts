@@ -189,6 +189,27 @@ describe('C6-N5 — f⁻¹ dans une commande', () => {
 	);
 });
 
+describe('revue de la PR C6b', () => {
+	it('virgule décimale : une image dans l’ensemble de départ n’est pas refusée', () => {
+		const s = ['s(x) = x^2 sur ]0;1]', 'k(x) = 1/x sur [1;+∞['];
+		expect(inAtelier(s, 's^{-1}(0,25)')).toBe('0,5');
+		expect(inAtelier(s, 'k^{-1}(0,5)')).toBe('2');
+		expect(inAtelier(BASE, 'c^{-1}(-1,5)')).toBe(OUTSIDE('-1,5'));
+	});
+	it.each([
+		['.réciproque p^{-1}(x) + 1', '2x+1, ℝ → ℝ'],
+		['.réciproque 2 p⁻¹(x)', 'x+3, ℝ → ℝ'],
+		['.réciproque 3 p^{-1}(x)', '(2x)/3+3, ℝ → ℝ']
+	])('%s : une expression qui cite f⁻¹', (line, answer) => {
+		expect(inAtelier(BASE, line)).toBe(answer);
+		expect(inRegistry(BASE, line)).toBe(answer);
+	});
+	it('.réciproque f⁻¹(x) + 1 : sur l’intervalle de la carte, ou le refus de f', () => {
+		expect(inAtelier(CARDS, '.réciproque f^{-1}(x) + 1')).toBe('x^2-2x+1, [1 ; +∞[ → [0 ; +∞[');
+		expect(inAtelier(BASE, '.réciproque f^{-1}(x) + 1')).toBe(NOT_BIJECTIVE);
+	});
+});
+
 describe('C6-E3 — les refus de f⁻¹', () => {
 	it.each([
 		['f^{-1}(4)', NOT_BIJECTIVE],

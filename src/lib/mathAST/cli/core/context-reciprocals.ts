@@ -209,7 +209,9 @@ function inverseArguments(
 	visitAST(ast, {
 		enterFunction: (node) => {
 			if (node.isInverse !== true || !isCallerFunction(context, node.name)) return;
-			const [argument] = node.args;
+			// Un seul argument se juge : `s⁻¹(0,25)` tapé avec la virgule se lit ici à deux
+			// arguments (0 et 25) — la porte du registre le rejuge sur la ligne au point
+			const argument = node.args.length === 1 ? node.args[0] : undefined;
 			found.push({
 				base: node.name,
 				argument: argument ?? null,
@@ -395,6 +397,37 @@ export function reciprocalLookupOf(context: CalculationContext): ReciprocalLooku
 		},
 		parse: (written) => parsed(written, context)
 	};
+}
+
+/**
+ * `.reciprocal EXPR [sur I]` d'une expression qui cite `f⁻¹` (`p⁻¹(x) + 1`) : la
+ * ligne où chaque réciproque est remplacée par sa formule, ou le refus (f sans
+ * réciproque). L'intervalle n'est pas touché. Sans `f⁻¹`, la ligne telle quelle.
+ */
+export function reciprocalExpressionRead(
+	typed: string,
+	context: CalculationContext
+):
+	| { readonly ok: true; readonly text: string }
+	| { readonly ok: false; readonly refusal: ReciprocalRefusal } {
+	const unchanged = { ok: true as const, text: typed };
+	if (context.reciprocals === undefined || !typed.includes('^{-1}')) return unchanged;
+	const word = intervalWord(typed.trim(), 'detect');
+	const body = (word === null ? typed : word.before).trim();
+	const refusal = citedReciprocalRefusal(body, context);
+	if (refusal !== null) return { ok: false, refusal };
+	const ast = parsed(body, context);
+	if (ast === null) return unchanged;
+	const replaced = reciprocalsReplaced(ast, context);
+	if (!replaced.ok) return { ok: false, refusal: replaced.refusal };
+	if (!replaced.replaced) return unchanged;
+	if (word === null) return { ok: true, text: toCustom(replaced.ast) };
+	// Le mot tapé (« sur » ou « pour ») : ils ne lisent pas la même chose après eux
+	const head = typed.trim().endsWith(word.after)
+		? typed.trim().slice(0, typed.trim().length - word.after.length)
+		: '';
+	const keyword = /pour\W*$/.test(head) ? 'pour' : 'sur';
+	return { ok: true, text: `${toCustom(replaced.ast)} ${keyword} ${word.after}` };
 }
 
 /**

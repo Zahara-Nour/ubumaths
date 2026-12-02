@@ -5125,6 +5125,24 @@ registre répondait « Écriture non reconnue » à `p^{-1}(5)`, un produit à `
 - Rouge d'abord : attesté par la sonde « avant » (les réponses du registre ci-dessus), pas par un
   lancement du fichier de tests avant le code — il n'aurait pas compilé (`reciprocal`, `steps`).
 
+### Revue `code-reviewer` Opus (2026-12-03) : 2 importants, 3 mineurs
+
+Elle a comparé `origin/main` et la branche sur ~470 lignes, sept décors (LaTeX, définitions
+enchaînées, mutations de la mémoire, virgule, cartes reposées, cycle, boutons).
+
+- Importants, corrigés avec leur test : `s^{-1}(0,25)` (s sur `]0;1]`) était refusé à tort — la
+  virgule décimale lue comme deux arguments, 0 jugé ; un appel à plusieurs arguments n'est plus
+  jugé à la porte de l'Atelier, le registre le rejuge sur la ligne au point. `.réciproque
+p^{-1}(x) + 1` (une EXPRESSION qui cite `f⁻¹`) ne se calculait plus : `reciprocalExpressionRead`
+  remplace `f⁻¹` avant la commande, et rend le refus de f quand elle n'est pas bijective.
+- Mineur corrigé : `departureOf` n'est plus exporté.
+- Laissés, à une PR suivante : deux caches de la même réciproque dans `engine.ts`
+  (`reciprocalResolver` pour les définitions, `reciprocalsOf` pour les lignes) — rien de périmé,
+  un calcul en double ; `.réciproque f sur I` et le bouton « Résoudre » par morceaux calculent
+  deux fois (réponse du registre, puis habillage).
+- Trouvé sain : aucun import de l'Atelier ni de la mémoire dans `mathAST/cli/core` ; cache non
+  périmé après une carte reposée ou une redéfinition ; pas de boucle sur un cycle.
+
 ### Vus, non touchés, à dire à David (antérieurs)
 
 - `.limite c^{-1} en -1` refuse en nommant c, pas c⁻¹ (« … l'ensemble de définition de c ») ;

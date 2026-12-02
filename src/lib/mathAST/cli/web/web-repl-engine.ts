@@ -142,6 +142,7 @@ import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
 	citedReciprocalRefusal,
+	reciprocalExpressionRead,
 	reciprocalOfCallerFunction,
 	reciprocalsWrittenIn
 } from '../core/context-reciprocals';
@@ -972,6 +973,16 @@ export class WebReplEngine {
 					...(named.note !== undefined && { note: named.note })
 				};
 			}
+			// Une expression qui cite `f⁻¹` (`.reciprocal p⁻¹(x) + 1`) : sa formule d'abord
+			const expression = reciprocalExpressionRead(args, this.context);
+			if (!expression.ok) {
+				return {
+					success: false,
+					output: expression.refusal.message,
+					error: expression.refusal
+				};
+			}
+			return this.executeReadCommand(command, cmdName, expression.text);
 		}
 		if (read !== null) {
 			// `.domain f(x+1)` : le domaine, croisé avec l'ensemble des fonctions citées (Q-C6-2)
