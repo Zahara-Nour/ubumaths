@@ -88,7 +88,7 @@
 
 <!-- Tablette à l'horizontale : deux colonnes (K2), la calculatrice s'élargit -->
 <section
-	class="mx-auto flex h-full w-full max-w-xl flex-col gap-3 [@media(pointer:coarse)_and_(orientation:landscape)_and_(min-width:768px)]:max-w-5xl"
+	class="mx-auto flex h-full w-full max-w-xl flex-col gap-3 [@media(pointer:coarse)_and_(orientation:landscape)_and_(min-width:768px)_and_(min-height:600px)]:max-w-5xl"
 	aria-label="Calculatrice"
 >
 	{#if preset === null}

@@ -711,6 +711,14 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
   `7 +` gardée ; « Outils » puis « dériver » → modèle à trous, clavier rendu ; ordinateur 1280 px :
   12 touches avec raccourcis, « Pavé » ; clavier de MathLive jamais visible ; aucune erreur de
   console. Le vrai iPhone reste à essayer par `pnpm lien` (clavier du système, zone de sécurité).
+- **Revue `code-reviewer` (Sonnet)** : aucun bloquant, aucune régression de l'Atelier. Corrigés :
+  une commande d'« Outils » touchée sur une ligne déjà tapée s'insérait au bout (`2+3résoudre ▢`)
+  → elle ouvre la ligne, la saisie va dans sa première case (`factoriser x²−1`), une commande
+  déjà en tête est remplacée ; deux colonnes seulement si l'écran a 600 px de haut (pas un
+  téléphone couché) et le clavier est ouvert ; × et ÷ sortent d'un dénominateur simple
+  (`1/4 × 3`) ; `role="group"` des blocs. Laissés : `*` au clavier physique ne sort pas du
+  dénominateur (Atelier aussi, défaut antérieur) ; téléphone à l'horizontale (clavier plus haut
+  que l'écran), cas non décidé.
 - Test instable sous charge, sans lien : `liste-dans-calcul.svelte.test.ts` (Atelier), vert seul
   trois fois sur trois.
 

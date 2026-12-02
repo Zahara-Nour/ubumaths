@@ -55,7 +55,7 @@
 		 * (MathLive écoute un élément `inputmode="none"`).
 		 */
 		mathliveKeyboard?: boolean;
-		/** Des raccourcis en plus de ceux du champ (la calculatrice : `abs` → |▢|) */
+		/** Des raccourcis en plus de ceux du champ (la calculatrice : `abs` → |▢|). Lus à l'ouverture seulement, comme `mathliveKeyboard`. */
 		extraShortcuts?: Readonly<Record<string, string>>;
 	}
 
@@ -231,21 +231,47 @@
 			proposals = [];
 			return;
 		}
+		dismissed = false;
 		if (action.kind === 'template') {
-			const template = words.find((word) => word.french === action.french)?.template;
-			if (template === undefined) return;
-			const hole = template.includes('\\placeholder');
-			insert(hole ? template : `${template}\\,`, undefined, hole);
-			proposals = [];
+			pressTemplate(action.french);
 			return;
 		}
 		if (action.kind !== 'insert') return;
+		updateSmartFence();
 		const terminator = action.latex.length === 1 && '+-=<>'.includes(action.latex);
-		if (terminator) leaveSimpleDenominator();
+		// × et ÷ sortent aussi d'un dénominateur simple (`1/4 × 3` = 3/4, pas 1/12)
+		if (terminator || action.latex === '\\times' || action.latex === '\\div') {
+			leaveSimpleDenominator();
+		}
 		// Le curseur dans la case (`#0`) ou la première case vide (`#?`) de la touche
 		insert(action.latex, undefined, /#[0?]/.test(action.latex));
 		if (terminator) finishWord(null);
 		proposals = [];
+	}
+
+	/**
+	 * Une commande prise dans une liste (« Outils » de la calculatrice) ouvre la
+	 * ligne : une commande n'est lue qu'en tête. Ce qui était déjà tapé va dans
+	 * sa première case (`x²−1` puis « factoriser » → `factoriser x²−1`) ; une
+	 * commande déjà en tête est remplacée, son argument gardé.
+	 */
+	function pressTemplate(french: string) {
+		if (!field) return;
+		const template = words.find((word) => word.french === french)?.template;
+		if (template === undefined) return;
+		let typed = field.value.trim();
+		if (lineKindOf(typed, words) === 'command') {
+			typed = typed.replace(/^\\text\{[^{}]*\}(?:\\,)?/, '').trim();
+		}
+		// L'espace de fin laissée par une commande précédente ne s'empile pas
+		typed = typed.replace(/(?:\\,|\s)+$/, '');
+		const hole = '\\placeholder{}';
+		const filled =
+			typed === '' || !template.includes(hole) ? template : template.replace(hole, typed);
+		const holeLeft = filled.includes(hole);
+		setField('');
+		insert(holeLeft ? filled : `${filled}\\,`, undefined, holeLeft);
+		recalled = null;
 	}
 
 	/** Valider la ligne : Entrée, le ⏎ du clavier virtuel, ou le bouton du parent. */

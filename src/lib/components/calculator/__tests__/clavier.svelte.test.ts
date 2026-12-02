@@ -177,6 +177,37 @@ describe('le clavier de la calculatrice, à la souris', () => {
 		await screen.unmount();
 	});
 
+	it('« Outils » sur une ligne déjà tapée : la commande ouvre la ligne, la saisie va dans sa case', async () => {
+		const { screen, field } = await openCalculs('Lycée');
+		await userEvent.keyboard('x^2{ArrowRight}-1');
+		await vi.waitFor(() => expect(flat(field.value)).toBe('x^2-1'));
+		await tap(screen, 'Outils');
+		const tools = await waitFor(() =>
+			screen.container.querySelector('[aria-label="Liste des outils"]')
+		);
+		await userEvent.click(button(tools as HTMLElement, 'factoriser'));
+		expect(flat(field.value)).toBe('\\text{factoriser}\\,x^2-1\\,');
+
+		// Une autre commande remplace la première, l'argument reste
+		await tap(screen, 'Outils');
+		const again = await waitFor(() =>
+			screen.container.querySelector('[aria-label="Liste des outils"]')
+		);
+		await userEvent.click(button(again as HTMLElement, 'développer'));
+		expect(flat(field.value)).toBe('\\text{développer}\\,x^2-1\\,');
+		await screen.unmount();
+	});
+
+	it('× après une fraction tapée au clavier dessiné sort du dénominateur', async () => {
+		const { screen, field } = await openCalculs('Collège');
+		await userEvent.click(button(screen.container, 'Pavé'));
+		await waitFor(() => keyboard(screen)?.querySelector('[aria-label="Pavé"]'));
+		for (const name of ['1', 'Fraction', '4', 'Fois', '3']) await tap(screen, name);
+		// MathLive écrit `\\frac14` : 3 est hors de la fraction
+		expect(flat(field.value)).toBe('\\frac14\\times3');
+		await screen.unmount();
+	});
+
 	it('après un refus, ↑ rend la ligne d’avant ; Entrée répétée ne remplit pas l’historique', async () => {
 		const { screen, field } = await openCalculs('Collège');
 		await userEvent.keyboard('2+3{Enter}');

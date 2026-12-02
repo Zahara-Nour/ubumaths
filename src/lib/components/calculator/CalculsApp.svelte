@@ -52,8 +52,9 @@
 	// Constantes
 	/** Au doigt : téléphone et tablette */
 	const TOUCH_QUERY = '(pointer: coarse)';
-	/** Tablette à l'horizontale : deux colonnes (décision 8) */
-	const TWO_COLUMNS_QUERY = '(pointer: coarse) and (orientation: landscape) and (min-width: 768px)';
+	/** Tablette à l'horizontale : deux colonnes (décision 8) ; pas un téléphone couché (hauteur) */
+	const TWO_COLUMNS_QUERY =
+		'(pointer: coarse) and (orientation: landscape) and (min-width: 768px) and (min-height: 600px)';
 
 	// Variables
 	let latex = $state('');
@@ -181,10 +182,10 @@
 {/snippet}
 
 <div
-	class="calculatrice-calculs min-h-0 flex-1 {twoColumns
+	class="calculatrice-calculs min-h-0 flex-1 {twoColumns && keyboardMode !== null
 		? 'grid grid-cols-2 items-end gap-4'
 		: 'flex flex-col gap-2'}"
-	data-colonnes={twoColumns ? 2 : 1}
+	data-colonnes={twoColumns && keyboardMode !== null ? 2 : 1}
 >
 	<div class="flex min-h-0 flex-1 flex-col {twoColumns ? 'h-full' : ''}">
 		{#if lines.length === 0}

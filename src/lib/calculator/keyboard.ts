@@ -114,6 +114,7 @@ export const CALCULATOR_SHORTCUTS: Readonly<Record<string, string>> = {
 // Fonctions
 
 /** Le pavé fixe (décision 27), rangée par rangée : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3 + − x · 0 , ×10ⁿ Ans ↵. */
+// `_preset` : la touche de l'application changera au collège avec K6 (« ÷ reste »)
 export function fixedPad(_preset: Preset): CalculatorKey[] {
 	return [
 		...['7', '8', '9'].map(DIGIT),

@@ -129,7 +129,11 @@
 			</button>
 			<span class="text-xs text-muted-foreground">Toucher insère et revient au clavier</span>
 		</div>
-		<div class="calc-tools min-h-0 space-y-3 overflow-y-auto pb-1" aria-label="Liste des outils">
+		<div
+			class="calc-tools min-h-0 space-y-3 overflow-y-auto pb-1"
+			role="group"
+			aria-label="Liste des outils"
+		>
 			{#each families as family (family.title)}
 				{#if family.keys.length > 0}
 					<section class="space-y-1" aria-label={family.title}>
@@ -176,14 +180,18 @@
 				{/if}
 			</div>
 		{/if}
-		<div class="grid grid-cols-6 gap-x-1.5 gap-y-1" aria-label="Touches de l’application">
+		<div
+			class="grid grid-cols-6 gap-x-1.5 gap-y-1"
+			role="group"
+			aria-label="Touches de l’application"
+		>
 			{#each block as key (key.label)}
 				{@render keycap(key, mode === 'full' ? 'h-11' : 'h-12', mode === 'block')}
 			{/each}
 		</div>
 		{#if mode === 'full'}
 			<div class="mx-1 h-px bg-border"></div>
-			<div class="grid grid-cols-6 gap-x-1.5 gap-y-1" aria-label="Pavé">
+			<div class="grid grid-cols-6 gap-x-1.5 gap-y-1" role="group" aria-label="Pavé">
 				{#each pad as key (key.label)}
 					{@render keycap(key, 'h-11', false)}
 				{/each}
