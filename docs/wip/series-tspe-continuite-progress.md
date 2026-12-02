@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, découpage validé, composition proposée._
+_Mis à jour le 2026-12-02, composition validée, phase 0 du lot proposée._
 
-- **État** : découpage validé ; inventaire fait ; page à cocher de la composition publiée : https://claude.ai/artifact/EfvMcJYjFaWw7ehmkWLRTD (verdicts dans la collection `verdicts`).
-- **Prochaine action** : après validation 2, phase 0 du lot (~35 modèles), worktree `series-tspe-continuite`.
-- **En attente de David** : validation de la composition (page à cocher).
+- **État** : découpage et composition validés ; phase 0 du lot (34 modèles) proposée ; page à cocher de la composition publiée : https://claude.ai/artifact/EfvMcJYjFaWw7ehmkWLRTD (verdicts dans la collection `verdicts`).
+- **Prochaine action** : après validation 3, worktree `series-tspe-continuite`, JSON du lot, simulation, essai local.
+- **En attente de David** : validation de la phase 0 du lot.
 - **Pièges en cours** : modèle de chapitre sans chapitre de classe lié (0 diffusion tant qu'une classe ne le prend pas). La page à cocher est tirée des JSON du dépôt, pas de la prod.
 - **Worktree / branche** : pas encore.
 
@@ -77,6 +77,86 @@ Aucune démonstration [D] listée par le BO pour ce chapitre.
 Laissés : `1c4204c4` (David), `3c6d8ed7` démontrer le TVI par dichotomie (approfondissement, pas [D]),
 Newton / sécante (`85a3aec6`, `f8d3aff1`, `3bc7b3c9`, `f310b803`), `87044276` Héron et `f64ab8f3`
 (point fixe, chapitre Suites). Bilans : un modèle par notion, pris dans les séries. ≈ 35 à écrire.
+
+Composition **validée par David le 2026-12-02** (« je valide », aucun verdict à revoir).
+
+## Lot des modèles : phase 0 (proposée le 2026-12-02)
+
+34 modèles neufs, en brouillon, `grades: T_SPE`, un point par modèle (codes de prod). Formes :
+**Cours** = questions de cours (choix, vrai/faux, petite case) et 2 cartes à retourner, chacune un
+modèle à part (`courseCard`) ; **Méthodes** = choix simple de la démarche, jamais de calcul ;
+**Applications / Problèmes / Algorithmes** = cases. Chaque variation a un coup de pouce ; chaque case
+d'écriture mathématique, ses erreurs prévues. Question d'accès : personne ne lit rien de neuf
+(brouillons, visibles des seuls admin et prof).
+
+**A. Continuité en un point · Cours** (+ `7ea93a82` → 6)
+
+1. Définition : f continue en a ⟺ lim f(x) = f(a) quand x → a (choix parmi 4) — TSPE-425
+2. Carte « énonce la définition de la continuité en a » — TSPE-425
+3. Fonction par morceaux : continue en a ⟺ limite à gauche = limite à droite = f(a) (vrai/faux) — TSPE-425
+4. Réciproque fausse : continue n'implique pas dérivable ; choisir le contre-exemple (|x| ou √x en 0) — TSPE-426
+5. Fonctions usuelles : cocher celles qui sont continues sur ℝ (polynôme, exp, |x|, 1/x, √x) — TSPE-425
+
+**B. Continuité en un point · Méthodes** (5)
+
+1. Fonction par morceaux, continuité en a : que faut-il calculer ? — TSPE-425
+2. Trouver le paramètre qui rend f continue : quelle égalité écrire ? — TSPE-425
+3. Sur une courbe : saut (non continue) ou point anguleux (continue, non dérivable) ? — TSPE-425
+4. Montrer que f n'est pas dérivable en a : quelle limite étudier ? (taux d'accroissement) — TSPE-426
+5. Prolonger f par continuité en a : que calculer et quelle valeur donner à f(a) ? — TSPE-437
+
+**C. Continuité en un point · Applications** (+ 3 → 4)
+
+1. Paramètre : f définie par morceaux (affine / second degré / exponentielle), valeur de a qui la rend continue (case) — TSPE-425
+
+**D. Suites et fonctions continues · Cours** (4)
+
+1. Si uₙ → ℓ et f continue en ℓ, alors f(uₙ) → f(ℓ) (choix) — TSPE-427
+2. uₙ₊₁ = f(uₙ) convergente, f continue : la limite vérifie ℓ = f(ℓ) (choix) — TSPE-432
+3. Vrai ou faux : une solution de f(x) = x est forcément la limite ; sans continuité, ℓ = f(ℓ) peut tomber — TSPE-432
+4. Intervalle stable : f([a ; b]) ⊂ [a ; b] et u₀ ∈ [a ; b] ⟹ uₙ ∈ [a ; b] pour tout n (choix) — TSPE-432
+
+**E. Suites et fonctions continues · Applications** (+ 3 → 4)
+
+1. ℓ = f(ℓ) avec f(x) = ax/(x + c) : deux solutions, garder celle compatible avec la minoration donnée (case) — TSPE-432
+
+**F. Théorème des valeurs intermédiaires · Cours** (+ `c10096eb`, `fe7f5218` → 5)
+
+1. Conclusion du TVI : « au moins une » / « exactement une » / « aucune » solution (choix) — TSPE-428
+2. Carte « énonce le théorème des valeurs intermédiaires » — TSPE-428
+3. Fonction non continue avec f(a) < 0 < f(b) : le TVI s'applique-t-il ? f s'annule-t-elle forcément ? (vrai/faux) — TSPE-428
+
+**G. Théorème des valeurs intermédiaires · Méthodes** (5)
+
+1. Montrer que f(x) = k a au moins une solution sur [a ; b] : que vérifier ? — TSPE-428
+2. Montrer qu'il y en a exactement une : que faut-il de plus ? — TSPE-429
+3. Nombre de solutions sur ℝ d'après un tableau de variations : comment procéder ? — TSPE-430
+4. Rédaction du cas strictement monotone : ranger les étapes (continuité, monotonie, k entre les images, conclusion) — TSPE-430
+5. Intervalle ouvert ou infini : par quoi remplacer f(a) et f(b) ? (les limites) — TSPE-429
+
+**H. Théorème des valeurs intermédiaires · Applications** (+ 2 → 4)
+
+1. f(x) = x³ + 3x − c sur [a ; b] : signe de f′, f(a), f(b), nombre de solutions de f(x) = 0 (cases) — TSPE-430
+2. g(x) = eˣ + x sur ℝ : limites aux bornes, nombre de solutions de g(x) = k (case) — TSPE-430
+
+**I. Théorème des valeurs intermédiaires · Problèmes** (4)
+
+1. Bénéfice B(x) (cubique sur [0 ; 5], tableau donné) : nombre de productions pour un bénéfice nul (case) — TSPE-430
+2. Température continue sur une journée, T(0) et T(12) donnés : a-t-elle valu 20 °C ? (choix justifié) — TSPE-428
+3. Population strictement croissante : le seuil est atteint une seule fois, année encadrée par un tableau (cases) — TSPE-430
+4. Altitude d'un objet lancé, strictement décroissante après le sommet : instant unique où h = h₀ (case) — TSPE-430
+
+**J. Encadrer une solution · Applications** (+ `d3ae0f61` → 4)
+
+1. Balayage au pas 0,01 : tableau donné, encadrement d'amplitude 0,01 (cases) — TSPE-431
+2. Une étape de dichotomie à la main : f(m) donné, intervalle suivant (cases) — TSPE-431
+3. Arrondi au centième de α à partir d'un encadrement et du signe de f au milieu (case) — TSPE-431
+
+**K. Encadrer une solution · Algorithmes** (+ `641e5a83`, `a48f550e` → 3)
+
+1. Dichotomie : nombre d'étapes pour une amplitude ≤ 10⁻ᵖ en partant de [a ; b] (case) — TSPE-433
+
+Bilans : un modèle publié par notion, choisis à la composition du fichier des séries.
 
 ## Journal
 
