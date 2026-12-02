@@ -5,21 +5,26 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, phase 0 validée, K1 commence._
+_Mis à jour le 2026-12-02, après #3605 (K0 mergée)._
 
-- **État** : 32 décisions prises ; **phase 0 écrite** (§ « Phase 0 », découpage K1 à K12,
-  comportements de K1 à K6) ; rien n'est codé.
-- **Prochaine action** : K0 (valeur approchée pleine précision + unité d'angle dans le contexte,
-  additif) puis K1, dans le worktree `ubumaths-wt-calculatrice`, tests d'abord.
-- **En attente de David** : Q8 (affichage de `arccos(0,6)` en degrés, pour K1). K0 écrite,
-  corrections de revue en cours (agent), puis push et PR.
-- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1) : ce qui attend C2 à C8
-  de `registre-reference` attend, sans remplacement de texte maison. K6 ajoute deux commandes au
-  registre : prévenir `registre-reference` avant. Tout choix qui touche le registre ou la mémoire
-  des objets se transmet à cette session (son journal, § « Message de la session calc »).
-  Existent : `object-memory.ts` (`plainStore`), `NaturalField.svelte`, `GraphSVG.svelte`,
-  `SIMULATIONS` ; maquettes https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
-- **Worktree / branche** : `ubumaths-wt-calculatrice` · `feat/calculatrice-k0` (commit `972eaa99aa` + corrections).
+- **État** : phase 0 validée (Q1 à Q7) ; **K0 mergée (#3605)** : le registre rend `fullDecimal`
+  (pleine précision, aucun chiffre faux, sur demande : `CalculationContext.fullPrecision`) et
+  lit `angleUnit: 'deg'` sur les lignes de calcul (cos(60) → 1/2, arccos(1/2) → 60). Pas en prod
+  (aucun `deploy:prod` demandé ; rien de visible).
+- **Prochaine action** : **K1** (coquille + Calculs sans noms, page `/calculatrice` masquée en
+  prod), worktree neuf `ubumaths-wt-calculatrice-k1` depuis `origin/main`, tests d'abord ;
+  comportements K1-N1 à K1-E2 du § « Phase 0 ». Contexte à passer : `names: new Map()`,
+  `fullPrecision: true`, `angleUnit` (collège 'deg' ; lycée 'rad' au départ).
+- **En attente de David** : **Q8** — en degrés, `arccos(0,6)` : afficher seulement
+  `≈ 53,13010` (reco) ou aussi `180 arccos(3/5)/π` ; et s'il veut inscrire les défauts
+  antérieurs de `decimal` vus en revue (`ln(1+10^(-12))`, `e^(10^(-10))-1` dit exact,
+  `tan(1,5707963)`, `floor(e^40)`) — non inscrits, aucun élève n'y tombe.
+- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). Pour K7 : en degrés, une
+  fonction de l'utilisateur reste en radians (`f(x) = cos(x)`, `f(60)`). Tout choix qui touche
+  le registre ou la mémoire se transmet à `registre-reference` (C2 mergée : API de la décision 32,
+  § « K0 — Réponse de registre-reference »). Maquettes
+  https://claude.ai/artifact/A5pUNBMqnBKY7GfvZuNYjF.
+- **Worktree / branche** : aucun (celui de K0 retiré par `pr:merger`).
 
 ---
 
