@@ -5,17 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3618 (K4, Hasard, mergée)._
+_Mis à jour le 2026-12-02, K5 écrit et revu, PR à ouvrir._
 
-- **État** : K0 à K4 et #3615 mergées. Aucun worktree ouvert.
-- **Prochaine action** : K5 (tracé), dans un worktree neuf `ubumaths-wt-calculatrice-k5`
-  (`feat/calculatrice-k5`) ; ensuite le téléphone à l'horizontale.
+- **État** : K0 à K4 mergées ; K5 (deux doigts, « Ajuster », banc `/dev/banc-trace` face à
+  NumWorks) écrit, revu, corrigé sur `feat/calculatrice-k5`. Écart V178 inscrit (marques
+  d'analyse sur les courbes denses).
+- **Prochaine action** : PR de K5, CI, merge ; puis le téléphone à l'horizontale.
 - **En attente de David** : essai sur un vrai téléphone (clavier du système, zone de sécurité,
-  barre repliée de K3) ; avis sur les choix K4 faits sans question (fréquences décimales, pas %).
+  barre repliée de K3, **zoom à deux doigts**) ; avis sur les choix K4 (fréquences décimales,
+  pas %) ; V178 : plafonner les marques d'analyse sur une courbe dense ?
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
   Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port).
-- **Worktree / branche** : aucun (K4 retiré après merge).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k5` · `feat/calculatrice-k5`.
 
 ---
 
@@ -887,3 +889,49 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
 - `new Array(n).fill` → `Array.from` (unicorn) dans `hasard.ts`.
 - Graduation du bord droit vue dans l'Atelier (`.fréquence L M 1000`, Chromium) : « 1000 » tient
   dans le cadre, alignée à droite ; aucune erreur de console.
+
+### K5 — écriture (2026-12-02, branche `feat/calculatrice-k5`)
+
+- **Deux doigts** (`pinchViewport`, `src/lib/grapheur/gestes-fenetre.ts`) : l'écart des doigts
+  fixe le zoom (même rapport sur les deux axes), le point sous le milieu des doigts y reste ;
+  glisser à deux doigts déplace. `GraphSVG` suit les pointeurs posés : le second doigt ouvre le
+  geste (avant, il remplaçait le premier et la vue sautait), le doigt restant reprend le
+  déplacement sans saut, `pointercancel` clôt le geste sans épingler. Doigt dont la levée s'est
+  perdue : oublié au premier doigt suivant (`isPrimary`).
+- **Zoom sur un axe** : existait déjà (glisser le long d'un axe, à 20 px près, souris ou doigt) ;
+  rien de neuf.
+- **« Ajuster »** (`fitToCurves`, bouton à côté de la maison) : abscisses gardées, ordonnées qui
+  montrent les courbes et nuages visibles (comme ZoomFit). Les 2 % d'ordonnées extrêmes sont
+  laissées hors du cadre seulement quand elles étirent la fenêtre plus de 4 fois (pôle) : x² − 40
+  et eˣ sont montrés en entier, 1/x reste lisible. Rien à cadrer → message, vue inchangée.
+  `fitViewport` de `geometry-core` (cadre sur des points) n'a pas servi : il ne sait pas écarter
+  un pôle.
+- Tests : 13 unitaires, 6 de composant (3 vérifiés rouges sur l'ancien `GraphSVG`).
+- **Banc** (K5-N2) : `/dev/banc-trace`, six cas de `banc-trace.ts` (sin(1/x), ln x près de 0,
+  √x au bord, x sin x sur [−100 ; 100], tan x, morceaux) tracés en direct à côté des captures
+  du simulateur NumWorks (`scripts/banc-trace-numworks.ts` → `static/dev/banc-trace/`, même
+  fenêtre imposée par le menu Axes). Simulateur recompilé ce jour (binaire dans
+  `extern/numworks-epsilon/epsilon/output/…`, pas `output/…` comme le disait la mémoire).
+- **Vu sur le banc** : tracé fidèle partout (ln descend au bas du cadre, √x touche l'origine,
+  tan x sans barre entre branches, x sin x touche ses enveloppes, saut avec rond creux). Seul
+  défaut : sur une courbe dense (tan x : six étiquettes d'asymptotes ; x sin x et sin(1/x) : des
+  dizaines de zéros et extremums marqués), les marques de l'analyse couvrent les courbes →
+  écart du registre, question à David (plafonner ?).
+- **Vu à l'écran** : Chromium tactile (Pixel 7, événements tactiles CDP) sur
+  `/grapheur?f=x^2-40` : écart des doigts ×4 → fenêtre de ±10 à ±2,5 ; « Ajuster » ensuite →
+  y de −40 à −34 sur ces abscisses ; aucune erreur de console. iPhone SE (375 px) : la barre à
+  huit boutons débordait de quelques pixels → espaces resserrés sous 640 px.
+
+### K5 — corrigés de la revue (2026-12-02, `code-reviewer` Sonnet, aucun bloquant)
+
+- Un troisième doigt qui se levait cassait le zoom (le pinch passait en déplacement) : seule la
+  levée d'un doigt du zoom le termine, même garde sur `pointercancel`.
+- `isPrimary` vaut par type de pointeur : la souris effaçait les doigts posés → on n'oublie que
+  les pointeurs du même type.
+- « Ajuster » écrêtait aussi les points des nuages (droite y = 2 + point (3 ; 50) : point hors
+  cadre) → l'écrêtage ne porte que sur les courbes, points ajoutés ensuite, tous montrés.
+- « Ajuster » ignorait les suites → termes des suites en rangs cadrés ; l'escalier non.
+- Assumé et écrit (doc, commentaire) : un pic plus étroit que 4 % de la fenêtre passe pour un
+  pôle. Laissé : dérive de l'ancre au-delà de 10¹⁰ ou sous 10⁻⁶ de large.
+- 5 tests de plus (4 rouges sans la correction ; celui de l'épinglage après un zoom protège un
+  comportement déjà juste). Doc : `grapheur.md`, `utilitaires-et-demos.md` (`/dev/banc-trace`).
