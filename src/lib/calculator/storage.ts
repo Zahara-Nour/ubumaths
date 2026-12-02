@@ -1,5 +1,5 @@
 /**
- * L'état de la calculatrice de la page `/calculatrice`, dans le navigateur
+ * L'état de la calculatrice de la page publique, dans le navigateur
  * (décision 25 du chantier calculatrice : rien sur le serveur ; décision 9 :
  * elle rouvre là où l'élève l'a laissée).
  *

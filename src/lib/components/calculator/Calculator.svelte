@@ -1,0 +1,166 @@
+<!--
+	La calculatrice de Chiphre (chantier calculatrice, K1)
+	=====================================================
+
+	Un moteur, deux préréglages (décision 3) : le choix Collège / Lycée la
+	première fois, puis l'accueil à tuiles (décision 9) et l'application ouverte.
+	Elle rouvre là où l'élève l'a laissée : l'état reste dans le navigateur
+	(décision 25, `storage.ts`), jamais sur le serveur.
+
+	K1 : Calculs seule ; les autres tuiles annoncent leur arrivée.
+-->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import ChevronLeft from '@lucide/svelte/icons/chevron-left';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import CalculsApp from './CalculsApp.svelte';
+	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
+	import {
+		APP_LABELS,
+		PRESET_APPS,
+		PRESET_LABELS,
+		PRESETS,
+		READY_APPS,
+		startingAngleUnit,
+		type AppId,
+		type Preset
+	} from '#lib/calculator/presets.ts';
+	import {
+		addLine,
+		clearLines,
+		emptyState,
+		loadState,
+		openApp,
+		saveState,
+		type CalculatorState,
+		type CalculsLine,
+		type StateStorage
+	} from '#lib/calculator/storage.ts';
+	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+
+	// Variables
+	let calculator = $state<CalculatorState>(emptyState());
+	let engine = $state<CalculsEngine | null>(null);
+	let angleUnit = $state<AngleUnit>('rad');
+	let storage: StateStorage | null = null;
+
+	const preset = $derived(calculator.preset);
+	const current = $derived(preset === null ? null : calculator.calculators[preset]);
+
+	// Fonctions
+	function update(next: CalculatorState) {
+		calculator = next;
+		saveState(next, storage);
+	}
+
+	function choosePreset(chosen: Preset) {
+		angleUnit = startingAngleUnit(chosen);
+		update({ ...calculator, preset: chosen });
+	}
+
+	function open(app: AppId | null) {
+		if (preset === null) return;
+		update(openApp(calculator, preset, app));
+	}
+
+	function addCalculsLine(line: CalculsLine, ans: string | null) {
+		if (preset === null) return;
+		update(addLine(calculator, preset, line, ans));
+	}
+
+	function clear() {
+		if (preset === null) return;
+		update(clearLines(calculator, preset));
+	}
+
+	onMount(() => {
+		try {
+			storage = window.localStorage;
+		} catch {
+			// Stockage refusé : la calculatrice marche sans rouvrir son état (K1-L4)
+			storage = null;
+		}
+		calculator = loadState(storage);
+		if (calculator.preset !== null) angleUnit = startingAngleUnit(calculator.preset);
+		engine = createCalculsEngine();
+	});
+</script>
+
+<section class="mx-auto flex h-full w-full max-w-xl flex-col gap-3" aria-label="Calculatrice">
+	{#if preset === null}
+		<div class="space-y-4 py-6 text-center">
+			<p class="text-lg">Quelle calculatrice ?</p>
+			<div class="flex justify-center gap-3">
+				{#each PRESETS as choice (choice)}
+					<Button size="lg" class="min-w-32" onclick={() => choosePreset(choice)}>
+						{PRESET_LABELS[choice]}
+					</Button>
+				{/each}
+			</div>
+			<p class="text-sm text-muted-foreground">Tu pourras changer ensuite.</p>
+		</div>
+	{:else if current !== null}
+		<div class="flex items-center justify-between gap-2">
+			{#if current.app !== null}
+				<Button variant="ghost" size="sm" class="-ml-2" onclick={() => open(null)}>
+					<ChevronLeft class="size-4" aria-hidden="true" />
+					Applications
+				</Button>
+			{:else}
+				<span class="text-sm text-muted-foreground">Applications</span>
+			{/if}
+			<div class="flex rounded-lg border border-border p-0.5" role="group" aria-label="Préréglage">
+				{#each PRESETS as choice (choice)}
+					<button
+						type="button"
+						class="rounded-md px-2.5 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring {choice ===
+						preset
+							? 'bg-primary text-primary-foreground'
+							: 'text-muted-foreground hover:bg-muted'}"
+						aria-pressed={choice === preset}
+						onclick={() => choice !== preset && choosePreset(choice)}
+					>
+						{PRESET_LABELS[choice]}
+					</button>
+				{/each}
+			</div>
+		</div>
+
+		{#if current.app === null}
+			<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Applications">
+				{#each PRESET_APPS[preset] as app (app)}
+					{@const ready = READY_APPS.has(app)}
+					<li>
+						<button
+							type="button"
+							class="flex h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border border-border text-base font-semibold focus-visible:outline-2 focus-visible:outline-ring {ready
+								? 'bg-background hover:border-primary hover:bg-muted'
+								: 'cursor-not-allowed bg-muted/40 text-muted-foreground'}"
+							disabled={!ready}
+							onclick={() => open(app)}
+						>
+							{APP_LABELS[app]}
+							{#if !ready}
+								<span class="text-xs font-normal">Bientôt</span>
+							{/if}
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{:else if engine === null}
+			<p class="py-6 text-center text-muted-foreground">Chargement…</p>
+		{:else}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<CalculsApp
+				{engine}
+				{preset}
+				{angleUnit}
+				lines={current.lines}
+				ans={current.ans}
+				online={addCalculsLine}
+				onclear={clear}
+				onangleunit={(unit) => (angleUnit = unit)}
+			/>
+		{/if}
+	{/if}
+</section>
