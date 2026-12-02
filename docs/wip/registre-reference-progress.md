@@ -23,8 +23,7 @@ _Mis à jour le 2026-12-02, après #3604 (C2), phase 0 de C3 écrite._
   reste `\text{our}x=1` (l'oublier s'il ne se reproduit pas).
 - **Prochaine action** : **PR C3 — valeurs et fonctions sur une ligne de calcul**. **Phase 0
   écrite le 2026-12-02** (section « PR C3 — phase 0 » en fin de journal : sonde, comportements,
-  trois questions) : ATTENDRE les réponses de David à Q-C3-1, Q-C3-2, Q-C3-3, puis tests rouges,
-  code. Rien n'est codé. **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
+  trois questions) : VALIDÉE ; suite : tests rouges, code, revue Opus, PR. **C2 mergée (#3604)**, pas en prod (aucun `deploy:prod` demandé).
 - **État après C2** : UNE lecture d'une ligne qui définit (`readDefinitionLine`,
   `mathAST/cli/core/definition-line.ts`) et UN rangement en deux temps (`planDefinition`,
   `storeDefinition`, `object-memory/definition.ts`) pour valeur, fonction, suite explicite ;
@@ -53,8 +52,8 @@ a > 0` rend du charabia ; `a + 1 = 3` avec a en attente répond « faux » ; `f(
   reproduit, oublié). **Tranché par David (« je te suis pour D30 ») — NE PAS reposer** : l'écart
   D30 reste ouvert jusqu'à l'étape D, preuve changée (`pnpm math "u(n+1) = 2u(n)"` répond encore
   « pas encore »).
-- **En attente de David** : Q-C3-1 (`f(x+1)` recopié ou développé), Q-C3-2 (valeur ou suite en
-  attente d'une valeur : répondre avec la lettre), Q-C3-3 (`p(2)` quand p attend une fonction).
+- **En attente de David** : rien. **Phase 0 de C3 validée le 2026-12-02 — NE PAS reposer** :
+  Q-C3-1 (a), Q-C3-2 (a), Q-C3-3 (a) ; réponses en fin de journal.
 - **Tranché le 2026-12-02 (« je te suis », après l'explication de l'étape C en mots simples) —
   NE PAS reposer** : neuf PR C1 à C9 dans l'ordre écrit ; `b <- 5` et `a := 2` tapés dans
   l'Atelier sont refusés d'une phrase (« écris b = 5 »), comme dans `pnpm math` ; statistiques,
@@ -4042,7 +4041,7 @@ Défauts antérieurs de `decimal` vus par sa revue, NON inscrits (David n'a pas 
 `floor(e^40)`. À garder en tête pour le retrait de l'arrondi du registre (Q5), qui revient à ce
 chantier.
 
-## PR C3 — phase 0 : valeurs et fonctions sur une ligne de calcul (2026-12-02, EN ATTENTE de David)
+## PR C3 — phase 0 : valeurs et fonctions sur une ligne de calcul (2026-12-02, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c3`, branche `feat/registre-reference-c3`. Rien n'est codé.
 
@@ -4146,3 +4145,15 @@ Opus (mathAST). Pas de données d'élèves.
   (q lue comme un nombre, c'est faux). (a) refus avec le message de la carte : « En attente de
   « q », qui n'est pas encore défini. » (reco, c'est ce que répondent déjà les commandes) ;
   (b) laisser.
+
+### Réponses de David (2026-12-02) — NE PAS reposer
+
+- **Q-C3-1 : (a)** (« je valide ») — `f(x)` → `x²`, `f(x+1)` → `(x+1)²`, `f(2x)` → `4x²`.
+- **Q-C3-2 : (a)** (« je valide ») — une valeur ou une suite explicite en attente d'une valeur
+  répond avec la lettre (`a + 1` → `b + 2`, `u(3)` → `3a`) ; égalité ou comparaison → « Le
+  résultat dépend de b… ».
+- **Q-C3-3 : (a)** (« ok pour a ») — `p(2)` quand p attend une FONCTION : refus avec le message
+  de la carte. David avait proposé `q(2) + 1` avec une note ; écarté pour C3 parce que
+  `p(x) = q(x)+1` puis `q = 3` est accepté aujourd'hui (p(2) → 7, `q(x)` lu q × x) : tant que q
+  n'existe pas, on ne sait pas si c'est une fonction. Non inscrit comme question à part (il n'a
+  pas demandé).

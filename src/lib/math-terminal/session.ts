@@ -196,9 +196,13 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
 function calculate(session: TerminalSession, line: string): string {
 	// Un objet en attente ou en erreur n'est pas dans le contexte : le registre le
 	// dirait « inconnu », ou le lirait comme une lettre (`.dériver g` → 0)
-	const unready = unreadyCitedIn(session.memory, line);
+	const context = calculationContextOf(session.memory);
+	// … sauf, sur une ligne de calcul, un objet en attente d'une VALEUR : le registre
+	// répond avec la lettre attendue (`f(2)` → `2a`, PR C3). Les commandes : PR C4
+	const answered = line.startsWith('.') ? undefined : context.pending?.awaited;
+	const unready = unreadyCitedIn(session.memory, line, answered);
 	if (unready !== null) return describe(session.memory, unready);
-	const result = session.engine.executeTyped(line, calculationContextOf(session.memory));
+	const result = session.engine.executeTyped(line, context);
 	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
 	return result.output || result.error?.message || (result.success ? '' : UNREADABLE);
 }
@@ -208,10 +212,14 @@ function calculate(session: TerminalSession, line: string): string {
  * texte, après le nom de la commande : le nom, seul entre deux caractères qui
  * ne sont pas des lettres (`2g(3)`, `g'(1)`, `a + 1` ; pas le s de `sin`).
  */
-function unreadyCitedIn(memory: ObjectMemory, line: string): AtelierObject | null {
+function unreadyCitedIn(
+	memory: ObjectMemory,
+	line: string,
+	answered?: ReadonlyMap<string, unknown>
+): AtelierObject | null {
 	const text = line.replace(/^\.\S+/, '');
 	for (const object of memory.objects) {
-		if (object.status === 'ok') continue;
+		if (object.status === 'ok' || answered?.has(object.name) === true) continue;
 		const name = object.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 		if (new RegExp(`(?<![A-Za-z_\\\\])${name}(?![A-Za-z_0-9])`).test(text)) return object;
 	}

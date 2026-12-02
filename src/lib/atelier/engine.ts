@@ -195,9 +195,65 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 
 	// Tous les noms pris, prêts ou non : la lecture d'une ligne qui définit (PR C2)
 	const names = new Map(memory.objects.map((object) => [object.name, object.kind]));
-	const context: CalculationContext = { values, functions, names };
+	const pending = pendingOf(memory);
+	const context: CalculationContext = {
+		values,
+		functions,
+		names,
+		...(pending !== null && { pending })
+	};
 	contexts.set(memory, { mark, context });
 	return context;
+}
+
+/**
+ * Les objets EN ATTENTE d'une valeur, pour le contexte de calcul (PR C3) :
+ * `f(x) = a x` et `u(n) = a n` sans a, `a = b + 1` sans b. Leur formule, tout
+ * ce qui est connu remplacé — valeurs posées, fonctions citées, et les valeurs
+ * en attente entre elles (`c = a + 2` → `b + 3`) : seules les lettres attendues
+ * restent. `null` : aucun.
+ *
+ * ⚠️ En attente de VALEURS seulement (`missing` en `as: 'value'`, comme
+ * `parametersOf`) : sans la fonction qu'il attend, un objet ne vaut rien.
+ */
+function pendingOf(memory: ObjectMemory): CalculationContext['pending'] | null {
+	const bodies = new Map<string, { readonly ast: MathNode; readonly parameter: string | null }>();
+	const awaited = new Map<string, readonly string[]>();
+	for (const object of memory.objects) {
+		if (object.status !== 'pending') continue;
+		const missing = object.missing ?? [];
+		if (missing.length === 0 || missing.some((m) => m.as !== 'value')) continue;
+		const parameter =
+			object.kind === 'function'
+				? 'x'
+				: object.kind === 'sequence' && object.mode === 'explicit'
+					? 'n'
+					: object.kind === 'value'
+						? null
+						: undefined;
+		if (parameter === undefined) continue;
+		const body = substitutedAstOf(memory, object.name, { forDerivation: true });
+		if (!body.ok) continue;
+		bodies.set(object.name, { ast: body.ast, parameter });
+		awaited.set(
+			object.name,
+			missing.map((m) => m.name)
+		);
+	}
+	if (bodies.size === 0) return null;
+
+	// Les valeurs en attente entre elles : `c = a + 2` avec `a = b + 1` vaut `b + 3`
+	// (`substitute` itère ; une définition circulaire est en erreur, jamais en attente)
+	const letters: Record<string, MathNode> = {};
+	for (const [name, body] of bodies) if (body.parameter === null) letters[name] = body.ast;
+	const values = new Map<string, MathNode>();
+	const functions: FunctionBindings = {};
+	for (const [name, body] of bodies) {
+		const ast = substitute(body.ast, letters);
+		if (body.parameter === null) values.set(name, ast);
+		else functions[name] = { expression: ast, parameters: [body.parameter] };
+	}
+	return { functions, values, awaited };
 }
 
 /**
@@ -550,6 +606,20 @@ export function expandInput(memory: ObjectMemory, text: string): string {
 	// s'évalue pas mais se dérive, et `k'` doit valoir `b`.
 	const { derivableFunctions, reciprocals } = bindingsOf(memory, '');
 	const expanded = expandedOrSkipped(ast, derivableFunctions, reciprocals);
+	return expanded === null ? text : toCustom(expanded);
+}
+
+/**
+ * Les réciproques (`f⁻¹(5)`) d'une ligne de calcul, développées avant de la
+ * donner au registre, qui ne les lit pas encore dans le contexte (PR C6). Les
+ * dérivées, elles, y sont lues (`context-calls.ts`, PR C3) : la ligne reste
+ * telle que tapée.
+ */
+export function expandReciprocals(memory: ObjectMemory, text: string): string {
+	if (!INVERSE_WRITTEN.test(text)) return text;
+	const ast = astOf(text, 'url', memory.functionNames);
+	if (ast === null) return text;
+	const expanded = expandedOrSkipped(ast, {}, reciprocalResolver(memory));
 	return expanded === null ? text : toCustom(expanded);
 }
 

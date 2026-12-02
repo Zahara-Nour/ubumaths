@@ -1,0 +1,202 @@
+/**
+ * Les appels d'une ligne de calcul, remplacés à partir du contexte de calcul
+ * (ADR 0048 ; registre-reference, étape C, PR C3) : ce que l'Atelier faisait à
+ * la main avant d'appeler le registre (`parameterizedLine`, `expandedCalls`,
+ * `expandInput`), et que `pnpm math` et la calculatrice n'avaient pas.
+ *
+ * - `f'(2)`, `f''(x)`, `f'` : la dérivée de la formule du contexte, toujours ;
+ * - `f(2)` d'une fonction EN ATTENTE d'une valeur (`f(x) = a x`) : `2a`, la
+ *   lettre reste (V56) ; de même une suite explicite (`u(3)` → `3a`) et une
+ *   valeur (`a = b + 1` : `a + 1` → `b + 2`) — Q-C3-2, David, 2026-12-02 ;
+ * - `f(x+1)` d'une fonction prête, quand la ligne garde une lettre libre :
+ *   `(x+1)^2` — Q-C3-1, David, 2026-12-02. Sans lettre libre (`f(2)`), rien
+ *   n'est remplacé ici : le calcul évalue l'appel lui-même, comme avant.
+ *
+ * @module mathAST/cli/core/context-calls
+ */
+
+import type { MathNode } from '../../types';
+import type { FunctionDefinition } from '../../eval/function-bindings';
+import type { CalculationContext } from './calculation-context';
+import type { ErrorCode } from '../types';
+import { getVariables, substitute } from '../../eval/substitute';
+import { differentiate } from '../../differentiation';
+import { finalDerivative } from '../../pedagogical-differentiation/final-form';
+import { simplify } from '../../simplify/simplify';
+import { mapNode } from '../../transforms';
+import { isFunction, isNumber, isPiecewise, isRelation, isVariable } from '../../guards';
+import { dependsOnMessage } from './parameter-refusal';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+/** Ce que devient l'arbre d'une ligne de calcul, lu avec le contexte. */
+export type ContextCalls =
+	| {
+			readonly reads: 'tree';
+			readonly ast: MathNode;
+			/** Les lettres attendues par les objets en attente que la ligne cite. */
+			readonly awaited: readonly string[];
+	  }
+	| { readonly reads: 'refusal'; readonly message: string; readonly awaited?: true }
+	| { readonly reads: 'division-by-zero' };
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/**
+ * Une égalité ou une comparaison qui cite un objet en attente d'une valeur :
+ * refus destiné à l'élève (« Le résultat dépend de a… »).
+ */
+export const VALUE_AWAITED = 'VALUE_AWAITED' satisfies ErrorCode;
+
+/** Le nom d'un objet de l'appelant : une lettre, un indice éventuel (`f`, `f_1`). */
+const OBJECT_NAME = /^[A-Za-z](?:_\d+)?$/;
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+/** Un dénominateur qui vaut 0, une fois réduit (`a/(1-1)`). */
+function hasZeroDenominator(ast: MathNode): boolean {
+	let found = false;
+	mapNode(ast, (node) => {
+		if (!found && node.type === 'division') {
+			const denominator = simplify(node.denominator).result;
+			found = isNumber(denominator) && Number(denominator.value) === 0;
+		}
+		return node;
+	});
+	return found;
+}
+
+/** L'arbre porte-t-il une fonction par morceaux ? Ses appels attendent la PR C6. */
+function hasPieces(ast: MathNode): boolean {
+	let found = false;
+	mapNode(ast, (node) => {
+		if (isPiecewise(node)) found = true;
+		return node;
+	});
+	return found;
+}
+
+/** La dérivée d'ordre `order` d'une formule en x, dans la forme finale des cartes `f′`. */
+function derivativeOf(expression: MathNode, order: number): MathNode {
+	let derived = expression;
+	for (let done = 0; done < order; done++) {
+		derived = finalDerivative(differentiate(derived), expression);
+	}
+	return derived;
+}
+
+/**
+ * L'arbre d'une ligne de calcul, ses appels remplacés d'après le contexte.
+ *
+ * ⚠️ De l'INTÉRIEUR vers l'extérieur (`mapNode` est ascendant) : l'argument est
+ * déjà remplacé quand l'appel qui le contient l'est — `f(f(x))` donne `a(ax)`.
+ * Puis UNE seule passe de `substitute` : itéré, x remplacé par `2x` l'était dix
+ * fois (`f(2x)` → 1024a).
+ *
+ * Quand la ligne cite un objet en attente, chaque appel remplacé est RÉDUIT
+ * (`simplify`) : le calcul rend telle quelle une ligne qui garde des lettres, et
+ * `f(2)+1` affichait `(a*2)+1`. Seuls les appels le sont : `x+x` tapé reste tel
+ * quel.
+ *
+ * Refus : une égalité ou une comparaison qui cite un objet en attente
+ * (`f(2) = 4` répondait `false`, vrai pour a = 2) ; la dérivée d'un nom que
+ * l'appelant ne connaît pas. Un dénominateur nul après le remplacement (`a/x`
+ * en 0) : « Division par zéro », comme sans paramètre.
+ */
+export function withContextCalls(ast: MathNode, context: CalculationContext): ContextCalls {
+	const ready = context.functions;
+	const pendingFunctions = context.pending?.functions ?? {};
+	const pendingValues = context.pending?.values;
+	const awaitedBy = context.pending?.awaited;
+
+	// `f` seule : sa formule (`x^2`, `a x`) ; une valeur posée du même nom l'emporte
+	if (isVariable(ast) && !context.values.has(ast.name)) {
+		const alone = ready[ast.name] ?? pendingFunctions[ast.name];
+		if (alone !== undefined && alone.parameters.length === 1) {
+			return { reads: 'tree', ast: alone.expression, awaited: awaitedBy?.get(ast.name) ?? [] };
+		}
+	}
+
+	// Ce que la ligne cite d'en attente, et les lettres que ces objets attendent
+	const awaited: string[] = [];
+	let unknownDerivative: string | null = null;
+	mapNode(ast, (node) => {
+		const cited =
+			(isFunction(node) && node.name in pendingFunctions) ||
+			(isVariable(node) && pendingValues?.has(node.name) === true);
+		if (cited) {
+			for (const letter of awaitedBy?.get(node.name) ?? []) {
+				if (!awaited.includes(letter)) awaited.push(letter);
+			}
+		}
+		if (
+			isFunction(node) &&
+			(node.derivativeOrder ?? 0) >= 1 &&
+			OBJECT_NAME.test(node.name) &&
+			!context.names.has(node.name)
+		) {
+			unknownDerivative ??= node.name;
+		}
+		return node;
+	});
+	if (unknownDerivative !== null) {
+		return {
+			reads: 'refusal',
+			message: `« ${unknownDerivative} » n'existe pas : sa dérivée non plus.`
+		};
+	}
+	const pendingCited = awaited.length > 0;
+	if (pendingCited && isRelation(ast)) {
+		return { reads: 'refusal', message: dependsOnMessage(awaited), awaited: true };
+	}
+
+	// Une lettre libre (`f(x+1)`, `f(2) + x`) : les fonctions prêtes sont remplacées aussi
+	const free = [...getVariables(ast)].some((name) => !context.values.has(name));
+	let divisionByZero = false;
+	let underivable: string | null = null;
+	const replaced = mapNode(ast, (node) => {
+		if (isVariable(node)) return pendingValues?.get(node.name) ?? node;
+		if (!isFunction(node) || node.isInverse === true || node.power !== undefined) return node;
+		const pending = node.name in pendingFunctions;
+		const definition: FunctionDefinition | undefined = pending
+			? pendingFunctions[node.name]
+			: ready[node.name];
+		if (definition === undefined || definition.parameters.length !== 1) return node;
+		const [parameter] = definition.parameters;
+		const order = node.derivativeOrder ?? 0;
+		let body = definition.expression;
+		if (order >= 1) {
+			// La dérivée d'une suite n'existe pas : le calcul dira son refus
+			if (parameter !== 'x' || node.args.length > 1) return node;
+			try {
+				body = derivativeOf(body, order);
+			} catch {
+				underivable ??= node.name;
+				return node;
+			}
+		} else {
+			if (node.args.length !== 1) return node;
+			// Sans lettre libre ni objet en attente, le calcul évalue l'appel lui-même
+			if (!pending && !pendingCited && !free) return node;
+			// Une fonction par morceaux, prête : ses appels restent écrits (PR C6)
+			if (!pending && hasPieces(body)) return node;
+		}
+		const value =
+			node.args.length === 0
+				? body
+				: substitute(body, { [parameter]: node.args[0] }, { maxIterations: 1 });
+		if (hasZeroDenominator(value)) divisionByZero = true;
+		return pendingCited ? simplify(value).result : value;
+	});
+	if (underivable !== null) {
+		return { reads: 'refusal', message: `La dérivée de « ${underivable} » ne se calcule pas.` };
+	}
+	if (divisionByZero) return { reads: 'division-by-zero' };
+	return { reads: 'tree', ast: replaced, awaited };
+}

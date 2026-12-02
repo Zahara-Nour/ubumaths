@@ -63,6 +63,8 @@ export type ErrorCode =
 	| 'PARAMETER_DEPENDS'
 	/** `.eval` : valeur interdite (dénominateur nul, racine d'un négatif…) — message en français, destiné à l'élève */
 	| 'VALUE_FORBIDDEN'
+	/** Égalité ou comparaison qui cite un objet en attente d'une valeur (`f(2) = 4`, f(x) = a x) : message en français, destiné à l'élève */
+	| 'VALUE_AWAITED'
 	/** Comparaison que le calcul ne tranche pas (`2 ≈ 2`, `x > 1` sans valeur) : message en français, destiné à l'élève */
 	| 'RELATION_UNDECIDABLE';
 

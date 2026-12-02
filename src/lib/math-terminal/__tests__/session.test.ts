@@ -148,14 +148,20 @@ describe('B7 — un objet en attente', () => {
 		expect(session.memory.get('g')?.status).toBe('pending');
 	});
 
-	it.each(['g(2)', '.dériver g', '2g(3) + 1', "g'(1)"])(
-		'%s dit ce que g attend, pas « fonction inconnue »',
-		(line) => {
-			expect(last('g(x) = b x', line)).toBe(
-				"g(x) = b x — En attente de « b », qui n'est pas encore défini."
-			);
-		}
-	);
+	it('.dériver g dit ce que g attend, pas « fonction inconnue »', () => {
+		expect(last('g(x) = b x', '.dériver g')).toBe(
+			"g(x) = b x — En attente de « b », qui n'est pas encore défini."
+		);
+	});
+
+	// PR C3 : une ligne de calcul répond avec la lettre attendue, comme l'Atelier
+	it.each([
+		['g(2)', '2b  (variables: b)'],
+		['2g(3) + 1', '6b+1  (variables: b)'],
+		["g'(1)", 'b  (variables: b)']
+	])('%s répond avec la lettre attendue : %s', (line, expected) => {
+		expect(last('g(x) = b x', line)).toBe(expected);
+	});
 
 	it('un indice qui porte son nom n’est pas lui', () => {
 		expect(last('g(x) = b x', 'x_g + 1')).not.toContain('En attente');

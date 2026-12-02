@@ -6,6 +6,7 @@
  */
 
 import type { CalculationContext } from '../core/calculation-context';
+import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
 import type { CommandContext, ErrorCode } from '../types';
@@ -130,6 +131,9 @@ import {
 import { exactValueToShow } from '../../eval/exact-value';
 import { findNodes, mapNode } from '../../transforms';
 import { tidy } from '../../tidy';
+// ⚠️ Après `tidy` et les limites : importé en tête, ce module (dérivation, forme finale)
+// faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
+import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import {
 	conditionsLeft,
 	hypothesisVerdict,
@@ -284,6 +288,12 @@ export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
 /** Un refus en français, dit tel quel. */
 function refusedResult(message: string): ReplExecutionResult {
 	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
+}
+
+/** « Le résultat dépend de a… » : une égalité ou une comparaison sur un objet en attente (PR C3). */
+function awaitedResult(awaited: readonly string[]): ReplExecutionResult {
+	const message = dependsOnMessage(awaited);
+	return { success: false, output: message, error: { code: VALUE_AWAITED, message } };
 }
 
 /** « Cette ligne définit f » : la lecture seule, que l'outil range ensuite (PR C2). */
@@ -491,7 +501,12 @@ export class WebReplEngine {
 		this.evalState = {
 			bindings: new Map(context.values),
 			functions: { ...context.functions },
-			functionNames: new Set(Object.keys(context.functions)),
+			// Les fonctions en attente d'une valeur se LISENT comme des appels (`f(2)`), sans
+			// être liées : le calcul ne les évalue pas, `withContextCalls` les remplace (PR C3)
+			functionNames: new Set([
+				...Object.keys(context.functions),
+				...Object.keys(context.pending?.functions ?? {})
+			]),
 			mode: own.mode,
 			recurrences: new Map()
 		};
@@ -1162,9 +1177,18 @@ export class WebReplEngine {
 		// La valeur remarquable d'un angle mesuré, comme une commande : sans elle,
 		// `cos(60°) = 1/2` répondait faux (revue de la PR 3 du lot 2)
 		// `u_5 = 11`, `u(3) = 24` : les termes des suites de la session
-		const leftTerms = this.withSequenceTerms(result1.ast, expr1Str);
+		// Un membre qui cite un objet en attente d'une valeur : l'égalité dépend de la
+		// lettre attendue (`f(2) = 4` répondait `false`, vrai pour a = 2 — PR C3)
+		const leftCalled = this.inContext(result1.ast);
+		if (!leftCalled.ok) return leftCalled.result;
+		const rightCalled = this.inContext(result2.ast);
+		if (!rightCalled.ok) return rightCalled.result;
+		const awaited = [...new Set([...leftCalled.awaited, ...rightCalled.awaited])];
+		if (awaited.length > 0) return awaitedResult(awaited);
+
+		const leftTerms = this.withSequenceTerms(leftCalled.ast, expr1Str);
 		if (!leftTerms.ok) return refusedResult(leftTerms.message);
-		const rightTerms = this.withSequenceTerms(result2.ast, expr2Str);
+		const rightTerms = this.withSequenceTerms(rightCalled.ast, expr2Str);
 		if (!rightTerms.ok) return refusedResult(rightTerms.message);
 		const left = remarkableValuesInTrigonometry(leftTerms.value);
 		const right = remarkableValuesInTrigonometry(rightTerms.value);
@@ -1273,6 +1297,42 @@ export class WebReplEngine {
 	}
 
 	/**
+	 * L'arbre d'une ligne de calcul, lu avec le contexte de l'appelant
+	 * (`withContextCalls`, PR C3) ; tel quel sans contexte (le sac, jusqu'à C9).
+	 */
+	private inContext(
+		ast: MathNode
+	):
+		| { readonly ok: true; readonly ast: MathNode; readonly awaited: readonly string[] }
+		| { readonly ok: false; readonly result: ReplExecutionResult } {
+		if (this.context === null) return { ok: true, ast, awaited: [] };
+		const called = withContextCalls(ast, this.context);
+		if (called.reads === 'refusal') {
+			const code = called.awaited === true ? VALUE_AWAITED : 'INPUT_REFUSED';
+			return {
+				ok: false,
+				result: {
+					success: false,
+					output: called.message,
+					error: { code, message: called.message }
+				}
+			};
+		}
+		if (called.reads === 'division-by-zero') {
+			const message = 'Division par zéro';
+			return {
+				ok: false,
+				result: {
+					success: false,
+					output: `Erreur de calcul : ${message}`,
+					error: { code: 'PARSE_ERROR', message }
+				}
+			};
+		}
+		return { ok: true, ast: called.ast, awaited: called.awaited };
+	}
+
+	/**
 	 * Parse and display a mathematical expression.
 	 * If the expression contains variables and all are bound, auto-evaluates it.
 	 */
@@ -1310,8 +1370,13 @@ export class WebReplEngine {
 		// Update last AST
 		this.lastAst = result.ast;
 
+		// Avec un contexte de calcul : `f'(2)`, l'appel d'un objet en attente d'une valeur
+		// (`f(2)` → `2a`), l'appel à lettre libre (`f(x+1)`), `f` seule — remplacés ici (PR C3)
+		const called = this.inContext(result.ast);
+		if (!called.ok) return called.result;
+
 		// Check if input is a single variable name that matches a defined function
-		if (isVariable(result.ast)) {
+		if (this.context === null && isVariable(result.ast)) {
 			const funcDef = this.evalState.functions[result.ast.name];
 			if (funcDef) {
 				return this.createFunctionInfoResult(result.ast.name, funcDef);
@@ -1319,7 +1384,7 @@ export class WebReplEngine {
 		}
 
 		// `u_5`, `2u_3`, `u(5)` d'une récurrence : les termes des suites de la session
-		const terms = this.withSequenceTerms(result.ast, input);
+		const terms = this.withSequenceTerms(called.ast, input);
 		if (!terms.ok) return refusedResult(terms.message);
 		const typed = terms.value;
 
