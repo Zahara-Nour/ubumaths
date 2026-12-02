@@ -1,19 +1,21 @@
 ---
 title: Lot d'outils barres-empilees (outil 114)
 date: 2026-12-02
-status: phase 0 posée, en attente de David
+status: outil 114 codé, PR à ouvrir
 ---
 
 # Lot `barres-empilees` : outil 114
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, avant toute PR._
+_Mis à jour le 2026-12-02, avant la PR de l'outil 114._
 
-- **État** : phase 0 de l'outil 114 posée à David (ci-dessous), rien de codé.
-- **Prochaine action** : lire la réponse de David, l'écrire ici, puis tests rouges.
-- **En attente de David** : les 5 questions de la phase 0.
-- **Pièges en cours** : `courbe-axes` (lot en cours) touchera peut-être aussi ` ```barres ` (second axe) :
+- **État** : outil 114 codé, testé (24 tests de parseur/scène/PDF, 3 de rendu), PDF compilé par le
+  compilateur de prod, écran vu en clair et en sombre ; revue `code-reviewer` en cours.
+- **Prochaine action** : corriger la revue, ouvrir la PR, `pnpm pr:merger`, passer la ligne 114 au
+  § 4 « Livré » d'`outils-manquants.md`, puis clore le lot (seul outil du lot).
+- **En attente de David** : rien.
+- **Pièges en cours** : `courbe-axes` touchera peut-être ` ```barres ` (second axe) :
   `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-barres-empilees` · `feat/outil-barres-empilees`.
 
@@ -57,3 +59,18 @@ Questions :
    la lecture est donnée) ?
 4. Au plus 4 couches ?
 5. Barres à construire (`placer:`) en empilé : hors de cet outil ?
+
+**Réponse de David (2026-12-02)** : « je te suis » — les 5 propositions sont retenues telles
+quelles.
+
+### Fait (2026-12-02)
+
+- Parseur : option `couches:` (avant ou après les données), `checkLayers` (refus situés) ;
+  `spec.layers`, `data[i].value` = total.
+- Scène `buildStackedBarScene` : un morceau par couche non nulle (`layer`, `base`), `layers`
+  (teinte + motif) ; couche du bas dans la teinte de `couleur:`.
+- Écran (`StatChart.svelte`, motifs SVG, légende) et PDF (`stackedBarsTypst`, `tiling`).
+- Catalogue des blocs : clé `couches` et exemple « Barres empilées » ; doc `ubumark.md`,
+  `statistiques.md`, `utilitaires-et-demos.md`.
+- Vu : PDF du compilateur de prod (4 couches, `valeurs: oui`) ; écran iPhone clair et sombre sur
+  `/aide-ecriture/blocs/statistiques`, 0 erreur de console.
