@@ -19,7 +19,8 @@ _Mis à jour le 2026-12-02, après #3614 (K3 mergée)._
   choix K4 / K5.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` est
   partagé avec l'Atelier. L'aperçu du prof regénère son instance au chargement (carte refaite).
-  WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+  WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium. **Après C5** (#3613) :
+  deux défauts de Calculs à corriger (§ « Après C5 »).
 - **Worktree / branche** : aucun (celui de #3614 retiré par `pr:merger`).
 
 ---
@@ -771,6 +772,18 @@ l'argument contre la triche que la décision 10 écarte. Réponse : « oui on ou
 - Suite client des cartes et séries : 6 échecs sous charge (revues en parallèle), verts seuls
   (59 / 59), sans lien avec K3.
 - Brouillons LOCAUX « Sonde calculatrice K3 » laissés dans la base de dev (sondes Playwright).
+
+### Après C5 de `registre-reference` (#3613, 2026-12-02)
+
+Message de la session `registre-reference` : avec contexte, `u(n+1) = …` est rendu comme une
+définition (`recurrence`), `u(0) = 3` comme `firstTerm`. Sonde jetable (`runCalculsLine`,
+lycée, radians), sur `main` après #3613 :
+
+- `u(n+1)=2u(n)+1`, `u_{n+1}=2u_n` → refusés, mais le **message est l'écho de la définition**
+  (`u(n+1) = 2u(n)+1`) : `calculs.ts` montre `result.output` quand `result.definition` est là.
+  À corriger : la phrase « Les variables et les fonctions ne sont pas encore… » (suites comprises).
+- `u(0)=3` → **répond « faux »** (lu comme une comparaison) au lieu d'un refus. À trancher avec
+  la correction ci-dessus (petite PR avant K4/K5, ou avec K7 / K10).
 
 ## Choix à faire (un par un, avec David)
 
