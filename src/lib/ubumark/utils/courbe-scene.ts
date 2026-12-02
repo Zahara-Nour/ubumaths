@@ -107,8 +107,12 @@ export interface CourbeScene {
 	/** Dimensions nominales du dessin à l'écran, en px (rapport 4:3) */
 	pixelSize: { width: number; height: number };
 	grid: { xStep: number; yStep: number; xs: number[]; ys: number[] };
-	/** Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche */
-	axes: { xAxisY: number; yAxisX: number };
+	/**
+	 * Position des axes : 0 s'il est dans la fenêtre, sinon le bord le plus proche.
+	 * `xLabelsY` : ordonnée où s'écrivent les nombres des abscisses, l'axe lui-même ou, pour
+	 * une courbe de données dont l'axe n'est pas au bas du cadre, le bas du cadre (outil 116).
+	 */
+	axes: { xAxisY: number; yAxisX: number; xLabelsY: number };
 	/** Origine visible : étiquette « O » */
 	originVisible: boolean;
 	ticks: { x: SceneTick[]; y: SceneTick[] };
@@ -668,7 +672,7 @@ function emptyScene(spec: CourbeSpec, width: number, height: number, message: st
 		window: { xMin: 0, xMax: 1, yMin: 0, yMax: 1 },
 		pixelSize: { width, height },
 		grid: { xStep: 0, yStep: 0, xs: [], ys: [] },
-		axes: { xAxisY: 0, yAxisX: 0 },
+		axes: { xAxisY: 0, yAxisX: 0, xLabelsY: 0 },
 		originVisible: false,
 		ticks: { x: [], y: [] },
 		curves: [],
@@ -718,18 +722,29 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 	const xAxisY = w.yMin <= 0 && 0 <= w.yMax ? 0 : w.yMin > 0 ? w.yMin : w.yMax;
 	const yAxisX = w.xMin <= 0 && 0 <= w.xMax ? 0 : w.xMin > 0 ? w.xMin : w.xMax;
 	const originVisible = xAxisY === 0 && yAxisX === 0;
+	// Courbe de données dont l'axe des abscisses coupe le cadre (valeurs sous 0, outil 116) :
+	// ses nombres s'écrivent sous le cadre, pour ne pas se mêler à la courbe
+	const xLabelsY = input.donnees && xAxisY !== w.yMin ? w.yMin : xAxisY;
 
-	const ticksFor = (values: number[], step: number, axisCross: number): SceneTick[] => {
+	const ticksFor = (
+		values: number[],
+		step: number,
+		axisCross: number,
+		besideOrigin = true
+	): SceneTick[] => {
 		const stride = Math.max(1, Math.ceil(values.length / MAX_LABELS_PER_AXIS));
 		// Pas multiple de π (`grille: pi/2`) : graduations en π, pas « 1,5707963… »
 		const ratio = piRatio(step);
-		return values
-			.filter((v) => !originVisible || Math.abs(v - axisCross) > EPSILON)
-			.filter((v) => Math.round(v / step) % stride === 0)
-			.map((value) => ({
-				value,
-				label: ratio ? piTickLabel(Math.round(value / step), ratio) : formatTick(value, locale)
-			}));
+		return (
+			values
+				// Le « O » remplace le 0 près de l'origine, pas un 0 écrit sous le cadre
+				.filter((v) => !originVisible || !besideOrigin || Math.abs(v - axisCross) > EPSILON)
+				.filter((v) => Math.round(v / step) % stride === 0)
+				.map((value) => ({
+					value,
+					label: ratio ? piTickLabel(Math.round(value / step), ratio) : formatTick(value, locale)
+				}))
+		);
 	};
 
 	const curves: SceneCurve[] = [];
@@ -982,9 +997,12 @@ export function buildCourbeScene(input: CourbeSpec, options: CourbeSceneOptions 
 		window: { ...w },
 		pixelSize: { width, height },
 		grid: { xStep, yStep, xs, ys },
-		axes: { xAxisY, yAxisX },
+		axes: { xAxisY, yAxisX, xLabelsY },
 		originVisible,
-		ticks: { x: ticksFor(xs, xStep, yAxisX), y: ticksFor(ys, yStep, xAxisY) },
+		ticks: {
+			x: ticksFor(xs, xStep, yAxisX, xLabelsY === xAxisY),
+			y: ticksFor(ys, yStep, xAxisY)
+		},
 		curves,
 		endpoints,
 		sequences,

@@ -387,7 +387,8 @@
 						x2={sx(tick.value)}
 						y2={sy(scene.axes.xAxisY) + 3}
 					/>
-					<text x={sx(tick.value)} y={sy(scene.axes.xAxisY) + 13} text-anchor="middle">
+					<!-- Courbe de données sous 0 : le nombre sous le cadre, le trait sur l'axe (outil 116) -->
+					<text x={sx(tick.value)} y={sy(scene.axes.xLabelsY) + 13} text-anchor="middle">
 						{tick.label}
 					</text>
 				{/each}

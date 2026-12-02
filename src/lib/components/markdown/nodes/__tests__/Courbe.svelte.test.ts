@@ -377,3 +377,46 @@ données droite: (2016 ; 900) ; (2018 ; 700) ; (2020 ; 640) ; (2022 ; 500) ; (20
 		}
 	});
 });
+
+describe('Courbe — nombres des abscisses sous le cadre (outil 116)', () => {
+	const TEMPERATURES = `x: 0 ; 12
+y: -10 ; 20
+grille: 1 ; 5
+axes: x = Mois ; y = Température (°C)
+données: (1 ; -4) ; (3 ; 6) ; (6 ; 18) ; (9 ; 10) ; (12 ; -6)`;
+
+	/** Nombres des abscisses : ceux qui sont centrés sous leur graduation */
+	function xLabels(root: HTMLElement): SVGTextElement[] {
+		return [
+			...root.querySelectorAll<SVGTextElement>('g.courbe-graduations text[text-anchor="middle"]')
+		];
+	}
+
+	it('courbe de données sous 0 : nombres sous le cadre, axe à y = 0', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: `\`\`\`courbe\n${TEMPERATURES}\n\`\`\`` }
+		});
+		const root = screen.container;
+		const grid = root.querySelector('g.courbe-grille')!.getBoundingClientRect();
+		const labels = xLabels(root);
+		expect(labels.map((t) => t.textContent?.trim())).toContain('12');
+		// Sous le bas du cadre, pas au milieu de la figure
+		for (const t of labels)
+			expect(t.getBoundingClientRect().top).toBeGreaterThanOrEqual(grid.bottom);
+		// Tenus dans la figure
+		const box = root.querySelector('svg[role="img"]')!.getBoundingClientRect();
+		for (const t of labels)
+			expect(t.getBoundingClientRect().bottom).toBeLessThanOrEqual(box.bottom + 0.5);
+	});
+
+	it('courbe de fonction sous 0 : nombres sur l’axe, comme avant', async () => {
+		const screen = await render(MarkdownRenderer, {
+			target: mainElement(),
+			props: { content: '```courbe\nx: -3 ; 3\ny: -5 ; 5\nf(x) = x^2 - 2\n```' }
+		});
+		const root = screen.container;
+		const grid = root.querySelector('g.courbe-grille')!.getBoundingClientRect();
+		for (const t of xLabels(root)) expect(t.getBoundingClientRect().top).toBeLessThan(grid.bottom);
+	});
+});
