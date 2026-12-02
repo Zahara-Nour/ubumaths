@@ -1571,7 +1571,7 @@ retirée du moteur le 2026-10-13) n'est pas au catalogue non plus.
 du registre déclare sa **réponse brute** dans le champ `answer` de `WebReplEngine.execute` (LaTeX
 de la réponse seule, exacte dans les deux modes) et, pour un calcul tapé ou une grandeur seule,
 son **écriture décimale** dans `decimal` (au point, en LaTeX comme `answer`, sans `=` ni `≈`, moins
-compris, arrondie selon Q3, même pour un nombre déjà écrit) et `decimalExact` (`=` ou `≈`) — décisions A et B du lot 2 : le mode
+compris, arrondie selon Q3, même pour un nombre déjà écrit) et `decimalExact` (`=` ou `≈`) ; à côté, `fullDecimal` / `fullDecimalExact` (jusqu'à 15 chiffres, tous justes, pour la calculatrice qui les demande par `fullPrecision` — l'Atelier ne les demande pas et ne les paie pas) — décisions A et B du lot 2 : le mode
 décimal est un choix d'affichage de l'outil, qui pose `=`/`≈`, la virgule et le `×`. Une
 expression à lettres non liées répond par sa **forme rangée**, celle de l'écran (`tidy`, ordre
 de l'élève, S3 : `x/x` gardé ; décision D, 2026-11-03), dans `answer` et dans le texte ; son `ast`

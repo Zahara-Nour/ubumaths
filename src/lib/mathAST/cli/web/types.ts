@@ -90,6 +90,30 @@ export interface ReplExecutionResult {
 	/** `true` : `decimal` est la valeur exacte (`=`) ; `false` : un arrondi (`≈`). Avec `decimal`. */
 	readonly decimalExact?: boolean;
 
+	/**
+	 * La même valeur que `decimal`, à **pleine précision** (K0 du chantier
+	 * calculatrice, Q5 de David, 2026-12-02) : au point, en LaTeX, mêmes seuils
+	 * que `decimal` (entier exact jusqu'à 15 chiffres, notation scientifique hors
+	 * de [10⁻⁶ ; 10⁹[) — `5.83095189484530`, `0.25`, `1099511627776`,
+	 * `1.84467440737096 \times 10^{19}`, `3.33333333333333~\unit{km}`.
+	 *
+	 * ⚠️ **Chaque chiffre rendu est juste** (arrondi au plus proche) : 15 chiffres
+	 * significatifs pour une valeur exacte (fraction), et pour une valeur où entre
+	 * un flottant (fonction transcendante, puissance calculée en flottant) autant
+	 * que la borne de son erreur en garantit — 15 d'ordinaire, moins quand le
+	 * calcul amplifie l'erreur (`1.0000001^{1000000}` : `1.10517091`). Aucun
+	 * minimum : absente si aucun chiffre n'est sûr, ou sans écriture décimale.
+	 * π et e y entrent à 50 décimales (`e^{100}` : 15 chiffres justes). C'est
+	 * l'outil qui choisit combien de chiffres montrer. **Sur demande seulement** :
+	 * le drapeau `fullPrecision` du contexte de calcul (sa borne d'erreur relance
+	 * le calcul une fois par flottant) ; une fonction à sauts (`floor`, `round`…)
+	 * d'un flottant n'en a pas.
+	 */
+	readonly fullDecimal?: string;
+
+	/** `true` : `fullDecimal` est la valeur exacte (`=`) ; `false` : un arrondi (`≈`). Avec `fullDecimal`. */
+	readonly fullDecimalExact?: boolean;
+
 	/** Error details if execution failed */
 	readonly error?: {
 		readonly code: string;
