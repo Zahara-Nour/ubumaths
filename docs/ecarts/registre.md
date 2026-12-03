@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E98
+Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -416,3 +416,4 @@ Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E98
 - V179 · bug visible · Atelier (fonctions « sur ») · une image hors de l'ensemble de définition choisi n'est pas refusée quand l'argument porte des parenthèses ou vient du champ de maths : avec f(x) = x^2 sur [0;+∞[, f(sqrt(9)) sur [0;2], f(p(-3)) et f\left(-1\right) calculent, alors que f(-1) est refusé (la lecture par motif ne juge que f(…) sans parenthèse dedans ; à juger dans l'arbre de la ligne ; vu à la revue de la PR C6a, #3619, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V180 · bug visible · Atelier (fonctions par morceaux) · « .domaine k » quand k cite une fonction par morceaux (k(x) = g(x) + 1) répond « Je n'ai pas su lire cette expression », là où le refus clair des morceaux est attendu (vu à la revue de la PR C6a, #3619, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - E98 · vérification à l'écran · carnet (parents) · toucher « Confirmer mon adresse » sur /carnet/confirmer/[token] avant le chargement du JavaScript renvoie « 403 Requête refusée : origine illisible » : la page porte <meta name="referrer" content="no-referrer">, le formulaire envoyé à l'ancienne part donc avec Origin: null, que refuse csrfHandle ; un parent sur un téléphone lent tombe sur une page d'erreur. Prouvé le 2026-12-03 (Chromium, JavaScript coupé : Origin null → 403 ; JavaScript actif → 200) ; trouvé par la nuit du 2026-12-03 (carnet.spec.ts, #2731, ordi-chrome, sous charge). Même balise sur /auth/register/invitation/[token] et /carnet/[token] : à vérifier pour leurs formulaires · preuve : à la main · à faire
+- E99 · vérification à l'écran · blocs (schéma en barres) · au téléphone (android, 412 px), dans une case de choix du modèle 6-142, un schéma de 8 cases (« 88 » huit fois, tirage 88 gommes entre 8 amis) est rétréci pour tenir dans la case : son texte tombe à ≈ 9,5 px au lieu de ≈ 12 px (ligne #2619), noms et nombres petits à côté des schémas A et B ; dépend du tirage (instable le 2026-12-01, rouge le 2026-12-03) ; vert sur cinq navigateurs le 2026-11-28, donc probablement venu avec les commits schéma en barres du 2026-11-30 (outil 32, cases à la taille du cadre), voisin de E94 · preuve : à la main · à faire
