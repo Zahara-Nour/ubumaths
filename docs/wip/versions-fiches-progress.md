@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, début de la 1b._
+_Mis à jour le 2026-12-03, PR 1b prête (revues en cours)._
 
-- **État** : PR 1b (éditeur) en cours, plan ci-dessous (« Plan de la PR 1b »), validé par David
-  (« je te suis » aux trois recos). 1a mergée (#3636) et migrée en prod, pas encore livrée.
-- **Prochaine action** : étape 1 (gardes, tests rouges), puis migration, API, éditeur.
+- **État** : 1b (éditeur) codée sur `feat/versions-fiches-editeur` : migration
+  `20261203221052_versions_fiche_editeur` (recopie, gardes, total par version), API des versions,
+  écritures sur la version affichée, barre des versions ; tests d'intégration et unitaires verts,
+  rendu vu à l'écran (`pnpm voir`, ordi et iPhone). 1a mergée (#3636), migrée en prod, pas livrée.
+- **Prochaine action** : revues (`code-reviewer`, `security-auditor`), PR, merge, puis `db:migrate`
+  de la 1b (additive) ; ensuite la 1c (affectations : choisir la version, « Passer à la v2 »).
 - **En attente de David** : rien.
-- **Pièges en cours** : le rollback de la 1a ne se joue que sans v2 ; tant que la 1b n'est pas
-  livrée, aucune v2 ne peut exister.
+- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; une v2 peut
+  exister dès que la 1b est livrée ; « Dupliquer » de la liste des fiches recopie la dernière version.
 - **Worktree / branche** : `../ubumaths-wt-versions-fiches-editeur` · `feat/versions-fiches-editeur`.
 
 ## Origine
@@ -257,3 +260,23 @@ d'avant (brouillon seulement).
    état, DELETE), sur le modèle de `/api/exercises/[id]/versions`.
 4. **Éditeur** : menu (à partir de deux versions), bandeau, boutons ; `?version=N` dans l'adresse ;
    duplication de la version affichée.
+
+## Journal de la 1b (2026-12-03)
+
+- Migration `20261203221052` : `worksheet_versions.total_points` (recopié ; `worksheets.total_points`
+  plus lu, recopié dans la dernière version par déclencheur tant que du code d'avant l'écrit) ;
+  `create_worksheet_version` (invoker, verrou sur la fiche, VF001) ; gardes VF002 (seule version),
+  VF003 (signalement), VF004 (Q11), VF005 (numéro fixe), contournées par la suppression de la fiche
+  entière ; `student_worksheet_version_total_points` (DEFINER, liste blanche) ; liens de partage :
+  total de la dernière version prête. Test `tests/integration/versions-fiche-editeur.test.ts` (22).
+- Le test de la 1a joue désormais le rollback 1b avant le sien, et remet son décor (v2 utilisée par
+  l'affectation B) en mode `replica`, la garde Q11 l'interdisant.
+- Mono-professeur : pas d'« autre prof » possible dans les tests (l'invariant refuse un 2e compte).
+- Reportés de la 1a faits : lignes et sections filtrées par la version affichée ; compte d'exercices
+  de la liste = dernière version ; affectations en cours d'une version d'exercice comptées par version
+  de fiche ; `readLatestReadyWorksheetVersionId` distingue « aucune prête » d'une panne
+  (`exercise-number` : 404 / 500 ; couverture du programme : exception au lieu de faux « introuvables »).
+- Relevé en codant : `CorrectionManager` lisait les exercices de la dernière version pour une
+  affectation ; il lit ceux de la version de l'affectation.
+- Restent pour la 1c : choisir la version d'une affectation, « Passer à la v2 », et fermer l'écriture
+  directe (PostgREST) d'une affectation vers une version en préparation ou de `line_id`.
