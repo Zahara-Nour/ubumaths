@@ -100,6 +100,13 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 		...result,
 		output: result.success ? decimalCommaText(result.output) : decimalCommaProse(result.output),
 		...Object.fromEntries(Object.entries(written).filter(([, value]) => value !== undefined)),
+		// Les grandeurs rangées s'écrivent comme `output` (`2,29`)
+		...(result.quantities !== undefined && {
+			quantities: result.quantities.map((quantity) => ({
+				...quantity,
+				text: decimalCommaText(quantity.text)
+			}))
+		}),
 		// La phrase d'à côté cite l'hypothèse tapée (`x ≠ 0,5 ne garantit pas …`)
 		...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
 		...(result.underCondition !== undefined && {

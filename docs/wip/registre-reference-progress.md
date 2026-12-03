@@ -12,6 +12,15 @@ _Mis à jour le 2026-12-03, après #3630 (C7b bis)._
   inutiles, `(AB)` seule refusée ; section « PR C7b bis » en fin de journal). **Inscrits hors de
   ce chantier, dits à David** : **V183** (`A(1 ; 2)` dans le champ de maths), **V184** (un angle
   ajouté à un nombre dans une commande).
+- **Phase 0 de C8 validée le 2026-12-03 (« je suis tes recos ») — NE PAS reposer** : Q-C8-1 (a)
+  dans une série, tout ce qui a une valeur compte (`a`, `AC`, `1/2`, `sqrt(2)`, `2a`, `f(2)`,
+  `n` et `p` de `.binomiale X n p`) ; Q-C8-2 (a) une loi répond en texte les lignes du dessin ;
+  Q-C8-3 (a) la loi retenue vaut aussi dans `pnpm math` et la calculatrice, gardée à côté des
+  objets, sans carte ; Q-C8-4 (a) le registre tabule une suite, l'Atelier continue de refuser ;
+  Q-C8-5 (a) TROIS PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler` et commandes de
+  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **C8a codée et relue, PR à ouvrir puis merger** (worktree
+  `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8` ; section « PR C8a » en
+  fin de journal). Ensuite : **C8b** (lois), nouveau worktree. Ancienne ligne :
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -5503,3 +5512,184 @@ maths au registre des écarts).
   sans demande : `.résoudre x^AC = 32` → `S = {2}` (avec `x^(5)` le moteur ne sait pas résoudre).
   Test ajouté pour l'exposant. Vu, non touché : `.simplifier AC(x+1)` et `AC_1` ne lisent pas la
   mesure (la paire suivie de « ( » ou « _ » n'en est pas une, `PAIR`).
+
+## PR C8 — phase 0 : statistiques, lois, `.tabuler` (2026-12-03, VALIDÉE par David : « je suis tes recos », les six (a))
+
+Worktree `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : 265 lignes, quatre décors, quatre lectures
+
+`runInput` (Atelier), `executeTyped` avec le contexte de l'Atelier (le registre seul),
+`executeTyped` sans contexte, `runLine` (`pnpm math`). Décors : « nombres » (`L`, `M`, `a = 2`,
+`p = 0,3`, `f(x) = x^2`, `u(n) = 2n+1`, récurrence `v`, `A`, `C`, `g(x) = a x + 1`, `b` en
+attente), « loi » (valeurs et probabilités d'un dé, d'une pièce truquée), « mots » (deux listes
+de mots, une de nombres), « aire » (`AREA_PROBLEM_SETUP`).
+
+**Pareil partout, rien à faire** : `.stats 1 ; 2 ; 3`, `.stats 1 ; 2 ; 3 : 2 ; 1 ; 4`,
+`.stats 1,5 ; 2`, `.stats 5`, `.stats`, `.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7` (et `en x = 10`,
+`; z = ln(y)`), `5!`, `25!`, `a!` → 2, `binom(10 ; 3)` → 120.
+
+**Refusé partout, Atelier compris** (« certaines valeurs ne sont pas des nombres valides ») :
+`.stats a ; 3 ; 4`, `.stats L ; a`, `.stats AC ; 3`, `.stats L : a`, `.stats 2a ; 3`,
+`.stats f(2) ; 3`, `.stats u(1) ; u(2)`, `.stats 1/2 ; 3`, `.stats sqrt(2) ; 3`, `.stats π ; 3`,
+`.stats 10^3 ; 2` ; `.ajustement L : M en x = a` → « « a » n'est pas un nombre »,
+`.ajustement a ; 2 ; 3 : 2 ; 4 ; 7` — Q-C8-1.
+
+**L'Atelier sait, le registre ne sait pas** (« Commande inconnue : .binomial ») :
+
+- les cinq lois : `.binomiale X 10 0,3` → « X suit B(10 ; 0,3) » **et un dessin** ; tout le
+  reste (`E(X) = 3`, `V(X) = 2,1`, `σ(X) ≈ 1,45`, `P(X ⩽ 4) ≈ 0,850`, l'intervalle, le seuil
+  « plus petit k tel que P(X ⩽ k) ⩾ 0,95 : k = 5 ») n'est écrit QUE dans le dessin (ses
+  `indicators`) — Q-C8-2 ; refus : `.binomiale X n p` (n, p des valeurs) → « n est un entier de
+  1 à 1 000 », `X 10 a`, `x 10 0,3` → « La variable s'écrit en majuscule », `P(Y ⩽ 4)` → « parle
+  de Y, la variable est X », `.binomiale X 100000 0,3` ;
+- la loi retenue : après `.binomiale X 10 0,3`, `P(X ⩽ 3)` tapé seul → `P(X ⩽ 3) ≈ 0,650` ;
+  sans loi → « X n'a pas de loi : définis-la avec une commande de loi… » ; le registre lit
+  « Nombre « 3 » écrit après un facteur » — Q-C8-3 ;
+- `.tabuler f`, `.tabuler f de -2 à 3 pas 0,5`, `pas 1/3` → « Tableau de f écrit dans la
+  grille, colonnes C et D (11 lignes). » (la grille reçoit des formules `=f(A1)`) ; refus :
+  `.tabuler f de -2 à 3` (sans pas), `f de 0 à a`, `f de 0 à π`, `.tabuler x^2 de 0 à 3` → « On
+  tabule une fonction nommée… », **`.tabuler u` → « On tabule une fonction : « u » n'en est pas
+  une »**, `.tabuler h`, `pas 0`, plus de 200 lignes — Q-C8-4 ;
+- `.relever`, `.simuler`, `.fréquence`, `.échantillons`, `.croiser`, `.filtrer`, `.comparer` :
+  listes créées, dessins, comptages ; aucune divergence à mesurer (le registre ne les a pas).
+
+**Écarts d'écriture, l'Atelier fait foi (pas de question)** : le registre répond « X values are
+constant » (Atelier : « les valeurs X sont toutes identiques »), « Commande incomplète » sans la
+forme attendue, et sans « Erreur: » devant les refus d'effectifs.
+
+**Vus, non touchés, à dire à David** : `C(10 ; 3)` → « Pour définir un point, écris C = (10 ; 3) » ; `3 parmi 10`, `C(10, 3)`, `nCr(10 ; 3)` non lus (seul `binom(10 ; 3)` l'est) ; `2,5!` →
+`factorial(5/2)` ; `.stats 1 2 3` refusée mais `.stats 1, 2, 3` lue comme trois valeurs ;
+`.stats 1 ; 2 : 1,5 ; 3` accepte un effectif décimal (« Effectif : 4,5 ») ; `.binomiale L 10
+0,3` accepte le nom d'une liste comme variable ; `E(X)` répond `EX` ; `.simuler dé 100` refusée.
+
+### Ce qui est construit
+
+- **Statistiques** : le registre lit, dans une série (`.stats`, `.ajustement`, et après `en`),
+  ce qui a une valeur d'après le contexte — Q-C8-1. `SERIES_COMMANDS` et l'habillage des refus
+  quittent `calcul.ts` ; les phrases françaises de l'Atelier deviennent celles du registre.
+- **Lois** : cinq commandes au registre (`binomial`, `geometric`, `uniform`, `exponential`,
+  `gaussian`), calcul inchangé (`statistics/`, textes du bloc ```loi). La réponse porte le
+  TEXTE (lignes du dessin) et, pour l'outil qui dessine, la scène. `binomial.ts` et
+  `law-commands.ts` ne reçoivent plus l'`Atelier`. La loi retenue : Q-C8-3.
+- **`.tabuler`** : le registre calcule le tableau (abscisses, images) et le répond en texte ;
+  l'Atelier garde son geste (formules dans la grille, titres). `planTabulation` garde la
+  grille ; la lecture de la commande et les refus passent au registre.
+- **Commandes de données** (`.relever`, simulations, `.croiser`, `.filtrer`, `.comparer`) :
+  elles créent des listes ou lisent des listes de mots — des gestes de la mémoire, pas du
+  calcul. Elles reçoivent la mémoire (plus l'`Atelier`), sans changement de réponse, et restent
+  hors du registre (« calc », décision 17 : le tirage reste à la calculatrice).
+
+### Comportements
+
+**Nominal**
+
+- **C8-N1** toutes les lignes « pareil partout » et « l'Atelier sait » : mêmes réponses dans
+  l'Atelier (texte, dessin, grille, listes créées), à la lettre.
+- **C8-N2** `.stats a ; 3 ; 4` (a = 2) répond comme `.stats 2 ; 3 ; 4` ; `.stats L ; a`,
+  `.stats AC ; 3` (AC = 5), `.ajustement L : M en x = a` de même (selon Q-C8-1).
+- **C8-N3** registre, `.binomiale X 10 0,3 P(X ⩽ 4)` : « X suit B(10 ; 0,3) », puis une ligne
+  par indicateur (`E(X) = 3`, `V(X) = 2,1`, `σ(X) ≈ 1,45`, `P(X ⩽ 4) ≈ 0,850`). Pareil pour les
+  quatre autres lois, l'intervalle et le seuil.
+- **C8-N4** registre, `.tabuler f de 0 à 2 pas 0,5` (f(x) = x²) : cinq lignes `x`, `f(x)`
+  (0 → 0 ; 0,5 → 0,25 ; … ; 2 → 4), valeurs écrites comme `f(0,5)` tapé seul.
+
+**Limites**
+
+- **C8-L1** `.tabuler f` sans bornes : celles de l'Atelier (de −5 à 5, pas 1, ou l'ensemble de
+  la fonction) ; fin non atteinte par le pas : la note de l'Atelier.
+- **C8-L2** une valeur interdite dans le tableau (`1/x` en 0) : la ligne dit « pas de valeur »,
+  le tableau continue.
+- **C8-L3** B(1000 ; 0,3) répond ; au-delà de 1 000, le refus de l'Atelier.
+
+**Erreurs**
+
+- **C8-E1** une lettre sans valeur dans une série (`.stats z ; 3`, `b` en attente) : « « z »
+  n'a pas de valeur. » ; une liste de mots : le refus d'aujourd'hui.
+- **C8-E2** tous les refus des lois et de `.tabuler` relevés par la sonde : mêmes phrases, dans
+  l'Atelier comme au registre.
+- **C8-E3** sans contexte (corpus, `/dev/saisie-naturelle`) : `.binomiale X 10 0,3` répond ;
+  `.tabuler f` → « « f » n'existe pas… ».
+
+### Questions
+
+- **Q-C8-1 — qu'est-ce qui compte comme un nombre dans une série ?** (a) tout ce qui a une
+  valeur : `a`, `AC`, mais aussi `1/2`, `sqrt(2)`, `2a`, `f(2)`, `u(3)`, et `n`, `p` dans
+  `.binomiale X n p` ; (b) seulement un nom seul (`a`, `AC`), le reste refusé comme aujourd'hui.
+  Reco : (a).
+- **Q-C8-2 — la réponse d'une loi en texte.** Dans l'Atelier, rien ne change (une ligne et le
+  dessin). Pour `pnpm math` et la calculatrice : (a) les mêmes lignes que le dessin, en texte
+  (C8-N3) ; (b) seulement les probabilités demandées, sans E, V, σ (« calc », décision 19 : pas
+  d'espérance automatique). Reco : (a), la calculatrice choisit ce qu'elle montre.
+- **Q-C8-3 — la loi retenue.** `.binomiale X 10 0,3` puis `P(X ⩽ 3)` tapé seul : (a) marche
+  aussi dans `pnpm math` et la calculatrice — la loi est gardée à côté des objets (ni carte, ni
+  ligne dans `.objets`, remplacée par une nouvelle loi de X) et passe dans le contexte de
+  calcul ; (b) Atelier seul, ailleurs on réécrit la commande entière. Reco : (a).
+- **Q-C8-4 — tabuler une suite.** `.tabuler u de 0 à 5` est refusé dans l'Atelier ; la
+  calculatrice en a besoin (tableau des termes). (a) le registre le fait (`pnpm math`,
+  calculatrice), l'Atelier continue de refuser ; (b) l'Atelier aussi, en texte sous la ligne
+  (pas dans la grille) ; (c) plus tard, avec la PR « Suites » de la calculatrice. Reco : (a).
+- **Q-C8-5 — découpage.** (a) trois PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler`
+  et les commandes de données ; (b) une seule. Reco : (a).
+
+- **Q-C8-6 — une réponse rangée, demandée par « calc » (message du 2026-12-03).** La
+  calculatrice copie une valeur dans le champ réponse d'une question (sa décision 7) : il lui
+  faut chaque grandeur à part (`P(X ⩽ 4)` : valeur exacte s'il y en a une, valeur approchée),
+  et les lignes d'un tableau en données, pas un texte à redécouper. (a) le registre rend, À
+  CÔTÉ du texte inchangé, les grandeurs rangées pour `.stats`, `.ajustement`, les lois et
+  `.tabuler` ; (b) texte seul dans C8, le rangement dans une PR à part quand la calculatrice
+  y arrive (K11). Reco : (a), tant que le calcul est ouvert.
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier (identique) et sur le
+registre avec contexte ; `binomiale.test.ts`, `tabuler.test.ts`, `simulation-golden.test.ts`,
+tests navigateur de l'Atelier ; sonde « avant / après ». Revue : `code-reviewer` en Opus
+(mathAST). Pas de migration. Session « calc » prévenue de la forme des réponses (message du
+2026-12-03) ; l'écriture de `.résoudre` ne change pas.
+
+## PR C8a — statistiques : une série lit ce qui a une valeur (2026-12-03)
+
+Branche `feat/registre-reference-c8`. Phase 0 : C8-N2, C8-E1, Q-C8-1 (a), Q-C8-6 (a).
+
+- **Le registre** (`mathAST/cli/core/series-values.ts`, `seriesWithValues`) : dans `.stats`,
+  `.linreg` et après `en`, chaque élément qui n'est pas un nombre écrit est calculé comme la
+  ligne qu'il ferait tapé seul, à pleine précision (`seriesItemValue` du moteur), puis remplacé
+  par son écriture décimale ; `.linreg` garde une fraction exacte. Avec ou sans contexte.
+  L'ancienne écriture à virgules (`.stats 12,15,9`) ne lit que des nombres.
+- **Refus** : une lettre seule sans valeur → « « z » n’a pas de valeur. » ; un mot, un calcul
+  sans valeur, une liste de mots, une grandeur avec unité, un nombre au-delà de 10²¹ → le refus
+  d'avant.
+- **L'Atelier** (`calcul.ts`) : `measuredArgument` vaut aussi pour une série (`.stats AC ; 3`) ;
+  une récurrence n'y est plus refusée (`.stats v(1) ; 3`, un terme est une valeur).
+- **Réponse rangée** (`quantities`, `AnswerQuantity` dans `cli/web/types.ts`) : `.stats` rend
+  `count`, `mean`, `median`, `q1`, `q3`, `iqr`, `d1`, `d9`, `min`, `max`, `range`, `variance`,
+  `deviation` ; `.linreg` rend `slope`, `intercept`, `meanX`, `meanY`, `correlation`. Chacune :
+  `id`, `label`, `value` (flottant), `text` (écrit comme `output`), `exact`, `fraction` quand le
+  calcul est exact. `output` n'a pas changé.
+- **Phrase** : le registre dit « les valeurs X sont toutes identiques » (plus « X values are
+  constant »).
+- **Tests** : `atelier/__tests__/series-avec-valeurs.test.ts` (44, rouges avant le code : 33 sur 42) ; deux attendus changés (`figure-dans-une-ligne` : une série lit une mesure ;
+  `listes-dans-le-contexte` : sans contexte, `.stats L` → « « L » n’a pas de valeur. »).
+- **Revue** (`code-reviewer`, Opus) : deux importants corrigés avec leur test — une commande
+  glissée dans une série (`.stats .decimal ; 1`, `.stats .unset a ; 1`) changeait le mode ou
+  vidait le sac ; une valeur très petite, très grande ou avec unité était dite « sans valeur ».
+  Mineur corrigé : `−b` (moins typographique).
+- **Rendu à l'écran** : aucun écran ne change ; la réponse passe par le même chemin que
+  `.stats 2 ; 3 ; 4`, et les tests comparent les deux réponses de l'Atelier à la lettre.
+
+### Écarts à la phase 0
+
+- « `SERIES_COMMANDS` et l'habillage des refus quittent `calcul.ts` » : NON fait. La table sert
+  encore à la lecture de la saisie (`12,15,9` → proposer « ; ») ; les phrases françaises étaient
+  déjà dans `output` du registre, seul `error.message` de « X constantes » était en anglais.
+- Les prévisions de `.linreg` (`en x = 10`) ne sont pas dans `quantities`.
+
+### Vus, non touchés, à dire à David
+
+- `.stats v` (v récurrence) et `.stats f ; 3` (f fonction) répondent « « v » n’a pas de
+  valeur. » : juste, moins précis que l'ancien refus propre aux récurrences.
+- `.stats A ; 3` (A un point) : « On ne calcule pas encore avec des points. » dans l'Atelier,
+  « « A » n’a pas de valeur. » au registre seul (il ne connaît pas la figure).
+- `quantities` de `.linreg` avec un changement de variable : les `id` ne disent pas que la
+  droite est en z ou en t — à voir avec « calc » quand K11 y arrive.
+- `value` est un flottant (`0,1 ; 0,2` : moyenne `0.15000000000000002`, `text` « 0,15 ») :
+  l'outil recopie `text` ou `fraction`, écrit dans le type.

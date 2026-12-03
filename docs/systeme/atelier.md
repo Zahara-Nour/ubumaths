@@ -460,8 +460,8 @@ ne colle (`5x = 10` ; `2AC` reste `2(5)`, `AE` reste `(sqrt(5))` — option `bar
 `(AB)` seule dans une commande est la droite, refusée (« On ne calcule pas avec une courbe. ») ;
 prise dans un calcul (`(AB) + 1`), la paire reste la longueur, comme sur une ligne. Un angle seulement
 approché y est refusé (« Cet angle n’a qu’une valeur approchée : une commande demande une valeur
-exacte. ») ; les commandes de données, de séries (`.stats`, `.ajustement`) et d'écriture (`.latex`, `.texte`)
-ne lisent pas de mesure.
+exacte. ») ; une commande de séries la lit aussi (`.stats AC ; 3`, `.ajustement L : M en x = AC`, PR C8a) ;
+les commandes de données et d'écriture (`.latex`, `.texte`) ne lisent pas de mesure.
 Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
 est une valeur **non pilotable** (sans `steerable`, donc sans `slider` dans sa pochette — comme
 une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) retire ou rend
@@ -3261,6 +3261,16 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     une série (`.stats 2L`, qui répondait une moyenne fausse) : « L est une liste : utilise
     .stats L » (Q-C7-2, David). `withListsByRow`, `listValuesIn`, `prepared`, `listCitedAsNumber`
     ont quitté `calcul.ts`.
+  - **Les valeurs d'une série** (PR C8a, 2026-12-03 ; Q-C8-1, David) : dans `.stats`,
+    `.ajustement` et après `en`, tout ce qui a une valeur compte — `.stats a ; 3 ; 4`,
+    `.stats L ; a`, `2a`, `f(2)`, `u(3)`, le terme d'une récurrence, `1/2`, `sqrt(2)`,
+    `.ajustement L : M en x = a`. C'est le registre qui calcule chaque élément
+    (`seriesWithValues`, `mathAST/cli/core/series-values.ts`) ; l'Atelier n'y ajoute que la
+    mesure de la figure (`measuredArgument`), et ne refuse plus une récurrence dans une série.
+    Une lettre seule sans valeur : « « z » n’a pas de valeur. » ; un mot, un calcul sans valeur,
+    une liste de mots : le refus d'avant (« certaines valeurs ne sont pas des nombres valides »).
+    La réponse porte aussi ses grandeurs rangées (`result.quantities`, Q-C8-6), que l'Atelier ne
+    lit pas : elles servent à la calculatrice.
   - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en
     t ; `.dériver g pour x` lit g en x ; lettres mêlées (`.dériver f + g`) : en x, avec la note.
     Le contexte porte la lettre (`letters`).
