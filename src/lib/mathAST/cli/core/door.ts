@@ -24,6 +24,7 @@ import {
 	decimalCommaText
 } from './decimal-comma';
 import type { TypedLine } from './typed-line';
+import { isLawLine } from './law-lines';
 
 // =============================================================================
 // Constantes
@@ -77,6 +78,8 @@ export function readTypedPart(
  * readTyped('.stats 1,2,3')     // { ok: false, message: 'Pour séparer des valeurs, …' }
  */
 export function readTyped(line: string): TypedLine {
+	// Une ligne de loi est déjà dans la langue du bloc ```loi (`0,3`, « ; ») — PR C8b
+	if (isLawLine(line)) return { ok: true, text: line };
 	return readTypedPart(line, line.trim(), { series: SERIES_COMMAND.test(line) });
 }
 

@@ -8,6 +8,7 @@ import type { DefinitionLine, FirstTerm } from '../core/definition-line';
 import type { MathNode } from '../../types';
 import type { RenderedStep } from '../../common/step-renderer-base';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
+import type { StatChartScene } from '../../../ubumark/utils/stat-chart-scene';
 
 // =============================================================================
 // Execution Results
@@ -183,8 +184,26 @@ export interface ReplExecutionResult {
 	 * `range`, `variance`, `deviation`), la droite de `.linreg` (`slope`,
 	 * `intercept`, `meanX`, `meanY`, `correlation` — celles de la droite en z ou
 	 * en t avec un changement de variable). `output` ne change pas.
+	 *
+	 * Une loi (PR C8b) : `expectation`, `variance`, `deviation`, `probability1`,
+	 * `probability2`… (dans l'ordre demandé), `intervalLow`, `intervalHigh`,
+	 * `intervalProbability`, `threshold`, `thresholdProbability` ; `P(X ⩽ 3)` tapé
+	 * seul : `probability1`. ⚠️ Pour une loi, `value` est la valeur MONTRÉE
+	 * (arrondie quand `exact` est faux).
 	 */
 	readonly quantities?: readonly AnswerQuantity[];
+
+	/**
+	 * Une commande de loi (`.binomial X 10 0,3`, PR C8b) : la variable, la ligne de
+	 * tête du bloc ```loi (`X ~ B(10 ; 0,3)`) et la phrase (« X suit B(10 ; 0,3) »).
+	 * Le registre ne retient rien : l'outil garde `head` à côté de ses objets et le
+	 * rend dans le contexte (`lawOf`), pour `P(X ⩽ 3)` tapé seul. `output` porte la
+	 * phrase puis les lignes du dessin.
+	 */
+	readonly law?: { readonly variable: string; readonly head: string; readonly sentence: string };
+
+	/** La scène d'une loi, pour l'outil qui dessine (PR C8b) ; ses lignes sont dans `output`. */
+	readonly chart?: StatChartScene;
 	/** Error details if execution failed */
 	readonly error?: {
 		readonly code: string;

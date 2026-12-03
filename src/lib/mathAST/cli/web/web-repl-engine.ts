@@ -20,7 +20,7 @@ import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
 import { readTypedLine } from '../core/typed-line';
 import { readCommandArguments } from '../core/variable-argument';
-import { readTyped, writeTyped } from '../core/door';
+import { readTyped, readTypedPart, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
 import type { AnswerQuantity, ReplExecutionResult, WebFunctionInfo } from './types';
@@ -140,6 +140,8 @@ import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { seriesWithLists } from '../core/context-lists';
 import { seriesWithValues, type ItemValue } from '../core/series-values';
+import { isEventProbability, lawCommandOf, typedLawRefusal } from '../core/law-lines';
+import { lawCommand, lawEvent, lawQuantities } from '../core/law-commands';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
@@ -411,6 +413,25 @@ const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', '
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
+/**
+ * Un paramètre de loi seulement approché (`sqrt(2)`, `ln(2)/5`) : la loi l'écrirait comme
+ * exact (`E(X) = 7,07…`) ; dire d'écrire une valeur approchée (revue de C8b).
+ *
+ * @example
+ * approximateParameterRefusal('ln(2)/5', '0.138629436112')
+ * // « ln(2)/5 » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple 0,1386
+ */
+function approximateParameterRefusal(written: string, value: string): string {
+	const rounded = String(Number(Number(value).toPrecision(4))).replace('.', ',');
+	return `« ${written} » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple ${rounded}`;
+}
+
+/** « f est une fonction… », « v est une suite… » : ce qu'une série attend à la place du nom. */
+const SERIES_NAME_HINTS: Readonly<Record<string, (name: string) => string>> = {
+	function: (name) => `${name} est une fonction : écris une image, comme ${name}(2)`,
+	sequence: (name) => `${name} est une suite : écris un terme, comme ${name}(5)`
+};
+
 /** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
 const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
 
@@ -587,6 +608,9 @@ export class WebReplEngine {
 	 * hypothèse, la note dit qu'on peut simplifier davantage, et comment.
 	 */
 	private executeUnderHypotheses(input: string): ReplExecutionResult {
+		// Une ligne de loi s'écrit dans la langue du bloc ```loi : ni hypothèse, ni lecture
+		const law = this.executeLawLine(input.trim());
+		if (law !== null) return law;
 		const assumed = this.hypothesisOf(input.trim());
 		if (assumed === null) {
 			const result = this.executeInput(input);
@@ -2200,6 +2224,20 @@ export class WebReplEngine {
 		if (item.includes('<-') || item.includes('=') || item.startsWith('.')) {
 			return { valued: false, unvalued: false };
 		}
+		// `.stats f ; 3`, `.stats v` : une fonction, une suite — dire quoi écrire
+		if (NAME.test(item)) {
+			const kind =
+				this.context?.names.get(item) ??
+				(this.evalState.recurrences.has(item)
+					? 'sequence'
+					: getFunction(this.evalState, item) === undefined
+						? undefined
+						: getFunction(this.evalState, item)?.parameters[0] === 'n'
+							? 'sequence'
+							: 'function');
+			const hint = kind === undefined ? undefined : SERIES_NAME_HINTS[kind];
+			if (hint !== undefined) return { valued: false, unvalued: true, refusal: hint(item) };
+		}
 		const kept = {
 			lastAst: this.lastAst,
 			lastQuantity: this.lastQuantity,
@@ -2225,13 +2263,64 @@ export class WebReplEngine {
 		// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
 		const exact = result.output.trim();
 		if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
-			return { valued: true, text: exact };
+			return { valued: true, text: exact, exact: true };
 		}
 		// Un nombre seul, écrit avec ou sans puissance de dix ; une grandeur (`3~\unit{cm}`)
 		// n'en est pas un. 12 chiffres : `.linreg` n'en lit pas plus de 15
 		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
-		const written = read === null ? null : plainDecimal(Number(`${read[1]}e${read[2] ?? '0'}`), 12);
-		return written === null ? { valued: false, unvalued: false } : { valued: true, text: written };
+		const number = read === null ? null : Number(`${read[1]}e${read[2] ?? '0'}`);
+		const written = number === null ? null : plainDecimal(number, 12);
+		if (written === null) return { valued: false, unvalued: false };
+		// Exacte : un décimal exact que les 12 chiffres n'ont pas arrondi (revue de C8b)
+		const exactDecimal =
+			(result.fullDecimal === undefined ? result.decimalExact : result.fullDecimalExact) === true;
+		return { valued: true, text: written, exact: exactDecimal && Number(written) === number };
+	}
+
+	/**
+	 * Une ligne de loi (PR C8b), ou `null` : une commande de loi (`.binomial X 10 0,3`),
+	 * `X suit B(10 ; 0,5)` recopié, `P(X ⩽ 3)` tapé seul. Le registre ne retient pas la
+	 * loi : il rend sa ligne de tête (`law`), et relit celle de l'appelant (`lawOf`).
+	 */
+	private executeLawLine(line: string): ReplExecutionResult | null {
+		const name = lawCommandOf(line);
+		if (name !== null) {
+			const outcome = lawCommand(name, line.replace(/^\s*\.[a-z]+/i, ''), (written) => {
+				// La ligne de loi garde la virgule décimale (`1-0,7`, `2,5a`) : la lire
+				// avant de calculer, comme une série (revue de C8b)
+				const typed = readTypedPart(written, written);
+				if (!typed.ok) return { refusal: typed.message };
+				// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
+				const value = this.seriesItemValue(typed.text, true);
+				if (!value.valued) return null;
+				// `sqrt(2)`, `ln(2)/5`, π : le bloc l'écrirait comme exacte (`E(X) = 7,07…`)
+				if (value.exact === false)
+					return { refusal: approximateParameterRefusal(written, value.text) };
+				return value.text.replace('.', ',');
+			});
+			if (!outcome.ok) {
+				return {
+					success: false,
+					output: outcome.message,
+					error: { code: 'INVALID_OPTIONS', message: outcome.message }
+				};
+			}
+			return {
+				success: true,
+				output: [outcome.text, ...outcome.chart.indicators].join('\n'),
+				chart: outcome.chart,
+				law: { variable: outcome.variable, head: outcome.head, sentence: outcome.text },
+				quantities: lawQuantities(outcome.chart.indicators)
+			};
+		}
+		if (line.startsWith('.')) return null;
+		const typed = typedLawRefusal(line);
+		if (typed !== null) return refusedResult(typed);
+		if (!isEventProbability(line)) return null;
+		const outcome = lawEvent((variable) => this.context?.lawOf?.(variable), line);
+		return outcome.ok
+			? { success: true, output: outcome.text, quantities: lawQuantities([outcome.text]) }
+			: refusedResult(outcome.message);
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */

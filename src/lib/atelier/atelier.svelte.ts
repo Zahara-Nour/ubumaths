@@ -435,19 +435,6 @@ export class Atelier {
 	history = $state<HistoryState>({ undo: null, redo: null, steps: 0 });
 
 	/**
-	 * Les lois des variables aléatoires (décision de David, 2026-10-09) :
-	 * variable → ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`), posée par
-	 * `.binomiale`, `.geometrique`, `.uniforme`, `.exponentielle`, `.normale`,
-	 * pour que `P(X ⩽ 3)` tapé seul se calcule.
-	 *
-	 * ⚠️ Hors de `serialize()` : rien de rangé d'une visite à l'autre, et ce
-	 * n'est PAS un objet de l'atelier (aucune liste créée, Q142) — X peut
-	 * nommer en même temps un objet et une variable aléatoire. Pas réactif :
-	 * aucune vue ne l'affiche. `restore()` (vider, rejouer, charger) l'oublie.
-	 */
-	#laws = new Map<string, string>();
-
-	/**
 	 * La mémoire des objets de CET atelier (ADR 0048) : les liens entre objets et
 	 * leurs états, les listes et les textes de la grille. Elle range dans `items`,
 	 * `cells`, `titles`, `#values` et compte dans `revision`, par le rangement que
@@ -642,14 +629,20 @@ export class Atelier {
 		return this.#memory.constructionMemo();
 	}
 
-	/** Retenir la loi de `variable` : remplace la précédente (2026-10-09) */
+	/**
+	 * Retenir la loi de `variable` (décision de David, 2026-10-09) : la ligne de
+	 * tête du bloc ```loi (`X ~ B(10 ; 0,3)`), rendue par une commande de loi, pour
+	 * que `P(X ⩽ 3)` tapé seul se calcule. Gardée par la mémoire des objets, à côté
+	 * d'eux (PR C8b) : hors de `serialize()`, pas un objet, pas réactive (aucune
+	 * vue ne l'affiche). `restore()` (vider, rejouer, charger) l'oublie.
+	 */
 	rememberLaw(variable: string, head: string): void {
-		this.#laws.set(variable, head);
+		this.#memory.rememberLaw(variable, head);
 	}
 
 	/** La ligne de tête de la loi de `variable`, si une commande l'a définie */
 	lawOf(variable: string): string | undefined {
-		return this.#laws.get(variable);
+		return this.#memory.lawOf(variable);
 	}
 
 	// ---------------------------------------------------------------------------
@@ -1237,12 +1230,12 @@ export class Atelier {
 	/**
 	 * Remettre une photo. Comme `restore()`, sauf ce que `restore()` remet à zéro
 	 * pour un chargement et qu'une annulation doit garder : les lois des variables
-	 * aléatoires (`#laws`) et le repère de la vue Géométrie.
+	 * aléatoires (gardées par la mémoire) et le repère de la vue Géométrie.
 	 */
 	#apply(text: string): void {
 		const photo = JSON.parse(text) as AtelierPhoto;
 		const frame = this.#figureFrame;
-		const laws = [...this.#laws];
+		const laws = this.#memory.laws;
 		this.#restoring = true;
 		try {
 			this.#restoreState(
@@ -1253,13 +1246,13 @@ export class Atelier {
 			this.#restoring = false;
 		}
 		this.#figureFrame = frame;
-		for (const [variable, head] of laws) this.#laws.set(variable, head);
+		this.#memory.setLaws(laws);
 		for (const [list, chart] of photo.charts) this.charts.set(list, chart);
 		this.#baseline = this.#photo();
 	}
 
 	#settings(): AtelierSettings {
-		return { figureFrame: this.#figureFrame, laws: [...this.#laws] };
+		return { figureFrame: this.#figureFrame, laws: this.#memory.laws };
 	}
 
 	/** Une étape de `replaceWith` franchie : ses réglages d'en face contre ceux de l'écran. */
@@ -1268,7 +1261,7 @@ export class Atelier {
 		if (across === undefined) return;
 		this.#settingsAcross.set(id, this.#settings());
 		this.#figureFrame = across.figureFrame;
-		this.#laws = new Map(across.laws);
+		this.#memory.setLaws(across.laws);
 	}
 
 	/** Une étape de `replaceWith` quittée : son `onLeave` reçoit l'atelier quitté. */
@@ -1927,7 +1920,7 @@ export class Atelier {
 		this.#formats = read.formats;
 		this.charts.clear();
 		this.#figureFrame = true;
-		this.#laws.clear();
+		this.#memory.setLaws([]);
 		const skipped: SkippedObject[] = [];
 		// Une mise en forme trop riche (lien forgé ou ancien) : la plus longue partie
 		// qui tient, et on le dit (contre-revue : elle disparaissait en silence)

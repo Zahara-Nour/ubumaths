@@ -500,6 +500,34 @@ export class ObjectMemory {
 		this.#owner = options.owner ?? NO_POUCH;
 	}
 
+	/**
+	 * Les lois RETENUES des variables aléatoires (PR C8b, Q-C8-3) : variable →
+	 * ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`), rendue par une commande de
+	 * loi du registre. À CÔTÉ des objets : ni carte, ni nom pris (X peut nommer en
+	 * même temps un objet), rien de rangé d'une visite à l'autre.
+	 */
+	#laws = new Map<string, string>();
+
+	/** Retenir la loi de `variable` : remplace la précédente. */
+	rememberLaw(variable: string, head: string): void {
+		this.#laws.set(variable, head);
+	}
+
+	/** La ligne de tête de la loi de `variable`, si une commande l'a définie. */
+	lawOf(variable: string): string | undefined {
+		return this.#laws.get(variable);
+	}
+
+	/** Toutes les lois retenues, pour l'outil qui les garde d'un état à l'autre. */
+	get laws(): readonly [string, string][] {
+		return [...this.#laws];
+	}
+
+	/** Remplacer toutes les lois retenues (vide : les oublier). */
+	setLaws(laws: readonly (readonly [string, string])[]): void {
+		this.#laws = new Map(laws.map(([variable, head]) => [variable, head]));
+	}
+
 	get angleUnit(): AngleUnit {
 		return this.#store.angleUnit;
 	}

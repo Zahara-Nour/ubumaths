@@ -222,6 +222,8 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		names,
 		reciprocals: reciprocalsOf(memory),
 		lists: () => listsOf(memory),
+		// Lue quand `P(X ⩽ 3)` est tapé : une loi retenue ne change pas la marque
+		lawOf: (variable) => memory.lawOf(variable),
 		...(pending !== null && { pending }),
 		...(letters.size > 0 && { letters }),
 		...(refused.size > 0 && { refused }),

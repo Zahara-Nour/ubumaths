@@ -164,6 +164,13 @@ export interface CalculationContext {
 	 */
 	readonly lists?: () => ReadonlyMap<string, ContextList>;
 	/**
+	 * La loi RETENUE d'une variable aléatoire de l'appelant (PR C8b, Q-C8-3) : la
+	 * ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`) qu'une commande de loi a
+	 * rendue (`law.head`) et que l'outil garde à côté de ses objets. `P(X ⩽ 3)`
+	 * tapé seul la relit. Absent : aucune loi.
+	 */
+	readonly lawOf?: (variable: string) => string | undefined;
+	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`
 	 * (un nombre, sans `°`). Absente ou `'rad'` : radians, comme avant. Les

@@ -6,8 +6,28 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3633 (C8a)._
+_Mis à jour le 2026-12-03, après #3633 (C8a), C8b codée et revue sur sa branche (pas de PR encore)._
 
+- **C8b EN COURS, codée, revue (Opus), défauts corrigés et commitée** sur
+  `feat/registre-reference-c8b` (worktree `ubumaths-wt-registre-reference-c8b`), section « PR
+  C8b » en fin de journal. Faits : tests (`lois-au-registre.test.ts`, 91 verts, 12 rouges sans
+  les correctifs de la revue), `check:incremental` 0, `types:cliquet` tenu, `lint:fast` propre,
+  `docs:check-a-jour` vert, suite serveur verte sauf les 2 tests chronométrés habituels (délai
+  de 5 s, `ci-integration-exclusions`, `ci-lint-fichiers` : verts seuls), loi vue à l'écran
+  (Playwright, 0 erreur de console). Serveur de dev du worktree sur le port 5178 (à arrêter :
+  `lsof -ti tcp:5178`), lien du tailnet `:8444`.
+  **Reste, dans l'ordre** : pousser, ouvrir la PR, `pnpm pr:merger <n>` ; dire à « calc » :
+  champs `law`, `chart`, `quantities` des lois, et que `calculs.ts` doit retenir `result.law`
+  (`memory.rememberLaw`). **À dire à David au merge** : les listes « Écarts à la phase 0 » (dont
+  le refus d'un paramètre seulement approché, et `.binomiale X n p` toujours refusée) et « Vus,
+  non touchés » de la section « PR C8b ».
+- **En attente de David — question de la session « calc » (2026-12-03), architecture, à lui
+  poser en phase 0** : UNE seule porte de calcul, le registre, aussi pour ce que le grapheur
+  calcule seul (zéros, extremums, antécédents, intersections, nombre dérivé, intégrale, en points
+  rangés) ; V189 et V190 d'abord ; la vue Graphe et la calculatrice passent par lui (K8 attend).
+  Détail : `docs/wip/calculatrice-progress.md` § « K8 — phase 0 », « Q-K8-2 tranchée ». Répondu
+  à « calc » : je ne tranche pas ; proposition à faire à David, une famille de PR à part (« C10,
+  questions du dessin ») après C8c et avant C9, avec un complément de l'ADR 0049.
 - **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
   `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
   Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
@@ -252,7 +272,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C8a retiré au merge de #3633) ; C8b ouvre le sien.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c8b` / `feat/registre-reference-c8b` (C8b).
 
 ---
 
@@ -5705,3 +5725,69 @@ Branche `feat/registre-reference-c8`. Phase 0 : C8-N2, C8-E1, Q-C8-1 (a), Q-C8-6
   droite est en z ou en t — à voir avec « calc » quand K11 y arrive.
 - `value` est un flottant (`0,1 ; 0,2` : moyenne `0.15000000000000002`, `text` « 0,15 ») :
   l'outil recopie `text` ou `fraction`, écrit dans le type.
+
+## PR C8b — les lois au registre (2026-12-03)
+
+Branche `feat/registre-reference-c8b`. Phase 0 : C8-N1, C8-N3, C8-L3, C8-E2, C8-E3, Q-C8-1 (a),
+Q-C8-2 (a), Q-C8-3 (a), Q-C8-6 (a).
+
+- **Le registre** (`mathAST/cli/core/law-commands.ts`, venu de `atelier/law-commands.ts` et
+  `atelier/binomial.ts`, qui n'existent plus) : `lawCommand` sert `.binomial`, `.geometric`,
+  `.uniform`, `.exponential`, `.gaussian`. Calcul inchangé : le bloc ```loi et sa scène. Le
+  moteur (`executeLawLine`) répond la phrase puis les lignes du dessin en texte (`output`), la
+  scène (`chart`), la ligne de tête à retenir (`law`), les grandeurs rangées (`quantities`).
+  `law-lines.ts` (léger) reconnaît une ligne de loi et porte `typedLawRefusal`.
+- **La porte** : une ligne de loi (commande, ou `P(X ⩽ 3)` seul) est déjà dans la langue de
+  saisie du bloc ; `readTyped` ne la traduit pas, le moteur ne lui cherche ni hypothèse ni degrés.
+- **La loi retenue** : `ObjectMemory` la garde (`rememberLaw`, `lawOf`, `laws`, `setLaws`), à
+  côté des objets ; le contexte la rend (`lawOf`, lue au moment de la ligne). L'`Atelier`
+  délègue (mêmes règles : gardée par une annulation, oubliée par `restore()`), `pnpm math` la
+  retient après chaque commande de loi. Le registre ne retient rien.
+- **Un paramètre valué** (Q-C8-1) : tout paramètre qui n'est pas un nombre écrit est calculé
+  comme un élément de série (`m`, `2a`, `1/a`, `f(3)+1`, `u(2)`, un terme de récurrence, les
+  bornes de `.uniforme X [0 ; m]`) ; sans valeur il reste tel quel, et le bloc dit son refus
+  d'avant.
+- **L'Atelier** (`calcul.ts`) : `lawLine` appelle le registre, montre la phrase et la scène,
+  retient la ligne de tête ; `P(X ⩽ 3)` seul repasse par le registre. Mêmes réponses qu'avant à
+  la lettre (sonde de 76 lignes, avant / après : seules changent les lignes à paramètre valué).
+- **Les séries** (demandé le 2026-12-03) : `.stats f ; 3` → « f est une fonction : écris une
+  image, comme f(2) » ; `.stats v`, `.stats u ; 3` → « v est une suite : écris un terme, comme
+  v(5) ».
+- **Tests** : `atelier/__tests__/lois-au-registre.test.ts` (80). Rouge avant le code, par la
+  sonde : le registre et `pnpm math` répondaient « Commande inconnue : .binomial » (27 lignes)
+  et « Nombre « 3 » écrit après un facteur » pour `P(X ⩽ 3)` (10 lignes).
+
+- **Revue `code-reviewer` (Opus), quatre défauts corrigés** (tests rouges sans la correction,
+  12 sur 91) : un paramètre seulement approché (`1/sqrt(2)`, `ln(2)/5`, π, `sqrt(2)`) s'écrivait
+  comme exact (`E(X) = 7,07106781187`) et `.normale Y 0 sqrt(2)` disait « σ² est un nombre
+  strictement positif » → refusé : « « ln(2)/5 » n’est ni un décimal ni une fraction : écris une
+  valeur approchée, par exemple 0,1386 » ; la virgule d'un paramètre calculé n'était pas lue
+  (`1-0,7`, `2,5a`, `0,1*3`) ; une mesure (`.binomiale X AC 0,5`) ne comptait pas dans l'Atelier ;
+  `.binomiale X 10 1 - p` dit « Écris chaque paramètre sans espace, par exemple 1-p ».
+- **Vu à l'écran** (Playwright sur le serveur de dev, Chrome de l'extension instable) :
+  `a = 0,3` puis `.binomiale X 10 a P(X <= 4)` → `X suit B(10 ; 0,3)`, `P(X ⩽ 4) ≈ 0,850` ;
+  `.normale Y 0 1 P(Y < 1,96)` → courbe hachurée, `≈ 0,975` ; 0 erreur de console.
+
+### Écarts à la phase 0
+
+- **Un paramètre seulement approché est refusé** (revue) : Q-C8-1 compte `sqrt(2)` dans une
+  série, mais une loi écrirait ses valeurs comme exactes. Refus avec la valeur approchée à
+  taper ; `.normale Y 0 sqrt(2)` (σ² = 2) est refusée aussi.
+- **`.binomiale X n p` reste refusée** : `n` est une lettre réservée (« « n » est réservé »),
+  elle n'a jamais de valeur. `.binomiale X m p` répond. L'exemple de Q-C8-1 ne pouvait pas marcher.
+- **`value` d'une grandeur de loi est la valeur MONTRÉE** (arrondie quand `exact` est faux :
+  `P(X ⩽ 4)` → `0.85`) : le bloc ```loi ne rend que ses lignes écrites. La valeur exacte est
+  dans `fraction` quand le dessin l'écrit (`E(X) = 10/3 ≈ 3,33`). Une valeur sans arrondi
+  demanderait de toucher la scène du bloc — à voir avec « calc » (K11).
+- Sans contexte, `P(X ⩽ 3)` répond « X n’a pas de loi… » (avant : « Nombre « 3 » écrit après
+  un facteur »), et `X suit B(10 ; 0,5)` la commande à taper : les phrases de l'Atelier.
+
+### Vus, non touchés, à dire à David
+
+- La calculatrice ne retient pas encore la loi (`calculs.ts` ne lit pas `result.law`) : une
+  ligne, à la session « calc ».
+- Le moteur du registre charge maintenant le bloc ```loi et sa scène (gros modules) : la page
+  de la calculatrice les embarque.
+- `E(X)` tapé seul répond toujours `EX` (V187), `.binomiale L 10 0,3` accepte un nom de liste.
+- `.binomiale X 10 0,3 P(X ⩽ 3) ; P(X ⩽ 4)` marche, mais `P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul
+  répond « Nombre « 3 » écrit après un facteur » (antérieur).
