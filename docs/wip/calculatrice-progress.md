@@ -9,8 +9,8 @@ _Mis à jour le 2026-12-03, après #3625 (V178, mergée)._
 
 - **État** : K0 à K5, #3615, #3624 et #3625 (V178, plafonds des marques) mergées.
 - **Prochaine action** : K6 (ou K7 si C4 de `registre-reference` est mergée), worktree neuf.
-- **En attente de David** : l'essai sur le vrai téléphone, couché et debout, K5 (tracé) et V178
-  compris ; serveur de la branche sur le port 5176 (`pnpm lien`).
+- **En attente de David** : rien. Essai sur le vrai téléphone (K5, #3624, V178) validé par
+  David le 2026-12-03.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium ; un
   toucher de sonde peut tomber sur le bouton « Signaler » du serveur de dev (bas gauche).
@@ -18,9 +18,7 @@ _Mis à jour le 2026-12-03, après #3625 (V178, mergée)._
   brouillon « Sonde calculatrice K3 »). Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
   `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
   `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-v178` gardé (branche mergée) tant que David
-  essaie sur son téléphone par son serveur (port 5176) ; ensuite `pnpm lien --stop`, arrêt du
-  port 5176, `git worktree remove` + `git branch -d fix/calculatrice-v178`.
+- **Worktree / branche** : aucun (retirés après l'essai de David).
 
 ---
 
