@@ -420,6 +420,11 @@ describe('retouches de C7b : la valeur d’une mesure s’écrit sans parenthès
 		expect(result.kind === 'commande' && result.latex?.replace(/\s|\\/g, '')).toBe(expected);
 	});
 
+	it('en exposant, la valeur nue se résout et se dérive (revue)', () => {
+		expect(command('.résoudre x^AC = 32')).toContain('S = {2}');
+		expect(command('.dériver x^AC')).toContain('5x^4');
+	});
+
 	it('une valeur qui n’est pas un nombre simple garde ses parenthèses', () => {
 		expect(command('.résoudre AE x = 10')).toContain('(sqrt(5))x = 10');
 	});

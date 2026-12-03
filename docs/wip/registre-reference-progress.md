@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-03, après #3629 (C7b)._
 
 - **En cours** : **PR C7b bis** (retouches de la mesure dans une commande, section en fin de
   journal ; worktree `ubumaths-wt-registre-reference-c7b-retouches`, branche
-  `fix/registre-reference-c7b-retouches`) : écrite, à relire (`code-reviewer`), pousser, merger.
+  `fix/registre-reference-c7b-retouches`) : écrite et relue ; reste push, PR, CI, `pnpm pr:merger`.
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -5497,3 +5497,8 @@ maths au registre des écarts).
   « un angle et un nombre sans unité » (écart **V184**). `A(1 ; 2)` du champ de maths : **V183**.
 - Tests : `figure-dans-une-ligne.test.ts` (152, dont 5 rouges avant le code) ; suites `atelier`
   et `object-memory` vertes (8 895) ; à l'écran : `atelier-figure-ligne.spec.ts` complété.
+- Revue `code-reviewer` (2026-12-03) : 0 bloquant, 0 important ; 45 commandes comparées entre la
+  valeur nue et `(5)` écrit à la main — mêmes réponses, seul le texte des étapes change. Mieux,
+  sans demande : `.résoudre x^AC = 32` → `S = {2}` (avec `x^(5)` le moteur ne sait pas résoudre).
+  Test ajouté pour l'exposant. Vu, non touché : `.simplifier AC(x+1)` et `AC_1` ne lisent pas la
+  mesure (la paire suivie de « ( » ou « _ » n'en est pas une, `PAIR`).
