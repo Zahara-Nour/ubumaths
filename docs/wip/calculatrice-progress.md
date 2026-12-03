@@ -9,12 +9,13 @@ _Mis à jour le 2026-12-03, phase 0 de K8 écrite._
 
 - **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite, sonde faite : § « K8 — phase 0 »
   en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
-- **Prochaine action** : réponses de David à Q-K8-1 à 5, puis worktree neuf `calculatrice-k8`
-  (tests d'abord). Sans le tableau de valeurs, qui attend C8c.
+- **Prochaine action** : Q-K8-2 tranchée (b) : une seule porte, le registre (§ « Q-K8-2
+  tranchée » en bas). K8 attend que le registre réponde aux questions du dessin (travail de
+  `registre-reference`, phase 0 avec David). Restent Q-K8-1, 3, 4, 5.
 - **C8 de `registre-reference`** : C8a mergée (#3633, forme des champs : § « Message de `registre-reference` : C8a » en bas) ; réponse RANGÉE à côté du texte pour
   `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
   tableaux de valeurs les attendent.
-- **En attente de David** : Q-K8-1 à 5.
+- **En attente de David** : Q-K8-1, 3, 4, 5 ; phase 0 « registre pour le dessin » (avec `registre-reference`).
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
@@ -1202,3 +1203,23 @@ Revue : `code-reviewer` en Opus (valeurs exactes, correction).
   ou en t après un changement de variable.
 - `.stats a ; 3`, `.stats f(2) ; 1/2`, `.ajustement … en x = a` lisent ce qui a une valeur ; lettre
   sans valeur → « « z » n'a pas de valeur. ». Suite : C8b (lois), puis C8c (`.tabuler`).
+
+### Q-K8-2 tranchée : une seule porte, le registre (David, 2026-12-03)
+
+David : « je veux l'architecture la plus propre et la plus maintenable quel que soit le montant
+du travail à faire. » → **(b)**. Constat qui a mené là : le grapheur et `.résoudre` appellent
+tous deux `solve` de mathAST, par deux chemins différents (`analysis/critical-points.ts` d'un
+côté, la lecture de la ligne de `solve.command.ts` de l'autre) ; l'analyse du grapheur n'est
+pas un des trois calculateurs de l'ADR 0049. Aucune raison de fond, seulement l'histoire du code.
+
+Conséquences :
+
+- Le registre apprend la question du dessin : « les zéros / extremums / antécédents de k /
+  intersections de f et g entre a et b », nombre dérivé, intégrale, avec des **points rangés**
+  (abscisse, ordonnée, exacte quand elle existe, approchée sinon), comme `quantities` de C8a.
+  V189 et V190 corrigés avant.
+- La vue Graphe de l'Atelier passe ensuite par lui (fin du chemin propre au grapheur) ; la
+  calculatrice aussi. Le grapheur ne garde que le dessin.
+- **K8 attend** ce travail. Forme, découpage, ADR (complément de l'ADR 0049) : phase 0 à faire
+  avec David, par `registre-reference` (prévenue le 2026-12-03).
+- Q-K8-1, 3, 4, 5 restent à trancher.
