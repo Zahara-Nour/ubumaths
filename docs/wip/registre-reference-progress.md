@@ -1,31 +1,32 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux) et C6b (#3622 : réciproque) mergées ; prochaine : C7 (figure et grille dans une ligne)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) et C7a (#3627 : listes) mergées ; prochaine : C7b (la figure dans une ligne)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C7a poussée (après #3622)._
+_Mis à jour le 2026-12-03, après #3627 (C7a)._
 
-- **Prochaine action** : **PR C7a (la grille) POUSSÉE, à merger dès la CI verte** (`pnpm
-pr:merger <n>`), puis **C7b — la figure** dans un nouveau worktree depuis `origin/main`
-  (`ubumaths-wt-registre-reference-c7b`) : la phase 0 est DÉJÀ validée (section « PR C7 — phase
-  0 » : lignes « figure », Q-C7-1 (a) une mesure vaut sa valeur dans une commande) ; rejouer la
-  sonde du décor « figure », tests rouges, code, revue `code-reviewer` Opus. **C4, C5, C6a, C6b
-  ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C7b — la figure** : nouveau worktree depuis `origin/main`
+  (`ubumaths-wt-registre-reference-c7b`). La phase 0 est DÉJÀ validée (section « PR C7 — phase
+  0 » : lignes « figure », Q-C7-1 (a) une mesure vaut sa valeur dans une commande, angle
+  approché refusé) : rejouer la sonde du décor « figure », tests rouges, code, revue
+  `code-reviewer` Opus. À sortir de `calcul.ts` : `constructionLine`, `countsAsConstruction`,
+  `defineConstruction`, `definePoint`, `defineCurve`, `builtLine`, `figureLine`, `pointLine`,
+  `curveLine`, `pointCallRefusal`, l'appel à `measuredText` — vers un module sans écran à côté
+  de la mémoire. **C7a (#3627) est mergée. C4, C5, C6a, C6b, C7a ne sont pas en prod** ;
+  `deploy:prod` : sur demande de David.
 - **État après C7a** : le contexte porte `lists()` (relu à chaque demande) ; le registre lit
   `.stats L`, `L ; M`, apparie `L : M` par ligne et refuse une liste citée comme un nombre
-  (`mathAST/cli/core/context-lists.ts`). **À dire à David au merge, pas des questions** : les
-  listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7a ».
+  (`mathAST/cli/core/context-lists.ts`). **Dit à David le 2026-12-03 (au merge de #3627), pas des questions** :
+  les listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7a ».
 - **Phase 0 de C7 validée le 2026-12-03 (« Oui, les quatre (a) ») — NE PAS reposer** : Q-C7-1
   (a) une mesure vaut sa valeur dans une commande (`.résoudre AC x = 10` → `S = {2}`), angle
   approché refusé ; Q-C7-2 (a) une liste hors de `.stats` / `.ajustement`, ou prise dans un
   calcul (`.stats 2L`), est refusée : « L est une liste : utilise .stats L » ; Q-C7-3 (a)
   `pnpm math` inchangé jusqu'à l'étape D ; Q-C7-4 (a) DEUX PR : **C7a** la grille, **C7b** la
   figure.
-- **Worktree / branche de C7** : `ubumaths-wt-registre-reference-c7`,
-  `feat/registre-reference-c7` (ouverts le 2026-12-03).
 - **État après C6b (#3622)** : le contexte porte `reciprocals(base, on?)` (accès servi par la
   mémoire quand une ligne cite `f⁻¹`) ; le registre écrit `f^{-1}`, remplace, refuse, étudie
   sur l'ensemble de départ, répond à `.reciprocal f` (`context-reciprocals.ts`). Transitoire :
@@ -221,7 +222,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c7`, `feat/registre-reference-c7`.
+- **Worktree / branche** : aucun (celui de C7a retiré au merge de #3627) ; C7b ouvre le sien.
 
 ---
 
