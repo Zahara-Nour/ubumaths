@@ -42,10 +42,15 @@ par le niveau de guidage choisi à l'affectation (ADR 0023).
    aménagée »…). Une seule fiche, pas des fiches sœurs : un tronc commun, un historique commun.
 9. Chaque exercice est dans toutes les déclinaisons par défaut ; le prof peut le réserver à
    certaines. Les déclinaisons appartiennent à la fiche ; leur contenu, à chaque version.
-10. **Numérotation commune** : un exercice garde son numéro dans toutes les déclinaisons ; une
-    déclinaison qui en retire a des trous (1, 2, 3, 5), accepté (les élèves d'une évaluation
-    aménagée le savent). Les exercices réservés à une partie des déclinaisons vont dans une section
-    « Pour aller plus loin », numérotée à part. L'ordre du tronc commun est le même pour tous.
+10. **Numérotation** (David, 2026-12-03). La fiche a une **déclinaison principale** (celle de
+    B1, sans nom). Ses exercices sont numérotés 1, 2, 3… et gardent ce numéro dans toutes les
+    déclinaisons ; une déclinaison qui en retire a des **trous** (1, 2, 4), accepté (les élèves
+    d'une évaluation aménagée le savent). Un exercice **en plus** (absent de la déclinaison
+    principale) se place **où le prof veut** et prend le numéro de l'exercice principal qui le
+    précède suivi de « + » : **3+**, puis **3++**, **3+++** s'il y en a plusieurs à la suite. La
+    déclinaison principale n'a donc jamais de trou ni de « + ». Un exercice en plus ne peut pas
+    précéder le premier exercice principal. L'ordre des exercices est le même pour toutes les
+    déclinaisons.
 11. Une affectation choisit **version puis déclinaison**, pour une classe ou des élèves nommés
     (groupes d'élèves : autre chantier).
 12. Le nom d'une déclinaison n'est **jamais visible par l'élève** (écran, PDF, adresse, réponse
@@ -69,6 +74,10 @@ par le niveau de guidage choisi à l'affectation (ADR 0023).
   refaire dans chaque fiche.
 - **Renumérotation continue par déclinaison** : inutile, les élèves concernés savent qu'ils ont une
   fiche aménagée, et des numéros communs simplifient la correction collective.
+- **Section « Pour aller plus loin » imposée en fin de fiche** : David veut placer un exercice en
+  plus où il veut.
+- **Un seul numéro par exercice pour toute la fiche** (trous chez le groupe principal), **« bis »**,
+  **un mot** (« Défi 1 ») : David préfère « 3+ ».
 - **Toute modification crée une version** : chaque coquille en créerait une, et la référence en
   ligne d'une classe ne serait jamais corrigée.
 - **Groupes d'élèves dans la classe** : chantier à part.

@@ -40,7 +40,7 @@ deux besoins. L'ADR 0044 avait écarté « des versions côte à côte pour des 
   s'affecte à une classe ou à des élèves nommés (`worksheet_assignment_students`, existe déjà).
 - **D4** Déclinaisons = **une seule fiche** (option B), pas des fiches sœurs : un tronc commun,
   des exercices réservés à certaines déclinaisons, un historique commun.
-- **D5** Numérotation **commune** : les exercices réservés à une déclinaison vont dans une section
+- **D5** _(remplacée par D8)_ Numérotation **commune** : les exercices réservés à une déclinaison vont dans une section
   « Pour aller plus loin » à part ; les numéros du tronc commun sont les mêmes pour tous
   (correction collective au tableau).
 - **D6** Le nom d'une déclinaison n'est **jamais visible par l'élève** (ni écran, ni PDF).
@@ -100,9 +100,10 @@ Nominal
   création, elle contient tous les exercices.
 - B3. Chaque exercice est **dans toutes les déclinaisons** par défaut ; une pastille sur l'exercice
   permet de le réserver à certaines (cases à cocher).
-- B4. Les exercices réservés à une partie des déclinaisons sont imprimés et affichés dans une
-  section **« Pour aller plus loin »** à la fin, numérotés à part ; le tronc commun garde ses
-  numéros (D5).
+- B4. _(Réécrit, D8.)_ Les exercices de la déclinaison principale sont numérotés 1, 2, 3… partout
+  (trous dans une déclinaison qui en retire) ; un exercice en plus se place où le prof veut et
+  s'écrit **3+**, **3++**… d'après l'exercice principal qui le précède ; il ne peut pas être le
+  premier de la fiche.
 - B5. Une affectation choisit **version puis déclinaison**, pour une classe ou des élèves nommés.
   Deux affectations le même jour, une par déclinaison, c'est le cas normal.
 - B6. Aperçu, corrigé et PDF se font **par déclinaison** ; le prof choisit la déclinaison à
@@ -160,6 +161,11 @@ d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en 
 - **Q5 tranchée** (David, 2026-12-03) : **numéros communs, trous acceptés** (1, 2, 3, 5) ; « les
   élèves qui ont une évaluation aménagée le savent ». D5 vaut donc dans tous les cas ; la reco de
   renumérotation continue est écartée.
+
+- **D8** (David, 2026-12-03) : pas de section « Pour aller plus loin » imposée, un exercice en plus
+  se place où le prof veut ; numérotation **3+, 3++…** (préférée à « bis », à « Défi 1 » et à un
+  numéro unique avec trous chez le groupe principal). Règle écrite dans l'ADR 0050 point 10 :
+  la déclinaison principale fixe les numéros.
 
 ## Découpage pressenti (à confirmer après la phase 0)
 
