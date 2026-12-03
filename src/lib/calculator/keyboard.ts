@@ -98,10 +98,18 @@ const APP_BLOCKS: Readonly<Record<Preset, readonly CalculatorKey[]>> = {
 const DIGIT = (digit: string) => insert(digit, digit);
 
 /**
- * La touche de l'application en Calculs : x. « ÷ reste » au collège attend
- * la division euclidienne du registre (K6).
+ * La touche de l'application en Calculs (décision 27) : x au lycée ; « ÷ reste »
+ * au collège, qui apporte `diviser ▢ par ▢` (K6). x reste dans « Outils › Lettres ».
  */
-const APP_KEY: CalculatorKey = { ...insert('x', 'x', 'La lettre x'), accent: true };
+const APP_KEYS: Readonly<Record<Preset, CalculatorKey>> = {
+	lycee: { ...insert('x', 'x', 'La lettre x'), accent: true },
+	college: {
+		label: '÷ reste',
+		name: 'Division euclidienne',
+		action: { kind: 'template', french: 'diviser' },
+		accent: true
+	}
+};
 
 /**
  * Les raccourcis que le bloc affiche et que MathLive n'a pas (décision 31) :
@@ -114,8 +122,7 @@ export const CALCULATOR_SHORTCUTS: Readonly<Record<string, string>> = {
 // Fonctions
 
 /** Le pavé fixe (décision 27), rangée par rangée : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3 + − x · 0 , ×10ⁿ Ans ↵. */
-// `_preset` : la touche de l'application changera au collège avec K6 (« ÷ reste »)
-export function fixedPad(_preset: Preset): CalculatorKey[] {
+export function fixedPad(preset: Preset): CalculatorKey[] {
 	return [
 		...['7', '8', '9'].map(DIGIT),
 		insert('(', '(', 'Parenthèse ouvrante'),
@@ -129,7 +136,7 @@ export function fixedPad(_preset: Preset): CalculatorKey[] {
 		insert('+', '+', 'Plus'),
 		// Une seule touche « − » : le moins se lit d'après sa place (décision 12)
 		insert('−', '-', 'Moins'),
-		APP_KEY,
+		APP_KEYS[preset],
 		DIGIT('0'),
 		insert(',', '{,}', 'Virgule'),
 		insert('×10ⁿ', '\\times10^{#0}', 'Fois dix puissance'),

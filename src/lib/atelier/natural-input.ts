@@ -57,14 +57,16 @@ export type CalcText = { ok: true; text: string } | { ok: false; message: string
 export const SMALL_WORDS: readonly string[] = 'de à en sur pour dans et ordre par'.split(' ');
 
 /** Les mots-clés qui séparent les cases d'un modèle (`atelier-syntaxe.md`). */
-const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set('de à en pour dans sur et ordre'.split(' '));
+const TEMPLATE_KEYWORDS: ReadonlySet<string> = new Set(
+	'de à en pour dans sur et ordre par'.split(' ')
+);
 
 /** Les formes conjuguées (décision 2) : « résous », « dérive ». */
 const CONJUGATIONS: ReadonlyMap<string, string> = new Map(
 	(
 		'simplifier simplifie, factoriser factorise, dériver dérive, résoudre résous, intégrer intègre, ' +
 		'évaluer évalue, développer développe, simuler simule, comparer compare, croiser croise, ' +
-		'filtrer filtre, convertir convertis, exporter exporte'
+		'filtrer filtre, convertir convertis, exporter exporte, diviser divise, décomposer décompose'
 	)
 		.split(', ')
 		.map((pair) => pair.split(' ') as [string, string])

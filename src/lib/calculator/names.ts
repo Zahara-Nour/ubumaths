@@ -211,11 +211,14 @@ export function removeName(memory: NameMemory, name: string): string[] {
 
 /** Les noms en lignes de texte, à garder dans le navigateur (Q-K7-3). */
 export function savedNamesOf(memory: NameMemory): string[] {
-	return keptObjects(memory).map((object) => {
+	const lines = keptObjects(memory).map((object) => {
 		const head =
 			object.kind === 'function' ? `${object.name}(${typedLetterOf(memory, object)})` : object.name;
 		return `${head} = ${studentDefinitionOf(memory, object)}`;
 	});
+	// Une ligne trop longue n'est pas gardée : relue, elle ferait tomber toute la
+	// mémoire (borne de Zod, revue de K7) ; ce qui la cite tombera à la relecture
+	return lines.filter((line) => line.length <= MAX_NAME_LINE_LENGTH);
 }
 
 /** Une ligne gardée, relue par le geste d'une ligne tapée ; refusée, elle tombe. */

@@ -126,6 +126,25 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// K6 du chantier calculatrice (Q-K6-4) : aussi dans l'Atelier
+		'divide',
+		{
+			french: 'diviser',
+			section: 'calculer',
+			description: 'Division euclidienne : quotient et reste de deux nombres entiers',
+			example: '.diviser 17 par 5'
+		}
+	],
+	[
+		'decompose',
+		{
+			french: 'décomposer',
+			section: 'calculer',
+			description: 'Décomposer un nombre entier en produit de facteurs premiers',
+			example: '.décomposer 360'
+		}
+	],
+	[
 		'diff',
 		{
 			french: 'dériver',
