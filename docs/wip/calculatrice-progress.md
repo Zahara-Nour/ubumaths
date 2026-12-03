@@ -5,12 +5,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, V178 écrite (branche `fix/calculatrice-v178`, PR à ouvrir)._
+_Mis à jour le 2026-12-03, après #3625 (V178, mergée)._
 
-- **État** : K0 à K5, #3615 et #3624 mergées. V178 (plafonds des marques du grapheur) écrite,
-  testée, vue à l'écran, revue (aucun bloquant) ; PR ouverte.
-- **Prochaine action** : PR de V178 → CI → merge ; puis K6 (ou K7 si C4 de `registre-reference`
-  est mergée).
+- **État** : K0 à K5, #3615, #3624 et #3625 (V178, plafonds des marques) mergées.
+- **Prochaine action** : K6 (ou K7 si C4 de `registre-reference` est mergée), worktree neuf.
 - **En attente de David** : l'essai sur le vrai téléphone, couché et debout, K5 (tracé) et V178
   compris ; serveur de la branche sur le port 5176 (`pnpm lien`).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
@@ -20,7 +18,9 @@ _Mis à jour le 2026-12-03, V178 écrite (branche `fix/calculatrice-v178`, PR à
   brouillon « Sonde calculatrice K3 »). Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
   `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
   `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-v178` · `fix/calculatrice-v178`.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-v178` gardé (branche mergée) tant que David
+  essaie sur son téléphone par son serveur (port 5176) ; ensuite `pnpm lien --stop`, arrêt du
+  port 5176, `git worktree remove` + `git branch -d fix/calculatrice-v178`.
 
 ---
 
