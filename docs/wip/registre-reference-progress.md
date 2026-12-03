@@ -6,12 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3622 (C6b) ; phase 0 de C7 écrite._
+_Mis à jour le 2026-12-03, PR C7a poussée (après #3622)._
 
-- **Prochaine action** : **PR C7a — la grille** (phase 0 de C7 VALIDÉE le 2026-12-03, section
-  « PR C7 — phase 0 » en fin de journal) : tests rouges, code, revue `code-reviewer` Opus, PR.
-  Puis **C7b — la figure**, dans un nouveau worktree. **C4, C5, C6a, C6b ne sont pas en prod** ;
-  `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C7a (la grille) POUSSÉE, à merger dès la CI verte** (`pnpm
+pr:merger <n>`), puis **C7b — la figure** dans un nouveau worktree depuis `origin/main`
+  (`ubumaths-wt-registre-reference-c7b`) : la phase 0 est DÉJÀ validée (section « PR C7 — phase
+  0 » : lignes « figure », Q-C7-1 (a) une mesure vaut sa valeur dans une commande) ; rejouer la
+  sonde du décor « figure », tests rouges, code, revue `code-reviewer` Opus. **C4, C5, C6a, C6b
+  ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **État après C7a** : le contexte porte `lists()` (relu à chaque demande) ; le registre lit
+  `.stats L`, `L ; M`, apparie `L : M` par ligne et refuse une liste citée comme un nombre
+  (`mathAST/cli/core/context-lists.ts`). **À dire à David au merge, pas des questions** : les
+  listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7a ».
 - **Phase 0 de C7 validée le 2026-12-03 (« Oui, les quatre (a) ») — NE PAS reposer** : Q-C7-1
   (a) une mesure vaut sa valeur dans une commande (`.résoudre AC x = 10` → `S = {2}`), angle
   approché refusé ; Q-C7-2 (a) une liste hors de `.stats` / `.ajustement`, ou prise dans un
@@ -5308,3 +5314,75 @@ d'élèves.
   refusée : « L est une liste : utilise .stats L ».
 - **Q-C7-3** (a) : `pnpm math` reste comme il est jusqu'à l'étape D.
 - **Q-C7-4** (a) : deux PR, C7a (la grille) puis C7b (la figure).
+
+## PR C7a — la grille : les listes lues par le registre (2026-12-03)
+
+Worktree `ubumaths-wt-registre-reference-c7`, branche `feat/registre-reference-c7`.
+
+### Écriture
+
+- **Le contexte grossit** (`calculation-context.ts`) : `lists()`, un ACCÈS relu à chaque demande
+  (`listsOf`, `engine.ts`) — par nom, les nombres de la liste, la ligne de la grille de chacun,
+  `numeric`. Pas gardé avec le contexte : une liste suit des cellules que `atelierMark` ne voit
+  pas. Une liste vide n'y est pas (ceux qui la citent l'attendent).
+- **Module neuf du registre** : `mathAST/cli/core/context-lists.ts` — `seriesWithLists`
+  (l'argument de `.stats` / `.linreg` : une liste citée seule entre deux séparateurs remplacée
+  par ses nombres, `L : M` appariées par ligne, la note, le refus « aucune ligne remplie en
+  commun »), `listCitedRefusal` (texte d'une commande), `commonRows`, `valuesOn`, `droppedNote`.
+- **Branchements** : `executeCommand` (`.stats`, `.linreg`) ; `withContextCalls` (ligne de
+  calcul, sur l'arbre) ; `withContextArgument` (commandes d'expression ; l'option `prepare`
+  retirée). La note revient par `result.note` ; le registre seul l'écrit aussi sous sa réponse.
+- **Une seule implémentation** : `atelier/pairs.ts` et `atelier/list-cited.ts` délèguent.
+- **Sortis de `calcul.ts`** : `withListsByRow`, `listValuesIn`, `prepared`, `listCitedAsNumber`.
+- **`pnpm math`** : inchangé (Q-C7-3).
+
+### Écarts à la phase 0, à dire à David
+
+- Le refus « L est une liste : utilise .stats L » vaut aussi pour `.stats L + 1` (avant :
+  « certaines valeurs ne sont pas des nombres valides ») et `.stats L(2)` : la phrase renvoie à
+  la commande que l'élève tape déjà. Conforme à Q-C7-2, mais la phrase n'est pas idéale là.
+- `.développer L` : un test de `developper-commande.test.ts` récrit (avant : « « L » n'est pas
+  une expression qu'on sait développer. »).
+- `.limite x en L` (L à une valeur) répondait `lim x→5 x = 5` : refusée comme les autres
+  (ajouté à la revue).
+- Changent aussi, quand une lettre courante est le nom d'une liste : `.résoudre a x = 1` (a
+  liste), `.résoudre … dans R` (R liste) → le refus de la liste.
+- Mieux, sans demande : `.simplifier 3[L]` (litres) se calcule ; avant, le L de l'unité était
+  remplacé par les valeurs de la liste L (« « [ » inattendu ici »).
+- `calcul.ts` appelle `listCitedRefusal` à sa porte pour `.limite` (sa lecture passe avant le
+  registre), comme les deux lectures de la réciproque (C6b).
+
+### Tests et mesures
+
+- `listes-dans-le-contexte.test.ts` (54 tests, rouges d'abord : 42 échouaient avant le code) ;
+  suite serveur entière verte après fusion de `origin/main` (deux tests chronométrés de
+  `scripts/__tests__` tombés en machine chargée, verts seuls) ; `check:incremental` 0 erreur ;
+  cliquet tenu ; lint rapide propre.
+- Sonde « avant / après » (135 lignes) : aucune réponse de la figure ni de `pnpm math` ne
+  change ; dans la grille, seules les lignes de la phase 0.
+- À l'écran : `e2e/verifs/atelier-listes-contexte.spec.ts` (Chrome) — `.stats L`, `.stats L :
+M`, `.ajustement L : M`, les refus de `L + 1`, `.simplifier L`, `.résoudre x = L`, `.stats 2L`.
+
+### Revue `code-reviewer` Opus (2026-12-03) : 0 bloquant, 0 important, 4 mineurs
+
+Elle a comparé la base et la branche sur ~1 700 lignes de sonde (cases vides, liste de mots,
+vide, en erreur, `L_1`, listes nommées `a`, `d`, `t`, `R`, `N`…, saisie LaTeX, boutons des
+cartes, commandes de données, `pnpm math`).
+
+- Corrigés avec leur test : `.limite x en L` ; une mise en forme LaTeX autour d'une liste
+  (`.stats L\colon M`, `\mathrm{L}`) n'est plus prise pour un calcul (le refus disait de taper
+  ce qui venait de l'être).
+- Laissés : le test « la liste change » passe par `atelier.update`, qui change aussi la marque
+  du contexte — il ne prouve pas l'utilité de la relecture à chaque demande.
+- Trouvé sain : commandes de données (`.filtrer`, `.croiser`, `.tabuler`, `.relever`,
+  simulations) et boutons identiques ; aucune note ajoutée ni doublée sur 150 commandes ; aucun
+  import de l'Atelier dans `mathAST/cli/core`.
+
+### Vus, non touchés, à dire à David (antérieurs)
+
+- Une liste qui contient un nombre très petit ou très grand (`1e-7`, `1e21`) ou une fraction
+  comme `1/3` : `.stats L` / `.ajustement L : M` répondent « « 1e-7 » n'est pas un nombre » ou
+  « au plus 15 chiffres » (la valeur est écrite par `String()`). Pareil avant.
+- `Q = rouge ; vert ; bleu` tapé dans Calcul crée une valeur en erreur ; `L = 1 ; 2 ;  ; 4`
+  (case vide) y est refusée : une case vide ne se fait que dans la grille.
+- `.stats a ; 3 ; 4`, `.stats L ; a` (a une valeur) refusées — C8.
