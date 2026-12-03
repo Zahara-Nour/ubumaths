@@ -12,6 +12,7 @@ import {
 	removeName,
 	restoreNames,
 	savedNamesOf,
+	MAX_NAME_LINE_LENGTH,
 	type NameMemory
 } from '../names';
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
@@ -330,5 +331,16 @@ describe('une ligne tapée trop imbriquée', () => {
 		const run = calculator('lycee');
 		expect(run(`a=${Array.from({ length: 130 }, () => '1').join('+')}`).kind).toBe('refusal');
 		expect(nameChipsOf(run.memory)).toEqual([]);
+	});
+});
+
+describe('revue de K7, défaut 1 — une ligne trop longue ne fait pas tomber les autres', () => {
+	it('elle n’est pas gardée ; les autres noms le sont', () => {
+		const run = calculator('lycee');
+		run('b=2');
+		expect(run(`f(x)=x+${'1234567890'.repeat(55)}`).kind).toBe('stored');
+		const saved = savedNamesOf(run.memory);
+		expect(saved).toEqual(['b = 2']);
+		expect(saved.every((line) => line.length <= MAX_NAME_LINE_LENGTH)).toBe(true);
 	});
 });

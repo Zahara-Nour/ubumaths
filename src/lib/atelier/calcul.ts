@@ -1909,6 +1909,18 @@ function runEngineCommand(
 		};
 	}
 
+	// `.diviser`, `.décomposer` (K6 du chantier calculatrice) : la réponse du registre,
+	// une égalité ou un produit qu'aucun arbre ne porte
+	if ((name === 'divide' || name === 'decompose') && result.success && result.answer) {
+		return {
+			kind: 'commande',
+			input,
+			output: rendered.text,
+			latex: answerShown(result.answer),
+			...noted
+		};
+	}
+
 	return {
 		kind: 'commande',
 		input,
