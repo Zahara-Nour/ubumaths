@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR 1b revue et corrigée, PR à ouvrir._
+_Mis à jour le 2026-12-04, après #3638._
 
-- **État** : 1b (éditeur) codée sur `feat/versions-fiches-editeur` : migration
-  `20261203221052_versions_fiche_editeur` (recopie, gardes, total par version), API des versions,
-  écritures sur la version affichée, barre des versions ; tests d'intégration et unitaires verts,
-  rendu vu à l'écran (`pnpm voir`, ordi et iPhone). 1a mergée (#3636), migrée en prod, pas livrée.
-- **Prochaine action** : PR, merge, puis `db:migrate`
-  de la 1b (additive) ; ensuite la 1c (affectations : choisir la version, « Passer à la v2 »).
+- **État** : 1a (#3636) et 1b (#3638, éditeur des versions) mergées et migrées en prod (54 versions,
+  total recopié sans écart). Ni l'une ni l'autre livrée (`deploy:prod` sur demande de David).
+- **Prochaine action** : PR 1c (affectations : choisir la version, « Passer à la v2 », fermer
+  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`).
 - **En attente de David** : total fixé à la main d'une version prête utilisée : reste modifiable
-  (comme avant), ou même règle que le contenu ? Laissé tel quel en attendant.
-- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; une v2 peut
-  exister dès que la 1b est livrée ; « Dupliquer » de la liste des fiches recopie la dernière version.
-- **Worktree / branche** : `../ubumaths-wt-versions-fiches-editeur` · `feat/versions-fiches-editeur`.
+  (comme avant), ou même règle que le contenu (brouillon ou version en préparation) ?
+- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; « Dupliquer »
+  de la liste des fiches recopie la dernière version (`?version=` de la route pas branché à l'écran) ;
+  un appel de route en test d'intégration doit passer `url` (la version affichée y est lue).
+- **Worktree / branche** : aucun (retiré après #3638).
 
 ## Origine
 
@@ -286,3 +285,5 @@ d'avant (brouillon seulement).
   préparation d'une fiche publiée échouait (fonctions SQL « brouillon seulement ») → réécrites ;
   Q10 contrôlée aussi au retour en préparation (VF001) ; une seule version en préparation garde la
   barre complète ; le PUT de la fiche rend toujours le total de la version, et l'écrit en premier.
+- #3638 mergée le 2026-12-04 ; CI d'abord rouge : 8 fichiers de tests d'intégration appelaient les
+  routes sans `url`. `db:migrate` le 2026-12-04 (preuve rouge : 22 tests rouges sans la migration).
