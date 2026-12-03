@@ -6,7 +6,10 @@
  */
 
 import { error } from '@sveltejs/kit';
-import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
+import {
+	requestedWorksheetVersionId,
+	resolveEditedWorksheetVersion
+} from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { loadStyleTemplate } from '#lib/server/worksheets/worksheet-styles.ts';
@@ -77,7 +80,7 @@ async function getWorksheetWithAuth(
  * Get worksheet with sections, exercises and template
  * Teachers and admins only
  */
-export const GET: RequestHandler = async ({ locals, params }) => {
+export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	const worksheet = await getWorksheetWithAuth(
@@ -88,11 +91,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.school_id
 	);
 
-	// La version que montre l'éditeur : la dernière (ADR 0050)
-	const versionId = await editedWorksheetVersionId(locals.supabase, worksheet.id);
-	if (!versionId) {
-		throw error(500, 'Impossible de charger la version de la fiche');
-	}
+	// La version que montre l'éditeur : celle demandée (`?version=`), sinon la dernière (ADR 0050)
+	const editedVersion = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		worksheet.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = editedVersion.id;
 
 	// Fetch sections
 	const { data: sections, error: sectionsError } = await locals.supabase
@@ -157,6 +162,9 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		{
 			worksheet: {
 				...worksheet,
+				// Le total fixé à la main est celui de la version (ADR 0050, Q6)
+				total_points: editedVersion.total_points,
+				edited_version: editedVersion,
 				tags,
 				classifications,
 				sections: sections ?? [],
@@ -175,7 +183,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
  * Update worksheet
  * Teachers and admins only
  */
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet exists and user has permission
@@ -216,7 +224,15 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	if (data.style_id !== undefined) updateData.style_id = data.style_id;
 	if (data.estimated_duration_minutes !== undefined)
 		updateData.estimated_duration_minutes = data.estimated_duration_minutes;
-	if (data.total_points !== undefined) updateData.total_points = data.total_points;
+	// Le total fixé à la main va sur la version affichée (ADR 0050, Q6), plus sur la fiche
+	const totalTarget =
+		data.total_points !== undefined
+			? await resolveEditedWorksheetVersion(
+					locals.supabase,
+					existingWorksheet.id,
+					requestedWorksheetVersionId(url)
+				)
+			: null;
 	if (data.grades !== undefined) updateData.grades = data.grades;
 	// `tags` ne va plus dans la colonne : voir la synchronisation plus bas.
 
@@ -259,7 +275,12 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	Object.assign(updateData, plan.update);
 
 	// Only proceed if there are fields to update
-	if (Object.keys(updateData).length === 0 && plan.notions === null && data.tags === undefined) {
+	if (
+		Object.keys(updateData).length === 0 &&
+		plan.notions === null &&
+		data.tags === undefined &&
+		totalTarget === null
+	) {
 		throw error(400, 'Aucune modification demandée');
 	}
 
@@ -299,6 +320,21 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	}
 
 	await writeWorksheet(otherUpdate);
+	let editedTotal: number | null | undefined;
+	if (totalTarget) {
+		// La RLS échoue en silence : la ligne rendue est vérifiée
+		const { data: written, error: totalError } = await locals.supabase
+			.from('worksheet_versions')
+			.update({ total_points: data.total_points ?? null })
+			.eq('id', totalTarget.id)
+			.eq('worksheet_id', params.id)
+			.select('total_points');
+		if (totalError || written?.length !== 1) {
+			logger.error('Failed to update version total:', totalError ?? 'no row updated');
+			throw error(500, 'Impossible de modifier le total de points');
+		}
+		editedTotal = written[0].total_points;
+	}
 	// Rien à classer (ni colonne, ni notions) : aucune écriture
 	if (Object.keys(classificationUpdate).length > 0 || plan.notions !== null) {
 		try {
@@ -326,7 +362,14 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		}
 	);
 
-	return Response.json({ worksheet: { ...worksheet, tags, classifications } });
+	return Response.json({
+		worksheet: {
+			...worksheet,
+			...(editedTotal !== undefined ? { total_points: editedTotal } : {}),
+			tags,
+			classifications
+		}
+	});
 };
 
 /**

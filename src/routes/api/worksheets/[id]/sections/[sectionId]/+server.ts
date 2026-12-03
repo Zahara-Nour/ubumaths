@@ -16,13 +16,19 @@ import { uuidSchema } from '#lib/server/validation/common.ts';
 import { validateJsonResponse } from '#lib/server/validation/response-utils.ts';
 import type { TablesUpdate } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	assertWorksheetVersionEditable,
+	fetchWorksheetVersion,
+	requestedWorksheetVersionId
+} from '#lib/server/worksheets/worksheet-version.ts';
 
 const logger = createServerLogger('api/worksheets/[id]/sections/[sectionId]/+server');
 
 type ZodIssue = { path: (string | number)[]; message: string };
 
 /**
- * Verify worksheet and section exist and user has permission
+ * Verify worksheet and section exist and user has permission. Si l'éditeur dit quelle version il
+ * affiche (`?version=<id>`), la section doit être de CETTE version (ADR 0050).
  */
 async function verifyAccess(
 	supabase: App.Locals['supabase'],
@@ -30,7 +36,8 @@ async function verifyAccess(
 	sectionId: string,
 	userId: string,
 	role: string,
-	schoolId: string | null
+	schoolId: string | null,
+	requestedVersionId: string | null
 ) {
 	// Validate UUID formats
 	const worksheetIdValidation = uuidSchema.safeParse(worksheetId);
@@ -74,15 +81,23 @@ async function verifyAccess(
 	if (sectionError || !section) {
 		throw error(404, 'Section introuvable');
 	}
+	if (requestedVersionId && section.worksheet_version_id !== requestedVersionId) {
+		throw error(404, 'Section introuvable dans cette version de la fiche');
+	}
 
-	return { worksheet, section };
+	const version = await fetchWorksheetVersion(supabase, worksheetId, section.worksheet_version_id);
+	if (!version) {
+		throw error(404, 'Version de fiche introuvable');
+	}
+
+	return { worksheet, section, version };
 }
 
 /**
  * GET /api/worksheets/[id]/sections/[sectionId]
  * Get a specific section
  */
-export const GET: RequestHandler = async ({ locals, params }) => {
+export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	const { section } = await verifyAccess(
@@ -91,7 +106,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		params.sectionId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
 	const validated = validateJsonResponse(
@@ -107,25 +123,21 @@ export const GET: RequestHandler = async ({ locals, params }) => {
  * PUT /api/worksheets/[id]/sections/[sectionId]
  * Update a section
  */
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
-	const { worksheet } = await verifyAccess(
+	const { worksheet, version } = await verifyAccess(
 		locals.supabase,
 		params.id,
 		params.sectionId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de modifier les sections de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'modifier les sections');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -180,25 +192,21 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
  * DELETE /api/worksheets/[id]/sections/[sectionId]
  * Delete a section (moves exercises to unsectioned)
  */
-export const DELETE: RequestHandler = async ({ locals, params }) => {
+export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
-	const { worksheet, section } = await verifyAccess(
+	const { worksheet, section, version } = await verifyAccess(
 		locals.supabase,
 		params.id,
 		params.sectionId,
 		user.id,
 		profile.role as string,
-		profile.school_id
+		profile.school_id,
+		requestedWorksheetVersionId(url)
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de supprimer une section de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'supprimer une section');
 
 	// Sortir les exercices de la section vers « Sans section », APRÈS ceux qui y
 	// sont déjà. `position` redémarre à 1 dans chaque groupe, et l'index unique

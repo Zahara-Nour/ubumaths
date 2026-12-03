@@ -4,7 +4,11 @@
  */
 
 import { error } from '@sveltejs/kit';
-import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
+import {
+	editedWorksheetVersionId,
+	requestedWorksheetVersionId,
+	resolveEditedWorksheetVersion
+} from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { fetchResourceTagNames, syncResourceTags } from '#lib/server/resource-tags.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -22,7 +26,7 @@ const logger = createServerLogger('api/worksheets/[id]/duplicate/+server');
  * Duplicate an existing worksheet
  * Teachers and admins only
  */
-export const POST: RequestHandler = async ({ locals, params }) => {
+export const POST: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Validate URL parameter
@@ -51,11 +55,13 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 		}
 	}
 
-	// La version recopiée : celle que montre l'éditeur, la dernière (ADR 0050, A9)
-	const sourceVersionId = await editedWorksheetVersionId(locals.supabase, worksheetId);
-	if (!sourceVersionId) {
-		throw error(500, 'Impossible de dupliquer la fiche');
-	}
+	// La version recopiée : celle que montre l'éditeur (`?version=`), sinon la dernière (ADR 0050, A9)
+	const sourceVersion = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		worksheetId,
+		requestedWorksheetVersionId(url)
+	);
+	const sourceVersionId = sourceVersion.id;
 
 	// Lire TOUT le contenu avant d'écrire quoi que ce soit : une lecture qui
 	// échoue s'arrête ici, sans copie à nettoyer.
@@ -101,7 +107,8 @@ export const POST: RequestHandler = async ({ locals, params }) => {
 			// Le style suit la copie (le trigger laisse l'admin prendre le style du prof)
 			style_id: original.style_id,
 			estimated_duration_minutes: original.estimated_duration_minutes,
-			total_points: original.total_points,
+			// Le total de la version recopiée : la base le passe à la v1 de la copie (ADR 0050)
+			total_points: sourceVersion.total_points,
 			grades: original.grades,
 			// Catégorie et titre libre (ADR 0041) ; les notions sont recopiées plus bas
 			category: original.category,

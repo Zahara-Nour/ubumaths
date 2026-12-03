@@ -875,6 +875,15 @@ export const worksheetClassificationViewSchema = z.object({
  */
 export const worksheetDetailResponseSchema = z.object({
 	worksheet: worksheetResponseSchema.extend({
+		// La version affichée par l'éditeur (ADR 0050)
+		edited_version: z
+			.object({
+				id: z.string().uuid(),
+				number: z.number().int().min(1),
+				status: z.enum(['preparing', 'ready']),
+				total_points: z.number().nullable()
+			})
+			.optional(),
 		sections: z.array(worksheetSectionResponseSchema).optional(),
 		exercises: z.array(worksheetExerciseWithDataResponseSchema).optional(),
 		// Notions de la fiche avec leur nom, dans l'ordre d'impression (ADR 0041)

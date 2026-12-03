@@ -736,7 +736,17 @@ export interface WorksheetAssignmentExerciseSettingsUpdate {
 // EXTENDED TYPES (with relations)
 // =============================================================================
 
+/** La version d'une fiche affichée par l'éditeur (ADR 0050) */
+export interface EditedWorksheetVersionView {
+	id: string;
+	number: number;
+	status: 'preparing' | 'ready';
+	total_points: number | null;
+}
+
 export interface WorksheetWithRelations extends WorksheetRow {
+	/** La version que l'éditeur affiche (GET /api/worksheets/[id]) ; absente ailleurs */
+	edited_version?: EditedWorksheetVersionView;
 	template?: WorksheetTemplateRow | null;
 	sections?: WorksheetSectionRow[];
 	exercises?: WorksheetExerciseWithExercise[];
