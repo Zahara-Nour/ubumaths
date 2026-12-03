@@ -49,7 +49,7 @@ describe('K6-E1 — diviser : refus d’une phrase', () => {
 		expect(refusalOf('.divide 17 par 0')).toBe('On ne divise pas par 0.');
 	});
 
-	it.each(['17,5 par 2', '-17 par 5', '17 par -5', '7/2 par 1', '17 par 2,5', 'x par 2'])(
+	it.each(['17,5 par 2', '-17 par 5', '17 par -5', '7/2 par 1', '17 par 2,5'])(
 		'%s : pas deux entiers positifs',
 		(args) => {
 			expect(refusalOf(`.divide ${args}`)).toBe(
@@ -58,9 +58,13 @@ describe('K6-E1 — diviser : refus d’une phrase', () => {
 		}
 	);
 
-	it.each(['', '17', '17 5', '17 par', 'par 5'])('« %s » : la forme attendue', (args) => {
-		expect(refusalOf(`.divide ${args}`)).toBe('Écris deux nombres entiers : diviser 17 par 5.');
-	});
+	// Une lettre sans valeur : la forme attendue (revue de K6)
+	it.each(['', '17', '17 5', '17 par', 'par 5', 'x par 2'])(
+		'« %s » : la forme attendue',
+		(args) => {
+			expect(refusalOf(`.divide ${args}`)).toBe('Écris deux nombres entiers : diviser 17 par 5.');
+		}
+	);
 
 	it('au-delà de 10¹²', () => {
 		expect(refusalOf('.divide 10^12+1 par 7')).toBe(
@@ -69,6 +73,11 @@ describe('K6-E1 — diviser : refus d’une phrase', () => {
 		expect(refusalOf('.divide 17 par 10^13')).toBe(
 			'Nombre trop grand : 1 000 000 000 000 au plus.'
 		);
+	});
+
+	// Revue de K6 : trop grand pour un flottant, ce n'est pas « pas un entier »
+	it.each(['2^(10^9) par 3', '2^1100 par 3', '17 par 20!'])('%s : trop grand', (args) => {
+		expect(refusalOf(`.divide ${args}`)).toBe('Nombre trop grand : 1 000 000 000 000 au plus.');
 	});
 });
 
@@ -108,17 +117,17 @@ describe('K6-N2 — décomposer n', () => {
 });
 
 describe('K6-E1 — décomposer : refus d’une phrase', () => {
-	it.each(['0', '-12', '2/3', '12,5', 'x'])('%s', (args) => {
+	it.each(['0', '-12', '2/3', '12,5', '-(10^13)'])('%s', (args) => {
 		expect(refusalOf(`.decompose ${args}`)).toBe(
 			'Seul un nombre entier positif, 1 ou plus, se décompose en facteurs premiers.'
 		);
 	});
 
-	it('tapée seule', () => {
-		expect(refusalOf('.decompose')).toBe('Écris un nombre entier : décomposer 360.');
+	it.each(['', 'x'])('« %s » : la forme attendue', (args) => {
+		expect(refusalOf(`.decompose ${args}`)).toBe('Écris un nombre entier : décomposer 360.');
 	});
 
-	it('au-delà de 10¹²', () => {
-		expect(refusalOf('.decompose 10^13')).toBe('Nombre trop grand : 1 000 000 000 000 au plus.');
+	it.each(['10^13', '2^(10^9)', '20!'])('%s : au-delà de 10¹²', (args) => {
+		expect(refusalOf(`.decompose ${args}`)).toBe('Nombre trop grand : 1 000 000 000 000 au plus.');
 	});
 });

@@ -5,14 +5,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, K6 écrite, PR pas encore ouverte._
+_Mis à jour le 2026-12-03, K6 revue et corrigée, PR ouverte._
 
 - **État** : K6 (diviser, décomposer ; touche « ÷ reste » ; aussi dans l'Atelier) codée, testée,
   vue à l'écran, doc à jour, commitée sur `feat/calculatrice-k6` (pas poussée). Défaut 1 de K7
   corrigé dans la même branche. Phase 0 validée (« oui » aux quatre (a)).
-- **Prochaine action** : revue `code-reviewer` Opus (relancer si son rapport est perdu ; la
-  suite serveur mathAST + atelier + calculator + math-terminal est VERTE, 36 355 tests, après
-  merge d'`origin/main`), corriger, puis UN push, PR, `pnpm pr:merger`.
+- **Prochaine action** : PR ouverte, `pnpm pr:merger` qui attend la CI ; après le merge, mettre
+  ce bloc à jour (prochain lot : K8, Fonctions).
 - **En attente de David** : rien.
 - **Pièges en cours** : un calcul exact de `2^(10^9)` gèle (d'où la valeur approchée d'abord) ;
   au doigt, « Remplacer f ? » replie le clavier (laissé).
@@ -1111,3 +1110,8 @@ dans K6 ; les 2, 3, 4 laissés tant qu'aucun élève n'y tombe.
   ajoute par la page à cocher de David) ; les tests de K6 tiennent lieu de contrat.
 - Doc : `docs/systeme/calculatrice.md` § « Division euclidienne et facteurs premiers (K6) »,
   `docs/systeme/atelier-syntaxe.md` (deux lignes de la table).
+- **Revue** (`code-reviewer`, Opus) : rien de bloquant. Corrigés : un entier trop grand pour un
+  flottant (`2^(10^9)`, `20!`) recevait « pas un entier positif » → « Nombre trop grand »
+  (raison « hors d'échelle » du calcul approché) ; une lettre sans valeur (`diviser x par 2`)
+  reçoit la forme attendue. Laissés (cas exotiques) : `2^(10^9)/2^(10^9)` et voisins, qui valent
+  un entier, sont refusés comme trop grands. Aucun gel trouvé.
