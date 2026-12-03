@@ -5,18 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, K6 revue et corrigée, PR ouverte._
+_Mis à jour le 2026-12-03, après #3632 (K6, mergée)._
 
-- **État** : K6 (diviser, décomposer ; touche « ÷ reste » ; aussi dans l'Atelier) codée, testée,
-  vue à l'écran, doc à jour, commitée sur `feat/calculatrice-k6` (pas poussée). Défaut 1 de K7
-  corrigé dans la même branche. Phase 0 validée (« oui » aux quatre (a)).
-- **Prochaine action** : PR ouverte, `pnpm pr:merger` qui attend la CI ; après le merge, mettre
-  ce bloc à jour (prochain lot : K8, Fonctions).
+- **État** : K1 à K7 mergées sauf K5 (tracé) ; K6 (#3632) : `diviser`, `décomposer` au registre,
+  dans l'Atelier et au collège, touche « ÷ reste » ; défaut 1 de la revue de K7 corrigé.
+- **Prochaine action** : K5 (tracé amélioré, rien n'attend) ou K8 (Fonctions, après C4 : possible) :
+  demander à David lequel, puis phase 0 courte, worktree neuf.
+- **C8 de `registre-reference` (validée le 2026-12-03)** : réponse RANGÉE à côté du texte pour
+  `.stats`, `.ajustement`, les lois, `.tabuler` ; loi retenue par le contexte ; `.tabuler u` ;
+  trois PR C8a / C8b / C8c, forme des champs donnée à chaque merge → K11, K12 et les tableaux
+  de valeurs les attendent.
 - **En attente de David** : rien.
-- **Pièges en cours** : un calcul exact de `2^(10^9)` gèle (d'où la valeur approchée d'abord) ;
-  au doigt, « Remplacer f ? » replie le clavier (laissé).
-- **Worktree / branche** : `../ubumaths-wt-calculatrice-k6` · `feat/calculatrice-k6` ; serveur
-  de dev sur le port 5176 (à arrêter par `lsof -ti tcp:5176`).
+- **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
+  exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
+- **Worktree / branche** : aucun.
 
 ---
 
