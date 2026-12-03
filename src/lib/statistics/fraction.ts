@@ -143,6 +143,11 @@ export class Fraction {
 		return new Fraction(this.num * other.num, this.den * other.den);
 	}
 
+	/** Quotient ; `other` non nul (sinon `RangeError`, comme le constructeur). */
+	div(other: Fraction): Fraction {
+		return new Fraction(this.num * other.den, this.den * other.num);
+	}
+
 	equals(other: Fraction): boolean {
 		return this.num === other.num && this.den === other.den;
 	}

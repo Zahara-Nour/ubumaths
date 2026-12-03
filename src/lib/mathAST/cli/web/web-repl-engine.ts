@@ -23,7 +23,12 @@ import { readCommandArguments } from '../core/variable-argument';
 import { readTyped, readTypedPart, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
-import type { AnswerQuantity, ReplExecutionResult, WebFunctionInfo } from './types';
+import type {
+	AnswerQuantity,
+	FrequencyRowQuantities,
+	ReplExecutionResult,
+	WebFunctionInfo
+} from './types';
 import {
 	toCustom,
 	getVariables,
@@ -48,7 +53,13 @@ import {
 import { displayUnitsInLatex } from '../../units/display';
 import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
 import { boolean, relation } from '../../factory';
-import { summarizeList, summarizeTable, type Summary } from '../../../statistics/describe';
+import {
+	summarizeList,
+	summarizeTable,
+	type FrequencyRow,
+	type Summary
+} from '../../../statistics/describe';
+import { exactSummary, type ExactSummary } from '../../../statistics/exact-summary';
 import { formatApproxValue, formatStatNumber, formatSummary } from '../../../statistics/format';
 import {
 	bivariateFit,
@@ -57,7 +68,7 @@ import {
 	toSafeNumber
 } from '../../../statistics/bivariate';
 import { roundFraction } from '../../../statistics/rounding';
-import type { Fraction } from '../../../statistics/fraction';
+import { Fraction } from '../../../statistics/fraction';
 import {
 	changeDomainProblem,
 	decimalFit,
@@ -942,13 +953,15 @@ export class WebReplEngine {
 					: seriesWithLists(args, this.context);
 			if (!series.ok) return refusedResult(series.message);
 			// Ce qui a une valeur compte (`.stats a ; 3`, `en x = a`) — PR C8a
+			// Une fraction garde son écriture exacte : `.linreg` et `.stats` (PR C8a bis)
+			// calculent en fractions
 			const valued = seriesWithValues(cmdName, series.text, (item) =>
-				this.seriesItemValue(item, cmdName === 'linreg')
+				this.seriesItemValue(item, true)
 			);
 			if (!valued.ok) return refusedResult(valued.message);
 			const result =
 				cmdName === 'stats'
-					? this.executeStatsCommand(valued.text)
+					? this.executeStatsCommand(valued.text, valued.approximate)
 					: this.executeLinregCommand(valued.text);
 			if (series.note === null || !result.success) return result;
 			// La note sous la réponse, sauf pour l'outil qui l'affiche à part (`argumentRead`)
@@ -2121,7 +2134,13 @@ export class WebReplEngine {
 	 * Usage: .stats 1, 2, 3, 4, 5
 	 * Returns: mean, median, stdev, variance, min, max
 	 */
-	private executeStatsCommand(args: string): ReplExecutionResult {
+	private executeStatsCommand(
+		args: string,
+		approximate: { readonly values: readonly number[]; readonly counts: readonly number[] } = {
+			values: [],
+			counts: []
+		}
+	): ReplExecutionResult {
 		if (!args.trim()) {
 			return {
 				success: false,
@@ -2148,7 +2167,7 @@ export class WebReplEngine {
 				error: { code: 'PARSE_ERROR', message: 'Invalid numbers in input' }
 			};
 		}
-		const parsed = maybe as number[][];
+		const parsed = (maybe as StatsNumbers[]).map((side) => side.numbers);
 
 		// SECURITY: Limit number of values to prevent DoS
 		const MAX_STATS_VALUES = 1000;
@@ -2207,10 +2226,36 @@ export class WebReplEngine {
 		}
 
 		const lines = formatSummary(summarized.value, 'internal');
+		// Les valeurs pleines (PR C8a bis) : pas de fraction pour une valeur calculée
+		// seulement approchée (`sqrt(2)`) ; un effectif approché, ou un nombre trop
+		// long pour une fraction, et ce côté n'en a aucune
+		const [valueSide, countSide] = maybe as StatsNumbers[];
+		const exactValues = valueSide.exact?.map((fraction, index) =>
+			approximate.values.includes(index) ? null : fraction
+		);
+		const exactCounts =
+			countSide === undefined
+				? values.map(() => Fraction.ONE)
+				: approximate.counts.length > 0
+					? null
+					: countSide.exact;
+		const exact =
+			exactCounts === null
+				? null
+				: exactSummary(
+						values.map((value, index) => ({
+							value,
+							exact: exactValues?.[index] ?? null,
+							count: exactCounts[index]
+						}))
+					);
+		const table = summarizeTable(values, counts ?? values.map(() => 1));
 		return {
 			success: true,
 			output: lines.join('\n'),
-			quantities: summaryQuantities(summarized.value)
+			quantities: summaryQuantities(summarized.value, exact),
+			...(table !== null &&
+				table.ok && { frequencyRows: frequencyRowQuantities(table.value.rows, exact) })
 		};
 	}
 
@@ -2616,33 +2661,104 @@ function plainDecimal(value: number, digits: number): string | null {
 	return rounded.toFixed(30).replace(/\.?0+$/, '');
 }
 
-/** Les indicateurs de `.stats`, rangés : la valeur, et son écriture dans la réponse. */
-function summaryQuantities(summary: Summary): AnswerQuantity[] {
-	const approx = (id: string, label: string, value: number): AnswerQuantity => {
-		const written = formatApproxValue(value, 'internal');
-		return { id, label, value, text: written.slice(2), exact: written.startsWith('=') };
+/**
+ * Une grandeur de `.stats` : son écriture dans la réponse (`= 1.7`, `≈ 11.86`), et
+ * sa fraction quand la valeur exacte existe (PR C8a bis) — `value` en est alors le
+ * flottant le plus proche (2/3, pas 0.6666666666665 d'un `1/3` lu à 12 chiffres).
+ */
+function statQuantity(
+	id: string,
+	label: string,
+	value: number,
+	exact: Fraction | null | undefined
+): AnswerQuantity {
+	const written = formatApproxValue(value, 'internal');
+	return {
+		id,
+		label,
+		value: exact == null ? value : exact.toNumber(),
+		text: written.slice(2),
+		exact: written.startsWith('='),
+		...(exact != null && { fraction: exact.toString() })
 	};
+}
+
+/** Un effectif : écrit tel quel (`10`, `2.5` pour un effectif décimal). */
+function countQuantity(
+	id: string,
+	label: string,
+	value: number,
+	exact: Fraction | undefined
+): AnswerQuantity {
+	return {
+		id,
+		label,
+		value: exact === undefined ? value : exact.toNumber(),
+		text: formatStatNumber(value, 'internal'),
+		exact: true,
+		...(exact !== undefined && { fraction: exact.toString() })
+	};
+}
+
+/** Les indicateurs de `.stats`, rangés : la valeur, son écriture, sa fraction. */
+function summaryQuantities(summary: Summary, exact: ExactSummary | null): AnswerQuantity[] {
+	const ids = [
+		['mean', 'Moyenne'],
+		['median', 'Médiane'],
+		['q1', 'Q1'],
+		['q3', 'Q3'],
+		['iqr', 'Écart interquartile'],
+		['d1', 'D1'],
+		['d9', 'D9'],
+		['min', 'Minimum'],
+		['max', 'Maximum'],
+		['range', 'Étendue'],
+		['variance', 'Variance'],
+		['deviation', 'Écart type']
+	] as const;
 	return [
-		{
-			id: 'count',
-			label: 'Effectif',
-			value: summary.count,
-			text: formatStatNumber(summary.count, 'internal'),
-			exact: true
-		},
-		approx('mean', 'Moyenne', summary.mean),
-		approx('median', 'Médiane', summary.median),
-		approx('q1', 'Q1', summary.q1),
-		approx('q3', 'Q3', summary.q3),
-		approx('iqr', 'Écart interquartile', summary.iqr),
-		approx('d1', 'D1', summary.d1),
-		approx('d9', 'D9', summary.d9),
-		approx('min', 'Minimum', summary.min),
-		approx('max', 'Maximum', summary.max),
-		approx('range', 'Étendue', summary.range),
-		approx('variance', 'Variance', summary.variance),
-		approx('deviation', 'Écart type', summary.deviation)
+		countQuantity('count', 'Effectif', summary.count, exact?.count),
+		...ids.map(([id, label]) => statQuantity(id, label, summary[id], exact?.[id]))
 	];
+}
+
+/**
+ * Le tableau de `.stats` (PR C8a bis) : les lignes de `describe` (triées, valeurs
+ * égales réunies), et leurs fractions — même tri, même regroupement. La fréquence
+ * s'écrit en pourcentage à deux décimales (`33.33 %`), sa fraction est la proportion.
+ */
+function frequencyRowQuantities(
+	rows: readonly FrequencyRow[],
+	exact: ExactSummary | null
+): FrequencyRowQuantities[] {
+	return rows.map((row, index) => {
+		const fractions = exact?.rows[index];
+		const percent = formatApproxValue(row.frequency * 100, 'internal');
+		return {
+			value: statQuantity('value', 'Valeur', row.value, fractions?.value),
+			count: countQuantity('count', 'Effectif', row.count, fractions?.count),
+			frequency: {
+				id: 'frequency',
+				label: 'Fréquence',
+				value: fractions === undefined ? row.frequency : fractions.frequency.toNumber(),
+				text: `${percent.slice(2)} %`,
+				exact: percent.startsWith('='),
+				...(fractions !== undefined && { fraction: fractions.frequency.toString() })
+			},
+			cumulativeCount: countQuantity(
+				'cumulativeCount',
+				'Effectif cumulé',
+				row.cumulativeCount,
+				fractions?.cumulativeCount
+			)
+		};
+	});
+}
+
+/** Un côté de `.stats` : ses nombres, et leurs fractions si toutes en ont une (PR C8a bis). */
+interface StatsNumbers {
+	readonly numbers: number[];
+	readonly exact: Fraction[] | null;
 }
 
 /**
@@ -2654,13 +2770,20 @@ function summaryQuantities(summary: Summary): AnswerQuantity[] {
  * ⚠️ Strict on purpose: `parseFloat` read `1.2,3` as 1.2, `3abc` as 3, and
  * `12 15 9` as 12 — wrong statistics, displayed as a success.
  */
-function parseStatsNumbers(part: string, decimalComma: boolean): number[] | null {
+function parseStatsNumbers(part: string, decimalComma: boolean): StatsNumbers | null {
 	const tokens = (decimalComma ? part.split(';') : part.split(','))
 		.map((s) => s.trim())
 		.filter((s) => s.length > 0);
-	const plain = /^-?\d+(?:\.\d+)?$/;
+	// Une fraction, écrite par la valeur d'un nom (`a` vaut 1/3) ou tapée (PR C8a bis)
+	const plain = /^-?\d+(?:\.\d+)?$|^-?\d+\/\d+$/;
 	if (!tokens.every((token) => plain.test(token))) return null;
-	return tokens.map((token) => Number(token));
+	const exact = tokens.map((token) => Fraction.parse(token));
+	// `1/0`, ou une fraction trop longue : pas un nombre lu, le refus d'avant
+	if (tokens.some((token, index) => token.includes('/') && exact[index] === null)) return null;
+	return {
+		numbers: tokens.map((token, index) => exact[index]?.toNumber() ?? Number(token)),
+		exact: exact.every((fraction) => fraction !== null) ? (exact as Fraction[]) : null
+	};
 }
 
 /** A coefficient of `.ajustement` for its LaTeX: rounded once, dot, ASCII minus. */

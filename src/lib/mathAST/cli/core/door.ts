@@ -110,6 +110,17 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 				text: decimalCommaText(quantity.text)
 			}))
 		}),
+		...(result.frequencyRows !== undefined && {
+			frequencyRows: result.frequencyRows.map((row) => ({
+				value: { ...row.value, text: decimalCommaText(row.value.text) },
+				count: { ...row.count, text: decimalCommaText(row.count.text) },
+				frequency: { ...row.frequency, text: decimalCommaText(row.frequency.text) },
+				cumulativeCount: {
+					...row.cumulativeCount,
+					text: decimalCommaText(row.cumulativeCount.text)
+				}
+			}))
+		}),
 		// La phrase d'à côté cite l'hypothèse tapée (`x ≠ 0,5 ne garantit pas …`)
 		...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
 		...(result.underCondition !== undefined && {
