@@ -93,6 +93,11 @@ describe('V190 — solutions seulement approchées : S ≈ {…}', () => {
 		);
 	});
 
+	it('avec « dans » aussi (revue de la PR C10a)', () => {
+		expect(solved('x^3-3x+1=0 dans [0;1]').answer).toBe('S \\approx \\left\\{ 0{,}3473 \\right\\}');
+		expect(solved('x^3-3x+1>0 dans [0;1]').answer).toBe('S \\approx [0 ; 0{,}3473[');
+	});
+
 	it('les équations exactes ne changent pas', () => {
 		expect(solved('x^3-x=0').answer).toBe('S = \\left\\{ -1 \\,;\\, 0 \\,;\\, 1 \\right\\}');
 		expect(solved('x^2-2=0').approximateLatex).toBe(

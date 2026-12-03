@@ -30,6 +30,9 @@ import {
 	periodicSolutionsText,
 	inequalitySolutionLatex,
 	approximateInequalitySet,
+	approximateSetLatex,
+	approximateSetText,
+	hasApproximateSolution,
 	solutionQuantities,
 	inequalityThresholdText,
 	logarithmicExactLatex,
@@ -1404,6 +1407,16 @@ export class SolveCommand extends BaseCommand {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
 			const restricted = intersect(result.solution, domain);
+			// Une borne seulement approchée : en valeurs décimales (V190, revue de C10a)
+			const approximate = approximateInequalitySet(
+				restricted,
+				result.signTable?.zeros ?? [],
+				undefined,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const set = inequalitySolutionLatex(restricted, undefined, writing);
 			if (set === null) return unsolved;
 			if (isEmpty(restricted)) {
@@ -1626,6 +1639,13 @@ export class SolveCommand extends BaseCommand {
 				output: '',
 				error: { code: EQUATION_UNSOLVED, message: EQUATION_UNSOLVED_MESSAGE }
 			};
+		}
+		// Un zéro seulement approché : l'ensemble en valeurs décimales, comme sans
+		// `dans` (V190, revue de la PR C10a)
+		if (degreeDomain === null && hasApproximateSolution(zeros)) {
+			const latex = approximateSetLatex(zeros);
+			const text = approximateSetText(zeros);
+			if (latex !== null && text !== null) return { success: true, output: text, latex };
 		}
 		const values = [...zeros]
 			.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0))

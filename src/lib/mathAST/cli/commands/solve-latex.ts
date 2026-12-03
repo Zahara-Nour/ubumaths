@@ -645,7 +645,7 @@ function approximateSetDigits(solutions: readonly Solution[]): ApproximateDigits
 }
 
 /** `S \approx \left\{ -1.8794 \,;\, 0.3473 \right\}` (au point : la porte écrit la virgule). */
-function approximateSetLatex(solutions: readonly Solution[]): string | null {
+export function approximateSetLatex(solutions: readonly Solution[]): string | null {
 	const digits = approximateSetDigits(solutions);
 	if (digits === null) return null;
 	const values = digits.map((d) => approximationLatex(d)).join(' \\,;\\, ');
@@ -653,7 +653,7 @@ function approximateSetLatex(solutions: readonly Solution[]): string | null {
 }
 
 /** `S ≈ {-1.8794 ; 0.3473}`, le texte du terminal. */
-function approximateSetText(solutions: readonly Solution[]): string | null {
+export function approximateSetText(solutions: readonly Solution[]): string | null {
 	const digits = approximateSetDigits(solutions);
 	if (digits === null) return null;
 	return `S ≈ {${digits.map((d) => approximationText(d)).join(' ; ')}}`;
