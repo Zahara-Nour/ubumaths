@@ -457,7 +457,8 @@ commande de calcul, une mesure vaut aussi sa valeur** (Q-C7-1 (a), David, 2026-1
 → `S = {2}`, `.simplifier aire(A, B, C) + 1` → 7, `.domaine 1/(x - AC)` → `ℝ \ {5}` ; l'écho reste la
 commande tapée, les étapes écrivent la valeur entre parenthèses (`(5)x = 10`). Un angle seulement
 approché y est refusé (« Cet angle n’a qu’une valeur approchée : une commande demande une valeur
-exacte. ») ; les commandes de données et de séries (`.stats`, `.ajustement`) ne lisent pas de mesure.
+exacte. ») ; les commandes de données, de séries (`.stats`, `.ajustement`) et d'écriture (`.latex`, `.texte`)
+ne lisent pas de mesure.
 Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
 est une valeur **non pilotable** (sans `steerable`, donc sans `slider` dans sa pochette — comme
 une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) retire ou rend

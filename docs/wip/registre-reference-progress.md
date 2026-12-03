@@ -8,15 +8,12 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 _Mis à jour le 2026-12-03, pendant C7b (après #3627, C7a)._
 
-- **Prochaine action** : **PR C7b — la figure** est ÉCRITE et COMMITÉE, PAS POUSSÉE (worktree
-  `ubumaths-wt-registre-reference-c7b`, branche `feat/registre-reference-c7b`, section « PR C7b »
-  en fin de journal ; code, tests, vérif à l'écran, doc système et journal sont dans la branche).
-  Reste, dans l'ordre : (1) revue `code-reviewer` Opus — lancée le 2026-12-03 mais son rapport
-  n'a PAS été lu ni intégré : la relancer si la session a été vidée ; (2) toute la suite serveur
-  (`pnpm test:server`, pas encore passée en entier ; `atelier`, `object-memory`, `math-terminal`
-  sont verts) ; (3) un seul push, PR, CI, `pnpm pr:merger`. Ensuite **C8** (statistiques, lois,
-  `.tabuler` au registre) : phase 0 à écrire. **C4, C5, C6a, C6b, C7a ne sont pas en prod** ;
-  `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C7b — la figure** est écrite, revue (Opus, 0 bloquant), suite
+  serveur entière verte (worktree `ubumaths-wt-registre-reference-c7b`, branche
+  `feat/registre-reference-c7b`, section « PR C7b » en fin de journal). Reste : push, PR, CI,
+  `pnpm pr:merger` ; si la PR est déjà mergée, mettre ce bloc à jour sur `main`. Ensuite **C8**
+  (statistiques, lois, `.tabuler` au registre) : phase 0 à écrire. **C4, C5, C6a, C6b, C7a ne
+  sont pas en prod** ; `deploy:prod` : sur demande de David.
 - **État après C7b** : `object-memory/figure-line.ts` conduit la figure dans une ligne
   (`FigureDesk`) ; `calcul.ts` garde l'ordre des contrôles et l'habillage ; une mesure vaut sa
   valeur dans une commande (`measuredArgument`). **À dire à David au merge, pas des questions** :
@@ -5429,13 +5426,13 @@ Worktree `ubumaths-wt-registre-reference-c7b`, branche `feat/registre-reference-
 - Un angle exact passe : `.simplifier angle(A, B, C)` → `90°`.
 - Changent aussi, conformes à Q-C7-1 : `.factoriser AC x^2 - AC` → `5(x-1)(x+1)` (avant : `AC(…)`,
   A fois C), `.variations AC x^2`, `.intégrer AC x de 0 à 1` → `5/2`, `.simplifier AB + BC` → 7,
-  `.évaluer f en x=AC` → `f(5) = 25`, `.domaine 1/(x - AC)` → `ℝ \ {5}`, `.latex AC + 1` →
-  `\left( 5 \right) + 1`, `.simplifier (AB)` → 4.
+  `.évaluer f en x=AC` → `f(5) = 25`, `.domaine 1/(x - AC)` → `ℝ \ {5}`, `.simplifier (AB)` → 4 (la longueur ; sur une ligne,
+  `(AB)` seule répond la droite).
 - `.tabuler f de 0 à AC` : toujours la phrase d'usage (dit à la phase 0).
 
 ### Tests et mesures
 
-- `atelier/__tests__/figure-dans-une-ligne.test.ts` (134 tests) : 98 lignes relevées sur le code
+- `atelier/__tests__/figure-dans-une-ligne.test.ts` (138 tests) : 98 lignes relevées sur le code
   d'avant (`origin/main`, 38d6d1ecaf ; texte et champ de maths), rejouées telles quelles ; Q-C7-1
   (17 tests, rouges avant le code) ; le module seul sur une mémoire sans `Atelier` ; garde : plus
   aucun des noms sortis dans `calcul.ts`.
@@ -5445,6 +5442,23 @@ Worktree `ubumaths-wt-registre-reference-c7b`, branche `feat/registre-reference-
 - À l'écran : `e2e/verifs/atelier-figure-ligne.spec.ts` (Chrome) — constructions, `I`, `AC`,
   `aire`, angle approché, `[AB]`, refus `A + 1` et `I = 5`, `.résoudre AC x = 10`,
   `.dériver AC x^2`, `.simplifier aire(A, B, C) + 1`, refus de l'angle approché, `.dériver A x`.
+
+### Revue `code-reviewer` Opus (2026-12-03) : 0 bloquant, 1 important, 4 mineurs
+
+Elle a comparé le code déplacé à l'original fonction par fonction, et rejoué 36 lignes de figure
+(texte et champ de maths) sur l'ancien `calcul.ts` copié à côté : réponse et mémoire identiques.
+
+- Corrigé avec son test : une commande d'ÉCRITURE (`.latex`, `.texte`…) ne lit pas de mesure,
+  elle montre l'expression telle quelle, comme avant (`.latex AC + 1` → `A C + 1`) — même règle
+  que pour les degrés (`WRITING_COMMANDS`). Le choix qui ne change rien, Q-C7-1 n'en disait rien.
+- Tests ajoutés : `.stats AC ; 3` ne lit pas la mesure, un angle exact dans une commande, un
+  point en attente (`.simplifier AW` → « En attente de « W » »).
+- Laissés, à dire à David : `.simplifier (AB)` → 4 ; les parenthèses de la valeur dans les échos
+  (`d/dx((sqrt(5))x^2)`, « Taylor series of (5)sin(x) ») ; `.simplifier angle(A, B, C) + 1` →
+  `90[°]+1`, alors que la ligne `90° + 1` est refusée (« On ne peut pas ajouter un angle et un
+  nombre sans unité »).
+- Suite serveur entière : 76 651 verts ; deux tests chronométrés de `scripts/__tests__` tombés
+  en machine chargée, verts seuls.
 
 ### Vus, non touchés, à dire à David (antérieurs)
 

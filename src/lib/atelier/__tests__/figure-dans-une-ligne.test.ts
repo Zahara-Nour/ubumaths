@@ -368,10 +368,28 @@ describe('dans une commande, une mesure vaut sa valeur (Q-C7-1 (a), C7-L4)', () 
 	});
 
 	it('une commande de séries ne lit pas de mesure (C8)', () => {
-		const before = command('.stats 1 ; 2 ; 3');
-
-		expect(command('.stats 1 ; 2 ; 3')).toBe(before);
+		// Lue, la mesure donnerait la série 5 ; 3, de moyenne 4
 		expect(command('.stats AC ; 3')).toMatch(/^Erreur/);
+		expect(command('.stats AC ; 3')).not.toContain('Moyenne');
+	});
+
+	it.each([
+		['.latex AC + 1', 'A C + 1'],
+		['.texte AC + 1', 'AC+1']
+	])('une commande d’écriture montre l’expression telle quelle : %s', (line, expected) => {
+		expect(command(line)).toBe(expected);
+	});
+
+	it('un angle exact vaut sa valeur', () => {
+		expect(command('.simplifier angle(A, B, C)')).toContain('90[°]');
+	});
+
+	it('un point en attente garde son refus', () => {
+		const session = fresh();
+		runInput(session, 'W = (1 m ; 2)');
+		const result = runInput(session, '.simplifier AW');
+
+		expect(result.kind === 'refus' && result.message).toContain('En attente de « W »');
 	});
 });
 
