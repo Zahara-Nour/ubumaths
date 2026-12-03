@@ -5927,8 +5927,15 @@ par `executeTyped` et `runInput` (tests jetables supprimés).
   elle-même approchée, le bouton disparaît (il redirait la même chose).
 - **C10a-E1** : rien de neuf en refus. Une équation que le moteur ne sait pas résoudre garde
   « Je ne sais pas encore résoudre cette équation » (la recherche approchée vient en C10b).
-- **Contrat « calc »** : l'écriture `S ≈ {…}` est NOUVELLE dans `answer` de `.résoudre`. À
-  prévenir avant le merge.
+- **C10a-N4 (demande de « calc », 2026-12-03)** : à côté du texte, `.résoudre` rend ses
+  solutions RANGÉES, dans l'ordre : pour chacune, la valeur exacte quand elle existe, la valeur
+  approchée à pleine précision (nombre JavaScript, comme `quantities`) et un drapeau « exacte ».
+  Respecte Q5 (le registre calcule au plus précis, l'outil arrondit) : la calculatrice écrit
+  `x ≈ −1,879385` sans relire le texte. Les inéquations ne sont pas concernées dans C10a.
+- **Contrat « calc »** : l'écriture `S ≈ {…}` est NOUVELLE dans `answer` de `.résoudre`.
+  `parseStudentDomainPieces` (habillage du collège de la calculatrice) relit `answer` après
+  « S = » : un test vérifiera ce qu'il fait de `S ≈`. La calculatrice s'appuiera sur le champ
+  rangé de C10a-N4 plutôt que sur le texte. À prévenir avant le merge.
 
 ### Questions
 
