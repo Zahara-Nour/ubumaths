@@ -79,7 +79,8 @@ export function seriesWithValues(
 		// `z = ln(y)` parmi les ordonnées : un changement de variable, pas une valeur ;
 		// dans `.stats`, une égalité n'est pas un nombre
 		if (prediction === null && item.includes('=')) continue;
-		const expression = prediction === null ? item : prediction[2].trim();
+		// Le moins typographique d'un nombre recopié (`−b`) se calcule comme `-b`
+		const expression = (prediction === null ? item : prediction[2].trim()).replaceAll('−', '-');
 		if (WRITTEN_NUMBER.test(expression)) continue;
 		const value = valueOf(expression);
 		if (!value.valued) {

@@ -171,6 +171,28 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 		expect(registry('.stats a = 2 ; 3').success).toBe(false);
 	});
 
+	it('une commande glissée dans une série ne touche pas au moteur (revue)', () => {
+		const engine = new WebReplEngine();
+		engine.executeTyped('a := 2');
+
+		expect(engine.executeTyped('.stats .unset a ; 1').success).toBe(false);
+		expect(engine.executeTyped('.stats .decimal ; 1').success).toBe(false);
+		expect(engine.executeTyped('a').output).toBe('2');
+		expect(engine.executeTyped('1/3').output).toBe('1/3');
+	});
+
+	it('une valeur très petite, très grande ou avec une unité (revue)', () => {
+		const made = session();
+		for (const step of ['h = 10^(-9)', 'g = 10^25', 'k = 3[cm]']) runInput(made, step);
+		const answer = (line: string) =>
+			made.engine.executeTyped(line, calculationContextOf(made.atelier.memory));
+
+		expect(answer('.stats h ; 0').output).toContain('Effectif : 2');
+		expect(answer('.stats g ; 1').output).toBe(NOT_NUMBERS);
+		expect(answer('.stats k ; 1').output).toBe(NOT_NUMBERS);
+		expect(answer('.stats −a ; 1').output).toBe(answer('.stats -2 ; 1').output);
+	});
+
 	it('lire une série ne change pas la dernière expression', () => {
 		const made = session();
 		const context = () => calculationContextOf(made.atelier.memory);

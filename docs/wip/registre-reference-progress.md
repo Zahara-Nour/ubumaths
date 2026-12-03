@@ -18,8 +18,9 @@ _Mis à jour le 2026-12-03, après #3630 (C7b bis)._
   Q-C8-3 (a) la loi retenue vaut aussi dans `pnpm math` et la calculatrice, gardée à côté des
   objets, sans carte ; Q-C8-4 (a) le registre tabule une suite, l'Atelier continue de refuser ;
   Q-C8-5 (a) TROIS PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler` et commandes de
-  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **En cours : C8a** (worktree
-  `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8`). Ancienne ligne :
+  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **C8a codée et relue, PR à ouvrir puis merger** (worktree
+  `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8` ; section « PR C8a » en
+  fin de journal). Ensuite : **C8b** (lois), nouveau worktree. Ancienne ligne :
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -5644,3 +5645,51 @@ registre avec contexte ; `binomiale.test.ts`, `tabuler.test.ts`, `simulation-gol
 tests navigateur de l'Atelier ; sonde « avant / après ». Revue : `code-reviewer` en Opus
 (mathAST). Pas de migration. Session « calc » prévenue de la forme des réponses (message du
 2026-12-03) ; l'écriture de `.résoudre` ne change pas.
+
+## PR C8a — statistiques : une série lit ce qui a une valeur (2026-12-03)
+
+Branche `feat/registre-reference-c8`. Phase 0 : C8-N2, C8-E1, Q-C8-1 (a), Q-C8-6 (a).
+
+- **Le registre** (`mathAST/cli/core/series-values.ts`, `seriesWithValues`) : dans `.stats`,
+  `.linreg` et après `en`, chaque élément qui n'est pas un nombre écrit est calculé comme la
+  ligne qu'il ferait tapé seul, à pleine précision (`seriesItemValue` du moteur), puis remplacé
+  par son écriture décimale ; `.linreg` garde une fraction exacte. Avec ou sans contexte.
+  L'ancienne écriture à virgules (`.stats 12,15,9`) ne lit que des nombres.
+- **Refus** : une lettre seule sans valeur → « « z » n’a pas de valeur. » ; un mot, un calcul
+  sans valeur, une liste de mots, une grandeur avec unité, un nombre au-delà de 10²¹ → le refus
+  d'avant.
+- **L'Atelier** (`calcul.ts`) : `measuredArgument` vaut aussi pour une série (`.stats AC ; 3`) ;
+  une récurrence n'y est plus refusée (`.stats v(1) ; 3`, un terme est une valeur).
+- **Réponse rangée** (`quantities`, `AnswerQuantity` dans `cli/web/types.ts`) : `.stats` rend
+  `count`, `mean`, `median`, `q1`, `q3`, `iqr`, `d1`, `d9`, `min`, `max`, `range`, `variance`,
+  `deviation` ; `.linreg` rend `slope`, `intercept`, `meanX`, `meanY`, `correlation`. Chacune :
+  `id`, `label`, `value` (flottant), `text` (écrit comme `output`), `exact`, `fraction` quand le
+  calcul est exact. `output` n'a pas changé.
+- **Phrase** : le registre dit « les valeurs X sont toutes identiques » (plus « X values are
+  constant »).
+- **Tests** : `atelier/__tests__/series-avec-valeurs.test.ts` (44, rouges avant le code : 33 sur 42) ; deux attendus changés (`figure-dans-une-ligne` : une série lit une mesure ;
+  `listes-dans-le-contexte` : sans contexte, `.stats L` → « « L » n’a pas de valeur. »).
+- **Revue** (`code-reviewer`, Opus) : deux importants corrigés avec leur test — une commande
+  glissée dans une série (`.stats .decimal ; 1`, `.stats .unset a ; 1`) changeait le mode ou
+  vidait le sac ; une valeur très petite, très grande ou avec unité était dite « sans valeur ».
+  Mineur corrigé : `−b` (moins typographique).
+- **Rendu à l'écran** : aucun écran ne change ; la réponse passe par le même chemin que
+  `.stats 2 ; 3 ; 4`, et les tests comparent les deux réponses de l'Atelier à la lettre.
+
+### Écarts à la phase 0
+
+- « `SERIES_COMMANDS` et l'habillage des refus quittent `calcul.ts` » : NON fait. La table sert
+  encore à la lecture de la saisie (`12,15,9` → proposer « ; ») ; les phrases françaises étaient
+  déjà dans `output` du registre, seul `error.message` de « X constantes » était en anglais.
+- Les prévisions de `.linreg` (`en x = 10`) ne sont pas dans `quantities`.
+
+### Vus, non touchés, à dire à David
+
+- `.stats v` (v récurrence) et `.stats f ; 3` (f fonction) répondent « « v » n’a pas de
+  valeur. » : juste, moins précis que l'ancien refus propre aux récurrences.
+- `.stats A ; 3` (A un point) : « On ne calcule pas encore avec des points. » dans l'Atelier,
+  « « A » n’a pas de valeur. » au registre seul (il ne connaît pas la figure).
+- `quantities` de `.linreg` avec un changement de variable : les `id` ne disent pas que la
+  droite est en z ou en t — à voir avec « calc » quand K11 y arrive.
+- `value` est un flottant (`0,1 ; 0,2` : moyenne `0.15000000000000002`, `text` « 0,15 ») :
+  l'outil recopie `text` ou `fraction`, écrit dans le type.

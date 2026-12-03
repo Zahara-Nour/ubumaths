@@ -27,9 +27,12 @@ export interface AnswerQuantity {
 	readonly id: string;
 	/** Son nom dans `output` : « Moyenne », « Coefficient directeur a ». */
 	readonly label: string;
-	/** Sa valeur, sans arrondi. */
+	/**
+	 * Sa valeur, sans arrondi — un flottant (`0.15000000000000002`) : pour une valeur
+	 * exacte, c'est `text` (ou `fraction`) qui se recopie.
+	 */
 	readonly value: number;
-	/** Son écriture dans `output`, arrondie comme lui (`2.29`), sans `=` ni `≈`. */
+	/** Son écriture dans `output`, arrondie comme lui (`2.29`, `−0.667` au moins typographique), sans `=` ni `≈`. */
 	readonly text: string;
 	/** `true` : `text` est la valeur exacte (`=`) ; `false` : un arrondi (`≈`). */
 	readonly exact: boolean;

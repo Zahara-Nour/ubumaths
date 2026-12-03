@@ -2195,8 +2195,11 @@ export class WebReplEngine {
 	 */
 	private seriesItemValue(item: string, exactFraction: boolean): ItemValue {
 		const NAME = /^[A-Za-z](?:_\d+)?$/;
-		// Une affectation rangerait un nom dans le sac : ce n'est pas une valeur
-		if (item.includes('<-') || item.includes('=')) return { valued: false, unvalued: false };
+		// Une affectation rangerait un nom dans le sac, une commande changerait le mode ou
+		// le viderait (`.stats .decimal ; 1`) : ce ne sont pas des valeurs (revue de C8a)
+		if (item.includes('<-') || item.includes('=') || item.startsWith('.')) {
+			return { valued: false, unvalued: false };
+		}
 		const kept = {
 			lastAst: this.lastAst,
 			lastQuantity: this.lastQuantity,
@@ -2204,27 +2207,31 @@ export class WebReplEngine {
 			contextCalls: this.contextCalls,
 			fullPrecision: this.fullPrecision
 		};
+		const mode = this.evalState.mode;
 		let result: ReplExecutionResult;
 		try {
 			this.fullPrecision = true;
 			result = this.executeUnderHypotheses(item);
 		} finally {
 			Object.assign(this, kept);
+			this.evalState.mode = mode;
 		}
 		const decimal = result.success ? (result.fullDecimal ?? result.decimal) : undefined;
-		// Une écriture décimale simple : ni unité, ni puissance de dix
-		if (decimal !== undefined && /^-?\d+(?:\.\d+)?$/.test(decimal)) {
-			const exact = result.output.trim();
-			// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
-			if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
-				return { valued: true, text: exact };
-			}
-			// 12 chiffres : `.linreg` ne lit pas un nombre de plus de 15 chiffres
-			const written = String(Number(Number(decimal).toPrecision(12)));
-			if (/^-?\d+(?:\.\d+)?$/.test(written)) return { valued: true, text: written };
+		// Aucune écriture décimale : des lettres. Un nom seul, libre : la phrase qui le dit
+		if (decimal === undefined) {
+			const list = this.context?.lists?.().has(item) === true;
+			return { valued: false, unvalued: NAME.test(item) && !list && result.success };
 		}
-		const list = this.context?.lists?.().has(item) === true;
-		return { valued: false, unvalued: NAME.test(item) && !list && result.success };
+		// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
+		const exact = result.output.trim();
+		if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
+			return { valued: true, text: exact };
+		}
+		// Un nombre seul, écrit avec ou sans puissance de dix ; une grandeur (`3~\unit{cm}`)
+		// n'en est pas un. 12 chiffres : `.linreg` n'en lit pas plus de 15
+		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
+		const written = read === null ? null : plainDecimal(Number(`${read[1]}e${read[2] ?? '0'}`), 12);
+		return written === null ? { valued: false, unvalued: false } : { valued: true, text: written };
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */
@@ -2504,6 +2511,18 @@ export class WebReplEngine {
 			quantities
 		};
 	}
+}
+
+/**
+ * Un nombre écrit sans puissance de dix, arrondi à `digits` chiffres significatifs
+ * (`1e-9` → `0.000000001`) ; null au-delà de 10²¹, que rien n'écrit ainsi.
+ */
+function plainDecimal(value: number, digits: number): string | null {
+	const rounded = Number(value.toPrecision(digits));
+	if (!Number.isFinite(rounded) || Math.abs(rounded) >= 1e21) return null;
+	const text = String(rounded);
+	if (!text.includes('e')) return text;
+	return rounded.toFixed(30).replace(/\.?0+$/, '');
 }
 
 /** Les indicateurs de `.stats`, rangés : la valeur, et son écriture dans la réponse. */
