@@ -12,9 +12,14 @@ _Mis à jour le 2026-12-03, après #3630 (C7b bis)._
   inutiles, `(AB)` seule refusée ; section « PR C7b bis » en fin de journal). **Inscrits hors de
   ce chantier, dits à David** : **V183** (`A(1 ; 2)` dans le champ de maths), **V184** (un angle
   ajouté à un nombre dans une commande).
-- **Phase 0 de C8 ÉCRITE le 2026-12-03, EN ATTENTE DE DAVID** (section « PR C8 — phase 0 » en
-  fin de journal, six questions Q-C8-1 à Q-C8-6 ; worktree `ubumaths-wt-registre-reference-c8`,
-  branche `feat/registre-reference-c8`, rien de codé). Ancienne ligne :
+- **Phase 0 de C8 validée le 2026-12-03 (« je suis tes recos ») — NE PAS reposer** : Q-C8-1 (a)
+  dans une série, tout ce qui a une valeur compte (`a`, `AC`, `1/2`, `sqrt(2)`, `2a`, `f(2)`,
+  `n` et `p` de `.binomiale X n p`) ; Q-C8-2 (a) une loi répond en texte les lignes du dessin ;
+  Q-C8-3 (a) la loi retenue vaut aussi dans `pnpm math` et la calculatrice, gardée à côté des
+  objets, sans carte ; Q-C8-4 (a) le registre tabule une suite, l'Atelier continue de refuser ;
+  Q-C8-5 (a) TROIS PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler` et commandes de
+  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **En cours : C8a** (worktree
+  `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8`). Ancienne ligne :
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -5507,7 +5512,7 @@ maths au registre des écarts).
   Test ajouté pour l'exposant. Vu, non touché : `.simplifier AC(x+1)` et `AC_1` ne lisent pas la
   mesure (la paire suivie de « ( » ou « _ » n'en est pas une, `PAIR`).
 
-## PR C8 — phase 0 : statistiques, lois, `.tabuler` (2026-12-03, À VALIDER par David)
+## PR C8 — phase 0 : statistiques, lois, `.tabuler` (2026-12-03, VALIDÉE par David : « je suis tes recos », les six (a))
 
 Worktree `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8`. Rien n'est codé.
 
