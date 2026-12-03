@@ -5,18 +5,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3632 (K6, mergée)._
+_Mis à jour le 2026-12-03, phase 0 de K8 écrite._
 
-- **État** : K0 à K7 toutes mergées ; K6 (#3632) : `diviser`, `décomposer` au registre,
-  dans l'Atelier et au collège, touche « ÷ reste » ; défaut 1 de la revue de K7 corrigé.
-- **Prochaine action** : K8 — Fonctions (collège allégée et lycée, « Sur la courbe »,
-  décision 15 ; sans le tableau de valeurs, qui attend C8c) : phase 0 courte avec sonde du
-  registre, à valider par David, puis worktree neuf `calculatrice-k8`.
+- **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite, sonde faite : § « K8 — phase 0 »
+  en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
+- **Prochaine action** : réponses de David à Q-K8-1 à 5, puis worktree neuf `calculatrice-k8`
+  (tests d'abord). Sans le tableau de valeurs, qui attend C8c.
 - **C8 de `registre-reference` (validée le 2026-12-03)** : réponse RANGÉE à côté du texte pour
-  `.stats`, `.ajustement`, les lois, `.tabuler` ; loi retenue par le contexte ; `.tabuler u` ;
-  trois PR C8a / C8b / C8c, forme des champs donnée à chaque merge → K11, K12 et les tableaux
-  de valeurs les attendent.
-- **En attente de David** : rien.
+  `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
+  tableaux de valeurs les attendent.
+- **En attente de David** : Q-K8-1 à 5.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
@@ -1118,3 +1116,74 @@ dans K6 ; les 2, 3, 4 laissés tant qu'aucun élève n'y tombe.
   (raison « hors d'échelle » du calcul approché) ; une lettre sans valeur (`diviser x par 2`)
   reçoit la forme attendue. Laissés (cas exotiques) : `2^(10^9)/2^(10^9)` et voisins, qui valent
   un entier, sont refusés comme trop grands. Aucun gel trouvé.
+
+### K8 — phase 0 : Fonctions (2026-12-03, À VALIDER par David)
+
+**Sonde jetable** (test supprimé) : l'analyse du grapheur (`analyzeFunction`, celle de la vue
+Graphe de l'Atelier, fenêtre [−10 ; 10]) et le registre (`.résoudre`, `.dériver`, `.intégrer`,
+avec la mémoire de K7).
+
+- **Grapheur** : zéros et extremums **exacts quand mathAST les trouve, approchés sinon**, et il
+  le sait : x² − 4x + 1 → zéros `2 ± √3`, min (2 ; −3) ; x ln x → min (1/e ; −1/e) ; eˣ − 3 →
+  `ln 3` ; x³ − 3x + 1 → `≈ −1,8794 ; 0,3473 ; 1,5321` (approchés), extremums exacts (−1 ; 3),
+  (1 ; −1). Antécédents et intersections par les zéros de f − k et f − g, même chemin : `2 ± √6`,
+  `0 ; 6`, `±√5 ; 0`. Les intersections de `intersections.ts` ne donnent que l'approchée
+  (`≈ −0,4142`). Intégrale : exacte par `integrateDefinite` (−2/3, e − 4, 1 − cos 1), la même que
+  `.intégrer f de 0 à 1`. Tangente : pente approchée seule (`2,718281828…`) ; l'exacte vient du
+  registre par `f'(1)` (déjà accepté dans Calculs depuis K7 : `f'(2)` → 0).
+- **Registre `.résoudre`** : deux défauts inscrits, **V189** (`x² − 4x + 1 = 3` et
+  `f(x) = g(x)` → « Écriture non reconnue », sans message avec des noms) et **V190** (x³ − 3x + 1
+  = 0 → fausses fractions exactes `−36706743/19531250`). Ils touchent aussi K9 (Résoudre).
+
+**Comportements proposés** (avec les recommandations des questions) :
+
+- **K8-N1** Application Fonctions (collège et lycée) : en haut, les fonctions de la calculatrice
+  (`f(x) = x² − 4x + 1`), chacune avec sa couleur et un œil pour la cacher ; « + Fonction »
+  ouvre une case `g(x) = ▢` (lettre suivante libre). Saisie : le champ de Calculs, son clavier,
+  la décision 32 (« Remplacer f ? »). En dessous, la courbe (moteur commun, gestes de K5), cadrée
+  par « Ajuster » au premier tracé.
+- **K8-N2** Lire une image (collège et lycée) : toucher la courbe pose le point glissant de
+  l'Atelier, pointillés vers les axes, `f(2) = −3` écrit.
+- **K8-N3** Lycée, menu « Sur la courbe » (décision 15) : on choisit l'outil, puis la courbe s'il
+  y en a plusieurs ; le résultat est marqué sur le dessin ET écrit en lignes sous la courbe :
+  - Zéros → `x = 2 − √3 ≈ 0,2679492 ; x = 2 + √3 ≈ 3,732051` ;
+  - Minimum / maximum → `minimum −3 en x = 2` ;
+  - Antécédents de k (case k, droite y = k tracée) → `f(x) = 3 pour x = 2 − √6 ≈ −0,4494897 ou x = 2 + √6 ≈ 4,449490` ;
+  - Intersection de f et g (seconde courbe à choisir) → `(0 ; 1) ; (6 ; 13)` ;
+  - Nombre dérivé et tangente (case a) → `f′(1) = −2`, tangente tracée, `y = −2x` ;
+  - Intégrale (cases a et b) → aire coloriée, `∫₀¹ f(x) dx = −2/3 ≈ −0,6666667`.
+    Écriture exacte et approchée de la décision 14 (`significant.ts`) ; approchée seule quand
+    l'exacte manque, sans message.
+- **K8-N4** Les courbes suivent DEG / RAD comme les calculs (Q-K7-1) : en DEG, sin x a pour
+  période 360.
+- **K8-L1** Plus de 12 points dans la fenêtre (sin x sur [−100 ; 100]) → « Trop de points :
+  resserre la fenêtre. » (même plafond que les marques du grapheur, V178).
+- **K8-L2** Aucun point dans la fenêtre → « Aucun zéro dans la fenêtre. » (et ainsi de suite) ;
+  l'élève déplace ou « Ajuste ».
+- **K8-L3** Collège : ni menu « Sur la courbe », ni marques automatiques, ni asymptotes (décision 11).
+- **K8-E1** Intégrale sur un pôle (1/x de −1 à 1) → le refus de `integrateDefinite`, mot pour mot ;
+  a hors de l'ensemble de définition (tangente de √x en −1) → « f n'est pas définie en −1. »
+- **K8-E2** Le tableau de valeurs n'est pas là : il attend C8c (`.tabuler`), la case « Tableau »
+  n'apparaît pas avant.
+
+**Questions** (Q-K8-1 à 5) :
+
+- **Q-K8-1 — Une seule liste de fonctions ?** (a) Fonctions montre les fonctions de la mémoire
+  de K7 : f tapée dans Calculs est tracée, f définie dans Fonctions sert à `f(2)` dans Calculs
+  (reco : une calculatrice n'a qu'une mémoire, ADR 0048) ; (b) deux listes séparées.
+- **Q-K8-2 — D'où viennent les valeurs de « Sur la courbe » ?** (a) de l'analyse du grapheur,
+  celle que montre la vue Graphe de l'Atelier (exacte quand mathAST la trouve) ; nombre dérivé
+  exact par `f′(a)` du registre (reco : même réponse que l'Atelier, et V189 / V190 n'y sont pas) ;
+  (b) de `.résoudre` du registre, après correction de V189 et V190.
+- **Q-K8-3 — Quels points ?** (a) tous ceux de la fenêtre, listés et marqués (reco : ce que fait
+  l'Atelier) ; (b) un à la fois depuis le point glissant, « suivant » / « précédent » (NumWorks).
+- **Q-K8-4 — Marques automatiques au lycée ?** (a) aucune : zéros et extremums n'apparaissent
+  que par l'outil demandé (reco : décision 15, sinon les outils ne servent à rien et l'exercice
+  est fait) ; (b) affichés d'office comme dans l'Atelier.
+- **Q-K8-5 — Copier un résultat de « Sur la courbe » dans la réponse ?** (a) oui, toucher une
+  ligne de résultat propose exacte / approchée, comme l'historique (reco : décision 7) ; (b) non,
+  seulement depuis Calculs.
+
+Tests prévus : unités (conduite des six outils sur les fonctions de la sonde, plafonds,
+préréglages), composants (liste de fonctions, menu), Playwright téléphone et ordinateur.
+Revue : `code-reviewer` en Opus (valeurs exactes, correction).

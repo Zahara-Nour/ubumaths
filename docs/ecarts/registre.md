@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V188 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V190 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -425,3 +425,5 @@ Derniers numéros : V188 · L143 · M60 · C44 · D46 · T38 · E99
 - V186 · bug visible · Atelier (.stats) · « .stats 1 ; 2 : 1,5 ; 3 » accepte un effectif décimal et répond « Effectif : 4,5 » ; et « .stats 1, 2, 3 » est lue comme trois valeurs alors que « .stats 1 2 3 » est refusée (vu à la sonde de la phase 0 de C8, 2026-12-03, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V187 · bug visible · Atelier (lois) · « E(X) » tapé seul répond « EX » (un produit de lettres), même après « .binomiale X 10 0,3 », alors que « P(X ⩽ 3) » lit la loi retenue ; et « .binomiale L 10 0,3 » accepte le nom d'une liste comme variable aléatoire (vu à la sonde de la phase 0 de C8, 2026-12-03, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V188 · bug visible · registre (réponse rangée) · la réponse rangée de « .ajustement » (quantities, PR C8a, #3633) ne porte pas les prévisions (« en x = 10 ») et, avec un changement de variable, ne dit pas que la droite est en z ou en t : à compléter avec la session calculatrice quand elle arrive aux statistiques (K11) ; personne ne lit encore ces champs (chantier registre-reference, 2026-12-03) · preuve : à la main · à faire
+- V189 · bug visible · registre (.résoudre) · une équation du second degré dont le membre de gauche finit par une constante et le membre de droite n'est pas nul répond « Écriture non reconnue » : « .résoudre x^2-4x+1=3 » et « .résoudre x^2-4x+1=2x+1 » (alors que « x^2-4x-2=0 », « x^2=2x+1 » répondent) ; avec des noms aussi, « f(x) = 3 » et « f(x) = g(x) » sur f(x) = x²−4x+1 échouent sans message (vu à la sonde de la phase 0 de K8, calculatrice, 2026-12-03) · preuve : à la main · à faire
+- V190 · bug visible · registre (.résoudre) · une équation de degré 3 sans racine exacte simple répond des fractions décimales présentées comme exactes : « .résoudre x^3-3x+1=0 » → S = {−36706743/19531250 ; 3472963553/10000000000 ; 7660444431/5000000000}, là où le grapheur donne bien ≈ −1,8794 ; 0,3473 ; 1,5321 en valeurs approchées (vu à la sonde de la phase 0 de K8, calculatrice, 2026-12-03) · preuve : à la main · à faire
