@@ -11,7 +11,7 @@ _Mis à jour le 2026-12-03, phase 0 de K8 écrite._
   en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
 - **Prochaine action** : réponses de David à Q-K8-1 à 5, puis worktree neuf `calculatrice-k8`
   (tests d'abord). Sans le tableau de valeurs, qui attend C8c.
-- **C8 de `registre-reference` (validée le 2026-12-03)** : réponse RANGÉE à côté du texte pour
+- **C8 de `registre-reference`** : C8a mergée (#3633, forme des champs : § « Message de `registre-reference` : C8a » en bas) ; réponse RANGÉE à côté du texte pour
   `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
   tableaux de valeurs les attendent.
 - **En attente de David** : Q-K8-1 à 5.
@@ -1187,3 +1187,18 @@ avec la mémoire de K7).
 Tests prévus : unités (conduite des six outils sur les fonctions de la sonde, plafonds,
 préréglages), composants (liste de fonctions, menu), Playwright téléphone et ordinateur.
 Revue : `code-reviewer` en Opus (valeurs exactes, correction).
+
+### Message de `registre-reference` : C8a mergée (#3633, 2026-12-03) — pour K11
+
+- `result.quantities` (`AnswerQuantity`, `mathAST/cli/web/types.ts`), à côté d'`output`
+  inchangé : `{ id, label, value, text, exact, fraction? }`. `value` = flottant sans arrondi (ne
+  pas le recopier pour une valeur exacte) ; `text` = l'écriture d'`output`, arrondie comme lui,
+  sans `=` ni `≈`, virgule, `−` typographique ; `exact` = `text` tombe juste ; `fraction` =
+  valeur exacte (`5/2`) quand le calcul est exact.
+- `.stats` : ids count, mean, median, q1, q3, iqr, d1, d9, min, max, range, variance, deviation
+  (sans `fraction`). `.ajustement` (`.linreg`) : slope, intercept, meanX, meanY, correlation
+  (`fraction` en affine ; pas avec un changement de variable).
+- Manques (V188, pour K11) : pas de prévisions (`en x = 10`) ; rien ne dit que la droite est en z
+  ou en t après un changement de variable.
+- `.stats a ; 3`, `.stats f(2) ; 1/2`, `.ajustement … en x = a` lisent ce qui a une valeur ; lettre
+  sans valeur → « « z » n'a pas de valeur. ». Suite : C8b (lois), puis C8c (`.tabuler`).
