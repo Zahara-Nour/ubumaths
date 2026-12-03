@@ -5,20 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3625 (V178, mergée)._
+_Mis à jour le 2026-12-03, K7 revu (branche `feat/calculatrice-k7`, PR en cours)._
 
-- **État** : K0 à K5, #3615, #3624 et #3625 (V178, plafonds des marques) mergées.
-- **Prochaine action** : K6 (ou K7 si C4 de `registre-reference` est mergée), worktree neuf.
-- **En attente de David** : rien. Essai sur le vrai téléphone (K5, #3624, V178) validé par
-  David le 2026-12-03.
-- **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
-  avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium ; un
-  toucher de sonde peut tomber sur le bouton « Signaler » du serveur de dev (bas gauche).
-  Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/ID/preview` (ID d'un
-  brouillon « Sonde calculatrice K3 »). Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
-  `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
-  `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
-- **Worktree / branche** : aucun (retirés après l'essai de David).
+- **État** : K7 écrit, revu (`code-reviewer` + `security-auditor` : rien de bloquant) et corrigé :
+  une valeur gardée suit DEG (`a = sin(30)` → 1/2), une ligne trop imbriquée est refusée au lieu
+  de lever (gardée : elle tombe à la relecture, la calculatrice ne se bloquait plus sur
+  « Chargement… »), « Remplacer f ? » se ferme quand le champ change. Tests 169 + 35 verts.
+- **Prochaine action** : PR mergée → K6.
+- **Mineurs de revue laissés** : la mémoire gardée tombe en entier si une ligne dépasse
+  500 caractères (Zod) ; plafond de 30 noms vérifié avant le vrai refus ; `namesVersion`
+  incrémenté à la main.
+- **En attente de David** : rien.
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Au doigt,
+  la question « Remplacer f ? » replie le clavier (sinon il couvre la saisie).
+- **Worktree / branche** : `../ubumaths-wt-calculatrice-k7` · `feat/calculatrice-k7`.
 
 ---
 
@@ -1031,3 +1031,26 @@ recommandations.
   page publique ; le temps de la question dans une question).
 - **Q-K7-4 → (a)** : `b = c + 1` sans c → refus « c n'a pas de valeur : définis d'abord c. », rien
   n'est gardé.
+
+### K7 — écriture (2026-12-03, branche `feat/calculatrice-k7`)
+
+- **Q-K7-1** : `registre-reference` laisse le geste à la calculatrice (en plein C7b). Fait sans
+  toucher à `mathAST` : en DEG, `contextOf` (`calculs.ts`) relit le corps de chaque fonction liée
+  par `inAngleUnit`, sa lettre comptée comme un nombre ; le même contexte sert les calculs
+  (`withContextCalls`) et les commandes (`withContextArgument`). L'Atelier ne change pas (pas
+  d'`angleUnit`).
+- **Mémoire** : `names.ts` (nouveau) — `ObjectMemory` + `planDefinition` / `storeDefinition`
+  comme `pnpm math` ; refus des suites (aussi `u_0 = 3`, `v_1 = …` : un terme de suite, pas une
+  valeur), listes, « sur », morceaux, points, grandeurs, plus de 30 noms ; Q-K7-4 : objet pas prêt
+  → retiré, ou remis à sa définition d'avant ; décision 32 : `confirm` puis ligne rejouée avec
+  `replace`. Bande « Mémoire » (`nameChipsOf`), ✕ = `removeWithDependents`. Gardés en lignes de
+  texte (`savedNamesOf`, `names` de l'état, Zod : 30 × 500 car. au plus), relus par
+  `restoreNames` (même geste, ce qui n'est pas prêt tombe). Question : une mémoire par panneau.
+- **Tests** : `calculs-noms.test.ts` (35, rouges avant `names.ts`), 3 de `storage.test.ts`, 2 de
+  composant (bande, réouverture, ✕ ; « Remplacer f » / « Annuler »). K1-L2 (refus des définitions)
+  retiré de `calculs.test.ts`.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree, sans
+  erreur de console) : bande, historique « Gardé / Remplacé dans la mémoire », rechargement. Au
+  téléphone, la question « Remplacer f ? » poussait la saisie sous le clavier entier → le clavier
+  se replie tant qu'elle attend (corrigé, revu à l'écran).
+- Doc : `docs/systeme/calculatrice.md` § « Les noms (K7) ».

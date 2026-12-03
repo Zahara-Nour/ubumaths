@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -26,13 +26,13 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   les applications pas encore construites sont marquées « Bientôt » (`READY_APPS`).
 - **Calculs** (`CalculsApp.svelte`, `calculs.ts`) : la saisie est le `NaturalField` de l'Atelier ;
   sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par la porte du registre
-  (`WebReplEngine.executeTyped`) avec un contexte de calcul sans noms (`names` vide,
-  `fullPrecision: true`, `angleUnit`). **La calculatrice ne calcule rien elle-même** : elle choisit
+  (`WebReplEngine.executeTyped`) avec le contexte de calcul de sa mémoire des noms
+  (`calculationContextOf`, `fullPrecision: true`, `angleUnit` ; voir « Les noms » plus bas). **La calculatrice ne calcule rien elle-même** : elle choisit
   ce qu'elle accepte et habille la réponse.
   - Refusés avant le registre : une opération en tête (`+3` ; pas d'`Ans` implicite), les
-    définitions (`a = 5`, `f(x) = 2x`, et depuis C5 les suites `u(n+1) = …` reconnues par le
-    registre, ainsi que `u(0) = 3` ou `f(2) = 5`, lettre seule + parenthèse + `=` : une seule
-    phrase, « Les variables, les fonctions et les suites ne sont pas encore… », d'ici K7 / K10), les commandes
+    suites (`u(n) = …`, `u(n+1) = …`, `u_0 = 3` : « pas encore » au lycée d'ici K10, « pas au
+    collège » au collège), `u(0) = 3` ou `f(2) = 5` quand u ou f n'est pas une fonction gardée
+    (« « f » n'est pas définie… » ; f gardée, c'est une comparaison jugée), les commandes
     hors préréglage, `log`, et au collège ln / exp / e / valeur absolue / racine n-ième, derrière une
     commande aussi (`simplifier ln(x)`). Après un
     refus, la ligne reste dans la saisie, à corriger ; le refus s'inscrit dans l'historique.
@@ -46,8 +46,46 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.
 - **État** (`storage.ts`) : dans le `localStorage` (`chiphre-calculatrice`), un état par
-  préréglage (application ouverte, 100 lignes, `Ans`) ; relu par Zod ligne par ligne, chaque
-  formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
+  préréglage (application ouverte, 100 lignes, `Ans`, les noms) ; relu par Zod ligne par ligne,
+  chaque formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
+
+## Les noms (K7)
+
+Au collège comme au lycée (décision 13 révisée). La calculatrice a **sa** mémoire des objets
+(ADR 0048) : la classe commune `ObjectMemory`, rangée par le geste commun (`planDefinition` puis
+`storeDefinition`), comme `pnpm math` (`names.ts`). Une ligne est d'abord lue par
+`readDefinitionLine` (après `withCallNotation` : `u_{n+1} = …` se lit `u(n+1) = …`) ; une
+définition va à la mémoire, le reste au registre.
+
+- **Gardés** : des valeurs (`a = 5`, `a_1 = 2`) et des fonctions (`f(x) = 2x + 3`, `f(t) = …`).
+  La ligne s'écrit dans l'historique avec « Gardé dans la mémoire. » (ou « Remplacé… ») ; `Ans`
+  ne change pas. Un nom changé change ceux qui le citent (la mémoire recalcule).
+- **Refusés** : les suites (K10), les listes, l'ensemble après « sur », les morceaux, les points,
+  les grandeurs ; `x = 3`, `f(x, y) = …` et les autres refus du registre, mot pour mot ; plus de
+  `MAX_NAMES` (30) noms.
+- **Un nom qui en cite un inconnu** (`b = c + 1`, Q-K7-4) : refusé (« « c » n'a pas de valeur :
+  définis d'abord c. »), rien n'est gardé ; un nom redéfini ainsi reprend sa définition d'avant.
+- **`f(x) = …` sur une f gardée** (décision 32) : `runCalculsLine` rend `confirm` ; l'écran
+  demande sous la saisie (« f est déjà définie : … », « Remplacer f » / « Annuler »), sans fenêtre.
+  « Remplacer f » rejoue la ligne avec `replace: true` ; la question ne vaut que pour la ligne
+  du champ : corrigée, elle se ferme (revue de K7). Une valeur se remplace sans demander ; la
+  même formule retapée ne demande rien. « Résoudre » s'ajoutera avec K9.
+- **Degrés** (Q-K7-1) : en DEG, le corps de chaque fonction gardée, et chaque valeur gardée, est
+  relu par `inAngleUnit` (la lecture du registre), sa lettre comptée comme un nombre :
+  `h(x) = cos(x)`, `h(60)` → 1/2 ; `a = sin(30)`, `a` → 1/2 ;
+  `k(x) = arccos(x)`, `k(1/2)` → 60. Fait dans le contexte que la calculatrice donne
+  (`contextOf`), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
+  d'`angleUnit`, ne change pas.
+- **Bande « Mémoire »** (Q-K7-2, `CalculsApp.svelte`) : au-dessus de l'historique, chaque nom
+  avec sa définition (`nameChipsOf`, `fieldLatexOf`) ; le toucher l'insère (`f(▢)` pour une
+  fonction), ✕ l'efface avec ce qui le cite (`removeWithDependents`). « Tout effacer » ne touche
+  pas aux noms.
+- **Gardés** (Q-K7-3) : page publique, dans l'état du préréglage, en lignes de texte
+  (`savedNamesOf`) relues par le même geste (`restoreNames`) — une ligne forgée, trop longue ou
+  refusée tombe, trop imbriquée aussi (`SecurityError` du parseur rattrapée : sinon la
+  calculatrice ne s'ouvrait plus), puis ce qui n'est pas prêt. Une ligne tapée trop imbriquée
+  est refusée (« Cette ligne ne se lit pas. ») au lieu de lever. Dans une question : le temps de la question, comme
+  l'historique (une mémoire par panneau).
 
 ## Le clavier (K2)
 

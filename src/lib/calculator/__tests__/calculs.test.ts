@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createCalculsEngine, runCalculsLine, type CalculsOutcome } from '../calculs';
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import type { Preset } from '../presets';
+import { createNameMemory } from '../names';
 
 const engine = createCalculsEngine();
 
@@ -19,6 +20,7 @@ function run(
 	return runCalculsLine(latex, {
 		engine,
 		preset,
+		memory: createNameMemory(),
 		angleUnit: options.angleUnit ?? (preset === 'college' ? 'deg' : 'rad'),
 		ans: options.ans ?? null
 	});
@@ -28,6 +30,7 @@ function run(
 function shown(outcome: CalculsOutcome): string {
 	if (outcome.kind === 'refusal') return `REFUS ${outcome.message}`;
 	if (outcome.kind === 'help') return 'AIDE';
+	if (outcome.kind === 'stored' || outcome.kind === 'confirm') return outcome.kind.toUpperCase();
 	const { exact, relation, approx, text } = outcome;
 	if (text !== undefined) return text;
 	return [exact, exact !== undefined && approx !== undefined ? relation : undefined, approx]
@@ -248,43 +251,7 @@ describe('Q10 — collège : commandes de calcul littéral et lettres (décision
 	});
 });
 
-describe('K1-L2 — pas de définitions', () => {
-	it('collège, avant K7 → pas encore, comme au lycée (décision 13 révisée)', () => {
-		expect(shown(run('a=5', 'college'))).toMatch(/^REFUS .*pas encore/);
-		expect(shown(run('f(x)=2x', 'college'))).toMatch(/^REFUS .*pas encore/);
-		expect(shown(run('a=5', 'college'))).not.toMatch(/collège/);
-	});
-
-	it('lycée, avant K7 → pas encore', () => {
-		expect(shown(run('a=5', 'lycee'))).toMatch(/^REFUS .*pas encore/);
-		expect(shown(run('f\\left(x\\right)=2x', 'lycee'))).toMatch(/^REFUS .*pas encore/);
-	});
-
-	// Après C5 de `registre-reference` (#3613) : décision de David, 2026-12-02
-	const NAMES =
-		'REFUS Les variables, les fonctions et les suites ne sont pas encore dans cette calculatrice.';
-
-	it('une suite définie par récurrence → la phrase, jamais l’écho de la ligne', () => {
-		expect(shown(run('u(n+1)=2u(n)+1', 'lycee'))).toBe(NAMES);
-		expect(shown(run('u_{n+1}=2u_n', 'lycee'))).toBe(NAMES);
-		expect(shown(run('u\\left(n+1\\right)=2u\\left(n\\right)+1', 'lycee'))).toBe(NAMES);
-	});
-
-	it('un premier terme (u(0) = 3) → refusé, pas « faux »', () => {
-		expect(shown(run('u(0)=3', 'lycee'))).toBe(NAMES);
-		expect(shown(run('u\\left(0\\right)=3', 'lycee'))).toBe(NAMES);
-		expect(shown(run('u_0=3', 'lycee'))).toBe(NAMES);
-		expect(shown(run('f(2)=5', 'college'))).toBe(NAMES);
-	});
-
-	it('les comparaisons de nombres restent jugées ; une fonction connue aussi', () => {
-		expect(shown(run('2+3=5', 'college'))).not.toMatch(/^REFUS/);
-		expect(shown(run('\\cos(0)=1', 'lycee'))).not.toMatch(/^REFUS/);
-		// `e` est le nombre d'Euler : e(1) = e × 1, une comparaison de nombres (revue)
-		expect(shown(run('e(1)=e', 'lycee'))).not.toMatch(/^REFUS/);
-		expect(shown(run('\\exponentialE(1)=\\exponentialE', 'lycee'))).not.toMatch(/^REFUS/);
-	});
-});
+// K1-L2 (pas de définitions avant K7) : remplacé par `calculs-noms.test.ts` (K7)
 
 describe('K1-E1 — les refus', () => {
 	it('1/0 → le refus du registre, mot pour mot', () => {

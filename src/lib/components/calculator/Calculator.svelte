@@ -35,16 +35,20 @@
 		openApp,
 		saveState,
 		setHasard,
+		setNames,
 		type CalculatorState,
 		type CalculsLine,
 		type StateStorage
 	} from '#lib/calculator/storage.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+	import { restoreNames, type NameMemory } from '#lib/calculator/names.ts';
 
 	// Variables
 	let calculator = $state<CalculatorState>(emptyState());
 	let engine = $state<CalculsEngine | null>(null);
 	let angleUnit = $state<AngleUnit>('rad');
+	/** Les noms de chaque préréglage (K7), relus de l'état gardé à l'ouverture */
+	let memories = $state.raw<Record<Preset, NameMemory> | null>(null);
 	let storage: StateStorage | null = null;
 
 	const preset = $derived(calculator.preset);
@@ -76,6 +80,12 @@
 		update(setHasard(calculator, preset, settings));
 	}
 
+	/** La mémoire des noms a changé : ses lignes sont gardées avec l'état (Q-K7-3). */
+	function changeNames(saved: string[]) {
+		if (preset === null) return;
+		update(setNames(calculator, preset, saved));
+	}
+
 	function clear() {
 		if (preset === null) return;
 		update(clearLines(calculator, preset));
@@ -91,6 +101,10 @@
 		calculator = loadState(storage);
 		if (calculator.preset !== null) angleUnit = startingAngleUnit(calculator.preset);
 		engine = createCalculsEngine();
+		memories = {
+			college: restoreNames(calculator.calculators.college.names ?? []),
+			lycee: restoreNames(calculator.calculators.lycee.names ?? [])
+		};
 	});
 </script>
 
@@ -162,13 +176,15 @@
 		{:else if current.app === 'hasard'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
 			<HasardApp settings={current.hasard ?? DEFAULT_HASARD} onsettings={changeHasard} />
-		{:else if engine === null}
+		{:else if engine === null || memories === null}
 			<p class="py-6 text-center text-muted-foreground">Chargement…</p>
 		{:else}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
 			<CalculsApp
 				{engine}
 				{preset}
+				memory={memories[preset]}
+				onnames={changeNames}
 				{angleUnit}
 				lines={current.lines}
 				ans={current.ans}

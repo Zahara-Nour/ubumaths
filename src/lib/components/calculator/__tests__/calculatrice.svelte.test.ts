@@ -125,4 +125,112 @@ describe('la calculatrice de la page publique', () => {
 		expect(field.value).toBe('');
 		await screen.unmount();
 	});
+
+	it('K7 : un nom gardé paraît dans « Mémoire », s’insère, s’efface, et rouvre avec la page', async () => {
+		const first = await render(Calculator);
+		await waitFor(() =>
+			first.container.textContent?.includes('Quelle calculatrice') ? true : null
+		);
+		await userEvent.click(button(first.container, 'Lycée'));
+		await userEvent.click(button(first.container, 'Calculs'));
+		const field = (await waitFor(() =>
+			first.container.querySelector('math-field')
+		)) as MathfieldElement;
+
+		field.value = 'a=5';
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		const band = await waitFor(() => first.container.querySelector('[aria-label="Mémoire"]'));
+		expect(band.querySelectorAll('.calculatrice-nom')).toHaveLength(1);
+		expect(first.container.textContent).toContain('Gardé dans la mémoire.');
+		expect(field.value).toBe('');
+
+		// Toucher le nom l'insère dans la saisie
+		await userEvent.click(button(band as HTMLElement, 'Insérer a'));
+		expect(field.value.replace(/\s/g, '')).toBe('a');
+		await first.unmount();
+
+		// Rouvrir : le nom est là, et il calcule
+		const second = await render(Calculator);
+		const again = (await waitFor(() =>
+			second.container.querySelector('math-field')
+		)) as MathfieldElement;
+		const reopened = await waitFor(() => second.container.querySelector('[aria-label="Mémoire"]'));
+		expect(reopened.textContent).toContain('a');
+
+		// ✕ l'efface, et la page rouverte ne l'a plus
+		const remove = reopened.querySelector<HTMLButtonElement>('button[aria-label="Effacer a"]');
+		if (remove === null) throw new Error('pas de ✕');
+		await userEvent.click(remove);
+		await waitFor(() =>
+			second.container.querySelector('[aria-label="Mémoire"]') === null ? true : null
+		);
+		const stored = JSON.parse(localStorage.getItem(CALCULATOR_STORAGE_KEY) ?? '{}') as {
+			calculators: { lycee: { names?: string[] } };
+		};
+		expect(stored.calculators.lycee.names).toEqual([]);
+		expect(again).toBeTruthy();
+		await second.unmount();
+	});
+
+	it('K7-N3 (décision 32) : f(x) = … sur f demande « Remplacer f » ou « Annuler »', async () => {
+		const screen = await render(Calculator);
+		await waitFor(() =>
+			screen.container.textContent?.includes('Quelle calculatrice') ? true : null
+		);
+		await userEvent.click(button(screen.container, 'Collège'));
+		await userEvent.click(button(screen.container, 'Calculs'));
+		const field = (await waitFor(() =>
+			screen.container.querySelector('math-field')
+		)) as MathfieldElement;
+
+		field.value = 'f(x)=2x+3';
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		const history = await waitFor(() =>
+			screen.container.querySelector('ol[aria-label="Historique des calculs"]')
+		);
+		expect(history.querySelectorAll('li')).toHaveLength(1);
+
+		// Annuler : rien ne change, la ligne reste à corriger (tapée : le champ la lie)
+		await userEvent.click(field);
+		await userEvent.keyboard('f(x)=0{Enter}');
+		const question = await waitFor(() =>
+			screen.container.querySelector('[aria-label="Remplacer f ?"]')
+		);
+		expect(question.textContent).toContain('est déjà définie');
+		expect(history.querySelectorAll('li')).toHaveLength(1);
+		await userEvent.click(button(question as HTMLElement, 'Annuler'));
+		expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull();
+		expect(field.value.replace(/\s|\\left|\\right/g, '')).toBe('f(x)=0');
+
+		// Le champ corrigé pendant la question : elle se ferme (elle ne vaut que pour sa ligne)
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		await waitFor(() => screen.container.querySelector('[aria-label="Remplacer f ?"]'));
+		await userEvent.click(field);
+		await userEvent.keyboard('{Backspace}');
+		await vi.waitFor(() =>
+			expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull()
+		);
+		await userEvent.keyboard('0');
+
+		// Remplacer f : la ligne est écrite, f vaut 0
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		const again = await waitFor(() =>
+			screen.container.querySelector('[aria-label="Remplacer f ?"]')
+		);
+		await userEvent.click(button(again as HTMLElement, 'Remplacer f'));
+		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(2));
+		expect(history.textContent).toContain('Remplacé dans la mémoire.');
+		expect(field.value).toBe('');
+
+		field.value = 'f(1)';
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(3));
+		expect(history.lastElementChild?.textContent).toMatch(/0\s*$/);
+		await screen.unmount();
+	});
 });

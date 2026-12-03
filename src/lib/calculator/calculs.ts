@@ -1,10 +1,12 @@
 /**
- * L'application Calculs de la calculatrice, sans noms (K1 du chantier
- * calculatrice, décisions 13, 14, 21 à 24).
+ * L'application Calculs de la calculatrice (K1 du chantier calculatrice,
+ * décisions 13, 14, 21 à 24 ; les noms depuis K7, décision 32).
  *
  * Une ligne, telle que la rend le champ « Écriture mathématique » de l'Atelier
- * (LaTeX), devient un texte par la même lecture (`calcTextOf`), puis passe par
- * la porte du registre (`executeTyped`) avec un contexte de calcul vide de noms.
+ * (LaTeX), devient un texte par la même lecture (`calcTextOf`). Une ligne qui
+ * définit (`a = 5`, `f(x) = …`) va à la mémoire des noms (`names.ts`) ; les
+ * autres passent par la porte du registre (`executeTyped`) avec le contexte de
+ * calcul de cette mémoire.
  * La calculatrice ne calcule rien elle-même (D1) : elle choisit ce qu'elle
  * accepte (préréglage) et habille la réponse (exacte et approchée).
  *
@@ -15,15 +17,15 @@
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
-import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+import type { FunctionBindings } from '#lib/mathAST/eval/function-bindings.ts';
+import { inAngleUnit, type AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+import { readDefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { SecurityError } from '#lib/mathAST/parser/security.ts';
+import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
+import { calculationContextOf } from '#lib/atelier/engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { commandCatalog, resolveCommand } from '#lib/atelier/commands.ts';
-import {
-	calcTextOf,
-	commandWords,
-	lineKindOf,
-	type CommandWord
-} from '#lib/atelier/natural-input.ts';
+import { calcTextOf, commandWords, type CommandWord } from '#lib/atelier/natural-input.ts';
 import {
 	acceptedCommands,
 	commandStatus,
@@ -34,6 +36,7 @@ import {
 	type Preset
 } from './presets';
 import { significant } from './significant';
+import { defineName, sequencesRefusal, type Definition, type NameMemory } from './names';
 
 // Types
 
@@ -49,9 +52,13 @@ export interface CalculsEngine {
 export interface CalculsSettings {
 	readonly engine: CalculsEngine;
 	readonly preset: Preset;
+	/** Les noms de cette calculatrice (K7) */
+	readonly memory: NameMemory;
 	readonly angleUnit: AngleUnit;
 	/** La dernière réponse (LaTeX), ou `null` */
 	readonly ans: string | null;
+	/** « Remplacer f » choisi : la ligne rejouée remplace f (décision 32) */
+	readonly replace?: boolean;
 }
 
 /** Ce que l'écran montre d'une ligne, et ce que devient `Ans`. */
@@ -71,21 +78,22 @@ export type CalculsOutcome =
 			/** `Ans` après cette ligne */
 			readonly ans: string | null;
 	  }
+	/** Un nom gardé (K7) : la ligne reste telle quelle, `Ans` ne change pas */
+	| { readonly kind: 'stored'; readonly message: string }
+	/** Décision 32 : f existe déjà ; l'écran demande, rien n'est gardé dans l'historique */
+	| { readonly kind: 'confirm'; readonly name: string; readonly current: string }
 	| { readonly kind: 'refusal'; readonly message: string }
 	| { readonly kind: 'help'; readonly lines: readonly string[] };
 
 // Constantes
 
-/** Les noms viendront en K7 (variables, fonctions), K10 (suites) : décision de David, 2026-12-02 */
-const NAMES_REFUSAL =
-	'Les variables, les fonctions et les suites ne sont pas encore dans cette calculatrice.';
-
 /**
  * Une lettre seule (indice permis) suivie d'une parenthèse, puis `=` : `u(0) = 3`,
  * `f(2) = 5`. Une fonction connue s'écrit en plusieurs lettres (`cos(0) = 1` reste
  * une comparaison). Ni `e` ni `i` : des nombres (`e(1) = e` est le produit e × 1, revue).
+ * Groupe 1 : la lettre.
  */
-const NAMED_VALUE = /^\s*(?![ei]\s*[_(])[A-Za-z](?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
+const NAMED_VALUE = /^\s*(?![ei]\s*[_(])([A-Za-z])(?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
 
 /** Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le moins est un nombre. */
 const LEADING_OPERATION =
@@ -137,15 +145,27 @@ function refusal(message: string): CalculsOutcome {
 	return { kind: 'refusal', message };
 }
 
-/** Le contexte de calcul de la calculatrice : aucun nom (K7), pleine précision, l'unité choisie. */
-function contextOf(angleUnit: AngleUnit): CalculationContext {
-	return {
-		values: new Map(),
-		functions: {},
-		names: new Map(),
-		angleUnit,
-		fullPrecision: true
-	};
+/**
+ * Le contexte de calcul de la calculatrice : ses noms, pleine précision,
+ * l'unité choisie. En degrés, le corps de chaque fonction de l'élève est lu en
+ * degrés lui aussi (Q-K7-1 : `h(x) = cos(x)`, `h(60)` → 1/2), par la lecture
+ * même du registre (`inAngleUnit`), sa lettre comptée comme un nombre ; le
+ * contexte de l'Atelier, lui, ne change pas (il n'a pas d'`angleUnit`).
+ */
+function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
+	const base = calculationContextOf(memory);
+	if (angleUnit === 'rad') return { ...base, angleUnit, fullPrecision: true };
+	const valueNames = [...base.values.keys()];
+	// Une valeur nommée aussi : `a = sin(30)` puis `a` → 1/2, pas sin(30 rad)
+	const values = new Map(
+		[...base.values].map(([name, value]) => [name, inAngleUnit(value, 'deg', new Set(valueNames))])
+	);
+	const functions: FunctionBindings = {};
+	for (const [name, binding] of Object.entries(base.functions)) {
+		const known = new Set([...valueNames, ...binding.parameters]);
+		functions[name] = { ...binding, expression: inAngleUnit(binding.expression, 'deg', known) };
+	}
+	return { ...base, values, functions, angleUnit, fullPrecision: true };
 }
 
 /** L'aide de la calculatrice : ce qu'elle fait dans ce préréglage. */
@@ -162,6 +182,16 @@ export function helpLines(preset: Preset): string[] {
 		`Commandes : ${PRESET_COMMANDS[preset].join(', ')} (exemple : factoriser x^2 − 1).`
 	);
 	return lines;
+}
+
+/** Ce que l'écran montre d'une ligne qui définit. */
+function definitionOutcome(definition: Definition): CalculsOutcome {
+	if (definition.kind === 'refusal') return refusal(definition.message);
+	if (definition.kind === 'confirm') return definition;
+	return {
+		kind: 'stored',
+		message: definition.replaced ? 'Remplacé dans la mémoire.' : 'Gardé dans la mémoire.'
+	};
 }
 
 /** Le refus d'une commande qui n'est pas dans ce préréglage, qui dit ce qui existe. */
@@ -229,7 +259,17 @@ function nextAns(result: ReplExecutionResult, ans: string | null): string | null
  * rend le champ MathLive.
  */
 export function runCalculsLine(latex: string, settings: CalculsSettings): CalculsOutcome {
-	const { engine, preset, angleUnit, ans } = settings;
+	try {
+		return runLine(latex, settings);
+	} catch (cause) {
+		// Une ligne trop imbriquée (130 termes) : le parseur refuse en levant
+		if (cause instanceof SecurityError) return refusal(UNREADABLE);
+		throw cause;
+	}
+}
+
+function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
+	const { engine, preset, memory, angleUnit, ans, replace = false } = settings;
 	const typed = latex.trim();
 	if (typed === '') return refusal('Tape un calcul.');
 
@@ -246,20 +286,31 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 		return refusal('Ans n’a pas encore de valeur : fais d’abord un calcul.');
 	const withAns = citesAns ? typed.replace(ANS, () => `\\left(${ans}\\right)`) : typed;
 
-	const kind = lineKindOf(withAns, engine.allWords);
-	if (kind === 'function-definition' || kind === 'value-definition') {
-		// Décision 13 révisée : les noms viendront en K7, au collège comme au lycée
-		return refusal(NAMES_REFUSAL);
-	}
-
 	const converted = calcTextOf(withAns, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
 	const text = converted.text;
-	// `u(0) = 3`, `f(2) = 5` : un premier terme ou une image qu'on pose, pas une comparaison
-	if (NAMED_VALUE.test(text)) return refusal(NAMES_REFUSAL);
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
+	const context = contextOf(memory, angleUnit);
+
+	if (command === undefined) {
+		// Une ligne qui définit (K7) : la lecture du registre, comme `pnpm math`
+		// (`u_{n+1} = …`, l'écriture du cours, lue `u(n+1) = …`)
+		const written = withCallNotation(text);
+		const reading = readDefinitionLine(written, context);
+		if (reading?.reads === 'refusal') return refusal(reading.message);
+		if (reading?.reads === 'first-term') return refusal(sequencesRefusal(preset));
+		if (reading?.reads === 'definition') {
+			return definitionOutcome(defineName(memory, reading.line, preset, replace));
+		}
+		// `u(0) = 3`, `f(2) = 5` sans u ni f : un premier terme ou une image qu'on
+		// pose, pas une comparaison ; f connue, c'est une comparaison jugée
+		const named = NAMED_VALUE.exec(written)?.[1];
+		if (named !== undefined && !memory.functionNames.includes(named)) {
+			return refusal(`« ${named} » n’est pas définie : définis-la d’abord, comme f(x) = 2x + 3.`);
+		}
+	}
 	if (command === HELP_COMMAND) return { kind: 'help', lines: helpLines(preset) };
 	if (command === SIMULATE_COMMAND && PRESET_APPS[preset].includes('hasard')) {
 		return refusal('Les simulations se font dans l’application Hasard.');
@@ -279,10 +330,11 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 	if (refused !== null) return refusal(refused);
 
 	const line = command === undefined ? text : resolveCommand(text);
-	const result = engine.registry.executeTyped(line, contextOf(angleUnit));
+	const result = engine.registry.executeTyped(line, context);
 	if (!result.success) return refusal(result.error?.message || result.output || UNREADABLE);
-	// Une définition que le registre a reconnue (suite par récurrence, C5) : la phrase, pas l'écho
-	if (result.definition !== undefined) return refusal(NAMES_REFUSAL);
+	// Une définition que le registre reconnaîtrait encore (suite par récurrence, C5) :
+	// la phrase, pas l'écho de la ligne
+	if (result.definition !== undefined) return refusal(sequencesRefusal(preset));
 	const note = result.note === undefined ? {} : { note: result.note };
 
 	if (command !== undefined) {

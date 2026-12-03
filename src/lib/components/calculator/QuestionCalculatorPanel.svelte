@@ -50,6 +50,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import CalculsApp from './CalculsApp.svelte';
+	import { createNameMemory } from '#lib/calculator/names.ts';
 	import HasardApp from './HasardApp.svelte';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
@@ -109,6 +110,8 @@
 	// Variables
 	let engine = $state<CalculsEngine | null>(null);
 	let lines = $state<CalculsLine[]>([]);
+	/** Les noms (K7) : le temps de la question, comme l'historique (Q-K7-3) */
+	const memory = createNameMemory();
 	let ans = $state<string | null>(null);
 	let hasard = $state<HasardSettings>(DEFAULT_HASARD);
 	// Une seule application : ouverte directement, sans accueil (décision 9)
@@ -275,6 +278,7 @@
 			{angleUnit}
 			{lines}
 			{ans}
+			{memory}
 			online={addLine}
 			onclear={clear}
 			onangleunit={(unit) => (angleUnit = unit)}
