@@ -1626,12 +1626,16 @@ lettres ») est refusé aussi. Test : `src/lib/atelier/__tests__/fonction-sans-p
 
 | Source                     | Où                            | Exemples                                                                                                               |
 | -------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`                                                         |
+| registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`, `.diviser`, `.décomposer`                              |
 | branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                                                            |
 | servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer` (aussi au registre : même calcul), `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
 
 La table `TRANSLATIONS` donne pour chaque commande son nom français, sa description, son exemple
-et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue**. Les commandes
+et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue**.
+`.diviser 17 par 5` et `.décomposer 360` (K6 du chantier calculatrice, 2026-12-03, rubrique
+« calculer ») : la réponse du registre (`17 = 5 \times 3 + 2`, `2^{3} \times 3^{2} \times 5`)
+est reprise telle quelle par `calcul.ts`, le quotient et le reste en note ; « par » est un mot-clé
+de modèle (`diviser ▢ par ▢`, `natural-input.ts`), `divise` et `décompose` des conjugaisons. Les commandes
 anglaises continuent de marcher (le registre est partagé avec le REPL de mathAST, `pnpm math`). Sept commandes du
 moteur **n'existent pas dans l'atelier** (`ENGINE_COMMANDS_LEFT_OUT` : `let`, `def`, `clear`,
 `unset`, `undef`, `inv`, `def'` — décision de David, 2026-10-13) : elles écriraient des noms dans le
