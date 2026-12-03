@@ -1,21 +1,27 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; prochaine : C10a (V189, V190)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; prochaine : C8a bis
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C10a ouverte._
+_Mis à jour le 2026-12-03, après #3635 (C10a)._
 
-- **PR C10a (V189, V190) ouverte**, branche `feat/registre-reference-c10a`, worktree
-  `ubumaths-wt-registre-reference-c10a` (serveur de dev sur 5178). Section « PR C10a » en fin de
-  journal. **À faire au merge** : prévenir « calc » (forme `S ≈ {…}` et `quantities` de
-  `.résoudre`) ; dire à David les listes « Changé sans demande » et « Vus, non touchés » ;
-  inscrire l'écart des valeurs interdites approchées s'il le valide.
-- **Prochaine action après C10a** : **C8a bis** (validé, Q-C10a-2 (a)) : `.stats` dit, par
-  grandeur, si elle est exacte et sa valeur pleine (`83/7`) ; tableau valeur / effectif /
-  fréquence / effectif cumulé (demande de « calc », K11a). Puis C10b, C10c, C8c, C9.
+- **C10a (#3635) mergée** : V189 et V190 réglés, `S ≈ {…}`, bicarrées exactes, solutions rangées
+  `quantities` de `.résoudre` (section « PR C10a » en fin de journal). Pas en prod. **Dit à David**
+  les listes « Changé sans demande » et « Vus, non touchés » ; **« calc » prévenue** de la forme
+  finale (elle retire « S ≈ » ou lit `quantities`).
+- **Tranché le 2026-12-03 (« je te suis ») — NE PAS reposer** : **V197** inscrit (valeur interdite
+  approchée à 16 chiffres) ; `√(√2)` de `x^4-sqrt(2)x^2=0` laissé ; solutions rangées avec
+  `dans` et pour une inéquation : en C10b.
+- **Prochaine action** : **PR C8a bis** (validée, Q-C10a-2 (a)), pour K11a de « calc » :
+  `.stats` dit par grandeur si elle est exacte et sa valeur pleine (`fraction` `83/7`, ou
+  équivalent) ; tableau rangé valeur / effectif / fréquence (exacte si possible) / effectif
+  cumulé (`.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → 1 : 4, 40 %, 4 ; 2 : 5, 50 %, 9 ; 3 : 1, 10 %, 10).
+  Nouveau worktree `ubumaths-wt-registre-reference-c8a-bis` ; phase 0 courte à faire valider.
+  Puis C10b (questions du dessin, découpage à proposer), C10c (grille), C8c, C9. V188 : K11b.
+- **Worktree / branche** : aucun.
 
 - **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
