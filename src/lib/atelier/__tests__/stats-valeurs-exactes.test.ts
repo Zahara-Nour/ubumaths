@@ -203,3 +203,26 @@ describe('refus inchangés (C8a bis-E1)', () => {
 		expect(result.frequencyRows).toBeUndefined();
 	});
 });
+
+describe('revue de C8a bis', () => {
+	it('médiane choisie à la tolérance de describe : pas de fraction qui la contredit', () => {
+		const median = quantity(alone('.stats 1 ; 2 ; 3 : 1 ; 0,99999999999999 ; 2'), 'median');
+		expect(median.fraction === undefined || Number(median.text.replace(',', '.')) === 3).toBe(true);
+	});
+
+	it('fractions géantes : ni NaN, ni fraction illisible', () => {
+		const primes: number[] = [];
+		for (let n = 101; primes.length < 100; n++) {
+			if (Array.from({ length: n - 2 }, (_, i) => i + 2).every((d) => n % d !== 0)) primes.push(n);
+		}
+		const result = alone(`.stats ${primes.map((p) => `1/${p}`).join(' ; ')}`);
+		for (const q of result.quantities ?? []) {
+			expect(Number.isFinite(q.value), q.id).toBe(true);
+			expect((q.fraction ?? '').length, q.id).toBeLessThanOrEqual(40);
+		}
+	});
+
+	it('ancienne forme à virgules : une fraction reste refusée', () => {
+		expect(alone('.stats 1/2, 3').success).toBe(false);
+	});
+});

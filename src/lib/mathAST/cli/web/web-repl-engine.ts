@@ -2673,14 +2673,33 @@ function statQuantity(
 	exact: Fraction | null | undefined
 ): AnswerQuantity {
 	const written = formatApproxValue(value, 'internal');
+	const kept = keptFraction(exact, value);
 	return {
 		id,
 		label,
-		value: exact == null ? value : exact.toNumber(),
+		value: kept === null ? value : kept.toNumber(),
 		text: written.slice(2),
 		exact: written.startsWith('='),
-		...(exact != null && { fraction: exact.toString() })
+		...(kept !== null && { fraction: kept.toString() })
 	};
+}
+
+/** Au-delà, une fraction n'est plus une écriture lisible (revue de C8a bis). */
+const MAX_FRACTION_LENGTH = 40;
+
+/**
+ * La fraction qu'on range, ou null (revue de C8a bis) : trop longue, sans flottant
+ * fini (`Number(bigint)` déborde au-delà de 308 chiffres), ou loin du flottant de
+ * `describe` — qui choisit médiane et quantiles avec une tolérance (effectifs
+ * décimaux `1 ; 0,99999999999999 ; 2`) : le texte et la fraction diraient deux
+ * valeurs différentes.
+ */
+function keptFraction(exact: Fraction | null | undefined, value: number): Fraction | null {
+	if (exact == null) return null;
+	if (exact.toString().length > MAX_FRACTION_LENGTH) return null;
+	const float = exact.toNumber();
+	if (!Number.isFinite(float)) return null;
+	return Math.abs(float - value) <= 1e-9 * Math.max(1, Math.abs(value)) ? exact : null;
 }
 
 /** Un effectif : écrit tel quel (`10`, `2.5` pour un effectif décimal). */
@@ -2690,13 +2709,14 @@ function countQuantity(
 	value: number,
 	exact: Fraction | undefined
 ): AnswerQuantity {
+	const kept = keptFraction(exact, value);
 	return {
 		id,
 		label,
-		value: exact === undefined ? value : exact.toNumber(),
+		value: kept === null ? value : kept.toNumber(),
 		text: formatStatNumber(value, 'internal'),
 		exact: true,
-		...(exact !== undefined && { fraction: exact.toString() })
+		...(kept !== null && { fraction: kept.toString() })
 	};
 }
 
@@ -2734,16 +2754,17 @@ function frequencyRowQuantities(
 	return rows.map((row, index) => {
 		const fractions = exact?.rows[index];
 		const percent = formatApproxValue(row.frequency * 100, 'internal');
+		const frequency = keptFraction(fractions?.frequency, row.frequency);
 		return {
 			value: statQuantity('value', 'Valeur', row.value, fractions?.value),
 			count: countQuantity('count', 'Effectif', row.count, fractions?.count),
 			frequency: {
 				id: 'frequency',
 				label: 'Fréquence',
-				value: fractions === undefined ? row.frequency : fractions.frequency.toNumber(),
+				value: frequency === null ? row.frequency : frequency.toNumber(),
 				text: `${percent.slice(2)} %`,
 				exact: percent.startsWith('='),
-				...(fractions !== undefined && { fraction: fractions.frequency.toString() })
+				...(frequency !== null && { fraction: frequency.toString() })
 			},
 			cumulativeCount: countQuantity(
 				'cumulativeCount',
@@ -2774,8 +2795,10 @@ function parseStatsNumbers(part: string, decimalComma: boolean): StatsNumbers | 
 	const tokens = (decimalComma ? part.split(';') : part.split(','))
 		.map((s) => s.trim())
 		.filter((s) => s.length > 0);
-	// Une fraction, écrite par la valeur d'un nom (`a` vaut 1/3) ou tapée (PR C8a bis)
-	const plain = /^-?\d+(?:\.\d+)?$|^-?\d+\/\d+$/;
+	// Une fraction, écrite par la valeur d'un nom (`a` vaut 1/3) ou tapée (PR C8a bis) :
+	// seulement à la forme « ; », lue par `seriesItemValue` qui borne son dénominateur ;
+	// l'ancienne forme à virgules ne lit que des décimaux (revue de C8a bis)
+	const plain = decimalComma ? /^-?\d+(?:\.\d+)?$|^-?\d+\/\d+$/ : /^-?\d+(?:\.\d+)?$/;
 	if (!tokens.every((token) => plain.test(token))) return null;
 	const exact = tokens.map((token) => Fraction.parse(token));
 	// `1/0`, ou une fraction trop longue : pas un nombre lu, le refus d'avant

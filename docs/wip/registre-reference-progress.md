@@ -6,13 +6,13 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C8a bis codée (pas encore poussée)._
+_Mis à jour le 2026-12-03, PR C8a bis revue et corrigée, PR ouverte._
 
 - **C8a bis** : phase 0 validée (« je valide » : Q-C8a bis-1 (a), Q-C8a bis-2 (a)) ; code + tests
   commités sur `feat/registre-reference-c8a-bis` (section « PR C8a bis — fait » en fin de
   journal) ; 11 650 tests serveur verts, `check:incremental` 0, cliquet tenu, doc à jour.
-- **Prochaine action** : revue `code-reviewer` Opus (lancée avant le `/clear` ; son rapport est
-  perdu : la RELANCER sur `git show HEAD~1`), corriger, push UNIQUE, PR, `pnpm pr:merger`. Au
+- **Prochaine action** : revue faite et corrigée ; PR ouverte, `pnpm pr:merger` (si la PR
+  n'est pas `MERGED`, le relancer ; si elle l'est, faire ce qui suit). Au
   merge : prévenir « calc » (journal de la calculatrice) de la forme : `fraction` sur chaque
   grandeur de `.stats`, `frequencyRows` (4 `AnswerQuantity` : value, count, frequency `40 %` +
   `2/5`, cumulativeCount). Dire à David : « Changé sans demande » (`1/3 ; 1`).
@@ -6074,3 +6074,9 @@ d'écriture exacte d'un écart type de variance non carrée.
   `statistics/__tests__/exact-summary.test.ts` (accord avec `describe` sur 8 séries tirées au
   sort) ; `series-avec-valeurs.test.ts` : `fraction` ajoutée aux deux grandeurs attendues.
 - Doc : `docs/systeme/atelier.md` (§ valeurs d'une série).
+- **Revue `code-reviewer` Opus** : aucun bloquant, trois corrigés (tests rouges vérifiés avant) :
+  médiane choisie par `describe` à sa tolérance (effectifs `1 ; 0,99999999999999 ; 2`) → pas de
+  fraction qui contredit le flottant (`keptFraction`) ; fractions géantes (100 valeurs `1/p`) →
+  `value` NaN : fraction bornée à 40 caractères, flottant gardé ; `.stats 1/2, 3` (forme à
+  virgules) redevenait accepté sans borne → refusé de nouveau. Mineur laissé :
+  `1/3 ; 0.333333333333333333` (même flottant) n'a pas de fraction, prudent.
