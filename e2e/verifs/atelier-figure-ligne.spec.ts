@@ -46,6 +46,12 @@ test('figure (C7b) : constructions, mesures, refus, mesure dans une commande', a
 	const angle = await calc(page, '.simplifier angle(B, A, E)');
 	expect(angle.refused).toBe(true);
 	await expect(angle.line).toContainText('Cet angle n’a qu’une valeur approchée');
+	// Retouches de C7b : pas de parenthèses inutiles autour de la valeur, `(AB)` seule est une droite
+	const limit = await calc(page, '.limite AC x en 1');
+	expect(limit.latex).not.toContain('\\left( 5');
+	const line = await calc(page, '.simplifier (AB)');
+	expect(line.refused).toBe(true);
+	await expect(line.line).toContainText('On ne calcule pas avec une courbe.');
 	// Un point reste refusé dans une commande
 	const cited = await calc(page, '.dériver A x');
 	expect(cited.refused).toBe(true);

@@ -455,7 +455,10 @@ texte, l'écho restant celui de l'élève (`measuredLine`, `object-memory/figure
 commande de calcul, une mesure vaut aussi sa valeur** (Q-C7-1 (a), David, 2026-12-03 ;
 `measuredArgument`, appelé par `runCommand` avant le refus d'un point cité) : `.résoudre AC x = 10`
 → `S = {2}`, `.simplifier aire(A, B, C) + 1` → 7, `.domaine 1/(x - AC)` → `ℝ \ {5}` ; l'écho reste la
-commande tapée, les étapes écrivent la valeur entre parenthèses (`(5)x = 10`). Un angle seulement
+commande tapée, les étapes écrivent la valeur sans parenthèses quand c'est un nombre simple que rien
+ne colle (`5x = 10` ; `2AC` reste `2(5)`, `AE` reste `(sqrt(5))` — option `bare` de `measuredText`).
+`(AB)` seule dans une commande est la droite, refusée (« On ne calcule pas avec une courbe. ») ;
+prise dans un calcul (`(AB) + 1`), la paire reste la longueur, comme sur une ligne. Un angle seulement
 approché y est refusé (« Cet angle n’a qu’une valeur approchée : une commande demande une valeur
 exacte. ») ; les commandes de données, de séries (`.stats`, `.ajustement`) et d'écriture (`.latex`, `.texte`)
 ne lisent pas de mesure.

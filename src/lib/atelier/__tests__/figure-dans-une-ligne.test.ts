@@ -393,6 +393,55 @@ describe('dans une commande, une mesure vaut sa valeur (Q-C7-1 (a), C7-L4)', () 
 	});
 });
 
+describe('retouches de C7b : la valeur d’une mesure s’écrit sans parenthèses inutiles', () => {
+	it.each([
+		['.résoudre AC x = 10', '5x = 10'],
+		['.résoudre x - AC = 0', 'x-5 = 0'],
+		['.limite AC x en 1', 'lim x→1 5x = 5'],
+		['.dériver AC x^2', 'd/dx(5x^2) = 10x']
+	])('%s écrit %s', (line, expected) => {
+		const output = command(line);
+
+		expect(output).toContain(expected);
+		expect(output).not.toContain('(5)');
+	});
+
+	it.each([
+		['.simplifier 2AC', '10'],
+		['.simplifier 2 AC', '10'],
+		['.simplifier AC^2', '25'],
+		['.simplifier -AC', '-5'],
+		['.simplifier AB/AC', 'dfrac{4}{5}'],
+		['.simplifier x AC', '5x'],
+		['.résoudre AE x = 10', 'S=left{2sqrt{5}right}']
+	])('la valeur reste la bonne : %s', (line, expected) => {
+		const result = runInput(fresh(), line);
+
+		expect(result.kind === 'commande' && result.latex?.replace(/\s|\\/g, '')).toBe(expected);
+	});
+
+	it('en exposant, la valeur nue se résout et se dérive (revue)', () => {
+		expect(command('.résoudre x^AC = 32')).toContain('S = {2}');
+		expect(command('.dériver x^AC')).toContain('5x^4');
+	});
+
+	it('une valeur qui n’est pas un nombre simple garde ses parenthèses', () => {
+		expect(command('.résoudre AE x = 10')).toContain('(sqrt(5))x = 10');
+	});
+
+	it('`(AB)` seule dans une commande est une droite, pas une longueur', () => {
+		expect(command('.simplifier (AB)')).toBe('REFUS: On ne calcule pas avec une courbe.');
+		expect(command('.simplifier ( AB )')).toBe('REFUS: On ne calcule pas avec une courbe.');
+	});
+
+	it('`(AB)` prise dans un calcul reste la longueur, comme sur une ligne', () => {
+		const result = runInput(fresh(), '.simplifier (AB) + 1');
+
+		expect(result.kind === 'commande' && result.latex).toBe('5');
+		expect(command('.simplifier (ab)')).not.toMatch(/^REFUS/);
+	});
+});
+
 describe('le module conduit la figure sans Atelier', () => {
 	/** Une mémoire seule ; l'outil écrit un nombre tel quel. */
 	function desk(): FigureDesk {
@@ -457,7 +506,7 @@ describe('le module conduit la figure sans Atelier', () => {
 			approximate: false
 		});
 		expect(measuredLine(memory, '2a + 1', 'text')).toMatchObject({ ok: true, changed: false });
-		expect(measuredArgument(memory, 'AC x = 10')).toMatchObject({ ok: true, text: '(5) x = 10' });
+		expect(measuredArgument(memory, 'AC x = 10')).toMatchObject({ ok: true, text: '5 x = 10' });
 	});
 });
 

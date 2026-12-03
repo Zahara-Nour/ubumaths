@@ -8,6 +8,9 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 _Mis à jour le 2026-12-03, après #3629 (C7b)._
 
+- **En cours** : **PR C7b bis** (retouches de la mesure dans une commande, section en fin de
+  journal ; worktree `ubumaths-wt-registre-reference-c7b-retouches`, branche
+  `fix/registre-reference-c7b-retouches`) : écrite et relue ; reste push, PR, CI, `pnpm pr:merger`.
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -5473,3 +5476,29 @@ Elle a comparé le code déplacé à l'original fonction par fonction, et rejou�
 - `x : 2 = 4` répond `false` en anglais dans le texte (LaTeX « faux ») — déjà dit (comparaisons).
 - `.résoudre AZ x = 1` (Z absent) : « Le résultat dépend de A et Z », alors que la ligne `AZ` dit
   « On ne calcule pas encore avec des points. »
+
+## PR C7b bis — retouches de la mesure dans une commande (2026-12-03)
+
+Worktree `ubumaths-wt-registre-reference-c7b-retouches`, branche
+`fix/registre-reference-c7b-retouches`. Demandé par David après le merge de C7b (« des défauts à
+corriger ? » — « je te suis » sur : une petite PR pour les suites de C7b, `A(1 ; 2)` du champ de
+maths au registre des écarts).
+
+- **Parenthèses** : dans l'argument d'une commande, la valeur d'une mesure s'écrit nue quand c'est
+  un nombre simple que rien ne colle (`measuredText`, option `bare` ; `measures.ts`) :
+  `.résoudre AC x = 10` → « 5x = 10 », « On divise les deux membres par 5 ». Gardées : `2AC`,
+  `2 AC`, `x AC` (un chiffre ou une lettre devant), `AE` (`(sqrt(5))`), le champ de maths, et
+  toute ligne de calcul (inchangée : ses étapes sont retirées).
+- **`(AB)` seule dans une commande** : refusée, « On ne calcule pas avec une courbe. »
+  (`measuredArgument`). Prise dans un calcul (`.simplifier (AB) + 1` → 5), la paire reste la
+  longueur — comme la ligne `(AB) + 1`, qui répond déjà 5.
+- **Pas corrigé ici, inscrit** : `.simplifier angle(A, B, C) + 1` → `90[°]+1` ne vient pas de
+  C7b — `.simplifier 90° + 1` répond pareil sans figure ; c'est toute commande qui ne refuse pas
+  « un angle et un nombre sans unité » (écart **V184**). `A(1 ; 2)` du champ de maths : **V183**.
+- Tests : `figure-dans-une-ligne.test.ts` (152, dont 5 rouges avant le code) ; suites `atelier`
+  et `object-memory` vertes (8 895) ; à l'écran : `atelier-figure-ligne.spec.ts` complété.
+- Revue `code-reviewer` (2026-12-03) : 0 bloquant, 0 important ; 45 commandes comparées entre la
+  valeur nue et `(5)` écrit à la main — mêmes réponses, seul le texte des étapes change. Mieux,
+  sans demande : `.résoudre x^AC = 32` → `S = {2}` (avec `x^(5)` le moteur ne sait pas résoudre).
+  Test ajouté pour l'exposant. Vu, non touché : `.simplifier AC(x+1)` et `AC_1` ne lisent pas la
+  mesure (la paire suivie de « ( » ou « _ » n'en est pas une, `PAIR`).
