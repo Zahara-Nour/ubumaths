@@ -5,18 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3631 (K7, mergée)._
+_Mis à jour le 2026-12-03, après #3632 (K6, mergée)._
 
-- **État** : K7 (les noms dans Calculs) mergé avec les corrections de revue (valeur gardée en
-  DEG, ligne trop imbriquée refusée ou oubliée, « Remplacer f ? » fermée quand le champ change).
-- **Prochaine action** : K6 (division euclidienne et facteurs premiers au registre, puis leurs
-  touches au collège) : phase 0 à relire (§ « K6 »), worktree neuf `calculatrice-k6`, Opus
-  (mathAST).
-- **Mineurs de revue laissés** : la mémoire gardée tombe en entier si une ligne dépasse
-  500 caractères (Zod) ; plafond de 30 noms vérifié avant le vrai refus ; `namesVersion`
-  incrémenté à la main.
+- **État** : K0 à K7 toutes mergées ; K6 (#3632) : `diviser`, `décomposer` au registre,
+  dans l'Atelier et au collège, touche « ÷ reste » ; défaut 1 de la revue de K7 corrigé.
+- **Prochaine action** : K8 — Fonctions (collège allégée et lycée, « Sur la courbe »,
+  décision 15 ; sans le tableau de valeurs, qui attend C8c) : phase 0 courte avec sonde du
+  registre, à valider par David, puis worktree neuf `calculatrice-k8`.
+- **C8 de `registre-reference` (validée le 2026-12-03)** : réponse RANGÉE à côté du texte pour
+  `.stats`, `.ajustement`, les lois, `.tabuler` ; loi retenue par le contexte ; `.tabuler u` ;
+  trois PR C8a / C8b / C8c, forme des champs donnée à chaque merge → K11, K12 et les tableaux
+  de valeurs les attendent.
 - **En attente de David** : rien.
-- **Pièges en cours** : au doigt, la question « Remplacer f ? » replie le clavier.
+- **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
+  exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
 
 ---
@@ -1079,3 +1081,40 @@ collège (x reste dans « Outils › Lettres »).
   `décomposer 0` → refus ; au-delà de 10¹² → refus qui dit la borne.
 
 **Questions** (Q-K6-1 à 4) : voir le message à David du 2026-12-03.
+
+**Réponses de David (2026-12-03, « oui »)** : les quatre recommandations — Q-K6-1 (a) en mots,
+`diviser 17 par 5` ; Q-K6-2 (a) `décomposer` ; Q-K6-3 (a) tout calcul qui vaut un entier (Ans,
+noms) ; Q-K6-4 (a) aussi dans l'Atelier (rubrique « calculer »). Défauts laissés par la revue de
+K7 (« je te suis ») : le 1 (mémoire perdue en entier si une ligne dépasse 500 caractères) corrigé
+dans K6 ; les 2, 3, 4 laissés tant qu'aucun élève n'y tombe.
+
+### K6 — écriture (2026-12-03, branche `feat/calculatrice-k6`)
+
+- **Registre** : `DivideCommand`, `DecomposeCommand` (`mathAST/cli/commands/`), calcul dans
+  `mathAST/eval/integer-arithmetic.ts` (BigInt ; essais de diviseurs jusqu'à la racine) ;
+  `integer-argument.ts` lit l'argument : valeur approchée d'abord (l'exacte de `2^(10^9)` gèle,
+  mesuré), puis l'exacte, entière ou refus. Noms de part et d'autre de « par » :
+  `dividedArgument` (`context-arguments.ts`). `registre-reference` prévenue (C8 touchera aussi
+  `commands/index.ts` et `atelier/commands.ts` : conflit simple, le second se met à jour).
+- **Atelier** : traductions `diviser` / `décomposer` (rubrique « calculer »), « par » mot-clé de
+  modèle (`diviser ▢ par ▢`), conjugaisons `divise`, `décompose` ; réponse LaTeX reprise dans
+  `calcul.ts` (sinon la ligne n'avait que le texte).
+- **Calculatrice** : `PRESET_COMMANDS.college` ; touche « ÷ reste » à la place de x au collège
+  (`APP_KEYS`), x dans « Outils › Lettres ».
+- **Défaut 1 de K7** : `savedNamesOf` ne garde plus une ligne > 500 caractères (test rouge
+  sans le correctif, vert avec).
+- **Tests** : `divide-decompose.test.ts` (registre), `calculs-k6.test.ts` (calculatrice),
+  `commands.test.ts` (Atelier), `calculs-noms.test.ts` (défaut 1), `keyboard.test.ts` (touche).
+  Rouges avant le code.
+- **Vu à l'écran** (Playwright Chromium, iPhone 13, serveur du worktree, aucune erreur de
+  console) : « ÷ reste » → `diviser ▢ par ▢`, 17 et 5 → `17 = 5 × 3 + 2`, « quotient 3,
+  reste 2 » ; `décomposer 360` → `2³ × 3² × 5` ; `décomposer 17` → « 17 est un nombre premier. »
+- **Hors corpus du registre** : aucune entrée ajoutée à `registre-corpus.ts` (un attendu s'y
+  ajoute par la page à cocher de David) ; les tests de K6 tiennent lieu de contrat.
+- Doc : `docs/systeme/calculatrice.md` § « Division euclidienne et facteurs premiers (K6) »,
+  `docs/systeme/atelier-syntaxe.md` (deux lignes de la table).
+- **Revue** (`code-reviewer`, Opus) : rien de bloquant. Corrigés : un entier trop grand pour un
+  flottant (`2^(10^9)`, `20!`) recevait « pas un entier positif » → « Nombre trop grand »
+  (raison « hors d'échelle » du calcul approché) ; une lettre sans valeur (`diviser x par 2`)
+  reçoit la forme attendue. Laissés (cas exotiques) : `2^(10^9)/2^(10^9)` et voisins, qui valent
+  un entier, sont refusés comme trop grands. Aucun gel trouvé.

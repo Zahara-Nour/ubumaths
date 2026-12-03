@@ -16,6 +16,8 @@ export { CustomCommand } from './custom.command';
 export { HelpCommand } from './help.command';
 export { SimplifyCommand } from './simplify.command';
 export { FactorCommand } from './factor.command';
+export { DivideCommand } from './divide.command';
+export { DecomposeCommand } from './decompose.command';
 export { ExpandCommand } from './expand.command';
 export { LimitCommand } from './limit.command';
 export { ReciprocalCommand } from './reciprocal.command';
@@ -66,6 +68,8 @@ import { CustomCommand } from './custom.command';
 import { HelpCommand } from './help.command';
 import { SimplifyCommand } from './simplify.command';
 import { FactorCommand } from './factor.command';
+import { DivideCommand } from './divide.command';
+import { DecomposeCommand } from './decompose.command';
 import { ExpandCommand } from './expand.command';
 import { LimitCommand } from './limit.command';
 import { ReciprocalCommand } from './reciprocal.command';
@@ -130,6 +134,9 @@ export function createDefaultRegistry(): CommandRegistry {
 	// Normalization commands
 	registry.register(new SimplifyCommand());
 	registry.register(new FactorCommand());
+	// Arithmétique des entiers (K6 du chantier calculatrice)
+	registry.register(new DivideCommand());
+	registry.register(new DecomposeCommand());
 	registry.register(new ExpandCommand());
 	registry.register(new LimitCommand());
 	registry.register(new ReciprocalCommand());

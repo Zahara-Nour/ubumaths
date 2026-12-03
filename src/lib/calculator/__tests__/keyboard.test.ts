@@ -41,7 +41,8 @@ describe('le pavé fixe (décision 27)', () => {
 				'3',
 				'+',
 				'−',
-				'x',
+				// La touche de l'application : seule à changer (décision 27, K6)
+				preset === 'college' ? '÷ reste' : 'x',
 				'0',
 				',',
 				'×10ⁿ',

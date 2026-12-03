@@ -49,10 +49,11 @@ export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs', 'hasard']);
 /**
  * Les commandes en mots qui n'ont pas d'application à elles (décision 22,
  * révisée le 2026-12-02) : le calcul littéral au collège et au lycée ;
- * l'analyse au lycée seulement (hors programme au collège).
+ * l'analyse au lycée seulement (hors programme au collège) ; la division
+ * euclidienne et les facteurs premiers au collège seulement (décision 13, K6).
  */
 export const PRESET_COMMANDS: Readonly<Record<Preset, readonly string[]>> = {
-	college: ['factoriser', 'développer', 'simplifier'],
+	college: ['factoriser', 'développer', 'simplifier', 'diviser', 'décomposer'],
 	lycee: ['factoriser', 'développer', 'simplifier', 'dériver', 'limite', 'domaine', 'réciproque']
 };
 

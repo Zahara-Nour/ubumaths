@@ -1,0 +1,164 @@
+# Chantier `versions-fiches` — historique d'une fiche et déclinaisons pour le travail différencié
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-03, ouverture du chantier._
+
+- **État** : phase 0 **validée** par David le 2026-12-03 (« je valide ») avec les recos de Q1,
+  Q2, Q4 ; Q3 rouverte sur la **numérotation** d'une déclinaison à **moins** d'exercices (Q5).
+  Aucun code.
+- **Prochaine action** : réponse de David à Q5 ; puis ADR (complète l'ADR 0044, corrige son
+  « Écarté »), terme « déclinaison » dans CONTEXT.md, plan des PR.
+- **En attente de David** : Q5.
+- **Pièges en cours** : « version » a déjà un sens pour l'exercice (ADR 0044) ; `worksheets.version`
+  existe, vaut toujours 1, n'est lue par personne. Lignes de fiche citées ailleurs :
+  `worksheet_assignment_exercise_settings`, `worksheet_error_reports` (par `worksheet_exercise_id`).
+- **Worktree / branche** : aucun (phase 0, docs sur `main`).
+
+## Origine
+
+Demande de David le 2026-12-03, après lecture du chantier `versions-exercices` (ADR 0044) : celui-ci
+ne versionne que les **exercices**, alors que David voulait aussi des versions de **fiche** pour
+deux besoins. L'ADR 0044 avait écarté « des versions côte à côte pour des situations différentes »
+(« David veut un historique ») : cadrage incomplet, rouvert ici.
+
+1. **Historique** : une fiche distribuée sur papier doit rester identique en ligne pour cette classe,
+   pendant que David prépare une version corrigée (coquilles, reformulations, exercices ajoutés,
+   retirés, modifiés) pour la prochaine classe.
+2. **Travail différencié** : des déclinaisons de la même fiche pour des groupes d'élèves, qui
+   diffèrent par la **composition** (quels exercices), pas par l'exercice lui-même (le niveau de
+   guidage, choisi à l'affectation, le fait déjà). Exemple : plus d'exercices pour les élèves
+   autonomes « qui ont besoin d'être nourris ».
+
+## Décisions de David (2026-12-03)
+
+- **D1** Une coquille se corrige **sur place** dans la version distribuée : la référence en ligne
+  est la version corrigée. Seule une vraie retouche passe par « Nouvelle version » (même règle que
+  l'ADR 0044, point 3).
+- **D2** Une affectation en cours **peut passer** à une version plus récente de la fiche (avec
+  confirmation).
+- **D3** Les **groupes d'élèves** dans une classe : **autre chantier**. Ici, une déclinaison
+  s'affecte à une classe ou à des élèves nommés (`worksheet_assignment_students`, existe déjà).
+- **D4** Déclinaisons = **une seule fiche** (option B), pas des fiches sœurs : un tronc commun,
+  des exercices réservés à certaines déclinaisons, un historique commun.
+- **D5** Numérotation **commune** : les exercices réservés à une déclinaison vont dans une section
+  « Pour aller plus loin » à part ; les numéros du tronc commun sont les mêmes pour tous
+  (correction collective au tableau).
+- **D6** Le nom d'une déclinaison n'est **jamais visible par l'élève** (ni écran, ni PDF).
+- **D7** Total de points imprimé (évaluations) : **le total des exercices de la déclinaison**,
+  calculé ; un total fixé à la main pour la fiche reste prioritaire.
+
+## Phase 0 — comportements attendus (à valider)
+
+### A. Historique d'une fiche
+
+Nominal
+
+- A1. Toute fiche existante devient sa **v1** ; toute affectation existante pointe vers la v1. Rien
+  ne change à l'écran.
+- A2. « Nouvelle version » (avec une note facultative : « v2 : exercice 4 retiré après la 2de 3 »)
+  recopie la **dernière** version : sections, exercices et leur ordre, version de chaque exercice,
+  points, consignes, déclinaisons. On modifie la copie ; l'ancienne ne bouge pas.
+- A3. Une **affectation pointe vers une version** de la fiche. Les élèves de la 2de 3, affectés en
+  v1, voient la v1 (écran et PDF) même quand la v2 existe.
+- A4. Une nouvelle affectation prend la **dernière** version par défaut ; un menu en choisit une
+  autre (voir Q1).
+- A5. Corriger une coquille dans une version (titre, consigne, points, ordre…) la corrige **sur
+  place** pour toutes ses affectations (D1). Une coquille dans le **texte d'un exercice** se corrige
+  dans l'exercice, comme aujourd'hui (ADR 0044).
+- A6. Dans l'éditeur de fiche : un menu des versions (numéro, note, date, nombre d'affectations) ;
+  on édite la version choisie ; un bandeau dit quelles affectations l'utilisent.
+- A7. Dans la liste des affectations, chaque affectation dit sa version (« v1 · une version plus
+  récente existe (v2) ») avec « Passer à la v2 » ; confirmation : « N élèves verront la nouvelle
+  composition à leur prochaine ouverture » (D2).
+
+Limites
+
+- A8. Une fiche qui n'a jamais eu qu'une version n'affiche ni menu ni numéro (comme les exercices).
+- A9. Dupliquer une fiche donne une fiche neuve en v1, à partir de la version affichée.
+- A10. Passer une affectation de la v1 à la v2 quand un exercice de la v1 n'existe plus en v2 : ce
+  qui était attaché à cet exercice dans l'affectation (correction visible par exercice, signalements
+  d'erreur) reste lisible par le prof dans l'historique, mais l'élève ne voit plus l'exercice
+  (voir Q2).
+- A11. Une version utilisée par une affectation **ne se supprime pas** ; le refus nomme les
+  affectations. La seule version d'une fiche ne se supprime pas.
+- A12. La copie de l'élève (valeurs tirées, ordre mélangé) reste la même pour un exercice qui
+  existe dans les deux versions quand l'affectation change de version.
+
+Erreurs
+
+- A13. Choisir pour une affectation la version d'une autre fiche, ou une version supprimée → refus
+  (400).
+- A14. Seul l'auteur de la fiche crée, modifie, supprime une version ou change la version d'une
+  affectation.
+
+### B. Déclinaisons
+
+Nominal
+
+- B1. Une fiche sans déclinaison marche exactement comme aujourd'hui.
+- B2. « Ajouter une déclinaison » (nom choisi par le prof : « Autonomes », « Soutien »…) ; à la
+  création, elle contient tous les exercices.
+- B3. Chaque exercice est **dans toutes les déclinaisons** par défaut ; une pastille sur l'exercice
+  permet de le réserver à certaines (cases à cocher).
+- B4. Les exercices réservés à une partie des déclinaisons sont imprimés et affichés dans une
+  section **« Pour aller plus loin »** à la fin, numérotés à part ; le tronc commun garde ses
+  numéros (D5).
+- B5. Une affectation choisit **version puis déclinaison**, pour une classe ou des élèves nommés.
+  Deux affectations le même jour, une par déclinaison, c'est le cas normal.
+- B6. Aperçu, corrigé et PDF se font **par déclinaison** ; le prof choisit la déclinaison à
+  regarder.
+- B7. Les déclinaisons appartiennent à la fiche ; ce qu'elles contiennent appartient à chaque
+  version (une v2 peut ajouter un exercice aux seuls « Autonomes »).
+- B8. Total de points imprimé = total des exercices de la déclinaison, sauf total fixé à la main
+  (D7).
+
+Limites
+
+- B9. Le nom de la déclinaison n'apparaît **jamais** pour l'élève (D6) : ni titre, ni PDF, ni
+  adresse, ni réponse d'API.
+- B10. Un élève ne reçoit **que** les exercices de sa déclinaison : un élève « Soutien » ne peut pas
+  lire, même par l'API, les exercices réservés aux « Autonomes ».
+- B11. Supprimer une déclinaison utilisée par une affectation → refus, qui nomme les affectations.
+- B12. Un exercice décoché de toutes les déclinaisons → refus (« un exercice doit être dans au
+  moins une déclinaison ; retirez-le de la fiche »).
+- B13. Une affectation peut changer de déclinaison (même confirmation que A7).
+
+Erreurs
+
+- B14. Déclinaison d'une autre fiche → refus (400).
+- B15. Nom vide, ou déjà pris dans la fiche → refus avec message.
+
+## Questions ouvertes
+
+- **Q1** Pendant que tu prépares la v2, tu affectes la fiche demain à une autre classe : elle doit
+  prendre la v2 inachevée ? Reco : une version neuve est **en préparation** tant que tu ne l'as pas
+  marquée « prête » ; une affectation prend la dernière version **prête** par défaut.
+- **Q2** Affectation passée de v1 à v2 alors que des élèves avaient signalé une erreur sur un
+  exercice retiré en v2 : reco A10 (le prof garde le signalement, l'élève ne voit plus l'exercice).
+- **Q3** Une déclinaison peut-elle **changer l'ordre** des exercices du tronc commun ? Reco : non,
+  le tronc commun a un ordre unique (D5) ; seuls les exercices « Pour aller plus loin » diffèrent.
+- **Q4** Question d'accès (avant tout SQL) : **qui pourra lire quoi qu'il ne pouvait pas lire
+  avant ?** Reco : personne. Un élève lit la version et la déclinaison de **son** affectation et
+  rien d'autre ; aujourd'hui il lit toute la fiche, donc l'élève **perd** la lecture des exercices
+  des autres déclinaisons (B10), et rien d'autre ne change.
+
+## Validation (2026-12-03)
+
+David : « je valide ». Q1 (version « en préparation » / « prête »), Q2 (l'élève ne voit plus
+l'exercice retiré, le prof garde le signalement), Q4 (personne ne gagne de lecture, l'élève perd
+celle des autres déclinaisons) : recos retenues. Q3 : l'ordre du tronc commun est le même pour
+tous, mais David demande comment numéroter une évaluation dont une déclinaison a **moins**
+d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en plus**.
+
+- **Q5** Numérotation d'une déclinaison qui retire des exercices du tronc commun. Des numéros
+  communs laisseraient des trous (1, 2, 3, 5) qui disent à l'élève qu'il a une fiche réduite,
+  contre l'esprit de D6. Reco : **numérotation continue dans chaque déclinaison** (1 à N, tronc
+  commun d'abord, puis « Pour aller plus loin ») ; quand une déclinaison ne fait qu'ajouter, les
+  numéros du tronc commun restent ceux de tous (D5 tenu) ; le corrigé du prof donne la
+  correspondance (« Soutien 4 = Standard 5 ») pour la correction collective.
+
+## Découpage pressenti (à confirmer après la phase 0)
+
+PR 1 historique (base, reprise en v1, affectation → version, éditeur, passer à une autre version) ;
+PR 2 déclinaisons. Une ADR qui complète l'ADR 0044 et corrige son « Écarté ».

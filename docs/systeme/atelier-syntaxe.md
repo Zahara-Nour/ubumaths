@@ -50,6 +50,8 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 | domaine                         | `.domaine EXPR [pour VAR]`                                   | inchangé (un seul argument)                                          |
 | simplifier / factoriser         | `.commande EXPR [avec CONDITION \| dans ENSEMBLE]`           | `.simplifier (x^2-1)/(x+1) avec x ≠ -1`                              |
 | développer                      | `.développer EXPR [avec CONDITION \| dans ENSEMBLE]`         | `.développer (2x-1)(x+3)` · `.développer x(1/x-1) avec x ≠ 0`        |
+| diviser (K6 de la calculatrice) | `.diviser A par B` (A, B : calculs qui valent un entier)     | `.diviser 17 par 5` → `17 = 5 × 3 + 2`                               |
+| décomposer                      | `.décomposer N`                                              | `.décomposer 360` → `2³ × 3² × 5`                                    |
 
 - `[…]` = facultatif. Ordre des mots-clés libre (`en 1 ordre 3` accepté).
 - **Les noms d'objets dans les parties** (PR C4 de `registre-reference`, 2026-12-02) : c'est le

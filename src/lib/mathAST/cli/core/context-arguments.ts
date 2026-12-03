@@ -172,7 +172,9 @@ const PARAMETER_BLOCKED: ReadonlySet<string> = new Set([
  */
 const EXPRESSION_COMMANDS: ReadonlySet<string> = new Set([
 	'custom',
+	'decompose',
 	'diff',
+	'divide',
 	'domain',
 	'equiv',
 	'eval',
@@ -736,7 +738,7 @@ export function withContextArgument(
 		readonly onReals?: boolean;
 	}
 ): ContextArgument {
-	const unchanged: ContextArgument = {
+	const unchanged: Extract<ContextArgument, { reads: 'argument' }> = {
 		reads: 'argument',
 		text: typed,
 		typed: null,
@@ -787,6 +789,8 @@ export function withContextArgument(
 	}
 
 	if (command === 'limit') return limitArgument(typed, context);
+	// `.divide a par 3` (K6 du chantier calculatrice) : deux expressions, de part et d'autre de « par »
+	if (command === 'divide') return dividedArgument(typed, context, unchanged);
 
 	if (!isKeywordCommand(command)) {
 		const text = contextExpression(typed, context, !WRITING_COMMANDS.has(command));
@@ -956,4 +960,19 @@ export function withContextArgument(
 				: null,
 		letter: letter?.kind === 'single' ? letter.letter : null
 	};
+}
+
+/** Les deux nombres de `.divide`, les noms remplacés de part et d'autre de « par ». */
+function dividedArgument(
+	typed: string,
+	context: CalculationContext,
+	unchanged: Extract<ContextArgument, { reads: 'argument' }>
+): ContextArgument {
+	const parts = typed.split(/(\s+par\s+)/);
+	// Pas de « par », ou plusieurs : la commande dit elle-même la forme attendue
+	if (parts.length !== 3) return unchanged;
+	const dividend = contextExpression(parts[0], context);
+	const divisor = contextExpression(parts[2], context);
+	if (dividend === null || divisor === null) return { reads: 'unreadable' };
+	return { ...unchanged, text: `${dividend}${parts[1]}${divisor}` };
 }

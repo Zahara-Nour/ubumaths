@@ -356,3 +356,32 @@ describe('les commandes qui se lancent seules', () => {
 		}
 	});
 });
+
+// K6 du chantier calculatrice (Q-K6-4, 2026-12-03) : les deux commandes aussi dans l'Atelier
+describe('diviser et décomposer, dans l’Atelier', () => {
+	it('se traduisent vers le moteur', () => {
+		expect(resolveCommand('.diviser 17 par 5')).toBe('.divide 17 par 5');
+		expect(resolveCommand('.décomposer 360')).toBe('.decompose 360');
+		expect(resolveCommand('.decomposer 360')).toBe('.decompose 360');
+	});
+
+	it('sont dans la rubrique « calculer » de l’aide', () => {
+		const catalog = commandCatalog(new WebReplEngine());
+		const sections = ['diviser', 'décomposer'].map(
+			(french) => catalog.find((c) => c.french === french)?.section
+		);
+		expect(sections).toEqual(['calculer', 'calculer']);
+	});
+
+	it('répondent dans l’Atelier, une valeur de l’Atelier comprise', () => {
+		const atelier = new Atelier();
+		const session = { atelier, engine: new WebReplEngine() };
+		const divided = runInput(session, '.diviser 17 par 5');
+		expect(divided.kind === 'commande' && divided.latex).toBe('17 = 5 \\times 3 + 2');
+		expect(runInput(session, 'a = 360').kind).toBe('definition');
+		const decomposed = runInput(session, '.décomposer a');
+		expect(decomposed.kind === 'commande' && decomposed.latex).toBe(
+			'2^{3} \\times 3^{2} \\times 5'
+		);
+	});
+});

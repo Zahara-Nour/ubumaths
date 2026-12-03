@@ -37,7 +37,8 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     commande aussi (`simplifier ln(x)`). Après un
     refus, la ligne reste dans la saisie, à corriger ; le refus s'inscrit dans l'historique.
   - Commandes en mots (`PRESET_COMMANDS`) : factoriser, développer, simplifier dans les deux
-    préréglages ; dériver, limite, domaine, réciproque au lycée seulement. Les lettres d'un
+    préréglages ; diviser, décomposer au collège seulement (K6, plus bas) ; dériver, limite,
+    domaine, réciproque au lycée seulement. Les lettres d'un
     calcul passent aux deux (`3x + 2x` → `5x`, réponse du registre), sauf `e`, toujours le nombre
     d'Euler, refusé au collège.
   - `Ans` : la dernière réponse de calcul, entre parenthèses ; la pleine précision quand l'exacte
@@ -81,7 +82,8 @@ définition va à la mémoire, le reste au registre.
   fonction), ✕ l'efface avec ce qui le cite (`removeWithDependents`). « Tout effacer » ne touche
   pas aux noms.
 - **Gardés** (Q-K7-3) : page publique, dans l'état du préréglage, en lignes de texte
-  (`savedNamesOf`) relues par le même geste (`restoreNames`) — une ligne forgée, trop longue ou
+  (`savedNamesOf`, qui ne garde pas une ligne de plus de 500 caractères : la borne de Zod
+  ferait tomber toutes les autres) relues par le même geste (`restoreNames`) — une ligne forgée, trop longue ou
   refusée tombe, trop imbriquée aussi (`SecurityError` du parseur rattrapée : sinon la
   calculatrice ne s'ouvrait plus), puis ce qui n'est pas prêt. Une ligne tapée trop imbriquée
   est refusée (« Cette ligne ne se lit pas. ») au lieu de lever. Dans une question : le temps de la question, comme
@@ -95,8 +97,8 @@ définition va à la mémoire, le reste au registre.
   `NaturalField.press(action)`, qui insère comme une frappe (un opérateur finit le mot et sort d'un
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
-  - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` ; « ÷ reste » au collège
-    viendra avec K6) ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles
+  - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
+    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles
     (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines, lettres).
     Ni appui long, ni « 2nde ».
 - **Selon l'appareil** (`CalculsApp.svelte`, `matchMedia`) : au doigt (`pointer: coarse`), le
@@ -163,6 +165,22 @@ définition va à la mémoire, le reste au registre.
 - **Boutons flottants** marqués `data-sous-calculatrice` (signaler un bug, compagnon) : masqués
   tant qu'elle est ouverte (`body.calculatrice-ouverte`) ; « Signaler » du serveur de dev
   (`data-au-dessus-de-la-barre`) remonte au-dessus de la barre.
+
+## Division euclidienne et facteurs premiers (K6, collège)
+
+Deux commandes du registre, sans mémoire (`divide.command.ts`, `decompose.command.ts`, calcul
+dans `mathAST/eval/integer-arithmetic.ts`), aussi dans l'Atelier (rubrique « calculer »). Au
+lycée de la calculatrice : refusées (décision 13).
+
+- `diviser 17 par 5` → `17 = 5 × 3 + 2`, note « quotient 3, reste 2 » ; `décomposer 360` →
+  `2³ × 3² × 5` ; un nombre premier se rend lui-même avec « 17 est un nombre premier. » ;
+  `décomposer 1` → la phrase « 1 n'a pas de facteur premier. ». `Ans` ne change pas.
+- **Argument** (Q-K6-3) : tout calcul qui vaut un entier (`12 × 30`, `Ans`, `a` gardé) ;
+  `integer-argument.ts` calcule d'abord la valeur approchée, puis l'exacte (l'exacte de
+  `2^(10^9)` gèlerait). Les noms de part et d'autre de « par » : `dividedArgument`
+  (`context-arguments.ts`). Borne 10¹² comprise (un million de diviseurs essayés au plus).
+- Refus d'une phrase : diviser par 0, nombre non entier ou négatif, au-delà de 10¹², forme sans
+  « par ».
 
 ## Hasard (K4, collège)
 
