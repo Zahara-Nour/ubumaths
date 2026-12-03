@@ -7,6 +7,8 @@
  *   touche quand on le tape ;
  * - K2-N1 : au doigt, le clavier entier ; « Outils » insère et rend le clavier ;
  * - K2-L2 : tablette tournée → deux colonnes, la saisie reste ;
+ * - téléphone couché : clavier replié au départ, « Clavier » l'ouvre à la place
+ *   de l'historique, la saisie reste visible ; Entrée le replie (la réponse se voit) ;
  * - revue de Q11 : ↑ après un refus, Entrée répétée sur un refus.
  */
 
@@ -232,14 +234,17 @@ describe('le clavier de la calculatrice, à la souris', () => {
 describe('le clavier de la calculatrice, au doigt', () => {
 	let touch: FakeQuery;
 	let columns: FakeQuery;
+	let lying: FakeQuery;
 
 	beforeEach(() => {
 		localStorage.removeItem(CALCULATOR_STORAGE_KEY);
 		touch = new FakeQuery('(pointer: coarse)', true);
 		columns = new FakeQuery('deux colonnes', false);
+		lying = new FakeQuery('téléphone couché', false);
 		const real = window.matchMedia.bind(window);
 		vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => {
 			if (query === '(pointer: coarse)') return touch as unknown as MediaQueryList;
+			if (query.includes('max-height')) return lying as unknown as MediaQueryList;
 			if (query.includes('orientation: landscape')) return columns as unknown as MediaQueryList;
 			return real(query);
 		});
@@ -281,6 +286,78 @@ describe('le clavier de la calculatrice, au doigt', () => {
 		await vi.waitFor(() => expect(zone?.dataset.colonnes).toBe('1'));
 		expect(screen.container.querySelector('math-field')).toBe(field);
 		expect(flat(field.value)).toBe('7+');
+		await screen.unmount();
+	});
+
+	it('téléphone couché : clavier replié au départ, « Clavier » l’ouvre à la place de l’historique', async () => {
+		lying.matches = true;
+		const { screen, field } = await openCalculs('Lycée');
+		await userEvent.keyboard('2+3{Enter}');
+		const history = await waitFor(() =>
+			screen.container.querySelector<HTMLElement>('[aria-label="Historique des calculs"]')
+		);
+		// Au départ : saisie et historique seuls
+		expect(keyboard(screen)).toBeNull();
+		expect(history.checkVisibility()).toBe(true);
+
+		await userEvent.click(button(screen.container, 'Clavier'));
+		const board = await waitFor(() => keyboard(screen));
+		expect(board.dataset.mode).toBe('full');
+		// Le clavier prend la place de l'historique ; la saisie reste, le même champ
+		expect(history.checkVisibility()).toBe(false);
+		expect(screen.container.querySelector('math-field')).toBe(field);
+		expect(field.checkVisibility()).toBe(true);
+		await tap(screen, '7');
+		expect(flat(field.value)).toBe('7');
+
+		// ⌄ le replie : l'historique revient
+		await tap(screen, 'Cacher le clavier');
+		await waitFor(() => keyboard(screen) === null);
+		expect(history.checkVisibility()).toBe(true);
+		await screen.unmount();
+	});
+
+	it('téléphone couché : toucher la saisie n’ouvre pas le clavier (seul « Clavier »)', async () => {
+		lying.matches = true;
+		const { screen, field } = await openCalculs('Lycée');
+		// Ouvert au toucher, il remontait la saisie et le même toucher tapait une touche
+		field.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
+		await new Promise((resolve) => setTimeout(resolve, 100));
+		expect(keyboard(screen)).toBeNull();
+		await screen.unmount();
+	});
+
+	it('téléphone couché : après Entrée, le clavier se replie et la réponse se voit', async () => {
+		lying.matches = true;
+		const { screen } = await openCalculs('Lycée');
+		await userEvent.click(button(screen.container, 'Clavier'));
+		await waitFor(() => keyboard(screen));
+		await tap(screen, '7');
+		await tap(screen, 'Plus');
+		await tap(screen, '2');
+		await tap(screen, 'Calculer');
+		await waitFor(() => keyboard(screen) === null);
+		const history = await waitFor(() =>
+			screen.container.querySelector<HTMLElement>('[aria-label="Historique des calculs"]')
+		);
+		expect(history.checkVisibility()).toBe(true);
+		expect(history.textContent).toContain('9');
+		await screen.unmount();
+	});
+
+	it('téléphone tourné : couché, le clavier se replie ; debout, il revient', async () => {
+		const { screen, field } = await openCalculs('Lycée');
+		await waitFor(() => keyboard(screen));
+		await tap(screen, '7');
+
+		lying.set(true);
+		await waitFor(() => keyboard(screen) === null);
+		expect(screen.container.querySelector('math-field')).toBe(field);
+		expect(flat(field.value)).toBe('7');
+
+		lying.set(false);
+		await waitFor(() => keyboard(screen));
+		expect(flat(field.value)).toBe('7');
 		await screen.unmount();
 	});
 });

@@ -12,7 +12,10 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="flex h-[calc(100dvh-5rem)] min-h-[28rem] flex-col px-4 py-3">
+<!-- Écran bas (téléphone couché) : la calculatrice prend tout l'écran, sous l'en-tête du site -->
+<div
+	class="flex h-[calc(100dvh-5rem)] min-h-[28rem] flex-col px-4 py-3 [@media(max-height:500px)]:h-dvh [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:py-2"
+>
 	<h1 class="sr-only">Calculatrice</h1>
 	<Calculator />
 </div>

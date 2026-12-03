@@ -9,6 +9,9 @@
 	- `block` (ordinateur) : les 12 touches seules, chacune avec ce qu'on tape au
 	  clavier pour l'obtenir ; chiffres et opérations au clavier physique.
 
+	Téléphone couché (`wide`) : l'écran est bas, la barre fine et les 12 touches
+	à gauche, le pavé à droite ; quatre rangées de touches de 44 px de chaque côté.
+
 	« Outils » remplace les touches par une liste par familles ; toucher une
 	entrée l'insère et ramène le clavier. Les touches ne prennent pas le focus
 	(`pointerdown` empêché) : le curseur reste dans la saisie.
@@ -36,9 +39,11 @@
 		onhide?: () => void;
 		/** Le début de la barre fine (RAD / DEG, « Tout effacer ») */
 		barStart?: Snippet;
+		/** Téléphone couché : les 12 touches à gauche, le pavé à droite (mode `full`) */
+		wide?: boolean;
 	}
 
-	let { preset, commands, mode, onpress, onhide, barStart }: Props = $props();
+	let { preset, commands, mode, onpress, onhide, barStart, wide = false }: Props = $props();
 
 	// Constantes
 	const BAR_KEYS: readonly CalculatorKey[] = [
@@ -109,10 +114,51 @@
 	</button>
 {/snippet}
 
+{#snippet bar()}
+	<!-- Couché, la colonne est étroite : RAD / DEG et « Tout effacer » au-dessus des flèches -->
+	<div class="flex items-center gap-1.5 {wide ? 'flex-wrap justify-end' : ''}">
+		<span class={wide ? 'basis-full' : 'mr-auto'}>{@render barStart?.()}</span>
+		{#each BAR_KEYS as key (key.label)}
+			{@render keycap(key, 'h-11 w-12', false)}
+		{/each}
+		{#if onhide}
+			<button
+				type="button"
+				class="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+				aria-label="Cacher le clavier"
+				onpointerdown={keepFocus}
+				onclick={onhide}
+			>
+				<ChevronDown class="size-5" aria-hidden="true" />
+			</button>
+		{/if}
+	</div>
+{/snippet}
+
+{#snippet appKeys()}
+	<div
+		class="grid grid-cols-6 gap-x-1.5 gap-y-1"
+		role="group"
+		aria-label="Touches de l’application"
+	>
+		{#each block as key (key.label)}
+			{@render keycap(key, mode === 'full' ? 'h-11' : 'h-12', mode === 'block')}
+		{/each}
+	</div>
+{/snippet}
+
+{#snippet padKeys()}
+	<div class="grid grid-cols-6 gap-x-1.5 gap-y-1" role="group" aria-label="Pavé">
+		{#each pad as key (key.label)}
+			{@render keycap(key, 'h-11', false)}
+		{/each}
+	</div>
+{/snippet}
+
 <div
-	class="calc-keyboard flex flex-col gap-1 rounded-xl p-2 {mode === 'full'
+	class="calc-keyboard flex flex-col gap-1 rounded-xl {wide ? 'p-1.5' : 'p-2'} {mode === 'full'
 		? 'calc-keyboard-full'
-		: ''}"
+		: ''} {mode === 'full' && wide ? 'calc-keyboard-wide' : ''}"
 	role="group"
 	aria-label="Clavier de la calculatrice"
 	data-mode={mode}
@@ -161,41 +207,23 @@
 			{/each}
 		</div>
 	{:else}
-		{#if mode === 'full'}
-			<div class="flex items-center gap-1.5">
-				<span class="mr-auto">{@render barStart?.()}</span>
-				{#each BAR_KEYS as key (key.label)}
-					{@render keycap(key, 'h-11 w-12', false)}
-				{/each}
-				{#if onhide}
-					<button
-						type="button"
-						class="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-						aria-label="Cacher le clavier"
-						onpointerdown={keepFocus}
-						onclick={onhide}
-					>
-						<ChevronDown class="size-5" aria-hidden="true" />
-					</button>
-				{/if}
+		{#if mode === 'full' && wide}
+			<div class="grid grid-cols-2 items-start gap-3">
+				<div class="flex min-w-0 flex-col gap-1">
+					{@render bar()}
+					{@render appKeys()}
+				</div>
+				{@render padKeys()}
 			</div>
-		{/if}
-		<div
-			class="grid grid-cols-6 gap-x-1.5 gap-y-1"
-			role="group"
-			aria-label="Touches de l’application"
-		>
-			{#each block as key (key.label)}
-				{@render keycap(key, mode === 'full' ? 'h-11' : 'h-12', mode === 'block')}
-			{/each}
-		</div>
-		{#if mode === 'full'}
-			<div class="mx-1 h-px bg-border"></div>
-			<div class="grid grid-cols-6 gap-x-1.5 gap-y-1" role="group" aria-label="Pavé">
-				{#each pad as key (key.label)}
-					{@render keycap(key, 'h-11', false)}
-				{/each}
-			</div>
+		{:else}
+			{#if mode === 'full'}
+				{@render bar()}
+			{/if}
+			{@render appKeys()}
+			{#if mode === 'full'}
+				<div class="mx-1 h-px bg-border"></div>
+				{@render padKeys()}
+			{/if}
 		{/if}
 	{/if}
 </div>
@@ -227,5 +255,9 @@
 	/* Les Outils gardent la hauteur du clavier : la saisie ne saute pas */
 	.calc-keyboard-full .calc-tools {
 		height: 21rem;
+	}
+	/* Couché : quatre rangées de touches, moins la ligne « ‹ Clavier » */
+	.calc-keyboard-wide .calc-tools {
+		height: 8.75rem;
 	}
 </style>
