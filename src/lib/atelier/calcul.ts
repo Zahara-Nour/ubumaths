@@ -185,6 +185,7 @@ import {
 	refusedObjectIn,
 	withContextArgument
 } from '#lib/mathAST/cli/core/context-arguments.ts';
+import { listCitedRefusal } from '#lib/mathAST/cli/core/context-lists.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
 import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
@@ -1766,6 +1767,9 @@ function runEngineCommand(
 	// `.limite EXPR en POINT` : lue AVANT la substitution des noms — `en 0 à
 	// droite` n'est pas une expression, et `a` (une valeur) y est le mot `à`
 	if (known.name === 'limit') {
+		// `.limite x en L` : une liste n'est pas un point non plus (revue de C7a)
+		const list = listCitedRefusal(rawArgument, calculationContextOf(session.atelier.memory));
+		if (list !== null) return { kind: 'refus', message: list };
 		return limitCommand(
 			{ atelier: session.atelier, substitute, unreadable: UNREADABLE_COMMAND },
 			input,

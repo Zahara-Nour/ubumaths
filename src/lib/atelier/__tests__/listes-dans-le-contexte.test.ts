@@ -181,6 +181,16 @@ describe('une liste citée comme un nombre (C7-E3, Q-C7-2)', () => {
 		}
 	);
 
+	it('`.limite x en L` : une liste n’est pas un point non plus', () => {
+		expect(inAtelier({ L: '5' }, '.limite x en L')).toBe(LIST_REFUSED);
+		expect(inRegistry({ L: '5' }, '.limite x en L')).toBe(LIST_REFUSED);
+	});
+
+	it('une mise en forme LaTeX autour d’une liste n’est pas un calcul', () => {
+		expect(inRegistry(LISTS, '.stats L\\colon M')).toContain('ne sont pas des nombres valides');
+		expect(inRegistry(LISTS, '.stats \\mathrm{L}')).toContain('ne sont pas des nombres valides');
+	});
+
 	it('un autre nom qui commence par L, une unité entre crochets : pas la liste', () => {
 		expect(inRegistry(LISTS, 'L_2')).not.toMatch(/^REFUS/);
 		expect(inRegistry(LISTS, '3[L] + 2[L]')).not.toMatch(/^REFUS/);

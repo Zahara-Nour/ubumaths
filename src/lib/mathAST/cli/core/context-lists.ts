@@ -144,13 +144,16 @@ export function seriesWithLists(typed: string, context: CalculationContext): Ser
 		if (dropped > 0) note = droppedNote(dropped);
 	}
 
+	// Une mise en forme LaTeX autour d'une liste (`L\colon M`, `\mathrm{L}`) n'est pas un
+	// calcul : la commande dit elle-même que ce ne sont pas des nombres (revue de C7a)
+	const formatted = typed.includes('\\');
 	for (const [name, list] of lists) {
 		let refused = false;
 		text = text.replace(citations(name), (cited, offset: number, whole: string) => {
 			const alone =
 				ALONE_BEFORE.test(whole.slice(0, offset)) &&
 				ALONE_AFTER.test(whole.slice(offset + cited.length));
-			if (!alone) refused = true;
+			if (!alone && !formatted) refused = true;
 			return alone && list.values.length > 0 ? list.values.join(' ; ') : cited;
 		});
 		if (refused) return { ok: false, message: listCitedSentence(name) };
