@@ -2,16 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, plan de la PR 1 validé._
+_Mis à jour le 2026-12-03, PR 1a en cours._
 
-- **État** : phase 0 validée (Q1 à Q5), plan de la PR 1 validé (Q6 à Q8, § « Plan de la PR 1 ») ;
-  découpage en 3 PR : 1a socle invisible, 1b éditeur, 1c affectations. Aucun code.
-- **Prochaine action** : PR 1a dans `ubumaths-wt-versions-fiches` : tests rouges (reprise, élève en
-  v1 qui ne lit pas la v2, copie inchangée), migration, lectures et écritures filtrées par version.
+- **État** : PR 1a commencée : migration `20261203192014_versions_fiche_socle` et
+  `tests/integration/versions-fiche-socle.test.ts` (17 tests, rouges sans la migration, verts
+  avec) ; `database.ts` régénéré. Reste le code : lectures et écritures filtrées par version.
+- **Prochaine action** : `pnpm check:incremental` liste les écritures sans version ; puis les
+  lectures (49 endroits) et la copie de l'élève calculée sur `line_id`.
 - **En attente de David** : rien.
 - **Pièges en cours** : la copie de l'élève est calculée sur `worksheet_exercises.id` et la section :
-  passer à la référence fixe (`line_id`) sans changer une seule copie. « version » a déjà un sens
-  pour l'exercice (ADR 0044) ; `worksheets.version` (toujours 1, jamais lue) n'est pas ce mécanisme.
+  passer à `line_id` sans changer une seule copie (égal à l'id pour toute ligne d'avant). Le
+  rollback de la migration ne se joue que sans v2. Le total fixé à la main passe sur la version en
+  PR 1b, pas en 1a.
 - **Worktree / branche** : `ubumaths-wt-versions-fiches` · `feat/versions-fiches-socle`.
 
 ## Origine

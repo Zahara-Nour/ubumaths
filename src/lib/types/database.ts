@@ -13777,6 +13777,7 @@ export type Database = {
 					title: string | null;
 					updated_at: string;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				ComputedFields: never;
 				Insert: {
@@ -13796,6 +13797,7 @@ export type Database = {
 					title?: string | null;
 					updated_at?: string;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				Update: {
 					assigned_at?: string;
@@ -13814,6 +13816,7 @@ export type Database = {
 					title?: string | null;
 					updated_at?: string;
 					worksheet_id?: string;
+					worksheet_version_id?: string;
 				};
 				Relationships: [
 					{
@@ -13836,6 +13839,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignments_version_fkey';
+						columns: ['worksheet_id', 'worksheet_version_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_versions';
+						referencedColumns: ['worksheet_id', 'id'];
 					},
 					{
 						foreignKeyName: 'worksheet_assignments_worksheet_id_fkey';
@@ -13999,6 +14009,7 @@ export type Database = {
 					exercise_version_id: string;
 					id: string;
 					is_essential: boolean;
+					line_id: string;
 					points: number | null;
 					position: number;
 					section_id: string | null;
@@ -14008,6 +14019,7 @@ export type Database = {
 					variant_mode: string | null;
 					variation_index: number | null;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				ComputedFields: never;
 				Insert: {
@@ -14019,6 +14031,7 @@ export type Database = {
 					exercise_version_id: string;
 					id?: string;
 					is_essential?: boolean;
+					line_id: string;
 					points?: number | null;
 					position: number;
 					section_id?: string | null;
@@ -14028,6 +14041,7 @@ export type Database = {
 					variant_mode?: string | null;
 					variation_index?: number | null;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				Update: {
 					answer_frame_lines?: Json | null;
@@ -14038,6 +14052,7 @@ export type Database = {
 					exercise_version_id?: string;
 					id?: string;
 					is_essential?: boolean;
+					line_id?: string;
 					points?: number | null;
 					position?: number;
 					section_id?: string | null;
@@ -14047,6 +14062,7 @@ export type Database = {
 					variant_mode?: string | null;
 					variation_index?: number | null;
 					worksheet_id?: string;
+					worksheet_version_id?: string;
 				};
 				Relationships: [
 					{
@@ -14064,11 +14080,18 @@ export type Database = {
 						referencedColumns: ['exercise_id', 'id'];
 					},
 					{
-						foreignKeyName: 'worksheet_exercises_section_id_fkey';
-						columns: ['section_id'];
+						foreignKeyName: 'worksheet_exercises_section_in_version_fkey';
+						columns: ['worksheet_version_id', 'section_id'];
 						isOneToOne: false;
 						referencedRelation: 'worksheet_sections';
-						referencedColumns: ['id'];
+						referencedColumns: ['worksheet_version_id', 'id'];
+					},
+					{
+						foreignKeyName: 'worksheet_exercises_version_fkey';
+						columns: ['worksheet_id', 'worksheet_version_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_versions';
+						referencedColumns: ['worksheet_id', 'id'];
 					},
 					{
 						foreignKeyName: 'worksheet_exercises_worksheet_id_fkey';
@@ -14153,37 +14176,50 @@ export type Database = {
 					created_at: string;
 					id: string;
 					instructions: string | null;
+					line_id: string;
 					points_total: number | null;
 					position: number;
 					title: string;
 					translations: Json | null;
 					updated_at: string;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				ComputedFields: never;
 				Insert: {
 					created_at?: string;
 					id?: string;
 					instructions?: string | null;
+					line_id: string;
 					points_total?: number | null;
 					position: number;
 					title: string;
 					translations?: Json | null;
 					updated_at?: string;
 					worksheet_id: string;
+					worksheet_version_id: string;
 				};
 				Update: {
 					created_at?: string;
 					id?: string;
 					instructions?: string | null;
+					line_id?: string;
 					points_total?: number | null;
 					position?: number;
 					title?: string;
 					translations?: Json | null;
 					updated_at?: string;
 					worksheet_id?: string;
+					worksheet_version_id?: string;
 				};
 				Relationships: [
+					{
+						foreignKeyName: 'worksheet_sections_version_fkey';
+						columns: ['worksheet_id', 'worksheet_version_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_versions';
+						referencedColumns: ['worksheet_id', 'id'];
+					},
 					{
 						foreignKeyName: 'worksheet_sections_worksheet_id_fkey';
 						columns: ['worksheet_id'];
@@ -14311,6 +14347,45 @@ export type Database = {
 						columns: ['style_id'];
 						isOneToOne: false;
 						referencedRelation: 'worksheet_styles';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			worksheet_versions: {
+				Row: {
+					created_at: string;
+					id: string;
+					note: string | null;
+					number: number;
+					status: string;
+					updated_at: string;
+					worksheet_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					id?: string;
+					note?: string | null;
+					number: number;
+					status?: string;
+					updated_at?: string;
+					worksheet_id: string;
+				};
+				Update: {
+					created_at?: string;
+					id?: string;
+					note?: string | null;
+					number?: number;
+					status?: string;
+					updated_at?: string;
+					worksheet_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_versions_worksheet_id_fkey';
+						columns: ['worksheet_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheets';
 						referencedColumns: ['id'];
 					}
 				];
@@ -16412,6 +16487,7 @@ export type Database = {
 					isSetofReturn: true;
 				};
 			};
+			latest_ready_worksheet_version: { Args: { p_worksheet_id: string }; Returns: string };
 			leave_multiplayer_queue: { Args: Record<PropertyKey, never>; Returns: Json };
 			link_chapter_to_template: {
 				Args: { p_chapter_id: string; p_template_id: string };
@@ -16910,6 +16986,7 @@ export type Database = {
 				| { Args: { p_exercise_id: string }; Returns: boolean }
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
 			student_has_worksheet_access: { Args: { p_worksheet_id: string }; Returns: boolean };
+			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
 			submit_riddle_attempt: {
 				Args: {
 					p_is_correct?: boolean;
