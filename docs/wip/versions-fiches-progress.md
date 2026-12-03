@@ -167,6 +167,9 @@ d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en 
   numéro unique avec trous chez le groupe principal). Règle écrite dans l'ADR 0050 point 10 :
   la déclinaison principale fixe les numéros.
 
+- **D8 validée** (David, 2026-12-03, « je valide »), règle « un exercice en plus ne peut pas
+  être le premier de la fiche » comprise.
+
 ## Découpage pressenti (à confirmer après la phase 0)
 
 PR 1 historique (base, reprise en v1, affectation → version, éditeur, passer à une autre version) ;
