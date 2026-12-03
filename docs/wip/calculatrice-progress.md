@@ -5,7 +5,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phases 0 de K8 et de K11a validées._
+_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solutions rangées) annoncée._
 
 - **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
   « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
@@ -1335,3 +1335,7 @@ passer devant C10.
   des fractions de V190. Répondu : il faut aussi les racines à pleine précision, rangées (Q5,
   7 chiffres significatifs à la calculatrice), et `S ≈` touche le contrat de la décision 4
   (`parseStudentDomainPieces`) ; prévenir avant le merge.
+- **Suite** (2026-12-03) : contraintes ajoutées à la phase 0 de C10a (C10a-N4, à valider par
+  David) : `.résoudre` rendra ses solutions rangées dans l'ordre (exacte si elle existe, approchée
+  à pleine précision, drapeau « exacte ») ; un test vérifiera `parseStudentDomainPieces` sur
+  `S ≈`. Forme exacte du champ donnée avant le merge.
