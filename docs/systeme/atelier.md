@@ -1935,7 +1935,8 @@ notation scientifique au-delà (2⁶⁴ ≈ 1,8447 × 10¹⁹) ; rien pour un no
 expression littérale, une grandeur (le moteur la calcule par une autre branche). Le moteur fournit `approximateLatex` (mode exact) ou
 `exactLatex` (mode décimal) pour un calcul, et `approximateLatex` pour `.solve`, intervalle compris
 (`S ≈ {−1,4142 ; 1,4142}` ; rien pour une famille périodique, une inéquation, un seuil en ln qui dit
-déjà sa valeur approchée). Quand les ÉTAPES donnent la réponse, le bouton approche leurs solutions
+déjà sa valeur approchée, ni quand la réponse est elle-même approchée : `x³ − 3x + 1 = 0` →
+`S ≈ {−1,8794 ; 0,3473 ; 1,5321}`, V190, PR C10a). Quand les ÉTAPES donnent la réponse, le bouton approche leurs solutions
 (`SolvedSteps.approximate`), dans leur ordre et leur forme — pas celles du moteur, triées. Mêmes
 boutons sur l'image d'un nombre et « Résoudre f(x) = 0 » des cartes.
 `.mode décimal` suit la même règle (2026-10-11) : 4 décimales, `≈` à l'écran comme dans le texte
