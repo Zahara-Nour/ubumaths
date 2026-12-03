@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phase 0 de K8 écrite._
+_Mis à jour le 2026-12-03, après la phase 0 de C10 (`registre-reference`)._
 
-- **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite, sonde faite : § « K8 — phase 0 »
-  en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
-- **Prochaine action** : Q-K8-2 tranchée (b) : une seule porte, le registre (§ « Q-K8-2
-  tranchée » en bas). K8 attend que le registre réponde aux questions du dessin (travail de
-  `registre-reference` : sonde validée par David, puis phase 0 qui complète l'ADR 0049 ; § « C8b mergée » en bas). Restent Q-K8-1, 3, 4, 5.
-- **C8 de `registre-reference`** : C8a (#3633) et C8b (#3634, lois) mergées, forme des champs aux § « Message de `registre-reference` » en bas ; réponse RANGÉE à côté du texte pour
-  `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
-  tableaux de valeurs les attendent.
-- **En attente de David** : Q-K8-1, 3, 4, 5 ; phase 0 « registre pour le dessin » (avec `registre-reference`).
+- **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite (§ « K8 — phase 0 ») ; Q-K8-2
+  tranchée (b), devenue « une seule réponse par question » (ADR 0049, complément du 2026-12-03).
+- **Prochaine action** : **K8 attend C10b** (questions du dessin au registre, points rangés).
+  Ordre de `registre-reference` : C10a (V189, V190), C10b, C10c (grille), C8c (`.tabuler`), C9.
+  À la merge de C10b : reprendre la phase 0 de K8 avec la forme des points rangés.
+- **Déjà au registre** : C8a (#3633, stats, ajustement) et C8b (#3634, lois) — forme des champs
+  aux § « Message de `registre-reference` » en bas. K11 possible (prévisions manquent, V188) ;
+  K12 et les tableaux de valeurs attendent C8c.
+- **En attente de David** : Q-K8-1, 3, 4, 5 (reco (a) partout) ; K11 maintenant ou attendre.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
