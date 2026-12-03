@@ -2,19 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3636._
+_Mis à jour le 2026-12-03, début de la 1b._
 
-- **État** : PR 1a mergée (#3636) et migration `20261203192014_versions_fiche_socle` jouée en prod
-  (54 fiches, chacune une v1 prête ; aucune ligne ni affectation sans version). Rien de visible tant
-  que le code n'est pas mis en prod (`deploy:prod`, sur demande de David seulement) : la base pose les
-  valeurs par défaut, l'ancien code continue de marcher.
-- **Prochaine action** : PR 1b, l'éditeur (nouvelle version, note, prête, menu, bandeau,
-  suppression, duplication de la version affichée) ; commencer par les points « Reporté de la 1a »
-  marqués 1b. Nouveau worktree depuis `origin/main`.
+- **État** : PR 1b (éditeur) en cours, plan ci-dessous (« Plan de la PR 1b »), validé par David
+  (« je te suis » aux trois recos). 1a mergée (#3636) et migrée en prod, pas encore livrée.
+- **Prochaine action** : étape 1 (gardes, tests rouges), puis migration, API, éditeur.
 - **En attente de David** : rien.
-- **Pièges en cours** : le rollback ne se joue que sans v2 ; PATCH/DELETE de ligne et de section
-  acceptent encore une ligne de n'importe quelle version (à fermer AVANT de permettre une v2).
-- **Worktree / branche** : aucun (1a retiré).
+- **Pièges en cours** : le rollback de la 1a ne se joue que sans v2 ; tant que la 1b n'est pas
+  livrée, aucune v2 ne peut exister.
+- **Worktree / branche** : `../ubumaths-wt-versions-fiches-editeur` · `feat/versions-fiches-editeur`.
 
 ## Origine
 
@@ -228,3 +224,36 @@ Latents tant qu'aucune v2 n'existe (seule la 1b en crée) :
   changement de version d'une affectation.
 - **Hors chantier, défaut antérieur** — la policy « Teachers can create assignments » ne vérifie pas
   que la fiche est à l'appelant (migration à part : `exists(… w.created_by = auth.uid() or is_admin())`).
+
+## Plan de la PR 1b (2026-12-03)
+
+Questions posées à David, réponse « je te suis » aux trois recos :
+
+- **Q9 (accès)** : personne ne gagne de lecture. Le total fixé à la main passe de la fiche à la
+  version (Q6) ; l'élève lit celui de la version de SON affectation, par une fonction qui vérifie
+  l'affectation ; les versions (note comprise) restent illisibles pour lui.
+- **Q10** : une seule version en préparation à la fois ; « Nouvelle version » est refusée tant que
+  la dernière est en préparation (« La v3 est encore en préparation »).
+- **Q11** : une version prête peut redevenir « en préparation » tant qu'aucune affectation ne
+  l'utilise.
+
+Conséquence de Q1 (relevée en codant, à dire à David) : aujourd'hui seul un **brouillon** se
+modifie. Une version **en préparation** se modifie même quand la fiche est publiée (sinon on ne
+pourrait plus affecter la v1 pendant la préparation de la v2) ; une version prête suit la règle
+d'avant (brouillon seulement).
+
+Étapes :
+
+1. **Gardes** (tests rouges d'abord) : chaque écriture de l'éditeur vise la version affichée
+   (`?version=<id>`, sinon la dernière) ; une ligne ou une section d'une autre version → 404 ;
+   compte d'exercices de la liste des fiches et affectations des versions d'exercice comptés par
+   version ; `display-number` distingue « aucune version prête » d'une panne.
+2. **Migration** : `worksheet_versions.total_points` (recopié de la fiche) ;
+   `create_worksheet_version` (recopie de la dernière, références fixes gardées, refus si la
+   dernière est en préparation) ; suppression refusée si un signalement cite une ligne de la
+   version ; retour « en préparation » refusé si une affectation l'utilise ; total lu par la
+   version dans les liens de partage et pour l'élève.
+3. **API** `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
+   état, DELETE), sur le modèle de `/api/exercises/[id]/versions`.
+4. **Éditeur** : menu (à partir de deux versions), bandeau, boutons ; `?version=N` dans l'adresse ;
+   duplication de la version affichée.
