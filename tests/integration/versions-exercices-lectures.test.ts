@@ -228,7 +228,13 @@ describe('dans la fiche restée en v1', () => {
 			worksheet: {
 				exercises: { exercise_version_id?: string; exercise: { variations: Variation[] } }[];
 			};
-		}>(await getWorksheet({ locals: teacherLocals, params: { id: worksheetId } } as never));
+		}>(
+			await getWorksheet({
+				locals: teacherLocals,
+				params: { id: worksheetId },
+				url: new URL('http://localhost/test')
+			} as never)
+		);
 		expect(body.worksheet.exercises).toHaveLength(1);
 		expect(body.worksheet.exercises[0].exercise.variations).toEqual(V1);
 		expect(body.worksheet.exercises[0].exercise_version_id).toBe(v1Id);
@@ -236,7 +242,11 @@ describe('dans la fiche restée en v1', () => {
 
 	it('lignes de la fiche (GET /api/worksheets/[id]/exercises) : v1', async () => {
 		const body = await json<{ exercises: { exercise: { variations: Variation[] } }[] }>(
-			await getWorksheetLines({ locals: teacherLocals, params: { id: worksheetId } } as never)
+			await getWorksheetLines({
+				locals: teacherLocals,
+				params: { id: worksheetId },
+				url: new URL('http://localhost/test')
+			} as never)
 		);
 		expect(body.exercises[0].exercise.variations).toEqual(V1);
 	});
@@ -339,6 +349,7 @@ describe('dans la fiche restée en v1', () => {
 			await duplicateWorksheet({
 				locals: teacherLocals,
 				params: { id: worksheetId },
+				url: new URL('http://localhost/test'),
 				request: jsonRequest({})
 			} as never)
 		);
@@ -379,6 +390,7 @@ describe('hors fiche : la dernière version', () => {
 		const response = await addWorksheetLine({
 			locals: teacherLocals,
 			params: { id: draft.id },
+			url: new URL('http://localhost/test'),
 			request: jsonRequest({ exercise_id: exerciseId, position: 1 })
 		} as never);
 		expect(response.status).toBeLessThan(300);

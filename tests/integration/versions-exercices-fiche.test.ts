@@ -90,6 +90,7 @@ function setVersion(locals: App.Locals, wsId: string, line: string, versionId: s
 		setLineVersionRoute({
 			locals,
 			params: { id: wsId, exerciseId: line },
+			url: new URL('http://localhost/test'),
 			request: new Request('http://localhost/test', {
 				method: 'PUT',
 				headers: { 'content-type': 'application/json' },

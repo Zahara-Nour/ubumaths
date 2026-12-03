@@ -118,7 +118,8 @@ describe('supprimer une section : ses exercices passent dans « Sans section »'
 	it('supprime la section et range ses exercices APRÈS ceux déjà hors section', async () => {
 		const response = await deleteSection({
 			locals,
-			params: { id: worksheetId, sectionId }
+			params: { id: worksheetId, sectionId },
+			url: new URL('http://localhost/test')
 		} as never);
 		expect(response.status).toBe(200);
 

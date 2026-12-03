@@ -467,7 +467,12 @@ describe('route PUT puis GET /api/worksheets/[id]', () => {
 			body: JSON.stringify(body)
 		});
 		try {
-			const response = await PUT({ locals: locals(), params: { id }, request } as never);
+			const response = await PUT({
+				locals: locals(),
+				params: { id },
+				url: new URL('http://localhost/test'),
+				request
+			} as never);
 			return { status: response.status, json: await response.json() };
 		} catch (cause) {
 			if (isHttpError(cause)) return { status: cause.status, json: cause.body };
@@ -490,7 +495,11 @@ describe('route PUT puis GET /api/worksheets/[id]', () => {
 			}
 		});
 
-		const response = await GET({ locals: locals(), params: { id } } as never);
+		const response = await GET({
+			locals: locals(),
+			params: { id },
+			url: new URL('http://localhost/test')
+		} as never);
 		const { worksheet: read } = (await response.json()) as { worksheet: Record<string, unknown> };
 		expect(read).toMatchObject({
 			category: 'technical_practice',
