@@ -12,9 +12,9 @@ _Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solution
   Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
 - **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
   questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
-  effectifs cumulés (« C8a bis » proposée après C10a, à trancher par David). Dès l'un livré : worktree `calculatrice-k8` ou
+  effectifs cumulés : **C8a bis**, juste après C10a (ordre validé par David). Dès l'un livré : worktree `calculatrice-k8` ou
   `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
-- **Ordre de `registre-reference`** : C10a (V189, V190), C10b, C10c (grille), C8c, C9.
+- **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
 - **En attente de David** : rien.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
@@ -1339,3 +1339,7 @@ passer devant C10.
   David) : `.résoudre` rendra ses solutions rangées dans l'ordre (exacte si elle existe, approchée
   à pleine précision, drapeau « exacte ») ; un test vérifiera `parseStudentDomainPieces` sur
   `S ≈`. Forme exacte du champ donnée avant le merge.
+- **Ordre validé par David** (message de `registre-reference`, 2026-12-03) : C10a (validée :
+  `S ≈ {…}` à 4 décimales + solutions rangées à pleine précision), puis **C8a bis** (`.stats` :
+  exactitude et valeur pleine par grandeur, tableau valeur / effectif / fréquence / effectif
+  cumulé → K11a), puis C10b (→ K8), C10c, C8c, C9. V188 pour K11b. Prévenu avant chaque merge.
