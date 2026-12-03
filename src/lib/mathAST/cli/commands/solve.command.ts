@@ -29,6 +29,8 @@ import {
 	solutionsApproximationLatex,
 	periodicSolutionsText,
 	inequalitySolutionLatex,
+	approximateInequalitySet,
+	solutionQuantities,
 	inequalityThresholdText,
 	logarithmicExactLatex,
 	logarithmicBounds,
@@ -654,10 +656,10 @@ function extractQuadraticCoeffsForDisplay(
 
 		if (degree === 2) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 2);
-			aStr = aStr === '0' ? coeff : `${aStr}+${coeff}`;
+			aStr = aStr === '0' ? coeff : `${aStr}+(${coeff})`;
 		} else if (degree === 1) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 1);
-			bStr = bStr === '0' ? coeff : `${bStr}+${coeff}`;
+			bStr = bStr === '0' ? coeff : `${bStr}+(${coeff})`;
 		} else if (getVariables(signedTerm).has(variable)) {
 			// Terme en x de forme non reconnue (`(x^2-3x)`) : le compter dans c
 			// affichait a = 0, b = 0, c = (x^2-3x). Pas d'étapes plutôt que des
@@ -665,11 +667,13 @@ function extractQuadraticCoeffsForDisplay(
 			return null;
 		} else {
 			const termStr = toCustom(signedTerm);
-			cStr = cStr === '0' ? termStr : `${cStr}+${termStr}`;
+			cStr = cStr === '0' ? termStr : `${cStr}+(${termStr})`;
 		}
 	}
 
-	// Simplify coefficient strings
+	// Simplify coefficient strings. Chaque terme ajouté entre parenthèses : `1+-3`
+	// (x² − 4x + 1 = 3) ne se relit pas, l'exception devenait « Écriture non
+	// reconnue » (V189)
 	aStr = toCustom(evalSimplify(parse(aStr).ast!));
 	bStr = toCustom(evalSimplify(parse(bStr).ast!));
 	cStr = toCustom(evalSimplify(parse(cStr).ast!));
@@ -1268,10 +1272,17 @@ export class SolveCommand extends BaseCommand {
 			const latex = solutionsLatex(result, writing);
 			// Leurs valeurs approchées, pour le bouton ≈ de l'atelier
 			const approximateLatex = latex === null ? null : solutionsApproximationLatex(result);
+			// Les solutions rangées, à pleine précision (C10a-N4)
+			const quantities = latex === null ? null : solutionQuantities(result);
 			return this.withHint(
 				latex === null
 					? formatted
-					: { ...formatted, latex, ...(approximateLatex !== null && { approximateLatex }) },
+					: {
+							...formatted,
+							latex,
+							...(approximateLatex !== null && { approximateLatex }),
+							...(quantities !== null && { quantities })
+						},
 				hint
 			);
 		} catch (err) {
@@ -1346,6 +1357,16 @@ export class SolveCommand extends BaseCommand {
 		try {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
+			// Une borne seulement approchée : l'ensemble en valeurs décimales (V190)
+			const approximate = approximateInequalitySet(
+				result.solution,
+				result.signTable?.zeros ?? [],
+				variable,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const latex = inequalitySolutionLatex(result.solution, variable, writing);
 			if (latex === null) return unsolved;
 			// Un seuil en ln (`0.8^n < 0.1`) : `n > ln(0.1)/ln(0.8) ≈ 10.32`, comme le LaTeX

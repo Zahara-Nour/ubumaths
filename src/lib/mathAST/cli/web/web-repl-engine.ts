@@ -2072,6 +2072,7 @@ export class WebReplEngine {
 			note?: string;
 			onRanks?: true;
 			steps?: readonly RenderedStep[];
+			quantities?: readonly AnswerQuantity[];
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -2105,7 +2106,8 @@ export class WebReplEngine {
 			...(cmdResult.underCondition !== undefined && { underCondition: cmdResult.underCondition }),
 			...(cmdResult.restriction !== undefined && { restriction: cmdResult.restriction }),
 			...(cmdResult.note !== undefined && { note: cmdResult.note }),
-			...(cmdResult.steps !== undefined && { steps: cmdResult.steps })
+			...(cmdResult.steps !== undefined && { steps: cmdResult.steps }),
+			...(cmdResult.quantities !== undefined && { quantities: cmdResult.quantities })
 		};
 	}
 

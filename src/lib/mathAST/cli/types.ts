@@ -9,6 +9,7 @@ import type { MathNode } from '../types';
 import type { RenderedStep } from '../common/step-renderer-base';
 import type { EvalState } from './core/eval-state';
 import type { UnderCondition } from '../pedagogical-simplify/under-condition';
+import type { AnswerQuantity } from './web/types';
 
 // =============================================================================
 // Input/Output Formats
@@ -172,6 +173,12 @@ export interface CommandResult {
 
 	/** La réponse (ou le refus) porte sur les rangs entiers d'une suite, pas sur ℝ. */
 	readonly onRanks?: true;
+
+	/**
+	 * `.solve` : les solutions rangées, dans l'ordre (`solution1`, `solution2`…),
+	 * à pleine précision (C10a-N4, PR C10a de `registre-reference`).
+	 */
+	readonly quantities?: readonly AnswerQuantity[];
 }
 
 // =============================================================================
