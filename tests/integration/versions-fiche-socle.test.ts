@@ -75,6 +75,8 @@ let profId: string;
 let prof: SupabaseClient;
 let eleveA: SupabaseClient;
 let eleveB: SupabaseClient;
+/** Ancien membre de la classe A (adhésion archivée) : relit ce qui lui a été distribué */
+let ancienA: SupabaseClient;
 let visiteur: SupabaseClient;
 
 let ficheId: string;
@@ -213,6 +215,22 @@ beforeAll(async () => {
 
 	const classeA = ((await TestData.class().create()) as { id: string }).id;
 	const classeB = ((await TestData.class().create()) as { id: string }).id;
+	const sAncien = await TestData.profile().withRole('student').create();
+	// L'ancien membre relit dans l'année de la classe : une année en cours pour la classe A
+	const ecole = (
+		await un<{ id: string }>(
+			`insert into public.schools (name, city, country) values ($1, 'Ville ZZ', 'France') returning id`,
+			[`École ${RUN}`]
+		)
+	).id;
+	const annee = (
+		await un<{ id: string }>(
+			`insert into public.school_years (school_id, name, start_date, end_date, is_active)
+			 values ($1, $2, current_date - 30, current_date + 300, true) returning id`,
+			[ecole, `Année ${RUN}`]
+		)
+	).id;
+	await sql('update public.classes set school_year_id = $1 where id = $2', [annee, classeA]);
 	await sql('insert into public.class_members (class_id, student_id) values ($1, $2), ($3, $4)', [
 		classeA,
 		sA.id,
@@ -308,6 +326,14 @@ beforeAll(async () => {
 		[affectationB, classeB]
 	);
 
+	// Départ APRÈS la distribution (`trg_class_members_left_at` le date à l'écriture) : l'ancien
+	// membre relit ce qu'il a reçu pendant qu'il était dans la classe
+	await sql(
+		`insert into public.class_members (class_id, student_id, status, joined_at)
+		 values ($1, $2, 'archived', now() - interval '10 days')`,
+		[classeA, sAncien.id]
+	);
+
 	autreFicheId = (
 		await un<{ id: string }>(
 			`insert into public.worksheets (title, type, status, created_by)
@@ -337,11 +363,18 @@ beforeAll(async () => {
 	prof = await connecte(p.email);
 	eleveA = await connecte(sA.email);
 	eleveB = await connecte(sB.email);
+	ancienA = await connecte(sAncien.email);
 });
 
 afterAll(async () => {
 	await sql('delete from public.worksheets where created_by = $1', [profId]);
 	await sql('delete from public.exercises where created_by = $1', [profId]);
+	await sql(
+		'update public.classes set school_year_id = null where school_year_id in (select id from public.school_years where name = $1)',
+		[`Année ${RUN}`]
+	);
+	await sql('delete from public.school_years where name = $1', [`Année ${RUN}`]);
+	await sql('delete from public.schools where name = $1', [`École ${RUN}`]);
 	await cleanupAllTestData();
 });
 
@@ -622,6 +655,12 @@ describe('accès (Q4) : l’élève ne lit que la version de son affectation', (
 		expect(await idsLus(eleveB, 'exercises', [exoCommun, exoV2Seul])).toEqual(
 			[exoCommun, exoV2Seul].sort()
 		);
+	});
+
+	it('ancien membre de la classe A : relit la ligne de la v1, rien de la v2', async () => {
+		expect(await idsLus(ancienA, 'worksheet_exercises', toutesLignes())).toEqual([ligneV1]);
+		expect(await idsLus(ancienA, 'worksheet_sections', toutesSections())).toEqual([sectionV1]);
+		expect(await idsLus(ancienA, 'worksheet_versions', [v1, v2])).toEqual([]);
 	});
 
 	it('aucun élève ne lit une version (la note peut nommer une classe), ni anon', async () => {
