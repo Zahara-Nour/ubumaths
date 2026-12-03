@@ -5951,3 +5951,8 @@ par `executeTyped` et `runInput` (tests jetables supprimés).
   effectif / fréquence / effectif cumulé. (a) une petite PR **C8a bis**, juste après C10a, avant
   C10b ; (b) dans C8c, après C10 ; (c) dans C10a. Reco (a) : petit, indépendant, et K11a attend ;
   C10a reste centrée sur `.résoudre`. V188 reste pour plus tard (K11b), comme demandé.
+
+**Phase 0 de C10a validée le 2026-12-03 (« je te suis ») — NE PAS reposer** : Q-C10a-1 (a)
+`S ≈ {…}` à 4 décimales, solutions rangées à pleine précision à côté (C10a-N4) ; Q-C10a-2 (a)
+PR **C8a bis** (`.stats` : exactitude et valeur pleine par grandeur, tableau valeur / effectif /
+fréquence / effectif cumulé) juste après C10a, avant C10b. V188 reste pour K11b.
