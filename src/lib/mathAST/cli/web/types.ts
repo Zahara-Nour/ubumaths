@@ -18,6 +18,25 @@ import type { UnderCondition } from '../../pedagogical-simplify/under-condition'
  *
  * Contains the plain text output, with the AST and LaTeX for display.
  */
+/**
+ * Une grandeur d'une réponse, rangée À CÔTÉ du texte (Q-C8-6, David, 2026-12-03) :
+ * l'outil qui copie une valeur (la calculatrice) la lit ici, sans redécouper `output`.
+ */
+export interface AnswerQuantity {
+	/** Son nom stable : `mean`, `median`, `slope`, `correlation`… */
+	readonly id: string;
+	/** Son nom dans `output` : « Moyenne », « Coefficient directeur a ». */
+	readonly label: string;
+	/** Sa valeur, sans arrondi. */
+	readonly value: number;
+	/** Son écriture dans `output`, arrondie comme lui (`2.29`), sans `=` ni `≈`. */
+	readonly text: string;
+	/** `true` : `text` est la valeur exacte (`=`) ; `false` : un arrondi (`≈`). */
+	readonly exact: boolean;
+	/** Sa valeur exacte en fraction (`5/2`, `-2/3`, `3`), quand le calcul est exact. */
+	readonly fraction?: string;
+}
+
 export interface ReplExecutionResult {
 	/** Whether execution succeeded */
 	readonly success: boolean;
@@ -155,6 +174,14 @@ export interface ReplExecutionResult {
 	/** `true` : `fullDecimal` est la valeur exacte (`=`) ; `false` : un arrondi (`≈`). Avec `fullDecimal`. */
 	readonly fullDecimalExact?: boolean;
 
+	/**
+	 * Les grandeurs de la réponse, rangées (PR C8a) : les indicateurs de `.stats`
+	 * (`count`, `mean`, `median`, `q1`, `q3`, `iqr`, `d1`, `d9`, `min`, `max`,
+	 * `range`, `variance`, `deviation`), la droite de `.linreg` (`slope`,
+	 * `intercept`, `meanX`, `meanY`, `correlation` — celles de la droite en z ou
+	 * en t avec un changement de variable). `output` ne change pas.
+	 */
+	readonly quantities?: readonly AnswerQuantity[];
 	/** Error details if execution failed */
 	readonly error?: {
 		readonly code: string;

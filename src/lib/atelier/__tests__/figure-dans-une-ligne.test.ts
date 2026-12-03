@@ -367,10 +367,9 @@ describe('dans une commande, une mesure vaut sa valeur (Q-C7-1 (a), C7-L4)', () 
 		);
 	});
 
-	it('une commande de séries ne lit pas de mesure (C8)', () => {
-		// Lue, la mesure donnerait la série 5 ; 3, de moyenne 4
-		expect(command('.stats AC ; 3')).toMatch(/^Erreur/);
-		expect(command('.stats AC ; 3')).not.toContain('Moyenne');
+	it('une commande de séries lit une mesure (Q-C8-1, PR C8a)', () => {
+		// AC = 5 : la série 5 ; 3, de moyenne 4
+		expect(command('.stats AC ; 3')).toContain('Moyenne = 4');
 	});
 
 	it.each([

@@ -23,7 +23,7 @@ import { readCommandArguments } from '../core/variable-argument';
 import { readTyped, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
-import type { ReplExecutionResult, WebFunctionInfo } from './types';
+import type { AnswerQuantity, ReplExecutionResult, WebFunctionInfo } from './types';
 import {
 	toCustom,
 	getVariables,
@@ -48,8 +48,8 @@ import {
 import { displayUnitsInLatex } from '../../units/display';
 import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
 import { boolean, relation } from '../../factory';
-import { summarizeList, summarizeTable } from '../../../statistics/describe';
-import { formatSummary } from '../../../statistics/format';
+import { summarizeList, summarizeTable, type Summary } from '../../../statistics/describe';
+import { formatApproxValue, formatStatNumber, formatSummary } from '../../../statistics/format';
 import {
 	bivariateFit,
 	invalidValueReason,
@@ -139,6 +139,7 @@ import { tidy } from '../../tidy';
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { seriesWithLists } from '../core/context-lists';
+import { seriesWithValues, type ItemValue } from '../core/series-values';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
@@ -916,10 +917,15 @@ export class WebReplEngine {
 					? { ok: true as const, text: args, note: null }
 					: seriesWithLists(args, this.context);
 			if (!series.ok) return refusedResult(series.message);
+			// Ce qui a une valeur compte (`.stats a ; 3`, `en x = a`) — PR C8a
+			const valued = seriesWithValues(cmdName, series.text, (item) =>
+				this.seriesItemValue(item, cmdName === 'linreg')
+			);
+			if (!valued.ok) return refusedResult(valued.message);
 			const result =
 				cmdName === 'stats'
-					? this.executeStatsCommand(series.text)
-					: this.executeLinregCommand(series.text);
+					? this.executeStatsCommand(valued.text)
+					: this.executeLinregCommand(valued.text);
 			if (series.note === null || !result.success) return result;
 			// La note sous la réponse, sauf pour l'outil qui l'affiche à part (`argumentRead`)
 			return {
@@ -2177,8 +2183,48 @@ export class WebReplEngine {
 		const lines = formatSummary(summarized.value, 'internal');
 		return {
 			success: true,
-			output: lines.join('\n')
+			output: lines.join('\n'),
+			quantities: summaryQuantities(summarized.value)
 		};
+	}
+
+	/**
+	 * La valeur d'un élément de série qui n'est pas un nombre écrit (PR C8a) : la
+	 * ligne de calcul qu'il ferait, tapé seul, à pleine précision — `a`, `2a`,
+	 * `f(2)`, `sqrt(2)`. Rien n'en reste : ni dernière expression, ni grandeur.
+	 */
+	private seriesItemValue(item: string, exactFraction: boolean): ItemValue {
+		const NAME = /^[A-Za-z](?:_\d+)?$/;
+		// Une affectation rangerait un nom dans le sac : ce n'est pas une valeur
+		if (item.includes('<-') || item.includes('=')) return { valued: false, unvalued: false };
+		const kept = {
+			lastAst: this.lastAst,
+			lastQuantity: this.lastQuantity,
+			lastWritten: this.lastWritten,
+			contextCalls: this.contextCalls,
+			fullPrecision: this.fullPrecision
+		};
+		let result: ReplExecutionResult;
+		try {
+			this.fullPrecision = true;
+			result = this.executeUnderHypotheses(item);
+		} finally {
+			Object.assign(this, kept);
+		}
+		const decimal = result.success ? (result.fullDecimal ?? result.decimal) : undefined;
+		// Une écriture décimale simple : ni unité, ni puissance de dix
+		if (decimal !== undefined && /^-?\d+(?:\.\d+)?$/.test(decimal)) {
+			const exact = result.output.trim();
+			// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
+			if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
+				return { valued: true, text: exact };
+			}
+			// 12 chiffres : `.linreg` ne lit pas un nombre de plus de 15 chiffres
+			const written = String(Number(Number(decimal).toPrecision(12)));
+			if (/^-?\d+(?:\.\d+)?$/.test(written)) return { valued: true, text: written };
+		}
+		const list = this.context?.lists?.().has(item) === true;
+		return { valued: false, unvalued: NAME.test(item) && !list && result.success };
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */
@@ -2315,7 +2361,7 @@ export class WebReplEngine {
 				output: 'Erreur: les valeurs X sont toutes identiques (regression impossible)',
 				error: {
 					code: 'MATH_ERROR',
-					message: 'X values are constant'
+					message: 'les valeurs X sont toutes identiques (regression impossible)'
 				}
 			};
 		}
@@ -2331,7 +2377,8 @@ export class WebReplEngine {
 		return {
 			success: true,
 			output: lines.join('\n'),
-			latex: fitted.latex
+			latex: fitted.latex,
+			quantities: fitted.quantities
 		};
 	}
 
@@ -2340,7 +2387,7 @@ export class WebReplEngine {
 		xs: Fraction[],
 		ys: Fraction[],
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string } | null {
+	): { lines: string[]; latex: string; quantities: AnswerQuantity[] } | null {
 		const fit = bivariateFit(xs, ys);
 		if (fit === null) return null;
 		const text = STAT_TEXT.fr.scatter;
@@ -2358,7 +2405,33 @@ export class WebReplEngine {
 			);
 		}
 		lines.push(...exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal').lines);
-		return { lines, latex: linregLatex('y', 'x', fit.slope, fit.intercept) };
+		const exact = (id: string, label: string, value: Fraction): AnswerQuantity => ({
+			id,
+			label,
+			value: value.toNumber(),
+			...round(value),
+			fraction: value.toString()
+		});
+		const quantities = [
+			exact('slope', 'Coefficient directeur a', fit.slope),
+			exact('intercept', 'Ordonnée à l’origine b', fit.intercept),
+			exact('meanX', 'Abscisse du point moyen G', fit.meanX),
+			exact('meanY', 'Ordonnée du point moyen G', fit.meanY)
+		];
+		if (fit.correlation !== null) {
+			const r = fit.correlation;
+			quantities.push(
+				r.exact !== null
+					? exact('correlation', 'Coefficient de corrélation r', r.exact)
+					: {
+							id: 'correlation',
+							label: 'Coefficient de corrélation r',
+							value: r.value,
+							...scatterDecimal(r.value, LINREG_PLACES, 'internal')
+						}
+			);
+		}
+		return { lines, latex: linregLatex('y', 'x', fit.slope, fit.intercept), quantities };
 	}
 
 	/** `.ajustement` with a change of variable: line in z (or t), relation, predictions. */
@@ -2367,7 +2440,7 @@ export class WebReplEngine {
 		yValues: Fraction[],
 		change: VariableChange,
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string } | null {
+	): { lines: string[]; latex: string; quantities: AnswerQuantity[] } | null {
 		const xs = xValues.map(toSafeNumber);
 		const ys = yValues.map(toSafeNumber);
 		// The domain was checked above
@@ -2408,11 +2481,58 @@ export class WebReplEngine {
 		);
 		const left = change.on === 'y' ? change.variable : 'y';
 		const term = change.on === 'x' ? change.variable : 'x';
+		const decimalQuantity = (id: string, label: string, value: number): AnswerQuantity => ({
+			id,
+			label,
+			value,
+			...round(value)
+		});
+		const quantities = [
+			decimalQuantity('slope', 'Coefficient directeur a', fit.slope),
+			decimalQuantity('intercept', 'Ordonnée à l’origine b', fit.intercept),
+			decimalQuantity('meanX', 'Abscisse du point moyen G', fit.meanX),
+			decimalQuantity('meanY', 'Ordonnée du point moyen G', fit.meanY)
+		];
+		if (fit.correlation !== null) {
+			quantities.push(
+				decimalQuantity('correlation', 'Coefficient de corrélation r', fit.correlation)
+			);
+		}
 		return {
 			lines,
-			latex: linregLatex(left, term, shortestDecimal(fit.slope), shortestDecimal(fit.intercept))
+			latex: linregLatex(left, term, shortestDecimal(fit.slope), shortestDecimal(fit.intercept)),
+			quantities
 		};
 	}
+}
+
+/** Les indicateurs de `.stats`, rangés : la valeur, et son écriture dans la réponse. */
+function summaryQuantities(summary: Summary): AnswerQuantity[] {
+	const approx = (id: string, label: string, value: number): AnswerQuantity => {
+		const written = formatApproxValue(value, 'internal');
+		return { id, label, value, text: written.slice(2), exact: written.startsWith('=') };
+	};
+	return [
+		{
+			id: 'count',
+			label: 'Effectif',
+			value: summary.count,
+			text: formatStatNumber(summary.count, 'internal'),
+			exact: true
+		},
+		approx('mean', 'Moyenne', summary.mean),
+		approx('median', 'Médiane', summary.median),
+		approx('q1', 'Q1', summary.q1),
+		approx('q3', 'Q3', summary.q3),
+		approx('iqr', 'Écart interquartile', summary.iqr),
+		approx('d1', 'D1', summary.d1),
+		approx('d9', 'D9', summary.d9),
+		approx('min', 'Minimum', summary.min),
+		approx('max', 'Maximum', summary.max),
+		approx('range', 'Étendue', summary.range),
+		approx('variance', 'Variance', summary.variance),
+		approx('deviation', 'Écart type', summary.deviation)
+	];
 }
 
 /**

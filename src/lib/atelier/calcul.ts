@@ -1237,14 +1237,12 @@ function runEngineCommand(
 	const typedTail = space === -1 ? '' : resolved.slice(space + 1);
 	// Q-C7-1 (a) : une mesure vaut sa valeur dans une commande comme sur une ligne
 	// (`.résoudre AC x = 10` → `S = {2}`), avant le refus d'un point cité (P9) ;
-	// l'écho reste ce qui a été tapé. Pas dans une commande de données ni de séries :
-	// elles lisent des noms de listes, et pas encore de valeur nommée (C8). Pas dans
+	// l'écho reste ce qui a été tapé ; une série aussi (`.stats AC ; 3`, Q-C8-1). Pas
+	// dans une commande de données : elle lit des noms de listes. Pas dans
 	// une commande d'ÉCRITURE non plus (`.latex`, `.texte`…) : elle montre
 	// l'expression telle quelle, pas sa valeur (revue de C7b)
 	const measured =
-		SIMULATIONS[known.name] !== undefined ||
-		SERIES_COMMANDS.has(known.name) ||
-		WRITING_COMMANDS.has(known.name)
+		SIMULATIONS[known.name] !== undefined || WRITING_COMMANDS.has(known.name)
 			? null
 			: measuredArgument(session.atelier.memory, typedTail);
 	if (measured !== null && !measured.ok) return { kind: 'refus', message: measured.message };
@@ -1272,8 +1270,9 @@ function runEngineCommand(
 		if (figure !== null) return { kind: 'refus', message: figure };
 	}
 	// C6 : une récurrence ne se lit dans aucune commande de calcul — le refus du
-	// registre, avant les commandes que l'Atelier sert lui-même
-	if (SIMULATIONS[known.name] === undefined) {
+	// registre, avant les commandes que l'Atelier sert lui-même. Dans une série, un
+	// terme (`.stats v(1) ; 3`) est une valeur comme une autre (Q-C8-1)
+	if (SIMULATIONS[known.name] === undefined && !SERIES_COMMANDS.has(known.name)) {
 		const recurrence = recurrenceRefusalIn(
 			known.name,
 			typedArgument,

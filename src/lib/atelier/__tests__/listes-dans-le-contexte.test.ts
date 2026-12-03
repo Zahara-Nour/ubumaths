@@ -85,11 +85,11 @@ describe('le registre lit les listes du contexte (C7-N2)', () => {
 		expect(inRegistry(lists, '.stats L')).toBe(inRegistry({}, '.stats -1,5 ; 2 ; 0,25'));
 	});
 
-	it('sans contexte, rien ne change : L n’est pas un nombre', () => {
+	it('sans contexte, L n’est pas une liste : une lettre sans valeur (C8-E1)', () => {
 		const result = new WebReplEngine().executeTyped('.stats L');
 
 		expect(result.success).toBe(false);
-		expect(result.output).toContain('certaines valeurs ne sont pas des nombres valides');
+		expect(result.output).toBe('« L » n’a pas de valeur.');
 	});
 });
 
