@@ -6,7 +6,16 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3634 (C8b), la sonde et la phase 0 de C10._
+_Mis à jour le 2026-12-03, PR C10a ouverte._
+
+- **PR C10a (V189, V190) ouverte**, branche `feat/registre-reference-c10a`, worktree
+  `ubumaths-wt-registre-reference-c10a` (serveur de dev sur 5178). Section « PR C10a » en fin de
+  journal. **À faire au merge** : prévenir « calc » (forme `S ≈ {…}` et `quantities` de
+  `.résoudre`) ; dire à David les listes « Changé sans demande » et « Vus, non touchés » ;
+  inscrire l'écart des valeurs interdites approchées s'il le valide.
+- **Prochaine action après C10a** : **C8a bis** (validé, Q-C10a-2 (a)) : `.stats` dit, par
+  grandeur, si elle est exacte et sa valeur pleine (`83/7`) ; tableau valeur / effectif /
+  fréquence / effectif cumulé (demande de « calc », K11a). Puis C10b, C10c, C8c, C9.
 
 - **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
@@ -5956,3 +5965,20 @@ par `executeTyped` et `runInput` (tests jetables supprimés).
 `S ≈ {…}` à 4 décimales, solutions rangées à pleine précision à côté (C10a-N4) ; Q-C10a-2 (a)
 PR **C8a bis** (`.stats` : exactitude et valeur pleine par grandeur, tableau valeur / effectif /
 fréquence / effectif cumulé) juste après C10a, avant C10b. V188 reste pour K11b.
+
+### PR C10a — fait (2026-12-03)
+
+- V189 : coefficients des étapes du second degré ajoutés entre parenthèses
+  (`extractQuadraticCoeffsForDisplay`). V190 : bicarrées et `x²(ax² + bx + c)` exactes
+  (`exactQuadraticRoots`, `squareRootsOf`, `quartic.ts`) ; racines `exact: false` écrites
+  `S ≈ {…}` (`solve-latex.ts`), inéquations `S ≈ ]…[` d'après les zéros inexacts du tableau de
+  signes, chemins `dans [a ; b]` compris (revue) ; bouton ≈ retiré quand la réponse est approchée ;
+  solutions rangées `quantities` (`solution1`, `x₁`, pleine précision, `exact`, `fraction`).
+- Vu à l'écran (Playwright, ordi-chrome, port 5178) : `x^3-3x+1=0`, `x^4-2x^2=0`, `x^2-4x+1=3`,
+  `x^3-3x+1>0` justes ; Claude dans Chrome n'ouvrait pas le lien du tailnet.
+- **Changé sans demande (en mieux)** : la réciproque de `x^5-5x^3` LISTE ses trois morceaux
+  (bornes ±√3 exactes), au lieu de les compter ; test mis à jour.
+- **Vus, non touchés, à dire à David** : valeur interdite seulement approchée écrite à 16 chiffres
+  (`.résoudre 1/(x^3-3x+1)>0`, antérieur, même famille que V190 : écart proposé) ;
+  `x^4-sqrt(2)x^2=0` → `√(√2)` au lieu de `⁴√2` (exotique, laissé) ; solutions rangées absentes
+  avec `dans [a ; b]` et pour une inéquation.
