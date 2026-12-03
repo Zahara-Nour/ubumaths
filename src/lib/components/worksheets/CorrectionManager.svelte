@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import { lore } from '#lib/config/lore.ts';
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
@@ -121,7 +122,11 @@
 	async function loadExercisesWithSettings() {
 		isLoadingExercises = true;
 		try {
-			const exercisesRes = await fetch(`/api/worksheets/${worksheetId}/exercises`);
+			// Les exercices de la version de la fiche que désigne l'affectation (ADR 0050), pas ceux
+			// de la dernière : les réglages de correction sont rangés par ligne de cette version
+			const exercisesRes = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/exercises`, assignment.worksheet_version_id)
+			);
 			if (!exercisesRes.ok) throw new Error('Erreur chargement');
 			const exercisesData = await exercisesRes.json();
 

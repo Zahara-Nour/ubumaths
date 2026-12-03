@@ -20,6 +20,7 @@
  */
 
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
@@ -179,6 +180,8 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 		const version = assignment.worksheet_version_id;
 		const worksheet = {
 			...worksheetRow,
+			// Le total fixé à la main est celui de la version (ADR 0050, Q6)
+			total_points: await worksheetVersionTotalPoints(locals.supabase, version, 'teacher'),
 			worksheet_sections: worksheetRow.worksheet_sections.filter(
 				(section) => section.worksheet_version_id === version
 			),

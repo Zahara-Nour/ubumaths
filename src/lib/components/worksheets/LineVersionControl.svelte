@@ -13,6 +13,7 @@
 	Rendu seulement pour un exercice à plusieurs versions (la page ne fournit rien pour les autres).
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import { lore } from '#lib/config/lore.ts';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -29,6 +30,8 @@
 	// Types
 	interface Props {
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		lineId: string;
 		/** Numéro de l'exercice sur la fiche imprimée (messages) */
 		exerciseNumber: number | undefined;
@@ -45,6 +48,7 @@
 	// Props
 	let {
 		worksheetId,
+		worksheetVersionId = null,
 		lineId,
 		exerciseNumber,
 		choice,
@@ -99,11 +103,17 @@
 	async function apply(target: VersionOption) {
 		saving = true;
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${lineId}/version`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ exercise_version_id: target.id })
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${lineId}/version`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ exercise_version_id: target.id })
+				}
+			);
 			if (!response.ok) {
 				const body = await response.json().catch(() => ({}));
 				throw new Error(body.message || 'Impossible de changer la version');

@@ -197,7 +197,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 
 async function duplicate(scenario: Scenario, sections: unknown[] = []) {
 	const locals = { supabase: client(scenario, sections) } as unknown as App.Locals;
-	return POST({ locals, params: { id: ORIGINAL_ID } } as never);
+	return POST({ locals, params: { id: ORIGINAL_ID }, url: new URL('http://localhost') } as never);
 }
 
 function deletes(): Call[] {

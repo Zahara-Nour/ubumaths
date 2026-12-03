@@ -17,7 +17,7 @@
 import { orderExercisesForDisplay } from '#lib/worksheets/exercise-numbering.ts';
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
-import { latestReadyWorksheetVersionId } from './worksheet-version.ts';
+import { readLatestReadyWorksheetVersionId } from './worksheet-version.ts';
 
 const logger = createServerLogger('server/worksheets/display-number');
 
@@ -134,8 +134,10 @@ export async function resolveExercisesAtDisplayNumbers(
 ): Promise<ResolvedSelection> {
 	if (numeros.length === 0) return { exerciseIds: [], introuvables: [] };
 
-	// Les numéros de la fiche telle qu'on la montre hors affectation : la dernière version prête (Q7)
-	const versionId = await latestReadyWorksheetVersionId(supabase, worksheetId);
+	// Les numéros de la fiche telle qu'on la montre hors affectation : la dernière version prête
+	// (Q7). Aucune version prête : aucun numéro n'existe hors affectation. Une panne de lecture, elle,
+	// lève : la présenter en numéros introuvables ferait croire au prof à une faute de frappe.
+	const versionId = await readLatestReadyWorksheetVersionId(supabase, worksheetId);
 	if (!versionId) return { exerciseIds: [], introuvables: [...numeros] };
 
 	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =
@@ -152,7 +154,9 @@ export async function resolveExercisesAtDisplayNumbers(
 
 	if (exercisesError || sectionsError) {
 		logger.error('[display-number] fiche illisible:', exercisesError ?? sectionsError);
-		return { exerciseIds: [], introuvables: [...numeros] };
+		throw new Error(
+			`Numéros de la fiche ${worksheetId} illisibles : ${(exercisesError ?? sectionsError)?.message}`
+		);
 	}
 
 	const byNumber = new Map(

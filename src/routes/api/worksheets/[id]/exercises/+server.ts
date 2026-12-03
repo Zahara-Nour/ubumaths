@@ -6,7 +6,11 @@
  */
 
 import { throwServerError } from '#lib/server/utils/error-handler.ts';
-import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
+import {
+	assertWorksheetVersionEditable,
+	requestedWorksheetVersionId,
+	resolveEditedWorksheetVersion
+} from '#lib/server/worksheets/worksheet-version.ts';
 import {
 	latestVersionId,
 	WORKSHEET_LINE_VERSION,
@@ -76,7 +80,7 @@ async function verifyWorksheetAccess(
  * List all exercises in a worksheet with joined exercise data
  * Teachers and admins only
  */
-export const GET: RequestHandler = async ({ locals, params }) => {
+export const GET: RequestHandler = async ({ locals, params, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -88,11 +92,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.school_id
 	);
 
-	// La version que montre l'éditeur : la dernière (ADR 0050)
-	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
-	if (!versionId) {
-		throw error(500, 'Impossible de charger la version de la fiche');
-	}
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
 
 	// Fetch worksheet exercises with joined exercise data
 	const { data: exerciseLines, error: dbError } = await locals.supabase
@@ -134,7 +140,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
  * Add an exercise to the worksheet
  * Teachers and admins only
  */
-export const POST: RequestHandler = async ({ locals, params, request }) => {
+export const POST: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -146,13 +152,15 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		profile.school_id
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible d’ajouter des exercices à cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'ajouter des exercices');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -189,12 +197,6 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 	if (!exerciseVersionId) {
 		logger.error('Exercice sans version lisible :', data.exercise_id);
 		throw error(500, "Impossible d'ajouter l'exercice à la fiche");
-	}
-
-	// La version que montre l'éditeur : la dernière (ADR 0050)
-	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
-	if (!versionId) {
-		throw error(500, 'Impossible de charger la version de la fiche');
 	}
 
 	// Verify section exists if provided (in the edited version)
@@ -263,7 +265,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
  * Reorder exercises in the worksheet
  * Teachers and admins only
  */
-export const PUT: RequestHandler = async ({ locals, params, request }) => {
+export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify worksheet access
@@ -275,13 +277,15 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 		profile.school_id
 	);
 
-	// Cannot modify published/archived worksheets
-	if (worksheet.status !== 'draft') {
-		throw error(
-			400,
-			`Impossible de réordonner les exercices de cette fiche (statut « ${worksheet.status} ») : seul un brouillon peut être modifié.`
-		);
-	}
+	// La version affichée par l'éditeur (`?version=`), sinon la dernière (ADR 0050)
+	const version = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		params.id,
+		requestedWorksheetVersionId(url)
+	);
+	const versionId = version.id;
+	// Brouillon, ou version en préparation (ADR 0050)
+	assertWorksheetVersionEditable(worksheet.status, version, 'réordonner les exercices');
 
 	// Parse and validate request body
 	let body: unknown;
@@ -300,12 +304,6 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	}
 
 	const { exercises } = validation.data;
-
-	// La version que montre l'éditeur : la dernière (ADR 0050)
-	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
-	if (!versionId) {
-		throw error(500, 'Impossible de charger la version de la fiche');
-	}
 
 	// Verify all exercises belong to this worksheet, in the edited version
 	const exerciseIds = exercises.map((e) => e.id);

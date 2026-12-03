@@ -750,6 +750,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'classe ou affectation individuelle de auth.uid(), restreinte aux affectations qui désignent cette version de fiche (ADR 0050)'
 	},
+	'student_worksheet_version_total_points(p_version_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'rend le seul total de points de la version si student_has_worksheet_version_access (affectation de auth.uid()), null sinon (ADR 0050, Q9)'
+	},
 	'teacher_owns_riddle(p_riddle_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'created_by = auth.uid()'
@@ -892,6 +897,14 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 	'geometry_figures_drop_tags()': {
 		justification:
 			'efface les liens de tag de la figure supprimée, seulement eux ; DEFINER car la suppression d’un compte arrive en cascade sous supabase_auth_admin (ADR 0027) ; garde d’appelant prof ou admin'
+	},
+	'worksheet_version_guard_delete()': {
+		justification:
+			'refuse la suppression de la seule version d’une fiche ou d’une version dont une ligne est citée par un signalement (ADR 0050) ; DEFINER pour voir les signalements que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
+	},
+	'worksheet_version_guard_update()': {
+		justification:
+			'refuse le retour « en préparation » d’une version utilisée par une affectation, et le changement de numéro (ADR 0050, Q11) ; DEFINER pour voir les affectations que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
 	},
 	'dictionary_entries_keep_version()': {
 		justification:

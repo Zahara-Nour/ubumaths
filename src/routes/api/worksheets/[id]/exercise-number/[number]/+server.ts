@@ -16,7 +16,7 @@
  */
 
 import { error } from '@sveltejs/kit';
-import { latestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
+import { readLatestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -41,9 +41,16 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
 	// Les numéros de la fiche telle que la montre le cahier de textes : la dernière version prête
 	// (ADR 0050, Q7), comme `resolveExercisesAtDisplayNumbers`
-	const versionId = await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
+	let versionId: string | null;
+	try {
+		versionId = await readLatestReadyWorksheetVersionId(locals.supabase, worksheetId);
+	} catch (cause) {
+		logger.error('[exercise-number] version illisible:', cause);
+		throw error(500, 'Impossible de lire la fiche');
+	}
+	// Fiche illisible, ou sans version prête (une v1 repassée en préparation, Q11)
 	if (!versionId) {
-		throw error(404, 'Fiche introuvable');
+		throw error(404, 'Fiche introuvable, ou sans version prête');
 	}
 
 	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =

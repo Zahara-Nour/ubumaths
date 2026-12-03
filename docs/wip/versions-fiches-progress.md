@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3636._
+_Mis à jour le 2026-12-03, PR 1b revue et corrigée, PR à ouvrir._
 
-- **État** : PR 1a mergée (#3636) et migration `20261203192014_versions_fiche_socle` jouée en prod
-  (54 fiches, chacune une v1 prête ; aucune ligne ni affectation sans version). Rien de visible tant
-  que le code n'est pas mis en prod (`deploy:prod`, sur demande de David seulement) : la base pose les
-  valeurs par défaut, l'ancien code continue de marcher.
-- **Prochaine action** : PR 1b, l'éditeur (nouvelle version, note, prête, menu, bandeau,
-  suppression, duplication de la version affichée) ; commencer par les points « Reporté de la 1a »
-  marqués 1b. Nouveau worktree depuis `origin/main`.
-- **En attente de David** : rien.
-- **Pièges en cours** : le rollback ne se joue que sans v2 ; PATCH/DELETE de ligne et de section
-  acceptent encore une ligne de n'importe quelle version (à fermer AVANT de permettre une v2).
-- **Worktree / branche** : aucun (1a retiré).
+- **État** : 1b (éditeur) codée sur `feat/versions-fiches-editeur` : migration
+  `20261203221052_versions_fiche_editeur` (recopie, gardes, total par version), API des versions,
+  écritures sur la version affichée, barre des versions ; tests d'intégration et unitaires verts,
+  rendu vu à l'écran (`pnpm voir`, ordi et iPhone). 1a mergée (#3636), migrée en prod, pas livrée.
+- **Prochaine action** : PR, merge, puis `db:migrate`
+  de la 1b (additive) ; ensuite la 1c (affectations : choisir la version, « Passer à la v2 »).
+- **En attente de David** : total fixé à la main d'une version prête utilisée : reste modifiable
+  (comme avant), ou même règle que le contenu ? Laissé tel quel en attendant.
+- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; une v2 peut
+  exister dès que la 1b est livrée ; « Dupliquer » de la liste des fiches recopie la dernière version.
+- **Worktree / branche** : `../ubumaths-wt-versions-fiches-editeur` · `feat/versions-fiches-editeur`.
 
 ## Origine
 
@@ -228,3 +228,61 @@ Latents tant qu'aucune v2 n'existe (seule la 1b en crée) :
   changement de version d'une affectation.
 - **Hors chantier, défaut antérieur** — la policy « Teachers can create assignments » ne vérifie pas
   que la fiche est à l'appelant (migration à part : `exists(… w.created_by = auth.uid() or is_admin())`).
+
+## Plan de la PR 1b (2026-12-03)
+
+Questions posées à David, réponse « je te suis » aux trois recos :
+
+- **Q9 (accès)** : personne ne gagne de lecture. Le total fixé à la main passe de la fiche à la
+  version (Q6) ; l'élève lit celui de la version de SON affectation, par une fonction qui vérifie
+  l'affectation ; les versions (note comprise) restent illisibles pour lui.
+- **Q10** : une seule version en préparation à la fois ; « Nouvelle version » est refusée tant que
+  la dernière est en préparation (« La v3 est encore en préparation »).
+- **Q11** : une version prête peut redevenir « en préparation » tant qu'aucune affectation ne
+  l'utilise.
+
+Conséquence de Q1 (relevée en codant, à dire à David) : aujourd'hui seul un **brouillon** se
+modifie. Une version **en préparation** se modifie même quand la fiche est publiée (sinon on ne
+pourrait plus affecter la v1 pendant la préparation de la v2) ; une version prête suit la règle
+d'avant (brouillon seulement).
+
+Étapes :
+
+1. **Gardes** (tests rouges d'abord) : chaque écriture de l'éditeur vise la version affichée
+   (`?version=<id>`, sinon la dernière) ; une ligne ou une section d'une autre version → 404 ;
+   compte d'exercices de la liste des fiches et affectations des versions d'exercice comptés par
+   version ; `display-number` distingue « aucune version prête » d'une panne.
+2. **Migration** : `worksheet_versions.total_points` (recopié de la fiche) ;
+   `create_worksheet_version` (recopie de la dernière, références fixes gardées, refus si la
+   dernière est en préparation) ; suppression refusée si un signalement cite une ligne de la
+   version ; retour « en préparation » refusé si une affectation l'utilise ; total lu par la
+   version dans les liens de partage et pour l'élève.
+3. **API** `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
+   état, DELETE), sur le modèle de `/api/exercises/[id]/versions`.
+4. **Éditeur** : menu (à partir de deux versions), bandeau, boutons ; `?version=N` dans l'adresse ;
+   duplication de la version affichée.
+
+## Journal de la 1b (2026-12-03)
+
+- Migration `20261203221052` : `worksheet_versions.total_points` (recopié ; `worksheets.total_points`
+  plus lu, recopié dans la dernière version par déclencheur tant que du code d'avant l'écrit) ;
+  `create_worksheet_version` (invoker, verrou sur la fiche, VF001) ; gardes VF002 (seule version),
+  VF003 (signalement), VF004 (Q11), VF005 (numéro fixe), contournées par la suppression de la fiche
+  entière ; `student_worksheet_version_total_points` (DEFINER, liste blanche) ; liens de partage :
+  total de la dernière version prête. Test `tests/integration/versions-fiche-editeur.test.ts` (22).
+- Le test de la 1a joue désormais le rollback 1b avant le sien, et remet son décor (v2 utilisée par
+  l'affectation B) en mode `replica`, la garde Q11 l'interdisant.
+- Mono-professeur : pas d'« autre prof » possible dans les tests (l'invariant refuse un 2e compte).
+- Reportés de la 1a faits : lignes et sections filtrées par la version affichée ; compte d'exercices
+  de la liste = dernière version ; affectations en cours d'une version d'exercice comptées par version
+  de fiche ; `readLatestReadyWorksheetVersionId` distingue « aucune prête » d'une panne
+  (`exercise-number` : 404 / 500 ; couverture du programme : exception au lieu de faux « introuvables »).
+- Relevé en codant : `CorrectionManager` lisait les exercices de la dernière version pour une
+  affectation ; il lit ceux de la version de l'affectation.
+- Restent pour la 1c : choisir la version d'une affectation, « Passer à la v2 », et fermer l'écriture
+  directe (PostgREST) d'une affectation vers une version en préparation ou de `line_id`.
+- Revues (2026-12-03) : audit de sécurité sans bloquant ; gardes passées en SECURITY DEFINER (elles
+  ne voyaient pas les affectations de l'admin). Revue de code : réordonner une version en
+  préparation d'une fiche publiée échouait (fonctions SQL « brouillon seulement ») → réécrites ;
+  Q10 contrôlée aussi au retour en préparation (VF001) ; une seule version en préparation garde la
+  barre complète ; le PUT de la fiche rend toujours le total de la version, et l'écrit en premier.

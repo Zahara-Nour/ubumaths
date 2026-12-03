@@ -162,6 +162,7 @@ describe('API des fiches après la suppression de la colonne `tags`', () => {
 		const response = await duplicateWorksheet({
 			locals,
 			params: { id: worksheetId },
+			url: new URL('http://localhost/test'),
 			request: new Request('http://localhost/x', { method: 'POST' })
 		} as never);
 		expect(response.status).toBe(201);

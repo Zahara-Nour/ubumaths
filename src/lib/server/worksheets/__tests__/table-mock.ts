@@ -43,7 +43,17 @@ export interface TableMock {
  * Notions de la fiche (ADR 0041) : aucune.
  */
 const NEUTRAL_RESPONSES: Record<string, TableResponse> = {
-	worksheet_classifications: { data: [], error: null }
+	worksheet_classifications: { data: [], error: null },
+	// La version de fiche d'une affectation (ADR 0050) : prête, sans total fixé à la main
+	worksheet_versions: {
+		data: { id: 'version-neutre', number: 1, status: 'ready', total_points: null },
+		error: null
+	}
+};
+
+/** Fonctions appelées par toutes les routes de la copie : réponse neutre (ADR 0050, Q9) */
+const NEUTRAL_RPC: Record<string, TableResponse> = {
+	student_worksheet_version_total_points: { data: null, error: null }
 };
 
 export function tableMock(
@@ -101,7 +111,9 @@ export function tableMock(
 		},
 		rpc: (name: string) => {
 			rpcCalls.push(name);
-			return Promise.resolve(rpc[name] ?? { data: null, error: { message: `rpc : ${name}` } });
+			return Promise.resolve(
+				rpc[name] ?? NEUTRAL_RPC[name] ?? { data: null, error: { message: `rpc : ${name}` } }
+			);
 		}
 	} as unknown as SupabaseClient<Database>;
 

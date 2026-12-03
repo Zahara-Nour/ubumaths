@@ -240,10 +240,12 @@ export async function worksheetVersionIdOf(
  */
 export async function loadWorksheetVersionChoices(
 	supabase: SupabaseClient<Database>,
-	worksheetId: string
+	worksheetId: string,
+	/** La version de la fiche affichée ; absente : la dernière */
+	worksheetVersionId: string | null = null
 ): Promise<WorksheetVersionChoices> {
 	// La version de la fiche que montre l'éditeur (ADR 0050), et SES affectations en cours
-	const edited = await editedWorksheetVersionId(supabase, worksheetId);
+	const edited = worksheetVersionId ?? (await editedWorksheetVersionId(supabase, worksheetId));
 	if (!edited) throw new Error(`Fiche ${worksheetId} sans version lisible`);
 	const [linesResult, assignmentsResult] = await Promise.all([
 		supabase
@@ -423,7 +425,7 @@ export async function listVersionsWithUsage(
 		supabase
 			.from('worksheet_exercises')
 			.select(
-				'exercise_version_id, worksheet:worksheets!inner(id, title, assignments:worksheet_assignments(status))'
+				'exercise_version_id, worksheet_version_id, worksheet:worksheets!inner(id, title, assignments:worksheet_assignments(id, status, worksheet_version_id))'
 			)
 			.eq('exercise_id', exerciseId)
 	]);
@@ -431,22 +433,38 @@ export async function listVersionsWithUsage(
 		throw new Error(`Versions illisibles : ${versionsResult.error.message}`);
 	if (linesResult.error) throw new Error(`Fiches illisibles : ${linesResult.error.message}`);
 
-	const usage = new Map<string, Map<string, VersionWorksheetUsage>>();
+	// Une affectation en cours compte si elle désigne la version de la FICHE qui porte la ligne
+	// (ADR 0050) : une v2 en préparation qui reprend l'exercice ne compte pas les affectations de
+	// la v1 qui l'a retiré. Ensemble d'ids : deux versions de la fiche ne comptent pas deux fois.
+	const usage = new Map<string, Map<string, { id: string; title: string; active: Set<string> }>>();
 	for (const line of linesResult.data ?? []) {
 		const worksheet = line.worksheet;
 		const byWorksheet = usage.get(line.exercise_version_id) ?? new Map();
-		byWorksheet.set(worksheet.id, {
+		const entry = byWorksheet.get(worksheet.id) ?? {
 			id: worksheet.id,
 			title: worksheet.title,
-			active_assignments: (worksheet.assignments ?? []).filter((a) => a.status === 'active').length
-		});
+			active: new Set<string>()
+		};
+		for (const assignment of worksheet.assignments ?? []) {
+			if (
+				assignment.status === 'active' &&
+				assignment.worksheet_version_id === line.worksheet_version_id
+			) {
+				entry.active.add(assignment.id);
+			}
+		}
+		byWorksheet.set(worksheet.id, entry);
 		usage.set(line.exercise_version_id, byWorksheet);
 	}
 	return (versionsResult.data ?? []).map((version) => ({
 		...version,
-		worksheets: [...(usage.get(version.id)?.values() ?? [])].sort((a, b) =>
-			a.title.localeCompare(b.title, 'fr')
-		)
+		worksheets: [...(usage.get(version.id)?.values() ?? [])]
+			.map((entry): VersionWorksheetUsage => ({
+				id: entry.id,
+				title: entry.title,
+				active_assignments: entry.active.size
+			}))
+			.sort((a, b) => a.title.localeCompare(b.title, 'fr'))
 	}));
 }
 

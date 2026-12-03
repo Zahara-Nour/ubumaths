@@ -41,6 +41,7 @@
  */
 
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
+import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -154,7 +155,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 					translations,
 					style_id,
 					created_by,
-					total_points,
 					estimated_duration_minutes,
 					grades,
 					category,
@@ -183,7 +183,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				translations: RowTranslations | null;
 				style_id: string | null;
 				created_by: string;
-				total_points: number | null;
 				estimated_duration_minutes: number | null;
 				grades: string[] | null;
 				category: string | null;
@@ -410,8 +409,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			// (D11) : l'accès de l'élève à l'affectation est vérifié plus haut
 			style_id: worksheet.style_id,
 			template: await loadAuthorStyleTemplate(worksheet),
-			// Cartouche du gabarit, comme le PDF du prof
-			total_points: worksheet.total_points,
+			// Cartouche du gabarit, comme le PDF du prof : le total de la version de l'affectation
+			// (ADR 0050, Q9), lu par la fonction réservée à l'élève de cette affectation
+			total_points: await worksheetVersionTotalPoints(
+				locals.supabase,
+				assignment.worksheet_version_id,
+				'student'
+			),
 			estimated_duration_minutes: worksheet.estimated_duration_minutes,
 			// Badge du niveau et titre composé du PDF (ADR 0041) : l'accès à la
 			// fiche est vérifié plus haut ; les notions se lisent sous sa RLS
