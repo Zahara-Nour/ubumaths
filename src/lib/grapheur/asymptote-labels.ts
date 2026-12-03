@@ -11,7 +11,7 @@
  */
 
 import type { CoordinateTransformer } from '#lib/geometry-core/viewport/index.ts';
-import type { FunctionAnalysis } from './types';
+import type { FunctionAnalysis, ObliqueAsymptote } from './types';
 import { labelBoxCenterY, labelBoxHeight, labelBoxSpan } from './label-box';
 
 // =============================================================================
@@ -30,6 +30,16 @@ const LABEL_GAP = 4;
 /** Nombre de positions testées le long d'une branche pour y poser l'étiquette. */
 const ANCHOR_PROBES = 24;
 
+/**
+ * Au-delà de ce nombre d'étiquettes dans la fenêtre, les pointillés restent
+ * seuls : seule l'asymptote survolée montre la sienne (V178, tranché par David
+ * le 2026-12-02 — tan x sur [−10 ; 10] en posait six, qui couvraient la courbe).
+ */
+export const LABEL_LIMIT = 3;
+
+/** Distance, en pixels, sous laquelle le pointeur survole une asymptote. */
+const HOVER_RADIUS = 12;
+
 // =============================================================================
 // Types
 // =============================================================================
@@ -46,6 +56,23 @@ export interface AsymptoteLabel {
 interface CanvasSize {
 	readonly width: number;
 	readonly height: number;
+}
+
+interface PlacementOptions {
+	/** Nombre d'étiquettes au-delà duquel on n'en montre aucune au repos. */
+	readonly limit?: number;
+	/** Le pointeur, en coordonnées SVG ; `null` hors du repère. */
+	readonly cursor?: { readonly x: number; readonly y: number } | null;
+}
+
+/** Une étiquette à poser, avec la distance du pointeur à son asymptote. */
+interface Candidate {
+	readonly anchorX: number;
+	readonly anchorY: number;
+	readonly latex: string;
+	readonly functionId: string;
+	/** Distance en pixels du point SVG à l'asymptote (∞ hors de sa branche). */
+	readonly distanceTo: (point: { x: number; y: number }) => number;
 }
 
 // =============================================================================
@@ -217,8 +244,10 @@ export function polynomialLatex(coefficients: readonly number[]): string {
 export function placeAsymptoteLabels(
 	analyses: FunctionAnalysis | readonly FunctionAnalysis[],
 	transformer: CoordinateTransformer,
-	size: CanvasSize
+	size: CanvasSize,
+	options: PlacementOptions = {}
 ): AsymptoteLabel[] {
+	const { limit = LABEL_LIMIT, cursor = null } = options;
 	const list = Array.isArray(analyses) ? analyses : [analyses as FunctionAnalysis];
 	const placed: AsymptoteLabel[] = [];
 	/** Les boîtes AFFICHÉES des étiquettes posées (`GraphLabel`, bascule comprise) */
@@ -271,7 +300,21 @@ export function placeAsymptoteLabels(
 		boxes.push({ left, right, ...verticalSpan(bounded) });
 	};
 
+	const candidates: Candidate[] = [];
+	const polynomialAt = (coefficients: readonly number[], svgX: number): number => {
+		const mathX = transformer.svgToMath(svgX, 0).x;
+		const value = coefficients.reduce((sum, coefficient, k) => sum + coefficient * mathX ** k, 0);
+		return transformer.mathToSvg(0, value).y;
+	};
+	/** Distance verticale à une branche, infinie hors de ses bornes. */
+	const branchDistance =
+		(bounds: [number, number], svgYAt: (svgX: number) => number) =>
+		(point: { x: number; y: number }): number =>
+			point.x < bounds[0] || point.x > bounds[1] ? Infinity : Math.abs(point.y - svgYAt(point.x));
+
 	for (const analysis of list) {
+		const { functionId } = analysis;
+
 		for (const asymptote of analysis.verticalAsymptotes) {
 			const svgX = transformer.mathToSvg(asymptote.x, 0).x;
 			if (svgX < 0 || svgX > size.width) continue;
@@ -279,49 +322,76 @@ export function placeAsymptoteLabels(
 			// cadre est un zéro, pas `x = -4,441e-17`.
 			const span = Math.abs(transformer.svgToMath(size.width, 0).x - transformer.svgToMath(0, 0).x);
 			const rounded = Math.abs(asymptote.x) < LABEL_RELATIVE_EPSILON * span ? 0 : asymptote.x;
-			const label = `x = ${valueLatex(rounded)}`;
-			place(
-				svgX + LABEL_MARGIN,
-				LABEL_STACK + LABEL_MARGIN,
-				plainTextOf(label),
-				label,
-				analysis.functionId
-			);
+			candidates.push({
+				anchorX: svgX + LABEL_MARGIN,
+				anchorY: LABEL_STACK + LABEL_MARGIN,
+				latex: `x = ${valueLatex(rounded)}`,
+				functionId,
+				distanceTo: (point) => Math.abs(point.x - svgX)
+			});
 		}
 
 		for (const asymptote of analysis.horizontalAsymptotes) {
 			const svgY = transformer.mathToSvg(0, asymptote.y).y;
 			if (svgY < 0 || svgY > size.height) continue;
-			const [from, to] = branchBounds(asymptote.direction, transformer, size.width);
-			if (to - from < 1) continue;
+			const bounds = branchBounds(asymptote.direction, transformer, size.width);
+			if (bounds[1] - bounds[0] < 1) continue;
 			const height = Math.abs(
 				transformer.svgToMath(0, 0).y - transformer.svgToMath(0, size.height).y
 			);
 			const level = Math.abs(asymptote.y) < LABEL_RELATIVE_EPSILON * height ? 0 : asymptote.y;
-			const label = asymptote.exactLatex ?? `y = ${valueLatex(level)}`;
-			place(
-				from + LABEL_MARGIN,
-				svgY - LABEL_MARGIN,
-				plainTextOf(label),
-				label,
-				analysis.functionId
-			);
+			candidates.push({
+				anchorX: bounds[0] + LABEL_MARGIN,
+				anchorY: svgY - LABEL_MARGIN,
+				latex: asymptote.exactLatex ?? `y = ${valueLatex(level)}`,
+				functionId,
+				distanceTo: branchDistance(bounds, () => svgY)
+			});
 		}
 
-		for (const asymptote of analysis.obliqueAsymptotes) {
-			const coefficients = [asymptote.b, asymptote.m];
-			const anchor = anchorOnBranch(coefficients, asymptote.direction, transformer, size);
+		const curved = [
+			...analysis.obliqueAsymptotes.map((asymptote: ObliqueAsymptote) => ({
+				coefficients: [asymptote.b, asymptote.m],
+				direction: asymptote.direction,
+				exactLatex: asymptote.exactLatex
+			})),
+			...analysis.polynomialAsymptotes
+		];
+		for (const { coefficients, direction, exactLatex } of curved) {
+			const anchor = anchorOnBranch(coefficients, direction, transformer, size);
 			if (anchor === null) continue;
-			const latex = asymptote.exactLatex ?? polynomialLatex(coefficients);
-			place(anchor.x, anchor.y, plainTextOf(latex), latex, analysis.functionId);
+			const bounds = branchBounds(direction, transformer, size.width);
+			candidates.push({
+				anchorX: anchor.x,
+				anchorY: anchor.y,
+				latex: exactLatex ?? polynomialLatex(coefficients),
+				functionId,
+				distanceTo: branchDistance(bounds, (svgX) => polynomialAt(coefficients, svgX))
+			});
 		}
+	}
 
-		for (const asymptote of analysis.polynomialAsymptotes) {
-			const anchor = anchorOnBranch(asymptote.coefficients, asymptote.direction, transformer, size);
-			if (anchor === null) continue;
-			const latex = asymptote.exactLatex ?? polynomialLatex(asymptote.coefficients);
-			place(anchor.x, anchor.y, plainTextOf(latex), latex, analysis.functionId);
-		}
+	// Trop d'étiquettes : aucune au repos, celle de l'asymptote la plus proche
+	// du pointeur quand il en survole une.
+	let shown = candidates;
+	if (candidates.length > limit) {
+		const nearest = cursor
+			? candidates
+					.map((candidate) => ({ candidate, distance: candidate.distanceTo(cursor) }))
+					.filter(({ distance }) => distance <= HOVER_RADIUS)
+					.sort((a, b) => a.distance - b.distance)[0]
+			: undefined;
+		shown = nearest ? [nearest.candidate] : [];
+	}
+
+	for (const candidate of shown) {
+		place(
+			candidate.anchorX,
+			candidate.anchorY,
+			plainTextOf(candidate.latex),
+			candidate.latex,
+			candidate.functionId
+		);
 	}
 
 	return placed;

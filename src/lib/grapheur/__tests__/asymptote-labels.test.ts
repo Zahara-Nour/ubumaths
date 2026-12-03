@@ -8,7 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { placeAsymptoteLabels, plainTextOf } from '../asymptote-labels';
+import { LABEL_LIMIT, placeAsymptoteLabels, plainTextOf } from '../asymptote-labels';
 import { labelBoxCenterY, labelBoxHeight, labelBoxSpan } from '../label-box';
 import type { FunctionAnalysis } from '../types';
 import { DEFAULT_VIEWPORT, createTransformer } from '#lib/geometry-core/viewport/index.ts';
@@ -81,7 +81,8 @@ describe('placeAsymptoteLabels', () => {
 				}))
 			}),
 			transformer,
-			SIZE
+			SIZE,
+			{ limit: Infinity }
 		);
 
 		expect(labels.length).toBe(6);
@@ -110,7 +111,8 @@ describe('placeAsymptoteLabels', () => {
 				verticalAsymptotes: poles.map((x) => ({ x, functionId: 'f', behavior: 'both' as const }))
 			}),
 			wide,
-			size
+			size,
+			{ limit: Infinity }
 		);
 		expect(labels.length).toBe(6);
 		const boxes = labels.map((label) => {
@@ -253,5 +255,84 @@ describe('abscisse d’une asymptote verticale : constante reconnue, virgule dé
 		);
 		expect(label.latex).toBe('y = 0{,}5');
 		expect(label.text).toBe('y = 0,5');
+	});
+});
+
+// V178 (2026-12-02, tranché par David) : tan x sur [−10 ; 10] posait six
+// étiquettes qui couvraient la courbe. Au-delà de trois dans la fenêtre, les
+// pointillés restent seuls ; l'étiquette de l'asymptote survolée apparaît.
+describe('plafond des étiquettes (V178)', () => {
+	const poles = [-7.85, -4.71, -1.57, 1.57, 4.71, 7.85];
+	const tan = analysisOf({
+		verticalAsymptotes: poles.map((x) => ({ x, functionId: 'f', behavior: 'both' as const }))
+	});
+
+	it('pose les étiquettes tant qu’il y en a trois au plus', () => {
+		expect(LABEL_LIMIT).toBe(3);
+		const three = analysisOf({
+			verticalAsymptotes: poles
+				.slice(0, 3)
+				.map((x) => ({ x, functionId: 'f', behavior: 'both' as const }))
+		});
+		expect(placeAsymptoteLabels(three, transformer, SIZE)).toHaveLength(3);
+	});
+
+	it('n’en pose aucune au repos au-delà de trois', () => {
+		expect(placeAsymptoteLabels(tan, transformer, SIZE)).toHaveLength(0);
+	});
+
+	it('compte les asymptotes de TOUTES les courbes', () => {
+		const pair = (id: string, xs: number[]): FunctionAnalysis =>
+			analysisOf({
+				functionId: id,
+				verticalAsymptotes: xs.map((x) => ({ x, functionId: id, behavior: 'both' as const }))
+			});
+		const labels = placeAsymptoteLabels(
+			[pair('f', [-5, 5]), pair('g', [-2, 2])],
+			transformer,
+			SIZE
+		);
+		expect(labels).toHaveLength(0);
+	});
+
+	it('ne compte pas ce qui est hors du cadre', () => {
+		const wide = analysisOf({
+			verticalAsymptotes: [-50, 50, -1, 0.5, 2].map((x) => ({
+				x,
+				functionId: 'f',
+				behavior: 'both' as const
+			}))
+		});
+		expect(placeAsymptoteLabels(wide, transformer, SIZE)).toHaveLength(3);
+	});
+
+	it('montre l’étiquette de l’asymptote survolée, et elle seule', () => {
+		const svgX = transformer.mathToSvg(1.57, 0).x;
+		const labels = placeAsymptoteLabels(tan, transformer, SIZE, {
+			cursor: { x: svgX + 4, y: 300 }
+		});
+		expect(labels).toHaveLength(1);
+		expect(labels[0].latex).toBe('x = 1{,}57');
+	});
+
+	it('ne montre rien quand le pointeur est loin de toute asymptote', () => {
+		const middle = (transformer.mathToSvg(-1.57, 0).x + transformer.mathToSvg(1.57, 0).x) / 2;
+		const labels = placeAsymptoteLabels(tan, transformer, SIZE, {
+			cursor: { x: middle, y: 300 }
+		});
+		expect(labels).toHaveLength(0);
+	});
+
+	it('repère aussi une horizontale survolée', () => {
+		const many = analysisOf({
+			verticalAsymptotes: poles.map((x) => ({ x, functionId: 'f', behavior: 'both' as const })),
+			horizontalAsymptotes: [{ y: 3, functionId: 'f', direction: 'both' }]
+		});
+		const middle = (transformer.mathToSvg(-1.57, 0).x + transformer.mathToSvg(1.57, 0).x) / 2;
+		const labels = placeAsymptoteLabels(many, transformer, SIZE, {
+			cursor: { x: middle, y: transformer.mathToSvg(0, 3).y - 3 }
+		});
+		expect(labels).toHaveLength(1);
+		expect(labels[0].latex).toBe('y = 3');
 	});
 });
