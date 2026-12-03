@@ -27,7 +27,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
-	latestTestVersionId
+	latestTestVersionId,
+	testAssignmentVersion
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -116,6 +117,7 @@ describe('accès élève à une fiche selon la voie de distribution', () => {
 			.from('worksheet_assignments')
 			.insert({
 				worksheet_id: worksheetId,
+				...(await testAssignmentVersion(worksheetId)),
 				status: 'active',
 				created_by: teacher.id
 			})

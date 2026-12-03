@@ -208,7 +208,8 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 	const { data: rows, error: readError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('id, section_id, position')
-		.eq('worksheet_id', params.id);
+		// Les lignes de la version de la section (ADR 0050) : les positions y sont uniques
+		.eq('worksheet_version_id', section.worksheet_version_id);
 
 	if (readError) {
 		logger.error('Failed to read exercises:', readError);

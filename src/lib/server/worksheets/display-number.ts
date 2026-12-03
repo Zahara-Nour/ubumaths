@@ -17,6 +17,7 @@
 import { orderExercisesForDisplay } from '#lib/worksheets/exercise-numbering.ts';
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { latestReadyWorksheetVersionId } from './worksheet-version.ts';
 
 const logger = createServerLogger('server/worksheets/display-number');
 
@@ -55,14 +56,18 @@ export async function fetchCopyNumbering(
 
 	const [worksheetResult, exercisesResult, sectionsResult, assignmentsResult] = await Promise.all([
 		supabase.from('worksheets').select('config').eq('id', worksheetId).single(),
+		// Toutes les versions : chaque affectation numérote celle qu'elle désigne (ADR 0050)
 		supabase
 			.from('worksheet_exercises')
-			.select('id, section_id, position')
+			.select('id, line_id, section_id, position, worksheet_version_id')
 			.eq('worksheet_id', worksheetId),
-		supabase.from('worksheet_sections').select('id, position').eq('worksheet_id', worksheetId),
+		supabase
+			.from('worksheet_sections')
+			.select('id, line_id, position, worksheet_version_id')
+			.eq('worksheet_id', worksheetId),
 		supabase
 			.from('worksheet_assignments')
-			.select('id, worksheet_id, guidance_level, individualized')
+			.select('id, worksheet_id, worksheet_version_id, guidance_level, individualized')
 			.eq('worksheet_id', worksheetId)
 			.in('id', ids)
 	]);
@@ -90,9 +95,10 @@ export async function fetchCopyNumbering(
 			const key = `${assignmentId}:${studentId}`;
 			let numbers = cache.get(key);
 			if (!numbers) {
+				const version = assignment.worksheet_version_id;
 				numbers = copyDisplayNumbers(
-					exercises,
-					sections,
+					exercises.filter((e) => e.worksheet_version_id === version),
+					sections.filter((s) => s.worksheet_version_id === version),
 					assignmentCopyScope(assignment, { studentId }),
 					config
 				);
@@ -128,13 +134,20 @@ export async function resolveExercisesAtDisplayNumbers(
 ): Promise<ResolvedSelection> {
 	if (numeros.length === 0) return { exerciseIds: [], introuvables: [] };
 
+	// Les numéros de la fiche telle qu'on la montre hors affectation : la dernière version prête (Q7)
+	const versionId = await latestReadyWorksheetVersionId(supabase, worksheetId);
+	if (!versionId) return { exerciseIds: [], introuvables: [...numeros] };
+
 	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =
 		await Promise.all([
 			supabase
 				.from('worksheet_exercises')
 				.select('id, section_id, position, exercise_id')
-				.eq('worksheet_id', worksheetId),
-			supabase.from('worksheet_sections').select('id, position').eq('worksheet_id', worksheetId)
+				.eq('worksheet_version_id', versionId),
+			supabase
+				.from('worksheet_sections')
+				.select('id, position')
+				.eq('worksheet_version_id', versionId)
 		]);
 
 	if (exercisesError || sectionsError) {

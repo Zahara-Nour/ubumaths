@@ -446,6 +446,10 @@ export interface WorksheetRow {
 export interface WorksheetSectionRow {
 	id: string;
 	worksheet_id: string;
+	/** Version de la fiche qui porte la section (ADR 0050) */
+	worksheet_version_id: string;
+	/** Référence fixe de la section d'une version à l'autre (ADR 0050) */
+	line_id: string;
 	title: string;
 	instructions: string | null;
 	/** Translations of title/instructions. NULL when the section is French only. */
@@ -459,6 +463,10 @@ export interface WorksheetSectionRow {
 export interface WorksheetExerciseRow {
 	id: string;
 	worksheet_id: string;
+	/** Version de la fiche qui porte la ligne (ADR 0050) */
+	worksheet_version_id: string;
+	/** Référence fixe de la ligne d'une version à l'autre (ADR 0050) : la copie en dépend */
+	line_id: string;
 	exercise_id: string;
 	section_id: string | null;
 	position: number;
@@ -505,6 +513,8 @@ export interface WorksheetInstanceRow {
 export interface WorksheetAssignmentRow {
 	id: string;
 	worksheet_id: string;
+	/** Version de la fiche que voient les élèves (ADR 0050) */
+	worksheet_version_id: string;
 	title: string | null;
 	instructions: string | null;
 	individualized: boolean;

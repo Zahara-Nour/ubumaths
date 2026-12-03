@@ -83,7 +83,7 @@ async function verifyAssignmentAccess(
 	// Fetch assignment and verify it belongs to this worksheet
 	const { data: assignment, error: assignmentError } = await supabase
 		.from('worksheet_assignments')
-		.select('id, worksheet_id, created_by, show_corrections')
+		.select('id, worksheet_id, worksheet_version_id, created_by, show_corrections')
 		.eq('id', assignmentId)
 		.eq('worksheet_id', worksheetId)
 		.single();
@@ -161,7 +161,7 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 	const { user, profile } = await requireRoles(locals, ['teacher', 'admin']);
 
 	// Verify access
-	await verifyAssignmentAccess(
+	const { assignment } = await verifyAssignmentAccess(
 		locals.supabase,
 		params.id,
 		params.assignmentId,
@@ -190,11 +190,21 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 	// Route to appropriate handler based on validated data shape
 	if ('settings' in validatedData) {
-		return handleBulkUpdate(locals, params.id, params.assignmentId, validatedData);
+		return handleBulkUpdate(
+			locals,
+			assignment.worksheet_version_id,
+			params.assignmentId,
+			validatedData
+		);
 	}
 
 	if ('worksheet_exercise_id' in validatedData) {
-		return handleExerciseUpdate(locals, params.id, params.assignmentId, validatedData);
+		return handleExerciseUpdate(
+			locals,
+			assignment.worksheet_version_id,
+			params.assignmentId,
+			validatedData
+		);
 	}
 
 	// Must be global update (has show_corrections)
@@ -249,18 +259,19 @@ async function handleGlobalUpdate(
  */
 async function handleExerciseUpdate(
 	locals: App.Locals,
-	worksheetId: string,
+	/** Version de la fiche que désigne l'affectation (ADR 0050) : ses lignes seulement */
+	versionId: string,
 	assignmentId: string,
 	data: ExerciseUpdateData
 ) {
 	const { worksheet_exercise_id, show_correction } = data;
 
-	// Verify the exercise belongs to this worksheet
+	// Verify the exercise belongs to the assignment's version of this worksheet
 	const { data: exercise, error: exerciseError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('id')
 		.eq('id', worksheet_exercise_id)
-		.eq('worksheet_id', worksheetId)
+		.eq('worksheet_version_id', versionId)
 		.single();
 
 	if (exerciseError || !exercise) {
@@ -303,7 +314,8 @@ async function handleExerciseUpdate(
  */
 async function handleBulkUpdate(
 	locals: App.Locals,
-	worksheetId: string,
+	/** Version de la fiche que désigne l'affectation (ADR 0050) : ses lignes seulement */
+	versionId: string,
 	assignmentId: string,
 	data: BulkUpdateData
 ) {
@@ -312,11 +324,11 @@ async function handleBulkUpdate(
 	// Extract all exercise IDs for validation
 	const exerciseIds = settings.map((s) => s.worksheet_exercise_id);
 
-	// Verify all exercises belong to this worksheet
+	// Verify all exercises belong to the assignment's version of this worksheet
 	const { data: exercises, error: exercisesError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('id')
-		.eq('worksheet_id', worksheetId)
+		.eq('worksheet_version_id', versionId)
 		.in('id', exerciseIds);
 
 	if (exercisesError) {

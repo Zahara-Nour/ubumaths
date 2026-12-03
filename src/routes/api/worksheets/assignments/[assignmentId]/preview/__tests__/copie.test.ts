@@ -105,6 +105,7 @@ function supabase(
 				[
 					{
 						id: WE_ID,
+						line_id: WE_ID,
 						position: 1,
 						points: null,
 						custom_instructions: null,
@@ -177,7 +178,7 @@ describe('Aperçu d’affectation : la copie de l’élève', () => {
 		// Contenu de la VERSION de la ligne, jamais l'ancien contenu de l'exercice
 		expect(JSON.stringify(view)).not.toContain('PERIME');
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,

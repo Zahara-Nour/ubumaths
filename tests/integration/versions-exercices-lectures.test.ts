@@ -41,7 +41,9 @@ import {
 import { importExerciseFromJSON } from '../../src/lib/server/exercise-import-export';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient
+	createServiceRoleClient,
+	newTestLine,
+	testAssignmentVersion
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -169,6 +171,7 @@ beforeAll(async () => {
 	const { data: line, error: lineError } = await service
 		.from('worksheet_exercises')
 		.insert({
+			...(await newTestLine(worksheetId)),
 			worksheet_id: worksheetId,
 			exercise_id: exerciseId,
 			exercise_version_id: v1Id,
@@ -181,7 +184,12 @@ beforeAll(async () => {
 
 	const { data: assignment, error: aError } = await service
 		.from('worksheet_assignments')
-		.insert({ worksheet_id: worksheetId, status: 'active', created_by: teacherId })
+		.insert({
+			worksheet_id: worksheetId,
+			...(await testAssignmentVersion(worksheetId)),
+			status: 'active',
+			created_by: teacherId
+		})
 		.select('id')
 		.single();
 	if (aError) throw new Error(`affectation : ${aError.message}`);

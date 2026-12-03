@@ -29,7 +29,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
 	const { data: link, error: linkError } = await locals.supabase
 		.from('worksheet_exercises')
-		.select('worksheet_id')
+		.select('worksheet_id, worksheet_version_id')
 		.eq('id', id)
 		.maybeSingle();
 
@@ -48,6 +48,8 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		.from('worksheet_assignments')
 		.select('id')
 		.eq('worksheet_id', link.worksheet_id)
+		// Une distribution qui montre CETTE ligne : celle de sa version (ADR 0050)
+		.eq('worksheet_version_id', link.worksheet_version_id)
 		.eq('status', 'active')
 		.order('available_from', { ascending: false, nullsFirst: false })
 		.limit(1)

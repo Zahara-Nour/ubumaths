@@ -25,7 +25,8 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
-	latestTestVersionId
+	latestTestVersionId,
+	newTestLine
 } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -159,7 +160,7 @@ describe('vue resources + recherche globale', () => {
 		expect(wsError).toBeNull();
 
 		const { error: wsExError } = await service.from('worksheet_exercises').insert({
-			id: WS_EXERCISE,
+			...(await newTestLine(WORKSHEET, WS_EXERCISE)),
 			worksheet_id: WORKSHEET,
 			exercise_id: EX_PUBLIC,
 			exercise_version_id: await latestTestVersionId(EX_PUBLIC),

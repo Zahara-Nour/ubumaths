@@ -70,7 +70,7 @@ const WORKSHEET_KEYS = [
 	'type'
 ];
 
-/** Clés d'un exercice rendu : celles d'avant, plus `answer_frame_lines` SEULEMENT */
+/** Clés d'un exercice rendu : celles d'avant, plus `answer_frame_lines` et `line_id` (ADR 0050) SEULEMENT */
 const EXERCISE_KEYS = [
 	'answer_frame_lines',
 	'custom_instructions',
@@ -78,6 +78,8 @@ const EXERCISE_KEYS = [
 	'exercise_id',
 	'id',
 	'is_essential',
+	// Référence fixe de la ligne d'une version à l'autre (ADR 0050) : la copie en dépend
+	'line_id',
 	'points',
 	'position',
 	'section_id',

@@ -401,6 +401,39 @@ export async function latestTestVersionId(exerciseId: string): Promise<string> {
 }
 
 /**
+ * La version d'une fiche de test où ranger une ligne, une section (la dernière, comme l'éditeur)
+ * ou une affectation (la dernière prête), et une référence fixe neuve (ADR 0050) — comme les routes.
+ */
+export async function testWorksheetVersionId(
+	worksheetId: string,
+	{ ready = false }: { ready?: boolean } = {}
+): Promise<string> {
+	let query = createServiceRoleClient()
+		.from('worksheet_versions')
+		.select('id')
+		.eq('worksheet_id', worksheetId);
+	if (ready) query = query.eq('status', 'ready');
+	const { data, error } = await query.order('number', { ascending: false }).limit(1).single();
+	if (error) throw new Error(`version de la fiche ${worksheetId} : ${error.message}`);
+	return data.id;
+}
+
+/** Une ligne ou section neuve d'une fiche de test : son id est sa référence fixe (ADR 0050) */
+export async function newTestLine(
+	worksheetId: string,
+	id: string = crypto.randomUUID()
+): Promise<{ id: string; line_id: string; worksheet_version_id: string }> {
+	return { id, line_id: id, worksheet_version_id: await testWorksheetVersionId(worksheetId) };
+}
+
+/** Une affectation de test : la dernière version prête de sa fiche (ADR 0050) */
+export async function testAssignmentVersion(
+	worksheetId: string
+): Promise<{ worksheet_version_id: string }> {
+	return { worksheet_version_id: await testWorksheetVersionId(worksheetId, { ready: true }) };
+}
+
+/**
  * Close all database connections
  * Call this in afterAll hooks to prevent connection leaks
  */

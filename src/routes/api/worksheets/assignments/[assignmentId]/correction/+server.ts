@@ -174,9 +174,17 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 		// Contenu : la version choisie par la fiche pour chaque exercice (ADR 0044), pas la dernière
 		const worksheetRow = assignment.worksheet;
 		if (!worksheetRow) throw error(404, 'Fiche introuvable');
+		// La version de la fiche que désigne l'affectation (ADR 0050) : le prof lit toutes les
+		// versions, la jointure les rend toutes
+		const version = assignment.worksheet_version_id;
 		const worksheet = {
 			...worksheetRow,
-			worksheet_exercises: worksheetRow.worksheet_exercises.map((line) => withLineVersion(line))
+			worksheet_sections: worksheetRow.worksheet_sections.filter(
+				(section) => section.worksheet_version_id === version
+			),
+			worksheet_exercises: worksheetRow.worksheet_exercises
+				.filter((line) => line.worksheet_version_id === version)
+				.map((line) => withLineVersion(line))
 		} as unknown as WorksheetForCopy;
 
 		// La copie de la classe, recalculée (ADR 0023) : la même que l'aperçu

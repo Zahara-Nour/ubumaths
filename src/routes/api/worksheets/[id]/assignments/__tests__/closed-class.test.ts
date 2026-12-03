@@ -20,6 +20,7 @@ import type { Database } from '#lib/types/database.ts';
 
 const FICHE = '550e8400-e29b-41d4-a716-446655440000';
 const PROF = '550e8400-e29b-41d4-a716-446655440001';
+const VERSION_PRETE = '550e8400-e29b-41d4-a716-446655440009';
 const CLASSE_ACTIVE = '550e8400-e29b-41d4-a716-446655440002';
 const CLASSE_FERMEE = '550e8400-e29b-41d4-a716-446655440003';
 
@@ -50,6 +51,16 @@ function mockSupabase(classes: Classe[]) {
 					})
 				})
 			};
+		}
+		if (table === 'worksheet_versions') {
+			// Dernière version prête de la fiche (ADR 0050)
+			const query = {
+				eq: () => query,
+				order: () => query,
+				limit: () => query,
+				maybeSingle: () => Promise.resolve({ data: { id: VERSION_PRETE }, error: null })
+			};
+			return { select: () => query };
 		}
 		if (table === 'profiles') {
 			return {

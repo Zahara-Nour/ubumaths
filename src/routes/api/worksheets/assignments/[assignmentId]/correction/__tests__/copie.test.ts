@@ -102,6 +102,7 @@ function supabase(
 		worksheet_exercises: [
 			{
 				id: WE_ID,
+				line_id: WE_ID,
 				worksheet_id: WORKSHEET_ID,
 				exercise_id: twoLevelExercise().id,
 				section_id: null,
@@ -177,7 +178,7 @@ describe('Corrigé du prof : la copie de la classe', () => {
 		const mock = supabase('autonomous', false);
 		const body = await correction(mock);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope({
 				id: ASSIGNMENT_ID,
 				worksheet_id: WORKSHEET_ID,
@@ -275,7 +276,7 @@ describe('Corrigé de classe d’une affectation individualisée (D6)', () => {
 	it('valeurs propres à chaque élève : la copie de l’élève choisi, avertissement en tête', async () => {
 		const json = await correction(supabase('guided', true), 'json', STUDENT);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,

@@ -14,6 +14,7 @@
  */
 
 import { error } from '@sveltejs/kit';
+import { latestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
@@ -345,10 +346,17 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			}
 		}
 
+		// La version distribuée : la dernière prête (ADR 0050, Q1)
+		const versionId = await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
+		if (!versionId) {
+			throw error(409, 'Aucune version prête de cette fiche à distribuer');
+		}
+
 		const { data: assignment, error: createError } = await locals.supabase
 			.from('worksheet_assignments')
 			.insert({
 				worksheet_id: worksheetId,
+				worksheet_version_id: versionId,
 				title: data.title,
 				instructions: data.instructions,
 				individualized: data.individualized,

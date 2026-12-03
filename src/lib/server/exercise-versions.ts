@@ -19,6 +19,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { editedWorksheetVersionId } from './worksheets/worksheet-version.ts';
 import type { Database, Json } from '#lib/types/database.ts';
 import type {
 	ExerciseVersionContent,
@@ -209,18 +210,21 @@ export async function fetchVersion(
 }
 
 /**
- * La version qu'une fiche donne à un exercice (sa première ligne, par position), `null` si
- * l'exercice n'est pas dans la fiche ou que la fiche ne se lit pas.
+ * La version qu'une fiche donne à un exercice (sa première ligne, par position, dans la version
+ * de la fiche que montre l'éditeur, ADR 0050), `null` si l'exercice n'est pas dans la fiche ou que
+ * la fiche ne se lit pas.
  */
 export async function worksheetVersionIdOf(
 	supabase: SupabaseClient<Database>,
 	worksheetId: string,
 	exerciseId: string
 ): Promise<string | null> {
+	const edited = await editedWorksheetVersionId(supabase, worksheetId);
+	if (!edited) return null;
 	const { data, error } = await supabase
 		.from('worksheet_exercises')
 		.select('exercise_version_id')
-		.eq('worksheet_id', worksheetId)
+		.eq('worksheet_version_id', edited)
 		.eq('exercise_id', exerciseId)
 		.order('position')
 		.limit(1);
@@ -238,15 +242,18 @@ export async function loadWorksheetVersionChoices(
 	supabase: SupabaseClient<Database>,
 	worksheetId: string
 ): Promise<WorksheetVersionChoices> {
+	// La version de la fiche que montre l'éditeur (ADR 0050), et SES affectations en cours
+	const edited = await editedWorksheetVersionId(supabase, worksheetId);
+	if (!edited) throw new Error(`Fiche ${worksheetId} sans version lisible`);
 	const [linesResult, assignmentsResult] = await Promise.all([
 		supabase
 			.from('worksheet_exercises')
 			.select('id, exercise_id, exercise_version_id')
-			.eq('worksheet_id', worksheetId),
+			.eq('worksheet_version_id', edited),
 		supabase
 			.from('worksheet_assignments')
 			.select('id', { count: 'exact', head: true })
-			.eq('worksheet_id', worksheetId)
+			.eq('worksheet_version_id', edited)
 			.eq('status', 'active')
 	]);
 	if (linesResult.error) throw new Error(`Fiche illisible : ${linesResult.error.message}`);

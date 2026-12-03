@@ -41,6 +41,7 @@ const TEACHER_ID = '550e8400-e29b-41d4-a716-446655440001';
 const ORIGINAL_ID = '550e8400-e29b-41d4-a716-446655440011';
 const COPY_ID = '550e8400-e29b-41d4-a716-446655440099';
 const SECTION_ID = '550e8400-e29b-41d4-a716-446655440021';
+const VERSION_ID = '550e8400-e29b-41d4-a716-446655440051';
 
 const ORIGINAL = {
 	id: ORIGINAL_ID,
@@ -65,6 +66,8 @@ const ORIGINAL = {
 
 const EXERCISE = {
 	id: '550e8400-e29b-41d4-a716-446655440031',
+	line_id: '550e8400-e29b-41d4-a716-446655440031',
+	worksheet_version_id: VERSION_ID,
 	worksheet_id: ORIGINAL_ID,
 	exercise_id: '550e8400-e29b-41d4-a716-446655440041',
 	section_id: null,
@@ -84,6 +87,8 @@ const EXERCISE = {
 
 const SECTION = {
 	id: SECTION_ID,
+	line_id: SECTION_ID,
+	worksheet_version_id: VERSION_ID,
 	worksheet_id: ORIGINAL_ID,
 	title: 'Partie A',
 	instructions: null,
@@ -142,6 +147,8 @@ function client(scenario: Scenario, sections: unknown[]) {
 			const resolve = (): Result => {
 				if (call.op === 'select') {
 					if (table === 'worksheets') return { data: ORIGINAL, error: null };
+					// Dernière version de la fiche (l'originale comme la copie neuve)
+					if (table === 'worksheet_versions') return { data: { id: VERSION_ID }, error: null };
 					if (table === 'worksheet_sections') return { data: sections, error: null };
 					if (table === 'worksheet_exercises') return { data: [EXERCISE], error: null };
 				}
@@ -156,6 +163,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 			const query = {
 				select: () => query,
 				order: () => query,
+				limit: () => query,
 				eq: (column: string, value: unknown) => {
 					call.filters.push([column, value]);
 					return query;
@@ -168,6 +176,7 @@ function client(scenario: Scenario, sections: unknown[]) {
 					call.op = 'delete';
 					return query;
 				},
+				maybeSingle: async () => resolve(),
 				single: async () => {
 					const result = resolve();
 					if (result.error) return result;

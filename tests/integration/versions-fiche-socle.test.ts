@@ -24,19 +24,26 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
+import { GET as previewRoute } from '../../src/routes/api/worksheets/assignments/[assignmentId]/preview/+server';
 
 // ============================================================================
 // TYPES
 // ============================================================================
+
+interface Compte {
+	id: string;
+	email: string;
+}
 
 interface LignePartagee {
 	id: string;
@@ -84,8 +91,11 @@ let ligneV2: string;
 let ligneNeuveV2: string;
 let exoCommun: string;
 let exoV2Seul: string;
-/** Affectation de la classe A (v1) */
+/** Affectation de la classe A (v1), de la classe B (v2) */
 let affectationA: string;
+let affectationB: string;
+/** Pour appeler les routes : comptes et clients connectés */
+let comptes: { prof: Compte; eleveA: Compte; eleveB: Compte };
 
 // ============================================================================
 // FONCTIONS
@@ -143,6 +153,35 @@ async function nouvelExercice(): Promise<{ id: string; version: string }> {
 		[exo.id, profId]
 	);
 	return { id: exo.id, version: version.id };
+}
+
+async function localsOf(compte: Compte, client: SupabaseClient): Promise<App.Locals> {
+	const user = { id: compte.id } as User;
+	return {
+		supabase: client as unknown as App.Locals['supabase'],
+		safeGetSession: vi.fn().mockResolvedValue({ user }),
+		user,
+		requestId: crypto.randomUUID()
+	} as unknown as App.Locals;
+}
+
+/** Les lignes (`worksheet_exercises.id`) que rend une route de copie, dans l'ordre */
+async function lignesRendues(
+	// Deux routes, deux types d'événement : seul compte qu'elles rendent une réponse
+	route: (event: never) => Response | Promise<Response>,
+	locals: App.Locals,
+	assignmentId: string
+): Promise<string[]> {
+	const response = await route({
+		locals,
+		params: { assignmentId },
+		url: new URL(`http://localhost/test/${assignmentId}`)
+	} as never);
+	expect(response.status).toBe(200);
+	const body = (await response.json()) as
+		{ exercises: { id: string }[] } | { assignment: { exercises: { id: string }[] } };
+	const exercises = 'exercises' in body ? body.exercises : body.assignment.exercises;
+	return exercises.map((e) => e.id);
 }
 
 async function partage(): Promise<LignePartagee[]> {
@@ -257,7 +296,7 @@ beforeAll(async () => {
 	).id;
 
 	// L'affectation de la classe B désigne la v2 (choix explicite)
-	const affectationB = (
+	affectationB = (
 		await un<{ id: string }>(
 			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
 			 values ($1, $2, $3, 'active') returning id`,
@@ -294,6 +333,7 @@ beforeAll(async () => {
 		[classeA, `<p>[[worksheet:${ficheId}|${RUN}]]</p>`]
 	);
 
+	comptes = { prof: p, eleveA: sA, eleveB: sB };
 	prof = await connecte(p.email);
 	eleveA = await connecte(sA.email);
 	eleveB = await connecte(sB.email);
@@ -321,6 +361,24 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			await pg.query(
 				`lock table public.worksheets, public.worksheet_sections, public.worksheet_exercises,
 				 public.worksheet_assignments in share mode`
+			);
+			// La base de TEST garde des lignes orphelines : des nettoyages en mode `replica` effacent
+			// des profils, des fiches ou des exercices sans cascade. Une ligne modifiée deux fois dans
+			// la transaction voit ses clés étrangères revérifiées : elles sont retirées ici, dans la
+			// transaction annulée. La prod n'en a pas (clés étrangères tenues).
+			await pg.query(
+				`delete from public.worksheet_assignments wa
+				  where not exists (select 1 from public.profiles p where p.id = wa.created_by)
+				     or not exists (select 1 from public.worksheets w where w.id = wa.worksheet_id)`
+			);
+			await pg.query(
+				`delete from public.worksheet_exercises we
+				  where not exists (select 1 from public.worksheets w where w.id = we.worksheet_id)
+				     or not exists (select 1 from public.exercises e where e.id = we.exercise_id)`
+			);
+			await pg.query(
+				`delete from public.worksheet_sections s
+				  where not exists (select 1 from public.worksheets w where w.id = s.worksheet_id)`
 			);
 			// Le rollback ne se joue que sans v2 (en-tête de la migration) : le décor de cette suite et
 			// d'autres en ont, retirées ici dans la transaction annulée.
@@ -618,5 +676,37 @@ describe('lien de partage (Q7) : la dernière version prête', () => {
 		} finally {
 			await sql(`update public.worksheet_versions set status = 'preparing' where id = $1`, [v2]);
 		}
+	});
+});
+
+// ============================================================================
+// 6. ROUTES : CHAQUE AFFECTATION MONTRE SA VERSION
+// ============================================================================
+
+describe('routes : chaque affectation montre la version qu’elle désigne', () => {
+	it('API élève : l’élève A (v1) reçoit la ligne de la v1, l’élève B (v2) celles de la v2', async () => {
+		expect(
+			await lignesRendues(
+				studentWorksheetRoute,
+				await localsOf(comptes.eleveA, eleveA),
+				affectationA
+			)
+		).toEqual([ligneV1]);
+		expect(
+			await lignesRendues(
+				studentWorksheetRoute,
+				await localsOf(comptes.eleveB, eleveB),
+				affectationB
+			)
+		).toEqual([ligneV2, ligneNeuveV2]);
+	});
+
+	it('aperçu du prof : la version de l’affectation, pas les lignes de toutes les versions', async () => {
+		const locals = await localsOf(comptes.prof, prof);
+		expect(await lignesRendues(previewRoute, locals, affectationA)).toEqual([ligneV1]);
+		expect(await lignesRendues(previewRoute, locals, affectationB)).toEqual([
+			ligneV2,
+			ligneNeuveV2
+		]);
 	});
 });
