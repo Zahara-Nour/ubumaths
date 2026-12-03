@@ -14358,6 +14358,7 @@ export type Database = {
 					note: string | null;
 					number: number;
 					status: string;
+					total_points: number | null;
 					updated_at: string;
 					worksheet_id: string;
 				};
@@ -14368,6 +14369,7 @@ export type Database = {
 					note?: string | null;
 					number: number;
 					status?: string;
+					total_points?: number | null;
 					updated_at?: string;
 					worksheet_id: string;
 				};
@@ -14377,6 +14379,7 @@ export type Database = {
 					note?: string | null;
 					number?: number;
 					status?: string;
+					total_points?: number | null;
 					updated_at?: string;
 					worksheet_id?: string;
 				};
@@ -15696,6 +15699,25 @@ export type Database = {
 				};
 				Returns: string;
 			};
+			create_worksheet_version: {
+				Args: { p_note?: string; p_worksheet_id: string };
+				Returns: {
+					created_at: string;
+					id: string;
+					note: string | null;
+					number: number;
+					status: string;
+					total_points: number | null;
+					updated_at: string;
+					worksheet_id: string;
+				};
+				SetofOptions: {
+					from: '*';
+					to: 'worksheet_versions';
+					isOneToOne: true;
+					isSetofReturn: false;
+				};
+			};
 			current_school_year: {
 				Args: { p_school_id: string };
 				Returns: {
@@ -16987,6 +17009,7 @@ export type Database = {
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
 			student_has_worksheet_access: { Args: { p_worksheet_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
+			student_worksheet_version_total_points: { Args: { p_version_id: string }; Returns: number };
 			submit_riddle_attempt: {
 				Args: {
 					p_is_correct?: boolean;

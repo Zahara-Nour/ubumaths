@@ -750,6 +750,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'classe ou affectation individuelle de auth.uid(), restreinte aux affectations qui désignent cette version de fiche (ADR 0050)'
 	},
+	'student_worksheet_version_total_points(p_version_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'rend le seul total de points de la version si student_has_worksheet_version_access (affectation de auth.uid()), null sinon (ADR 0050, Q9)'
+	},
 	'teacher_owns_riddle(p_riddle_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'created_by = auth.uid()'

@@ -56,6 +56,7 @@ interface LignePartagee {
 // ============================================================================
 
 const MIGRATION = 'supabase/migrations/20261203192014_versions_fiche_socle.sql';
+const MIGRATION_EDITEUR = 'supabase/migrations/20261203221052_versions_fiche_editeur.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -413,6 +414,9 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				`delete from public.worksheet_sections s
 				  where not exists (select 1 from public.worksheets w where w.id = s.worksheet_id)`
 			);
+			// La migration de l'éditeur (1b) dépend de la table des versions : son rollback d'abord,
+			// dans l'ordre inverse des migrations
+			await pg.query(extractRollback(MIGRATION_EDITEUR));
 			// Le rollback ne se joue que sans v2 (en-tête de la migration) : le décor de cette suite et
 			// d'autres en ont, retirées ici dans la transaction annulée.
 			await pg.query(
@@ -460,6 +464,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			).id;
 
 			await pg.query(migration);
+			await pg.query(readFileSync(MIGRATION_EDITEUR, 'utf-8'));
 
 			const versions = await sql<{ id: string; number: number; status: string }>(
 				'select id, number, status from public.worksheet_versions where worksheet_id = $1',
@@ -713,7 +718,12 @@ describe('lien de partage (Q7) : la dernière version prête', () => {
 				{ id: ligneNeuveV2, line_id: ligneNeuveV2, exercise_id: exoV2Seul }
 			]);
 		} finally {
+			// Retour du décor : l'affectation B désigne la v2, que la garde Q11 (1b) empêche de
+			// remettre en préparation ; déclencheurs coupés le temps de cette seule écriture
+			await pg.query('begin');
+			await pg.query(`set local session_replication_role = 'replica'`);
 			await sql(`update public.worksheet_versions set status = 'preparing' where id = $1`, [v2]);
+			await pg.query('commit');
 		}
 	});
 });
