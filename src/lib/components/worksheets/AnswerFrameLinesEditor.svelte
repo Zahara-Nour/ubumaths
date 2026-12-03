@@ -14,6 +14,7 @@
 	le délai : la sauvegarde part aussitôt (`keepalive`).
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import { onDestroy } from 'svelte';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
@@ -37,6 +38,8 @@
 
 	interface Props {
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		exercise: WorksheetExerciseWithExercise;
 		mode: AnswerFrameMode;
 		language?: ContentLocale;
@@ -49,6 +52,7 @@
 
 	let {
 		worksheetId,
+		worksheetVersionId = null,
 		exercise,
 		mode,
 		language = 'fr',
@@ -131,12 +135,18 @@
 		const sent = latest;
 		const sentGeneration = generation;
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${exercise.id}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ answer_frame_lines: sent }),
-				keepalive
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${exercise.id}`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ answer_frame_lines: sent }),
+					keepalive
+				}
+			);
 			if (!response.ok) {
 				const body = await response.json().catch(() => ({}));
 				throw new Error(body.message || 'Cadres de réponse non enregistrés');

@@ -37,6 +37,7 @@
 	```
 -->
 <script lang="ts">
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import type { Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -86,6 +87,8 @@
 	// Types
 	interface Props {
 		worksheetId: string;
+		/** La version de la fiche visée par les écritures (ADR 0050) ; absente : la dernière */
+		worksheetVersionId?: string | null;
 		exercises?: WorksheetExerciseWithExercise[];
 		sections: WorksheetSectionRow[];
 		readonly?: boolean;
@@ -124,6 +127,7 @@
 	// Props
 	let {
 		worksheetId,
+		worksheetVersionId = null,
 		exercises = $bindable([]),
 		sections = $bindable([]),
 		readonly = false,
@@ -268,11 +272,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ exercises: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/exercises`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ exercises: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -313,11 +320,14 @@
 		isSaving = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ sections: updates })
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ sections: updates })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -370,15 +380,18 @@
 			const nextPosition =
 				sections.length > 0 ? Math.max(...sections.map((s) => s.position)) + 1 : 1;
 
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections`, {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: newSectionTitle.trim(),
-					instructions: newSectionInstructions.trim() || null,
-					position: nextPosition
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections`, worksheetVersionId),
+				{
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: newSectionTitle.trim(),
+						instructions: newSectionInstructions.trim() || null,
+						position: nextPosition
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -439,15 +452,18 @@
 		isSavingEdit = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					title: editTitle.trim(),
-					instructions: editInstructions.trim() || null,
-					translations: sectionTranslations()
-				})
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						title: editTitle.trim(),
+						instructions: editInstructions.trim() || null,
+						translations: sectionTranslations()
+					})
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -479,9 +495,12 @@
 		isDeletingSection = true;
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/sections/${sectionId}`, {
-				method: 'DELETE'
-			});
+			const response = await fetch(
+				worksheetApiUrl(`/api/worksheets/${worksheetId}/sections/${sectionId}`, worksheetVersionId),
+				{
+					method: 'DELETE'
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -519,7 +538,10 @@
 
 		try {
 			const response = await fetch(
-				`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${deletingExerciseId}`,
+					worksheetVersionId
+				),
 				{
 					method: 'DELETE'
 				}
@@ -566,11 +588,17 @@
 		onExercisesChange?.(exercises);
 
 		try {
-			const response = await fetch(`/api/worksheets/${worksheetId}/exercises/${exercise.id}`, {
-				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ is_essential: newValue })
-			});
+			const response = await fetch(
+				worksheetApiUrl(
+					`/api/worksheets/${worksheetId}/exercises/${exercise.id}`,
+					worksheetVersionId
+				),
+				{
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ is_essential: newValue })
+				}
+			);
 
 			if (!response.ok) {
 				const error = await response.json().catch(() => ({}));
@@ -627,6 +655,7 @@
 			{#if versionChoices?.lines[exercise.id]}
 				<LineVersionControl
 					{worksheetId}
+					{worksheetVersionId}
 					lineId={exercise.id}
 					exerciseNumber={numberById.get(exercise.id)}
 					choice={versionChoices.lines[exercise.id]}
@@ -695,6 +724,7 @@
 	{#if answersOnSheet}
 		<AnswerFrameLinesEditor
 			{worksheetId}
+			{worksheetVersionId}
 			{exercise}
 			mode={answerFrameMode}
 			{language}

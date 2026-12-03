@@ -57,6 +57,8 @@
 	import type { CopyRecipient } from '#lib/worksheets/student-copies.ts';
 	import UntranslatedExercisesNotice from '#lib/components/worksheets/UntranslatedExercisesNotice.svelte';
 	import WorksheetCitationsNotice from '#lib/components/worksheets/WorksheetCitationsNotice.svelte';
+	import WorksheetVersionsBar from '#lib/components/worksheets/WorksheetVersionsBar.svelte';
+	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -123,6 +125,9 @@
 	// Derived values
 	let worksheet = $derived(worksheetData);
 	let isDraft = $derived(worksheet.status === 'draft');
+	// Le contenu de la version affichée (sections, exercices) se modifie dans un brouillon, ou
+	// quand la version est en préparation, même fiche publiée (ADR 0050, Q1)
+	let contentEditable = $derived(isDraft || worksheet.edited_version?.status === 'preparing');
 	// Réponses sur le sujet (ADR 0030) : le réglage des cadres s'affiche sous chaque exercice
 	let answersOnSheet = $derived(worksheetHeader(worksheet.type, worksheet.config).answersOnSheet);
 
@@ -216,14 +221,17 @@
 			let addedCount = 0;
 			for (let i = 0; i < exercises.length; i++) {
 				const exercise = exercises[i];
-				const response = await fetch(`/api/worksheets/${worksheet.id}/exercises`, {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({
-						exercise_id: exercise.id,
-						position: currentMaxPosition + i + 1
-					})
-				});
+				const response = await fetch(
+					worksheetApiUrl(`/api/worksheets/${worksheet.id}/exercises`, data.editedVersionId),
+					{
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({
+							exercise_id: exercise.id,
+							position: currentMaxPosition + i + 1
+						})
+					}
+				);
 
 				if (response.ok) {
 					addedCount++;
@@ -391,11 +399,15 @@
 		const body = classifications
 			? { ...fields, notions: classifications.map((n) => n.node_id) }
 			: fields;
-		const response = await fetch(`/api/worksheets/${worksheet.id}`, {
-			method: 'PUT',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify(body)
-		});
+		// Le total fixé à la main va sur la version affichée (ADR 0050, Q6)
+		const response = await fetch(
+			worksheetApiUrl(`/api/worksheets/${worksheet.id}`, data.editedVersionId),
+			{
+				method: 'PUT',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(body)
+			}
+		);
 
 		if (!response.ok) {
 			const errorData = await response.json().catch(() => ({ message: 'Erreur serveur' }));
@@ -520,6 +532,14 @@
 		</div>
 	</div>
 
+	<!-- Versions de la fiche (ADR 0050) -->
+	<WorksheetVersionsBar
+		worksheetId={worksheet.id}
+		worksheetStatus={worksheet.status}
+		versions={data.worksheetVersions}
+		editedVersionId={data.editedVersionId}
+	/>
+
 	<!-- Content -->
 	<div class="space-y-6">
 		<!-- Metadata with inline editing -->
@@ -579,9 +599,10 @@
 
 					<ExerciseList
 						worksheetId={worksheet.id}
+						worksheetVersionId={data.editedVersionId}
 						exercises={worksheet.exercises ?? []}
 						sections={worksheet.sections ?? []}
-						readonly={!isDraft}
+						readonly={!contentEditable}
 						onExercisesChange={handleExercisesChange}
 						onSectionsChange={handleSectionsChange}
 						onEditExercise={handleEditExercise}
@@ -593,7 +614,7 @@
 						onVersionChange={refreshAll}
 					>
 						{#snippet actions()}
-							{#if isDraft}
+							{#if contentEditable}
 								{#if addingExercises}
 									<Button variant="outline" disabled>
 										<Loader2 class="mr-2 h-4 w-4 animate-spin" />
@@ -904,6 +925,7 @@
 	bind:open={configModalOpen}
 	exercise={selectedExercise}
 	worksheetId={worksheet.id}
+	worksheetVersionId={data.editedVersionId}
 	sections={worksheet.sections ?? []}
 	language={worksheetLocale(worksheet.config)}
 	onSave={handleExerciseSave}

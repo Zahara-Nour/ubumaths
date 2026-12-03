@@ -138,8 +138,9 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
  ├── worksheet_classifications (node_id → classification_nodes, position)  ← notions, ADR 0041
  ├── worksheet_sections (title, instructions, position, translations)
  │   (ADR 0050 : sections et lignes appartiennent à une version, `worksheet_versions`, et portent
- │    une référence fixe `line_id` ; l'affectation désigne sa version, l'éditeur montre la dernière,
- │    le cahier de textes et les liens de partage la dernière prête : `server/worksheets/worksheet-version.ts`)
+ │    une référence fixe `line_id` ; l'affectation désigne sa version, l'éditeur montre celle de
+ │    `?version=` (sinon la dernière), le cahier de textes et les liens de partage la dernière prête :
+ │    `server/worksheets/worksheet-version.ts` ; total fixé à la main sur la version)
  ├── worksheet_exercises (exercise_id → exercises, exercise_version_id → exercise_versions
  │                        (ADR 0044 : la version que la fiche utilise), section_id?, position, points,
  │                        custom_instructions, variation_index?, variant_mode/config (plus lus),
@@ -253,6 +254,22 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   nouvelle rédaction à leur prochaine ouverture ». Aucune migration : la policy de
   `worksheet_exercises` laisse déjà l'auteur de la fiche écrire la ligne. Tests :
   `tests/integration/versions-exercices-fiche.test.ts`, `e2e/verifs/versions-exercices-fiche.spec.ts`.
+- **Versions de la fiche** ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md), PR 1b
+  du chantier `versions-fiches`) : `WorksheetVersionsBar.svelte` en tête de l'éditeur. Une seule
+  version : le bouton « Nouvelle version » seul, ni menu ni numéro (A8). À partir de deux : menu
+  (numéro, « en préparation » / « prête », note, nombre d'affectations) qui change `?version=<numéro>`
+  dans l'adresse, « Nouvelle version » (recopie de la dernière, en préparation ; grisé tant que la
+  dernière est en préparation), « Marquer prête » / « En préparation » (grisé si une affectation
+  l'utilise), note, suppression (grisée si une affectation l'utilise, si c'est la seule ou si un élève
+  a signalé une erreur dessus) ; bandeau : « En préparation : aucune classe ne la voit », ou les
+  affectations qui l'utilisent. Le contenu d'une version (sections, exercices) se modifie dans un
+  brouillon, **ou** quand la version est en préparation, fiche publiée comprise
+  (`assertWorksheetVersionEditable`). Chaque écriture de l'éditeur vise la version affichée
+  (`worksheetApiUrl`, `?version=<id>`) : une ligne ou une section d'une autre version est refusée
+  (404). API : `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
+  état, DELETE), `server/worksheets/worksheet-versions.ts`. Le `CorrectionManager` d'une affectation
+  lit les exercices de la version de l'affectation. Dupliquer une fiche recopie la version affichée
+  (`POST /api/worksheets/[id]/duplicate?version=<id>`, sinon la dernière).
 - Le **niveau de guidage** d'un exercice, choisi à l'affectation
   (`worksheet_assignments.guidance_level`, guidé par défaut), **jamais tiré** :
   `guidanceVariationIndex` (`src/lib/worksheets/student-copy.ts`) prend le niveau demandé, sinon le

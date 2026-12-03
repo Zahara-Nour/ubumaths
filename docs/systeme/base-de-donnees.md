@@ -448,14 +448,25 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   sa v1 prête. Valeurs posées par la base : fiche neuve = v1 prête ; ligne ou section sans version =
   celle de sa section, sinon la dernière ; affectation sans version = dernière **prête**
   (`latest_ready_worksheet_version`). Le code les passe toujours explicitement
-  (`src/lib/server/worksheets/worksheet-version.ts` : l'éditeur lit la dernière version, le cahier de
-  textes et les liens de partage la dernière prête, une affectation la sienne). **Accès** : l'élève
+  (`src/lib/server/worksheets/worksheet-version.ts` : l'éditeur lit la version affichée, `?version=`,
+  sinon la dernière ; le cahier de textes et les liens de partage la dernière prête ; une affectation
+  la sienne). **Éditeur** (PR 1b, `20261203221052`) : `create_worksheet_version` (invoker) recopie la
+  dernière version (sections, lignes, `line_id`, total) en préparation, refus `VF001` si la dernière
+  est en préparation ; déclencheurs : la seule version (`VF002`) ou une version dont une ligne est
+  citée par un signalement (`VF003`, la cascade l'effacerait) ne se supprime pas, sauf avec la fiche
+  entière ; une version prête utilisée par une affectation ne redevient pas « en préparation »
+  (`VF004`) ; numéro et fiche fixes (`VF005`). **Total fixé à la main** porté par la version
+  (`worksheet_versions.total_points`, Q6) ; `worksheets.total_points`, plus lu, est recopié dans la
+  dernière version par un déclencheur tant que du code d'avant l'écrit ; l'élève lit le total de la
+  version de SON affectation par `student_worksheet_version_total_points` (SECURITY DEFINER, garde
+  `student_has_worksheet_version_access`). **Accès** : l'élève
   ne lit que les lignes et sections de la version de SON affectation
   (`student_has_worksheet_version_access`, aussi dans `student_has_exercise_access`) ; une version
   se lit par le prof et l'admin qui lisent la fiche, jamais par un élève (la note peut nommer une
   classe) ni `anon`, et s'écrit par l'auteur ou l'admin. Test :
   `tests/integration/versions-fiche-socle.test.ts` (reprise et rollback, valeurs par défaut, clés,
-  accès, lien de partage, routes).
+  accès, lien de partage, routes), `tests/integration/versions-fiche-editeur.test.ts` (recopie,
+  gardes, total, routes de l'éditeur et des versions).
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
