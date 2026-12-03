@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phase 0 de K8 validée._
+_Mis à jour le 2026-12-03, phases 0 de K8 et de K11a validées._
 
-- **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite (§ « K8 — phase 0 ») ; Q-K8-2
-  tranchée (b), devenue « une seule réponse par question » (ADR 0049, complément du 2026-12-03).
-- **Prochaine action** : **K8 attend C10b** (questions du dessin au registre, points rangés).
-  Ordre de `registre-reference` : C10a (V189, V190), C10b, C10c (grille), C8c (`.tabuler`), C9.
-  À la merge de C10b : reprendre la phase 0 de K8 avec la forme des points rangés.
-- **Déjà au registre** : C8a (#3633, stats, ajustement) et C8b (#3634, lois) — forme des champs
-  aux § « Message de `registre-reference` » en bas. K11 possible (prévisions manquent, V188) ;
-  K12 et les tableaux de valeurs attendent C8c.
-- **En attente de David** : K11 (Statistiques) maintenant, ou attendre C10b. Phase 0 de K8 validée (Q-K8-1 à 5).
+- **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
+  « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
+  Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
+- **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
+  questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
+  effectifs cumulés (demandés le 2026-12-03). Dès l'un livré : worktree `calculatrice-k8` ou
+  `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
+- **Ordre de `registre-reference`** : C10a (V189, V190), C10b, C10c (grille), C8c, C9.
+- **En attente de David** : rien.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
@@ -1321,3 +1321,10 @@ K11a — une variable — tout de suite ; K11b — deux variables — après V18
   registre de les calculer, `.stats` ne les donne pas. (a) Demander à `registre-reference` de les
   ajouter à `.stats` (rangés par valeur), K11a attend ce petit ajout (reco : sans eux le Résumé du
   collège est incomplet) ; (b) K11a sans eux, ajoutés plus tard.
+
+**Réponses de David (2026-12-03, « je te suis »)** : phase 0 de K11a **validée**. **Q-K11-1 (a)**
+décimale seule, 7 chiffres, `=` si exacte, `≈` sinon (exception à la décision 14, comme la 19) ;
+**Q-K11-2 (a)** fréquences et effectifs cumulés au registre, K11a les attend. Demandé à
+`registre-reference` le 2026-12-03 : (1) l'exactitude des grandeurs de `.stats` (`fraction` ou
+équivalent), (2) fréquences et effectifs cumulés rangés par valeur, (3) V188 pour K11b, sans
+passer devant C10.
