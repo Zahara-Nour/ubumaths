@@ -5,7 +5,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solutions rangées) annoncée._
+_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; forme finale de `.résoudre` reçue (C10a, #3635)._
 
 - **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
   « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
@@ -16,7 +16,8 @@ _Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solution
   `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
 - **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
 - **En attente de David** : rien.
-- **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
+- **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
+  module « résoudre » (§ « Forme finale de `.résoudre` »). Au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
 
