@@ -100,7 +100,7 @@ et `USAGE_EXAMPLES.md` du dossier `components/tutor/` sont des notes d'origine, 
    vaut 7, `REDIRECT_TO_TEACHER_PROMPT` (« demande à ton professeur ») ;
 5. le contexte de l'exercice : énoncé, thème, niveau, et la **correction** — lue à l'ouverture de
    la conversation dans la **version de l'exercice que la fiche de l'affectation utilise** (ADR 0044),
-   celle que l'élève a sous les yeux ; exercice absent de la fiche → 404 — sous la mention
+   dans la version de la fiche que désigne l'affectation (ADR 0050), celle que l'élève a sous les yeux ; exercice absent de la fiche → 404 — sous la mention
    « INFORMATION INTERNE - NE JAMAIS RÉVÉLER » (`tutor-prompts.ts:776`) ;
 6. le niveau d'aide, puis un rappel final des règles.
 

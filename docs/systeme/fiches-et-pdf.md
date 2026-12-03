@@ -137,6 +137,9 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
  │           category, custom_title)                  ← ADR 0041
  ├── worksheet_classifications (node_id → classification_nodes, position)  ← notions, ADR 0041
  ├── worksheet_sections (title, instructions, position, translations)
+ │   (ADR 0050 : sections et lignes appartiennent à une version, `worksheet_versions`, et portent
+ │    une référence fixe `line_id` ; l'affectation désigne sa version, l'éditeur montre la dernière,
+ │    le cahier de textes et les liens de partage la dernière prête : `server/worksheets/worksheet-version.ts`)
  ├── worksheet_exercises (exercise_id → exercises, exercise_version_id → exercise_versions
  │                        (ADR 0044 : la version que la fiche utilise), section_id?, position, points,
  │                        custom_instructions, variation_index?, variant_mode/config (plus lus),
@@ -255,12 +258,14 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   `guidanceVariationIndex` (`src/lib/worksheets/student-copy.ts`) prend le niveau demandé, sinon le
   plus proche du côté le plus guidé. `worksheet_exercises.variation_index`, s'il est posé, prime.
 - **Valeurs tirées** (exercices à variables) : `copySeed` — affectation (fiche hors affectation), +
-  élève si l'affectation est individualisée (`individualized`, NULL = oui), + `worksheet_exercises.id`
-  (réordonner la fiche ne change rien). Non individualisée : même copie pour toute la classe.
+  élève si l'affectation est individualisée (`individualized`, NULL = oui), + `worksheet_exercises.line_id`,
+  la **référence fixe** de la ligne d'une version de la fiche à l'autre ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md) ;
+  égale à l'id de toute ligne d'avant les versions : aucune copie n'a changé). Réordonner la fiche ne
+  change rien, passer l'affectation à une autre version non plus pour un exercice présent dans les deux. Non individualisée : même copie pour toute la classe.
 - **Ordre** (option de fiche « mélanger les exercices », `config.shuffle_exercises` ; décision de
   David du 2026-10-13) : `copyExerciseOrder` (`worksheet-copy.ts`), **seulement dans une
   affectation**. Même portée que les valeurs (la classe, ou l'élève si l'affectation est
-  individualisée), mais une **graine dédiée par section**, `copyOrderSeed` (`…:ordre:<section>`
+  individualisée), mais une **graine dédiée par section** (sa référence fixe `line_id`), `copyOrderSeed` (`…:ordre:<section>`
   au lieu de `…:exercice:<id>`) : l'ordre ne se corrèle pas aux valeurs, mélanger ne change ni les
   valeurs ni les versions, et ajouter un exercice à une section ne rebat pas les autres. Mélange **à
   l'intérieur** de chaque groupe d'affichage (sections dans leur ordre, puis les exercices hors
