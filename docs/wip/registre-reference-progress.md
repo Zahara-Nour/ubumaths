@@ -12,9 +12,10 @@ _Mis à jour le 2026-12-03, après #3634 (C8b)._
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
   0 » et « Vus, non touchés » de la section « PR C8b ». **Dit à « calc »** : champs `law`,
   `chart`, `quantities` des lois ; `calculs.ts` doit retenir `result.law` (`memory.rememberLaw`).
-- **En attente de David** : le refus d'un paramètre de loi seulement approché (`ln(2)/5`,
-  `sqrt(2)`) — reco : garder le refus avec la valeur approchée à taper ; sinon tout écrire en « ≈ »
-  (PR à part). Reposé deux fois, sans réponse : NE PAS le compter comme tranché.
+- **Tranché le 2026-12-03 (« je te suis ») — NE PAS reposer** : un paramètre de loi seulement
+  approché (`ln(2)/5`, `sqrt(2)`) reste REFUSÉ avec la valeur approchée à taper (le « ≈ » partout
+  seulement si un élève y tombe) ; écart **V191** inscrit (`P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul) ;
+  V187 et V191 forment le lot `lois` de `docs/wip/ecarts-lots.md`, à prendre en premier.
 - **Prochaine action (validée par David, « oui », 2026-12-03)** : **SONDE, sans code**, dans une
   session neuve, avant toute phase 0 : la liste de ce que calculent la vue Graphe
   (`grapheur/analysis.ts`, `mathAST/analysis/critical-points.ts` : zéros, extremums,
