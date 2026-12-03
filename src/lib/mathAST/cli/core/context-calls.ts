@@ -16,6 +16,7 @@
  * @module mathAST/cli/core/context-calls
  */
 
+import { listCitedSentence } from './context-lists';
 import type { MathNode } from '../../types';
 import type { FunctionDefinition } from '../../eval/function-bindings';
 import type { CalculationContext } from './calculation-context';
@@ -166,6 +167,18 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 			return node;
 		});
 		if (refused !== null) return { reads: 'refusal', message: refused, code: 'INPUT_REFUSED' };
+	}
+	// `L + 1`, `f(L)`, `L(2)` : une liste citée comme un nombre (PR C7a)
+	const lists = context.lists?.();
+	if (lists !== undefined && lists.size > 0) {
+		let list: string | null = null;
+		mapNode(typed, (node) => {
+			if ((isVariable(node) || isFunction(node)) && lists.has(node.name)) list ??= node.name;
+			return node;
+		});
+		if (list !== null) {
+			return { reads: 'refusal', message: listCitedSentence(list), code: 'INPUT_REFUSED' };
+		}
 	}
 	// `f⁻¹(5)`, `f⁻¹` : la formule de la réciproque, calculée par l'appelant (PR C6b)
 	const inverses = reciprocalsReplaced(typed, context);

@@ -8,12 +8,16 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 _Mis à jour le 2026-12-03, après #3622 (C6b) ; phase 0 de C7 écrite._
 
-- **Prochaine action** : **PR C7 — phase 0 ÉCRITE, EN ATTENTE DE DAVID** (section « PR C7 —
-  phase 0 » en fin de journal) : quatre questions, Q-C7-1 (une mesure dans une commande),
-  Q-C7-2 (une liste dans une autre commande que `.stats`), Q-C7-3 (points et listes dans
-  `pnpm math` dès C7 ou à l'étape D), Q-C7-4 (une PR ou deux). **Rien n'est codé.** La sonde est
-  jetable (non commitée) ; ses résultats sont dans la section. **C4, C5, C6a, C6b ne sont pas
-  en prod** ; `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C7a — la grille** (phase 0 de C7 VALIDÉE le 2026-12-03, section
+  « PR C7 — phase 0 » en fin de journal) : tests rouges, code, revue `code-reviewer` Opus, PR.
+  Puis **C7b — la figure**, dans un nouveau worktree. **C4, C5, C6a, C6b ne sont pas en prod** ;
+  `deploy:prod` : sur demande de David.
+- **Phase 0 de C7 validée le 2026-12-03 (« Oui, les quatre (a) ») — NE PAS reposer** : Q-C7-1
+  (a) une mesure vaut sa valeur dans une commande (`.résoudre AC x = 10` → `S = {2}`), angle
+  approché refusé ; Q-C7-2 (a) une liste hors de `.stats` / `.ajustement`, ou prise dans un
+  calcul (`.stats 2L`), est refusée : « L est une liste : utilise .stats L » ; Q-C7-3 (a)
+  `pnpm math` inchangé jusqu'à l'étape D ; Q-C7-4 (a) DEUX PR : **C7a** la grille, **C7b** la
+  figure.
 - **Worktree / branche de C7** : `ubumaths-wt-registre-reference-c7`,
   `feat/registre-reference-c7` (ouverts le 2026-12-03).
 - **État après C6b (#3622)** : le contexte porte `reciprocals(base, on?)` (accès servi par la
@@ -5157,7 +5161,7 @@ p^{-1}(x) + 1` (une EXPRESSION qui cite `f⁻¹`) ne se calculait plus : `recipr
 - `tabuler.test.ts` (« abscisses et images d'un tableau ») tombe une fois en machine chargée
   (`≈ 6,75` au lieu de `6,75`), vert seul.
 
-## PR C7 — phase 0 : la figure et la grille dans une ligne (2026-12-03, À VALIDER par David)
+## PR C7 — phase 0 : la figure et la grille dans une ligne (2026-12-03, VALIDÉE par David)
 
 Worktree `ubumaths-wt-registre-reference-c7`, branche `feat/registre-reference-c7`. Rien n'est codé.
 
@@ -5296,3 +5300,11 @@ d'élèves.
   erreur (une liste de mots ne se crée que par la carte) ; `L_2` répond `L_2` ; `.tabuler f de
 0 à AC` répond la phrase d'usage ; `.domaine 1/(x - AC)` → « Je ne sais pas encore déterminer
   ce domaine » (suit Q-C7-1).
+
+### Réponses de David (2026-12-03 : « go », puis « Oui, les quatre (a) ») — NE PAS reposer
+
+- **Q-C7-1** (a) : dans une commande, une mesure vaut sa valeur ; un angle approché y est refusé.
+- **Q-C7-2** (a) : une liste hors de `.stats` / `.ajustement`, ou prise dans un calcul, est
+  refusée : « L est une liste : utilise .stats L ».
+- **Q-C7-3** (a) : `pnpm math` reste comme il est jusqu'à l'étape D.
+- **Q-C7-4** (a) : deux PR, C7a (la grille) puis C7b (la figure).

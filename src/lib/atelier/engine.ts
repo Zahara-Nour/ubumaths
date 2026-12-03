@@ -27,6 +27,7 @@ import type {
 	PiecewiseFunction
 } from '#lib/mathAST/cli/core/calculation-context.ts';
 import type { RecurrenceSequence } from '#lib/mathAST/cli/core/eval-state.ts';
+import type { ContextList } from '#lib/mathAST/cli/core/context-lists.ts';
 import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
@@ -175,8 +176,8 @@ function derivable(memory: ObjectMemory): AtelierObject[] {
  *
  * Depuis la PR C5 : les récurrences (le registre itère leurs termes) et le
  * premier rang des suites ; depuis la PR C6a : les ensembles « sur » ; depuis la PR C6b :
- * les réciproques, calculées quand une ligne les cite. N'y entrent pas encore (PR
- * suivantes de l'étape C) : les listes.
+ * les réciproques, calculées quand une ligne les cite ; depuis la PR C7a : les listes,
+ * relues quand une ligne les cite.
  *
  * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
  * Calcul et les cartes le demandent à chaque ligne.
@@ -220,6 +221,7 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		functions,
 		names,
 		reciprocals: reciprocalsOf(memory),
+		lists: () => listsOf(memory),
 		...(pending !== null && { pending }),
 		...(letters.size > 0 && { letters }),
 		...(refused.size > 0 && { refused }),
@@ -348,6 +350,27 @@ function setsOf(memory: ObjectMemory): Map<string, FunctionSet> {
 		});
 	}
 	return sets;
+}
+
+/**
+ * Les listes qui ont un contenu, pour le contexte (PR C7a) : leurs nombres et la
+ * ligne de la grille de chacun. Relues à chaque demande, jamais gardées avec le
+ * contexte : une liste suit les cellules de la grille, que `atelierMark` ne voit
+ * pas. Une liste vide n'y est pas — ceux qui la citent l'attendent, comme un
+ * objet non défini (`list-cited.ts`).
+ */
+function listsOf(memory: ObjectMemory): Map<string, ContextList> {
+	const lists = new Map<string, ContextList>();
+	for (const object of memory.objects) {
+		if (object.kind !== 'list' || object.definition.trim() === '') continue;
+		const numeric = object.status === 'ok' && object.categories === undefined;
+		lists.set(object.name, {
+			values: object.status === 'ok' ? object.values : [],
+			rows: object.status === 'ok' ? object.rows : [],
+			numeric
+		});
+	}
+	return lists;
 }
 
 /**

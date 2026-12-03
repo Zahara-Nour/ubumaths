@@ -638,9 +638,8 @@ describe('les refus, en français (D)', () => {
 		const result = run('.développer L', s);
 
 		expect(result.kind).toBe('refus');
-		expect(result.kind === 'refus' && result.message).toBe(
-			'« L » n’est pas une expression qu’on sait développer.'
-		);
+		// Le refus de toute commande de calcul (Q-C7-2, David, 2026-12-03)
+		expect(result.kind === 'refus' && result.message).toBe('L est une liste : utilise .stats L');
 	});
 
 	it('une saisie illisible', () => {

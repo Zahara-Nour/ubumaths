@@ -10,21 +10,11 @@
  * @module atelier/pairs
  */
 
+import { noCommonRowsSentence } from '#lib/mathAST/cli/core/context-lists.ts';
 import type { ListObject } from './types';
 
-/** Les lignes où chaque liste a une valeur ; `dropped` = celles qui n'en ont que dans certaines. */
-export function commonRows(lists: readonly ListObject[]): { rows: number[]; dropped: number } {
-	const sets = lists.map((list) => new Set(list.rows));
-	const all = new Set(lists.flatMap((list) => list.rows));
-	const rows = [...all].filter((row) => sets.every((set) => set.has(row))).sort((a, b) => a - b);
-	return { rows, dropped: all.size - rows.length };
-}
-
-/** Les nombres d'une liste sur ces lignes, dans leur ordre. */
-export function valuesOn(list: ListObject, rows: readonly number[]): number[] {
-	const byRow = new Map(list.rows.map((row, i) => [row, list.values[i]]));
-	return rows.map((row) => byRow.get(row)!);
-}
+// Une seule règle d'appariement, celle que lit le registre (`.stats L : M`, PR C7a)
+export { commonRows, droppedNote, valuesOn } from '#lib/mathAST/cli/core/context-lists.ts';
 
 /** Les modalités d'une liste qualitative sur ces lignes, dans leur ordre. */
 export function categoriesOn(list: ListObject, rows: readonly number[]): string[] {
@@ -34,12 +24,7 @@ export function categoriesOn(list: ListObject, rows: readonly number[]): string[
 
 /** « L et M n’ont aucune ligne remplie en commun. » — le bouton et la commande disent la même chose. */
 export function noCommonRowsMessage(a: ListObject, b: ListObject): string {
-	return `${a.name} et ${b.name} n’ont aucune ligne remplie en commun.`;
-}
-
-/** « 1 ligne incomplète écartée », « 2 lignes incomplètes écartées ». */
-export function droppedNote(count: number): string {
-	return count === 1 ? '1 ligne incomplète écartée' : `${count} lignes incomplètes écartées`;
+	return noCommonRowsSentence(a.name, b.name);
 }
 
 /** La première ligne où l'une des listes a une valeur et l'autre non, ou `null`. */

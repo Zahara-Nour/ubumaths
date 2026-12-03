@@ -138,6 +138,7 @@ import { tidy } from '../../tidy';
 // faisait charger `limits/known-limits` avant `nodesEqual` (« structurallyEqual is not a function »)
 import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
+import { seriesWithLists } from '../core/context-lists';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
@@ -907,14 +908,25 @@ export class WebReplEngine {
 			return this.executeConvertCommand(args);
 		}
 
-		// Handle .stats command
-		if (cmdName === 'stats') {
-			return this.executeStatsCommand(args);
-		}
-
-		// Handle .linreg command
-		if (cmdName === 'linreg') {
-			return this.executeLinregCommand(args);
+		// `.stats L`, `.linreg L : M` : les listes de l'appelant, lues dans le contexte et
+		// appariées ligne par ligne (PR C7a)
+		if (cmdName === 'stats' || cmdName === 'linreg') {
+			const series =
+				this.context === null
+					? { ok: true as const, text: args, note: null }
+					: seriesWithLists(args, this.context);
+			if (!series.ok) return refusedResult(series.message);
+			const result =
+				cmdName === 'stats'
+					? this.executeStatsCommand(series.text)
+					: this.executeLinregCommand(series.text);
+			if (series.note === null || !result.success) return result;
+			// La note sous la réponse, sauf pour l'outil qui l'affiche à part (`argumentRead`)
+			return {
+				...result,
+				output: this.argumentRead ? result.output : `${result.output}\n${series.note}`,
+				note: series.note
+			};
 		}
 
 		// Look up command in registry
