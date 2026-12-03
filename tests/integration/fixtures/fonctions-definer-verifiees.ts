@@ -898,6 +898,14 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'efface les liens de tag de la figure supprimée, seulement eux ; DEFINER car la suppression d’un compte arrive en cascade sous supabase_auth_admin (ADR 0027) ; garde d’appelant prof ou admin'
 	},
+	'worksheet_version_guard_delete()': {
+		justification:
+			'refuse la suppression de la seule version d’une fiche ou d’une version dont une ligne est citée par un signalement (ADR 0050) ; DEFINER pour voir les signalements que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
+	},
+	'worksheet_version_guard_update()': {
+		justification:
+			'refuse le retour « en préparation » d’une version utilisée par une affectation, et le changement de numéro (ADR 0050, Q11) ; DEFINER pour voir les affectations que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
+	},
 	'dictionary_entries_keep_version()': {
 		justification:
 			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'

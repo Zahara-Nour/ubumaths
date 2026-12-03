@@ -11,7 +11,8 @@
 --    référence fixe, version de chaque exercice, points, consignes, cadres, total) en préparation.
 --    Refus (VF001) si la dernière est encore en préparation (Q10). Droits de l'appelant (invoker) :
 --    les policies d'écriture des versions, sections et lignes décident (auteur ou admin).
--- 3. Gardes sur une version (déclencheurs, jouées aussi par PostgREST direct) :
+-- 3. Gardes sur une version (déclencheurs SECURITY DEFINER, pour voir toutes les affectations et
+--    tous les signalements ; jouées aussi par PostgREST direct) :
 --    - suppression refusée si c'est la seule version de la fiche (VF002) ou si un signalement
 --      d'élève cite une de ses lignes (VF003 : la cascade l'effacerait) ; la suppression de la
 --      fiche entière, elle, emporte tout comme avant ;
@@ -529,9 +530,17 @@ grant execute on function public.create_worksheet_version(uuid, text) to authent
 create function public.worksheet_version_guard_delete()
 returns trigger
 language plpgsql
+-- DEFINER : la garde doit voir TOUTES les affectations et tous les signalements, pas seulement
+-- ceux que la RLS montre à l'appelant (un prof ne lit que les affectations qu'il a créées). Elle ne
+-- rend aucune donnée, seulement un refus.
+security definer
 set search_path = public, pg_temp
 as $$
 begin
+	-- Garde d'appelant : seuls un prof ou un admin (ou le service, cascades comprises) arrivent ici
+	if coalesce(auth.role(), '') in ('anon', 'authenticated') and not public.is_teacher_or_admin() then
+		raise exception 'version change refused' using errcode = 'insufficient_privilege';
+	end if;
 	-- Suppression de la fiche entière (cascade) : elle emporte tout, comme avant
 	if not exists (select 1 from public.worksheets w where w.id = old.worksheet_id) then
 		return old;
@@ -555,6 +564,9 @@ begin
 end;
 $$;
 
+alter function public.worksheet_version_guard_delete() owner to postgres;
+revoke execute on function public.worksheet_version_guard_delete() from public, anon, authenticated;
+
 create trigger worksheet_versions_guard_delete
 	before delete on public.worksheet_versions
 	for each row execute function public.worksheet_version_guard_delete();
@@ -562,9 +574,17 @@ create trigger worksheet_versions_guard_delete
 create function public.worksheet_version_guard_update()
 returns trigger
 language plpgsql
+-- DEFINER : la garde doit voir TOUTES les affectations et tous les signalements, pas seulement
+-- ceux que la RLS montre à l'appelant (un prof ne lit que les affectations qu'il a créées). Elle ne
+-- rend aucune donnée, seulement un refus.
+security definer
 set search_path = public, pg_temp
 as $$
 begin
+	-- Garde d'appelant : seuls un prof ou un admin (ou le service, cascades comprises) arrivent ici
+	if coalesce(auth.role(), '') in ('anon', 'authenticated') and not public.is_teacher_or_admin() then
+		raise exception 'version change refused' using errcode = 'insufficient_privilege';
+	end if;
 	if new.number <> old.number or new.worksheet_id <> old.worksheet_id then
 		raise exception 'version number and worksheet are fixed' using errcode = 'VF005';
 	end if;
@@ -577,6 +597,9 @@ begin
 	return new;
 end;
 $$;
+
+alter function public.worksheet_version_guard_update() owner to postgres;
+revoke execute on function public.worksheet_version_guard_update() from public, anon, authenticated;
 
 create trigger worksheet_versions_guard_update
 	before update on public.worksheet_versions

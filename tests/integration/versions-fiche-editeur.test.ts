@@ -76,6 +76,7 @@ const JOURNAL_TOKEN = `versionsediteur${Date.now().toString(36)}abcdefghij`.slic
 
 let pg: Client;
 let profId: string;
+let adminId: string;
 let eleveId: string;
 let prof: SupabaseClient;
 let eleve: SupabaseClient;
@@ -250,6 +251,7 @@ beforeAll(async () => {
 	const s2 = await TestData.profile().withRole('student').create();
 	profId = p.id;
 	eleveId = s.id;
+	adminId = (await TestData.profile().withRole('admin').create()).id;
 
 	classeId = ((await TestData.class().create()) as { id: string }).id;
 	await sql('insert into public.class_members (class_id, student_id) values ($1, $2)', [
@@ -497,6 +499,55 @@ describe('gardes : suppression et retour en préparation', () => {
 			.select('status');
 		expect(error).toBeNull();
 		expect(data).toEqual([{ status: 'preparing' }]);
+	});
+
+	it('affectation créée par l’admin, invisible au prof : la garde la voit quand même (VF004)', async () => {
+		const fiche = await nouvelleFiche();
+		const affectation = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
+			 values ($1, $2, $3, 'active') returning id`,
+			[fiche.id, fiche.v1, adminId]
+		);
+		const vue = await prof.from('worksheet_assignments').select('id').eq('id', affectation.id);
+		expect(vue.data).toEqual([]);
+		const { data, error } = await prof
+			.from('worksheet_versions')
+			.update({ status: 'preparing' })
+			.eq('id', fiche.v1)
+			.select('id');
+		expect(error?.code).toBe('VF004');
+		expect(data).toBeNull();
+	});
+
+	it('signalement sur une affectation de l’admin : le prof ne supprime pas la version (VF003)', async () => {
+		const fiche = await nouvelleFiche();
+		const affectation = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
+			 values ($1, $2, $3, 'active') returning id`,
+			[fiche.id, fiche.v1, adminId]
+		);
+		await sql(
+			`insert into public.worksheet_error_reports (assignment_id, student_id, worksheet_exercise_id, description)
+			 values ($1, $2, $3, 'Il manque une donnée dans l’énoncé')`,
+			[affectation.id, eleveId, fiche.ligneHors]
+		);
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		await sql(`update public.worksheet_versions set status = 'ready' where id = $1`, [v2.id]);
+		await sql('update public.worksheet_assignments set worksheet_version_id = $1 where id = $2', [
+			v2.id,
+			affectation.id
+		]);
+		const { error } = await prof
+			.from('worksheet_versions')
+			.delete()
+			.eq('id', fiche.v1)
+			.select('id');
+		expect(error?.code).toBe('VF003');
+		const reste = await sql(
+			'select 1 from public.worksheet_error_reports where assignment_id = $1',
+			[affectation.id]
+		);
+		expect(reste).toHaveLength(1);
 	});
 
 	it('le numéro d’une version ne change pas (VF005)', async () => {
