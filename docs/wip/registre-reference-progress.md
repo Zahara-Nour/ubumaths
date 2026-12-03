@@ -6,18 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3629 (C7b)._
+_Mis à jour le 2026-12-03, après #3630 (C7b bis)._
 
-- **En cours** : **PR C7b bis** (retouches de la mesure dans une commande, section en fin de
-  journal ; worktree `ubumaths-wt-registre-reference-c7b-retouches`, branche
-  `fix/registre-reference-c7b-retouches`) : écrite et relue ; reste push, PR, CI, `pnpm pr:merger`.
+- **C7b bis (#3630) mergée** : retouches de la mesure dans une commande (valeur sans parenthèses
+  inutiles, `(AB)` seule refusée ; section « PR C7b bis » en fin de journal). **Inscrits hors de
+  ce chantier, dits à David** : **V183** (`A(1 ; 2)` dans le champ de maths), **V184** (un angle
+  ajouté à un nombre dans une commande).
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
   Déjà dit pour C8 : `.stats a ; 3 ; 4` et `.stats L ; a` (a une valeur), `.stats AC ; 3` (une
   mesure) y sont encore refusées ; la calculatrice a besoin des valeurs + effectifs et des deux
-  variables (section « Message de la session calc »). **C7b (#3629) est mergée. C4, C5, C6a,
-  C6b, C7a, C7b ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+  variables (section « Message de la session calc »). **C7b (#3629) et C7b bis (#3630) sont mergées. C4, C5, C6a,
+  C6b, C7a, C7b, C7b bis ne sont pas en prod** ; `deploy:prod` : sur demande de David.
 - **État après C7b** : `object-memory/figure-line.ts` conduit la figure dans une ligne
   (`FigureDesk`) ; `calcul.ts` garde l'ordre des contrôles et l'habillage ; une mesure vaut sa
   valeur dans une commande (`measuredArgument`). **Dit à David le 2026-12-03 (au merge de #3629), pas des questions** :
@@ -230,7 +231,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C7b retiré au merge de #3629) ; C8 ouvre le sien.
+- **Worktree / branche** : aucun (celui de C7b bis retiré au merge de #3630) ; C8 ouvre le sien.
 
 ---
 
