@@ -59,8 +59,25 @@ const EXCLUDED = {
 		'school_id',
 		'title'
 	],
-	worksheet_sections: ['id', 'created_at', 'updated_at', 'worksheet_id'],
-	worksheet_exercises: ['id', 'created_at', 'updated_at', 'worksheet_id', 'section_id']
+	// Version et référence fixe (ADR 0050) : la copie est une fiche neuve, sa v1 et ses propres
+	// références
+	worksheet_sections: [
+		'id',
+		'created_at',
+		'updated_at',
+		'worksheet_id',
+		'worksheet_version_id',
+		'line_id'
+	],
+	worksheet_exercises: [
+		'id',
+		'created_at',
+		'updated_at',
+		'worksheet_id',
+		'section_id',
+		'worksheet_version_id',
+		'line_id'
+	]
 } as const;
 
 // ============================================================================

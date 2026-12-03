@@ -110,6 +110,7 @@ function supabase(
 				versionedLine(
 					{
 						id: WE_ID,
+						line_id: WE_ID,
 						position: 1,
 						points: null,
 						custom_instructions: null,
@@ -205,7 +206,7 @@ describe('API élève : la copie suit l’affectation', () => {
 		const studentId = STUDENTS[2];
 		const view = await fetchCopy(supabase('guided', true), studentId);
 		const expected = resolveWorksheetExerciseCopy(
-			{ id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
+			{ line_id: WE_ID, variation_index: null, exercise: twoLevelExercise() },
 			assignmentCopyScope(
 				{
 					id: ASSIGNMENT_ID,

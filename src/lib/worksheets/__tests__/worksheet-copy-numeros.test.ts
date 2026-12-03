@@ -41,12 +41,13 @@ const PLACEMENTS: Placement[] = [
 ];
 
 const SECTIONS = [
-	{ id: 'sB', title: 'B', instructions: null, position: 2 },
-	{ id: 'sA', title: 'A', instructions: null, position: 1 }
+	{ id: 'sB', line_id: 'sB', title: 'B', instructions: null, position: 2 },
+	{ id: 'sA', line_id: 'sA', title: 'A', instructions: null, position: 1 }
 ];
 
 const ROWS = PLACEMENTS.map((p) => ({
 	id: `we-${p.id}`,
+	line_id: `we-${p.id}`,
 	section_id: p.section,
 	position: p.position
 }));
@@ -70,6 +71,7 @@ function worksheet(config: Record<string, unknown>, withVariables = false): Work
 		sections: SECTIONS,
 		worksheet_exercises: PLACEMENTS.map((p) => ({
 			id: `we-${p.id}`,
+			line_id: `we-${p.id}`,
 			exercise_id: `ex-${p.id}`,
 			position: p.position,
 			points: null,

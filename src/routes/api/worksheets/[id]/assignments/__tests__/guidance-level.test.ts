@@ -13,6 +13,7 @@ import { tableMock, type TableMock } from '#lib/server/worksheets/__tests__/tabl
 const FICHE = '550e8400-e29b-41d4-a716-446655440000';
 const PROF = '550e8400-e29b-41d4-a716-446655440001';
 const CLASSE = '550e8400-e29b-41d4-a716-446655440002';
+const VERSION_PRETE = '550e8400-e29b-41d4-a716-446655440009';
 const AFFECTATION = '550e8400-e29b-41d4-a716-446655440003';
 
 function locals(mock: TableMock) {
@@ -33,6 +34,7 @@ function supabase(writtenRow: Record<string, unknown> | null = null): TableMock 
 		worksheets: { data: { id: FICHE, created_by: PROF, status: 'published' }, error: null },
 		profiles: { data: { role: 'teacher' }, error: null },
 		classes: { data: [{ id: CLASSE, name: '6e A', is_active: true }], error: null },
+		worksheet_versions: { data: { id: VERSION_PRETE, status: 'ready' }, error: null },
 		worksheet_assignments: { data: row, error: null },
 		worksheet_assignment_classes: { data: [], error: null }
 	});

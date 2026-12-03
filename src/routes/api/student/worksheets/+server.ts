@@ -63,6 +63,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				`
 				id,
 				worksheet_id,
+				worksheet_version_id,
 				available_from,
 				closes_at,
 				show_corrections,
@@ -154,25 +155,17 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			(assignments ?? []).map((a) => a.id)
 		);
 
-		// Get exercise counts for all worksheets in a separate query
-		const worksheetIds = [
-			...new Set(
-				(assignments ?? []).map((a) => {
-					const worksheet = getFirstOrSelf(
-						a.worksheets as unknown as { id: string; title: string; type: string }
-					);
-					return worksheet.id;
-				})
-			)
-		];
+		// Exercise counts per version of the worksheet: each assignment shows the version it
+		// designates (ADR 0050)
+		const versionIds = [...new Set((assignments ?? []).map((a) => a.worksheet_version_id))];
 
 		const exerciseCountMap = new Map<string, number>();
 
-		if (worksheetIds.length > 0) {
+		if (versionIds.length > 0) {
 			const { data: exerciseCounts, error: exerciseCountsError } = await locals.supabase
 				.from('worksheet_exercises')
-				.select('worksheet_id')
-				.in('worksheet_id', worksheetIds);
+				.select('worksheet_version_id')
+				.in('worksheet_version_id', versionIds);
 
 			// Enrichissement d'affichage : son absence ne ferme pas l'écran, mais elle
 			// laisse une trace.
@@ -183,8 +176,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			if (exerciseCounts) {
 				// Count exercises per worksheet
 				for (const ec of exerciseCounts) {
-					const current = exerciseCountMap.get(ec.worksheet_id) ?? 0;
-					exerciseCountMap.set(ec.worksheet_id, current + 1);
+					const current = exerciseCountMap.get(ec.worksheet_version_id) ?? 0;
+					exerciseCountMap.set(ec.worksheet_version_id, current + 1);
 				}
 			}
 		}
@@ -206,7 +199,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				available_from: assignment.available_from,
 				closes_at: assignment.closes_at,
 				show_corrections: assignment.show_corrections ?? false,
-				exercise_count: exerciseCountMap.get(worksheet.id) ?? 0
+				exercise_count: exerciseCountMap.get(assignment.worksheet_version_id) ?? 0
 			};
 		});
 

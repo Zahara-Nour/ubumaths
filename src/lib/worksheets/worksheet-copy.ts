@@ -95,17 +95,29 @@ export function localizedExerciseTitle(
 
 /** Un exercice de la fiche (`worksheet_exercises`) et son contenu */
 export interface WorksheetExerciseCopyRow {
-	/** `worksheet_exercises.id` : il entre dans la graine */
-	id: string;
+	/**
+	 * `worksheet_exercises.line_id` : il entre dans la graine. Référence fixe de la ligne d'une
+	 * version de la fiche à l'autre (ADR 0050) : la copie de l'élève ne change pas quand son
+	 * affectation passe à une autre version. Égale à l'id pour toute ligne d'avant les versions.
+	 */
+	line_id: string;
 	/** Version imposée par la fiche : prime sur le niveau */
 	variation_index: number | null;
 	exercise: ExerciseContentRow;
 }
 
+/** Une section de la fiche, pour mélanger la copie : sa référence fixe entre dans la graine */
+export type CopySection = NumberableSection & {
+	/** `worksheet_sections.line_id` (ADR 0050) ; égale à l'id pour toute section d'avant les versions */
+	line_id: string;
+};
+
 /** Ce qu'il faut d'un exercice de la fiche pour l'ordonner */
 export interface OrderableWorksheetExercise {
 	/** `worksheet_exercises.id` */
 	id: string;
+	/** `worksheet_exercises.line_id` : départage le mélange, d'une version à l'autre (ADR 0050) */
+	line_id: string;
 	position: number;
 	section_id?: string | null;
 }
@@ -195,18 +207,18 @@ export function resolveWorksheetExerciseCopy(
 ): CopyExercise {
 	return resolveCopyExercise(toExerciseTemplate(row.exercise), {
 		level: scope.level,
-		seed: worksheetExerciseSeed(row.id, scope),
+		seed: worksheetExerciseSeed(row.line_id, scope),
 		locale: scope.locale,
 		forcedVariationIndex: row.variation_index
 	});
 }
 
-/** La graine des valeurs d'un exercice de la copie (`worksheet_exercises.id`) */
-export function worksheetExerciseSeed(worksheetExerciseId: string, scope: CopyScope): number {
+/** La graine des valeurs d'un exercice de la copie (`worksheet_exercises.line_id`, ADR 0050) */
+export function worksheetExerciseSeed(lineId: string, scope: CopyScope): number {
 	return copySeed({
 		assignmentId: scope.assignmentId,
 		worksheetId: scope.worksheetId,
-		worksheetExerciseId,
+		worksheetExerciseId: lineId,
 		studentId: scope.studentId,
 		individualized: scope.individualized
 	});
@@ -236,14 +248,15 @@ export function shufflesExercises(config: unknown, scope: CopyScope): boolean {
  */
 export function copyExerciseOrder<E extends OrderableWorksheetExercise>(
 	exercises: readonly E[],
-	sections: readonly NumberableSection[],
+	sections: readonly CopySection[],
 	scope: CopyScope,
 	config: unknown
 ): E[] | null {
 	if (!shufflesExercises(config, scope)) return null;
 	// Point de départ indépendant de l'ordre de la base : position, puis identifiant
 	const start = [...exercises].sort(
-		(a, b) => a.position - b.position || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+		(a, b) =>
+			a.position - b.position || (a.line_id < b.line_id ? -1 : a.line_id > b.line_id ? 1 : 0)
 	);
 	return groupExercisesForDisplay(start, sections, { preserveExerciseOrder: true }).flatMap(
 		(group) => {
@@ -253,7 +266,8 @@ export function copyExerciseOrder<E extends OrderableWorksheetExercise>(
 					worksheetId: scope.worksheetId,
 					studentId: scope.studentId,
 					individualized: scope.individualized,
-					sectionId: group.section?.id ?? null
+					// Référence fixe de la section : même ordre d'une version à l'autre (ADR 0050)
+					sectionId: group.section?.line_id ?? null
 				})
 			);
 			return shuffled(
@@ -273,7 +287,7 @@ export function copyExerciseOrder<E extends OrderableWorksheetExercise>(
  */
 export function copyDisplayNumbers<E extends OrderableWorksheetExercise>(
 	exercises: readonly E[],
-	sections: readonly NumberableSection[],
+	sections: readonly CopySection[],
 	scope: CopyScope,
 	config: unknown
 ): Map<string, number> {
@@ -306,7 +320,11 @@ export function buildWorksheetCopy(worksheet: WorksheetForCopy, scope: CopyScope
 	const exercises = worksheetExercises.map((we) => {
 		const copy = we.exercise
 			? resolveWorksheetExerciseCopy(
-					{ id: we.id, variation_index: we.variation_index ?? null, exercise: we.exercise },
+					{
+						line_id: we.line_id,
+						variation_index: we.variation_index ?? null,
+						exercise: we.exercise
+					},
 					scope
 				)
 			: { statement: '', solution: '', answers: '', hints: undefined, variationIndex: 0 };

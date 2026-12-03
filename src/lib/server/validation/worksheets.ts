@@ -770,6 +770,10 @@ export const worksheetResponseSchema = z.object({
 export const worksheetSectionResponseSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_id: z.string().uuid(),
+	/** Version de la fiche qui la porte, et référence fixe d'une version à l'autre (ADR 0050) ;
+	 * sans ces clés, le schéma les retire et la copie perd sa graine */
+	worksheet_version_id: z.string().uuid(),
+	line_id: z.string().uuid(),
 	title: z.string(),
 	instructions: z.string().nullable(),
 	position: z.number().int(),
@@ -785,6 +789,10 @@ export const worksheetSectionResponseSchema = z.object({
 export const worksheetExerciseResponseSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_id: z.string().uuid(),
+	/** Version de la fiche qui la porte, et référence fixe d'une version à l'autre (ADR 0050) ;
+	 * sans ces clés, le schéma les retire et la copie perd sa graine */
+	worksheet_version_id: z.string().uuid(),
+	line_id: z.string().uuid(),
 	exercise_id: z.string().uuid(),
 	/** Version de l'exercice choisie par la fiche (ADR 0044) ; sans la clé, le schéma la retire */
 	exercise_version_id: z.string().uuid().optional(),

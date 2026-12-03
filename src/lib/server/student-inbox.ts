@@ -469,6 +469,8 @@ async function fetchWorksheetItems(
 	if (assignments.length === 0) return [];
 
 	const worksheetIds = Array.from(new Set(assignments.map((a) => a.worksheet_id)));
+	// Chaque affectation désigne une version de sa fiche (ADR 0050) : ce sont SES exercices
+	const versionIds = Array.from(new Set(assignments.map((a) => a.worksheet_version_id)));
 	const referencedClassIds = Array.from(new Set(classByAssignment.values()));
 
 	const [worksheetsRes, classNames, exercisesRes] = await Promise.all([
@@ -476,8 +478,8 @@ async function fetchWorksheetItems(
 		fetchClassNames(supabase, referencedClassIds),
 		supabase
 			.from('worksheet_exercises')
-			.select('worksheet_id, exercise_id')
-			.in('worksheet_id', worksheetIds)
+			.select('worksheet_version_id, exercise_id')
+			.in('worksheet_version_id', versionIds)
 	]);
 	logError('worksheet.worksheets', worksheetsRes.error);
 	logError('worksheet.exercises', exercisesRes.error);
@@ -488,15 +490,15 @@ async function fetchWorksheetItems(
 	// quand il a positionné TOUS ses exercices (maîtrisé / à retravailler / non
 	// travaillé). Avant ce correctif, une fiche assignée restait indéfiniment
 	// « à faire ».
-	const exerciseIdsByWorksheet = new Map<string, Set<string>>();
+	const exerciseIdsByVersion = new Map<string, Set<string>>();
 	for (const row of exercisesRes.data ?? []) {
-		const set = exerciseIdsByWorksheet.get(row.worksheet_id) ?? new Set<string>();
+		const set = exerciseIdsByVersion.get(row.worksheet_version_id) ?? new Set<string>();
 		set.add(row.exercise_id);
-		exerciseIdsByWorksheet.set(row.worksheet_id, set);
+		exerciseIdsByVersion.set(row.worksheet_version_id, set);
 	}
 
 	const allExerciseIds = Array.from(
-		new Set([...exerciseIdsByWorksheet.values()].flatMap((set) => [...set]))
+		new Set([...exerciseIdsByVersion.values()].flatMap((set) => [...set]))
 	);
 
 	const masteryByExercise = new Map<string, string>();
@@ -511,8 +513,8 @@ async function fetchWorksheetItems(
 	}
 
 	/** Dernière auto-évaluation si la fiche est entièrement positionnée, sinon null. */
-	function worksheetDoneAt(worksheetId: string): string | null {
-		const exerciseIds = exerciseIdsByWorksheet.get(worksheetId);
+	function worksheetDoneAt(versionId: string): string | null {
+		const exerciseIds = exerciseIdsByVersion.get(versionId);
 		if (!exerciseIds || exerciseIds.size === 0) return null;
 		let latest: string | null = null;
 		for (const id of exerciseIds) {
@@ -527,7 +529,7 @@ async function fetchWorksheetItems(
 
 	function toItem(assignment: WorksheetAssignmentRow, viaClass: boolean): WorkItem {
 		const worksheet = worksheetById.get(assignment.worksheet_id);
-		const doneAt = worksheetDoneAt(assignment.worksheet_id);
+		const doneAt = worksheetDoneAt(assignment.worksheet_version_id);
 		// La classe sert à AFFICHER, `via` à départager. Une affectation atteinte à
 		// la fois par la classe et nominalement produit deux items : le direct
 		// gagne, et il garde sa puce de classe, puisque l'affectation vise bien la

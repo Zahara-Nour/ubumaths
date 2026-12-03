@@ -6,6 +6,7 @@
  */
 
 import { throwServerError } from '#lib/server/utils/error-handler.ts';
+import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import {
 	latestVersionId,
 	WORKSHEET_LINE_VERSION,
@@ -87,6 +88,12 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.school_id
 	);
 
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
 	// Fetch worksheet exercises with joined exercise data
 	const { data: exerciseLines, error: dbError } = await locals.supabase
 		.from('worksheet_exercises')
@@ -102,7 +109,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			${WORKSHEET_LINE_VERSION}
 		`
 		)
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.order('position', { ascending: true });
 
 	if (dbError) {
@@ -184,13 +191,19 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		throw error(500, "Impossible d'ajouter l'exercice à la fiche");
 	}
 
-	// Verify section exists if provided
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
+	// Verify section exists if provided (in the edited version)
 	if (data.section_id) {
 		const { data: sectionExists, error: sectionError } = await locals.supabase
 			.from('worksheet_sections')
 			.select('id')
 			.eq('id', data.section_id)
-			.eq('worksheet_id', params.id)
+			.eq('worksheet_version_id', versionId)
 			.single();
 
 		if (sectionError || !sectionExists) {
@@ -198,11 +211,17 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		}
 	}
 
+	// Ligne neuve : sa référence fixe est son propre id (ADR 0050)
+	const lineId = crypto.randomUUID();
+
 	// Create worksheet exercise
 	const { data: worksheetExercise, error: dbError } = await locals.supabase
 		.from('worksheet_exercises')
 		.insert({
+			id: lineId,
+			line_id: lineId,
 			worksheet_id: params.id,
+			worksheet_version_id: versionId,
 			exercise_id: data.exercise_id,
 			exercise_version_id: exerciseVersionId,
 			section_id: data.section_id ?? null,
@@ -282,12 +301,18 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 	const { exercises } = validation.data;
 
-	// Verify all exercises belong to this worksheet
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
+	// Verify all exercises belong to this worksheet, in the edited version
 	const exerciseIds = exercises.map((e) => e.id);
 	const { data: existingExercises, error: fetchError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('id')
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.in('id', exerciseIds);
 
 	if (fetchError) {

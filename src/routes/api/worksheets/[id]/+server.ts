@@ -6,6 +6,7 @@
  */
 
 import { error } from '@sveltejs/kit';
+import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { loadStyleTemplate } from '#lib/server/worksheets/worksheet-styles.ts';
@@ -87,11 +88,17 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.school_id
 	);
 
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, worksheet.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
 	// Fetch sections
 	const { data: sections, error: sectionsError } = await locals.supabase
 		.from('worksheet_sections')
 		.select('*')
-		.eq('worksheet_id', worksheet.id)
+		.eq('worksheet_version_id', versionId)
 		.order('position', { ascending: true });
 
 	if (sectionsError) {
@@ -115,7 +122,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			${WORKSHEET_LINE_VERSION}
 		`
 		)
-		.eq('worksheet_id', worksheet.id)
+		.eq('worksheet_version_id', versionId)
 		.order('position', { ascending: true });
 
 	if (exercisesError) {

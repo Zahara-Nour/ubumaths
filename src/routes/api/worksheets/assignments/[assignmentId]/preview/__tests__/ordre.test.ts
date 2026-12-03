@@ -62,11 +62,13 @@ const STUDENTS = [
 const ROWS = [
 	...[1, 2, 3, 4, 5, 6].map((n) => ({
 		id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+		line_id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
 		position: n,
 		section_id: SECTION_ID as string | null
 	})),
 	...[1, 2].map((n) => ({
 		id: `550e8400-e29b-41d4-a716-4466554402${n}0`,
+		line_id: `550e8400-e29b-41d4-a716-4466554402${n}0`,
 		position: n,
 		section_id: null
 	}))
@@ -139,7 +141,14 @@ function supabase(
 			? { data: null, error: { message: 'panne' } }
 			: {
 					data: [
-						{ id: SECTION_ID, title: 'A', instructions: null, translations: null, position: 1 }
+						{
+							id: SECTION_ID,
+							line_id: SECTION_ID,
+							title: 'A',
+							instructions: null,
+							translations: null,
+							position: 1
+						}
 					],
 					error: null
 				}
@@ -186,7 +195,7 @@ function expectedOrder(individualized: boolean, studentId?: string): string[] {
 		{ id: ASSIGNMENT_ID, worksheet_id: WORKSHEET_ID, guidance_level: 'guided', individualized },
 		{ studentId }
 	);
-	const sections = [{ id: SECTION_ID, position: 1 }];
+	const sections = [{ id: SECTION_ID, line_id: SECTION_ID, position: 1 }];
 	return (copyExerciseOrder(ROWS, sections, scope, { shuffle_exercises: true }) ?? []).map(
 		(row) => row.id
 	);

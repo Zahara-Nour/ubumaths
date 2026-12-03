@@ -745,6 +745,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'classe ou affectation individuelle de auth.uid()'
 	},
+	'student_has_worksheet_version_access(p_version_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'classe ou affectation individuelle de auth.uid(), restreinte aux affectations qui désignent cette version de fiche (ADR 0050)'
+	},
 	'teacher_owns_riddle(p_riddle_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'created_by = auth.uid()'

@@ -21,7 +21,8 @@ import { DELETE as deleteSection } from '../../src/routes/api/worksheets/[id]/se
 import {
 	cleanupAllTestData,
 	createServiceRoleClient,
-	latestTestVersionId
+	latestTestVersionId,
+	newTestLine
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -58,6 +59,7 @@ describe('supprimer une section : ses exercices passent dans « Sans section »'
 		const { data, error } = await service
 			.from('worksheet_exercises')
 			.insert({
+				...(await newTestLine(worksheetId)),
 				worksheet_id: worksheetId,
 				exercise_id: exercise.id,
 				exercise_version_id: await latestTestVersionId(exercise.id),
@@ -92,7 +94,12 @@ describe('supprimer une section : ses exercices passent dans « Sans section »'
 
 		const { data: section, error: sectionError } = await service
 			.from('worksheet_sections')
-			.insert({ worksheet_id: worksheetId, title: 'Calcul', position: 1 })
+			.insert({
+				...(await newTestLine(worksheetId)),
+				worksheet_id: worksheetId,
+				title: 'Calcul',
+				position: 1
+			})
 			.select('id')
 			.single();
 		if (sectionError) throw new Error(`section : ${sectionError.message}`);

@@ -16,6 +16,7 @@
  */
 
 import { error } from '@sveltejs/kit';
+import { latestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -38,16 +39,23 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		throw error(400, 'Numéro d’exercice invalide');
 	}
 
+	// Les numéros de la fiche telle que la montre le cahier de textes : la dernière version prête
+	// (ADR 0050, Q7), comme `resolveExercisesAtDisplayNumbers`
+	const versionId = await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
+	if (!versionId) {
+		throw error(404, 'Fiche introuvable');
+	}
+
 	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =
 		await Promise.all([
 			locals.supabase
 				.from('worksheet_exercises')
 				.select('id, section_id, position')
-				.eq('worksheet_id', worksheetId),
+				.eq('worksheet_version_id', versionId),
 			locals.supabase
 				.from('worksheet_sections')
 				.select('id, position')
-				.eq('worksheet_id', worksheetId)
+				.eq('worksheet_version_id', versionId)
 		]);
 
 	if (exercisesError || sectionsError) {

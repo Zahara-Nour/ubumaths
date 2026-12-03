@@ -26,6 +26,8 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 
 const ROW = {
 	id: WE_ID,
+	line_id: WE_ID,
+	worksheet_version_id: '550e8400-e29b-41d4-a716-446655440014',
 	worksheet_id: WORKSHEET_ID,
 	exercise_id: '550e8400-e29b-41d4-a716-446655440013',
 	section_id: null,

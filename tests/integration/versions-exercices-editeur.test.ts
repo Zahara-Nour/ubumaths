@@ -37,7 +37,9 @@ import {
 import { PUT as putExerciseRoute } from '../../src/routes/api/exercises/[id]/+server';
 import {
 	cleanupAllTestData,
-	createServiceRoleClient
+	createServiceRoleClient,
+	newTestLine,
+	testAssignmentVersion
 } from '../helpers/database/trigger-test-helpers';
 import { createAuthenticatedClient } from '../helpers/database/supabase-client';
 import { TestData } from '../helpers/database/test-data-factory';
@@ -183,6 +185,7 @@ beforeAll(async () => {
 		.single();
 	if (wsError) throw new Error(wsError.message);
 	await service.from('worksheet_exercises').insert({
+		...(await newTestLine(ws.id)),
 		worksheet_id: ws.id,
 		exercise_id: exerciseId,
 		exercise_version_id: v1Id,
@@ -190,7 +193,12 @@ beforeAll(async () => {
 	});
 	const { data: assignment } = await service
 		.from('worksheet_assignments')
-		.insert({ worksheet_id: ws.id, status: 'active', created_by: teacherId })
+		.insert({
+			worksheet_id: ws.id,
+			...(await testAssignmentVersion(ws.id)),
+			status: 'active',
+			created_by: teacherId
+		})
 		.select('id')
 		.single();
 	// L'élève lit l'exercice (fiche distribuée à sa classe) : il pourrait tenter d'écrire

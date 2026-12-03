@@ -287,7 +287,9 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 - `src/lib/server/student-inbox.ts` (`getStudentWorkInbox`) est la **boîte de travail** de
   l'élève : évaluations, exercices, fiches et Python à faire, rangés en cinq sections
   (`late`, `thisWeek`, `later`, `noDeadline`, `doneRecently`). Une affectation d'exercice
-  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Rien à voir avec les messages.
+  `public` n'y figure pas (elle n'ouvre rien, cf. [exercices.md](exercices.md)). Une fiche est « faite »
+  quand l'élève a positionné tous les exercices de la version de la fiche que désigne son affectation
+  ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)). Rien à voir avec les messages.
   Composants `src/lib/components/student-inbox/` ; appelée par
   `src/routes/(protected)/dashboard/+page.server.ts` et `dashboard/student/work/+page.server.ts`.
 - `src/lib/stores/hashtags.svelte.ts` alimente l'extension `#` de l'éditeur riche

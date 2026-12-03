@@ -6,6 +6,7 @@
  */
 
 import { throwServerError } from '#lib/server/utils/error-handler.ts';
+import { editedWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -81,11 +82,17 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		profile.school_id
 	);
 
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
 	// Fetch sections
 	const { data: sections, error: dbError } = await locals.supabase
 		.from('worksheet_sections')
 		.select('*')
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.order('position', { ascending: true });
 
 	if (dbError) {
@@ -138,11 +145,23 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 	const data = validation.data;
 
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
+	// Section neuve : sa référence fixe est son propre id (ADR 0050)
+	const sectionId = crypto.randomUUID();
+
 	// Create section
 	const { data: section, error: dbError } = await locals.supabase
 		.from('worksheet_sections')
 		.insert({
+			id: sectionId,
+			line_id: sectionId,
 			worksheet_id: params.id,
+			worksheet_version_id: versionId,
 			title: data.title,
 			instructions: data.instructions ?? null,
 			translations: data.translations ?? null,
@@ -216,12 +235,18 @@ export const PUT: RequestHandler = async ({ locals, params, request }) => {
 
 	const { sections } = validation.data;
 
-	// Verify all sections belong to this worksheet
+	// La version que montre l'éditeur : la dernière (ADR 0050)
+	const versionId = await editedWorksheetVersionId(locals.supabase, params.id);
+	if (!versionId) {
+		throw error(500, 'Impossible de charger la version de la fiche');
+	}
+
+	// Verify all sections belong to this worksheet, in the edited version
 	const sectionIds = sections.map((s) => s.id);
 	const { data: existingSections, error: fetchError } = await locals.supabase
 		.from('worksheet_sections')
 		.select('id')
-		.eq('worksheet_id', params.id)
+		.eq('worksheet_version_id', versionId)
 		.in('id', sectionIds);
 
 	if (fetchError) {

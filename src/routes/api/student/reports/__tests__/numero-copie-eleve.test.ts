@@ -23,6 +23,7 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 }));
 
 const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
+const FICHE_VERSION_ID = '550e8400-e29b-41d4-a716-4466554403f2';
 const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 const STUDENTS = [1, 2, 3, 4, 5, 6].map((n) => `550e8400-e29b-41d4-a716-44665544050${n}`);
 const CONFIG = { shuffle_exercises: true };
@@ -30,6 +31,8 @@ const EXERCISE = twoLevelExercise();
 
 const ROWS = [1, 2, 3, 4, 5, 6].map((n) => ({
 	id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+	line_id: `550e8400-e29b-41d4-a716-4466554401${n}0`,
+	worksheet_version_id: FICHE_VERSION_ID,
 	section_id: null,
 	position: n
 }));
@@ -38,6 +41,7 @@ const REPORTED = ROWS[0];
 const ASSIGNMENT = {
 	id: ASSIGNMENT_ID,
 	worksheet_id: WORKSHEET_ID,
+	worksheet_version_id: FICHE_VERSION_ID,
 	guidance_level: 'guided',
 	individualized: true
 };

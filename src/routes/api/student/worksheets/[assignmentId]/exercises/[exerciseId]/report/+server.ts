@@ -118,6 +118,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				`
 				id,
 				worksheet_id,
+				worksheet_version_id,
 				guidance_level,
 				individualized,
 				worksheets!inner (
@@ -145,9 +146,10 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		const { data: worksheetLine, error: weError } = await locals.supabase
 			.from('worksheet_exercises')
 			.select(
-				`id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
+				`id, line_id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
 			)
-			.eq('worksheet_id', worksheet.id)
+			// La ligne de la version que désigne l'affectation (ADR 0050)
+			.eq('worksheet_version_id', assignment.worksheet_version_id)
 			.eq('exercise_id', exerciseId)
 			.single();
 
@@ -165,7 +167,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		const variationIndex = exerciseContent
 			? resolveWorksheetExerciseCopy(
 					{
-						id: worksheetExercise.id,
+						line_id: worksheetExercise.line_id,
 						variation_index: worksheetExercise.variation_index,
 						exercise: exerciseContent
 					},
@@ -173,7 +175,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				).variationIndex
 			: null;
 		// Graine de la copie : 31 bits, tient dans la colonne `integer`
-		const seed = worksheetExerciseSeed(worksheetExercise.id, copyScope);
+		const seed = worksheetExerciseSeed(worksheetExercise.line_id, copyScope);
 
 		// Step 5: Check report limit (max 10 per exercise per student)
 		const MAX_REPORTS_PER_EXERCISE = 10;

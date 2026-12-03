@@ -31,6 +31,7 @@ vi.mock('#lib/server/middleware/auth.ts', () => ({
 
 const ASSIGNMENT_ID = '550e8400-e29b-41d4-a716-446655440010';
 const WORKSHEET_ID = '550e8400-e29b-41d4-a716-446655440011';
+const VERSION_ID = '550e8400-e29b-41d4-a716-446655440013';
 const WE_ID = '550e8400-e29b-41d4-a716-446655440012';
 const EXERCISE = twoLevelExercise();
 
@@ -43,6 +44,7 @@ function supabase(guidanceLevel: string, individualized: boolean): TableMock {
 					{
 						id: ASSIGNMENT_ID,
 						worksheet_id: WORKSHEET_ID,
+						worksheet_version_id: VERSION_ID,
 						guidance_level: guidanceLevel,
 						individualized
 					}
@@ -52,6 +54,7 @@ function supabase(guidanceLevel: string, individualized: boolean): TableMock {
 					data: {
 						id: ASSIGNMENT_ID,
 						worksheet_id: WORKSHEET_ID,
+						worksheet_version_id: VERSION_ID,
 						guidance_level: guidanceLevel,
 						individualized,
 						worksheets: { id: WORKSHEET_ID, title: 'Fiche', created_by: 'prof' }
@@ -60,14 +63,26 @@ function supabase(guidanceLevel: string, individualized: boolean): TableMock {
 				}
 			},
 			worksheet_exercises: {
-				data: [{ id: WE_ID, section_id: null, position: 1 }],
+				data: [
+					{
+						id: WE_ID,
+						line_id: WE_ID,
+						worksheet_version_id: VERSION_ID,
+						section_id: null,
+						position: 1
+					}
+				],
 				error: null,
 				single: {
 					// Contenu sur la version de la ligne ; l'exercice garde un ancien contenu dont les
 					// niveaux sont dans l'ordre inverse : s'il était lu, les index seraient faux
-					data: versionedLine({ id: WE_ID, position: 1, variation_index: null }, EXERCISE, {
-						variations: [...EXERCISE.variations].reverse()
-					}),
+					data: versionedLine(
+						{ id: WE_ID, line_id: WE_ID, position: 1, variation_index: null },
+						EXERCISE,
+						{
+							variations: [...EXERCISE.variations].reverse()
+						}
+					),
 					error: null
 				}
 			},

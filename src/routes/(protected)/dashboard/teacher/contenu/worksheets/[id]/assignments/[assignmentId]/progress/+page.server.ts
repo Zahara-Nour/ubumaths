@@ -96,7 +96,7 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 
 	const { data: assignment, error: assignmentError } = await locals.supabase
 		.from('worksheet_assignments')
-		.select('id, title, worksheet_id')
+		.select('id, title, worksheet_id, worksheet_version_id')
 		.eq('id', params.assignmentId)
 		.eq('worksheet_id', params.id)
 		.maybeSingle();
@@ -172,7 +172,8 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 	const { data: exercises, error: exercisesError } = await locals.supabase
 		.from('worksheet_exercises')
 		.select('exercise_id')
-		.eq('worksheet_id', params.id);
+		// Les exercices de la version que désigne l'affectation (ADR 0050)
+		.eq('worksheet_version_id', assignment.worksheet_version_id);
 
 	if (exercisesError) {
 		logger.error('Lecture impossible :', exercisesError);

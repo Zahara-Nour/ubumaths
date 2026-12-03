@@ -233,6 +233,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				`
 				id,
 				worksheet_id,
+				worksheet_version_id,
 				guidance_level,
 				individualized,
 				instructions,
@@ -294,6 +295,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			.select(
 				`
 				id,
+				line_id,
 				position,
 				points,
 				custom_instructions,
@@ -314,7 +316,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				${WORKSHEET_LINE_VERSION}
 			`
 			)
-			.eq('worksheet_id', worksheet.id)
+			// La version de la fiche que désigne l'affectation (ADR 0050)
+			.eq('worksheet_version_id', fullAssignment.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (exercisesError) {
@@ -327,8 +330,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 		// Fetch worksheet sections
 		const { data: sections, error: sectionsError } = await locals.supabase
 			.from('worksheet_sections')
-			.select('id, title, instructions, translations, position')
-			.eq('worksheet_id', worksheet.id)
+			.select('id, line_id, title, instructions, translations, position')
+			.eq('worksheet_version_id', fullAssignment.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (sectionsError) {
@@ -412,7 +415,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			}
 
 			const copy = resolveWorksheetExerciseCopy(
-				{ id: we.id, variation_index: we.variation_index, exercise: exerciseData },
+				{ line_id: we.line_id, variation_index: we.variation_index, exercise: exerciseData },
 				copyScope
 			);
 			const resolved = {

@@ -65,7 +65,7 @@
 		if (!exercise.exercise) return estimateAnswerFrames('', null);
 		const copy = resolveWorksheetExerciseCopy(
 			{
-				id: exercise.id,
+				line_id: exercise.line_id,
 				variation_index: exercise.variation_index ?? null,
 				exercise: exercise.exercise
 			},
