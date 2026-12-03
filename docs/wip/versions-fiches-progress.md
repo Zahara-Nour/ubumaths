@@ -2,17 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR 1a prête à ouvrir._
+_Mis à jour le 2026-12-03, après #3636._
 
-- **État** : PR 1a codée sur la branche (migration, lectures et écritures filtrées par version, copie
-  calculée sur `line_id`, docs). Intégration 611/611 + socle 20/20, `check:incremental` 0 erreur,
-  revue de code et audit de sécurité (Opus) : rien de bloquant.
-- **Prochaine action** : rendu à l'écran (serveur 5176), merge d'`origin/main`, push, PR, `pr:merger` ;
-  après le merge, `db:migrate` (4 conditions réunies) puis 1b.
-- **En attente de David** : supprimer 3 affectations orphelines de la base LOCALE (fiche disparue),
-  qui bloquent `db:a-jour` ; prod : aucune orpheline.
-- **Pièges en cours** : voir « Reporté de la 1a ». Le rollback ne se joue que sans v2.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches` · `feat/versions-fiches-socle`.
+- **État** : PR 1a mergée (#3636) et migration `20261203192014_versions_fiche_socle` jouée en prod
+  (54 fiches, chacune une v1 prête ; aucune ligne ni affectation sans version). Rien de visible tant
+  que le code n'est pas mis en prod (`deploy:prod`, sur demande de David seulement) : la base pose les
+  valeurs par défaut, l'ancien code continue de marcher.
+- **Prochaine action** : PR 1b, l'éditeur (nouvelle version, note, prête, menu, bandeau,
+  suppression, duplication de la version affichée) ; commencer par les points « Reporté de la 1a »
+  marqués 1b. Nouveau worktree depuis `origin/main`.
+- **En attente de David** : rien.
+- **Pièges en cours** : le rollback ne se joue que sans v2 ; PATCH/DELETE de ligne et de section
+  acceptent encore une ligne de n'importe quelle version (à fermer AVANT de permettre une v2).
+- **Worktree / branche** : aucun (1a retiré).
 
 ## Origine
 
