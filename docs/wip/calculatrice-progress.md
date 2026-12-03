@@ -1053,3 +1053,29 @@ recommandations.
   téléphone, la question « Remplacer f ? » poussait la saisie sous le clavier entier → le clavier
   se replie tant qu'elle attend (corrigé, revu à l'écran).
 - Doc : `docs/systeme/calculatrice.md` § « Les noms (K7) ».
+
+### K6 — phase 0 détaillée (2026-12-03, À VALIDER par David)
+
+La phase 0 du 2026-12-02 (K6-N1, K6-E1) ne disait pas comment la ligne s'écrit. Sonde du code :
+aucune commande ni aucun signe de division euclidienne au registre ; une décomposition existe
+déjà, privée (`primeFactorization`, `normal/normalize.ts`), et le tableur de l'Atelier a son
+reste (`grid-functions.ts`). « par » est déjà un petit mot de commande (`SMALL_WORDS`).
+Décision 13 : collège seul ; décision 27 : la touche « ÷ reste » remplace x dans le pavé du
+collège (x reste dans « Outils › Lettres »).
+
+**Comportements proposés** (avec les recommandations des questions) :
+
+- **K6-N1** `diviser 17 par 5` (touche « ÷ reste » → `diviser ▢ par ▢`) → `17 = 5 × 3 + 2`,
+  « quotient 3, reste 2 ». `diviser 15 par 5` → `15 = 5 × 3 + 0` ; `diviser 3 par 5` →
+  `3 = 5 × 0 + 3`.
+- **K6-N2** `décomposer 360` → `2³ × 3² × 5` ; `décomposer 17` → « 17 est un nombre premier. » ;
+  `décomposer 1` → « 1 n'a pas de facteur premier. »
+- **K6-N3** Un calcul qui vaut un entier est accepté : `décomposer 2^10`, `diviser Ans par 7`,
+  `diviser a par 3` (a gardé, K7). `Ans` ne change pas (comme toute commande).
+- **K6-L1** Lycée : « pas dans cette calculatrice » (décision 13). Les deux commandes dans
+  « Outils › Commandes » au collège.
+- **K6-E1** `diviser 17 par 0` → « On ne divise pas par 0. » ; `diviser 17,5 par 2`,
+  `diviser -17 par 5`, `décomposer 2/3` → « … entre nombres entiers positifs » (une phrase) ;
+  `décomposer 0` → refus ; au-delà de 10¹² → refus qui dit la borne.
+
+**Questions** (Q-K6-1 à 4) : voir le message à David du 2026-12-03.
