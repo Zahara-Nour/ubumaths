@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phase 0 de K8 écrite._
+_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solutions rangées) annoncée._
 
-- **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite, sonde faite : § « K8 — phase 0 »
-  en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
-- **Prochaine action** : Q-K8-2 tranchée (b) : une seule porte, le registre (§ « Q-K8-2
-  tranchée » en bas). K8 attend que le registre réponde aux questions du dessin (travail de
-  `registre-reference` : sonde validée par David, puis phase 0 qui complète l'ADR 0049 ; § « C8b mergée » en bas). Restent Q-K8-1, 3, 4, 5.
-- **C8 de `registre-reference`** : C8a (#3633) et C8b (#3634, lois) mergées, forme des champs aux § « Message de `registre-reference` » en bas ; réponse RANGÉE à côté du texte pour
-  `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
-  tableaux de valeurs les attendent.
-- **En attente de David** : Q-K8-1, 3, 4, 5 ; phase 0 « registre pour le dessin » (avec `registre-reference`).
+- **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
+  « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
+  Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
+- **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
+  questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
+  effectifs cumulés : **C8a bis**, juste après C10a (ordre validé par David). Dès l'un livré : worktree `calculatrice-k8` ou
+  `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
+- **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
+- **En attente de David** : rien.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
@@ -1259,3 +1259,87 @@ Conséquences :
   C8c (`.tabuler`) vient après : K12 et les tableaux de valeurs attendent un peu plus.
 - Vu à la sonde, utile pour K8 : l'analyse actuelle écarte un point hors de la fenêtre **en y**,
   donne intersections et tangente en approché seul, et se trompe sur |x − 2| (V195).
+
+### Q-K8-1, 3, 4, 5 tranchées (David, 2026-12-03, « je te valide »)
+
+Les quatre recommandations : **Q-K8-1 (a)** une seule liste de fonctions, celle de la mémoire de
+K7 (Calculs et Fonctions la partagent) ; **Q-K8-3 (a)** tous les points de la fenêtre, listés et
+marqués, « Trop de points : resserre la fenêtre. » au-delà de 12 ; **Q-K8-4 (a)** aucune marque
+automatique au lycée, les points viennent des outils seuls ; **Q-K8-5 (a)** une ligne de résultat
+de « Sur la courbe » se copie dans la réponse (exacte / approchée), comme l'historique. Phase 0
+de K8 validée ; le code attend C10b (forme des points rangés à reprendre à sa merge).
+
+### K11 coupée en deux (David, 2026-12-03, « je te suis »)
+
+K11a — une variable — tout de suite ; K11b — deux variables — après V188 (prévisions de
+`.ajustement` rangées), à demander à `registre-reference` sans passer devant C10.
+
+### K11a — phase 0 : Statistiques à une variable (2026-12-03, À VALIDER par David)
+
+**Sonde jetable** (`executeTyped`, test supprimé) :
+
+- `.stats 12 ; 15 ; 9` → effectif 3, moyenne 12, médiane 12, Q1 9, Q3 15, écart interquartile 6,
+  D1, D9, min, max, étendue, variance 6, écart type ≈ 2,45 ; tout dans `quantities` (C8a).
+- Tableau valeurs : effectifs : `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → effectif 10, moyenne 1,7 ;
+  décimaux (`8,5`) et fractions (`1/3`) lus. Quartiles du programme de 2de (Q1 = 9 pour 12 ; 15 ;
+  9, médiane 2,5 pour 1 ; 2 ; 3 ; 4).
+- Refus clairs : effectif total nul, effectif négatif, nombres de valeurs et d'effectifs
+  différents.
+- **Arrondi** : `text` à deux décimales (`11,86`), `value` = flottant, **pas de `fraction`** pour
+  `.stats` ; la calculatrice ne sait donc pas si 11,857142857… est exact.
+- **Manquent** (décision 16) : les **fréquences en %** et les **effectifs cumulés** ; aucun
+  `chart` pour `.stats`.
+- Graphiques : les scènes existent (`buildStatChartScene` « barres », `buildBoxPlotScene`) ; la
+  boîte reçoit ses cinq nombres, elle ne recalcule rien.
+
+**Comportements proposés** :
+
+- **K11a-N1** Saisie : une grille « Valeur | Effectif » ; colonne Effectif vide = liste simple
+  (chaque ligne compte 1). Touches de la décision 27 (Ligne suivante, Case →, Effacer la
+  ligne) ; décimaux et fractions. La grille fabrique la ligne `.stats …` envoyée au registre.
+- **K11a-N2** Écran « Résumé » (décision 16), seulement ce que liste la décision :
+  collège = effectif total, moyenne, médiane, étendue, min, max, puis tableau valeur / effectif /
+  fréquence en % / effectif cumulé ; lycée = en plus Q1, Q3, écart interquartile, écart type.
+  Ni variance, ni déciles (décision 10 : alléger).
+- **K11a-N3** Graphique sous le Résumé : diagramme en bâtons (les deux) ; boîte à moustaches
+  (lycée), nombres du registre.
+- **K11a-N4** Chaque ligne du Résumé se copie dans la réponse (décision 7).
+- **K11a-N5** `stats 12 ; 15 ; 9` tapé dans Calculs répond aussi (décision 22).
+- **K11a-L1** Données gardées comme les noms (navigateur, un jeu par préréglage ; le temps de la
+  question dans une question), relues par Zod ; 200 lignes au plus.
+- **K11a-E1** Case non numérique → la case marquée, « Écris un nombre » ; refus du registre mot
+  pour mot (effectif négatif, total nul).
+
+**Questions** :
+
+- **Q-K11-1 — Comment écrire la moyenne 83/7 ?** (a) `Moyenne ≈ 11,85714` (décimale seule, 7
+  chiffres, `=` quand elle tombe juste : `Moyenne = 1,7`) ; il faut que le registre dise si la
+  valeur est exacte (`fraction` pour `.stats`, à lui demander) (reco : c'est l'écriture de toutes
+  les calculatrices et du cours de stats ; exception à la décision 14, comme les lois de la
+  décision 19) ; (b) `Moyenne = 83/7 ≈ 11,85714` (décision 14 stricte).
+- **Q-K11-2 — Fréquences et effectifs cumulés.** Une seule réponse par question : c'est au
+  registre de les calculer, `.stats` ne les donne pas. (a) Demander à `registre-reference` de les
+  ajouter à `.stats` (rangés par valeur), K11a attend ce petit ajout (reco : sans eux le Résumé du
+  collège est incomplet) ; (b) K11a sans eux, ajoutés plus tard.
+
+**Réponses de David (2026-12-03, « je te suis »)** : phase 0 de K11a **validée**. **Q-K11-1 (a)**
+décimale seule, 7 chiffres, `=` si exacte, `≈` sinon (exception à la décision 14, comme la 19) ;
+**Q-K11-2 (a)** fréquences et effectifs cumulés au registre, K11a les attend. Demandé à
+`registre-reference` le 2026-12-03 : (1) l'exactitude des grandeurs de `.stats` (`fraction` ou
+équivalent), (2) fréquences et effectifs cumulés rangés par valeur, (3) V188 pour K11b, sans
+passer devant C10.
+
+- **Réponse de `registre-reference`** (2026-12-03) : recommande à David une petite PR « C8a bis »
+  (les deux ajouts à `.stats`) juste après C10a, avant C10b ; V188 reste pour K11b. Annonce pour
+  C10a (non validé) : `.résoudre` écrirait `S ≈ {−1,8794 ; 0,3473 ; 1,5321}` (4 décimales) au lieu
+  des fractions de V190. Répondu : il faut aussi les racines à pleine précision, rangées (Q5,
+  7 chiffres significatifs à la calculatrice), et `S ≈` touche le contrat de la décision 4
+  (`parseStudentDomainPieces`) ; prévenir avant le merge.
+- **Suite** (2026-12-03) : contraintes ajoutées à la phase 0 de C10a (C10a-N4, à valider par
+  David) : `.résoudre` rendra ses solutions rangées dans l'ordre (exacte si elle existe, approchée
+  à pleine précision, drapeau « exacte ») ; un test vérifiera `parseStudentDomainPieces` sur
+  `S ≈`. Forme exacte du champ donnée avant le merge.
+- **Ordre validé par David** (message de `registre-reference`, 2026-12-03) : C10a (validée :
+  `S ≈ {…}` à 4 décimales + solutions rangées à pleine précision), puis **C8a bis** (`.stats` :
+  exactitude et valeur pleine par grandeur, tableau valeur / effectif / fréquence / effectif
+  cumulé → K11a), puis C10b (→ K8), C10c, C8c, C9. V188 pour K11b. Prévenu avant chaque merge.
