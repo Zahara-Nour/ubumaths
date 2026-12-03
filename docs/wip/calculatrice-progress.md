@@ -1343,3 +1343,18 @@ passer devant C10.
   `S ≈ {…}` à 4 décimales + solutions rangées à pleine précision), puis **C8a bis** (`.stats` :
   exactitude et valeur pleine par grandeur, tableau valeur / effectif / fréquence / effectif
   cumulé → K11a), puis C10b (→ K8), C10c, C8c, C9. V188 pour K11b. Prévenu avant chaque merge.
+- **Forme finale de `.résoudre` (C10a, PR #3635, message de `registre-reference`, 2026-12-03)** :
+  1. `answer` dès qu'une racine n'est qu'approchée : `S \approx \left\{ -1{,}8794 \,;\, 0{,}3473
+\,;\, 1{,}5321 \right\}`, un seul « ≈ », 4 décimales ; une solution exacte au milieu s'écrit
+     en décimal (`0`). Inéquation : `S \approx ]-1{,}8794 ; 0{,}3473[ \cup …` ; idem avec
+     `dans [a ; b]`. Plus de `approximateLatex` dans ce cas.
+  2. `quantities` seulement pour une équation à ensemble fini de solutions (ni inéquation, ni
+     `dans`, ni famille périodique, ni paramètre, ni condition) : une entrée par solution, triées,
+     `{ id: 'solution1', label: 'x₁', value: <nombre JS pleine précision>, text: 'sqrt(2)'
+(exacte, écriture du terminal) ou '-1.8794' (approchée), exact, fraction?: '1/2' (exacte et
+rationnelle) }`.
+  3. Bicarrées exactes : `x^4-2x^2=0` → `S = {−√2 ; 0 ; √2}`.
+  - ⚠️ Écart avec C10a-N4 : `parseStudentDomainPieces` **ne retire pas** « S ≈ » ; le test
+    annoncé côté registre n'y est pas. À prévoir côté calculatrice (module « résoudre »,
+    décision 4) : ôter « S ≈ » comme « S = », ou lire `quantities`. Aucun code de la calculatrice
+    ne l'appelle encore (grep du 2026-12-03) : rien de cassé.
