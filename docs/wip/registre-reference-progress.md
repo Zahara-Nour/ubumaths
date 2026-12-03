@@ -6,13 +6,16 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3622 (C6b)._
+_Mis à jour le 2026-12-03, après #3622 (C6b) ; phase 0 de C7 écrite._
 
-- **Prochaine action** : **PR C7 — la figure et la grille dans une ligne** (`AM`, `A`, `(AB)`,
-  `.stats L`, `L : M` ; ligne C7 du tableau de la section « Étape C — découpage fin ») : nouveau
-  worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c7`), sonde, puis **phase 0 à
-  écrire et à faire valider par David avant de coder**. La « prochaine action » C6b écrite plus
-  bas est FAITE. **C4, C5, C6a, C6b ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C7 — phase 0 ÉCRITE, EN ATTENTE DE DAVID** (section « PR C7 —
+  phase 0 » en fin de journal) : quatre questions, Q-C7-1 (une mesure dans une commande),
+  Q-C7-2 (une liste dans une autre commande que `.stats`), Q-C7-3 (points et listes dans
+  `pnpm math` dès C7 ou à l'étape D), Q-C7-4 (une PR ou deux). **Rien n'est codé.** La sonde est
+  jetable (non commitée) ; ses résultats sont dans la section. **C4, C5, C6a, C6b ne sont pas
+  en prod** ; `deploy:prod` : sur demande de David.
+- **Worktree / branche de C7** : `ubumaths-wt-registre-reference-c7`,
+  `feat/registre-reference-c7` (ouverts le 2026-12-03).
 - **État après C6b (#3622)** : le contexte porte `reciprocals(base, on?)` (accès servi par la
   mémoire quand une ligne cite `f⁻¹`) ; le registre écrit `f^{-1}`, remplace, refuse, étudie
   sur l'ensemble de départ, répond à `.reciprocal f` (`context-reciprocals.ts`). Transitoire :
@@ -208,7 +211,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C6b retiré au merge de #3622) ; C7 ouvre le sien.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c7`, `feat/registre-reference-c7`.
 
 ---
 
@@ -5153,3 +5156,143 @@ p^{-1}(x) + 1` (une EXPRESSION qui cite `f⁻¹`) ne se calculait plus : `recipr
   n'existe pas… par exemple p^-1(x) = x^2 » (déjà dits).
 - `tabuler.test.ts` (« abscisses et images d'un tableau ») tombe une fois en machine chargée
   (`≈ 6,75` au lieu de `6,75`), vert seul.
+
+## PR C7 — phase 0 : la figure et la grille dans une ligne (2026-12-03, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c7`, branche `feat/registre-reference-c7`. Rien n'est codé.
+
+### Sonde (jetable, non commitée) : 135 lignes, deux décors, trois lectures
+
+`runInput` (Atelier), `executeTyped` avec le contexte de l'Atelier (le registre seul), `runLine`
+(`pnpm math`). Décor « figure » : `A = (0;0)`, `B = (4;0)`, `C = (4;3)`, `E = (1;2)`, `a = 2`,
+`f(x) = x^2`, `d = (AB)`, `I = milieu(A, C)`, `c : y = 2x+1`, `k = cercle(A, 2)`. Décor
+« grille » : `L = 1 ; 2 ; 3 ; 4`, `M = 2 ; 4 ; 5 ; 8`, `a = 2`, `f(x) = x^2`.
+
+**L'Atelier sait, le registre avec contexte ne sait pas (l'Atelier fait foi, pas de question)** :
+
+- mesures sur une ligne de calcul : `AC` → 5, `2AE + 1` → `1+2sqrt(5)`, `AE^2`, `AC + a`,
+  `f(AC)` → 25, `AC = 5` → vrai, `AC > 3`, `sqrt(AC)`, `AC/AE`, `AC m` → `5 m`,
+  `distance(A, C)`, `distance(E ; (AB))`, `distance(E, d)`, `aire(A, B, C)` → 6,
+  `périmètre(A, B, C)`, `angle(A, B, C)` → `90°`, `angle(B, A, E)` → `≈ 63,4349°` ; le registre
+  lit `AC` A fois C, et « Fonction inconnue : distance » ;
+- la figure tapée seule : `A` → `A(0 ; 0)`, `I` → `I(2 ; 3/2)`, `d` → `d : y=0`, `c`, `k` →
+  `k : x^2+y^2=4`, `(AB)` → `(AB) : y=0`, `[AB]` → « segment de longueur 4 », `[AB)`,
+  `milieu(A, B)` → `(2 ; 0)`, `cercle(A, 2)`, `intersection(d, c)`, `droite(A, C)` ;
+- les refus : `A + 1`, `2A`, `f(A)`, `AZ` (Z absent) → « On ne calcule pas encore avec des
+  points. » ; `d + 1` → « On ne calcule pas avec une courbe. » ; `distance(A, Z)` → « « Z »
+  n'est pas encore défini. » ; `aire(A, B)`, polygone croisé ; `mediatrice(A, B)` → « pas encore
+  dans l'atelier » ; `A(1 ; 2)`, `(1 ; 2)` → la phrase qui dit comment définir un point ;
+  `(ab)` avec a valeur → « « a » n'est pas un point. » ;
+- définir : `s = AC`, `g(x) = AC x`, `u(n) = AC n`, `P = (AC ; 0)`, `J = milieu(A, B)`,
+  `m = (AC)`, `A = milieu(B, C)` ; `I = 5` → « « I » est déjà un point. », `d = 3` → « déjà une
+  courbe » ;
+- la grille : `.stats L`, `.stats L : M` (valeurs : effectifs, ligne par ligne), `.stats L ; M`
+  (réunies), `.stats L ; 5`, `.stats L : 1 ; 1 ; 2 ; 1`, `.ajustement L : M` (`.linreg`) ; `L`,
+  `L + 1`, `2L`, `f(L)`, `max(L)`, `M = L`, `b = L` → « L est une liste : utilise .stats L » ;
+  `somme(L)`, `médiane(L)` → « … est une fonction de la grille (onglet Données). Pour une liste,
+  tape .stats L. » Le registre répond « certaines valeurs ne sont pas des nombres valides ».
+
+**Pareil partout, rien à faire** : `.stats 1 ; 2 ; 3`, `.stats 1 ; 2 : 3 ; 4`, `.stats`,
+`.stats L : M : L`, `ab` (deux valeurs), les commandes sans point ni liste.
+
+**Vus dans l'Atelier, à trancher** :
+
+- une mesure dans une COMMANDE n'est pas lue : `.résoudre AC x = 10` → « Le résultat dépend de
+  A et C : donne-leur une valeur (A = 2) » ; `.simplifier AC + AE` → `AC+AE` (des lettres) ;
+  `.dériver AC x^2` → `2ACx` ; `.évaluer f en x=AC` → « doit être un nombre, pas « AC » » ;
+  `.simplifier distance(A, C) + 1`, `.résoudre aire(A, B, C) x = 12` → « On ne calcule pas
+  encore avec des points. » ; alors que `.dériver A x`, `.simplifier A` sont refusées — Q-C7-1 ;
+- une liste dans une autre commande que `.stats` / `.ajustement` : `.simplifier L` → « « ; »
+  inattendu ici » rendu comme un RÉSULTAT ; `.résoudre x = L`, `.dériver L x`, `.variations L` →
+  « Je n'ai pas su lire cette expression » ; **`.stats 2L` répond une moyenne de 7,5, fausse**
+  (le « 2 » collé au premier nombre : `21 ; 2 ; 3 ; 4`) ; `.stats L + 1` → « certaines valeurs
+  ne sont pas des nombres valides » — Q-C7-2.
+
+**`pnpm math` aujourd'hui** : `A = (0;0)` → « Les points : pas encore », `L = 1 ; 2` → « Les
+listes : pas encore », `c : y = 2x+1` → « Les courbes : pas encore » ; mais `d = (AB)` crée une
+VALEUR en attente de A et B, `I = milieu(A, C)` un objet en erreur — Q-C7-3.
+
+### Ce qui est construit
+
+- **La grille — le contexte grossit** : les listes de nombres de l'appelant (leurs valeurs,
+  ligne par ligne, cases vides comprises). Le registre fait lui-même : `.stats L`, `.stats L ;
+M`, `.stats L : M` et `.ajustement L : M` appariées ligne par ligne (avec la note des lignes
+  écartées et le refus « aucune ligne commune »), et le refus d'une liste citée comme un nombre.
+  Sortent de `calcul.ts` : `withListsByRow`, `listValuesIn`, `prepared` (et l'option `prepare`
+  du registre), `listCitedAsNumber`.
+- **La figure — la conduite commune** : le registre ne lit ni point ni courbe (ADR 0049 : la
+  géométrie est un calculateur à part). Un module sans écran, à côté de la mémoire, conduit la
+  ligne : une construction nommée (`I = milieu(A, B)`, `A = (1 ; 2)`, `d : y = …`) → geste de
+  la mémoire ; une construction ou un nom de la figure tapés seuls → la réponse de la
+  géométrie ; une mesure → remplacée par sa valeur, puis le registre ; un point ou une courbe
+  cités dans un calcul → le refus. Il rend une réponse sans carte ; `calcul.ts` garde
+  l'habillage (LaTeX, « ≈ », « Garder », étapes retirées). Sortent de `calcul.ts` :
+  `constructionLine`, `countsAsConstruction`, `defineConstruction`, `definePoint`,
+  `defineCurve`, `builtLine`, `figureLine`, `pointLine`, `curveLine`, `pointCallRefusal`,
+  l'appel à `measuredText`.
+- **Session « calc »** : rien ne change dans l'écriture des réponses ; `.stats L` lu par le
+  registre lui sert (C8 fera les besoins propres : valeurs + effectifs, deux variables).
+
+### Comportements
+
+**Nominal**
+
+- **C7-N1** toutes les lignes « l'Atelier sait » de la sonde : mêmes réponses dans l'Atelier
+  (texte, LaTeX, « ≈ », bouton « Garder » d'une mesure et d'une construction).
+- **C7-N2** le registre avec contexte répond comme l'Atelier à `.stats L`, `.stats L ; M`,
+  `.stats L ; 5`, `.stats L : M`, `.stats L : 1 ; 1 ; 2 ; 1`, `.ajustement L : M`.
+- **C7-N3** définir : `s = AC`, `g(x) = AC x`, `P = (AC ; 0)`, `J = milieu(A, B)`, `m = (AC)`,
+  `d : y = 3x - 2` rangent le même objet qu'aujourd'hui ; A bouge, `s` suit.
+
+**Limites**
+
+- **C7-L1** `(ab)` : deux valeurs → le produit ; deux points → la droite ; un nom absent → la
+  construction attend ; un point et une valeur → refus (règle du 2026-10-18, inchangée).
+- **C7-L2** `.stats L : M` avec une case vide au milieu de M : la ligne est écartée, la note le
+  dit ; aucune ligne commune → le refus d'aujourd'hui.
+- **C7-L3** angle non remarquable (`angle(B, A, E)`) → `≈ 63,4349°` ; `2angle(…)` de même.
+- **C7-L4** une mesure dans une commande : selon Q-C7-1 ; une liste dans une autre commande :
+  selon Q-C7-2.
+
+**Erreurs**
+
+- **C7-E1** point ou courbe cités dans un calcul (`A + 1`, `f(A)`, `d + 1`, `.dériver A x`),
+  point absent (`AZ`, `distance(A, Z)`), `aire(A, B)`, polygone croisé, mot hors catalogue
+  (`mediatrice`), `A(1 ; 2)`, `(1 ; 2)` : les refus d'aujourd'hui, mot pour mot.
+- **C7-E2** `I = 5`, `d = 3` (le genre est gardé), construction circulaire, `m2 = milieu(A, B)`
+  (nom refusé comme nom) : les refus d'aujourd'hui.
+- **C7-E3** liste citée comme un nombre (`L + 1`, `f(L)`, `b = L`), fonction de la grille
+  (`somme(L)`) : les refus d'aujourd'hui, et le registre avec contexte dit le premier lui-même.
+
+**Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier (identique) et, pour la
+grille, sur le registre avec contexte ; garde : plus aucun des noms listés dans « Sortent de
+`calcul.ts` ». « Identique » : `mesures*.test.ts`, `figure-*.test.ts`, `construction-*.test.ts`,
+`geometrie-*.test.ts`, `liste-dans-calcul.test.ts`, `listes-qualitatives.test.ts`, les tests
+navigateur de l'Atelier. Revue : `code-reviewer` en Opus (gros diff, géométrie). Pas de données
+d'élèves.
+
+### Questions à David
+
+- **Q-C7-1** — A et C sont deux points, à 5 de distance. La ligne `AC` répond 5. Mais dans une
+  commande, `AC` est lu « A fois C » : `.résoudre AC x = 10` répond « Le résultat dépend de A et
+  C ». (a) dans une commande, une mesure vaut sa valeur comme sur une ligne : `.résoudre AC x =
+10` → `S = {2}`, `.simplifier aire(A, B, C) + 1` → 7 ; un angle seulement approché y est
+  refusé (reco) ; (b) refuser d'une phrase : « On ne calcule pas encore avec des points. »,
+  comme `.dériver A x` ; (c) laisser.
+- **Q-C7-2** — L est la liste `1 ; 2 ; 3 ; 4`. `.simplifier L` répond « « ; » inattendu ici »,
+  et `.stats 2L` une moyenne fausse (7,5). (a) hors de `.stats` et `.ajustement`, et pour une
+  liste prise dans un calcul (`2L`, `L + 1`), le refus de la ligne de calcul : « L est une
+  liste : utilise .stats L » (reco) ; (b) laisser, et inscrire `.stats 2L` comme écart.
+- **Q-C7-3** — `pnpm math` refuse aujourd'hui `A = (0;0)` (« Les points : pas encore »), mais
+  `d = (AB)` y crée une valeur en attente et `I = milieu(A, C)` un objet en erreur. (a) en C7,
+  `pnpm math` reste comme il est, et l'étape D le branche sur la conduite commune d'un coup —
+  points, courbes, listes, « sur », morceaux, récurrences (reco : c'est ce qui a été dit pour
+  C5 et C6) ; (b) le brancher dès C7 pour la figure et la grille.
+- **Q-C7-4** — taille : deux familles sans code commun (la grille touche le registre, la figure
+  déplace ~600 lignes de `calcul.ts`). (a) deux PR dans l'ordre, **C7a** la grille puis **C7b**
+  la figure (reco, comme C6) ; (b) une seule PR.
+- **Dits, sans question** : `.stats a ; 3 ; 4` et `.stats L ; a` (a une valeur) restent refusées
+  jusqu'à C8 (statistiques) ; `Q = rouge ; vert ; bleu` tapé dans Calcul crée une valeur en
+  erreur (une liste de mots ne se crée que par la carte) ; `L_2` répond `L_2` ; `.tabuler f de
+0 à AC` répond la phrase d'usage ; `.domaine 1/(x - AC)` → « Je ne sais pas encore déterminer
+  ce domaine » (suit Q-C7-1).
