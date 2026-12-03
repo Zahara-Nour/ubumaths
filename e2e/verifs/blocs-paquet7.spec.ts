@@ -707,13 +707,17 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 				const rects = [...svg.querySelectorAll('rect.schema-barres-segment')].map((r) =>
 					r.getBoundingClientRect()
 				);
-				// Les étiquettes de segments seulement : le total (accolade) est écrit à droite de toutes les barres
+				// Les étiquettes de segments seulement : le total (accolade) est écrit à droite de toutes
+				// les barres, ou dessous pour une accolade sous une partie de barre (outil 33, 2026-11-30)
 				const droiteDesBarres = Math.max(...rects.map((r) => r.right));
+				const basDesBarres = Math.max(...rects.map((r) => r.bottom));
 				const textes = [...svg.querySelectorAll('text.schema-barres-texte')].filter((t) => {
 					const content = (t.textContent ?? '').trim();
+					const box = t.getBoundingClientRect();
 					return (
 						(content === '?' || /^\d+$/.test(content)) &&
-						t.getBoundingClientRect().left < droiteDesBarres
+						box.left < droiteDesBarres &&
+						box.top < basDesBarres
 					);
 				});
 				return textes.flatMap((t) => {

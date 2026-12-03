@@ -1413,7 +1413,8 @@ test('#2306 — 2-298 « Représenter un vecteur » : origine libre (Origine pui
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.tracerVecteur,
-		(i) => !i.statement.includes('depuis A')
+		// Origine libre : ni « depuis A » (xa, ya) ni extrémité imposée « vers B » (xb, yb, outil 93)
+		(i) => !('xa' in i.vars) && !('xb' in i.vars)
 	);
 	const a = Number(instance.vars.a);
 	const b = Number(instance.vars.b);
@@ -1482,7 +1483,12 @@ test('#2296 — 2-316 droite d’équation réduite : deux points justes → ver
 	const { seed, instance } = await findSeed(
 		page,
 		MODELS.droiteReduite,
-		(i) => i.statement.includes('Trace la droite') && !i.statement.includes('dfrac')
+		// y = mx + p : les variations y = mx et y = p (2026-12-01) n'ont pas les deux variables
+		(i) =>
+			i.statement.includes('Trace la droite') &&
+			!i.statement.includes('dfrac') &&
+			'm' in i.vars &&
+			'p' in i.vars
 	);
 	const m = Number(instance.vars.m);
 	const p = Number(instance.vars.p);
