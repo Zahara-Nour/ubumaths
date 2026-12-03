@@ -13,6 +13,8 @@
  * 3. Gardes : la seule version ne se supprime pas ; une version citée par un signalement non plus
  *    (la cascade l'effacerait) ; la fiche entière, si ; une version prête utilisée ne redevient pas
  *    « en préparation » (Q11) ; numéro fixe.
+ * 5. Routes : une écriture vise la version affichée ; une version en préparation se modifie dans
+ *    une fiche publiée, une version prête non ; refus lisibles de l'API des versions.
  * 4. Total (Q9) : l'élève lit celui de la version de SON affectation, rien d'autre ; le lien de
  *    partage montre celui de la dernière version prête ; le code d'avant, qui écrit le total sur
  *    la fiche, l'écrit dans la dernière version.
@@ -21,15 +23,25 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { PUT as putLine } from '../../src/routes/api/worksheets/[id]/exercises/[exerciseId]/+server';
+import { GET as getWorksheet } from '../../src/routes/api/worksheets/[id]/+server';
+import {
+	GET as getVersions,
+	POST as postVersion
+} from '../../src/routes/api/worksheets/[id]/versions/+server';
+import {
+	DELETE as deleteVersion,
+	PATCH as patchVersion
+} from '../../src/routes/api/worksheets/[id]/versions/[versionId]/+server';
 
 // ============================================================================
 // TYPES
@@ -189,6 +201,39 @@ async function nouvelleVersion(
 		.rpc('create_worksheet_version', { p_worksheet_id: ficheId, ...(note ? { p_note: note } : {}) })
 		.single();
 	return { data: (data as Version | null) ?? null, code: error?.code ?? null };
+}
+
+interface Reponse {
+	status: number;
+	body: Record<string, unknown>;
+}
+
+/** Appelle une route en prof connecté ; une erreur levée (`error(…)`) devient sa réponse */
+async function appel(
+	route: (event: never) => Response | Promise<Response>,
+	params: Record<string, string>,
+	options: { query?: string; body?: unknown; method?: string } = {}
+): Promise<Reponse> {
+	const user = { id: profId } as User;
+	const locals = {
+		supabase: prof as unknown as App.Locals['supabase'],
+		safeGetSession: vi.fn().mockResolvedValue({ user }),
+		user,
+		requestId: crypto.randomUUID()
+	} as unknown as App.Locals;
+	const url = new URL(`http://localhost/test${options.query ?? ''}`);
+	const request = new Request(url, {
+		method: options.method ?? (options.body === undefined ? 'GET' : 'POST'),
+		...(options.body === undefined ? {} : { body: JSON.stringify(options.body) })
+	});
+	try {
+		const response = await route({ locals, params, url, request } as never);
+		return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+	} catch (thrown) {
+		const e = thrown as { status?: number; body?: { message?: string } };
+		if (typeof e.status !== 'number') throw thrown;
+		return { status: e.status, body: { message: e.body?.message ?? '' } };
+	}
 }
 
 // ============================================================================
@@ -516,5 +561,145 @@ describe('total fixé à la main : celui de la version', () => {
 		expect(await totalPartage()).toBe(20);
 		await sql(`update public.worksheet_versions set status = 'ready' where id = $1`, [v2.id]);
 		expect(await totalPartage()).toBe(30);
+	});
+});
+
+// ============================================================================
+// 5. ROUTES
+// ============================================================================
+
+describe('routes de l’éditeur : la version affichée', () => {
+	it('une ligne de la v1 modifiée avec `?version=` de la v2 : 404, rien d’écrit', async () => {
+		const fiche = await nouvelleFiche();
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		const r = await appel(
+			putLine,
+			{ id: fiche.id, exerciseId: fiche.ligneHors },
+			{ query: `?version=${v2.id}`, body: { points: 9 }, method: 'PUT' }
+		);
+		expect(r.status).toBe(404);
+		const ligne = await un<{ points: string }>(
+			'select points from public.worksheet_exercises where id = $1',
+			[fiche.ligneHors]
+		);
+		expect(Number(ligne.points)).toBe(2);
+	});
+
+	it('fiche publiée : une ligne de la v2 en préparation se modifie ; une de la v1 prête, non', async () => {
+		const fiche = await nouvelleFiche();
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		const ligneV2 = await un<{ id: string }>(
+			'select id from public.worksheet_exercises where worksheet_version_id = $1 and line_id = $2',
+			[v2.id, fiche.ligneHors]
+		);
+
+		const ok = await appel(
+			putLine,
+			{ id: fiche.id, exerciseId: ligneV2.id },
+			{ query: `?version=${v2.id}`, body: { points: 5 }, method: 'PUT' }
+		);
+		expect(ok.status).toBe(200);
+
+		const refus = await appel(
+			putLine,
+			{ id: fiche.id, exerciseId: fiche.ligneHors },
+			{ query: `?version=${fiche.v1}`, body: { points: 5 }, method: 'PUT' }
+		);
+		expect(refus.status).toBe(400);
+		expect(refus.body.message).toContain('version en préparation');
+	});
+
+	it('GET de la fiche : la version demandée, avec son total', async () => {
+		const fiche = await nouvelleFiche(20);
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		await sql('update public.worksheet_versions set total_points = 25 where id = $1', [v2.id]);
+
+		const v1Vue = await appel(getWorksheet, { id: fiche.id }, { query: `?version=${fiche.v1}` });
+		expect(v1Vue.status).toBe(200);
+		const w1 = v1Vue.body.worksheet as Record<string, unknown>;
+		expect(w1.edited_version).toMatchObject({ id: fiche.v1, number: 1, status: 'ready' });
+		expect(Number(w1.total_points)).toBe(20);
+		expect((w1.exercises as unknown[]).length).toBe(2);
+
+		const derniere = await appel(getWorksheet, { id: fiche.id });
+		const w2 = derniere.body.worksheet as Record<string, unknown>;
+		expect(w2.edited_version).toMatchObject({ id: v2.id, number: 2, status: 'preparing' });
+		expect(Number(w2.total_points)).toBe(25);
+	});
+});
+
+describe('API des versions : refus lisibles', () => {
+	it('« Nouvelle version » quand la dernière est en préparation : 409 qui la nomme', async () => {
+		const fiche = await nouvelleFiche();
+		const cree = await appel(
+			postVersion,
+			{ id: fiche.id },
+			{ body: { note: 'v2 : après la 2de 3' } }
+		);
+		expect(cree.status).toBe(201);
+		const refus = await appel(postVersion, { id: fiche.id }, { body: {} });
+		expect(refus.status).toBe(409);
+		expect(refus.body.message).toContain('v2');
+	});
+
+	it('liste : chaque version avec ses affectations nommées et ses signalements', async () => {
+		const fiche = await nouvelleFiche();
+		await sql('update public.classes set name = $1 where id = $2', [`2de ${RUN}`, classeId]);
+		const affectation = await affecter(fiche.id, fiche.v1);
+		await sql(
+			`insert into public.worksheet_error_reports (assignment_id, student_id, worksheet_exercise_id, description)
+			 values ($1, $2, $3, 'Il manque une donnée dans l’énoncé')`,
+			[affectation, eleveId, fiche.ligneHors]
+		);
+		await nouvelleVersion(prof, fiche.id);
+		const r = await appel(getVersions, { id: fiche.id });
+		expect(r.status).toBe(200);
+		const versions = r.body.versions as Array<Record<string, unknown>>;
+		expect(versions.map((v) => [v.number, v.status, v.reports])).toEqual([
+			[1, 'ready', 1],
+			[2, 'preparing', 0]
+		]);
+		expect(versions[0].assignments).toEqual([
+			expect.objectContaining({ id: affectation, label: `2de ${RUN}` })
+		]);
+	});
+
+	it('supprimer ou repasser en préparation une version utilisée : 409 qui nomme la classe', async () => {
+		const fiche = await nouvelleFiche();
+		await sql('update public.classes set name = $1 where id = $2', [`2de ${RUN}`, classeId]);
+		await affecter(fiche.id, fiche.v1);
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+
+		const suppression = await appel(
+			deleteVersion,
+			{ id: fiche.id, versionId: fiche.v1 },
+			{ method: 'DELETE' }
+		);
+		expect(suppression.status).toBe(409);
+		expect(suppression.body.message).toContain(`2de ${RUN}`);
+
+		const retour = await appel(
+			patchVersion,
+			{ id: fiche.id, versionId: fiche.v1 },
+			{ body: { status: 'preparing' }, method: 'PATCH' }
+		);
+		expect(retour.status).toBe(409);
+
+		// La v2, inutilisée : se marque prête, change de note, se supprime
+		const prete = await appel(
+			patchVersion,
+			{ id: fiche.id, versionId: v2.id },
+			{ body: { status: 'ready', note: 'pour la 2de 4' }, method: 'PATCH' }
+		);
+		expect(prete.status).toBe(200);
+		expect(
+			await un('select status, note from public.worksheet_versions where id = $1', [v2.id])
+		).toEqual({ status: 'ready', note: 'pour la 2de 4' });
+		const supprimee = await appel(
+			deleteVersion,
+			{ id: fiche.id, versionId: v2.id },
+			{ method: 'DELETE' }
+		);
+		expect(supprimee.status).toBe(200);
 	});
 });
