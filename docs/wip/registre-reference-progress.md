@@ -6,17 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, pendant C7b (après #3627, C7a)._
+_Mis à jour le 2026-12-03, après #3629 (C7b)._
 
-- **Prochaine action** : **PR C7b — la figure** est écrite, revue (Opus, 0 bloquant), suite
-  serveur entière verte (worktree `ubumaths-wt-registre-reference-c7b`, branche
-  `feat/registre-reference-c7b`, section « PR C7b » en fin de journal). Reste : push, PR, CI,
-  `pnpm pr:merger` ; si la PR est déjà mergée, mettre ce bloc à jour sur `main`. Ensuite **C8**
-  (statistiques, lois, `.tabuler` au registre) : phase 0 à écrire. **C4, C5, C6a, C6b, C7a ne
-  sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
+  ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
+  validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
+  Déjà dit pour C8 : `.stats a ; 3 ; 4` et `.stats L ; a` (a une valeur), `.stats AC ; 3` (une
+  mesure) y sont encore refusées ; la calculatrice a besoin des valeurs + effectifs et des deux
+  variables (section « Message de la session calc »). **C7b (#3629) est mergée. C4, C5, C6a,
+  C6b, C7a, C7b ne sont pas en prod** ; `deploy:prod` : sur demande de David.
 - **État après C7b** : `object-memory/figure-line.ts` conduit la figure dans une ligne
   (`FigureDesk`) ; `calcul.ts` garde l'ordre des contrôles et l'habillage ; une mesure vaut sa
-  valeur dans une commande (`measuredArgument`). **À dire à David au merge, pas des questions** :
+  valeur dans une commande (`measuredArgument`). **Dit à David le 2026-12-03 (au merge de #3629), pas des questions** :
   les listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7b ».
 - **État après C7a** : le contexte porte `lists()` (relu à chaque demande) ; le registre lit
   `.stats L`, `L ; M`, apparie `L : M` par ligne et refuse une liste citée comme un nombre
@@ -226,7 +227,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c7b`, `feat/registre-reference-c7b`.
+- **Worktree / branche** : aucun (celui de C7b retiré au merge de #3629) ; C8 ouvre le sien.
 
 ---
 
