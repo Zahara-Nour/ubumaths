@@ -19,8 +19,8 @@ _Mis à jour le 2026-12-03, après #3624 (téléphone couché, mergée)._
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium ; un
   toucher de sonde peut tomber sur le bouton « Signaler » du serveur de dev (bas gauche).
-  Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/<brouillon « Sonde
-calculatrice K3 »>/preview`. Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
+  Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/ID/preview` (ID d'un
+  brouillon « Sonde calculatrice K3 »). Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
   `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
   `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
 - **Worktree / branche** : aucun (retiré après le merge de #3624).
