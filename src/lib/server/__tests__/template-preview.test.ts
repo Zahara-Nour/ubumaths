@@ -1,0 +1,255 @@
+/**
+ * Aperçu d'un modèle de chapitre « comme un élève »
+ *
+ * La construction est pure : le contenu non retiré du modèle et ce que la
+ * lecture des titres a rendu entrent, le plan et le bloc « Je vérifie que j'ai
+ * compris » sortent. Ce que l'élève ne verrait pas n'y figure pas.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { buildTemplatePreview, type TemplatePreviewInput } from '../template-preview';
+
+const MODELE = '11111111-1111-4111-8111-111111111111';
+const SECTION_A = '22222222-2222-4222-8222-222222222222';
+const SECTION_B = '33333333-3333-4333-8333-333333333333';
+const FICHE = '44444444-4444-4444-8444-444444444444';
+const EXERCICE = '55555555-5555-4555-8555-555555555555';
+const SERIE = '66666666-6666-4666-8666-666666666666';
+const NOTION = '77777777-7777-4777-8777-777777777777';
+
+const VIDE: TemplatePreviewInput['content'] = {
+	sections: [],
+	documents: [],
+	checklistItems: [],
+	exercises: [],
+	worksheets: [],
+	series: []
+};
+
+function entree(content: Partial<TemplatePreviewInput['content']> = {}): TemplatePreviewInput {
+	return {
+		templateId: MODELE,
+		content: { ...VIDE, ...content },
+		worksheets: new Map([[FICHE, { title: 'Fiche de calculs', status: 'published' }]]),
+		exercises: new Map([[EXERCICE, { title: 'Limites en un point' }]]),
+		series: new Map([
+			[
+				SERIE,
+				{
+					title: 'Cours : continuité',
+					items: [{ templateId: MODELE, quantity: 3, delay: 20 }],
+					seriesType: 'course',
+					notionNodeId: NOTION,
+					groupName: null,
+					partName: null
+				}
+			]
+		]),
+		notions: new Map([[NOTION, { id: NOTION, name: 'Continuité', part: null }]])
+	};
+}
+
+const section = (id: string, title: string, displayOrder: number) => ({
+	id,
+	title,
+	displayOrder
+});
+
+describe('buildTemplatePreview', () => {
+	it('un modèle sans rien est vide, sans message de panne', () => {
+		const preview = buildTemplatePreview(entree());
+		expect(preview.plan).toEqual([]);
+		expect(preview.checkBlock).toEqual([]);
+		expect(preview.empty).toBe(true);
+		expect(preview.unavailable).toEqual([]);
+	});
+
+	it('range les ressources par section, « Non classé » en fin, sans titre', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				sections: [section(SECTION_B, 'Exercices', 2), section(SECTION_A, 'Le cours', 1)],
+				exercises: [
+					{ id: 'e1', exerciseId: EXERCICE, sectionId: SECTION_B, sectionOrder: 0 },
+					{ id: 'e2', exerciseId: EXERCICE, sectionId: null, sectionOrder: 0 }
+				],
+				documents: [
+					{
+						id: 'd1',
+						title: 'Polycopié',
+						description: null,
+						sourceType: 'upload',
+						storagePath: 'templates/x/poly.pdf',
+						mimeType: 'application/pdf',
+						googleDriveUrl: null,
+						sectionId: SECTION_A,
+						sectionOrder: 0
+					}
+				]
+			})
+		);
+		expect(preview.plan.map((s) => [s.id, s.title])).toEqual([
+			[SECTION_A, 'Le cours'],
+			[SECTION_B, 'Exercices'],
+			['non-classe', null]
+		]);
+		expect(preview.empty).toBe(false);
+	});
+
+	it('une section sans ressource n’est pas rendue', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				sections: [section(SECTION_A, 'Vide', 1)],
+				checklistItems: [
+					{
+						id: 'c1',
+						content: 'Savoir calculer',
+						description: null,
+						sectionId: null,
+						sectionOrder: 0
+					}
+				]
+			})
+		);
+		expect(preview.plan.map((s) => s.id)).toEqual(['non-classe']);
+	});
+
+	it('les objectifs d’une section forment une seule liste', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				checklistItems: [
+					{ id: 'c1', content: 'A', description: null, sectionId: null, sectionOrder: 1 },
+					{ id: 'c2', content: 'B', description: 'précision', sectionId: null, sectionOrder: 2 }
+				]
+			})
+		);
+		const items = preview.plan[0].items;
+		expect(items).toHaveLength(1);
+		expect(items[0]).toEqual({
+			kind: 'checklist',
+			items: [
+				{ id: 'c1', content: 'A', description: null },
+				{ id: 'c2', content: 'B', description: 'précision' }
+			]
+		});
+	});
+
+	it('les liens de chaque ressource mènent à sa page de professeur et reviennent à l’aperçu', () => {
+		const preview = buildTemplatePreview(
+			entree({
+				exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 0 }],
+				worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 1 }]
+			})
+		);
+		const depuis = `depuis=apercu-modele&modele=${MODELE}`;
+		expect(preview.plan[0].items).toEqual([
+			{
+				kind: 'exercise',
+				title: 'Limites en un point',
+				href: `/dashboard/teacher/contenu/exercices/${EXERCICE}?${depuis}`
+			},
+			{
+				kind: 'worksheet',
+				title: 'Fiche de calculs',
+				href: `/dashboard/teacher/contenu/worksheets/${FICHE}?${depuis}`
+			}
+		]);
+	});
+
+	it('une fiche en brouillon n’apparaît pas (un élève ne la verrait pas)', () => {
+		const input = entree({
+			worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 0 }]
+		});
+		input.worksheets = new Map([[FICHE, { title: 'Brouillon', status: 'draft' }]]);
+		expect(buildTemplatePreview(input).plan).toEqual([]);
+	});
+
+	it('un document déposé s’ouvre par /api/documents, un Drive par son adresse https', () => {
+		const base = {
+			description: null,
+			mimeType: null,
+			sectionId: null,
+			sectionOrder: 0
+		};
+		const preview = buildTemplatePreview(
+			entree({
+				documents: [
+					{
+						...base,
+						id: 'd1',
+						title: 'Fichier',
+						sourceType: 'upload',
+						storagePath: 'templates/x/a.pdf',
+						googleDriveUrl: null
+					},
+					{
+						...base,
+						id: 'd2',
+						title: 'Drive',
+						sourceType: 'google_drive',
+						storagePath: null,
+						googleDriveUrl: 'https://drive.google.com/file/d/x'
+					},
+					{
+						...base,
+						id: 'd3',
+						title: 'Piégé',
+						sourceType: 'google_drive',
+						storagePath: null,
+						googleDriveUrl: 'javascript:alert(1)'
+					}
+				]
+			})
+		);
+		const docs = preview.plan[0].items.flatMap((i) => (i.kind === 'document' ? [i.document] : []));
+		expect(docs.map((d) => [d.view, d.download])).toEqual([
+			['/api/documents/d1', '/api/documents/d1?download'],
+			['https://drive.google.com/file/d/x', null],
+			[null, null]
+		]);
+	});
+
+	it('une série typée va dans le bloc « Je vérifie… », une série libre reste dans sa section', () => {
+		const libre = '88888888-8888-4888-8888-888888888888';
+		const input = entree({
+			series: [
+				{ id: 's1', seriesId: SERIE, form: 'flash', sectionId: null, sectionOrder: 0 },
+				{ id: 's2', seriesId: libre, form: 'typing', sectionId: null, sectionOrder: 1 }
+			]
+		});
+		input.series?.set(libre, {
+			title: 'Entraînement',
+			items: [{ templateId: MODELE, quantity: 2, delay: 20 }],
+			seriesType: null,
+			notionNodeId: null,
+			groupName: null,
+			partName: null
+		});
+		const preview = buildTemplatePreview(input);
+		expect(preview.checkBlock).toHaveLength(1);
+		expect(preview.plan[0].items).toHaveLength(1);
+		const [item] = preview.plan[0].items;
+		expect(item.kind).toBe('series');
+		if (item.kind === 'series') {
+			expect(item.series.title).toBe('Entraînement');
+			expect(item.series.questionCount).toBe(2);
+			expect(item.series.launchHref).toBe(
+				`/dashboard/teacher/series/${libre}/edit?depuis=apercu-modele&modele=${MODELE}`
+			);
+		}
+	});
+
+	it('une partie illisible ne tait pas le reste : elle est nommée', () => {
+		const input = entree({
+			exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 0 }],
+			worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 1 }],
+			checklistItems: [
+				{ id: 'c1', content: 'Objectif', description: null, sectionId: null, sectionOrder: 2 }
+			]
+		});
+		input.worksheets = null;
+		const preview = buildTemplatePreview(input);
+		expect(preview.unavailable).toEqual(['fiches']);
+		expect(preview.empty).toBe(false);
+		expect(preview.plan[0].items.map((i) => i.kind)).toEqual(['exercise', 'checklist']);
+	});
+});

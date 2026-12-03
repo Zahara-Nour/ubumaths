@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-03, phase 0 validée._
 
-- **État** : phase 0 validée avec Q1 = (b) ; rien codé.
-- **Prochaine action** : tests d'abord (chargement de l'aperçu, liens de retour), puis code.
+- **État** : code et tests sur la branche (aperçu, bouton, retours `?depuis=`, doc) ; revue et PR à faire.
+- **Prochaine action** : `code-reviewer` (Sonnet), `pnpm voir` sur l'aperçu (iPhone), puis PR.
 - **En attente de David** : rien.
 - **Pièges en cours** : —
 - **Worktree / branche** : `../ubumaths-wt-apercu-modele-chapitre`, `feat/apercu-modele-chapitre`.
@@ -75,3 +75,4 @@ série ouvre sa page de professeur, pas la série jouée en élève.
 ## Journal
 
 - 2026-12-03 : chantier ouvert, phase 0 proposée.
+- 2026-12-03 : tests rouges puis verts, `template-preview.ts`, page `apercu`, bouton, retours.

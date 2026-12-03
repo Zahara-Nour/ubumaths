@@ -3,6 +3,8 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { page } from '$app/state';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Label } from '#lib/components/ui/label/index.ts';
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
@@ -22,6 +24,9 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	const gradeItems = getGradeSelectItems();
 
@@ -106,7 +111,10 @@
 
 <div class="container mx-auto max-w-4xl px-4 py-8">
 	<div class="mb-8">
-		<BackLink href="/dashboard/teacher/series" label="Retour aux séries" />
+		<BackLink
+			href={previewReturn?.href ?? '/dashboard/teacher/series'}
+			label={previewReturn?.label ?? 'Retour aux séries'}
+		/>
 		<h1 class="text-3xl font-bold tracking-tight">Modifier la série</h1>
 	</div>
 
