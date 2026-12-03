@@ -10,9 +10,9 @@ _Mis à jour le 2026-12-03, K6 écrite, PR pas encore ouverte._
 - **État** : K6 (diviser, décomposer ; touche « ÷ reste » ; aussi dans l'Atelier) codée, testée,
   vue à l'écran, doc à jour, commitée sur `feat/calculatrice-k6` (pas poussée). Défaut 1 de K7
   corrigé dans la même branche. Phase 0 validée (« oui » aux quatre (a)).
-- **Prochaine action** : revue `code-reviewer` Opus (relancer si son rapport est perdu), suite
-  serveur mathAST + atelier + calculator + math-terminal à relire verte, corriger, puis UN push,
-  PR, `pnpm pr:merger`.
+- **Prochaine action** : revue `code-reviewer` Opus (relancer si son rapport est perdu ; la
+  suite serveur mathAST + atelier + calculator + math-terminal est VERTE, 36 355 tests, après
+  merge d'`origin/main`), corriger, puis UN push, PR, `pnpm pr:merger`.
 - **En attente de David** : rien.
 - **Pièges en cours** : un calcul exact de `2^(10^9)` gèle (d'où la valeur approchée d'abord) ;
   au doigt, « Remplacer f ? » replie le clavier (laissé).
