@@ -21,6 +21,9 @@ _Mis à jour le 2026-12-03, après #3627 (C7a)._
   `.stats L`, `L ; M`, apparie `L : M` par ligne et refuse une liste citée comme un nombre
   (`mathAST/cli/core/context-lists.ts`). **Dit à David le 2026-12-03 (au merge de #3627), pas des questions** :
   les listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7a ».
+- **Inscrits le 2026-12-03 (demande de David), hors de ce chantier (lots d'écarts)** : **V181**
+  (liste contenant `1/3` ou `1e-7` : `.stats L` échoue) ; **V182** (`.stats L + 1` : dire « Dans
+  .stats, écris L seule : .stats L », phrase tranchée).
 - **Phase 0 de C7 validée le 2026-12-03 (« Oui, les quatre (a) ») — NE PAS reposer** : Q-C7-1
   (a) une mesure vaut sa valeur dans une commande (`.résoudre AC x = 10` → `S = {2}`), angle
   approché refusé ; Q-C7-2 (a) une liste hors de `.stats` / `.ajustement`, ou prise dans un
