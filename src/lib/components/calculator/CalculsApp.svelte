@@ -16,7 +16,8 @@
 
 	Téléphone couché (le clavier entier est plus haut que l'écran) : clavier
 	replié au départ, saisie et historique seuls ; « Clavier » l'ouvre à la
-	place de l'historique, la saisie reste visible. Couché
+	place de l'historique, la saisie reste visible ; Entrée le replie, pour
+	que la réponse se voie. Couché
 	en cours de route, le clavier se replie ; redressé, il revient.
 -->
 <script lang="ts">
@@ -103,6 +104,9 @@
 	// Fonctions
 	function handleSubmit(typed: string): boolean {
 		const outcome = runCalculsLine(typed, { engine, preset, angleUnit, ans });
+		// Couché, le clavier cache l'historique : il se replie pour montrer la réponse ou le
+		// refus (David, 2026-12-03) ; « Clavier » le rouvre pour le calcul suivant
+		if (lying) keyboardHidden = true;
 		// Entrée répétée sur une ligne refusée : l'historique ne se remplit pas
 		if (outcome.kind === 'refusal' && isRepeatedRefusal(lines, { input: typed, outcome })) {
 			return false;

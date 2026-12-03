@@ -70,7 +70,8 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   est plus haut que l'écran, il est donc **replié au départ** (saisie et historique seuls) ;
   « Clavier » l'ouvre **à la place de l'historique** (caché, son défilement gardé), la saisie
   reste visible au-dessus. Toucher la saisie ne l'ouvre pas : la saisie remontait sous le doigt
-  et le même toucher tapait la touche arrivée là. Disposition `wide` de `CalculatorKeyboard` : barre
+  et le même toucher tapait la touche arrivée là. **Entrée replie le clavier** : la réponse (ou le refus)
+  se voit dans l'historique, « Clavier » le rouvre pour le calcul suivant. Disposition `wide` de `CalculatorKeyboard` : barre
   fine et 12 touches à gauche (RAD / DEG et « Tout effacer » sur leur propre rangée), pavé à
   droite, quatre rangées de 44 px. Le téléphone qui se couche replie le clavier, celui qui se
   redresse le rend ; la saisie survit. Tient dans 320 px de haut (iPhone SE, panneau d'une

@@ -5,19 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, branche « téléphone couché » poussée, PR pas encore ouverte._
+_Mis à jour le 2026-12-03, PR « téléphone couché » ouverte._
 
 - **État** : K0 à K5 et #3615 mergées ; téléphone couché écrit et revu, branche
-  `feat/calculatrice-horizontale` poussée, serveur de la branche sur 5176 pour l'essai de David.
-- **Prochaine action** : la réponse de David (ci-dessous), l'écrire, ouvrir la PR, CI verte → merger ; puis V178 (petite PR, touche l'atelier) ; puis K6
+  `feat/calculatrice-horizontale`, PR ouverte, serveur de la branche sur 5176 pour l'essai de David.
+- **Prochaine action** : CI verte → merger ; puis V178 (petite PR, touche l'atelier) ; puis K6
   (ou K7 si C4 de `registre-reference` est mergée).
 - **Tranché par David (« je te suis », 2026-12-02)** : essai téléphone groupé avec
   l'horizontale ; V178 = au-delà de 3 étiquettes d'asymptotes dans la fenêtre, pointillés seuls
   (étiquette au survol) ; au-delà de 12 zéros/extremums par courbe, pas de marque au repos
   (aimant et clic gardés).
-- **En attente de David** : (1) couché, clavier ouvert, la réponse d'Entrée va dans
-  l'historique caché : que faire (question posée le 2026-12-03, voir « Téléphone couché ») ;
-  PR ouverte seulement après sa réponse ; (2) l'essai sur le vrai téléphone (lien `pnpm lien`
+- **En attente de David** : l'essai sur le vrai téléphone (lien `pnpm lien`
   donné), couché et debout, K5 (tracé) compris.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
@@ -972,3 +970,6 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
   Entrée (la réponse se voit, « Clavier » pour le calcul suivant) ; ou une ligne « dernière
   réponse » au-dessus de la saisie (il manque ~30 px au petit iPhone, il faudrait les prendre
   ailleurs).
+- **Tranché par David (« je te suis », 2026-12-03)** : a), couché, Entrée replie le clavier ; la
+  réponse ou le refus se voit dans l'historique, « Clavier » pour le calcul suivant. Test rouge
+  avant le code.

@@ -8,7 +8,7 @@
  * - K2-N1 : au doigt, le clavier entier ; « Outils » insère et rend le clavier ;
  * - K2-L2 : tablette tournée → deux colonnes, la saisie reste ;
  * - téléphone couché : clavier replié au départ, « Clavier » l'ouvre à la place
- *   de l'historique, la saisie reste visible ;
+ *   de l'historique, la saisie reste visible ; Entrée le replie (la réponse se voit) ;
  * - revue de Q11 : ↑ après un refus, Entrée répétée sur un refus.
  */
 
@@ -324,6 +324,24 @@ describe('le clavier de la calculatrice, au doigt', () => {
 		field.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, composed: true }));
 		await new Promise((resolve) => setTimeout(resolve, 100));
 		expect(keyboard(screen)).toBeNull();
+		await screen.unmount();
+	});
+
+	it('téléphone couché : après Entrée, le clavier se replie et la réponse se voit', async () => {
+		lying.matches = true;
+		const { screen } = await openCalculs('Lycée');
+		await userEvent.click(button(screen.container, 'Clavier'));
+		await waitFor(() => keyboard(screen));
+		await tap(screen, '7');
+		await tap(screen, 'Plus');
+		await tap(screen, '2');
+		await tap(screen, 'Calculer');
+		await waitFor(() => keyboard(screen) === null);
+		const history = await waitFor(() =>
+			screen.container.querySelector<HTMLElement>('[aria-label="Historique des calculs"]')
+		);
+		expect(history.checkVisibility()).toBe(true);
+		expect(history.textContent).toContain('9');
 		await screen.unmount();
 	});
 
