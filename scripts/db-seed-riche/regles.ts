@@ -41,6 +41,7 @@ export const COPIE: readonly string[] = [
 	'dictionary_entry_versions',
 	// Feuilles, séries, évaluations (le contenu, pas les passages)
 	'worksheets',
+	'worksheet_versions',
 	'worksheet_sections',
 	'worksheet_exercises',
 	'worksheet_templates',
