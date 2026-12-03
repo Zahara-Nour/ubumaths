@@ -1,30 +1,48 @@
 /**
- * Atelier — les commandes de lois : `.geometrique`, `.uniforme`,
- * `.exponentielle` (manche 13, PR c), `.normale` (2026-10-09), et ce qu'elles
- * partagent avec `.binomiale` (Q142).
+ * Les commandes de lois du registre : `.binomial`, `.geometric`, `.uniform`,
+ * `.exponential`, `.gaussian` (registre-reference, étape C, PR C8b ; avant :
+ * `atelier/law-commands.ts` et `atelier/binomial.ts`, manche 13 et Q142).
  *
- * Chaque commande écrit le bloc ```loi correspondant et en montre la scène sous
- * la ligne de l'historique : les MÊMES textes et les mêmes valeurs que dans une
- * fiche, sans code de calcul en double. Aucune liste n'est créée (Q142).
+ * Chaque commande écrit le bloc ```loi correspondant et en construit la scène :
+ * les MÊMES textes et les mêmes valeurs que dans une fiche, sans code de calcul
+ * en double. La réponse porte la phrase (« X suit B(10 ; 0,3) »), les lignes du
+ * dessin, la scène pour l'outil qui dessine, et la ligne de tête du bloc.
  *
- * L'atelier RETIENT la loi (2026-10-09) : `P(X ⩽ 3)` tapé seul la relit et
- * passe par le même bloc (`lawEvent`) — une seule fonction de calcul.
+ * Le registre ne RETIENT rien : l'outil garde la ligne de tête à côté de ses
+ * objets et la rend dans le contexte de calcul (`lawOf`) — `P(X ⩽ 3)` tapé seul
+ * la relit et passe par le même bloc (`lawEvent`), une seule fonction de calcul
+ * (Q-C8-3, David, 2026-12-03).
  *
- * @module atelier/law-commands
+ * @module mathAST/cli/core/law-commands
  */
 
-import type { Atelier } from './atelier.svelte';
-import { Fraction } from '#lib/statistics/fraction.ts';
-import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
-import { buildStatChartScene, type StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { Fraction } from '../../../statistics/fraction';
+import { parseStatChartContent } from '../../../ubumark/parser/stat-chart-parser';
+import { buildStatChartScene, type StatChartScene } from '../../../ubumark/utils/stat-chart-scene';
+import type { AnswerQuantity } from '../web/types';
+import type { LawCommandName } from './law-lines';
 
 // =============================================================================
 // Types
 // =============================================================================
 
 export type LawCommandResult =
-	| { readonly ok: true; readonly text: string; readonly chart: StatChartScene }
+	| {
+			readonly ok: true;
+			/** La phrase : « X suit B(10 ; 0,3) » */
+			readonly text: string;
+			readonly chart: StatChartScene;
+			readonly variable: string;
+			/** La ligne de tête du bloc (`X ~ B(10 ; 0,3)`) : ce que l'outil retient */
+			readonly head: string;
+	  }
 	| { readonly ok: false; readonly message: string };
+
+/**
+ * La valeur d'un paramètre qui n'est pas un nombre écrit (`n`, `2a`, `1/a`),
+ * calculée avec le contexte de l'appelant ; `null` : pas de valeur (Q-C8-1).
+ */
+export type ParameterValue = (written: string) => string | null;
 
 /** `P(X ⩽ 3)` tapé seul : la ligne de la probabilité, ou le refus */
 export type LawEventResult =
@@ -40,6 +58,10 @@ const GEOMETRIC_EXAMPLE = '.geometrique X 0,2';
 const UNIFORM_EXAMPLE = '.uniforme X 1 6 ou .uniforme X [0 ; 10]';
 const EXPONENTIAL_EXAMPLE = '.exponentielle T 0,5';
 const NORMAL_EXAMPLE = '.normale Y 0 1';
+const BINOMIAL_EXAMPLE = '.binomiale X 10 0,3';
+
+/** Un nombre écrit (`10`, `0,3`, `1/3`, `30%`, `-1`) : rien à calculer */
+const WRITTEN_PARAMETER = /^[-−+]?\d+(?:[.,]\d+)?(?:\/\d+)?%?$/;
 
 /** `X 0,2` puis, éventuellement, les options séparées par « ; » */
 const ONE_PARAMETER = /^([A-Z])\s+(\S+)(?:\s+(.*))?$/;
@@ -51,49 +73,12 @@ const INTERVAL = /^([A-Z])\s+\[([^\]\n\r]*)\](?:\s*(.*))?$/;
 /** Un intervalle mal fermé, ou des bornes séparées par « ; » sans crochets */
 const BROKEN_INTERVAL = /^[A-Z]\s+(?:[[\]]|[^\s;[\]]+\s*;)|^[A-Z]\s+\S+\s+[^\s]*[[\];]/;
 
-/** `X suit B(10 ; 0,5)` : la réponse de la console, recopiée comme une saisie */
-const TYPED_LAW = /^\s*([A-Z])\s+suit\s+([A-Z])\s*\(([^()]*)\)\s*$/;
-
-/** La commande de chaque loi que la console écrit `X suit L(…)` */
-const LAW_COMMANDS: Readonly<Record<string, string>> = {
-	B: '.binomiale',
-	G: '.geometrique',
-	E: '.exponentielle',
-	N: '.normale'
-};
-
 /** `jusqu'à 15`, apostrophe droite ou courbe */
 const UP_TO = /^jusqu['’]à(?:\s+(.*))?$/i;
 
 // =============================================================================
 // Fonctions communes
 // =============================================================================
-
-/**
- * `X suit B(10 ; 0,5)` tapé : c'est la RÉPONSE de `.binomiale X 10 0,5`. La
- * console dit la commande à taper (écart du lot 9 de verifs-auto, 2026-10-26),
- * au lieu de « Il manque « ) » ». `null` si la saisie n'a pas cette forme.
- */
-export function typedLawRefusal(input: string): string | null {
-	const match = TYPED_LAW.exec(input);
-	if (match === null) return null;
-	const [, variable, law, inside] = match;
-	// « 10 ; 0,5 », « 10;0,5 » ou « 10, 0.5 » : séparés par « ; », sinon par « , »
-	// suivie d'une espace (la virgule seule est décimale)
-	const parameters = (inside.includes(';') ? inside.split(';') : inside.split(/,\s+/))
-		.map((parameter) => parameter.trim())
-		.filter((parameter) => parameter !== '');
-	const written = `« ${variable} suit ${law}(${parameters.join(' ; ')}) » est ce que répond la console`;
-	const command = LAW_COMMANDS[law];
-	if (command === undefined || parameters.length === 0) {
-		return `${written} : pour définir une loi, tape une commande, par exemple .binomiale X 10 0,3`;
-	}
-	// N(μ ; σ²) : la commande prend l'écart type, pas la variance
-	if (law === 'N' && parameters.length === 2) {
-		return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters[0]} σ, avec σ l’écart type (ici σ² = ${parameters[1]})`;
-	}
-	return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters.join(' ')}`;
-}
 
 /** Un saut de ligne glisserait une ligne dans le bloc (`diagramme: non`) : refusé dès l'entrée */
 const SINGLE_LINE = 'Écris la commande sur une seule ligne';
@@ -102,7 +87,7 @@ const SINGLE_LINE = 'Écris la commande sur une seule ligne';
  * « 30 % » et « 1 / 2 » avec des espaces : comme le bloc les accepte (revue) ;
  * null si l'argument tient sur plusieurs lignes
  */
-export function normalizeLawArgument(argument: string): string | null {
+function normalizeLawArgument(argument: string): string | null {
 	if (/[\r\n]/.test(argument)) return null;
 	return argument
 		.trim()
@@ -114,7 +99,7 @@ export function normalizeLawArgument(argument: string): string | null {
  * La ligne ne se lit pas : une variable en minuscule est expliquée (revue),
  * sinon l'usage. `example` : « .binomiale X 10 0,3 ».
  */
-export function lawUsageError(written: string, example: string): LawCommandResult {
+function lawUsageError(written: string, example: string): LawCommandResult {
 	if (/^[a-z]\s+\S+/.test(written)) {
 		return { ok: false, message: `La variable s’écrit en majuscule : ${example}` };
 	}
@@ -122,7 +107,7 @@ export function lawUsageError(written: string, example: string): LawCommandResul
 }
 
 /** Les options de la ligne, séparées par « ; » */
-export function lawOptions(rest: string | undefined): string[] {
+function lawOptions(rest: string | undefined): string[] {
 	return (rest ?? '')
 		.split(';')
 		.map((o) => o.trim())
@@ -130,12 +115,12 @@ export function lawOptions(rest: string | undefined): string[] {
 }
 
 /**
- * Le bloc d'une fiche, analysé et dessiné comme tel : mêmes messages (sans
+ * Le bloc d'une fiche, analysé et dessiné comme tel (`lines[0]` : sa ligne de tête) : mêmes messages (sans
  * « Ligne N : »), mêmes valeurs. `text` : la ligne de l'historique, ou null
  * pour la tirer du titre du bloc (« Loi de X : G(0,2) » → « X suit G(0,2) »,
  * « … : loi uniforme sur [0 ; 10] » → « X suit la loi uniforme sur [0 ; 10] »).
  */
-export function runLawBlock(
+function runLawBlock(
 	lines: readonly string[],
 	variable: string,
 	text: string | null,
@@ -149,31 +134,20 @@ export function runLawBlock(
 	const chart = buildStatChartScene(node.spec, { locale: 'fr' });
 	// « loi uniforme sur … » : « X suit LA loi uniforme sur … »
 	const name = chart.accessibleTitle.replace(/^Loi de [A-Z] : /, '').replace(/^loi /, 'la loi ');
-	return { ok: true, text: text ?? `${variable} suit ${name}`, chart };
+	return { ok: true, text: text ?? `${variable} suit ${name}`, chart, variable, head: lines[0] };
 }
 
-/**
- * `runLawBlock`, puis la loi RETENUE si le bloc l'accepte (2026-10-09) : une
- * nouvelle loi de X remplace l'ancienne ; une ligne refusée ne touche à rien.
- * `lines[0]` est la ligne de tête (`X ~ B(10 ; 0,3)`).
- */
-export function runAndRememberLaw(
-	atelier: Atelier,
-	lines: readonly string[],
-	variable: string,
-	text: string | null,
-	example: string
-): LawCommandResult {
-	const result = runLawBlock(lines, variable, text, example);
-	if (result.ok) atelier.rememberLaw(variable, lines[0]);
-	return result;
+/** Le paramètre tel que le bloc le lit : un nombre écrit, sinon sa valeur s'il en a une */
+function parameter(written: string, valueOf: ParameterValue): string {
+	if (WRITTEN_PARAMETER.test(written)) return written;
+	return valueOf(written) ?? written;
 }
 
 /**
  * `seuil P(X > k) ⩽ 0,05` (binomiale ; géométrique, manche 14) : la ligne du
  * bloc ; `seuil` sans valeur expliqué (revue) ; null si ce n'est pas un seuil
  */
-export function thresholdOption(
+function thresholdOption(
 	option: string,
 	variable: string
 ): { readonly line: string } | { readonly message: string } | null {
@@ -196,13 +170,57 @@ function query(option: string): string | null {
 // Commandes
 // =============================================================================
 
+/** `.binomiale X 10 0,3 [P(X ⩽ 4) ; intervalle 0,95 ; seuil P(X > k) ⩽ 0,05]` (Q142) */
+function binomialCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	// Un saut de ligne glisserait une ligne dans le bloc (revue : injection)
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const head = TWO_PARAMETERS.exec(written);
+	if (!head) return lawUsageError(written, BINOMIAL_EXAMPLE);
+	const [, variable, writtenN, writtenP, rest] = head;
+	const n = parameter(writtenN, valueOf);
+	const p = parameter(writtenP, valueOf);
+
+	const queries: string[] = [];
+	// Le diagramme en bâtons, comme les autres lois discrètes (accord de David, 2026-10-04)
+	const lines = [`${variable} ~ B(${n} ; ${p})`, INDICATORS, 'diagramme: oui'];
+	for (const option of lawOptions(rest)) {
+		// Une option sans valeur : dire ce qui manque (revue)
+		if (/^intervalle$/i.test(option)) {
+			return {
+				ok: false,
+				message: `« ${option} » sans valeur : écrire par exemple intervalle 0,95`
+			};
+		}
+		const threshold = thresholdOption(option, variable);
+		if (threshold !== null && 'message' in threshold) {
+			return { ok: false, message: threshold.message };
+		}
+		if (threshold !== null) lines.push(threshold.line);
+		else if (option.startsWith('P(')) queries.push(option);
+		else if (/^intervalle\s+/i.test(option))
+			lines.push(`intervalle: ${option.replace(/^intervalle\s+/i, '')}`);
+		else {
+			return {
+				ok: false,
+				message: `« ${option} » : écrire P(${variable} ⩽ 4), intervalle 0,95 ou seuil P(${variable} > k) ⩽ 0,05`
+			};
+		}
+	}
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+
+	// Le texte reste « X suit B(n ; p) », même pour B(1 ; p) (le titre dit « Bernoulli »)
+	return runLawBlock(lines, variable, `${variable} suit B(${n} ; ${p})`, BINOMIAL_EXAMPLE);
+}
+
 /** `.geometrique X 0,2 [P(X ⩽ 3) ; P(X > 5 | X > 2) ; jusqu'à 15 ; seuil P(X > k) ⩽ 0,05]` */
-export function geometricCommand(atelier: Atelier, argument: string): LawCommandResult {
+function geometricCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
 	const written = normalizeLawArgument(argument);
 	if (written === null) return { ok: false, message: SINGLE_LINE };
 	const head = ONE_PARAMETER.exec(written);
 	if (!head) return lawUsageError(written, GEOMETRIC_EXAMPLE);
-	const [, variable, p, rest] = head;
+	const [, variable, writtenP, rest] = head;
+	const p = parameter(writtenP, valueOf);
 
 	const lines = [`${variable} ~ G(${p})`, INDICATORS, 'diagramme: oui'];
 	const queries: string[] = [];
@@ -229,20 +247,23 @@ export function geometricCommand(atelier: Atelier, argument: string): LawCommand
 		}
 	}
 	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
-	return runAndRememberLaw(atelier, lines, variable, null, GEOMETRIC_EXAMPLE);
+	return runLawBlock(lines, variable, null, GEOMETRIC_EXAMPLE);
 }
 
 /** `.uniforme X 1 6 [P(…)]` (discrète) ou `.uniforme X [0 ; 10] [P(…)]` (à densité) */
-export function uniformCommand(atelier: Atelier, argument: string): LawCommandResult {
+function uniformCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
 	const written = normalizeLawArgument(argument);
 	if (written === null) return { ok: false, message: SINGLE_LINE };
 	const interval = INTERVAL.exec(written);
 	if (interval) {
-		const [, variable, bounds, rest] = interval;
+		const [, variable, writtenBounds, rest] = interval;
+		const bounds = writtenBounds
+			.split(';')
+			.map((bound) => parameter(bound.trim(), valueOf))
+			.join(' ; ');
 		return uniformBlock(
-			atelier,
 			variable,
-			[`${variable} ~ U([${bounds.trim()}])`, INDICATORS, 'répartition: oui', 'diagramme: oui'],
+			[`${variable} ~ U([${bounds}])`, INDICATORS, 'répartition: oui', 'diagramme: oui'],
 			rest
 		);
 	}
@@ -252,9 +273,10 @@ export function uniformCommand(atelier: Atelier, argument: string): LawCommandRe
 	}
 	const discrete = TWO_PARAMETERS.exec(written);
 	if (!discrete) return lawUsageError(written, UNIFORM_EXAMPLE);
-	const [, variable, a, b, rest] = discrete;
+	const [, variable, writtenA, writtenB, rest] = discrete;
+	const a = parameter(writtenA, valueOf);
+	const b = parameter(writtenB, valueOf);
 	return uniformBlock(
-		atelier,
 		variable,
 		[`${variable} ~ U(${a} ; ${b})`, INDICATORS, 'diagramme: oui'],
 		rest
@@ -263,7 +285,6 @@ export function uniformCommand(atelier: Atelier, argument: string): LawCommandRe
 
 /** Les options `P(…)` d'une loi uniforme, puis le bloc */
 function uniformBlock(
-	atelier: Atelier,
 	variable: string,
 	lines: string[],
 	rest: string | undefined
@@ -276,16 +297,17 @@ function uniformBlock(
 		queries.push(option);
 	}
 	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
-	return runAndRememberLaw(atelier, lines, variable, null, UNIFORM_EXAMPLE);
+	return runLawBlock(lines, variable, null, UNIFORM_EXAMPLE);
 }
 
 /** `.exponentielle T 0,5 [P(T ⩽ 2) ; P(T > 5 | T > 2)]` */
-export function exponentialCommand(atelier: Atelier, argument: string): LawCommandResult {
+function exponentialCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
 	const written = normalizeLawArgument(argument);
 	if (written === null) return { ok: false, message: SINGLE_LINE };
 	const head = ONE_PARAMETER.exec(written);
 	if (!head) return lawUsageError(written, EXPONENTIAL_EXAMPLE);
-	const [, variable, lambda, rest] = head;
+	const [, variable, writtenLambda, rest] = head;
+	const lambda = parameter(writtenLambda, valueOf);
 	const lines = [`${variable} ~ E(${lambda})`, INDICATORS, 'répartition: oui', 'diagramme: oui'];
 	const queries: string[] = [];
 	for (const option of lawOptions(rest)) {
@@ -295,7 +317,7 @@ export function exponentialCommand(atelier: Atelier, argument: string): LawComma
 		queries.push(option);
 	}
 	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
-	return runAndRememberLaw(atelier, lines, variable, null, EXPONENTIAL_EXAMPLE);
+	return runLawBlock(lines, variable, null, EXPONENTIAL_EXAMPLE);
 }
 
 /**
@@ -314,12 +336,14 @@ function varianceText(sigma: Fraction): string {
 }
 
 /** `.normale Y 0 1 [P(Y ⩽ 1,96) ; P(-1,96 ⩽ Y ⩽ 1,96)]` : Y suit N(μ ; σ²), σ donné */
-export function normalCommand(atelier: Atelier, argument: string): LawCommandResult {
+function normalCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
 	const written = normalizeLawArgument(argument);
 	if (written === null) return { ok: false, message: SINGLE_LINE };
 	const head = TWO_PARAMETERS.exec(written);
 	if (!head) return lawUsageError(written, NORMAL_EXAMPLE);
-	const [, variable, mu, sigmaText, rest] = head;
+	const [, variable, writtenMu, writtenSigma, rest] = head;
+	const mu = parameter(writtenMu, valueOf);
+	const sigmaText = parameter(writtenSigma, valueOf);
 	const sigma = Fraction.parse(sigmaText);
 	if (sigma === null || sigma.isNegative() || sigma.equals(Fraction.ZERO)) {
 		return { ok: false, message: 'σ est un nombre strictement positif' };
@@ -333,7 +357,35 @@ export function normalCommand(atelier: Atelier, argument: string): LawCommandRes
 		queries.push(option);
 	}
 	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
-	return runAndRememberLaw(atelier, lines, variable, null, NORMAL_EXAMPLE);
+	return runLawBlock(lines, variable, null, NORMAL_EXAMPLE);
+}
+
+// =============================================================================
+// La porte des cinq commandes
+// =============================================================================
+
+const COMMANDS: Readonly<
+	Record<LawCommandName, (argument: string, valueOf: ParameterValue) => LawCommandResult>
+> = {
+	binomial: binomialCommand,
+	geometric: geometricCommand,
+	uniform: uniformCommand,
+	exponential: exponentialCommand,
+	gaussian: normalCommand
+};
+
+/**
+ * Une commande de loi : la phrase, la scène du bloc, la ligne de tête à retenir
+ * — ou le refus. `valueOf` : la valeur d'un paramètre qui n'est pas un nombre
+ * écrit (`.binomial X n p`, Q-C8-1) ; sans valeur, le paramètre reste tel quel
+ * et le bloc dit lui-même ce qu'il attend.
+ */
+export function lawCommand(
+	name: LawCommandName,
+	argument: string,
+	valueOf: ParameterValue = () => null
+): LawCommandResult {
+	return COMMANDS[name](argument, valueOf);
 }
 
 // =============================================================================
@@ -378,11 +430,14 @@ function eventShapes(v: string): RegExp[] {
 }
 
 /**
- * `P(X ⩽ 3)` tapé seul dans Calcul : relit la loi RETENUE de X et passe par le
+ * `P(X ⩽ 3)` tapé seul : relit la loi RETENUE de X (`lawOf`, chez l'appelant) et passe par le
  * même bloc ```loi que la ligne de la loi — même texte, mêmes valeurs. Sans
  * loi : le refus dit comment en définir une.
  */
-export function lawEvent(atelier: Atelier, input: string): LawEventResult {
+export function lawEvent(
+	lawOf: (variable: string) => string | undefined,
+	input: string
+): LawEventResult {
 	// Un saut de ligne ou un « ; » glisserait une ligne ou une probabilité de plus dans le bloc
 	if (/[\r\n;]/.test(input)) {
 		return { ok: false, message: 'Écris une seule probabilité, par exemple P(X ⩽ 3)' };
@@ -400,7 +455,7 @@ export function lawEvent(atelier: Atelier, input: string): LawEventResult {
 					: `${lower} n’a pas de loi : une variable aléatoire s’écrit en majuscule, par exemple P(${lower.toUpperCase()} ⩽ 3)`
 		};
 	}
-	const head = atelier.lawOf(variable);
+	const head = lawOf(variable);
 	if (head === undefined) {
 		return {
 			ok: false,
@@ -428,4 +483,111 @@ export function lawEvent(atelier: Atelier, input: string): LawEventResult {
 	return line === undefined
 		? { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' }
 		: { ok: true, text: line };
+}
+
+// =============================================================================
+// Grandeurs rangées (Q-C8-6)
+// =============================================================================
+
+const MOMENT_IDS: Readonly<Record<string, string>> = {
+	E: 'expectation',
+	V: 'variance',
+	σ: 'deviation'
+};
+
+/** Un nombre écrit par le bloc : `3`, `2,1`, `−1,96`, `1 000` */
+const SHOWN_NUMBER = /^[-−]?\d[\d\s\u202f\u00a0]*(?:,\d+)?$/;
+const SHOWN_FRACTION = /^[-−]?\d+\/\d+$/;
+
+function numberOf(shown: string): number {
+	return Number(
+		shown
+			.replace(/[\s\u202f\u00a0]/g, '')
+			.replace('−', '-')
+			.replace(',', '.')
+	);
+}
+
+/** `P(X > 5 | X > 2)` en tête de ligne : jusqu'à sa parenthèse fermante */
+function eventLabel(line: string): string | null {
+	let depth = 0;
+	for (let index = 1; index < line.length; index++) {
+		if (line[index] === '(') depth++;
+		else if (line[index] === ')' && --depth === 0) return line.slice(0, index + 1);
+	}
+	return null;
+}
+
+/**
+ * Ce qui suit le nom d'une grandeur (` = 10/3 ≈ 3,33`), rangé : la dernière
+ * écriture est la valeur montrée (`exact` : précédée de « = »), une fraction
+ * écrite avant elle est la valeur exacte. `null` : pas un nombre au bout.
+ */
+function quantityOf(id: string, label: string, rest: string): AnswerQuantity | null {
+	const parts = rest.split(/ (=|≈) /);
+	if (parts.length < 3 || parts[0] !== '') return null;
+	const text = parts[parts.length - 1];
+	if (!SHOWN_NUMBER.test(text)) return null;
+	const exact = parts[parts.length - 2] === '=';
+	const written = parts.slice(2, -1).find((part) => SHOWN_FRACTION.test(part));
+	const fraction =
+		written ?? (exact ? Fraction.parse(text.replace('−', '-'))?.toString() : undefined);
+	return {
+		id,
+		label,
+		value: numberOf(text),
+		text,
+		exact,
+		...(fraction !== undefined && { fraction: fraction.replace('−', '-') })
+	};
+}
+
+/** `P(…) ≈ 0,850` : la grandeur d'une probabilité, sa parenthèse d'explication ôtée */
+function probabilityOf(id: string, line: string): AnswerQuantity | null {
+	const label = eventLabel(line);
+	if (label === null) return null;
+	// « P(T = 2) = 0 (loi à densité : P(T = x) = 0) » : la parenthèse dit pourquoi
+	const rest = line.slice(label.length).replace(/^( (?:=|≈) [-−]?[\d,]+) \(.*\)$/, '$1');
+	return quantityOf(id, label, rest);
+}
+
+/**
+ * Les grandeurs d'une loi, lues dans les lignes de son dessin : `expectation`,
+ * `variance`, `deviation`, `probability1`, `probability2`… (dans l'ordre des
+ * lignes), l'intervalle de fluctuation (`intervalLow`, `intervalHigh`,
+ * `intervalProbability`) et le seuil (`threshold`, `thresholdProbability`).
+ *
+ * ⚠️ `value` est la valeur MONTRÉE : arrondie comme le dessin quand `exact` est
+ * faux (le bloc ne rend pas ses valeurs sans arrondi).
+ */
+export function lawQuantities(indicators: readonly string[]): AnswerQuantity[] {
+	const quantities: AnswerQuantity[] = [];
+	const push = (quantity: AnswerQuantity | null) => {
+		if (quantity !== null) quantities.push(quantity);
+	};
+	let probabilities = 0;
+	for (const line of indicators) {
+		const moment = /^([EVσ])\([A-Z]\)/.exec(line);
+		if (moment !== null) {
+			push(quantityOf(MOMENT_IDS[moment[1]], moment[0], line.slice(moment[0].length)));
+			continue;
+		}
+		if (line.startsWith('P(')) {
+			push(probabilityOf(`probability${++probabilities}`, line));
+			continue;
+		}
+		const interval = /^I = \[(\S+) ; (\S+)\] : (P\([A-Z] ∈ I\) (?:=|≈) \S+)/.exec(line);
+		if (interval !== null) {
+			push(quantityOf('intervalLow', 'a', ` = ${interval[1]}`));
+			push(quantityOf('intervalHigh', 'b', ` = ${interval[2]}`));
+			push(probabilityOf('intervalProbability', interval[3]));
+			continue;
+		}
+		const threshold = / : k = (\S+) \((P\(.*\) (?:=|≈) [^()]+)\)$/.exec(line);
+		if (threshold !== null) {
+			push(quantityOf('threshold', 'k', ` = ${threshold[1]}`));
+			push(probabilityOf('thresholdProbability', threshold[2]));
+		}
+	}
+	return quantities;
 }

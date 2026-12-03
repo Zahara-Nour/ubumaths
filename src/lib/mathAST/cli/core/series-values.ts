@@ -24,7 +24,12 @@
 export type ItemValue =
 	| { readonly valued: true; readonly text: string }
 	/** `unvalued` : un nom seul, libre, qui n'a pas de valeur (`z`) — le refus d'une phrase. */
-	| { readonly valued: false; readonly unvalued: boolean };
+	| {
+			readonly valued: false;
+			readonly unvalued: boolean;
+			/** Un nom qui n'est pas une valeur (fonction, suite) : la phrase qui dit quoi écrire. */
+			readonly refusal?: string;
+	  };
 
 export type SeriesValuesRead =
 	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
@@ -84,7 +89,9 @@ export function seriesWithValues(
 		if (WRITTEN_NUMBER.test(expression)) continue;
 		const value = valueOf(expression);
 		if (!value.valued) {
-			if (value.unvalued) return { ok: false, message: unvaluedSentence(expression) };
+			if (value.unvalued) {
+				return { ok: false, message: value.refusal ?? unvaluedSentence(expression) };
+			}
 			continue;
 		}
 		const lead = part.slice(0, part.length - part.trimStart().length);

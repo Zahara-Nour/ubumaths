@@ -198,6 +198,8 @@ function calculate(session: TerminalSession, line: string): string {
 	// Un objet en attente ou en erreur cité : le registre le lit dans le contexte, et
 	// répond avec la lettre attendue ou refuse comme l'Atelier (PR C3, C4)
 	const result = session.engine.executeTyped(line, calculationContextOf(session.memory));
+	// Une loi : la session la retient à côté de ses objets, `P(X ⩽ 3)` la relira (PR C8b)
+	if (result.law !== undefined) session.memory.rememberLaw(result.law.variable, result.law.head);
 	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
 	const text = result.output || result.error?.message || (result.success ? '' : UNREADABLE);
 	// Une formule remplacée dans une commande s'écrit en langue interne, où le quotient

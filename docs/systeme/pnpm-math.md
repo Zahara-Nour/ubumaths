@@ -83,6 +83,12 @@ argument est une ligne à rejouer.
   (« … n'existe pas dans l'atelier. » : le mot de l'Atelier, jusqu'à l'étape D) ; `.réciproque m`
   d'une fonction qui cite une valeur garde sa lettre (`(x-1)/a`). La ligne tapée est d'abord
   écrite `f^{-1}` (`reciprocalsWrittenIn`), la forme que range une définition.
+- **Les lois** (PR C8b, `mathAST/cli/core/law-commands.ts`) : `.binomiale X 10 0,3 P(X ⩽ 4)`
+  répond la phrase puis les lignes du dessin de l'Atelier, en texte (`E(X) = 3`, `V(X) = 2,1`,
+  `σ(X) ≈ 1,45`, `P(X ⩽ 4) ≈ 0,850`) ; de même `.géométrique`, `.uniforme`, `.exponentielle`,
+  `.normale`. La session RETIENT la loi à côté de ses objets (`memory.rememberLaw`, ni ligne
+  dans `.objets`, ni nom pris) : `P(X ⩽ 3)` tapé ensuite répond `P(X ⩽ 3) ≈ 0,650`. Un
+  paramètre qui a une valeur compte (`.binomiale X m p`).
 - **Appels et dérivées** (PR C3) : `f'(2)`, `f''(x)`, `f'` répondent (avant : « Dérivée f' sans
   définition ») ; `f(x+1)` répond `(x+1)^2`, `f` seule sa formule (`x^2  (variables: x)`, avant
   « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`). Le

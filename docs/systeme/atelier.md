@@ -147,16 +147,15 @@ Ceux du code et de l'interface :
 
 **Statistiques et probabilités** (commandes servies par l'atelier, pas par le moteur) :
 
-| Fichier                           | Commandes / rôle                                                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/atelier/simulate.ts`     | `.simuler`, `.fréquence`, `.échantillons` ; `lawFractions` (loi à partir de deux listes)                                             |
-| `src/lib/atelier/cross.ts`        | `.croiser` (tableau croisé de deux listes qualitatives)                                                                              |
-| `src/lib/atelier/filter.ts`       | `.filtrer` (critère `=`, `≠`, `<`… avec `et`, `ou`, `non`)                                                                           |
-| `src/lib/atelier/compare.ts`      | `.comparer` (indicateurs de deux séries, sans phrase de conclusion)                                                                  |
-| `src/lib/atelier/binomial.ts`     | `.binomiale`                                                                                                                         |
-| `src/lib/atelier/law-commands.ts` | `.géométrique`, `.uniforme`, `.exponentielle`, `.normale` ; `P(X ⩽ 3)` seul (`lawEvent`)                                             |
-| `src/lib/atelier/chart.ts`        | Diagramme en bâtons / barres d'une liste (vue Données)                                                                               |
-| `src/lib/atelier/pairs.ts`        | Deux listes appariées par LIGNE (P1) : `commonRows`, `valuesOn` (ceux du registre, `context-lists.ts`, PR C7a), `lawMismatchMessage` |
+| Fichier                                    | Commandes / rôle                                                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/atelier/simulate.ts`              | `.simuler`, `.fréquence`, `.échantillons` ; `lawFractions` (loi à partir de deux listes)                                             |
+| `src/lib/atelier/cross.ts`                 | `.croiser` (tableau croisé de deux listes qualitatives)                                                                              |
+| `src/lib/atelier/filter.ts`                | `.filtrer` (critère `=`, `≠`, `<`… avec `et`, `ou`, `non`)                                                                           |
+| `src/lib/atelier/compare.ts`               | `.comparer` (indicateurs de deux séries, sans phrase de conclusion)                                                                  |
+| `src/lib/mathAST/cli/core/law-commands.ts` | Les cinq lois, au registre (PR C8b) : `lawCommand`, `P(X ⩽ 3)` seul (`lawEvent`), grandeurs rangées                                  |
+| `src/lib/atelier/chart.ts`                 | Diagramme en bâtons / barres d'une liste (vue Données)                                                                               |
+| `src/lib/atelier/pairs.ts`                 | Deux listes appariées par LIGNE (P1) : `commonRows`, `valuesOn` (ceux du registre, `context-lists.ts`, PR C7a), `lawMismatchMessage` |
 
 **Session, partage, export** :
 
@@ -1089,8 +1088,8 @@ définition (champ MathLive, clavier, URL, collage, Calcul…) qui choisit le pa
 contenu. Elle est rangée sur l'objet, parce que `recomputeAll` relit toujours la définition.
 
 **État d'affichage hors sauvegarde** : les diagrammes de la vue Données (`chartOf`,
-`toggleChart`) et les lois retenues (`rememberLaw`, `lawOf`) vivent dans l'`Atelier` mais pas
-dans `serialize()`. (La partenaire choisie, `choosePartner`, est retirée depuis le lot 4b : le
+`toggleChart`) vivent dans l'`Atelier`, les lois retenues (`rememberLaw`, `lawOf`) dans la
+mémoire des objets, à côté d'eux (PR C8b) — ni les uns ni les autres dans `serialize()`. (La partenaire choisie, `choosePartner`, est retirée depuis le lot 4b : le
 sous-menu « Avec une autre liste » propose chaque partenaire par son nom.)
 
 **Affichage rangé sans nouvelle version** (lot 4b) : le dessin d'un point ou d'une courbe
@@ -3271,6 +3270,18 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     une liste de mots : le refus d'avant (« certaines valeurs ne sont pas des nombres valides »).
     La réponse porte aussi ses grandeurs rangées (`result.quantities`, Q-C8-6), que l'Atelier ne
     lit pas : elles servent à la calculatrice.
+    Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
+    écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
+  - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,
+    `.uniforme`, `.exponentielle`, `.normale` sont calculées par le REGISTRE
+    (`lawCommand`, `mathAST/cli/core/law-commands.ts`), qui écrit le bloc ```loi et en construit
+    la scène. Sa réponse porte la phrase et les lignes du dessin en texte (`output`), la scène
+    (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
+    L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
+    tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
+    registre, qui la relit dans le contexte de calcul (`lawOf`). Un paramètre qui a une valeur
+    compte (`.binomiale X m p`, `2a`, `f(3)` — Q-C8-1) ; sans valeur, il reste tel quel et le
+    bloc dit ce qu'il attend. `n` est une lettre réservée : elle n'a jamais de valeur.
   - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en
     t ; `.dériver g pour x` lit g en x ; lettres mêlées (`.dériver f + g`) : en x, avec la note.
     Le contexte porte la lettre (`letters`).
@@ -3650,7 +3661,7 @@ constructeurs que les blocs ubumark d'une fiche (`src/lib/ubumark/utils/stat-cha
 de calcul en double. `.binomiale` et les autres lois **ne créent aucune liste** (les listes
 stockent des décimaux, une loi B(20 ; 0,3) n'y serait plus exacte — Q142). La console répond
 `X suit B(10 ; 0,5)` : recopiée comme une saisie, cette réponse est refusée avec la commande à
-taper (`typedLawRefusal`, `law-commands.ts` : `.binomiale X 10 0,5`, `.geometrique`,
+taper (`typedLawRefusal`, `mathAST/cli/core/law-lines.ts` : `.binomiale X 10 0,5`, `.geometrique`,
 `.exponentielle` ; pour `N(μ ; σ²)`, l'écart type et non la variance), au lieu de « Il manque « ) » »
 (2026-10-26).
 

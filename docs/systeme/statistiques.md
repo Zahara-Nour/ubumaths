@@ -2,7 +2,8 @@
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
-  - 'src/lib/atelier/{chart,compare,desk.svelte,filter,law-commands,simulate}.ts'
+  - 'src/lib/atelier/{chart,compare,desk.svelte,filter,simulate}.ts'
+  - 'src/lib/mathAST/cli/core/{law-commands,law-lines}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
   - src/lib/ubumark/types/stat-chart.ts
@@ -215,8 +216,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `randomVariable`), `src/lib/atelier/simulate.ts` (`.simuler`, `.fréquence`, `.échantillons`),
   `src/lib/atelier/parse.ts` (`readListValue`), `src/lib/atelier/chart.ts`,
   `src/lib/atelier/compare.ts`, `src/lib/atelier/filter.ts`,
-  `src/lib/atelier/law-commands.ts` (les commandes de lois ; `typedLawRefusal` : `X suit B(…)`
-  recopié de la console dit la commande à taper, 2026-10-26),
+  `src/lib/mathAST/cli/core/law-commands.ts` (les commandes de lois, au REGISTRE depuis la PR
+  C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ;
+  l'Atelier, `pnpm math` et la calculatrice passent par là) et `law-lines.ts`
+  (`typedLawRefusal` : `X suit B(…)` recopié de la console dit la commande à taper, 2026-10-26),
   `src/lib/components/atelier/DataView.svelte` (la grille :
   aperçu des listes par `summarizeList` ; une case ordinaire se lit par `readListValue`, via
   `plainValue` de `src/lib/atelier/formula.ts`).

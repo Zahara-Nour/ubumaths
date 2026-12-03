@@ -89,15 +89,11 @@ import {
 } from '#lib/mathAST/cli/core/typed-line.ts';
 import { crossCommand } from './cross';
 import { compareCommand } from './compare';
-import { binomialCommand } from './binomial';
 import {
-	exponentialCommand,
-	geometricCommand,
-	lawEvent,
-	normalCommand,
+	isEventProbability,
 	typedLawRefusal,
-	uniformCommand
-} from './law-commands';
+	type LawCommandName
+} from '#lib/mathAST/cli/core/law-lines.ts';
 import { filterCommand } from './filter';
 import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { solveSteps, type SolvedSteps } from './solve-steps';
@@ -427,31 +423,19 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 // `PI_IN_LETTERS` : la règle, partagée avec la grille et le registre, vit dans
 // `mathAST/cli/core/typed-line.ts`
 
-/** Un comparateur d'événement : `⩽ ⩾ ≤ ≥ < > =`, `<=`, `>=`, `\leqslant`, `\leq`… */
-const EVENT_COMPARATOR = String.raw`(?:<=|>=|[⩽⩾≤≥<>=]|\\(?:leqslant|geqslant|leq|geq|le|ge|lt|gt))`;
-
-/**
- * La probabilité d'un événement tapée seule : `P(X ⩽ 3)`, `P(2 ⩽ X ⩽ 5)`,
- * `P(X\leqslant 3)`, `P(|Y| ⩽ 1,96)` — et aussi `P(x ⩽ 3)` ou `P(2X ⩽ 3)`,
- * que `lawEvent` refuse en français (avant : « … écrit après un facteur »).
- * Une comparaison DANS les parenthèses de `P(…)` : `P(x)<3` n'en est pas une.
- */
-const EVENT_PROBABILITY = new RegExp(
-	String.raw`^P\s*(?:\\left)?\((?=[^()]*${EVENT_COMPARATOR})[^()]*\)\s*$`
-);
-
 /**
  * L'atelier RETIENT la loi d'une variable aléatoire (décision de David,
  * 2026-10-09) : `P(X ⩽ 3)` tapé seul se calcule sur la loi posée par
- * `.binomiale X 10 0,3` (`lawEvent`). Avant, un refus renvoyait à la ligne de
+ * `.binomiale X 10 0,3` (`lawEvent`, au registre depuis la PR C8b). Avant, un refus renvoyait à la ligne de
  * la loi ; sans lui, `P(X ⩽ 3)` répondait « Nombre « 3 » écrit après un
  * facteur… » et `P(X\leqslant 3)` se recopiait tel quel.
  */
-function eventProbability(atelier: Atelier, input: string): CalcResult {
-	const outcome = lawEvent(atelier, input);
-	return outcome.ok
-		? { kind: 'commande', input, output: outcome.text }
-		: { kind: 'refus', message: outcome.message };
+function eventProbability(session: CalcSession, input: string): CalcResult {
+	// Le registre relit la loi dans le contexte de calcul (`lawOf`, PR C8b)
+	const result = calculate(session, input);
+	return result.success
+		? { kind: 'commande', input, output: result.output }
+		: { kind: 'refus', message: result.error?.message ?? result.output };
 }
 
 /**
@@ -804,8 +788,32 @@ function runExpandCommand(input: string, argument: string, mode: ExpandMode): Ca
 	}
 }
 
+/** Une commande de données : elle lit des noms de listes ou des modalités, pas un calcul. */
+type DataCommand = (
+	atelier: Atelier,
+	argument: string,
+	seed: number,
+	session: CalcSession
+) => ReturnType<typeof simulateCommand>;
+
+/**
+ * Une commande de loi : le registre la calcule (PR C8b) — la phrase, la scène du
+ * bloc ```loi, la ligne de tête que l'Atelier RETIENT (`P(X ⩽ 3)` tapé seul la
+ * relit, 2026-10-09). Une ligne refusée ne touche à rien.
+ */
+function lawLine(name: LawCommandName): DataCommand {
+	return (atelier, argument, _seed, session) => {
+		const result = calculate(session, `.${name} ${argument}`);
+		if (!result.success || result.law === undefined || result.chart === undefined) {
+			return { ok: false, message: result.error?.message ?? result.output };
+		}
+		atelier.rememberLaw(result.law.variable, result.law.head);
+		return { ok: true, text: result.law.sentence, chart: result.chart };
+	};
+}
+
 /** Les simulations, servies par l'atelier (Q72-Q83) */
-const SIMULATIONS: Readonly<Record<string, typeof simulateCommand>> = {
+const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	simulate: simulateCommand,
 	frequency: frequencyCommand,
 	samples: samplesCommand,
@@ -816,13 +824,13 @@ const SIMULATIONS: Readonly<Record<string, typeof simulateCommand>> = {
 	// Comparer deux séries (Q112) : lit des NOMS de listes, pas de hasard
 	compare: (atelier, argument) => compareCommand(atelier, argument),
 	// Loi binomiale (Q142) : la scène du bloc ```loi, sans liste créée
-	binomial: (atelier, argument) => binomialCommand(atelier, argument),
+	binomial: lawLine('binomial'),
 	// Lois de maths complémentaires (manche 13, PR c) : même chemin que `.binomiale`
-	geometric: (atelier, argument) => geometricCommand(atelier, argument),
-	uniform: (atelier, argument) => uniformCommand(atelier, argument),
-	exponential: (atelier, argument) => exponentialCommand(atelier, argument),
+	geometric: lawLine('geometric'),
+	uniform: lawLine('uniform'),
+	exponential: lawLine('exponential'),
 	// Loi normale (2026-10-09) : `gaussian`, `normal` est la forme normale du moteur
-	gaussian: (atelier, argument) => normalCommand(atelier, argument),
+	gaussian: lawLine('gaussian'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille
 	tabulate: (atelier, argument) => tabulateCommand(atelier, argument),
 	// `.relever` (géométrie lot 2, PR 4) : lit le NOM de ce qui varie et des
@@ -1307,7 +1315,7 @@ function runEngineCommand(
 	const simulation = SIMULATIONS[known.name];
 	if (simulation !== undefined) {
 		const seed = (session.seed ?? randomSeed)();
-		const outcome = simulation(session.atelier, typedArgument, seed);
+		const outcome = simulation(session.atelier, typedArgument, seed, session);
 		return outcome.ok
 			? {
 					kind: 'commande',
@@ -2634,7 +2642,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		// Sauf une liste de mots (`L = sin; cos; ln`), que la carte accepte aussi
 		const bare = isSemicolonList(input) ? null : bareFunctionRefusal(input);
 		if (bare !== null) return { kind: 'refus', message: bare };
-		if (EVENT_PROBABILITY.test(input)) return eventProbability(session.atelier, input);
+		if (isEventProbability(input)) return eventProbability(session, input);
 		// `f⁻¹(5)` : f sans réciproque, ou 5 hors de l'ensemble de départ de f⁻¹
 		// `f⁻¹(x) = 2x` ne définit rien — la lecture du registre (`context-reciprocals.ts`)
 		const inverse = citedReciprocalRefusal(

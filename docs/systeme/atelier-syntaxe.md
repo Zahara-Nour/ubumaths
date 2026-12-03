@@ -1,7 +1,7 @@
 ---
 couvre:
   - src/lib/atelier/commands.ts
-  - src/lib/atelier/law-commands.ts
+  - src/lib/mathAST/cli/core/law-commands.ts
   - src/lib/mathAST/cli/core/variable-argument.ts
 ---
 

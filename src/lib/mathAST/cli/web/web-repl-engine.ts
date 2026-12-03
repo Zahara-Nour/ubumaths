@@ -140,6 +140,8 @@ import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { seriesWithLists } from '../core/context-lists';
 import { seriesWithValues, type ItemValue } from '../core/series-values';
+import { isEventProbability, lawCommandOf, typedLawRefusal } from '../core/law-lines';
+import { lawCommand, lawEvent, lawQuantities } from '../core/law-commands';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
@@ -411,6 +413,12 @@ const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', '
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
 
+/** « f est une fonction… », « v est une suite… » : ce qu'une série attend à la place du nom. */
+const SERIES_NAME_HINTS: Readonly<Record<string, (name: string) => string>> = {
+	function: (name) => `${name} est une fonction : écris une image, comme ${name}(2)`,
+	sequence: (name) => `${name} est une suite : écris un terme, comme ${name}(5)`
+};
+
 /** `y <- …`, `f(x) <- …` : une affectation à la flèche, qui ne lit pas d'hypothèse. */
 const ASSIGNMENT_ARROW = /^[a-zA-Z_][a-zA-Z0-9_]*\s*(?:\([^)]*\))?\s*<-/;
 
@@ -587,6 +595,9 @@ export class WebReplEngine {
 	 * hypothèse, la note dit qu'on peut simplifier davantage, et comment.
 	 */
 	private executeUnderHypotheses(input: string): ReplExecutionResult {
+		// Une ligne de loi s'écrit dans la langue du bloc ```loi : ni hypothèse, ni lecture
+		const law = this.executeLawLine(input.trim());
+		if (law !== null) return law;
 		const assumed = this.hypothesisOf(input.trim());
 		if (assumed === null) {
 			const result = this.executeInput(input);
@@ -2200,6 +2211,20 @@ export class WebReplEngine {
 		if (item.includes('<-') || item.includes('=') || item.startsWith('.')) {
 			return { valued: false, unvalued: false };
 		}
+		// `.stats f ; 3`, `.stats v` : une fonction, une suite — dire quoi écrire
+		if (NAME.test(item)) {
+			const kind =
+				this.context?.names.get(item) ??
+				(this.evalState.recurrences.has(item)
+					? 'sequence'
+					: getFunction(this.evalState, item) === undefined
+						? undefined
+						: getFunction(this.evalState, item)?.parameters[0] === 'n'
+							? 'sequence'
+							: 'function');
+			const hint = kind === undefined ? undefined : SERIES_NAME_HINTS[kind];
+			if (hint !== undefined) return { valued: false, unvalued: true, refusal: hint(item) };
+		}
 		const kept = {
 			lastAst: this.lastAst,
 			lastQuantity: this.lastQuantity,
@@ -2232,6 +2257,44 @@ export class WebReplEngine {
 		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
 		const written = read === null ? null : plainDecimal(Number(`${read[1]}e${read[2] ?? '0'}`), 12);
 		return written === null ? { valued: false, unvalued: false } : { valued: true, text: written };
+	}
+
+	/**
+	 * Une ligne de loi (PR C8b), ou `null` : une commande de loi (`.binomial X 10 0,3`),
+	 * `X suit B(10 ; 0,5)` recopié, `P(X ⩽ 3)` tapé seul. Le registre ne retient pas la
+	 * loi : il rend sa ligne de tête (`law`), et relit celle de l'appelant (`lawOf`).
+	 */
+	private executeLawLine(line: string): ReplExecutionResult | null {
+		const name = lawCommandOf(line);
+		if (name !== null) {
+			const outcome = lawCommand(name, line.replace(/^\s*\.[a-z]+/i, ''), (written) => {
+				// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
+				const value = this.seriesItemValue(written, true);
+				return value.valued ? value.text.replace('.', ',') : null;
+			});
+			if (!outcome.ok) {
+				return {
+					success: false,
+					output: outcome.message,
+					error: { code: 'INVALID_OPTIONS', message: outcome.message }
+				};
+			}
+			return {
+				success: true,
+				output: [outcome.text, ...outcome.chart.indicators].join('\n'),
+				chart: outcome.chart,
+				law: { variable: outcome.variable, head: outcome.head, sentence: outcome.text },
+				quantities: lawQuantities(outcome.chart.indicators)
+			};
+		}
+		if (line.startsWith('.')) return null;
+		const typed = typedLawRefusal(line);
+		if (typed !== null) return refusedResult(typed);
+		if (!isEventProbability(line)) return null;
+		const outcome = lawEvent((variable) => this.context?.lawOf?.(variable), line);
+		return outcome.ok
+			? { success: true, output: outcome.text, quantities: lawQuantities([outcome.text]) }
+			: refusedResult(outcome.message);
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */
