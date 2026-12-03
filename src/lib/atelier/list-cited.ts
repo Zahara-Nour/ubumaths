@@ -4,6 +4,7 @@
  * une lettre libre et rendait `2L+1`, une valeur « saine » sans aucun sens.
  */
 
+import { listCitedSentence } from '#lib/mathAST/cli/core/context-lists.ts';
 import type { AtelierObject } from './types';
 
 /**
@@ -22,5 +23,5 @@ export function listCitedMessage(
 	const list = objects.find(
 		(o) => o.kind === 'list' && o.definition.trim() !== '' && names.has(o.name)
 	);
-	return list === undefined ? null : `${list.name} est une liste : utilise .stats ${list.name}`;
+	return list === undefined ? null : listCitedSentence(list.name);
 }

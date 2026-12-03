@@ -14,6 +14,7 @@
  * @module mathAST/cli/core/context-arguments
  */
 
+import { listCitedRefusal } from './context-lists';
 import type { MathNode } from '../../types';
 import type { FunctionDefinition } from '../../eval/function-bindings';
 import type { CalculationContext } from './calculation-context';
@@ -727,8 +728,6 @@ export function withContextArgument(
 	options?: {
 		/** Le mot de l'appelant pour la commande, dans un refus (`.résoudre`) ; à défaut, le sien. */
 		readonly label?: string;
-		/** Ce que l'appelant remplace lui-même dans chaque partie, avant (les listes, jusqu'à la PR C7). */
-		readonly prepare?: (part: string) => string;
 		/**
 		 * La lecture sur ℝ d'une ligne qui cite une suite explicite (`RANK_COMMANDS`) :
 		 * la suite est remplacée par sa formule, comme une fonction. L'Atelier la
@@ -774,6 +773,9 @@ export function withContextArgument(
 	const pieces =
 		equation?.kind === 'solvable' ? { name: equation.name, letter: equation.letter } : null;
 	if (!reads) return unchanged;
+	// `.simplify L`, `.solve x = L` : une liste n'est pas un nombre (Q-C7-2)
+	const list = listCitedRefusal(typed, context);
+	if (list !== null) return refusal(list);
 
 	if (RANK_COMMANDS.has(command) && options?.onReals !== true) {
 		const sequence = Object.entries(context.functions).some(
@@ -786,9 +788,8 @@ export function withContextArgument(
 
 	if (command === 'limit') return limitArgument(typed, context);
 
-	const prepare = options?.prepare ?? ((text: string) => text);
 	if (!isKeywordCommand(command)) {
-		const text = contextExpression(prepare(typed), context, !WRITING_COMMANDS.has(command));
+		const text = contextExpression(typed, context, !WRITING_COMMANDS.has(command));
 		return text === null ? { reads: 'unreadable' } : { ...unchanged, text };
 	}
 
@@ -827,7 +828,7 @@ export function withContextArgument(
 	const part = (text: string | null): string | null | undefined =>
 		text === null
 			? null
-			: (contextExpression(prepare(piecewiseAsCalls(text, context)), context) ?? undefined);
+			: (contextExpression(piecewiseAsCalls(text, context), context) ?? undefined);
 	// `.equiv X === Y` : les deux membres, chacun lu
 	const sides =
 		command === 'equiv' && typedArgs.other === null ? typedArgs.expression.split('===') : null;
@@ -841,8 +842,7 @@ export function withContextArgument(
 	const upper = part(typedArgs.bounds?.upper ?? null);
 	const values = typedArgs.assignments.map((assignment) => part(assignment.value));
 	// Un intervalle (`[a ; +∞[`) n'est pas une expression : ses valeurs, mot à mot
-	const interval =
-		typedArgs.interval === null ? null : posedValuesIn(prepare(typedArgs.interval), context);
+	const interval = typedArgs.interval === null ? null : posedValuesIn(typedArgs.interval, context);
 	const other = part(typedArgs.other);
 	if (
 		[expression, lower, upper, interval, other, ...values].some((read) => read === undefined) ||

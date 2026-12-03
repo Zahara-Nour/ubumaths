@@ -12,7 +12,7 @@
 
 import type { Atelier, Created, Refused } from './atelier.svelte';
 import type { AtelierObject, ObjectKind } from './types';
-import { dependsOnMessage, isList, isQualitative, parametersOf } from './types';
+import { dependsOnMessage, parametersOf } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Provenance } from './parse';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -185,6 +185,7 @@ import {
 	refusedObjectIn,
 	withContextArgument
 } from '#lib/mathAST/cli/core/context-arguments.ts';
+import { listCitedRefusal } from '#lib/mathAST/cli/core/context-lists.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
 import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
@@ -244,10 +245,8 @@ import {
 } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import { readTypedPart } from '#lib/mathAST/cli/core/door.ts';
 import { namedDerivative } from '#lib/mathAST/cli/core/derivative-name.ts';
-import { listCitedMessage } from './list-cited';
 import { cellCitedIn, cellInCalculMessage } from './grid';
 import { functionsListing, valuesListing } from './listing';
-import { commonRows, droppedNote, noCommonRowsMessage, valuesOn } from './pairs';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
 
 // =============================================================================
@@ -985,16 +984,6 @@ function curveLine(atelier: Atelier, curve: AtelierObject): CalcResult {
 }
 
 /**
- * `M = L`, `2L + 1` : une liste lue comme un nombre — la règle des cartes
- * (`listCitedMessage`, la même détection).
- */
-function listCitedAsNumber(atelier: Atelier, text: string): string | null {
-	const ast = astOf(text, 'text', atelier.functionNames);
-	if (ast === null) return null;
-	return listCitedMessage(atelier.objects, variablesOf(ast, atelier.functionNames));
-}
-
-/**
  * `L = 1,2,3` ou `L = 12, 15, 9` : l'ancienne écriture d'une liste, refusée en
  * montrant la forme à retaper (règle de #983) — jamais 1,2 et 3 devinés.
  *
@@ -1342,50 +1331,6 @@ export function isExportCommand(engine: WebReplEngine, text: string): boolean {
 }
 
 /**
- * `.ajustement L : M`, `.stats L : M` (valeurs : effectifs) — UNE liste de chaque
- * côté du « : » : chacune est remplacée par ses nombres des lignes où les deux
- * en ont un (P1), et la ligne dit combien elle en écarte. Par rang, une case
- * vide au milieu d'une liste décalait toutes les paires suivantes, en silence.
- * `.stats L ; M` RÉUNIT deux séries : rien à apparier, la commande passe telle
- * quelle (revue de la PR 3b : elle perdait des valeurs).
- */
-function withListsByRow(session: CalcSession, input: string): CalcResult {
-	const resolved = resolveCommand(input);
-	const space = resolved.indexOf(' ');
-	if (space === -1) return runCommand(session, input);
-	const known = catalogCommandOf(session.engine, resolved.slice(1, space).trim().toLowerCase());
-	if (known === undefined || !SERIES_COMMANDS.has(known.name)) return runCommand(session, input);
-
-	const argument = resolved.slice(space + 1);
-	const pair = /^\s*([A-Za-z](?:_\d+)?)\s*:\s*([A-Za-z](?:_\d+)?)(?![A-Za-z_0-9(])/.exec(argument);
-	const listNamed = (name: string | undefined) => {
-		const object = name === undefined ? undefined : session.atelier.get(name);
-		return object !== undefined &&
-			isList(object) &&
-			object.status === 'ok' &&
-			!isQualitative(object)
-			? object
-			: null;
-	};
-	const xs = listNamed(pair?.[1]);
-	const ys = listNamed(pair?.[2]);
-	if (pair === null || xs === null || ys === null) return runCommand(session, input);
-
-	const { rows, dropped } = commonRows([xs, ys]);
-	if (rows.length === 0) return { kind: 'refus', message: noCommonRowsMessage(xs, ys) };
-	const series = `${valuesOn(xs, rows).join(' ; ')} : ${valuesOn(ys, rows).join(' ; ')}`;
-	const rest = argument.slice(pair[0].length);
-	const result = runCommand(session, `${resolved.slice(0, space)} ${series}${rest}`);
-	if (result.kind !== 'commande') return result;
-	// L'écho reste ce que l'élève a tapé ; la note dit les lignes écartées
-	return {
-		...result,
-		input,
-		...(dropped > 0 && notesOf(result.note ?? null, droppedNote(dropped)))
-	};
-}
-
-/**
  * Un calcul du registre, avec le contexte de calcul de la mémoire des objets
  * (ADR 0048 ; étape C, PR C1) : le registre lit les objets PRÊTS dans ce
  * contexte, et ne retient rien de la ligne. Plus de recopie dans son sac.
@@ -1406,30 +1351,7 @@ function calculate(
  */
 function namesReplaced(session: CalcSession, text: string): string | null {
 	const { memory } = session.atelier;
-	return contextExpression(prepared(session, text), calculationContextOf(memory));
-}
-
-/**
- * Ce que l'Atelier remplace encore lui-même dans une partie d'argument, avant le
- * registre : les listes (PR C7).
- */
-function prepared(session: CalcSession, part: string): string {
-	return listValuesIn(session, part);
-}
-
-/**
- * Une liste n'a pas d'expression : ce sont ses VALEURS que lit une commande de
- * séries (`.stats L` répondait « certaines valeurs ne sont pas des nombres
- * valides »). Le registre ne lit pas encore les listes dans le contexte (PR C7).
- */
-function listValuesIn(session: CalcSession, text: string): string {
-	let result = text;
-	for (const object of session.atelier.objects) {
-		if (object.kind !== 'list' || object.status !== 'ok' || object.values.length === 0) continue;
-		const alone = new RegExp(`(?<![A-Za-z_])${object.name}(?![A-Za-z_0-9(])`, 'g');
-		result = result.replace(alone, object.values.join(' ; '));
-	}
-	return result;
+	return contextExpression(text, calculationContextOf(memory));
 }
 
 /**
@@ -1845,6 +1767,9 @@ function runEngineCommand(
 	// `.limite EXPR en POINT` : lue AVANT la substitution des noms — `en 0 à
 	// droite` n'est pas une expression, et `a` (une valeur) y est le mot `à`
 	if (known.name === 'limit') {
+		// `.limite x en L` : une liste n'est pas un point non plus (revue de C7a)
+		const list = listCitedRefusal(rawArgument, calculationContextOf(session.atelier.memory));
+		if (list !== null) return { kind: 'refus', message: list };
 		return limitCommand(
 			{ atelier: session.atelier, substitute, unreadable: UNREADABLE_COMMAND },
 			input,
@@ -1860,7 +1785,6 @@ function runEngineCommand(
 		calculationContextOf(session.atelier.memory),
 		{
 			label: `.${known.french}`,
-			prepare: (part) => prepared(session, part),
 			...(options?.onReals === true && { onReals: true })
 		}
 	);
@@ -1890,10 +1814,9 @@ function runEngineCommand(
 			steps: outcome.solved.steps
 		};
 	}
-	// Une commande de séries (`.stats L`) : le registre n'y remplace rien, les listes si
+	// Une commande de séries (`.stats L`) : le registre y lit les listes lui-même (PR C7a)
 	const argument =
-		inRadians(read.args === null ? listValuesIn(session, read.text) : read.args.expression) ??
-		UNREADABLE_COMMAND;
+		inRadians(read.args === null ? read.text : read.args.expression) ?? UNREADABLE_COMMAND;
 	// ⚠️ **Certaines commandes ne vont PAS au moteur.** Il ne les connaît pas
 	// et répondrait « Unknown command », en anglais (ou, pour `factor` et
 	// `expand`, l'Atelier appelle le même calcul que le registre et y ajoute ses
@@ -2000,7 +1923,8 @@ function runEngineCommand(
 	// `fromCommand` : pour une commande, `result.ast` porte l'ENTRÉE. Le rendre
 	// afficherait « x^2 » là où `.dériver x^2` répond « 2x » (voir `render.ts`).
 	const rendered = renderResult(result, { fromCommand: true });
-	const noted = notesOf(letterNote);
+	// La note du registre : les lignes écartées de `.stats L : M` (PR C7a)
+	const noted = notesOf(letterNote, result.note ?? null);
 
 	// Un refus que le moteur adresse à l'élève, en français (`.dériver x^2 ; ab`
 	// : « « ab » n'est pas une variable. », `.dériver sin x` : « Écris sin(x)… ») :
@@ -3143,7 +3067,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// de calcul (`.filtrer L = π` lit une modalité), et l'écho reste ce qui a
 	// été tapé (revue #911)
 	if (input.startsWith('.')) {
-		return withListsByRow(session, input);
+		return runCommand(session, input);
 	}
 
 	const conversion = naturalConversion(input);
@@ -3259,9 +3183,6 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// moteur, elle rendait « Unexpected token: ' » — un message de parseur.
 	const blocked = derivativeOfUnusable(session, input);
 	if (blocked !== null) return { kind: 'refus', message: blocked };
-
-	const citedList = listCitedAsNumber(session.atelier, input);
-	if (citedList !== null) return { kind: 'refus', message: citedList };
 
 	// Le moteur répondrait « Invalid backslash sequence », en anglais (revue #911)
 	const mixed = mixedNotationMessage(input);

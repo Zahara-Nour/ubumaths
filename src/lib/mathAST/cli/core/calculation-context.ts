@@ -7,7 +7,8 @@
  * recopiait dans le sac du registre — les valeurs, les fonctions et les suites
  * explicites PRÊTES. Il grossit ensuite famille par famille : les objets en
  * attente d'une valeur (PR C3), les récurrences et le premier rang des suites
- * (PR C5), les ensembles « sur » (PR C6a), les réciproques (PR C6b)…
+ * (PR C5), les ensembles « sur » (PR C6a), les réciproques (PR C6b), les listes
+ * (PR C7a)…
  *
  * @module mathAST/cli/core/calculation-context
  */
@@ -19,6 +20,7 @@ import type { FunctionBindings } from '../../eval/function-bindings';
 import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
 import type { RecurrenceSequence } from './eval-state';
+import type { ContextList } from './context-lists';
 
 /** L'ensemble de définition d'une fonction de l'appelant, quand ce n'est pas son domaine naturel. */
 export interface FunctionSet {
@@ -153,6 +155,14 @@ export interface CalculationContext {
 	 * sur l'intervalle tapé, croisé avec l'ensemble de f. Absent : pas de réciproque.
 	 */
 	readonly reciprocals?: (base: string, on?: string) => ContextReciprocal;
+	/**
+	 * Les listes de l'appelant qui ont un contenu, par nom (PR C7a) : leurs nombres
+	 * et la ligne de la grille de chacun. Lues QUAND une ligne en a besoin — une
+	 * liste suit des cellules que le contexte ne voit pas changer. `.stats L` et
+	 * `.linreg L : M` lisent leurs valeurs, toute autre ligne qui en cite une comme
+	 * un nombre est refusée (`context-lists.ts`). Absent : aucune liste.
+	 */
+	readonly lists?: () => ReadonlyMap<string, ContextList>;
 	/**
 	 * L'unité des angles sans unité des lignes de calcul (K0 du chantier
 	 * calculatrice) : en `'deg'`, `cos(60)` vaut `1/2` et `arccos(1/2)` vaut `60`
