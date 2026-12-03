@@ -1,33 +1,32 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) mergée ; prochaine : C8b (lois), phase 0 validée
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; prochaine : sonde « une réponse par question » (grapheur, grille), puis phase 0
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3633 (C8a), C8b codée et revue sur sa branche (pas de PR encore)._
+_Mis à jour le 2026-12-03, après #3634 (C8b)._
 
-- **C8b EN COURS, codée, revue (Opus), défauts corrigés et commitée** sur
-  `feat/registre-reference-c8b` (worktree `ubumaths-wt-registre-reference-c8b`), section « PR
-  C8b » en fin de journal. Faits : tests (`lois-au-registre.test.ts`, 91 verts, 12 rouges sans
-  les correctifs de la revue), `check:incremental` 0, `types:cliquet` tenu, `lint:fast` propre,
-  `docs:check-a-jour` vert, suite serveur verte sauf les 2 tests chronométrés habituels (délai
-  de 5 s, `ci-integration-exclusions`, `ci-lint-fichiers` : verts seuls), loi vue à l'écran
-  (Playwright, 0 erreur de console). Serveur de dev du worktree sur le port 5178 (à arrêter :
-  `lsof -ti tcp:5178`), lien du tailnet `:8444`.
-  **Reste, dans l'ordre** : pousser, ouvrir la PR, `pnpm pr:merger <n>` ; dire à « calc » :
-  champs `law`, `chart`, `quantities` des lois, et que `calculs.ts` doit retenir `result.law`
-  (`memory.rememberLaw`). **À dire à David au merge** : les listes « Écarts à la phase 0 » (dont
-  le refus d'un paramètre seulement approché, et `.binomiale X n p` toujours refusée) et « Vus,
-  non touchés » de la section « PR C8b ».
-- **En attente de David — question de la session « calc » (2026-12-03), architecture, à lui
-  poser en phase 0** : UNE seule porte de calcul, le registre, aussi pour ce que le grapheur
-  calcule seul (zéros, extremums, antécédents, intersections, nombre dérivé, intégrale, en points
-  rangés) ; V189 et V190 d'abord ; la vue Graphe et la calculatrice passent par lui (K8 attend).
-  Détail : `docs/wip/calculatrice-progress.md` § « K8 — phase 0 », « Q-K8-2 tranchée ». Répondu
-  à « calc » : je ne tranche pas ; proposition à faire à David, une famille de PR à part (« C10,
-  questions du dessin ») après C8c et avant C9, avec un complément de l'ADR 0049.
+- **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
+  (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
+  0 » et « Vus, non touchés » de la section « PR C8b ». **Dit à « calc »** : champs `law`,
+  `chart`, `quantities` des lois ; `calculs.ts` doit retenir `result.law` (`memory.rememberLaw`).
+- **En attente de David** : le refus d'un paramètre de loi seulement approché (`ln(2)/5`,
+  `sqrt(2)`) — reco : garder le refus avec la valeur approchée à taper ; sinon tout écrire en « ≈ »
+  (PR à part). Reposé deux fois, sans réponse : NE PAS le compter comme tranché.
+- **Prochaine action (validée par David, « oui », 2026-12-03)** : **SONDE, sans code**, dans une
+  session neuve, avant toute phase 0 : la liste de ce que calculent la vue Graphe
+  (`grapheur/analysis.ts`, `mathAST/analysis/critical-points.ts` : zéros, extremums,
+  antécédents, intersections, nombre dérivé, intégrale, asymptotes) et les formules de la grille
+  (`atelier/formula.ts`, qui appelle `evaluate` sans le registre), et chaque cas où elles
+  répondent autrement que le registre (V189, V190 en sont deux). Puis phase 0 : compléter l'ADR
+  0049 (« une seule RÉPONSE par question », pas « une seule porte ») — l'analyse du grapheur est
+  un 4e calculateur caché, à fondre dans le registre (questions au registre, tracé au grapheur,
+  méthode approchée descendue dans `mathAST`) ; la géométrie reste à part (elle ne double pas le
+  registre) ; la grille selon la sonde. Ordre recommandé, non validé : V189/V190, questions du
+  dessin, puis C8c. Demande de la session « calc » (K8 attend) : `docs/wip/calculatrice-progress.md`
+  § « K8 — phase 0 », « Q-K8-2 tranchée ».
 - **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
   `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
   Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
@@ -272,7 +271,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c8b` / `feat/registre-reference-c8b` (C8b).
+- **Worktree / branche** : aucun (C8b mergée, worktree retiré) ; la sonde se fait en lecture.
 
 ---
 
