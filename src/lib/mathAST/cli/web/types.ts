@@ -41,6 +41,19 @@ export interface AnswerQuantity {
 	readonly fraction?: string;
 }
 
+/**
+ * Une ligne du tableau de `.stats` (PR C8a bis, demande de la calculatrice pour
+ * K11a) : quatre grandeurs de la forme de `quantities`. La fréquence a pour
+ * `value` une proportion (0.4), pour `text` un pourcentage (`40 %`), pour
+ * `fraction` la proportion exacte (`2/5`).
+ */
+export interface FrequencyRowQuantities {
+	readonly value: AnswerQuantity;
+	readonly count: AnswerQuantity;
+	readonly frequency: AnswerQuantity;
+	readonly cumulativeCount: AnswerQuantity;
+}
+
 export interface ReplExecutionResult {
 	/** Whether execution succeeded */
 	readonly success: boolean;
@@ -192,6 +205,13 @@ export interface ReplExecutionResult {
 	 * (arrondie quand `exact` est faux).
 	 */
 	readonly quantities?: readonly AnswerQuantity[];
+
+	/**
+	 * `.stats` (PR C8a bis) : le tableau valeur / effectif / fréquence / effectif
+	 * cumulé, une ligne par valeur, triées, valeurs égales réunies — aussi pour une
+	 * liste simple (effectif 1 chacune). Absent du texte `output` (Q-C8a bis-1 (a)).
+	 */
+	readonly frequencyRows?: readonly FrequencyRowQuantities[];
 
 	/**
 	 * Une commande de loi (`.binomial X 10 0,3`, PR C8b) : la variable, la ligne de

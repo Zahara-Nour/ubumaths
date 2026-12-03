@@ -43,7 +43,8 @@ le module voulu.
 | `src/lib/statistics/fit.ts`             | `fitAffine` : moindres carrés en flottants, paires complètes (atelier, `.linreg`)                              |
 | `src/lib/statistics/bivariate.ts`       | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                       |
 | `src/lib/statistics/variable-change.ts` | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                              |
-| `src/lib/statistics/fraction.ts`        | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `sqrt` exacte                       |
+| `src/lib/statistics/fraction.ts`        | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                |
+| `src/lib/statistics/exact-summary.ts`   | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats` |
 | `src/lib/statistics/random-variable.ts` | Variable aléatoire finie : contrôle de la loi, E, V (König-Huygens), σ                                         |
 | `src/lib/statistics/binomial.ts`        | B(n ; p) exacte, intervalle de fluctuation, seuil                                                              |
 | `src/lib/statistics/geometric.ts`       | G(p) exacte : P(a ⩽ X ⩽ b), conditionnelle sans mémoire, moments, seuil                                        |
@@ -275,6 +276,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   si elle a un seuil. Puis la scène et le parseur ubumark (voir [ubumark.md](ubumark.md)).
 - **Un indicateur de plus** : l'ajouter à `Summary` dans `summarizeWeighted` (`describe.ts`),
   puis à `formatSummary` — l'atelier et `.stats` le suivent.
+  Sa valeur pleine : l'ajouter aussi à `ExactSummary` (`exact-summary.ts`), mêmes règles en
+  fractions ; `exact-summary.test.ts` vérifie l'accord avec `describe` sur des séries tirées au sort.
 - Tests d'abord, dans `src/lib/statistics/__tests__/`, avec un exemple chiffré du programme.
 
 ## Tests

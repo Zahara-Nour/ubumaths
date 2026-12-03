@@ -36,8 +36,21 @@ export type ItemValue =
 			readonly refusal?: string;
 	  };
 
+/**
+ * `approximate` (PR C8a bis) : les rangs (à partir de 0, parmi les éléments non
+ * vides de leur côté) des valeurs calculées seulement approchées (`sqrt(2)`),
+ * avant « : » (`values`) et après (`counts`) — la commande n'en tire pas de fraction.
+ */
 export type SeriesValuesRead =
-	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
+	| {
+			readonly ok: true;
+			readonly text: string;
+			readonly approximate: {
+				readonly values: readonly number[];
+				readonly counts: readonly number[];
+			};
+	  }
+	| { readonly ok: false; readonly message: string };
 
 // =============================================================================
 // Constantes
@@ -77,7 +90,11 @@ export function seriesWithValues(
 	// L'ancienne écriture (`.stats 12,15,9`, `.linreg 1,2,3 : 4,5,6`) sépare par des
 	// virgules : elle ne lit que des nombres, et on ne devine pas où coupe `max(1,2)`
 	const head = command === 'linreg' ? typed.slice(0, Math.max(0, typed.indexOf(':'))) : typed;
-	if (!head.includes(';') && head.includes(',')) return { ok: true, text: typed };
+	if (!head.includes(';') && head.includes(',')) {
+		return { ok: true, text: typed, approximate: { values: [], counts: [] } };
+	}
+	const approximate: { values: number[]; counts: number[] } = { values: [], counts: [] };
+	const seen = { values: 0, counts: 0 };
 
 	const parts = typed.split(command === 'linreg' ? SEPARATORS_AND_KEYWORDS : SEPARATORS);
 	for (let index = 0; index < parts.length; index += 2) {
@@ -85,6 +102,9 @@ export function seriesWithValues(
 		const part = parts[index];
 		const item = part.trim();
 		if (item === '') continue;
+		// Après « : », les effectifs (`.stats`) ou les ordonnées (`.linreg`)
+		const side = parts.slice(0, index).includes(':') ? 'counts' : 'values';
+		const rank = seen[side]++;
 		const prediction = command === 'linreg' ? PREDICTION.exec(item) : null;
 		// `z = ln(y)` parmi les ordonnées : un changement de variable, pas une valeur ;
 		// dans `.stats`, une égalité n'est pas un nombre
@@ -99,9 +119,10 @@ export function seriesWithValues(
 			}
 			continue;
 		}
+		if (value.exact !== true) approximate[side].push(rank);
 		const lead = part.slice(0, part.length - part.trimStart().length);
 		const trail = part.slice(part.trimEnd().length);
 		parts[index] = `${lead}${prediction === null ? '' : prediction[1]}${value.text}${trail}`;
 	}
-	return { ok: true, text: parts.join('') };
+	return { ok: true, text: parts.join(''), approximate };
 }

@@ -3271,6 +3271,12 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     une liste de mots : le refus d'avant (« certaines valeurs ne sont pas des nombres valides »).
     La réponse porte aussi ses grandeurs rangées (`result.quantities`, Q-C8-6), que l'Atelier ne
     lit pas : elles servent à la calculatrice.
+    Pour `.stats` (PR C8a bis, 2026-12-03) : chaque grandeur rationnelle porte sa valeur pleine
+    (`fraction` : `83/7`), calculée en fractions (`exactSummary`, `statistics/exact-summary.ts`,
+    mêmes règles que `describe`) ; `1/3` ou `a` qui vaut 1/3 restent exacts. Une valeur
+    seulement approchée (`sqrt(2)`) n'en a pas, ni ce qui en dépend ; l'écart type n'en a que si
+    la variance est un carré. Le tableau valeur / effectif / fréquence (`40 %`, `2/5`) / effectif
+    cumulé est rangé à part (`result.frequencyRows`), absent du texte (Q-C8a bis-1, David).
     Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
     écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,

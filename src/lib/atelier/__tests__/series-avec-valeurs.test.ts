@@ -236,14 +236,17 @@ describe('la réponse rangée, à côté du texte (Q-C8-6)', () => {
 			label: 'Moyenne',
 			value: 16 / 7,
 			text: '2,29',
-			exact: false
+			exact: false,
+			// Sa valeur pleine (PR C8a bis, demande de la calculatrice pour K11a)
+			fraction: '16/7'
 		});
 		expect(result.quantities?.find((quantity) => quantity.id === 'median')).toEqual({
 			id: 'median',
 			label: 'Médiane',
 			value: 3,
 			text: '3',
-			exact: true
+			exact: true,
+			fraction: '3'
 		});
 		// Le texte, lui, n'a pas changé
 		expect(result.output).toContain('Moyenne ≈ 2,29');

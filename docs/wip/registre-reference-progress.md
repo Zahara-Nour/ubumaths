@@ -6,7 +6,21 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3635 (C10a)._
+_Mis à jour le 2026-12-03, PR C8a bis revue et corrigée, PR ouverte._
+
+- **C8a bis** : phase 0 validée (« je valide » : Q-C8a bis-1 (a), Q-C8a bis-2 (a)) ; code + tests
+  commités sur `feat/registre-reference-c8a-bis` (section « PR C8a bis — fait » en fin de
+  journal) ; 11 650 tests serveur verts, `check:incremental` 0, cliquet tenu, doc à jour.
+- **Prochaine action** : revue faite et corrigée ; PR ouverte, `pnpm pr:merger` (si la PR
+  n'est pas `MERGED`, le relancer ; si elle l'est, faire ce qui suit). Au
+  merge : prévenir « calc » (journal de la calculatrice) de la forme : `fraction` sur chaque
+  grandeur de `.stats`, `frequencyRows` (4 `AnswerQuantity` : value, count, frequency `40 %` +
+  `2/5`, cumulativeCount). Dire à David : « Changé sans demande » (`1/3 ; 1`).
+  Puis C10b (questions du dessin, découpage à proposer), C10c (grille), C8c, C9. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c8a-bis` /
+  `feat/registre-reference-c8a-bis`.
+
+- **Ancien bloc (après #3635)** :
 
 - **C10a (#3635) mergée** : V189 et V190 réglés, `S ≈ {…}`, bicarrées exactes, solutions rangées
   `quantities` de `.résoudre` (section « PR C10a » en fin de journal). Pas en prod. **Dit à David**
@@ -5988,3 +6002,81 @@ fréquence / effectif cumulé) juste après C10a, avant C10b. V188 reste pour K1
   (`.résoudre 1/(x^3-3x+1)>0`, antérieur, même famille que V190 : écart proposé) ;
   `x^4-sqrt(2)x^2=0` → `√(√2)` au lieu de `⁴√2` (exotique, laissé) ; solutions rangées absentes
   avec `dans [a ; b]` et pour une inéquation.
+
+## PR C8a bis — phase 0 (2026-12-03, À VALIDER par David)
+
+Demande de « calc » pour K11a (validée, Q-C10a-2 (a)) : `.stats` dit, pour chaque grandeur, sa
+valeur exacte quand elle existe ; il range le tableau valeur / effectif / fréquence / effectif
+cumulé.
+
+**Sonde** (`executeTyped`, test supprimé) :
+
+- `.stats 12 ; 15 ; 9 ; 10 ; 13 ; 12 ; 12` → `Moyenne ≈ 11,86`, rangée `value: 11.857…`,
+  `exact: false`, **pas de `fraction`** : rien ne dit que c'est 83/7.
+- `.stats 1/3 ; 1` → `1/3` arrondi à 12 chiffres AVANT le calcul : moyenne rangée
+  `0.6666666666665` (fausse au 13e chiffre), jamais 2/3.
+- `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → indicateurs justes ; ni fréquences ni effectifs cumulés
+  rangés (`statistics/describe` les calcule déjà pour la vue Données : `frequencyRows`).
+- `.stats sqrt(2) ; 1` → valeurs approchées, lues à 12 chiffres.
+
+**Comportements proposés** :
+
+- **C8a bis-N1** Toute grandeur de `.stats` dont la valeur est rationnelle porte `fraction` :
+  moyenne de `12 ; 15 ; 9 ; 10 ; 13 ; 12 ; 12` → `fraction: '83/7'`, `value` = 83/7 en flottant ;
+  `1 ; 2 ; 3 : 4 ; 5 ; 1` → moyenne `17/10`, variance `41/100`. Calcul en fractions exactes
+  (même règle des quartiles que `statistics/describe`), seulement quand toutes les valeurs (ou
+  tous les effectifs, pour ce qui ne dépend que d'eux) sont exactes.
+- **C8a bis-N2** `1/3`, `a` (valeur 1/3) dans une série restent exacts : `.stats 1/3 ; 1` →
+  moyenne `2/3`. Le texte reste `≈ 0,67`.
+- **C8a bis-N3** Tableau rangé (`frequencyRows`), une ligne par valeur, triées, valeurs égales
+  réunies, aussi pour une liste simple (effectif 1 chacune). Quatre grandeurs par ligne, de la
+  même forme que `quantities` : valeur, effectif, fréquence (`value: 0.4`, `text: '40 %'`,
+  `fraction: '2/5'`), effectif cumulé. `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → 1 : 4, 40 %, 4 ;
+  2 : 5, 50 %, 9 ; 3 : 1, 10 %, 10. Fréquence non décimale : `text: '33,33 %'`, `exact: false`,
+  `fraction: '1/3'`.
+- **C8a bis-L1** Une valeur seulement approchée (`sqrt(2)`) : pas de `fraction` pour ce qui
+  dépend des valeurs (moyenne, médiane…) ; effectif, fréquences, effectifs cumulés gardent la
+  leur.
+- **C8a bis-L2** Écart type : `fraction` seulement si la variance est un carré (`.stats 1 ; 3`
+  → `1`) ; sinon rien, et `value` à pleine précision.
+- **C8a bis-E1** Refus inchangés (effectif négatif, total nul, nombres différents).
+- Texte `output` de `.stats` inchangé (Atelier, `pnpm math`) : voir Q-C8a bis-1.
+
+**Questions** :
+
+- **Q-C8a bis-1 — Le tableau dans le texte ?** (a) Non : rangé seulement, pour la calculatrice ;
+  le texte de l'Atelier et de `pnpm math` ne change pas (reco : la demande vient de « calc »,
+  l'Atelier a déjà son tableau dans la vue Données). (b) Oui : lignes « 1 : 4 (40 %), cumulé 4 »
+  sous les indicateurs.
+- **Q-C8a bis-2 — Écart type de variance non carrée** (`.stats 1 ; 2 ; 3` : √(2/3)).
+  (a) Pas de valeur exacte rangée (la calculatrice écrit `≈ 0,8164966`, décision Q-K11-1 (a))
+  (reco). (b) Ranger aussi l'écriture `sqrt(6)/3`.
+
+**Changé sans demande (à dire)** : `value` de `1/3 ; 1` passe de `0.6666666666665` à 2/3 exact
+en flottant (C8a bis-N2).
+
+**Phase 0 de C8a bis validée le 2026-12-03 (« je valide », après « tes recos ? ») — NE PAS
+reposer** : Q-C8a bis-1 (a) tableau rangé seulement, texte inchangé ; Q-C8a bis-2 (a) pas
+d'écriture exacte d'un écart type de variance non carrée.
+
+### PR C8a bis — fait (2026-12-03)
+
+- `statistics/exact-summary.ts` (`exactSummary`) : indicateurs et lignes du tableau en
+  fractions, mêmes règles que `describe`, alignés sur son tri et son regroupement ; une valeur
+  sans fraction n'en donne pas à ce qui en dépend (médiane de `√2 ; 1 : 1 ; 3` = 1, exacte).
+  `Fraction.div` ajoutée.
+- `.stats` lit les fractions (`seriesItemValue(item, true)`, `parseStatsNumbers` accepte
+  `a/b`) ; `seriesWithValues` rend les rangs des valeurs approchées par côté (`approximate`).
+- `quantities` de `.stats` portent `fraction` ; `frequencyRows` (`FrequencyRowQuantities`,
+  quatre `AnswerQuantity` : value, count, frequency `40 %` / `2/5`, cumulativeCount), virgule
+  posée par la porte (`writeTyped`).
+- Tests : `atelier/__tests__/stats-valeurs-exactes.test.ts` (rouges avant, 11 sur 16),
+  `statistics/__tests__/exact-summary.test.ts` (accord avec `describe` sur 8 séries tirées au
+  sort) ; `series-avec-valeurs.test.ts` : `fraction` ajoutée aux deux grandeurs attendues.
+- Doc : `docs/systeme/atelier.md` (§ valeurs d'une série).
+- **Revue `code-reviewer` Opus** : aucun bloquant, trois corrigés (tests rouges vérifiés avant) :
+  médiane choisie par `describe` à sa tolérance (effectifs `1 ; 0,99999999999999 ; 2`) → pas de
+  fraction qui contredit le flottant (`keptFraction`) ; fractions géantes (100 valeurs `1/p`) →
+  `value` NaN : fraction bornée à 40 caractères, flottant gardé ; `.stats 1/2, 3` (forme à
+  virgules) redevenait accepté sans borne → refusé de nouveau. Mineur laissé :
+  `1/3 ; 0.333333333333333333` (même flottant) n'a pas de fraction, prudent.
