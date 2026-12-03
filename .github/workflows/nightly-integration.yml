@@ -232,6 +232,10 @@ on:
       - 'src/routes/api/worksheets/*/assignments/*/reports/*/*server.ts'
       - 'src/routes/api/worksheets/*/duplicate/*server.ts'
       - 'src/routes/api/worksheets/*/exercise-number/*/*server.ts'
+      - 'src/routes/api/worksheets/*/exercises/*/*server.ts'
+      - 'src/routes/api/worksheets/*/sections/*server.ts'
+      - 'src/routes/api/worksheets/*/versions/*server.ts'
+      - 'src/routes/api/worksheets/*/versions/*/*server.ts'
 concurrency:
   # Un nouveau push sur la même branche (ou la même PR) annule le run en cours.
   group: ${{ github.workflow }}-${{ github.ref }}
