@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, ouverture du chantier._
+_Mis à jour le 2026-12-03, plan de la PR 1 validé._
 
-- **État** : phase 0 **validée** (2026-12-03), Q1 à Q5 tranchées ; ADR 0050 écrite, termes
-  « Version (de fiche) » et « Déclinaison » dans CONTEXT.md. Aucun code.
-- **Prochaine action** : plan de la PR 1 (historique) : base, reprise, lectures et écritures à
-  toucher (relevé dans le code), tests rouges ; à faire valider par David.
-- **En attente de David** : rien pour l'instant.
-- **Pièges en cours** : « version » a déjà un sens pour l'exercice (ADR 0044) ; `worksheets.version`
-  existe, vaut toujours 1, n'est lue par personne. Lignes de fiche citées ailleurs :
-  `worksheet_assignment_exercise_settings`, `worksheet_error_reports` (par `worksheet_exercise_id`).
-- **Worktree / branche** : aucun (phase 0, docs sur `main`).
+- **État** : phase 0 validée (Q1 à Q5), plan de la PR 1 validé (Q6 à Q8, § « Plan de la PR 1 ») ;
+  découpage en 3 PR : 1a socle invisible, 1b éditeur, 1c affectations. Aucun code.
+- **Prochaine action** : PR 1a dans `ubumaths-wt-versions-fiches` : tests rouges (reprise, élève en
+  v1 qui ne lit pas la v2, copie inchangée), migration, lectures et écritures filtrées par version.
+- **En attente de David** : rien.
+- **Pièges en cours** : la copie de l'élève est calculée sur `worksheet_exercises.id` et la section :
+  passer à la référence fixe (`line_id`) sans changer une seule copie. « version » a déjà un sens
+  pour l'exercice (ADR 0044) ; `worksheets.version` (toujours 1, jamais lue) n'est pas ce mécanisme.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches` · `feat/versions-fiches-socle`.
 
 ## Origine
 
@@ -174,3 +174,37 @@ d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en 
 
 PR 1 historique (base, reprise en v1, affectation → version, éditeur, passer à une autre version) ;
 PR 2 déclinaisons. Une ADR qui complète l'ADR 0044 et corrige son « Écarté ».
+
+## Plan de la PR 1 (validé par David le 2026-12-03, « je valide »)
+
+Relevé : sections et exercices de fiche lus à 49 endroits du code et par 8 fonctions SQL
+(`get_worksheet_by_share_token`, `get_course_worksheet_by_share_token`,
+`reorder_worksheet_exercises`, `reorder_worksheet_sections`, `calculate_worksheet_total_points`,
+`student_has_exercise_access`, `get_my_error_reports`, `create_error_report_notification`). La copie
+de l'élève est calculée sur l'id de la ligne (`worksheetExerciseSeed(row.id)`) et la section.
+L'élève lit aujourd'hui toutes les lignes de la fiche (`student_has_worksheet_access`).
+
+Modèle :
+
+- table `worksheet_versions` (fiche, numéro, note, en préparation / prête) ;
+- `worksheet_sections` et `worksheet_exercises` rattachées à une version, recopiées par
+  « Nouvelle version » ;
+- **référence fixe** (`line_id`) sur chaque ligne et section, = id actuel à la reprise, recopiée
+  dans la nouvelle version ; la copie de l'élève est calculée sur elle (A12, aucune copie changée) ;
+- `worksheet_assignments` → version ; reprise : chaque fiche = v1 prête, chaque affectation → v1 ;
+- passer d'une version à une autre : une opération déplace les réglages « correction visible » vers
+  la ligne de même référence ; les signalements restent sur la ligne de l'ancienne version (lus par
+  le prof) ; une version citée par un signalement ne se supprime pas ;
+- l'élève ne lit que les lignes de la version de son affectation (Q4).
+
+Décisions :
+
+- **Q6** Suivent la version : sections, exercices, consignes, points, **total fixé à la main**.
+  Communs à toutes les versions : titre, description, style, notions, réglages d'impression
+  (calculatrice, date de rendu, mélange), statut de rédaction.
+- **Q7** Lien de partage public : dernière version prête au moment de l'ouverture. Chapitre publié :
+  dernière version prête au moment de la publication (comme toute affectation).
+- **Q8** Trois PR : **1a** socle invisible (base, reprise, lecture élève limitée, toutes les lectures
+  et écritures filtrées par version ; rien ne change à l'écran) ; **1b** éditeur (nouvelle version,
+  note, prête, menu, bandeau, suppression, duplication de la version affichée) ; **1c** affectations
+  (choisir la version, « Passer à la v2 » avec confirmation).
