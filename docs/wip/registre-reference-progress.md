@@ -6,7 +6,21 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3635 (C10a)._
+_Mis à jour le 2026-12-03, PR C8a bis codée (pas encore poussée)._
+
+- **C8a bis** : phase 0 validée (« je valide » : Q-C8a bis-1 (a), Q-C8a bis-2 (a)) ; code + tests
+  commités sur `feat/registre-reference-c8a-bis` (section « PR C8a bis — fait » en fin de
+  journal) ; 11 650 tests serveur verts, `check:incremental` 0, cliquet tenu, doc à jour.
+- **Prochaine action** : revue `code-reviewer` Opus (lancée avant le `/clear` ; son rapport est
+  perdu : la RELANCER sur `git show HEAD~1`), corriger, push UNIQUE, PR, `pnpm pr:merger`. Au
+  merge : prévenir « calc » (journal de la calculatrice) de la forme : `fraction` sur chaque
+  grandeur de `.stats`, `frequencyRows` (4 `AnswerQuantity` : value, count, frequency `40 %` +
+  `2/5`, cumulativeCount). Dire à David : « Changé sans demande » (`1/3 ; 1`).
+  Puis C10b (questions du dessin, découpage à proposer), C10c (grille), C8c, C9. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c8a-bis` /
+  `feat/registre-reference-c8a-bis`.
+
+- **Ancien bloc (après #3635)** :
 
 - **C10a (#3635) mergée** : V189 et V190 réglés, `S ≈ {…}`, bicarrées exactes, solutions rangées
   `quantities` de `.résoudre` (section « PR C10a » en fin de journal). Pas en prod. **Dit à David**
@@ -6040,3 +6054,23 @@ cumulé.
 
 **Changé sans demande (à dire)** : `value` de `1/3 ; 1` passe de `0.6666666666665` à 2/3 exact
 en flottant (C8a bis-N2).
+
+**Phase 0 de C8a bis validée le 2026-12-03 (« je valide », après « tes recos ? ») — NE PAS
+reposer** : Q-C8a bis-1 (a) tableau rangé seulement, texte inchangé ; Q-C8a bis-2 (a) pas
+d'écriture exacte d'un écart type de variance non carrée.
+
+### PR C8a bis — fait (2026-12-03)
+
+- `statistics/exact-summary.ts` (`exactSummary`) : indicateurs et lignes du tableau en
+  fractions, mêmes règles que `describe`, alignés sur son tri et son regroupement ; une valeur
+  sans fraction n'en donne pas à ce qui en dépend (médiane de `√2 ; 1 : 1 ; 3` = 1, exacte).
+  `Fraction.div` ajoutée.
+- `.stats` lit les fractions (`seriesItemValue(item, true)`, `parseStatsNumbers` accepte
+  `a/b`) ; `seriesWithValues` rend les rangs des valeurs approchées par côté (`approximate`).
+- `quantities` de `.stats` portent `fraction` ; `frequencyRows` (`FrequencyRowQuantities`,
+  quatre `AnswerQuantity` : value, count, frequency `40 %` / `2/5`, cumulativeCount), virgule
+  posée par la porte (`writeTyped`).
+- Tests : `atelier/__tests__/stats-valeurs-exactes.test.ts` (rouges avant, 11 sur 16),
+  `statistics/__tests__/exact-summary.test.ts` (accord avec `describe` sur 8 séries tirées au
+  sort) ; `series-avec-valeurs.test.ts` : `fraction` ajoutée aux deux grandeurs attendues.
+- Doc : `docs/systeme/atelier.md` (§ valeurs d'une série).
