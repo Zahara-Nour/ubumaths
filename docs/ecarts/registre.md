@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V196 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V197 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -433,3 +433,4 @@ Derniers numéros : V196 · L143 · M60 · C44 · D46 · T38 · E99
 - V194 · bug visible · registre (.variations) · « .variations |x-2| » et « .variations abs(x-2) » répondent « Je n'ai pas su lire cette expression » (minimum 0 en 2 attendu) (vu à la sonde « une réponse par question », registre-reference, 2026-12-03) · preuve : à la main · à faire
 - V195 · bug visible · grapheur (analyse) · pour |x−2|, la vue Graphe ne marque aucun minimum (0 en 2) et trace une « asymptote oblique » y = x − 2 à droite, qui est la courbe elle-même ; même fausse asymptote sur le morceau affine de « x^2-1 pour x < 2, 5-x sinon » (y = −x + 5) (vu à la sonde « une réponse par question », registre-reference, 2026-12-03) · preuve : à la main · à faire
 - V196 · bug visible · Atelier (grille) · « =5 km + 300 m » dans une cellule répond « k n'est pas défini dans l'atelier : crée-le dans Mes objets (k = 2) » (le registre répond 5,3 km) ; aussi, en degrés, « =sin(30°) » répond ≈ 0,5 (0,4999999…, case marquée exacte) au lieu de 1/2, idem cos(60°), tan(45°), et « =2^100 », « =100! » sont montrés approchés alors que l'entier est connu (vu à la sonde « une réponse par question », registre-reference, 2026-12-03) · preuve : à la main · à faire
+- V197 · bug visible · registre (.résoudre) · une inéquation dont une valeur interdite n'est qu'approchée l'écrit avec 16 chiffres : « .résoudre 1/(x^3-3x+1)>0 » → ]-1,8793852415718169 ; 0,34729635533386166[ ∪ … (attendu, comme V190 : S ≈ avec 4 décimales) ; même défaut pour « (x^3-3x+1)/(x^3-3x+1)>0 » (ℝ privé de points à 16 chiffres) ; antérieur à C10a, vu à sa revue le 2026-12-03 · preuve : à la main · à faire
