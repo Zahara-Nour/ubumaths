@@ -1268,3 +1268,56 @@ marqués, « Trop de points : resserre la fenêtre. » au-delà de 12 ; **Q-K8-4
 automatique au lycée, les points viennent des outils seuls ; **Q-K8-5 (a)** une ligne de résultat
 de « Sur la courbe » se copie dans la réponse (exacte / approchée), comme l'historique. Phase 0
 de K8 validée ; le code attend C10b (forme des points rangés à reprendre à sa merge).
+
+### K11 coupée en deux (David, 2026-12-03, « je te suis »)
+
+K11a — une variable — tout de suite ; K11b — deux variables — après V188 (prévisions de
+`.ajustement` rangées), à demander à `registre-reference` sans passer devant C10.
+
+### K11a — phase 0 : Statistiques à une variable (2026-12-03, À VALIDER par David)
+
+**Sonde jetable** (`executeTyped`, test supprimé) :
+
+- `.stats 12 ; 15 ; 9` → effectif 3, moyenne 12, médiane 12, Q1 9, Q3 15, écart interquartile 6,
+  D1, D9, min, max, étendue, variance 6, écart type ≈ 2,45 ; tout dans `quantities` (C8a).
+- Tableau valeurs : effectifs : `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → effectif 10, moyenne 1,7 ;
+  décimaux (`8,5`) et fractions (`1/3`) lus. Quartiles du programme de 2de (Q1 = 9 pour 12 ; 15 ;
+  9, médiane 2,5 pour 1 ; 2 ; 3 ; 4).
+- Refus clairs : effectif total nul, effectif négatif, nombres de valeurs et d'effectifs
+  différents.
+- **Arrondi** : `text` à deux décimales (`11,86`), `value` = flottant, **pas de `fraction`** pour
+  `.stats` ; la calculatrice ne sait donc pas si 11,857142857… est exact.
+- **Manquent** (décision 16) : les **fréquences en %** et les **effectifs cumulés** ; aucun
+  `chart` pour `.stats`.
+- Graphiques : les scènes existent (`buildStatChartScene` « barres », `buildBoxPlotScene`) ; la
+  boîte reçoit ses cinq nombres, elle ne recalcule rien.
+
+**Comportements proposés** :
+
+- **K11a-N1** Saisie : une grille « Valeur | Effectif » ; colonne Effectif vide = liste simple
+  (chaque ligne compte 1). Touches de la décision 27 (Ligne suivante, Case →, Effacer la
+  ligne) ; décimaux et fractions. La grille fabrique la ligne `.stats …` envoyée au registre.
+- **K11a-N2** Écran « Résumé » (décision 16), seulement ce que liste la décision :
+  collège = effectif total, moyenne, médiane, étendue, min, max, puis tableau valeur / effectif /
+  fréquence en % / effectif cumulé ; lycée = en plus Q1, Q3, écart interquartile, écart type.
+  Ni variance, ni déciles (décision 10 : alléger).
+- **K11a-N3** Graphique sous le Résumé : diagramme en bâtons (les deux) ; boîte à moustaches
+  (lycée), nombres du registre.
+- **K11a-N4** Chaque ligne du Résumé se copie dans la réponse (décision 7).
+- **K11a-N5** `stats 12 ; 15 ; 9` tapé dans Calculs répond aussi (décision 22).
+- **K11a-L1** Données gardées comme les noms (navigateur, un jeu par préréglage ; le temps de la
+  question dans une question), relues par Zod ; 200 lignes au plus.
+- **K11a-E1** Case non numérique → la case marquée, « Écris un nombre » ; refus du registre mot
+  pour mot (effectif négatif, total nul).
+
+**Questions** :
+
+- **Q-K11-1 — Comment écrire la moyenne 83/7 ?** (a) `Moyenne ≈ 11,85714` (décimale seule, 7
+  chiffres, `=` quand elle tombe juste : `Moyenne = 1,7`) ; il faut que le registre dise si la
+  valeur est exacte (`fraction` pour `.stats`, à lui demander) (reco : c'est l'écriture de toutes
+  les calculatrices et du cours de stats ; exception à la décision 14, comme les lois de la
+  décision 19) ; (b) `Moyenne = 83/7 ≈ 11,85714` (décision 14 stricte).
+- **Q-K11-2 — Fréquences et effectifs cumulés.** Une seule réponse par question : c'est au
+  registre de les calculer, `.stats` ne les donne pas. (a) Demander à `registre-reference` de les
+  ajouter à `.stats` (rangés par valeur), K11a attend ce petit ajout (reco : sans eux le Résumé du
+  collège est incomplet) ; (b) K11a sans eux, ajoutés plus tard.
