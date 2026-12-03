@@ -4,12 +4,11 @@
 
 _Mis à jour le 2026-12-03, ouverture du chantier._
 
-- **État** : phase 0 **validée** par David le 2026-12-03 (« je valide ») avec les recos de Q1,
-  Q2, Q4 ; Q3 rouverte sur la **numérotation** d'une déclinaison à **moins** d'exercices (Q5).
-  Aucun code.
-- **Prochaine action** : réponse de David à Q5 ; puis ADR (complète l'ADR 0044, corrige son
-  « Écarté »), terme « déclinaison » dans CONTEXT.md, plan des PR.
-- **En attente de David** : Q5.
+- **État** : phase 0 **validée** (2026-12-03), Q1 à Q5 tranchées ; ADR 0050 écrite, termes
+  « Version (de fiche) » et « Déclinaison » dans CONTEXT.md. Aucun code.
+- **Prochaine action** : plan de la PR 1 (historique) : base, reprise, lectures et écritures à
+  toucher (relevé dans le code), tests rouges ; à faire valider par David.
+- **En attente de David** : rien pour l'instant.
 - **Pièges en cours** : « version » a déjà un sens pour l'exercice (ADR 0044) ; `worksheets.version`
   existe, vaut toujours 1, n'est lue par personne. Lignes de fiche citées ailleurs :
   `worksheet_assignment_exercise_settings`, `worksheet_error_reports` (par `worksheet_exercise_id`).
@@ -157,6 +156,10 @@ d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en 
   commun d'abord, puis « Pour aller plus loin ») ; quand une déclinaison ne fait qu'ajouter, les
   numéros du tronc commun restent ceux de tous (D5 tenu) ; le corrigé du prof donne la
   correspondance (« Soutien 4 = Standard 5 ») pour la correction collective.
+
+- **Q5 tranchée** (David, 2026-12-03) : **numéros communs, trous acceptés** (1, 2, 3, 5) ; « les
+  élèves qui ont une évaluation aménagée le savent ». D5 vaut donc dans tous les cas ; la reco de
+  renumérotation continue est écartée.
 
 ## Découpage pressenti (à confirmer après la phase 0)
 
