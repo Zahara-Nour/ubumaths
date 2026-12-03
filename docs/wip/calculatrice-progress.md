@@ -1245,3 +1245,17 @@ Conséquences :
   qui complète l'ADR 0049. Règle recommandée par `registre-reference` : « une seule RÉPONSE par
   question », pas « une seule porte » (la géométrie reste un calculateur à part, la grille décidée
   d'après la sonde). K8 attend la suite.
+
+### Message de `registre-reference` : C10, une seule réponse par question (2026-12-03)
+
+- David a validé (« je valide ») la phase 0 qui complète l'[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)
+  (§ « Complément du 2026-12-03 ») : **une seule réponse par question**, calculée au registre.
+  La vue Graphe lui demande zéros, extremums, antécédents de k, intersections, nombre dérivé,
+  intégrale et asymptotes ; il répond en **points rangés** (abscisse, ordonnée, exacte quand
+  elle existe, approchée sinon). Le grapheur ne garde que le tracé et le choix de ce qui est
+  montré dans la fenêtre, plus longueur d'arc et courbure. Q-K8-2 (b) tient, sous ce nom.
+- **Place de C10** : avant C8c, puis C9. C10a corrige V189 et V190 (V190 couvre aussi
+  `x^4-2x^2=0`), C10b traite les questions du dessin (**K8 attend C10b**), C10c la grille.
+  C8c (`.tabuler`) vient après : K12 et les tableaux de valeurs attendent un peu plus.
+- Vu à la sonde, utile pour K8 : l'analyse actuelle écarte un point hors de la fenêtre **en y**,
+  donne intersections et tangente en approché seul, et se trompe sur |x − 2| (V195).

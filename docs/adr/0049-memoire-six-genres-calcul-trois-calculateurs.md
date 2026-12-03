@@ -4,6 +4,9 @@
   elle ferme le point ouvert (mise en œuvre : chantier `registre-reference`,
   `docs/wip/registre-reference-progress.md`)
 - **Date** : 2026-12-01 · **Décidée par** : David (« je valide les recos des 3 premiers points »)
+- **Complétée** le 2026-12-03 (« je valide ») : une seule réponse par question, voir
+  [§ Complément](#complément-du-2026-12-03--une-seule-réponse-par-question) ; le point 2 de la
+  Décision en est précisé
 
 ## Contexte
 
@@ -60,3 +63,49 @@ Lu le 2026-12-01 dans `src/lib/atelier/atelier.svelte.ts` (`recomputeAll`, `#ref
   cellules dans la mémoire, puisque les formules citent des objets ; couleurs, formats et
   diagrammes dans l'Atelier) ; l'ordre (recommandé : déplacer à comportement identique d'abord,
   les divergences ensuite une par une, `pnpm math` branché tôt).
+
+## Complément du 2026-12-03 : une seule réponse par question
+
+**Constat** (sonde du 2026-12-03, `docs/wip/registre-reference-progress.md` § « Sonde « une
+réponse par question » ») :
+
+- **La vue Graphe était un quatrième calculateur**, non compté au point 2. `grapheur/analysis.ts`
+  et `mathAST/analysis/critical-points.ts` trouvent zéros, extremums, intersections, tangente,
+  intégrale et asymptotes par leur propre chemin. Ils appellent `solve` et `integrateDefinite`
+  comme le registre, mais par une autre lecture, avec un repli numérique maison. Résultat : des
+  réponses différentes pour la même question. Intersections et tangente sont approchées seules,
+  |x − 2| est faux (V195), un point hors de la fenêtre en y est écarté. À l'inverse, le registre
+  se trompe là où le grapheur a raison (V189, V190).
+- **La grille n'a pas de calcul propre** : elle appelle `evaluate` de mathAST. Elle diverge
+  quand même du registre par ce qui l'entoure : degrés, grands entiers, refus (V196, V192).
+
+**Décision** (Q-P1 à Q-P4 du journal, recos (a) validées) :
+
+1. **Une seule RÉPONSE par question, pas une seule porte.** Une question posée par plusieurs
+   outils reçoit la même réponse partout, calculée au registre. Exemples : « les zéros de f »,
+   « combien vaut sin 30° ». Chaque outil habille cette réponse : le dessin marque les points,
+   la grille écrit `0,5` pour `1/2`. Une question qu'un seul outil pose reste à cet outil, puisque
+   rien ne la double. C'est le cas de la longueur d'arc, de la courbure, de `NB.SI`, de `ALEA`,
+   des plages de cellules. **La géométrie reste un calculateur à part** : elle ne double pas le
+   registre.
+2. **La vue Graphe demande au registre** les zéros, extremums, antécédents de k, intersections
+   de f et g, le nombre dérivé, l'intégrale et les asymptotes, oblique comprise. Le registre
+   répond par des **points rangés** (abscisse, ordonnée, exacte quand elle existe, approchée
+   sinon), comme `quantities`. Le grapheur garde le tracé et choisit ce qu'il montre dans la
+   fenêtre. Longueur d'arc, courbure et cercle osculateur lui restent. La méthode approchée
+   (balayage, dichotomie) descend dans `mathAST`, où le registre la trouve.
+3. **La grille demande au registre la valeur d'une formule**, une fois les cellules et les
+   plages remplacées. Elle garde ses fonctions de tableur et son affichage : `=sin(30°)` vaut
+   `1/2`, montré `0,5`.
+4. **Ordre** : étape **C10** du chantier, avant C8c puis C9. C10a corrige V189 et V190, C10b fait
+   passer les questions du dessin par le registre et la vue Graphe par lui, C10c traite la
+   grille. La calculatrice (K8) attend C10b.
+
+**Le point 2 de la Décision devient** : l'étage du calcul a deux calculateurs, le registre
+des commandes et la géométrie. Les formules de la grille ne calculent plus : elles posent leur
+question au registre et gardent ce qui est propre au tableur.
+
+**Écarté** : une seule porte stricte, où tout calcul passe par le registre. La géométrie et les
+fonctions de tableur y entreraient sans rien gagner, car aucune réponse n'y est doublée. Écarté
+aussi : la grille comme calculateur à part, en corrigeant seulement les degrés et les grands
+entiers. Deux chemins restent alors pour la même question, et le prochain désaccord reviendrait.

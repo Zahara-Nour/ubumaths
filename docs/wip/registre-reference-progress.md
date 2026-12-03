@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; sonde « une réponse par question » faite, phase 0 (C10) à valider
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; prochaine : C10a (V189, V190)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3634 (C8b) et la sonde « une réponse par question »._
+_Mis à jour le 2026-12-03, après #3634 (C8b), la sonde et la phase 0 de C10._
 
 - **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
@@ -16,13 +16,18 @@ _Mis à jour le 2026-12-03, après #3634 (C8b) et la sonde « une réponse par q
   approché (`ln(2)/5`, `sqrt(2)`) reste REFUSÉ avec la valeur approchée à taper (le « ≈ » partout
   seulement si un élève y tombe) ; écart **V191** inscrit (`P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul) ;
   V187 et V191 forment le lot `lois` de `docs/wip/ecarts-lots.md`, à prendre en premier.
-- **Sonde faite le 2026-12-03** (section « Sonde « une réponse par question » » en fin de
-  journal) : la vue Graphe est un 4e calculateur (approché seul pour intersections et tangente,
-  |x − 2| faux) ; la grille n'a pas de calcul propre (`evaluate`), elle diverge sur les degrés,
-  les grands entiers, les refus. V190 touche aussi `x^4 − 2x^2 = 0`.
-- **En attente de David** : la phase 0 de la même section (Q-P1 règle, Q-P2 vue Graphe, Q-P3
-  grille, Q-P4 découpage ; reco (a) partout) et l'inscription de six écarts. Puis compléter
-  l'ADR 0049 et dire à « calc » la place de C10 (K8 attend).
+- **Phase 0 de C10 validée le 2026-12-03 (« je valide », (a) partout) — NE PAS reposer** :
+  une seule RÉPONSE par question (pas une seule porte) ; la vue Graphe demande au registre
+  (points rangés), garde tracé, fenêtre, longueur d'arc, courbure ; la grille demande la valeur
+  au registre et garde ses fonctions de tableur ; C10 AVANT C8c puis C9. Écrit dans l'ADR 0049
+  (§ « Complément du 2026-12-03 »). Écarts **V192** à **V196** inscrits, V190 élargi
+  (x⁴ − 2x²). « calc » prévenue (journal de la calculatrice, § « Message de
+  `registre-reference` : C10 »).
+- **Prochaine action** : **PR C10a — V189 et V190** (avec x⁴ − 2x² et x³ − 3x + 1 = x) au
+  registre. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c10a`) :
+  phase 0 courte (comportements nominal / limite / erreur de `.résoudre`, à faire valider),
+  tests rouges, code, revue `code-reviewer` Opus. Puis C10b (questions du dessin, découpage à
+  proposer), C10c (grille), C8c, C9.
 - **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
   `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
   Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
@@ -5856,7 +5861,7 @@ du contexte (f, a, suites). Code propre seulement pour `ARRONDI(x ; n)`, `RESTE`
 Sorties brutes (non versées) : scratchpad de la session, `sonde-grapheur-brut.txt`,
 `sonde-grille-brut.txt`.
 
-### Phase 0 — compléter l'ADR 0049 (À VALIDER par David)
+### Phase 0 — compléter l'ADR 0049 (validée par David le 2026-12-03, « je valide » : (a) partout)
 
 - **Q-P1 — La règle.** (a) « une seule RÉPONSE par question » : la même question reçoit la même
   réponse partout, calculée au registre ; chaque outil l'habille (le dessin marque les points, la
