@@ -2,6 +2,45 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.130.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.129.0...v0.130.0) (2026-12-03)
+
+### ✨ Features
+
+- **calculatrice:** téléphone couché, clavier replié au départ et ouvert à la place de l'historique ([dbaf13c](https://github.com/Zahara-Nour/ubumaths/commit/dbaf13c3ecabdc5283d61aec859e7c389e69119b))
+- **calculatrice:** téléphone couché, Entrée replie le clavier pour montrer la réponse ([69f797f](https://github.com/Zahara-Nour/ubumaths/commit/69f797f7d8cfc0e433502fcbe76ccc01991dbbc8))
+- **cours:** aperçu d'un modèle de chapitre « Voir comme un élève » ([9fa5f2b](https://github.com/Zahara-Nour/ubumaths/commit/9fa5f2b1047f5864a5b5b817e9876c1a52d32fd3))
+- **registre:** le registre lit les listes d'après le contexte (étape C, PR C7a) ([9cf5ce1](https://github.com/Zahara-Nour/ubumaths/commit/9cf5ce1037dca7b3e12de1768aeeb775b2888085))
+
+### 🐛 Bug Fixes
+
+- **grapheur:** plafonner étiquettes d'asymptotes et marques des courbes denses (V178) ([cedf5c4](https://github.com/Zahara-Nour/ubumaths/commit/cedf5c45f3873c6c05145cdfdad2b00fc9cb91ff))
+- **registre:** .limite x en L refusée, mise en forme LaTeX autour d'une liste (revue C7a) ([752258e](https://github.com/Zahara-Nour/ubumaths/commit/752258ea66849e7ef2f7bc82c33a9c5c4e936a0c))
+- **registre:** une commande d'écriture ne lit pas de mesure (revue de c7b) ([f488719](https://github.com/Zahara-Nour/ubumaths/commit/f488719f1bd65902fbbe5a0959e29e6a27467218))
+
+### 📚 Documentation
+
+- apercu-modele-chapitre clos, journal versé ([7ea8f17](https://github.com/Zahara-Nour/ubumaths/commit/7ea8f179d80550b85eddd6f0121f9dddd4bbdf30))
+- **ecarts:** confirmation du parent refusée en 403 avant le JavaScript (E98) ([95cdd12](https://github.com/Zahara-Nour/ubumaths/commit/95cdd12913e0b966e103850960aeb64097161c45))
+- **ecarts:** écarts V181 et V182 inscrits (listes dans .stats, vus à la PR C7a) ([99bf6df](https://github.com/Zahara-Nour/ubumaths/commit/99bf6df0581c0360d18c1c9bb978aea242b7bb17))
+- **ecarts:** texte du schéma en barres trop petit au téléphone (E99) ([205cff0](https://github.com/Zahara-Nour/ubumaths/commit/205cff0dddbc880a9ef9e8dd348637a6b7b60388))
+- **registre:** doc de l'atelier et journal de la pr c7b ([f9c9fa6](https://github.com/Zahara-Nour/ubumaths/commit/f9c9fa687658d664287864f130e5a2557f0f1221))
+- **systeme:** les listes lues par le registre (PR C7a), vérification à l'écran ([e983099](https://github.com/Zahara-Nour/ubumaths/commit/e9830992bb8ca9982cb00e5a9bb239f0d29e29da))
+- **wip:** apercu-modele-chapitre, phase 0 proposée ([5052fea](https://github.com/Zahara-Nour/ubumaths/commit/5052fea8ce17f8baaf5823fa0cdfceddd5246250))
+- **wip:** apercu-modele-chapitre, phase 0 validée ([38d6d1e](https://github.com/Zahara-Nour/ubumaths/commit/38d6d1ecaf3231b94c1cbe42f01388c4cc15b221))
+- **wip:** calculatrice, ce que C6b apporte pour K7 à K9 ([f041d1c](https://github.com/Zahara-Nour/ubumaths/commit/f041d1cb571085b3f08b91195cd537b5aff536b6))
+- **wip:** calculatrice, essai téléphone validé ([9d0dce5](https://github.com/Zahara-Nour/ubumaths/commit/9d0dce520dfb5464537d14a18d079554e2165745))
+- **wip:** calculatrice, phase 0 de K7 (les noms) ([04c5e52](https://github.com/Zahara-Nour/ubumaths/commit/04c5e521b07e3dc5ef67054a0a34a15b529d7037))
+- **wip:** calculatrice, phase 0 de K7 validée ([be63287](https://github.com/Zahara-Nour/ubumaths/commit/be6328762851ba765953c985fd0a7de96a30b09b))
+- **wip:** calculatrice, reprendre ici après [#3624](https://github.com/Zahara-Nour/ubumaths/issues/3624) ([9971a68](https://github.com/Zahara-Nour/ubumaths/commit/9971a68dcc85da57d8a9360428b1ae5d57d13827))
+- **wip:** calculatrice, reprendre ici après [#3625](https://github.com/Zahara-Nour/ubumaths/issues/3625) ([24bb809](https://github.com/Zahara-Nour/ubumaths/commit/24bb80928412203645a0677fd255e822290851fc))
+- **wip:** calculatrice, sonde du panneau sans chevrons ([e45b001](https://github.com/Zahara-Nour/ubumaths/commit/e45b00118ef8961757fc124b2f03d7625ae33178))
+- **wip:** registre-reference, C7a mergée ([#3627](https://github.com/Zahara-Nour/ubumaths/issues/3627)) ([7ecb71a](https://github.com/Zahara-Nour/ubumaths/commit/7ecb71a0cf7d6db322185c867deca5d03deea0dc))
+- **wip:** registre-reference, C7b mergée ([#3629](https://github.com/Zahara-Nour/ubumaths/issues/3629)) ([23b9a79](https://github.com/Zahara-Nour/ubumaths/commit/23b9a79d7b671019a566626fe18d91e1cae72348))
+- **wip:** registre-reference, en-tête du journal après C7b ([49fe24a](https://github.com/Zahara-Nour/ubumaths/commit/49fe24a40251859980c5768087591f4b842ff8d6))
+- **wip:** registre-reference, phase 0 de la PR C7 (figure et grille dans une ligne) ([0cc13ee](https://github.com/Zahara-Nour/ubumaths/commit/0cc13eeed3abcc51e1b81e9e88cc564036c0d18c))
+- **wip:** registre-reference, PR C7a écrite et relue ([a3f8805](https://github.com/Zahara-Nour/ubumaths/commit/a3f88059a721a997017fb1306c408344ff4c15a7))
+- **wip:** verifs-auto, [#3626](https://github.com/Zahara-Nour/ubumaths/issues/3626) mergée, reprendre ici ([0242914](https://github.com/Zahara-Nour/ubumaths/commit/02429142a11ddcf35b0628a854bb0e242cba7a5c))
+
 ## [0.129.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.128.0...v0.129.0) (2026-12-03)
 
 ### ✨ Features

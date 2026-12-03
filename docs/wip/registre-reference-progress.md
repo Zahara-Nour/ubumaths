@@ -1,22 +1,24 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) et C7a (#3627 : listes) mergées ; prochaine : C7b (la figure dans une ligne)
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; prochaine : C8 (statistiques, lois, `.tabuler`), phase 0 à écrire
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3627 (C7a)._
+_Mis à jour le 2026-12-03, après #3629 (C7b)._
 
-- **Prochaine action** : **PR C7b — la figure** : nouveau worktree depuis `origin/main`
-  (`ubumaths-wt-registre-reference-c7b`). La phase 0 est DÉJÀ validée (section « PR C7 — phase
-  0 » : lignes « figure », Q-C7-1 (a) une mesure vaut sa valeur dans une commande, angle
-  approché refusé) : rejouer la sonde du décor « figure », tests rouges, code, revue
-  `code-reviewer` Opus. À sortir de `calcul.ts` : `constructionLine`, `countsAsConstruction`,
-  `defineConstruction`, `definePoint`, `defineCurve`, `builtLine`, `figureLine`, `pointLine`,
-  `curveLine`, `pointCallRefusal`, l'appel à `measuredText` — vers un module sans écran à côté
-  de la mémoire. **C7a (#3627) est mergée. C4, C5, C6a, C6b, C7a ne sont pas en prod** ;
-  `deploy:prod` : sur demande de David.
+- **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
+  ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
+  validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
+  Déjà dit pour C8 : `.stats a ; 3 ; 4` et `.stats L ; a` (a une valeur), `.stats AC ; 3` (une
+  mesure) y sont encore refusées ; la calculatrice a besoin des valeurs + effectifs et des deux
+  variables (section « Message de la session calc »). **C7b (#3629) est mergée. C4, C5, C6a,
+  C6b, C7a, C7b ne sont pas en prod** ; `deploy:prod` : sur demande de David.
+- **État après C7b** : `object-memory/figure-line.ts` conduit la figure dans une ligne
+  (`FigureDesk`) ; `calcul.ts` garde l'ordre des contrôles et l'habillage ; une mesure vaut sa
+  valeur dans une commande (`measuredArgument`). **Dit à David le 2026-12-03 (au merge de #3629), pas des questions** :
+  les listes « Écarts à la phase 0 » et « Vus, non touchés » de la section « PR C7b ».
 - **État après C7a** : le contexte porte `lists()` (relu à chaque demande) ; le registre lit
   `.stats L`, `L ; M`, apparie `L : M` par ligne et refuse une liste citée comme un nombre
   (`mathAST/cli/core/context-lists.ts`). **Dit à David le 2026-12-03 (au merge de #3627), pas des questions** :
@@ -225,7 +227,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C7a retiré au merge de #3627) ; C7b ouvre le sien.
+- **Worktree / branche** : aucun (celui de C7b retiré au merge de #3629) ; C8 ouvre le sien.
 
 ---
 
@@ -5390,3 +5392,84 @@ cartes, commandes de données, `pnpm math`).
 - `Q = rouge ; vert ; bleu` tapé dans Calcul crée une valeur en erreur ; `L = 1 ; 2 ;  ; 4`
   (case vide) y est refusée : une case vide ne se fait que dans la grille.
 - `.stats a ; 3 ; 4`, `.stats L ; a` (a une valeur) refusées — C8.
+
+## PR C7b — la figure dans une ligne (2026-12-03)
+
+Worktree `ubumaths-wt-registre-reference-c7b`, branche `feat/registre-reference-c7b`.
+
+### Écriture
+
+- **Module neuf, sans écran, à côté de la mémoire** : `object-memory/figure-line.ts`. L'outil lui
+  passe un `FigureDesk` : qui range (`holder` — l'`Atelier`, pour son historique, ou la mémoire
+  seule), la mémoire qui calcule la géométrie, et son calcul d'une ligne (`calculate`, pour écrire
+  un nombre comme partout). Entrées : `constructionAnswer`, `storeCurve`, `storePoint`,
+  `figureAnswer`, `pointNotationRefusal`, `measuredLine`, `measuredArgument`. Il rend une réponse
+  sans carte (`FigureAnswer` : refus, objet rangé, réponse avec ce que « Garder » créerait).
+- **`calcul.ts`** garde l'ORDRE des contrôles d'une ligne et l'habillage : `figureDeskOf`,
+  `figureResult`, « ≈ », « Garder » d'une mesure, étapes retirées. −400 lignes.
+- **Sortis de `calcul.ts`** : `constructionLine`, `countsAsConstruction`, `defineConstruction`,
+  `definePoint`, `defineCurve`, `builtLine`, `figureLine`, `pointLine`, `curveLine`,
+  `pointCallRefusal`, l'appel à `measuredText`, `bracketedListRefusal`, `shownNumber`,
+  `equationText`, `equationCitesXOrY`.
+- **Q-C7-1 (a)** : `runCommand` appelle `measuredArgument` sur l'argument tapé, AVANT le refus d'un
+  point cité (P9) — sauf commandes de données (`SIMULATIONS`) et de séries (`.stats`,
+  `.ajustement`, C8). L'écho reste la commande tapée.
+- **`pnpm math`** : inchangé (Q-C7-3).
+
+### Écarts à la phase 0, à dire à David
+
+- La phrase du refus d'un angle approché dans une commande n'était pas écrite à la phase 0 : « Cet
+  angle n’a qu’une valeur approchée : une commande demande une valeur exacte. »
+- Les étapes d'une commande écrivent la valeur entre parenthèses : `.résoudre AC x = 10` →
+  « (5)x = 10 », « On divise les deux membres par (5) » ; `.limite AC x en 1` → `lim x→1 (5)x = 5`.
+  Sur une ligne de calcul les étapes sont retirées ; dans une commande elles sont gardées (la
+  commande EST ses étapes).
+- Un angle exact passe : `.simplifier angle(A, B, C)` → `90°`.
+- Changent aussi, conformes à Q-C7-1 : `.factoriser AC x^2 - AC` → `5(x-1)(x+1)` (avant : `AC(…)`,
+  A fois C), `.variations AC x^2`, `.intégrer AC x de 0 à 1` → `5/2`, `.simplifier AB + BC` → 7,
+  `.évaluer f en x=AC` → `f(5) = 25`, `.domaine 1/(x - AC)` → `ℝ \ {5}`, `.simplifier (AB)` → 4 (la longueur ; sur une ligne,
+  `(AB)` seule répond la droite).
+- `.tabuler f de 0 à AC` : toujours la phrase d'usage (dit à la phase 0).
+
+### Tests et mesures
+
+- `atelier/__tests__/figure-dans-une-ligne.test.ts` (138 tests) : 98 lignes relevées sur le code
+  d'avant (`origin/main`, 38d6d1ecaf ; texte et champ de maths), rejouées telles quelles ; Q-C7-1
+  (17 tests, rouges avant le code) ; le module seul sur une mémoire sans `Atelier` ; garde : plus
+  aucun des noms sortis dans `calcul.ts`.
+- Suites `atelier`, `object-memory`, `math-terminal` : 8 952 tests verts ; `check:incremental`
+  0 erreur ; cliquet tenu.
+- Sonde « avant / après » (137 lignes) : seules les commandes de Q-C7-1 changent.
+- À l'écran : `e2e/verifs/atelier-figure-ligne.spec.ts` (Chrome) — constructions, `I`, `AC`,
+  `aire`, angle approché, `[AB]`, refus `A + 1` et `I = 5`, `.résoudre AC x = 10`,
+  `.dériver AC x^2`, `.simplifier aire(A, B, C) + 1`, refus de l'angle approché, `.dériver A x`.
+
+### Revue `code-reviewer` Opus (2026-12-03) : 0 bloquant, 1 important, 4 mineurs
+
+Elle a comparé le code déplacé à l'original fonction par fonction, et rejoué 36 lignes de figure
+(texte et champ de maths) sur l'ancien `calcul.ts` copié à côté : réponse et mémoire identiques.
+
+- Corrigé avec son test : une commande d'ÉCRITURE (`.latex`, `.texte`…) ne lit pas de mesure,
+  elle montre l'expression telle quelle, comme avant (`.latex AC + 1` → `A C + 1`) — même règle
+  que pour les degrés (`WRITING_COMMANDS`). Le choix qui ne change rien, Q-C7-1 n'en disait rien.
+- Tests ajoutés : `.stats AC ; 3` ne lit pas la mesure, un angle exact dans une commande, un
+  point en attente (`.simplifier AW` → « En attente de « W » »).
+- Laissés, à dire à David : `.simplifier (AB)` → 4 ; les parenthèses de la valeur dans les échos
+  (`d/dx((sqrt(5))x^2)`, « Taylor series of (5)sin(x) ») ; `.simplifier angle(A, B, C) + 1` →
+  `90[°]+1`, alors que la ligne `90° + 1` est refusée (« On ne peut pas ajouter un angle et un
+  nombre sans unité »).
+- Suite serveur entière : 76 651 verts ; deux tests chronométrés de `scripts/__tests__` tombés
+  en machine chargée, verts seuls.
+
+### Vus, non touchés, à dire à David (antérieurs)
+
+- Champ de maths : `A\left(1;2\right)` (la notation des manuels) répond « Il manque \right pour
+  fermer la parenthèse », rendu comme un RÉSULTAT ; en texte, `A(1 ; 2)` dit bien comment définir
+  un point.
+- `.simplifier sqrt(AE^2)` répond `(sqrt(5))`, parenthèses gardées — comme
+  `.simplifier sqrt((sqrt(5))^2)` sans figure.
+- `.simplifier [AB]` → « « [ » inattendu ici » rendu comme un résultat ; `.simplifier AC cm` → `5cm`
+  lu c fois m (comme `.simplifier 5 cm`).
+- `x : 2 = 4` répond `false` en anglais dans le texte (LaTeX « faux ») — déjà dit (comparaisons).
+- `.résoudre AZ x = 1` (Z absent) : « Le résultat dépend de A et Z », alors que la ligne `AZ` dit
+  « On ne calcule pas encore avec des points. »

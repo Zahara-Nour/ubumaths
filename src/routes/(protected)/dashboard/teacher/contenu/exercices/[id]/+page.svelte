@@ -32,6 +32,7 @@
 		ChevronRight,
 		ChevronDown
 	} from '@lucide/svelte';
+	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
 	import { generateExerciseTypst } from '#lib/exercises/typst/exercise-typst-generator.ts';
 	import { getTypstService, PRIORITY } from '#lib/typst/service/index.ts';
@@ -68,6 +69,9 @@
 
 	/** Ouverte depuis une fiche (`?fiche=<uuid>`) : bouton « Retour à la fiche » */
 	const worksheetReturn = $derived(worksheetReturnHref(page.url.searchParams));
+
+	/** Ouverte depuis l'aperçu d'un modèle de chapitre : retour à l'aperçu */
+	const previewReturn = $derived(templatePreviewReturn(page.url.searchParams));
 
 	/**
 	 * Update URL when variation changes (without triggering navigation)
@@ -500,10 +504,14 @@
 </svelte:head>
 
 <div class="container mx-auto py-6">
-	<BackLink
-		href={worksheetReturn ?? '/dashboard/teacher/contenu/exercices'}
-		label={worksheetReturn ? 'Retour à la fiche' : `Retour aux ${lore.learning.exercise}s`}
-	/>
+	{#if previewReturn}
+		<BackLink href={previewReturn.href} label={previewReturn.label} />
+	{:else}
+		<BackLink
+			href={worksheetReturn ?? '/dashboard/teacher/contenu/exercices'}
+			label={worksheetReturn ? 'Retour à la fiche' : `Retour aux ${lore.learning.exercise}s`}
+		/>
+	{/if}
 	<div class="mb-6 flex items-start justify-between">
 		<div class="flex items-center gap-3">
 			<div>

@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V182 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V183 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -419,3 +419,4 @@ Derniers numéros : V182 · L143 · M60 · C44 · D46 · T38 · E99
 - E99 · vérification à l'écran · blocs (schéma en barres) · au téléphone (android, 412 px), dans une case de choix du modèle 6-142, un schéma de 8 cases (« 88 » huit fois, tirage 88 gommes entre 8 amis) est rétréci pour tenir dans la case : son texte tombe à ≈ 9,5 px au lieu de ≈ 12 px (ligne #2619), noms et nombres petits à côté des schémas A et B ; dépend du tirage (instable le 2026-12-01, rouge le 2026-12-03) ; vert sur cinq navigateurs le 2026-11-28, donc probablement venu avec les commits schéma en barres du 2026-11-30 (outil 32, cases à la taille du cadre), voisin de E94 · preuve : à la main · à faire
 - V181 · bug visible · Atelier (listes, .stats) · une liste qui contient 1/3, ou un nombre très petit ou très grand (1e-7, 1e21), fait échouer « .stats L » et « .ajustement L : M » : « « 1e-7 » n'est pas un nombre », « au plus 15 chiffres » — la valeur est écrite par String() avant d'être relue (seriesWithLists, mathAST/cli/core/context-lists.ts) ; l'écrire en décimal sans exposant, 15 chiffres significatifs au plus (vu à la revue de la PR C7a, #3627, 2026-12-03, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V182 · bug visible · Atelier (listes, .stats) · « .stats L + 1 », « .stats 2L », « .stats L(2) » répondent « L est une liste : utilise .stats L », alors que l'élève tape déjà .stats : dans une commande de séries, dire « Dans .stats, écris L seule : .stats L » (phrase choisie par David le 2026-12-03 ; le refus lui-même est voulu, Q-C7-2 ; seriesWithLists, mathAST/cli/core/context-lists.ts ; PR C7a, #3627, chantier registre-reference) · preuve : à la main · à faire (phrase tranchée le 2026-12-03)
+- V183 · bug visible · Atelier (géométrie, champ de maths) · « A(1 ; 2) » tapé dans le champ de maths (A\left(1;2\right), la notation des manuels) répond « Il manque \right pour fermer la parenthèse », affiché comme un RÉSULTAT ; en texte la même saisie répond « Pour définir un point, écris A = (1 ; 2). » : dire la même phrase dans le champ de maths (pointNotationRefusal, object-memory/figure-line.ts, ne lit que l'écriture en texte ; vu à la PR C7b, #3629, chantier registre-reference) · preuve : à la main · à faire
