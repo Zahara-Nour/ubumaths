@@ -5988,3 +5988,55 @@ fréquence / effectif cumulé) juste après C10a, avant C10b. V188 reste pour K1
   (`.résoudre 1/(x^3-3x+1)>0`, antérieur, même famille que V190 : écart proposé) ;
   `x^4-sqrt(2)x^2=0` → `√(√2)` au lieu de `⁴√2` (exotique, laissé) ; solutions rangées absentes
   avec `dans [a ; b]` et pour une inéquation.
+
+## PR C8a bis — phase 0 (2026-12-03, À VALIDER par David)
+
+Demande de « calc » pour K11a (validée, Q-C10a-2 (a)) : `.stats` dit, pour chaque grandeur, sa
+valeur exacte quand elle existe ; il range le tableau valeur / effectif / fréquence / effectif
+cumulé.
+
+**Sonde** (`executeTyped`, test supprimé) :
+
+- `.stats 12 ; 15 ; 9 ; 10 ; 13 ; 12 ; 12` → `Moyenne ≈ 11,86`, rangée `value: 11.857…`,
+  `exact: false`, **pas de `fraction`** : rien ne dit que c'est 83/7.
+- `.stats 1/3 ; 1` → `1/3` arrondi à 12 chiffres AVANT le calcul : moyenne rangée
+  `0.6666666666665` (fausse au 13e chiffre), jamais 2/3.
+- `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → indicateurs justes ; ni fréquences ni effectifs cumulés
+  rangés (`statistics/describe` les calcule déjà pour la vue Données : `frequencyRows`).
+- `.stats sqrt(2) ; 1` → valeurs approchées, lues à 12 chiffres.
+
+**Comportements proposés** :
+
+- **C8a bis-N1** Toute grandeur de `.stats` dont la valeur est rationnelle porte `fraction` :
+  moyenne de `12 ; 15 ; 9 ; 10 ; 13 ; 12 ; 12` → `fraction: '83/7'`, `value` = 83/7 en flottant ;
+  `1 ; 2 ; 3 : 4 ; 5 ; 1` → moyenne `17/10`, variance `41/100`. Calcul en fractions exactes
+  (même règle des quartiles que `statistics/describe`), seulement quand toutes les valeurs (ou
+  tous les effectifs, pour ce qui ne dépend que d'eux) sont exactes.
+- **C8a bis-N2** `1/3`, `a` (valeur 1/3) dans une série restent exacts : `.stats 1/3 ; 1` →
+  moyenne `2/3`. Le texte reste `≈ 0,67`.
+- **C8a bis-N3** Tableau rangé (`frequencyRows`), une ligne par valeur, triées, valeurs égales
+  réunies, aussi pour une liste simple (effectif 1 chacune). Quatre grandeurs par ligne, de la
+  même forme que `quantities` : valeur, effectif, fréquence (`value: 0.4`, `text: '40 %'`,
+  `fraction: '2/5'`), effectif cumulé. `.stats 1 ; 2 ; 3 : 4 ; 5 ; 1` → 1 : 4, 40 %, 4 ;
+  2 : 5, 50 %, 9 ; 3 : 1, 10 %, 10. Fréquence non décimale : `text: '33,33 %'`, `exact: false`,
+  `fraction: '1/3'`.
+- **C8a bis-L1** Une valeur seulement approchée (`sqrt(2)`) : pas de `fraction` pour ce qui
+  dépend des valeurs (moyenne, médiane…) ; effectif, fréquences, effectifs cumulés gardent la
+  leur.
+- **C8a bis-L2** Écart type : `fraction` seulement si la variance est un carré (`.stats 1 ; 3`
+  → `1`) ; sinon rien, et `value` à pleine précision.
+- **C8a bis-E1** Refus inchangés (effectif négatif, total nul, nombres différents).
+- Texte `output` de `.stats` inchangé (Atelier, `pnpm math`) : voir Q-C8a bis-1.
+
+**Questions** :
+
+- **Q-C8a bis-1 — Le tableau dans le texte ?** (a) Non : rangé seulement, pour la calculatrice ;
+  le texte de l'Atelier et de `pnpm math` ne change pas (reco : la demande vient de « calc »,
+  l'Atelier a déjà son tableau dans la vue Données). (b) Oui : lignes « 1 : 4 (40 %), cumulé 4 »
+  sous les indicateurs.
+- **Q-C8a bis-2 — Écart type de variance non carrée** (`.stats 1 ; 2 ; 3` : √(2/3)).
+  (a) Pas de valeur exacte rangée (la calculatrice écrit `≈ 0,8164966`, décision Q-K11-1 (a))
+  (reco). (b) Ranger aussi l'écriture `sqrt(6)/3`.
+
+**Changé sans demande (à dire)** : `value` de `1/3 ; 1` passe de `0.6666666666665` à 2/3 exact
+en flottant (C8a bis-N2).
