@@ -418,7 +418,8 @@ après la garde de publication.
   lignes de lien à l'insertion même, et un rangement après coup les laisserait en « Non classé ».
 - **Voir comme un élève** (`contenu/templates/[templateId]/apercu`, bouton sur la page du modèle) :
   le modèle rendu comme le chapitre d'une classe liée, en lecture seule (aucune classe, aucun élève,
-  aucune action). Même garde que la page du modèle, mais un modèle d'un autre professeur rend 404.
+  aucune action). Garde : professeur propriétaire ; un modèle d'un autre professeur rend 404 (la page du modèle répond 403).
+  C'est le chapitre tel qu'un élève le verra quand le professeur aura publié dans sa classe ce que le modèle y apporte (un ajout arrive dans le chapitre lié préparé, non publié ; une fiche publiée du modèle est montrée même si elle n'est pas encore distribuée).
   `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
   `buildChapterPlan` ; une fiche en brouillon n'y figure pas (un élève ne la verrait pas). Mêmes
   composants que le lien de consultation (`ResourceRow`, `ChapterSeriesCard`, `ChapterCheckBlock`),

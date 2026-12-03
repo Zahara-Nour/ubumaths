@@ -5,8 +5,9 @@
  * Le modèle rendu comme un élève lirait le chapitre d'une classe liée, en
  * lecture seule : aucune classe, aucun élève, aucune écriture (pas d'`actions`).
  *
- * Même garde que la page du modèle : professeur, propriétaire du modèle. Un
- * modèle inexistant ou d'un autre professeur rend 404 (rien ne dit qu'il existe).
+ * Garde : professeur, propriétaire du modèle. Un modèle inexistant ou d'un autre
+ * professeur rend 404 (rien ne dit qu'il existe) ; la page du modèle, elle, répond
+ * 403 à un non-propriétaire.
  */
 
 import type { PageServerLoad } from './$types';

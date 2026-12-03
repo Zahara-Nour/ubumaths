@@ -7,7 +7,14 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildTemplatePreview, type TemplatePreviewInput } from '../template-preview';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '#lib/types/database.ts';
+import type { TemplateContent } from '#lib/types/chapter-templates.ts';
+import {
+	buildTemplatePreview,
+	loadTemplatePreview,
+	type TemplatePreviewInput
+} from '../template-preview';
 
 const MODELE = '11111111-1111-4111-8111-111111111111';
 const SECTION_A = '22222222-2222-4222-8222-222222222222';
@@ -251,5 +258,57 @@ describe('buildTemplatePreview', () => {
 		expect(preview.unavailable).toEqual(['fiches']);
 		expect(preview.empty).toBe(false);
 		expect(preview.plan[0].items.map((i) => i.kind)).toEqual(['exercise', 'checklist']);
+	});
+});
+
+describe('loadTemplatePreview', () => {
+	/** Un client dont certaines tables répondent par une erreur. */
+	function client(enPanne: string[]) {
+		const lignes: Record<string, unknown[]> = {
+			exercises: [{ id: EXERCICE, title: 'Limites en un point' }],
+			worksheets: [{ id: FICHE, title: 'Fiche de calculs', status: 'published' }],
+			series: []
+		};
+		const from = (table: string) => ({
+			select: () => ({
+				in: async () =>
+					enPanne.includes(table)
+						? { data: null, error: { message: 'panne' } }
+						: { data: lignes[table] ?? [], error: null }
+			})
+		});
+		return { from } as unknown as SupabaseClient<Database>;
+	}
+
+	const contenu = {
+		sections: [],
+		documents: [],
+		checklistItems: [
+			{ id: 'c1', content: 'Objectif', description: null, sectionId: null, sectionOrder: 0 }
+		],
+		exercises: [{ id: 'e1', exerciseId: EXERCICE, sectionId: null, sectionOrder: 1 }],
+		worksheets: [{ id: 'w1', worksheetId: FICHE, sectionId: null, sectionOrder: 2 }],
+		series: [{ id: 's1', seriesId: SERIE, form: 'flash', sectionId: null, sectionOrder: 3 }]
+	} as unknown as TemplateContent;
+
+	it('les séries illisibles : la partie est signalée, le reste s’affiche', async () => {
+		const preview = await loadTemplatePreview(MODELE, contenu, client(['series']));
+		expect(preview.unavailable).toEqual(['séries']);
+		expect(preview.plan[0].items.map((i) => i.kind)).toEqual([
+			'checklist',
+			'exercise',
+			'worksheet'
+		]);
+	});
+
+	it('les exercices illisibles : idem', async () => {
+		const preview = await loadTemplatePreview(MODELE, contenu, client(['exercises']));
+		expect(preview.unavailable).toEqual(['exercices']);
+		expect(preview.plan[0].items.map((i) => i.kind)).toEqual(['checklist', 'worksheet', 'series']);
+	});
+
+	it('tout lisible : rien n’est signalé', async () => {
+		const preview = await loadTemplatePreview(MODELE, contenu, client([]));
+		expect(preview.unavailable).toEqual([]);
 	});
 });
