@@ -2,13 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phase 0 validée._
+_Mis à jour le 2026-12-03, chantier clos (une PR)._
 
-- **État** : code et tests sur la branche (aperçu, bouton, retours `?depuis=`, doc) ; revue et PR à faire.
-- **Prochaine action** : `code-reviewer` (Sonnet), `pnpm voir` sur l'aperçu (iPhone), puis PR.
-- **En attente de David** : rien.
-- **Pièges en cours** : —
-- **Worktree / branche** : `../ubumaths-wt-apercu-modele-chapitre`, `feat/apercu-modele-chapitre`.
+- **État** : clos. Page `…/templates/[templateId]/apercu` (« Voir comme un élève »), bouton sur la page du modèle, retours `?depuis=apercu-modele` sur les pages prof exercice, fiche, série. Doc : `cours-et-chapitres.md`.
+- **Vérifié** : tests serveur et client verts ; `pnpm voir` iPhone et ordinateur sur un modèle local (0 erreur de console) ; clic série → page prof → « Retour à l'aperçu » ; `code-reviewer` sans bloquant, remarques corrigées (tests de garde et de panne, commentaire, doc).
+- **Non vu à l'écran** : sections et documents dans l'aperçu (le modèle local n'a que des séries) ; couverts par les tests.
+- **Laissé** : test de la priorité du retour « aperçu » sur le retour « fiche » dans la page exercice (demande un test de page entière).
 
 ## Origine (2026-12-03)
 
@@ -76,3 +75,4 @@ série ouvre sa page de professeur, pas la série jouée en élève.
 
 - 2026-12-03 : chantier ouvert, phase 0 proposée.
 - 2026-12-03 : tests rouges puis verts, `template-preview.ts`, page `apercu`, bouton, retours.
+- 2026-12-03 : rendu vérifié, revue faite et remarques corrigées ; journal versé.
