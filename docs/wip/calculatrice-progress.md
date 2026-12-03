@@ -5,20 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, K7 revu (branche `feat/calculatrice-k7`, PR en cours)._
+_Mis à jour le 2026-12-03, après #3631 (K7, mergée)._
 
-- **État** : K7 écrit, revu (`code-reviewer` + `security-auditor` : rien de bloquant) et corrigé :
-  une valeur gardée suit DEG (`a = sin(30)` → 1/2), une ligne trop imbriquée est refusée au lieu
-  de lever (gardée : elle tombe à la relecture, la calculatrice ne se bloquait plus sur
-  « Chargement… »), « Remplacer f ? » se ferme quand le champ change. Tests 169 + 35 verts.
-- **Prochaine action** : PR mergée → K6.
+- **État** : K7 (les noms dans Calculs) mergé avec les corrections de revue (valeur gardée en
+  DEG, ligne trop imbriquée refusée ou oubliée, « Remplacer f ? » fermée quand le champ change).
+- **Prochaine action** : K6 (division euclidienne et facteurs premiers au registre, puis leurs
+  touches au collège) : phase 0 à relire (§ « K6 »), worktree neuf `calculatrice-k6`, Opus
+  (mathAST).
 - **Mineurs de revue laissés** : la mémoire gardée tombe en entier si une ligne dépasse
   500 caractères (Zod) ; plafond de 30 noms vérifié avant le vrai refus ; `namesVersion`
   incrémenté à la main.
 - **En attente de David** : rien.
-- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Au doigt,
-  la question « Remplacer f ? » replie le clavier (sinon il couvre la saisie).
-- **Worktree / branche** : `../ubumaths-wt-calculatrice-k7` · `feat/calculatrice-k7`.
+- **Pièges en cours** : au doigt, la question « Remplacer f ? » replie le clavier.
+- **Worktree / branche** : aucun.
 
 ---
 
