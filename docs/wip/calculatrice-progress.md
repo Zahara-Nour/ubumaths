@@ -5,7 +5,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après la phase 0 de C10 (`registre-reference`)._
+_Mis à jour le 2026-12-03, phase 0 de K8 validée._
 
 - **État** : K0 à K7 mergées. Phase 0 de K8 (Fonctions) écrite (§ « K8 — phase 0 ») ; Q-K8-2
   tranchée (b), devenue « une seule réponse par question » (ADR 0049, complément du 2026-12-03).
@@ -15,7 +15,7 @@ _Mis à jour le 2026-12-03, après la phase 0 de C10 (`registre-reference`)._
 - **Déjà au registre** : C8a (#3633, stats, ajustement) et C8b (#3634, lois) — forme des champs
   aux § « Message de `registre-reference` » en bas. K11 possible (prévisions manquent, V188) ;
   K12 et les tableaux de valeurs attendent C8c.
-- **En attente de David** : Q-K8-1, 3, 4, 5 (reco (a) partout) ; K11 maintenant ou attendre.
+- **En attente de David** : K11 (Statistiques) maintenant, ou attendre C10b. Phase 0 de K8 validée (Q-K8-1 à 5).
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
 - **Worktree / branche** : aucun.
@@ -1259,3 +1259,12 @@ Conséquences :
   C8c (`.tabuler`) vient après : K12 et les tableaux de valeurs attendent un peu plus.
 - Vu à la sonde, utile pour K8 : l'analyse actuelle écarte un point hors de la fenêtre **en y**,
   donne intersections et tangente en approché seul, et se trompe sur |x − 2| (V195).
+
+### Q-K8-1, 3, 4, 5 tranchées (David, 2026-12-03, « je te valide »)
+
+Les quatre recommandations : **Q-K8-1 (a)** une seule liste de fonctions, celle de la mémoire de
+K7 (Calculs et Fonctions la partagent) ; **Q-K8-3 (a)** tous les points de la fenêtre, listés et
+marqués, « Trop de points : resserre la fenêtre. » au-delà de 12 ; **Q-K8-4 (a)** aucune marque
+automatique au lycée, les points viennent des outils seuls ; **Q-K8-5 (a)** une ligne de résultat
+de « Sur la courbe » se copie dans la réponse (exacte / approchée), comme l'historique. Phase 0
+de K8 validée ; le code attend C10b (forme des points rangés à reprendre à sa merge).
