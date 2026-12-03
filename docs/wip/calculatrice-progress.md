@@ -989,3 +989,33 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
   comptait 11 → fenêtre [−9 ; 9,5] qui en donne exactement 12 ; étiquettes calculées en
   `$derived`. Gardé, conforme à la décision : deux courbes de même asymptote comptent deux
   étiquettes (elles en posent deux).
+
+### K7 — phase 0 : les noms (2026-12-03, À VALIDER par David)
+
+C4 de `registre-reference` est mergée (#3610) : K7 passe avant K6. **Sonde jetable** (le chemin
+de l'Atelier, `runInput` + `calculationContextOf`, test supprimé) :
+
+- `a = 5`, `a + 1` → 6 ; `a = 7`, `a^2` → 49 ; `f(x) = x^2 − 3x + 1`, `f(2)` → −1, `f(a)` → 29 ;
+  `g(x) = f(x) + a`, `g(1)` → 6 ; `A = 2`, `A + a` → 9 (majuscule ≠ minuscule) ; `3x + 2x` → 5x.
+- `.résoudre f(x) = 0`, `.dériver f`, `.factoriser f(x)` répondent avec f (C4).
+- `x = 3` refusé (« x » réservé) ; `f(x,y) = …`, `pi = 3`, `cos = 2` refusés avec une phrase.
+- `f(x) = 0` sur f déjà définie : **remplace f en silence** (l'Atelier ; décision 32 l'interdit ici).
+- `b = c + 1` (c inconnu) : rangé « en attente », `b` répond `c + 1`.
+- `h(x) = cos(x)`, `h(60)` en DEG → **−0,952** (radians dans la fonction) : écart à trancher (K0).
+- Pas de commande « effacer » au registre (l'Atelier efface par la carte).
+
+**Comportements proposés** (collège ET lycée, décision 13 révisée) :
+
+- **K7-N1** `a = 5` → la ligne `a = 5`, note « a est gardé » ; puis `a + 1` → 6. `a = 7` remplace
+  a sans question (une valeur se remplace, comme sur toute calculatrice).
+- **K7-N2** `f(x) = 2x + 3` → gardée ; `f(4)` → 11 ; `f(a)`, `g(x) = f(x) + 1`, commandes en mots
+  avec les noms (`dériver f`, `factoriser f(x)`). Un nom changé change ceux qui le citent
+  (`a = 7` → `g(1)` suit).
+- **K7-N3** `f(x) = …` sur f existante (décision 32) : « f est déjà définie : f(x) = 2x + 3.
+  Remplacer f ? » → « Remplacer f » / « Annuler » ; « Résoudre » s'y ajoutera avec K9.
+- **K7-L1** Suites (`u(n) = …`, `u(n+1) = …`, `u(0) = 3`) : refus, « pas encore » au lycée (K10),
+  « pas au collège » au collège.
+- **K7-E1** `x = 3`, `f(x,y)`, `pi = 3`, `cos = 2` : la phrase du registre.
+- **K7-E2** `f(2)` sans f → « f n'est pas définie. »
+
+**Questions** (Q-K7-1 à 4) : voir le message à David du 2026-12-03 ; réponses ci-dessous.
