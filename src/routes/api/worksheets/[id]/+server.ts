@@ -224,15 +224,14 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	if (data.style_id !== undefined) updateData.style_id = data.style_id;
 	if (data.estimated_duration_minutes !== undefined)
 		updateData.estimated_duration_minutes = data.estimated_duration_minutes;
-	// Le total fixé à la main va sur la version affichée (ADR 0050, Q6), plus sur la fiche
-	const totalTarget =
-		data.total_points !== undefined
-			? await resolveEditedWorksheetVersion(
-					locals.supabase,
-					existingWorksheet.id,
-					requestedWorksheetVersionId(url)
-				)
-			: null;
+	// Le total fixé à la main va sur la version affichée (ADR 0050, Q6), plus sur la fiche ; la
+	// réponse rend toujours celui de la version (`worksheets.total_points` n'est plus écrit)
+	const shownVersion = await resolveEditedWorksheetVersion(
+		locals.supabase,
+		existingWorksheet.id,
+		requestedWorksheetVersionId(url)
+	);
+	const totalTarget = data.total_points !== undefined ? shownVersion : null;
 	if (data.grades !== undefined) updateData.grades = data.grades;
 	// `tags` ne va plus dans la colonne : voir la synchronisation plus bas.
 
@@ -319,8 +318,8 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		worksheet = updated;
 	}
 
-	await writeWorksheet(otherUpdate);
-	let editedTotal: number | null | undefined;
+	// Le total d'abord : s'il échoue, rien d'autre n'est écrit
+	let editedTotal: number | null = shownVersion.total_points;
 	if (totalTarget) {
 		// La RLS échoue en silence : la ligne rendue est vérifiée
 		const { data: written, error: totalError } = await locals.supabase
@@ -335,6 +334,7 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		}
 		editedTotal = written[0].total_points;
 	}
+	await writeWorksheet(otherUpdate);
 	// Rien à classer (ni colonne, ni notions) : aucune écriture
 	if (Object.keys(classificationUpdate).length > 0 || plan.notions !== null) {
 		try {
@@ -365,7 +365,7 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 	return Response.json({
 		worksheet: {
 			...worksheet,
-			...(editedTotal !== undefined ? { total_points: editedTotal } : {}),
+			total_points: editedTotal,
 			tags,
 			classifications
 		}

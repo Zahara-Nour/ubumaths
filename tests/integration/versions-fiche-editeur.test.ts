@@ -33,7 +33,12 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { PUT as putLine } from '../../src/routes/api/worksheets/[id]/exercises/[exerciseId]/+server';
-import { GET as getWorksheet } from '../../src/routes/api/worksheets/[id]/+server';
+import {
+	GET as getWorksheet,
+	PUT as putWorksheet
+} from '../../src/routes/api/worksheets/[id]/+server';
+import { PUT as reorderLines } from '../../src/routes/api/worksheets/[id]/exercises/+server';
+import { PUT as reorderSections } from '../../src/routes/api/worksheets/[id]/sections/+server';
 import {
 	GET as getVersions,
 	POST as postVersion
@@ -679,7 +684,114 @@ describe('routes de l’éditeur : la version affichée', () => {
 	});
 });
 
+describe('réordonner : brouillon, ou version en préparation', () => {
+	it('fiche publiée : la v2 en préparation se réordonne (lignes et sections), la v1 prête non', async () => {
+		const fiche = await nouvelleFiche();
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		const lignesV2 = await sql<{ id: string; line_id: string }>(
+			'select id, line_id from public.worksheet_exercises where worksheet_version_id = $1',
+			[v2.id]
+		);
+		const hors = lignesV2.find((l) => l.line_id === fiche.ligneHors)!;
+		const dans = lignesV2.find((l) => l.line_id === fiche.ligneSection)!;
+		const sectionV2 = await un<{ id: string }>(
+			'select id from public.worksheet_sections where worksheet_version_id = $1',
+			[v2.id]
+		);
+
+		const ok = await appel(
+			reorderLines,
+			{ id: fiche.id },
+			{
+				query: `?version=${v2.id}`,
+				body: {
+					exercises: [
+						{ id: hors.id, position: 0, section_id: sectionV2.id },
+						{ id: dans.id, position: 1, section_id: sectionV2.id }
+					]
+				},
+				method: 'PUT'
+			}
+		);
+		expect(ok.status).toBe(200);
+		expect(
+			await un('select position, section_id from public.worksheet_exercises where id = $1', [
+				hors.id
+			])
+		).toEqual({ position: 0, section_id: sectionV2.id });
+
+		const sections = await appel(
+			reorderSections,
+			{ id: fiche.id },
+			{
+				query: `?version=${v2.id}`,
+				body: { sections: [{ id: sectionV2.id, position: 3 }] },
+				method: 'PUT'
+			}
+		);
+		expect(sections.status).toBe(200);
+
+		const refus = await appel(
+			reorderLines,
+			{ id: fiche.id },
+			{
+				query: `?version=${fiche.v1}`,
+				body: { exercises: [{ id: fiche.ligneHors, position: 5, section_id: null }] },
+				method: 'PUT'
+			}
+		);
+		expect(refus.status).toBe(400);
+		// La base refuse aussi, même appelée en direct
+		const direct = await prof.rpc('reorder_worksheet_exercises', {
+			p_worksheet_id: fiche.id,
+			p_exercises: [{ id: fiche.ligneHors, new_position: 5, new_section_id: null }]
+		});
+		expect(direct.error?.message).toContain('preparing versions');
+		expect(
+			await un('select position from public.worksheet_exercises where id = $1', [fiche.ligneHors])
+		).toEqual({ position: 0 });
+	});
+});
+
+describe('PUT de la fiche : le total rendu est celui de la version', () => {
+	it('titre changé sans total : la réponse porte le total de la version affichée', async () => {
+		const fiche = await nouvelleFiche(20);
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		await sql('update public.worksheet_versions set total_points = 25 where id = $1', [v2.id]);
+		const r = await appel(
+			putWorksheet,
+			{ id: fiche.id },
+			{ query: `?version=${v2.id}`, body: { title: `${RUN} renommée` }, method: 'PUT' }
+		);
+		expect(r.status).toBe(200);
+		expect(Number((r.body.worksheet as Record<string, unknown>).total_points)).toBe(25);
+	});
+});
+
 describe('API des versions : refus lisibles', () => {
+	it('une seule version en préparation, retour en préparation compris (Q10)', async () => {
+		const fiche = await nouvelleFiche();
+		const v2 = (await nouvelleVersion(prof, fiche.id)).data!;
+		const retour = await appel(
+			patchVersion,
+			{ id: fiche.id, versionId: fiche.v1 },
+			{ body: { status: 'preparing' }, method: 'PATCH' }
+		);
+		expect(retour.status).toBe(409);
+		expect(retour.body.message).toContain('déjà en préparation');
+		expect(
+			await un('select status from public.worksheet_versions where id = $1', [fiche.v1])
+		).toEqual({ status: 'ready' });
+		// v2 prête : la v1, inutilisée, peut redevenir en préparation
+		await sql(`update public.worksheet_versions set status = 'ready' where id = $1`, [v2.id]);
+		const ok = await appel(
+			patchVersion,
+			{ id: fiche.id, versionId: fiche.v1 },
+			{ body: { status: 'preparing' }, method: 'PATCH' }
+		);
+		expect(ok.status).toBe(200);
+	});
+
 	it('« Nouvelle version » quand la dernière est en préparation : 409 qui la nomme', async () => {
 		const fiche = await nouvelleFiche();
 		const cree = await appel(

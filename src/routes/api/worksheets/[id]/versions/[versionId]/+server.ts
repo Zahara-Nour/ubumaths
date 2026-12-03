@@ -58,6 +58,12 @@ export const PATCH: RequestHandler = async ({ locals, params, request }) => {
 			`${usedByMessage(result.assignments)}. Elle ne peut pas redevenir « en préparation ».`
 		);
 	}
+	if (result.reason === 'other_preparing') {
+		throw error(
+			409,
+			'Une autre version est déjà en préparation : marque-la prête, ou supprime-la, d’abord.'
+		);
+	}
 	throw error(404, 'Version introuvable');
 };
 

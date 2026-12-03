@@ -2,15 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR 1b prête (revues en cours)._
+_Mis à jour le 2026-12-03, PR 1b revue et corrigée, PR à ouvrir._
 
 - **État** : 1b (éditeur) codée sur `feat/versions-fiches-editeur` : migration
   `20261203221052_versions_fiche_editeur` (recopie, gardes, total par version), API des versions,
   écritures sur la version affichée, barre des versions ; tests d'intégration et unitaires verts,
   rendu vu à l'écran (`pnpm voir`, ordi et iPhone). 1a mergée (#3636), migrée en prod, pas livrée.
-- **Prochaine action** : revues (`code-reviewer`, `security-auditor`), PR, merge, puis `db:migrate`
+- **Prochaine action** : PR, merge, puis `db:migrate`
   de la 1b (additive) ; ensuite la 1c (affectations : choisir la version, « Passer à la v2 »).
-- **En attente de David** : rien.
+- **En attente de David** : total fixé à la main d'une version prête utilisée : reste modifiable
+  (comme avant), ou même règle que le contenu ? Laissé tel quel en attendant.
 - **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; une v2 peut
   exister dès que la 1b est livrée ; « Dupliquer » de la liste des fiches recopie la dernière version.
 - **Worktree / branche** : `../ubumaths-wt-versions-fiches-editeur` · `feat/versions-fiches-editeur`.
@@ -280,3 +281,8 @@ d'avant (brouillon seulement).
   affectation ; il lit ceux de la version de l'affectation.
 - Restent pour la 1c : choisir la version d'une affectation, « Passer à la v2 », et fermer l'écriture
   directe (PostgREST) d'une affectation vers une version en préparation ou de `line_id`.
+- Revues (2026-12-03) : audit de sécurité sans bloquant ; gardes passées en SECURITY DEFINER (elles
+  ne voyaient pas les affectations de l'admin). Revue de code : réordonner une version en
+  préparation d'une fiche publiée échouait (fonctions SQL « brouillon seulement ») → réécrites ;
+  Q10 contrôlée aussi au retour en préparation (VF001) ; une seule version en préparation garde la
+  barre complète ; le PUT de la fiche rend toujours le total de la version, et l'écrit en premier.

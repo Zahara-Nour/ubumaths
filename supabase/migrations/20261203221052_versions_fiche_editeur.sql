@@ -17,10 +17,13 @@
 --      d'élève cite une de ses lignes (VF003 : la cascade l'effacerait) ; la suppression de la
 --      fiche entière, elle, emporte tout comme avant ;
 --    - une version prête ne redevient « en préparation » que si aucune affectation ne l'utilise
---      (VF004, Q11) ; numéro et fiche ne changent pas (VF005).
+--      (VF004, Q11), ni si une autre version est déjà en préparation (VF001, Q10) ; numéro et
+--      fiche ne changent pas (VF005).
 -- 4. `student_worksheet_version_total_points` : l'élève lit le total de la version de SON
 --    affectation (il lisait celui de la fiche), jamais la version elle-même.
 -- 5. Liens de partage : le total de la version montrée.
+-- 6. Réordonner (`reorder_worksheet_exercises` / `_sections`, DEFINER, signature égale) : permis
+--    dans un brouillon, ou si toutes les lignes déplacées sont d'une version en préparation.
 --
 -- Question d'accès (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »), tranchée par
 -- David le 2026-12-03 (Q9) : PERSONNE. Le total passe de la fiche à la version ; l'élève lit celui
@@ -31,7 +34,8 @@
 -- égale). `worksheets.total_points` reste (plus lu par le nouveau code), à retirer plus tard.
 --
 -- Rollback : rend les deux fonctions de partage de la 1a, puis retire fonctions, déclencheurs et
--- colonne (le total d'une version 2 ou plus serait perdu). Joué par
+-- colonne (tout total écrit sur une version depuis la 1b serait perdu, v1 comprise : le code de
+-- la 1b n'écrit plus `worksheets.total_points`). Joué par
 -- tests/integration/versions-fiche-editeur.test.ts.
 --
 -- ROLLBACK:BEGIN
@@ -365,6 +369,110 @@
 -- 	return v_result; end;
 -- $function$;
 --
+-- CREATE OR REPLACE FUNCTION "public"."reorder_worksheet_exercises"("p_worksheet_id" "uuid", "p_exercises" "jsonb") RETURNS integer
+--     LANGUAGE "plpgsql" SECURITY DEFINER
+--     SET "search_path" TO 'public', 'pg_temp'
+--     AS $$
+-- DECLARE
+--   v_updated_count INTEGER := 0;
+--   v_user_id UUID;
+--   v_is_authorized BOOLEAN;
+-- BEGIN
+--   -- Get current user
+--   v_user_id := auth.uid();
+--
+--   -- Check authorization: user must be worksheet owner or admin
+--   SELECT EXISTS (
+--     SELECT 1 FROM worksheets w
+--     LEFT JOIN profiles p ON p.id = v_user_id
+--     WHERE w.id = p_worksheet_id
+--     AND (w.created_by = v_user_id OR p.role = 'admin')
+--   ) INTO v_is_authorized;
+--
+--   IF NOT v_is_authorized THEN
+--     RAISE EXCEPTION 'Not authorized to modify this worksheet';
+--   END IF;
+--
+--   -- Check worksheet is in draft status
+--   IF NOT EXISTS (
+--     SELECT 1 FROM worksheets
+--     WHERE id = p_worksheet_id AND status = 'draft'
+--   ) THEN
+--     RAISE EXCEPTION 'Can only reorder exercises in draft worksheets';
+--   END IF;
+--
+--   -- Use a temporary high offset to avoid unique constraint conflicts
+--   -- First pass: move all to temporary positions
+--   UPDATE worksheet_exercises we
+--   SET position = we.position + 10000
+--   FROM jsonb_to_recordset(p_exercises) AS x(id UUID, new_position INTEGER, new_section_id UUID)
+--   WHERE we.id = x.id
+--   AND we.worksheet_id = p_worksheet_id;
+--
+--   -- Second pass: set final positions and section_ids
+--   UPDATE worksheet_exercises we
+--   SET
+--     position = x.new_position,
+--     section_id = x.new_section_id
+--   FROM jsonb_to_recordset(p_exercises) AS x(id UUID, new_position INTEGER, new_section_id UUID)
+--   WHERE we.id = x.id
+--   AND we.worksheet_id = p_worksheet_id;
+--
+--   GET DIAGNOSTICS v_updated_count = ROW_COUNT;
+--
+--   RETURN v_updated_count; END;
+-- $$;
+-- CREATE OR REPLACE FUNCTION "public"."reorder_worksheet_sections"("p_worksheet_id" "uuid", "p_sections" "jsonb") RETURNS integer
+--     LANGUAGE "plpgsql" SECURITY DEFINER
+--     SET "search_path" TO 'public', 'pg_temp'
+--     AS $$
+-- DECLARE
+--   v_updated_count INTEGER := 0;
+--   v_user_id UUID;
+--   v_is_authorized BOOLEAN;
+-- BEGIN
+--   -- Get current user
+--   v_user_id := auth.uid();
+--
+--   -- Check authorization: user must be worksheet owner or admin
+--   SELECT EXISTS (
+--     SELECT 1 FROM worksheets w
+--     LEFT JOIN profiles p ON p.id = v_user_id
+--     WHERE w.id = p_worksheet_id
+--     AND (w.created_by = v_user_id OR p.role = 'admin')
+--   ) INTO v_is_authorized;
+--
+--   IF NOT v_is_authorized THEN
+--     RAISE EXCEPTION 'Not authorized to modify this worksheet';
+--   END IF;
+--
+--   -- Check worksheet is in draft status
+--   IF NOT EXISTS (
+--     SELECT 1 FROM worksheets
+--     WHERE id = p_worksheet_id AND status = 'draft'
+--   ) THEN
+--     RAISE EXCEPTION 'Can only reorder sections in draft worksheets';
+--   END IF;
+--
+--   -- Use a temporary high offset to avoid unique constraint conflicts
+--   -- First pass: move all to temporary positions
+--   UPDATE worksheet_sections ws
+--   SET position = ws.position + 10000
+--   FROM jsonb_to_recordset(p_sections) AS x(id UUID, new_position INTEGER)
+--   WHERE ws.id = x.id
+--   AND ws.worksheet_id = p_worksheet_id;
+--
+--   -- Second pass: set final positions
+--   UPDATE worksheet_sections ws
+--   SET position = x.new_position
+--   FROM jsonb_to_recordset(p_sections) AS x(id UUID, new_position INTEGER)
+--   WHERE ws.id = x.id
+--   AND ws.worksheet_id = p_worksheet_id;
+--
+--   GET DIAGNOSTICS v_updated_count = ROW_COUNT;
+--
+--   RETURN v_updated_count; END;
+-- $$;
 -- drop function if exists public.student_worksheet_version_total_points(uuid);
 -- drop function if exists public.create_worksheet_version(uuid, text);
 -- drop trigger if exists worksheet_versions_guard_delete on public.worksheet_versions;
@@ -593,6 +701,13 @@ begin
 		select 1 from public.worksheet_assignments wa where wa.worksheet_version_id = old.id
 	) then
 		raise exception 'version used by an assignment' using errcode = 'VF004';
+	end if;
+	-- Q10 : une seule version en préparation à la fois, retour en préparation compris
+	if old.status = 'ready' and new.status = 'preparing' and exists (
+		select 1 from public.worksheet_versions o
+		where o.worksheet_id = old.worksheet_id and o.id <> old.id and o.status = 'preparing'
+	) then
+		raise exception 'another version is preparing' using errcode = 'VF001';
 	end if;
 	return new;
 end;
@@ -971,3 +1086,129 @@ begin
 	return v_result;
 end;
 $function$;
+
+-- ============================================================================
+-- 6. RÉORDONNER UNE VERSION EN PRÉPARATION (fiche publiée comprise)
+-- ============================================================================
+
+CREATE OR REPLACE FUNCTION "public"."reorder_worksheet_exercises"("p_worksheet_id" "uuid", "p_exercises" "jsonb") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public', 'pg_temp'
+    AS $$
+DECLARE
+  v_updated_count INTEGER := 0;
+  v_user_id UUID;
+  v_is_authorized BOOLEAN;
+BEGIN
+  -- Get current user
+  v_user_id := auth.uid();
+
+  -- Check authorization: user must be worksheet owner or admin
+  SELECT EXISTS (
+    SELECT 1 FROM worksheets w
+    LEFT JOIN profiles p ON p.id = v_user_id
+    WHERE w.id = p_worksheet_id
+    AND (w.created_by = v_user_id OR p.role = 'admin')
+  ) INTO v_is_authorized;
+
+  IF NOT v_is_authorized THEN
+    RAISE EXCEPTION 'Not authorized to modify this worksheet';
+  END IF;
+
+  -- Contenu modifiable (ADR 0050, PR 1b) : fiche brouillon, OU toutes les lignes déplacées
+  -- appartiennent à une version en préparation (fiche publiée comprise)
+  IF NOT EXISTS (
+    SELECT 1 FROM worksheets
+    WHERE id = p_worksheet_id AND status = 'draft'
+  ) AND EXISTS (
+    SELECT 1
+    FROM jsonb_to_recordset(p_exercises) AS x(id UUID, new_position INTEGER, new_section_id UUID)
+    LEFT JOIN worksheet_exercises we ON we.id = x.id AND we.worksheet_id = p_worksheet_id
+    LEFT JOIN worksheet_versions v ON v.id = we.worksheet_version_id
+    WHERE v.status IS DISTINCT FROM 'preparing'
+  ) THEN
+    RAISE EXCEPTION 'Can only reorder exercises in draft worksheets or preparing versions';
+  END IF;
+
+  -- Use a temporary high offset to avoid unique constraint conflicts
+  -- First pass: move all to temporary positions
+  UPDATE worksheet_exercises we
+  SET position = we.position + 10000
+  FROM jsonb_to_recordset(p_exercises) AS x(id UUID, new_position INTEGER, new_section_id UUID)
+  WHERE we.id = x.id
+  AND we.worksheet_id = p_worksheet_id;
+
+  -- Second pass: set final positions and section_ids
+  UPDATE worksheet_exercises we
+  SET
+    position = x.new_position,
+    section_id = x.new_section_id
+  FROM jsonb_to_recordset(p_exercises) AS x(id UUID, new_position INTEGER, new_section_id UUID)
+  WHERE we.id = x.id
+  AND we.worksheet_id = p_worksheet_id;
+
+  GET DIAGNOSTICS v_updated_count = ROW_COUNT;
+
+  RETURN v_updated_count;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION "public"."reorder_worksheet_sections"("p_worksheet_id" "uuid", "p_sections" "jsonb") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public', 'pg_temp'
+    AS $$
+DECLARE
+  v_updated_count INTEGER := 0;
+  v_user_id UUID;
+  v_is_authorized BOOLEAN;
+BEGIN
+  -- Get current user
+  v_user_id := auth.uid();
+
+  -- Check authorization: user must be worksheet owner or admin
+  SELECT EXISTS (
+    SELECT 1 FROM worksheets w
+    LEFT JOIN profiles p ON p.id = v_user_id
+    WHERE w.id = p_worksheet_id
+    AND (w.created_by = v_user_id OR p.role = 'admin')
+  ) INTO v_is_authorized;
+
+  IF NOT v_is_authorized THEN
+    RAISE EXCEPTION 'Not authorized to modify this worksheet';
+  END IF;
+
+  -- Contenu modifiable (ADR 0050, PR 1b) : fiche brouillon, OU toutes les lignes déplacées
+  -- appartiennent à une version en préparation (fiche publiée comprise)
+  IF NOT EXISTS (
+    SELECT 1 FROM worksheets
+    WHERE id = p_worksheet_id AND status = 'draft'
+  ) AND EXISTS (
+    SELECT 1
+    FROM jsonb_to_recordset(p_sections) AS x(id UUID, new_position INTEGER)
+    LEFT JOIN worksheet_sections ws ON ws.id = x.id AND ws.worksheet_id = p_worksheet_id
+    LEFT JOIN worksheet_versions v ON v.id = ws.worksheet_version_id
+    WHERE v.status IS DISTINCT FROM 'preparing'
+  ) THEN
+    RAISE EXCEPTION 'Can only reorder sections in draft worksheets or preparing versions';
+  END IF;
+
+  -- Use a temporary high offset to avoid unique constraint conflicts
+  -- First pass: move all to temporary positions
+  UPDATE worksheet_sections ws
+  SET position = ws.position + 10000
+  FROM jsonb_to_recordset(p_sections) AS x(id UUID, new_position INTEGER)
+  WHERE ws.id = x.id
+  AND ws.worksheet_id = p_worksheet_id;
+
+  -- Second pass: set final positions
+  UPDATE worksheet_sections ws
+  SET position = x.new_position
+  FROM jsonb_to_recordset(p_sections) AS x(id UUID, new_position INTEGER)
+  WHERE ws.id = x.id
+  AND ws.worksheet_id = p_worksheet_id;
+
+  GET DIAGNOSTICS v_updated_count = ROW_COUNT;
+
+  RETURN v_updated_count;
+END;
+$$;

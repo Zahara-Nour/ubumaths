@@ -264,7 +264,8 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   a signalé une erreur dessus) ; bandeau : « En préparation : aucune classe ne la voit », ou les
   affectations qui l'utilisent. Le contenu d'une version (sections, exercices) se modifie dans un
   brouillon, **ou** quand la version est en préparation, fiche publiée comprise
-  (`assertWorksheetVersionEditable`). Chaque écriture de l'éditeur vise la version affichée
+  (`assertWorksheetVersionEditable`, réordonner compris). Une seule version, en préparation : la
+  barre complète, pour pouvoir la marquer prête. Chaque écriture de l'éditeur vise la version affichée
   (`worksheetApiUrl`, `?version=<id>`) : une ligne ou une section d'une autre version est refusée
   (404). API : `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
   état, DELETE), `server/worksheets/worksheet-versions.ts`. Le `CorrectionManager` d'une affectation

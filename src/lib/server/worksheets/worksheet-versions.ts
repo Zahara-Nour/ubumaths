@@ -51,6 +51,7 @@ export type CreateVersionResult =
 export type UpdateVersionResult =
 	| { updated: true }
 	| { updated: false; reason: 'not_found' }
+	| { updated: false; reason: 'other_preparing' }
 	| { updated: false; reason: 'in_use'; assignments: string[] };
 
 export type DeleteVersionResult =
@@ -220,7 +221,8 @@ export async function createWorksheetVersion(
 
 /**
  * Change la note (vide = pas de note) et/ou l'état d'une version. Retour « en préparation »
- * d'une version utilisée : refusé, avec les affectations (Q11). `.select()` : un refus RLS rend
+ * d'une version utilisée : refusé, avec les affectations (Q11) ; ou quand une autre version est
+ * déjà en préparation (Q10). `.select()` : un refus RLS rend
  * 0 ligne.
  */
 export async function updateWorksheetVersion(
@@ -246,6 +248,8 @@ export async function updateWorksheetVersion(
 			assignments: await usedBy(supabase, worksheetId, versionId)
 		};
 	}
+	if (updateError?.code === LAST_VERSION_PREPARING)
+		return { updated: false, reason: 'other_preparing' };
 	if (updateError) throw new Error(`Version non modifiée : ${updateError.message}`);
 	if (!data || data.length !== 1) return { updated: false, reason: 'not_found' };
 	return { updated: true };

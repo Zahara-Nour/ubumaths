@@ -64,7 +64,11 @@
 
 	let edited = $derived(versions.find((v) => v.id === editedVersionId) ?? null);
 	let latest = $derived(latestOf(versions));
-	let single = $derived(versions.length < 2);
+	// Une seule version, prête : le bouton seul. En préparation, il faut pouvoir la marquer prête.
+	let single = $derived(versions.length < 2 && latest?.status !== 'preparing');
+	let otherPreparing = $derived(
+		versions.some((v) => v.id !== editedVersionId && v.status === 'preparing')
+	);
 	let latestPreparing = $derived(latest?.status === 'preparing');
 	let usedByAssignments = $derived((edited?.assignments.length ?? 0) > 0);
 
@@ -76,7 +80,7 @@
 
 	let deleteBlockedReason = $derived.by(() => {
 		if (!edited) return 'Aucune version affichée';
-		if (single) return 'C’est la seule version';
+		if (versions.length < 2) return 'C’est la seule version';
 		if (usedByAssignments) return 'Une affectation utilise cette version';
 		if (edited.reports > 0) return 'Des élèves ont signalé une erreur sur cette version';
 		return null;
@@ -286,12 +290,14 @@
 					variant="ghost"
 					size="sm"
 					onclick={toggleReady}
-					disabled={busy || (edited.status === 'ready' && usedByAssignments)}
+					disabled={busy || (edited.status === 'ready' && (usedByAssignments || otherPreparing))}
 					title={edited.status === 'preparing'
 						? 'Rendre cette version affectable'
 						: usedByAssignments
 							? 'Une affectation utilise cette version'
-							: 'La remettre en préparation'}
+							: otherPreparing
+								? 'Une autre version est déjà en préparation'
+								: 'La remettre en préparation'}
 				>
 					{#if edited.status === 'preparing'}
 						<CircleCheck class="mr-1 h-4 w-4" />

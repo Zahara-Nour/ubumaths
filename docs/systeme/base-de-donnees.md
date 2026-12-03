@@ -455,11 +455,13 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   est en préparation ; déclencheurs : la seule version (`VF002`) ou une version dont une ligne est
   citée par un signalement (`VF003`, la cascade l'effacerait) ne se supprime pas, sauf avec la fiche
   entière ; une version prête utilisée par une affectation ne redevient pas « en préparation »
-  (`VF004`) ; numéro et fiche fixes (`VF005`). **Total fixé à la main** porté par la version
+  (`VF004`), ni si une autre version est déjà en préparation (`VF001`) ; numéro et fiche fixes (`VF005`). **Total fixé à la main** porté par la version
   (`worksheet_versions.total_points`, Q6) ; `worksheets.total_points`, plus lu, est recopié dans la
   dernière version par un déclencheur tant que du code d'avant l'écrit ; l'élève lit le total de la
   version de SON affectation par `student_worksheet_version_total_points` (SECURITY DEFINER, garde
-  `student_has_worksheet_version_access`). **Accès** : l'élève
+  `student_has_worksheet_version_access`). Gardes en SECURITY DEFINER : elles voient toutes les
+  affectations et tous les signalements, y compris ceux que la RLS cache au prof. Réordonner
+  (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation. **Accès** : l'élève
   ne lit que les lignes et sections de la version de SON affectation
   (`student_has_worksheet_version_access`, aussi dans `student_has_exercise_access`) ; une version
   se lit par le prof et l'admin qui lisent la fiche, jamais par un élève (la note peut nommer une
