@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-03, phases 0 de K8 et de K11a validées._
   Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
 - **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
   questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
-  effectifs cumulés (demandés le 2026-12-03). Dès l'un livré : worktree `calculatrice-k8` ou
+  effectifs cumulés (« C8a bis » proposée après C10a, à trancher par David). Dès l'un livré : worktree `calculatrice-k8` ou
   `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
 - **Ordre de `registre-reference`** : C10a (V189, V190), C10b, C10c (grille), C8c, C9.
 - **En attente de David** : rien.
@@ -1328,3 +1328,10 @@ décimale seule, 7 chiffres, `=` si exacte, `≈` sinon (exception à la décisi
 `registre-reference` le 2026-12-03 : (1) l'exactitude des grandeurs de `.stats` (`fraction` ou
 équivalent), (2) fréquences et effectifs cumulés rangés par valeur, (3) V188 pour K11b, sans
 passer devant C10.
+
+- **Réponse de `registre-reference`** (2026-12-03) : recommande à David une petite PR « C8a bis »
+  (les deux ajouts à `.stats`) juste après C10a, avant C10b ; V188 reste pour K11b. Annonce pour
+  C10a (non validé) : `.résoudre` écrirait `S ≈ {−1,8794 ; 0,3473 ; 1,5321}` (4 décimales) au lieu
+  des fractions de V190. Répondu : il faut aussi les racines à pleine précision, rangées (Q5,
+  7 chiffres significatifs à la calculatrice), et `S ≈` touche le contrat de la décision 4
+  (`parseStudentDomainPieces`) ; prévenir avant le merge.
