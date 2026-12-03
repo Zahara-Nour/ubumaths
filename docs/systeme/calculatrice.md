@@ -67,10 +67,12 @@ définition va à la mémoire, le reste au registre.
   définis d'abord c. »), rien n'est gardé ; un nom redéfini ainsi reprend sa définition d'avant.
 - **`f(x) = …` sur une f gardée** (décision 32) : `runCalculsLine` rend `confirm` ; l'écran
   demande sous la saisie (« f est déjà définie : … », « Remplacer f » / « Annuler »), sans fenêtre.
-  « Remplacer f » rejoue la ligne avec `replace: true`. Une valeur se remplace sans demander ; la
+  « Remplacer f » rejoue la ligne avec `replace: true` ; la question ne vaut que pour la ligne
+  du champ : corrigée, elle se ferme (revue de K7). Une valeur se remplace sans demander ; la
   même formule retapée ne demande rien. « Résoudre » s'ajoutera avec K9.
-- **Degrés** (Q-K7-1) : en DEG, le corps de chaque fonction gardée est relu par `inAngleUnit`
-  (la lecture du registre), sa lettre comptée comme un nombre : `h(x) = cos(x)`, `h(60)` → 1/2 ;
+- **Degrés** (Q-K7-1) : en DEG, le corps de chaque fonction gardée, et chaque valeur gardée, est
+  relu par `inAngleUnit` (la lecture du registre), sa lettre comptée comme un nombre :
+  `h(x) = cos(x)`, `h(60)` → 1/2 ; `a = sin(30)`, `a` → 1/2 ;
   `k(x) = arccos(x)`, `k(1/2)` → 60. Fait dans le contexte que la calculatrice donne
   (`contextOf`), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
   d'`angleUnit`, ne change pas.
@@ -80,7 +82,9 @@ définition va à la mémoire, le reste au registre.
   pas aux noms.
 - **Gardés** (Q-K7-3) : page publique, dans l'état du préréglage, en lignes de texte
   (`savedNamesOf`) relues par le même geste (`restoreNames`) — une ligne forgée, trop longue ou
-  refusée tombe, puis ce qui n'est pas prêt. Dans une question : le temps de la question, comme
+  refusée tombe, trop imbriquée aussi (`SecurityError` du parseur rattrapée : sinon la
+  calculatrice ne s'ouvrait plus), puis ce qui n'est pas prêt. Une ligne tapée trop imbriquée
+  est refusée (« Cette ligne ne se lit pas. ») au lieu de lever. Dans une question : le temps de la question, comme
   l'historique (une mémoire par panneau).
 
 ## Le clavier (K2)

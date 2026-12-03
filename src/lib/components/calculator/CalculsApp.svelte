@@ -114,10 +114,14 @@
 	const commands = $derived(
 		acceptedCommands(preset).filter((french) => words.some((word) => word.french === french))
 	);
+	/** La question « Remplacer f ? » ne vaut que pour la ligne du champ : corrigée, elle se ferme */
+	const pending = $derived(
+		confirming !== null && latex.trim() === confirming.input.trim() ? confirming : null
+	);
 	// Au doigt, la question « Remplacer f ? » replie le clavier entier : sinon il
 	// recouvre la saisie (sonde iPhone de K7) ; il revient une fois qu'on a choisi
 	const keyboardMode = $derived<'full' | 'block' | null>(
-		touch ? (keyboardHidden || confirming !== null ? null : 'full') : padOpen ? 'full' : 'block'
+		touch ? (keyboardHidden || pending !== null ? null : 'full') : padOpen ? 'full' : 'block'
 	);
 	/** Au doigt, RAD / DEG et « Tout effacer » vont dans la barre fine : l'historique garde sa place */
 	const keyboardInBar = $derived(touch && keyboardMode === 'full');
@@ -167,8 +171,8 @@
 
 	/** « Remplacer f » : la ligne rejouée, qui remplace cette fois. */
 	function confirmReplace() {
-		if (confirming === null) return;
-		const { input } = confirming;
+		if (pending === null) return;
+		const { input } = pending;
 		confirming = null;
 		const outcome = runCalculsLine(input, {
 			engine,
@@ -409,21 +413,21 @@
 					{/if}
 				</div>
 			{/if}
-			{#if confirming !== null}
+			{#if pending !== null}
 				<div
 					class="space-y-2 rounded-lg border border-border bg-muted/40 p-2 text-sm"
 					role="group"
-					aria-label="Remplacer {confirming.name} ?"
+					aria-label="Remplacer {pending.name} ?"
 				>
 					<p>
-						<span class="font-semibold">{confirming.name}</span> est déjà définie :
-						{@render math(confirming.current)}.
+						<span class="font-semibold">{pending.name}</span> est déjà définie :
+						{@render math(pending.current)}.
 					</p>
 					<div class="flex flex-wrap gap-2">
 						<Button
 							size="sm"
 							onpointerdown={(event: PointerEvent) => event.preventDefault()}
-							onclick={confirmReplace}>Remplacer {confirming.name}</Button
+							onclick={confirmReplace}>Remplacer {pending.name}</Button
 						>
 						<Button
 							variant="outline"

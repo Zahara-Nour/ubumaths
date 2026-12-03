@@ -5,20 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, K7 écrit (branche `feat/calculatrice-k7`, pas de PR)._
+_Mis à jour le 2026-12-03, K7 revu (branche `feat/calculatrice-k7`, PR en cours)._
 
-- **État** : phase 0 de K7 validée (Q-K7-1 à 4 → reco). K7 écrit et commité sur la branche :
-  `names.ts`, `calculs.ts`, `storage.ts`, `CalculsApp.svelte`, doc système. Tests de
-  `src/lib/calculator` (164) et de composant (35) verts, `check:incremental` 0 erreur, vu à
-  l'écran (iPhone, ordi).
-- **Prochaine action** : `pnpm types:cliquet` (bloqué par le verrou d'une autre session ; le
-  helper `shown` de `calculs.test.ts` vient d'être corrigé), puis `lint:fast`, puis revue
-  `code-reviewer` (Sonnet) + `security-auditor` (Opus : relecture du `localStorage`, `{@html}`),
-  puis PR et `pr:merger`. Ensuite K6.
+- **État** : K7 écrit, revu (`code-reviewer` + `security-auditor` : rien de bloquant) et corrigé :
+  une valeur gardée suit DEG (`a = sin(30)` → 1/2), une ligne trop imbriquée est refusée au lieu
+  de lever (gardée : elle tombe à la relecture, la calculatrice ne se bloquait plus sur
+  « Chargement… »), « Remplacer f ? » se ferme quand le champ change. Tests 169 + 35 verts.
+- **Prochaine action** : PR mergée → K6.
+- **Mineurs de revue laissés** : la mémoire gardée tombe en entier si une ligne dépasse
+  500 caractères (Zod) ; plafond de 30 noms vérifié avant le vrai refus ; `namesVersion`
+  incrémenté à la main.
 - **En attente de David** : rien.
-- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Sonde
-  Playwright : `scratchpad/k7/sonde.mjs` (Chromium, `waitUntil: 'networkidle'`). Au doigt, la
-  question « Remplacer f ? » replie le clavier (sinon il couvre la saisie).
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (l'arrêter par le port). Au doigt,
+  la question « Remplacer f ? » replie le clavier (sinon il couvre la saisie).
 - **Worktree / branche** : `../ubumaths-wt-calculatrice-k7` · `feat/calculatrice-k7`.
 
 ---

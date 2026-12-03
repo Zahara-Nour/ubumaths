@@ -20,6 +20,7 @@ import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-conte
 import type { FunctionBindings } from '#lib/mathAST/eval/function-bindings.ts';
 import { inAngleUnit, type AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import { readDefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
@@ -155,12 +156,16 @@ function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext
 	const base = calculationContextOf(memory);
 	if (angleUnit === 'rad') return { ...base, angleUnit, fullPrecision: true };
 	const valueNames = [...base.values.keys()];
+	// Une valeur nommée aussi : `a = sin(30)` puis `a` → 1/2, pas sin(30 rad)
+	const values = new Map(
+		[...base.values].map(([name, value]) => [name, inAngleUnit(value, 'deg', new Set(valueNames))])
+	);
 	const functions: FunctionBindings = {};
 	for (const [name, binding] of Object.entries(base.functions)) {
 		const known = new Set([...valueNames, ...binding.parameters]);
 		functions[name] = { ...binding, expression: inAngleUnit(binding.expression, 'deg', known) };
 	}
-	return { ...base, functions, angleUnit, fullPrecision: true };
+	return { ...base, values, functions, angleUnit, fullPrecision: true };
 }
 
 /** L'aide de la calculatrice : ce qu'elle fait dans ce préréglage. */
@@ -254,6 +259,16 @@ function nextAns(result: ReplExecutionResult, ans: string | null): string | null
  * rend le champ MathLive.
  */
 export function runCalculsLine(latex: string, settings: CalculsSettings): CalculsOutcome {
+	try {
+		return runLine(latex, settings);
+	} catch (cause) {
+		// Une ligne trop imbriquée (130 termes) : le parseur refuse en levant
+		if (cause instanceof SecurityError) return refusal(UNREADABLE);
+		throw cause;
+	}
+}
+
+function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const { engine, preset, memory, angleUnit, ans, replace = false } = settings;
 	const typed = latex.trim();
 	if (typed === '') return refusal('Tape un calcul.');

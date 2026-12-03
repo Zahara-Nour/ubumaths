@@ -22,6 +22,7 @@
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import { planDefinition, storeDefinition } from '#lib/object-memory/definition.ts';
 import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { fieldLatexOf } from '#lib/atelier/mathfield.ts';
 import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
@@ -217,6 +218,19 @@ export function savedNamesOf(memory: NameMemory): string[] {
 	});
 }
 
+/** Une ligne gardée, relue par le geste d'une ligne tapée ; refusée, elle tombe. */
+function restoreLine(memory: NameMemory, line: string): void {
+	const reading = readDefinitionLine(line, calculationContextOf(memory));
+	if (reading?.reads !== 'definition') return;
+	if (shapeRefusal(reading.line, 'lycee') !== null || isQuantity(memory, reading.line)) return;
+	const planned = planDefinition(
+		memory,
+		{ ...reading.line, body: reading.line.body.trim() },
+		'text'
+	);
+	if (planned.ok) storeDefinition(memory, planned.plan);
+}
+
 /**
  * Relire les lignes gardées, par le même geste qu'une ligne tapée. ⚠️ Ce qui
  * revient du navigateur est NON FIABLE : une ligne trop longue, qui ne se lit
@@ -228,15 +242,13 @@ export function restoreNames(lines: readonly string[]): NameMemory {
 	const memory = createNameMemory();
 	for (const line of lines.slice(0, MAX_NAMES)) {
 		if (line.length > MAX_NAME_LINE_LENGTH) continue;
-		const reading = readDefinitionLine(line, calculationContextOf(memory));
-		if (reading?.reads !== 'definition') continue;
-		if (shapeRefusal(reading.line, 'lycee') !== null || isQuantity(memory, reading.line)) continue;
-		const planned = planDefinition(
-			memory,
-			{ ...reading.line, body: reading.line.body.trim() },
-			'text'
-		);
-		if (planned.ok) storeDefinition(memory, planned.plan);
+		try {
+			restoreLine(memory, line);
+		} catch (cause) {
+			// Une ligne forgée trop imbriquée : le parseur refuse en levant, elle tombe
+			// (sinon la calculatrice ne s'ouvrirait plus jamais sur ce navigateur)
+			if (!(cause instanceof SecurityError)) throw cause;
+		}
 	}
 	// Ce qui n'est pas prêt tombe (un nom cité qui n'a jamais été gardé)
 	for (;;) {

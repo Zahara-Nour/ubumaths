@@ -204,6 +204,17 @@ describe('la calculatrice de la page publique', () => {
 		expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull();
 		expect(field.value.replace(/\s|\\left|\\right/g, '')).toBe('f(x)=0');
 
+		// Le champ corrigé pendant la question : elle se ferme (elle ne vaut que pour sa ligne)
+		await userEvent.click(field);
+		await userEvent.keyboard('{Enter}');
+		await waitFor(() => screen.container.querySelector('[aria-label="Remplacer f ?"]'));
+		await userEvent.click(field);
+		await userEvent.keyboard('{Backspace}');
+		await vi.waitFor(() =>
+			expect(screen.container.querySelector('[aria-label="Remplacer f ?"]')).toBeNull()
+		);
+		await userEvent.keyboard('0');
+
 		// Remplacer f : la ligne est écrite, f vaut 0
 		await userEvent.click(field);
 		await userEvent.keyboard('{Enter}');

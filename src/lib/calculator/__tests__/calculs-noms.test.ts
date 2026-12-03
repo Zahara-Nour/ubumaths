@@ -244,6 +244,19 @@ describe('Q-K7-1 — une fonction de l’élève suit DEG / RAD', () => {
 		expect(shown(run('f(30)'))).toMatch(/^\\dfrac\{1\}\{2\}|^0\{,\}5$/);
 	});
 
+	it('DEG : une valeur nommée garde la lecture en degrés (a = sin(30) → a = 1/2)', () => {
+		const run = calculator('lycee');
+		run('a=\\sin(30)', { angleUnit: 'deg' });
+		expect(shown(run('a', { angleUnit: 'deg' }))).toMatch(/^\\dfrac\{1\}\{2\} = 0\{,\}5$/);
+		expect(shown(run('a+1', { angleUnit: 'deg' }))).toMatch(/^\\dfrac\{3\}\{2\} = 1\{,\}5$/);
+	});
+
+	it('collège : a = sin(30), puis a → 1/2', () => {
+		const run = calculator('college');
+		run('a=\\sin(30)');
+		expect(shown(run('a'))).toMatch(/^\\dfrac\{1\}\{2\} = 0\{,\}5$/);
+	});
+
 	it('DEG : une réciproque dans une fonction répond en degrés', () => {
 		const run = calculator('lycee');
 		run('k(x)=\\arccos(x)');
@@ -298,5 +311,24 @@ describe('Q-K7-3 — la mémoire relue', () => {
 	it('une ligne forgée ou refusée tombe, les autres restent', () => {
 		const memory = restoreNames(['a = 5', 'u(n) = 2n', 'b = c + 1', 'x = 3', '<img>', 'f(x) = 2x']);
 		expect(nameChipsOf(memory).map((chip) => chip.name)).toEqual(['a', 'f']);
+	});
+
+	it('une ligne trop imbriquée tombe sans exception, les autres restent', () => {
+		const deep = `a = ${'('.repeat(240)}1${')'.repeat(240)}`;
+		const memory = restoreNames(['b = 2', deep, 'f(x) = 2x']);
+		expect(nameChipsOf(memory).map((chip) => chip.name)).toEqual(['b', 'f']);
+	});
+});
+
+describe('une ligne tapée trop imbriquée', () => {
+	it('un calcul de 130 termes : un refus, pas une exception', () => {
+		const run = calculator('lycee');
+		expect(run(Array.from({ length: 130 }, () => '1').join('+')).kind).toBe('refusal');
+	});
+
+	it('une définition de 130 termes : un refus, rien de gardé', () => {
+		const run = calculator('lycee');
+		expect(run(`a=${Array.from({ length: 130 }, () => '1').join('+')}`).kind).toBe('refusal');
+		expect(nameChipsOf(run.memory)).toEqual([]);
 	});
 });
