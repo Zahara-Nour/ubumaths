@@ -4,11 +4,12 @@
 
 _Mis à jour le 2026-12-03, ouverture du chantier._
 
-- **État** : phase 0 écrite (ci-dessous), **en attente de validation de David**. Aucun code.
-- **Prochaine action** : David valide ou corrige les comportements et répond aux questions Q1 à Q4 ;
-  ensuite ADR (complète l'ADR 0044, corrige son « Écarté »), terme « déclinaison » dans
-  CONTEXT.md, plan des PR.
-- **En attente de David** : validation de la phase 0, Q1 à Q4.
+- **État** : phase 0 **validée** par David le 2026-12-03 (« je valide ») avec les recos de Q1,
+  Q2, Q4 ; Q3 rouverte sur la **numérotation** d'une déclinaison à **moins** d'exercices (Q5).
+  Aucun code.
+- **Prochaine action** : réponse de David à Q5 ; puis ADR (complète l'ADR 0044, corrige son
+  « Écarté »), terme « déclinaison » dans CONTEXT.md, plan des PR.
+- **En attente de David** : Q5.
 - **Pièges en cours** : « version » a déjà un sens pour l'exercice (ADR 0044) ; `worksheets.version`
   existe, vaut toujours 1, n'est lue par personne. Lignes de fiche citées ailleurs :
   `worksheet_assignment_exercise_settings`, `worksheet_error_reports` (par `worksheet_exercise_id`).
@@ -141,6 +142,21 @@ Erreurs
   avant ?** Reco : personne. Un élève lit la version et la déclinaison de **son** affectation et
   rien d'autre ; aujourd'hui il lit toute la fiche, donc l'élève **perd** la lecture des exercices
   des autres déclinaisons (B10), et rien d'autre ne change.
+
+## Validation (2026-12-03)
+
+David : « je valide ». Q1 (version « en préparation » / « prête »), Q2 (l'élève ne voit plus
+l'exercice retiré, le prof garde le signalement), Q4 (personne ne gagne de lecture, l'élève perd
+celle des autres déclinaisons) : recos retenues. Q3 : l'ordre du tronc commun est le même pour
+tous, mais David demande comment numéroter une évaluation dont une déclinaison a **moins**
+d'exercices (élèves en difficulté) : D5 ne prévoyait que des exercices **en plus**.
+
+- **Q5** Numérotation d'une déclinaison qui retire des exercices du tronc commun. Des numéros
+  communs laisseraient des trous (1, 2, 3, 5) qui disent à l'élève qu'il a une fiche réduite,
+  contre l'esprit de D6. Reco : **numérotation continue dans chaque déclinaison** (1 à N, tronc
+  commun d'abord, puis « Pour aller plus loin ») ; quand une déclinaison ne fait qu'ajouter, les
+  numéros du tronc commun restent ceux de tous (D5 tenu) ; le corrigé du prof donne la
+  correspondance (« Soutien 4 = Standard 5 ») pour la correction collective.
 
 ## Découpage pressenti (à confirmer après la phase 0)
 
