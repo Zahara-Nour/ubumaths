@@ -7,10 +7,11 @@
 
 _Mis à jour le 2026-12-03, après #3632 (K6, mergée)._
 
-- **État** : K1 à K7 mergées sauf K5 (tracé) ; K6 (#3632) : `diviser`, `décomposer` au registre,
+- **État** : K0 à K7 toutes mergées ; K6 (#3632) : `diviser`, `décomposer` au registre,
   dans l'Atelier et au collège, touche « ÷ reste » ; défaut 1 de la revue de K7 corrigé.
-- **Prochaine action** : K5 (tracé amélioré, rien n'attend) ou K8 (Fonctions, après C4 : possible) :
-  demander à David lequel, puis phase 0 courte, worktree neuf.
+- **Prochaine action** : K8 — Fonctions (collège allégée et lycée, « Sur la courbe »,
+  décision 15 ; sans le tableau de valeurs, qui attend C8c) : phase 0 courte avec sonde du
+  registre, à valider par David, puis worktree neuf `calculatrice-k8`.
 - **C8 de `registre-reference` (validée le 2026-12-03)** : réponse RANGÉE à côté du texte pour
   `.stats`, `.ajustement`, les lois, `.tabuler` ; loi retenue par le contexte ; `.tabuler u` ;
   trois PR C8a / C8b / C8c, forme des champs donnée à chaque merge → K11, K12 et les tableaux
