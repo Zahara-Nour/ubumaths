@@ -18,6 +18,7 @@
 import { z } from 'zod';
 import { isSafeLatex } from '#lib/atelier/safe-latex.ts';
 import { PRESET_APPS, PRESETS, type AppId, type Preset } from './presets';
+import { MAX_NAME_LINE_LENGTH, MAX_NAMES } from './names';
 import {
 	EXPERIMENTS,
 	MAX_FIELD_LENGTH,
@@ -38,6 +39,7 @@ export type StoredOutcome =
 			readonly text?: string;
 			readonly note?: string;
 	  }
+	| { readonly kind: 'stored'; readonly message: string }
 	| { readonly kind: 'refusal'; readonly message: string }
 	| { readonly kind: 'help'; readonly lines: readonly string[] };
 
@@ -55,6 +57,8 @@ export interface PresetCalculator {
 	readonly ans: string | null;
 	/** Les réglages de Hasard (K4), tels que tapés ; absents : ceux de départ */
 	readonly hasard?: HasardSettings;
+	/** Les noms (K7, Q-K7-3), en lignes de texte relues par `restoreNames` ; absents : aucun */
+	readonly names?: readonly string[];
 }
 
 export interface CalculatorState {
@@ -92,6 +96,7 @@ const outcomeSchema = z.discriminatedUnion('kind', [
 		text: text.optional(),
 		note: text.optional()
 	}),
+	z.strictObject({ kind: z.literal('stored'), message: text }),
 	z.strictObject({ kind: z.literal('refusal'), message: text }),
 	z.strictObject({ kind: z.literal('help'), lines: z.array(text).max(MAX_HELP_LINES) })
 ]);
@@ -126,7 +131,9 @@ function calculatorSchema(preset: Preset) {
 		lines: linesSchema,
 		ans: formula.nullable().catch(null),
 		// Abîmés : ceux de départ, le reste de l'état est gardé
-		hasard: hasardSchema.optional().catch(undefined)
+		hasard: hasardSchema.optional().catch(undefined),
+		// Relus par le geste de la mémoire (`restoreNames`) : une ligne refusée y tombe
+		names: z.array(z.string().max(MAX_NAME_LINE_LENGTH)).max(MAX_NAMES).optional().catch(undefined)
 	});
 }
 
@@ -210,4 +217,13 @@ export function setHasard(
 	hasard: HasardSettings
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, hasard }));
+}
+
+/** Les noms (K7), après chaque geste de la mémoire. */
+export function setNames(
+	state: CalculatorState,
+	preset: Preset,
+	names: readonly string[]
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, names }));
 }

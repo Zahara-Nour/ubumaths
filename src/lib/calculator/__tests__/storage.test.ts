@@ -13,6 +13,7 @@ import {
 	MAX_LINES,
 	saveState,
 	setHasard,
+	setNames,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
 	type CalculatorState
@@ -191,5 +192,47 @@ describe('K4 — les réglages de Hasard rouvrent tels que tapés', () => {
 		});
 		saveState(state, storage);
 		expect(loadState(storage).calculators.college.hasard).toBeUndefined();
+	});
+});
+
+describe('K7 (Q-K7-3) — les noms rouvrent avec la page', () => {
+	it('gardés puis relus, par préréglage ; une ligne de définition aussi', () => {
+		const storage = new MemoryStorage();
+		let state = setNames(emptyState(), 'lycee', ['a = 5', 'f(t) = t^2 + a']);
+		state = addLine(
+			state,
+			'lycee',
+			{ input: 'a=5', outcome: { kind: 'stored', message: 'Gardé dans la mémoire.' } },
+			null
+		);
+		saveState(state, storage);
+		const read = loadState(storage);
+		expect(read.calculators.lycee.names).toEqual(['a = 5', 'f(t) = t^2 + a']);
+		expect(read.calculators.lycee.lines).toHaveLength(1);
+		expect(read.calculators.college.names).toBeUndefined();
+	});
+
+	it('un état sans noms (avant K7) se relit', () => {
+		const storage = new MemoryStorage();
+		saveState(emptyState(), storage);
+		expect(loadState(storage).calculators.lycee.names).toBeUndefined();
+	});
+
+	it('noms abîmés (trop, trop longs, pas des textes) : écartés, le reste revient', () => {
+		for (const names of [Array(31).fill('a = 1'), ['a = ' + '1'.repeat(600)], [5], 'a = 5']) {
+			const storage = new MemoryStorage();
+			const state = addLine(
+				emptyState(),
+				'lycee',
+				{ input: '2', outcome: { kind: 'answer', exact: '2' } },
+				'2'
+			);
+			const raw = JSON.parse(JSON.stringify(state));
+			raw.calculators.lycee.names = names;
+			storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(raw));
+			const read = loadState(storage);
+			expect(read.calculators.lycee.names).toBeUndefined();
+			expect(read.calculators.lycee.lines).toHaveLength(1);
+		}
 	});
 });

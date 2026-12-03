@@ -14,6 +14,11 @@
 	soit refait (la saisie survit à la rotation). À la souris, les 12 touches de
 	l'application sous la saisie, « Pavé » ouvre le clavier entier.
 
+	Les noms (K7) : `a = 5`, `f(x) = …` vont dans la mémoire de la calculatrice,
+	montrée en bande « Mémoire » au-dessus de l'historique (Q-K7-2) : toucher un
+	nom l'insère dans la saisie, ✕ l'efface. `f(x) = …` sur une f qui existe
+	demande avant de la remplacer (décision 32), sous la saisie, sans fenêtre.
+
 	Téléphone couché (le clavier entier est plus haut que l'écran) : clavier
 	replié au départ, saisie et historique seuls ; « Clavier » l'ouvre à la
 	place de l'historique, la saisie reste visible ; Entrée le replie, pour
@@ -25,11 +30,17 @@
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { on } from 'svelte/events';
 	import KeyboardIcon from '@lucide/svelte/icons/keyboard';
+	import XIcon from '@lucide/svelte/icons/x';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
-	import { runCalculsLine, type CalculsEngine } from '#lib/calculator/calculs.ts';
+	import {
+		runCalculsLine,
+		type CalculsEngine,
+		type CalculsOutcome
+	} from '#lib/calculator/calculs.ts';
+	import { nameChipsOf, removeName, savedNamesOf, type NameMemory } from '#lib/calculator/names.ts';
 	import {
 		CALCULATOR_SHORTCUTS,
 		isRepeatedRefusal,
@@ -43,6 +54,10 @@
 	interface Props {
 		engine: CalculsEngine;
 		preset: Preset;
+		/** Les noms de cette calculatrice (K7) */
+		memory: NameMemory;
+		/** La mémoire a changé : ses lignes, à garder (page publique) */
+		onnames?: (saved: string[]) => void;
 		angleUnit: AngleUnit;
 		lines: readonly CalculsLine[];
 		ans: string | null;
@@ -59,6 +74,8 @@
 	let {
 		engine,
 		preset,
+		memory,
+		onnames,
 		angleUnit,
 		lines,
 		ans,
@@ -88,25 +105,46 @@
 	/** Au doigt : clavier caché par ⌄ ; à la souris : « Pavé » ouvert */
 	let keyboardHidden = $state(false);
 	let padOpen = $state(false);
+	/** Change à chaque geste de la mémoire : la bande se relit */
+	let namesVersion = $state(0);
+	/** Décision 32 : f existe déjà, la ligne attend « Remplacer f » ou « Annuler » */
+	let confirming = $state<{ input: string; name: string; current: string } | null>(null);
 
 	const words = $derived(engine.presetWords[preset]);
 	const commands = $derived(
 		acceptedCommands(preset).filter((french) => words.some((word) => word.french === french))
 	);
+	// Au doigt, la question « Remplacer f ? » replie le clavier entier : sinon il
+	// recouvre la saisie (sonde iPhone de K7) ; il revient une fois qu'on a choisi
 	const keyboardMode = $derived<'full' | 'block' | null>(
-		touch ? (keyboardHidden ? null : 'full') : padOpen ? 'full' : 'block'
+		touch ? (keyboardHidden || confirming !== null ? null : 'full') : padOpen ? 'full' : 'block'
 	);
 	/** Au doigt, RAD / DEG et « Tout effacer » vont dans la barre fine : l'historique garde sa place */
 	const keyboardInBar = $derived(touch && keyboardMode === 'full');
 	/** Couché, clavier ouvert : il prend la place de l'historique */
 	const historyHidden = $derived(lying && keyboardMode !== null);
+	const chips = $derived.by(() => {
+		void namesVersion;
+		return nameChipsOf(memory);
+	});
 
 	// Fonctions
 	function handleSubmit(typed: string): boolean {
-		const outcome = runCalculsLine(typed, { engine, preset, angleUnit, ans });
+		confirming = null;
+		const outcome = runCalculsLine(typed, { engine, preset, memory, angleUnit, ans });
+		if (outcome.kind === 'confirm') {
+			// Rien n'est rangé ni écrit : la ligne reste dans le champ, la question dessous
+			confirming = { input: typed, name: outcome.name, current: outcome.current };
+			return false;
+		}
 		// Couché, le clavier cache l'historique : il se replie pour montrer la réponse ou le
 		// refus (David, 2026-12-03) ; « Clavier » le rouvre pour le calcul suivant
 		if (lying) keyboardHidden = true;
+		return record(typed, outcome);
+	}
+
+	/** Écrire la ligne dans l'historique ; `false` : elle reste dans le champ. */
+	function record(typed: string, outcome: Exclude<CalculsOutcome, { kind: 'confirm' }>): boolean {
 		// Entrée répétée sur une ligne refusée : l'historique ne se remplit pas
 		if (outcome.kind === 'refusal' && isRepeatedRefusal(lines, { input: typed, outcome })) {
 			return false;
@@ -117,8 +155,44 @@
 		} else {
 			online({ input: typed, outcome }, ans);
 		}
+		if (outcome.kind === 'stored') namesChanged();
 		// Q11 : après un refus, la ligne reste dans le champ, à corriger
 		return outcome.kind !== 'refusal';
+	}
+
+	function namesChanged() {
+		namesVersion += 1;
+		onnames?.(savedNamesOf(memory));
+	}
+
+	/** « Remplacer f » : la ligne rejouée, qui remplace cette fois. */
+	function confirmReplace() {
+		if (confirming === null) return;
+		const { input } = confirming;
+		confirming = null;
+		const outcome = runCalculsLine(input, {
+			engine,
+			preset,
+			memory,
+			angleUnit,
+			ans,
+			replace: true
+		});
+		if (outcome.kind === 'confirm') return;
+		if (lying) keyboardHidden = true;
+		if (record(input, outcome)) latex = '';
+	}
+
+	/** ✕ d'un nom : effacé, avec ce qui le cite. */
+	function forget(name: string) {
+		removeName(memory, name);
+		confirming = null;
+		namesChanged();
+	}
+
+	/** Toucher un nom : il entre dans la saisie (`f(▢)` pour une fonction). */
+	function insertName(insert: string) {
+		press({ kind: 'insert', latex: insert });
 	}
 
 	function press(action: KeyAction) {
@@ -215,6 +289,41 @@
 	data-colonnes={twoColumns && keyboardMode !== null ? 2 : 1}
 >
 	<div class="flex min-h-0 flex-1 flex-col {twoColumns ? 'h-full' : ''}">
+		{#if chips.length > 0}
+			<div
+				class="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-border pb-2 {historyHidden
+					? 'hidden'
+					: ''}"
+				role="group"
+				aria-label="Mémoire"
+			>
+				<span class="shrink-0 text-xs text-muted-foreground">Mémoire</span>
+				{#each chips as chip (chip.name)}
+					<span
+						class="calculatrice-nom flex shrink-0 items-center rounded-full border border-border bg-muted/40"
+					>
+						<button
+							type="button"
+							class="rounded-l-full py-0.5 pr-1 pl-2.5 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+							title="Insérer {chip.name}"
+							onpointerdown={(event: PointerEvent) => event.preventDefault()}
+							onclick={() => insertName(chip.insert)}
+						>
+							<span class="sr-only">Insérer {chip.name} : </span>{@render math(chip.latex)}
+						</button>
+						<button
+							type="button"
+							class="flex size-7 items-center justify-center rounded-r-full text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+							aria-label="Effacer {chip.name}"
+							onpointerdown={(event: PointerEvent) => event.preventDefault()}
+							onclick={() => forget(chip.name)}
+						>
+							<XIcon class="size-3.5" aria-hidden="true" />
+						</button>
+					</span>
+				{/each}
+			</div>
+		{/if}
 		<!-- Couché, clavier ouvert : l'historique se cache (sa place et son défilement restent) -->
 		{#if lines.length === 0}
 			<p class="flex-1 {historyHidden ? 'hidden' : ''} px-1 py-6 text-center text-muted-foreground">
@@ -256,6 +365,10 @@
 								{#if note !== undefined}
 									<span class="block text-right text-sm text-muted-foreground">{note}</span>
 								{/if}
+							{:else if line.outcome.kind === 'stored'}
+								<span class="block text-right text-sm text-muted-foreground"
+									>{line.outcome.message}</span
+								>
 							{:else if line.outcome.kind === 'refusal'}
 								<span class="block text-right text-sm text-destructive">{line.outcome.message}</span
 								>
@@ -294,6 +407,31 @@
 							Pavé
 						</Button>
 					{/if}
+				</div>
+			{/if}
+			{#if confirming !== null}
+				<div
+					class="space-y-2 rounded-lg border border-border bg-muted/40 p-2 text-sm"
+					role="group"
+					aria-label="Remplacer {confirming.name} ?"
+				>
+					<p>
+						<span class="font-semibold">{confirming.name}</span> est déjà définie :
+						{@render math(confirming.current)}.
+					</p>
+					<div class="flex flex-wrap gap-2">
+						<Button
+							size="sm"
+							onpointerdown={(event: PointerEvent) => event.preventDefault()}
+							onclick={confirmReplace}>Remplacer {confirming.name}</Button
+						>
+						<Button
+							variant="outline"
+							size="sm"
+							onpointerdown={(event: PointerEvent) => event.preventDefault()}
+							onclick={() => (confirming = null)}>Annuler</Button
+						>
+					</div>
 				</div>
 			{/if}
 			<!-- Couché, seul « Clavier » l'ouvre : ouvert au toucher de la saisie, il remontait
