@@ -13,6 +13,12 @@
 	l'horizontale, la saisie à gauche et le clavier à droite, sans que le champ
 	soit refait (la saisie survit à la rotation). À la souris, les 12 touches de
 	l'application sous la saisie, « Pavé » ouvre le clavier entier.
+
+	Téléphone couché (le clavier entier est plus haut que l'écran) : clavier
+	replié au départ, saisie et historique seuls ; « Clavier » l'ouvre à la
+	place de l'historique, la saisie reste visible ; Entrée le replie, pour
+	que la réponse se voie. Couché
+	en cours de route, le clavier se replie ; redressé, il revient.
 -->
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
@@ -69,6 +75,8 @@
 	/** Tablette à l'horizontale : deux colonnes (décision 8) ; pas un téléphone couché (hauteur) */
 	const TWO_COLUMNS_QUERY =
 		'(pointer: coarse) and (orientation: landscape) and (min-width: 768px) and (min-height: 600px)';
+	/** Téléphone couché : l'écran trop bas pour l'historique et le clavier ensemble */
+	const LYING_QUERY = '(pointer: coarse) and (orientation: landscape) and (max-height: 599px)';
 
 	// Variables
 	let latex = $state('');
@@ -76,6 +84,7 @@
 	let field = $state<NaturalField>();
 	let touch = $state(false);
 	let twoColumns = $state(false);
+	let lying = $state(false);
 	/** Au doigt : clavier caché par ⌄ ; à la souris : « Pavé » ouvert */
 	let keyboardHidden = $state(false);
 	let padOpen = $state(false);
@@ -89,10 +98,15 @@
 	);
 	/** Au doigt, RAD / DEG et « Tout effacer » vont dans la barre fine : l'historique garde sa place */
 	const keyboardInBar = $derived(touch && keyboardMode === 'full');
+	/** Couché, clavier ouvert : il prend la place de l'historique */
+	const historyHidden = $derived(lying && keyboardMode !== null);
 
 	// Fonctions
 	function handleSubmit(typed: string): boolean {
 		const outcome = runCalculsLine(typed, { engine, preset, angleUnit, ans });
+		// Couché, le clavier cache l'historique : il se replie pour montrer la réponse ou le
+		// refus (David, 2026-12-03) ; « Clavier » le rouvre pour le calcul suivant
+		if (lying) keyboardHidden = true;
 		// Entrée répétée sur une ligne refusée : l'historique ne se remplit pas
 		if (outcome.kind === 'refusal' && isRepeatedRefusal(lines, { input: typed, outcome })) {
 			return false;
@@ -125,12 +139,20 @@
 	onMount(() => {
 		const touchQuery = window.matchMedia(TOUCH_QUERY);
 		const columnsQuery = window.matchMedia(TWO_COLUMNS_QUERY);
+		const lyingQuery = window.matchMedia(LYING_QUERY);
 		const read = () => {
 			touch = touchQuery.matches;
 			twoColumns = allowTwoColumns && columnsQuery.matches;
+			// Le clavier se replie en se couchant, revient en se redressant
+			if (lyingQuery.matches !== lying) keyboardHidden = lyingQuery.matches;
+			lying = lyingQuery.matches;
 		};
 		read();
-		const stops = [on(touchQuery, 'change', read), on(columnsQuery, 'change', read)];
+		const stops = [
+			on(touchQuery, 'change', read),
+			on(columnsQuery, 'change', read),
+			on(lyingQuery, 'change', read)
+		];
 		return () => stops.forEach((stop) => stop());
 	});
 
@@ -193,8 +215,9 @@
 	data-colonnes={twoColumns && keyboardMode !== null ? 2 : 1}
 >
 	<div class="flex min-h-0 flex-1 flex-col {twoColumns ? 'h-full' : ''}">
+		<!-- Couché, clavier ouvert : l'historique se cache (sa place et son défilement restent) -->
 		{#if lines.length === 0}
-			<p class="flex-1 px-1 py-6 text-center text-muted-foreground">
+			<p class="flex-1 {historyHidden ? 'hidden' : ''} px-1 py-6 text-center text-muted-foreground">
 				Tape un calcul, puis Entrée. <span class="whitespace-nowrap"
 					>« aide » pour en savoir plus.</span
 				>
@@ -202,7 +225,7 @@
 		{:else}
 			<ol
 				bind:this={historyElement}
-				class="min-h-0 flex-1 space-y-1 overflow-y-auto py-2"
+				class="min-h-0 flex-1 space-y-1 overflow-y-auto py-2 {historyHidden ? 'hidden' : ''}"
 				aria-label="Historique des calculs"
 			>
 				{#each lines as line, index (index)}
@@ -250,7 +273,7 @@
 			</ol>
 		{/if}
 
-		<div class="calculatrice-saisie space-y-1 border-t border-border pt-2">
+		<div class="calculatrice-saisie space-y-1 {historyHidden ? '' : 'border-t border-border pt-2'}">
 			{#if !keyboardInBar}
 				<div class="flex items-center justify-between gap-2">
 					{@render angleAndClear('h-7')}
@@ -273,8 +296,10 @@
 					{/if}
 				</div>
 			{/if}
+			<!-- Couché, seul « Clavier » l'ouvre : ouvert au toucher de la saisie, il remontait
+			     la saisie sous le doigt et le même toucher tapait la touche arrivée là (revue) -->
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div onpointerdown={showKeyboard}>
+			<div onpointerdown={() => !lying && showKeyboard()}>
 				<NaturalField
 					bind:this={field}
 					{words}
@@ -297,6 +322,7 @@
 			onpress={press}
 			onhide={touch ? () => (keyboardHidden = true) : undefined}
 			barStart={keyboardInBar ? barStart : undefined}
+			wide={lying}
 		/>
 	{/if}
 </div>

@@ -5,24 +5,26 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-02, après #3620 (K5, tracé, mergée)._
+_Mis à jour le 2026-12-03, PR « téléphone couché » ouverte._
 
-- **État** : K0 à K5 et #3615 mergées. Aucun worktree ouvert. Écart V178 au registre.
-- **Prochaine action** : le téléphone à l'horizontale (worktree neuf
-  `ubumaths-wt-calculatrice-horizontale`), lien `pnpm lien` à David pour l'essai groupé ; puis
-  V178 ; puis K6 (ou K7 si C4 de `registre-reference` est mergée).
+- **État** : K0 à K5 et #3615 mergées ; téléphone couché écrit et revu, branche
+  `feat/calculatrice-horizontale`, PR ouverte, serveur de la branche sur 5176 pour l'essai de David.
+- **Prochaine action** : CI verte → merger ; puis V178 (petite PR, touche l'atelier) ; puis K6
+  (ou K7 si C4 de `registre-reference` est mergée).
 - **Tranché par David (« je te suis », 2026-12-02)** : essai téléphone groupé avec
-  l'horizontale (serveur de la branche + `pnpm lien`) ; K4 garde les fréquences décimales, sans % ;
-  V178 = au-delà de 3 étiquettes d'asymptotes dans la fenêtre, pointillés seuls (étiquette au
-  survol) ; au-delà de 12 zéros/extremums par courbe, pas de marque au repos (aimant et clic
-  gardés) ; ordre : horizontale, puis V178 (petite PR, touche l'atelier), puis K6.
-- **En attente de David** : l'essai sur le vrai téléphone, quand le lien de l'horizontale sera prêt.
+  l'horizontale ; V178 = au-delà de 3 étiquettes d'asymptotes dans la fenêtre, pointillés seuls
+  (étiquette au survol) ; au-delà de 12 zéros/extremums par courbe, pas de marque au repos
+  (aimant et clic gardés).
+- **En attente de David** : l'essai sur le vrai téléphone (lien `pnpm lien`
+  donné), couché et debout, K5 (tracé) compris.
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
-  Serveur de dev d'un worktree sur 5176+ (l'arrêter par le port). Pour K7 à K9 : C6a (#3619)
-  donne `.solve` sur les fonctions par morceaux, le refus d'une image hors ensemble
-  (`INPUT_REFUSED`) et `definition.set` / `definition.body` pour `f(x) = … sur […]`.
-- **Worktree / branche** : aucun (K5 retiré après merge).
+  Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/<brouillon « Sonde
+calculatrice K3 »>/preview`. Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
+  `INPUT_REFUSED`, `definition.set` / `definition.body`). C6b (#3622) : `p⁻¹(5)` répond avec
+  `context.reciprocals`, `.reciprocal f` rend `reciprocal: { base, on }` + `steps`, code
+  `NOT_BIJECTIVE` (message avec `$…$`) ; `.résoudre` inchangé.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-horizontale` · `feat/calculatrice-horizontale`.
 
 ---
 
@@ -940,3 +942,34 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
   pôle. Laissé : dérive de l'ancre au-delà de 10¹⁰ ou sous 10⁻⁶ de large.
 - 5 tests de plus (4 rouges sans la correction ; celui de l'épinglage après un zoom protège un
   comportement déjà juste). Doc : `grapheur.md`, `utilitaires-et-demos.md` (`/dev/banc-trace`).
+
+### Téléphone couché — écriture (2026-12-03, branche `feat/calculatrice-horizontale`)
+
+- **Décision 4 des recommandations suivies** : clavier replié au départ, « Clavier » l'ouvre à la
+  place de l'historique, saisie visible. `CalculsApp` : requête `LYING_QUERY` (doigt, paysage,
+  < 600 px de haut), l'historique caché (pas démonté) quand le clavier est ouvert, sans bordure
+  au-dessus de la saisie.
+- **Choix faits sans question** (pour que ça tienne, dans le cadre de la décision) : clavier
+  couché en deux moitiés (barre fine + 12 touches à gauche, pavé à droite, quatre rangées de
+  44 px, marge `p-1.5`, Outils de 8,75 rem) ; le téléphone qui se couche replie le clavier, qui
+  revient en se redressant ; la saisie reste au-dessus du clavier (même ordre que debout).
+  Page publique (dev) : sur un écran bas, la calculatrice prend `100dvh` sous l'en-tête.
+- **Tests** : deux de plus dans `clavier.svelte.test.ts` (replié au départ / ouvert à la place
+  de l'historique / ⌄ le rend ; rotation dans les deux sens, même champ, saisie gardée), rouges
+  avant le code ; 31 / 31 dans `__tests__/` de la calculatrice.
+- **Vu à l'écran** (Playwright Chromium, tactile, 844 × 340 et 667 × 320) : panneau d'une
+  question (aperçu admin d'un brouillon local) : replié → historique + « Clavier » ; ouvert →
+  saisie de 68 à 104 px, clavier de 110 à 312 px sur 320 (SE), aucun chevauchement ; Outils
+  tient. Page publique : clavier en bas d'écran. Aucune erreur de console.
+- **Revue** (`code-reviewer`, Sonnet). Corrigé : toucher la saisie couché ouvrait le clavier au
+  `pointerdown`, la saisie remontait et le même toucher tapait la touche arrivée sous le doigt
+  (sonde : `7` → `701`) → couché, seul « Clavier » l'ouvre (test rouge sans le correctif).
+  Écarté, mesuré : « page publique plus haute que l'écran » (clavier en bas à 340 / 340).
+  **Ouvert, question à David** : couché, clavier ouvert, Entrée → la réponse (ou le refus) va
+  dans l'historique caché, l'élève ne la voit pas. Pistes : replier le clavier après chaque
+  Entrée (la réponse se voit, « Clavier » pour le calcul suivant) ; ou une ligne « dernière
+  réponse » au-dessus de la saisie (il manque ~30 px au petit iPhone, il faudrait les prendre
+  ailleurs).
+- **Tranché par David (« je te suis », 2026-12-03)** : a), couché, Entrée replie le clavier ; la
+  réponse ou le refus se voit dans l'historique, « Clavier » pour le calcul suivant. Test rouge
+  avant le code.

@@ -66,6 +66,16 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   dans sa barre fine ; tablette à l'horizontale (≥ 768 px), saisie à gauche et clavier à droite,
   sans refaire le champ (la saisie survit à la rotation). À la souris : les 12 touches sous la
   saisie avec leur raccourci en petit (`sqrt`, `^2`, `abs`…), « Pavé » ouvre le clavier entier.
+- **Téléphone couché** (`pointer: coarse`, paysage, moins de 600 px de haut) : le clavier entier
+  est plus haut que l'écran, il est donc **replié au départ** (saisie et historique seuls) ;
+  « Clavier » l'ouvre **à la place de l'historique** (caché, son défilement gardé), la saisie
+  reste visible au-dessus. Toucher la saisie ne l'ouvre pas : la saisie remontait sous le doigt
+  et le même toucher tapait la touche arrivée là. **Entrée replie le clavier** : la réponse (ou le refus)
+  se voit dans l'historique, « Clavier » le rouvre pour le calcul suivant. Disposition `wide` de `CalculatorKeyboard` : barre
+  fine et 12 touches à gauche (RAD / DEG et « Tout effacer » sur leur propre rangée), pavé à
+  droite, quatre rangées de 44 px. Le téléphone qui se couche replie le clavier, celui qui se
+  redresse le rend ; la saisie survit. Tient dans 320 px de haut (iPhone SE, panneau d'une
+  question compris).
 - **Raccourcis** : chaque raccourci affiché donne la touche (test de composant) ; `abs`, absent de
   MathLive, est ajouté au seul champ de la calculatrice (`CALCULATOR_SHORTCUTS`, prop
   `extraShortcuts` de `NaturalField`).
