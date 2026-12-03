@@ -91,6 +91,7 @@ import { crossCommand } from './cross';
 import { compareCommand } from './compare';
 import {
 	isEventProbability,
+	LAW_COMMAND_NAMES,
 	typedLawRefusal,
 	type LawCommandName
 } from '#lib/mathAST/cli/core/law-lines.ts';
@@ -1248,9 +1249,11 @@ function runEngineCommand(
 	// l'écho reste ce qui a été tapé ; une série aussi (`.stats AC ; 3`, Q-C8-1). Pas
 	// dans une commande de données : elle lit des noms de listes. Pas dans
 	// une commande d'ÉCRITURE non plus (`.latex`, `.texte`…) : elle montre
-	// l'expression telle quelle, pas sa valeur (revue de C7b)
+	// l'expression telle quelle, pas sa valeur (revue de C7b). Une loi est une commande
+	// de données qui prend des VALEURS : `.binomiale X AC 0,5` (Q-C8-1, revue de C8b)
+	const readsNames = SIMULATIONS[known.name] !== undefined && !LAW_COMMAND_NAMES.has(known.name);
 	const measured =
-		SIMULATIONS[known.name] !== undefined || WRITING_COMMANDS.has(known.name)
+		readsNames || WRITING_COMMANDS.has(known.name)
 			? null
 			: measuredArgument(session.atelier.memory, typedTail);
 	if (measured !== null && !measured.ok) return { kind: 'refus', message: measured.message };

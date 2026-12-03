@@ -20,7 +20,7 @@ import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
 import { readTypedLine } from '../core/typed-line';
 import { readCommandArguments } from '../core/variable-argument';
-import { readTyped, writeTyped } from '../core/door';
+import { readTyped, readTypedPart, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
 import type { AnswerQuantity, ReplExecutionResult, WebFunctionInfo } from './types';
@@ -412,6 +412,19 @@ const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', '
  * commande (`.help`).
  */
 const NOT_AN_EXPRESSION = /^\.(?:stats|linreg|convert|help)(?:\s|$)/i;
+
+/**
+ * Un paramètre de loi seulement approché (`sqrt(2)`, `ln(2)/5`) : la loi l'écrirait comme
+ * exact (`E(X) = 7,07…`) ; dire d'écrire une valeur approchée (revue de C8b).
+ *
+ * @example
+ * approximateParameterRefusal('ln(2)/5', '0.138629436112')
+ * // « ln(2)/5 » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple 0,1386
+ */
+function approximateParameterRefusal(written: string, value: string): string {
+	const rounded = String(Number(Number(value).toPrecision(4))).replace('.', ',');
+	return `« ${written} » n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple ${rounded}`;
+}
 
 /** « f est une fonction… », « v est une suite… » : ce qu'une série attend à la place du nom. */
 const SERIES_NAME_HINTS: Readonly<Record<string, (name: string) => string>> = {
@@ -2250,13 +2263,18 @@ export class WebReplEngine {
 		// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
 		const exact = result.output.trim();
 		if (exactFraction && /^-?\d+\/\d+$/.test(exact) && readExactValue(exact) !== null) {
-			return { valued: true, text: exact };
+			return { valued: true, text: exact, exact: true };
 		}
 		// Un nombre seul, écrit avec ou sans puissance de dix ; une grandeur (`3~\unit{cm}`)
 		// n'en est pas un. 12 chiffres : `.linreg` n'en lit pas plus de 15
 		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
-		const written = read === null ? null : plainDecimal(Number(`${read[1]}e${read[2] ?? '0'}`), 12);
-		return written === null ? { valued: false, unvalued: false } : { valued: true, text: written };
+		const number = read === null ? null : Number(`${read[1]}e${read[2] ?? '0'}`);
+		const written = number === null ? null : plainDecimal(number, 12);
+		if (written === null) return { valued: false, unvalued: false };
+		// Exacte : un décimal exact que les 12 chiffres n'ont pas arrondi (revue de C8b)
+		const exactDecimal =
+			(result.fullDecimal === undefined ? result.decimalExact : result.fullDecimalExact) === true;
+		return { valued: true, text: written, exact: exactDecimal && Number(written) === number };
 	}
 
 	/**
@@ -2268,9 +2286,17 @@ export class WebReplEngine {
 		const name = lawCommandOf(line);
 		if (name !== null) {
 			const outcome = lawCommand(name, line.replace(/^\s*\.[a-z]+/i, ''), (written) => {
+				// La ligne de loi garde la virgule décimale (`1-0,7`, `2,5a`) : la lire
+				// avant de calculer, comme une série (revue de C8b)
+				const typed = readTypedPart(written, written);
+				if (!typed.ok) return { refusal: typed.message };
 				// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
-				const value = this.seriesItemValue(written, true);
-				return value.valued ? value.text.replace('.', ',') : null;
+				const value = this.seriesItemValue(typed.text, true);
+				if (!value.valued) return null;
+				// `sqrt(2)`, `ln(2)/5`, π : le bloc l'écrirait comme exacte (`E(X) = 7,07…`)
+				if (value.exact === false)
+					return { refusal: approximateParameterRefusal(written, value.text) };
+				return value.text.replace('.', ',');
 			});
 			if (!outcome.ok) {
 				return {

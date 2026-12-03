@@ -16,7 +16,16 @@ import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 
-const SETUP = ['a = 2', 'm = 10', 'p = 0,3', 'f(x) = x^2', 'u(n) = 2n+1', 'b = c + 1'];
+const SETUP = [
+	'a = 2',
+	'm = 10',
+	'p = 0,3',
+	'f(x) = x^2',
+	'u(n) = 2n+1',
+	'b = c + 1',
+	'A = (0 ; 0)',
+	'C = (3 ; 4)'
+];
 const RECURRENCE = ['v(n+1) = 2v(n)+1', 'v(0) = 3'];
 
 function session(): CalcSession {
@@ -235,7 +244,11 @@ describe('un paramètre qui a une valeur compte (Q-C8-1)', () => {
 		['.normale Y 5m a', '.normale Y 50 2'],
 		['.binomiale X f(3)+1 0,3', '.binomiale X 10 0,3'],
 		['.binomiale X u(2) 0,3', '.binomiale X 5 0,3'],
-		['.binomiale X v(1) 0,3', '.binomiale X 7 0,3']
+		['.binomiale X v(1) 0,3', '.binomiale X 7 0,3'],
+		// Revue de C8b : la virgule décimale d'un paramètre calculé, une mesure
+		['.binomiale X 10 1-0,7', '.binomiale X 10 0,3'],
+		['.binomiale X 10 0,1*3', '.binomiale X 10 0,3'],
+		['.normale Y 2,5a 1', '.normale Y 5 1']
 	])('%s répond comme %s', (line, written) => {
 		const expected = inAtelier(written);
 		expect(expected.text).not.toMatch(/^REFUS/);
@@ -245,8 +258,41 @@ describe('un paramètre qui a une valeur compte (Q-C8-1)', () => {
 		expect(inRegistry(line)).toBe(inRegistry(written));
 	});
 
+	// Revue de C8b : une mesure, lue par l'Atelier avant le registre (Q-C7-1), comme `.stats AC ; 3`
+	it.each([
+		['.binomiale X AC 0,5', '.binomiale X 5 0,5'],
+		['.normale Y AC 1', '.normale Y 5 1'],
+		['.uniforme X [0 ; AC]', '.uniforme X [0 ; 5]']
+	])('%s répond comme %s dans l’Atelier', (line, written) => {
+		const expected = inAtelier(written);
+		expect(expected.text).not.toMatch(/^REFUS/);
+		expect(inAtelier(line)).toEqual(expected);
+	});
+
 	it('dans pnpm math aussi', () => {
 		expect(inTerminal('.binomiale X m p')).toBe(inTerminal('.binomiale X 10 0,3'));
+		expect(inTerminal('.binomiale X 10 1-0,7')).toBe(inTerminal('.binomiale X 10 0,3'));
+	});
+
+	// Revue de C8b : la loi écrivait `B(10 ; 0,707106781187)`, `E(X) = 7,07…` comme exacts
+	it.each([
+		['.binomiale X 10 1/sqrt(2)', '« 1/sqrt(2) »', '0,7071'],
+		['.exponentielle T ln(2)/5', '« ln(2)/5 »', '0,1386'],
+		['.uniforme X [0 ; π]', '« π »', '3,142'],
+		['.normale Y 0 sqrt(2)', '« sqrt(2) »', '1,414']
+	])(
+		'%s : un paramètre seulement approché est refusé, sa valeur approchée proposée',
+		(line, cited, rounded) => {
+			const refusal = `REFUS: ${cited} n’est ni un décimal ni une fraction : écris une valeur approchée, par exemple ${rounded}`;
+			expect(inAtelier(line).text).toBe(refusal);
+			expect(inRegistry(line)).toBe(refusal);
+		}
+	);
+
+	it('un paramètre calculé écrit avec des espaces : le dire', () => {
+		const refusal = 'REFUS: Écris chaque paramètre sans espace, par exemple 1-p';
+		expect(inAtelier('.binomiale X 10 1 - p').text).toBe(refusal);
+		expect(inRegistry('.binomiale X 10 1 - p')).toBe(refusal);
 	});
 
 	it('la loi retenue porte les valeurs du moment', () => {

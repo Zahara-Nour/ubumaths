@@ -22,7 +22,12 @@
 
 /** Ce que vaut un élément de série : son écriture décimale, ou rien. */
 export type ItemValue =
-	| { readonly valued: true; readonly text: string }
+	| {
+			readonly valued: true;
+			readonly text: string;
+			/** `false` : `text` n'est qu'une valeur approchée (`sqrt(2)`, `ln(2)/5`, π). */
+			readonly exact?: boolean;
+	  }
 	/** `unvalued` : un nom seul, libre, qui n'a pas de valeur (`z`) — le refus d'une phrase. */
 	| {
 			readonly valued: false;

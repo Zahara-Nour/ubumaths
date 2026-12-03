@@ -40,9 +40,14 @@ export type LawCommandResult =
 
 /**
  * La valeur d'un paramètre qui n'est pas un nombre écrit (`n`, `2a`, `1/a`),
- * calculée avec le contexte de l'appelant ; `null` : pas de valeur (Q-C8-1).
+ * calculée avec le contexte de l'appelant ; `null` : pas de valeur (Q-C8-1) ;
+ * `refusal` : une valeur que le bloc ne peut pas prendre (`sqrt(2)`, seulement
+ * approchée : la loi l'écrirait comme exacte — revue de C8b).
  */
-export type ParameterValue = (written: string) => string | null;
+export type ParameterValue = (written: string) => string | null | { readonly refusal: string };
+
+/** Le refus d'un paramètre, remonté jusqu'à la porte des commandes (`lawCommand`) */
+class ParameterRefused extends Error {}
 
 /** `P(X ⩽ 3)` tapé seul : la ligne de la probabilité, ou le refus */
 export type LawEventResult =
@@ -106,6 +111,16 @@ function lawUsageError(written: string, example: string): LawCommandResult {
 	return { ok: false, message: `Écris la commande ainsi : ${example}` };
 }
 
+/**
+ * `.binomiale X 10 1 - p` : un paramètre calculé, écrit avec des espaces, est coupé ;
+ * la suite commence par un opérateur. Le dire, plutôt que « écrire P(X ⩽ 4)… »
+ * (revue de C8b) ; null sinon.
+ */
+function spacedParameterRefusal(rest: string | undefined): LawCommandResult | null {
+	if (rest === undefined || !/^[-−+*/×÷^]/.test(rest)) return null;
+	return { ok: false, message: 'Écris chaque paramètre sans espace, par exemple 1-p' };
+}
+
 /** Les options de la ligne, séparées par « ; » */
 function lawOptions(rest: string | undefined): string[] {
 	return (rest ?? '')
@@ -140,7 +155,9 @@ function runLawBlock(
 /** Le paramètre tel que le bloc le lit : un nombre écrit, sinon sa valeur s'il en a une */
 function parameter(written: string, valueOf: ParameterValue): string {
 	if (WRITTEN_PARAMETER.test(written)) return written;
-	return valueOf(written) ?? written;
+	const value = valueOf(written);
+	if (value !== null && typeof value === 'object') throw new ParameterRefused(value.refusal);
+	return value ?? written;
 }
 
 /**
@@ -178,6 +195,8 @@ function binomialCommand(argument: string, valueOf: ParameterValue): LawCommandR
 	const head = TWO_PARAMETERS.exec(written);
 	if (!head) return lawUsageError(written, BINOMIAL_EXAMPLE);
 	const [, variable, writtenN, writtenP, rest] = head;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
 	const n = parameter(writtenN, valueOf);
 	const p = parameter(writtenP, valueOf);
 
@@ -220,6 +239,8 @@ function geometricCommand(argument: string, valueOf: ParameterValue): LawCommand
 	const head = ONE_PARAMETER.exec(written);
 	if (!head) return lawUsageError(written, GEOMETRIC_EXAMPLE);
 	const [, variable, writtenP, rest] = head;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
 	const p = parameter(writtenP, valueOf);
 
 	const lines = [`${variable} ~ G(${p})`, INDICATORS, 'diagramme: oui'];
@@ -274,6 +295,8 @@ function uniformCommand(argument: string, valueOf: ParameterValue): LawCommandRe
 	const discrete = TWO_PARAMETERS.exec(written);
 	if (!discrete) return lawUsageError(written, UNIFORM_EXAMPLE);
 	const [, variable, writtenA, writtenB, rest] = discrete;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
 	const a = parameter(writtenA, valueOf);
 	const b = parameter(writtenB, valueOf);
 	return uniformBlock(
@@ -307,6 +330,8 @@ function exponentialCommand(argument: string, valueOf: ParameterValue): LawComma
 	const head = ONE_PARAMETER.exec(written);
 	if (!head) return lawUsageError(written, EXPONENTIAL_EXAMPLE);
 	const [, variable, writtenLambda, rest] = head;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
 	const lambda = parameter(writtenLambda, valueOf);
 	const lines = [`${variable} ~ E(${lambda})`, INDICATORS, 'répartition: oui', 'diagramme: oui'];
 	const queries: string[] = [];
@@ -342,6 +367,8 @@ function normalCommand(argument: string, valueOf: ParameterValue): LawCommandRes
 	const head = TWO_PARAMETERS.exec(written);
 	if (!head) return lawUsageError(written, NORMAL_EXAMPLE);
 	const [, variable, writtenMu, writtenSigma, rest] = head;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
 	const mu = parameter(writtenMu, valueOf);
 	const sigmaText = parameter(writtenSigma, valueOf);
 	const sigma = Fraction.parse(sigmaText);
@@ -385,7 +412,12 @@ export function lawCommand(
 	argument: string,
 	valueOf: ParameterValue = () => null
 ): LawCommandResult {
-	return COMMANDS[name](argument, valueOf);
+	try {
+		return COMMANDS[name](argument, valueOf);
+	} catch (refused) {
+		if (refused instanceof ParameterRefused) return { ok: false, message: refused.message };
+		throw refused;
+	}
 }
 
 // =============================================================================

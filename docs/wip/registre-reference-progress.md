@@ -6,21 +6,28 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3633 (C8a), C8b codée sur sa branche (pas de PR encore)._
+_Mis à jour le 2026-12-03, après #3633 (C8a), C8b codée et revue sur sa branche (pas de PR encore)._
 
-- **C8b EN COURS, codée et commitée** sur `feat/registre-reference-c8b` (worktree
-  `ubumaths-wt-registre-reference-c8b`), section « PR C8b » en fin de journal. Fait : les lois
-  au registre, loi retenue dans la mémoire, paramètres valués, grandeurs rangées, phrases de
-  `.stats f` / `.stats v`, tests (`lois-au-registre.test.ts`, 80 verts), docs système, suite
-  serveur entière verte sauf 2 tests chronométrés tombés en délai (`ci-integration-exclusions`,
-  `ci-lint-fichiers` : à rejouer seuls), `check:incremental` 0 erreur.
-  **Reste, dans l'ordre** : rejouer les 2 tests seuls ; `pnpm types:cliquet` ; `pnpm lint:fast` ;
-  `pnpm docs:check-a-jour --depuis origin/main` ; revue `code-reviewer` en Opus (mathAST) ;
-  voir une loi à l'écran dans l'Atelier (`pnpm voir`, ou les tests navigateur des lois) ;
-  ouvrir la PR, CI, `pnpm pr:merger` ; dire à « calc » : champs `law`, `chart`, `quantities`
-  des lois, et que `calculs.ts` doit retenir `result.law` (`memory.rememberLaw`).
-  **À dire à David au merge** : les listes « Écarts à la phase 0 » (dont `.binomiale X n p`
-  toujours refusée, `n` est réservé) et « Vus, non touchés » de la section « PR C8b ».
+- **C8b EN COURS, codée, revue (Opus), défauts corrigés et commitée** sur
+  `feat/registre-reference-c8b` (worktree `ubumaths-wt-registre-reference-c8b`), section « PR
+  C8b » en fin de journal. Faits : tests (`lois-au-registre.test.ts`, 91 verts, 12 rouges sans
+  les correctifs de la revue), `check:incremental` 0, `types:cliquet` tenu, `lint:fast` propre,
+  `docs:check-a-jour` vert, suite serveur verte sauf les 2 tests chronométrés habituels (délai
+  de 5 s, `ci-integration-exclusions`, `ci-lint-fichiers` : verts seuls), loi vue à l'écran
+  (Playwright, 0 erreur de console). Serveur de dev du worktree sur le port 5178 (à arrêter :
+  `lsof -ti tcp:5178`), lien du tailnet `:8444`.
+  **Reste, dans l'ordre** : pousser, ouvrir la PR, `pnpm pr:merger <n>` ; dire à « calc » :
+  champs `law`, `chart`, `quantities` des lois, et que `calculs.ts` doit retenir `result.law`
+  (`memory.rememberLaw`). **À dire à David au merge** : les listes « Écarts à la phase 0 » (dont
+  le refus d'un paramètre seulement approché, et `.binomiale X n p` toujours refusée) et « Vus,
+  non touchés » de la section « PR C8b ».
+- **En attente de David — question de la session « calc » (2026-12-03), architecture, à lui
+  poser en phase 0** : UNE seule porte de calcul, le registre, aussi pour ce que le grapheur
+  calcule seul (zéros, extremums, antécédents, intersections, nombre dérivé, intégrale, en points
+  rangés) ; V189 et V190 d'abord ; la vue Graphe et la calculatrice passent par lui (K8 attend).
+  Détail : `docs/wip/calculatrice-progress.md` § « K8 — phase 0 », « Q-K8-2 tranchée ». Répondu
+  à « calc » : je ne tranche pas ; proposition à faire à David, une famille de PR à part (« C10,
+  questions du dessin ») après C8c et avant C9, avec un complément de l'ADR 0049.
 - **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
   `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
   Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
@@ -5750,8 +5757,22 @@ Q-C8-2 (a), Q-C8-3 (a), Q-C8-6 (a).
   sonde : le registre et `pnpm math` répondaient « Commande inconnue : .binomial » (27 lignes)
   et « Nombre « 3 » écrit après un facteur » pour `P(X ⩽ 3)` (10 lignes).
 
+- **Revue `code-reviewer` (Opus), quatre défauts corrigés** (tests rouges sans la correction,
+  12 sur 91) : un paramètre seulement approché (`1/sqrt(2)`, `ln(2)/5`, π, `sqrt(2)`) s'écrivait
+  comme exact (`E(X) = 7,07106781187`) et `.normale Y 0 sqrt(2)` disait « σ² est un nombre
+  strictement positif » → refusé : « « ln(2)/5 » n’est ni un décimal ni une fraction : écris une
+  valeur approchée, par exemple 0,1386 » ; la virgule d'un paramètre calculé n'était pas lue
+  (`1-0,7`, `2,5a`, `0,1*3`) ; une mesure (`.binomiale X AC 0,5`) ne comptait pas dans l'Atelier ;
+  `.binomiale X 10 1 - p` dit « Écris chaque paramètre sans espace, par exemple 1-p ».
+- **Vu à l'écran** (Playwright sur le serveur de dev, Chrome de l'extension instable) :
+  `a = 0,3` puis `.binomiale X 10 a P(X <= 4)` → `X suit B(10 ; 0,3)`, `P(X ⩽ 4) ≈ 0,850` ;
+  `.normale Y 0 1 P(Y < 1,96)` → courbe hachurée, `≈ 0,975` ; 0 erreur de console.
+
 ### Écarts à la phase 0
 
+- **Un paramètre seulement approché est refusé** (revue) : Q-C8-1 compte `sqrt(2)` dans une
+  série, mais une loi écrirait ses valeurs comme exactes. Refus avec la valeur approchée à
+  taper ; `.normale Y 0 sqrt(2)` (σ² = 2) est refusée aussi.
 - **`.binomiale X n p` reste refusée** : `n` est une lettre réservée (« « n » est réservé »),
   elle n'a jamais de valeur. `.binomiale X m p` répond. L'exemple de Q-C8-1 ne pouvait pas marcher.
 - **`value` d'une grandeur de loi est la valeur MONTRÉE** (arrondie quand `exact` est faux :
