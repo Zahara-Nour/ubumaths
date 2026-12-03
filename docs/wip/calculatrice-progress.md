@@ -1270,6 +1270,19 @@ automatique au lycée, les points viennent des outils seuls ; **Q-K8-5 (a)** une
 de « Sur la courbe » se copie dans la réponse (exacte / approchée), comme l'historique. Phase 0
 de K8 validée ; le code attend C10b (forme des points rangés à reprendre à sa merge).
 
+### Message de `registre-reference` : C8a bis mergée (#3637, 2026-12-03) — pour K11a
+
+- `quantities` de `.stats` : chaque grandeur rationnelle porte `fraction` (valeur pleine :
+  moyenne de `12 ; 15 ; 9 ; 10 ; 13 ; 12 ; 12` → `'83/7'`, `value` = 83/7 en flottant ; `exact`
+  garde son sens : `text` à 2 décimales tombe juste). Pas de `fraction` : valeur seulement
+  approchée (`sqrt(2)`) ou ce qui en dépend, écart type de variance non carrée, fraction de plus
+  de 40 caractères. `1/3` et `a` qui vaut 1/3 restent exacts dans une série.
+- `result.frequencyRows` (`FrequencyRowQuantities`, `mathAST/cli/web/types.ts`) : une ligne
+  par valeur, triées, valeurs égales réunies, aussi pour une liste simple ; quatre
+  `AnswerQuantity` : `value`, `count`, `frequency` (`value: 0.4`, `text: '40 %'`,
+  `fraction: '2/5'` = la proportion ; `33,33 %` → `exact: false`, `fraction: '1/3'`),
+  `cumulativeCount`. Absent d'`output` (inchangé). Virgule posée par la porte.
+
 ### K11 coupée en deux (David, 2026-12-03, « je te suis »)
 
 K11a — une variable — tout de suite ; K11b — deux variables — après V188 (prévisions de

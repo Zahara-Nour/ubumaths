@@ -6,19 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR C8a bis revue et corrigée, PR ouverte._
+_Mis à jour le 2026-12-03, après #3637 (C8a bis)._
 
-- **C8a bis** : phase 0 validée (« je valide » : Q-C8a bis-1 (a), Q-C8a bis-2 (a)) ; code + tests
-  commités sur `feat/registre-reference-c8a-bis` (section « PR C8a bis — fait » en fin de
-  journal) ; 11 650 tests serveur verts, `check:incremental` 0, cliquet tenu, doc à jour.
-- **Prochaine action** : revue faite et corrigée ; PR ouverte, `pnpm pr:merger` (si la PR
-  n'est pas `MERGED`, le relancer ; si elle l'est, faire ce qui suit). Au
-  merge : prévenir « calc » (journal de la calculatrice) de la forme : `fraction` sur chaque
-  grandeur de `.stats`, `frequencyRows` (4 `AnswerQuantity` : value, count, frequency `40 %` +
-  `2/5`, cumulativeCount). Dire à David : « Changé sans demande » (`1/3 ; 1`).
-  Puis C10b (questions du dessin, découpage à proposer), C10c (grille), C8c, C9. V188 : K11b.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c8a-bis` /
-  `feat/registre-reference-c8a-bis`.
+- **C8a bis (#3637) mergée** : `.stats` range la `fraction` de chaque grandeur rationnelle
+  (`83/7`) et le tableau `frequencyRows` (section « PR C8a bis — fait »). Pas en prod.
+  **Dit à David** : « Changé sans demande » (`1/3 ; 1` : valeur 2/3 au lieu de
+  0.6666666666665) et les trois points de la revue corrigés. **« calc » prévenue** (journal de
+  la calculatrice, § « Message de `registre-reference` : C8a bis mergée »).
+- **Prochaine action** : **C10b** (questions du dessin : zéros, extremums, antécédents,
+  intersections, nombre dérivé, intégrale, points rangés — K8 l'attend) : DÉCOUPAGE À PROPOSER à
+  David en phase 0 (sonde par `executeTyped`, jamais `pnpm math`), nouveau worktree
+  `ubumaths-wt-registre-reference-c10b`. Puis C10c (grille), C8c, C9. V188 : K11b.
+- **Worktree / branche** : aucun.
 
 - **Ancien bloc (après #3635)** :
 
