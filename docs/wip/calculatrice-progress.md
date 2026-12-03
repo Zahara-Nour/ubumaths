@@ -11,7 +11,7 @@ _Mis à jour le 2026-12-03, phase 0 de K8 écrite._
   en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
 - **Prochaine action** : Q-K8-2 tranchée (b) : une seule porte, le registre (§ « Q-K8-2
   tranchée » en bas). K8 attend que le registre réponde aux questions du dessin (travail de
-  `registre-reference`, phase 0 avec David). Restent Q-K8-1, 3, 4, 5.
+  `registre-reference`, étape C10 proposée, après C8c, à valider par David). Restent Q-K8-1, 3, 4, 5.
 - **C8 de `registre-reference`** : C8a mergée (#3633, forme des champs : § « Message de `registre-reference` : C8a » en bas) ; réponse RANGÉE à côté du texte pour
   `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
   tableaux de valeurs les attendent.
@@ -1223,3 +1223,8 @@ Conséquences :
 - **K8 attend** ce travail. Forme, découpage, ADR (complément de l'ADR 0049) : phase 0 à faire
   avec David, par `registre-reference` (prévenue le 2026-12-03).
 - Q-K8-1, 3, 4, 5 restent à trancher.
+- **Réponse de `registre-reference`** (2026-12-03) : décision posée à David en phase 0 de son
+  côté. Proposition : une étape à part, **C10 « questions du dessin »**, après C8c et avant C9
+  (fin de la mémoire du registre) ; d'abord V189 et V190, puis un complément de l'ADR 0049 pour
+  la place de l'analyse du grapheur. C8b en cours (4 défauts de revue). Elle redira la place de
+  C10 une fois tranchée.
