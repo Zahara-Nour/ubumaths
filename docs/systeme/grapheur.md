@@ -329,6 +329,14 @@ L'anti-chevauchement compare les boîtes **affichées** (`label-box.ts`, partag�
 passage sous le point près du bord haut. Avant E6 (2026-11-23), il supposait la boîte à droite
 du point : `x = 5π/2` retournée se posait sur `x = 3π/2`.
 
+**Plafonds** (V178, tranchés par David le 2026-12-02) : au-delà de **3 étiquettes** d'asymptotes
+dans la fenêtre (toutes courbes comptées, `LABEL_LIMIT`), les pointillés restent seuls et seule
+l'asymptote survolée (12 px, d'après `cursor` du magasin) montre la sienne — tan x sur
+[−10 ; 10] en posait six ; au doigt, pas de survol, donc pas d'étiquette. Au-delà de **12 zéros et
+extremums sur une courbe** (`MARKER_LIMIT` de `SpecialPoints.svelte`), aucune marque au repos
+pour cette courbe (x sin x, sin(1/x)) : l'aimant du survol (`CurveHover`) et le clic les
+trouvent toujours.
+
 ### Styles et couleurs du thème
 
 Une courbe stocke une **identité** (`curve-1`…`curve-4`), jamais un hexadécimal

@@ -5,17 +5,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3624 (téléphone couché, mergée)._
+_Mis à jour le 2026-12-03, V178 écrite (branche `fix/calculatrice-v178`, PR à ouvrir)._
 
-- **État** : K0 à K5, #3615 et #3624 (téléphone couché) mergées. Aucun worktree ouvert.
-- **Prochaine action** : V178 (petite PR, touche l'atelier ; worktree neuf
-  `ubumaths-wt-calculatrice-v178`), serveur de la branche + `pnpm lien` pour l'essai de David ;
-  puis K6 (ou K7 si C4 de `registre-reference` est mergée).
-- **Tranché par David (« je te suis », 2026-12-02)** : V178 = au-delà de 3 étiquettes
-  d'asymptotes dans la fenêtre, pointillés seuls (étiquette au survol) ; au-delà de 12
-  zéros/extremums par courbe, pas de marque au repos (aimant et clic gardés).
-- **En attente de David** : l'essai sur le vrai téléphone, couché et debout, K5 (tracé)
-  compris ; lien à redonner avec le serveur de V178 (celui de #3624 est arrêté).
+- **État** : K0 à K5, #3615 et #3624 mergées. V178 (plafonds des marques du grapheur) écrite,
+  testée, vue à l'écran, revue (aucun bloquant) ; PR ouverte.
+- **Prochaine action** : PR de V178 → CI → merge ; puis K6 (ou K7 si C4 de `registre-reference`
+  est mergée).
+- **En attente de David** : l'essai sur le vrai téléphone, couché et debout, K5 (tracé) et V178
+  compris ; serveur de la branche sur le port 5176 (`pnpm lien`).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
   avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium ; un
   toucher de sonde peut tomber sur le bouton « Signaler » du serveur de dev (bas gauche).
@@ -23,7 +20,7 @@ _Mis à jour le 2026-12-03, après #3624 (téléphone couché, mergée)._
   brouillon « Sonde calculatrice K3 »). Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
   `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
   `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
-- **Worktree / branche** : aucun (retiré après le merge de #3624).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-v178` · `fix/calculatrice-v178`.
 
 ---
 
@@ -972,3 +969,25 @@ onglets (Calcul, Commandes) ; saisie épinglée au-dessus du clavier au téléph
 - **Tranché par David (« je te suis », 2026-12-03)** : a), couché, Entrée replie le clavier ; la
   réponse ou le refus se voit dans l'historique, « Clavier » pour le calcul suivant. Test rouge
   avant le code.
+
+### V178 — plafonds des marques du grapheur (2026-12-03, branche `fix/calculatrice-v178`)
+
+- **Fait** : au-delà de 3 étiquettes d'asymptotes dans la fenêtre (toutes courbes comptées,
+  `LABEL_LIMIT` de `asymptote-labels.ts`), aucune au repos ; seule l'asymptote survolée (≤ 12 px
+  du pointeur, `cursor` du magasin) montre la sienne. Au-delà de 12 zéros + extremums sur une
+  courbe (`MARKER_LIMIT` de `SpecialPoints.svelte`), aucune marque au repos pour cette courbe ;
+  l'aimant de `CurveHover` (sa propre analyse) et le clic restent. Au doigt : pas de survol, donc
+  pointillés seuls.
+- **Tests** : 7 dans `asymptote-labels.test.ts` (rouges avant le code ; les deux tests
+  d'anti-chevauchement à six pôles passent `limit: Infinity`), 2 dans
+  `SpecialPoints.svelte.test.ts` (sin x sur [−10 ; 10] = 13 points → rien ; sur [−9 ; 9] = 11 →
+  marqué).
+- **Vu à l'écran** : `/dev/banc-trace` (Chromium, ordi) : tan x en pointillés seuls, 7 zéros
+  marqués ; x sin x et sin(1/x) sans marques ; ln x et sin(1/x) gardent leur unique étiquette.
+  `/grapheur?f=\tan(x)` : survol à 3 px de x = π/2 → « x = π/2 » seule ; pointeur en x = 0 →
+  aucune. Aucune erreur de console.
+- Doc : `docs/systeme/grapheur.md` (§ étiquettes). Registre : V178 close.
+- **Revue** (`code-reviewer`, Sonnet, aucun bloquant). Corrigé : le test « 12 points » en
+  comptait 11 → fenêtre [−9 ; 9,5] qui en donne exactement 12 ; étiquettes calculées en
+  `$derived`. Gardé, conforme à la décision : deux courbes de même asymptote comptent deux
+  étiquettes (elles en posent deux).
