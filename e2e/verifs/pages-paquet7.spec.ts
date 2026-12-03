@@ -673,7 +673,8 @@ test.describe('#2577 — listes déroulantes', () => {
 		const forme = boite.getByRole('combobox', { name: /^Forme/ });
 		await expect(forme).toContainText('Flash-cards');
 		const choix = await choisirAutreOption(page, forme);
-		expect(choix).toBe('Contrôle blanc');
+		// Trois formes depuis 70c4a1823c (2026-12-01) : Flash-cards, Saisie, Contrôle blanc ; la première autre est Saisie
+		expect(choix).toBe('Saisie');
 		// Rien n'est enregistré : la boîte est fermée sans « Ajouter »
 		await boite.getByRole('button', { name: 'Annuler' }).click();
 	});

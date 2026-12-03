@@ -108,16 +108,33 @@ test.beforeEach(() => {
 	test.skip(skip !== null, skip ?? '');
 });
 
+/**
+ * « Enregistrer les réglages », attendu jusqu'à la réponse du serveur : le toast du premier
+ * enregistrement est encore affiché au second, il ne prouve pas que le second est fini
+ * (rechargement trop tôt sous la charge de la nuit, case laissée décochée en base).
+ */
+async function saveSettings(page: Page): Promise<void> {
+	const saved = page.waitForResponse(
+		(r) => r.request().method() === 'POST' && r.url().includes('?/saveSettings')
+	);
+	await page.getByRole('button', { name: 'Enregistrer les réglages' }).click();
+	expect((await saved).ok(), 'réglages enregistrés').toBe(true);
+	await expect(page.getByText('Réglages enregistrés.').last()).toBeVisible();
+}
+
 test('#2731 carnet, côté professeur et courriels', async ({ page, browser }) => {
 	test.setTimeout(240_000);
 	const { a, b, parents } = decor;
 	await login(page, TEACHER.email, TEACHER.password);
-	await page.goto(carnetUrl());
+	// Page hydratée avant le premier geste : sinon « Activer » part en envoi classique, la page
+	// revient et son hydratation annule le clic suivant sur la case (nuit du 2026-12-03)
+	await page.goto(carnetUrl(), { waitUntil: 'networkidle' });
 
 	// Avant d'activer : le nombre de courriels annoncé (un consentement accordé, celui de A).
 	await expect(page.getByTestId('carnet-annonce')).toHaveText('Activer enverra 1 courriel.');
 	await page.getByRole('button', { name: 'Activer le carnet de la classe' }).click();
 	await expect(page.getByText('Activé', { exact: true })).toBeVisible();
+	await page.waitForLoadState('networkidle');
 	const linkA = await waitForEmail(parents.a);
 	expect(linkA.subject).toBe(`Le carnet de liaison de ${a.firstname}`);
 
@@ -127,16 +144,16 @@ test('#2731 carnet, côté professeur et courriels', async ({ page, browser }) =
 	});
 	await expect(evaluationBox).toBeChecked();
 	await evaluationBox.click();
-	await page.getByRole('button', { name: 'Enregistrer les réglages' }).click();
-	await expect(page.getByText('Réglages enregistrés.')).toBeVisible();
-	await page.reload();
+	await expect(evaluationBox).not.toBeChecked();
+	await saveSettings(page);
+	// Page hydratée avant de toucher la case : un clic sur la page tout juste rechargée se perd
+	await page.reload({ waitUntil: 'networkidle' });
 	await expect(evaluationBox).not.toBeChecked();
 	// Remise en place pour la suite.
 	await evaluationBox.click();
-	await page.getByRole('button', { name: 'Enregistrer les réglages' }).click();
-	await expect(page.getByText('Réglages enregistrés.').last()).toBeVisible();
-	await page.waitForLoadState('networkidle');
-	await page.reload();
+	await expect(evaluationBox).toBeChecked();
+	await saveSettings(page);
+	await page.reload({ waitUntil: 'networkidle' });
 	await expect(evaluationBox).toBeChecked();
 
 	// Le prof ajoute l'adresse d'un parent de B : courriel de confirmation.
@@ -152,7 +169,10 @@ test('#2731 carnet, côté professeur et courriels', async ({ page, browser }) =
 	// Le parent confirme : page « lien envoyé », puis le courriel du lien.
 	const parent = await parentPage(browser);
 	await shootEmail(parent, confirmB, '2731-courriel-confirmation');
-	await parent.goto(await emailLink(confirmB, 'Confirmer mon adresse'));
+	// Page prête avant le clic : avant le JavaScript, la confirmation part en 403 (E98)
+	await parent.goto(await emailLink(confirmB, 'Confirmer mon adresse'), {
+		waitUntil: 'networkidle'
+	});
 	await expect(parent.getByRole('button', { name: 'Confirmer mon adresse' })).toBeVisible();
 	await expect(
 		parent.getByRole('button', { name: 'Je ne suis pas le parent de cet élève' })
