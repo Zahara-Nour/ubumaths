@@ -1,12 +1,12 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; prochaine : sonde « une réponse par question » (grapheur, grille), puis phase 0
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; sonde « une réponse par question » faite, phase 0 (C10) à valider
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3634 (C8b)._
+_Mis à jour le 2026-12-03, après #3634 (C8b) et la sonde « une réponse par question »._
 
 - **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
@@ -16,18 +16,13 @@ _Mis à jour le 2026-12-03, après #3634 (C8b)._
   approché (`ln(2)/5`, `sqrt(2)`) reste REFUSÉ avec la valeur approchée à taper (le « ≈ » partout
   seulement si un élève y tombe) ; écart **V191** inscrit (`P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul) ;
   V187 et V191 forment le lot `lois` de `docs/wip/ecarts-lots.md`, à prendre en premier.
-- **Prochaine action (validée par David, « oui », 2026-12-03)** : **SONDE, sans code**, dans une
-  session neuve, avant toute phase 0 : la liste de ce que calculent la vue Graphe
-  (`grapheur/analysis.ts`, `mathAST/analysis/critical-points.ts` : zéros, extremums,
-  antécédents, intersections, nombre dérivé, intégrale, asymptotes) et les formules de la grille
-  (`atelier/formula.ts`, qui appelle `evaluate` sans le registre), et chaque cas où elles
-  répondent autrement que le registre (V189, V190 en sont deux). Puis phase 0 : compléter l'ADR
-  0049 (« une seule RÉPONSE par question », pas « une seule porte ») — l'analyse du grapheur est
-  un 4e calculateur caché, à fondre dans le registre (questions au registre, tracé au grapheur,
-  méthode approchée descendue dans `mathAST`) ; la géométrie reste à part (elle ne double pas le
-  registre) ; la grille selon la sonde. Ordre recommandé, non validé : V189/V190, questions du
-  dessin, puis C8c. Demande de la session « calc » (K8 attend) : `docs/wip/calculatrice-progress.md`
-  § « K8 — phase 0 », « Q-K8-2 tranchée ».
+- **Sonde faite le 2026-12-03** (section « Sonde « une réponse par question » » en fin de
+  journal) : la vue Graphe est un 4e calculateur (approché seul pour intersections et tangente,
+  |x − 2| faux) ; la grille n'a pas de calcul propre (`evaluate`), elle diverge sur les degrés,
+  les grands entiers, les refus. V190 touche aussi `x^4 − 2x^2 = 0`.
+- **En attente de David** : la phase 0 de la même section (Q-P1 règle, Q-P2 vue Graphe, Q-P3
+  grille, Q-P4 découpage ; reco (a) partout) et l'inscription de six écarts. Puis compléter
+  l'ADR 0049 et dire à « calc » la place de C10 (K8 attend).
 - **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
   `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
   Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
@@ -272,7 +267,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (C8b mergée, worktree retiré) ; la sonde se fait en lecture.
+- **Worktree / branche** : aucun (worktree de sonde retiré, rien n'y était commité).
 
 ---
 
@@ -5791,3 +5786,96 @@ Q-C8-2 (a), Q-C8-3 (a), Q-C8-6 (a).
 - `E(X)` tapé seul répond toujours `EX` (V187), `.binomiale L 10 0,3` accepte un nom de liste.
 - `.binomiale X 10 0,3 P(X ⩽ 3) ; P(X ⩽ 4)` marche, mais `P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul
   répond « Nombre « 3 » écrit après un facteur » (antérieur).
+
+## Sonde « une réponse par question » : vue Graphe et grille contre le registre (2026-12-03)
+
+Sonde sans code (tests jetables supprimés), worktree `ubumaths-wt-registre-reference-sonde`.
+Grapheur : `atelier.create` → `parseFunction` → `analyzeAllFunctions`, `findAllIntersections`,
+`tangentAt`, `integralUnder`, fenêtre [−10 ; 10] en x et en y. Registre : `runInput`, et
+`executeTyped` pour V189. Grille : `computeGrid`.
+
+### Vue Graphe — ce qu'elle calcule
+
+- **Zéros, extremums** : `critical-points.ts` (`solve` de f = 0, f′ = 0, puis balayage
+  numérique, fusion) ; exact quand `solve` le marque, approché sinon. Registre : `.résoudre`,
+  `.variations`.
+- **Intersections, antécédents de k** : `findAllIntersections` sur f − g, **approché seul**.
+  Registre : `.résoudre f(x) = g(x)`.
+- **Tangente** : `tangentAt`, pente en flottant seul. Registre : `f'(a)` (exact).
+- **Intégrale** : `integrateDefinite`, la même que `.intégrer` ; l'exacte est calculée mais
+  aucun composant ne lit `area.exact` (carte : approché sur 4 chiffres).
+- **Asymptotes** : verticales approchées seules (π/2 → 1,570796) ; horizontales et obliques
+  exactes pour une fraction rationnelle, numérique maison sinon (le numérique gagne en cas de
+  désaccord avec `evaluateLimit`). Registre : `.limite`, `.domaine` ; **pas de commande pour une
+  asymptote oblique**.
+- **Longueur d'arc, courbure, cercle osculateur** : numérique (`geometry-core`), aucune commande.
+- **Lecture d'image** : flottant, « = » ou « ≈ » au centième. Registre : `f(a)`.
+- Appelants : `SpecialPoints`, `AsymptoteLines`, `IntersectionPoints`, `CurveHover`,
+  `GraphSVG`, `CurveSettings`, `ReadingSliders`, `ImageReadings` ; `critical-points.ts` sert aussi
+  le DSL de géométrie (`geometry-core/dsl/builtins.ts`).
+- **La fenêtre change la réponse** : points hors de la fenêtre EN Y écartés (intersection de
+  x² − 4x + 1 et 2x + 1 : seulement (0 ; 1) en y ∈ [−10 ; 10], (6 ; 13) manque).
+
+### Vue Graphe — divergences avec le registre
+
+- **Registre faux** : V189 (porte `executeTyped` sans réponse ; `runInput` répond par les étapes
+  `S = {2 − √6 ; 2 + √6}` avec un texte vide) ; V190, et **aussi `x^4 − 2x^2 = 0`** →
+  `S = {−1767766953/1250000000 ; 0 ; …}` (cas de lycée ; `x^2 − 2 = 0` répond bien ±√2) et
+  `x^3 − 3x + 1 = x`.
+- **Grapheur faux** : |x − 2| → aucun minimum, « asymptote oblique » y = x − 2 qui est la
+  courbe elle-même ; même défaut sur un morceau affine d'une fonction par morceaux.
+- **Registre en refus** : `.variations |x-2|` (« Je n'ai pas su lire »), `.variations` d'une
+  fonction par morceaux, `.variations sin(x) sur [-10;10]` (avec `dans` : répond).
+- **Écriture seule** : zéros de sin et tan dépliés en flottants (sauf 0 et π) au grapheur,
+  exacts au registre ; pente e en flottant ; intégrale exacte non montrée.
+- **Accords** (valeurs et exactes) : x² − 4x + 1, x ln x, eˣ − 3, 1/x, (2x+1)/(x−1),
+  (x²+1)/x, √x, ln(x)/x, x e^(−x), extremums de x³ − 3x + 1 et x⁴ − 2x², antécédents de 3,
+  intégrales (−2/3, e − 4, 1 − cos 1, −1/4, même refus pour 1/x sur [−1 ; 1]).
+
+### Grille — ce qu'elle calcule
+
+Aucun calcul propre : tout passe par `evaluate` de mathAST après remplacement des cellules et
+du contexte (f, a, suites). Code propre seulement pour `ARRONDI(x ; n)`, `RESTE`, les plages,
+`SI`/`ET`/`OU`, `NB.SI`, `NBVAL`, `ALEA` (graine), `SOMME`, `ECARTYPE` (n − 1), les formats.
+
+### Grille — divergences avec le registre
+
+- **Grille fausse ou moins juste** : `sin(30°)` → `≈ 0,5` (0,4999999…, marqué exact), registre
+  `1/2` ; idem `cos(60°)`, `tan(45°)`, `sin(45°)` ; `2^100`, `100!`, `10^20` approchés, registre
+  entier exact ; `=5 km + 300 m` → « k n'est pas défini » (registre `5,3 km`).
+- **Registre sans refus** : `ln(0)`, `ln(-1)`, `sqrt(-1)`, `arcsin(2)`, `tan(π/2)` répondus
+  tels quels ; la grille refuse d'une phrase. `7 mod -3` → `7dmo-3` au registre.
+- **Écriture seule** : décimal fini en décimal à la grille (`0,5`), fraction au registre
+  (`1/2`) ; irrationnels `≈ 2,8284` / `2√2` ; `.stats` arrondi à 2 décimales, grille exacte.
+- **Messages différents** : `1/0`, fonction inconnue, parenthèse manquante, mauvaise arité.
+- **Propre à chacun** : grille seule — plages, `SI`, `NB.SI`, `ECARTYPE` n − 1, `SOMME`,
+  `ARRONDI` à n décimales, `ALEA` ; registre seul — quartiles, déciles, variance, étendue.
+- **Accords** : `1/3`, `0,1 + 0,2`, `ln(e^2)`, `f(2)`, `f(√2)`, `a + 1`, `u(3)`, `floor`, `round`,
+  `mod`, statistiques sur entiers, `MOYENNE(L)` = `.stats L`.
+
+Sorties brutes (non versées) : scratchpad de la session, `sonde-grapheur-brut.txt`,
+`sonde-grille-brut.txt`.
+
+### Phase 0 — compléter l'ADR 0049 (À VALIDER par David)
+
+- **Q-P1 — La règle.** (a) « une seule RÉPONSE par question » : la même question reçoit la même
+  réponse partout, calculée au registre ; chaque outil l'habille (le dessin marque les points, la
+  grille écrit `0,5`) ; une question qu'un seul outil pose (longueur d'arc, `NB.SI`) reste à cet
+  outil. (b) « une seule porte » : tout calcul passe par le registre, géométrie et tableur
+  compris. Reco (a).
+- **Q-P2 — La vue Graphe.** (a) zéros, extremums, antécédents, intersections, nombre dérivé,
+  intégrale, asymptotes (oblique comprise) demandés au registre, réponse en points rangés
+  (exacte et approchée) ; le grapheur garde le tracé et choisit lesquels montrer dans la fenêtre ;
+  longueur d'arc et courbure restent au grapheur. (b) même chose, longueur et courbure comprises.
+  Reco (a).
+- **Q-P3 — La grille.** (a) la grille demande au registre la valeur d'une formule, une fois
+  cellules et plages remplacées, et garde ses fonctions de tableur et son affichage (`sin(30°)` →
+  `1/2`, montré `0,5`). (b) la grille reste un calculateur à part, on corrige seulement les
+  degrés et les grands entiers. Reco (a).
+- **Q-P4 — Le découpage.** (a) étape **C10** tout de suite, avant C8c (K8 attend C10) : C10a
+  V189 + V190 (x⁴ − 2x² compris) ; C10b questions du dessin au registre, la vue Graphe passe par
+  lui ; C10c la grille ; puis C8c, puis C9. (b) C8c d'abord (K12 et les tableaux de valeurs
+  l'attendent), puis C10. Reco (a), l'ordre déjà recommandé avant la sonde.
+- **Écarts à inscrire** (hors de ce chantier) : registre sans refus pour `ln(0)`, `sqrt(-1)`,
+  `arcsin(2)`, `tan(π/2)` ; `7 mod -3` → `7dmo-3` ; `.variations |x-2|` refusé ; grapheur |x − 2|
+  (minimum absent, fausse asymptote) ; grille `5 km + 300 m` ; x⁴ − 2x² ajouté à V190.
