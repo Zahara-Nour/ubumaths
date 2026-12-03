@@ -5,26 +5,25 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR « téléphone couché » ouverte._
+_Mis à jour le 2026-12-03, après #3624 (téléphone couché, mergée)._
 
-- **État** : K0 à K5 et #3615 mergées ; téléphone couché écrit et revu, branche
-  `feat/calculatrice-horizontale`, PR ouverte, serveur de la branche sur 5176 pour l'essai de David.
-- **Prochaine action** : CI verte → merger ; puis V178 (petite PR, touche l'atelier) ; puis K6
-  (ou K7 si C4 de `registre-reference` est mergée).
-- **Tranché par David (« je te suis », 2026-12-02)** : essai téléphone groupé avec
-  l'horizontale ; V178 = au-delà de 3 étiquettes d'asymptotes dans la fenêtre, pointillés seuls
-  (étiquette au survol) ; au-delà de 12 zéros/extremums par courbe, pas de marque au repos
-  (aimant et clic gardés).
-- **En attente de David** : l'essai sur le vrai téléphone (lien `pnpm lien`
-  donné), couché et debout, K5 (tracé) compris.
+- **État** : K0 à K5, #3615 et #3624 (téléphone couché) mergées. Aucun worktree ouvert.
+- **Prochaine action** : V178 (petite PR, touche l'atelier ; worktree neuf
+  `ubumaths-wt-calculatrice-v178`), serveur de la branche + `pnpm lien` pour l'essai de David ;
+  puis K6 (ou K7 si C4 de `registre-reference` est mergée).
+- **Tranché par David (« je te suis », 2026-12-02)** : V178 = au-delà de 3 étiquettes
+  d'asymptotes dans la fenêtre, pointillés seuls (étiquette au survol) ; au-delà de 12
+  zéros/extremums par courbe, pas de marque au repos (aimant et clic gardés).
+- **En attente de David** : l'essai sur le vrai téléphone, couché et debout, K5 (tracé)
+  compris ; lien à redonner avec le serveur de V178 (celui de #3624 est arrêté).
 - **Pièges en cours** : la calculatrice ne calcule rien elle-même (D1). `NaturalField` partagé
-  avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium.
+  avec l'Atelier. WebKit de Playwright ne démarre plus (macOS 27.2) : sondes en Chromium ; un
+  toucher de sonde peut tomber sur le bouton « Signaler » du serveur de dev (bas gauche).
   Sonde du panneau : compte admin fictif, `/dashboard/admin/questions/<brouillon « Sonde
 calculatrice K3 »>/preview`. Pour K7 à K9 : C6a (#3619) (`.solve` par morceaux,
-  `INPUT_REFUSED`, `definition.set` / `definition.body`). C6b (#3622) : `p⁻¹(5)` répond avec
-  `context.reciprocals`, `.reciprocal f` rend `reciprocal: { base, on }` + `steps`, code
-  `NOT_BIJECTIVE` (message avec `$…$`) ; `.résoudre` inchangé.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-horizontale` · `feat/calculatrice-horizontale`.
+  `INPUT_REFUSED`, `definition.set` / `definition.body`) ; C6b (#3622) : `p⁻¹(5)` avec
+  `context.reciprocals`, `.reciprocal f` → `reciprocal: { base, on }` + `steps`, `NOT_BIJECTIVE`.
+- **Worktree / branche** : aucun (retiré après le merge de #3624).
 
 ---
 
