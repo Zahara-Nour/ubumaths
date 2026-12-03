@@ -25,9 +25,14 @@ import type { PeriodicSolutionFamily } from '../../solve/types';
 import { mergePeriodicFamilies } from '../../solve/periodic';
 import { isSolverFailure } from '../../solve/types';
 import type { Domain, IntervalSet } from '../../domain/types';
+import type { ZeroInfo } from '../../sign/types';
+import type { AnswerQuantity } from '../web/types';
+import { formatInterval } from '../../domain/format';
 import {
+	isDivision,
 	isEulerConstant,
 	isFunction,
+	isOpposite,
 	isInfinity,
 	isNumber,
 	isPiConstant,
@@ -40,6 +45,9 @@ import { exactValueToShow } from '../../eval/exact-value';
 import {
 	approximateDigitsOf,
 	approximateSolutionsLatex,
+	approximationLatex,
+	approximationNode,
+	approximationText,
 	isWrittenNumber,
 	type ApproximateDigits
 } from '../approximation';
@@ -524,6 +532,134 @@ export function domainWritten(domain: Domain, writing: SolutionWriting): Domain 
 }
 
 /**
+ * Un ensemble d'inéquation dont une borne n'est qu'APPROCHÉE (un zéro `exact:
+ * false` du tableau de signes) : toutes ses bornes finies en valeurs décimales,
+ * `S ≈ ]-1.8794 ; 0.3473[ ∪ …` (V190, C10a-L1). `null` sans borne approchée.
+ */
+export function approximateInequalitySet(
+	domain: Domain,
+	zeros: readonly ZeroInfo[],
+	variable: string | undefined,
+	writing: SolutionWriting = PLAIN_WRITING
+): { latex: string; text: string } | null {
+	if (domain.kind !== 'interval_set') return null;
+	const inexact = new Set(zeros.filter((z) => !z.exact).map((z) => toLatex(z.value)));
+	const bounds = domain.intervals.flatMap((i) => [i.lower.value, i.upper.value]);
+	const points = domain.excludedPoints.map((p) => p.value);
+	if (![...bounds, ...points].some((v) => !isInfinity(v) && inexact.has(toLatex(v)))) return null;
+	let unwritten = false;
+	const decimal = (node: MathNode): MathNode => {
+		if (isInfinity(node)) return node;
+		const digits = approximateDigitsOf(exactValueToShow(node));
+		if (digits === null) {
+			unwritten = true;
+			return node;
+		}
+		return approximationNode(digits);
+	};
+	const written: Domain = {
+		...domain,
+		intervals: domain.intervals.map((i) => ({
+			...i,
+			lower: { ...i.lower, value: decimal(i.lower.value) },
+			upper: { ...i.upper, value: decimal(i.upper.value) }
+		})),
+		excludedPoints: domain.excludedPoints.map((p) => ({ ...p, value: decimal(p.value) }))
+	};
+	if (unwritten) return null;
+	const latex = inequalitySolutionLatex(written, variable, writing);
+	if (latex === null || !latex.startsWith('S = ')) return null;
+	return {
+		latex: `S \\approx ${latex.slice('S = '.length)}`,
+		text: `S ≈ ${formatInterval(written)}`
+	};
+}
+
+/** Les chiffres en indice d'un rang : 12 → `₁₂`. */
+function subscript(rank: number): string {
+	return [...String(rank)].map((digit) => '₀₁₂₃₄₅₆₇₈₉'[Number(digit)]).join('');
+}
+
+/** Une fraction de nombres écrits (`1/2`, `-3`, `-2/3`) : une valeur rationnelle. */
+function isRationalWriting(node: MathNode): boolean {
+	const unsigned = isOpposite(node) ? node.operand : node;
+	if (isNumber(unsigned)) return true;
+	return isDivision(unsigned) && isNumber(unsigned.numerator) && isNumber(unsigned.denominator);
+}
+
+/**
+ * Les solutions RANGÉES, dans l'ordre de la réponse (C10a-N4, demande de la
+ * calculatrice, Q5 : le registre rend la pleine précision, l'outil arrondit) :
+ * `solution1` (`x₁`), `solution2`… — `value` à pleine précision, `text`
+ * l'écriture exacte (`sqrt(2)`) ou les 4 décimales d'une racine approchée,
+ * `exact`, `fraction` pour une valeur rationnelle. `null` sans ensemble fini
+ * de nombres (aucune solution, famille périodique, paramètre, condition).
+ */
+export function solutionQuantities(result: SolveResult): AnswerQuantity[] | null {
+	if (result.status !== 'unique' && result.status !== 'multiple') return null;
+	if (result.solutions.length === 0 || result.periodicSolutions !== undefined) return null;
+	const quantities: AnswerQuantity[] = [];
+	for (const [index, s] of sorted(result.solutions).entries()) {
+		if (s.condition !== undefined) return null;
+		const shown = exactValueToShow(s.value);
+		const value = s.approximate ?? computeNumericValue(shown);
+		if (value === null || !Number.isFinite(value)) return null;
+		const digits = s.exact ? null : approximateDigitsOf(shown);
+		if (!s.exact && digits === null) return null;
+		const text = digits === null ? toCustom(shown) : approximationText(digits);
+		quantities.push({
+			id: `solution${index + 1}`,
+			label: `${result.variable}${subscript(index + 1)}`,
+			value,
+			text,
+			exact: s.exact,
+			...(s.exact && isRationalWriting(shown) && { fraction: text })
+		});
+	}
+	return quantities;
+}
+
+/**
+ * Une solution que le moteur n'a trouvée qu'APPROCHÉE (`exact: false` : degré 3
+ * sans racine simple, degré 4 général). Sa valeur exacte n'existe pas dans le
+ * résultat : la fraction tirée de ses 10 décimales (`-36706743/19531250`) ne
+ * s'écrit jamais comme une valeur exacte (V190, PR C10a, Q-C10a-1 (a)).
+ */
+export function hasApproximateSolution(solutions: readonly Solution[]): boolean {
+	return solutions.some((s) => !s.exact);
+}
+
+/**
+ * L'ensemble écrit en valeurs approchées, toutes précédées d'un seul « ≈ » (règle
+ * du bouton ≈ : 4 décimales) ; une solution exacte au milieu garde son écriture
+ * décimale (`0`). `null` si l'une n'a pas de valeur décimale.
+ */
+function approximateSetDigits(solutions: readonly Solution[]): ApproximateDigits[] | null {
+	const digits: ApproximateDigits[] = [];
+	for (const s of sorted(solutions)) {
+		const approximation = approximateDigitsOf(exactValueToShow(s.value));
+		if (approximation === null) return null;
+		digits.push(approximation);
+	}
+	return digits;
+}
+
+/** `S \approx \left\{ -1.8794 \,;\, 0.3473 \right\}` (au point : la porte écrit la virgule). */
+export function approximateSetLatex(solutions: readonly Solution[]): string | null {
+	const digits = approximateSetDigits(solutions);
+	if (digits === null) return null;
+	const values = digits.map((d) => approximationLatex(d)).join(' \\,;\\, ');
+	return `S \\approx \\left\\{ ${values} \\right\\}`;
+}
+
+/** `S ≈ {-1.8794 ; 0.3473}`, le texte du terminal. */
+export function approximateSetText(solutions: readonly Solution[]): string | null {
+	const digits = approximateSetDigits(solutions);
+	if (digits === null) return null;
+	return `S ≈ {${digits.map((d) => approximationText(d)).join(' ; ')}}`;
+}
+
+/**
  * L'ensemble des solutions en texte du terminal, dans l'ordre et l'écriture
  * du LaTeX (Q2, texte compris — David, 2026-11-04 ; PR 2c) : `S = {3}`,
  * `S = {-2 ; 2}`, `S = {ln(3)}` (sa valeur approchée va au mode décimal),
@@ -533,6 +669,10 @@ export function solutionsSetText(
 	solutions: readonly Solution[],
 	writing: SolutionWriting = PLAIN_WRITING
 ): string {
+	if (hasApproximateSolution(solutions)) {
+		const approximate = approximateSetText(solutions);
+		if (approximate !== null) return approximate;
+	}
 	const ordered = sorted(solutions);
 	const common = commonCondition(ordered);
 	const values = ordered.map(
@@ -550,6 +690,8 @@ export function solutionsSetText(
  * montrer de plus (solutions déjà écrites en nombres, paramètre).
  */
 export function approximateSolutionsText(solutions: readonly Solution[]): string | null {
+	// Déjà écrites en valeurs approchées par `solutionsSetText`
+	if (hasApproximateSolution(solutions)) return null;
 	const values = sorted(solutions).map((s) => exactValueToShow(s.value));
 	if (values.every(isWrittenNumber)) return null;
 	const approximations: ApproximateDigits[] = [];
@@ -597,6 +739,7 @@ export function solutionsLatex(
 			// Une famille qu'on ne sait pas écrire : ne pas la faire passer pour
 			// un nombre fini de solutions
 			if (result.periodicSolutions !== undefined) return null;
+			if (hasApproximateSolution(result.solutions)) return approximateSetLatex(result.solutions);
 			const ordered = sorted(result.solutions);
 			const common = commonCondition(ordered);
 			// Une solution en ln garde ses décimaux (`\ln(0.5)`, S1), qu'elle soit
@@ -638,6 +781,8 @@ export function solutionsApproximationLatex(result: SolveResult): string | null 
 	if (result.status !== 'unique' && result.status !== 'multiple') return null;
 	if (result.solutions.length === 0 || result.periodicSolutions !== undefined) return null;
 	if (periodicLatex(result) !== null) return null;
+	// La réponse est déjà approchée : le bouton redirait la même chose (C10a-L2)
+	if (hasApproximateSolution(result.solutions)) return null;
 
 	// Dans l'ordre et la forme de `solutionsLatex` : la ligne qu'elles accompagnent
 	const values = sorted(result.solutions).map((s) => exactValueToShow(s.value));

@@ -6,7 +6,16 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3634 (C8b), la sonde et la phase 0 de C10._
+_Mis à jour le 2026-12-03, PR C10a ouverte._
+
+- **PR C10a (V189, V190) ouverte**, branche `feat/registre-reference-c10a`, worktree
+  `ubumaths-wt-registre-reference-c10a` (serveur de dev sur 5178). Section « PR C10a » en fin de
+  journal. **À faire au merge** : prévenir « calc » (forme `S ≈ {…}` et `quantities` de
+  `.résoudre`) ; dire à David les listes « Changé sans demande » et « Vus, non touchés » ;
+  inscrire l'écart des valeurs interdites approchées s'il le valide.
+- **Prochaine action après C10a** : **C8a bis** (validé, Q-C10a-2 (a)) : `.stats` dit, par
+  grandeur, si elle est exacte et sa valeur pleine (`83/7`) ; tableau valeur / effectif /
+  fréquence / effectif cumulé (demande de « calc », K11a). Puis C10b, C10c, C8c, C9.
 
 - **C8b (#3634) mergée** : lois au registre, loi retenue dans la mémoire, paramètres valués
   (section « PR C8b »). Pas en prod. **Dit à David** au merge : les listes « Écarts à la phase
@@ -5884,3 +5893,92 @@ Sorties brutes (non versées) : scratchpad de la session, `sonde-grapheur-brut.t
 - **Écarts à inscrire** (hors de ce chantier) : registre sans refus pour `ln(0)`, `sqrt(-1)`,
   `arcsin(2)`, `tan(π/2)` ; `7 mod -3` → `7dmo-3` ; `.variations |x-2|` refusé ; grapheur |x − 2|
   (minimum absent, fausse asymptote) ; grille `5 km + 300 m` ; x⁴ − 2x² ajouté à V190.
+
+## PR C10a — phase 0 (2026-12-03, à valider)
+
+Worktree `ubumaths-wt-registre-reference-c10a`, branche `feat/registre-reference-c10a`. Sonde
+par `executeTyped` et `runInput` (tests jetables supprimés).
+
+### Sonde
+
+- **V189, cause** : les étapes du second degré (`extractQuadraticCoeffsForDisplay`,
+  `solve.command.ts`) écrivent le coefficient c en TEXTE, `1+-3`, puis le relisent : la lecture
+  échoue, l'exception remonte en « Écriture non reconnue ». Le calcul était juste. Tombent :
+  `x^2-4x+1=3`, `x^2+1=3`, `x^2-4x+1=2x+1` (membre de droite non nul). Passent : `= -3`, `= 0`,
+  `x^2=2x+1`. Avec `-q` (sans étapes) tout répond. L'Atelier répond par ses propres étapes.
+- **V190, deux causes** :
+  1. Le solveur marque bien les racines approchées (`exact: false`, 10 décimales), mais l'écriture
+     de la réponse l'ignore : `−1,8793852416` devient la fraction `−36706743/19531250`, écrite
+     comme exacte. Touche tout le degré 3 sans racine simple (`x^3-3x+1=0`, `x^3-3x^2+1=0`), le
+     degré 4 général (`x^4-x-1=0`) et les inéquations (`x^3-3x+1>0`).
+  2. Les équations bicarrées (`x^4 + b x^2 + c = 0`) et `a x^4 + b x^3 + c x^2 = 0` sont résolues
+     en flottants : `x^4-2x^2=0`, `2x^4-4x^2=0`, `x^4-x^2-2=0`, `x^4-2x^2-3=0`, `x^4-3x^2+1=0`
+     sortent en fractions géantes au lieu de `±√2`, `±√3`… Alors que `x^2(x^2-2)=0`,
+     `x^5-2x^3=0`, `x^4-5x^2+4=0` répondent juste.
+- **Justes, non touchés** : `x^3-x`, `x^3-6x^2+11x-6`, `x^3=2`, `x^4+1`, `x^3-3x+2`.
+  `x^3+x-1=0` répond la formule de Cardano (exacte, illisible au lycée) : laissée.
+  `x^5-x-1=0`, `e^x=x+2`, `cos(x)=x` : « Je ne sais pas encore résoudre » (le grapheur, lui,
+  trouve une valeur approchée : C10b).
+
+### Comportements
+
+- **C10a-N1** : `.résoudre x^2-4x+1=3` → `S = {2 − √6 ; 2 + √6}`, avec ses étapes (c = −2).
+  Même chose pour `x^2+1=3` (`±√2`), `x^2-4x+1=2x+1` (`{0 ; 6}`), et dans le registre avec un
+  contexte : `f(x) = 3`, `f(x) = g(x)`.
+- **C10a-N2** : bicarrée exacte. `x^4-2x^2=0` → `S = {−√2 ; 0 ; √2}` ; `x^4-x^2-2=0` →
+  `{−√2 ; √2}` ; `x^4-3x^2+1=0` → quatre racines écrites avec des radicaux (`√((3+√5)/2)` ou
+  une forme plus simple si le moteur la trouve), jamais une fraction géante.
+- **C10a-N3** : une racine que le moteur ne trouve qu'approchée s'écrit avec « ≈ », jamais en
+  fraction : `x^3-3x+1=0` → voir Q-C10a-1.
+- **C10a-L1** : une inéquation dont les bornes sont approchées suit la même règle :
+  `x^3-3x+1>0` → `S ≈ ]−1,8794 ; 0,3473[ ∪ ]1,5321 ; +∞[`.
+- **C10a-L2** : l'Atelier montre déjà un bouton « Valeur approchée » ; quand la réponse est
+  elle-même approchée, le bouton disparaît (il redirait la même chose).
+- **C10a-E1** : rien de neuf en refus. Une équation que le moteur ne sait pas résoudre garde
+  « Je ne sais pas encore résoudre cette équation » (la recherche approchée vient en C10b).
+- **C10a-N4 (demande de « calc », 2026-12-03)** : à côté du texte, `.résoudre` rend ses
+  solutions RANGÉES, dans l'ordre : pour chacune, la valeur exacte quand elle existe, la valeur
+  approchée à pleine précision (nombre JavaScript, comme `quantities`) et un drapeau « exacte ».
+  Respecte Q5 (le registre calcule au plus précis, l'outil arrondit) : la calculatrice écrit
+  `x ≈ −1,879385` sans relire le texte. Les inéquations ne sont pas concernées dans C10a.
+- **Contrat « calc »** : l'écriture `S ≈ {…}` est NOUVELLE dans `answer` de `.résoudre`.
+  `parseStudentDomainPieces` (habillage du collège de la calculatrice) relit `answer` après
+  « S = » : un test vérifiera ce qu'il fait de `S ≈`. La calculatrice s'appuiera sur le champ
+  rangé de C10a-N4 plutôt que sur le texte. À prévenir avant le merge.
+
+### Questions
+
+- **Q-C10a-1 — Écrire des solutions approchées.** Exemple : `x^3-3x+1=0`.
+  (a) `S ≈ {−1,8794 ; 0,3473 ; 1,5321}` : tout l'ensemble précédé de « ≈ », 4 décimales comme
+  le bouton actuel ; une solution exacte au milieu reste écrite telle quelle
+  (`x(x^3-3x+1)=0` → `S ≈ {−1,8794 ; 0 ; 0,3473 ; 1,5321}`).
+  (b) chaque solution marquée à part : `S = {x₁ ≈ −1,8794 ; …}`.
+  (c) refuser (« pas de valeur exacte : utilise le graphique »).
+  Reco (a) : c'est ce qu'écrit un élève, et la calculatrice lit déjà « ≈ » ailleurs.
+- **Q-C10a-2 — Où placer les demandes de « calc » pour K11a** (reçues pendant cette phase 0) :
+  `.stats` dit si chaque grandeur est exacte, avec sa valeur pleine (`83/7`), et range valeur /
+  effectif / fréquence / effectif cumulé. (a) une petite PR **C8a bis**, juste après C10a, avant
+  C10b ; (b) dans C8c, après C10 ; (c) dans C10a. Reco (a) : petit, indépendant, et K11a attend ;
+  C10a reste centrée sur `.résoudre`. V188 reste pour plus tard (K11b), comme demandé.
+
+**Phase 0 de C10a validée le 2026-12-03 (« je te suis ») — NE PAS reposer** : Q-C10a-1 (a)
+`S ≈ {…}` à 4 décimales, solutions rangées à pleine précision à côté (C10a-N4) ; Q-C10a-2 (a)
+PR **C8a bis** (`.stats` : exactitude et valeur pleine par grandeur, tableau valeur / effectif /
+fréquence / effectif cumulé) juste après C10a, avant C10b. V188 reste pour K11b.
+
+### PR C10a — fait (2026-12-03)
+
+- V189 : coefficients des étapes du second degré ajoutés entre parenthèses
+  (`extractQuadraticCoeffsForDisplay`). V190 : bicarrées et `x²(ax² + bx + c)` exactes
+  (`exactQuadraticRoots`, `squareRootsOf`, `quartic.ts`) ; racines `exact: false` écrites
+  `S ≈ {…}` (`solve-latex.ts`), inéquations `S ≈ ]…[` d'après les zéros inexacts du tableau de
+  signes, chemins `dans [a ; b]` compris (revue) ; bouton ≈ retiré quand la réponse est approchée ;
+  solutions rangées `quantities` (`solution1`, `x₁`, pleine précision, `exact`, `fraction`).
+- Vu à l'écran (Playwright, ordi-chrome, port 5178) : `x^3-3x+1=0`, `x^4-2x^2=0`, `x^2-4x+1=3`,
+  `x^3-3x+1>0` justes ; Claude dans Chrome n'ouvrait pas le lien du tailnet.
+- **Changé sans demande (en mieux)** : la réciproque de `x^5-5x^3` LISTE ses trois morceaux
+  (bornes ±√3 exactes), au lieu de les compter ; test mis à jour.
+- **Vus, non touchés, à dire à David** : valeur interdite seulement approchée écrite à 16 chiffres
+  (`.résoudre 1/(x^3-3x+1)>0`, antérieur, même famille que V190 : écart proposé) ;
+  `x^4-sqrt(2)x^2=0` → `√(√2)` au lieu de `⁴√2` (exotique, laissé) ; solutions rangées absentes
+  avec `dans [a ; b]` et pour une inéquation.

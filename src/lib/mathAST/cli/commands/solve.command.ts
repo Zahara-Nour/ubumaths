@@ -29,6 +29,11 @@ import {
 	solutionsApproximationLatex,
 	periodicSolutionsText,
 	inequalitySolutionLatex,
+	approximateInequalitySet,
+	approximateSetLatex,
+	approximateSetText,
+	hasApproximateSolution,
+	solutionQuantities,
 	inequalityThresholdText,
 	logarithmicExactLatex,
 	logarithmicBounds,
@@ -654,10 +659,10 @@ function extractQuadraticCoeffsForDisplay(
 
 		if (degree === 2) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 2);
-			aStr = aStr === '0' ? coeff : `${aStr}+${coeff}`;
+			aStr = aStr === '0' ? coeff : `${aStr}+(${coeff})`;
 		} else if (degree === 1) {
 			const coeff = extractQuadraticCoeff(signedTerm, variable, 1);
-			bStr = bStr === '0' ? coeff : `${bStr}+${coeff}`;
+			bStr = bStr === '0' ? coeff : `${bStr}+(${coeff})`;
 		} else if (getVariables(signedTerm).has(variable)) {
 			// Terme en x de forme non reconnue (`(x^2-3x)`) : le compter dans c
 			// affichait a = 0, b = 0, c = (x^2-3x). Pas d'étapes plutôt que des
@@ -665,11 +670,13 @@ function extractQuadraticCoeffsForDisplay(
 			return null;
 		} else {
 			const termStr = toCustom(signedTerm);
-			cStr = cStr === '0' ? termStr : `${cStr}+${termStr}`;
+			cStr = cStr === '0' ? termStr : `${cStr}+(${termStr})`;
 		}
 	}
 
-	// Simplify coefficient strings
+	// Simplify coefficient strings. Chaque terme ajouté entre parenthèses : `1+-3`
+	// (x² − 4x + 1 = 3) ne se relit pas, l'exception devenait « Écriture non
+	// reconnue » (V189)
 	aStr = toCustom(evalSimplify(parse(aStr).ast!));
 	bStr = toCustom(evalSimplify(parse(bStr).ast!));
 	cStr = toCustom(evalSimplify(parse(cStr).ast!));
@@ -1268,10 +1275,17 @@ export class SolveCommand extends BaseCommand {
 			const latex = solutionsLatex(result, writing);
 			// Leurs valeurs approchées, pour le bouton ≈ de l'atelier
 			const approximateLatex = latex === null ? null : solutionsApproximationLatex(result);
+			// Les solutions rangées, à pleine précision (C10a-N4)
+			const quantities = latex === null ? null : solutionQuantities(result);
 			return this.withHint(
 				latex === null
 					? formatted
-					: { ...formatted, latex, ...(approximateLatex !== null && { approximateLatex }) },
+					: {
+							...formatted,
+							latex,
+							...(approximateLatex !== null && { approximateLatex }),
+							...(quantities !== null && { quantities })
+						},
 				hint
 			);
 		} catch (err) {
@@ -1346,6 +1360,16 @@ export class SolveCommand extends BaseCommand {
 		try {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
+			// Une borne seulement approchée : l'ensemble en valeurs décimales (V190)
+			const approximate = approximateInequalitySet(
+				result.solution,
+				result.signTable?.zeros ?? [],
+				variable,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const latex = inequalitySolutionLatex(result.solution, variable, writing);
 			if (latex === null) return unsolved;
 			// Un seuil en ln (`0.8^n < 0.1`) : `n > ln(0.1)/ln(0.8) ≈ 10.32`, comme le LaTeX
@@ -1383,6 +1407,16 @@ export class SolveCommand extends BaseCommand {
 			const result = solveInequality(inequality, { variable });
 			if (result.status === 'partial') return unsolved;
 			const restricted = intersect(result.solution, domain);
+			// Une borne seulement approchée : en valeurs décimales (V190, revue de C10a)
+			const approximate = approximateInequalitySet(
+				restricted,
+				result.signTable?.zeros ?? [],
+				undefined,
+				writing
+			);
+			if (approximate !== null) {
+				return { success: true, output: approximate.text, latex: approximate.latex };
+			}
 			const set = inequalitySolutionLatex(restricted, undefined, writing);
 			if (set === null) return unsolved;
 			if (isEmpty(restricted)) {
@@ -1605,6 +1639,13 @@ export class SolveCommand extends BaseCommand {
 				output: '',
 				error: { code: EQUATION_UNSOLVED, message: EQUATION_UNSOLVED_MESSAGE }
 			};
+		}
+		// Un zéro seulement approché : l'ensemble en valeurs décimales, comme sans
+		// `dans` (V190, revue de la PR C10a)
+		if (degreeDomain === null && hasApproximateSolution(zeros)) {
+			const latex = approximateSetLatex(zeros);
+			const text = approximateSetText(zeros);
+			if (latex !== null && text !== null) return { success: true, output: text, latex };
 		}
 		const values = [...zeros]
 			.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0))

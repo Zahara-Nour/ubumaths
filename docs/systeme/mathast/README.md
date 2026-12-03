@@ -2031,9 +2031,17 @@ Doublons qui restent, chacun pour un autre besoin :
 - Cubique à trois racines réelles irrationnelles (`handleCubicThreeReal`, `x^3-3x+1=0`) et
   quartique résolue en flottants (`numericToSymbolic`, `quartic.ts`, `x^4-x-3=0`) : les
   racines sont des flottants arrondis à 10 décimales, marqués `exact: false` depuis L27
-  (2026-11-01), mais `canonicalForm` les écrit en fraction décimale géante
-  (`-\dfrac{36706743}{19531250}`) au lieu de la forme trigonométrique exacte (relevé le
-  2026-11-01, non corrigé).
+  (2026-11-01) ; `canonicalForm` en fait une fraction décimale (`-36706743/19531250`).
+  **Écriture corrigée le 2026-12-03 (V190, PR C10a de `registre-reference`)** : `.solve` lit
+  `exact: false` et répond `S ≈ {−1,8794 ; 0,3473 ; 1,5321}` (4 décimales, un seul « ≈ » ;
+  `hasApproximateSolution`, `cli/commands/solve-latex.ts`), une inéquation `S ≈ ]…[` d'après les
+  zéros inexacts du tableau de signes (`approximateInequalitySet`). La forme trigonométrique
+  exacte n'est toujours pas écrite. Les **bicarrées** (`x^4-2x^2=0`) et `x²(ax²+bx+c)` ne passent
+  plus par les flottants : u exactes par `quadraticSolver`, puis ±√u (`exactQuadraticRoots`,
+  `squareRootsOf`, `quartic.ts`) → `S = {−√2 ; 0 ; √2}`.
+- `.solve` rend ses solutions **rangées** (`quantities`, C10a-N4 : `solution1`…, `x₁`, valeur
+  à pleine précision, `text`, `exact`, `fraction` si rationnelle ; `solutionQuantities`), pour la
+  calculatrice. Pas pour une inéquation, ni avec `dans [a ; b]`.
 - Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
   `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
   `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`
