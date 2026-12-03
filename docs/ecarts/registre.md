@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E97
+Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E98
 
 ## Écarts
 
@@ -415,3 +415,4 @@ Derniers numéros : V180 · L143 · M60 · C44 · D46 · T38 · E97
 - V178 · bug visible · grapheur · sur une courbe dense, les marques de l'analyse couvrent les courbes : six étiquettes d'asymptotes sur tan x entre −10 et 10, des dizaines de zéros et d'extremums marqués sur x sin x entre −100 et 100 ou sin(1/x) ; NumWorks n'en montre aucune (banc /dev/banc-trace, K5 de la calculatrice) · preuve : à la main · en attente de David (plafonner les marques ?)
 - V179 · bug visible · Atelier (fonctions « sur ») · une image hors de l'ensemble de définition choisi n'est pas refusée quand l'argument porte des parenthèses ou vient du champ de maths : avec f(x) = x^2 sur [0;+∞[, f(sqrt(9)) sur [0;2], f(p(-3)) et f\left(-1\right) calculent, alors que f(-1) est refusé (la lecture par motif ne juge que f(…) sans parenthèse dedans ; à juger dans l'arbre de la ligne ; vu à la revue de la PR C6a, #3619, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
 - V180 · bug visible · Atelier (fonctions par morceaux) · « .domaine k » quand k cite une fonction par morceaux (k(x) = g(x) + 1) répond « Je n'ai pas su lire cette expression », là où le refus clair des morceaux est attendu (vu à la revue de la PR C6a, #3619, 2026-12-02, chantier registre-reference ; antérieur) · preuve : à la main · à faire
+- E98 · vérification à l'écran · carnet (parents) · toucher « Confirmer mon adresse » sur /carnet/confirmer/[token] avant le chargement du JavaScript renvoie « 403 Requête refusée : origine illisible » : la page porte <meta name="referrer" content="no-referrer">, le formulaire envoyé à l'ancienne part donc avec Origin: null, que refuse csrfHandle ; un parent sur un téléphone lent tombe sur une page d'erreur. Prouvé le 2026-12-03 (Chromium, JavaScript coupé : Origin null → 403 ; JavaScript actif → 200) ; trouvé par la nuit du 2026-12-03 (carnet.spec.ts, #2731, ordi-chrome, sous charge). Même balise sur /auth/register/invitation/[token] et /carnet/[token] : à vérifier pour leurs formulaires · preuve : à la main · à faire
