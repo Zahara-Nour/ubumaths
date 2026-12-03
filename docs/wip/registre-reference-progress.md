@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-03, après #3630 (C7b bis)._
   ce chantier, dits à David** : **V183** (`A(1 ; 2)` dans le champ de maths), **V184** (un angle
   ajouté à un nombre dans une commande).
 - **Phase 0 de C8 ÉCRITE le 2026-12-03, EN ATTENTE DE DAVID** (section « PR C8 — phase 0 » en
-  fin de journal, cinq questions Q-C8-1 à Q-C8-5 ; worktree `ubumaths-wt-registre-reference-c8`,
+  fin de journal, six questions Q-C8-1 à Q-C8-6 ; worktree `ubumaths-wt-registre-reference-c8`,
   branche `feat/registre-reference-c8`, rien de codé). Ancienne ligne :
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
@@ -5625,6 +5625,14 @@ forme attendue, et sans « Erreur: » devant les refus d'effectifs.
   (pas dans la grille) ; (c) plus tard, avec la PR « Suites » de la calculatrice. Reco : (a).
 - **Q-C8-5 — découpage.** (a) trois PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler`
   et les commandes de données ; (b) une seule. Reco : (a).
+
+- **Q-C8-6 — une réponse rangée, demandée par « calc » (message du 2026-12-03).** La
+  calculatrice copie une valeur dans le champ réponse d'une question (sa décision 7) : il lui
+  faut chaque grandeur à part (`P(X ⩽ 4)` : valeur exacte s'il y en a une, valeur approchée),
+  et les lignes d'un tableau en données, pas un texte à redécouper. (a) le registre rend, À
+  CÔTÉ du texte inchangé, les grandeurs rangées pour `.stats`, `.ajustement`, les lois et
+  `.tabuler` ; (b) texte seul dans C8, le rangement dans une PR à part quand la calculatrice
+  y arrive (K11). Reco : (a), tant que le calcul est ouvert.
 
 **Tests (rouges d'abord)** : la table de la sonde rejouée sur l'Atelier (identique) et sur le
 registre avec contexte ; `binomiale.test.ts`, `tabuler.test.ts`, `simulation-golden.test.ts`,
