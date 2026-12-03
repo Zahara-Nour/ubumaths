@@ -11,8 +11,8 @@ _Mis à jour le 2026-12-03, phase 0 de K8 écrite._
   en bas du journal. Écarts V189 et V190 (`.résoudre`) inscrits.
 - **Prochaine action** : Q-K8-2 tranchée (b) : une seule porte, le registre (§ « Q-K8-2
   tranchée » en bas). K8 attend que le registre réponde aux questions du dessin (travail de
-  `registre-reference`, étape C10 proposée, après C8c, à valider par David). Restent Q-K8-1, 3, 4, 5.
-- **C8 de `registre-reference`** : C8a mergée (#3633, forme des champs : § « Message de `registre-reference` : C8a » en bas) ; réponse RANGÉE à côté du texte pour
+  `registre-reference` : sonde validée par David, puis phase 0 qui complète l'ADR 0049 ; § « C8b mergée » en bas). Restent Q-K8-1, 3, 4, 5.
+- **C8 de `registre-reference`** : C8a (#3633) et C8b (#3634, lois) mergées, forme des champs aux § « Message de `registre-reference` » en bas ; réponse RANGÉE à côté du texte pour
   `.stats`, `.ajustement`, les lois, `.tabuler` ; trois PR C8a / C8b / C8c → K11, K12 et les
   tableaux de valeurs les attendent.
 - **En attente de David** : Q-K8-1, 3, 4, 5 ; phase 0 « registre pour le dessin » (avec `registre-reference`).
@@ -1228,3 +1228,20 @@ Conséquences :
   (fin de la mémoire du registre) ; d'abord V189 et V190, puis un complément de l'ADR 0049 pour
   la place de l'analyse du grapheur. C8b en cours (4 défauts de revue). Elle redira la place de
   C10 une fois tranchée.
+
+### Message de `registre-reference` : C8b mergée (#3634, 2026-12-03) — pour K12, et la porte unique
+
+- Commandes de loi (`.binomiale`, `.geometrique`, `.uniforme`, `.exponentielle`, `.normale`) :
+  `output` (phrase puis lignes du dessin), `chart` (scène du bloc ```loi), `law`
+  (`{ variable, head, sentence }`), `quantities` (E, V, σ et chaque probabilité). Le `value`
+  d'une grandeur = valeur MONTRÉE (arrondie si `exact` est faux) ; `fraction` quand le dessin
+  l'écrit.
+- Le registre ne retient pas la loi : pour que `P(X ⩽ 3)` seul réponde, `calculs.ts` appelle
+  `memory.rememberLaw(result.law.variable, result.law.head)` ; le contexte la relit par `lawOf`.
+- Paramètres valués comptés (`m`, `2a`, `f(3)`, `1-0,7`) ; paramètre seulement approché
+  (`sqrt(2)`, `ln(2)/5`) refusé, la phrase donne la valeur approchée à taper.
+- **Porte unique** : David a validé une **sonde d'abord, sans code** (ce que calculent la vue
+  Graphe et la grille, chaque cas où elles répondent autrement que le registre), puis une phase 0
+  qui complète l'ADR 0049. Règle recommandée par `registre-reference` : « une seule RÉPONSE par
+  question », pas « une seule porte » (la géométrie reste un calculateur à part, la grille décidée
+  d'après la sonde). K8 attend la suite.
