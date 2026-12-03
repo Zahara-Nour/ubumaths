@@ -37,14 +37,10 @@ import {
 } from './names';
 import {
 	astOf,
-	parseDefinition,
-	pointCoordinatesOf,
 	readingMode,
 	readNumber,
 	readListValue,
-	referencesOf,
 	variablesOf,
-	individualEntries,
 	latexUnitsWithPi,
 	mixedNotationMessage,
 	withLatexFunctionNames
@@ -53,12 +49,7 @@ import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
 import { calculationContextOf, expressionOf } from './engine';
 import { solvePiecewiseEquation } from './piecewise-solve';
 import { piecewiseEquationOf } from '#lib/mathAST/cli/core/piecewise-solve.ts';
-import {
-	intervalDomainOf,
-	ONLY_FUNCTIONS,
-	outsideIntervalMessage,
-	splitInterval
-} from './interval';
+import { intervalDomainOf, ONLY_FUNCTIONS, outsideIntervalMessage } from './interval';
 import { containsValue } from '#lib/mathAST/domain/algebra.ts';
 import { formatInterval } from '#lib/mathAST/domain/format.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
@@ -79,52 +70,16 @@ import {
 	plain
 } from './commands';
 import { renderResult } from './render';
-import {
-	POINT_TWO,
-	POINT_UNIT,
-	citesXOrY,
-	figureCitedMessage,
-	hasRelation,
-	looksLikePoint,
-	splitCoordinates
-} from './geometry';
+import { figureCitedMessage, looksLikePoint, splitCoordinates } from './geometry';
 import { DEV_HELP_ARGUMENT, studentHelpText } from './help';
 import { frequencyCommand, samplesCommand, simulateCommand } from './simulate';
 import { tabulateCommand } from './tabulate';
 import { surveyCommand } from './survey';
 import { gridFunctionCalledIn, gridFunctionInCalcul } from './grid-functions';
-import {
-	citesMeasure,
-	measureCallNames,
-	measuredText,
-	pairNames,
-	withoutMeasureCalls
-} from './measures';
+import { citesMeasure, withoutMeasureCalls } from './measures';
 import { evaluate } from '#lib/mathAST/eval/index.ts';
 import { format as formatUnit } from '#lib/mathAST/units/index.ts';
-import {
-	bareLineShortcut,
-	constructionWordIn,
-	laterWordIn,
-	laterWordMessage,
-	readConstruction,
-	type ReadOutcome
-} from './construction-read';
-import { objectKindOf, partsOf, specOfCall } from './construction-spec';
-import {
-	circleEquation,
-	approximatePoint,
-	constructionFromText,
-	constructionLatex,
-	constructionOf,
-	isConstruction,
-	kindsOf,
-	lineEquation,
-	nodeOf,
-	plainLatex,
-	segmentLength,
-	type BuiltOutcome
-} from './construction';
+import { constructionWordIn, laterWordIn, laterWordMessage } from './construction-read';
 import {
 	ANGLE_POWER_MESSAGE,
 	DEGREE_POWER,
@@ -163,7 +118,6 @@ import {
 import {
 	definedKindOf,
 	derivativeDefinitionRefusal,
-	KIND_NAMES,
 	planDefinition,
 	storeDefinition,
 	storeFirstTerm
@@ -186,6 +140,19 @@ import {
 	withContextArgument
 } from '#lib/mathAST/cli/core/context-arguments.ts';
 import { listCitedRefusal } from '#lib/mathAST/cli/core/context-lists.ts';
+import {
+	bracketedListRefusal,
+	constructionAnswer,
+	figureAnswer,
+	kindKeptMessage,
+	measuredArgument,
+	measuredLine,
+	pointNotationRefusal,
+	storeCurve,
+	storePoint,
+	type FigureAnswer,
+	type FigureDesk
+} from '#lib/object-memory/figure-line.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
 import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
@@ -554,340 +521,45 @@ function isSemicolonList(input: string): boolean {
 }
 
 function kindKeptRefusal(name: string, kind: ObjectKind): CalcResult {
-	return { kind: 'refus', message: `« ${name} » est déjà ${KIND_NAMES[kind]}.` };
+	return { kind: 'refus', message: kindKeptMessage(name, kind) };
+}
+/** L'outil devant la figure (`figure-line.ts`) : l'Atelier range, sa mémoire calcule la géométrie. */
+function figureDeskOf(session: CalcSession): FigureDesk {
+	return {
+		holder: session.atelier,
+		memory: session.atelier.memory,
+		calculate: (text, provenance) => {
+			const line = computeInput(session, text, provenance);
+			if (line.kind === 'calcul') {
+				return {
+					ok: true,
+					text: line.output,
+					...(line.latex !== undefined && { latex: line.latex })
+				};
+			}
+			return { ok: false, message: line.kind === 'refus' ? line.message : null };
+		}
+	};
+}
+
+/** La réponse de la figure, habillée en ligne de Calcul (« Garder » d'une construction). */
+function figureResult(answer: FigureAnswer): CalcResult {
+	if (answer.reads === 'refusal') return { kind: 'refus', message: answer.message };
+	if (answer.reads === 'defined') {
+		return { kind: 'definition', name: answer.name, object: answer.object };
+	}
+	return {
+		kind: 'calcul',
+		input: answer.input,
+		output: answer.output,
+		...(answer.latex !== undefined && { latex: answer.latex }),
+		...(answer.keep !== undefined && { construction: answer.keep })
+	};
 }
 
 // =============================================================================
 // Géométrie (v2, lot 1) : points et courbes
 // =============================================================================
-
-/**
- * `d : y = 3x − 2` : un nom, « : » (`\colon` en LaTeX), puis le reste — qui
- * n'est une courbe que s'il porte une relation (`a : b` reste la division, C15).
- */
-const CURVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?)\s*(?::|\\colon)\s*(.+)$/s;
-
-/**
- * Créer — ou redéfinir — une courbe tapée dans Calcul (C1-C15), ou `null` si la
- * saisie n'en a pas la forme (elle suit alors le chemin d'un calcul).
- *
- * ⚠️ Un refus de forme (C8-C11) ne crée rien : l'élève corrige sa ligne.
- */
-function defineCurve(
-	session: CalcSession,
-	input: string,
-	provenance: Provenance
-): CalcResult | null {
-	const match = CURVE_DEFINITION.exec(input);
-	if (match === null) return null;
-	const [, name, typedBody] = match;
-	const body = typedBody.trim();
-	if (!hasRelation(body)) return null;
-	const { atelier } = session;
-	const existing = atelier.get(name);
-	const cites = equationCitesXOrY(atelier, body);
-	if (existing !== undefined && existing.kind !== 'curve') {
-		// `a : b = 2` avec deux valeurs reste une comparaison (C15) ; `d : y = 3x`
-		// sur une valeur d ne la change pas en courbe (C12, V62)
-		return cites ? kindKeptRefusal(name, existing.kind) : null;
-	}
-	// `x : 2 = 4` : un nom réservé, sans x ni y — un calcul, comme avant la géométrie
-	if (!cites && validateName(name, []) === 'reserved') return null;
-	const rejection = validateName(
-		name,
-		atelier.names.filter((n) => n !== name)
-	);
-	if (rejection !== null) {
-		return { kind: 'refus', message: nameRejectionMessage(rejection, name) };
-	}
-	// Une courbe ne se restreint pas (seule une fonction se définit sur un intervalle)
-	if (splitInterval(body, readingMode(provenance)).written !== null) {
-		return { kind: 'refus', message: ONLY_FUNCTIONS };
-	}
-	const read = parseDefinition('curve', body, provenance, atelier.functionNames);
-	if (read.error !== undefined) return { kind: 'refus', message: read.error };
-	const done =
-		existing === undefined
-			? atelier.create({ kind: 'curve', name, definition: body }, provenance)
-			: atelier.update(name, body, provenance);
-	if (!done.ok) return { kind: 'refus', message: done.message };
-	return { kind: 'definition', name, object: atelier.get(name) ?? done.object };
-}
-
-/**
- * Le corps cite-t-il x ou y ? Lu sur l'ARBRE quand il se lit (`2xy`, `axy`),
- * sinon dans le texte (`y = 2x = 3`, que le parseur maison lit d'ailleurs).
- */
-function equationCitesXOrY(atelier: Atelier, body: string): boolean {
-	const ast = astOf(body, 'text', atelier.functionNames);
-	if (ast === null) return citesXOrY(body);
-	const variables = variablesOf(ast, atelier.functionNames);
-	return variables.has('x') || variables.has('y');
-}
-
-/**
- * Créer — ou redéfinir — un point tapé dans Calcul : `A = (1 ; 2)` (G3, P1-P8).
- *
- * Les refus de forme (P6, P7) et l'unité (P8) ne créent rien ; une coordonnée
- * illisible crée le point en erreur, comme toute définition (§2 E1).
- */
-function definePoint(
-	session: CalcSession,
-	name: string,
-	typedBody: string,
-	provenance: Provenance
-): CalcResult {
-	const { atelier } = session;
-	const body = typedBody.trim();
-	const existing = atelier.get(name);
-	if (existing !== undefined && existing.kind !== 'point') {
-		return kindKeptRefusal(name, existing.kind);
-	}
-	const split = splitCoordinates(body);
-	if (!split.ok) {
-		// P7 : trois nombres entre parenthèses, c'est peut-être une liste mal écrite
-		const list = bracketedListRefusal(name, body);
-		const message =
-			split.message === POINT_TWO && list !== null ? `${POINT_TWO} ${list}` : split.message;
-		return { kind: 'refus', message };
-	}
-	// Une coordonnée qui mesure le point lui-même (`A = (AM ; 0)`) : circulaire (revue de la PR 2)
-	const selfMeasured = split.coordinates.some(
-		(c) =>
-			measureCallNames(c, provenance).includes(name) ||
-			pairNames(c, provenance, (n) => n === name || atelier.get(n)?.kind === 'point').includes(name)
-	);
-	if (selfMeasured) {
-		return {
-			kind: 'refus',
-			message: `« ${name} » ne peut pas se mesurer à partir de lui-même : une coordonnée de ${name} cite ${name}.`
-		};
-	}
-	if (parseDefinition('point', body, provenance, atelier.functionNames).error === POINT_UNIT) {
-		return { kind: 'refus', message: POINT_UNIT };
-	}
-	if (existing === undefined) {
-		const rejection = validateName(name, atelier.names);
-		if (rejection !== null) {
-			return { kind: 'refus', message: nameRejectionMessage(rejection, name) };
-		}
-	}
-	const done =
-		existing === undefined
-			? atelier.create({ kind: 'point', name, definition: body }, provenance)
-			: atelier.update(name, body, provenance);
-	if (!done.ok) return { kind: 'refus', message: done.message };
-	return { kind: 'definition', name, object: atelier.get(name) ?? done.object };
-}
-
-/** `I = milieu(A, B)` : un nom, « = », puis la construction. */
-// Tout mot avant « = » : un nom hors forme (`m2`) est refusé COMME nom, pas lu en calcul (revue)
-const NAMED_CONSTRUCTION = /^\s*([A-Za-z][A-Za-z0-9_]*)\s*=(?!=)\s*([\s\S]+)$/;
-
-/**
- * Une ligne de construction (géométrie, lot 2 : L2, L3) — nommée, elle crée ou
- * redéfinit l'objet ; tapée seule, c'est un calcul. `null` : ce n'en est pas
- * une, la ligne suit le chemin d'un calcul.
- */
-function constructionLine(
-	session: CalcSession,
-	input: string,
-	provenance: Provenance
-): CalcResult | null {
-	const { atelier } = session;
-	const named = NAMED_CONSTRUCTION.exec(input);
-	if (named !== null) {
-		const [, name, body] = named;
-		const read = readConstruction(body, provenance);
-		if (read === null || !countsAsConstruction(atelier, read, body, name)) return null;
-		return defineConstruction(session, name, body.trim(), provenance, read);
-	}
-	const read = readConstruction(input, provenance);
-	if (read === null || !countsAsConstruction(atelier, read, input)) return null;
-	return builtLine(session, null, constructionFromText(atelier.memory, input, provenance), {
-		definition: input.trim(),
-		provenance
-	});
-}
-
-/**
- * Est-ce bien une construction ? Deux écritures ont un autre sens :
- * - `(ab)` est un PRODUIT, sauf entre deux points de l'atelier (L4 : la
- *   lecture ne change pas ailleurs) — ou pour redéfinir une construction ;
- * - une fonction de la grille (`médiane(L)`) a son propre refus.
- */
-function countsAsConstruction(
-	atelier: Atelier,
-	read: ReadOutcome,
-	text: string,
-	target?: string
-): boolean {
-	if (gridFunctionCalledIn(text) !== null) return false;
-	if (!read.ok) return true;
-	const pair = bareLineShortcut(read.call);
-	if (pair === null) return true;
-	const existing = target === undefined ? undefined : atelier.get(target);
-	if (existing !== undefined && existing.kind === 'curve' && isConstruction(existing)) return true;
-	// Décision de David (2026-10-18, option a) : le TYPE de A et B tranche. Deux
-	// valeurs : le produit, comme avant ; un nom encore absent : la construction
-	// attend (D9) et le type tranchera à l'arrivée (`#shortcutKinds`) ; un point
-	// et une valeur : la construction refuse, avec la raison
-	const kinds = pair.map((name) => atelier.get(name)?.kind);
-	if (kinds.every((kind) => kind === 'value')) return false;
-	return kinds.every((kind) => kind === undefined || kind === 'point' || kind === 'value');
-}
-
-/** Créer — ou redéfinir — une construction nommée (L2, L8). Un refus ne crée rien. */
-function defineConstruction(
-	session: CalcSession,
-	name: string,
-	body: string,
-	provenance: Provenance,
-	read: ReadOutcome
-): CalcResult {
-	const { atelier } = session;
-	// Le nom d'abord : `m2 = milieu(A, B)` doit dire ce qui ne va pas dans `m2`
-	const existing = atelier.get(name);
-	if (existing === undefined) {
-		const rejection = validateName(name, atelier.names);
-		if (rejection !== null) {
-			return { kind: 'refus', message: nameRejectionMessage(rejection, name) };
-		}
-	}
-	if (!read.ok) return { kind: 'refus', message: read.message };
-	const typed = specOfCall(read.call, kindsOf(atelier.memory));
-	if (!typed.ok) return { kind: 'refus', message: typed.message };
-	const kind = objectKindOf(typed.spec);
-	if (existing !== undefined && existing.kind !== kind) return kindKeptRefusal(name, existing.kind);
-	// L8 : une construction circulaire est refusée
-	const { names, scalars } = partsOf(typed.spec);
-	const cited = new Set([
-		...names,
-		...scalars.flatMap((scalar) =>
-			referencesOf(scalar, 'text', atelier.functionNames).map((r) => r.name)
-		)
-	]);
-	if (cited.has(name)) {
-		return {
-			kind: 'refus',
-			message: `« ${name} » ne peut pas se construire à partir de lui-même.`
-		};
-	}
-	if (existing !== undefined) {
-		const dependents = atelier.removalOf(name);
-		const loop = [...cited].find((c) => dependents.includes(c));
-		if (loop !== undefined) {
-			return {
-				kind: 'refus',
-				message: `Construction circulaire : « ${loop} » dépend déjà de « ${name} ».`
-			};
-		}
-	}
-	const shape = parseDefinition(kind, body, provenance, atelier.functionNames).error;
-	if (shape !== undefined) return { kind: 'refus', message: shape };
-	// PR 3 (L5) : plusieurs points sans k, une infinité de points communs, un couple
-	// pas encore coupé — rien n'est créé, la réponse dit quoi écrire (une ATTENTE,
-	// elle, crée l'objet)
-	const trial = constructionFromText(atelier.memory, body, provenance);
-	if (
-		!trial.ok &&
-		(trial.reason === 'ambiguous' || trial.reason === 'infinite' || trial.reason === 'unsupported')
-	) {
-		return { kind: 'refus', message: trial.message };
-	}
-	const done =
-		existing === undefined
-			? atelier.create({ kind, name, definition: body }, provenance)
-			: atelier.update(name, body, provenance);
-	if (!done.ok) return { kind: 'refus', message: done.message };
-	return { kind: 'definition', name, object: atelier.get(name) ?? done.object };
-}
-
-/** Un nombre de la figure, écrit comme une ligne de Calcul l'écrirait (exact d'abord). */
-function shownNumber(
-	session: CalcSession,
-	node: MathNode
-): { readonly text: string; readonly latex: string } {
-	const line = computeInput(session, toCustom(node), 'text');
-	if (line.kind === 'calcul') return { text: line.output, latex: line.latex ?? line.output };
-	return { text: toCustom(node), latex: plainLatex(node) };
-}
-
-/** Une équation en texte : `y=2x+1`, les fractions entre parenthèses (`(1/2)x`). */
-function equationText(node: MathNode): string {
-	return toCustom(node).replace(/\{([^{}]*)\}/g, '($1)');
-}
-
-/**
- * Ce que répond une construction (L2) : ses coordonnées, son équation réduite,
- * sa longueur. `name` : l'objet nommé (`d : y=2x+1`), sinon la construction
- * tapée seule (`(AB) : y=2x+1`), que « Garder » peut nommer.
- */
-function builtLine(
-	session: CalcSession,
-	name: string | null,
-	outcome: BuiltOutcome,
-	typed: { readonly definition: string; readonly provenance: Provenance } | null
-): CalcResult {
-	if (!outcome.ok) return { kind: 'refus', message: outcome.message };
-	const { built, call } = outcome;
-	const label = name ?? call.text;
-	const labelLatex = name === null ? constructionLatex(call) : latexName(name);
-	const keep =
-		typed === null
-			? {}
-			: {
-					construction: {
-						kind: built.shape === 'point' ? ('point' as const) : ('curve' as const),
-						...typed
-					}
-				};
-	if (built.shape === 'point') {
-		// PR 3 : une coordonnée seulement approchée (conique, fonction sans racine
-		// exacte, angle non remarquable) se dit « ≈ », 4 décimales — jamais en fraction
-		const approximate = approximatePoint(built.at);
-		if (approximate !== null) {
-			const prefix = name === null ? '' : `${name} `;
-			return {
-				kind: 'calcul',
-				input: label,
-				output: `${prefix}≈ (${approximate.text})`,
-				latex: `${name === null ? '' : latexName(name)}\\approx\\left(${approximate.latex}\\right)`,
-				...keep
-			};
-		}
-		const [x, y] = [built.at.x, built.at.y].map((v) => shownNumber(session, nodeOf(v)));
-		return {
-			kind: 'calcul',
-			input: label,
-			output: `${name ?? ''}(${x.text} ; ${y.text})`,
-			latex: `${name === null ? '' : latexName(name)}\\left(${x.latex};${y.latex}\\right)`,
-			...keep
-		};
-	}
-	if (built.shape === 'segment') {
-		const length = shownNumber(session, nodeOf(segmentLength(built.from, built.to)));
-		return {
-			kind: 'calcul',
-			input: label,
-			output: `${label} : segment de longueur ${length.text}`,
-			latex: `${labelLatex} : \\text{segment de longueur } ${length.latex}`,
-			...keep
-		};
-	}
-	const equation =
-		built.shape === 'circle'
-			? circleEquation(built.center, built.radius)
-			: lineEquation(built.from, built.to);
-	const ray = built.shape === 'ray';
-	return {
-		kind: 'calcul',
-		input: label,
-		output: `${label} : ${ray ? 'demi-droite portée par ' : ''}${equationText(equation)}`,
-		latex: `${labelLatex} : ${ray ? '\\text{demi-droite portée par } ' : ''}${plainLatex(equation)}`,
-		...keep
-	};
-}
 
 /** x écrit comme une lettre seule (pas celui de `max`). */
 const CITES_X = /(?<![A-Za-z\\])x(?![A-Za-z])/;
@@ -907,80 +579,6 @@ function reservedYDefinition(atelier: Atelier, typedBody: string): string {
 		return `Pour une fonction, écris ${nextName('function', atelier.names)}(x) = ${body} ; ${asCurve}`;
 	}
 	return `« y » est réservé aux équations. Pour une valeur, choisis une autre lettre : ${nextName('value', atelier.names)} = ${body} ; ${asCurve}`;
-}
-
-/** `A(1 ; 2)` : la notation des manuels, qui n'est pas acceptée au lot 1 (G3, P5). */
-const POINT_CALL = /^\s*([A-Za-z](?:_\d+)?)\s*\(([^()]*;[^()]*)\)\s*$/;
-
-function pointCallRefusal(atelier: Atelier, input: string): string | null {
-	const match = POINT_CALL.exec(input);
-	if (match === null) return null;
-	const called = atelier.get(match[1]);
-	if (called?.kind === 'function' || called?.kind === 'sequence') return null;
-	return `Pour définir un point, écris ${match[1]} = (${match[2].trim()}).`;
-}
-
-/**
- * Une ligne qui nomme un point ou une courbe : `A` répond `A(1 ; 2)` (P4), `d`
- * répond son équation ; un calcul qui en cite un est refusé (P9). `null` sinon.
- */
-function figureLine(session: CalcSession, input: string): CalcResult | null {
-	const { atelier } = session;
-	const object = atelier.get(input.trim());
-	if (object !== undefined && (object.kind === 'point' || object.kind === 'curve')) {
-		if (object.status !== 'ok') {
-			return {
-				kind: 'refus',
-				message: object.message ?? `« ${object.name} » n’a pas encore de définition.`
-			};
-		}
-		if (isConstruction(object)) {
-			return builtLine(session, object.name, constructionOf(atelier.memory, object.name), null);
-		}
-		return object.kind === 'point' ? pointLine(session, object) : curveLine(atelier, object);
-	}
-	const ast = astOf(input, 'text', atelier.functionNames);
-	if (ast === null) return null;
-	const cited = figureCitedMessage(atelier.objects, variablesOf(ast, atelier.functionNames));
-	return cited === null ? null : { kind: 'refus', message: cited };
-}
-
-/** `A(1 ; 2)` : chaque coordonnée calculée comme une ligne de Calcul, exacte d'abord (P3). */
-function pointLine(session: CalcSession, point: AtelierObject): CalcResult {
-	const shown = (pointCoordinatesOf(point.definition) ?? []).map((coordinate) =>
-		computeInput(session, coordinate, 'text')
-	);
-	const [x, y] = shown;
-	if (x?.kind !== 'calcul' || y?.kind !== 'calcul') {
-		const failed = shown.find((line) => line.kind === 'refus');
-		return {
-			kind: 'refus',
-			message:
-				failed?.kind === 'refus'
-					? failed.message
-					: `Les coordonnées de « ${point.name} » ne se calculent pas.`
-		};
-	}
-	return {
-		kind: 'calcul',
-		input: point.name,
-		output: `${point.name}(${x.output} ; ${y.output})`,
-		...(x.latex !== undefined &&
-			y.latex !== undefined && {
-				latex: `${latexName(point.name)}\\left(${x.latex};${y.latex}\\right)`
-			})
-	};
-}
-
-/** `d : y = 3x − 2` : l'équation telle qu'écrite (C7), jamais réécrite. */
-function curveLine(atelier: Atelier, curve: AtelierObject): CalcResult {
-	const ast = astOf(curve.definition, curve.provenance, atelier.functionNames);
-	return {
-		kind: 'calcul',
-		input: curve.name,
-		output: `${curve.name} : ${curve.definition}`,
-		...(ast !== null && { latex: `${latexName(curve.name)} : ${toLatex(ast)}` })
-	};
 }
 
 /**
@@ -1011,18 +609,6 @@ function commaListRefusal(name: string, body: string): string | null {
 	return corrected
 		? `Pour séparer des valeurs, utilise « ; » : ${name} = ${entries.join(' ; ')}`
 		: null;
-}
-
-/**
- * `L = (1 ; 2 ; 3)` : trois valeurs ou plus entre parenthèses, c'est une liste
- * mal écrite, pas un couple — on montre la forme qui la crée.
- */
-function bracketedListRefusal(name: string, body: string): string | null {
-	const inner = /^\s*\((.*)\)\s*$/s.exec(body);
-	if (inner === null) return null;
-	const read = individualEntries(inner[1], false);
-	if (!('entries' in read) || read.entries.length < 3) return null;
-	return `Pour créer une liste, écris les valeurs sans parenthèses : ${name} = ${read.entries.join(' ; ')}`;
 }
 
 /**
@@ -1648,7 +1234,21 @@ function runEngineCommand(
 	// des noms par leurs expressions, qui en ferait des listes de nombres
 	// C6 : une commande traite une expression ; une récurrence n'en est pas une
 	// (`.dériver u(2)` rendait « d/dx((u(n)-5)(2)) = 0 »)
-	const typedArgument = space === -1 ? '' : resolved.slice(space + 1);
+	const typedTail = space === -1 ? '' : resolved.slice(space + 1);
+	// Q-C7-1 (a) : une mesure vaut sa valeur dans une commande comme sur une ligne
+	// (`.résoudre AC x = 10` → `S = {2}`), avant le refus d'un point cité (P9) ;
+	// l'écho reste ce qui a été tapé. Pas dans une commande de données ni de séries :
+	// elles lisent des noms de listes, et pas encore de valeur nommée (C8). Pas dans
+	// une commande d'ÉCRITURE non plus (`.latex`, `.texte`…) : elle montre
+	// l'expression telle quelle, pas sa valeur (revue de C7b)
+	const measured =
+		SIMULATIONS[known.name] !== undefined ||
+		SERIES_COMMANDS.has(known.name) ||
+		WRITING_COMMANDS.has(known.name)
+			? null
+			: measuredArgument(session.atelier.memory, typedTail);
+	if (measured !== null && !measured.ok) return { kind: 'refus', message: measured.message };
+	const typedArgument = measured === null ? typedTail : measured.text;
 	// V59 : `.évaluer ln x en x=1` réclamait « les valeurs de l et n ». Le même
 	// refus que sur une ligne de calcul, pour TOUTE commande de calcul (y
 	// compris `.taylor sin ordre 5`, que l'atelier ne lisait déjà pas). Les
@@ -3013,8 +2613,8 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	if (!input.startsWith('.')) {
 		// Géométrie, lot 2 : `d = (AB)`, `milieu(A, B)` — avant toute lecture de
 		// calcul, qui y voyait une fonction inconnue (`droite`) ou un produit A·B
-		const construction = constructionLine(session, input, provenance);
-		if (construction !== null) return construction;
+		const construction = constructionAnswer(figureDeskOf(session), input, provenance);
+		if (construction !== null) return figureResult(construction);
 		// `X suit B(10 ; 0,5)` recopié de la console : la commande à taper
 		const typedLaw = typedLawRefusal(input);
 		if (typedLaw !== null) return { kind: 'refus', message: typedLaw };
@@ -3086,8 +2686,8 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	if (courseNotation !== input) return computeInput(session, courseNotation, provenance);
 
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
-	const curve = defineCurve(session, input, provenance);
-	if (curve !== null) return curve;
+	const curve = storeCurve(figureDeskOf(session), input, provenance);
+	if (curve !== null) return figureResult(curve);
 
 	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
 	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f
@@ -3120,7 +2720,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 				return { kind: 'refus', message: ONLY_FUNCTIONS };
 			}
 			// `A = (1 ; 2)` : un point (G3), plus le refus des couples (#983)
-			if (looksLikePoint(typedBody)) return definePoint(session, name, typedBody, provenance);
+			if (looksLikePoint(typedBody)) {
+				return figureResult(storePoint(figureDeskOf(session), name, typedBody, provenance));
+			}
 			// Un point, une courbe gardent leur type (V62) : `A = 5` ne les change pas
 			if (existingObject?.kind === 'point' || existingObject?.kind === 'curve') {
 				return kindKeptRefusal(name, existingObject.kind);
@@ -3145,7 +2747,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// Lot 2, L4 : une mesure dans un calcul (`AM`, `aire(A, B, C)`, `2AE + 1`) est
 	// remplacée par sa valeur exacte, puis la ligne se calcule ; l'écho reste ce
 	// qui a été tapé. Une valeur approchée (un angle non remarquable) se dit « ≈ »
-	const measured = measuredText(session.atelier.memory, input, provenance);
+	const measured = measuredLine(session.atelier.memory, input, provenance);
 	if (!measured.ok) return { kind: 'refus', message: measured.message };
 	if (measured.changed) {
 		const line = computeInput(session, measured.text, provenance);
@@ -3168,11 +2770,11 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	}
 
 	// P5 : `A(1 ; 2)` — l'aide, au lieu de « Il manque « ) » »
-	const pointCall = pointCallRefusal(session.atelier, input);
+	const pointCall = pointNotationRefusal(session.atelier, input);
 	if (pointCall !== null) return { kind: 'refus', message: pointCall };
 	// P4, P9 : `A` répond ses coordonnées, `A + 1` est refusé
-	const figure = figureLine(session, input);
-	if (figure !== null) return figure;
+	const figure = figureAnswer(figureDeskOf(session), input);
+	if (figure !== null) return figureResult(figure);
 
 	// V58 : un objet en erreur cité (`f(2)`, `f'(2)`, `a+1`) — le moteur ne le
 	// connaît pas et disait « Fonction inconnue : f — définis-la d'abord ».

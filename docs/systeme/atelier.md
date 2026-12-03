@@ -12,7 +12,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -270,6 +270,20 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   case de `items`, ni `cells`, ni `titles`, ni l'unité d'angle à côté d'elle. Garde :
   `directStoreWrites`, dans `__tests__/sans-atelier.test.ts`. Il avance encore le compteur
   (`revision++`) après un réglage d'affichage sans recalcul, pour la sauvegarde.
+- **La figure dans une ligne** (`figure-line.ts`, PR C7b, 2026-12-03 ; le registre ne lit ni point
+  ni courbe, ADR 0049) : le module conduit, pour tout outil qui tient une mémoire, la part d'une
+  ligne tapée qui parle de la figure. L'outil lui passe un `FigureDesk` — qui range (`holder` :
+  l'`Atelier` pour son historique, ou la mémoire seule), la mémoire qui calcule la géométrie, et
+  son calcul d'une ligne (`calculate`, pour écrire un nombre comme partout). Entrées :
+  `constructionAnswer` (`I = milieu(A, B)` range, `(AB)` tapé seul répond et dit ce que « Garder »
+  créerait), `storeCurve` (`d : y = …`), `storePoint` (`A = (1 ; 2)`), `figureAnswer` (`A`, `d`
+  tapés seuls ; le refus d'un point ou d'une courbe cités dans un calcul), `pointNotationRefusal`
+  (`A(1 ; 2)`), `measuredLine` et `measuredArgument` (une mesure remplacée par sa valeur). Il rend
+  une réponse sans carte (`FigureAnswer`) ; `calcul.ts` garde l'ordre des contrôles d'une ligne et
+  l'habillage (`figureDeskOf`, `figureResult`, « ≈ », « Garder », étapes retirées). Comportement
+  identique à celui d'avant C7b : `atelier/__tests__/figure-dans-une-ligne.test.ts` (98 lignes
+  relevées sur le code d'avant ; le module seul, sur une mémoire sans `Atelier` ; garde : plus
+  aucune de ces fonctions dans `calcul.ts`). `pnpm math` ne passe pas encore par là (étape D).
 - **Restent dans `atelier.svelte.ts`** : les étapes et l'annulation, la dérivée et la réciproque
   créées d'un geste, curseurs et points glissés, la mise en forme et les diagrammes, la photo
   d'Annuler, le contenu de la pochette (c'est son affichage, écrit par `setPouch` seulement).
@@ -336,7 +350,7 @@ géométrie (v2, lot 1 : le modèle en PR 1, la vue Géométrie en PR 2, 𝒞f e
 
 **Point et courbe** (géométrie v2, décisions G0-G7 et Q1-Q5 du 2026-10-18) : **la forme écrite
 donne le type** (G0) — `f(x) = 3x − 2` est une **fonction** (Graphe, dériver…), `d : y = 3x − 2`
-une **courbe** (vue Géométrie). Dans Calcul, `defineCurve` (`calcul.ts`) ne prend `<nom> :
+une **courbe** (vue Géométrie). Dans Calcul, `storeCurve` (`object-memory/figure-line.ts`, PR C7b) ne prend `<nom> :
 <reste>` pour une courbe que si le reste porte une relation (`hasRelation`) : `6 : 3` et `a : b`
 restent la division (C15) ; sur une valeur existante, `a : b = 2` reste une comparaison, `d : y =
 3x` est refusé (« « d » est déjà une valeur. », V62). La lecture (`parseCurve`, `parse.ts`) refuse
@@ -346,7 +360,7 @@ Calcul ces refus ne créent rien. Un point se tape `A = (1 ; 2)` (G3) : `looksLi
 le décimal 1,2 de #983) ; `parsePoint` lit chaque coordonnée comme une valeur (virgule décimale,
 fractions, P3), sans unité (P8), sans x ni y. `A(1 ; 2)` répond « Pour définir un point, écris
 A = (1 ; 2). » (P5). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
-Calcul (`pointLine`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
+Calcul (`figureAnswer`, `object-memory/figure-line.ts`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
 (`A + 1`, `2A`) ou une définition (`a = A + 1`) est refusé (« On ne calcule pas encore avec des
 points. », `figureCitedMessage`, P9), y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
 `M = (a ; 2a)` attend a avec l'offre de curseur (D9), `T : y = f'(2)(x − 2) + f(2)` suit f, et la
@@ -437,7 +451,15 @@ accents, séparateurs de `construction-read.ts`) ; `parseDefinition` lit le rest
 Calcul : `measures.ts` (`measuredText`) remplace chaque mesure par sa valeur exacte, avec les
 points de `construction.ts` ; le moteur lit `Atelier.readableDefinition` (mémo par révision, garde
 contre un objet qui se citerait). Une ligne de Calcul tapée avec une mesure est calculée sur ce
-texte, l'écho restant celui de l'élève. Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
+texte, l'écho restant celui de l'élève (`measuredLine`, `object-memory/figure-line.ts`). **Dans une
+commande de calcul, une mesure vaut aussi sa valeur** (Q-C7-1 (a), David, 2026-12-03 ;
+`measuredArgument`, appelé par `runCommand` avant le refus d'un point cité) : `.résoudre AC x = 10`
+→ `S = {2}`, `.simplifier aire(A, B, C) + 1` → 7, `.domaine 1/(x - AC)` → `ℝ \ {5}` ; l'écho reste la
+commande tapée, les étapes écrivent la valeur entre parenthèses (`(5)x = 10`). Un angle seulement
+approché y est refusé (« Cet angle n’a qu’une valeur approchée : une commande demande une valeur
+exacte. ») ; les commandes de données, de séries (`.stats`, `.ajustement`) et d'écriture (`.latex`, `.texte`)
+ne lisent pas de mesure.
+Une **mesure nommée** (`S = aire(A, M, N, P)`, `L = AE`)
 est une valeur **non pilotable** (sans `steerable`, donc sans `slider` dans sa pochette — comme
 une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) retire ou rend
 `steerable`, et l'`Atelier` le curseur (`#pouchAfter`, cause `recomputed`), quand une valeur devient ou cesse d'être une
@@ -589,7 +611,7 @@ plus dans le catalogue, mêmes arguments et même numérotation que lui
   revient seul quand un curseur les fait se couper (`#constructions`, raison `pending` du
   `BuiltOutcome`) ; ce qui le cite attend avec lui — une construction (`usableObject`), une
   mesure (`measuredText`, `pending`), et le reste par `#geometryWaits` (après `#measures`).
-- **Refus à la saisie** (rien n'est créé, `defineConstruction` essaie la construction) : deux
+- **Refus à la saisie** (rien n'est créé, `storeConstruction`, `object-memory/figure-line.ts`, essaie la construction) : deux
   points ou plus sans `k` (« u et c se coupent en deux points : écris intersection(u, c, 1) ou
   intersection(u, c, 2). ») ; une infinité de points communs (droites confondues, cercles égaux,
   coniques proportionnelles) ; un couple pas encore dans l'atelier (fonction × cercle ou
