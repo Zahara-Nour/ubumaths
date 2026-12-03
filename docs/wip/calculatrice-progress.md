@@ -1019,3 +1019,15 @@ de l'Atelier, `runInput` + `calculationContextOf`, test supprimé) :
 - **K7-E2** `f(2)` sans f → « f n'est pas définie. »
 
 **Questions** (Q-K7-1 à 4) : voir le message à David du 2026-12-03 ; réponses ci-dessous.
+
+**Réponses de David (2026-12-03, « je te suis »)** : phase 0 de K7 **validée** avec les quatre
+recommandations.
+
+- **Q-K7-1 → (a)** : une fonction de l'élève suit l'étiquette DEG / RAD (`h(x) = cos(x)`,
+  `h(60)` en DEG → 0,5). Changement du registre : demandé à `registre-reference`.
+- **Q-K7-2 → (a)** : bande « Mémoire » au-dessus de l'historique ; toucher un nom l'insère, ✕
+  l'efface.
+- **Q-K7-3 → (a)** : les noms vivent comme l'historique (navigateur, un jeu par préréglage, sur la
+  page publique ; le temps de la question dans une question).
+- **Q-K7-4 → (a)** : `b = c + 1` sans c → refus « c n'a pas de valeur : définis d'abord c. », rien
+  n'est gardé.
