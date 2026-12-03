@@ -30,6 +30,7 @@ import {
 	type Provenance
 } from '#lib/atelier/parse.ts';
 import {
+	CURVE_IN_CALCULATION,
 	POINT_TWO,
 	POINT_UNIT,
 	citesXOrY,
@@ -592,7 +593,15 @@ export function measuredLine(
  * seulement approché y est refusé : une commande calcule en valeurs exactes.
  */
 export function measuredArgument(memory: ObjectMemory, argument: string): MeasuredLine {
-	const measured = measuredLine(memory, argument, 'text');
-	if (!measured.ok || !measured.approximate) return measured;
-	return { ok: false, message: APPROXIMATE_IN_COMMAND };
+	// `(AB)` seule est la droite, comme sur une ligne : une commande ne calcule pas avec
+	// une courbe. Prise dans un calcul (`(AB) + 1`), la paire reste la longueur
+	const read = readConstruction(argument, 'text');
+	const pair = read !== null && read.ok ? bareLineShortcut(read.call) : null;
+	if (pair !== null && pair.every((name) => memory.get(name)?.kind === 'point')) {
+		return { ok: false, message: CURVE_IN_CALCULATION };
+	}
+	const measured = measuredText(memory, argument, 'text', { bare: true });
+	if (!measured.ok) return { ok: false, message: measured.message };
+	if (measured.approximate) return { ok: false, message: APPROXIMATE_IN_COMMAND };
+	return measured;
 }
