@@ -5,16 +5,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phases 0 de K8 et de K11a validées._
+_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; C10a-N4 (solutions rangées) annoncée._
 
 - **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
   « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
   Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
 - **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
   questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
-  effectifs cumulés (demandés le 2026-12-03). Dès l'un livré : worktree `calculatrice-k8` ou
+  effectifs cumulés : **C8a bis**, juste après C10a (ordre validé par David). Dès l'un livré : worktree `calculatrice-k8` ou
   `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
-- **Ordre de `registre-reference`** : C10a (V189, V190), C10b, C10c (grille), C8c, C9.
+- **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
 - **En attente de David** : rien.
 - **Pièges en cours** : au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
   exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
@@ -1328,3 +1328,18 @@ décimale seule, 7 chiffres, `=` si exacte, `≈` sinon (exception à la décisi
 `registre-reference` le 2026-12-03 : (1) l'exactitude des grandeurs de `.stats` (`fraction` ou
 équivalent), (2) fréquences et effectifs cumulés rangés par valeur, (3) V188 pour K11b, sans
 passer devant C10.
+
+- **Réponse de `registre-reference`** (2026-12-03) : recommande à David une petite PR « C8a bis »
+  (les deux ajouts à `.stats`) juste après C10a, avant C10b ; V188 reste pour K11b. Annonce pour
+  C10a (non validé) : `.résoudre` écrirait `S ≈ {−1,8794 ; 0,3473 ; 1,5321}` (4 décimales) au lieu
+  des fractions de V190. Répondu : il faut aussi les racines à pleine précision, rangées (Q5,
+  7 chiffres significatifs à la calculatrice), et `S ≈` touche le contrat de la décision 4
+  (`parseStudentDomainPieces`) ; prévenir avant le merge.
+- **Suite** (2026-12-03) : contraintes ajoutées à la phase 0 de C10a (C10a-N4, à valider par
+  David) : `.résoudre` rendra ses solutions rangées dans l'ordre (exacte si elle existe, approchée
+  à pleine précision, drapeau « exacte ») ; un test vérifiera `parseStudentDomainPieces` sur
+  `S ≈`. Forme exacte du champ donnée avant le merge.
+- **Ordre validé par David** (message de `registre-reference`, 2026-12-03) : C10a (validée :
+  `S ≈ {…}` à 4 décimales + solutions rangées à pleine précision), puis **C8a bis** (`.stats` :
+  exactitude et valeur pleine par grandeur, tableau valeur / effectif / fréquence / effectif
+  cumulé → K11a), puis C10b (→ K8), C10c, C8c, C9. V188 pour K11b. Prévenu avant chaque merge.
