@@ -1,6 +1,6 @@
 ---
 couvre:
-  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
+  - 'src/lib/server/{chapter*,chapters*,series-mastery,content-owner,template-content,template-guard,template-preview,class-sessions,course-share-tokens,curriculum*,journal*,programme-tree,programme-tags,school-year}.ts'
   - 'src/lib/server/validation/{chapter*,chapters,curriculum,journal,academic}.ts'
   - 'src/lib/server/progression/**'
   - 'src/lib/server/programmes/**'
@@ -87,6 +87,7 @@ Docs voisines, à lire plutôt que recopier :
 | `chapter-template-copy.ts` | Aides de « Faire un modèle » : `readChapterContent`, `copyContentToTemplate` (lignes et fichiers copiés chez le modèle), `adoptMappedRows` (le chapitre adopte ses copies), `LINKED_TABLES_SECTIONS_LAST`. Sans module virtuel SvelteKit : importable par `tsx`.                                          |
 | `template-content.ts`      | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
 | `content-owner.ts`         | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
+| `template-preview.ts`      | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
 | `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403), pour les routes et actions du contenu d'un modèle.                                                                                                                                                         |
 
 Validation Zod : `src/lib/server/validation/{chapters,chapter-sections,chapter-series,chapter-templates,chapter-documents}.ts`
@@ -415,6 +416,20 @@ après la garde de publication.
   (`templateHasContent`). ⚠️ Un élément de modèle ajouté DANS une section reçoit
   sa section **à l'insertion** (`nextSectionOrder` puis `insert*(…, placement)`) : la base crée ses
   lignes de lien à l'insertion même, et un rangement après coup les laisserait en « Non classé ».
+- **Voir comme un élève** (`contenu/templates/[templateId]/apercu`, bouton sur la page du modèle) :
+  le modèle rendu comme le chapitre d'une classe liée, en lecture seule (aucune classe, aucun élève,
+  aucune action). Garde : professeur propriétaire ; un modèle d'un autre professeur rend 404 (la page du modèle répond 403).
+  C'est le chapitre tel qu'un élève le verra quand le professeur aura publié dans sa classe ce que le modèle y apporte (un ajout arrive dans le chapitre lié préparé, non publié ; une fiche publiée du modèle est montrée même si elle n'est pas encore distribuée).
+  `loadTemplatePreview` relit le contenu NON RETIRÉ (`listTemplateContent`) et le range comme
+  `buildChapterPlan` ; une fiche en brouillon n'y figure pas (un élève ne la verrait pas). Mêmes
+  composants que le lien de consultation (`ResourceRow`, `ChapterSeriesCard`, `ChapterCheckBlock`),
+  sans cases d'objectifs, maîtrise ni révision. Une partie illisible (fiches, exercices, séries)
+  est nommée dans un message, le reste s'affiche ; sans rien à montrer : « Ce modèle est encore
+  vide. ». Chaque ressource ouvre la page que le professeur a déjà pour elle : fichier
+  (`/api/documents/<id>`, ou Drive en `https:`), exercice (`contenu/exercices/<id>`), fiche
+  (`contenu/worksheets/<id>`), série (`series/<id>/edit`). Ces pages reviennent à l'aperçu par
+  `?depuis=apercu-modele&modele=<uuid>` (`templatePreviewHref`, `fromTemplatePreview`,
+  `templatePreviewReturn` dans `navigation/return-links.ts` ; l'UUID est validé, jamais d'URL libre).
 - **Retirer un élément du modèle** (`retireTemplateElement`, ce que font les actions « supprimer »
   de la page du modèle) : `retired_at` posé, la base supprime les liens non publiés ; puis la ligne
   est supprimée si plus aucun chapitre ne la relie, sinon la base refuse (`RESTRICT`) et elle reste

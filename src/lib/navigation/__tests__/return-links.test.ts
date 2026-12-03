@@ -15,7 +15,10 @@ import {
 	studentJournalHref,
 	studentJournalReturn,
 	studySessionHref,
-	studySessionReturnHref
+	studySessionReturnHref,
+	templatePreviewHref,
+	templatePreviewReturn,
+	fromTemplatePreview
 } from '../return-links';
 
 const params = (query: string) => new URLSearchParams(query);
@@ -268,5 +271,32 @@ describe('exercice hors fiche (élève)', () => {
 		expect(studentExerciseReturnHref(params('depuis=cours&chapitre=../../admin'))).toBe(
 			'/dashboard/student/work'
 		);
+	});
+});
+
+describe('aperçu d’un modèle de chapitre (prof)', () => {
+	const T = '11111111-2222-4333-8444-555555555555';
+	const apercu = {
+		href: `/dashboard/teacher/contenu/templates/${T}/apercu`,
+		label: 'Retour à l’aperçu'
+	};
+
+	it('l’adresse de l’aperçu', () => {
+		expect(templatePreviewHref(T)).toBe(`/dashboard/teacher/contenu/templates/${T}/apercu`);
+	});
+
+	it('une page de ressource ouverte depuis l’aperçu y revient', () => {
+		expect(fromTemplatePreview('/dashboard/teacher/series/s1/edit', T)).toBe(
+			`/dashboard/teacher/series/s1/edit?depuis=apercu-modele&modele=${T}`
+		);
+		expect(templatePreviewReturn(params(`depuis=apercu-modele&modele=${T}`))).toEqual(apercu);
+	});
+
+	it('sans origine, ou avec un modèle mal formé : pas de retour à l’aperçu', () => {
+		expect(templatePreviewReturn(params(''))).toBeNull();
+		expect(templatePreviewReturn(params(`modele=${T}`))).toBeNull();
+		expect(templatePreviewReturn(params('depuis=apercu-modele'))).toBeNull();
+		expect(templatePreviewReturn(params('depuis=apercu-modele&modele=../../admin'))).toBeNull();
+		expect(templatePreviewReturn(params(`depuis=ailleurs&modele=${T}`))).toBeNull();
 	});
 });

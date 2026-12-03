@@ -22,6 +22,7 @@
 	import type { PageData, ActionData } from './$types';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
+	import { templatePreviewHref } from '#lib/navigation/return-links.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import {
 		Card,
@@ -48,7 +49,8 @@
 		Archive,
 		Trash2,
 		PlayCircle,
-		Pencil
+		Pencil,
+		Eye
 	} from '@lucide/svelte';
 	import { formatGradeShort } from '#lib/utils/grades.ts';
 
@@ -214,6 +216,11 @@
 			</div>
 
 			<div class="flex flex-wrap items-center gap-2">
+				<Button variant="outline" href={templatePreviewHref(data.template.id)}>
+					<Eye class="mr-2 h-4 w-4" />
+					Voir comme un élève
+				</Button>
+
 				<Button variant="outline" onclick={ouvrirModification}>
 					<Pencil class="mr-2 h-4 w-4" />
 					Modifier
