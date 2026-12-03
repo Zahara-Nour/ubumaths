@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, PR 1a en cours._
+_Mis à jour le 2026-12-03, PR 1a prête à ouvrir._
 
-- **État** : PR 1a commencée : migration `20261203192014_versions_fiche_socle` et
-  `tests/integration/versions-fiche-socle.test.ts` (17 tests, rouges sans la migration, verts
-  avec) ; `database.ts` régénéré. Reste le code : lectures et écritures filtrées par version.
-- **Prochaine action** : `pnpm check:incremental` liste les écritures sans version ; puis les
-  lectures (49 endroits) et la copie de l'élève calculée sur `line_id`.
-- **En attente de David** : rien.
-- **Pièges en cours** : la copie de l'élève est calculée sur `worksheet_exercises.id` et la section :
-  passer à `line_id` sans changer une seule copie (égal à l'id pour toute ligne d'avant). Le
-  rollback de la migration ne se joue que sans v2. Le total fixé à la main passe sur la version en
-  PR 1b, pas en 1a.
+- **État** : PR 1a codée sur la branche (migration, lectures et écritures filtrées par version, copie
+  calculée sur `line_id`, docs). Intégration 611/611 + socle 20/20, `check:incremental` 0 erreur,
+  revue de code et audit de sécurité (Opus) : rien de bloquant.
+- **Prochaine action** : rendu à l'écran (serveur 5176), merge d'`origin/main`, push, PR, `pr:merger` ;
+  après le merge, `db:migrate` (4 conditions réunies) puis 1b.
+- **En attente de David** : supprimer 3 affectations orphelines de la base LOCALE (fiche disparue),
+  qui bloquent `db:a-jour` ; prod : aucune orpheline.
+- **Pièges en cours** : voir « Reporté de la 1a ». Le rollback ne se joue que sans v2.
 - **Worktree / branche** : `ubumaths-wt-versions-fiches` · `feat/versions-fiches-socle`.
 
 ## Origine
@@ -210,3 +208,21 @@ Décisions :
   et écritures filtrées par version ; rien ne change à l'écran) ; **1b** éditeur (nouvelle version,
   note, prête, menu, bandeau, suppression, duplication de la version affichée) ; **1c** affectations
   (choisir la version, « Passer à la v2 » avec confirmation).
+
+## Reporté de la 1a (revues du 2026-12-03)
+
+Latents tant qu'aucune v2 n'existe (seule la 1b en crée) :
+
+- **1b** — PATCH/DELETE d'une ligne (`worksheet-line-access.ts`) et d'une section
+  (`sections/[sectionId]/+server.ts`), contrôle de section de `exercises/[exerciseId]` : filtrer sur
+  `editedWorksheetVersionId` (sinon l'éditeur modifie une ligne de la v1 que voient des affectations).
+- **1b** — compte d'exercices de la liste des fiches (`api/worksheets/+server.ts`) et
+  `active_assignments` de `listVersionsWithUsage` (`exercise-versions.ts`) : par version.
+- **1b** — total fixé à la main porté par la version.
+- **1b** — `display-number.ts` et `exercise-number/[number]` : distinguer « aucune version prête » d'une
+  panne de lecture (aujourd'hui `null` dans les deux cas).
+- **1c** — par PostgREST direct, l'auteur peut faire pointer son affectation vers une version en
+  préparation, ou réécrire `line_id` : sa fiche seulement, aucun accès en jeu ; à fermer avec le
+  changement de version d'une affectation.
+- **Hors chantier, défaut antérieur** — la policy « Teachers can create assignments » ne vérifie pas
+  que la fiche est à l'appelant (migration à part : `exists(… w.created_by = auth.uid() or is_admin())`).
