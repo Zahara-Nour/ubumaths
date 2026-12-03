@@ -1,13 +1,27 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; prochaine : C8 (statistiques, lois, `.tabuler`), phase 0 à écrire
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) mergée ; prochaine : C8b (lois), phase 0 validée
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, après #3630 (C7b bis)._
+_Mis à jour le 2026-12-03, après #3633 (C8a)._
 
+- **C8a (#3633) mergée** : une série lit ce qui a une valeur (`.stats a ; 3`, `.stats AC ; 3`,
+  `en x = a`), réponse rangée `quantities` pour `.stats` et `.ajustement` (section « PR C8a »).
+  Pas en prod. Écarts inscrits le 2026-12-03 (« je te suis ») : **V185** (`C(10 ; 3)`, `3 parmi
+10`), **V186** (effectif décimal, `.stats 1, 2, 3`), **V187** (`E(X)` → `EX`, `.binomiale L`),
+  **V188** (réponse rangée de `.ajustement` : prévisions, variables — avec « calc », K11).
+- **Prochaine action** : **PR C8b — les lois au registre** (phase 0 DÉJÀ validée, section « PR
+  C8 — phase 0 » : C8-N3, C8-L3, C8-E2, Q-C8-2 (a) texte = lignes du dessin, Q-C8-3 (a) loi
+  retenue à côté des objets et dans le contexte, Q-C8-1 (a) `n` et `p` valués, Q-C8-6 (a)
+  réponse rangée). Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8b`) :
+  sonde du décor des lois rejouée, tests rouges, code, revue `code-reviewer` Opus. **À faire
+  dans C8b (« je te suis », 2026-12-03)** : `.stats v` (v récurrence) et `.stats f ; 3` (f
+  fonction) disent quoi taper (« v est une suite : écris un terme, comme v(5) ») au lieu de
+  « n'a pas de valeur ». Puis **C8c** (`.tabuler`, suite comprise, et commandes de données).
+  **À dire à « calc » à chaque merge** : la forme des champs rangés (fait pour C8a).
 - **C7b bis (#3630) mergée** : retouches de la mesure dans une commande (valeur sans parenthèses
   inutiles, `(AB)` seule refusée ; section « PR C7b bis » en fin de journal). **Inscrits hors de
   ce chantier, dits à David** : **V183** (`A(1 ; 2)` dans le champ de maths), **V184** (un angle
@@ -18,9 +32,7 @@ _Mis à jour le 2026-12-03, après #3630 (C7b bis)._
   Q-C8-3 (a) la loi retenue vaut aussi dans `pnpm math` et la calculatrice, gardée à côté des
   objets, sans carte ; Q-C8-4 (a) le registre tabule une suite, l'Atelier continue de refuser ;
   Q-C8-5 (a) TROIS PR : **C8a** statistiques, **C8b** lois, **C8c** `.tabuler` et commandes de
-  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **C8a codée et relue, PR à ouvrir puis merger** (worktree
-  `ubumaths-wt-registre-reference-c8`, branche `feat/registre-reference-c8` ; section « PR C8a » en
-  fin de journal). Ensuite : **C8b** (lois), nouveau worktree. Ancienne ligne :
+  données ; Q-C8-6 (a) réponse rangée à côté du texte inchangé. **C8a mergée (#3633)**. Ancienne ligne :
 - **Prochaine action** : **PR C8 — statistiques, lois, `.tabuler` au registre** : PHASE 0 À
   ÉCRIRE (sonde d'abord, par `runInput` / `executeTyped`, jamais `pnpm math`), puis attendre la
   validation de David. Nouveau worktree depuis `origin/main` (`ubumaths-wt-registre-reference-c8`).
@@ -240,7 +252,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   `executeTyped` / `runInput`, jamais `pnpm math` ; un écart s'inscrit sur `main`, APRÈS s'être
   mis à jour ; l'Atelier du lien de test garde des objets u, v, w, t de mes essais ; un test
   vitest qui gèle ne s'interrompt pas (pas de `console.log` visible : écrire dans un fichier).
-- **Worktree / branche** : aucun (celui de C7b bis retiré au merge de #3630) ; C8 ouvre le sien.
+- **Worktree / branche** : aucun (celui de C8a retiré au merge de #3633) ; C8b ouvre le sien.
 
 ---
 
