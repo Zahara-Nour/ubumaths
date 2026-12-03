@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phase 0 proposée._
+_Mis à jour le 2026-12-03, phase 0 validée._
 
-- **État** : phase 0 proposée, rien codé.
-- **Prochaine action** : après validation, worktree `apercu-modele-chapitre`, tests d'abord.
-- **En attente de David** : validation de la phase 0 et réponse à la question Q1.
+- **État** : phase 0 validée avec Q1 = (b) ; rien codé.
+- **Prochaine action** : tests d'abord (chargement de l'aperçu, liens de retour), puis code.
+- **En attente de David** : rien.
 - **Pièges en cours** : —
-- **Worktree / branche** : pas encore.
+- **Worktree / branche** : `../ubumaths-wt-apercu-modele-chapitre`, `feat/apercu-modele-chapitre`.
 
 ## Origine (2026-12-03)
 
@@ -66,6 +66,11 @@ modèle sans le lier à un chapitre d'une classe. Option retenue par David : un 
 **Découpage** : une PR (aperçu + bouton + tests + doc `cours-et-chapitres.md`). Revue : `code-reviewer`
 (Sonnet) ; pas de `security-auditor` (aucun accès, aucune donnée d'élève, page en lecture seule
 derrière la garde existante).
+
+**Réponse de David (2026-12-03)** : phase 0 validée, Q1 = **(b)** (« b », après « pourquoi tu ne
+recommandes pas b ? » : (a) n'était recommandée que pour le moindre travail). Chaque ressource ouvre
+sa page de professeur ; ces pages reviennent à l'aperçu par `?depuis=` (`return-links.ts`). Une
+série ouvre sa page de professeur, pas la série jouée en élève.
 
 ## Journal
 
