@@ -22,6 +22,7 @@ import { parse } from '../core/pipeline';
 import { getFunction } from '../core/eval-state';
 import { intervalWord } from '../core/interval-words';
 import { typedExpressionRefusal } from '../core/limit-answer';
+import { NOT_BIJECTIVE } from '../core/context-reciprocals';
 import {
 	reciprocalLineRefusal,
 	reciprocalOfExpression,
@@ -126,15 +127,20 @@ function withSessionValues(ast: MathNode, ctx: CommandContext, letter: string): 
 }
 
 function resultOf(conclusion: ReciprocalConclusion): CommandResult {
-	if (!conclusion.ok) return refusal(conclusion.message);
+	if (!conclusion.ok) return refusal(conclusion.message, conclusion.formulas === true);
 	return {
 		success: true,
 		output: conclusion.output,
 		ast: conclusion.expression,
-		answer: conclusion.answer
+		answer: conclusion.answer,
+		steps: conclusion.steps
 	};
 }
 
-function refusal(message: string): CommandResult {
-	return { success: false, output: '', error: { code: 'INPUT_REFUSED', message } };
+function refusal(message: string, formulas = false): CommandResult {
+	return {
+		success: false,
+		output: '',
+		error: { code: formulas ? NOT_BIJECTIVE : 'INPUT_REFUSED', message }
+	};
 }

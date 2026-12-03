@@ -22,6 +22,7 @@ import type { MathNode } from '#lib/mathAST/types.ts';
 import type { FunctionBindings, FunctionDefinition } from '#lib/mathAST/eval/function-bindings.ts';
 import type {
 	CalculationContext,
+	ContextReciprocal,
 	FunctionSet,
 	PiecewiseFunction
 } from '#lib/mathAST/cli/core/calculation-context.ts';
@@ -45,7 +46,8 @@ import {
 	intervalDomainOf,
 	outsideIntervalRefusal,
 	pieceDomainsOf,
-	piecesNamesOf
+	piecesNamesOf,
+	readInterval
 } from './interval';
 import { piecesOf } from './piecewise';
 import { perfStats, perfSwitches } from './perf-switches';
@@ -134,9 +136,6 @@ function atelierMark(memory: ObjectMemory): string {
 /** `f⁻¹` citée sans réciproque possible (f non bijective…) ; le message est le refus. */
 export class ReciprocalUnavailable extends Error {}
 
-/** `f^{-1}` écrit dans un texte (la forme rangée, `withReciprocalNotation`). */
-const INVERSE_WRITTEN = /\^\{-1\}/;
-
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -175,8 +174,9 @@ function derivable(memory: ObjectMemory): AtelierObject[] {
  * `{ x si x<2, … }`, que le parseur maison ne relit pas — d'où l'ARBRE substitué.
  *
  * Depuis la PR C5 : les récurrences (le registre itère leurs termes) et le
- * premier rang des suites ; depuis la PR C6a : les ensembles « sur ». N'y entrent pas
- * encore (PR suivantes de l'étape C) : les listes.
+ * premier rang des suites ; depuis la PR C6a : les ensembles « sur » ; depuis la PR C6b :
+ * les réciproques, calculées quand une ligne les cite. N'y entrent pas encore (PR
+ * suivantes de l'étape C) : les listes.
  *
  * ⚠️ Refabriqué seulement quand la mémoire a changé (`atelierMark`) : la vue
  * Calcul et les cartes le demandent à chaque ligne.
@@ -219,6 +219,7 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		values,
 		functions,
 		names,
+		reciprocals: reciprocalsOf(memory),
 		...(pending !== null && { pending }),
 		...(letters.size > 0 && { letters }),
 		...(refused.size > 0 && { refused }),
@@ -229,6 +230,53 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	};
 	contexts.set(memory, { mark, context });
 	return context;
+}
+
+/**
+ * Les réciproques, pour le contexte (PR C6b) : calculées par la mémoire quand
+ * une ligne les cite, pas avant (`computeReciprocal` étudie les variations et
+ * résout). Celle qui se cite (sans `on`) est gardée : le contexte ne vit que
+ * tant que la mémoire ne change pas (`atelierMark`).
+ */
+function reciprocalsOf(memory: ObjectMemory): NonNullable<CalculationContext['reciprocals']> {
+	const cited = new Map<string, ContextReciprocal>();
+	return (base, on) => {
+		const known = on === undefined ? cited.get(base) : undefined;
+		if (known !== undefined) return known;
+		// Redemandée pendant son propre calcul (voir `resolving`) : indisponible
+		const busy = resolving.get(memory) ?? new Set<string>();
+		resolving.set(memory, busy);
+		if (busy.has(base)) return { ok: false, message: `${base}⁻¹ se cite elle-même.` };
+		busy.add(base);
+		let entry: ContextReciprocal;
+		try {
+			entry = contextReciprocalOf(memory, base, on);
+		} finally {
+			busy.delete(base);
+		}
+		if (on === undefined) cited.set(base, entry);
+		return entry;
+	};
+}
+
+/** Ce que la mémoire a calculé pour `f⁻¹`, sous la forme que lit le registre. */
+function contextReciprocalOf(memory: ObjectMemory, base: string, on?: string): ContextReciprocal {
+	const outcome = memory.reciprocalOutcome(base, on);
+	if (!outcome.ok) {
+		return { ok: false, message: outcome.message, ...(outcome.formulas && { formulas: true }) };
+	}
+	const formula = astOf(outcome.definition, 'text', memory.functionNames);
+	if (formula === null) return { ok: false, message: `${base}⁻¹ ne se lit pas.` };
+	const read = outcome.interval === undefined ? null : readInterval(outcome.interval);
+	return {
+		ok: true,
+		formula,
+		departure: read !== null && read.ok ? read.domain : null,
+		output: outcome.text,
+		answer: outcome.line.answer,
+		steps: outcome.line.steps,
+		...(outcome.line.note !== undefined && { note: outcome.line.note })
+	};
 }
 
 /** Le corps et le premier terme d'une récurrence qui attend : jamais lus (`waiting`). */
@@ -817,46 +865,6 @@ function bindingsOf(memory: ObjectMemory, exclude: string, root?: MathNode) {
  * La substitution est **récursive** (`substituteAll` itère) : sans ça, `f` qui
  * cite `g` reproduirait le défaut un étage plus bas.
  */
-/**
- * Les réciproques (`f⁻¹(5)`) d'une ligne de calcul, développées avant de la
- * donner au registre, qui ne les lit pas encore dans le contexte (PR C6). Les
- * dérivées, elles, y sont lues (`context-calls.ts`, PR C3) : la ligne reste
- * telle que tapée.
- */
-export function expandReciprocals(memory: ObjectMemory, text: string): string {
-	if (!INVERSE_WRITTEN.test(text)) return text;
-	const ast = astOf(text, 'url', memory.functionNames);
-	if (ast === null) return text;
-	const expanded = expandedOrSkipped(ast, {}, reciprocalResolver(memory));
-	return expanded === null ? text : toCustom(expanded);
-}
-
-/**
- * L'argument d'une commande qui cite une dérivée, prêt pour le moteur : les
- * dérivées développées PUIS les noms substitués, le tout dans l'ARBRE.
- *
- * ⚠️ Pas en texte : `expandInput` rendait `2ax` collé (toCustom), et la
- * substitution textuelle des noms ne retrouvait plus `a` — avec a = 2 et
- * f(x) = a x², `.resoudre f'(x)=4` répondait « pas de solution » (revue #859).
- *
- * @returns null si l'argument ne se lit pas : à l'appelant de garder son texte
- */
-export function expandCommandArgument(memory: ObjectMemory, text: string): string | null {
-	const ast = astOf(text, 'url', memory.functionNames);
-	if (ast === null) return null;
-	const { variables, functions, derivableFunctions, reciprocals } = bindingsOf(memory, '');
-	let expanded: MathNode;
-	try {
-		expanded = expandDerivatives(ast, derivableFunctions, reciprocals);
-	} catch {
-		return null;
-	}
-	const substituted = substituteAll(expanded, variables, substituteFunction, {
-		functions: functions satisfies FunctionBindings
-	});
-	return toCustom(substituted);
-}
-
 /**
  * L'ARBRE d'un objet, tous les noms qu'il cite remplacés — voir `expressionOf`.
  *

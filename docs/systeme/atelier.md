@@ -12,7 +12,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (« sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -89,7 +89,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/piecewise.ts`              | Fonction par morceaux : `piecesOf` coupe l'écriture en morceaux, `piecewiseNodeOf` en fait un nœud `piecewise` (au registre depuis la PR C6a, `written-pieces.ts`, ré-exporté ici) ; le registre refuse les commandes d'étude (Q3, `context-pieces.ts`) ; `interval-words.ts` les mots « sur »/« pour » |
 | `src/lib/atelier/piece-lines.ts`            | La carte d'une fonction par morceaux au repos : un morceau par ligne, derrière l'accolade (`restingLinesOf`, LaTeX régénéré depuis l'arbre)                                                                                                                                                             |
 | `src/lib/atelier/draft-hint.ts`             | Le « Modèle : » d'une définition de fonction sous le champ de la console : `g(t) = t² sur [0;3]`, puis, « sur » tapé, `[a;b], ]a;b[, [0;+∞[`                                                                                                                                                            |
-| `src/lib/atelier/reciprocal.ts`             | La carte `f⁻¹` et `.réciproque` : f passée au moteur, paramètres gardés en lettres, refus en français                                                                                                                                                                                                   |
+| `src/lib/atelier/reciprocal.ts`             | La carte `f⁻¹` : f passée au moteur, paramètres gardés en lettres, refus en français ; la LECTURE de `f⁻¹` dans une ligne est au registre depuis la PR C6b (`context-reciprocals.ts`)                                                                                                                   |
 | `src/lib/atelier/limit.ts`                  | `.limite EXPR en POINT` : ce que l'Atelier ajoute (fonction ou suite citée, ensemble choisi, valeur après `en`, étapes) au calcul du registre (`mathAST/cli/core/limit-answer.ts`) ; réponse en formule                                                                                                 |
 | `src/lib/atelier/limit-steps.ts`            | `.limite` : « Comment ? » (`limitSteps`), garde de concordance dans `limit-steps-check.ts`                                                                                                                                                                                                              |
 | `src/lib/atelier/constant.ts`               | La valeur d'une constante (curseurs, premier terme d'une suite)                                                                                                                                                                                                                                         |
@@ -258,7 +258,8 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   `formula.ts`, `figure-sync.ts`) reçoivent `memory: ObjectMemory` ; un module d'outil qui les
   appelle leur passe `atelier.memory` (les caches de `engine.ts` sont rangés par mémoire : ne
   jamais leur passer autre chose). Les deux gestes de la réciproque, qui créent une carte
-  (`reciprocalCommand`, `reciprocalResult`), sont à part, dans `reciprocal-command.ts`.
+  (`reciprocalLine`, qui habille la réponse du registre à `.réciproque`, et `reciprocalResult`,
+  le bouton), sont à part, dans `reciprocal-command.ts`.
   **Le prêt du rangement est facultatif** : `new ObjectMemory()` a son propre tableau
   (`plainStore()`), `new ObjectMemory({ store, owner })` reçoit celui de l'outil. Descendus dans
   la mémoire : l'unité d'angle (`angleUnit`, `setAngleUnit` — un réglage de calcul, ADR 0048),
@@ -920,13 +921,35 @@ hors de l'ensemble à sa porte (`outsideSetRefusal`, toute ligne de calcul), l'e
 (`withContextArgument` rend `study`), la garde de `.limite` (`sideWithinSet`), la phrase de
 `.domaine f` (`chosenSetAnswer`, rendue comme une réponse). `.domaine` d'une EXPRESSION qui cite f
 (`.domaine f(x+1)`, f sur [0 ; +∞[) croise son domaine avec l'ensemble choisi : `D = [-1 ; +∞[`
-(Q-C6-2, David, 2026-12-02 ; `domainLineWithin`). `calcul.ts` ne garde que l'habillage, et, jusqu'à
-la PR C6b, l'ensemble de départ d'une réciproque citée (option `cited` de `withContextArgument`).
+(Q-C6-2, David, 2026-12-02 ; `domainLineWithin`). `calcul.ts` ne garde que l'habillage.
 Une ligne qui définit : la lecture commune (`readDefinitionLine`) rend l'ensemble écrit après
 « sur » ou « pour » à part (`line.set`), le rangement (`planDefinition`) refuse ce qui n'est pas une
 fonction et une image hors ensemble (`b = f(-1)`) ; `f(x) = x^2 si x > 0` est refusé d'une phrase
 (« Écris « pour » : f(x) = x^2 pour x > 0. » — Q-C6-3). Tests :
 `atelier/__tests__/sur-et-morceaux-dans-le-contexte.test.ts`.
+
+**Depuis la PR C6b (2026-12-03), le registre lit lui-même la réciproque**
+(`mathAST/cli/core/context-reciprocals.ts`). Le contexte de calcul porte `reciprocals(base, on?)`,
+un accès que la mémoire sert QUAND une ligne cite `f⁻¹` (`reciprocalsOf`, `engine.ts` :
+`reciprocalOutcome`, gardée tant que la mémoire ne change pas) : la formule en x, l'ensemble de
+départ, la ligne de `.réciproque f` et ses étapes — ou la phrase du refus. Le registre fait alors
+ce que `calcul.ts` faisait à la main : écrire `f^-1`, `f^(-1)`, `f⁻¹` en `f^{-1}`
+(`reciprocalsWritten`, à sa porte ; `calcul.ts` l'appelle à la sienne, parce que ses lectures de
+figure et de grille passent avant) ; remplacer `f⁻¹(5)` et `f⁻¹` par la formule, sur une ligne de
+calcul (`withContextCalls`) comme dans une commande (`contextExpression`) ; refuser
+(`citedReciprocalRefusal`) une fonction sans réciproque — le refus de `.réciproque f`, code
+`NOT_BIJECTIVE` quand il cite des formules —, une image hors de l'ensemble de départ, `f⁻¹(x) = 2x`
+(« elle se calcule, elle ne se définit pas »), un nom à indice, et `f⁻¹'(2)` (« La dérivée de f⁻¹
+ne s'écrit pas ainsi : tape .dériver f^{-1}. » — avant, un message de parseur rendu comme un
+résultat) ; étudier sur l'ensemble de départ (`citedReciprocalSet`, dans `withContextArgument` :
+l'option `cited` n'existe plus) ; répondre à `.réciproque f [sur I]` d'une fonction de l'appelant
+(`reciprocalOfCallerFunction` : « « z » n'existe pas », « Seule une fonction a une réciproque »,
+« La réciproque de f⁻¹, c'est f. »). Le résultat dit alors quelle carte poser
+(`reciprocal: { base, on }`) : `reciprocalLine` (`reciprocal-command.ts`) la pose, avec la note
+(« f⁻¹ existe déjà. », « mise à jour. ») ; pour une expression, il rend la ligne et les trois
+étapes du registre (`steps`). La mémoire hérite l'ensemble d'une définition qui cite `f⁻¹` avec le
+même `citedReciprocalSet`. `.réciproque foo(x)` rend le refus du registre (« Fonction inconnue :
+foo… »), comme `.dériver foo(x)`. Tests : `atelier/__tests__/reciproque-dans-le-contexte.test.ts`.
 
 **Les suites décidées par David le 2026-10-13** (journal de la phase 0, a-g ; c = livrée par le
 chantier composees le 2026-10-26 pour u affine, voir le paragraphe des calculs) : **a)** `.domaine f` d'une fonction à ensemble répond « f est définie sur
@@ -3198,8 +3221,8 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   nommée) est lue en ARBRE, ses noms, appels et dérivées remplacés d'après le contexte, puis
   récrite (`toCustom`). Avant : `substituteNames`, `replaceCalls`, `substituteArguments`,
   `functionLetterOf` dans `calcul.ts`, en texte. `calcul.ts` l'appelle pour ses étapes, y ajoute
-  ce que le registre ne lit pas encore (`prepared` : `f⁻¹`, PR C6 ; les valeurs d'une liste,
-  PR C7), puis donne la commande au registre avec `argumentRead` (pas de seconde lecture).
+  ce que le registre ne lit pas encore (`prepared` : les valeurs d'une liste, PR C7 ; `f⁻¹` est
+  lue par le registre depuis la PR C6b), puis donne la commande au registre avec `argumentRead` (pas de seconde lecture).
   - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en
     t ; `.dériver g pour x` lit g en x ; lettres mêlées (`.dériver f + g`) : en x, avec la note.
     Le contexte porte la lettre (`letters`).

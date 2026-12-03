@@ -10,7 +10,8 @@
  *   valeur (`a = b + 1` : `a + 1` → `b + 2`) — Q-C3-2, David, 2026-12-02 ;
  * - `f(x+1)` d'une fonction prête, quand la ligne garde une lettre libre :
  *   `(x+1)^2` — Q-C3-1, David, 2026-12-02. Sans lettre libre (`f(2)`), rien
- *   n'est remplacé ici : le calcul évalue l'appel lui-même, comme avant.
+ *   n'est remplacé ici : le calcul évalue l'appel lui-même, comme avant ;
+ * - `f⁻¹(5)`, `f⁻¹` : la formule de la réciproque (`context-reciprocals.ts`, PR C6b).
  *
  * @module mathAST/cli/core/context-calls
  */
@@ -29,6 +30,7 @@ import { func, number } from '../../factory';
 import { isTooLongToCompute } from '../exact-size';
 import { dependsOnMessage } from './parameter-refusal';
 import { piecewiseCommandMessage } from './context-pieces';
+import { reciprocalsReplaced } from './context-reciprocals';
 
 // =============================================================================
 // Types
@@ -165,7 +167,10 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 		});
 		if (refused !== null) return { reads: 'refusal', message: refused, code: 'INPUT_REFUSED' };
 	}
-	const ast = indexedTermsAsCalls(typed, context);
+	// `f⁻¹(5)`, `f⁻¹` : la formule de la réciproque, calculée par l'appelant (PR C6b)
+	const inverses = reciprocalsReplaced(typed, context);
+	if (!inverses.ok) return { reads: 'refusal', ...inverses.refusal };
+	const ast = indexedTermsAsCalls(inverses.ast, context);
 	const ready = context.functions;
 	const pendingFunctions = context.pending?.functions ?? {};
 	const pendingValues = context.pending?.values;
@@ -229,7 +234,7 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 	const free = [...getVariables(ast)].some((name) => !context.values.has(name));
 	let divisionByZero = false;
 	let underivable: string | null = null;
-	let replaced = false;
+	let replaced = inverses.replaced;
 	const read = mapNode(ast, (node) => {
 		if (isVariable(node)) {
 			const value = pendingValues?.get(node.name);
