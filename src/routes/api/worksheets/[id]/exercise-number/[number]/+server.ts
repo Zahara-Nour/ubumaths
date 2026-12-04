@@ -8,8 +8,8 @@
  *
  * Le numéro est celui que l'élève LIT sur sa fiche — un ordinal continu calculé
  * à travers les sections, pas `worksheet_exercises.position` qui redémarre à 1
- * dans chacune. La règle vit dans `#lib/worksheets/exercise-numbering.ts`, partagée
- * avec la page élève et le générateur PDF.
+ * dans chacune ; celui de la déclinaison principale (ADR 0050 point 10, Q21),
+ * calculé en base (`worksheet_track_line_labels`).
  *
  * AUTH : prof/admin. C'est un outil d'écriture du cahier de texte ; la RLS de
  * `worksheet_exercises` filtre de toute façon ce que l'appelant peut lire.
@@ -21,7 +21,8 @@ import { z } from 'zod';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
-import { orderExercisesForDisplay } from '#lib/worksheets/exercise-numbering.ts';
+import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
+import { mainWorksheetTrackId } from '#lib/server/worksheets/worksheet-track.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/worksheets/[id]/exercise-number/[number]/+server');
@@ -53,25 +54,18 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 		throw error(404, 'Fiche introuvable, ou sans version prête');
 	}
 
-	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =
-		await Promise.all([
-			locals.supabase
-				.from('worksheet_exercises')
-				.select('id, section_id, position')
-				.eq('worksheet_version_id', versionId),
-			locals.supabase
-				.from('worksheet_sections')
-				.select('id, position')
-				.eq('worksheet_version_id', versionId)
-		]);
-
-	if (exercisesError || sectionsError) {
-		logger.error('[exercise-number] fiche illisible:', exercisesError ?? sectionsError);
+	// Numéros de la déclinaison principale (ADR 0050 point 10, Q21) : un exercice en plus
+	// (« 3+ ») ne se cite pas par numéro
+	const mainTrackId = await mainWorksheetTrackId(locals.supabase, worksheetId);
+	if (!mainTrackId) {
 		throw error(500, 'Impossible de lire la fiche');
 	}
-
-	const ordered = orderExercisesForDisplay(exercises ?? [], sections ?? []);
-	const match = ordered.find((entry) => entry.number === parsedNumber.data);
+	const labels = await fetchTrackLabels(locals.supabase, {
+		worksheet_version_id: versionId,
+		worksheet_track_id: mainTrackId
+	});
+	const wanted = String(parsedNumber.data);
+	const match = [...labels].find(([, label]) => label === wanted);
 
 	// Numéro hors de la fiche : le dire, pour que l'éditeur retombe sur une
 	// référence vers la fiche entière plutôt que d'inventer un exercice.
@@ -80,8 +74,8 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 	}
 
 	return Response.json({
-		worksheet_exercise_id: match.exercise.id,
-		number: match.number,
-		total: ordered.length
+		worksheet_exercise_id: match[0],
+		number: parsedNumber.data,
+		total: labels.size
 	});
 };

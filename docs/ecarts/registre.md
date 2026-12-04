@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V205 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V206 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -442,3 +442,4 @@ Derniers numéros : V205 · L143 · M60 · C44 · D46 · T38 · E99
 - V203 · bug visible · pnpm math (lois) · « pnpm math » accepte une loi sur un nom déjà pris (« L = 1;2;3 » puis « .binomiale L 10 0,3 »), que l'Atelier refuse depuis #3642 (vu à la sonde du lot lois, 2026-12-04, pas de cas réel) · preuve : à la main · à faire
 - V204 · bug visible · registre (nombre dérivé) · avec g(x) = |x-2| (ou la partie entière), « g'(3) » répond « Dérivée g' sans définition : définis d'abord g, par exemple g(x) = x^2 », alors que g est définie : le moteur ne sait pas la dériver (« .diff abs(x-2) » refuse bien « la valeur absolue n'est pas dérivable en 0 ») ; dire ce refus-là, pas une définition manquante (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - V205 · bug visible · grapheur et registre (intégrale) · l'aire de la partie entière sur [0 ; 2,5] (elle vaut 2) est refusée des deux côtés : la vue Graphe dit « L'intégrale diverge ou n'est pas définie sur [0 ; 2.5] : la fonction a une singularité en x ≈ 1 » (un saut, pas une singularité), « .intégrer floor(x) de 0 à 2,5 » répond « Impossible d'intégrer cette expression » ; attendu 2, calculée par morceaux (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
+- V206 · bug visible · registre (intégrale) · « .intégrer e^(-x^2)/sqrt(x) de 0 à 1 » répond que l'intégrale diverge, alors qu'elle converge (singularité intégrable en 0, comme 1/√x ; valeur ≈ 1,49) ; attendu une valeur approchée ≈ 1,49 (vu à la revue Opus de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire

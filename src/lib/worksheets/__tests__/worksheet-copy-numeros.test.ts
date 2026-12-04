@@ -94,15 +94,13 @@ const INDIVIDUAL = { ...ASSIGNMENT, individualized: true };
 const STUDENTS = ['eleve-1', 'eleve-2', 'eleve-3', 'eleve-4', 'eleve-5', 'eleve-6'];
 
 /** Les numéros que le PDF de la copie imprime, par `worksheet_exercises.id` */
-function printedNumbers(ws: WorksheetForCopy, scope: CopyScope): Map<string, number> {
+function printedNumbers(ws: WorksheetForCopy, scope: CopyScope): Map<string, string> {
 	const doc = documentFromTeacherCopy({
 		worksheet: ws as unknown as WorksheetRow,
 		instance: buildWorksheetCopy(ws, scope),
 		config: ws.config ?? {}
 	});
-	return new Map(
-		doc.exercises.map((e) => [`we-${e.title?.replace('Titre ', '')}`, Number(e.number)])
-	);
+	return new Map(doc.exercises.map((e) => [`we-${e.title?.replace('Titre ', '')}`, e.number]));
 }
 
 // ============================================================================
@@ -154,9 +152,21 @@ describe('copyDisplayNumbers : le numéro dans la copie de l’élève', () => {
 			assignmentCopyScope(INDIVIDUAL, { studentId: 'eleve-1' }),
 			{}
 		);
-		expect(numbers.get('we-a1')).toBe(1);
-		expect(numbers.get('we-b1')).toBe(7);
-		expect(numbers.get('we-h2')).toBe(10);
+		expect(numbers.get('we-a1')).toBe('1');
+		expect(numbers.get('we-b1')).toBe('7');
+		expect(numbers.get('we-h2')).toBe('10');
+	});
+
+	it('numéros d’une déclinaison (« 3+ », ADR 0050) : repris tels quels sans mélange, ignorés avec (Q18)', () => {
+		const labelled = ROWS.map((row) => ({
+			...row,
+			display_label: row.id === 'we-b1' ? '6+' : null
+		}));
+		const scope = assignmentCopyScope(INDIVIDUAL, { studentId: 'eleve-1' });
+		expect(copyDisplayNumbers(labelled, SECTIONS, scope, {}).get('we-b1')).toBe('6+');
+		const shuffled = copyDisplayNumbers(labelled, SECTIONS, scope, SHUFFLE);
+		expect([...shuffled.values()].some((label) => label.includes('+'))).toBe(false);
+		expect(shuffled).toEqual(copyDisplayNumbers(ROWS, SECTIONS, scope, SHUFFLE));
 	});
 
 	it('exercice inconnu : absent de la map (jamais un numéro inventé)', () => {

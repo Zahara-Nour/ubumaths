@@ -18,6 +18,9 @@ import { requireRole } from '#lib/server/middleware/auth.ts';
 import { validateUuidParam } from '#lib/server/validation/params.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
+/** Distributions examinées : une par classe de l'élève, plus les individuelles */
+const MAX_CANDIDATES = 10;
+
 const logger = createServerLogger(
 	'(protected)/dashboard/student/worksheets/exercice/[id]/+page.server'
 );
@@ -44,7 +47,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
 	// Plusieurs distributions de la même fiche sont possibles (une par classe, ou
 	// une individuelle) : la plus récemment ouverte est celle dont on parle.
-	const { data: assignment, error: assignmentError } = await locals.supabase
+	const { data: candidates, error: assignmentError } = await locals.supabase
 		.from('worksheet_assignments')
 		.select('id')
 		.eq('worksheet_id', link.worksheet_id)
@@ -52,12 +55,29 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		.eq('worksheet_version_id', link.worksheet_version_id)
 		.eq('status', 'active')
 		.order('available_from', { ascending: false, nullsFirst: false })
-		.limit(1)
-		.maybeSingle();
+		.limit(MAX_CANDIDATES);
 
 	if (assignmentError) {
 		logger.error('[worksheet-exercise/élève] distribution introuvable:', assignmentError);
 		throw error(500, 'Erreur lors de la résolution de la référence');
+	}
+
+	// …et dont la déclinaison contient la ligne (ADR 0050, B10) : deux distributions de la même
+	// version peuvent viser deux déclinaisons ; la ligne réservée à l'une n'est pas sur l'autre copie
+	let assignment: { id: string } | null = null;
+	for (const candidate of candidates ?? []) {
+		const { data: inCopy, error: copyError } = await locals.supabase.rpc(
+			'student_can_report_worksheet_line',
+			{ p_assignment_id: candidate.id, p_line_id: id }
+		);
+		if (copyError) {
+			logger.error('[worksheet-exercise/élève] copie illisible:', copyError);
+			throw error(500, 'Erreur lors de la résolution de la référence');
+		}
+		if (inCopy === true) {
+			assignment = candidate;
+			break;
+		}
 	}
 
 	// La fiche existe, mais elle ne lui a pas été distribuée : le dire plutôt que

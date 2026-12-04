@@ -231,7 +231,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 - Notifications automatiques : `src/lib/server/auto-notifications.ts`. Trois fonctions ont un
   appelant : `notifyNewAssessment` (affectation d'une évaluation) et
   `notifyErrorReportValidated` / `notifyErrorReportRejected` (signalements d'erreur de fiche :
-  numéro de l'exercice dans la copie de l'élève, ou aucun numéro s'il est inconnu, et lien
+  numéro de l'exercice dans la copie de l'élève, « 3+ » dans une déclinaison, ou aucun numéro s'il
+  est inconnu, et lien
   « Voir l'exercice » vers `/dashboard/student/worksheets/<affectation>#exercice-<id>`, voir
   [fiches-et-pdf.md](fiches-et-pdf.md)).
   Le marché écrit les siennes via `src/lib/server/marketplace/notifications.ts`.

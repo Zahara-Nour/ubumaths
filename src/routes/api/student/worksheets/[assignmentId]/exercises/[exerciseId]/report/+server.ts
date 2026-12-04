@@ -228,7 +228,12 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		// Step 7: le numéro de l'exercice dans LA COPIE de cet élève (D6) ;
 		// inconnu → null, jamais la position brute
-		const numbering = await fetchCopyNumbering(locals.supabase, worksheet.id, [assignmentId]);
+		const numbering = await fetchCopyNumbering(
+			locals.supabase,
+			worksheet.id,
+			[assignmentId],
+			'student'
+		);
 
 		// Step 8: Build response
 		const reportView: StudentErrorReportView = {

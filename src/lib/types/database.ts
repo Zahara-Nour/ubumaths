@@ -17102,6 +17102,13 @@ export type Database = {
 			student_has_worksheet_section_access: { Args: { p_section_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
 			student_reaches_worksheet_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
+			student_worksheet_line_labels: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					label: string;
+					worksheet_exercise_id: string;
+				}[];
+			};
 			student_worksheet_version_total_points: { Args: { p_version_id: string }; Returns: number };
 			submit_riddle_attempt: {
 				Args: {
@@ -17311,6 +17318,14 @@ export type Database = {
 					success: boolean;
 					theoretical_reward: number;
 					week_best_reward: number;
+				}[];
+			};
+			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
+			worksheet_track_line_labels: {
+				Args: { p_track_id: string; p_version_id: string };
+				Returns: {
+					label: string;
+					worksheet_exercise_id: string;
 				}[];
 			};
 		};

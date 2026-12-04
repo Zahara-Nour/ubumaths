@@ -40,6 +40,7 @@
  *   (`copyExerciseOrder`) et `shuffled: true`.
  */
 
+import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
@@ -231,8 +232,14 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			logger.error('[API] Error fetching exercises:', exercisesError);
 			throw error(500, 'Erreur lors de la recuperation des exercices');
 		}
+		// Les lignes de la version ET de la déclinaison de CETTE affectation, avec leur numéro
+		// (« 3+ », trous ; ADR 0050 point 10). La RLS montre à l'élève les lignes de toutes ses
+		// affectations de la version (F2) : la copie ne garde que celles de celle-ci.
+		const trackLabels = await fetchStudentTrackLabels(locals.supabase, assignmentId);
 		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-		const worksheetExercises = (worksheetLines ?? []).map((line) => withLineVersion(line));
+		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
+			withLineVersion(line)
+		);
 
 		// Fetch worksheet sections
 		const { data: sections, error: sectionsError } = await locals.supabase
@@ -331,6 +338,8 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				// Réponses seules : EXACTEMENT sous la condition de la correction
 				answers: correctionVisible ? copy.answers || null : null,
 				section_id: we.section_id ?? null,
+				// Copie mélangée : numérotation continue (Q18)
+				display_label: shuffledRows ? null : (trackLabels.get(we.id) ?? null),
 				is_essential: we.is_essential ?? false
 			};
 

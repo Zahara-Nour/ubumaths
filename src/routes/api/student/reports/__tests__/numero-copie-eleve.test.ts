@@ -18,6 +18,12 @@ import {
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 
 const user = vi.hoisted(() => ({ id: '' }));
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: user.id } })
 }));
@@ -46,14 +52,14 @@ const ASSIGNMENT = {
 	individualized: true
 };
 
-function copyNumber(studentId: string): number {
+function copyNumber(studentId: string): string {
 	return copyDisplayNumbers(ROWS, [], assignmentCopyScope(ASSIGNMENT, { studentId }), CONFIG).get(
 		REPORTED.id
 	)!;
 }
 
 /** Un élève dont le numéro diffère de la position : le test prouve quelque chose */
-const STUDENT = STUDENTS.find((s) => copyNumber(s) !== REPORTED.position)!;
+const STUDENT = STUDENTS.find((s) => copyNumber(s) !== String(REPORTED.position))!;
 
 const REPORT = {
 	id: '550e8400-e29b-41d4-a716-446655440030',
@@ -122,7 +128,7 @@ async function tabList(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		params: { assignmentId: ASSIGNMENT_ID }
 	} as never);
-	return ((await response.json()) as { reports: Array<{ exercise_position: number | null }> })
+	return ((await response.json()) as { reports: Array<{ exercise_position: string | null }> })
 		.reports;
 }
 
@@ -132,7 +138,7 @@ async function ownList(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		url: new URL('http://localhost/api/student/reports')
 	} as never);
-	return ((await response.json()) as { reports: Array<{ exercise_position: number | null }> })
+	return ((await response.json()) as { reports: Array<{ exercise_position: string | null }> })
 		.reports;
 }
 
@@ -144,7 +150,7 @@ async function created(mock = supabase()) {
 		locals: { supabase: mock.client } as unknown as App.Locals,
 		request: { json: async () => ({ description: 'Il manque une parenthèse' }) }
 	} as never);
-	return ((await response.json()) as { report: { exercise_position: number | null } }).report;
+	return ((await response.json()) as { report: { exercise_position: string | null } }).report;
 }
 
 describe('signalements de l’élève : numéro de SA copie', () => {

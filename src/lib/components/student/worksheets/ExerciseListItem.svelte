@@ -8,7 +8,8 @@
 
 	interface Props {
 		exercise: StudentExerciseView;
-		index: number;
+		/** Numéro affiché : rang, ou numéro d'une déclinaison (« 3+ », ADR 0050) */
+		index: number | string;
 		masteryStatus?: MasteryStatus;
 		onclick: () => void;
 	}
