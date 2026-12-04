@@ -605,9 +605,10 @@ class CustomPrattParser {
 			case 'DOUBLE_LBRACKET':
 				return BP.MULTIPLY;
 
-			// `3!27!` : un nombre juste après une factorielle (cf. shouldInsertImplicitMultiply)
+			// `3!27!` : un nombre juste après une factorielle ; `(-1)^n 2^n` (V211) —
+			// cf. shouldInsertImplicitMultiply
 			case 'NUMBER':
-				return this.previousToken?.type === 'EXCLAMATION' ? BP.MULTIPLY : BP.NONE;
+				return this.shouldInsertImplicitMultiply() ? BP.MULTIPLY : BP.NONE;
 
 			default:
 				break;
@@ -1563,7 +1564,9 @@ class CustomPrattParser {
 		// Sauf juste après une factorielle : `3!27!` = 3! × 27! (écriture de `\frac{30!}{3!27!}`)
 		if (token.type === 'NUMBER') {
 			if (this.previousToken?.type === 'EXCLAMATION') return true;
-			return false;
+			// Ni après une espace, sauf un nombre qui porte son propre exposant :
+			// `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04) ; `x 2` reste refusé
+			return this.spaceBeforeCurrentToken() && this.peekNextToken().type === 'CARET';
 		}
 
 		// AT can be composition (f@g) or color (@red{...})

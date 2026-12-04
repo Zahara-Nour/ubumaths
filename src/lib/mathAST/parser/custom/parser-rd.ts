@@ -949,7 +949,9 @@ class CustomRDParser {
 		// Sauf juste après une factorielle : `3!27!` = 3! × 27! (écriture de `\frac{30!}{3!27!}`)
 		if (token.type === 'NUMBER') {
 			if (this.previousToken?.type === 'EXCLAMATION') return true;
-			return false;
+			// Ni après une espace, sauf un nombre qui porte son propre exposant :
+			// `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04) ; `x 2` reste refusé
+			return this.spaceBeforeCurrentToken() && this.tokenizer.peekAt(0).type === 'CARET';
 		}
 
 		// PIPE is special - it can trigger implicit multiplication with absolute value
