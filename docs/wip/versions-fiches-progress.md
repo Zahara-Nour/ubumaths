@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3647._
+_Mis à jour le 2026-12-04, composition figée : PR ouverte._
 
-- **État** : 2b-1 mergée (#3647) et migrée en prod (`20261204110232`) : garde VF011, numéros
-  « 3+ » en base, copies filtrées par déclinaison. Invisible tant qu'aucune exclusion n'existe.
-- **Prochaine action** : 2b-2 (éditeur des déclinaisons, Q23–Q26 validées) : bouton « Ajouter
-  une déclinaison », carte « Déclinaisons », pastille, menu de l'onglet PDF, refus Q26, API.
-- **En attente de David** : Q28 (fiche publiée repassée au brouillon : exclusions modifiables ;
-  reco : garder la règle Q19 telle quelle).
-- **Pièges en cours** : rollbacks enchaînés 2b-1 → correctifs → 2a → 1c → 1b → 1a dans les tests ;
-  un schéma Zod de réponse RETIRE `display_label` s'il n'y est pas ; `exercise_position` est du
-  texte (« 3+ ») ; l'élève ne lit ni déclinaison ni exclusion (`student_worksheet_line_labels`).
-- **Worktree / branche** : aucun (2b-1 retiré) ; 2b-2 : `ubumaths-wt-versions-fiches-2b2`.
+- **État** : composition d'une version prête figée en base (VF012), PR ouverte depuis
+  `fix/versions-fiches-lignes-figees` ; suite d'intégration verte ; revues faites (code + sécurité).
+- **Prochaine action** : CI verte → merge, puis `db:migrate` (additive, 4 conditions réunies) ;
+  ensuite 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test du lien élève).
+- **En attente de David** : rien.
+- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (scripts de contenu par
+  le rôle service, migrations et décors passent) ; tout test de reprise qui défait la migration
+  socle doit défaire `20261204133101` d'abord (sa garde lit `worksheet_version_id`) ; une suite
+  d'intégration interrompue laisse des données (`unique_school`, « rangements déjà présents ») →
+  `pnpm db:test:reset`.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-lignes` / `fix/versions-fiches-lignes-figees`.
 
 ## Origine
 
@@ -549,3 +550,32 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   copie changer. Garder (règle Q19 telle quelle) ou figer dès qu'une affectation existe ?
 - **Mergée** (#3647, 2026-12-04) ; un test d'intégration des signalements attendait un nombre
   (corrigé) ; `db:migrate` joué (seule migration en attente).
+
+## Composition d'une version prête figée en base (2026-12-04)
+
+- Défauts restants après la 2b-1 (revues) et recos validées par David (« je valide ») : point 1
+  (lignes d'une version prête non figées en base) en petite PR ; point 2 (test du lien élève) au
+  début de la 2b-2 ; point 3 (ancien membre) à la prochaine migration ; point 4 (lectures des
+  signalements) à mesurer. **Q28 tranchée** : on garde la règle (brouillon = modifiable).
+- Question d'accès validée : personne ne gagne d'accès ; l'auteur perd l'ajout, le retrait et le
+  déplacement directs d'un exercice d'une version prête hors brouillon.
+- Relevé avant d'écrire : D1/A5 (coquilles sur place) tenues aujourd'hui par le brouillon seul (les
+  routes refusent toute modification d'une version prête hors brouillon) ; le passage d'un exercice
+  à une autre de ses versions (ADR 0044) est permis sur une fiche publiée → laissé permis ; points
+  et consigne laissés permis en base.
+- Migration `20261204133101` (VF012) ; test (10) : reprise (rollback puis rejeu), refus
+  ajout/retrait/déplacement/section supprimée, coquilles et version d'exercice permises, v2 en
+  préparation et brouillon permis, cascades (fiche, version prête inutilisée, exercice supprimé).
+  Le test a trouvé deux trous de la première écriture : suppression d'une fiche (lignes avant
+  versions) et d'un exercice (cascade) refusées.
+- Revues (code Opus + sécurité Opus), sans bloquant ; corrigé : remplacer l'exercice d'une ligne
+  (`exercise_id`) refusé comme retrait + ajout ; verrou `for no key update` sur la fiche (comme
+  VF011) ; cascade « exercice supprimé » jouée par l'auteur connecté. Non retenus : suppression
+  d'un exercice cité par une version distribuée (défaut d'avant, chantier à part si David le
+  veut) ; garde d'appelant avant la détection de cascade (aucun chemin réel).
+- Première suite complète : 59 rouges, la garde refusait aussi les écritures sans rôle connecté
+  (décors, et surtout `scripts/create-*.ts` / `update-*.ts` par le rôle service sur des fiches
+  publiées) → garde limitée à `anon`/`authenticated`, conforme à la question d'accès (« l'auteur
+  perd… »), cas de test ajouté. Reprise du socle : rollback de `20261204133101` ajouté en tête.
+- Suite complète : 9180 verts ; 14 rouges (4 fichiers hors chantier) dus aux données laissées par
+  les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.

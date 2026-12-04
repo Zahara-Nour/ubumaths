@@ -64,6 +64,9 @@ const MIGRATION_DECLINAISONS = 'supabase/migrations/20261204063208_declinaisons_
 const MIGRATION_CORRECTIFS = 'supabase/migrations/20261204101645_versions_fiche_correctifs.sql';
 /** La 2b-1 (exclusions figées), après les correctifs : son rollback avant le leur, rejouée en dernier */
 const MIGRATION_2B1 = 'supabase/migrations/20261204110232_declinaisons_fiche_2b1.sql';
+/** Composition figée (VF012), après la 2b-1 : son rollback tout en premier, rejouée en dernier */
+const MIGRATION_LIGNES_FIGEES =
+	'supabase/migrations/20261204133101_versions_fiche_lignes_figees.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -431,6 +434,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			// Les migrations de l'éditeur (1b) et des affectations (1c) dépendent de la table des
 			// versions : leurs rollbacks d'abord, dans l'ordre inverse des migrations (déclinaisons, 2a,
 			// en premier)
+			await pg.query(extractRollback(MIGRATION_LIGNES_FIGEES));
 			await pg.query(extractRollback(MIGRATION_2B1));
 			await pg.query(extractRollback(MIGRATION_CORRECTIFS));
 			await pg.query(extractRollback(MIGRATION_DECLINAISONS));
@@ -488,6 +492,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			await pg.query(readFileSync(MIGRATION_DECLINAISONS, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_CORRECTIFS, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_2B1, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_LIGNES_FIGEES, 'utf-8'));
 
 			const versions = await sql<{ id: string; number: number; status: string }>(
 				'select id, number, status from public.worksheet_versions where worksheet_id = $1',

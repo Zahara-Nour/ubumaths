@@ -17328,6 +17328,7 @@ export type Database = {
 					worksheet_exercise_id: string;
 				}[];
 			};
+			worksheet_version_editable: { Args: { p_version_id: string }; Returns: boolean };
 		};
 		Enums: {
 			consent_status: 'pending' | 'granted' | 'expired';

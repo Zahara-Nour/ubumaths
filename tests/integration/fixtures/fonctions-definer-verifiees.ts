@@ -931,6 +931,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'refuse le retour « en préparation » d’une version utilisée par une affectation, et le changement de numéro (ADR 0050, Q11) ; DEFINER pour voir les affectations que la RLS cache à l’appelant ; ne rend rien ; garde d’appelant prof ou admin'
 	},
+	'worksheet_exercises_composition_guard()': {
+		justification:
+			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
+	},
 	'dictionary_entries_keep_version()': {
 		justification:
 			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'
