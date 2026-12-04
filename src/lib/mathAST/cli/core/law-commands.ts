@@ -20,7 +20,7 @@ import { Fraction } from '../../../statistics/fraction';
 import { parseStatChartContent } from '../../../ubumark/parser/stat-chart-parser';
 import { buildStatChartScene, type StatChartScene } from '../../../ubumark/utils/stat-chart-scene';
 import type { AnswerQuantity } from '../web/types';
-import type { LawCommandName } from './law-lines';
+import { isEventProbability, lawMomentOf, lawQueriesOf, type LawCommandName } from './law-lines';
 
 // =============================================================================
 // Types
@@ -488,12 +488,7 @@ export function lawEvent(
 		};
 	}
 	const head = lawOf(variable);
-	if (head === undefined) {
-		return {
-			ok: false,
-			message: `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale), par exemple .normale ${variable} 0 1`
-		};
-	}
+	if (head === undefined) return { ok: false, message: noLawMessage(variable) };
 	// `P(2X ⩽ 3)`, `P(X² ⩽ 4)` : hors des formes que lisent les lois (revue)
 	if (!eventShapes(variable).some((shape) => shape.test(event))) {
 		const v = variable;
@@ -515,6 +510,66 @@ export function lawEvent(
 	return line === undefined
 		? { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' }
 		: { ok: true, text: line };
+}
+
+/** Le refus d'une question sur une variable sans loi retenue */
+function noLawMessage(variable: string): string {
+	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale), par exemple .normale ${variable} 0 1`;
+}
+
+/** L'indicateur du bloc ```loi de chaque grandeur tapée seule */
+const MOMENT_INDICATORS: Readonly<Record<'E' | 'V' | 'σ', string>> = {
+	E: 'espérance',
+	V: 'variance',
+	σ: 'écart type'
+};
+
+/**
+ * `E(X)`, `V(X)`, `σ(X)` tapé seul (V187, 2026-12-04) : relit la loi RETENUE de X
+ * et passe par le même bloc ```loi — la ligne de la carte de la loi
+ * (`E(X) = 3`). Sans loi : le même refus que `P(X ⩽ 3)`.
+ */
+export function lawMoment(
+	lawOf: (variable: string) => string | undefined,
+	input: string
+): LawEventResult {
+	const moment = lawMomentOf(input);
+	if (moment === null) return { ok: false, message: 'Écris la grandeur ainsi : E(X)' };
+	const head = lawOf(moment.variable);
+	if (head === undefined) return { ok: false, message: noLawMessage(moment.variable) };
+	const node = parseStatChartContent(
+		'loi',
+		[head, `indicateurs: ${MOMENT_INDICATORS[moment.letter]}`].join('\n')
+	);
+	const line =
+		node.spec === null ? undefined : buildStatChartScene(node.spec, { locale: 'fr' }).indicators[0];
+	return line === undefined
+		? {
+				ok: false,
+				message:
+					node.errors[0]?.message.replace(/^Ligne \d+ : /, '') ?? 'Écris la grandeur ainsi : E(X)'
+			}
+		: { ok: true, text: line };
+}
+
+/**
+ * `P(X ⩽ 3) ; P(X ⩽ 4) ; E(X)` tapé seul (V191, 2026-12-04) : chaque question
+ * répond sur sa ligne, comme après la commande de la loi. Le premier refus
+ * l'emporte.
+ */
+export function lawQueries(
+	lawOf: (variable: string) => string | undefined,
+	input: string
+): LawEventResult {
+	const pieces = lawQueriesOf(input);
+	if (pieces === null) return { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' };
+	const lines: string[] = [];
+	for (const piece of pieces) {
+		const answer = isEventProbability(piece) ? lawEvent(lawOf, piece) : lawMoment(lawOf, piece);
+		if (!answer.ok) return answer;
+		lines.push(answer.text);
+	}
+	return { ok: true, text: lines.join('\n') };
 }
 
 // =============================================================================

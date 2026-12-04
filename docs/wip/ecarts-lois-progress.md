@@ -1,24 +1,24 @@
 ---
 title: Lot d'écarts « lois » (V187, V191) — journal
 date: 2026-12-04
-status: phase 0 posée à David, rien codé
+status: phase 0 validée, V187 et V191 corrigés sur la branche
 ---
 
 # Lot d'écarts « lois » — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, à l'ouverture (aucune PR)._
+_Mis à jour le 2026-12-04, avant l'ouverture de la PR._
 
-- **État** : V187 et V191 vérifiés à la sonde (`runInput`), tous deux vrais. Phase 0 posée à
-  David (section « Phase 0 » ci-dessous). Rien codé.
-- **Prochaine action** : lire la réponse de David, écrire les preuves rouges dans
-  `tests/ecarts/mathast.test.ts`, puis corriger.
-- **En attente de David** : les quatre questions de la phase 0.
-- **Pièges en cours** : `registre-reference` touche le même code (lecture des lois dans le
-  contexte de calcul, `law-lines.ts`, `eventProbability` de `calcul.ts`) ; sa prochaine PR est
-  C10b-2 (extremums), sans rapport direct. Sonde : `ECARTS_PREUVES=1 npx vitest run
---project=ecarts <fichier sous tests/ecarts/>` (`tsx` ne lit pas les `.svelte.ts`).
+- **État** : phase 0 validée par David (« je valide », 2026-12-04) ; V187 et V191 corrigés sur
+  la branche, preuves vertes, revue `code-reviewer` faite (2 points importants corrigés),
+  rendu vu dans l'Atelier par Chrome (lien du tailnet).
+- **Prochaine action** : PR, CI, merge ; puis barrer V187 et V191 au registre, clore le lot
+  dans `ecarts-lots.md`, archiver ce journal.
+- **En attente de David** : rien.
+- **Pièges en cours** : `X = 5` APRÈS une loi sur X reste permis, et `pnpm math` ne refuse pas
+  une loi sur un nom pris (non demandé). Sonde : `ECARTS_PREUVES=1 npx vitest run
+--project=ecarts <fichier sous tests/ecarts/>`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-lois`, `fix/ecarts-lois`.
 
 ## Sonde du 2026-12-04 (chemin de l'Atelier, session neuve à chaque bloc)
@@ -46,3 +46,17 @@ _Mis à jour le 2026-12-04, à l'ouverture (aucune PR)._
    une loi sur X (déjà une loi) la remplace, comme aujourd'hui.
 4. `P(X ⩽ 3) ; P(X ⩽ 4)` tapé seul répond les deux lignes, comme la commande ; on peut y
    mêler `E(X)`, `V(X)`, `σ(X)`.
+
+## Fait (2026-12-04)
+
+- `law-lines.ts` : `lawMomentOf` (`E(X)`, `V(X)`, `σ(X)`, `\sigma(X)`), `lawQueriesOf` (questions
+  séparées par « ; » ; `P(X ⩽ 3 ; X ⩽ 4)` reste une seule probabilité, refusée comme avant).
+- `law-commands.ts` : `lawMoment` (la ligne de la carte, même bloc ```loi), `lawQueries`.
+- Moteur : `executeLawLine` répond les questions ; une fonction `E` de l'appelant gagne sur
+  `E(X)` seul, et un mélange avec elle est refusé (« E est une de tes fonctions : … »).
+- Atelier : refus d'une loi sur un nom qui est déjà un objet (`L est déjà une liste : …`).
+- Message « sans loi » : celui de `P(X ⩽ 3)`, gardé tel quel (« X n’a pas de loi : définis-la
+  avec une commande de loi …, par exemple .normale X 0 1 ») plutôt que la phrase de la phase 0,
+  pour que les deux disent la même chose.
+- Test changé : `lois-retenues.test.ts` figeait « X = 5 puis .binomiale X » accepté ; il fige
+  maintenant le refus (point 3 de la phase 0).
