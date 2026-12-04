@@ -325,3 +325,18 @@ perd trois écritures directes), Q13 (menu à la création et à la modification
 seulement, bouton « Passer à la vN » dans la liste avec confirmation), Q14 (réglage de correction
 d'un exercice absent de la nouvelle version effacé ; signalements gardés), Q15 (« Dupliquer cette
 version » dans le menu des versions de l'éditeur ; la liste garde la dernière).
+
+## Journal de la 1c (2026-12-04)
+
+- Migration `20261204055137` (déclencheurs invoker) : VF006 (affectation → version prête de sa
+  fiche, création et changement), réglages de correction déplacés par `line_id` au changement de
+  version (Q14 : effacé si l'exercice n'existe plus), VF007 (`line_id` et version d'une ligne ou
+  d'une section fixes). Test `tests/integration/versions-fiche-affectations.test.ts` (11) ; preuve
+  rouge sans la migration : 10 rouges (le 11e, signalement gardé, tenait déjà).
+- Tests 1a et 1b : rollbacks enchaînés (1c d'abord) ; décor 1a « affectation B sur la v2 en
+  préparation » posé en mode `replica` ; contrainte d'unicité de `line_id` prouvée par insertion.
+- Q12 fait (PUT de la fiche : `assertWorksheetVersionEditable` quand `total_points` est envoyé, 400).
+- Écran : menu de version du formulaire (création et modification, confirmation au changement),
+  badge « v1 » et « Passer à la v2 » dans la liste, « Dupliquer cette version » dans la barre.
+  Vérifié à l'écran (Playwright, prof local) : bascule v1 → v2 puis retour par le formulaire, bandeau
+  de l'éditeur à jour, copie de la v1 à 9 exercices quand la v2 en a 8 ; aucune erreur de console.
