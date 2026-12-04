@@ -28,7 +28,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
-import { getPostgresClient } from '../helpers/database/postgres-client';
+import { connectPostgresClient, getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 
@@ -374,6 +374,39 @@ describe('déclinaisons : la principale, les noms', () => {
 		expect(await essayer(inserer, [autre.id, 'Soutien'])).toBe('accepté');
 	});
 
+	it('un autre compte que l’auteur (ici l’élève de la classe, mono-professeur) ne crée, ne supprime, ni n’exclut rien', async () => {
+		const fiche = await nouvelleFiche();
+		const creation = await eleve
+			.from('worksheet_tracks')
+			.insert({ worksheet_id: fiche.id, name: 'Intrus' })
+			.select('id');
+		expect(creation.error?.code).toBe('42501');
+		const suppression = await eleve
+			.from('worksheet_tracks')
+			.delete()
+			.eq('id', fiche.autonomes)
+			.select('id');
+		expect(suppression.data).toEqual([]);
+		const exclusion = await eleve
+			.from('worksheet_exercise_track_exclusions')
+			.insert({
+				worksheet_exercise_id: fiche.ligneA,
+				track_id: fiche.autonomes,
+				worksheet_id: fiche.id
+			})
+			.select('track_id');
+		expect(exclusion.error).not.toBeNull();
+		expect(
+			await sql('select 1 from public.worksheet_tracks where worksheet_id = $1', [fiche.id])
+		).toHaveLength(2);
+		expect(
+			await sql(
+				'select 1 from public.worksheet_exercise_track_exclusions where worksheet_exercise_id = $1',
+				[fiche.ligneA]
+			)
+		).toHaveLength(0);
+	});
+
 	it('supprimer la fiche emporte ses déclinaisons, principale comprise', async () => {
 		const fiche = await nouvelleFiche();
 		await sql('delete from public.worksheets where id = $1', [fiche.id]);
@@ -398,6 +431,57 @@ describe('exclusions : une ligne dans au moins une déclinaison', () => {
 				[fiche.ligneB, fiche.autonomes]
 			)
 		).toBe('VF009');
+	});
+
+	it('deux écritures en même temps ne laissent pas une ligne sans déclinaison (verrou sur la fiche)', async () => {
+		const fiche = await nouvelleFiche();
+		const t1 = await connectPostgresClient();
+		const t2 = await connectPostgresClient();
+		const exclure =
+			'insert into public.worksheet_exercise_track_exclusions (worksheet_exercise_id, track_id) values ($1, $2)';
+		try {
+			// Deux onglets : A exclue de la principale et des « Autonomes » à la fois
+			await t1.query('begin');
+			await t1.query(exclure, [fiche.ligneA, fiche.principale]);
+			await t2.query('begin');
+			const seconde = t2.query(exclure, [fiche.ligneA, fiche.autonomes]).then(
+				() => 'accepté',
+				(e: unknown) => (e as { code?: string }).code
+			);
+			await t1.query('commit');
+			expect(await seconde).toBe('VF009');
+			await t2.query('rollback');
+
+			// A n'est plus que dans les « Autonomes » ; C exclue des « Autonomes » ramenée : supprimer
+			// les « Autonomes » pendant qu'une exclusion de C de la principale s'écrit
+			await sql(
+				'delete from public.worksheet_exercise_track_exclusions where worksheet_exercise_id = $1',
+				[fiche.ligneA]
+			);
+			await sql(
+				'delete from public.worksheet_exercise_track_exclusions where worksheet_exercise_id = $1',
+				[fiche.ligneB]
+			);
+			await sql(
+				'delete from public.worksheet_exercise_track_exclusions where worksheet_exercise_id = $1',
+				[fiche.ligneC]
+			);
+			await t1.query('begin');
+			await t1.query(exclure, [fiche.ligneC, fiche.principale]);
+			await t2.query('begin');
+			const suppression = t2
+				.query('delete from public.worksheet_tracks where id = $1', [fiche.autonomes])
+				.then(
+					() => 'accepté',
+					(e: unknown) => (e as { code?: string }).code
+				);
+			await t1.query('commit');
+			expect(await suppression).toBe('VF010');
+			await t2.query('rollback');
+		} finally {
+			await t1.end();
+			await t2.end();
+		}
 	});
 
 	it('déclinaison d’une autre fiche refusée (B14)', async () => {

@@ -25,9 +25,9 @@
 -- 6. Liens de partage (cahier de texte, cours) : la principale de la dernière version prête.
 --
 -- Question d'accès (« qui pourra lire quoi, qu'il ne pouvait pas lire avant ? »), tranchée par
--- David le 2026-12-04 (Q16) : PERSONNE. Les profs qui lisent une fiche (auteur, admin, profs de
--- l'école pour une fiche publiée) lisent les noms de ses déclinaisons et les exclusions, comme
--- la note d'une version. L'élève ne lit jamais une déclinaison ni une exclusion (son affectation
+-- David le 2026-12-04 (Q16) : PERSONNE. Les profs qui lisent une fiche lisent les noms de ses
+-- déclinaisons et les exclusions, comme la note d'une version : aujourd'hui l'auteur et l'admin
+-- seuls (la RLS de `worksheets` ne montre pas la fiche d'un collègue). L'élève ne lit jamais une déclinaison ni une exclusion (son affectation
 -- porte un identifiant opaque) ; il PERD les lignes des autres déclinaisons (Q4) et les sections
 -- qui n'ont que de ces lignes (Q17). Le lecteur d'un lien de partage perd les lignes exclues de
 -- la principale (aucune aujourd'hui).
@@ -651,6 +651,9 @@ begin
 		if old.is_main then
 			raise exception 'main track cannot be deleted' using errcode = 'VF008';
 		end if;
+		-- Verrou sur la fiche : une exclusion écrite en même temps attend, puis compte sans cette
+		-- déclinaison (même verrou que la garde des exclusions)
+		perform 1 from public.worksheets w where w.id = old.worksheet_id for no key update;
 		-- B12 : une ligne qui n'est que dans cette déclinaison resterait sans déclinaison
 		if exists (
 			select 1
@@ -753,6 +756,9 @@ begin
 	select we.worksheet_id into new.worksheet_id
 	from public.worksheet_exercises we
 	where we.id = new.worksheet_exercise_id;
+	-- Verrou sur la fiche : deux exclusions de la même ligne (deux onglets) ou une exclusion et la
+	-- suppression d'une déclinaison passent l'une après l'autre ; la seconde compte la première
+	perform 1 from public.worksheets w where w.id = new.worksheet_id for no key update;
 	if (
 		select count(*) + 1 from public.worksheet_exercise_track_exclusions x
 		where x.worksheet_exercise_id = new.worksheet_exercise_id

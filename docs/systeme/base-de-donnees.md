@@ -490,7 +490,8 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   déclinaison de ses élèves (clé composée, NO ACTION : une déclinaison utilisée ne se supprime pas ;
   défaut par déclencheur : la principale ; le code la passe explicitement,
   `src/lib/server/worksheets/worksheet-track.ts`). **Accès** : déclinaisons et exclusions se lisent
-  par le prof et l'admin qui lisent la fiche (le nom peut nommer un élève), jamais par un élève ;
+  par le prof et l'admin qui lisent la fiche (aujourd'hui l'auteur et l'admin ; le nom peut nommer
+  un élève), jamais par un élève ;
   l'élève ne lit que les lignes de la version **et** de la déclinaison de son affectation
   (`student_has_worksheet_line_access`, aussi dans `student_has_exercise_access`), et une section
   seulement si elle est vide ou si l'une de ses lignes lui est lisible
