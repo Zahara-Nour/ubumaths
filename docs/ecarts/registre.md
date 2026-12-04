@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V211 · L144 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V212 · L144 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -449,3 +449,4 @@ Derniers numéros : V211 · L144 · M60 · C44 · D46 · T38 · E99
 - L144 · bug latent · fiches · un auteur qui supprime un exercice déjà distribué dans une fiche publiée (version prête) le fait disparaître des copies de ses élèves, et efface en cascade les signalements de ces copies : la suppression d'un exercice ne regarde pas les fiches qui le citent, et la garde VF012 ne distingue pas cette cascade d'un retrait (relevé par security-auditor, revue de #3650) · preuve : à la main · à faire
 - V210 · bug visible · registre (intégrale) · « .intégrer 1/sqrt(abs(x-1.3)) de 1 à 2 » est refusé (« la fonction n'y est pas définie (x ≈ 1,3) ») alors que l'intégrale converge (singularité intégrable d'ordre 1/2 en un point où f vaut ∞ exactement en flottants ; valeur 2(√0,3 + √0,7) ≈ 2,7689) ; même famille que V206 ; 1/sqrt(abs(x^3-2)) de 1 à 2, singularité irrationnelle, répond bien (vu en sondant V207, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - V211 · bug visible · Atelier (suites) · « u(n) = (-1)^n 2^n » est refusée (« mal définie ») : le parseur maison rend MISSING_OPERATOR sur une lettre suivie d'une espace puis d'un nombre (« n 2 », « x 2 ») ; cas voisin de V161, antérieur (relevé par la revue Opus du lot ecarts-atelier-suites, 2026-12-04) · preuve : à la main · à faire
+- V212 · bug visible · mathAST (limites) · Le moteur de limites ne conclut pas sur des limites de lycée : arctan(x) en ±∞ (±π/2), 1/(1+e^(-x)) en +∞ (1, alors que -∞ → 0 est trouvé), abs(x-2) en ±∞, x e^(1/x) - x en ±∞ (1, exercice classique de Tle), ln(1+e^x) - x en +∞ (0), (x - ln(x))/x et (2x-1+ln(x)/x)/x en +∞, x e^(1/x) - x en 0⁺ ; .limite répond « Je ne sais pas calculer cette limite » et .asymptotes se replie sur une asymptote APPROCHÉE (y ≈ 1 au lieu de y = 1, y ≈ 2x - 1 au lieu de y = 2x - 1), et la verticale x = 0 de x e^(1/x) - x manque (vu en C10b-4, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
