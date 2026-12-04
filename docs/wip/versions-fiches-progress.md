@@ -7,9 +7,10 @@ _Mis à jour le 2026-12-04, après #3638._
 - **État** : 1a (#3636) et 1b (#3638, éditeur des versions) mergées et migrées en prod (54 versions,
   total recopié sans écart). Ni l'une ni l'autre livrée (`deploy:prod` sur demande de David).
 - **Prochaine action** : PR 1c (affectations : choisir la version, « Passer à la v2 », fermer
-  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`).
-- **En attente de David** : total fixé à la main d'une version prête utilisée : reste modifiable
-  (comme avant), ou même règle que le contenu (brouillon ou version en préparation) ?
+  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`). À faire
+  en tête de la 1c : (a) **Q12** ci-dessous ; (b) « Dupliquer » de la liste des fiches sur la
+  version affichée (`?version=`).
+- **En attente de David** : rien.
 - **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; « Dupliquer »
   de la liste des fiches recopie la dernière version (`?version=` de la route pas branché à l'écran) ;
   un appel de route en test d'intégration doit passer `url` (la version affichée y est lue).
@@ -287,3 +288,12 @@ d'avant (brouillon seulement).
   barre complète ; le PUT de la fiche rend toujours le total de la version, et l'écrit en premier.
 - #3638 mergée le 2026-12-04 ; CI d'abord rouge : 8 fichiers de tests d'intégration appelaient les
   routes sans `url`. `db:migrate` le 2026-12-04 (preuve rouge : 22 tests rouges sans la migration).
+
+## Q12 — total fixé à la main d'une version prête utilisée (tranchée le 2026-12-04)
+
+David suit la recommandation : le total suit la règle du contenu. Il ne se modifie que dans un
+brouillon ou une version en préparation (`assertWorksheetVersionEditable` dans le PUT de la fiche,
+quand `total_points` est envoyé), et plus sur une version prête qu'une affectation utilise. Raison :
+le total sert à calculer la note ; le changer après coup changerait les notes déjà rendues. Pour
+corriger un total faux sur une fiche affectée : une v2, puis « Passer à la v2 » (1c). À coder en tête
+de la 1c, avec un test.
