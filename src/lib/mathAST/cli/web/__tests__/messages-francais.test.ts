@@ -180,8 +180,10 @@ describe('.variations refuse sans accuser la saisie', () => {
 		const line = run(input);
 
 		expect(line.success).toBe(false);
-		expect(line.error?.message).toBe(
-			'Je ne sais pas encore dériver cette fonction : son sens de variation n’est pas étudié'
+		// PR C10b-2 (Q-C10b2-2 (a)) : le refus demande un intervalle, où la
+		// méthode approchée trouve les extremums
+		expect(line.error?.message).toMatch(
+			/^Je ne sais pas étudier le signe de la dérivée : donne un intervalle pour des extremums approchés, comme \.variations .+ dans \]-10 ; 10\[\.$/
 		);
 		expect(`${line.output}\n${line.error?.message ?? ''}`).not.toMatch(/non reconnue/);
 	});

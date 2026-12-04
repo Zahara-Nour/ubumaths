@@ -2066,6 +2066,46 @@ Doublons qui restent, chacun pour un autre besoin :
   palier (`floor(x) = 0`) ne sont pas vues. **Sans intervalle**, l'équation non
   résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
   La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
+- **PR C10b-2 de `registre-reference` (2026-12-04)** — les **extremums de `.variations`**.
+  Ils sont rangés en `points` (`extremaPoints` de `cli/commands/variations-points.ts`, champ
+  `extremum` : `local_minimum`…), avec ou sans `dans`, absents s'il n'y en a aucun. Sur UN
+  intervalle borné (points exclus permis), l'étude exacte est contrôlée par un **balayage de f**
+  (`extremaOnInterval` de `variations/extrema-on-interval.ts`) : 2 000 échantillons, paliers
+  sous le bruit de calcul ignorés, changement de sens affiné par la section dorée, gardé seulement
+  si f est continue au point (ni pôle, ni saut de `floor`). Il lit f, pas f', donc il voit le
+  minimum anguleux de |x − 2|. Un extremum du balayage sans extremum de même sens de l'étude dans
+  son encadrement fait passer la réponse en **extremums approchés** (`approached: true`,
+  `answer` en LaTeX, « Extremums approchés : … »). Chaque extremum vient alors du balayage, et
+  garde l'écriture exacte de l'étude (ou d'un point critique exact) quand il y en a une au même
+  endroit ; tous sont locaux (l'étude de sin(x²) sur ]−10 ; 10[ rangeait des maximums en
+  minimums). Dérivée non calculable ou f'(x) = 0 non résolue, avec un intervalle borné : les
+  extremums du balayage (« Je ne sais pas étudier le signe de la dérivée ; … », « Je ne sais pas
+  résoudre f'(x) = 0 ; … »), et un refus `VARIATIONS_UNSUPPORTED` s'il n'en trouve aucun. Sans
+  intervalle : un refus qui en demande un pour la dérivée non calculable
+  (`studyWithoutIntervalMessage`) ; pour f'(x) = 0 non résolue, la réponse d'avant (dérivée,
+  limites : `x^x`) plus une phrase qui en demande un (`intervalHintMessage`). **Garde de coût** :
+  au-delà de 40 extremums trouvés par le balayage, l'étude exacte n'est pas lancée
+  (`crowdedExtrema`, « Trop d’extremums pour une étude exacte ; … ») : elle coûte ~16 ms par
+  extremum, et la vue Graphe pose la question à chaque fenêtre. `extremaBetween` est la même
+  méthode pour le DSL de géométrie (`extrema(f)`). Le bruit de calcul est relatif aux deux valeurs
+  comparées (une exponentielle ou un pôle ailleurs n'aveugle pas le balayage) ; une pointe raide
+  (|x|^0,2) passe le contrôle de continuité, son saut diminuant avec le pas. Une **borne fermée**
+  est un extremum local quand f y est continue et la première valeur différente plus grande ou
+  plus petite (`abs(x-2) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
+  quand elle fait foi. Une abscisse à un bruit de 0 est ramenée à 0 si f(0) est au moins aussi
+  extrême, une ordonnée sous 10⁻¹⁰ vaut 0 (jamais `f(-7,45 × 10⁻⁹)`). **Repliement** : le balayage
+  est refait avec un pas divisé par 1,618 puis 2,414 (facteurs irrationnels) ; s'il ne trouve
+  jamais deux fois de suite autant d'extremums, refus « Trop d’extremums pour les lister dans cet
+  intervalle » (`status: 'dense'`, sin(100x) sur ]0 ; 1000[), et aucun point. Limite : un
+  extremum plus étroit qu'un pas (1/2 000 de l'intervalle) peut échapper au balayage.
+- **Ordonnée réduite (PR C10b-2)** — `normalize.ts` découpe `b^{p/q}` (b rationnel > 0, q ≥ 3,
+  |p| > q) en `b^k · ᵠ√(b^r)` (`splitRationalBaseRoot`, le cas `√5³ = 5√5` étendu), rationalise
+  `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` (`rationalizeNthRootOfFraction`, comme `√(1/5) = √5/5`), et réduit
+  sin, cos et tan de ±arcsin, ±arccos ou ±arctan d'un rationnel (`reduceTrigOfInverseTrig` :
+  `sin(arccos(−1/5)) = 2√6/5`, rien si |t| > 1). `exactValueToShow` compte une puissance non
+  réduite comme non calculée, et `cbrt` comme un radical. Réponses changées : `∛2⁴` → `2∛2`,
+  `∜(1/5)` → `∜125/5`, l'extremum de `1 + x − x⁵` → `4∜125/25 + 1`. Non réduits : base négative
+  ou non numérique (`(x+1)^{5/3}`), `1/∛2`, réciproque d'un irrationnel, sec / csc / cot.
 - Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
   `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
   `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`

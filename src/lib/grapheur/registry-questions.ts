@@ -3,6 +3,9 @@
  * chantier `registre-reference`, ADR 0049, complément du 2026-12-03 : une seule
  * réponse par question, calculée au registre).
  *
+ * Extremums (PR C10b-2) : `.variations <f> dans ]xMin ; xMax[`, points rangés
+ * avec leur nature (`extremum`) — la même méthode que `extrema(f)` du DSL.
+ *
  * Zéros et intersections : la vue Graphe tape LA MÊME LIGNE qu'un élève
  * (Q-C10b-1 (a)), en langue interne — `.solve <f> = 0 dans ]xMin ; xMax[`,
  * `.solve <f> = <g> dans …` —, avec l'expression déjà substituée (paramètres
@@ -40,6 +43,8 @@ export interface RegistryPoint {
 	readonly exactX?: MathNode;
 	/** L'ordonnée exacte ; absente quand elle n'est qu'approchée. */
 	readonly exactY?: MathNode;
+	/** Un extremum (`.variations`) : minimum ou maximum. */
+	readonly extremum?: 'min' | 'max';
 }
 
 // =============================================================================
@@ -133,6 +138,22 @@ export function registryLine(
 	return `.solve ${toCustom(plainNumbers(left))} = ${rightText} dans ]${bounds.lower} ; ${bounds.upper}[`;
 }
 
+/**
+ * La ligne posée au registre pour les extremums : `.variations <f> dans ]a ; b[`,
+ * en langue interne ; `null` pour une fenêtre vide.
+ */
+export function variationsLine(expression: MathNode, viewport: Viewport): string | null {
+	const bounds = outwardBounds(viewport.xMin, viewport.xMax);
+	if (bounds === null) return null;
+	return `.variations ${toCustom(plainNumbers(expression))} dans ]${bounds.lower} ; ${bounds.upper}[`;
+}
+
+/** Minimum ou maximum, d'après la nature rangée par `.variations`. */
+function senseOf(extremum: string | undefined): 'min' | 'max' | undefined {
+	if (extremum === undefined) return undefined;
+	return extremum.endsWith('minimum') ? 'min' : 'max';
+}
+
 /** La réponse du registre à une ligne, en points ; un refus : aucun point. */
 function askRegistry(line: string): readonly RegistryPoint[] {
 	const cached = answers.get(line);
@@ -148,7 +169,8 @@ function askRegistry(line: string): readonly RegistryPoint[] {
 					x: point.x.value,
 					y: point.y.value,
 					...(point.x.exact && point.x.node !== undefined && { exactX: point.x.node }),
-					...(point.y.exact && point.y.node !== undefined && { exactY: point.y.node })
+					...(point.y.exact && point.y.node !== undefined && { exactY: point.y.node }),
+					...(senseOf(point.extremum) !== undefined && { extremum: senseOf(point.extremum) })
 				}))
 			: [];
 	} catch {
@@ -171,4 +193,16 @@ export function solvedPoints(
 	const line = registryLine(left, right, viewport);
 	if (line === null) return [];
 	return askRegistry(line).filter((p) => p.x >= viewport.xMin && p.x <= viewport.xMax);
+}
+
+/**
+ * Les extremums de `expression` dans la fenêtre, demandés au registre (PR
+ * C10b-2), triés par abscisse. L'ordonnée n'est pas filtrée : à l'appelant.
+ */
+export function extremaPoints(expression: MathNode, viewport: Viewport): readonly RegistryPoint[] {
+	const line = variationsLine(expression, viewport);
+	if (line === null) return [];
+	return askRegistry(line).filter(
+		(p) => p.extremum !== undefined && p.x >= viewport.xMin && p.x <= viewport.xMax
+	);
 }

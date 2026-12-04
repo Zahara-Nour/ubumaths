@@ -165,7 +165,9 @@ Le **grapheur** (`src/lib/grapheur/`, `components/grapheur/`) et le bloc ` ```co
 des briques de `geometry-core` : `viewport/` (repère, grille, `sampler.ts`), `rendering/bezier.ts`,
 `rendering/colors.ts` (`CURVE_COLORS`, 4 couleurs × 2 styles de trait) et
 `graph/parametric-calculus.ts`. Toucher à ces fichiers, c'est toucher au grapheur : lancer aussi
-`src/lib/grapheur/__tests__/`.
+`src/lib/grapheur/__tests__/`. En sens inverse, `extrema(f)` du DSL et les extremums de la vue
+Graphe partagent une méthode de mathAST (`extremaBetween` / `.variations f dans I`, PR C10b-2 de
+`registre-reference`).
 
 ## 3. Le DSL
 

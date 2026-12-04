@@ -238,7 +238,8 @@ describe('.développer et .résoudre — en degrés', () => {
 describe('.résoudre — degrés, mots-clés et repli du moteur', () => {
 	it.each([
 		['.résoudre x^4 = cos(0°) pour x', String.raw`S = \left\{ -1 \,;\, 1 \right\}`],
-		['.résoudre x^3 = cos(60°) pour x', String.raw`S = \left\{ \sqrt[3]{\dfrac{1}{2}} \right\}`],
+		// ∛(1/2) rationalisé en ∛4/2, comme √(1/2) = √2/2 (C10b-2, ordonnée réduite)
+		['.résoudre x^3 = cos(60°) pour x', String.raw`S = \left\{ \dfrac{\sqrt[3]{4}}{2} \right\}`],
 		['.résoudre cos(60°)t = 1', 'S = \\left\\{ 2 \\right\\}'],
 		[
 			'.résoudre sin(x) = cos(60°) dans [0 ; 2\\pi]',

@@ -74,6 +74,9 @@ import {
 	floatToRational,
 	divRational,
 	powRational,
+	addRational,
+	subRational,
+	mulRational,
 	parseRational,
 	ZERO
 } from './rational';
@@ -455,6 +458,91 @@ function applyTrigPiShift(
 
 	recordNormalizationStep(ctx, 'trig-pi-shift', originalNode, finalResult, 'summarized');
 	return finalResult;
+}
+
+/**
+ * Une fonction trigonométrique d'une réciproque, en un rationnel `t` :
+ *
+ * | f \ g | arcsin t      | arccos t      | arctan t      |
+ * |-------|---------------|---------------|---------------|
+ * | sin   | t             | √(1 − t²)     | t / √(1 + t²) |
+ * | cos   | √(1 − t²)     | t             | 1 / √(1 + t²) |
+ * | tan   | t / √(1 − t²) | √(1 − t²) / t | t             |
+ *
+ * L'argument peut être l'OPPOSÉ de la réciproque (sin et tan impaires, cos
+ * paire) ; un décalage de 2π (π pour tan) est retiré avant par
+ * `applyTrigPiShift`, qui renormalise la fonction du reste. `sin(−2π − arccos(−1/5))`
+ * vaut ainsi `−2√6/5` (chantier registre-reference, C10b-2 : ordonnée d'un
+ * extremum réduite).
+ *
+ * `null` — rien ne change — hors du domaine (`arccos 2`), là où tan n'est pas
+ * définie (`tan(arccos 0)`, `tan(arcsin 1)`), ou quand `t` n'est pas un
+ * rationnel exact.
+ */
+function reduceTrigOfInverseTrig(
+	argForm: NormalForm,
+	name: string,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	if (argForm.numerator.length !== 1 || !isOnePolynomial(argForm.denominator)) return null;
+	const term = argForm.numerator[0];
+	const sign = getPureRationalCoeff(term.coefficient);
+	if (sign === null || sign.d !== 1n || (sign.n !== 1n && sign.n !== -1n)) return null;
+	if (term.monomial.length !== 1 || !isOneRational(term.monomial[0].exponent)) return null;
+	const inner = term.monomial[0].base;
+	if (inner.type !== 'function' || inner.args.length !== 1) return null;
+	if (inner.power !== undefined || inner.base !== undefined) return null;
+	const inverse = inner.name;
+	if (inverse !== 'arcsin' && inverse !== 'arccos' && inverse !== 'arctan') return null;
+
+	const t = constantRationalOfForm(normalizeNode(inner.args[0], ctx));
+	if (t === null) return null;
+
+	const tSquared = mulRational(t, t);
+	const radicand = inverse === 'arctan' ? addRational(ONE, tSquared) : subRational(ONE, tSquared);
+	if (radicand.n < 0n) return null;
+
+	const tForm = rationalNormalForm(t);
+	const rootForm = (): NormalForm =>
+		normalizeNode(func('sqrt', [rationalToExponentNode(radicand)]), ctx);
+
+	let value: NormalForm | null;
+	const key = `${name}:${inverse}`;
+	switch (key) {
+		case 'sin:arcsin':
+		case 'cos:arccos':
+		case 'tan:arctan':
+			value = tForm;
+			break;
+		case 'cos:arcsin':
+		case 'sin:arccos':
+			value = rootForm();
+			break;
+		case 'tan:arcsin':
+			value = radicand.n === 0n ? null : divNormalForms(tForm, rootForm());
+			break;
+		case 'tan:arccos':
+			value = t.n === 0n ? null : divNormalForms(rootForm(), tForm);
+			break;
+		case 'sin:arctan':
+			value = divNormalForms(tForm, rootForm());
+			break;
+		case 'cos:arctan':
+			value = divNormalForms(ONE_NORMAL_FORM, rootForm());
+			break;
+		default:
+			value = null;
+	}
+	if (value === null) return null;
+
+	const negate = sign.n === -1n && (name === 'sin' || name === 'tan');
+	return negate ? negNormalForm(value) : value;
+}
+
+/** La forme normale d'un rationnel (0 compris). */
+function rationalNormalForm(r: Rational): NormalForm {
+	if (r.n === 0n) return ZERO_NORMAL_FORM;
+	return normalFormFromPolynomial(polynomialFromTerm(termFromRational(r)));
 }
 
 // =============================================================================
@@ -4392,6 +4480,11 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// `√(−8)`. Un radical d'indice supérieur dont le radicande n'est ni un entier
 	// positif, ni une variable, ni un symbole, reste donc opaque.
 	if (rootIndex !== 2n) {
+		const rationalized = rationalizeNthRootOfFraction(arg, rootIndex, ctx);
+		if (rationalized !== null) {
+			recordNormalizationStep(ctx, 'radical-simplify', node, rationalized, 'summarized');
+			return rationalized;
+		}
 		return normalizeOpaqueNode(node);
 	}
 
@@ -4787,6 +4880,13 @@ function normalizeFunction(
 				recordNormalizationStep(ctx, 'trig-known-value', node, ONE_NORMAL_FORM, 'summarized');
 				return ONE_NORMAL_FORM;
 			}
+		}
+
+		// sin(arccos t) = √(1 − t²), cos(arctan t) = 1/√(1 + t²)… pour t rationnel
+		const inverseResult = reduceTrigOfInverseTrig(argForm, name, ctx);
+		if (inverseResult !== null) {
+			recordNormalizationStep(ctx, 'trig-known-value', node, inverseResult, 'summarized');
+			return inverseResult;
 		}
 
 		// Apply π-shift reduction: sin(x+π) = -sin(x), cos(x+π/2) = -sin(x), etc.
@@ -5402,6 +5502,16 @@ function normalizeSymbolicPower(
 		return exponent.n < 0n ? divNormalForms(ONE_NORMAL_FORM, positive) : positive;
 	}
 
+	// Exposant p/q, q ≥ 3, base rationnelle STRICTEMENT positive : la même
+	// réduction que le demi-entier, `b^{p/q} = b^k · ᵠ√(b^r)` (k, r : quotient et
+	// reste de |p| par q). `∛2⁴ = 2∛2`, `∛2² = ∛4` (comme `∛2 · ∛2`),
+	// `(1/5)^{5/4} = (1/5)·∜(1/5)`. Sans ce pas, la valeur restait une puissance
+	// opaque `2^{4/3}`, que rien ne réunissait à `∛2` (chantier
+	// registre-reference, C10b-2 : ordonnée d'un extremum réduite). Base nulle,
+	// négative ou non numérique : rien ne change.
+	const splitRoot = splitRationalBaseRoot(baseForm, exponent, ctx);
+	if (splitRoot !== null) return splitRoot;
+
 	// Complex base with rational exponent - treat as opaque
 	//
 	// ⚠️ L'exposant s'écrit en VRAI nœud (fraction, `opposite` si négatif),
@@ -5413,6 +5523,83 @@ function normalizeSymbolicPower(
 	const powerNode: MathNode = superscript(base, rationalToExponentNode(exponent));
 
 	return normalizeOpaqueNode(powerNode);
+}
+
+/**
+ * `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` pour une fraction numérique positive non entière
+ * et n ≥ 3 : la convention de la racine carrée (`√(1/5) = √5/5`, branche B4 de
+ * `normalizeSqrt`) étendue aux indices supérieurs, `∜(1/5) = ∜125/5`. Le
+ * radical devient un coefficient algébrique, que l'addition sait réunir :
+ * `∜(1/5) − (1/5)∜(1/5) = (4/5)∜(1/5)`. `null` hors de ce cas ou au-delà de
+ * `MAX_RATIONALIZED_RADICAND`.
+ */
+function rationalizeNthRootOfFraction(
+	arg: MathNode,
+	rootIndex: bigint,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	if (rootIndex > MAX_SPLIT_ROOT_INDEX) return null;
+	const value = constantRationalOfForm(normalizeNode(arg, ctx));
+	if (value === null || value.n <= 0n || value.d === 1n) return null;
+	const radicand = value.n * value.d ** (rootIndex - 1n);
+	if (radicand > MAX_RATIONALIZED_RADICAND) return null;
+	const root = func('sqrt', [number(radicand.toString())], { base: number(rootIndex.toString()) });
+	const inverse = normalFormFromPolynomial(
+		polynomialFromTerm(termFromRational(rational(1n, value.d)))
+	);
+	return mulNormalForms(inverse, normalizeNode(root, ctx));
+}
+
+/** Plafonds de `splitRationalBaseRoot`, alignés sur `rules/fractional-power.ts`. */
+const MAX_SPLIT_ROOT_INDEX = 12n;
+const MAX_SPLIT_ROOT_POWER = 48n;
+
+/**
+ * La valeur rationnelle d'une forme normale constante (0 compris), sans
+ * radical ni unité imaginaire, sinon `null`.
+ */
+function constantRationalOfForm(form: NormalForm): Rational | null {
+	if (form.numerator.length === 0 && isOnePolynomial(form.denominator)) return ZERO;
+	const value = extractPureRational(form);
+	if (value === null) return null;
+	if (form.numerator[0].coefficient.terms[0].hasImaginaryUnit === true) return null;
+	return value;
+}
+
+/**
+ * `b^{p/q} = b^k · ᵠ√(b^r)` pour une base rationnelle `b > 0` et `q ≥ 3`
+ * (k, r : quotient et reste de |p| par q), son inverse si p < 0. La racine
+ * passe par `normalizeSqrt`, qui sait extraire les puissances parfaites et
+ * rationaliser une fraction. `null` hors de ce cas ou au-delà des plafonds.
+ */
+function splitRationalBaseRoot(
+	baseForm: NormalForm,
+	exponent: Rational,
+	ctx: NormalizeContext | undefined
+): NormalForm | null {
+	const absN = exponent.n < 0n ? -exponent.n : exponent.n;
+	const g = gcdBigInt(absN, exponent.d);
+	const p = absN / g;
+	const q = exponent.d / g;
+	if (q < 3n || q > MAX_SPLIT_ROOT_INDEX || p > MAX_SPLIT_ROOT_POWER) return null;
+
+	const base = constantRationalOfForm(baseForm);
+	if (base === null || base.n <= 0n) return null;
+
+	const k = p / q;
+	const r = p % q;
+	let positive = k === 0n ? ONE_NORMAL_FORM : powNormalForm(baseForm, Number(k));
+	if (r !== 0n) {
+		const radicand = powRational(base, Number(r));
+		if (radicand.n > MAX_RATIONALIZED_RADICAND || radicand.d > MAX_RATIONALIZED_RADICAND) {
+			return null;
+		}
+		const root = func('sqrt', [rationalToExponentNode(radicand)], {
+			base: number(q.toString())
+		});
+		positive = mulNormalForms(positive, normalizeNode(root, ctx));
+	}
+	return exponent.n < 0n ? divNormalForms(ONE_NORMAL_FORM, positive) : positive;
 }
 
 /**

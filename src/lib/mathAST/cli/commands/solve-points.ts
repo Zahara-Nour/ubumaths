@@ -40,7 +40,7 @@ export interface SolvedValue {
  * Une coordonnée exacte : l'écriture à afficher de `node`, sa valeur ; `null`
  * sans valeur réelle (une lettre, un paramètre).
  */
-function exactCoordinate(
+export function exactCoordinate(
 	node: MathNode,
 	decimal: boolean,
 	approximate?: number
@@ -52,7 +52,7 @@ function exactCoordinate(
 }
 
 /** Une coordonnée approchée : la valeur, écrite à 4 décimales (règle du bouton ≈). */
-function approximateCoordinate(value: number): AnswerCoordinate | null {
+export function approximateCoordinate(value: number): AnswerCoordinate | null {
 	if (!Number.isFinite(value)) return null;
 	const digits = approximateDigitsOf(numericNode(value));
 	if (digits === null) return null;

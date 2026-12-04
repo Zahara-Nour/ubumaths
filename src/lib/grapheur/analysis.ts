@@ -33,10 +33,9 @@ import type { CompiledFn } from '#lib/mathAST/eval/compile.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { visitAST } from '#lib/mathAST/visitor.ts';
-import { findCriticalExtrema, getAllDiscontinuities } from '#lib/mathAST/analysis/index.ts';
-import { solvedPoints } from './registry-questions';
-import { evaluate, evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
-import { exactValueToShow } from '#lib/mathAST/eval/exact-value.ts';
+import { getAllDiscontinuities } from '#lib/mathAST/analysis/index.ts';
+import { extremaPoints, solvedPoints } from './registry-questions';
+import { evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
 import { isInfinity } from '#lib/mathAST/guards.ts';
 import { exactAsymptotes } from './asymptotes-exactes';
 import { touchesZero } from '#lib/mathAST/analysis/near-zero.ts';
@@ -1388,29 +1387,23 @@ export function analyzeFunction(
 			...(point.exactX ? { exactX: point.exactX } : {})
 		}));
 
-		if (ast.derivative && ast.compiledDerivative) {
-			const criticalExtrema = findCriticalExtrema(
-				ast.expression,
-				ast.derivative,
-				ast.compiledFn,
-				ast.compiledDerivative,
-				'x',
-				viewport.xMin,
-				viewport.xMax
-			);
-			extrema = criticalExtrema
-				.filter((cp) => cp.yNumeric >= viewport.yMin && cp.yNumeric <= viewport.yMax)
-				.map((cp) => ({
-					x: cp.xNumeric,
-					y: cp.yNumeric,
-					type: cp.type as 'min' | 'max',
+		// Les extremums aussi (PR C10b-2) : `.variations f dans ]xMin ; xMax[`,
+		// l'étude contrôlée par le balayage, repliée quand la dérivée manque
+		extrema = extremaPoints(ast.expression, viewport).flatMap((point) => {
+			const type = point.extremum;
+			if (type === undefined || point.y < viewport.yMin || point.y > viewport.yMax) return [];
+			return [
+				{
+					x: point.x,
+					y: point.y,
+					type,
 					functionId,
-					confidence: cp.exact ? 1.0 : 0.9,
-					...(cp.exact ? { exactX: cp.x, exactY: simplifyExact(cp.y) } : {})
-				}));
-		} else {
-			extrema = findExtrema(evaluator, viewport, functionId);
-		}
+					confidence: point.exactX ? 1.0 : 0.9,
+					...(point.exactX ? { exactX: point.exactX } : {}),
+					...(point.exactY ? { exactY: point.exactY } : {})
+				}
+			];
+		});
 	} else {
 		roots = findRoots(evaluator, viewport, functionId);
 		extrema = findExtrema(evaluator, viewport, functionId);
@@ -1489,23 +1482,6 @@ function analyzeCached(input: AnalysisInput, viewport: Viewport): FunctionAnalys
 	perExpression.set(key, analysis);
 	analysisCache.set(expression, perExpression);
 	return analysis;
-}
-
-/**
- * L'ordonnée affichée d'un extremum.
- *
- * `findCriticalExtrema` rend `y` comme l'expression évaluée au point critique,
- * non réduite : le sommet de `x² − 2` arrive en `0^2 - 2`, un extremum
- * trigonométrique en `sin(-π/2) - 0.5`. Elle passe par la valeur exacte à
- * afficher commune (lot 5c), la même que le tableau de variations.
- */
-function simplifyExact(node: MathNode): MathNode {
-	try {
-		const result = evaluate(node, { mode: 'exact' });
-		return exactValueToShow(result.status === 'value' ? result.node : node, { source: node });
-	} catch {
-		return node;
-	}
 }
 
 // =============================================================================

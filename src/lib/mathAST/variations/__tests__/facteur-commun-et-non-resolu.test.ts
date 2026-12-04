@@ -185,10 +185,16 @@ describe("f'(x) = 0 que le solveur ne sait pas résoudre : eˣ − x²/2 − 2x"
 		expect(text).not.toMatch(/croissante|decroissante/);
 	});
 
+	// PR C10b-2 (Q-C10b2-3 (a)) : sans intervalle, la phrase qui en demande un ;
+	// avec, les extremums approchés
 	it('la commande .variations ne dit pas « aucun » non plus', () => {
 		const text = commandOutput(expression);
 		expect(text).toContain("f'(x) = 0 n'a pas pu être résolue");
 		expect(text).not.toMatch(/Points critiques : aucun|Extrema : aucun/);
+		expect(text).toContain('Pour des extremums approchés, donne un intervalle');
+		const within = commandOutput(`${expression} dans ]-5 ; 5[`);
+		expect(within).toMatch(/^Je ne sais pas résoudre f'\(x\) = 0 ; extremums approchés : /);
+		expect(within).not.toMatch(/Points critiques : aucun|Extrema : aucun/);
 	});
 });
 

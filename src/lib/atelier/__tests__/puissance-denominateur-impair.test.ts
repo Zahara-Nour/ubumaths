@@ -107,7 +107,8 @@ describe('.variations : f′ affichée comme `.dériver` l’écrit', () => {
 describe('.variations : racine cubique écrite ∛, pas √ (seconde revue)', () => {
 	it.each([
 		['.variations x^(2/3)*(x-5)', 'Minimum local : f(2) = -3*∛4'],
-		['.variations cbrt(x^2)(x-1)', '∛(4/25)']
+		// ∛(4/25) rationalisé en ∛20/5, comme √(1/5) = √5/5 (C10b-2, ordonnée réduite)
+		['.variations cbrt(x^2)(x-1)', 'f(2/5) = -3*∛20/25']
 	])('%s', (input, expected) => {
 		const text = output(input);
 		expect(text).toContain(expected);

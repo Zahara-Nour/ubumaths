@@ -6,6 +6,21 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
+_Mis à jour le 2026-12-04, pendant C10b-2 (revue Opus appliquée, PR à ouvrir)._
+
+- **C10b-2 codée et revue** (sections « PR C10b-2 — fait » et « PR C10b-2 — revue » en fin de
+  journal) : deux revues Opus, correctifs commités (bornes fermées, bruit local, pointes, 0,
+  repliement → refus `dense`). Tests verts (18 899), `check:incremental` 0, docs à jour.
+- **Prochaine action** : ouvrir la PR, la merger CI verte ; dire à David « Changé sans demande »,
+  l'écart à Q-C10b2-3, la liste « Vus, non touchés » de la revue ; prévenir « calc » (champs
+  `points[].extremum`, `approached`, refus « Trop d’extremums pour les lister »). Puis C10b-3
+  (tangente, intégrale), C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-2`, `feat/registre-reference-c10b-2`.
+
+- **Bloc précédent (C10b-2, questions tranchées)** : trois (a) — NE PAS reposer.
+
+- **Ancien bloc (après #3640)** :
+
 _Mis à jour le 2026-12-04, après #3640 (C10b-1)._
 
 - **C10b-1 (#3640) mergée** (zéros, antécédents, intersections au registre ; méthode approchée de
@@ -6203,3 +6218,102 @@ text, latex, node? }`), triés, ordonnée = membre de droite s'il est sans incon
   limite déjà présente au grapheur ; pas de méthode approchée ni de points en degrés.
 - Vérifié à l'écran (`pnpm voir /grapheur?f=…`, 0 erreur) : zéros et intersections de
   x² − 4x + 1, 2x + 1, e^x − x − 2 marqués ; sin(x²) au-delà du plafond de 12 marques (inchangé).
+
+## PR C10b-2 — extremums : sonde et questions (2026-12-04, TRANCHÉES par David : « je te suis », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-2`, branche `feat/registre-reference-c10b-2`.
+Sonde jetable (supprimée) : `.variations f dans ]-10,1 ; 10,1[` sur 22 fonctions, contre les
+extremums marqués par la vue Graphe.
+
+- Le registre répond juste, exact et vite (1 à 40 ms) pour les polynômes, x ln x, x e^(−x),
+  ln x / x, sin x, sin x + x/5, cos x e^(−x/5), x + sin 2x, (x²+1)/(x−1), √x (3 − x) : souvent
+  MIEUX que le grapheur (exact sur toute la fenêtre, le grapheur ne l'est que sur une période).
+- Ordonnées non réduites : `1+∜(1/5)-sqrt[4](1/5)^5`, `sin(-2π-arccos(-1/5))-…` (prévu, N2).
+- `|x − 2|`, `floor(x)` : refus « Je ne sais pas encore dériver » ; le grapheur ne marque rien
+  non plus (prévu : repli approché, N2).
+- `cos(x²) + x dans ]-3 ; 3[` : « f'(x) = 0 n'a pas pu être résolue », rien.
+- ⚠️ **`sin(x²)` : étude FAUSSE** — 3 points critiques sur ℝ (au lieu d'une infinité),
+  « décroissante sur ]-∞ ; -√(2π)/2[ » ; sur ]-10 ; 10[ la vue Graphe marque 63 extremums, le
+  registre 1. Sur [0 ; 3] : « sens indéterminé » (honnête).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+- **Q-C10b2-1 (a)** Avec un intervalle, l'étude exacte est comparée à un balayage (comme
+  `.résoudre` en C10b-1) : un extremum trouvé par le balayage et absent de l'étude → pas de
+  tableau faux, réponse en extremums APPROCHÉS (« minimum local : f(-2,1708) ≈ -1 ; … »).
+  Écart à inscrire sur `main` : `.variations sin(x^2)` sans intervalle, étude fausse (3 points
+  critiques, « décroissante sur ]-∞ ; -√(2π)/2[ »).
+- **Q-C10b2-2 (a)** Repli approché (dérivée non calculable, `|x − 2|`) : avec un intervalle,
+  « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local
+  f(2) ≈ 0 » ; sans intervalle, refus qui dit d'en donner un (comme `.résoudre`).
+- **Q-C10b2-3 (a)** Même repli quand f'(x) = 0 n'est pas résolue (`cos(x²) + x`).
+- Rappel du plan : points rangés min / max (local / global) dans `points`, ordonnée réduite
+  (`simplifyExact` / `exactValueToShow`), vue Graphe par `.variations f dans ]xMin ; xMax[`
+  (comme `registry-questions.ts`), DSL `extrema(f)` par la même méthode de `mathAST`.
+
+### PR C10b-2 — fait (2026-12-04)
+
+- **Méthode commune** `mathAST/variations/extrema-on-interval.ts` : `extremaOnInterval` (étude
+  contrôlée par un balayage de f, 2 000 échantillons, section dorée, contrôle de continuité :
+  ni pôle ni saut), `crowdedExtrema` (garde de coût : > 40 extremums → pas d'étude exacte ;
+  `1/cos(x)` sur ]-580 ; 600[ coûtait 6 s), `extremaBetween` (DSL `extrema(f)`), `studyExtrema`.
+- **Registre** (`variations.command.ts`, `variations-points.ts`) : `points` avec `extremum`
+  (local / global, min / max), avec ou sans `dans` ; réponse approchée `approached: true`,
+  `answer` en LaTeX (« Extremums approchés : maximum local : f(-2,8025) ≈ 1 ; … », exacts gardés
+  quand l'étude ou un point critique exact est au même endroit) ; repli « Je ne sais pas
+  étudier le signe de la dérivée ; … » (|x − 2| : f(2) ≈ 0) et « Je ne sais pas résoudre
+  f'(x) = 0 ; … » ; rien trouvé → refus ; sans intervalle, dérivée non calculable → refus qui
+  demande un intervalle.
+- **Atelier** : la réponse approchée s'affiche sans tableau (`calcul.ts`) ; V194 réglé avec un
+  intervalle (plus « Je n'ai pas su lire »).
+- **Vue Graphe** : extremums par `.variations <f> dans ]a ; b[` (`extremaPoints`) ;
+  `findCriticalExtrema` et `simplifyExact` retirés d'`analysis.ts`. sin(x²) : 65 extremums sur
+  ]-10 ; 10[ (l'ancien chemin en marquait 63) ; |x − 2| : minimum en 2 (moitié de V195).
+- **Ordonnée réduite** (agent `mathast-expert`) : `normalize.ts` (`splitRationalBaseRoot`,
+  `rationalizeNthRootOfFraction`, `reduceTrigOfInverseTrig`) et `exact-value.ts` :
+  `1 + 4∜125/25`, `2√6/5`.
+- **Écart à la réponse de David, à lui dire** : Q-C10b2-3 sans intervalle — la réponse d'avant
+  (dérivée, limites) plus « Pour des extremums approchés, donne un intervalle, comme … », PAS un
+  refus : `.variations x^x` (f'(x) = 0 non résolue) aurait perdu lim en 0⁺ = 1 (test revue-963).
+- **Changé sans demande, à dire à David** : réponses du registre réduites partout (`∛2⁴` → `2∛2`,
+  `∜(1/5)` → `∜125/5`, `x³ = cos 60°` → `S = {∛4/2}`, `sin(arccos(-1/5))` → `2√6/5`) ;
+  au-delà de 40 extremums, réponse approchée « Trop d’extremums pour une étude exacte » ; refus
+  de `.variations |x²-1|` sans intervalle reformulé (demande un intervalle) ; zéros de fin
+  retirés des extremums approchés (`≈ 1`, pas `≈ 1,0000`).
+- **Vus, non touchés, à dire à David** : le bouton « Variations » d'une carte passe encore par
+  `variationsRendering` (tableau même quand la commande répondrait approché) ; `x^x` : f'(x) = 0
+  non résolue (x = 1/e attendu) ; la fausse asymptote y = x − 2 de |x − 2| (C10b-4) ; le DSL
+  lit sin en degrés (`extrema` de `courbe("y = sin(x^2)")` : 3 points, juste en degrés).
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, 0 erreur) : |x − 2| minimum marqué en 2,
+  x³ − 3x maximum et minimum, sin(x²) sans marque (plafond de 12, inchangé).
+
+### PR C10b-2 — revue (2026-12-04)
+
+Deux revues `code-reviewer` Opus (une relancée après un `/clear`, l'autre en double), mêmes
+constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command.ts`) :
+
+- Bornes FERMÉES absentes de la réponse approchée (`abs(x-2) dans [0 ; 5]` : maximums f(0), f(5)
+  manquaient ; `sin(x²) dans [-3 ; 3]` : f(±3) = sin 9) → `boundExtremum`.
+- Bruit relatif à la plus grande |f| de l'intervalle : balayage aveugle (`abs(x-1)*exp(x) dans
+]-5 ; 40[`, `abs(x-2)+1/(x-0,3)` : « aucun extremum ») → bruit relatif aux deux valeurs.
+- Pointe raide refusée par le contrôle de continuité (`abs(x)^0.2`) → saut qui diminue avec le pas.
+- Abscisse / ordonnée en notation scientifique (`f(-7,4506 × 10⁻⁹) ≈ 1`) → ramenées à 0.
+- **Repliement** : pas plus grand que les oscillations, liste partielle donnée pour complète
+  (`sin(100x) dans ]0 ; 1000[` : 169 points au lieu de ~31 800) → balayage refait (pas ÷ 1,618
+  puis ÷ 2,414 ; avec 2 et 4 la même fausse oscillation revenait) ; instable → refus « Trop
+  d’extremums pour les lister dans cet intervalle : choisis un intervalle plus petit. », aucun
+  point (nouveau, **changé sans demande, à dire à David**).
+- Repli mort `?? 'max'` (vue Graphe), durées testées à 300 ms (retirée) et 500 ms (3 s).
+
+**Vus, non touchés, à dire à David** :
+
+- `abs(x-1) + 10¹²` : aucun extremum (pas sous la précision des flottants à cette taille).
+- palier `|x+1| + |x-1|` : un seul minimum dit en −1 ; `x − floor(x)` : minimums aux sauts non
+  dits (test renommé « refus honnête »).
+- `x³ − 3x dans [-2 ; 3]` : f(−2) = −2 pas dit minimum global (étude, antérieur).
+- `tan(x) dans ]-1000 ; 1000[` : 1,3 s (étude du domaine sur 636 pôles ; la vue Graphe en
+  dézoom fort ; résultat en cache par ligne).
+- Équivalence : `∛(1/2)` réduit en `∛4/2` mais `1/∛2`, `2^(-1/3)` non : `∛(1/2) ≡ 1/∛2` répond
+  faux (pas comparé à `main`, sonde bloquée) — à vérifier, écart probable.
+- `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
+  reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).

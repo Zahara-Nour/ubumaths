@@ -80,6 +80,11 @@ export interface AnswerPoint {
 	readonly id: string;
 	readonly x: AnswerCoordinate;
 	readonly y: AnswerCoordinate;
+	/**
+	 * `.variations` (PR C10b-2) : la nature de l'extremum. Une réponse approchée
+	 * (`approached`) ne dit que « local ».
+	 */
+	readonly extremum?: 'local_minimum' | 'local_maximum' | 'global_minimum' | 'global_maximum';
 }
 
 export interface ReplExecutionResult {
@@ -242,8 +247,18 @@ export interface ReplExecutionResult {
 	 * sinon le membre de gauche calculé en la solution (`f(x) = g(x)` : f(x)).
 	 * Absents pour une inéquation, une famille périodique sans intervalle, une
 	 * solution sous condition ou qui dépend d'un paramètre, une réponse en degrés.
+	 *
+	 * `.variations` (PR C10b-2) : ses extremums, triés par abscisse, chacun avec
+	 * sa nature (`extremum`) ; absents quand il n'y en a aucun.
 	 */
 	readonly points?: readonly AnswerPoint[];
+
+	/**
+	 * `.variations f dans I` (PR C10b-2) : la réponse est en extremums APPROCHÉS
+	 * (l'étude exacte en a manqué, ou n'a pas conclu) — pas de tableau de
+	 * variations à dessiner ; `answer` dit ces extremums.
+	 */
+	readonly approached?: true;
 
 	/**
 	 * `.stats` (PR C8a bis) : le tableau valeur / effectif / fréquence / effectif

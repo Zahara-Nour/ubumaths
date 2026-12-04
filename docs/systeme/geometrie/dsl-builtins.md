@@ -96,6 +96,10 @@ existant, rien n'est créé), **—** (effet seul).
 | `foyers`         | `foyers(c)` (conique) : crée des points libres (`createFreePoint`)                                                                                                                                             | points           |
 
 `zeros`/`extrema`/`inflections` cherchent sur `[-10 ; 10]` (`FUNCTION_SEARCH_XMIN/XMAX`).
+`extrema` passe par la même méthode que `.variations f dans ]-10 ; 10[` du registre
+(`extremaBetween` de `mathAST/variations/extrema-on-interval.ts`, PR C10b-2) : étude exacte
+contrôlée par un balayage, repliée quand f'(x) = 0 n'est pas résolue. ⚠️ `courbe` lit sin et cos
+en degrés : `extrema` de `courbe("y = sin(x^2)")` trouve x² = ±90.
 `point_sur` d'une courbe paramétrique se déplace par Newton (`findClosestParameterOnCurve`).
 
 ### Lignes

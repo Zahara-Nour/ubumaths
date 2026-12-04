@@ -1707,6 +1707,17 @@ function runEngineCommand(
 	// ⚠️ `.variations` rendait le bloc d'un terminal (`{-2}/{(2x-1)^2}`, `-inf`,
 	// « decroissante ») : la dérivée en LaTeX, le tableau quand il se dessine,
 	// le détail à déplier — comme le bouton « Variations » (2026-10-09)
+	// Réponse en extremums APPROCHÉS (PR C10b-2) : l'étude exacte en a manqué
+	// ou n'a pas conclu — la réponse du registre, jamais son tableau (faux)
+	if (name === 'variations' && result.success && result.approached === true) {
+		return {
+			kind: 'commande',
+			input,
+			output: rendered.text,
+			latex: result.answer ?? rendered.latex,
+			...noted
+		};
+	}
 	if (name === 'variations' && result.success) {
 		const rendering = variationsRendering(
 			finalArgs?.expression ?? argument,
