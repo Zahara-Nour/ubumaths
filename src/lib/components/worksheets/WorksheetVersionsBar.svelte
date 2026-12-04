@@ -6,7 +6,8 @@
 	(recopie de la dernière, refusée tant qu'elle est en préparation, Q10), « Marquer prête » /
 	« Repasser en préparation » (refusé si une affectation l'utilise, Q11), note, suppression
 	(refusée si une affectation l'utilise, si c'est la seule, ou si un élève a signalé une erreur
-	sur un de ses exercices). Bandeau : qui voit la version affichée.
+	sur un de ses exercices), « Dupliquer cette version » (fiche neuve à partir d'elle, Q15).
+	Bandeau : qui voit la version affichée.
 
 	Changer de version = changer `?version=` dans l'adresse : la page recharge son contenu.
 -->
@@ -19,7 +20,17 @@
 	import { Textarea } from '#lib/components/ui/textarea/index.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { VERSION_PARAM, latestOf } from '#lib/exercises/edited-version.ts';
-	import { History, Plus, Pencil, Trash2, Loader2, Info, CircleCheck, Undo2 } from '@lucide/svelte';
+	import {
+		History,
+		Plus,
+		Pencil,
+		Trash2,
+		Loader2,
+		Info,
+		CircleCheck,
+		Undo2,
+		Copy
+	} from '@lucide/svelte';
 
 	// ============================================================================
 	// TYPES
@@ -139,6 +150,29 @@
 	function openNoteDialog() {
 		noteDraft = edited?.note ?? '';
 		noteDialogOpen = true;
+	}
+
+	/** Q15 : une fiche neuve en v1, à partir de la version affichée (A9) ; ouverte aussitôt */
+	async function duplicateVersion() {
+		if (!edited) return;
+		busy = true;
+		try {
+			const response = await fetch(
+				`/api/worksheets/${worksheetId}/duplicate?version=${encodeURIComponent(edited.id)}`,
+				{ method: 'POST' }
+			);
+			if (!response.ok) {
+				toaster.error(await errorMessage(response, 'Impossible de dupliquer cette version'));
+				return;
+			}
+			const { worksheet } = (await response.json()) as { worksheet: { id: string } };
+			toaster.success(`Fiche dupliquée à partir de la v${edited.number}`);
+			await goto(`/dashboard/teacher/contenu/worksheets/${worksheet.id}`);
+		} catch {
+			toaster.error('Erreur réseau');
+		} finally {
+			busy = false;
+		}
 	}
 
 	async function createVersion() {
@@ -311,6 +345,16 @@
 			<Button variant="ghost" size="sm" onclick={openNoteDialog} disabled={!edited}>
 				<Pencil class="mr-1 h-4 w-4" />
 				Note
+			</Button>
+			<Button
+				variant="ghost"
+				size="sm"
+				onclick={duplicateVersion}
+				disabled={busy || !edited}
+				title="Une fiche neuve, à partir de cette version"
+			>
+				<Copy class="mr-1 h-4 w-4" />
+				Dupliquer cette version
 			</Button>
 			<Button
 				variant="ghost"

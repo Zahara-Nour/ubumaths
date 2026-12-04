@@ -271,7 +271,19 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   (404). API : `/api/worksheets/[id]/versions` (GET, POST) et `/versions/[versionId]` (PATCH note et
   état, DELETE), `server/worksheets/worksheet-versions.ts`. Le `CorrectionManager` d'une affectation
   lit les exercices de la version de l'affectation. Dupliquer une fiche recopie la version affichée
-  (`POST /api/worksheets/[id]/duplicate?version=<id>`, sinon la dernière).
+  (`POST /api/worksheets/[id]/duplicate?version=<id>`, sinon la dernière) : « Dupliquer cette
+  version » de la barre (Q15) ; la liste des fiches duplique la dernière. Le **total fixé à la
+  main** suit la règle du contenu : refusé (400) sur une version prête d'une fiche publiée (Q12).
+- **Version d'une affectation** (ADR 0050, PR 1c) : `WorksheetAssignmentForm.svelte` a un menu
+  « Version de la fiche » (versions **prêtes** seulement, la plus récente d'abord, à partir de deux :
+  A8), à la création (défaut : la dernière prête) comme à la modification ; un changement de version
+  se confirme (« N élèves verront la nouvelle composition à leur prochaine ouverture »). Dans la
+  liste des affectations, une fiche à deux versions ou plus montre « v1 » sur chaque carte, et
+  « Une version plus récente existe (v2) » + « Passer à la v2 » (même confirmation) quand une version
+  prête plus récente existe. Calculs : `src/lib/worksheets/assignment-version.ts`. API :
+  `worksheet_version_id` du POST `/api/worksheets/[id]/assignments` et du PATCH
+  `/api/worksheets/assignments/[assignmentId]` (`assertAssignableWorksheetVersion` : version prête de
+  la fiche, sinon 400). Test : `tests/integration/versions-fiche-affectations.test.ts`.
 - Le **niveau de guidage** d'un exercice, choisi à l'affectation
   (`worksheet_assignments.guidance_level`, guidé par défaut), **jamais tiré** :
   `guidanceVariationIndex` (`src/lib/worksheets/student-copy.ts`) prend le niveau demandé, sinon le

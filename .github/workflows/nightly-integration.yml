@@ -229,6 +229,8 @@ on:
       - 'src/routes/api/teacher/chapter-templates/*/document-upload-url/*server.ts'
       - 'src/routes/api/teacher/chapter-templates/*/documents/*server.ts'
       - 'src/routes/api/worksheets/*/*server.ts'
+      - 'src/routes/api/worksheets/*/assignments/*server.ts'
+      - 'src/routes/api/worksheets/assignments/*/*server.ts'
       - 'src/routes/api/worksheets/*/assignments/*/reports/*/*server.ts'
       - 'src/routes/api/worksheets/*/duplicate/*server.ts'
       - 'src/routes/api/worksheets/*/exercise-number/*/*server.ts'

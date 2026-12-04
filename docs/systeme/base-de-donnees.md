@@ -461,7 +461,14 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   version de SON affectation par `student_worksheet_version_total_points` (SECURITY DEFINER, garde
   `student_has_worksheet_version_access`). Gardes en SECURITY DEFINER : elles voient toutes les
   affectations et tous les signalements, y compris ceux que la RLS cache au prof. Réordonner
-  (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation. **Accès** : l'élève
+  (`reorder_worksheet_exercises` / `_sections`) : brouillon, ou lignes d'une version en préparation.
+  **Affectations** (PR 1c, `20261204055137`, déclencheurs invoker) : une affectation ne désigne
+  qu'une version **prête** de sa fiche, à la création comme au changement (`VF006`) ; au changement
+  de version, les réglages « correction visible » (`worksheet_assignment_exercise_settings`) passent
+  sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
+  (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
+  `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
+  **Accès** : l'élève
   ne lit que les lignes et sections de la version de SON affectation
   (`student_has_worksheet_version_access`, aussi dans `student_has_exercise_access`) ; une version
   se lit par le prof et l'admin qui lisent la fiche, jamais par un élève (la note peut nommer une

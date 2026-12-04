@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3638._
+_Mis à jour le 2026-12-04, PR 1c ouverte (affectations)._
 
-- **État** : 1a (#3636) et 1b (#3638, éditeur des versions) mergées et migrées en prod (54 versions,
-  total recopié sans écart). Ni l'une ni l'autre livrée (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 1c (affectations : choisir la version, « Passer à la v2 », fermer
-  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`). À faire
-  en tête de la 1c : (a) **Q12** ci-dessous ; (b) « Dupliquer » de la liste des fiches sur la
-  version affichée (`?version=`).
+- **État** : 1a (#3636) et 1b (#3638) mergées et migrées en prod ; 1c (affectations) en PR, revues
+  faites. Ni 1a ni 1b ni 1c livrées (`deploy:prod` sur demande de David).
+- **Prochaine action** : CI verte → merge → `db:migrate` de `20261204055137` (additive, 4 conditions
+  réunies : accès tranché le 2026-12-04, preuve rouge, audit sans bloquant, rollback écrit). Puis
+  PR 2 (déclinaisons), phase 0 déjà validée (B1-B15, D8).
 - **En attente de David** : rien.
-- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; « Dupliquer »
-  de la liste des fiches recopie la dernière version (`?version=` de la route pas branché à l'écran) ;
-  un appel de route en test d'intégration doit passer `url` (la version affichée y est lue).
-- **Worktree / branche** : aucun (retiré après #3638).
+- **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
+  qu'une version prête (décors de test sur une version en préparation : mode `replica`).
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations` · `feat/versions-fiches-affectations`.
 
 ## Origine
 
@@ -297,3 +295,56 @@ quand `total_points` est envoyé), et plus sur une version prête qu'une affecta
 le total sert à calculer la note ; le changer après coup changerait les notes déjà rendues. Pour
 corriger un total faux sur une fiche affectée : une v2, puis « Passer à la v2 » (1c). À coder en tête
 de la 1c, avec un test.
+
+## Plan de la PR 1c (2026-12-04, questions posées à David)
+
+Relevé : une affectation porte `worksheet_version_id` (défaut : dernière prête, par déclencheur ;
+le POST la fixe déjà). Se rattachent à une ligne de fiche : `worksheet_assignment_exercise_settings`
+(correction visible, par ligne) et `worksheet_error_reports` ; le tuteur cite l'exercice
+(`exercises.id`), pas la ligne. La copie de l'élève se calcule sur `line_id` : A12 tient seul.
+Aujourd'hui, par PostgREST direct, l'auteur peut aussi déplacer une ligne d'une version à l'autre
+(`worksheet_version_id` d'une ligne ou d'une section, pas seulement `line_id`).
+
+Étapes :
+
+0. **Q12** : PUT de la fiche, `total_points` refusé (409) sur une version prête utilisée ; test.
+1. **Migration** : une affectation ne désigne qu'une version **prête** (insert et update) ; au
+   changement de version, un déclencheur déplace les réglages « correction visible » vers la ligne
+   de même `line_id` (quel que soit le chemin d'écriture) ; `line_id` et `worksheet_version_id`
+   d'une ligne ou d'une section fixés après création.
+2. **API** : GET des affectations avec le numéro de version et la dernière prête ; PATCH accepte
+   `worksheet_version_id` (même fiche, prête, sinon 400).
+3. **Écran** : menu de version dans le formulaire d'affectation ; badge « v1 · une version plus
+   récente existe (v2) » et « Passer à la v2 » (confirmation, nombre d'élèves) dans la liste ;
+   « Dupliquer » sur la version affichée.
+
+**Validé par David le 2026-12-04 (« je valide »)** : accès (personne ne gagne de lecture ; l'auteur
+perd trois écritures directes), Q13 (menu à la création et à la modification, versions prêtes
+seulement, bouton « Passer à la vN » dans la liste avec confirmation), Q14 (réglage de correction
+d'un exercice absent de la nouvelle version effacé ; signalements gardés), Q15 (« Dupliquer cette
+version » dans le menu des versions de l'éditeur ; la liste garde la dernière).
+
+## Journal de la 1c (2026-12-04)
+
+- Migration `20261204055137` (déclencheurs invoker) : VF006 (affectation → version prête de sa
+  fiche, création et changement), réglages de correction déplacés par `line_id` au changement de
+  version (Q14 : effacé si l'exercice n'existe plus), VF007 (`line_id` et version d'une ligne ou
+  d'une section fixes). Test `tests/integration/versions-fiche-affectations.test.ts` (11) ; preuve
+  rouge sans la migration : 10 rouges (le 11e, signalement gardé, tenait déjà).
+- Tests 1a et 1b : rollbacks enchaînés (1c d'abord) ; décor 1a « affectation B sur la v2 en
+  préparation » posé en mode `replica` ; contrainte d'unicité de `line_id` prouvée par insertion.
+- Q12 fait (PUT de la fiche : `assertWorksheetVersionEditable` quand `total_points` est envoyé, 400).
+- Écran : menu de version du formulaire (création et modification, confirmation au changement),
+  badge « v1 » et « Passer à la v2 » dans la liste, « Dupliquer cette version » dans la barre.
+  Vérifié à l'écran (Playwright, prof local) : bascule v1 → v2 puis retour par le formulaire, bandeau
+  de l'éditeur à jour, copie de la v1 à 9 exercices quand la v2 en a 8 ; aucune erreur de console.
+- Revues (2026-12-04). Code : un signalement fait avant un changement de version se numérotait 0
+  côté prof → `fetchCopyNumbering` numérote une ligne d'une autre version par sa référence fixe dans
+  la version actuelle, sinon dans sa version d'origine (test rouge puis vert). Notés sans correctif :
+  course « Passer à la v2 » contre « repasser en préparation » (deux onglets du même auteur ; VF004
+  et VF006 ne verrouillent pas la version) ; PATCH qui écrit classes et élèves avant un refus VF006
+  de course ; VF007 ne ferme que l'UPDATE (supprimer puis réinsérer une ligne reste possible à
+  l'auteur, sans gain de lecture) ; Q12 tenue par la route seule (l'auteur peut écrire le total par
+  PostgREST direct). Sécurité : aucun bloquant ; test ajouté : l'admin change la version de
+  l'affectation d'un prof, les réglages suivent. À dire à David : un ancien membre de classe passé
+  en v2 lit les lignes de la v2 (il lisait toute la fiche avant la 1a).

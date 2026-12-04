@@ -77,6 +77,44 @@ describe('fetchCopyNumbering', () => {
 		expect(numbering.numberOf(OTHER_ASSIGNMENT_ID, STUDENTS[0], ROWS[0].id)).toBeNull();
 	});
 
+	it('signalement fait en v1, affectation passée en v2 : numéro dans la v2, sinon celui de la v1 (ADR 0050)', async () => {
+		// v1 : A, B, C ; v2 : C, A (B retiré, ordre changé) ; l'affectation désigne la v2
+		const V1 = VERSION_ID;
+		const V2 = '550e8400-e29b-41d4-a716-446655440013';
+		const v1 = ROWS.slice(0, 3);
+		const v2 = [
+			{
+				...v1[2],
+				id: '550e8400-e29b-41d4-a716-446655440701',
+				worksheet_version_id: V2,
+				position: 1
+			},
+			{
+				...v1[0],
+				id: '550e8400-e29b-41d4-a716-446655440702',
+				worksheet_version_id: V2,
+				position: 2
+			}
+		];
+		const numbering = await fetchCopyNumbering(
+			mock({
+				worksheets: { data: { config: {} }, error: null },
+				worksheet_exercises: { data: [...v1, ...v2], error: null },
+				worksheet_assignments: { data: [{ ...ASSIGNMENT, worksheet_version_id: V2 }], error: null }
+			}).client,
+			WORKSHEET_ID,
+			[ASSIGNMENT_ID]
+		);
+		expect(V1).not.toBe(V2);
+		// A (ligne de la v1) est le 2e de la v2 ; C, le 1er
+		expect(numbering.numberOf(ASSIGNMENT_ID, STUDENTS[0], v1[0].id)).toBe(2);
+		expect(numbering.numberOf(ASSIGNMENT_ID, STUDENTS[0], v1[2].id)).toBe(1);
+		// B, retiré en v2 : le numéro qu'il avait en v1
+		expect(numbering.numberOf(ASSIGNMENT_ID, STUDENTS[0], v1[1].id)).toBe(2);
+		// Une ligne de la v2 : son numéro
+		expect(numbering.numberOf(ASSIGNMENT_ID, STUDENTS[0], v2[1].id)).toBe(2);
+	});
+
 	it('exercice inconnu : aucun numéro', async () => {
 		const numbering = await fetchCopyNumbering(mock().client, WORKSHEET_ID, [ASSIGNMENT_ID]);
 		expect(

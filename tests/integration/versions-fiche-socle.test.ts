@@ -57,6 +57,7 @@ interface LignePartagee {
 
 const MIGRATION = 'supabase/migrations/20261203192014_versions_fiche_socle.sql';
 const MIGRATION_EDITEUR = 'supabase/migrations/20261203221052_versions_fiche_editeur.sql';
+const MIGRATION_AFFECTATIONS = 'supabase/migrations/20261204055137_versions_fiche_affectations.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -314,7 +315,11 @@ beforeAll(async () => {
 		)
 	).id;
 
-	// L'affectation de la classe B désigne la v2 (choix explicite)
+	// L'affectation de la classe B désigne la v2 (choix explicite). La v2 reste en préparation pour
+	// les tests de la dernière version prête, ce que la garde de la 1c (VF006) refuse : déclencheurs
+	// coupés le temps de cette seule écriture
+	await pg.query('begin');
+	await pg.query(`set local session_replication_role = 'replica'`);
 	affectationB = (
 		await un<{ id: string }>(
 			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
@@ -322,6 +327,7 @@ beforeAll(async () => {
 			[ficheId, v2, profId]
 		)
 	).id;
+	await pg.query('commit');
 	await sql(
 		'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
 		[affectationB, classeB]
@@ -414,8 +420,9 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				`delete from public.worksheet_sections s
 				  where not exists (select 1 from public.worksheets w where w.id = s.worksheet_id)`
 			);
-			// La migration de l'éditeur (1b) dépend de la table des versions : son rollback d'abord,
-			// dans l'ordre inverse des migrations
+			// Les migrations de l'éditeur (1b) et des affectations (1c) dépendent de la table des
+			// versions : leurs rollbacks d'abord, dans l'ordre inverse des migrations
+			await pg.query(extractRollback(MIGRATION_AFFECTATIONS));
 			await pg.query(extractRollback(MIGRATION_EDITEUR));
 			// Le rollback ne se joue que sans v2 (en-tête de la migration) : le décor de cette suite et
 			// d'autres en ont, retirées ici dans la transaction annulée.
@@ -465,6 +472,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 
 			await pg.query(migration);
 			await pg.query(readFileSync(MIGRATION_EDITEUR, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_AFFECTATIONS, 'utf-8'));
 
 			const versions = await sql<{ id: string; number: number; status: string }>(
 				'select id, number, status from public.worksheet_versions where worksheet_id = $1',
@@ -574,13 +582,14 @@ describe('clés : une version de LA fiche, une version utilisée reste', () => {
 					 values ($1, $2, $3, 'draft')`,
 					[ficheId, autreV1, profId]
 				)
-			).toBe('23503');
+			).toBe('VF006');
+			// La garde de la 1c (VF006 : une version prête DE SA FICHE) refuse avant la clé étrangère
 			expect(
 				await essayer(
 					'update public.worksheet_assignments set worksheet_version_id = $1 where id = $2',
 					[autreV1, affectationA]
 				)
-			).toBe('23503');
+			).toBe('VF006');
 		} finally {
 			await pg.query('rollback');
 		}
@@ -617,18 +626,13 @@ describe('clés : une version de LA fiche, une version utilisée reste', () => {
 	it('référence fixe : une seule fois par version', async () => {
 		await pg.query('begin');
 		try {
-			expect(
-				await essayer('update public.worksheet_exercises set line_id = $1 where id = $2', [
-					ligneV2,
-					ligneNeuveV2
-				])
-			).toBe('accepté');
-			expect(
-				await essayer('update public.worksheet_exercises set line_id = $1 where id = $2', [
-					ligneV1,
-					ligneNeuveV2
-				])
-			).toBe('23505');
+			// La référence ne se réécrit plus (1c, VF007) : l'unicité se prouve par une insertion
+			const copie = `insert into public.worksheet_exercises
+				 (worksheet_id, worksheet_version_id, line_id, section_id, exercise_id, exercise_version_id, position)
+				 select worksheet_id, worksheet_version_id, $1, section_id, exercise_id, exercise_version_id, 9
+				 from public.worksheet_exercises where id = $2`;
+			expect(await essayer(copie, [crypto.randomUUID(), ligneNeuveV2])).toBe('accepté');
+			expect(await essayer(copie, [ligneV1, ligneNeuveV2])).toBe('23505');
 		} finally {
 			await pg.query('rollback');
 		}

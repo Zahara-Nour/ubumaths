@@ -131,6 +131,27 @@ export function assertWorksheetVersionEditable(
 }
 
 /**
+ * La version qu'une affectation désigne, choisie par le prof (ADR 0050, A4, Q13) : une version
+ * PRÊTE de cette fiche. Autre fiche, inconnue ou en préparation : 400 (la base refuse aussi,
+ * VF006). Lecture en échec : 500.
+ */
+export async function assertAssignableWorksheetVersion(
+	supabase: Sb,
+	worksheetId: string,
+	versionId: string
+): Promise<EditedWorksheetVersion> {
+	const version = await fetchWorksheetVersion(supabase, worksheetId, versionId);
+	if (!version) throw error(400, 'Cette version n’est pas une version de la fiche');
+	if (version.status !== 'ready') {
+		throw error(
+			400,
+			`La v${version.number} est en préparation : marquez-la prête avant de la distribuer`
+		);
+	}
+	return version;
+}
+
+/**
  * La version que l'éditeur montre et modifie : la dernière (ADR 0050). `null` : fiche illisible
  * pour l'appelant, ou lecture en échec (journalisée).
  */
