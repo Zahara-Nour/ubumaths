@@ -2042,6 +2042,22 @@ Doublons qui restent, chacun pour un autre besoin :
 - `.solve` rend ses solutions **rangées** (`quantities`, C10a-N4 : `solution1`…, `x₁`, valeur
   à pleine précision, `text`, `exact`, `fraction` si rationnelle ; `solutionQuantities`), pour la
   calculatrice. Pas pour une inéquation, ni avec `dans [a ; b]`.
+- **PR C10b-1 de `registre-reference` (2026-12-04)** — `.solve` d'une équation à une inconnue à
+  ensemble FINI (avec ou sans `dans`) rend aussi ses **points** (`points`, `AnswerPoint` /
+  `AnswerCoordinate` de `cli/web/types.ts`, `solutionPoints` de `cli/commands/solve-points.ts`) :
+  `point1`…, triés par abscisse ; chaque coordonnée a `value`, `exact`, `text` (comme
+  `quantities.text`), `latex` (exacte, sinon l'approchée à 4 décimales) et `node` quand elle est
+  exacte. Ordonnée : le membre de droite s'il ne contient pas l'inconnue (`f(x) = 3` → 3), sinon le
+  membre de gauche en la solution (`f(x) = g(x)` → f(x)). Pas de points en degrés, pour une
+  inéquation, une famille sans intervalle, une solution sous condition. `writeTyped` les écrit à la
+  française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : quand l'exact ne
+  résout pas (ou en partie), `approachedZeros` (`solve.command.ts`) balaie avec
+  `findNumericRoots` (`analysis/roots.ts`, exporté), bornes ouvertes ou fermées respectées, et
+  répond `S ≈ {…}` ; rien trouvé : refus `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans
+  cet intervalle. » (le balayage ne garantit pas l'absence) ; famille périodique (énumération
+  tronquée), réunion, borne infinie, degrés : le refus d'avant. **Sans intervalle**, l'équation non
+  résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
+  La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
 - Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
   `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
   `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`

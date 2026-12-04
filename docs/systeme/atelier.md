@@ -1936,7 +1936,13 @@ expression littérale, une grandeur (le moteur la calcule par une autre branche)
 `exactLatex` (mode décimal) pour un calcul, et `approximateLatex` pour `.solve`, intervalle compris
 (`S ≈ {−1,4142 ; 1,4142}` ; rien pour une famille périodique, une inéquation, un seuil en ln qui dit
 déjà sa valeur approchée, ni quand la réponse est elle-même approchée : `x³ − 3x + 1 = 0` →
-`S ≈ {−1,8794 ; 0,3473 ; 1,5321}`, V190, PR C10a). Quand les ÉTAPES donnent la réponse, le bouton approche leurs solutions
+`S ≈ {−1,8794 ; 0,3473 ; 1,5321}`, V190, PR C10a). Depuis la PR C10b-1 (2026-12-04), `.résoudre
+… dans I` sur un intervalle borné passe à la méthode approchée quand l'exact échoue (`.résoudre
+e^x = x + 2 dans [-10 ; 10]` → `S ≈ {−1,8414 ; 1,1462}` ; rien trouvé : « Je n’ai trouvé aucune
+solution dans cet intervalle. ») ; sans intervalle, le refus dit d'en donner un (« Je ne sais pas
+la résoudre exactement : donne un intervalle pour des valeurs approchées, comme .résoudre … dans
+[-10 ; 10]. ») ; le moteur range aussi les points de la réponse (`points`, détail dans
+[mathast/README.md](mathast/README.md)). Quand les ÉTAPES donnent la réponse, le bouton approche leurs solutions
 (`SolvedSteps.approximate`), dans leur ordre et leur forme — pas celles du moteur, triées. Mêmes
 boutons sur l'image d'un nombre et « Résoudre f(x) = 0 » des cartes.
 `.mode décimal` suit la même règle (2026-10-11) : 4 décimales, `≈` à l'écran comme dans le texte
