@@ -6,6 +6,21 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
+_Mis à jour le 2026-12-04, pendant C10b-2 (questions tranchées, rien codé)._
+
+- **C10b-2 en cours** (extremums) : sonde faite, trois questions TRANCHÉES (« je te suis », les
+  trois (a)) — section « PR C10b-2 — extremums : sonde et questions » en fin de journal. NE PAS
+  reposer.
+- **Prochaine action** : inscrire sur `main` l'écart `sin(x²)` (étude fausse sans intervalle),
+  puis tests rouges (points rangés de `.variations … dans`, ordonnée réduite, balayage qui
+  remplace un tableau faux, repli approché `|x−2|` et `cos(x²)+x`, refus sans intervalle),
+  méthode commune dans `mathAST` (registre + DSL `extrema`), vue Graphe par le registre
+  (`grapheur/analysis.ts`, `registry-questions.ts`), revue `code-reviewer` Opus.
+  Puis C10b-3 (tangente, intégrale), C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-2`, `feat/registre-reference-c10b-2`.
+
+- **Ancien bloc (après #3640)** :
+
 _Mis à jour le 2026-12-04, après #3640 (C10b-1)._
 
 - **C10b-1 (#3640) mergée** (zéros, antécédents, intersections au registre ; méthode approchée de
@@ -6203,3 +6218,35 @@ text, latex, node? }`), triés, ordonnée = membre de droite s'il est sans incon
   limite déjà présente au grapheur ; pas de méthode approchée ni de points en degrés.
 - Vérifié à l'écran (`pnpm voir /grapheur?f=…`, 0 erreur) : zéros et intersections de
   x² − 4x + 1, 2x + 1, e^x − x − 2 marqués ; sin(x²) au-delà du plafond de 12 marques (inchangé).
+
+## PR C10b-2 — extremums : sonde et questions (2026-12-04, TRANCHÉES par David : « je te suis », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-2`, branche `feat/registre-reference-c10b-2`.
+Sonde jetable (supprimée) : `.variations f dans ]-10,1 ; 10,1[` sur 22 fonctions, contre les
+extremums marqués par la vue Graphe.
+
+- Le registre répond juste, exact et vite (1 à 40 ms) pour les polynômes, x ln x, x e^(−x),
+  ln x / x, sin x, sin x + x/5, cos x e^(−x/5), x + sin 2x, (x²+1)/(x−1), √x (3 − x) : souvent
+  MIEUX que le grapheur (exact sur toute la fenêtre, le grapheur ne l'est que sur une période).
+- Ordonnées non réduites : `1+∜(1/5)-sqrt[4](1/5)^5`, `sin(-2π-arccos(-1/5))-…` (prévu, N2).
+- `|x − 2|`, `floor(x)` : refus « Je ne sais pas encore dériver » ; le grapheur ne marque rien
+  non plus (prévu : repli approché, N2).
+- `cos(x²) + x dans ]-3 ; 3[` : « f'(x) = 0 n'a pas pu être résolue », rien.
+- ⚠️ **`sin(x²)` : étude FAUSSE** — 3 points critiques sur ℝ (au lieu d'une infinité),
+  « décroissante sur ]-∞ ; -√(2π)/2[ » ; sur ]-10 ; 10[ la vue Graphe marque 63 extremums, le
+  registre 1. Sur [0 ; 3] : « sens indéterminé » (honnête).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+- **Q-C10b2-1 (a)** Avec un intervalle, l'étude exacte est comparée à un balayage (comme
+  `.résoudre` en C10b-1) : un extremum trouvé par le balayage et absent de l'étude → pas de
+  tableau faux, réponse en extremums APPROCHÉS (« minimum local : f(-2,1708) ≈ -1 ; … »).
+  Écart à inscrire sur `main` : `.variations sin(x^2)` sans intervalle, étude fausse (3 points
+  critiques, « décroissante sur ]-∞ ; -√(2π)/2[ »).
+- **Q-C10b2-2 (a)** Repli approché (dérivée non calculable, `|x − 2|`) : avec un intervalle,
+  « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local
+  f(2) ≈ 0 » ; sans intervalle, refus qui dit d'en donner un (comme `.résoudre`).
+- **Q-C10b2-3 (a)** Même repli quand f'(x) = 0 n'est pas résolue (`cos(x²) + x`).
+- Rappel du plan : points rangés min / max (local / global) dans `points`, ordonnée réduite
+  (`simplifyExact` / `exactValueToShow`), vue Graphe par `.variations f dans ]xMin ; xMax[`
+  (comme `registry-questions.ts`), DSL `extrema(f)` par la même méthode de `mathAST`.
