@@ -12,7 +12,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la grille demande sa valeur au registre, PR C10c, 2026-12-04 ; la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -1123,12 +1123,18 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   sous un exposant (`2^A1`, `2^-A1`) —, puis la valeur de la cellule la remplace dans l'arbre (le
   texte d'une valeur ne repasse jamais par le parseur). Les objets de
   l'atelier passent par `gridContext` (`engine.ts`), préparé une fois par recalcul : `f'`, `f⁻¹`,
-  suites (`u(4)` ; une récurrence lit ses termes calculés, en décimal), valeurs et fonctions ; `f`
+  suites (`u(4)` ; une récurrence reste un appel, que le registre remplace par son terme EXACT, PR C10c), valeurs et fonctions ; `f`
   hors de son ensemble donne le refus de Calcul (`outsideIntervalMessage`), contrôlé APRÈS le
   remplacement des valeurs de l'atelier (`=f(b)`), `f′` nommée avec ses primes ; rang d'une suite
   (« Le rang de u doit être un entier positif. ») ; une grandeur à unité citée est refusée (pas
   d'unités dans les cellules).
-- **Calcul** (`computeGrid`) : parcours en profondeur (ordre, cycles), valeur EXACTE ; une cellule
+- **Calcul** (`computeGrid`) : parcours en profondeur (ordre, cycles), valeur EXACTE **demandée au
+  registre** (PR C10c de `registre-reference`, Q-C10c-1 (a)) : cases, plages, fonctions du tableur
+  et objets remplacés, l'arbre va à `WebReplEngine.calculateRead` — la même fonction que la ligne
+  tapée dans Calcul, après sa lecture (`=sin(30°)` → 1/2, `=u(3)` → 15 exact, `=2^100` →
+  `≈ 1,2677 × 10^30`, l'écriture approchée du registre). Le moteur seul (`engineValue`) calcule
+  encore une case déjà approchée, un angle (`=60°`, écrit en degrés) et une écriture exacte trop
+  longue gardée par le registre ; une cellule
   dont le calcul exact a pris plus de 20 ms rend ses dépendantes décimales (repli après coup : un
   calcul exact ne s'interrompt pas, mesuré) ; une valeur exacte plus longue que 24 caractères
   entre en décimal dans les formules qui la citent (`MAX_EXACT_CITED` : une colonne d'intérêts
@@ -1138,7 +1144,10 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   mathématique de la case quand elle est exacte et courte, `\frac` et non `\dfrac` ; `exactLatex` :
   l'écriture exacte complète, bornée), `word`, ou `error` (`label` « erreur » ou
   « cycle », la phrase dans `message` — Q-L2-1). Refus en français : formule illisible, mot cité,
-  nombre non réel (`sqrt(-1)`, `i`), logarithme d'un nombre négatif ou nul, nom inconnu (« k n’est pas défini dans l’atelier : crée-le dans Mes objets (k = 2). », Q-L2-3),
+  nombre non réel (`sqrt(-1)`, `i`), logarithme d'un nombre négatif ou nul, `arcsin`/`arccos`
+  hors de [-1 ; 1] (phrases du registre, `cli/core/value-refusal.ts`, V192), unité tapée (« Une
+  cellule calcule sans unités : écris le nombre seul, et l’unité (km) dans le titre de la colonne. »,
+  V196), nom inconnu (« k n’est pas défini dans l’atelier : crée-le dans Mes objets (k = 2). », Q-L2-3),
   liste ou fonction citée comme un nombre, cellule hors de A1-Z200, division par zéro, cycle
   (« Cycle : A1 dépend d’elle-même (par B1). »), dépendance en erreur.
 - **Recalcul ciblé** : à la fin de `recomputeAll` et après une saisie dans une colonne sans nom

@@ -6,6 +6,7 @@
  */
 
 import type { CalculationContext } from '../core/calculation-context';
+import { valueRefusalOf } from '../core/value-refusal';
 import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
@@ -54,7 +55,15 @@ import {
 	type QuantityOutcome
 } from '../quantities';
 import { displayUnitsInLatex } from '../../units/display';
-import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
+import {
+	isBoolean,
+	isComplex,
+	isLogical,
+	isLogicalNot,
+	isRelation,
+	isUnit,
+	isVariable
+} from '../../guards';
 import { boolean, relation } from '../../factory';
 import {
 	summarizeList,
@@ -729,6 +738,19 @@ export class WebReplEngine {
 		return typed?.reads === 'definition'
 			? { ...result, definition: { ...result.definition, body: typed.line.body } }
 			: result;
+	}
+
+	/**
+	 * Un calcul DÉJÀ LU par l'outil qui le pose : la grille de l'Atelier lit sa
+	 * formule (cases, plages, fonctions du tableur), remplace les cases et les objets,
+	 * puis demande la valeur ici (PR C10c, Q-C10c-1 (a)) — par la même fonction que
+	 * la ligne tapée dans Calcul, après sa lecture : une seule réponse.
+	 *
+	 * @example
+	 * engine.calculateRead(sin((π/6)[rad]), context).answer // \dfrac{1}{2}
+	 */
+	calculateRead(ast: MathNode, context: CalculationContext): ReplExecutionResult {
+		return this.withContext(context, () => withFrenchErrors(this.calculation(ast, toCustom(ast))));
 	}
 
 	private executeInput(input: string): ReplExecutionResult {
@@ -1586,17 +1608,26 @@ export class WebReplEngine {
 
 		// Update last AST
 		this.lastAst = result.ast;
+		return this.calculation(result.ast, input);
+	}
 
+	/**
+	 * Le calcul d'une ligne lue : appels et noms du contexte, termes des suites,
+	 * puis la valeur — ou la forme rangée d'une expression à lettres libres.
+	 *
+	 * @param input - ce qui a été tapé, pour les refus qui le citent
+	 */
+	private calculation(ast: MathNode, input: string): ReplExecutionResult {
 		// Avec un contexte de calcul : `f'(2)`, l'appel d'un objet en attente d'une valeur
 		// (`f(2)` → `2a`), l'appel à lettre libre (`f(x+1)`), `f` seule — remplacés ici (PR C3)
-		const called = this.inContext(result.ast);
+		const called = this.inContext(ast);
 		if (!called.ok) return called.result;
 
 		// Check if input is a single variable name that matches a defined function
-		if (this.context === null && isVariable(result.ast)) {
-			const funcDef = this.evalState.functions[result.ast.name];
+		if (this.context === null && isVariable(ast)) {
+			const funcDef = this.evalState.functions[ast.name];
 			if (funcDef) {
-				return this.createFunctionInfoResult(result.ast.name, funcDef);
+				return this.createFunctionInfoResult(ast.name, funcDef);
 			}
 		}
 
@@ -1809,6 +1840,18 @@ export class WebReplEngine {
 			const approximated = computed.status === 'value' ? computed.node : exactResult.node;
 			const digits = approximateDigitsOf(approximated);
 			const currentMode = this.evalState.mode;
+			// V192 : un calcul hors du domaine (`ln(0)`, `sqrt(-1)`, `arcsin(2)`) n'a pas de
+			// valeur — refusé d'une phrase, celle de la grille (Q-C10c-2 (a)), au lieu de
+			// recopier l'écriture. Un résultat qui garde un `i` est un calcul de nombres
+			// complexes (`sqrt(-1)+i`, `sqrt(-1)*i`), pas un refus (revue de C10c)
+			if (
+				digits === null &&
+				decimalResult.status === 'unevaluable' &&
+				findNodes(exactResult.node, isComplex).length === 0
+			) {
+				const refusal = valueRefusalOf(decimalResult.reason);
+				if (refusal !== null) return refusedResult(refusal);
+			}
 			let decimal: { readonly str: string; readonly exact: boolean } | null = null;
 			if (digits !== null) {
 				decimal = { str: approximationText(digits), exact: digits.exact };
