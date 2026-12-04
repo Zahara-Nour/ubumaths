@@ -183,6 +183,20 @@ async function signaler(affectation: string, ligne: string): Promise<string> {
 	return error ? (error.code ?? error.message) : 'accepté';
 }
 
+/** Vrai dès que la session `pid` attend un verrou consultatif (2 s au plus) */
+async function attendVerrou(pid: number): Promise<boolean> {
+	for (let i = 0; i < 40; i++) {
+		const rows = await sql(
+			`select 1 from pg_stat_activity
+			 where pid = $1 and wait_event_type = 'Lock' and wait_event = 'advisory'`,
+			[pid]
+		);
+		if (rows.length > 0) return true;
+		await new Promise((r) => setTimeout(r, 50));
+	}
+	return false;
+}
+
 /** Deux écritures dans deux transactions : la première tient son verrou, la seconde attend */
 async function course(
 	premiere: [string, unknown[]],
@@ -193,11 +207,23 @@ async function course(
 	try {
 		await t1.query('begin');
 		await t1.query(...premiere);
+		const pid2 = (await t2.query<{ pid: number }>('select pg_backend_pid() as pid')).rows[0].pid;
 		await t2.query('begin');
+		let finie = false;
 		const issue = t2.query(...seconde).then(
-			() => 'accepté',
-			(e: unknown) => (e as { code?: string }).code ?? String(e)
+			(): string => {
+				finie = true;
+				return 'accepté';
+			},
+			(e: unknown): string => {
+				finie = true;
+				return (e as { code?: string }).code ?? String(e);
+			}
 		);
+		// La seconde doit ATTENDRE le verrou de la première (sinon le test passerait même sans
+		// verrou, la première validée avant que la seconde ne lise) : 2 s au plus
+		expect(await attendVerrou(pid2)).toBe(true);
+		expect(finie).toBe(false);
 		await t1.query('commit');
 		const resultat = await issue;
 		await t2.query(resultat === 'accepté' ? 'commit' : 'rollback');
