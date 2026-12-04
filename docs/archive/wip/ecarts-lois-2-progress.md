@@ -1,21 +1,20 @@
 ---
 title: Lot d'écarts « lois-2 » (V202) — journal
 date: 2026-12-04
-status: PR ouverte
+status: clos (#3646, 2026-12-04)
 ---
 
 # Lot d'écarts « lois-2 » — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR ouverte._
+_Mis à jour le 2026-12-04, après #3646._
 
-- **État** : V202 corrigé (choix A de David) sur `fix/ecarts-lois-2`, PR ouverte.
-- **Prochaine action** : CI verte → merge ; puis barrer V202 au registre, « fait » dans
-  `ecarts-lots.md`, archiver ce journal (commit direct sur `main`).
-- **En attente de David** : rien.
-- **Pièges** : `pnpm math` ne refuse toujours pas (Atelier seulement, comme V187).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-lois-2` · `fix/ecarts-lois-2`.
+- **État** : lot clos. V202 corrigé (#3646, mergée), barré au registre, lot « fait » dans
+  `ecarts-lots.md`, journal archivé.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (en prod au prochain `deploy:prod`).
+- **Pièges** : `pnpm math` ne refuse pas (Atelier seulement, comme V187).
 
 ## Sonde du 2026-12-04 (chemin de l'Atelier, session neuve à chaque bloc)
 
