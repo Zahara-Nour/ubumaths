@@ -2,15 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3658._
 
-- **État** : L128, L129, L130 corrigés sur la branche (migration `20261204224351`, tests verts,
-  revues faites) ; L136 à clore sans code. PR à ouvrir.
-- **Prochaine action** : PR, CI, merge, `db:migrate` (4 conditions réunies), puis barrer
-  L128, L129, L130, L136 au registre et clore le lot dans `ecarts-lots.md`.
-- **En attente de David** : rien.
-- **Pièges en cours** : la migration est déjà jouée sur la base LOCALE de dev (`db:a-jour`).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-messagerie-2` · `fix/ecarts-messagerie-2`.
+- **État** : lot clos. #3658 mergée, migration `20261204224351` appliquée en prod ; L128, L129,
+  L130, L136 barrés au registre. Journal archivé.
+- **Prochaine action** : aucune · **En attente de David** : rien.
 
 ## Vérification des écarts (2026-12-04)
 
