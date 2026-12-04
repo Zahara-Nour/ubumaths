@@ -7,10 +7,11 @@ _Mis à jour le 2026-12-04, après #3641._
 - **État** : 1a (#3636), 1b (#3638) et 1c (#3641, affectations) mergées et migrées en prod (1c :
   4 déclencheurs, aucune affectation sur une version non prête). Aucune des trois livrée
   (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 2 (déclinaisons), phase 0 validée (B1-B15, D8) : relire la section B et
-  l'ADR 0050 points 8-13, puis écrire le plan de la PR 2 et la question d'accès avant tout SQL.
-- **En attente de David** : rien (à lui dire : un ancien membre de classe passé en v2 lit les lignes
-  de la v2, cf. revues de la 1c).
+- **Prochaine action** : PR 2 (déclinaisons) : plan écrit (§ « Plan de la PR 2 »), questions
+  Q16-Q21 posées à David le 2026-12-04 ; à ses réponses, worktree `versions-fiches-declinaisons`
+  et PR 2a (socle invisible).
+- **En attente de David** : Q16 (accès) à Q21 ; aussi à lui dire : un ancien membre de classe passé
+  en v2 lit les lignes de la v2 (revues de la 1c).
 - **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
   qu'une version prête (décor sur une version en préparation : mode `replica`).
 - **Worktree / branche** : aucun (retiré après #3641).
@@ -351,3 +352,56 @@ version » dans le menu des versions de l'éditeur ; la liste garde la dernière
   en v2 lit les lignes de la v2 (il lisait toute la fiche avant la 1a).
 - #3641 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle en
   lecture : 4 déclencheurs, 0 affectation sur une version non prête.
+
+## Plan de la PR 2 — déclinaisons (2026-12-04, questions posées à David)
+
+Relevé : la 1a filtre déjà toutes les lectures par version (`student_has_worksheet_version_access`
+dans la RLS des lignes et des sections ; les routes élève lisent avec le client de l'élève, donc
+sous RLS). La numérotation (`exercise-numbering.ts`, `copyDisplayNumbers`, `display-number.ts`, PDF
+`document/numbering.ts`, page élève, `exercise-number/[number]`, liens `[[exos:fiche#3]]`) rend un
+**nombre** : « 3+ » demande un libellé. Le mélange des exercices d'une copie se calcule à partir des
+lignes reçues (graine par section, `line_id`) : filtrer par déclinaison avant le mélange suffit.
+`variant_*` et « variation » sont déjà pris dans le code : identifiant anglais proposé **`track`**.
+
+Modèle proposé :
+
+- `worksheet_tracks` (fiche, nom, `is_main`, position) : la **principale** est une ligne sans nom,
+  créée pour chaque fiche (reprise + déclencheur) ; une seule par fiche, jamais supprimée.
+  Lecture : prof qui lit la fiche, comme les versions (le nom peut nommer un élève) ; jamais l'élève.
+- `worksheet_exercise_track_exclusions` (ligne de fiche, déclinaison) : une ligne est dans **toutes**
+  les déclinaisons sauf celles où elle est exclue. B2 et B3 sans rien écrire ; « 3+ » = exclu de la
+  principale. B12 (exclu de toutes) refusé par la base. Recopiées par `create_worksheet_version`
+  (contenu par version, B7).
+- `worksheet_assignments.worksheet_track_id` non nul, défaut la principale ; reprise : toutes les
+  affectations → principale. Clé composée (même fiche, B14).
+- RLS élève des lignes : version de son affectation **et** ligne non exclue de la déclinaison de
+  cette affectation (B10) ; idem `student_has_exercise_access`, total élève
+  (`student_worksheet_version_total_points` → par déclinaison, B8/D7).
+- Numérotation : un libellé par ligne (`3`, `3+`, `3++`) calculé sur l'ordre de la version et la
+  principale (ADR 0050 point 10) ; un « + » avant le premier exercice principal est refusé.
+- Lien de partage public et chapitre publié : la principale.
+
+Découpage proposé (comme la PR 1) : **2a** socle invisible (base, reprise, RLS élève, totaux,
+libellés de numérotation ; rien ne change à l'écran) · **2b** éditeur (ajouter, renommer,
+supprimer une déclinaison ; pastille « réservé à » sur l'exercice ; aperçu, corrigé et PDF par
+déclinaison) · **2c** affectations (choisir version puis déclinaison, changer avec confirmation,
+badge dans la liste).
+
+Questions :
+
+- **Q16 accès** : qui pourra lire quoi qu'il ne pouvait pas lire avant ? Reco : personne. Les profs
+  de l'école qui lisent une fiche publiée liront les **noms** de ses déclinaisons (comme la note
+  d'une version) ; l'élève ne lit jamais un nom (il voit un identifiant opaque sur son
+  affectation) et **perd** les lignes des autres déclinaisons (Q4).
+- **Q17** Une section dont tous les exercices sont réservés à une autre déclinaison : reco, elle
+  n'apparaît pas pour l'élève (ni écran ni PDF), et la base ne la lui rend pas non plus (son titre
+  pourrait dire « Pour les autonomes »).
+- **Q18** Fiche aux exercices **mélangés** : l'ordre change d'une copie à l'autre, donc « 3+ » ne
+  veut plus rien dire. Reco : numérotation continue de la copie (1 à N, sans trou ni « + »), comme
+  aujourd'hui.
+- **Q19** Réserver un exercice à une déclinaison change une composition : même règle que le reste
+  (brouillon ou version en préparation seulement) ; sur une fiche déjà distribuée, une v2. Créer,
+  renommer une déclinaison : à tout moment (rien ne change pour un élève). Reco : oui.
+- **Q20** Nom affiché au prof pour la principale : reco « Principale », non modifiable.
+- **Q21** Liens `[[exos:fiche#3]]` : reco, ils ne visent que les numéros de la principale (pas
+  « 3+ »).
