@@ -997,7 +997,12 @@ tous deux 2. `g(x) = f(2x)` hérite de {x : 2x ∈ I} (`citedIntervals` rend aus
 une tangente hors de l'ensemble (une borne fermée est dedans) et une aire dont [a ; b] sort
 sont refusées, le refus écrit sous le réglage (`tangentRefusal`, `areaRefusal`) ; une aire que le
 calcul refuse (un pôle entre les bornes) dit pourquoi sous « aire = — » (`integralRefusal` de
-`grapheur/analysis.ts`, le refus d'`integrateDefinite` : « … singularité en x ≈ 1,26 », E2, 2026-11-23) ; `plot-sync`
+`grapheur/analysis.ts`, le refus du registre, mot pour mot celui de `.intégrer`, E2, 2026-11-23) ;
+tangente et aire sont demandées au registre (PR C10b-3, `tangentQuestion`, `integralUnder`) :
+le panneau montre l'équation de la tangente (l'approchée quand l'exacte dépasse 60 caractères),
+la pente et l'aire exactes puis approchées (« f′(x₀) = −sin(6/5) ≈ −0,932 », « aire = sin(1) ≈
+0,8415 », « aire ≈ 0,7468 » sans primitive), « tangente verticale : x = 0 », ou le refus d'un
+angle (« Pas de tangente en 2 : la courbe fait un angle… ») ; `plot-sync`
 ne les dessine pas (`allowedDisplay`). **g)** Le lien `?f=x^2 sur [0;+∞[` lit « sur »
 (`atelierFromCurves`, `splitInterval`).
 
@@ -3072,7 +3077,7 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
 - `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
 - `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
-- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`calcul.ts`). Le bouton « Variations » d'une carte passe encore par `variationsRendering` seul
+- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`calcul.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
 - syntaxe des commandes — `src/lib/mathAST/cli/core/variable-argument.ts`
 
 **`.résoudre` en détail** (`solve-steps.ts`). `generateEquationSteps` (niveau `college`) choisit

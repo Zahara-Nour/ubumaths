@@ -17,6 +17,10 @@
  * dehors) : deux fenêtres voisines posent la même ligne, et la réponse vient du
  * cache ; les points hors de la vraie fenêtre sont écartés ici.
  *
+ * Tangente et aire (PR C10b-3) : `.tangent <f> en a`, `.integrate <f> de a à b` ;
+ * la vue Graphe et le panneau de la courbe lisent la réponse rangée (pente,
+ * point de contact, valeur de l'intégrale) et la phrase de refus du registre.
+ *
  * ⚠️ Un nombre en notation scientifique (`1e-7`, un paramètre lié) s'écrirait
  * `1e-7` et se relirait 1·e − 7, e d'Euler : la ligne l'écrit en décimal plein
  * (`0.0000001`, `plainNumbers`).
@@ -26,6 +30,7 @@
 
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Viewport } from './types';
+import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { mapNode } from '#lib/mathAST/transforms.ts';
@@ -47,6 +52,11 @@ export interface RegistryPoint {
 	readonly extremum?: 'min' | 'max';
 }
 
+/** La réponse du registre à une question : la sienne, ou sa phrase de refus. */
+export type RegistryAnswer =
+	| { readonly ok: true; readonly result: ReplExecutionResult }
+	| { readonly ok: false; readonly message: string | null };
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -66,6 +76,9 @@ let engine: WebReplEngine | null = null;
 
 /** Les réponses, par ligne posée. */
 const answers = new Map<string, readonly RegistryPoint[]>();
+
+/** Les réponses entières (tangente, aire), par ligne posée. */
+const results = new Map<string, RegistryAnswer>();
 
 // =============================================================================
 // Fonctions
@@ -111,6 +124,13 @@ function plainDecimal(value: string): string | null {
 				: `${digits.slice(0, point)}.${digits.slice(point)}`;
 	// Zéros de tête de la partie entière retirés (`007` → `7`, `0.5` gardé)
 	return whole.replace(/^0+(?=\d)/, '');
+}
+
+/** Un nombre écrit en décimal plein, signe compris : `-1e-7` → `-0.0000001`. */
+function plainNumber(value: number): string {
+	const written = String(Math.abs(value));
+	const plain = plainDecimal(written) ?? written;
+	return value < 0 ? `-${plain}` : plain;
 }
 
 /** L'expression, chaque nombre en notation scientifique réécrit en décimal plein. */
@@ -205,4 +225,46 @@ export function extremaPoints(expression: MathNode, viewport: Viewport): readonl
 	return askRegistry(line).filter(
 		(p) => p.extremum !== undefined && p.x >= viewport.xMin && p.x <= viewport.xMax
 	);
+}
+
+/**
+ * La ligne posée au registre pour la tangente (PR C10b-3) : `.tangent <f> en a`,
+ * en langue interne ; `null` pour une abscisse non finie.
+ */
+export function tangentLine(expression: MathNode, at: number): string | null {
+	if (!Number.isFinite(at)) return null;
+	return `.tangent ${toCustom(plainNumbers(expression))} en ${plainNumber(at)}`;
+}
+
+/**
+ * La ligne posée au registre pour l'aire (PR C10b-3) : `.integrate <f> de a à b`,
+ * bornes dans l'ordre croissant ; `null` pour des bornes non finies ou égales.
+ */
+export function integralLine(expression: MathNode, from: number, to: number): string | null {
+	if (!Number.isFinite(from) || !Number.isFinite(to) || from === to) return null;
+	const [lower, upper] = from < to ? [from, to] : [to, from];
+	return `.integrate ${toCustom(plainNumbers(expression))} de ${plainNumber(lower)} à ${plainNumber(upper)}`;
+}
+
+/**
+ * La réponse entière du registre à une ligne, gardée en cache ; un refus : sa
+ * phrase (`null` quand le registre a levé).
+ */
+export function askRegistryAnswer(line: string): RegistryAnswer {
+	const cached = results.get(line);
+	if (cached) return cached;
+	if (results.size >= MAX_CACHED_LINES) results.clear();
+
+	engine ??= new WebReplEngine();
+	let answer: RegistryAnswer;
+	try {
+		const result = engine.execute(line);
+		answer = result.success
+			? { ok: true, result }
+			: { ok: false, message: result.error?.message ?? null };
+	} catch {
+		answer = { ok: false, message: null };
+	}
+	results.set(line, answer);
+	return answer;
 }
