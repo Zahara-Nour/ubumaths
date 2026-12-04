@@ -5,6 +5,7 @@ couvre:
   - 'src/lib/server/worksheets/**'
   - src/lib/server/validation/worksheets.ts
   - src/lib/server/validation/worksheet-versions.ts
+  - src/lib/server/validation/worksheet-tracks.ts
   - 'src/lib/components/worksheets/**'
   - 'src/lib/components/student/worksheets/**'
   - src/lib/types/worksheets.ts
