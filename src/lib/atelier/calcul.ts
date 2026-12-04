@@ -90,8 +90,9 @@ import {
 import { crossCommand } from './cross';
 import { compareCommand } from './compare';
 import {
-	isEventProbability,
 	LAW_COMMAND_NAMES,
+	lawMomentOf,
+	lawQueriesOf,
 	typedLawRefusal,
 	type LawCommandName
 } from '#lib/mathAST/cli/core/law-lines.ts';
@@ -115,6 +116,7 @@ import {
 import {
 	definedKindOf,
 	derivativeDefinitionRefusal,
+	KIND_NAMES,
 	planDefinition,
 	storeDefinition,
 	storeFirstTerm
@@ -423,6 +425,19 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
 
 // `PI_IN_LETTERS` : la règle, partagée avec la grille et le registre, vit dans
 // `mathAST/cli/core/typed-line.ts`
+
+/**
+ * `P(X ⩽ 3)`, `E(X)`, `P(X ⩽ 3) ; P(X ⩽ 4)` tapés seuls (V187, V191) — sauf
+ * `E(X)` quand l'élève a un objet `E` : c'est le sien, la ligne se calcule.
+ */
+function isLawQueryLine(atelier: Atelier, input: string): boolean {
+	const pieces = lawQueriesOf(input);
+	if (pieces === null) return false;
+	// Plusieurs questions : le registre refuse le mélange avec une fonction `E` (revue)
+	if (pieces.length > 1) return true;
+	const moment = lawMomentOf(pieces[0]);
+	return moment === null || atelier.get(moment.letter) === undefined;
+}
 
 /**
  * L'atelier RETIENT la loi d'une variable aléatoire (décision de David,
@@ -807,6 +822,16 @@ function lawLine(name: LawCommandName): DataCommand {
 		const result = calculate(session, `.${name} ${argument}`);
 		if (!result.success || result.law === undefined || result.chart === undefined) {
 			return { ok: false, message: result.error?.message ?? result.output };
+		}
+		// `.binomiale L 10 0,3` quand L est déjà une liste (V187) : un nom, un objet.
+		// ⚠️ Dans l'Atelier seulement, et dans ce sens seulement : `X = 5` APRÈS la loi
+		// reste permis (rien de demandé), et `pnpm math` ne refuse pas
+		const taken = atelier.get(result.law.variable);
+		if (taken !== undefined) {
+			return {
+				ok: false,
+				message: `${result.law.variable} est déjà ${KIND_NAMES[taken.kind]} : choisis une autre lettre pour la variable aléatoire`
+			};
 		}
 		atelier.rememberLaw(result.law.variable, result.law.head);
 		return { ok: true, text: result.law.sentence, chart: result.chart };
@@ -2656,7 +2681,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		// Sauf une liste de mots (`L = sin; cos; ln`), que la carte accepte aussi
 		const bare = isSemicolonList(input) ? null : bareFunctionRefusal(input);
 		if (bare !== null) return { kind: 'refus', message: bare };
-		if (isEventProbability(input)) return eventProbability(session, input);
+		if (isLawQueryLine(session.atelier, input)) return eventProbability(session, input);
 		// `f⁻¹(5)` : f sans réciproque, ou 5 hors de l'ensemble de départ de f⁻¹
 		// `f⁻¹(x) = 2x` ne définit rien — la lecture du registre (`context-reciprocals.ts`)
 		const inverse = citedReciprocalRefusal(

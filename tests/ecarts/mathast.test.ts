@@ -650,3 +650,57 @@ describe('L76 — limite exacte par choix écrit, pas par lacune de l’évaluat
 		});
 	}
 });
+
+/** Plusieurs saisies de l'Atelier à la suite, dans une même session ; la réponse de la dernière. */
+function runAll(...inputs: string[]): CalcResult {
+	const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+	let result: CalcResult | undefined;
+	for (const input of inputs) result = runInput(session, input);
+	if (result === undefined) throw new Error('aucune saisie');
+	return result;
+}
+
+describe('V187 — lois : E(X), V(X), σ(X) lisent la loi retenue', () => {
+	// Aujourd'hui : « EX », « VX », « Xσ » (des produits de lettres).
+	it('E(X), V(X), σ(X) après .binomiale X 10 0,3', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'E(X)'))).toBe('E(X) = 3');
+		expect(textOf(runAll('.binomiale X 10 0,3', 'V(X)'))).toBe('V(X) = 2,1');
+		expect(textOf(runAll('.binomiale X 10 0,3', 'σ(X)'))).toBe('σ(X) ≈ 1,45');
+	});
+
+	it('E(X) sans loi pour X : refus qui dit comment en définir une', () => {
+		const result = run('E(X)');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toContain('X n’a pas de loi');
+	});
+
+	it('témoin : la fonction E de l’élève gagne', () => {
+		expect(textOf(runAll('E(x) = 2x', '.binomiale X 10 0,3', 'E(X)'))).toBe('2X');
+	});
+
+	// Aujourd'hui : « L suit B(10 ; 0,3) », la liste L sert de variable aléatoire.
+	it('.binomiale L 10 0,3 quand L est une liste : refus', () => {
+		const result = runAll('L = 1;2;3', '.binomiale L 10 0,3');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toContain('L est déjà une liste');
+	});
+
+	it('témoin : retaper une loi sur X la remplace', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', '.binomiale X 20 0,5', 'E(X)'))).toBe('E(X) = 10');
+	});
+});
+
+describe('V191 — lois : plusieurs probabilités tapées seules', () => {
+	// Aujourd'hui : « Nombre « 3 » écrit après un facteur ».
+	it('P(X ⩽ 3) ; P(X ⩽ 4) après .binomiale X 10 0,3 répond les deux', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'P(X ⩽ 3) ; P(X ⩽ 4)'))).toBe(
+			'P(X ⩽ 3) ≈ 0,650\nP(X ⩽ 4) ≈ 0,850'
+		);
+	});
+
+	it('une probabilité et l’espérance sur la même ligne', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'P(X ⩽ 3) ; E(X)'))).toBe(
+			'P(X ⩽ 3) ≈ 0,650\nE(X) = 3'
+		);
+	});
+});

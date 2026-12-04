@@ -218,7 +218,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/atelier/parse.ts` (`readListValue`), `src/lib/atelier/chart.ts`,
   `src/lib/atelier/compare.ts`, `src/lib/atelier/filter.ts`,
   `src/lib/mathAST/cli/core/law-commands.ts` (les commandes de lois, au REGISTRE depuis la PR
-  C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ;
+  C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ; `E(X)`,
+  `V(X)`, `σ(X)` et plusieurs questions séparées par « ; » tapées seules, `lawMoment` et
+  `lawQueries`, V187 et V191, 2026-12-04 ;
   l'Atelier, `pnpm math` et la calculatrice passent par là) et `law-lines.ts`
   (`typedLawRefusal` : `X suit B(…)` recopié de la console dit la commande à taper, 2026-10-26),
   `src/lib/components/atelier/DataView.svelte` (la grille :

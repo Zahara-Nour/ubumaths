@@ -503,8 +503,10 @@ export class ObjectMemory {
 	/**
 	 * Les lois RETENUES des variables aléatoires (PR C8b, Q-C8-3) : variable →
 	 * ligne de tête du bloc ```loi (`X ~ B(10 ; 0,3)`), rendue par une commande de
-	 * loi du registre. À CÔTÉ des objets : ni carte, ni nom pris (X peut nommer en
-	 * même temps un objet), rien de rangé d'une visite à l'autre.
+	 * loi du registre. À CÔTÉ des objets : ni carte, ni nom pris, rien de rangé
+	 * d'une visite à l'autre. L'Atelier refuse une loi sur un nom qui est déjà un
+	 * objet (`.binomiale L 10 0,3` quand L est une liste, V187) ; un objet nommé
+	 * APRÈS la loi, et `pnpm math`, ne sont pas vérifiés.
 	 */
 	#laws = new Map<string, string>();
 

@@ -24,6 +24,7 @@ import {
 } from '#lib/server/worksheets/correction-release.ts';
 import { CORRECTION_RELEASE_MODES } from '#lib/types/worksheets.ts';
 import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
+import { assertAssignableWorksheetVersion } from '#lib/server/worksheets/worksheet-version.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/+server');
@@ -47,6 +48,8 @@ const updateAssignmentSchema = z.object({
 	status: z.enum(['draft', 'active', 'completed', 'cancelled']).optional(),
 	// Niveau de guidage des versions distribuées (ADR 0023)
 	guidance_level: guidanceLevelSchema.optional(),
+	// Passer à une autre version de la fiche (ADR 0050, A7, D2) : prête, de la même fiche
+	worksheet_version_id: z.string().uuid().optional(),
 	// Multi-class support: update assigned classes
 	class_ids: z.array(z.string().uuid()).max(50, '50 classes au maximum par affectation').optional(),
 	// Individual students support
@@ -210,7 +213,7 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 		// Verify user is the creator
 		const { data: assignment, error: fetchError } = await locals.supabase
 			.from('worksheet_assignments')
-			.select('id, created_by')
+			.select('id, created_by, worksheet_id')
 			.eq('id', assignmentId)
 			.single();
 
@@ -220,6 +223,16 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 
 		if (assignment.created_by !== user.id && profile.role !== 'admin') {
 			throw error(403, 'Modification de cette affectation non autorisée');
+		}
+
+		// La version demandée : prête, de la fiche de l'affectation (ADR 0050, A13), vérifiée avant
+		// toute écriture ; les réglages de correction la suivent en base (déclencheur, Q14)
+		if (updateData.worksheet_version_id !== undefined) {
+			await assertAssignableWorksheetVersion(
+				locals.supabase,
+				assignment.worksheet_id,
+				updateData.worksheet_version_id
+			);
 		}
 
 		// Handle class_ids update if provided
@@ -387,6 +400,10 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 				.select()
 				.single();
 
+			// Version repassée en préparation entre la vérification et l'écriture (VF006)
+			if (updateError?.code === 'VF006') {
+				throw error(400, 'Cette version n’est plus prête : rechargez la page');
+			}
 			if (updateError) {
 				logger.error('Error updating assignment:', updateError);
 				throw error(500, 'Impossible de modifier l’affectation');
@@ -397,6 +414,13 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 				updatedData?.guidance_level !== updateData.guidance_level
 			) {
 				logger.error('Niveau de guidage non écrit :', assignmentId);
+				throw error(500, 'Impossible de modifier l’affectation');
+			}
+			if (
+				updateData.worksheet_version_id !== undefined &&
+				updatedData?.worksheet_version_id !== updateData.worksheet_version_id
+			) {
+				logger.error('Version non écrite :', assignmentId);
 				throw error(500, 'Impossible de modifier l’affectation');
 			}
 			updated = updatedData;

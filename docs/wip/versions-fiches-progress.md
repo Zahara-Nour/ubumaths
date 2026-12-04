@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3638._
+_Mis à jour le 2026-12-04, après #3641._
 
-- **État** : 1a (#3636) et 1b (#3638, éditeur des versions) mergées et migrées en prod (54 versions,
-  total recopié sans écart). Ni l'une ni l'autre livrée (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 1c (affectations : choisir la version, « Passer à la v2 », fermer
-  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`). À faire
-  en tête de la 1c : (a) **Q12** ci-dessous ; (b) « Dupliquer » de la liste des fiches sur la
-  version affichée (`?version=`).
+- **État** : 1a (#3636), 1b (#3638) et 1c (#3641, affectations) mergées et migrées en prod (1c :
+  4 déclencheurs, aucune affectation sur une version non prête). Aucune des trois livrée
+  (`deploy:prod` sur demande de David).
+- **Prochaine action** : PR 2a (déclinaisons, socle invisible), plan validé (Q16-Q21) ; worktree
+  `versions-fiches-declinaisons`.
 - **En attente de David** : rien.
-- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; « Dupliquer »
-  de la liste des fiches recopie la dernière version (`?version=` de la route pas branché à l'écran) ;
-  un appel de route en test d'intégration doit passer `url` (la version affichée y est lue).
-- **Worktree / branche** : aucun (retiré après #3638).
+- **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
+  qu'une version prête (décor sur une version en préparation : mode `replica`).
+- **Worktree / branche** : aucun (retiré après #3641).
 
 ## Origine
 
@@ -297,3 +295,119 @@ quand `total_points` est envoyé), et plus sur une version prête qu'une affecta
 le total sert à calculer la note ; le changer après coup changerait les notes déjà rendues. Pour
 corriger un total faux sur une fiche affectée : une v2, puis « Passer à la v2 » (1c). À coder en tête
 de la 1c, avec un test.
+
+## Plan de la PR 1c (2026-12-04, questions posées à David)
+
+Relevé : une affectation porte `worksheet_version_id` (défaut : dernière prête, par déclencheur ;
+le POST la fixe déjà). Se rattachent à une ligne de fiche : `worksheet_assignment_exercise_settings`
+(correction visible, par ligne) et `worksheet_error_reports` ; le tuteur cite l'exercice
+(`exercises.id`), pas la ligne. La copie de l'élève se calcule sur `line_id` : A12 tient seul.
+Aujourd'hui, par PostgREST direct, l'auteur peut aussi déplacer une ligne d'une version à l'autre
+(`worksheet_version_id` d'une ligne ou d'une section, pas seulement `line_id`).
+
+Étapes :
+
+0. **Q12** : PUT de la fiche, `total_points` refusé (409) sur une version prête utilisée ; test.
+1. **Migration** : une affectation ne désigne qu'une version **prête** (insert et update) ; au
+   changement de version, un déclencheur déplace les réglages « correction visible » vers la ligne
+   de même `line_id` (quel que soit le chemin d'écriture) ; `line_id` et `worksheet_version_id`
+   d'une ligne ou d'une section fixés après création.
+2. **API** : GET des affectations avec le numéro de version et la dernière prête ; PATCH accepte
+   `worksheet_version_id` (même fiche, prête, sinon 400).
+3. **Écran** : menu de version dans le formulaire d'affectation ; badge « v1 · une version plus
+   récente existe (v2) » et « Passer à la v2 » (confirmation, nombre d'élèves) dans la liste ;
+   « Dupliquer » sur la version affichée.
+
+**Validé par David le 2026-12-04 (« je valide »)** : accès (personne ne gagne de lecture ; l'auteur
+perd trois écritures directes), Q13 (menu à la création et à la modification, versions prêtes
+seulement, bouton « Passer à la vN » dans la liste avec confirmation), Q14 (réglage de correction
+d'un exercice absent de la nouvelle version effacé ; signalements gardés), Q15 (« Dupliquer cette
+version » dans le menu des versions de l'éditeur ; la liste garde la dernière).
+
+## Journal de la 1c (2026-12-04)
+
+- Migration `20261204055137` (déclencheurs invoker) : VF006 (affectation → version prête de sa
+  fiche, création et changement), réglages de correction déplacés par `line_id` au changement de
+  version (Q14 : effacé si l'exercice n'existe plus), VF007 (`line_id` et version d'une ligne ou
+  d'une section fixes). Test `tests/integration/versions-fiche-affectations.test.ts` (11) ; preuve
+  rouge sans la migration : 10 rouges (le 11e, signalement gardé, tenait déjà).
+- Tests 1a et 1b : rollbacks enchaînés (1c d'abord) ; décor 1a « affectation B sur la v2 en
+  préparation » posé en mode `replica` ; contrainte d'unicité de `line_id` prouvée par insertion.
+- Q12 fait (PUT de la fiche : `assertWorksheetVersionEditable` quand `total_points` est envoyé, 400).
+- Écran : menu de version du formulaire (création et modification, confirmation au changement),
+  badge « v1 » et « Passer à la v2 » dans la liste, « Dupliquer cette version » dans la barre.
+  Vérifié à l'écran (Playwright, prof local) : bascule v1 → v2 puis retour par le formulaire, bandeau
+  de l'éditeur à jour, copie de la v1 à 9 exercices quand la v2 en a 8 ; aucune erreur de console.
+- Revues (2026-12-04). Code : un signalement fait avant un changement de version se numérotait 0
+  côté prof → `fetchCopyNumbering` numérote une ligne d'une autre version par sa référence fixe dans
+  la version actuelle, sinon dans sa version d'origine (test rouge puis vert). Notés sans correctif :
+  course « Passer à la v2 » contre « repasser en préparation » (deux onglets du même auteur ; VF004
+  et VF006 ne verrouillent pas la version) ; PATCH qui écrit classes et élèves avant un refus VF006
+  de course ; VF007 ne ferme que l'UPDATE (supprimer puis réinsérer une ligne reste possible à
+  l'auteur, sans gain de lecture) ; Q12 tenue par la route seule (l'auteur peut écrire le total par
+  PostgREST direct). Sécurité : aucun bloquant ; test ajouté : l'admin change la version de
+  l'affectation d'un prof, les réglages suivent. À dire à David : un ancien membre de classe passé
+  en v2 lit les lignes de la v2 (il lisait toute la fiche avant la 1a).
+- #3641 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle en
+  lecture : 4 déclencheurs, 0 affectation sur une version non prête.
+
+## Plan de la PR 2 — déclinaisons (2026-12-04, questions posées à David)
+
+Relevé : la 1a filtre déjà toutes les lectures par version (`student_has_worksheet_version_access`
+dans la RLS des lignes et des sections ; les routes élève lisent avec le client de l'élève, donc
+sous RLS). La numérotation (`exercise-numbering.ts`, `copyDisplayNumbers`, `display-number.ts`, PDF
+`document/numbering.ts`, page élève, `exercise-number/[number]`, liens `[[exos:fiche#3]]`) rend un
+**nombre** : « 3+ » demande un libellé. Le mélange des exercices d'une copie se calcule à partir des
+lignes reçues (graine par section, `line_id`) : filtrer par déclinaison avant le mélange suffit.
+`variant_*` et « variation » sont déjà pris dans le code : identifiant anglais proposé **`track`**.
+
+Modèle proposé :
+
+- `worksheet_tracks` (fiche, nom, `is_main`, position) : la **principale** est une ligne sans nom,
+  créée pour chaque fiche (reprise + déclencheur) ; une seule par fiche, jamais supprimée.
+  Lecture : prof qui lit la fiche, comme les versions (le nom peut nommer un élève) ; jamais l'élève.
+- `worksheet_exercise_track_exclusions` (ligne de fiche, déclinaison) : une ligne est dans **toutes**
+  les déclinaisons sauf celles où elle est exclue. B2 et B3 sans rien écrire ; « 3+ » = exclu de la
+  principale. B12 (exclu de toutes) refusé par la base. Recopiées par `create_worksheet_version`
+  (contenu par version, B7).
+- `worksheet_assignments.worksheet_track_id` non nul, défaut la principale ; reprise : toutes les
+  affectations → principale. Clé composée (même fiche, B14).
+- RLS élève des lignes : version de son affectation **et** ligne non exclue de la déclinaison de
+  cette affectation (B10) ; idem `student_has_exercise_access`, total élève
+  (`student_worksheet_version_total_points` → par déclinaison, B8/D7).
+- Numérotation : un libellé par ligne (`3`, `3+`, `3++`) calculé sur l'ordre de la version et la
+  principale (ADR 0050 point 10) ; un « + » avant le premier exercice principal est refusé.
+- Lien de partage public et chapitre publié : la principale.
+
+Découpage proposé (comme la PR 1) : **2a** socle invisible (base, reprise, RLS élève, totaux,
+libellés de numérotation ; rien ne change à l'écran) · **2b** éditeur (ajouter, renommer,
+supprimer une déclinaison ; pastille « réservé à » sur l'exercice ; aperçu, corrigé et PDF par
+déclinaison) · **2c** affectations (choisir version puis déclinaison, changer avec confirmation,
+badge dans la liste).
+
+Questions :
+
+- **Q16 accès** : qui pourra lire quoi qu'il ne pouvait pas lire avant ? Reco : personne. Les profs
+  de l'école qui lisent une fiche publiée liront les **noms** de ses déclinaisons (comme la note
+  d'une version) ; l'élève ne lit jamais un nom (il voit un identifiant opaque sur son
+  affectation) et **perd** les lignes des autres déclinaisons (Q4).
+- **Q17** Une section dont tous les exercices sont réservés à une autre déclinaison : reco, elle
+  n'apparaît pas pour l'élève (ni écran ni PDF), et la base ne la lui rend pas non plus (son titre
+  pourrait dire « Pour les autonomes »).
+- **Q18** Fiche aux exercices **mélangés** : l'ordre change d'une copie à l'autre, donc « 3+ » ne
+  veut plus rien dire. Reco : numérotation continue de la copie (1 à N, sans trou ni « + »), comme
+  aujourd'hui.
+- **Q19** Réserver un exercice à une déclinaison change une composition : même règle que le reste
+  (brouillon ou version en préparation seulement) ; sur une fiche déjà distribuée, une v2. Créer,
+  renommer une déclinaison : à tout moment (rien ne change pour un élève). Reco : oui.
+- **Q20** Nom affiché au prof pour la principale : reco « Principale », non modifiable.
+- **Q21** Liens `[[exos:fiche#3]]` : reco, ils ne visent que les numéros de la principale (pas
+  « 3+ »).
+
+**Validé par David le 2026-12-04 (« je valide tes recos »)** : Q16 (personne ne gagne de lecture ;
+les profs de l'école lisent les noms des déclinaisons d'une fiche publiée ; l'élève perd les lignes
+des autres déclinaisons), Q17 (section vide pour l'élève : ni affichée ni rendue par la base), Q18
+(fiche mélangée : numérotation continue de la copie, sans trou ni « + »), Q19 (réserver un exercice
+= brouillon ou version en préparation ; créer, renommer à tout moment), Q20 (« Principale », non
+modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement). Découpage 2a / 2b /
+2c retenu.

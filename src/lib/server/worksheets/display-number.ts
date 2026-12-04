@@ -86,25 +86,46 @@ export async function fetchCopyNumbering(
 	const exercises = exercisesResult.data ?? [];
 	const sections = sectionsResult.data ?? [];
 	const assignments = new Map((assignmentsResult.data ?? []).map((a) => [a.id, a]));
+	const byId = new Map(exercises.map((e) => [e.id, e]));
 	const cache = new Map<string, Map<string, number>>();
+
+	/** Les numéros de la copie de cet élève dans une version de la fiche */
+	function numbersIn(
+		assignment: NonNullable<ReturnType<typeof assignments.get>>,
+		studentId: string,
+		version: string
+	): Map<string, number> {
+		const key = `${assignment.id}:${studentId}:${version}`;
+		let numbers = cache.get(key);
+		if (!numbers) {
+			numbers = copyDisplayNumbers(
+				exercises.filter((e) => e.worksheet_version_id === version),
+				sections.filter((s) => s.worksheet_version_id === version),
+				assignmentCopyScope(assignment, { studentId }),
+				config
+			);
+			cache.set(key, numbers);
+		}
+		return numbers;
+	}
 
 	return {
 		numberOf(assignmentId, studentId, worksheetExerciseId) {
 			const assignment = assignments.get(assignmentId);
 			if (!assignment) return null;
-			const key = `${assignmentId}:${studentId}`;
-			let numbers = cache.get(key);
-			if (!numbers) {
-				const version = assignment.worksheet_version_id;
-				numbers = copyDisplayNumbers(
-					exercises.filter((e) => e.worksheet_version_id === version),
-					sections.filter((s) => s.worksheet_version_id === version),
-					assignmentCopyScope(assignment, { studentId }),
-					config
+			const current = assignment.worksheet_version_id;
+			const line = byId.get(worksheetExerciseId);
+			// Une ligne d'une AUTRE version (signalement fait avant que l'affectation change de
+			// version, ADR 0050 A10) : son numéro dans la version actuelle si l'exercice y est
+			// encore (même référence fixe), sinon celui qu'il avait dans sa version
+			if (line && line.worksheet_version_id !== current) {
+				const now = exercises.find(
+					(e) => e.worksheet_version_id === current && e.line_id === line.line_id
 				);
-				cache.set(key, numbers);
+				if (now) return numbersIn(assignment, studentId, current).get(now.id) ?? null;
+				return numbersIn(assignment, studentId, line.worksheet_version_id).get(line.id) ?? null;
 			}
-			return numbers.get(worksheetExerciseId) ?? null;
+			return numbersIn(assignment, studentId, current).get(worksheetExerciseId) ?? null;
 		}
 	};
 }

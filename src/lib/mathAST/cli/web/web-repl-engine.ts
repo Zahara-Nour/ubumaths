@@ -152,8 +152,8 @@ import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { seriesWithLists } from '../core/context-lists';
 import { seriesWithValues, type ItemValue } from '../core/series-values';
-import { isEventProbability, lawCommandOf, typedLawRefusal } from '../core/law-lines';
-import { lawCommand, lawEvent, lawQuantities } from '../core/law-commands';
+import { lawCommandOf, lawMomentOf, lawQueriesOf, typedLawRefusal } from '../core/law-lines';
+import { lawCommand, lawQuantities, lawQueries } from '../core/law-commands';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
 import {
@@ -2368,10 +2368,27 @@ export class WebReplEngine {
 		if (line.startsWith('.')) return null;
 		const typed = typedLawRefusal(line);
 		if (typed !== null) return refusedResult(typed);
-		if (!isEventProbability(line)) return null;
-		const outcome = lawEvent((variable) => this.context?.lawOf?.(variable), line);
+		const pieces = lawQueriesOf(line);
+		if (pieces === null) return null;
+		// `E(X)` avec une fonction `E` de l'appelant : c'est la sienne (V187). Mêlée à
+		// d'autres questions, la ligne a sauté la lecture de la porte (virgule
+		// décimale) : la refuser plutôt que la calculer de travers (revue)
+		const owned = pieces
+			.map((piece) => lawMomentOf(piece)?.letter)
+			.find((letter) => letter !== undefined && this.context?.names.has(letter) === true);
+		if (owned !== undefined) {
+			if (pieces.length === 1) return null;
+			return refusedResult(
+				`${owned} est une de tes fonctions : écris ${owned}(…) sur sa propre ligne`
+			);
+		}
+		const outcome = lawQueries((variable) => this.context?.lawOf?.(variable), line);
 		return outcome.ok
-			? { success: true, output: outcome.text, quantities: lawQuantities([outcome.text]) }
+			? {
+					success: true,
+					output: outcome.text,
+					quantities: lawQuantities(outcome.text.split('\n'))
+				}
 			: refusedResult(outcome.message);
 	}
 
