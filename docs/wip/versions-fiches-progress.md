@@ -7,10 +7,10 @@ _Mis à jour le 2026-12-04, après #3645._
 - **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
   verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
   signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
-- **Prochaine action** : plan de la 2b (éditeur des déclinaisons), en tête une garde de base qui
-  fige les exclusions d'une version prête (Q19 en base, pas seulement en route) ; questions de
-  phase 0 à poser à David avant de coder.
-- **En attente de David** : rien.
+- **Prochaine action** : plan de la 2b écrit (§ « Plan de la PR 2b ») : 2b-1 invisible (garde de
+  base Q19, numéros `3+` et trous, filtre par déclinaison côté prof et élève) puis 2b-2 éditeur.
+- **En attente de David** : Q22 à Q26 (accès, découpage, où gérer les déclinaisons, pastille,
+  « + » en tête), posées le 2026-12-04 ; ne rien coder avant sa réponse.
 - **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
   `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
   ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
