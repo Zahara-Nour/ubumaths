@@ -17313,6 +17313,7 @@ export type Database = {
 					week_best_reward: number;
 				}[];
 			};
+			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
 		};
 		Enums: {
 			consent_status: 'pending' | 'granted' | 'expired';

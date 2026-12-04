@@ -512,3 +512,16 @@ exclusions d'une version prête hors brouillon), Q23 (2b-1 invisible, puis 2b-2 
 existe une, menu de déclinaison dans l'onglet PDF ; liste des exercices toujours entière), Q25
 (pastille seulement avec une déclinaison nommée ; « Toutes » / « Réservé à : … », cases à cocher
 Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé, avec message).
+
+## Journal de la 2b-1 (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-2b1`, branche `feat/versions-fiches-2b1`.
+- Migration `20261204110232_declinaisons_fiche_2b1` : **garde Q19 en base** (VF011) ; ajout et
+  retrait d'une exclusion refusés sur une version prête hors brouillon
+  (`worksheet_line_version_editable`, même règle que `isWorksheetVersionEditable`) ; les cascades
+  passent (ligne, déclinaison, fiche supprimées) ; « Nouvelle version » recopie toujours.
+- Test `tests/integration/versions-fiche-declinaisons-2b1.test.ts` (6) ; preuve rouge sans la
+  migration (rollback joué dans la pile de test) : les 2 tests VF011 rouges, puis verts une fois
+  rejouée. Décors des tests 2a et correctifs : exclusions écrites au brouillon, puis publication ;
+  tests 2a qui changent des exclusions : fiche repassée au brouillon. Rollback de la 2b-1 en tête
+  des chaînes 1a, 1b, 2a, rejouée en dernier.

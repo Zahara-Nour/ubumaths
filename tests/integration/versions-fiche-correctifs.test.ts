@@ -108,7 +108,7 @@ async function connecte(email: string): Promise<SupabaseClient> {
 async function nouvelleFiche(): Promise<Fiche> {
 	const fiche = await un<{ id: string }>(
 		`insert into public.worksheets (title, type, status, created_by)
-		 values ($1, 'worksheet', 'published', $2) returning id`,
+		 values ($1, 'worksheet', 'draft', $2) returning id`,
 		[RUN, profId]
 	);
 	const v1 = await un<{ id: string }>(
@@ -144,6 +144,9 @@ async function nouvelleFiche(): Promise<Fiche> {
 		 values ($1, $2)`,
 		[ligneB, principale.id]
 	);
+	// Exclusions écrites au brouillon, puis la fiche est publiée : une version prête d'une fiche
+	// publiée ne change plus de composition (VF011, 2b-1)
+	await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 	const affectation = await un<{ id: string }>(
 		`insert into public.worksheet_assignments (worksheet_id, created_by, status)
 		 values ($1, $2, 'active') returning id`,
