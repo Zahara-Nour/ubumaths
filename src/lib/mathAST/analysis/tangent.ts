@@ -10,14 +10,16 @@
  * - **Verticale** quand la pente tend vers ±∞ (√x, ∛x en 0, Q-C10b3-2 (a)).
  * - Refus : f non définie en a, f discontinue en a.
  *
- * La pente exacte est contrôlée par les pentes mesurées : une formule de
- * dérivée finie en un point anguleux ne fait pas une tangente.
+ * Une dérivée exacte finie en a répond, même près d'un bord (√x en 10⁻⁷) ;
+ * seul un angle net (pentes mesurées à gauche et à droite différentes) la
+ * récuse : une formule de dérivée finie en un point anguleux ne fait pas une
+ * tangente. Les pas de mesure sont relatifs à max(1, |a|).
  *
  * @module mathAST/analysis/tangent
  */
 
 import type { MathNode } from '../types';
-import { add, multiply, opposite, subtract, variable as variableNode } from '../factory';
+import { add, divide, multiply, subtract, variable as variableNode } from '../factory';
 import { differentiate } from '../differentiation/differentiate';
 import { compile } from '../eval/compile';
 import { evaluate } from '../eval/evaluate';
@@ -25,6 +27,7 @@ import { substitute } from '../eval/substitute';
 import { exactValueToShow } from '../eval/exact-value';
 import { computeNumericValue } from '../eval/numeric-value';
 import { tidy } from '../tidy';
+import { flattenSumShallow } from '../flatten';
 
 // =============================================================================
 // Types
@@ -77,11 +80,19 @@ type Side =
 // Constantes
 // =============================================================================
 
-/** Les pas des pentes mesurées : 10⁻² à 10⁻⁷. */
-const SLOPE_STEPS = [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7] as const;
+/**
+ * Les pas des pentes mesurées : 10⁻² à 10⁻⁹, multipliés par max(1, |a|) — un
+ * pas absolu se perd dans l'arrondi de a + h quand a est grand (|x| en 10⁸) ;
+ * les plus petits servent quand a est près d'un angle (|x| en 10⁻⁷).
+ */
+const SLOPE_STEPS = [1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9] as const;
 
-/** Les pas du contrôle de continuité : 10⁻⁶ et 10⁻¹⁰. */
-const CONTINUITY_STEPS = { far: 1e-6, near: 1e-10 } as const;
+/**
+ * Les pas du contrôle de continuité : 10⁻⁶, 10⁻¹⁰ et 10⁻¹⁴ (× max(1, |a|)) ;
+ * le troisième sépare un saut (écart constant) d'une continuité lente
+ * (x^(1/20) en 0 : écart qui fond, mais lentement).
+ */
+const CONTINUITY_STEPS = { far: 1e-6, near: 1e-10, nearest: 1e-14 } as const;
 
 /** Une pente mesurée est stable quand deux pas successifs s'accordent à ce près (relatif). */
 const SLOPE_STABILITY = 1e-6;
@@ -143,19 +154,29 @@ function agree(a: number, b: number, tolerance: number): boolean {
  * absente, en saut, de pente infinie, de pente mesurée, ou indécise.
  */
 function sideOf(f: (x: number) => number, a: number, fa: number, direction: -1 | 1): Side {
+	// Les pas, relatifs à a : max(1, |a|)
+	const scale = Math.max(1, Math.abs(a));
 	// Continuité : l'écart à f(a) doit fondre quand on s'approche de a
-	const far = f(a + direction * CONTINUITY_STEPS.far);
-	const near = f(a + direction * CONTINUITY_STEPS.near);
+	const far = f(a + direction * scale * CONTINUITY_STEPS.far);
+	const near = f(a + direction * scale * CONTINUITY_STEPS.near);
 	if (!Number.isFinite(far) || !Number.isFinite(near)) return { status: 'missing' };
 	const gapFar = Math.abs(far - fa);
 	const gapNear = Math.abs(near - fa);
 	const tolerance = 1e-3 * Math.max(1, Math.abs(fa));
-	if (gapNear > tolerance && gapNear > 0.5 * gapFar) return { status: 'jump' };
+	if (gapNear > tolerance && gapNear > 0.5 * gapFar) {
+		// Un écart qui fond encore plus près : continue, mais trop lentement pour
+		// conclure (x^(1/20) en 0) — indécis, jamais « pas continue »
+		const nearest = f(a + direction * scale * CONTINUITY_STEPS.nearest);
+		const gapNearest = Math.abs(nearest - fa);
+		const melting =
+			Number.isFinite(nearest) && gapNearest < 0.9 * gapNear && gapNear < 0.9 * gapFar;
+		return melting ? { status: 'unknown' } : { status: 'jump' };
+	}
 
 	// Pentes d'ordre 2 du côté choisi : (−3 f(a) + 4 f(a + sh) − f(a + 2sh)) / (2sh)
 	const estimates: number[] = [];
 	for (const h of SLOPE_STEPS) {
-		const step = direction * h;
+		const step = direction * scale * h;
 		const estimate = (-3 * fa + 4 * f(a + step) - f(a + 2 * step)) / (2 * step);
 		if (!Number.isFinite(estimate)) return { status: 'unknown' };
 		estimates.push(estimate);
@@ -180,9 +201,28 @@ function sideOf(f: (x: number) => number, a: number, fa: number, direction: -1 |
 }
 
 /**
+ * Un terme écrit avec un moins devant, sans ce moins (`-3` → `3`,
+ * `-5cos(5)` → `5cos(5)`, `-x/2` → `x/2`), ou `null` s'il n'en a pas.
+ */
+function withoutLeadingMinus(node: MathNode): MathNode | null {
+	if (node.type === 'opposite') return node.operand;
+	if (node.type === 'multiplication') {
+		const left = withoutLeadingMinus(node.left);
+		return left === null ? null : multiply(left, node.right, node.displayStyle);
+	}
+	if (node.type === 'division') {
+		const numerator = withoutLeadingMinus(node.numerator);
+		return numerator === null ? null : divide(numerator, node.denominator, node.displayStyle);
+	}
+	return null;
+}
+
+/**
  * La droite y = m x + p, réduite et dans cet ordre (`-2x`, `x - 2`,
  * `-x/4 + 1`, `4cos(4)x + sin(4) - 8cos(4)`) : `tidy` mettrait le terme
- * positif devant (`1 - x/4`), chaque terme est donc mis au propre seul.
+ * positif devant (`1 - x/4`), chaque terme est donc mis au propre seul. Les
+ * termes de p suivent m x avec leur signe écrit : `x/2 + ln(2) - 1`,
+ * `2x - 1 - ln(2)`, jamais `x/2 - (-(ln(2) - 1))` (revue de la PR).
  */
 export function tangentLine(slope: MathNode, intercept: MathNode, variable: string): MathNode {
 	const slopeValue = computeNumericValue(slope);
@@ -190,10 +230,14 @@ export function tangentLine(slope: MathNode, intercept: MathNode, variable: stri
 	const term = tidy(multiply(slope, variableNode(variable), 'implicit'));
 	if (slopeValue === 0) return tidy(intercept);
 	if (interceptValue === 0) return term;
-	if (interceptValue !== null && interceptValue < 0) {
-		return subtract(term, tidy(opposite(intercept)));
+	let line = term;
+	for (const { sign, term: written } of flattenSumShallow(tidy(intercept))) {
+		const positive = withoutLeadingMinus(written);
+		const minus = (sign === '-') !== (positive !== null);
+		const magnitude = positive ?? written;
+		line = minus ? subtract(line, magnitude) : add(line, magnitude);
 	}
-	return add(term, tidy(intercept));
+	return line;
 }
 
 /**
@@ -218,15 +262,18 @@ export function tangentAt(expression: MathNode, variable: string, at: MathNode):
 	const x: TangentValue = { value: a, exact: xExact };
 	const y: TangentValue = yExact === null ? { value: fa } : { value: fa, exact: yExact };
 
-	// La pente exacte, si la dérivée se calcule et que les pentes mesurées l'approuvent
+	// La pente exacte, si la dérivée se calcule et est finie en a : c'est elle qui
+	// répond (√x en 10⁻⁷ : 1581, jamais « verticale » sur la foi des mesures).
+	// Seul un angle net la récuse : pentes mesurées à gauche et à droite qui
+	// diffèrent (une formule de dérivée finie en un point anguleux)
 	const exact = exactSlope(expression, variable, at);
 	if (exact !== null && yExact !== null) {
-		const measured = sides.filter((side) => side.status === 'slope' || side.status === 'infinite');
-		const consistent = measured.every(
-			(side) => side.status === 'slope' && agree(side.value, exact.value, SLOPE_AGREEMENT)
-		);
+		const corner =
+			left.status === 'slope' &&
+			right.status === 'slope' &&
+			!agree(left.value, right.value, SLOPE_AGREEMENT);
 		// p = f(a) − f'(a)·a, exacte
-		const intercept = consistent
+		const intercept = !corner
 			? exactValue(subtract(yExact, multiply(exact.node, xExact, 'implicit')))
 			: null;
 		if (intercept !== null) {

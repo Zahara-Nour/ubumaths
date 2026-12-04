@@ -35,6 +35,9 @@ import { toLatex } from '../../latex-generator';
 import { numericNode } from '../../common/numeric';
 import { exactCoordinate } from './solve-points';
 import { approximateTrimmed } from './variations-points';
+import { PARAMETER_DEPENDS } from './solve.command';
+import { freeParameters } from '../core/integral-parameters';
+import { dependsOnMessage } from '../core/parameter-refusal';
 
 // =============================================================================
 // Constantes
@@ -127,8 +130,15 @@ export class TangentCommand extends BaseCommand {
 		const variable = chosen.variable;
 
 		const analyzed = withSessionValues(parsed.ast, ctx.evalState, { variable });
+		// Une lettre non posée (`a x^2 en 1`) : la tangente dépend d'elle — le
+		// refus de `.integrate` et `.solve`, pas « non définie » (revue de la PR)
+		const pointValue = withSessionValues(point.ast, ctx.evalState);
+		const parameters = [
+			...new Set([...freeParameters(analyzed, variable), ...freeParameters(pointValue, variable)])
+		];
+		if (parameters.length > 0) return refused(PARAMETER_DEPENDS, dependsOnMessage(parameters));
 		// Un point décimal tapé (`en 0.5`) : les valeurs exactes s'écrivent en décimal
-		return this.answer(analyzed, variable, point.ast, pointText, pointText.includes('.'));
+		return this.answer(analyzed, variable, pointValue, pointText, pointText.includes('.'));
 	}
 
 	/** La réponse, d'après l'étude de la tangente. */
@@ -181,18 +191,9 @@ export class TangentCommand extends BaseCommand {
 				}
 				const exactSlope = study.exact ? study.slope.exact : undefined;
 				const exactIntercept = study.exact ? study.intercept.exact : undefined;
-				const exact = exactSlope !== undefined && exactIntercept !== undefined;
-				// Mesurée : pente et ordonnée à l'origine arrondies à 4 décimales
-				const line =
-					exactSlope !== undefined && exactIntercept !== undefined
-						? tangentLine(exactSlope, exactIntercept, variable)
-						: tangentLine(
-								numericNode(rounded(study.slope.value)),
-								numericNode(rounded(study.intercept.value)),
-								variable
-							);
 				const points: AnswerPoint[] = [{ ...contact, slope }];
-				if (exact) {
+				if (exactSlope !== undefined && exactIntercept !== undefined) {
+					const line = tangentLine(exactSlope, exactIntercept, variable);
 					return {
 						success: true,
 						output: `Tangente en ${contact.x.text} : y = ${toCustom(line)}`,
@@ -201,11 +202,24 @@ export class TangentCommand extends BaseCommand {
 						points
 					};
 				}
+				// Mesurée : pente et ordonnée à l'origine arrondies à 4 décimales dans
+				// le texte seulement ; la droite rangée (tracée) garde les valeurs
+				// pleines, et passe par le point de contact (revue de la PR)
+				const shown = tangentLine(
+					numericNode(rounded(study.slope.value)),
+					numericNode(rounded(study.intercept.value)),
+					variable
+				);
+				const drawn = tangentLine(
+					numericNode(study.slope.value),
+					numericNode(study.intercept.value),
+					variable
+				);
 				return {
 					success: true,
-					output: `Tangente approchée : y ≈ ${toCustom(line)}`,
-					answer: `y \\approx ${toLatex(line)}`,
-					ast: line,
+					output: `Tangente approchée : y ≈ ${toCustom(shown)}`,
+					answer: `y \\approx ${toLatex(shown)}`,
+					ast: drawn,
 					points,
 					approached: true
 				};
