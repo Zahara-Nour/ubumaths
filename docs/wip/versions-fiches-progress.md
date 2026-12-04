@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3638._
+_Mis à jour le 2026-12-04, PR 1c ouverte (affectations)._
 
-- **État** : 1a (#3636) et 1b (#3638, éditeur des versions) mergées et migrées en prod (54 versions,
-  total recopié sans écart). Ni l'une ni l'autre livrée (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 1c (affectations : choisir la version, « Passer à la v2 », fermer
-  l'écriture directe d'une affectation vers une version en préparation ou de `line_id`). À faire
-  en tête de la 1c : (a) **Q12** ci-dessous ; (b) « Dupliquer » de la liste des fiches sur la
-  version affichée (`?version=`).
+- **État** : 1a (#3636) et 1b (#3638) mergées et migrées en prod ; 1c (affectations) en PR, revues
+  faites. Ni 1a ni 1b ni 1c livrées (`deploy:prod` sur demande de David).
+- **Prochaine action** : CI verte → merge → `db:migrate` de `20261204055137` (additive, 4 conditions
+  réunies : accès tranché le 2026-12-04, preuve rouge, audit sans bloquant, rollback écrit). Puis
+  PR 2 (déclinaisons), phase 0 déjà validée (B1-B15, D8).
 - **En attente de David** : rien.
-- **Pièges en cours** : le rollback 1a ne se joue qu'après celui de la 1b, et sans v2 ; « Dupliquer »
-  de la liste des fiches recopie la dernière version (`?version=` de la route pas branché à l'écran) ;
-  un appel de route en test d'intégration doit passer `url` (la version affichée y est lue).
-- **Worktree / branche** : aucun (retiré après #3638).
+- **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
+  qu'une version prête (décors de test sur une version en préparation : mode `replica`).
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations` · `feat/versions-fiches-affectations`.
 
 ## Origine
 
@@ -340,3 +338,13 @@ version » dans le menu des versions de l'éditeur ; la liste garde la dernière
   badge « v1 » et « Passer à la v2 » dans la liste, « Dupliquer cette version » dans la barre.
   Vérifié à l'écran (Playwright, prof local) : bascule v1 → v2 puis retour par le formulaire, bandeau
   de l'éditeur à jour, copie de la v1 à 9 exercices quand la v2 en a 8 ; aucune erreur de console.
+- Revues (2026-12-04). Code : un signalement fait avant un changement de version se numérotait 0
+  côté prof → `fetchCopyNumbering` numérote une ligne d'une autre version par sa référence fixe dans
+  la version actuelle, sinon dans sa version d'origine (test rouge puis vert). Notés sans correctif :
+  course « Passer à la v2 » contre « repasser en préparation » (deux onglets du même auteur ; VF004
+  et VF006 ne verrouillent pas la version) ; PATCH qui écrit classes et élèves avant un refus VF006
+  de course ; VF007 ne ferme que l'UPDATE (supprimer puis réinsérer une ligne reste possible à
+  l'auteur, sans gain de lecture) ; Q12 tenue par la route seule (l'auteur peut écrire le total par
+  PostgREST direct). Sécurité : aucun bloquant ; test ajouté : l'admin change la version de
+  l'affectation d'un prof, les réglages suivent. À dire à David : un ancien membre de classe passé
+  en v2 lit les lignes de la v2 (il lisait toute la fiche avant la 1a).

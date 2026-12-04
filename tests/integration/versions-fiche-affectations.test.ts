@@ -72,6 +72,7 @@ let profId: string;
 let eleveId: string;
 let prof: SupabaseClient;
 let eleve: SupabaseClient;
+let admin: SupabaseClient;
 
 let classeId: string;
 let exo: { id: string; version: string };
@@ -246,6 +247,7 @@ beforeAll(async () => {
 
 	const p = await TestData.profile().withRole('teacher').create();
 	const s = await TestData.profile().withRole('student').create();
+	const a = await TestData.profile().withRole('admin').create();
 	profId = p.id;
 	eleveId = s.id;
 
@@ -258,6 +260,7 @@ beforeAll(async () => {
 
 	prof = await connecte(p.email);
 	eleve = await connecte(s.email);
+	admin = await connecte(a.email);
 });
 
 afterAll(async () => {
@@ -377,6 +380,29 @@ describe('changement de version d’une affectation', () => {
 		expect(reglages).toEqual([
 			{ worksheet_exercise_id: await ligneDansVersion(fiche.ligneA, v2), show_correction: true }
 		]);
+	});
+
+	it('l’admin passe l’affectation d’un prof à la v2 : les réglages suivent aussi', async () => {
+		const fiche = await nouvelleFiche();
+		const affectation = await affecter(fiche.id, fiche.v1);
+		await sql(
+			`insert into public.worksheet_assignment_exercise_settings (assignment_id, worksheet_exercise_id, show_correction)
+			 values ($1, $2, true)`,
+			[affectation, fiche.ligneA]
+		);
+		const v2 = await nouvelleVersion(fiche.id, true);
+		const { data, error } = await admin
+			.from('worksheet_assignments')
+			.update({ worksheet_version_id: v2 })
+			.eq('id', affectation)
+			.select('id');
+		expect(error).toBeNull();
+		expect(data).toHaveLength(1);
+		const reglage = await un<{ worksheet_exercise_id: string }>(
+			'select worksheet_exercise_id from public.worksheet_assignment_exercise_settings where assignment_id = $1',
+			[affectation]
+		);
+		expect(reglage.worksheet_exercise_id).toBe(await ligneDansVersion(fiche.ligneA, v2));
 	});
 
 	it('un signalement reste sur la ligne de l’ancienne version ; l’élève lit la nouvelle (A10)', async () => {
