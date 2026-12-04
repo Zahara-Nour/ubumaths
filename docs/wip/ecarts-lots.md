@@ -77,7 +77,7 @@ l'Atelier (`runInput`), jamais `pnpm math`. Agent `mathast-expert`, revue `code-
 | Lot                     | Écarts                                                                     | Pris par | Notes                                                                          |
 | ----------------------- | -------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
 | `mathast-integrales`    | V17, V64, V98, V99, V100, V101                                             |          | Intégrales et primitives.                                                      |
-| `mathast-solveur`       | V141, V142, V145, V146, V147, V148, V149, V150, V164, V197                 |          | Solveur et domaine. V164 en premier (David, 2026-12-01).                       |
+| `mathast-solveur`       | V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198           |          | Solveur et domaine. V164 en premier (David, 2026-12-01).                       |
 | `mathast-refus-valeurs` | V168, V169, V170, V171, V172, V173, V174, V175, V192, V193                 |          | Calcul hors du domaine non refusé, valeurs approchées fausses, `mod`.          |
 | `mathast-commandes`     | V151, V152, V153, V154, V157, L137, L138, L139                             |          | `avec x > 0`, phrases des commandes, lecture sans parenthèses.                 |
 | `mathast-decisions`     | D31, D32, D34, D36                                                         |          | Tranchés le 2026-11-24 (D31 : ℝ privé de 1/2).                                 |
