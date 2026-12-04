@@ -6,17 +6,20 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3653 (C10b-4 : asymptotes)._
+_Mis à jour le 2026-12-04, phase 0 de C10c écrite (après #3653)._
 
-- **État** : #3653 mergée (section « PR C10b-4 — fait ») : `.asymptotes` au registre, la vue
-  Graphe la pose ; V195 réglé côté asymptote ; V212 inscrit. C10b close.
-- **Prochaine action** : C10c (la grille demande au registre, Q-P3 (a)), puis C8c, C9. V188 :
-  K11b. V208, V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
-- **En attente de David** : rien.
+- **État** : phase 0 de C10c écrite et à valider (section « PR C10c — phase 0 », sonde de 60
+  formules, cinq questions). Rien n'est codé.
+- **Prochaine action** : après le go de David, tests rouges puis code de C10c ; ensuite C8c, C9.
+  V188 : K11b. V208, V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
+- **En attente de David** : Q-C10c-1 à 5 (recos : (a) partout).
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10c.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10c`, `feat/registre-reference-c10c`.
+
+- **Bloc précédent (après #3653)** : C10b-4 mergée (`.asymptotes` au registre, vue Graphe) ;
+  C10b close.
 
 - **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
   numérique en Gauss-Kronrod).
@@ -6609,3 +6612,73 @@ asymptote, genre et côté (exemples de N1).
   tan x, |x − 2| (plus de fausse oblique), arctan ; carte de l'Atelier vérifiée par `runInput`
   (Claude dans Chrome déconnecté). Tests : 37 073 serveur, 114 client du grapheur ;
   `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
+
+## PR C10c — phase 0 : la grille demande sa valeur au registre (2026-12-04, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c10c`, branche `feat/registre-reference-c10c`.
+
+### Sonde (jetable, supprimée) : 60 formules, `computeGrid` contre `executeTyped` avec le contexte
+
+Atelier : `f(x) = x^2-4x+1`, `a = 2`, `u(n+1) = 2u(n)+1`, `u(0) = 1`, `L = 12 ; 15 ; 9 ; 14`.
+
+- **Le chemin de la grille** (`formula.ts`) : sa propre lecture (`A1`, plages, `;`, `1e-7`,
+  `PI()`, fonctions du tableur), remplacement des cases, des appels, des termes de suite et des
+  objets (`context.expand`), puis `evaluate` de mathAST **directement**, et sa mise en forme
+  (`numberValue`, `shownValue`, `inDegrees`). Le registre (`executeExpression` →
+  `createAutoEvaluationResult`) appelle aussi `evaluate`, avec ses gardes (résultat trop long,
+  produit de puissances, factorielles) : ce sont deux chemins, pas deux moteurs.
+- **Accords** (≈ 40 formules) : fractions, décimaux, `sqrt(8)`, `ln(e^2)`, `exp(1)`, `cos(1)`,
+  `floor`, `round`, `abs`, `max`, `f(2)`, `f(√2)`, `f'(1)`, `a + 1`, `a/3`, `1/0`, refus de `pi`.
+- **La grille moins juste** : `sin(30°)`, `cos(60°)` → `≈ 0,5`, `tan(45°)` → `≈ 1`,
+  `sin(45°)` → `≈ 0,7071` (registre : 1/2, 1, √2/2) ; `u(3)`, `u(10)` → `≈ 15`, `≈ 2047` (la
+  grille lit les termes de récurrence en décimaux, le registre exacts) ; `2^100` →
+  `≈ 1,2676506002282294e+30` (texte de `String()`), `100!` → `≈ 9,33…e+157` ;
+  `(1+sqrt(5))/2` → `≈ 1,618` sans écriture exacte (registre : (1 + √5)/2).
+- **Le registre sans refus** (V192) : `ln(0)`, `ln(-1)`, `sqrt(-1)`, `arcsin(2)` recopiés ; la
+  grille refuse d'une phrase.
+- **Unités** (V196) : `=5 km + 300 m` → « k n'est pas défini dans l'atelier » ; la grille a une
+  règle écrite (« d est une grandeur (12 km) : une cellule calcule sans unités »), mais elle ne
+  voit pas une unité tapée.
+- **Propre à la grille, inchangé** : sa lecture (`1e-7` → 0,0000001, que le registre lit
+  e − 7 ; `PI()`), ses fonctions (`SI`, `NB.SI`, plages, `ARRONDI`, `ALEA`, `SOMME`,
+  `MOYENNE`…), ses refus de case (vide, mot, cycle), le budget (case trop chère → ses
+  dépendantes en ≈), l'écriture `60°`.
+- **Temps** : 0,1 à 3 ms par formule de chaque côté (27 ms grille, 19 ms registre pour les 60).
+
+### Comportements proposés
+
+- **C10c-N1** Une formule calcule par le registre, une fois cases, plages, appels et objets
+  remplacés : `=sin(30°)` → `0,5`, valeur exacte 1/2 ; `=tan(45°)` → `1` ; `=sin(45°)` →
+  `≈ 0,7071`, valeur exacte √2/2.
+- **C10c-N2** `=u(3)` → `15` exact (termes exacts du registre, V159) ; `=(1+sqrt(5))/2` → valeur
+  exacte (1 + √5)/2 sous la barre.
+- **C10c-N3** La grille garde sa lecture, ses fonctions de tableur, ses refus de case, son budget
+  et son affichage (décimal fini écrit en décimal : `=2/4` → `0,5`, Q-P3 (a)).
+- **C10c-L1** Une case citée qui vaut une écriture exacte (`=sqrt(8)` en A1, `=A1^2` en A2) :
+  A2 = 8 exact, comme aujourd'hui.
+- **C10c-E1** Refus du registre → la case est en erreur avec sa phrase (`=ln(0)` → « Le
+  logarithme n'est défini que pour un nombre strictement positif. »).
+- **Mesure** : `computeGrid` sur une grille de 300 formules, avant / après.
+
+### Questions
+
+- **Q-C10c-1 — Comment la grille pose sa question.** Une formule de la grille n'est pas une
+  ligne de Calcul : elle cite des cases (`A1`), écrit `1e-7`, `MOYENNE(A1:A5)`. (a) La grille
+  lit sa formule comme aujourd'hui, remplace les cases par leurs valeurs, puis donne le calcul
+  (déjà lu) au registre, qui le calcule par **la même fonction** que la ligne tapée dans Calcul.
+  (b) Comme la vue Graphe : la grille réécrit sa formule en ligne de Calcul et la tape (il faut
+  réécrire en texte la valeur exacte de chaque case citée, `2√2`, puis la relire). Reco (a).
+- **Q-C10c-2 — `=ln(0)`, `=sqrt(-1)`, `=arcsin(2)`** (V192, lot `mathast-refus-valeurs`) : la
+  grille refuse, le registre recopie. Exemple : `ln(0)` tapé dans Calcul répond aujourd'hui
+  « ln(0) ». (a) C10c apprend ces refus au registre, avec les phrases de la grille : Calcul
+  refusera aussi `ln(0)` ; V192 sort de son lot. (b) La grille garde son refus à part, V192
+  reste au lot. Reco (a) : sinon les deux outils répondent différemment à la même question.
+- **Q-C10c-3 — `=5 km + 300 m`** (V196). La grille calcule sans unités (règle déjà écrite).
+  (a) Garder la règle, avec la bonne phrase : « Une cellule calcule sans unités : écris
+  5,3 (km) dans le titre de la colonne. » au lieu de « k n'est pas défini ». (b) La case
+  accepte les grandeurs et montre `5,3 km`. Reco (a).
+- **Q-C10c-4 — Un très grand nombre** (`=2^100`). La case montre
+  `≈ 1,2676506002282294e+30`. (a) La case prend l'écriture approchée du registre, la même que
+  Calcul : `≈ 1,2677 × 10^30`, l'entier exact sous la barre. (b) Garder. Reco (a).
+- **Q-C10c-5 — Découpage.** (a) Une seule PR (le calcul, V192, la phrase des unités, l'écriture
+  des grands nombres). (b) Deux : le calcul d'abord, V192 et les phrases ensuite. Reco (a).
