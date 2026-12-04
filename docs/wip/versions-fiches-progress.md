@@ -2,24 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3644 (recos sur les défauts restants)._
+_Mis à jour le 2026-12-04, PR de correctifs en cours (avant ouverture)._
 
-- **État** : 1a, 1b, 1c et 2a (#3644, déclinaisons, socle invisible) mergées et migrées en prod
-  (2a : 54 fiches = 54 principales, 0 exclusion, 12 affectations sur la principale). Aucune livrée
-  (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR de correctifs AVANT la 2b, proposée à David le 2026-12-04 (recos,
-  § « Défauts restants » plus bas) : F1 (policy INSERT des signalements par
-  `student_has_worksheet_line_access`) + verrou sur la fiche dans VF004/VF006 (course 1c
-  « Passer à la v2 » contre « repasser en préparation »). Puis plan de la 2b, qui commence par une
-  garde de base figeant les exclusions d'une version prête (Q19 en base, pas seulement en route).
-- **En attente de David** : rien. Validé par David le 2026-12-04 (« je valide ») : PR de
-  correctifs (F1 + verrou 1c) et question en miroir de F1 (un élève ne signale plus un exercice hors
-  de sa déclinaison ; signalements existants intacts). Coder directement, worktree neuf.
-- **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
-  en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
-  test) ; l'élève ne lit ni déclinaison ni exclusion : les numéros « 3+ » côté élève demanderont une
-  fonction SECURITY DEFINER (squelette des lignes de la principale).
-- **Worktree / branche** : aucun (retiré après #3644).
+- **État** : 1a, 1b, 1c, 2a mergées et migrées en prod, rien de livré (`deploy:prod` sur demande
+  de David). PR de correctifs (F1 + verrou VF004/VF006) codée, testée (94/94 et 601/601, preuve
+  rouge 6/7), doc système à jour ; **PR pas encore ouverte**, revues `code-reviewer` +
+  `security-auditor` lancées, résultats non lus (§ « Journal des correctifs »).
+- **Prochaine action** : relancer les deux revues si leurs résultats sont perdus, corriger, pousser,
+  ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4
+  conditions réunies si la revue sécurité est sans bloquant). Ensuite : plan de la 2b (garde de base
+  figeant les exclusions d'une version prête en tête).
+- **En attente de David** : rien.
+- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a ; `-- end;` refusé dans
+  un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version ET principale à la main.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-correctifs` · `fix/versions-fiches-correctifs`.
 
 ## Origine
 
@@ -458,3 +454,18 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   fiche, comme en 2a.
 - À laisser : ancien membre passé en v2 lit la v2 (lisait toute la fiche avant la 1a) ; F2 (voulu).
 - Remarque : migrations 1a à 2a en prod sans le code ; `deploy:prod` quand David le décide.
+
+## Journal des correctifs d'avant la 2b (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-correctifs`, branche `fix/versions-fiches-correctifs`.
+- Migration `20261204101645_versions_fiche_correctifs` : **F1** (policy INSERT des signalements +
+  `student_has_worksheet_line_access`) ; **course 1c** fermée par un verrou consultatif commun
+  (`pg_advisory_xact_lock`, clé `worksheet_version_status:<fiche>`) dans VF004 et VF006. Verrou
+  consultatif plutôt que de ligne : VF006 est invoker, un `for update` sur `worksheets` passerait
+  par la RLS de modification de l'appelant (fiche non modifiable → pas verrouillée, sans erreur).
+- Test `tests/integration/versions-fiche-correctifs.test.ts` (7) ; preuve rouge sans la migration :
+  6 rouges sur 7 (le signalement existant resté lisible tenait déjà). Rollback inséré en tête des
+  chaînes 1a, 1b, 2a (la policy dépend d'une fonction de la 2a), rejoué en dernier. Piège : le
+  garde-fou des rollbacks refuse une ligne `-- end;` (contrôle de transaction) → `-- end $$;`.
+- Suites `versions-fiche-*` + signalements : 94/94 ; 7 autres suites qui touchent les signalements :
+  601/601.
