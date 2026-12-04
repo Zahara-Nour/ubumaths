@@ -536,7 +536,7 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   changement ; reprise : la version et la déclinaison actuelles, depuis toujours). Aucune policy :
   ni le prof ni l'élève ne la lisent. `student_assignment_view(affectation)` (DEFINER, au plus une
   ligne) dit ce que `auth.uid()` lit : élève d'une classe active visée ou élève nommé, la version et
-  la déclinaison **actuelles** ; sinon ancien membre (`student_former_departures`, mêmes conditions
+  la déclinaison **actuelles**, de même pour un élève resté inscrit dans une classe fermée (Q34) ; sinon ancien membre parti (`student_former_departures`, mêmes conditions
   que `had_class_access_to_assignment`, qui devient « il y en a une »), celles du jour de son
   **dernier départ** (`left_at`) ; départ inconnu : les premières. Les prédicats élève (`student_has_worksheet_version_access`, `_line_access`,
   `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) passent par

@@ -760,6 +760,39 @@ describe('autres dates de départ', () => {
 		expect(numeros.numberOf(d.affectation, comptes.lea.id, d.ligneB)).toBe('2');
 	});
 
+	it('classe fermée, élève resté inscrit : la version actuelle (Q34)', async () => {
+		const d = await decor();
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		// Tom n'est jamais parti ; l'admin ferme la classe
+		await sql('update public.classes set is_active = false where id = $1', [classeId]);
+		try {
+			expect(await vues(tom, [d.affectation])).toEqual([
+				{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
+			]);
+			expect(await lignesLues(tom, d.fiche)).toEqual(tri([d.ligneAv2, d.ligneCv2]));
+		} finally {
+			await sql('update public.classes set is_active = true where id = $1', [classeId]);
+		}
+	});
+
+	it('classe fermée, élève parti avant le changement : la version de son départ', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 day'`);
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		await sql('update public.classes set is_active = false where id = $1', [classeId]);
+		try {
+			expect(await vues(lea, [d.affectation])).toEqual([
+				{
+					assignment_id: d.affectation,
+					worksheet_version_id: d.v1,
+					worksheet_track_id: d.principale
+				}
+			]);
+		} finally {
+			await sql('update public.classes set is_active = true where id = $1', [classeId]);
+		}
+	});
+
 	it('trop d’affectations demandées d’un coup : refus', async () => {
 		const ids = Array.from({ length: 501 }, () => crypto.randomUUID());
 		const { error } = await lea.rpc('student_assignment_views', { p_assignment_ids: ids });

@@ -6,9 +6,8 @@ _Mis à jour le 2026-12-04, pendant la 2c-1 (aucune PR ouverte)._
 
 - **État** : 2c découpée en 2c-1 (ancien membre, invisible) et 2c-2 (écran). 2c-1 codée, testée, revue
   (3 commits sur la branche, pas poussée) ; migration `20261204170841` (pas en prod).
-- **Prochaine action** : selon la réponse à Q34, ajuster la migration et un test, puis push, PR,
-  CI, merge, `db:migrate`. Ensuite 2c-2.
-- **En attente de David** : **Q34** (classe fermée, voir le journal de la 2c-1).
+- **Prochaine action** : push, PR, CI, merge, `db:migrate` de la 2c-1 ; ensuite 2c-2.
+- **En attente de David** : rien (Q34 tranchée : classe fermée = version actuelle).
 - **Pièges en cours** : migration modifiée après une première pose dans la pile de test →
   `pnpm db:test:reset` ; trois tests de routes dépassent 5 s quand la suite tourne en charge
   (verts seuls) ; chaînes de reprise socle, éditeur, 2a : rollback de `20261204170841` d'abord.
@@ -686,3 +685,5 @@ sa classe ; aucune règle nouvelle).
   v1, sans ses réponses de la v2. Avant la 2c-1, elle relisait la v2. Reco : classe fermée et élève
   pas parti → la version et la déclinaison **actuelles** ; « première version » réservée aux
   adhésions archivées sans date.
+- **Q34 tranchée** (David, 2026-12-04, « je te suis ») : classe fermée, élève resté inscrit → la
+  version et la déclinaison actuelles (`student_former_departures.departed`, rang 1 de la vue).

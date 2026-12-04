@@ -17159,6 +17159,7 @@ export type Database = {
 			student_former_departures: {
 				Args: { p_assignment_id: string };
 				Returns: {
+					departed: boolean;
 					left_at: string;
 				}[];
 			};

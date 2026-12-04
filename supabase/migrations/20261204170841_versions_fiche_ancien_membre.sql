@@ -267,17 +267,18 @@ create trigger worksheet_assignments_history
 -- 2. LES DÉPARTS D'UN ANCIEN MEMBRE
 -- ============================================================================
 
--- Les dates de départ des adhésions par lesquelles auth.uid() relit l'affectation en ancien
--- membre (null = départ inconnu). Mêmes conditions que `had_class_access_to_assignment`, qui
+-- Les adhésions par lesquelles auth.uid() relit l'affectation en ancien membre : sa date de
+-- départ (null = inconnue) et s'il est parti (`departed` : adhésion archivée ; faux = toujours
+-- inscrit dans une classe fermée, Q34). Mêmes conditions que `had_class_access_to_assignment`, qui
 -- devient « il y en a une » : une seule source.
 create function public.student_former_departures(p_assignment_id uuid)
-returns table (left_at timestamptz)
+returns table (left_at timestamptz, departed boolean)
 language sql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
-	select cm.left_at
+	select cm.left_at, cm.status = 'archived'
 	from worksheet_assignment_classes wac
 	join class_members cm on cm.class_id = wac.class_id
 	join classes c on c.id = wac.class_id
@@ -320,6 +321,8 @@ $$;
 
 -- La version et la déclinaison qu'auth.uid() lit par l'affectation : au plus une ligne.
 -- - Élève de la classe (membre actif d'une classe active) ou élève nommé : les actuelles.
+-- - Sinon, inscrit dans une classe FERMÉE sans en être parti : les actuelles aussi (Q34, validée
+--   par David le 2026-12-04 : une fermeture n'est pas un départ, la classe relit ce qu'elle lisait).
 -- - Sinon, ancien membre : celles du jour de son départ (Q30) ; de son dernier départ s'il en a
 --   plusieurs ; départ de date inconnue : les premières. Aucune ligne d'avant le départ (version
 --   ou déclinaison du départ supprimée) : aucune vue, plutôt qu'une version d'après le départ.
@@ -351,10 +354,14 @@ as $$
 					and was.student_id = auth.uid()
 			)
 		union all
-		select h.worksheet_version_id, h.worksheet_track_id, 1 as rang
+		select wa.worksheet_version_id, wa.worksheet_track_id, 1 as rang
+		where exists (select 1 from public.student_former_departures(wa.id) d where not d.departed)
+		union all
+		select h.worksheet_version_id, h.worksheet_track_id, 2 as rang
 		from (
 			select d.left_at
 			from public.student_former_departures(wa.id) d
+			where d.departed
 			order by d.left_at desc nulls last
 			limit 1
 		) d
