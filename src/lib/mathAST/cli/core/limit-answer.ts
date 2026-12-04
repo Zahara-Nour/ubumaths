@@ -421,7 +421,7 @@ function concludedResult(
 }
 
 /** `evaluateLimit` sans exception : `null` quand le moteur renonce. */
-function safeLimit(
+export function safeLimit(
 	ast: MathNode,
 	variable: string,
 	approach: MathNode,
@@ -440,7 +440,7 @@ function safeLimit(
  * `null` : indéterminée, non supportée, approchée — ou un nombre à virgule
  * flottante qu'aucune écriture exacte ne reconnaît (L5).
  */
-function knownValue(result: LimitResult): MathNode | null {
+export function knownValue(result: LimitResult): MathNode | null {
 	if (result.status !== 'exact' && result.status !== 'infinite') return null;
 	if (result.value === null || looksApproximate(result.value)) return null;
 	return withEuler(result.value);

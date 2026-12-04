@@ -143,7 +143,9 @@ const SINGLE_GLYPHS: Readonly<Record<string, string>> = {
 	exponentialE: 'e',
 	imaginaryI: 'i',
 	pi: 'π',
-	infty: '∞'
+	infty: '∞',
+	sqrt: '√',
+	approx: '≈'
 };
 
 /**
@@ -325,7 +327,8 @@ export function placeAsymptoteLabels(
 			candidates.push({
 				anchorX: svgX + LABEL_MARGIN,
 				anchorY: LABEL_STACK + LABEL_MARGIN,
-				latex: `x = ${valueLatex(rounded)}`,
+				// L'écriture du registre quand elle est exacte (`x = \\dfrac{\\pi}{2}`, C10b-4)
+				latex: asymptote.exactLatex ?? `x = ${valueLatex(rounded)}`,
 				functionId,
 				distanceTo: (point) => Math.abs(point.x - svgX)
 			});

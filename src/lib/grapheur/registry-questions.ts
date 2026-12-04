@@ -21,6 +21,10 @@
  * la vue Graphe et le panneau de la courbe lisent la réponse rangée (pente,
  * point de contact, valeur de l'intégrale) et la phrase de refus du registre.
  *
+ * Asymptotes (PR C10b-4) : `.asymptotes <f> dans ]xMin ; xMax[` ; l'intervalle
+ * ne borne que les verticales. La vue Graphe trace ce qu'elle lit (exactes ou
+ * approchées) ; un refus : rien de tracé.
+ *
  * ⚠️ Un nombre en notation scientifique (`1e-7`, un paramètre lié) s'écrirait
  * `1e-7` et se relirait 1·e − 7, e d'Euler : la ligne l'écrit en décimal plein
  * (`0.0000001`, `plainNumbers`).
@@ -30,7 +34,7 @@
 
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Viewport } from './types';
-import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import type { AnswerAsymptote, ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { mapNode } from '#lib/mathAST/transforms.ts';
@@ -55,11 +59,19 @@ export interface RegistryPoint {
 /** La réponse du registre à une question : la sienne, ou sa phrase de refus. */
 export type RegistryAnswer =
 	| { readonly ok: true; readonly result: ReplExecutionResult }
-	| { readonly ok: false; readonly message: string | null };
+	| {
+			readonly ok: false;
+			readonly message: string | null;
+			/** Le code du refus (`PARSE_ERROR` : la ligne posée n'a pas été lue) ; `null` si le registre a levé. */
+			readonly code: string | null;
+	  };
 
 // =============================================================================
 // Constantes
 // =============================================================================
+
+/** Le code d'une ligne que le registre n'a pas relue : la question n'a pas été posée. */
+const UNREAD_LINE = 'PARSE_ERROR';
 
 /** Lignes gardées en cache avant qu'il ne soit vidé (un panoramique en crée une par pas). */
 const MAX_CACHED_LINES = 500;
@@ -228,6 +240,36 @@ export function extremaPoints(expression: MathNode, viewport: Viewport): readonl
 }
 
 /**
+ * La ligne posée au registre pour les asymptotes (PR C10b-4) :
+ * `.asymptotes <f> dans ]a ; b[`, en langue interne ; `null` pour une fenêtre vide.
+ */
+export function asymptotesLine(expression: MathNode, viewport: Viewport): string | null {
+	const bounds = outwardBounds(viewport.xMin, viewport.xMax);
+	if (bounds === null) return null;
+	return `.asymptotes ${toCustom(plainNumbers(expression))} dans ]${bounds.lower} ; ${bounds.upper}[`;
+}
+
+/**
+ * Les asymptotes de `expression`, demandées au registre (PR C10b-4) ; un refus :
+ * aucune (C10b-E1). Les verticales hors de la fenêtre sont à écarter par l'appelant.
+ *
+ * `null` quand la question n'a pas pu être POSÉE : ligne que le registre ne
+ * relit pas (`PARSE_ERROR` : une fonction par morceaux s'écrit `{ … si … }`,
+ * qu'il ne lit pas) ou registre qui lève. Ce n'est pas un refus : l'appelant
+ * garde alors le sondage d'avant (revue de C10b-4).
+ */
+export function registryAsymptotes(
+	expression: MathNode,
+	viewport: Viewport
+): readonly AnswerAsymptote[] | null {
+	const line = asymptotesLine(expression, viewport);
+	if (line === null) return [];
+	const answer = askRegistryAnswer(line);
+	if (answer.ok) return answer.result.asymptotes ?? [];
+	return answer.code === null || answer.code === UNREAD_LINE ? null : [];
+}
+
+/**
  * La ligne posée au registre pour la tangente (PR C10b-3) : `.tangent <f> en a`,
  * en langue interne ; `null` pour une abscisse non finie.
  */
@@ -261,9 +303,9 @@ export function askRegistryAnswer(line: string): RegistryAnswer {
 		const result = engine.execute(line);
 		answer = result.success
 			? { ok: true, result }
-			: { ok: false, message: result.error?.message ?? null };
+			: { ok: false, message: result.error?.message ?? null, code: result.error?.code ?? null };
 	} catch {
-		answer = { ok: false, message: null };
+		answer = { ok: false, message: null, code: null };
 	}
 	results.set(line, answer);
 	return answer;

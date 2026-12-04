@@ -129,6 +129,16 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 			}))
 		}),
 		...(result.integral !== undefined && { integral: writtenCoordinate(result.integral) }),
+		// Les asymptotes rangées : leur équation comme `latex` (`y \approx 1{,}5708`)
+		...(result.asymptotes !== undefined && {
+			asymptotes: result.asymptotes.map((asymptote) => ({
+				...asymptote,
+				latex: decimalCommaLatex(asymptote.latex),
+				...(asymptote.family !== undefined && {
+					family: { ...asymptote.family, latex: decimalCommaLatex(asymptote.family.latex) }
+				})
+			}))
+		}),
 		...(result.frequencyRows !== undefined && {
 			frequencyRows: result.frequencyRows.map((row) => ({
 				value: { ...row.value, text: decimalCommaText(row.value.text) },

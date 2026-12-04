@@ -8,6 +8,7 @@ import { loadWorksheetVersionChoices } from '#lib/server/exercise-versions.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { VERSION_PARAM, requestedVersionNumber } from '#lib/exercises/edited-version.ts';
 import type { WorksheetVersionWithUsage } from '#lib/server/worksheets/worksheet-versions.ts';
+import type { WorksheetTracksView } from '#lib/worksheets/worksheet-tracks.ts';
 
 const logger = createServerLogger('dashboard/teacher/contenu/worksheets/[id]/+page.server');
 
@@ -51,7 +52,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 
 	// Les lectures sont indépendantes : les enchaîner faisait payer un
 	// aller-retour de plus à chaque ouverture de fiche.
-	const [response, citations, versionChoices] = await Promise.all([
+	const [response, citations, versionChoices, tracks] = await Promise.all([
 		fetch(`/api/worksheets/${params.id}?version=${editedVersion.id}`),
 		fetchWorksheetCitations(locals.supabase, idValidation.data),
 		// Versions des exercices de la fiche (ADR 0044 point 6) : ici plutôt que dans l'API
@@ -61,6 +62,15 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 			(cause: unknown) => {
 				logger.error('Versions des exercices illisibles :', cause);
 				return { active_assignments: 0, lines: {} };
+			}
+		),
+		// Déclinaisons de la fiche et exercices réservés de la version (ADR 0050, 2b-2). Illisibles :
+		// la fiche reste éditable, sans carte ni pastilles
+		fetch(`/api/worksheets/${params.id}/tracks?version=${editedVersion.id}`).then(
+			async (tracksResponse) => {
+				if (tracksResponse.ok) return (await tracksResponse.json()) as WorksheetTracksView;
+				logger.error('Déclinaisons illisibles :', tracksResponse.status);
+				return null;
 			}
 		)
 	]);
@@ -98,6 +108,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		// Versions de la fiche et celle affichée (ADR 0050)
 		worksheetVersions: versions,
 		editedVersionId: editedVersion.id,
+		tracks,
 		// Le menu « Style » : ceux de Chiphre, puis ceux du prof (lot 3b)
 		styles,
 		nodes,

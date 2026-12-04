@@ -520,7 +520,15 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   exercice principal qui le précède, compté parmi les exercices en plus de CETTE déclinaison (Q27) ;
   ordre de `groupExercisesForDisplay`. L'élève reçoit ceux de sa copie par
   `student_worksheet_line_labels(affectation)` (SECURITY DEFINER, affectation atteinte ; ni nom ni
-  ligne exclue). Test : `tests/integration/versions-fiche-declinaisons-2b1.test.ts`.
+  ligne exclue). Test : `tests/integration/versions-fiche-declinaisons-2b1.test.ts`. **PR 2b-2**
+  (`20261204155155`) : une version commence par un exercice de la principale (pas de « + » en
+  tête, Q26) ; déclencheurs **différés** (fin de transaction : `reorder_worksheet_exercises` passe par
+  des positions provisoires) sur l'exclusion ajoutée, la ligne ajoutée, déplacée ou supprimée, la
+  section déplacée ou supprimée → `VF013` (`worksheet_head_guard`,
+  `worksheet_version_starts_in_main`). Seuls `anon` et `authenticated` sont gardés, et le filtre est
+  dans le `WHEN` de chaque déclencheur : un événement différé en attente empêcherait une migration
+  d'écrire une ligne puis de modifier la table dans la même transaction. Test :
+  `tests/integration/versions-fiche-declinaisons-tete.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
@@ -606,6 +614,8 @@ instances.
 
 Code : `src/lib/server/worksheets/`, `src/lib/worksheets/`, `src/routes/api/worksheets`. Rédaction
 des fiches : [pratiques/fiches-exercices.md](../pratiques/fiches-exercices.md).
+
+_Vérifié le 2026-12-04._
 
 ### Évaluations
 

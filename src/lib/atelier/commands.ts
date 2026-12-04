@@ -350,6 +350,16 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// PR C10b-4 (registre-reference) : la vue Graphe pose la même ligne
+		'asymptotes',
+		{
+			french: 'asymptotes',
+			section: 'analyser',
+			description: 'Trouver les asymptotes d’une courbe (verticales dans un intervalle : dans …)',
+			example: '.asymptotes (2x+1)/(x-1)'
+		}
+	],
+	[
 		'integrate',
 		{
 			french: 'intégrer',

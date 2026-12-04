@@ -6,19 +6,20 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3651 (V207 : tangente en un point exact, intégrale numérique)._
+_Mis à jour le 2026-12-04, après #3653 (C10b-4 : asymptotes)._
 
-- **État** : #3651 mergée (section « PR V207 — fait ») : `.tangente` en un point exact ; repli
-  numérique de `.intégrer` en Gauss-Kronrod avec erreur estimée (valeurs figées fausses
-  corrigées). V207 clos, V210 inscrit.
-- **Prochaine action** : C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), puis C10c,
-  C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 : singularités intégrables refusées
-  par `numericIntegrand` (à placer).
+- **État** : #3653 mergée (section « PR C10b-4 — fait ») : `.asymptotes` au registre, la vue
+  Graphe la pose ; V195 réglé côté asymptote ; V212 inscrit. C10b close.
+- **Prochaine action** : C10c (la grille demande au registre, Q-P3 (a)), puis C8c, C9. V188 :
+  K11b. V208, V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
 - **En attente de David** : rien.
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10b-4.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10c.
+
+- **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
+  numérique en Gauss-Kronrod).
 
 - **Bloc précédent (après #3643)** :
 
@@ -6512,3 +6513,99 @@ avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors d
   49 711 verts ; `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
 - Écart **V210** inscrit : `.intégrer 1/sqrt(abs(x-1.3)) de 1 à 2` refusé (f = ∞ exactement en un
   point de la grille), alors qu'elle converge ; même famille que V206.
+
+## PR C10b-4 — asymptotes : sonde et questions (2026-12-04, TRANCHÉES par David : « je te suis », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-4`, branche `feat/registre-reference-c10b-4`.
+Sonde jetable (supprimée) : `analyzeFunction` de la vue Graphe (fenêtre [−10 ; 10]) contre
+`.limit … en ±∞`, `.limit … en a à gauche / à droite` et `.dom` du registre, 29 fonctions et
+36 limites. `.asymptotes` : « Commande inconnue » (prévu, N4).
+
+- **Vue Graphe** : verticales approchées seules (tan : ±1,5708…) ; horizontales et obliques
+  exactes pour une fraction rationnelle (division euclidienne, courbe x² + x + 1 de x³/(x − 1)
+  comprise), sondage numérique sinon (sigmoïde y = 1, arctan ±1,5708, √(x² + 1) → y = x en +∞ et
+  y = −x en −∞, x + e^(−x), 2x − 1 + ln x / x : justes, sans écriture exacte). (x² − 1)/(x − 1),
+  √x, x ln x, sin x : aucune (juste). ⚠️ |x − 2| → « oblique y = x − 2 en +∞ » : la courbe
+  elle-même (V195).
+- **Registre** : limites justes et immédiates (0 à 1 ms) pour les fractions rationnelles, e^x,
+  ln, √(x² + 1)/x et √(x² + 1) − x, √(x² + x) − x = 1/2, limites à gauche / à droite (ln en 0⁺,
+  1/ln x en 1⁻, tan en π/2⁻, e^(1/x) en 0⁺ et 0⁻) ; domaine exact, tan compris
+  (`ℝ \ {π/2 + kπ}`). **Ne sait pas** : arctan en ±∞, 1/(1 + e^(−x)) en +∞ (mais 0 en −∞),
+  |x − 2| en +∞, (2x − 1 + ln x / x)/x, x e^(1/x) − x (= 1, exercice classique de Tle),
+  ln(1 + eˣ) − x, (x − ln x)/x.
+
+### Comportements proposés
+
+- **C10b-4-N1** `.asymptotes f` (alias `.asymptotes`, langue interne `.asymptotes`) répond une
+  ligne par asymptote, exacte quand les limites le sont :
+  `.asymptotes (2x+1)/(x-1)` → « Asymptote verticale : x = 1. Asymptote horizontale : y = 2 en
+  −∞ et en +∞. » ; `(x²+3x)/(x−2)` → « … oblique : y = x + 5 en −∞ et en +∞ » ; `x³/(x−1)` →
+  « Courbe asymptote : y = x² + x + 1 … » ; `ln x` → « Asymptote verticale : x = 0 (à droite) » ;
+  `eˣ` → « Asymptote horizontale : y = 0 en −∞ » ; aucune → « Aucune asymptote. »
+- **C10b-4-N2** Verticales : points exclus du domaine et bornes finies du domaine, gardés quand
+  une limite à gauche ou à droite est infinie ((x² − 1)/(x − 1) en 1 : limite 2, pas
+  d'asymptote). Horizontales / obliques / courbes : division euclidienne pour une fraction
+  rationnelle ; sinon m = lim f(x)/x, p = lim f(x) − mx de chaque côté.
+- **C10b-4-N3** Une courbe qui SE CONFOND avec une droite n'a pas cette droite pour asymptote
+  (|x − 2| : aucune ; décidé, V195).
+- **C10b-4-N4** Points rangés : chaque asymptote rangée (genre, côté, coefficients, écriture
+  exacte et LaTeX) ; la vue Graphe pose `.asymptotes f dans ]xMin ; xMax[` (l'intervalle ne
+  limite que les verticales) et trace ce qu'elle lit ; refus → rien de tracé (C10b-E1).
+- **C10b-4-N5** Retrait du code mort de `grapheur/analysis.ts` (sondages d'asymptotes,
+  `findRoots` / `findExtrema` s'ils ne servent plus qu'au repli sans AST — à mesurer).
+
+### Questions
+
+- **Q-C10b4-1 — Le registre ne sait pas calculer la limite** (arctan en +∞, 1/(1 + e^(−x)) en
+  +∞, x e^(1/x) − x). (a) Asymptote APPROCHÉE, dite comme telle : « Asymptote horizontale
+  (approchée) : y ≈ 1 en +∞ », par le sondage du dessin descendu dans `mathAST` (comme les
+  extremums et l'intégrale approchés) ; le moteur de limites reçoit un écart à part (lot
+  mathAST). (b) Pas d'asymptote dite ni tracée tant que la limite n'est pas calculée (le dessin
+  perd la sigmoïde et arctan). Reco (a).
+- **Q-C10b4-2 — Une infinité de verticales** (tan x). (a) Sans intervalle, la famille exacte
+  « x = π/2 + kπ, k ∈ ℤ », comme `.résoudre sin(x) = 0` ; avec `dans`, la liste. (b) Sans
+  intervalle, refus qui demande un intervalle. Reco (a).
+- **Q-C10b4-3 — L'écriture de la réponse** (exemples de N1 : une phrase par asymptote, son genre,
+  son côté « en −∞ et en +∞ » / « à droite »). (a) Comme N1. (b) Seulement les équations, sans
+  genre ni côté (« x = 1 ; y = 2 »). Reco (a).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+Q-C10b4-1 (a) limite non calculée → asymptote APPROCHÉE, dite comme telle, sondage descendu dans
+`mathAST` ; écart à inscrire pour le moteur de limites. Q-C10b4-2 (a) tan sans intervalle →
+famille exacte `x = π/2 + kπ, k ∈ ℤ`, liste avec `dans`. Q-C10b4-3 (a) une phrase par
+asymptote, genre et côté (exemples de N1).
+
+### PR C10b-4 — fait (2026-12-04)
+
+- **`.asymptotes f [dans I]`** (agent `mathast-expert`) : `mathAST/analysis/asymptotes.ts`
+  (`asymptotesOf`), `cli/commands/asymptotes.command.ts` (alias `asymptote`) ; une phrase par
+  asymptote, genre et côté (Q-C10b4-3) ; fraction rationnelle → division euclidienne ; sinon L,
+  m, p par les limites (`safeLimit` / `knownValue` exportés de `limit-answer.ts`) ; verticales :
+  `getAllDiscontinuities` + bornes du domaine ; famille `x = π/2 + kπ` sans intervalle, liste
+  avec (Q-C10b4-2) ; limite non conclue → asymptote APPROCHÉE (Q-C10b4-1) ; champ rangé
+  `asymptotes` (`AnswerAsymptote`) ; carte de l'Atelier en LaTeX comme `.tangente`.
+- **Sondage descendu** dans `mathAST/analysis/asymptotes-numeric.ts` ; `find*Asymptotes`
+  d'`analysis.ts` en sont des enveloppes (chemin sans AST). **V195 (moitié asymptote) réglé** :
+  `differsFromPolynomial` refuse une courbe qui rejoint sa droite d'un coup (|x − 2|).
+- **Vue Graphe** : `.asymptotes <f> dans ]xMin ; xMax[` (`asymptotesLine`, `registryAsymptotes`,
+  `asymptotesFromRegistry`) ; étiquettes verticales exactes (`x = \dfrac{\pi}{2}`, `x = √2`) ;
+  `asymptotes-exactes.ts` retiré ; ligne non relue (`PARSE_ERROR`, fonction par morceaux) →
+  sondage d'avant (pas un refus).
+- **Revue `code-reviewer` Opus** : 4 importants (abscisse approchée dite exacte pour
+  1/(x³ − 2) ; `ln(x) dans ]0;+∞[` sans verticale ; fonction par morceaux sans asymptote dans
+  la vue Graphe ; ln(1 + eˣ) sans y = x en +∞), 3 mineurs (texte « y = -1/2x » ambigu,
+  commentaires en anglais, raccord C¹ par morceaux) : tous corrigés sauf le raccord C¹
+  (exotique, comme sur `main`), tests rouges d'abord.
+- **Changé sans demande, à dire à David** : étiquette verticale exacte au lieu de l'arrondi
+  (`x = 7 + e`, `x = ∛2`, et `x = 3/10` pour un paramètre lié à 0,3) ; ordre des asymptotes
+  d'un même genre : −∞ avant +∞ ; `1/(x^3+x+1)` : verticale « (approchée) : x ≈ -0,6823 »
+  (Cardan refusé) ; un intervalle ouvert garde une verticale posée sur sa borne.
+- **Vus, non touchés** : étiquette d'une horizontale APPROCHÉE écrite « y = 1,571 » (pas ≈),
+  comme avant ; texte brut `cbrt(2)` (le LaTeX ∛2 est montré) ; `0,5x` gardé décimal alors
+  qu'une fraction rationnelle écrit `x/2`. Écart **V212** inscrit sur `main` (limites que le
+  moteur ne conclut pas : arctan, sigmoïde en +∞, x e^(1/x) − x, ln(1 + eˣ) − x…).
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, `/grapheur?f=…`, 0 erreur) : (2x+1)/(x−1),
+  tan x, |x − 2| (plus de fausse oblique), arctan ; carte de l'Atelier vérifiée par `runInput`
+  (Claude dans Chrome déconnecté). Tests : 37 073 serveur, 114 client du grapheur ;
+  `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
