@@ -10,12 +10,15 @@ _Mis à jour le 2026-12-04, après #3648 (C10b-3 : tangente et intégrale au reg
 
 - **État** : C10b-3 mergée (#3648) ; sections « PR C10b-3 — sonde / fait / revue / corrections ».
   Écarts V204 à V209 inscrits.
-- **Prochaine action** : **V207** (prioritaire, choix de David) : `.tangente sin(x) en pi/4`
-  refusé (« π n'est pas pris en charge ») ; accepter un point exact (π, e, √2, ln 2), petite PR,
-  phase 0 courte. Puis C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), C10c, C8c, C9.
-  V188 : K11b. V208 (|x| hors angle approchée), V209 (accolades du texte) : au lot mathAST.
+- **Prochaine action** : PR **V207** (validé par David le 2026-12-04) : `.tangente sin(x) en pi/4`
+  refusé (« π n'est pas pris en charge ») → accepter un point exact (π, e, √2, ln 2, et aussi
+  `2pi/3`, `-pi/6` : oui, tranché), équation exacte. **Dans la même PR** : `pole-irrationnel.test.ts`
+  fige ≈ 1,2037 au lieu de ≈ 1,2054 ; voir s'il passe encore par l'ancien calcul : bonne valeur,
+  ou retrait s'il n'a plus d'objet. Puis C10b-4 (asymptotes ; fausse asymptote y = x − 2 de
+  |x − 2|), C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST.
 - **En attente de David** : rien.
-- **Pièges** : `pnpm test:client` sur tout `components/atelier` d'un coup échoue en masse en local
+- **Pièges** : avant le push, tests client des `.svelte` touchés FICHIER PAR FICHIER (oublié en
+  C10b-3 → CI rouge) ; `pnpm test:client` sur tout `components/atelier` d'un coup échoue en masse en local
   (fichier par fichier : vert) ; relancer `pr:merger` après un push lit d'abord la CI de l'ancien
   commit.
 - **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour V207.

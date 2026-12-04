@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V209 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V209 · L144 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -445,4 +445,5 @@ Derniers numéros : V209 · L143 · M60 · C44 · D46 · T38 · E99
 - V206 · bug visible · registre (intégrale) · « .intégrer e^(-x^2)/sqrt(x) de 0 à 1 » répond que l'intégrale diverge, alors qu'elle converge (singularité intégrable en 0, comme 1/√x ; valeur ≈ 1,49) ; attendu une valeur approchée ≈ 1,49 (vu à la revue Opus de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - V207 · bug visible · registre (tangente) · « .tangente sin(x) en pi/4 » (ou cos(x) en pi/3, un point écrit avec π, e, sqrt(2), ln(2)) est refusé : « π n'est pas pris en charge » ; attendu la tangente exacte (y = √2/2 x + √2/2 − √2π/8), cas type de 1re / Tle ; la vue Graphe n'est pas touchée (son curseur donne un décimal) (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire (prioritaire, avant C10b-4)
 - V208 · bug visible · registre (tangente) · « .tangente abs(x) en -3 » répond « y ≈ -x » (approchée) alors que la pente vaut exactement -1 hors de l'angle : la dérivée exacte refuse toute valeur absolue (« Cannot differentiate absolute value ») et le repli mesuré répond ; attendu « y = -x » (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire
-- V209 · bug visible (à confirmer) · registre (écriture texte) · le texte d'une réponse garde des accolades : « .tangente sqrt(x-3) en 3.0000001 » écrit « {29999999sqrt(10)}/20000 » (`toCustom` sur un numérateur produit) ; l'Atelier montre le LaTeX, vérifier où un élève voit ce texte (calculatrice, copie) (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire
+- V209 · bug visible · registre (écriture texte) · le texte d'une réponse garde des accolades : « .tangente sqrt(x-3) en 3.0000001 » écrit « {29999999sqrt(10)}/20000 » (`toCustom` sur un numérateur produit) ; l'Atelier montre le LaTeX, vérifier où un élève voit ce texte (calculatrice, copie) (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire (à confirmer)
+- L144 · bug latent · fiches · un auteur qui supprime un exercice déjà distribué dans une fiche publiée (version prête) le fait disparaître des copies de ses élèves, et efface en cascade les signalements de ces copies : la suppression d'un exercice ne regarde pas les fiches qui le citent, et la garde VF012 ne distingue pas cette cascade d'un retrait (relevé par security-auditor, revue de #3650) · preuve : à la main · à faire
