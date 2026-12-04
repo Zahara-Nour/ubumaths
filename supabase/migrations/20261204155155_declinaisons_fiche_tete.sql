@@ -20,6 +20,10 @@
 --
 -- Comme VF012 : seuls `anon` et `authenticated` sont gardés (rôle service, migrations, décors de
 -- test passent) ; les cascades (fiche, version supprimées) ne laissent aucune ligne à regarder.
+-- Le filtre est dans le WHEN de chaque déclencheur, pas seulement dans la fonction : un événement
+-- différé reste en attente jusqu'à la fin de la transaction, et une migration qui écrirait une
+-- ligne puis modifierait la table (`alter table`) dans la même transaction échouerait (« pending
+-- trigger events », vu dans tests/integration/versions-exercices.test.ts).
 --
 -- Accès (validé par David le 2026-12-04) : personne ne gagne de lecture ; l'auteur perd le droit
 -- de faire commencer une fiche par un exercice absent de la principale. Aucune donnée en prod ne
@@ -142,33 +146,47 @@ revoke execute on function public.worksheet_head_guard() from public, anon, auth
 create constraint trigger worksheet_exercise_track_exclusions_head
 	after insert on public.worksheet_exercise_track_exclusions
 	deferrable initially deferred
-	for each row execute function public.worksheet_head_guard();
+	for each row
+	when (coalesce(auth.role(), '') in ('anon', 'authenticated'))
+	execute function public.worksheet_head_guard();
 
 create constraint trigger worksheet_exercises_head_insert
 	after insert on public.worksheet_exercises
 	deferrable initially deferred
-	for each row execute function public.worksheet_head_guard();
+	for each row
+	when (coalesce(auth.role(), '') in ('anon', 'authenticated'))
+	execute function public.worksheet_head_guard();
 
 create constraint trigger worksheet_exercises_head_update
 	after update of position, section_id on public.worksheet_exercises
 	deferrable initially deferred
 	for each row
-	when (old.position is distinct from new.position or old.section_id is distinct from new.section_id)
+	when (
+		coalesce(auth.role(), '') in ('anon', 'authenticated')
+		and (old.position is distinct from new.position or old.section_id is distinct from new.section_id)
+	)
 	execute function public.worksheet_head_guard();
 
 create constraint trigger worksheet_exercises_head_delete
 	after delete on public.worksheet_exercises
 	deferrable initially deferred
-	for each row execute function public.worksheet_head_guard();
+	for each row
+	when (coalesce(auth.role(), '') in ('anon', 'authenticated'))
+	execute function public.worksheet_head_guard();
 
 create constraint trigger worksheet_sections_head_update
 	after update of position on public.worksheet_sections
 	deferrable initially deferred
 	for each row
-	when (old.position is distinct from new.position)
+	when (
+		coalesce(auth.role(), '') in ('anon', 'authenticated')
+		and old.position is distinct from new.position
+	)
 	execute function public.worksheet_head_guard();
 
 create constraint trigger worksheet_sections_head_delete
 	after delete on public.worksheet_sections
 	deferrable initially deferred
-	for each row execute function public.worksheet_head_guard();
+	for each row
+	when (coalesce(auth.role(), '') in ('anon', 'authenticated'))
+	execute function public.worksheet_head_guard();

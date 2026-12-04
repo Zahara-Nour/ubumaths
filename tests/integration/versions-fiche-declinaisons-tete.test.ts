@@ -13,8 +13,9 @@
  *    supprimer la première section. Rien n'est écrit.
  * 3. Les mêmes gestes passent quand la fiche commence encore par un exercice de la principale ;
  *    retirer le premier exercice d'une AUTRE déclinaison passe.
- * 4. Le service et les migrations (sans rôle connecté) ne sont pas gardés ; les cascades (fiche
- *    supprimée) passent.
+ * 4. Le service et les migrations (sans rôle connecté) ne sont pas gardés, et ne laissent aucun
+ *    événement en attente (une migration modifie la table après y avoir écrit) ; les cascades
+ *    (fiche supprimée) passent.
  *
  * Décor par `pg` (superutilisateur), fiches au BROUILLON (VF011 et VF012 n'y jouent pas) ;
  * écritures de l'auteur par un client CONNECTÉ.
@@ -410,6 +411,23 @@ describe('le service, les migrations et les cascades ne sont pas gardés', () =>
 		const fiche = await nouvelleFiche();
 		await exclureEnDecor(fiche.a, fiche.principale);
 		expect(await estHorsPrincipale(fiche.a, fiche.principale)).toBe(true);
+	});
+
+	it('une migration écrit une ligne puis modifie la table dans la même transaction', async () => {
+		// Un déclencheur différé en attente bloquerait `alter table` (« pending trigger events ») :
+		// sans rôle connecté, aucun événement n'est mis en attente
+		const fiche = await nouvelleFiche();
+		await pg.query('begin');
+		try {
+			await pg.query('update public.worksheet_exercises set position = 9 where id = $1', [fiche.c]);
+			await pg.query('delete from public.worksheet_sections where worksheet_id = $1', [fiche.id]);
+			await pg.query(
+				'alter table public.worksheet_exercises add column itest_tete_colonne integer'
+			);
+			await pg.query('alter table public.worksheet_sections add column itest_tete_colonne integer');
+		} finally {
+			await pg.query('rollback');
+		}
 	});
 
 	it('l’auteur supprime une fiche dont une ligne est hors principale', async () => {
