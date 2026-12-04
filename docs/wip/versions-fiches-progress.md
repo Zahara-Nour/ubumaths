@@ -12,9 +12,9 @@ _Mis à jour le 2026-12-04, après #3644 (recos sur les défauts restants)._
   `student_has_worksheet_line_access`) + verrou sur la fiche dans VF004/VF006 (course 1c
   « Passer à la v2 » contre « repasser en préparation »). Puis plan de la 2b, qui commence par une
   garde de base figeant les exclusions d'une version prête (Q19 en base, pas seulement en route).
-- **En attente de David** : son go pour la PR de correctifs et sa réponse à la question en miroir
-  de F1 (« un élève ne pourra plus signaler un exercice hors de sa déclinaison ; signalements
-  existants intacts » : d'accord ?). Ni l'un ni l'autre n'est tranché.
+- **En attente de David** : rien. Validé par David le 2026-12-04 (« je valide ») : PR de
+  correctifs (F1 + verrou 1c) et question en miroir de F1 (un élève ne signale plus un exercice hors
+  de sa déclinaison ; signalements existants intacts). Coder directement, worktree neuf.
 - **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
   en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
   test) ; l'élève ne lit ni déclinaison ni exclusion : les numéros « 3+ » côté élève demanderont une
@@ -450,7 +450,7 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
 - #3644 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
   en lecture : 54 fiches, 54 principales, 0 exclusion, 12 affectations sur la principale.
 
-## Défauts restants et recos (2026-12-04, proposées à David, sans réponse)
+## Défauts restants et recos (2026-12-04, validées par David : « je valide »)
 
 - **F1** : corriger (policy INSERT des signalements). Question en miroir posée.
 - **Exclusions d'une version prête** non figées en base : garde de base en tête de la 2b.
