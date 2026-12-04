@@ -520,6 +520,11 @@ function isSemicolonList(input: string): boolean {
 	);
 }
 
+/** `u = 3` quand u est une suite récurrente : rien ne change (V177, David, 2026-12-04). */
+function recurrenceKeptMessage(name: string): string {
+	return `${name} est une suite : pour changer sa relation, écris ${name}(n+1) = … ; son premier terme se règle sur sa carte.`;
+}
+
 function kindKeptRefusal(name: string, kind: ObjectKind): CalcResult {
 	return { kind: 'refus', message: kindKeptMessage(name, kind) };
 }
@@ -2798,6 +2803,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			// Un point, une courbe gardent leur type (V62) : `A = 5` ne les change pas
 			if (existingObject?.kind === 'point' || existingObject?.kind === 'curve') {
 				return kindKeptRefusal(name, existingObject.kind);
+			}
+			// `u = 3` sur une récurrence : une faute de frappe effaçait sa relation (V177)
+			if (existingObject?.kind === 'sequence' && existingObject.mode === 'recurrence') {
+				return { kind: 'refus', message: recurrenceKeptMessage(name) };
 			}
 		}
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part par la lecture commune

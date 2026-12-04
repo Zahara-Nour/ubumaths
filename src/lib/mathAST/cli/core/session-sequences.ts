@@ -485,6 +485,12 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 			if (isExplicitSequence(state, n.name) && isNumber(argument) && !isWhole(argument.value)) {
 				failure = rankMessage(n.name, typed, (rank) => /^-?\d+[.,]\d+$/.test(rank));
 			}
+			// Un rang sous le premier de la carte : refusé comme pour une récurrence (V176)
+			const first = state.firstRanks?.get(n.name) ?? 0;
+			const rank = computedRank(state, argument);
+			if (failure === null && isExplicitSequence(state, n.name) && rank !== null && rank < first) {
+				failure = beforeFirstRankMessage(n.name, rank, first);
+			}
 			return n;
 		}
 		const rank = rankOf(argument);
@@ -513,7 +519,8 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 function withTypedTerms(message: string, typed: string, state: EvalState): string {
 	let out = message;
 	for (const [whole, name, plain, braced] of typed.matchAll(TYPED_INDEXED_TERM)) {
-		if (!state.recurrences.has(name) || state.bindings.has(`${name}_${plain ?? braced}`)) continue;
+		if (!isSessionSequence(state, name) || state.bindings.has(`${name}_${plain ?? braced}`))
+			continue;
 		out = out.split(`${name}(${plain ?? braced})`).join(whole);
 	}
 	return out;
@@ -545,6 +552,20 @@ function rankOf(argument: MathNode): number | null {
 }
 
 /**
+ * Le rang d'une suite explicite, calculé s'il le faut (`u(2-1)`, `u(k)` avec
+ * k = 1 : revue du lot, V176) ; `null` s'il cite une lettre sans valeur ou
+ * n'est pas entier.
+ */
+function computedRank(state: EvalState, argument: MathNode): number | null {
+	const written = rankOf(argument);
+	if (written !== null) return written;
+	const ready = substitute(argument, bindingsToRecord(state.bindings));
+	if (getVariables(ready).size > 0) return null;
+	const value = compiledValue(state, argument);
+	return value !== null && Number.isInteger(value) ? value : null;
+}
+
+/**
  * Le refus d'un rang, qui cite le rang tel que tapé (`u(5/1)`, pas sa forme
  * relue) : le premier argument de `name(…)` dans la ligne que `refused` refuse.
  */
@@ -555,6 +576,11 @@ function rankMessage(name: string, typed: string, refused: (rank: string) => boo
 	return shown === undefined
 		? `Le rang de ${name} doit être un entier positif : ${name}(5), par exemple.`
 		: `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
+}
+
+/** « u(1) n'existe pas : la suite commence au rang 3. », récurrente ou explicite. */
+function beforeFirstRankMessage(name: string, rank: number, first: number): string {
+	return `${name}(${rank}) n'existe pas : la suite commence au rang ${first}.`;
 }
 
 /**
@@ -572,7 +598,7 @@ function recurrenceTerm(
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,
-			message: `${name}(${rank}) n'existe pas : la suite commence au rang ${sequence.firstIndex}.`
+			message: beforeFirstRankMessage(name, rank, sequence.firstIndex)
 		};
 	}
 	if (rank - sequence.firstIndex >= MAX_TERMS) {

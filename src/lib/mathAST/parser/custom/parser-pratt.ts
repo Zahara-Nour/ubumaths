@@ -1798,6 +1798,14 @@ class CustomPrattParser {
 		);
 	}
 
+	/** Une espace entre le jeton lu et le jeton courant ? */
+	private spaceBeforeCurrentToken(): boolean {
+		const previous = this.previousToken;
+		return (
+			previous !== undefined && previous.position + previous.length < this.currentToken.position
+		);
+	}
+
 	/** Un exposant sans accolades : un nombre, une lettre ou un symbole */
 	private parseSinglePowerOperand(): MathNode {
 		// Number: auto-grouped (entire number, e.g., x^12 is fine)
@@ -1808,8 +1816,10 @@ class CustomPrattParser {
 		// Single letter only
 		if (this.check('LETTER')) {
 			const letter = this.parseVariable();
-			// Check for following letter (error case: x^ab)
-			if (this.check('LETTER')) {
+			// Check for following letter (error case: x^ab). Une espace les sépare
+			// (`(-1)^n u(n)`, `2^n x`) : un produit, comme en LaTeX et sur la ligne
+			// de calcul (V161)
+			if (this.check('LETTER') && !this.spaceBeforeCurrentToken()) {
 				this.error(
 					'Multiple letters in exponent require braces: use x^{ab}',
 					this.currentToken.position,
