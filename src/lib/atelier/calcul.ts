@@ -153,7 +153,7 @@ import {
 	type FigureDesk
 } from '#lib/object-memory/figure-line.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
-import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
+import { hasUnitDescendant, isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
 import { variationsRendering } from './variations-steps';
 import { simplifySteps } from './simplify-steps';
@@ -1295,6 +1295,17 @@ function runEngineCommand(
 	if (SIMULATIONS[known.name] === undefined) {
 		const bare = bareFunctionRefusal(typedArgument);
 		if (bare !== null) return { kind: 'refus', message: bare };
+		// V184 : `.simplifier 90° + 1` répondait `90° + 1`, la ligne le refuse. Un
+		// argument lu en entier (sans mot-clé), avec une unité et sans lettre, jugé sur
+		// ses unités comme une ligne (`naturalReadingRefusal`) : `cos(20°)x` se calcule
+		const argumentAst = astOf(typedArgument, 'text', session.atelier.functionNames);
+		const units =
+			argumentAst === null ||
+			!hasUnitDescendant(argumentAst) ||
+			variablesOf(argumentAst, session.atelier.functionNames).size > 0
+				? null
+				: quantityProblem(argumentAst);
+		if (units !== null) return { kind: 'refus', message: units };
 	}
 	// V58 : `.dériver f` avec f en erreur répondait `d/dx(f) = 0`. Les
 	// simulations lisent des noms de listes, pas des objets à calculer
