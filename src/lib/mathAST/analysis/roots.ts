@@ -34,7 +34,8 @@ export interface RootResult {
 // Constants
 // =============================================================================
 
-const NUM_SAMPLES = 200;
+/** Échantillons du balayage : son pas est la largeur de l'intervalle divisée par ce nombre. */
+export const NUM_SAMPLES = 200;
 const BISECTION_ITERATIONS = 50;
 const BISECTION_TOLERANCE = 1e-12;
 const DEDUP_TOLERANCE = 1e-8;
@@ -146,7 +147,14 @@ function evaluateToNumber(node: MathNode): number | null {
 // Phase 2: Numeric fallback (sign-change + bisection)
 // =============================================================================
 
-function findNumericRoots(
+/**
+ * Les racines de h(x) = 0 dans [xMin ; xMax] par le seul balayage numérique
+ * (changement de signe puis dichotomie, plus les échantillons où la courbe
+ * touche l'axe) — la méthode approchée de `.résoudre … dans I` (PR C10b-1).
+ * Toutes `exact: false`, triées. ⚠️ Rien ne garantit qu'il n'en manque pas :
+ * une racine double hors des 200 échantillons échappe au balayage.
+ */
+export function findNumericRoots(
 	compiledFn: CompiledFn,
 	variable: string,
 	xMin: number,

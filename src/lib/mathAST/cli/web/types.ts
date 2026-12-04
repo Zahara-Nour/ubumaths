@@ -54,6 +54,34 @@ export interface FrequencyRowQuantities {
 	readonly cumulativeCount: AnswerQuantity;
 }
 
+/**
+ * Une coordonnée d'un point rangé (PR C10b-1) : sa valeur, et ses écritures.
+ */
+export interface AnswerCoordinate {
+	/** Sa valeur, sans arrondi (un flottant) : pour une valeur exacte, c'est `text` ou `node` qui se recopie. */
+	readonly value: number;
+	/** `true` : `text`, `latex` et `node` disent la valeur exacte ; `false` : un arrondi à 4 décimales. */
+	readonly exact: boolean;
+	/** Son écriture de terminal, comme `quantities.text` (`2-sqrt(6)`, `-1.8414`), sans `=` ni `≈`. */
+	readonly text: string;
+	/** Son LaTeX : l'écriture exacte (`2 - \sqrt{6}`), ou l'approchée (`-1.8414`). */
+	readonly latex: string;
+	/** La valeur exacte, quand `exact` : l'arbre à afficher (la vue Graphe l'écrit en LaTeX). */
+	readonly node?: MathNode;
+}
+
+/**
+ * Un point d'une réponse, rangé À CÔTÉ du texte (PR C10b-1, ADR 0049, complément
+ * du 2026-12-03) : la vue Graphe lit ici les points qu'elle marque, sans
+ * redécouper `output`.
+ */
+export interface AnswerPoint {
+	/** Son nom stable, dans l'ordre des abscisses : `point1`, `point2`… */
+	readonly id: string;
+	readonly x: AnswerCoordinate;
+	readonly y: AnswerCoordinate;
+}
+
 export interface ReplExecutionResult {
 	/** Whether execution succeeded */
 	readonly success: boolean;
@@ -205,6 +233,17 @@ export interface ReplExecutionResult {
 	 * (arrondie quand `exact` est faux).
 	 */
 	readonly quantities?: readonly AnswerQuantity[];
+
+	/**
+	 * Les points de la réponse, triés par abscisse (PR C10b-1) : `.résoudre` d'une
+	 * ÉQUATION à une inconnue dont l'ensemble est FINI, avec ou sans `dans`,
+	 * solutions exactes ou approchées. L'abscisse est la solution ; l'ordonnée,
+	 * le membre de droite quand il ne contient pas l'inconnue (`f(x) = 3` : 3),
+	 * sinon le membre de gauche calculé en la solution (`f(x) = g(x)` : f(x)).
+	 * Absents pour une inéquation, une famille périodique sans intervalle, une
+	 * solution sous condition ou qui dépend d'un paramètre, une réponse en degrés.
+	 */
+	readonly points?: readonly AnswerPoint[];
 
 	/**
 	 * `.stats` (PR C8a bis) : le tableau valeur / effectif / fréquence / effectif

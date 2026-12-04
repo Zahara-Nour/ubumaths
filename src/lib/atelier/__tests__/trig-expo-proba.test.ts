@@ -168,11 +168,14 @@ describe('revue : sin x = ±cos x se ramène à tan x = ±1', () => {
 	});
 });
 
-describe('revue : un refus du moteur reste un refus du moteur avec « dans »', () => {
-	it('x^5+x+1=0 dans [0 ; 2π] : « Je ne sais pas encore résoudre cette équation. »', () => {
+// Depuis la PR C10b-1, l'exact qui échoue passe la main à la méthode approchée :
+// ici elle ne trouve rien (la seule solution est vers −0,75), et le dit sans
+// prétendre « Pas de solution »
+describe('revue : un refus du moteur reste un refus avec « dans »', () => {
+	it('x^5+x+1=0 dans [0 ; 2π] : « Je n’ai trouvé aucune solution dans cet intervalle. »', () => {
 		expect(runInput(session(), '.résoudre x^5+x+1=0 dans [0;2\\pi]')).toMatchObject({
 			kind: 'refus',
-			message: 'Je ne sais pas encore résoudre cette équation.'
+			message: 'Je n’ai trouvé aucune solution dans cet intervalle.'
 		});
 	});
 });

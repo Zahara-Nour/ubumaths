@@ -9,14 +9,14 @@ status: #3165 mergée ; chantier clos
 _Mis à jour le 2026-11-26, après #3165._
 
 - **État** : #3165 mergée ; les 6 écarts de messagerie (L78, L79, L80, L82, L83, L84) ont leur preuve, leurs lignes du registre la pointent, toutes rouges au rejeu (`pnpm ecarts rejouer`), aucune cassée.
-- **Prochaine action** : aucune ici ; la suite (autres domaines) est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite (autres domaines) est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : un `it.fails` est vert dès que son corps lève : sonde dans un `beforeAll`, une seule affirmation, un témoin à côté.
 - **Worktree / branche** : aucun (retirés au merge de #3165).
 
 ---
 
-Chantier fils de [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md) : une PR de tests de preuve par domaine.
+Chantier fils de [ecarts-a-trier](ecarts-a-trier-progress.md) : une PR de tests de preuve par domaine.
 
 ## Ce que chaque preuve affirme
 

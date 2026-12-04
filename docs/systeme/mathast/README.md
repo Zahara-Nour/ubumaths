@@ -2042,6 +2042,30 @@ Doublons qui restent, chacun pour un autre besoin :
 - `.solve` rend ses solutions **rangées** (`quantities`, C10a-N4 : `solution1`…, `x₁`, valeur
   à pleine précision, `text`, `exact`, `fraction` si rationnelle ; `solutionQuantities`), pour la
   calculatrice. Pas pour une inéquation, ni avec `dans [a ; b]`.
+- **PR C10b-1 de `registre-reference` (2026-12-04)** — `.solve` d'une équation à une inconnue à
+  ensemble FINI (avec ou sans `dans`) rend aussi ses **points** (`points`, `AnswerPoint` /
+  `AnswerCoordinate` de `cli/web/types.ts`, `solutionPoints` de `cli/commands/solve-points.ts`) :
+  `point1`…, triés par abscisse ; chaque coordonnée a `value`, `exact`, `text` (comme
+  `quantities.text`), `latex` (exacte, sinon l'approchée à 4 décimales) et `node` quand elle est
+  exacte. Ordonnée : le membre de droite s'il ne contient pas l'inconnue (`f(x) = 3` → 3), sinon le
+  membre de gauche en la solution (`f(x) = g(x)` → f(x)). Pas de points en degrés, pour une
+  inéquation, une famille sans intervalle, une solution sous condition. `writeTyped` les écrit à la
+  française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : le balayage
+  (`findNumericRoots` d'`analysis/roots.ts`, exporté) complète TOUJOURS l'exact
+  (`completedZeros`, `solve.command.ts`) — l'exact se dit résolu pour `sin(x²)` ou `cos(1/x)`
+  et ne rend que des solutions de base. Bornes ouvertes ou fermées respectées ; un candidat qui
+  n'annule pas l'expression à l'échelle de ses voisines est un saut (`floor(x) = 0.5`,
+  `annulsFunction` de `critical-points.ts`) ; un zéro du balayage à moins d'un demi-pas d'un
+  zéro exact est celui-là. Si le balayage ajoute un zéro, ou si l'exact a échoué, l'ensemble
+  s'écrit `S ≈ {…}`, les solutions exactes gardant `exact`/`node` dans leurs points (produit nul
+  résolu facteur par facteur, `exactFactorZeros`) ; rien trouvé après un échec de l'exact : refus
+  `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans cet intervalle. » (le balayage ne
+  garantit pas l'absence). Famille périodique tronquée, réunion, borne infinie, degrés : la
+  réponse ou le refus d'avant ; lettre libre : le refus du paramètre, comme sans `dans`. Limites
+  connues : une racine double hors des 200 échantillons (`e^x − x − 1`), une solution sur tout un
+  palier (`floor(x) = 0`) ne sont pas vues. **Sans intervalle**, l'équation non
+  résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
+  La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
 - Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
   `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
   `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`

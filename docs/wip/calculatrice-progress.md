@@ -1372,3 +1372,23 @@ rationnelle) }`.
     annoncé côté registre n'y est pas. À prévoir côté calculatrice (module « résoudre »,
     décision 4) : ôter « S ≈ » comme « S = », ou lire `quantities`. Aucun code de la calculatrice
     ne l'appelle encore (grep du 2026-12-03) : rien de cassé.
+
+### Message de `registre-reference` : C10b-1 mergée (#3640, 2026-12-04) — pour K8
+
+- C10b est découpée en quatre PR (David, 2026-12-04) : **C10b-1** zéros / antécédents /
+  intersections (mergée), C10b-2 extremums, C10b-3 tangente et intégrale, C10b-4 asymptotes.
+  K8 peut commencer « Zéros », « Antécédents de k », « Intersection » ; le reste suit.
+- **`result.points`** (`AnswerPoint`, `mathAST/cli/web/types.ts`) sur `.résoudre` d'une équation
+  à ensemble fini : `{ id: 'point1'…, x, y }`, chaque coordonnée `{ value, exact, text, latex,
+node? }` (texte et LaTeX à la française par la porte ; `node` = valeur exacte). Triés par x ;
+  y = membre de droite s'il est sans inconnue (`= 3` → 3), sinon membre de gauche en x
+  (`f(x) = g(x)` → (0 ; 1), (6 ; 13)). Absents : inéquation, famille sans intervalle, condition,
+  paramètre, degrés.
+- La question se pose avec la fenêtre : `.résoudre f(x) = 0 dans ]a ; b[` ; l'exact est complété
+  par une recherche approchée, l'ensemble s'écrit `S ≈ {…}` dès qu'un zéro n'est pas exact (le
+  point garde son exactitude).
+- **Nouveaux refus** (code `EQUATION_UNSOLVED`) : rien trouvé dans l'intervalle → « Je n’ai trouvé
+  aucune solution dans cet intervalle. » (pour K8-L2 : « Aucun zéro dans la fenêtre. » peut se
+  dire à partir de ce code avec `dans`) ; sans intervalle → « Je ne sais pas la résoudre
+  exactement : donne un intervalle pour des valeurs approchées, comme .résoudre … dans
+  [-10 ; 10]. »

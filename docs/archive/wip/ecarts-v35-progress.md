@@ -9,14 +9,14 @@ status: #3240 mergée ; journal archivé
 _Mis à jour le 2026-11-27, après #3240._
 
 - **État** : #3240 mergée : V35 corrigé et clos au registre ; L137 ajouté (reste de la revue). Journal archivé.
-- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : le port 5176 peut être pris par le serveur d'un autre worktree : `test:verifs` s'y branche sans le dire (vérifier le dossier du process, ou `VERIFS_PORT`).
 - **Worktree / branche** : aucun (retirés au merge de #3240).
 
 ---
 
-Chantier fils de [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+Chantier fils de [ecarts-a-trier](ecarts-a-trier-progress.md).
 
 ## Phase 0 (validée par David le 2026-11-27, « oui » aux trois questions)
 

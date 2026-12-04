@@ -9,7 +9,7 @@ import type { MathNode } from '../types';
 import type { RenderedStep } from '../common/step-renderer-base';
 import type { EvalState } from './core/eval-state';
 import type { UnderCondition } from '../pedagogical-simplify/under-condition';
-import type { AnswerQuantity } from './web/types';
+import type { AnswerPoint, AnswerQuantity } from './web/types';
 
 // =============================================================================
 // Input/Output Formats
@@ -179,6 +179,9 @@ export interface CommandResult {
 	 * à pleine précision (C10a-N4, PR C10a de `registre-reference`).
 	 */
 	readonly quantities?: readonly AnswerQuantity[];
+
+	/** `.solve` : les points de la réponse, triés par abscisse (PR C10b-1). */
+	readonly points?: readonly AnswerPoint[];
 }
 
 // =============================================================================
