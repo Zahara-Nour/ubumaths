@@ -37,6 +37,7 @@
  * - If studentId provided, must be a valid student in the assignment
  */
 
+import { fetchTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
@@ -235,6 +236,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				id,
 				worksheet_id,
 				worksheet_version_id,
+				worksheet_track_id,
 				guidance_level,
 				individualized,
 				instructions,
@@ -323,8 +325,13 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 			logger.error('[Preview API] Error fetching exercises:', exercisesError);
 			throw error(500, 'Impossible de charger les exercices');
 		}
+		// Les lignes de la déclinaison de l'affectation, avec leur numéro (« 3+ », trous ; ADR 0050
+		// point 10) : la copie que voit l'élève
+		const trackLabels = await fetchTrackLabels(locals.supabase, fullAssignment);
 		// Contenu : la version choisie par la fiche (ADR 0044), pas la dernière
-		const worksheetExercises = (worksheetLines ?? []).map((line) => withLineVersion(line));
+		const worksheetExercises = keepTrackLines(worksheetLines ?? [], trackLabels).map((line) =>
+			withLineVersion(line)
+		);
 
 		// Fetch worksheet sections
 		const { data: sections, error: sectionsError } = await locals.supabase
@@ -446,6 +453,8 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 				// Réponses seules : EXACTEMENT sous la condition de la correction
 				answers: correctionVisible ? resolved.answers : null,
 				section_id: we.section_id ?? null,
+				// Copie mélangée : numérotation continue (Q18)
+				display_label: shuffledRows ? null : (trackLabels.get(we.id) ?? null),
 				is_essential: we.is_essential ?? false
 			};
 

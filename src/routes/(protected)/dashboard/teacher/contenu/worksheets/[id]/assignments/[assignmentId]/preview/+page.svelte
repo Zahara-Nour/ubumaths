@@ -722,7 +722,9 @@
 									<div
 										class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
 									>
-										<span class="text-sm font-semibold">{visualIndex + 1}</span>
+										<span class="text-sm font-semibold"
+											>{exercise.display_label ?? visualIndex + 1}</span
+										>
 									</div>
 									<div class="flex-1">
 										<div class="flex items-center gap-2">
@@ -734,7 +736,8 @@
 											{/if}
 											<span class="font-medium">
 												{lore.learning.exercise}
-												{visualIndex + 1}{#if exercise.title}:&ensp;<InlineMarkdown
+												{exercise.display_label ??
+													visualIndex + 1}{#if exercise.title}:&ensp;<InlineMarkdown
 														content={exercise.title}
 														capitalPairs={exercise.capital_pairs ?? 'product'}
 													/>{/if}
@@ -778,7 +781,7 @@
 						<div
 							class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
 						>
-							<span class="text-sm font-semibold">{i + 1}</span>
+							<span class="text-sm font-semibold">{exercise.display_label ?? i + 1}</span>
 						</div>
 						<div class="flex-1">
 							<div class="flex items-center gap-2">
@@ -790,7 +793,7 @@
 								{/if}
 								<span class="font-medium">
 									{lore.learning.exercise}
-									{i + 1}{#if exercise.title}:&ensp;<InlineMarkdown
+									{exercise.display_label ?? i + 1}{#if exercise.title}:&ensp;<InlineMarkdown
 											content={exercise.title}
 											capitalPairs={exercise.capital_pairs ?? 'product'}
 										/>{/if}

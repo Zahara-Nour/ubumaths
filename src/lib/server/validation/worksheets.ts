@@ -1272,7 +1272,17 @@ export const correctionSettingsResponseSchema = z.object({
 			worksheet_exercise_id: z.string().uuid(),
 			show_correction: z.boolean()
 		})
-	)
+	),
+	// Les lignes de la copie (version et déclinaison de l'affectation), dans l'ordre de la fiche,
+	// avec leur numéro (« 3+ », ADR 0050 point 10)
+	track_lines: z
+		.array(
+			z.object({
+				worksheet_exercise_id: z.string().uuid(),
+				label: z.string().min(1).max(20)
+			})
+		)
+		.max(500)
 });
 
 /**

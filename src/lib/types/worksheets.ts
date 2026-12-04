@@ -300,6 +300,11 @@ export interface ResolvedExercise {
 	position: number;
 	/** Section ID if exercise belongs to a section */
 	section_id?: string | null;
+	/**
+	 * Numéro dans la déclinaison de l'affectation (« 3+ », trous ; ADR 0050 point 10). Absent :
+	 * le rang (fiche hors affectation, copie mélangée).
+	 */
+	display_label?: string | null;
 	parameters: Record<string, number | string>;
 	statement: string;
 	solution: string;
@@ -762,6 +767,8 @@ export interface WorksheetWithRelations extends WorksheetRow {
 }
 
 export interface WorksheetExerciseWithExercise extends WorksheetExerciseRow {
+	/** Numéro dans la déclinaison d'une affectation (« 3+ », ADR 0050), posé par le serveur */
+	display_label?: string | null;
 	exercise?: {
 		id: string;
 		title: string;

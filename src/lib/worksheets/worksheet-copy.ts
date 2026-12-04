@@ -341,6 +341,7 @@ export function buildWorksheetCopy(worksheet: WorksheetForCopy, scope: CopyScope
 			position: we.position,
 			points: we.points,
 			section_id: we.section_id ?? null,
+			display_label: we.display_label ?? null,
 			custom_instructions: localizedText(
 				we.custom_instructions,
 				we.translations,
@@ -380,7 +381,11 @@ export function buildWorksheetCopy(worksheet: WorksheetForCopy, scope: CopyScope
 
 	const copy: InstanceData = { exercises, sections: sections.length > 0 ? sections : undefined };
 	const order = copyExerciseOrder(worksheetExercises, worksheetSections, scope, worksheet.config);
-	if (order) copy.exercise_order = order.map((we) => worksheetExercises.indexOf(we));
+	if (order) {
+		copy.exercise_order = order.map((we) => worksheetExercises.indexOf(we));
+		// Copie mélangée : numérotation continue (Q18)
+		for (const exercise of exercises) exercise.display_label = null;
+	}
 	return copy;
 }
 
