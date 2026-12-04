@@ -1,23 +1,18 @@
 ---
 title: Lot d'écarts atelier-saisie — journal
 date: 2026-12-04
-status: en cours
+status: fini
 ---
 
 # Lot d'écarts `atelier-saisie`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, à l'ouverture de la PR._
+_Mis à jour le 2026-12-04, après #3655._
 
-- **État** : neuf écarts corrigés, revue Opus faite et suivie (§ « Revue Opus »), lignes barrées
-  au registre, E96 et E97 clos (périmés). · **Prochaine action** : CI verte → merge ; puis sur
-  `main` : `fait (#PR, 2026-12-04)` dans `ecarts-lots.md`, ce journal archivé. · **En attente
-  de David** : rien.
-- **Pièges** : vus par la revue, non corrigés car antérieurs et sans cas réel : `2 3^n` lu
-  `23^n` (groupement de milliers du tokenizer) ; `(-1)^n 2^n` sur la LIGNE de calcul (parseur
-  LaTeX) reste refusé.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-saisie`, `fix/ecarts-atelier-saisie`.
+- **État** : lot fini. V136, V179, V180, V181, V182, V183, V184, V185, V186, V211 clos (#3655) ;
+  E96, E97 clos sans code. · **Prochaine action** : aucune. · **En attente de David** : rien.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Historique
 
