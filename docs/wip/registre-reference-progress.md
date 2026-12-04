@@ -6512,3 +6512,58 @@ avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors d
   49 711 verts ; `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
 - Écart **V210** inscrit : `.intégrer 1/sqrt(abs(x-1.3)) de 1 à 2` refusé (f = ∞ exactement en un
   point de la grille), alors qu'elle converge ; même famille que V206.
+
+## PR C10b-4 — asymptotes : sonde et questions (2026-12-04, À TRANCHER par David)
+
+Worktree `ubumaths-wt-registre-reference-c10b-4`, branche `feat/registre-reference-c10b-4`.
+Sonde jetable (supprimée) : `analyzeFunction` de la vue Graphe (fenêtre [−10 ; 10]) contre
+`.limit … en ±∞`, `.limit … en a à gauche / à droite` et `.dom` du registre, 29 fonctions et
+36 limites. `.asymptotes` : « Commande inconnue » (prévu, N4).
+
+- **Vue Graphe** : verticales approchées seules (tan : ±1,5708…) ; horizontales et obliques
+  exactes pour une fraction rationnelle (division euclidienne, courbe x² + x + 1 de x³/(x − 1)
+  comprise), sondage numérique sinon (sigmoïde y = 1, arctan ±1,5708, √(x² + 1) → y = x en +∞ et
+  y = −x en −∞, x + e^(−x), 2x − 1 + ln x / x : justes, sans écriture exacte). (x² − 1)/(x − 1),
+  √x, x ln x, sin x : aucune (juste). ⚠️ |x − 2| → « oblique y = x − 2 en +∞ » : la courbe
+  elle-même (V195).
+- **Registre** : limites justes et immédiates (0 à 1 ms) pour les fractions rationnelles, e^x,
+  ln, √(x² + 1)/x et √(x² + 1) − x, √(x² + x) − x = 1/2, limites à gauche / à droite (ln en 0⁺,
+  1/ln x en 1⁻, tan en π/2⁻, e^(1/x) en 0⁺ et 0⁻) ; domaine exact, tan compris
+  (`ℝ \ {π/2 + kπ}`). **Ne sait pas** : arctan en ±∞, 1/(1 + e^(−x)) en +∞ (mais 0 en −∞),
+  |x − 2| en +∞, (2x − 1 + ln x / x)/x, x e^(1/x) − x (= 1, exercice classique de Tle),
+  ln(1 + eˣ) − x, (x − ln x)/x.
+
+### Comportements proposés
+
+- **C10b-4-N1** `.asymptotes f` (alias `.asymptotes`, langue interne `.asymptotes`) répond une
+  ligne par asymptote, exacte quand les limites le sont :
+  `.asymptotes (2x+1)/(x-1)` → « Asymptote verticale : x = 1. Asymptote horizontale : y = 2 en
+  −∞ et en +∞. » ; `(x²+3x)/(x−2)` → « … oblique : y = x + 5 en −∞ et en +∞ » ; `x³/(x−1)` →
+  « Courbe asymptote : y = x² + x + 1 … » ; `ln x` → « Asymptote verticale : x = 0 (à droite) » ;
+  `eˣ` → « Asymptote horizontale : y = 0 en −∞ » ; aucune → « Aucune asymptote. »
+- **C10b-4-N2** Verticales : points exclus du domaine et bornes finies du domaine, gardés quand
+  une limite à gauche ou à droite est infinie ((x² − 1)/(x − 1) en 1 : limite 2, pas
+  d'asymptote). Horizontales / obliques / courbes : division euclidienne pour une fraction
+  rationnelle ; sinon m = lim f(x)/x, p = lim f(x) − mx de chaque côté.
+- **C10b-4-N3** Une courbe qui SE CONFOND avec une droite n'a pas cette droite pour asymptote
+  (|x − 2| : aucune ; décidé, V195).
+- **C10b-4-N4** Points rangés : chaque asymptote rangée (genre, côté, coefficients, écriture
+  exacte et LaTeX) ; la vue Graphe pose `.asymptotes f dans ]xMin ; xMax[` (l'intervalle ne
+  limite que les verticales) et trace ce qu'elle lit ; refus → rien de tracé (C10b-E1).
+- **C10b-4-N5** Retrait du code mort de `grapheur/analysis.ts` (sondages d'asymptotes,
+  `findRoots` / `findExtrema` s'ils ne servent plus qu'au repli sans AST — à mesurer).
+
+### Questions
+
+- **Q-C10b4-1 — Le registre ne sait pas calculer la limite** (arctan en +∞, 1/(1 + e^(−x)) en
+  +∞, x e^(1/x) − x). (a) Asymptote APPROCHÉE, dite comme telle : « Asymptote horizontale
+  (approchée) : y ≈ 1 en +∞ », par le sondage du dessin descendu dans `mathAST` (comme les
+  extremums et l'intégrale approchés) ; le moteur de limites reçoit un écart à part (lot
+  mathAST). (b) Pas d'asymptote dite ni tracée tant que la limite n'est pas calculée (le dessin
+  perd la sigmoïde et arctan). Reco (a).
+- **Q-C10b4-2 — Une infinité de verticales** (tan x). (a) Sans intervalle, la famille exacte
+  « x = π/2 + kπ, k ∈ ℤ », comme `.résoudre sin(x) = 0` ; avec `dans`, la liste. (b) Sans
+  intervalle, refus qui demande un intervalle. Reco (a).
+- **Q-C10b4-3 — L'écriture de la réponse** (exemples de N1 : une phrase par asymptote, son genre,
+  son côté « en −∞ et en +∞ » / « à droite »). (a) Comme N1. (b) Seulement les équations, sans
+  genre ni côté (« x = 1 ; y = 2 »). Reco (a).
