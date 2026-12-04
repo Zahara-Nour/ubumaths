@@ -24,10 +24,10 @@ export const MOCK_VIEW: AssignmentTrack = {
 	worksheet_track_id: 'declinaison-de-la-vue'
 };
 
-export function reachesEveryAssignment(): typeof ViewModule {
+/** `view` : la version et la déclinaison lues (celles du décor quand le code les recoupe) */
+export function reachesEveryAssignment(view: AssignmentTrack = MOCK_VIEW): typeof ViewModule {
 	return {
-		fetchStudentAssignmentViews: async (_supabase, ids) =>
-			new Map(ids.map((id) => [id, MOCK_VIEW])),
-		fetchStudentAssignmentView: async () => MOCK_VIEW
+		fetchStudentAssignmentViews: async (_supabase, ids) => new Map(ids.map((id) => [id, view])),
+		fetchStudentAssignmentView: async () => view
 	};
 }

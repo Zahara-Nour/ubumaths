@@ -199,11 +199,13 @@ create table public.worksheet_assignment_history (
 	id uuid primary key default gen_random_uuid(),
 	assignment_id uuid not null references public.worksheet_assignments (id) on delete cascade,
 	-- Une version ou une déclinaison supprimée (inutilisée par toute affectation, A11 et B11)
-	-- emporte ses lignes : l'ancien membre relit alors la plus proche qui reste
+	-- emporte ses lignes : l'ancien membre parti avec elle ne lit plus rien par l'affectation
 	worksheet_version_id uuid not null references public.worksheet_versions (id) on delete cascade,
 	worksheet_track_id uuid not null references public.worksheet_tracks (id) on delete cascade,
-	-- '-infinity' : la version et la déclinaison de la création (ou de la reprise)
-	valid_from timestamptz not null default now()
+	-- '-infinity' : la version et la déclinaison de la création (ou de la reprise). Heure réelle
+	-- (`clock_timestamp`), pas celle du début de la transaction : deux changements d'une même
+	-- transaction restent ordonnés
+	valid_from timestamptz not null default clock_timestamp()
 );
 
 comment on table public.worksheet_assignment_history is
@@ -319,7 +321,8 @@ $$;
 -- La version et la déclinaison qu'auth.uid() lit par l'affectation : au plus une ligne.
 -- - Élève de la classe (membre actif d'une classe active) ou élève nommé : les actuelles.
 -- - Sinon, ancien membre : celles du jour de son départ (Q30) ; de son dernier départ s'il en a
---   plusieurs ; départ de date inconnue, ou antérieur à tout l'historique : les premières.
+--   plusieurs ; départ de date inconnue : les premières. Aucune ligne d'avant le départ (version
+--   ou déclinaison du départ supprimée) : aucune vue, plutôt qu'une version d'après le départ.
 create function public.student_assignment_view(p_assignment_id uuid)
 returns table (worksheet_version_id uuid, worksheet_track_id uuid)
 language sql
@@ -359,8 +362,12 @@ as $$
 			select h.worksheet_version_id, h.worksheet_track_id
 			from worksheet_assignment_history h
 			where h.assignment_id = wa.id
-			-- La dernière ligne d'avant le départ ; sinon (départ inconnu) la première
-			order by case when h.valid_from <= d.left_at then h.valid_from end desc nulls last,
+				-- Départ daté : seulement une ligne d'avant le départ. Si elle a disparu (version ou
+				-- déclinaison supprimée), aucune vue : l'accès se ferme, il ne passe jamais à une
+				-- version ou une déclinaison d'après le départ
+				and (d.left_at is null or h.valid_from <= d.left_at)
+			-- La dernière d'avant le départ ; départ inconnu : la première
+			order by case when d.left_at is not null then h.valid_from end desc nulls last,
 				h.valid_from
 			limit 1
 		) h

@@ -33,6 +33,7 @@ import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { GET as studentWorksheetRoute } from '../../src/routes/api/student/worksheets/[assignmentId]/+server';
+import { fetchCopyNumbering } from '../../src/lib/server/worksheets/display-number';
 
 // ============================================================================
 // TYPES
@@ -647,6 +648,116 @@ describe('autres dates de départ', () => {
 		expect(await vues(lea, [d.affectation])).toEqual([
 			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
 		]);
+	});
+
+	it('trois versions (v1 → v2, départ, → v3) : la v2, pas la première ni la dernière', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 day'`);
+		await sql('update public.worksheet_assignments set worksheet_version_id = $1 where id = $2', [
+			d.v2,
+			d.affectation
+		]);
+		await sql(
+			`update public.worksheet_assignment_history set valid_from = now() - interval '2 days'
+			 where assignment_id = $1 and worksheet_version_id = $2`,
+			[d.affectation, d.v2]
+		);
+		const { data, error } = await prof
+			.rpc('create_worksheet_version', { p_worksheet_id: d.fiche })
+			.single();
+		if (error || !data) throw new Error(`nouvelle version impossible : ${error?.message}`);
+		const v3 = (data as { id: string }).id;
+		await sql(`update public.worksheet_versions set status = 'ready' where id = $1`, [v3]);
+		await sql('update public.worksheet_assignments set worksheet_version_id = $1 where id = $2', [
+			v3,
+			d.affectation
+		]);
+		expect(await vues(lea, [d.affectation])).toEqual([
+			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.principale }
+		]);
+	});
+
+	it('deux départs, l’un daté, l’autre inconnu : le départ daté compte', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 hour'`);
+		await passerEnV2Soutien(d, `now() - interval '1 day'`);
+		// Une seconde classe visée par l'affectation, quittée à une date inconnue
+		const autre = ((await TestData.class().create()) as { id: string }).id;
+		await sql(
+			'update public.classes set school_year_id = (select school_year_id from public.classes where id = $1) where id = $2',
+			[classeId, autre]
+		);
+		await sql(
+			`insert into public.class_members (class_id, student_id, status, joined_at)
+			 values ($1, $2, 'archived', now() - interval '10 days')`,
+			[autre, comptes.lea.id]
+		);
+		await sql(
+			'update public.class_members set left_at = null where class_id = $1 and student_id = $2',
+			[autre, comptes.lea.id]
+		);
+		await sql(
+			'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
+			[d.affectation, autre]
+		);
+		// Départ daté après le changement : la v2 (le départ inconnu donnerait la v1)
+		expect(await vues(lea, [d.affectation])).toEqual([
+			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
+		]);
+		await sql('delete from public.class_members where class_id = $1', [autre]);
+	});
+
+	it('ancienne membre ET élève nommée : la version actuelle', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 day'`);
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		await sql(
+			'insert into public.worksheet_assignment_students (assignment_id, student_id) values ($1, $2)',
+			[d.affectation, comptes.lea.id]
+		);
+		expect(await vues(lea, [d.affectation])).toEqual([
+			{ assignment_id: d.affectation, worksheet_version_id: d.v2, worksheet_track_id: d.soutien }
+		]);
+	});
+
+	it('déclinaison du départ supprimée ensuite : plus rien, jamais celle d’après le départ', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 day'`);
+		// Affectation créée sur Soutien (son historique ne connaît que Soutien) ; après le départ,
+		// elle passe sur la Principale et Soutien, devenue inutilisée, est supprimée
+		await sql('update public.worksheet_assignments set worksheet_track_id = $1 where id = $2', [
+			d.soutien,
+			d.affectation
+		]);
+		await sql('delete from public.worksheet_assignment_history where assignment_id = $1', [
+			d.affectation
+		]);
+		await sql(
+			`insert into public.worksheet_assignment_history (assignment_id, worksheet_version_id, worksheet_track_id, valid_from)
+			 values ($1, $2, $3, '-infinity')`,
+			[d.affectation, d.v1, d.soutien]
+		);
+		await sql('update public.worksheet_assignments set worksheet_track_id = $1 where id = $2', [
+			d.principale,
+			d.affectation
+		]);
+		await sql('delete from public.worksheet_tracks where id = $1', [d.soutien]);
+		expect(await vues(lea, [d.affectation])).toEqual([]);
+		expect(await lignesLues(lea, d.fiche)).toEqual([]);
+	});
+
+	it('numéros des signalements (fetchCopyNumbering, élève) : ceux de la v1 pour Léa', async () => {
+		const d = await decor();
+		await leaPartie(`now() - interval '1 day'`);
+		await passerEnV2Soutien(d, `now() - interval '1 hour'`);
+		const numeros = await fetchCopyNumbering(
+			lea as unknown as App.Locals['supabase'],
+			d.fiche,
+			[d.affectation],
+			'student'
+		);
+		expect(numeros.numberOf(d.affectation, comptes.lea.id, d.ligneA)).toBe('1');
+		expect(numeros.numberOf(d.affectation, comptes.lea.id, d.ligneB)).toBe('2');
 	});
 
 	it('trop d’affectations demandées d’un coup : refus', async () => {
