@@ -196,8 +196,7 @@
 -- 		on ns.worksheet_version_id = v_created.id and ns.line_id = os.line_id
 -- 	where we.worksheet_version_id = v_last.id;
 --
--- 	return v_created;
--- end;
+-- 	return v_created; end;
 -- $$;
 --
 -- CREATE OR REPLACE FUNCTION public.get_worksheet_by_share_token(p_token text, p_worksheet_id uuid)
@@ -366,8 +365,7 @@
 -- 	from public.worksheets w
 -- 	where w.id = p_worksheet_id;
 --
--- 	return v_result;
--- end;
+-- 	return v_result; end;
 -- $function$;
 --
 -- CREATE OR REPLACE FUNCTION public.get_course_worksheet_by_share_token(p_token text, p_worksheet_id uuid)
@@ -536,8 +534,7 @@
 -- 	from public.worksheets w
 -- 	where w.id = p_worksheet_id;
 --
--- 	return v_result;
--- end;
+-- 	return v_result; end;
 -- $function$;
 --
 -- drop trigger worksheet_assignments_default_track on public.worksheet_assignments;
