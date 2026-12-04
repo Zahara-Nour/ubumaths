@@ -12,8 +12,8 @@ _Mis à jour le 2026-12-04, lot pris._
 
 - **État** : écarts vérifiés à la sonde ; E96, E97 clos (périmés). Phase 0 posée à David pour
   V136, V179, V180, V181, V183, V184, V185, V186, V211 ; V182 déjà tranché (phrase).
-- **Prochaine action** : attendre les réponses de phase 0 ; pendant ce temps, V182 (sans
-  question). · **En attente de David** : la phase 0 (§ « Phase 0 »).
+- **Prochaine action** : coder les neuf (§ « Phase 0 », tranchée). · **En attente de David** :
+  rien.
 - **Pièges** : `registre-reference` travaille aussi dans `mathAST/cli` (C10b-4) ; sonde par
   `runInput` (fichier `tests/ecarts/sonde-atelier-saisie.test.ts`, local, jamais commité).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-saisie`, `fix/ecarts-atelier-saisie`.
@@ -43,9 +43,10 @@ _Mis à jour le 2026-12-04, lot pris._
 - 2026-12-04 : V182 fait (430d33115a) : « Dans .stats, écris L seule : .stats L » ; pour
   `.ajustement`, « Dans .ajustement, écris M seule. » (même idée, sans exemple).
 
-## Phase 0 (posée le 2026-12-04, sans réponse)
+## Phase 0 (posée le 2026-12-04, tranchée le même jour)
 
-Recommandation de la session entre crochets.
+Recommandation de la session entre crochets. **David : « je te suis » (2026-12-04) : les neuf
+recommandations sont retenues.**
 
 1. V136 : `.résoudre sin(x) = 2sin(10°) dans [0;360]` → [valeurs approchées en degrés,
    `x ≈ 20,3° ou x ≈ 159,7°`].
