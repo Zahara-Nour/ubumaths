@@ -56,26 +56,26 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 
 ### Modèle — `src/lib/grapheur/`
 
-| Fichier                                                                                    | Rôle                                                                                                                                       |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/grapheur/types.ts`                                                                | Union `Plottable`, `Parameter`, types d'analyse, `COORDINATE_LIMIT`                                                                        |
-| `src/lib/grapheur/evaluator.ts`                                                            | Saisie LaTeX → AST mathAST (`parseFunction`), évaluation (`evaluateAt`, `createEvaluator`), variables libres                               |
-| `src/lib/grapheur/analysis.ts`                                                             | Zéros, extremums, asymptotes (`analyzeFunction`, `analyzeAllFunctions`), dérivée, tangente, intégrale, courbure, caches (`sampleCached`)   |
-| `src/lib/grapheur/asymptotes-exactes.ts`                                                   | Asymptotes d'une fraction rationnelle par division euclidienne (`exactAsymptotes`)                                                         |
-| `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                               |
-| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                             |
-| `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`)     |
-| `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées |
-| `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue             |
-| `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                            |
-| `src/lib/grapheur/exact.ts`                                                                | Valeur exacte d'un terme de suite (`exactTermValue`), ou `null`                                                                            |
-| `src/lib/grapheur/pinned-labels.ts`                                                        | Étiquettes figées par un clic (`cyclePinnedLabels`) — non persistées                                                                       |
-| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`)                                                                           |
-| `src/lib/grapheur/slider.ts`                                                               | Curseur piloté par entiers (`toSliderIndex`, `fromSliderIndex`, `SLIDER_STEPS`)                                                            |
-| `src/lib/grapheur/export.ts`                                                               | Export SVG / PNG (`prepareSvgForExport`, `exportSvg`, `exportPng`)                                                                         |
-| `src/lib/grapheur/gestes-fenetre.ts`                                                       | Zoom à deux doigts (`pinchViewport`) et touche « Ajuster » (`fitToCurves`), sans DOM                                                       |
-| `src/lib/grapheur/banc-trace.ts`                                                           | Banc des courbes difficiles (`BENCH_CASES`), comparé au simulateur NumWorks sur `/dev/banc-trace`                                          |
-| `src/lib/grapheur/viewport.ts`, `src/lib/grapheur/bezier.ts`, `src/lib/grapheur/colors.ts` | **Ré-exports** de `geometry-core` (voir plus bas)                                                                                          |
+| Fichier                                                                                    | Rôle                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/grapheur/types.ts`                                                                | Union `Plottable`, `Parameter`, types d'analyse, `COORDINATE_LIMIT`                                                                                                                               |
+| `src/lib/grapheur/evaluator.ts`                                                            | Saisie LaTeX → AST mathAST (`parseFunction`), évaluation (`evaluateAt`, `createEvaluator`), variables libres                                                                                      |
+| `src/lib/grapheur/analysis.ts`                                                             | Zéros, extremums, asymptotes (`analyzeFunction`, `analyzeAllFunctions`), dérivée, tangente, intégrale, courbure, caches (`sampleCached`)                                                          |
+| `src/lib/grapheur/asymptotes-exactes.ts`                                                   | Asymptotes d'une fraction rationnelle par division euclidienne (`exactAsymptotes`)                                                                                                                |
+| `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                                                                                      |
+| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                                                                                    |
+| `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`) ; `.variations`, `.tangent`, `.integrate` (C10b-2, C10b-3) |
+| `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées                                                        |
+| `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue                                                                    |
+| `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                                                                                   |
+| `src/lib/grapheur/exact.ts`                                                                | Valeur exacte d'un terme de suite (`exactTermValue`), ou `null`                                                                                                                                   |
+| `src/lib/grapheur/pinned-labels.ts`                                                        | Étiquettes figées par un clic (`cyclePinnedLabels`) — non persistées                                                                                                                              |
+| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`)                                                                                                                                  |
+| `src/lib/grapheur/slider.ts`                                                               | Curseur piloté par entiers (`toSliderIndex`, `fromSliderIndex`, `SLIDER_STEPS`)                                                                                                                   |
+| `src/lib/grapheur/export.ts`                                                               | Export SVG / PNG (`prepareSvgForExport`, `exportSvg`, `exportPng`)                                                                                                                                |
+| `src/lib/grapheur/gestes-fenetre.ts`                                                       | Zoom à deux doigts (`pinchViewport`) et touche « Ajuster » (`fitToCurves`), sans DOM                                                                                                              |
+| `src/lib/grapheur/banc-trace.ts`                                                           | Banc des courbes difficiles (`BENCH_CASES`), comparé au simulateur NumWorks sur `/dev/banc-trace`                                                                                                 |
+| `src/lib/grapheur/viewport.ts`, `src/lib/grapheur/bezier.ts`, `src/lib/grapheur/colors.ts` | **Ré-exports** de `geometry-core` (voir plus bas)                                                                                                                                                 |
 
 ### État — `src/lib/stores/`
 
@@ -300,6 +300,15 @@ dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'es
 ]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
 exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage
 dépend de son pas (sin(100x) sur ]0 ; 1000[) : le registre refuse, et aucun extremum n'est marqué.
+
+**Tangente et aire : au registre aussi** (PR C10b-3) : `.tangent <f> en x₀` et
+`.integrate <f> de a à b` (`tangentLine`, `integralLine`, réponse entière gardée par ligne :
+`askRegistryAnswer`). `tangentQuestion` (`analysis.ts`) rend une droite (pente exacte, ou mesurée
+quand la dérivée ne se calcule pas : |x − 2| en 3 → y ≈ x − 2), une tangente verticale (√x en 0 :
+dite, pas tracée) ou le refus du registre (angle de |x − 2| en 2) ; `tangentAt` n'en garde que la
+droite, tracée depuis l'arbre de la réponse. `integralUnder` prend la valeur du registre (exacte,
+ou approchée sans primitive connue : e^(−x²) sur [0 ; 1] ≈ 0,7468, la même que `.intégrer`) et
+garde son contour ; `integralRefusal` rend la phrase du registre, mot pour mot.
 
 `analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros et
 extremums viennent du registre (ci-dessus) ; sinon balayage numérique (`findRoots`,

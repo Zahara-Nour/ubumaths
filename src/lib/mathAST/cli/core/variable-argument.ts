@@ -201,6 +201,10 @@ export function splitVariableArgument(input: string): {
 		else if (char === ')' || char === ']' || char === '}') depth--;
 		else if (char === ';' && depth === 0) lastSeparator = index;
 	}
+	// Un intervalle à la française (`[0 ; +∞[`, `]0 ; 1]`) laisse les crochets
+	// déséquilibrés : le dernier point-virgule de la saisie, s'il précède un nom
+	// (`… dans [0 ; +∞[ ; x`, ligne du bouton « Variations », PR C10b-3)
+	if (depth !== 0) lastSeparator = trimmed.lastIndexOf(';');
 	if (lastSeparator === -1) return { expression: trimmed, variable: null };
 
 	const expression = trimmed.slice(0, lastSeparator).trim();
@@ -493,7 +497,15 @@ function gluedFunction(
 
 /** Les commandes dont l'argument se lit avec des mots-clés. */
 export type KeywordCommand =
-	'diff' | 'integrate' | 'solve' | 'eval' | 'equiv' | 'taylor' | 'variations' | 'domain';
+	| 'diff'
+	| 'integrate'
+	| 'solve'
+	| 'eval'
+	| 'equiv'
+	| 'taylor'
+	| 'variations'
+	| 'domain'
+	| 'tangent';
 
 /** Un mot-clé, écrit sans accent (`à` se lit `a`). */
 type Keyword = 'pour' | 'de' | 'en' | 'ordre' | 'dans' | 'et';
@@ -507,7 +519,8 @@ const COMMAND_KEYWORDS: Readonly<Record<KeywordCommand, readonly Keyword[]>> = {
 	equiv: ['et'],
 	taylor: ['ordre', 'en', 'pour'],
 	variations: ['pour', 'dans'],
-	domain: ['pour']
+	domain: ['pour'],
+	tangent: ['en', 'pour']
 };
 
 /** Le nom français d'une commande, pour les exemples des messages. */
@@ -519,7 +532,8 @@ const COMMAND_LABELS: Readonly<Record<KeywordCommand, string>> = {
 	equiv: '.équivalent',
 	taylor: '.taylor',
 	variations: '.variations',
-	domain: '.domaine'
+	domain: '.domaine',
+	tangent: '.tangente'
 };
 
 /** `x=3`, `x = 3`, `x_1=2` : une affectation de `.évaluer`. */
@@ -553,8 +567,13 @@ export interface CommandArguments {
 	readonly bounds: { readonly lower: string; readonly upper: string } | null;
 	/** `ordre N` (`.taylor`) */
 	readonly order: number | null;
-	/** `en A` (`.taylor`), 0 par défaut */
+	/** `en A` (`.taylor`, `.tangente`) ; `.taylor` : 0 par défaut */
 	readonly center: number | null;
+	/**
+	 * `en A` tel que tapé (`1/3`, `-1`, `0.5`) : `.tangente` en garde la valeur
+	 * EXACTE, que `center` (un flottant) perd pour 1/3.
+	 */
+	readonly centerText?: string;
 	/**
 	 * `en x=3` / `pour x=3` (`.évaluer`) ; plusieurs lettres séparées par
 	 * « ; », `en a=1,5 ; b=2` (E6), dans l'ordre tapé. Vide : aucune.
@@ -779,6 +798,7 @@ function applyKeyword(
 			const [numerator, denominator] = value.split('/');
 			result.center =
 				parseFloat(numerator) / (denominator === undefined ? 1 : parseFloat(denominator));
+			result.centerText = value;
 			return null;
 		}
 		case 'dans': {
@@ -896,7 +916,7 @@ export function writeCommandArguments(args: CommandArguments): string {
 	const parts = [args.expression];
 	if (args.bounds !== null) parts.push(`de ${args.bounds.lower} à ${args.bounds.upper}`);
 	if (args.order !== null) parts.push(`ordre ${args.order}`);
-	if (args.center !== null) parts.push(`en ${args.center}`);
+	if (args.center !== null) parts.push(`en ${args.centerText ?? args.center}`);
 	if (args.assignments.length > 0) {
 		parts.push(`en ${args.assignments.map(({ name, value }) => `${name}=${value}`).join(' ; ')}`);
 	}

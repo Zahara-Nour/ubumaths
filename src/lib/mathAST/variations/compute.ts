@@ -28,7 +28,12 @@ import type {
 	ExtremumInfo,
 	BoundaryLimit
 } from './types';
-import { DEFAULT_VARIATION_OPTIONS, VariationError, VariationUnsupportedError } from './types';
+import {
+	DEFAULT_VARIATION_OPTIONS,
+	DerivativeFailureError,
+	VariationError,
+	VariationUnsupportedError
+} from './types';
 import { differentiate } from '../differentiation';
 import { expandOddRootPowers } from '../common/odd-root-power';
 import { tidyTerms } from '../tidy/terms';
@@ -198,10 +203,8 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 			opts.verbosity
 		);
 	} catch (err) {
-		throw new VariationError(
-			'Cannot compute derivative',
+		throw new DerivativeFailureError(
 			expr,
-			'derivative',
 			err instanceof Error ? err.message : 'Differentiation failed'
 		);
 	}

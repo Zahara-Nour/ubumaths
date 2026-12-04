@@ -340,6 +340,16 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// PR C10b-3 (registre-reference) : la vue Graphe pose la même ligne
+		'tangent',
+		{
+			french: 'tangente',
+			section: 'analyser',
+			description: 'Équation de la tangente à une courbe en un point (en …)',
+			example: '.tangente x^2-4x+1 en 1'
+		}
+	],
+	[
 		'integrate',
 		{
 			french: 'intégrer',

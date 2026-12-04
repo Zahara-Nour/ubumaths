@@ -11,12 +11,16 @@ import {
 	analyzeAllFunctions,
 	bindParameters,
 	buildAnalysisAST,
+	integralRefusal,
+	integralUnder,
+	tangentAt,
+	tangentQuestion,
 	toAnalysisInputs
 } from '../analysis';
 import { createEvaluator } from '../evaluator';
 import { findAllIntersections } from '../intersections';
 import { parseFunction } from '../evaluator';
-import { registryLine, variationsLine } from '../registry-questions';
+import { integralLine, registryLine, tangentLine, variationsLine } from '../registry-questions';
 import type { ExplicitFunction, Viewport } from '../types';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 
@@ -203,5 +207,76 @@ describe('extremums demandés au registre (C10b-2)', () => {
 		expect(analysis.extrema).toHaveLength(1);
 		const [high] = analyzeAllFunctions(toAnalysisInputs([curve('x^2-4x+20')]), viewport);
 		expect(high.extrema).toHaveLength(0);
+	});
+});
+
+describe('tangente et intégrale demandées au registre (C10b-3)', () => {
+	it('les lignes posées : .tangent <f> en a, .integrate <f> de a à b', () => {
+		const ast = parseFunction('x^2-4x+1').ast;
+		if (!ast) throw new Error('lecture');
+		expect(tangentLine(ast, 1)).toBe('.tangent x^2-4x+1 en 1');
+		expect(tangentLine(ast, 1e-7)).toBe('.tangent x^2-4x+1 en 0.0000001');
+		expect(integralLine(ast, 0, 2.5)).toBe('.integrate x^2-4x+1 de 0 à 2.5');
+	});
+
+	it('x² − 4x + 1 en 1 : pente −2 exacte, y = −2x', () => {
+		const answer = tangentQuestion(curve('x^2-4x+1'), 1);
+		expect(answer.kind).toBe('line');
+		if (answer.kind !== 'line') return;
+		expect(answer.tangent.slope).toBe(-2);
+		expect(answer.tangent.y).toBe(-2);
+		expect(answer.tangent.approached).toBe(false);
+		expect(answer.tangent.equationLatex).toBe('y = -2 x');
+		expect(answer.tangent.slopeLatex).toBe('-2');
+	});
+
+	it('sin(x²) en 2 : la pente exacte 4cos(4)', () => {
+		const tangent = tangentAt(curve('\\sin(x^2)'), 2);
+		expect(tangent?.slope).toBeCloseTo(-2.6145744834544478, 10);
+		expect(tangent?.slopeLatex).toBe('4 \\cos\\left( 4 \\right)');
+	});
+
+	it('|x − 2| en 3 : pente mesurée (repli), y ≈ x − 2', () => {
+		const tangent = tangentAt(curve('|x-2|'), 3);
+		expect(tangent?.slope).toBeCloseTo(1, 6);
+		expect(tangent?.approached).toBe(true);
+		expect(tangent?.equationLatex).toBe('y \\approx x - 2');
+	});
+
+	it('|x − 2| en 2 : pas de tangente, la phrase du registre', () => {
+		const answer = tangentQuestion(curve('|x-2|'), 2);
+		expect(answer).toEqual({
+			kind: 'refused',
+			message: 'Pas de tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite).'
+		});
+		expect(tangentAt(curve('|x-2|'), 2)).toBeUndefined();
+	});
+
+	it('√x en 0 : tangente verticale, dite, pas tracée', () => {
+		const answer = tangentQuestion(curve('\\sqrt{x}'), 0);
+		expect(answer).toEqual({ kind: 'vertical', equationLatex: 'x = 0' });
+		expect(tangentAt(curve('\\sqrt{x}'), 0)).toBeUndefined();
+	});
+
+	it('intégrale exacte : e^x − 2x de 0 à 1 = e − 2', () => {
+		const area = integralUnder(curve('e^x-2x'), 0, 1);
+		expect(area?.value).toBeCloseTo(Math.E - 2, 10);
+		expect(area?.exact).toBeDefined();
+		// \exponentialE : le e de MathLive, celui de la carte .intégrer
+		expect(area?.exactLatex).toBe('\\exponentialE - 2');
+	});
+
+	it('intégrale sans primitive : e^(−x²) de 0 à 1 ≈ 0,7468, la même que .intégrer', () => {
+		const area = integralUnder(curve('e^{-x^2}'), 0, 1);
+		expect(area?.value).toBeCloseTo(0.746824, 4);
+		expect(area?.exact).toBeUndefined();
+	});
+
+	it('pôle entre les bornes : le refus du registre, mot pour mot', () => {
+		const f = curve('\\frac{2x+1}{x-1}');
+		expect(integralUnder(f, 0, 2)).toBeUndefined();
+		expect(integralRefusal(f, 0, 2)).toBe(
+			"L'intégrale diverge ou n'est pas définie sur [0 ; 2] : la primitive n'y est pas définie (x ≈ 1)."
+		);
 	});
 });

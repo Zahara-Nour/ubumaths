@@ -85,6 +85,11 @@ export interface AnswerPoint {
 	 * (`approached`) ne dit que « local ».
 	 */
 	readonly extremum?: 'local_minimum' | 'local_maximum' | 'global_minimum' | 'global_maximum';
+	/**
+	 * `.tangent` (PR C10b-3) : la pente de la tangente en ce point (exacte, ou
+	 * mesurée quand `approached`). Absente pour une tangente verticale.
+	 */
+	readonly slope?: AnswerCoordinate;
 }
 
 export interface ReplExecutionResult {
@@ -250,6 +255,9 @@ export interface ReplExecutionResult {
 	 *
 	 * `.variations` (PR C10b-2) : ses extremums, triés par abscisse, chacun avec
 	 * sa nature (`extremum`) ; absents quand il n'y en a aucun.
+	 *
+	 * `.tangent` (PR C10b-3) : un seul point, le point de contact, avec la pente
+	 * (`slope`) — sans pente pour une tangente verticale (`verticalTangent`).
 	 */
 	readonly points?: readonly AnswerPoint[];
 
@@ -257,8 +265,24 @@ export interface ReplExecutionResult {
 	 * `.variations f dans I` (PR C10b-2) : la réponse est en extremums APPROCHÉS
 	 * (l'étude exacte en a manqué, ou n'a pas conclu) — pas de tableau de
 	 * variations à dessiner ; `answer` dit ces extremums.
+	 *
+	 * `.tangent` (PR C10b-3) : la dérivée ne se calcule pas, la pente est mesurée
+	 * (`y \approx x - 2`).
 	 */
 	readonly approached?: true;
+
+	/**
+	 * `.tangent` (PR C10b-3) : la tangente est verticale, `answer` = `x = a` ; le
+	 * point de contact est rangé sans pente.
+	 */
+	readonly verticalTangent?: true;
+
+	/**
+	 * `.integrate f de a à b` (PR C10b-3, N3-2) : la valeur de l'intégrale,
+	 * exacte (`exact`, `node`) ou approchée à 4 décimales (sans primitive connue,
+	 * bornes numériques) — `value` à pleine précision dans les deux cas.
+	 */
+	readonly integral?: AnswerCoordinate;
 
 	/**
 	 * `.stats` (PR C8a bis) : le tableau valeur / effectif / fréquence / effectif
