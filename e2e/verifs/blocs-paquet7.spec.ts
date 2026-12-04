@@ -687,14 +687,17 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 			return parseFloat(getComputedStyle(text as Element).fontSize) * scale;
 		});
 		expect(px, 'texte ≈ 12 px').toBeLessThan(13.5);
-		// Barres plus courtes au téléphone (≈ 5,3 cm) qu'à l'ordinateur (8 cm)
+		// Barres plus courtes au téléphone qu'à l'ordinateur (8 cm) ; depuis E99, le dessin est sous
+		// la lettre, sur toute la largeur du bouton (≈ 7,3 à 7,8 cm au téléphone, 5,3 cm avant)
 		const largeur = (await schemas.first().boundingBox())?.width ?? 0;
 		if (isTouch()) {
+			const bouton =
+				(await carte(page).locator('.choice-button').first().boundingBox())?.width ?? 0;
 			expect(
-				largeur / PX_PER_CM,
-				`largeur d'un schéma au téléphone : ${Math.round(largeur)} px`
-			).toBeLessThan(6.5);
-			expect(largeur, 'mais pas écrasé').toBeGreaterThan(150);
+				largeur,
+				`largeur d'un schéma au téléphone : ${Math.round(largeur)} px, dans son bouton`
+			).toBeLessThan(bouton);
+			expect(largeur, 'mais pas écrasé').toBeGreaterThan(250);
 		} else {
 			expect(
 				largeur / PX_PER_CM,
@@ -737,6 +740,46 @@ test.describe('#2619 — schéma en barres dans une case choix', () => {
 		await expectNoHorizontalOverflow(page, 'aperçu du modèle 6-142');
 		await shot(page, '2619-schemas');
 	});
+
+	// E99 : 8 ou 9 cases d'un nombre à deux chiffres. À côté de la lettre, le dessin n'avait que
+	// 218 px au téléphone (texte ≈ 9,5 px) ; dessous, sur toute la largeur du bouton (a′, 2026-12-04)
+	for (const seed of [5, 10]) {
+		test(`E99 — graine ${seed} : schéma de 8 ou 9 cases sous la lettre, texte d’au moins 10,5 px`, async ({
+			page
+		}) => {
+			await login(page, ADMIN.email, ADMIN.password);
+			await gotoSettled(page, `/dashboard/admin/questions/${MODELE_6_142}/preview`);
+			await page.waitForLoadState('networkidle');
+			// Pas `nouvelleGraine` : elle attend les cases d'un modèle « relier »
+			await page.getByLabel('Seed (optionnel)').fill(String(seed));
+			await page.getByRole('button', { name: 'Générer', exact: true }).click();
+			await expect(page.getByLabel('Seed (optionnel)')).toHaveValue(String(seed));
+			await page.waitForLoadState('networkidle');
+			const schemas = carte(page).locator('svg.schema-barres-figure');
+			await expect(schemas.first()).toBeVisible({ timeout: 30_000 });
+			const mesures: string[] = [];
+			for (let k = 0; k < (await schemas.count()); k++) {
+				const { px, text } = await smallestDrawingText(schemas.nth(k));
+				mesures.push(`${'ABC'[k]} ${px.toFixed(1)} px (« ${text} »)`);
+				expect(px, `schéma ${'ABC'[k]} : « ${text} » à ${px.toFixed(1)} px`).toBeGreaterThan(10.5);
+			}
+			console.log(`E99 graine ${seed} [${projectName()}] : ${mesures.join(' ; ')}`);
+			// La lettre est au-dessus du dessin, plus à côté
+			const bouton = carte(page).locator('.choice-button').first();
+			const lettre = await bouton.locator('.choice-letter').boundingBox();
+			const dessin = await bouton.locator('svg.schema-barres-figure').boundingBox();
+			expect(
+				(lettre?.y ?? 0) + (lettre?.height ?? 0),
+				'lettre au-dessus du dessin'
+			).toBeLessThanOrEqual((dessin?.y ?? 0) + 1);
+			await expectNoHorizontalOverflow(page, `aperçu du modèle 6-142, graine ${seed}`);
+			await mkdir(SHOTS, { recursive: true });
+			await carte(page)
+				.locator('.choices-grid')
+				.first()
+				.screenshot({ path: `${SHOTS}/e99-graine-${seed}-${projectName()}.png` });
+		});
+	}
 });
 
 // ============================================================================
