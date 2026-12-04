@@ -7,8 +7,8 @@
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
-import { Atelier } from '#lib/atelier/atelier.svelte';
-import { runInput } from '#lib/atelier/calcul';
+import { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import { runInput } from '#lib/atelier/calcul.ts';
 
 const LOG = 'Le logarithme n’est défini que pour un nombre strictement positif.';
 const NOT_REAL = 'Le résultat n’est pas un nombre réel.';
