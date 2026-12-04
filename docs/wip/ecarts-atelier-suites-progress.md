@@ -8,11 +8,16 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, à l'ouverture._
+_Mis à jour le 2026-12-04, phase 0 validée._
 
 - **État** : lot réservé (f9a881774d) ; les quatre écarts sondés par `runInput`, tous présents.
-- **Prochaine action** : réponses de phase 0, puis tests rouges et correctifs.
-- **En attente de David** : phase 0 de V161, V167, V176, V177 (V177 : refuser ou accepter `u = 3`).
+- **Phase 0 validée** (David, 2026-12-04, « je valide ») : V161 lire `(-1)^n u(n)` comme avec
+  `*` (u(3) = 5) ; V167 carte « à partir du rang 1 » quand le terme de rang 0 n'existe pas ;
+  V176 explicite réglée au rang 3 : `u(1)` refusé, même phrase que la récurrente ; V177 a) :
+  `u = 3` sur une suite récurrente refusé sans rien changer (« u est une suite : pour changer
+  sa relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. »).
+- **Prochaine action** : tests rouges (par `runInput`), puis correctifs, un écart à la fois.
+- **En attente de David** : rien.
 - **Pièges en cours** : `registre-reference` travaille sur `.tangente` (V207) : pas les mêmes
   fichiers, à revérifier avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-suites` · `fix/ecarts-atelier-suites`.
