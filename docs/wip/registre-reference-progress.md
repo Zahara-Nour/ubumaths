@@ -13,8 +13,7 @@ _Mis à jour le 2026-12-04, phase 0 de C10b-4 (asymptotes)._
 - **Prochaine action** : après la réponse de David, C10b-4 (`.asymptotes`, vue Graphe, code mort
   d'`analysis.ts`), puis C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 :
   singularités intégrables refusées par `numericIntegrand` (à placer).
-- **En attente de David** : Q-C10b4-1 (limite non calculée → asymptote approchée ?), Q-C10b4-2
-  (tan : famille exacte ?), Q-C10b4-3 (écriture de la réponse).
+- **En attente de David** : rien (Q-C10b4-1 à 3 tranchées : les trois (a)).
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
@@ -6517,7 +6516,7 @@ avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors d
 - Écart **V210** inscrit : `.intégrer 1/sqrt(abs(x-1.3)) de 1 à 2` refusé (f = ∞ exactement en un
   point de la grille), alors qu'elle converge ; même famille que V206.
 
-## PR C10b-4 — asymptotes : sonde et questions (2026-12-04, À TRANCHER par David)
+## PR C10b-4 — asymptotes : sonde et questions (2026-12-04, TRANCHÉES par David : « je te suis », les trois (a))
 
 Worktree `ubumaths-wt-registre-reference-c10b-4`, branche `feat/registre-reference-c10b-4`.
 Sonde jetable (supprimée) : `analyzeFunction` de la vue Graphe (fenêtre [−10 ; 10]) contre
@@ -6571,3 +6570,10 @@ Sonde jetable (supprimée) : `analyzeFunction` de la vue Graphe (fenêtre [−10
 - **Q-C10b4-3 — L'écriture de la réponse** (exemples de N1 : une phrase par asymptote, son genre,
   son côté « en −∞ et en +∞ » / « à droite »). (a) Comme N1. (b) Seulement les équations, sans
   genre ni côté (« x = 1 ; y = 2 »). Reco (a).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+Q-C10b4-1 (a) limite non calculée → asymptote APPROCHÉE, dite comme telle, sondage descendu dans
+`mathAST` ; écart à inscrire pour le moteur de limites. Q-C10b4-2 (a) tan sans intervalle →
+famille exacte `x = π/2 + kπ, k ∈ ℤ`, liste avec `dans`. Q-C10b4-3 (a) une phrase par
+asymptote, genre et côté (exemples de N1).
