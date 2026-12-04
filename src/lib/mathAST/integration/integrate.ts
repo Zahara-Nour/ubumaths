@@ -45,7 +45,7 @@ import { isEulerBase } from '../differentiation/rules';
 import { CONSTANT_OF_INTEGRATION_NOTE } from './descriptions-fr';
 import { evaluate } from '../eval/evaluate';
 import { substitute } from '../eval/substitute';
-import { adaptiveSimpson } from './numeric';
+import { adaptiveGaussKronrod } from './numeric';
 import { expandFunctionPowers } from '../common/function-power';
 import { toCustom } from '../custom-generator';
 import { containsOddRoot, oddPowersAsRoots, oddRootsAsPowers } from './odd-roots';
@@ -134,9 +134,17 @@ const MAX_INTEGRATION_NODES = 3000;
  */
 const FINISHING_MS = 500;
 
-/** Repli numérique : tolérance et profondeur de Simpson adaptatif */
-const NUMERIC_TOLERANCE = 1e-6;
-const NUMERIC_MAX_DEPTH = 15;
+/**
+ * Repli numérique : erreur visée par Gauss-Kronrod adaptatif (absolue et
+ * relative), défaut d'`adaptiveGaussKronrod`
+ */
+const NUMERIC_TOLERANCE = 1e-10;
+
+/**
+ * Erreur estimée au-delà de laquelle la valeur approchée n'est pas donnée :
+ * elle s'affiche à 4 décimales (≈ 0,7468), l'arrondi doit rester juste.
+ */
+const NUMERIC_DISPLAY_ERROR = 5e-6;
 
 /** Appels `integrate` en cours (imbriqués via les intégrateurs) */
 let activeIntegrations = 0;
@@ -1012,17 +1020,28 @@ export function integrateDefinite(
 					`L'intégrale diverge ou n'est pas définie sur [${boundText(lower)} ; ${boundText(upper)}] : ${integrand.reason}`
 				);
 			}
-			const value = adaptiveSimpson(integrand.f, a, b, NUMERIC_TOLERANCE, NUMERIC_MAX_DEPTH);
+			const { value, error } = adaptiveGaussKronrod(integrand.f, a, b, {
+				absolute: NUMERIC_TOLERANCE,
+				relative: NUMERIC_TOLERANCE
+			});
 			if (!Number.isFinite(value)) {
 				return refused(
 					`L'intégrale diverge ou n'est pas définie sur [${boundText(lower)} ; ${boundText(upper)}]`
+				);
+			}
+			// Une valeur affichée à 4 décimales doit être juste : une singularité
+			// d'ordre proche du seuil de pôle (1/|x − 1|^0,8) ne se cerne pas
+			// assez en flottants — refus honnête plutôt qu'une 3e décimale fausse
+			if (!(error <= NUMERIC_DISPLAY_ERROR)) {
+				return refused(
+					`Je ne sais pas calculer cette intégrale avec assez de précision sur [${boundText(lower)} ; ${boundText(upper)}] : la fonction y devient infinie trop vite.`
 				);
 			}
 
 			const recorder = createStepRecorder();
 			recorder.recordStep(
 				'numeric-simpson',
-				`Approximation numérique par la méthode de Simpson adaptative`,
+				`Approximation numérique par la méthode de Gauss-Kronrod adaptative`,
 				expr,
 				numericNode(value),
 				'summarized',

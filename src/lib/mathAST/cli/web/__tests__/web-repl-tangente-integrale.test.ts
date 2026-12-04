@@ -427,3 +427,112 @@ describe('.tangent — la droite approchée tracée passe par le point (revue, p
 		expect(Math.abs(lineAt(result, 4) - 2e-5)).toBeLessThan(1e-10);
 	});
 });
+
+// =============================================================================
+// V207 — un point exact écrit avec π, e, √2, ln 2 (validé par David, 2026-12-04)
+// =============================================================================
+
+describe('.tangent — point exact (V207)', () => {
+	it('sin(x) en π/4 : y = √2/2 x + √2/2 − √2π/8, exacte', () => {
+		const result = run('.tangente sin(x) en \\pi/4');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).not.toContain('\\approx');
+		expect(result.answer).toContain('\\pi');
+		expect(result.answer).toContain('\\sqrt');
+		const [point] = result.points ?? [];
+		expect(point.x).toMatchObject({ exact: true, latex: '\\dfrac{\\pi}{4}' });
+		expect(point.x.value).toBeCloseTo(Math.PI / 4, 12);
+		expect(point.slope).toMatchObject({ exact: true });
+		expect(point.slope?.value).toBeCloseTo(Math.SQRT2 / 2, 12);
+		expectNoDoubleMinus(result);
+		for (const x of [0, 1, -2]) {
+			expect(lineAt(result, x)).toBeCloseTo(
+				Math.SQRT2 / 2 + (Math.SQRT2 / 2) * (x - Math.PI / 4),
+				10
+			);
+		}
+	});
+
+	it.each([
+		['sin(x)', 'π/4', Math.PI / 4, Math.sin, Math.cos],
+		['cos(x)', '\\pi/3', Math.PI / 3, Math.cos, (x: number) => -Math.sin(x)],
+		['sin(x)', '2\\pi/3', (2 * Math.PI) / 3, Math.sin, Math.cos],
+		['cos(x)', '-π/6', -Math.PI / 6, Math.cos, (x: number) => -Math.sin(x)],
+		['tan(x)', '\\pi/4', Math.PI / 4, Math.tan, (x: number) => 1 / Math.cos(x) ** 2],
+		['ln(x)', 'e', Math.E, Math.log, (x: number) => 1 / x],
+		['x^2', 'sqrt(2)', Math.SQRT2, (x: number) => x * x, (x: number) => 2 * x],
+		['exp(x)', 'ln(2)', Math.LN2, Math.exp, Math.exp],
+		['x^3', '-sqrt(3)/3', -Math.sqrt(3) / 3, (x: number) => x ** 3, (x: number) => 3 * x * x]
+	])('%s en %s : exacte, équation juste', (f, typed, a, fn, derivative) => {
+		const result = run(`.tangente ${f} en ${typed}`);
+		expect(result.success).toBe(true);
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).not.toContain('\\approx');
+		expect(result.points?.[0].x.exact).toBe(true);
+		expect(result.points?.[0].x.value).toBeCloseTo(a, 12);
+		expectNoDoubleMinus(result);
+		for (const x of [a, a + 1.5, -2]) {
+			expect(lineAt(result, x)).toBeCloseTo(fn(a) + derivative(a) * (x - a), 10);
+		}
+	});
+
+	it('cos(x) en π/2 : y = -x + π/2', () => {
+		const result = run('.tangente cos(x) en π/2');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = -x + \\dfrac{\\pi}{2}');
+	});
+
+	it('ln(x) en -e : f non définie, le point tel que tapé', () => {
+		expect(refusal('.tangente ln(x) en -e')).toBe(
+			'Pas de tangente en -e : la fonction n’est pas définie en -e.'
+		);
+	});
+
+	it('pi en lettres : le refus habituel (décision du 2026-10-06)', () => {
+		expect(refusal('.tangente sin(x) en pi/4')).toBe('Écris π avec \\pi ou le symbole π.');
+	});
+
+	it('le refus dit π, pas \\pi', () => {
+		expect(refusal('.tangente ln(x) en -\\pi')).toBe(
+			'Pas de tangente en -π : la fonction n’est pas définie en -π.'
+		);
+	});
+
+	it('un point qui contient la variable : refus', () => {
+		expect(refusal('.tangente x^2 en x')).toMatch(/^Le point ne doit pas contenir x/);
+	});
+
+	it('un point illisible : refus', () => {
+		expect(refusal('.tangente x^2 en \\pi/')).toMatch(/illisible/);
+	});
+
+	// Revue de V207, points 3 à 6
+	it('un point en degrés : refus (jamais cos(45°)x + …)', () => {
+		expect(refusal('.tangente sin(x) en 45°')).toBe(
+			'Le point est un nombre, sans unité : en π/4, pas en 45°.'
+		);
+	});
+
+	it('un point infini : refus de syntaxe, pas « dépend de ∞ »', () => {
+		expect(refusal('.tangente x^2 en ∞')).toBe('Le point est un nombre réel, pas « ∞ ».');
+		expect(refusal('.tangente x^2 en \\infty')).toBe('Le point est un nombre réel, pas « ∞ ».');
+	});
+
+	it('un point qui n’est pas un nombre réel (1/0, 10^400) : refus clair', () => {
+		expect(refusal('.tangente x^2 en 1/0')).toBe('Le point « 1/0 » n’est pas un nombre réel.');
+		expect(refusal('.tangente x^2 en 10^{400}')).toBe(
+			'Le point « 10^{400} » n’est pas un nombre réel.'
+		);
+	});
+
+	it('un point qui appelle une fonction de la session : développé', () => {
+		const result = run('.def f(x) = x^3', '.tangente x^2 en f(2)');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = 16 x - 64');
+	});
+
+	it('.taylor : le point reste un nombre (π refusé, inchangé)', () => {
+		expect(refusal('.taylor sin(x) ordre 3 en \\pi/4')).toMatch(/π n’est pas pris en charge/);
+	});
+});

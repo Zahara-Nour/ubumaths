@@ -33,6 +33,8 @@ import { tangentAt, tangentLine, type TangentValue } from '../../analysis/tangen
 import { toCustom } from '../../custom-generator';
 import { toLatex } from '../../latex-generator';
 import { numericNode } from '../../common/numeric';
+import { computeNumericValue } from '../../eval/numeric-value';
+import { containsVariable } from '../../common/contains-variable';
 import { exactCoordinate } from './solve-points';
 import { approximateTrimmed } from './variations-points';
 import { PARAMETER_DEPENDS } from './solve.command';
@@ -48,6 +50,12 @@ import { dependsOnMessage } from '../core/parameter-refusal';
  * registre écrit pour l'élève, que l'Atelier montre tel quel.
  */
 const NO_TANGENT: ErrorCode = 'INPUT_REFUSED';
+
+/** Un point écrit avec une unité : `45°`, `45[°]`, `45\unit{°}`. */
+const POINT_WITH_UNIT = /°|\[|\\unit\b/;
+
+/** Un point infini : `∞`, `\infty`. */
+const POINT_INFINITE = /∞|\\infty\b/;
 
 // =============================================================================
 // Fonctions
@@ -101,10 +109,26 @@ export class TangentCommand extends BaseCommand {
 		const reading = readCommandArguments('tangent', input);
 		if (!reading.ok) return refused('COMMAND_SYNTAX', reading.message);
 		const { expression, variable: explicitVariable, center, centerText } = reading.args;
-		if (center === null) {
+		// Le point tapé : un nombre, ou une valeur exacte (`\pi/4`, `sqrt(2)`, V207)
+		const pointText = centerText ?? (center === null ? null : String(center));
+		if (pointText === null) {
 			return refused('COMMAND_SYNTAX', `Écris le point : ${label} ${expression} en 1`);
 		}
-		const pointText = centerText ?? String(center);
+		// Le point dans les phrases : π et °, jamais `\pi` ni `[°]`
+		const pointShown = pointText
+			.replace(/\\pi(?![a-zA-Z])/g, 'π')
+			.replace(/\[°\]|\\unit\{°\}/g, '°');
+		// Revue de V207 : un angle en degrés se lirait `cos(45°)x + …` (faux), un
+		// infini « dépend de ∞ » — deux refus de syntaxe
+		if (POINT_WITH_UNIT.test(pointText)) {
+			return refused(
+				'COMMAND_SYNTAX',
+				`Le point est un nombre, sans unité : en π/4, pas en ${pointShown}.`
+			);
+		}
+		if (POINT_INFINITE.test(pointText)) {
+			return refused('COMMAND_SYNTAX', 'Le point est un nombre réel, pas « ∞ ».');
+		}
 
 		const parserOptions = ctx.evalState
 			? { evalState: ctx.evalState, expandFunctions: true }
@@ -116,9 +140,10 @@ export class TangentCommand extends BaseCommand {
 				parsed.errors[0]?.message ?? "Erreur d'analyse de l'expression"
 			);
 		}
-		const point = parse(pointText);
+		// Une fonction de la session dans le point (`en f(2)`) : développée
+		const point = parse(pointText, parserOptions);
 		if (point.errors.length > 0 || !point.ast) {
-			return refused('PARSE_ERROR', `Le point « ${pointText} » est illisible.`);
+			return refused('PARSE_ERROR', `Le point « ${pointShown} » est illisible.`);
 		}
 
 		const chosen = chosenVariable(explicitVariable, parserOptions, {
@@ -133,12 +158,22 @@ export class TangentCommand extends BaseCommand {
 		// Une lettre non posée (`a x^2 en 1`) : la tangente dépend d'elle — le
 		// refus de `.integrate` et `.solve`, pas « non définie » (revue de la PR)
 		const pointValue = withSessionValues(point.ast, ctx.evalState);
+		if (containsVariable(pointValue, variable)) {
+			return refused(
+				'COMMAND_SYNTAX',
+				`Le point ne doit pas contenir ${variable} : un nombre, ou une valeur exacte (en \\pi/4, en sqrt(2)).`
+			);
+		}
 		const parameters = [
 			...new Set([...freeParameters(analyzed, variable), ...freeParameters(pointValue, variable)])
 		];
 		if (parameters.length > 0) return refused(PARAMETER_DEPENDS, dependsOnMessage(parameters));
+		const pointNumber = computeNumericValue(pointValue);
+		if (pointNumber === null || !Number.isFinite(pointNumber)) {
+			return refused('COMMAND_SYNTAX', `Le point « ${pointShown} » n’est pas un nombre réel.`);
+		}
 		// Un point décimal tapé (`en 0.5`) : les valeurs exactes s'écrivent en décimal
-		return this.answer(analyzed, variable, pointValue, pointText, pointText.includes('.'));
+		return this.answer(analyzed, variable, pointValue, pointShown, pointText.includes('.'));
 	}
 
 	/** La réponse, d'après l'étude de la tangente. */
