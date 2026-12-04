@@ -1706,7 +1706,12 @@ function runEngineCommand(
 
 	// `.tangente` (PR C10b-3) : la réponse du registre en LaTeX — `y = -2 x`,
 	// `y \approx x - 2` (pente mesurée), `x = 0` (tangente verticale)
-	if (name === 'tangent' && result.success && result.answer !== undefined) {
+	// `.asymptotes` (PR C10b-4) : de même, une phrase par asymptote
+	if (
+		(name === 'tangent' || name === 'asymptotes') &&
+		result.success &&
+		result.answer !== undefined
+	) {
 		return { kind: 'commande', input, output: rendered.text, latex: result.answer, ...noted };
 	}
 

@@ -9,7 +9,7 @@ import type { MathNode } from '../types';
 import type { RenderedStep } from '../common/step-renderer-base';
 import type { EvalState } from './core/eval-state';
 import type { UnderCondition } from '../pedagogical-simplify/under-condition';
-import type { AnswerCoordinate, AnswerPoint, AnswerQuantity } from './web/types';
+import type { AnswerAsymptote, AnswerCoordinate, AnswerPoint, AnswerQuantity } from './web/types';
 
 // =============================================================================
 // Input/Output Formats
@@ -197,6 +197,9 @@ export interface CommandResult {
 
 	/** `.integrate f de a à b` : la valeur de l'intégrale (PR C10b-3). */
 	readonly integral?: AnswerCoordinate;
+
+	/** `.asymptotes` : les asymptotes rangées (PR C10b-4). */
+	readonly asymptotes?: readonly AnswerAsymptote[];
 }
 
 // =============================================================================

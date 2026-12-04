@@ -92,6 +92,38 @@ export interface AnswerPoint {
 	readonly slope?: AnswerCoordinate;
 }
 
+/**
+ * Une asymptote de `.asymptotes` (PR C10b-4 du chantier `registre-reference`),
+ * rangée pour la vue Graphe, qui la trace sans redécouper `output`.
+ */
+export interface AnswerAsymptote {
+	readonly kind: 'vertical' | 'horizontal' | 'oblique' | 'curve';
+	/**
+	 * En −∞ (`left`), en +∞ (`right`) ou les deux ; pour une verticale, le côté
+	 * où la limite est infinie.
+	 */
+	readonly side: 'left' | 'right' | 'both';
+	/** Trouvée par le sondage numérique : coefficients mesurés, `latex` en ≈. */
+	readonly approached: boolean;
+	/**
+	 * Verticale : `[x]` (une famille : sa base) ; sinon les coefficients par degré
+	 * croissant, `[p, m]` pour y = m x + p — à pleine précision.
+	 */
+	readonly coefficients: readonly number[];
+	/** L'équation : `x = 1`, `y = x + 5`, `y \approx 1.5708` (virgule à la porte). */
+	readonly latex: string;
+	/**
+	 * Une infinité de verticales x = base + k·période (tan sans intervalle, ou
+	 * trop nombreuses dans l'intervalle) : rangée seule, sans liste.
+	 */
+	readonly family?: {
+		readonly base: number;
+		readonly period: number;
+		/** `\dfrac{\pi}{2} + k\pi` */
+		readonly latex: string;
+	};
+}
+
 export interface ReplExecutionResult {
 	/** Whether execution succeeded */
 	readonly success: boolean;
@@ -283,6 +315,13 @@ export interface ReplExecutionResult {
 	 * bornes numériques) — `value` à pleine précision dans les deux cas.
 	 */
 	readonly integral?: AnswerCoordinate;
+
+	/**
+	 * `.asymptotes` (PR C10b-4) : les asymptotes de la courbe, dans l'ordre de
+	 * la réponse (verticales par abscisse, horizontales, obliques, courbes) ;
+	 * vide pour « Aucune asymptote. ».
+	 */
+	readonly asymptotes?: readonly AnswerAsymptote[];
 
 	/**
 	 * `.stats` (PR C8a bis) : le tableau valeur / effectif / fréquence / effectif
