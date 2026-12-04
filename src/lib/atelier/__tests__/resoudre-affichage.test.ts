@@ -89,9 +89,11 @@ describe('.résoudre : ce qui n’est pas sûr reste du texte', () => {
 	it('échec du solveur : un refus en français, sans LaTeX', () => {
 		const outcome = run('.résoudre x^5+x+1=0');
 		expect(outcome).not.toHaveProperty('latex');
+		// Sans intervalle, le refus dit d'en donner un (PR C10b-1, Q-C10b-2 (a))
 		expect(outcome).toMatchObject({
 			kind: 'refus',
-			message: 'Je ne sais pas encore résoudre cette équation.'
+			message:
+				'Je ne sais pas la résoudre exactement : donne un intervalle pour des valeurs approchées, comme .résoudre x^5+x+1=0 dans [-10 ; 10].'
 		});
 	});
 

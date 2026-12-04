@@ -15,7 +15,7 @@
  * @module cli/core/door
  */
 
-import type { ReplExecutionResult } from '../web/types';
+import type { AnswerCoordinate, ReplExecutionResult } from '../web/types';
 import {
 	commaRefusal,
 	decimalCommaInput,
@@ -83,6 +83,15 @@ export function readTyped(line: string): TypedLine {
 	return readTypedPart(line, line.trim(), { series: SERIES_COMMAND.test(line) });
 }
 
+/** Une coordonnée d'un point rangé, écrite à la française (`-1,8414`, `-1{,}8414`). */
+function writtenCoordinate(coordinate: AnswerCoordinate): AnswerCoordinate {
+	return {
+		...coordinate,
+		text: decimalCommaText(coordinate.text),
+		latex: decimalCommaLatex(coordinate.latex)
+	};
+}
+
 /**
  * La réponse du registre, décimaux écrits à la française (`0,5`, `0{,}5`).
  *
@@ -108,6 +117,14 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 			quantities: result.quantities.map((quantity) => ({
 				...quantity,
 				text: decimalCommaText(quantity.text)
+			}))
+		}),
+		// Les points aussi : texte comme `output`, LaTeX comme `latex` (`-1{,}8414`)
+		...(result.points !== undefined && {
+			points: result.points.map((point) => ({
+				...point,
+				x: writtenCoordinate(point.x),
+				y: writtenCoordinate(point.y)
 			}))
 		}),
 		...(result.frequencyRows !== undefined && {

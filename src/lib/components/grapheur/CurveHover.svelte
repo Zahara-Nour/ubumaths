@@ -287,7 +287,10 @@
 					functionIds: [...intersection.functionIds],
 					pointType: 'intersection',
 					x: intersection.point.x
-				}
+				},
+				// Coordonnées exactes du registre, quand il les a (PR C10b-1)
+				...(intersection.exactX ? { exactX: intersection.exactX } : {}),
+				...(intersection.exactY ? { exactY: intersection.exactY } : {})
 			});
 		}
 

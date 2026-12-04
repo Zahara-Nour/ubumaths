@@ -63,7 +63,8 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 | `src/lib/grapheur/analysis.ts`                                                             | Zéros, extremums, asymptotes (`analyzeFunction`, `analyzeAllFunctions`), dérivée, tangente, intégrale, courbure, caches (`sampleCached`)   |
 | `src/lib/grapheur/asymptotes-exactes.ts`                                                   | Asymptotes d'une fraction rationnelle par division euclidienne (`exactAsymptotes`)                                                         |
 | `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                               |
-| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), via `findRoots` de mathAST                                                  |
+| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                             |
+| `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`)     |
 | `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées |
 | `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue             |
 | `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                            |
@@ -275,9 +276,23 @@ au-delà de 200 fenêtres par expression (par paire pour les intersections).
 
 ### Analyse : zéros, extremums, asymptotes
 
-`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros et
-extremums viennent de `findCriticalZeros` / `findCriticalExtrema` (mathAST), exacts quand c'est
-possible (`exactX`, `exactY`, confiance 1,0 ; `exactY` écrite par la valeur exacte à afficher
+**Zéros et intersections : une question au registre** (PR C10b-1 de `registre-reference`, ADR
+0049, complément du 2026-12-03 : une seule réponse par question). La vue Graphe tape la même
+ligne qu'un élève, en langue interne, avec l'expression déjà substituée : `.solve <f> = 0 dans
+]xMin ; xMax[` (zéros), `.solve <f> = <g> dans …` (intersections), bornes arrondies **vers
+l'extérieur** à un millième de la largeur de la fenêtre (deux fenêtres voisines posent la même
+ligne ; un pas de plus, pour qu'un zéro sur le bord reste dans l'intervalle ouvert ; un nombre en
+notation scientifique, `1e-7` d'un paramètre lié, est écrit en décimal plein, sinon relu avec e
+d'Euler). Elle lit les **points rangés** de la réponse (`result.points` : abscisse et ordonnée,
+exactes quand elles existent — `exactX`, `exactY` d'une intersection, montrés au survol) et
+écarte ceux hors de la fenêtre. Un `WebReplEngine` partagé, sans contexte ; les réponses sont
+gardées par ligne (500 au plus, puis vidées). Le registre refuse : aucun point. Le registre
+cherche exactement, et son balayage (`findNumericRoots`) complète toujours l'exact : e^x − x − 2
+a ses deux zéros, sin(x²) ses 63 zéros sur [−10 ; 10].
+
+`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), les zéros
+viennent du registre (ci-dessus) et les extremums de `findCriticalExtrema` (mathAST), exacts
+quand c'est possible (`exactX`, `exactY`, confiance 1,0 ; `exactY` écrite par la valeur exacte à afficher
 commune, `exactValueToShow` via `simplifyExact` — la même écriture que le tableau de variations :
 `sin(−π/2) − 0,5 → −1,5`, `ln(4)/4` sans identité, lot 5c) ; sinon balayage numérique (`findRoots`,
 `findExtrema`). Un nombre de plus de 10 chiffres significatifs (`0.3333333333333333`) coupe tout
@@ -316,8 +331,9 @@ la fenêtre. `divergesAt` confirme chaque candidat en exigeant que |f| croisse d
 une fausse asymptote par échantillon (2026-10-15).
 
 Une asymptote unilatérale (`direction: 'left' | 'right'`) n'est tracée **que de son côté**
-(décision de David, 2026-09-15). Les intersections passent par `findRoots` de mathAST (exact puis
-dichotomie) : une tangence est trouvée, ce que l'ancien balayage par changement de signe ratait.
+(décision de David, 2026-09-15). Les intersections sont une question au registre (exact, puis
+méthode approchée) : une tangence est trouvée, ce que l'ancien balayage par changement de signe
+ratait.
 
 Les **étiquettes** (`asymptote-labels.ts`) : une horizontale, oblique ou polynomiale garde son
 écriture exacte quand l'analyse la fournit (`exactLatex`, « y = e ») ; sinon, et pour toute
@@ -390,7 +406,7 @@ Le grapheur n'utilise **ni le DSL ni `Figure`** ; il emprunte des briques
 osculateur).
 
 Les **doublons ont été dissous** (chantier de septembre 2026) : le sampler du grapheur est parti
-dans `geometry-core`, les intersections appellent `findRoots` de mathAST, et grille comme
+dans `geometry-core`, les intersections sont demandées au registre, et grille comme
 graduations utilisent `computeGridStep` (pas en **pixels**, par axe). Reste une différence
 structurelle **voulue** : le repère du grapheur est **anisotrope** (`scaleX ≠ scaleY`, on étire
 un seul axe en le tirant), celui de `GeometryCanvas` isotrope.

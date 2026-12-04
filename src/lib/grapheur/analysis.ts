@@ -33,11 +33,8 @@ import type { CompiledFn } from '#lib/mathAST/eval/compile.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { visitAST } from '#lib/mathAST/visitor.ts';
-import {
-	findCriticalZeros,
-	findCriticalExtrema,
-	getAllDiscontinuities
-} from '#lib/mathAST/analysis/index.ts';
+import { findCriticalExtrema, getAllDiscontinuities } from '#lib/mathAST/analysis/index.ts';
+import { solvedPoints } from './registry-questions';
 import { evaluate, evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
 import { exactValueToShow } from '#lib/mathAST/eval/exact-value.ts';
 import { isInfinity } from '#lib/mathAST/guards.ts';
@@ -1382,18 +1379,13 @@ export function analyzeFunction(
 	let extrema: Extremum[];
 
 	if (ast) {
-		const criticalZeros = findCriticalZeros(
-			ast.expression,
-			ast.compiledFn,
-			'x',
-			viewport.xMin,
-			viewport.xMax
-		);
-		roots = criticalZeros.map((cp) => ({
-			x: cp.xNumeric,
+		// Les zéros, demandés au registre (PR C10b-1) : la même réponse que
+		// `.résoudre f(x) = 0 dans ]xMin ; xMax[` tapée par un élève
+		roots = solvedPoints(ast.expression, null, viewport).map((point) => ({
+			x: point.x,
 			functionId,
-			confidence: cp.exact ? 1.0 : 0.9,
-			...(cp.exact ? { exactX: cp.x } : {})
+			confidence: point.exactX ? 1.0 : 0.9,
+			...(point.exactX ? { exactX: point.exactX } : {})
 		}));
 
 		if (ast.derivative && ast.compiledDerivative) {
