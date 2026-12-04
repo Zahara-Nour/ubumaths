@@ -6,19 +6,23 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3651 (V207 : tangente en un point exact, intégrale numérique)._
+_Mis à jour le 2026-12-04, phase 0 de C10b-4 (asymptotes)._
 
-- **État** : #3651 mergée (section « PR V207 — fait ») : `.tangente` en un point exact ; repli
-  numérique de `.intégrer` en Gauss-Kronrod avec erreur estimée (valeurs figées fausses
-  corrigées). V207 clos, V210 inscrit.
-- **Prochaine action** : C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), puis C10c,
-  C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 : singularités intégrables refusées
-  par `numericIntegrand` (à placer).
-- **En attente de David** : rien.
+- **État** : sonde de C10b-4 faite, questions écrites (section « PR C10b-4 — asymptotes : sonde
+  et questions ») ; rien n'est codé.
+- **Prochaine action** : après la réponse de David, C10b-4 (`.asymptotes`, vue Graphe, code mort
+  d'`analysis.ts`), puis C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 :
+  singularités intégrables refusées par `numericIntegrand` (à placer).
+- **En attente de David** : Q-C10b4-1 (limite non calculée → asymptote approchée ?), Q-C10b4-2
+  (tan : famille exacte ?), Q-C10b4-3 (écriture de la réponse).
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10b-4.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-4`,
+  `feat/registre-reference-c10b-4`.
+
+- **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
+  numérique en Gauss-Kronrod).
 
 - **Bloc précédent (après #3643)** :
 
