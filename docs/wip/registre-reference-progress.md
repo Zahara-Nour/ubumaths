@@ -1,20 +1,24 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; prochaine : C8a bis
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; prochaine : C8c
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10c revue et corrigée, PR en cours d'ouverture (après #3653)._
+_Mis à jour le 2026-12-05, après #3657 (C10c : la grille demande sa valeur au registre)._
 
-- **État** : C10c codée, revue Opus faite et ses retours corrigés (section « PR C10c — fait ») ;
-  tests Atelier + registre + mémoire verts (11 744), `check:incremental` 0, cliquet tenu.
-- **Prochaine action** : PR C10c ouverte → `pnpm pr:merger` ; puis C8c, C9.
+- **État** : C10c mergée (#3657) : grille → registre, V192, V196, grands nombres, retours de la
+  revue Opus ; écarts V213 et V214 inscrits. C10 close.
+- **Prochaine action** : phase 0 de **C8c** (`.tabuler`, suite comprise, et commandes de données),
+  puis C9. V188 : K11b.
 - **En attente de David** : rien.
 - **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
-  route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10c`, `feat/registre-reference-c10c`.
+  route, David est à distance ; le budget d'une case (20 ms) ne compte pas le premier calcul du
+  registre (`registryWarm`) ; tests client des `.svelte` touchés fichier par fichier avant push.
+- **Worktree / branche** : aucun (worktree c10c retiré) ; C8c → `ubumaths-wt-registre-reference-c8c`.
+
+- **Bloc précédent (après C10c codée)** : C10c revue et corrigée, PR ouverte.
 
 - **Bloc précédent (après #3653)** : C10b-4 mergée (`.asymptotes` au registre, vue Graphe) ;
   C10b close.
