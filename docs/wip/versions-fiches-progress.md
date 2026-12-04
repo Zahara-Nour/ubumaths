@@ -2,18 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR de correctifs en cours (avant ouverture)._
+_Mis à jour le 2026-12-04, après #3645._
 
-- **État** : 1a, 1b, 1c, 2a mergées et migrées en prod, rien de livré (`deploy:prod` sur demande
-  de David). PR de correctifs (F1 + verrou VF004/VF006) codée, revue (code + sécurité, sans
-  bloquant, findings corrigés), testée (693/693) ; § « Journal des correctifs ».
-- **Prochaine action** : si la PR n'est pas ouverte, pousser et l'ouvrir ; `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4
-  conditions réunies si la revue sécurité est sans bloquant). Ensuite : plan de la 2b (garde de base
-  figeant les exclusions d'une version prête en tête).
+- **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
+  verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
+  signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
+- **Prochaine action** : plan de la 2b (éditeur des déclinaisons), en tête une garde de base qui
+  fige les exclusions d'une version prête (Q19 en base, pas seulement en route) ; questions de
+  phase 0 à poser à David avant de coder.
 - **En attente de David** : rien.
-- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a ; `-- end;` refusé dans
-  un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version ET principale à la main.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-correctifs` · `fix/versions-fiches-correctifs`.
+- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
+  `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
+  ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
+  fonction SECURITY DEFINER).
+- **Worktree / branche** : aucun (retiré après #3645).
 
 ## Origine
 
@@ -472,3 +474,5 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
 - Revues. Code : aucun bug ; test de course renforcé (la seconde écriture attend le verrou,
   `pg_stat_activity`). Sécurité : aucun bloquant ; F1 relié à l'affectation citée (ci-dessus), route
   du signalement : refus RLS → 404. Suites concernées + garde DEFINER : 693/693.
+- #3645 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
+  en lecture : policy à jour, 2 gardes avec verrou, fonction présente, 9 signalements intacts.
