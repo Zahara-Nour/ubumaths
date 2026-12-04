@@ -7,10 +7,9 @@ _Mis à jour le 2026-12-04, après #3645._
 - **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
   verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
   signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
-- **Prochaine action** : plan de la 2b écrit (§ « Plan de la PR 2b ») : 2b-1 invisible (garde de
-  base Q19, numéros `3+` et trous, filtre par déclinaison côté prof et élève) puis 2b-2 éditeur.
-- **En attente de David** : Q22 à Q26 (accès, découpage, où gérer les déclinaisons, pastille,
-  « + » en tête), posées le 2026-12-04 ; ne rien coder avant sa réponse.
+- **Prochaine action** : 2b-1 (invisible) dans `ubumaths-wt-versions-fiches-2b1`, plan validé
+  (§ « Plan de la PR 2b ») ; puis 2b-2 éditeur.
+- **En attente de David** : rien.
 - **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
   `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
   ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
@@ -505,3 +504,11 @@ Découpage proposé :
   « Déclinaisons » ; pastille « réservé à » sur l'exercice ; choix de la déclinaison dans l'onglet PDF.
 
 Questions (Q22 à Q26) : voir le message à David du 2026-12-04.
+
+**Validé par David le 2026-12-04 (« je te suis »)** : Q22 (personne ne gagne de lecture ; l'élève
+reçoit les numéros de SA copie, ni nom ni ligne exclue ; l'auteur perd l'écriture directe des
+exclusions d'une version prête hors brouillon), Q23 (2b-1 invisible, puis 2b-2 éditeur), Q24
+(bouton « Ajouter une déclinaison » sous la barre des versions, carte « Déclinaisons » dès qu'il en
+existe une, menu de déclinaison dans l'onglet PDF ; liste des exercices toujours entière), Q25
+(pastille seulement avec une déclinaison nommée ; « Toutes » / « Réservé à : … », cases à cocher
+Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé, avec message).
