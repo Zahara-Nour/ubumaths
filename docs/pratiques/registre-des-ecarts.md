@@ -10,7 +10,7 @@ couvre:
 > décision qui attend. Ils vivent tous dans **un seul fichier**,
 > [docs/ecarts/registre.md](../ecarts/registre.md), une ligne par écart, chacune avec sa **preuve
 > rejouable**. Décision de David du 2026-11-24 (journal :
-> [ecarts-a-trier-progress.md](../wip/ecarts-a-trier-progress.md)).
+> [ecarts-a-trier-progress.md](../archive/wip/ecarts-a-trier-progress.md)).
 
 Ce qui n'y va pas : les vérifications à faire à l'écran
 ([verifications-manuelles.md](../wip/verifications-manuelles.md)) sont des choses à regarder, pas
@@ -43,20 +43,24 @@ l'état commence par `en attente de David`, même à preuve verte : le bilan la 
 barré ». La session qui constate le geste fait (et le vérifie) barre la ligne et retire celle de
 `verifications-manuelles.md`, dans le même commit.
 
-### Qui fait quoi (chantiers au 2026-11-26)
+### Qui fait quoi (depuis le 2026-12-04)
 
-| Chantier         | Rôle                                                                          | Effet sur le registre |
-| ---------------- | ----------------------------------------------------------------------------- | --------------------- |
-| `verifs-auto`    | remplace les vérifications à la main par des tests qui ouvrent les pages      | ajoute des écarts E   |
-| `ecarts-verifs`  | clos le 2026-11-26 : a corrigé les écarts E1 à E87 trouvés par ces tests      | a barré des E         |
-| `ecarts-a-trier` | trie et corrige tous les écarts (V, L, M, C, D, T, et E depuis E88), par lots | barre tout            |
+**Une liste, une commande** (décision de David du 2026-12-04). Le registre dit quels écarts
+existent ; [`docs/wip/ecarts-lots.md`](../wip/ecarts-lots.md) dit qui s'en occupe : chaque écart
+ouvert y est à une seule place (un lot, un chantier en cours, « Attend David », « Suspendus ou
+reportés », ou « À ranger » tant que personne ne l'a classé). Pour traiter des écarts, de tout
+type, E des vérifications à l'écran compris, David tape **`/prendre-lot`** : la session range
+d'abord les écarts neufs, puis prend le premier lot libre (skill `prendre-lot`).
 
-Depuis la clôture d'`ecarts-verifs`, un nouvel écart E (E88 et suivants) est inscrit au registre
-comme les autres et corrigé par `ecarts-a-trier` (tranché par David le 2026-11-26).
+| Qui                             | Rôle                                                                         | Effet sur le registre |
+| ------------------------------- | ---------------------------------------------------------------------------- | --------------------- |
+| `verifs-auto`, la tâche de nuit | tests qui ouvrent les pages ; un rouge confirmé devient un écart E           | ajoute des écarts E   |
+| les revues, toute session       | inscrivent ce qu'elles laissent hors de leur PR                              | ajoutent              |
+| un lot `ecarts-<lot>`           | corrige les écarts de son lot (`/prendre-lot`)                               | barre                 |
+| un chantier qui porte un écart  | le corrige dans son fil, ou le remet dans un lot s'il finit sans le corriger | barre                 |
 
-Un lot de `ecarts-a-trier` peut avoir son propre journal (`ecarts-moderation`,
-`ecarts-valeurs-fausses`…) : c'est une PR ou une suite de PR sur un même sujet, clos dès que ses
-écarts sont barrés.
+Avant le 2026-12-04, les écarts E passaient par le chantier `ecarts-a-trier` et les autres par les
+lots : ce chantier et son dossier `ecarts-tri/` sont archivés.
 
 ### Ce qu'une doc système contient
 
