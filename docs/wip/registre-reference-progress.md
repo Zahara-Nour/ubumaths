@@ -6080,7 +6080,7 @@ d'écriture exacte d'un écart type de variance non carrée.
   virgules) redevenait accepté sans borne → refusé de nouveau. Mineur laissé :
   `1/3 ; 0.333333333333333333` (même flottant) n'a pas de fraction, prudent.
 
-## PR C10b — phase 0 : les questions du dessin au registre (2026-12-04, À VALIDER par David)
+## PR C10b — phase 0 : les questions du dessin au registre (2026-12-04, VALIDÉE par David : « je te suis », les cinq (a))
 
 Worktree `ubumaths-wt-registre-reference-c10b`, branche `feat/registre-reference-c10b`.
 
@@ -6150,3 +6150,10 @@ Worktree `ubumaths-wt-registre-reference-c10b`, branche `feat/registre-reference
   antécédents / intersections (K8 peut commencer) ; **C10b-2** extremums (DSL compris) ;
   **C10b-3** tangente et intégrale ; **C10b-4** asymptotes, puis retrait du code mort de
   `grapheur/analysis.ts`. (b) Une seule PR. Reco (a).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+Q-C10b-1 (a) la vue Graphe tape la même ligne qu'un élève ; Q-C10b-2 (a) sans intervalle,
+refus qui dit d'en donner un ; Q-C10b-3 (a) `.tangente` et `.asymptotes`, commandes du
+registre ; Q-C10b-4 (a) le DSL de géométrie appelle la même méthode ; Q-C10b-5 (a) quatre PR,
+C10b-1 (zéros, antécédents, intersections, points rangés, méthode approchée) d'abord.
