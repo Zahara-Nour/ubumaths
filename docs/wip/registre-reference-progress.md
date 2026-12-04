@@ -6,6 +6,20 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
+_Mis à jour le 2026-12-04, phase 0 de C10b-3 posée (À TRANCHER par David)._
+
+- **C10b-3 en cours** : sonde faite, phase 0 écrite (section « PR C10b-3 — tangente et
+  intégrale : sonde et questions ») ; **aucun code**.
+- **En attente de David** : Q-C10b3-1 (dérivée non calculable : repli approché), Q-C10b3-2
+  (tangente verticale : dite, pas tracée), Q-C10b3-3 (intégrale sans primitive : ≈ par
+  `.intégrer`, comme le dessin). Recos : (a) partout.
+- **Prochaine action** : après réponse, tests rouges (R1, R2, N3), puis code. Puis C10b-4
+  (asymptotes), C10c, C8c, C9. V188 : K11b. Écarts à inscrire : « Dérivée g' sans définition »
+  pour |x − 2| ; aire de la partie entière refusée (« singularité en x ≈ 1 »).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
+
+- **Bloc précédent (après #3643)** :
+
 _Mis à jour le 2026-12-04, après #3643 (C10b-2)._
 
 - **C10b-2 (#3643) mergée** : extremums de `.variations` en `points`, réponse approchée, repli,
@@ -6326,3 +6340,51 @@ constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command
   faux (pas comparé à `main`, sonde bloquée) — à vérifier, écart probable.
 - `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
   reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).
+
+## PR C10b-3 — tangente et intégrale : sonde et questions (2026-12-04, À TRANCHER par David)
+
+Worktree `ubumaths-wt-registre-reference-c10b-3`, branche `feat/registre-reference-c10b-3`.
+Sonde jetable (supprimée) : `tangentAt` / `integralUnder` du grapheur contre `f'(a)`, `f(a)` et
+`.integrate f a b` du registre, 12 tangentes et 12 intégrales.
+
+- **Tangente** : le registre donne le nombre dérivé EXACT (`f'(2) = 4cos(4)` pour sin(x²)), le
+  grapheur un flottant ; mêmes valeurs partout où les deux répondent. Aucun des deux pour
+  |x − 2| en 3 ni la partie entière en 0,5 (dérivée non calculable) ; le registre dit alors
+  « Dérivée g' sans définition : définis d'abord g » — FAUX, g est définie (écart à inscrire).
+  √x en 0, 1/x en 0 : les deux refusent (« Division par zéro » côté registre).
+- **Intégrale** : mêmes valeurs exactes (−2/3, e − 2, sin 1, 13/2, −1, 2) et même refus du
+  pôle mot pour mot. ⚠️ **Deux réponses** pour e^(−x²) sur [0 ; 1], sin(x²) sur [0 ; 3],
+  x^x sur [0,5 ; 2] : le dessin dit « aire ≈ 0,7468 » (approximation numérique de
+  `integrateDefinite`), la commande refuse « Impossible d'intégrer cette expression » (elle
+  n'autorise l'approché qu'avec `--numeric`). Partie entière sur [0 ; 2,5] : les deux refusent,
+  le grapheur avec « singularité en x ≈ 1 » (l'aire vaut 2 ; écart à inscrire).
+- Temps : 1 à 4 ms par question.
+
+### Comportements proposés (retouches et N3, déjà tranchés)
+
+- **R1** Le bouton « Variations » d'une carte répond comme `.variations` tapé : réponse
+  approchée sans tableau quand le registre répond approché ; refus du registre → son refus,
+  jamais un tableau (aujourd'hui le bouton dessine le tableau sans regarder la réponse).
+- **R2** Le repli « dérivée non calculable » se reconnaît à une classe d'erreur à part
+  (`DerivativeFailureError`), plus au texte `Cannot compute derivative`.
+- **N3-1** `.tangente f en 1` (ou `.tangente x^2 - 4x + 1 en 1`) → `y = -2x`, réduite et exacte,
+  avec le point de contact rangé ; refus du registre → pas de tangente sur le dessin.
+- **N3-2** `.intégrer f de 0 à 1` range sa valeur (exacte et approchée).
+- **N3-3** La vue Graphe et le panneau de la courbe demandent tangente et aire au registre ; le
+  panneau montre l'exacte puis l'approchée quand elles diffèrent (« f′(1,2) = −sin(1,2) ≈ −0,932 »,
+  « aire = e − 2 ≈ 0,718 ») et l'équation de la tangente. Le tracé (droite, surface hachurée),
+  la longueur d'arc et le cercle osculateur restent au grapheur (C10b-L1).
+
+### Questions
+
+- **Q-C10b3-1 — Dérivée que le registre ne sait pas calculer** (|x − 2| en 3, partie entière
+  en 0,5). (a) Repli approché, comme les extremums : pentes à gauche et à droite mesurées ;
+  égales → « Tangente approchée : y ≈ x − 2 » ; différentes → « Pas de tangente en 2 : la
+  courbe fait un angle (pente −1 à gauche, 1 à droite) ». (b) Refus « Je ne sais pas dériver
+  cette fonction ». Reco (a).
+- **Q-C10b3-2 — Tangente verticale** (√x en 0). (a) Dite : « Tangente verticale en 0 : x = 0 »,
+  pas tracée (le tracé ne sait dessiner que y = …). (b) Dite et tracée. (c) Refus comme
+  aujourd'hui. Reco (a).
+- **Q-C10b3-3 — Intégrale sans primitive connue** (e^(−x²) de 0 à 1). (a) `.intégrer` répond
+  « ≈ 0,7468 » par la même approximation que le dessin (une seule réponse). (b) Le dessin
+  refuse aussi. Reco (a).
