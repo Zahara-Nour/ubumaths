@@ -80,7 +80,8 @@ describe('une série lit ce qui a une valeur (C8-N2, Q-C8-1)', () => {
 		['.stats 50 % ; 2', '.stats 0,5 ; 2'],
 		['.stats a', '.stats 2'],
 		['.stats 1 ; 2 ; 3 : a ; 1 ; 4', '.stats 1 ; 2 ; 3 : 2 ; 1 ; 4'],
-		['.stats 1 ; a : 1/2 ; 1/2', '.stats 1 ; 2 : 0,5 ; 0,5'],
+		// Un effectif est un nombre entier (V186) : une fraction qui en vaut un
+		['.stats 1 ; a : 6/3 ; 1', '.stats 1 ; 2 : 2 ; 1'],
 		['.ajustement a ; 3 ; 4 : 2 ; 4 ; 7', '.ajustement 2 ; 3 ; 4 : 2 ; 4 ; 7'],
 		['.ajustement 1 ; 2 ; 3 : a ; 4 ; 7', '.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7'],
 		['.ajustement L : M en x = a', '.ajustement L : M en x = 2'],

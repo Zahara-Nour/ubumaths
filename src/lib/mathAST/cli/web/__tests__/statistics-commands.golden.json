@@ -71,9 +71,9 @@
 	},
 	{
 		"command": ".stats 1 ; 2 : 3.5 ; 4",
-		"success": true,
-		"output": "Effectif : 7.5\nMoyenne ≈ 1.53\nMédiane = 2\nQ1 = 1\nQ3 = 2\nÉcart interquartile = 1\nD1 = 1\nD9 = 2\nMinimum = 1\nMaximum = 2\nÉtendue = 1\nVariance ≈ 0.25\nÉcart type ≈ 0.5",
-		"typedOutput": "Effectif : 7,5\nMoyenne ≈ 1,53\nMédiane = 2\nQ1 = 1\nQ3 = 2\nÉcart interquartile = 1\nD1 = 1\nD9 = 2\nMinimum = 1\nMaximum = 2\nÉtendue = 1\nVariance ≈ 0,25\nÉcart type ≈ 0,5",
+		"success": false,
+		"output": "Un effectif est un nombre entier : 3.5 n'en est pas un.",
+		"typedOutput": "Un effectif est un nombre entier : 3,5 n'en est pas un.",
 		"latex": null
 	},
 	{

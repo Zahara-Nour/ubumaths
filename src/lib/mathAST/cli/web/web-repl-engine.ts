@@ -2208,8 +2208,8 @@ export class WebReplEngine {
 		// Un effectif compte des individus : `1,5` n'en est pas un (V186, David, 2026-12-04)
 		const fractional = counts?.find((count) => !Number.isInteger(count));
 		if (fractional !== undefined) {
-			const written = String(fractional).replace('.', ',');
-			return refusedResult(`Un effectif est un nombre entier : ${written} n'en est pas un.`);
+			// Au point, comme tout le registre : la porte l'écrit à la virgule (ADR 0046)
+			return refusedResult(`Un effectif est un nombre entier : ${fractional} n'en est pas un.`);
 		}
 		if (values.length === 0) {
 			return {
