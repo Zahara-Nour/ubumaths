@@ -639,3 +639,17 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   que la version de sa propre copie, jamais celle où l'affectation est passée ensuite (Léa, partie
   de la 2de 3, garde la v1). Migration en tête de la 2c ; question d'accès en miroir à poser
   (« qui ne pourra plus lire ce qu'il lisait ? » : l'ancien membre, la nouvelle version).
+
+## Plan de la PR 2c — affectations (2026-12-04, questions posées à David)
+
+- Worktree `ubumaths-wt-versions-fiches-affectations`, branche `feat/versions-fiches-affectations`.
+- Relevé : une affectation porte déjà `worksheet_track_id` (principale par défaut, 2a) ; le
+  formulaire a le menu de version et sa confirmation (1c) ; la liste a le badge « v1 » et « Passer à
+  la v2 ». Un ancien membre lit l'affectation par `had_class_access_to_assignment` (borné par
+  `left_at`) et donc la version et la déclinaison **actuelles** de l'affectation. Aucune trace
+  n'existe de la version qu'avait l'affectation à une date donnée (la copie `worksheet_instances`
+  est par fiche, pas par version) : le point 3 demande d'en garder une.
+- Étapes : (1) migration point 3 ; (2) API : POST et PATCH acceptent `worksheet_track_id` (même
+  fiche, sinon 400), GET rend la déclinaison ; (3) écran : menu « Déclinaison », confirmation,
+  badge dans la liste.
+- Questions Q30 à Q33 : voir le message à David du 2026-12-04.
