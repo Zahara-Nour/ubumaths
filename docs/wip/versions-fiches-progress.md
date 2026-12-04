@@ -8,8 +8,8 @@ _Mis à jour le 2026-12-04, après #3654._
   des déclinaisons livré sur `main`, pas encore en prod (`deploy:prod` sur demande de David).
 - **Prochaine action** : PR 2c, affectations (choisir version puis déclinaison, changer avec
   confirmation, badge dans la liste), dans un worktree neuf.
-- **En attente de David** : point 3 (ancien membre d'une classe passé en v2 lit la v2) ; reco
-  posée le 2026-12-04 : il ne lit que la version de SA copie, migration en tête de la 2c.
+- **En attente de David** : rien. Point 3 validé : en tête de la 2c, migration où un ancien
+  membre de classe ne lit que la version de SA copie (revues + preuve rouge).
 - **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
   défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
   `pnpm db:test:reset`.
@@ -635,3 +635,7 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   pas un `and` dans l'ordre (`v_row.exercise_id` inconnu sur une exclusion).
 - **Validé par David** (2026-12-04, « je valide ») : numéro d'un exercice réservé dans la liste de
   l'éditeur = celui de la 1re déclinaison qui le contient (A, B réservé, C → 1, 1+, 2).
+- **Point 3 validé par David** (2026-12-04, « je valide ») : un ancien membre d'une classe ne lit
+  que la version de sa propre copie, jamais celle où l'affectation est passée ensuite (Léa, partie
+  de la 2de 3, garde la v1). Migration en tête de la 2c ; question d'accès en miroir à poser
+  (« qui ne pourra plus lire ce qu'il lisait ? » : l'ancien membre, la nouvelle version).
