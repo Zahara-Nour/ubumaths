@@ -21,9 +21,18 @@
 	interface ExerciseWithVisibility {
 		id: string;
 		exercise_id: string;
-		position: number;
+		/** Numéro dans la copie (« 3+ » dans une déclinaison, ADR 0050) */
+		label: string;
 		title: string | null;
 		show_correction: boolean;
+	}
+
+	/** Une ligne de la version, telle que la rend l'API des exercices */
+	interface LineOfVersion {
+		id: string;
+		exercise_id: string;
+		correction_visible: boolean;
+		exercise?: { title: string | null };
 	}
 
 	interface CorrectionStatus {
@@ -141,28 +150,27 @@
 				settingsMap.set(setting.worksheet_exercise_id, setting.show_correction);
 			}
 
-			exercises = (exercisesData.exercises || [])
-				.sort(
-					(a: { position: number }, b: { position: number }) =>
-						(a.position ?? 0) - (b.position ?? 0)
-				)
-				.map(
-					(ex: {
-						id: string;
-						exercise_id: string;
-						position: number;
-						correction_visible: boolean;
-						exercise?: { title: string | null };
-					}) => ({
-						id: ex.id,
-						exercise_id: ex.exercise_id,
-						position: ex.position,
-						title: ex.exercise?.title ?? null,
-						show_correction: settingsMap.has(ex.id)
-							? settingsMap.get(ex.id)!
-							: (ex.correction_visible ?? true)
-					})
-				);
+			// Les exercices de la copie (déclinaison de l'affectation), dans l'ordre de la fiche
+			const byId = new SvelteMap<string, LineOfVersion>(
+				(exercisesData.exercises || []).map((ex: LineOfVersion) => [ex.id, ex])
+			);
+			exercises = (settingsData.track_lines || []).flatMap(
+				(line: { worksheet_exercise_id: string; label: string }) => {
+					const ex = byId.get(line.worksheet_exercise_id);
+					if (!ex) return [];
+					return [
+						{
+							id: ex.id,
+							exercise_id: ex.exercise_id,
+							label: line.label,
+							title: ex.exercise?.title ?? null,
+							show_correction: settingsMap.has(ex.id)
+								? settingsMap.get(ex.id)!
+								: (ex.correction_visible ?? true)
+						}
+					];
+				}
+			);
 		} catch (err) {
 			console.error('Error:', err);
 		} finally {
@@ -472,8 +480,8 @@
 						{#each exercises as exercise (exercise.id)}
 							<div class="flex items-center justify-between rounded px-2 py-1.5 hover:bg-muted/50">
 								<span class="text-sm">
-									<span class="text-muted-foreground">#{exercise.position}</span>
-									{exercise.title || `${lore.learning.exercise} ${exercise.position}`}
+									<span class="text-muted-foreground">#{exercise.label}</span>
+									{exercise.title || `${lore.learning.exercise} ${exercise.label}`}
 								</span>
 								<MyCheckbox
 									checked={exercise.show_correction}

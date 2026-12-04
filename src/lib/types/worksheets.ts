@@ -110,9 +110,10 @@ export interface StudentErrorReportView {
 	worksheet_exercise_id: string;
 	/**
 	 * Numéro de l'exercice dans la copie de l'élève (ordre mélangé compris,
-	 * D6) ; `null` s'il est inconnu (fiche illisible) — jamais un numéro faux.
+	 * D6 ; « 3+ » dans une déclinaison, ADR 0050) ; `null` s'il est inconnu
+	 * (fiche illisible) — jamais un numéro faux.
 	 */
-	exercise_position: number | null;
+	exercise_position: string | null;
 	description: string;
 	status: ErrorReportStatus;
 	response: string | null;
@@ -138,7 +139,8 @@ export interface TeacherErrorReportView {
 	id: string;
 	assignment_id: string;
 	worksheet_exercise_id: string;
-	exercise_position: number;
+	/** Numéro dans la copie de l'élève (« 3+ », ADR 0050) ; `null` : inconnu */
+	exercise_position: string | null;
 	student_id: string;
 	student_first_name: string | null;
 	student_last_name: string | null;
@@ -298,6 +300,11 @@ export interface ResolvedExercise {
 	position: number;
 	/** Section ID if exercise belongs to a section */
 	section_id?: string | null;
+	/**
+	 * Numéro dans la déclinaison de l'affectation (« 3+ », trous ; ADR 0050 point 10). Absent :
+	 * le rang (fiche hors affectation, copie mélangée).
+	 */
+	display_label?: string | null;
 	parameters: Record<string, number | string>;
 	statement: string;
 	solution: string;
@@ -760,6 +767,8 @@ export interface WorksheetWithRelations extends WorksheetRow {
 }
 
 export interface WorksheetExerciseWithExercise extends WorksheetExerciseRow {
+	/** Numéro dans la déclinaison d'une affectation (« 3+ », ADR 0050), posé par le serveur */
+	display_label?: string | null;
 	exercise?: {
 		id: string;
 		title: string;
@@ -835,6 +844,11 @@ export interface StudentExerciseView {
 	answers?: string | null;
 	/** Section ID if exercise belongs to a section */
 	section_id: string | null;
+	/**
+	 * Numéro affiché dans la déclinaison de l'affectation (« 3 », « 3+ », trous ; ADR 0050 point
+	 * 10). Absent ou `null` : copie mélangée, numérotation continue (Q18).
+	 */
+	display_label?: string | null;
 	/** Optional title for the exercise */
 	title?: string | null;
 	/** Tags associated with the exercise */

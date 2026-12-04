@@ -26,6 +26,12 @@ import {
 
 const currentStudent = vi.hoisted(() => ({ id: '' }));
 
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: currentStudent.id } })
 }));

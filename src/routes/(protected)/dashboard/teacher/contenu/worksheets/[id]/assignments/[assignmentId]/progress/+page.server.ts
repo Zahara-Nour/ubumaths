@@ -14,6 +14,7 @@
  * individuellement. Une assignation peut être l'un, l'autre, ou les deux.
  */
 
+import { fetchTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { z } from 'zod';
@@ -96,7 +97,7 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 
 	const { data: assignment, error: assignmentError } = await locals.supabase
 		.from('worksheet_assignments')
-		.select('id, title, worksheet_id, worksheet_version_id')
+		.select('id, title, worksheet_id, worksheet_version_id, worksheet_track_id')
 		.eq('id', params.assignmentId)
 		.eq('worksheet_id', params.id)
 		.maybeSingle();
@@ -169,17 +170,23 @@ export const load: PageServerLoad = async ({ locals, params }): Promise<Workshee
 	}
 
 	// --- Exercices de la fiche ------------------------------------------------
-	const { data: exercises, error: exercisesError } = await locals.supabase
-		.from('worksheet_exercises')
-		.select('exercise_id')
-		// Les exercices de la version que désigne l'affectation (ADR 0050)
-		.eq('worksheet_version_id', assignment.worksheet_version_id);
+	const [{ data: exercises, error: exercisesError }, trackLabels] = await Promise.all([
+		locals.supabase
+			.from('worksheet_exercises')
+			.select('id, exercise_id')
+			// Les exercices de la version que désigne l'affectation (ADR 0050)
+			.eq('worksheet_version_id', assignment.worksheet_version_id),
+		fetchTrackLabels(locals.supabase, assignment)
+	]);
 
 	if (exercisesError) {
 		logger.error('Lecture impossible :', exercisesError);
 		throw error(500, 'Impossible de charger les données');
 	}
-	const exerciseIds = [...new Set((exercises ?? []).map((e) => e.exercise_id))];
+	// …et de sa déclinaison (ADR 0050, B10)
+	const exerciseIds = [
+		...new Set(keepTrackLines(exercises ?? [], trackLabels).map((e) => e.exercise_id))
+	];
 
 	const ids = [...studentIds];
 	if (ids.length === 0 || exerciseIds.length === 0) {

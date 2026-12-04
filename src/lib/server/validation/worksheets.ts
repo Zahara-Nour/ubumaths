@@ -22,6 +22,12 @@ import {
 	isIsoDate
 } from '#lib/types/worksheets.ts';
 
+/**
+ * Longueur d'un numéro affiché (« 12 », « 3+++ », ADR 0050) : large, une suite d'exercices en plus
+ * après le même exercice principal ajoute un « + » chacun ; une réponse refusée serait une 500
+ */
+const MAX_DISPLAY_LABEL = 1000;
+
 // ============================================================================
 // ENUM SCHEMAS
 // ============================================================================
@@ -1145,6 +1151,11 @@ export const studentExerciseViewSchema = z.object({
 	answers: z.string().nullable().optional(),
 	/** Section ID if exercise belongs to a section */
 	section_id: z.string().uuid().nullable(),
+	/**
+	 * Numéro dans la déclinaison de l'affectation (« 3+ », ADR 0050) ; sans la clé, le schéma le
+	 * retire en silence et la copie se numérote par son rang
+	 */
+	display_label: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable().optional(),
 	/** Hints from selected variation (for guided exercises) */
 	hints: z.array(exerciseHintSchema).optional(),
 	/** Supplementary resources (videos, PDFs, links) */
@@ -1272,7 +1283,17 @@ export const correctionSettingsResponseSchema = z.object({
 			worksheet_exercise_id: z.string().uuid(),
 			show_correction: z.boolean()
 		})
-	)
+	),
+	// Les lignes de la copie (version et déclinaison de l'affectation), dans l'ordre de la fiche,
+	// avec leur numéro (« 3+ », ADR 0050 point 10)
+	track_lines: z
+		.array(
+			z.object({
+				worksheet_exercise_id: z.string().uuid(),
+				label: z.string().min(1).max(MAX_DISPLAY_LABEL)
+			})
+		)
+		.max(500)
 });
 
 /**
@@ -1469,7 +1490,7 @@ export const studentErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),
@@ -1484,7 +1505,7 @@ export const teacherErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	assignment_id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
-	exercise_position: z.number().int().nonnegative(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	student_id: z.string().uuid(),
 	student_first_name: z.string().nullable(),
 	student_last_name: z.string().nullable(),
@@ -1574,7 +1595,7 @@ export const getErrorReportDetailResponseSchema = z.object({
 	context: z.object({
 		worksheet_title: z.string(),
 		student_name: z.string(),
-		exercise_position: z.number().int().nonnegative(),
+		exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 		// L'auteur est-il encore destinataire ? null : inconnu (lecture en panne)
 		student_is_recipient: z.boolean().nullable()
 	}),
@@ -1682,7 +1703,7 @@ export const studentErrorReportWithDisplaySchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),

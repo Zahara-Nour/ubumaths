@@ -67,9 +67,9 @@ interface ErrorReportNotice {
 	/**
 	 * Numéro de l'exercice dans LA COPIE de l'élève (ordre mélangé compris,
 	 * `fetchCopyNumbering`) ; `null` s'il est inconnu : on ne cite alors aucun
-	 * numéro plutôt qu'un numéro faux.
+	 * numéro plutôt qu'un numéro faux. « 3+ » dans une déclinaison (ADR 0050).
 	 */
-	exerciseNumber: number | null;
+	exerciseNumber: string | null;
 	/** L'affectation : le lien mène à la fiche de l'élève */
 	assignmentId: string;
 	/** L'exercice de fiche signalé : ancre du lien (jamais le numéro) */
@@ -77,10 +77,10 @@ interface ErrorReportNotice {
 }
 
 /** « l'exercice <strong>7</strong> », ou « un exercice » si le numéro est inconnu */
-function exerciseMention(exerciseNumber: number | null): string {
+function exerciseMention(exerciseNumber: string | null): string {
 	return exerciseNumber === null
 		? 'un exercice'
-		: `l'exercice <strong>${Number(exerciseNumber)}</strong>`;
+		: `l'exercice <strong>${escapeHtml(exerciseNumber)}</strong>`;
 }
 
 /** La fiche de l'élève, défilée jusqu'à l'exercice signalé */

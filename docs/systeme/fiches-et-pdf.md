@@ -188,7 +188,17 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   être effacées au prochain envoi, mais **plus aucun code ne les lit** ; les retirer des données
   est une étape à part, avec l'accord de David.
 - **Numéro affiché** ≠ `worksheet_exercises.position` : `position` redémarre à 1 dans chaque
-  section ; le numéro est un ordinal continu calculé par `exercise-numbering.ts`.
+  section ; le numéro est un ordinal continu calculé par `exercise-numbering.ts`. Dans une
+  affectation, c'est le numéro de sa **déclinaison** (ADR 0050 point 10) : calculé en base,
+  lu par `server/worksheets/track-labels.ts` (`fetchTrackLabels` pour le prof,
+  `fetchStudentTrackLabels` pour l'élève), qui rend aussi les lignes de la déclinaison ; posé sur
+  chaque ligne (`display_label`, « 3 », « 3+ », trous) et repris tel quel par
+  `groupExercisesForDisplay` (`label`) et le PDF (`placeExercises`). Copie mélangée : aucun
+  `display_label`, numérotation continue (Q18). Toute route qui montre une affectation (API élève,
+  aperçu et copies, corrigé, progression, corrections visibles, numéros des signalements) ne garde
+  que les lignes de sa déclinaison ; l'élève dans deux affectations de la même version ne voit sur
+  chaque copie que celles de l'affectation ouverte. Liens `[[exos:fiche#N]]`, couverture du
+  programme et `exercise-number/[N]` : numéros de la principale (Q21), un « 3+ » ne se cite pas.
 - **Édition : une seule liste** (`ExerciseList.svelte`, 2026-10-16) — la fiche telle qu'imprimée :
   toutes les sections dans leur ordre, **vides comprises** (on y dépose), chacune avec titre,
   instructions et nombre de corvées, puis « Sans section », toujours dernier et sans en-tête
@@ -335,7 +345,8 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   `student_can_report_worksheet_line`) ; sinon 404, comme un exercice absent.
 - Signalements (D6) : la liste du prof (`api/worksheets/[id]/reports`, `.../assignments/[id]/reports`),
   la page du signalement et la notification de l'élève citent le numéro de l'exercice **dans la
-  copie de l'élève** (`fetchCopyNumbering`, même calcul que la copie ; inconnu → aucun numéro dans
+  copie de l'élève** (`fetchCopyNumbering`, même calcul que la copie, « 3+ » dans une déclinaison :
+  `exercise_position` est un texte ; inconnu → aucun numéro dans
   la notification, « — » côté prof). La notification mène à
   `/dashboard/student/worksheets/<affectation>#exercice-<id>` : la fiche défile jusqu'à l'exercice
   et le met en évidence. La page du signalement offre « Voir la copie de <prénom> » (aperçu

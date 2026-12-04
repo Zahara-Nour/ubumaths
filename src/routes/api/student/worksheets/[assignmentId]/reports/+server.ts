@@ -113,7 +113,12 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		// redémarre à chaque section et ignore le mélange).
 		const numbering =
 			(reports ?? []).length > 0
-				? await fetchCopyNumbering(locals.supabase, assignment.worksheet_id, [assignmentId])
+				? await fetchCopyNumbering(
+						locals.supabase,
+						assignment.worksheet_id,
+						[assignmentId],
+						'student'
+					)
 				: null;
 
 		// Step 5: Transform to response format

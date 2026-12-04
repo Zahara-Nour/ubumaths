@@ -156,7 +156,7 @@
 					<div class="flex items-center gap-3">
 						<Dialog.Title class="flex items-center gap-3 text-xl font-semibold">
 							{lore.learning.exercise}
-							{currentIndex + 1}{#if exercise?.title}&nbsp;: <InlineMarkdown
+							{exercise?.display_label ?? currentIndex + 1}{#if exercise?.title}&nbsp;: <InlineMarkdown
 									content={exercise.title}
 								/>{/if}
 							{#if pointsLabel}
@@ -344,7 +344,7 @@
 				<div class="flex items-center gap-2">
 					<Dialog.Title class="flex items-center gap-2 text-lg font-semibold">
 						{lore.learning.exercise}
-						{currentIndex + 1}{#if exercise?.title}&nbsp;: <InlineMarkdown
+						{exercise?.display_label ?? currentIndex + 1}{#if exercise?.title}&nbsp;: <InlineMarkdown
 								content={exercise.title}
 							/>{/if}
 						{#if pointsLabel}
