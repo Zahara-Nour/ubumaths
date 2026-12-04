@@ -1652,6 +1652,8 @@ test('#2046 — les 4 exemples de section : orange translucide en clair et en so
 	await expect(cube.locator('text', { hasText: /^2 cm$/ })).toHaveCount(1);
 	await shootThemes(page, rendered(page, SECTION_TITLES[0]), '2046-section-pave', info);
 	await shootThemes(page, rendered(page, SECTION_TITLES[3]), '2046-section-boule', info);
+	// E93 : la distance à l'axe, renvoyée hors du cylindre quand l'ovale est trop plat
+	await shootThemes(page, rendered(page, SECTION_TITLES[2]), '2046-section-cylindre', info);
 });
 
 test('#2046 — pavé coupé : les noms des sommets (F, K…) et la cote ne touchent aucun trait', async ({

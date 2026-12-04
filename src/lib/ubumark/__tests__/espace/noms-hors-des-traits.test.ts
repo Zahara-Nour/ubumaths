@@ -72,4 +72,20 @@ describe('noms des sommets hors des traits', () => {
 		const scene = sceneOf('forme: pave 5 3 2', 'sommets: A B C D E F G H');
 		expect(namesOnStrokes(scene, 'A B C D E F G H')).toEqual([]);
 	});
+
+	// E93 : depuis V110, la distance à l'axe est posée en haut à gauche du centre de la
+	// base ; sur l'exemple de la page d'aide (rayon 2), elle touchait un trait
+	it.each([
+		['cylindre 2 5', 1],
+		['cylindre 4 5', 1],
+		['cylindre 3 4', 2]
+	])('E93 — %s coupé à %s cm de l’axe : la distance ne touche aucun trait', (forme, d) => {
+		const scene = sceneOf(`forme: ${forme}`, `section: parallele ${d}`, 'cotes: cm');
+		const cotes = scene.labels.filter((l) => l.text === `${d} cm`);
+		expect(cotes).toHaveLength(1);
+		const segments = scene.lines.flatMap((l) =>
+			l.points.slice(1).map((p, i): [Pt, Pt] => [l.points[i], p])
+		);
+		expect(segments.filter(([a, b]) => hits(a, b, labelBox(cotes[0])))).toEqual([]);
+	});
 });
