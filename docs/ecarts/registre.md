@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V203 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V205 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -440,3 +440,5 @@ Derniers numéros : V203 · L143 · M60 · C44 · D46 · T38 · E99
 - V201 · bug visible · registre (.variations) · « .variations x^x » : f'(x) = 0 n'est pas résolue (x^x(ln x + 1) = 0, attendu x = 1/e) ; l'étude garde dérivée et limites, sans extremum, et demande un intervalle pour des extremums approchés (vu en C10b-2, registre-reference, 2026-12-04) · preuve : à la main · à faire
 - V202 · bug visible · Atelier (lois) · « X = 5 » tapé après « .binomiale X 10 0,3 » est accepté sans rien dire, alors que la loi tapée sur une valeur déjà définie est refusée depuis #3642 (vu à la sonde du lot lois, 2026-12-04, pas de cas réel) · preuve : à la main · à faire
 - V203 · bug visible · pnpm math (lois) · « pnpm math » accepte une loi sur un nom déjà pris (« L = 1;2;3 » puis « .binomiale L 10 0,3 »), que l'Atelier refuse depuis #3642 (vu à la sonde du lot lois, 2026-12-04, pas de cas réel) · preuve : à la main · à faire
+- V204 · bug visible · registre (nombre dérivé) · avec g(x) = |x-2| (ou la partie entière), « g'(3) » répond « Dérivée g' sans définition : définis d'abord g, par exemple g(x) = x^2 », alors que g est définie : le moteur ne sait pas la dériver (« .diff abs(x-2) » refuse bien « la valeur absolue n'est pas dérivable en 0 ») ; dire ce refus-là, pas une définition manquante (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
+- V205 · bug visible · grapheur et registre (intégrale) · l'aire de la partie entière sur [0 ; 2,5] (elle vaut 2) est refusée des deux côtés : la vue Graphe dit « L'intégrale diverge ou n'est pas définie sur [0 ; 2.5] : la fonction a une singularité en x ≈ 1 » (un saut, pas une singularité), « .intégrer floor(x) de 0 à 2,5 » répond « Impossible d'intégrer cette expression » ; attendu 2, calculée par morceaux (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
