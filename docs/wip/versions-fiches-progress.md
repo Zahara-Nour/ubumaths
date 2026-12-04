@@ -7,9 +7,8 @@ _Mis à jour le 2026-12-04, après #3645._
 - **État** : 2b-1 en cours sur `feat/versions-fiches-2b1` (pas de PR) : garde de base Q19 (VF011)
   commitée, testée, preuve rouge faite. Reste : numéros « 3+ » et trous (TS, élève par fonction
   DEFINER), filtre par déclinaison côté prof, liens.
-- **Prochaine action** : numérotation à libellés, une fois Q27 tranchée.
-- **En attente de David** : **Q27** « 3+ » compté dans la fiche entière (un nom par exercice,
-  partout) ou dans chaque déclinaison ? Reco : fiche entière. Posée le 2026-12-04.
+- **Prochaine action** : numérotation à libellés (Q27 : « + » comptés dans chaque déclinaison).
+- **En attente de David** : rien.
 - **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
   `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
   ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
@@ -530,3 +529,7 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   déclinaison ? Exemple : 3 (principale), A (Autonomes seuls), B (Soutien seuls). Fiche entière :
   A = 3+, B = 3++ partout (Soutien voit 1, 2, 3, 3++). Par déclinaison : A = 3+ chez les
   Autonomes, B = 3+ chez Soutien (deux « 3+ » différents). Reco : fiche entière.
+- **Q27 tranchée** (David, 2026-12-04) : **dans chaque déclinaison** (reco écartée). A = 3+ chez
+  les Autonomes, B = 3+ chez Soutien ; un « + » suit le dernier exercice principal qui le précède
+  dans la fiche (présent ou non dans la déclinaison), et se compte parmi les exercices en plus de
+  CETTE déclinaison.
