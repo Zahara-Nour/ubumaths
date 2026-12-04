@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: réorganisé le 2026-12-04 (une liste, une commande) ; en cours : a-clore
+status: réorganisé le 2026-12-04 (une liste, une commande)
 ---
 
 # Écarts ouverts : la seule liste de travail
@@ -51,24 +51,24 @@ commande cherche.
 Ordre de prise : de haut en bas. « Pris par » : vide = libre ; `ecarts-<lot> (date)` = en cours ;
 `fait (#PR, date)` = fini.
 
-| Lot                      | Écarts                                                         | Pris par                    | Notes                                                                                                                                                                             |
-| ------------------------ | -------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lois`                   | V187, V191                                                     | fait (#3642, 2026-12-04)    | **À prendre en premier** (David, 2026-12-03) : `E(X)` tapé seul répond `EX`. Touche le code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.     |
-| `a-clore`                | V165, V166, V189, V190                                         | ecarts-a-clore (2026-12-04) | Sans décision. Dits corrigés par `registre-reference` (V165, V166 : étape C ; V189, V190 : #3635) mais jamais barrés : vérifier à la sonde de l'Atelier, puis clore.              |
-| `lois-2`                 | V202                                                           |                             | Atelier : `X = 5` après une loi sur `X` accepté sans rien dire (suite de #3642).                                                                                                  |
-| `variations`             | V200, V201                                                     |                             | `.variations` (minimum global sur une borne, `x^x`). Code de `.variations` que modifie `registre-reference` (C10b) : **attend la fin de C10b**.                                   |
-| `ecran-blocs`            | E93, E94, E99, D40                                             |                             | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
-| `questions-correction`   | E95, V137, L87, V156                                           |                             | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                             |
-| `atelier-suites`         | V161, V167, V176, V177                                         |                             | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                          |
-| `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97 |                             | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. Même remarque que ci-dessus. |
-| `messagerie-2`           | L128, L129, L130, L136                                         |                             | Relevés à la relecture du 2026-11-26, non revérifiés ; preuves à écrire.                                                                                                          |
-| `divers`                 | V140, L141, L142, L143, E98, T35                               |                             | Petits défauts sans zone commune (modales, cache, courriel de bienvenue, modération, carnet, purge). T35 : vérifier le code, puis question à David.                               |
-| `fiches-2`               | T38, L140                                                      |                             | Fiches PDF, relevés par `security-auditor` le 2026-11-28.                                                                                                                         |
-| `evaluations`            | D22, D23                                                       |                             | Tranchés le 2026-11-24 : bouton « Archiver » ; contrôle donné à un ou plusieurs élèves.                                                                                           |
-| `carnet-notifications-2` | D37, D38, D39                                                  |                             | Tranchés le 2026-11-24.                                                                                                                                                           |
-| `constructions-2`        | V139, D27, D28                                                 |                             | Moteur de géométrie ; agent `geometry-expert`. D27 : le triangle équilatéral d'abord.                                                                                             |
-| `contenu-prof`           | D41, D43                                                       |                             | Tranchés le 2026-11-24 : écran de rangement des exercices ; dictionnaire au prof.                                                                                                 |
-| `formatdate`             | M55                                                            |                             | `formatDate` recopiée 82 fois, touche tous les fichiers : **seul, en dernier**, quand aucun autre lot n'est en cours.                                                             |
+| Lot                      | Écarts                                                         | Pris par                   | Notes                                                                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lois`                   | V187, V191                                                     | fait (#3642, 2026-12-04)   | **À prendre en premier** (David, 2026-12-03) : `E(X)` tapé seul répond `EX`. Touche le code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.     |
+| `a-clore`                | V165, V166, V189, V190                                         | fait (sans PR, 2026-12-04) | V166, V189, V190 clos au registre (corrigés par #3600 et #3635, vérifiés à la sonde). V165 confié à `registre-reference` (C9).                                                    |
+| `lois-2`                 | V202                                                           |                            | Atelier : `X = 5` après une loi sur `X` accepté sans rien dire (suite de #3642).                                                                                                  |
+| `variations`             | V200, V201                                                     |                            | `.variations` (minimum global sur une borne, `x^x`). Code de `.variations` que modifie `registre-reference` (C10b) : **attend la fin de C10b**.                                   |
+| `ecran-blocs`            | E93, E94, E99, D40                                             |                            | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
+| `questions-correction`   | E95, V137, L87, V156                                           |                            | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                             |
+| `atelier-suites`         | V161, V167, V176, V177                                         |                            | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                          |
+| `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97 |                            | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. Même remarque que ci-dessus. |
+| `messagerie-2`           | L128, L129, L130, L136                                         |                            | Relevés à la relecture du 2026-11-26, non revérifiés ; preuves à écrire.                                                                                                          |
+| `divers`                 | V140, L141, L142, L143, E98, T35                               |                            | Petits défauts sans zone commune (modales, cache, courriel de bienvenue, modération, carnet, purge). T35 : vérifier le code, puis question à David.                               |
+| `fiches-2`               | T38, L140                                                      |                            | Fiches PDF, relevés par `security-auditor` le 2026-11-28.                                                                                                                         |
+| `evaluations`            | D22, D23                                                       |                            | Tranchés le 2026-11-24 : bouton « Archiver » ; contrôle donné à un ou plusieurs élèves.                                                                                           |
+| `carnet-notifications-2` | D37, D38, D39                                                  |                            | Tranchés le 2026-11-24.                                                                                                                                                           |
+| `constructions-2`        | V139, D27, D28                                                 |                            | Moteur de géométrie ; agent `geometry-expert`. D27 : le triangle équilatéral d'abord.                                                                                             |
+| `contenu-prof`           | D41, D43                                                       |                            | Tranchés le 2026-11-24 : écran de rangement des exercices ; dictionnaire au prof.                                                                                                 |
+| `formatdate`             | M55                                                            |                            | `formatDate` recopiée 82 fois, touche tous les fichiers : **seul, en dernier**, quand aucun autre lot n'est en cours.                                                             |
 
 ### Lots mathAST (un seul à la fois, dans cet ordre)
 
@@ -88,12 +88,13 @@ l'Atelier (`runInput`), jamais `pnpm math`. Agent `mathast-expert`, revue `code-
 
 ## Portés par un chantier
 
-| Écarts     | Chantier             | Où                                                    |
-| ---------- | -------------------- | ----------------------------------------------------- |
-| V194, V195 | `registre-reference` | PR C10b (questions du dessin : extremums, asymptotes) |
-| V196       | `registre-reference` | PR C10c (grille)                                      |
-| D30, V203  | `registre-reference` | l'étape D (`pnpm math` répond comme l'Atelier)        |
-| V188       | `calculatrice`       | K11b (réponse rangée de `.ajustement`)                |
+| Écarts     | Chantier             | Où                                                                                                                |
+| ---------- | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| V194, V195 | `registre-reference` | PR C10b (questions du dessin : extremums, asymptotes)                                                             |
+| V196       | `registre-reference` | PR C10c (grille)                                                                                                  |
+| D30, V203  | `registre-reference` | l'étape D (`pnpm math` répond comme l'Atelier)                                                                    |
+| V165       | `registre-reference` | C9 (retrait du sac : `a := 2` puis `f(3)` sans contexte ; l'Atelier, `pnpm math` et le contexte répondent déjà 6) |
+| V188       | `calculatrice`       | K11b (réponse rangée de `.ajustement`)                                                                            |
 
 Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 
