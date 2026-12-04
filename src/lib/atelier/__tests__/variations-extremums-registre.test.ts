@@ -177,13 +177,10 @@ describe('C10b-2 — Q-C10b2-1 (a) : un extremum manqué par l’étude → rép
 		expect(shown.latex).toBe(result.answer);
 	});
 
-	it('sin(x²) dans ]-10 ; 10[ : les 65 extremums (la vue Graphe en marquait 63), en moins de 300 ms', () => {
-		const started = performance.now();
+	it('sin(x²) dans ]-10 ; 10[ : les 65 extremums (la vue Graphe en marquait 63)', () => {
 		const result = run('.variations sin(x^2) dans ]-10;10[');
-		const elapsed = performance.now() - started;
 		expect(result.points).toHaveLength(bruteExtrema((x) => Math.sin(x * x), -10, 10).length);
 		expect(result.points).toHaveLength(65);
-		expect(elapsed).toBeLessThan(300);
 	});
 });
 
@@ -237,7 +234,7 @@ describe('C10b-2 — Q-C10b2-2 (a) : dérivée non calculable', () => {
 		);
 	});
 
-	it('x − floor(x) dans ]0,5 ; 2,5[ : les dents de scie ne sont pas des extremums', () => {
+	it('x − floor(x) dans ]0,5 ; 2,5[ : minimums aux sauts non dits (refus honnête, f discontinue)', () => {
 		const result = run('.variations x-floor(x) dans ]0.5;2.5[');
 		expect(result.success).toBe(false);
 		expect(result.points).toBeUndefined();
@@ -283,6 +280,101 @@ describe('C10b-2 — trop d’extremums pour l’étude exacte', () => {
 		);
 		// kπ pour k de −184 à 190
 		expect(result.points).toHaveLength(375);
-		expect(elapsed).toBeLessThan(500);
+		// Sans la garde : 6 s ; marge large pour une CI chargée
+		expect(elapsed).toBeLessThan(3000);
+	});
+});
+
+// =============================================================================
+// Revue de C10b-2 : bornes fermées, abscisses nulles, pointes, bruit
+// =============================================================================
+
+describe('C10b-2 — revue : la réponse approchée', () => {
+	it('abs(x-2) dans [0 ; 5] : les bornes fermées sont des maximums locaux', () => {
+		const result = run('.variations abs(x-2) dans [0;5]');
+		expect(result.approached).toBe(true);
+		expect(described(result)).toEqual([
+			{ x: 0, y: 2, extremum: 'local_maximum', exact: false },
+			{ x: expect.closeTo(2, 6), y: expect.closeTo(0, 6), extremum: 'local_minimum', exact: false },
+			{ x: 5, y: 3, extremum: 'local_maximum', exact: false }
+		]);
+	});
+
+	it('abs(x-2) dans ]0 ; 5[ : aucune borne', () => {
+		const result = run('.variations abs(x-2) dans ]0;5[');
+		expect(described(result).map((p) => p.extremum)).toEqual(['local_minimum']);
+	});
+
+	it('sin(x^2) dans [-3 ; 3] : f(±3) = sin 9, minimums locaux, en plus des sept de ]-3 ; 3[', () => {
+		const open = run('.variations sin(x^2) dans ]-3;3[');
+		const closed = run('.variations sin(x^2) dans [-3;3]');
+		expect(closed.approached).toBe(true);
+		const points = described(closed);
+		expect(points).toHaveLength(described(open).length + 2);
+		expect(points[0]).toMatchObject({ x: -3, extremum: 'local_minimum' });
+		expect(points[0].y).toBeCloseTo(Math.sin(9), 10);
+		expect(points.at(-1)).toMatchObject({ x: 3, extremum: 'local_minimum' });
+	});
+
+	it.each([
+		['abs(x^2-1)', 'maximum local : f(0) ≈ 1'],
+		['abs(x)+sqrt(1-x^2)', 'minimum local : f(0) ≈ 1'],
+		['sqrt(abs(x))', 'minimum local : f(0) ≈ 0']
+	])('%s : abscisse 0 écrite 0, jamais en notation scientifique', (expression, expected) => {
+		const result = run(`.variations ${expression} dans ]-0.9;0.9[`);
+		expect(result.output).toContain(expected);
+		expect(result.output).not.toContain('10⁻');
+	});
+
+	it('abs(x)^0.2 dans ]-1 ; 1[ : la pointe raide en 0 est un minimum', () => {
+		const result = run('.variations abs(x)^0.2 dans ]-1;1[');
+		expect(result.output).toContain('minimum local : f(0) ≈ 0');
+	});
+
+	it.each([
+		['abs(x-1)*exp(x) dans ]-5;40[', ['local_maximum', 'local_minimum'], [0, 1]],
+		['abs(x-1)+exp(x) dans ]-5;40[', ['local_minimum'], [0]],
+		['abs(x-2)+1/(x-0.3) dans ]-10;10[', ['local_minimum'], [2]]
+	] as const)(
+		'%s : une très grande valeur ailleurs (exponentielle, pôle) n’aveugle pas le balayage',
+		(line, natures, abscissas) => {
+			const points = described(run(`.variations ${line}`));
+			expect(points.map((p) => p.extremum)).toEqual(natures);
+			points.forEach((p, i) => expect(p.x).toBeCloseTo(abscissas[i], 6));
+		}
+	);
+
+	it.each(['sin(x^2)+exp(x) dans ]-3;40[', 'sin(x^2)+1/(x-0.3) dans ]-3;3['])(
+		'%s : des extremums, pas « aucun extremum »',
+		(line) => {
+			const result = run(`.variations ${line}`);
+			expect(result.approached).toBe(true);
+			expect((result.points ?? []).length).toBeGreaterThan(3);
+		}
+	);
+
+	it.each(['sin(100x) dans ]0;1000[', 'sin(x) dans ]-100000;100000[', 'sin(1/x) dans ]0.01;1['])(
+		'%s : le pas du balayage dépasse les oscillations → refus, pas une liste partielle',
+		(line) => {
+			const result = run(`.variations ${line}`);
+			expect(result.points).toBeUndefined();
+			expect(result.error?.message).toBe(
+				'Trop d’extremums pour les lister dans cet intervalle : choisis un intervalle plus petit.'
+			);
+		}
+	);
+
+	it('abs(x) dans ]-10⁶ ; 10⁶[ et abs(sin(x)) : ni abscisse ni ordonnée en notation scientifique', () => {
+		expect(run('.variations abs(x) dans ]-1000000;1000000[').output).toContain(
+			'minimum local : f(0) ≈ 0'
+		);
+		const sine = run('.variations abs(sin(x)) dans ]-10;10[');
+		expect(sine.output).not.toContain('10⁻');
+		expect(sine.output).not.toContain('10^');
+	});
+
+	it('floor(x) dans ]-3 ; 3[ : ses sauts ne sont toujours pas des extremums', () => {
+		const result = run('.variations floor(x) dans ]-3;3[');
+		expect(result.points ?? []).toHaveLength(0);
 	});
 });

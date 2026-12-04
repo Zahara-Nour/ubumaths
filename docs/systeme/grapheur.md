@@ -298,7 +298,8 @@ global), abscisse et ordonnée exactes quand l'étude les a (`exactX`, `exactY`,
 dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'est pas résolue
 (détail dans [mathast/README.md](mathast/README.md)) : sin(x²) a ses 65 extremums sur
 ]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
-exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant).
+exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage
+dépend de son pas (sin(100x) sur ]0 ; 1000[) : le registre refuse, et aucun extremum n'est marqué.
 
 `analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros et
 extremums viennent du registre (ci-dessus) ; sinon balayage numérique (`findRoots`,

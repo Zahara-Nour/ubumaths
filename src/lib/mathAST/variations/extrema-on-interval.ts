@@ -70,6 +70,8 @@ export type MissingStudy = 'derivative' | 'unresolved';
 export type ExtremaOnInterval =
 	/** L'étude fait foi : le balayage n'y ajoute rien, ou ne peut pas balayer. */
 	| { readonly status: 'study' }
+	/** Trop d'extremums pour les lister : le balayage dépend de son pas. */
+	| { readonly status: 'dense' }
 	| {
 			readonly status: 'approached';
 			readonly reason: ApproachReason;
@@ -85,12 +87,16 @@ interface SweptExtremum {
 	/** L'encadrement par les échantillons (le palier compris) */
 	readonly left: number;
 	readonly right: number;
+	/** `true` : sur une borne fermée (f(a) plus petite ou plus grande que ses voisines). */
+	readonly onBound?: true;
 }
 
 /** Un intervalle borné, ses bornes en nombres. */
 interface Bounds {
 	readonly lower: number;
 	readonly upper: number;
+	readonly lowerClosed: boolean;
+	readonly upperClosed: boolean;
 }
 
 // =============================================================================
@@ -104,7 +110,11 @@ interface Bounds {
  */
 const SWEEP_SAMPLES = 2000;
 
-/** Écart relatif à la plus grande |f| sous lequel deux échantillons sont égaux (bruit de calcul). */
+/**
+ * Écart relatif aux deux valeurs comparées sous lequel elles sont égales (bruit
+ * de calcul). Relatif à ELLES, pas à la plus grande |f| de l'intervalle : un
+ * échantillon près d'un pôle n'aveugle pas le balayage ailleurs.
+ */
 const NOISE_RELATIVE = 1e-11;
 
 /** Itérations de la section dorée : l'encadrement se réduit de 0,618 à chaque pas. */
@@ -120,6 +130,30 @@ const CONTINUITY_STEP = 1e-8;
  * un pôle ou un saut (`floor`) non.
  */
 const CONTINUITY_JUMP = 1e-3;
+
+/**
+ * Une pointe raide (|x|^0,2 en 0) dépasse le saut toléré au pas h, mais son
+ * saut diminue quand le pas diminue ; celui d'un pôle ou d'un saut non. Pas
+ * divisé par 100 : le saut doit au moins diminuer de moitié.
+ */
+const CONTINUITY_SHRINK = 100;
+
+/**
+ * Écart relatif à la largeur sous lequel une abscisse trouvée est ramenée à 0
+ * (la section dorée n'est précise qu'à ~1e-8 sur un extremum plat :
+ * `f(-7,4506 × 10⁻⁹) ≈ 1` pour |x² − 1|), si f(0) est au moins aussi extrême.
+ */
+const ZERO_SNAP_RELATIVE = 1e-6;
+
+/**
+ * Facteurs des balayages de contrôle, IRRATIONNELS : avec 2 et 4, sin(100x)
+ * sur ]0 ; 1000[ se replie en la même fausse oscillation à chaque pas (169
+ * extremums trois fois).
+ */
+const SWEEP_REFINEMENTS = [(1 + Math.sqrt(5)) / 2, 1 + Math.SQRT2] as const;
+
+/** Sous cette valeur absolue, une ordonnée approchée est un reste de calcul. */
+const RESIDUE = 1e-10;
 
 /**
  * Au-delà de ce nombre d'extremums trouvés par le balayage, l'étude exacte n'est
@@ -140,9 +174,9 @@ function boundedInterval(domain: Domain): Bounds | null {
 	if (domain.kind !== 'interval_set' || domain.intervals.length !== 1) return null;
 	const bounds = getDomainBounds(domain);
 	if (bounds === null || bounds.lower === null || bounds.upper === null) return null;
-	const { lower, upper } = bounds;
+	const { lower, upper, lowerInclusive, upperInclusive } = bounds;
 	if (!Number.isFinite(lower) || !Number.isFinite(upper) || !(lower < upper)) return null;
-	return { lower, upper };
+	return { lower, upper, lowerClosed: lowerInclusive, upperClosed: upperInclusive };
 }
 
 /** f en un point, `NaN` quand elle n'y a pas de valeur (ou lève). */
@@ -185,25 +219,86 @@ function goldenMinimum(g: (x: number) => number, a: number, b: number): number |
 	return (lo + hi) / 2;
 }
 
+/** Le bruit de calcul entre deux valeurs de f. */
+function noiseBetween(a: number, b: number): number {
+	return NOISE_RELATIVE * Math.max(1, Math.abs(a), Math.abs(b));
+}
+
+/**
+ * f continue en `x` du côté `side` (−1 à gauche, +1 à droite) : le saut entre
+ * f(x) et f(x ± h) est petit, ou diminue avec le pas (une pointe raide) ; un
+ * pôle, un saut de `floor` non.
+ */
+function continuousSide(f: (x: number) => number, x: number, y: number, side: -1 | 1): boolean {
+	const h = CONTINUITY_STEP * Math.max(1, Math.abs(x));
+	const near = f(x + side * h);
+	if (Number.isNaN(near)) return false;
+	const jump = Math.abs(near - y);
+	if (jump <= CONTINUITY_JUMP * Math.max(1, Math.abs(y))) return true;
+	const nearer = f(x + (side * h) / CONTINUITY_SHRINK);
+	return !Number.isNaN(nearer) && Math.abs(nearer - y) <= jump / 2;
+}
+
 /**
  * Un vrai extremum en `x` : f y est continue (ni pôle, ni saut) et ses deux
  * voisines sont du bon côté.
  */
-function isGenuineExtremum(
-	f: (x: number) => number,
-	x: number,
-	kind: 'min' | 'max',
-	noise: number
-): boolean {
+function isGenuineExtremum(f: (x: number) => number, x: number, kind: 'min' | 'max'): boolean {
 	const y = f(x);
+	if (Number.isNaN(y)) return false;
+	if (!continuousSide(f, x, y, -1) || !continuousSide(f, x, y, 1)) return false;
 	const h = CONTINUITY_STEP * Math.max(1, Math.abs(x));
 	const [left, right] = [f(x - h), f(x + h)];
-	if (Number.isNaN(y) || Number.isNaN(left) || Number.isNaN(right)) return false;
-	const jump = CONTINUITY_JUMP * Math.max(1, Math.abs(y));
-	if (Math.abs(left - y) > jump || Math.abs(right - y) > jump) return false;
+	const noise = noiseBetween(y, Math.max(Math.abs(left), Math.abs(right)));
 	return kind === 'min'
 		? left >= y - noise && right >= y - noise
 		: left <= y + noise && right <= y + noise;
+}
+
+/**
+ * L'abscisse ramenée à 0 quand elle en est à un bruit près et que f(0) est au
+ * moins aussi extrême (sinon gardée telle quelle).
+ */
+function snappedToZero(
+	f: (x: number) => number,
+	x: number,
+	kind: 'min' | 'max',
+	width: number,
+	left: number,
+	right: number
+): number {
+	if (x === 0 || Math.abs(x) > ZERO_SNAP_RELATIVE * Math.max(1, width)) return x;
+	if (!(left <= 0 && 0 <= right)) return x;
+	const [atZero, atX] = [f(0), f(x)];
+	if (Number.isNaN(atZero) || Number.isNaN(atX)) return x;
+	const noise = noiseBetween(atZero, atX);
+	return (kind === 'min' ? atZero <= atX + noise : atZero >= atX - noise) ? 0 : x;
+}
+
+/**
+ * L'extremum sur une borne FERMÉE : f y est continue (côté intérieur) et la
+ * première valeur différente en s'éloignant de la borne dit son sens (plus
+ * grande : minimum). `null` : un trou avant, ou f constante jusqu'au bout.
+ */
+function boundExtremum(
+	f: (x: number) => number,
+	xs: readonly number[],
+	ys: readonly number[],
+	fromStart: boolean
+): SweptExtremum | null {
+	const last = xs.length - 1;
+	const at = (k: number) => (fromStart ? k : last - k);
+	const [x, y] = [xs[at(0)], ys[at(0)]];
+	if (Number.isNaN(y) || !continuousSide(f, x, y, fromStart ? 1 : -1)) return null;
+	for (let k = 1; k <= last; k++) {
+		const other = ys[at(k)];
+		if (Number.isNaN(other)) return null;
+		if (Math.abs(other - y) <= noiseBetween(other, y)) continue;
+		const kind = other > y ? 'min' : 'max';
+		const [left, right] = fromStart ? [x, xs[at(k)]] : [xs[at(k)], x];
+		return { x, y: withoutResidue(y), kind, left, right, onBound: true };
+	}
+	return null;
 }
 
 /**
@@ -211,28 +306,30 @@ function isGenuineExtremum(
  * Les paliers (écarts sous le bruit de calcul) ne comptent pas : `floor(x)` n'a
  * aucun changement de sens, une racine plate en garde un seul.
  */
-function sweepExtrema(compiled: CompiledFn, variable: string, bounds: Bounds): SweptExtremum[] {
+function sweepExtrema(
+	compiled: CompiledFn,
+	variable: string,
+	bounds: Bounds,
+	samples: number
+): SweptExtremum[] {
 	const { lower, upper } = bounds;
-	const step = (upper - lower) / SWEEP_SAMPLES;
+	const step = (upper - lower) / samples;
 	const f = (x: number) => valueAt(compiled, variable, x);
 	const xs: number[] = [];
 	const ys: number[] = [];
-	let largest = 0;
-	for (let i = 0; i <= SWEEP_SAMPLES; i++) {
-		const x = lower + i * step;
-		const y = f(x);
+	for (let i = 0; i <= samples; i++) {
+		// La dernière abscisse est la borne elle-même (pas d'erreur d'arrondi)
+		const x = i === samples ? upper : lower + i * step;
 		xs.push(x);
-		ys.push(y);
-		if (!Number.isNaN(y)) largest = Math.max(largest, Math.abs(y));
+		ys.push(f(x));
 	}
-	const noise = NOISE_RELATIVE * Math.max(1, largest);
 	const gap = BOUND_RELATIVE_GAP * Math.max(1, upper - lower);
 
 	const found: SweptExtremum[] = [];
 	// Le dernier sens (+1 monte, −1 descend, 0 inconnu) et le début du palier en cours
 	let direction = 0;
 	let plateauStart = 0;
-	for (let i = 1; i <= SWEEP_SAMPLES; i++) {
+	for (let i = 1; i <= samples; i++) {
 		if (Number.isNaN(ys[i - 1]) || Number.isNaN(ys[i])) {
 			// Un trou (hors du domaine, un pôle) : le sens repart de zéro
 			direction = 0;
@@ -240,28 +337,66 @@ function sweepExtrema(compiled: CompiledFn, variable: string, bounds: Bounds): S
 			continue;
 		}
 		const difference = ys[i] - ys[i - 1];
-		const sense = Math.abs(difference) <= noise ? 0 : Math.sign(difference);
+		const sense =
+			Math.abs(difference) <= noiseBetween(ys[i], ys[i - 1]) ? 0 : Math.sign(difference);
 		if (sense === 0) continue;
 		if (direction !== 0 && sense !== direction && plateauStart >= 1) {
 			const kind = direction > 0 ? 'max' : 'min';
 			const left = xs[plateauStart - 1];
 			const right = xs[i];
 			const g = kind === 'min' ? f : (x: number) => -f(x);
-			const x = goldenMinimum(g, left, right);
+			const golden = goldenMinimum(g, left, right);
+			const x = golden === null ? null : snappedToZero(f, golden, kind, upper - lower, left, right);
 			if (
 				x !== null &&
 				x - lower > gap &&
 				upper - x > gap &&
-				isGenuineExtremum(f, x, kind, noise) &&
+				isGenuineExtremum(f, x, kind) &&
 				!found.some((e) => Math.abs(e.x - x) <= gap)
 			) {
-				found.push({ x, y: f(x), kind, left, right });
+				found.push({ x, y: withoutResidue(f(x)), kind, left, right });
 			}
 		}
 		direction = sense;
 		plateauStart = i;
 	}
-	return found;
+	const first = bounds.lowerClosed ? boundExtremum(f, xs, ys, true) : null;
+	const last = bounds.upperClosed ? boundExtremum(f, xs, ys, false) : null;
+	return [...(first ? [first] : []), ...found, ...(last ? [last] : [])];
+}
+
+/** Les extremums intérieurs (hors bornes fermées). */
+function interiorOf(swept: readonly SweptExtremum[]): SweptExtremum[] {
+	return swept.filter((found) => found.onBound !== true);
+}
+
+/**
+ * Le balayage, s'il ne dépend pas du pas : on le refait plus fin (pas divisé
+ * par 1,618, puis 2,414) jusqu'à ce que deux balayages successifs trouvent autant
+ * d'extremums intérieurs. Sinon `'dense'` : le pas est plus grand que les oscillations
+ * (sin(100x) sur ]0 ; 1000[ : 169 points au lieu de ~31 800), la liste serait
+ * partielle et présentée comme complète.
+ */
+function stableSweep(
+	compiled: CompiledFn,
+	variable: string,
+	bounds: Bounds
+): SweptExtremum[] | 'dense' {
+	let coarse = sweepExtrema(compiled, variable, bounds, SWEEP_SAMPLES);
+	for (const factor of SWEEP_REFINEMENTS) {
+		const fine = sweepExtrema(compiled, variable, bounds, Math.round(SWEEP_SAMPLES * factor));
+		if (interiorOf(fine).length === interiorOf(coarse).length) return fine;
+		coarse = fine;
+	}
+	return 'dense';
+}
+
+/**
+ * Une ordonnée approchée minuscule (|sin x| en kπ : 3,7 × 10⁻¹⁶) est un reste
+ * de calcul : 0.
+ */
+function withoutResidue(y: number): number {
+	return Math.abs(y) < RESIDUE ? 0 : y;
 }
 
 /** Le sens (min ou max) d'un extremum de l'étude. */
@@ -318,7 +453,10 @@ export function extremaOnInterval(
 	} catch {
 		return { status: 'study' };
 	}
-	const swept = sweepExtrema(compiled, variable, bounds);
+	const swept = stableSweep(compiled, variable, bounds);
+	if (swept === 'dense') return { status: 'dense' };
+	// Les bornes fermées : l'étude les juge elle-même quand elle fait foi
+	const interior = interiorOf(swept);
 
 	if (study === 'derivative' || study === 'unresolved') {
 		return { status: 'approached', reason: study, extrema: swept.map(fromSweep) };
@@ -334,12 +472,13 @@ export function extremaOnInterval(
 		x !== undefined && x >= found.left - step && x <= found.right + step;
 	const knownBy = (found: SweptExtremum) =>
 		study.extrema.find((e) => senseOf(e.type) === found.kind && inside(e.xApproximate, found));
-	if (swept.every((found) => knownBy(found) !== undefined)) return { status: 'study' };
+	if (interior.every((found) => knownBy(found) !== undefined)) return { status: 'study' };
 
 	// ⚠️ Un extremum manqué : l'étude ne fait plus foi (celle de sin(x²) sur
 	// ]-10 ; 10[ range même des maximums en minimums). Chaque extremum vient du
 	// balayage ; son écriture exacte, de l'étude quand elle en a un (ou un point
 	// critique exact) au même endroit. Tous locaux : « global » n'est plus garanti.
+	// Une borne fermée aussi (sin(x²) sur [-3 ; 3] : f(±3) = sin 9, minimums).
 	const extrema = swept.map((found): IntervalExtremum => {
 		const type = localOf(found.kind);
 		const known = knownBy(found);
@@ -368,20 +507,7 @@ export function extremaOnInterval(
 		}
 		return fromSweep(found);
 	});
-	// Les extremums de l'étude SUR une borne fermée (le balayage ne les voit pas)
-	const onBounds = study.extrema.filter(
-		(e) =>
-			e.xApproximate !== undefined &&
-			(Math.abs(e.xApproximate - bounds.lower) < step / 2 ||
-				Math.abs(e.xApproximate - bounds.upper) < step / 2)
-	);
-	return {
-		status: 'approached',
-		reason: 'missed',
-		extrema: [...extrema, ...onBounds.flatMap((e) => fromStudy(e, false) ?? [])].sort(
-			(a, b) => a.xValue - b.xValue
-		)
-	};
+	return { status: 'approached', reason: 'missed', extrema };
 }
 
 /**
@@ -401,8 +527,10 @@ export function crowdedExtrema(
 	} catch {
 		return null;
 	}
-	const swept = sweepExtrema(compiled, variable, bounds);
-	if (swept.length <= EXACT_STUDY_LIMIT) return null;
+	const first = sweepExtrema(compiled, variable, bounds, SWEEP_SAMPLES);
+	if (interiorOf(first).length <= EXACT_STUDY_LIMIT) return null;
+	const swept = stableSweep(compiled, variable, bounds);
+	if (swept === 'dense') return { status: 'dense' };
 	return { status: 'approached', reason: 'crowded', extrema: swept.map(fromSweep) };
 }
 
@@ -422,6 +550,7 @@ export function extremaBetween(
 	]);
 	const crowded = crowdedExtrema(expression, variable, domain);
 	if (crowded !== null && crowded.status === 'approached') return [...crowded.extrema];
+	if (crowded !== null && crowded.status === 'dense') return [];
 	let study: VariationResult | MissingStudy;
 	try {
 		study = computeVariations(expression, { variable, domain });
@@ -430,6 +559,7 @@ export function extremaBetween(
 	}
 	const answer = extremaOnInterval(expression, variable, domain, study);
 	if (answer.status === 'approached') return [...answer.extrema];
+	if (answer.status === 'dense') return [];
 	if (typeof study === 'string') return [];
 	return study.extrema.flatMap((e) => fromStudy(e, true) ?? []);
 }

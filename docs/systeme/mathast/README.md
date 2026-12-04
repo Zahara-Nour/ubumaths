@@ -2087,8 +2087,17 @@ Doublons qui restent, chacun pour un autre besoin :
   au-delà de 40 extremums trouvés par le balayage, l'étude exacte n'est pas lancée
   (`crowdedExtrema`, « Trop d’extremums pour une étude exacte ; … ») : elle coûte ~16 ms par
   extremum, et la vue Graphe pose la question à chaque fenêtre. `extremaBetween` est la même
-  méthode pour le DSL de géométrie (`extrema(f)`). Limite : un extremum plus étroit qu'un pas
-  (1/2 000 de l'intervalle) peut échapper au balayage.
+  méthode pour le DSL de géométrie (`extrema(f)`). Le bruit de calcul est relatif aux deux valeurs
+  comparées (une exponentielle ou un pôle ailleurs n'aveugle pas le balayage) ; une pointe raide
+  (|x|^0,2) passe le contrôle de continuité, son saut diminuant avec le pas. Une **borne fermée**
+  est un extremum local quand f y est continue et la première valeur différente plus grande ou
+  plus petite (`abs(x-2) dans [0 ; 5]` : maximums f(0) et f(5)) ; l'étude la juge elle-même
+  quand elle fait foi. Une abscisse à un bruit de 0 est ramenée à 0 si f(0) est au moins aussi
+  extrême, une ordonnée sous 10⁻¹⁰ vaut 0 (jamais `f(-7,45 × 10⁻⁹)`). **Repliement** : le balayage
+  est refait avec un pas divisé par 1,618 puis 2,414 (facteurs irrationnels) ; s'il ne trouve
+  jamais deux fois de suite autant d'extremums, refus « Trop d’extremums pour les lister dans cet
+  intervalle » (`status: 'dense'`, sin(100x) sur ]0 ; 1000[), et aucun point. Limite : un
+  extremum plus étroit qu'un pas (1/2 000 de l'intervalle) peut échapper au balayage.
 - **Ordonnée réduite (PR C10b-2)** — `normalize.ts` découpe `b^{p/q}` (b rationnel > 0, q ≥ 3,
   |p| > q) en `b^k · ᵠ√(b^r)` (`splitRationalBaseRoot`, le cas `√5³ = 5√5` étendu), rationalise
   `ⁿ√(u/v) = ⁿ√(u·vⁿ⁻¹)/v` (`rationalizeNthRootOfFraction`, comme `√(1/5) = √5/5`), et réduit

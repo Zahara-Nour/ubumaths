@@ -6,16 +6,15 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, pendant C10b-2 (codée, commit b3882e003a, revue Opus en cours)._
+_Mis à jour le 2026-12-04, pendant C10b-2 (revue Opus appliquée, PR à ouvrir)._
 
-- **C10b-2 codée** (section « PR C10b-2 — fait » en fin de journal) : V198 inscrit sur `main`
-  (`sin(x²)` sans intervalle). Tests verts, `check:incremental` 0, docs à jour, vu à l'écran.
-- **Prochaine action** : RELANCER la revue `code-reviewer` Opus (lancée avant un `/clear`, son
-  rapport est perdu ; diff `origin/main...HEAD -- src`), l'appliquer, pousser, ouvrir la PR, la
-  merger CI verte ; dire à David « Changé sans demande » et l'écart à Q-C10b2-3 (sans intervalle,
-  f'(x) = 0 non résolue : réponse gardée + phrase, pas de refus, à cause de `x^x`) ; prévenir
-  « calc » (champs `points[].extremum`, `approached`). Puis C10b-3 (tangente, intégrale),
-  C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **C10b-2 codée et revue** (sections « PR C10b-2 — fait » et « PR C10b-2 — revue » en fin de
+  journal) : deux revues Opus, correctifs commités (bornes fermées, bruit local, pointes, 0,
+  repliement → refus `dense`). Tests verts (18 899), `check:incremental` 0, docs à jour.
+- **Prochaine action** : ouvrir la PR, la merger CI verte ; dire à David « Changé sans demande »,
+  l'écart à Q-C10b2-3, la liste « Vus, non touchés » de la revue ; prévenir « calc » (champs
+  `points[].extremum`, `approached`, refus « Trop d’extremums pour les lister »). Puis C10b-3
+  (tangente, intégrale), C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-2`, `feat/registre-reference-c10b-2`.
 
 - **Bloc précédent (C10b-2, questions tranchées)** : trois (a) — NE PAS reposer.
@@ -6287,3 +6286,34 @@ extremums marqués par la vue Graphe.
   lit sin en degrés (`extrema` de `courbe("y = sin(x^2)")` : 3 points, juste en degrés).
 - Vérifié à l'écran (`pnpm voir --chrome --ordi`, 0 erreur) : |x − 2| minimum marqué en 2,
   x³ − 3x maximum et minimum, sin(x²) sans marque (plafond de 12, inchangé).
+
+### PR C10b-2 — revue (2026-12-04)
+
+Deux revues `code-reviewer` Opus (une relancée après un `/clear`, l'autre en double), mêmes
+constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command.ts`) :
+
+- Bornes FERMÉES absentes de la réponse approchée (`abs(x-2) dans [0 ; 5]` : maximums f(0), f(5)
+  manquaient ; `sin(x²) dans [-3 ; 3]` : f(±3) = sin 9) → `boundExtremum`.
+- Bruit relatif à la plus grande |f| de l'intervalle : balayage aveugle (`abs(x-1)*exp(x) dans
+]-5 ; 40[`, `abs(x-2)+1/(x-0,3)` : « aucun extremum ») → bruit relatif aux deux valeurs.
+- Pointe raide refusée par le contrôle de continuité (`abs(x)^0.2`) → saut qui diminue avec le pas.
+- Abscisse / ordonnée en notation scientifique (`f(-7,4506 × 10⁻⁹) ≈ 1`) → ramenées à 0.
+- **Repliement** : pas plus grand que les oscillations, liste partielle donnée pour complète
+  (`sin(100x) dans ]0 ; 1000[` : 169 points au lieu de ~31 800) → balayage refait (pas ÷ 1,618
+  puis ÷ 2,414 ; avec 2 et 4 la même fausse oscillation revenait) ; instable → refus « Trop
+  d’extremums pour les lister dans cet intervalle : choisis un intervalle plus petit. », aucun
+  point (nouveau, **changé sans demande, à dire à David**).
+- Repli mort `?? 'max'` (vue Graphe), durées testées à 300 ms (retirée) et 500 ms (3 s).
+
+**Vus, non touchés, à dire à David** :
+
+- `abs(x-1) + 10¹²` : aucun extremum (pas sous la précision des flottants à cette taille).
+- palier `|x+1| + |x-1|` : un seul minimum dit en −1 ; `x − floor(x)` : minimums aux sauts non
+  dits (test renommé « refus honnête »).
+- `x³ − 3x dans [-2 ; 3]` : f(−2) = −2 pas dit minimum global (étude, antérieur).
+- `tan(x) dans ]-1000 ; 1000[` : 1,3 s (étude du domaine sur 636 pôles ; la vue Graphe en
+  dézoom fort ; résultat en cache par ligne).
+- Équivalence : `∛(1/2)` réduit en `∛4/2` mais `1/∛2`, `2^(-1/3)` non : `∛(1/2) ≡ 1/∛2` répond
+  faux (pas comparé à `main`, sonde bloquée) — à vérifier, écart probable.
+- `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
+  reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).

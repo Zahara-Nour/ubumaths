@@ -108,6 +108,13 @@ export function intervalHintMessage(typed: string, variable: string | null): str
 	return `Pour des extremums approchés, donne un intervalle, comme ${exampleLine(typed, variable)}.`;
 }
 
+/**
+ * Le balayage dépend de son pas (sin(100x) sur ]0 ; 1000[) : une liste serait
+ * partielle, présentée comme complète.
+ */
+export const DENSE_MESSAGE =
+	'Trop d’extremums pour les lister dans cet intervalle : choisis un intervalle plus petit.';
+
 /** Le balayage n'a trouvé aucun extremum, et l'étude n'a pas conclu. */
 export function nothingFoundMessage(missing: MissingStudy): string {
 	return `${MISSING_STUDY[missing]}, et je n’ai trouvé aucun extremum dans cet intervalle.`;
@@ -296,6 +303,7 @@ export class VariationsCommand extends BaseCommand {
 		if (crowded !== null && crowded.status === 'approached') {
 			return this.approached(crowded.reason, crowded.extrema, 'derivative');
 		}
+		if (crowded !== null && crowded.status === 'dense') return this.dense();
 		try {
 			// Compute variations
 			const result = computeVariations(analyzed, {
@@ -313,6 +321,7 @@ export class VariationsCommand extends BaseCommand {
 				if (checked.status === 'approached') {
 					return this.approached(checked.reason, checked.extrema, 'unresolved');
 				}
+				if (checked.status === 'dense') return this.dense();
 			}
 			// Les extremums de l'étude, rangés en points (PR C10b-2)
 			const points =
@@ -464,6 +473,15 @@ export class VariationsCommand extends BaseCommand {
 		};
 	}
 
+	/** Trop d'extremums pour les lister : le refus qui demande un intervalle plus petit. */
+	private dense(): CommandResult {
+		return {
+			success: false,
+			output: '',
+			error: { code: 'VARIATIONS_UNSUPPORTED', message: DENSE_MESSAGE }
+		};
+	}
+
 	/** Le refus qui demande un intervalle (Q-C10b2-2 (a)). */
 	private withoutInterval(
 		missing: MissingStudy,
@@ -488,6 +506,7 @@ export class VariationsCommand extends BaseCommand {
 	): CommandResult {
 		if (domain === null) return this.withoutInterval('derivative', typed);
 		const checked = extremaOnInterval(analyzed, variable, domain, 'derivative');
+		if (checked.status === 'dense') return this.dense();
 		// Pas UN intervalle borné (`dans [0 ; +∞[`, une réunion) : rien à balayer
 		if (checked.status !== 'approached') return this.withoutInterval('derivative', typed);
 		return this.approached(checked.reason, checked.extrema, 'derivative');

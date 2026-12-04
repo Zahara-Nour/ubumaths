@@ -1389,17 +1389,21 @@ export function analyzeFunction(
 
 		// Les extremums aussi (PR C10b-2) : `.variations f dans ]xMin ; xMax[`,
 		// l'étude contrôlée par le balayage, repliée quand la dérivée manque
-		extrema = extremaPoints(ast.expression, viewport)
-			.filter((point) => point.y >= viewport.yMin && point.y <= viewport.yMax)
-			.map((point) => ({
-				x: point.x,
-				y: point.y,
-				type: point.extremum ?? 'max',
-				functionId,
-				confidence: point.exactX ? 1.0 : 0.9,
-				...(point.exactX ? { exactX: point.exactX } : {}),
-				...(point.exactY ? { exactY: point.exactY } : {})
-			}));
+		extrema = extremaPoints(ast.expression, viewport).flatMap((point) => {
+			const type = point.extremum;
+			if (type === undefined || point.y < viewport.yMin || point.y > viewport.yMax) return [];
+			return [
+				{
+					x: point.x,
+					y: point.y,
+					type,
+					functionId,
+					confidence: point.exactX ? 1.0 : 0.9,
+					...(point.exactX ? { exactX: point.exactX } : {}),
+					...(point.exactY ? { exactY: point.exactY } : {})
+				}
+			];
+		});
 	} else {
 		roots = findRoots(evaluator, viewport, functionId);
 		extrema = findExtrema(evaluator, viewport, functionId);
