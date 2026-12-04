@@ -6,19 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, phase 0 de C10b-4 (asymptotes)._
+_Mis à jour le 2026-12-04, PR C10b-4 ouverte (asymptotes)._
 
-- **État** : sonde de C10b-4 faite, questions écrites (section « PR C10b-4 — asymptotes : sonde
-  et questions ») ; rien n'est codé.
-- **Prochaine action** : après la réponse de David, C10b-4 (`.asymptotes`, vue Graphe, code mort
-  d'`analysis.ts`), puis C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 :
-  singularités intégrables refusées par `numericIntegrand` (à placer).
-- **En attente de David** : rien (Q-C10b4-1 à 3 tranchées : les trois (a)).
+- **État** : C10b-4 codée, revue Opus corrigée (section « PR C10b-4 — fait ») ; PR ouverte,
+  CI suivie par `pr:merger`.
+- **Prochaine action** : après le merge, C10c (la grille), puis C8c, C9. V188 : K11b. V208,
+  V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
+- **En attente de David** : rien.
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-4`,
-  `feat/registre-reference-c10b-4`.
+  `feat/registre-reference-c10b-4` (retirés par `pr:merger` au merge).
 
 - **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
   numérique en Gauss-Kronrod).
@@ -6577,3 +6576,37 @@ Q-C10b4-1 (a) limite non calculée → asymptote APPROCHÉE, dite comme telle, s
 `mathAST` ; écart à inscrire pour le moteur de limites. Q-C10b4-2 (a) tan sans intervalle →
 famille exacte `x = π/2 + kπ, k ∈ ℤ`, liste avec `dans`. Q-C10b4-3 (a) une phrase par
 asymptote, genre et côté (exemples de N1).
+
+### PR C10b-4 — fait (2026-12-04)
+
+- **`.asymptotes f [dans I]`** (agent `mathast-expert`) : `mathAST/analysis/asymptotes.ts`
+  (`asymptotesOf`), `cli/commands/asymptotes.command.ts` (alias `asymptote`) ; une phrase par
+  asymptote, genre et côté (Q-C10b4-3) ; fraction rationnelle → division euclidienne ; sinon L,
+  m, p par les limites (`safeLimit` / `knownValue` exportés de `limit-answer.ts`) ; verticales :
+  `getAllDiscontinuities` + bornes du domaine ; famille `x = π/2 + kπ` sans intervalle, liste
+  avec (Q-C10b4-2) ; limite non conclue → asymptote APPROCHÉE (Q-C10b4-1) ; champ rangé
+  `asymptotes` (`AnswerAsymptote`) ; carte de l'Atelier en LaTeX comme `.tangente`.
+- **Sondage descendu** dans `mathAST/analysis/asymptotes-numeric.ts` ; `find*Asymptotes`
+  d'`analysis.ts` en sont des enveloppes (chemin sans AST). **V195 (moitié asymptote) réglé** :
+  `differsFromPolynomial` refuse une courbe qui rejoint sa droite d'un coup (|x − 2|).
+- **Vue Graphe** : `.asymptotes <f> dans ]xMin ; xMax[` (`asymptotesLine`, `registryAsymptotes`,
+  `asymptotesFromRegistry`) ; étiquettes verticales exactes (`x = \dfrac{\pi}{2}`, `x = √2`) ;
+  `asymptotes-exactes.ts` retiré ; ligne non relue (`PARSE_ERROR`, fonction par morceaux) →
+  sondage d'avant (pas un refus).
+- **Revue `code-reviewer` Opus** : 4 importants (abscisse approchée dite exacte pour
+  1/(x³ − 2) ; `ln(x) dans ]0;+∞[` sans verticale ; fonction par morceaux sans asymptote dans
+  la vue Graphe ; ln(1 + eˣ) sans y = x en +∞), 3 mineurs (texte « y = -1/2x » ambigu,
+  commentaires en anglais, raccord C¹ par morceaux) : tous corrigés sauf le raccord C¹
+  (exotique, comme sur `main`), tests rouges d'abord.
+- **Changé sans demande, à dire à David** : étiquette verticale exacte au lieu de l'arrondi
+  (`x = 7 + e`, `x = ∛2`, et `x = 3/10` pour un paramètre lié à 0,3) ; ordre des asymptotes
+  d'un même genre : −∞ avant +∞ ; `1/(x^3+x+1)` : verticale « (approchée) : x ≈ -0,6823 »
+  (Cardan refusé) ; un intervalle ouvert garde une verticale posée sur sa borne.
+- **Vus, non touchés** : étiquette d'une horizontale APPROCHÉE écrite « y = 1,571 » (pas ≈),
+  comme avant ; texte brut `cbrt(2)` (le LaTeX ∛2 est montré) ; `0,5x` gardé décimal alors
+  qu'une fraction rationnelle écrit `x/2`. Écart **V212** inscrit sur `main` (limites que le
+  moteur ne conclut pas : arctan, sigmoïde en +∞, x e^(1/x) − x, ln(1 + eˣ) − x…).
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, `/grapheur?f=…`, 0 erreur) : (2x+1)/(x−1),
+  tan x, |x − 2| (plus de fausse oblique), arctan ; carte de l'Atelier vérifiée par `runInput`
+  (Claude dans Chrome déconnecté). Tests : 37 073 serveur, 114 client du grapheur ;
+  `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
