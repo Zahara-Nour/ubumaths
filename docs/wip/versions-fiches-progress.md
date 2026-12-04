@@ -5,11 +5,9 @@
 _Mis à jour le 2026-12-04, PR de correctifs en cours (avant ouverture)._
 
 - **État** : 1a, 1b, 1c, 2a mergées et migrées en prod, rien de livré (`deploy:prod` sur demande
-  de David). PR de correctifs (F1 + verrou VF004/VF006) codée, testée (94/94 et 601/601, preuve
-  rouge 6/7), doc système à jour ; **PR pas encore ouverte**, revues `code-reviewer` +
-  `security-auditor` lancées, résultats non lus (§ « Journal des correctifs »).
-- **Prochaine action** : relancer les deux revues si leurs résultats sont perdus, corriger, pousser,
-  ouvrir la PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4
+  de David). PR de correctifs (F1 + verrou VF004/VF006) codée, revue (code + sécurité, sans
+  bloquant, findings corrigés), testée (693/693) ; § « Journal des correctifs ».
+- **Prochaine action** : si la PR n'est pas ouverte, pousser et l'ouvrir ; `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `db:migrate` (4
   conditions réunies si la revue sécurité est sans bloquant). Ensuite : plan de la 2b (garde de base
   figeant les exclusions d'une version prête en tête).
 - **En attente de David** : rien.
@@ -459,7 +457,9 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
 
 - Worktree `ubumaths-wt-versions-fiches-correctifs`, branche `fix/versions-fiches-correctifs`.
 - Migration `20261204101645_versions_fiche_correctifs` : **F1** (policy INSERT des signalements +
-  `student_has_worksheet_line_access`) ; **course 1c** fermée par un verrou consultatif commun
+  `student_can_report_worksheet_line(affectation, ligne)`, prédicat DEFINER : version ET déclinaison
+  de l'affectation CITÉE ; d'abord `student_has_worksheet_line_access`, qui acceptait une ligne
+  lisible par une autre affectation : relevé par les deux revues, corrigé, preuve rouge faite) ; **course 1c** fermée par un verrou consultatif commun
   (`pg_advisory_xact_lock`, clé `worksheet_version_status:<fiche>`) dans VF004 et VF006. Verrou
   consultatif plutôt que de ligne : VF006 est invoker, un `for update` sur `worksheets` passerait
   par la RLS de modification de l'appelant (fiche non modifiable → pas verrouillée, sans erreur).
@@ -469,3 +469,6 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   garde-fou des rollbacks refuse une ligne `-- end;` (contrôle de transaction) → `-- end $$;`.
 - Suites `versions-fiche-*` + signalements : 94/94 ; 7 autres suites qui touchent les signalements :
   601/601.
+- Revues. Code : aucun bug ; test de course renforcé (la seconde écriture attend le verrou,
+  `pg_stat_activity`). Sécurité : aucun bloquant ; F1 relié à l'affectation citée (ci-dessus), route
+  du signalement : refus RLS → 404. Suites concernées + garde DEFINER : 693/693.

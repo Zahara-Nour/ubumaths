@@ -213,6 +213,11 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			.select('id, worksheet_exercise_id, description, status, response, created_at, updated_at')
 			.single();
 
+		// Refus de la RLS : la ligne n'est pas dans la déclinaison de CETTE affectation (elle
+		// n'était lisible que par une autre affectation de l'élève)
+		if (insertError?.code === '42501') {
+			throw error(404, 'Exercice non trouve dans ce devoir');
+		}
 		if (insertError) {
 			logger.error('[API] Error inserting error report:', insertError);
 			throw error(500, 'Erreur lors de la creation du signalement');

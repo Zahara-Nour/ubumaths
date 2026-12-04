@@ -524,8 +524,9 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   L'élève visé lit celui de sa propre affectation, jamais celui d'un autre groupe (test :
   `tests/integration/worksheet-assignment-guidance-level.test.ts`).
 - `worksheet_error_reports` (signalement d'un élève sur un exercice de fiche) : l'élève le crée en
-  attente, seulement sur une ligne qu'il peut lire (`student_has_worksheet_line_access` : sa version,
-  sa déclinaison ; `20261204101645`, test `tests/integration/versions-fiche-correctifs.test.ts`), et n'en change que la description (pas d'affectation, d'exercice ni d'auteur) ; `status`, `reviewed_by`, `reviewed_at` et `response` sont
+  attente, seulement sur une ligne de la version et de la déclinaison de l'affectation citée
+  (`student_can_report_worksheet_line`, SECURITY DEFINER ; lisible par une autre de ses affectations
+  ne suffit pas ; `20261204101645`, test `tests/integration/versions-fiche-correctifs.test.ts`), et n'en change que la description (pas d'affectation, d'exercice ni d'auteur) ; `status`, `reviewed_by`, `reviewed_at` et `response` sont
   au prof et à l'admin (déclencheur `guard_worksheet_error_report_teacher_fields`,
   `20261016101700`, test `tests/integration/signalement-fiche-champs-du-prof.test.ts`).
 - `worksheet_exercises.exercise_version_id` (ADR 0044, `20261125163605`) : la version de

@@ -7,9 +7,10 @@
  * Ce que le test prouve :
  * 1. Reprise : le rollback écrit en commentaire remet la policy et les deux gardes d'avant ; la
  *    migration rejouée les corrige.
- * 2. F1 : un élève ne crée un signalement, même par PostgREST direct, que sur une ligne qu'il peut
- *    lire (sa version, sa déclinaison) ; sur sa ligne, il le peut toujours ; ses signalements
- *    existants restent lisibles.
+ * 2. F1 : un élève ne crée un signalement, même par PostgREST direct, que sur une ligne de la
+ *    version et de la déclinaison de l'affectation citée (lisible par une autre de ses affectations
+ *    ne suffit pas) ; sur sa ligne, il le peut toujours ; ses signalements existants restent
+ *    lisibles.
  * 3. Course 1c : « Passer à la v2 » et « repasser la v2 en préparation » écrits en même temps ne
  *    laissent jamais une affectation sur une version en préparation, dans un ordre comme dans
  *    l'autre (VF004 ou VF006 refuse la seconde).
@@ -40,6 +41,7 @@ interface Fiche {
 	id: string;
 	v1: string;
 	principale: string;
+	autonomes: string;
 	ligneA: string;
 	ligneB: string;
 	affectation: string;
@@ -117,9 +119,9 @@ async function nouvelleFiche(): Promise<Fiche> {
 		'select id from public.worksheet_tracks where worksheet_id = $1 and is_main',
 		[fiche.id]
 	);
-	await sql(
+	const autonomes = await un<{ id: string }>(
 		`insert into public.worksheet_tracks (worksheet_id, name, position)
-		 values ($1, 'Autonomes', 1)`,
+		 values ($1, 'Autonomes', 1) returning id`,
 		[fiche.id]
 	);
 	const section = await un<{ id: string }>(
@@ -155,6 +157,7 @@ async function nouvelleFiche(): Promise<Fiche> {
 		id: fiche.id,
 		v1: v1.id,
 		principale: principale.id,
+		autonomes: autonomes.id,
 		ligneA,
 		ligneB,
 		affectation: affectation.id
@@ -291,13 +294,13 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 		try {
 			await pg.query(extractRollback(MIGRATION));
 			expect((await un<{ with_check: string }>(policy)).with_check).not.toContain(
-				'student_has_worksheet_line_access'
+				'student_can_report_worksheet_line'
 			);
 			expect((await un<{ n: number }>(verrous)).n).toBe(0);
 
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
 			expect((await un<{ with_check: string }>(policy)).with_check).toContain(
-				'student_has_worksheet_line_access'
+				'student_can_report_worksheet_line'
 			);
 			expect((await un<{ n: number }>(verrous)).n).toBe(2);
 		} finally {
@@ -315,6 +318,22 @@ describe('F1 : un élève ne signale qu’une ligne qu’il peut lire', () => {
 		const fiche = await nouvelleFiche();
 		expect(await signaler(fiche.affectation, fiche.ligneA)).toBe('accepté');
 		expect(await signaler(fiche.affectation, fiche.ligneB)).toBe('42501');
+	});
+
+	it('ligne lisible par une AUTRE de ses affectations : refusée dans celle-ci, acceptée dans l’autre', async () => {
+		const fiche = await nouvelleFiche();
+		// Seconde affectation, même version, sur les « Autonomes » : la ligne B (« 3+ ») y est
+		const autre = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, worksheet_track_id, created_by, status)
+			 values ($1, $2, $3, 'active') returning id`,
+			[fiche.id, fiche.autonomes, profId]
+		);
+		await sql(
+			'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
+			[autre.id, classeId]
+		);
+		expect(await signaler(fiche.affectation, fiche.ligneB)).toBe('42501');
+		expect(await signaler(autre.id, fiche.ligneB)).toBe('accepté');
 	});
 
 	it('ligne d’une autre version de la fiche que celle de son affectation : refusé', async () => {

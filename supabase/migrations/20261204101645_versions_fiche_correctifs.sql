@@ -8,9 +8,11 @@
 --    signalements ne vérifiait que l'affectation (`can_access_assignment`) : un élève qui connaît
 --    l'UUID d'une ligne réservée à une autre déclinaison (ou d'une autre version) y posait un
 --    signalement, puis lisait sa position par `get_my_error_reports` (aucun contenu). La policy
---    exige désormais aussi que la ligne lui soit lisible (`student_has_worksheet_line_access`, la
---    règle de lecture des lignes depuis la 2a). La route passait déjà par la RLS de lecture des
---    lignes : seul le PostgREST direct change.
+--    exige désormais que la ligne soit dans la version ET la déclinaison de l'affectation citée
+--    (`student_can_report_worksheet_line`, prédicat SECURITY DEFINER : l'élève ne lit pas les
+--    exclusions). Une ligne lisible par une AUTRE de ses affectations ne suffit pas (revues du
+--    2026-12-04) : le prof recevrait un signalement rattaché à une affectation qui n'a pas cet
+--    exercice.
 -- 2. Course « Passer à la v2 » contre « repasser en préparation » (1c, deux onglets du même
 --    auteur) : VF006 voyait la v2 prête, VF004 ne voyait pas encore l'affectation, les deux
 --    passaient et l'affectation désignait une version en préparation. Les deux gardes prennent le
@@ -24,7 +26,7 @@
 -- fiche). Les signalements existants restent intacts (la policy ne vise que les créations).
 -- Accès gagné : aucun.
 --
--- Additive (une policy remplacée, deux fonctions remplacées ; aucune donnée touchée).
+-- Additive (une fonction ajoutée, une policy et deux fonctions remplacées ; aucune donnée touchée).
 --
 -- Tests : tests/integration/versions-fiche-correctifs.test.ts (rollback ci-dessous joué, preuve
 -- rouge sans la migration).
@@ -34,6 +36,7 @@
 -- create policy "Students can create error reports" on public.worksheet_error_reports
 -- 	for insert to authenticated
 -- 	with check (auth.uid() = student_id and public.can_access_assignment(assignment_id));
+-- drop function public.student_can_report_worksheet_line(uuid, uuid);
 -- create or replace function public.worksheet_version_guard_update()
 -- returns trigger
 -- language plpgsql
@@ -85,14 +88,41 @@
 -- 1. F1 : UN ÉLÈVE NE SIGNALE QU'UNE LIGNE QU'IL PEUT LIRE
 -- ============================================================================
 
+-- Une ligne est signalable par l'élève dans une affectation : l'affectation lui parvient, désigne
+-- la version de la ligne, et la déclinaison de l'affectation ne l'exclut pas. Rend un booléen,
+-- jamais une donnée ; faux pour tout autre appelant (garde par student_reaches_worksheet_assignment).
+create function public.student_can_report_worksheet_line(p_assignment_id uuid, p_line_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+	select exists (
+		select 1
+		from worksheet_assignments wa
+		join worksheet_exercises we on we.worksheet_version_id = wa.worksheet_version_id
+		where wa.id = p_assignment_id
+			and we.id = p_line_id
+			and not exists (
+				select 1 from worksheet_exercise_track_exclusions x
+				where x.worksheet_exercise_id = we.id and x.track_id = wa.worksheet_track_id
+			)
+			and public.student_reaches_worksheet_assignment(wa.id)
+	);
+$$;
+
+revoke all on function public.student_can_report_worksheet_line(uuid, uuid) from public, anon;
+grant execute on function public.student_can_report_worksheet_line(uuid, uuid) to authenticated, service_role;
+
 drop policy "Students can create error reports" on public.worksheet_error_reports;
 create policy "Students can create error reports" on public.worksheet_error_reports
 	for insert to authenticated
 	with check (
 		auth.uid() = student_id
 		and public.can_access_assignment(assignment_id)
-		-- La ligne est dans une version et une déclinaison que l'élève reçoit (B10)
-		and public.student_has_worksheet_line_access(worksheet_exercise_id)
+		-- La ligne est dans la version et la déclinaison de CETTE affectation (B10)
+		and public.student_can_report_worksheet_line(assignment_id, worksheet_exercise_id)
 	);
 
 -- ============================================================================
