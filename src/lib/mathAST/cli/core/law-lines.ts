@@ -44,6 +44,12 @@ const EVENT_PROBABILITY = new RegExp(
 	String.raw`^P\s*(?:\\left)?\((?=[^()]*${EVENT_COMPARATOR})[^()]*\)\s*$`
 );
 
+/**
+ * Une grandeur de la loi tapée seule : `E(X)`, `V(X)`, `σ(X)`, `\sigma(X)`,
+ * `E\left(X\right)` (V187, 2026-12-04). Groupe 1 : la lettre ; groupe 2 : la variable.
+ */
+const LAW_MOMENT = /^(E|V|σ|\\sigma)\s*(?:\\left)?\(\s*([A-Z])\s*(?:\\right)?\)$/;
+
 /** `X suit B(10 ; 0,5)` : la réponse de la console, recopiée comme une saisie */
 const TYPED_LAW = /^\s*([A-Z])\s+suit\s+([A-Z])\s*\(([^()]*)\)\s*$/;
 
@@ -70,9 +76,35 @@ export function isEventProbability(line: string): boolean {
 	return EVENT_PROBABILITY.test(line.trim());
 }
 
-/** Une ligne de loi : commande de loi, ou probabilité d'un événement tapée seule */
+/**
+ * `E(X)` tapé seul : la lettre de la grandeur (`E`, `V`, `σ`) et la variable, ou
+ * `null`. ⚠️ Une fonction `E` de l'appelant gagne : c'est à lui de le vérifier.
+ */
+export function lawMomentOf(line: string): { letter: 'E' | 'V' | 'σ'; variable: string } | null {
+	const match = LAW_MOMENT.exec(line.trim());
+	if (match === null) return null;
+	const letter = match[1] === 'E' || match[1] === 'V' ? match[1] : 'σ';
+	return { letter, variable: match[2] };
+}
+
+/**
+ * Les questions sur des lois tapées seules, séparées par « ; » :
+ * `P(X ⩽ 3) ; P(X ⩽ 4) ; E(X)` (V191, 2026-12-04) — ou `null` si un seul
+ * morceau n'est ni une probabilité d'événement, ni une grandeur de la loi.
+ */
+export function lawQueriesOf(line: string): string[] | null {
+	// `P(X ⩽ 3 ; X ⩽ 4)` : une probabilité, que `lawEvent` refuse en disant pourquoi (revue)
+	if (isEventProbability(line)) return [line.trim()];
+	const pieces = line.split(';').map((piece) => piece.trim());
+	const read = pieces.every(
+		(piece) => piece !== '' && (isEventProbability(piece) || lawMomentOf(piece) !== null)
+	);
+	return read ? pieces : null;
+}
+
+/** Une ligne de loi : commande de loi, ou questions sur des lois tapées seules */
 export function isLawLine(line: string): boolean {
-	return lawCommandOf(line) !== null || isEventProbability(line);
+	return lawCommandOf(line) !== null || lawQueriesOf(line) !== null;
 }
 
 /**
