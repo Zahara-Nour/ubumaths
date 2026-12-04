@@ -2,16 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, pendant la 2c-1 (aucune PR ouverte)._
+_Mis à jour le 2026-12-05, après #3656._
 
-- **État** : 2c découpée en 2c-1 (ancien membre, invisible) et 2c-2 (écran). 2c-1 codée, testée, revue
-  (3 commits sur la branche, pas poussée) ; migration `20261204230956` (pas en prod).
-- **Prochaine action** : push, PR, CI, merge, `db:migrate` de la 2c-1 ; ensuite 2c-2.
-- **En attente de David** : rien (Q34 tranchée : classe fermée = version actuelle).
-- **Pièges en cours** : migration modifiée après une première pose dans la pile de test →
-  `pnpm db:test:reset` ; trois tests de routes dépassent 5 s quand la suite tourne en charge
-  (verts seuls) ; chaînes de reprise socle, éditeur, 2a : rollback de `20261204230956` d'abord.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations`, `feat/versions-fiches-affectations`.
+- **État** : 2c-1 mergée (#3656) ; migration `20261204230956` (ancien membre, Q30 / Q34) appliquée
+  en prod. Code de la 2b-2 et de la 2c-1 sur `main`, pas encore en prod (`deploy:prod` sur demande
+  de David).
+- **Prochaine action** : PR 2c-2, écran des affectations (Q31 menu « Déclinaison », Q32 badge
+  « v2 · Soutien », Q33 avertissement élève nommé déjà servi par sa classe), dans un worktree neuf.
+- **En attente de David** : rien.
+- **Pièges en cours** : chaînes de reprise socle, éditeur, 2a : rollback de `20261204230956`
+  d'abord ; une migration modifiée après sa pose dans la pile de test → `pnpm db:test:reset` ;
+  nouvelle table → la classer dans `scripts/db-seed-riche/regles.ts` ; défaut antérieur L145 au
+  registre (exceptions de correction et ancien membre).
+- **Worktree / branche** : aucun (retiré après #3656).
 
 ## Origine
 
@@ -687,3 +690,7 @@ sa classe ; aucune règle nouvelle).
   adhésions archivées sans date.
 - **Q34 tranchée** (David, 2026-12-04, « je te suis ») : classe fermée, élève resté inscrit → la
   version et la déclinaison actuelles (`student_former_departures.departed`, rang 1 de la vue).
+- **Mergée** (#3656, 2026-12-04) après deux correctifs de CI (table à classer dans le seed ; migration
+  réhorodatée `20261204230956`, une migration de la messagerie l'ayant dépassée). `db:migrate` le
+  2026-12-05 (seule migration en attente) ; contrôle en lecture : 12 affectations, 12 lignes
+  d'historique, déclencheur et 3 fonctions présents.
