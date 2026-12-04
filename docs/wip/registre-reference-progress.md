@@ -6,16 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, pendant C10b-2 (revue Opus appliquée, PR à ouvrir)._
+_Mis à jour le 2026-12-04, après #3643 (C10b-2)._
 
-- **C10b-2 codée et revue** (sections « PR C10b-2 — fait » et « PR C10b-2 — revue » en fin de
-  journal) : deux revues Opus, correctifs commités (bornes fermées, bruit local, pointes, 0,
-  repliement → refus `dense`). Tests verts (18 899), `check:incremental` 0, docs à jour.
-- **Prochaine action** : ouvrir la PR, la merger CI verte ; dire à David « Changé sans demande »,
-  l'écart à Q-C10b2-3, la liste « Vus, non touchés » de la revue ; prévenir « calc » (champs
-  `points[].extremum`, `approached`, refus « Trop d’extremums pour les lister »). Puis C10b-3
-  (tangente, intégrale), C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-2`, `feat/registre-reference-c10b-2`.
+- **C10b-2 (#3643) mergée** : extremums de `.variations` en `points`, réponse approchée, repli,
+  bornes fermées, refus `dense`, ordonnées réduites (sections « PR C10b-2 — fait » et « — revue »).
+  Pas en prod. **Dit à David** au merge : « Changé sans demande », l'écart à Q-C10b2-3, les « Vus,
+  non touchés » de la revue. **« calc » prévenue** (journal de la calculatrice, § « Message de
+  `registre-reference` : C10b-2 mergée »).
+- **Prochaine action** : **C10b-3** (tangente, intégrale ; phase 0 courte), nouveau worktree
+  `ubumaths-wt-registre-reference-c10b-3`. Puis C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **En attente de David** : écart à inscrire ou non pour `∛(1/2) ≡ 1/∛2` répondu faux (à
+  vérifier contre `main` d'abord) ; rien d'autre.
+- **Worktree / branche** : aucun.
 
 - **Bloc précédent (C10b-2, questions tranchées)** : trois (a) — NE PAS reposer.
 

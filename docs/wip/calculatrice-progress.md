@@ -1392,3 +1392,20 @@ node? }` (texte et LaTeX à la française par la porte ; `node` = valeur exacte)
   dire à partir de ce code avec `dans`) ; sans intervalle → « Je ne sais pas la résoudre
   exactement : donne un intervalle pour des valeurs approchées, comme .résoudre … dans
   [-10 ; 10]. »
+
+### Message de `registre-reference` : C10b-2 mergée (#3643, 2026-12-04) — pour K8
+
+- **Extremums** : `.variations f dans ]a ; b[` range ses extremums dans **`result.points`**
+  (même forme que C10b-1 : `{ id, x, y }`, coordonnées `{ value, exact, text, latex, node? }`),
+  avec un champ **`extremum`** : `local_minimum`, `local_maximum`, `global_minimum`,
+  `global_maximum`. Triés par x ; absents s'il n'y en a aucun. Aussi sans `dans` (étude exacte).
+- **`result.approached: true`** : l'étude exacte n'a pas conclu ou a manqué un extremum ; pas de
+  tableau de variations, `answer` (LaTeX) dit les extremums (« Extremums approchés : minimum
+  local : f(2) ≈ 0 ; … »), tous locaux. Les coordonnées gardent leur exactitude point par point.
+  Une borne FERMÉE peut être un extremum (`[0 ; 5]`).
+- **Refus** (code `VARIATIONS_UNSUPPORTED`) : aucun extremum trouvé (« …, et je n’ai trouvé aucun
+  extremum dans cet intervalle. ») ; fenêtre trop dézoomée pour lister (« Trop d’extremums pour
+  les lister dans cet intervalle : choisis un intervalle plus petit. », sin(100x) sur
+  ]0 ; 1000[) ; dérivée non calculable sans intervalle (demande un intervalle).
+- Ordonnées exactes réduites partout dans le registre (`2∛2`, `∜125/5`, `2√6/5`).
+- Suite : C10b-3 (tangente, intégrale), C10b-4 (asymptotes).
