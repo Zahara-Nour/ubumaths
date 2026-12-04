@@ -6,14 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, phase 0 de C10b-3 tranchée._
+_Mis à jour le 2026-12-04, C10b-3 codée, revue en cours (aucune PR ouverte)._
 
-- **C10b-3 en cours** : sonde faite, phase 0 écrite (section « PR C10b-3 — tangente et
-  intégrale : sonde et questions ») ; **aucun code**.
-- **Tranché le 2026-12-04 (« je valide », trois (a)) — NE PAS reposer.** En attente de David : rien.
-- **Prochaine action** : tests rouges (R1, R2, N3), puis code. Puis C10b-4
-  (asymptotes), C10c, C8c, C9. V188 : K11b. Écarts V204, V205 inscrits.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
+- **C10b-3 codée et commitée** sur `feat/registre-reference-c10b-3` (section « PR C10b-3 — fait ») :
+  R1, R2, `.tangente`, `.intégrer` approché, vue Graphe et panneau au registre. Tests verts (17 899),
+  `check:incremental` 0, cliquet tenu, docs à jour (garde verte), vérifié à l'écran.
+- **Revue `code-reviewer` Opus lancée** sur la branche ; si son rapport est perdu (`/clear`), la
+  relancer (diff `origin/main...HEAD -- src`), corriger les constats (tests rouges d'abord).
+- **Prochaine action** : revue → corrections → UN push → PR → `pnpm pr:merger <n>` ; au merge, dire à
+  David les « Changé sans demande » et « Vus, non touchés » de la section « fait », prévenir « calc ».
+  Puis C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **En attente de David** : rien. Écarts V204, V205 inscrits.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`
+  (poussée jusqu'au premier commit de doc seulement).
 
 - **Bloc précédent (après #3643)** :
 
@@ -6392,3 +6397,34 @@ Q-C10b3-1 (a) repli approché, pentes à gauche et à droite (angle → pas de t
 Q-C10b3-2 (a) tangente verticale dite, pas tracée ; Q-C10b3-3 (a) `.intégrer` répond ≈ par la
 même approximation que le dessin. Écarts inscrits sur `main` : **V204** (« Dérivée g' sans
 définition » pour |x − 2|), **V205** (aire de la partie entière refusée).
+
+### PR C10b-3 — fait (2026-12-04)
+
+- **R1** Bouton « Variations » d'une carte = `.variations` tapé : réponse approchée du registre sans
+  tableau, refus sans tableau, tableau seulement quand le registre a répondu (`computeAction`).
+  Le bouton d'une fonction « sur [0 ; +∞[ » était en fait refusé par le registre (`dans [0 ; +∞[ ; x`
+  illisible : crochets déséquilibrés dans `splitVariableArgument`), le tableau le cachait ; lecture
+  corrigée (antérieur, **changé sans demande**).
+- **R2** `DerivativeFailureError` (`variations/types.ts`) au lieu du texte `Cannot compute derivative`.
+- **`.tangente`** (agent `mathast-expert`) : `mathAST/analysis/tangent.ts`, `tangent.command.ts` ;
+  `y = -2 x` exacte, réduite en m x + p ; repli par pentes à gauche et à droite (Q-C10b3-1) ;
+  tangente verticale `x = 0`, aussi pour un point de rebroussement (`x^(2/3)`, `sqrt(|x|)` en 0 :
+  **changé sans demande**) ; champs `AnswerPoint.slope`, `verticalTangent`, `approached`. La carte de
+  l'Atelier montre la réponse en LaTeX (`calcul.ts`).
+- **`.intégrer`** : sans primitive, bornes numériques, sans paramètre → `≈ 0,7468` (Q-C10b3-3) ;
+  champ `integral` ; `--numeric` sans effet. **Changé sans demande** : `1/((x-1)cos x) de 0 à 1`
+  refuse par « diverge… en x = 1 » au lieu de « Impossible d'intégrer » ; V205 (partie entière)
+  refuse maintenant par « diverge », comme le dessin.
+- **Vue Graphe et panneau** : `tangentQuestion`, `tangentAt`, `integralUnder`, `integralRefusal`
+  demandent au registre (`tangentLine`, `integralLine`, `askRegistryAnswer`) ; `integrateDefinite`
+  et l'ancien calcul de pente retirés d'`analysis.ts`. Panneau : équation (approchée au-delà de 60
+  caractères de LaTeX : cos x en 1,2), pente et aire exactes puis approchées, « tangente
+  verticale : x = 0 », refus de l'angle.
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, liens `/grapheur?a=…`, 0 erreur) : x² − 4x + 1,
+  cos x, e^(−x²), |x − 2| en 3 et en 2, √x en 0.
+- Tests : 28 + 8 (registre, Atelier), 3 (bouton), 9 (vue Graphe), 3 (`splitVariableArgument`),
+  rouges d'abord ; lot large 17 899 verts ; `check:incremental` 0 ; cliquet tenu.
+- **Vus, non touchés** : Simpson adaptatif d'`integrateDefinite` juste à ~10⁻⁴ (sin(x²) sur
+  [0 ; 3] : 0,77362 au lieu de 0,77356, l'arrondi affiché reste juste) ; valeurs figées fausses de
+  `pole-irrationnel.test.ts` (≈ 1,2037 pour ≈ 1,2054) ; fausse asymptote y = x − 2 de |x − 2|
+  toujours là (C10b-4).
