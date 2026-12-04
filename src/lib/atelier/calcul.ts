@@ -824,8 +824,8 @@ function lawLine(name: LawCommandName): DataCommand {
 			return { ok: false, message: result.error?.message ?? result.output };
 		}
 		// `.binomiale L 10 0,3` quand L est déjà une liste (V187) : un nom, un objet.
-		// ⚠️ Dans l'Atelier seulement, et dans ce sens seulement : `X = 5` APRÈS la loi
-		// reste permis (rien de demandé), et `pnpm math` ne refuse pas
+		// L'autre sens, `X = 5` APRÈS la loi : V202, dans `computeInput`.
+		// ⚠️ Dans l'Atelier seulement : `pnpm math` ne refuse pas
 		const taken = atelier.get(result.law.variable);
 		if (taken !== undefined) {
 			return {
@@ -2767,6 +2767,14 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 	// la même lecture, le rangement commun la dit récurrente et pose son premier terme
 	if (definition?.reads === 'definition') {
 		const { name, parameter, body: typedBody } = definition.line;
+		// `X = 5` après `.binomiale X 10 0,3` (V202, miroir de V187) : un nom, un objet
+		const law = session.atelier.lawOf(name);
+		if (law !== undefined) {
+			return {
+				kind: 'refus',
+				message: `${name} est déjà une variable aléatoire (${law.replace(' ~ ', ' suit ')}) : choisis une autre lettre`
+			};
+		}
 		const existingObject = session.atelier.get(name);
 		if (parameter === undefined) {
 			// Q1 (a) : `y` est réservé aux équations (G5) — sauf un couple, refusé comme tout nom réservé

@@ -3296,7 +3296,10 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     `σ(X)` (`lawMoment` : la ligne de la carte, `E(X) = 3`) et plusieurs questions séparées par
     « ; » (`lawQueries`, une ligne chacune) — V187, V191, 2026-12-04 ; une fonction `E` de
     l'élève gagne sur `E(X)`, et une loi sur un nom qui est déjà un objet est refusée
-    (`L est déjà une liste : …`). Un paramètre qui a une valeur
+    (`L est déjà une liste : …`) ; dans l'autre sens, définir un objet sur le nom d'une loi
+    (`X = 5`, `X = 1;2;3`, `X(t) = 2t`) est refusé aussi (« X est déjà une variable aléatoire
+    (X suit B(10 ; 0,3)) : choisis une autre lettre », V202). Retaper une loi sur X la
+    remplace. Un paramètre qui a une valeur
     compte (`.binomiale X m p`, `2a`, `f(3)` — Q-C8-1) ; sans valeur, il reste tel quel et le
     bloc dit ce qu'il attend. `n` est une lettre réservée : elle n'a jamais de valeur.
   - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en

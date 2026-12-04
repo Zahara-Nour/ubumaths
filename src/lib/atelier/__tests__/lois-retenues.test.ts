@@ -170,6 +170,28 @@ describe('redéfinir, oublier, refuser', () => {
 		expect(s.atelier.get('X')?.definition).toBe('5');
 	});
 
+	// V202 (David, 2026-12-04, choix A) : le miroir de V187 — X ne devient pas
+	// une valeur à côté de sa loi, qui servait encore à P(X ⩽ 3)
+	it.each(['X = 5', 'X = 1;2;3', 'X(t) = 2t'])(
+		'%s après la loi : refusé, la loi reste',
+		(input) => {
+			const s = session();
+			runInput(s, '.binomiale X 10 0,3');
+			expect(refusal(s, input)).toBe(
+				'X est déjà une variable aléatoire (X suit B(10 ; 0,3)) : choisis une autre lettre'
+			);
+			expect(s.atelier.get('X')).toBeUndefined();
+			expect(output(s, 'P(X ⩽ 3)')).toContain('≈ 0,650');
+		}
+	);
+
+	it('retaper une loi sur X la remplace', () => {
+		const s = session();
+		runInput(s, '.binomiale X 10 0,3');
+		expect(output(s, '.binomiale X 20 0,5')).toBe('X suit B(20 ; 0,5)');
+		expect(output(s, 'E(X)')).toBe('E(X) = 10');
+	});
+
 	it('aucune liste créée (Q142)', () => {
 		const s = session();
 		runInput(s, '.binomiale X 10 0,3');
