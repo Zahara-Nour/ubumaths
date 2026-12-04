@@ -59,6 +59,11 @@
 	import WorksheetCitationsNotice from '#lib/components/worksheets/WorksheetCitationsNotice.svelte';
 	import WorksheetVersionsBar from '#lib/components/worksheets/WorksheetVersionsBar.svelte';
 	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
+	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
+	import {
+		assignmentVersionBadge,
+		switchVersionMessage
+	} from '#lib/worksheets/assignment-version.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -86,6 +91,14 @@
 
 	// Assignment state
 	let assignments = $state<AssignmentWithExtras[]>([]);
+	// « Passer à la vN » (ADR 0050, A7) : l'affectation et la version visée, en attente de confirmation
+	let versionSwitch = $state<{
+		assignmentId: string;
+		versionId: string;
+		number: number;
+		students: number | null;
+	} | null>(null);
+	let versionSwitchOpen = $state(false);
 	let assignmentsLoading = $state(false);
 	let showAssignmentForm = $state(false);
 	let editingAssignment = $state<AssignmentWithExtras | null>(null);
@@ -355,13 +368,55 @@
 		}
 	}
 
+	/** Élèves qui ont l'affectation, d'après l'état de la correction ; `null` : inconnu */
+	function assignmentStudentCount(assignment: AssignmentWithExtras): number | null {
+		const status = assignment.correctionStatus as { totalStudents?: number } | null | undefined;
+		return typeof status?.totalStudents === 'number' ? status.totalStudents : null;
+	}
+
+	function askVersionSwitch(
+		assignment: AssignmentWithExtras,
+		newer: { id: string; number: number },
+		event: MouseEvent
+	): void {
+		event.stopPropagation();
+		versionSwitch = {
+			assignmentId: assignment.id,
+			versionId: newer.id,
+			number: newer.number,
+			students: assignmentStudentCount(assignment)
+		};
+		versionSwitchOpen = true;
+	}
+
+	/** Passe l'affectation à la version choisie ; les réglages de correction suivent (Q14) */
+	async function confirmVersionSwitch(): Promise<void> {
+		if (!versionSwitch) return;
+		const { assignmentId, versionId, number } = versionSwitch;
+		const response = await fetch(`/api/worksheets/assignments/${assignmentId}`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ worksheet_version_id: versionId })
+		});
+		if (!response.ok) {
+			const body = await response.json().catch(() => ({ message: '' }));
+			toaster.error(body.message || 'Impossible de changer la version');
+			return;
+		}
+		toaster.success(`Affectation passée à la v${number}`);
+		versionSwitch = null;
+		// La liste et le nombre d'affectations de chaque version (menu de l'éditeur)
+		await Promise.all([loadAssignments(), refreshAll()]);
+	}
+
 	/**
 	 * Handle assignment form success (create or edit)
 	 */
 	async function handleAssignmentFormSuccess(): Promise<void> {
 		showAssignmentForm = false;
 		editingAssignment = null;
-		await loadAssignments();
+		// La liste, et les affectations de chaque version (bandeau de l'éditeur, ADR 0050)
+		await Promise.all([loadAssignments(), refreshAll()]);
 	}
 
 	/**
@@ -649,6 +704,8 @@
 						worksheetTitle={worksheet.title}
 						{classes}
 						assignment={editingAssignment ?? undefined}
+						versions={data.worksheetVersions}
+						studentCount={editingAssignment ? assignmentStudentCount(editingAssignment) : null}
 						onSuccess={handleAssignmentFormSuccess}
 						onCancel={() => {
 							showAssignmentForm = false;
@@ -765,6 +822,10 @@
 								{#each assignments as assignment (assignment.id)}
 									{@const assignmentClasses = assignment.classes || []}
 									{@const assignedStudents = assignment.assigned_students || []}
+									{@const versionBadge = assignmentVersionBadge(
+										data.worksheetVersions,
+										assignment.worksheet_version_id
+									)}
 									<Card.Root
 										class="cursor-pointer transition-colors hover:bg-muted/50"
 										onclick={() => (selectedAssignment = assignment)}
@@ -781,7 +842,27 @@
 														>
 															{ASSIGNMENT_STATUS_LABELS[assignment.status] || assignment.status}
 														</Badge>
+														{#if versionBadge}
+															<Badge variant="outline">v{versionBadge.number}</Badge>
+														{/if}
 													</div>
+
+													<!-- Version plus récente prête (ADR 0050, A7) -->
+													{#if versionBadge?.newer}
+														{@const newer = versionBadge.newer}
+														<div class="flex flex-wrap items-center gap-2">
+															<span class="text-sm text-muted-foreground">
+																Une version plus récente existe (v{newer.number})
+															</span>
+															<Button
+																variant="outline"
+																size="sm"
+																onclick={(e) => askVersionSwitch(assignment, newer, e)}
+															>
+																Passer à la v{newer.number}
+															</Button>
+														</div>
+													{/if}
 
 													<!-- Classes list -->
 													<div class="flex flex-wrap items-center gap-1.5">
@@ -919,6 +1000,17 @@
 		</Tabs.Root>
 	</div>
 </div>
+
+<!-- Confirmation du changement de version d'une affectation (ADR 0050, A7, D2) -->
+<ConfirmDialog
+	bind:open={versionSwitchOpen}
+	title={versionSwitch ? `Passer à la v${versionSwitch.number} ?` : 'Changer de version ?'}
+	description={switchVersionMessage(versionSwitch?.students ?? null)}
+	confirmLabel={versionSwitch ? `Passer à la v${versionSwitch.number}` : 'Confirmer'}
+	variant="default"
+	onConfirm={() => void confirmVersionSwitch()}
+	onCancel={() => (versionSwitch = null)}
+/>
 
 <!-- Exercise configuration modal -->
 <ExerciseConfigModal

@@ -65,6 +65,8 @@ interface Version {
 // ============================================================================
 
 const MIGRATION = 'supabase/migrations/20261203221052_versions_fiche_editeur.sql';
+/** La 1c, après celle-ci : son rollback d'abord, rejouée après */
+const MIGRATION_AFFECTATIONS = 'supabase/migrations/20261204055137_versions_fiche_affectations.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -292,6 +294,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 
 		await pg.query('begin');
 		try {
+			await pg.query(extractRollback(MIGRATION_AFFECTATIONS));
 			await pg.query(extractRollback(MIGRATION));
 			const colonnes = await sql(
 				`select 1 from information_schema.columns
@@ -304,6 +307,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			expect(fonctions).toHaveLength(0);
 
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_AFFECTATIONS, 'utf-8'));
 			const v = await un<{ total_points: string | null }>(
 				'select total_points from public.worksheet_versions where id = $1',
 				[fiche.v1]
@@ -465,6 +469,8 @@ describe('gardes : suppression et retour en préparation', () => {
 			'select id from public.worksheet_versions where worksheet_id = $1 and number = 2',
 			[fiche.id]
 		);
+		// Une affectation ne désigne qu'une version prête (1c, VF006)
+		await sql(`update public.worksheet_versions set status = 'ready' where id = $1`, [v2.id]);
 		await sql('update public.worksheet_assignments set worksheet_version_id = $1 where id = $2', [
 			v2.id,
 			affectation

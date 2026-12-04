@@ -20,6 +20,7 @@
 	- worksheetTitle: string
 	- classes: Array of class objects
 	- assignment?: existing assignment for edit mode
+	- versions: versions de la fiche (ADR 0050) ; menu à partir de deux versions prêtes
 	- onSuccess?: callback after success
 	- onCancel?: callback for cancel
 -->
@@ -41,6 +42,13 @@
 		WorksheetAssignmentWithRelations
 	} from '#lib/types/worksheets.ts';
 	import { GUIDANCE_LEVEL_ITEMS, readGuidanceLevel } from '#lib/worksheets/worksheet-copy.ts';
+	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
+	import {
+		assignableVersionItems,
+		latestReadyVersionId,
+		switchVersionMessage,
+		type AssignableVersion
+	} from '#lib/worksheets/assignment-version.ts';
 
 	// ============================================================================
 	// TYPES
@@ -60,11 +68,24 @@
 		worksheetTitle: string;
 		classes: ClassOption[];
 		assignment?: WorksheetAssignmentWithRelations;
+		/** Versions de la fiche (ADR 0050) */
+		versions?: AssignableVersion[];
+		/** Élèves qui ont l'affectation (confirmation d'un changement de version) */
+		studentCount?: number | null;
 		onSuccess?: () => void;
 		onCancel?: () => void;
 	}
 
-	let { worksheetId, worksheetTitle, classes, assignment, onSuccess, onCancel }: Props = $props();
+	let {
+		worksheetId,
+		worksheetTitle,
+		classes,
+		assignment,
+		versions = [],
+		studentCount = null,
+		onSuccess,
+		onCancel
+	}: Props = $props();
 
 	// ============================================================================
 	// DERIVED: Check if edit mode
@@ -113,6 +134,13 @@
 	// Online consultation mode (allows students to view the worksheet online)
 	let showCorrections = $state<boolean>(initialAssignment?.show_corrections ?? false);
 
+	// Version de la fiche (ADR 0050, Q13) : celle de l'affectation, sinon la dernière prête
+	// svelte-ignore state_referenced_locally
+	const initialVersionId =
+		initialAssignment?.worksheet_version_id ?? latestReadyVersionId(versions);
+	let versionId = $state<string>(initialVersionId ?? '');
+	let confirmVersionOpen = $state(false);
+
 	// Loading state
 	let isSubmitting = $state(false);
 
@@ -128,12 +156,25 @@
 		}))
 	);
 
+	// Menu de version : à partir de deux versions prêtes (A8)
+	let versionItems = $derived(assignableVersionItems(versions));
+	let versionChanged = $derived(isEditMode && versionId !== '' && versionId !== initialVersionId);
+
 	// Validation: at least one class or one student must be selected
 	let isValid = $derived(selectedClassIds.length > 0 || selectedStudentIds.length > 0);
 
 	// ============================================================================
 	// HANDLERS
 	// ============================================================================
+
+	/** Un changement de version se confirme (A7, D2) avant l'enregistrement */
+	function handleSubmitClick(): void {
+		if (versionChanged) {
+			confirmVersionOpen = true;
+			return;
+		}
+		void handleSubmit();
+	}
 
 	async function handleSubmit(): Promise<void> {
 		if (!isValid || isSubmitting) return;
@@ -175,7 +216,9 @@
 			correction_release_at: null,
 			show_corrections: showCorrections,
 			status: 'active',
-			created_by: '' // Will be set by the API
+			created_by: '', // Will be set by the API
+			// Sans menu, le serveur prend la dernière version prête
+			...(versionItems.length > 0 && versionId ? { worksheet_version_id: versionId } : {})
 		};
 
 		const response = await fetch(`/api/worksheets/${worksheetId}/assignments`, {
@@ -204,7 +247,8 @@
 			guidance_level: readGuidanceLevel(guidanceLevel),
 			available_from: availableFrom ? new Date(availableFrom).toISOString() : undefined,
 			closes_at: closesAt ? new Date(closesAt).toISOString() : null,
-			show_corrections: showCorrections
+			show_corrections: showCorrections,
+			...(versionChanged ? { worksheet_version_id: versionId } : {})
 		};
 
 		const response = await fetch(`/api/worksheets/assignments/${assignment.id}`, {
@@ -270,6 +314,20 @@
 				<p class="text-sm text-destructive">
 					Selectionnez au moins un {lore.entities.class} ou un eleve.
 				</p>
+			{/if}
+
+			<!-- Version de la fiche (ADR 0050, Q13) -->
+			{#if versionItems.length > 0}
+				<div class="space-y-2">
+					<Label>Version de la fiche</Label>
+					<MySelect
+						type="single"
+						bind:value={versionId}
+						items={versionItems}
+						triggerAriaLabel="Version de la fiche"
+					/>
+					<p class="text-xs text-muted-foreground">Seules les versions prêtes se distribuent.</p>
+				</div>
 			{/if}
 
 			<!-- Niveau de guidage (ADR 0023) -->
@@ -397,7 +455,7 @@
 				>{lore.actions.cancel}</Button
 			>
 		{/if}
-		<Button onclick={handleSubmit} disabled={!isValid || isSubmitting}>
+		<Button onclick={handleSubmitClick} disabled={!isValid || isSubmitting}>
 			{#if isSubmitting}
 				<Loader2 class="mr-2 h-4 w-4 animate-spin" />
 				{isEditMode ? 'Mise a jour...' : 'Creation...'}
@@ -407,3 +465,12 @@
 		</Button>
 	</div>
 </div>
+
+<ConfirmDialog
+	bind:open={confirmVersionOpen}
+	title="Changer la version de la fiche ?"
+	description={switchVersionMessage(studentCount)}
+	confirmLabel="Changer de version"
+	variant="default"
+	onConfirm={() => void handleSubmit()}
+/>

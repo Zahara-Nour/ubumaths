@@ -651,6 +651,8 @@ export interface WorksheetAssignmentInsert {
 	show_corrections?: boolean;
 	status?: AssignmentStatus;
 	created_by: string;
+	/** Version distribuée (ADR 0050) : sans elle, la dernière prête */
+	worksheet_version_id?: string;
 }
 
 export interface WorksheetAssignmentStudentInsert {
