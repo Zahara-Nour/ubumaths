@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR 1c ouverte (affectations)._
+_Mis à jour le 2026-12-04, après #3641._
 
-- **État** : 1a (#3636) et 1b (#3638) mergées et migrées en prod ; 1c (affectations) en PR, revues
-  faites. Ni 1a ni 1b ni 1c livrées (`deploy:prod` sur demande de David).
-- **Prochaine action** : CI verte → merge → `db:migrate` de `20261204055137` (additive, 4 conditions
-  réunies : accès tranché le 2026-12-04, preuve rouge, audit sans bloquant, rollback écrit). Puis
-  PR 2 (déclinaisons), phase 0 déjà validée (B1-B15, D8).
-- **En attente de David** : rien.
+- **État** : 1a (#3636), 1b (#3638) et 1c (#3641, affectations) mergées et migrées en prod (1c :
+  4 déclencheurs, aucune affectation sur une version non prête). Aucune des trois livrée
+  (`deploy:prod` sur demande de David).
+- **Prochaine action** : PR 2 (déclinaisons), phase 0 validée (B1-B15, D8) : relire la section B et
+  l'ADR 0050 points 8-13, puis écrire le plan de la PR 2 et la question d'accès avant tout SQL.
+- **En attente de David** : rien (à lui dire : un ancien membre de classe passé en v2 lit les lignes
+  de la v2, cf. revues de la 1c).
 - **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
-  qu'une version prête (décors de test sur une version en préparation : mode `replica`).
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations` · `feat/versions-fiches-affectations`.
+  qu'une version prête (décor sur une version en préparation : mode `replica`).
+- **Worktree / branche** : aucun (retiré après #3641).
 
 ## Origine
 
@@ -348,3 +349,5 @@ version » dans le menu des versions de l'éditeur ; la liste garde la dernière
   PostgREST direct). Sécurité : aucun bloquant ; test ajouté : l'admin change la version de
   l'affectation d'un prof, les réglages suivent. À dire à David : un ancien membre de classe passé
   en v2 lit les lignes de la v2 (il lisait toute la fiche avant la 1a).
+- #3641 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle en
+  lecture : 4 déclencheurs, 0 affectation sur une version non prête.
