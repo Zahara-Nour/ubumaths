@@ -2,17 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3644._
+_Mis à jour le 2026-12-04, après #3644 (recos sur les défauts restants)._
 
 - **État** : 1a, 1b, 1c et 2a (#3644, déclinaisons, socle invisible) mergées et migrées en prod
   (2a : 54 fiches = 54 principales, 0 exclusion, 12 affectations sur la principale). Aucune livrée
   (`deploy:prod` sur demande de David).
-- **Prochaine action** : plan de la 2b (éditeur : ajouter, renommer, supprimer une déclinaison ;
-  pastille « réservé à » ; numéros « 3+ » et trous, continus sur une fiche mélangée (Q18) ; aperçu,
-  corrigé, PDF par déclinaison ; Q19 dans les routes ; dupliquer recopie déclinaisons et exclusions).
-- **En attente de David** : rien de bloquant. À lui dire : F1 (signalement sur une ligne exclue,
-  position seule, § Journal de la 2a) et le point de la 1c (un ancien membre passé en v2 lit les
-  lignes de la v2).
+- **Prochaine action** : PR de correctifs AVANT la 2b, proposée à David le 2026-12-04 (recos,
+  § « Défauts restants » plus bas) : F1 (policy INSERT des signalements par
+  `student_has_worksheet_line_access`) + verrou sur la fiche dans VF004/VF006 (course 1c
+  « Passer à la v2 » contre « repasser en préparation »). Puis plan de la 2b, qui commence par une
+  garde de base figeant les exclusions d'une version prête (Q19 en base, pas seulement en route).
+- **En attente de David** : son go pour la PR de correctifs et sa réponse à la question en miroir
+  de F1 (« un élève ne pourra plus signaler un exercice hors de sa déclinaison ; signalements
+  existants intacts » : d'accord ?). Ni l'un ni l'autre n'est tranché.
 - **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
   en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
   test) ; l'élève ne lit ni déclinaison ni exclusion : les numéros « 3+ » côté élève demanderont une
@@ -447,3 +449,12 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   version (classe sur la principale, lui nommé sur « Soutien ») lit l'union : voulu.
 - #3644 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
   en lecture : 54 fiches, 54 principales, 0 exclusion, 12 affectations sur la principale.
+
+## Défauts restants et recos (2026-12-04, proposées à David, sans réponse)
+
+- **F1** : corriger (policy INSERT des signalements). Question en miroir posée.
+- **Exclusions d'une version prête** non figées en base : garde de base en tête de la 2b.
+- **Course 1c** (deux onglets : « Passer à la v2 » / « repasser en préparation ») : verrou sur la
+  fiche, comme en 2a.
+- À laisser : ancien membre passé en v2 lit la v2 (lisait toute la fiche avant la 1a) ; F2 (voulu).
+- Remarque : migrations 1a à 2a en prod sans le code ; `deploy:prod` quand David le décide.
