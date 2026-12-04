@@ -1,0 +1,229 @@
+/**
+ * PR C10c du chantier `registre-reference` : la grille demande sa valeur au
+ * registre. Elle lit sa formule, remplace les cases, les plages, les appels et
+ * les objets, puis le registre calcule par la même fonction que la ligne tapée
+ * dans Calcul (Q-C10c-1 (a)) ; la grille garde ses fonctions et son affichage.
+ *
+ * Décisions de David du 2026-12-04 (« je valide », Q-C10c-1 à 5 (a)). Écart V196.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { Atelier } from '../atelier.svelte';
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import { runInput } from '../calcul';
+import type { CellValue } from '../formula';
+
+// =============================================================================
+// Outils
+// =============================================================================
+
+/** Un Atelier avec f, a, une suite récurrente u, et les cases données (colonne D et après). */
+function withCells(cells: Record<string, string>): Atelier {
+	const atelier = new Atelier();
+	const session = { atelier, engine: new WebReplEngine() };
+	runInput(session, 'f(x) = x^2-4x+1');
+	runInput(session, 'a = 2');
+	runInput(session, 'u(n+1) = 2u(n)+1');
+	runInput(session, 'u(0) = 1');
+	atelier.editCells(
+		Object.entries(cells).map(([address, text]) => ({
+			column: address.charCodeAt(0) - 65,
+			row: Number(address.slice(1)),
+			text
+		}))
+	);
+	return atelier;
+}
+
+/** La valeur de la case D1 pour la formule donnée. */
+function cell(formula: string): CellValue {
+	return withCells({ D1: formula }).cellValue(3, 1);
+}
+
+function numberCell(formula: string): Extract<CellValue, { kind: 'number' }> {
+	const v = cell(formula);
+	if (v.kind !== 'number') throw new Error(`pas un nombre : ${JSON.stringify(v)}`);
+	return v;
+}
+
+function message(formula: string): string {
+	const v = cell(formula);
+	return v.kind === 'error' ? v.message : `(${v.kind})`;
+}
+
+// =============================================================================
+// C10c-N1 : la valeur du registre
+// =============================================================================
+
+describe('C10c-N1 : les angles en degrés, exacts comme dans Calcul', () => {
+	it('=sin(30°) : 0,5, exacte (1/2)', () => {
+		const v = numberCell('=sin(30°)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('0,5');
+		expect(v.exactLatex).toBe('\\frac{1}{2}');
+	});
+
+	it('=cos(60°) : 0,5, exacte', () => {
+		const v = numberCell('=cos(60°)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('0,5');
+	});
+
+	it('=tan(45°) : 1, exacte', () => {
+		const v = numberCell('=tan(45°)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('1');
+		expect(v.shownExact).toBe(true);
+	});
+
+	it('=sin(45°) : ≈ 0,7071, valeur exacte √2/2', () => {
+		const v = numberCell('=sin(45°)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('≈ 0,7071');
+		expect(v.exactLatex).toBe('\\frac{\\sqrt{2}}{2}');
+	});
+});
+
+describe('C10c-N2 : termes de suite et écritures exactes', () => {
+	it('=u(3) : 15, exact', () => {
+		const v = numberCell('=u(3)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('15');
+	});
+
+	it('=u(10) : 2047, exact', () => {
+		const v = numberCell('=u(10)');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('2047');
+	});
+
+	it('=(1+sqrt(5))/2 : valeur exacte (1 + √5)/2', () => {
+		const v = numberCell('=(1+sqrt(5))/2');
+		expect(v.exact).toBe(true);
+		expect(v.exactLatex).toContain('\\sqrt{5}');
+		expect(v.value).toBeCloseTo(1.618034);
+	});
+
+	it('une case citée suit : =u(3)+1 en D2 vaut 16, exact', () => {
+		const v = withCells({ D1: '=u(3)', D2: '=D1+1' }).cellValue(3, 2);
+		expect(v.kind).toBe('number');
+		if (v.kind === 'number') {
+			expect(v.exact).toBe(true);
+			expect(v.shown).toBe('16');
+		}
+	});
+});
+
+// =============================================================================
+// Q-C10c-4 : un très grand nombre s'écrit comme dans Calcul
+// =============================================================================
+
+describe('Q-C10c-4 : un très grand nombre', () => {
+	it('=2^100 : ≈ 1,2677 × 10^30, l’entier sous la barre', () => {
+		const v = numberCell('=2^100');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('≈ 1,2677 × 10^30');
+		expect(v.exactLatex).toBe('1267650600228229401496703205376');
+	});
+
+	it('=100! : ≈ 9,3326 × 10^157', () => {
+		const v = numberCell('=100!');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('≈ 9,3326 × 10^157');
+	});
+
+	it('=10^20 : 1 × 10^20, sans ≈ (la valeur est juste)', () => {
+		const v = numberCell('=10^20');
+		expect(v.exact).toBe(true);
+		expect(v.shown).toBe('1 × 10^20');
+	});
+});
+
+// =============================================================================
+// Q-C10c-3 : une cellule calcule sans unités
+// =============================================================================
+
+describe('Q-C10c-3 : une unité tapée dans une formule', () => {
+	const PHRASE = (unit: string) =>
+		`Une cellule calcule sans unités : écris le nombre seul, et l’unité (${unit}) dans le titre de la colonne.`;
+
+	it('=5 km + 300 m', () => {
+		expect(message('=5 km + 300 m')).toBe(PHRASE('km'));
+	});
+
+	it('=3 m * 2', () => {
+		expect(message('=3 m * 2')).toBe(PHRASE('m'));
+	});
+
+	it('un nom inconnu sans unité garde sa phrase : =b+1', () => {
+		expect(message('=b+1')).toBe(
+			'b n’est pas défini dans l’atelier : crée-le dans Mes objets (b = 2).'
+		);
+	});
+});
+
+// =============================================================================
+// C10c-E1 : les refus du registre (V192, Q-C10c-2)
+// =============================================================================
+
+describe('C10c-E1 : les refus sont ceux du registre', () => {
+	it('=ln(0)', () => {
+		expect(message('=ln(0)')).toBe(
+			'Le logarithme n’est défini que pour un nombre strictement positif.'
+		);
+	});
+
+	it('=sqrt(-1)', () => {
+		expect(message('=sqrt(-1)')).toBe('Le résultat n’est pas un nombre réel.');
+	});
+
+	it('=arcsin(2)', () => {
+		expect(message('=arcsin(2)')).toBe('arcsin n’est défini que pour un nombre entre -1 et 1.');
+	});
+
+	it('=1/0', () => {
+		expect(message('=1/0')).toBe('Division par zéro.');
+	});
+});
+
+// =============================================================================
+// C10c-N3 : ce que la grille garde
+// =============================================================================
+
+describe('C10c-N3 : la grille garde sa lecture, ses fonctions et son affichage', () => {
+	it('=2/4 : 0,5 (un décimal fini s’écrit en décimal)', () => {
+		expect(numberCell('=2/4').shown).toBe('0,5');
+	});
+
+	it('=1/3 : 1/3', () => {
+		expect(numberCell('=1/3').shown).toBe('1/3');
+	});
+
+	it('=1e-7 : la grille lit l’écriture scientifique', () => {
+		expect(numberCell('=1e-7').value).toBeCloseTo(1e-7, 12);
+	});
+
+	it('=ARRONDI(1/3;2) : 0,33', () => {
+		expect(numberCell('=ARRONDI(1/3;2)').shown).toBe('0,33');
+	});
+
+	it('=60° : 60°', () => {
+		expect(numberCell('=60°').shown).toBe('60°');
+	});
+
+	it('=f(2) et =f(sqrt(2))', () => {
+		expect(numberCell('=f(2)').shown).toBe('-3');
+		const v = numberCell('=f(sqrt(2))');
+		expect(v.exact).toBe(true);
+		expect(v.latex).toBe('3-4\\sqrt{2}');
+	});
+
+	it('C10c-L1 : =sqrt(8) en D1, =D1^2 en D2 vaut 8, exact', () => {
+		const v = withCells({ D1: '=sqrt(8)', D2: '=D1^2' }).cellValue(3, 2);
+		expect(v.kind).toBe('number');
+		if (v.kind === 'number') {
+			expect(v.exact).toBe(true);
+			expect(v.shown).toBe('8');
+		}
+	});
+});

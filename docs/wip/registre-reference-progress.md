@@ -6682,3 +6682,11 @@ Atelier : `f(x) = x^2-4x+1`, `a = 2`, `u(n+1) = 2u(n)+1`, `u(0) = 1`, `L = 12 ; 
   Calcul : `≈ 1,2677 × 10^30`, l'entier exact sous la barre. (b) Garder. Reco (a).
 - **Q-C10c-5 — Découpage.** (a) Une seule PR (le calcul, V192, la phrase des unités, l'écriture
   des grands nombres). (b) Deux : le calcul d'abord, V192 et les phrases ensuite. Reco (a).
+
+### Réponses de David (2026-12-04, « je valide ») — NE PAS reposer
+
+Q-C10c-1 (a) la grille lit sa formule, remplace les cases, puis le registre calcule par la même
+fonction que la ligne de Calcul ; Q-C10c-2 (a) le registre apprend les refus de V192 avec les
+phrases de la grille (V192 sort du lot `mathast-refus-valeurs`) ; Q-C10c-3 (a) une cellule
+calcule sans unités, la phrase juste ; Q-C10c-4 (a) un grand nombre écrit comme Calcul
+(`≈ 1,2677 × 10^30`) ; Q-C10c-5 (a) une seule PR.
