@@ -4,17 +4,17 @@
 
 _Mis à jour le 2026-12-04, après #3645._
 
-- **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
-  verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
-  signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
-- **Prochaine action** : 2b-1 (invisible) dans `ubumaths-wt-versions-fiches-2b1`, plan validé
-  (§ « Plan de la PR 2b ») ; puis 2b-2 éditeur.
-- **En attente de David** : rien.
+- **État** : 2b-1 en cours sur `feat/versions-fiches-2b1` (pas de PR) : garde de base Q19 (VF011)
+  commitée, testée, preuve rouge faite. Reste : numéros « 3+ » et trous (TS, élève par fonction
+  DEFINER), filtre par déclinaison côté prof, liens.
+- **Prochaine action** : numérotation à libellés, une fois Q27 tranchée.
+- **En attente de David** : **Q27** « 3+ » compté dans la fiche entière (un nom par exercice,
+  partout) ou dans chaque déclinaison ? Reco : fiche entière. Posée le 2026-12-04.
 - **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
   `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
   ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
   fonction SECURITY DEFINER).
-- **Worktree / branche** : aucun (retiré après #3645).
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-2b1` / `feat/versions-fiches-2b1`.
 
 ## Origine
 
@@ -525,3 +525,8 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   rejouée. Décors des tests 2a et correctifs : exclusions écrites au brouillon, puis publication ;
   tests 2a qui changent des exclusions : fiche repassée au brouillon. Rollback de la 2b-1 en tête
   des chaînes 1a, 1b, 2a, rejouée en dernier.
+
+- **Q27** (posée le 2026-12-04) : un « + » se compte-t-il dans la fiche entière ou dans chaque
+  déclinaison ? Exemple : 3 (principale), A (Autonomes seuls), B (Soutien seuls). Fiche entière :
+  A = 3+, B = 3++ partout (Soutien voit 1, 2, 3, 3++). Par déclinaison : A = 3+ chez les
+  Autonomes, B = 3+ chez Soutien (deux « 3+ » différents). Reco : fiche entière.
