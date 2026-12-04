@@ -22,6 +22,7 @@ const PROF = '22222222-2222-4222-8222-222222222222';
 const CLASSE = '33333333-3333-4333-8333-333333333333';
 const FICHE = '44444444-4444-4444-8444-444444444444';
 const VERSION_PRETE = '55555555-5555-4555-8555-555555555555';
+const PRINCIPALE = '66666666-6666-4666-8666-666666666666';
 
 beforeEach(() => {
 	vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -143,6 +144,7 @@ describe('publier une fiche la distribue', () => {
 		lienDeFiche(supabase);
 		mockSuccess(supabase, [], 'then'); // aucune affectation existante
 		mockSuccess(supabase, { id: VERSION_PRETE }, 'maybeSingle'); // dernière version prête
+		mockSuccess(supabase, { id: PRINCIPALE }, 'maybeSingle'); // déclinaison principale
 		mockSuccess(supabase, { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' }, 'single'); // brouillon créé
 		mockSuccess(supabase, null, 'then'); // lien vers la classe
 		mockSuccess(supabase, null, 'then'); // activation
@@ -165,6 +167,7 @@ describe('publier une fiche la distribue', () => {
 			.find((row) => 'worksheet_id' in row);
 		expect(affectation?.status).toBe('draft');
 		expect(affectation?.worksheet_version_id).toBe(VERSION_PRETE);
+		expect(affectation?.worksheet_track_id).toBe(PRINCIPALE);
 		expect(affectation?.created_by).toBe(PROF);
 		expect(supabase._mockChain.update).toHaveBeenCalledWith({ status: 'active' });
 	});
@@ -199,6 +202,7 @@ describe('publier une fiche la distribue', () => {
 		lienDeFiche(supabase);
 		mockSuccess(supabase, [], 'then');
 		mockSuccess(supabase, { id: VERSION_PRETE }, 'maybeSingle');
+		mockSuccess(supabase, { id: PRINCIPALE }, 'maybeSingle');
 		mockError(supabase, 'insertion refusée', 'single', '23503'); // affectation KO
 
 		const { data, error } = await setContentPublication(

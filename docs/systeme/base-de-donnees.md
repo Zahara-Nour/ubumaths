@@ -476,6 +476,27 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   `tests/integration/versions-fiche-socle.test.ts` (reprise et rollback, valeurs par défaut, clés,
   accès, lien de partage, routes), `tests/integration/versions-fiche-editeur.test.ts` (recopie,
   gardes, total, routes de l'éditeur et des versions).
+- **Déclinaisons d'une fiche** ([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md)
+  points 8 à 13, PR 2a, `20261204063208`) : `worksheet_tracks` (fiche, `is_main`, `name`,
+  `position`). Une **principale** par fiche, sans nom (« Principale » à l'écran), créée avec la
+  fiche (déclencheur `worksheets_main_track` ; reprise : une par fiche) ; ni supprimée, ni changée
+  de rôle ou de fiche (`VF008`), sauf avec la fiche entière. Les autres ont un nom unique dans la
+  fiche, casse ignorée (1 à 60 caractères). Une ligne est dans **toutes** les déclinaisons sauf
+  celles de `worksheet_exercise_track_exclusions` (ligne, déclinaison ; clés composées : une
+  déclinaison de la fiche de la ligne) : le contenu d'une déclinaison appartient à la version, et
+  `create_worksheet_version` recopie les exclusions sur les copies des lignes. Une ligne exclue de
+  toutes les déclinaisons est refusée (`VF009`), comme la suppression d'une déclinaison qui en
+  laisserait une sans déclinaison (`VF010`). `worksheet_assignments.worksheet_track_id` : la
+  déclinaison de ses élèves (clé composée, NO ACTION : une déclinaison utilisée ne se supprime pas ;
+  défaut par déclencheur : la principale ; le code la passe explicitement,
+  `src/lib/server/worksheets/worksheet-track.ts`). **Accès** : déclinaisons et exclusions se lisent
+  par le prof et l'admin qui lisent la fiche (aujourd'hui l'auteur et l'admin ; le nom peut nommer
+  un élève), jamais par un élève ;
+  l'élève ne lit que les lignes de la version **et** de la déclinaison de son affectation
+  (`student_has_worksheet_line_access`, aussi dans `student_has_exercise_access`), et une section
+  seulement si elle est vide ou si l'une de ses lignes lui est lisible
+  (`student_has_worksheet_section_access`) ; les liens de partage montrent la principale. Test :
+  `tests/integration/versions-fiche-declinaisons.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →

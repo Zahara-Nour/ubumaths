@@ -739,11 +739,26 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_has_exercise_access(p_exercise_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'fiche : délègue à student_has_worksheet_access ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
+			'fiche : délègue à student_has_worksheet_line_access (ligne de la version et de la déclinaison de son affectation, ADR 0050) ; hors fiche : assignation active à auth.uid() ou à sa classe (membre actif)'
 	},
 	'student_has_worksheet_access(p_worksheet_id uuid)': {
 		categorie: 'predicat-rls',
 		justification: 'classe ou affectation individuelle de auth.uid()'
+	},
+	'student_has_worksheet_line_access(p_line_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'une affectation atteinte par auth.uid() (student_reaches_worksheet_assignment) désigne la version de la ligne et une déclinaison dont elle n’est pas exclue (ADR 0050, B10)'
+	},
+	'student_has_worksheet_section_access(p_section_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'une affectation atteinte par auth.uid() (student_reaches_worksheet_assignment) désigne la version de la section, vide ou avec une ligne de sa déclinaison (ADR 0050, Q17)'
+	},
+	'student_reaches_worksheet_assignment(p_assignment_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'affectation active et ouverte, à une classe active dont auth.uid() est membre actif, à auth.uid() nommé, ou ancien membre (had_class_access_to_assignment)'
 	},
 	'student_has_worksheet_version_access(p_version_id uuid)': {
 		categorie: 'predicat-rls',

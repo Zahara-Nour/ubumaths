@@ -21,6 +21,7 @@ import type { Database } from '#lib/types/database.ts';
 const FICHE = '550e8400-e29b-41d4-a716-446655440000';
 const PROF = '550e8400-e29b-41d4-a716-446655440001';
 const VERSION_PRETE = '550e8400-e29b-41d4-a716-446655440009';
+const PRINCIPALE = '550e8400-e29b-41d4-a716-446655440010';
 const CLASSE_ACTIVE = '550e8400-e29b-41d4-a716-446655440002';
 const CLASSE_FERMEE = '550e8400-e29b-41d4-a716-446655440003';
 
@@ -59,6 +60,14 @@ function mockSupabase(classes: Classe[]) {
 				order: () => query,
 				limit: () => query,
 				maybeSingle: () => Promise.resolve({ data: { id: VERSION_PRETE }, error: null })
+			};
+			return { select: () => query };
+		}
+		if (table === 'worksheet_tracks') {
+			// Déclinaison principale de la fiche (ADR 0050)
+			const query = {
+				eq: () => query,
+				maybeSingle: () => Promise.resolve({ data: { id: PRINCIPALE }, error: null })
 			};
 			return { select: () => query };
 		}

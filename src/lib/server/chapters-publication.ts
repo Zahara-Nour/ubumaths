@@ -20,6 +20,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { latestReadyWorksheetVersionId } from './worksheets/worksheet-version.ts';
+import { mainWorksheetTrackId } from './worksheets/worksheet-track.ts';
 import type { Database } from '#lib/types/database.ts';
 import { chapterIdOf, type ChapterContentType } from '#lib/types/chapters.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -265,12 +266,22 @@ async function ensureWorksheetDistributed(
 		logger.error('[ensureWorksheetDistributed] Aucune version prête :', lien.worksheet_id);
 		return { error: new Error('Distribution impossible') };
 	}
+	// La déclinaison distribuée : la principale (ADR 0050)
+	const trackId = await mainWorksheetTrackId(supabase, lien.worksheet_id);
+	if (!trackId) {
+		logger.error(
+			'[ensureWorksheetDistributed] Déclinaison principale illisible :',
+			lien.worksheet_id
+		);
+		return { error: new Error('Distribution impossible') };
+	}
 
 	const { data: affectation, error: affectationError } = await supabase
 		.from('worksheet_assignments')
 		.insert({
 			worksheet_id: lien.worksheet_id,
 			worksheet_version_id: versionId,
+			worksheet_track_id: trackId,
 			status: 'draft',
 			created_by: teacherId
 		})

@@ -58,6 +58,8 @@ interface LignePartagee {
 const MIGRATION = 'supabase/migrations/20261203192014_versions_fiche_socle.sql';
 const MIGRATION_EDITEUR = 'supabase/migrations/20261203221052_versions_fiche_editeur.sql';
 const MIGRATION_AFFECTATIONS = 'supabase/migrations/20261204055137_versions_fiche_affectations.sql';
+/** Les déclinaisons (2a), après la 1c : leur rollback en premier, rejouées en dernier */
+const MIGRATION_DECLINAISONS = 'supabase/migrations/20261204063208_declinaisons_fiche_socle.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -322,8 +324,10 @@ beforeAll(async () => {
 	await pg.query(`set local session_replication_role = 'replica'`);
 	affectationB = (
 		await un<{ id: string }>(
-			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, created_by, status)
-			 values ($1, $2, $3, 'active') returning id`,
+			// Déclencheurs coupés : la déclinaison principale (2a) est donnée à la main
+			`insert into public.worksheet_assignments (worksheet_id, worksheet_version_id, worksheet_track_id, created_by, status)
+			 values ($1, $2, (select t.id from public.worksheet_tracks t where t.worksheet_id = $1 and t.is_main), $3, 'active')
+			 returning id`,
 			[ficheId, v2, profId]
 		)
 	).id;
@@ -421,7 +425,9 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				  where not exists (select 1 from public.worksheets w where w.id = s.worksheet_id)`
 			);
 			// Les migrations de l'éditeur (1b) et des affectations (1c) dépendent de la table des
-			// versions : leurs rollbacks d'abord, dans l'ordre inverse des migrations
+			// versions : leurs rollbacks d'abord, dans l'ordre inverse des migrations (déclinaisons, 2a,
+			// en premier)
+			await pg.query(extractRollback(MIGRATION_DECLINAISONS));
 			await pg.query(extractRollback(MIGRATION_AFFECTATIONS));
 			await pg.query(extractRollback(MIGRATION_EDITEUR));
 			// Le rollback ne se joue que sans v2 (en-tête de la migration) : le décor de cette suite et
@@ -473,6 +479,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			await pg.query(migration);
 			await pg.query(readFileSync(MIGRATION_EDITEUR, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_AFFECTATIONS, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_DECLINAISONS, 'utf-8'));
 
 			const versions = await sql<{ id: string; number: number; status: string }>(
 				'select id, number, status from public.worksheet_versions where worksheet_id = $1',

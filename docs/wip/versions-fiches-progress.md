@@ -2,17 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3641._
+_Mis à jour le 2026-12-04, 2a en revue (PR à ouvrir)._
 
-- **État** : 1a (#3636), 1b (#3638) et 1c (#3641, affectations) mergées et migrées en prod (1c :
-  4 déclencheurs, aucune affectation sur une version non prête). Aucune des trois livrée
-  (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 2a (déclinaisons, socle invisible), plan validé (Q16-Q21) ; worktree
-  `versions-fiches-declinaisons`.
-- **En attente de David** : rien.
-- **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
-  qu'une version prête (décor sur une version en préparation : mode `replica`).
-- **Worktree / branche** : aucun (retiré après #3641).
+- **État** : 1a, 1b, 1c mergées et migrées en prod (non livrées : `deploy:prod` sur demande).
+  2a (déclinaisons, socle invisible) : code, tests et revues faits, PR ouverte depuis
+  `feat/versions-fiches-declinaisons`.
+- **Prochaine action** : merger la 2a (CI verte), `db:migrate`, puis plan de la 2b (éditeur :
+  déclinaisons, pastille « réservé à », numéros « 3+ », aperçu et PDF par déclinaison).
+- **En attente de David** : rien de bloquant. À lui dire : F1 (signalement sur une ligne exclue,
+  position seule) et le point de la 1c (un ancien membre passé en v2 lit les lignes de la v2).
+- **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
+  en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
+  test).
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-declinaisons`,
+  `feat/versions-fiches-declinaisons`.
 
 ## Origine
 
@@ -411,3 +414,32 @@ des autres déclinaisons), Q17 (section vide pour l'élève : ni affichée ni re
 = brouillon ou version en préparation ; créer, renommer à tout moment), Q20 (« Principale », non
 modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement). Découpage 2a / 2b /
 2c retenu.
+
+## Journal de la 2a (2026-12-04)
+
+- Migration `20261204063208_declinaisons_fiche_socle` : `worksheet_tracks` (principale `is_main`
+  sans nom, créée avec la fiche ; VF008), `worksheet_exercise_track_exclusions` (une ligne est
+  dans toutes les déclinaisons sauf exclusion ; B12 : VF009 à l'exclusion, VF010 à la suppression
+  d'une déclinaison ; verrou sur la fiche contre deux écritures en même temps),
+  `worksheet_assignments.worksheet_track_id` (principale par défaut et à la reprise ; clé composée
+  B14, NO ACTION B11). RLS élève : `student_has_worksheet_line_access`,
+  `student_has_worksheet_section_access` (Q17), `student_reaches_worksheet_assignment` ;
+  `student_has_exercise_access` par ligne ; `create_worksheet_version` recopie les exclusions ;
+  liens de partage : la principale. Code : `mainWorksheetTrackId` (POST d'affectation, publication
+  d'un chapitre). Identifiant anglais : `track`.
+- Test `tests/integration/versions-fiche-declinaisons.test.ts` (18) ; preuve rouge sans la
+  migration : 16 rouges sur 16 (avant le test du verrou et celui d'un autre compte) ; verrous
+  retirés : le test de concurrence rouge. Suites 1a et 1b : rollback de la 2a en premier, rejouée
+  en dernier ; décor `replica` de la 1a : principale donnée à la main. Intégration complète verte
+  (652 fichiers).
+- Revues. Code : course entre deux exclusions (ou exclusion et suppression) → verrou sur la fiche
+  (test rouge puis vert). Noté sans correctif : aucune garde de base ne fige les exclusions d'une
+  version prête (Q19 tenue par la route, en 2b, comme les lignes en 1b). Sécurité : aucun bloquant ;
+  liste blanche des fonctions SECURITY DEFINER complétée ; en-tête et doc corrigés (noms et
+  exclusions lus par l'auteur et l'admin seulement : la RLS de `worksheets` ne montre pas la fiche
+  d'un collègue) ; test « un autre compte n'écrit rien » (mono-professeur : l'élève). Notés :
+  **F1** (antérieur, élargi) un élève qui connaît l'UUID d'une ligne exclue peut y poser un
+  signalement et lire sa position par `get_my_error_reports` (aucun contenu) ; correctif possible :
+  `student_has_worksheet_line_access(worksheet_exercise_id)` dans la policy INSERT des signalements
+  (question d'accès en miroir à poser à David). **F2** un élève dans deux affectations de la même
+  version (classe sur la principale, lui nommé sur « Soutien ») lit l'union : voulu.

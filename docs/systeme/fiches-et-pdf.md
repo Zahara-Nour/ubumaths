@@ -141,7 +141,9 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
  │   (ADR 0050 : sections et lignes appartiennent à une version, `worksheet_versions`, et portent
  │    une référence fixe `line_id` ; l'affectation désigne sa version, l'éditeur montre celle de
  │    `?version=` (sinon la dernière), le cahier de textes et les liens de partage la dernière prête :
- │    `server/worksheets/worksheet-version.ts` ; total fixé à la main sur la version)
+ │    `server/worksheets/worksheet-version.ts` ; total fixé à la main sur la version ; déclinaisons,
+ │    `worksheet_tracks` : une ligne est dans toutes sauf celles d'où elle est exclue, l'affectation
+ │    désigne la sienne, la principale par défaut, `server/worksheets/worksheet-track.ts`)
  ├── worksheet_exercises (exercise_id → exercises, exercise_version_id → exercise_versions
  │                        (ADR 0044 : la version que la fiche utilise), section_id?, position, points,
  │                        custom_instructions, variation_index?, variant_mode/config (plus lus),
