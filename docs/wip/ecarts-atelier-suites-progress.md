@@ -8,17 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, correctifs commités (59ab01b115), PR pas encore ouverte._
+_Mis à jour le 2026-12-04, revue Opus traitée, PR à ouvrir._
 
-- **État** : les quatre écarts corrigés et verts (`ecarts-atelier-suites.test.ts`) ; atelier,
-  object-memory, mathAST, questions, stores (serveur) et atelier (client) verts ;
-  `check:incremental` 0 erreur ; docs `atelier.md` et `mathast/README.md` à jour.
-- **Prochaine action** : relancer `pnpm test:server` complet et la revue `code-reviewer` (opus :
-  le parseur maison change, `2^x y` devient un produit) si leurs résultats ne sont pas dans la
-  session ; corriger ; `pnpm types:cliquet` ; ouvrir la PR, `pnpm pr:merger`.
+- **État** : V161, V167, V176, V177 corrigés ; revue Opus traitée (rang qui suit la formule,
+  rang qui survit à l'enregistrement, V176 sur un rang calculé) ; `test:server` complet vert
+  avant la revue, dossiers touchés verts après ; `check:incremental` 0 ; cliquet tenu.
+- **Prochaine action** : ouvrir la PR, `pnpm pr:merger`.
 - **En attente de David** : rien.
-- **Pièges en cours** : `registre-reference` travaille sur `.tangente` (V207) : revérifier les
-  fichiers avant la PR. Écarts à marquer faits au registre (`docs/ecarts/registre.md`) après merge.
+- **Pièges en cours** : après merge, barrer V161, V167, V176, V177 au registre. V211 (`n 2`,
+  cas voisin de V161) inscrit au registre, hors de ce lot.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-suites` · `fix/ecarts-atelier-suites`.
 
 ## Historique
@@ -40,3 +38,11 @@ _Mis à jour le 2026-12-04, correctifs commités (59ab01b115), PR pas encore ouv
     le plus grand des deux rangs.
   - V176 : `withRecurrenceTerms` refuse un rang sous `state.firstRanks` d'une explicite.
   - V177 : `computeInput` refuse `u = 3` quand u est récurrente.
+
+## Revue Opus (2026-12-04)
+
+Quatre points : (1) le rang trouvé tout seul pour `1/n` restait quand la formule changeait →
+`#keptFirstIndex` ; (2) rang perdu à l'enregistrement (rang 0 non rangé, recalculé à la relecture)
+→ la carte refuse un rang d'explicite sous son premier terme, une récurrence relue sans rang part
+de 0 ; (3) V176 ne voyait que les rangs écrits en chiffres → `computedRank` ; (4) `(-1)^n 2^n`
+refusée, antérieur → V211 au registre. Tests ajoutés dans `ecarts-atelier-suites.test.ts`.

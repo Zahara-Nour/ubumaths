@@ -1815,8 +1815,12 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 >
 > **Lot d'écarts `atelier-suites` (2026-12-04)**. Une suite explicite part du premier rang où
 > son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` dans `build` d'`object-memory.ts`) ;
-> sa formule changée ne fait pas descendre le rang réglé, mais le remonte s'il le faut (V167).
-> Un rang sous le premier de la carte d'une explicite est refusé avec la phrase de la récurrente
+> sa formule changée : un rang trouvé tout seul suit la nouvelle formule (`1/n` retapé en `2n+1`
+> repart de 0), un rang réglé sur la carte ne descend pas mais remonte s'il le faut (V167,
+> `#keptFirstIndex`). La carte refuse un rang sous ce premier terme (`setSequence`), et une suite
+> relue sans rang enregistré prend celui de son mode (récurrence : 0), si bien qu'un rang survit à
+> l'enregistrement et à « Annuler ». Un rang sous le premier de la carte d'une explicite, écrit
+> ou calculé (`u(2-1)`, `u(k)`), est refusé avec la phrase de la récurrente
 > (« u(1) n'existe pas : la suite commence au rang 3. », `withRecurrenceTerms`, V176). `u = 3`
 > sur une suite récurrente est refusé, rien ne change (« u est une suite : pour changer sa
 > relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. », V177). Tests :

@@ -487,7 +487,7 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 			}
 			// Un rang sous le premier de la carte : refusé comme pour une récurrence (V176)
 			const first = state.firstRanks?.get(n.name) ?? 0;
-			const rank = rankOf(argument);
+			const rank = computedRank(state, argument);
 			if (failure === null && isExplicitSequence(state, n.name) && rank !== null && rank < first) {
 				failure = beforeFirstRankMessage(n.name, rank, first);
 			}
@@ -549,6 +549,20 @@ function isWhole(value: string): boolean {
 /** Le rang écrit, s'il est un entier positif ou nul (`5`) ; `null` sinon (`n`, `2.5`, `-1`). */
 function rankOf(argument: MathNode): number | null {
 	return isNumber(argument) && isWhole(argument.value) ? Number(argument.value) : null;
+}
+
+/**
+ * Le rang d'une suite explicite, calculé s'il le faut (`u(2-1)`, `u(k)` avec
+ * k = 1 : revue du lot, V176) ; `null` s'il cite une lettre sans valeur ou
+ * n'est pas entier.
+ */
+function computedRank(state: EvalState, argument: MathNode): number | null {
+	const written = rankOf(argument);
+	if (written !== null) return written;
+	const ready = substitute(argument, bindingsToRecord(state.bindings));
+	if (getVariables(ready).size > 0) return null;
+	const value = compiledValue(state, argument);
+	return value !== null && Number.isInteger(value) ? value : null;
 }
 
 /**

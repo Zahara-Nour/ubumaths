@@ -325,9 +325,12 @@ function sequenceSettings(
 ): Pick<SequenceObject, 'mode' | 'firstIndex' | 'firstTerm'> {
 	const read = sequencePatchSchema.safeParse(input);
 	const data = read.success ? read.data : {};
+	const mode = data.mode ?? built.mode;
 	return {
-		mode: data.mode ?? built.mode,
-		firstIndex: data.firstIndex ?? built.firstIndex,
+		mode,
+		// Rang absent = rang par défaut du mode RELU : 0 pour une récurrence, même
+		// si sa définition seule partirait de 1 (`1/n` passée en récurrence)
+		firstIndex: data.firstIndex ?? (mode === 'recurrence' ? 0 : built.firstIndex),
 		firstTerm: data.firstTerm ?? built.firstTerm
 	};
 }
@@ -889,6 +892,23 @@ export class ObjectMemory {
 		return Math.min(firstRankOf(ast) ?? 0, MAX_FIRST_INDEX);
 	}
 
+	/**
+	 * Le rang d'une suite dont la formule change (V167, revue du lot) : une
+	 * récurrence garde le sien ; un rang trouvé tout seul suit la nouvelle formule
+	 * (`1/n` retapé en `2n+1` repart de 0) ; un rang réglé sur la carte survit,
+	 * mais pas sous le premier terme qui existe (`2n+1` au rang 0 retapé en `1/n`
+	 * part du rang 1).
+	 */
+	#keptFirstIndex(previous: SequenceObject, rebuilt: SequenceObject): number {
+		const mode = rebuilt.mode === 'recurrence' ? rebuilt.mode : previous.mode;
+		if (mode === 'recurrence') return previous.firstIndex;
+		const foundAlone =
+			previous.mode === 'explicit' &&
+			previous.firstIndex ===
+				this.#firstExistingRank(previous.definition, previous.provenance ?? 'url');
+		return foundAlone ? rebuilt.firstIndex : Math.max(previous.firstIndex, rebuilt.firstIndex);
+	}
+
 	/** La définition cite-t-elle la suite elle-même (`u_n`, `u(n)`) ? */
 	citesItself(name: string, definition: string, provenance: Provenance): boolean {
 		return this.cited('sequence', definition, provenance).some((r) => r.name === name);
@@ -1389,9 +1409,7 @@ export class ObjectMemory {
 						// le mode par la forme tapée (`u(n) =` / `u(n+1) =`) : c'est là que
 						// le cas B1 du lot 5a (u(3) = 5 au lieu de 7) est réglé.
 						mode: rebuilt.mode === 'recurrence' ? rebuilt.mode : previous.mode,
-						// Le rang réglé survit, mais pas sous le premier terme qui existe
-						// (`1/n` retapé sur `2n+1` part du rang 1 ; V167)
-						firstIndex: Math.max(previous.firstIndex, rebuilt.firstIndex),
+						firstIndex: this.#keptFirstIndex(previous, rebuilt),
 						firstTerm: previous.firstTerm
 					}
 				: undefined;
@@ -1503,6 +1521,20 @@ export class ObjectMemory {
 				ok: false,
 				message: `« ${name} » se cite elle-même : c'est une récurrence, pas une suite explicite.`
 			};
+		}
+		// Une explicite ne part pas sous son premier terme qui existe (`1/n` : rang 1) ;
+		// sinon le rang réglé se perdrait au rechargement, qui le recalcule (revue du lot)
+		if (next.mode === 'explicit') {
+			const first = this.#firstExistingRank(next.definition, next.provenance ?? 'url');
+			if (next.firstIndex < first) {
+				if (read.data.firstIndex !== undefined) {
+					return {
+						ok: false,
+						message: `${name}(${next.firstIndex}) n'existe pas : la suite commence au rang ${first}.`
+					};
+				}
+				next.firstIndex = first;
+			}
 		}
 		this.items[index] = this.#pouched(next, current, 'settings');
 		this.recomputeAll();
