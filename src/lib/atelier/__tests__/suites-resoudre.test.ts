@@ -120,10 +120,12 @@ describe('ce que le moteur ne sait pas résoudre : un refus en français', () =>
 		expect(answer(solve('2*0.5^n=1'))).toBe('S=\\left\\{1\\right\\}');
 	});
 
-	it('sans paramètre : « Je ne sais pas encore résoudre cette équation. »', () => {
+	// Sans intervalle, le refus dit d'en donner un (PR C10b-1, Q-C10b-2 (a))
+	it('sans paramètre : le refus demande un intervalle', () => {
 		expect(solve('x^5+x+1=0')).toMatchObject({
 			kind: 'refus',
-			message: 'Je ne sais pas encore résoudre cette équation.'
+			message:
+				'Je ne sais pas la résoudre exactement : donne un intervalle pour des valeurs approchées, comme .résoudre x^5+x+1=0 dans [-10 ; 10].'
 		});
 	});
 });

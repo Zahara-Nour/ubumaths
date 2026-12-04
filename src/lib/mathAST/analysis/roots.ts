@@ -146,7 +146,14 @@ function evaluateToNumber(node: MathNode): number | null {
 // Phase 2: Numeric fallback (sign-change + bisection)
 // =============================================================================
 
-function findNumericRoots(
+/**
+ * Les racines de h(x) = 0 dans [xMin ; xMax] par le seul balayage numérique
+ * (changement de signe puis dichotomie, plus les échantillons où la courbe
+ * touche l'axe) — la méthode approchée de `.résoudre … dans I` (PR C10b-1).
+ * Toutes `exact: false`, triées. ⚠️ Rien ne garantit qu'il n'en manque pas :
+ * une racine double hors des 200 échantillons échappe au balayage.
+ */
+export function findNumericRoots(
 	compiledFn: CompiledFn,
 	variable: string,
 	xMin: number,
