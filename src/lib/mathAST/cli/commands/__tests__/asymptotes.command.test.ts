@@ -309,6 +309,90 @@ describe('.asymptotes : une famille de verticales', () => {
 // Refus
 // =============================================================================
 
+// =============================================================================
+// Revue de la PR C10b-4
+// =============================================================================
+
+describe('.asymptotes : abscisse sans écriture exacte (revue)', () => {
+	it('1/(x^3+x+1) : verticale approchée, dite comme telle', () => {
+		const result = run('1/(x^3+x+1)');
+		expect(result.output).toBe(
+			'Asymptote verticale (approchée) : x ≈ -0.6823. Asymptote horizontale : y = 0 en -∞ et en +∞.'
+		);
+		expect(result.asymptotes?.[0]).toMatchObject({
+			kind: 'vertical',
+			approached: true,
+			latex: 'x \\approx -0.6823'
+		});
+		expect(result.asymptotes?.[0].coefficients[0]).toBeCloseTo(-0.6823278, 6);
+	});
+
+	it('1/(x-e-7) : x = e + 7, exacte', () => {
+		const result = run('1/(x-e-7)');
+		expect(result.output).toMatch(/^Asymptote verticale : x = (e \+ 7|7 \+ e)\./);
+		expect(result.asymptotes?.[0].approached).toBe(false);
+	});
+
+	it('1/(x^3-2) : la racine cubique de 2, exacte', () => {
+		const result = run('1/(x^3-2)');
+		expect(result.asymptotes?.[0].approached).toBe(false);
+		expect(result.output).not.toMatch(/\d\.\d{5}/);
+		expect(result.asymptotes?.[0].coefficients[0]).toBeCloseTo(Math.cbrt(2), 10);
+	});
+});
+
+describe('.asymptotes : dans, borne ouverte comprise (revue)', () => {
+	it('ln(x) dans ]0;+inf[ : x = 0 à droite', () => {
+		expect(said('ln(x) dans ]0;+inf[')).toBe('Asymptote verticale : x = 0 (à droite).');
+	});
+
+	it('ln(x) dans ]0 ; +∞[ : x = 0 à droite', () => {
+		expect(said('ln(x) dans ]0 ; +∞[')).toBe('Asymptote verticale : x = 0 (à droite).');
+	});
+
+	it('1/x dans ]0;5] : x = 0', () => {
+		expect(said('1/x dans ]0;5]')).toBe(
+			'Asymptote verticale : x = 0. Asymptote horizontale : y = 0 en -∞ et en +∞.'
+		);
+	});
+
+	it('1/(x-1) dans ]1;3[ : x = 1', () => {
+		expect(said('1/(x-1) dans ]1;3[')).toContain('Asymptote verticale : x = 1.');
+	});
+});
+
+describe('.asymptotes : f qui déborde des flottants (revue)', () => {
+	it('ln(1+e^x) : y = 0 en -∞, y = x en +∞ (approchée)', () => {
+		const result = run('ln(1+e^x)');
+		expect(result.output).toContain('y = 0 en -∞');
+		expect(result.output).toMatch(/Asymptote oblique( \(approchée\))? : y (=|≈) x en \+∞\./);
+	});
+
+	it('ln(e^x+1)-x : y = 0 en +∞', () => {
+		expect(said('ln(e^x+1)-x')).toMatch(
+			/Asymptote horizontale( \(approchée\))? : y (=|≈) 0 en \+∞/
+		);
+	});
+});
+
+describe('.asymptotes : coefficient fractionnaire lisible (revue)', () => {
+	it('-0.5x+1-1/x : y = -x/2 + 1', () => {
+		expect(said('-0.5x+1-1/x')).toContain('Asymptote oblique : y = -x/2 + 1 en -∞ et en +∞.');
+	});
+
+	it('x/3+1/x : y = x/3', () => {
+		expect(said('x/3+1/x')).toContain('Asymptote oblique : y = x/3 en -∞ et en +∞.');
+	});
+
+	it('2x/3+1/x : y = (2/3)x', () => {
+		expect(said('2x/3+1/x')).toContain('Asymptote oblique : y = (2/3)x en -∞ et en +∞.');
+	});
+
+	it('-2x/3+1/x : y = -(2/3)x', () => {
+		expect(said('-2x/3+1/x')).toContain('Asymptote oblique : y = -(2/3)x en -∞ et en +∞.');
+	});
+});
+
 describe('.asymptotes : refus', () => {
 	it('une lettre libre : PARAMETER_DEPENDS', () => {
 		const result = run('a/x');

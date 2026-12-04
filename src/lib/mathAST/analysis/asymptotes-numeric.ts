@@ -71,13 +71,13 @@ export interface NumericPolynomialAsymptote {
 // Constantes
 // =============================================================================
 
-/** Maximum iterations for bisection refinement */
+/** Nombre maximal d'itérations d'une dichotomie. */
 const MAX_ITERATIONS = 50;
 
-/** Default number of samples for initial sweep */
+/** Nombre d'échantillons du balayage, par défaut. */
 export const DEFAULT_SAMPLES = 200;
 
-/** Large x values for limit estimation */
+/** Grandes abscisses où l'on estime une limite en ±∞. */
 // Volontairement NON décimales : une grille en puissances de 10 tombe pile sur
 // la période de cos(πx/50), qui y rend exactement 1 — tous les écarts sont nuls
 // et l'oscillation passe pour une asymptote y = 1.
@@ -92,11 +92,11 @@ export const LARGE_X_VALUES = [137, 1373, 13729, 137299] as const;
  */
 export const HUGE_X_VALUES = [1e3, 1e6, 1e12, 1e24, 1e48, 1e96] as const;
 
-/** Convergence tolerance for limit estimation */
+/** Tolérance de convergence d'une limite estimée. */
 export const LIMIT_TOLERANCE = 0.001;
 
 // =============================================================================
-// Vertical Asymptote Detection
+// Asymptotes verticales
 // =============================================================================
 
 /**
@@ -255,9 +255,9 @@ export function locatePole(
 }
 
 /**
- * Find vertical asymptotes within the viewport.
+ * Les asymptotes verticales de la fenêtre.
  *
- * Algorithm:
+ * Méthode :
  * 1. Repérer les intervalles suspects : passage domaine ↔ hors-domaine, ou
  *    saut supérieur à la hauteur de la fenêtre.
  * 2. Localiser le pôle en se rapprochant des deux côtés.
@@ -268,15 +268,15 @@ export function locatePole(
  * faisait dessiner une asymptote par échantillon sur tout x < 0, et un bord
  * de domaine à limite finie (√x en 0) en dessinait une aussi.
  *
- * @param evaluator - Function that takes x and returns y
- * @param viewport - The mathematical viewport bounds
- * @param numSamples - Number of samples for initial sweep
+ * @param evaluator - f, qui rend `null` hors du domaine
+ * @param viewport - La fenêtre balayée
+ * @param numSamples - Nombre d'échantillons du balayage
  * @param known - Singularités lues dans l'expression, examinées avant le
  *   balayage. Un point est retenu si une limite unilatérale y est infinie
  *   (symboliquement), ou à défaut si la sonde numérique le voit diverger. Une
  *   famille périodique est énumérée sur toute la fenêtre — ou pas du tout,
  *   si ses pôles sont trop serrés pour être lus.
- * @returns Array of detected vertical asymptotes
+ * @returns Les asymptotes verticales trouvées
  */
 export function numericVerticalAsymptotes(
 	evaluator: (x: number) => number | null,
@@ -440,7 +440,8 @@ export function singularities(expression: MathNode): Singularities {
 }
 
 /**
- * Determine the behavior of a vertical asymptote.
+ * Le comportement de f de part et d'autre d'une verticale : vers +∞, vers −∞,
+ * ou un de chaque côté.
  */
 export function determineBehavior(
 	evaluator: (x: number) => number | null,
@@ -492,6 +493,9 @@ const MAX_ASYMPTOTE_DEGREE = 2;
 /** Abscisses de référence, normalisées pour rester bien conditionnées. */
 const ASYMPTOTE_PROBE_SCALE = 1000;
 
+/** La sonde la plus lointaine de l'ajustement, en unités de l'échelle (256 × 1,5). */
+export const PROBE_REACH = 256 * 1.5;
+
 /** Écart relatif toléré entre deux estimations d'un même coefficient. */
 const COEFFICIENT_TOLERANCE = 1e-4;
 
@@ -521,7 +525,8 @@ const POLYNOMIAL_IDENTITY_TOLERANCE = 1e-12;
 export function fitPolynomialBranch(
 	evaluator: (x: number) => number | null,
 	degree: number,
-	sign: 1 | -1
+	sign: 1 | -1,
+	probeScale: number = ASYMPTOTE_PROBE_SCALE
 ): number[] | null {
 	const sample = (scale: number): number[] | null => {
 		// degree + 1 abscisses régulièrement espacées, en unités de `scale`.
@@ -546,7 +551,7 @@ export function fitPolynomialBranch(
 	};
 
 	// Cinq échelles, chacune quatre fois plus loin que la précédente.
-	const scales = [1, 4, 16, 64, 256].map((factor) => sample(ASYMPTOTE_PROBE_SCALE * factor));
+	const scales = [1, 4, 16, 64, 256].map((factor) => sample(probeScale * factor));
 	if (scales.some((s) => s === null)) return null;
 	const measured = scales as number[][];
 
@@ -652,10 +657,11 @@ export function solveVandermonde(us: readonly number[], ys: readonly number[]): 
  */
 export function fitAsymptoteBranch(
 	evaluator: (x: number) => number | null,
-	sign: 1 | -1
+	sign: 1 | -1,
+	probeScale: number = ASYMPTOTE_PROBE_SCALE
 ): number[] | null {
 	for (let degree = 0; degree <= MAX_ASYMPTOTE_DEGREE; degree++) {
-		const coefficients = fitPolynomialBranch(evaluator, degree, sign);
+		const coefficients = fitPolynomialBranch(evaluator, degree, sign, probeScale);
 		if (coefficients === null) continue;
 
 		// Un coefficient dominant négligeable DEVANT LES AUTRES signifie que le
@@ -668,7 +674,7 @@ export function fitAsymptoteBranch(
 			// dès que x dépasse 200 000. Comparer les nombres entre eux perdait
 			// la parabole de `5e-5·x² + 10x + 1/x` ; un plancher à 1 ramenait de
 			// surcroît le seuil relatif à un seuil absolu.
-			const reach = ASYMPTOTE_PROBE_SCALE * 256 * 1.5;
+			const reach = probeScale * PROBE_REACH;
 			const contribution = (k: number): number => Math.abs(coefficients[k]) * reach ** k;
 			const others = Math.max(...coefficients.slice(0, degree).map((_, k) => contribution(k)));
 			if (contribution(degree) < COEFFICIENT_TOLERANCE * Math.max(others, contribution(degree)))
@@ -771,19 +777,20 @@ export function differsFromPolynomial(
 }
 
 // =============================================================================
-// Horizontal Asymptote Detection
+// Asymptotes horizontales
 // =============================================================================
 
 /**
- * Find horizontal asymptotes by estimating limits at ±∞.
+ * Les asymptotes horizontales, par les limites estimées en ±∞.
  *
- * Algorithm:
- * 1. Sample at large x values
- * 2. Check if values converge
- * 3. If converged, report y = limit value
+ * Méthode :
+ * 1. Évaluer f en de grandes abscisses.
+ * 2. Vérifier que les valeurs convergent.
+ * 3. Si oui, y = la limite.
  *
- * @param evaluator - Function that takes x and returns y
- * @returns Array of detected horizontal asymptotes
+ * @param evaluator - f, qui rend `null` hors du domaine
+ * @param expression - L'expression, pour confirmer la limite exactement
+ * @returns Les asymptotes horizontales trouvées
  */
 export function numericHorizontalAsymptotes(
 	evaluator: (x: number) => number | null,
@@ -833,11 +840,11 @@ export function numericHorizontalAsymptotes(
 	if (usableRight === null && usableLeft === null) return [];
 
 	if (usableRight !== null && usableLeft !== null) {
-		// Both limits exist
+		// Les deux limites existent
 		if (Math.abs(usableRight - usableLeft) < LIMIT_TOLERANCE) {
 			const exact = right?.exactLatex !== undefined ? right : left;
 			const exactOfEither = exact?.exactLatex !== undefined ? { exactLatex: exact.exactLatex } : {};
-			// Same limit in both directions
+			// La même limite des deux côtés
 			asymptotes.push({
 				y: exact?.exactLatex !== undefined ? exact.y : (usableRight + usableLeft) / 2,
 				direction: 'both',
@@ -847,7 +854,7 @@ export function numericHorizontalAsymptotes(
 				...exactOfEither
 			});
 		} else {
-			// Different limits
+			// Deux limites différentes
 			asymptotes.push({
 				y: usableRight,
 				direction: 'right',
@@ -911,8 +918,8 @@ function symbolicLimit(expression: MathNode, sign: 1 | -1): SymbolicLimit | null
 }
 
 /**
- * Estimate the limit of a function at a sequence of x values.
- * Returns null if the values don't converge.
+ * La limite de f estimée sur une suite d'abscisses, ou `null` si les valeurs
+ * ne convergent pas.
  */
 export function estimateLimit(
 	evaluator: (x: number) => number | null,
@@ -939,7 +946,7 @@ export function estimateLimit(
 		if (diff >= prevDiff * 0.9) return null;
 	}
 
-	// Check that the final values are close enough
+	// Les deux dernières valeurs doivent être assez proches
 	const lastTwo = values.slice(-2);
 	if (Math.abs(lastTwo[0] - lastTwo[1]) > LIMIT_TOLERANCE) {
 		return null;
@@ -959,19 +966,17 @@ function snapToZero(value: number, uncertainty: number): number {
 }
 
 // =============================================================================
-// Oblique Asymptote Detection
+// Asymptotes obliques
 // =============================================================================
 
 /**
- * Find oblique (slant) asymptotes y = mx + b as x → ±∞.
+ * Les asymptotes obliques y = mx + b en ±∞.
  *
- * Algorithm:
- * 1. Estimate m = lim f(x)/x at large |x|
- * 2. If m exists and is non-zero, estimate b = lim (f(x) - mx)
- * 3. Validate both converge
+ * Méthode : ajustement d'une droite sur de grandes abscisses, extrapolé
+ * (`fitPolynomialBranch`) ; une pente nulle est une horizontale, écartée.
  *
- * @param evaluator - Function that takes x and returns y
- * @returns Array of detected oblique asymptotes
+ * @param evaluator - f, qui rend `null` hors du domaine
+ * @returns Les asymptotes obliques trouvées
  */
 export function numericObliqueAsymptotes(
 	evaluator: (x: number) => number | null
@@ -982,7 +987,7 @@ export function numericObliqueAsymptotes(
 	const obliqueLeft = estimateObliqueAsymptote(evaluator, -1);
 
 	if (obliqueRight !== null && obliqueLeft !== null) {
-		// Check if same asymptote in both directions
+		// La même asymptote des deux côtés ?
 		if (
 			Math.abs(obliqueRight.m - obliqueLeft.m) < LIMIT_TOLERANCE &&
 			Math.abs(obliqueRight.b - obliqueLeft.b) < LIMIT_TOLERANCE
@@ -1018,7 +1023,7 @@ export function numericObliqueAsymptotes(
 }
 
 /**
- * Estimate oblique asymptote parameters m and b.
+ * La pente m et l'ordonnée à l'origine b d'une oblique, d'un côté.
  */
 function estimateObliqueAsymptote(
 	evaluator: (x: number) => number | null,
@@ -1046,8 +1051,8 @@ function estimateObliqueAsymptote(
  * `y = x² + 3x + 2`. Les degrés 0 et 1 relèvent des asymptotes horizontales et
  * obliques, déjà traitées ailleurs ; on ne les rend pas deux fois.
  *
- * @param evaluator - Function that takes x and returns y
- * @returns Array of detected polynomial (curved) asymptotes
+ * @param evaluator - f, qui rend `null` hors du domaine
+ * @returns Les asymptotes courbes trouvées
  */
 export function numericPolynomialAsymptotes(
 	evaluator: (x: number) => number | null

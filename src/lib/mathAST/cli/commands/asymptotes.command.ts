@@ -92,6 +92,43 @@ function rounded(value: number): number {
 	return Object.is(result, -0) ? 0 : result;
 }
 
+/** Un nœud sans ses « − » de tête, et la parité de leur nombre. */
+function withoutMinus(node: MathNode): { node: MathNode; negative: boolean } {
+	let negative = false;
+	let bare = node;
+	while (bare.type === 'opposite') {
+		negative = !negative;
+		bare = bare.operand;
+	}
+	return { node: bare, negative };
+}
+
+/**
+ * Le texte d'un terme : un coefficient fractionnaire s'écrit sans ambiguïté
+ * (revue) — `x/2`, `-x/2` (numérateur 1), `(2/3)x`, `-(2/3)x` ; jamais
+ * `-1/2x`, qui se lit −1/(2x). Les autres termes : `readableText`.
+ */
+function termText(term: MathNode): string {
+	const outer = withoutMinus(term);
+	if (outer.node.type === 'multiplication') {
+		const left = withoutMinus(outer.node.left);
+		if (left.node.type === 'division') {
+			const numerator = withoutMinus(left.node.numerator);
+			const denominator = left.node.denominator;
+			if (numerator.node.type === 'number' && denominator.type === 'number') {
+				const negative = (outer.negative !== left.negative) !== numerator.negative;
+				const sign = negative ? '-' : '';
+				const rest = readableText(outer.node.right);
+				const factor = /^[A-Za-z0-9^]+$/.test(rest) ? rest : `(${rest})`;
+				return numerator.node.value === '1'
+					? `${sign}${factor}/${denominator.value}`
+					: `${sign}(${numerator.node.value}/${denominator.value})${factor}`;
+			}
+		}
+	}
+	return readableText(term);
+}
+
 /**
  * Le texte d'un nœud exact : `π/2`, `-3π/2`, `x + 5`, `x^2 + x + 1` — les
  * termes d'une somme séparés par des espaces, comme dans les phrases.
@@ -100,7 +137,7 @@ function textOf(node: MathNode): string {
 	const terms = flattenSumShallow(node);
 	const written = terms
 		.map(({ sign, term }, index) => {
-			const text = readableText(term);
+			const text = termText(term);
 			if (index === 0) return sign === '-' ? `-${text}` : text;
 			return `${sign === '-' ? '-' : '+'} ${text}`;
 		})
@@ -247,19 +284,17 @@ function intervalOfDomain(domain: Domain): AsymptoteInterval | null {
 	if (domain.kind !== 'interval_set' || domain.intervals.length === 0) return null;
 	const pieces = domain.intervals.map((piece) => ({
 		lower: endpointToNumber(piece.lower.value),
-		upper: endpointToNumber(piece.upper.value),
-		lowerClosed: piece.lower.type === 'closed',
-		upperClosed: piece.upper.type === 'closed'
+		upper: endpointToNumber(piece.upper.value)
 	}));
 	if (pieces.some((piece) => Number.isNaN(piece.lower) || Number.isNaN(piece.upper))) return null;
-	const excluded = domain.excludedPoints.map((point) => endpointToNumber(point.value));
+	// L'adhérence : une verticale à une borne ouverte est dans l'étude (revue :
+	// `ln(x) dans ]0 ; +∞[` disait « Aucune asymptote. ») ; un point exclu aussi
+	const near = (a: number, b: number) => Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(a));
 	return {
 		contains: (x) =>
-			!excluded.some((point) => Math.abs(point - x) < 1e-12) &&
 			pieces.some(
 				(piece) =>
-					(piece.lowerClosed ? x >= piece.lower : x > piece.lower) &&
-					(piece.upperClosed ? x <= piece.upper : x < piece.upper)
+					(x >= piece.lower || near(x, piece.lower)) && (x <= piece.upper || near(x, piece.upper))
 			),
 		min: Math.min(...pieces.map((piece) => piece.lower)),
 		max: Math.max(...pieces.map((piece) => piece.upper))

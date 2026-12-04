@@ -34,6 +34,9 @@ import {
 	variable as variableNode
 } from '../factory';
 import { isInfinity } from '../guards';
+import { visitAST } from '../visitor';
+import { solve } from '../solve/solve';
+import { relation } from '../factory';
 import { compile } from '../eval/compile';
 import { evaluate } from '../eval/evaluate';
 import { exactValueToShow } from '../eval/exact-value';
@@ -52,7 +55,8 @@ import {
 	HUGE_X_VALUES,
 	LARGE_X_VALUES,
 	LIMIT_TOLERANCE,
-	numericVerticalAsymptotes
+	numericVerticalAsymptotes,
+	PROBE_REACH
 } from './asymptotes-numeric';
 
 // =============================================================================
@@ -95,7 +99,10 @@ export interface Asymptote {
 
 /** L'intervalle de `dans` : il ne restreint que les verticales. */
 export interface AsymptoteInterval {
-	/** x appartient-il à l'intervalle ? */
+	/**
+	 * x est-il dans l'ADHÉRENCE de l'intervalle (bornes ouvertes comprises) ? Une
+	 * verticale à une borne ouverte (ln x dans ]0 ; +∞[) est dans l'étude.
+	 */
 	readonly contains: (x: number) => boolean;
 	/** Les bornes extrêmes (±∞ permis), pour énumérer une famille et balayer. */
 	readonly min: number;
@@ -123,6 +130,19 @@ const MAX_LISTED_FAMILY_MEMBERS = 100;
 
 /** Deux abscisses égales à ce près (relatif) : la même verticale. */
 const SAME_ABSCISSA = 1e-9;
+
+/**
+ * Au-delà de cette taille, une abscisse exacte ne se lit plus (la formule de
+ * Cardan de x³ + x + 1 = 0) : la verticale est dite approchée (revue). ∛2 et
+ * e + 7 en sont loin.
+ */
+const MAX_EXACT_ABSCISSA_NODES = 12;
+
+/** La sonde la plus lointaine du sondage ordinaire : 1000 × 384. */
+const FAR_PROBE = 1000 * PROBE_REACH;
+
+/** En deçà, f déborde trop tôt pour qu'un sondage plus proche dise quoi que ce soit. */
+const MIN_OVERFLOW_REACH = 50;
 
 /** Les échantillons du balayage d'un intervalle, quand les discontinuités manquent. */
 const SWEEP_SAMPLES = 2000;
@@ -272,13 +292,18 @@ function verticalAsymptotes(
 		const left = infiniteSide(expression, variable, f, candidate, -1);
 		const right = infiniteSide(expression, variable, f, candidate, 1);
 		if (!left && !right) continue;
-		const shown = exactShown(candidate.point) ?? candidate.point;
+		// Un point rendu en flottant (le domaine résout parfois numériquement :
+		// x³ − 2, x − e − 7) : son écriture exacte retrouvée par le solveur, sinon
+		// une verticale APPROCHÉE, jamais un flottant écrit « x = 1.2599… » (revue)
+		const exact = looksApproximate(candidate.point)
+			? exactZero(expression, variable, candidate.value)
+			: (exactShown(candidate.point) ?? candidate.point);
 		found.push({
 			kind: 'vertical',
 			side: sideOf(left, right),
-			approached: false,
+			approached: exact === null,
 			coefficients: [candidate.value],
-			exact: shown
+			...(exact !== null && { exact })
 		});
 	}
 
@@ -288,6 +313,83 @@ function verticalAsymptotes(
 		found.push(...familyVerticals(kept, interval));
 	}
 	return found.sort((a, b) => a.coefficients[0] - b.coefficients[0]);
+}
+
+/** La taille d'un arbre, en nœuds. */
+function nodeCount(node: MathNode): number {
+	let count = 0;
+	visitAST(node, {
+		enterNode: () => {
+			count++;
+		}
+	});
+	return count;
+}
+
+/** Un nombre à plus de 6 décimales : un flottant calculé, pas une valeur exacte. */
+function looksApproximate(node: MathNode): boolean {
+	let approximate = false;
+	visitAST(node, {
+		enterNumber: (number) => {
+			if (/\.\d{7,}/.test(number.value)) approximate = true;
+		}
+	});
+	return approximate;
+}
+
+/**
+ * Les expressions dont un zéro fait une verticale : dénominateurs, bases
+ * d'exposants négatifs, arguments de ln, log et √.
+ */
+function zeroSources(expression: MathNode): MathNode[] {
+	const sources: MathNode[] = [];
+	visitAST(expression, {
+		enterDivision: (node) => {
+			sources.push(node.denominator);
+		},
+		enterSuperscript: (node) => {
+			const exponent = valueOf(node.superscript);
+			if (exponent !== null && exponent < 0) sources.push(node.base);
+		},
+		enterFunction: (node) => {
+			if (['ln', 'log', 'log10', 'log2', 'sqrt'].includes(node.name) && node.args.length === 1) {
+				sources.push(node.args[0]);
+			}
+		}
+	});
+	return sources;
+}
+
+/**
+ * L'écriture exacte d'une abscisse connue en flottant : une solution exacte
+ * de « source = 0 » qui vaut `value` (∛2, e + 7), ou `null`.
+ */
+function exactZero(expression: MathNode, variable: string, value: number): MathNode | null {
+	for (const source of zeroSources(expression)) {
+		let solutions;
+		try {
+			solutions = solve(relation('=', source, number('0')), {
+				variable,
+				verbosity: 'result'
+			}).solutions;
+		} catch {
+			continue;
+		}
+		for (const solution of solutions) {
+			if (!solution.exact || solution.condition !== undefined) continue;
+			const shown = exactShown(solution.value);
+			const shownValue = shown === null ? null : valueOf(shown);
+			if (
+				shown !== null &&
+				shownValue !== null &&
+				sameAbscissa(shownValue, value) &&
+				nodeCount(shown) <= MAX_EXACT_ABSCISSA_NODES
+			) {
+				return shown;
+			}
+		}
+	}
+	return null;
 }
 
 /** Deux abscisses confondues. */
@@ -471,22 +573,23 @@ function branchAt(
 	sign: 1 | -1
 ): Branch | null {
 	const x = variableNode(variable);
+	const overflows = overflowTest(expression, variable);
 	const limit = limitOf(expression, variable, infinityAt(sign));
-	if (limit.status === 'unknown') return numericBranch(f, sign, 0);
+	if (limit.status === 'unknown') return numericBranch(f, sign, 0, overflows);
 	if (!isInfinity(limit.value)) {
 		const value = valueOf(limit.value);
-		if (value === null) return numericBranch(f, sign, 0);
+		if (value === null) return numericBranch(f, sign, 0, overflows);
 		if (!differsFromPolynomial(f, [value], sign)) return null;
 		return { kind: 'horizontal', approached: false, coefficients: [value], exact: limit.value };
 	}
 
 	// f → ±∞ : la pente m = lim f(x)/x
 	const slope = limitOf(divide(expression, x, 'fraction'), variable, infinityAt(sign));
-	if (slope.status === 'unknown') return numericBranch(f, sign, 1);
+	if (slope.status === 'unknown') return numericBranch(f, sign, 1, overflows);
 	// m infinie : une courbe asymptote, peut-être (approchée)
-	if (isInfinity(slope.value)) return numericBranch(f, sign, 2);
+	if (isInfinity(slope.value)) return numericBranch(f, sign, 2, overflows);
 	const m = valueOf(slope.value);
-	if (m === null) return numericBranch(f, sign, 1);
+	if (m === null) return numericBranch(f, sign, 1, overflows);
 	if (m === 0) return null;
 
 	// L'ordonnée à l'origine p = lim (f(x) − m x)
@@ -495,10 +598,10 @@ function branchAt(
 		variable,
 		infinityAt(sign)
 	);
-	if (intercept.status === 'unknown') return numericBranch(f, sign, 1);
+	if (intercept.status === 'unknown') return numericBranch(f, sign, 1, overflows);
 	if (isInfinity(intercept.value)) return null;
 	const p = valueOf(intercept.value);
-	if (p === null) return numericBranch(f, sign, 1);
+	if (p === null) return numericBranch(f, sign, 1, overflows);
 	if (!differsFromPolynomial(f, [p, m], sign)) return null;
 	return {
 		kind: 'oblique',
@@ -508,38 +611,79 @@ function branchAt(
 	};
 }
 
+/** f déborde-t-elle des flottants en x (±∞ calculé, pas hors du domaine) ? */
+function overflowTest(expression: MathNode, variable: string): (x: number) => boolean {
+	try {
+		const compiled = compile(expression);
+		return (x) => {
+			try {
+				return Math.abs(compiled({ [variable]: x })) === Infinity;
+			} catch {
+				return false;
+			}
+		};
+	} catch {
+		return () => false;
+	}
+}
+
 /**
  * La branche mesurée par le sondage, de degré au moins `minDegree` (0 :
  * horizontale permise ; 1 : oblique ou courbe ; 2 : courbe seulement).
+ *
+ * Revue : quand f DÉBORDE des flottants là où le sondage regarde
+ * (ln(1 + e^x) : e^x = ∞ au-delà de 709), on sonde de nouveau plus près, sous
+ * la plus grande abscisse où f est encore finie.
  */
 function numericBranch(
 	f: (x: number) => number | null,
 	sign: 1 | -1,
-	minDegree: 0 | 1 | 2
+	minDegree: 0 | 1 | 2,
+	overflows: (x: number) => boolean
+): Branch | null {
+	const usual = measuredBranch(f, sign, minDegree, [LARGE_X_VALUES, HUGE_X_VALUES]);
+	if (usual !== null || !overflows(sign * FAR_PROBE)) return usual;
+	let reach: number | null = null;
+	for (let x = FAR_PROBE; x >= MIN_OVERFLOW_REACH; x /= 2) {
+		if (f(sign * x) !== null) {
+			reach = x;
+			break;
+		}
+	}
+	if (reach === null) return null;
+	const probes = [reach / 8, reach / 4, reach / 2, reach];
+	return measuredBranch(f, sign, minDegree, [probes], reach / PROBE_REACH);
+}
+
+/** La branche mesurée sur ces sondes (limite) et à cette échelle (ajustement). */
+function measuredBranch(
+	f: (x: number) => number | null,
+	sign: 1 | -1,
+	minDegree: 0 | 1 | 2,
+	limitProbes: readonly (readonly number[])[],
+	probeScale?: number
 ): Branch | null {
 	if (minDegree === 0) {
-		const limit =
-			estimateLimit(
+		let limit: number | null = null;
+		for (const probes of limitProbes) {
+			limit ??= estimateLimit(
 				f,
-				LARGE_X_VALUES.map((x) => sign * x)
-			) ??
-			estimateLimit(
-				f,
-				HUGE_X_VALUES.map((x) => sign * x)
+				probes.map((x) => sign * x)
 			);
+		}
 		if (limit !== null) {
 			if (!differsFromPolynomial(f, [limit], sign)) return null;
 			return { kind: 'horizontal', approached: true, coefficients: [limit] };
 		}
 	}
 	if (minDegree <= 1) {
-		const line = fitPolynomialBranch(f, 1, sign);
+		const line = fitPolynomialBranch(f, 1, sign, probeScale);
 		if (line !== null && Math.abs(line[1]) >= LIMIT_TOLERANCE) {
 			if (!differsFromPolynomial(f, line, sign)) return null;
 			return { kind: 'oblique', approached: true, coefficients: line };
 		}
 	}
-	const curve = fitAsymptoteBranch(f, sign);
+	const curve = fitAsymptoteBranch(f, sign, probeScale);
 	if (curve === null || curve.length < 3) return null;
 	if (!differsFromPolynomial(f, curve, sign)) return null;
 	return { kind: 'curve', approached: true, coefficients: curve };
