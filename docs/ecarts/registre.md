@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V213 · L145 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V214 · L145 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -452,3 +452,4 @@ Derniers numéros : V213 · L145 · M60 · C44 · D46 · T38 · E99
 - V212 · bug visible · mathAST (limites) · Le moteur de limites ne conclut pas sur des limites de lycée : arctan(x) en ±∞ (±π/2), 1/(1+e^(-x)) en +∞ (1, alors que -∞ → 0 est trouvé), abs(x-2) en ±∞, x e^(1/x) - x en ±∞ (1, exercice classique de Tle), ln(1+e^x) - x en +∞ (0), (x - ln(x))/x et (2x-1+ln(x)/x)/x en +∞, x e^(1/x) - x en 0⁺ ; .limite répond « Je ne sais pas calculer cette limite » et .asymptotes se replie sur une asymptote APPROCHÉE (y ≈ 1 au lieu de y = 1, y ≈ 2x - 1 au lieu de y = 2x - 1), et la verticale x = 0 de x e^(1/x) - x manque (vu en C10b-4, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - L145 · bug latent · fiches · un ancien membre d'une classe ne lit aucune exception « correction visible » de l'affectation (la policy des réglages passe par can_access_assignment, fermée à l'ancien membre) : une correction que le prof a masquée pour un exercice lui apparaît si le défaut de l'exercice est « visible » (relevé par code-reviewer, revue de la PR 2c-1 de versions-fiches ; antérieur à la PR) · preuve : à la main · à faire
 - V213 · bug visible · mathAST · une fonction appliquée à un nombre complexe perd sa partie imaginaire dans Calcul : exp(i) → e, ln(2i) → ln(2), ln(i) et log(i) → 0 (vu pendant C10c, antérieur) · preuve : test tests/ecarts/mathast.test.ts › V213 · à faire
+- V214 · bug visible · mathAST · un refus hors du domaine est manqué quand le calcul exact simplifie d'abord : =0*ln(0), =ln(-1)*0, =arcsin(2)*0 donnent 0 dans la grille, ln(0)-ln(0) donne 0 et ln(0)^0 donne 1 dans Calcul (relevé par la revue Opus de C10c, registre-reference ; antérieur) · preuve : à la main · à faire
