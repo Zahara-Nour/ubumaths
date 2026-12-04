@@ -719,3 +719,18 @@ describe('V202 — lois : X = 5 après une loi sur X', () => {
 		expect(textOf(runAll('.binomiale X 10 0,3', 'X = 5', 'P(X ⩽ 3)'))).toBe('P(X ⩽ 3) ≈ 0,650');
 	});
 });
+
+describe('V213 — une fonction appliquée à un nombre complexe garde sa partie imaginaire', () => {
+	// Aujourd'hui : la partie imaginaire disparaît (exp(i) → e, ln(2i) → ln(2), ln(i) → 0).
+	// La réponse attendue (valeur complexe ou refus) reste à choisir : la preuve dit
+	// seulement que ces réponses fausses ne sortent plus.
+	it.each([
+		['exp(i)', 'e'],
+		['ln(2i)', 'ln(2)'],
+		['ln(i)', '0'],
+		['log(i)', '0']
+	])('%s ne répond pas %s', (input, faux) => {
+		const result = run(input);
+		expect('output' in result ? result.output : '').not.toBe(faux);
+	});
+});
