@@ -7,11 +7,9 @@ _Mis à jour le 2026-12-04, après #3641._
 - **État** : 1a (#3636), 1b (#3638) et 1c (#3641, affectations) mergées et migrées en prod (1c :
   4 déclencheurs, aucune affectation sur une version non prête). Aucune des trois livrée
   (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 2 (déclinaisons) : plan écrit (§ « Plan de la PR 2 »), questions
-  Q16-Q21 posées à David le 2026-12-04 ; à ses réponses, worktree `versions-fiches-declinaisons`
-  et PR 2a (socle invisible).
-- **En attente de David** : Q16 (accès) à Q21 ; aussi à lui dire : un ancien membre de classe passé
-  en v2 lit les lignes de la v2 (revues de la 1c).
+- **Prochaine action** : PR 2a (déclinaisons, socle invisible), plan validé (Q16-Q21) ; worktree
+  `versions-fiches-declinaisons`.
+- **En attente de David** : rien.
 - **Pièges en cours** : rollbacks enchaînés 1c → 1b → 1a dans les tests ; une affectation ne désigne
   qu'une version prête (décor sur une version en préparation : mode `replica`).
 - **Worktree / branche** : aucun (retiré après #3641).
@@ -405,3 +403,11 @@ Questions :
 - **Q20** Nom affiché au prof pour la principale : reco « Principale », non modifiable.
 - **Q21** Liens `[[exos:fiche#3]]` : reco, ils ne visent que les numéros de la principale (pas
   « 3+ »).
+
+**Validé par David le 2026-12-04 (« je valide tes recos »)** : Q16 (personne ne gagne de lecture ;
+les profs de l'école lisent les noms des déclinaisons d'une fiche publiée ; l'élève perd les lignes
+des autres déclinaisons), Q17 (section vide pour l'élève : ni affichée ni rendue par la base), Q18
+(fiche mélangée : numérotation continue de la copie, sans trou ni « + »), Q19 (réserver un exercice
+= brouillon ou version en préparation ; créer, renommer à tout moment), Q20 (« Principale », non
+modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement). Découpage 2a / 2b /
+2c retenu.
