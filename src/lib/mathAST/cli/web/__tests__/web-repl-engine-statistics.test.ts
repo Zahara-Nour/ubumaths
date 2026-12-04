@@ -152,7 +152,10 @@ describe('`.stats` en français', () => {
 
 	// `3,4` après « : » était lu 3 et 4 alors que « ; » sépare à gauche
 	it('un « ; » fixe la convention pour tout l’argument, effectifs compris', () => {
-		expect(lines('.stats 1 ; 2 : 3.5 ; 4')).toContain('Effectif : 7.5');
+		// 3.5 est UN effectif, refusé parce qu'il n'est pas entier (V186)
+		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3.5 ; 4').output).toBe(
+			"Un effectif est un nombre entier : 3.5 n'en est pas un."
+		);
 		// 3.4 est UN effectif (décimal) : un seul pour deux valeurs, refusé
 		expect(new WebReplEngine().execute('.stats 1 ; 2 : 3.4').success).toBe(false);
 		// Avec « ; », une virgule n'est plus lue : ni décimale (la porte), ni séparatrice

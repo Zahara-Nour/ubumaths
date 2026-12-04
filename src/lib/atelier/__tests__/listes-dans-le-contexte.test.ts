@@ -173,11 +173,18 @@ describe('une liste citée comme un nombre (C7-E3, Q-C7-2)', () => {
 		expect(inAtelier(LISTS, line, ['f(x) = x^2'])).toBe(LIST_REFUSED);
 	});
 
-	it.each(['.stats 2L', '.stats L + 1', '.stats L ; 2M', '.ajustement L : 2M'])(
+	// V182 : l'élève tape déjà .stats, la phrase dit d'écrire la liste seule (David, 2026-12-03)
+	it.each([
+		['.stats 2L', 'REFUS: Dans .stats, écris L seule : .stats L'],
+		['.stats L + 1', 'REFUS: Dans .stats, écris L seule : .stats L'],
+		['.stats L(2)', 'REFUS: Dans .stats, écris L seule : .stats L'],
+		['.stats L ; 2M', 'REFUS: Dans .stats, écris M seule : .stats M'],
+		['.ajustement L : 2M', 'REFUS: Dans .ajustement, écris M seule.']
+	])(
 		'%s : une liste prise dans un calcul est refusée (plus de moyenne fausse)',
-		(line) => {
-			expect(inRegistry(LISTS, line)).toMatch(/^REFUS: [LM] est une liste : utilise \.stats [LM]$/);
-			expect(inAtelier(LISTS, line)).toMatch(/^REFUS: [LM] est une liste : utilise \.stats [LM]$/);
+		(line, refusal) => {
+			expect(inRegistry(LISTS, line)).toBe(refusal);
+			expect(inAtelier(LISTS, line)).toBe(refusal);
 		}
 	);
 

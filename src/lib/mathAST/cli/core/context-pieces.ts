@@ -58,10 +58,11 @@ export function piecewiseCitedIn(context: CalculationContext, text: string): Cit
 
 /** « f est définie par morceaux : .résoudre ne l'étudie pas encore. … » */
 export function piecewiseCommandMessage(cited: CitedPiecewise, what: string): string {
-	const why = cited.itself
-		? `${cited.name} est définie par morceaux`
-		: `${cited.name} cite une fonction définie par morceaux`;
-	return `${why} : ${what} ne l'étudie pas encore. Calcule ses images, par exemple ${cited.name}(3), ou son ensemble avec .domaine ${cited.name}.`;
+	if (!cited.itself) {
+		// Pas de `.domaine` à proposer : il ne la lit pas non plus (V180)
+		return `${cited.name} cite une fonction définie par morceaux : ${what} ne l'étudie pas encore. Calcule ses images, par exemple ${cited.name}(3).`;
+	}
+	return `${cited.name} est définie par morceaux : ${what} ne l'étudie pas encore. Calcule ses images, par exemple ${cited.name}(3), ou son ensemble avec .domaine ${cited.name}.`;
 }
 
 /** Le refus d'une commande (`.résoudre`, `.dériver`…) dont l'argument cite une fonction par morceaux, ou `null`. */

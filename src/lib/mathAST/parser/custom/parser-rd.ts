@@ -508,7 +508,12 @@ class CustomRDParser {
 						operatorColor
 					)
 				);
-			} else if (this.shouldInsertImplicitMultiply()) {
+			} else if (
+				this.shouldInsertImplicitMultiply() &&
+				// Après une grandeur, un nombre est une juxtaposition (`parseJuxtaposed`),
+				// comme dans Pratt : `3[m] 2^2` reste refusé (revue de V211)
+				!(this.check('NUMBER') && endsWithQuantity(left))
+			) {
 				const start = this.currentToken;
 				const right = this.parseUnary();
 				left = this.unitTerm.binary(left, right, (factor, value) =>
@@ -949,7 +954,9 @@ class CustomRDParser {
 		// Sauf juste après une factorielle : `3!27!` = 3! × 27! (écriture de `\frac{30!}{3!27!}`)
 		if (token.type === 'NUMBER') {
 			if (this.previousToken?.type === 'EXCLAMATION') return true;
-			return false;
+			// Ni après une espace, sauf un nombre qui porte son propre exposant :
+			// `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04) ; `x 2` reste refusé
+			return this.spaceBeforeCurrentToken() && this.tokenizer.peekAt(0).type === 'CARET';
 		}
 
 		// PIPE is special - it can trigger implicit multiplication with absolute value
