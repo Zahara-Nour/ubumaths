@@ -379,7 +379,8 @@ de test en mode test, vrais élèves sinon (avant : toujours les vrais). _Vérif
 Publier une fiche dans un chapitre la **distribue** immédiatement à la classe ; la dépublier la
 retire du chapitre mais **garde l'affectation** (l'élève la retrouve dans « Mon travail »).
 L'affectation créée désigne la **dernière version prête** de la fiche au moment de la publication
-([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md), Q7).
+([ADR 0050](../adr/0050-versions-et-declinaisons-d-une-fiche.md), Q7), et sa **déclinaison principale**
+(`mainWorksheetTrackId`).
 Détails : [fiches-et-pdf.md](fiches-et-pdf.md) et le chantier
 [publication progressive](../wip/publication-progressive-progress.md).
 
