@@ -107,6 +107,8 @@ export async function fetchCopyNumbering(
 	const trackLabels = new Map<string, TrackLabels>();
 	try {
 		if (viewer === 'teacher') {
+			// Toutes les versions de la fiche (elles sont peu nombreuses) : un signalement peut citer une
+			// ligne d'une version qu'une affectation a quittée
 			const versions = [...new Set(exercises.map((e) => e.worksheet_version_id))];
 			const tracks = [...new Set([...assignments.values()].map((a) => a.worksheet_track_id))];
 			const pairs = versions.flatMap((version) => tracks.map((track) => ({ version, track })));
@@ -169,8 +171,13 @@ export async function fetchCopyNumbering(
 				const now = exercises.find(
 					(e) => e.worksheet_version_id === current && e.line_id === line.line_id
 				);
-				if (now) return numbersIn(assignment, studentId, current).get(now.id) ?? null;
-				return numbersIn(assignment, studentId, line.worksheet_version_id).get(line.id) ?? null;
+				// Encore là mais hors de la déclinaison de l'affectation : le numéro d'avant
+				const inCurrent = now ? numbersIn(assignment, studentId, current).get(now.id) : undefined;
+				return (
+					inCurrent ??
+					numbersIn(assignment, studentId, line.worksheet_version_id).get(line.id) ??
+					null
+				);
 			}
 			return numbersIn(assignment, studentId, current).get(worksheetExerciseId) ?? null;
 		}

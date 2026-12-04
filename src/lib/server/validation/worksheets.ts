@@ -22,6 +22,12 @@ import {
 	isIsoDate
 } from '#lib/types/worksheets.ts';
 
+/**
+ * Longueur d'un numéro affiché (« 12 », « 3+++ », ADR 0050) : large, une suite d'exercices en plus
+ * après le même exercice principal ajoute un « + » chacun ; une réponse refusée serait une 500
+ */
+const MAX_DISPLAY_LABEL = 1000;
+
 // ============================================================================
 // ENUM SCHEMAS
 // ============================================================================
@@ -1145,6 +1151,11 @@ export const studentExerciseViewSchema = z.object({
 	answers: z.string().nullable().optional(),
 	/** Section ID if exercise belongs to a section */
 	section_id: z.string().uuid().nullable(),
+	/**
+	 * Numéro dans la déclinaison de l'affectation (« 3+ », ADR 0050) ; sans la clé, le schéma le
+	 * retire en silence et la copie se numérote par son rang
+	 */
+	display_label: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable().optional(),
 	/** Hints from selected variation (for guided exercises) */
 	hints: z.array(exerciseHintSchema).optional(),
 	/** Supplementary resources (videos, PDFs, links) */
@@ -1265,12 +1276,6 @@ export const removeStudentResponseSchema = z.object({
 /**
  * Correction settings response
  */
-/**
- * Longueur d'un numéro affiché (« 12 », « 3+++ », ADR 0050) : large, une suite d'exercices en plus
- * après le même exercice principal ajoute un « + » chacun ; une réponse refusée serait une 500
- */
-const MAX_DISPLAY_LABEL = 1000;
-
 export const correctionSettingsResponseSchema = z.object({
 	show_corrections: z.boolean(),
 	exercise_settings: z.array(

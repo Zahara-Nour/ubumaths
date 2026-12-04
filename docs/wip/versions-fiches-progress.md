@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3645._
+_Mis à jour le 2026-12-04, PR 2b-1 prête à ouvrir._
 
-- **État** : 2b-1 en cours sur `feat/versions-fiches-2b1` (pas de PR) : garde de base Q19 (VF011)
-  commitée, testée, preuve rouge faite. Reste : numéros « 3+ » et trous (TS, élève par fonction
-  DEFINER), filtre par déclinaison côté prof, liens.
-- **Prochaine action** : numérotation à libellés (Q27 : « + » comptés dans chaque déclinaison).
-- **En attente de David** : rien.
-- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
-  `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
-  ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
-  fonction SECURITY DEFINER).
+- **État** : 2b-1 finie sur `feat/versions-fiches-2b1` (garde VF011, numéros « 3+ » en base,
+  copies filtrées par déclinaison) ; revues faites, rendu vu (élève 1, 2+, 3 ; aperçu prof idem).
+- **Prochaine action** : PR, CI, merge, puis `db:migrate` (4 conditions réunies, Q22 tranchée) ;
+  ensuite phase 0 déjà validée → 2b-2 (éditeur des déclinaisons).
+- **En attente de David** : Q28 (fiche publiée repassée au brouillon : exclusions modifiables).
+- **Pièges en cours** : rollbacks enchaînés 2b-1 → correctifs → 2a → 1c → 1b → 1a dans les tests ;
+  le schéma Zod de réponse RETIRE `display_label` s'il n'y est pas (vu à l'écran) ; l'élève ne lit
+  ni déclinaison ni exclusion (`student_worksheet_line_labels`).
 - **Worktree / branche** : `ubumaths-wt-versions-fiches-2b1` / `feat/versions-fiches-2b1`.
 
 ## Origine
@@ -533,3 +532,17 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   les Autonomes, B = 3+ chez Soutien ; un « + » suit le dernier exercice principal qui le précède
   dans la fiche (présent ou non dans la déclinaison), et se compte parmi les exercices en plus de
   CETTE déclinaison.
+- Numérotation : `worksheet_track_line_labels` (SQL, ordre de `groupExercisesForDisplay`, test qui
+  compare) ; `student_worksheet_line_labels` (DEFINER, garde `student_reaches_worksheet_assignment`).
+  TS : `track-labels.ts` (`keepTrackLines`, `withTrackLabels`), `display_label` sur les lignes ;
+  copie mélangée sans numéro (Q18). Routes filtrées : API élève, aperçu, corrigé, progression,
+  corrections visibles, signalements (`exercise_position` devient texte, `null` = inconnu),
+  `exercise-number` (principale), lien élève vers un exercice (affectation dont la copie contient
+  la ligne). Simulacre `track-labels-mock.ts` pour les tests de routes ; `declinaison.test.ts`
+  (vraie exclusion, vrai « 1+ », rouge sans le champ du schéma).
+- Revues : `security-auditor` aucun bloquant ; `code-reviewer` prêt. Corrigés : borne Zod des
+  numéros (« 3+++… » long), cas élève (affectation terminée, pas encore ouverte), repli sur le
+  numéro d'avant pour une ligne sortie de la déclinaison, test de route réel, lien élève.
+- **Q28** (soulevée par l'audit, 2026-12-04) : une fiche publiée repassée au brouillon rend les
+  exclusions de sa version prête modifiables (Q19 dit « hors brouillon ») ; ses élèves verraient la
+  copie changer. Garder (règle Q19 telle quelle) ou figer dès qu'une affectation existe ?
