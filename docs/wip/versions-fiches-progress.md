@@ -2,18 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3650._
+_Mis à jour le 2026-12-04, 2b-2 prête (PR à ouvrir)._
 
-- **État** : composition d'une version prête figée en base (VF012) mergée (#3650) et migrée en prod.
-- **Prochaine action** : 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test
-  du lien élève), dans un worktree neuf.
-- **En attente de David** : rien. L144 inscrit au registre (suppression d'un exercice distribué :
-  il disparaît des copies) ; il sera rangé par `/prendre-lot`.
-- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (rôle service,
-  migrations, décors passent) ; tout test de reprise qui défait la migration socle défait
-  `20261204133101` d'abord ; une suite d'intégration interrompue laisse des données → `pnpm
-db:test:reset`.
-- **Worktree / branche** : aucun (à créer pour la 2b-2).
+- **État** : 2b-2 écrite, revue (code + sécurité, constats corrigés), tests verts ; PR ouverte
+  ou à ouvrir depuis la branche ci-dessous.
+- **Prochaine action** : merger la PR 2b-2 à CI verte, puis `db:migrate` (migration
+  `20261204155155`, additive ; `migration list --linked` d'abord), puis PR 2c (cf. plan).
+- **En attente de David** : rien ; « point 3 » (ancien membre) laissé non tranché. Numéro d'un
+  exercice réservé dans la liste de l'éditeur = celui de la 1re déclinaison qui le contient
+  (choix de Claude, à lui signaler).
+- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
+  défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
+  `pnpm db:test:reset`.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-declinaisons`, `feat/versions-fiches-declinaisons`.
 
 ## Origine
 
@@ -580,3 +581,56 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.
 - **Mergée** (#3650, 2026-12-04), `db:migrate` joué (seule migration en attente). Défaut d'avant
   laissé hors PR : L144 au registre.
+
+## Journal de la 2b-2 (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-declinaisons`, branche `feat/versions-fiches-declinaisons`.
+- Point 2 des défauts de la 2b-1 : test du lien élève
+  (`dashboard/student/worksheets/exercice/[id]/__tests__/page.server.test.ts`, 4) : la distribution
+  dont la copie ne contient pas la ligne est sautée, la plus récente gagne, aucune → 404, la base est
+  interrogée pour la ligne visée. Preuve rouge : sans le contrôle de la copie, 3 rouges.
+- Relevé : la base de la 2a suffit à l'éditeur (l'auteur crée, renomme, supprime une déclinaison et
+  pose ses exclusions sous la RLS ; VF008 à VF011 tiennent les refus). Seul trou : Q26 (« + » en
+  tête) n'est tenu nulle part ; un « + » en tête s'écrit « + » (préfixe vide) dans
+  `worksheet_track_line_labels`. Gestes qui le produisent : retirer le 1er exercice de la principale,
+  monter un exercice réservé en tête, déplacer une section, supprimer le 1er exercice.
+- **Q29** (posée le 2026-12-04) : où tenir Q26 ? Reco : garde en base (déclencheur différé, refus
+  VF013, un seul message pour tous les gestes ; les réordonnancements passent déjà par une fonction,
+  donc une seule transaction). Question d'accès : personne ne gagne de lecture ; l'auteur perd le
+  droit de faire commencer une fiche par un exercice absent de la principale. Autre voie : contrôle
+  dans chaque route (4 ou 5 routes, sans migration). Si migration : le « point 3 (ancien membre) »
+  validé pour la prochaine migration doit y entrer, mais son correctif n'est pas écrit dans le
+  journal → à redemander.
+- **Q29 tranchée** (David, 2026-12-04, « je te suis ») : garde en base (VF013). Point 3 (ancien
+  membre) : sans réponse, **non tranché**, laissé de côté (rien ne change pour lui).
+- Migration `20261204155155_declinaisons_fiche_tete` (VF013) : déclencheurs différés (fin de
+  transaction) sur exclusion ajoutée, ligne ajoutée / déplacée / supprimée, section déplacée /
+  supprimée ; filtre `anon`/`authenticated` dans le `WHEN` de chaque déclencheur. Piège trouvé par
+  `versions-exercices.test.ts` : sans ce `WHEN`, un événement différé en attente faisait échouer
+  une migration qui écrit une ligne puis modifie la table (« pending trigger events »). Test
+  `versions-fiche-declinaisons-tete.test.ts` (14) ; preuve rouge (rollback joué dans la pile de
+  test) : les 6 gestes refusés passent sans la migration. Chaînes de reprise 2a, 1b, socle : son
+  rollback en premier, rejouée en dernier.
+- Routes : `api/worksheets/[id]/tracks` (GET, POST), `tracks/[trackId]` (PATCH, DELETE),
+  `exercises/[exerciseId]/tracks` (PUT) ; module `server/worksheets/worksheet-tracks.ts` (refus
+  lisibles) ; VF013 → 409 dans les réordonnancements, la modification et la suppression d'un
+  exercice ou d'une section. Supprimer une section sort ses exercices un par un, du dernier au
+  premier (la tête de la section reste en place jusqu'au bout : jamais de « + » en tête en cours
+  de route ; test par la route, preuve rouge avec l'ancien ordre). Test
+  `versions-fiche-declinaisons-editeur.test.ts` (12, auteur connecté).
+- Écran : carte « Déclinaisons » (`WorksheetTracksCard`), pastille et cases (`LineTracksControl`),
+  numéros de la base dans la liste (`editorLineLabel` : la principale, sinon la première
+  déclinaison qui contient l'exercice — choix de Claude, non posé à David), menu « Déclinaison à
+  imprimer » de l'onglet PDF (Principale par défaut). Module pur `worksheets/worksheet-tracks.ts`
+  (7 tests). Vu à l'écran (`pnpm voir --compte prof`, fiche d'essai locale) : carte, numéros
+  1, 2, 2+, 3, pastilles. Gestes joués par `e2e/verifs/declinaisons-fiche.spec.ts` (vert, Chrome) :
+  ajouter une déclinaison, réserver un exercice par ses cases (« 2+ »), refus du « + » en tête avec
+  son message, menu « Déclinaison à imprimer ».
+- Revues (2026-12-04) : sécurité sans bloquant. Corrigé : garde d'appelant prof/admin dans
+  `worksheet_head_guard` + déclaration au garde-fou (d) ; cascade d'un exercice supprimé non
+  refusée (test) ; routes des déclinaisons refusent une fiche archivée (409) ; plafond de 20
+  déclinaisons à la création ; doublons refusés ; numéros relus après glisser-déposer et
+  suppression ; suppression de section du dernier au premier. Accepté et commenté : cases d'une
+  pastille perdues si la ligne disparaît menu ouvert. Non fait : fusion `withTrackLabels` /
+  `linesOfTrack` (essayée, cassait `copy-numbering`, gardée à part). Piège : PL/pgSQL n'évalue
+  pas un `and` dans l'ordre (`v_row.exercise_id` inconnu sur une exclusion).

@@ -6,6 +6,10 @@
  */
 
 import { error } from '@sveltejs/kit';
+import {
+	HEAD_NOT_MAIN_MESSAGE,
+	isHeadNotMainError
+} from '#lib/server/worksheets/worksheet-tracks.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import {
@@ -174,6 +178,10 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		.select()
 		.single();
 
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(dbError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (dbError) {
 		logger.error('Failed to update section:', dbError);
 		throw error(500, 'Impossible de modifier la section');
@@ -236,9 +244,14 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 	);
 
 	// Un par un : chaque rang visé est libre (au-delà du dernier hors section).
+	// Du DERNIER au premier, aux rangs décroissants : la tête de la section reste
+	// en place jusqu'au dernier déplacement, qui donne l'état final ; un exercice
+	// réservé à une déclinaison ne passe jamais en tête en cours de route (VF013,
+	// ADR 0050 Q26 : chaque écriture est sa propre transaction).
 	// La RLS échoue en silence : on vérifie la ligne rendue.
-	for (const row of toMove) {
-		nextPosition += 1;
+	const lastPosition = nextPosition + toMove.length;
+	for (const [index, row] of [...toMove.entries()].reverse()) {
+		nextPosition = lastPosition - (toMove.length - 1 - index);
 		const { data: moved, error: moveError } = await locals.supabase
 			.from('worksheet_exercises')
 			.update({ section_id: null, position: nextPosition })
@@ -246,6 +259,11 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 			.eq('worksheet_id', params.id)
 			.select('id');
 
+		// Un « + » en tête de fiche (ADR 0050, Q26) : les exercices déjà sortis restent hors
+		// section, la fiche reste valide
+		if (isHeadNotMainError(moveError)) {
+			throw error(409, HEAD_NOT_MAIN_MESSAGE);
+		}
 		if (moveError || moved?.length !== 1) {
 			logger.error('Failed to move exercise:', moveError ?? 'no row updated');
 			throw error(500, 'Impossible de sortir les exercices de la section');
@@ -260,6 +278,9 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 		.eq('worksheet_id', params.id)
 		.select('id');
 
+	if (isHeadNotMainError(deleteError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (deleteError || deleted?.length !== 1) {
 		logger.error('Failed to delete section:', deleteError ?? 'no row deleted');
 		throw error(500, 'Impossible de supprimer la section');
