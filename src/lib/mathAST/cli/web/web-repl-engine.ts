@@ -55,7 +55,15 @@ import {
 	type QuantityOutcome
 } from '../quantities';
 import { displayUnitsInLatex } from '../../units/display';
-import { isBoolean, isLogical, isLogicalNot, isRelation, isUnit, isVariable } from '../../guards';
+import {
+	isBoolean,
+	isComplex,
+	isLogical,
+	isLogicalNot,
+	isRelation,
+	isUnit,
+	isVariable
+} from '../../guards';
 import { boolean, relation } from '../../factory';
 import {
 	summarizeList,
@@ -1834,8 +1842,13 @@ export class WebReplEngine {
 			const currentMode = this.evalState.mode;
 			// V192 : un calcul hors du domaine (`ln(0)`, `sqrt(-1)`, `arcsin(2)`) n'a pas de
 			// valeur — refusé d'une phrase, celle de la grille (Q-C10c-2 (a)), au lieu de
-			// recopier l'écriture
-			if (digits === null && decimalResult.status === 'unevaluable') {
+			// recopier l'écriture. Un résultat qui garde un `i` est un calcul de nombres
+			// complexes (`sqrt(-1)+i`, `sqrt(-1)*i`), pas un refus (revue de C10c)
+			if (
+				digits === null &&
+				decimalResult.status === 'unevaluable' &&
+				findNodes(exactResult.node, isComplex).length === 0
+			) {
 				const refusal = valueRefusalOf(decimalResult.reason);
 				if (refusal !== null) return refusedResult(refusal);
 			}

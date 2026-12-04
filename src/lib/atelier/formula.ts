@@ -271,6 +271,7 @@ const UNREADABLE = 'Je n’ai pas su lire cette formule.';
 const OUTSIDE = '#HORS';
 const NOT_REAL = NOT_REAL_MESSAGE;
 const INFINITE = 'Le résultat est infini.';
+const TOO_LARGE = 'Le résultat est trop grand pour être calculé.';
 
 /**
  * Le registre que la grille interroge (PR C10c) : la porte de Calcul, sans le
@@ -1085,7 +1086,7 @@ function computeCell(
 	// déjà approchée (citée, ou trop chère) se calcule en décimal, ici
 	const answer = inexact
 		? null
-		: registry.calculateRead(expanded.ast, calculationContextOf(memory));
+		: registry.calculateRead(withRanks(expanded.ast, memory), calculationContextOf(memory));
 	const cell =
 		answer === null || isKeptByGrid(answer)
 			? engineValue(expanded.ast, inexact, fromDivision, memory, read.ast)
@@ -1097,7 +1098,7 @@ function computeCell(
 /**
  * Le calcul que la grille garde (le moteur seul) : une case approchée, et ce que
  * le registre rend sous une autre forme qu'un nombre — un angle (`=60°`, écrit en
- * degrés), une écriture exacte trop longue gardée telle quelle.
+ * degrés).
  */
 function engineValue(
 	ast: MathNode,
@@ -1117,9 +1118,10 @@ function engineValue(
 function isKeptByGrid(answer: ReplExecutionResult): boolean {
 	if (!answer.success) return false;
 	return (
-		answer.ast === undefined ||
-		answer.exactTooLong !== undefined ||
-		findNodes(answer.ast, isUnit).length > 0
+		// Une écriture exacte trop longue (`=1000!`) garde la valeur approchée du
+		// registre : la grille ne refait pas le calcul exact (revue de C10c)
+		(answer.ast === undefined && answer.decimal === undefined) ||
+		(answer.ast !== undefined && findNodes(answer.ast, isUnit).length > 0)
 	);
 }
 
@@ -1129,7 +1131,13 @@ function isKeptByGrid(answer: ReplExecutionResult): boolean {
  * ou son refus (V192, Q-C10c-2 (a)).
  */
 function registryValue(answer: ReplExecutionResult, divided: boolean): CellValue {
-	if (!answer.success || answer.ast === undefined) return error(refusalOf(answer));
+	if (!answer.success) return error(refusalOf(answer));
+	if (
+		answer.decimal !== undefined &&
+		(answer.ast === undefined || answer.exactTooLong !== undefined)
+	)
+		return approximateCell(answer.decimal, divided);
+	if (answer.ast === undefined) return error(refusalOf(answer));
 	const node = answer.ast;
 	const approx = evaluate(node, { mode: 'decimal' });
 	if (approx.status !== 'value' || typeof approx.value !== 'number') {
@@ -1137,7 +1145,11 @@ function registryValue(answer: ReplExecutionResult, divided: boolean): CellValue
 	}
 	const value = approx.value;
 	if (Number.isNaN(value)) return error(NOT_REAL);
-	if (!Number.isFinite(value)) return error(INFINITE);
+	if (!Number.isFinite(value)) {
+		return answer.decimal === undefined
+			? error(INFINITE)
+			: approximateCell(answer.decimal, divided);
+	}
 	const exact = answer.approximateTerms !== true;
 	const written = shownValue(node, value, exact, divided);
 	return {
@@ -1167,11 +1179,37 @@ function approximateText(decimal: string, exact: boolean): string {
 	return `${exact ? '' : '≈ '}${decimalCommaText(text)}`;
 }
 
+/**
+ * Une case dont seule la valeur approchée du registre est connue (`=1000!`,
+ * `=2^3000` : écriture exacte trop longue, ou au-delà des nombres de la grille),
+ * écrite comme dans Calcul (`≈ 4,0239 × 10^2567`, Q-C10c-4 (a)). Trop grande pour
+ * entrer dans un calcul de la grille, elle le dit avec sa valeur.
+ */
+function approximateCell(decimal: string, divided: boolean): CellValue {
+	const shown = approximateText(decimal, false);
+	const value = Number(decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, 'e$1'));
+	if (!Number.isFinite(value)) return error(`${TOO_LARGE.slice(0, -1)} par la grille (${shown}).`);
+	return {
+		kind: 'number',
+		value,
+		node: decimalNode(value),
+		exact: false,
+		divided,
+		shown,
+		shownExact: false,
+		latex: null,
+		exactLatex: null
+	};
+}
+
 /** La phrase d'un refus du registre, dite dans la case. */
 function refusalOf(answer: ReplExecutionResult): string {
 	const indeterminate = /Forme indéterminée : (\S+)/.exec(answer.output);
 	if (indeterminate !== null) return `Calcul impossible : forme ${indeterminate[1]}.`;
 	const said = answer.output.replace(/^Erreur de calcul : /, '');
+	// Une raison du moteur, en anglais (`factorial: result too large…`) : jamais telle
+	// quelle sous les yeux de l'élève (revue de C10c)
+	if (/^[a-z]\w*: /.test(said)) return /too large/i.test(said) ? TOO_LARGE : reasonMessage(said);
 	return /[.!?]$/.test(said) ? said : `${said}.`;
 }
 
@@ -1180,7 +1218,9 @@ function refusalOf(answer: ReplExecutionResult): string {
  * sans unités (Q-C10c-3 (a)) — sinon le « k » de km passait pour un nom inconnu.
  */
 function typedUnitMessage(text: string): string | null {
-	const unit = /\[([^\]]+)\]/.exec(readNaturalQuantities(text.replace(/^\s*=/, ''), []).text);
+	// Une case citée devant l'unité (`=D1 km`) se lit comme un nombre
+	const typed = text.replace(/^\s*=/, '').replace(/\$?\b[A-Z]{1,2}\$?\d+\b/g, '1');
+	const unit = /\[([^\]]+)\]/.exec(readNaturalQuantities(typed, []).text);
 	return unit === null
 		? null
 		: `Une cellule calcule sans unités : écris le nombre seul, et l’unité (${unit[1]}) dans le titre de la colonne.`;
@@ -1775,6 +1815,25 @@ function recurrentTerms(ast: MathNode, memory: ObjectMemory): { ast: MathNode; i
 		}
 	});
 	return { ast: replaced, inexact };
+}
+
+/**
+ * Le rang d'une suite récurrente, calculé quand il vient d'une case (`=u(D1)`,
+ * `=u(D1+1)` : la case citée arrive entre parenthèses, `u((3))`) : le registre ne
+ * lit que le rang écrit en nombre (revue de C10c). Un rang qui n'est pas un entier
+ * positif reste tel quel, et le registre le refuse.
+ */
+function withRanks(ast: MathNode, memory: ObjectMemory): MathNode {
+	return transformAST(ast, {
+		enterFunction: (node) => {
+			const sequence = memory.get(node.name);
+			if (sequence?.kind !== 'sequence' || sequence.mode !== 'recurrence') return undefined;
+			if (node.args.length !== 1 || node.args[0].type === 'number') return undefined;
+			const n = numberOf(node.args[0]);
+			if (n === null || !Number.isSafeInteger(n) || n < 0) return undefined;
+			return { ...node, args: [mathNumber(String(n))] };
+		}
+	});
 }
 
 function numberOf(node: MathNode): number | null {

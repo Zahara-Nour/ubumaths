@@ -6,19 +6,14 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10c codée, PR pas encore ouverte (après #3653)._
+_Mis à jour le 2026-12-04, C10c revue et corrigée, PR en cours d'ouverture (après #3653)._
 
-- **État** : C10c codée et commitée sur sa branche (section « PR C10c — fait ») ; tests ciblés
-  verts (grille, registre, tableur : 11 880), `check:incremental` 0 ; suite serveur complète à
-  relancer (interrompue par le /clear).
-- **Prochaine action** : `pnpm test:server` complet ; mesure 300 formules avant / après (test
-  jetable prêt dans le scratchpad, perdu au /clear : 10 genres × 30 lignes, 7 passes, `computeGrid`,
-  sur un worktree détaché d'`origin/main` puis la branche) ; revue `code-reviewer` Opus ;
-  `pnpm docs:check-a-jour --depuis origin/main` ; inscrire l'écart `ln(i)` → 0 (`pnpm ecarts
-ajouter`, sur main) ; PR, `pr:merger`. Puis C8c, C9.
-- **En attente de David** : rien (Q-C10c-1 à 5 validées, (a) partout).
-- **Pièges** : `pi` en lettres refusé ; les complexes (`2i`) ne doivent pas tomber dans le refus
-  V192 ; tests client des `.svelte` touchés fichier par fichier avant push.
+- **État** : C10c codée, revue Opus faite et ses retours corrigés (section « PR C10c — fait ») ;
+  tests Atelier + registre + mémoire verts (11 744), `check:incremental` 0, cliquet tenu.
+- **Prochaine action** : PR C10c ouverte → `pnpm pr:merger` ; puis C8c, C9.
+- **En attente de David** : rien.
+- **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
+  route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10c`, `feat/registre-reference-c10c`.
 
 - **Bloc précédent (après #3653)** : C10b-4 mergée (`.asymptotes` au registre, vue Graphe) ;
@@ -6714,3 +6709,19 @@ calcule sans unités, la phrase juste ; Q-C10c-4 (a) un grand nombre écrit comm
   titre de la colonne »).
 - **Vus, non touchés** : `ln(i)` répond `0` au registre (faux, i n'est pas réel) ; `0^(-1)` est
   écrit `1/0` par Calcul avant son refus.
+- **Mesure** (300 formules, 10 genres × 30 lignes, `computeGrid` sans état précédent, médiane de
+  7 passes, alterné avec `origin/main` sous la même charge) : ≈ 25-30 ms avant, ≈ 43 ms après
+  (× 1,5 à 1,7) ; le surcoût vient des écritures exactes (`(1+√5)/2·A`, `ln(A)`), que le registre
+  calcule désormais. Moins de 0,2 ms par formule ; la grille ne refait que les cases touchées.
+- **Revue `code-reviewer` Opus** — corrigé : rang d'une suite récurrente pris dans une case
+  (`=u(D1)`, `=u(D1+1)` refusés : bloquant, `withRanks`) ; raison anglaise du moteur dans la case
+  (`=100000!` → « Le résultat est trop grand pour être calculé. ») ; écriture exacte trop longue
+  recalculée par la grille (`=(1+1/10000)^10000`, 5 s) → la valeur approchée du registre
+  (`≈ 2,7181`) ; `=1000!`, `=2^3000` → « Le résultat est trop grand pour être calculé par la
+  grille (≈ 4,0239 × 10^2567). » ; V192 ne refuse plus un résultat qui garde un `i`
+  (`sqrt(-1)*i`, `sqrt(-1)+i` : calculs de complexes dans Calcul, comme `2i+sqrt(-1)`) ; `=D1 km`
+  → la phrase des unités ; `=D1+1` avec D1 = `=60°` refusé (angle + nombre), testé. Écarts
+  inscrits : V213 (fonction d'un complexe qui perd sa partie imaginaire, `exp(i)` → e, preuve
+  dans `tests/ecarts/mathast.test.ts`), V214 (refus manqué après simplification, `=0*ln(0)` → 0).
+- **Session** : ~5 h perdues le 2026-12-04 (18 h 30 → 23 h 35) sur une demande d'autorisation
+  (`rm` + `git worktree remove --force` pour ranger la mesure), David à distance.

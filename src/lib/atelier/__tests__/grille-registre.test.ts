@@ -231,3 +231,79 @@ describe('C10c-N3 : la grille garde sa lecture, ses fonctions et son affichage',
 		}
 	});
 });
+
+// =============================================================================
+// Revue de C10c (Opus) : les retours
+// =============================================================================
+
+describe('Revue de C10c : le rang d’une suite pris dans une case', () => {
+	function rankCell(rank: string, formula: string): CellValue {
+		return withCells({ D1: rank, D2: formula }).cellValue(3, 2);
+	}
+
+	it('D1 = 3, =u(D1) : 15', () => {
+		const v = rankCell('3', '=u(D1)');
+		expect(v.kind === 'number' && v.shown).toBe('15');
+	});
+
+	it('D1 = 3, =u(D1+1) : 31', () => {
+		const v = rankCell('3', '=u(D1+1)');
+		expect(v.kind === 'number' && v.shown).toBe('31');
+	});
+
+	it('D1 = 0, =u(D1) : 1', () => {
+		const v = rankCell('0', '=u(D1)');
+		expect(v.kind === 'number' && v.shown).toBe('1');
+	});
+
+	it('D1 = =1+2, =u(D1) : 15', () => {
+		const v = rankCell('=1+2', '=u(D1)');
+		expect(v.kind === 'number' && v.shown).toBe('15');
+	});
+
+	it('D1 = 2,5 : le rang reste refusé', () => {
+		const v = rankCell('2,5', '=u(D1)');
+		expect(v.kind).toBe('error');
+	});
+});
+
+describe('Revue de C10c : les très grands nombres, comme dans Calcul', () => {
+	it('=1000! : ≈ 4,0239 × 10^2567, trop grand pour la grille', () => {
+		expect(message('=1000!')).toBe(
+			'Le résultat est trop grand pour être calculé par la grille (≈ 4,0239 × 10^2567).'
+		);
+	});
+
+	it('=2^3000 : ≈ 1,2302 × 10^903, trop grand pour la grille', () => {
+		expect(message('=2^3000')).toBe(
+			'Le résultat est trop grand pour être calculé par la grille (≈ 1,2302 × 10^903).'
+		);
+	});
+
+	it('=(1+1/10000)^10000 : ≈ 2,7181, la valeur approchée du registre', () => {
+		const v = numberCell('=(1+1/10000)^10000');
+		expect(v.exact).toBe(false);
+		expect(v.shown).toBe('≈ 2,7181');
+		expect(v.value).toBeCloseTo(2.7181, 4);
+	});
+
+	it('=100000! : une phrase en français', () => {
+		expect(message('=100000!')).toBe('Le résultat est trop grand pour être calculé.');
+	});
+});
+
+describe('Revue de C10c : unités et angles', () => {
+	it('D1 = 5, =D1 km : la phrase des unités', () => {
+		const v = withCells({ D1: '5', D2: '=D1 km' }).cellValue(3, 2);
+		expect(v.kind === 'error' && v.message).toBe(
+			'Une cellule calcule sans unités : écris le nombre seul, et l’unité (km) dans le titre de la colonne.'
+		);
+	});
+
+	it('D1 = =60°, =D1+1 : un angle et un nombre ne s’ajoutent pas', () => {
+		const v = withCells({ D1: '=60°', D2: '=D1+1' }).cellValue(3, 2);
+		expect(v.kind === 'error' && v.message).toBe(
+			'On ne peut pas ajouter un angle et un nombre sans unité.'
+		);
+	});
+});
