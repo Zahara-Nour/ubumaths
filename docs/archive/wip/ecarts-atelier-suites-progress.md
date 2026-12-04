@@ -1,23 +1,18 @@
 ---
 title: Lot d'écarts atelier-suites — journal
 date: 2026-12-04
-status: en cours
+status: fini
 ---
 
 # Lot d'écarts `atelier-suites`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, revue Opus traitée, PR à ouvrir._
+_Mis à jour le 2026-12-04, après #3652._
 
-- **État** : V161, V167, V176, V177 corrigés ; revue Opus traitée (rang qui suit la formule,
-  rang qui survit à l'enregistrement, V176 sur un rang calculé) ; `test:server` complet vert
-  avant la revue, dossiers touchés verts après ; `check:incremental` 0 ; cliquet tenu.
-- **Prochaine action** : ouvrir la PR, `pnpm pr:merger`.
-- **En attente de David** : rien.
-- **Pièges en cours** : après merge, barrer V161, V167, V176, V177 au registre. V211 (`n 2`,
-  cas voisin de V161) inscrit au registre, hors de ce lot.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-suites` · `fix/ecarts-atelier-suites`.
+- **État** : lot fini. V161, V167, V176, V177 clos au registre (#3652) ; V211 (cas voisin de V161,
+  antérieur) inscrit, « À ranger » dans `ecarts-lots.md`. · **Prochaine action** : aucune.
+- **En attente de David** : rien. · **Worktree / branche** : retirés par `pr:merger`.
 
 ## Historique
 
