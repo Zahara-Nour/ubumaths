@@ -358,7 +358,9 @@ Calcul ces refus ne créent rien. Un point se tape `A = (1 ; 2)` (G3) : `looksLi
 (un « ; » de premier niveau, ou une virgule qui sépare : `(1, 2)` est refusé par P6, `(1,2)` reste
 le décimal 1,2 de #983) ; `parsePoint` lit chaque coordonnée comme une valeur (virgule décimale,
 fractions, P3), sans unité (P8), sans x ni y. `A(1 ; 2)` répond « Pour définir un point, écris
-A = (1 ; 2). » (P5). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
+A = (1 ; 2). » (P5), tapé aussi dans le champ de maths (`A\left(1;2\right)`, V183) ; `C(10 ; 3)`
+ajoute « pour une combinaison, écris 3 parmi 10 » (V185). `3 parmi 10` se lit `binom(10 ; 3)`
+(`withChooseWritten`, `calcul.ts`, V185, David, 2026-12-04). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
 Calcul (`figureAnswer`, `object-memory/figure-line.ts`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
 (`A + 1`, `2A`) ou une définition (`a = A + 1`) est refusé (« On ne calcule pas encore avec des
 points. », `figureCitedMessage`, P9), y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
@@ -558,8 +560,9 @@ Tout autre second membre garde son arc (`2cos(π/5) − 1`, `1/3`).
 `familyInDegrees`) et que l'inconnue est un angle (elle figure dans un sin, cos, tan) — V129,
 2026-11-26 ; `domainOfDegrees`, `solve.command.ts`, `degreeValues`, `solve-latex.ts` :
 `.résoudre cos(x) = cos(20°) dans [0;360]` → `S = {20° ; 340°}`. Les bornes sont converties en
-radians pour le calcul, les solutions relues en degrés (tout ou rien : `sin(x) = 2sin(10°) dans
-[0;360]` garde ses deux arcsin). Une borne avec π (`dans [0 ; 2π]`) garde la lecture en
+radians pour le calcul, les solutions relues en degrés. Sans mesure simple en degrés, elles
+restent en degrés, approchées au dixième (`approximateDegreeValues`, V136, David, 2026-12-04) :
+`sin(x) = 2sin(10°) dans [0;360]` → `S ≈ {20,3° ; 159,7°}`. Une borne avec π (`dans [0 ; 2π]`) garde la lecture en
 radians (π/9 et 17π/9), comme `x^2 = cos(20°) dans [0;5]`, où x n'est pas un angle.
 Le moteur de `.résoudre` reçoit les degrés tels quels : le registre les lit lui-même. **Une variable en degrés** (choix prudent, à trancher par David) :
 `f(x) = cos(x°)` est acceptée — exacte, `cos(πx/180)`, et c'est l'arbre que trace le Graphe ; un
@@ -863,7 +866,9 @@ passe l'ARBRE substitué au moteur : le texte maison (`toCustom`, `{ x si x<2, �
 Q3 (au registre depuis la PR C6a : `piecewiseRefusalIn`, `context-arguments.ts`) : toute commande sauf `.domaine`, `.tabuler`, `.évaluer` (elle répond l'image, comme `f(3)` — Q-C6-1, David, 2026-12-02) et `.résoudre` d'une équation,
 `f′` et les boutons sauf « Image », « Tabuler » et « Résoudre » refusent une fonction par morceaux ou qui en cite une (« f est définie par
 morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (réunion des conditions de
-ses morceaux) ». La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
+ses morceaux) ». `.domaine k` d'une fonction qui CITE des morceaux (`k(x) = g(x) + 1`) est refusée :
+« .domaine ne sait pas encore lire une fonction qui cite une fonction par morceaux. » (V180,
+David, 2026-12-04) ; le refus des autres commandes ne la propose plus pour une telle fonction. La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
 `\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
 `parse.ts`.
 
@@ -3302,6 +3307,10 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     seulement approchée (`sqrt(2)`) n'en a pas, ni ce qui en dépend ; l'écart type n'en a que si
     la variance est un carré. Le tableau valeur / effectif / fréquence (`40 %`, `2/5`) / effectif
     cumulé est rangé à part (`result.frequencyRows`), absent du texte (Q-C8a bis-1, David).
+    Un effectif est un nombre entier : `.stats 1 ; 2 : 1,5 ; 3` est refusée (« Un effectif est un
+    nombre entier : 1,5 n'en est pas un. », V186, David, 2026-12-04).
+    Une commande de calcul juge les unités de son argument comme une ligne quand il se lit en
+    entier, sans lettre : `.simplifier 90° + 1` est refusée (V184).
     Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
     écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,

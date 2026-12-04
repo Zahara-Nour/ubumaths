@@ -89,10 +89,14 @@ export interface ComposedCondition {
 // =============================================================================
 
 /**
- * Un appel `f(…)` sans parenthèse dans l'argument, dérivée comprise (`f'(5)`,
- * `f′(5)` : f′ hérite de l'ensemble de f, lot 2).
+ * Le début d'un appel `f(`, dérivée comprise (`f'(5)`, `f′(5)` : f′ hérite de
+ * l'ensemble de f, lot 2) ; l'argument va jusqu'à la parenthèse qui ferme
+ * (`f(sqrt(9))`, `f((-1))`, V179).
  */
-const CALL = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)\(([^()]*)\)/g;
+const CALL_START = /(?<![A-Za-z_\\])([A-Za-z](?:_\d+)?)(['′]*)\(/g;
+
+/** `\left(` et `\right)` du champ de maths : des parenthèses (V179). */
+const SIZED_PARENTHESIS = /\\(?:left|right)(?=[()])/g;
 
 /**
  * `f_3`, `f_{12}` : la valeur f(3) écrite avec un indice — pas après une lettre
@@ -132,18 +136,42 @@ export function outsideIntervalMessage(name: string, written: string, domain: Do
 	return `${written} n'est pas dans l'ensemble de définition de ${name}, ${intervalText(domain)}.`;
 }
 
+/** Les appels `f(…)` d'un texte, argument entier (parenthèses équilibrées). */
+function callsIn(input: string): { name: string; primes: string; argument: string }[] {
+	const calls: { name: string; primes: string; argument: string }[] = [];
+	for (const match of input.matchAll(CALL_START)) {
+		const start = (match.index ?? 0) + match[0].length;
+		let depth = 1;
+		let end = start;
+		while (end < input.length && depth > 0) {
+			if (input[end] === '(') depth++;
+			else if (input[end] === ')') depth--;
+			end++;
+		}
+		if (depth === 0)
+			calls.push({ name: match[1], primes: match[2], argument: input.slice(start, end - 1) });
+	}
+	return calls;
+}
+
 /**
  * I4 : le refus d'un calcul qui évalue une fonction hors de son ensemble
  * (`f(5)` avec f sur [0 ; 2]), ou `null`. Seuls les arguments NOMBRES sont
- * jugés (`f(2+3)` compris) ; `f(x+1)` est une expression, pas une image.
+ * jugés (`f(2+3)`, `f(sqrt(9))`, `f\left(-1\right)` compris) ; `f(x+1)` est
+ * une expression, pas une image.
  */
-export function outsideSetRefusal(lookup: SetLookup, input: string): string | null {
-	for (const [, name, primes, argument] of input.matchAll(CALL)) {
+export function outsideSetRefusal(lookup: SetLookup, typed: string): string | null {
+	const input = typed.replace(SIZED_PARENTHESIS, '');
+	for (const { name, primes, argument } of callsIn(input)) {
 		const domain = lookup.domainOf(name);
 		if (domain === null) continue;
 		const value = lookup.constant(argument);
 		if (value === null || containsValue(domain, value)) continue;
-		return outsideIntervalMessage(shownName(name, primes.length), shownWritten(argument), domain);
+		return outsideIntervalMessage(
+			shownName(name, primes.length),
+			shownWritten(unwrapped(argument)),
+			domain
+		);
 	}
 	// `f_3` : f(3), que le registre lit lui-même dans l'arbre (PR C5)
 	for (const [, name, plain, braced] of input.matchAll(INDEXED_CALL)) {
@@ -395,6 +423,21 @@ export function segmentRefusal(
 	}
 	const whole = `[${low.written} ; ${high.written}]`.replace(/-/g, '−');
 	return `Une partie de ${whole}, ${intervalText(outside)}, n'est pas dans l'ensemble de définition de ${cited.name}, ${intervalText(cited.domain)}.`;
+}
+
+/** `(-1)`, `((2))` : la valeur sans les parenthèses qui l'entourent toute (V179). */
+function unwrapped(written: string): string {
+	let text = written.trim();
+	while (text.startsWith('(') && text.endsWith(')')) {
+		let depth = 0;
+		const closesAtEnd = [...text].every((c, i) => {
+			depth += c === '(' ? 1 : c === ')' ? -1 : 0;
+			return depth > 0 || i === text.length - 1;
+		});
+		if (!closesAtEnd) break;
+		text = text.slice(1, -1).trim();
+	}
+	return text;
 }
 
 /** Une valeur tapée dans une commande, à l'écran : `\pi` (relu ainsi par Calcul) redevient π. */

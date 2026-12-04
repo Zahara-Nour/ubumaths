@@ -421,7 +421,7 @@ describe('revue de la PR C6a', () => {
 	it('.évaluer : une fonction qui cite des morceaux, une fonction en attente', () => {
 		const citing = ['g(x) = x pour x < 2 ; x^2 sinon', 'k(x) = g(x)+1'];
 		const refusal =
-			"REFUS: k cite une fonction définie par morceaux : .évaluer ne l'étudie pas encore. Calcule ses images, par exemple k(3), ou son ensemble avec .domaine k.";
+			"REFUS: k cite une fonction définie par morceaux : .évaluer ne l'étudie pas encore. Calcule ses images, par exemple k(3).";
 		expect(inAtelier(citing, '.évaluer k en x=3')).toBe(refusal);
 		expect(inRegistry(citing, '.évaluer k en x=3')).toBe(refusal);
 		const waiting = ['g(x) = x pour x < k ; x^2 sinon'];

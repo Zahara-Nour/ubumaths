@@ -205,9 +205,12 @@ describe('refus inchangés (C8a bis-E1)', () => {
 });
 
 describe('revue de C8a bis', () => {
-	it('médiane choisie à la tolérance de describe : pas de fraction qui la contredit', () => {
-		const median = quantity(alone('.stats 1 ; 2 ; 3 : 1 ; 0,99999999999999 ; 2'), 'median');
-		expect(median.fraction === undefined || Number(median.text.replace(',', '.')) === 3).toBe(true);
+	// La médiane à la tolérance de describe ne se voit plus : un effectif presque
+	// entier est refusé (V186, David, 2026-12-04)
+	it('un effectif presque entier (0,99999999999999) est refusé', () => {
+		expect(alone('.stats 1 ; 2 ; 3 : 1 ; 0,99999999999999 ; 2').output).toBe(
+			"Un effectif est un nombre entier : l'effectif n° 2 n'en est pas un."
+		);
 	});
 
 	it('fractions géantes : ni NaN, ni fraction illisible', () => {
