@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: 1 lot en cours (questions-correction)
+status: 2 lots en cours (questions-correction, atelier-suites)
 ---
 
 # Écarts ouverts : la seule liste de travail
@@ -59,7 +59,7 @@ Ordre de prise : de haut en bas. « Pris par » : vide = libre ; `ecarts-<lot> (
 | `variations`             | V200, V201                                                     |                                          | `.variations` (minimum global sur une borne, `x^x`). Code de `.variations` que modifie `registre-reference` (C10b) : **attend la fin de C10b**.                                   |
 | `ecran-blocs`            | E93, E94, E99, D40                                             | fait (#3649, 2026-12-04)                 | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
 | `questions-correction`   | E95, V137, L87, V156                                           | ecarts-questions-correction (2026-12-04) | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                             |
-| `atelier-suites`         | V161, V167, V176, V177                                         |                                          | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                          |
+| `atelier-suites`         | V161, V167, V176, V177                                         | ecarts-atelier-suites (2026-12-04)       | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                          |
 | `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97 |                                          | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. Même remarque que ci-dessus. |
 | `messagerie-2`           | L128, L129, L130, L136                                         |                                          | Relevés à la relecture du 2026-11-26, non revérifiés ; preuves à écrire.                                                                                                          |
 | `divers`                 | V140, L141, L142, L143, E98, T35                               |                                          | Petits défauts sans zone commune (modales, cache, courriel de bienvenue, modération, carnet, purge). T35 : vérifier le code, puis question à David.                               |
@@ -76,21 +76,22 @@ Chaque bug visible y demande un choix de forme : phase 0 avec David. Sondes par 
 l'Atelier (`runInput`), jamais `pnpm math`. Agent `mathast-expert`, revue `code-reviewer` en Opus.
 `registre-reference` travaille aussi dans `mathAST/cli` : lire son « Reprendre ici » avant.
 
-| Lot                     | Écarts                                                                     | Pris par | Notes                                                                                                                                            |
-| ----------------------- | -------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mathast-integrales`    | V17, V64, V98, V99, V100, V101, V205                                       |          | Intégrales et primitives. V205 : aire de la partie entière (saut pris pour une singularité).                                                     |
-| `mathast-solveur`       | V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198           |          | Solveur et domaine. V164 en premier (David, 2026-12-01).                                                                                         |
-| `mathast-refus-valeurs` | V168, V169, V170, V171, V172, V173, V174, V175, V192, V193                 |          | Calcul hors du domaine non refusé, valeurs approchées fausses, `mod`.                                                                            |
-| `mathast-commandes`     | V151, V152, V153, V154, V157, L137, L138, L139, V204                       |          | `avec x > 0`, phrases des commandes, lecture sans parenthèses. V204 : `g'(3)` sur \|x − 2\| dit « sans définition » au lieu du refus de dériver. |
-| `mathast-decisions`     | D31, D32, D34, D36                                                         |          | Tranchés le 2026-11-24 (D31 : ℝ privé de 1/2).                                                                                                   |
-| `mathast-equivalence`   | V199                                                                       |          | Racines n-ièmes (n ≥ 3) d'une fraction : écritures égales non jugées équivalentes.                                                               |
-| `mathast-divers`        | V34, V78, V79, V83, V86, V87, V97, V102, L15, L25, L66, L67, L68, L72, M39 |          | À recouper en deux si la session s'étire. L66 : aucune saisie ne le déclenche.                                                                   |
+| Lot                     | Écarts                                                                           | Pris par | Notes                                                                                                                                                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mathast-integrales`    | V17, V64, V98, V99, V100, V101, V205, V206                                       |          | Intégrales et primitives. V205 : aire de la partie entière (saut pris pour une singularité). V206 : `e^(-x^2)/sqrt(x)` sur [0 ; 1] dit « diverge ».                                                                 |
+| `mathast-solveur`       | V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198                 |          | Solveur et domaine. V164 en premier (David, 2026-12-01).                                                                                                                                                            |
+| `mathast-refus-valeurs` | V168, V169, V170, V171, V172, V173, V174, V175, V192, V193                       |          | Calcul hors du domaine non refusé, valeurs approchées fausses, `mod`.                                                                                                                                               |
+| `mathast-commandes`     | V151, V152, V153, V154, V157, L137, L138, L139, V204, V208                       |          | `avec x > 0`, phrases des commandes, lecture sans parenthèses. V204 : `g'(3)` sur \|x − 2\| dit « sans définition » au lieu du refus de dériver. V208 : `.tangente abs(x) en -3` approchée (même refus de dériver). |
+| `mathast-decisions`     | D31, D32, D34, D36                                                               |          | Tranchés le 2026-11-24 (D31 : ℝ privé de 1/2).                                                                                                                                                                      |
+| `mathast-equivalence`   | V199                                                                             |          | Racines n-ièmes (n ≥ 3) d'une fraction : écritures égales non jugées équivalentes.                                                                                                                                  |
+| `mathast-divers`        | V34, V78, V79, V83, V86, V87, V97, V102, L15, L25, L66, L67, L68, L72, M39, V209 |          | À recouper en deux si la session s'étire. L66 : aucune saisie ne le déclenche. V209 : accolades dans le texte d'une réponse (`toCustom`), à confirmer.                                                              |
 
 ## Portés par un chantier
 
 | Écarts     | Chantier             | Où                                                                                                                |
 | ---------- | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | V194, V195 | `registre-reference` | PR C10b (questions du dessin : extremums, asymptotes)                                                             |
+| V207       | `registre-reference` | prochaine action (`.tangente sin(x) en pi/4`, π refusé), avant C10b-4                                             |
 | V196       | `registre-reference` | PR C10c (grille)                                                                                                  |
 | D30, V203  | `registre-reference` | l'étape D (`pnpm math` répond comme l'Atelier)                                                                    |
 | V165       | `registre-reference` | C9 (retrait du sac : `a := 2` puis `f(3)` sans contexte ; l'Atelier, `pnpm math` et le contexte répondent déjà 6) |
