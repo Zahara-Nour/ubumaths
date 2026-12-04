@@ -21,6 +21,10 @@
  * la vue Graphe et le panneau de la courbe lisent la réponse rangée (pente,
  * point de contact, valeur de l'intégrale) et la phrase de refus du registre.
  *
+ * Asymptotes (PR C10b-4) : `.asymptotes <f> dans ]xMin ; xMax[` ; l'intervalle
+ * ne borne que les verticales. La vue Graphe trace ce qu'elle lit (exactes ou
+ * approchées) ; un refus : rien de tracé.
+ *
  * ⚠️ Un nombre en notation scientifique (`1e-7`, un paramètre lié) s'écrirait
  * `1e-7` et se relirait 1·e − 7, e d'Euler : la ligne l'écrit en décimal plein
  * (`0.0000001`, `plainNumbers`).
@@ -30,7 +34,7 @@
 
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Viewport } from './types';
-import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import type { AnswerAsymptote, ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { mapNode } from '#lib/mathAST/transforms.ts';
@@ -225,6 +229,30 @@ export function extremaPoints(expression: MathNode, viewport: Viewport): readonl
 	return askRegistry(line).filter(
 		(p) => p.extremum !== undefined && p.x >= viewport.xMin && p.x <= viewport.xMax
 	);
+}
+
+/**
+ * La ligne posée au registre pour les asymptotes (PR C10b-4) :
+ * `.asymptotes <f> dans ]a ; b[`, en langue interne ; `null` pour une fenêtre vide.
+ */
+export function asymptotesLine(expression: MathNode, viewport: Viewport): string | null {
+	const bounds = outwardBounds(viewport.xMin, viewport.xMax);
+	if (bounds === null) return null;
+	return `.asymptotes ${toCustom(plainNumbers(expression))} dans ]${bounds.lower} ; ${bounds.upper}[`;
+}
+
+/**
+ * Les asymptotes de `expression`, demandées au registre (PR C10b-4) ; un refus :
+ * aucune. Les verticales hors de la fenêtre sont à écarter par l'appelant.
+ */
+export function registryAsymptotes(
+	expression: MathNode,
+	viewport: Viewport
+): readonly AnswerAsymptote[] {
+	const line = asymptotesLine(expression, viewport);
+	if (line === null) return [];
+	const answer = askRegistryAnswer(line);
+	return answer.ok ? (answer.result.asymptotes ?? []) : [];
 }
 
 /**

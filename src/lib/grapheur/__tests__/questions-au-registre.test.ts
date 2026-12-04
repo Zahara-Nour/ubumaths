@@ -20,7 +20,13 @@ import {
 import { createEvaluator } from '../evaluator';
 import { findAllIntersections } from '../intersections';
 import { parseFunction } from '../evaluator';
-import { integralLine, registryLine, tangentLine, variationsLine } from '../registry-questions';
+import {
+	asymptotesLine,
+	integralLine,
+	registryLine,
+	tangentLine,
+	variationsLine
+} from '../registry-questions';
 import type { ExplicitFunction, Viewport } from '../types';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 
@@ -278,5 +284,66 @@ describe('tangente et intégrale demandées au registre (C10b-3)', () => {
 		expect(integralRefusal(f, 0, 2)).toBe(
 			"L'intégrale diverge ou n'est pas définie sur [0 ; 2] : la primitive n'y est pas définie (x ≈ 1)."
 		);
+	});
+});
+
+describe('asymptotes demandées au registre (C10b-4)', () => {
+	const analysisOf = (latex: string, window: Viewport = viewport) =>
+		analyzeAllFunctions(toAnalysisInputs([curve(latex)]), window)[0];
+
+	it('la ligne posée : .asymptotes <f> dans ]a ; b[', () => {
+		const ast = parseFunction('\\frac{1}{x}').ast;
+		if (!ast) throw new Error('lecture');
+		expect(asymptotesLine(ast, { xMin: -2.0004, xMax: 8.3337, yMin: -5, yMax: 15 })).toBe(
+			'.asymptotes 1/x dans ]-2.02 ; 8.35['
+		);
+	});
+
+	it('(2x + 1)/(x − 1) : x = 1 et y = 2, exactes', () => {
+		const analysis = analysisOf('\\frac{2x+1}{x-1}');
+		expect(analysis.verticalAsymptotes.map((a) => [a.x, a.exactLatex])).toEqual([[1, 'x = 1']]);
+		expect(analysis.horizontalAsymptotes.map((a) => [a.y, a.direction, a.exactLatex])).toEqual([
+			[2, 'both', 'y = 2']
+		]);
+	});
+
+	it('V195 : |x − 2| n’a pas d’asymptote (plus de faux y = x − 2)', () => {
+		const analysis = analysisOf('|x-2|');
+		expect(analysis.obliqueAsymptotes).toEqual([]);
+		expect(analysis.horizontalAsymptotes).toEqual([]);
+		expect(analysis.verticalAsymptotes).toEqual([]);
+	});
+
+	it('tan x : les verticales de la fenêtre, abscisses exactes (π/2, …)', () => {
+		const analysis = analysisOf('\\tan(x)', { xMin: -5, xMax: 5, yMin: -10, yMax: 10 });
+		expect(analysis.verticalAsymptotes.map((a) => a.x)).toEqual(
+			[-1.5, -0.5, 0.5, 1.5].map((k) => k * Math.PI)
+		);
+		expect(analysis.verticalAsymptotes[2].exactLatex).toBe('x = \\dfrac{\\pi}{2}');
+	});
+
+	it('√(x² + 1) : y = −x en −∞, y = x en +∞, exactes', () => {
+		const analysis = analysisOf('\\sqrt{x^2+1}');
+		expect(analysis.obliqueAsymptotes.map((a) => [a.m, a.b, a.direction, a.exactLatex])).toEqual([
+			[-1, 0, 'left', 'y = -x'],
+			[1, 0, 'right', 'y = x']
+		]);
+	});
+
+	it('arctan : deux horizontales APPROCHÉES, sans écriture exacte', () => {
+		const analysis = analysisOf('\\arctan(x)');
+		const found = analysis.horizontalAsymptotes.map((a) => [a.direction, a.exactLatex]);
+		expect(found).toEqual([
+			['left', undefined],
+			['right', undefined]
+		]);
+		expect(analysis.horizontalAsymptotes[1].y).toBeCloseTo(Math.PI / 2, 3);
+	});
+
+	it('x³/(x − 1) : la courbe asymptote y = x² + x + 1', () => {
+		const analysis = analysisOf('\\frac{x^3}{x-1}');
+		expect(analysis.polynomialAsymptotes.map((a) => [a.coefficients, a.direction])).toEqual([
+			[[1, 1, 1], 'both']
+		]);
 	});
 });

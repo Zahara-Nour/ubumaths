@@ -29,29 +29,30 @@ import type { ExplicitFunction } from './types';
 import { createEvaluator } from './evaluator';
 import type { VariableBindings } from './evaluator';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import type { AnswerAsymptote } from '#lib/mathAST/cli/web/types.ts';
 import type { CompiledFn } from '#lib/mathAST/eval/compile.ts';
 import { compile } from '#lib/mathAST/eval/compile.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { visitAST } from '#lib/mathAST/visitor.ts';
 import {
 	DEFAULT_SAMPLES,
+	determineBehavior,
 	NO_SINGULARITIES,
 	numericHorizontalAsymptotes,
 	numericObliqueAsymptotes,
 	numericPolynomialAsymptotes,
 	numericVerticalAsymptotes,
-	singularities,
 	type Singularities
 } from '#lib/mathAST/analysis/asymptotes-numeric.ts';
 import {
 	askRegistryAnswer,
 	extremaPoints,
 	integralLine,
+	registryAsymptotes,
 	solvedPoints,
 	tangentLine,
 	type RegistryAnswer
 } from './registry-questions';
-import { exactAsymptotes } from './asymptotes-exactes';
 import { touchesZero } from '#lib/mathAST/analysis/near-zero.ts';
 import { restrictAnalysis, type Restriction } from './restriction';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
@@ -498,27 +499,108 @@ export function analyzeFunction(
 		extrema = findExtrema(evaluator, viewport, functionId);
 	}
 
-	// Symbolique d'abord : sur une fraction rationnelle, la division euclidienne
-	// donne les trois familles d'un coup, exactement et sans sondage. Partout
-	// ailleurs elle rend `null` et le numérique reprend la main, en silence.
-	const exact = ast ? exactAsymptotes(ast.expression, functionId) : null;
+	if (ast) {
+		// Les asymptotes, demandées au registre (PR C10b-4) : la même réponse
+		// que `.asymptotes f dans ]xMin ; xMax[` tapée par un élève
+		return {
+			functionId,
+			roots,
+			extrema,
+			...asymptotesFromRegistry(registryAsymptotes(ast.expression, viewport), {
+				evaluator,
+				viewport,
+				functionId
+			})
+		};
+	}
 
 	return {
 		functionId,
 		roots,
 		extrema,
-		verticalAsymptotes: findVerticalAsymptotes(
-			evaluator,
-			viewport,
-			functionId,
-			DEFAULT_SAMPLES,
-			ast ? singularities(ast.expression) : NO_SINGULARITIES
-		),
-		horizontalAsymptotes:
-			exact?.horizontal ?? findHorizontalAsymptotes(evaluator, functionId, ast?.expression),
-		obliqueAsymptotes: exact?.oblique ?? findObliqueAsymptotes(evaluator, functionId),
-		polynomialAsymptotes: exact?.polynomial ?? findPolynomialAsymptotes(evaluator, functionId)
+		verticalAsymptotes: findVerticalAsymptotes(evaluator, viewport, functionId),
+		horizontalAsymptotes: findHorizontalAsymptotes(evaluator, functionId),
+		obliqueAsymptotes: findObliqueAsymptotes(evaluator, functionId),
+		polynomialAsymptotes: findPolynomialAsymptotes(evaluator, functionId)
 	};
+}
+
+/** Les quatre familles d'asymptotes que la vue Graphe trace. */
+type AsymptoteFamilies = Pick<
+	FunctionAnalysis,
+	'verticalAsymptotes' | 'horizontalAsymptotes' | 'obliqueAsymptotes' | 'polynomialAsymptotes'
+>;
+
+/**
+ * La réponse rangée du registre, dans les types du tracé. Une asymptote exacte
+ * porte son équation (`exactLatex`) ; une approchée, aucune : l'étiquette écrit
+ * alors la valeur mesurée. Une famille de verticales rangée seule (trop serrées
+ * dans la fenêtre) n'est pas tracée, comme avant : un mur de traits ne se lit pas.
+ */
+function asymptotesFromRegistry(
+	found: readonly AnswerAsymptote[],
+	curve: {
+		readonly evaluator: (x: number) => number | null;
+		readonly viewport: Viewport;
+		readonly functionId: string;
+	}
+): AsymptoteFamilies {
+	const { evaluator, viewport, functionId } = curve;
+	const exactLatex = (asymptote: AnswerAsymptote): { exactLatex?: string } =>
+		asymptote.approached ? {} : { exactLatex: asymptote.latex };
+	const families: {
+		verticalAsymptotes: VerticalAsymptote[];
+		horizontalAsymptotes: HorizontalAsymptote[];
+		obliqueAsymptotes: ObliqueAsymptote[];
+		polynomialAsymptotes: PolynomialAsymptote[];
+	} = {
+		verticalAsymptotes: [],
+		horizontalAsymptotes: [],
+		obliqueAsymptotes: [],
+		polynomialAsymptotes: []
+	};
+	for (const asymptote of found) {
+		const [first = 0, second = 0] = asymptote.coefficients;
+		const direction = asymptote.side;
+		switch (asymptote.kind) {
+			case 'vertical':
+				if (asymptote.family !== undefined) break;
+				if (first < viewport.xMin || first > viewport.xMax) break;
+				families.verticalAsymptotes.push({
+					x: first,
+					functionId,
+					behavior: determineBehavior(evaluator, first),
+					...exactLatex(asymptote)
+				});
+				break;
+			case 'horizontal':
+				families.horizontalAsymptotes.push({
+					y: first,
+					functionId,
+					direction,
+					...exactLatex(asymptote)
+				});
+				break;
+			case 'oblique':
+				families.obliqueAsymptotes.push({
+					m: second,
+					b: first,
+					functionId,
+					direction,
+					...exactLatex(asymptote)
+				});
+				break;
+			case 'curve':
+				families.polynomialAsymptotes.push({
+					coefficients: asymptote.coefficients,
+					functionId,
+					direction,
+					...exactLatex(asymptote)
+				});
+				break;
+		}
+	}
+	return families;
 }
 
 /**
