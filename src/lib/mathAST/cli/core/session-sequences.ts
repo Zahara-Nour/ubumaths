@@ -485,6 +485,12 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 			if (isExplicitSequence(state, n.name) && isNumber(argument) && !isWhole(argument.value)) {
 				failure = rankMessage(n.name, typed, (rank) => /^-?\d+[.,]\d+$/.test(rank));
 			}
+			// Un rang sous le premier de la carte : refusé comme pour une récurrence (V176)
+			const first = state.firstRanks?.get(n.name) ?? 0;
+			const rank = rankOf(argument);
+			if (failure === null && isExplicitSequence(state, n.name) && rank !== null && rank < first) {
+				failure = beforeFirstRankMessage(n.name, rank, first);
+			}
 			return n;
 		}
 		const rank = rankOf(argument);
@@ -513,7 +519,8 @@ export function withRecurrenceTerms(node: MathNode, state: EvalState, typed: str
 function withTypedTerms(message: string, typed: string, state: EvalState): string {
 	let out = message;
 	for (const [whole, name, plain, braced] of typed.matchAll(TYPED_INDEXED_TERM)) {
-		if (!state.recurrences.has(name) || state.bindings.has(`${name}_${plain ?? braced}`)) continue;
+		if (!isSessionSequence(state, name) || state.bindings.has(`${name}_${plain ?? braced}`))
+			continue;
 		out = out.split(`${name}(${plain ?? braced})`).join(whole);
 	}
 	return out;
@@ -557,6 +564,11 @@ function rankMessage(name: string, typed: string, refused: (rank: string) => boo
 		: `Le rang de ${name} doit être un entier positif : ${name}(5), pas ${name}(${shown}).`;
 }
 
+/** « u(1) n'existe pas : la suite commence au rang 3. », récurrente ou explicite. */
+function beforeFirstRankMessage(name: string, rank: number, first: number): string {
+	return `${name}(${rank}) n'existe pas : la suite commence au rang ${first}.`;
+}
+
 /**
  * Le terme de rang `rank`, itéré depuis le premier : en fractions tant que
  * c'est possible (V159), sinon en flottants — 15 chiffres significatifs, comme
@@ -572,7 +584,7 @@ function recurrenceTerm(
 	if (rank < sequence.firstIndex) {
 		return {
 			ok: false,
-			message: `${name}(${rank}) n'existe pas : la suite commence au rang ${sequence.firstIndex}.`
+			message: beforeFirstRankMessage(name, rank, sequence.firstIndex)
 		};
 	}
 	if (rank - sequence.firstIndex >= MAX_TERMS) {
