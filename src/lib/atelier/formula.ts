@@ -279,6 +279,14 @@ const TOO_LARGE = 'Le résultat est trop grand pour être calculé.';
  */
 const registry = new WebReplEngine();
 
+/**
+ * Le premier calcul du registre prépare ses commandes et ses lecteurs (plusieurs
+ * dizaines de ms) : il ne compte pas dans le budget d'une case, sinon la première
+ * formule de la session passait pour trop chère et ses dépendantes en `≈`
+ * (CI de C10c, `=f(A2)` → `≈ 6,75`).
+ */
+let registryWarm = false;
+
 // =============================================================================
 // Lecture
 // =============================================================================
@@ -1091,7 +1099,8 @@ function computeCell(
 		answer === null || isKeptByGrid(answer)
 			? engineValue(expanded.ast, inexact, fromDivision, memory, read.ast)
 			: registryValue(answer, fromDivision);
-	if (performance.now() - started > EXACT_BUDGET_MS) approximate.add(address);
+	if (registryWarm && performance.now() - started > EXACT_BUDGET_MS) approximate.add(address);
+	if (answer !== null) registryWarm = true;
 	return cell;
 }
 
