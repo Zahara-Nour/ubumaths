@@ -1704,6 +1704,12 @@ function runEngineCommand(
 		}
 	}
 
+	// `.tangente` (PR C10b-3) : la réponse du registre en LaTeX — `y = -2 x`,
+	// `y \approx x - 2` (pente mesurée), `x = 0` (tangente verticale)
+	if (name === 'tangent' && result.success && result.answer !== undefined) {
+		return { kind: 'commande', input, output: rendered.text, latex: result.answer, ...noted };
+	}
+
 	// ⚠️ `.variations` rendait le bloc d'un terminal (`{-2}/{(2x-1)^2}`, `-inf`,
 	// « decroissante ») : la dérivée en LaTeX, le tableau quand il se dessine,
 	// le détail à déplier — comme le bouton « Variations » (2026-10-09)
@@ -3293,8 +3299,14 @@ function computeAction(
 		}
 	}
 
-	// Le même rendu que `.variations` tapé : dérivée, détail, tableau
-	if (actionId === 'variations') {
+	// Le même rendu que `.variations` tapé : dérivée, détail, tableau. Réponse
+	// en extremums APPROCHÉS (PR C10b-3, R1) : celle du registre, jamais le
+	// tableau, qui serait faux (sin(x²)) ou absent (|x − 2|)
+	if (actionId === 'variations' && result.success && result.approached === true) {
+		return { ok: true, output: rendered.text, latex: result.answer ?? rendered.latex };
+	}
+	// Le tableau seulement quand le registre a répondu, comme la commande tapée
+	if (actionId === 'variations' && result.success) {
 		const rendering = variationsRendering(expression, latexName(name), letter, within);
 		if (rendering !== null) {
 			return {

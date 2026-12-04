@@ -124,9 +124,11 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 			points: result.points.map((point) => ({
 				...point,
 				x: writtenCoordinate(point.x),
-				y: writtenCoordinate(point.y)
+				y: writtenCoordinate(point.y),
+				...(point.slope !== undefined && { slope: writtenCoordinate(point.slope) })
 			}))
 		}),
+		...(result.integral !== undefined && { integral: writtenCoordinate(result.integral) }),
 		...(result.frequencyRows !== undefined && {
 			frequencyRows: result.frequencyRows.map((row) => ({
 				value: { ...row.value, text: decimalCommaText(row.value.text) },

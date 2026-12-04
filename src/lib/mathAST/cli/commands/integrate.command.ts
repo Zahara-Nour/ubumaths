@@ -64,6 +64,9 @@ import {
 } from '../core/integral-parameters';
 import { PARAMETER_DEPENDS } from './solve.command';
 import { getVariables, substitute } from '../../eval/substitute';
+import { computeNumericValue } from '../../eval/numeric-value';
+import type { AnswerCoordinate } from '../web/types';
+import { approximateTrimmed } from './variations-points';
 
 /**
  * Le refus d'une intégrale que le moteur ne sait pas calculer, en français :
@@ -117,13 +120,36 @@ function writtenAnswer(result: CommandResult, writing: AnswerWriting): CommandRe
 		: withUniformCoefficients(exponents, integrand);
 	const conditions = introducedConditions(shown, integrand, variable, parameters, bounded);
 	const latex = collapseLnAbs(toLatex(writing.angles(shown)));
-	const value = !bounded ? `${latex} + C` : writing.approximate ? `\\approx ${latex}` : latex;
-	if (conditions.length === 0) return { ...result, answer: value };
+	// La valeur rangée (N3-2) : exacte, ou approchée à 4 décimales — celle que montre `answer`
+	const integral = bounded ? integralValue(shown, latex, writing.approximate) : null;
+	const value = !bounded
+		? `${latex} + C`
+		: writing.approximate
+			? `\\approx ${integral?.latex ?? latex}`
+			: latex;
+	const ranged = { ...result, ...(integral !== null && { integral }) };
+	if (conditions.length === 0) return { ...ranged, answer: value };
 	return {
-		...result,
+		...ranged,
 		output: withConditionsText(result.output, conditions.map((c) => c.text).join(', ')),
 		answer: `${value} \\quad (${conditions.map((c) => c.latex).join(',\\ ')})`
 	};
+}
+
+/**
+ * La valeur d'une intégrale bornée, rangée (PR C10b-3, N3-2) : exacte (son
+ * écriture, son arbre), ou approchée à 4 décimales (`0.7468`). `null` quand
+ * elle dépend d'une lettre (`x^2 de 0 à a`).
+ */
+function integralValue(
+	shown: MathNode,
+	latex: string,
+	approximate: boolean
+): AnswerCoordinate | null {
+	const value = computeNumericValue(shown);
+	if (value === null || !Number.isFinite(value)) return null;
+	if (approximate) return approximateTrimmed(value);
+	return { value, exact: true, text: toCustom(shown), latex, node: shown };
 }
 
 /**
@@ -223,7 +249,7 @@ export class IntegrateCommand extends BaseCommand {
 		},
 		{
 			flag: '--numeric',
-			description: 'Allow numeric fallback for definite integrals'
+			description: 'Numeric fallback for definite integrals (always on since C10b-3)'
 		}
 	];
 
@@ -325,7 +351,12 @@ export class IntegrateCommand extends BaseCommand {
 				verbosity = 'detailed';
 			}
 
-			const allowNumeric = Boolean(ctx.options.numeric);
+			// Bornes numériques sans primitive connue : la valeur approchée, comme le
+			// dessin (`integralUnder`) — une seule réponse (PR C10b-3, Q-C10b3-3 (a)).
+			// Bornes littérales : `integrateDefinite` ne cherche pas ; une lettre libre
+			// dans l'intégrande (`1/(x^2+a^2+1)`) : pas de nombre, le refus du calcul
+			// exact reste (V61). `--numeric` reste accepté, sans effet.
+			const allowNumeric = writing.parameters.length === 0;
 
 			if (bounds) {
 				// Definite integral - create MathNode bounds
