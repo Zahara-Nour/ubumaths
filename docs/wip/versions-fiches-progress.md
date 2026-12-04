@@ -5,12 +5,12 @@
 _Mis à jour le 2026-12-04, pendant la 2c-1 (aucune PR ouverte)._
 
 - **État** : 2c découpée en 2c-1 (ancien membre, invisible) et 2c-2 (écran). 2c-1 codée, testée, revue
-  (3 commits sur la branche, pas poussée) ; migration `20261204170841` (pas en prod).
+  (3 commits sur la branche, pas poussée) ; migration `20261204230956` (pas en prod).
 - **Prochaine action** : push, PR, CI, merge, `db:migrate` de la 2c-1 ; ensuite 2c-2.
 - **En attente de David** : rien (Q34 tranchée : classe fermée = version actuelle).
 - **Pièges en cours** : migration modifiée après une première pose dans la pile de test →
   `pnpm db:test:reset` ; trois tests de routes dépassent 5 s quand la suite tourne en charge
-  (verts seuls) ; chaînes de reprise socle, éditeur, 2a : rollback de `20261204170841` d'abord.
+  (verts seuls) ; chaînes de reprise socle, éditeur, 2a : rollback de `20261204230956` d'abord.
 - **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations`, `feat/versions-fiches-affectations`.
 
 ## Origine
@@ -664,7 +664,7 @@ sa classe ; aucune règle nouvelle).
 
 - Découpage (annoncé à David) : **2c-1** invisible (point 3 / Q30 en base et routes élève) puis
   **2c-2** écran (Q31 à Q33).
-- Migration `20261204170841_versions_fiche_ancien_membre` : `worksheet_assignment_history`
+- Migration `20261204230956_versions_fiche_ancien_membre` : `worksheet_assignment_history`
   (déclencheur, `clock_timestamp`, `'-infinity'` à la création et à la reprise, aucune policy),
   `student_former_departures` (conditions de `had_class_access_to_assignment`, qui devient
   « il y en a une »), `student_assignment_view` / `student_assignment_views` ; prédicats élève

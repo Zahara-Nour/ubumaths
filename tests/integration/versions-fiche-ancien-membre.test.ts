@@ -3,7 +3,7 @@
  * ===============================================================================
  *
  * ADR 0050, chantier versions-fiches, PR 2c-1 (point 3 et Q30, validés par David le 2026-12-04).
- * Migration `20261204170841_versions_fiche_ancien_membre`.
+ * Migration `20261204230956_versions_fiche_ancien_membre`.
  *
  * Léa est partie de la classe quand l'affectation était en v1, sur la Principale. Le prof passe
  * ensuite l'affectation en v2, puis sur la déclinaison « Soutien ». Léa relit la v1 et la
@@ -54,7 +54,7 @@ interface Vue {
 // CONSTANTES
 // ============================================================================
 
-const MIGRATION = 'supabase/migrations/20261204170841_versions_fiche_ancien_membre.sql';
+const MIGRATION = 'supabase/migrations/20261204230956_versions_fiche_ancien_membre.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =

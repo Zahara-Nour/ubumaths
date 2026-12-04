@@ -72,7 +72,7 @@ const MIGRATION_2B1 = 'supabase/migrations/20261204110232_declinaisons_fiche_2b1
 const MIGRATION_TETE = 'supabase/migrations/20261204155155_declinaisons_fiche_tete.sql';
 /** L'ancien membre garde sa version (Q30), après VF013 : son rollback tout en premier, rejouée en dernier */
 const MIGRATION_ANCIEN_MEMBRE =
-	'supabase/migrations/20261204170841_versions_fiche_ancien_membre.sql';
+	'supabase/migrations/20261204230956_versions_fiche_ancien_membre.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =

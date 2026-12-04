@@ -529,7 +529,7 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   dans le `WHEN` de chaque déclencheur : un événement différé en attente empêcherait une migration
   d'écrire une ligne puis de modifier la table dans la même transaction. Test :
   `tests/integration/versions-fiche-declinaisons-tete.test.ts`.
-- **L'ancien membre garde sa version** (ADR 0050 Q30, PR 2c-1, `20261204170841`) :
+- **L'ancien membre garde sa version** (ADR 0050 Q30, PR 2c-1, `20261204230956`) :
   `worksheet_assignment_history` (affectation, version, déclinaison, `valid_from`) garde les versions
   et déclinaisons successives d'une affectation, écrites par le déclencheur
   `worksheet_assignments_history` (création : `valid_from = '-infinity'` ; puis une ligne par
