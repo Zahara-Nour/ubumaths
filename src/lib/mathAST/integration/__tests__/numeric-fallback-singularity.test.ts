@@ -59,7 +59,10 @@ describe('repli numérique : f continue (ou prolongeable) sur [a ; b] → valeur
 		['e^{-x^2}', '0', '1', 0.7468241328124271],
 		['e^{-x^2}', '-1', '1', 1.493648265624854],
 		// Bornes non entières : π
-		['\\frac{\\sin x}{x}', '0', '\\pi', 1.8519370519824663]
+		['\\frac{\\sin x}{x}', '0', '\\pi', 1.8519370519824663],
+		// Fresnel : le Simpson adaptatif rendait 0,77362 (vu en C10b-3) ;
+		// référence : Simpson composé à 800 000 pas
+		['\\sin(x^2)', '0', '3', 0.773562526894]
 	])('%s sur [%s ; %s] ≈ %d', (latex, lower, upper, expected) => {
 		const result = definite(latex, lower, upper);
 		expect(result.status).toBe('approximate');

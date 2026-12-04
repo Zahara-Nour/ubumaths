@@ -6,22 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3648 (C10b-3 : tangente et intégrale au registre)._
+_Mis à jour le 2026-12-04, PR V207 ouverte (branche `fix/registre-reference-v207`)._
 
-- **État** : C10b-3 mergée (#3648) ; sections « PR C10b-3 — sonde / fait / revue / corrections ».
-  Écarts V204 à V209 inscrits.
-- **Prochaine action** : PR **V207** (validé par David le 2026-12-04) : `.tangente sin(x) en pi/4`
-  refusé (« π n'est pas pris en charge ») → accepter un point exact (π, e, √2, ln 2, et aussi
-  `2pi/3`, `-pi/6` : oui, tranché), équation exacte. **Dans la même PR** : `pole-irrationnel.test.ts`
-  fige ≈ 1,2037 au lieu de ≈ 1,2054 ; voir s'il passe encore par l'ancien calcul : bonne valeur,
-  ou retrait s'il n'a plus d'objet. Puis C10b-4 (asymptotes ; fausse asymptote y = x − 2 de
-  |x − 2|), C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST.
+- **État** : PR V207 ouverte (section « PR V207 — fait ») : `.tangente` en un point exact ;
+  repli numérique de `.intégrer` en Gauss-Kronrod (valeurs figées fausses corrigées). V210 inscrit.
+- **Prochaine action** : merger la PR V207 (CI), puis C10b-4 (asymptotes ; fausse asymptote
+  y = x − 2 de |x − 2|), C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 :
+  singularités intégrables refusées par `numericIntegrand` (à placer).
 - **En attente de David** : rien.
-- **Pièges** : avant le push, tests client des `.svelte` touchés FICHIER PAR FICHIER (oublié en
-  C10b-3 → CI rouge) ; `pnpm test:client` sur tout `components/atelier` d'un coup échoue en masse en local
-  (fichier par fichier : vert) ; relancer `pr:merger` après un push lit d'abord la CI de l'ancien
-  commit.
-- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour V207.
+- **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06), V207 = `\pi` et `π` ;
+  avant le push, tests client des `.svelte` touchés fichier par fichier ; relancer `pr:merger`
+  après un push lit d'abord la CI de l'ancien commit.
+- **Worktree / branche** : `../ubumaths-wt-registre-reference-v207`, `fix/registre-reference-v207`
+  (serveur de dev 5176, lien `pnpm lien`).
 
 - **Bloc précédent (après #3643)** :
 
@@ -6484,3 +6481,34 @@ avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors d
   (`{29999999sqrt(10)}/20000`) ; `abs(x)^(3/2) en 0` refusé (pente 0, refus honnête) ;
   `abs(x) en -3` approchée au lieu d'exacte ; point écrit avec π / e / `sqrt(2)` refusé par
   `.tangente` ; `x^3 en 0.30000000000000004` (point 6). Écart V206 inscrit (`e^(-x^2)/sqrt(x)`).
+
+### PR V207 — fait (2026-12-04)
+
+- **`.tangente` en un point exact** (validé par David) : `en \pi/4`, `en 2\pi/3`, `en -π/6`,
+  `en e`, `en sqrt(2)`, `en ln(2)`, `en -sqrt(3)/3`, une valeur de l'Atelier (`en a`), une
+  fonction (`en f(2)`, `en g(1)` dans l'Atelier) → équation exacte (`y = √2x/2 + √2/2 − π√2/8`).
+  `variable-argument.ts` : pour `tangent` seul, `en` garde une expression dans `centerText`
+  (`center` = `null`) ; `.taylor` inchangé (π refusé). `pi` en lettres : refus habituel
+  (décision du 2026-10-06, **non rouverte** ; le constat V207 disait `pi/4`). Refus : point qui
+  contient la variable, illisible, avec unité (`45°`), infini, sans valeur réelle (`1/0`). π et °
+  écrits tels quels dans les phrases.
+- **`pole-irrationnel.test.ts`** : il passait encore par le calcul (registre `.intégrer`) et
+  figeait les valeurs FAUSSES que l'élève voyait : ∫₁² 1/√|x³−2| ≈ 1,2037 (vrai 1,205405) et
+  l'ordre 0,6 ≈ 1,3792 (vrai 1,386697 ; références par changement de variable x = ∛2 ∓ t^k,
+  Simpson composé 400 000 / 800 000 pas). Cause : Simpson adaptatif borné à la profondeur 15
+  près d'une singularité intégrable intérieure. **Changé** : le repli d'`integrateDefinite` est
+  un Gauss-Kronrod G7-K15 adaptatif global (`adaptiveGaussKronrod`, `numeric.ts`), qui rend son
+  erreur estimée ; au-delà de 5·10⁻⁶ → refus « Je ne sais pas calculer cette intégrale avec
+  assez de précision… » (**changé sans demande** : ordre 0,7 à 0,85 comme 1/|x−1|^0,8, et
+  ∫₀²⁰⁰ sin(x²), qui rendaient une valeur fausse). Effet de bord voulu : sin(x²) sur [0 ; 3]
+  juste à 10⁻¹⁰ (0,77362 avant). `improper.ts` et la géométrie gardent Simpson.
+- Revue `code-reviewer` Opus : 1 bloquant (lint `no-loss-of-precision` des constantes), 2
+  importants (précision trompeuse pour un ordre 0,6 à 0,85 ; `en 45°` lu `cos(45°)x + …`), 4
+  mineurs ; tous corrigés sauf le 7 (`en \sqrt{0.5}` : mode décimal déclenché par le `.`,
+  √2 exact mêlé à 0,5 décimal, laissé). Rien de divergent rendu fini trouvé.
+- Vérifié à l'écran (Claude dans Chrome, lien du tailnet, Atelier) : `sin(x) en π/4`,
+  `cos(x) en 2\pi/3` → équations exactes en LaTeX ; `en pi/4` → « Écris π avec \pi… ».
+- Tests rouges d'abord (V207 : 16 + 3 Atelier ; intégrale : 3 ; revue : 6 + 3) ; lot large
+  49 711 verts ; `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
+- Écart **V210** inscrit : `.intégrer 1/sqrt(abs(x-1.3)) de 1 à 2` refusé (f = ∞ exactement en un
+  point de la grille), alors qu'elle converge ; même famille que V206.
