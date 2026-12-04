@@ -11,7 +11,7 @@ status: en cours
 _Mis à jour le 2026-12-04, avant la PR._
 
 - **État** : D40, E93, E94 corrigés et commités (tests, vérifs à l'écran vertes, doc à jour) ;
-  typecheck 0 erreur ; revue `code-reviewer` en cours. E99 : question reposée à David.
+  typecheck 0 erreur ; revue `code-reviewer` faite (rien de bloquant, deux tests ajoutés). E99 : question reposée à David.
 - **Prochaine action** : réponse de David sur E99, puis E99, puis PR (un seul push).
 - **En attente de David** : E99. Le choix a) supposait des choix côte à côte : faux, ils sont
   déjà l'un sous l'autre ; c'est la lettre et le rond à gauche qui serrent le dessin (218 px
