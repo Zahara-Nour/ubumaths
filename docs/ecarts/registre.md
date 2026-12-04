@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V206 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V209 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -443,3 +443,6 @@ Derniers numéros : V206 · L143 · M60 · C44 · D46 · T38 · E99
 - V204 · bug visible · registre (nombre dérivé) · avec g(x) = |x-2| (ou la partie entière), « g'(3) » répond « Dérivée g' sans définition : définis d'abord g, par exemple g(x) = x^2 », alors que g est définie : le moteur ne sait pas la dériver (« .diff abs(x-2) » refuse bien « la valeur absolue n'est pas dérivable en 0 ») ; dire ce refus-là, pas une définition manquante (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - V205 · bug visible · grapheur et registre (intégrale) · l'aire de la partie entière sur [0 ; 2,5] (elle vaut 2) est refusée des deux côtés : la vue Graphe dit « L'intégrale diverge ou n'est pas définie sur [0 ; 2.5] : la fonction a une singularité en x ≈ 1 » (un saut, pas une singularité), « .intégrer floor(x) de 0 à 2,5 » répond « Impossible d'intégrer cette expression » ; attendu 2, calculée par morceaux (vu à la sonde de la phase 0 de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
 - V206 · bug visible · registre (intégrale) · « .intégrer e^(-x^2)/sqrt(x) de 0 à 1 » répond que l'intégrale diverge, alors qu'elle converge (singularité intégrable en 0, comme 1/√x ; valeur ≈ 1,49) ; attendu une valeur approchée ≈ 1,49 (vu à la revue Opus de C10b-3, registre-reference, 2026-12-04 ; antérieur) · preuve : à la main · à faire
+- V207 · bug visible · registre (tangente) · « .tangente sin(x) en pi/4 » (ou cos(x) en pi/3, un point écrit avec π, e, sqrt(2), ln(2)) est refusé : « π n'est pas pris en charge » ; attendu la tangente exacte (y = √2/2 x + √2/2 − √2π/8), cas type de 1re / Tle ; la vue Graphe n'est pas touchée (son curseur donne un décimal) (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire (prioritaire, avant C10b-4)
+- V208 · bug visible · registre (tangente) · « .tangente abs(x) en -3 » répond « y ≈ -x » (approchée) alors que la pente vaut exactement -1 hors de l'angle : la dérivée exacte refuse toute valeur absolue (« Cannot differentiate absolute value ») et le repli mesuré répond ; attendu « y = -x » (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire
+- V209 · bug visible (à confirmer) · registre (écriture texte) · le texte d'une réponse garde des accolades : « .tangente sqrt(x-3) en 3.0000001 » écrit « {29999999sqrt(10)}/20000 » (`toCustom` sur un numérateur produit) ; l'Atelier montre le LaTeX, vérifier où un élève voit ce texte (calculatrice, copie) (vu à la revue Opus de C10b-3, registre-reference, #3648, 2026-12-04) · preuve : à la main · à faire
