@@ -25,6 +25,11 @@ const labels = vi.hoisted(
 			['550e8400-e29b-41d4-a716-446655440033', '1+']
 		])
 );
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
 vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/server/worksheets/track-labels.ts')>()),
 	fetchStudentTrackLabels: async () => labels

@@ -40,6 +40,7 @@
  *   (`copyExerciseOrder`) et `shuffled: true`.
  */
 
+import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { fetchStudentTrackLabels, keepTrackLines } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
@@ -140,7 +141,6 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				`
 				id,
 				worksheet_id,
-				worksheet_version_id,
 				guidance_level,
 				individualized,
 				instructions,
@@ -168,6 +168,13 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 
 		if (assignmentError || !assignment) {
 			logger.error('[API] Error fetching assignment:', assignmentError);
+			throw error(404, 'Devoir non trouve');
+		}
+
+		// La version et la déclinaison que CET élève lit : un ancien membre garde celles du jour de
+		// son départ (ADR 0050, Q30), jamais celles où l'affectation est passée ensuite
+		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
+		if (!view) {
 			throw error(404, 'Devoir non trouve');
 		}
 
@@ -223,9 +230,9 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 				${WORKSHEET_LINE_VERSION}
 			`
 			)
-			// La version de la fiche que désigne l'affectation (ADR 0050) ; la RLS ne montre de
-			// toute façon à l'élève que celle-là
-			.eq('worksheet_version_id', assignment.worksheet_version_id)
+			// La version de la fiche que lit l'élève (ADR 0050, Q30) ; la RLS ne lui montre de toute
+			// façon que celle-là
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (exercisesError) {
@@ -245,7 +252,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		const { data: sections, error: sectionsError } = await locals.supabase
 			.from('worksheet_sections')
 			.select('id, line_id, title, instructions, translations, position')
-			.eq('worksheet_version_id', assignment.worksheet_version_id)
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.order('position', { ascending: true });
 
 		if (sectionsError) {
@@ -422,7 +429,7 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 			// (ADR 0050, Q9), lu par la fonction réservée à l'élève de cette affectation
 			total_points: await worksheetVersionTotalPoints(
 				locals.supabase,
-				assignment.worksheet_version_id,
+				view.worksheet_version_id,
 				'student'
 			),
 			estimated_duration_minutes: worksheet.estimated_duration_minutes,

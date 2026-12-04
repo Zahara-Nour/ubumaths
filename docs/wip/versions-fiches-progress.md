@@ -653,3 +653,11 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   fiche, sinon 400), GET rend la déclinaison ; (3) écran : menu « Déclinaison », confirmation,
   badge dans la liste.
 - Questions Q30 à Q33 : voir le message à David du 2026-12-04.
+
+**Validé par David le 2026-12-04 (« je valide »)** : Q30 (historique des versions et déclinaisons
+d'une affectation ; l'ancien membre relit celles du jour de son départ, la première si la date est
+inconnue ; il perd la lecture de la nouvelle version ou déclinaison, ne gagne que celle de son
+départ), Q31 (menu « Déclinaison » sous la version, dès une déclinaison nommée, Principale par
+défaut ; une seule confirmation au changement), Q32 (badge « v2 · Soutien », rien pour la
+Principale), Q33 (avertissement dans le formulaire pour un élève nommé qui reçoit déjà la fiche par
+sa classe ; aucune règle nouvelle).
