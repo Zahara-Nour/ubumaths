@@ -19,6 +19,15 @@ import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/workshe
 
 const user = vi.hoisted(() => ({ id: '' }));
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment({
+		// La version du décor (FICHE_VERSION_ID) : la numérotation recoupe les lignes par version
+		worksheet_version_id: '550e8400-e29b-41d4-a716-4466554403f2',
+		worksheet_track_id: 'declinaison-de-la-vue'
+	})
+);
 vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
 	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
 		await importOriginal()

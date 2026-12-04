@@ -646,7 +646,8 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	},
 	'had_class_access_to_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
-		justification: 'adhésion de auth.uid() à une classe visée'
+		justification:
+			'adhésion de auth.uid() à une classe visée (student_former_departures, filtrée sur auth.uid())'
 	},
 	'has_individual_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
@@ -748,17 +749,17 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_can_report_worksheet_line(p_assignment_id uuid, p_line_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'l’affectation donnée est atteinte par auth.uid() (student_reaches_worksheet_assignment), désigne la version de la ligne et une déclinaison dont elle n’est pas exclue (signalement, ADR 0050)'
+			'la vue de auth.uid() sur l’affectation donnée (student_assignment_view) est la version de la ligne et une déclinaison dont elle n’est pas exclue (signalement, ADR 0050, Q30)'
 	},
 	'student_has_worksheet_line_access(p_line_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'une affectation atteinte par auth.uid() (student_reaches_worksheet_assignment) désigne la version de la ligne et une déclinaison dont elle n’est pas exclue (ADR 0050, B10)'
+			'une affectation dont la vue de auth.uid() (student_assignment_view) est la version de la ligne et une déclinaison dont elle n’est pas exclue (ADR 0050, B10, Q30)'
 	},
 	'student_has_worksheet_section_access(p_section_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'une affectation atteinte par auth.uid() (student_reaches_worksheet_assignment) désigne la version de la section, vide ou avec une ligne de sa déclinaison (ADR 0050, Q17)'
+			'une affectation dont la vue de auth.uid() (student_assignment_view) est la version de la section, vide ou avec une ligne de sa déclinaison (ADR 0050, Q17, Q30)'
 	},
 	'student_reaches_worksheet_assignment(p_assignment_id uuid)': {
 		categorie: 'predicat-rls',
@@ -768,12 +769,17 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 	'student_has_worksheet_version_access(p_version_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:
-			'classe ou affectation individuelle de auth.uid(), restreinte aux affectations qui désignent cette version de fiche (ADR 0050)'
+			'une affectation dont la vue de auth.uid() (student_assignment_view : classe, nommé, ou ancien membre à la version de son départ) est cette version de fiche (ADR 0050, Q30)'
+	},
+	'student_assignment_views(p_assignment_ids uuid[])': {
+		categorie: 'auth-uid',
+		justification:
+			'pour chaque affectation donnée (500 au plus), la version et la déclinaison que auth.uid() lit (student_assignment_view : classe active, nommé, ou ancien membre à celles de son départ) ; aucune ligne pour une affectation qu’il n’atteint pas ; ni nom de déclinaison ni historique rendu (ADR 0050, Q30)'
 	},
 	'student_worksheet_line_labels(p_assignment_id uuid)': {
 		categorie: 'auth-uid',
 		justification:
-			'rend les numéros des lignes de la version et de la déclinaison de l’affectation donnée, seulement si student_reaches_worksheet_assignment (affectation de auth.uid()) ; ni nom de déclinaison ni ligne exclue (ADR 0050, Q22)'
+			'rend les numéros des lignes de la version et de la déclinaison que auth.uid() lit par l’affectation donnée (student_assignment_view : rien s’il ne l’atteint pas) ; ni nom de déclinaison ni ligne exclue (ADR 0050, Q22, Q30)'
 	},
 	'student_worksheet_version_total_points(p_version_id uuid)': {
 		categorie: 'auth-uid',
@@ -934,6 +940,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 	'worksheet_exercises_composition_guard()': {
 		justification:
 			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
+	},
+	'worksheet_assignment_history_write()': {
+		justification:
+			'déclencheur AFTER de worksheet_assignments : écrit la version et la déclinaison de la ligne que l’appelant vient d’écrire sous SA RLS dans worksheet_assignment_history, table sans droit pour authenticated (ADR 0050, Q30) ; ne lit rien, ne rend rien'
 	},
 	'worksheet_head_guard()': {
 		justification:

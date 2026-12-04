@@ -21,6 +21,11 @@ import { copySeed } from '#lib/worksheets/student-copy.ts';
 
 const STUDENT = '550e8400-e29b-41d4-a716-446655440021';
 
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRole: async () => ({ user: { id: '550e8400-e29b-41d4-a716-446655440021' } })
 }));

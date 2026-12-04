@@ -14,6 +14,7 @@
  * @module server/worksheets/display-number
  */
 
+import { fetchStudentAssignmentViews } from './student-assignment-view.ts';
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { readLatestReadyWorksheetVersionId } from './worksheet-version.ts';
@@ -54,7 +55,8 @@ export type CopyNumberingViewer = 'teacher' | 'student';
  * point 10). Appelée par le prof (fiche possédée, routes qui le vérifient) et
  * par l'élève (avec son propre `user.id` : l'appelant garantit l'identité, un
  * élève ne demande jamais le numéro d'un autre) ; lectures soumises à la RLS de
- * l'appelant. L'élève ne lit que la version actuelle de ses affectations.
+ * l'appelant. L'élève numérote la version et la déclinaison qu'il lit (`student_assignment_views` :
+ * un ancien membre garde celles de son départ, ADR 0050 Q30).
  */
 export async function fetchCopyNumbering(
 	supabase: Sb,
@@ -100,6 +102,21 @@ export async function fetchCopyNumbering(
 	const exercises = exercisesResult.data ?? [];
 	const sections = sectionsResult.data ?? [];
 	const assignments = new Map((assignmentsResult.data ?? []).map((a) => [a.id, a]));
+	// L'élève numérote la version et la déclinaison qu'IL lit : un ancien membre garde celles du
+	// jour de son départ (ADR 0050, Q30), pas celles de l'affectation aujourd'hui
+	if (viewer === 'student') {
+		try {
+			const views = await fetchStudentAssignmentViews(supabase, [...assignments.keys()]);
+			for (const [id, assignment] of assignments) {
+				const view = views.get(id);
+				if (view) assignments.set(id, { ...assignment, ...view });
+				else assignments.delete(id);
+			}
+		} catch (cause) {
+			logger.error('[display-number] vues de l’élève illisibles:', cause);
+			return none;
+		}
+	}
 	const byId = new Map(exercises.map((e) => [e.id, e]));
 
 	// Les lignes de chaque déclinaison, avec leurs numéros : par version et déclinaison pour le prof

@@ -13708,6 +13708,53 @@ export type Database = {
 					}
 				];
 			};
+			worksheet_assignment_history: {
+				Row: {
+					assignment_id: string;
+					id: string;
+					valid_from: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					id?: string;
+					valid_from?: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				};
+				Update: {
+					assignment_id?: string;
+					id?: string;
+					valid_from?: string;
+					worksheet_track_id?: string;
+					worksheet_version_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_assignment_history_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_history_worksheet_track_id_fkey';
+						columns: ['worksheet_track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_history_worksheet_version_id_fkey';
+						columns: ['worksheet_version_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_versions';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			worksheet_assignment_students: {
 				Row: {
 					assignment_id: string;
@@ -17095,11 +17142,33 @@ export type Database = {
 					seed: string;
 				}[];
 			};
+			student_assignment_view: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				}[];
+			};
+			student_assignment_views: {
+				Args: { p_assignment_ids: string[] };
+				Returns: {
+					assignment_id: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				}[];
+			};
 			student_can_read_evaluation: { Args: { p_evaluation_id: string }; Returns: boolean };
 			student_can_read_series: { Args: { p_series_id: string }; Returns: boolean };
 			student_can_report_worksheet_line: {
 				Args: { p_assignment_id: string; p_line_id: string };
 				Returns: boolean;
+			};
+			student_former_departures: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					departed: boolean;
+					left_at: string;
+				}[];
 			};
 			student_has_exercise_access:
 				| { Args: { p_exercise_id: string }; Returns: boolean }

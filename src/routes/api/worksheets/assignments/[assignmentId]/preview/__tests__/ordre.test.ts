@@ -25,6 +25,11 @@ import { assignmentCopyScope, copyExerciseOrder } from '#lib/worksheets/workshee
 const currentUser = vi.hoisted(() => ({ id: '' }));
 
 // Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/student-assignment-view.ts', async () =>
+	(
+		await import('#lib/server/worksheets/__tests__/student-assignment-view-mock.ts')
+	).reachesEveryAssignment()
+);
 vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
 	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
 		await importOriginal()

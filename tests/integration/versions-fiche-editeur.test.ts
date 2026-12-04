@@ -75,6 +75,9 @@ const MIGRATION_CORRECTIFS = 'supabase/migrations/20261204101645_versions_fiche_
 const MIGRATION_2B1 = 'supabase/migrations/20261204110232_declinaisons_fiche_2b1.sql';
 /** Pas de « + » en tête (VF013), après la 2b-1 : son rollback tout en premier, rejouée en dernier */
 const MIGRATION_TETE = 'supabase/migrations/20261204155155_declinaisons_fiche_tete.sql';
+/** L'ancien membre garde sa version (Q30), après VF013 : son rollback tout en premier, rejouée en dernier */
+const MIGRATION_ANCIEN_MEMBRE =
+	'supabase/migrations/20261204230956_versions_fiche_ancien_membre.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -302,6 +305,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 
 		await pg.query('begin');
 		try {
+			await pg.query(extractRollback(MIGRATION_ANCIEN_MEMBRE));
 			await pg.query(extractRollback(MIGRATION_TETE));
 			await pg.query(extractRollback(MIGRATION_2B1));
 			await pg.query(extractRollback(MIGRATION_CORRECTIFS));
@@ -324,6 +328,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			await pg.query(readFileSync(MIGRATION_CORRECTIFS, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_2B1, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_TETE, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_ANCIEN_MEMBRE, 'utf-8'));
 			const v = await un<{ total_points: string | null }>(
 				'select total_points from public.worksheet_versions where id = $1',
 				[fiche.v1]

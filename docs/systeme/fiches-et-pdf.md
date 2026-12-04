@@ -231,7 +231,11 @@ worksheets (type, status, config jsonb, translations, style_id, school_id,
   L'élève ne peut pas écrire d'instance (`tests/integration/worksheet-instance-not-writable-by-student.test.ts`).
 - **Affectation** : l'accès est **hérité** à chaque lecture (`student_has_worksheet_access` →
   jonction des classes / élèves désignés → `class_members`), jamais matérialisé ; un ancien membre
-  garde la relecture (`had_class_access_to_assignment`). La colonne historique
+  garde la relecture (`had_class_access_to_assignment`), à la version et à la déclinaison du jour de
+  son départ (ADR 0050 Q30 : `student_assignment_view`, lue par les routes élève au travers de
+  `src/lib/server/worksheets/student-assignment-view.ts`, jamais par la colonne de l'affectation ; le
+  lien élève vers un exercice, `dashboard/student/worksheets/exercice/[id]`, prend la distribution
+  dont la copie contient la ligne). La colonne historique
   `worksheet_assignments.class_id` n'existe plus (« voie 1 » soldée,
   [journal](../archive/wip/voie1-affectations-fiches-progress.md)). Détails :
   [base-de-donnees.md](base-de-donnees.md) § Fiches.

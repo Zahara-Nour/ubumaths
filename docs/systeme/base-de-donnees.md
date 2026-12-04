@@ -529,6 +529,21 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   dans le `WHEN` de chaque déclencheur : un événement différé en attente empêcherait une migration
   d'écrire une ligne puis de modifier la table dans la même transaction. Test :
   `tests/integration/versions-fiche-declinaisons-tete.test.ts`.
+- **L'ancien membre garde sa version** (ADR 0050 Q30, PR 2c-1, `20261204230956`) :
+  `worksheet_assignment_history` (affectation, version, déclinaison, `valid_from`) garde les versions
+  et déclinaisons successives d'une affectation, écrites par le déclencheur
+  `worksheet_assignments_history` (création : `valid_from = '-infinity'` ; puis une ligne par
+  changement ; reprise : la version et la déclinaison actuelles, depuis toujours). Aucune policy :
+  ni le prof ni l'élève ne la lisent. `student_assignment_view(affectation)` (DEFINER, au plus une
+  ligne) dit ce que `auth.uid()` lit : élève d'une classe active visée ou élève nommé, la version et
+  la déclinaison **actuelles**, de même pour un élève resté inscrit dans une classe fermée (Q34) ; sinon ancien membre parti (`student_former_departures`, mêmes conditions
+  que `had_class_access_to_assignment`, qui devient « il y en a une »), celles du jour de son
+  **dernier départ** (`left_at`) ; départ inconnu : les premières. Les prédicats élève (`student_has_worksheet_version_access`, `_line_access`,
+  `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) passent par
+  elle ; les routes élève lisent la version par `student_assignment_views(affectations[])` (500 au
+  plus), jamais par `worksheet_assignments.worksheet_version_id`. Une version ou une déclinaison
+  supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
+  Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
