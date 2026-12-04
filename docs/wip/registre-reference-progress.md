@@ -6,15 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10b-3 corrigée après revue, PR en cours d'ouverture._
+_Mis à jour le 2026-12-04, après #3648 (C10b-3 : tangente et intégrale au registre)._
 
-- **C10b-3 codée, revue, corrigée** sur `feat/registre-reference-c10b-3` (sections « PR C10b-3 —
-  fait / revue / corrections »). 2e revue Opus sans bloquant.
-- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` ; au merge, dire à David
-  les « Changé sans demande » / « Vus, non touchés », prévenir « calc », réécrire ce bloc. Puis
-  C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
-- **En attente de David** : rien. Écarts V204, V205, V206 inscrits.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
+- **État** : C10b-3 mergée (#3648) ; sections « PR C10b-3 — sonde / fait / revue / corrections ».
+  Écarts V204 à V209 inscrits.
+- **Prochaine action** : **V207** (prioritaire, choix de David) : `.tangente sin(x) en pi/4`
+  refusé (« π n'est pas pris en charge ») ; accepter un point exact (π, e, √2, ln 2), petite PR,
+  phase 0 courte. Puis C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), C10c, C8c, C9.
+  V188 : K11b. V208 (|x| hors angle approchée), V209 (accolades du texte) : au lot mathAST.
+- **En attente de David** : rien.
+- **Pièges** : `pnpm test:client` sur tout `components/atelier` d'un coup échoue en masse en local
+  (fichier par fichier : vert) ; relancer `pr:merger` après un push lit d'abord la CI de l'ancien
+  commit.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour V207.
 
 - **Bloc précédent (après #3643)** :
 
