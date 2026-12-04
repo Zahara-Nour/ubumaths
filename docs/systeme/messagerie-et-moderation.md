@@ -343,7 +343,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
    message que son expéditeur a supprimé (`deleted_by_sender`) ne quitte que ses envoyés et son
    fil : le destinataire le garde dans sa boîte et dans le fil, réponses comprises (décision de
    David, 2026-12-04, `20261204224351`, L128 ; avant, il disparaissait chez le destinataire, qui
-   le comptait encore comme non lu). Test : `tests/integration/messagerie-ecarts-lot-2.test.ts`.
+   le comptait encore comme non lu). L'admin, qui lit tout le fil, y voit aussi ces messages,
+   sans marque de suppression. Test : `tests/integration/messagerie-ecarts-lot-2.test.ts`.
    4 bis. **Un élève ne lit pas l'identité des autres destinataires** (décision de David,
    2026-11-26) : `get_message_details` ne rend la liste complète des destinataires qu'à
    l'expéditeur du message et aux comptes prof ou admin ; tout autre destinataire n'y lit que sa

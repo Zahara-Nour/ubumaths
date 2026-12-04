@@ -212,5 +212,40 @@ describe('Messagerie privée : écarts du lot messagerie-2', () => {
 			const recuParTom = (await boite(tomClient, tom.id)).find((m) => m.message_id === annonce);
 			expect(recuParTom?.in_conversation).toBe(true);
 		});
+
+		it('une réponse que son expéditeur a supprimée ne compte plus pour lui seul', async () => {
+			const question = await envoye(teacherClient, teacher.id, [lea.id]);
+			const reponse = await envoye(leaClient, lea.id, [teacher.id], question);
+			await supprimeParExpediteur(leaClient, reponse);
+
+			expect((await detail(leaClient, question, lea.id)).in_conversation).toBe(false);
+			expect((await detail(teacherClient, question, teacher.id)).in_conversation).toBe(true);
+		});
+
+		it('témoin : une réponse que son destinataire a supprimée ne compte plus pour lui', async () => {
+			const question = await envoye(leaClient, lea.id, [teacher.id]);
+			const reponse = await envoye(teacherClient, teacher.id, [lea.id], question);
+			const { data, error } = await leaClient
+				.from('message_inbox')
+				.update({ deleted: true })
+				.eq('message_id', reponse)
+				.eq('recipient_id', lea.id)
+				.select('id');
+			expect(error).toBeNull();
+			expect(data).toHaveLength(1);
+
+			const envoi = (await envoyes(leaClient, lea.id)).find((m) => m.message_id === question);
+			expect(envoi?.in_conversation).toBe(false);
+			expect(await fil(leaClient, question, lea.id)).toEqual([question]);
+		});
+
+		it('la fonction d’aide reste fermée aux comptes connectés (elle prend un compte libre)', async () => {
+			const messageId = await envoye(teacherClient, teacher.id, [tom.id]);
+			const { error } = await leaClient.rpc('messagerie_dans_une_conversation', {
+				p_message_id: messageId,
+				p_user_id: tom.id
+			});
+			expect(error?.code).toBe('42501');
+		});
 	});
 });
