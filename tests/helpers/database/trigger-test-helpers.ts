@@ -426,11 +426,27 @@ export async function newTestLine(
 	return { id, line_id: id, worksheet_version_id: await testWorksheetVersionId(worksheetId) };
 }
 
-/** Une affectation de test : la dernière version prête de sa fiche (ADR 0050) */
+/** La déclinaison principale d'une fiche de test (ADR 0050) */
+export async function testMainTrackId(worksheetId: string): Promise<string> {
+	const { data, error } = await createServiceRoleClient()
+		.from('worksheet_tracks')
+		.select('id')
+		.eq('worksheet_id', worksheetId)
+		.eq('is_main', true)
+		.single();
+	if (error)
+		throw new Error(`déclinaison principale de la fiche ${worksheetId} : ${error.message}`);
+	return data.id;
+}
+
+/** Une affectation de test : la dernière version prête de sa fiche et sa principale (ADR 0050) */
 export async function testAssignmentVersion(
 	worksheetId: string
-): Promise<{ worksheet_version_id: string }> {
-	return { worksheet_version_id: await testWorksheetVersionId(worksheetId, { ready: true }) };
+): Promise<{ worksheet_version_id: string; worksheet_track_id: string }> {
+	return {
+		worksheet_version_id: await testWorksheetVersionId(worksheetId, { ready: true }),
+		worksheet_track_id: await testMainTrackId(worksheetId)
+	};
 }
 
 /**

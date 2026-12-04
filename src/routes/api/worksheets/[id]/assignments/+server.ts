@@ -18,6 +18,7 @@ import {
 	assertAssignableWorksheetVersion,
 	latestReadyWorksheetVersionId
 } from '#lib/server/worksheets/worksheet-version.ts';
+import { mainWorksheetTrackId } from '#lib/server/worksheets/worksheet-track.ts';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
@@ -365,12 +366,18 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 		if (!versionId) {
 			throw error(409, 'Aucune version prête de cette fiche à distribuer');
 		}
+		// La déclinaison distribuée : la principale, tant qu'aucun écran n'en choisit une (ADR 0050)
+		const trackId = await mainWorksheetTrackId(locals.supabase, worksheetId);
+		if (!trackId) {
+			throw error(500, 'Impossible de lire la fiche à distribuer');
+		}
 
 		const { data: assignment, error: createError } = await locals.supabase
 			.from('worksheet_assignments')
 			.insert({
 				worksheet_id: worksheetId,
 				worksheet_version_id: versionId,
+				worksheet_track_id: trackId,
 				title: data.title,
 				instructions: data.instructions,
 				individualized: data.individualized,

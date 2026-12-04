@@ -13777,6 +13777,7 @@ export type Database = {
 					title: string | null;
 					updated_at: string;
 					worksheet_id: string;
+					worksheet_track_id: string;
 					worksheet_version_id: string;
 				};
 				ComputedFields: never;
@@ -13797,6 +13798,7 @@ export type Database = {
 					title?: string | null;
 					updated_at?: string;
 					worksheet_id: string;
+					worksheet_track_id: string;
 					worksheet_version_id: string;
 				};
 				Update: {
@@ -13816,6 +13818,7 @@ export type Database = {
 					title?: string | null;
 					updated_at?: string;
 					worksheet_id?: string;
+					worksheet_track_id?: string;
 					worksheet_version_id?: string;
 				};
 				Relationships: [
@@ -13839,6 +13842,13 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'riddle_progress';
 						referencedColumns: ['student_id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignments_track_fkey';
+						columns: ['worksheet_id', 'worksheet_track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
+						referencedColumns: ['worksheet_id', 'id'];
 					},
 					{
 						foreignKeyName: 'worksheet_assignments_version_fkey';
@@ -13996,6 +14006,43 @@ export type Database = {
 						isOneToOne: false;
 						referencedRelation: 'worksheet_exercises';
 						referencedColumns: ['id'];
+					}
+				];
+			};
+			worksheet_exercise_track_exclusions: {
+				Row: {
+					created_at: string;
+					track_id: string;
+					worksheet_exercise_id: string;
+					worksheet_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					track_id: string;
+					worksheet_exercise_id: string;
+					worksheet_id: string;
+				};
+				Update: {
+					created_at?: string;
+					track_id?: string;
+					worksheet_exercise_id?: string;
+					worksheet_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_exercise_track_exclusions_line_fkey';
+						columns: ['worksheet_id', 'worksheet_exercise_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_exercises';
+						referencedColumns: ['worksheet_id', 'id'];
+					},
+					{
+						foreignKeyName: 'worksheet_exercise_track_exclusions_track_fkey';
+						columns: ['worksheet_id', 'track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
+						referencedColumns: ['worksheet_id', 'id'];
 					}
 				];
 			};
@@ -14347,6 +14394,45 @@ export type Database = {
 						columns: ['style_id'];
 						isOneToOne: false;
 						referencedRelation: 'worksheet_styles';
+						referencedColumns: ['id'];
+					}
+				];
+			};
+			worksheet_tracks: {
+				Row: {
+					created_at: string;
+					id: string;
+					is_main: boolean;
+					name: string | null;
+					position: number;
+					updated_at: string;
+					worksheet_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					created_at?: string;
+					id?: string;
+					is_main?: boolean;
+					name?: string | null;
+					position?: number;
+					updated_at?: string;
+					worksheet_id: string;
+				};
+				Update: {
+					created_at?: string;
+					id?: string;
+					is_main?: boolean;
+					name?: string | null;
+					position?: number;
+					updated_at?: string;
+					worksheet_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_tracks_worksheet_id_fkey';
+						columns: ['worksheet_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheets';
 						referencedColumns: ['id'];
 					}
 				];
@@ -17008,7 +17094,10 @@ export type Database = {
 				| { Args: { p_exercise_id: string }; Returns: boolean }
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
 			student_has_worksheet_access: { Args: { p_worksheet_id: string }; Returns: boolean };
+			student_has_worksheet_line_access: { Args: { p_line_id: string }; Returns: boolean };
+			student_has_worksheet_section_access: { Args: { p_section_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
+			student_reaches_worksheet_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
 			student_worksheet_version_total_points: { Args: { p_version_id: string }; Returns: number };
 			submit_riddle_attempt: {
 				Args: {
