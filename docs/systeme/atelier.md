@@ -1813,6 +1813,19 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > récurrence répond le terme, comme `u(3)` (Q-C5-2, David : « u(3), c'est comme f(3) » ;
 > `evaluatedTermLine`). Tests : `suites-dans-le-contexte.test.ts`.
 >
+> **Lot d'écarts `atelier-suites` (2026-12-04)**. Une suite explicite part du premier rang où
+> son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` dans `build` d'`object-memory.ts`) ;
+> sa formule changée : un rang trouvé tout seul suit la nouvelle formule (`1/n` retapé en `2n+1`
+> repart de 0), un rang réglé sur la carte ne descend pas mais remonte s'il le faut (V167,
+> `#keptFirstIndex`). La carte refuse un rang sous ce premier terme (`setSequence`), et une suite
+> relue sans rang enregistré prend celui de son mode (récurrence : 0), si bien qu'un rang survit à
+> l'enregistrement et à « Annuler ». Un rang sous le premier de la carte d'une explicite, écrit
+> ou calculé (`u(2-1)`, `u(k)`), est refusé avec la phrase de la récurrente
+> (« u(1) n'existe pas : la suite commence au rang 3. », `withRecurrenceTerms`, V176). `u = 3`
+> sur une suite récurrente est refusé, rien ne change (« u est une suite : pour changer sa
+> relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. », V177). Tests :
+> `ecarts-atelier-suites.test.ts`.
+>
 > **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
 > détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
 > comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de
