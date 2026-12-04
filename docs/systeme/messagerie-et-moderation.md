@@ -72,14 +72,23 @@ Cette zone couvre cinq choses :
     (M41, 2026-11-28) ; la RPC `search_private_messages` reste en base. Un
     paramètre absent prend le défaut du schéma (50 messages, depuis le premier, tous dossiers).
     La réponse suit la forme de la RPC, `id` en plus (copie de `message_id`) : `inboxMessagesResponseSchema`
-    et `sentMessagesResponseSchema`, sans adresse de courriel. Ni l'une ni l'autre ne rend
-    `parent_message_id` / `thread_root_id` : la marque « fil » des listes ne s'affiche donc pas ;
+    et `sentMessagesResponseSchema`, sans adresse de courriel. La marque « Conversation » des listes
+    (boîte, archives, envoyés) et le bouton « Voir la conversation » d'un message lisent
+    `in_conversation`, que rendent `get_user_inbox`, `get_user_sent_messages` et
+    `get_message_details` : vrai quand le fil compte au moins deux messages que l'appelant voit
+    (fonction d'aide `messagerie_dans_une_conversation`, même règle que `get_message_thread`). Un
+    message racine porte son propre `thread_root_id` : ce champ ne dit donc pas s'il y a un fil
+    (`20261204224351`, L130) ;
   - `thread/` → `get_message_details` + `get_message_thread` ; chaque message y porte ses
     destinataires (identifiant et nom), pour « Répondre » ;
   - `[id]/` : GET (`get_message_details`, `mark_message_as_read`), PATCH (actions
-    `updateStatus`, `moveToFolder`, `toggleRead`, `toggleStar`), DELETE (corbeille côté
-    expéditeur `deleted_by_sender`, côté destinataire `message_inbox.deleted`) ;
-  - `drafts/`, `drafts/[id]/` → table `message_drafts`.
+    `updateStatus`, `moveToFolder`, `toggleRead`, `toggleStar`), DELETE (côté expéditeur
+    `deleted_by_sender`, côté destinataire `message_inbox.deleted`) : supprimer ne retire le
+    message que chez celui qui supprime (décision de David, 2026-12-04, L128) ;
+  - `drafts/`, `drafts/[id]/` → table `message_drafts`. Le brouillon garde le HTML de l'éditeur ;
+    `saveDraftSchema` lui applique les limites de l'envoi : 10 000 caractères de texte, balises
+    retirées et entité comptée pour un (`draftHtmlTextLength`), 100 000 caractères en tout (L129 :
+    la limite comptait le HTML, et un brouillon mis en forme ne se sauvait plus).
 - Validation : `src/lib/server/validation/messages.ts` (`sendMessageSchema` : sujet 1-200,
   100 destinataires max ; `updateMessageSchema` en union discriminée). Le **contenu** d'un envoi
   est le document de l'éditeur riche (`{ type: 'doc', content: [...] }`, le jsonb de
@@ -159,7 +168,10 @@ depuis un message ouvert comme depuis un fil : le dernier qui m'a écrit ; sinon
 destinataire de mon message ; sinon personne, et les pages ne proposent pas « Répondre » (V133 :
 avant, l'élève qui avait ouvert un fil s'écrivait à lui-même). Elle reçoit aussi mon rôle
 (`page.data.profile.role`) et ne propose qu'un compte à qui je peux écrire, selon la règle de
-`validate_message_recipients` : l'élève ne répond pas à un message de l'admin (V135). Un rôle
+`validate_message_recipients` : l'élève ne répond pas à un message de l'admin (V135). Le sujet
+de la réponse vient de `replySubject` (même fichier) : « Re: » devant le sujet, sans le doubler,
+coupé avec « … » pour tenir en 200 caractères (L130 : un sujet de 197 caractères ou plus faisait
+refuser la réponse). Un rôle
 inconnu ne retire rien. La page d'écriture affiche alors ce seul destinataire, sans liste ; le
 serveur décide : un élève de test est refusé (L84), même s'il a écrit au prof, qui voit alors
 « Répondre » mais reçoit un refus ; une réponse à un message ni envoyé ni reçu est refusée par
@@ -327,7 +339,12 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
    H12 : la réponse privée d'un élève fuitait vers ses camarades). Test :
    `tests/integration/security-message-thread.test.ts`. Un message que son destinataire a
    supprimé (`message_inbox.deleted`) ne lui est plus ouvert, ni par `get_message_details` ni
-   dans le fil ; l'expéditeur garde son exemplaire (`20261128161241`, L133).
+   dans le fil ; l'expéditeur garde son exemplaire (`20261128161241`, L133). À l'inverse, un
+   message que son expéditeur a supprimé (`deleted_by_sender`) ne quitte que ses envoyés et son
+   fil : le destinataire le garde dans sa boîte et dans le fil, réponses comprises (décision de
+   David, 2026-12-04, `20261204224351`, L128 ; avant, il disparaissait chez le destinataire, qui
+   le comptait encore comme non lu). L'admin, qui lit tout le fil, y voit aussi ces messages,
+   sans marque de suppression. Test : `tests/integration/messagerie-ecarts-lot-2.test.ts`.
    4 bis. **Un élève ne lit pas l'identité des autres destinataires** (décision de David,
    2026-11-26) : `get_message_details` ne rend la liste complète des destinataires qu'à
    l'expéditeur du message et aux comptes prof ou admin ; tout autre destinataire n'y lit que sa

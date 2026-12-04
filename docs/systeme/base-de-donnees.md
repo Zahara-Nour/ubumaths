@@ -727,7 +727,8 @@ Deux systèmes distincts, à ne pas confondre :
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
 chats de classe ; l'admin lit tout. Un message que son destinataire a supprimé ne lui est plus ouvert,
-ni seul ni dans un fil (`20261128161241`).
+ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
+envoyés et son fil : le destinataire le garde (`20261204224351`).
 
 Écriture (`20261016101500`, `20261016101600`) : un message envoyé ne se réécrit plus. Les
 rôles de l'API ne peuvent modifier que `private_messages.deleted_by_sender` et
