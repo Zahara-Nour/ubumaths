@@ -2647,12 +2647,23 @@ function convertNaturally(
 	return converted.kind === 'commande' ? { ...converted, input } : converted;
 }
 
+/** `3 parmi 10`, `3\text{ parmi }10` (MathLive) : k parmi n, entiers écrits en chiffres. */
+const CHOOSE_WRITTEN = /(\d+)\s*(?:\\text\{\s*parmi\s*\}|\bparmi\b)\s*(\d+)/g;
+
+/**
+ * `3 parmi 10` écrit `binom(10 ; 3)`, la seule écriture que lisent les parseurs :
+ * « k parmi n » est celle du cours (V185, David, 2026-12-04).
+ */
+function withChooseWritten(text: string): string {
+	return text.replace(CHOOSE_WRITTEN, (_, k: string, n: string) => `binom(${n} ; ${k})`);
+}
+
 function computeInput(session: CalcSession, text: string, provenance: Provenance): CalcResult {
 	// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'atelier : écrits `f^{-1}`, la
 	// réciproque que lisent les parseurs (décision (1) de David, 2026-10-13)
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
 	const written = reciprocalsWrittenIn(
-		withLatexFunctionNames(text.trim()),
+		withChooseWritten(withLatexFunctionNames(text.trim())),
 		calculationContextOf(session.atelier.memory)
 	);
 	if (written === '') return { kind: 'vide' };
