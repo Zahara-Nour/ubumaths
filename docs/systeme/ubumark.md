@@ -2156,7 +2156,7 @@ sans `= texte`, `=` dans les crochets, crochet au milieu d'un segment. Le parseu
 Scène partagée `utils/schema-barres-scene.ts` (rectangles, accolades en lignes brisées, textes ; largeur d'un texte
 estimée par famille de caractères — étroits 7, courants 10, capitales et chiffres 13, larges `m`, `w`, `Œ`, `%`… 16,5 — toujours au-dessus de la mesure au corps 16, Inter et Luciole, pour qu'un nom ne sorte pas du dessin, rogné ; 1 unité = 0,022 cm au PDF) ; écran : SVG `role="img"` réduit à la colonne ; colonne étroite (case choix sur téléphone, n° 34 des outils
 manquants) : barres raccourcies (`schemaBarresDrawWidth`, largeur de colonne mesurée) pour que le texte garde 12 px,
-jamais sous 120 unités ni sous la longueur où une étiquette sort de sa part ; PDF et grand écran inchangés ; traits
+jamais sous 120 unités ni sous la longueur où une étiquette sort de sa part ; dans une case choix, le schéma est sous la lettre, sur toute la largeur du bouton (`MultipleChoiceInput`, classe `figure-dessous`, écart E99 : à côté de la lettre, 8 cases « 88 » tombaient à 9,5 px au téléphone) ; PDF et grand écran inchangés ; traits
 `currentColor`, segments pleins sur `--color-muted` (aucune couleur d'accent), nom accessible « Schéma en barres : Or,
 Argent, Bronze » (les noms des barres, jamais les étiquettes) ; PDF : Typst natif (`rect`, `line`, `text`), noir sur
 blanc, pointillés pour la partie manquante, boîtes de texte élargies de 50 % pour ne jamais passer à la ligne. Bloc
