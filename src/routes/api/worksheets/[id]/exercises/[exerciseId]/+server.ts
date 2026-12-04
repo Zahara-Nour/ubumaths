@@ -6,6 +6,10 @@
  */
 
 import { error } from '@sveltejs/kit';
+import {
+	HEAD_NOT_MAIN_MESSAGE,
+	isHeadNotMainError
+} from '#lib/server/worksheets/worksheet-tracks.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import {
@@ -138,6 +142,10 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		logger.error('Exercise update returned no row:', dbError);
 		throw error(404, 'Aucune modification enregistrée : exercice introuvable ou accès refusé');
 	}
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(dbError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (dbError) {
 		logger.error('Failed to update exercise:', dbError);
 		throw error(500, 'Impossible de modifier l’exercice');
@@ -181,6 +189,10 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 		.eq('worksheet_version_id', version.id)
 		.select('id');
 
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(deleteError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (deleteError || deleted?.length !== 1) {
 		logger.error('Failed to remove exercise:', deleteError ?? 'no row deleted');
 		throw error(500, 'Impossible de retirer l’exercice de la fiche');

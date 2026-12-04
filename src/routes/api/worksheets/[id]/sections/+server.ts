@@ -12,6 +12,10 @@ import {
 	resolveEditedWorksheetVersion
 } from '#lib/server/worksheets/worksheet-version.ts';
 import { error } from '@sveltejs/kit';
+import {
+	HEAD_NOT_MAIN_MESSAGE,
+	isHeadNotMainError
+} from '#lib/server/worksheets/worksheet-tracks.ts';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import {
@@ -282,6 +286,10 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		}
 	);
 
+	// Un « + » en tête de fiche (ADR 0050, Q26)
+	if (isHeadNotMainError(rpcError)) {
+		throw error(409, HEAD_NOT_MAIN_MESSAGE);
+	}
 	if (rpcError) {
 		throwServerError(
 			'api/worksheets/sections/reorder',
