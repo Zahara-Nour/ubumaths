@@ -166,8 +166,11 @@ export function findCriticalInflections(
  * The candidate is compared to the magnitude the function reaches just beside
  * it, so a steep function keeps a proportionally looser tolerance and a genuine
  * root lost to cancellation is not rejected.
+ *
+ * Aussi la garde de la méthode approchée de `.résoudre … dans I` (PR C10b-1) :
+ * la dichotomie converge vers un SAUT (`floor(x) = 0.5`) comme vers un zéro.
  */
-function annulsFunction(compiledFn: CompiledFn, variable: string, x: number): boolean {
+export function annulsFunction(compiledFn: CompiledFn, variable: string, x: number): boolean {
 	const y = compiledFn({ [variable]: x });
 	if (!Number.isFinite(y)) return false;
 

@@ -10,8 +10,13 @@
  * refuse : aucun point (C10b-E1).
  *
  * Les bornes de la fenêtre sont arrondies VERS L'EXTÉRIEUR à un millième de sa
- * largeur : deux fenêtres voisines posent la même ligne, et la réponse vient du
+ * largeur, plus un pas (l'intervalle est ouvert : un zéro sur le bord resterait
+ * dehors) : deux fenêtres voisines posent la même ligne, et la réponse vient du
  * cache ; les points hors de la vraie fenêtre sont écartés ici.
+ *
+ * ⚠️ Un nombre en notation scientifique (`1e-7`, un paramètre lié) s'écrirait
+ * `1e-7` et se relirait 1·e − 7, e d'Euler : la ligne l'écrit en décimal plein
+ * (`0.0000001`, `plainNumbers`).
  *
  * @module grapheur/registry-questions
  */
@@ -20,6 +25,8 @@ import type { MathNode } from '#lib/mathAST/types.ts';
 import type { Viewport } from './types';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
+import { mapNode } from '#lib/mathAST/transforms.ts';
+import { number } from '#lib/mathAST/factory.ts';
 
 // =============================================================================
 // Types
@@ -71,8 +78,8 @@ function outwardBounds(xMin: number, xMax: number): { lower: string; upper: stri
 	if (exponent >= 0) {
 		const step = 10 ** exponent;
 		return {
-			lower: String(Math.floor(xMin / step) * step),
-			upper: String(Math.ceil(xMax / step) * step)
+			lower: String((Math.floor(xMin / step) - 1) * step),
+			upper: String((Math.ceil(xMax / step) + 1) * step)
 		};
 	}
 	// Multiplier par 10^k (exact pour un entier) plutôt que diviser par 10^-k
@@ -80,9 +87,34 @@ function outwardBounds(xMin: number, xMax: number): { lower: string; upper: stri
 	const places = -exponent;
 	const written = (n: number) => (n / scale).toFixed(places).replace(/^-(0\.?0*)$/, '$1');
 	return {
-		lower: written(Math.floor(xMin * scale)),
-		upper: written(Math.ceil(xMax * scale))
+		lower: written(Math.floor(xMin * scale) - 1),
+		upper: written(Math.ceil(xMax * scale) + 1)
 	};
+}
+
+/** `1e-7` → `0.0000001`, `2.5e3` → `2500` ; `null` sans exposant. */
+function plainDecimal(value: string): string | null {
+	const scientific = /^(\d+)(?:\.(\d*))?e([-+]?\d+)$/i.exec(value);
+	if (scientific === null) return null;
+	const digits = `${scientific[1]}${scientific[2] ?? ''}`;
+	const point = scientific[1].length + Number(scientific[3]);
+	const whole =
+		point <= 0
+			? `0.${'0'.repeat(-point)}${digits}`
+			: point >= digits.length
+				? `${digits}${'0'.repeat(point - digits.length)}`
+				: `${digits.slice(0, point)}.${digits.slice(point)}`;
+	// Zéros de tête de la partie entière retirés (`007` → `7`, `0.5` gardé)
+	return whole.replace(/^0+(?=\d)/, '');
+}
+
+/** L'expression, chaque nombre en notation scientifique réécrit en décimal plein. */
+function plainNumbers(node: MathNode): MathNode {
+	return mapNode(node, (child) => {
+		if (child.type !== 'number') return child;
+		const plain = plainDecimal(child.value);
+		return plain === null ? child : number(plain);
+	});
 }
 
 /**
@@ -97,8 +129,8 @@ export function registryLine(
 ): string | null {
 	const bounds = outwardBounds(viewport.xMin, viewport.xMax);
 	if (bounds === null) return null;
-	const rightText = right === null ? '0' : toCustom(right);
-	return `.solve ${toCustom(left)} = ${rightText} dans ]${bounds.lower} ; ${bounds.upper}[`;
+	const rightText = right === null ? '0' : toCustom(plainNumbers(right));
+	return `.solve ${toCustom(plainNumbers(left))} = ${rightText} dans ]${bounds.lower} ; ${bounds.upper}[`;
 }
 
 /** La réponse du registre à une ligne, en points ; un refus : aucun point. */

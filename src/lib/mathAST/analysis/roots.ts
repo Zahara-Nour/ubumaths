@@ -34,7 +34,8 @@ export interface RootResult {
 // Constants
 // =============================================================================
 
-const NUM_SAMPLES = 200;
+/** Échantillons du balayage : son pas est la largeur de l'intervalle divisée par ce nombre. */
+export const NUM_SAMPLES = 200;
 const BISECTION_ITERATIONS = 50;
 const BISECTION_TOLERANCE = 1e-12;
 const DEDUP_TOLERANCE = 1e-8;

@@ -7,7 +7,13 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import { analyzeAllFunctions, toAnalysisInputs } from '../analysis';
+import {
+	analyzeAllFunctions,
+	bindParameters,
+	buildAnalysisAST,
+	toAnalysisInputs
+} from '../analysis';
+import { createEvaluator } from '../evaluator';
 import { findAllIntersections } from '../intersections';
 import { parseFunction } from '../evaluator';
 import { registryLine } from '../registry-questions';
@@ -38,11 +44,11 @@ function curve(latex: string): ExplicitFunction {
 const viewport: Viewport = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
 
 describe('la ligne posée au registre', () => {
-	it('bornes de la fenêtre arrondies vers l’extérieur, intervalle ouvert', () => {
+	it('bornes de la fenêtre arrondies vers l’extérieur, un pas de plus, intervalle ouvert', () => {
 		const ast = parseFunction('x^2-4x+1').ast;
 		if (!ast) throw new Error('lecture');
 		expect(registryLine(ast, null, { xMin: -2.0004, xMax: 8.3337, yMin: -5, yMax: 15 })).toBe(
-			'.solve x^2-4x+1 = 0 dans ]-2.01 ; 8.34['
+			'.solve x^2-4x+1 = 0 dans ]-2.02 ; 8.35['
 		);
 	});
 });
@@ -88,5 +94,41 @@ describe('intersections demandées au registre', () => {
 			['0', '1'],
 			['6', '13']
 		]);
+	});
+});
+
+describe('revue de C10b-1', () => {
+	it('sin(x²) sur [-10 ; 10] : les 63 zéros, pas seulement ceux de base', () => {
+		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('\\sin(x^2)')]), viewport);
+		expect(analysis.roots).toHaveLength(63);
+	});
+
+	it('sin(πx) : les zéros ±10 sur les bords de la fenêtre restent', () => {
+		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('\\sin(\\pi x)')]), viewport);
+		expect(analysis.roots).toHaveLength(21);
+	});
+
+	/** Une courbe dont le paramètre a été lié (comme `toAnalysisInputs`), sans passer par le store. */
+	function bound(latex: string, a: number) {
+		const ast = parseFunction(latex).ast;
+		const node = ast && bindParameters(ast, { a });
+		const info = node && buildAnalysisAST(node);
+		if (!node || !info) throw new Error('lecture');
+		return { id: latex, evaluator: createEvaluator(node), ast: info };
+	}
+
+	it('a = 1e-7 : ax − 1 n’a pas de zéro dans la fenêtre (le « e » n’est pas Euler)', () => {
+		const [analysis] = analyzeAllFunctions([bound('ax-1', 1e-7)], viewport);
+		expect(analysis.roots).toEqual([]);
+	});
+
+	it('a = 5e-8 : x² − a a ses zéros en ±√a', () => {
+		const [analysis] = analyzeAllFunctions([bound('x^2-a', 5e-8)], viewport);
+		expect(analysis.roots.map((r) => r.x)).toHaveLength(2);
+		expect(analysis.roots[1].x).toBeCloseTo(Math.sqrt(5e-8), 9);
+	});
+
+	it('a = 1e-7 : ax ∩ 0,5 hors de la fenêtre', () => {
+		expect(findAllIntersections([bound('ax', 1e-7), bound('0.5', 1e-7)], viewport)).toEqual([]);
 	});
 });

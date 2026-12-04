@@ -2050,12 +2050,20 @@ Doublons qui restent, chacun pour un autre besoin :
   exacte. Ordonnée : le membre de droite s'il ne contient pas l'inconnue (`f(x) = 3` → 3), sinon le
   membre de gauche en la solution (`f(x) = g(x)` → f(x)). Pas de points en degrés, pour une
   inéquation, une famille sans intervalle, une solution sous condition. `writeTyped` les écrit à la
-  française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : quand l'exact ne
-  résout pas (ou en partie), `approachedZeros` (`solve.command.ts`) balaie avec
-  `findNumericRoots` (`analysis/roots.ts`, exporté), bornes ouvertes ou fermées respectées, et
-  répond `S ≈ {…}` ; rien trouvé : refus `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans
-  cet intervalle. » (le balayage ne garantit pas l'absence) ; famille périodique (énumération
-  tronquée), réunion, borne infinie, degrés : le refus d'avant. **Sans intervalle**, l'équation non
+  française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : le balayage
+  (`findNumericRoots` d'`analysis/roots.ts`, exporté) complète TOUJOURS l'exact
+  (`completedZeros`, `solve.command.ts`) — l'exact se dit résolu pour `sin(x²)` ou `cos(1/x)`
+  et ne rend que des solutions de base. Bornes ouvertes ou fermées respectées ; un candidat qui
+  n'annule pas l'expression à l'échelle de ses voisines est un saut (`floor(x) = 0.5`,
+  `annulsFunction` de `critical-points.ts`) ; un zéro du balayage à moins d'un demi-pas d'un
+  zéro exact est celui-là. Si le balayage ajoute un zéro, ou si l'exact a échoué, l'ensemble
+  s'écrit `S ≈ {…}`, les solutions exactes gardant `exact`/`node` dans leurs points (produit nul
+  résolu facteur par facteur, `exactFactorZeros`) ; rien trouvé après un échec de l'exact : refus
+  `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans cet intervalle. » (le balayage ne
+  garantit pas l'absence). Famille périodique tronquée, réunion, borne infinie, degrés : la
+  réponse ou le refus d'avant ; lettre libre : le refus du paramètre, comme sans `dans`. Limites
+  connues : une racine double hors des 200 échantillons (`e^x − x − 1`), une solution sur tout un
+  palier (`floor(x) = 0`) ne sont pas vues. **Sans intervalle**, l'équation non
   résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
   La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
 - Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud

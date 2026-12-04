@@ -218,3 +218,67 @@ describe('C10b-1 — points rangés', () => {
 		expect(run('.solve sin(x)=0').points).toBeUndefined();
 	});
 });
+
+describe('C10b-1, revue — le balayage complète l’exact sur un intervalle borné', () => {
+	it('sin(x^2) = 0 dans [0.5;3.2] : √π, √(2π), √(3π), en S ≈, √π gardée exacte', () => {
+		const result = run('.solve sin(x^2)=0 dans [0.5;3.2]');
+		expect(result.answer?.startsWith('S \\approx')).toBe(true);
+		expectClose(
+			coordinates(result),
+			[1, 2, 3].map((k) => [Math.sqrt(k * Math.PI), 0])
+		);
+		expect(result.points?.[0].x.exact).toBe(true);
+	});
+
+	it('cos(1/x) = 0 dans [0.1;1] : 2/(5π), 2/(3π), 2/π', () => {
+		const result = run('.solve cos(1/x)=0 dans [0.1;1]');
+		expectClose(
+			coordinates(result),
+			[5, 3, 1].map((k) => [2 / (k * Math.PI), 0])
+		);
+	});
+
+	it('(x-1)(e^x-x-2) = 0 dans [-3;3] : la solution 1 reste exacte au milieu des approchées', () => {
+		const result = run('.solve (x-1)(e^x-x-2)=0 dans [-3;3]');
+		expect(result.answer?.startsWith('S \\approx')).toBe(true);
+		expectClose(coordinates(result), [
+			[-1.84140566, 0],
+			[1, 0],
+			[1.14619322, 0]
+		]);
+		const one = result.points?.[1];
+		expect(one?.x.exact).toBe(true);
+		expect(one?.x.node && toLatex(one.x.node)).toBe('1');
+	});
+
+	it('une solution exacte complète reste écrite S = (sin(x) = 0 dans ]-10;10[)', () => {
+		expect(run('.solve sin(x)=0 dans ]-10;10[').answer?.startsWith('S = ')).toBe(true);
+	});
+});
+
+describe('C10b-1, revue — un saut n’est pas une solution', () => {
+	it('floor(x) = 0.5 dans [0;3] : aucune solution trouvée', () => {
+		expect(run('.solve floor(x)=0,5 dans [0;3]').error?.message).toBe(
+			'Je n’ai trouvé aucune solution dans cet intervalle.'
+		);
+	});
+
+	it('x - floor(x) - 0.5 = 0 dans [0;3] : 0,5 ; 1,5 ; 2,5 seulement', () => {
+		expectClose(coordinates(run('.solve x-floor(x)-0,5=0 dans [0;3]')), [
+			[0.5, 0],
+			[1.5, 0],
+			[2.5, 0]
+		]);
+	});
+});
+
+describe('C10b-1, revue — une lettre libre avec « dans » : le refus du paramètre', () => {
+	it('a e^x = x+2 dans [-3;3] : le même message que sans intervalle', () => {
+		const without = run('.solve a e^x = x+2').error?.message;
+		expect(without).toContain('La solution dépend de a');
+		expect(run('.solve a e^x = x+2 dans [-3;3]').error).toEqual({
+			code: 'EQUATION_UNSOLVED',
+			message: without
+		});
+	});
+});

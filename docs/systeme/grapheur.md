@@ -281,12 +281,14 @@ au-delà de 200 fenêtres par expression (par paire pour les intersections).
 ligne qu'un élève, en langue interne, avec l'expression déjà substituée : `.solve <f> = 0 dans
 ]xMin ; xMax[` (zéros), `.solve <f> = <g> dans …` (intersections), bornes arrondies **vers
 l'extérieur** à un millième de la largeur de la fenêtre (deux fenêtres voisines posent la même
-ligne). Elle lit les **points rangés** de la réponse (`result.points` : abscisse et ordonnée,
+ligne ; un pas de plus, pour qu'un zéro sur le bord reste dans l'intervalle ouvert ; un nombre en
+notation scientifique, `1e-7` d'un paramètre lié, est écrit en décimal plein, sinon relu avec e
+d'Euler). Elle lit les **points rangés** de la réponse (`result.points` : abscisse et ordonnée,
 exactes quand elles existent — `exactX`, `exactY` d'une intersection, montrés au survol) et
 écarte ceux hors de la fenêtre. Un `WebReplEngine` partagé, sans contexte ; les réponses sont
 gardées par ligne (500 au plus, puis vidées). Le registre refuse : aucun point. Le registre
-cherche exactement, puis par sa méthode approchée (balayage et dichotomie, `findNumericRoots`)
-quand l'exact échoue : e^x − x − 2 a ses deux zéros.
+cherche exactement, et son balayage (`findNumericRoots`) complète toujours l'exact : e^x − x − 2
+a ses deux zéros, sin(x²) ses 63 zéros sur [−10 ; 10].
 
 `analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), les zéros
 viennent du registre (ci-dessus) et les extremums de `findCriticalExtrema` (mathAST), exacts
