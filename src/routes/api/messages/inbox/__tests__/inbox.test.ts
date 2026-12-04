@@ -39,6 +39,7 @@ function inboxRow(overrides: Record<string, unknown> = {}) {
 		recipient_count: 1,
 		has_attachments: false,
 		attachment_count: 0,
+		in_conversation: true,
 		...overrides
 	};
 }
@@ -93,7 +94,8 @@ describe('GET /api/messages/inbox', () => {
 			is_group_message: false,
 			recipient_count: 1,
 			has_attachments: false,
-			attachment_count: 0
+			attachment_count: 0,
+			in_conversation: true
 		});
 		expect(messages[0]).not.toHaveProperty('sender_email');
 

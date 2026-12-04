@@ -16117,6 +16117,7 @@ export type Database = {
 					attachments: Json;
 					content: Json;
 					edited_at: string;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					is_starred: boolean;
 					message_id: string;
@@ -16429,6 +16430,7 @@ export type Database = {
 					attachment_count: number;
 					content: Json;
 					has_attachments: boolean;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					is_starred: boolean;
 					message_id: string;
@@ -16462,6 +16464,7 @@ export type Database = {
 				Returns: {
 					content: Json;
 					has_attachments: boolean;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					message_id: string;
 					plain_text: string;
@@ -16664,6 +16667,10 @@ export type Database = {
 				}[];
 			};
 			mathou_decoration_slot: { Args: { p_decoration: string }; Returns: string };
+			messagerie_dans_une_conversation: {
+				Args: { p_message_id: string; p_user_id: string };
+				Returns: boolean;
+			};
 			messagerie_nom_affiche: {
 				Args: { p_firstname: string; p_full_name: string; p_lastname: string };
 				Returns: string;

@@ -328,6 +328,29 @@ describe('rewards, messages, notifications validation schemas', () => {
 			const result = saveDraftSchema.safeParse(data);
 			expect(result.success).toBe(false);
 		});
+
+		// Écart L129 : la limite comptait le HTML de l'éditeur, pas le texte
+		it('accepte un brouillon très mis en forme dont le texte tient dans la limite', () => {
+			const content = `<p>${'<strong>a</strong>'.repeat(5000)}</p>`;
+			expect(content.length).toBeGreaterThan(10000);
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(true);
+		});
+
+		it('compte une entité HTML pour un caractère', () => {
+			const content = `<p>${'&amp;'.repeat(10000)}</p>`;
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(true);
+		});
+
+		it('refuse un brouillon dont le texte dépasse la limite, balises retirées', () => {
+			const content = `<p>${'a'.repeat(10001)}</p>`;
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(false);
+		});
+
+		it('refuse un brouillon trop lourd, même au texte court', () => {
+			const content = `<p>${'<em>a</em>'.repeat(10001)}</p>`;
+			expect(content.length).toBeGreaterThan(100000);
+			expect(saveDraftSchema.safeParse({ content }).success).toBe(false);
+		});
 	});
 
 	describe('messageResponseSchema', () => {
