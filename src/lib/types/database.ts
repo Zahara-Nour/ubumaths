@@ -17329,6 +17329,7 @@ export type Database = {
 				}[];
 			};
 			worksheet_version_editable: { Args: { p_version_id: string }; Returns: boolean };
+			worksheet_version_starts_in_main: { Args: { p_version_id: string }; Returns: boolean };
 		};
 		Enums: {
 			consent_status: 'pending' | 'granted' | 'expired';
