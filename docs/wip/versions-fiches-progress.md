@@ -2,19 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, composition figée : PR ouverte._
+_Mis à jour le 2026-12-04, après #3650._
 
-- **État** : composition d'une version prête figée en base (VF012), PR ouverte depuis
-  `fix/versions-fiches-lignes-figees` ; suite d'intégration verte ; revues faites (code + sécurité).
-- **Prochaine action** : CI verte → merge, puis `db:migrate` (additive, 4 conditions réunies) ;
-  ensuite 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test du lien élève).
-- **En attente de David** : rien.
-- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (scripts de contenu par
-  le rôle service, migrations et décors passent) ; tout test de reprise qui défait la migration
-  socle doit défaire `20261204133101` d'abord (sa garde lit `worksheet_version_id`) ; une suite
-  d'intégration interrompue laisse des données (`unique_school`, « rangements déjà présents ») →
-  `pnpm db:test:reset`.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-lignes` / `fix/versions-fiches-lignes-figees`.
+- **État** : composition d'une version prête figée en base (VF012) mergée (#3650) et migrée en prod.
+- **Prochaine action** : 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test
+  du lien élève), dans un worktree neuf.
+- **En attente de David** : rien. L144 inscrit au registre (suppression d'un exercice distribué :
+  il disparaît des copies) ; il sera rangé par `/prendre-lot`.
+- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (rôle service,
+  migrations, décors passent) ; tout test de reprise qui défait la migration socle défait
+  `20261204133101` d'abord ; une suite d'intégration interrompue laisse des données → `pnpm
+db:test:reset`.
+- **Worktree / branche** : aucun (à créer pour la 2b-2).
 
 ## Origine
 
@@ -579,3 +578,5 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   perd… »), cas de test ajouté. Reprise du socle : rollback de `20261204133101` ajouté en tête.
 - Suite complète : 9180 verts ; 14 rouges (4 fichiers hors chantier) dus aux données laissées par
   les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.
+- **Mergée** (#3650, 2026-12-04), `db:migrate` joué (seule migration en attente). Défaut d'avant
+  laissé hors PR : L144 au registre.
