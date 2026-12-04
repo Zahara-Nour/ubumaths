@@ -1265,6 +1265,12 @@ export const removeStudentResponseSchema = z.object({
 /**
  * Correction settings response
  */
+/**
+ * Longueur d'un numéro affiché (« 12 », « 3+++ », ADR 0050) : large, une suite d'exercices en plus
+ * après le même exercice principal ajoute un « + » chacun ; une réponse refusée serait une 500
+ */
+const MAX_DISPLAY_LABEL = 1000;
+
 export const correctionSettingsResponseSchema = z.object({
 	show_corrections: z.boolean(),
 	exercise_settings: z.array(
@@ -1279,7 +1285,7 @@ export const correctionSettingsResponseSchema = z.object({
 		.array(
 			z.object({
 				worksheet_exercise_id: z.string().uuid(),
-				label: z.string().min(1).max(20)
+				label: z.string().min(1).max(MAX_DISPLAY_LABEL)
 			})
 		)
 		.max(500)
@@ -1479,7 +1485,7 @@ export const studentErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.string().min(1).max(20).nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),
@@ -1494,7 +1500,7 @@ export const teacherErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	assignment_id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
-	exercise_position: z.string().min(1).max(20).nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	student_id: z.string().uuid(),
 	student_first_name: z.string().nullable(),
 	student_last_name: z.string().nullable(),
@@ -1584,7 +1590,7 @@ export const getErrorReportDetailResponseSchema = z.object({
 	context: z.object({
 		worksheet_title: z.string(),
 		student_name: z.string(),
-		exercise_position: z.string().min(1).max(20).nullable(),
+		exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 		// L'auteur est-il encore destinataire ? null : inconnu (lecture en panne)
 		student_is_recipient: z.boolean().nullable()
 	}),
@@ -1692,7 +1698,7 @@ export const studentErrorReportWithDisplaySchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.string().min(1).max(20).nullable(),
+	exercise_position: z.string().min(1).max(MAX_DISPLAY_LABEL).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),

@@ -591,4 +591,25 @@ describe('élève : les numéros de SA copie (Q22)', () => {
 		expect(error).toBeNull();
 		expect(data).toEqual([]);
 	});
+
+	it.each([
+		['terminée', `'completed'`, 'null'],
+		['pas encore ouverte', `'active'`, `now() + interval '1 day'`]
+	])('affectation de sa classe %s : rien', async (_cas, statut, ouverture) => {
+		const fiche = await ficheNumeros();
+		const affectation = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, created_by, status, available_from)
+			 values ($1, $2, ${statut}, ${ouverture}) returning id`,
+			[fiche.id, profId]
+		);
+		await sql(
+			'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
+			[affectation.id, classeId]
+		);
+		const { data, error } = await eleve.rpc('student_worksheet_line_labels', {
+			p_assignment_id: affectation.id
+		});
+		expect(error).toBeNull();
+		expect(data).toEqual([]);
+	});
 });
