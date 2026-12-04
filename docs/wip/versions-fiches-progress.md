@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3650._
+_Mis à jour le 2026-12-04, 2b-2 commencée._
 
-- **État** : composition d'une version prête figée en base (VF012) mergée (#3650) et migrée en prod.
-- **Prochaine action** : 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test
-  du lien élève), dans un worktree neuf.
-- **En attente de David** : rien. L144 inscrit au registre (suppression d'un exercice distribué :
-  il disparaît des copies) ; il sera rangé par `/prendre-lot`.
-- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (rôle service,
-  migrations, décors passent) ; tout test de reprise qui défait la migration socle défait
-  `20261204133101` d'abord ; une suite d'intégration interrompue laisse des données → `pnpm
-db:test:reset`.
-- **Worktree / branche** : aucun (à créer pour la 2b-2).
+- **État** : 2b-2 en cours ; test du lien élève écrit (4, preuve rouge faite), commité.
+- **Prochaine action** : relevé de l'éditeur (API des déclinaisons et des exclusions, carte
+  « Déclinaisons », pastille, menu PDF) selon Q24–Q26, puis tests d'abord.
+- **En attente de David** : rien.
+- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
+  défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
+  `pnpm db:test:reset`.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-declinaisons`, `feat/versions-fiches-declinaisons`.
 
 ## Origine
 
@@ -580,3 +578,11 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.
 - **Mergée** (#3650, 2026-12-04), `db:migrate` joué (seule migration en attente). Défaut d'avant
   laissé hors PR : L144 au registre.
+
+## Journal de la 2b-2 (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-declinaisons`, branche `feat/versions-fiches-declinaisons`.
+- Point 2 des défauts de la 2b-1 : test du lien élève
+  (`dashboard/student/worksheets/exercice/[id]/__tests__/page.server.test.ts`, 4) : la distribution
+  dont la copie ne contient pas la ligne est sautée, la plus récente gagne, aucune → 404, la base est
+  interrogée pour la ligne visée. Preuve rouge : sans le contrôle de la copie, 3 rouges.
