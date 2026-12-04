@@ -6,18 +6,17 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR C10b-4 ouverte (asymptotes)._
+_Mis à jour le 2026-12-04, après #3653 (C10b-4 : asymptotes)._
 
-- **État** : C10b-4 codée, revue Opus corrigée (section « PR C10b-4 — fait ») ; PR ouverte,
-  CI suivie par `pr:merger`.
-- **Prochaine action** : après le merge, C10c (la grille), puis C8c, C9. V188 : K11b. V208,
-  V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
+- **État** : #3653 mergée (section « PR C10b-4 — fait ») : `.asymptotes` au registre, la vue
+  Graphe la pose ; V195 réglé côté asymptote ; V212 inscrit. C10b close.
+- **Prochaine action** : C10c (la grille demande au registre, Q-P3 (a)), puis C8c, C9. V188 :
+  K11b. V208, V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
 - **En attente de David** : rien.
 - **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
   client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
   d'abord la CI de l'ancien commit.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-4`,
-  `feat/registre-reference-c10b-4` (retirés par `pr:merger` au merge).
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10c.
 
 - **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
   numérique en Gauss-Kronrod).
