@@ -736,6 +736,9 @@ f(x) = x^2 - 2
 ```
 ````
 
+Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
+bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
+
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
 (`courbe-typst.ts`, chaîne Typst entre guillemets : un `#` ou un `[` ne casse pas la fiche). Refusé :
@@ -3273,7 +3276,10 @@ problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
   premier niveau »).
 - Blocs d'espace : la distance à l'axe d'un cylindre coupé parallèlement à l'axe est écrite contre son
   trait en tirets, en haut à gauche de son bout au centre de la base (écart V110, 2026-11-28 : sous la
-  base, elle était loin du trait court ; à mi-hauteur, elle tombait sur le bord de la coupe). Restes hors chantier : voir l'en-tête
+  base, elle était loin du trait court ; à mi-hauteur, elle tombait sur le bord de la coupe). Quand
+  l'ovale de la base est trop plat (petit rayon), son bord caché passe à cette place : la cote est alors
+  renvoyée à droite du cylindre, reliée au trait par un trait fin (`Cote.sinonRenvoi`, écart E93,
+  2026-12-04). Restes hors chantier : voir l'en-tête
   du [journal archivé](../archive/wip/solides-progress.md).
 - **Boîte à moustaches**, laissés après revue (#2151, #2162) : `données:`
   tirées au hasard de taille paire → médiane au demi, refusée sur un axe de 1 en 1 pour ce tirage (le
