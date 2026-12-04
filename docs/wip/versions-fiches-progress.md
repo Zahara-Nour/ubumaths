@@ -2,18 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3654._
+_Mis à jour le 2026-12-04, pendant la 2c-1 (aucune PR ouverte)._
 
-- **État** : 2b-2 mergée (#3654) ; migration `20261204155155` (VF013) appliquée en prod. Éditeur
-  des déclinaisons livré sur `main`, pas encore en prod (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR 2c, affectations (choisir version puis déclinaison, changer avec
-  confirmation, badge dans la liste), dans un worktree neuf.
-- **En attente de David** : rien. Point 3 validé : en tête de la 2c, migration où un ancien
-  membre de classe ne lit que la version de SA copie (revues + preuve rouge).
-- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
-  défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
-  `pnpm db:test:reset`.
-- **Worktree / branche** : aucun (retiré après #3654).
+- **État** : 2c découpée en 2c-1 (ancien membre, invisible) et 2c-2 (écran). 2c-1 codée, testée, revue
+  (3 commits sur la branche, pas poussée) ; migration `20261204170841` (pas en prod).
+- **Prochaine action** : selon la réponse à Q34, ajuster la migration et un test, puis push, PR,
+  CI, merge, `db:migrate`. Ensuite 2c-2.
+- **En attente de David** : **Q34** (classe fermée, voir le journal de la 2c-1).
+- **Pièges en cours** : migration modifiée après une première pose dans la pile de test →
+  `pnpm db:test:reset` ; trois tests de routes dépassent 5 s quand la suite tourne en charge
+  (verts seuls) ; chaînes de reprise socle, éditeur, 2a : rollback de `20261204170841` d'abord.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-affectations`, `feat/versions-fiches-affectations`.
 
 ## Origine
 
@@ -661,3 +660,29 @@ départ), Q31 (menu « Déclinaison » sous la version, dès une déclinaison no
 défaut ; une seule confirmation au changement), Q32 (badge « v2 · Soutien », rien pour la
 Principale), Q33 (avertissement dans le formulaire pour un élève nommé qui reçoit déjà la fiche par
 sa classe ; aucune règle nouvelle).
+
+## Journal de la 2c-1 (2026-12-04)
+
+- Découpage (annoncé à David) : **2c-1** invisible (point 3 / Q30 en base et routes élève) puis
+  **2c-2** écran (Q31 à Q33).
+- Migration `20261204170841_versions_fiche_ancien_membre` : `worksheet_assignment_history`
+  (déclencheur, `clock_timestamp`, `'-infinity'` à la création et à la reprise, aucune policy),
+  `student_former_departures` (conditions de `had_class_access_to_assignment`, qui devient
+  « il y en a une »), `student_assignment_view` / `student_assignment_views` ; prédicats élève
+  réécrits (version, ligne, section, signalement, numéros). Routes élève (copie, liste, signalement,
+  lien vers un exercice) et numérotation élève (`display-number.ts`) lisent la vue, jamais la colonne.
+- Test `tests/integration/versions-fiche-ancien-membre.test.ts` (22). Preuve rouge : rollback joué
+  dans la pile de test, 8 rouges et 8 sautés (décor), et dans le test de reprise Léa lit la v2 sans
+  la migration. Suites liées : 46 fichiers, 1 114 tests verts ; garde DEFINER verte.
+- Revues. Sécurité : aucun bloquant ; corrigé : après suppression de la version ou de la déclinaison
+  du départ, l'ancien membre relisait une version d'après son départ → plus aucune vue (test rouge
+  avec l'ancien tri) ; `clock_timestamp`. Code : corrigé, numéros des signalements d'un ancien
+  membre (`fetchCopyNumbering` élève sur sa vue, test) ; tests ajoutés (trois versions, deux départs,
+  ancien membre et nommé). Hors PR : **L145** (antérieur) un ancien membre ne lit aucune exception
+  « correction visible ». À trancher : **Q34**.
+- **Q34** (posée le 2026-12-04) : un élève resté inscrit dans une classe que l'admin **ferme** est
+  traité en ancien membre ; sa date de départ est inconnue, donc il relirait la **première** version.
+  Exemple : la 2de 3 passe en v2 en mars, la classe est fermée en juin : toute la classe relirait la
+  v1, sans ses réponses de la v2. Avant la 2c-1, elle relisait la v2. Reco : classe fermée et élève
+  pas parti → la version et la déclinaison **actuelles** ; « première version » réservée aux
+  adhésions archivées sans date.
