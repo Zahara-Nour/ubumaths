@@ -6,19 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10b-1 en PR._
+_Mis à jour le 2026-12-04, après #3640 (C10b-1)._
 
-- **C10b-1** (zéros, antécédents, intersections au registre ; méthode approchée de
-  `.résoudre … dans` ; champ `points` ; vue Graphe au registre) : PR ouverte depuis
-  `feat/registre-reference-c10b` (section « PR C10b-1 — fait »). **À dire à David au merge** :
-  ses listes « Changé sans demande » et « Vus, non touchés ». **À dire à « calc »** : forme de
-  `points`, nouveaux refus de `.résoudre` (K8 peut commencer zéros / antécédents / intersections).
+- **C10b-1 (#3640) mergée** (zéros, antécédents, intersections au registre ; méthode approchée de
+  `.résoudre … dans` ; champ `points` ; vue Graphe au registre ; section « PR C10b-1 — fait »).
+  Pas en prod. **Dit à David** : ses listes « Changé sans demande » et « Vus, non touchés ».
+  **« calc » prévenue** (journal de la calculatrice, § « Message de `registre-reference` :
+  C10b-1 mergée »).
 - **Phase 0 de C10b validée le 2026-12-04 (« je te suis », cinq (a)) — NE PAS reposer**.
 - **Prochaine action** : **C10b-2** (extremums : `.variations f dans ]a ; b[` rangé en points,
   ordonnée réduite, repli approché, DSL de géométrie), nouveau worktree
   `ubumaths-wt-registre-reference-c10b-2`. Puis C10b-3 (tangente, intégrale), C10b-4
   (asymptotes), C10c, C8c, C9. V188 : K11b.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b` / `feat/registre-reference-c10b`.
+- **Worktree / branche** : aucun.
 
 - **Ancien bloc (après #3637)** :
 
