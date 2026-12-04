@@ -6,17 +6,14 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10b-3 codée, revue Opus faite : À CORRIGER (aucune PR ouverte)._
+_Mis à jour le 2026-12-04, C10b-3 corrigée après revue, PR en cours d'ouverture._
 
-- **C10b-3 codée et commitée** sur `feat/registre-reference-c10b-3` (section « PR C10b-3 — fait ») ;
-  tests verts, `check:incremental` 0, docs à jour, vu à l'écran.
-- **Prochaine action** : corriger les constats de la section « PR C10b-3 — revue » (1 bloquant :
-  double négation `y = x/2-(-(ln(2)-1))` ; 3 importants : verticale près d'un bord, pentes mesurées
-  aux grandes abscisses, refus faux avec lettre libre ; mineurs 6-7), tests rouges d'abord, agent
-  `mathast-expert` ; inscrire l'écart `e^(-x^2)/sqrt(x) de 0 à 1` « diverge » ; puis
-  `check:incremental`, UN push, PR, `pnpm pr:merger <n>`. Au merge : dire à David les « Changé sans
-  demande » / « Vus, non touchés », prévenir « calc ». Puis C10b-4, C10c, C8c, C9. V188 : K11b.
-- **En attente de David** : rien. Écarts V204, V205 inscrits.
+- **C10b-3 codée, revue, corrigée** sur `feat/registre-reference-c10b-3` (sections « PR C10b-3 —
+  fait / revue / corrections »). 2e revue Opus sans bloquant.
+- **Prochaine action** : si la PR n'est pas mergée, `pnpm pr:merger <n>` ; au merge, dire à David
+  les « Changé sans demande » / « Vus, non touchés », prévenir « calc », réécrire ce bloc. Puis
+  C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **En attente de David** : rien. Écarts V204, V205, V206 inscrits.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
 
 - **Bloc précédent (après #3643)** :
@@ -6464,3 +6461,19 @@ curseur ≈ 2,7 ms par cran ; R1, R2, règles du dépôt.
 **Vus, antérieurs, hors PR** : `.integrate floor(x) de 0 à 3` refusé (V205) ; `.integrate
 e^(-x^2)/sqrt(x) de 0 à 1` → « diverge » alors qu'elle converge (≈ 1,49) — **écart à inscrire** ;
 avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors diff).
+
+### PR C10b-3 — corrections de la revue (2026-12-04) : faites, 2e revue Opus sans bloquant
+
+- Points 1-5 et 7 corrigés (agent `mathast-expert`, 14 tests rouges d'abord, aucun test existant
+  modifié) : `y = x/2+ln(2)-1` ; dérivée exacte finie = elle répond (√x en 0,0000001 → droite
+  exacte), seul un angle net (deux pentes mesurées en désaccord) la récuse ; pas de mesure ×
+  max(1, |a|) (|x| en 1e8 et 1e-7 → y ≈ x) ; lettre libre → `PARAMETER_DEPENDS` (« Le résultat
+  dépend de a… ») ; x^(1/20) en 0 → « Je ne sais pas calculer la pente… » (floor en 1 garde « pas
+  continue ») ; droite approchée tracée depuis les valeurs pleines. Point 6 laissé.
+- 2e revue `code-reviewer` Opus : aucun bloquant ; angles cachés cherchés (`abs(x^2-1) en 1`,
+  `sqrt((x-1)^2) en 1`, `max(x,0) en 0`…) tous refusés à juste titre ; pas de régression.
+- **Vus, non touchés** : `x^(1/3) en -8` → `y = {x(-8)^{-2/3}}/3+…` (juste, non simplifié ; hors
+  lycée, x^(1/3) seulement pour x > 0) ; accolades de `toCustom` dans le texte
+  (`{29999999sqrt(10)}/20000`) ; `abs(x)^(3/2) en 0` refusé (pente 0, refus honnête) ;
+  `abs(x) en -3` approchée au lieu d'exacte ; point écrit avec π / e / `sqrt(2)` refusé par
+  `.tangente` ; `x^3 en 0.30000000000000004` (point 6). Écart V206 inscrit (`e^(-x^2)/sqrt(x)`).
