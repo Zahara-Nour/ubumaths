@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR 2b-1 prête à ouvrir._
+_Mis à jour le 2026-12-04, après #3647._
 
-- **État** : 2b-1 finie sur `feat/versions-fiches-2b1` (garde VF011, numéros « 3+ » en base,
-  copies filtrées par déclinaison) ; revues faites, rendu vu (élève 1, 2+, 3 ; aperçu prof idem).
-- **Prochaine action** : PR, CI, merge, puis `db:migrate` (4 conditions réunies, Q22 tranchée) ;
-  ensuite phase 0 déjà validée → 2b-2 (éditeur des déclinaisons).
-- **En attente de David** : Q28 (fiche publiée repassée au brouillon : exclusions modifiables).
+- **État** : 2b-1 mergée (#3647) et migrée en prod (`20261204110232`) : garde VF011, numéros
+  « 3+ » en base, copies filtrées par déclinaison. Invisible tant qu'aucune exclusion n'existe.
+- **Prochaine action** : 2b-2 (éditeur des déclinaisons, Q23–Q26 validées) : bouton « Ajouter
+  une déclinaison », carte « Déclinaisons », pastille, menu de l'onglet PDF, refus Q26, API.
+- **En attente de David** : Q28 (fiche publiée repassée au brouillon : exclusions modifiables ;
+  reco : garder la règle Q19 telle quelle).
 - **Pièges en cours** : rollbacks enchaînés 2b-1 → correctifs → 2a → 1c → 1b → 1a dans les tests ;
-  le schéma Zod de réponse RETIRE `display_label` s'il n'y est pas (vu à l'écran) ; l'élève ne lit
-  ni déclinaison ni exclusion (`student_worksheet_line_labels`).
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-2b1` / `feat/versions-fiches-2b1`.
+  un schéma Zod de réponse RETIRE `display_label` s'il n'y est pas ; `exercise_position` est du
+  texte (« 3+ ») ; l'élève ne lit ni déclinaison ni exclusion (`student_worksheet_line_labels`).
+- **Worktree / branche** : aucun (2b-1 retiré) ; 2b-2 : `ubumaths-wt-versions-fiches-2b2`.
 
 ## Origine
 
@@ -546,3 +547,5 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
 - **Q28** (soulevée par l'audit, 2026-12-04) : une fiche publiée repassée au brouillon rend les
   exclusions de sa version prête modifiables (Q19 dit « hors brouillon ») ; ses élèves verraient la
   copie changer. Garder (règle Q19 telle quelle) ou figer dès qu'une affectation existe ?
+- **Mergée** (#3647, 2026-12-04) ; un test d'intégration des signalements attendait un nombre
+  (corrigé) ; `db:migrate` joué (seule migration en attente).
