@@ -11,6 +11,10 @@
  *    publiée (VF011) ; il le fait dans une version en préparation, ou au brouillon.
  * 3. Les cascades passent : déclinaison non utilisée supprimée, ligne supprimée, fiche supprimée ;
  *    « Nouvelle version » recopie les exclusions.
+ * 4. Numéros d'une déclinaison (point 10, Q27) : la principale numérotée partout (trous), un
+ *    exercice en plus d'après le dernier principal qui le précède, « + » comptés dans CETTE
+ *    déclinaison ; ordre de la fiche identique à `orderExercisesForDisplay`.
+ * 5. L'élève reçoit les numéros de SA copie, et rien d'une affectation qui n'est pas la sienne.
  *
  * Décor par `pg` (superutilisateur) ; écritures de l'auteur par un client CONNECTÉ.
  *
@@ -25,6 +29,7 @@ import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
 import { getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
+import { orderExercisesForDisplay } from '../../src/lib/worksheets/exercise-numbering';
 
 // ============================================================================
 // TYPES
@@ -64,6 +69,7 @@ const RUN = `itest-declinaisons-2b1-${Date.now().toString(36)}`;
 let pg: Client;
 let profId: string;
 let prof: SupabaseClient;
+let eleve: SupabaseClient;
 let classeId: string;
 let exo: { id: string; version: string };
 
@@ -187,8 +193,13 @@ beforeAll(async () => {
 	pg = await getPostgresClient();
 
 	const p = await TestData.profile().withRole('teacher').create();
+	const el = await TestData.profile().withRole('student').create();
 	profId = p.id;
 	classeId = ((await TestData.class().create()) as { id: string }).id;
+	await sql('insert into public.class_members (class_id, student_id) values ($1, $2)', [
+		classeId,
+		el.id
+	]);
 
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
@@ -203,6 +214,7 @@ beforeAll(async () => {
 	exo = { id: e.id, version: v.id };
 
 	prof = await connecte(p.email);
+	eleve = await connecte(el.email);
 });
 
 afterAll(async () => {
@@ -322,5 +334,251 @@ describe('cascades : elles passent sur une version prête', () => {
 		const autre = await nouvelleFiche();
 		await sql('delete from public.worksheets where id = $1', [autre.id]);
 		expect(await exclusionsDe(autre.ligneB)).toEqual([]);
+	});
+});
+
+// ============================================================================
+// 4. NUMÉROS D'UNE DÉCLINAISON
+// ============================================================================
+
+/**
+ * Fiche de numérotation (brouillon, v1) :
+ * - section 1 : L1 (toutes), L2 (pas chez Soutien) ;
+ * - section 2 : L3 (en plus, Autonomes seuls), L4 (en plus, Soutien seuls), L5 (toutes) ;
+ * - hors section : L6 (en plus, Autonomes et Soutien), L7 (toutes).
+ * Sections et lignes écrites dans le désordre : l'ordre vient des positions.
+ */
+interface FicheNumeros {
+	id: string;
+	v1: string;
+	principale: string;
+	autonomes: string;
+	soutien: string;
+	l: Record<'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6' | 'L7', string>;
+}
+
+async function ficheNumeros(): Promise<FicheNumeros> {
+	const fiche = await un<{ id: string }>(
+		`insert into public.worksheets (title, type, status, created_by)
+		 values ($1, 'worksheet', 'draft', $2) returning id`,
+		[`${RUN}-numeros`, profId]
+	);
+	const v1 = await un<{ id: string }>(
+		'select id from public.worksheet_versions where worksheet_id = $1',
+		[fiche.id]
+	);
+	const principale = await un<{ id: string }>(
+		'select id from public.worksheet_tracks where worksheet_id = $1 and is_main',
+		[fiche.id]
+	);
+	const declinaison = async (name: string, position: number) =>
+		(
+			await un<{ id: string }>(
+				`insert into public.worksheet_tracks (worksheet_id, name, position)
+				 values ($1, $2, $3) returning id`,
+				[fiche.id, name, position]
+			)
+		).id;
+	const autonomes = await declinaison('Autonomes', 1);
+	const soutien = await declinaison('Soutien', 2);
+	const section = async (position: number) =>
+		(
+			await un<{ id: string }>(
+				`insert into public.worksheet_sections (worksheet_id, title, position)
+				 values ($1, $2, $3) returning id`,
+				[fiche.id, `Partie ${position}`, position]
+			)
+		).id;
+	const s2 = await section(5);
+	const s1 = await section(2);
+	const ligne = async (sectionId: string | null, position: number) =>
+		(
+			await un<{ id: string }>(
+				`insert into public.worksheet_exercises (worksheet_id, section_id, exercise_id, exercise_version_id, position, points)
+				 values ($1, $2, $3, $4, $5, 1) returning id`,
+				[fiche.id, sectionId, exo.id, exo.version, position]
+			)
+		).id;
+	const L7 = await ligne(null, 9);
+	const L6 = await ligne(null, 4);
+	const L5 = await ligne(s2, 7);
+	const L4 = await ligne(s2, 3);
+	const L3 = await ligne(s2, 1);
+	const L2 = await ligne(s1, 8);
+	const L1 = await ligne(s1, 0);
+	const exclure = (ligneId: string, ...tracks: string[]) =>
+		Promise.all(
+			tracks.map((t) =>
+				sql(
+					`insert into public.worksheet_exercise_track_exclusions (worksheet_exercise_id, track_id)
+					 values ($1, $2)`,
+					[ligneId, t]
+				)
+			)
+		);
+	await exclure(L2, soutien);
+	await exclure(L3, principale.id, soutien);
+	await exclure(L4, principale.id, autonomes);
+	await exclure(L6, principale.id);
+	return {
+		id: fiche.id,
+		v1: v1.id,
+		principale: principale.id,
+		autonomes,
+		soutien,
+		l: { L1, L2, L3, L4, L5, L6, L7 }
+	};
+}
+
+/** Les numéros rendus, par nom de ligne, dans l'ordre rendu */
+async function numerosDe(
+	client: SupabaseClient,
+	fiche: FicheNumeros,
+	track: string
+): Promise<[string, string][]> {
+	const { data, error } = await client.rpc('worksheet_track_line_labels', {
+		p_version_id: fiche.v1,
+		p_track_id: track
+	});
+	expect(error).toBeNull();
+	const nom = (id: string) => Object.entries(fiche.l).find(([, v]) => v === id)?.[0] ?? id;
+	return (data ?? []).map((r) => [nom(r.worksheet_exercise_id), r.label]);
+}
+
+describe('numéros d’une déclinaison (point 10, Q27)', () => {
+	it('principale : 1 à 4 sans trou ni « + »', async () => {
+		const fiche = await ficheNumeros();
+		expect(await numerosDe(prof, fiche, fiche.principale)).toEqual([
+			['L1', '1'],
+			['L2', '2'],
+			['L5', '3'],
+			['L7', '4']
+		]);
+	});
+
+	it('Autonomes : les « + » d’après le dernier principal qui précède', async () => {
+		const fiche = await ficheNumeros();
+		expect(await numerosDe(prof, fiche, fiche.autonomes)).toEqual([
+			['L1', '1'],
+			['L2', '2'],
+			['L3', '2+'],
+			['L5', '3'],
+			['L6', '3+'],
+			['L7', '4']
+		]);
+	});
+
+	it('Soutien : trou au 2, son exercice en plus est « 2+ » (compté dans Soutien seul)', async () => {
+		const fiche = await ficheNumeros();
+		expect(await numerosDe(prof, fiche, fiche.soutien)).toEqual([
+			['L1', '1'],
+			['L4', '2+'],
+			['L5', '3'],
+			['L6', '3+'],
+			['L7', '4']
+		]);
+	});
+
+	it('deux exercices en plus à la suite : « 3+ », « 3++ » ; avant le premier principal : « + »', async () => {
+		const fiche = await ficheNumeros();
+		const premiere = await un<{ id: string }>(
+			`insert into public.worksheet_sections (worksheet_id, title, position)
+			 values ($1, 'Avant', 0) returning id`,
+			[fiche.id]
+		);
+		const enPlus = async (sectionId: string | null, position: number) => {
+			const id = (
+				await un<{ id: string }>(
+					`insert into public.worksheet_exercises (worksheet_id, section_id, exercise_id, exercise_version_id, position, points)
+					 values ($1, $2, $3, $4, $5, 1) returning id`,
+					[fiche.id, sectionId, exo.id, exo.version, position]
+				)
+			).id;
+			await sql(
+				`insert into public.worksheet_exercise_track_exclusions (worksheet_exercise_id, track_id)
+				 values ($1, $2)`,
+				[id, fiche.principale]
+			);
+			return id;
+		};
+		const avant = await enPlus(premiere.id, 0);
+		const suite = await enPlus(null, 5);
+		const { data } = await prof.rpc('worksheet_track_line_labels', {
+			p_version_id: fiche.v1,
+			p_track_id: fiche.autonomes
+		});
+		const label = (id: string) => data?.find((r) => r.worksheet_exercise_id === id)?.label;
+		expect(label(avant)).toBe('+');
+		expect(label(fiche.l.L6)).toBe('3+');
+		expect(label(suite)).toBe('3++');
+	});
+
+	it('la principale suit l’ordre de `orderExercisesForDisplay`', async () => {
+		const fiche = await ficheNumeros();
+		const lignes = await sql<{ id: string; section_id: string | null; position: number }>(
+			'select id, section_id, position from public.worksheet_exercises where worksheet_version_id = $1',
+			[fiche.v1]
+		);
+		const sections = await sql<{ id: string; position: number }>(
+			'select id, position from public.worksheet_sections where worksheet_version_id = $1',
+			[fiche.v1]
+		);
+		const enPlus = new Set([fiche.l.L3, fiche.l.L4, fiche.l.L6]);
+		const attendu = orderExercisesForDisplay(
+			lignes.filter((l) => !enPlus.has(l.id)),
+			sections
+		).map(({ exercise, number }) => [exercise.id, String(number)]);
+		const { data } = await prof.rpc('worksheet_track_line_labels', {
+			p_version_id: fiche.v1,
+			p_track_id: fiche.principale
+		});
+		expect((data ?? []).map((r) => [r.worksheet_exercise_id, r.label])).toEqual(attendu);
+	});
+
+	it('déclinaison d’une autre fiche : aucun numéro', async () => {
+		const fiche = await ficheNumeros();
+		const autre = await ficheNumeros();
+		expect(await numerosDe(prof, fiche, autre.soutien)).toEqual([]);
+	});
+});
+
+// ============================================================================
+// 5. L'ÉLÈVE : LES NUMÉROS DE SA COPIE
+// ============================================================================
+
+describe('élève : les numéros de SA copie (Q22)', () => {
+	it('affectation de sa classe sur Soutien : les numéros de Soutien ; directement, rien', async () => {
+		const fiche = await ficheNumeros();
+		const affectation = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, created_by, status, worksheet_track_id)
+			 values ($1, $2, 'active', $3) returning id`,
+			[fiche.id, profId, fiche.soutien]
+		);
+		await sql(
+			'insert into public.worksheet_assignment_classes (assignment_id, class_id) values ($1, $2)',
+			[affectation.id, classeId]
+		);
+		const { data, error } = await eleve.rpc('student_worksheet_line_labels', {
+			p_assignment_id: affectation.id
+		});
+		expect(error).toBeNull();
+		expect((data ?? []).map((r) => r.label)).toEqual(['1', '2+', '3', '3+', '4']);
+		expect(new Set((data ?? []).map((r) => r.worksheet_exercise_id))).not.toContain(fiche.l.L3);
+		// La fonction de base, appelée par l'élève : la RLS lui cache les déclinaisons, rien
+		expect(await numerosDe(eleve, fiche, fiche.soutien)).toEqual([]);
+	});
+
+	it('affectation qui n’est pas la sienne : rien', async () => {
+		const fiche = await ficheNumeros();
+		const affectation = await un<{ id: string }>(
+			`insert into public.worksheet_assignments (worksheet_id, created_by, status)
+			 values ($1, $2, 'active') returning id`,
+			[fiche.id, profId]
+		);
+		const { data, error } = await eleve.rpc('student_worksheet_line_labels', {
+			p_assignment_id: affectation.id
+		});
+		expect(error).toBeNull();
+		expect(data).toEqual([]);
 	});
 });

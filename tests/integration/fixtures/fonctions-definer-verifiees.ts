@@ -770,6 +770,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification:
 			'classe ou affectation individuelle de auth.uid(), restreinte aux affectations qui désignent cette version de fiche (ADR 0050)'
 	},
+	'student_worksheet_line_labels(p_assignment_id uuid)': {
+		categorie: 'auth-uid',
+		justification:
+			'rend les numéros des lignes de la version et de la déclinaison de l’affectation donnée, seulement si student_reaches_worksheet_assignment (affectation de auth.uid()) ; ni nom de déclinaison ni ligne exclue (ADR 0050, Q22)'
+	},
 	'student_worksheet_version_total_points(p_version_id uuid)': {
 		categorie: 'auth-uid',
 		justification:

@@ -1,5 +1,5 @@
--- Déclinaisons d'une fiche : exclusions figées d'une version prête (ADR 0050, PR 2b-1)
--- ====================================================================================
+-- Déclinaisons d'une fiche : exclusions figées, numéros d'une déclinaison (ADR 0050, PR 2b-1)
+-- ===========================================================================================
 --
 -- Chantier versions-fiches, PR 2b-1, plan validé par David le 2026-12-04 (Q19, Q22).
 --
@@ -9,15 +9,24 @@
 -- ajouter ou retirer une exclusion d'une version prête déjà distribuée, et changer ce que lisent
 -- ses élèves. La base refuse désormais (VF011), à l'ajout comme au retrait.
 --
+-- Numéros d'une déclinaison (ADR 0050 point 10, Q27 tranchée le 2026-12-04) : les exercices de la
+-- principale gardent leur numéro partout (trous chez une déclinaison qui en retire) ; un exercice en
+-- plus prend le numéro du dernier exercice principal qui le précède dans la fiche, suivi de « + »,
+-- « ++ »… comptés parmi les exercices en plus de CETTE déclinaison. L'élève ne lit pas les
+-- exclusions (D6) : il reçoit les numéros de SA copie par `student_worksheet_line_labels`
+-- (SECURITY DEFINER), sans nom de déclinaison ni ligne exclue. Ordre de la fiche : celui de
+-- `groupExercisesForDisplay` (src/lib/worksheets/exercise-numbering.ts) ; un test compare les deux.
+--
 -- Restent permis : les suppressions en cascade (fiche supprimée, ligne supprimée, déclinaison
 -- supprimée : une déclinaison qu'aucune affectation n'utilise se supprime à tout moment, ses
 -- exclusions partent avec elle, Q19) et la recopie par « Nouvelle version » (version en
 -- préparation).
 --
 -- Accès (Q22, validé le 2026-12-04) : personne ne gagne de lecture ni d'écriture ; l'auteur perd
--- l'écriture directe des exclusions d'une version prête hors brouillon.
+-- l'écriture directe des exclusions d'une version prête hors brouillon. L'élève reçoit les numéros
+-- des lignes qu'il lit déjà, rien d'autre.
 --
--- Additive (une fonction remplacée, une fonction et un déclencheur ajoutés ; aucune donnée
+-- Additive (une fonction remplacée, quatre fonctions et un déclencheur ajoutés ; aucune donnée
 -- touchée).
 --
 -- Tests : tests/integration/versions-fiche-declinaisons-2b1.test.ts (rollback ci-dessous joué,
@@ -47,6 +56,8 @@
 -- 	return new;
 -- end $$;
 -- drop function public.worksheet_line_version_editable(uuid);
+-- drop function public.student_worksheet_line_labels(uuid);
+-- drop function public.worksheet_track_line_labels(uuid, uuid);
 -- ROLLBACK:END
 
 -- ============================================================================
@@ -142,3 +153,95 @@ comment on function public.worksheet_exclusion_guard_delete() is
 create trigger worksheet_exercise_track_exclusions_guard_delete
 	before delete on public.worksheet_exercise_track_exclusions
 	for each row execute function public.worksheet_exclusion_guard_delete();
+
+-- ============================================================================
+-- 4. LES NUMÉROS D'UNE DÉCLINAISON (ADR 0050 point 10, Q27)
+-- ============================================================================
+
+-- Les lignes d'une version qui sont dans une déclinaison, avec leur numéro affiché (« 3 », « 3+ »).
+-- Droits de l'appelant : le prof et l'admin lisent toutes les lignes et les exclusions ; appelée
+-- par un élève, la RLS lui cache exclusions et lignes des autres déclinaisons (il passe par
+-- `student_worksheet_line_labels`). Ordre : sections par position, lignes par position dans leur
+-- section, lignes hors section à la fin (comme `groupExercisesForDisplay`). Un exercice en plus
+-- avant le premier exercice principal (refusé par l'éditeur, Q26) s'écrit « + », « ++ ».
+create function public.worksheet_track_line_labels(p_version_id uuid, p_track_id uuid)
+returns table (worksheet_exercise_id uuid, label text)
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+	with principale as (
+		select t.id
+		from public.worksheet_versions v
+		join public.worksheet_tracks t on t.worksheet_id = v.worksheet_id and t.is_main
+		where v.id = p_version_id
+	),
+	lignes as (
+		select
+			we.id,
+			row_number() over (order by s.position nulls last, we.position) as rang,
+			not exists (
+				select 1 from public.worksheet_exercise_track_exclusions x
+				where x.worksheet_exercise_id = we.id and x.track_id = (select id from principale)
+			) as principal,
+			not exists (
+				select 1 from public.worksheet_exercise_track_exclusions x
+				where x.worksheet_exercise_id = we.id and x.track_id = p_track_id
+			) as dans_la_declinaison
+		from public.worksheet_exercises we
+		left join public.worksheet_sections s
+			on s.id = we.section_id and s.worksheet_version_id = we.worksheet_version_id
+		where we.worksheet_version_id = p_version_id
+			-- Une déclinaison d'une autre fiche ne numérote rien
+			and exists (
+				select 1 from public.worksheet_tracks t
+				where t.id = p_track_id and t.worksheet_id = we.worksheet_id
+			)
+	),
+	numerotees as (
+		select
+			l.*,
+			count(*) filter (where l.principal) over (order by l.rang) as dernier_principal
+		from lignes l
+	)
+	select
+		n.id,
+		case
+			when n.principal then n.dernier_principal::text
+			else coalesce(nullif(n.dernier_principal, 0)::text, '')
+				|| repeat('+', (count(*) filter (where not n.principal) over (
+					partition by n.dernier_principal order by n.rang
+				))::int)
+		end
+	from numerotees n
+	where n.dans_la_declinaison
+	order by n.rang;
+$$;
+
+comment on function public.worksheet_track_line_labels(uuid, uuid) is
+	'Lignes d''une version dans une declinaison, avec leur numero affiche (3, 3+) : principale numerotee partout, exercice en plus d''apres le dernier principal qui le precede (ADR 0050 point 10, Q27).';
+
+revoke all on function public.worksheet_track_line_labels(uuid, uuid) from public, anon;
+grant execute on function public.worksheet_track_line_labels(uuid, uuid) to authenticated, service_role;
+
+-- L'élève : les numéros des lignes de SA copie (version et déclinaison de l'affectation), si
+-- l'affectation lui est atteinte ; rien sinon. Ni nom de déclinaison ni ligne exclue (D6, B10).
+create function public.student_worksheet_line_labels(p_assignment_id uuid)
+returns table (worksheet_exercise_id uuid, label text)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+	select l.worksheet_exercise_id, l.label
+	from public.worksheet_assignments wa
+	cross join lateral public.worksheet_track_line_labels(wa.worksheet_version_id, wa.worksheet_track_id) l
+	where wa.id = p_assignment_id
+		and public.student_reaches_worksheet_assignment(p_assignment_id);
+$$;
+
+comment on function public.student_worksheet_line_labels(uuid) is
+	'Numeros affiches des lignes de la copie de l''eleve (version et declinaison de SON affectation), rien si l''affectation ne lui est pas atteinte (ADR 0050, Q22).';
+
+revoke all on function public.student_worksheet_line_labels(uuid) from public, anon;
+grant execute on function public.student_worksheet_line_labels(uuid) to authenticated, service_role;
