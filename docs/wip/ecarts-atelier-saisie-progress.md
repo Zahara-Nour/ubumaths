@@ -40,3 +40,25 @@ _Mis à jour le 2026-12-04, lot pris._
   - V211 : `u(n) = (-1)^n 2^n` → carte en erreur. Confirmé.
   - E96, E97 : vérifications `#1305` et « un point tapé » vertes (Chrome, Safari) : attendus mis
     à jour le 2026-12-01 avec David → clos sans code.
+- 2026-12-04 : V182 fait (430d33115a) : « Dans .stats, écris L seule : .stats L » ; pour
+  `.ajustement`, « Dans .ajustement, écris M seule. » (même idée, sans exemple).
+
+## Phase 0 (posée le 2026-12-04, sans réponse)
+
+Recommandation de la session entre crochets.
+
+1. V136 : `.résoudre sin(x) = 2sin(10°) dans [0;360]` → [valeurs approchées en degrés,
+   `x ≈ 20,3° ou x ≈ 159,7°`].
+2. V179 : `f(x) = x^2 sur [0;+∞[`, `f\left(-1\right)` → [même refus que `f(-1)`, la valeur jugée
+   une fois calculée].
+3. V180 : `.domaine k` avec `k(x) = g(x) + 1`, g par morceaux → [refus clair : « .domaine ne
+   sait pas encore lire une fonction qui cite une fonction par morceaux. »].
+4. V181 : `L = 1e-7 ; 2 ; 3`, `.stats L` → [minimum 0,0000001 : écrire les nombres sans
+   exposant, 15 chiffres au plus].
+5. V183 : `A(1;2)` tapé dans le champ de maths → [même phrase qu'en texte].
+6. V184 : `.simplifier 90° + 1` → [même refus que la ligne `90° + 1`].
+7. V185 : `C(10 ; 3)` → [lire `3 parmi 10` (120) ; `C(10 ; 3)` garde la phrase du point en
+   ajoutant « pour une combinaison, écris 3 parmi 10 »].
+8. V186 : `.stats 1 ; 2 : 1,5 ; 3` → [refus : « un effectif est un nombre entier »] ;
+   `.stats 1, 2, 3` lu et `.stats 1 2 3` refusé → [rien à changer].
+9. V211 : `u(n) = (-1)^n 2^n` → [lue comme `(-1)^n × 2^n`].
