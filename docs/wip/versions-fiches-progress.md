@@ -476,3 +476,32 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   du signalement : refus RLS → 404. Suites concernées + garde DEFINER : 693/693.
 - #3645 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
   en lecture : policy à jour, 2 gardes avec verrou, fonction présente, 9 signalements intacts.
+
+## Plan de la PR 2b — éditeur des déclinaisons (2026-12-04, questions posées à David)
+
+Relevé : la 2a n'a fait que la base. La numérotation rend toujours un **nombre** continu calculé sur
+les lignes reçues (`exercise-numbering.ts` et ses appelants : page élève, PDF `document/numbering.ts`,
+`worksheet-copy.ts`, `worksheet-outline.ts`, `display-number.ts` des signalements,
+`exercise-number/[number]`). Le jour où une exclusion existe, l'élève « Soutien » lirait 1, 2, 3, 4
+au lieu de 1, 2, 3, 5, et l'exercice en plus serait numéroté 4 au lieu de « 3+ » : il ne connaît
+pas la principale (il ne lit pas les exclusions). Côté prof, l'aperçu, les copies, le corrigé et la
+progression d'une affectation lisent toutes les lignes de la version (client du prof) : un « 3+ »
+réservé aux Autonomes apparaîtrait dans la principale. Le total élève (`student_worksheet_version_total_points`)
+est le total fixé à la main ; sinon calculé sur les lignes reçues, donc déjà par déclinaison (D7 tenu).
+
+Découpage proposé :
+
+- **2b-1, invisible** (rien ne change tant qu'aucune exclusion n'existe ; 0 en prod) :
+  1. garde de base : exclusions d'une version prête figées hors brouillon (Q19 en base), suppression
+     d'une déclinaison non utilisée permise (ses exclusions partent avec elle) ;
+  2. numérotation à libellés (`3`, `3+`, `3++`) calculée sur la principale, pour une déclinaison
+     donnée ; fiche mélangée : continue (Q18) ;
+  3. élève : libellés de SA copie par une fonction DEFINER (ni nom, ni ligne exclue) ;
+  4. prof : aperçu, copies, corrigé, progression, numéros des signalements d'une affectation
+     filtrés par sa déclinaison ;
+  5. liens `[[exos:fiche#N]]` : numéro de la principale ; absent de la déclinaison de l'élève →
+     comme un numéro introuvable aujourd'hui.
+- **2b-2, éditeur** : API des déclinaisons (créer, renommer, supprimer) et des exclusions ; carte
+  « Déclinaisons » ; pastille « réservé à » sur l'exercice ; choix de la déclinaison dans l'onglet PDF.
+
+Questions (Q22 à Q26) : voir le message à David du 2026-12-04.
