@@ -164,7 +164,7 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 	});
 
 	it('une liste prise dans un calcul reste refusée (Q-C7-2)', () => {
-		expect(inRegistry('.stats 2L')).toBe('REFUS: L est une liste : utilise .stats L');
+		expect(inRegistry('.stats 2L')).toBe('REFUS: Dans .stats, écris L seule : .stats L');
 	});
 
 	it('une ligne qui définit n’est pas une valeur', () => {

@@ -952,7 +952,7 @@ export class WebReplEngine {
 			const series =
 				this.context === null
 					? { ok: true as const, text: args, note: null }
-					: seriesWithLists(args, this.context);
+					: seriesWithLists(args, this.context, cmdName);
 			if (!series.ok) return refusedResult(series.message);
 			// Ce qui a une valeur compte (`.stats a ; 3`, `en x = a`) — PR C8a
 			// Une fraction garde son écriture exacte : `.linreg` et `.stats` (PR C8a bis)

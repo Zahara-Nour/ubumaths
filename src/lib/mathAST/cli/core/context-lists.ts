@@ -51,6 +51,9 @@ export type SeriesRead =
 // =============================================================================
 
 /** `L : M` en tête de l'argument : UNE liste de chaque côté du « : ». */
+/** La commande de séries : `.stats` ou `.ajustement` (`linreg`). */
+export type SeriesCommand = 'stats' | 'linreg';
+
 const PAIR = /^\s*([A-Za-z](?:_\d+)?)\s*:\s*([A-Za-z](?:_\d+)?)(?![A-Za-z_0-9(])/;
 
 /** Ce qui précède une liste citée seule : le début, ou un séparateur de séries. */
@@ -78,6 +81,17 @@ function citations(name: string): RegExp {
 /** « L est une liste : utilise .stats L » — la phrase des cartes et de la ligne de calcul. */
 export function listCitedSentence(name: string): string {
 	return `${name} est une liste : utilise .stats ${name}`;
+}
+
+/**
+ * Le refus d'une liste prise dans un calcul DANS une commande de séries (`.stats L + 1`) :
+ * l'élève tape déjà la commande, la phrase dit d'écrire la liste seule (David,
+ * 2026-12-03, V182).
+ */
+export function listInSeriesSentence(name: string, command: SeriesCommand): string {
+	return command === 'stats'
+		? `Dans .stats, écris ${name} seule : .stats ${name}`
+		: `Dans .ajustement, écris ${name} seule.`;
 }
 
 /** Les lignes où chaque liste a une valeur ; `dropped` = celles qui n'en ont que dans certaines. */
@@ -128,7 +142,11 @@ export function listCitedRefusal(typed: string, context: CalculationContext): st
  * telle quelle (la commande dit que ce ne sont pas des nombres). Une liste
  * prise dans un calcul (`2L`, `L + 1`) est refusée.
  */
-export function seriesWithLists(typed: string, context: CalculationContext): SeriesRead {
+export function seriesWithLists(
+	typed: string,
+	context: CalculationContext,
+	command: SeriesCommand
+): SeriesRead {
 	const lists = context.lists?.();
 	if (lists === undefined || lists.size === 0) return { ok: true, text: typed, note: null };
 
@@ -156,7 +174,7 @@ export function seriesWithLists(typed: string, context: CalculationContext): Ser
 			if (!alone && !formatted) refused = true;
 			return alone && list.values.length > 0 ? list.values.join(' ; ') : cited;
 		});
-		if (refused) return { ok: false, message: listCitedSentence(name) };
+		if (refused) return { ok: false, message: listInSeriesSentence(name, command) };
 	}
 	return { ok: true, text, note };
 }
