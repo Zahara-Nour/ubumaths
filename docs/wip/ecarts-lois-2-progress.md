@@ -1,21 +1,20 @@
 ---
 title: Lot d'écarts « lois-2 » (V202) — journal
 date: 2026-12-04
-status: phase 0 posée, attend David
+status: PR ouverte
 ---
 
 # Lot d'écarts « lois-2 » — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant la première PR._
+_Mis à jour le 2026-12-04, PR ouverte._
 
-- **État** : V202 confirmé à la sonde (ci-dessous). Phase 0 posée à David le 2026-12-04.
-- **Prochaine action** : réponse de David → test rouge dans `lois-retenues.test.ts`, puis le refus
-  (ou le remplacement) dans `src/lib/atelier/calcul.ts`, à côté du refus de V187.
-- **En attente de David** : la phase 0 ci-dessous.
-- **Pièges** : la sonde passe par `pnpm test:server` (pas `test:client`) ; fichier de sonde
-  `src/lib/atelier/__tests__/sonde-v202.test.ts`, à transformer en vrai test ou retirer avant la PR.
+- **État** : V202 corrigé (choix A de David) sur `fix/ecarts-lois-2`, PR ouverte.
+- **Prochaine action** : CI verte → merge ; puis barrer V202 au registre, « fait » dans
+  `ecarts-lots.md`, archiver ce journal (commit direct sur `main`).
+- **En attente de David** : rien.
+- **Pièges** : `pnpm math` ne refuse toujours pas (Atelier seulement, comme V187).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-lois-2` · `fix/ecarts-lois-2`.
 
 ## Sonde du 2026-12-04 (chemin de l'Atelier, session neuve à chaque bloc)
@@ -36,3 +35,13 @@ Après `.binomiale X 10 0,3`, l'élève tape `X = 5` (ou une liste, ou une fonct
   (X suit B(10 ; 0,3)) : choisis une autre lettre ». Retaper une loi sur X la remplace, comme
   aujourd'hui.
 - **B** : `X = 5` remplace la loi ; ensuite `P(X ⩽ 3)` répond « X n'a pas de loi ».
+
+**Réponse de David (2026-12-04) : A.**
+
+## Fait (2026-12-04)
+
+- `calcul.ts` (`computeInput`, branche des définitions) : refus quand le nom a une loi retenue
+  (`atelier.lawOf`), phrase tirée de la ligne de tête (`X ~ B(10 ; 0,3)` → `X suit B(10 ; 0,3)`).
+- Tests : `lois-retenues.test.ts` (valeur, liste, fonction refusées ; loi retapée remplace) ;
+  preuve `tests/ecarts/mathast.test.ts › V202`, verte.
+- Doc : `docs/systeme/atelier.md` (section des lois).

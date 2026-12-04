@@ -704,3 +704,18 @@ describe('V191 — lois : plusieurs probabilités tapées seules', () => {
 		);
 	});
 });
+
+describe('V202 — lois : X = 5 après une loi sur X', () => {
+	// Aujourd'hui : accepté ; X répond 5 et P(X ⩽ 3) lit encore la loi.
+	it('X = 5 après .binomiale X 10 0,3 : refus', () => {
+		const result = runAll('.binomiale X 10 0,3', 'X = 5');
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toBe(
+			'X est déjà une variable aléatoire (X suit B(10 ; 0,3)) : choisis une autre lettre'
+		);
+	});
+
+	it('témoin : la loi reste', () => {
+		expect(textOf(runAll('.binomiale X 10 0,3', 'X = 5', 'P(X ⩽ 3)'))).toBe('P(X ⩽ 3) ≈ 0,650');
+	});
+});
