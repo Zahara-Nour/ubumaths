@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-04, 2b-2 commencée._
 - **État** : 2b-2 en cours ; test du lien élève écrit (4, preuve rouge faite), commité.
 - **Prochaine action** : relevé de l'éditeur (API des déclinaisons et des exclusions, carte
   « Déclinaisons », pastille, menu PDF) selon Q24–Q26, puis tests d'abord.
-- **En attente de David** : rien.
+- **En attente de David** : Q29 (où tenir Q26 : base ou routes) et le contenu du « point 3 ».
 - **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
   défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
   `pnpm db:test:reset`.
@@ -586,3 +586,15 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   (`dashboard/student/worksheets/exercice/[id]/__tests__/page.server.test.ts`, 4) : la distribution
   dont la copie ne contient pas la ligne est sautée, la plus récente gagne, aucune → 404, la base est
   interrogée pour la ligne visée. Preuve rouge : sans le contrôle de la copie, 3 rouges.
+- Relevé : la base de la 2a suffit à l'éditeur (l'auteur crée, renomme, supprime une déclinaison et
+  pose ses exclusions sous la RLS ; VF008 à VF011 tiennent les refus). Seul trou : Q26 (« + » en
+  tête) n'est tenu nulle part ; un « + » en tête s'écrit « + » (préfixe vide) dans
+  `worksheet_track_line_labels`. Gestes qui le produisent : retirer le 1er exercice de la principale,
+  monter un exercice réservé en tête, déplacer une section, supprimer le 1er exercice.
+- **Q29** (posée le 2026-12-04) : où tenir Q26 ? Reco : garde en base (déclencheur différé, refus
+  VF013, un seul message pour tous les gestes ; les réordonnancements passent déjà par une fonction,
+  donc une seule transaction). Question d'accès : personne ne gagne de lecture ; l'auteur perd le
+  droit de faire commencer une fiche par un exercice absent de la principale. Autre voie : contrôle
+  dans chaque route (4 ou 5 routes, sans migration). Si migration : le « point 3 (ancien membre) »
+  validé pour la prochaine migration doit y entrer, mais son correctif n'est pas écrit dans le
+  journal → à redemander.
