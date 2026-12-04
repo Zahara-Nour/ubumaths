@@ -87,7 +87,8 @@ argument est une ligne à rejouer.
   répond la phrase puis les lignes du dessin de l'Atelier, en texte (`E(X) = 3`, `V(X) = 2,1`,
   `σ(X) ≈ 1,45`, `P(X ⩽ 4) ≈ 0,850`) ; de même `.géométrique`, `.uniforme`, `.exponentielle`,
   `.normale`. La session RETIENT la loi à côté de ses objets (`memory.rememberLaw`, ni ligne
-  dans `.objets`, ni nom pris) : `P(X ⩽ 3)` tapé ensuite répond `P(X ⩽ 3) ≈ 0,650`. Un
+  dans `.objets`, ni nom pris) : `P(X ⩽ 3)` tapé ensuite répond `P(X ⩽ 3) ≈ 0,650`, `E(X)`
+  répond `E(X) = 3`, et `P(X ⩽ 3) ; E(X)` une ligne par question (V187, V191). Un
   paramètre qui a une valeur compte (`.binomiale X m p`).
 - **Appels et dérivées** (PR C3) : `f'(2)`, `f''(x)`, `f'` répondent (avant : « Dérivée f' sans
   définition ») ; `f(x+1)` répond `(x+1)^2`, `f` seule sa formule (`x^2  (variables: x)`, avant

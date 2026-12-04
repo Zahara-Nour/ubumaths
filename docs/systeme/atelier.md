@@ -153,7 +153,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/cross.ts`                 | `.croiser` (tableau croisé de deux listes qualitatives)                                                                              |
 | `src/lib/atelier/filter.ts`                | `.filtrer` (critère `=`, `≠`, `<`… avec `et`, `ou`, `non`)                                                                           |
 | `src/lib/atelier/compare.ts`               | `.comparer` (indicateurs de deux séries, sans phrase de conclusion)                                                                  |
-| `src/lib/mathAST/cli/core/law-commands.ts` | Les cinq lois, au registre (PR C8b) : `lawCommand`, `P(X ⩽ 3)` seul (`lawEvent`), grandeurs rangées                                  |
+| `src/lib/mathAST/cli/core/law-commands.ts` | Les cinq lois, au registre (PR C8b) : `lawCommand`, `P(X ⩽ 3)` seul (`lawEvent`), `E(X)` (`lawMoment`), questions (`lawQueries`)     |
 | `src/lib/atelier/chart.ts`                 | Diagramme en bâtons / barres d'une liste (vue Données)                                                                               |
 | `src/lib/atelier/pairs.ts`                 | Deux listes appariées par LIGNE (P1) : `commonRows`, `valuesOn` (ceux du registre, `context-lists.ts`, PR C7a), `lawMismatchMessage` |
 
@@ -3292,7 +3292,11 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
-    registre, qui la relit dans le contexte de calcul (`lawOf`). Un paramètre qui a une valeur
+    registre, qui la relit dans le contexte de calcul (`lawOf`). De même `E(X)`, `V(X)`,
+    `σ(X)` (`lawMoment` : la ligne de la carte, `E(X) = 3`) et plusieurs questions séparées par
+    « ; » (`lawQueries`, une ligne chacune) — V187, V191, 2026-12-04 ; une fonction `E` de
+    l'élève gagne sur `E(X)`, et une loi sur un nom qui est déjà un objet est refusée
+    (`L est déjà une liste : …`). Un paramètre qui a une valeur
     compte (`.binomiale X m p`, `2a`, `f(3)` — Q-C8-1) ; sans valeur, il reste tel quel et le
     bloc dit ce qu'il attend. `n` est une lettre réservée : elle n'a jamais de valeur.
   - **La lettre de la fonction** (#905) : `g(t) = t^3`, `.dériver g` → `g'(t) = 3t²`, calcul en
