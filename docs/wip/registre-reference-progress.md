@@ -6,18 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, pendant C10b-2 (questions tranchées, rien codé)._
+_Mis à jour le 2026-12-04, pendant C10b-2 (codée, commit b3882e003a, revue Opus en cours)._
 
-- **C10b-2 en cours** (extremums) : sonde faite, trois questions TRANCHÉES (« je te suis », les
-  trois (a)) — section « PR C10b-2 — extremums : sonde et questions » en fin de journal. NE PAS
-  reposer.
-- **Prochaine action** : inscrire sur `main` l'écart `sin(x²)` (étude fausse sans intervalle),
-  puis tests rouges (points rangés de `.variations … dans`, ordonnée réduite, balayage qui
-  remplace un tableau faux, repli approché `|x−2|` et `cos(x²)+x`, refus sans intervalle),
-  méthode commune dans `mathAST` (registre + DSL `extrema`), vue Graphe par le registre
-  (`grapheur/analysis.ts`, `registry-questions.ts`), revue `code-reviewer` Opus.
-  Puis C10b-3 (tangente, intégrale), C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **C10b-2 codée** (section « PR C10b-2 — fait » en fin de journal) : V198 inscrit sur `main`
+  (`sin(x²)` sans intervalle). Tests verts, `check:incremental` 0, docs à jour, vu à l'écran.
+- **Prochaine action** : RELANCER la revue `code-reviewer` Opus (lancée avant un `/clear`, son
+  rapport est perdu ; diff `origin/main...HEAD -- src`), l'appliquer, pousser, ouvrir la PR, la
+  merger CI verte ; dire à David « Changé sans demande » et l'écart à Q-C10b2-3 (sans intervalle,
+  f'(x) = 0 non résolue : réponse gardée + phrase, pas de refus, à cause de `x^x`) ; prévenir
+  « calc » (champs `points[].extremum`, `approached`). Puis C10b-3 (tangente, intégrale),
+  C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-2`, `feat/registre-reference-c10b-2`.
+
+- **Bloc précédent (C10b-2, questions tranchées)** : trois (a) — NE PAS reposer.
 
 - **Ancien bloc (après #3640)** :
 
@@ -6250,3 +6251,39 @@ extremums marqués par la vue Graphe.
 - Rappel du plan : points rangés min / max (local / global) dans `points`, ordonnée réduite
   (`simplifyExact` / `exactValueToShow`), vue Graphe par `.variations f dans ]xMin ; xMax[`
   (comme `registry-questions.ts`), DSL `extrema(f)` par la même méthode de `mathAST`.
+
+### PR C10b-2 — fait (2026-12-04)
+
+- **Méthode commune** `mathAST/variations/extrema-on-interval.ts` : `extremaOnInterval` (étude
+  contrôlée par un balayage de f, 2 000 échantillons, section dorée, contrôle de continuité :
+  ni pôle ni saut), `crowdedExtrema` (garde de coût : > 40 extremums → pas d'étude exacte ;
+  `1/cos(x)` sur ]-580 ; 600[ coûtait 6 s), `extremaBetween` (DSL `extrema(f)`), `studyExtrema`.
+- **Registre** (`variations.command.ts`, `variations-points.ts`) : `points` avec `extremum`
+  (local / global, min / max), avec ou sans `dans` ; réponse approchée `approached: true`,
+  `answer` en LaTeX (« Extremums approchés : maximum local : f(-2,8025) ≈ 1 ; … », exacts gardés
+  quand l'étude ou un point critique exact est au même endroit) ; repli « Je ne sais pas
+  étudier le signe de la dérivée ; … » (|x − 2| : f(2) ≈ 0) et « Je ne sais pas résoudre
+  f'(x) = 0 ; … » ; rien trouvé → refus ; sans intervalle, dérivée non calculable → refus qui
+  demande un intervalle.
+- **Atelier** : la réponse approchée s'affiche sans tableau (`calcul.ts`) ; V194 réglé avec un
+  intervalle (plus « Je n'ai pas su lire »).
+- **Vue Graphe** : extremums par `.variations <f> dans ]a ; b[` (`extremaPoints`) ;
+  `findCriticalExtrema` et `simplifyExact` retirés d'`analysis.ts`. sin(x²) : 65 extremums sur
+  ]-10 ; 10[ (l'ancien chemin en marquait 63) ; |x − 2| : minimum en 2 (moitié de V195).
+- **Ordonnée réduite** (agent `mathast-expert`) : `normalize.ts` (`splitRationalBaseRoot`,
+  `rationalizeNthRootOfFraction`, `reduceTrigOfInverseTrig`) et `exact-value.ts` :
+  `1 + 4∜125/25`, `2√6/5`.
+- **Écart à la réponse de David, à lui dire** : Q-C10b2-3 sans intervalle — la réponse d'avant
+  (dérivée, limites) plus « Pour des extremums approchés, donne un intervalle, comme … », PAS un
+  refus : `.variations x^x` (f'(x) = 0 non résolue) aurait perdu lim en 0⁺ = 1 (test revue-963).
+- **Changé sans demande, à dire à David** : réponses du registre réduites partout (`∛2⁴` → `2∛2`,
+  `∜(1/5)` → `∜125/5`, `x³ = cos 60°` → `S = {∛4/2}`, `sin(arccos(-1/5))` → `2√6/5`) ;
+  au-delà de 40 extremums, réponse approchée « Trop d’extremums pour une étude exacte » ; refus
+  de `.variations |x²-1|` sans intervalle reformulé (demande un intervalle) ; zéros de fin
+  retirés des extremums approchés (`≈ 1`, pas `≈ 1,0000`).
+- **Vus, non touchés, à dire à David** : le bouton « Variations » d'une carte passe encore par
+  `variationsRendering` (tableau même quand la commande répondrait approché) ; `x^x` : f'(x) = 0
+  non résolue (x = 1/e attendu) ; la fausse asymptote y = x − 2 de |x − 2| (C10b-4) ; le DSL
+  lit sin en degrés (`extrema` de `courbe("y = sin(x^2)")` : 3 points, juste en degrés).
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, 0 erreur) : |x − 2| minimum marqué en 2,
+  x³ − 3x maximum et minimum, sin(x²) sans marque (plafond de 12, inchangé).

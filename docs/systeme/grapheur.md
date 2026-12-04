@@ -290,11 +290,18 @@ gardées par ligne (500 au plus, puis vidées). Le registre refuse : aucun point
 cherche exactement, et son balayage (`findNumericRoots`) complète toujours l'exact : e^x − x − 2
 a ses deux zéros, sin(x²) ses 63 zéros sur [−10 ; 10].
 
-`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), les zéros
-viennent du registre (ci-dessus) et les extremums de `findCriticalExtrema` (mathAST), exacts
-quand c'est possible (`exactX`, `exactY`, confiance 1,0 ; `exactY` écrite par la valeur exacte à afficher
-commune, `exactValueToShow` via `simplifyExact` — la même écriture que le tableau de variations :
-`sin(−π/2) − 0,5 → −1,5`, `ln(4)/4` sans identité, lot 5c) ; sinon balayage numérique (`findRoots`,
+**Extremums : la même question au registre** (PR C10b-2) : `.variations <f> dans ]xMin ; xMax[`
+(`variationsLine`, `extremaPoints` de `registry-questions.ts`, mêmes bornes et même cache). Le
+registre range chaque extremum en point avec sa nature (`extremum` : minimum ou maximum, local ou
+global), abscisse et ordonnée exactes quand l'étude les a (`exactX`, `exactY`, ordonnée réduite :
+`1 + 4∜125/25`, `2√6/5`). L'étude exacte y est contrôlée par un balayage de f, repliée quand la
+dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'est pas résolue
+(détail dans [mathast/README.md](mathast/README.md)) : sin(x²) a ses 65 extremums sur
+]−10 ; 10[ (l'ancien chemin en marquait 63). Au-delà de 40 extremums dans la fenêtre, l'étude
+exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant).
+
+`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros et
+extremums viennent du registre (ci-dessus) ; sinon balayage numérique (`findRoots`,
 `findExtrema`). Un nombre de plus de 10 chiffres significatifs (`0.3333333333333333`) coupe tout
 le chemin exact, asymptotes comprises (`hasUnwieldyNumber`) : l'arithmétique exacte y prenait
 plusieurs secondes, dans l'interface (2026-10-15). Un échantillon presque nul n'est une racine que si |f| y est un **minimum local**
