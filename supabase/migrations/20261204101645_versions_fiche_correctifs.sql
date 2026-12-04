@@ -59,8 +59,7 @@
 -- 		raise exception 'another version is preparing' using errcode = 'VF001';
 -- 	end if;
 -- 	return new;
--- end;
--- $$;
+-- end $$;
 -- create or replace function public.worksheet_assignment_guard_version()
 -- returns trigger
 -- language plpgsql
@@ -79,8 +78,7 @@
 -- 		raise exception 'assignment version must be ready' using errcode = 'VF006';
 -- 	end if;
 -- 	return new;
--- end;
--- $$;
+-- end $$;
 -- ROLLBACK:END
 
 -- ============================================================================
