@@ -6,19 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, PR V207 ouverte (branche `fix/registre-reference-v207`)._
+_Mis à jour le 2026-12-04, après #3651 (V207 : tangente en un point exact, intégrale numérique)._
 
-- **État** : PR V207 ouverte (section « PR V207 — fait ») : `.tangente` en un point exact ;
-  repli numérique de `.intégrer` en Gauss-Kronrod (valeurs figées fausses corrigées). V210 inscrit.
-- **Prochaine action** : merger la PR V207 (CI), puis C10b-4 (asymptotes ; fausse asymptote
-  y = x − 2 de |x − 2|), C10c, C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 :
-  singularités intégrables refusées par `numericIntegrand` (à placer).
+- **État** : #3651 mergée (section « PR V207 — fait ») : `.tangente` en un point exact ; repli
+  numérique de `.intégrer` en Gauss-Kronrod avec erreur estimée (valeurs figées fausses
+  corrigées). V207 clos, V210 inscrit.
+- **Prochaine action** : C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), puis C10c,
+  C8c, C9. V188 : K11b. V208, V209 : lot mathAST. V206, V210 : singularités intégrables refusées
+  par `numericIntegrand` (à placer).
 - **En attente de David** : rien.
-- **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06), V207 = `\pi` et `π` ;
-  avant le push, tests client des `.svelte` touchés fichier par fichier ; relancer `pr:merger`
-  après un push lit d'abord la CI de l'ancien commit.
-- **Worktree / branche** : `../ubumaths-wt-registre-reference-v207`, `fix/registre-reference-v207`
-  (serveur de dev 5176, lien `pnpm lien`).
+- **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
+  client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
+  d'abord la CI de l'ancien commit.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour C10b-4.
 
 - **Bloc précédent (après #3643)** :
 
