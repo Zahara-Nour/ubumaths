@@ -167,3 +167,23 @@ describe('numérotation des exercices de fiche', () => {
 		expect(sections.map((s) => s.id)).toEqual(['B', 'A']);
 	});
 });
+
+describe('numéro affiché d’une déclinaison (ADR 0050 point 10)', () => {
+	it('le numéro posé (« 2+ », trou) est repris ; sans numéro posé, le rang', () => {
+		const groups = groupExercisesForDisplay(
+			[
+				{ id: 'a', section_id: null, position: 0, display_label: '1' },
+				{ id: 'b', section_id: null, position: 1, display_label: '1+' },
+				{ id: 'c', section_id: null, position: 2, display_label: '3' },
+				{ id: 'd', section_id: null, position: 3 }
+			],
+			[]
+		);
+		expect(groups[0].exercises.map(({ label, number }) => [label, number])).toEqual([
+			['1', 1],
+			['1+', 2],
+			['3', 3],
+			['4', 4]
+		]);
+	});
+});

@@ -499,7 +499,17 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   (`student_has_worksheet_line_access`, aussi dans `student_has_exercise_access`), et une section
   seulement si elle est vide ou si l'une de ses lignes lui est lisible
   (`student_has_worksheet_section_access`) ; les liens de partage montrent la principale. Test :
-  `tests/integration/versions-fiche-declinaisons.test.ts`.
+  `tests/integration/versions-fiche-declinaisons.test.ts`. **PR 2b-1** (`20261204110232`) :
+  ajouter ou retirer une exclusion d'une version prête hors brouillon est refusé (`VF011`,
+  `worksheet_line_version_editable`, même règle que `isWorksheetVersionEditable`), sauf en cascade
+  (ligne, déclinaison ou fiche supprimée). **Numéros d'une déclinaison**
+  (`worksheet_track_line_labels(version, déclinaison)`, droits de l'appelant) : les lignes de la
+  version dans la déclinaison, avec leur numéro affiché — la principale numérotée partout (trous
+  chez une déclinaison qui en retire), un exercice en plus « 3+ », « 3++ » d'après le dernier
+  exercice principal qui le précède, compté parmi les exercices en plus de CETTE déclinaison (Q27) ;
+  ordre de `groupExercisesForDisplay`. L'élève reçoit ceux de sa copie par
+  `student_worksheet_line_labels(affectation)` (SECURITY DEFINER, affectation atteinte ; ni nom ni
+  ligne exclue). Test : `tests/integration/versions-fiche-declinaisons-2b1.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →

@@ -16,6 +16,12 @@ import {
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 
 const notified = vi.hoisted(() => ({ calls: [] as Array<Record<string, unknown>> }));
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/auto-notifications.ts', () => ({
 	notifyErrorReportValidated: async (data: Record<string, unknown>) => {
 		notified.calls.push({ kind: 'validated', ...data });
@@ -80,7 +86,7 @@ const ASSIGNMENT = {
 const CONFIG = { shuffle_exercises: true };
 
 /** Le numéro de l'exercice signalé dans la copie de l'élève */
-function copyNumber(studentId: string, weId = REPORTED.id): number {
+function copyNumber(studentId: string, weId = REPORTED.id): string {
 	const numbers = copyDisplayNumbers(
 		ROWS,
 		[],
@@ -91,7 +97,7 @@ function copyNumber(studentId: string, weId = REPORTED.id): number {
 }
 
 /** Un élève dont le numéro diffère de la position : le test prouve quelque chose */
-const STUDENT = STUDENTS.find((s) => copyNumber(s) !== REPORTED.position)!;
+const STUDENT = STUDENTS.find((s) => copyNumber(s) !== String(REPORTED.position))!;
 
 function report(studentId: string, weId = REPORTED.id) {
 	return {
@@ -183,7 +189,7 @@ describe('liste des signalements d’une affectation', () => {
 			url: new URL('http://localhost/x')
 		} as never);
 		const body = (await response.json()) as {
-			reports: Array<{ student_id: string; exercise_position: number }>;
+			reports: Array<{ student_id: string; exercise_position: string }>;
 		};
 		for (const r of body.reports) {
 			expect(r.exercise_position).toBe(copyNumber(r.student_id));
@@ -201,8 +207,8 @@ describe('page d’un signalement', () => {
 		};
 		const response = await GET({ locals: locals(supabase(detail)), params: PARAMS } as never);
 		const body = (await response.json()) as {
-			report: { exercise_position: number };
-			context: { exercise_position: number };
+			report: { exercise_position: string };
+			context: { exercise_position: string };
 			exercise: { id: string; variations: unknown };
 		};
 		expect(body.report.exercise_position).toBe(copyNumber(STUDENT));

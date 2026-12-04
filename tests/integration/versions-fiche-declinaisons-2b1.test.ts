@@ -348,6 +348,12 @@ describe('cascades : elles passent sur une version prête', () => {
  * - hors section : L6 (en plus, Autonomes et Soutien), L7 (toutes).
  * Sections et lignes écrites dans le désordre : l'ordre vient des positions.
  */
+/** Une ligne rendue par les fonctions de numéros */
+interface LigneNumerotee {
+	worksheet_exercise_id: string;
+	label: string;
+}
+
 interface FicheNumeros {
 	id: string;
 	v1: string;
@@ -442,7 +448,7 @@ async function numerosDe(
 	});
 	expect(error).toBeNull();
 	const nom = (id: string) => Object.entries(fiche.l).find(([, v]) => v === id)?.[0] ?? id;
-	return (data ?? []).map((r) => [nom(r.worksheet_exercise_id), r.label]);
+	return ((data ?? []) as LigneNumerotee[]).map((r) => [nom(r.worksheet_exercise_id), r.label]);
 }
 
 describe('numéros d’une déclinaison (point 10, Q27)', () => {
@@ -507,7 +513,8 @@ describe('numéros d’une déclinaison (point 10, Q27)', () => {
 			p_version_id: fiche.v1,
 			p_track_id: fiche.autonomes
 		});
-		const label = (id: string) => data?.find((r) => r.worksheet_exercise_id === id)?.label;
+		const label = (id: string) =>
+			((data ?? []) as LigneNumerotee[]).find((r) => r.worksheet_exercise_id === id)?.label;
 		expect(label(avant)).toBe('+');
 		expect(label(fiche.l.L6)).toBe('3+');
 		expect(label(suite)).toBe('3++');
@@ -532,7 +539,9 @@ describe('numéros d’une déclinaison (point 10, Q27)', () => {
 			p_version_id: fiche.v1,
 			p_track_id: fiche.principale
 		});
-		expect((data ?? []).map((r) => [r.worksheet_exercise_id, r.label])).toEqual(attendu);
+		expect(
+			((data ?? []) as LigneNumerotee[]).map((r) => [r.worksheet_exercise_id, r.label])
+		).toEqual(attendu);
 	});
 
 	it('déclinaison d’une autre fiche : aucun numéro', async () => {
@@ -562,8 +571,9 @@ describe('élève : les numéros de SA copie (Q22)', () => {
 			p_assignment_id: affectation.id
 		});
 		expect(error).toBeNull();
-		expect((data ?? []).map((r) => r.label)).toEqual(['1', '2+', '3', '3+', '4']);
-		expect(new Set((data ?? []).map((r) => r.worksheet_exercise_id))).not.toContain(fiche.l.L3);
+		const lignes = (data ?? []) as LigneNumerotee[];
+		expect(lignes.map((r) => r.label)).toEqual(['1', '2+', '3', '3+', '4']);
+		expect(new Set(lignes.map((r) => r.worksheet_exercise_id))).not.toContain(fiche.l.L3);
 		// La fonction de base, appelée par l'élève : la RLS lui cache les déclinaisons, rien
 		expect(await numerosDe(eleve, fiche, fiche.soutien)).toEqual([]);
 	});
