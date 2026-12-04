@@ -1813,6 +1813,15 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > récurrence répond le terme, comme `u(3)` (Q-C5-2, David : « u(3), c'est comme f(3) » ;
 > `evaluatedTermLine`). Tests : `suites-dans-le-contexte.test.ts`.
 >
+> **Lot d'écarts `atelier-suites` (2026-12-04)**. Une suite explicite part du premier rang où
+> son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` dans `build` d'`object-memory.ts`) ;
+> sa formule changée ne fait pas descendre le rang réglé, mais le remonte s'il le faut (V167).
+> Un rang sous le premier de la carte d'une explicite est refusé avec la phrase de la récurrente
+> (« u(1) n'existe pas : la suite commence au rang 3. », `withRecurrenceTerms`, V176). `u = 3`
+> sur une suite récurrente est refusé, rien ne change (« u est une suite : pour changer sa
+> relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. », V177). Tests :
+> `ecarts-atelier-suites.test.ts`.
+>
 > **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
 > détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
 > comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de
