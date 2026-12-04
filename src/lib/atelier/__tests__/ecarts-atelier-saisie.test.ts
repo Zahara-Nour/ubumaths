@@ -26,10 +26,9 @@ function answer(s: CalcSession, line: string): string {
 
 describe('V136 — une équation en degrés se résout en degrés', () => {
 	it('sin(x) = 2sin(10°) dans [0;360] : deux valeurs approchées en degrés', () => {
+		// Le texte écrit l'unité entre crochets, comme `S = {20[°] ; 340[°]}` (V129)
 		const text = answer(atelier(), '.résoudre sin(x) = 2sin(10°) dans [0;360]');
-		expect(text).toContain('20,3°');
-		expect(text).toContain('159,7°');
-		expect(text).not.toContain('arcsin');
+		expect(text).toBe('S ≈ {20,3[°] ; 159,7[°]}');
 	});
 });
 

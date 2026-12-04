@@ -41,6 +41,7 @@ import {
 	solutionValueLatex,
 	domainWritten,
 	degreeValues,
+	approximateDegreeValues,
 	solutionsSetText,
 	approximateSolutionsText,
 	type SolutionWriting
@@ -1854,6 +1855,17 @@ export class SolveCommand extends BaseCommand {
 				success: true,
 				output: `S = {${inDegrees.text.join(' ; ')}}`,
 				latex: `S = \\left\\{ ${inDegrees.latex.join(' \\,;\\, ')} \\right\\}`
+			};
+		}
+		// Pas de mesure simple en degrés (`arcsin(2sin(10°))`) : l'intervalle est en
+		// degrés, la réponse aussi, approchée (V136, David, 2026-12-04)
+		const approximated =
+			degreeDomain === null || values.length === 0 ? null : approximateDegreeValues(values);
+		if (approximated !== null) {
+			return {
+				success: true,
+				output: `S ≈ {${approximated.text.join(' ; ')}}`,
+				latex: `S \\approx \\left\\{ ${approximated.latex.join(' \\,;\\, ')} \\right\\}`
 			};
 		}
 		const latex =
