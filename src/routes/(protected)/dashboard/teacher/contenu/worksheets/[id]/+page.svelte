@@ -415,7 +415,8 @@
 	async function handleAssignmentFormSuccess(): Promise<void> {
 		showAssignmentForm = false;
 		editingAssignment = null;
-		await loadAssignments();
+		// La liste, et les affectations de chaque version (bandeau de l'éditeur, ADR 0050)
+		await Promise.all([loadAssignments(), refreshAll()]);
 	}
 
 	/**

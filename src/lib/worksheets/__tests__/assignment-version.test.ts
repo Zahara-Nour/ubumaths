@@ -22,6 +22,15 @@ describe('menu de version du formulaire d’affectation', () => {
 		]);
 	});
 
+	it('une note qui commence par son numéro se lit seule', () => {
+		expect(
+			assignableVersionItems([v1, { ...v2, note: 'v2 : exercice 4 retiré' }]).map((i) => i.label)
+		).toEqual(['v2 : exercice 4 retiré', 'v1']);
+		expect(
+			assignableVersionItems([v1, { ...v2, note: 'v20 ans après' }]).map((i) => i.label)
+		).toEqual(['v2 · v20 ans après', 'v1']);
+	});
+
 	it('une seule version prête (la v2 en préparation) : pas de menu', () => {
 		expect(assignableVersionItems([v1, { ...v2, status: 'preparing' }])).toEqual([]);
 	});

@@ -47,7 +47,10 @@ function readyVersions(versions: readonly AssignableVersion[]): AssignableVersio
 /** « v2 · exercice 4 retiré » */
 export function versionLabel(version: Pick<AssignableVersion, 'number' | 'note'>): string {
 	const note = version.note?.trim();
-	return note ? `v${version.number} · ${note}` : `v${version.number}`;
+	const number = `v${version.number}`;
+	if (!note) return number;
+	// Une note qui commence déjà par son numéro (« v2 : exercice 4 retiré ») se lit seule
+	return new RegExp(`^${number}\\b`).test(note) ? note : `${number} · ${note}`;
 }
 
 /** Choix du menu de version : vide (pas de menu) sous deux versions prêtes */
