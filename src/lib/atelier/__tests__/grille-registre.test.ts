@@ -195,6 +195,10 @@ describe('C10c-N3 : la grille garde sa lecture, ses fonctions et son affichage',
 		expect(numberCell('=2/4').shown).toBe('0,5');
 	});
 
+	it('=1/1024 : 0,0009765625, le décimal fini de la grille (pas l’arrondi)', () => {
+		expect(numberCell('=1/1024').shown).toBe('0,0009765625');
+	});
+
 	it('=1/3 : 1/3', () => {
 		expect(numberCell('=1/3').shown).toBe('1/3');
 	});
@@ -215,7 +219,7 @@ describe('C10c-N3 : la grille garde sa lecture, ses fonctions et son affichage',
 		expect(numberCell('=f(2)').shown).toBe('-3');
 		const v = numberCell('=f(sqrt(2))');
 		expect(v.exact).toBe(true);
-		expect(v.latex).toBe('3-4\\sqrt{2}');
+		expect(v.latex).toBe('3 - 4 \\sqrt{2}');
 	});
 
 	it('C10c-L1 : =sqrt(8) en D1, =D1^2 en D2 vaut 8, exact', () => {

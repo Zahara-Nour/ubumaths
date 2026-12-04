@@ -48,6 +48,11 @@ describe('V192 : le registre refuse un calcul hors du domaine', () => {
 		}
 	);
 
+	// Les nombres complexes restent des calculs (revue de `defauts-calcul-grille`)
+	it.each(['2i', '(1+i)^2', '(2+3i)(1-i)'])('%s : un nombre complexe, pas un refus', (line) => {
+		expect(new WebReplEngine().executeTyped(line).success).toBe(true);
+	});
+
 	it('une expression à lettres n’est pas refusée : ln(x)', () => {
 		expect(new WebReplEngine().executeTyped('ln(x)').success).toBe(true);
 	});

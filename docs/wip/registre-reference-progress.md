@@ -6,16 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, phase 0 de C10c écrite (après #3653)._
+_Mis à jour le 2026-12-04, C10c codée, PR pas encore ouverte (après #3653)._
 
-- **État** : phase 0 de C10c écrite et à valider (section « PR C10c — phase 0 », sonde de 60
-  formules, cinq questions). Rien n'est codé.
-- **Prochaine action** : après le go de David, tests rouges puis code de C10c ; ensuite C8c, C9.
-  V188 : K11b. V208, V209, V212 : lot mathAST. V206, V210 : singularités intégrables (à placer).
-- **En attente de David** : Q-C10c-1 à 5 (recos : (a) partout).
-- **Pièges** : `pi` en lettres reste refusé (décision du 2026-10-06) ; avant le push, tests
-  client des `.svelte` touchés fichier par fichier ; relancer `pr:merger` après un push lit
-  d'abord la CI de l'ancien commit.
+- **État** : C10c codée et commitée sur sa branche (section « PR C10c — fait ») ; tests ciblés
+  verts (grille, registre, tableur : 11 880), `check:incremental` 0 ; suite serveur complète à
+  relancer (interrompue par le /clear).
+- **Prochaine action** : `pnpm test:server` complet ; mesure 300 formules avant / après (test
+  jetable prêt dans le scratchpad, perdu au /clear : 10 genres × 30 lignes, 7 passes, `computeGrid`,
+  sur un worktree détaché d'`origin/main` puis la branche) ; revue `code-reviewer` Opus ;
+  `pnpm docs:check-a-jour --depuis origin/main` ; inscrire l'écart `ln(i)` → 0 (`pnpm ecarts
+ajouter`, sur main) ; PR, `pr:merger`. Puis C8c, C9.
+- **En attente de David** : rien (Q-C10c-1 à 5 validées, (a) partout).
+- **Pièges** : `pi` en lettres refusé ; les complexes (`2i`) ne doivent pas tomber dans le refus
+  V192 ; tests client des `.svelte` touchés fichier par fichier avant push.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10c`, `feat/registre-reference-c10c`.
 
 - **Bloc précédent (après #3653)** : C10b-4 mergée (`.asymptotes` au registre, vue Graphe) ;
@@ -6690,3 +6693,24 @@ fonction que la ligne de Calcul ; Q-C10c-2 (a) le registre apprend les refus de 
 phrases de la grille (V192 sort du lot `mathast-refus-valeurs`) ; Q-C10c-3 (a) une cellule
 calcule sans unités, la phrase juste ; Q-C10c-4 (a) un grand nombre écrit comme Calcul
 (`≈ 1,2677 × 10^30`) ; Q-C10c-5 (a) une seule PR.
+
+### PR C10c — fait (2026-12-04)
+
+- **Registre** : `WebReplEngine.calculateRead(ast, context)` — un calcul déjà lu, par la même
+  fonction que la ligne tapée (`calculation`, extraite d'`executeExpression` : appels du contexte,
+  termes de suite, valeur). V192 : `cli/core/value-refusal.ts` (`valueRefusalOf`) refuse
+  `ln(0)`, `log(0)`, `sqrt(-1)`, `(-8)^(1/2)`, `arcsin(2)`, `arccos(-3)`, `tan(π/2)` d'une phrase,
+  quand le calcul décimal le dit et qu'aucune valeur approchée n'existe ; les nombres complexes
+  (`2i`, `(1+i)^2`) restent des calculs.
+- **Grille** (`formula.ts`) : cases, plages, fonctions du tableur, objets remplacés, puis
+  `registry.calculateRead` (`registryValue`) ; le moteur seul (`engineValue`) pour une case déjà
+  approchée, un angle (`=60°`) et une écriture exacte trop longue gardée. Écriture `≈` du registre
+  (`approximateText` : `≈ 1,2677 × 10^30`, `1 × 10^20` sans ≈) ; un décimal fini reste celui de la
+  grille (`=1/1024`). Unité tapée (`typedUnitMessage`, V196). Phrases des refus communes.
+- **Changé sans demande, à dire à David** : `arcsin(2)` dit « arcsin n’est défini que pour un
+  nombre entre -1 et 1. » (la grille disait « Je n’ai pas su calculer cette formule. ») ;
+  la valeur approchée garde ses 4 décimales (`(1+sqrt(5))/2` : `≈ 1,6180`, avant `≈ 1,618`) ;
+  la phrase des unités ne recopie pas la valeur (« écris le nombre seul, et l’unité (km) dans le
+  titre de la colonne »).
+- **Vus, non touchés** : `ln(i)` répond `0` au registre (faux, i n'est pas réel) ; `0^(-1)` est
+  écrit `1/0` par Calcul avant son refus.

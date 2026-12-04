@@ -30,7 +30,11 @@ import {
 	readCellName
 } from './grid';
 import type { AtelierState } from './persistence';
-import { gridContext, termsOf, type GridContext } from './engine';
+import { calculationContextOf, gridContext, termsOf, type GridContext } from './engine';
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import { readNaturalQuantities } from './natural-quantities';
+import { NOT_REAL_MESSAGE, valueRefusalOf } from '#lib/mathAST/cli/core/value-refusal.ts';
 import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
 import { transformAST, visitAST } from '#lib/mathAST/visitor.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
@@ -265,8 +269,14 @@ const UNREADABLE = 'Je n’ai pas su lire cette formule.';
 
 /** Ce que devient une référence poussée hors de la grille par une recopie (phase 0 §5). */
 const OUTSIDE = '#HORS';
-const NOT_REAL = 'Le résultat n’est pas un nombre réel.';
+const NOT_REAL = NOT_REAL_MESSAGE;
 const INFINITE = 'Le résultat est infini.';
+
+/**
+ * Le registre que la grille interroge (PR C10c) : la porte de Calcul, sans le
+ * texte. Personne d'autre ne touche son état (mode exact, sans sac).
+ */
+const registry = new WebReplEngine();
 
 // =============================================================================
 // Lecture
@@ -1060,23 +1070,120 @@ function computeCell(
 	const called = callRefusal(withCells, memory, context);
 	if (called !== null) return error(called);
 
-	const terms = recurrentTerms(withCells, memory);
-	if (terms.inexact) inexact = true;
-	const expanded = context.expand(terms.ast);
+	const expanded = context.expand(withCells);
 	if (!expanded.ok) return error(expanded.message);
 
 	const free = [...variablesOf(expanded.ast, memory.functionNames)];
-	if (free.length > 0) return error(freeNameMessage(free[0], memory));
+	if (free.length > 0) {
+		return error(typedUnitMessage(texts.get(address) ?? '') ?? freeNameMessage(free[0], memory));
+	}
 
+	const fromDivision = divided || ownDivision(read.ast, read.names.length > 0, context);
 	const started = performance.now();
-	const result = evaluate(expanded.ast, { mode: inexact ? 'decimal' : 'exact' });
+	// PR C10c (Q-C10c-1 (a)) : une valeur exacte se demande au registre, qui la calcule
+	// comme la ligne tapée dans Calcul — termes de suite compris (exacts) ; une case
+	// déjà approchée (citée, ou trop chère) se calcule en décimal, ici
+	const answer = inexact
+		? null
+		: registry.calculateRead(expanded.ast, calculationContextOf(memory));
+	const cell =
+		answer === null || isKeptByGrid(answer)
+			? engineValue(expanded.ast, inexact, fromDivision, memory, read.ast)
+			: registryValue(answer, fromDivision);
 	if (performance.now() - started > EXACT_BUDGET_MS) approximate.add(address);
-	const cell = numberValue(
-		result,
-		inexact,
-		divided || ownDivision(read.ast, read.names.length > 0, context)
+	return cell;
+}
+
+/**
+ * Le calcul que la grille garde (le moteur seul) : une case approchée, et ce que
+ * le registre rend sous une autre forme qu'un nombre — un angle (`=60°`, écrit en
+ * degrés), une écriture exacte trop longue gardée telle quelle.
+ */
+function engineValue(
+	ast: MathNode,
+	inexact: boolean,
+	divided: boolean,
+	memory: ObjectMemory,
+	typed: MathNode
+): CellValue {
+	const terms = recurrentTerms(ast, memory);
+	const approximated = inexact || terms.inexact;
+	const result = evaluate(terms.ast, { mode: approximated ? 'decimal' : 'exact' });
+	const cell = numberValue(result, approximated, divided);
+	return result.status === 'value' ? inDegrees(cell, result.node, typed) : cell;
+}
+
+/** La réponse du registre est-elle de celles que la grille calcule elle-même ? */
+function isKeptByGrid(answer: ReplExecutionResult): boolean {
+	if (!answer.success) return false;
+	return (
+		answer.ast === undefined ||
+		answer.exactTooLong !== undefined ||
+		findNodes(answer.ast, isUnit).length > 0
 	);
-	return result.status === 'value' ? inDegrees(cell, result.node, read.ast) : cell;
+}
+
+/**
+ * La valeur de la case d'après la réponse du registre : son écriture exacte, sa
+ * valeur approchée écrite comme dans Calcul (`≈ 1,2677 × 10^30`, Q-C10c-4 (a)),
+ * ou son refus (V192, Q-C10c-2 (a)).
+ */
+function registryValue(answer: ReplExecutionResult, divided: boolean): CellValue {
+	if (!answer.success || answer.ast === undefined) return error(refusalOf(answer));
+	const node = answer.ast;
+	const approx = evaluate(node, { mode: 'decimal' });
+	if (approx.status !== 'value' || typeof approx.value !== 'number') {
+		return error(approx.status === 'unevaluable' ? reasonMessage(approx.reason) : NOT_REAL);
+	}
+	const value = approx.value;
+	if (Number.isNaN(value)) return error(NOT_REAL);
+	if (!Number.isFinite(value)) return error(INFINITE);
+	const exact = answer.approximateTerms !== true;
+	const written = shownValue(node, value, exact, divided);
+	return {
+		kind: 'number',
+		value,
+		node: exact ? node : decimalNode(value),
+		exact,
+		divided,
+		// Seule l'écriture approchée change (`≈ …`) : un décimal fini (`=1/1024` →
+		// `0,0009765625`) reste celui de la grille
+		...(!written.shown.startsWith('≈ ') || answer.decimal === undefined
+			? written
+			: {
+					shown: approximateText(answer.decimal, answer.decimalExact === true),
+					shownExact: false
+				}),
+		...latexOf(node, exact)
+	};
+}
+
+/**
+ * L'écriture décimale du registre (`1.2677 \times 10^{30}`, en LaTeX, au point)
+ * en texte de case : `≈ 1,2677 × 10^30` ; sans `≈` quand elle est juste.
+ */
+function approximateText(decimal: string, exact: boolean): string {
+	const text = decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, ' × 10^$1').replace(/[{}]/g, '');
+	return `${exact ? '' : '≈ '}${decimalCommaText(text)}`;
+}
+
+/** La phrase d'un refus du registre, dite dans la case. */
+function refusalOf(answer: ReplExecutionResult): string {
+	const indeterminate = /Forme indéterminée : (\S+)/.exec(answer.output);
+	if (indeterminate !== null) return `Calcul impossible : forme ${indeterminate[1]}.`;
+	const said = answer.output.replace(/^Erreur de calcul : /, '');
+	return /[.!?]$/.test(said) ? said : `${said}.`;
+}
+
+/**
+ * Une unité tapée dans une formule (`=5 km + 300 m`, V196) : une cellule calcule
+ * sans unités (Q-C10c-3 (a)) — sinon le « k » de km passait pour un nom inconnu.
+ */
+function typedUnitMessage(text: string): string | null {
+	const unit = /\[([^\]]+)\]/.exec(readNaturalQuantities(text.replace(/^\s*=/, ''), []).text);
+	return unit === null
+		? null
+		: `Une cellule calcule sans unités : écris le nombre seul, et l’unité (${unit[1]}) dans le titre de la colonne.`;
 }
 
 /**
@@ -1560,10 +1667,10 @@ function numberValue(
 
 /** La raison du moteur (en anglais), dite à l'élève. */
 function reasonMessage(reason: string): string {
+	// Les phrases du registre d'abord (V192) : la même que Calcul
+	const refusal = valueRefusalOf(reason);
+	if (refusal !== null) return refusal;
 	if (/zero|zéro/i.test(reason)) return 'Division par zéro.';
-	if (/^(ln|log)\b.*positive/i.test(reason)) {
-		return 'Le logarithme n’est défini que pour un nombre strictement positif.';
-	}
 	if (/complex|imaginar|non-negative|negative/i.test(reason)) return NOT_REAL;
 	if (/infin/i.test(reason)) return INFINITE;
 	return 'Je n’ai pas su calculer cette formule.';
