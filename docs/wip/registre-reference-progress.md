@@ -6,19 +6,18 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, C10b-3 codée, revue en cours (aucune PR ouverte)._
+_Mis à jour le 2026-12-04, C10b-3 codée, revue Opus faite : À CORRIGER (aucune PR ouverte)._
 
-- **C10b-3 codée et commitée** sur `feat/registre-reference-c10b-3` (section « PR C10b-3 — fait ») :
-  R1, R2, `.tangente`, `.intégrer` approché, vue Graphe et panneau au registre. Tests verts (17 899),
-  `check:incremental` 0, cliquet tenu, docs à jour (garde verte), vérifié à l'écran.
-- **Revue `code-reviewer` Opus lancée** sur la branche ; si son rapport est perdu (`/clear`), la
-  relancer (diff `origin/main...HEAD -- src`), corriger les constats (tests rouges d'abord).
-- **Prochaine action** : revue → corrections → UN push → PR → `pnpm pr:merger <n>` ; au merge, dire à
-  David les « Changé sans demande » et « Vus, non touchés » de la section « fait », prévenir « calc ».
-  Puis C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **C10b-3 codée et commitée** sur `feat/registre-reference-c10b-3` (section « PR C10b-3 — fait ») ;
+  tests verts, `check:incremental` 0, docs à jour, vu à l'écran.
+- **Prochaine action** : corriger les constats de la section « PR C10b-3 — revue » (1 bloquant :
+  double négation `y = x/2-(-(ln(2)-1))` ; 3 importants : verticale près d'un bord, pentes mesurées
+  aux grandes abscisses, refus faux avec lettre libre ; mineurs 6-7), tests rouges d'abord, agent
+  `mathast-expert` ; inscrire l'écart `e^(-x^2)/sqrt(x) de 0 à 1` « diverge » ; puis
+  `check:incremental`, UN push, PR, `pnpm pr:merger <n>`. Au merge : dire à David les « Changé sans
+  demande » / « Vus, non touchés », prévenir « calc ». Puis C10b-4, C10c, C8c, C9. V188 : K11b.
 - **En attente de David** : rien. Écarts V204, V205 inscrits.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`
-  (poussée jusqu'au premier commit de doc seulement).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
 
 - **Bloc précédent (après #3643)** :
 
@@ -6428,3 +6427,40 @@ définition » pour |x − 2|), **V205** (aire de la partie entière refusée).
   [0 ; 3] : 0,77362 au lieu de 0,77356, l'arrondi affiché reste juste) ; valeurs figées fausses de
   `pole-irrationnel.test.ts` (≈ 1,2037 pour ≈ 1,2054) ; fausse asymptote y = x − 2 de |x − 2|
   toujours là (C10b-4).
+
+### PR C10b-3 — revue `code-reviewer` Opus (2026-12-04) : 1 bloquant, 3 importants, 3 mineurs — À CORRIGER
+
+Constats (sonde jetable de ~75 lignes, supprimée), tous dans `mathAST/analysis/tangent.ts` /
+`cli/commands/tangent.command.ts` ; tests rouges d'abord pour chacun :
+
+1. **Bloquant** `tangentLine` (`tangent.ts:200-202`) : ordonnée à l'origine exacte négative et non
+   numérique → double négation : `.tangente ln(x) en 2` → `y = x/2-(-(ln(2)-1))` (attendu
+   `y = x/2 + ln(2) - 1`) ; aussi `ln(x) en 0.5`, `cos(x) en 3`, `sin(x) en 5`.
+   `tidy(opposite(intercept))` ne distribue pas le moins. Visible dans l'Atelier et le panneau.
+2. **Important** pente mesurée « infinie » qui l'emporte sur une dérivée exacte finie près d'un
+   bord (`tangent.ts:150-154`, `:236`) : `sqrt(x) en 0.0000001` → « verticale » (pente ≈ 1581) ;
+   `sqrt(x-3) en 3.0000001`, `sqrt(1-x^2) en 0.9999999`. Piste : l'exacte d'abord, ou exiger les
+   deux côtés.
+3. **Important** pentes mesurées aux grandes / petites abscisses (`sideOf`) : `abs(x) en 100000000`
+   → `y ≈ x-202.6558` (bruit flottant ; attendu y = x) ; `abs(x) en 0.0000001` → « Je ne sais pas
+   calculer la pente » (attendu y = x). Pas relatif à |a|.
+4. **Important** lettre libre : `.tangente a x^2 en 1` → « la fonction n'est pas définie en 1 »
+   (faux) ; dire qu'il manque la valeur de a (comme `.intégrer`, `PARAMETER_DEPENDS`). La vue
+   Graphe lie les paramètres avant : non touchée.
+5. Mineur : `x^(1/20) en 0` → « pas continue en 0 » (racine très plate prise pour un saut ;
+   attendu verticale). Exotique : refus honnête acceptable.
+6. Mineur : `x^3 en 0.30000000000000004` → équation à 50 décimales dite exacte (ligne tapée
+   seulement ; le curseur arrondit).
+7. Mineur : tangente approchée, pente et ordonnée à l'origine arrondies chacune à 4 décimales
+   (`tangent.command.ts:186-190`) → la droite tracée (`result.ast`) ne passe plus exactement par le
+   point de contact ; une pente < 0,00005 devient 0. Tracer depuis les valeurs pleines (`value`).
+
+**Vérifié juste par la revue** : tangentes `x^2 en 1/3`, `cos x en 1.2`, `1/x en 2`, `x e^x en 1` ;
+angles `abs(x-2) en 2`, `sqrt(x^2) en 0` ; approchées `abs(x-2) en 3`, `x abs(x) en 0`, `floor(x)
+en 0.5`, `abs(sin(1000x)) en 1` ; verticales `cbrt`, `x^(2/3)`, `sqrt(1-x^2)` au bord ; `.intégrer`
+(1/√x de 0 à 1 = 2 exact, approchées, pôles, paramètres) ; `splitVariableArgument` sans régression ;
+curseur ≈ 2,7 ms par cran ; R1, R2, règles du dépôt.
+
+**Vus, antérieurs, hors PR** : `.integrate floor(x) de 0 à 3` refusé (V205) ; `.integrate
+e^(-x^2)/sqrt(x) de 0 à 1` → « diverge » alors qu'elle converge (≈ 1,49) — **écart à inscrire** ;
+avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors diff).
