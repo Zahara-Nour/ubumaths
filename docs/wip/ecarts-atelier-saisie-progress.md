@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant la PR._
+_Mis à jour le 2026-12-04, à l'ouverture de la PR._
 
-- **État** : les neuf écarts tranchés sont corrigés, commités sur la branche, docs système à jour,
-  vérification `e2e/verifs/atelier-saisie.spec.ts` verte (Chrome, iPhone). E96, E97 clos
-  (périmés). · **Prochaine action** : revue Opus, puis PR et merge ; barrer les lignes au
-  registre, clore le lot. · **En attente de David** : rien.
-- **Pièges** : `(-1)^n 2^n` sur la LIGNE de calcul (parseur LaTeX) reste refusé : hors du cas réel
-  (la carte de suite), non touché. Sonde locale `tests/ecarts/sonde-atelier-saisie.test.ts`,
-  jamais commitée.
+- **État** : neuf écarts corrigés, revue Opus faite et suivie (§ « Revue Opus »), lignes barrées
+  au registre, E96 et E97 clos (périmés). · **Prochaine action** : CI verte → merge ; puis sur
+  `main` : `fait (#PR, 2026-12-04)` dans `ecarts-lots.md`, ce journal archivé. · **En attente
+  de David** : rien.
+- **Pièges** : vus par la revue, non corrigés car antérieurs et sans cas réel : `2 3^n` lu
+  `23^n` (groupement de milliers du tokenizer) ; `(-1)^n 2^n` sur la LIGNE de calcul (parseur
+  LaTeX) reste refusé.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-saisie`, `fix/ecarts-atelier-saisie`.
 
 ## Historique
@@ -78,3 +78,14 @@ recommandations sont retenues.**
 - V211 : un nombre suivi de `^` après une espace démarre un produit (Pratt et RD).
 - V180 : refus de `.domaine k` ; la phrase des autres commandes ne propose plus `.domaine k`.
 - V136 : `approximateDegreeValues` ; deux tests de `solve-lecture` qui figeaient arcsin / arccos.
+
+## Revue Opus (2026-12-04)
+
+Suivis : (1) `3 parmi 10^2` rendait binom(10;3)², `2 parmi 2n` rendait n → deux entiers seuls,
+sinon refus « Écris « k parmi n » avec deux entiers… » ; (2) la garde d'unités V184 refusait
+`.latex 90° + 1` → pas dans les commandes d'écriture ; (3) `1e-20` dans une liste devenait 0
+→ liste refusée (« L contient un nombre trop grand ou trop petit… »), `1e21` aussi, dans
+`.ajustement` comme dans `.stats` (4) ; (5) RD lisait `3[m] 2^2` comme un produit → refusé comme
+dans Pratt ; (7) `C(3 ; 10)` ne propose plus « 10 parmi 3 » ; (8) effectif calculé non entier
+cité par son rang ; (9) deux tests tautologiques réécrits ; (10) rangement de `context-lists.ts`.
+Non suivi : (6) `2 3^n` lu `23^n`, antérieur, pas de cas réel (dit à David).
