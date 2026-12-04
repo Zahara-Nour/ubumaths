@@ -94,6 +94,24 @@ export function listInSeriesSentence(name: string, command: SeriesCommand): stri
 		: `Dans .ajustement, écris ${name} seule.`;
 }
 
+/**
+ * Les nombres d'une liste, écrits pour la commande qui les relit : en décimal, sans
+ * exposant, 15 chiffres au plus en tout (ce que relit `.ajustement`). `String()` écrit `1e-7` (relu `1e − 7`)
+ * et `0.3333333333333333` (refusé : plus de 15 chiffres), V181.
+ */
+function written(values: readonly number[]): string {
+	return values
+		.map((value) => {
+			// Les chiffres comptés à la relecture : tous, le zéro de `0,…` compris
+			const integerDigits = Math.max(1, Math.floor(Math.log10(Math.abs(value))) + 1);
+			return value.toLocaleString('en-US', {
+				maximumFractionDigits: Math.max(0, 15 - integerDigits),
+				useGrouping: false
+			});
+		})
+		.join(' ; ');
+}
+
 /** Les lignes où chaque liste a une valeur ; `dropped` = celles qui n'en ont que dans certaines. */
 export function commonRows(lists: readonly Pick<Rowed, 'rows'>[]): {
 	rows: number[];
@@ -157,7 +175,7 @@ export function seriesWithLists(
 	if (pair !== null && xs?.numeric === true && ys?.numeric === true) {
 		const { rows, dropped } = commonRows([xs, ys]);
 		if (rows.length === 0) return { ok: false, message: noCommonRowsSentence(pair[1], pair[2]) };
-		const series = `${valuesOn(xs, rows).join(' ; ')} : ${valuesOn(ys, rows).join(' ; ')}`;
+		const series = `${written(valuesOn(xs, rows))} : ${written(valuesOn(ys, rows))}`;
 		text = `${series}${typed.slice(pair[0].length)}`;
 		if (dropped > 0) note = droppedNote(dropped);
 	}
@@ -172,7 +190,7 @@ export function seriesWithLists(
 				ALONE_BEFORE.test(whole.slice(0, offset)) &&
 				ALONE_AFTER.test(whole.slice(offset + cited.length));
 			if (!alone && !formatted) refused = true;
-			return alone && list.values.length > 0 ? list.values.join(' ; ') : cited;
+			return alone && list.values.length > 0 ? written(list.values) : cited;
 		});
 		if (refused) return { ok: false, message: listInSeriesSentence(name, command) };
 	}
