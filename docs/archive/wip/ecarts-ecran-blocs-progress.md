@@ -1,23 +1,16 @@
 ---
 title: Lot d'écarts ecran-blocs — journal
 date: 2026-12-04
-status: en cours
+status: fini
 ---
 
 # Lot d'écarts `ecran-blocs`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, à l'ouverture de la PR._
+_Mis à jour le 2026-12-04, après #3649._
 
-- **État** : D40, E93, E94, E99 corrigés (tests rouges vérifiés puis verts, vérifs à l'écran
-  vertes sur android, iphone, ordi-chrome, doc à jour, revue faite). PR ouverte.
-- **Prochaine action** : CI verte → merge ; puis clore le lot (registre barré, « Pris par »
-  `fait (#PR, date)`, journal archivé).
-- **En attente de David** : rien.
-- **Pièges en cours** : `#1723` (/demo/editeur) rouge sous charge, vert rejoué seul ; lancer
-  les vérifs un appareil à la fois (`--workers 1`), le serveur de dev lâche sinon.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-ecran-blocs` · `fix/ecarts-ecran-blocs`.
+- **État** : lot fini, PR #3649 mergée ; D40, E93, E94, E99 clos au registre. Journal archivé.
 
 ## Historique
 
