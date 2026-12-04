@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant la PR._
+_Mis à jour le 2026-12-04, à l'ouverture de la PR._
 
-- **État** : D40, E93, E94 corrigés et commités (tests, vérifs à l'écran vertes, doc à jour) ;
-  typecheck 0 erreur ; revue `code-reviewer` faite (rien de bloquant, deux tests ajoutés). E99 : question reposée à David.
-- **Prochaine action** : réponse de David sur E99, puis E99, puis PR (un seul push).
-- **En attente de David** : E99. Le choix a) supposait des choix côte à côte : faux, ils sont
-  déjà l'un sous l'autre ; c'est la lettre et le rond à gauche qui serrent le dessin (218 px
-  sur 330). Il faut 310 px (8 cases « 88 ») ou 334 px (9 cases) pour 12 px.
-- **Pièges en cours** : `#1723` (/demo/editeur) rouge sous charge, vert rejoué seul.
+- **État** : D40, E93, E94, E99 corrigés (tests rouges vérifiés puis verts, vérifs à l'écran
+  vertes sur android, iphone, ordi-chrome, doc à jour, revue faite). PR ouverte.
+- **Prochaine action** : CI verte → merge ; puis clore le lot (registre barré, « Pris par »
+  `fait (#PR, date)`, journal archivé).
+- **En attente de David** : rien.
+- **Pièges en cours** : `#1723` (/demo/editeur) rouge sous charge, vert rejoué seul ; lancer
+  les vérifs un appareil à la fois (`--workers 1`), le serveur de dev lâche sinon.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-ecran-blocs` · `fix/ecarts-ecran-blocs`.
 
 ## Historique
@@ -31,3 +31,6 @@ _Mis à jour le 2026-12-04, avant la PR._
   unitaire d'avant ne voyait rien : `namesOnStrokes` découpe les noms aux espaces.
 - E94 : la page `/demo/blocs` centrait le rendu dans une boîte flex sans `min-w-0` (la page
   d'aide avait déjà la parade) ; #2597 vert sur ordi-chrome, android, iphone.
+- E99 : David répond « je te suis » à la question reposée (recommandation a′)). Le schéma en
+  barres d'une case choix passe sous la lettre (`figure-dessous`) : 12 px au téléphone avec
+  8 ou 9 cases (graines 5 et 10 du modèle 6-142), 9,5 px sans le correctif.
