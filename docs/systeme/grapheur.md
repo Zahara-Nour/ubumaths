@@ -325,7 +325,9 @@ ligne ; l'intervalle ne borne que les verticales). Le registre range chaque asym
 asymptote exacte porte son équation (`exactLatex`, verticales comprises : `x = \dfrac{\pi}{2}`),
 une approchée aucune (l'étiquette écrit la valeur mesurée) ; une famille de verticales rangée
 seule (trop serrées dans la fenêtre) n'est pas tracée ; les verticales hors de la fenêtre sont
-écartées. Refus du registre : aucune asymptote. Le calcul (division euclidienne d'une fraction
+écartées. Refus du registre : aucune asymptote. Ligne que le registre ne relit pas
+(`PARSE_ERROR` : une fonction par morceaux s'écrit `{ … si … }`, qu'il ne lit pas) : la question
+n'a pas été posée, `registryAsymptotes` rend `null` et le sondage d'avant reprend (revue de C10b-4). Le calcul (division euclidienne d'une fraction
 rationnelle, limites L, m, p, discontinuités de `getAllDiscontinuities`, repli approché par
 sondage quand le moteur de limites ne conclut pas : arctan, 1/(1 + e^(−x)) en +∞) est décrit dans
 [mathast/README.md](mathast/README.md). Une courbe qui **se confond** avec une droite n'a pas
