@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: 1 lot en cours (questions-correction)
+status: 2 lots en cours (questions-correction, atelier-saisie)
 ---
 
 # Écarts ouverts : la seule liste de travail
@@ -60,7 +60,7 @@ Ordre de prise : de haut en bas. « Pris par » : vide = libre ; `ecarts-<lot> (
 | `ecran-blocs`            | E93, E94, E99, D40                                                   | fait (#3649, 2026-12-04)                 | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                                                                             |
 | `questions-correction`   | E95, V137, L87, V156                                                 | ecarts-questions-correction (2026-12-04) | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                                                                                     |
 | `atelier-suites`         | V161, V167, V176, V177                                               | fait (#3652, 2026-12-04)                 | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                                                                                  |
-| `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97, V211 |                                          | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. V211 : `u(n) = (-1)^n 2^n` refusée, cas voisin de V161. Même remarque que ci-dessus. |
+| `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97, V211 | ecarts-atelier-saisie (2026-12-04)       | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. V211 : `u(n) = (-1)^n 2^n` refusée, cas voisin de V161. Même remarque que ci-dessus. |
 | `messagerie-2`           | L128, L129, L130, L136                                               |                                          | Relevés à la relecture du 2026-11-26, non revérifiés ; preuves à écrire.                                                                                                                                                                  |
 | `divers`                 | V140, L141, L142, L143, E98, T35                                     |                                          | Petits défauts sans zone commune (modales, cache, courriel de bienvenue, modération, carnet, purge). T35 : vérifier le code, puis question à David.                                                                                       |
 | `fiches-2`               | T38, L140, L144                                                      |                                          | Fiches PDF, relevés par `security-auditor` le 2026-11-28. L144 : exercice supprimé alors qu'une fiche publiée le cite (revue de #3650).                                                                                                   |
