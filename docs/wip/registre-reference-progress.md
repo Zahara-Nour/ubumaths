@@ -13,10 +13,17 @@ _Mis à jour le 2026-12-04, après #3643 (C10b-2)._
   Pas en prod. **Dit à David** au merge : « Changé sans demande », l'écart à Q-C10b2-3, les « Vus,
   non touchés » de la revue. **« calc » prévenue** (journal de la calculatrice, § « Message de
   `registre-reference` : C10b-2 mergée »).
-- **Prochaine action** : **C10b-3** (tangente, intégrale ; phase 0 courte), nouveau worktree
-  `ubumaths-wt-registre-reference-c10b-3`. Puis C10b-4 (asymptotes), C10c, C8c, C9. V188 : K11b.
-- **En attente de David** : écart à inscrire ou non pour `∛(1/2) ≡ 1/∛2` répondu faux (à
-  vérifier contre `main` d'abord) ; rien d'autre.
+- **Tranché le 2026-12-04 (« je te suis ») — NE PAS reposer** : `∛(1/2) ≡ 1/∛2` faux est
+  ANTÉRIEUR à C10b-2 (sonde avant / après : aucune paire passée de vrai à faux, sept rendues
+  justes) → écart **V199** ; inscrits aussi **V200** (`x³ − 3x dans [-2 ; 3]`, f(−2) pas dit
+  minimum global) et **V201** (`x^x`, f'(x) = 0 non résolue). À faire AU DÉBUT de C10b-3 : le
+  bouton « Variations » d'une carte par le registre (il passe encore par `variationsRendering` :
+  tableau faux pour sin(x²)) et un code d'erreur au lieu du texte `Cannot compute derivative`
+  pour reconnaître le repli.
+- **Prochaine action** : **C10b-3** (ces deux retouches, puis tangente, intégrale ; phase 0
+  courte), nouveau worktree `ubumaths-wt-registre-reference-c10b-3`. Puis C10b-4 (asymptotes),
+  C10c, C8c, C9. V188 : K11b.
+- **En attente de David** : rien.
 - **Worktree / branche** : aucun.
 
 - **Bloc précédent (C10b-2, questions tranchées)** : trois (a) — NE PAS reposer.
