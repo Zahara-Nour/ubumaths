@@ -6,6 +6,22 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
+_Mis à jour le 2026-12-04, C10b-1 en PR._
+
+- **C10b-1** (zéros, antécédents, intersections au registre ; méthode approchée de
+  `.résoudre … dans` ; champ `points` ; vue Graphe au registre) : PR ouverte depuis
+  `feat/registre-reference-c10b` (section « PR C10b-1 — fait »). **À dire à David au merge** :
+  ses listes « Changé sans demande » et « Vus, non touchés ». **À dire à « calc »** : forme de
+  `points`, nouveaux refus de `.résoudre` (K8 peut commencer zéros / antécédents / intersections).
+- **Phase 0 de C10b validée le 2026-12-04 (« je te suis », cinq (a)) — NE PAS reposer**.
+- **Prochaine action** : **C10b-2** (extremums : `.variations f dans ]a ; b[` rangé en points,
+  ordonnée réduite, repli approché, DSL de géométrie), nouveau worktree
+  `ubumaths-wt-registre-reference-c10b-2`. Puis C10b-3 (tangente, intégrale), C10b-4
+  (asymptotes), C10c, C8c, C9. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c10b` / `feat/registre-reference-c10b`.
+
+- **Ancien bloc (après #3637)** :
+
 _Mis à jour le 2026-12-03, après #3637 (C8a bis)._
 
 - **C8a bis (#3637) mergée** : `.stats` range la `fraction` de chaque grandeur rationnelle
@@ -6157,3 +6173,33 @@ Q-C10b-1 (a) la vue Graphe tape la même ligne qu'un élève ; Q-C10b-2 (a) sans
 refus qui dit d'en donner un ; Q-C10b-3 (a) `.tangente` et `.asymptotes`, commandes du
 registre ; Q-C10b-4 (a) le DSL de géométrie appelle la même méthode ; Q-C10b-5 (a) quatre PR,
 C10b-1 (zéros, antécédents, intersections, points rangés, méthode approchée) d'abord.
+
+### PR C10b-1 — fait (2026-12-04)
+
+- **Registre** : `.résoudre … dans I` (I borné) complète TOUJOURS l'exact par le balayage de
+  `critical-points` / `roots.ts` (candidat gardé seulement s'il annule l'expression,
+  `annulsFunction`) ; un zéro ajouté par le balayage, ou l'exact en échec → `S ≈ {…}`, chaque
+  point garde son exactitude (produit nul résolu facteur par facteur). Rien trouvé → refus
+  `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans cet intervalle. » (jamais « Pas de
+  solution » : le balayage ne le garantit pas). Sans intervalle, non résolue → « Je ne sais pas la
+  résoudre exactement : donne un intervalle pour des valeurs approchées, comme .résoudre …
+  dans [-10 ; 10]. » Lettre libre avec `dans` : le refus du paramètre.
+- **Points rangés** : `points` (`AnswerPoint { id, x, y }`, `AnswerCoordinate { value, exact,
+text, latex, node? }`), triés, ordonnée = membre de droite s'il est sans inconnue, sinon membre
+  de gauche en la solution ; absents pour inéquation, famille sans intervalle, condition,
+  paramètre, degrés. `writeTyped` les écrit à la française.
+- **Vue Graphe** : zéros et intersections demandés au registre (`grapheur/registry-questions.ts`,
+  ligne en langue interne, bornes élargies d'un pas, nombres sans exposant), caches plafonnés.
+  Mesure : ≈ 143 ms pour 3 courbes × 20 fenêtres contre ≈ 106 ms sur `main` (× 1,3).
+- **Revue `code-reviewer` Opus** : 2 bloquants (zéros perdus de sin(x²), sin(eˣ), cos(1/x) ;
+  sauts de `floor` pris pour des solutions), 2 importants (`1e-7` relu e ; lettre libre avec
+  `dans`), 2 mineurs (bords de fenêtre ; exacte rendue approchée) : tous corrigés, tests rouges
+  d'abord.
+- **Changé sans demande, à dire à David** : refus « aucune solution trouvée » au lieu de « Pas
+  de solution » ; `S ≈` dès que le balayage ajoute un zéro ; `x^5+x+1=0 dans [0;2π]` répond ce
+  refus au lieu de l'ancien.
+- **Vus, non touchés, à dire à David** : `floor(x)=0 dans ]-2;2[` → « aucune solution trouvée »
+  (l'ensemble est [0 ; 1[) ; racine double hors des échantillons (`e^x-x-1`) parfois manquée,
+  limite déjà présente au grapheur ; pas de méthode approchée ni de points en degrés.
+- Vérifié à l'écran (`pnpm voir /grapheur?f=…`, 0 erreur) : zéros et intersections de
+  x² − 4x + 1, 2x + 1, e^x − x − 2 marqués ; sin(x²) au-delà du plafond de 12 marques (inchangé).
