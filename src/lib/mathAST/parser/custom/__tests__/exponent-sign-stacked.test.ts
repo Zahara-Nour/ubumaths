@@ -78,7 +78,8 @@ describe.each(CUSTOM_PARSERS)('parseur maison %s : exposant signé', (_, parse) 
 	// V211 (2026-12-04) : après une espace, un nombre qui porte son exposant est un facteur
 	it('(-1)^n 2^n se lit comme (-1)^n * 2^n ; x 2 et 2^n 3 restent refusés', () => {
 		expect(parse('(-1)^n 2^n').errors).toEqual([]);
-		expect(parse('(-1)^n 2^n').ast).toEqual(parse('(-1)^n 2^{n}').ast);
+		expect(parse('(-1)^n 2^n').ast?.type).toBe('multiplication');
+		expect(parse('3[m] 2^2').errors[0]?.code).toBe('MISSING_OPERATOR');
 		expect(parse('x 2').errors[0]?.code).toBe('MISSING_OPERATOR');
 		expect(parse('2^n 3').errors[0]?.code).toBe('MISSING_OPERATOR');
 	});

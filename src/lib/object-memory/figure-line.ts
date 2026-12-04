@@ -515,7 +515,8 @@ export function pointNotationRefusal(holder: FigureHolder, input: string): strin
 	const sentence = `Pour définir un point, écris ${match[1]} = (${coordinates}).`;
 	// `C(10 ; 3)` : peut-être une combinaison (V185, David, 2026-12-04)
 	const choose = /^\s*(\d+)\s*;\s*(\d+)\s*$/.exec(match[2]);
-	if (match[1] !== 'C' || choose === null) return sentence;
+	// `C(3 ; 10)` : « 10 parmi 3 » vaudrait 0, rien à proposer
+	if (match[1] !== 'C' || choose === null || Number(choose[2]) > Number(choose[1])) return sentence;
 	return `${sentence.slice(0, -1)} ; pour une combinaison, écris ${choose[2]} parmi ${choose[1]}.`;
 }
 

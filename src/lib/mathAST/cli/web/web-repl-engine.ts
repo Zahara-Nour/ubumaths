@@ -2206,10 +2206,13 @@ export class WebReplEngine {
 
 		const [values, counts] = parsed;
 		// Un effectif compte des individus : `1,5` n'en est pas un (V186, David, 2026-12-04)
-		const fractional = counts?.find((count) => !Number.isInteger(count));
-		if (fractional !== undefined) {
-			// Au point, comme tout le registre : la porte l'écrit à la virgule (ADR 0046)
-			return refusedResult(`Un effectif est un nombre entier : ${fractional} n'en est pas un.`);
+		const fractional = counts?.findIndex((count) => !Number.isInteger(count)) ?? -1;
+		if (counts !== undefined && fractional !== -1) {
+			// Au point, comme tout le registre : la porte l'écrit à la virgule (ADR 0046).
+			// Une valeur calculée (`1/3`, `e - 1`) n'est pas montrée à 16 chiffres : son rang
+			const count = counts[fractional];
+			const shown = String(count).length <= 8 ? String(count) : `l'effectif n° ${fractional + 1}`;
+			return refusedResult(`Un effectif est un nombre entier : ${shown} n'en est pas un.`);
 		}
 		if (values.length === 0) {
 			return {

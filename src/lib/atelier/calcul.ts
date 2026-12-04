@@ -1298,7 +1298,10 @@ function runEngineCommand(
 		// V184 : `.simplifier 90° + 1` répondait `90° + 1`, la ligne le refuse. Un
 		// argument lu en entier (sans mot-clé), avec une unité et sans lettre, jugé sur
 		// ses unités comme une ligne (`naturalReadingRefusal`) : `cos(20°)x` se calcule
-		const argumentAst = astOf(typedArgument, 'text', session.atelier.functionNames);
+		// Pas dans une commande d'ÉCRITURE (`.latex 90° + 1`) : elle montre ce qui est tapé
+		const argumentAst = WRITING_COMMANDS.has(known.name)
+			? null
+			: astOf(typedArgument, 'text', session.atelier.functionNames);
 		const units =
 			argumentAst === null ||
 			!hasUnitDescendant(argumentAst) ||
@@ -2658,8 +2661,20 @@ function convertNaturally(
 	return converted.kind === 'commande' ? { ...converted, input } : converted;
 }
 
-/** `3 parmi 10`, `3\text{ parmi }10` (MathLive) : k parmi n, entiers écrits en chiffres. */
-const CHOOSE_WRITTEN = /(\d+)\s*(?:\\text\{\s*parmi\s*\}|\bparmi\b)\s*(\d+)/g;
+/**
+ * `3 parmi 10`, `3\text{ parmi }10` (MathLive) : k parmi n, deux entiers SEULS — ni
+ * après un indice, un exposant ou une lettre (`x_3`, `2^3`), ni suivis d'un exposant,
+ * d'une factorielle, d'une lettre, d'une parenthèse ou d'un groupe de chiffres
+ * (`10^2`, `2n`, `1 000`), revue de V185.
+ */
+const CHOOSE_WRITTEN =
+	/(?<![\w^_.,{])(\d+)\s*(?:\\text\{\s*parmi\s*\}|\bparmi\b)\s*(\d+)(?![\d^!(A-Za-z_.,]|\s\d)/g;
+
+/** Le mot « parmi » laissé par `withChooseWritten` : une écriture qu'il ne lit pas. */
+const CHOOSE_LEFT = /\bparmi\b/;
+
+/** Le refus d'un « k parmi n » que l'atelier ne lit pas (`2 parmi 2n`, `3 parmi 10^2`). */
+const CHOOSE_REFUSED = 'Écris « k parmi n » avec deux entiers, par exemple 3 parmi 10.';
 
 /**
  * `3 parmi 10` écrit `binom(10 ; 3)`, la seule écriture que lisent les parseurs :
@@ -2678,6 +2693,9 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 		calculationContextOf(session.atelier.memory)
 	);
 	if (written === '') return { kind: 'vide' };
+	if (!written.startsWith('.') && CHOOSE_LEFT.test(written)) {
+		return { kind: 'refus', message: CHOOSE_REFUSED };
+	}
 	// `cos(60°)`, `\cos(60^{\circ})` : l'unité degré, avant toute lecture (`degrees.ts`).
 	// Une commande le fait sur son argument de calcul (`runCommand`) : les
 	// commandes de données lisent des modalités

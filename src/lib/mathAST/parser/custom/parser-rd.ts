@@ -508,7 +508,12 @@ class CustomRDParser {
 						operatorColor
 					)
 				);
-			} else if (this.shouldInsertImplicitMultiply()) {
+			} else if (
+				this.shouldInsertImplicitMultiply() &&
+				// Après une grandeur, un nombre est une juxtaposition (`parseJuxtaposed`),
+				// comme dans Pratt : `3[m] 2^2` reste refusé (revue de V211)
+				!(this.check('NUMBER') && endsWithQuantity(left))
+			) {
 				const start = this.currentToken;
 				const right = this.parseUnary();
 				left = this.unitTerm.binary(left, right, (factor, value) =>

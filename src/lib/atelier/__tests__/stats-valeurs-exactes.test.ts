@@ -209,7 +209,7 @@ describe('revue de C8a bis', () => {
 	// entier est refusé (V186, David, 2026-12-04)
 	it('un effectif presque entier (0,99999999999999) est refusé', () => {
 		expect(alone('.stats 1 ; 2 ; 3 : 1 ; 0,99999999999999 ; 2').output).toBe(
-			"Un effectif est un nombre entier : 0,99999999999999 n'en est pas un."
+			"Un effectif est un nombre entier : l'effectif n° 2 n'en est pas un."
 		);
 	});
 

@@ -61,10 +61,25 @@ describe('V181 — une liste de très petits ou très grands nombres', () => {
 		const text = answer(atelier(['L = 1e-7 ; 2 ; 3']), '.stats L');
 		expect(text).toContain('Effectif : 3');
 		expect(text).not.toContain('−4,28');
-		expect(text).toMatch(/Minimum (=|≈) 0(,0+1)?\n/);
+		// Affiché au centième, comme toute réponse de .stats ; la moyenne dit la valeur juste
+		expect(text).toContain('Minimum ≈ 0\n');
+		expect(text).toContain('Moyenne ≈ 1,67\n');
 	});
-	it('L = 1e21 ; 2 ; 3 : se calcule', () => {
-		expect(answer(atelier(['L = 1e21 ; 2 ; 3']), '.stats L')).toContain('Effectif : 3');
+	// Revue : un nombre qui ne s'écrit pas en 15 chiffres est refusé, jamais changé en 0
+	it.each([
+		['L = 1e21 ; 2 ; 3', '.stats L', '.stats'],
+		['L = 1e-20 ; 2 ; 3', '.stats L', '.stats'],
+		['L = -1e-20 ; 1e-20 ; 3', '.stats L', '.stats']
+	])('%s : %s refusée', (definition, line, command) => {
+		expect(answer(atelier([definition]), line)).toBe(
+			`REFUS: L contient un nombre trop grand ou trop petit pour ${command} (15 chiffres au plus).`
+		);
+	});
+	it('M = 1e21 ; 2 ; 4 : .ajustement L : M refusée en nommant M', () => {
+		const s = atelier(['L = 1 ; 2 ; 3', 'M = 1e21 ; 2 ; 4']);
+		expect(answer(s, '.ajustement L : M')).toBe(
+			'REFUS: M contient un nombre trop grand ou trop petit pour .ajustement (15 chiffres au plus).'
+		);
 	});
 	it('.ajustement L : M avec 1/3', () => {
 		const s = atelier(['L = 1/3 ; 2 ; 3', 'M = 1 ; 2 ; 4']);
@@ -86,6 +101,9 @@ describe('V184 — une commande de calcul refuse un angle ajouté à un nombre',
 			'REFUS: On ne peut pas ajouter un angle et un nombre sans unité.'
 		);
 	});
+	it('.latex 90° + 1 : une commande d’écriture montre ce qui est tapé', () => {
+		expect(answer(atelier(), '.latex 90° + 1')).not.toMatch(/^REFUS/);
+	});
 	it('.simplifier 90° + 10° reste calculé', () => {
 		expect(answer(atelier(), '.simplifier 90° + 10°')).not.toMatch(/^REFUS/);
 	});
@@ -94,6 +112,23 @@ describe('V184 — une commande de calcul refuse un angle ajouté à un nombre',
 describe('V185 — k parmi n', () => {
 	it('3 parmi 10 = 120', () => {
 		expect(answer(atelier(), '3 parmi 10')).toBe('120');
+	});
+	// Revue : seulement deux entiers seuls, sinon un refus qui dit quoi écrire
+	it.each(['3 parmi 10^2', '2 parmi 2n', '3 parmi 1 000', '2^3 parmi 10', 'x_3 parmi 10'])(
+		'%s : refusé',
+		(line) => {
+			expect(answer(atelier(), line)).toBe(
+				'REFUS: Écris « k parmi n » avec deux entiers, par exemple 3 parmi 10.'
+			);
+		}
+	);
+	it('3 parmi 10 + 1 = 121', () => {
+		expect(answer(atelier(), '3 parmi 10 + 1')).toBe('121');
+	});
+	it('C(3 ; 10) : pas de combinaison proposée (10 parmi 3 vaudrait 0)', () => {
+		expect(answer(atelier(), 'C(3 ; 10)')).toBe(
+			'REFUS: Pour définir un point, écris C = (3 ; 10).'
+		);
 	});
 	it('C(10 ; 3) : la phrase du point dit aussi comment écrire une combinaison', () => {
 		const text = answer(atelier(), 'C(10 ; 3)');
@@ -108,6 +143,11 @@ describe('V186 — un effectif est un nombre entier', () => {
 			"REFUS: Un effectif est un nombre entier : 1,5 n'en est pas un."
 		);
 	});
+	it('un effectif calculé (1/3) est cité par son rang', () => {
+		expect(answer(atelier(), '.stats 1 ; 2 : 1/3 ; 1')).toBe(
+			"REFUS: Un effectif est un nombre entier : l'effectif n° 1 n'en est pas un."
+		);
+	});
 	it('des effectifs entiers passent', () => {
 		expect(answer(atelier(), '.stats 1 ; 2 : 1 ; 3')).toContain('Effectif : 4');
 	});
@@ -115,9 +155,7 @@ describe('V186 — un effectif est un nombre entier', () => {
 
 describe('V211 — produit sans signe entre deux puissances d’exposant n', () => {
 	it('u(n) = (-1)^n 2^n se lit comme avec « * »', () => {
-		const withStar = atelier(['u(n) = (-1)^n * 2^n']);
-		const s = atelier(['u(n) = (-1)^n 2^n']);
-		expect(answer(withStar, 'u(3)')).toBe(answer(atelier(['u(n) = (-1)^n * 2^n']), 'u(3)'));
-		expect(answer(s, 'u(3)')).toBe(answer(withStar, 'u(3)'));
+		expect(answer(atelier(['u(n) = (-1)^n * 2^n']), 'u(3)')).toBe('-8');
+		expect(answer(atelier(['u(n) = (-1)^n 2^n']), 'u(3)')).toBe('-8');
 	});
 });
