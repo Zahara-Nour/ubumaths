@@ -468,6 +468,9 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
+  `VF004` et `VF006` prennent le même verrou consultatif sur la fiche (`20261204101645`) :
+  « passer à la v2 » et « repasser la v2 en préparation » écrits en même temps passent l'un après
+  l'autre, la seconde écriture est refusée.
   **Accès** : l'élève
   ne lit que les lignes et sections de la version de SON affectation
   (`student_has_worksheet_version_access`, aussi dans `student_has_exercise_access`) ; une version
@@ -521,7 +524,9 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
   L'élève visé lit celui de sa propre affectation, jamais celui d'un autre groupe (test :
   `tests/integration/worksheet-assignment-guidance-level.test.ts`).
 - `worksheet_error_reports` (signalement d'un élève sur un exercice de fiche) : l'élève le crée en
-  attente et n'en change que la description (pas d'affectation, d'exercice ni d'auteur) ; `status`, `reviewed_by`, `reviewed_at` et `response` sont
+  attente, seulement sur une ligne de la version et de la déclinaison de l'affectation citée
+  (`student_can_report_worksheet_line`, SECURITY DEFINER ; lisible par une autre de ses affectations
+  ne suffit pas ; `20261204101645`, test `tests/integration/versions-fiche-correctifs.test.ts`), et n'en change que la description (pas d'affectation, d'exercice ni d'auteur) ; `status`, `reviewed_by`, `reviewed_at` et `response` sont
   au prof et à l'admin (déclencheur `guard_worksheet_error_report_teacher_fields`,
   `20261016101700`, test `tests/integration/signalement-fiche-champs-du-prof.test.ts`).
 - `worksheet_exercises.exercise_version_id` (ADR 0044, `20261125163605`) : la version de

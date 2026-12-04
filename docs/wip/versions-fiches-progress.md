@@ -2,24 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3644 (recos sur les défauts restants)._
+_Mis à jour le 2026-12-04, après #3645._
 
-- **État** : 1a, 1b, 1c et 2a (#3644, déclinaisons, socle invisible) mergées et migrées en prod
-  (2a : 54 fiches = 54 principales, 0 exclusion, 12 affectations sur la principale). Aucune livrée
-  (`deploy:prod` sur demande de David).
-- **Prochaine action** : PR de correctifs AVANT la 2b, proposée à David le 2026-12-04 (recos,
-  § « Défauts restants » plus bas) : F1 (policy INSERT des signalements par
-  `student_has_worksheet_line_access`) + verrou sur la fiche dans VF004/VF006 (course 1c
-  « Passer à la v2 » contre « repasser en préparation »). Puis plan de la 2b, qui commence par une
-  garde de base figeant les exclusions d'une version prête (Q19 en base, pas seulement en route).
-- **En attente de David** : rien. Validé par David le 2026-12-04 (« je valide ») : PR de
-  correctifs (F1 + verrou 1c) et question en miroir de F1 (un élève ne signale plus un exercice hors
-  de sa déclinaison ; signalements existants intacts). Coder directement, worktree neuf.
-- **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
-  en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
-  test) ; l'élève ne lit ni déclinaison ni exclusion : les numéros « 3+ » côté élève demanderont une
-  fonction SECURITY DEFINER (squelette des lignes de la principale).
-- **Worktree / branche** : aucun (retiré après #3644).
+- **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
+  verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
+  signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
+- **Prochaine action** : plan de la 2b écrit (§ « Plan de la PR 2b ») : 2b-1 invisible (garde de
+  base Q19, numéros `3+` et trous, filtre par déclinaison côté prof et élève) puis 2b-2 éditeur.
+- **En attente de David** : Q22 à Q26 (accès, découpage, où gérer les déclinaisons, pastille,
+  « + » en tête), posées le 2026-12-04 ; ne rien coder avant sa réponse.
+- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
+  `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
+  ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
+  fonction SECURITY DEFINER).
+- **Worktree / branche** : aucun (retiré après #3645).
 
 ## Origine
 
@@ -458,3 +454,54 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   fiche, comme en 2a.
 - À laisser : ancien membre passé en v2 lit la v2 (lisait toute la fiche avant la 1a) ; F2 (voulu).
 - Remarque : migrations 1a à 2a en prod sans le code ; `deploy:prod` quand David le décide.
+
+## Journal des correctifs d'avant la 2b (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-correctifs`, branche `fix/versions-fiches-correctifs`.
+- Migration `20261204101645_versions_fiche_correctifs` : **F1** (policy INSERT des signalements +
+  `student_can_report_worksheet_line(affectation, ligne)`, prédicat DEFINER : version ET déclinaison
+  de l'affectation CITÉE ; d'abord `student_has_worksheet_line_access`, qui acceptait une ligne
+  lisible par une autre affectation : relevé par les deux revues, corrigé, preuve rouge faite) ; **course 1c** fermée par un verrou consultatif commun
+  (`pg_advisory_xact_lock`, clé `worksheet_version_status:<fiche>`) dans VF004 et VF006. Verrou
+  consultatif plutôt que de ligne : VF006 est invoker, un `for update` sur `worksheets` passerait
+  par la RLS de modification de l'appelant (fiche non modifiable → pas verrouillée, sans erreur).
+- Test `tests/integration/versions-fiche-correctifs.test.ts` (7) ; preuve rouge sans la migration :
+  6 rouges sur 7 (le signalement existant resté lisible tenait déjà). Rollback inséré en tête des
+  chaînes 1a, 1b, 2a (la policy dépend d'une fonction de la 2a), rejoué en dernier. Piège : le
+  garde-fou des rollbacks refuse une ligne `-- end;` (contrôle de transaction) → `-- end $$;`.
+- Suites `versions-fiche-*` + signalements : 94/94 ; 7 autres suites qui touchent les signalements :
+  601/601.
+- Revues. Code : aucun bug ; test de course renforcé (la seconde écriture attend le verrou,
+  `pg_stat_activity`). Sécurité : aucun bloquant ; F1 relié à l'affectation citée (ci-dessus), route
+  du signalement : refus RLS → 404. Suites concernées + garde DEFINER : 693/693.
+- #3645 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
+  en lecture : policy à jour, 2 gardes avec verrou, fonction présente, 9 signalements intacts.
+
+## Plan de la PR 2b — éditeur des déclinaisons (2026-12-04, questions posées à David)
+
+Relevé : la 2a n'a fait que la base. La numérotation rend toujours un **nombre** continu calculé sur
+les lignes reçues (`exercise-numbering.ts` et ses appelants : page élève, PDF `document/numbering.ts`,
+`worksheet-copy.ts`, `worksheet-outline.ts`, `display-number.ts` des signalements,
+`exercise-number/[number]`). Le jour où une exclusion existe, l'élève « Soutien » lirait 1, 2, 3, 4
+au lieu de 1, 2, 3, 5, et l'exercice en plus serait numéroté 4 au lieu de « 3+ » : il ne connaît
+pas la principale (il ne lit pas les exclusions). Côté prof, l'aperçu, les copies, le corrigé et la
+progression d'une affectation lisent toutes les lignes de la version (client du prof) : un « 3+ »
+réservé aux Autonomes apparaîtrait dans la principale. Le total élève (`student_worksheet_version_total_points`)
+est le total fixé à la main ; sinon calculé sur les lignes reçues, donc déjà par déclinaison (D7 tenu).
+
+Découpage proposé :
+
+- **2b-1, invisible** (rien ne change tant qu'aucune exclusion n'existe ; 0 en prod) :
+  1. garde de base : exclusions d'une version prête figées hors brouillon (Q19 en base), suppression
+     d'une déclinaison non utilisée permise (ses exclusions partent avec elle) ;
+  2. numérotation à libellés (`3`, `3+`, `3++`) calculée sur la principale, pour une déclinaison
+     donnée ; fiche mélangée : continue (Q18) ;
+  3. élève : libellés de SA copie par une fonction DEFINER (ni nom, ni ligne exclue) ;
+  4. prof : aperçu, copies, corrigé, progression, numéros des signalements d'une affectation
+     filtrés par sa déclinaison ;
+  5. liens `[[exos:fiche#N]]` : numéro de la principale ; absent de la déclinaison de l'élève →
+     comme un numéro introuvable aujourd'hui.
+- **2b-2, éditeur** : API des déclinaisons (créer, renommer, supprimer) et des exclusions ; carte
+  « Déclinaisons » ; pastille « réservé à » sur l'exercice ; choix de la déclinaison dans l'onglet PDF.
+
+Questions (Q22 à Q26) : voir le message à David du 2026-12-04.

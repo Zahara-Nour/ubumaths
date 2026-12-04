@@ -745,6 +745,11 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		categorie: 'predicat-rls',
 		justification: 'classe ou affectation individuelle de auth.uid()'
 	},
+	'student_can_report_worksheet_line(p_assignment_id uuid, p_line_id uuid)': {
+		categorie: 'predicat-rls',
+		justification:
+			'l’affectation donnée est atteinte par auth.uid() (student_reaches_worksheet_assignment), désigne la version de la ligne et une déclinaison dont elle n’est pas exclue (signalement, ADR 0050)'
+	},
 	'student_has_worksheet_line_access(p_line_id uuid)': {
 		categorie: 'predicat-rls',
 		justification:

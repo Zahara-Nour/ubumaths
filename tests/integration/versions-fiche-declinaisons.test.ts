@@ -64,6 +64,8 @@ interface Exo {
 // ============================================================================
 
 const MIGRATION = 'supabase/migrations/20261204063208_declinaisons_fiche_socle.sql';
+/** Les correctifs d'avant la 2b, après la 2a : leur rollback tout en premier, rejoués en dernier */
+const MIGRATION_CORRECTIFS = 'supabase/migrations/20261204101645_versions_fiche_correctifs.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -288,6 +290,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				  where not exists (select 1 from public.worksheets w where w.id = wa.worksheet_id)`
 			);
 			// Une fiche et une affectation d'avant les déclinaisons, faites après le rollback
+			await pg.query(extractRollback(MIGRATION_CORRECTIFS));
 			await pg.query(extractRollback(MIGRATION));
 			const table = await sql<{ t: string | null }>(
 				`select to_regclass('public.worksheet_tracks')::text as t`
@@ -305,6 +308,7 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 			);
 
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_CORRECTIFS, 'utf-8'));
 			const principale = await un<{ id: string; name: string | null }>(
 				'select id, name from public.worksheet_tracks where worksheet_id = $1 and is_main',
 				[fiche.id]

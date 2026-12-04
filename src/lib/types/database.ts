@@ -17090,6 +17090,10 @@ export type Database = {
 			};
 			student_can_read_evaluation: { Args: { p_evaluation_id: string }; Returns: boolean };
 			student_can_read_series: { Args: { p_series_id: string }; Returns: boolean };
+			student_can_report_worksheet_line: {
+				Args: { p_assignment_id: string; p_line_id: string };
+				Returns: boolean;
+			};
 			student_has_exercise_access:
 				| { Args: { p_exercise_id: string }; Returns: boolean }
 				| { Args: { p_exercise_id: string; p_student_id: string }; Returns: boolean };
