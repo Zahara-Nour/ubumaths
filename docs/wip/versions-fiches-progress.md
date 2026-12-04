@@ -319,3 +319,9 @@ Aujourd'hui, par PostgREST direct, l'auteur peut aussi déplacer une ligne d'une
 3. **Écran** : menu de version dans le formulaire d'affectation ; badge « v1 · une version plus
    récente existe (v2) » et « Passer à la v2 » (confirmation, nombre d'élèves) dans la liste ;
    « Dupliquer » sur la version affichée.
+
+**Validé par David le 2026-12-04 (« je valide »)** : accès (personne ne gagne de lecture ; l'auteur
+perd trois écritures directes), Q13 (menu à la création et à la modification, versions prêtes
+seulement, bouton « Passer à la vN » dans la liste avec confirmation), Q14 (réglage de correction
+d'un exercice absent de la nouvelle version effacé ; signalements gardés), Q15 (« Dupliquer cette
+version » dans le menu des versions de l'éditeur ; la liste garde la dernière).

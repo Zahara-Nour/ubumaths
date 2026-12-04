@@ -14,7 +14,10 @@
  */
 
 import { error } from '@sveltejs/kit';
-import { latestReadyWorksheetVersionId } from '#lib/server/worksheets/worksheet-version.ts';
+import {
+	assertAssignableWorksheetVersion,
+	latestReadyWorksheetVersionId
+} from '#lib/server/worksheets/worksheet-version.ts';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
@@ -64,7 +67,9 @@ const createAssignmentSchema = z
 		correction_release_mode: z.enum(CORRECTION_RELEASE_MODES).optional().default('manual'),
 		correction_release_at: z.string().datetime().nullable().optional(),
 		show_corrections: z.boolean().optional().default(false),
-		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active')
+		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active'),
+		// La version distribuée (ADR 0050, A4) : sans elle, la dernière prête
+		worksheet_version_id: z.string().uuid().optional()
 	})
 	.refine(
 		(data) => {
@@ -346,8 +351,17 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			}
 		}
 
-		// La version distribuée : la dernière prête (ADR 0050, Q1)
-		const versionId = await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
+		// La version distribuée : celle choisie (prête, de cette fiche), sinon la dernière prête
+		// (ADR 0050, A4, Q1)
+		const versionId = data.worksheet_version_id
+			? (
+					await assertAssignableWorksheetVersion(
+						locals.supabase,
+						worksheetId,
+						data.worksheet_version_id
+					)
+				).id
+			: await latestReadyWorksheetVersionId(locals.supabase, worksheetId);
 		if (!versionId) {
 			throw error(409, 'Aucune version prête de cette fiche à distribuer');
 		}
@@ -372,6 +386,10 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 			.select('*')
 			.single();
 
+		// Version repassée en préparation entre la vérification et l'écriture (VF006)
+		if (createError?.code === 'VF006') {
+			throw error(400, 'Cette version n’est plus prête : rechargez la page');
+		}
 		if (createError) {
 			logger.error('Error creating assignment:', createError);
 			throw error(500, 'Impossible de créer l’affectation');

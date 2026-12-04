@@ -7,6 +7,7 @@
 
 import { error } from '@sveltejs/kit';
 import {
+	assertWorksheetVersionEditable,
 	requestedWorksheetVersionId,
 	resolveEditedWorksheetVersion
 } from '#lib/server/worksheets/worksheet-version.ts';
@@ -232,6 +233,15 @@ export const PUT: RequestHandler = async ({ locals, params, request, url }) => {
 		requestedWorksheetVersionId(url)
 	);
 	const totalTarget = data.total_points !== undefined ? shownVersion : null;
+	// Q12 : le total suit la règle du contenu (brouillon, ou version en préparation) ; changé sur une
+	// version distribuée, il changerait les notes déjà rendues. Corriger : une v2, puis la passer.
+	if (totalTarget) {
+		assertWorksheetVersionEditable(
+			existingWorksheet.status,
+			totalTarget,
+			'modifier le total de points'
+		);
+	}
 	if (data.grades !== undefined) updateData.grades = data.grades;
 	// `tags` ne va plus dans la colonne : voir la synchronisation plus bas.
 
