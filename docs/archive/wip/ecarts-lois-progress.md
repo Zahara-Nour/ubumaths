@@ -1,25 +1,21 @@
 ---
 title: Lot d'écarts « lois » (V187, V191) — journal
 date: 2026-12-04
-status: phase 0 validée, V187 et V191 corrigés sur la branche
+status: clos (#3642, 2026-12-04)
 ---
 
 # Lot d'écarts « lois » — journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-04, après #3642._
 
-- **État** : phase 0 validée par David (« je valide », 2026-12-04) ; V187 et V191 corrigés sur
-  la branche, preuves vertes, revue `code-reviewer` faite (2 points importants corrigés),
-  rendu vu dans l'Atelier par Chrome (lien du tailnet).
-- **Prochaine action** : PR, CI, merge ; puis barrer V187 et V191 au registre, clore le lot
-  dans `ecarts-lots.md`, archiver ce journal.
-- **En attente de David** : rien.
-- **Pièges en cours** : `X = 5` APRÈS une loi sur X reste permis, et `pnpm math` ne refuse pas
-  une loi sur un nom pris (non demandé). Sonde : `ECARTS_PREUVES=1 npx vitest run
---project=ecarts <fichier sous tests/ecarts/>`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-lois`, `fix/ecarts-lois`.
+- **État** : lot clos. V187 et V191 corrigés (#3642, mergée), barrés au registre, lot noté
+  « fait » dans `ecarts-lots.md`, journal archivé.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (code dans `main`, en prod au prochain `deploy:prod`).
+- **Pièges** : `X = 5` APRÈS une loi sur X reste permis ; `pnpm math` ne refuse pas une loi sur
+  un nom pris (non demandé).
 
 ## Sonde du 2026-12-04 (chemin de l'Atelier, session neuve à chaque bloc)
 

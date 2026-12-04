@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: réorganisé le 2026-12-04 (une liste, une commande) ; en cours : lois
+status: réorganisé le 2026-12-04 (une liste, une commande)
 ---
 
 # Écarts ouverts : la seule liste de travail
@@ -53,7 +53,7 @@ Ordre de prise : de haut en bas. « Pris par » : vide = libre ; `ecarts-<lot> (
 
 | Lot                      | Écarts                                                         | Pris par                 | Notes                                                                                                                                                                             |
 | ------------------------ | -------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lois`                   | V187, V191                                                     | ecarts-lois (2026-12-04) | **À prendre en premier** (David, 2026-12-03) : `E(X)` tapé seul répond `EX`. Touche le code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.     |
+| `lois`                   | V187, V191                                                     | fait (#3642, 2026-12-04) | **À prendre en premier** (David, 2026-12-03) : `E(X)` tapé seul répond `EX`. Touche le code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.     |
 | `a-clore`                | V165, V166, V189, V190                                         |                          | Sans décision. Dits corrigés par `registre-reference` (V165, V166 : étape C ; V189, V190 : #3635) mais jamais barrés : vérifier à la sonde de l'Atelier, puis clore.              |
 | `ecran-blocs`            | E93, E94, E99, D40                                             |                          | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
 | `questions-correction`   | E95, V137, L87, V156                                           |                          | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                             |
