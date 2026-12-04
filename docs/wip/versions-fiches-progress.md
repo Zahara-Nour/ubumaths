@@ -2,20 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, 2a en revue (PR à ouvrir)._
+_Mis à jour le 2026-12-04, après #3644._
 
-- **État** : 1a, 1b, 1c mergées et migrées en prod (non livrées : `deploy:prod` sur demande).
-  2a (déclinaisons, socle invisible) : code, tests et revues faits, PR ouverte depuis
-  `feat/versions-fiches-declinaisons`.
-- **Prochaine action** : merger la 2a (CI verte), `db:migrate`, puis plan de la 2b (éditeur :
-  déclinaisons, pastille « réservé à », numéros « 3+ », aperçu et PDF par déclinaison).
+- **État** : 1a, 1b, 1c et 2a (#3644, déclinaisons, socle invisible) mergées et migrées en prod
+  (2a : 54 fiches = 54 principales, 0 exclusion, 12 affectations sur la principale). Aucune livrée
+  (`deploy:prod` sur demande de David).
+- **Prochaine action** : plan de la 2b (éditeur : ajouter, renommer, supprimer une déclinaison ;
+  pastille « réservé à » ; numéros « 3+ » et trous, continus sur une fiche mélangée (Q18) ; aperçu,
+  corrigé, PDF par déclinaison ; Q19 dans les routes ; dupliquer recopie déclinaisons et exclusions).
 - **En attente de David** : rien de bloquant. À lui dire : F1 (signalement sur une ligne exclue,
-  position seule) et le point de la 1c (un ancien membre passé en v2 lit les lignes de la v2).
+  position seule, § Journal de la 2a) et le point de la 1c (un ancien membre passé en v2 lit les
+  lignes de la v2).
 - **Pièges en cours** : rollbacks enchaînés 2a → 1c → 1b → 1a dans les tests ; affectation insérée
   en mode `replica` : version ET principale à la main ; mono-professeur (pas de second prof en
-  test).
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-declinaisons`,
-  `feat/versions-fiches-declinaisons`.
+  test) ; l'élève ne lit ni déclinaison ni exclusion : les numéros « 3+ » côté élève demanderont une
+  fonction SECURITY DEFINER (squelette des lignes de la principale).
+- **Worktree / branche** : aucun (retiré après #3644).
 
 ## Origine
 
@@ -443,3 +445,5 @@ modifiable), Q21 (liens `[[exos:fiche#N]]` : numéros de la principale seulement
   `student_has_worksheet_line_access(worksheet_exercise_id)` dans la policy INSERT des signalements
   (question d'accès en miroir à poser à David). **F2** un élève dans deux affectations de la même
   version (classe sur la principale, lui nommé sur « Soutien ») lit l'union : voulu.
+- #3644 mergée le 2026-12-04 ; `db:migrate` le 2026-12-04 (seule migration en attente), contrôle
+  en lecture : 54 fiches, 54 principales, 0 exclusion, 12 affectations sur la principale.
