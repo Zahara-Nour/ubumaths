@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, 2b-2 prête (PR à ouvrir)._
+_Mis à jour le 2026-12-04, après #3654._
 
-- **État** : 2b-2 écrite, revue (code + sécurité, constats corrigés), tests verts ; PR ouverte
-  ou à ouvrir depuis la branche ci-dessous.
-- **Prochaine action** : merger la PR 2b-2 à CI verte, puis `db:migrate` (migration
-  `20261204155155`, additive ; `migration list --linked` d'abord), puis PR 2c (cf. plan).
-- **En attente de David** : rien ; « point 3 » (ancien membre) laissé non tranché. Numéro d'un
-  exercice réservé dans la liste de l'éditeur = celui de la 1re déclinaison qui le contient
-  (choix de Claude, à lui signaler).
+- **État** : 2b-2 mergée (#3654) ; migration `20261204155155` (VF013) appliquée en prod. Éditeur
+  des déclinaisons livré sur `main`, pas encore en prod (`deploy:prod` sur demande de David).
+- **Prochaine action** : PR 2c, affectations (choisir version puis déclinaison, changer avec
+  confirmation, badge dans la liste), dans un worktree neuf.
+- **En attente de David** : « point 3 » (ancien membre) non tranché. Numéro d'un exercice
+  réservé dans la liste de l'éditeur = celui de la 1re déclinaison qui le contient (choix de
+  Claude, à confirmer).
 - **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
   défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
   `pnpm db:test:reset`.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-declinaisons`, `feat/versions-fiches-declinaisons`.
+- **Worktree / branche** : aucun (retiré après #3654).
 
 ## Origine
 
