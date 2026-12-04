@@ -8,14 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, lot pris._
+_Mis à jour le 2026-12-04, avant la PR._
 
-- **État** : écarts vérifiés à la sonde ; E96, E97 clos (périmés). Phase 0 posée à David pour
-  V136, V179, V180, V181, V183, V184, V185, V186, V211 ; V182 déjà tranché (phrase).
-- **Prochaine action** : coder les neuf (§ « Phase 0 », tranchée). · **En attente de David** :
-  rien.
-- **Pièges** : `registre-reference` travaille aussi dans `mathAST/cli` (C10b-4) ; sonde par
-  `runInput` (fichier `tests/ecarts/sonde-atelier-saisie.test.ts`, local, jamais commité).
+- **État** : les neuf écarts tranchés sont corrigés, commités sur la branche, docs système à jour,
+  vérification `e2e/verifs/atelier-saisie.spec.ts` verte (Chrome, iPhone). E96, E97 clos
+  (périmés). · **Prochaine action** : revue Opus, puis PR et merge ; barrer les lignes au
+  registre, clore le lot. · **En attente de David** : rien.
+- **Pièges** : `(-1)^n 2^n` sur la LIGNE de calcul (parseur LaTeX) reste refusé : hors du cas réel
+  (la carte de suite), non touché. Sonde locale `tests/ecarts/sonde-atelier-saisie.test.ts`,
+  jamais commitée.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-saisie`, `fix/ecarts-atelier-saisie`.
 
 ## Historique
@@ -63,3 +64,17 @@ recommandations sont retenues.**
 8. V186 : `.stats 1 ; 2 : 1,5 ; 3` → [refus : « un effectif est un nombre entier »] ;
    `.stats 1, 2, 3` lu et `.stats 1 2 3` refusé → [rien à changer].
 9. V211 : `u(n) = (-1)^n 2^n` → [lue comme `(-1)^n × 2^n`].
+
+## Correctifs (2026-12-04)
+
+- V182 : phrase tranchée (430d33115a). V181 : `written` (context-lists.ts), 15 chiffres au plus
+  EN TOUT (le zéro de `0,…` compté, c'est ce que relit `.ajustement`).
+- V186 : refus d'un effectif non entier ; trois tests qui l'acceptaient (`1/2 ; 1/2`, tolérance
+  `0,99999999999999`, sortie figée `3.5 ; 4`) mis à jour.
+- V183, V185 : `pointNotationRefusal` lit `\left( \right)` ; `3 parmi 10` → `binom(10 ; 3)`.
+- V184 : garde d'unités sur un argument de commande lu en entier, sans lettre (sinon
+  `cos(20°)x` était refusé).
+- V179 : `callsIn` (parenthèses équilibrées), `\left` retiré, `(-1)` écrit `-1`.
+- V211 : un nombre suivi de `^` après une espace démarre un produit (Pratt et RD).
+- V180 : refus de `.domaine k` ; la phrase des autres commandes ne propose plus `.domaine k`.
+- V136 : `approximateDegreeValues` ; deux tests de `solve-lecture` qui figeaient arcsin / arccos.
