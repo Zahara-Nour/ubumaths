@@ -74,6 +74,12 @@
 	import { estOmbre } from '#lib/components/cours/teacher/section-dnd.ts';
 	import AnswerFrameLinesEditor from './AnswerFrameLinesEditor.svelte';
 	import LineVersionControl from './LineVersionControl.svelte';
+	import LineTracksControl from './LineTracksControl.svelte';
+	import {
+		editorLineLabel,
+		hasNamedTracks,
+		type WorksheetTracksView
+	} from '#lib/worksheets/worksheet-tracks.ts';
 	import type { WorksheetVersionChoices } from '#lib/worksheets/line-version.ts';
 	import type {
 		AnswerFrameLines,
@@ -112,6 +118,10 @@
 		versionsLocked?: boolean;
 		/** Après un changement de version (ou un refus) : recharger la fiche */
 		onVersionChange?: () => void | Promise<void>;
+		/** Déclinaisons de la fiche (ADR 0050, Q25) ; absentes ou sans nommée : ni pastille, ni « 2+ » */
+		tracks?: WorksheetTracksView | null;
+		/** Après un changement des déclinaisons d'un exercice (ou un refus) : recharger la fiche */
+		onTracksChange?: () => void | Promise<void>;
 	}
 
 	/** Ce que manipule une zone de dépose : un identifiant, rien d'autre. */
@@ -141,7 +151,9 @@
 		frameSaveDelayMs,
 		versionChoices,
 		versionsLocked = false,
-		onVersionChange
+		onVersionChange,
+		tracks = null,
+		onTracksChange
 	}: Props = $props();
 
 	const isEnglishWorksheet = $derived(language === 'en');
@@ -154,6 +166,8 @@
 	let numberById = $derived(
 		new Map(outline.flatMap((z) => z.exercises.map((x) => [x.exercise.id, x.number] as const)))
 	);
+	// Avec une déclinaison nommée : les numéros de la base (« 2+ », ADR 0050 Q21, Q27)
+	let trackView = $derived(hasNamedTracks(tracks) ? tracks : null);
 
 	// Glisser-déposer : les zones touchées par le geste en cours (sinon `null`)
 	let zonesEnGlisser = $state<Record<string, ZoneItem[]> | null>(null);
@@ -641,11 +655,11 @@
 			<Star class="h-4 w-4 shrink-0 fill-amber-500 text-amber-500" />
 		{/if}
 
-		<!-- Numéro continu, celui de la fiche imprimée -->
+		<!-- Numéro continu, celui de la fiche imprimée ; avec des déclinaisons, celui de la base -->
 		<div
-			class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+			class="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-muted px-1 text-xs font-medium"
 		>
-			{numberById.get(exercise.id)}
+			{(trackView && editorLineLabel(trackView, exercise.id)) ?? numberById.get(exercise.id)}
 		</div>
 
 		<div class="min-w-0 flex-1 basis-48">
@@ -662,6 +676,16 @@
 					activeAssignments={versionChoices.active_assignments}
 					disabled={versionsLocked}
 					onchanged={onVersionChange}
+				/>
+			{/if}
+			{#if trackView}
+				<LineTracksControl
+					{worksheetId}
+					{worksheetVersionId}
+					lineId={exercise.id}
+					view={trackView}
+					disabled={readonly}
+					onchanged={onTracksChange}
 				/>
 			{/if}
 		</div>

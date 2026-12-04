@@ -58,6 +58,14 @@
 	import UntranslatedExercisesNotice from '#lib/components/worksheets/UntranslatedExercisesNotice.svelte';
 	import WorksheetCitationsNotice from '#lib/components/worksheets/WorksheetCitationsNotice.svelte';
 	import WorksheetVersionsBar from '#lib/components/worksheets/WorksheetVersionsBar.svelte';
+	import WorksheetTracksCard from '#lib/components/worksheets/WorksheetTracksCard.svelte';
+	import MySelect from '#lib/components/MySelect.svelte';
+	import {
+		hasNamedTracks,
+		linesOfTrack,
+		sectionsOfTrack,
+		trackDisplayName
+	} from '#lib/worksheets/worksheet-tracks.ts';
 	import { worksheetApiUrl } from '#lib/worksheets/worksheet-version-url.ts';
 	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
 	import {
@@ -141,6 +149,26 @@
 	// Le contenu de la version affichée (sections, exercices) se modifie dans un brouillon, ou
 	// quand la version est en préparation, même fiche publiée (ADR 0050, Q1)
 	let contentEditable = $derived(isDraft || worksheet.edited_version?.status === 'preparing');
+
+	// Déclinaisons (ADR 0050, 2b-2) : le PDF se fait par déclinaison (B6), la Principale d'abord
+	let namedTracks = $derived(hasNamedTracks(data.tracks));
+	let pdfTrackChoice = $state<string | null>(null);
+	let pdfTrackId = $derived(
+		data.tracks?.tracks.some((track) => track.id === pdfTrackChoice)
+			? pdfTrackChoice
+			: (data.tracks?.tracks.find((track) => track.is_main)?.id ?? null)
+	);
+	let pdfWorksheet = $derived.by(() => {
+		if (!namedTracks || !data.tracks || !pdfTrackId) return worksheet;
+		const labels = data.tracks.labels[pdfTrackId] ?? {};
+		const lines = worksheet.exercises ?? [];
+		return {
+			...worksheet,
+			// Mélangée : sans numéro posé, la copie se numérote en continu (Q18)
+			exercises: linesOfTrack(lines, labels, worksheet.config?.shuffle_exercises === true),
+			sections: sectionsOfTrack(worksheet.sections ?? [], lines, labels)
+		};
+	});
 	// Réponses sur le sujet (ADR 0030) : le réglage des cadres s'affiche sous chaque exercice
 	let answersOnSheet = $derived(worksheetHeader(worksheet.type, worksheet.config).answersOnSheet);
 
@@ -595,6 +623,16 @@
 		editedVersionId={data.editedVersionId}
 	/>
 
+	<!-- Déclinaisons de la fiche (ADR 0050, Q24) -->
+	{#if data.tracks}
+		<WorksheetTracksCard
+			worksheetId={worksheet.id}
+			view={data.tracks}
+			disabled={worksheet.status === 'archived'}
+			onchanged={refreshAll}
+		/>
+	{/if}
+
 	<!-- Content -->
 	<div class="space-y-6">
 		<!-- Metadata with inline editing -->
@@ -667,6 +705,8 @@
 						versionChoices={data.versionChoices}
 						versionsLocked={worksheet.status === 'archived'}
 						onVersionChange={refreshAll}
+						tracks={data.tracks}
+						onTracksChange={refreshAll}
 					>
 						{#snippet actions()}
 							{#if contentEditable}
@@ -995,7 +1035,21 @@
 			<!-- PDF Tab -->
 			<Tabs.Content value="pdf" class="space-y-6">
 				<!-- L'avertissement des exercices non traduits est dans l'aperçu : il suit la langue d'impression -->
-				<PdfPreview {worksheet} students={batchStudents} />
+				{#if namedTracks && data.tracks}
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="text-sm font-medium">Déclinaison à imprimer</span>
+						<MySelect
+							value={pdfTrackId ?? undefined}
+							items={data.tracks.tracks.map((track) => ({
+								value: track.id,
+								label: trackDisplayName(track)
+							}))}
+							onValueChange={(value: string) => (pdfTrackChoice = value)}
+							triggerAriaLabel="Déclinaison à imprimer"
+						/>
+					</div>
+				{/if}
+				<PdfPreview worksheet={pdfWorksheet} students={batchStudents} />
 			</Tabs.Content>
 		</Tabs.Root>
 	</div>

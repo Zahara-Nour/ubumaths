@@ -14,7 +14,8 @@
  * 4. Réserver un exercice : les cases cochées sont les déclinaisons qui le contiennent ; « + » en
  *    tête refusé ; version prête d'une fiche publiée refusée ; déclinaison d'une autre fiche
  *    refusée, sans rien écrire.
- * 5. La vue de l'éditeur : principale d'abord, affectations nommées, exclusions de la version.
+ * 5. La vue de l'éditeur : principale d'abord, affectations nommées, exclusions et numéros de la
+ *    version.
  *
  * Décor par `pg` (superutilisateur) ; gestes de l'auteur par un client CONNECTÉ.
  *
@@ -332,7 +333,7 @@ describe('les déclinaisons d’un exercice', () => {
 // ============================================================================
 
 describe('la vue de l’éditeur', () => {
-	it('principale d’abord, affectations nommées, exclusions de la version', async () => {
+	it('principale d’abord, affectations nommées, exclusions et numéros de la version', async () => {
 		const fiche = await nouvelleFiche();
 		await classeAffectee(fiche, fiche.principale, `${RUN} 2de 4`);
 		await setLineTracks(prof, fiche.id, fiche.c, [fiche.autonomes]);
@@ -342,5 +343,10 @@ describe('la vue de l’éditeur', () => {
 			{ id: fiche.autonomes, name: 'Autonomes', is_main: false, assignments: [] }
 		]);
 		expect(view.exclusions).toEqual({ [fiche.c]: [fiche.principale] });
+		// Les numéros de chaque déclinaison, calculés par la base (Q27)
+		expect(view.labels).toEqual({
+			[fiche.principale]: { [fiche.a]: '1', [fiche.b]: '2' },
+			[fiche.autonomes]: { [fiche.a]: '1', [fiche.b]: '2', [fiche.c]: '2+' }
+		});
 	});
 });

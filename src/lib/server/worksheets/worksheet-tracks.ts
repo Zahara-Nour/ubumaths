@@ -18,29 +18,18 @@
  */
 
 import { assignmentLabel } from '#lib/server/worksheets/worksheet-versions.ts';
+import type {
+	WorksheetTrackSummary,
+	WorksheetTracksView
+} from '#lib/worksheets/worksheet-tracks.ts';
+
+export type { WorksheetTrackSummary, WorksheetTracksView };
 
 // ============================================================================
 // TYPES
 // ============================================================================
 
 type Sb = App.Locals['supabase'];
-
-/** Une déclinaison, telle que l'éditeur la montre */
-export interface WorksheetTrackSummary {
-	id: string;
-	/** `null` : la principale (« Principale » à l'écran) */
-	name: string | null;
-	is_main: boolean;
-	/** Les affectations qui la désignent, nommées (« 2de 3 », « 3 élèves ») */
-	assignments: string[];
-}
-
-/** Les déclinaisons d'une fiche, et ce qui est exclu de chacune dans une version */
-export interface WorksheetTracksView {
-	tracks: WorksheetTrackSummary[];
-	/** Ligne (`worksheet_exercises.id`) → déclinaisons d'où elle est exclue */
-	exclusions: Record<string, string[]>;
-}
 
 export type TrackRefusal =
 	| 'not_found'
@@ -177,14 +166,35 @@ export async function listWorksheetTracks(
 		(exclusions[row.worksheet_exercise_id] ??= []).push(row.track_id);
 	}
 
+	// Les numéros de chaque déclinaison, calculés par la base (Q27) : une lecture par déclinaison
+	// (deux ou trois en pratique)
+	const tracks = tracksResult.data ?? [];
+	const labelRows = await Promise.all(
+		tracks.map((track) =>
+			supabase.rpc('worksheet_track_line_labels', {
+				p_version_id: versionId,
+				p_track_id: track.id
+			})
+		)
+	);
+	const labels: Record<string, Record<string, string>> = {};
+	tracks.forEach((track, i) => {
+		const result = labelRows[i];
+		if (result.error) throw new Error(`Numéros illisibles : ${result.error.message}`);
+		labels[track.id] = Object.fromEntries(
+			(result.data ?? []).map((row) => [row.worksheet_exercise_id, row.label])
+		);
+	});
+
 	return {
-		tracks: (tracksResult.data ?? []).map((track) => ({
+		tracks: tracks.map((track) => ({
 			id: track.id,
 			name: track.name,
 			is_main: track.is_main,
 			assignments: assignmentsByTrack.get(track.id) ?? []
 		})),
-		exclusions
+		exclusions,
+		labels
 	};
 }
 
