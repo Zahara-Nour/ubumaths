@@ -340,6 +340,15 @@ describe('asymptotes demandées au registre (C10b-4)', () => {
 		expect(analysis.horizontalAsymptotes[1].y).toBeCloseTo(Math.PI / 2, 3);
 	});
 
+	it('fonction par morceaux, ligne que le registre ne relit pas : le sondage d’avant', () => {
+		// `toCustom` écrit `{ e^x si x<0, 1+x si x>=0 }`, illisible pour le registre :
+		// la question n'a pas été posée, ce n'est pas un refus (revue de C10b-4)
+		const analysis = analysisOf(
+			'\\begin{cases} e^{x} & \\text{si } x < 0 \\\\ 1+x & \\text{si } x \\ge 0 \\end{cases}'
+		);
+		expect(analysis.horizontalAsymptotes.map((a) => [a.y, a.direction])).toEqual([[0, 'left']]);
+	});
+
 	it('x³/(x − 1) : la courbe asymptote y = x² + x + 1', () => {
 		const analysis = analysisOf('\\frac{x^3}{x-1}');
 		expect(analysis.polynomialAsymptotes.map((a) => [a.coefficients, a.direction])).toEqual([

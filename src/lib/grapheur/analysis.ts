@@ -499,18 +499,16 @@ export function analyzeFunction(
 		extrema = findExtrema(evaluator, viewport, functionId);
 	}
 
-	if (ast) {
-		// Les asymptotes, demandées au registre (PR C10b-4) : la même réponse
-		// que `.asymptotes f dans ]xMin ; xMax[` tapée par un élève
+	// Les asymptotes, demandées au registre (PR C10b-4) : la même réponse que
+	// `.asymptotes f dans ]xMin ; xMax[` tapée par un élève ; ligne qu'il ne
+	// relit pas (fonction par morceaux) : le sondage d'avant
+	const asked = ast ? registryAsymptotes(ast.expression, viewport) : null;
+	if (asked !== null) {
 		return {
 			functionId,
 			roots,
 			extrema,
-			...asymptotesFromRegistry(registryAsymptotes(ast.expression, viewport), {
-				evaluator,
-				viewport,
-				functionId
-			})
+			...asymptotesFromRegistry(asked, { evaluator, viewport, functionId })
 		};
 	}
 
