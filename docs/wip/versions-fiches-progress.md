@@ -297,3 +297,25 @@ quand `total_points` est envoyé), et plus sur une version prête qu'une affecta
 le total sert à calculer la note ; le changer après coup changerait les notes déjà rendues. Pour
 corriger un total faux sur une fiche affectée : une v2, puis « Passer à la v2 » (1c). À coder en tête
 de la 1c, avec un test.
+
+## Plan de la PR 1c (2026-12-04, questions posées à David)
+
+Relevé : une affectation porte `worksheet_version_id` (défaut : dernière prête, par déclencheur ;
+le POST la fixe déjà). Se rattachent à une ligne de fiche : `worksheet_assignment_exercise_settings`
+(correction visible, par ligne) et `worksheet_error_reports` ; le tuteur cite l'exercice
+(`exercises.id`), pas la ligne. La copie de l'élève se calcule sur `line_id` : A12 tient seul.
+Aujourd'hui, par PostgREST direct, l'auteur peut aussi déplacer une ligne d'une version à l'autre
+(`worksheet_version_id` d'une ligne ou d'une section, pas seulement `line_id`).
+
+Étapes :
+
+0. **Q12** : PUT de la fiche, `total_points` refusé (409) sur une version prête utilisée ; test.
+1. **Migration** : une affectation ne désigne qu'une version **prête** (insert et update) ; au
+   changement de version, un déclencheur déplace les réglages « correction visible » vers la ligne
+   de même `line_id` (quel que soit le chemin d'écriture) ; `line_id` et `worksheet_version_id`
+   d'une ligne ou d'une section fixés après création.
+2. **API** : GET des affectations avec le numéro de version et la dernière prête ; PATCH accepte
+   `worksheet_version_id` (même fiche, prête, sinon 400).
+3. **Écran** : menu de version dans le formulaire d'affectation ; badge « v1 · une version plus
+   récente existe (v2) » et « Passer à la v2 » (confirmation, nombre d'élèves) dans la liste ;
+   « Dupliquer » sur la version affichée.
