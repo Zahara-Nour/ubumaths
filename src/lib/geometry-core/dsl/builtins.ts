@@ -34,11 +34,8 @@ import {
 	piConstant
 } from '#lib/mathAST/index.ts';
 import type { MathNode, CompiledFn } from '#lib/mathAST/index.ts';
-import {
-	findCriticalZeros,
-	findCriticalExtrema,
-	findCriticalInflections
-} from '#lib/mathAST/analysis/index.ts';
+import { findCriticalZeros, findCriticalInflections } from '#lib/mathAST/analysis/index.ts';
+import { extremaBetween } from '#lib/mathAST/variations/extrema-on-interval.ts';
 import { classifyConic } from '../geometry/conic-classify';
 import { conicCoefficientNodes, curveShapeOf } from '../geometry/curve-nature';
 import type { QuadraticShape } from '../geometry/curve-nature';
@@ -1492,20 +1489,17 @@ function handleCriticalPoints(ctx: BuiltinCtx): BuiltinMultiResult | BuiltinResu
 	const xMin = FUNCTION_SEARCH_XMIN;
 	const xMax = FUNCTION_SEARCH_XMAX;
 
-	let points: import('#lib/mathAST/analysis/index.ts').CriticalPoint[];
+	// Les abscisses des points à créer, dans l'ordre
+	let abscissas: number[];
 
 	if (name === 'zeros') {
-		points = findCriticalZeros(cpFnEl.expression, cpFnEl.compiledFn, 'x', xMin, xMax);
-	} else if (name === 'extrema') {
-		points = findCriticalExtrema(
-			cpFnEl.expression,
-			cpFnEl.derivative,
-			cpFnEl.compiledFn,
-			cpFnEl.compiledDerivative,
-			'x',
-			xMin,
-			xMax
+		abscissas = findCriticalZeros(cpFnEl.expression, cpFnEl.compiledFn, 'x', xMin, xMax).map(
+			(pt) => pt.xNumeric
 		);
+	} else if (name === 'extrema') {
+		// La même méthode que le registre (`.variations f dans ]-10 ; 10[`, PR C10b-2
+		// de `registre-reference`, Q-C10b-4 (a)) : l'étude contrôlée par le balayage
+		abscissas = extremaBetween(cpFnEl.expression, 'x', xMin, xMax).map((e) => e.xValue);
 	} else {
 		let d2, cd2;
 		try {
@@ -1520,7 +1514,7 @@ function handleCriticalPoints(ctx: BuiltinCtx): BuiltinMultiResult | BuiltinResu
 				line
 			);
 		}
-		points = findCriticalInflections(
+		abscissas = findCriticalInflections(
 			cpFnEl.expression,
 			cpFnEl.derivative,
 			cpFnEl.compiledFn,
@@ -1529,12 +1523,12 @@ function handleCriticalPoints(ctx: BuiltinCtx): BuiltinMultiResult | BuiltinResu
 			'x',
 			xMin,
 			xMax
-		);
+		).map((pt) => pt.xNumeric);
 	}
 
-	const elements: BuiltinResult[] = points.map((pt, i) => {
-		const ptLabel = label ? (points.length > 1 ? `${label}${i + 1}` : label) : undefined;
-		const ptId = figure.createPointOnCurve(cpFnId, numeric(pt.xNumeric), {
+	const elements: BuiltinResult[] = abscissas.map((x, i) => {
+		const ptLabel = label ? (abscissas.length > 1 ? `${label}${i + 1}` : label) : undefined;
+		const ptId = figure.createPointOnCurve(cpFnId, numeric(x), {
 			draggable: false,
 			label: ptLabel
 		});

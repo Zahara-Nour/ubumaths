@@ -16,7 +16,7 @@ import {
 import { createEvaluator } from '../evaluator';
 import { findAllIntersections } from '../intersections';
 import { parseFunction } from '../evaluator';
-import { registryLine } from '../registry-questions';
+import { registryLine, variationsLine } from '../registry-questions';
 import type { ExplicitFunction, Viewport } from '../types';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 
@@ -130,5 +130,78 @@ describe('revue de C10b-1', () => {
 
 	it('a = 1e-7 : ax ∩ 0,5 hors de la fenêtre', () => {
 		expect(findAllIntersections([bound('ax', 1e-7), bound('0.5', 1e-7)], viewport)).toEqual([]);
+	});
+});
+
+// =============================================================================
+// PR C10b-2 : les extremums demandés au registre
+// =============================================================================
+
+describe('extremums demandés au registre (C10b-2)', () => {
+	it('la ligne posée : .variations <f> dans ]a ; b[', () => {
+		const ast = parseFunction('x^2-4x+1').ast;
+		if (!ast) throw new Error('lecture');
+		expect(variationsLine(ast, { xMin: -2.0004, xMax: 8.3337, yMin: -5, yMax: 15 })).toBe(
+			'.variations x^2-4x+1 dans ]-2.02 ; 8.35['
+		);
+	});
+
+	it('x² − 4x + 1 : le minimum (2 ; −3), exact', () => {
+		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('x^2-4x+1')]), {
+			...viewport,
+			yMin: -5
+		});
+		expect(analysis.extrema).toHaveLength(1);
+		const [min] = analysis.extrema;
+		expect(min.type).toBe('min');
+		expect(min.x).toBeCloseTo(2, 10);
+		expect(min.y).toBeCloseTo(-3, 10);
+		expect(min.exactX && toLatex(min.exactX)).toBe('2');
+		expect(min.exactY && toLatex(min.exactY)).toBe('-3');
+	});
+
+	it('sin(x²) sur [-3 ; 3] : les sept extremums, les trois exacts gardés', () => {
+		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('\\sin(x^2)')]), {
+			xMin: -3,
+			xMax: 3,
+			yMin: -2,
+			yMax: 2
+		});
+		expect(analysis.extrema.map((e) => e.type)).toEqual([
+			'max',
+			'min',
+			'max',
+			'min',
+			'max',
+			'min',
+			'max'
+		]);
+		expect(analysis.extrema.map((e) => e.exactX !== undefined)).toEqual([
+			false,
+			false,
+			true,
+			true,
+			true,
+			false,
+			false
+		]);
+	});
+
+	it('V195 (moitié extremums) : |x − 2| a son minimum en 2', () => {
+		const [analysis] = analyzeAllFunctions(
+			toAnalysisInputs([curve('\\left|x-2\\right|')]),
+			viewport
+		);
+		expect(analysis.extrema).toHaveLength(1);
+		expect(analysis.extrema[0].type).toBe('min');
+		expect(analysis.extrema[0].x).toBeCloseTo(2, 6);
+		expect(analysis.extrema[0].y).toBeCloseTo(0, 6);
+	});
+
+	it('un extremum hors de la fenêtre en y n’est pas marqué (C10b-L1)', () => {
+		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('x^2-4x+1')]), viewport);
+		expect(analysis.extrema).toHaveLength(1);
+		const [high] = analyzeAllFunctions(toAnalysisInputs([curve('x^2-4x+20')]), viewport);
+		expect(high.extrema).toHaveLength(0);
 	});
 });

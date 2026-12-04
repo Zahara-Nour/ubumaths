@@ -88,7 +88,8 @@ describe('.solve : les degrés sont lus', () => {
 		['cos(60°)x=1', 'S = \\left\\{ 2 \\right\\}'],
 		['cos(-60°)x=1', 'S = \\left\\{ 2 \\right\\}'],
 		['x+cos(420°)=1', 'S = \\left\\{ \\dfrac{1}{2} \\right\\}'],
-		['x^3 = cos(60°)', 'S = \\left\\{ \\sqrt[3]{\\dfrac{1}{2}} \\right\\}']
+		// ∛(1/2) rationalisé en ∛4/2, comme √(1/2) = √2/2 (C10b-2, ordonnée réduite)
+		['x^3 = cos(60°)', 'S = \\left\\{ \\dfrac{\\sqrt[3]{4}}{2} \\right\\}']
 	])('valeur remarquable : %s', (line, answer) => {
 		expect(flat(solved(line).answer)).toBe(flat(answer));
 	});

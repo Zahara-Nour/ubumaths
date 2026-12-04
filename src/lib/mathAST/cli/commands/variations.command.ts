@@ -43,7 +43,15 @@ import { toCustom } from '../../custom-generator';
 import { readableText, reducedDerivative } from '../../variations/display';
 import { formatEndpointValue as formatBound } from '../../domain/format';
 import { DomainUnresolvedError } from '../../domain/errors';
-import { VariationUnsupportedError } from '../../variations/types';
+import { VariationError, VariationUnsupportedError } from '../../variations/types';
+import {
+	crowdedExtrema,
+	extremaOnInterval,
+	studyExtrema,
+	type IntervalExtremum,
+	type MissingStudy
+} from '../../variations/extrema-on-interval';
+import { approachedAnswer, extremaPoints } from './variations-points';
 import { studyDomain } from '../../domain/study';
 import { formatInterval } from '../../domain/format';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
@@ -59,6 +67,51 @@ import type {
 	LimitValue,
 	Monotonicity
 } from '../../variations/types';
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+/** Le message de `computeVariations` quand la dérivée ne se calcule pas (`|x − 2|`). */
+const DERIVATIVE_FAILURE = 'Cannot compute derivative';
+
+/** Ce qui a empêché l'étude, dit à l'élève (PR C10b-2, Q-C10b2-2 et 3 (a)). */
+const MISSING_STUDY: Readonly<Record<MissingStudy, string>> = {
+	derivative: 'Je ne sais pas étudier le signe de la dérivée',
+	unresolved: "Je ne sais pas résoudre f'(x) = 0"
+};
+
+// =============================================================================
+// Fonctions
+// =============================================================================
+
+/**
+ * Sans intervalle, la méthode approchée ne cherche pas (une fenêtre choisie en
+ * douce oublierait des extremums) : le refus dit d'en donner un, comme
+ * `.résoudre` (PR C10b-2, Q-C10b2-2 (a)). `typed` : l'expression tapée.
+ */
+export function studyWithoutIntervalMessage(
+	missing: MissingStudy,
+	typed: string,
+	variable: string | null
+): string {
+	return `${MISSING_STUDY[missing]} : donne un intervalle pour des extremums approchés, comme ${exampleLine(typed, variable)}.`;
+}
+
+/** La ligne donnée en exemple : `.variations abs(x-2) dans ]-10 ; 10[`. */
+function exampleLine(typed: string, variable: string | null): string {
+	return `${keywordCommandLabel('variations')} ${typed} dans ]-10 ; 10[${variable === null ? '' : ` ; ${variable}`}`;
+}
+
+/** La phrase ajoutée à une étude sans intervalle où f'(x) = 0 n'est pas résolue. */
+export function intervalHintMessage(typed: string, variable: string | null): string {
+	return `Pour des extremums approchés, donne un intervalle, comme ${exampleLine(typed, variable)}.`;
+}
+
+/** Le balayage n'a trouvé aucun extremum, et l'étude n'a pas conclu. */
+export function nothingFoundMessage(missing: MissingStudy): string {
+	return `${MISSING_STUDY[missing]}, et je n’ai trouvé aucun extremum dans cet intervalle.`;
+}
 
 // =============================================================================
 // Variations Command
@@ -235,17 +288,35 @@ export class VariationsCommand extends BaseCommand {
 			};
 		}
 
+		const analyzed = withSessionValues(parseResult.ast, ctx.evalState, { variable });
+		const typed = { expression, variable: explicitVariable };
+		// Trop d'extremums sur l'intervalle : l'étude exacte n'est pas lancée (PR
+		// C10b-2, garde de coût de la vue Graphe, qui pose cette ligne)
+		const crowded = studied === null ? null : crowdedExtrema(analyzed, variable, studied.domain);
+		if (crowded !== null && crowded.status === 'approached') {
+			return this.approached(crowded.reason, crowded.extrema, 'derivative');
+		}
 		try {
 			// Compute variations
-			const result = computeVariations(
-				withSessionValues(parseResult.ast, ctx.evalState, { variable }),
-				{
-					variable,
-					verbosity: 'summarized',
-					includeBoundaryLimits: true,
-					...(studied !== null && { domain: studied.domain })
+			const result = computeVariations(analyzed, {
+				variable,
+				verbosity: 'summarized',
+				includeBoundaryLimits: true,
+				...(studied !== null && { domain: studied.domain })
+			});
+
+			// Sur un intervalle borné, l'étude est contrôlée par le balayage (PR
+			// C10b-2) : un extremum qu'elle n'a pas, ou f'(x) = 0 non résolue → les
+			// extremums approchés, jamais un tableau faux
+			if (studied !== null) {
+				const checked = extremaOnInterval(analyzed, variable, studied.domain, result);
+				if (checked.status === 'approached') {
+					return this.approached(checked.reason, checked.extrema, 'unresolved');
 				}
-			);
+			}
+			// Les extremums de l'étude, rangés en points (PR C10b-2)
+			const points =
+				result.derivativeZerosUnresolved === true ? null : extremaPoints(studyExtrema(result));
 
 			// Format output with colors
 			const lines: string[] = [];
@@ -316,12 +387,26 @@ export class VariationsCommand extends BaseCommand {
 				lines.push(hint);
 			}
 
+			// ⚠️ f'(x) = 0 non résolue, sans intervalle : la réponse garde la dérivée et
+			// les limites (`x^x` : lim en 0⁺ = 1), et dit comment avoir les extremums
+			// approchés (PR C10b-2 — un refus les aurait effacées)
+			if (studied === null && result.derivativeZerosUnresolved === true) {
+				lines.push('');
+				lines.push(intervalHintMessage(typed.expression, typed.variable));
+			}
+
 			return {
 				success: true,
 				output: lines.join('\n'),
-				ast: parseResult.ast
+				ast: parseResult.ast,
+				...(points !== null && { points })
 			};
 		} catch (err) {
+			// La dérivée ne se calcule pas (`|x − 2|`) : repli approché sur un
+			// intervalle borné, sinon le refus qui en demande un (PR C10b-2)
+			if (err instanceof VariationError && err.message === DERIVATIVE_FAILURE) {
+				return this.derivativeFallback(analyzed, variable, studied?.domain ?? null, typed);
+			}
 			// Domaine non résolu : refus en français, jamais un domaine faux
 			if (err instanceof DomainUnresolvedError) {
 				return {
@@ -345,6 +430,67 @@ export class VariationsCommand extends BaseCommand {
 				error: { code: 'UNKNOWN_ERROR', message }
 			};
 		}
+	}
+
+	/**
+	 * La réponse en extremums approchés (Q-C10b2-1 à 3 (a)) ; aucun extremum
+	 * trouvé : le refus qui le dit.
+	 */
+	private approached(
+		reason: 'missed' | 'crowded' | MissingStudy,
+		extrema: readonly IntervalExtremum[],
+		missing: MissingStudy
+	): CommandResult {
+		const answer = approachedAnswer(reason, extrema);
+		if (answer === null) {
+			return {
+				success: false,
+				output: '',
+				error: {
+					code: 'VARIATIONS_UNSUPPORTED',
+					message: nothingFoundMessage(
+						reason === 'missed' || reason === 'crowded' ? missing : reason
+					)
+				}
+			};
+		}
+		return {
+			success: true,
+			output: answer.text,
+			latex: answer.latex,
+			answer: answer.latex,
+			points: answer.points,
+			approached: true
+		};
+	}
+
+	/** Le refus qui demande un intervalle (Q-C10b2-2 (a)). */
+	private withoutInterval(
+		missing: MissingStudy,
+		typed: { readonly expression: string; readonly variable: string | null }
+	): CommandResult {
+		return {
+			success: false,
+			output: '',
+			error: {
+				code: 'VARIATIONS_UNSUPPORTED',
+				message: studyWithoutIntervalMessage(missing, typed.expression, typed.variable)
+			}
+		};
+	}
+
+	/** Dérivée non calculable : les extremums du balayage, ou le refus. */
+	private derivativeFallback(
+		analyzed: MathNode,
+		variable: string,
+		domain: Domain | null,
+		typed: { readonly expression: string; readonly variable: string | null }
+	): CommandResult {
+		if (domain === null) return this.withoutInterval('derivative', typed);
+		const checked = extremaOnInterval(analyzed, variable, domain, 'derivative');
+		// Pas UN intervalle borné (`dans [0 ; +∞[`, une réunion) : rien à balayer
+		if (checked.status !== 'approached') return this.withoutInterval('derivative', typed);
+		return this.approached(checked.reason, checked.extrema, 'derivative');
 	}
 
 	/**

@@ -148,13 +148,15 @@ function better(current: MathNode, candidate: MathNode): MathNode {
 }
 
 /** Les radicaux sont des écritures exactes, pas des calculs laissés en plan. */
-const RADICALS = new Set(['sqrt', 'root']);
+const RADICALS = new Set(['sqrt', 'root', 'cbrt']);
 
 /**
  * Ce qu'une écriture laisse à calculer, dans l'ordre : les appels de fonction
  * sans variable (`cos(π/6)`, `ln 2`, pas `√3`), les puissances entières d'une
- * somme (`(1+√2)^{100}`), les radicaux au dénominateur (`1/(√3 − 1)`, dont la
- * classe rend le dénominateur rationnel).
+ * somme (`(1+√2)^{100}`), les puissances non réduites d'un radical ou d'un
+ * nombre (`∛2⁴` pour `2∛2`, `3^{7/3}` pour `9∛3` : ordonnée réduite, C10b-2),
+ * les radicaux au dénominateur (`1/(√3 − 1)`, dont la classe rend le
+ * dénominateur rationnel).
  */
 function uncomputed(node: MathNode): readonly number[] {
 	const calls = findNodes(
@@ -162,13 +164,55 @@ function uncomputed(node: MathNode): readonly number[] {
 		(n) => isFunction(n) && !RADICALS.has(n.name) && getVariables(n).size === 0
 	).length;
 	const powers = findNodes(node, isPowerOfSum).length;
+	const unreducedPowers = findNodes(
+		node,
+		(n) => isUnreducedPower(n) || isRadicalOfFraction(n)
+	).length;
 	const radicalDenominators = findNodes(
 		node,
 		(n) =>
 			isDivision(n) &&
 			findNodes(n.denominator, (d) => isFunction(d) && RADICALS.has(d.name)).length > 0
 	).length;
-	return [calls, powers, radicalDenominators];
+	return [calls, powers, unreducedPowers, radicalDenominators];
+}
+
+/** Un radical sans variable (`√5`, `∛2`, `∜(1/5)`). */
+function isRadicalWithoutVariable(node: MathNode): boolean {
+	return isFunction(node) && RADICALS.has(node.name) && getVariables(node).size === 0;
+}
+
+/**
+ * Un radical d'une fraction numérique, que le calcul exact rationalise
+ * (`√(1/5) = √5/5`, `∜(1/5) = ∜125/5`).
+ */
+function isRadicalOfFraction(node: MathNode): boolean {
+	if (!isRadicalWithoutVariable(node) || !isFunction(node) || node.args.length === 0) return false;
+	const radicand = rationalOf(isDelimiter(node.args[0]) ? node.args[0].content : node.args[0]);
+	return radicand !== null && radicand.n > 0n && radicand.d !== 1n;
+}
+
+/**
+ * Une puissance que le calcul exact réduit : un radical sans variable porté à
+ * une puissance entière ≥ 2 (`∛2⁴ = 2∛2`, `∛2² = ∛4`, `√5³ = 5√5`), ou un
+ * nombre porté à un exposant p/q, |p| > q (`3^{7/3} = 9∛3`).
+ */
+function isUnreducedPower(node: MathNode): boolean {
+	if (!isSuperscript(node)) return false;
+	const base = isDelimiter(node.base) ? node.base.content : node.base;
+	if (isRadicalWithoutVariable(base)) {
+		return (
+			isNumber(node.superscript) &&
+			/^\d+$/.test(node.superscript.value) &&
+			node.superscript.value !== '1' &&
+			node.superscript.value !== '0'
+		);
+	}
+	if (rationalOf(base) === null) return false;
+	const exponent = rationalOf(node.superscript);
+	if (exponent === null || exponent.d === 1n) return false;
+	const absN = exponent.n < 0n ? -exponent.n : exponent.n;
+	return absN > exponent.d;
 }
 
 /** `(a + b)^n`, n entier écrit. */

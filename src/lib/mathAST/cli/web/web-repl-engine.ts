@@ -2088,6 +2088,7 @@ export class WebReplEngine {
 			steps?: readonly RenderedStep[];
 			quantities?: readonly AnswerQuantity[];
 			points?: readonly AnswerPoint[];
+			approached?: true;
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -2123,7 +2124,8 @@ export class WebReplEngine {
 			...(cmdResult.note !== undefined && { note: cmdResult.note }),
 			...(cmdResult.steps !== undefined && { steps: cmdResult.steps }),
 			...(cmdResult.quantities !== undefined && { quantities: cmdResult.quantities }),
-			...(cmdResult.points !== undefined && { points: cmdResult.points })
+			...(cmdResult.points !== undefined && { points: cmdResult.points }),
+			...(cmdResult.approached === true && { approached: true as const })
 		};
 	}
 

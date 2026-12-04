@@ -180,8 +180,14 @@ export interface CommandResult {
 	 */
 	readonly quantities?: readonly AnswerQuantity[];
 
-	/** `.solve` : les points de la réponse, triés par abscisse (PR C10b-1). */
+	/**
+	 * `.solve` : les points de la réponse, triés par abscisse (PR C10b-1) ;
+	 * `.variations` : ses extremums (PR C10b-2).
+	 */
 	readonly points?: readonly AnswerPoint[];
+
+	/** `.variations f dans I` : réponse en extremums approchés (PR C10b-2). */
+	readonly approached?: true;
 }
 
 // =============================================================================
