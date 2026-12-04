@@ -11,13 +11,19 @@
 -- distribuée : les copies de ses élèves le perdaient. La base refuse désormais (VF012). Même règle
 -- que VF011 (exclusions d'une déclinaison, PR 2b-1).
 --
+-- Remplacer l'exercice d'une ligne par un autre (`exercise_id`) compte comme un retrait plus un
+-- ajout : refusé de même (revues de la PR).
+--
 -- Restent permis :
 -- - les coquilles (points, consigne, traductions, cadres de réponse…) : ni ajout, ni retrait, ni
 --   déplacement (D1, A5 ; les routes les tiennent encore au brouillon) ;
 -- - le passage d'un exercice à une autre de SES versions (ADR 0044, permis sur une fiche publiée) ;
 -- - les cascades : fiche ou version supprimées (une version prête inutilisée se supprime),
 --   exercice supprimé (suppression d'un exercice ou d'un compte, comportement d'avant inchangé) ;
--- - la recopie par « Nouvelle version » (version en préparation) et la duplication (brouillon).
+-- - la recopie par « Nouvelle version » (version en préparation) et la duplication (brouillon) ;
+-- - toute écriture du rôle service ou d'une migration (scripts de contenu `scripts/create-*.ts`,
+--   `scripts/update-*.ts`, qui écrivent des fiches publiées) : seuls `anon` et `authenticated`
+--   sont gardés.
 -- Q28 (tranchée le 2026-12-04) : une fiche repassée au brouillon redevient modifiable, comme avant.
 --
 -- Accès (validé par David le 2026-12-04) : personne ne gagne d'accès ; l'auteur perd l'ajout, le
@@ -82,8 +88,13 @@ declare
 	v_version uuid := case when tg_op = 'INSERT' then new.worksheet_version_id
 		else old.worksheet_version_id end;
 begin
-	-- Garde d'appelant : seuls un prof ou un admin (ou le service, cascades comprises) arrivent ici
-	if coalesce(auth.role(), '') in ('anon', 'authenticated') and not public.is_teacher_or_admin() then
+	-- Le service et les migrations (scripts de contenu, décors) ne sont pas gardés : la règle vise
+	-- les écritures directes d'un compte connecté (accès validé : « l'auteur perd… »)
+	if coalesce(auth.role(), '') not in ('anon', 'authenticated') then
+		return case when tg_op = 'DELETE' then old else new end;
+	end if;
+	-- Garde d'appelant : seuls un prof ou un admin arrivent ici
+	if not public.is_teacher_or_admin() then
 		raise exception 'worksheet exercise change refused' using errcode = 'insufficient_privilege';
 	end if;
 	-- Cascade : version (ou fiche) supprimée, ou exercice supprimé (suppression d'un exercice ou
@@ -95,6 +106,11 @@ begin
 	) then
 		return case when tg_op = 'DELETE' then old else new end;
 	end if;
+	-- Verrou sur la fiche, comme VF011 : une publication (ou un retour au brouillon) et une
+	-- écriture de ligne passent l'une après l'autre ; la seconde voit le statut de la première
+	perform 1 from public.worksheets w
+	where w.id = case when tg_op = 'INSERT' then new.worksheet_id else old.worksheet_id end
+	for no key update;
 	if not public.worksheet_version_editable(v_version) then
 		raise exception 'the exercises of a ready version are fixed' using errcode = 'VF012';
 	end if;
@@ -111,12 +127,18 @@ create trigger worksheet_exercises_guard_composition_insert
 	before insert on public.worksheet_exercises
 	for each row execute function public.worksheet_exercises_composition_guard();
 
--- Déplacement : position ou section ; un changement réel seulement (une mise à jour qui réécrit la
--- même valeur ne déplace rien)
+-- Déplacement (position, section) ou remplacement de l'exercice par un autre (un retrait plus un
+-- ajout en une écriture : les copies garderaient la ligne, pas l'énoncé) ; un changement réel
+-- seulement (une mise à jour qui réécrit la même valeur ne change rien). Le passage à une autre
+-- version du MÊME exercice (`exercise_version_id`, ADR 0044) n'est pas regardé.
 create trigger worksheet_exercises_guard_composition_update
-	before update of position, section_id on public.worksheet_exercises
+	before update of position, section_id, exercise_id on public.worksheet_exercises
 	for each row
-	when (old.position is distinct from new.position or old.section_id is distinct from new.section_id)
+	when (
+		old.position is distinct from new.position
+		or old.section_id is distinct from new.section_id
+		or old.exercise_id is distinct from new.exercise_id
+	)
 	execute function public.worksheet_exercises_composition_guard();
 
 create trigger worksheet_exercises_guard_composition_delete

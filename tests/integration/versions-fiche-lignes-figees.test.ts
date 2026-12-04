@@ -11,7 +11,10 @@
  *    d'une fiche publiée (VF012) ; les coquilles (points, consigne) et le passage à une autre
  *    version de l'exercice (ADR 0044) restent permis.
  * 3. Version en préparation, fiche au brouillon (Q28) : tout se modifie.
- * 4. Cascades : fiche supprimée, version prête inutilisée supprimée.
+ * 4. Cascades : fiche supprimée, exercice supprimé par son auteur connecté, version prête
+ *    inutilisée supprimée.
+ * 5. Le service et les migrations (sans rôle connecté) ne sont pas gardés.
+ * 6. Remplacer l'exercice d'une ligne par un autre est refusé comme un retrait plus un ajout.
  *
  * Décor par `pg` (superutilisateur) ; écritures de l'auteur par un client CONNECTÉ.
  *
@@ -62,6 +65,8 @@ let pg: Client;
 let profId: string;
 let prof: SupabaseClient;
 let exo: { id: string; v1: string; v2: string };
+/** Un autre exercice du prof, pour le remplacement d'un exercice par un autre */
+let autreExo: { id: string; v1: string };
 
 // ============================================================================
 // FONCTIONS
@@ -189,6 +194,17 @@ beforeAll(async () => {
 		[e.id, profId]
 	);
 	exo = { id: e.id, v1: versions[0].id, v2: versions[1].id };
+	const e2 = await un<{ id: string }>(
+		`insert into public.exercises (title, category, created_by, is_public)
+		 values ($1, 'automatisme', $2, false) returning id`,
+		[`${RUN}-autre-exo`, profId]
+	);
+	const v2 = await un<{ id: string }>(
+		`insert into public.exercise_versions (exercise_id, number, created_by)
+		 values ($1, 1, $2) returning id`,
+		[e2.id, profId]
+	);
+	autreExo = { id: e2.id, v1: v2.id };
 	prof = await connecte(p.email);
 });
 
@@ -203,22 +219,36 @@ afterAll(async () => {
 // ============================================================================
 
 describe('reprise : rollback documenté, puis migration rejouée depuis son fichier', () => {
-	it('sans la migration, un exercice d’une version prête se retire ; rejouée, refusé (VF012)', async () => {
+	it('sans la migration, un exercice d’une version prête se retire ou se remplace ; rejouée, refusé (VF012)', async () => {
 		const fiche = await nouvelleFiche();
 		const retrait = 'delete from public.worksheet_exercises where id = $1';
+		const remplacement = `update public.worksheet_exercises
+			set exercise_id = $2, exercise_version_id = $3 where id = $1`;
+		const issueSql = (query: string, params: unknown[]): Promise<string> =>
+			pg.query(query, params).then(
+				(r) => `${r.rowCount} ligne(s)`,
+				(e: unknown) => (e as { code?: string }).code ?? 'erreur'
+			);
 		await pg.query('begin');
 		try {
 			await pg.query(extractRollback(MIGRATION));
 			await pg.query('savepoint avant');
-			expect((await pg.query(retrait, [fiche.ligneB])).rowCount).toBe(1);
+			expect(await issueSql(retrait, [fiche.ligneB])).toBe('1 ligne(s)');
+			expect(await issueSql(remplacement, [fiche.ligneA, autreExo.id, autreExo.v1])).toBe(
+				'1 ligne(s)'
+			);
 			await pg.query('rollback to savepoint avant');
 
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
-			const code = await pg.query(retrait, [fiche.ligneB]).then(
-				() => 'accepté',
-				(e: unknown) => (e as { code?: string }).code
-			);
-			expect(code).toBe('VF012');
+			// La garde vise un compte connecté : l'auteur, comme par PostgREST (le décor reste en
+			// superutilisateur, sans rôle, que la garde laisse passer)
+			await pg.query(`select set_config('request.jwt.claims', $1, true)`, [
+				JSON.stringify({ sub: profId, role: 'authenticated' })
+			]);
+			await pg.query('savepoint apres');
+			expect(await issueSql(retrait, [fiche.ligneB])).toBe('VF012');
+			await pg.query('rollback to savepoint apres');
+			expect(await issueSql(remplacement, [fiche.ligneA, autreExo.id, autreExo.v1])).toBe('VF012');
 		} finally {
 			await pg.query('rollback');
 		}
@@ -239,6 +269,25 @@ describe('l’auteur : composition d’une version prête figée hors brouillon'
 		expect(await issue(modifier(fiche.ligneB, { section_id: fiche.section }))).toBe('VF012');
 		expect(await issue(modifier(fiche.ligneA, { section_id: null }))).toBe('VF012');
 		expect(await lignesDe(fiche.v1)).toEqual(avant);
+	});
+
+	it('un exercice ne se remplace pas par un autre (retrait + ajout déguisés, VF012)', async () => {
+		const fiche = await nouvelleFiche();
+		const avant = await sql(
+			'select exercise_id, exercise_version_id from public.worksheet_exercises where id = $1',
+			[fiche.ligneA]
+		);
+		expect(
+			await issue(
+				modifier(fiche.ligneA, { exercise_id: autreExo.id, exercise_version_id: autreExo.v1 })
+			)
+		).toBe('VF012');
+		expect(
+			await sql(
+				'select exercise_id, exercise_version_id from public.worksheet_exercises where id = $1',
+				[fiche.ligneA]
+			)
+		).toEqual(avant);
 	});
 
 	it('une section qui contient un exercice ne se supprime pas (l’exercice serait déplacé)', async () => {
@@ -305,6 +354,20 @@ describe('ce qui se modifie toujours', () => {
 // 4. CASCADES
 // ============================================================================
 
+describe('le service et les migrations ne sont pas gardés', () => {
+	it('sans rôle connecté (script de contenu, migration), une version prête se modifie', async () => {
+		const fiche = await nouvelleFiche();
+		await sql(
+			`insert into public.worksheet_exercises (worksheet_id, exercise_id, exercise_version_id, position, points)
+			 values ($1, $2, $3, 2, 1)`,
+			[fiche.id, exo.id, exo.v1]
+		);
+		await sql('update public.worksheet_exercises set position = 7 where id = $1', [fiche.ligneB]);
+		await sql('delete from public.worksheet_exercises where id = $1', [fiche.ligneA]);
+		expect(await lignesDe(fiche.v1)).toHaveLength(2);
+	});
+});
+
 describe('cascades : elles passent sur une version prête', () => {
 	it('une fiche publiée se supprime avec ses exercices', async () => {
 		const fiche = await nouvelleFiche();
@@ -335,7 +398,10 @@ describe('cascades : elles passent sur une version prête', () => {
 		await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 		expect(await lignesDe(fiche.v1)).toHaveLength(3);
 
-		await sql('delete from public.exercises where id = $1', [autre.id]);
+		// Par l'auteur CONNECTÉ : la garde d'appelant s'exerce sur la cascade
+		const { data, error } = await prof.from('exercises').delete().eq('id', autre.id).select('id');
+		expect(error).toBeNull();
+		expect(data).toHaveLength(1);
 		expect(await lignesDe(fiche.v1)).toHaveLength(2);
 	});
 

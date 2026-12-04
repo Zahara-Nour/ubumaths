@@ -2,18 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, composition figée en cours._
+_Mis à jour le 2026-12-04, composition figée : PR ouverte._
 
-- **État** : 2b-1 mergée (#3647) et migrée. En cours : composition d'une version prête figée en
-  base (VF012), branche `fix/versions-fiches-lignes-figees`, migration `20261204133101`, test
-  `versions-fiche-lignes-figees` (10) vert.
-- **Prochaine action** : suite d'intégration complète, `db:types`, revues, PR, `db:migrate` ;
+- **État** : composition d'une version prête figée en base (VF012), PR ouverte depuis
+  `fix/versions-fiches-lignes-figees` ; suite d'intégration verte ; revues faites (code + sécurité).
+- **Prochaine action** : CI verte → merge, puis `db:migrate` (additive, 4 conditions réunies) ;
   ensuite 2b-2 (éditeur des déclinaisons, Q23–Q26 validées ; commencer par le test du lien élève).
-- **En attente de David** : rien (Q28 tranchée : on garde la règle).
-- **Pièges en cours** : une fiche supprimée emporte ses lignes AVANT ses versions (la garde doit
-  laisser passer « fiche absente ») ; supprimer un exercice retire ses lignes partout (cascade
-  laissée, comme avant) ; garde DEFINER = modèle `worksheet_version_guard_delete` (garde
-  d'appelant, EXECUTE retiré).
+- **En attente de David** : rien.
+- **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` (scripts de contenu par
+  le rôle service, migrations et décors passent) ; tout test de reprise qui défait la migration
+  socle doit défaire `20261204133101` d'abord (sa garde lit `worksheet_version_id`) ; une suite
+  d'intégration interrompue laisse des données (`unique_school`, « rangements déjà présents ») →
+  `pnpm db:test:reset`.
 - **Worktree / branche** : `ubumaths-wt-versions-fiches-lignes` / `fix/versions-fiches-lignes-figees`.
 
 ## Origine
@@ -568,3 +568,14 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   préparation et brouillon permis, cascades (fiche, version prête inutilisée, exercice supprimé).
   Le test a trouvé deux trous de la première écriture : suppression d'une fiche (lignes avant
   versions) et d'un exercice (cascade) refusées.
+- Revues (code Opus + sécurité Opus), sans bloquant ; corrigé : remplacer l'exercice d'une ligne
+  (`exercise_id`) refusé comme retrait + ajout ; verrou `for no key update` sur la fiche (comme
+  VF011) ; cascade « exercice supprimé » jouée par l'auteur connecté. Non retenus : suppression
+  d'un exercice cité par une version distribuée (défaut d'avant, chantier à part si David le
+  veut) ; garde d'appelant avant la détection de cascade (aucun chemin réel).
+- Première suite complète : 59 rouges, la garde refusait aussi les écritures sans rôle connecté
+  (décors, et surtout `scripts/create-*.ts` / `update-*.ts` par le rôle service sur des fiches
+  publiées) → garde limitée à `anon`/`authenticated`, conforme à la question d'accès (« l'auteur
+  perd… »), cas de test ajouté. Reprise du socle : rollback de `20261204133101` ajouté en tête.
+- Suite complète : 9180 verts ; 14 rouges (4 fichiers hors chantier) dus aux données laissées par
+  les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.

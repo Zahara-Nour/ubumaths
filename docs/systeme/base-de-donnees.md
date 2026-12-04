@@ -469,13 +469,16 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
   Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
-  retrait, ni déplacement (position, section) d'un exercice hors brouillon (`VF012`, déclencheur
+  retrait, ni déplacement (position, section), ni remplacement par un autre exercice
+  (`exercise_id`) hors brouillon (`VF012`, déclencheur
   `worksheet_exercises_composition_guard`, SECURITY DEFINER, même règle que
   `isWorksheetVersionEditable` par `worksheet_version_editable`) ; une section d'une version prête
   qui contient un exercice ne se supprime donc pas. Restent permis : points, consigne et autres
   coquilles, le passage à une autre version de l'exercice (ADR 0044), et les cascades (fiche,
   version ou exercice supprimés : la suppression d'un exercice ou d'un compte se comporte comme
-  avant). Test : `tests/integration/versions-fiche-lignes-figees.test.ts`.
+  avant). Seuls les comptes connectés (`anon`, `authenticated`) sont gardés : le rôle service et les
+  migrations (scripts de contenu qui écrivent des fiches publiées) ne le sont pas. Test :
+  `tests/integration/versions-fiche-lignes-figees.test.ts`.
   `VF004` et `VF006` prennent le même verrou consultatif sur la fiche (`20261204101645`) :
   « passer à la v2 » et « repasser la v2 en préparation » écrits en même temps passent l'un après
   l'autre, la seconde écriture est refusée.
