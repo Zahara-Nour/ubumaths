@@ -9,14 +9,14 @@ status: clos
 _Mis à jour le 2026-11-27, après #3230._
 
 - **État** : clos. #3230 mergée ; L117 à L121, V124, V125 ont leur preuve au registre (7 rouges au rejeu) ; constats de L120 et L121 précisés.
-- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+- **Prochaine action** : aucune ici ; la suite est dans [ecarts-a-trier](ecarts-a-trier-progress.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : aucun (retirés au merge).
 
 ---
 
-Chantier fils de [ecarts-a-trier](../../wip/ecarts-a-trier-progress.md).
+Chantier fils de [ecarts-a-trier](ecarts-a-trier-progress.md).
 
 ## Sonde du 2026-11-27 (chemin de l'Atelier, sauf L119 et L120)
 
