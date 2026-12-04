@@ -297,17 +297,22 @@ describe('.solve : `dans [0;360]` se lit en degrés quand la réponse est en deg
 		);
 	});
 
-	// Tout ou rien : une solution sans mesure simple en degrés garde l'écriture en radians
-	it('sin(x) = 2sin(10°) dans [0;360] : deux solutions, écrites avec arcsin', () => {
+	// V136 (David, 2026-12-04) : sans mesure simple en degrés, la réponse reste en
+	// degrés, approchée au dixième — plus d'arcsin en radians face à un intervalle en degrés
+	it('sin(x) = 2sin(10°) dans [0;360] : deux solutions approchées en degrés', () => {
 		const answer = solved('sin(x) = 2sin(10°) dans [0;360]').answer ?? '';
-		expect(answer.match(/\\arcsin/g)).toHaveLength(2);
+		expect(answer).toContain('\\approx');
+		expect(answer).not.toContain('\\arcsin');
+		expect(answer).toContain('20.3');
+		expect(answer).toContain('159.7');
 	});
 
-	// Revue : une mesure quelconque ne passe pas pour un décimal exact (298,5648°)
-	it('cos(x) = cos(17°)/2 dans [180;360] : pas de décimal inventé', () => {
+	// Revue : une mesure quelconque ne passe pas pour un décimal exact : « ≈ » le dit
+	it('cos(x) = cos(17°)/2 dans [180;360] : approchée, dite approchée', () => {
 		const answer = solved('cos(x) = cos(17°)/2 dans [180;360]').answer ?? '';
-		expect(answer).toContain('\\arccos');
-		expect(answer).not.toContain('.');
+		expect(answer).toContain('\\approx');
+		expect(answer).not.toContain('\\arccos');
+		expect(answer).toContain('298.6');
 	});
 
 	// Une inéquation : son ensemble s'écrit en radians, l'intervalle se lit de même
