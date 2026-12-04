@@ -99,3 +99,58 @@ describe('.intégrer dans l’Atelier', () => {
 		expect(result.integral).toMatchObject({ exact: true, latex: '-\\dfrac{2}{3}' });
 	});
 });
+
+// =============================================================================
+// V207 — point exact dans l'Atelier
+// =============================================================================
+
+describe('.tangente en un point exact dans l’Atelier (V207)', () => {
+	it('.tangente sin(x) en π/4 : la carte donne l’équation exacte', () => {
+		const outcome = shown('.tangente sin(x) en π/4');
+		expect(outcome.kind).toBe('commande');
+		if (outcome.kind !== 'commande') return;
+		expect(outcome.latex).toContain('\\pi');
+		expect(outcome.latex).not.toContain('\\approx');
+	});
+
+	it('.tangente f en sqrt(2) : f de l’Atelier, exacte', () => {
+		const result = typed('.tangente f en sqrt(2)');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBeUndefined();
+		// f(x) = x² − 4x + 1 : f'(√2) = 2√2 − 4
+		expect(result.points?.[0].slope?.value).toBeCloseTo(2 * Math.SQRT2 - 4, 12);
+		expect(result.points?.[0].slope?.exact).toBe(true);
+	});
+
+	it('.tangente f en a, a posé dans l’Atelier (a = π/4)', () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'function', name: 'f', definition: 'sin(x)' });
+		atelier.create({ kind: 'value', name: 'a', definition: '\\pi/4' });
+		const result = new WebReplEngine().executeTyped(
+			'.tangente f en a',
+			calculationContextOf(atelier.memory)
+		);
+		expect(result.success).toBe(true);
+		expect(result.points?.[0].x.value).toBeCloseTo(Math.PI / 4, 12);
+		expect(result.points?.[0].slope?.value).toBeCloseTo(Math.SQRT2 / 2, 12);
+	});
+
+	it('.tangente x^2 en g(1), g de l’Atelier : développé', () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'function', name: 'g', definition: 'x+1' });
+		const result = new WebReplEngine().executeTyped(
+			'.tangente x^2 en g(1)',
+			calculationContextOf(atelier.memory)
+		);
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = 4 x - 4');
+	});
+
+	it('.tangente sin(x) en 45° dans l’Atelier : refus', () => {
+		const outcome = shown('.tangente sin(x) en 45°');
+		expect(outcome).toEqual({
+			kind: 'refus',
+			message: 'Le point est un nombre, sans unité : en π/4, pas en 45°.'
+		});
+	});
+});

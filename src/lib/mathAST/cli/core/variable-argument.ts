@@ -570,8 +570,9 @@ export interface CommandArguments {
 	/** `en A` (`.taylor`, `.tangente`) ; `.taylor` : 0 par défaut */
 	readonly center: number | null;
 	/**
-	 * `en A` tel que tapé (`1/3`, `-1`, `0.5`) : `.tangente` en garde la valeur
-	 * EXACTE, que `center` (un flottant) perd pour 1/3.
+	 * `en A` tel que tapé (`1/3`, `-1`, `0.5`, `\pi/4`, `sqrt(2)`) : `.tangente`
+	 * en garde la valeur EXACTE, que `center` (un flottant) perd pour 1/3 ; un
+	 * point qui n'est pas un nombre (V207) n'a que lui, `center` est `null`.
 	 */
 	readonly centerText?: string;
 	/**
@@ -789,6 +790,15 @@ function applyKeyword(
 			result.order = parseInt(value, 10);
 			return null;
 		case 'en': {
+			// `.tangente` : un point EXACT, nombre ou expression sans variable
+			// (`\pi/4`, `2\pi/3`, `e`, `sqrt(2)`, `ln(2)`), lu par la commande —
+			// V207, validé par David le 2026-12-04. `center` reste `null` hors
+			// nombre : `.taylor` seul s'en sert, et le veut décimal
+			if (command === 'tangent' && !CENTER.test(value)) {
+				if (value === '') return 'Écris le point après « en ».';
+				result.centerText = value;
+				return null;
+			}
 			if (/\\pi|π/.test(value)) {
 				return 'Le point doit être un nombre décimal ou une fraction (en 1, en 1/2) : π n’est pas pris en charge.';
 			}
@@ -916,7 +926,8 @@ export function writeCommandArguments(args: CommandArguments): string {
 	const parts = [args.expression];
 	if (args.bounds !== null) parts.push(`de ${args.bounds.lower} à ${args.bounds.upper}`);
 	if (args.order !== null) parts.push(`ordre ${args.order}`);
-	if (args.center !== null) parts.push(`en ${args.centerText ?? args.center}`);
+	const center = args.centerText ?? (args.center === null ? null : String(args.center));
+	if (center !== null) parts.push(`en ${center}`);
 	if (args.assignments.length > 0) {
 		parts.push(`en ${args.assignments.map(({ name, value }) => `${name}=${value}`).join(' ; ')}`);
 	}
