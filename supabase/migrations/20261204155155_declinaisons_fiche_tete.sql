@@ -19,7 +19,9 @@
 -- - déplacer une section, en supprimer une.
 --
 -- Comme VF012 : seuls `anon` et `authenticated` sont gardés (rôle service, migrations, décors de
--- test passent) ; les cascades (fiche, version supprimées) ne laissent aucune ligne à regarder.
+-- test passent) ; les cascades (fiche, version supprimées) ne laissent aucune ligne à regarder ;
+-- la suppression d'un exercice (cascade vers les lignes de toutes les fiches qui le citent) n'est
+-- pas refusée.
 -- Le filtre est dans le WHEN de chaque déclencheur, pas seulement dans la fonction : un événement
 -- différé reste en attente jusqu'à la fin de la transaction, et une migration qui écrirait une
 -- ligne puis modifierait la table (`alter table`) dans la même transaction échouerait (« pending
@@ -110,6 +112,21 @@ begin
 	-- Le service et les migrations (scripts de contenu, décors) ne sont pas gardés, comme VF012
 	if coalesce(auth.role(), '') not in ('anon', 'authenticated') then
 		return null;
+	end if;
+	-- Garde d'appelant, comme VF012 : seuls un prof ou un admin écrivent une ligne (RLS)
+	if not public.is_teacher_or_admin() then
+		raise exception 'worksheet change refused' using errcode = 'insufficient_privilege';
+	end if;
+	-- Cascade : exercice supprimé (suppression d'un exercice ou d'un compte) ; sa ligne part de
+	-- toutes les fiches qui le citent, celles d'autres comptes comprises : ne pas la refuser
+	-- Deux `if` : PL/pgSQL n'évalue pas un `and` dans l'ordre, et `v_row` n'a de
+	-- `exercise_id` que pour une ligne de fiche
+	if tg_table_name = 'worksheet_exercises' and tg_op = 'DELETE' then
+		if not exists (
+			select 1 from public.exercises e where e.id = (to_jsonb(v_row) ->> 'exercise_id')::uuid
+		) then
+			return null;
+		end if;
 	end if;
 
 	if tg_table_name = 'worksheet_exercise_track_exclusions' then

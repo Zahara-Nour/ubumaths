@@ -23,6 +23,7 @@ import {
 	trackRefusalMessage
 } from '#lib/server/worksheets/worksheet-tracks.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { assertNotArchived } from '#lib/server/worksheets/worksheet-tracks.ts';
 
 const logger = createServerLogger('api/worksheets/[id]/tracks/+server');
 
@@ -35,6 +36,7 @@ export const GET: RequestHandler = async ({ locals, params, url }) => {
 		profile.role as string,
 		profile.school_id
 	);
+	assertNotArchived(worksheet.status);
 	const version = await resolveEditedWorksheetVersion(
 		locals.supabase,
 		worksheet.id,
@@ -63,6 +65,7 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 		profile.role as string,
 		profile.school_id
 	);
+	assertNotArchived(worksheet.status);
 
 	let result;
 	try {

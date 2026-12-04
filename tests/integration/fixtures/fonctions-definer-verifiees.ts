@@ -935,6 +935,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'déclencheur : refuse l’ajout, le retrait et le déplacement d’un exercice d’une version prête hors brouillon (ADR 0050, VF012), cascades permises ; DEFINER pour que la RLS ne fasse pas passer un parent caché pour supprimé ; ne rend rien, ne lit rien pour l’appelant'
 	},
+	'worksheet_head_guard()': {
+		justification:
+			'déclencheur différé : refuse qu’une version de fiche commence par un exercice absent de la principale (ADR 0050, Q26, VF013), cascade d’un exercice supprimé permise ; DEFINER pour lire toutes les exclusions quelle que soit la RLS ; ne rend rien ; garde d’appelant prof ou admin'
+	},
 	'dictionary_entries_keep_version()': {
 		justification:
 			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'

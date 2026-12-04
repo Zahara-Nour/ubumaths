@@ -20,6 +20,7 @@ import {
 	type TrackRefused
 } from '#lib/server/worksheets/worksheet-tracks.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import { assertNotArchived } from '#lib/server/worksheets/worksheet-tracks.ts';
 
 const logger = createServerLogger('api/worksheets/[id]/tracks/[trackId]/+server');
 
@@ -45,6 +46,7 @@ export const PATCH: RequestHandler = async ({ locals, params, request }) => {
 		profile.role as string,
 		profile.school_id
 	);
+	assertNotArchived(worksheet.status);
 
 	let result;
 	try {
@@ -67,6 +69,7 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 		profile.role as string,
 		profile.school_id
 	);
+	assertNotArchived(worksheet.status);
 
 	let result;
 	try {

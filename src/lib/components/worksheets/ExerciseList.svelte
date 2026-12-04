@@ -305,6 +305,7 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -353,7 +354,16 @@
 			toaster.error(err instanceof Error ? err.message : 'Erreur lors de la sauvegarde');
 		} finally {
 			isSaving = false;
+			refreshTrackNumbers();
 		}
+	}
+
+	/**
+	 * Avec une déclinaison nommée, les numéros (« 2+ ») viennent de la base : après un rangement
+	 * ou une suppression (refus compris, un refus pouvant laisser une partie écrite), relire.
+	 */
+	function refreshTrackNumbers() {
+		if (trackView) void onTracksChange?.();
 	}
 
 	// ===== État partagé avec la page =====
@@ -535,6 +545,7 @@
 			isDeletingSection = false;
 			deletingSectionId = null;
 			deleteSectionOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 
@@ -577,6 +588,7 @@
 			isDeleting = false;
 			deletingExerciseId = null;
 			deleteConfirmOpen = false;
+			refreshTrackNumbers();
 		}
 	}
 

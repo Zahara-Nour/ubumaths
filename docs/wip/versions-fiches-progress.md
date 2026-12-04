@@ -2,12 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, 2b-2 commencée._
+_Mis à jour le 2026-12-04, 2b-2 prête (PR à ouvrir)._
 
-- **État** : 2b-2 en cours ; test du lien élève écrit (4, preuve rouge faite), commité.
-- **Prochaine action** : relevé de l'éditeur (API des déclinaisons et des exclusions, carte
-  « Déclinaisons », pastille, menu PDF) selon Q24–Q26, puis tests d'abord.
-- **En attente de David** : Q29 (où tenir Q26 : base ou routes) et le contenu du « point 3 ».
+- **État** : 2b-2 écrite, revue (code + sécurité, constats corrigés), tests verts ; PR ouverte
+  ou à ouvrir depuis la branche ci-dessous.
+- **Prochaine action** : merger la PR 2b-2 à CI verte, puis `db:migrate` (migration
+  `20261204155155`, additive ; `migration list --linked` d'abord), puis PR 2c (cf. plan).
+- **En attente de David** : rien ; « point 3 » (ancien membre) laissé non tranché. Numéro d'un
+  exercice réservé dans la liste de l'éditeur = celui de la 1re déclinaison qui le contient
+  (choix de Claude, à lui signaler).
 - **Pièges en cours** : la garde VF012 ne vise que `anon`/`authenticated` ; tout test de reprise qui
   défait la migration socle défait `20261204133101` d'abord ; suite d'intégration interrompue →
   `pnpm db:test:reset`.
@@ -611,8 +614,9 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
 - Routes : `api/worksheets/[id]/tracks` (GET, POST), `tracks/[trackId]` (PATCH, DELETE),
   `exercises/[exerciseId]/tracks` (PUT) ; module `server/worksheets/worksheet-tracks.ts` (refus
   lisibles) ; VF013 → 409 dans les réordonnancements, la modification et la suppression d'un
-  exercice ou d'une section. Limite connue : supprimer une section sort ses exercices un par un ;
-  un refus VF013 au 2e laisse le 1er hors section (état valide). Test
+  exercice ou d'une section. Supprimer une section sort ses exercices un par un, du dernier au
+  premier (la tête de la section reste en place jusqu'au bout : jamais de « + » en tête en cours
+  de route ; test par la route, preuve rouge avec l'ancien ordre). Test
   `versions-fiche-declinaisons-editeur.test.ts` (12, auteur connecté).
 - Écran : carte « Déclinaisons » (`WorksheetTracksCard`), pastille et cases (`LineTracksControl`),
   numéros de la base dans la liste (`editorLineLabel` : la principale, sinon la première
@@ -622,3 +626,11 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   1, 2, 2+, 3, pastilles. Gestes joués par `e2e/verifs/declinaisons-fiche.spec.ts` (vert, Chrome) :
   ajouter une déclinaison, réserver un exercice par ses cases (« 2+ »), refus du « + » en tête avec
   son message, menu « Déclinaison à imprimer ».
+- Revues (2026-12-04) : sécurité sans bloquant. Corrigé : garde d'appelant prof/admin dans
+  `worksheet_head_guard` + déclaration au garde-fou (d) ; cascade d'un exercice supprimé non
+  refusée (test) ; routes des déclinaisons refusent une fiche archivée (409) ; plafond de 20
+  déclinaisons à la création ; doublons refusés ; numéros relus après glisser-déposer et
+  suppression ; suppression de section du dernier au premier. Accepté et commenté : cases d'une
+  pastille perdues si la ligne disparaît menu ouvert. Non fait : fusion `withTrackLabels` /
+  `linesOfTrack` (essayée, cassait `copy-numbering`, gardée à part). Piège : PL/pgSQL n'évalue
+  pas un `and` dans l'ordre (`v_row.exercise_id` inconnu sur une exclusion).

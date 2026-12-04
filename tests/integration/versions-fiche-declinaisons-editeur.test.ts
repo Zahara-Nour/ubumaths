@@ -14,6 +14,8 @@
  * 4. Réserver un exercice : les cases cochées sont les déclinaisons qui le contiennent ; « + » en
  *    tête refusé ; version prête d'une fiche publiée refusée ; déclinaison d'une autre fiche
  *    refusée, sans rien écrire.
+ * 6. La route qui supprime une section dont le 2e exercice est hors de la principale : acceptée
+ *    (les exercices sortent du dernier au premier, aucun état intermédiaire n'a de « + » en tête).
  * 5. La vue de l'éditeur : principale d'abord, affectations nommées, exclusions et numéros de la
  *    version.
  *
@@ -21,7 +23,7 @@
  *
  * @vitest-environment node
  */
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
@@ -35,6 +37,15 @@ import {
 	renameWorksheetTrack,
 	setLineTracks
 } from '#lib/server/worksheets/worksheet-tracks.ts';
+
+// La route lit l'appelant par `requireRoles` : l'auteur du décor, connecté par son vrai client
+const auteur = vi.hoisted(() => ({ id: '' }));
+vi.mock('#lib/server/middleware/auth.ts', () => ({
+	requireRoles: async () => ({
+		user: { id: auteur.id },
+		profile: { id: auteur.id, role: 'teacher', school_id: null }
+	})
+}));
 
 // ============================================================================
 // TYPES
@@ -176,6 +187,7 @@ beforeAll(async () => {
 
 	const p = await TestData.profile().withRole('teacher').create();
 	profId = p.id;
+	auteur.id = p.id;
 	const e = await un<{ id: string }>(
 		`insert into public.exercises (title, category, created_by, is_public)
 		 values ($1, 'automatisme', $2, false) returning id`,
@@ -348,5 +360,46 @@ describe('la vue de l’éditeur', () => {
 			[fiche.principale]: { [fiche.a]: '1', [fiche.b]: '2' },
 			[fiche.autonomes]: { [fiche.a]: '1', [fiche.b]: '2', [fiche.c]: '2+' }
 		});
+	});
+});
+
+// ============================================================================
+// 6. LA ROUTE : SUPPRIMER UNE SECTION
+// ============================================================================
+
+describe('route : supprimer une section', () => {
+	it('section [E1 principale, E2 hors principale] : acceptée, E1 puis E2 hors section', async () => {
+		const fiche = await nouvelleFiche();
+		const section = await un<{ id: string }>(
+			`insert into public.worksheet_sections (worksheet_id, title, position)
+			 values ($1, 'Partie 1', 0) returning id`,
+			[fiche.id]
+		);
+		// A et B dans la section (B hors principale), C reste hors section
+		await sql('update public.worksheet_exercises set section_id = $1 where id = any($2::uuid[])', [
+			section.id,
+			[fiche.a, fiche.b]
+		]);
+		expect(await setLineTracks(prof, fiche.id, fiche.b, [fiche.autonomes])).toEqual({ ok: true });
+
+		const { DELETE } =
+			await import('../../src/routes/api/worksheets/[id]/sections/[sectionId]/+server');
+		const response = await DELETE({
+			params: { id: fiche.id, sectionId: section.id },
+			locals: { supabase: prof },
+			url: new URL('http://localhost/')
+		} as never);
+		expect(response.status).toBe(200);
+
+		const ordre = await sql<{ id: string; section_id: string | null }>(
+			`select id, section_id from public.worksheet_exercises
+			 where worksheet_id = $1 order by position`,
+			[fiche.id]
+		);
+		expect(ordre).toEqual([
+			{ id: fiche.c, section_id: null },
+			{ id: fiche.a, section_id: null },
+			{ id: fiche.b, section_id: null }
+		]);
 	});
 });

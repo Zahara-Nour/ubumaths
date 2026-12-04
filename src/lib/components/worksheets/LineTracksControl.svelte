@@ -63,6 +63,8 @@
 		checked = value ? [...checked, trackId] : checked.filter((id) => id !== trackId);
 	}
 
+	// Enregistré à la fermeture du menu. Si la ligne disparaît menu ouvert (une autre pastille
+	// recharge la page), les cases changées sont perdues : cas rare, la pastille montre l'état réel.
 	function handleOpenChange(value: boolean) {
 		if (value) {
 			checked = lineTrackIds(view, lineId);

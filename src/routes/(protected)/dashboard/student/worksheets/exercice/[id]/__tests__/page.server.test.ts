@@ -111,9 +111,9 @@ describe('lien élève vers un exercice de fiche : déclinaisons', () => {
 			candidates: [SOUTIEN, AUTONOMES],
 			copiesWithLine: [AUTONOMES]
 		});
-		await load({ params: { id: LINE_ID }, locals: { supabase: client } } as never).catch(
-			() => undefined
-		);
+		await Promise.resolve(
+			load({ params: { id: LINE_ID }, locals: { supabase: client } } as never)
+		).catch(() => undefined);
 		expect(rpcArgs).toEqual([
 			{ p_assignment_id: SOUTIEN, p_line_id: LINE_ID },
 			{ p_assignment_id: AUTONOMES, p_line_id: LINE_ID }

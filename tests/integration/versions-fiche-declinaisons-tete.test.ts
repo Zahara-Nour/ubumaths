@@ -430,6 +430,30 @@ describe('le service, les migrations et les cascades ne sont pas gardés', () =>
 		}
 	});
 
+	it('l’auteur supprime un exercice cité en tête d’une fiche dont la 2e ligne est hors principale', async () => {
+		// Cascade : la ligne part de toutes les fiches qui citent l'exercice, sans refus (audit)
+		const fiche = await nouvelleFiche();
+		const autre = await un<{ id: string }>(
+			`insert into public.exercises (title, category, created_by, is_public)
+			 values ($1, 'automatisme', $2, false) returning id`,
+			[`${RUN}-tete`, profId]
+		);
+		const version = await un<{ id: string }>(
+			`insert into public.exercise_versions (exercise_id, number, created_by)
+			 values ($1, 1, $2) returning id`,
+			[autre.id, profId]
+		);
+		await sql(
+			'update public.worksheet_exercises set exercise_id = $2, exercise_version_id = $3 where id = $1',
+			[fiche.a, autre.id, version.id]
+		);
+		await exclureEnDecor(fiche.b, fiche.principale);
+		expect(await issue(prof.from('exercises').delete().eq('id', autre.id).select('id'))).toBe(
+			'1 ligne(s)'
+		);
+		expect(await etat(fiche.id)).toHaveLength(2);
+	});
+
 	it('l’auteur supprime une fiche dont une ligne est hors principale', async () => {
 		const fiche = await nouvelleFiche();
 		await exclureEnDecor(fiche.b, fiche.principale);

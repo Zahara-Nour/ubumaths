@@ -244,9 +244,14 @@ export const DELETE: RequestHandler = async ({ locals, params, url }) => {
 	);
 
 	// Un par un : chaque rang visé est libre (au-delà du dernier hors section).
+	// Du DERNIER au premier, aux rangs décroissants : la tête de la section reste
+	// en place jusqu'au dernier déplacement, qui donne l'état final ; un exercice
+	// réservé à une déclinaison ne passe jamais en tête en cours de route (VF013,
+	// ADR 0050 Q26 : chaque écriture est sa propre transaction).
 	// La RLS échoue en silence : on vérifie la ligne rendue.
-	for (const row of toMove) {
-		nextPosition += 1;
+	const lastPosition = nextPosition + toMove.length;
+	for (const [index, row] of [...toMove.entries()].reverse()) {
+		nextPosition = lastPosition - (toMove.length - 1 - index);
 		const { data: moved, error: moveError } = await locals.supabase
 			.from('worksheet_exercises')
 			.update({ section_id: null, position: nextPosition })

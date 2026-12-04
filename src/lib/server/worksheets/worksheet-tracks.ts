@@ -17,7 +17,9 @@
  * @module server/worksheets/worksheet-tracks
  */
 
+import { error } from '@sveltejs/kit';
 import { assignmentLabel } from '#lib/server/worksheets/worksheet-versions.ts';
+import { TRACKS_PER_WORKSHEET_MAX } from '#lib/server/validation/worksheet-tracks.ts';
 import type {
 	WorksheetTrackSummary,
 	WorksheetTracksView
@@ -38,7 +40,8 @@ export type TrackRefusal =
 	| 'in_use'
 	| 'line_without_track'
 	| 'version_fixed'
-	| 'head_not_main';
+	| 'head_not_main'
+	| 'too_many';
 
 export interface TrackRefused {
 	ok: false;
@@ -204,18 +207,18 @@ export async function createWorksheetTrack(
 	worksheetId: string,
 	name: string
 ): Promise<TrackCreateResult> {
-	const { data: last, error: readError } = await supabase
+	const { data: existing, error: readError } = await supabase
 		.from('worksheet_tracks')
 		.select('position')
-		.eq('worksheet_id', worksheetId)
-		.order('position', { ascending: false })
-		.limit(1)
-		.maybeSingle();
+		.eq('worksheet_id', worksheetId);
 	if (readError) throw new Error(`Déclinaisons illisibles : ${readError.message}`);
+	// Plafond : au-delà, les cases d'un exercice ne tiendraient plus dans la requête
+	if ((existing ?? []).length >= TRACKS_PER_WORKSHEET_MAX) return { ok: false, reason: 'too_many' };
+	const lastPosition = Math.max(0, ...(existing ?? []).map((t) => t.position));
 
 	const { data, error: insertError } = await supabase
 		.from('worksheet_tracks')
-		.insert({ worksheet_id: worksheetId, name, position: (last?.position ?? 0) + 1 })
+		.insert({ worksheet_id: worksheetId, name, position: lastPosition + 1 })
 		.select('id, name, is_main')
 		.maybeSingle();
 	const refusal = refusalOf(insertError?.code);
@@ -360,5 +363,14 @@ export function trackRefusalMessage(reason: TrackRefusal, assignments: string[] 
 			return 'Cette version est distribuée : ses exercices réservés ne changent plus. Préparez une nouvelle version.';
 		case 'head_not_main':
 			return HEAD_NOT_MAIN_MESSAGE;
+		case 'too_many':
+			return `${TRACKS_PER_WORKSHEET_MAX} déclinaisons au plus par fiche`;
+	}
+}
+
+/** Une fiche archivée ne change pas (comme l'écran : la carte y est désactivée) : 409 */
+export function assertNotArchived(worksheetStatus: string): void {
+	if (worksheetStatus === 'archived') {
+		throw error(409, 'Une fiche archivée ne se modifie pas : restaurez-la d’abord.');
 	}
 }

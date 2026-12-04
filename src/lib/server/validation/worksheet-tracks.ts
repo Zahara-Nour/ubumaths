@@ -38,6 +38,7 @@ export const setLineTracksSchema = z
 		track_ids: z
 			.array(uuidSchema)
 			.min(1, 'Un exercice doit être dans au moins une déclinaison ; retirez-le de la fiche')
-			.max(TRACKS_PER_WORKSHEET_MAX)
+			.max(TRACKS_PER_WORKSHEET_MAX, `${TRACKS_PER_WORKSHEET_MAX} déclinaisons au plus`)
+			.refine((ids) => new Set(ids).size === ids.length, 'Déclinaison en double')
 	})
 	.strict();
