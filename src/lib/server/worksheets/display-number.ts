@@ -14,10 +14,16 @@
  * @module server/worksheets/display-number
  */
 
-import { orderExercisesForDisplay } from '#lib/worksheets/exercise-numbering.ts';
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { readLatestReadyWorksheetVersionId } from './worksheet-version.ts';
+import {
+	fetchStudentTrackLabels,
+	fetchTrackLabels,
+	withTrackLabels,
+	type TrackLabels
+} from './track-labels.ts';
+import { mainWorksheetTrackId } from './worksheet-track.ts';
 
 const logger = createServerLogger('server/worksheets/display-number');
 
@@ -26,29 +32,35 @@ type Sb = App.Locals['supabase'];
 /** Le numéro d'un exercice dans la copie d'un élève, pour une affectation */
 export interface CopyNumbering {
 	/**
-	 * Numéro 1-based de l'exercice de fiche dans la copie de CET élève pour
-	 * CETTE affectation, ou `null` : fiche ou affectation illisible,
-	 * affectation d'une autre fiche, exercice absent. L'appelant se tait
-	 * plutôt que d'annoncer un numéro faux.
+	 * Numéro affiché de l'exercice de fiche dans la copie de CET élève pour
+	 * CETTE affectation (« 4 », « 3+ » dans une déclinaison, ADR 0050), ou
+	 * `null` : fiche ou affectation illisible, affectation d'une autre fiche,
+	 * exercice absent de la copie. L'appelant se tait plutôt que d'annoncer un
+	 * numéro faux.
 	 */
-	numberOf(assignmentId: string, studentId: string, worksheetExerciseId: string): number | null;
+	numberOf(assignmentId: string, studentId: string, worksheetExerciseId: string): string | null;
 }
+
+/** Qui lit : le prof (ou l'admin) lit les déclinaisons, l'élève reçoit les numéros de sa copie */
+export type CopyNumberingViewer = 'teacher' | 'student';
 
 /**
  * Les numéros des copies d'une fiche, tels que chaque élève les lit (D6).
  *
  * Ordre de la copie compris : une fiche qui mélange ses exercices donne à
  * chaque élève (affectation individualisée) ou à la classe son propre ordre.
- * Même calcul que la copie (`copyDisplayNumbers`). Quatre lectures pour toute
- * la fiche, quel que soit le nombre de signalements. Appelée par le prof (fiche
- * possédée, routes qui le vérifient) et par l'élève (avec son propre
- * `user.id` : l'appelant garantit l'identité, un élève ne demande jamais le
- * numéro d'un autre) ; lectures soumises à la RLS de l'appelant.
+ * Même calcul que la copie (`copyDisplayNumbers`), sur les lignes de la
+ * déclinaison de l'affectation, avec leurs numéros (« 3+ », trous ; ADR 0050
+ * point 10). Appelée par le prof (fiche possédée, routes qui le vérifient) et
+ * par l'élève (avec son propre `user.id` : l'appelant garantit l'identité, un
+ * élève ne demande jamais le numéro d'un autre) ; lectures soumises à la RLS de
+ * l'appelant. L'élève ne lit que la version actuelle de ses affectations.
  */
 export async function fetchCopyNumbering(
 	supabase: Sb,
 	worksheetId: string,
-	assignmentIds: readonly string[]
+	assignmentIds: readonly string[],
+	viewer: CopyNumberingViewer
 ): Promise<CopyNumbering> {
 	const none: CopyNumbering = { numberOf: () => null };
 	const ids = [...new Set(assignmentIds)];
@@ -67,7 +79,9 @@ export async function fetchCopyNumbering(
 			.eq('worksheet_id', worksheetId),
 		supabase
 			.from('worksheet_assignments')
-			.select('id, worksheet_id, worksheet_version_id, guidance_level, individualized')
+			.select(
+				'id, worksheet_id, worksheet_version_id, worksheet_track_id, guidance_level, individualized'
+			)
 			.eq('worksheet_id', worksheetId)
 			.in('id', ids)
 	]);
@@ -87,19 +101,52 @@ export async function fetchCopyNumbering(
 	const sections = sectionsResult.data ?? [];
 	const assignments = new Map((assignmentsResult.data ?? []).map((a) => [a.id, a]));
 	const byId = new Map(exercises.map((e) => [e.id, e]));
-	const cache = new Map<string, Map<string, number>>();
+
+	// Les lignes de chaque déclinaison, avec leurs numéros : par version et déclinaison pour le prof
+	// (quelques lectures, quel que soit le nombre d'affectations) ; par affectation pour l'élève
+	const trackLabels = new Map<string, TrackLabels>();
+	try {
+		if (viewer === 'teacher') {
+			const versions = [...new Set(exercises.map((e) => e.worksheet_version_id))];
+			const tracks = [...new Set([...assignments.values()].map((a) => a.worksheet_track_id))];
+			const pairs = versions.flatMap((version) => tracks.map((track) => ({ version, track })));
+			const read = await Promise.all(
+				pairs.map(({ version, track }) =>
+					fetchTrackLabels(supabase, { worksheet_version_id: version, worksheet_track_id: track })
+				)
+			);
+			pairs.forEach(({ version, track }, i) => trackLabels.set(`${version}:${track}`, read[i]));
+		} else {
+			const read = await Promise.all(
+				[...assignments.values()].map((a) => fetchStudentTrackLabels(supabase, a.id))
+			);
+			[...assignments.values()].forEach((a, i) =>
+				trackLabels.set(`${a.worksheet_version_id}:${a.worksheet_track_id}`, read[i])
+			);
+		}
+	} catch (cause) {
+		logger.error('[display-number] numéros des déclinaisons illisibles:', cause);
+		return none;
+	}
+
+	const cache = new Map<string, Map<string, string>>();
 
 	/** Les numéros de la copie de cet élève dans une version de la fiche */
 	function numbersIn(
 		assignment: NonNullable<ReturnType<typeof assignments.get>>,
 		studentId: string,
 		version: string
-	): Map<string, number> {
+	): Map<string, string> {
 		const key = `${assignment.id}:${studentId}:${version}`;
 		let numbers = cache.get(key);
 		if (!numbers) {
+			const labels = trackLabels.get(`${version}:${assignment.worksheet_track_id}`) ?? new Map();
 			numbers = copyDisplayNumbers(
-				exercises.filter((e) => e.worksheet_version_id === version),
+				withTrackLabels(
+					exercises.filter((e) => e.worksheet_version_id === version),
+					labels,
+					false
+				),
 				sections.filter((s) => s.worksheet_version_id === version),
 				assignmentCopyScope(assignment, { studentId }),
 				config
@@ -161,31 +208,36 @@ export async function resolveExercisesAtDisplayNumbers(
 	const versionId = await readLatestReadyWorksheetVersionId(supabase, worksheetId);
 	if (!versionId) return { exerciseIds: [], introuvables: [...numeros] };
 
-	const [{ data: exercises, error: exercisesError }, { data: sections, error: sectionsError }] =
-		await Promise.all([
-			supabase
-				.from('worksheet_exercises')
-				.select('id, section_id, position, exercise_id')
-				.eq('worksheet_version_id', versionId),
-			supabase
-				.from('worksheet_sections')
-				.select('id, position')
-				.eq('worksheet_version_id', versionId)
-		]);
+	// Numéros de la déclinaison principale (ADR 0050 point 10) : un exercice en plus (« 3+ ») n'a
+	// pas de numéro qu'une référence puisse citer
+	const mainTrackId = await mainWorksheetTrackId(supabase, worksheetId);
+	if (!mainTrackId) {
+		throw new Error(`Déclinaison principale de la fiche ${worksheetId} illisible`);
+	}
+	const [labels, { data: exercises, error: exercisesError }] = await Promise.all([
+		fetchTrackLabels(supabase, {
+			worksheet_version_id: versionId,
+			worksheet_track_id: mainTrackId
+		}).catch((cause: unknown) => {
+			throw new Error(`Numéros de la fiche ${worksheetId} illisibles`, { cause });
+		}),
+		supabase
+			.from('worksheet_exercises')
+			.select('id, exercise_id')
+			.eq('worksheet_version_id', versionId)
+	]);
 
-	if (exercisesError || sectionsError) {
-		logger.error('[display-number] fiche illisible:', exercisesError ?? sectionsError);
-		throw new Error(
-			`Numéros de la fiche ${worksheetId} illisibles : ${(exercisesError ?? sectionsError)?.message}`
-		);
+	if (exercisesError) {
+		logger.error('[display-number] fiche illisible:', exercisesError);
+		throw new Error(`Numéros de la fiche ${worksheetId} illisibles : ${exercisesError.message}`);
 	}
 
-	const byNumber = new Map(
-		orderExercisesForDisplay(exercises ?? [], sections ?? []).map(({ exercise, number }) => [
-			number,
-			exercise.exercise_id
-		])
-	);
+	const exerciseOf = new Map((exercises ?? []).map((e) => [e.id, e.exercise_id]));
+	const byNumber = new Map<number, string>();
+	for (const [lineId, label] of labels) {
+		const exerciseId = exerciseOf.get(lineId);
+		if (exerciseId) byNumber.set(Number(label), exerciseId);
+	}
 
 	const exerciseIds: string[] = [];
 	const introuvables: number[] = [];

@@ -120,6 +120,8 @@ export interface OrderableWorksheetExercise {
 	line_id: string;
 	position: number;
 	section_id?: string | null;
+	/** Numéro d'une déclinaison (« 3+ », ADR 0050) ; absent : le rang */
+	display_label?: string | null;
 }
 
 /**
@@ -284,18 +286,23 @@ export function copyExerciseOrder<E extends OrderableWorksheetExercise>(
  * (`copyExerciseOrder`, mélange compris), puis la numérotation commune
  * (`orderExercisesForDisplay`). Sert aux messages qui citent un exercice
  * (signalements) : on le nomme comme l'élève le nomme.
+ *
+ * `exercises` : les lignes de la déclinaison de l'affectation, avec leur numéro
+ * (`display_label`, « 3+ », ADR 0050) ; une copie mélangée l'ignore et se
+ * numérote en continu (Q18).
  */
 export function copyDisplayNumbers<E extends OrderableWorksheetExercise>(
 	exercises: readonly E[],
 	sections: readonly CopySection[],
 	scope: CopyScope,
 	config: unknown
-): Map<string, number> {
+): Map<string, string> {
 	const order = copyExerciseOrder(exercises, sections, scope, config);
+	const lines = order ? order.map((line) => ({ ...line, display_label: null })) : exercises;
 	return new Map(
-		orderExercisesForDisplay(order ?? exercises, sections, {
+		orderExercisesForDisplay(lines, sections, {
 			preserveExerciseOrder: order !== null
-		}).map(({ exercise, number }) => [exercise.id, number])
+		}).map(({ exercise, label }) => [exercise.id, label])
 	);
 }
 

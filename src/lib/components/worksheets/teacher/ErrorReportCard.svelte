@@ -107,7 +107,7 @@
 						<!-- Numéro dans la copie de l'élève (D6) ; 0 : inconnu -->
 						<span
 							>{lore.learning.exercise}
-							{report.exercise_position > 0 ? report.exercise_position : '—'}</span
+							{report.exercise_position ?? '—'}</span
 						>
 					</div>
 				</div>

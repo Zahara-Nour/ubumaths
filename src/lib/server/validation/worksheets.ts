@@ -1469,7 +1469,7 @@ export const studentErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(20).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),
@@ -1484,7 +1484,7 @@ export const teacherErrorReportViewSchema = z.object({
 	id: z.string().uuid(),
 	assignment_id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
-	exercise_position: z.number().int().nonnegative(),
+	exercise_position: z.string().min(1).max(20).nullable(),
 	student_id: z.string().uuid(),
 	student_first_name: z.string().nullable(),
 	student_last_name: z.string().nullable(),
@@ -1574,7 +1574,7 @@ export const getErrorReportDetailResponseSchema = z.object({
 	context: z.object({
 		worksheet_title: z.string(),
 		student_name: z.string(),
-		exercise_position: z.number().int().nonnegative(),
+		exercise_position: z.string().min(1).max(20).nullable(),
 		// L'auteur est-il encore destinataire ? null : inconnu (lecture en panne)
 		student_is_recipient: z.boolean().nullable()
 	}),
@@ -1682,7 +1682,7 @@ export const studentErrorReportWithDisplaySchema = z.object({
 	id: z.string().uuid(),
 	worksheet_exercise_id: z.string().uuid(),
 	// Numéro dans la copie de l'élève ; null : inconnu (D6)
-	exercise_position: z.number().int().positive().nullable(),
+	exercise_position: z.string().min(1).max(20).nullable(),
 	description: z.string(),
 	status: errorReportStatusSchema,
 	response: z.string().nullable(),
