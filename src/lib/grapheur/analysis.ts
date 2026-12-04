@@ -34,19 +34,23 @@ import { compile } from '#lib/mathAST/eval/compile.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
 import { visitAST } from '#lib/mathAST/visitor.ts';
 import { getAllDiscontinuities } from '#lib/mathAST/analysis/index.ts';
-import { extremaPoints, solvedPoints } from './registry-questions';
+import {
+	askRegistryAnswer,
+	extremaPoints,
+	integralLine,
+	solvedPoints,
+	tangentLine,
+	type RegistryAnswer
+} from './registry-questions';
 import { evaluateNodeToApproximatedNumber } from '#lib/mathAST/eval/evaluate.ts';
 import { isInfinity } from '#lib/mathAST/guards.ts';
 import { exactAsymptotes } from './asymptotes-exactes';
 import { touchesZero } from '#lib/mathAST/analysis/near-zero.ts';
 import { restrictAnalysis, type Restriction } from './restriction';
 import { substitute } from '#lib/mathAST/eval/substitute.ts';
-import { add, infinity, multiply, variable } from '#lib/mathAST/factory.ts';
+import { infinity } from '#lib/mathAST/factory.ts';
 import { evaluateLimit } from '#lib/mathAST/limits/index.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
-// `number()` refuse un littéral signé ; `numericNode()` gère le signe lui-même.
-import { numericNode } from '#lib/mathAST/common/numeric.ts';
-import { integrateDefinite } from '#lib/mathAST/integration/index.ts';
 import type {
 	DifferentiableCurve,
 	OsculatingCircleData
@@ -1663,59 +1667,101 @@ export interface TangentResult {
 	readonly y: number;
 	/** `f'(x₀)` — the slope, which is the number the tangent makes visible. */
 	readonly slope: number;
+	/** La pente exacte en LaTeX (`4 \cos\left( 4 \right)`), absente quand elle est mesurée. */
+	readonly slopeLatex?: string;
+	/** L'équation dite par le registre, en LaTeX : `y = -2 x`, `y \approx x - 2`. */
+	readonly equationLatex: string;
+	/** La pente est mesurée : le registre ne sait pas dériver f (Q-C10b3-1 (a)). */
+	readonly approached: boolean;
 	/** The tangent as a plottable line, ready for the same renderer as a curve. */
 	readonly line: ExplicitFunction;
 }
 
 /**
- * Build the tangent to `f` at `x₀`.
+ * Ce que le registre répond pour la tangente en x₀ (PR C10b-3) : une droite, une
+ * tangente verticale (dite, pas tracée : Q-C10b3-2 (a)), ou un refus avec sa
+ * phrase (`null` : rien à dire, f non lue).
+ */
+export type TangentAnswer =
+	| { readonly kind: 'line'; readonly tangent: TangentResult }
+	| { readonly kind: 'vertical'; readonly equationLatex: string }
+	| { readonly kind: 'refused'; readonly message: string | null };
+
+/** Aucune tangente, rien à dire (f non lue, abscisse non finie). */
+const NO_TANGENT: TangentAnswer = { kind: 'refused', message: null };
+
+/**
+ * La tangente à `f` en `x₀`, demandée au registre (`.tangent <f> en x₀`, PR
+ * C10b-3) : la même réponse que la commande tapée par un élève — pente exacte
+ * quand elle se calcule, mesurée sinon, refus d'un angle ou d'un point hors de
+ * l'ensemble de f, tangente verticale.
  *
- * The line is handed back as a plottable of its own so the renderer needs no
- * special case — a tangent is a curve like another, it just happens to be
- * straight. Its equation is built from the two numbers `f(x₀)` and `f'(x₀)`,
- * both read from the derivative `buildAnalysisAST` already memoises.
+ * La droite est rendue comme une courbe à part entière : le tracé n'a pas de
+ * cas particulier — une tangente est une courbe comme une autre, droite.
+ */
+export function tangentQuestion(
+	func: ExplicitFunction,
+	x0: number,
+	bindings: VariableBindings = {}
+): TangentAnswer {
+	if (!func.ast || !Number.isFinite(x0)) return NO_TANGENT;
+	const bound = bindParameters(func.ast, bindings);
+	if (!bound) return NO_TANGENT;
+	const line = tangentLine(bound, x0);
+	if (line === null) return NO_TANGENT;
+
+	const answer = askRegistryAnswer(line);
+	if (!answer.ok) return { kind: 'refused', message: answer.message };
+	const { result } = answer;
+	if (result.verticalTangent === true) {
+		return { kind: 'vertical', equationLatex: result.answer ?? `x = ${x0}` };
+	}
+	const contact = result.points?.[0];
+	if (contact?.slope === undefined || result.ast === undefined) return NO_TANGENT;
+	const y = contact.y.value;
+	const slope = contact.slope.value;
+	if (!Number.isFinite(y) || !Number.isFinite(slope)) return NO_TANGENT;
+
+	return {
+		kind: 'line',
+		tangent: {
+			x: x0,
+			y,
+			slope,
+			...(contact.slope.exact && { slopeLatex: contact.slope.latex }),
+			equationLatex: result.answer ?? '',
+			approached: result.approached === true,
+			line: {
+				...func,
+				id: `${func.id}:tangent`,
+				// Le membre de droite de y = …, tel que l'a écrit le registre
+				ast: result.ast,
+				parseError: undefined,
+				lineWidth: 1,
+				// Tirets, de la couleur de f : à part de f et de sa dérivée (pointillé fin).
+				lineStyle: 'dashed',
+				showDerivative: false,
+				tangentAt: null,
+				// La tangente est une droite entière : elle ne garde pas l'ensemble de f.
+				restriction: undefined
+			}
+		}
+	};
+}
+
+/**
+ * Build the tangent to `f` at `x₀` — the drawable case of `tangentQuestion`.
  *
- * @returns The tangent, or undefined where `f` or `f'` is not defined
+ * @returns The tangent, or undefined where the registry draws none (refusal,
+ *   vertical tangent)
  */
 export function tangentAt(
 	func: ExplicitFunction,
 	x0: number,
 	bindings: VariableBindings = {}
 ): TangentResult | undefined {
-	if (!func.ast || !Number.isFinite(x0)) return undefined;
-
-	const bound = bindParameters(func.ast, bindings);
-	if (!bound) return undefined;
-
-	const info = buildAnalysisAST(bound);
-	if (!info?.compiledDerivative) return undefined;
-
-	const y = info.compiledFn({ x: x0 });
-	const slope = info.compiledDerivative({ x: x0 });
-	if (!Number.isFinite(y) || !Number.isFinite(slope)) return undefined;
-
-	// y = f(x₀) + f'(x₀)·(x − x₀), écrite sous forme réduite.
-	const intercept = y - slope * x0;
-	const line = add(multiply(numericNode(slope), variable('x'), 'implicit'), numericNode(intercept));
-
-	return {
-		x: x0,
-		y,
-		slope,
-		line: {
-			...func,
-			id: `${func.id}:tangent`,
-			ast: line,
-			parseError: undefined,
-			lineWidth: 1,
-			// Tirets, de la couleur de f : à part de f et de sa dérivée (pointillé fin).
-			lineStyle: 'dashed',
-			showDerivative: false,
-			tangentAt: null,
-			// La tangente est une droite entière : elle ne garde pas l'ensemble de f.
-			restriction: undefined
-		}
-	};
+	const answer = tangentQuestion(func, x0, bindings);
+	return answer.kind === 'line' ? answer.tangent : undefined;
 }
 
 /** The area between a curve and the axis, ready to shade and to read. */
@@ -1724,8 +1770,10 @@ export interface IntegralResult {
 	readonly to: number;
 	/** Signed value: a region below the axis counts negative. */
 	readonly value: number;
-	/** Exact value, when mathAST found an antiderivative. */
+	/** Exact value, when the registry found an antiderivative. */
 	readonly exact: MathNode | undefined;
+	/** La valeur exacte en LaTeX (`e - 2`), absente quand elle n'est qu'approchée. */
+	readonly exactLatex?: string;
 	/** Boundary of the region, in math coordinates, from `from` to `to`. */
 	readonly points: readonly { readonly x: number; readonly y: number }[];
 }
@@ -1733,11 +1781,25 @@ export interface IntegralResult {
 /** Samples used to draw the shaded boundary. */
 const INTEGRAL_SAMPLES = 200;
 
+/** La réponse du registre à `.integrate <f> de a à b` (PR C10b-3), ou `null` (f non lue). */
+function integralAnswer(
+	func: ExplicitFunction,
+	from: number,
+	to: number,
+	bindings: VariableBindings
+): RegistryAnswer | null {
+	if (!func.ast) return null;
+	const bound = bindParameters(func.ast, bindings);
+	if (!bound) return null;
+	const line = integralLine(bound, from, to);
+	return line === null ? null : askRegistryAnswer(line);
+}
+
 /**
- * Pourquoi `integralUnder` n'a pas d'aire sur `[from ; to]` : le refus de
- * `integrateDefinite` (un pôle entre les bornes, une intégrale qui diverge),
- * ou `null` s'il n'en donne pas. E2 (2026-11-23) : la carte n'affichait que
- * « aire = — ».
+ * Pourquoi `integralUnder` n'a pas d'aire sur `[from ; to]` : le refus du
+ * registre (un pôle entre les bornes, une intégrale qui diverge), mot pour mot
+ * celui de `.intégrer` (C10b-E1), ou `null` s'il n'en donne pas. E2
+ * (2026-11-23) : la carte n'affichait que « aire = — ».
  */
 export function integralRefusal(
 	func: ExplicitFunction,
@@ -1745,25 +1807,18 @@ export function integralRefusal(
 	to: number,
 	bindings: VariableBindings = {}
 ): string | null {
-	if (!func.ast || !Number.isFinite(from) || !Number.isFinite(to) || from === to) return null;
-	const [lower, upper] = from < to ? [from, to] : [to, from];
-	const bound = bindParameters(func.ast, bindings);
-	if (!bound) return null;
-	try {
-		const result = integrateDefinite(bound, numericNode(lower), numericNode(upper));
-		return result.value === null && result.error ? `${result.error}.` : null;
-	} catch {
-		return null;
-	}
+	const answer = integralAnswer(func, from, to, bindings);
+	if (answer === null || answer.ok || answer.message === null) return null;
+	return /[.!?]$/.test(answer.message) ? answer.message : `${answer.message}.`;
 }
 
 /**
  * Compute the signed area between `f` and the axis, over `[from ; to]`.
  *
- * The value comes from `integrateDefinite` of mathAST — exact when an
- * antiderivative exists, numeric otherwise — so nothing is recomputed here.
- * What this adds is the outline to shade, which the integral itself has no
- * reason to know about.
+ * The value is the registry's (`.integrate <f> de a à b`, PR C10b-3) — exact
+ * when an antiderivative exists, approximated otherwise, the same as the
+ * command a student types. What this adds is the outline to shade, which the
+ * integral itself has no reason to know about.
  *
  * @returns The area and its outline, or undefined when it cannot be computed
  */
@@ -1780,8 +1835,7 @@ export function integralUnder(
 	if (!bound) return undefined;
 
 	// L'aire ne dépend que de l'expression et des bornes. Elle est demandée deux
-	// fois par rendu — le remplissage et la valeur affichée — et son intégration
-	// symbolique coûte le plus cher de tout ce que le panneau recalcule.
+	// fois par rendu — le remplissage et la valeur affichée.
 	const cacheKey = `${lower},${upper}`;
 	const perExpression = integralCache.get(bound) ?? new Map<string, IntegralResult>();
 	const cachedIntegral = perExpression.get(cacheKey);
@@ -1790,15 +1844,9 @@ export function integralUnder(
 	const info = buildAnalysisAST(bound);
 	if (!info) return undefined;
 
-	let result;
-	try {
-		result = integrateDefinite(bound, numericNode(lower), numericNode(upper));
-	} catch {
-		return undefined;
-	}
-
-	const value = result.approximate ?? evaluateToNumber(result.value);
-	if (value === undefined) return undefined;
+	const answer = integralAnswer(func, lower, upper, bindings);
+	const integral = answer?.ok ? answer.result.integral : undefined;
+	if (integral === undefined || !Number.isFinite(integral.value)) return undefined;
 
 	// Outline of the region, sampled left to right. A rank where `f` is not
 	// defined breaks the region rather than joining across the gap.
@@ -1813,35 +1861,23 @@ export function integralUnder(
 
 	if (points.length < 2) return undefined;
 
-	const integral: IntegralResult = {
+	const area: IntegralResult = {
 		from: lower,
 		to: upper,
-		value,
-		exact: result.status === 'exact' ? (result.value ?? undefined) : undefined,
+		value: integral.value,
+		exact: integral.exact ? integral.node : undefined,
+		...(integral.exact && { exactLatex: integral.latex }),
 		points
 	};
 
 	if (perExpression.size >= MAX_SAMPLES_PER_EXPRESSION) perExpression.clear();
-	perExpression.set(cacheKey, integral);
+	perExpression.set(cacheKey, area);
 	integralCache.set(bound, perExpression);
-	return integral;
+	return area;
 }
 
 /** Areas, keyed by expression then by bounds. */
 const integralCache = new WeakMap<MathNode, Map<string, IntegralResult>>();
-
-/** Read a numeric value off an exact node, when it has one. */
-function evaluateToNumber(node: MathNode | null): number | undefined {
-	if (!node) return undefined;
-
-	try {
-		const compiled = compile(node);
-		const value = compiled({});
-		return Number.isFinite(value) ? value : undefined;
-	} catch {
-		return undefined;
-	}
-}
 
 /**
  * See `y = f(x)` as the parametrised curve `t ↦ (t, f(t))`.

@@ -736,6 +736,9 @@ f(x) = x^2 - 2
 ```
 ````
 
+Bornes à virgule décimale permises (`x: -2,5 ; 3`, écart D40) : le point-virgule sépare les deux
+bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
+
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
 (`courbe-typst.ts`, chaîne Typst entre guillemets : un `#` ou un `[` ne casse pas la fiche). Refusé :
@@ -2153,7 +2156,7 @@ sans `= texte`, `=` dans les crochets, crochet au milieu d'un segment. Le parseu
 Scène partagée `utils/schema-barres-scene.ts` (rectangles, accolades en lignes brisées, textes ; largeur d'un texte
 estimée par famille de caractères — étroits 7, courants 10, capitales et chiffres 13, larges `m`, `w`, `Œ`, `%`… 16,5 — toujours au-dessus de la mesure au corps 16, Inter et Luciole, pour qu'un nom ne sorte pas du dessin, rogné ; 1 unité = 0,022 cm au PDF) ; écran : SVG `role="img"` réduit à la colonne ; colonne étroite (case choix sur téléphone, n° 34 des outils
 manquants) : barres raccourcies (`schemaBarresDrawWidth`, largeur de colonne mesurée) pour que le texte garde 12 px,
-jamais sous 120 unités ni sous la longueur où une étiquette sort de sa part ; PDF et grand écran inchangés ; traits
+jamais sous 120 unités ni sous la longueur où une étiquette sort de sa part ; dans une case choix, le schéma est sous la lettre, sur toute la largeur du bouton (`MultipleChoiceInput`, classe `figure-dessous`, écart E99 : à côté de la lettre, 8 cases « 88 » tombaient à 9,5 px au téléphone) ; PDF et grand écran inchangés ; traits
 `currentColor`, segments pleins sur `--color-muted` (aucune couleur d'accent), nom accessible « Schéma en barres : Or,
 Argent, Bronze » (les noms des barres, jamais les étiquettes) ; PDF : Typst natif (`rect`, `line`, `text`), noir sur
 blanc, pointillés pour la partie manquante, boîtes de texte élargies de 50 % pour ne jamais passer à la ligne. Bloc
@@ -3273,7 +3276,10 @@ problème. À lancer **avant** d'écrire des énoncés ou corrigés en base.
   premier niveau »).
 - Blocs d'espace : la distance à l'axe d'un cylindre coupé parallèlement à l'axe est écrite contre son
   trait en tirets, en haut à gauche de son bout au centre de la base (écart V110, 2026-11-28 : sous la
-  base, elle était loin du trait court ; à mi-hauteur, elle tombait sur le bord de la coupe). Restes hors chantier : voir l'en-tête
+  base, elle était loin du trait court ; à mi-hauteur, elle tombait sur le bord de la coupe). Quand
+  l'ovale de la base est trop plat (petit rayon), son bord caché passe à cette place : la cote est alors
+  renvoyée à droite du cylindre, reliée au trait par un trait fin (`Cote.sinonRenvoi`, écart E93,
+  2026-12-04). Restes hors chantier : voir l'en-tête
   du [journal archivé](../archive/wip/solides-progress.md).
 - **Boîte à moustaches**, laissés après revue (#2151, #2162) : `données:`
   tirées au hasard de taille paire → médiane au demi, refusée sur un axe de 1 en 1 pour ce tirage (le

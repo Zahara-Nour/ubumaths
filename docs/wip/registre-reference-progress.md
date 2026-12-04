@@ -6,6 +6,22 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
+_Mis à jour le 2026-12-04, après #3648 (C10b-3 : tangente et intégrale au registre)._
+
+- **État** : C10b-3 mergée (#3648) ; sections « PR C10b-3 — sonde / fait / revue / corrections ».
+  Écarts V204 à V209 inscrits.
+- **Prochaine action** : **V207** (prioritaire, choix de David) : `.tangente sin(x) en pi/4`
+  refusé (« π n'est pas pris en charge ») ; accepter un point exact (π, e, √2, ln 2), petite PR,
+  phase 0 courte. Puis C10b-4 (asymptotes ; fausse asymptote y = x − 2 de |x − 2|), C10c, C8c, C9.
+  V188 : K11b. V208 (|x| hors angle approchée), V209 (accolades du texte) : au lot mathAST.
+- **En attente de David** : rien.
+- **Pièges** : `pnpm test:client` sur tout `components/atelier` d'un coup échoue en masse en local
+  (fichier par fichier : vert) ; relancer `pr:merger` après un push lit d'abord la CI de l'ancien
+  commit.
+- **Worktree / branche** : aucun (retirés par `pr:merger`) ; en créer un pour V207.
+
+- **Bloc précédent (après #3643)** :
+
 _Mis à jour le 2026-12-04, après #3643 (C10b-2)._
 
 - **C10b-2 (#3643) mergée** : extremums de `.variations` en `points`, réponse approchée, repli,
@@ -6326,3 +6342,142 @@ constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command
   faux (pas comparé à `main`, sonde bloquée) — à vérifier, écart probable.
 - `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
   reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).
+
+## PR C10b-3 — tangente et intégrale : sonde et questions (2026-12-04, TRANCHÉES par David : « je valide », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-3`, branche `feat/registre-reference-c10b-3`.
+Sonde jetable (supprimée) : `tangentAt` / `integralUnder` du grapheur contre `f'(a)`, `f(a)` et
+`.integrate f a b` du registre, 12 tangentes et 12 intégrales.
+
+- **Tangente** : le registre donne le nombre dérivé EXACT (`f'(2) = 4cos(4)` pour sin(x²)), le
+  grapheur un flottant ; mêmes valeurs partout où les deux répondent. Aucun des deux pour
+  |x − 2| en 3 ni la partie entière en 0,5 (dérivée non calculable) ; le registre dit alors
+  « Dérivée g' sans définition : définis d'abord g » — FAUX, g est définie (écart à inscrire).
+  √x en 0, 1/x en 0 : les deux refusent (« Division par zéro » côté registre).
+- **Intégrale** : mêmes valeurs exactes (−2/3, e − 2, sin 1, 13/2, −1, 2) et même refus du
+  pôle mot pour mot. ⚠️ **Deux réponses** pour e^(−x²) sur [0 ; 1], sin(x²) sur [0 ; 3],
+  x^x sur [0,5 ; 2] : le dessin dit « aire ≈ 0,7468 » (approximation numérique de
+  `integrateDefinite`), la commande refuse « Impossible d'intégrer cette expression » (elle
+  n'autorise l'approché qu'avec `--numeric`). Partie entière sur [0 ; 2,5] : les deux refusent,
+  le grapheur avec « singularité en x ≈ 1 » (l'aire vaut 2 ; écart à inscrire).
+- Temps : 1 à 4 ms par question.
+
+### Comportements proposés (retouches et N3, déjà tranchés)
+
+- **R1** Le bouton « Variations » d'une carte répond comme `.variations` tapé : réponse
+  approchée sans tableau quand le registre répond approché ; refus du registre → son refus,
+  jamais un tableau (aujourd'hui le bouton dessine le tableau sans regarder la réponse).
+- **R2** Le repli « dérivée non calculable » se reconnaît à une classe d'erreur à part
+  (`DerivativeFailureError`), plus au texte `Cannot compute derivative`.
+- **N3-1** `.tangente f en 1` (ou `.tangente x^2 - 4x + 1 en 1`) → `y = -2x`, réduite et exacte,
+  avec le point de contact rangé ; refus du registre → pas de tangente sur le dessin.
+- **N3-2** `.intégrer f de 0 à 1` range sa valeur (exacte et approchée).
+- **N3-3** La vue Graphe et le panneau de la courbe demandent tangente et aire au registre ; le
+  panneau montre l'exacte puis l'approchée quand elles diffèrent (« f′(1,2) = −sin(1,2) ≈ −0,932 »,
+  « aire = e − 2 ≈ 0,718 ») et l'équation de la tangente. Le tracé (droite, surface hachurée),
+  la longueur d'arc et le cercle osculateur restent au grapheur (C10b-L1).
+
+### Questions
+
+- **Q-C10b3-1 — Dérivée que le registre ne sait pas calculer** (|x − 2| en 3, partie entière
+  en 0,5). (a) Repli approché, comme les extremums : pentes à gauche et à droite mesurées ;
+  égales → « Tangente approchée : y ≈ x − 2 » ; différentes → « Pas de tangente en 2 : la
+  courbe fait un angle (pente −1 à gauche, 1 à droite) ». (b) Refus « Je ne sais pas dériver
+  cette fonction ». Reco (a).
+- **Q-C10b3-2 — Tangente verticale** (√x en 0). (a) Dite : « Tangente verticale en 0 : x = 0 »,
+  pas tracée (le tracé ne sait dessiner que y = …). (b) Dite et tracée. (c) Refus comme
+  aujourd'hui. Reco (a).
+- **Q-C10b3-3 — Intégrale sans primitive connue** (e^(−x²) de 0 à 1). (a) `.intégrer` répond
+  « ≈ 0,7468 » par la même approximation que le dessin (une seule réponse). (b) Le dessin
+  refuse aussi. Reco (a).
+
+### Réponses de David (2026-12-04, « je valide ») — NE PAS reposer
+
+Q-C10b3-1 (a) repli approché, pentes à gauche et à droite (angle → pas de tangente, dit) ;
+Q-C10b3-2 (a) tangente verticale dite, pas tracée ; Q-C10b3-3 (a) `.intégrer` répond ≈ par la
+même approximation que le dessin. Écarts inscrits sur `main` : **V204** (« Dérivée g' sans
+définition » pour |x − 2|), **V205** (aire de la partie entière refusée).
+
+### PR C10b-3 — fait (2026-12-04)
+
+- **R1** Bouton « Variations » d'une carte = `.variations` tapé : réponse approchée du registre sans
+  tableau, refus sans tableau, tableau seulement quand le registre a répondu (`computeAction`).
+  Le bouton d'une fonction « sur [0 ; +∞[ » était en fait refusé par le registre (`dans [0 ; +∞[ ; x`
+  illisible : crochets déséquilibrés dans `splitVariableArgument`), le tableau le cachait ; lecture
+  corrigée (antérieur, **changé sans demande**).
+- **R2** `DerivativeFailureError` (`variations/types.ts`) au lieu du texte `Cannot compute derivative`.
+- **`.tangente`** (agent `mathast-expert`) : `mathAST/analysis/tangent.ts`, `tangent.command.ts` ;
+  `y = -2 x` exacte, réduite en m x + p ; repli par pentes à gauche et à droite (Q-C10b3-1) ;
+  tangente verticale `x = 0`, aussi pour un point de rebroussement (`x^(2/3)`, `sqrt(|x|)` en 0 :
+  **changé sans demande**) ; champs `AnswerPoint.slope`, `verticalTangent`, `approached`. La carte de
+  l'Atelier montre la réponse en LaTeX (`calcul.ts`).
+- **`.intégrer`** : sans primitive, bornes numériques, sans paramètre → `≈ 0,7468` (Q-C10b3-3) ;
+  champ `integral` ; `--numeric` sans effet. **Changé sans demande** : `1/((x-1)cos x) de 0 à 1`
+  refuse par « diverge… en x = 1 » au lieu de « Impossible d'intégrer » ; V205 (partie entière)
+  refuse maintenant par « diverge », comme le dessin.
+- **Vue Graphe et panneau** : `tangentQuestion`, `tangentAt`, `integralUnder`, `integralRefusal`
+  demandent au registre (`tangentLine`, `integralLine`, `askRegistryAnswer`) ; `integrateDefinite`
+  et l'ancien calcul de pente retirés d'`analysis.ts`. Panneau : équation (approchée au-delà de 60
+  caractères de LaTeX : cos x en 1,2), pente et aire exactes puis approchées, « tangente
+  verticale : x = 0 », refus de l'angle.
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, liens `/grapheur?a=…`, 0 erreur) : x² − 4x + 1,
+  cos x, e^(−x²), |x − 2| en 3 et en 2, √x en 0.
+- Tests : 28 + 8 (registre, Atelier), 3 (bouton), 9 (vue Graphe), 3 (`splitVariableArgument`),
+  rouges d'abord ; lot large 17 899 verts ; `check:incremental` 0 ; cliquet tenu.
+- **Vus, non touchés** : Simpson adaptatif d'`integrateDefinite` juste à ~10⁻⁴ (sin(x²) sur
+  [0 ; 3] : 0,77362 au lieu de 0,77356, l'arrondi affiché reste juste) ; valeurs figées fausses de
+  `pole-irrationnel.test.ts` (≈ 1,2037 pour ≈ 1,2054) ; fausse asymptote y = x − 2 de |x − 2|
+  toujours là (C10b-4).
+
+### PR C10b-3 — revue `code-reviewer` Opus (2026-12-04) : 1 bloquant, 3 importants, 3 mineurs — À CORRIGER
+
+Constats (sonde jetable de ~75 lignes, supprimée), tous dans `mathAST/analysis/tangent.ts` /
+`cli/commands/tangent.command.ts` ; tests rouges d'abord pour chacun :
+
+1. **Bloquant** `tangentLine` (`tangent.ts:200-202`) : ordonnée à l'origine exacte négative et non
+   numérique → double négation : `.tangente ln(x) en 2` → `y = x/2-(-(ln(2)-1))` (attendu
+   `y = x/2 + ln(2) - 1`) ; aussi `ln(x) en 0.5`, `cos(x) en 3`, `sin(x) en 5`.
+   `tidy(opposite(intercept))` ne distribue pas le moins. Visible dans l'Atelier et le panneau.
+2. **Important** pente mesurée « infinie » qui l'emporte sur une dérivée exacte finie près d'un
+   bord (`tangent.ts:150-154`, `:236`) : `sqrt(x) en 0.0000001` → « verticale » (pente ≈ 1581) ;
+   `sqrt(x-3) en 3.0000001`, `sqrt(1-x^2) en 0.9999999`. Piste : l'exacte d'abord, ou exiger les
+   deux côtés.
+3. **Important** pentes mesurées aux grandes / petites abscisses (`sideOf`) : `abs(x) en 100000000`
+   → `y ≈ x-202.6558` (bruit flottant ; attendu y = x) ; `abs(x) en 0.0000001` → « Je ne sais pas
+   calculer la pente » (attendu y = x). Pas relatif à |a|.
+4. **Important** lettre libre : `.tangente a x^2 en 1` → « la fonction n'est pas définie en 1 »
+   (faux) ; dire qu'il manque la valeur de a (comme `.intégrer`, `PARAMETER_DEPENDS`). La vue
+   Graphe lie les paramètres avant : non touchée.
+5. Mineur : `x^(1/20) en 0` → « pas continue en 0 » (racine très plate prise pour un saut ;
+   attendu verticale). Exotique : refus honnête acceptable.
+6. Mineur : `x^3 en 0.30000000000000004` → équation à 50 décimales dite exacte (ligne tapée
+   seulement ; le curseur arrondit).
+7. Mineur : tangente approchée, pente et ordonnée à l'origine arrondies chacune à 4 décimales
+   (`tangent.command.ts:186-190`) → la droite tracée (`result.ast`) ne passe plus exactement par le
+   point de contact ; une pente < 0,00005 devient 0. Tracer depuis les valeurs pleines (`value`).
+
+**Vérifié juste par la revue** : tangentes `x^2 en 1/3`, `cos x en 1.2`, `1/x en 2`, `x e^x en 1` ;
+angles `abs(x-2) en 2`, `sqrt(x^2) en 0` ; approchées `abs(x-2) en 3`, `x abs(x) en 0`, `floor(x)
+en 0.5`, `abs(sin(1000x)) en 1` ; verticales `cbrt`, `x^(2/3)`, `sqrt(1-x^2)` au bord ; `.intégrer`
+(1/√x de 0 à 1 = 2 exact, approchées, pôles, paramètres) ; `splitVariableArgument` sans régression ;
+curseur ≈ 2,7 ms par cran ; R1, R2, règles du dépôt.
+
+**Vus, antérieurs, hors PR** : `.integrate floor(x) de 0 à 3` refusé (V205) ; `.integrate
+e^(-x^2)/sqrt(x) de 0 à 1` → « diverge » alors qu'elle converge (≈ 1,49) — **écart à inscrire** ;
+avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors diff).
+
+### PR C10b-3 — corrections de la revue (2026-12-04) : faites, 2e revue Opus sans bloquant
+
+- Points 1-5 et 7 corrigés (agent `mathast-expert`, 14 tests rouges d'abord, aucun test existant
+  modifié) : `y = x/2+ln(2)-1` ; dérivée exacte finie = elle répond (√x en 0,0000001 → droite
+  exacte), seul un angle net (deux pentes mesurées en désaccord) la récuse ; pas de mesure ×
+  max(1, |a|) (|x| en 1e8 et 1e-7 → y ≈ x) ; lettre libre → `PARAMETER_DEPENDS` (« Le résultat
+  dépend de a… ») ; x^(1/20) en 0 → « Je ne sais pas calculer la pente… » (floor en 1 garde « pas
+  continue ») ; droite approchée tracée depuis les valeurs pleines. Point 6 laissé.
+- 2e revue `code-reviewer` Opus : aucun bloquant ; angles cachés cherchés (`abs(x^2-1) en 1`,
+  `sqrt((x-1)^2) en 1`, `max(x,0) en 0`…) tous refusés à juste titre ; pas de régression.
+- **Vus, non touchés** : `x^(1/3) en -8` → `y = {x(-8)^{-2/3}}/3+…` (juste, non simplifié ; hors
+  lycée, x^(1/3) seulement pour x > 0) ; accolades de `toCustom` dans le texte
+  (`{29999999sqrt(10)}/20000`) ; `abs(x)^(3/2) en 0` refusé (pente 0, refus honnête) ;
+  `abs(x) en -3` approchée au lieu d'exacte ; point écrit avec π / e / `sqrt(2)` refusé par
+  `.tangente` ; `x^3 en 0.30000000000000004` (point 6). Écart V206 inscrit (`e^(-x^2)/sqrt(x)`).

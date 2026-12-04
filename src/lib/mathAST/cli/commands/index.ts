@@ -56,6 +56,9 @@ export { IntegrateCommand } from './integrate.command';
 // Variations (monotonicity study)
 export { VariationsCommand } from './variations.command';
 
+// Tangente (PR C10b-3)
+export { TangentCommand } from './tangent.command';
+
 // =============================================================================
 // Default Registry Factory
 // =============================================================================
@@ -93,6 +96,7 @@ import { DomainCommand } from './domain.command';
 import { SolveCommand } from './solve.command';
 import { IntegrateCommand } from './integrate.command';
 import { VariationsCommand } from './variations.command';
+import { TangentCommand } from './tangent.command';
 
 /**
  * Create a command registry with all default commands registered.
@@ -174,6 +178,7 @@ export function createDefaultRegistry(): CommandRegistry {
 
 	// Variations (monotonicity study)
 	registry.register(new VariationsCommand());
+	registry.register(new TangentCommand());
 
 	// Set registry reference for help command after registration
 	helpCmd.setRegistry(registry);

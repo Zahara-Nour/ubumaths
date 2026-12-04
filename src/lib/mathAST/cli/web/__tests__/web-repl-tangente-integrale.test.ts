@@ -1,0 +1,429 @@
+/**
+ * PR C10b-3 du chantier `registre-reference` : la tangente et l'intégrale au
+ * registre, la référence que la vue Graphe interroge en tapant la même ligne
+ * qu'un élève (Q-C10b-1 (a)).
+ *
+ * - `.tangent f en a` (`.tangente`) : y = f'(a)(x − a) + f(a) réduite, EXACTE ;
+ *   point de contact et pente rangés (`points[0]`, `points[0].slope`) ;
+ *   dérivée non calculable → pentes à gauche et à droite mesurées
+ *   (Q-C10b3-1 (a)) ; tangente verticale dite, sans pente (Q-C10b3-2 (a)).
+ * - `.integrate f de a à b` : bornes numériques sans primitive connue → la
+ *   valeur approchée de `integrateDefinite` (Q-C10b3-3 (a)) ; la valeur rangée
+ *   dans `integral` (N3-2).
+ * - R2 : le repli « dérivée non calculable » se reconnaît à sa classe d'erreur.
+ *
+ * Décisions de David du 2026-12-04 (« je valide », les trois (a)).
+ */
+
+import { describe, it, expect } from 'vitest';
+import { WebReplEngine } from '../web-repl-engine';
+import type { ReplExecutionResult } from '../types';
+import { parse } from '../../core/pipeline';
+import { computeVariations } from '../../../variations/compute';
+import { DerivativeFailureError, VariationError } from '../../../variations/types';
+import { compile } from '../../../eval/compile';
+
+// =============================================================================
+// Outils
+// =============================================================================
+
+/** Les lignes dans un même moteur ; la réponse de la dernière. */
+function run(...lines: string[]): ReplExecutionResult {
+	const engine = new WebReplEngine();
+	let result: ReplExecutionResult = { success: false, output: '' };
+	for (const line of lines) result = engine.execute(line);
+	return result;
+}
+
+/** Le refus d'une ligne : son message. */
+function refusal(...lines: string[]): string | undefined {
+	const result = run(...lines);
+	expect(result.success).toBe(false);
+	return result.error?.message;
+}
+
+/** Simpson composée à 200 000 pas : l'oracle des intégrales sans primitive. */
+function simpson(fn: (x: number) => number, a: number, b: number, n = 200_000): number {
+	const h = (b - a) / n;
+	let sum = fn(a) + fn(b);
+	for (let i = 1; i < n; i++) sum += (i % 2 === 1 ? 4 : 2) * fn(a + i * h);
+	return (sum * h) / 3;
+}
+
+// =============================================================================
+// R2 — la dérivée non calculable, une classe d'erreur à part
+// =============================================================================
+
+describe('R2 — DerivativeFailureError', () => {
+	it('|x − 2| : computeVariations lève une DerivativeFailureError, même message', () => {
+		const node = parse('abs(x-2)').ast;
+		expect(node).toBeDefined();
+		if (node === undefined) return;
+		let caught: unknown = null;
+		try {
+			computeVariations(node, { variable: 'x' });
+		} catch (error) {
+			caught = error;
+		}
+		expect(caught).toBeInstanceOf(DerivativeFailureError);
+		expect(caught).toBeInstanceOf(VariationError);
+		expect(caught instanceof Error && caught.message).toBe('Cannot compute derivative');
+	});
+
+	it('.variations abs(x-2) dans ]-10 ; 10[ : toujours le repli approché', () => {
+		const result = run('.variations abs(x-2) dans ]-10 ; 10[');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBe(true);
+		expect(result.points?.map((p) => p.x.value)).toEqual([2]);
+	});
+});
+
+// =============================================================================
+// .tangent — exacte
+// =============================================================================
+
+describe('.tangent f en a — tangente exacte', () => {
+	it('f définie par .def : y = -2x, point (1 ; -2), pente -2 exacte', () => {
+		const result = run('.def f(x) = x^2-4x+1', '.tangent f en 1');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = -2 x');
+		expect(result.approached).toBeUndefined();
+		expect(result.verticalTangent).toBeUndefined();
+		expect(result.points).toHaveLength(1);
+		const [point] = result.points ?? [];
+		expect(point.id).toBe('point1');
+		expect(point.x).toMatchObject({ value: 1, exact: true, latex: '1' });
+		expect(point.y).toMatchObject({ value: -2, exact: true, latex: '-2' });
+		expect(point.slope).toMatchObject({ value: -2, exact: true, latex: '-2' });
+	});
+
+	it('l’expression tapée : la même réponse', () => {
+		const result = run('.tangent x^2-4x+1 en 1');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = -2 x');
+	});
+
+	it('.tangente (nom français) 3x² en 1 : y = 6x - 3', () => {
+		const result = run('.tangente 3x^2 en 1');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = 6 x - 3');
+		expect(result.points?.[0].slope?.value).toBe(6);
+	});
+
+	it('point fractionnaire exact : 3x² en 1/3 → y = 2x - 1/3', () => {
+		const result = run('.tangent 3x^2 en 1/3');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = 2 x - \\dfrac{1}{3}');
+		expect(result.points?.[0].x).toMatchObject({ exact: true, latex: '\\dfrac{1}{3}' });
+		expect(result.points?.[0].y).toMatchObject({ exact: true, latex: '\\dfrac{1}{3}' });
+	});
+
+	it('1/x en 2 : y = -x/4 + 1, la forme réduite m x + p (pas 1 - x/4)', () => {
+		expect(run('.tangent 1/x en 2').answer).toBe('y = -\\dfrac{x}{4} + 1');
+	});
+
+	it('sin(x²) en 2 : pente EXACTE 4cos(4), jamais un flottant', () => {
+		const result = run('.tangent sin(x^2) en 2');
+		expect(result.success).toBe(true);
+		expect(result.answer).toContain('\\cos\\left( 4 \\right)');
+		expect(result.answer).not.toContain('\\approx');
+		const slope = result.points?.[0].slope;
+		expect(slope?.exact).toBe(true);
+		expect(slope?.latex).toBe('4 \\cos\\left( 4 \\right)');
+		expect(slope?.value).toBeCloseTo(4 * Math.cos(4), 12);
+		expect(result.points?.[0].y.value).toBeCloseTo(Math.sin(4), 12);
+	});
+});
+
+describe('.tangent — refus', () => {
+	it('1/x en 0 : f non définie', () => {
+		expect(refusal('.tangent 1/x en 0')).toBe(
+			'Pas de tangente en 0 : la fonction n’est pas définie en 0.'
+		);
+	});
+
+	it('ln(x) en -1 : f non définie', () => {
+		expect(refusal('.tangent ln(x) en -1')).toBe(
+			'Pas de tangente en -1 : la fonction n’est pas définie en -1.'
+		);
+	});
+
+	it('sans « en a » : la forme attendue', () => {
+		expect(refusal('.tangent x^2')).toBe('Écris le point : .tangente x^2 en 1');
+	});
+
+	it('|x − 2| en 2 : un angle, les deux pentes dites', () => {
+		expect(refusal('.tangent abs(x-2) en 2')).toBe(
+			'Pas de tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite).'
+		);
+	});
+
+	it('partie entière en 1 : f discontinue', () => {
+		expect(refusal('.tangent floor(x) en 1')).toBe(
+			'Pas de tangente en 1 : la fonction n’est pas continue en 1.'
+		);
+	});
+});
+
+describe('.tangent — repli approché (dérivée non calculable)', () => {
+	it('|x − 2| en 3 : y ≈ x - 2, réponse approchée', () => {
+		const result = run('.tangent abs(x-2) en 3');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBe(true);
+		expect(result.answer).toBe('y \\approx x - 2');
+		const [point] = result.points ?? [];
+		expect(point.x).toMatchObject({ value: 3, exact: true });
+		expect(point.y).toMatchObject({ value: 1, exact: true });
+		expect(point.slope?.exact).toBe(false);
+		expect(point.slope?.value).toBeCloseTo(1, 6);
+	});
+
+	it('partie entière en 0,5 : y ≈ 0, pente 0', () => {
+		const result = run('.tangent floor(x) en 0.5');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBe(true);
+		expect(result.answer).toBe('y \\approx 0');
+		expect(result.points?.[0].slope?.value).toBeCloseTo(0, 6);
+	});
+
+	it('3|x − 2| en 3 : y ≈ 3x - 6 (coefficient ≠ 1)', () => {
+		const result = run('.tangent 3abs(x-2) en 3');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y \\approx 3 x - 6');
+	});
+});
+
+describe('.tangent — tangente verticale', () => {
+	it.each(['sqrt(x)', 'x^(1/3)'])('%s en 0 : x = 0, sans pente', (f) => {
+		const result = run(`.tangent ${f} en 0`);
+		expect(result.success).toBe(true);
+		expect(result.verticalTangent).toBe(true);
+		expect(result.answer).toBe('x = 0');
+		expect(result.output).toBe('Tangente verticale en 0 : x = 0');
+		const [point] = result.points ?? [];
+		expect(point.x).toMatchObject({ value: 0, exact: true });
+		expect(point.y).toMatchObject({ value: 0, exact: true });
+		expect(point.slope).toBeUndefined();
+	});
+});
+
+// =============================================================================
+// .integrate — une seule réponse avec le dessin
+// =============================================================================
+
+describe('.integrate f de a à b — approchée sans primitive connue', () => {
+	it.each([
+		['e^(-x^2)', 0, 1, '0.7468', (x: number) => Math.exp(-x * x)],
+		['sin(x^2)', 0, 3, '0.7736', (x: number) => Math.sin(x * x)],
+		['x^x', 0.5, 2, '2.4613', (x: number) => Math.pow(x, x)]
+	])('%s de %s à %s : ≈ %s', (f, a, b, shown, fn) => {
+		const result = run(`.integrate ${f} de ${a} à ${b}`);
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe(`\\approx ${shown}`);
+		expect(result.integral?.exact).toBe(false);
+		expect(result.integral?.latex).toBe(shown);
+		// Le Simpson adaptatif du moteur n'est sûr qu'à ~10⁻⁴ (sin(x²) sur [0 ; 3] :
+		// 0,77362 pour 0,77356) : l'arrondi montré, à 4 décimales, est juste
+		expect(result.integral?.value).toBeCloseTo(simpson(fn, a, b), 3);
+	});
+
+	it('sans « de … à » (ancienne écriture) : approchée aussi', () => {
+		expect(run('.integrate e^(-x^2) 0 1').answer).toBe('\\approx 0.7468');
+	});
+
+	it('bornes littérales : refus inchangé', () => {
+		expect(refusal('.integrate e^(-x^2) de 0 à a')).toBe(
+			"Impossible d'intégrer cette expression avec les techniques disponibles"
+		);
+	});
+});
+
+describe('.integrate — exacte, valeur rangée', () => {
+	it.each([
+		['x^2-1', '0', '1', '-\\dfrac{2}{3}', -2 / 3],
+		['e^x-2x', '0', '1', '\\exponentialE - 2', Math.E - 2],
+		['abs(x-2)', '0', '5', '\\dfrac{13}{2}', 13 / 2]
+	])('%s de %s à %s = %s', (f, a, b, latex, value) => {
+		const result = run(`.integrate ${f} de ${a} à ${b}`);
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe(latex);
+		expect(result.integral).toMatchObject({ exact: true, latex });
+		expect(result.integral?.value).toBeCloseTo(value, 12);
+	});
+});
+
+describe('.integrate — le refus du pôle, mot pour mot', () => {
+	it.each([
+		[
+			'(2x+1)/(x-1) de 0 à 2',
+			"L'intégrale diverge ou n'est pas définie sur [0 ; 2] : la primitive n'y est pas définie (x ≈ 1)"
+		],
+		[
+			'1/x de -1 à 1',
+			"L'intégrale diverge ou n'est pas définie sur [-1 ; 1] : la primitive n'y est pas définie (x ≈ 0)"
+		]
+	])('%s', (line, message) => {
+		expect(refusal(`.integrate ${line}`)).toBe(message);
+	});
+});
+
+// =============================================================================
+// .tangent — revue Opus de la PR (points 1 à 5 et 7)
+// =============================================================================
+
+/** La droite rangée (`result.ast`) évaluée en x. */
+function lineAt(result: ReplExecutionResult, x: number): number {
+	expect(result.ast).toBeDefined();
+	if (result.ast === undefined) return Number.NaN;
+	return compile(result.ast)({ x });
+}
+
+/** Aucune double négation écrite, ni dans le texte ni dans le LaTeX. */
+function expectNoDoubleMinus(result: ReplExecutionResult): void {
+	for (const written of [result.output, result.answer ?? '']) {
+		expect(written).not.toContain('-(-');
+		expect(written).not.toContain('+-');
+		expect(written).not.toContain('--');
+		expect(written).not.toContain('-\\left( -');
+		expect(written).not.toContain('+ -');
+		expect(written).not.toContain('- -');
+	}
+}
+
+describe('.tangent — l’ordonnée à l’origine sans double négation (revue, point 1)', () => {
+	it('ln(x) en 2 : y = x/2 + ln(2) - 1', () => {
+		const result = run('.tangente ln(x) en 2');
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y = \\dfrac{x}{2} + \\ln\\left( 2 \\right) - 1');
+		expect(result.output).toBe('Tangente en 2 : y = x/2+ln(2)-1');
+	});
+
+	it.each([
+		['ln(x)', '2', 2, Math.log, (x: number) => 1 / x],
+		['ln(x)', '0.5', 0.5, Math.log, (x: number) => 1 / x],
+		['cos(x)', '3', 3, Math.cos, (x: number) => -Math.sin(x)],
+		['sin(x)', '5', 5, Math.sin, Math.cos]
+	])('%s en %s : forme lisible, équation juste', (f, typed, a, fn, derivative) => {
+		const result = run(`.tangente ${f} en ${typed}`);
+		expect(result.success).toBe(true);
+		expect(result.approached).toBeUndefined();
+		expectNoDoubleMinus(result);
+		for (const x of [a, a + 1.5, -2]) {
+			expect(lineAt(result, x)).toBeCloseTo(fn(a) + derivative(a) * (x - a), 10);
+		}
+	});
+});
+
+describe('.tangent — la dérivée exacte finie répond, même près d’un bord (revue, point 2)', () => {
+	it.each([
+		['sqrt(x)', '0.0000001', 1e-7, Math.sqrt, (x: number) => 1 / (2 * Math.sqrt(x))],
+		[
+			'sqrt(x-3)',
+			'3.0000001',
+			3.0000001,
+			(x: number) => Math.sqrt(x - 3),
+			(x: number) => 1 / (2 * Math.sqrt(x - 3))
+		],
+		[
+			'sqrt(1-x^2)',
+			'0.9999999',
+			0.9999999,
+			(x: number) => Math.sqrt(1 - x * x),
+			(x: number) => -x / Math.sqrt(1 - x * x)
+		]
+	])('%s en %s : droite exacte, pas verticale', (f, typed, a, fn, derivative) => {
+		const result = run(`.tangente ${f} en ${typed}`);
+		expect(result.success).toBe(true);
+		expect(result.verticalTangent).toBeUndefined();
+		expect(result.approached).toBeUndefined();
+		expect(result.answer?.startsWith('y = ')).toBe(true);
+		const slope = result.points?.[0].slope;
+		expect(slope?.exact).toBe(true);
+		expect((slope?.value ?? 0) / derivative(a)).toBeCloseTo(1, 6);
+		expect(lineAt(result, a)).toBeCloseTo(fn(a), 6);
+	});
+
+	it.each([
+		['cbrt(x)', '0', 'x = 0'],
+		['x^(2/3)', '0', 'x = 0'],
+		['sqrt(1-x^2)', '1', 'x = 1'],
+		['sqrt(x)', '0', 'x = 0']
+	])('%s en %s : toujours verticale (%s)', (f, typed, answer) => {
+		const result = run(`.tangente ${f} en ${typed}`);
+		expect(result.verticalTangent).toBe(true);
+		expect(result.answer).toBe(answer);
+	});
+
+	it('sqrt(x^2) en 0 : toujours un angle', () => {
+		expect(refusal('.tangente sqrt(x^2) en 0')).toBe(
+			'Pas de tangente en 0 : la courbe fait un angle (pente -1 à gauche, 1 à droite).'
+		);
+	});
+
+	it.each([
+		['x abs(x)', '0', 'y \\approx 0'],
+		['floor(x)', '0.5', 'y \\approx 0']
+	])('%s en %s : toujours approchée (%s)', (f, typed, answer) => {
+		const result = run(`.tangente ${f} en ${typed}`);
+		expect(result.approached).toBe(true);
+		expect(result.answer).toBe(answer);
+	});
+
+	it('|sin(1000x)| en 1 : approchée, pente 1000cos(1000) au signe de sin(1000)', () => {
+		const result = run('.tangente abs(sin(1000x)) en 1');
+		expect(result.approached).toBe(true);
+		const expected = 1000 * Math.cos(1000) * Math.sign(Math.sin(1000));
+		expect((result.points?.[0].slope?.value ?? 0) / expected).toBeCloseTo(1, 4);
+	});
+});
+
+describe('.tangent — pas de mesure relatif à a (revue, point 3)', () => {
+	it.each(['100000000', '0.0000001'])('|x| en %s : y ≈ x', (typed) => {
+		const result = run(`.tangente abs(x) en ${typed}`);
+		expect(result.success).toBe(true);
+		expect(result.answer).toBe('y \\approx x');
+	});
+});
+
+describe('.tangent — une lettre libre (revue, point 4)', () => {
+	it('a x² en 1 : le refus du paramètre, comme .integrate', () => {
+		const result = run('.tangente a x^2 en 1');
+		expect(result.success).toBe(false);
+		expect(result.error?.code).toBe('PARAMETER_DEPENDS');
+		expect(result.error?.message).toBe(
+			"Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier."
+		);
+	});
+
+	it('a posé (a := 3) : la tangente se calcule, y = 6x - 3', () => {
+		expect(run('a := 3', '.tangente a x^2 en 1').answer).toBe('y = 6 x - 3');
+	});
+});
+
+describe('.tangent — pas de fausse discontinuité (revue, point 5)', () => {
+	it('x^(1/20) en 0 : refus honnête, jamais « pas continue »', () => {
+		expect(refusal('.tangente x^(1/20) en 0')).toBe(
+			'Je ne sais pas calculer la pente de la tangente en 0.'
+		);
+	});
+});
+
+describe('.tangent — la droite approchée tracée passe par le point (revue, point 7)', () => {
+	it('|x − 2| en 3 : la droite rangée vaut f(3) en 3', () => {
+		const result = run('.tangente abs(x-2) en 3');
+		expect(Math.abs(lineAt(result, 3) - 1)).toBeLessThan(1e-9);
+	});
+
+	it('|sin x| en 1 : texte arrondi, droite tracée pleine', () => {
+		const result = run('.tangente abs(sin(x)) en 1');
+		expect(result.approached).toBe(true);
+		expect(result.answer).toBe('y \\approx 0.5403 x + 0.3012');
+		expect(Math.abs(lineAt(result, 1) - Math.sin(1))).toBeLessThan(1e-9);
+		expect(Math.abs(lineAt(result, 2) - Math.sin(1) - Math.cos(1))).toBeLessThan(1e-6);
+	});
+
+	it('0,00001|x − 2| en 3 : une pente minuscule n’est pas tracée nulle', () => {
+		const result = run('.tangente 0.00001abs(x-2) en 3');
+		expect(Math.abs(lineAt(result, 4) - 2e-5)).toBeLessThan(1e-10);
+	});
+});

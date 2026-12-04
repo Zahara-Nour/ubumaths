@@ -24,6 +24,7 @@ import { readTyped, readTypedPart, writeTyped } from '../core/door';
 import { remarkableValuesInTrigonometry } from '../core/angle-radians';
 import { inAngleUnit, type AngleUnit } from '../core/angle-unit';
 import type {
+	AnswerCoordinate,
 	AnswerPoint,
 	AnswerQuantity,
 	FrequencyRowQuantities,
@@ -2089,6 +2090,8 @@ export class WebReplEngine {
 			quantities?: readonly AnswerQuantity[];
 			points?: readonly AnswerPoint[];
 			approached?: true;
+			verticalTangent?: true;
+			integral?: AnswerCoordinate;
 		},
 		ast?: MathNode
 	): ReplExecutionResult {
@@ -2125,7 +2128,9 @@ export class WebReplEngine {
 			...(cmdResult.steps !== undefined && { steps: cmdResult.steps }),
 			...(cmdResult.quantities !== undefined && { quantities: cmdResult.quantities }),
 			...(cmdResult.points !== undefined && { points: cmdResult.points }),
-			...(cmdResult.approached === true && { approached: true as const })
+			...(cmdResult.approached === true && { approached: true as const }),
+			...(cmdResult.verticalTangent === true && { verticalTangent: true as const }),
+			...(cmdResult.integral !== undefined && { integral: cmdResult.integral })
 		};
 	}
 

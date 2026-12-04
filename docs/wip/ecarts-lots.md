@@ -1,7 +1,7 @@
 ---
 title: Écarts ouverts — la seule liste de travail
 date: 2026-12-04
-status: 2 lots en cours (ecran-blocs, questions-correction)
+status: 1 lot en cours (questions-correction)
 ---
 
 # Écarts ouverts : la seule liste de travail
@@ -57,7 +57,7 @@ Ordre de prise : de haut en bas. « Pris par » : vide = libre ; `ecarts-<lot> (
 | `a-clore`                | V165, V166, V189, V190                                         | fait (sans PR, 2026-12-04)               | V166, V189, V190 clos au registre (corrigés par #3600 et #3635, vérifiés à la sonde). V165 confié à `registre-reference` (C9).                                                    |
 | `lois-2`                 | V202                                                           | fait (#3646, 2026-12-04)                 | Atelier : `X = 5` après une loi sur `X` accepté sans rien dire (suite de #3642).                                                                                                  |
 | `variations`             | V200, V201                                                     |                                          | `.variations` (minimum global sur une borne, `x^x`). Code de `.variations` que modifie `registre-reference` (C10b) : **attend la fin de C10b**.                                   |
-| `ecran-blocs`            | E93, E94, E99, D40                                             | ecarts-ecran-blocs (2026-12-04)          | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
+| `ecran-blocs`            | E93, E94, E99, D40                                             | fait (#3649, 2026-12-04)                 | Blocs à l'écran (solide, schéma en barres) ; D40 tranché le 2026-11-24 : accepter `-2,5` quand il y a aussi un point-virgule.                                                     |
 | `questions-correction`   | E95, V137, L87, V156                                           | ecarts-questions-correction (2026-12-04) | Correction des réponses des modèles. V156 passe par mathAST (forme factorisée) : pas en même temps qu'un lot mathAST.                                                             |
 | `atelier-suites`         | V161, V167, V176, V177                                         |                                          | Cartes de suites. Code de l'Atelier que modifie `registre-reference` : lire son « Reprendre ici » avant.                                                                          |
 | `atelier-saisie`         | V136, V179, V180, V181, V182, V183, V184, V185, V186, E96, E97 |                                          | Ce que l'élève tape dans l'Atelier (cartes « sur », morceaux, listes, `.stats`, points, angles, dénombrement). V182 : phrase tranchée le 2026-12-03. Même remarque que ci-dessus. |
