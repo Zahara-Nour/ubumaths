@@ -44,6 +44,9 @@ export const COPIE: readonly string[] = [
 	'worksheet_versions',
 	'worksheet_sections',
 	'worksheet_exercises',
+	// Déclinaisons d'une fiche et lignes exclues (ADR 0050)
+	'worksheet_tracks',
+	'worksheet_exercise_track_exclusions',
 	'worksheet_templates',
 	'worksheet_styles',
 	'worksheet_classifications',
