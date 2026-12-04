@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V201 · L143 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V203 · L143 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -438,3 +438,5 @@ Derniers numéros : V201 · L143 · M60 · C44 · D46 · T38 · E99
 - V199 · bug visible · mathAST (équivalence) · deux écritures d'un même nombre avec une racine n-ième (n ≥ 3) d'une fraction ne sont pas jugées équivalentes : areEquivalent répond faux pour ∛(1/2) ≡ 1/∛2, ∛(1/2) ≡ 2^(-1/3), 1/∛2 ≡ ∛4/2, (1/2)^(4/3) ≡ 2^(-4/3), 5^(-1/3) ≡ ∛25/5, ∜(1/5) ≡ 1/∜5 (la racine carrée passe : √(1/2) ≡ 1/√2) ; une réponse d'élève écrite autrement que l'attendue serait comptée fausse ; antérieur à C10b-2, qui a rendu justes ∛(1/2) ≡ ∛4/2 et ∜(1/5) ≡ ∜125/5 (sonde du 2026-12-04, registre-reference) · preuve : à la main · à faire
 - V200 · bug visible · registre (.variations) · « .variations x^3-3x dans [-2 ; 3] » ne dit pas f(-2) = -2 minimum global, alors qu'il vaut f(1) = -2 (minimum global atteint deux fois, dont une borne fermée) ; seul f(1) est rangé global (antérieur à C10b-2, visible dans ses points ; revue de C10b-2, registre-reference, 2026-12-04) · preuve : à la main · à faire
 - V201 · bug visible · registre (.variations) · « .variations x^x » : f'(x) = 0 n'est pas résolue (x^x(ln x + 1) = 0, attendu x = 1/e) ; l'étude garde dérivée et limites, sans extremum, et demande un intervalle pour des extremums approchés (vu en C10b-2, registre-reference, 2026-12-04) · preuve : à la main · à faire
+- V202 · bug visible · Atelier (lois) · « X = 5 » tapé après « .binomiale X 10 0,3 » est accepté sans rien dire, alors que la loi tapée sur une valeur déjà définie est refusée depuis #3642 (vu à la sonde du lot lois, 2026-12-04, pas de cas réel) · preuve : à la main · à faire
+- V203 · bug visible · pnpm math (lois) · « pnpm math » accepte une loi sur un nom déjà pris (« L = 1;2;3 » puis « .binomiale L 10 0,3 »), que l'Atelier refuse depuis #3642 (vu à la sonde du lot lois, 2026-12-04, pas de cas réel) · preuve : à la main · à faire
