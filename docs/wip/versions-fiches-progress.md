@@ -598,3 +598,27 @@ Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé
   dans chaque route (4 ou 5 routes, sans migration). Si migration : le « point 3 (ancien membre) »
   validé pour la prochaine migration doit y entrer, mais son correctif n'est pas écrit dans le
   journal → à redemander.
+- **Q29 tranchée** (David, 2026-12-04, « je te suis ») : garde en base (VF013). Point 3 (ancien
+  membre) : sans réponse, **non tranché**, laissé de côté (rien ne change pour lui).
+- Migration `20261204155155_declinaisons_fiche_tete` (VF013) : déclencheurs différés (fin de
+  transaction) sur exclusion ajoutée, ligne ajoutée / déplacée / supprimée, section déplacée /
+  supprimée ; filtre `anon`/`authenticated` dans le `WHEN` de chaque déclencheur. Piège trouvé par
+  `versions-exercices.test.ts` : sans ce `WHEN`, un événement différé en attente faisait échouer
+  une migration qui écrit une ligne puis modifie la table (« pending trigger events »). Test
+  `versions-fiche-declinaisons-tete.test.ts` (14) ; preuve rouge (rollback joué dans la pile de
+  test) : les 6 gestes refusés passent sans la migration. Chaînes de reprise 2a, 1b, socle : son
+  rollback en premier, rejouée en dernier.
+- Routes : `api/worksheets/[id]/tracks` (GET, POST), `tracks/[trackId]` (PATCH, DELETE),
+  `exercises/[exerciseId]/tracks` (PUT) ; module `server/worksheets/worksheet-tracks.ts` (refus
+  lisibles) ; VF013 → 409 dans les réordonnancements, la modification et la suppression d'un
+  exercice ou d'une section. Limite connue : supprimer une section sort ses exercices un par un ;
+  un refus VF013 au 2e laisse le 1er hors section (état valide). Test
+  `versions-fiche-declinaisons-editeur.test.ts` (12, auteur connecté).
+- Écran : carte « Déclinaisons » (`WorksheetTracksCard`), pastille et cases (`LineTracksControl`),
+  numéros de la base dans la liste (`editorLineLabel` : la principale, sinon la première
+  déclinaison qui contient l'exercice — choix de Claude, non posé à David), menu « Déclinaison à
+  imprimer » de l'onglet PDF (Principale par défaut). Module pur `worksheets/worksheet-tracks.ts`
+  (7 tests). Vu à l'écran (`pnpm voir --compte prof`, fiche d'essai locale) : carte, numéros
+  1, 2, 2+, 3, pastilles. Gestes joués par `e2e/verifs/declinaisons-fiche.spec.ts` (vert, Chrome) :
+  ajouter une déclinaison, réserver un exercice par ses cases (« 2+ »), refus du « + » en tête avec
+  son message, menu « Déclinaison à imprimer ».
