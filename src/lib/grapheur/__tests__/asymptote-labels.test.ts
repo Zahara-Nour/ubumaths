@@ -231,6 +231,22 @@ describe('abscisse d’une asymptote verticale : constante reconnue, virgule dé
 		return { latex: label.latex, text: label.text };
 	}
 
+	it('l’écriture exacte du registre l’emporte (C10b-4) : x = √2', () => {
+		const [label] = placeAsymptoteLabels(
+			analysisOf({
+				verticalAsymptotes: [
+					{ x: Math.SQRT2, functionId: 'f', behavior: 'both', exactLatex: 'x = \\sqrt{2}' }
+				]
+			}),
+			transformer,
+			SIZE
+		);
+		expect({ latex: label.latex, text: label.text }).toEqual({
+			latex: 'x = \\sqrt{2}',
+			text: 'x = √2'
+		});
+	});
+
 	it('x = e', () => {
 		expect(verticalLabel(Math.E)).toEqual({ latex: 'x = e', text: 'x = e' });
 	});

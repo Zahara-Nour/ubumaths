@@ -505,7 +505,8 @@ export type KeywordCommand =
 	| 'taylor'
 	| 'variations'
 	| 'domain'
-	| 'tangent';
+	| 'tangent'
+	| 'asymptotes';
 
 /** Un mot-clé, écrit sans accent (`à` se lit `a`). */
 type Keyword = 'pour' | 'de' | 'en' | 'ordre' | 'dans' | 'et';
@@ -520,7 +521,8 @@ const COMMAND_KEYWORDS: Readonly<Record<KeywordCommand, readonly Keyword[]>> = {
 	taylor: ['ordre', 'en', 'pour'],
 	variations: ['pour', 'dans'],
 	domain: ['pour'],
-	tangent: ['en', 'pour']
+	tangent: ['en', 'pour'],
+	asymptotes: ['pour', 'dans']
 };
 
 /** Le nom français d'une commande, pour les exemples des messages. */
@@ -533,7 +535,8 @@ const COMMAND_LABELS: Readonly<Record<KeywordCommand, string>> = {
 	taylor: '.taylor',
 	variations: '.variations',
 	domain: '.domaine',
-	tangent: '.tangente'
+	tangent: '.tangente',
+	asymptotes: '.asymptotes'
 };
 
 /** `x=3`, `x = 3`, `x_1=2` : une affectation de `.évaluer`. */

@@ -275,6 +275,8 @@ export interface VerticalAsymptote {
 	readonly x: number;
 	readonly functionId: string;
 	readonly behavior: 'positive' | 'negative' | 'both';
+	/** Forme exacte du libellé, donnée par le registre : `x = \dfrac{\pi}{2}`, pas `x = 1,571`. */
+	readonly exactLatex?: string;
 }
 
 export interface HorizontalAsymptote {
