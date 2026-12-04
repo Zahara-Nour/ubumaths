@@ -299,6 +299,10 @@ function choiceBlockErrors(block: MarkedChoiceBlock, caseIndex: number): string[
 	if (findTrigCirclesToPlace(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('trig')}`);
 	}
+	// Horloge à régler en option : l'élève ne verrait pas de geste (L87)
+	if (findHorlogesToPlace(block.body.join('\n')).length > 0) {
+		errors.push(`${prefix} ${buildNestedMessage('horloge')}`);
+	}
 	if (findTortuesToProgram(block.body.join('\n')).length > 0) {
 		errors.push(`${prefix} ${buildNestedMessage('tortue')}`);
 	}
