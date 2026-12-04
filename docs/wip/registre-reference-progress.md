@@ -6,16 +6,13 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, phase 0 de C10b-3 posée (À TRANCHER par David)._
+_Mis à jour le 2026-12-04, phase 0 de C10b-3 tranchée._
 
 - **C10b-3 en cours** : sonde faite, phase 0 écrite (section « PR C10b-3 — tangente et
   intégrale : sonde et questions ») ; **aucun code**.
-- **En attente de David** : Q-C10b3-1 (dérivée non calculable : repli approché), Q-C10b3-2
-  (tangente verticale : dite, pas tracée), Q-C10b3-3 (intégrale sans primitive : ≈ par
-  `.intégrer`, comme le dessin). Recos : (a) partout.
-- **Prochaine action** : après réponse, tests rouges (R1, R2, N3), puis code. Puis C10b-4
-  (asymptotes), C10c, C8c, C9. V188 : K11b. Écarts à inscrire : « Dérivée g' sans définition »
-  pour |x − 2| ; aire de la partie entière refusée (« singularité en x ≈ 1 »).
+- **Tranché le 2026-12-04 (« je valide », trois (a)) — NE PAS reposer.** En attente de David : rien.
+- **Prochaine action** : tests rouges (R1, R2, N3), puis code. Puis C10b-4
+  (asymptotes), C10c, C8c, C9. V188 : K11b. Écarts V204, V205 inscrits.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c10b-3`, `feat/registre-reference-c10b-3`.
 
 - **Bloc précédent (après #3643)** :
@@ -6341,7 +6338,7 @@ constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command
 - `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
   reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).
 
-## PR C10b-3 — tangente et intégrale : sonde et questions (2026-12-04, À TRANCHER par David)
+## PR C10b-3 — tangente et intégrale : sonde et questions (2026-12-04, TRANCHÉES par David : « je valide », les trois (a))
 
 Worktree `ubumaths-wt-registre-reference-c10b-3`, branche `feat/registre-reference-c10b-3`.
 Sonde jetable (supprimée) : `tangentAt` / `integralUnder` du grapheur contre `f'(a)`, `f(a)` et
@@ -6388,3 +6385,10 @@ Sonde jetable (supprimée) : `tangentAt` / `integralUnder` du grapheur contre `f
 - **Q-C10b3-3 — Intégrale sans primitive connue** (e^(−x²) de 0 à 1). (a) `.intégrer` répond
   « ≈ 0,7468 » par la même approximation que le dessin (une seule réponse). (b) Le dessin
   refuse aussi. Reco (a).
+
+### Réponses de David (2026-12-04, « je valide ») — NE PAS reposer
+
+Q-C10b3-1 (a) repli approché, pentes à gauche et à droite (angle → pas de tangente, dit) ;
+Q-C10b3-2 (a) tangente verticale dite, pas tracée ; Q-C10b3-3 (a) `.intégrer` répond ≈ par la
+même approximation que le dessin. Écarts inscrits sur `main` : **V204** (« Dérivée g' sans
+définition » pour |x − 2|), **V205** (aire de la partie entière refusée).
