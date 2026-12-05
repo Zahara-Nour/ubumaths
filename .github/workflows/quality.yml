@@ -527,7 +527,7 @@ jobs:
           # Pas de `--with-deps` : les dépendances système sont dans l'image. Versions
           # égales → rien à faire ; sinon, seul le navigateur est téléchargé (CDN de
           # Playwright), sans `apt-get`. Une montée de `playwright` par Dependabot
-          # (groupe minor-and-patch, fusionné seul) reste donc verte.
+          # (groupe dev-minor-and-patch, fusionné seul) reste donc verte.
           installee="$(node -p "require('playwright/package.json').version")"
           image="$(grep -o 'mcr.microsoft.com/playwright:v[0-9.]*' .github/workflows/quality.yml | head -1 | sed 's/.*:v//')"
           if [ "$installee" != "$image" ]; then

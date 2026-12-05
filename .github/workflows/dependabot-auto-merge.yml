@@ -1,12 +1,16 @@
 name: Dependabot auto-merge
 
-# Active l'auto-merge des montées patch et mineures de Dependabot, une fois les
-# checks requis passés. Les majeures restent à relire.
+# Active l'auto-merge des montées patch et mineures de Dependabot (montées de
+# version comme mises à jour de sécurité), une fois les checks requis passés.
+# Les majeures restent à relire.
 #
-# `pull_request_target` : le run reçoit un jeton en ÉCRITURE (une PR de
-# Dependabot n'a sinon qu'un jeton en lecture, qui ne peut pas activer
-# l'auto-merge). Ce workflow ne récupère ni n'exécute jamais le code de la PR :
-# il n'appelle que l'API GitHub.
+# `pull_request` (pas `pull_request_target`) : depuis le 2026-12-02, GitHub
+# bloque par défaut `pull_request_target` sur les dépôts publics (toutes les
+# exécutions finissaient en `startup_failure`, chantier `failles-auto`). Sur
+# une PR ouverte par Dependabot, `pull_request` reçoit le jeton demandé par
+# `permissions` ci-dessous ; sur une PR d'un fork, le jeton reste en lecture
+# seule quoi qu'on demande. Ce workflow ne récupère ni n'exécute jamais le code
+# de la PR : il n'appelle que l'API GitHub.
 #
 # Durci le 2026-10-11 (audit), parce que ce jeton peut écrire dans le dépôt :
 # - condition sur l'AUTEUR de la PR et sur son dépôt d'origine, pas sur
@@ -18,7 +22,7 @@ name: Dependabot auto-merge
 #   de version en fin de ligne) ;
 # - `--merge` : la règle du dépôt est le merge commit, pas le squash.
 
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write

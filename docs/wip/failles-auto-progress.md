@@ -2,12 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 écrite._
+_Mis à jour le 2026-12-05, PR 1 (B + C) ouverte._
 
-- **État** : relevé fait, phase 0 écrite, rien codé · **Prochaine action** : validation de la phase 0 par David
-  (§ Questions), puis tests d'abord · **En attente de David** : les 4 questions de la phase 0 · **Pièges en
-  cours** : le workflow d'auto-merge de Dependabot échoue au démarrage depuis le 2026-12-02 (cause inconnue) ·
-  **Worktree / branche** : `ubumaths-wt-failles-auto`, `ci/failles-auto`.
+- **État** : phase 0 : David « je te suis » aux 4 recommandations ; cause de la panne trouvée (GitHub bloque
+  `pull_request_target` sur les dépôts publics depuis le 2026-12-02) ; PR 1 = B (workflow en `pull_request`) +
+  C (groupes appli / dev) · **Prochaine action** : PR 1 mergée → fermer #3591 → A + D (PR 2) selon la réponse
+  à la question 5 · **En attente de David** : question 5 (où tourne la tâche du lundi) · **Pièges en cours** :
+  une PR ouverte par le `GITHUB_TOKEN` ne déclenche pas la CI · **Worktree / branche** :
+  `ubumaths-wt-failles-auto`, `ci/failles-auto`.
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
@@ -66,3 +68,37 @@ Rien ne part en prod sans `pnpm deploy:prod` : un merge ne déploie rien.
    Recommandation : **oui**, même PR (GitHub les compte dans ses 23 alertes).
 3. **Fréquence** : chaque lundi ? Recommandation : **oui** (Dependabot reste mensuel pour les montées ordinaires).
 4. **#3591** : la fermer pour qu'elle revienne coupée en deux (C) ? Recommandation : **oui**.
+
+## Réponse de David (2026-12-05)
+
+« je te suis », en réponse aux 4 recommandations : (1) un plancher qui force une majeure ouvre la PR sans
+merge automatique ; (2) les outils de dev sont corrigés aussi, même PR ; (3) chaque lundi ; (4) #3591 fermée
+pour revenir coupée en deux.
+
+## Cause de la panne de l'auto-merge (B)
+
+Depuis le 2026-12-02 ~22 h 50 UTC, GitHub bloque par défaut le déclencheur `pull_request_target` sur les dépôts
+publics, sauf règle « Actions policy » qui l'autorise (exécution sans job, `startup_failure`, « workflow file
+issue ») ; dépôts touchés signalés par dizaines (issues GitHub du 2 au 3 décembre). Rien n'a changé dans le
+dépôt entre le dernier `skipped` (22 h 39) et le premier échec (22 h 52) ; seul `dependabot-auto-merge.yml`
+utilise ce déclencheur.
+
+Correctif choisi : `on: pull_request` (exemple de la doc GitHub « Automating Dependabot with GitHub Actions ») :
+sur une PR de Dependabot, le jeton prend les droits de `permissions` ; sur une PR de fork, il reste en lecture.
+Écarté : autoriser `pull_request_target` dans les réglages (réglage de sécurité, et moins sûr). Les mises à jour
+de sécurité de Dependabot ont le même `update-type` (`version-update:semver-*`) : elles passent par la même règle.
+
+C : `dependabot.yml`, groupes `appli-minor-and-patch` (`dependency-type: production`) et `dev-minor-and-patch`.
+
+## Question 5 (A, posée le 2026-12-05)
+
+Une PR ouverte par le jeton de GitHub Actions (`GITHUB_TOKEN`) **ne déclenche pas la CI** (règle de GitHub) :
+elle ne pourrait jamais passer au vert. Deux façons :
+
+- (a) **GitHub Actions + un jeton à toi** (jeton personnel à droits fins, ou application GitHub), rangé en secret
+  du dépôt par toi : la tâche tourne même Mac éteint ; un secret de plus qui peut écrire dans le dépôt.
+- (b) **Le Mac mini, dans la tâche de nuit du lundi** (`pnpm nuit`, déjà lancée chaque nuit à 2 h) : le script
+  ouvre la PR avec ton compte `gh`, comme les autres sessions ; aucun secret neuf ; ne tourne que si le Mac est
+  allumé.
+
+Recommandation : (b).
