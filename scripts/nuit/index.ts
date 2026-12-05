@@ -72,6 +72,9 @@ import {
 	installedVersions,
 	isMonday,
 	majorBumps,
+	lockMajorBumps,
+	lockMajors,
+	auditFixFailed,
 	overrideChanges,
 	parseAudit,
 	parseFaillesPr,
@@ -640,7 +643,8 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 
 /** Remet le worktree sur `REF`, propre, sans la branche des failles. Rend la cause d'un échec, ou `null`. */
 async function resetWorktree(worktree: string, branch: string | null): Promise<string | null> {
-	await run('git', ['checkout', '--quiet', '--', '.'], worktree, { minutes: 2 });
+	// Worktree dédié : `reset --hard` désindexe aussi (un `git add` suivi d'un commit refusé).
+	await run('git', ['reset', '--quiet', '--hard'], worktree, { minutes: 2 });
 	const back = await run('git', ['checkout', '--quiet', '--detach', REF], worktree, { minutes: 5 });
 	if (back.status !== 0) return `retour sur ${REF} : ${cause(back)}`;
 	if (branch !== null) await run('git', ['branch', '-D', branch], worktree, { minutes: 1 });
@@ -688,6 +692,8 @@ async function proposeFailles(
 	trial: boolean
 ): Promise<Pick<FaillesData, 'opened' | 'preview'>> {
 	const workspace = join(worktree, 'pnpm-workspace.yaml');
+	const lockFile = join(worktree, 'pnpm-lock.yaml');
+	const lockBefore = lockMajors(readFileSync(lockFile, 'utf8'));
 	const before = parseOverrides(readFileSync(workspace, 'utf8'));
 	const found = await readAudit(worktree);
 
@@ -696,6 +702,9 @@ async function proposeFailles(
 	});
 	if (fix.status === null || fix.status === 127) throw new Error(`audit --fix : ${cause(fix)}`);
 	const status = await mustRun('git status', 'git', ['status', '--porcelain'], worktree, 1);
+	if (auditFixFailed(fix.status, status.output.trim() === '', found)) {
+		throw new Error(`audit --fix a échoué sans rien changer : ${cause(fix)}`);
+	}
 	if (status.output.trim() === '') return trial ? { preview: [] } : {};
 
 	const after = parseOverrides(readFileSync(workspace, 'utf8'));
@@ -709,7 +718,12 @@ async function proposeFailles(
 		worktree,
 		FAILLES_MINUTES
 	);
-	const review = majorBumps(before, after, installedVersions(found));
+	const review = [
+		...new Set([
+			...majorBumps(before, after, installedVersions(found)),
+			...lockMajorBumps(lockBefore, lockMajors(readFileSync(lockFile, 'utf8')))
+		])
+	];
 	// Les failles corrigées : celles d'avant qui ne sont plus là ; audit illisible : toutes.
 	let fixed = found;
 	try {
@@ -726,8 +740,8 @@ async function proposeFailles(
 	await mustRun('git add', 'git', ['add', ...files], worktree, 1);
 	await mustRun('git commit', 'git', ['commit', '-m', title, '--', ...files], worktree, 10);
 	await mustRun('git push', 'git', ['push', '-u', 'origin', branch], worktree, 15);
-	const created = await mustRun(
-		'gh pr create',
+	// `gh pr create` refusé après le push : la branche distante ne reste pas orpheline.
+	const created = await run(
 		'gh',
 		[
 			'pr',
@@ -742,8 +756,12 @@ async function proposeFailles(
 			faillesPrBody(fixed, changes, review)
 		],
 		worktree,
-		5
+		{ minutes: 5 }
 	);
+	if (created.status !== 0) {
+		await run('git', ['push', 'origin', '--delete', branch], worktree, { minutes: 5 });
+		throw new Error(`gh pr create : ${cause(created)}`);
+	}
 	const url = lastLines(created.output, 1);
 	const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
 	if (!Number.isInteger(number)) throw new Error(`gh pr create : adresse de PR illisible (${url})`);
@@ -772,6 +790,7 @@ async function faillesStep(
 	date: string
 ): Promise<Step<FaillesData>> {
 	let branch: string | null = null;
+	let result: Step<FaillesData>;
 	try {
 		const repo = await mustRun(
 			'gh repo view',
@@ -819,15 +838,16 @@ async function faillesStep(
 			branch = `${FAILLES_BRANCH}${date}`;
 			Object.assign(data, await proposeFailles(worktree, date, trial));
 		}
-		return { ok: true, data };
+		result = { ok: true, data };
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
-		return { ok: false, failure: detail };
-	} finally {
-		// Un worktree sale bloquerait toutes les nuits suivantes : retour sur REF quoi qu'il arrive.
-		const left = await resetWorktree(worktree, branch);
-		if (left !== null) console.error(`failles : ${left}`);
+		result = { ok: false, failure: detail };
 	}
+	// Un worktree sale bloquerait toutes les nuits suivantes : retour sur REF quoi qu'il arrive,
+	// et s'il reste sale, l'étape est en panne (notifiée).
+	const left = await resetWorktree(worktree, branch);
+	if (left === null) return result;
+	return { ok: false, failure: result.ok ? left : `${left} (avant : ${result.failure})` };
 }
 
 // ============================================================================

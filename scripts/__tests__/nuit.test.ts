@@ -53,6 +53,9 @@ import {
 	installedVersions,
 	isMonday,
 	majorBumps,
+	lockMajors,
+	lockMajorBumps,
+	auditFixFailed,
 	parseAudit,
 	parseFaillesPr,
 	parseOverrides,
@@ -871,10 +874,75 @@ describe('failles : la 4e étape de la nuit', () => {
 		it('clé neuve, version installée inconnue : à relire', () => {
 			expect(majorBumps({}, { 'cookie@<0.7.0': '>=0.7.0' }, {})).toEqual(['cookie ? → 0']);
 		});
+		it('valeur sans numéro (workspace:*, latest) : à relire', () => {
+			expect(majorBumps({}, { foo: 'workspace:*' }, { foo: ['1.0.0'] })).toEqual(['foo 1 → ?']);
+			expect(majorBumps({ foo: '1.0.0' }, { foo: 'latest' }, {})).toEqual(['foo 1 → ?']);
+		});
 		it('clé avec portée et sélecteur : le nom du paquet seul', () => {
 			expect(majorBumps({}, { '@scope/pkg@2': '>=3.0.0' }, { '@scope/pkg': ['2.1.0'] })).toEqual([
 				'@scope/pkg 2 → 3'
 			]);
+		});
+	});
+
+	describe('majeures résolues dans pnpm-lock.yaml', () => {
+		const lock = (versions: string[]): string =>
+			[
+				"lockfileVersion: '9.0'",
+				'',
+				'importers:',
+				'  .:',
+				'    dependencies:',
+				'      tar:',
+				'        version: 7.5.22',
+				'',
+				'packages:',
+				'',
+				...versions.flatMap((v) => [`  ${v}:`, '    resolution: {integrity: x}', '']),
+				'snapshots:',
+				'',
+				'  tar@7.5.22:',
+				'    dependencies: {}'
+			].join('\n');
+
+		it('relève les majeures de chaque paquet, 0.x compté par mineure, portée comprise', () => {
+			const majors = lockMajors(
+				lock(['tar@7.5.22', "'@scope/pkg@2.1.0'", 'cookie@0.6.0', 'cookie@0.7.1', 'tar@6.2.1'])
+			);
+			expect(majors).toEqual({
+				tar: ['6', '7'],
+				'@scope/pkg': ['2'],
+				cookie: ['0.6', '0.7']
+			});
+		});
+		it('une majeure apparue pour un paquet déjà là : à relire', () => {
+			const before = lockMajors(lock(['tar@7.5.22', 'esbuild@0.27.0', 'a@1.0.0']));
+			const after = lockMajors(lock(['tar@8.0.2', 'esbuild@0.28.1', 'a@1.2.0', 'neuf@3.0.0']));
+			expect(lockMajorBumps(before, after)).toEqual(['tar 7 → 8', 'esbuild 0.27 → 0.28']);
+		});
+		it('même majeure, paquet neuf ou disparu : rien', () => {
+			const before = lockMajors(lock(['tar@7.5.22', 'b@1.0.0']));
+			const after = lockMajors(lock(['tar@7.5.24', 'neuf@3.0.0']));
+			expect(lockMajorBumps(before, after)).toEqual([]);
+		});
+	});
+
+	describe('pnpm audit --fix sans effet', () => {
+		const fixable = parseAudit(auditJson) ?? [];
+		it('échec, worktree propre, faille corrigeable : erreur', () => {
+			expect(auditFixFailed(1, true, fixable)).toBe(true);
+		});
+		it('succès, ou rien modifié sans faille corrigeable, ou worktree modifié : pas une erreur', () => {
+			expect(auditFixFailed(0, true, fixable)).toBe(false);
+			expect(auditFixFailed(1, false, fixable)).toBe(false);
+			expect(auditFixFailed(1, true, [])).toBe(false);
+			expect(
+				auditFixFailed(
+					1,
+					true,
+					fixable.map((a) => ({ ...a, patched: '' }))
+				)
+			).toBe(false);
 		});
 	});
 

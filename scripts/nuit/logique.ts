@@ -929,7 +929,6 @@ export function majorBumps(
 	for (const [key, value] of Object.entries(after)) {
 		if (before[key] === value) continue;
 		const next = majorOf(value);
-		if (next === null) continue;
 		const name = overridePackage(key);
 		let previous: number | null;
 		if (before[key] !== undefined) {
@@ -937,6 +936,11 @@ export function majorBumps(
 		} else {
 			const majors = (installed[name] ?? []).flatMap((v) => majorOf(v) ?? []);
 			previous = majors.length === 0 ? null : Math.min(...majors);
+		}
+		// Ni numéro ni version (`workspace:*`, `latest`) : on ne sait pas où ça mène, à relire.
+		if (next === null) {
+			bumps.push(`${name} ${previous ?? '?'} → ?`);
+			continue;
 		}
 		if (previous === null || next > previous) bumps.push(`${name} ${previous ?? '?'} → ${next}`);
 	}
@@ -972,4 +976,60 @@ export function faillesPrBody(fixed: Advisory[], changes: string[], review: stri
 	lines.push('', 'PR ouverte par la tâche de nuit (`pnpm nuit`, le lundi).', '');
 	lines.push('Doc-inchangée: planchers de sécurité, aucun comportement décrit ne change');
 	return lines.join('\n');
+}
+
+/** La majeure d'une version résolue ; `0.x` compte la mineure (`0.28.1` → `0.28`). */
+function resolvedMajor(version: string): string {
+	const [major = '', minor = ''] = version.split('.');
+	return major === '0' ? `0.${minor}` : major;
+}
+
+/**
+ * Les majeures résolues de chaque paquet dans pnpm-lock.yaml (clés `nom@version` de la section
+ * `packages:`, sans les suffixes de pairs), triées. Seconde garde de `majorBumps` : un plancher
+ * `>=` peut résoudre vers une majeure plus haute sans que sa valeur le dise.
+ */
+export function lockMajors(lock: string): Record<string, string[]> {
+	const found: Record<string, Set<string>> = {};
+	let inside = false;
+	for (const line of lock.split('\n')) {
+		if (/^\S/.test(line)) inside = line === 'packages:';
+		if (!inside) continue;
+		const key = /^ {2}'?(@?[^@'\s]+)@([^'(:\s]+)/.exec(line);
+		if (key === null) continue;
+		(found[key[1]] ??= new Set()).add(resolvedMajor(key[2]));
+	}
+	return Object.fromEntries(
+		Object.entries(found).map(([name, majors]) => [
+			name,
+			[...majors].sort((a, b) => Number(a.split('.').join('')) - Number(b.split('.').join('')))
+		])
+	);
+}
+
+/** Les paquets déjà là dont une majeure résolue est apparue : `tar 7 → 8`. */
+export function lockMajorBumps(
+	before: Record<string, string[]>,
+	after: Record<string, string[]>
+): string[] {
+	const bumps: string[] = [];
+	for (const [name, majors] of Object.entries(after)) {
+		const known = before[name];
+		if (known === undefined) continue;
+		const added = majors.filter((m) => !known.includes(m));
+		if (added.length > 0) bumps.push(`${name} ${known.join('/')} → ${added.join('/')}`);
+	}
+	return bumps;
+}
+
+/**
+ * `pnpm audit --fix` a échoué sans rien modifier alors que l'audit d'avant avait une faille
+ * corrigeable : un échec réseau, pas « rien à faire ». (Il sort en 0 quand il corrige.)
+ */
+export function auditFixFailed(
+	status: number | null,
+	worktreeClean: boolean,
+	found: Advisory[]
+): boolean {
+	return status !== 0 && worktreeClean && found.some((a) => a.patched !== '');
 }

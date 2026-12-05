@@ -85,9 +85,14 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   version corrigée, et les planchers posés). **Auto-merge** (`gh pr merge --auto --merge`)
   seulement si aucun plancher ne force une version **majeure** nouvelle (`tar` 7 → 8) ; sinon la
   PR reste ouverte et le bilan dit « à relire : tar 7 → 8 ». Une clé neuve de `overrides` se
-  compare à la plus basse version installée (lue dans l'audit d'avant). Dans tous les cas, le
-  worktree est remis sur `origin/main`, propre, la branche locale supprimée (un worktree sale
-  bloquerait la nuit suivante). `pnpm install` en échec : worktree remis propre, étape en panne.
+  compare à la plus basse version installée (lue dans l'audit d'avant). Seconde garde : les majeures résolues dans
+  `pnpm-lock.yaml` avant et après `pnpm install` (un plancher `>=` peut résoudre plus haut que sa
+  valeur ; `0.x` compte la mineure) ; une majeure apparue pour un paquet déjà là est « à relire ».
+  Un plancher sans numéro (`workspace:*`, `latest`) est aussi à relire. `audit --fix` qui échoue
+  sans rien changer alors qu'une faille était corrigeable fait échouer l'étape ; `gh pr create`
+  refusé après le push : la branche distante est supprimée. Dans tous les cas, le
+  worktree est remis sur `origin/main` (`reset --hard`, propre), la branche locale supprimée (un worktree sale
+  bloquerait la nuit suivante ; resté sale, l'étape est en panne, notifiée). `pnpm install` en échec : worktree remis propre, étape en panne.
   Une PR rouge n'est **pas** une panne : la ligne du bilan le dit, sans notification. `--essai` :
   relevé fait, et le lundi le bilan montre ce que `audit --fix` changerait, puis le worktree est
   remis propre ; aucun commit, push ni PR. Voir aussi [failles-de-dependances.md](failles-de-dependances.md).
