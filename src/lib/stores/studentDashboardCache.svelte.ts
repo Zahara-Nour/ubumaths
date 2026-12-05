@@ -747,7 +747,31 @@ export class StudentDashboardCache {
 			this.log('trace', `[Cache] Relu à l'échéance : ${key}`);
 		} finally {
 			this.refreshing.delete(key);
+			this.rearmIfOrphan(key);
 		}
+	}
+
+	/**
+	 * Relecture jetée (entrée changée pendant la lecture par une écriture qui ne
+	 * réarme pas : gain optimiste du Palotin) : l'entrée encore là retrouve une
+	 * minuterie à son échéance, sinon elle ne serait plus relue (écart L141).
+	 * @private
+	 */
+	private rearmIfOrphan(key: string): void {
+		if (this.refreshTimers.has(key)) return;
+		let cached: { fetchedAt: number } | null | undefined;
+		let ttl: number;
+		if (key === 'rewards') {
+			cached = this.rewardsCache;
+			ttl = this.REWARDS_TTL;
+		} else if (key === 'buddy') {
+			cached = this.buddyCache;
+			ttl = this.BUDDY_TTL;
+		} else {
+			cached = this.warningsCache.get(key.slice('warnings:'.length));
+			ttl = this.WARNINGS_TTL;
+		}
+		if (cached) this.armRefresh(key, cached.fetchedAt + ttl);
 	}
 
 	// ========================================================================

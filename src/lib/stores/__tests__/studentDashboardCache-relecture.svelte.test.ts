@@ -238,6 +238,19 @@ describe('cache élève : le Palotin suit son échéance (écart L141)', () => {
 		expect(xpVu).toBe(55);
 	});
 
+	it('gain pendant la relecture : résultat jeté, puis le Palotin est relu', async () => {
+		let repondre: (r: Response) => void = () => {};
+		globalThis.fetch = vi.fn(() => new Promise<Response>((ok) => (repondre = ok)));
+		await vi.advanceTimersByTimeAsync(10 * MINUTE);
+		cache.updateBuddyXpOptimistic(5);
+		globalThis.fetch = vi.fn(() => Promise.resolve(reponse({ buddy: ligneBuddy(55) })));
+		repondre(reponse({ buddy: ligneBuddy(50) }));
+		await laisserLire();
+		await laisserLire();
+		expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+		expect(xpVu).toBe(55);
+	});
+
 	it('onglet caché : relecture au retour sur l’onglet', async () => {
 		onglet('hidden');
 		await vi.advanceTimersByTimeAsync(15 * MINUTE);

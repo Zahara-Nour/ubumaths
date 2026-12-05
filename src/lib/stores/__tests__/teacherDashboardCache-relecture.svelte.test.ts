@@ -168,6 +168,25 @@ describe('cache prof : relecture à l’échéance (écart L141)', () => {
 		expect(cache.getWarningsSync(CLASSE, PERIODE)?.get('s1')?.C).toBe(2);
 	});
 
+	it('avertissement donné pendant la relecture : résultat jeté, puis l’entrée est relue', async () => {
+		cache.invalidateRewards(CLASSE);
+		cache.hydrateWarnings(CLASSE, PERIODE, new Map([['s1', compteurs(1)]]));
+		let repondre: (r: Response) => void = () => {};
+		globalThis.fetch = vi.fn(() => new Promise<Response>((ok) => (repondre = ok)));
+		await vi.advanceTimersByTimeAsync(10 * MINUTE);
+		cache.updateWarningsOptimistic(CLASSE, PERIODE, 's1', compteurs(3));
+		// Le serveur, relu ensuite, a bien enregistré l'avertissement
+		globalThis.fetch = vi.fn(() =>
+			Promise.resolve(reponse({ warnings: { s1: compteurs(3) } }))
+		) as unknown as typeof fetch;
+		repondre(reponse({ warnings: { s1: compteurs(1) } })); // lecture partie avant : jetée
+		await laisserLire();
+		await laisserLire();
+		expect(cache.getWarningsSync(CLASSE, PERIODE)?.get('s1')?.C).toBe(3);
+		// L'entrée a gardé une minuterie : elle a été relue
+		expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+	});
+
 	it('élèves : gardés à l’échéance (2 h), sans état de chargement, puis relus', async () => {
 		cache.hydrateStudents(CLASSE, [eleve('s1')]);
 		globalThis.fetch = serveur(15, 'Seconde B', 3);

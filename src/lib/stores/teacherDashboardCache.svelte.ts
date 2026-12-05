@@ -704,7 +704,42 @@ export class TeacherDashboardCache {
 			else if (kept === 'kept') this.log('trace', `[Cache] Relu à l'échéance : ${key}`);
 		} finally {
 			this.refreshing.delete(key);
+			this.rearmIfOrphan(key);
 		}
+	}
+
+	/**
+	 * Relecture jetée (entrée changée pendant la lecture par une écriture qui ne
+	 * réarme pas : avertissement optimiste, classe retirée) : l'entrée encore là
+	 * retrouve une minuterie à son échéance, sinon elle ne serait plus relue.
+	 */
+	private rearmIfOrphan(key: string): void {
+		if (this.refreshTimers.has(key)) return;
+		const expiresAt = this.expiryOf(key);
+		if (expiresAt !== null) this.armRefresh(key, expiresAt);
+	}
+
+	/** Échéance d'une entrée en cache, null si elle n'y est plus. */
+	private expiryOf(key: string): number | null {
+		if (key === 'classes') {
+			let oldest: number | null = null;
+			for (const cached of this.classesCache.values()) {
+				if (oldest === null || cached.fetchedAt < oldest) oldest = cached.fetchedAt;
+			}
+			return oldest === null ? null : oldest + this.CLASS_TTL;
+		}
+		const [kind, ...rest] = key.split(':');
+		const id = rest.join(':');
+		if (kind === 'students') {
+			const cached = this.studentsCache.get(id);
+			return cached ? cached.fetchedAt + this.STUDENTS_TTL : null;
+		}
+		if (kind === 'rewards') {
+			const cached = this.rewardsCache.get(id);
+			return cached ? cached.fetchedAt + this.REWARDS_TTL : null;
+		}
+		const cached = this.warningsCache.get(id);
+		return cached ? cached.fetchedAt + this.WARNINGS_TTL : null;
 	}
 
 	/** Lit et range une entrée ; dit si le résultat est gardé, écarté ou en échec. */
