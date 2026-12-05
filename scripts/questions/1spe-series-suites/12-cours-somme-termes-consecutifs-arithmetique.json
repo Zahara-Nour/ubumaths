@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > somme des termes",
+		"point": "1SPE-226"
+	},
+	"title": "Cours : quelle formule pour une somme de termes d'une suite arithmétique ?",
+	"description": "Choisir la formule : nombre de termes × (premier + dernier) / 2, et compter les termes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La somme de termes consécutifs d'une suite **arithmétique** est égale à…\n\n```choix\n- $\\text{nombre de termes}\\times\\dfrac{\\text{premier terme}+\\text{dernier terme}}{2}$\n- $\\text{nombre de termes}\\times\\dfrac{\\text{dernier terme}-\\text{premier terme}}{2}$\n- $\\dfrac{\\text{premier terme}+\\text{dernier terme}}{2}$\n- $\\text{nombre de termes}\\times\\text{premier terme}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ajoute le premier et le dernier terme, on divise par $2$ (c'est la moyenne des termes), puis on multiplie par le nombre de termes."
+				]
+			},
+			"hint": "La moyenne des termes d'une suite arithmétique est la moyenne du premier et du dernier."
+		},
+		{
+			"statement": "$(u_n)$ est une suite arithmétique. Quelle écriture est égale à $S=u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }$ ?\n\n```choix\n- ${{eval:m-p+1}}\\times\\dfrac{u_{ {{p}} }+u_{ {{m}} }}{2}$\n- ${{eval:m-p}}\\times\\dfrac{u_{ {{p}} }+u_{ {{m}} }}{2}$\n- ${{m}}\\times\\dfrac{u_{ {{p}} }+u_{ {{m}} }}{2}$\n- ${{eval:m-p+1}}\\times\\dfrac{u_{ {{m}} }-u_{ {{p}} }}{2}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "12..20"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u_{ {{p}} }$ à $u_{ {{m}} }$, il y a ${{m}}-{{p}}+1={{eval:m-p+1}}$ termes.",
+					"$S={{eval:m-p+1}}\\times\\dfrac{u_{ {{p}} }+u_{ {{m}} }}{2}$."
+				]
+			},
+			"hint": "Compte les termes : de $u_{ {{p}} }$ à $u_{ {{m}} }$, il y en a plus que ${{m}}-{{p}}$."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"m": "15"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"m": "15"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"m": "15"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "3",
+				"m": "15"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

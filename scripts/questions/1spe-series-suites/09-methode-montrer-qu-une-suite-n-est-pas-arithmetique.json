@@ -1,0 +1,201 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > définition",
+		"point": "1SPE-213"
+	},
+	"title": "Méthode : montrer qu'une suite n'est pas arithmétique",
+	"description": "Un contre-exemple suffit : deux différences de termes consécutifs qui ne sont pas égales.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour démontrer qu'une suite $(u_n)$ n'est **pas** arithmétique, il suffit de…\n\n```choix\n- trouver deux différences de termes consécutifs qui ne sont pas égales, par exemple $u_1-u_0\\neq u_2-u_1$\n- montrer que $u_1-u_0$ n'est pas nul\n- montrer que la suite n'est pas croissante\n- montrer que $u_0\\neq0$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si la suite était arithmétique, toutes les différences $u_{n+1}-u_n$ seraient égales à la raison.",
+					"Deux différences qui ne sont pas égales suffisent donc : c'est un contre-exemple."
+				]
+			},
+			"hint": "Dans une suite arithmétique, que valent toutes les différences $u_{n+1}-u_n$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n^2$. Quel argument prouve qu'elle n'est pas arithmétique ?\n\n```choix\n- $u_1-u_0=1$ et $u_2-u_1=3$ : ces différences ne sont pas égales.\n- $u_1-u_0=1$, qui n'est pas nul.\n- $u_{n+1}-u_n=2n+1$ est positif.\n- $u_0=0$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0=0$, $u_1=1$, $u_2=4$ : $u_1-u_0=1$ et $u_2-u_1=3$.",
+					"Deux différences de termes consécutifs différentes : la suite n'est pas arithmétique.",
+					"Une différence positive montre seulement que la suite est croissante."
+				]
+			},
+			"hint": "Calcule $u_0$, $u_1$ et $u_2$, puis compare les écarts."
+		},
+		{
+			"statement": "Les trois premiers termes d'une suite sont $u_0={{a}}$, $u_1={{eval:a+r}}$ et $u_2={{eval:a+2*r+1}}$. Que peut-on conclure ?\n\n```choix\n- $u_1-u_0={{r}}$ et $u_2-u_1={{eval:r+1}}$ : la suite n'est pas arithmétique.\n- $u_1-u_0={{r}}$ : la suite est arithmétique de raison ${{r}}$.\n- Les termes augmentent : la suite est arithmétique.\n- On ne peut rien conclure sans la formule de $u_n$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..9"
+				},
+				{
+					"name": "r",
+					"expression": "2..6"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_1-u_0={{eval:a+r}}-{{a}}={{r}}$ et $u_2-u_1={{eval:a+2*r+1}}-{{eval:a+r}}={{eval:r+1}}$.",
+					"Ces deux différences ne sont pas égales : la suite n'est pas arithmétique. Trois termes suffisent pour le prouver, pas pour prouver le contraire."
+				]
+			},
+			"hint": "Calcule les deux écarts entre termes consécutifs."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"r": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

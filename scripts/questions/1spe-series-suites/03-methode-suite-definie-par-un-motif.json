@@ -1,0 +1,111 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites",
+		"point": "1SPE-370"
+	},
+	"title": "Méthode : suite définie par un motif",
+	"description": "Ce qu'on ajoute d'une étape à la suivante donne une récurrence ; étapes à ranger pour la formule explicite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Des carrés d'allumettes sont accolés en rangée : $4$ allumettes pour un carré, $7$ pour deux, $10$ pour trois. On note $u_n$ le nombre d'allumettes pour $n$ carrés.\n\nOn compte les allumettes qu'on **ajoute** pour passer d'une étape à la suivante. Qu'obtient-on ainsi ?\n\n```choix\n- une relation de récurrence : $u_{n+1}=u_n+3$\n- une formule explicite : $u_n=3n+1$\n- une formule explicite : $u_n=4n$\n- une relation de récurrence : $u_{n+1}=u_n+4$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour passer de $n$ à $n+1$ carrés, on ajoute $3$ allumettes : on relie $u_{n+1}$ à $u_n$, c'est une relation de récurrence.",
+					"La formule $u_n=3n+1$ est juste, mais on l'obtient en comptant les allumettes de l'étape $n$, pas ce qu'on ajoute."
+				]
+			},
+			"hint": "Compter ce qu'on ajoute relie deux étapes qui se suivent : quelle forme cela donne-t-il ?"
+		},
+		{
+			"statement": "Un motif est construit étape par étape. Remets dans l'ordre les étapes pour trouver la **formule explicite** du nombre $u_n$ d'éléments à l'étape $n$.\n\n```ranger\nsigne: aucun\n- Compter les éléments des premières étapes.\n- Repérer ce qui s'ajoute, ou comment le motif est fait, à chaque étape.\n- Écrire $u_n$ en fonction de $n$.\n- Vérifier la formule sur une étape déjà comptée.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On part des premiers comptages, on repère la régularité, on l'écrit avec $n$, puis on contrôle la formule sur une étape connue."
+				]
+			},
+			"hint": "Par quoi commencer, et par quoi finir pour être sûr de sa formule ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

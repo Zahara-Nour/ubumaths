@@ -2,14 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 du lot écrite._
+_Mis à jour le 2026-12-05, lot écrit (PR des fichiers)._
 
-- **État** : découpage, inventaire et **composition validés** (« je valide tes recos », 2026-12-05) ; phase 0 du
-  lot écrite (§ « Lot des modèles : phase 0 », 24 modèles + 4 retouches) · **En attente de David** : validation 3
-  (phase 0) · **Prochaine action** : après son go, ouvrir le worktree `ubumaths-wt-series-1spe-suites`, écrire le
-  lot `scripts/questions/1spe-series-suites/` (et les 30 cartes de `cours-suites` retouchées), simulation, essai
-  local, page à cocher · **Pièges en cours** : les 30 cartes sont en **brouillon**, relues et publiées avec le
-  lot · cartes jamais en Bilan · `courseCard` = modèle à part · **Worktree / branche** : aucun.
+- **État** : phase 0 validée (« je valide ») ; lot écrit, `scripts/questions/1spe-series-suites/` (24 modèles,
+  specs vertes, essai local, page à cocher : https://claude.ai/artifact/By4Z2rxfL39xgQgrVoA7o1) ; retouches B9,
+  C17 dans `1spe-cours-suites/` (B11 recopiée de la prod) · **Prochaine action** : PR des fichiers mergée →
+  worktree de rangement sur `origin/main` → David crée les brouillons et met à jour B9, C17 (commandes au
+  § « Lot écrit ») → migration de rangement → relecture dans `/dev/modeles` · **En attente de David** : les
+  commandes en prod ; 6 titres « Méthode : … » et le rangement de B11 à faire dans la page admin (aucun script
+  ne le fait) · **Pièges en cours** : cartes jamais en Bilan ; `create-questions` refuse un titre changé ;
+  1SPE-435 sur `45da9678` impossible (déjà 1SPE-375, un point par programme) · **Worktree / branche** :
+  `ubumaths-wt-series-1spe-suites`, `feat/series-1spe-suites`.
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -340,3 +343,23 @@ sur `45da9678`.
 
 **Bilans** : on y ajoute 1 question de chaque modèle neuf évaluable (pas les cartes) de la partie — Généralités :
 1, 2, 3, 4, 5, 6, 8 ; arithmétiques : 9, 11, 12, 13 ; géométriques : 14, 16, 17, 18 ; Modéliser : 19, 21, 22, 23, 24.
+
+## Lot écrit (2026-12-05)
+
+- Générateur : `docs/wip/questions/series-1spe-suites.py` → `scripts/questions/1spe-series-suites/` (24 fichiers,
+  01 à 24 = n° de la phase 0). Simulation en prod : 24 à créer, 0 refus ; `question:specs` : toutes vertes, 150
+  tirages par modèle ; essai en base locale (créés, puis `--mettre-a-jour`), page à cocher regardée par
+  `pnpm voir` : tableaux verticaux, nuage alterné (n° 8 v3, d'abord faux avec `(-1)^n`, réécrit en récurrence),
+  cases, corrections ; 0 erreur de console.
+- Écarts à la phase 0 : n° 12 et 17 en choix, sous 1SPE-226 / 227 (les bornes de 215 / 218 s'arrêtent à
+  1 + 2 + ⋯ + n et 1 + q + ⋯ + qⁿ) ; n° 18 à valeurs entières ; n° 24 : 2 cases, puis « de combien B dépasse A ».
+  Titres des n° 10, 12, 15, 17 changés (homonymes de cartes de `cours-suites`).
+- Retouches : B9 sans v2, v3 (devenues n° 11) ; C17 v1 « forcément ». B11 : fichier recopié de la prod (la prod,
+  modifiée le 2026-11-14, était plus récente) pour que `--mettre-a-jour` ne l'écrase pas.
+- **Non faisable par script** : les titres « Méthode : … » de B7, B8, C15, C19, E27, E29 (`create-questions`
+  refuse un titre changé) et le déplacement de B11 sous 1SPE-379 (`migration-rangement` ne range que des modèles
+  sans nœud ni tag) → David, dans la page admin de chaque modèle. Tag 1SPE-435 sur `45da9678` : impossible, il
+  porte déjà 1SPE-375 (ADR 0020, un point par programme) → abandonné.
+- Commandes de David (après le merge, chemins du worktree de rangement, donnés à ce moment-là) :
+  `create-questions --dir …/1spe-series-suites --publier` puis `--dir …/1spe-cours-suites --publier --mettre-a-jour`
+  (B9 et C17 seuls diffèrent).

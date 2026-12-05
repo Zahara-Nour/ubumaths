@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Méthode : modéliser une situation par une suite (étapes)",
+	"description": "Ranger les étapes : évolution, type de suite, premier terme et raison, expression de uₙ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Un abonnement coûte ${{a}}~\\unit{€}$ la première année, puis augmente de ${{r}}~\\unit{€}$ chaque année. On veut exprimer le prix $u_n$ au bout de $n$ années. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer l'évolution : chaque année, on ajoute ${{r}}~\\unit{€}$.\n- Reconnaître le type de suite : arithmétique.\n- Donner le premier terme et la raison : $u_0={{a}}$ et $r={{r}}$.\n- Exprimer $u_n$ en fonction de $n$ : $u_n={{a}}+{{r}}n$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100..200"
+				},
+				{
+					"name": "r",
+					"expression": "5..20"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On lit l'évolution dans l'énoncé, on en déduit le type de suite, ses paramètres, puis la formule."
+				]
+			},
+			"hint": "La formule vient-elle avant ou après avoir reconnu le type de suite ?"
+		},
+		{
+			"statement": "Une ville compte ${{p}}$ habitants, et sa population augmente de ${{t}}\\,\\%$ par an. On veut exprimer la population $u_n$ au bout de $n$ années. Remets les étapes dans l'ordre.\n\n```ranger\nsigne: aucun\n- Repérer l'évolution : chaque année, la population augmente de ${{t}}\\,\\%$.\n- Reconnaître le type de suite : géométrique.\n- Donner le premier terme et la raison : $u_0={{p}}$ et $q=1{,}0{{t}}$.\n- Exprimer $u_n$ en fonction de $n$ : $u_n={{p}}\\times1{,}0{{t}}^n$.\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "20000|30000|50000"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On lit l'évolution dans l'énoncé, on en déduit le type de suite, ses paramètres, puis la formule."
+				]
+			},
+			"hint": "La formule vient-elle avant ou après avoir reconnu le type de suite ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {
+				"a": "150",
+				"r": "10"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {
+				"a": "150",
+				"r": "10"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {
+				"a": "150",
+				"r": "10"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30000",
+				"t": "2"
+			},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30000",
+				"t": "2"
+			},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {
+				"p": "30000",
+				"t": "2"
+			},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

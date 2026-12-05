@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > terme général",
+		"point": "1SPE-371"
+	},
+	"title": "Cours : terme général d'une suite arithmétique (carte)",
+	"description": "Carte de cours : uₙ = u₀ + nr, uₙ = uₚ + (n − p)r.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la formule du terme général d'une suite **arithmétique** de raison $r$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier naturel $n$, $u_n=u_0+nr$.",
+					"Plus généralement, pour tous entiers naturels $n$ et $p$, $u_n=u_p+(n-p)r$ : de $u_p$ à $u_n$, on ajoute $n-p$ fois la raison."
+				]
+			},
+			"hint": "Combien de fois ajoute-t-on la raison pour aller de $u_0$ à $u_n$ ?"
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

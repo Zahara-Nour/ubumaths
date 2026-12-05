@@ -1,0 +1,132 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1SPE-373"
+	},
+	"title": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+	"description": "Vrai/faux : uₙ = u₁qⁿ ; u₁₀ = u₄q⁶ ; u_b = u_a q^(b−a).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Si $(u_n)$ est géométrique de raison $q$, alors $u_n=u_1\\times q^n$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "1"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : de $u_1$ à $u_n$, on multiplie $n-1$ fois par la raison, donc $u_n=u_1\\times q^{n-1}$. C'est $u_n=u_0\\times q^n$ qui part de $u_0$."
+				]
+			},
+			"hint": "De $u_1$ à $u_n$, combien de fois multiplie-t-on par $q$ ?"
+		},
+		{
+			"statement": "Si $(u_n)$ est géométrique de raison $q$, alors $u_{10}=u_4\\times q^6$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": ["{{solution:html}} : de $u_4$ à $u_{10}$, on multiplie $6$ fois par la raison."]
+			},
+			"hint": "De $u_4$ à $u_{10}$, combien de fois multiplie-t-on par $q$ ?"
+		},
+		{
+			"statement": "Si $(u_n)$ est géométrique de raison $q$, alors $u_{ {{b}} }=u_{ {{a}} }\\times q^{ {{eval:b-a}} }$.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "1..5"
+				},
+				{
+					"name": "b",
+					"expression": "7..12"
+				}
+			],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"{{solution:html}} : de $u_{ {{a}} }$ à $u_{ {{b}} }$, on multiplie ${{b}}-{{a}}={{eval:b-a}}$ fois par la raison."
+				]
+			},
+			"hint": "Compte les multiplications par $q$ entre les deux termes."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Réponse Faux",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Vrai",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Réponse Vrai",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : Faux",
+			"variationIndex": 2,
+			"variables": {
+				"a": "2",
+				"b": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
