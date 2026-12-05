@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 2 (A + D) ouverte._
+_Mis à jour le 2026-12-05, après #3693 (PR 2 mergée)._
 
 - **État** : PR 1 mergée (#3691) et vérifiée (auto-merge activé sur #3668 et #3692, mergées seules ; alertes
-  23 → 20) ; PR 2 = étape « failles » de la tâche de nuit, revue faite, corrigée · **Prochaine action** : PR 2
-  mergée → nuit du lundi 7 décembre : lire `pnpm nuit`, relire la première PR des failles (tar 7 → 8 : sans
+  23 → 20) ; PR 2 mergée (#3693 : étape « failles » de la tâche de nuit) · **Prochaine action** : nuit du lundi 7 décembre : lire `pnpm nuit`, relire la première PR des failles (tar 7 → 8 : sans
   auto-merge) → versement du journal · **En attente de David** : la relecture de la PR des failles du 7 · **Pièges
   en cours** : `audit --fix` ajoute un plancher par avis (liste qui grandit) ; la PR des failles du 7 force tar 8,
-  qui sert au build Vercel · **Worktree / branche** : `ubumaths-wt-failles-auto-nuit`, `ci/failles-auto-nuit`.
+  qui sert au build Vercel · **Worktree / branche** : aucun (retirés).
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
