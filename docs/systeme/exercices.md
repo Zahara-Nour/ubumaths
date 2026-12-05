@@ -96,7 +96,10 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   silencieux) → `EXERCISE_NOT_DELETED`, que la route `DELETE /api/exercises/[id]` et l'action de
   formulaire rendent en 403, jamais en succès. Exercice cité par une séance du cahier de texte
   (clé en NO ACTION, `23503`, L113) → `ExerciseCitedError` : l'action rend un 409 qui compte les
-  séances (« retirez-le d'abord de ces séances »). Routes élève : `requireAuth` ; « terminé » exige
+  séances (« retirez-le d'abord de ces séances »). Exercice cité par une version prête d'une fiche
+  publiée (refus de la base `VF014`, L144) → `ExerciseInWorksheetError` : l'action et l'API rendent
+  un 409 qui nomme les fiches de l'auteur (« il ne peut plus être supprimé ») ; détail dans
+  [base-de-donnees.md](base-de-donnees.md). Routes élève : `requireAuth` ; « terminé » exige
   en plus le consentement (`requireConsent(profile, 'submit_exercise')`).
 
 ## Côté professeur
