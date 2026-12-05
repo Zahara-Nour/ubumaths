@@ -55,6 +55,9 @@ _Mis à jour le 2026-12-05, à l'ouverture du lot._
 - **Q4 (question d'accès)** — qui pourra lire quoi qu'il ne pouvait pas lire avant ? **Le parent (et l'élève, même carnet) relit les cases de régularité des semaines passées dans l'ancienne classe**, qu'il voyait déjà avant le changement et qui disparaissaient après. Rien d'autre (ni notes, ni jours, ni l'ancienne classe). D'accord ?
 - **Q5** — même point de départ pour l'**alerte d'inactivité** (pas de jour de travail pendant N jours de classe) ? Aujourd'hui un changement de classe la remet à zéro : Sam inactif depuis 10 jours, changé de classe, n'a pas d'alerte avant 15 jours de plus. Reco : oui, même point de départ partout (un seul « depuis quand »).
 
+**Réponse de David (2026-12-05)** : « je suis tes recos » → Q1 et Q4 acceptées (accès tels qu'écrits), Q2 oui, Q3 oui, Q5 oui.
+
 ## Historique
 
+- 2026-12-05 : phase 0 validée (« je suis tes recos »).
 - 2026-12-05 : lot réservé et worktree créé par `pnpm ecarts lancer` ; écarts vérifiés ; phase 0 posée.
