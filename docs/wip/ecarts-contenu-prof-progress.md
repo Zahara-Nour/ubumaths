@@ -1,28 +1,26 @@
 ---
 title: Lot d'écarts contenu-prof — journal
 date: 2026-12-05
-status: D41 en PR, D43 à faire
+status: D41 mergé (#3686), D43 à faire
 ---
 
 # Lot `contenu-prof` (D41, D43)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05 (findings D41 corrigés, PR à ouvrir)._
+_Mis à jour le 2026-12-05, après #3686._
 
-- **État** : D41 codé, revues faites, findings corrigés (§ Revue D41, suite), tests verts
-  (route 12, intégration 10), `check:incremental` 0. D43 pas commencé.
-- **Prochaine action** : PR D41 → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
+- **État** : D41 mergé (#3686, sans migration ; livré au prochain `deploy:prod`). D43 pas commencé.
+- **Prochaine action** : D43, worktree neuf depuis `origin/main`
+  (`git worktree add -b fix/ecarts-contenu-prof-d43 ../ubumaths-wt-ecarts-contenu-prof-d43 origin/main`) :
   migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()` →
   `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
   tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
-  `docs/systeme/dictionnaire.md`, ADR 0022 amendé.
+  `docs/systeme/dictionnaire.md`, ADR 0022 amendé. Phase 0 déjà validée ; poser à David la question
+  d'accès avant le SQL (« qui pourra lire quoi… »), sauf si déjà tranchée dans ce journal (greper).
 - **En attente de David** : rien.
-- **Pièges en cours** : D41 sans migration. Un exercice dont l'auteur n'est pas le compte prof ne
-  se range pas. Lecture des rangements = exercices lisibles : un retrait sur un exercice non lisible
-  passe pour « déjà retiré » (rien révélé). Une seule personne a le rôle prof (l'« autre auteur » des
-  tests est l'admin).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-contenu-prof` · `fix/ecarts-contenu-prof`.
+- **Pièges en cours** : une seule personne a le rôle prof (l'« autre auteur » des tests est l'admin).
+- **Worktree / branche** : aucun (celui de D41 retiré).
 
 ## Constats (2026-12-05)
 
