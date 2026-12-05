@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3690 (tableau de valeurs de Fonctions)._
+_Mis à jour le 2026-12-05, après #3690 et la décision de brancher la calc sur l'Atelier._
 
-- **État** : K0 à K8, K11a et le tableau de valeurs de Fonctions mergés (#3690 : onglets
-  Courbe / Tableau, une colonne par fonction visible, revue corrigée).
-- **Prochaine action** : au choix de David — K12 (Probabilités, phase 0 à faire) ; K11b attend
-  V188 (plus de session `registre-reference` : passer par David).
-- **En attente de David** : (1) la reco de `registre-reference` (brancher la calc sur la
-  conduite de l'Atelier, 15 écarts sondés, § « sonde calculatrice face à l'Atelier ») ;
-  (2) e^x cos x lent au registre (2,9 s / 200 lignes), à inscrire comme écart ou non.
-- **Pièges en cours** : le registre laisse les fractions sans approchée (habillage par
-  `fractionDecimal`). `parseStudentDomainPieces` ne retire pas « S ≈ ». `2^(10^9)` exact gèle.
+- **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). David a validé : la calc
+  passe par la conduite de l'Atelier (module commun), **avant K12** (§ « Brancher la calc »).
+- **Prochaine action** : confirmer dans le vrai champ les 7 cas « à confirmer » de la sonde de
+  `registre-reference` (§ « sonde calculatrice face à l'Atelier »), puis écrire la phase 0 du
+  branchement et l'envoyer à David. Rien codé avant sa validation.
+- **En attente de David** : rien pour l'instant (phase 0 à venir).
+- **Pièges en cours** : la sonde de `registre-reference` a écrit le LaTeX à la main, pas avec le
+  vrai champ. Son script (`sonde-calc.ts`, `cas.json`) n'est que dans un scratchpad. K11b attend
+  V188 (demandes au registre : par David). `2^(10^9)` exact gèle.
 - **Worktree / branche** : aucun.
 
 ---
@@ -1620,3 +1620,15 @@ la calc appelle le registre sans la conduite de l'Atelier (dérivée définie, p
 attente). **Reco de `registre-reference`, NON tranchée par David** : sortir la conduite de
 `atelier/calcul.ts` dans un module commun et brancher la calc dessus, refus de préréglage
 par-dessus. Rien engagé. Script : scratchpad de la session `registre-reference` (`sonde-calc.ts`).
+
+### Brancher la calc sur la conduite de l'Atelier — décidé (David, 2026-12-05, « je valide »)
+
+- Reco de `registre-reference` validée : la conduite de `atelier/calcul.ts` (`runInput`) sort dans
+  un module commun, la calc passe par elle, avec ses refus de préréglage par-dessus. **Avant K12.**
+- e^x cos x lent au registre : pas inscrit (aucun cas réel) ; à inscrire si un élève le rencontre.
+- Étapes : (1) confirmer dans le vrai champ les 7 cas « à confirmer » de la sonde (unités, `milieu`,
+  `mediane`, `\ln x`, `u_3`, `dériver` seul) ; (2) phase 0 à David (comportements, découpage,
+  complément de l'ADR 0049). Rien codé avant.
+- Retour envoyé à la session `registre-reference` (close) le 2026-12-05.
+- Script de la sonde copié (scratchpad de cette session, peut disparaître) : à verser dans le
+  dépôt (`tests/fixtures/` pour `cas.json`) au premier commit du chantier.
