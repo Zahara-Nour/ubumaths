@@ -2593,6 +2593,9 @@ export class WebReplEngine {
 
 		const values: number[] = [];
 		for (const text of [bounds.from, bounds.to, bounds.step]) {
+			// Une définition, une affectation, une commande ne sont pas des bornes : lues
+			// comme une ligne, elles laisseraient un objet dans le sac (revue de C8c)
+			if (/=|<-/.test(text) || text.startsWith('.')) return refusedResult(boundRefusal(text));
 			const cell = this.tabulationCell(this.quietLine(text));
 			if (cell === null) return refusedResult(boundRefusal(text));
 			values.push(cell.value);

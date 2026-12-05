@@ -26,9 +26,11 @@ import { decimalCommaText } from '#lib/mathAST/cli/core/decimal-comma.ts';
 import {
 	gridRowsMessage,
 	notAFunctionMessage,
+	readTabulation,
 	reciprocalTabulationMessage,
 	tabulationDefaults as registryDefaults
 } from '#lib/mathAST/cli/core/tabulation.ts';
+import { measuredArgument } from '#lib/object-memory/figure-line.ts';
 
 // =============================================================================
 // Types
@@ -94,28 +96,71 @@ function written(text: string): string {
 
 /** La ligne `.tabulate` d'une fenêtre « Tabuler » remplie, ou le refus d'un champ vide. */
 function requestLine(request: TabulationRequest): string | Refusal {
-	// `−1.5` tapé dans un champ : le moins et la virgule de la langue de saisie
-	const from = written(request.from);
-	const to = written(request.to);
+	// `−1.5`, `1 / 2` tapés dans un champ : le moins, la virgule, sans espace (une
+	// espace couperait la commande, revue de C8c)
+	const field = (text: string) => written(text).replace(/\s+/g, '');
+	const from = field(request.from);
+	const to = field(request.to);
 	if (from === '') return { ok: false, message: 'Écris le début du tableau.' };
 	if (to === '') return { ok: false, message: 'Écris la fin du tableau.' };
-	const step = written(request.step);
+	const step = field(request.step);
 	return `${request.name} de ${from} à ${to}${step === '' ? '' : ` pas ${step}`}`;
+}
+
+/** Une borne avec sa mesure remplacée (`AC` → `(5)`), et si elle en citait une. */
+interface MeasuredBound {
+	readonly typed: string;
+	readonly text: string;
+	readonly measured: boolean;
+}
+
+/** Une borne tapée, ses mesures remplacées par leur valeur (Q-C8c-4) : la figure est ici. */
+function measuredBound(memory: ObjectMemory, typed: string): MeasuredBound | Refusal {
+	const measured = measuredArgument(memory, typed);
+	if (!measured.ok) return { ok: false, message: measured.message };
+	return { typed, text: measured.text, measured: measured.text !== typed };
 }
 
 /**
  * Le tableau demandé au registre, avec le contexte de l'atelier (PR C8c) : ses
  * bornes et ses lignes, ou le refus. Une suite se tabule au registre, pas dans la
- * grille (Q-C8-4).
+ * grille (Q-C8-4) : refusée avant toute lecture de ses bornes (revue). Une mesure
+ * (`AC`) vaut sa valeur dans une borne, depuis Calcul comme depuis la carte ; la
+ * note et la grille gardent ce qui a été tapé.
  */
 export function askTabulation(
 	memory: ObjectMemory,
 	request: TabulationRequest | string
-): AnswerTabulation | Refusal {
+): (AnswerTabulation & { readonly measuredFrom: string | null }) | Refusal {
 	const argument = typeof request === 'string' ? request : requestLine(request);
 	if (typeof argument !== 'string') return argument;
+	const context = calculationContextOf(memory);
+	const reading = readTabulation(argument, [...context.names.keys()]);
+	let line = argument;
+	let to: MeasuredBound | null = null;
+	let from: MeasuredBound | null = null;
+	if (reading.ok) {
+		const { name } = reading.argument;
+		const base = name.replace(/'+$/, '').replace(/\^-1$/, '');
+		if (context.names.get(base) === 'sequence') {
+			return { ok: false, message: notAFunctionMessage(name) };
+		}
+		const bounds = [reading.argument.from, reading.argument.to, reading.argument.step];
+		if (bounds[0] !== null && bounds[1] !== null) {
+			const read: MeasuredBound[] = [];
+			for (const typed of bounds) {
+				if (typed === null) continue;
+				const bound = measuredBound(memory, typed);
+				if ('ok' in bound) return bound;
+				read.push(bound);
+			}
+			[from, to] = read;
+			const step = read[2];
+			line = `${name} de ${from.text} à ${to.text}${step === undefined ? '' : ` pas ${step.text}`}`;
+		}
+	}
 	registry ??= new WebReplEngine();
-	const result = registry.executeTyped(`.tabulate ${argument}`, calculationContextOf(memory));
+	const result = registry.executeTyped(`.tabulate ${line}`, context);
 	if (!result.success || result.tabulation === undefined) {
 		const message = result.error?.message ?? result.output;
 		return {
@@ -123,10 +168,17 @@ export function askTabulation(
 			message: result.error?.code === 'TOO_MANY_ROWS' ? gridRowsMessage(message) : message
 		};
 	}
-	if (result.tabulation.kind === 'sequence') {
-		return { ok: false, message: notAFunctionMessage(result.tabulation.name) };
+	const tabulation = result.tabulation;
+	if (tabulation.kind === 'sequence') {
+		return { ok: false, message: notAFunctionMessage(tabulation.name) };
 	}
-	return result.tabulation;
+	return {
+		...tabulation,
+		// La fin TAPÉE dans la note (`AE`, pas `(2sqrt(5))`, revue de C8c)
+		shortOf: tabulation.shortOf === null || to === null ? tabulation.shortOf : written(to.typed),
+		// Une mesure en première case : sa valeur exacte, écrite par le registre
+		measuredFrom: from?.measured === true ? (tabulation.rows[0]?.x.text ?? null) : null
+	};
 }
 
 /**
@@ -135,12 +187,13 @@ export function askTabulation(
  * `=C1+0,5`, et `=f(C1)`. Tout ou rien : un refus n'écrit rien.
  */
 export function planTabulation(
-	tabulation: AnswerTabulation,
+	tabulation: AnswerTabulation & { readonly measuredFrom?: string | null },
 	letter: string,
 	columns: { readonly x: number; readonly image: number }
 ): TabulationPlan {
 	const plain = (text: string) => readListValue(written(text)) !== null;
-	const first = plain(tabulation.from) ? written(tabulation.from) : `=${tabulation.from}`;
+	const from = tabulation.measuredFrom ?? tabulation.from;
+	const first = plain(from) ? written(from) : `=${from}`;
 	const step = plain(tabulation.step) ? written(tabulation.step) : `(${tabulation.step})`;
 	const rows = tabulation.rows.length;
 	const edits: CellEdit[] = [];

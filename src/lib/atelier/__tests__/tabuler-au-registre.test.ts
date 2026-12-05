@@ -355,3 +355,60 @@ describe('sans contexte, et dans `pnpm math` (C8c-E2)', () => {
 		expect(runLine(terminal, '.tabuler u de 0 à 2').text).toContain('u(2) = 5');
 	});
 });
+
+describe('retours de la revue (C8c)', () => {
+	it.each([
+		['.tabuler u de 0 à 5 pas 0,5', 'u'],
+		['.tabuler u de 0 à 300', 'u'],
+		['.tabuler u de 0,5 à 3', 'u'],
+		['.tabuler s de 0 à 3', 's']
+	])('l’Atelier refuse la suite avant de lire ses bornes : %s', (line, name) => {
+		expect(inAtelier(line).text).toBe(
+			`REFUS: On tabule une fonction : « ${name} » n’en est pas une.`
+		);
+	});
+
+	it('une espace dans un champ de la fenêtre « Tabuler » ne coupe pas la commande', () => {
+		const made = session();
+		expect(made.atelier.tabulate({ name: 'f', from: '0', to: '2', step: '1 / 2' })).toMatchObject({
+			ok: true,
+			rows: 5
+		});
+		expect(made.atelier.tabulate({ name: 'f', from: '- 1,5', to: '0', step: '' })).toMatchObject({
+			ok: true,
+			rows: 2
+		});
+	});
+
+	it('une mesure compte dans la fenêtre comme dans Calcul ; la note et la grille gardent la saisie', () => {
+		const figure = () => {
+			const made = session();
+			for (const step of ['A = (0;0)', 'B = (4;0)', 'E = (1;2)']) runInput(made, step);
+			return made;
+		};
+		const card = figure();
+		expect(card.atelier.tabulate({ name: 'f', from: '0', to: 'AB', step: '' })).toMatchObject({
+			ok: true,
+			rows: 5
+		});
+
+		const fromMeasure = figure();
+		const written = runInput(fromMeasure, '.tabuler f de AB à 6');
+		expect(written.kind).toBe('commande');
+		expect(fromMeasure.atelier.cell(A, 1)).toBe('4');
+
+		const note = runInput(figure(), '.tabuler f de 0 à AE');
+		expect(note.kind === 'commande' ? note.output : '').toContain(
+			'Le pas ne tombe pas juste sur AE : le tableau s’arrête à 2.'
+		);
+	});
+
+	it('une borne qui définit ou commande est refusée, sans rien laisser derrière', () => {
+		const engine = new WebReplEngine();
+		expect(engine.executeTyped('.tabulate f de g(x)=7 à 8').success).toBe(false);
+		expect(engine.executeTyped('g(2)').output).not.toBe('7');
+		expect(inRegistry('.tabuler f de 0 à .decimal')).toBe(
+			'REFUS: « .decimal » n’est pas un nombre.'
+		);
+	});
+});

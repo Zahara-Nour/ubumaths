@@ -6,12 +6,12 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 de C8c écrite (après #3657)._
+_Mis à jour le 2026-12-05, C8c codée et revue (après #3657)._
 
-- **État** : C10 close. Phase 0 de **C8c** (`.tabuler` au registre) écrite, section « PR C8c —
-  phase 0 » en fin de journal ; sonde non suivie dans le worktree (deviendra le test).
-- **Prochaine action** : phase 0 VALIDÉE (« je valide », (a) partout, plus `f'` et `f^-1`) :
-  tests rouges, code, revue Opus. Puis C9. V188 : K11b.
+- **État** : C8c codée, revue Opus corrigée, PR ouverte (section « PR C8c — fait »). Session
+  « calc » prévenue de la forme de `tabulation`.
+- **Prochaine action** : CI verte → merge, puis phase 0 de **C9** (dernier état caché, clôture).
+  V188 : K11b.
 - **En attente de David** : rien.
 - **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
   route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
@@ -6829,3 +6829,34 @@ f^-1` sans réciproque dit de faire `.réciproque f` d'abord.
 contexte, `pnpm math`, Atelier à la lettre, grille) ; `tabuler.test.ts`, `morceaux-tabuler.test.ts`
 inchangés sauf réponses de Q-C8c-2 et 4. Revue : `code-reviewer` Opus. Pas de migration. Session
 « calc » prévenue de la forme des lignes rangées avant le merge.
+
+### PR C8c — fait (2026-12-05)
+
+- **Registre** (`cli/core/tabulation.ts`, `executeTabulate` de `web-repl-engine.ts`) : `.tabulate`
+  tabule une fonction, sa dérivée `f'` (et `f''`), une suite explicite ou récurrente. Lecture
+  `NOM [de A à B [pas S]]`, pas 1 s'il manque ; bornes et pas calculés comme une ligne tapée seule
+  (`a`, `π/4`) ; chaque abscisse calculée exactement (`(A)+k*(S)`), chaque image comme `f(x₀)`
+  tapé seul (`quietLine` : ni mode ni dernière expression ne bougent). Texte : tête, une ligne par
+  abscisse (`t(1) = sin(1) ≈ 0,8415`, fraction et décimal sans arrondi, `g(0) : pas de valeur
+(division par zéro)`), la note du pas. Rangé : `tabulation` (`AnswerTabulation`, `TabulationRow`,
+  `TabulationCell`), écrit à la française par la porte. Au plus 200 lignes (`TOO_MANY_ROWS`).
+- **Atelier** (`tabulate.ts`, `Atelier.tabulate`) : la ligne et la fenêtre de la carte demandent
+  au registre (`askTabulation`) puis écrivent leurs formules (`=a`, `=A1+(π/4)`, `=f'(A1)`) ; une
+  suite refusée avant tout ; une mesure (`AC`) lue borne par borne, la note et la case gardent la
+  saisie ; « la grille en a 200 ». Défauts de la carte : ceux du registre.
+- **Tests** : `tabuler-au-registre.test.ts` (38) ; rouge par la sonde (« Commande inconnue »
+  partout ; refus de l'Atelier pour `de -2 à 3`, `à a`, `à π`, `f'`). `figure-dans-une-ligne` :
+  `.tabuler f de 0 à AC` écrit 6 lignes (pas 1, mesure valuée). Vu à l'écran (Chrome, Playwright) :
+  `e2e/verifs/atelier-tabuler-registre.spec.ts`, plus les trois vérifications d'avant ; 0 erreur.
+- **Mesure** : 200 lignes en 33 à 124 ms dans l'Atelier (grille comprise), 200 termes d'une
+  récurrence en 117 ms.
+- **Revue `code-reviewer` Opus** — corrigés avec leur test : une suite refusée par le registre
+  avant le refus « suite » de l'Atelier (`pas 0,5`, 300 lignes, rang de départ) ; une espace dans
+  un champ de la carte (`1 / 2`) donnait la phrase d'usage ; une mesure refusée dans la carte ;
+  la note et la grille montraient `(2sqrt(5))` au lieu de `AE` ; une borne qui définit (`g(x)=7`)
+  restait dans le sac sans contexte. Non corrigés, notés : sans contexte, la lettre et le genre
+  sont devinés (`f(n) = n^2` lue suite, `g(t)` lettre x) — aucun appel sans contexte dans `src` ;
+  `f(π/2)` s'écrit `{π^2}/4` comme la ligne tapée seule ; un PAS mesuré s'écrit `=A1+((2sqrt(5))/4)`
+  (juste, pas vivant).
+- **Limite** : une borne valuée suit sa valeur (`=a`) mais le nombre de lignes reste celui du geste.
+- **Q-C8c-5** : commandes de données laissées à l'Atelier (rien changé).
