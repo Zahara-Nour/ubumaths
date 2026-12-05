@@ -79,7 +79,13 @@
 	);
 
 	let deadlineFormatted = $derived(formatDeadline(evaluation.deadline));
-	let statusColor = $derived(assignmentData ? getStatusColor(assignmentData.status) : '');
+	let statusColor = $derived(
+		archivedUnanswered
+			? getStatusColor('not_started')
+			: assignmentData
+				? getStatusColor(assignmentData.status)
+				: ''
+	);
 	let statusLabel = $derived(
 		archivedUnanswered ? 'Archivé' : assignmentData ? getStatusLabel(assignmentData.status) : ''
 	);

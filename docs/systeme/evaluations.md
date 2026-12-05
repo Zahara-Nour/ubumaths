@@ -81,7 +81,7 @@ pas des notes.
 | `POST /api/series`                                                                     | prof, admin   | Enregistrer le panier comme série. Liste et édition : `/dashboard/teacher/series`.                                                                                                                         |
 | `GET /api/series/duration-signals?templates=<uuid,…>`                                  | prof, admin   | `{ signals, observed }` : durées sans doute trop courtes et durées observées des modèles du panier (1 à 100 UUID, Zod) ; des comptes, aucun nom.                                                           |
 | `POST /api/tests/save`                                                                 | connecté      | Fin d'une série **libre** : gain du Palotin seulement, rien d'écrit. Refuse un contrôle.                                                                                                                   |
-| `/dashboard/teacher/assessments` (+ `new`, `[id]/edit`, `[id]/assign`, `[id]/results`) | prof, admin   | Créer depuis une série, régler (brouillon seulement), publier, assigner, résultats.                                                                                                                        |
+| `/dashboard/teacher/assessments` (+ `new`, `[id]/edit`, `[id]/assign`, `[id]/results`) | prof, admin   | Créer depuis une série, régler (brouillon seulement), publier, assigner (classes et/ou élèves), archiver / désarchiver, résultats.                                                                         |
 | `/dashboard/student/assessments` (+ `[id]/results`)                                    | élève         | Ses contrôles ; ses tentatives (`[id]` = identifiant de l'**assignation**). S'ouvre depuis « Mon travail » (« Tous mes contrôles »), y revient (`BackLink`).                                               |
 | `GET /api/evaluations/assignments/[id]`                                                | élève, prof   | Page d'attente, lecture seule : titre, forme, questions, durée, reprise ; mêmes refus que `start`. 30 appels/min.                                                                                          |
 | `POST /api/evaluations/assignments/[id]/start`                                         | élève, prof   | Démarrer / reprendre (élève) ou aperçu (propriétaire, admin). 20 appels/min.                                                                                                                               |
@@ -276,9 +276,26 @@ temps limite global. `max_attempts` 1 à 10 ou illimité ; `deadline` facultativ
 Cycle de vie (prof) : créer depuis une série (`/dashboard/teacher/assessments/new?series=<id>` ; la
 page nomme les modèles à case Python de la série, qui n'entreront pas dans le contrôle :
 `pythonTemplateTitles`, `server/series-python-cases.ts`) →
-brouillon modifiable (`[id]/edit` refuse hors `draft`) → publier → assigner à des classes (`assignEvaluation`
-refuse si non publiée). Le statut `archived` existe (lu par la liste et par
-`isEvaluationUnfinished`) mais aucun écran ne le pose. Une **série** est verrouillée par la base dès qu'une séance est
+brouillon modifiable (`[id]/edit` refuse hors `draft`) → publier → assigner (`assignEvaluation`
+refuse si non publiée) → archiver, et désarchiver au besoin.
+
+**Assigner** (`[id]/assign`) : des classes entières et/ou des élèves précis (D23, 2026-12-05). Les
+élèves proposés sont les membres **actifs** des classes du prof, rangés par classe, dans son mode test
+(`getAssignableClasses`). Un élève hors de ces classes est refusé (400 : l'action relit la liste, la
+page n'est pas une garde). Un élève qui a déjà le contrôle (classe déjà destinataire, classe cochée en
+même temps, ou déjà nommé) est marqué « L'a déjà » et n'est pas nommé une seconde fois
+(`planStudentAssignments`) : l'écran dit combien ont été écartés. Deux notifications : une pour les
+classes, une pour les élèves nommés. Les élèves sans classe ne sont pas proposés (la policy
+d'insertion exige une inscription).
+
+**Archiver** (D22, 2026-12-05) : bouton « Archiver » sur un contrôle **publié** seulement
+(`setEvaluationStatus(…, 'archived', 'published')` ; un autre statut rend 404), « Désarchiver » le
+remet parmi les publiés. Le prof garde « Résultats ». L'élève destinataire garde le contrôle et sa
+note (la RLS lui laisse lire un contrôle `published` ou `archived`, migration
+`20261205072436`) mais ne compose plus : `resolveAssignmentAccess` répond 403 « Ce contrôle est
+archivé », même pour reprendre une tentative ouverte. Dans sa liste, un contrôle archivé composé est
+« terminé », sinon « Archivé » (bouton grisé). La boîte « Mon travail » n'affiche que les contrôles
+publiés. Une **série** est verrouillée par la base dès qu'une séance est
 rattachée à un contrôle qui l'utilise (trigger `series_lock_guard`, SQLSTATE `UBS01`) : il faut la
 dupliquer (`duplicateSeries`). Même verrou sur le `series_id` d'un contrôle commencé
 (`evaluation_series_lock_guard`).
@@ -295,7 +312,7 @@ d'attente).
 1. L'assignation est lue **sous RLS** avec le client de l'élève. Destinataire = élève nommé ou membre
    **actif** de la classe (`isAssignmentRecipient`). Sinon : propriétaire ou admin → **aperçu**
    (lignes de la série renvoyées, le navigateur génère comme une séance libre, rien n'est rattaché) ; autre → 404.
-2. Contrôle non publié → 404.
+2. Contrôle archivé → 403 « Ce contrôle est archivé » ; brouillon → 404.
 3. **Tentative ouverte** (commencée, non envoyée) → reprise telle quelle, mêmes questions, même ordre,
    sans compter de tentative, **même après la date limite** ; les réponses tapées sont perdues (Q34).
 4. Date limite passée → 403 ; tentatives épuisées → 403. Toute séance compte dès sa création,
@@ -347,7 +364,8 @@ d'attente).
 ### Résultats
 
 Élève : `getStudentAssignments` (statut calculé par `getStudentStatus` : non commencé, en cours,
-terminé, expiré ; meilleure note `bestGrade`, Q36) ; la même fonction, appelée avec le client du prof,
+terminé, expiré ; contrôle archivé : terminé s'il a composé, sinon expiré, jamais « Reprendre » ;
+meilleure note `bestGrade`, Q36) ; la même fonction, appelée avec le client du prof,
 nourrit le bloc « Contrôles » du suivi d'un élève ([analytique-prof.md](analytique-prof.md#suivi-dun-élève-page-à-part)).
 La page des résultats a deux parents : la liste des contrôles, ou ce suivi (`?depuis=suivi&eleve=<uuid>`,
 `evaluationResultsReturn`). Prof : `getEvaluationResults` (un élève par ligne
@@ -556,12 +574,14 @@ assignés (`src/lib/server/students.ts` et cinq pages prof).
   `src/routes/api/evaluations/attempts/[id]/submit/__tests__/submit.test.ts`,
   `src/routes/api/tests/save/__tests__/`, `src/routes/api/series/__tests__/series-route.test.ts`,
   `src/routes/(protected)/dashboard/teacher/assessments/[id]/results/__tests__/page.server.test.ts`,
+  `src/routes/(protected)/dashboard/teacher/assessments/__tests__/archive-actions.test.ts`,
+  `src/routes/(protected)/dashboard/teacher/assessments/[id]/assign/__tests__/assign-students.test.ts`,
   `src/routes/(public)/automaths/test/__tests__/evaluation-notee.svelte.test.ts`.
 - Composants : `src/lib/components/test/__tests__/`, `src/lib/components/assessments/__tests__/` ;
   utilitaires : `src/lib/utils/__tests__/test-launch.test.ts`, `test-score.test.ts`.
 - Intégration (Supabase local) : `tests/integration/evaluation-notee-serveur.test.ts`,
   `evaluation-tentatives.test.ts`, `series-evaluations.test.ts`, `series-evaluations-code.test.ts`,
-  `acces-evaluation-eleve-archive.test.ts`, `series-de-chapitre.test.ts`,
+  `acces-evaluation-eleve-archive.test.ts`, `evaluation-archivee-eleve.test.ts`, `series-de-chapitre.test.ts`,
   `presques-evaluations-visiteur.test.ts`, `test-sessions-mode-flash.test.ts`,
   `competence-referentiel.test.ts`, `bilan-controle.test.ts`.
 - **Sans test** : la saisie des observations, le dépôt de presques évaluations, le mode test.
