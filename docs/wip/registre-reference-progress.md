@@ -6860,3 +6860,5 @@ inchangés sauf réponses de Q-C8c-2 et 4. Revue : `code-reviewer` Opus. Pas de 
   (juste, pas vivant).
 - **Limite** : une borne valuée suit sa valeur (`=a`) mais le nombre de lignes reste celui du geste.
 - **Q-C8c-5** : commandes de données laissées à l'Atelier (rien changé).
+- **Demande de « calc »** (2026-12-05) : `TabulationCell.latex`, la valeur exacte en LaTeX comme
+  `answer` (absente pour un décimal) ; ajoutée avant la PR.

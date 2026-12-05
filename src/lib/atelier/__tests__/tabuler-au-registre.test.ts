@@ -164,6 +164,18 @@ describe('les lignes rangées (C8c-N3, Q-C8-6)', () => {
 		});
 	});
 
+	it('la valeur exacte en LaTeX, sauf pour un décimal (demande de la calculatrice)', () => {
+		const thirds = registry('.tabuler f de 0 à 1 pas 1/3').tabulation;
+		expect(thirds?.rows[1].x.latex).toMatch(/frac\{1\}\{3\}/);
+		expect(thirds?.rows[1].image?.latex).toMatch(/frac\{1\}\{9\}/);
+		expect(thirds?.rows[0].x.latex).toBeUndefined();
+		const sine = registry('.tabuler t de 1 à 1').tabulation;
+		expect(sine?.rows[0].image?.latex).toMatch(/\\sin/);
+		expect(
+			registry('.tabuler f de 0 à 1 pas 0,5').tabulation?.rows[1].image?.latex
+		).toBeUndefined();
+	});
+
 	it('à la française : `0,5`, pas `0.5`', () => {
 		const table = registry('.tabuler f de 0 à 1 pas 0,5').tabulation;
 		expect(table?.step).toBe('0,5');

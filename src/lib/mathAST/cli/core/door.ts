@@ -102,6 +102,7 @@ function writtenCell(cell: TabulationCell): TabulationCell {
 	return {
 		...cell,
 		text: decimalCommaText(cell.text),
+		...(cell.latex !== undefined && { latex: decimalCommaLatex(cell.latex) }),
 		...(cell.approximate !== undefined && { approximate: decimalCommaText(cell.approximate) })
 	};
 }

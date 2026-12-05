@@ -63,6 +63,8 @@ export interface TabulationCell {
 	readonly text: string;
 	/** Un flottant ; `text` est la valeur à recopier. */
 	readonly value: number;
+	/** La valeur exacte en LaTeX, comme `answer` (`\\dfrac{1}{9}`) ; absente pour un décimal. */
+	readonly latex?: string;
 	/** Présente quand `text` n'est pas un décimal : l'arrondi à 4 décimales. */
 	readonly approximate?: string;
 }

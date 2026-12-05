@@ -2543,9 +2543,18 @@ export class WebReplEngine {
 		// `sqrt(2)` reçoivent leur arrondi
 		const exactDecimal = /^-?\d+(?:\.\d+)?$/.test(text) || /^-?\d+\/\d+$/.test(text);
 		const approximate = result.decimal ?? decimal;
+		// La valeur exacte en LaTeX (`\\dfrac{1}{9}`, `\\sin(1)`), comme `answer` d'une ligne
+		// tapée seule : la calculatrice la rend avec MathLive (demande de « calc »)
+		const latex = /^-?\d+(?:\.\d+)?$/.test(text) ? undefined : (result.answer ?? result.latex);
+		const withLatex = latex === undefined ? {} : { latex };
 		return exactDecimal
-			? { text, value }
-			: { text, value, approximate: approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1') };
+			? { text, value, ...withLatex }
+			: {
+					text,
+					value,
+					...withLatex,
+					approximate: approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1')
+				};
 	}
 
 	/**
