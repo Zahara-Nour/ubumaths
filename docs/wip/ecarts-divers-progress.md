@@ -8,20 +8,20 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3669 (session relancée)._
+_Mis à jour le 2026-12-05, L143 codé et commité sur sa branche, pas encore poussé._
 
-- **État** : L141, L142 (#3664), V140, E98 (#3669) corrigés et barrés au registre. Restent L143
-  et T35. Aucun worktree ouvert.
-- **Prochaine action** : PR 3 = L143, accès (a) : le prof qui examine un signalement ouvre les
-  pièces jointes du **message signalé seulement** (pas celles des messages de contexte). Réponse
-  de David le 2026-12-05 : « je te suis », à la question qui recommandait (a). Worktree
-  `ecarts-divers-3` ; chat = seau privé `chat-attachments`, table `message_attachments` ; contexte
-  par la RPC `get_message_context_for_moderation` ; lien signé à émettre côté serveur après la
-  garde du modérateur. Tests d'intégration + `security-auditor` obligatoires.
-- **En attente de David** : T35 (aucune recommandation donnée, donc non tranché) : (a) purge des
+- **État** : L141, L142 (#3664), V140, E98 (#3669) mergés. L143 codé sur `fix/ecarts-divers-3`
+  (sans migration), tests verts, rendu vu à l'écran, doc `messagerie-et-moderation.md` à jour.
+  Revues `code-reviewer` + `security-auditor` : rien de bloquant.
+- **Prochaine action** : PR poussée → `pnpm pr:merger <n>` ; après le merge, barrer L143 au
+  registre (`docs/ecarts/registre.md`).
+- **En attente de David** : L143, question de l'audit : l'accès aux pièces jointes reste ouvert
+  quel que soit le statut du signalement (même classé sans suite) ; le réserver aux signalements
+  en attente ? Sans réponse, rien ne change. T35 (aucune recommandation donnée, donc non tranché) : (a) purge des
   comptes inactifs depuis 5 ans (migration destructive) ou (b) texte de la politique ajusté.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (prochain : `../ubumaths-wt-ecarts-divers-3`, `fix/ecarts-divers-3`).
+- **Pièges en cours** : chemin d'une pièce jointe du chat = `<conversation>/<uuid TEMPORAIRE>/<nom>`
+  (pas l'id du message).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-divers-3`, `fix/ecarts-divers-3`.
 
 ## Vérification des écarts (2026-12-05)
 
@@ -65,3 +65,15 @@ _Mis à jour le 2026-12-05, après #3669 (session relancée)._
   dans le Referer des préchargements de scripts, vers le site seulement, antérieur → L148.
 - 2026-12-05 : #3669 mergée (V140, E98), lignes barrées au registre.
 - 2026-12-05 : L143 tranché par David (« je te suis » → accès (a), message signalé seul). T35 reste ouvert. Session relancée.
+- 2026-12-05 : L143 codé (branche `fix/ecarts-divers-3`), sans migration. L'API de contexte rend
+  `reported_attachments` (message signalé seul) ; `GET /api/moderation/messages/[id]/attachments/[attachmentId]`
+  (prof/admin) signe par le client service après trois gardes de
+  `src/lib/server/moderation-attachments.ts` : signalement existant, pièce jointe du message,
+  chemin `<conversation>/<uuid>/<nom>`. Le chemin réel du chat a un uuid TEMPORAIRE en 2ᵉ segment
+  (pas l'id du message, cf. `ChatWindow`), d'où la garde sur la conversation. Preuves : test
+  navigateur rouge sans le correctif ; intégration rouge par mutation de chacune des deux gardes ;
+  rendu vu à l'écran (prof local, lien sous le message signalé seul, 303 puis fichier 200).
+- 2026-12-05 : revues. `code-reviewer` : rien de bloquant ; sa suggestion de comparer le 2ᵉ
+  segment du chemin à l'id du message est écartée (uuid temporaire de `ChatWindow`, elle
+  refuserait toutes les vraies pièces jointes). `security-auditor` : rien de bloquant ; note :
+  accès ouvert quel que soit le statut du signalement → question à David.
