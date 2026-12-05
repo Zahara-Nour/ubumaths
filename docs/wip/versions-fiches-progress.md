@@ -709,3 +709,6 @@ sa classe ; aucune règle nouvelle).
   `class_ids` → classes intactes (test). Noté : course « déclinaison supprimée entre contrôle et
   écriture » au PATCH (classes déjà écrites, 500), comme pour les versions, sans enjeu d'accès.
   Accès : le prof (ou l'admin) choisit une déclinaison de SA fiche ; personne ne gagne ni ne perd.
+- CI : `guidance-level.test.ts` (mock) rendait une affectation sans `worksheet_track_id`, refusée
+  par la vérification de la ligne rendue → mock complété. Tests serveur `src/routes/api/worksheets`
+  joués en entier (77). Intégration shard 2 : port 54322 déjà pris sur le runner, job relancé.
