@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts carnet-notifications-2
 date: 2026-12-05
-status: phase 0 posée, attend les réponses de David
+status: clos le 2026-12-05 (#3680)
 ---
 
 # Lot d'écarts `carnet-notifications-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3680 : lot clos, journal archivé._
 
-- **État** : D37, D38, D39 codés, tests verts (intégration : ecarts-messagerie, carnet-courriels-exception, carnet-passage-quotidien, anon-preparation), revues faites (code-reviewer, security-auditor : aucun bloquant). Rendu de la page d'envoi vérifié (Chromium, rubrique « Non assignés »).
-- **Prochaine action** : PR → CI verte → merge → `db:migrate` (2 migrations additives : `20261205144955`, `20261205145217` ; `migration list --linked` avant) → barrer D37, D38, D39 au registre, clore le lot.
-- **En attente de David** : rien. À lui signaler : le « Se désabonner » de la messagerie n'arrête que le premier enfant d'un courriel groupé (limite écrite dans la doc du carnet).
-- **Pièges en cours** : D37 retourne L83 (un élève sorti de toutes ses classes redevient joignable, voulu).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications-2` · `fix/ecarts-carnet-notifications-2`.
+- **État** : D37, D38, D39 corrigés par #3680, mergée ; les deux migrations sont en prod (`db:migrate` du 2026-12-05). D39 barré au registre.
+- **Prochaine action** : aucune dans ce chantier.
+- **En attente de David** : `deploy:prod` pour le code de D37 (page d'envoi, `createNotification`) et de D38 (regroupement des courriels) ; puis la ligne du 2026-12-05 de `verifications-manuelles.md`, et barrer D37 et D38.
+- **Pièges en cours** : le « Se désabonner » de la messagerie n'arrête que le premier enfant d'un courriel groupé (limite écrite dans `carnet-de-liaison.md`).
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Écarts du lot
 
@@ -58,6 +58,8 @@ _Mis à jour le 2026-12-05, avant l'ouverture de la PR._
 **Réponse de David (2026-12-05)** : « je suis tes recos » → Q1 et Q4 acceptées (accès tels qu'écrits), Q2 oui, Q3 oui, Q5 oui.
 
 ## Historique
+
+- 2026-12-05 : #3680 mergée, `db:migrate` (20261205144955, 20261205145217), lot clos.
 
 - 2026-12-05 : D37, D38, D39 codés ; revues (liste vide refusée par la policy, `userIds` borné, limite du désabonnement écrite) ; empreinte de la policy mise à jour.
 - 2026-12-05 : phase 0 validée (« je suis tes recos »).
