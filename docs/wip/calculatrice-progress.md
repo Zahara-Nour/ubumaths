@@ -5,12 +5,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 du branchement validée par David._
+_Mis à jour le 2026-12-05, après #3695 (conduite-commune) : B1 peut partir._
 
 - **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). Les 7 cas « à confirmer » sont
   confirmés dans le vrai champ, et la conduite de l'Atelier répond juste à tous (§ « Les 7 cas »).
-- **Prochaine action** : B1 (Calculs par la conduite) une fois la PR `conduite-commune`
-  (session `registre-reference`, extraction du module) mergée. Q-B1 à Q-B4 tranchées.
+- **Prochaine action** : écrire B1 (Calculs par la conduite, § « Brancher la calc — phase 0 »,
+  validée) : `git merge origin/main` dans le worktree d'abord (#3695), lire `docs/systeme/conduite.md`
+  et § « conduite-commune mergée » (`previewInput`, `fullPrecision`).
 - **En attente de David** : rien (phase 0 validée : Q-B1 à Q-B4 en (a), § « validée »).
 - **Pièges en cours** : scripts de la sonde dans le scratchpad de la session (`sonde-branche.ts`,
   `champ.mjs`, `cas.json`, `vrai.json`), à verser au premier commit de code. Test de
@@ -1739,3 +1740,18 @@ code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'éc
 - Découpage gardé : extraction (`conduite-commune`, session `registre-reference`), puis B1
   (Calculs), B2 (Fonctions, Tableau, Statistiques), puis K12. La phrase de `dériver` seul est une
   question de la phase 0 de `conduite-commune`.
+
+### Message de `registre-reference` : `conduite-commune` mergée (#3695, 2026-12-05) — B1 peut partir
+
+- `#lib/conduite/line.ts` : `runInput` (ex-`atelier/calcul.ts`), `CalcResult`, `LineSession`.
+- `#lib/conduite/bare-holder.ts` : `bareHolderOf(memory)` → session `{ atelier: bareHolderOf(mémoire), engine }`.
+- **Besoin 1** → `previewInput(session, ligne)` (fonction à part) : `{kind:'definition', plan}`
+  (`plan.existing` = l'objet remplacé, pour « Remplacer f ? ») ; `{kind:'ranger'}` (point, courbe,
+  premier terme, loi, `.décimal`… : lancer la ligne pour de vrai) ; `{kind:'reponse', result}`
+  (mot pour mot le vrai passage, sans dernière réponse retenue). Rien n'est rangé. Q-K7-4 et un
+  refus du rangement ne se lisent qu'au vrai passage : **garder le retour en arrière actuel**.
+- **Besoin 2** → `LineSession.fullPrecision: true` : les lignes `calcul` portent `fullDecimal` /
+  `fullDecimalExact` (ce que lit `dressed`). Pas encore les commandes : à ajouter en B1 si besoin.
+  Ligne « ≈ » (valeur approchée citée) : `fullDecimalExact` = false.
+- Phrase de `dériver` seul : écart **V217** au registre, hors B1.
+- Doc : `docs/systeme/conduite.md`.
