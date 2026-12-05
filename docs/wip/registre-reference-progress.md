@@ -1,25 +1,27 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; prochaine : phase 0 de l'étape D
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; prochaine : phase 0 de l'étape D
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3674 (C9b : le registre ne retient plus rien)._
+_Mis à jour le 2026-12-05, étape C recomptée et close (après #3674)._
 
-- **État** : C9b mergée (#3674) : sac, commandes du sac, `:=`, `<-`, getters retirés ; sans
-  contexte = `NO_CONTEXT`. Toutes les PR de l'étape C du découpage sont mergées (C1 à C8c, C9a,
-  C9b, C10a, C10b-1 à 4, C10c). Aucun worktree ouvert. Pas de `deploy:prod` demandé.
-- **Prochaine action** : (1) recompter le découpage de l'étape C (§ « Étape C — découpage fin »,
-  ligne ~3870) contre les PR mergées et le code avant de la dire close ; (2) phase 0 de l'étape D
-  (`pnpm math` complet, puis la calculatrice), à faire valider par David avant de coder.
+- **État** : étape C CLOSE, recomptée le 2026-12-05 contre le code (§ « Étape C — recomptage »,
+  fin du journal) : chaque fonction à sortir est retirée ou passée au registre ; ce qui reste dans
+  `calcul.ts` est un écart déjà écrit (habillage, commandes de données). ADR 0048 précisée (C8).
+  Aucun worktree ouvert. Pas de `deploy:prod` demandé.
+- **Prochaine action** : phase 0 de l'étape D (`pnpm math` complet, puis la calculatrice), à faire
+  valider par David avant de coder.
 - **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
   `diaporama` client flaky sous charge (vert seul).
 - **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-<suite>`).
+
+- **Bloc précédent (après #3674)** : C9b mergée ; prochaine : recompter l'étape C.
 
 - **Bloc précédent (après #3670)** : C9a mergée ; prochaine : C9b.
 
@@ -7053,3 +7055,31 @@ f de 1/3 à 1 pas 1/3` cassé en décimal, défaut déjà là avant pour `.tabul
   `mathast/README.md` corrigée ; raccourcis `.v`, `.variables`, `.functions`, `.funcs` perdus dans
   l'Atelier → `ATELIER_ONLY_ALIASES` (`atelier/commands.ts`) + test ; commentaire orphelin ;
   `consoleSession` lève une erreur sur une ligne de préparation refusée.
+
+## Étape C — recomptage avant clôture (2026-12-05)
+
+Grep de `src` (hors `__tests__`) de chaque nom de la colonne « ce qui sort » du découpage (§ « Étape
+C — découpage fin »), après #3674 :
+
+- **Absents** : `defineObject`, `defineCurve`, `definePoint`, `typedDefinition`,
+  `executeSequenceLine`, `recurrenceTermsIn`, `withListsByRow`, `getEvalState`, `syncEngine`
+  (cité seulement dans deux commentaires « retirée » d'`engine.ts`), `substituteNames` dans
+  `calcul.ts` (un commentaire).
+- **Passés au registre** (`mathAST/cli/core/`) : `parameterizedLine`, `expandedCalls`,
+  `expandInput`, `indexedTermsAsCalls` (`context-calls.ts`) ; `substituteNames`, `replaceCalls`,
+  `substituteArguments` (`context-arguments.ts`) ; `startsAt` ne vit plus que dans le registre
+  (`integer-ranks.ts`, `solve`, `sequence-variations.ts`) ; `measuredText` dans la mémoire
+  (`object-memory/figure-line.ts`).
+- **Restes, tous écrits comme écarts** : `solvePiecewiseEquation`, `intervalDomainOf`,
+  `reciprocalLine` dans `calcul.ts` (étapes et boutons, écarts de C6a / C6b) ; `SIMULATIONS`
+  reçoit encore l'`Atelier` (Q-C8c-5 (a) : commandes de données laissées à l'Atelier) ;
+  `constructionLine` dans `figure-tools.svelte.ts` (outil de figure) ; `#calcMode` de l'Atelier =
+  rangement prêté (C9a) ; `lastAst` / `lastQuantity` / `lastWritten` du moteur posés par
+  `withContext` à chaque appel puis remis (C9a) ; `EvalState` = état d'UN appel ; `probeEngine`
+  et `cardSessions` = moteurs à part (essai de `3 km en m`, cartes), sans sac depuis C9b.
+- **Gardes** : `registre-sans-sac.test.ts`, `dernier-etat-cache.test.ts`. **Doc versée** (C9b) :
+  `docs/systeme/contexte-de-calcul.md`, `atelier.md`, `pnpm-math.md`, `mathast/README.md`.
+- **Corrigé** : ADR 0048 disait encore « statistiques, lois, `.tabuler` restent à l'Atelier » ;
+  précisée (calcul au registre depuis C8a-c, commandes de données à l'Atelier, Q-C8c-5).
+
+Étape C close. Prochaine : phase 0 de l'étape D.

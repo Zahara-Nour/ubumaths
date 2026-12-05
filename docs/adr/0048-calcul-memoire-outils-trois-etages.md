@@ -110,6 +110,13 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
   mémoire seule ne saurait plus calculer un angle.
 - Reste inchangé : les étapes de résolution vivent dans l'Atelier (D3 du chantier) ; statistiques,
   lois, `.tabuler`, `.relever` aussi (Q1), avec leurs listes.
+  **Précisé le 2026-12-05** (étape C, PR C8a, C8b, C8c ; Q-C8c-5 (a), David : « je valide ») : le
+  CALCUL de `.stats`, `.ajustement`, des cinq lois et de `.tabuler` est passé au registre, qui le
+  rend en texte et rangé ; l'Atelier garde son geste (listes, scène du bloc ```loi, formules de la
+  grille). Les commandes de données (`.relever`, `.simuler`, `.fréquence`, `.échantillons`,
+  `.croiser`, `.filtrer`, `.comparer`) restent à l'Atelier, hors du registre et hors de la mémoire :
+  elles créent leurs listes par une étape qu'on annule, et personne d'autre ne les appelle (le
+  tirage reste à la calculatrice).
 - **Ouvert, à étudier avant le code** : les liens traversent les genres d'objets (un point sur une
   courbe cite une fonction, une formule de liste cite une valeur). La mémoire des objets
   connaît-elle les six genres de l'Atelier, ou trois (valeur, fonction, suite) avec des genres
