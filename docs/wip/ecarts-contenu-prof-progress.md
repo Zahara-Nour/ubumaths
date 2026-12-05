@@ -19,7 +19,7 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
   `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
   tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
   `docs/systeme/dictionnaire.md`, ADR 0022 amendé.
-- **Serveur de dev** : port 5176 dans ce worktree (l'arrêter par le port).
+- **Serveur de dev** : arrêté (relancer sur 5176 dans ce worktree au besoin).
 - **En attente de David** : rien.
 - **Pièges en cours** : D41 n'a **pas** besoin de migration (policies « prof ET auteur » déjà là,
   `20261007120000`). Un exercice dont l'auteur n'est pas le compte prof ne se range pas (ni par
