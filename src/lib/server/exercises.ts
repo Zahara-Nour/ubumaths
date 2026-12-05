@@ -70,6 +70,8 @@ export interface ExerciseFilters {
 	grades?: GradeCode[];
 	search?: string; // Full-text search on title and source
 	parameterized?: boolean; // Filter for exercises with/without variables
+	/** Seulement les exercices rangés sur aucune notion (D41, liste du prof) */
+	unranked?: boolean;
 }
 
 /**
@@ -663,11 +665,17 @@ export async function getTeacherExercises(
 	const sortOrder = pagination.sortOrder || 'desc';
 
 	// Idem : lecture groupée des tags après la requête principale.
+	// Rangements lus avec la ligne : la liste marque les exercices non rangés (D41).
 	let query = supabase
 		.from('exercises')
-		.select('*', { count: 'exact' })
+		.select('*, exercise_classifications(node_id)', { count: 'exact' })
 		.eq('created_by', teacherId)
 		.order(sortBy, { ascending: sortOrder === 'asc' });
+
+	if (filters.unranked) {
+		// Ressource jointe vide (jointure à gauche) : aucun rangement.
+		query = query.filter('exercise_classifications', 'is', null);
+	}
 
 	// Apply filters (same as getExercises)
 	if (filters.category) {
@@ -730,8 +738,13 @@ export async function getTeacherExercises(
 		(data ?? []).map((row) => (row as { id: string }).id)
 	);
 
+	// `ranked` remplace la liste des rangements, que l'écran n'a pas à recevoir.
+	const rows = (data ?? []).map(({ exercise_classifications: placements, ...row }) => ({
+		...row,
+		ranked: placements.length > 0
+	}));
 	// Contenu : la DERNIÈRE version de chaque exercice (hors fiche, ADR 0044).
-	const withContent = await withLatestVersions(supabase, data ?? []);
+	const withContent = await withLatestVersions(supabase, rows);
 	const enriched = withContent.map((row) => ({
 		...row,
 		tags: tagsByExercise.get(row.id) ?? []

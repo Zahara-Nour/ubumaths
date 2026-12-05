@@ -17,6 +17,7 @@ const logger = createServerLogger('api/teacher/exercises/+server');
  * - difficulty: 1 | 2 | 3
  * - tags: string (comma-separated)
  * - grades: string (comma-separated)
+ * - non_rangees: '1' (seulement les exercices rangés sur aucune notion, D41)
  * - page: number (default: 1)
  * - limit: number (default: 50, max: 100)
  * - sort: 'title' | 'updated_at' (default: 'updated_at')
@@ -34,6 +35,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		const tags = url.searchParams.get('tags')?.split(',').filter(Boolean);
 		const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
 		const search = url.searchParams.get('search') || '';
+		const unranked = url.searchParams.get('non_rangees') === '1';
 		const page = parseInt(url.searchParams.get('page') || '1');
 		const limit = parseInt(url.searchParams.get('limit') || '50');
 
@@ -48,6 +50,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			tags?: string[];
 			grades?: GradeCode[];
 			search?: string;
+			unranked?: boolean;
 		} = {};
 
 		if (difficulty && ['1', '2', '3'].includes(difficulty)) {
@@ -64,6 +67,10 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
 		if (search) {
 			filters.search = search;
+		}
+
+		if (unranked) {
+			filters.unranked = true;
 		}
 
 		// Fetch exercises

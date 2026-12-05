@@ -16,6 +16,9 @@ import {
 	taggableNodeIds,
 	type ProgrammeBranch
 } from '#lib/utils/programme-tree.ts';
+import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
+import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
+import type { ExerciseNotionView } from '#lib/exercises/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger(
@@ -128,17 +131,33 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 
 	// Rangement de l'exercice : la base n'accepte que les points posés sur l'un
 	// de ses nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
-	const { data: placementRows, error: placementError } = await locals.supabase
-		.from('exercise_classifications')
-		.select('node_id')
-		.eq('exercise_id', id);
-
-	if (placementError) {
-		logger.error('Lecture impossible :', placementError);
+	// Rangement (D41) : notions de l'exercice, principale d'abord, et l'arbre pour en ajouter.
+	let placements: Awaited<ReturnType<typeof listExerciseNotions>>;
+	let activeNodes: Awaited<ReturnType<typeof loadActiveNodes>>;
+	try {
+		[placements, activeNodes] = await Promise.all([
+			listExerciseNotions(locals.supabase, id),
+			loadActiveNodes(locals.supabase)
+		]);
+	} catch (e) {
+		logger.error('Lecture impossible :', e);
 		throw error(500, 'Impossible de charger les données');
 	}
-	const placementIds = (placementRows ?? []).map((r) => r.node_id);
+	const placementIds = placements.map((r) => r.node_id);
 	const exerciseUnranked = placementIds.length === 0;
+	// Noms lus avec les ancêtres : une notion archivée garde son nom (on peut la retirer).
+	const placementNodes = await loadNodesWithAncestors(locals.supabase, placementIds);
+	const placementNodesById = new Map(placementNodes.map((n) => [n.id, n]));
+	const notions: ExerciseNotionView[] = placements.map((p) => {
+		const node = placementNodesById.get(p.node_id);
+		const parent = node?.parent_id ? placementNodesById.get(node.parent_id) : undefined;
+		const name = node?.name ?? 'Notion inconnue';
+		return {
+			node_id: p.node_id,
+			is_primary: p.is_primary,
+			label: node?.kind === 'subnotion' && parent ? `${parent.name} › ${name}` : name
+		};
+	});
 
 	// Arbre du programme de chaque niveau de l'exercice, réduit aux points qu'il
 	// peut prendre ; un archivé déjà tagué reste visible pour pouvoir le retirer.
@@ -149,8 +168,7 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 			(result.data.grades ?? []) as string[],
 			taggedPointIds
 		);
-		const nodes = await loadNodesWithAncestors(locals.supabase, placementIds);
-		const allowed = taggableNodeIds(nodes.filter((n) => placementIds.includes(n.id)));
+		const allowed = taggableNodeIds(placementNodes.filter((n) => placementIds.includes(n.id)));
 		const tagged = new Set(taggedPointIds);
 		for (const g of grades) {
 			const full = await getProgrammeTreeKeeping(locals.supabase, g, taggedPointIds);
@@ -166,6 +184,8 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 		assignmentCount,
 		curriculumByGrade,
 		exerciseUnranked,
-		taggedPointIds
+		taggedPointIds,
+		notions,
+		nodes: activeNodes
 	};
 };

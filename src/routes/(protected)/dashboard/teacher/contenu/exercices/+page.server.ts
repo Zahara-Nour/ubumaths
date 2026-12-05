@@ -45,6 +45,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	const topic = url.searchParams.get('topic');
 	const grades = url.searchParams.get('grades')?.split(',').filter(Boolean);
 	const search = url.searchParams.get('search') || '';
+	const unranked = url.searchParams.get('non_rangees') === '1';
 	const page = parseInt(url.searchParams.get('page') || '1');
 	const limit = parseInt(url.searchParams.get('limit') || '50');
 	const sortByParam = url.searchParams.get('sortBy');
@@ -70,6 +71,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		topic?: string;
 		grades?: GradeCode[];
 		search?: string;
+		unranked?: boolean;
 	} = {};
 
 	if (category && validCategories.includes(category)) {
@@ -90,6 +92,10 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	if (search) {
 		filters.search = search;
+	}
+
+	if (unranked) {
+		filters.unranked = true;
 	}
 
 	// Fetch exercises
@@ -118,7 +124,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 			tags: tags || [],
 			topic: topic || '',
 			grades: grades || [],
-			search
+			search,
+			unranked
 		},
 		sortBy,
 		sortOrder
