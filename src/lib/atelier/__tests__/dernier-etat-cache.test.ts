@@ -133,8 +133,9 @@ describe('la dernière expression, tenue par la mémoire (C9-N3, C9-N5)', () => 
 	});
 
 	it('pnpm math : la reprend aussi, d’une ligne à l’autre', () => {
+		// Écrite comme l'Atelier depuis l'étape D (une seule conduite)
 		expect(terminalAnswers(['x^2 + 2x + 1', 'a = 3', '.hash'])).toEqual([
-			'x^2+2x+1  (variables: x)',
+			'x^2+2x+1',
 			'a = 3',
 			'Hash: V(x)^2+2*V(x)+1'
 		]);

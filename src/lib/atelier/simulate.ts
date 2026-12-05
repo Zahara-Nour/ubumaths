@@ -12,7 +12,7 @@
  * @module atelier/simulate
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import { isList, type ListObject } from './types';
 import { readListValue } from './parse';
 import { nextName } from './names';
@@ -104,7 +104,7 @@ export function lawFractions(values: ListObject, probabilities: ListObject): Law
 	};
 }
 
-function listNamed(atelier: Atelier, name: string): ListObject | null {
+function listNamed(atelier: CalcHolder, name: string): ListObject | null {
 	const object = atelier.get(name);
 	return object !== undefined && isList(object) ? object : null;
 }
@@ -122,7 +122,7 @@ function frequency(count: number, n: number): string {
 
 /** Les deux listes nommées et leur loi en fractions, ou le refus */
 function listsAndLaw(
-	atelier: Atelier,
+	atelier: CalcHolder,
 	valuesName: string,
 	probabilitiesName: string
 ):
@@ -168,7 +168,11 @@ function thousandth(value: number): string {
  * @param argument ce qui suit `.simuler`, les NOMS tels que tapés
  * @param seed la graine de ces tirages (Q76), affichée et rejouable
  */
-export function simulateCommand(atelier: Atelier, argument: string, seed: number): SimulateResult {
+export function simulateCommand(
+	atelier: CalcHolder,
+	argument: string,
+	seed: number
+): SimulateResult {
 	const parts = argument.trim().split(/\s+/);
 	if (parts.length < 3) return { ok: false, message: USAGE };
 	// « 1 000 » s'écrit avec une espace en français : les morceaux de n se recollent
@@ -213,7 +217,11 @@ export function simulateCommand(atelier: Atelier, argument: string, seed: number
 }
 
 /** `.fréquence L M n` : la moyenne des tirages selon n, et sa courbe (Q74, Q81) */
-export function frequencyCommand(atelier: Atelier, argument: string, seed: number): SimulateResult {
+export function frequencyCommand(
+	atelier: CalcHolder,
+	argument: string,
+	seed: number
+): SimulateResult {
 	const parts = argument.trim().split(/\s+/);
 	if (parts.length < 3) return { ok: false, message: FREQUENCY_USAGE };
 	const [valuesName, probabilitiesName, ...rest] = parts;
@@ -238,7 +246,11 @@ export function frequencyCommand(atelier: Atelier, argument: string, seed: numbe
 }
 
 /** `.échantillons L M N n` : N échantillons de taille n, et leur histogramme (Q75, Q82) */
-export function samplesCommand(atelier: Atelier, argument: string, seed: number): SimulateResult {
+export function samplesCommand(
+	atelier: CalcHolder,
+	argument: string,
+	seed: number
+): SimulateResult {
 	const parts = argument.trim().split(/\s+/);
 	// Deux nombres : pas d'espace de milliers ici (« 1 000 » serait ambigu)
 	if (parts.length !== 4) return { ok: false, message: SAMPLES_USAGE };

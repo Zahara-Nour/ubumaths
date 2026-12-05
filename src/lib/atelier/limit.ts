@@ -19,7 +19,7 @@
  * @module atelier/limit
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import type { CalcResult } from './calcul';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { LimitDirection } from '#lib/mathAST/limits/types.ts';
@@ -54,7 +54,7 @@ import { limitSteps, type LimitQuestion as StepsQuestion, type LimitSteps } from
 
 /** Ce que `.limite` attend de l'atelier. */
 export interface LimitContext {
-	readonly atelier: Atelier;
+	readonly atelier: CalcHolder;
 	/** Les noms de l'atelier remplacés par leurs expressions ; `null` si illisible. */
 	readonly substitute: (text: string) => string | null;
 	/** Le message d'une expression illisible, commun aux commandes. */
@@ -243,7 +243,7 @@ const CITED_ALONE = /^([A-Za-z](?:_\d+)?)(['′]*)\s*(?:\(([^()]*)\)|_\{?\s*([A-
  * composée d'une fonction à ensemble choisi. Une suite se lit `u`, `u_n` ou
  * `u(n)`, calculée en n.
  */
-function citedObject(atelier: Atelier, typed: string): CitedObject | null {
+function citedObject(atelier: CalcHolder, typed: string): CitedObject | null {
 	const match = CITED_ALONE.exec(typed.trim());
 	if (match === null) return null;
 	const [, base, primeMarks, argument, index] = match;
@@ -279,7 +279,7 @@ function citedObject(atelier: Atelier, typed: string): CitedObject | null {
  * (`citedIntervalDomain` — une composée y est refusée).
  */
 function restrictedDomain(
-	atelier: Atelier,
+	atelier: CalcHolder,
 	cited: CitedObject | null,
 	typed: string,
 	letter: string
@@ -309,7 +309,7 @@ function shownBody(cited: CitedObject | null, expression: MathNode, letter: stri
 }
 
 /** Le nom de la première suite de l'atelier que cite l'expression tapée (`u_k + 1`), sinon `null`. */
-function citedSequence(atelier: Atelier, typed: string): string | null {
+function citedSequence(atelier: CalcHolder, typed: string): string | null {
 	for (const object of atelier.objects) {
 		if (object.kind !== 'sequence') continue;
 		if (new RegExp(`(?<![A-Za-z_\\\\])${object.name}(?![A-Za-z0-9])`).test(typed))
@@ -323,7 +323,7 @@ function citedSequence(atelier: Atelier, typed: string): string | null {
  * compose un APPEL (`(1/k)`), alors que `u_n` deviendrait `(1/n)_n`, un
  * indice illisible (`.limite u_n + 1 en +∞`).
  */
-function withSequenceCalls(atelier: Atelier, typed: string): string {
+function withSequenceCalls(atelier: CalcHolder, typed: string): string {
 	let text = typed;
 	for (const object of atelier.objects) {
 		if (object.kind !== 'sequence') continue;

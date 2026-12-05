@@ -15,7 +15,7 @@
  * @module atelier/filter
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import { isList, isQualitative, type ListObject } from './types';
 import { nextName } from './names';
 import { individualEntries, readListValue } from './parse';
@@ -209,7 +209,7 @@ function written(criterion: Criterion, nested = false): string {
 // Évaluation
 // =============================================================================
 
-function listNamed(atelier: Atelier, name: string): ListObject | null {
+function listNamed(atelier: CalcHolder, name: string): ListObject | null {
 	const object = atelier.get(name);
 	return object !== undefined && isList(object) ? object : null;
 }
@@ -300,7 +300,7 @@ function absentValues(criterion: Criterion, lists: ReadonlyMap<string, ListObjec
 }
 
 /** `.filtrer <critère>` ou `.filtrer N si <critère>` */
-export function filterCommand(atelier: Atelier, argument: string): FilterResult {
+export function filterCommand(atelier: CalcHolder, argument: string): FilterResult {
 	const text = argument.trim();
 	// `N si …` : la liste à filtrer, puis le critère
 	const target = /^(\S+)\s+si\s+(.+)$/i.exec(text);

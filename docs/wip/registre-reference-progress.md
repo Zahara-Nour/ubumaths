@@ -6,19 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 de l'étape D écrite (après #3674)._
+_Mis à jour le 2026-12-05, PR D1 codée et revue (pas encore mergée)._
 
-- **État** : étape C CLOSE (recomptée, § « Étape C — recomptage »). Phase 0 de l'étape D écrite
-  (§ « Étape D — phase 0 », fin du journal) : sonde Atelier contre `pnpm math`, comportements
-  D-N1 à D-E1, questions Q-D1 à Q-D6. Rien n'est codé. Aucun worktree. Pas de `deploy:prod`.
-- **Prochaine action** : selon les réponses de David, PR D1 (conduite commune d'une ligne,
-  `pnpm math` branché dessus) dans `ubumaths-wt-registre-reference-d1`.
-- **En attente de David** : Q-D1 à Q-D6 (recos : a, a, a, a, a, a).
+- **État** : phase 0 de D validée (Q-D1 à Q-D6, toutes (a)). PR D1 codée, revue Opus sans
+  bloquant : `pnpm math` passe par `runInput` (type `CalcHolder`, `LineSession`). Pas de
+  `deploy:prod` demandé.
+- **Prochaine action** : merger D1, puis PR D2 (commandes par la conduite : `.aide` de l'Atelier,
+  commandes de données refusées, phrases sans « dans l'atelier », gardes, doc versée, clôture).
+- **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
   `diaporama` client flaky sous charge (vert seul).
-- **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-<suite>`).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-d1`, `feat/registre-reference-d1`.
 
 - **Bloc précédent (après #3674)** : C9b mergée ; prochaine : recompter l'étape C.
 
@@ -7202,3 +7202,52 @@ LaTeX ni étapes. L'Atelier l'appelle puis habille ; `pnpm math` l'appelle puis 
 réponse de l'Atelier, les mêmes enchaînements des deux côtés) ; garde : `session.ts` ne contient
 plus « pas encore ». Revue : `code-reviewer` Opus (mathAST, correction des réponses). Pas de
 migration, pas de données d'élèves.
+
+### Réponses de David (2026-12-05, « je valide ») — NE PAS reposer
+
+Q-D1 (a) une seule conduite sans écran, appelée par l'Atelier et `pnpm math` ; Q-D2 (a) commandes
+de données refusées d'une phrase dans `pnpm math` ; Q-D3 (a) les phrases sans « dans l'atelier »,
+partout ; Q-D4 (a) sous-commandes à un coup gardées ; Q-D5 (a) `.aide` de l'Atelier ; Q-D6 (a)
+deux PR, **D1** (conduite commune, `pnpm math` branché, D-N1 à D-N7) puis **D2** (mots, aide,
+données, gardes, doc versée, clôture).
+
+## PR D1 — la conduite commune d'une ligne (2026-12-05)
+
+Worktree `ubumaths-wt-registre-reference-d1`, branche `feat/registre-reference-d1`.
+
+### Écriture
+
+- **Trouvé en lisant le code** : la conduite (`runInput`, `calcul.ts`) se charge déjà sous `tsx`
+  (essai réel) ; elle ne dépendait de la classe `Atelier` que par son TYPE. Donc pas de module
+  neuf ni de déplacement : la conduite reçoit l'outil par un type, `calcul.ts` ne maigrit PAS de
+  300 lignes (annoncé en phase 0, faux) — l'essentiel de Q-D1 (a), une seule conduite, est tenu.
+- **`CalcHolder`** (`atelier/calc-holder.ts`, un type seul) : ce que la conduite demande à
+  l'outil, sur le modèle de `DefinitionHolder` / `FigureHolder` ; `setPlotted` et
+  `createDerivative` facultatifs (sans écran, rien) ; `screen` = l'Atelier lui-même (getter
+  `Atelier.screen`), pour `.tabuler`, `.relever` (grille) et la carte `f⁻¹`. Sans `screen` :
+  « .tabuler : seulement dans l'Atelier. », `.réciproque f` sans carte.
+- **`LineSession`** (la session de la conduite, `atelier: CalcHolder`) ; `CalcSession` (la vue
+  Calcul) l'étend avec `atelier: Atelier` : les 327 fichiers de tests ne bougent pas. Types
+  élargis à `CalcHolder` dans `simulate`, `cross`, `compare`, `filter`, `listing`, `limit`,
+  `piecewise-solve` (aucun changement de comportement).
+- **`pnpm math`** : `runLine` → `runInput` pour toute ligne qui n'est pas une commande ;
+  `holderOf(memory)` ; `describe` écrit l'objet comme sa carte (`u(n+1) = … avec u(0) = …`,
+  `d : y = …`, `sur [0 ; 5]`). Retirés de `session.ts` : `RECURRENCE`, `CURVE_DEFINITION`,
+  `SACK_ASSIGNMENT`, `notYet`, `defineStored`, la lecture des définitions. Les commandes passent
+  encore par le registre seul (D2).
+- **Changé sans demande** (la règle : l'Atelier fait foi) : `g(2)` → `2b` (avant
+  `2b  (variables: b)`), `x^2 + 2x + 1` → `x^2+2x+1` ; `b <- 5` → « Pour définir « b », écris
+  b = 5. » (avant : la phrase générale de `pnpm math`).
+- **Tests** : `pnpm-math-complet.test.ts` (31, chaque ligne jouée des deux côtés, comparée mot pour
+  mot), rouges avant le code (31 sur 31) ; `session.test.ts` B8 réécrit (les genres se
+  définissent), B7/B10 suivent l'Atelier ; gardes `une-seule-lecture` (`pnpm math` passe par
+  `runInput`, ne lit plus rien lui-même) et `dernier-etat-cache` remises d'accord. Suites
+  `atelier`, `object-memory`, `math-terminal`, `mathAST/cli`, `differentiation` (11 756) et client
+  `atelier` + `routes` (899) vertes ; `check:incremental` 0, cliquet tenu.
+- **Revue `code-reviewer` Opus (2026-12-05)** : aucun bloquant, Atelier vérifié inchangé, `holderOf`
+  essayé sous `tsx` (lois, mode, réciproque). Trois nits corrigés : la ligne d'une définition
+  assertée (D-N1, D-N2), les phrases exactes de `ln x` et `(1 ; 2)` (D-N6). Reste pour D2 : la
+  branche « seulement dans l'Atelier » (`screenOnly`) sans test, injoignable tant que les
+  commandes contournent la conduite.
+- `statistiques.md` couvre `simulate`, `compare`, `filter` : seuls leurs types ont changé
+  (`CalcHolder`), ligne `Doc-inchangée:` dans le commit.
