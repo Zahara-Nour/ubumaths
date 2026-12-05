@@ -283,6 +283,8 @@ possible.
   masqué (`etiquette="aucune"`, `labelHidden`, `Figure.setLabelHidden`) est respecté pour les
   POINTS sur les quatre surfaces (écran, SVG, TikZ, Typst — croix comprise, depuis le
   2026-10-19) ; droites, segments et cercles l'ignorent encore à l'écran.
+  Un point dont le nom commence par `_` (`_p4 = point(3, 0)`) est créé nom masqué
+  (`hideUnderscoreLabel` de `dsl/interpreter.ts`, écart V139) ; un `etiquette=` explicite l'emporte.
   Figure à coder (`verifier: codes`, sans l'outil Noms) : un nom sans `etiquette=` prend le côté du
   plus grand vide entre les côtés du sommet (`codesNamePositions` de `questions/construction/codes.ts`,
   posé par `withLabelPositions` de `ubumark/utils/figure-scene.ts` ; écran par la prop
@@ -322,21 +324,24 @@ d = mediatrice(A, B) @euclide @arcs_egaux @complet -arcs
 - **Sans décorateur** (mode `direct`), l'exécuteur déduit l'animation des objets créés : règle pour
   un segment, compas pour un cercle ou un arc, durées proportionnelles
   (`MS_PER_PIXEL`, `MS_PER_DEGREE`, bornées par `MIN_STEP_DURATION` / `MAX_STEP_DURATION`).
+  Un polygone se trace côté par côté à la règle (côté déjà tracé sauté), un vecteur comme un
+  segment, pointe à l'arrivée (`buildImplicitTrace` de `executor.ts`, `polygon-sides.ts`).
 - **Chorégraphies** : un décorateur choisit `contrainte` (`direct`, `euclide`, `equerre`, `mesure`),
   `methode` (une « voie » du registre) et `visibilite` (`epure`, `squelette` par défaut, `complet`) ;
   `+arcs` / `-arcs`, `traces`, `marqueurs`, `points_aux` ajustent ce qui reste visible (le dernier
   l'emporte). Validation stricte : `resolveDecorators` lève `DecoratorResolveError` avec indice.
 - **Registre** (`core/choreographies/registry.ts`) :
 
-| Builtin              | `@euclide`                                  | `@equerre`                               | `@mesure`       |
-| -------------------- | ------------------------------------------- | ---------------------------------------- | --------------- |
-| `mediatrice`         | `arcs_egaux`, `cercles_rayon_ab`            | —                                        | `regle_equerre` |
-| `bissectrice`        | `arcs_egaux`, `arc_milieu`                  | —                                        | `rapporteur`    |
-| `perpendiculaire`    | `rayon_libre`, `arcs_egaux`                 | `pose_equerre`                           | —               |
-| `parallele`          | `parallelogramme`, `double_perpendiculaire` | `pose_equerre`, `double_perpendiculaire` | —               |
-| `cercle_circonscrit` | `mediatrices`                               | —                                        | —               |
-| `transporte`         | `compas_report`                             | —                                        | —               |
-| `milieu`             | —                                           | —                                        | `regle_graduee` |
+| Builtin                | `@euclide`                                  | `@equerre`                               | `@mesure`       |
+| ---------------------- | ------------------------------------------- | ---------------------------------------- | --------------- |
+| `mediatrice`           | `arcs_egaux`, `cercles_rayon_ab`            | —                                        | `regle_equerre` |
+| `bissectrice`          | `arcs_egaux`, `arc_milieu`                  | —                                        | `rapporteur`    |
+| `perpendiculaire`      | `rayon_libre`, `arcs_egaux`                 | `pose_equerre`                           | —               |
+| `parallele`            | `parallelogramme`, `double_perpendiculaire` | `pose_equerre`, `double_perpendiculaire` | —               |
+| `cercle_circonscrit`   | `mediatrices`                               | —                                        | —               |
+| `transporte`           | `compas_report`                             | —                                        | —               |
+| `milieu`               | —                                           | —                                        | `regle_graduee` |
+| `triangle_equilateral` | `deux_arcs`                                 | —                                        | —               |
 
 - **Erreurs** : `ConstructionExecutor.load()` ne lève que les erreurs de syntaxe ; une erreur
   d'exécution est rangée dans `executor.loadError` (le lecteur garde la figure partielle et affiche
