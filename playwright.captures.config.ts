@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { requestedProjects } from './e2e/verifs/projets';
+import { requestedProjects, traceFor } from './e2e/verifs/projets';
 import { devServerCommandFromPackage } from './e2e/verifs/serveur-de-dev';
 
 /**
@@ -57,7 +57,14 @@ export default defineConfig({
 			use: { ...devices['Desktop Chrome'] }
 		},
 		...(process.env.CAPTURES_IPHONE === '1'
-			? [{ name: 'iphone', dependencies: ['comptes'], use: { ...devices['iPhone 15'] } }]
+			? [
+					{
+						name: 'iphone',
+						dependencies: ['comptes'],
+						// WebKit sous macOS : trace sans captures (`traceFor`, WindowServer)
+						use: { ...devices['iPhone 15'], trace: traceFor('webkit', 'retain-on-failure') }
+					}
+				]
 			: [])
 	],
 	webServer: {

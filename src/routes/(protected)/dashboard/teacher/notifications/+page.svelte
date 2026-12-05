@@ -32,9 +32,27 @@
 	let isSubmitting = $state(false);
 	let showForm = $state(false);
 
+	// Filtre « Non assignés » : les élèves hors-classe (écart D37). Jamais envoyé
+	// comme classe : le champ caché `classIds` n'existe qu'en ciblage par classe.
+	const HORS_CLASSE = 'hors-classe';
+
 	// Get students for selected classes
 	const availableStudents = $derived(
-		targetType === 'users' ? data.students.filter((s) => selectedClassIds.includes(s.class_id)) : []
+		targetType === 'users'
+			? [
+					...data.students.filter((s) => selectedClassIds.includes(s.class_id)),
+					...(selectedClassIds.includes(HORS_CLASSE)
+						? data.unassignedStudents.map((s) => ({ ...s, class_id: HORS_CLASSE }))
+						: [])
+				]
+			: []
+	);
+
+	// Classes proposées, et la rubrique « Non assignés » en ciblage par élève
+	const classFilters = $derived(
+		targetType === 'users' && data.unassignedStudents.length > 0
+			? [...data.classes, { id: HORS_CLASSE, name: 'Non assignés' }]
+			: data.classes
 	);
 
 	// Items for MySelect dropdowns
@@ -201,7 +219,7 @@
 									: `Filtrer par ${lore.entities.class}`}
 							</Label>
 							<div class="grid gap-2 sm:grid-cols-2">
-								{#each data.classes as cls (cls.id)}
+								{#each classFilters as cls (cls.id)}
 									<label class="flex items-center gap-2 rounded border p-2 hover:bg-muted">
 										<input
 											type="checkbox"

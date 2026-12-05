@@ -5,20 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; forme finale de `.résoudre` reçue (C10a, #3635)._
+_Mis à jour le 2026-12-05, après #3683 (K11a, Statistiques à une variable)._
 
-- **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
-  « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
-  Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
-- **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
-  questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
-  effectifs cumulés : **C8a bis**, juste après C10a (ordre validé par David). Dès l'un livré : worktree `calculatrice-k8` ou
-  `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
-- **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
-- **En attente de David** : rien.
+- **État** : K0 à K8 et **K11a** mergées (#3683 : grille Valeur | Effectif, Résumé collège /
+  lycée, tableau des fréquences, bâtons, boîte à moustaches, copie ; revue corrigée).
+- **Prochaine action** : au choix de David — **tableau de valeurs** de Fonctions (`.tabuler`,
+  `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ; K12 : phase 0 à faire.
+- **En attente de David** : les 6 écarts de choix de K11a (§ « K11a — écriture ») ; le choix de
+  la prochaine PR.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
-  module « résoudre » (§ « Forme finale de `.résoudre` »). Au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
-  exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
+  module « résoudre ». Un calcul exact de `2^(10^9)` gèle. En DEG, une commande d'analyse qui
+  écrit sin / cos est refusée dans Calculs (passer par f). Dans une case de Statistiques, π
+  s'écrit `\pi` pour le registre (`pi` en mot est refusé).
 - **Worktree / branche** : aucun.
 
 ---
@@ -1409,3 +1407,148 @@ node? }` (texte et LaTeX à la française par la porte ; `node` = valeur exacte)
   ]0 ; 1000[) ; dérivée non calculable sans intervalle (demande un intervalle).
 - Ordonnées exactes réduites partout dans le registre (`2∛2`, `∜125/5`, `2√6/5`).
 - Suite : C10b-3 (tangente, intégrale), C10b-4 (asymptotes).
+
+### K8 — écriture (2026-12-05, branche `feat/calculatrice-k8`)
+
+- Go de David (« go ») après les messages de `registre-reference` : C10b entier, C8c et C9 mergés.
+- **Logique** `fonctions.ts` : `curveFunctionsOf` (mémoire de K7, corps du contexte de calcul,
+  converti en DEG), `nextFunctionName`, `defineFunction` (la ligne `g(x) = …` par
+  `runCalculsLine`), `runCurveTool` (six outils). Chemin retenu après sonde : lignes **tapées**
+  (porte `executeTyped`) avec le contexte de la calculatrice lu en radians — la langue interne
+  refuse `\pi` (`toCustom` l'écrit ainsi), et `.solve` ne range aucun point pour une réponse en
+  degrés. Coordonnées habillées par `dressed` de `calculs.ts` (exportée, comme `contextOf`) : le
+  registre relit l'écriture exacte pour donner `fullDecimal`.
+- **Écran** `FonctionsApp.svelte` ; `GraphSVG` gagne `analysisMarks` et `overlay` (doc du
+  grapheur) ; `outwardBounds` exporté de `registry-questions.ts`. Fonctions dans `READY_APPS` :
+  `tabuler`, `évaluer`, `intégrer` (lycée) passent désormais dans Calculs.
+- **Tests** : `fonctions.test.ts` (22, rouges avant le module), `fonctions.svelte.test.ts` (5) ;
+  deux tests qui prenaient Fonctions pour une application « pas prête » passent à Suites /
+  Statistiques.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree, sans
+  erreur de console) : deux fonctions, zéros, antécédents de 3 (droite y = 3), intersection,
+  tangente en 1, intégrale de 0 à 1, saisie d'une case avec le clavier entier.
+- Écart de choix (à dire à David) : l'outil s'applique à la **fonction choisie** dans la liste
+  (pas de second choix de courbe après l'outil, sauf la seconde courbe d'une intersection).
+
+### K8 — revue (2026-12-05, `code-reviewer` Opus : « à corriger »)
+
+Corrigés (tests ajoutés, rouges sur l'ancien code d'après les sondes de la revue) :
+
+- **Calculs en DEG** : `intégrer sin(x) de 0 à 90` répondait 1 − cos(90 rad) (commande ouverte par
+  `READY_APPS`). Une commande d'analyse (`intégrer`, `évaluer`, `tabuler`, `dériver`, `limite`)
+  qui écrit sin / cos / tan est refusée en DEG : « En degrés, définis d'abord la fonction
+  (f(x) = sin(x)), puis tape la commande avec f. » (par une fonction nommée, le contexte la relit
+  en degrés). Le défaut existait déjà pour `dériver`.
+- **Commandes selon les applications de la question** (décision 22) : `commandStatus` /
+  `acceptedCommands` prennent les applications cochées ; le panneau les passe à Calculs. En prod,
+  aucun modèle n'a encore de réglage « Calculatrice » (requête en lecture, 2026-12-05) : rien
+  de publié ne change.
+- **Ensemble = toute la fenêtre** (`(x+1)²` et `x²+2x+1`, `f(x) = 3` et k = 3) : « Les courbes
+  … sont confondues dans la fenêtre. » / « f(x) = 3 pour tout x de la fenêtre. » / « f est nulle
+  sur toute la fenêtre. » au lieu de « Aucun… ».
+- **DEG, case trigonométrique** : `cos(30)` passe par sa valeur exacte `sqrt(3)/2` ; `sin(10)` par
+  son approchée, et tout ce qui en sort est approché (plus de fausse fraction à 15 chiffres).
+  L'habillage suit l'unité réelle (Q8 : une exacte qui garde un cosinus, en DEG, approchée seule).
+- **Intersection** à coordonnées mixtes `(1/2 ; 1)` : copie exacte proposée, plus de `1/2 = 0,5`.
+- **Tangente** : f′(a) et l'équation sur deux lignes, chacune copiable ; titre « Tangente à f en a ».
+- **Fenêtre en y aussi** : un point hors du dessin n'est ni listé ni marqué.
+- Refus jamais vides ; fenêtre vide : « La fenêtre est vide : touche la maison. »
+- **Zoom ou déplacement** après un outil à points : « La fenêtre a changé : relance l'outil. »,
+  marques effacées ; marques d'une courbe cachée par l'œil masquées.
+
+**Q-K8-6 — à trancher par David** : `.variations … dans ]a ; b[` dit « global » pour un extremum
+global sur la FENÊTRE. x³ − 3x vue sur [−1,5 ; 1,5] → « maximum 2 en x = −1 », alors que sur ℝ
+c'est un maximum local ; dézoomé, il devient « maximum local ». (a) écrire « maximum sur la
+fenêtre » quand c'est global sur la fenêtre, « maximum local » sinon (reco : vrai et lisible,
+le mot dit ce qui a été cherché) ; (b) toujours « maximum local » ; (c) demander à `.variations`
+l'étude sur ℝ pour décider global / local (plus juste, mais l'étude exacte peut échouer).
+
+**Q-K8-6 tranchée** (David, 2026-12-05 : « je préférerai c, à défaut a ») : la nature vient de
+l'étude sur tout l'ensemble (`.variations f(x)` sans `dans`) — « maximum » / « maximum local » ;
+à défaut (étude refusée, approchée, ou qui ne range pas ce point, comme sin), « maximum sur la
+fenêtre » / « maximum local » d'après la fenêtre (`extremumName`, `extremaOnReals`).
+
+### K11a — écriture (2026-12-05, branche `feat/calculatrice-k11a`)
+
+- Go de David (« je te laisse choisir. go ») : K11a prise avant le tableau de valeurs, sa phase 0
+  étant déjà validée.
+- **Logique** `statistiques.ts` : `statsLineOf` (la grille → `.stats …`, case marquée),
+  `runStatistics` (registre, grandeurs du préréglage, habillage Q-K11-1 (a) par division posée
+  de `fraction`, tableau `frequencyRows`, blocs `barres et `boite-a-moustaches fabriqués),
+  `nextCell` / `nextRow` / `clearRow`. **Écran** `StatistiquesApp.svelte` (Données / Résumé),
+  branché dans la coquille et le panneau d'une question. Clavier : bloc et ⇥ de Statistiques
+  (`appBlock` / `fixedPad` prennent l'application), action `grid`. Stockage : champ
+  `statistiques` (Zod, `isSafeLatex`, 200 lignes). `READY_APPS` + `statistiques`.
+- **Tests** : `statistiques.test.ts` (40, la commande `stats` de Calculs rouge avant
+  `READY_APPS`), `statistiques.svelte.test.ts` (6), `storage.test.ts` (+3) ; deux tests qui
+  prenaient Statistiques pour « pas prête » passent à Suites / binomiale.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 au clavier virtuel et ordi 1440 au
+  clavier physique, serveur du worktree, sans erreur de console) : saisie, ⌄ / « Clavier »,
+  Résumé lycée et collège, tableau, bâtons, boîte. Défauts trouvés et corrigés : Tab frappé juste
+  après un chiffre perdait la case (`commitField`) ; en-tête de grille transparent ; clavier qui
+  sortait de l'écran du téléphone ; « Case suivante » déjà le nom de ▢→ (renommée « Case à
+  droite »).
+- **Écarts de choix (à dire à David)** :
+  1. ↵ (et Entrée) ouvre le Résumé (décision 28 : la touche qui calcule) ; Tab = Case →,
+     Maj + Entrée = Ligne suivante au clavier de l'ordinateur.
+  2. Copie : les lignes du Résumé seulement (K11a-N4), pas les cases du tableau.
+  3. Fréquences en % écrites comme le Résumé : 7 chiffres, `≈ 14,28571 %`.
+  4. `ajustement` tapé dans Calculs : lycée seulement (deux variables, décisions 11 et 16) ;
+     sinon il passait au collège dès Statistiques prête.
+  5. Pas de diagramme au-delà de 40 valeurs différentes (phrase à la place).
+  6. Téléphone couché : pas d'agencement à part (Calculs en a un) ; le clavier entier, la page
+     défile.
+
+### K11a — revue (2026-12-05, `code-reviewer` Sonnet : « à corriger », aucun bloquant)
+
+Corrigés, tests ajoutés :
+
+- Fraction à numérateur négatif ou avec √ (`\frac{-1}{3}`, `\frac{\sqrt{2}}{2}`), π seul : refusés
+  « Écris un nombre. » ; réécrits avant la ligne posée (`sqrt(…)`, `((a)/(b))`, π reste `\pi`,
+  que le registre lit — `pi` en mot, non).
+- Espace des milliers (`12 500`) : collée (12500) ; une case que le registre ne lit pas seule
+  (`3-`) est marquée au lieu d'afficher la syntaxe `.stats`.
+- Lecteur d'écran : chaque case dit son contenu (`speakLatexInFrench`), pas seulement sa place.
+- Échap quitte la saisie (Tab rendu au navigateur, WCAG 2.1.2).
+- Trou de modèle laissé vide : ni affiché brut, ni cause de perte de la grille au rechargement.
+- « Case trop longue » reste dit ; boîte à moustaches impossible (notation scientifique) : une
+  phrase.
+- Laissé (hors cas réels) : effectifs de 10²⁰ écrits `≈`.
+
+### Tableau de valeurs de Fonctions — phase 0 (2026-12-05, À VALIDER par David)
+
+Ce qui existe : `.tabuler` au registre (C8c, #3662) rend des lignes rangées (`tabulation` :
+abscisse, image ou raison de son absence, `TabulationCell.latex` pour l'exacte, `approximate`
+quand l'exacte n'est pas un décimal) ; bornes par défaut −5, 5, pas 1 (ou celles de l'intervalle
+fermé de f) ; au plus 200 lignes. La commande `tabuler` tapée dans Calculs marche depuis K8. Le
+tableau des termes d'une suite attend K10 (Suites).
+
+**Comportements proposés** :
+
+- **TV-N1** Collège et lycée : dans Fonctions, le tableau de la fonction choisie, avec trois cases
+  Début / Fin / Pas, remplies d'office par le registre (−5, 5, 1). Deux colonnes `x | f(x)`.
+- **TV-N2** Chaque case écrit l'exacte, et l'approchée en dessous quand l'exacte n'est pas un
+  décimal (décision 14) : `f(3) = 1/9`, puis `≈ 0,1111`.
+- **TV-N3** Dans une question, toucher une case de f(x) propose exacte / approchée pour la réponse,
+  comme l'historique (décision 7).
+- **TV-N4** En DEG, `sin x` se tabule en degrés (même chemin que les outils de K8).
+- **TV-L1** Pas de valeur (1/x en 0) : la case écrit « — », et la raison du registre en petit
+  (« pas de valeur (division par zéro) »).
+- **TV-L2** Un pas qui ne tombe pas juste (0 à 1 pas 0,3) : la note du registre sous le tableau.
+- **TV-L3** Plus de 200 lignes : le refus du registre, mot pour mot ; le tableau d'avant reste.
+- **TV-E1** Case Début / Fin / Pas illisible ou pas nul / négatif : le refus du registre, sous la
+  case.
+- Pas de colonne f′ (décision 15 ne la prévoit pas ; décision 10 : seulement sur cas réel).
+
+**Questions** :
+
+- **Q-TV-1 — Où ?** (a) deux onglets en haut de Fonctions, « Courbe » et « Tableau » (reco : le
+  téléphone n'a pas la place pour les deux, c'est le geste des calculatrices) ; (b) le tableau
+  sous la courbe, la page défile.
+- **Q-TV-2 — Plusieurs fonctions ?** (a) une colonne par fonction visible (œil ouvert) :
+  `x | f(x) | g(x)`, pour comparer f et g aux mêmes x (reco : exercice courant, « pour quelles
+  valeurs f(x) > g(x) ? ») ; (b) la fonction choisie seule.
+
+Tests prévus : unités (lecture des lignes rangées, cases vides, refus, DEG, plusieurs colonnes),
+composant (onglet, cases, copie), vu à l'écran téléphone et ordinateur. Revue : `code-reviewer`
+Sonnet.

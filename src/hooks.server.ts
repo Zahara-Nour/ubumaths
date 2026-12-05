@@ -17,6 +17,7 @@ import { redirect } from '@sveltejs/kit';
 import { initEnv } from '#lib/server/env.ts';
 import { getUserProfile } from '#lib/server/auth.ts';
 import { enforcePrivacy } from '#lib/server/private-response.ts';
+import { referrerPolicyFor } from '#lib/server/referrer-policy.ts';
 import { csrfHandle } from '#lib/server/csrfHandle.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -363,7 +364,8 @@ const securityHeadersHandle: Handle = async ({ event, resolve }) => {
 	// Set security headers
 	response.headers.set('Content-Security-Policy', csp);
 	response.headers.set('X-Content-Type-Options', 'nosniff');
-	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	// Pages à jeton : origine seule (écart L148, voir referrer-policy.ts).
+	response.headers.set('Referrer-Policy', referrerPolicyFor(event.route.id));
 	response.headers.set('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
 
 	// X-Frame-Options (legacy, complementary to frame-ancestors)

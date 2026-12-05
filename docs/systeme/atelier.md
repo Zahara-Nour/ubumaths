@@ -119,7 +119,7 @@ Ceux du code et de l'interface :
 
 **Vue Calcul** (saisie, commandes, historique) :
 
-- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`)
+- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`). La conduite d'une ligne est COMMUNE à l'Atelier et à `pnpm math` (étape D, PR D1) : elle reçoit une `LineSession`, dont l'outil (`CalcHolder`, `calc-holder.ts`, un type seul) range dans sa mémoire ; l'Atelier y ajoute `screen` (lui-même : la grille et les cartes de `.tabuler`, `.relever`, `f⁻¹`), `setPlotted` et `createDerivative`. Sans `screen`, `.tabuler` et `.relever` répondent « .tabuler : seulement dans l'Atelier. » et `.réciproque f` répond sans carte. `CalcSession` = la session de l'Atelier lui-même
 - `src/lib/atelier/desk.svelte.ts` — `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu
 - `src/lib/atelier/commands.ts` — Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)
 - `src/lib/atelier/help.ts` — `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`
@@ -286,7 +286,8 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   l'habillage (`figureDeskOf`, `figureResult`, « ≈ », « Garder », étapes retirées). Comportement
   identique à celui d'avant C7b : `atelier/__tests__/figure-dans-une-ligne.test.ts` (98 lignes
   relevées sur le code d'avant ; le module seul, sur une mémoire sans `Atelier` ; garde : plus
-  aucune de ces fonctions dans `calcul.ts`). `pnpm math` ne passe pas encore par là (étape D).
+  aucune de ces fonctions dans `calcul.ts`). `pnpm math` passe par là depuis l'étape D (PR D1) : il
+  appelle `runInput` lui-même (ci-dessous).
 - **Restent dans `atelier.svelte.ts`** : les étapes et l'annulation, la dérivée et la réciproque
   créées d'un geste, curseurs et points glissés, la mise en forme et les diagrammes, la photo
   d'Annuler, le contenu de la pochette (c'est son affichage, écrit par `setPouch` seulement).

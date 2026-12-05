@@ -327,7 +327,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   `regenerateJoinCode`, `toggleRegistration` (`classes.registration_open`).
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
-  `get_teacher_classes_with_students`), `getUnassignedStudents`. Toutes lisent la préférence de mode
+  `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,
+  écart L147), `getUnassignedStudents`. Toutes lisent la préférence de mode
   test par `getTeacherTestMode` (`src/lib/server/test-mode.ts`).
 - Routes JSON des classes : `src/routes/api/teacher/classes/+server.ts` (les classes du prof,
   avec leurs effectifs),

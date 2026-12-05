@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > terme général",
+		"point": "1SPE-373"
+	},
+	"title": "Cours : terme général d'une suite géométrique (carte)",
+	"description": "Carte de cours : uₙ = u₀qⁿ, uₙ = uₚqⁿ⁻ᵖ.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle est la formule du terme général d'une suite **géométrique** de raison $q$ ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Pour tout entier naturel $n$, $u_n=u_0\\times q^n$.",
+					"Plus généralement, pour tous entiers naturels $n\\geqslant p$, $u_n=u_p\\times q^{n-p}$ : de $u_p$ à $u_n$, on multiplie $n-p$ fois par la raison."
+				]
+			},
+			"hint": "Combien de fois multiplie-t-on par la raison pour aller de $u_0$ à $u_n$ ?"
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

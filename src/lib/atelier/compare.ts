@@ -13,7 +13,7 @@
  * @module atelier/compare
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import { isList, isQualitative, type ListObject } from './types';
 import { summarizeList, type Summary } from '#lib/statistics/describe.ts';
 import { buildComparisonScene } from '#lib/ubumark/utils/comparison-scene.ts';
@@ -76,7 +76,7 @@ export function compareProblem(first: ListObject, second: ListObject): string | 
 }
 
 /** `.comparer L M` */
-export function compareCommand(atelier: Atelier, argument: string): CompareResult {
+export function compareCommand(atelier: CalcHolder, argument: string): CompareResult {
 	const parts = argument
 		.trim()
 		.split(/\s+/)

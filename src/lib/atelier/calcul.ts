@@ -11,6 +11,7 @@
  */
 
 import type { Atelier, Created, Refused } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import type { AtelierObject, ObjectKind } from './types';
 import { dependsOnMessage, parametersOf } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
@@ -214,9 +215,12 @@ import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
 // Types
 // =============================================================================
 
-/** Ce sur quoi la vue Calcul travaille : l'atelier, et le moteur qui le reflète. */
-export interface CalcSession {
-	readonly atelier: Atelier;
+/**
+ * Ce sur quoi la conduite d'une ligne travaille : l'outil devant elle (l'Atelier,
+ * ou `pnpm math` sur sa mémoire nue — étape D, PR D1), et le moteur.
+ */
+export interface LineSession {
+	readonly atelier: CalcHolder;
 	readonly engine: WebReplEngine;
 	/**
 	 * La graine d'une simulation (Q76) : une nouvelle à chaque fois, affichée.
@@ -229,6 +233,11 @@ export interface CalcSession {
 	 * mémoire (PR C9a, C9-L1). Absent : la console de l'élève.
 	 */
 	readonly quiet?: true;
+}
+
+/** La session de la vue Calcul : l'Atelier lui-même, avec sa grille et ses cartes. */
+export interface CalcSession extends LineSession {
+	readonly atelier: Atelier;
 }
 
 /**
@@ -431,7 +440,7 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
  * `P(X ⩽ 3)`, `E(X)`, `P(X ⩽ 3) ; P(X ⩽ 4)` tapés seuls (V187, V191) — sauf
  * `E(X)` quand l'élève a un objet `E` : c'est le sien, la ligne se calcule.
  */
-function isLawQueryLine(atelier: Atelier, input: string): boolean {
+function isLawQueryLine(atelier: CalcHolder, input: string): boolean {
 	const pieces = lawQueriesOf(input);
 	if (pieces === null) return false;
 	// Plusieurs questions : le registre refuse le mélange avec une fonction `E` (revue)
@@ -447,7 +456,7 @@ function isLawQueryLine(atelier: Atelier, input: string): boolean {
  * la loi ; sans lui, `P(X ⩽ 3)` répondait « Nombre « 3 » écrit après un
  * facteur… » et `P(X\leqslant 3)` se recopiait tel quel.
  */
-function eventProbability(session: CalcSession, input: string): CalcResult {
+function eventProbability(session: LineSession, input: string): CalcResult {
 	// Le registre relit la loi dans le contexte de calcul (`lawOf`, PR C8b)
 	const result = calculate(session, input);
 	return result.success
@@ -489,7 +498,7 @@ const TERM = /(?<![A-Za-z_])([A-Za-z](?:_\d+)?)\(([^()]*)\)/g;
  * Oui quand u est une suite ou une fonction et qu'aucun objet ne s'appelle `u_3`.
  */
 function indexedTermOf(
-	atelier: Atelier,
+	atelier: CalcHolder,
 	name: string
 ): {
 	readonly base: string;
@@ -530,7 +539,7 @@ function kindKeptRefusal(name: string, kind: ObjectKind): CalcResult {
 	return { kind: 'refus', message: kindKeptMessage(name, kind) };
 }
 /** L'outil devant la figure (`figure-line.ts`) : l'Atelier range, sa mémoire calcule la géométrie. */
-function figureDeskOf(session: CalcSession): FigureDesk {
+function figureDeskOf(session: LineSession): FigureDesk {
 	return {
 		holder: session.atelier,
 		memory: session.atelier.memory,
@@ -574,7 +583,7 @@ const CITES_X = /(?<![A-Za-z\\])x(?![A-Za-z])/;
  * Q1 (a) : `y = …` sans nom de courbe. `y` est réservé (G5) : le refus propose
  * les deux écritures, avec des noms LIBRES et la saisie de l'élève.
  */
-function reservedYDefinition(atelier: Atelier, typedBody: string): string {
+function reservedYDefinition(atelier: CalcHolder, typedBody: string): string {
 	const body = typedBody.trim();
 	const curveName = nextName('curve', atelier.names);
 	const ast = astOf(body, 'text', atelier.functionNames);
@@ -640,7 +649,7 @@ const UNITLESS = 'un nombre sans unité';
  * avec un nombre (`3 t + 2`). Le refus, avec l'aide « pour 3 × t, écris 3t »
  * seulement quand la lettre en est la cause (revue : `5 kg + 3 m` l'affichait).
  */
-function naturalReadingRefusal(atelier: Atelier, reading: NaturalReading): CalcResult | null {
+function naturalReadingRefusal(atelier: CalcHolder, reading: NaturalReading): CalcResult | null {
 	if (reading.singleLetters.length === 0) return null;
 	const ast = astOf(reading.text, 'url', atelier.functionNames);
 	if (ast === null) return null;
@@ -669,7 +678,7 @@ function naturalReadingRefusal(atelier: Atelier, reading: NaturalReading): CalcR
  * ligne de Calcul (grandeur écrite naturellement, tracé d'office, notes).
  */
 function storedDefinition(
-	session: CalcSession,
+	session: LineSession,
 	line: DefinitionLine,
 	provenance: Provenance
 ): CalcResult {
@@ -702,7 +711,7 @@ function storedDefinition(
 	// Ce qui se trace (fonction, suite) et qu'on CRÉE dans Calcul est tracé
 	// d'office (décisions de David) : on le définit pour le voir. Redéfini, il
 	// garde son état — retiré du graphique, il ne revient pas en douce.
-	if (stored.created && tracedOnCreation(stored.object.kind)) atelier.setPlotted(name, true);
+	if (stored.created && tracedOnCreation(stored.object.kind)) atelier.setPlotted?.(name, true);
 	return {
 		kind: 'definition',
 		name,
@@ -726,7 +735,7 @@ function storedDefinition(
  * le `f` de `\frac` ou d'un mot quelconque serait réécrit.
  */
 /** Le nom d'une SUITE citée avec un prime (`u'(n)`), s'il y en a une. */
-function derivedSequence(session: CalcSession, argument: string): string | null {
+function derivedSequence(session: LineSession, argument: string): string | null {
 	for (const match of argument.matchAll(/(?<![A-Za-z_])([A-Za-z](?:_\d+)?)'+/g)) {
 		if (session.atelier.get(match[1])?.kind === 'sequence') return match[1];
 	}
@@ -812,10 +821,10 @@ function runExpandCommand(input: string, argument: string, mode: ExpandMode): Ca
 
 /** Une commande de données : elle lit des noms de listes ou des modalités, pas un calcul. */
 type DataCommand = (
-	atelier: Atelier,
+	atelier: CalcHolder,
 	argument: string,
 	seed: number,
-	session: CalcSession
+	session: LineSession
 ) => ReturnType<typeof simulateCommand>;
 
 /**
@@ -864,11 +873,22 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	// Loi normale (2026-10-09) : `gaussian`, `normal` est la forme normale du moteur
 	gaussian: lawLine('gaussian'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille
-	tabulate: (atelier, argument) => tabulateCommand(atelier, argument),
+	tabulate: (atelier, argument) =>
+		atelier.screen === undefined
+			? { ok: false, message: screenOnly('tabuler') }
+			: tabulateCommand(atelier.screen, argument),
 	// `.relever` (géométrie lot 2, PR 4) : lit le NOM de ce qui varie et des
 	// mesures (`AM`) que la substitution des noms défigurerait ; crée deux listes
-	survey: (atelier, argument) => surveyCommand(atelier, argument)
+	survey: (atelier, argument) =>
+		atelier.screen === undefined
+			? { ok: false, message: screenOnly('relever') }
+			: surveyCommand(atelier.screen, argument)
 };
+
+/** Une commande qui écrit dans la grille ou pose une carte, tapée sans écran (Q-D2). */
+function screenOnly(command: string): string {
+	return `.${command} : seulement dans l'Atelier.`;
+}
 
 /** Une graine neuve, à 4 chiffres : facile à lire et à recopier (Q76) */
 function randomSeed(): number {
@@ -956,7 +976,7 @@ export function isExportCommand(engine: WebReplEngine, text: string): boolean {
  * contexte, et ne retient rien de la ligne. Plus de recopie dans son sac.
  */
 function calculate(
-	session: CalcSession,
+	session: LineSession,
 	line: string,
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
@@ -976,7 +996,7 @@ function calculate(
  * d'après le contexte de calcul (`context-arguments.ts`, PR C4 et C6b). `null` si
  * elle cite un objet mais ne se lit pas.
  */
-function namesReplaced(session: CalcSession, text: string): string | null {
+function namesReplaced(session: LineSession, text: string): string | null {
 	const { memory } = session.atelier;
 	return contextExpression(text, calculationContextOf(memory));
 }
@@ -1032,7 +1052,7 @@ function answerShown(answer: string): string {
  *   dans le contexte), et l'Atelier montre au-dessus les étapes de la résolution
  *   sur ℝ — sauf quand la réponse du registre est déjà celle sur ℝ (seuil en ln).
  */
-function runCommand(session: CalcSession, input: string): CalcResult {
+function runCommand(session: LineSession, input: string): CalcResult {
 	const typedLine = resolveCommand(input);
 	const space = typedLine.indexOf(' ');
 	const name =
@@ -1064,7 +1084,7 @@ function runCommand(session: CalcSession, input: string): CalcResult {
  * sur les rangs entiers, habillée ; `null` pour toute autre ligne, et quand le
  * registre répond sur ℝ (seuil en ln) — le chemin de toujours.
  */
-function sequenceCommand(session: CalcSession, input: string): CalcResult | null {
+function sequenceCommand(session: LineSession, input: string): CalcResult | null {
 	const typedLine = resolveCommand(input);
 	const space = typedLine.indexOf(' ');
 	if (space === -1) return null;
@@ -1099,7 +1119,7 @@ function sequenceCommand(session: CalcSession, input: string): CalcResult | null
 }
 
 /** Une suite explicite de l'atelier, prête à calculer ? */
-function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
+function isExplicitSequenceIn(atelier: CalcHolder, name: string): boolean {
 	const object = atelier.get(name);
 	return object?.kind === 'sequence' && object.mode === 'explicit' && object.status === 'ok';
 }
@@ -1109,7 +1129,7 @@ function isExplicitSequenceIn(atelier: Atelier, name: string): boolean {
  *   pour les étapes de `.résoudre` (`runCommand`).
  */
 function runEngineCommand(
-	session: CalcSession,
+	session: LineSession,
 	input: string,
 	options?: { readonly onReals?: boolean }
 ): CalcResult {
@@ -1306,7 +1326,11 @@ function runEngineCommand(
 		const clean = (text: string) => withPiCommand(decimalCommaInput(text));
 		const set = word !== null && typedArgument.endsWith(word.after) ? word.after : '';
 		const argument = clean(typedArgument.slice(0, typedArgument.length - set.length)) + set;
-		return reciprocalLine(session.atelier, input, calculate(session, `.reciprocal ${argument}`));
+		return reciprocalLine(
+			session.atelier.screen,
+			input,
+			calculate(session, `.reciprocal ${argument}`)
+		);
 	}
 
 	const simulation = SIMULATIONS[known.name];
@@ -1576,7 +1600,7 @@ function runEngineCommand(
 		// bouton, et le DIT comme lui (phase 0 `/grapheur` §2 D3 ; revue 3a, C2).
 		// Sur une expression, rien à créer (L4).
 		const note = derivesFunction
-			? derivativeNote(session.atelier.createDerivative(diffTarget))
+			? derivativeNote(session.atelier.createDerivative?.(diffTarget) ?? null)
 			: null;
 		const notes = notesOf(letterNote, note);
 		// Les étapes dérivent la même chose que le moteur, variable comprise ; elles
@@ -1950,7 +1974,7 @@ function runEngineCommand(
  * La fonction de l'atelier qu'évalue `.évaluer f en x=3` (ou `f(x)`), sinon
  * `null` : une expression qui la contient (`f(x)+1`) n'est pas `f`.
  */
-function evaluatedFunctionName(session: CalcSession, typed: string | null): string | null {
+function evaluatedFunctionName(session: LineSession, typed: string | null): string | null {
 	if (typed === null) return null;
 	const name = /^\s*([^\s(]+?)\s*(?:\(\s*[A-Za-z]\s*\))?\s*$/.exec(typed)?.[1];
 	return name !== undefined && session.atelier.get(name)?.kind === 'function' ? name : null;
@@ -1994,7 +2018,7 @@ function evaluatedLine(
  * l'atelier ne compte pas.
  */
 function citesOtherLetters(
-	session: CalcSession,
+	session: LineSession,
 	typed: string | null,
 	letters: ReadonlySet<string>
 ): boolean {
@@ -2037,7 +2061,7 @@ function evaluatedCallLatex(functionName: string | null, typedValue: string | nu
  * — un message de parseur, en anglais, là où l'élève attend qu'on lui dise ce
  * qui manque.
  */
-function derivativeOfUnusable(session: CalcSession, input: string): string | null {
+function derivativeOfUnusable(session: LineSession, input: string): string | null {
 	for (const match of input.matchAll(/([A-Za-z](?:_\d+)?)['\u2019]/g)) {
 		const object = session.atelier.get(match[1]);
 		// `u_3'` : le terme d'une suite, `f_3'` : f(3) — des nombres, sans dérivée
@@ -2074,7 +2098,7 @@ function derivativeOfUnusable(session: CalcSession, input: string): string | nul
  * redéclare `f` (§2 N3, option B).
  */
 export function runInput(
-	session: CalcSession,
+	session: LineSession,
 	text: string,
 	provenance: Provenance = 'text'
 ): CalcResult {
@@ -2114,7 +2138,7 @@ const HYPOTHESIS_COMMANDS = new Set(['simplify', 'factor', 'expand', 'diff']);
  * définition ou une équation (`f(x) = … sur …`).
  */
 function hypothesisOf(
-	session: CalcSession,
+	session: LineSession,
 	text: string
 ): {
 	readonly split: HypothesisSplit;
@@ -2275,7 +2299,7 @@ function resultWithDegreeSign(result: CalcResult): CalcResult {
 }
 
 /** Une ligne qui cite une mesure (`AM`, `angle(…)`) ou une grandeur d'angle nommée. */
-function citesMeasureOrAngle(atelier: Atelier, text: string): boolean {
+function citesMeasureOrAngle(atelier: CalcHolder, text: string): boolean {
 	const isPoint = (name: string) => atelier.get(name)?.kind === 'point';
 	if (citesMeasure(text, 'text', isPoint)) return true;
 	const angles = atelier.angleQuantities();
@@ -2291,7 +2315,7 @@ function citesMeasureOrAngle(atelier: Atelier, text: string): boolean {
  * `\pi/2 rad` ; une comparaison dit vrai ou faux, sans « ≈ » ; une PUISSANCE
  * d'un angle (`angle(…)^2` → `8100 °^2`) est refusée — choix prudent, noté.
  */
-function measureLine(atelier: Atelier, text: string, result: CalcResult): CalcResult {
+function measureLine(atelier: CalcHolder, text: string, result: CalcResult): CalcResult {
 	if (result.kind !== 'calcul') return result;
 	// Toute ligne, pas seulement une mesure : `(60°)^2` écrivait `3600{}^{\circ}^{2}`,
 	// que KaTeX ne rend pas (revue de la PR « 60° », la décision des mesures)
@@ -2423,7 +2447,7 @@ function approximationOf(
  * `2T`, `g(1)`) : le moteur rendait une fraction exacte (368699/10000) d'une
  * valeur qui ne l'est pas — elle se dit « ≈ », en décimal (revue de la PR 2).
  */
-function approximatedResult(atelier: Atelier, text: string, result: CalcResult): CalcResult {
+function approximatedResult(atelier: CalcHolder, text: string, result: CalcResult): CalcResult {
 	if (result.kind !== 'calcul' || result.output.startsWith('≈ ')) return result;
 	const approximate = atelier.approximateNames();
 	if (approximate.size === 0) return result;
@@ -2520,10 +2544,10 @@ function latexName(name: string): string {
  * « Réciproque » sur la carte de `name` : la même ligne que `.réciproque name`
  * (carte `f⁻¹` comprise), décimaux à la française.
  */
-export function runReciprocal(session: CalcSession, name: string): CalcResult {
-	return resultWithDecimalComma(
-		reciprocalResult(session.atelier, name, undefined, `.réciproque ${name}`)
-	);
+export function runReciprocal(session: LineSession, name: string): CalcResult {
+	const { screen } = session.atelier;
+	if (screen === undefined) return { kind: 'refus', message: screenOnly('réciproque') };
+	return resultWithDecimalComma(reciprocalResult(screen, name, undefined, `.réciproque ${name}`));
 }
 
 /** Une action, décimaux à la française — même règle que `resultWithDecimalComma`. */
@@ -2545,7 +2569,7 @@ function outcomeWithDecimalComma(outcome: ActionOutcome): ActionOutcome {
  * décimal n'existe pas. Le moteur, lui, rendait 3 pour `u(n) = 2n`. Même
  * message que pour une récurrence (le registre, `withRecurrenceTerms`).
  */
-function decimalRankMessage(atelier: Atelier, input: string): string | null {
+function decimalRankMessage(atelier: CalcHolder, input: string): string | null {
 	for (const [, name, rank] of input.matchAll(TERM)) {
 		if (atelier.get(name)?.kind !== 'sequence') continue;
 		if (/^\s*[-−]?\d+[.,]\d+\s*$/.test(rank)) {
@@ -2587,7 +2611,7 @@ let probeEngine: WebReplEngine | null = null;
  * d'abord une grandeur », qui ne parle pas de la ligne tapée.
  */
 function convertNaturally(
-	session: CalcSession,
+	session: LineSession,
 	input: string,
 	conversion: { quantity: string; unit: string },
 	provenance: Provenance
@@ -2633,7 +2657,7 @@ function withChooseWritten(text: string): string {
 	return text.replace(CHOOSE_WRITTEN, (_, k: string, n: string) => `binom(${n} ; ${k})`);
 }
 
-function computeInput(session: CalcSession, text: string, provenance: Provenance): CalcResult {
+function computeInput(session: LineSession, text: string, provenance: Provenance): CalcResult {
 	// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'atelier : écrits `f^{-1}`, la
 	// réciproque que lisent les parseurs (décision (1) de David, 2026-10-13)
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
@@ -3013,7 +3037,7 @@ function kindOfNode(ast: MathNode): ObjectKind {
  * « je dérive » puis « je trace la dérivée ».
  */
 export function promote(
-	session: CalcSession,
+	session: LineSession,
 	result: CalcResult,
 	name?: string
 ): Created | Refused {
@@ -3079,7 +3103,7 @@ export function promote(
 	if (!created.ok) return created;
 	// « Garder… » suit la même règle que la frappe : une fonction ou une suite
 	// gardée se voit tout de suite (décision de David, 2026-10-04)
-	if (tracedOnCreation(kind)) atelier.setPlotted(chosen, true);
+	if (tracedOnCreation(kind)) atelier.setPlotted?.(chosen, true);
 	return { ...created, object: atelier.get(chosen) ?? created.object };
 }
 
@@ -3114,7 +3138,7 @@ const ACTION_COMMANDS: Readonly<Record<string, (expression: string, letter: stri
  * @param argument - Le nombre demandé, pour « image d'un nombre »
  */
 export function runAction(
-	session: CalcSession,
+	session: LineSession,
 	actionId: string,
 	name: string,
 	argument?: string
@@ -3123,7 +3147,7 @@ export function runAction(
 }
 
 function computeAction(
-	session: CalcSession,
+	session: LineSession,
 	actionId: string,
 	name: string,
 	argument?: string

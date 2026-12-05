@@ -32,7 +32,7 @@
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import { isEmpty, union } from '#lib/mathAST/domain/algebra.ts';
 import { hasDecimalLiteral } from '#lib/mathAST/tidy/decimal.ts';
 import { closedInterval, intervalSet } from '#lib/mathAST/domain/factory.ts';
@@ -89,7 +89,7 @@ const SPACED_SIGNS: ReadonlySet<string> = new Set(['=', '<', '>', '<=', '>=']);
  *   commande (`g(x)`, une valeur `a`) ; `null` : illisible
  */
 export function solvePiecewiseEquation(
-	atelier: Atelier,
+	atelier: CalcHolder,
 	equation: { readonly name: string; readonly letter: string },
 	typed: string,
 	substitute: (text: string) => string | null
@@ -216,7 +216,7 @@ export function solvePiecewiseEquation(
  * lus avec les valeurs du moment (`x < k`) ; `null` si quelque chose ne se lit
  * pas.
  */
-function piecesOfFunction(atelier: Atelier, name: string, letter: string): Piece[] | null {
+function piecesOfFunction(atelier: CalcHolder, name: string, letter: string): Piece[] | null {
 	// Les morceaux que le registre résout : ceux du contexte de calcul (PR C6a)
 	const pieces = calculationContextOf(atelier.memory).piecewise?.get(name)?.pieces;
 	if (pieces === undefined) return null;

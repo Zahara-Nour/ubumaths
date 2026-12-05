@@ -12,7 +12,7 @@
  * @module atelier/listing
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import type { AtelierObject, FunctionObject, ObjectStatus } from './types';
 import { derivativeOf, displayName, reciprocalOf } from './names';
 import { astOf } from './parse';
@@ -41,7 +41,7 @@ export const NO_FUNCTIONS = 'Aucune fonction dans tes objets. Pour en créer une
 // =============================================================================
 
 /** `.valeurs` : chaque carte « valeur », telle que l'élève l'a écrite. */
-export function valuesListing(atelier: Atelier): string {
+export function valuesListing(atelier: CalcHolder): string {
 	const values = atelier.objects.filter((o) => o.kind === 'value');
 	if (values.length === 0) return NO_VALUES;
 	return [
@@ -55,7 +55,7 @@ export function valuesListing(atelier: Atelier): string {
  * (`f⁻¹`) comprises — ce sont des cartes du panneau. Ni les suites, ni les
  * listes : le panneau les range à part.
  */
-export function functionsListing(atelier: Atelier): string {
+export function functionsListing(atelier: CalcHolder): string {
 	const functions = atelier.objects.filter((o): o is FunctionObject => o.kind === 'function');
 	if (functions.length === 0) return NO_FUNCTIONS;
 	return [
@@ -75,7 +75,7 @@ export function functionsListing(atelier: Atelier): string {
  * écrit sa formule recalculée (comme la carte), dans la lettre de l'élève ;
  * une réciproque, sa formule relue. Le reste : tel que l'élève l'a tapé.
  */
-function formulaOf(atelier: Atelier, object: FunctionObject, letter: string): string {
+function formulaOf(atelier: CalcHolder, object: FunctionObject, letter: string): string {
 	if (derivativeOf(object.name) !== null) {
 		const derived = derivativeAstOf(atelier.memory, object.name);
 		if (!derived.ok) return '…';

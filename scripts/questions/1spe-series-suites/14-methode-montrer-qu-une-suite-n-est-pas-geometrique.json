@@ -1,0 +1,180 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > définition",
+		"point": "1SPE-216"
+	},
+	"title": "Méthode : montrer qu'une suite n'est pas géométrique",
+	"description": "Un contre-exemple suffit : deux quotients de termes consécutifs différents ; uₙ ≠ 0 avant de diviser.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour démontrer qu'une suite $(u_n)$, à termes non nuls, n'est **pas** géométrique, il suffit de…\n\n```choix\n- trouver deux quotients de termes consécutifs qui ne sont pas égaux, par exemple $\\dfrac{u_1}{u_0}\\neq\\dfrac{u_2}{u_1}$\n- montrer que $\\dfrac{u_1}{u_0}\\neq1$\n- montrer que la suite n'est pas croissante\n- montrer que la suite est arithmétique\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Si la suite était géométrique, tous les quotients $\\dfrac{u_{n+1}}{u_n}$ seraient égaux à la raison.",
+					"Deux quotients qui ne sont pas égaux suffisent : c'est un contre-exemple."
+				]
+			},
+			"hint": "Dans une suite géométrique, que valent tous les quotients $\\dfrac{u_{n+1}}{u_n}$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=n+1$. Quel argument prouve qu'elle n'est pas géométrique ?\n\n```choix\n- $\\dfrac{u_1}{u_0}=2$ et $\\dfrac{u_2}{u_1}=\\dfrac{3}{2}$ : ces quotients ne sont pas égaux.\n- $\\dfrac{u_1}{u_0}=2$, qui n'est pas égal à $1$.\n- Elle est croissante.\n- $u_{n+1}-u_n=1$ : elle est arithmétique, donc elle ne peut pas être géométrique.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_0=1$, $u_1=2$, $u_2=3$ : $\\dfrac{u_1}{u_0}=2$ et $\\dfrac{u_2}{u_1}=\\dfrac{3}{2}$.",
+					"Deux quotients différents : la suite n'est pas géométrique.",
+					"Être arithmétique n'empêche pas d'être géométrique : une suite constante non nulle est les deux à la fois."
+				]
+			},
+			"hint": "Calcule $u_0$, $u_1$ et $u_2$, puis compare les quotients."
+		},
+		{
+			"statement": "Pour étudier une suite $(u_n)$, on veut calculer $\\dfrac{u_{n+1}}{u_n}$. Que faut-il savoir d'abord ?\n\n```choix\n- Que $u_n\\neq0$ pour tout entier naturel $n$.\n- Que la suite est croissante.\n- Que $u_0=1$.\n- Que $u_{n+1}>u_n$ pour tout entier naturel $n$.\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On ne peut pas diviser par $0$ : le quotient n'a de sens que si $u_n\\neq0$.",
+					"Une suite qui s'annule, par exemple $u_n=n$ avec $u_0=0$, ne se traite pas par le quotient à partir du rang $0$."
+				]
+			},
+			"hint": "Par quel nombre ne peut-on jamais diviser ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

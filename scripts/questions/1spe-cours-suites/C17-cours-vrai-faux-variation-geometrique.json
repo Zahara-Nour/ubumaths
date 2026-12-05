@@ -12,7 +12,7 @@
 	"shared": {},
 	"variations": [
 		{
-			"statement": "Une suite géométrique de raison $q={{q}}$ est croissante.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
+			"statement": "Une suite géométrique de raison $q={{q}}$ est forcément croissante.\n\n```choix\nmelanger: non\n- Vrai\n- Faux\n```",
 			"variables": [
 				{
 					"name": "q",

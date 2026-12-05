@@ -17,6 +17,8 @@
  *   2. vérifications à l'écran : `pnpm test:verifs:tout` (six navigateurs, serveur
  *      de dev du worktree lancé par la tâche, base locale), puis un second essai
  *      des seuls rouges, deux à la fois : un vert au second essai est « instable » ;
+ *      WebKit (iPhone, Safari) joue à part et en dernier, sous la garde du compteur
+ *      d'images de WindowServer (`webkitHold`, `webkitRunaway`) ;
  *   3. gardes de doc : liens, renvois vers le code, couverture.
  *
  * Bilan : un fichier par nuit, hors dépôt (`~/.local/state/nuit/AAAA-MM-JJ.json`).
@@ -29,7 +31,7 @@
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
  * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
- * `--project` remplacent les navigateurs de la nuit, tous sauf WebKit).
+ * `--project` remplacent les navigateurs de la nuit, joués en une fois, sans garde).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
  * autre nuit tourne déjà, ou celle du jour est déjà jouée · 2 usage.
  * Règles et tests : logique.ts, scripts/__tests__/nuit.test.ts.
@@ -60,6 +62,9 @@ import {
 	formatSummary,
 	gitLockLeft,
 	nightVerifsArgs,
+	surfaceCount,
+	webkitHold,
+	webkitRunaway,
 	isNight,
 	lockIsStale,
 	lockText,
@@ -90,9 +95,11 @@ import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 // ============================================================================
 
 interface Run {
-	/** `null` : arrêtée au délai. */
+	/** `null` : arrêtée au délai, ou par `watch`. */
 	status: number | null;
 	output: string;
+	/** Arrêtée par `watch` : pourquoi. */
+	stopped?: string;
 }
 
 // ============================================================================
@@ -105,6 +112,9 @@ const LOCK = join(STATE, 'verrou');
 const OUTPUTS = join(STATE, 'sorties');
 /** Les rouges de la suite, pour son second essai (`--last-failed`). */
 const LAST_RUN = join(OUTPUTS, 'dernier-passage.json');
+const LAST_RUN_WEBKIT = join(OUTPUTS, 'dernier-passage-webkit.json');
+/** Toutes les 30 s, le compteur de WindowServer pendant WebKit. */
+const WATCH_MS = 30_000;
 const PORT = Number(process.env.NUIT_PORT ?? 5190);
 const REF = process.env.NUIT_REF ?? 'origin/main';
 /** Pour essayer sans jouer toute la suite : `NUIT_VERIFS="carnet.spec.ts"` (arguments de Playwright). */
@@ -164,11 +174,17 @@ function run(
 	command: string,
 	args: string[],
 	cwd: string,
-	options: { minutes: number; env?: NodeJS.ProcessEnv }
+	options: {
+		minutes: number;
+		env?: NodeJS.ProcessEnv;
+		/** Relu toutes les 30 s : une raison arrête la commande. */
+		watch?: () => string | null;
+	}
 ): Promise<Run> {
 	return new Promise((done) => {
 		let output = '';
 		let timedOut = false;
+		let stopped: string | undefined;
 		const child = spawn(command, args, {
 			cwd,
 			detached: true,
@@ -185,16 +201,41 @@ function run(
 			timedOut = true;
 			if (child.pid !== undefined) stopTrees([child.pid]);
 		}, options.minutes * MINUTE);
+		const watch = options.watch;
+		const watcher =
+			watch === undefined
+				? undefined
+				: setInterval(() => {
+						let why: string | null = null;
+						try {
+							why = watch();
+						} catch {
+							// Une garde qui lève n'arrête pas la commande : la nuit continue.
+						}
+						if (why === null || stopped !== undefined) return;
+						stopped = why;
+						if (child.pid !== undefined) stopTrees([child.pid]);
+					}, WATCH_MS);
 
 		child.once('error', (error) => {
 			clearTimeout(timer);
+			clearInterval(watcher);
 			done({ status: 127, output: `${output}${error.message}` });
 		});
 		// `exit` et non `close` : un petit-enfant resté en vie garde les tuyaux ouverts, et
 		// `close` n'arriverait jamais. Un court délai laisse arriver la fin de la sortie.
 		child.once('exit', (status) => {
 			clearTimeout(timer);
-			setTimeout(() => done({ status: timedOut ? null : (status ?? 1), output }), 300);
+			clearInterval(watcher);
+			setTimeout(
+				() =>
+					done({
+						status: timedOut || stopped !== undefined ? null : (status ?? 1),
+						output,
+						...(stopped === undefined ? {} : { stopped })
+					}),
+				300
+			);
 		});
 	});
 }
@@ -443,16 +484,25 @@ async function verifsStep(worktree: string): Promise<Step<VerifsData>> {
 	}
 }
 
+/** Le nombre d'images que garde WindowServer (`ioclasscount`), ou `null`. */
+function readSurfaces(): number | null {
+	const counted = spawnSync('ioclasscount', ['IOSurface'], { encoding: 'utf8', timeout: 10_000 });
+	return counted.status === 0 ? surfaceCount(counted.stdout) : null;
+}
+
 /**
- * Joue la suite (ou, `again`, ses seuls rouges de la fois d'avant, deux à la fois)
- * et lit son compte rendu. Chaque passage a son dossier : `--output` efface celui
+ * Joue une partie de la suite (ou, `again`, ses seuls rouges de la fois d'avant, deux à la
+ * fois) et lit son compte rendu. Chaque passage a son dossier : `--output` efface celui
  * qu'il reçoit, le second essai garderait sinon les traces des seuls rouges.
  */
 async function playSuite(
 	worktree: string,
-	again: boolean
+	args: string[],
+	part: 'main' | 'webkit',
+	again: boolean,
+	watch?: () => string | null
 ): Promise<Step<Record<string, TestStatus>>> {
-	const name = again ? 'verifs-second-essai' : 'verifs';
+	const name = `verifs${part === 'webkit' ? '-webkit' : ''}${again ? '-second-essai' : ''}`;
 	const file = join(OUTPUTS, `${name}.json`);
 	rmSync(file, { force: true });
 	const played = await run(
@@ -463,19 +513,21 @@ async function playSuite(
 			'--reporter=json',
 			`--output=${join(OUTPUTS, name)}`,
 			...(again ? ['--last-failed', '--workers=2'] : []),
-			...nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS)
+			...args
 		],
 		worktree,
 		{
 			minutes: again ? 120 : 240,
+			watch,
 			env: {
 				VERIFS_PORT: String(PORT),
 				PLAYWRIGHT_JSON_OUTPUT_NAME: file,
 				// Les rouges du premier passage, relus par `--last-failed` au second.
-				PLAYWRIGHT_LAST_RUN_OUTPUT_FILE: LAST_RUN
+				PLAYWRIGHT_LAST_RUN_OUTPUT_FILE: part === 'webkit' ? LAST_RUN_WEBKIT : LAST_RUN
 			}
 		}
 	);
+	if (played.stopped !== undefined) return { ok: false, failure: played.stopped };
 	if (played.status === null) return { ok: false, failure: 'arrêtées (délai dépassé)' };
 	// Sortie non nulle = des tests rouges, ou rien de joué : c'est le compte rendu qui tranche.
 	if (!existsSync(file)) return { ok: false, failure: cause(played) };
@@ -490,10 +542,15 @@ async function playSuite(
 	return { ok: true, data: tests };
 }
 
-/** La suite, puis un second essai de ses rouges : un vert au second essai est « instable ». */
-async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
-	rmSync(LAST_RUN, { force: true });
-	const first = await playSuite(worktree, false);
+/** Une partie, puis un second essai de ses rouges : un vert au second essai est « instable ». */
+async function playPart(
+	worktree: string,
+	args: string[],
+	part: 'main' | 'webkit',
+	watch?: () => string | null
+): Promise<Step<VerifsData>> {
+	rmSync(part === 'webkit' ? LAST_RUN_WEBKIT : LAST_RUN, { force: true });
+	const first = await playSuite(worktree, args, part, false, watch);
 	if (!first.ok) return first;
 	const tests = first.data;
 	// Un fichier qui ne se charge pas n'a aucun test à rejouer : seuls les vrais rouges comptent.
@@ -501,9 +558,53 @@ async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
 		([name, status]) => status === 'red' && !name.startsWith(LOAD_ERROR)
 	);
 	if (!replayable) return { ok: true, data: { tests } };
-	const again = await playSuite(worktree, true);
+	const again = await playSuite(worktree, args, part, true, watch);
 	if (!again.ok) return { ok: true, data: { tests, replay: again.failure } };
 	return { ok: true, data: { tests: mergeReplay(tests, again.data) } };
+}
+
+/**
+ * La suite sans WebKit, puis WebKit à part, en dernier, sous la garde de WindowServer
+ * (`webkitHold` avant, `webkitRunaway` pendant) : WebKit pas joué ou arrêté, la nuit
+ * garde le reste et le bilan dit pourquoi.
+ */
+async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
+	const start = readSurfaces();
+	const main = await playPart(
+		worktree,
+		nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS, 'main') ?? [],
+		'main'
+	);
+	if (!main.ok) return main;
+	const webkitArgs = nightVerifsArgs(VERIFS_FILTER, VERIFS_PROJECTS, 'webkit');
+	if (webkitArgs === null) return main;
+	const before = readSurfaces();
+	const hold = webkitHold(start, before);
+	if (hold !== null || before === null) {
+		return {
+			ok: true,
+			data: { ...main.data, webkit: `pas joué : ${hold ?? 'compteur illisible'}` }
+		};
+	}
+	// Arrêté par la garde, WebKit n'a pas de résultats (le compte rendu JSON s'écrit à la
+	// fin) : le bilan dit « ⚠️ WebKit : arrêté… », le reste de la nuit est gardé.
+	const webkit = await playPart(worktree, webkitArgs, 'webkit', () =>
+		webkitRunaway(before, readSurfaces())
+	);
+	if (!webkit.ok) return { ok: true, data: { ...main.data, webkit: webkit.failure } };
+	// Les deux seconds essais peuvent manquer : chacun dit sa cause, celui de WebKit nommé.
+	const replays = [
+		main.data.replay,
+		webkit.data.replay === undefined ? undefined : `WebKit : ${webkit.data.replay}`
+	].filter((cause) => cause !== undefined);
+	const replay = replays.length === 0 ? undefined : replays.join(' ; ');
+	return {
+		ok: true,
+		data: {
+			tests: { ...main.data.tests, ...webkit.data.tests },
+			...(replay === undefined ? {} : { replay })
+		}
+	};
 }
 
 async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
