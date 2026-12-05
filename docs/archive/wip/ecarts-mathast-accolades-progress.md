@@ -1,22 +1,16 @@
 ---
 title: Lot d'écarts mathast-accolades (E100, V209) — journal
 date: 2026-12-05
-status: E100 corrigé, revue appliquée, PR ouverte
+status: clos (#3696)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, revue appliquée, PR ouverte._
+_Mis à jour le 2026-12-05, après #3696._
 
-- **État** : phase 0 validée par David (« je te suis », Q1 et Q2). E100 corrigé
-  (`BRACE_AFTER_OPERAND` dans `cli/core/input-detector.ts`, test
-  `cli/__tests__/input-detector-accolades.test.ts`, preuve retirée de `tests/ecarts/`) ; #1333 vert
-  à l'écran (`test:verifs`, ordi-chrome). V209 : à clore au registre, non visible, sans code.
-- **Prochaine action** : revue Opus appliquée (regard arrière `\s*`, test des valeurs) → merge de la PR → registre (E100 barré avec la PR, V209 clos) →
-  « fait » dans `ecarts-lots.md` → journal archivé.
-- **En attente de David** : rien.
-- **Pièges en cours** : la virgule décimale LaTeX `0{,}5` est exclue de la règle (rouge sans).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-accolades`, `fix/ecarts-mathast-accolades`.
+- **État** : clos. E100 corrigé et barré (#3696), V209 clos sans code (non visible). Lot marqué
+  `fait` dans `ecarts-lots.md`, journal archivé.
+- **Prochaine action** : aucune. **En attente de David** : rien.
 
 ## Constats (2026-12-05)
 
