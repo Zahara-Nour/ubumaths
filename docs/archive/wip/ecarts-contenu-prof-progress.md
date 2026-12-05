@@ -1,23 +1,21 @@
 ---
 title: Lot d'écarts contenu-prof — journal
 date: 2026-12-05
-status: D41 mergé (#3686), D43 en PR
+status: clos (#3686, #3688)
 ---
 
 # Lot `contenu-prof` (D41, D43)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, D43 en PR #3688._
+_Mis à jour le 2026-12-05, après #3688 : lot clos._
 
-- **État** : D41 mergé (#3686). D43 fait sur `fix/ecarts-contenu-prof-d43` (migration
-  `20261205155549_dictionnaire_au_prof`, page et API sous l'espace prof) ; PR #3688 ouverte, CI en cours.
-- **Prochaine action** : `pnpm pr:merger 3688` (attend la CI, merge) ; PR mergée → `db:migrate` depuis la branche mergée (migration additive :
-  4 conditions réunies, cf. § D43), puis « Reprendre ici » et clôture du lot (versement).
-- **En attente de David** : rien. Entre `db:migrate` et le prochain `deploy:prod`, ni l'admin ni le
-  prof n'éditent le dictionnaire en prod (ancienne page admin refusée par la RLS, nouvelle pas livrée).
-- **Pièges en cours** : une seule personne a le rôle prof (l'« autre auteur » des tests est l'admin).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-contenu-prof-d43` · `fix/ecarts-contenu-prof-d43`.
+- **État** : lot fini. D41 mergé (#3686), D43 mergé (#3688) ; migration `20261205155549_dictionnaire_au_prof`
+  appliquée en prod (5 policies `is_teacher()` relues après coup). D41 et D43 barrés au registre.
+- **Prochaine action** : aucune (journal archivé).
+- **En attente de David** : le prochain `deploy:prod` livre la page du dictionnaire côté prof ; d'ici là,
+  personne n'édite le dictionnaire en prod (ancienne page admin refusée par la RLS).
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Constats (2026-12-05)
 
