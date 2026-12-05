@@ -206,7 +206,12 @@ function run(
 			watch === undefined
 				? undefined
 				: setInterval(() => {
-						const why = watch();
+						let why: string | null = null;
+						try {
+							why = watch();
+						} catch {
+							// Une garde qui lève n'arrête pas la commande : la nuit continue.
+						}
 						if (why === null || stopped !== undefined) return;
 						stopped = why;
 						if (child.pid !== undefined) stopTrees([child.pid]);
@@ -581,11 +586,18 @@ async function playVerifs(worktree: string): Promise<Step<VerifsData>> {
 			data: { ...main.data, webkit: `pas joué : ${hold ?? 'compteur illisible'}` }
 		};
 	}
+	// Arrêté par la garde, WebKit n'a pas de résultats (le compte rendu JSON s'écrit à la
+	// fin) : le bilan dit « ⚠️ WebKit : arrêté… », le reste de la nuit est gardé.
 	const webkit = await playPart(worktree, webkitArgs, 'webkit', () =>
 		webkitRunaway(before, readSurfaces())
 	);
 	if (!webkit.ok) return { ok: true, data: { ...main.data, webkit: webkit.failure } };
-	const replay = main.data.replay ?? webkit.data.replay;
+	// Les deux seconds essais peuvent manquer : chacun dit sa cause, celui de WebKit nommé.
+	const replays = [
+		main.data.replay,
+		webkit.data.replay === undefined ? undefined : `WebKit : ${webkit.data.replay}`
+	].filter((cause) => cause !== undefined);
+	const replay = replays.length === 0 ? undefined : replays.join(' ; ');
 	return {
 		ok: true,
 		data: {
