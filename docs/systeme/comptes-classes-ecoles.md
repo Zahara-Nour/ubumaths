@@ -335,7 +335,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
 - **Courriel de bienvenue** : page `src/routes/(protected)/dashboard/teacher/welcome-email/+page.server.ts`
   (aperçu), envoi par `src/routes/api/teacher/send-welcome-email/+server.ts` via Brevo
   (`sendWelcomeEmail` dans `src/lib/server/email/brevo.ts`). Texte unique :
-  `src/lib/email-templates/welcome.ts`. Chaque envoi est noté dans `welcome_emails_sent`.
+  `src/lib/email-templates/welcome.ts` (dans la version HTML, le prénom est échappé, écart L142).
+  Chaque envoi est noté dans `welcome_emails_sent`.
   **Enfant inscrit par son parent** (adresse fictive du domaine `CHILD_ACCOUNT_DOMAIN`) : jamais de
   courriel de bienvenue. Dans la liste des classes, `welcomeEmailState`
   (`src/lib/utils/welcome-email-state.ts`) affiche son identifiant et un bouton « Lien au parent »
