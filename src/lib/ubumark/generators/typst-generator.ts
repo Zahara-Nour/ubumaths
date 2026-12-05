@@ -1804,10 +1804,14 @@ function convertTextcolorCommand(str: string): string {
 
 			const rawColor = result.slice(colorOpenBrace + 1, colorCloseIndex).trim();
 			// Couleur hexadécimale (`{{color:primary.0}}` → `#FF5722`) : `fill: #FF5722` ne compile
-			// pas en Typst, une seule erreur fait échouer tout le PDF
+			// pas en Typst, une seule erreur fait échouer tout le PDF. Toute autre forme qu'un nom
+			// de couleur (`red`, `blue.darken`) est recopiée dans du code Typst : `red)#panic(1)//`
+			// y était évalué (T38). Elle laisse le contenu en noir.
 			const color = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(rawColor)
 				? `rgb("${rawColor}")`
-				: rawColor;
+				: /^[a-zA-Z]+(?:\.[a-zA-Z]+)?$/.test(rawColor)
+					? rawColor
+					: 'black';
 
 			// Look for the second argument (content) immediately after
 			const afterColor = result.slice(colorCloseIndex + 1);
@@ -2812,6 +2816,22 @@ function protectLrArguments(text: string): string {
 	return out;
 }
 
+/** Couleur hexadécimale de `\textcolor{#FF5722}`, lue par convertTextcolorCommand */
+const TEXTCOLOR_HEX = /\\textcolor\s*\{\s*$/;
+const HEX_COLOR_END = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*\}/;
+
+/**
+ * Chaque `#` de l'auteur (hors `\#` et hors couleur hexadécimale de `\textcolor`)
+ * → `<<<HASH>>>`, rendu `\#` à la fin de convertLatexToTypstMath (T38).
+ */
+function protectAuthorHashes(latex: string): string {
+	return latex.replace(/(?<!\\)#/g, (hash, offset: number) =>
+		TEXTCOLOR_HEX.test(latex.slice(0, offset)) && HEX_COLOR_END.test(latex.slice(offset))
+			? hash
+			: '<<<HASH>>>'
+	);
+}
+
 export function convertLatexToTypstMath(latex: string): string {
 	let result = latex;
 
@@ -2855,6 +2875,16 @@ export function convertLatexToTypstMath(latex: string): string {
 		unitPlaceholders.push(unitWritingToTypst(unit));
 		return ` thin <<<UNIT${unitPlaceholders.length - 1}>>>`;
 	});
+
+	// ========================================================================
+	// DIÈSE (Étape 1 sur 2)
+	// ========================================================================
+	// En maths Typst, `#` ouvre du code : `$#panic(1)$` dans un titre d'exercice
+	// était évalué à la compilation et le PDF ne compilait plus (T38). Un `#` de
+	// l'auteur reste un caractère ; mis de côté APRÈS les textes et les unités
+	// (déjà en chaînes Typst) et AVANT les règles qui écrivent `#none`. Sauf la
+	// couleur hexadécimale de `\textcolor{#FF5722}`, que convertTextcolorCommand lit.
+	result = protectAuthorHashes(result);
 
 	// ========================================================================
 	// DOUBLE QUOTE AS DOUBLE PRIME (Step 1 of 2)
@@ -3694,6 +3724,9 @@ export function convertLatexToTypstMath(latex: string): string {
 	// ========================================================================
 	result = result.replace(/<<<mat(\d+)>>>/g, (_, idx) => matPrefixes[parseInt(idx)]);
 
+	// DIÈSE (Étape 2 sur 2)
+	result = result.replace(/<<<HASH>>>/g, '\\#');
+
 	// UNITÉS (Étape 2 sur 2)
 	result = result.replace(/<<<UNIT(\d+)>>>/g, (_, idx) => unitPlaceholders[parseInt(idx)]);
 
@@ -3748,11 +3781,15 @@ const TABLE_CELL_BLANK = /^\s*\\text\{\s*([….]+)\s*\}\s*$/;
  * Texte d'une cellule : échappé, sauf le gras markdown `**…**` rendu en
  * `#strong[…]` (la réponse d'une case texte au corrigé, `**0,3**`, s'affichait
  * avec ses astérisques).
+ * Crochets compris : la cellule (ou le titre d'exercice) est posée dans un bloc
+ * `[…]`, qu'un `]` du texte fermait, et le PDF ne compilait plus (L140).
  */
 function escapeTableCellText(text: string): string {
 	return text
 		.split(/\*\*([^*\n]+)\*\*/)
-		.map((part, i) => (i % 2 === 1 ? `#strong[${escapeTypstBrackets(part)}]` : escapeTypst(part)))
+		.map((part, i) =>
+			i % 2 === 1 ? `#strong[${escapeTypstBrackets(part)}]` : escapeTypstBrackets(part)
+		)
 		.join('');
 }
 
