@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant la PR._
+_Mis à jour le 2026-12-05, après #3667._
 
-- **État** : code, tests, revues (code-reviewer + security-auditor) faits ; PR ouverte.
-- **Prochaine action** : PR → CI → merge ; puis David réordonne ses chapitres de 1SPE 1 et 1SPE 2 en les glissant.
-- **En attente de David** : rien.
+- **État** : #3667 mergée (glisser-déposer des chapitres, chapitre depuis un modèle en dernier, départage par `id`). Pas encore en prod.
+- **Prochaine action** : après le prochain `pnpm deploy:prod` (décidé par David), David remet dans l'ordre les chapitres de 1SPE 1 et 1SPE 2 en les glissant ; puis clore le chantier (verser le journal, déjà dans `docs/systeme/cours-et-chapitres.md`).
+- **En attente de David** : la mise en prod et l'essai de l'appui long sur iPhone.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ordre-chapitres` · `feat/ordre-chapitres`.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Constat (2026-12-05)
 
