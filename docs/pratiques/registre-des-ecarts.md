@@ -189,7 +189,7 @@ Pour lancer plusieurs `/prendre-lot` à la fois sans que David ait rien à faire
    (`pnpm prevenir geste`) ; les écarts restants attendent le rangement suivant. L'attente ne
    vérifie qu'une chose : chaque écart ouvert est cité dans `ecarts-lots.md` ; le choix de sa
    place reste celui de la session.
-2. **Réserver** les lots nommés, ou les premiers lots libres jusqu'à 4 en cours, avec les règles
+2. **Réserver** les lots nommés, ou les premiers lots libres jusqu'à 6 en cours, avec les règles
    de la skill : un seul lot mathAST (tableau mathAST, ou « mathAST » dans les Notes), lot sauté
    si ses Notes contiennent « attend », `formatdate` seulement quand aucun autre lot n'est en
    cours ou libre (un lot libre qui « attend » le retient aussi). Un commit de `docs/wip/ecarts-lots.md` construit sur `origin/main`, poussé
