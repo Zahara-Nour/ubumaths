@@ -31,6 +31,8 @@ import type {
 	AnswerQuantity,
 	FrequencyRowQuantities,
 	ReplExecutionResult,
+	TabulationCell,
+	TabulationRow,
 	WebFunctionInfo
 } from './types';
 import {
@@ -174,6 +176,25 @@ import {
 	reciprocalsWrittenIn
 } from '../core/context-reciprocals';
 import { namedDerivative } from '../core/derivative-name';
+import {
+	TABULATION_MAX_ROWS,
+	boundRefusal,
+	missingImageText,
+	notAFunctionMessage,
+	readTabulation,
+	reciprocalTabulationMessage,
+	sequenceDefaults,
+	sequenceIntegerStartMessage,
+	sequenceStartMessage,
+	sequenceStepMessage,
+	tabulatedName,
+	tabulationDefaults,
+	tabulationFits,
+	tabulationRowCount,
+	tooManyRowsMessage,
+	unknownTabulationMessage
+} from '../core/tabulation';
+import type { KnownKind } from '../core/definition-line';
 import {
 	conditionsLeft,
 	hypothesisVerdict,
@@ -996,6 +1017,9 @@ export class WebReplEngine {
 				note: series.note
 			};
 		}
+
+		// `.tabulate f de 0 à 2 pas 0.5` : le tableau de valeurs (PR C8c)
+		if (cmdName === 'tabulate') return this.executeTabulate(args);
 
 		// Look up command in registry
 		const command = this.registry.get(cmdName);
@@ -2450,6 +2474,190 @@ export class WebReplEngine {
 					quantities: lawQuantities(outcome.text.split('\n'))
 				}
 			: refusedResult(outcome.message);
+	}
+
+	/** Le genre d'un nom : d'après le contexte, sinon d'après le sac (sans contexte). */
+	private kindOfName(name: string): KnownKind | undefined {
+		if (this.context !== null) return this.context.names.get(name);
+		if (this.evalState.recurrences.has(name)) return 'sequence';
+		const own = getFunction(this.evalState, name);
+		if (own !== undefined) return own.parameters[0] === 'n' ? 'sequence' : 'function';
+		return this.evalState.bindings.has(name) ? 'value' : undefined;
+	}
+
+	/** Le premier rang d'une suite : sa récurrence, le réglage de sa carte, sinon 0. */
+	private firstRankOf(name: string): number {
+		return (
+			this.context?.recurrences?.get(name)?.firstIndex ??
+			this.context?.firstRanks?.get(name) ??
+			this.evalState.recurrences.get(name)?.firstIndex ??
+			this.evalState.firstRanks?.get(name) ??
+			0
+		);
+	}
+
+	/** Pourquoi un objet prêt à lire ne se calcule pas encore (en attente, en erreur). */
+	private notReadyMessage(name: string): string | null {
+		const context = this.context;
+		if (context === null) return this.evalState.recurrences.get(name)?.waiting ?? null;
+		const refused = context.refused?.get(name);
+		if (refused !== undefined) return refused;
+		const awaited = context.pending?.awaited.get(name);
+		if (awaited !== undefined && awaited.length > 0) return dependsOnMessage(awaited);
+		return context.recurrences?.get(name)?.waiting ?? context.piecewise?.get(name)?.waiting ?? null;
+	}
+
+	/**
+	 * Une ligne calculée comme tapée seule (`f(0.5)`, `0+3*(1/3)`) : sa réponse, sans
+	 * rien laisser derrière (dernière expression, mode).
+	 */
+	private quietLine(line: string): ReplExecutionResult {
+		const kept = {
+			lastAst: this.lastAst,
+			lastQuantity: this.lastQuantity,
+			lastWritten: this.lastWritten,
+			contextCalls: this.contextCalls,
+			fullPrecision: this.fullPrecision
+		};
+		const mode = this.evalState.mode;
+		try {
+			// La valeur sans arrondi (`fullDecimal`) pour les lignes rangées
+			this.fullPrecision = true;
+			return withFrenchErrors(this.executeUnderHypotheses(line));
+		} finally {
+			Object.assign(this, kept);
+			this.evalState.mode = mode;
+		}
+	}
+
+	/** La case d'un tableau : l'écriture de la ligne tapée seule, sa valeur, l'arrondi. */
+	private tabulationCell(result: ReplExecutionResult): TabulationCell | null {
+		const decimal = result.fullDecimal ?? result.decimal;
+		if (!result.success || decimal === undefined) return null;
+		const read = /^(-?\d+(?:\.\d+)?)(?: \\times 10\^\{(-?\d+)\})?$/.exec(decimal);
+		if (read === null) return null;
+		const value = Number(`${read[1]}e${read[2] ?? '0'}`);
+		// `\pi/4` : l'écriture de la sortie ; le tableau se lit, π
+		const text = result.output.trim().replaceAll('\\pi', 'π');
+		// Un décimal ou une fraction se lit tel quel (`f(1/3) = 1/9`, Q-C8c-1) ; `sin(1)`,
+		// `sqrt(2)` reçoivent leur arrondi
+		const exactDecimal = /^-?\d+(?:\.\d+)?$/.test(text) || /^-?\d+\/\d+$/.test(text);
+		const approximate = result.decimal ?? decimal;
+		return exactDecimal
+			? { text, value }
+			: { text, value, approximate: approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1') };
+	}
+
+	/**
+	 * `.tabulate NOM [de A à B [pas S]]` (PR C8c) : le tableau de valeurs d'une
+	 * fonction ou d'une suite de l'appelant, une ligne par abscisse, chaque image
+	 * écrite comme la ligne `f(0.5)` tapée seule. Bornes et pas comptent ce qui a
+	 * une valeur (Q-C8c-4) ; sans pas, 1 (Q-C8c-2).
+	 */
+	private executeTabulate(args: string): ReplExecutionResult {
+		const taken = this.context === null ? [] : [...this.context.names.keys()];
+		// La lecture de la ligne écrit `π` en `\pi ` (avec une espace) : le remettre
+		// (`\pi /4`), sans confondre cette espace avec celle d'avant `pas`
+		const typed = args.replace(/\\pi\s+(?=[/*^)+-])/g, 'π').replaceAll('\\pi', 'π');
+		const reading = readTabulation(typed, taken);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { argument } = reading;
+		// `f⁻¹` : la grille ne sait pas l'appeler, et une réciproque se lit à l'envers
+		const reciprocal = /^(.+)\^-1$/.exec(argument.name);
+		const base = reciprocal?.[1] ?? argument.name.replace(/'+$/, '');
+		const kind = this.kindOfName(base);
+		if (kind === undefined) return refusedResult(unknownTabulationMessage(base));
+		if (kind !== 'function' && kind !== 'sequence') {
+			return refusedResult(notAFunctionMessage(argument.name));
+		}
+		if (reciprocal !== null) {
+			return refusedResult(
+				kind === 'function' ? reciprocalTabulationMessage(base) : notAFunctionMessage(argument.name)
+			);
+		}
+		// `u'` : une suite n'a pas de dérivée
+		if (kind === 'sequence' && base !== argument.name) {
+			return refusedResult(notAFunctionMessage(argument.name));
+		}
+		const waiting = this.notReadyMessage(base);
+		if (waiting !== null) return refusedResult(waiting);
+
+		const sequence = kind === 'sequence';
+		const firstRank = sequence ? this.firstRankOf(base) : 0;
+		const bounds =
+			argument.from === null || argument.to === null
+				? sequence
+					? sequenceDefaults(firstRank)
+					: tabulationDefaults(this.context?.sets?.get(base)?.domain)
+				: { from: argument.from, to: argument.to, step: argument.step ?? '1' };
+
+		const values: number[] = [];
+		for (const text of [bounds.from, bounds.to, bounds.step]) {
+			const cell = this.tabulationCell(this.quietLine(text));
+			if (cell === null) return refusedResult(boundRefusal(text));
+			values.push(cell.value);
+		}
+		const [from, to, step] = values;
+		if (step <= 0) return refusedResult('Le pas doit être positif.');
+		if (to < from) return refusedResult('La fin doit être après le début.');
+		if (sequence) {
+			if (!Number.isInteger(step)) return refusedResult(sequenceStepMessage());
+			if (!Number.isInteger(from)) return refusedResult(sequenceIntegerStartMessage());
+			if (from < firstRank) return refusedResult(sequenceStartMessage(base, firstRank));
+		}
+		const count = tabulationRowCount(from, to, step);
+		if (!Number.isFinite(count) || count > TABULATION_MAX_ROWS) {
+			const message = tooManyRowsMessage(count);
+			return { success: false, output: message, error: { code: 'TOO_MANY_ROWS', message } };
+		}
+
+		const letter = sequence ? 'n' : (this.context?.letters?.get(base) ?? 'x');
+		const shown = tabulatedName(argument.name);
+		const rows: TabulationRow[] = [];
+		const lines: string[] = [];
+		for (let k = 0; k < count; k++) {
+			const abscissa = k === 0 ? bounds.from : `(${bounds.from})+${k}*(${bounds.step})`;
+			const x = this.tabulationCell(this.quietLine(abscissa));
+			if (x === null) return refusedResult(boundRefusal(bounds.from));
+			const image = this.quietLine(`${argument.name}(${x.text})`);
+			const cell = this.tabulationCell(image);
+			const call = `${shown}(${x.text})`;
+			if (cell === null) {
+				const reason = image.success ? 'pas un nombre' : (image.error?.message ?? image.output);
+				const missing = missingImageText(reason);
+				rows.push({ x, image: null, missing });
+				lines.push(`${call} : ${missing}`);
+				continue;
+			}
+			rows.push({ x, image: cell });
+			lines.push(
+				cell.approximate === undefined
+					? `${call} = ${cell.text}`
+					: `${call} = ${cell.text} ≈ ${cell.approximate}`
+			);
+		}
+		const fits = tabulationFits(from, to, step, count);
+		const said = (text: string) => text.replaceAll('\\pi', 'π');
+		const head = `Tableau de ${shown}, de ${said(bounds.from)} à ${said(bounds.to)} pas ${said(bounds.step)} (${count} ligne${count > 1 ? 's' : ''})`;
+		const last = rows[rows.length - 1].x.text;
+		// La note de l'Atelier : la dernière abscisse telle qu'écrite
+		const note = fits
+			? []
+			: [`Le pas ne tombe pas juste sur ${said(bounds.to)} : le tableau s’arrête à ${last}.`];
+		return {
+			success: true,
+			output: [head, ...lines, ...note].join('\n'),
+			tabulation: {
+				name: argument.name,
+				kind: sequence ? 'sequence' : 'function',
+				letter,
+				from: said(bounds.from),
+				to: said(bounds.to),
+				step: said(bounds.step),
+				shortOf: fits ? null : said(bounds.to),
+				rows
+			}
+		};
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */

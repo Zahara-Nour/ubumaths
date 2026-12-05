@@ -1280,8 +1280,12 @@ function runEngineCommand(
 	// dans une commande de données : elle lit des noms de listes. Pas dans
 	// une commande d'ÉCRITURE non plus (`.latex`, `.texte`…) : elle montre
 	// l'expression telle quelle, pas sa valeur (revue de C7b). Une loi est une commande
-	// de données qui prend des VALEURS : `.binomiale X AC 0,5` (Q-C8-1, revue de C8b)
-	const readsNames = SIMULATIONS[known.name] !== undefined && !LAW_COMMAND_NAMES.has(known.name);
+	// de données qui prend des VALEURS : `.binomiale X AC 0,5` (Q-C8-1, revue de C8b) ;
+	// `.tabuler f de 0 à AC` aussi (Q-C8c-4)
+	const readsNames =
+		SIMULATIONS[known.name] !== undefined &&
+		!LAW_COMMAND_NAMES.has(known.name) &&
+		known.name !== 'tabulate';
 	const measured =
 		readsNames || WRITING_COMMANDS.has(known.name)
 			? null

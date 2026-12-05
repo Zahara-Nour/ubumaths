@@ -55,6 +55,45 @@ export interface FrequencyRowQuantities {
 }
 
 /**
+ * Une case d'un tableau de valeurs (PR C8c) : son écriture exacte, telle que la
+ * ligne tapée seule l'écrit (`1/9`, `sin(1)`), sa valeur, et l'écriture approchée
+ * quand l'exacte n'est pas un décimal (`0,8415`, sans `≈`).
+ */
+export interface TabulationCell {
+	readonly text: string;
+	/** Un flottant ; `text` est la valeur à recopier. */
+	readonly value: number;
+	/** Présente quand `text` n'est pas un décimal : l'arrondi à 4 décimales. */
+	readonly approximate?: string;
+}
+
+/** Une ligne d'un tableau de valeurs : l'abscisse (ou le rang), l'image ou sa raison. */
+export interface TabulationRow {
+	readonly x: TabulationCell;
+	/** `null` : pas de valeur ici (`1/x` en 0), `missing` dit pourquoi. */
+	readonly image: TabulationCell | null;
+	readonly missing?: string;
+}
+
+/**
+ * Le tableau de `.tabulate` (PR C8c, Q-C8-6) : ce qui est tabulé, ses bornes telles
+ * qu'à écrire (tapées, ou celles par défaut ; pas 1 s'il manque), ses lignes.
+ */
+export interface AnswerTabulation {
+	/** `f`, `f'`, `u` */
+	readonly name: string;
+	readonly kind: 'function' | 'sequence';
+	/** La lettre de la variable : `x` (ou celle de la fonction, `t`), `n` pour une suite. */
+	readonly letter: string;
+	readonly from: string;
+	readonly to: string;
+	readonly step: string;
+	/** Le pas ne tombe pas juste : la fin écrite, que la dernière ligne n'atteint pas. */
+	readonly shortOf: string | null;
+	readonly rows: readonly TabulationRow[];
+}
+
+/**
  * Une coordonnée d'un point rangé (PR C10b-1) : sa valeur, et ses écritures.
  */
 export interface AnswerCoordinate {
@@ -341,6 +380,9 @@ export interface ReplExecutionResult {
 
 	/** La scène d'une loi, pour l'outil qui dessine (PR C8b) ; ses lignes sont dans `output`. */
 	readonly chart?: StatChartScene;
+
+	/** `.tabulate` (PR C8c) : le tableau rangé, ses lignes sont aussi dans `output`. */
+	readonly tabulation?: AnswerTabulation;
 	/** Error details if execution failed */
 	readonly error?: {
 		readonly code: string;

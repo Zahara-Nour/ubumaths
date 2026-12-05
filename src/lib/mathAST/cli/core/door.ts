@@ -15,7 +15,12 @@
  * @module cli/core/door
  */
 
-import type { AnswerCoordinate, ReplExecutionResult } from '../web/types';
+import type {
+	AnswerCoordinate,
+	AnswerTabulation,
+	ReplExecutionResult,
+	TabulationCell
+} from '../web/types';
 import {
 	commaRefusal,
 	decimalCommaInput,
@@ -92,6 +97,31 @@ function writtenCoordinate(coordinate: AnswerCoordinate): AnswerCoordinate {
 	};
 }
 
+/** Une case d'un tableau de valeurs, écrite comme `output` (`0,25`, `≈ 0,8415`). */
+function writtenCell(cell: TabulationCell): TabulationCell {
+	return {
+		...cell,
+		text: decimalCommaText(cell.text),
+		...(cell.approximate !== undefined && { approximate: decimalCommaText(cell.approximate) })
+	};
+}
+
+/** Le tableau de `.tabulate` (PR C8c) : bornes et cases à la française. */
+function writtenTabulation(tabulation: AnswerTabulation): AnswerTabulation {
+	return {
+		...tabulation,
+		from: decimalCommaText(tabulation.from),
+		to: decimalCommaText(tabulation.to),
+		step: decimalCommaText(tabulation.step),
+		shortOf: tabulation.shortOf === null ? null : decimalCommaText(tabulation.shortOf),
+		rows: tabulation.rows.map((row) => ({
+			...row,
+			x: writtenCell(row.x),
+			image: row.image === null ? null : writtenCell(row.image)
+		}))
+	};
+}
+
 /**
  * La réponse du registre, décimaux écrits à la française (`0,5`, `0{,}5`).
  *
@@ -129,6 +159,7 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 			}))
 		}),
 		...(result.integral !== undefined && { integral: writtenCoordinate(result.integral) }),
+		...(result.tabulation !== undefined && { tabulation: writtenTabulation(result.tabulation) }),
 		// Les asymptotes rangées : leur équation comme `latex` (`y \approx 1{,}5708`)
 		...(result.asymptotes !== undefined && {
 			asymptotes: result.asymptotes.map((asymptote) => ({

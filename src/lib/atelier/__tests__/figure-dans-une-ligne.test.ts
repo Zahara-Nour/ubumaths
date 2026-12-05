@@ -283,7 +283,8 @@ const IDENTICAL: readonly (readonly [Provenance, string, string])[] = [
 	[
 		'text',
 		'.tabuler f de 0 à AC',
-		'REFUS: Écris par exemple .tabuler f de -2 à 3 pas 0,5 (ou .tabuler f).'
+		// C8c : sans pas, le pas vaut 1 (Q-C8c-2) ; une mesure a une valeur (Q-C8c-4)
+		'CMD .tabuler f de 0 à AC → Tableau de f écrit dans la grille, colonnes A et B (6 lignes). | -'
 	],
 	['text', '.simplifier d + 1', 'REFUS: On ne calcule pas avec une courbe.'],
 	[

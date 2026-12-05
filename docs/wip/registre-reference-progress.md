@@ -10,10 +10,9 @@ _Mis à jour le 2026-12-05, phase 0 de C8c écrite (après #3657)._
 
 - **État** : C10 close. Phase 0 de **C8c** (`.tabuler` au registre) écrite, section « PR C8c —
   phase 0 » en fin de journal ; sonde non suivie dans le worktree (deviendra le test).
-- **Prochaine action** : attendre la validation de David, puis tests rouges, code, revue Opus.
-  Puis C9. V188 : K11b.
-- **En attente de David** : Q-C8c-1 à Q-C8c-6 (écriture `sin(1) ≈ 0,8415`, pas oublié = 1,
-  suite sans bornes, bornes valuées, commandes de données laissées à l'Atelier, une PR).
+- **Prochaine action** : phase 0 VALIDÉE (« je valide », (a) partout, plus `f'` et `f^-1`) :
+  tests rouges, code, revue Opus. Puis C9. V188 : K11b.
+- **En attente de David** : rien.
 - **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
   route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c8c`, `feat/registre-reference-c8c`.
@@ -6817,6 +6816,14 @@ pas π/4` sont refusés (« « a » n'est pas un nombre »), alors que C8a et C8
 **Vus, non touchés** : `.tabuler f'` refusé (« « f' » n'existe pas dans l'atelier… », alors que
 `f'(1)` se calcule) et `.tabuler f^-1` répond la même phrase sans dire qu'il faut d'abord
 `.réciproque f` — pas de cas réel connu, non proposés.
+
+### Réponses de David (2026-12-05, « je valide ») — NE PAS reposer
+
+Q-C8c-1 (a) `t(1) = sin(1) ≈ 0,8415` ; Q-C8c-2 (a) sans pas, pas 1 partout ; Q-C8c-3 (a) suite
+sans bornes : premier rang et dix suivants, pas entier ; Q-C8c-4 (a) bornes et pas valués,
+partout ; Q-C8c-5 (a) commandes de données laissées à l'Atelier, hors du chantier ; Q-C8c-6 (a)
+une PR. **Et « corrige aussi les vus »** : `.tabuler f'` se tabule (grille `=f'(C1)`), `.tabuler
+f^-1` sans réciproque dit de faire `.réciproque f` d'abord.
 
 **Tests (rouges d'abord)** : la sonde devient `tabuler-au-registre.test.ts` (registre avec et sans
 contexte, `pnpm math`, Atelier à la lettre, grille) ; `tabuler.test.ts`, `morceaux-tabuler.test.ts`
