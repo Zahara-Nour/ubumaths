@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V215 · L147 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V215 · L148 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -457,3 +457,4 @@ Derniers numéros : V215 · L147 · M60 · C44 · D46 · T38 · E100
 - L146 · bug latent · fiches · la policy INSERT « Teachers can create assignments » de worksheet_assignments (schéma de base) ne vérifie que le rôle prof/admin et created_by = auth.uid(), pas que la fiche visée est à l'appelant : par PostgREST direct, un prof peut créer une affectation sur la fiche d'un autre prof (les routes le refusent, 403). Mono-professeur aujourd'hui, donc sans victime ; correctif : exists(worksheets w where w.id = worksheet_id and (w.created_by = auth.uid() or is_admin())) (relevé par la revue de la PR 1a de versions-fiches, 2026-12-03 ; antérieur au chantier) · preuve : à la main · à faire
 - E100 · vérification à l'écran · grapheur (aire, registre) · l'aire sous f(x) = 3x^2/(x^3-2) (bornes −5 et 5, pôle x ≈ 1,26 dedans) affiche « « { » inattendu ici. » au lieu du refus « … singularité en x ≈ 1,26 » : la vue Graphe pose au registre « .integrate 3{x^2}/(x^3-2) de -5 à 5 » (toCustom de 3×x²/(…), fraction entre accolades derrière le nombre) ; parseCustom la relit, mais la ligne du registre (WebReplEngine) la refuse (PARSE_ERROR). Même écriture pour .tangent, .solve, .variations, .asymptotes d'une telle f (grapheur/registry-questions.ts) : zéros, extremums, tangente, asymptotes sans doute muets aussi. Arrivé avec C10b-3 (#3648) ; trouvé par la nuit du 2026-12-05 (atelier-calcul.spec.ts, #1333 grapheur, Chrome, Firefox, Android) · preuve : test tests/ecarts/mathast.test.ts › E100 · à faire
 - L147 · bug latent · classes · get_teacher_classes_with_students ne filtre pas class_members.status : les pages d'affectation des decks et des exercices (et les autres lecteurs de la RPC) listent aussi les anciens membres archivés d'une classe · preuve : à la main · à faire
+- L148 · bug latent · carnet / jeton · sur les pages à jeton (/carnet/[token], /carnet/confirmer/[token], /auth/register/invitation/[token]), SvelteKit place les <link rel="modulepreload"> avant la balise <meta name="referrer"> : ces préchargements peuvent partir avec l'en-tête du site (strict-origin-when-cross-origin), donc l'adresse complète, jeton compris, dans le Referer, vers le site lui-même seulement (jamais un tiers) ; correctif possible : en-tête Referrer-Policy: strict-origin posé par ces routes, que hooks.server.ts n'écraserait plus (relevé par security-auditor sur la PR de E98, 2026-12-05) · preuve : à la main · à faire
