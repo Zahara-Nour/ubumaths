@@ -2,15 +2,8 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3677._
-
-- **État** : #3677 mergée (L147, L148) ; `db:migrate` fait (L147 en prod). Suite demandée par
-  David : `strict-origin` sur `/cours`, `/cahier`, `/consent` (branche
-  `fix/ecarts-divers-2-jetons`, worktree `../ubumaths-wt-ecarts-divers-2-jetons`).
-- **Prochaine action** : PR de la suite → CI → merge ; puis clore le lot (L147 barré, L148
-  « en attente de David (deploy:prod) », `fait (#3677, …)`, journal archivé).
-- **En attente de David** : `deploy:prod` pour que L148 (et la suite) atteigne les utilisateurs.
-- **Pièges en cours** : MCP Supabase de prod non autorisé dans cette session.
+_Lot fini le 2026-12-05 (#3677, #3682)._ L147 clos (migration en prod). L148 en attente du
+`deploy:prod` (ligne dans `verifications-manuelles.md`).
 
 ## Historique
 
