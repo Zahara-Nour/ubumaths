@@ -114,6 +114,17 @@ export function hasBareFunctionCall(input: string): boolean {
 }
 
 /**
+ * Un nombre, une lettre ou `)` COLLÉ à une accolade : `3{x^2}/(x^3-2)`, l'écriture
+ * de `toCustom` pour 3 × x²/(x³ − 2), que la vue Graphe pose au registre (écart
+ * E100, décision de David du 2026-12-05). Le parseur LaTeX refuse ce collage
+ * (« « { » inattendu ici ») ; le parseur maison le lit. Pas derrière une commande :
+ * `\frac{`, `\sqrt{`, `\mathrm{` restent du LaTeX — d'où le regard arrière sur
+ * `\lettres`. `^{`, `_{`, `}{` ne sont pas concernés, ni la virgule décimale du
+ * LaTeX (`0{,}5`).
+ */
+const BRACE_AFTER_OPERAND = /(?<!\\[a-zA-Z]*)[\p{L}\p{N})]\{(?!,\})/u;
+
+/**
  * Detect the input format of a mathematical expression.
  *
  * Analyzes the input string for LaTeX-specific patterns to determine
@@ -141,7 +152,8 @@ export function detectInputFormat(input: string): DetectionResult {
 	// Un nom de fonction sans antislash : la syntaxe maison, même mêlée de LaTeX.
 	// `√` aussi : le parseur LaTeX le lisait comme une lettre (√(x+1) = 3
 	// rendait x = (−√+3)/√) ; la syntaxe maison le lit comme sqrt.
-	if (hasBareFunctionCall(trimmed) || trimmed.includes('√')) {
+	// Une accolade collée à un nombre (`3{x^2}`) : le LaTeX la refuse, même avec `^{` ailleurs.
+	if (hasBareFunctionCall(trimmed) || trimmed.includes('√') || BRACE_AFTER_OPERAND.test(trimmed)) {
 		return { format: 'custom', confidence: 0.9 };
 	}
 

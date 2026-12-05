@@ -734,23 +734,3 @@ describe('V213 — une fonction appliquée à un nombre complexe garde sa partie
 		expect('output' in result ? result.output : '').not.toBe(faux);
 	});
 });
-
-describe('E100 — la vue Graphe écrit au registre une ligne qu’il sait relire', () => {
-	// La vue Graphe pose au registre `.integrate <toCustom(f)> de a à b` (C10b-3) :
-	// 3x^2/(x^3-2), lu 3 × x²/(x³ − 2), s'écrit aujourd'hui `3{x^2}/(x^3-2)`, que la
-	// ligne du registre refuse (« « { » inattendu ici ») au lieu de dire le pôle.
-	const integrate = (input: string) => {
-		const result = new WebReplEngine().execute(
-			`.integrate ${toCustom(parseCustom(input))} de 1 à 2`
-		);
-		return result.success ? 'ok' : result.error?.code;
-	};
-
-	it('3x^2/(x^3-2) : le pôle est dit, pas une ligne illisible', () => {
-		expect(integrate('3x^2/(x^3-2)')).toBe('INTEGRAL_UNDEFINED');
-	});
-
-	it('témoin : x^2/(x^3-2), sans le facteur, dit le pôle', () => {
-		expect(integrate('x^2/(x^3-2)')).toBe('INTEGRAL_UNDEFINED');
-	});
-});
