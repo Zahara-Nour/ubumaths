@@ -2816,20 +2816,25 @@ function protectLrArguments(text: string): string {
 	return out;
 }
 
-/** Couleur hexadécimale de `\textcolor{#FF5722}`, lue par convertTextcolorCommand */
+/** Couleur hexadécimale de `\textcolor{#FF5722}{…}`, lue par convertTextcolorCommand */
 const TEXTCOLOR_HEX = /\\textcolor\s*\{\s*$/;
-const HEX_COLOR_END = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*\}/;
+const HEX_COLOR_END = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\s*\}\s*\{/;
 
 /**
- * Chaque `#` de l'auteur (hors `\#` et hors couleur hexadécimale de `\textcolor`)
- * → `<<<HASH>>>`, rendu `\#` à la fin de convertLatexToTypstMath (T38).
+ * Chaque `#` de l'auteur → `<<<HASH>>>`, rendu `\#` à la fin de
+ * convertLatexToTypstMath (T38), comme chaque `\#`. Les antislashs sont lus par
+ * paires : le `#` de `\\#` (saut de ligne puis dièse) est protégé lui aussi.
+ * Seule exception : la couleur hexadécimale d'un `\textcolor{#FF5722}{…}`.
  */
 function protectAuthorHashes(latex: string): string {
-	return latex.replace(/(?<!\\)#/g, (hash, offset: number) =>
-		TEXTCOLOR_HEX.test(latex.slice(0, offset)) && HEX_COLOR_END.test(latex.slice(offset))
-			? hash
-			: '<<<HASH>>>'
-	);
+	return latex.replace(/\\[\s\S]|#/g, (token, offset: number) => {
+		// `\#` aussi : collé à un `\\`, il perdait son antislash (`\\\#` → `\\#`)
+		if (token === '\\#') return '<<<HASH>>>';
+		if (token !== '#') return token;
+		const hexColor =
+			TEXTCOLOR_HEX.test(latex.slice(0, offset)) && HEX_COLOR_END.test(latex.slice(offset));
+		return hexColor ? token : '<<<HASH>>>';
+	});
 }
 
 export function convertLatexToTypstMath(latex: string): string {
@@ -3724,8 +3729,11 @@ export function convertLatexToTypstMath(latex: string): string {
 	// ========================================================================
 	result = result.replace(/<<<mat(\d+)>>>/g, (_, idx) => matPrefixes[parseInt(idx)]);
 
-	// DIÈSE (Étape 2 sur 2)
-	result = result.replace(/<<<HASH>>>/g, '\\#');
+	// DIÈSE (Étape 2 sur 2). Un `\` juste devant est le saut de ligne d'un `\\` (règle 10) :
+	// collé, il échapperait l'antislash du dièse (`\\#`) et `#` ouvrirait du code
+	result = result.replace(/(\\?)<<<HASH>>>/g, (_m, lineBreak: string) =>
+		lineBreak ? '\\ \\#' : '\\#'
+	);
 
 	// UNITÉS (Étape 2 sur 2)
 	result = result.replace(/<<<UNIT(\d+)>>>/g, (_, idx) => unitPlaceholders[parseInt(idx)]);

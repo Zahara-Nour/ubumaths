@@ -216,6 +216,40 @@ describe('T38 : `#` dans une formule du titre d’un exercice', () => {
 		expect(out).toContain('fin');
 	});
 
+	it('un dièse après un saut de ligne LaTeX (`\\\\#`) n’est pas évalué', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\begin{aligned}a&=1\\\\#panic(1)\\end{aligned}$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('Titre');
+		expect(out).toContain('fin');
+	});
+
+	it('un dièse après trois antislashs (`\\\\\\#`) n’est pas évalué', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $a\\\\\\#panic(1)$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('fin');
+	});
+
+	it('une couleur hexadécimale sans contenu n’est pas évaluée', async () => {
+		const doc = worksheet({
+			section: 'Partie A',
+			sectionInstructions: '',
+			instructions: '',
+			title: 'Titre $\\textcolor{#ABC}$ fin'
+		});
+		const out = await printed(renderExercises(doc, 'worksheet', 'heading'));
+		expect(out).toContain('fin');
+	});
+
 	it('une couleur hexadécimale de \\textcolor reste une couleur (témoin)', async () => {
 		const doc = worksheet({
 			section: 'Partie A',
