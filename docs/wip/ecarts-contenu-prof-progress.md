@@ -1,30 +1,27 @@
 ---
 title: Lot d'écarts contenu-prof — journal
 date: 2026-12-05
-status: D41 en revue, D43 à faire
+status: D41 en PR, D43 à faire
 ---
 
 # Lot `contenu-prof` (D41, D43)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05 (PR D41 en préparation)._
+_Mis à jour le 2026-12-05 (findings D41 corrigés, PR à ouvrir)._
 
-- **État** : phase 0 de D41 et D43 validée par David (« je valide », 2026-12-05). D41 codé sur la
-  branche (bloc « Notions » de la page d'un exercice, API `/api/exercises/[id]/notions`, filtre
-  « non rangées » de la liste), tests verts, écran vu ; revues faites (aucun bloquant), corrections à faire. D43 pas commencé.
-- **Prochaine action** : corriger les findings des deux revues (§ Revue D41, ci-dessous ; revues
-  faites, ne pas les relancer), relancer les tests touchés, puis PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
+- **État** : D41 codé, revues faites, findings corrigés (§ Revue D41, suite), tests verts
+  (route 12, intégration 10), `check:incremental` 0. D43 pas commencé.
+- **Prochaine action** : PR D41 → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
   migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()` →
   `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
   tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
   `docs/systeme/dictionnaire.md`, ADR 0022 amendé.
-- **Serveur de dev** : arrêté (relancer sur 5176 dans ce worktree au besoin).
 - **En attente de David** : rien.
-- **Pièges en cours** : D41 n'a **pas** besoin de migration (policies « prof ET auteur » déjà là,
-  `20261007120000`). Un exercice dont l'auteur n'est pas le compte prof ne se range pas (ni par
-  l'écran, ni par la base) : compte des non rangés par auteur en prod non lu (MCP Supabase refusé,
-  jeton). Une seule personne a le rôle prof : dans un test, l'« autre auteur » est l'admin.
+- **Pièges en cours** : D41 sans migration. Un exercice dont l'auteur n'est pas le compte prof ne
+  se range pas. Lecture des rangements = exercices lisibles : un retrait sur un exercice non lisible
+  passe pour « déjà retiré » (rien révélé). Une seule personne a le rôle prof (l'« autre auteur » des
+  tests est l'admin).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-contenu-prof` · `fix/ecarts-contenu-prof`.
 
 ## Constats (2026-12-05)
@@ -93,3 +90,21 @@ jamais envoyé au navigateur). Il recoupe 1 et 2 ci-dessus ; en plus :
 8. `removeExerciseNotion` : zéro ligne supprimée ET notion encore dans la liste relue → `REFUSED`
    (aujourd'hui sans effet, la route garde l'accès ; protège un appel futur sans garde).
 9. Test de route : refus d'un élève / de l'admin (`requireRole` qui lève 403) non fixé par un test.
+
+### Suite (2026-12-05) : findings corrigés
+
+- 1 : 23505 à l'ajout → relecture ; notion absente → un essai de plus sans principale ; encore 23505 → 409.
+- 2 : `done` répare un exercice rangé sans principale (la première le devient) ; l'ajout pose la
+  principale quand il n'y en a **aucune** (plus « liste vide »). La promotion après retrait passe
+  par cette réparation (code dédié retiré).
+- 3 : zéro ligne au retrait de l'ancienne principale → relecture : encore une principale → 409
+  « l'exercice a changé, rechargez » ; plus aucune → on poursuit. 23505 à la pose → 409.
+- 4 : relectures sans lever (`readNotions`) → 500 « n'a pas pu être relu ».
+- 5 : `errorOf(body: unknown)` dans l'éditeur. 6 : commentaires fusionnés.
+- 7 : gardé — `lore.ts` n'a pas de pluriel, toute la page écrit `{exercise}s`.
+- 8 : zéro ligne supprimée et notion encore lue → 403. Test d'intégration sur un exercice **public**
+  de l'admin (la lecture des rangements suit la lecture de l'exercice : privé, la notion n'est pas
+  lue, le retrait passe pour « déjà retiré »).
+- 9 : test de route, `requireRole` qui lève 403 → rien lu ni écrit, appelé avec `'teacher'`
+  (égalité stricte du rôle : l'admin est refusé).
+- Tests d'intégration neufs : retrait refusé (8), réparation sans principale, ajout sans principale.
