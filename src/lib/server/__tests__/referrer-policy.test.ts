@@ -9,7 +9,13 @@ describe('referrerPolicyFor (écart L148)', () => {
 	it.each([
 		'/(public)/carnet/[token]',
 		'/(public)/carnet/confirmer/[token]',
-		'/(public)/auth/register/invitation/[token]'
+		'/(public)/auth/register/invitation/[token]',
+		'/(public)/cours/[token]',
+		'/(public)/cours/[token]/fiche/[id]',
+		'/(public)/cours/[token]/document/[id]',
+		'/(public)/cahier/[token]',
+		'/(public)/cahier/[token]/fiche/[id]',
+		'/(public)/consent/[token]'
 	])('page à jeton %s : origine seule (strict-origin)', (routeId) => {
 		expect(referrerPolicyFor(routeId)).toBe('strict-origin');
 	});
