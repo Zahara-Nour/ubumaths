@@ -1,0 +1,94 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Méthode : étudier le sens de variation (étapes)",
+	"description": "Ranger les étapes : par la différence, par le quotient (termes strictement positifs d'abord).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Remets dans l'ordre les étapes pour étudier le sens de variation d'une suite $(u_n)$ par la **différence**.\n\n```ranger\nsigne: aucun\n- Exprimer $u_{n+1}-u_n$ en fonction de $n$.\n- Réduire cette expression.\n- Étudier son signe pour tout entier naturel $n$.\n- Conclure : positive, la suite est croissante ; négative, elle est décroissante.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": ["On calcule la différence, on la simplifie pour lire son signe, puis on conclut."]
+			},
+			"hint": "La conclusion dépend du signe de quelle quantité ?"
+		},
+		{
+			"statement": "Remets dans l'ordre les étapes pour étudier le sens de variation d'une suite $(u_n)$ par le **quotient**.\n\n```ranger\nsigne: aucun\n- Vérifier que, pour tout entier naturel $n$, $u_n>0$.\n- Exprimer $\\dfrac{u_{n+1}}{u_n}$ en fonction de $n$ et le simplifier.\n- Comparer ce quotient à $1$.\n- Conclure : supérieur à $1$, la suite est croissante ; inférieur à $1$, elle est décroissante.\n```",
+			"variables": [],
+			"conditions": [],
+			"correction": {
+				"steps": [
+					"On ne compare le quotient à $1$ que si les termes sont strictement positifs : c'est la première chose à vérifier."
+				]
+			},
+			"hint": "Pour qu'un quotient supérieur à $1$ donne $u_{n+1}>u_n$, quel doit être le signe de $u_n$ ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Étapes dans l'ordre",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "0", "1", "2"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : deuxième et troisième étapes échangées",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3", "1", "0", "2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : ordre affiché recopié",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0", "1", "2", "3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

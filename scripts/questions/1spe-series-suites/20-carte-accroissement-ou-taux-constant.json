@@ -1,0 +1,31 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-230"
+	},
+	"title": "Cours : accroissement constant, taux constant",
+	"description": "Carte de cours : quelle suite modélise une évolution à accroissement constant ? à taux constant ?",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Quelle suite modélise une évolution à **accroissement constant** ? à **taux constant** ?",
+			"variables": [],
+			"correction": {
+				"steps": [
+					"Accroissement constant (on ajoute chaque fois la même quantité $r$) : suite **arithmétique** de raison $r$, croissance linéaire.",
+					"Taux constant (on augmente chaque fois de $t\\,\\%$) : suite **géométrique** de raison $1+\\dfrac{t}{100}$, croissance exponentielle si $t>0$."
+				]
+			},
+			"hint": "Ajoute-t-on la même quantité, ou multiplie-t-on par le même nombre ?"
+		}
+	],
+	"testSpecs": [],
+	"options": {
+		"courseQuestion": true,
+		"courseCard": true
+	}
+}

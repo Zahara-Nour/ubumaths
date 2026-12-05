@@ -1,0 +1,250 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution > seuil",
+		"point": "1SPE-237"
+	},
+	"title": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+	"description": "Suite arithmétique → inéquation ; suite géométrique → tableau de valeurs ou algorithme ; boucle « tant que ».",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "$(u_n)$ est la suite arithmétique de premier terme $u_0={{a}}$ et de raison $r={{r}}$. On cherche le plus petit entier $n$ tel que $u_n>{{A}}$. Sans faire le calcul : comment s'y prendre ?\n\n```choix\n- On résout l'inéquation ${{a}}+{{r}}n>{{A}}$.\n- On calcule $u_{ {{A}} }$.\n- On résout l'équation ${{a}}\\times{{r}}^n={{A}}$.\n- On ne peut le trouver qu'avec un algorithme.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..50"
+				},
+				{
+					"name": "r",
+					"expression": "3..9"
+				},
+				{
+					"name": "A",
+					"expression": "200|300|500"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{a}}+{{r}}n$ : la condition $u_n>{{A}}$ est une inéquation du premier degré, qu'on résout directement.",
+					"On prend ensuite le plus petit entier qui la vérifie."
+				]
+			},
+			"hint": "Écris $u_n$ en fonction de $n$ : quel genre d'inéquation obtiens-tu ?"
+		},
+		{
+			"statement": "$(u_n)$ est la suite géométrique de premier terme $u_0={{a}}$ et de raison $q=1{,}{{t}}$. On cherche le plus petit entier $n$ tel que $u_n>{{A}}$. En 1re, comment s'y prendre ?\n\n```choix\n- On calcule les termes successifs (tableau de valeurs ou algorithme) jusqu'à dépasser ${{A}}$.\n- On résout l'inéquation ${{a}}+1{,}{{t}}\\,n>{{A}}$.\n- On calcule $\\dfrac{ {{A}} }{1{,}{{t}}}$.\n- On calcule $u_{ {{A}} }$.\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "100|200|500"
+				},
+				{
+					"name": "t",
+					"expression": "1..5"
+				},
+				{
+					"name": "A",
+					"expression": "1000|2000|5000"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n={{a}}\\times1{,}{{t}}^n$ : on ne sait pas encore résoudre $1{,}{{t}}^n>\\ldots$ par le calcul.",
+					"On calcule donc les termes de proche en proche, à la calculatrice (tableau de valeurs) ou avec un algorithme de seuil, jusqu'au premier qui dépasse ${{A}}$."
+				]
+			},
+			"hint": "Peut-on isoler $n$ quand il est en exposant ?"
+		},
+		{
+			"statement": "Pour trouver le plus petit entier $n$ tel que $u_n>{{A}}$ avec un algorithme, quelle boucle utilise-t-on ?\n\n```choix\n- une boucle « tant que $u\\leqslant{{A}}$ », qui calcule le terme suivant et augmente $n$ de $1$\n- une boucle « tant que $u>{{A}}$ », qui calcule le terme suivant\n- une boucle « pour $n$ allant de $0$ à ${{A}}$ », qui affiche chaque terme\n- aucune boucle : on calcule $u_{ {{A}} }$\n```",
+			"variables": [
+				{
+					"name": "A",
+					"expression": "100|500|1000"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On répète le calcul **tant que** le seuil n'est pas dépassé, c'est-à-dire tant que $u\\leqslant{{A}}$.",
+					"Quand la boucle s'arrête, $n$ est le premier rang où $u_n>{{A}}$."
+				]
+			},
+			"hint": "La boucle doit continuer tant que la condition cherchée n'est pas encore vraie."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5",
+				"A": "300"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5",
+				"A": "300"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5",
+				"A": "300"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "20",
+				"r": "5",
+				"A": "300"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"a": "200",
+				"t": "2",
+				"A": "2000"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"a": "200",
+				"t": "2",
+				"A": "2000"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"a": "200",
+				"t": "2",
+				"A": "2000"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"a": "200",
+				"t": "2",
+				"A": "2000"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"A": "500"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"A": "500"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"A": "500"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"A": "500"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}
