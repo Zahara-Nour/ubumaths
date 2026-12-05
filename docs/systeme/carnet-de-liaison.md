@@ -225,7 +225,9 @@ formulaire sans `Origin` de notre site (Q39).
 - Le jeton ne sort pas : `noindex`, `Cache-Control: private, no-store`, Referer réduit à
   l'origine du site (`<meta name="referrer" content="strict-origin">` : jamais le chemin ;
   `no-referrer` faisait partir les formulaires sans JavaScript avec `Origin: null`, refusés par
-  la garde CSRF, écart E98), liens `noreferrer`, masqué en `[token]`
+  la garde CSRF, écart E98) et le même en-tête `Referrer-Policy: strict-origin` posé par
+  `hooks.server.ts` sur `/carnet/[token]` et `/carnet/confirmer/[token]`
+  (`src/lib/server/referrer-policy.ts`, écart L148), liens `noreferrer`, masqué en `[token]`
   dans l'analytique Vercel et dans le journal des erreurs (`redactSecretUrl`,
   [surveillance-des-erreurs.md](surveillance-des-erreurs.md)). Il reste dans les journaux
   d'exécution de Vercel (inhérent à un jeton dans l'adresse).

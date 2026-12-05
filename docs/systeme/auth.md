@@ -447,8 +447,10 @@ renvoyer ou l'annuler tant qu'il n'a pas servi) ; une invitation finie est effac
 et un compte resté orphelin (création interrompue) est supprimé par le cron de nuit. Déroulé, garde contre la double validation et contre
 l'annulation : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 Le jeton est dans le chemin : `<meta name="referrer" content="strict-origin">`, l'origine sans le
-chemin (`no-referrer` refusait le formulaire envoyé sans JavaScript, écart E98 ; l'en-tête
-`Referrer-Policy` du site reste celui de `hooks.server.ts`), `X-Robots-Tag: noindex`,
+chemin (`no-referrer` refusait le formulaire envoyé sans JavaScript, écart E98), et le même
+en-tête `Referrer-Policy: strict-origin` posé par `hooks.server.ts` (`referrerPolicyFor`,
+`src/lib/server/referrer-policy.ts` : la balise seule laissait partir les préchargements placés
+avant elle, écart L148), `X-Robots-Tag: noindex`,
 `Cache-Control: private, no-store`, chemin masqué par `redactSecretUrl` ; il ne redescend pas dans
 les données de la page. Pas de redirection d'un visiteur connecté : rien ne touche à sa session.
 
