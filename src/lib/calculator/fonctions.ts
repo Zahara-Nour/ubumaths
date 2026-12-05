@@ -366,10 +366,40 @@ function windowPoints(
 	return inside.length > MAX_POINTS ? null : inside;
 }
 
-/** Le nom d'un extremum rangé par `.variations`. */
-function extremumName(extremum: AnswerPoint['extremum']): string {
-	const sense = extremum?.endsWith('minimum') ? 'minimum' : 'maximum';
-	return extremum?.startsWith('global') ? sense : `${sense} local`;
+/**
+ * Le nom d'un extremum (Q-K8-6, David, 2026-12-05 : « c, à défaut a »).
+ * `onReals` : sa nature dans l'étude de f sur tout son ensemble (`.variations`
+ * sans `dans`) — « maximum » ou « maximum local ». À défaut (étude sans ce
+ * point, approchée ou refusée), la nature dans la fenêtre : « maximum sur la
+ * fenêtre » ou « maximum local » ; sans cela, le mot changerait avec le zoom.
+ */
+function extremumName(
+	inWindow: AnswerPoint['extremum'],
+	onReals: AnswerPoint['extremum'] | undefined
+): string {
+	const sense = inWindow?.endsWith('minimum') ? 'minimum' : 'maximum';
+	if (onReals !== undefined) return onReals.startsWith('global') ? sense : `${sense} local`;
+	return inWindow?.startsWith('global') ? `${sense} sur la fenêtre` : `${sense} local`;
+}
+
+/** Les extremums de l'étude de f sur tout son ensemble ; rien si elle échoue ou n'est qu'approchée. */
+function extremaOnReals(
+	f: string,
+	ask: (line: string) => { success: boolean; approached?: true; points?: readonly AnswerPoint[] }
+): readonly AnswerPoint[] {
+	const study = ask(`.variations ${f}(x)`);
+	if (!study.success || study.approached === true) return [];
+	return (study.points ?? []).filter((point) => point.extremum !== undefined);
+}
+
+/** Le même point (abscisse, à l'arrondi près) dans l'étude sur tout l'ensemble. */
+function sameExtremum(
+	point: AnswerPoint,
+	study: readonly AnswerPoint[]
+): AnswerPoint['extremum'] | undefined {
+	const x = point.x.value;
+	const tolerance = 1e-9 * Math.max(1, Math.abs(x));
+	return study.find((other) => Math.abs(other.x.value - x) <= tolerance)?.extremum;
 }
 
 /** Ce que dit un ensemble qui couvre la fenêtre (LaTeX), ou `null`. */
@@ -508,13 +538,14 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 	const marks = points.map((p) => ({ x: p.x.value, y: p.y.value }));
 
 	if (request.tool === 'extrema') {
+		const study = extremaOnReals(f, ask);
 		return {
 			kind: 'result',
 			title: `\\text{Extremums de } ${f}`,
 			lines: points.map((p) => {
 				const x = dressCoordinate(p.x, dressing, approximate);
 				const y = dressCoordinate(p.y, dressing, approximate);
-				const name = extremumName(p.extremum);
+				const name = extremumName(p.extremum, sameExtremum(p, study));
 				return {
 					latex: `\\text{${name} } ${valueLatex(y)} \\text{ en } ${equalsLatex('x', x)}`,
 					choices: choicesOf(y)

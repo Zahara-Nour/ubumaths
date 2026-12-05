@@ -237,7 +237,9 @@ lycée de la calculatrice : refusées (décision 13).
   plus** (« Trop de points : resserre la fenêtre. », K8-L1) ; aucun → « Aucun zéro / extremum /
   antécédent de k / point d'intersection dans la fenêtre. » (K8-L2, aussi depuis
   `EQUATION_UNSOLVED` et `VARIATIONS_UNSUPPORTED`) ; les autres refus du registre, mot pour mot
-  (K8-E1). Chaque coordonnée est habillée comme Calculs (décision 14) : l'exacte et son
+  (K8-E1). Extremum (Q-K8-6) : « maximum » ou « maximum local » d'après l'étude de f sur tout
+  son ensemble (`.variations f(x)` sans `dans`) ; à défaut, « maximum sur la fenêtre » ou
+  « maximum local » d'après la fenêtre. Chaque coordonnée est habillée comme Calculs (décision 14) : l'exacte et son
   approchée à 7 chiffres, que le registre donne en relisant l'écriture exacte (`fullDecimal`) ;
   l'approchée seule quand l'exacte manque. Marques sur le dessin (`overlay`), droite y = k,
   tangente et aire par le grapheur (`tangentAt`, `integral` de la fonction).

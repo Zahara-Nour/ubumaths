@@ -5,7 +5,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, K8 (Fonctions) écrite et revue, une question à David avant la PR._
+_Mis à jour le 2026-12-05, K8 (Fonctions) écrite, revue, Q-K8-6 tranchée ; PR à ouvrir._
 
 - **État** : K0 à K7 mergées ; **K8 écrite** (branche `feat/calculatrice-k8`, § « K8 — écriture »),
   sans le tableau de valeurs. `registre-reference` a livré C8a bis (#3637), C10b-1 à 4, C10c, C8c
@@ -13,8 +13,7 @@ _Mis à jour le 2026-12-05, K8 (Fonctions) écrite et revue, une question à Dav
 - **Prochaine action** : revue, PR de K8, merge. Ensuite : **tableau de valeurs** de Fonctions
   (`.tabuler`, C8c ; courte phase 0 à faire, K8-E2 levé) ou **K11a** (phase 0 validée).
   K11b attend V188 ; K12 (phase 0 à faire).
-- **En attente de David** : **Q-K8-6** (§ « K8 — revue ») : « maximum » d'un extremum global sur la
-  seule fenêtre.
+- **En attente de David** : rien.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
   module « résoudre ». Un calcul exact de `2^(10^9)` gèle. Étiquettes du point glissant du
   grapheur larges (105 px au moins, `labelBoxWidth`) : lourdes sur téléphone, laissées.
@@ -1463,3 +1462,8 @@ c'est un maximum local ; dézoomé, il devient « maximum local ». (a) écrire 
 fenêtre » quand c'est global sur la fenêtre, « maximum local » sinon (reco : vrai et lisible,
 le mot dit ce qui a été cherché) ; (b) toujours « maximum local » ; (c) demander à `.variations`
 l'étude sur ℝ pour décider global / local (plus juste, mais l'étude exacte peut échouer).
+
+**Q-K8-6 tranchée** (David, 2026-12-05 : « je préférerai c, à défaut a ») : la nature vient de
+l'étude sur tout l'ensemble (`.variations f(x)` sans `dans`) — « maximum » / « maximum local » ;
+à défaut (étude refusée, approchée, ou qui ne range pas ce point, comme sin), « maximum sur la
+fenêtre » / « maximum local » d'après la fenêtre (`extremumName`, `extremaOnReals`).

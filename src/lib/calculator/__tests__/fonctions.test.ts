@@ -413,3 +413,38 @@ describe('revue de K8 — Calculs, maintenant que Fonctions existe', () => {
 		).toBe('answer');
 	});
 });
+
+describe('Q-K8-6 — maximum ou maximum local, d’après l’étude sur tout l’ensemble', () => {
+	it('x³ − 3x vue sur [−1,5 ; 1,5] : extremums locaux, quel que soit le zoom', () => {
+		const memory = memoryWith(['f\\left(x\\right)=x^3-3x']);
+		const narrow = { xMin: -1.5, xMax: 1.5, yMin: -3, yMax: 3 };
+		expect(
+			written(run(memory, { tool: 'extrema', name: 'f' }, { viewport: narrow })).slice(1)
+		).toEqual([
+			'\\text{maximum local } 2 \\text{ en } x = -1',
+			'\\text{minimum local } -2 \\text{ en } x = 1'
+		]);
+	});
+
+	it('x⁴ − 2x² : deux minimums, un maximum local', () => {
+		const memory = memoryWith(['f\\left(x\\right)=x^4-2x^2']);
+		const window = { xMin: -3, xMax: 3, yMin: -3, yMax: 3 };
+		expect(
+			written(run(memory, { tool: 'extrema', name: 'f' }, { viewport: window })).slice(1)
+		).toEqual([
+			'\\text{minimum } -1 \\text{ en } x = -1',
+			'\\text{maximum local } 0 \\text{ en } x = 0',
+			'\\text{minimum } -1 \\text{ en } x = 1'
+		]);
+	});
+
+	it('à défaut (sin : l’étude sur ℝ ne range pas ses points), le mot dit « sur la fenêtre »', () => {
+		const memory = memoryWith(['f\\left(x\\right)=\\sin\\left(x\\right)']);
+		const window = { xMin: 0, xMax: 3, yMin: -2, yMax: 2 };
+		expect(
+			written(run(memory, { tool: 'extrema', name: 'f' }, { viewport: window })).slice(1)
+		).toEqual([
+			'\\text{maximum sur la fenêtre } 1 \\text{ en } x = \\dfrac{\\pi}{2} \\approx 1{,}570796'
+		]);
+	});
+});
