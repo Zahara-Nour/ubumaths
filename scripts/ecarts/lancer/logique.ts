@@ -47,7 +47,7 @@ export const PREFIXE_SUJET = 'ecarts-';
 export const SUJET_RANGEMENT = 'ecarts-rangement';
 const NOM_DE_LOT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const PRIS_PAR = /^ecarts-[a-z0-9-]+ \(\d{4}-\d{2}-\d{2}\)$/;
-const TITRE_MATHAST = /^###\s.*mathast/i;
+const TITRE_MATHAST = /^#{2,3}\s.*mathast/i;
 const TITRE = /^#{2,3}\s/;
 
 export const USAGE = [
@@ -118,7 +118,8 @@ export function lireLots(texte: string): Lot[] {
 export function ecartsARanger(registre: string, listeDesLots: string): string[] {
 	const ouverts = [...registre.matchAll(/^- ([A-Z]\d+(?: bis)?) · /gm)].map((m) => m[1]);
 	return ouverts.filter((id) => {
-		const cite = new RegExp(`(?<![A-Za-z0-9])${id.replace(' ', '\\s')}(?![0-9])`);
+		// Comme la skill (étape 1) : identifiant écrit tel quel, « V12 bis » avec un seul espace
+		const cite = new RegExp(`(?<![A-Za-z0-9])${id}(?![0-9])`);
 		return !cite.test(listeDesLots);
 	});
 }

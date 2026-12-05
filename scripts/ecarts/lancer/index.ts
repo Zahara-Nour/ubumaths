@@ -7,8 +7,9 @@
  * David ne fait rien (décision du 2026-12-05) :
  * 1. écarts à ranger sur `origin/main` → une fenêtre tmux `ecarts-rangement`
  *    (Claude, Remote Control, `/prendre-lot --ranger`) ; la commande attend que
- *    `main` n'ait plus rien à ranger (toutes les 20 s, 15 min au plus ; au-delà,
- *    elle lance quand même et prévient David), puis ferme la fenêtre ;
+ *    `main` n'ait plus rien à ranger (toutes les 20 s, 15 min au plus), puis
+ *    ferme la fenêtre ; au-delà de 15 min, elle la ferme aussi, lance quand même
+ *    et prévient David ;
  * 2. réservation des lots (règles de la skill `prendre-lot`), un commit de
  *    `docs/wip/ecarts-lots.md` sur `origin/main`, poussé avant tout travail ;
  * 3. pour chaque lot pris : worktree `../ubumaths-wt-ecarts-<lot>` (branche
@@ -110,9 +111,14 @@ function ranger(principal: string, essai: boolean): void {
 		}
 	}
 	const reste = aRangerSurOrigine(principal);
-	console.log(`Rangement pas fini en 15 min (reste : ${reste.join(' ')}) : lancement quand même.`);
+	// Fermée, pour qu'elle ne pousse plus rien pendant que les lots travaillent et
+	// qu'elle ne bloque pas le lancement suivant (qui attendrait « la sienne »).
+	tmux(['kill-window', '-t', `${SESSION_TMUX}:${SUJET_RANGEMENT}`]);
+	console.log(
+		`Rangement pas fini en 15 min (reste : ${reste.join(' ')}) : fenêtre ${SUJET_RANGEMENT} fermée, lots lancés quand même.`
+	);
 	prevenirDavid(
-		`rangement des écarts pas fini en 15 min (fenêtre tmux ${SUJET_RANGEMENT}) ; lots lancés quand même`,
+		`rangement des écarts pas fini en 15 min (reste ${reste.join(' ')}) ; session fermée, lots lancés quand même`,
 		principal
 	);
 }

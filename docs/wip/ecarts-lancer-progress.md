@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-05, avant l'ouverture de la PR._
 
-- **État** : commande, tests, skill et doc écrits sur la branche ; essai réel (`--essai`) juste.
+- **État** : commande, tests, skill et doc écrits ; essai réel (`--essai`) juste ; revue faite.
 - **Prochaine action** : revue, PR, merge.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
@@ -26,3 +26,7 @@ _Mis à jour le 2026-12-05, avant l'ouverture de la PR._
   échappés.
 - Essai (`pnpm ecarts lancer --essai`) le 2026-12-05 : à ranger V213 V214 V215 ; `variations`
   sauté (attend C10b) ; pris `divers`, `fiches-2`, `evaluations`.
+- Revue `code-reviewer` (sans bloquant) : fenêtre de rangement fermée aussi à l'expiration
+  (sinon elle bloquait le lancement suivant), titre mathAST en `##` ou `###`, identifiant cité
+  comme dans la skill ; doc : l'attente ne vérifie que la citation, `formatdate` retenu par un lot
+  qui attend.
