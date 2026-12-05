@@ -12,11 +12,12 @@ _Mis à jour le 2026-12-05, L143 codé et commité sur sa branche, pas encore po
 
 - **État** : L141, L142 (#3664), V140, E98 (#3669) mergés. L143 codé sur `fix/ecarts-divers-3`
   (sans migration), tests verts, rendu vu à l'écran, doc `messagerie-et-moderation.md` à jour.
-  Revues `code-reviewer` (Sonnet) + `security-auditor` (Opus) lancées, résultats non lus.
-- **Prochaine action** : si la session a été vidée avant leur retour, relancer les deux revues
-  sur `git diff origin/main...HEAD` du worktree ; corriger les findings ; puis pousser, ouvrir la
-  PR, `pnpm pr:merger <n>` ; après le merge, barrer L143 au registre (`docs/ecarts/registre.md`).
-- **En attente de David** : T35 (aucune recommandation donnée, donc non tranché) : (a) purge des
+  Revues `code-reviewer` + `security-auditor` : rien de bloquant.
+- **Prochaine action** : PR poussée → `pnpm pr:merger <n>` ; après le merge, barrer L143 au
+  registre (`docs/ecarts/registre.md`).
+- **En attente de David** : L143, question de l'audit : l'accès aux pièces jointes reste ouvert
+  quel que soit le statut du signalement (même classé sans suite) ; le réserver aux signalements
+  en attente ? Sans réponse, rien ne change. T35 (aucune recommandation donnée, donc non tranché) : (a) purge des
   comptes inactifs depuis 5 ans (migration destructive) ou (b) texte de la politique ajusté.
 - **Pièges en cours** : chemin d'une pièce jointe du chat = `<conversation>/<uuid TEMPORAIRE>/<nom>`
   (pas l'id du message).
@@ -72,3 +73,7 @@ _Mis à jour le 2026-12-05, L143 codé et commité sur sa branche, pas encore po
   (pas l'id du message, cf. `ChatWindow`), d'où la garde sur la conversation. Preuves : test
   navigateur rouge sans le correctif ; intégration rouge par mutation de chacune des deux gardes ;
   rendu vu à l'écran (prof local, lien sous le message signalé seul, 303 puis fichier 200).
+- 2026-12-05 : revues. `code-reviewer` : rien de bloquant ; sa suggestion de comparer le 2ᵉ
+  segment du chemin à l'id du message est écartée (uuid temporaire de `ChatWindow`, elle
+  refuserait toutes les vraies pièces jointes). `security-auditor` : rien de bloquant ; note :
+  accès ouvert quel que soit le statut du signalement → question à David.
