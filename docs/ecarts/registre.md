@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V215 · L145 · M60 · C44 · D46 · T38 · E99
+Derniers numéros : V215 · L146 · M60 · C44 · D46 · T38 · E99
 
 ## Écarts
 
@@ -454,3 +454,4 @@ Derniers numéros : V215 · L145 · M60 · C44 · D46 · T38 · E99
 - V213 · bug visible · mathAST · une fonction appliquée à un nombre complexe perd sa partie imaginaire dans Calcul : exp(i) → e, ln(2i) → ln(2), ln(i) et log(i) → 0 (vu pendant C10c, antérieur) · preuve : test tests/ecarts/mathast.test.ts › V213 · à faire
 - V214 · bug visible · mathAST · un refus hors du domaine est manqué quand le calcul exact simplifie d'abord : =0*ln(0), =ln(-1)*0, =arcsin(2)*0 donnent 0 dans la grille, ln(0)-ln(0) donne 0 et ln(0)^0 donne 1 dans Calcul (relevé par la revue Opus de C10c, registre-reference ; antérieur) · preuve : à la main · à faire
 - V215 · bug visible · messagerie · le compteur « Messages non lus » du menu de la messagerie affiche 0 à l'arrivée : le store ne le charge (loadUnreadCount) qu'après l'ouverture d'un message ou un changement de lu ; vu le 2026-12-04 sur la base locale, 0 affiché pour 3 non-lus en base (lot messagerie-2, #3658) · preuve : à la main · à faire
+- L146 · bug latent · fiches · la policy INSERT « Teachers can create assignments » de worksheet_assignments (schéma de base) ne vérifie que le rôle prof/admin et created_by = auth.uid(), pas que la fiche visée est à l'appelant : par PostgREST direct, un prof peut créer une affectation sur la fiche d'un autre prof (les routes le refusent, 403). Mono-professeur aujourd'hui, donc sans victime ; correctif : exists(worksheets w where w.id = worksheet_id and (w.created_by = auth.uid() or is_admin())) (relevé par la revue de la PR 1a de versions-fiches, 2026-12-03 ; antérieur au chantier) · preuve : à la main · à faire

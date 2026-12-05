@@ -9,10 +9,9 @@ _Mis à jour le 2026-12-05, après #3659._
   en prod (`deploy:prod` sur demande de David).
 - **Prochaine action** : sur le go de David, fin de chantier : versement du durable dans
   `docs/systeme/` (déjà largement fait dans `fiches-et-pdf.md`), journal archivé.
-- **En attente de David** : clore le chantier ? Et où ranger le défaut antérieur « policy
-  Teachers can create assignments » (§ Reporté de la 1a), suivi nulle part ailleurs.
-- **Pièges en cours** : défaut antérieur L145 au registre (exceptions de correction et ancien
-  membre).
+- **En attente de David** : clore le chantier ?
+- **Pièges en cours** : défauts antérieurs au registre, L145 (exceptions de correction et ancien
+  membre) et L146 (policy d'insertion d'une affectation sans contrôle de l'auteur de la fiche).
 - **Worktree / branche** : aucun (retiré après #3659).
 
 ## Origine
@@ -226,7 +225,7 @@ Latents tant qu'aucune v2 n'existe (seule la 1b en crée) :
   préparation, ou réécrire `line_id` : sa fiche seulement, aucun accès en jeu ; à fermer avec le
   changement de version d'une affectation.
 - **Hors chantier, défaut antérieur** — la policy « Teachers can create assignments » ne vérifie pas
-  que la fiche est à l'appelant (migration à part : `exists(… w.created_by = auth.uid() or is_admin())`).
+  que la fiche est à l'appelant (migration à part : `exists(… w.created_by = auth.uid() or is_admin())`) ; inscrit au registre : **L146** (2026-12-05).
 
 ## Plan de la PR 1b (2026-12-03)
 
