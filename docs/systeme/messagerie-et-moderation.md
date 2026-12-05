@@ -11,6 +11,7 @@ couvre:
   - 'src/lib/server/{notifications,auto-notifications,warnings,student-inbox}.ts'
   - 'src/lib/server/validation/{messages,moderation,notifications,warnings}.ts'
   - src/lib/server/message-attachments.ts
+  - src/lib/server/moderation-attachments.ts
   - src/lib/utils/message-attachment-rules.ts
   - src/lib/utils/message-reply.ts
   - 'src/lib/types/{notification,warnings,student-inbox}.ts'
@@ -202,7 +203,10 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   (`tipTapToMarkdown` → `MarkdownRenderer` en rendu restreint), formules et images comprises
   (écart T36, décision de David du 2026-11-28) ; `plain_text` n'en retient ni formule, ni
   légende, ni bloc, il ne sert plus que de repli à un contenu qui n'est pas un document. Le
-  marquage et la recherche lisent toujours `plain_text`. La liste (`MessageReportsTable`) en
+  marquage et la recherche lisent toujours `plain_text`. Sous le message signalé, et sous lui
+  **seulement**, `ReportedMessageAttachments` liste ses pièces jointes (nom, taille), comme le
+  chat les montrait au destinataire ; jamais celles des messages de contexte (écart L143,
+  décision de David du 2026-12-05). La liste (`MessageReportsTable`) en
   garde un aperçu de 60 caractères ; `ActiveRestrictionsTable`, `ModerationLogsTable` ;
   `DeleteMessageDialog` et `RestrictedUserBanner` servent dans le chat (`ChatMessageList`,
   `ChatWindow`).
@@ -214,7 +218,15 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   - `unrestrict-user/` (POST) → delete `user_restrictions` ; un prof ne lève que ses propres
     restrictions, l'admin toutes ;
   - `messages/[id]/` (DELETE) → `messages.deleted_at` posé par le client service, après
-    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation`.
+    contrôle ; `messages/[id]/context/` → `get_message_context_for_moderation`, plus
+    `reported_attachments` : les pièces jointes du message signalé, sans lien ;
+  - `messages/[id]/attachments/[attachmentId]/` (GET, prof ou admin) → 303 vers un lien signé
+    d'une heure (`no-store`, `no-referrer`), sinon 404 muet. Le bucket `chat-attachments` ne
+    signe qu'aux participants de la conversation, et le modérateur n'en est pas : la décision
+    vit dans `src/lib/server/moderation-attachments.ts` (client service) — message signalé
+    (une ligne `message_reports`), pièce jointe de ce message, chemin de la forme
+    `<conversation du message>/<uuid>/<nom>`. Preuve :
+    `tests/integration/signalement-pieces-jointes-chat.test.ts`.
 - Le signalement lui-même part du chat : `src/routes/api/chat/reports/+server.ts` → RPC
   `report_message` (motifs `spam`, `harassment`, `inappropriate`, `other`).
 - Validation : `src/lib/server/validation/moderation.ts` (motif 5-500 caractères ; portée
@@ -450,7 +462,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 ### Ce que voit et fait le prof (ou l'admin)
 
 - Signalements : tous, via `get_reports_for_moderation` (`is_teacher_or_admin()`), triés
-  `pending` d'abord.
+  `pending` d'abord. Il ouvre les pièces jointes du message signalé, pas celles du contexte
+  (L143).
 - Messages marqués automatiquement : onglet « Messages marqués » de `gestion/`
   (`FlaggedMessagesList.svelte`), 100 plus récents, lecture seule, **prof seulement** : l'admin
   reçoit un 403 du layout de `dashboard/teacher/moderation/` (gardé par David le 2026-11-25 ; la
@@ -540,7 +553,8 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
 Toutes les entrées passent par un schéma : `sendMessageSchema`, `updateMessageSchema`,
 `restrictUserSchema`, `deleteMessageSchema`, `addWarningsBulkSchema`,
 `removeWarningsBulkSchema`, `createNotificationSchema`, `markNotificationReadSchema`. `reports/[id]/` porte son schéma en local (`reviewReportSchema`) ;
-`messages/[id]/context/` borne `count` à la main (1 à 50).
+`messages/[id]/context/` borne `count` à la main (1 à 50) ;
+`messages/[id]/attachments/[attachmentId]/` valide ses deux UUID par `validateUuidParam`.
 
 ## Comment étendre
 
