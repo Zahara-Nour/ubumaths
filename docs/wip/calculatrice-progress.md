@@ -5,20 +5,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3690 et la décision de brancher la calc sur l'Atelier._
+_Mis à jour le 2026-12-05, phase 0 du branchement sur l'Atelier envoyée à David._
 
-- **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). David a validé : la calc
-  passe par la conduite de l'Atelier (module commun), **avant K12** (§ « Brancher la calc »).
-- **Prochaine action** : confirmer dans le vrai champ les 7 cas « à confirmer » de la sonde de
-  `registre-reference` (§ « sonde calculatrice face à l'Atelier »), puis écrire la phase 0 du
-  branchement et l'envoyer à David. Rien codé avant sa validation.
-- **En attente de David** : rien pour l'instant (phase 0 à venir).
-- **Pièges en cours** : la sonde de `registre-reference` a écrit le LaTeX à la main, pas avec le
-  vrai champ. Son script (`sonde-calc.ts`, `cas.json`) n'est que dans un scratchpad : le copier
-  dans le worktree au premier geste. Pour le test de non-régression : comparer à `runInput` d'un
-  `new Atelier()` (comme `pnpm-math-complet.test.ts`), pas à `pnpm math`. K11b attend
-  V188 (demandes au registre : par David). `2^(10^9)` exact gèle.
-- **Worktree / branche** : aucun.
+- **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). Les 7 cas « à confirmer » sont
+  confirmés dans le vrai champ, et la conduite de l'Atelier répond juste à tous (§ « Les 7 cas »).
+- **Prochaine action** : selon les réponses de David, écrire B1 (Calculs par la conduite) dans le
+  worktree. Rien n'est codé.
+- **En attente de David** : la phase 0 du branchement (§ « Brancher la calc — phase 0 »), Q-B1 à
+  Q-B4 et le découpage B1 / B2 / K12.
+- **Pièges en cours** : scripts de la sonde dans le scratchpad de la session (`sonde-branche.ts`,
+  `champ.mjs`, `cas.json`, `vrai.json`), à verser au premier commit de code. Test de
+  non-régression : comparer à `runInput` d'un `new Atelier()`, pas à `pnpm math`. Premier
+  caractère perdu si on tape juste après le clic dans le champ (attendre 400 ms). K11b attend V188.
+  `2^(10^9)` exact gèle.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`
+  (vide, serveur de dev sur 5176).
 
 ---
 
@@ -1634,3 +1635,91 @@ par-dessus. Rien engagé. Script : scratchpad de la session `registre-reference`
 - Retour envoyé à la session `registre-reference` (close) le 2026-12-05.
 - Script de la sonde copié (scratchpad de cette session, peut disparaître) : à verser dans le
   dépôt (`tests/fixtures/` pour `cas.json`) au premier commit du chantier.
+
+### Les 7 cas « à confirmer », tapés dans le vrai champ (2026-12-05, worktree `calculatrice-conduite`)
+
+Sonde Playwright Chromium (ordi 1440, `/nouvelle-calculatrice`, Lycée, Calculs), frappes au clavier
+dans `NaturalField`, LaTeX du champ lu avant ↵. Puis le même LaTeX passé par `calcTextOf` et la
+conduite (`runLine` de `pnpm math`). **Tous confirmés suspects, la conduite répond juste à tous** :
+
+| Tapé           | LaTeX du champ                                    | Calculatrice aujourd'hui                                               | Conduite de l'Atelier                                                              |
+| -------------- | ------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `3 km`         | `3\,km`                                           | `3km` (produit 3·k·m)                                                  | `3 km`                                                                             |
+| `3 km en m`    | `3\,\mathrm{km}\,en\,m`                           | `3ekm²n`                                                               | `3 km = 3000 m`                                                                    |
+| `2 h 30 min`   | `2\,\mathrm{h}\,30\,\min`                         | « Nombre « 30 » écrit après un facteur… `\cdot` »                      | `2 h 30 min`                                                                       |
+| `milieu(A, B)` | `milieu\left(A,\,B\right)`                        | « Fonction inconnue : milieu… écris m*i*l*i*e*u*(…) »                  | `(2 ; 1)` (A, B définis)                                                           |
+| `mediane(L)`   | `\operatorname{\mathrm{median}}e\left(L\right)`   | `e²iLadmn`                                                             | « MEDIANE est une fonction de la grille… »                                         |
+| `ln x`         | `\ln\,x`                                          | `ln(x)`                                                                | `ln(x)` : **pas d'écart** (le refus de l'Atelier ne vaut que pour le texte `ln x`) |
+| `u_3`          | `u_3`                                             | `u₃` renvoyé tel quel, sans refus                                      | `7` (u définie)                                                                    |
+| `dériver` seul | ↵ prend la proposition, 2ᵉ ↵ : `\text{dériver}\,` | « Rien à dériver… Forme attendue : .diff <expression>[ ; <variable>] » | « Je n’ai pas su lire cette expression… » (pauvre aussi)                           |
+
+**Constat** : la calculatrice partage déjà la mémoire (`NameMemory = ObjectMemory`) et la lecture
+du champ (`calcTextOf`) avec l'Atelier. Seule la conduite diffère : `runCalculsLine` appelle
+`registry.executeTyped` en direct, sans `measureLine` (grandeurs), ni les gardes de la conduite
+(`f'(x) = …`, points, objets en attente). Sur les 54 lignes de la sonde, avec le LaTeX de la
+sonde : les écarts sûrs de `registre-reference` se retrouvent (`f'(x) = 3x` → « faux », `c(2)` →
+`2c` après le refus de `c(x) = kx`, `A = (0;0)` → « Les listes… », `(1 ; 2)` → « Il manque « ) » »).
+
+Le LaTeX que la conduite rend est déjà celui de la calc (`.factoriser x^2-1` →
+`\left( x - 1 \right) \left( x + 1 \right)`, `2/3+1/4` → `\dfrac{11}{12}`). Deux différences :
+l'approchée (`≈ 0,9167`, 4 décimales, contre `≈ 0,9166667`, 7 chiffres significatifs, décidé), et
+`.limite` qui rend toute l'égalité (`lim… = +∞`) au lieu de `+∞`. Autres applications : Fonctions
+(3 appels), Tableau (1), Statistiques (2) appellent aussi `executeTyped` en direct.
+
+Scripts de la sonde : `sonde-calc.ts`, `sonde-branche.ts`, `champ.mjs` (navigateur), `cas.json`,
+`vrai.json`, dans le scratchpad de cette session ; versés au premier commit de code (`cas.json` →
+`tests/fixtures/calculatrice/`).
+
+### Brancher la calc — phase 0 (2026-12-05, À VALIDER par David)
+
+**Ce qui change pour l'élève** : chaque ligne de Calculs reçoit la réponse de l'Atelier. La calc
+garde par-dessus ce qui lui est propre, **avant** la conduite : refus du préréglage (commandes,
+écritures du collège), genres qu'elle ne garde pas (points, listes, grandeurs, suites, morceaux,
+ensembles « sur »), 30 noms au plus, « Remplacer f ? » (décision 32), rien de gardé si la
+définition attend un nom (Q-K7-4), `Ans`. Et **après** : son habillage (`= 0,5`, `≈`, virgule,
+7 chiffres significatifs).
+
+**Comportements**
+
+- _Nominal_ — `2/3+1/4` → `11/12 ≈ 0,9166667` (inchangé) ; `3 km en m` → `3 km = 3000 m` (Q-B1) ;
+  `f(x) = x² − 3x` puis `f(2)` → `−2` (inchangé) ; `.dériver x^3` → `3x²` (inchangé).
+- _Limite_ — `f'(x) = 3x` → « f′ est la dérivée de f : elle se calcule, elle ne se définit pas… »
+  (au lieu de « faux ») ; `c(x) = kx` refusé (Q-K7-4, inchangé), puis `c(2)` → « « c » n’est pas
+  définie… » (au lieu de `2c`) ; `ln x` tapé au clavier → `ln(x)` (inchangé).
+- _Erreur_ — `A = (0;0)` → « Les points ne sont pas dans cette calculatrice. » (au lieu de « Les
+  listes… ») ; `milieu(A, B)` → la même phrase (au lieu de la liste des fonctions en anglais) ;
+  `mediane(L)` → « La médiane se calcule dans l’application Statistiques. » (Q-B4) ; `u_3` →
+  « Les suites ne sont pas encore dans cette calculatrice. » ; `dériver` seul → « Rien à dériver :
+  écris une expression après « dériver », comme dériver x^3. », **la même phrase dans l'Atelier et
+  `pnpm math`** (une seule réponse par question, ADR 0049).
+
+**Questions**
+
+- **Q-B1 — Les unités dans un calcul.** Aujourd'hui `3 km en m` donne un non-sens. Branchée, la calc
+  répondrait `3 km = 3000 m`, et `2 h 30 min + 45 min` → `3 h 15 min`. Les **garder** sous un nom
+  (`d = 5 km`) reste refusé (K7). Reco : (a) accepter les unités dans un calcul, collège et lycée ;
+  (b) les refuser (« Les grandeurs ne sont pas dans cette calculatrice. »).
+- **Q-B2 — Les commandes qui rendent une égalité.** `.limite 1/x en 0+` : la calc écrit `+∞`,
+  l'Atelier `lim (x→0+) 1/x = +∞`. Reco : (a) prendre la réponse de l'Atelier telle quelle (une
+  seule réponse) ; (b) garder `+∞` seul.
+- **Q-B3 — Le « Comment ? » des commandes.** L'Atelier montre les étapes (`.limite` en a 3). Reco :
+  (a) pas d'étapes dans la calc pour l'instant (petit écran, rien de demandé) ; (b) un bouton
+  « Comment ? » sous la réponse.
+- **Q-B4 — Les mots de l'Atelier dans les refus.** « MEDIANE est une fonction de la grille (onglet
+  Données)… » parle d'un écran que la calc n'a pas. Reco : (a) la calc refuse avant, avec sa
+  phrase (« … dans l’application Statistiques. ») ; (b) phrase de l'Atelier telle quelle.
+
+**Découpage** (une PR = une session) :
+
+1. **B1 — Calculs** passe par la conduite (`runInput` sur un `CalcHolder` de la mémoire de la calc,
+   comme `pnpm math`), gardes avant, habillage après ; phrase de `dériver` seul corrigée pour tous ;
+   test de non-régression : les 54 lignes de la sonde (LaTeX du vrai champ, en fixture), réponse de
+   la calc = celle de `runInput` d'un `new Atelier()`, sauf les refus de préréglage listés ;
+   complément de l'ADR 0049 (« la calculatrice n'appelle plus le registre en direct : elle passe
+   par la conduite, ses refus avant »). Revue : `code-reviewer` Opus (correction des réponses).
+2. **B2 — Fonctions, Tableau, Statistiques** : leurs 6 appels au registre passent par la conduite.
+3. Puis **K12**.
+
+**Technique, sans question** : la conduite rend l'approchée à 4 décimales ; pour garder les
+7 chiffres de la calc, B1 relit l'arbre du résultat (`ast`) au lieu de la chaîne. À vérifier au
+code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'écrire.
