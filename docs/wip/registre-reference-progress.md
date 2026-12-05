@@ -1,21 +1,19 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; prochaine : phase 0 de l'étape D
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; phase 0 de l'étape D écrite, à valider par David
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, étape C recomptée et close (après #3674)._
+_Mis à jour le 2026-12-05, phase 0 de l'étape D écrite (après #3674)._
 
-- **État** : étape C CLOSE, recomptée le 2026-12-05 contre le code (§ « Étape C — recomptage »,
-  fin du journal) : chaque fonction à sortir est retirée ou passée au registre ; ce qui reste dans
-  `calcul.ts` est un écart déjà écrit (habillage, commandes de données). ADR 0048 précisée (C8).
-  Aucun worktree ouvert. Pas de `deploy:prod` demandé.
-- **Prochaine action** : phase 0 de l'étape D (`pnpm math` complet SEUL : la calculatrice est
-  construite par la session « calc », hors de ce chantier — David, 2026-12-05), à faire valider
-  par David avant de coder.
-- **En attente de David** : rien.
+- **État** : étape C CLOSE (recomptée, § « Étape C — recomptage »). Phase 0 de l'étape D écrite
+  (§ « Étape D — phase 0 », fin du journal) : sonde Atelier contre `pnpm math`, comportements
+  D-N1 à D-E1, questions Q-D1 à Q-D6. Rien n'est codé. Aucun worktree. Pas de `deploy:prod`.
+- **Prochaine action** : selon les réponses de David, PR D1 (conduite commune d'une ligne,
+  `pnpm math` branché dessus) dans `ubumaths-wt-registre-reference-d1`.
+- **En attente de David** : Q-D1 à Q-D6 (recos : a, a, a, a, a, a).
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
@@ -7091,3 +7089,116 @@ C — découpage fin »), après #3674 :
 **Étape D redéfinie (2026-12-05, David : « je valide »)** : `pnpm math` complet seul — le brancher
 sur la conduite commune d'une ligne et retirer ses « pas encore » (récurrences, « sur », morceaux,
 `3 km` sans crochets…). La calculatrice sort du chantier : session « calc ».
+
+## Étape D — phase 0 (2026-12-05, À VALIDER par David, rien n'est codé)
+
+### Ce que `pnpm math` refuse ou lit de travers aujourd'hui
+
+Sonde jetable (vitest, 36 enchaînements de lignes, réponse de l'Atelier `runInput` contre
+`runLine` de `pnpm math`, supprimée) :
+
+1. **Genres refusés « pas encore »** : suites récurrentes, « sur », morceaux, points, courbes,
+   listes, grandeurs (`d = 5 km`).
+2. **Lus de travers, sans refus** : `u(0) = 3` répond `false` ; `u_0 = 4` crée un objet `u_0` ;
+   `d = (AB)` crée une valeur en attente de A et B ; `I = milieu(A, B)` un objet en erreur ; `AC`
+   → `AC (variables: A, C)` ; `aire(A, B, C)` → fonction inconnue.
+3. **Grandeurs tapées** : `3 km` → `3km (variables: k, m)` ; `3 km en m` → `3ekm^2n` ;
+   `2 h 30 min` refusé (« Nombre « 30 » écrit après un facteur ») ; `3[km] en m` → `3[km]enm`.
+4. **Garde-fous de lecture que seul l'Atelier pose** : `ln x` → `lnx` (Atelier : « écris ln(x)
+   avec des parenthèses ») ; `mediane(L)` → produit de lettres ; `(1 ; 2)`, `A(1 ; 2)` → « Il
+   manque « ) » » ; `milieu(A, B)` → fonction inconnue.
+5. **Commandes de données** (`.simuler`, `.relever`, `.fréquences`, `.échantillons`, `.croiser`,
+   `.filtrer`, `.comparer`, laissées à l'Atelier par Q-C8c-5) : « Commande inconnue : .simulate »,
+   le nom anglais. `.tabuler f de 0 à 3` répond déjà le tableau en texte.
+6. **Mots** : « « z » n'existe pas dans l'atelier. » (5 phrases du registre portent « dans
+   l'atelier ») ; `.aide` commence par « MathAST CAS - Commandes disponibles ».
+
+Déjà pareils : lois et `P(X = 2)`, `cos(60°)`, `pi`, `.mode décimal`, virgule décimale, `avec` /
+`dans`, `X suit B(…)` recopié, suite explicite à paramètre, `.réciproque z`.
+
+### Pourquoi : la ligne est conduite deux fois
+
+Dans l'Atelier, une ligne passe par `computeInput` (`calcul.ts`, ~300 lignes avant le registre) :
+une vingtaine de contrôles et d'aiguillages dans un ordre précis (construction, loi, réciproque,
+fonction de la grille, conversion, courbe, premier terme, point, liste, mesure, couple,
+grandeur…), puis le registre, puis l'habillage (LaTeX, « ≈ », étapes, « Garder »). `pnpm math` a
+sa propre conduite, courte (`session.ts`), qui refuse ce qu'elle ne sait pas aiguiller. Les
+briques sont presque toutes déjà hors de l'écran (`object-memory/definition.ts`,
+`figure-line.ts`, `atelier/piecewise.ts`, `natural-quantities.ts`…) : c'est l'ORDRE des
+contrôles qui n'est écrit que pour l'Atelier.
+
+### Ce qui est construit (selon Q-D1)
+
+Une **conduite d'une ligne**, sans écran, à côté de la mémoire : elle reçoit la mémoire et la
+ligne, fait les contrôles et les aiguillages de `computeInput` dans le même ordre, range ce qui
+définit, appelle le registre, et rend une réponse nue (texte, refus, ou « rangé : f ») sans
+LaTeX ni étapes. L'Atelier l'appelle puis habille ; `pnpm math` l'appelle puis écrit. Les
+« pas encore » de `session.ts` disparaissent.
+
+### Comportements proposés
+
+**Nominal** (la règle : la réponse de l'Atelier fait foi, mot pour mot)
+
+- **D-N1** Récurrences : `u(n+1) = 2u(n)`, `u(0) = 3`, `u(5)` → `96` ; `u_{n+1} = 0,5u_n + 3`,
+  `u_0 = 4`, `u_3` → `5,75` ; `.variations u` → le refus de l'Atelier (« « u » est une suite
+  récurrente : les commandes ne s'en servent pas… »).
+- **D-N2** « sur » et morceaux : `f(x) = x^2 sur [0;5]`, `f(7)` → « 7 n'est pas dans l'ensemble
+  de définition de f, [0 ; 5]. » ; sur `[0;+∞[`, `.réciproque f` → `f⁻¹(x) = sqrt(x), [0 ; +∞[ →
+[0 ; +∞[` ; `f(x) = x pour x < 0 ; x^2 pour x >= 0`, `f(-2)` → `-2`.
+- **D-N3** Figure : `A = (0;0)`, `B = (4;0)`, `C = (4;3)`, `AC` → `5`, `aire(A, B, C)` → `6` ;
+  `I = milieu(A, B)`, `I` → `I(2 ; 3/2)` ; `d : y = 3x - 2`, `d` → `d : y = 3x - 2` ; `s = AC`
+  puis A déplacé : `s` suit.
+- **D-N4** Listes : `L = 1 ; 2 ; 3 ; 4`, `.stats L` → effectif, moyenne… comme l'Atelier ;
+  `2L` → « L est une liste : utilise .stats L ».
+- **D-N5** Grandeurs : `d = 5 km`, `d` → `5 km` ; `3 km` → `3 km` ; `3 km en m` et `3[km] en m`
+  → `3 km = 3000 m` ; `2 h 30 min` puis `.convertir min` → `2 h 30 min = 150 min`.
+- **D-N6** Garde-fous : `ln x`, `mediane(L)`, `(1 ; 2)`, `A(1 ; 2)`, `milieu(A, B)` sans
+  points → les phrases de l'Atelier.
+- **D-N7** `.objets` montre les nouveaux genres avec leur ligne (`A = (0 ; 0)`,
+  `L = 1 ; 2 ; 3 ; 4`, `d : y = 3x - 2`) ; `.supprimer A` emporte ce qui en dépend.
+- **D-N8** Atelier : rien ne change (toute sa suite, le corpus du registre).
+
+**Limites**
+
+- **D-L1** Pas d'écran, donc rien de ce qui se voit : ni tracé, ni curseur, ni « Garder », ni
+  étapes, ni « ≈ » cliquable ; une valeur seulement approchée s'écrit `≈ …` comme dans
+  l'Atelier.
+- **D-L2** Pas de grille : `B2+1` se lit comme un calcul (refus du registre), sans la phrase
+  « B2 est une cellule de la grille ».
+- **D-L3** Commandes de données : selon Q-D2.
+
+**Erreurs**
+
+- **D-E1** Tous les refus de l'Atelier, mot pour mot, sauf les mots d'écran (Q-D3).
+
+### Questions à David
+
+- **Q-D1 — une conduite ou deux.** Exemple : `ln x` est refusé par l'Atelier (« écris ln(x) »)
+  et lu l·n·x par `pnpm math`, parce que ce contrôle n'est écrit que sur le chemin de l'Atelier.
+  (a) une seule conduite sans écran, appelée par les deux outils ; `calcul.ts` maigrit d'environ
+  300 lignes (reco : plus jamais deux réponses à la même ligne, c'est le but du chantier) ;
+  (b) `pnpm math` recopie dans `session.ts` les contrôles qui lui manquent (plus court, mais deux
+  codes qui divergeront encore).
+- **Q-D2 — commandes de données dans `pnpm math`** (`.simuler`, `.relever`, `.fréquences`,
+  `.échantillons`, `.croiser`, `.filtrer`, `.comparer`). (a) refus d'une phrase en français :
+  « .simuler : seulement dans l'Atelier. » (reco : Q-C8c-5 les a laissées à l'Atelier) ;
+  (b) les servir en texte — c'est les descendre de l'Atelier, un chantier à part.
+- **Q-D3 — « dans l'atelier » dans les phrases communes** (`.réciproque z` → « « z » n'existe
+  pas dans l'atelier. », `.dériver a^2 pour a` → « a vaut déjà 2 dans l'atelier… »).
+  (a) la phrase sans lieu, la même partout, Atelier compris : « « z » n'existe pas. » (reco :
+  une phrase, un code) ; (b) chaque outil dit son lieu (« dans la session ») ; (c) laisser.
+- **Q-D4 — sous-commandes à un coup** (`pnpm math tree "x^2"`, `parse`, `latex`…, en anglais,
+  pour le développement). (a) les garder telles quelles (reco : personne d'autre ne les voit,
+  rien ne casse) ; (b) les retirer (`pnpm math ".arbre x^2"` fait la même chose).
+- **Q-D5 — `.aide`.** (a) l'aide de l'Atelier (le catalogue en français), sans les commandes de
+  l'Atelier seul, précédée des mots de la session (reco : la règle) ; (b) garder l'aide du
+  registre (« MathAST CAS »).
+- **Q-D6 — découpage.** (a) deux PR : **D1** la conduite commune sortie de `calcul.ts` (Atelier
+  à l'identique) et `pnpm math` branché dessus (D-N1 à D-N7) ; **D2** mots, aide, commandes de
+  données, gardes (plus aucun « pas encore » dans `math-terminal/`), doc versée, clôture du
+  chantier (reco) ; (b) une seule PR.
+
+**Tests (rouges d'abord)** : la sonde devient `pnpm-math-complet.test.ts` (une ligne → la
+réponse de l'Atelier, les mêmes enchaînements des deux côtés) ; garde : `session.ts` ne contient
+plus « pas encore ». Revue : `code-reviewer` Opus (mathAST, correction des réponses). Pas de
+migration, pas de données d'élèves.
