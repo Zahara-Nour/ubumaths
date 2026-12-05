@@ -119,10 +119,10 @@ export function hasBareFunctionCall(input: string): boolean {
  * E100, décision de David du 2026-12-05). Le parseur LaTeX refuse ce collage
  * (« « { » inattendu ici ») ; le parseur maison le lit. Pas derrière une commande :
  * `\frac{`, `\sqrt{`, `\mathrm{` restent du LaTeX — d'où le regard arrière sur
- * `\lettres`. `^{`, `_{`, `}{` ne sont pas concernés, ni la virgule décimale du
+ * `\lettres`, même séparé par un espace (`\frac 1{2}`). `^{`, `_{`, `}{` ne sont pas concernés, ni la virgule décimale du
  * LaTeX (`0{,}5`).
  */
-const BRACE_AFTER_OPERAND = /(?<!\\[a-zA-Z]*)[\p{L}\p{N})]\{(?!,\})/u;
+const BRACE_AFTER_OPERAND = /(?<!\\[a-zA-Z]*\s*)[\p{L}\p{N})]\{(?!,\})/u;
 
 /**
  * Detect the input format of a mathematical expression.

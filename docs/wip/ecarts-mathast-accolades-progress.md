@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts mathast-accolades (E100, V209) — journal
 date: 2026-12-05
-status: phase 0 validée, E100 corrigé, PR à ouvrir
+status: E100 corrigé, revue appliquée, PR ouverte
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-05, revue appliquée, PR ouverte._
 
 - **État** : phase 0 validée par David (« je te suis », Q1 et Q2). E100 corrigé
   (`BRACE_AFTER_OPERAND` dans `cli/core/input-detector.ts`, test
   `cli/__tests__/input-detector-accolades.test.ts`, preuve retirée de `tests/ecarts/`) ; #1333 vert
   à l'écran (`test:verifs`, ordi-chrome). V209 : à clore au registre, non visible, sans code.
-- **Prochaine action** : appliquer la revue Opus (ci-dessous) → PR → merge → registre (E100 barré avec la PR, V209 clos) →
+- **Prochaine action** : revue Opus appliquée (regard arrière `\s*`, test des valeurs) → merge de la PR → registre (E100 barré avec la PR, V209 clos) →
   « fait » dans `ecarts-lots.md` → journal archivé.
 - **En attente de David** : rien.
 - **Pièges en cours** : la virgule décimale LaTeX `0{,}5` est exclue de la règle (rouge sans).
@@ -60,11 +60,13 @@ _Mis à jour le 2026-12-05, avant l'ouverture de la PR._
   `tests/ecarts/mathast.test.ts` : 24 rouges au lieu de 25 (E100 retiré), aucune autre ne change.
 - Doc : `docs/systeme/mathast/README.md`, paragraphe du portier.
 
-## Revue Opus (2026-12-05) — à appliquer
+## Revue Opus (2026-12-05) — appliquée
 
 - **Important** : `\frac 1{2}`, `\dfrac 1{x}` (espace après la commande) partent au parseur maison
   et cassent. Regard arrière → `(?<!\\[a-zA-Z]+\s*)` ; ajouter `\frac 1{2}` aux cas « reste du
   LaTeX ».
 - **Mineur** : le test des cas maison vérifie seulement « sans erreur » ; asserter aussi la lecture
   (3x²/(x³ − 2) en x = 2 vaut 2, ou `toCustom` du lu).
+- Appliqué : `(?<!\\[a-zA-Z]*\s*)` (`\frac 1{2}` rouge avec l'ancien motif, vert avec le neuf) ;
+  les cas maison comparent leur valeur en x = 3 à la lecture attendue.
 - Au merge : barrer E100 au registre (sa preuve `tests/ecarts/… › E100` n'existe plus).
