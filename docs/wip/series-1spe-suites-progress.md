@@ -371,6 +371,6 @@ sur `45da9678`.
 - Migration `20261205152939_questions_1spe_series_suites_rangement_tags.sql` (générée par
   `migration-rangement.ts`) : nœud + un point pour chacun des 24 modèles ; additive, rollback en commentaire ;
   `tests/integration/migrations-rangement-tags.test.ts` rouge sans la migration (fichier retiré : 5 échecs),
-  vert avec (391 tests). Question d'accès (phase 0) : personne ne lit rien de neuf.
+  vert avec (391 tests) ; `docs/systeme/base-de-donnees.md` inchangée (données de modèles, pas de schéma). Question d'accès (phase 0) : personne ne lit rien de neuf.
 - Encore à faire par David dans la page admin (vu en prod : pas encore fait) : titres « Méthode : … » de B7, B8,
   C15, C19, E27, E29 ; B11 sous 1SPE-379.
