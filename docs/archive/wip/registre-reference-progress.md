@@ -6,14 +6,14 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR D2 : CHANTIER CLOS (journal archivé avec cette PR)._
+_Mis à jour le 2026-12-05, après #3687 (D2) : CHANTIER CLOS, journal archivé._
 
 - **État** : étapes A, B, C, D mergées ; D2 = commandes de `pnpm math` par la conduite, écran
   seul refusé, `.aide` de l'Atelier, phrases sans lieu, écriture des grandeurs et des points.
 - **Suite** : futur chantier « retirer l'arrondi du registre » (Q5), noté dans la mémoire
   (archives, § Futurs chantiers) ; V216 au registre des écarts.
 - **En attente de David** : rien. Pas de `deploy:prod` demandé.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-d2` (retiré par `pr:merger`).
+- **Worktree / branche** : aucun (D2 mergée, worktree retiré).
 
 - **Bloc précédent (D2 codée, revue faite)** : six corrections de revue et quatre questions.
 
