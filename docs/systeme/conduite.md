@@ -44,7 +44,8 @@ montrée par la carte d'une mesure).
   (`fullDecimal`, en LaTeX, et `fullDecimalExact` : valeur exacte ou arrondi), demandée par
   `fullPrecision: true` dans le contexte. La calculatrice écrit ses chiffres significatifs avec.
   Sans ce réglage (l'Atelier, `pnpm math`), la réponse ne change pas. Seules les lignes de calcul
-  la portent, pas encore les commandes.
+  la portent, pas encore les commandes. Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
+  « ≈ » : `fullDecimalExact` y vaut alors `false`.
 
 ## L'aperçu (`previewInput`)
 
@@ -56,13 +57,17 @@ sert pour demander « Remplacer f ? » avant de ranger (décision 32 du chantier
   passage.
 - `{ kind: 'ranger' }` : la ligne range autre chose (un point, une courbe, le premier terme d'une
   suite, une loi, une carte, la grille) ou touche l'écran : elle est à lancer pour de vrai.
-- `{ kind: 'reponse', result }` : la ligne ne range rien ; `result` est la réponse du vrai passage,
-  sans dernière réponse ni mode retenus.
+- `{ kind: 'reponse', result }` : la ligne ne range rien ; `result` est la réponse du vrai passage.
+  La dernière réponse n'est pas retenue : relancer la ligne par `runInput` pour la retenir. Une
+  ligne qui change le mode (`.décimal`, `.exact`) donne `ranger`.
+
+Limite connue : sur l'Atelier, toute commande donne `ranger`, car la conduite lit `screen` avant de
+trier les commandes. La calculatrice, sans écran, n'est pas concernée.
 
 Comment c'est garanti : la ligne passe par la même conduite, sur un outil gardé (un `Proxy`). Les
 méthodes qui rangent (`create`, `update`, `setSequence`, `setPlotted`, `createDerivative`,
-`rememberLaw`, et celles de la mémoire : `HOLDER_WRITES`, `MEMORY_WRITES`) et l'accès à `screen`
-arrêtent l'aperçu (`ranger`). La définition s'arrête juste avant `storeDefinition`, avec son plan.
+`rememberLaw`, et celles de la mémoire : `HOLDER_WRITES`, `MEMORY_WRITES`), l'accès à `screen` et un
+changement de mode arrêtent l'aperçu (`ranger`). La définition s'arrête juste avant `storeDefinition`, avec son plan.
 Une nouvelle façon de ranger, ajoutée à l'outil ou à la mémoire, doit entrer dans ces listes.
 
 Tests : `src/lib/conduite/__tests__/apercu.test.ts`, et la garde

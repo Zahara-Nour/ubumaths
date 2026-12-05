@@ -106,13 +106,15 @@ describe("l'aperçu d'une ligne qui range autre chose qu'une définition : « à
 		['A = (0 ; 0)', []],
 		['d : y = 3x - 2', []],
 		['.binomiale X 10 0,3', []],
-		['u(0) = 3', ['u(n+1) = 2u(n)']]
+		['u(0) = 3', ['u(n+1) = 2u(n)']],
+		['.décimal', []]
 	])('%s', (line, setup) => {
 		const session = sessionWith(setup);
 		const before = memoryOf(session);
 		expect(previewInput(session, line)).toEqual({ kind: 'ranger' });
 		expect(memoryOf(session)).toEqual(before);
 		expect(session.atelier.lawOf('X')).toBeUndefined();
+		expect(session.atelier.memory.calcMode).toBe('exact');
 	});
 });
 

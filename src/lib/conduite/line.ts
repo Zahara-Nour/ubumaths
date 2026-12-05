@@ -13,7 +13,7 @@
  * @module conduite/line
  */
 
-import type { Created, Refused } from '#lib/object-memory/object-memory.ts';
+import type { Created, ObjectMemory, Refused } from '#lib/object-memory/object-memory.ts';
 import type { CalcHolder } from './holder.ts';
 import type { AtelierObject, ObjectKind } from '#lib/atelier/types.ts';
 import { dependsOnMessage, parametersOf } from '#lib/atelier/types.ts';
@@ -415,7 +415,9 @@ export type ActionOutcome =
  *   qu'elle remplacerait) — un refus du rangement lui-même ne se lit qu'au vrai passage ;
  * - `ranger` : elle range autre chose (un point, une courbe, un premier terme,
  *   une loi, une carte, la grille) : à lancer pour de vrai ;
- * - `reponse` : elle ne range rien, voici sa réponse, celle du vrai passage.
+ * - `reponse` : elle ne range rien, voici sa réponse, celle du vrai passage —
+ *   sauf la dernière réponse, que l'aperçu ne retient pas : la relancer par
+ *   `runInput` pour la retenir. Une ligne qui change le mode (`.décimal`) est `ranger`.
  */
 export type LinePreview =
 	| { readonly kind: 'definition'; readonly plan: DefinitionPlan }
@@ -466,7 +468,11 @@ const MEMORY_WRITES: ReadonlySet<PropertyKey> = new Set([
 	'editCells',
 	'nameColumn',
 	'unnameColumn',
-	'restore'
+	'restore',
+	'setTitle',
+	'setSeed',
+	'recomputeAll',
+	'sweep'
 ]);
 
 /** Ce qu'on répond quand le moteur n'a pas su lire une commande, et ne l'a pas dit. */
@@ -585,6 +591,13 @@ function indexedTermOf(
 
 /** Les outils gardés d'un aperçu (`previewInput`) : rien ne s'y range. */
 const previewHolders = new WeakSet<CalcHolder>();
+
+/**
+ * La mémoire gardée de chaque mémoire, faite une fois : le contexte de calcul
+ * est mis en cache par mémoire (`engine.ts`), une garde neuve à chaque aperçu
+ * le referait à chaque touche (revue).
+ */
+const guardedMemories = new WeakMap<ObjectMemory, ObjectMemory>();
 
 /** L'aperçu s'arrête là où la ligne rangerait : ce qu'elle aurait fait. */
 class PreviewHalt {
@@ -1104,6 +1117,8 @@ function calculate(
 		session.fullPrecision === true ? { ...context, fullPrecision: true } : context,
 		options
 	);
+	// `.décimal`, `.exact` changent le mode de la mémoire : l'aperçu s'arrête (revue)
+	if (result.mode !== undefined && previewHolders.has(session.atelier)) halt();
 	// Le mode réglé et la dernière réponse : la mémoire les garde, pas le registre (PR C9a)
 	if (session.quiet !== true) {
 		if (result.mode !== undefined) memory.setCalcMode(result.mode);
@@ -2287,10 +2302,15 @@ export function previewInput(
 
 /** L'outil vu par un aperçu : tout se lit, rien ne s'écrit (l'écran non plus). */
 function guardedHolder(holder: CalcHolder): CalcHolder {
-	const memory = guarded(holder.memory, MEMORY_WRITES);
+	let memory = guardedMemories.get(holder.memory);
+	if (memory === undefined) {
+		memory = guarded(holder.memory, MEMORY_WRITES);
+		guardedMemories.set(holder.memory, memory);
+	}
+	const guardedMemory = memory;
 	return new Proxy(holder, {
 		get(target, key) {
-			if (key === 'memory') return memory;
+			if (key === 'memory') return guardedMemory;
 			// L'écran (`.tabuler`, `.relever`, la carte f⁻¹) : la ligne y écrirait
 			if (key === 'screen' && target.screen !== undefined) halt();
 			return guardedValue(target, key, HOLDER_WRITES);
@@ -2589,7 +2609,13 @@ function approximatedResult(atelier: CalcHolder, text: string, result: CalcResul
 	if (!cited.some((name) => approximate.has(name))) return result;
 	const shown = approximationOf(result.ast);
 	if (shown === null) return result;
-	return { ...result, output: `≈ ${shown.text}`, latex: `\\approx ${shown.latex}` };
+	// La pleine précision est celle du calcul exact : ce n'est plus qu'un arrondi (revue)
+	return {
+		...result,
+		output: `≈ ${shown.text}`,
+		latex: `\\approx ${shown.latex}`,
+		...(result.fullDecimal !== undefined && { fullDecimalExact: false })
+	};
 }
 
 /**

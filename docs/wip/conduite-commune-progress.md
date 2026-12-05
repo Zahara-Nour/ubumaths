@@ -6,16 +6,15 @@ status: ouvert ; phase 0 validée, PR en préparation
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR en préparation._
+_Mis à jour le 2026-12-05, à l'ouverture de la PR._
 
-- **État** : extraction faite et commitée sur la branche ; aperçu et pleine précision ; doc
-  `docs/systeme/conduite.md`. Trois écarts à la lettre de la phase 0, dits à David (§ « Réponse
-  de David et réalisation »).
-- **Prochaine action** : tests complets (serveur et client), revue `code-reviewer` en opus, PR,
-  CI, merge ; prévenir « calc » ; Q4 au registre des écarts (sur `main`).
+- **État** : extraction, aperçu, pleine précision, doc `docs/systeme/conduite.md` ; revue opus
+  faite et corrigée (§ « Revue »). Écart V217 (phrase de `.dériver` seul) au registre.
+- **Prochaine action** : CI de la PR puis merge (`pnpm pr:merger`) ; prévenir « calc » (B1 peut
+  partir : `bareHolderOf`, `previewInput`, `fullPrecision`) ; versement du journal (chantier clos).
 - **En attente de David** : rien.
-- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; une nouvelle façon de ranger doit
-  entrer dans `HOLDER_WRITES` / `MEMORY_WRITES` (`conduite/line.ts`), sinon l'aperçu rangerait.
+- **Pièges** : une nouvelle façon de ranger doit entrer dans `HOLDER_WRITES` / `MEMORY_WRITES`
+  (`conduite/line.ts`), sinon l'aperçu rangerait.
 - **Worktree / branche** : `ubumaths-wt-conduite-commune`, `refactor/conduite-commune`.
 
 ## Pourquoi
@@ -142,3 +141,13 @@ Fait : `src/lib/conduite/{line,holder,bare-holder}.ts`, `atelier/calcul.ts` réd
 plus de 200 imports suivis (dont 7 gardes qui lisaient `../calcul.ts` par son chemin : elles lisent
 la conduite), tests `conduite/__tests__/apercu.test.ts` (rouges d'abord) et
 `une-seule-conduite.test.ts`, doc `docs/systeme/conduite.md`.
+
+## Revue (code-reviewer, opus, 2026-12-05)
+
+Le déplacement ne change aucune ligne de logique (ancien `calcul.ts` comparé à `line.ts`).
+Corrigé : (1) `.décimal` en aperçu rendait `reponse` alors que le vrai passage change le mode →
+`ranger`, test rouge puis vert ; la doc dit que `reponse` ne retient pas la dernière réponse ;
+(3) `MEMORY_WRITES` complétée (`setTitle`, `setSeed`, `recomputeAll`, `sweep`) ; (4)
+`fullDecimalExact: false` sur une ligne dite « ≈ » ; (5) une mémoire gardée par mémoire
+(cache du contexte). Laissé, écrit dans `conduite.md` : (2) sur l'Atelier, toute commande en
+aperçu donne `ranger` (lecture de `screen` avant le tri) ; sans effet pour la calculatrice.
