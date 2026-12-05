@@ -30,7 +30,7 @@ commande cherche.
 
 ## Règles
 
-1. **Au plus quatre lots en cours à la fois, dont un seul lot mathAST** (même bibliothèque, même
+1. **Au plus six lots en cours à la fois (David, 2026-12-05), dont un seul lot mathAST** (même bibliothèque, même
    fichier de preuves `tests/ecarts/mathast.test.ts`). Typecheck et pile de test : un à la fois,
    exit 2 = attendre.
 2. **Prendre un lot** : depuis le dépôt principal, `git pull --rebase`, écrire dans « Pris par »

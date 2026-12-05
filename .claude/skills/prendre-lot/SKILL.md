@@ -53,7 +53,7 @@ Jamais dans un lot **en cours** (une autre session y travaille) : lot neuf à c�
 
 Compter les lots **en cours**. Puis, dans l'ordre :
 
-1. **Quatre lots en cours ou plus → ne rien prendre.** Le dire à David (liste des lots en cours) et s'arrêter.
+1. **Six lots en cours ou plus → ne rien prendre.** Le dire à David (liste des lots en cours) et s'arrêter.
 2. **David a nommé un lot** : le prendre s'il est libre. En cours ou fini → le dire et s'arrêter (sauf session lancée par `pnpm ecarts lancer`, voir plus haut). S'il enfreint une règle ci-dessous, le dire et attendre sa réponse.
 3. **Sinon, le premier lot libre de haut en bas** (tableau « Lots », puis tableau mathAST), en sautant :
    - un lot **mathAST** si un autre lot mathAST est en cours ;
