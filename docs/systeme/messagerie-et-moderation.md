@@ -516,8 +516,11 @@ La modération porte sur la table `messages` **du chat**, pas sur `private_messa
   `tests/integration/notifications-systeme-serveur.test.ts`.
 - **Notification d'un compte = à son nom, figée après envoi** (seul `deleted_at` bouge) :
   trigger `guard_notification_authorship_trg` (`20261001220000_securite_points_mineurs.sql`, Q77).
-- **Un prof ne cible que des classes ou des élèves inscrits** (adhésion active : un élève qui
-  a quitté toutes les classes est refusé, L83), jamais `all` ni `role` (`createNotification`, et policy « Teachers can create notifications for their classes » pour l'insertion directe).
+- **Un prof ne cible que des classes ou des comptes élèves**, hors-classe compris (D37,
+  `20261205144955` ; un prof, un admin ou un identifiant inconnu sont refusés), jamais `all` ni
+  `role` (`createNotification`, et policy « Teachers can create notifications for their
+  classes » pour l'insertion directe). La page d'envoi propose la rubrique « Non assignés » en
+  ciblage par élève (`getUnassignedStudents`). Test : `tests/integration/ecarts-messagerie.test.ts`.
 - **Élève archivé** : ne voit plus les notifications de la classe quittée
   (`20260912200000_archived_members_lose_class_notifications.sql`, test
   `tests/integration/archived-member-class-notifications.test.ts`).
