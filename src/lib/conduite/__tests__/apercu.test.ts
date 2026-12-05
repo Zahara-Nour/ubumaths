@@ -112,7 +112,10 @@ describe("l'aperçu d'une ligne qui ne range rien : sa réponse, mot pour mot", 
 		const session = sessionWith();
 		runInput(session, '5 km');
 		const previous = session.atelier.memory.lastAnswer;
-		previewInput(session, '3 h en min');
+		expect(previewInput(session, '3 h en min')).toMatchObject({
+			kind: 'reponse',
+			result: { output: '3 h = 180 min' }
+		});
 		expect(session.atelier.memory.lastAnswer).toEqual(previous);
 		expect(runInput(session, '.convertir m')).toMatchObject({ output: '5 km = 5000 m' });
 	});

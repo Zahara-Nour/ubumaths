@@ -208,6 +208,64 @@ describe('le champ produit le texte que lit runInput, et la vraie chaîne répon
 	});
 });
 
+// V218 : le champ écrit f′ en `f^{\prime}` ; la conduite ne lit la dérivée que dans `f'`
+describe('f′ tapé dans le champ se lit comme f′ tapé en texte (V218)', () => {
+	/** Une session où f(x) = x² est rangée, ou vide. */
+	function sessionWith(definedF: boolean) {
+		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+		if (definedF) runInput(session, 'f(x)=x^2');
+		return session;
+	}
+
+	it.each([
+		['f^{\\prime}\\left(x\\right)=3x', "f'(x)=3x"],
+		['f^{\\prime}\\left(2\\right)', "f'(2)"],
+		['f^\\prime(2)', "f'(2)"],
+		['f^{\\prime\\prime}\\left(x\\right)', "f''(x)"],
+		['f^{\\doubleprime}\\left(x\\right)', "f''(x)"],
+		['f^{\\prime}', "f'"]
+	])('%s → %s', (latex, text) => {
+		expect(calcTextOf(latex, words)).toEqual({ ok: true, text });
+	});
+
+	it('f définie : le champ donne la phrase du texte, et la façon de résoudre', () => {
+		const message =
+			"refus : f′ est la dérivée de f : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver f. Pour résoudre l'équation : .résoudre f'(x)=3x";
+		const converted = calcTextOf('f^{\\prime}\\left(x\\right)=3x', words);
+		if (!converted.ok) throw new Error('non lu');
+		expect(shown(runInput(sessionWith(true), converted.text))).toBe(message);
+		expect(shown(runInput(sessionWith(true), "f'(x)=3x"))).toBe(message);
+		// La commande proposée marche : 2x = 3x
+		expect(shown(runInput(sessionWith(true), ".résoudre f'(x)=3x"))).toContain('0');
+	});
+
+	it('f″ du champ, f définie : la commande proposée marche aussi', () => {
+		const converted = calcTextOf('f^{\\prime\\prime}\\left(x\\right)=3x', words);
+		if (!converted.ok) throw new Error('non lu');
+		expect(shown(runInput(sessionWith(true), converted.text))).toContain(".résoudre f''(x)=3x");
+		// f″ = 2 : 2 = 3x
+		expect(shown(runInput(sessionWith(true), ".résoudre f''(x)=3x"))).toContain('\\dfrac{2}{3}');
+	});
+
+	it('f non définie : la phrase seule, sans « résoudre »', () => {
+		const converted = calcTextOf('f^{\\prime}\\left(x\\right)=3x', words);
+		if (!converted.ok) throw new Error('non lu');
+		expect(shown(runInput(sessionWith(false), converted.text))).toBe(
+			"refus : f′ est la dérivée de f : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver f"
+		);
+	});
+
+	it("f définie, `f' = 3x` sans (x) : la phrase seule", () => {
+		expect(shown(runInput(sessionWith(true), "f' = 3x"))).not.toContain('résoudre');
+	});
+
+	it('f′(2) du champ : 4, comme en texte', () => {
+		const converted = calcTextOf('f^{\\prime}\\left(2\\right)', words);
+		if (!converted.ok) throw new Error('non lu');
+		expect(shown(runInput(sessionWith(true), converted.text))).toBe('4');
+	});
+});
+
 describe('dans l’atelier, le mode texte et le mode mathématique se passent la ligne', () => {
 	it('chaque commande n’est proposée qu’une fois (développer et limite sont au catalogue)', () => {
 		const names = words.map((word) => word.french);

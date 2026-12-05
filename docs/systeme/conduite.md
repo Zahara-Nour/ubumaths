@@ -12,7 +12,7 @@ couvre:
 
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
 même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
-Calculs de la calculatrice (ses autres applications suivront en B2). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
+Calculs de la calculatrice (ses autres applications suivront en B2). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien — `f'(x) = 3x`, avec la commande `.résoudre` quand f est une fonction de l'outil, V218 —,
 points, constructions, grandeurs, objets en attente…), l'ordre où ils se font, la lecture des
 définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur approchée).
 
@@ -40,6 +40,8 @@ montrée par la carte d'une mesure).
 - `seed` : la graine des simulations, fixée par les tests.
 - `quiet` : la session calcule pour quelqu'un (la carte d'une mesure, l'essai d'une conversion) ;
   ses lignes ne changent ni le mode ni la dernière réponse de la mémoire.
+- `quietAnswer` : la dernière réponse d'une ligne `quiet`, rendue à l'appelant qui la relit
+  aussitôt (la conversion naturelle la pose dans le contexte de `.convertir`, `withPrevious`).
 - `fullPrecision` : la ligne de calcul porte aussi la valeur à pleine précision du registre
   (`fullDecimal`, en LaTeX avec la virgule, `0{,}9166…`, comme à la porte du registre, et
   `fullDecimalExact` : valeur exacte ou arrondi), demandée par
@@ -69,9 +71,10 @@ sert pour demander « Remplacer f ? » avant de ranger (décision 32 du chantier
   La dernière réponse n'est pas retenue : relancer la ligne par `runInput` pour la retenir. Une
   ligne qui change le mode (`.décimal`, `.exact`) donne `ranger`.
 
-Limite connue : une conversion (`3 km en m`) n'a pas sa vraie réponse à l'aperçu, qui ne
-retient pas la dernière réponse que `.convertir` relit (écart L149) ; la calculatrice relance
-donc la ligne par `runInput` quand l'aperçu dit `reponse`.
+Une conversion (`3 km en m`) a sa vraie réponse à l'aperçu depuis l'écart L149 (2026-12-06) : la
+grandeur calculée est relue par `.convertir` dans le contexte, sans passer par la mémoire. La
+calculatrice relance encore la ligne par `runInput` quand l'aperçu dit `reponse` (détour devenu
+inutile, à retirer avec B2).
 
 Limite connue : sur l'Atelier, toute commande donne `ranger`, car la conduite lit `screen` avant de
 trier les commandes. La calculatrice, sans écran, n'est pas concernée.

@@ -2671,6 +2671,8 @@ frappe : [atelier-saisie-naturelle.md](../archive/wip/atelier-saisie-naturelle.m
 
 - **Les mêmes réponses** : le champ mathématique envoie au moteur le texte que lit `runInput`
   (`calcTextOf`) ; une case vide d'un modèle est refusée avant (la ligne reste, la raison s'affiche).
+  Le f′ du champ (`f^{\prime}`, `f^{\prime\prime}`, `f^{\doubleprime}`) devient `f'`, `f''` :
+  `f'(x) = 3x` reçoit le refus de la dérivée, comme en texte (V218).
 - **`desk.draft` reste la ligne en cours, en texte, quel que soit le champ** : le champ
   mathématique l'écrit à chaque frappe (`draftTextOf`, cases vides retirées) et la reprend quand
   elle change du dehors — bascule depuis le mode texte, commande préparée par une carte, ligne

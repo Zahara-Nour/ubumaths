@@ -99,3 +99,17 @@ describe('le texte passe par le champ MathLive sans perdre de sens', () => {
 		expect(lost).toEqual([]);
 	});
 });
+
+// V218 : MathLive range le ′ tapé en `f^{\prime}`, que la conduite ne lisait pas
+describe('f′ tapé au clavier dans le champ (V218)', () => {
+	it.each([
+		["f'(x)=3x", "f'(x)=3x"],
+		["f''(x)=3x", "f''(x)=3x"],
+		["f'(2)", "f'(2)"]
+	])('%s', (typed, text) => {
+		field.value = '';
+		field.executeCommand(['typedText', typed]);
+		expect(field.value).toContain('\\prime');
+		expect(calcTextOf(field.value, words)).toEqual({ ok: true, text });
+	});
+});

@@ -2810,17 +2810,23 @@ function convertNaturally(
 			? { ...session, quietAnswer: (last: LastAnswer) => (answer = last) }
 			: session;
 	computeInput(computing, conversion.quantity, provenance);
-	const converted = runCommand(withPrevious(session, answer), `.convertir ${conversion.unit}`);
+	const reading = session.quiet === true ? withPrevious(session, answer) : session;
+	const converted = runCommand(reading, `.convertir ${conversion.unit}`);
 	return converted.kind === 'commande' ? { ...converted, input } : converted;
 }
 
-/** La session qui lit `previous` comme dernière réponse, s'il y en a une. */
+/**
+ * La session qui lit `previous` comme dernière réponse — aucune s'il n'y en a
+ * pas : jamais l'ancienne grandeur de la console (revue de L149).
+ */
 function withPrevious(session: LineSession, previous: LastAnswer | undefined): LineSession {
-	if (previous === undefined) return session;
 	const read = session.readContext;
 	return {
 		...session,
-		readContext: (live) => ({ ...(read === undefined ? live : read(live)), previous })
+		readContext: (live) => {
+			const { previous: _older, ...context } = read === undefined ? live : read(live);
+			return previous === undefined ? context : { ...context, previous };
+		}
 	};
 }
 
@@ -2945,7 +2951,11 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// pas. Un nom RÉSERVÉ, lui, y entre et se fait refuser par `validateName` :
 	// « x = 3 » doit expliquer pourquoi (§2 L2), pas se taire en test d'égalité.
 	// §2 E1 : `f'(x) = 3x` ne définit rien — `f′` est la dérivée de `f`
-	const derivativeDefinition = derivativeDefinitionRefusal(input);
+	const derivativeDefinition = derivativeDefinitionRefusal(input, (name) =>
+		session.atelier.objects.some(
+			(o) => o.name === name && o.kind === 'function' && o.status === 'ok'
+		)
+	);
 	if (derivativeDefinition !== null) return { kind: 'refus', message: derivativeDefinition };
 
 	// `u_n = …`, `u_{n+1} = 0,5u_n+3` : l'écriture du cours définit comme `u(n) = …`

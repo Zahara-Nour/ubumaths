@@ -8,15 +8,15 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant la PR._
+_Mis à jour le 2026-12-06, PR du lot ouverte._
 
-- **État** : L149 corrigé sur la branche (tests rouges sans le correctif, verts avec). V218
-  vérifié (toujours vrai), phase 0 posée à David.
-- **Prochaine action** : réponse de David à la phase 0 de V218 → correctif dans `calcTextOf`,
-  revue, PR unique du lot.
-- **En attente de David** : phase 0 de V218 (§ « V218 »).
-- **Pièges en cours** : `calculatrice` (B2) touche `src/lib/calculator/*` ; ce lot ne touche que
-  `src/lib/conduite/line.ts` et `src/lib/atelier/natural-input.ts`.
+- **État** : L149 et V218 corrigés sur la branche ; revue Sonnet faite (rien de bloquant, trois
+  remarques prises). PR unique du lot.
+- **Prochaine action** : CI verte → merge, puis clore le lot (registre barré, `fait (#PR)` dans
+  `ecarts-lots.md`, journal archivé).
+- **En attente de David** : rien.
+- **Pièges en cours** : la calc relance encore une conversion par `runInput` après l'aperçu :
+  détour inutile, à retirer dans `calculatrice` B2.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-conduite` · `fix/ecarts-atelier-conduite`.
 
 ---
@@ -44,3 +44,20 @@ Vérifié le 2026-12-05 (f(x) = x² rangée) :
 - `f^{\prime}(2)` → 4, comme `f'(2)` : déjà juste, rien à faire.
 
 `calcTextOf` laisse `^{\prime}` tel quel. Phase 0 posée à David le 2026-12-05.
+
+**Décision de David (2026-12-06, reco (a))** : le champ se lit comme le texte ; f définie, le refus
+de `f'(x) = 3x` ajoute « Pour résoudre l'équation : .résoudre f'(x)=3x » (une équation à
+résoudre pour un élève de lycée : « faux » l'aurait trompé ; `f(x) = …` définit partout, `f'(x) = …`
+garde la même lecture). f non définie, ou `f' = …` sans (x) : la phrase seule. David avait d'abord
+proposé un test vrai/faux quand f est définie (option c, écartée).
+
+Correctif : `calcTextOf` écrit `f'`, `f''` (`\prime`, `\prime\prime`, `\doubleprime`, `^\prime`) ;
+`derivativeDefinitionRefusal(line, isFunction)` ajoute la commande. Tests : `natural-input.test.ts`
+(lecture, réponses avec et sans f, f″) et `natural-input-champ.svelte.test.ts` (f′ tapé au clavier
+dans le vrai champ, Chromium).
+
+## Revue (Sonnet, 2026-12-06)
+
+Rien de bloquant. Pris : en aperçu, `.convertir` ne relit jamais l'ancienne grandeur de la
+console (`withPrevious` retire `previous` faute de réponse) ; test de l'aperçu avec une grandeur
+déjà en console ; test de f″ et de sa commande `.résoudre`.
