@@ -13,14 +13,20 @@ import {
 	getTeacherChapters,
 	createChapter,
 	updateChapter,
-	deleteChapter
+	deleteChapter,
+	reorderChapters,
+	ChapterNotInClassError
 } from '#lib/server/chapters.ts';
 import {
 	listChapterTemplates,
 	instantiateTemplate,
 	TemplateUnusableError
 } from '#lib/server/chapter-templates.ts';
-import { createChapterSchema, updateChapterSchema } from '#lib/server/validation/chapters.ts';
+import {
+	createChapterSchema,
+	reorderChaptersSchema,
+	updateChapterSchema
+} from '#lib/server/validation/chapters.ts';
 import { instantiateTemplateSchema } from '#lib/server/validation/chapter-templates.ts';
 import type { ChapterSummary } from '#lib/types/chapters.ts';
 import type { TemplateSummary } from '#lib/types/chapter-templates.ts';
@@ -330,6 +336,50 @@ export const actions: Actions = {
 		}
 
 		return { success: true, action: 'delete' };
+	},
+
+	/**
+	 * Enregistrer l'ordre des chapitres, glissé par le professeur.
+	 *
+	 * Champ `order` : la liste JSON des identifiants, dans l'ordre voulu. Un
+	 * chapitre d'une autre classe refuse le tout, avant toute écriture.
+	 */
+	reorder: async ({ request, locals, params }) => {
+		await requireRole(locals, 'teacher');
+
+		const classIdResult = classIdSchema.safeParse(params.classId);
+		if (!classIdResult.success) {
+			return fail(400, { error: 'Classe invalide', action: 'reorder' });
+		}
+
+		const formData = await request.formData();
+		let chapterIds: unknown;
+		try {
+			chapterIds = JSON.parse(String(formData.get('order') ?? ''));
+		} catch {
+			return fail(400, { error: 'Ordre illisible', action: 'reorder' });
+		}
+
+		const validation = reorderChaptersSchema.safeParse({ chapterIds });
+		if (!validation.success) {
+			return fail(400, { error: validation.error.issues[0].message, action: 'reorder' });
+		}
+
+		const { error: reorderError } = await reorderChapters(
+			classIdResult.data,
+			validation.data.chapterIds,
+			locals.supabase
+		);
+
+		if (reorderError instanceof ChapterNotInClassError) {
+			return fail(400, { error: reorderError.message, action: 'reorder' });
+		}
+		if (reorderError) {
+			logger.error('[Reorder Chapters] Error:', reorderError);
+			return fail(500, { error: 'Impossible d’enregistrer l’ordre', action: 'reorder' });
+		}
+
+		return { success: true, action: 'reorder' };
 	},
 
 	/**
