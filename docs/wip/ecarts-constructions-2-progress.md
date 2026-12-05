@@ -1,19 +1,19 @@
 ---
 title: Écarts — lot constructions-2
 date: 2026-12-05
-status: phase 0 posée, en attente de David
+status: phase 0 validée, code en cours
 ---
 
 # Écarts — lot `constructions-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 posée._
+_Mis à jour le 2026-12-05, phase 0 validée._
 
-- **État** : les trois écarts vérifiés, toujours vrais. Phase 0 écrite ci-dessous, rien de codé.
+- **État** : phase 0 validée par David (« je valide », toutes les recommandations : 1A, 2a squelette, 2b cercle non, 3 côté déjà tracé sauté). Code en cours.
 - **Prochaine action** : coder selon les réponses de David (tests rouges d'abord, agent `geometry-expert`), dans l'ordre V139 → D27 → D28, une PR.
-- **En attente de David** : réponses aux questions 1 à 3 de la phase 0.
-- **Pièges en cours** : V139 a sans doute besoin d'une réécriture du script du carré en prod (écriture en prod = David) si la réponse est « script » plutôt que « moteur ».
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-constructions-2`, `fix/ecarts-constructions-2`.
 
 ## Écarts du lot
@@ -27,6 +27,8 @@ V139, D27, D28 (3).
 - **D28** : vrai. Seuls segments, arcs et cercles se tracent progressivement (`DRAWABLE_TYPES`, `types.ts`) ; un polygone ou un vecteur apparaît après une pause fixe.
 
 ## Phase 0
+
+**Validée le 2026-12-05** (« je valide ») : toutes les recommandations ci-dessous.
 
 ### 1. V139 — les noms `_p0`, `_p14`… affichés dans « Axes de symétrie et construction d'un carré »
 
