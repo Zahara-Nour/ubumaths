@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3660._
 
-- **État** : commande, tests, skill et doc écrits ; essai réel (`--essai`) juste ; revue faite.
-- **Prochaine action** : revue, PR, merge.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-lancer` · `chore/ecarts-lancer`.
+- **État** : chantier clos, `pnpm ecarts lancer` sur `main` (doc :
+  `docs/pratiques/registre-des-ecarts.md`). Journal archivé.
+- **Prochaine action** : aucune · **En attente de David** : rien.
 
 ## Demande et décisions (David, 2026-12-05)
 
