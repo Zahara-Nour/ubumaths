@@ -5,17 +5,26 @@
 _Mis à jour le 2026-12-05, avant l'ouverture de la PR (aucune PR encore)._
 
 - **État** : D22 et D23 codés, testés (rouges sans le code), vus à l'écran, commités et poussés sur la
-  branche. `code-reviewer` : aucun bloquant, 3 mineurs à traiter (ci-dessous). `security-auditor` :
-  lancé mais son résultat est perdu au `/clear`, **à relancer**.
-- **Prochaine action** : (1) traiter les 3 mineurs ; (2) relancer `security-auditor` (Opus) sur
-  `git diff origin/main...HEAD` ; (3) ouvrir la PR (commit avec `Doc-inchangée: questions.md, la
-correction ne change pas`) → CI verte → `pnpm pr:merger` → `db:migrate` (`migration list --linked`
-  avant ; 4 conditions réunies si l'audit n'a pas de bloquant) → barrer D22, D23 → clore le lot.
-- **Mineurs de la revue** : (a) `src/lib/server/stats/student-follow-up.ts` ~393-407
-  (`getStudentEvaluations`, suivi d'un élève côté prof) : un archivé non composé y paraît « expiré »,
-  et le commentaire dit « contrôles publiés » → décider (filtrer ou libellé « Archivé ») ; (b) action
-  `publish` sans `from: 'draft'` ; (c) 404 « Contrôle introuvable » quand le statut attendu ne va pas
-  (deux onglets) → message plus juste.
+  branche. Revues faites : `code-reviewer` et `security-auditor` **sans bloquant** (la migration peut
+  être jouée en prod). Reste à traiter les points ci-dessous, en un seul push.
+- **À corriger avant la PR** :
+  (a) `submitEvaluationAttempt` (`evaluation-attempts.ts` ~761) ne relit pas le statut : une copie
+  ouverte avant l'archivage peut encore être envoyée → relire `evaluations.status` depuis
+  `session.evaluation_id`, 403 si archivé, plus un test (le commentaire ~436 le promet déjà) ;
+  (b) `getStudentEvaluations` (`src/lib/server/stats/student-follow-up.ts` ~393-407, suivi d'un élève
+  côté prof) : un archivé non composé y paraît « expiré » et le commentaire dit « contrôles publiés »
+  → libellé « Archivé » ou filtre ;
+  (c) action `publish` sans `from: 'draft'` ;
+  (d) un admin qui nomme des élèves reçoit un 400 : `assign/+page.server.ts` ~122 lit les classes de
+  `user.id`, pas celles du propriétaire du contrôle ;
+  (e) 404 « Contrôle introuvable » quand le statut attendu ne va pas (deux onglets) → message plus
+  juste ;
+  (f) en-tête de la migration et doc : un élève nommé sorti de sa classe garde l'accès (comme avant
+  au publié) → le dire.
+- **Puis** : PR (commit avec `Doc-inchangée: questions.md, la correction ne change pas`) → CI verte →
+  `pnpm pr:merger` → avant `db:migrate` : `migration list --linked`, plus les lectures prod de l'audit
+  (fonctions qui appellent `student_can_read_evaluation`, policies sur `student_can_read_*`, nombre
+  d'évaluations par statut ; MCP lecture seule) → barrer D22, D23 → clore le lot.
 - **En attente de David** : rien (phase 0 validée le 2026-12-05).
 - **Pièges en cours** : base LOCALE déjà migrée (`db:a-jour` fait) ; serveur de dev arrêté ; écart
   L147 (RPC sans filtre des membres archivés) inscrit au registre, hors de ce lot.
