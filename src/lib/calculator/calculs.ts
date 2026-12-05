@@ -33,6 +33,7 @@ import {
 	PRESET_APPS,
 	PRESET_COMMANDS,
 	SIMULATE_COMMAND,
+	type AppId,
 	type Preset
 } from './presets';
 import { significant } from './significant';
@@ -59,6 +60,8 @@ export interface CalculsSettings {
 	readonly ans: string | null;
 	/** « Remplacer f » choisi : la ligne rejouée remplace f (décision 32) */
 	readonly replace?: boolean;
+	/** Les applications que l'élève voit (une question) ; absentes : toutes celles du préréglage */
+	readonly apps?: readonly AppId[];
 }
 
 /** Ce que l'écran montre d'une ligne, et ce que devient `Ans`. */
@@ -122,6 +125,23 @@ const PLAIN_DECIMAL = /^-?\d+(?:\{,\}\d+)?$/;
 
 const UNREADABLE = 'Cette ligne ne se lit pas.';
 
+/**
+ * Les commandes d'analyse : le registre y lit sin / cos / tan en radians. En
+ * DEG, une expression qui les écrit directement est refusée (revue de K8 :
+ * `intégrer sin(x) de 0 à 90` répondait 1 − cos(90 rad)) ; à travers une
+ * fonction nommée, le contexte la relit en degrés (`contextOf`).
+ */
+const ANALYSIS_COMMANDS: ReadonlySet<string> = new Set([
+	'intégrer',
+	'évaluer',
+	'tabuler',
+	'dériver',
+	'limite'
+]);
+
+/** sin, cos, tan (et leurs réciproques) écrits dans une ligne en texte. */
+const TRIGONOMETRY_TEXT = /(?<![A-Za-z])(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
+
 // Fonctions
 
 /** Le registre et le vocabulaire, faits une fois par calculatrice. */
@@ -152,7 +172,7 @@ function refusal(message: string): CalculsOutcome {
  * même du registre (`inAngleUnit`), sa lettre comptée comme un nombre ; le
  * contexte de l'Atelier, lui, ne change pas (il n'a pas d'`angleUnit`).
  */
-function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
+export function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
 	const base = calculationContextOf(memory);
 	if (angleUnit === 'rad') return { ...base, angleUnit, fullPrecision: true };
 	const valueNames = [...base.values.keys()];
@@ -195,8 +215,8 @@ function definitionOutcome(definition: Definition): CalculsOutcome {
 }
 
 /** Le refus d'une commande qui n'est pas dans ce préréglage, qui dit ce qui existe. */
-function commandRefusal(french: string, preset: Preset): string {
-	const existing = acceptedCommands(preset).filter((word) => word !== HELP_COMMAND);
+function commandRefusal(french: string, preset: Preset, apps?: readonly AppId[]): string {
+	const existing = acceptedCommands(preset, apps).filter((word) => word !== HELP_COMMAND);
 	return `« ${french} » n’est pas dans cette calculatrice. Commandes : ${existing.join(', ')}.`;
 }
 
@@ -219,7 +239,7 @@ function writingRefusal(text: string, preset: Preset): string | null {
  * une seule quand elles se confondent. En degrés, une réponse qui garde une
  * fonction trigonométrique ne montre que l'approchée (Q8).
  */
-function dressed(
+export function dressed(
 	result: ReplExecutionResult,
 	angleUnit: AngleUnit
 ): { exact?: string; relation?: '=' | '≈'; approx?: string } {
@@ -269,7 +289,7 @@ export function runCalculsLine(latex: string, settings: CalculsSettings): Calcul
 }
 
 function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
-	const { engine, preset, memory, angleUnit, ans, replace = false } = settings;
+	const { engine, preset, memory, angleUnit, ans, replace = false, apps } = settings;
 	const typed = latex.trim();
 	if (typed === '') return refusal('Tape un calcul.');
 
@@ -315,14 +335,24 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	if (command === SIMULATE_COMMAND && PRESET_APPS[preset].includes('hasard')) {
 		return refusal('Les simulations se font dans l’application Hasard.');
 	}
-	if (command !== undefined && commandStatus(command, preset) !== 'accepted') {
-		return refusal(commandRefusal(command, preset));
+	if (command !== undefined && commandStatus(command, preset, apps) !== 'accepted') {
+		return refusal(commandRefusal(command, preset, apps));
+	}
+	if (
+		command !== undefined &&
+		angleUnit === 'deg' &&
+		ANALYSIS_COMMANDS.has(command) &&
+		TRIGONOMETRY_TEXT.test(text)
+	) {
+		return refusal(
+			'En degrés, définis d’abord la fonction (f(x) = sin(x)), puis tape la commande avec f.'
+		);
 	}
 	// Un mot de commande que le champ a laissé en lettres (`latex x^2`)
 	if (command === undefined) {
 		const head = text.split(' ')[0];
 		const word = engine.allWords.find((w) => w.forms.includes(head.toLowerCase()));
-		if (word !== undefined) return refusal(commandRefusal(word.french, preset));
+		if (word !== undefined) return refusal(commandRefusal(word.french, preset, apps));
 	}
 
 	// Aussi derrière une commande : `simplifier ln(x)` reste refusé au collège (revue)

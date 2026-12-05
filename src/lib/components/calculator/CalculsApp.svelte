@@ -47,7 +47,7 @@
 		type KeyAction
 	} from '#lib/calculator/keyboard.ts';
 	import type { CalculsLine } from '#lib/calculator/storage.ts';
-	import { acceptedCommands, type Preset } from '#lib/calculator/presets.ts';
+	import { acceptedCommands, type AppId, type Preset } from '#lib/calculator/presets.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
 	// Types
@@ -69,6 +69,8 @@
 		lineActions?: Snippet<[line: CalculsLine, last: boolean]>;
 		/** Tablette à l'horizontale : deux colonnes ; `false` dans le panneau d'une question */
 		allowTwoColumns?: boolean;
+		/** Les applications que l'élève voit (une question) : leurs commandes seules sont acceptées */
+		apps?: readonly AppId[];
 	}
 
 	let {
@@ -83,7 +85,8 @@
 		onclear,
 		onangleunit,
 		lineActions,
-		allowTwoColumns = true
+		allowTwoColumns = true,
+		apps
 	}: Props = $props();
 
 	// Constantes
@@ -112,7 +115,7 @@
 
 	const words = $derived(engine.presetWords[preset]);
 	const commands = $derived(
-		acceptedCommands(preset).filter((french) => words.some((word) => word.french === french))
+		acceptedCommands(preset, apps).filter((french) => words.some((word) => word.french === french))
 	);
 	/** La question « Remplacer f ? » ne vaut que pour la ligne du champ : corrigée, elle se ferme */
 	const pending = $derived(
@@ -135,7 +138,7 @@
 	// Fonctions
 	function handleSubmit(typed: string): boolean {
 		confirming = null;
-		const outcome = runCalculsLine(typed, { engine, preset, memory, angleUnit, ans });
+		const outcome = runCalculsLine(typed, { engine, preset, memory, angleUnit, ans, apps });
 		if (outcome.kind === 'confirm') {
 			// Rien n'est rangé ni écrit : la ligne reste dans le champ, la question dessous
 			confirming = { input: typed, name: outcome.name, current: outcome.current };
@@ -180,7 +183,8 @@
 			memory,
 			angleUnit,
 			ans,
-			replace: true
+			replace: true,
+			apps
 		});
 		if (outcome.kind === 'confirm') return;
 		if (lying) keyboardHidden = true;

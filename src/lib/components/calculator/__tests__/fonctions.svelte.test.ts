@@ -1,0 +1,110 @@
+/**
+ * K8 du chantier calculatrice : l'écran de Fonctions — la liste des fonctions
+ * de la mémoire (Q-K8-1), l'œil qui cache une courbe, le menu « Sur la courbe »
+ * au lycée seulement (K8-L3), un résultat écrit sous la courbe et copiable
+ * dans une question (Q-K8-5).
+ */
+
+import { describe, expect, it, vi } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+import { userEvent } from 'vitest/browser';
+import FonctionsApp from '../FonctionsApp.svelte';
+import { createCalculsEngine, runCalculsLine } from '#lib/calculator/calculs.ts';
+import { createNameMemory, type NameMemory } from '#lib/calculator/names.ts';
+import type { Preset } from '#lib/calculator/presets.ts';
+
+const engine = createCalculsEngine();
+
+function memoryWith(lines: readonly string[], preset: Preset): NameMemory {
+	const memory = createNameMemory();
+	for (const line of lines) {
+		runCalculsLine(line, { engine, preset, memory, angleUnit: 'rad', ans: null });
+	}
+	return memory;
+}
+
+function button(container: HTMLElement, name: string): HTMLButtonElement {
+	const found = [...container.querySelectorAll('button')].find((element) =>
+		element.textContent?.replace(/\s+/g, ' ').trim().startsWith(name)
+	);
+	if (!found) throw new Error(`pas de bouton « ${name} »`);
+	return found;
+}
+
+async function mount(preset: Preset, lines: readonly string[], oncopy?: (latex: string) => void) {
+	return await render(FonctionsApp, {
+		engine,
+		preset,
+		memory: memoryWith(lines, preset),
+		angleUnit: preset === 'college' ? 'deg' : 'rad',
+		onangleunit: () => {},
+		...(oncopy !== undefined && { oncopy })
+	});
+}
+
+describe('Fonctions', () => {
+	it('K8-N1 : les fonctions de la mémoire, l’œil cache une courbe', async () => {
+		const { container } = await mount('lycee', [
+			'a=2',
+			'f\\left(x\\right)=x^2',
+			'g\\left(x\\right)=2x+1'
+		]);
+		const list = container.querySelector('[aria-label="Fonctions"]') as HTMLElement;
+		expect(list.querySelectorAll('[aria-label^="Cacher la courbe"]')).toHaveLength(2);
+		expect(container.querySelectorAll('.function-curves path').length).toBeGreaterThan(0);
+		// Q-K8-4 : aucune marque d'office, ni zéros, ni intersections, ni asymptotes
+		expect(container.querySelector('.special-points')).toBeNull();
+		expect(container.querySelector('.intersection-points')).toBeNull();
+		expect(container.querySelector('.asymptote-lines')).toBeNull();
+
+		await userEvent.click(
+			container.querySelector('[aria-label="Cacher la courbe de g"]') as HTMLElement
+		);
+		expect(container.querySelector('[aria-label="Montrer la courbe de g"]')).not.toBeNull();
+	});
+
+	it('K8-L3 : pas de menu « Sur la courbe » au collège', async () => {
+		const { container } = await mount('college', ['f\\left(x\\right)=2x+1']);
+		expect(container.textContent).not.toContain('Sur la courbe');
+	});
+
+	it('K8-N3 + Q-K8-5 : les zéros écrits sous la courbe, marqués, copiables', async () => {
+		const oncopy = vi.fn();
+		const { container } = await mount('lycee', ['f\\left(x\\right)=x^2-4x+1'], oncopy);
+		await userEvent.click(button(container, 'Sur la courbe de f'));
+		await userEvent.click(button(container, 'Zéros'));
+		expect(container.textContent).toContain('Zéros de');
+		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(2);
+
+		const copies = container.querySelectorAll<HTMLButtonElement>(
+			'[aria-label="Copier la valeur exacte dans la réponse"]'
+		);
+		expect(copies).toHaveLength(2);
+		await userEvent.click(copies[0]);
+		expect(oncopy).toHaveBeenCalledWith('2 - \\sqrt{3}');
+	});
+
+	it('hors d’une question, rien à copier', async () => {
+		const { container } = await mount('lycee', ['f\\left(x\\right)=x^2-4x+1']);
+		await userEvent.click(button(container, 'Sur la courbe de f'));
+		await userEvent.click(button(container, 'Zéros'));
+		expect(container.querySelector('[aria-label^="Copier"]')).toBeNull();
+	});
+
+	it('K8-L2 : la fenêtre vide se dit', async () => {
+		const { container } = await mount('lycee', ['f\\left(x\\right)=x^2+1']);
+		await userEvent.click(button(container, 'Sur la courbe de f'));
+		await userEvent.click(button(container, 'Zéros'));
+		expect(container.textContent).toContain('Aucun zéro dans la fenêtre.');
+	});
+
+	it('les points d’une fenêtre qui a changé ne valent plus : à relancer', async () => {
+		const { container } = await mount('lycee', ['f\\left(x\\right)=x^2-4x+1']);
+		await userEvent.click(button(container, 'Sur la courbe de f'));
+		await userEvent.click(button(container, 'Zéros'));
+		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(2);
+		await userEvent.click(container.querySelector('[aria-label="Agrandir"]') as HTMLElement);
+		expect(container.textContent).toContain('La fenêtre a changé : relance l’outil.');
+		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(0);
+	});
+});

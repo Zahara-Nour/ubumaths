@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, composition proposée._
+_Mis à jour le 2026-12-05, phase 0 du lot écrite._
 
-- **État** : découpage validé (36 séries) ; inventaire fait ; **composition proposée** (§ « Composition »), page
-  à cocher par série publiée : https://claude.ai/artifact/Duws8KBfVZzRjRnpwnpgNs (183 fiches, verdicts dans la
-  collection `verdicts`, id `sNN-<id8>`) · **En attente de David** : validation 2 (la page, ou « je valide tes
-  recos ») · **Prochaine action** : lire les verdicts, puis phase 0 du lot (23 modèles à écrire + les 4 retouches)
-  · **Pièges en cours** : les 30 cartes sont en **brouillon**, relues et publiées avec le lot (le chantier
-  `cours-suites` s'y fond) · les cartes de cours (non évaluables) ne vont pas dans les Bilans · page générée par
-  `scratchpad/compo/{composition,construire}.py` (jetable) : la liste ci-dessous fait foi · **Worktree / branche** :
-  aucun.
+- **État** : découpage, inventaire et **composition validés** (« je valide tes recos », 2026-12-05) ; phase 0 du
+  lot écrite (§ « Lot des modèles : phase 0 », 24 modèles + 4 retouches) · **En attente de David** : validation 3
+  (phase 0) · **Prochaine action** : après son go, ouvrir le worktree `ubumaths-wt-series-1spe-suites`, écrire le
+  lot `scripts/questions/1spe-series-suites/` (et les 30 cartes de `cours-suites` retouchées), simulation, essai
+  local, page à cocher · **Pièges en cours** : les 30 cartes sont en **brouillon**, relues et publiées avec le
+  lot · cartes jamais en Bilan · `courseCard` = modèle à part · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -246,3 +244,99 @@ les manques.
 | 36  | Modéliser · Bilan                                     | 12 modèles ×1                                                                                                                                                                                     | + modèles neufs évaluables                                                                                               |
 
 Démonstrations : `quantity: 4` (les 4 variations = la démonstration entière), au lieu de 3 proposé plus haut.
+
+David (2026-12-05) : « je valide tes recos » → composition validée telle quelle (écartés compris, `quantity: 4`
+pour les démonstrations) ; tag 1SPE-435 ajouté à `45da9678` par la migration de rangement du lot.
+
+## Lot des modèles : phase 0 (validation 3, proposée le 2026-12-05)
+
+**24 modèles neufs** (23 + B9b né de la coupe de B9), en brouillon, `grades: ['1_SPE']`, niveau de difficulté 1
+sauf mention. **Un point par modèle**, tous de 1re spé (le point impose le niveau : aucun modèle d'un autre
+niveau). Marqueur « question de cours » sur les Cours et les Méthodes ; titres « Cours : … », « Méthode : … »,
+ou un titre d'application. Les cartes (`courseCard`) sont des modèles à part, jamais en Bilan. Chaque variation a
+un coup de pouce ; chaque case d'écriture mathématique, ses erreurs prévues (3 visées). Méthodes : choix simple
+(un choix multiple incomplet passerait pour « forme non optimale »), jamais de calcul à faire. Tableaux de valeurs
+**verticaux** (`| n | uₙ |`). Question d'accès : personne ne lit rien de neuf (brouillons, visibles des seuls admin
+et prof comme tout brouillon).
+
+**A. Généralités · Modes de génération · Méthodes** (série 2)
+
+1. Méthode : calculer un terme lointain — choix, 3 var. : uₙ explicite, on veut u₁₀₀ → remplacer n par 100 ;
+   uₙ₊₁ = 2uₙ − 3, on veut u₁₀₀ → de proche en proche (programme, tableur), piège « remplacer n par 100 dans la
+   relation » ; on veut u₃ → u₁, u₂ puis u₃, dans l'ordre — 1SPE-211
+2. Méthode : traduire un énoncé — choix, 3 var. : l'énoncé dit ce qui change d'un terme au suivant (« chaque mois,
+   on ajoute 20 € ») → relation de récurrence ; il donne la valeur au rang n (« 40 € plus 0,20 € par km ») →
+   formule explicite ; énoncé mixte (« +3 % puis 100 arrivées ») → récurrence — 1SPE-375
+3. Méthode : suite définie par un motif — 2 var. : choix « ce qu'on ajoute d'une étape à la suivante donne… » →
+   une relation de récurrence ; étapes à ranger pour la formule explicite (compter les premières étapes, repérer
+   ce qui s'ajoute, écrire uₙ en fonction de n, vérifier sur une étape) — 1SPE-370
+
+**B. Généralités · Sens de variation** (séries 6, 7, 8)
+
+4. Cours : définition d'une suite croissante — choix, 3 var. (croissante, décroissante, strictement croissante) :
+   « pour tout n, uₙ₊₁ ≥ uₙ » contre « uₙ₊₁ ≥ u₀ », « il existe n tel que… », « uₙ ≥ 0 » — 1SPE-219
+5. Méthode : étudier le sens de variation (étapes) — ranger, 2 var. : par la différence (exprimer uₙ₊₁ − uₙ,
+   réduire, étudier le signe, conclure) ; par le quotient (vérifier uₙ > 0, exprimer uₙ₊₁/uₙ, comparer à 1,
+   conclure) — 1SPE-219
+6. Sens de variation par la fonction associée — choix, 3 var. : uₙ = f(n) avec f′(x) donnée, positive sur
+   [0 ; +∞[ → croissante ; négative → décroissante ; f de référence (√(x + c), 1/(x + c)) → conclure — 1SPE-219
+
+**C. Généralités · Notion de limite** (séries 9, 10)
+
+7. Carte : « la suite tend vers +∞ », « la suite converge vers ℓ » — carte, 2 var. — 1SPE-220
+8. Conjecturer une limite d'après des valeurs — choix (+∞, −∞, un réel, pas de limite), 3 var. : tableau vertical
+   (n = 10, 100, 1 000, 10 000) qui grandit sans borne ; tableau qui se rapproche d'un réel ; nuage de points qui
+   alterne — 1SPE-231
+
+**D. Suites arithmétiques** (séries 14, 16, 18, 19)
+
+9. Méthode : montrer qu'une suite n'est pas arithmétique — choix, 3 var. : « il suffit de… » → trouver deux
+   différences de termes consécutifs différentes ; uₙ = n² : quel calcul le prouve (u₁ − u₀ ≠ u₂ − u₁) ; trois
+   premiers termes donnés (2, 5, 9) : conclure — 1SPE-213
+10. Carte : formule du terme général d'une suite arithmétique (uₙ = u₀ + nr, uₙ = uₚ + (n − p)r) — 1SPE-371
+11. **B9b** Cours : vrai ou faux sur le terme général d'une suite arithmétique — v2, v3 de B9 (u₁₀ − u₄ = 6r ;
+    uₙ = u₁ + nr), retirées de B9 (retouche validée) — 1SPE-371
+12. Cours : somme de termes consécutifs d'une suite arithmétique — case à compléter, 2 var. : S = (nombre de
+    termes) × (?) / 2 ; S = ? × (premier + dernier) / 2 — 1SPE-215
+13. Somme en situation (arithmétique) — case, 3 var. : sièges d'une salle (a au premier rang, +r par rang, N
+    rangs) ; versements qui augmentent de r € par mois, total sur 12 mois ; a km la première semaine, +r par
+    semaine, total sur n semaines. Erreurs prévues : n − 1 termes, dernier terme seul, n × premier — 1SPE-226,
+    difficulté 2
+
+**E. Suites géométriques** (séries 23, 25, 27, 28)
+
+14. Méthode : montrer qu'une suite n'est pas géométrique — choix, 3 var. : « il suffit de… » → deux quotients
+    différents ; uₙ = n + 1 : quel calcul le prouve (u₁/u₀ ≠ u₂/u₁) ; diviser par uₙ suppose uₙ ≠ 0 — 1SPE-216
+15. Carte : formule du terme général d'une suite géométrique (uₙ = u₀qⁿ, uₙ = uₚqⁿ⁻ᵖ) — 1SPE-373
+16. Cours : vrai ou faux sur le terme général d'une suite géométrique — 3 var. : uₙ = u₁qⁿ (faux) ;
+    u₁₀ = u₄ × q⁶ (vrai) ; u₅ = u₂ × q³ (vrai) — 1SPE-373
+17. Cours : somme de termes consécutifs d'une suite géométrique — case à compléter, 2 var. : S = premier terme ×
+    (1 − q^?) / (1 − q) (nombre de termes) ; u₀ + ⋯ + uₙ = u₀ × (1 − q^?) / (1 − q) (n + 1) — 1SPE-218
+18. Somme en situation (géométrique) — case, 3 var. : grains de riz doublés sur k cases ; versement qui augmente
+    de t % par an, total sur n ans (arrondi) ; production qui baisse de 10 % par mois, total sur 6 mois.
+    Erreurs prévues : exposant n au lieu de n + 1, dernier terme seul — 1SPE-227, difficulté 2
+
+**F. Modéliser une évolution** (séries 31, 32, 33)
+
+19. Cours : croissance linéaire ou exponentielle — choix, 4 var. : accroissement constant → arithmétique ;
+    arithmétique → croissance linéaire ; taux constant → géométrique ; géométrique de raison q > 1 → croissance
+    exponentielle — 1SPE-379
+20. Carte : quelle suite modélise une évolution à accroissement constant ? à taux constant ? — 1SPE-230
+21. Méthode : différences ou quotients ? — choix, 3 var. : relevés en tableau, « pour savoir si une suite
+    arithmétique convient, on calcule… » ; idem géométrique ; différences données non constantes, quotients
+    constants → conclure — 1SPE-379
+22. Méthode : modéliser une situation par une suite (étapes) — ranger, 2 var. (situation arithmétique,
+    géométrique) : repérer l'évolution, reconnaître le type, donner premier terme et raison, exprimer uₙ — 1SPE-230
+23. Méthode : trouver un seuil — choix, 3 var. : suite arithmétique → résoudre l'inéquation u₀ + nr > A ; suite
+    géométrique → tableau de valeurs ou algorithme (pas de logarithme en 1re) ; quelle boucle dans l'algorithme
+    (« tant que ») — 1SPE-237
+24. Comparer deux évolutions — 3 var. : offre A à +a € par an, offre B à +t % par an ; valeurs au bout de n ans
+    (2 cases) puis laquelle choisir (choix). Erreurs prévues : (1 + t) au lieu de (1 + t/100), n − 1 années —
+    1SPE-379, difficulté 2
+
+**Retouches validées** (brouillons de `cours-suites`) : B9 sans v2, v3 ; titres « Méthode : … » pour B7, B8,
+C15, C19, E27, E29 ; C17 v1 « est **forcément** croissante » ; B11 rangée sous 1SPE-379. Rangement : tag 1SPE-435
+sur `45da9678`.
+
+**Bilans** : on y ajoute 1 question de chaque modèle neuf évaluable (pas les cartes) de la partie — Généralités :
+1, 2, 3, 4, 5, 6, 8 ; arithmétiques : 9, 11, 12, 13 ; géométriques : 14, 16, 17, 18 ; Modéliser : 19, 21, 22, 23, 24.

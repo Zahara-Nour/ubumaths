@@ -13,11 +13,12 @@
 	 * @component
 	 */
 
+	import type { Snippet } from 'svelte';
 	import { useGrapheurStore } from '#lib/stores/grapheur-context.ts';
 
 	// L'instance de l'atelier qui nous contient, ou celle par défaut.
 	const grapheurStore = useGrapheurStore();
-	import { createTransformer } from '#lib/grapheur/viewport.ts';
+	import { createTransformer, type CoordinateTransformer } from '#lib/grapheur/viewport.ts';
 	import { pinchViewport } from '#lib/grapheur/gestes-fenetre.ts';
 	import type { Viewport } from '#lib/grapheur/types.ts';
 	import GridLines from './GridLines.svelte';
@@ -47,10 +48,19 @@
 	// Props
 	let {
 		class: className = '',
-		onSvgReady
+		onSvgReady,
+		analysisMarks = true,
+		overlay
 	}: {
 		class?: string;
 		onSvgReady?: (svg: SVGSVGElement, width: number, height: number) => void;
+		/**
+		 * `false` : ni asymptotes, ni points remarquables, ni intersections marqués
+		 * d'office (la calculatrice, K8 : les points ne viennent que des outils).
+		 */
+		analysisMarks?: boolean;
+		/** Ce que l'appelant dessine par-dessus les courbes (la calculatrice : ses points). */
+		overlay?: Snippet<[transformer: CoordinateTransformer, width: number, height: number]>;
 	} = $props();
 
 	// ==========================================================================
@@ -606,7 +616,9 @@
 		     Dessinées sous les axes, celles de 1/x étaient invisibles : x = 0 et
 		     y = 0 SONT les axes, et un pointillé à 50 % d'opacité disparaît sous
 		     un trait plein. C'est pourtant l'exemple d'asymptotes par excellence. -->
-			<AsymptoteLines {transformer} {width} {height} />
+			{#if analysisMarks}
+				<AsymptoteLines {transformer} {width} {height} />
+			{/if}
 
 			<!-- Function curves and sequence plots -->
 			<g class="function-curves">
@@ -723,7 +735,9 @@
 			<ImageReadings {transformer} {width} {height} {sliders} />
 
 			<!-- Special points (roots, extrema) -->
-			<SpecialPoints {transformer} />
+			{#if analysisMarks}
+				<SpecialPoints {transformer} />
+			{/if}
 
 			<!-- Curve hover point -->
 			<CurveHover
@@ -734,7 +748,11 @@
 			/>
 
 			<!-- Intersection points -->
-			<IntersectionPoints {transformer} />
+			{#if analysisMarks}
+				<IntersectionPoints {transformer} />
+			{/if}
+
+			{@render overlay?.(transformer, width, height)}
 		</svg>
 	</div>
 	<ReadingSliders
