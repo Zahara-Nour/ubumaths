@@ -7,6 +7,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import {
 	commandCatalog,
@@ -14,7 +15,6 @@ import {
 	resolveCommand,
 	suggestFor,
 	ATELIER_ONLY_COMMANDS,
-	ENGINE_COMMANDS_LEFT_OUT,
 	stageExampleSetup
 } from '../commands';
 import { Atelier } from '../atelier.svelte';
@@ -90,14 +90,11 @@ describe('le catalogue des commandes', () => {
 
 	// L'invariant qui compte : une commande ajoutée au moteur ne doit pas rester
 	// en anglais dans l'atelier. Sans ce test, elle passerait inaperçue.
-	// Seules les commandes laissées dehors EXPRÈS (`ENGINE_COMMANDS_LEFT_OUT`) y échappent.
 	it('ne laisse aucune commande du registre sans traduction', () => {
 		const engine = new WebReplEngine();
 
 		const traduites = new Set(commandCatalog(engine).map((c) => c.name));
-		const oubliees = engine
-			.getCommands()
-			.filter((c) => !traduites.has(c.name) && !ENGINE_COMMANDS_LEFT_OUT.has(c.name));
+		const oubliees = engine.getCommands().filter((c) => !traduites.has(c.name));
 
 		expect(oubliees.map((c) => c.name)).toEqual([]);
 	});
@@ -147,11 +144,16 @@ describe('le catalogue des commandes', () => {
 					/^\d+ individus? sur \d+ /.test(result.output);
 				// `.tabuler` écrit dans la grille (tableur, lot 3) : la réponse est le tableau
 				const tabulated = staged && command.name === 'tabulate' && atelier.cell(1, 1) !== '';
+				// `.valeurs`, `.fonctions` : la liste des cartes, en phrases (`listing.ts`, PR C9b)
+				const listed =
+					(command.name === 'vars' || command.name === 'fns') &&
+					result.kind === 'commande' &&
+					result.output !== '';
 				expect(
 					{
 						commande: command.french,
 						kind: result.kind,
-						repond: latex !== undefined || created || drawn || answered || tabulated
+						repond: latex !== undefined || created || drawn || answered || tabulated || listed
 					},
 					`l'exemple de « .${command.french} » ne montre pas ce qu'elle fait`
 				).toMatchObject({ kind: 'commande', repond: true });
@@ -161,14 +163,13 @@ describe('le catalogue des commandes', () => {
 			// Un moteur neuf par exemple : aucun ne doit dépendre d'un autre.
 			// Le décor passe par `resolveCommand` comme le ferait la vue — sans
 			// quoi c'est le DÉCOR qui échoue, et l'exemple est accusé à tort.
-			const engine = new WebReplEngine();
-			engine.execute(resolveCommand('.poser a = 3'));
-			engine.execute(resolveCommand('.définir f(x) = x^2'));
 			// `.convertir` agit sur le DERNIER résultat : sans grandeur calculée
 			// avant, elle n'a rien à convertir. Le décor ressemble donc à un
-			// atelier où l'élève a déjà travaillé, pas à un moteur vierge.
-			engine.execute('1200[m]');
-			const result = engine.execute(resolveCommand(command.example));
+			// atelier où l'élève a déjà travaillé, pas à un moteur vierge — posé
+			// par la mémoire des objets, comme dans la console (PR C9b)
+			const result = consoleSession('a = 3', 'f(x) = x^2', '1200[m]').run(
+				resolveCommand(command.example)
+			);
 			expect(
 				{ commande: command.french, sortie: result.output.slice(0, 80), ok: result.success },
 				`l'exemple de « .${command.french} » n'aboutit pas`
@@ -194,6 +195,7 @@ describe('le catalogue des commandes', () => {
 	 * qu'elles étaient « indisponibles » (grisées, mais exécutées une fois
 	 * tapées). Décision de David (2026-10-13) : elles n'existent pas ici.
 	 * Le comportement tapé est vérifié dans `commandes-inexistantes.svelte.test.ts`.
+	 * Depuis C9b, le registre lui-même ne les a plus.
 	 */
 	it('ne met au catalogue aucune commande qui écrirait dans le moteur', () => {
 		const catalog = commandCatalog(new WebReplEngine());

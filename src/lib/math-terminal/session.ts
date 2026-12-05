@@ -10,8 +10,8 @@
  *
  * Une ligne qui définit (PR C2) : lue par le registre (`readDefinitionLine`, la
  * même lecture que l'Atelier), rangée par le geste commun de la mémoire
- * (`object-memory/definition.ts`). Les lignes qui écriraient un sac sont
- * refusées ici (`SACK_*`).
+ * (`object-memory/definition.ts`). Les écritures de l'ancien sac du registre
+ * (retiré en C9b) répondent ici ce qu'on tape à la place (`SACK_*`).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
@@ -74,7 +74,7 @@ const WRITING_TOOLS: ReadonlySet<string> = new Set([
 /** Les lignes que les commandes de calcul ajoutent pour d'autres outils que le terminal. */
 const OTHER_WRITINGS = /^(?:LaTeX|Custom|Hash):\s/;
 
-/** `a := 2`, `b <- 5`, `f(x) := …` : les affectations que le registre range dans son sac. */
+/** `a := 2`, `b <- 5`, `f(x) := …` : les affectations de l'ancien sac du registre (retiré en C9b). */
 const SACK_ASSIGNMENT = /^\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\([^)]*\))?\s*(?::=|<-)/;
 
 const UNREADABLE = 'Cette ligne ne se lit pas.';
@@ -84,17 +84,16 @@ const DEFINE_INSTEAD =
 const REMOVE_INSTEAD = 'Dans pnpm math, un objet se supprime par son nom : .supprimer f';
 const LIST_INSTEAD = 'Dans pnpm math, la liste des objets : .objets';
 
-/** Les commandes du registre qui écrivent ou lisent son sac, et ce qu'on tape à la place (Q-B5). */
+/**
+ * Les commandes de l'ancien sac du registre (retirées en C9b), avec leurs
+ * raccourcis, et ce qu'on tape à la place (Q-B5).
+ */
 const SACK_COMMANDS: ReadonlyMap<string, string> = new Map([
-	['def', DEFINE_INSTEAD],
-	["def'", DEFINE_INSTEAD],
-	['let', DEFINE_INSTEAD],
-	['inv', DEFINE_INSTEAD],
-	['undef', REMOVE_INSTEAD],
-	['unset', REMOVE_INSTEAD],
-	['clear', REMOVE_INSTEAD],
-	['fns', LIST_INSTEAD],
-	['vars', LIST_INSTEAD]
+	...['def', 'fn', "def'", "fn'", 'let', 'inv', 'inverse'].map((c) => [c, DEFINE_INSTEAD] as const),
+	...['undef', 'delfn', 'rmfn', 'unset', 'del', 'delete', 'clear', 'clr'].map(
+		(c) => [c, REMOVE_INSTEAD] as const
+	),
+	...['fns', 'functions', 'funcs', 'vars', 'v', 'variables'].map((c) => [c, LIST_INSTEAD] as const)
 ]);
 
 /** Ce que l'aide du registre ne dit pas : les mots de la session, et ceux qu'elle refuse. */
@@ -104,8 +103,7 @@ const SESSION_HELP = [
 	'  .objets — la liste des objets, avec leur état',
 	'  .supprimer f — supprimer f et ce qui en dépend',
 	'  .renommer f g — renommer f en g',
-	'  .quit — finir',
-	'Les commandes let, def, vars, fns, unset, undef, clear et inv listées plus bas n’y servent pas.'
+	'  .quit — finir'
 ].join('\n');
 
 // =============================================================================

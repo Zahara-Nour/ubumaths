@@ -10,6 +10,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -92,8 +93,8 @@ interface Rendered {
 	readonly note?: string;
 }
 
-function registre(line: string, engine = new WebReplEngine()): Rendered {
-	const result = engine.execute(resolveCommand(line));
+function registre(line: string, session = consoleSession()): Rendered {
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined ? { reponse: result.answer } : { phrase: result.output }),
@@ -140,21 +141,20 @@ describe('.factoriser / .développer : l’Atelier rend ce que rend le registre'
 
 describe('le registre seul', () => {
 	it('une commande tapée seule est refusée, même après une expression', () => {
-		const engine = new WebReplEngine();
-		engine.execute('x^2-4');
-		expect(registre('.factoriser', engine)).toEqual({
+		const session = consoleSession('x^2-4');
+		expect(registre('.factoriser', session)).toEqual({
 			refus: 'Il manque l’expression à factoriser. Par exemple : .factoriser x^2-4'
 		});
-		expect(registre('.développer', engine)).toEqual({
+		expect(registre('.développer', session)).toEqual({
 			refus: 'Il manque l’expression à développer. Par exemple : .développer (2x-1)(x+3)'
 		});
 	});
 
 	it('`.développer` lit le mode décimal de la session', () => {
-		const engine = new WebReplEngine();
-		expect(registre('.développer (x/2+1)^2', engine).reponse).toBe('\\dfrac{1}{4} x^2 + x + 1');
-		engine.execute('.decimal');
-		expect(registre('.développer (x/2+1)^2', engine).reponse).toBe('0.25 x^2 + x + 1');
+		const session = consoleSession();
+		expect(registre('.développer (x/2+1)^2', session).reponse).toBe('\\dfrac{1}{4} x^2 + x + 1');
+		session.run('.decimal');
+		expect(registre('.développer (x/2+1)^2', session).reponse).toBe('0.25 x^2 + x + 1');
 	});
 
 	it('l’hypothèse qui garantit la condition donne la simplification', () => {

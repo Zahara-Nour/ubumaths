@@ -37,7 +37,6 @@ describe('avec un contexte : la ligne est lue, rien n’est rangé', () => {
 			output: 'g(t) = t^2 + 1',
 			definition: { name: 'g', parameter: 't', body: 't^2 + 1' }
 		});
-		expect(Object.keys(engine.getEvalState().functions)).toEqual([]);
 		// La ligne suivante, avec le même contexte, ne connaît pas g
 		expect(engine.executeTyped('g(2)', context()).output).toContain('Fonction inconnue : g');
 	});
@@ -81,11 +80,15 @@ describe('avec un contexte : la ligne est lue, rien n’est rangé', () => {
 	});
 });
 
-describe('sans contexte : le sac d’avant', () => {
-	it('f(x) = 2x+3 range f, a = 2 reste un test', () => {
+describe('sans contexte : le contexte vide (PR C9b)', () => {
+	it('f(x) = 2x+3 et a = 2 sont lues, rien n’est rangé', () => {
 		const engine = new WebReplEngine();
-		expect(engine.executeTyped('f(x) = 2x+3').definition).toBeUndefined();
-		expect(engine.executeTyped('f(2)').output).toBe('7');
-		expect(engine.executeTyped('a = 2').output).toBe('false');
+		expect(engine.executeTyped('f(x) = 2x+3').definition).toEqual({
+			name: 'f',
+			parameter: 'x',
+			body: '2x+3'
+		});
+		expect(engine.executeTyped('f(2)').output).not.toBe('7');
+		expect(engine.executeTyped('a = 2').definition).toEqual({ name: 'a', body: '2' });
 	});
 });

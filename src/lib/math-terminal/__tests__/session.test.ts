@@ -18,16 +18,6 @@ function last(...lines: string[]): string {
 	return play(...lines).texts.at(-1) ?? '';
 }
 
-/** Les noms que le sac du registre porte : rien qui ne soit dans la mémoire. */
-function sackNames(session: TerminalSession): string[] {
-	const state = session.engine.getState();
-	return [
-		...state.bindings.keys(),
-		...session.engine.getFunctions().map((f) => f.name),
-		...state.recurrences.keys()
-	];
-}
-
 describe('B1 — définir range dans la mémoire', () => {
 	it('une fonction', () => {
 		const { texts, session } = play('f(x) = 2x+3');
@@ -195,7 +185,6 @@ describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
 		expect(texts[0]).toContain(subject);
 		expect(texts[0]).toContain('pas encore dans pnpm math');
 		expect(session.memory.names).toEqual([]);
-		expect(sackNames(session)).toEqual([]);
 	});
 });
 
@@ -229,23 +218,26 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 		['.unset a', '.supprimer f'],
 		['.clear', '.supprimer f'],
 		['.fns', '.objets'],
-		['.vars', '.objets']
+		['.vars', '.objets'],
+		// Leurs raccourcis aussi, retirés du registre avec elles (PR C9b)
+		['.fn f(x) = x^2', 'f(x) = 2x+3'],
+		['.delete a', '.supprimer f'],
+		['.variables', '.objets']
 	])('%s est refusée et dit quoi taper', (line, instead) => {
 		const { texts, session } = play(line);
 		expect(texts[0]).toContain(instead);
-		expect(sackNames(session)).toEqual([]);
 		expect(session.memory.names).toEqual([]);
 	});
 
 	it('une ligne que la session ne lit pas comme une définition ne pose rien non plus', () => {
-		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4', 'f_n = 3');
-		expect(sackNames(session)).toEqual([]);
+		const { session } = play('f(x,y) = x+y', 'u(0) = 3', 'f(2) = 4');
+		expect(session.memory.names).toEqual([]);
 	});
 
-	it('après un calcul, le sac du registre reste vide : le contexte part avec la ligne (C1)', () => {
+	it('après un calcul, seule la mémoire porte les objets : le contexte part avec la ligne (C1)', () => {
 		const { texts, session } = play('f(x) = x+1', 'a = 2', '.dériver f', 'f(a)');
 		expect(texts.slice(2)).toEqual([expect.stringContaining("f'(x) = 1"), '3']);
-		expect(sackNames(session)).toEqual([]);
+		expect(session.memory.names).toEqual(['f', 'a']);
 	});
 
 	it('le mode exact ou décimal, lui, reste d’une ligne à l’autre', () => {
@@ -290,7 +282,6 @@ describe('B11 — les refus de la mémoire', () => {
 		const { texts, session } = play('f(x,y) = x+y');
 		expect(texts[0]).toBe('Les fonctions de plusieurs variables ne sont pas encore lues ici.');
 		expect(session.memory.names).toEqual([]);
-		expect(sackNames(session)).toEqual([]);
 	});
 
 	it('un refus du registre sans texte dit quand même son message', () => {

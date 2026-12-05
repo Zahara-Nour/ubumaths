@@ -6,16 +6,15 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '../../web/__tests__/console-session';
 import { WebReplEngine } from '../../web/web-repl-engine';
 
 const DEPENDS_ON = (letter: string) =>
 	`Le résultat dépend de ${letter} : donne-lui une valeur (${letter} = 2) pour l'étudier.`;
 
+/** `.solve` de la dernière ligne, les autres passées avant sur la mémoire des objets. */
 function solved(...lines: string[]) {
-	const engine = new WebReplEngine();
-	const setup = lines.slice(0, -1);
-	for (const line of setup) engine.execute(line);
-	return engine.execute(`.solve ${lines[lines.length - 1]}`);
+	return consoleSession(...lines.slice(0, -1)).run(`.solve ${lines[lines.length - 1]}`);
 }
 
 function flat(latex: string | undefined): string {
@@ -53,8 +52,8 @@ describe('.solve : un paramètre non posé est refusé (V57)', () => {
 		expect(flat(solved(line).answer)).toBe(flat(answer));
 	});
 
-	it('une lettre posée est une valeur : a := 2 puis a x = 4', () => {
-		expect(flat(solved('a := 2', 'a x = 4').answer)).toBe(flat('S = \\left\\{ 2 \\right\\}'));
+	it('une lettre posée est une valeur : a = 2 puis a x = 4', () => {
+		expect(flat(solved('a = 2', 'a x = 4').answer)).toBe(flat('S = \\left\\{ 2 \\right\\}'));
 	});
 });
 

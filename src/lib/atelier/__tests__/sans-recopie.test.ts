@@ -33,15 +33,24 @@ describe('la recopie a disparu', () => {
 		expect(callers).toEqual([]);
 	});
 
-	it('après des calculs dans l’Atelier, le sac du registre est vide', () => {
+	it('après des calculs dans l’Atelier, le registre ne connaît rien de ses objets', () => {
 		const s = session();
 		runInput(s, 'a = 3');
 		runInput(s, 'f(x) = a x + 1');
 		expect(runInput(s, 'f(2)')).toMatchObject({ kind: 'calcul', output: '7' });
 		runInput(s, '.dériver f');
-		const state = s.engine.getState();
-		expect([...state.bindings.keys()]).toEqual([]);
-		expect(Object.keys(state.functions)).toEqual([]);
+		// Appelé sans contexte, le même moteur calcule sur le contexte vide (PR C9b)
+		expect(s.engine.execute('a + 1').output).not.toBe('4');
+		expect(s.engine.execute('f(2)').output).not.toBe('7');
+	});
+
+	it('plus aucun état du moteur à lire ni à régler (PR C9b)', () => {
+		const readers = sourceFiles('src').filter((path) =>
+			/\bgetEvalState\s*\(|\bengine\.getState\s*\(|\bengine\.getFunctions\s*\(/.test(
+				readFileSync(path, 'utf8')
+			)
+		);
+		expect(readers).toEqual([]);
 	});
 
 	it('les liens vivent sans recopie (C1-N1)', () => {

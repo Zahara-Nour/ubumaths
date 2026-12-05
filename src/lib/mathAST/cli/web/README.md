@@ -13,18 +13,18 @@ mènent à `/atelier`.
 
 ## Fichiers
 
-| Fichier              | Rôle                                                                                                                                                                          |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web-repl-engine.ts` | `WebReplEngine` : `execute` (langue interne), `executeTyped` (la porte : virgule décimale lue et écrite, ADR 0046), `getCommands`, `getEvalState`, `getState`, `getFunctions` |
-| `types.ts`           | `ReplExecutionResult` (texte, arbre, LaTeX, valeurs exacte et approchée), `WebFunctionInfo`                                                                                   |
-| `french-errors.ts`   | Messages d'erreur du moteur traduits en français                                                                                                                              |
-| `index.ts`           | Export de `WebReplEngine`                                                                                                                                                     |
+| Fichier              | Rôle                                                                                                                                                                                                                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `web-repl-engine.ts` | `WebReplEngine` : `execute` (langue interne), `executeTyped` (la porte : virgule décimale lue et écrite, ADR 0046), `calculateRead`, `getCommands` ; chaque appel reçoit le contexte de calcul (vide sans contexte) et ne garde rien |
+| `types.ts`           | `ReplExecutionResult` (texte, arbre, LaTeX, valeurs exacte et approchée, mode et dernière réponse rendus)                                                                                                                            |
+| `french-errors.ts`   | Messages d'erreur du moteur traduits en français                                                                                                                                                                                     |
+| `index.ts`           | Export de `WebReplEngine`                                                                                                                                                                                                            |
 
 ## Lecteurs
 
-- **Atelier** (vue Calcul) : `execute`, `getCommands` (catalogue), `getEvalState` (mode),
-  `getState` (`syncEngine`) ; champs `output`, `latex`, `ast`, `error`, `approximateLatex`,
-  `exactLatex`, `quantityAst`, `exactTooLong`.
+- **Atelier** (vue Calcul) : `execute` avec le contexte de sa mémoire (`consoleContextOf`),
+  `getCommands` (catalogue) ; champs `output`, `latex`, `ast`, `error`, `approximateLatex`,
+  `exactLatex`, `quantityAst`, `exactTooLong`, `definition`, `mode`, `lastAnswer`.
 - **Corpus du registre** (`cli/__tests__/registre-corpus/`) : `answer` (réponse brute, exacte dans
   les deux modes), `decimal` et `decimalExact` (écriture décimale au point, en LaTeX comme `answer`, sans `=`/`≈`, moins compris,
   d'un calcul tapé ou d'une grandeur seule, présente même pour un nombre déjà écrit — décisions A
@@ -36,8 +36,15 @@ mènent à `/atelier`.
   `fullDecimalExact`, la valeur de `decimal` à 15 chiffres significatifs au plus, tous justes (même porte, même LaTeX), sur demande (`fullPrecision: true` dans le contexte) ;
   `executeTyped(ligne, { …, angleUnit: 'deg' })` lit les lignes de calcul en degrés
   (`core/angle-unit.ts`). Ni le corpus ni l'Atelier ne les lisent.
-- `getFunctions` n'est lu que par des tests (`atelier/__tests__/engine.test.ts` s'en sert pour
-  vérifier `syncEngine`).
+
+## Plus de sac (PR C9b de `registre-reference`, 2026-12-05)
+
+Le moteur ne retient rien d'un appel à l'autre (ADR 0048) : sans contexte, il calcule sur le
+contexte vide (`NO_CONTEXT`). Retirés : le sac (`EvalState` gardé entre deux appels), `getState`,
+`getEvalState`, `getFunctions`, `WebFunctionInfo`, les commandes `.def`, `.let`, `.undef`, `.unset`,
+`.clear`, `.inv`, `.def'`, `.vars`, `.fns`, et `:=` / `<-` (refusés d'une phrase,
+`core/assignment-refusal.ts`). Une ligne qui définit est LUE (`definition`), la mémoire des objets
+la range ; pour enchaîner des lignes dans un test : `__tests__/console-session.ts`.
 
 ## Allégé après le retrait de `/cas` (2026-10-13)
 
@@ -55,8 +62,8 @@ les transmettre. Ils n'ont
 plus de lecteur (ni `repl.ts`, ni `cli.ts`) ; `QuantityOutcome.exact` / `.decimal`
 (`cli/quantities.ts`) non plus. À alléger dans un second temps.
 
-Sans argument, `.latex` et `.custom` sont désormais les commandes du registre (sur la dernière
-expression du moteur ; sans expression antérieure, un échec à la sortie vide) ; `.auto`, `.export` et `.exp` sont des commandes inconnues. L'atelier ne
+Sans argument, `.latex` et `.custom` sont refusés (« Écris l'expression après la commande… »,
+PR C9a) ; `.auto`, `.export` et `.exp` sont des commandes inconnues. L'atelier ne
 les envoie jamais au moteur (refus ou commande inconnue avant, `calcul.ts`).
 
 ## Retrait de la sortie HTML (2026-10-25)

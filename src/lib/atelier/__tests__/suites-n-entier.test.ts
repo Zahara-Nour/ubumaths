@@ -9,6 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput, type CalcResult } from '../calcul';
@@ -30,12 +31,12 @@ interface Read {
 
 /** La réponse du registre à la ligne, après les lignes de mise en place. */
 function registre(line: string, setup: readonly string[] = []): Read {
-	const engine = new WebReplEngine();
+	const session = consoleSession();
 	for (const s of setup) {
-		const defined = engine.executeTyped(resolveCommand(s));
+		const defined = session.runTyped(resolveCommand(s));
 		if (!defined.success) throw new Error(`mise en place refusée : ${s} — ${defined.output}`);
 	}
-	const result = engine.executeTyped(resolveCommand(line));
+	const result = session.runTyped(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -519,9 +520,9 @@ describe('A-N1 : `f(x) = 0` quand f existe, dans l’Atelier', () => {
 // =============================================================================
 
 describe('revue 1 : une valeur de la session dans la formule', () => {
-	it('`a := 2`, `u(n) = a n` (Atelier : `a = 2`)', () => {
-		const reg = ['a := 2', 'u(n) = a n'];
-		const at = ['a = 2', 'u(n) = a n'];
+	it('`a = 2`, `u(n) = a n`', () => {
+		const reg = ['a = 2', 'u(n) = a n'];
+		const at = reg;
 		const note = 'u(n+1) − u(n) > 0 pour tout n : u est croissante. Limite en +∞ : +∞.';
 		for (const side of [registre('.variations u', reg), shown(atelier('.variations u', at))]) {
 			expect(side).toMatchObject({ reponse: `${DIFFERENCE}2`, note });

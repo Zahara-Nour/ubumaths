@@ -5,7 +5,7 @@
  * and parsing pipeline but adapts output for HTML display.
  */
 
-import type { CalculationContext } from '../core/calculation-context';
+import { NO_CONTEXT, type CalculationContext } from '../core/calculation-context';
 import { valueRefusalOf } from '../core/value-refusal';
 import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
@@ -13,9 +13,9 @@ import type { MathNode, RelationNode } from '../../types';
 import type { RenderedStep } from '../../common/step-renderer-base';
 import type { CommandContext, ErrorCode } from '../types';
 import type { Command } from '../core/command-registry';
-import { CommandRegistry, parse, createEvalState, bindingsToRecord, setBinding } from '../core';
+import { CommandRegistry, parse, createEvalState, bindingsToRecord } from '../core';
+import { assignmentRefusal } from '../core/assignment-refusal';
 import { hideIndexedNames } from '../../common/indexed-names';
-import { getFunctionNames, getFunction } from '../core/eval-state';
 import type { EvalState } from '../core';
 import type { PipelineOptions } from '../core/pipeline';
 import { createDefaultRegistry } from '../commands';
@@ -32,8 +32,7 @@ import type {
 	FrequencyRowQuantities,
 	ReplExecutionResult,
 	TabulationCell,
-	TabulationRow,
-	WebFunctionInfo
+	TabulationRow
 } from './types';
 import {
 	toCustom,
@@ -57,15 +56,7 @@ import {
 	type QuantityOutcome
 } from '../quantities';
 import { displayUnitsInLatex } from '../../units/display';
-import {
-	isBoolean,
-	isComplex,
-	isLogical,
-	isLogicalNot,
-	isRelation,
-	isUnit,
-	isVariable
-} from '../../guards';
+import { isBoolean, isComplex, isLogical, isLogicalNot, isRelation, isUnit } from '../../guards';
 import { boolean, relation } from '../../factory';
 import {
 	summarizeList,
@@ -119,29 +110,16 @@ import {
 import { rationalToNode } from '../../common/numeric';
 import { boundedComparison } from '../bounded-comparison';
 import { withFrenchErrors } from './french-errors';
-import { redefinitionNote } from '../core/redefinition-note';
+import { citesSessionDerivative, withSessionFunctions } from '../core/session-functions';
 import {
-	citesSessionDerivative,
-	reservedFunctionName,
-	withSessionFunctions
-} from '../core/session-functions';
-import {
-	checkedFirstTerm,
-	citedRecurrence,
 	courseNotationName,
-	defineRecurrence,
-	firstTermLine,
-	readRecurrenceLine,
-	recurrenceAnswer,
+	orderOneRefusal,
 	evaluatedTermLine,
-	recurrenceInCommandMessage,
 	selfCitingExplicitRefusal,
 	sequenceNameRefusal,
 	rankedTermsAsCalls,
-	setFirstTerm,
 	withCallNotation,
 	withRecurrenceTerms,
-	type SequenceRead,
 	type TermsRead
 } from '../core/session-sequences';
 import {
@@ -462,14 +440,6 @@ function decimalFields(
 	};
 }
 
-/**
- * `f(x) = …`, `g(x, y) = …` : un nom d'une lettre (indice possible), des
- * paramètres d'une lettre, puis « = » (ni `==` ni `=>`). Les parenthèses de
- * MathLive aussi : `f\left(x\right)=2x+3`.
- */
-const TYPED_DEFINITION =
-	/^([A-Za-z](?:_\d+)?)\s*(?:\\left)?\(\s*([A-Za-z](?:\s*,\s*[A-Za-z])*)\s*(?:\\right)?\)\s*=(?![=>])\s*(\S.*)$/s;
-
 /** Les commandes qui calculent sur `ctx.ast` : les fonctions de la session y sont dépliées. */
 const EXPANDING_COMMANDS: ReadonlySet<string> = new Set(['simplify', 'factor', 'expand']);
 
@@ -565,8 +535,11 @@ export class WebReplEngine {
 	private registry: CommandRegistry;
 	private lastAst: MathNode | undefined;
 	private evalState: EvalState;
-	/** Le contexte de calcul de la ligne en cours, ou `null` : l'appel se fait sur le sac. */
-	private context: CalculationContext | null = null;
+	/**
+	 * Le contexte de calcul de la ligne en cours ; sans contexte, le contexte vide
+	 * (PR C9b) : le registre ne retient rien d'un appel à l'autre.
+	 */
+	private context: CalculationContext = NO_CONTEXT;
 	/** Un appel de la ligne en cours a été remplacé d'après le contexte (`withContextCalls`). */
 	private contextCalls = false;
 	/**
@@ -604,17 +577,16 @@ export class WebReplEngine {
 	 */
 	execute(
 		input: string,
-		context?: CalculationContext,
+		context: CalculationContext = NO_CONTEXT,
 		options?: { readonly argumentRead?: boolean }
 	): ReplExecutionResult {
-		// Les messages d'erreur en français, à la sortie : les parseurs et le moteur répondent en
-		// anglais (« Unexpected token: EOF ») — 2026-10-12
-		if (context === undefined) return withFrenchErrors(this.executeUnderHypotheses(input));
 		return this.withContext(context, () => {
 			this.contextCalls = false;
 			const outer = this.argumentRead;
 			this.argumentRead = options?.argumentRead === true;
 			try {
+				// Les messages d'erreur en français, à la sortie : les parseurs et le moteur
+				// répondent en anglais (« Unexpected token: EOF ») — 2026-10-12
 				const result = withFrenchErrors(this.executeUnderHypotheses(input));
 				const marked: ReplExecutionResult =
 					this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
@@ -627,13 +599,11 @@ export class WebReplEngine {
 
 	/**
 	 * Calculer avec le contexte de calcul de l'appelant (ADR 0048), et ne rien en
-	 * retenir : le temps de la ligne, les noms lus sont ceux du contexte — pas ceux
-	 * du sac — et ce que la ligne écrirait (`b := 5`, `.def g(x) = …`) part avec elle.
-	 * Le contexte donné n'est pas modifié.
-	 *
-	 * Le mode et la dernière réponse (dernière expression, dernière grandeur) sont
-	 * ceux du contexte (PR C9a) : posés au début, rendus par `withAnswerState`,
-	 * remis ensuite à ceux du sac.
+	 * retenir : le temps de la ligne, les noms lus sont ceux du contexte, le mode
+	 * et la dernière réponse aussi (PR C9a), rendus par `withAnswerState`. Ensuite,
+	 * tout revient comme avant l'appel (PR C9b) : entre deux appels, le moteur ne
+	 * garde rien. Le contexte donné n'est pas modifié. Une ligne calculée en
+	 * passant (`quietLine`) s'y emboîte.
 	 */
 	private withContext<T>(context: CalculationContext, run: () => T): T {
 		const own = this.evalState;
@@ -681,7 +651,7 @@ export class WebReplEngine {
 	/**
 	 * Ce que la ligne a changé, pour l'appelant qui le range (PR C9a) : le mode
 	 * réglé (`.mode décimal`), la dernière réponse quand elle n'est plus celle
-	 * du contexte. Appelé dans `withContext`, avant que le sac revienne.
+	 * du contexte. Appelé dans `withContext`, avant que l'état d'avant revienne.
 	 */
 	private withAnswerState(
 		result: ReplExecutionResult,
@@ -851,8 +821,7 @@ export class WebReplEngine {
 	private executeInput(input: string): ReplExecutionResult {
 		// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'appelant : écrits `f^{-1}`, la
 		// réciproque que lisent les parseurs (PR C6b)
-		const trimmed =
-			this.context === null ? input.trim() : reciprocalsWrittenIn(input.trim(), this.context);
+		const trimmed = reciprocalsWrittenIn(input.trim(), this.context);
 
 		if (!trimmed) {
 			return {
@@ -883,64 +852,43 @@ export class WebReplEngine {
 
 		// `f⁻¹(5)` : f sans réciproque, 5 hors de l'ensemble de départ de f⁻¹ ; `f⁻¹(x) = 2x`
 		// ne définit rien (PR C6b)
-		if (this.context !== null) {
-			const inverse = citedReciprocalRefusal(trimmedInput, this.context, true);
-			if (inverse !== null) {
-				return { success: false, output: inverse.message, error: inverse };
-			}
+		const inverse = citedReciprocalRefusal(trimmedInput, this.context, true);
+		if (inverse !== null) {
+			return { success: false, output: inverse.message, error: inverse };
 		}
 		// Une fonction par morceaux en attente d'une valeur : dit ce qu'elle attend (PR C6a)
-		if (this.context?.piecewise !== undefined) {
+		if (this.context.piecewise !== undefined) {
 			const waiting = pendingPiecewiseRefusal(this.context, trimmedInput);
 			if (waiting !== null) return refusedResult(waiting);
 		}
 		// `f(5)` avec f sur [0 ; 2] : hors de l'ensemble de la fonction, pas d'image (PR C6a)
-		if (this.context?.sets !== undefined) {
+		if (this.context.sets !== undefined) {
 			const outside = outsideSetRefusal(setLookupOf(this.context), trimmedInput);
 			if (outside !== null) return refusedResult(outside);
 		}
 
-		// Check for inline assignment syntax: "x := 5" or "x <- 5"
-		// Supports both := (CAS-style) and <- (R/algo-style)
-		const assignmentMatch = trimmedInput.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*(:=|<-)\s*(.+)$/);
-		if (assignmentMatch) {
-			return this.executeInlineAssignment(assignmentMatch[1], assignmentMatch[3]);
+		// `a := 2`, `b <- 5`, `f(x) := x^2` : une seule écriture définit, `a = 2` (V166) ;
+		// le sac qui les rangeait est retiré (PR C9b, Q-C9-2)
+		const assignment = assignmentRefusal(trimmedInput);
+		if (assignment !== null) return refusedResult(assignment);
+
+		// Une ligne qui définit est LUE, rien n'est rangé : « ceci définit f », et l'outil
+		// range dans sa mémoire (PR C2, ADR 0048)
+		const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context);
+		if (reading?.reads === 'refusal') return refusedResult(reading.message);
+		if (reading?.reads === 'definition') return definitionResult(reading.line);
+		// `u(0) = 3` d'une récurrence : son premier terme, que l'outil pose (PR C5)
+		if (reading?.reads === 'first-term') {
+			return {
+				success: true,
+				output: `${reading.name}(${reading.index}) = ${reading.term}`,
+				firstTerm: { name: reading.name, index: reading.index, term: reading.term }
+			};
 		}
 
-		// Check for function definition syntax: "f(x) := x^2" or "f(x) <- x^2"
-		// Also handles multi-parameter: "f(x, y) := x + y"
-		const funcDefMatch = trimmedInput.match(
-			/^([a-zA-Z_][a-zA-Z0-9_]*)\s*\(\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*)\s*\)\s*(:=|<-)\s*(.+)$/
-		);
-		if (funcDefMatch) {
-			return this.defineFunction(`${funcDefMatch[1]}(${funcDefMatch[2]}) = ${funcDefMatch[4]}`);
-		}
-
-		// Avec un contexte de calcul, une ligne qui définit est LUE, rien n'est rangé :
-		// « ceci définit f », et l'outil range dans sa mémoire (PR C2, ADR 0048)
-		if (this.context !== null) {
-			const reading = readDefinitionLine(withCallNotation(trimmedInput), this.context);
-			if (reading?.reads === 'refusal') return refusedResult(reading.message);
-			if (reading?.reads === 'definition') return definitionResult(reading.line);
-			// `u(0) = 3` d'une récurrence : son premier terme, que l'outil pose (PR C5)
-			if (reading?.reads === 'first-term') {
-				return {
-					success: true,
-					output: `${reading.name}(${reading.index}) = ${reading.term}`,
-					firstTerm: { name: reading.name, index: reading.index, term: reading.term }
-				};
-			}
-		}
-
-		// Les suites : `u(n+1) = …`, son premier terme `u(0) = 3`, l'écriture du cours
-		// `u_n = …` (registre-reference, famille suites, 2026-12-01)
-		const sequence = this.executeSequenceLine(trimmedInput);
-		if (sequence !== null) return sequence;
-
-		// `f(x) = 2x+3` définit f, comme dans l'Atelier (registre-reference, 2026-11-30) ;
-		// `f(2) = 4` et `sin(x) = 2` restent des tests d'égalité
-		const definition = this.typedDefinition(withCallNotation(trimmedInput));
-		if (definition !== null) return this.defineTypedFunction(definition);
+		// Les suites mal écrites : `u(n) = u(n-1)+2`, `f_n = 3` quand f est une fonction
+		const sequence = this.sequenceLineRefusal(trimmedInput);
+		if (sequence !== null) return refusedResult(sequence);
 
 		// Handle equality/equivalence syntax: expr1 = expr2
 		// Matches = not preceded by <, >, !, :, = and not followed by =, >
@@ -950,15 +898,6 @@ export class WebReplEngine {
 
 		// Handle regular expression
 		return withExpressionAnswer(this.executeExpression(trimmedInput));
-	}
-
-	/**
-	 * Get the current evaluation state.
-	 *
-	 * @returns Current evaluation state with bindings and mode
-	 */
-	getEvalState(): EvalState {
-		return this.evalState;
 	}
 
 	/**
@@ -978,59 +917,6 @@ export class WebReplEngine {
 		}));
 	}
 
-	/**
-	 * Get all user-defined functions for display in UI components.
-	 *
-	 * Returns function information including name, parameters, expression,
-	 * and optional derivative/inverse expressions as custom syntax strings.
-	 *
-	 * @returns Array of function information objects
-	 *
-	 * @example
-	 * ```typescript
-	 * const engine = new WebReplEngine();
-	 * engine.execute('.def f(x) = x^2');
-	 * engine.execute('.def-deriv f 2*x');
-	 *
-	 * const functions = engine.getFunctions();
-	 * // [{ name: 'f', parameters: ['x'], expression: 'x^2', derivative: '2*x' }]
-	 * ```
-	 */
-	getFunctions(): WebFunctionInfo[] {
-		const functionNames = getFunctionNames(this.evalState);
-		return functionNames.map((name) => {
-			const def = getFunction(this.evalState, name);
-			if (!def) {
-				// Should not happen, but handle gracefully
-				return {
-					name,
-					parameters: [],
-					expression: ''
-				};
-			}
-
-			return {
-				name,
-				parameters: def.parameters,
-				expression: toCustom(def.expression),
-				derivative: def.derivative ? toCustom(def.derivative) : undefined,
-				inverse: def.inverse ? toCustom(def.inverse) : undefined
-			};
-		});
-	}
-
-	/**
-	 * Get the current evaluation state.
-	 *
-	 * Provides direct access to the internal state for advanced use cases.
-	 * Use getFunctions() for a safer, formatted view of function definitions.
-	 *
-	 * @returns Current evaluation state with bindings, functions, and mode
-	 */
-	getState(): EvalState {
-		return this.evalState;
-	}
-
 	// ===========================================================================
 	// Private Execution Handlers
 	// ===========================================================================
@@ -1044,25 +930,7 @@ export class WebReplEngine {
 		const args = parts.slice(1).join(' ').trim();
 
 		// Le mode, réglage du contexte : le registre le lit et le dit (PR C9a)
-		if (this.context !== null && MODE_COMMANDS.has(cmdName)) {
-			return this.executeModeCommand(cmdName, args);
-		}
-
-		// Evaluation mode shortcuts: .exact and .decimal
-		if (cmdName === 'exact') {
-			this.evalState.mode = 'exact';
-			return {
-				success: true,
-				output: 'Mode: exact'
-			};
-		}
-		if (cmdName === 'decimal') {
-			this.evalState.mode = 'decimal';
-			return {
-				success: true,
-				output: 'Mode: decimal'
-			};
-		}
+		if (MODE_COMMANDS.has(cmdName)) return this.executeModeCommand(cmdName, args);
 
 		// Handle .convert command
 		if (cmdName === 'convert') {
@@ -1072,10 +940,7 @@ export class WebReplEngine {
 		// `.stats L`, `.linreg L : M` : les listes de l'appelant, lues dans le contexte et
 		// appariées ligne par ligne (PR C7a)
 		if (cmdName === 'stats' || cmdName === 'linreg') {
-			const series =
-				this.context === null
-					? { ok: true as const, text: args, note: null }
-					: seriesWithLists(args, this.context, cmdName);
+			const series = seriesWithLists(args, this.context, cmdName);
 			if (!series.ok) return refusedResult(series.message);
 			// Ce qui a une valeur compte (`.stats a ; 3`, `en x = a`) — PR C8a
 			// Une fraction garde son écriture exacte : `.linreg` et `.stats` (PR C8a bis)
@@ -1115,10 +980,8 @@ export class WebReplEngine {
 
 		// Ce que l'Atelier refuse, dit ici pour tous (PR C9a, C9-N5) : `.latex` et `.texte`
 		// sans expression n'ont rien à écrire ; `.équivalent` compare DEUX expressions
-		if (this.context !== null) {
-			const refusal = unreadCommandRefusal(command.name, args);
-			if (refusal !== null) return refusedResult(refusal);
-		}
+		const refusal = unreadCommandRefusal(command.name, args);
+		if (refusal !== null) return refusedResult(refusal);
 
 		// `.eval u en n=3` d'une récurrence : son terme, `u(3)` (Q-C5-2)
 		const term =
@@ -1127,16 +990,8 @@ export class WebReplEngine {
 				: null;
 		if (term !== null) return this.executeUnderHypotheses(term);
 
-		// Une récurrence ne se lit dans aucune commande de calcul : ses termes s'itèrent.
-		// Avec un contexte, c'est la lecture de l'argument qui le dit (`withContextArgument`)
-		const recurrence = this.context === null ? this.recurrenceCitedBy(command.name, args) : null;
-		if (recurrence !== null) return refusedResult(recurrenceInCommandMessage(recurrence));
-
 		// Les noms de l'appelant, remplacés dans l'argument d'après le contexte (PR C4)
-		const read =
-			this.context === null || this.argumentRead
-				? null
-				: withContextArgument(command.name, args, this.context);
+		const read = this.argumentRead ? null : withContextArgument(command.name, args, this.context);
 		if (read?.reads === 'refusal') {
 			return {
 				success: false,
@@ -1148,7 +1003,7 @@ export class WebReplEngine {
 		if (read?.reads === 'answer') return { success: true, output: read.text };
 		// `.reciprocal f [sur I]` d'une fonction de l'appelant : sa réciproque, avec son
 		// ensemble, calculée par l'appelant ; l'outil pose la carte `f⁻¹` (PR C6b)
-		if (command.name === 'reciprocal' && this.context !== null) {
+		if (command.name === 'reciprocal') {
 			const named = reciprocalOfCallerFunction(args, this.context);
 			if (named?.ok === false) {
 				return { success: false, output: named.refusal.message, error: named.refusal };
@@ -1272,111 +1127,17 @@ export class WebReplEngine {
 	}
 
 	/**
-	 * Execute inline variable assignment: "x := 5" or "x <- 5"
-	 * Parses the value and stores it in evalState.bindings.
+	 * Le refus d'une ligne de suite mal écrite, ou `null` : `u(n) = u(n-1)+2`
+	 * (une relation se tape au rang suivant), `u(n+2) = …` (ordre 1 seulement),
+	 * `f_n = 3` quand le nom est déjà pris par une fonction ou une valeur. Une ligne qui définit une suite est
+	 * lue plus haut (`readDefinitionLine`).
 	 */
-	private executeInlineAssignment(varName: string, valueExpr: string): ReplExecutionResult {
-		const parseResult = parse(valueExpr, this.parseOptions());
-
-		if (parseResult.errors.length > 0 || !parseResult.ast) {
-			const error = parseResult.errors[0];
-
-			return {
-				success: false,
-				output: error?.message || 'Failed to parse expression',
-				error: {
-					code: error?.code || 'PARSE_ERROR',
-					message: error?.message || 'Failed to parse expression',
-					position: error?.position
-				}
-			};
-		}
-
-		// Store the binding
-		setBinding(this.evalState, varName, parseResult.ast);
-		this.lastAst = parseResult.ast;
-
-		// Format output
-		const valueStr = toCustom(parseResult.ast);
-		const output = `${varName} = ${valueStr}`;
-
-		return {
-			success: true,
-			output,
-			ast: parseResult.ast
-		};
-	}
-
-	/**
-	 * Une ligne de suite, ou `null` : `u(n+1) = … [avec u(0) = 3]` définit une
-	 * récurrence, `u(0) = 3` tapé seul pose son premier terme, `u(n) = u(n-1)+2`
-	 * est refusée. `u_n`, `u_{n+1}` en tête de ligne s'écrivent d'abord en appels.
-	 */
-	private executeSequenceLine(line: string): ReplExecutionResult | null {
-		// `f_n = 3` avec f une fonction de x, `a_n = 3` avec `a := 2` : le nom est pris
+	private sequenceLineRefusal(line: string): string | null {
 		const course = courseNotationName(line);
 		const taken = course === null ? null : sequenceNameRefusal(this.evalState, course);
-		if (taken !== null) return refusedResult(taken);
+		if (taken !== null) return taken;
 		const written = withCallNotation(line);
-		const selfCiting = selfCitingExplicitRefusal(written);
-		if (selfCiting !== null) return refusedResult(selfCiting);
-
-		const recurrence = readRecurrenceLine(written, this.evalState, (text, name) =>
-			this.parseNaming(text, name)
-		);
-		if (recurrence !== null) {
-			if (!recurrence.ok) return refusedResult(recurrence.message);
-			const reserved = reservedFunctionName(recurrence.value.name);
-			if (reserved !== null) return refusedResult(reserved);
-			return this.sequenceResult(
-				recurrence.value.name,
-				defineRecurrence(this.evalState, recurrence.value)
-			);
-		}
-
-		const first = firstTermLine(written, this.evalState);
-		if (first === null) return null;
-		const parsed = this.parseNaming(first.termText, first.name);
-		const term = parsed.ok
-			? checkedFirstTerm(this.evalState, first.name, first.index, parsed.value)
-			: parsed;
-		if (!term.ok) return refusedResult(term.message);
-		const set = setFirstTerm(this.evalState, first.name, first.index, term.value);
-		return set === null ? null : this.sequenceResult(first.name, set);
-	}
-
-	/**
-	 * La récurrence citée par l'argument d'une commande de calcul, ou `null`.
-	 * Pas pour une commande d'écriture ni pour `.undef u`, qui la retire ; pour
-	 * `.def u(n) = 2n+1`, seule la formule compte : u redevient explicite.
-	 */
-	private recurrenceCitedBy(command: string, args: string): string | null {
-		if (WRITING_COMMANDS.has(command) || command === 'undef') return null;
-		const formula = command === 'def' ? args.slice(args.indexOf('=') + 1) : args;
-		return citedRecurrence(this.evalState, formula);
-	}
-
-	/** La réponse d'une récurrence définie (ou de son premier terme posé). */
-	private sequenceResult(
-		name: string,
-		sequence: Parameters<typeof recurrenceAnswer>[1]
-	): ReplExecutionResult {
-		const shown = recurrenceAnswer(name, sequence);
-		this.lastAst = shown.ast;
-		return { success: true, output: shown.output, ast: shown.ast, answer: shown.answer };
-	}
-
-	/** Lire un texte où la lettre `name` est une suite : `a(n)` y est un appel, pas a·n. */
-	private parseNaming(text: string, name: string): SequenceRead<MathNode> {
-		const evalState = {
-			...this.evalState,
-			functionNames: new Set([...this.evalState.functionNames, name])
-		};
-		const read = parse(text, { evalState });
-		if (read.ast === undefined || read.errors.length > 0) {
-			return { ok: false, message: read.errors[0]?.message ?? 'Failed to parse expression' };
-		}
-		return { ok: true, value: read.ast };
+		return selfCitingExplicitRefusal(written) ?? orderOneRefusal(written, this.evalState);
 	}
 
 	/**
@@ -1386,63 +1147,6 @@ export class WebReplEngine {
 	 */
 	private withSequenceTerms(ast: MathNode, typed: string): TermsRead {
 		return withRecurrenceTerms(rankedTermsAsCalls(ast, this.evalState), this.evalState, typed);
-	}
-
-	/**
-	 * La ligne `f(x) = …` qui DÉFINIT une fonction, écrite pour `.def` — ou
-	 * `null` : ce n'est pas une définition.
-	 *
-	 * La forme de l'Atelier (`DEFINITION`, `atelier/calcul.ts`) : un nom d'une
-	 * lettre, indice possible (`u_1`), des paramètres d'une lettre. Un nom de
-	 * plusieurs lettres (`sin(x) = 2`) reste un test, et se définit par `.def`.
-	 * Un paramètre qui a une valeur dans la session (`a := 2`, `f(a) = 4`) fait
-	 * de la ligne un test : f(2) vaut-il 4 ?
-	 */
-	private typedDefinition(line: string): string | null {
-		const match = TYPED_DEFINITION.exec(line);
-		if (match === null) return null;
-		const [, name, typedParameters, body] = match;
-		const parameters = typedParameters.split(',').map((p) => p.trim());
-		if (parameters.some((parameter) => this.evalState.bindings.has(parameter))) return null;
-		return `${name}(${parameters.join(', ')}) = ${body}`;
-	}
-
-	/**
-	 * `f(x) = 0` tapée quand f existe : f est toujours remplacée (décision de
-	 * David, 2026-12-01), et la réponse le dit (`redefinitionNote`, la phrase
-	 * de l'Atelier aussi).
-	 */
-	private defineTypedFunction(definition: string): ReplExecutionResult {
-		const name = definition.slice(0, definition.indexOf('('));
-		const before = this.evalState.functions[name];
-		const result = this.defineFunction(definition);
-		const after = this.evalState.functions[name];
-		if (!result.success || before === undefined || after === undefined) return result;
-		const note = redefinitionNote(name, before, after);
-		if (note === null) return result;
-		return { ...result, note: result.note === undefined ? note : `${result.note} ${note}` };
-	}
-
-	/** Définir une fonction par la commande `.def` : une seule écriture pour `f(x) = …`, `:=` et `.def`. */
-	private defineFunction(definition: string): ReplExecutionResult {
-		const command = this.registry.get('def');
-		if (!command) {
-			return {
-				success: false,
-				output: 'Unknown command: def',
-				error: { code: 'UNKNOWN_COMMAND', message: 'Unknown command: def' }
-			};
-		}
-		const result = command.execute({
-			ast: undefined,
-			input: definition,
-			format: 'latex',
-			options: {},
-			isRepl: true,
-			evalState: this.evalState
-		});
-		if (result.success && result.ast !== undefined) this.lastAst = result.ast;
-		return this.commandResultToReplResult(result);
 	}
 
 	/**
@@ -1647,14 +1351,13 @@ export class WebReplEngine {
 
 	/**
 	 * L'arbre d'une ligne de calcul, lu avec le contexte de l'appelant
-	 * (`withContextCalls`, PR C3) ; tel quel sans contexte (le sac, jusqu'à C9).
+	 * (`withContextCalls`, PR C3).
 	 */
 	private inContext(
 		ast: MathNode
 	):
 		| { readonly ok: true; readonly ast: MathNode; readonly awaited: readonly string[] }
 		| { readonly ok: false; readonly result: ReplExecutionResult } {
-		if (this.context === null) return { ok: true, ast, awaited: [] };
 		const called = withContextCalls(ast, this.context);
 		if (called.reads === 'refusal') {
 			return {
@@ -1732,14 +1435,6 @@ export class WebReplEngine {
 		// (`f(2)` → `2a`), l'appel à lettre libre (`f(x+1)`), `f` seule — remplacés ici (PR C3)
 		const called = this.inContext(ast);
 		if (!called.ok) return called.result;
-
-		// Check if input is a single variable name that matches a defined function
-		if (this.context === null && isVariable(ast)) {
-			const funcDef = this.evalState.functions[ast.name];
-			if (funcDef) {
-				return this.createFunctionInfoResult(ast.name, funcDef);
-			}
-		}
 
 		// `u_5`, `2u_3`, `u(5)` d'une récurrence : les termes des suites de la session
 		const terms = this.withSequenceTerms(called.ast, input);
@@ -2138,45 +1833,6 @@ export class WebReplEngine {
 		}
 	}
 
-	/**
-	 * Create display result for a function lookup.
-	 * When user types just a function name, show its definition.
-	 */
-	private createFunctionInfoResult(
-		funcName: string,
-		funcDef: {
-			parameters: readonly string[];
-			expression: MathNode;
-			derivative?: MathNode;
-			inverse?: MathNode;
-		}
-	): ReplExecutionResult {
-		const paramsStr = funcDef.parameters.join(', ');
-		const bodyStr = toCustom(funcDef.expression);
-		const signature = `${funcName}(${paramsStr})`;
-
-		// Build output lines
-		const lines: string[] = [`Fonction: ${signature} = ${bodyStr}`];
-
-		if (funcDef.derivative) {
-			const derivStr = toCustom(funcDef.derivative);
-			lines.push(`Derivee: ${funcName}'(${paramsStr}) = ${derivStr}`);
-		}
-
-		if (funcDef.inverse) {
-			const invStr = toCustom(funcDef.inverse);
-			lines.push(`Inverse: ${funcName}^{-1}(${paramsStr}) = ${invStr}`);
-		}
-
-		const output = lines.join('\n');
-
-		return {
-			success: true,
-			output,
-			ast: funcDef.expression
-		};
-	}
-
 	// ===========================================================================
 	// Helper Methods
 	// ===========================================================================
@@ -2441,45 +2097,22 @@ export class WebReplEngine {
 	 */
 	private seriesItemValue(item: string, exactFraction: boolean): ItemValue {
 		const NAME = /^[A-Za-z](?:_\d+)?$/;
-		// Une affectation rangerait un nom dans le sac, une commande changerait le mode ou
-		// le viderait (`.stats .decimal ; 1`) : ce ne sont pas des valeurs (revue de C8a)
+		// Une définition, une affectation, une commande (`.stats .decimal ; 1`) ne sont pas
+		// des valeurs (revue de C8a)
 		if (item.includes('<-') || item.includes('=') || item.startsWith('.')) {
 			return { valued: false, unvalued: false };
 		}
 		// `.stats f ; 3`, `.stats v` : une fonction, une suite — dire quoi écrire
 		if (NAME.test(item)) {
-			const kind =
-				this.context?.names.get(item) ??
-				(this.evalState.recurrences.has(item)
-					? 'sequence'
-					: getFunction(this.evalState, item) === undefined
-						? undefined
-						: getFunction(this.evalState, item)?.parameters[0] === 'n'
-							? 'sequence'
-							: 'function');
+			const kind = this.kindOfName(item);
 			const hint = kind === undefined ? undefined : SERIES_NAME_HINTS[kind];
 			if (hint !== undefined) return { valued: false, unvalued: true, refusal: hint(item) };
 		}
-		const kept = {
-			lastAst: this.lastAst,
-			lastQuantity: this.lastQuantity,
-			lastWritten: this.lastWritten,
-			contextCalls: this.contextCalls,
-			fullPrecision: this.fullPrecision
-		};
-		const mode = this.evalState.mode;
-		let result: ReplExecutionResult;
-		try {
-			this.fullPrecision = true;
-			result = this.executeUnderHypotheses(item);
-		} finally {
-			Object.assign(this, kept);
-			this.evalState.mode = mode;
-		}
+		const result = this.quietLine(item);
 		const decimal = result.success ? (result.fullDecimal ?? result.decimal) : undefined;
 		// Aucune écriture décimale : des lettres. Un nom seul, libre : la phrase qui le dit
 		if (decimal === undefined) {
-			const list = this.context?.lists?.().has(item) === true;
+			const list = this.context.lists?.().has(item) === true;
 			return { valued: false, unvalued: NAME.test(item) && !list && result.success };
 		}
 		// Une fraction garde son écriture exacte : `.linreg` calcule en fractions
@@ -2545,14 +2178,14 @@ export class WebReplEngine {
 		// décimale) : la refuser plutôt que la calculer de travers (revue)
 		const owned = pieces
 			.map((piece) => lawMomentOf(piece)?.letter)
-			.find((letter) => letter !== undefined && this.context?.names.has(letter) === true);
+			.find((letter) => letter !== undefined && this.context.names.has(letter) === true);
 		if (owned !== undefined) {
 			if (pieces.length === 1) return null;
 			return refusedResult(
 				`${owned} est une de tes fonctions : écris ${owned}(…) sur sa propre ligne`
 			);
 		}
-		const outcome = lawQueries((variable) => this.context?.lawOf?.(variable), line);
+		const outcome = lawQueries((variable) => this.context.lawOf?.(variable), line);
 		return outcome.ok
 			? {
 					success: true,
@@ -2562,30 +2195,21 @@ export class WebReplEngine {
 			: refusedResult(outcome.message);
 	}
 
-	/** Le genre d'un nom : d'après le contexte, sinon d'après le sac (sans contexte). */
+	/** Le genre d'un nom, d'après le contexte. */
 	private kindOfName(name: string): KnownKind | undefined {
-		if (this.context !== null) return this.context.names.get(name);
-		if (this.evalState.recurrences.has(name)) return 'sequence';
-		const own = getFunction(this.evalState, name);
-		if (own !== undefined) return own.parameters[0] === 'n' ? 'sequence' : 'function';
-		return this.evalState.bindings.has(name) ? 'value' : undefined;
+		return this.context.names.get(name);
 	}
 
 	/** Le premier rang d'une suite : sa récurrence, le réglage de sa carte, sinon 0. */
 	private firstRankOf(name: string): number {
 		return (
-			this.context?.recurrences?.get(name)?.firstIndex ??
-			this.context?.firstRanks?.get(name) ??
-			this.evalState.recurrences.get(name)?.firstIndex ??
-			this.evalState.firstRanks?.get(name) ??
-			0
+			this.context.recurrences?.get(name)?.firstIndex ?? this.context.firstRanks?.get(name) ?? 0
 		);
 	}
 
 	/** Pourquoi un objet prêt à lire ne se calcule pas encore (en attente, en erreur). */
 	private notReadyMessage(name: string): string | null {
 		const context = this.context;
-		if (context === null) return this.evalState.recurrences.get(name)?.waiting ?? null;
 		const refused = context.refused?.get(name);
 		if (refused !== undefined) return refused;
 		const awaited = context.pending?.awaited.get(name);
@@ -2598,21 +2222,15 @@ export class WebReplEngine {
 	 * rien laisser derrière (dernière expression, mode).
 	 */
 	private quietLine(line: string): ReplExecutionResult {
-		const kept = {
-			lastAst: this.lastAst,
-			lastQuantity: this.lastQuantity,
-			lastWritten: this.lastWritten,
-			contextCalls: this.contextCalls,
-			fullPrecision: this.fullPrecision
-		};
-		const mode = this.evalState.mode;
+		const contextCalls = this.contextCalls;
 		try {
-			// La valeur sans arrondi (`fullDecimal`) pour les lignes rangées
-			this.fullPrecision = true;
-			return withFrenchErrors(this.executeUnderHypotheses(line));
+			// Le même contexte, la valeur sans arrondi (`fullDecimal`) pour les lignes rangées ;
+			// `withContext` remet ensuite la ligne en cours telle quelle (PR C9b)
+			return this.withContext({ ...this.context, fullPrecision: true }, () =>
+				withFrenchErrors(this.executeUnderHypotheses(line))
+			);
 		} finally {
-			Object.assign(this, kept);
-			this.evalState.mode = mode;
+			this.contextCalls = contextCalls;
 		}
 	}
 
@@ -2650,7 +2268,7 @@ export class WebReplEngine {
 	 * une valeur (Q-C8c-4) ; sans pas, 1 (Q-C8c-2).
 	 */
 	private executeTabulate(args: string): ReplExecutionResult {
-		const taken = this.context === null ? [] : [...this.context.names.keys()];
+		const taken = [...this.context.names.keys()];
 		// La lecture de la ligne écrit `π` en `\pi ` (avec une espace) : le remettre
 		// (`\pi /4`), sans confondre cette espace avec celle d'avant `pas`
 		const typed = args.replace(/\\pi\s+(?=[/*^)+-])/g, 'π').replaceAll('\\pi', 'π');
@@ -2683,13 +2301,12 @@ export class WebReplEngine {
 			argument.from === null || argument.to === null
 				? sequence
 					? sequenceDefaults(firstRank)
-					: tabulationDefaults(this.context?.sets?.get(base)?.domain)
+					: tabulationDefaults(this.context.sets?.get(base)?.domain)
 				: { from: argument.from, to: argument.to, step: argument.step ?? '1' };
 
 		const values: number[] = [];
 		for (const text of [bounds.from, bounds.to, bounds.step]) {
-			// Une définition, une affectation, une commande ne sont pas des bornes : lues
-			// comme une ligne, elles laisseraient un objet dans le sac (revue de C8c)
+			// Une définition, une affectation, une commande ne sont pas des bornes (revue de C8c)
 			if (/=|<-/.test(text) || text.startsWith('.')) return refusedResult(boundRefusal(text));
 			const cell = this.tabulationCell(this.quietLine(text));
 			if (cell === null) return refusedResult(boundRefusal(text));
@@ -2709,7 +2326,7 @@ export class WebReplEngine {
 			return { success: false, output: message, error: { code: 'TOO_MANY_ROWS', message } };
 		}
 
-		const letter = sequence ? 'n' : (this.context?.letters?.get(base) ?? 'x');
+		const letter = sequence ? 'n' : (this.context.letters?.get(base) ?? 'x');
 		const shown = tabulatedName(argument.name);
 		const rows: TabulationRow[] = [];
 		const lines: string[] = [];

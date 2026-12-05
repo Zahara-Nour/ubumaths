@@ -6,13 +6,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 
+/** La dernière ligne, les autres passées avant sur la mémoire des objets (PR C9b). */
 function run(...inputs: string[]) {
-	const engine = new WebReplEngine();
-	let last = engine.execute(inputs[0]);
-	for (const input of inputs.slice(1)) last = engine.execute(input);
-	return last;
+	return consoleSession(...inputs.slice(0, -1)).run(inputs[inputs.length - 1]);
 }
 
 describe('et, ou, non', () => {
@@ -40,8 +38,8 @@ describe('et, ou, non', () => {
 	});
 
 	it('avec une variable liée', () => {
-		expect(run('x := 3', 'x > 1 && x < 5').output).toBe('true');
-		expect(run('x := 3', 'x > 4 or x < 2').output).toBe('false');
+		expect(run('a = 3', 'a > 1 && a < 5').output).toBe('true');
+		expect(run('a = 3', 'a > 4 or a < 2').output).toBe('false');
 	});
 
 	it('la factorielle n’est pas un « non »', () => {
@@ -93,13 +91,10 @@ describe('ce qui ne devient pas un opérateur logique', () => {
 		expect(run('n! !').output).toMatch(/factorielle/i);
 	});
 
-	it.each([
-		['et := 3', 'et + 1'],
-		['ou := 3', 'ou*2'],
-		['x := 1', 'or+1'],
-		['x := 1', '\\text{et}']
-	])('un mot collé ou dans \\text : %s puis %s', (first, input) => {
-		expect(run(first, input).output).not.toMatch(/Unknown command|lor|land|lnot/);
+	// Avant C9b, `et := 3` posait d'abord la lettre dans le sac : le nom à plusieurs lettres
+	// se lit lettre par lettre de toute façon (e·t)
+	it.each(['et + 1', 'ou*2', 'or+1', '\\text{et}'])('un mot collé ou dans \\text : %s', (input) => {
+		expect(run(input).output).not.toMatch(/Unknown command|lor|land|lnot/);
 	});
 
 	it('==== n’est pas réécrit', () => {
@@ -121,12 +116,8 @@ describe('le message d’une comparaison non évaluable dit la vraie cause', () 
 // 2ᵉ revue : une variable nommée `non`/`not` en tête devenait un « non » ; le message
 // parlait d'une comparaison absente
 describe('sans comparaison, aucun mot logique', () => {
-	it.each([
-		['non := 2', 'non + 1'],
-		['not := 2', 'not + 1'],
-		['non := 2', '(non + 1)']
-	])('%s puis %s : une variable', (first, input) => {
-		expect(run(first, input).output).not.toMatch(/« non »|lnot/);
+	it.each(['non + 1', 'not + 1', '(non + 1)'])('%s : une variable', (input) => {
+		expect(run(input).output).not.toMatch(/« non »|lnot/);
 	});
 
 	it('!5 seul : le message ne parle pas de comparaison', () => {
@@ -137,8 +128,8 @@ describe('sans comparaison, aucun mot logique', () => {
 // 3ᵉ revue : une variable `non` dans une comparaison
 describe('une variable « non » dans une comparaison', () => {
 	// Lue comme avant (un nom à plusieurs lettres : n·o·n), jamais comme un « non »
-	it.each(['non > 1', 'non + 1 > 2', '(non + 1) > 2'])('non := 2 puis %s', (input) => {
-		const output = run('non := 2', input).output;
+	it.each(['non > 1', 'non + 1 > 2', '(non + 1) > 2'])('%s', (input) => {
+		const output = run(input).output;
 
 		expect(output).toContain('variables: n, o');
 		expect(output).not.toMatch(/« non »|lnot/);

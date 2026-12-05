@@ -9,15 +9,14 @@
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 
 function exact(input: string) {
 	return new WebReplEngine().execute(input);
 }
 
 function decimal(input: string) {
-	const engine = new WebReplEngine();
-	engine.execute('.mode decimal');
-	return engine.execute(input);
+	return consoleSession('.mode décimal').run(input);
 }
 
 describe('au-delà de 1 000 caractères : l’écriture gardée, la valeur approchée à côté', () => {
@@ -75,10 +74,9 @@ describe('en deçà : rien ne change', () => {
 // `u(100000)` figeait la page (la suite de limite e, cas de lycée)
 describe('une fonction de l’utilisateur passe par le même garde-fou', () => {
 	it('u(n) = (1+1/n)^n : u(100000) en moins d’une seconde', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.def u(n) = (1+1/n)^n');
+		const { run } = consoleSession('u(n) = (1+1/n)^n');
 		const start = performance.now();
-		const line = engine.execute('u(100000)');
+		const line = run('u(100000)');
 
 		expect(performance.now() - start).toBeLessThan(1000);
 		expect(line.exactTooLong).toBeGreaterThan(1000);
@@ -86,10 +84,9 @@ describe('une fonction de l’utilisateur passe par le même garde-fou', () => {
 	});
 
 	it('une fonction à valeur booléenne reste vraie ou fausse', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.def f(x) = x > 2');
+		const { run } = consoleSession('f(x) = x > 2');
 
-		expect(engine.execute('f(2^5000)').output).toBe('true');
+		expect(run('f(2^5000)').output).toBe('true');
 	});
 });
 

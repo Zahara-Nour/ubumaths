@@ -184,8 +184,9 @@ Expression 2: 5x
 terminal ne vit plus ici depuis le 2026-12-02 (registre-reference, étape B : `repl.ts` et
 `startRepl` retirés) : voir `src/lib/math-terminal/` et `docs/systeme/pnpm-math.md`. Il a sa
 mémoire des objets : on y définit en écrivant (`f(x) = 2x+3`, `a = 2`) ; `.let`, `.def`, `.vars`,
-`.fns`, `.unset`, `.undef`, `.clear` y sont refusées, et les bascules `.latex` / `.custom` /
-`.auto` comme `a === b` n'existent plus.
+`.fns`, `.unset`, `.undef`, `.clear` y répondent ce qu'on tape à la place (elles sont retirées du
+registre depuis la PR C9b), et les bascules `.latex` / `.custom` / `.auto` comme `a === b`
+n'existent plus.
 
 ### Couleurs : terminal seulement
 

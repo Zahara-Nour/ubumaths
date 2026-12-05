@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 import type { ReplExecutionResult } from '../types';
 import { parse } from '../../core/pipeline';
 import { computeVariations } from '../../../variations/compute';
@@ -27,12 +27,9 @@ import { compile } from '../../../eval/compile';
 // Outils
 // =============================================================================
 
-/** Les lignes dans un même moteur ; la réponse de la dernière. */
+/** Les lignes enchaînées sur la mémoire des objets (PR C9b) ; la réponse de la dernière. */
 function run(...lines: string[]): ReplExecutionResult {
-	const engine = new WebReplEngine();
-	let result: ReplExecutionResult = { success: false, output: '' };
-	for (const line of lines) result = engine.execute(line);
-	return result;
+	return consoleSession(...lines.slice(0, -1)).run(lines[lines.length - 1]);
 }
 
 /** Le refus d'une ligne : son message. */
@@ -83,8 +80,8 @@ describe('R2 — DerivativeFailureError', () => {
 // =============================================================================
 
 describe('.tangent f en a — tangente exacte', () => {
-	it('f définie par .def : y = -2x, point (1 ; -2), pente -2 exacte', () => {
-		const result = run('.def f(x) = x^2-4x+1', '.tangent f en 1');
+	it('f définie : y = -2x, point (1 ; -2), pente -2 exacte', () => {
+		const result = run('f(x) = x^2-4x+1', '.tangent f en 1');
 		expect(result.success).toBe(true);
 		expect(result.answer).toBe('y = -2 x');
 		expect(result.approached).toBeUndefined();
@@ -395,8 +392,8 @@ describe('.tangent — une lettre libre (revue, point 4)', () => {
 		);
 	});
 
-	it('a posé (a := 3) : la tangente se calcule, y = 6x - 3', () => {
-		expect(run('a := 3', '.tangente a x^2 en 1').answer).toBe('y = 6 x - 3');
+	it('a posé (a = 3) : la tangente se calcule, y = 6x - 3', () => {
+		expect(run('a = 3', '.tangente a x^2 en 1').answer).toBe('y = 6 x - 3');
 	});
 });
 
@@ -527,7 +524,7 @@ describe('.tangent — point exact (V207)', () => {
 	});
 
 	it('un point qui appelle une fonction de la session : développé', () => {
-		const result = run('.def f(x) = x^3', '.tangente x^2 en f(2)');
+		const result = run('f(x) = x^3', '.tangente x^2 en f(2)');
 		expect(result.success).toBe(true);
 		expect(result.answer).toBe('y = 16 x - 64');
 	});

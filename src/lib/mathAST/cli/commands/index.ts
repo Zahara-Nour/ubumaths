@@ -27,18 +27,7 @@ export { EquivCommand } from './equiv.command';
 
 // Evaluation commands
 export { EvalCommand } from './eval.command';
-export { LetCommand } from './let.command';
-export { VarsCommand } from './vars.command';
-export { ClearCommand } from './clear.command';
-export { UnsetCommand } from './unset.command';
 export { ModeCommand } from './mode.command';
-
-// Function commands
-export { DefCommand } from './def.command';
-export { DefDerivCommand } from './def-deriv.command';
-export { InvCommand } from './inv.command';
-export { FnsCommand } from './fns.command';
-export { UndefCommand } from './undef.command';
 
 // Calculus commands
 export { DiffCommand } from './diff.command';
@@ -83,16 +72,7 @@ import { NormalCommand } from './normal.command';
 import { HashCommand } from './hash.command';
 import { EquivCommand } from './equiv.command';
 import { EvalCommand } from './eval.command';
-import { LetCommand } from './let.command';
-import { VarsCommand } from './vars.command';
-import { ClearCommand } from './clear.command';
-import { UnsetCommand } from './unset.command';
 import { ModeCommand } from './mode.command';
-import { DefCommand } from './def.command';
-import { DefDerivCommand } from './def-deriv.command';
-import { InvCommand } from './inv.command';
-import { FnsCommand } from './fns.command';
-import { UndefCommand } from './undef.command';
 import { DiffCommand } from './diff.command';
 import { TaylorCommand } from './taylor.command';
 import { DomainCommand } from './domain.command';
@@ -154,18 +134,7 @@ export function createDefaultRegistry(): CommandRegistry {
 
 	// Evaluation commands
 	registry.register(new EvalCommand());
-	registry.register(new LetCommand());
-	registry.register(new VarsCommand());
-	registry.register(new ClearCommand());
-	registry.register(new UnsetCommand());
 	registry.register(new ModeCommand());
-
-	// Function commands
-	registry.register(new DefCommand());
-	registry.register(new DefDerivCommand());
-	registry.register(new InvCommand());
-	registry.register(new FnsCommand());
-	registry.register(new UndefCommand());
 
 	// Calculus commands
 	registry.register(new DiffCommand());

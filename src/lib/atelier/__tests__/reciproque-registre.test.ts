@@ -9,6 +9,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -80,9 +81,9 @@ interface Rendered {
 }
 
 function registre(line: string, setup: readonly string[] = []): Rendered {
-	const engine = new WebReplEngine();
-	for (const s of setup) engine.execute(resolveCommand(s));
-	const result = engine.execute(resolveCommand(line));
+	const session = consoleSession();
+	for (const s of setup) session.run(resolveCommand(s));
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -168,14 +169,14 @@ describe('.réciproque : la forme de la réponse (phase 0 du 2026-11-30)', () =>
 				'f^{-1}\\left( x \\right) = \\dfrac{x - 3}{2}\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}',
 			texte: 'f⁻¹(x) = (x-3)/2, ℝ → ℝ'
 		};
-		expect(registre('.réciproque f', ['.def f(x) = 2x+3'])).toEqual(attendu);
-		expect(registre('.réciproque f(x)', ['.def f(x) = 2x+3'])).toEqual(attendu);
+		expect(registre('.réciproque f', ['f(x) = 2x+3'])).toEqual(attendu);
+		expect(registre('.réciproque f(x)', ['f(x) = 2x+3'])).toEqual(attendu);
 		expect(atelier('.réciproque f', ['f(x) = 2x+3'])).toEqual(attendu);
 		expect(atelier('.réciproque f(x)', ['f(x) = 2x+3'])).toEqual(attendu);
-		expect(registre('.réciproque g', ['.def g(t) = t^2']).refus).toMatch(
+		expect(registre('.réciproque g', ['g(t) = t^2']).refus).toMatch(
 			/^g n'est pas bijective sur ℝ : g\(-1\) = g\(1\) = 1.*\.réciproque g sur \[0 ; \+∞\[\.$/
 		);
-		expect(registre('.réciproque g sur [0;+∞[', ['.def g(t) = t^2'])).toEqual({
+		expect(registre('.réciproque g sur [0;+∞[', ['g(t) = t^2'])).toEqual({
 			reponse:
 				'g^{-1}\\left( t \\right) = \\sqrt{t}\\text{,}\\quad [0 ; +\\infty[ \\to [0 ; +\\infty[',
 			texte: 'g⁻¹(t) = sqrt(t), [0 ; +∞[ → [0 ; +∞['
@@ -192,7 +193,7 @@ describe('.réciproque : la forme de la réponse (phase 0 du 2026-11-30)', () =>
 			reponse: '\\dfrac{x}{2} - 2\\text{,}\\quad \\mathbb{R} \\to \\mathbb{R}',
 			texte: 'x/2-2, ℝ → ℝ'
 		};
-		expect(registre('.réciproque f(x)+1', ['.def f(x) = 2x+3'])).toEqual(attendu);
+		expect(registre('.réciproque f(x)+1', ['f(x) = 2x+3'])).toEqual(attendu);
 		expect(atelier('.réciproque f(x)+1', ['f(x) = 2x+3'])).toEqual(attendu);
 	});
 
@@ -242,38 +243,19 @@ describe('.réciproque : la forme de la réponse (phase 0 du 2026-11-30)', () =>
 
 describe('.réciproque : ce que le registre lit de sa session', () => {
 	it('les valeurs et les fonctions de la session valent leur définition', () => {
-		expect(registre('.réciproque a*x+1', ['a := 2']).texte).toBe('(x-1)/2, ℝ → ℝ');
-		// La variable n'est pas une valeur : `x := 3` ne fait pas de 2x+3 une constante
-		expect(registre('.réciproque 2x+3', ['x := 3']).texte).toBe('(x-3)/2, ℝ → ℝ');
-		expect(registre('.réciproque 2t+3', ['t := 3']).texte).toBe('(t-3)/2, ℝ → ℝ');
-		expect(registre('.réciproque a*t+1', ['a := 2']).texte).toBe('(t-1)/2, ℝ → ℝ');
-		expect(registre('.réciproque f', ['a := 2', '.def f(x) = a*x+1']).texte).toBe(
-			'f⁻¹(x) = (x-1)/2, ℝ → ℝ'
+		expect(registre('.réciproque a*x+1', ['a = 2']).texte).toBe('(x-1)/2, ℝ → ℝ');
+		// La variable n'est pas une valeur : `t = 3` ne fait pas de 2t+3 une constante (`x`
+		// est réservé : la mémoire ne la pose pas)
+		expect(registre('.réciproque 2t+3', ['t = 3']).texte).toBe('(t-3)/2, ℝ → ℝ');
+		expect(registre('.réciproque a*t+1', ['a = 2']).texte).toBe('(t-1)/2, ℝ → ℝ');
+		// La formule de f⁻¹ garde la lettre a, comme sa carte dans l'Atelier (avant C9b,
+		// le sac la remplaçait : `(x-1)/2`) — `valeur-posee-trois-outils.test.ts`
+		expect(registre('.réciproque f', ['a = 2', 'f(x) = a*x+1']).texte).toBe(
+			'f⁻¹(x) = (x-1)/a, ℝ → ℝ'
 		);
-		expect(registre('.réciproque f', ['.def f(x) = a*x+1'])).toEqual({
+		expect(registre('.réciproque f', ['f(x) = a*x+1'])).toEqual({
 			refus: "Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier."
 		});
-	});
-
-	it('refuse une fonction de la session à plusieurs variables (Q-R7)', () => {
-		const setup = ['.def f(x,y) = x+y'];
-		const refus =
-			"f a deux variables : une réciproque se cherche pour une fonction d'une seule variable.";
-		expect(registre('.réciproque f', setup)).toEqual({ refus });
-		expect(registre('.réciproque f(x)', setup)).toEqual({ refus });
-		expect(registre('.réciproque f sur [0;1]', setup)).toEqual({ refus });
-		expect(registre('.réciproque g', ['.def g(a,b,c) = a+b+c']).refus).toBe(
-			"g a 3 variables : une réciproque se cherche pour une fonction d'une seule variable."
-		);
-		// Une seule variable laissée libre : une expression comme une autre
-		expect(registre('.réciproque f(x,2)', setup).texte).toBe('x-2, ℝ → ℝ');
-	});
-
-	it('ne range aucune réciproque : `inv` n’est pas touchée (Q-R5)', () => {
-		const engine = new WebReplEngine();
-		engine.execute(resolveCommand('.def f(x) = 2x+3'));
-		engine.execute(resolveCommand('.réciproque f'));
-		expect(engine.execute('.inv f').output).toContain('not defined');
 	});
 });
 

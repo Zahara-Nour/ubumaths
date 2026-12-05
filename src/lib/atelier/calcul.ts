@@ -14,6 +14,7 @@ import type { Atelier, Created, Refused } from './atelier.svelte';
 import type { AtelierObject, ObjectKind } from './types';
 import { dependsOnMessage, parametersOf } from './types';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import { assignmentRefusal } from '#lib/mathAST/cli/core/assignment-refusal.ts';
 import type { Provenance } from './parse';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
@@ -978,32 +979,6 @@ function calculate(
 function namesReplaced(session: CalcSession, text: string): string | null {
 	const { memory } = session.atelier;
 	return contextExpression(text, calculationContextOf(memory));
-}
-
-/**
- * `b <- 5`, `a := 2`, `f(x) := x^2` : les affectations du registre, que l'Atelier
- * ne lit pas. Entre parenthèses, seulement des PARAMÈTRES (des noms), comme au
- * registre : `f(2)<-1` est une comparaison (revue de C1).
- */
-const ENGINE_ASSIGNMENT =
-	/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*(\(\s*[A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*\s*\))?\s*(:=|<-)\s*(.+)$/s;
-
-/**
- * Le refus d'une affectation écrite `:=` ou `<-` (V166, tranché par David le
- * 2026-12-02) : une seule écriture définit, `b = 5`. Le registre la rangeait dans
- * son sac sans créer de carte, et `b + 1` répondait 6 un moment (valeur fantôme).
- * `b<-5` peut aussi être une comparaison collée : la phrase dit les deux.
- */
-function engineAssignmentRefusal(input: string): string | null {
-	const match = ENGINE_ASSIGNMENT.exec(input);
-	if (match === null) return null;
-	const [, name, parameters = '', sign, typedValue] = match;
-	const value = typedValue.trim();
-	const head = `${name}${parameters.replace(/\s+/g, '')}`;
-	const define = `Pour définir « ${name} », écris ${head} = ${value}.`;
-	return sign === '<-'
-		? `${define} Pour comparer, laisse une espace : ${head} < -${value}.`
-		: define;
 }
 
 /** Exécuter une commande, après l'avoir traduite vers ce que comprend le moteur. */
@@ -2686,7 +2661,7 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 
 	// `b <- 5`, `a := 2` : l'Atelier définit par « = » seulement (V166)
 	if (!input.startsWith('.')) {
-		const assignment = engineAssignmentRefusal(input);
+		const assignment = assignmentRefusal(input);
 		if (assignment !== null) return { kind: 'refus', message: assignment };
 	}
 

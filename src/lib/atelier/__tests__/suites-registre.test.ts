@@ -8,6 +8,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput, type CalcResult } from '../calcul';
@@ -25,12 +26,12 @@ interface Read {
 
 /** La réponse du registre à la ligne, après les lignes de mise en place. */
 function registre(line: string, setup: readonly string[] = []): Read {
-	const engine = new WebReplEngine();
+	const session = consoleSession();
 	for (const s of setup) {
-		const defined = engine.executeTyped(resolveCommand(s));
+		const defined = session.runTyped(resolveCommand(s));
 		if (!defined.success) throw new Error(`mise en place refusée : ${s} — ${defined.output}`);
 	}
-	const result = engine.executeTyped(resolveCommand(line));
+	const result = session.runTyped(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return result.answer === undefined ? {} : { reponse: result.answer };
 }
@@ -45,6 +46,29 @@ function atelier(line: string, setup: readonly string[] = []): AtelierRead {
 	const session = { atelier: new Atelier(), engine: new WebReplEngine() };
 	for (const s of setup) runInput(session, s);
 	return { atelier: session.atelier, result: runInput(session, line) };
+}
+
+/** Le refus de l'Atelier à la ligne, écrit comme celui du registre. */
+function atelierRefus(line: string, setup: readonly string[] = []): Read {
+	const { result } = atelier(line, setup);
+	if (result.kind !== 'refus') throw new Error(`l'Atelier ne refuse pas ${line} : ${result.kind}`);
+	return { refus: result.message };
+}
+
+/** L'état de l'objet rangé par la ligne, dans une console sur la mémoire des objets (PR C9b). */
+function statusOf(line: string, setup: readonly string[] = [], name = 'u'): string | undefined {
+	const session = consoleSession(...setup);
+	session.runTyped(resolveCommand(line));
+	return session.memory.get(name)?.status;
+}
+
+/** L'état du même objet dans l'Atelier. */
+function atelierStatusOf(
+	line: string,
+	setup: readonly string[] = [],
+	name = 'u'
+): string | undefined {
+	return atelier(line, setup).atelier.get(name)?.status;
 }
 
 function latexOf(read: AtelierRead): string | undefined {
@@ -69,10 +93,8 @@ const DOUBLING = ['u(n+1) = 2u(n)', 'u(0) = 3'];
 // =============================================================================
 
 describe('`u(n+1) = …` définit une récurrence au registre (N1)', () => {
-	it('la ligne est acceptée et répond la relation', () => {
-		const read = registre('u(n+1) = 0,5u(n)+3');
-		expect(read.refus).toBeUndefined();
-		expect(read.reponse).toContain('u\\left( n + 1 \\right) =');
+	it('la ligne est acceptée', () => {
+		expect(registre('u(n+1) = 0,5u(n)+3').refus).toBeUndefined();
 	});
 
 	it.each([
@@ -137,8 +159,9 @@ describe('l’écriture du cours `u_n = …` définit (question 2)', () => {
 		expect(registre('u_3', ['u_{n+1} = 2u_n avec u_0 = 3'])).toEqual({ reponse: '24' });
 	});
 
-	it('`u_5 = 11` reste un test : seul `u_n = …` définit', () => {
-		expect(registre('u_5 = 11', EXPLICIT)).toEqual({ reponse: '\\text{vrai}' });
+	// Avant C9b, le sac en faisait un test ; la mémoire des objets refuse le nom, comme l'Atelier
+	it('`u_5 = 11` : u_5 désigne un terme, le nom est refusé comme dans l’Atelier', () => {
+		expect(registre('u_5 = 11', EXPLICIT)).toEqual(atelierRefus('u_5 = 11', EXPLICIT));
 	});
 });
 
@@ -196,15 +219,13 @@ describe('une récurrence dans une commande est refusée (E1)', () => {
 		['.limite u en +∞'],
 		['.dériver u'],
 		['.simplifier u_{n+1}-u_n']
-	])('%s', (line) => {
-		expect(registre(line, DOUBLING).refus).toBe(
-			"« u » est une suite récurrente : les commandes ne s'en servent pas. Ses termes se calculent un par un, comme u(5)."
-		);
+	])('%s : le refus de l’Atelier', (line) => {
+		expect(registre(line, DOUBLING)).toEqual(atelierRefus(line, DOUBLING));
 	});
 });
 
 describe('ce que le registre ne sait pas définir (E2)', () => {
-	it.each([['u(n+2) = u(n+1)+u(n)'], ['u_{n+2} = u_{n+1}+u_n'], ['u(n) = u(n-1)+2']])(
+	it.each([['u(n+2) = u(n+1)+u(n)'], ['u_{n+2} = u_{n+1}+u_n']])(
 		'%s : refus qui montre la forme lue',
 		(line) => {
 			const read = registre(line);
@@ -213,9 +234,13 @@ describe('ce que le registre ne sait pas définir (E2)', () => {
 		}
 	);
 
-	it('une relation incomplète ne définit rien', () => {
-		expect(registre('u(n+1) = 2u(n)+').refus).toBeDefined();
-	});
+	// Avant C9b, le sac refusait ces lignes ; la mémoire des objets les range comme l'Atelier
+	it.each([['u(n) = u(n-1)+2'], ['u(n+1) = 2u(n)+'], ["u(n+1) = u'(n)+1"]])(
+		'%s : rangée comme dans l’Atelier',
+		(line) => {
+			expect(statusOf(line)).toEqual(atelierStatusOf(line));
+		}
+	);
 });
 
 // =============================================================================
@@ -289,9 +314,9 @@ describe('dans l’Atelier, les commandes lisent `u_n` (N3, question 5)', () => 
 
 /** Les réponses du registre à chaque ligne, dans une même session ; un refus ne l'arrête pas. */
 function registreSuite(lines: readonly string[]): Read[] {
-	const engine = new WebReplEngine();
+	const session = consoleSession();
 	return lines.map((line) => {
-		const result = engine.executeTyped(resolveCommand(line));
+		const result = session.runTyped(resolveCommand(line));
 		if (!result.success) return { refus: result.error?.message ?? result.output };
 		return result.answer === undefined ? {} : { reponse: result.answer };
 	});
@@ -304,7 +329,7 @@ describe('revue', () => {
 		it.each([["u'(3)"], ["u''(2)"], ["u'(3) = 24"]])('%s', (line) => {
 			const read = registre(line, DOUBLING_INLINE);
 			expect(read.reponse).toBeUndefined();
-			expect(read.refus).toBe('« u » est une suite : elle ne se dérive pas.');
+			expect(read).toEqual(atelierRefus(line, DOUBLING_INLINE));
 		});
 
 		it('u^{-1}(3)', () => {
@@ -312,28 +337,15 @@ describe('revue', () => {
 			expect(read.reponse).toBeUndefined();
 			expect(read.refus).toBe("« u » est une suite : elle n'a pas de réciproque.");
 		});
-
-		it("`u(n+1) = u'(n)+1` est refusée, rien n’est défini", () => {
-			expect(registre("u(n+1) = u'(n)+1").refus).toBe(
-				'« u » est une suite : elle ne se dérive pas.'
-			);
-			expect(registreSuite(["u(n+1) = u'(n)+1", 'u_3']).at(-1)).toEqual({ reponse: 'u_3' });
-		});
 	});
 
-	describe('2. `.def` et `.undef` après une récurrence', () => {
-		it('`.def u(n) = 2n+1` redéfinit u en explicite', () => {
-			expect(registre('.def u(n) = 2n+1', DOUBLING).refus).toBeUndefined();
-			expect(registre('u(3)', [...DOUBLING, '.def u(n) = 2n+1'])).toEqual({ reponse: '7' });
-		});
-
-		it('`.undef u` retire la récurrence', () => {
-			expect(registre('.undef u', DOUBLING).refus).toBeUndefined();
-			expect(registre('u_3', [...DOUBLING, '.undef u'])).toEqual({ reponse: 'u_3' });
-		});
-
-		it('`.def v(n) = u(n)+1` reste refusée', () => {
-			expect(registre('.def v(n) = u(n)+1', DOUBLING).refus).toContain('suite récurrente');
+	// `.def` et `.undef` sont retirées du registre (PR C9b) : `u(n) = 2n+1` redéfinit u
+	// (point 3), `.supprimer u` est un geste de l'Atelier
+	describe('2. une suite qui cite une récurrence', () => {
+		it('`v(n) = u(n)+1` : rangée comme dans l’Atelier', () => {
+			expect(statusOf('v(n) = u(n)+1', DOUBLING, 'v')).toEqual(
+				atelierStatusOf('v(n) = u(n)+1', DOUBLING, 'v')
+			);
 		});
 	});
 
@@ -354,14 +366,14 @@ describe('revue', () => {
 	});
 
 	describe('4. un nom qui porte une valeur', () => {
-		it.each([['a_n = 3'], ['a(n+1) = 2a(n)']])('`a := 2` puis %s', (line) => {
-			expect(registre(line, ['a := 2']).refus).toBe(
+		it.each([['a_n = 3'], ['a(n+1) = 2a(n)']])('`a = 2` puis %s', (line) => {
+			expect(registre(line, ['a = 2']).refus).toBe(
 				'« a » est déjà un nombre : supprime-le ou choisis un autre nom pour créer une suite.'
 			);
 		});
 
-		it('`u_0 := 5` puis `u_{n+1} = 2u_n`', () => {
-			expect(registre('u_{n+1} = 2u_n', ['u_0 := 5']).refus).toBe(
+		it('`u_0 = 5` puis `u_{n+1} = 2u_n`', () => {
+			expect(registre('u_{n+1} = 2u_n', ['u_0 = 5']).refus).toBe(
 				'u_0 existe déjà : avec une suite u, u_0 désignerait son terme de rang 0. Renomme u_0, ou choisis un autre nom.'
 			);
 		});
@@ -371,9 +383,7 @@ describe('revue', () => {
 		it.each([['u(0) = x'], ['u(0) = n'], ['u(0) = u(1)'], ['u(0) = u(0)+1']])(
 			'%s tapé seul est refusé, u₀ reste 3',
 			(line) => {
-				expect(registre(line, DOUBLING).refus).toBe(
-					'Le premier terme de u doit être un nombre (ou une valeur de la session) : u(0) = 3, par exemple.'
-				);
+				expect(registre(line, DOUBLING)).toEqual(atelierRefus(line, DOUBLING));
 				expect(registreSuite([...DOUBLING, line, 'u(1)']).at(-1)).toEqual({ reponse: '6' });
 			}
 		);
@@ -498,9 +508,9 @@ describe('V159 — termes d’une récurrence en valeur exacte', () => {
 
 describe('`f(x) = 0` quand f existe : f est remplacée, et la réponse le dit', () => {
 	function note(line: string, setup: readonly string[]): string | undefined {
-		const engine = new WebReplEngine();
-		for (const s of setup) engine.executeTyped(resolveCommand(s));
-		const result = engine.executeTyped(resolveCommand(line));
+		const session = consoleSession();
+		for (const s of setup) session.runTyped(resolveCommand(s));
+		const result = session.runTyped(resolveCommand(line));
 		expect(result.success).toBe(true);
 		return result.note;
 	}
@@ -516,9 +526,8 @@ describe('`f(x) = 0` quand f existe : f est remplacée, et la réponse le dit', 
 		expect(note('f(t) = t^2', ['f(x) = x^2'])).toBeUndefined();
 	});
 
-	it('une suite, une fonction de deux lettres : remplacée, sans « Pour résoudre »', () => {
+	it('une suite : remplacée, sans « Pour résoudre »', () => {
 		expect(note('u(n) = 0', ['u(n) = 2n'])).toBe('u est remplacée (elle valait 2n).');
-		expect(note('f(x, y) = 0', ['f(x, y) = x+y'])).toBe('f est remplacée (elle valait x+y).');
 	});
 
 	it('f est bien remplacée : la ligne n’est pas lue comme une équation', () => {

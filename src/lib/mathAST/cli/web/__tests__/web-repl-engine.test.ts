@@ -9,16 +9,18 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession, type ConsoleSession } from './console-session';
 
 // =============================================================================
 // Test Setup
 // =============================================================================
 
 describe('WebReplEngine - Unit Integration (Phase 2)', () => {
-	let engine: WebReplEngine;
+	// Une console : la dernière grandeur passe d'une ligne à l'autre par la mémoire (PR C9b)
+	let engine: { readonly execute: ConsoleSession['run'] };
 
 	beforeEach(() => {
-		engine = new WebReplEngine();
+		engine = { execute: consoleSession().run };
 	});
 
 	// ===========================================================================
@@ -208,9 +210,8 @@ describe('WebReplEngine - Unit Integration (Phase 2)', () => {
 
 	describe('edge cases', () => {
 		it('handles expression with variables and units', () => {
-			// Use new assignment syntax := instead of =
-			engine.execute('x := 5');
-			const result = engine.execute('x~\\unit{km}');
+			engine.execute('a = 5');
+			const result = engine.execute('a~\\unit{km}');
 
 			expect(result.success).toBe(true);
 			expect(result.output).toContain('5');
