@@ -320,6 +320,20 @@ fonction** calcule la copie, pour tous les chemins — écran et PDF de l'élèv
   `worksheet_version_id` du POST `/api/worksheets/[id]/assignments` et du PATCH
   `/api/worksheets/assignments/[assignmentId]` (`assertAssignableWorksheetVersion` : version prête de
   la fiche, sinon 400). Test : `tests/integration/versions-fiche-affectations.test.ts`.
+- **Déclinaison d'une affectation** (ADR 0050 point 11, PR 2c-2, Q31 à Q33) : dès qu'une
+  déclinaison nommée existe, le formulaire a un menu « Déclinaison » sous la version (Principale
+  d'abord, choisie par défaut) ; changer de version et / ou de déclinaison se confirme **une seule
+  fois** (titre selon ce qui change). La carte d'affectation porte « v2 · Soutien », « Soutien »
+  (fiche à une version) ou « v2 », rien de plus pour la Principale. Un **élève nommé** qu'une autre
+  affectation **active** de la fiche sert déjà par sa classe est signalé dans le formulaire (« Élève 01
+  reçoit déjà cette fiche par sa classe (2de 3) : les deux affectations s'afficheront… ») ; rien
+  n'est refusé (il lit l'union, F2). Les élèves de ces classes sont lus à la demande
+  (`/api/classes/[id]/students`) dès qu'un élève est nommé. Calculs :
+  `src/lib/worksheets/assignment-track.ts`. API : `worksheet_track_id` du POST (défaut : la
+  principale) et du PATCH (`assertAssignableWorksheetTrack`, `server/worksheets/worksheet-track.ts` :
+  déclinaison de la fiche, sinon 400, vérifiée avant toute écriture). Tests :
+  `tests/integration/versions-fiche-affectations-declinaison.test.ts`,
+  `e2e/verifs/affectations-declinaison.spec.ts`.
 - Le **niveau de guidage** d'un exercice, choisi à l'affectation
   (`worksheet_assignments.guidance_level`, guidé par défaut), **jamais tiré** :
   `guidanceVariationIndex` (`src/lib/worksheets/student-copy.ts`) prend le niveau demandé, sinon le

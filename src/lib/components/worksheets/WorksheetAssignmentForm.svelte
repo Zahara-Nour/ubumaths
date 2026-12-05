@@ -21,6 +21,8 @@
 	- classes: Array of class objects
 	- assignment?: existing assignment for edit mode
 	- versions: versions de la fiche (ADR 0050) ; menu à partir de deux versions prêtes
+	- tracks: déclinaisons de la fiche (ADR 0050, Q31) ; menu dès une déclinaison nommée
+	- otherAssignments: les autres affectations de la fiche (avertissement Q33)
 	- onSuccess?: callback after success
 	- onCancel?: callback for cancel
 -->
@@ -49,6 +51,15 @@
 		switchVersionMessage,
 		type AssignableVersion
 	} from '#lib/worksheets/assignment-version.ts';
+	import {
+		alreadyServedMessage,
+		alreadyServedStudents,
+		assignableTrackItems,
+		switchAssignmentTitle,
+		type AssignmentTrack,
+		type ClassStudent,
+		type ServingAssignment
+	} from '#lib/worksheets/assignment-track.ts';
 
 	// ============================================================================
 	// TYPES
@@ -70,6 +81,10 @@
 		assignment?: WorksheetAssignmentWithRelations;
 		/** Versions de la fiche (ADR 0050) */
 		versions?: AssignableVersion[];
+		/** Déclinaisons de la fiche (ADR 0050, point 11) ; vide : pas de menu */
+		tracks?: AssignmentTrack[];
+		/** Les autres affectations de la fiche : un élève nommé que sa classe sert déjà (Q33) */
+		otherAssignments?: ServingAssignment[];
 		/** Élèves qui ont l'affectation (confirmation d'un changement de version) */
 		studentCount?: number | null;
 		onSuccess?: () => void;
@@ -82,6 +97,8 @@
 		classes,
 		assignment,
 		versions = [],
+		tracks = [],
+		otherAssignments = [],
 		studentCount = null,
 		onSuccess,
 		onCancel
@@ -141,6 +158,17 @@
 	let versionId = $state<string>(initialVersionId ?? '');
 	let confirmVersionOpen = $state(false);
 
+	// Déclinaison (ADR 0050, Q31) : celle de l'affectation, sinon la principale
+	// svelte-ignore state_referenced_locally
+	const initialTrackId =
+		initialAssignment?.worksheet_track_id ?? tracks.find((track) => track.is_main)?.id ?? '';
+	let trackId = $state<string>(initialTrackId);
+
+	// Élèves des classes déjà servies par une autre affectation de la fiche (Q33), lus à la demande
+	let classStudents = $state<Record<string, ClassStudent[]>>({});
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- mémoire des lectures lancées, rien ne s'affiche d'après elle (réactive, elle relancerait l'effet)
+	const requestedClassIds = new Set<string>();
+
 	// Loading state
 	let isSubmitting = $state(false);
 
@@ -160,6 +188,22 @@
 	let versionItems = $derived(assignableVersionItems(versions));
 	let versionChanged = $derived(isEditMode && versionId !== '' && versionId !== initialVersionId);
 
+	// Menu de déclinaison : dès une déclinaison nommée (Q31)
+	let trackItems = $derived(assignableTrackItems(tracks));
+	let trackChanged = $derived(isEditMode && trackId !== '' && trackId !== initialTrackId);
+
+	// Avertissement d'un élève nommé que sa classe sert déjà (Q33) : rien n'est refusé
+	let servingClassIds = $derived([
+		...new Set(
+			otherAssignments
+				.filter((a) => a.status === 'active')
+				.flatMap((a) => (a.classes ?? []).map((c) => c.id))
+		)
+	]);
+	let alreadyServedWarning = $derived(
+		alreadyServedMessage(alreadyServedStudents(selectedStudentIds, otherAssignments, classStudents))
+	);
+
 	// Validation: at least one class or one student must be selected
 	let isValid = $derived(selectedClassIds.length > 0 || selectedStudentIds.length > 0);
 
@@ -167,9 +211,31 @@
 	// HANDLERS
 	// ============================================================================
 
-	/** Un changement de version se confirme (A7, D2) avant l'enregistrement */
+	// Lit les élèves des classes déjà servies dès qu'un élève est nommé (Q33)
+	$effect(() => {
+		if (selectedStudentIds.length === 0) return;
+		for (const classId of servingClassIds) {
+			if (requestedClassIds.has(classId)) continue;
+			requestedClassIds.add(classId);
+			void loadClassStudents(classId);
+		}
+	});
+
+	async function loadClassStudents(classId: string): Promise<void> {
+		try {
+			const response = await fetch(`/api/classes/${classId}/students`);
+			if (!response.ok) return;
+			const body = (await response.json()) as { students?: ClassStudent[] };
+			classStudents = { ...classStudents, [classId]: body.students ?? [] };
+		} catch (err) {
+			// Sans la liste, l'avertissement se tait : il ne refuse rien
+			console.error('Élèves de la classe illisibles :', err);
+		}
+	}
+
+	/** Un changement de version ou de déclinaison se confirme, une seule fois (A7, D2, Q31) */
 	function handleSubmitClick(): void {
-		if (versionChanged) {
+		if (versionChanged || trackChanged) {
 			confirmVersionOpen = true;
 			return;
 		}
@@ -218,7 +284,9 @@
 			status: 'active',
 			created_by: '', // Will be set by the API
 			// Sans menu, le serveur prend la dernière version prête
-			...(versionItems.length > 0 && versionId ? { worksheet_version_id: versionId } : {})
+			...(versionItems.length > 0 && versionId ? { worksheet_version_id: versionId } : {}),
+			// Sans menu, le serveur prend la principale
+			...(trackItems.length > 0 && trackId ? { worksheet_track_id: trackId } : {})
 		};
 
 		const response = await fetch(`/api/worksheets/${worksheetId}/assignments`, {
@@ -248,7 +316,8 @@
 			available_from: availableFrom ? new Date(availableFrom).toISOString() : undefined,
 			closes_at: closesAt ? new Date(closesAt).toISOString() : null,
 			show_corrections: showCorrections,
-			...(versionChanged ? { worksheet_version_id: versionId } : {})
+			...(versionChanged ? { worksheet_version_id: versionId } : {}),
+			...(trackChanged ? { worksheet_track_id: trackId } : {})
 		};
 
 		const response = await fetch(`/api/worksheets/assignments/${assignment.id}`, {
@@ -309,6 +378,14 @@
 				/>
 			</div>
 
+			<!-- Élève nommé que sa classe sert déjà (Q33) -->
+			{#if alreadyServedWarning}
+				<Alert.Root>
+					<Info class="h-4 w-4" />
+					<Alert.Description>{alreadyServedWarning}</Alert.Description>
+				</Alert.Root>
+			{/if}
+
 			<!-- Validation message -->
 			{#if selectedClassIds.length === 0 && selectedStudentIds.length === 0}
 				<p class="text-sm text-destructive">
@@ -327,6 +404,22 @@
 						triggerAriaLabel="Version de la fiche"
 					/>
 					<p class="text-xs text-muted-foreground">Seules les versions prêtes se distribuent.</p>
+				</div>
+			{/if}
+
+			<!-- Déclinaison de la fiche (ADR 0050, Q31) -->
+			{#if trackItems.length > 0}
+				<div class="space-y-2">
+					<Label>Déclinaison</Label>
+					<MySelect
+						type="single"
+						bind:value={trackId}
+						items={trackItems}
+						triggerAriaLabel="Déclinaison"
+					/>
+					<p class="text-xs text-muted-foreground">
+						Les élèves ne voient jamais le nom de la déclinaison.
+					</p>
 				</div>
 			{/if}
 
@@ -468,9 +561,9 @@
 
 <ConfirmDialog
 	bind:open={confirmVersionOpen}
-	title="Changer la version de la fiche ?"
+	title={switchAssignmentTitle(versionChanged, trackChanged)}
 	description={switchVersionMessage(studentCount)}
-	confirmLabel="Changer de version"
+	confirmLabel={versionChanged ? 'Changer de version' : 'Changer de déclinaison'}
 	variant="default"
 	onConfirm={() => void handleSubmit()}
 />

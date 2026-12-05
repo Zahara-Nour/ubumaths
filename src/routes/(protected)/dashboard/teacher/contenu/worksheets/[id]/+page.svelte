@@ -72,6 +72,7 @@
 		assignmentVersionBadge,
 		switchVersionMessage
 	} from '#lib/worksheets/assignment-version.ts';
+	import { assignmentBadgeLabel, assignmentTrackName } from '#lib/worksheets/assignment-track.ts';
 
 	let { data }: { data: PageData } = $props();
 
@@ -745,6 +746,8 @@
 						{classes}
 						assignment={editingAssignment ?? undefined}
 						versions={data.worksheetVersions}
+						tracks={data.tracks?.tracks ?? []}
+						otherAssignments={assignments.filter((a) => a.id !== editingAssignment?.id)}
 						studentCount={editingAssignment ? assignmentStudentCount(editingAssignment) : null}
 						onSuccess={handleAssignmentFormSuccess}
 						onCancel={() => {
@@ -866,6 +869,11 @@
 										data.worksheetVersions,
 										assignment.worksheet_version_id
 									)}
+									<!-- « v2 · Soutien » ; rien de plus pour la Principale (ADR 0050, Q32) -->
+									{@const badgeLabel = assignmentBadgeLabel(
+										versionBadge?.number ?? null,
+										assignmentTrackName(data.tracks?.tracks ?? [], assignment.worksheet_track_id)
+									)}
 									<Card.Root
 										class="cursor-pointer transition-colors hover:bg-muted/50"
 										onclick={() => (selectedAssignment = assignment)}
@@ -882,8 +890,8 @@
 														>
 															{ASSIGNMENT_STATUS_LABELS[assignment.status] || assignment.status}
 														</Badge>
-														{#if versionBadge}
-															<Badge variant="outline">v{versionBadge.number}</Badge>
+														{#if badgeLabel}
+															<Badge variant="outline">{badgeLabel}</Badge>
 														{/if}
 													</div>
 

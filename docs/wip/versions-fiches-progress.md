@@ -2,19 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3656._
+_Mis à jour le 2026-12-05, pendant la 2c-2._
 
-- **État** : 2c-1 mergée (#3656) ; migration `20261204230956` (ancien membre, Q30 / Q34) appliquée
-  en prod. Code de la 2b-2 et de la 2c-1 sur `main`, pas encore en prod (`deploy:prod` sur demande
-  de David).
-- **Prochaine action** : PR 2c-2, écran des affectations (Q31 menu « Déclinaison », Q32 badge
-  « v2 · Soutien », Q33 avertissement élève nommé déjà servi par sa classe), dans un worktree neuf.
+- **État** : 2c-2 (écran des affectations, Q31 à Q33) codée sur `feat/versions-fiches-2c2`, tests
+  verts, rendu vu (`e2e/verifs/affectations-declinaison.spec.ts`) ; revues en cours, PR à ouvrir.
+  Code de la 2b-2, 2c-1 (et bientôt 2c-2) sur `main`, pas en prod (`deploy:prod` sur demande).
+- **Prochaine action** : revues, PR, merge ; puis fin de chantier (versement dans `docs/systeme/`,
+  journal archivé) si rien d'autre n'est au découpage.
 - **En attente de David** : rien.
-- **Pièges en cours** : chaînes de reprise socle, éditeur, 2a : rollback de `20261204230956`
-  d'abord ; une migration modifiée après sa pose dans la pile de test → `pnpm db:test:reset` ;
-  nouvelle table → la classer dans `scripts/db-seed-riche/regles.ts` ; défaut antérieur L145 au
-  registre (exceptions de correction et ancien membre).
-- **Worktree / branche** : aucun (retiré après #3656).
+- **Pièges en cours** : défaut antérieur L145 au registre (exceptions de correction et ancien
+  membre) ; une migration modifiée après sa pose dans la pile de test → `pnpm db:test:reset`.
+- **Worktree / branche** : `ubumaths-wt-versions-fiches-2c2` · `feat/versions-fiches-2c2`.
 
 ## Origine
 
@@ -694,3 +692,15 @@ sa classe ; aucune règle nouvelle).
   réhorodatée `20261204230956`, une migration de la messagerie l'ayant dépassée). `db:migrate` le
   2026-12-05 (seule migration en attente) ; contrôle en lecture : 12 affectations, 12 lignes
   d'historique, déclencheur et 3 fonctions présents.
+
+## Journal de la 2c-2 (2026-12-05)
+
+- Aucune migration. API : `worksheet_track_id` au POST (défaut : la principale) et au PATCH ;
+  `assertAssignableWorksheetTrack` (déclinaison de la fiche, sinon 400, avant toute écriture) ;
+  ligne rendue vérifiée (RLS silencieuse). Test `versions-fiche-affectations-declinaison.test.ts`
+  (6) : preuve rouge avant le code (5 rouges : la route ignorait la clé, 200 au lieu de 400).
+- Écran : menu « Déclinaison » (Q31), confirmation unique dont le titre dit ce qui change, badge
+  « v2 · Soutien » (Q32), avertissement Q33 (affectation **active** seulement : la liste élève ne
+  montre que celles-là ; élèves des classes servies lus à la demande). Module pur
+  `worksheets/assignment-track.ts` (10 tests). Gestes joués par
+  `e2e/verifs/affectations-declinaison.spec.ts` (vert, Chrome) ; captures vues.

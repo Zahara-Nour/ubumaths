@@ -25,6 +25,7 @@ import {
 import { CORRECTION_RELEASE_MODES } from '#lib/types/worksheets.ts';
 import { guidanceLevelSchema } from '#lib/server/validation/worksheets.ts';
 import { assertAssignableWorksheetVersion } from '#lib/server/worksheets/worksheet-version.ts';
+import { assertAssignableWorksheetTrack } from '#lib/server/worksheets/worksheet-track.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/worksheets/assignments/[assignmentId]/+server');
@@ -50,6 +51,8 @@ const updateAssignmentSchema = z.object({
 	guidance_level: guidanceLevelSchema.optional(),
 	// Passer à une autre version de la fiche (ADR 0050, A7, D2) : prête, de la même fiche
 	worksheet_version_id: z.string().uuid().optional(),
+	// Changer de déclinaison (ADR 0050, point 11, Q31) : une déclinaison de la même fiche (B14)
+	worksheet_track_id: z.string().uuid().optional(),
 	// Multi-class support: update assigned classes
 	class_ids: z.array(z.string().uuid()).max(50, '50 classes au maximum par affectation').optional(),
 	// Individual students support
@@ -232,6 +235,13 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 				locals.supabase,
 				assignment.worksheet_id,
 				updateData.worksheet_version_id
+			);
+		}
+		if (updateData.worksheet_track_id !== undefined) {
+			await assertAssignableWorksheetTrack(
+				locals.supabase,
+				assignment.worksheet_id,
+				updateData.worksheet_track_id
 			);
 		}
 
@@ -421,6 +431,13 @@ export const PATCH: RequestHandler = async ({ params, locals, request }) => {
 				updatedData?.worksheet_version_id !== updateData.worksheet_version_id
 			) {
 				logger.error('Version non écrite :', assignmentId);
+				throw error(500, 'Impossible de modifier l’affectation');
+			}
+			if (
+				updateData.worksheet_track_id !== undefined &&
+				updatedData?.worksheet_track_id !== updateData.worksheet_track_id
+			) {
+				logger.error('Déclinaison non écrite :', assignmentId);
 				throw error(500, 'Impossible de modifier l’affectation');
 			}
 			updated = updatedData;
