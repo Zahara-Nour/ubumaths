@@ -10,10 +10,9 @@ status: en cours
 
 _Mis à jour le 2026-12-05, PR 1 (L141 + L142) en préparation._
 
-- **État** : L141 et L142 corrigés et commités sur la branche (tests rouges sur l'ancien code,
-  verts ; preuve L141 verte ; typecheck 0 ; cliquet tenu ; garde de doc verte). Revue
-  `code-reviewer` en cours.
-- **Prochaine action** : PR 1 (L141 + L142), puis PR 2 selon les réponses de David.
+- **État** : PR 1 (L141 + L142) ouverte, revue `code-reviewer` faite (1 point corrigé : une
+  relecture jetée réarme sa minuterie). Après son merge : barrer L141 et L142 au registre.
+- **Prochaine action** : merger PR 1, puis PR 2 selon les réponses de David.
 - **En attente de David** (questions posées le 2026-12-05) : phase 0 de V140 (clavier rendu à la
   carte VIP) et de E98 (balise `strict-origin` à la place de `no-referrer`) ; question d'accès de
   L143 (le prof qui examine un signalement ouvre les pièces jointes du message signalé, seul ou
@@ -51,3 +50,8 @@ _Mis à jour le 2026-12-05, PR 1 (L141 + L142) en préparation._
   `src/lib/utils/student-buddy-fetch.ts`) et au cache prof (élèves, récompenses, avertissements,
   classes par `GET /api/teacher/classes`) ; quatre tests du cache prof qui assertaient la
   disparition à l'échéance réécrits.
+- 2026-12-05 : revue `code-reviewer` : une relecture jetée (entrée changée pendant la lecture par
+  `updateWarningsOptimistic`, `invalidateClass` ou un gain du Palotin) laissait l'entrée sans
+  minuterie → `rearmIfOrphan` dans les deux caches, test rouge puis vert. Laissés : nouvel essai
+  toutes les minutes sans limite (comportement de L43) ; réponse des classes non validée par Zod
+  (même lecture que `TeacherDashboard`).
