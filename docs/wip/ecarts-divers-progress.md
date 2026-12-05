@@ -8,20 +8,17 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 2 (V140 + E98) prête._
+_Mis à jour le 2026-12-05, après #3669._
 
-- **État** : L141, L142 clos (#3664). V140 et E98 corrigés sur `fix/ecarts-divers-2` (phase 0
-  validée par David le 2026-12-05 : « je valide »), revues faites (`code-reviewer`,
-  `security-auditor` : rien de bloquant ; L148 inscrit au registre). Après le merge : barrer V140
-  et E98 au registre.
-- **Prochaine action** : merger PR 2 ; puis L143 et T35 dès que David a tranché.
-- **En attente de David** : L143, question d'accès (pièces jointes du message signalé seul,
-  recommandé, ou aussi des 10 messages de contexte) ; T35 (purge des comptes inactifs depuis
-  5 ans, migration destructive, ou politique ajustée). « je valide » ne tranchait pas ces deux
-  choix à options : reposés.
+- **État** : L141, L142 (#3664), V140, E98 (#3669) corrigés et barrés au registre. Restent L143
+  et T35, qui attendent David. Aucun worktree ouvert.
+- **Prochaine action** : selon les réponses, PR 3 = L143 (worktree `ecarts-divers-3`, migration
+  ou RPC des pièces jointes : tests d'intégration + `security-auditor`) ; T35 à part.
+- **En attente de David** (reposé le 2026-12-05) : L143, question d'accès (pièces jointes du
+  message signalé seul, recommandé, ou aussi des 10 messages de contexte) ; T35 (purge des
+  comptes inactifs depuis 5 ans, migration destructive, ou politique ajustée).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-divers-2`, `fix/ecarts-divers-2` (retiré au
-  merge par `pr:merger`).
+- **Worktree / branche** : aucun.
 
 ## Vérification des écarts (2026-12-05)
 
@@ -63,3 +60,4 @@ _Mis à jour le 2026-12-05, PR 2 (V140 + E98) prête._
   le rend au retour ; test navigateur rouge puis vert. Parcours VIP réel non rejoué (il faut un
   élève avec une carte de pioche) : le test navigateur couvre le mécanisme. Audit : jeton possible
   dans le Referer des préchargements de scripts, vers le site seulement, antérieur → L148.
+- 2026-12-05 : #3669 mergée (V140, E98), lignes barrées au registre.
