@@ -13,7 +13,8 @@ _Mis à jour le 2026-12-05, après #3678 (D1)._
   encore par le registre seul. Pas de `deploy:prod` demandé.
 - **Prochaine action** : PR D2 (phase 0 validée, Q-D2, Q-D3, Q-D5) : commandes par la conduite,
   `.aide` de l'Atelier, commandes de données refusées (`screenOnly`, à tester), phrases sans
-  « dans l'atelier », gardes, doc versée, clôture du chantier.
+  « dans l'atelier », gardes, doc versée, clôture du chantier ; PLUS les trois défauts d'écriture
+  de `describe` (§ « Après D1 — défauts relevés », fin du journal).
 - **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
@@ -7252,3 +7253,16 @@ Worktree `ubumaths-wt-registre-reference-d1`, branche `feat/registre-reference-d
   commandes contournent la conduite.
 - `statistiques.md` couvre `simulate`, `compare`, `filter` : seuls leurs types ont changé
   (`CalcHolder`), ligne `Doc-inchangée:` dans le commit.
+
+### Après D1 — défauts relevés, ajoutés à D2 (David, 2026-12-05 : « je te suis »)
+
+Ce que `pnpm math` écrit d'un objet défini (`describe`, `math-terminal/session.ts`) :
+
+1. `u(n+1) = 2u(n)` répond `… avec u(0) = 0` : le 0 est la valeur par défaut de la mémoire, pas
+   une saisie → écrire « premier terme à donner : u(0) = … » (vérifier d'abord ce que dit la carte
+   de l'Atelier).
+2. `d = 5 km` répond `d = 5[km]` (écriture interne) → `d = 5 km`.
+3. `A = (0;0)` répond `(0;0)` tel que tapé, mais `A` répond `A(0 ; 0)` → la même écriture.
+
+Plus : tester la branche « seulement dans l'Atelier » (`screenOnly`, `calcul.ts`) dès que D2 rend
+les commandes joignables par la conduite (nit de la revue de D1).
