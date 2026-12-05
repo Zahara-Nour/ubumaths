@@ -5,8 +5,10 @@
 	},
 	"grade": "1_SPE",
 	"niveauxAcceptes": ["1_GEN"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
 	"series": [
 		{
+			"id": "4d0dcf69-e047-4996-9596-bd4ab737c1c2",
 			"title": "1ère Spé · Modes de génération · Cours",
 			"series_type": "course",
 			"notion": "Généralités sur les suites",
@@ -42,6 +44,7 @@
 			]
 		},
 		{
+			"id": "ff3482ca-9c5a-4f2c-a8e3-db452f149c21",
 			"title": "1ère Spé · Modes de génération · Méthodes",
 			"series_type": "methods",
 			"notion": "Généralités sur les suites",
@@ -71,6 +74,7 @@
 			]
 		},
 		{
+			"id": "b2f54ca9-f5d9-418a-964c-2cac77dc10b6",
 			"title": "1ère Spé · Modes de génération · Applications",
 			"series_type": "applications",
 			"notion": "Généralités sur les suites",
@@ -118,6 +122,7 @@
 			]
 		},
 		{
+			"id": "ef5d2cce-e821-4e54-851e-b232fd0d201a",
 			"title": "1ère Spé · Modes de génération · Problèmes",
 			"series_type": "problems",
 			"notion": "Généralités sur les suites",
@@ -153,6 +158,7 @@
 			]
 		},
 		{
+			"id": "2677a4ab-73e2-4dd2-8b86-71510241cf40",
 			"title": "1ère Spé · Représentation graphique · Applications",
 			"series_type": "applications",
 			"notion": "représentation graphique",
@@ -194,6 +200,7 @@
 			]
 		},
 		{
+			"id": "0663814b-3b9a-49bb-89a2-19fa43171cf9",
 			"title": "1ère Spé · Sens de variation · Cours",
 			"series_type": "course",
 			"notion": "sens de variation",
@@ -223,6 +230,7 @@
 			]
 		},
 		{
+			"id": "33960e4e-cbfc-49ee-b08a-0cf96a75d48e",
 			"title": "1ère Spé · Sens de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "sens de variation",
@@ -252,6 +260,7 @@
 			]
 		},
 		{
+			"id": "56094835-77e8-4254-813d-8f6281ba73b5",
 			"title": "1ère Spé · Sens de variation · Applications",
 			"series_type": "applications",
 			"notion": "sens de variation",
@@ -299,6 +308,7 @@
 			]
 		},
 		{
+			"id": "b9a33d2c-05d2-43ce-b892-f5526fae8357",
 			"title": "1ère Spé · Notion de limite · Cours",
 			"series_type": "course",
 			"notion": "définition (Limites de suites)",
@@ -328,6 +338,7 @@
 			]
 		},
 		{
+			"id": "ebc20c51-42fc-43b7-b26d-ba696280d9b9",
 			"title": "1ère Spé · Notion de limite · Applications",
 			"series_type": "applications",
 			"notion": "définition (Limites de suites)",
@@ -357,6 +368,7 @@
 			]
 		},
 		{
+			"id": "cd09b595-658c-46f6-8b5c-1394e84b6a1a",
 			"title": "1ère Spé · Généralités sur les suites · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "Généralités sur les suites",
@@ -416,6 +428,7 @@
 			]
 		},
 		{
+			"id": "90720971-a1fa-45ac-8d79-0913121277eb",
 			"title": "1ère Spé · Généralités sur les suites · Bilan",
 			"series_type": "review",
 			"notion": "Généralités sur les suites",
@@ -583,6 +596,7 @@
 			]
 		},
 		{
+			"id": "fe0c4179-8977-476f-92a7-9a4f9ec2f812",
 			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Cours",
 			"series_type": "course",
 			"notion": "Suites arithmétiques",
@@ -618,6 +632,7 @@
 			]
 		},
 		{
+			"id": "47be0ce6-e2a5-48ed-8b2d-31fad0805768",
 			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites arithmétiques",
@@ -647,6 +662,7 @@
 			]
 		},
 		{
+			"id": "2d7f0e13-bc48-4b81-9bf7-d3526eec2e91",
 			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Applications",
 			"series_type": "applications",
 			"notion": "Suites arithmétiques",
@@ -712,6 +728,7 @@
 			]
 		},
 		{
+			"id": "8e22f070-1c52-4b1c-86fc-0848ea67b18a",
 			"title": "1ère Spé · Arithmétiques · Terme général · Cours",
 			"series_type": "course",
 			"notion": "terme général (arithmétiques)",
@@ -741,6 +758,7 @@
 			]
 		},
 		{
+			"id": "f5b08d91-614d-433a-b54d-de564dde1a8b",
 			"title": "1ère Spé · Arithmétiques · Terme général · Applications",
 			"series_type": "applications",
 			"notion": "terme général (arithmétiques)",
@@ -776,6 +794,7 @@
 			]
 		},
 		{
+			"id": "8ba4bd1c-0102-41ed-a3a5-88f643204378",
 			"title": "1ère Spé · Arithmétiques · Somme des termes · Cours",
 			"series_type": "course",
 			"notion": "somme des termes (arithmétiques)",
@@ -811,6 +830,7 @@
 			]
 		},
 		{
+			"id": "60f629a3-8c51-417d-8a88-563971af2b29",
 			"title": "1ère Spé · Arithmétiques · Somme des termes · Applications",
 			"series_type": "applications",
 			"notion": "somme des termes (arithmétiques)",
@@ -840,6 +860,7 @@
 			]
 		},
 		{
+			"id": "9bee9316-e8d7-4213-95b5-b63659f005a2",
 			"title": "1ère Spé · Suites arithmétiques · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Suites arithmétiques",
@@ -863,6 +884,7 @@
 			]
 		},
 		{
+			"id": "ef783c82-2125-414a-bea8-df03bb44659d",
 			"title": "1ère Spé · Suites arithmétiques · Bilan",
 			"series_type": "review",
 			"notion": "Suites arithmétiques",
@@ -1024,6 +1046,7 @@
 			]
 		},
 		{
+			"id": "854bd950-74d9-40b7-848a-b24138942ff7",
 			"title": "1ère Spé · Géométriques · Définition et sens de variation · Cours",
 			"series_type": "course",
 			"notion": "Suites géométriques",
@@ -1059,6 +1082,7 @@
 			]
 		},
 		{
+			"id": "a20ba53c-14e4-465b-8536-a7d4c5fd69d5",
 			"title": "1ère Spé · Géométriques · Définition et sens de variation · Méthodes",
 			"series_type": "methods",
 			"notion": "Suites géométriques",
@@ -1088,6 +1112,7 @@
 			]
 		},
 		{
+			"id": "2dd3030f-2c59-4402-b06d-ba3f1aec6914",
 			"title": "1ère Spé · Géométriques · Définition et sens de variation · Applications",
 			"series_type": "applications",
 			"notion": "Suites géométriques",
@@ -1153,6 +1178,7 @@
 			]
 		},
 		{
+			"id": "881ea983-ad1a-49d8-830d-a470408e0767",
 			"title": "1ère Spé · Géométriques · Terme général · Cours",
 			"series_type": "course",
 			"notion": "terme général (géométriques)",
@@ -1182,6 +1208,7 @@
 			]
 		},
 		{
+			"id": "e17db2d7-a00d-4ddf-abbf-041e1c46c630",
 			"title": "1ère Spé · Géométriques · Terme général · Applications",
 			"series_type": "applications",
 			"notion": "terme général (géométriques)",
@@ -1229,6 +1256,7 @@
 			]
 		},
 		{
+			"id": "31e26dcb-0753-499d-8d6a-b3f668b6b6b0",
 			"title": "1ère Spé · Géométriques · Somme des termes · Cours",
 			"series_type": "course",
 			"notion": "somme des termes (géométriques)",
@@ -1264,6 +1292,7 @@
 			]
 		},
 		{
+			"id": "674947ff-1049-4d53-a2dc-b5b0b7443e35",
 			"title": "1ère Spé · Géométriques · Somme des termes · Applications",
 			"series_type": "applications",
 			"notion": "somme des termes (géométriques)",
@@ -1293,6 +1322,7 @@
 			]
 		},
 		{
+			"id": "23ff6adc-4d15-4582-b9ec-db7104f401d7",
 			"title": "1ère Spé · Suites géométriques · Démonstrations",
 			"series_type": "proofs",
 			"notion": "Suites géométriques",
@@ -1316,6 +1346,7 @@
 			]
 		},
 		{
+			"id": "ae229d1c-25a9-4d52-a822-af5f1a72886a",
 			"title": "1ère Spé · Suites géométriques · Bilan",
 			"series_type": "review",
 			"notion": "Suites géométriques",
@@ -1477,6 +1508,7 @@
 			]
 		},
 		{
+			"id": "a50868b2-8829-454e-a856-52670ef2253b",
 			"title": "1ère Spé · Arithmétique ou géométrique ? · Cours",
 			"series_type": "course",
 			"notion": "Modèles d'évolution",
@@ -1512,6 +1544,7 @@
 			]
 		},
 		{
+			"id": "348f93c8-284e-4a21-8280-42eb42ec9d46",
 			"title": "1ère Spé · Arithmétique ou géométrique ? · Méthodes",
 			"series_type": "methods",
 			"notion": "Modèles d'évolution",
@@ -1541,6 +1574,7 @@
 			]
 		},
 		{
+			"id": "0ad888c7-c1ed-4385-857e-8328e8db8aee",
 			"title": "1ère Spé · Arithmétique ou géométrique ? · Problèmes",
 			"series_type": "problems",
 			"notion": "Modèles d'évolution",
@@ -1588,6 +1622,7 @@
 			]
 		},
 		{
+			"id": "ec3b9669-6466-4ec0-b704-5e00c5af8e71",
 			"title": "1ère Spé · Seuil · Applications",
 			"series_type": "applications",
 			"notion": "seuil",
@@ -1623,6 +1658,7 @@
 			]
 		},
 		{
+			"id": "87644f66-4f11-49d4-8613-f650145bfc3b",
 			"title": "1ère Spé · Seuil · Algorithmes",
 			"series_type": "algorithms",
 			"notion": "seuil",
@@ -1646,6 +1682,7 @@
 			]
 		},
 		{
+			"id": "be9fb26f-ddfe-485c-9a82-01138a321536",
 			"title": "1ère Spé · Modéliser une évolution · Bilan",
 			"series_type": "review",
 			"notion": "Modèles d'évolution",

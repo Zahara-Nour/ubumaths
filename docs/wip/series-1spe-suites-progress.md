@@ -2,16 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, fichier des séries prêt (étape 5)._
+_Mis à jour le 2026-12-05, séries créées en prod (PR des ids)._
 
-- **État** : 54 modèles publiés (24 neufs, 30 de `cours-suites`) ; `scripts/series/chapitres/1_SPE-suites.json`
-  écrit par `docs/wip/questions/series-1spe-suites-chapitre.py` (36 séries, 359 questions) ; simulation en prod :
-  36 prêtes, 0 refus, 2 chapitres liés ; essai local fait et vu · **Prochaine action** : David lance
-  `creer-series-chapitre --publier` sur le fichier de la branche → vérifier en prod → commiter les ids → PR → merge
-  → versement du journal · **En attente de David** : la commande ; dans la page admin, 6 titres « Méthode : … » et
-  B11 sous 1SPE-379 · **Pièges en cours** : titres des séries arithmétiques / géométriques préfixés
-  (« Arithmétiques · Terme général · Cours ») pour éviter deux titres identiques · **Worktree / branche** :
-  `ubumaths-wt-series-1spe-suites-chapitre`, `chore/series-1spe-suites-chapitre`.
+- **État** : 36 séries créées par David, rattachées au modèle de chapitre et publiées dans 1SPE 1 et 1SPE 2
+  (vérifié : 36 rattachements, 72 publications, aucune série sans notion ni partie) ; ids commités ·
+  **Prochaine action** : PR mergée → versement du journal (étape 6 du skill), chantier clos · **En attente de
+  David** : dans la page admin, 6 titres « Méthode : … » (B7, B8, C15, C19, E27, E29) et B11 sous 1SPE-379 ·
+  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-1spe-suites-chapitre`,
+  `chore/series-1spe-suites-chapitre`.
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -391,3 +389,6 @@ sur `45da9678`.
   modèles Python absents en local, 55 brouillons locaux publiés, modèle d'essai `d305a879`) : 36 enregistrées,
   rattachées, publiées ; relance = 0 écriture ; vu (`pnpm voir --chrome`, élève) : 4 parties, groupes, bilans en
   fin de partie, 0 erreur de console.
+- 2026-12-05 : David a lancé `creer-series-chapitre --publier` ; ids et `base` écrits dans le fichier de la branche
+  (dépôt principal propre) ; vérifié en prod (lecture seule) : 36 séries rattachées au modèle `8a9cb8f3`, 72 copies
+  publiées dans 2 chapitres, 0 série sans notion ni partie.
