@@ -7249,3 +7249,5 @@ Worktree `ubumaths-wt-registre-reference-d1`, branche `feat/registre-reference-d
   assertée (D-N1, D-N2), les phrases exactes de `ln x` et `(1 ; 2)` (D-N6). Reste pour D2 : la
   branche « seulement dans l'Atelier » (`screenOnly`) sans test, injoignable tant que les
   commandes contournent la conduite.
+- `statistiques.md` couvre `simulate`, `compare`, `filter` : seuls leurs types ont changé
+  (`CalcHolder`), ligne `Doc-inchangée:` dans le commit.
