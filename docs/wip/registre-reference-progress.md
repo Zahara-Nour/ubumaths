@@ -12,8 +12,9 @@ _Mis à jour le 2026-12-05, étape C recomptée et close (après #3674)._
   fin du journal) : chaque fonction à sortir est retirée ou passée au registre ; ce qui reste dans
   `calcul.ts` est un écart déjà écrit (habillage, commandes de données). ADR 0048 précisée (C8).
   Aucun worktree ouvert. Pas de `deploy:prod` demandé.
-- **Prochaine action** : phase 0 de l'étape D (`pnpm math` complet, puis la calculatrice), à faire
-  valider par David avant de coder.
+- **Prochaine action** : phase 0 de l'étape D (`pnpm math` complet SEUL : la calculatrice est
+  construite par la session « calc », hors de ce chantier — David, 2026-12-05), à faire valider
+  par David avant de coder.
 - **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
@@ -3179,6 +3180,9 @@ devient une coquille (Svelte, cartes, annulation) posée sur la mémoire. Les te
   Règle par défaut : la réponse de l'Atelier fait foi. Découpage fin à écrire après A
   (`calcul.ts`, 4 598 lignes, pas encore lu en entier).
 - **Étape D — `pnpm math` complet**, puis la calculatrice.
+  **Corrigé le 2026-12-05** (David : « je valide ») : l'étape D = `pnpm math` complet SEUL. La
+  calculatrice est construite par la session « calc », hors de ce chantier ; celui-ci répond
+  seulement à ses demandes (réponses rangées, formes des réponses).
 
 Pièges prévus : la réactivité (aujourd'hui `items[i] = …` sur un tableau `$state`) — mesurer le
 glissement d'un curseur avant / après dès A1 ; une PR = une session.
@@ -7083,3 +7087,7 @@ C — découpage fin »), après #3674 :
   précisée (calcul au registre depuis C8a-c, commandes de données à l'Atelier, Q-C8c-5).
 
 Étape C close. Prochaine : phase 0 de l'étape D.
+
+**Étape D redéfinie (2026-12-05, David : « je valide »)** : `pnpm math` complet seul — le brancher
+sur la conduite commune d'une ligne et retirer ses « pas encore » (récurrences, « sur », morceaux,
+`3 km` sans crochets…). La calculatrice sort du chantier : session « calc ».
