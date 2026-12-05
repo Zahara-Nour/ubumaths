@@ -8,17 +8,20 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3669._
+_Mis à jour le 2026-12-05, après #3669 (session relancée)._
 
 - **État** : L141, L142 (#3664), V140, E98 (#3669) corrigés et barrés au registre. Restent L143
-  et T35, qui attendent David. Aucun worktree ouvert.
-- **Prochaine action** : selon les réponses, PR 3 = L143 (worktree `ecarts-divers-3`, migration
-  ou RPC des pièces jointes : tests d'intégration + `security-auditor`) ; T35 à part.
-- **En attente de David** (reposé le 2026-12-05) : L143, question d'accès (pièces jointes du
-  message signalé seul, recommandé, ou aussi des 10 messages de contexte) ; T35 (purge des
-  comptes inactifs depuis 5 ans, migration destructive, ou politique ajustée).
+  et T35. Aucun worktree ouvert.
+- **Prochaine action** : PR 3 = L143, accès (a) : le prof qui examine un signalement ouvre les
+  pièces jointes du **message signalé seulement** (pas celles des messages de contexte). Réponse
+  de David le 2026-12-05 : « je te suis », à la question qui recommandait (a). Worktree
+  `ecarts-divers-3` ; chat = seau privé `chat-attachments`, table `message_attachments` ; contexte
+  par la RPC `get_message_context_for_moderation` ; lien signé à émettre côté serveur après la
+  garde du modérateur. Tests d'intégration + `security-auditor` obligatoires.
+- **En attente de David** : T35 (aucune recommandation donnée, donc non tranché) : (a) purge des
+  comptes inactifs depuis 5 ans (migration destructive) ou (b) texte de la politique ajusté.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : aucun (prochain : `../ubumaths-wt-ecarts-divers-3`, `fix/ecarts-divers-3`).
 
 ## Vérification des écarts (2026-12-05)
 
@@ -61,3 +64,4 @@ _Mis à jour le 2026-12-05, après #3669._
   élève avec une carte de pioche) : le test navigateur couvre le mécanisme. Audit : jeton possible
   dans le Referer des préchargements de scripts, vers le site seulement, antérieur → L148.
 - 2026-12-05 : #3669 mergée (V140, E98), lignes barrées au registre.
+- 2026-12-05 : L143 tranché par David (« je te suis » → accès (a), message signalé seul). T35 reste ouvert. Session relancée.
