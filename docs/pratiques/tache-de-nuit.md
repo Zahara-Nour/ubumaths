@@ -31,11 +31,11 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 `.env.local` recopiés du dépôt principal). Ce worktree n'est le chantier de personne : ne rien y
 écrire, ne pas le retirer.
 
-| Étape                      | Commande                                                                                     | Besoin                      |
-| -------------------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
-| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                      | les fichiers seulement      |
-| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, WebKit sauté), puis ses rouges une seconde fois | serveur de dev, base locale |
-| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`             | les fichiers seulement      |
+| Étape                      | Commande                                                                                                                        | Besoin                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                                                         | les fichiers seulement      |
+| 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
+| 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -55,11 +55,19 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   navigateurs en une fois fait des rouges de charge). Rouge deux fois : rouge. Second essai qui ne
   peut pas tourner : les rouges restent rouges et le bilan le dit. Pas de second essai quand
   les seuls rouges sont des fichiers qui ne se chargent pas.
-- **Sans WebKit** (David, 2026-12-01) : la nuit joue ordi-chrome, ordi-firefox, android et
-  firefox-390, pas ordi-safari ni iphone. Sous macOS 27.2.1, le WebKit de Playwright 1.65
-  faisait planter WindowServer (nuits du 29 et du 30 novembre tuées, session graphique fermée) ;
-  la nuit du 1er décembre, sans lui, a fini. À remettre quand Playwright 1.66 aura un WebKit
-  pour macOS 27 : retirer `webkit` de `NIGHT_SKIPPED_ENGINES` (`scripts/nuit/logique.ts`).
+- **WebKit à part, en dernier, sous garde** (David, 2026-12-05). Le Mac mini n'a qu'une
+  télé, toujours en veille : écran endormi, WindowServer garde chaque image que WebKit capture
+  pour une trace (25 par seconde), jusqu'au réveil de l'écran, puis abandonne et ferme la
+  session graphique (nuits du 29 et du 30 novembre tuées ; Playwright #43066, défaut de macOS,
+  sans correctif). Depuis, les traces de WebKit n'ont plus de captures (`traceFor`,
+  `e2e/verifs/projets.ts`, pour les trois configs Playwright) : mesuré le 2026-12-05, 24 tests
+  WebKit, aucune image gardée. Par prudence, la nuit joue d'abord ordi-chrome, ordi-firefox,
+  android et firefox-390, puis ordi-safari et iphone à part : **pas joués** si WindowServer garde
+  déjà plus de 5 000 images qu'au début de la nuit, **arrêtés** s'il en garde plus de 20 000
+  pendant (`webkitHold`, `webkitRunaway`, `scripts/nuit/logique.ts`, compteur de
+  `ioclasscount IOSurface` relu toutes les 30 s). Le bilan le dit (« ⚠️ WebKit : … ») ; le
+  reste de la nuit est gardé. `NUIT_VERIFS` qui nomme ses `--project` : joués tels quels, en
+  une fois, sans garde.
 - **Décor daté de la base locale** : un test dont le décor a passé (tournoi fini, semaine
   changée…) se dit sauté, avec la date du remplissage, au lieu d'être rouge
   (`e2e/verifs/helpers/decor-date.ts`) ; `pnpm db:neuf` le remet au jour.
