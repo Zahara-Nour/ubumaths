@@ -59,7 +59,7 @@ function last(...lines: string[]): string {
 describe('D-N1 — suites récurrentes', () => {
 	it('`u(n+1) = 2u(n)`, `u(0) = 3` : u(5) vaut 96', () => {
 		const { texts, session } = play('u(n+1) = 2u(n)', 'u(0) = 3', 'u(5)');
-		expect(texts[2]).toBe('96');
+		expect(texts).toEqual(['u(n+1) = 2u(n) avec u(0) = 0', 'u(n+1) = 2u(n) avec u(0) = 3', '96']);
 		expect(session.memory.get('u')).toMatchObject({ kind: 'sequence', mode: 'recurrence' });
 	});
 
@@ -83,6 +83,7 @@ describe('D-N1 — suites récurrentes', () => {
 describe('D-N2 — « sur » et morceaux', () => {
 	it('`f(x) = x^2 sur [0;5]` : f(2), puis f(7) refusé', () => {
 		const { texts } = play('f(x) = x^2 sur [0;5]', 'f(2)', 'f(7)');
+		expect(texts[0]).toBe('f(x) = x^2 sur [0 ; 5]');
 		expect(texts.slice(1)).toEqual([
 			'4',
 			"7 n'est pas dans l'ensemble de définition de f, [0 ; 5]."
@@ -157,6 +158,11 @@ describe('D-N5 — grandeurs', () => {
 });
 
 describe('D-N6 — garde-fous de lecture', () => {
+	it('`ln x` et `(1 ; 2)` : la phrase exacte', () => {
+		expect(last('ln x')).toBe('« ln x » : écris ln(x) avec des parenthèses.');
+		expect(last('(1 ; 2)')).toBe('Pour définir un point, nomme-le : A = (1 ; 2).');
+	});
+
 	it.each(['ln x', 'mediane(L)', '(1 ; 2)', 'A(1 ; 2)', 'milieu(A, B)'])(
 		'%s : la phrase de l’Atelier',
 		(line) => {

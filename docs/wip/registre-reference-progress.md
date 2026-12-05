@@ -6,19 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 de l'étape D écrite (après #3674)._
+_Mis à jour le 2026-12-05, PR D1 codée et revue (pas encore mergée)._
 
-- **État** : étape C CLOSE (recomptée, § « Étape C — recomptage »). Phase 0 de l'étape D écrite
-  (§ « Étape D — phase 0 », fin du journal) : sonde Atelier contre `pnpm math`, comportements
-  D-N1 à D-E1, questions Q-D1 à Q-D6. Rien n'est codé. Aucun worktree. Pas de `deploy:prod`.
-- **Prochaine action** : selon les réponses de David, PR D1 (conduite commune d'une ligne,
-  `pnpm math` branché dessus) dans `ubumaths-wt-registre-reference-d1`.
-- **En attente de David** : Q-D1 à Q-D6 (recos : a, a, a, a, a, a).
+- **État** : phase 0 de D validée (Q-D1 à Q-D6, toutes (a)). PR D1 codée, revue Opus sans
+  bloquant : `pnpm math` passe par `runInput` (type `CalcHolder`, `LineSession`). Pas de
+  `deploy:prod` demandé.
+- **Prochaine action** : merger D1, puis PR D2 (commandes par la conduite : `.aide` de l'Atelier,
+  commandes de données refusées, phrases sans « dans l'atelier », gardes, doc versée, clôture).
+- **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
   `diaporama` client flaky sous charge (vert seul).
-- **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-<suite>`).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-d1`, `feat/registre-reference-d1`.
 
 - **Bloc précédent (après #3674)** : C9b mergée ; prochaine : recompter l'étape C.
 
@@ -7244,3 +7244,8 @@ Worktree `ubumaths-wt-registre-reference-d1`, branche `feat/registre-reference-d
   `runInput`, ne lit plus rien lui-même) et `dernier-etat-cache` remises d'accord. Suites
   `atelier`, `object-memory`, `math-terminal`, `mathAST/cli`, `differentiation` (11 756) et client
   `atelier` + `routes` (899) vertes ; `check:incremental` 0, cliquet tenu.
+- **Revue `code-reviewer` Opus (2026-12-05)** : aucun bloquant, Atelier vérifié inchangé, `holderOf`
+  essayé sous `tsx` (lois, mode, réciproque). Trois nits corrigés : la ligne d'une définition
+  assertée (D-N1, D-N2), les phrases exactes de `ln x` et `(1 ; 2)` (D-N6). Reste pour D2 : la
+  branche « seulement dans l'Atelier » (`screenOnly`) sans test, injoignable tant que les
+  commandes contournent la conduite.
