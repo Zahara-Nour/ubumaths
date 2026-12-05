@@ -1793,3 +1793,18 @@ code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'éc
 - **Laissé, sans effet visible** : la relance par `runInput` écrit la dernière réponse de la
   mémoire (un second « Ans » caché que la calc ne lit pas) ; la passer en `quiet` casserait les
   conversions (L149).
+
+### B2 — question avant d'écrire (2026-12-06, worktree `calculatrice-b2`)
+
+Constat au code : des 6 appels, la plupart ne sont pas des lignes tapées mais des **questions
+posées par l'application** (`.tangent f(x) en a`, `.integrate`, `.variations`, `.tabulate`, la
+ligne des statistiques). Elles lisent des champs rangés du registre (`points`, `tabulation`,
+`quantities`, `frequencyRows`, `integral`) que la conduite ne rend pas (`CalcResult`). **L'Atelier
+lui-même pose ces questions au registre en direct** (`grapheur/registry-questions.ts`,
+`atelier/tabulate.ts`, C10). Ce qui est tapé par l'élève : les cases k, a, b, les bornes du
+tableau, les cases de la grille de Statistiques.
+
+**Q-B2-1** posée à David : (a) les valeurs tapées passent par la conduite, les questions de
+l'application restent au registre en direct, comme dans l'Atelier (reco) ; (b) tout par la
+conduite, en lui faisant rendre les champs rangés (deux chemins pour la même question dans
+l'Atelier et la calc). Rien codé.
