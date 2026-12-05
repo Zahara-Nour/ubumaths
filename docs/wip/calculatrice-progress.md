@@ -1552,3 +1552,16 @@ tableau des termes d'une suite attend K10 (Suites).
 Tests prévus : unités (lecture des lignes rangées, cases vides, refus, DEG, plusieurs colonnes),
 composant (onglet, cases, copie), vu à l'écran téléphone et ordinateur. Revue : `code-reviewer`
 Sonnet.
+
+### Message de `registre-reference` : chantier CLOS (#3687, D2, 2026-12-05)
+
+- Plus de session `registre-reference` : toute demande au registre passe par David. Le retrait de
+  l'arrondi du registre (Q5, promis après K0) devient un futur chantier séparé, noté par David.
+- `pnpm math` passe en entier par la conduite de l'Atelier (`runInput`). Sans écran, les commandes
+  d'écran (`simuler`…) répondent « .simuler : seulement dans l'Atelier. ».
+- Phrases changées partout (sans « dans l'atelier ») : « « z » n'existe pas. », « a vaut déjà 2 :
+  efface a avant. », `.tabuler` d'un nom absent « « f » n’existe pas : définis-la d’abord… »,
+  couples / ensembles « ne sont pas encore pris en charge. ». Un test qui asserte une ancienne
+  phrase casse au prochain merge de `main` dans une branche.
+- `unitsWritten` (`atelier/listing.ts`) : `5[km]` → `5 km`, réutilisable.
+- Écart V216 inscrit (`.résoudre 2+2` → phrase de lecture trompeuse).
