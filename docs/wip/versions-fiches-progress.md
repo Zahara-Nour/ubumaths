@@ -2,17 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, pendant la 2c-2._
+_Mis à jour le 2026-12-05, après #3659._
 
-- **État** : 2c-2 (écran des affectations, Q31 à Q33) codée sur `feat/versions-fiches-2c2`, tests
-  verts, rendu vu (`e2e/verifs/affectations-declinaison.spec.ts`), revues faites ; PR ouverte.
-  Code de la 2b-2, 2c-1 (et bientôt 2c-2) sur `main`, pas en prod (`deploy:prod` sur demande).
-- **Prochaine action** : CI verte → merge ; puis fin de chantier (versement dans `docs/systeme/`,
-  journal archivé) si rien d'autre n'est au découpage.
-- **En attente de David** : rien.
+- **État** : découpage entier mergé (1a #3636, 1b #3638, 1c #3641, 2a #3644, correctif #3645,
+  2b-1 #3647, 2b-2 #3654, 2c-1 #3656, 2c-2 #3659). Code de la 2b-2, 2c-1 et 2c-2 sur `main`, pas
+  en prod (`deploy:prod` sur demande de David).
+- **Prochaine action** : sur le go de David, fin de chantier : versement du durable dans
+  `docs/systeme/` (déjà largement fait dans `fiches-et-pdf.md`), journal archivé.
+- **En attente de David** : clore le chantier ? Et où ranger le défaut antérieur « policy
+  Teachers can create assignments » (§ Reporté de la 1a), suivi nulle part ailleurs.
 - **Pièges en cours** : défaut antérieur L145 au registre (exceptions de correction et ancien
-  membre) ; une migration modifiée après sa pose dans la pile de test → `pnpm db:test:reset`.
-- **Worktree / branche** : `ubumaths-wt-versions-fiches-2c2` · `feat/versions-fiches-2c2`.
+  membre).
+- **Worktree / branche** : aucun (retiré après #3659).
 
 ## Origine
 
