@@ -394,7 +394,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const preview = previewInput(session, text);
 	if (preview.kind !== 'reponse') return refusal(NOT_KEPT);
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
-	// dernière réponse, qu'une conversion relit (`3 km en m`)
+	// dernière réponse, que relit la ligne suivante (`ans`)
 	return outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
 }
 
@@ -412,6 +412,57 @@ function lineSessionOf(
 		engine: engine.registry,
 		fullPrecision: true,
 		readContext: (context) => inCalculatorUnit(context, angleUnit)
+	};
+}
+
+/**
+ * Une valeur tapée dans une case d'une autre application (k, a, b de Fonctions,
+ * une borne de Tableau, une case de Statistiques), lue par la conduite comme une
+ * ligne de Calculs, sans rien ranger (B2, Q-B2-1). `text` : le texte calculé,
+ * à reposer dans une question au registre.
+ */
+export type ValueReading =
+	| {
+			readonly kind: 'value';
+			readonly latex: string;
+			readonly text: string;
+			readonly fullDecimal?: string;
+			readonly fullDecimalExact?: boolean;
+	  }
+	| { readonly kind: 'refused'; readonly message: string }
+	| { readonly kind: 'not-a-value' };
+
+/**
+ * `text` : une case déjà lue par `calcTextOf`. Un point, une construction, un
+ * terme de suite, une définition ou une commande ne sont pas des valeurs : la
+ * case le dit avec ses mots (« k doit être un nombre. »).
+ */
+export function readValue(
+	text: string,
+	engine: CalculsEngine,
+	memory: NameMemory,
+	angleUnit: AngleUnit
+): ValueReading {
+	// Le préréglage ne change que la phrase, que la case ne montre pas
+	if (text.trim().startsWith('.') || elsewhereRefusal(text, memory, 'lycee') !== null) {
+		return { kind: 'not-a-value' };
+	}
+	const preview = previewInput(lineSessionOf(engine, memory, angleUnit), text);
+	if (preview.kind !== 'reponse') return { kind: 'not-a-value' };
+	const result = preview.result;
+	if (result.kind === 'refus') return { kind: 'refused', message: result.message };
+	if (result.kind !== 'calcul') return { kind: 'not-a-value' };
+	if (result.latex === undefined) {
+		// Une erreur de lecture (`1+`) ou du registre (`1/0`) que la conduite recopie
+		if (result.ast !== undefined) return { kind: 'not-a-value' };
+		return { kind: 'refused', message: result.output.replace(CALCULATION_ERROR, '') || UNREADABLE };
+	}
+	return {
+		kind: 'value',
+		latex: result.latex,
+		text: result.output,
+		...(result.fullDecimal !== undefined && { fullDecimal: result.fullDecimal }),
+		...(result.fullDecimalExact !== undefined && { fullDecimalExact: result.fullDecimalExact })
 	};
 }
 

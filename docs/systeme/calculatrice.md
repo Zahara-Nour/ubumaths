@@ -33,8 +33,8 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur ou une fonction est refusée (« Cette ligne ne se garde pas dans cette
-    calculatrice. ») ; sinon elle est relancée par `runInput` (l'aperçu ne retient pas la dernière
-    réponse, qu'une conversion relit : écart L149).
+    calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
+    réponse, que relit la ligne suivante (`ans`).
   - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
     collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
     « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
@@ -61,6 +61,16 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.
+- **Les cases des autres applications** (B2, Q-B2-1) : une valeur tapée dans une case (k, a, b de
+  Fonctions, une borne de Tableau, une case de la grille de Statistiques) passe elle aussi par la
+  conduite, par son aperçu (`readValue` de `calculs.ts` : rien n'est rangé). Un point, une
+  construction, un terme de suite, une définition, une commande, une grandeur n'y sont pas des
+  nombres (« k doit être un nombre. ») ; une erreur de calcul garde sa phrase (« Division par
+  zéro »). Les **questions que l'application écrit elle-même** (`.tangent f(x) en a`,
+  `.integrate`, `.variations`, `.tabulate`, la ligne des statistiques, la relecture d'une
+  coordonnée exacte) vont au registre en direct, comme le graphe et le tableau de l'Atelier
+  (`grapheur/registry-questions.ts`, `atelier/tabulate.ts`) : elles lisent ses champs rangés
+  (`points`, `tabulation`, `quantities`), que la conduite ne rend pas.
 - **État** (`storage.ts`) : dans le `localStorage` (`chiphre-calculatrice`), un état par
   préréglage (application ouverte, 100 lignes, `Ans`, les noms) ; relu par Zod ligne par ligne,
   chaque formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.

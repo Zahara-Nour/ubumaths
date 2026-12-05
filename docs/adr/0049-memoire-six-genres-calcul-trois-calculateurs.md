@@ -123,3 +123,9 @@ chantier `conduite-commune`). Ses refus viennent **avant** : préréglage, genre
 pas, 30 noms, « Remplacer f ? », géométrie, fonctions de la grille. Son habillage vient
 **après** : 7 chiffres significatifs, `=` / `≈`. Calculs passe en B1, les applications
 Fonctions, Tableau et Statistiques en B2.
+
+**Précision du 2026-12-06** (B2, Q-B2-1 (a), David) : dans Fonctions, Tableau et Statistiques,
+ce qui passe par la conduite, ce sont les **valeurs tapées** dans les cases. Les questions que
+l'application écrit elle-même (tangente, intégrale, variations, tableau de valeurs, résumé
+statistique) restent posées au registre en direct, comme le graphe et le tableau de l'Atelier :
+une même question, un seul chemin.

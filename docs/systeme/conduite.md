@@ -12,7 +12,8 @@ couvre:
 
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
 même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
-Calculs de la calculatrice (ses autres applications suivront en B2). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien — `f'(x) = 3x`, avec la commande `.résoudre` quand f est une fonction de l'outil, V218 —,
+Calculs de la calculatrice, puis en B2 les cases de ses autres applications (les questions qu'elles
+écrivent elles-mêmes vont au registre en direct, comme le graphe de l'Atelier). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien — `f'(x) = 3x`, avec la commande `.résoudre` quand f est une fonction de l'outil, V218 —,
 points, constructions, grandeurs, objets en attente…), l'ordre où ils se font, la lecture des
 définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur approchée).
 
@@ -73,8 +74,8 @@ sert pour demander « Remplacer f ? » avant de ranger (décision 32 du chantier
 
 Une conversion (`3 km en m`) a sa vraie réponse à l'aperçu depuis l'écart L149 (2026-12-06) : la
 grandeur calculée est relue par `.convertir` dans le contexte, sans passer par la mémoire. La
-calculatrice relance encore la ligne par `runInput` quand l'aperçu dit `reponse` (détour devenu
-inutile, à retirer avec B2).
+calculatrice relance la ligne par `runInput` quand l'aperçu dit `reponse`, pour que la mémoire
+retienne la dernière réponse (`ans`, la ligne suivante).
 
 Limite connue : sur l'Atelier, toute commande donne `ranger`, car la conduite lit `screen` avant de
 trier les commandes. La calculatrice, sans écran, n'est pas concernée.

@@ -15,8 +15,8 @@ _Mis à jour le 2026-12-06, PR du lot ouverte._
 - **Prochaine action** : CI verte → merge, puis clore le lot (registre barré, `fait (#PR)` dans
   `ecarts-lots.md`, journal archivé).
 - **En attente de David** : rien.
-- **Pièges en cours** : la calc relance encore une conversion par `runInput` après l'aperçu :
-  détour inutile, à retirer dans `calculatrice` B2.
+- **Pièges en cours** : aucun. (La calc relance la ligne par `runInput` après l'aperçu : utile
+  pour retenir la dernière réponse, pas seulement pour les conversions.)
 - **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-conduite` · `fix/ecarts-atelier-conduite`.
 
 ---
@@ -33,8 +33,8 @@ Correctif (`src/lib/conduite/line.ts`) : une session `quiet` rend sa dernière r
 sans rien écrire dans la mémoire. Tests : `apercu.test.ts` (trois conversions, mot pour mot ; la
 mémoire garde sa grandeur d'avant).
 
-Suite possible, côté `calculatrice` : la calc relance la ligne par `runInput` après l'aperçu pour
-une conversion ; ce détour n'est plus utile (à retirer dans B2, pas ici).
+La calc relance la ligne par `runInput` après l'aperçu : ce détour reste, il fait retenir la
+dernière réponse (`ans`) à la mémoire.
 
 ## V218 — `f^{\prime}` du champ MathLive
 
