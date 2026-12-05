@@ -14,7 +14,9 @@ _Mis à jour le 2026-12-05, après #3690 et la décision de brancher la calc sur
   branchement et l'envoyer à David. Rien codé avant sa validation.
 - **En attente de David** : rien pour l'instant (phase 0 à venir).
 - **Pièges en cours** : la sonde de `registre-reference` a écrit le LaTeX à la main, pas avec le
-  vrai champ. Son script (`sonde-calc.ts`, `cas.json`) n'est que dans un scratchpad. K11b attend
+  vrai champ. Son script (`sonde-calc.ts`, `cas.json`) n'est que dans un scratchpad : le copier
+  dans le worktree au premier geste. Pour le test de non-régression : comparer à `runInput` d'un
+  `new Atelier()` (comme `pnpm-math-complet.test.ts`), pas à `pnpm math`. K11b attend
   V188 (demandes au registre : par David). `2^(10^9)` exact gèle.
 - **Worktree / branche** : aucun.
 
