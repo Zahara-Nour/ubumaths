@@ -9,8 +9,8 @@ _Mis à jour le 2026-12-05, phase 0 du branchement sur l'Atelier envoyée à Dav
 
 - **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). Les 7 cas « à confirmer » sont
   confirmés dans le vrai champ, et la conduite de l'Atelier répond juste à tous (§ « Les 7 cas »).
-- **Prochaine action** : selon les réponses de David, écrire B1 (Calculs par la conduite) dans le
-  worktree. Rien n'est codé.
+- **Prochaine action** : B1 (Calculs par la conduite) une fois la PR `conduite-commune`
+  (session `registre-reference`, extraction du module) mergée, et Q-B1 à Q-B4 répondues.
 - **En attente de David** : la phase 0 du branchement (§ « Brancher la calc — phase 0 »), Q-B1 à
   Q-B4 et le découpage B1 / B2 / K12.
 - **Pièges en cours** : scripts de la sonde dans le scratchpad de la session (`sonde-branche.ts`,
@@ -1711,6 +1711,10 @@ définition attend un nom (Q-K7-4), `Ans`. Et **après** : son habillage (`= 0,5
 
 **Découpage** (une PR = une session) :
 
+0. **Avant B1 — extraction de la conduite** dans un module commun, sans changer aucune réponse :
+   chantier `conduite-commune` de la session `registre-reference` (sa phase 0 à David, sa PR).
+   Elle dira la forme du module, son nom et ce que la calc devra fournir (l'équivalent de
+   `CalcHolder`). B1 attend cette PR ; ce chantier ne fait pas l'extraction.
 1. **B1 — Calculs** passe par la conduite (`runInput` sur un `CalcHolder` de la mémoire de la calc,
    comme `pnpm math`), gardes avant, habillage après ; phrase de `dériver` seul corrigée pour tous ;
    test de non-régression : les 54 lignes de la sonde (LaTeX du vrai champ, en fixture), réponse de
