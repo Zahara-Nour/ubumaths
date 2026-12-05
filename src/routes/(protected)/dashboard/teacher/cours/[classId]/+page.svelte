@@ -15,7 +15,7 @@
 	import { deserialize, enhance } from '$app/forms';
 	import { dndzone, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
 	import { flip } from 'svelte/animate';
-	import { refreshAll } from '$app/navigation';
+	import { invalidateAll, refreshAll } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -206,6 +206,9 @@
 			chaptersLocal = before;
 			toaster.error(error);
 		}
+		// Relire la base dans les deux cas : un échec au milieu a pu laisser un
+		// ordre à moitié écrit, et un autre onglet a pu changer la liste.
+		await invalidateAll();
 	}
 
 	/** Enregistre l'ordre ; rend le message d'erreur à afficher, ou `null`. */

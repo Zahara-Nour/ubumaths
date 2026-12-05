@@ -292,8 +292,8 @@ publié par un booléen, ses **contenus** par une date.
 créé à la main ou ajouté depuis un modèle se range **en dernier** de sa classe
 (`nextChapterDisplayOrder` ; l'ajout depuis un modèle posait le rang 0, ex aequo). Le prof
 réordonne par glisser-déposer dans `dashboard/teacher/cours/[classId]` (`svelte-dnd-action` ; au
-doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l'action `reorder` refuse le tout,
-avant d'écrire, si un chapitre n'est pas de la classe (`ChapterNotInClassError`, 400). À rang
+doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l.action `reorder` refuse le tout,
+avant d'écrire, si la liste n'est pas exactement celle des chapitres de la classe (chapitre étranger, ajouté ou supprimé ailleurs : `ChapterListMismatchError`, 409), et la page relit la base après chaque enregistrement. À rang
 égal, toutes les listes départagent par `id`, comme le lien du cours (`display_order, id`) : prof,
 élève, lien et paquets de révision montrent le même ordre.
 

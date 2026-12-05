@@ -153,7 +153,10 @@ describe('ordre des chapitres d’une classe', () => {
 	});
 
 	it('un chapitre ajouté depuis un modèle se range après les autres', async () => {
-		const manuel = await createChapter({ classId: classeA, title: 'Second degré ZZ' }, prof);
+		const manuel = await createChapter(
+			{ classId: classeA, title: 'Second degré ZZ', isVisible: true },
+			prof
+		);
 		expect(manuel.error).toBeNull();
 		chapManuel = present(manuel.data).id;
 
@@ -192,11 +195,47 @@ describe('ordre des chapitres d’une classe', () => {
 	});
 
 	it('refuse un chapitre d’une autre classe, sans le déplacer', async () => {
-		const result = await reorder(classeA, [chapAutreClasse, chapManuel]);
-		expect(result).toMatchObject({ status: 400 });
+		const result = await reorder(classeA, [chapAutreClasse, chapManuel, chapModele1, chapModele2]);
+		expect(result).toMatchObject({ status: 409 });
 
 		expect(await ordreEnBase(classeB)).toEqual([{ id: chapAutreClasse, display_order: 7 }]);
 		// Rien n'a bougé dans A non plus : le refus précède toute écriture.
+		expect((await ordreEnBase(classeA)).map((c) => c.id)).toEqual([
+			chapModele2,
+			chapManuel,
+			chapModele1
+		]);
+	});
+
+	it('refuse une liste incomplète (onglet périmé), sans rien écrire', async () => {
+		const result = await reorder(classeA, [chapModele1, chapManuel]);
+		expect(result).toMatchObject({ status: 409 });
+		expect((await ordreEnBase(classeA)).map((c) => c.id)).toEqual([
+			chapModele2,
+			chapManuel,
+			chapModele1
+		]);
+	});
+
+	it('refuse un élève', async () => {
+		const e = await TestData.profile().withRole('student').create();
+		const eleve = await createAuthenticatedClient(e.email);
+		const body = new FormData();
+		body.set('order', JSON.stringify([chapManuel, chapModele1, chapModele2]));
+		const user = { id: e.id } as User;
+		const event = {
+			request: new Request('http://localhost/', { method: 'POST', body }),
+			locals: {
+				supabase: eleve as unknown as App.Locals['supabase'],
+				safeGetSession: vi.fn().mockResolvedValue({ user }),
+				user,
+				profile: { id: e.id, role: 'student' },
+				requestId: crypto.randomUUID()
+			} as unknown as App.Locals,
+			params: { classId: classeA }
+		} as unknown as ReorderEvent;
+
+		await expect(present(actions.reorder)(event)).rejects.toMatchObject({ status: 403 });
 		expect((await ordreEnBase(classeA)).map((c) => c.id)).toEqual([
 			chapModele2,
 			chapManuel,

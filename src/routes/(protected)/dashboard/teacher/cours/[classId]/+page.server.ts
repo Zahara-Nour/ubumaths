@@ -15,7 +15,7 @@ import {
 	updateChapter,
 	deleteChapter,
 	reorderChapters,
-	ChapterNotInClassError
+	ChapterListMismatchError
 } from '#lib/server/chapters.ts';
 import {
 	listChapterTemplates,
@@ -341,8 +341,9 @@ export const actions: Actions = {
 	/**
 	 * Enregistrer l'ordre des chapitres, glissé par le professeur.
 	 *
-	 * Champ `order` : la liste JSON des identifiants, dans l'ordre voulu. Un
-	 * chapitre d'une autre classe refuse le tout, avant toute écriture.
+	 * Champ `order` : la liste JSON des identifiants, dans l'ordre voulu. Elle
+	 * doit être exactement celle des chapitres de la classe, sinon 409 avant
+	 * toute écriture.
 	 */
 	reorder: async ({ request, locals, params }) => {
 		await requireRole(locals, 'teacher');
@@ -371,8 +372,8 @@ export const actions: Actions = {
 			locals.supabase
 		);
 
-		if (reorderError instanceof ChapterNotInClassError) {
-			return fail(400, { error: reorderError.message, action: 'reorder' });
+		if (reorderError instanceof ChapterListMismatchError) {
+			return fail(409, { error: reorderError.message, action: 'reorder' });
 		}
 		if (reorderError) {
 			logger.error('[Reorder Chapters] Error:', reorderError);

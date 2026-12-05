@@ -289,11 +289,14 @@ export async function nextChapterDisplayOrder(
 	return { displayOrder: (maxOrder?.display_order ?? -1) + 1, error: null };
 }
 
-/** Un chapitre de la liste n'appartient pas à la classe : rien n'a été écrit. */
-export class ChapterNotInClassError extends Error {
+/**
+ * La liste reçue n'est pas exactement celle des chapitres de la classe (un
+ * chapitre ajouté, supprimé ou étranger) : rien n'a été écrit.
+ */
+export class ChapterListMismatchError extends Error {
 	constructor() {
-		super('Un des chapitres n’appartient pas à cette classe');
-		this.name = 'ChapterNotInClassError';
+		super('La liste des chapitres a changé : rechargez la page');
+		this.name = 'ChapterListMismatchError';
 	}
 }
 
@@ -301,8 +304,10 @@ export class ChapterNotInClassError extends Error {
  * Enregistre l'ordre des chapitres d'une classe : le chapitre `chapterIds[i]`
  * prend le rang `i`.
  *
- * Tous les chapitres doivent être de la classe, vérifié AVANT toute écriture :
- * un identifiant étranger refuse le tout ({@link ChapterNotInClassError}).
+ * La liste doit être EXACTEMENT celle des chapitres de la classe, vérifié AVANT
+ * toute écriture ({@link ChapterListMismatchError}) : un identifiant étranger
+ * est refusé, et un onglet périmé (chapitre ajouté ou supprimé ailleurs) ne
+ * laisse pas d'ex aequo derrière lui.
  *
  * Séquentiel et non transactionnel, comme `reorderSections` : un ordre
  * partiellement appliqué reste un ordre valide, et le professeur est seul.
@@ -316,15 +321,16 @@ export async function reorderChapters(
 	const { data: owned, error: readError } = await supabase
 		.from('class_chapters')
 		.select('id')
-		.eq('class_id', classId)
-		.in('id', chapterIds);
+		.eq('class_id', classId);
 
 	if (readError) {
 		logger.error('[reorderChapters] Lecture impossible :', readError);
 		return { error: new Error(readError.message) };
 	}
-	if ((owned ?? []).length !== new Set(chapterIds).size) {
-		return { error: new ChapterNotInClassError() };
+	const ownedIds = new Set((owned ?? []).map((c) => c.id));
+	const requested = new Set(chapterIds);
+	if (ownedIds.size !== requested.size || chapterIds.some((id) => !ownedIds.has(id))) {
+		return { error: new ChapterListMismatchError() };
 	}
 
 	for (const [index, id] of chapterIds.entries()) {

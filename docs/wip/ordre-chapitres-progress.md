@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-05, avant la PR._
 
-- **État** : code et tests écrits sur la branche, PR à ouvrir.
+- **État** : code, tests, revues (code-reviewer + security-auditor) faits ; PR ouverte.
 - **Prochaine action** : PR → CI → merge ; puis David réordonne ses chapitres de 1SPE 1 et 1SPE 2 en les glissant.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
@@ -41,7 +41,18 @@ David : sur le lien du cours d'une classe de 1re spé, les chapitres ne sont pas
 - Page : `dndzone` (`svelte-dnd-action`, comme l'éditeur de sections), `delayTouchStart` 300 ms,
   ordre rétabli et message si l'enregistrement échoue.
 - Départage par `id` : liste du professeur, page cours de l'élève, paquets de révision.
-- Test d'intégration `tests/integration/ordre-chapitres.test.ts` (5 cas), rouge avant le code.
+- Test d'intégration `tests/integration/ordre-chapitres.test.ts` (7 cas), rouge avant le code.
+- Vu à l'écran (Playwright, serveur de dev du worktree, prof local) : glisser la 2e carte en tête
+  change l'ordre, tient au rechargement, `display_order` écrit en base ; aucune erreur de console.
+
+## Revues (2026-12-05)
+
+- security-auditor : aucun finding bloquant. Retenu : exiger la liste COMPLÈTE des chapitres de
+  la classe (`ChapterListMismatchError`, 409) ; test « élève → 403 » ajouté.
+- code-reviewer : après chaque enregistrement (réussi ou non), la page relit la base
+  (`invalidateAll`) — un échec au milieu laissait un ordre à moitié écrit que la page ne
+  montrait pas. Non retenu : deux créations simultanées au même rang (prof seul, départage par
+  `id`).
 
 Écart au message d'annonce : j'avais écrit « une seule écriture pour tous les rangs ». C'est
 finalement séquentiel, comme `reorderSections` : une écriture atomique demandait une fonction
