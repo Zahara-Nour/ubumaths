@@ -2,17 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3681 (lot mergé)._
+_Mis à jour le 2026-12-05, après #3685 (rangement en prod)._
 
-- **État** : lot de 24 modèles et retouches B9, C17 mergés (#3681) ; page à cocher du lot :
-  https://claude.ai/artifact/By4Z2rxfL39xgQgrVoA7o1 · **Prochaine action** : après les commandes de David, commiter
-  les ids écrits dans `1spe-series-suites/`, puis migration de rangement (`migration-rangement.ts`) → PR →
-  `db:migrate` → relecture dans `/dev/modeles` · **En attente de David** : (1)
-  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-suites-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-suites-rangement/scripts/questions/1spe-series-suites --publier` ;
-  (2) même commande avec `--dir …/scripts/questions/1spe-cours-suites --publier --mettre-a-jour` (B9, C17) ;
-  (3) dans la page admin : titres « Méthode : … » de B7, B8, C15, C19, E27, E29, et B11 rangée sous 1SPE-379 ·
-  **Pièges en cours** : cartes jamais en Bilan ; tag 1SPE-435 sur `45da9678` abandonné (ADR 0020) ·
-  **Worktree / branche** : `ubumaths-wt-series-1spe-suites-rangement`, `chore/series-1spe-suites-rangement`.
+- **État** : 24 brouillons en prod (#3681), rangés et tagués (#3685, `db:migrate` fait, vérifié : 24 nœuds, 24
+  tags) ; B9, C17 mis à jour · **Prochaine action** : relecture par David dans `/dev/modeles` (filtre point du
+  programme 1re spé, Suites) ; puis `publier-lot` par David, puis étape 5 de la skill : écrire
+  `scripts/series/chapitres/1_SPE-suites.json` (36 séries, quantités de la composition, modèles neufs dans les
+  bilans, jamais une carte) · **En attente de David** : la relecture ; dans la page admin, les titres
+  « Méthode : … » de B7, B8, C15, C19, E27, E29 et B11 sous 1SPE-379 (pas encore faits au 2026-12-05 16 h 30) ·
+  **Pièges en cours** : `create-questions` refuse un titre changé ; tag 1SPE-435 sur `45da9678` abandonné
+  (ADR 0020) · **Worktree / branche** : aucun (prochain : `ubumaths-wt-series-1spe-suites-chapitre`).
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -374,3 +373,6 @@ sur `45da9678`.
   vert avec (391 tests) ; `docs/systeme/base-de-donnees.md` inchangée (données de modèles, pas de schéma). Question d'accès (phase 0) : personne ne lit rien de neuf.
 - Encore à faire par David dans la page admin (vu en prod : pas encore fait) : titres « Méthode : … » de B7, B8,
   C15, C19, E27, E29 ; B11 sous 1SPE-379.
+- 2026-12-05 : #3685 mergée, `db:migrate` lancé (seule migration en attente), vérifié en prod : les 24 brouillons
+  ont leur nœud et leur tag. `security-auditor` : aucun finding bloquant (non bloquant : la migration ne vérifie pas
+  le statut brouillon).
