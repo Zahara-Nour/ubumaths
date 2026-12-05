@@ -13,12 +13,12 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
 - **État** : phase 0 de D41 et D43 validée par David (« je valide », 2026-12-05). D41 codé sur la
   branche (bloc « Notions » de la page d'un exercice, API `/api/exercises/[id]/notions`, filtre
   « non rangées » de la liste), tests verts, écran vu ; revues en cours. D43 pas commencé.
-- **Prochaine action** : relancer les revues de D41 (`code-reviewer` Sonnet + `security-auditor`
-  Opus sur `git diff origin/main...HEAD -- src tests` ; lancées le 2026-12-05 avant un `/clear`,
-  résultats perdus) → corriger → PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis
-  `origin/main` : migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()`
-  → `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof),
-  menu, tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
+- **Prochaine action** : corriger les findings de `code-reviewer` (liste ci-dessous, § Revue D41),
+  relancer `security-auditor` (Opus, `git diff origin/main...HEAD -- src tests` ; son résultat a été
+  perdu au `/clear`), puis PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
+  migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()` →
+  `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
+  tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
   `docs/systeme/dictionnaire.md`, ADR 0022 amendé.
 - **Serveur de dev** : port 5176 dans ce worktree (l'arrêter par le port).
 - **En attente de David** : rien.
@@ -70,3 +70,19 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
 - Écran vu (Playwright, base locale, compte prof) : filtre (105 non rangées en local), ajout de deux
   notions, étoile, retrait, points du programme qui apparaissent.
 - Docs : `docs/systeme/exercices.md`, `docs/systeme/cours-et-chapitres.md`.
+
+## Revue D41 (`code-reviewer`, 2026-12-05) — à corriger avant la PR
+
+Aucun bloquant. À faire, sans migration :
+
+1. `addExerciseNotion` : un 23505 peut venir de l'index « une principale » (deux onglets sur un
+   exercice vide) → relire ; `nodeId` absent → réessayer une fois avec `is_primary: false`.
+2. Bascule de principale en deux écritures (setPrimary, promotion après retrait) : un exercice peut
+   rester sans principale → auto-réparation dans `done` (liste non vide sans principale → promouvoir
+   la première) et `is_primary` à l'ajout sur « aucune principale » plutôt que « liste vide ».
+3. `setPrimary` : zéro ligne au retrait de l'ancienne principale ≠ refus de droits → relire, 409
+   « l'exercice a changé, rechargez ».
+4. `done` / `listExerciseNotions` qui lèvent après une écriture réussie → try/catch, 500 qui le dit.
+5. `ExerciseNotionsEditor.svelte` : `res.json()` non typé → `unknown` + garde.
+6. Nit : deux commentaires « Rangement » à la suite dans `exercices/[id]/+page.server.ts`.
+7. Nit : libellé « Seulement les {lore}s » (pluriel en dur ; chercher un pluriel dans `lore.ts`).
