@@ -5,19 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, K8 (Fonctions) écrite, revue, Q-K8-6 tranchée ; PR à ouvrir._
+_Mis à jour le 2026-12-05, après #3675 (K8, Fonctions)._
 
-- **État** : K0 à K7 mergées ; **K8 écrite** (branche `feat/calculatrice-k8`, § « K8 — écriture »),
-  sans le tableau de valeurs. `registre-reference` a livré C8a bis (#3637), C10b-1 à 4, C10c, C8c
-  (#3662, `TabulationCell.latex` ajouté à notre demande), C9 : plus rien ne bloque K11a ni K8.
-- **Prochaine action** : revue, PR de K8, merge. Ensuite : **tableau de valeurs** de Fonctions
-  (`.tabuler`, C8c ; courte phase 0 à faire, K8-E2 levé) ou **K11a** (phase 0 validée).
-  K11b attend V188 ; K12 (phase 0 à faire).
-- **En attente de David** : rien.
+- **État** : K0 à K8 mergées (K8 : application Fonctions, outils « Sur la courbe », Q-K8-6 :
+  « maximum » d'après l'étude sur tout l'ensemble, à défaut « sur la fenêtre »). Rien ne bloque
+  plus côté `registre-reference` (C8a bis, C10, C8c, C9 livrées).
+- **Prochaine action** : au choix de David — **tableau de valeurs** de Fonctions (`.tabuler`,
+  `TabulationCell.latex` ; courte phase 0 à écrire) ou **K11a** (phase 0 validée, worktree
+  `calculatrice-k11a`, tests d'abord). K11b attend V188 ; K12 : phase 0 à faire.
+- **En attente de David** : le choix de la prochaine PR.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
   module « résoudre ». Un calcul exact de `2^(10^9)` gèle. Étiquettes du point glissant du
-  grapheur larges (105 px au moins, `labelBoxWidth`) : lourdes sur téléphone, laissées.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k8` · `feat/calculatrice-k8`.
+  grapheur larges (105 px au moins) : lourdes sur téléphone, laissées. En DEG, une commande
+  d'analyse qui écrit sin / cos est refusée dans Calculs (passer par f).
+- **Worktree / branche** : aucun.
 
 ---
 
