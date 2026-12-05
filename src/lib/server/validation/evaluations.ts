@@ -203,20 +203,39 @@ export const assignEvaluationSchema = z
 		{ message: 'Choisir au moins une classe ou un élève' }
 	);
 
-/** Liste d'identifiants de classes sérialisée par le formulaire d'assignation */
-export const classIdsFieldSchema = z
-	.string({ error: 'Aucune classe sélectionnée' })
-	.min(1, 'Aucune classe sélectionnée')
-	.max(5000)
-	.transform((str, ctx) => {
-		try {
-			return JSON.parse(str) as unknown;
-		} catch {
-			ctx.addIssue({ code: 'custom', message: 'Classes illisibles' });
-			return z.NEVER;
-		}
+/** Liste d'identifiants sérialisée en JSON par un formulaire ; champ absent ou vide = aucune */
+function serializedIdList(unreadable: string) {
+	return z
+		.string()
+		.max(20_000)
+		.nullish()
+		.transform((str, ctx) => {
+			if (!str) return [];
+			try {
+				return JSON.parse(str) as unknown;
+			} catch {
+				ctx.addIssue({ code: 'custom', message: unreadable });
+				return z.NEVER;
+			}
+		});
+}
+
+/**
+ * Formulaire d'assignation d'un contrôle : classes ET/OU élèves (écart D23),
+ * au moins un destinataire.
+ */
+export const assignTargetsFieldSchema = z
+	.object({
+		class_ids: serializedIdList('Classes illisibles').pipe(
+			z.array(uuidSchema).max(50, 'Trop de classes')
+		),
+		student_ids: serializedIdList('Élèves illisibles').pipe(
+			z.array(uuidSchema).max(200, "Trop d'élèves")
+		)
 	})
-	.pipe(z.array(uuidSchema).min(1, 'Aucune classe sélectionnée').max(50, 'Trop de classes'));
+	.refine((data) => data.class_ids.length + data.student_ids.length > 0, {
+		message: 'Choisir au moins une classe ou un élève'
+	});
 
 // ============================================================================
 // ENVOI D'UNE TENTATIVE (chantier 5, C10)

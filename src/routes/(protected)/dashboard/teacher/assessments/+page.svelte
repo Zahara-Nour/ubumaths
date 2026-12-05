@@ -21,15 +21,20 @@
 		goto('/dashboard/teacher/series').then(() => {});
 	}
 
-	async function handlePublish(evaluationId: string) {
+	/** Publier, archiver ou désarchiver (D22), puis relire la liste */
+	async function changeStatus(
+		action: 'publish' | 'archive' | 'unarchive',
+		evaluationId: string,
+		successMessage: string
+	) {
 		const formData = new FormData();
 		formData.set('id', evaluationId);
-		const outcome = await submitAction('?/publish', formData);
+		const outcome = await submitAction(`?/${action}`, formData);
 		if (!outcome.ok) {
 			toaster.error(outcome.message);
 			return;
 		}
-		toaster.success('Contrôle publié');
+		toaster.success(successMessage);
 		await refreshPageData();
 	}
 
@@ -108,7 +113,7 @@
 							{evaluation}
 							variant="teacher"
 							onEdit={() => handleEdit(evaluation.id)}
-							onPublish={() => handlePublish(evaluation.id)}
+							onPublish={() => changeStatus('publish', evaluation.id, 'Contrôle publié')}
 						/>
 					{/each}
 				</div>
@@ -134,6 +139,12 @@
 							variant="teacher"
 							onAssign={() => handleAssign(evaluation.id)}
 							onViewResults={() => handleViewResults(evaluation.id)}
+							onArchive={() =>
+								changeStatus(
+									'archive',
+									evaluation.id,
+									'Contrôle archivé : les élèves gardent leur note'
+								)}
 						/>
 					{/each}
 				</div>
@@ -145,11 +156,19 @@
 			{#if archived.length === 0}
 				<div class="py-12 text-center text-muted-foreground">
 					<p>Aucun contrôle archivé</p>
+					<p class="mt-2 text-sm">
+						Un contrôle archivé ne se compose plus ; les élèves gardent leur note
+					</p>
 				</div>
 			{:else}
 				<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					{#each archived as evaluation (evaluation.id)}
-						<EvaluationCard {evaluation} variant="teacher" />
+						<EvaluationCard
+							{evaluation}
+							variant="teacher"
+							onViewResults={() => handleViewResults(evaluation.id)}
+							onUnarchive={() => changeStatus('unarchive', evaluation.id, 'Contrôle désarchivé')}
+						/>
 					{/each}
 				</div>
 			{/if}

@@ -12,6 +12,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Tables } from '#lib/types/database.ts';
 import type {
+	AssignableClass,
+	AssignableStudent,
 	AssignmentWithDetails,
 	AttemptSummary,
 	DbEvaluation,
@@ -263,25 +265,45 @@ export async function updateEvaluation(
 	return toDbEvaluation(data[0]);
 }
 
-/** Changer le statut d'une évaluation (publier, archiver) */
+/**
+ * Changer le statut d'une évaluation (publier, archiver, désarchiver).
+ * `from` : le statut attendu avant le changement (publier = un brouillon,
+ * archiver = un publié, D22). Ligne invisible → 404 ; statut déjà changé ailleurs
+ * (deux onglets) → rien à faire s'il vaut déjà `status`, sinon 409.
+ */
 export async function setEvaluationStatus(
 	supabase: TypedSupabaseClient,
 	evaluationId: string,
-	status: EvaluationStatus
+	status: EvaluationStatus,
+	from?: EvaluationStatus
 ): Promise<void> {
-	const { data, error } = await supabase
-		.from('evaluations')
-		.update({ status })
-		.eq('id', evaluationId)
-		.select('id');
+	let query = supabase.from('evaluations').update({ status }).eq('id', evaluationId);
+	if (from) query = query.eq('status', from);
+	const { data, error } = await query.select('id');
 
 	if (error) {
 		logger.error('[setEvaluationStatus] Écriture impossible :', error);
 		throw new EvaluationError(500, 'Enregistrement impossible, réessayer dans un instant');
 	}
-	if (!data || data.length === 0) {
-		throw new EvaluationError(404, 'Contrôle introuvable');
+	if (data && data.length > 0) return;
+	if (!from) throw new EvaluationError(404, 'Contrôle introuvable');
+
+	// Aucune ligne touchée : invisible, ou statut changé entre-temps (autre onglet)
+	const { data: current, error: readError } = await supabase
+		.from('evaluations')
+		.select('status')
+		.eq('id', evaluationId)
+		.maybeSingle();
+	if (readError) {
+		logger.error('[setEvaluationStatus] Relecture impossible :', readError);
+		throw new EvaluationError(500, 'Enregistrement impossible, réessayer dans un instant');
 	}
+	if (!current) throw new EvaluationError(404, 'Contrôle introuvable');
+	if (current.status === status) return;
+	throw new EvaluationError(
+		409,
+		'Ce contrôle a changé entre-temps (dans un autre onglet ?) : recharge la page'
+	);
 }
 
 // ===========================================================================
@@ -354,6 +376,82 @@ export async function getEvaluationAssignments(
 		throw new EvaluationError(500, 'Impossible de charger les assignations');
 	}
 	return data ?? [];
+}
+
+/**
+ * Membres ACTIFS des classes données, par classe, dans le mode du prof (élèves
+ * de test ou vrais élèves, comme les effectifs de la page). Un ancien membre
+ * (archivé) n'apparaît pas : la classe ne lui donnerait plus le contrôle.
+ */
+export async function getAssignableClasses(
+	supabase: TypedSupabaseClient,
+	classes: ReadonlyArray<{ id: string; name: string }>,
+	isTestMode: boolean
+): Promise<AssignableClass[]> {
+	if (classes.length === 0) return [];
+	const { data, error } = await supabase
+		.from('class_members')
+		.select('class_id, profiles!class_members_student_id_fkey(id, firstname, lastname, is_test)')
+		.in(
+			'class_id',
+			classes.map((c) => c.id)
+		)
+		.eq('status', 'active');
+
+	if (error) {
+		logger.error('[getAssignableClasses] Élèves illisibles :', error);
+		throw new EvaluationError(500, 'Impossible de charger les élèves');
+	}
+
+	const byClass = new Map<string, AssignableStudent[]>();
+	for (const row of data ?? []) {
+		const profile = row.profiles;
+		if (!profile || profile.is_test !== isTestMode) continue;
+		const list = byClass.get(row.class_id) ?? [];
+		list.push({ id: profile.id, firstname: profile.firstname ?? '', lastname: profile.lastname });
+		byClass.set(row.class_id, list);
+	}
+	return classes.map((c) => ({
+		id: c.id,
+		name: c.name,
+		students: (byClass.get(c.id) ?? []).sort(
+			(a, b) =>
+				a.firstname.localeCompare(b.firstname, 'fr') ||
+				(a.lastname ?? '').localeCompare(b.lastname ?? '', 'fr')
+		)
+	}));
+}
+
+/**
+ * Élèves à nommer réellement sur le contrôle (D23). Un élève qui l'a déjà, par
+ * une classe déjà destinataire, par une classe cochée en même temps ou par une
+ * assignation nominative, n'est pas ajouté une seconde fois : il est rendu dans
+ * `alreadyCovered`, pour que l'écran le dise.
+ */
+export function planStudentAssignments(input: {
+	studentIds: readonly string[];
+	selectedClassIds: readonly string[];
+	existing: ReadonlyArray<Pick<DbEvaluationAssignment, 'class_id' | 'student_id'>>;
+	classes: ReadonlyArray<Pick<AssignableClass, 'id' | 'students'>>;
+}): { toAssign: string[]; alreadyCovered: string[] } {
+	const coveringClassIds = new Set([
+		...input.selectedClassIds,
+		...input.existing.flatMap((a) => (a.class_id ? [a.class_id] : []))
+	]);
+	const named = new Set(input.existing.flatMap((a) => (a.student_id ? [a.student_id] : [])));
+	const coveredByClass = new Set(
+		input.classes
+			.filter((c) => coveringClassIds.has(c.id))
+			.flatMap((c) => c.students.map((s) => s.id))
+	);
+
+	const toAssign: string[] = [];
+	const alreadyCovered: string[] = [];
+	for (const id of new Set(input.studentIds)) {
+		if (named.has(id) || coveredByClass.has(id)) alreadyCovered.push(id);
+		else toAssign.push(id);
+	}
+	return { toAssign, alreadyCovered };
 }
 
 /** Retirer une assignation (RLS : seul le propriétaire de l'évaluation) */
@@ -507,7 +605,8 @@ export async function getStudentAssignments(
 	);
 	for (const raw of rawRows) {
 		const evaluation = raw.evaluation ? byEvaluationId.get(raw.evaluation.id) : undefined;
-		if (!evaluation || evaluation.status !== 'published') continue;
+		// Archivé (D22) : l'élève garde le contrôle et sa note ; un brouillon, jamais
+		if (!evaluation || evaluation.status === 'draft') continue;
 		const { evaluation: _joined, ...assignment } = raw;
 		assignments.push({ assignment: toDbAssignment(assignment), evaluation });
 	}
@@ -542,14 +641,20 @@ export async function getStudentAssignments(
 	return assignments.map(({ assignment, evaluation }) => {
 		const attempts = attemptsByEvaluation.get(evaluation.id) ?? [];
 		const lastAttemptAt = latestCompletion(attempts);
+		const archived = evaluation.status === 'archived';
 		return {
 			...assignment,
 			evaluation,
 			attempts_count: attempts.length,
 			best_grade: bestGrade(attempts),
-			has_open_attempt: attempts.some((a) => a.completed_at === null),
+			has_open_attempt: !archived && attempts.some((a) => a.completed_at === null),
 			last_attempt_at: lastAttemptAt,
-			status: getStudentStatus(attempts.length, lastAttemptAt, evaluation.deadline)
+			// Archivé : plus rien à commencer ni à reprendre ; composé = terminé
+			status: archived
+				? lastAttemptAt
+					? 'completed'
+					: 'expired'
+				: getStudentStatus(attempts.length, lastAttemptAt, evaluation.deadline)
 		};
 	});
 }

@@ -443,6 +443,9 @@ par élève visé, jamais stocké :
   caractères de contrôle remplacés), pour toutes les fiches ; `escapeTypst` laissait passer `]`
   (il le laisse toujours : `escapeTypstBrackets` l'échappe), `//` (échappé depuis L85), `<…>` (un nom pouvait fermer un bloc du gabarit et faire évaluer la suite, ou casser tout
   le paquet).
+- **Titre d'exercice et consigne d'affectation = texte du prof** : crochets échappés (L140), `#`
+  d'une formule du titre imprimé, jamais évalué (T38) ; détail dans
+  [ubumark.md](ubumark.md). Test compilé : `texte-du-prof-typst.test.ts`.
 - **Compilations une à une** : elles partagent le compilateur et ses images (`resetShadow`) ;
   le dernier choix du sélecteur gagne. Retour : la fiche, ou l'aperçu si l'on en vient
   (`?depuis=apercu`, `assignmentCopiesReturn`) ; une affectation d'une autre fiche que celle de

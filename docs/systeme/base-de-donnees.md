@@ -655,8 +655,8 @@ _Vérifié le 2026-12-04._
 - `evaluation_tasks` / `evaluation_task_perimeter` : tâches évaluées par compétences (observables).
 - `parody_evaluations` : les « presques-évaluations », publiques.
 
-Accès : le professeur auteur gère ses évaluations ; l'élève lit une évaluation publiée qui lui est
-affectée (`student_can_read_evaluation`) ; il lit ses sessions, le professeur celles de tous les
+Accès : le professeur auteur gère ses évaluations ; l'élève lit une évaluation publiée ou archivée
+qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `20261205072436`) ; il lit ses sessions, le professeur celles de tous les
 élèves.
 
 Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode.ts`), `src/routes/api/evaluations`, `src/routes/api/tests`.

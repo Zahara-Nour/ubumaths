@@ -90,6 +90,8 @@ export interface StudentEvaluation {
 	title: string;
 	best_grade: number | null;
 	status: StudentEvaluationStatus;
+	/** Archivé (D22) : non rendu, il n'est pas « date limite passée » */
+	archived: boolean;
 }
 
 /** Un point travaillé, avant rangement dans l'arbre. */
@@ -388,8 +390,8 @@ export async function getStudentCompetences(
 // ===========================================================================
 
 /**
- * Les contrôles publiés assignés à l'élève (nommément ou par une de ses
- * classes), lus avec le client du prof (RLS). Un contrôle assigné deux fois
+ * Les contrôles publiés ou archivés (D22) assignés à l'élève (nommément ou par
+ * une de ses classes), lus avec le client du prof (RLS). Un contrôle assigné deux fois
  * n'apparaît qu'une fois. Du plus récent au plus ancien, sans date rendue.
  */
 export async function getStudentEvaluations(
@@ -407,6 +409,7 @@ export async function getStudentEvaluations(
 			evaluation_id: a.evaluation.id,
 			title: a.evaluation.series.title,
 			best_grade: a.best_grade,
-			status: a.status
+			status: a.status,
+			archived: a.evaluation.status === 'archived'
 		}));
 }
