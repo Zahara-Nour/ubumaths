@@ -3,12 +3,13 @@
  * décisions 13, 14, 21 à 24 ; les noms depuis K7, décision 32).
  *
  * Une ligne, telle que la rend le champ « Écriture mathématique » de l'Atelier
- * (LaTeX), devient un texte par la même lecture (`calcTextOf`). Une ligne qui
- * définit (`a = 5`, `f(x) = …`) va à la mémoire des noms (`names.ts`) ; les
- * autres passent par la porte du registre (`executeTyped`) avec le contexte de
- * calcul de cette mémoire.
- * La calculatrice ne calcule rien elle-même (D1) : elle choisit ce qu'elle
- * accepte (préréglage) et habille la réponse (exacte et approchée).
+ * (LaTeX), devient un texte par la même lecture (`calcTextOf`), puis passe par
+ * la conduite de l'Atelier (`#lib/conduite/line.ts`, phase B1) : la même ligne
+ * y reçoit la même réponse que dans l'Atelier et `pnpm math`. La calculatrice
+ * refuse AVANT ce qu'elle n'a pas (préréglage, genres qu'elle ne garde pas,
+ * 30 noms, « Remplacer f ? ») et habille APRÈS (exacte et approchée, 7 chiffres
+ * significatifs). Elle ne calcule rien elle-même (D1) ; elle n'appelle plus le
+ * registre en direct pour Calculs.
  *
  * Tout reste dans le navigateur (décision 25) : aucun appel au serveur.
  *
@@ -19,12 +20,17 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
 import type { FunctionBindings } from '#lib/mathAST/eval/function-bindings.ts';
 import { inAngleUnit, type AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
-import { readDefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
+import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
 import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
-import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
-import { commandCatalog, resolveCommand } from '#lib/atelier/commands.ts';
+import { commandCatalog } from '#lib/atelier/commands.ts';
+import { gridFunctionNameIn, isStatistic } from '#lib/atelier/grid-functions.ts';
+import { constructionWordIn } from '#lib/atelier/construction-read.ts';
+import { withoutMeasureCalls } from '#lib/atelier/measures-read.ts';
+import { looksLikePoint } from '#lib/atelier/geometry.ts';
+import { previewInput, runInput, type CalcResult, type LineSession } from '#lib/conduite/line.ts';
+import { bareHolderOf } from '#lib/conduite/bare-holder.ts';
 import { calcTextOf, commandWords, type CommandWord } from '#lib/atelier/natural-input.ts';
 import {
 	acceptedCommands,
@@ -37,7 +43,14 @@ import {
 	type Preset
 } from './presets';
 import { significant } from './significant';
-import { defineName, sequencesRefusal, type Definition, type NameMemory } from './names';
+import {
+	confirmOf,
+	keepRefusal,
+	POINTS_REFUSAL,
+	sequencesRefusal,
+	undoUnready,
+	type NameMemory
+} from './names';
 
 // Types
 
@@ -62,6 +75,15 @@ export interface CalculsSettings {
 	readonly replace?: boolean;
 	/** Les applications que l'élève voit (une question) ; absentes : toutes celles du préréglage */
 	readonly apps?: readonly AppId[];
+}
+
+/** Une réponse à habiller : celle du registre, ou d'une ligne de calcul de la conduite. */
+export interface Answered {
+	/** La réponse exacte, en LaTeX */
+	readonly answer?: string;
+	/** La valeur à pleine précision, en LaTeX (`0{,}9166…`) */
+	readonly fullDecimal?: string;
+	readonly fullDecimalExact?: boolean;
 }
 
 /** Ce que l'écran montre d'une ligne, et ce que devient `Ans`. */
@@ -125,6 +147,19 @@ const PLAIN_DECIMAL = /^-?\d+(?:\{,\}\d+)?$/;
 
 const UNREADABLE = 'Cette ligne ne se lit pas.';
 
+/** Une ligne que la conduite rangerait (une courbe, une loi…) : la calculatrice ne la garde pas. */
+const NOT_KEPT = 'Cette ligne ne se garde pas dans cette calculatrice.';
+
+/** Un terme de suite cité (`u_3`, `v_{10}`, `u_{n+1}` ; pas `v_{max}`) : les suites ne sont pas (encore) dans la calculatrice. */
+const SEQUENCE_TERM_CITED =
+	/(?<![A-Za-z\\])[uvw]_(?:\d+|n|\{(?:\d+|n(?:[+-]\d+)?)\})(?![A-Za-z\d])/;
+
+/** `A(1 ; 2)` : un point écrit comme au collège, une majuscule devant son couple. */
+const POINT_CALL = /^\s*[A-Z](?:_\{?\w+\}?)?\s*\([^()]*;[^()]*\)\s*$/;
+
+/** La sortie d'une erreur du registre, telle que la conduite la recopie. */
+const CALCULATION_ERROR = /^Erreur de calcul : /;
+
 /**
  * Les commandes d'analyse : le registre y lit sin / cos / tan en radians. En
  * DEG, une expression qui les écrit directement est refusée (revue de K8 :
@@ -173,7 +208,11 @@ function refusal(message: string): CalculsOutcome {
  * contexte de l'Atelier, lui, ne change pas (il n'a pas d'`angleUnit`).
  */
 export function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
-	const base = calculationContextOf(memory);
+	return inCalculatorUnit(calculationContextOf(memory), angleUnit);
+}
+
+/** Le contexte `base` lu par la calculatrice : pleine précision, l'unité choisie (`contextOf`). */
+function inCalculatorUnit(base: CalculationContext, angleUnit: AngleUnit): CalculationContext {
 	if (angleUnit === 'rad') return { ...base, angleUnit, fullPrecision: true };
 	const valueNames = [...base.values.keys()];
 	// Une valeur nommée aussi : `a = sin(30)` puis `a` → 1/2, pas sin(30 rad)
@@ -204,16 +243,6 @@ export function helpLines(preset: Preset): string[] {
 	return lines;
 }
 
-/** Ce que l'écran montre d'une ligne qui définit. */
-function definitionOutcome(definition: Definition): CalculsOutcome {
-	if (definition.kind === 'refusal') return refusal(definition.message);
-	if (definition.kind === 'confirm') return definition;
-	return {
-		kind: 'stored',
-		message: definition.replaced ? 'Remplacé dans la mémoire.' : 'Gardé dans la mémoire.'
-	};
-}
-
 /** Le refus d'une commande qui n'est pas dans ce préréglage, qui dit ce qui existe. */
 function commandRefusal(french: string, preset: Preset, apps?: readonly AppId[]): string {
 	const existing = acceptedCommands(preset, apps).filter((word) => word !== HELP_COMMAND);
@@ -240,7 +269,7 @@ function writingRefusal(text: string, preset: Preset): string | null {
  * fonction trigonométrique ne montre que l'approchée (Q8).
  */
 export function dressed(
-	result: ReplExecutionResult,
+	result: Answered,
 	angleUnit: AngleUnit
 ): { exact?: string; relation?: '=' | '≈'; approx?: string } {
 	const exact = result.answer;
@@ -268,7 +297,7 @@ export function dressed(
  * relu en degrés une seconde fois, ou `\sin(1)` calculé en RAD puis relu en
  * DEG après la bascule (revue de K1).
  */
-function nextAns(result: ReplExecutionResult, ans: string | null): string | null {
+function nextAns(result: Answered, ans: string | null): string | null {
 	const exact = result.answer;
 	if (exact !== undefined && !TRIGONOMETRY.test(exact)) return exact;
 	return result.fullDecimal ?? ans;
@@ -312,17 +341,17 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
-	const context = contextOf(memory, angleUnit);
+	const session = lineSessionOf(engine, memory, angleUnit);
 
 	if (command === undefined) {
-		// Une ligne qui définit (K7) : la lecture du registre, comme `pnpm math`
+		// Une ligne qui définit (K7) : la lecture du registre, celle de la conduite
 		// (`u_{n+1} = …`, l'écriture du cours, lue `u(n+1) = …`)
 		const written = withCallNotation(text);
-		const reading = readDefinitionLine(written, context);
+		const reading = readDefinitionLine(written, contextOf(memory, angleUnit));
 		if (reading?.reads === 'refusal') return refusal(reading.message);
 		if (reading?.reads === 'first-term') return refusal(sequencesRefusal(preset));
 		if (reading?.reads === 'definition') {
-			return definitionOutcome(defineName(memory, reading.line, preset, replace));
+			return defineLine(session, text, reading.line, settings, replace);
 		}
 		// `u(0) = 3`, `f(2) = 5` sans u ni f : un premier terme ou une image qu'on
 		// pose, pas une comparaison ; f connue, c'est une comparaison jugée
@@ -353,29 +382,161 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		const head = text.split(' ')[0];
 		const word = engine.allWords.find((w) => w.forms.includes(head.toLowerCase()));
 		if (word !== undefined) return refusal(commandRefusal(word.french, preset, apps));
+		const elsewhere = elsewhereRefusal(text, memory, preset);
+		if (elsewhere !== null) return refusal(elsewhere);
 	}
 
 	// Aussi derrière une commande : `simplifier ln(x)` reste refusé au collège (revue)
 	const refused = writingRefusal(text, preset);
 	if (refused !== null) return refusal(refused);
 
-	const line = command === undefined ? text : resolveCommand(text);
-	const result = engine.registry.executeTyped(line, context);
-	if (!result.success) return refusal(result.error?.message || result.output || UNREADABLE);
-	// Une définition que le registre reconnaîtrait encore (suite par récurrence, C5) :
-	// la phrase, pas l'écho de la ligne
-	if (result.definition !== undefined) return refusal(sequencesRefusal(preset));
-	const note = result.note === undefined ? {} : { note: result.note };
+	// L'aperçu de la conduite d'abord : ce qui rangerait n'est pas dans la calculatrice
+	const preview = previewInput(session, text);
+	if (preview.kind !== 'reponse') return refusal(NOT_KEPT);
+	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
+	// dernière réponse, qu'une conversion relit (`3 km en m`)
+	return outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
+}
 
-	if (command !== undefined) {
-		// Une commande : la réponse du registre, mot pour mot (D1) ; `Ans` ne change pas
-		return result.answer === undefined
-			? { kind: 'answer', text: result.output, ans, ...note }
-			: { kind: 'answer', exact: result.answer, ans, ...note };
+/**
+ * La session de la conduite sur la mémoire de la calculatrice : sans écran,
+ * pleine précision (7 chiffres significatifs), l'unité d'angle choisie.
+ */
+function lineSessionOf(
+	engine: CalculsEngine,
+	memory: NameMemory,
+	angleUnit: AngleUnit
+): LineSession {
+	return {
+		atelier: bareHolderOf(memory),
+		engine: engine.registry,
+		fullPrecision: true,
+		readContext: (context) => inCalculatorUnit(context, angleUnit)
+	};
+}
+
+/**
+ * Ce qui se calcule ailleurs, ou que la calculatrice n'a pas, dit par elle
+ * avant la conduite (phase 0 de B1, Q-B4), ou `null`.
+ */
+function elsewhereRefusal(text: string, memory: NameMemory, preset: Preset): string | null {
+	// `mediane(L)` : la conduite parle de la grille de l'Atelier, que la calculatrice n'a pas
+	const grid = gridFunctionNameIn(text);
+	if (grid === 'MEDIANE') return 'La médiane se calcule dans l’application Statistiques.';
+	if (grid !== null && isStatistic(grid)) {
+		return 'Les statistiques d’une liste se calculent dans l’application Statistiques.';
 	}
-	const shown = dressed(result, angleUnit);
+	if (grid !== null) return `${grid} n’est pas une fonction de cette calculatrice.`;
+	// `milieu(A, B)`, `distance(A, B)`, `(1 ; 2)`, `A(1 ; 2)` : la géométrie n'est pas
+	// dans la calculatrice (la conduite proposerait de nommer le point)
+	if (
+		constructionWordIn(text) !== null ||
+		withoutMeasureCalls(text, 'text') !== text ||
+		looksLikePoint(text) ||
+		POINT_CALL.test(text)
+	) {
+		return POINTS_REFUSAL;
+	}
+	// `u_3` : un terme de suite, sauf une valeur gardée sous ce nom
+	const term = SEQUENCE_TERM_CITED.exec(text)?.[0];
+	if (term !== undefined && memory.get(term.replace(/[{}]/g, '')) === undefined) {
+		return sequencesRefusal(preset);
+	}
+	return null;
+}
+
+/**
+ * Une ligne qui définit (K7) : la calculatrice refuse ce qu'elle ne garde pas,
+ * demande avant de remplacer une fonction (décision 32, d'après l'aperçu de la
+ * conduite), puis la conduite range ; pas prête (Q-K7-4), rien n'est gardé.
+ */
+function defineLine(
+	session: LineSession,
+	text: string,
+	line: DefinitionLine,
+	settings: CalculsSettings,
+	replace: boolean
+): CalculsOutcome {
+	const { memory, preset, angleUnit, ans } = settings;
+	const refused = keepRefusal(memory, line, preset);
+	if (refused !== null) return refusal(refused);
+
+	const preview = previewInput(session, text);
+	// La conduite y répond sans ranger (`f'(x) = 3x` refusé, une égalité jugée)
+	if (preview.kind === 'reponse') return outcomeOf(preview.result, false, angleUnit, ans);
+	if (preview.kind === 'ranger') return refusal(NOT_KEPT);
+
+	const { plan } = preview;
+	// Un genre que `keepRefusal` n'aurait pas vu : rien n'est rangé
+	if (plan.kind !== 'value' && plan.kind !== 'function') return refusal(NOT_KEPT);
+	const confirm = confirmOf(memory, plan, replace);
+	if (confirm !== null) return confirm;
+
+	const result = runInput(session, text);
+	if (result.kind === 'refus') return refusal(result.message);
+	if (result.kind !== 'definition') return outcomeOf(result, false, angleUnit, ans);
+	const unready = undoUnready(memory, result.name, plan.existing);
+	if (unready !== null) return refusal(unready);
+	return {
+		kind: 'stored',
+		message: plan.existing === undefined ? 'Gardé dans la mémoire.' : 'Remplacé dans la mémoire.'
+	};
+}
+
+/**
+ * Une grandeur (Q-B1) : l'approchée écrit son unité `\\unit{km}`, l'exacte
+ * `\\mathrm{km}` ; écrite comme l'exacte, et seule quand elles se confondent
+ * (`3 km`, pas « 3 km = 3 km », revue de B1).
+ */
+function withUnitsWritten(shown: ReturnType<typeof dressed>): ReturnType<typeof dressed> {
+	if (shown.approx === undefined || !shown.approx.includes('\\unit{')) return shown;
+	const approx = shown.approx.replace(/\\unit\{([^{}]*)\}/g, '\\mathrm{$1}');
+	if (shown.relation === '=' && approx === shown.exact) return { exact: shown.exact };
+	return { ...shown, approx };
+}
+
+/** La réponse de la conduite, habillée par la calculatrice (décision 14). */
+function outcomeOf(
+	result: CalcResult,
+	isCommand: boolean,
+	angleUnit: AngleUnit,
+	ans: string | null
+): CalculsOutcome {
+	switch (result.kind) {
+		case 'vide':
+			return refusal('Tape un calcul.');
+		case 'refus':
+			return refusal(
+				result.note === undefined ? result.message : `${result.message} ${result.note}`
+			);
+		case 'definition':
+			// Une ligne lue autrement par la calculatrice : rien n'est gardé hors de `defineLine`
+			return refusal(NOT_KEPT);
+		case 'calcul':
+		case 'commande':
+			break;
+	}
+	const note = result.note === undefined ? {} : { note: result.note };
+	if (result.latex === undefined) {
+		// Un calcul sans résultat (ni LaTeX ni arbre) : une erreur de lecture (`2+`) ou du
+		// registre (`1/0`) que la conduite recopie ; la phrase, en refus
+		if (result.kind === 'calcul' && result.ast === undefined) {
+			return refusal(result.output.replace(CALCULATION_ERROR, '') || UNREADABLE);
+		}
+		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
+	}
+	// Une commande : la réponse de la conduite, mot pour mot (D1, Q-B2) ; `Ans` ne change pas
+	if (isCommand || result.kind === 'commande') {
+		return { kind: 'answer', exact: result.latex, ans, ...note };
+	}
+	const answered: Answered = {
+		answer: result.latex,
+		...(result.fullDecimal !== undefined && { fullDecimal: result.fullDecimal }),
+		...(result.fullDecimalExact !== undefined && { fullDecimalExact: result.fullDecimalExact })
+	};
+	const shown = withUnitsWritten(dressed(answered, angleUnit));
 	if (shown.exact === undefined && shown.approx === undefined) {
 		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
 	}
-	return { kind: 'answer', ...shown, ans: nextAns(result, ans), ...note };
+	return { kind: 'answer', ...shown, ans: nextAns(answered, ans), ...note };
 }

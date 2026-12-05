@@ -5,21 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3695 (conduite-commune) : B1 peut partir._
+_Mis à jour le 2026-12-05, B1 écrite et revue, PR ouverte._
 
-- **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). Les 7 cas « à confirmer » sont
-  confirmés dans le vrai champ, et la conduite de l'Atelier répond juste à tous (§ « Les 7 cas »).
-- **Prochaine action** : écrire B1 (Calculs par la conduite, § « Brancher la calc — phase 0 »,
-  validée) : `git merge origin/main` dans le worktree d'abord (#3695), lire `docs/systeme/conduite.md`
-  et § « conduite-commune mergée » (`previewInput`, `fullPrecision`).
-- **En attente de David** : rien (phase 0 validée : Q-B1 à Q-B4 en (a), § « validée »).
-- **Pièges en cours** : sonde versée sur la branche (`scripts/sondes/calculatrice/`, fixtures
-  `tests/fixtures/calculatrice/sonde-*.json`). Test de non-régression : comparer à `runInput` d'un
-  `new Atelier()`, pas à `pnpm math`. Premier caractère perdu si on tape juste après le clic dans
-  le champ (attendre 400 ms). K11b attend V188. `2^(10^9)` exact gèle.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`
-  (sonde versée, poussée ; pas de PR ; serveur arrêté). Extraction : worktree `ubumaths-wt-conduite-commune`, branche
-  `refactor/conduite-commune`, qui prévient au merge.
+- **État** : B1 (Calculs par la conduite) écrite, revue Opus corrigée (DEG des commandes à
+  travers un nom), PR ouverte sur `feat/calculatrice-conduite` (§ « B1 — écriture », « B1 — revue »).
+- **Prochaine action** : après le merge, B2 (Fonctions, Tableau, Statistiques : leurs 6 appels au
+  registre passent par la conduite), puis K12.
+- **En attente de David** : `c(2)` après le refus de `c(x) = kx` → `2c` comme l'Atelier (reco a), ou
+  refus propre à la calc (b) ? (§ « B1 — écriture », dernier point).
+- **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu) et L149 (aperçu d'une
+  conversion) au registre. Comparer à `runInput` d'un `new Atelier()`, pas à `pnpm math`. Premier
+  caractère perdu si on tape juste après le clic (attendre 400 ms). K11b attend V188.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`.
 
 ---
 
@@ -1754,3 +1751,45 @@ code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'éc
   Ligne « ≈ » (valeur approchée citée) : `fullDecimalExact` = false.
 - Phrase de `dériver` seul : écart **V217** au registre, hors B1.
 - Doc : `docs/systeme/conduite.md`.
+
+### B1 — écriture (2026-12-05, branche `feat/calculatrice-conduite`)
+
+- `calculs.ts` : `runLine` passe par la conduite. Session `lineSessionOf` = `bareHolderOf(mémoire)`,
+  `fullPrecision`, `readContext` (unité d'angle). Refus de la calc **avant** (inchangés, plus
+  `elsewhereRefusal` : grille → Statistiques, géométrie → « Les points… », `u_3` → suites) ;
+  aperçu (`previewInput`) : `ranger` → « Cette ligne ne se garde pas dans cette calculatrice. » ;
+  `reponse` → **relancée par `runInput`** (l'aperçu d'une conversion ne retient pas la dernière
+  réponse : écart **L149**). Habillage **après** (`outcomeOf`, `dressed` sur un type étroit
+  `Answered`).
+- Définitions (`defineLine`) : `keepRefusal` (genres, grandeurs, 30 noms ; point avant liste) →
+  aperçu (`plan.existing` → `confirmOf`, décision 32) → `runInput` range → `undoUnready` (Q-K7-4).
+  `defineName` retiré ; `restoreNames` garde le geste commun en direct.
+- Conduite : `LineSession.readContext` (appliqué dans `calculate`) ; `fullDecimal` en LaTeX avec la
+  virgule (`resultWithDecimalComma`), comme la porte du registre.
+- `grid-functions.ts` : `gridFunctionNameIn` (extrait de `gridFunctionCalledIn`).
+- Tests : `calculs-conduite.test.ts` (33) — phase 0 nominal / limite / erreur, et non-régression des
+  lignes de la sonde contre `runInput` d'un `new Atelier()` (liste `DIFFERENCES` des refus voulus) ;
+  **rouges sans le branchement (21)**. Q-B2 : test de `limite` mis à jour.
+- Vu dans le vrai champ (Chromium, `champ.mjs`) : `2/3+1/4`, `3 km en m` → `3 km = 3000 m`,
+  `2 h 30 min`, `f(2)` → −2, `A = (0;0)`, `milieu(A, B)` → points, `u_3` → suites, `1/0`.
+  **Écart trouvé** : `f'(x) = 3x` tapé au clavier → « faux », dans l'Atelier aussi : le champ écrit
+  `f^{\prime}`, que `calcTextOf` ne lit pas (écart **V218**, au registre ; la calc dit la même chose
+  que l'Atelier).
+- **Écart avec la phase 0, à reposer à David** : `c(2)` après le refus de `c(x) = kx` répond `2c`,
+  pas « « c » n'est pas définie ». La phase 0 le promettait d'après une mémoire où c était « en
+  attente » ; sans c, l'Atelier répond `2c` lui aussi (un produit). Pas de règle inventée.
+
+### B1 — revue (2026-12-05, `code-reviewer` Opus : « à corriger », un bloquant)
+
+- **Bloquant corrigé** : en DEG, une commande qui cite un nom (`intégrer f de 0 à 90`, `dériver f`,
+  `évaluer`, `simplifier f(60)`, `tabuler f`, `limite g(x)/x`, une valeur `a = sin(30)`) lisait le
+  corps en radians : les remplacements de noms de la conduite lisaient le contexte brut. Toutes
+  les lectures passent par `sessionContextOf` (`readContext`), `.tabuler` aussi. Tests rouges
+  sans le correctif.
+- **Corrigé** : une erreur de lecture (`2+`, `\sqrt{}`) montrée en réponse → refus (calcul sans
+  LaTeX ni arbre) ; la sonde distingue maintenant réponse et refus. `3 km` montré « 3 km = 3 km »
+  → la grandeur seule (`withUnitsWritten`). `v_{max}` pris pour un terme de suite → motif borné
+  aux indices numériques et `n±k`. Garde `plan.kind` (valeur ou fonction) avant de ranger.
+- **Laissé, sans effet visible** : la relance par `runInput` écrit la dernière réponse de la
+  mémoire (un second « Ans » caché que la calc ne lit pas) ; la passer en `quiet` casserait les
+  conversions (L149).

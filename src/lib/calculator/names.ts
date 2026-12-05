@@ -3,10 +3,12 @@
  * et 32 ; phase 0 de K7 validée par David le 2026-12-03).
  *
  * La calculatrice a SA mémoire des objets (ADR 0048) : la classe commune
- * `ObjectMemory`, rangée par le geste commun (`planDefinition`, puis
- * `storeDefinition`), comme `pnpm math`. Elle n'y range que des valeurs et des
- * fonctions : les suites viennent avec K10, le reste (listes, ensembles après
- * « sur », morceaux, points, grandeurs) n'est pas dans la calculatrice.
+ * `ObjectMemory`, rangée par la conduite de l'Atelier (`calculs.ts`, depuis B1),
+ * comme `pnpm math`. Elle n'y range que des valeurs et des fonctions : les
+ * suites viennent avec K10, le reste (listes, ensembles après « sur »,
+ * morceaux, points, grandeurs) n'est pas dans la calculatrice. Ce module dit ce
+ * qu'elle refuse avant la conduite (`keepRefusal`), quand elle demande
+ * (`confirmOf`) et ce qu'elle défait après (`undoUnready`).
  *
  * Deux règles propres à la calculatrice :
  * - décision 32 : `f(x) = …` sur une f qui existe demande avant de remplacer ;
@@ -20,7 +22,11 @@
  */
 
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
-import { planDefinition, storeDefinition } from '#lib/object-memory/definition.ts';
+import {
+	planDefinition,
+	storeDefinition,
+	type DefinitionPlan
+} from '#lib/object-memory/definition.ts';
 import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
 import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
@@ -64,6 +70,9 @@ export const MAX_NAME_LINE_LENGTH = 500;
 /** `u_0 = 3`, `v_1 = 5` : un terme de suite, comme on l'écrit au lycée (pas une valeur `u_0`). */
 const SEQUENCE_TERM = /^[uvw]_\d+$/;
 
+/** Les points (et ce qui en construit ou en mesure) : pas dans la calculatrice. */
+export const POINTS_REFUSAL = 'Les points ne sont pas dans cette calculatrice.';
+
 const KINDS_KEPT: ReadonlySet<AtelierObject['kind']> = new Set(['value', 'function']);
 
 // Fonctions
@@ -90,11 +99,10 @@ function shapeRefusal(line: DefinitionLine, preset: Preset): string | null {
 	if (piecesOf(body, readingMode('text')) !== null) {
 		return 'Les fonctions par morceaux ne sont pas dans cette calculatrice.';
 	}
+	// Un point d'abord : `A = (0;0)` a un point-virgule, ce n'est pas une liste
+	if (parameter === undefined && looksLikePoint(body)) return POINTS_REFUSAL;
 	if (parameter === undefined && body.includes(';')) {
 		return 'Les listes ne sont pas dans cette calculatrice.';
-	}
-	if (parameter === undefined && looksLikePoint(body)) {
-		return 'Les points ne sont pas dans cette calculatrice.';
 	}
 	return null;
 }
@@ -127,33 +135,34 @@ function chipLatex(memory: NameMemory, object: AtelierObject): string {
 }
 
 /**
- * Ranger ce que la ligne définit. `replace` : l'élève a choisi « Remplacer f »
- * (décision 32) ; une valeur se remplace toujours sans demander.
+ * Ce que la calculatrice ne garde pas, avant la conduite (genres, grandeurs,
+ * 30 noms), ou `null` : la ligne peut passer.
  */
-export function defineName(
+export function keepRefusal(
 	memory: NameMemory,
 	line: DefinitionLine,
-	preset: Preset,
-	replace = false
-): Definition {
+	preset: Preset
+): string | null {
 	const refused = shapeRefusal(line, preset);
-	if (refused !== null) return { kind: 'refusal', message: refused };
-	if (isQuantity(memory, line)) {
-		return { kind: 'refusal', message: 'Les grandeurs ne se gardent pas dans cette calculatrice.' };
-	}
+	if (refused !== null) return refused;
+	if (isQuantity(memory, line)) return 'Les grandeurs ne se gardent pas dans cette calculatrice.';
 	if (memory.get(line.name) === undefined && memory.objects.length >= MAX_NAMES) {
-		return {
-			kind: 'refusal',
-			message: `${MAX_NAMES} noms au plus : efface-en un dans la mémoire.`
-		};
+		return `${MAX_NAMES} noms au plus : efface-en un dans la mémoire.`;
 	}
+	return null;
+}
 
-	const planned = planDefinition(memory, { ...line, body: line.body.trim() }, 'text');
-	if (!planned.ok) return { kind: 'refusal', message: planned.message };
-	const { plan } = planned;
+/**
+ * Décision 32 : une fonction n'est jamais remplacée en silence. Ce que l'écran
+ * demande, d'après l'aperçu de la conduite (`plan`), ou `null`. `replace` :
+ * l'élève a choisi « Remplacer f » ; une valeur se remplace sans demander.
+ */
+export function confirmOf(
+	memory: NameMemory,
+	plan: DefinitionPlan,
+	replace: boolean
+): Extract<Definition, { kind: 'confirm' }> | null {
 	const before = plan.existing;
-
-	// Décision 32 : une fonction n'est jamais remplacée en silence
 	if (
 		before?.kind === 'function' &&
 		!replace &&
@@ -161,28 +170,34 @@ export function defineName(
 	) {
 		return { kind: 'confirm', name: plan.name, current: chipLatex(memory, before) };
 	}
+	return null;
+}
 
-	const stored = storeDefinition(memory, plan);
-	if (!stored.ok) return { kind: 'refusal', message: stored.message };
-
-	// Q-K7-4 : pas prêt (un nom inconnu cité) → rien n'est gardé, l'objet d'avant revient
-	const object = memory.get(plan.name) ?? stored.object;
-	if (object.status !== 'ok') {
-		const message = notReadyMessage(object);
-		if (before === undefined) {
-			memory.remove(plan.name);
-		} else {
-			memory.update(
-				before.name,
-				before.definition,
-				before.provenance,
-				before.kind === 'function' ? before.letter : undefined,
-				before.kind === 'function' ? (before.interval ?? null) : undefined
-			);
-		}
-		return { kind: 'refusal', message };
+/**
+ * Q-K7-4, après que la conduite a rangé `name` : pas prêt (un nom inconnu
+ * cité) → rien n'est gardé, l'objet d'avant (`before`) revient ; rend le
+ * refus. Prêt : `null`.
+ */
+export function undoUnready(
+	memory: NameMemory,
+	name: string,
+	before: AtelierObject | undefined
+): string | null {
+	const object = memory.get(name);
+	if (object === undefined || object.status === 'ok') return null;
+	const message = notReadyMessage(object);
+	if (before === undefined) {
+		memory.remove(name);
+	} else {
+		memory.update(
+			before.name,
+			before.definition,
+			before.provenance,
+			before.kind === 'function' ? before.letter : undefined,
+			before.kind === 'function' ? (before.interval ?? null) : undefined
+		);
 	}
-	return { kind: 'stored', replaced: before !== undefined };
+	return message;
 }
 
 /** Les noms prêts, dans l'ordre où ils ont été créés. */

@@ -109,3 +109,17 @@ question au registre et gardent ce qui est propre au tableur.
 fonctions de tableur y entreraient sans rien gagner, car aucune réponse n'y est doublée. Écarté
 aussi : la grille comme calculateur à part, en corrigeant seulement les degrés et les grands
 entiers. Deux chemins restent alors pour la même question, et le prochain désaccord reviendrait.
+
+## Complément du 2026-12-05 : la calculatrice passe par la conduite
+
+**Constat** (sonde de 54 lignes, chantier `calculatrice`, § « Les 7 cas ») : l'application Calculs
+appelait le registre en direct (`executeTyped`), sans la conduite de l'Atelier. Même ligne,
+réponses différentes : `f'(x) = 3x` jugé « faux », `A = (0;0)` refusé comme une liste,
+`3 km en m` lu comme un produit de lettres.
+
+**Décision** (David, 2026-12-05, recos validées) : **la calculatrice n'appelle plus le registre
+en direct, elle passe par la conduite** (`#lib/conduite/line.ts`, sortie de l'Atelier par le
+chantier `conduite-commune`). Ses refus viennent **avant** : préréglage, genres qu'elle ne garde
+pas, 30 noms, « Remplacer f ? », géométrie, fonctions de la grille. Son habillage vient
+**après** : 7 chiffres significatifs, `=` / `≈`. Calculs passe en B1, les applications
+Fonctions, Tableau et Statistiques en B2.

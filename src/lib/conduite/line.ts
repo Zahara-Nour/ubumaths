@@ -22,6 +22,7 @@ import { assignmentRefusal } from '#lib/mathAST/cli/core/assignment-refusal.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
@@ -257,6 +258,13 @@ export interface LineSession {
 	 * est la même.
 	 */
 	readonly fullPrecision?: true;
+	/**
+	 * Le contexte de calcul tel que l'outil le lit : la calculatrice en degrés y
+	 * relit le corps de ses fonctions en degrés (chantier `calculatrice`, B1).
+	 * Appliqué à chaque calcul du registre (`calculate`). Absent : le contexte de
+	 * la mémoire, tel quel.
+	 */
+	readonly readContext?: (context: CalculationContext) => CalculationContext;
 }
 
 /**
@@ -1013,8 +1021,9 @@ function tabulationText(
 	argument: string
 ): ReturnType<typeof simulateCommand> {
 	// La porte qui lit la virgule décimale (`pas 0,5`), à l'aller et au retour
-	const memory = session.atelier.memory;
-	const result = session.engine.executeTyped(`.tabulate ${argument}`, consoleContextOf(memory));
+	const live = consoleContextOf(session.atelier.memory);
+	const context = session.readContext === undefined ? live : session.readContext(live);
+	const result = session.engine.executeTyped(`.tabulate ${argument}`, context);
 	return result.success
 		? { ok: true, text: result.output }
 		: { ok: false, message: result.error?.message ?? result.output };
@@ -1111,7 +1120,8 @@ function calculate(
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
 	const memory = session.atelier.memory;
-	const context = consoleContextOf(memory);
+	const live = consoleContextOf(memory);
+	const context = session.readContext === undefined ? live : session.readContext(live);
 	const result = session.engine.execute(
 		line,
 		session.fullPrecision === true ? { ...context, fullPrecision: true } : context,
@@ -1134,8 +1144,18 @@ function calculate(
  * elle cite un objet mais ne se lit pas.
  */
 function namesReplaced(session: LineSession, text: string): string | null {
-	const { memory } = session.atelier;
-	return contextExpression(text, calculationContextOf(memory));
+	return contextExpression(text, sessionContextOf(session));
+}
+
+/**
+ * Le contexte de calcul de la mémoire, tel que l'outil le lit (`readContext`) :
+ * pour chaque lecture qui remplace un nom par sa formule, comme pour le calcul
+ * (`calculate`). Sinon la calculatrice en degrés lirait `f(x) = cos(x)` en
+ * radians dans `.intégrer f`, `.dériver f` (revue de B1).
+ */
+function sessionContextOf(session: LineSession): CalculationContext {
+	const context = calculationContextOf(session.atelier.memory);
+	return session.readContext === undefined ? context : session.readContext(context);
 }
 
 /** Exécuter une commande, après l'avoir traduite vers ce que comprend le moteur. */
@@ -1197,7 +1217,7 @@ function runCommand(session: LineSession, input: string): CalcResult {
 			? undefined
 			: catalogCommandOf(session.engine, typedLine.slice(1, space).trim())?.name.toLowerCase();
 	if (name === 'eval') {
-		const recurrences = calculationContextOf(session.atelier.memory).recurrences;
+		const recurrences = sessionContextOf(session).recurrences;
 		const term = evaluatedTermLine(typedLine.slice(space + 1), (n) => recurrences?.has(n) === true);
 		if (term !== null) {
 			const line = computeInput(session, term, 'text');
@@ -1333,7 +1353,7 @@ function runEngineCommand(
 		const piecewise = piecewiseRefusalIn(
 			name,
 			resolved.slice(space + 1),
-			calculationContextOf(session.atelier.memory),
+			sessionContextOf(session),
 			`.${known.french}`
 		);
 		if (piecewise !== null) return { kind: 'refus', message: piecewise };
@@ -1426,7 +1446,7 @@ function runEngineCommand(
 	// V58 : `.dériver f` avec f en erreur répondait `d/dx(f) = 0`. Les
 	// simulations lisent des noms de listes, pas des objets à calculer
 	if (SIMULATIONS[known.name] === undefined) {
-		const broken = refusedObjectIn(typedArgument, calculationContextOf(session.atelier.memory));
+		const broken = refusedObjectIn(typedArgument, sessionContextOf(session));
 		if (broken !== null) return { kind: 'refus', message: broken };
 		// P9 : `.dériver A` répondait `d/dA(A) = 1` — le refus d'un calcul. Lu dans
 		// le TEXTE : l'argument porte des mots-clés (`en x=1`, `; t`) qu'aucun
@@ -1441,11 +1461,7 @@ function runEngineCommand(
 	// registre, avant les commandes que l'Atelier sert lui-même. Dans une série, un
 	// terme (`.stats v(1) ; 3`) est une valeur comme une autre (Q-C8-1)
 	if (SIMULATIONS[known.name] === undefined && !SERIES_COMMANDS.has(known.name)) {
-		const recurrence = recurrenceRefusalIn(
-			known.name,
-			typedArgument,
-			calculationContextOf(session.atelier.memory)
-		);
+		const recurrence = recurrenceRefusalIn(known.name, typedArgument, sessionContextOf(session));
 		if (recurrence !== null) return { kind: 'refus', message: recurrence };
 	}
 
@@ -1453,11 +1469,7 @@ function runEngineCommand(
 	// la réponse en dépend : refus, avant toute substitution. Les simulations
 	// lisent des noms de listes
 	if (SIMULATIONS[known.name] === undefined) {
-		const pendingRefused = awaitedRefusalIn(
-			known.name,
-			typedArgument,
-			calculationContextOf(session.atelier.memory)
-		);
+		const pendingRefused = awaitedRefusalIn(known.name, typedArgument, sessionContextOf(session));
 		if (pendingRefused !== null) return { kind: 'refus', message: pendingRefused };
 	}
 
@@ -1539,7 +1551,7 @@ function runEngineCommand(
 	// droite` n'est pas une expression, et `a` (une valeur) y est le mot `à`
 	if (known.name === 'limit') {
 		// `.limite x en L` : une liste n'est pas un point non plus (revue de C7a)
-		const list = listCitedRefusal(rawArgument, calculationContextOf(session.atelier.memory));
+		const list = listCitedRefusal(rawArgument, sessionContextOf(session));
 		if (list !== null) return { kind: 'refus', message: list };
 		return limitCommand(
 			{ atelier: session.atelier, substitute, unreadable: UNREADABLE_COMMAND },
@@ -1550,15 +1562,10 @@ function runEngineCommand(
 	// L'argument lu par le registre avec le contexte de calcul (PR C4) : les noms
 	// remplacés partie par partie, la lettre de la fonction, les refus (une lettre
 	// nommée qui vaut déjà quelque chose, la dérivée d'une suite)
-	const read = withContextArgument(
-		name,
-		rawArgument,
-		calculationContextOf(session.atelier.memory),
-		{
-			label: `.${known.french}`,
-			...(options?.onReals === true && { onReals: true })
-		}
-	);
+	const read = withContextArgument(name, rawArgument, sessionContextOf(session), {
+		label: `.${known.french}`,
+		...(options?.onReals === true && { onReals: true })
+	});
 	if (read.reads === 'refusal') {
 		return {
 			kind: 'refus',
@@ -1638,7 +1645,7 @@ function runEngineCommand(
 		else if (parsed !== undefined) {
 			const guessed = guessedVariable(
 				parsed,
-				calculationContextOf(session.atelier.memory).values.keys(),
+				sessionContextOf(session).values.keys(),
 				`.${known.french}`
 			);
 			if (!guessed.ok) return { kind: 'refus', message: guessed.message };
@@ -2630,6 +2637,10 @@ function resultWithDecimalComma(result: CalcResult): CalcResult {
 				...result,
 				output: decimalCommaText(result.output),
 				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
+				// Le LaTeX promis (`fullPrecision`) : `0{,}9166…`, comme la porte du registre
+				...(result.fullDecimal !== undefined && {
+					fullDecimal: decimalCommaLatex(result.fullDecimal)
+				}),
 				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
 				...alternativeWithDecimalComma(result.alternative),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) })
@@ -2818,7 +2829,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
 	const written = reciprocalsWrittenIn(
 		withChooseWritten(withLatexFunctionNames(text.trim())),
-		calculationContextOf(session.atelier.memory)
+		sessionContextOf(session)
 	);
 	if (written === '') return { kind: 'vide' };
 	if (!written.startsWith('.') && CHOOSE_LEFT.test(written)) {
@@ -2863,11 +2874,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		if (isLawQueryLine(session.atelier, input)) return eventProbability(session, input);
 		// `f⁻¹(5)` : f sans réciproque, ou 5 hors de l'ensemble de départ de f⁻¹
 		// `f⁻¹(x) = 2x` ne définit rien — la lecture du registre (`context-reciprocals.ts`)
-		const inverse = citedReciprocalRefusal(
-			input,
-			calculationContextOf(session.atelier.memory),
-			true
-		);
+		const inverse = citedReciprocalRefusal(input, sessionContextOf(session), true);
 		if (inverse !== null) {
 			return {
 				kind: 'refus',
@@ -2929,11 +2936,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
 	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f
 	// existants est une question
-	const definition = readDefinitionLine(
-		input,
-		calculationContextOf(session.atelier.memory),
-		readingMode(provenance)
-	);
+	const definition = readDefinitionLine(input, sessionContextOf(session), readingMode(provenance));
 	if (definition?.reads === 'refusal') return { kind: 'refus', message: definition.message };
 	// `u(0) = 3`, `u_0 = 3` quand u est une récurrence : son premier terme (question 1)
 	if (definition?.reads === 'first-term') {
@@ -3028,7 +3031,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// V58 : un objet en erreur cité (`f(2)`, `f'(2)`, `a+1`) — le moteur ne le
 	// connaît pas et disait « Fonction inconnue : f — définis-la d'abord ».
 	// `g(x) = f⁻¹(x)` en erreur (f plus bijective) : la carte g porte la raison
-	const broken = refusedObjectIn(input, calculationContextOf(session.atelier.memory));
+	const broken = refusedObjectIn(input, sessionContextOf(session));
 	if (broken !== null) return { kind: 'refus', message: broken };
 	// ⚠️ Une dérivée d'objet indisponible se refuse ICI, en français : laissée au
 	// moteur, elle rendait « Unexpected token: ' » — un message de parseur.
