@@ -1,23 +1,20 @@
 ---
 title: La conduite d'une ligne sort de l'Atelier (module commun pour l'Atelier, pnpm math, la calculatrice) — journal
 date: 2026-12-05
-status: ouvert ; phase 0 à écrire, rien n'est codé
+status: ouvert ; phase 0 écrite, attend David
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture (rien n'est codé)._
+_Mis à jour le 2026-12-05, phase 0 écrite (rien n'est codé)._
 
-- **État** : chantier ouvert, worktree et journal seulement. Décision de David (2026-12-05, reco
-  de `registre-reference` validée, rapportée par « calc ») : sortir la conduite (`runInput`,
-  `src/lib/atelier/calcul.ts`) dans un module commun, **sans changer aucune réponse** ; puis la
-  calculatrice s'y branche (chantier `calculatrice`, phase B1, qui attend cette PR).
-- **Prochaine action** : lire `calcul.ts` en entier (~3 400 lignes) ; écrire la phase 0 (ce qui
-  part, ce qui reste à l'Atelier, nom et place du module, ce que chaque outil fournit) ; la
-  présenter à David ; **ne rien coder avant sa validation**.
-- **En attente de David** : la phase 0 (pas encore écrite).
-- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; les deux besoins de « calc » ci-dessous
-  font partie de la forme du module ; prévenir « calc » à chaque étape et au merge.
+- **État** : phase 0 écrite ci-dessous (§ « Phase 0 »), présentée à David.
+- **Prochaine action** : réponse de David à Q1 à Q4 ; puis tests (rouges pour l'aperçu), extraction,
+  imports, doc, revue `code-reviewer` en opus, une PR.
+- **En attente de David** : Q1 à Q4 de la phase 0.
+- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `une-seule-lecture.test.ts` lit le
+  fichier `atelier/calcul.ts` par son chemin ; 60 fichiers de test importent `../calcul` ; prévenir
+  « calc » à chaque étape et au merge.
 - **Worktree / branche** : `ubumaths-wt-conduite-commune`, `refactor/conduite-commune`.
 
 ## Pourquoi
@@ -46,3 +43,72 @@ facultatif), mais elle vit dans `atelier/calcul.ts`, mêlée à ce qui ne sert q
 
 « calc » garde la phase 0 du BRANCHEMENT (refus de préréglage avant la conduite, affichage après,
 Q-B1 à Q-B4) ; elle ne touche pas à l'extraction. La prévenir quand la PR est mergée.
+
+## Phase 0 (2026-12-05)
+
+### Ce qu'on a mesuré
+
+- `atelier/calcul.ts` : 3 401 lignes. Environ 3 000 forment la conduite d'une ligne (`runInput` et
+  tout ce qu'elle appelle : définitions, commandes, contrôles, approchée, virgule, degrés,
+  hypothèses). Il reste à peu près 400 lignes propres à l'Atelier : `CalcSession` (la session
+  avec l'Atelier lui-même), `valueAnswerOf` (la carte d'une mesure), `runReciprocal` (la carte
+  `f⁻¹`), `promote` (« Garder »), `runAction` (les boutons d'une carte : Dériver, Résoudre…).
+- La conduite parle à l'écran par un seul trou, `CalcHolder.screen` (facultatif) :
+  `.tabuler`, `.relever` et `.réciproque` répondent « seulement dans l'Atelier » sans lui. Rien
+  d'autre ne lit l'écran.
+- Elle appelle une quarantaine de modules de `atelier/` (étapes, lecture, grille…), tous
+  sans Svelte, sauf `commands`, `survey`, `tabulate` et `reciprocal-command`, qui n'importent que
+  le _type_ `Atelier`.
+- `pnpm math` passe déjà par elle et fabrique son `CalcHolder` sur la mémoire nue
+  (`holderOf`, `math-terminal/session.ts`). La calculatrice, non : elle lit les définitions
+  (`calculator/names.ts`, `planDefinition` / `storeDefinition`) et appelle le registre
+  (`calculator/calculs.ts`) elle-même, avec `fullPrecision: true` dans son contexte.
+
+### Ce que je propose
+
+1. **Un module `src/lib/conduite/`** : `ligne.ts` (`runInput`, `LineSession`, `CalcResult`,
+   `Alternative`), `outil.ts` (le `CalcHolder` d'aujourd'hui) et `memoire-nue.ts` (le `holderOf`
+   de `pnpm math`, que la calculatrice reprendra telle quelle).
+2. **Reste dans `atelier/calcul.ts`** : ce qui est propre à l'Atelier (liste ci-dessus), qui
+   appelle la conduite.
+3. **Les ~40 modules d'aide restent dans `atelier/` pour cette PR** : les déplacer ferait
+   ~15 000 lignes de diff sans rien changer. La conduite les importe, comme la calculatrice importe
+   déjà `atelier/engine`, `commands`, `natural-input`. Un rangement plus tard, si David le veut.
+4. **Ce que la calculatrice demande** (message de « calc ») :
+   - **un aperçu** : `runInput(session, ligne, provenance, { apercu: true })`. Une définition passe
+     tous les contrôles et rend ce qu'elle _ferait_ (créer f, remplacer f qui valait …), sans rien
+     ranger ; un calcul se fait sans toucher à la mémoire (ni mode, ni dernière réponse, comme
+     `quiet`). La calculatrice demande « Remplacer f ? », puis relance la ligne pour de vrai.
+   - **l'arbre du résultat** : il est déjà dans la réponse d'un calcul (`ast`) ; à ajouter aux
+     commandes qui rendent une valeur. La calculatrice en tire ses 7 chiffres (`significant.ts`).
+5. **Aucune réponse ne change** : les tests existants passent sans retouche, à part leur ligne
+   `import`.
+
+### Comportements
+
+- **Nominal** : dans l'Atelier et `pnpm math`, chaque ligne reçoit exactement la réponse d'avant.
+  Aperçu : avec `f(x) = x^2` gardée, `f(x) = 2x` en aperçu rend « remplace f (valait x²) », et f
+  vaut toujours x².
+- **Limite** : un aperçu sur une ligne qui n'est pas une définition (`2+3`) calcule et répond 5,
+  sans changer la dernière réponse. Un aperçu sur une définition qui cite un nom inconnu
+  (`g(x) = k x`) dit « en attente de k », sans rien ranger.
+- **Erreur** : une définition refusée en aperçu donne le même refus, mot pour mot, qu'en vrai
+  (`f(x) = ` → la même phrase).
+
+### Questions à David
+
+- **Q1. La place** : `src/lib/conduite/` (recommandé : la conduite sert aux trois outils, son nom
+  le dit), ou la laisser dans `atelier/` sous un autre nom de fichier ?
+- **Q2. Les modules d'aide** restent dans `atelier/` pour cette PR (recommandé), ou on les
+  déplace aussi (une PR énorme, aucune réponse changée) ?
+- **Q3. L'aperçu** comme ci-dessus (une option de `runInput`) : d'accord ?
+- **Q4. La phrase de `.dériver` seul** (proposition de « calc ») : elle change une réponse, donc
+  hors de cette PR. Je recommande de la mettre au registre des écarts, à côté de V216.
+
+### Tests, revue, doc
+
+- Tests d'abord : l'aperçu (rouge), et une garde « les trois outils importent `runInput` du même
+  module » (la calculatrice n'y passera qu'en B1, la garde vise l'Atelier et `pnpm math`).
+- Revue : `code-reviewer` en opus (gros diff, réponses des élèves).
+- Doc : `docs/systeme/atelier.md`, `pnpm-math.md`, `grandeurs.md`, `mathast/README.md` citent
+  `atelier/calcul.ts` ; une doc `docs/systeme/conduite.md` (ou une section de `atelier.md`).
