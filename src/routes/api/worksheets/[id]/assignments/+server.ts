@@ -18,7 +18,10 @@ import {
 	assertAssignableWorksheetVersion,
 	latestReadyWorksheetVersionId
 } from '#lib/server/worksheets/worksheet-version.ts';
-import { mainWorksheetTrackId } from '#lib/server/worksheets/worksheet-track.ts';
+import {
+	assertAssignableWorksheetTrack,
+	mainWorksheetTrackId
+} from '#lib/server/worksheets/worksheet-track.ts';
 import type { RequestHandler } from './$types';
 import { requireAuth } from '#lib/server/middleware/auth.ts';
 import { z } from 'zod';
@@ -70,7 +73,9 @@ const createAssignmentSchema = z
 		show_corrections: z.boolean().optional().default(false),
 		status: z.enum(ASSIGNMENT_STATUSES).optional().default('active'),
 		// La version distribuée (ADR 0050, A4) : sans elle, la dernière prête
-		worksheet_version_id: z.string().uuid().optional()
+		worksheet_version_id: z.string().uuid().optional(),
+		// La déclinaison distribuée (ADR 0050, point 11, Q31) : sans elle, la principale
+		worksheet_track_id: z.string().uuid().optional()
 	})
 	.refine(
 		(data) => {
@@ -366,8 +371,12 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 		if (!versionId) {
 			throw error(409, 'Aucune version prête de cette fiche à distribuer');
 		}
-		// La déclinaison distribuée : la principale, tant qu'aucun écran n'en choisit une (ADR 0050)
-		const trackId = await mainWorksheetTrackId(locals.supabase, worksheetId);
+		// La déclinaison distribuée : celle choisie (de cette fiche, B14), sinon la principale (Q31)
+		if (data.worksheet_track_id) {
+			await assertAssignableWorksheetTrack(locals.supabase, worksheetId, data.worksheet_track_id);
+		}
+		const trackId =
+			data.worksheet_track_id ?? (await mainWorksheetTrackId(locals.supabase, worksheetId));
 		if (!trackId) {
 			throw error(500, 'Impossible de lire la fiche à distribuer');
 		}
@@ -403,7 +412,11 @@ export const POST: RequestHandler = async ({ params, locals, request }) => {
 		}
 
 		// La RLS refuse en silence : la ligne rendue doit porter ce qu'on a écrit
-		if (!assignment || assignment.guidance_level !== data.guidance_level) {
+		if (
+			!assignment ||
+			assignment.guidance_level !== data.guidance_level ||
+			assignment.worksheet_track_id !== trackId
+		) {
 			logger.error('Affectation non écrite telle que demandée :', assignment?.id);
 			throw error(500, 'Impossible de créer l’affectation');
 		}

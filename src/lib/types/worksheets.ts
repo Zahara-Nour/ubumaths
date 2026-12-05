@@ -522,6 +522,8 @@ export interface WorksheetAssignmentRow {
 	worksheet_id: string;
 	/** Version de la fiche que voient les élèves (ADR 0050) */
 	worksheet_version_id: string;
+	/** Déclinaison de la fiche que voient les élèves (ADR 0050, point 11) */
+	worksheet_track_id: string;
 	title: string | null;
 	instructions: string | null;
 	individualized: boolean;
@@ -660,6 +662,8 @@ export interface WorksheetAssignmentInsert {
 	created_by: string;
 	/** Version distribuée (ADR 0050) : sans elle, la dernière prête */
 	worksheet_version_id?: string;
+	/** Déclinaison distribuée (ADR 0050, point 11) : sans elle, la principale */
+	worksheet_track_id?: string;
 }
 
 export interface WorksheetAssignmentStudentInsert {
