@@ -35,7 +35,7 @@ argument est une ligne à rejouer.
 - `terminal.ts` — `startTerminal` (readline, invite `math> `) et `replay` : lisent et écrivent,
   rien d'autre.
 - `session.ts` — `createSession()` (une `ObjectMemory`, un `WebReplEngine` sans mémoire, et la
-  `LineSession` de la conduite commune sur cette mémoire : `holderOf`) et
+  `LineSession` de la conduite commune sur cette mémoire : `bareHolderOf`, `conduite/bare-holder.ts`) et
   `runLine(session, ligne)` → `{ text, quit? }`, testée sans terminal.
 
 ## Ce que fait une ligne
@@ -45,7 +45,7 @@ argument est une ligne à rejouer.
    prêt : `g(x) = b x — En attente de « b », …`), `.supprimer f` (`removeWithDependents` : ce qui
    en dépendait part avec, et c'est dit), `.renommer f g` (`rename`).
 3. **Toute autre ligne, commande comprise,** passe par **la conduite de l'Atelier** (`runInput`,
-   `atelier/calcul.ts`, étape D, PR D1 et D2) : mêmes contrôles dans le même ordre, même rangement
+   `conduite/line.ts`, étape D, PR D1 et D2 ; [conduite.md](conduite.md)) : mêmes contrôles dans le même ordre, même rangement
    dans la mémoire, même réponse. `session.ts` écrit seulement ce qu'elle rend : le texte d'un
    calcul ou d'un refus (suivi de sa note sur une ligne à elle), ou la ligne de l'objet rangé,
    comme sa carte l'écrit (`f(x) = x^2 sur [0 ; 5]`, `u(n+1) = 2u(n) avec u(0) = 3`,

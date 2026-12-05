@@ -1,20 +1,21 @@
 ---
 title: La conduite d'une ligne sort de l'Atelier (module commun pour l'Atelier, pnpm math, la calculatrice) — journal
 date: 2026-12-05
-status: ouvert ; phase 0 écrite, attend David
+status: ouvert ; phase 0 validée, PR en préparation
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 écrite (rien n'est codé)._
+_Mis à jour le 2026-12-05, PR en préparation._
 
-- **État** : phase 0 écrite ci-dessous (§ « Phase 0 »), présentée à David.
-- **Prochaine action** : réponse de David à Q1 à Q4 ; puis tests (rouges pour l'aperçu), extraction,
-  imports, doc, revue `code-reviewer` en opus, une PR.
-- **En attente de David** : Q1 à Q4 de la phase 0.
-- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `une-seule-lecture.test.ts` lit le
-  fichier `atelier/calcul.ts` par son chemin ; 60 fichiers de test importent `../calcul` ; prévenir
-  « calc » à chaque étape et au merge.
+- **État** : extraction faite et commitée sur la branche ; aperçu et pleine précision ; doc
+  `docs/systeme/conduite.md`. Trois écarts à la lettre de la phase 0, dits à David (§ « Réponse
+  de David et réalisation »).
+- **Prochaine action** : tests complets (serveur et client), revue `code-reviewer` en opus, PR,
+  CI, merge ; prévenir « calc » ; Q4 au registre des écarts (sur `main`).
+- **En attente de David** : rien.
+- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; une nouvelle façon de ranger doit
+  entrer dans `HOLDER_WRITES` / `MEMORY_WRITES` (`conduite/line.ts`), sinon l'aperçu rangerait.
 - **Worktree / branche** : `ubumaths-wt-conduite-commune`, `refactor/conduite-commune`.
 
 ## Pourquoi
@@ -112,3 +113,32 @@ Q-B1 à Q-B4) ; elle ne touche pas à l'extraction. La prévenir quand la PR est
 - Revue : `code-reviewer` en opus (gros diff, réponses des élèves).
 - Doc : `docs/systeme/atelier.md`, `pnpm-math.md`, `grandeurs.md`, `mathast/README.md` citent
   `atelier/calcul.ts` ; une doc `docs/systeme/conduite.md` (ou une section de `atelier.md`).
+
+## Réponse de David et réalisation (2026-12-05)
+
+David, à Q1–Q4 : « je te suis ». Ses réponses sont donc les recommandations écrites sous chaque
+question : `src/lib/conduite/`, modules d'aide laissés dans `atelier/`, l'aperçu, la phrase de
+`.dériver` seul au registre des écarts.
+
+En codant, trois points s'écartent de la lettre de la phase 0 (aucune réponse ne change, à dire
+à David) :
+
+1. **`promote`, `runAction` et `runReciprocal` sont restés dans la conduite.** Ils travaillent sur
+   n'importe quelle `LineSession` et partagent une dizaine de fonctions privées de la conduite
+   (`calculate`, l'écriture à la virgule, les étapes…). Seuls `CalcSession` et `valueAnswerOf`
+   demandent l'Atelier lui-même : ce sont eux qui restent dans `atelier/calcul.ts`.
+2. **L'aperçu est une fonction à part, `previewInput`**, et non une option de `runInput`. Il rend
+   `definition` (avec le plan), `ranger` (la ligne range autre chose : à lancer pour de vrai) ou
+   `reponse`. Il passe par la même conduite sur un outil gardé (`Proxy`) : ce qui range arrête
+   l'aperçu. La réponse est donc mot pour mot celle du vrai passage. Un refus du rangement
+   lui-même, et l'objet « en attente » (Q-K7-4), ne se lisent qu'au vrai passage : la calculatrice
+   garde son retour en arrière actuel pour Q-K7-4.
+3. **Besoin 2 de « calc »** : plutôt que l'arbre, la conduite porte `fullDecimal` /
+   `fullDecimalExact` du registre (ce que lit `dressed`, `calculator/calculs.ts`) quand la session
+   le demande (`fullPrecision: true`). Lignes de calcul seulement ; les commandes, si B1 en a
+   besoin.
+
+Fait : `src/lib/conduite/{line,holder,bare-holder}.ts`, `atelier/calcul.ts` réduit à l'Atelier,
+plus de 200 imports suivis (dont 7 gardes qui lisaient `../calcul.ts` par son chemin : elles lisent
+la conduite), tests `conduite/__tests__/apercu.test.ts` (rouges d'abord) et
+`une-seule-conduite.test.ts`, doc `docs/systeme/conduite.md`.

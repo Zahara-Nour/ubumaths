@@ -119,7 +119,7 @@ Ceux du code et de l'interface :
 
 **Vue Calcul** (saisie, commandes, historique) :
 
-- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`). La conduite d'une ligne est COMMUNE à l'Atelier et à `pnpm math` (étape D, PR D1) : elle reçoit une `LineSession`, dont l'outil (`CalcHolder`, `calc-holder.ts`, un type seul) range dans sa mémoire ; l'Atelier y ajoute `screen` (lui-même : la grille et les cartes de `.tabuler`, `.relever`, `f⁻¹`), `setPlotted` et `createDerivative`. Sans `screen` (`pnpm math`, PR D2) : les commandes de `SCREEN_COMMANDS` (`.simuler`, `.fréquence`, `.échantillons`, `.croiser`, `.filtrer`, `.comparer`, `.relever`, `.exporter`) répondent « .simuler : seulement dans l'Atelier. » et sortent de `.aide` (`studentHelpText(engine, hidden)`) ; `.tabuler` rend le tableau du registre en texte ; une loi écrit E, V, σ sous sa phrase ; `.réciproque f` répond sans carte. `CalcSession` = la session de l'Atelier lui-même
+- `src/lib/conduite/line.ts` (sortie de `atelier/calcul.ts` au chantier `conduite-commune`, voir [conduite.md](conduite.md)) — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`). La conduite d'une ligne est COMMUNE à l'Atelier et à `pnpm math` (étape D, PR D1) : elle reçoit une `LineSession`, dont l'outil (`CalcHolder`, `conduite/holder.ts`, un type seul) range dans sa mémoire ; l'Atelier y ajoute `screen` (lui-même : la grille et les cartes de `.tabuler`, `.relever`, `f⁻¹`), `setPlotted` et `createDerivative`. Sans `screen` (`pnpm math`, PR D2) : les commandes de `SCREEN_COMMANDS` (`.simuler`, `.fréquence`, `.échantillons`, `.croiser`, `.filtrer`, `.comparer`, `.relever`, `.exporter`) répondent « .simuler : seulement dans l'Atelier. » et sortent de `.aide` (`studentHelpText(engine, hidden)`) ; `.tabuler` rend le tableau du registre en texte ; une loi écrit E, V, σ sous sa phrase ; `.réciproque f` répond sans carte. `CalcSession` = la session de l'Atelier lui-même, restée avec `valueAnswerOf` (la carte d'une mesure) dans `src/lib/atelier/calcul.ts`
 - `src/lib/atelier/desk.svelte.ts` — `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu
 - `src/lib/atelier/commands.ts` — Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)
 - `src/lib/atelier/help.ts` — `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`
@@ -1584,7 +1584,7 @@ N'EST PAS clonable »), qui asserte le proxy.
 La vue Calcul a **un seul champ**, comme l'ancienne `/cas` : ce que l'élève tape est une **définition** (crée
 ou met à jour un objet), un **calcul** (une ligne d'historique) ou une **commande** (commence par
 un point ; sans point en écriture mathématique, voir « Réglages et écriture mathématique »).
-`runInput` (`src/lib/atelier/calcul.ts`) rend un `CalcResult` de kind `vide`,
+`runInput` (`src/lib/conduite/line.ts`, [conduite.md](conduite.md)) rend un `CalcResult` de kind `vide`,
 `definition`, `calcul`, `commande` ou `refus`.
 
 **La ligne d'une définition dit ce que dit la carte** (`definitionText`, `desk.svelte.ts`,

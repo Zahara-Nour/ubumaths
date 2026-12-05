@@ -78,7 +78,7 @@ Règles de la lecture naturelle (décisions de David du 2026-10-11) :
   (`singleLetterHint`) ;
 - une unité suivie d'une lettre (`3 a b`) ou d'une parenthèse (`2 h(3)`) reste de l'algèbre ;
 - une grandeur combinée à une lettre libre est refusée : « Une grandeur ne se combine pas avec une
-  lettre. » (`atelier/calcul.ts`).
+  lettre. » (`conduite/line.ts`).
 - une **valeur** mal dimensionnée est en erreur dès sa définition, avec le refus de Calcul
   (`b = 3[min] + 2[km]`, ou `d = r + 2[m]` avec `r = 3[s]`) ; ce qui la cite aussi, et elle se
   répare quand la valeur citée change (`#quantityChecks`, `object-memory.ts`, 2026-10-18 — avant,

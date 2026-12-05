@@ -1,0 +1,70 @@
+---
+couvre:
+  - 'src/lib/conduite/**'
+---
+
+# La conduite d'une ligne (`src/lib/conduite/`)
+
+> Chantier `conduite-commune` (2026-12-05). Décision : ADR
+> [0048](../adr/0048-calcul-memoire-outils-trois-etages.md) (calcul, mémoire, outils), dont la
+> conduite est le passage commun du troisième étage. Avant ce chantier, elle vivait dans
+> `src/lib/atelier/calcul.ts`.
+
+Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
+même pour l'Atelier, `pnpm math` et, à partir de la phase B1 du chantier `calculatrice`, la
+calculatrice. La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
+points, constructions, grandeurs, objets en attente…), l'ordre où ils se font, la lecture des
+définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur approchée).
+
+## Les fichiers
+
+- `line.ts` — `runInput(session, ligne, provenance)` rend un `CalcResult` (`vide`, `definition`,
+  `calcul`, `commande`, `refus`) ; `runAction` (les boutons d'une carte, qui disent ce que dit la
+  commande tapée) ; `promote` (« Garder ») ; `runReciprocal` ; `previewInput` (ci-dessous).
+  Elle s'appuie sur les modules de `src/lib/atelier/` (lecture, étapes, grille, listes), qui sont
+  restés à leur place : aucun ne dépend de Svelte.
+- `holder.ts` — `CalcHolder`, un type seul : ce que la conduite demande à l'outil (sa mémoire des
+  objets, ranger, le réglage du domaine) et ce qu'il peut faire de plus (`screen`, `setPlotted`,
+  `createDerivative`). Sans `screen`, `.tabuler`, `.relever`, `.réciproque` et les commandes de
+  `SCREEN_COMMANDS` répondent « seulement dans l'Atelier ».
+- `bare-holder.ts` — `bareHolderOf(memory)` : l'outil sans écran, sur la mémoire nue. `pnpm math`
+  s'en sert ; la calculatrice le reprendra.
+
+Ce qui demande l'Atelier lui-même reste dans `src/lib/atelier/calcul.ts` : `CalcSession` (la
+session dont l'outil est l'Atelier, avec sa grille et ses cartes) et `valueAnswerOf` (la réponse
+montrée par la carte d'une mesure).
+
+## La session (`LineSession`)
+
+- `atelier` : l'outil (`CalcHolder`) ; `engine` : le registre.
+- `seed` : la graine des simulations, fixée par les tests.
+- `quiet` : la session calcule pour quelqu'un (la carte d'une mesure, l'essai d'une conversion) ;
+  ses lignes ne changent ni le mode ni la dernière réponse de la mémoire.
+- `fullPrecision` : la ligne de calcul porte aussi la valeur à pleine précision du registre
+  (`fullDecimal`, en LaTeX, et `fullDecimalExact` : valeur exacte ou arrondi), demandée par
+  `fullPrecision: true` dans le contexte. La calculatrice écrit ses chiffres significatifs avec.
+  Sans ce réglage (l'Atelier, `pnpm math`), la réponse ne change pas. Seules les lignes de calcul
+  la portent, pas encore les commandes.
+
+## L'aperçu (`previewInput`)
+
+Ce que ferait une ligne, **sans rien ranger ni rien changer à la mémoire**. La calculatrice s'en
+sert pour demander « Remplacer f ? » avant de ranger (décision 32 du chantier `calculatrice`).
+
+- `{ kind: 'definition', plan }` : la ligne rangerait cette définition. `plan.existing` est l'objet
+  qu'elle remplacerait (absent : elle crée). Un refus du rangement lui-même ne se lit qu'au vrai
+  passage.
+- `{ kind: 'ranger' }` : la ligne range autre chose (un point, une courbe, le premier terme d'une
+  suite, une loi, une carte, la grille) ou touche l'écran : elle est à lancer pour de vrai.
+- `{ kind: 'reponse', result }` : la ligne ne range rien ; `result` est la réponse du vrai passage,
+  sans dernière réponse ni mode retenus.
+
+Comment c'est garanti : la ligne passe par la même conduite, sur un outil gardé (un `Proxy`). Les
+méthodes qui rangent (`create`, `update`, `setSequence`, `setPlotted`, `createDerivative`,
+`rememberLaw`, et celles de la mémoire : `HOLDER_WRITES`, `MEMORY_WRITES`) et l'accès à `screen`
+arrêtent l'aperçu (`ranger`). La définition s'arrête juste avant `storeDefinition`, avec son plan.
+Une nouvelle façon de ranger, ajoutée à l'outil ou à la mémoire, doit entrer dans ces listes.
+
+Tests : `src/lib/conduite/__tests__/apercu.test.ts`, et la garde
+`src/lib/conduite/__tests__/une-seule-conduite.test.ts` (l'Atelier et `pnpm math` passent par
+`line.ts`, `runInput` n'est écrit qu'une fois).
