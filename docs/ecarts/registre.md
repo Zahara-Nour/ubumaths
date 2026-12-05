@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V216 · L148 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V217 · L148 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -459,3 +459,4 @@ Derniers numéros : V216 · L148 · M60 · C44 · D46 · T38 · E100
 - ~~L147 · bug latent · classes · get_teacher_classes_with_students ne filtre pas class_members.status : les pages d'affectation des decks et des exercices (et les autres lecteurs de la RPC) listent aussi les anciens membres archivés d'une classe · preuve : à la main · à faire~~ · clos le 2026-12-05 (#3677, migration appliquée en prod)
 - L148 · bug latent · carnet / jeton · sur les pages à jeton (/carnet/[token], /carnet/confirmer/[token], /auth/register/invitation/[token]), SvelteKit place les <link rel="modulepreload"> avant la balise <meta name="referrer"> : ces préchargements peuvent partir avec l'en-tête du site (strict-origin-when-cross-origin), donc l'adresse complète, jeton compris, dans le Referer, vers le site lui-même seulement (jamais un tiers) ; correctif possible : en-tête Referrer-Policy: strict-origin posé par ces routes, que hooks.server.ts n'écraserait plus (relevé par security-auditor sur la PR de E98, 2026-12-05) · preuve : à la main · en attente de David (deploy:prod de #3677 et #3682, voir verifications-manuelles.md)
 - V216 · bug visible · mathAST · Atelier et pnpm math : `.résoudre 2+2` répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » alors que l’expression se lit ; le registre seul disait « L’entrée doit être une équation (ex: 2x + 3 = 0) » (vu à la revue de D2, registre-reference) · preuve : à la main · à faire
+- V217 · bug visible · mathAST · Atelier et pnpm math : `.dériver` tapé seul répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » alors qu’il n’y a rien à lire ; proposition de « calc » (chantier calculatrice) : « Rien à dériver : écris une expression après « dériver », comme dériver x^3. » ; même famille que V216 (vu au chantier conduite-commune, hors de sa PR : la phrase change une réponse) · preuve : à la main · à faire
