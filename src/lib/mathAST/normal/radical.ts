@@ -197,6 +197,38 @@ export function simplifyRadical(n: bigint, index: bigint): SimplifiedRadicalResu
 }
 
 /**
+ * Réduit l'indice d'un radical à son minimum : si radicande = ∏ pᵢ^eᵢ et
+ * g = pgcd(e₁, …, indice) > 1, alors ⁿ√radicande = ⁿᐟᵍ√(∏ pᵢ^(eᵢ/g)).
+ *
+ * Sans cette réduction, `⁴√4` et `√2` (même valeur) avaient deux formes
+ * normales distinctes, et `areEquivalent('2^{1/2}', '4^{1/4}')` rendait
+ * `false` (écart V137).
+ *
+ * g est le plus grand diviseur d de l'indice tel que le radicande soit une
+ * puissance d-ième exacte (d divise alors chaque eᵢ) : pas besoin de
+ * factoriser le radicande. Un radicande puissance n-ième exacte rend un
+ * indice 1 ; les appelants l'ont déjà extrait par `simplifyRadical`.
+ *
+ * @example
+ * reduceRadicalIndex(4n, 4n)  // { radicand: 2n, index: 2n } : ⁴√4 = √2
+ * reduceRadicalIndex(4n, 6n)  // { radicand: 2n, index: 3n } : ⁶√4 = ∛2
+ * reduceRadicalIndex(8n, 4n)  // { radicand: 8n, index: 4n } : pgcd(3, 4) = 1
+ */
+export function reduceRadicalIndex(radicand: bigint, index: bigint): SimplifiedRadical {
+	if (radicand <= 1n || index < 2n) return { radicand, index };
+	// Un radicande < 2^d n'est pas une puissance d-ième : d ≤ nombre de bits
+	const bitLength = BigInt(radicand.toString(2).length);
+	const start = index < bitLength ? index : bitLength;
+	// Diviseurs de l'indice, du plus grand au plus petit (1 exclu)
+	for (let d = start; d >= 2n; d--) {
+		if (index % d !== 0n) continue;
+		const root = integerNthRoot(radicand, d);
+		if (root !== null) return { radicand: root, index: index / d };
+	}
+	return { radicand, index };
+}
+
+/**
  * Creates a SimplifiedRadical from radicand and index.
  * First simplifies to ensure invariants are maintained.
  *

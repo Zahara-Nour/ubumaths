@@ -1928,7 +1928,10 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    (`analyzeExactNoRadicalDenominator`). Juste : `3√2/2`, `3/2 × √2`, `1,5√2`, `√5 + 2`. Refusé :
    `3/√2`, `1/(√5 − 2)`, `1 + 1/√2`, `3 ÷ √2` → « Il reste une racine au dénominateur. », dit avant
    tout autre défaut (`6/(2√2)`) ; sinon les messages de la forme précédente (`6√2/4` → « Réduis la
-   fraction. »). Décisions de David du 2026-11-29.
+   fraction. »). Décisions de David du 2026-11-29. Une racine d'une fraction (`7√(1/2)` pour
+   `7/√2`, `√(9/2)`) cache une racine au dénominateur : valeur juste, forme à améliorer (verdict
+   `acceptable`, « La réponse est juste, mais pas écrite sous la forme demandée. », ½ point), et
+   non « Simplifie la racine. » (E95, décision de David du 2026-12-05).
    Virgule nue (`0,5n`) décimale comme `0{,}5n`, sauf écriture à virgule séparatrice
    (`mathAST/decimal-comma`). Même relecture dans `correction-generator.ts` : une formule du modèle
    à virgule décimale nue (`0,6x^2-0,6`) que le parseur refuse est relue une seconde fois, sans toucher

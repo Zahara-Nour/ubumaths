@@ -750,9 +750,12 @@ export function judgeRequiredForm(
 		} catch {
 			return { verdict: 'violated', feedback: getRequiredFormFeedback(requiredForm, false) };
 		}
-		return analysis.kind === 'ok'
-			? { verdict: 'ok' }
-			: { verdict: 'violated', feedback: exactNoRadicalDenominatorFeedback(analysis) };
+		if (analysis.kind === 'ok') return { verdict: 'ok' };
+		// Racine d'une fraction (7√(1/2)) : juste, pas sous la forme demandée (E95)
+		if (analysis.kind === 'rootOfFraction') {
+			return { verdict: 'acceptable', feedback: REQUIRED_FORM_FEEDBACK.acceptable };
+		}
+		return { verdict: 'violated', feedback: exactNoRadicalDenominatorFeedback(analysis) };
 	}
 	const verdict = requiredFormVerdict(answerLatex, requiredForm, options);
 	if (verdict === 'violated') {

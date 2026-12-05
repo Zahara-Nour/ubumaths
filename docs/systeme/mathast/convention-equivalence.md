@@ -172,6 +172,15 @@ jour ; 23 en prod dont 6 sur 4 modèles PUBLIÉS : « Réduire une racine carré
 racine carrée », « Trouver un nombre positif de carré donné », « Réduire une expression avec des
 racines carrées »), 18 synthétiques. Aucune attendue réelle ne change de verdict.
 
+## Même racine, indice différent (V137, 2026-12-05)
+
+La forme normale garde un radical à **indice minimal** (`reduceRadicalIndex`, `normal/radical.ts`) :
+`⁴√4 = √2`, `⁶√8 = √2`, `⁴√9 = √3`, `⁶√4 = ∛2`, et `4^{1/4}` ≡ `√2`, `4^{3/4}` ≡ `2√2`,
+`∜2 · ∜2` ≡ `√2`. `⁴√8` et `∛4` restent tels quels. Une réponse de bonne valeur à un attendu écrit en
+puissance (`√2` pour `4^{1/4}`) est donc reconnue : « bonne valeur, pas la forme demandée »
+(`bad_form`), comme `2` pour `8^{1/3}` (décision de David du 2026-12-05). Les radicandes
+fractionnaires ne sont pas traités (V199).
+
 ## Racine d'une fraction numérique : même valeur que sa forme rationalisée
 
 Depuis le 2026-10-23 (chantier simplify-carte, § 40) : `√(1/3) ≡ √3/3`, `√(3/2) ≡ √6/2`,
@@ -223,6 +232,17 @@ pas lu (aucun élève vu, phase 0 du 2026-12-01).
 Seules les chaînes de comparaisons (`<`, `>`, `⩽`, `⩾`) sont lues à plat : une chaîne d'égalités
 ou d'implications (`x=2 ⟹ y=3` contre `2=x ⟹ y=3`, `a=b=c` contre `b=a=c`) garde la comparaison
 maillon par maillon, chaque maillon pouvant être échangé.
+
+## Factorisation : facteurs écrits avec l'autre signe (V156, 2026-12-05)
+
+La comparaison d'écriture (`checkForm`) accepte un produit dont les facteurs sont ceux de
+l'attendue **à un signe près**, dans n'importe quel ordre, si le signe d'ensemble est le même :
+pour `(x − 3)(5x + 3)`, `(3 − x)(−5x − 3)`, `−(3 − x)(5x + 3)` et `(−5x − 3)(3 − x)` sont justes ;
+`−2(3 − x)` pour `2(x − 3)` aussi. Chaque facteur est comparé, écriture contre écriture, au facteur
+attendu ou à son opposé écrit terme à terme (`x − 3` → `−x + 3`) : un facteur non réduit
+(`5x + 4 − 1`) ou non décomposé (`(2x − 6)(5x + 3)` pour `2(x − 3)(5x + 3)`) reste « pas écrit
+sous la forme demandée » (`sameFactorsUpToSign`, `cosmetic-transforms.ts`). Décision de David du
+2026-12-05 : toute factorisation complète et juste est juste.
 
 ## Décimal attendu, fraction légitime : attendue EXACTE + `acceptDecimal`
 

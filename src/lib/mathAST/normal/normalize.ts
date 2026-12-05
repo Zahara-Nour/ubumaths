@@ -80,7 +80,7 @@ import {
 	parseRational,
 	ZERO
 } from './rational';
-import { simplifyRadical, integerNthRoot } from './radical';
+import { simplifyRadical, integerNthRoot, reduceRadicalIndex } from './radical';
 import { preprocess, expandTrigDefinitions, expandCommensurableArcs } from './rules/index.js';
 import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
@@ -4437,12 +4437,10 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 				return result;
 			}
 
-			// Not a perfect power: coefficient × √[k]{radicand}
+			// Not a perfect power: coefficient × √[k]{radicand}, indice réduit
+			// à son minimum (`∜4 = √2`, `⁶√8 = √2` : écart V137)
 			const coeffTerm = algebraicFromRational(fromInteger(simplified.coefficient));
-			const radicalCoeff = algebraicFromRadical({
-				radicand: simplified.radicand,
-				index: rootIndex
-			});
+			const radicalCoeff = algebraicFromRadical(reduceRadicalIndex(simplified.radicand, rootIndex));
 			const combined = mulAlgebraic(coeffTerm, radicalCoeff);
 
 			const term: NormalTerm = {
