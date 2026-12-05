@@ -1,0 +1,206 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-379"
+	},
+	"title": "Méthode : modéliser des relevés, différences ou quotients ?",
+	"description": "Choisir le calcul qui teste un modèle : différences (arithmétique), quotients (géométrique).",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "On a relevé une grandeur plusieurs années de suite. Pour savoir si une suite **arithmétique** convient pour la modéliser, on calcule…\n\n```choix\n- les différences entre deux valeurs consécutives\n- les quotients de deux valeurs consécutives\n- la moyenne des valeurs\n- la différence entre la dernière et la première valeur\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite arithmétique ajoute chaque fois la même quantité : on vérifie que les différences entre valeurs consécutives sont (à peu près) égales."
+				]
+			},
+			"hint": "Qu'est-ce qui reste constant dans une suite arithmétique ?"
+		},
+		{
+			"statement": "On a relevé une grandeur plusieurs années de suite. Pour savoir si une suite **géométrique** convient pour la modéliser, on calcule…\n\n```choix\n- les quotients de deux valeurs consécutives\n- les différences entre deux valeurs consécutives\n- la moyenne des valeurs\n- le quotient de la dernière valeur par la première\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Une suite géométrique multiplie chaque fois par le même nombre : on vérifie que les quotients de valeurs consécutives sont (à peu près) égaux."
+				]
+			},
+			"hint": "Qu'est-ce qui reste constant dans une suite géométrique ?"
+		},
+		{
+			"statement": "On a relevé une grandeur quatre années de suite. Les différences entre valeurs consécutives valent ${{a}}$, ${{eval:a+b}}$ et ${{eval:a+2*b+1}}$ ; les quotients valent $1{,}{{t}}$, $1{,}{{t}}$ et $1{,}{{t}}$. Quel modèle choisir ?\n\n```choix\n- une suite géométrique de raison $1{,}{{t}}$\n- une suite arithmétique de raison ${{a}}$\n- une suite arithmétique de raison ${{eval:a+b}}$\n- aucune suite : les différences changent\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..30"
+				},
+				{
+					"name": "b",
+					"expression": "2..5"
+				},
+				{
+					"name": "t",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les différences ne sont pas constantes : le modèle arithmétique ne convient pas.",
+					"Les quotients sont constants : on choisit une suite géométrique de raison $1{,}{{t}}$."
+				]
+			},
+			"hint": "Qu'est-ce qui est constant : les différences ou les quotients ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "3",
+				"t": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "3",
+				"t": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "3",
+				"t": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"a": "20",
+				"b": "3",
+				"t": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

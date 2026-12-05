@@ -154,8 +154,8 @@ describe('choisir', () => {
 			])
 		);
 		const { pris, refus } = choisir(lots, []);
-		expect(MAX_EN_COURS).toBe(4);
-		expect(NOMS(pris)).toEqual(['c', 'e', 'f']);
+		expect(MAX_EN_COURS).toBe(6);
+		expect(NOMS(pris)).toEqual(['c', 'e', 'f', 'g']);
 		expect(refus).toEqual([{ nom: 'd', raison: 'attend : attend la fin de C10b' }]);
 	});
 
@@ -199,14 +199,16 @@ describe('choisir', () => {
 		expect(refus[2].raison).toBe('lot inconnu');
 	});
 
-	it('quatre lots en cours : rien de plus', () => {
+	it('six lots en cours : rien de plus (décision de David, 2026-12-05)', () => {
 		const lots = lireLots(
 			fichier([
 				'| `a` | V1 | ecarts-a (2026-12-04) |  |',
 				'| `b` | V2 | ecarts-b (2026-12-04) |  |',
 				'| `c` | V3 | ecarts-c (2026-12-04) |  |',
 				'| `d` | V4 | ecarts-d (2026-12-04) |  |',
-				'| `e` | V5 |  |  |'
+				'| `e` | V5 | ecarts-e (2026-12-04) |  |',
+				'| `f` | V6 | ecarts-f (2026-12-04) |  |',
+				'| `g` | V7 |  |  |'
 			])
 		);
 		expect(choisir(lots, []).pris).toEqual([]);

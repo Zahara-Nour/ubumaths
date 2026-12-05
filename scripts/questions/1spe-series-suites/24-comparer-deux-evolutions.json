@@ -1,0 +1,342 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-379"
+	},
+	"title": "Comparer une évolution linéaire et une évolution exponentielle",
+	"description": "+a par an ou +t % par an : valeurs au bout de n ans, écart entre les deux.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 180,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une entreprise propose deux évolutions d'un salaire de départ de ${{S}}~\\unit{€}$ :\n\n- offre A : $+{{a}}~\\unit{€}$ par an ;\n- offre B : $+{{t}}\\,\\%$ par an.\n\nQuel est le salaire au bout de $10$ ans avec chaque offre ? Arrondis à l'euro.\n\nOffre A : $?$ € ; offre B : $?$ €.",
+			"variables": [
+				{
+					"name": "S",
+					"expression": "1800|2000|2200|2400"
+				},
+				{
+					"name": "a",
+					"expression": "40|50|60|80"
+				},
+				{
+					"name": "t",
+					"expression": "2|3|4"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:S+10*a}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:S+9*a}}",
+							"message": "Au bout de $10$ ans, on a ajouté $10$ fois ${{a}}~\\unit{€}$.",
+							"label": "Une année de moins"
+						},
+						{
+							"answer": "{{eval:10*a}}",
+							"message": "Il faut ajouter les augmentations au salaire de départ.",
+							"label": "Salaire de départ oublié"
+						},
+						{
+							"answer": "{{eval:round(S*(1+a/100)^10)}}",
+							"message": "L'offre A ajoute ${{a}}~\\unit{€}$ par an, pas ${{a}}\\,\\%$.",
+							"label": "Pourcentage au lieu d'euros"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(S*(1+t/100)^10)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(S*(1+t/100)^9)}}",
+							"message": "Au bout de $10$ ans, on a multiplié $10$ fois par $1{,}0{{t}}$.",
+							"label": "Une année de moins"
+						},
+						{
+							"answer": "{{eval:S+10*S*t/100}}",
+							"message": "Le pourcentage s'applique chaque année au salaire de l'année, pas au salaire de départ : on multiplie $10$ fois par $1{,}0{{t}}$.",
+							"label": "Évolution linéaire"
+						},
+						{
+							"answer": "{{eval:round(S*(1+t/10)^10)}}",
+							"message": "Augmenter de ${{t}}\\,\\%$, c'est multiplier par $1{,}0{{t}}$, pas par $1{,}{{t}}$.",
+							"label": "Mauvais coefficient"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Offre A : suite arithmétique de raison ${{a}}$, $u_{10}={{S}}+10\\times{{a}}=\\mathbf{ {{eval:S+10*a}} }$.",
+					"Offre B : suite géométrique de raison $1{,}0{{t}}$, $v_{10}={{S}}\\times1{,}0{{t}}^{10}\\approx\\mathbf{ {{eval:round(S*(1+t/100)^10)}} }$."
+				]
+			},
+			"hint": "Pour chaque offre : suite arithmétique ou géométrique ? Quel premier terme, quelle raison ?"
+		},
+		{
+			"statement": "Deux villages comptent chacun ${{P}}$ habitants. La population du village A augmente de ${{h}}$ habitants par an ; celle du village B augmente de ${{t}}\\,\\%$ par an.\n\nCombien chaque village compte-t-il d'habitants au bout de $15$ ans ? Arrondis à l'unité.\n\nVillage A : $?$ ; village B : $?$.",
+			"variables": [
+				{
+					"name": "P",
+					"expression": "1000|1500|2000"
+				},
+				{
+					"name": "h",
+					"expression": "20|30|40"
+				},
+				{
+					"name": "t",
+					"expression": "2|3"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:P+15*h}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:P+14*h}}",
+							"message": "Au bout de $15$ ans, on a ajouté $15$ fois ${{h}}$ habitants.",
+							"label": "Une année de moins"
+						},
+						{
+							"answer": "{{eval:15*h}}",
+							"message": "Il faut ajouter les augmentations à la population de départ.",
+							"label": "Population de départ oubliée"
+						},
+						{
+							"answer": "{{eval:round(P*(1+h/100)^15)}}",
+							"message": "Le village A gagne ${{h}}$ habitants par an, pas ${{h}}\\,\\%$.",
+							"label": "Pourcentage au lieu d'habitants"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				},
+				{
+					"expectedAnswer": "{{eval:round(P*(1+t/100)^15)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(P*(1+t/100)^14)}}",
+							"message": "Au bout de $15$ ans, on a multiplié $15$ fois par $1{,}0{{t}}$.",
+							"label": "Une année de moins"
+						},
+						{
+							"answer": "{{eval:P+15*P*t/100}}",
+							"message": "Le pourcentage s'applique chaque année à la population de l'année : on multiplie $15$ fois par $1{,}0{{t}}$.",
+							"label": "Évolution linéaire"
+						},
+						{
+							"answer": "{{eval:round(P*(1+t/10)^15)}}",
+							"message": "Augmenter de ${{t}}\\,\\%$, c'est multiplier par $1{,}0{{t}}$, pas par $1{,}{{t}}$.",
+							"label": "Mauvais coefficient"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Village A : suite arithmétique, $u_{15}={{P}}+15\\times{{h}}=\\mathbf{ {{eval:P+15*h}} }$.",
+					"Village B : suite géométrique, $v_{15}={{P}}\\times1{,}0{{t}}^{15}\\approx\\mathbf{ {{eval:round(P*(1+t/100)^15)}} }$."
+				]
+			},
+			"hint": "Pour chaque village : suite arithmétique ou géométrique ?"
+		},
+		{
+			"statement": "Un capital de ${{S}}~\\unit{€}$ peut être placé de deux façons :\n\n- placement A : $+{{a}}~\\unit{€}$ par an ;\n- placement B : $+{{t}}\\,\\%$ par an, intérêts composés.\n\nAu bout de $20$ ans, de combien d'euros le placement B dépasse-t-il le placement A ? Arrondis à l'euro.\n\nLe placement B dépasse le placement A de $?$ €.",
+			"variables": [
+				{
+					"name": "S",
+					"expression": "1000|2000|3000"
+				},
+				{
+					"name": "a",
+					"expression": "30|40|50"
+				},
+				{
+					"name": "t",
+					"expression": "3|4|5"
+				}
+			],
+			"conditions": ["S*(1+t/100)^20 > S+20*a+50"],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:round(S*(1+t/100)^20)-(S+20*a)}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:round(S*(1+t/100)^20)}}",
+							"message": "C'est la valeur du placement B : retranche encore celle du placement A.",
+							"label": "Valeur de B seule"
+						},
+						{
+							"answer": "{{eval:round(S*(1+t/100)^20)-20*a}}",
+							"message": "Le placement A vaut ${{S}}+20\\times{{a}}$ : n'oublie pas le capital de départ.",
+							"label": "Capital de A oublié"
+						},
+						{
+							"answer": "{{eval:round(S*(1+t/100)^19)-(S+19*a)}}",
+							"message": "Au bout de $20$ ans, on a compté $20$ années pour chaque placement.",
+							"label": "Une année de moins"
+						}
+					],
+					"precision": {
+						"type": "decimal",
+						"digits": 0
+					}
+				}
+			],
+			"correction": {
+				"steps": [
+					"Placement A : ${{S}}+20\\times{{a}}={{eval:S+20*a}}$.",
+					"Placement B : ${{S}}\\times1{,}0{{t}}^{20}\\approx{{eval:round(S*(1+t/100)^20)}}$.",
+					"Écart : ${{eval:round(S*(1+t/100)^20)}}-{{eval:S+20*a}}=\\mathbf{ {{eval:round(S*(1+t/100)^20)-(S+20*a)}} }$."
+				]
+			},
+			"hint": "Calcule la valeur de chaque placement au bout de $20$ ans."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "2 000 €, +50 € ou +3 % : 2 500 et 2 688",
+			"variationIndex": 0,
+			"variables": {
+				"S": "2000",
+				"a": "50",
+				"t": "3"
+			},
+			"answers": ["2500", "2688"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Une année de moins pour A",
+			"variationIndex": 0,
+			"variables": {
+				"S": "2000",
+				"a": "50",
+				"t": "3"
+			},
+			"answers": ["2450", "2688"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de $10$ ans, on a ajouté $10$ fois $50~\\unit{€}$."
+			}
+		},
+		{
+			"description": "Évolution linéaire pour B",
+			"variationIndex": 0,
+			"variables": {
+				"S": "2000",
+				"a": "50",
+				"t": "3"
+			},
+			"answers": ["2500", "2600"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le pourcentage s'applique chaque année au salaire de l'année, pas au salaire de départ : on multiplie $10$ fois par $1{,}03$."
+			}
+		},
+		{
+			"description": "1 000 habitants, +30 ou +2 % : 1 450 et 1 346",
+			"variationIndex": 1,
+			"variables": {
+				"P": "1000",
+				"h": "30",
+				"t": "2"
+			},
+			"answers": ["1450", "1346"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Population de départ oubliée pour A",
+			"variationIndex": 1,
+			"variables": {
+				"P": "1000",
+				"h": "30",
+				"t": "2"
+			},
+			"answers": ["450", "1346"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il faut ajouter les augmentations à la population de départ."
+			}
+		},
+		{
+			"description": "Une année de moins pour B",
+			"variationIndex": 1,
+			"variables": {
+				"P": "1000",
+				"h": "30",
+				"t": "2"
+			},
+			"answers": ["1450", "1319"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Au bout de $15$ ans, on a multiplié $15$ fois par $1{,}02$."
+			}
+		},
+		{
+			"description": "2 000 €, +40 € ou +4 % : 4 382 − 2 800 = 1 582",
+			"variationIndex": 2,
+			"variables": {
+				"S": "2000",
+				"a": "40",
+				"t": "4"
+			},
+			"answers": ["1582"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Valeur de B seule",
+			"variationIndex": 2,
+			"variables": {
+				"S": "2000",
+				"a": "40",
+				"t": "4"
+			},
+			"answers": ["4382"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la valeur du placement B : retranche encore celle du placement A."
+			}
+		},
+		{
+			"description": "Capital de A oublié",
+			"variationIndex": 2,
+			"variables": {
+				"S": "2000",
+				"a": "40",
+				"t": "4"
+			},
+			"answers": ["3582"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le placement A vaut $2000+20\\times40$ : n'oublie pas le capital de départ."
+			}
+		}
+	]
+}

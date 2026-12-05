@@ -1,0 +1,228 @@
+{
+	"rangement": {
+		"noeud": "Suites > Modèles d'évolution",
+		"point": "1SPE-379"
+	},
+	"title": "Cours : croissance linéaire ou exponentielle",
+	"description": "Accroissement constant ↔ arithmétique ↔ linéaire ; taux constant ↔ géométrique ↔ exponentielle.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Une grandeur augmente chaque année de la **même quantité**. La suite de ses valeurs annuelles est…\n\n```choix\n- arithmétique\n- géométrique\n- ni arithmétique ni géométrique\n- arithmétique ou géométrique, selon la quantité\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Ajouter chaque année la même quantité $r$ : $u_{n+1}=u_n+r$, c'est une suite arithmétique de raison $r$."
+				]
+			},
+			"hint": "Écris le passage d'une année à la suivante : $u_{n+1}=\\ldots$"
+		},
+		{
+			"statement": "Une suite arithmétique de raison positive modélise une croissance…\n\n```choix\n- linéaire\n- exponentielle\n- quadratique\n- qui ralentit jusqu'à s'arrêter\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les points $(n\\,;u_n)$ d'une suite arithmétique sont alignés : la croissance est linéaire, on ajoute la même quantité à chaque étape."
+				]
+			},
+			"hint": "Comment sont placés les points $(n\\,;u_n)$ d'une suite arithmétique ?"
+		},
+		{
+			"statement": "Une grandeur augmente chaque année du **même pourcentage**. La suite de ses valeurs annuelles est…\n\n```choix\n- géométrique\n- arithmétique\n- ni arithmétique ni géométrique\n- arithmétique ou géométrique, selon le pourcentage\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Augmenter de $t\\,\\%$, c'est multiplier par $1+\\dfrac{t}{100}$ : $u_{n+1}=\\left(1+\\dfrac{t}{100}\\right)u_n$, c'est une suite géométrique."
+				]
+			},
+			"hint": "Augmenter de $t\\,\\%$ revient à multiplier par quel nombre ?"
+		},
+		{
+			"statement": "Une suite géométrique de premier terme positif et de raison $q>1$ modélise une croissance…\n\n```choix\n- exponentielle\n- linéaire\n- quadratique\n- qui ralentit jusqu'à s'arrêter\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"À chaque étape, la grandeur est multipliée par le même nombre $q>1$ : les augmentations sont de plus en plus grandes, la croissance est exponentielle."
+				]
+			},
+			"hint": "Les augmentations successives restent-elles les mêmes, ou grandissent-elles ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 3,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

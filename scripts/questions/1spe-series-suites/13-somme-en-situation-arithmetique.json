@@ -1,0 +1,288 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites arithmétiques > somme des termes",
+		"point": "1SPE-226"
+	},
+	"title": "Somme de termes d'une suite arithmétique en situation",
+	"description": "Reconnaître une somme de termes consécutifs dans une situation (sièges, versements, distances) et la calculer.",
+	"grades": ["1_SPE"],
+	"level": 2,
+	"delay": 120,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Dans une salle de spectacle, le premier rang compte ${{a}}$ sièges, et chaque rang compte ${{r}}$ sièges de plus que le précédent. La salle a ${{N}}$ rangs.\n\nCombien de sièges la salle compte-t-elle en tout ?\n\nLa salle compte $?$ sièges.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "10..20"
+				},
+				{
+					"name": "r",
+					"expression": "2..4"
+				},
+				{
+					"name": "N",
+					"expression": "15..25"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*(2*a+(N-1)*r)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(N-1)*(2*a+(N-2)*r)/2}}",
+							"message": "Il y a ${{N}}$ rangs, donc ${{N}}$ termes dans la somme.",
+							"label": "Un terme de moins"
+						},
+						{
+							"answer": "{{eval:a+(N-1)*r}}",
+							"message": "C'est le nombre de sièges du dernier rang : il faut additionner tous les rangs.",
+							"label": "Dernier rang seul"
+						},
+						{
+							"answer": "{{eval:N*(2*a+N*r)/2}}",
+							"message": "Le dernier rang compte ${{a}}+({{N}}-1)\\times{{r}}$ sièges : de rang en rang, on ajoute ${{r}}$ seulement ${{eval:N-1}}$ fois.",
+							"label": "Dernier terme faux"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Le nombre de sièges des rangs successifs forme une suite arithmétique de premier terme ${{a}}$ et de raison ${{r}}$. Le dernier rang compte ${{a}}+{{eval:N-1}}\\times{{r}}={{eval:a+(N-1)*r}}$ sièges.",
+					"$$S={{N}}\\times\\dfrac{ {{a}}+{{eval:a+(N-1)*r}} }{2}=\\mathbf{ {{eval:N*(2*a+(N-1)*r)/2}} }$$"
+				]
+			},
+			"hint": "Combien de sièges au dernier rang ? Combien de rangs à additionner ?"
+		},
+		{
+			"statement": "Pour économiser, Nora verse ${{a}}~\\unit{€}$ sur son compte le premier mois, puis chaque mois ${{r}}~\\unit{€}$ de plus que le mois précédent.\n\nCombien a-t-elle versé en tout au bout de $12$ mois ?\n\nElle a versé $?$ €.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "20|25|30|40|50"
+				},
+				{
+					"name": "r",
+					"expression": "5|10"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:12*(2*a+11*r)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:11*(2*a+10*r)/2}}",
+							"message": "Il y a $12$ versements, donc $12$ termes dans la somme.",
+							"label": "Un terme de moins"
+						},
+						{
+							"answer": "{{eval:a+11*r}}",
+							"message": "C'est le versement du douzième mois : il faut additionner les $12$ versements.",
+							"label": "Dernier versement seul"
+						},
+						{
+							"answer": "{{eval:12*a}}",
+							"message": "Chaque mois, Nora verse ${{r}}~\\unit{€}$ de plus : les versements ne sont pas tous égaux.",
+							"label": "Versements égaux"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les versements forment une suite arithmétique de premier terme ${{a}}$ et de raison ${{r}}$ ; le douzième vaut ${{a}}+11\\times{{r}}={{eval:a+11*r}}$.",
+					"$$S=12\\times\\dfrac{ {{a}}+{{eval:a+11*r}} }{2}=\\mathbf{ {{eval:12*(2*a+11*r)/2}} }$$"
+				]
+			},
+			"hint": "Calcule d'abord le versement du douzième mois."
+		},
+		{
+			"statement": "Pour préparer une course, Malik court ${{a}}~\\unit{km}$ la première semaine, puis chaque semaine ${{r}}~\\unit{km}$ de plus que la semaine précédente.\n\nQuelle distance a-t-il parcourue en tout en ${{N}}$ semaines ?\n\nIl a parcouru $?$ km.",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "3..6"
+				},
+				{
+					"name": "r",
+					"expression": "1|2"
+				},
+				{
+					"name": "N",
+					"expression": "8..12"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "{{eval:N*(2*a+(N-1)*r)/2}}",
+					"expectedErrors": [
+						{
+							"answer": "{{eval:(N-1)*(2*a+(N-2)*r)/2}}",
+							"message": "Il y a ${{N}}$ semaines, donc ${{N}}$ termes dans la somme.",
+							"label": "Un terme de moins"
+						},
+						{
+							"answer": "{{eval:a+(N-1)*r}}",
+							"message": "C'est la distance de la dernière semaine : il faut additionner toutes les semaines.",
+							"label": "Dernière semaine seule"
+						},
+						{
+							"answer": "{{eval:N*a}}",
+							"message": "Chaque semaine, Malik court ${{r}}~\\unit{km}$ de plus : les distances ne sont pas toutes égales.",
+							"label": "Distances égales"
+						}
+					]
+				}
+			],
+			"correction": {
+				"steps": [
+					"Les distances hebdomadaires forment une suite arithmétique de premier terme ${{a}}$ et de raison ${{r}}$ ; la dernière vaut ${{a}}+{{eval:N-1}}\\times{{r}}={{eval:a+(N-1)*r}}$.",
+					"$$S={{N}}\\times\\dfrac{ {{a}}+{{eval:a+(N-1)*r}} }{2}=\\mathbf{ {{eval:N*(2*a+(N-1)*r)/2}} }$$"
+				]
+			},
+			"hint": "Calcule d'abord la distance de la dernière semaine."
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "20 rangs, de 12 à 50 : 620",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"r": "2",
+				"N": "20"
+			},
+			"answers": ["620"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme de moins",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"r": "2",
+				"N": "20"
+			},
+			"answers": ["570"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $20$ rangs, donc $20$ termes dans la somme."
+			}
+		},
+		{
+			"description": "Dernier rang seul",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"r": "2",
+				"N": "20"
+			},
+			"answers": ["50"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est le nombre de sièges du dernier rang : il faut additionner tous les rangs."
+			}
+		},
+		{
+			"description": "Dernier terme faux",
+			"variationIndex": 0,
+			"variables": {
+				"a": "12",
+				"r": "2",
+				"N": "20"
+			},
+			"answers": ["640"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Le dernier rang compte $12+(20-1)\\times2$ sièges : de rang en rang, on ajoute $2$ seulement $19$ fois."
+			}
+		},
+		{
+			"description": "12 versements, de 30 à 85 : 690",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"r": "5"
+			},
+			"answers": ["690"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Un terme de moins",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"r": "5"
+			},
+			"answers": ["605"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Il y a $12$ versements, donc $12$ termes dans la somme."
+			}
+		},
+		{
+			"description": "Versements égaux",
+			"variationIndex": 1,
+			"variables": {
+				"a": "30",
+				"r": "5"
+			},
+			"answers": ["360"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque mois, Nora verse $5~\\unit{€}$ de plus : les versements ne sont pas tous égaux."
+			}
+		},
+		{
+			"description": "10 semaines, de 4 à 22 km : 130",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"r": "2",
+				"N": "10"
+			},
+			"answers": ["130"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Dernière semaine seule",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"r": "2",
+				"N": "10"
+			},
+			"answers": ["22"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "C'est la distance de la dernière semaine : il faut additionner toutes les semaines."
+			}
+		},
+		{
+			"description": "Distances égales",
+			"variationIndex": 2,
+			"variables": {
+				"a": "4",
+				"r": "2",
+				"N": "10"
+			},
+			"answers": ["40"],
+			"expected": {
+				"status": "incorrect",
+				"expectedErrorMessage": "Chaque semaine, Malik court $2~\\unit{km}$ de plus : les distances ne sont pas toutes égales."
+			}
+		}
+	]
+}

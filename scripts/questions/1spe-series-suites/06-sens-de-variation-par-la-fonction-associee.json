@@ -1,0 +1,215 @@
+{
+	"rangement": {
+		"noeud": "Suites > Généralités sur les suites > sens de variation",
+		"point": "1SPE-219"
+	},
+	"title": "Sens de variation d'une suite par la fonction associée",
+	"description": "uₙ = f(n) : les variations de f (signe de f′, fonction de référence) donnent celles de la suite.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 60,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=f(n)$, où $f$ est une fonction dérivable sur $[0\\,;+\\infty[$ telle que $f'(x)=\\dfrac{ {{a}} }{(x+1)^2}$.\n\nQuel est le sens de variation de la suite $(u_n)$ ?\n\n```choix\n- croissante\n- décroissante\n- ni croissante ni décroissante\n- on ne peut pas conclure avec ces informations\n```",
+			"variables": [
+				{
+					"name": "a",
+					"expression": "2..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout $x\\geqslant0$, $f'(x)>0$ : $f$ est croissante sur $[0\\,;+\\infty[$.",
+					"Comme $u_n=f(n)$, la suite $(u_n)$ est **croissante**."
+				]
+			},
+			"hint": "Quel est le signe de $f'(x)$ ? Que dit-il des variations de $f$ ?"
+		},
+		{
+			"statement": "Pour tout entier naturel $n$, $u_n=f(n)$, où $f$ est une fonction dérivable sur $[0\\,;+\\infty[$ telle que $f'(x)=-x^2-{{c}}$.\n\nQuel est le sens de variation de la suite $(u_n)$ ?\n\n```choix\n- décroissante\n- croissante\n- ni croissante ni décroissante\n- on ne peut pas conclure avec ces informations\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"Pour tout $x\\geqslant0$, $f'(x)=-x^2-{{c}}<0$ : $f$ est décroissante sur $[0\\,;+\\infty[$.",
+					"Comme $u_n=f(n)$, la suite $(u_n)$ est **décroissante**."
+				]
+			},
+			"hint": "Quel est le signe de $-x^2-{{c}}$ ?"
+		},
+		{
+			"statement": "La suite $(u_n)$ est définie, pour tout entier naturel $n$, par $u_n=\\dfrac{1}{n+{{c}}}$.\n\nQuel est le sens de variation de la suite $(u_n)$ ?\n\n```choix\n- décroissante\n- croissante\n- ni croissante ni décroissante\n- on ne peut pas conclure avec ces informations\n```",
+			"variables": [
+				{
+					"name": "c",
+					"expression": "1..9"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"$u_n=f(n)$ avec $f(x)=\\dfrac{1}{x+{{c}}}$.",
+					"Quand $x$ augmente, $x+{{c}}$ augmente et reste positif, donc son inverse diminue : $f$ est décroissante sur $[0\\,;+\\infty[$, et la suite $(u_n)$ est **décroissante**."
+				]
+			},
+			"hint": "Écris $u_n=f(n)$ : que fait $f$ quand $x$ augmente ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {
+				"a": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"c": "2"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 2,
+			"variables": {
+				"c": "3"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	]
+}

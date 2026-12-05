@@ -1,0 +1,146 @@
+{
+	"rangement": {
+		"noeud": "Suites > Suites géométriques > somme des termes",
+		"point": "1SPE-227"
+	},
+	"title": "Cours : quelle formule pour une somme de termes d'une suite géométrique ?",
+	"description": "Choisir la formule : premier terme × (1 − q^N) / (1 − q), N = nombre de termes.",
+	"grades": ["1_SPE"],
+	"level": 1,
+	"delay": 30,
+	"status": "draft",
+	"shared": {},
+	"variations": [
+		{
+			"statement": "La somme de termes consécutifs d'une suite **géométrique** de raison $q\\neq1$ est égale à…\n\n```choix\n- $\\text{premier terme}\\times\\dfrac{1-q^{\\text{nombre de termes}}}{1-q}$\n- $\\text{premier terme}\\times\\dfrac{1-q^{\\text{nombre de termes}-1}}{1-q}$\n- $\\text{dernier terme}\\times\\dfrac{1-q^{\\text{nombre de termes}}}{1-q}$\n- $\\text{premier terme}\\times\\dfrac{1-q}{1-q^{\\text{nombre de termes}}}$\n```",
+			"variables": [],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"On met le premier terme en facteur : il reste $1+q+\\cdots+q^{N-1}$, avec $N$ le nombre de termes, égal à $\\dfrac{1-q^N}{1-q}$."
+				]
+			},
+			"hint": "Mets le premier terme en facteur : quelle somme reste-t-il ?"
+		},
+		{
+			"statement": "$(u_n)$ est une suite géométrique de raison $q\\neq1$. Quelle écriture est égale à $S=u_{ {{p}} }+u_{ {{eval:p+1}} }+\\cdots+u_{ {{m}} }$ ?\n\n```choix\n- $u_{ {{p}} }\\times\\dfrac{1-q^{ {{eval:m-p+1}} }}{1-q}$\n- $u_{ {{p}} }\\times\\dfrac{1-q^{ {{eval:m-p}} }}{1-q}$\n- $u_0\\times\\dfrac{1-q^{ {{eval:m-p+1}} }}{1-q}$\n- $u_{ {{m}} }\\times\\dfrac{1-q^{ {{eval:m-p+1}} }}{1-q}$\n```",
+			"variables": [
+				{
+					"name": "p",
+					"expression": "2..5"
+				},
+				{
+					"name": "m",
+					"expression": "9..15"
+				}
+			],
+			"conditions": [],
+			"blanks": [
+				{
+					"expectedAnswer": "0"
+				}
+			],
+			"correction": {
+				"steps": [
+					"De $u_{ {{p}} }$ à $u_{ {{m}} }$, il y a ${{m}}-{{p}}+1={{eval:m-p+1}}$ termes, et le premier est $u_{ {{p}} }$.",
+					"$S=u_{ {{p}} }\\times\\dfrac{1-q^{ {{eval:m-p+1}} }}{1-q}$."
+				]
+			},
+			"hint": "Quel est le premier terme de la somme, et combien y a-t-il de termes ?"
+		}
+	],
+	"testSpecs": [
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 0,
+			"variables": {},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Bonne réponse",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "9"
+			},
+			"answers": ["0"],
+			"expected": {
+				"status": "correct"
+			}
+		},
+		{
+			"description": "Erreur : proposition 1",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "9"
+			},
+			"answers": ["1"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 2",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "9"
+			},
+			"answers": ["2"],
+			"expected": {
+				"status": "incorrect"
+			}
+		},
+		{
+			"description": "Erreur : proposition 3",
+			"variationIndex": 1,
+			"variables": {
+				"p": "2",
+				"m": "9"
+			},
+			"answers": ["3"],
+			"expected": {
+				"status": "incorrect"
+			}
+		}
+	],
+	"options": {
+		"courseQuestion": true
+	}
+}

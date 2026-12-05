@@ -39,8 +39,8 @@ export class LancerError extends Error {}
 
 // Constantes
 
-/** Règle 1 de `ecarts-lots.md` : quatre lots en cours au plus, dont un seul lot mathAST */
-export const MAX_EN_COURS = 4;
+/** Règle 1 de `ecarts-lots.md` : six lots en cours au plus (David, 2026-12-05), dont un seul lot mathAST */
+export const MAX_EN_COURS = 6;
 /** Le lot qui touche tous les fichiers : seul, en dernier (décision de David, 2026-12-05) */
 export const LOT_SEUL = 'formatdate';
 export const PREFIXE_SUJET = 'ecarts-';
