@@ -1,14 +1,10 @@
 # Chantier `ordre-chapitres` — ordre des chapitres d'une classe
 
-## Reprendre ici
+## Clôture
 
-_Mis à jour le 2026-12-05, après #3667 et la v0.131.0._
-
-- **État** : #3667 mergée (glisser-déposer des chapitres, chapitre depuis un modèle en dernier, départage par `id`). En prod avec la v0.131.0 (2026-12-05).
-- **Prochaine action** : David remet dans l'ordre les chapitres de 1SPE 1 et 1SPE 2 en les glissant ; puis clore le chantier (verser le journal, déjà dans `docs/systeme/cours-et-chapitres.md`).
-- **En attente de David** : remise en ordre de ses chapitres et essai de l'appui long sur iPhone.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : retirés par `pr:merger`.
+_Chantier clos le 2026-12-05._ En prod avec la v0.131.0 ; David a vérifié le glisser-déposer en
+prod (« ça fonctionne »). Le durable est versé dans
+[cours-et-chapitres.md](../../systeme/cours-et-chapitres.md) (§ Chapitre, sections, contenus).
 
 ## Constat (2026-12-05)
 
