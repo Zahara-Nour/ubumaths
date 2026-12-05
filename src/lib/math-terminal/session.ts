@@ -58,9 +58,6 @@ export interface LineOutcome {
 
 const QUIT = new Set(['quit', 'exit', 'q', 'quitter']);
 
-/** Un point donné par ses coordonnées : `(0;0)`, `(1,5 ; -2)` ; `milieu(A, B)` n'en est pas. */
-const COORDINATES = /^\s*\(([^;()]+);([^;()]+)\)\s*$/;
-
 /** Les commandes d'écriture, dont la sortie EST l'arbre ou le LaTeX : rien n'en est retiré. */
 const WRITING_TOOLS: ReadonlySet<string> = new Set([
 	'parse',
@@ -234,14 +231,40 @@ function withoutOtherWritings(text: string): string {
  * n'est pas prêt.
  */
 function describe(memory: ObjectMemory, object: AtelierObject): string {
-	const coordinates = object.kind === 'point' ? COORDINATES.exec(object.definition) : null;
+	const coordinates = object.kind === 'point' ? coordinatesOf(object.definition) : null;
 	const line =
 		coordinates === null
 			? `${headOf(memory, object)} ${writtenDefinitionOf(memory, object)}${tailOf(object)}`
-			: `${object.name}(${coordinates[1].trim()} ; ${coordinates[2].trim()})`;
+			: `${object.name}(${coordinates[0]} ; ${coordinates[1]})`;
 	return object.status === 'ok' || object.message === undefined
 		? line
 		: `${line} — ${object.message}`;
+}
+
+/**
+ * Les deux coordonnées d'un point donné par elles (`(0;0)`, `(sqrt(2) ; 1)`),
+ * coupées sur le « ; » hors parenthèses ; `null` pour une construction
+ * (`milieu(A, B)`).
+ */
+function coordinatesOf(definition: string): readonly [string, string] | null {
+	const text = definition.trim();
+	if (!text.startsWith('(') || !text.endsWith(')')) return null;
+	const inner = text.slice(1, -1);
+	let depth = 0;
+	let cut = -1;
+	for (let i = 0; i < inner.length; i++) {
+		const c = inner[i];
+		if (c === '(' || c === '[' || c === '{') depth++;
+		else if (c === ')' || c === ']' || c === '}') depth--;
+		if (depth < 0) return null;
+		if (c === ';' && depth === 0) {
+			if (cut !== -1) return null;
+			cut = i;
+		}
+	}
+	if (depth !== 0 || cut === -1) return null;
+	const [x, y] = [inner.slice(0, cut).trim(), inner.slice(cut + 1).trim()];
+	return x === '' || y === '' ? null : [x, y];
 }
 
 /**

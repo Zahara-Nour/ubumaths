@@ -56,7 +56,11 @@ describe('les commandes passent par la conduite : la réponse de l’Atelier', (
 		[['.quitte']],
 		[['.mode décimal']],
 		[['.dériver x^3']],
-		[['f(x) = x^2', '.évaluer f en x=3']]
+		[['f(x) = x^2', '.évaluer f en x=3']],
+		[['f(x) = 1/x', '.limite f en +inf']],
+		[['.signe x-1']],
+		// Une construction que l'Atelier ne sait pas encore faire : la phrase sans lieu
+		[['A = (0;0)', 'B = (4;0)', 'M = mediatrice(A, B)']]
 	])('%j', (lines) => {
 		const { terminal, atelier } = both(...lines);
 		expect(terminal).toBe(atelier);
@@ -172,6 +176,9 @@ describe('après D1 — l’écriture d’un objet défini', () => {
 		expect(last('A = (0;0)')).toBe('A(0 ; 0)');
 		expect(last('A = (0;0)', 'A')).toBe('A(0 ; 0)');
 		expect(last('B = (1,5 ; -2)', '.objets')).toBe('B(1,5 ; -2)');
+		// Le « ; » hors parenthèses coupe (revue de D2)
+		expect(last('C = (sqrt(2) ; 1)')).toBe('C(sqrt(2) ; 1)');
+		expect(last('D = (2/3 ; (1+2))')).toBe('D(2/3 ; (1+2))');
 	});
 
 	it('un point construit garde sa construction', () => {

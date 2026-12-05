@@ -1,7 +1,7 @@
 /**
  * Atelier — le séparateur des morceaux : « ; ».
  *
- * Décision de David du 2026-12-01 (journal `docs/wip/registre-reference-progress.md`,
+ * Décision de David du 2026-12-01 (journal `docs/archive/wip/registre-reference-progress.md`,
  * « Le séparateur des morceaux ») : « ; » sépare les morceaux, comme il sépare
  * déjà les valeurs partout dans l'Atelier ; la virgule reste lue là où elle ne
  * prête pas à confusion ; une virgule entre deux chiffres reste décimale, sans

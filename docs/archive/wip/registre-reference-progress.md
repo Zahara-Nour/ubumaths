@@ -1,34 +1,21 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; étape D : D1 mergée (#3678), prochaine D2
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; étape D : D1 mergée (#3678), prochaine D2 ; étape D : D1 (#3678) et D2 mergées ; CHANTIER CLOS le 2026-12-05
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR D2 codée et commitée sur sa branche, pas encore poussée._
+_Mis à jour le 2026-12-05, PR D2 : CHANTIER CLOS (journal archivé avec cette PR)._
 
-- **État** : D2 codée (§ « PR D2 », fin du journal) : commandes de `pnpm math` par `runInput`,
-  `SCREEN_COMMANDS`, `.aide` de l'Atelier, phrases sans lieu, `describe` (grandeurs, points),
-  `unitsWritten` (`.valeurs`). Suites serveur 11 793 + client 1 611 vertes, `check:incremental` 0,
-  cliquet tenu. Revue `code-reviewer` Opus faite : 0 bloquant.
-- **Prochaine action** : corriger la revue, puis `merge origin/main`, push, PR, `pr:merger` :
-  (1) test Atelier de `.valeurs` (`5 km`, `2 h 30 min`, `90°`, `(3/4) km`) ; (2) phrases « pas
-  encore dans l'atelier » que `pnpm math` atteint (`construction-intersect.ts:208-209,567`,
-  `construction-read.ts:162,371`) : les corriger (Q-D3) ; (3) `COORDINATES` : couper sur le `;`
-  de premier niveau (`A = (sqrt(2) ; 1)`) ; (4) `.résoudre 2+2` → phrase trompeuse : écart au
-  registre ; (5) `.limite f en +inf` dans le `it.each` ; (6) refus `SCREEN_COMMANDS` à déplacer
-  sous `const name` (`calcul.ts`).
-- **En attente de David** : (a) Q-D2 : les simulations marchaient déjà sans écran depuis D1 ;
-  refus appliqué comme décidé, les servir à la place ? (b) défaut 1 non changé (`u(0) = 0` est
-  la valeur de la carte, qui calcule avec) ; (c) clôture : la promesse « retirer l'arrondi du
-  registre (Q5) » reste — chantier à part ou dans celui-ci ? ; (d) retirer
-  `scratch-sonde*.ts` (worktree D2, non suivis) et le worktree jetable
-  `ubumaths-wt-registre-reference-d2-rouge` (un test copié non suivi).
-- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` dans
-  `ATELIER_ONLY_COMMANDS` ; `diaporama` client instable sous charge.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-d2`, `feat/registre-reference-d2`
-  (en retard de 12 sur `origin/main`).
+- **État** : étapes A, B, C, D mergées ; D2 = commandes de `pnpm math` par la conduite, écran
+  seul refusé, `.aide` de l'Atelier, phrases sans lieu, écriture des grandeurs et des points.
+- **Suite** : futur chantier « retirer l'arrondi du registre » (Q5), noté dans la mémoire
+  (archives, § Futurs chantiers) ; V216 au registre des écarts.
+- **En attente de David** : rien. Pas de `deploy:prod` demandé.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-d2` (retiré par `pr:merger`).
+
+- **Bloc précédent (D2 codée, revue faite)** : six corrections de revue et quatre questions.
 
 - **Bloc précédent (après #3678)** : D1 mergée ; prochaine : D2.
 
@@ -7324,3 +7311,19 @@ Worktree `ubumaths-wt-registre-reference-d2`, branche `feat/registre-reference-d
   **Reste une promesse hors découpage** : « retirer l'arrondi du registre (Q5), qui revient à ce
   chantier, plus tard » (2026-12-02, après K0 de « calc » ; défauts de `decimal` vus par sa
   revue, non inscrits). Question posée à David avant d'archiver le journal.
+
+### PR D2 — revue `code-reviewer` Opus et réponses de David (2026-12-05)
+
+- **Revue** : aucun bloquant. Corrigés : test Atelier de `.valeurs` (`5 km`, `2 h 30 min`, `90°`,
+  `(3/4) km`) ; phrases « pas encore dans l'atelier » des constructions, que `pnpm math` atteint
+  → sans lieu (« « médiatrice » ne se construit pas encore. », « L'intersection d'une fonction et
+  d'un cercle ne se calcule pas encore. », point_sur d'une conique, argument nommé inconnu,
+  courbe implicite) ; coordonnées coupées sur le « ; » hors parenthèses (`C(sqrt(2) ; 1)`) ;
+  `.limite`, `.signe`, `mediatrice` ajoutés aux tests joués des deux côtés ; refus
+  `SCREEN_COMMANDS` placé sous `const name`. `.résoudre 2+2` (phrase de lecture trompeuse) →
+  **V216** au registre des écarts.
+- **Réponses de David (« je valide » mes recos) — NE PAS reposer** : commandes de données
+  refusées sans écran (Q-D2 tenue, même si elles marcheraient) ; `avec u(0) = 0` laissé (valeur
+  de la carte, le calcul s'en sert ; un « en attente » serait un écart de l'Atelier) ; le retrait
+  de l'arrondi du registre (Q5) sort du chantier, futur chantier ; chantier clos avec D2, journal
+  archivé ; fichiers de sonde et worktree jetable retirés.

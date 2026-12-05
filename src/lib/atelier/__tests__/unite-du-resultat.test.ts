@@ -3,7 +3,7 @@
  * ========================================================================
  *
  * Règle reprise à zéro par David le 2026-11-02, cas validés un à un sur la page
- * à cocher du 2026-11-03 (docs/wip/registre-reference-progress.md § Unité du
+ * à cocher du 2026-11-03 (docs/archive/wip/registre-reference-progress.md § Unité du
  * résultat) : le résultat s'écrit dans une des unités TAPÉES, celle où la valeur
  * a le moins de chiffres (à égalité la plus petite) ; une durée où au moins deux
  * de h, min, s sont tapées s'écrit en h-min-s.

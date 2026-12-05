@@ -1207,12 +1207,12 @@ function runEngineCommand(
 	 * C'est aussi ce qui permet aux étapes pédagogiques de reconnaître la
 	 * commande : sans ça, `.simp` ne dépliait rien là où `.simplifier` dépliait.
 	 */
+	const name = known.name.toLowerCase();
 	// Sans écran (`pnpm math`) : les commandes de données, qui rangent des listes
 	// pour la grille et les graphiques, et l'export de l'historique (Q-D2)
 	if (session.atelier.screen === undefined && SCREEN_COMMANDS.has(known.name)) {
 		return { kind: 'refus', message: screenOnly(known.french) };
 	}
-	const name = known.name.toLowerCase();
 	// `.évaluer cos(60°)*x en x=2` : l'unité degré dans l'argument d'une commande
 	// de CALCUL (`degrees.ts`) ; les commandes de données (`SIMULATIONS`) lisent
 	// des modalités. Rien ne change avant la première espace : `space` tient
