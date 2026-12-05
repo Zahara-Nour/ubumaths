@@ -5,20 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, pendant K11a (PR à ouvrir)._
+_Mis à jour le 2026-12-05, après #3683 (K11a, Statistiques à une variable)._
 
-- **État** : K0 à K8 mergées. **K11a** (Statistiques à une variable) écrite, testée (318 tests
-  de la calculatrice verts, lint rapide propre), vue à l'écran, revue faite et corrigée ;
-  commitée sur `feat/calculatrice-k11a`, **pas encore poussée**.
-- **Prochaine action** : `pnpm check:incremental` (0 erreur attendue ; verrou pris au moment du
-  /clear), `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger <n>` ; puis puis au choix de David — **tableau de valeurs** de
-  Fonctions (`.tabuler`, `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ;
-  K12 : phase 0 à faire.
-- **En attente de David** : les écarts de choix de K11a (§ « K11a — écriture »).
+- **État** : K0 à K8 et **K11a** mergées (#3683 : grille Valeur | Effectif, Résumé collège /
+  lycée, tableau des fréquences, bâtons, boîte à moustaches, copie ; revue corrigée).
+- **Prochaine action** : au choix de David — **tableau de valeurs** de Fonctions (`.tabuler`,
+  `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ; K12 : phase 0 à faire.
+- **En attente de David** : les 6 écarts de choix de K11a (§ « K11a — écriture ») ; le choix de
+  la prochaine PR.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
   module « résoudre ». Un calcul exact de `2^(10^9)` gèle. En DEG, une commande d'analyse qui
-  écrit sin / cos est refusée dans Calculs (passer par f).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k11a` / `feat/calculatrice-k11a`.
+  écrit sin / cos est refusée dans Calculs (passer par f). Dans une case de Statistiques, π
+  s'écrit `\pi` pour le registre (`pi` en mot est refusé).
+- **Worktree / branche** : aucun.
 
 ---
 
