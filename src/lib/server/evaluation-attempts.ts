@@ -433,6 +433,11 @@ async function resolveAssignmentAccess(
 		}
 		throw new EvaluationError(404, 'Contrôle introuvable');
 	}
+	// Archivé (D22) : l'élève le relit (copie, note) mais ne compose plus, même
+	// une tentative ouverte avant l'archivage
+	if (evaluation.status === 'archived') {
+		throw new EvaluationError(403, 'Ce contrôle est archivé');
+	}
 	if (evaluation.status !== 'published') throw new EvaluationError(404, 'Contrôle introuvable');
 
 	const open = await findOpenAttempt(userClient, evaluation.id, userId);
