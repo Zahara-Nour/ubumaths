@@ -18,6 +18,7 @@ couvre:
   - src/lib/server/response-floor.ts
   - src/lib/server/after-response.ts
   - src/lib/server/csrfHandle.ts
+  - src/lib/server/referrer-policy.ts
   - src/lib/server/passwordPolicy.ts
   - src/lib/server/validateRedirectUrl.ts
   - src/lib/server/private-response.ts
