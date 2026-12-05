@@ -226,8 +226,6 @@ function dressCoordinate(
 	const reading = engine.registry.executeTyped(coordinate.text, context);
 	return dressed(
 		{
-			success: true,
-			output: '',
 			answer: coordinate.latex,
 			...(reading.fullDecimal !== undefined && {
 				fullDecimal: reading.fullDecimal,

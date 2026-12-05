@@ -11,8 +11,8 @@ couvre:
 > `src/lib/atelier/calcul.ts`.
 
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
-même pour l'Atelier, `pnpm math` et, à partir de la phase B1 du chantier `calculatrice`, la
-calculatrice. La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
+même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
+Calculs de la calculatrice (ses autres applications suivront en B2). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
 points, constructions, grandeurs, objets en attente…), l'ordre où ils se font, la lecture des
 définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur approchée).
 
@@ -28,7 +28,7 @@ définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur
   `createDerivative`). Sans `screen`, `.tabuler`, `.relever`, `.réciproque` et les commandes de
   `SCREEN_COMMANDS` répondent « seulement dans l'Atelier ».
 - `bare-holder.ts` — `bareHolderOf(memory)` : l'outil sans écran, sur la mémoire nue. `pnpm math`
-  s'en sert ; la calculatrice le reprendra.
+  et la calculatrice s'en servent.
 
 Ce qui demande l'Atelier lui-même reste dans `src/lib/atelier/calcul.ts` : `CalcSession` (la
 session dont l'outil est l'Atelier, avec sa grille et ses cartes) et `valueAnswerOf` (la réponse
@@ -41,11 +41,17 @@ montrée par la carte d'une mesure).
 - `quiet` : la session calcule pour quelqu'un (la carte d'une mesure, l'essai d'une conversion) ;
   ses lignes ne changent ni le mode ni la dernière réponse de la mémoire.
 - `fullPrecision` : la ligne de calcul porte aussi la valeur à pleine précision du registre
-  (`fullDecimal`, en LaTeX, et `fullDecimalExact` : valeur exacte ou arrondi), demandée par
+  (`fullDecimal`, en LaTeX avec la virgule, `0{,}9166…`, comme à la porte du registre, et
+  `fullDecimalExact` : valeur exacte ou arrondi), demandée par
   `fullPrecision: true` dans le contexte. La calculatrice écrit ses chiffres significatifs avec.
   Sans ce réglage (l'Atelier, `pnpm math`), la réponse ne change pas. Seules les lignes de calcul
   la portent, pas encore les commandes. Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
+
+- `readContext` : le contexte de calcul tel que l'outil le lit, appliqué à chaque calcul du
+  registre (`calculate`). La calculatrice en degrés y relit le corps de ses fonctions en degrés
+  (`inCalculatorUnit` de `calculator/calculs.ts`). Les étapes et les remplacements de noms lisent
+  encore le contexte de la mémoire tel quel.
 
 ## L'aperçu (`previewInput`)
 
@@ -60,6 +66,10 @@ sert pour demander « Remplacer f ? » avant de ranger (décision 32 du chantier
 - `{ kind: 'reponse', result }` : la ligne ne range rien ; `result` est la réponse du vrai passage.
   La dernière réponse n'est pas retenue : relancer la ligne par `runInput` pour la retenir. Une
   ligne qui change le mode (`.décimal`, `.exact`) donne `ranger`.
+
+Limite connue : une conversion (`3 km en m`) n'a pas sa vraie réponse à l'aperçu, qui ne
+retient pas la dernière réponse que `.convertir` relit (écart L149) ; la calculatrice relance
+donc la ligne par `runInput` quand l'aperçu dit `reponse`.
 
 Limite connue : sur l'Atelier, toute commande donne `ranger`, car la conduite lit `screen` avant de
 trier les commandes. La calculatrice, sans écran, n'est pas concernée.

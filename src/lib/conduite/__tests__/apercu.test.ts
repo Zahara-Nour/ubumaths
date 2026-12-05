@@ -127,7 +127,8 @@ describe('la pleine précision, sur demande de l’outil', () => {
 		const result = runInput(sessionWith([], true), '1/3');
 		expect(result.kind).toBe('calcul');
 		if (result.kind !== 'calcul') return;
-		expect(result.fullDecimal).toMatch(/^0[.,]3333333333/);
+		// En LaTeX, la virgule écrite comme à la porte du registre (`executeTyped`)
+		expect(result.fullDecimal).toMatch(/^0\{,\}3333333333/);
 		expect(result.fullDecimalExact).toBe(false);
 	});
 

@@ -175,8 +175,10 @@ describe('K1-N6 — Lycée, commandes sans noms', () => {
 		expect(shown(run('\\text{dérive}\\,x\\ln x', 'lycee'))).toBe(expected);
 	});
 
-	it('limite 1/x en +∞ → 0', () => {
-		expect(shown(run('\\text{limite}\\,\\frac{1}{x}\\,\\text{en}\\,+\\infty', 'lycee'))).toBe('0');
+	it('limite 1/x en +∞ : la réponse de l’Atelier, toute l’égalité (B1, Q-B2)', () => {
+		expect(shown(run('\\text{limite}\\,\\frac{1}{x}\\,\\text{en}\\,+\\infty', 'lycee'))).toBe(
+			'\\lim\\limits_{x\\to +\\infty} \\dfrac{1}{x} = 0'
+		);
 	});
 
 	it('une commande ne change pas Ans', () => {

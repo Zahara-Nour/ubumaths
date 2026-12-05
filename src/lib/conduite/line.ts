@@ -22,6 +22,7 @@ import { assignmentRefusal } from '#lib/mathAST/cli/core/assignment-refusal.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
@@ -257,6 +258,13 @@ export interface LineSession {
 	 * est la même.
 	 */
 	readonly fullPrecision?: true;
+	/**
+	 * Le contexte de calcul tel que l'outil le lit : la calculatrice en degrés y
+	 * relit le corps de ses fonctions en degrés (chantier `calculatrice`, B1).
+	 * Appliqué à chaque calcul du registre (`calculate`). Absent : le contexte de
+	 * la mémoire, tel quel.
+	 */
+	readonly readContext?: (context: CalculationContext) => CalculationContext;
 }
 
 /**
@@ -1111,7 +1119,8 @@ function calculate(
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
 	const memory = session.atelier.memory;
-	const context = consoleContextOf(memory);
+	const live = consoleContextOf(memory);
+	const context = session.readContext === undefined ? live : session.readContext(live);
 	const result = session.engine.execute(
 		line,
 		session.fullPrecision === true ? { ...context, fullPrecision: true } : context,
@@ -2630,6 +2639,10 @@ function resultWithDecimalComma(result: CalcResult): CalcResult {
 				...result,
 				output: decimalCommaText(result.output),
 				...(result.latex !== undefined && { latex: decimalCommaLatex(result.latex) }),
+				// Le LaTeX promis (`fullPrecision`) : `0{,}9166…`, comme la porte du registre
+				...(result.fullDecimal !== undefined && {
+					fullDecimal: decimalCommaLatex(result.fullDecimal)
+				}),
 				...(result.steps !== undefined && { steps: result.steps.map(decimalCommaStep) }),
 				...alternativeWithDecimalComma(result.alternative),
 				...(result.note !== undefined && { note: decimalCommaProse(result.note) })

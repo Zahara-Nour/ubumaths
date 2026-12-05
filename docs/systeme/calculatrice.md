@@ -25,11 +25,26 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   les applications pas encore construites sont marquées « Bientôt » (`READY_APPS`).
 - **Calculs** (`CalculsApp.svelte`, `calculs.ts`) : la saisie est le `NaturalField` de l'Atelier ;
-  sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par la porte du registre
-  (`WebReplEngine.executeTyped`) avec le contexte de calcul de sa mémoire des noms
-  (`calculationContextOf`, `fullPrecision: true`, `angleUnit` ; voir « Les noms » plus bas). **La calculatrice ne calcule rien elle-même** : elle choisit
-  ce qu'elle accepte et habille la réponse.
-  - Refusés avant le registre : une opération en tête (`+3` ; pas d'`Ans` implicite), les
+  sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par **la conduite de l'Atelier**
+  (`#lib/conduite/line.ts`, [conduite.md](conduite.md), depuis B1) sur sa mémoire des noms
+  (`bareHolderOf`, `fullPrecision: true`, `readContext` pour l'unité d'angle ; voir « Les noms »
+  plus bas) : la même ligne y reçoit la même réponse que dans l'Atelier et `pnpm math`
+  (ADR 0049, complément du 2026-12-05). **La calculatrice ne calcule rien elle-même** : elle
+  refuse avant ce qu'elle n'a pas et habille la réponse après.
+  - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
+    qu'une valeur ou une fonction est refusée (« Cette ligne ne se garde pas dans cette
+    calculatrice. ») ; sinon elle est relancée par `runInput` (l'aperçu ne retient pas la dernière
+    réponse, qu'une conversion relit : écart L149).
+  - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
+    collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
+    « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
+    les commandes qui rendent une égalité la rendent entière (`limite` → `lim… = +∞`, Q-B2) ;
+    pas d'étapes « Comment ? » (Q-B3) ; une erreur du registre (`1/0`) reste un refus.
+  - Refusés avant la conduite, avec la phrase de la calculatrice (Q-B4) : une fonction de la
+    grille (`mediane(L)` → « La médiane se calcule dans l'application Statistiques. ») ; la
+    géométrie (`milieu(A, B)`, une mesure, `(1 ; 2)`, `A(1 ; 2)` → « Les points ne sont pas dans
+    cette calculatrice. ») ; un terme de suite (`u_3`), sauf une valeur gardée sous ce nom.
+  - Refusés avant la conduite aussi : une opération en tête (`+3` ; pas d'`Ans` implicite), les
     suites (`u(n) = …`, `u(n+1) = …`, `u_0 = 3` : « pas encore » au lycée d'ici K10, « pas au
     collège » au collège), `u(0) = 3` ou `f(2) = 5` quand u ou f n'est pas une fonction gardée
     (« « f » n'est pas définie… » ; f gardée, c'est une comparaison jugée), les commandes
@@ -53,16 +68,19 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
 ## Les noms (K7)
 
 Au collège comme au lycée (décision 13 révisée). La calculatrice a **sa** mémoire des objets
-(ADR 0048) : la classe commune `ObjectMemory`, rangée par le geste commun (`planDefinition` puis
-`storeDefinition`), comme `pnpm math` (`names.ts`). Une ligne est d'abord lue par
-`readDefinitionLine` (après `withCallNotation` : `u_{n+1} = …` se lit `u(n+1) = …`) ; une
-définition va à la mémoire, le reste au registre.
+(ADR 0048) : la classe commune `ObjectMemory`, rangée par la conduite (depuis B1 ; avant, par
+le geste commun appelé en direct). Une ligne est d'abord lue par `readDefinitionLine` (après
+`withCallNotation` : `u_{n+1} = …` se lit `u(n+1) = …`) ; une définition passe les refus de la
+calculatrice (`keepRefusal`), puis l'aperçu de la conduite (son `plan` dit si elle remplace :
+`confirmOf`), puis `runInput` la range ; pas prête, elle est retirée (`undoUnready`). La
+relecture du navigateur (`restoreNames`) appelle encore le geste commun en direct.
 
 - **Gardés** : des valeurs (`a = 5`, `a_1 = 2`) et des fonctions (`f(x) = 2x + 3`, `f(t) = …`).
   La ligne s'écrit dans l'historique avec « Gardé dans la mémoire. » (ou « Remplacé… ») ; `Ans`
   ne change pas. Un nom changé change ceux qui le citent (la mémoire recalcule).
-- **Refusés** : les suites (K10), les listes, l'ensemble après « sur », les morceaux, les points,
-  les grandeurs ; `x = 3`, `f(x, y) = …` et les autres refus du registre, mot pour mot ; plus de
+- **Refusés** : les suites (K10), les listes, l'ensemble après « sur », les morceaux, les points
+  (avant les listes : `A = (0;0)` est un point), les grandeurs ; `x = 3`, `f(x, y) = …` et les
+  autres refus de la conduite, mot pour mot ; plus de
   `MAX_NAMES` (30) noms.
 - **Un nom qui en cite un inconnu** (`b = c + 1`, Q-K7-4) : refusé (« « c » n'a pas de valeur :
   définis d'abord c. »), rien n'est gardé ; un nom redéfini ainsi reprend sa définition d'avant.
@@ -75,7 +93,8 @@ définition va à la mémoire, le reste au registre.
   relu par `inAngleUnit` (la lecture du registre), sa lettre comptée comme un nombre :
   `h(x) = cos(x)`, `h(60)` → 1/2 ; `a = sin(30)`, `a` → 1/2 ;
   `k(x) = arccos(x)`, `k(1/2)` → 60. Fait dans le contexte que la calculatrice donne
-  (`contextOf`), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
+  (`contextOf`, et `readContext` de la session de la conduite, appliqué à chaque calcul du
+  registre), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
   d'`angleUnit`, ne change pas.
 - **Bande « Mémoire »** (Q-K7-2, `CalculsApp.svelte`) : au-dessus de l'historique, chaque nom
   avec sa définition (`nameChipsOf`, `fieldLatexOf`) ; le toucher l'insère (`f(▢)` pour une
