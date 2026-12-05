@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, avant la première PR._
+_Mis à jour le 2026-12-05, avant la première PR._
 
-- **État** : L87 corrigé sur la branche (preuve verte), pas encore de PR. V137, V156, E95 vérifiés
-  (toujours vrais), en phase 0.
-- **Prochaine action** : appliquer les réponses de David aux trois questions ci-dessous, tests rouges
-  d'abord, puis une seule PR pour les quatre écarts.
-- **En attente de David** : les réponses aux questions V137, V156 et E95 (§ Phase 0).
+- **État** : L87, E95, V156 corrigés sur la branche (tests verts) ; V137 confié à `mathast-expert`
+  (réduction d'indice des radicaux, `normal/radical.ts`). Décisions de David prises (§ Phase 0).
+- **Prochaine action** : intégrer V137, revue `code-reviewer` (Opus : mathAST et correction des
+  réponses), `check:incremental`, `types:cliquet`, une seule PR.
+- **En attente de David** : rien.
 - **Pièges en cours** : V137 et V156 touchent mathAST (pas en même temps qu'un lot mathAST) ; preuves
   rejouées par `ECARTS_PREUVES=1 pnpm exec vitest run --project=ecarts <fichier> -t <id>`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-questions-correction` · `fix/ecarts-questions-correction`.
@@ -18,9 +18,9 @@ _Mis à jour le 2026-12-04, avant la première PR._
 | Écart | Constat vérifié le 2026-12-04                                                                          | État                     |
 | ----- | ------------------------------------------------------------------------------------------------------ | ------------------------ |
 | L87   | horloge à régler en option d'un choix : aucun refus                                                    | corrigé (refus, message) |
-| V137  | `√2` ou `2^(1/2)` pour `4^(1/4)` : « faux » ; `areEquivalent` ne voit pas l'égalité                    | phase 0                  |
-| V156  | `(3−x)(−5x−3)` pour `(x−3)(5x+3)` : `bad_form` (contrainte `form`, comparée à l'écriture de l'attendu) | phase 0                  |
-| E95   | `7√(1/2)` pour `7/√2` : la remarque « Simplifie la racine » (erreur) passe devant « forme acceptable » | phase 0                  |
+| V137  | `√2` ou `2^(1/2)` pour `4^(1/4)` : « faux » ; `areEquivalent` ne voit pas l'égalité                    | en cours (agent)         |
+| V156  | `(3−x)(−5x−3)` pour `(x−3)(5x+3)` : `bad_form` (contrainte `form`, comparée à l'écriture de l'attendu) | corrigé                  |
+| E95   | `7√(1/2)` pour `7/√2` : le juge « sans racine au dénominateur » refuse (« Simplifie la racine »)       | corrigé                  |
 
 ## Journal
 
@@ -39,6 +39,25 @@ _Mis à jour le 2026-12-04, avant la première PR._
   superflu « Simplifie la racine », outil 95, f0a844a20f) rendent `bad_form`, qui l'emporte : la carte
   affiche « Faux ». Le test #1628 de la nuit attend « forme à améliorer ».
 
+### 2026-12-05
+
+- **E95**, cause précisée : c'est le juge `exactNoRadicalDenominator` lui-même qui refusait
+  `√(1/2)` (défaut `radical` de l'outil 62). Nouvelle analyse `rootOfFraction` → verdict
+  `acceptable`, message « La réponse est juste, mais pas écrite sous la forme demandée. ». Le test
+  d'outil 77 qui figeait `√(9/2)` refusé est changé (décision de David du jour).
+- **V156** : `sameFactorsUpToSign` dans `checkForm` (`cosmetic-transforms.ts`). Première version
+  par forme canonique abandonnée : elle effaçait les écritures dans un facteur (`sin(x)^2` contre
+  `sin^2(x)`, oracle des primitives rouge ; `(5x + 4 − 1)` accepté). Version retenue : opposé écrit
+  terme à terme, passé par la chaîne cosmétique, comparé écriture contre écriture.
+- Suites `src/lib/utils`, `src/lib/mathAST`, `src/lib/questions` : 38 318 verts.
+- Docs : `systeme/questions.md` (E95), `systeme/mathast/convention-equivalence.md` (V156).
+
 ## Phase 0
 
-Questions posées à David le 2026-12-04 (réponses à recopier ici).
+Questions posées le 2026-12-04, recommandations données le 2026-12-05, « ok » de David le
+2026-12-05 :
+
+- **V137** : √2 pour 4^(1/4) → « bonne valeur, pas la forme demandée » (comme 2 pour 8^(1/3)).
+- **V156** : toute factorisation complète et juste est juste, quels que soient les signes des
+  facteurs (mêmes facteurs à un signe près, tout ordre).
+- **E95** : 7√(1/2) pour 7/√2 → case orange, « juste, mais pas écrite sous la forme demandée ».

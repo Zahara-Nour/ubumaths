@@ -43,7 +43,7 @@ type Fault = Exclude<ExactReducedAnalysis['kind'], 'ok'>;
 
 /** Ce qu'il reste à faire pour la forme « sans racine au dénominateur » */
 export type ExactNoRadicalDenominatorAnalysis =
-	ExactReducedAnalysis | { kind: 'radicalDenominator' };
+	ExactReducedAnalysis | { kind: 'radicalDenominator' } | { kind: 'rootOfFraction' };
 
 // =============================================================================
 // CONSTANTES
@@ -438,12 +438,24 @@ export function analyzeExactNoRadicalDenominator(
 	node: MathNode
 ): ExactNoRadicalDenominatorAnalysis {
 	if (hasRadicalInDenominator(node)) return { kind: 'radicalDenominator' };
-	return analyzeExactReduced(node);
+	const analysis = analyzeExactReduced(node);
+	// √(1/2) : racine au dénominateur cachée, valeur juste (E95, David, 2026-12-05)
+	if (analysis.kind === 'radical' && hasRootOfFraction(node)) return { kind: 'rootOfFraction' };
+	return analysis;
+}
+
+/** Une racine carrée d'une fraction non entière (√(1/2), √(9/2)) est écrite dans `node` */
+function hasRootOfFraction(node: MathNode): boolean {
+	if (node.type === 'function' && node.name === 'sqrt' && node.args.length === 1) {
+		const radicand = extractExactRational(node.args[0]);
+		if (radicand !== null && radicand.d !== 1n) return true;
+	}
+	return childrenOf(node).some(hasRootOfFraction);
 }
 
 /** Message de l'élève pour une analyse « sans racine au dénominateur » refusée */
 export function exactNoRadicalDenominatorFeedback(
-	analysis: Exclude<ExactNoRadicalDenominatorAnalysis, { kind: 'ok' }>
+	analysis: Exclude<ExactNoRadicalDenominatorAnalysis, { kind: 'ok' } | { kind: 'rootOfFraction' }>
 ): string {
 	return analysis.kind === 'radicalDenominator'
 		? EXACT_NO_RADICAL_DENOMINATOR_FEEDBACK
