@@ -5,14 +5,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 du branchement sur l'Atelier envoyée à David._
+_Mis à jour le 2026-12-05, phase 0 du branchement validée par David._
 
 - **État** : K0 à K8, K11a et le tableau de valeurs mergés (#3690). Les 7 cas « à confirmer » sont
   confirmés dans le vrai champ, et la conduite de l'Atelier répond juste à tous (§ « Les 7 cas »).
 - **Prochaine action** : B1 (Calculs par la conduite) une fois la PR `conduite-commune`
-  (session `registre-reference`, extraction du module) mergée, et Q-B1 à Q-B4 répondues.
-- **En attente de David** : la phase 0 du branchement (§ « Brancher la calc — phase 0 »), Q-B1 à
-  Q-B4 et le découpage B1 / B2 / K12.
+  (session `registre-reference`, extraction du module) mergée. Q-B1 à Q-B4 tranchées.
+- **En attente de David** : rien (phase 0 validée : Q-B1 à Q-B4 en (a), § « validée »).
 - **Pièges en cours** : scripts de la sonde dans le scratchpad de la session (`sonde-branche.ts`,
   `champ.mjs`, `cas.json`, `vrai.json`), à verser au premier commit de code. Test de
   non-régression : comparer à `runInput` d'un `new Atelier()`, pas à `pnpm math`. Premier
@@ -1728,3 +1727,15 @@ définition attend un nom (Q-K7-4), `Ans`. Et **après** : son habillage (`= 0,5
 **Technique, sans question** : la conduite rend l'approchée à 4 décimales ; pour garder les
 7 chiffres de la calc, B1 relit l'arbre du résultat (`ast`) au lieu de la chaîne. À vérifier au
 code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'écrire.
+
+### Phase 0 du branchement — validée (David, 2026-12-05, « je suis tes recos »)
+
+- **Q-B1 (a)** : les unités sont acceptées dans un calcul, au collège et au lycée (`3 km en m` →
+  `3 km = 3000 m`). Les garder sous un nom (`d = 5 km`) reste refusé (K7).
+- **Q-B2 (a)** : la réponse de l'Atelier telle quelle (`.limite` → `lim… = +∞`).
+- **Q-B3 (a)** : pas d'étapes « Comment ? » dans la calculatrice pour l'instant.
+- **Q-B4 (a)** : la calculatrice refuse avant, avec sa phrase (`mediane(L)` → « La médiane se
+  calcule dans l’application Statistiques. »).
+- Découpage gardé : extraction (`conduite-commune`, session `registre-reference`), puis B1
+  (Calculs), B2 (Fonctions, Tableau, Statistiques), puis K12. La phrase de `dériver` seul est une
+  question de la phase 0 de `conduite-commune`.
