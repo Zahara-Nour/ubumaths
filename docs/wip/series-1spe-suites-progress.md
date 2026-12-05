@@ -189,8 +189,10 @@ les variations à parts égales sans répéter une question (`src/lib/questions/
 « d'où vient cette contrainte d'au moins 5 questions par série ? c'est contre-productif : ça nous force à remplir
 avec des questions qui risquent d'être inintéressantes. il faut aussi étudier les différentes variations des
 questions si on veut vraiment meubler. » La règle « 5 à 10 questions » venait du journal `bilan-chapitre`
-(2026-12-01), reprise dans le skill et appliquée ici comme un minimum. Désormais : 10 au plus, pas de minimum
-(skill mis à jour). Les colonnes « Manque » ci-dessus comptaient pour atteindre 5 : **elles ne valent plus**. À la
+(2026-12-01), reprise dans le skill et appliquée ici comme un minimum. Désormais : pas de minimum (skill mis à jour). Les colonnes « Manque » ci-dessus comptaient pour atteindre 5 : **elles ne valent plus**. À la
 composition, chaque série dit ce que ses modèles et leurs variations vérifient, et on n'écrit que ce qui manque
 vraiment au BO (une notion sans aucune question). Démonstrations : 2 modèles par partie, `quantity` à fixer selon
 les variations.
+
+Précision de David (2026-12-05) : « 10 est un ordre de grandeur, pour ne pas avoir une série trop longue, mais pas
+une limite absolue » ; quelques cartes de plus bien choisies valent mieux qu'un arrêt à 10.
