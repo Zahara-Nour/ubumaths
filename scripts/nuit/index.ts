@@ -8,18 +8,23 @@
  *   pnpm nuit --lancer --essai   joue tout sans rien barrer, commiter, garder
  *                                comme veille ni notifier
  *
- * Trois étapes, dans un worktree à elle (`../ubumaths-wt-nuit`, détaché sur
+ * Quatre étapes, dans un worktree à elle (`../ubumaths-wt-nuit`, détaché sur
  * `origin/main`, remis à jour chaque nuit ; jamais le dépôt principal) :
  *
  *   1. preuves des écarts : `pnpm ecarts rejouer --barrer` ; les lignes à preuve
  *      verte sont barrées et poussées sur `main` (commit de doc, seul commit de la
- *      tâche : elle ne merge rien, n'ouvre aucune PR) ;
+ *      tâche sur `main` : elle ne merge rien) ;
  *   2. vérifications à l'écran : `pnpm test:verifs:tout` (six navigateurs, serveur
  *      de dev du worktree lancé par la tâche, base locale), puis un second essai
  *      des seuls rouges, deux à la fois : un vert au second essai est « instable » ;
  *      WebKit (iPhone, Safari) joue à part et en dernier, sous la garde du compteur
  *      d'images de WindowServer (`webkitHold`, `webkitRunaway`) ;
- *   3. gardes de doc : liens, renvois vers le code, couverture.
+ *   3. gardes de doc : liens, renvois vers le code, couverture ;
+ *   4. failles : relevé des alertes Dependabot ouvertes et de la PR des failles ; le
+ *      LUNDI, si aucune PR des failles n'est ouverte, `pnpm audit --fix` puis une PR
+ *      `chore/failles-<date>` (auto-merge sauf montée de version majeure) : seule PR que
+ *      la tâche ouvre (décision de David du 2026-12-05, chantier failles-auto). Avec
+ *      `--essai` : montre ce que `audit --fix` changerait, remet le worktree propre.
  *
  * Bilan : un fichier par nuit, hors dépôt (`~/.local/state/nuit/AAAA-MM-JJ.json`).
  * David n'est prévenu (`pnpm prevenir`) que d'un rouge NOUVEAU par rapport aux
@@ -30,6 +35,8 @@
  *
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
+ * `NUIT_FAILLES_FORCER=1` (la PR des failles un autre jour que le lundi, pour essayer),
+ * `NUIT_SEULEMENT=failles` (avec `--essai` : la seule étape des failles),
  * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
  * `--project` remplacent les navigateurs de la nuit, joués en une fois, sans garde).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
@@ -58,8 +65,20 @@ import {
 	LOAD_ERROR,
 	deadNight,
 	deadNightLine,
+	countAlerts,
 	deliveredNotice,
 	formatSummary,
+	faillesPrBody,
+	installedVersions,
+	isMonday,
+	majorBumps,
+	lockMajorBumps,
+	lockMajors,
+	auditFixFailed,
+	overrideChanges,
+	parseAudit,
+	parseFaillesPr,
+	parseOverrides,
 	gitLockLeft,
 	nightVerifsArgs,
 	surfaceCount,
@@ -80,7 +99,9 @@ import {
 	staleDays,
 	struckIds,
 	withPatience,
+	type Advisory,
 	type BrokenProof,
+	type FaillesData,
 	type Guard,
 	type Night,
 	type ProofsData,
@@ -139,6 +160,9 @@ const GUARDS: Array<[string, string[]]> = [
 	['docs:check-refs', ['docs:check-refs', '--strict']],
 	['docs:check-a-jour', ['docs:check-a-jour', '--couverture']]
 ];
+/** Le plus de temps que prend un audit ou une installation (réseau compris). */
+const FAILLES_MINUTES = 20;
+const FAILLES_BRANCH = 'chore/failles-';
 const USAGE = 'Usage : pnpm nuit [--lancer [--essai]]';
 
 // ============================================================================
@@ -617,6 +641,215 @@ async function guardsStep(worktree: string): Promise<Step<Guard[]>> {
 	return { ok: true, data: guards };
 }
 
+/** Remet le worktree sur `REF`, propre, sans la branche des failles. Rend la cause d'un échec, ou `null`. */
+async function resetWorktree(worktree: string, branch: string | null): Promise<string | null> {
+	// Worktree dédié : `reset --hard` désindexe aussi (un `git add` suivi d'un commit refusé).
+	await run('git', ['reset', '--quiet', '--hard'], worktree, { minutes: 2 });
+	const back = await run('git', ['checkout', '--quiet', '--detach', REF], worktree, { minutes: 5 });
+	if (back.status !== 0) return `retour sur ${REF} : ${cause(back)}`;
+	if (branch !== null) await run('git', ['branch', '-D', branch], worktree, { minutes: 1 });
+	const dirty = await run('git', ['status', '--porcelain'], worktree, { minutes: 1 });
+	return dirty.output.trim() === '' ? null : 'worktree de la nuit pas propre après les failles';
+}
+
+/** `pnpm audit --json` : sa sortie est lue même quand il sort en 1 (des failles). */
+async function readAudit(worktree: string): Promise<Advisory[]> {
+	const audited = await run('pnpm', ['--silent', 'audit', '--json'], worktree, {
+		minutes: FAILLES_MINUTES
+	});
+	if (audited.status === null || audited.status === 127)
+		throw new Error(`audit : ${cause(audited)}`);
+	let advisories: Advisory[] | null = null;
+	try {
+		advisories = parseAudit(JSON.parse(audited.output));
+	} catch {
+		// Illisible : dit juste en dessous.
+	}
+	if (advisories === null) throw new Error(`audit illisible : ${cause(audited)}`);
+	return advisories;
+}
+
+/** Une commande qui doit réussir, sinon l'étape échoue avec la cause. */
+async function mustRun(
+	label: string,
+	command: string,
+	args: string[],
+	cwd: string,
+	minutes = 10
+): Promise<Run> {
+	const result = await run(command, args, cwd, { minutes });
+	if (result.status !== 0) throw new Error(`${label} : ${cause(result)}`);
+	return result;
+}
+
+/**
+ * `pnpm audit --fix`, puis la PR des failles. Rend `preview` (essai) ou `opened`, ou rien si
+ * `audit --fix` ne change rien. Le worktree est remis propre par l'appelant.
+ */
+async function proposeFailles(
+	worktree: string,
+	date: string,
+	trial: boolean
+): Promise<Pick<FaillesData, 'opened' | 'preview'>> {
+	const workspace = join(worktree, 'pnpm-workspace.yaml');
+	const lockFile = join(worktree, 'pnpm-lock.yaml');
+	const lockBefore = lockMajors(readFileSync(lockFile, 'utf8'));
+	const before = parseOverrides(readFileSync(workspace, 'utf8'));
+	const found = await readAudit(worktree);
+
+	const fix = await run('pnpm', ['--silent', 'audit', '--fix'], worktree, {
+		minutes: FAILLES_MINUTES
+	});
+	if (fix.status === null || fix.status === 127) throw new Error(`audit --fix : ${cause(fix)}`);
+	const status = await mustRun('git status', 'git', ['status', '--porcelain'], worktree, 1);
+	if (auditFixFailed(fix.status, status.output.trim() === '', found)) {
+		throw new Error(`audit --fix a échoué sans rien changer : ${cause(fix)}`);
+	}
+	if (status.output.trim() === '') return trial ? { preview: [] } : {};
+
+	const after = parseOverrides(readFileSync(workspace, 'utf8'));
+	const changes = overrideChanges(before, after);
+	if (trial) return { preview: changes };
+
+	await mustRun(
+		'pnpm install',
+		'pnpm',
+		['install', '--no-frozen-lockfile', '--prefer-offline'],
+		worktree,
+		FAILLES_MINUTES
+	);
+	const review = [
+		...new Set([
+			...majorBumps(before, after, installedVersions(found)),
+			...lockMajorBumps(lockBefore, lockMajors(readFileSync(lockFile, 'utf8')))
+		])
+	];
+	// Les failles corrigées : celles d'avant qui ne sont plus là ; audit illisible : toutes.
+	let fixed = found;
+	try {
+		const still = new Set((await readAudit(worktree)).map((a) => a.ghsa));
+		fixed = found.filter((a) => !still.has(a.ghsa));
+	} catch {
+		// Texte de la PR moins précis, la PR s'ouvre quand même.
+	}
+
+	const branch = `${FAILLES_BRANCH}${date}`;
+	const title = `chore(deps): failles du ${date}`;
+	const files = ['pnpm-workspace.yaml', 'pnpm-lock.yaml'];
+	await mustRun('git checkout -b', 'git', ['checkout', '-b', branch], worktree, 1);
+	await mustRun('git add', 'git', ['add', ...files], worktree, 1);
+	await mustRun('git commit', 'git', ['commit', '-m', title, '--', ...files], worktree, 10);
+	await mustRun('git push', 'git', ['push', '-u', 'origin', branch], worktree, 15);
+	// `gh pr create` refusé après le push : la branche distante ne reste pas orpheline.
+	const created = await run(
+		'gh',
+		[
+			'pr',
+			'create',
+			'--base',
+			'main',
+			'--head',
+			branch,
+			'--title',
+			title,
+			'--body',
+			faillesPrBody(fixed, changes, review)
+		],
+		worktree,
+		{ minutes: 5 }
+	);
+	if (created.status !== 0) {
+		await run('git', ['push', 'origin', '--delete', branch], worktree, { minutes: 5 });
+		throw new Error(`gh pr create : ${cause(created)}`);
+	}
+	const url = lastLines(created.output, 1);
+	const number = Number(/\/pull\/(\d+)/.exec(url)?.[1]);
+	if (!Number.isInteger(number)) throw new Error(`gh pr create : adresse de PR illisible (${url})`);
+
+	if (review.length > 0) return { opened: { number, url, review } };
+	const merge = await run('gh', ['pr', 'merge', '--auto', '--merge', url], worktree, {
+		minutes: 2
+	});
+	// Auto-merge refusé : la PR reste ouverte, à relire, et le bilan le dit.
+	return {
+		opened: {
+			number,
+			url,
+			review: merge.status === 0 ? [] : [`auto-merge refusé (${cause(merge)})`]
+		}
+	};
+}
+
+/**
+ * Relevé des alertes Dependabot et de la PR des failles ; le lundi (ou `NUIT_FAILLES_FORCER=1`),
+ * sans PR des failles ouverte, `proposeFailles`. Toujours : worktree remis propre sur `REF`.
+ */
+async function faillesStep(
+	worktree: string,
+	trial: boolean,
+	date: string
+): Promise<Step<FaillesData>> {
+	let branch: string | null = null;
+	let result: Step<FaillesData>;
+	try {
+		const repo = await mustRun(
+			'gh repo view',
+			'gh',
+			['repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner'],
+			worktree,
+			2
+		);
+		const alerts = await mustRun(
+			'gh api alertes',
+			'gh',
+			[
+				'api',
+				`repos/${repo.output.trim()}/dependabot/alerts?state=open&per_page=100`,
+				'--paginate',
+				'--jq',
+				'.[].security_advisory.severity'
+			],
+			worktree,
+			5
+		);
+		const listed = await mustRun(
+			'gh pr list',
+			'gh',
+			[
+				'pr',
+				'list',
+				'--state',
+				'open',
+				// Pas de `--search head:` : le préfixe de branche est filtré par `parseFaillesPr`.
+				'--limit',
+				'200',
+				'--json',
+				'number,url,headRefName,statusCheckRollup'
+			],
+			worktree,
+			2
+		);
+		const data: FaillesData = {
+			...countAlerts(alerts.output),
+			pr: parseFaillesPr(JSON.parse(listed.output))
+		};
+		const monday = isMonday(date) || process.env.NUIT_FAILLES_FORCER === '1';
+		if (monday && data.pr === null) {
+			branch = `${FAILLES_BRANCH}${date}`;
+			Object.assign(data, await proposeFailles(worktree, date, trial));
+		}
+		result = { ok: true, data };
+	} catch (error) {
+		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
+		result = { ok: false, failure: detail };
+	}
+	// Un worktree sale bloquerait toutes les nuits suivantes : retour sur REF quoi qu'il arrive,
+	// et s'il reste sale, l'étape est en panne (notifiée).
+	const left = await resetWorktree(worktree, branch);
+	if (left === null) return result;
+	return { ok: false, failure: result.ok ? left : `${left} (avant : ${result.failure})` };
+}
+
 // ============================================================================
 // Fonctions : commandes
 // ============================================================================
@@ -706,7 +939,7 @@ function forget(): void {
 	for (const name of files.slice(NIGHTS_KEPT)) rmSync(join(STATE, name), { force: true });
 }
 
-/** Joue les trois étapes. Une erreur imprévue donne une nuit « tout en panne », jamais un silence. */
+/** Joue les quatre étapes. Une erreur imprévue donne une nuit « tout en panne », jamais un silence. */
 async function play(date: string, trial: boolean): Promise<Night> {
 	try {
 		const depot = await mainRepository();
@@ -714,20 +947,33 @@ async function play(date: string, trial: boolean): Promise<Night> {
 		const failure = await prepare(depot, worktree);
 		if (failure !== null) {
 			const down = { ok: false, failure: `préparation : ${failure}` } as const;
-			return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down };
+			return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down, failles: down };
 		}
 		const head = await run('git', ['rev-parse', '--short', 'HEAD'], worktree, { minutes: 1 });
+		// Essai de la seule étape des failles (une nuit complète dure des heures) : `--essai` seulement.
+		if (trial && process.env.NUIT_SEULEMENT === 'failles') {
+			const skipped = { ok: false, failure: 'sautée (NUIT_SEULEMENT=failles)' } as const;
+			return {
+				date,
+				commit: head.output.trim() || 'inconnu',
+				proofs: skipped,
+				verifs: skipped,
+				guards: skipped,
+				failles: await faillesStep(worktree, trial, date)
+			};
+		}
 		return {
 			date,
 			commit: head.output.trim() || 'inconnu',
 			proofs: await proofsStep(worktree, trial),
 			verifs: await verifsStep(worktree),
-			guards: await guardsStep(worktree)
+			guards: await guardsStep(worktree),
+			failles: await faillesStep(worktree, trial, date)
 		};
 	} catch (error) {
 		const detail = error instanceof Error ? error.message.split('\n')[0] : String(error);
 		const down = { ok: false, failure: `erreur imprévue : ${detail}` } as const;
-		return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down };
+		return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down, failles: down };
 	}
 }
 
@@ -758,7 +1004,7 @@ async function launch(trial: boolean): Promise<void> {
 		console.log(formatSummary(night, previous));
 		if (trial) {
 			writeFileSync(join(STATE, 'essai.json'), `${JSON.stringify(night, null, '\t')}\n`);
-			console.log('\n(essai : rien de barré, rien de commité, pas de notification)');
+			console.log('\n(essai : rien de barré, rien de commité, aucune PR, pas de notification)');
 			return;
 		}
 

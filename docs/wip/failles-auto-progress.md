@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 1 (B + C) ouverte._
+_Mis à jour le 2026-12-05, PR 2 (A + D) ouverte._
 
-- **État** : phase 0 : David « je te suis » aux 4 recommandations ; cause de la panne trouvée (GitHub bloque
-  `pull_request_target` sur les dépôts publics depuis le 2026-12-02) ; PR 1 = B (workflow en `pull_request`) +
-  C (groupes appli / dev) · **Prochaine action** : PR 1 mergée → fermer #3591 → A + D (PR 2) selon la réponse
-  à la question 5 · **En attente de David** : question 5 (où tourne la tâche du lundi) · **Pièges en cours** :
-  une PR ouverte par le `GITHUB_TOKEN` ne déclenche pas la CI · **Worktree / branche** :
-  `ubumaths-wt-failles-auto`, `ci/failles-auto`.
+- **État** : PR 1 mergée (#3691) et vérifiée (auto-merge activé sur #3668 et #3692, mergées seules ; alertes
+  23 → 20) ; PR 2 = étape « failles » de la tâche de nuit, revue faite, corrigée · **Prochaine action** : PR 2
+  mergée → nuit du lundi 7 décembre : lire `pnpm nuit`, relire la première PR des failles (tar 7 → 8 : sans
+  auto-merge) → versement du journal · **En attente de David** : la relecture de la PR des failles du 7 · **Pièges
+  en cours** : `audit --fix` ajoute un plancher par avis (liste qui grandit) ; la PR des failles du 7 force tar 8,
+  qui sert au build Vercel · **Worktree / branche** : `ubumaths-wt-failles-auto-nuit`, `ci/failles-auto-nuit`.
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
@@ -106,3 +106,46 @@ elle ne pourrait jamais passer au vert. Deux façons :
   allumé.
 
 Recommandation : (b).
+
+David (2026-12-05) : « je suis tes recos ». **Contradiction relevée après coup** : la tâche de nuit est, par
+décision de David du 2026-11-25 (`docs/pratiques/tache-de-nuit.md`), un script qui « ne merge rien, n'ouvre
+aucune PR ». La question 5 ne le disait pas : la réponse ne tranche pas ce point → question 6.
+
+## Question 6 (posée le 2026-12-05)
+
+Où mettre la tâche du lundi, sans revenir en silence sur la décision du 2026-11-25 ?
+
+- (b1) **Dans la tâche de nuit**, qui ouvrirait alors une PR le lundi : revient sur la décision du 2026-11-25.
+- (b2) **Une tâche launchd à part**, le lundi à 6 h (comme le relevé des durées, `local.durees-releve`) :
+  `pnpm failles --lancer` ouvre la PR ; la tâche de nuit reste telle quelle et ajoute seulement la ligne D.
+- (b3) **Rien d'automatique pour la PR** : la nuit signale (D) ; une commande `pnpm failles` ouvre la PR quand
+  on la lance (session ou David).
+
+Recommandation : (b2).
+
+David (2026-12-05) : « je veux la meilleure decision meme s'il faut modifier la regle de nuit. » → choix de
+Claude, délégué par David : **(b1), dans la tâche de nuit**, avec une exception écrite à sa règle (« n'ouvre
+aucune PR, sauf la PR des failles du lundi »). Pourquoi : ni 4ᵉ tâche launchd ni 2ᵉ worktree (la nuit a le sien),
+aucune collision (étapes enchaînées dans un seul processus), un seul bilan et une seule notification.
+
+## PR 1 mergée (#3691, 2026-12-05)
+
+Vu sur la PR : le workflow d'auto-merge démarre de nouveau (`pull_request`, `skipped` hors Dependabot), là où
+`pull_request_target` finissait en `startup_failure`. #3591 fermée par Dependabot (« The group that created
+this PR has been removed from your configuration »).
+
+## PR 2 : étape « failles » de la nuit (2026-12-05)
+
+- `scripts/nuit/` : 4ᵉ étape, chaque nuit relevé des alertes Dependabot et de la PR des failles ouverte ; le lundi
+  (`NUIT_FAILLES_FORCER=1` pour un autre jour), sans PR des failles ouverte : `pnpm audit --fix` → `pnpm install`
+  → branche `chore/failles-<date>` → PR ; auto-merge seulement si aucune majeure (planchers ET majeures résolues
+  du lockfile, avant / après) ; worktree remis propre (`reset --hard`), sinon panne notifiée.
+  `NUIT_SEULEMENT=failles` (essai seulement) : l'étape seule. Doc : `tache-de-nuit.md` (règle « aucune PR, sauf
+  celle des failles du lundi »), `failles-de-dependances.md`.
+- Écrit par un agent (Sonnet), tests d'abord : 139 verts. `code-reviewer` (Sonnet) : 1 bloquant (worktree laissé
+  sale si un hook refuse le commit) et 2 à corriger (plancher `>=` qui résout vers une majeure ; échec de
+  `audit --fix` silencieux) → corrigés, tests ajoutés ; points 1 et 4 (hook, branche distante orpheline) relus,
+  non joués.
+- Essai (`NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`) : 20 alertes (17 graves),
+  aucune PR ouverte, planchers que poserait `audit --fix` affichés, worktree de la nuit propre après.
+- Mesuré : `pnpm audit --fix` sort en 0 quand il corrige.
