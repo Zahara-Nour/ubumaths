@@ -13,8 +13,14 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
 - **État** : phase 0 de D41 et D43 validée par David (« je valide », 2026-12-05). D41 codé sur la
   branche (bloc « Notions » de la page d'un exercice, API `/api/exercises/[id]/notions`, filtre
   « non rangées » de la liste), tests verts, écran vu ; revues en cours. D43 pas commencé.
-- **Prochaine action** : revues D41 → PR → merge ; puis D43 (migration : écriture du dictionnaire
-  au prof, l'admin la perd ; ADR 0022 amendé), dans une autre PR.
+- **Prochaine action** : relancer les revues de D41 (`code-reviewer` Sonnet + `security-auditor`
+  Opus sur `git diff origin/main...HEAD -- src tests` ; lancées le 2026-12-05 avant un `/clear`,
+  résultats perdus) → corriger → PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis
+  `origin/main` : migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()`
+  → `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof),
+  menu, tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
+  `docs/systeme/dictionnaire.md`, ADR 0022 amendé.
+- **Serveur de dev** : port 5176 dans ce worktree (l'arrêter par le port).
 - **En attente de David** : rien.
 - **Pièges en cours** : D41 n'a **pas** besoin de migration (policies « prof ET auteur » déjà là,
   `20261007120000`). Un exercice dont l'auteur n'est pas le compte prof ne se range pas (ni par
@@ -26,8 +32,9 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
 
 ### D41 — exercices non rangés
 
-- `exercise_classifications` (plusieurs notions par exercice, une principale au plus) : seul un
-  `GRANT SELECT` existe, **aucune policy d'écriture** ; aucun code n'y écrit hors migrations.
+- `exercise_classifications` (plusieurs notions par exercice, une principale au plus) : policies
+  d'écriture « prof ET auteur » déjà en base (`20261007120000`, § 8 ; lu d'abord à tort comme
+  absentes) ; aucun code n'y écrivait hors migrations.
 - Page d'édition d'un exercice (`teacher/contenu/exercices/[id]`) : non rangé → « n'est rangée dans
   aucune notion : aucun point du programme… » ; les points ne se taguent que sur ses notions.
 - Modèle à suivre : les fiches (`WorksheetNotionsEditor`, `worksheet-classification.ts`, ADR 0041).
