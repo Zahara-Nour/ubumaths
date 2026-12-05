@@ -47,7 +47,8 @@ import { compile, type CompiledFn } from '#lib/mathAST/eval/index.ts';
 import { checkForm } from '#lib/mathAST/cosmetic-transforms.ts';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, runAction, type CalcSession } from '#lib/atelier/calcul.ts';
+import { runInput, runAction } from '#lib/conduite/line.ts';
+import { type CalcSession } from '#lib/atelier/calcul.ts';
 import { derivativeAstOf } from '#lib/atelier/engine.ts';
 import {
 	CORPUS,

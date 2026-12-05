@@ -12,7 +12,7 @@
  * @module atelier/simulate
  */
 
-import type { CalcHolder } from './calc-holder';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
 import { isList, type ListObject } from './types';
 import { readListValue } from './parse';
 import { nextName } from './names';

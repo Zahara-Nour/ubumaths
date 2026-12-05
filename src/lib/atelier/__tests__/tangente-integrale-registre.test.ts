@@ -12,7 +12,7 @@ import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { calculationContextOf } from '../engine';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 
 // =============================================================================
 // Outils

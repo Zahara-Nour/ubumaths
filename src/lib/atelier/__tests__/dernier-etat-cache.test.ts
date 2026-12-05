@@ -16,7 +16,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, valueAnswerOf, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { valueAnswerOf, type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { createSession, runLine, type TerminalSession } from '#lib/math-terminal/session.ts';
 import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';

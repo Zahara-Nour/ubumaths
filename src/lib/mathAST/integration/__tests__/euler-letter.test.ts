@@ -20,7 +20,8 @@ import { checkForm } from '../../cosmetic-transforms';
 import { findNodes } from '../../transforms';
 import { isVariable } from '../../guards';
 import type { MathNode } from '../../types';
-import { runInput, type CalcSession } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '#lib/atelier/calcul.ts';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 

@@ -24,7 +24,7 @@ import { expectedInRequiredUnit } from '#lib/questions/units/required-unit.ts';
 import { validateQuantityAnswer } from '#lib/questions/units/validator.ts';
 import { Atelier } from '../atelier.svelte';
 import { simplifySteps } from '../simplify-steps';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 
 // Types
 

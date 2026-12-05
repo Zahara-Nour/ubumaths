@@ -19,8 +19,8 @@
  * @module atelier/limit
  */
 
-import type { CalcHolder } from './calc-holder';
-import type { CalcResult } from './calcul';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
+import type { CalcResult } from '#lib/conduite/line.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
 import type { LimitDirection } from '#lib/mathAST/limits/types.ts';
 import {

@@ -26,9 +26,9 @@ import {
 	promote,
 	derivativeNote,
 	type Alternative,
-	type CalcResult,
-	type CalcSession
-} from './calcul';
+	type CalcResult
+} from '#lib/conduite/line.ts';
+import { type CalcSession } from './calcul';
 import { summarizeList, summarizeTable } from '#lib/statistics/describe.ts';
 import { formatLawIndicators, formatStatNumber, formatSummary } from '#lib/statistics/format.ts';
 import { categoryCounts } from './chart';

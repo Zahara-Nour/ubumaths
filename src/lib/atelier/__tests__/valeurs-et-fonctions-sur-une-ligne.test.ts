@@ -12,7 +12,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 
@@ -334,7 +335,7 @@ describe('revue Opus de C3 — durée, termes indicés, nom de fonction dans un 
 });
 
 describe('garde — le remplacement ne vit plus dans calcul.ts', () => {
-	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const source = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 	it('plus de parameterizedLine', () => {
 		expect(source).not.toMatch(/parameterizedLine/);
 	});

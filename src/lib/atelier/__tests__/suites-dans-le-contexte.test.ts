@@ -14,7 +14,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 
@@ -406,7 +407,7 @@ describe('revue de la PR C5', () => {
 });
 
 describe('garde : ce qui a quitté l’Atelier', () => {
-	const calcul = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const calcul = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 	const argumentsFile = readFileSync(
 		new URL('../../mathAST/cli/core/context-arguments.ts', import.meta.url),
 		'utf8'

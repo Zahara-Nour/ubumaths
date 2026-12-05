@@ -11,7 +11,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { promote, runInput, type CalcResult, type CalcSession } from '../calcul';
+import { promote, runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { curveNatureOf } from '../curve-nature';
 import { figureFullMessage } from '../geometry';
 import { MAX_FIGURE_OBJECTS } from '../types';

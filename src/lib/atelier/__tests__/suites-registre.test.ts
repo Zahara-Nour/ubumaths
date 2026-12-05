@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput, type CalcResult } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { resolveCommand } from '../commands';
 import { isSequence } from '../types';
 

@@ -11,7 +11,7 @@
  */
 
 import type { Atelier } from './atelier.svelte';
-import type { CalcResult } from './calcul';
+import type { CalcResult } from '#lib/conduite/line.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { NOT_BIJECTIVE } from '#lib/mathAST/cli/core/context-reciprocals.ts';
 import { displayName } from './names';

@@ -17,7 +17,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
 
 /** Le LaTeX que l'Atelier affiche pour `.résoudre <équation>`, sans les `\dfrac` ni les espaces. */
 function answer(equation: string): string {

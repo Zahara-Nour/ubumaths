@@ -8,7 +8,7 @@
 import { pouchOf } from '#lib/atelier/pouch.ts';
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
-import { runInput, promote } from '../calcul';
+import { runInput, promote } from '#lib/conduite/line.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 
 function session() {

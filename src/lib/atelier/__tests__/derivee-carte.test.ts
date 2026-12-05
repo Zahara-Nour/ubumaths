@@ -13,7 +13,7 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { expressionOf } from '../engine';
 import { derivativeOf, displayName, isDerivativeName } from '../names';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { CalcDesk } from '../desk.svelte';
 import { mergeInto } from '../merge';
 import { actionsFor } from '../actions';

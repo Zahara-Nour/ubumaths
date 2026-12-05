@@ -25,9 +25,8 @@ import {
 	runInput,
 	type CalcResult,
 	type LineSession
-} from '#lib/atelier/calcul.ts';
-import type { CalcHolder } from '#lib/atelier/calc-holder.ts';
-import { DEFAULT_DOMAIN_MODE } from '#lib/atelier/domain-mode.ts';
+} from '#lib/conduite/line.ts';
+import { bareHolderOf } from '#lib/conduite/bare-holder.ts';
 import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
 import type { AtelierObject } from '#lib/atelier/types.ts';
 import { figureSeparatorOf } from '#lib/atelier/card-state.ts';
@@ -104,39 +103,7 @@ const SESSION_HELP = [
 export function createSession(): TerminalSession {
 	const memory = new ObjectMemory();
 	const engine = new WebReplEngine();
-	return { memory, engine, calc: { atelier: holderOf(memory), engine } };
-}
-
-/**
- * Ce que la conduite demande à l'outil (`CalcHolder`), sur la mémoire nue :
- * ranger, c'est la mémoire qui range ; ni tracé, ni carte dérivée (pas d'écran) ;
- * le réglage du domaine est celui de l'Atelier par défaut.
- */
-function holderOf(memory: ObjectMemory): CalcHolder {
-	return {
-		memory,
-		domainMode: DEFAULT_DOMAIN_MODE,
-		get names() {
-			return memory.names;
-		},
-		get functionNames() {
-			return memory.functionNames;
-		},
-		get objects() {
-			return memory.objects;
-		},
-		get: (name) => memory.get(name),
-		create: (input, provenance) => memory.create(input, provenance),
-		update: (name, definition, provenance, letter, interval) =>
-			memory.update(name, definition, provenance, letter, interval),
-		setSequence: (name, patch) => memory.setSequence(name, patch),
-		firstTermRefusal: (term) => memory.firstTermRefusal(term),
-		removalOf: (name) => memory.removalOf(name),
-		rememberLaw: (variable, head) => memory.rememberLaw(variable, head),
-		lawOf: (variable) => memory.lawOf(variable),
-		approximateNames: () => memory.approximateNames(),
-		angleQuantities: () => memory.angleQuantities()
-	};
+	return { memory, engine, calc: { atelier: bareHolderOf(memory), engine } };
 }
 
 /** Traiter une ligne tapée dans `pnpm math`. */

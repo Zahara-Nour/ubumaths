@@ -15,7 +15,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 
@@ -458,7 +459,7 @@ describe('revue de la PR C6a', () => {
 });
 
 describe('garde — ce qui est sorti de calcul.ts', () => {
-	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const source = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 	it.each([
 		'outsideIntervalRefusal',
 		'citedIntervalDomain',

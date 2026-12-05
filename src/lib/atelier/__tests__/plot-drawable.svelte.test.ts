@@ -118,7 +118,7 @@ describe('une dérivée illisible le dit en français', () => {
 	 * Ce qui reste vrai : une définition **illisible** n'a pas de dérivée.
 	 */
 	it('refuse la dérivée d’un objet en erreur', async () => {
-		const { runInput } = await import('../calcul');
+		const { runInput } = await import('#lib/conduite/line.ts');
 		const { WebReplEngine } = await import('#lib/mathAST/cli/web/web-repl-engine.ts');
 		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
 		session.atelier.create({ kind: 'function', name: 'k', definition: 'x^^2' }, 'text');
@@ -130,7 +130,7 @@ describe('une dérivée illisible le dit en français', () => {
 	});
 
 	it('mais calcule celle d’un objet en attente d’un paramètre', async () => {
-		const { runInput } = await import('../calcul');
+		const { runInput } = await import('#lib/conduite/line.ts');
 		const { WebReplEngine } = await import('#lib/mathAST/cli/web/web-repl-engine.ts');
 		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
 		session.atelier.create({ kind: 'function', name: 'k', definition: 'b*x' }, 'text');
@@ -142,7 +142,7 @@ describe('une dérivée illisible le dit en français', () => {
 	});
 
 	it('mais laisse passer la dérivée d’un objet sain', async () => {
-		const { runInput } = await import('../calcul');
+		const { runInput } = await import('#lib/conduite/line.ts');
 		const { WebReplEngine } = await import('#lib/mathAST/cli/web/web-repl-engine.ts');
 		const session = { atelier: new Atelier(), engine: new WebReplEngine() };
 		session.atelier.create({ kind: 'function', name: 'f', definition: 'x^2-3x+1' }, 'text');
