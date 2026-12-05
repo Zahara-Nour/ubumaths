@@ -6,17 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3662 (C8c : `.tabuler` au registre)._
+_Mis à jour le 2026-12-05, phase 0 de C9 écrite._
 
-- **État** : C8c mergée (#3662) : `.tabuler` au registre (fonctions, `f'`, suites), réponse
-  rangée `tabulation` (avec `latex`, demande de « calc »), Atelier par le registre. C8 close.
-- **Prochaine action** : phase 0 de **C9** (dernier état caché : mode, dernière expression,
-  dernière grandeur ; le sac ; `.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'` ;
-  gardes ; doc versée). V188 : K11b.
-- **En attente de David** : rien (worktree c8c retiré le 2026-12-05).
+- **État** : phase 0 de **C9** écrite (section « PR C9 — phase 0 », en bas) : mode dans la
+  mémoire, dernière réponse, retrait du sac et des sept commandes, gardes, doc versée. Rien n'est
+  codé. Sonde : `src/lib/atelier/__tests__/dernier-etat-cache.test.ts` (deviendra le test).
+- **Prochaine action** : selon les réponses, tests rouges puis code (C9a si Q-C9-3 (b)).
+- **En attente de David** : Q-C9-1 (qui garde la dernière réponse), Q-C9-2 (retrait des
+  commandes du sac), Q-C9-3 (découpage).
 - **Pièges** : jamais de commande de la liste `ask` en cours de route, David est à distance ;
-  une sonde vitest se met dans le fichier de test FINAL (sinon un `rm` à demander).
-- **Worktree / branche** : aucun ; C9 → `ubumaths-wt-registre-reference-c9`.
+  une sonde vitest se met dans le fichier de test FINAL. V188 : K11b.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c9`, `refactor/registre-reference-c9`.
+
+- **Bloc précédent (après #3662)** : C8c mergée ; prochaine : phase 0 de C9.
 
 - **Bloc précédent (C8c codée et revue)** : PR ouverte, session « calc » prévenue.
 
@@ -6865,3 +6867,118 @@ inchangés sauf réponses de Q-C8c-2 et 4. Revue : `code-reviewer` Opus. Pas de 
 - **Q-C8c-5** : commandes de données laissées à l'Atelier (rien changé).
 - **Demande de « calc »** (2026-12-05) : `TabulationCell.latex`, la valeur exacte en LaTeX comme
   `answer` (absente pour un décimal) ; ajoutée avant la PR.
+
+## PR C9 — phase 0 : le dernier état caché, et la clôture de l'étape C (2026-12-05, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c9`, branche `refactor/registre-reference-c9`. Déjà
+écrit (NE PAS reposer) : ADR 0048, « le mode exact ou approché » est dans le contexte de calcul ;
+les commandes qui écrivent un état (`.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'`)
+« deviennent des gestes de la mémoire » ; règle par défaut, la réponse de l'Atelier fait foi.
+
+### Sonde (`src/lib/atelier/__tests__/dernier-etat-cache.test.ts`, non suivie, deviendra le test)
+
+Atelier (`runInput`), `pnpm math` (`runLine`), registre avec contexte, registre sans contexte.
+
+- **Mode.** Tenu à TROIS endroits : le moteur de la console (`evalState.mode`), une copie dans
+  l'Atelier (`#calcMode`, posée par le pupitre après chaque saisie, pour la carte d'une mesure),
+  recopiée à son tour dans le moteur des cartes (`cardSessions`). Atelier : `.mode décimal` puis
+  `1/3` → `≈ 0,3333`, phrases en français. `pnpm math` : `.mode décimal` → « Mode inconnu :
+  « décimal » » (l'accent n'est pas lu), `.mode` → « Current mode: exact », `.exact` → « Mode:
+  exact » (anglais). Ni enregistré dans le fichier, ni annulé (comme l'unité d'angle).
+- **Dernière expression** (une commande sans expression reprend le dernier calcul). Atelier :
+  `.arbre`, `.simplifier`, `.normal`, `.hash`, `.parse` la reprennent ; `.latex`, `.texte` nus
+  et `.équivalent (x+1)^2` (un seul membre) sont REFUSÉS. `pnpm math` : ces trois-là la
+  reprennent (`.texte` → `x^2+2x+1`, `.équivalent` → « Equivalent: true … (previous) »). Les
+  autres commandes nues refusent partout (`.factoriser`, `.dériver`, `.résoudre`…). Définir
+  (`a = 3`, `f(x) = x^3`) ne l'efface pas.
+- **Dernière grandeur** (`.convertir`). Atelier : `3 km`, `.convertir m` → `3 km = 3000 m` ;
+  après `2` → « Il n'y a pas de grandeur à convertir… » ; `2 h 30 min`, `.convertir min` →
+  `150 min` (l'écriture vue est gardée à côté, `lastWritten`). Une ligne refusée ne change rien :
+  l'Atelier essaie d'abord `3 km en m` sur un moteur à part (`probeEngine`). `pnpm math` : pareil
+  avec `3[km]`.
+- **Le sac et ses commandes.** Sans contexte, le registre garde ce qu'on lui écrit : `a := 2`
+  puis `a + 1` → `3`, `.def f(x) = x^2` puis `f(3)` → `9`, `.vars`, `.undef f`, `.clear`… Avec
+  contexte, ces lignes répondent (« a = 2 », « Defined: c = 4 ») et ne gardent rien. Personne ne
+  les sert : l'Atelier les a sorties de son catalogue (« elles ne sont pas censées exister »,
+  David le 2026-10-13 : « n'est pas une commande ») et refuse `a := 2` (« écris a = 2 ») ;
+  `pnpm math` les refuse d'une phrase (Q-B5). Les gestes existent déjà : `f(x) = …`, `a = 2`,
+  `.supprimer f`, `.objets`. Appels sans contexte dans `src` : les questions du Grapheur
+  (`registry-questions.ts`, un moteur gardé, une ligne à la fois) ; le corpus (un moteur neuf par
+  ligne). Aucun n'enchaîne deux lignes.
+- **La calculatrice** ne lit ni le mode ni la dernière expression : elle a son `Ans` à elle et
+  montre l'exacte et l'approchée.
+
+### Ce qui est construit
+
+- **Le mode** passe dans la mémoire des objets, comme l'unité d'angle (`setAngleUnit`, A6) : le
+  rangement prêté le porte (la carte d'une mesure le suit), le contexte de calcul le donne.
+  `.mode`, `.exact`, `.décimal` deviennent un geste de la mémoire : le registre lit la ligne et
+  répond « ceci règle le mode » (comme « ceci définit f », C2) ; la mémoire le règle. Les copies
+  de l'Atelier et du pupitre disparaissent.
+- **La dernière réponse** (expression et grandeur) : selon Q-C9-1, rendue par le registre,
+  gardée hors de lui, donnée par le contexte.
+- **Le registre ne retient plus rien** : sans contexte, il calcule sur un contexte vide.
+  `quietLine` et les sauvegardes qui l'entourent disparaissent.
+- **Gardes** et **doc versée** (fin de l'étape C ; le chantier continue avec l'étape D).
+
+### Comportements proposés
+
+**Nominal**
+
+- **C9-N1** Atelier, `.mode décimal`, `1/3` → `≈ 0,3333` ; `.mode` → « Mode actuel : décimal… » ;
+  la carte d'une mesure dit la valeur approchée. Comme aujourd'hui.
+- **C9-N2** `pnpm math`, mêmes phrases que l'Atelier : `.mode décimal` accepté, `.mode` →
+  « Mode actuel : exact. … Pour changer : .mode décimal. », `.exact` → « Mode exact : … ».
+- **C9-N3** Atelier, `x^2 + 2x + 1` puis `.arbre` (ou `.simplifier`, `.normal`, `.hash`,
+  `.parse`) → l'arbre de `x^2+2x+1`, comme aujourd'hui, même après `a = 3`.
+- **C9-N4** `3 km`, `.convertir m` → `3 km = 3000 m` ; `2 h 30 min`, `.convertir min` →
+  `2 h 30 min = 150 min` ; `3 km en m` → `3 km = 3000 m`. Comme aujourd'hui.
+- **C9-N5** `pnpm math` suit l'Atelier (la règle) : `.latex` et `.texte` nus → « Écris
+  l'expression après la commande… » ; `.équivalent (x+1)^2` → « Écris « et » entre les deux
+  expressions… ».
+- **C9-N6** Le registre ne retient rien : le même moteur, appelé deux fois avec deux contextes
+  différents (mode, dernière réponse), répond d'après le contexte seul.
+
+**Limites**
+
+- **C9-L1** Seule une ligne de la console change la dernière réponse : ni une carte, ni une case
+  de la grille, ni une valeur d'un tableau, ni une ligne refusée (`3 en m` refusé : `.convertir m`
+  retrouve encore les `5 km` d'avant). Comme aujourd'hui (moteurs à part).
+- **C9-L2** Mode et dernière réponse : pas dans le fichier enregistré, pas dans l'annulation,
+  remis à zéro au rechargement. Comme aujourd'hui.
+- **C9-L3** Calculatrice : rien ne change (son `Ans`, mode absent du contexte = exact).
+
+**Erreurs**
+
+- **C9-E1** `.mode bidule` → « Écris « .mode exact » ou « .mode décimal ». » partout.
+- **C9-E2** `.convertir m` sans grandeur avant → la phrase d'aujourd'hui, partout.
+- **C9-E3** Les lignes du sac selon Q-C9-2.
+
+### Questions
+
+- **Q-C9-1 — Qui garde la dernière réponse ?** C'est ce que reprennent `.arbre` tapé seul et
+  `.convertir m`. Ce n'est pas un objet. (a) La mémoire des objets, comme le mode : la console
+  la lui donne après chaque ligne, le contexte la rend ; un seul code pour l'Atelier et
+  `pnpm math`. (b) Chaque outil la garde à côté de sa mémoire et la met dans le contexte : deux
+  codes, l'Atelier et `pnpm math`. (c) Plus de dernière réponse : une commande sans expression
+  est refusée partout, `.convertir` s'écrit avec sa grandeur (`3 km en m`). Reco : (a).
+- **Q-C9-2 — Les sept commandes, `:=`, `<-`, `.vars`, `.fns` du moteur.** Personne ne les sert
+  (Atelier : « n'existent pas » ; `pnpm math` : refus de Q-B5). (a) Retirées du registre, code et
+  tests (dix fichiers de tests de commandes) ; les gestes de la mémoire existent déjà
+  (`f(x) = …`, `.supprimer f`, `.objets`) ; l'ADR 0048 le dit au lieu de « deviennent des
+  gestes » ; l'Atelier et `pnpm math` gardent leurs phrases ; `a := 2` répond la phrase de
+  l'Atelier (« Pour définir « a », écris a = 2. ») au registre aussi. (b) Les garder comme autres
+  écritures des gestes (`.def f(x) = x^2` = `f(x) = x^2`, `.undef f` = `.supprimer f`), dans
+  l'Atelier et `pnpm math`. Reco : (a).
+- **Q-C9-3 — Découpage.** (a) Une PR ; (b) deux : **C9a** mode et dernière réponse (ce qui se
+  voit), **C9b** retrait du sac et des commandes, gardes, doc versée (rien ne se voit). Reco :
+  (b), deux revues lisibles.
+
+**Vus, non touchés** : `pnpm math` ne lit pas `3 km` sans crochets (« 3km (variables : k, m) »)
+ni `3[km] en m` : l'Atelier les lit dans `calcul.ts` — étape D. V188 attend K11b (session
+calculatrice).
+
+**Tests (rouges d'abord)** : la sonde devient `dernier-etat-cache.test.ts` (Atelier, `pnpm math`,
+registre avec deux contextes) ; gardes : plus aucun champ du moteur qui survive à un appel
+(`lastAst`, `lastQuantity`, `lastWritten`), plus de `getState` / `getEvalState` / `setCalcMode`
+dans `src`. Revue : `code-reviewer` Opus. Pas de migration, pas de données d'élèves.
