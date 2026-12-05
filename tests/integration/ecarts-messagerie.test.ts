@@ -263,6 +263,7 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 		let unProf: { success: boolean; error?: string };
 		let directHorsClasseEcrite: boolean;
 		let directProfEcrite: boolean;
+		let directSansCibleEcrite: boolean;
 		let luParLeHorsClasse: number;
 
 		beforeAll(async () => {
@@ -283,7 +284,7 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 				return resultat;
 			};
 			// Insertion directe : la policy du prof, sans `createNotification`.
-			const insererDirect = async (cible: string) => {
+			const insererDirect = async (cible: string | null) => {
 				const { data, error } = await teacher
 					.from('notifications')
 					.insert({
@@ -292,7 +293,7 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 						type: 'info',
 						priority: 'normal',
 						target_type: 'users',
-						target_user_ids: [cible],
+						target_user_ids: cible === null ? [] : [cible],
 						created_by: teacherId
 					})
 					.select('id');
@@ -309,6 +310,7 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 			unProf = await viser(unAdmin);
 			directHorsClasseEcrite = await insererDirect(await nouvelEleve(null));
 			directProfEcrite = await insererDirect(unAdmin);
+			directSansCibleEcrite = await insererDirect(null);
 
 			// L'élève hors-classe lit la notification reçue, avec sa propre session.
 			const eleve = createClient<Database>(SUPABASE_URL, ANON_KEY, {
@@ -353,6 +355,10 @@ describe('preuves des écarts — messagerie, avertissements, carnet (base local
 
 		it('l’insertion directe vers un compte qui n’est pas un élève est refusée', () => {
 			expect(directProfEcrite).toBe(false);
+		});
+
+		it('l’insertion directe nominative sans aucun destinataire est refusée', () => {
+			expect(directSansCibleEcrite).toBe(false);
 		});
 	});
 

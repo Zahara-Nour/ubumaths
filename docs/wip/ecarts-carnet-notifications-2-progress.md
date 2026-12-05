@@ -8,21 +8,21 @@ status: phase 0 posée, attend les réponses de David
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture du lot._
+_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
 
-- **État** : D37, D38, D39 vérifiés encore vrais dans le code ; phase 0 écrite ci-dessous, rien codé.
-- **Prochaine action** : réponses de David à Q1–Q5 → tests rouges → code (une PR, deux migrations : policy des notifications D37, fonctions du carnet D39).
-- **En attente de David** : Q1–Q5 (dont les deux questions d'accès Q1 et Q4).
-- **Pièges en cours** : D37 défait en partie L83 (#3333) : un élève qui a quitté toutes ses classes redevient joignable.
+- **État** : D37, D38, D39 codés, tests verts (intégration : ecarts-messagerie, carnet-courriels-exception, carnet-passage-quotidien, anon-preparation), revues faites (code-reviewer, security-auditor : aucun bloquant). Rendu de la page d'envoi vérifié (Chromium, rubrique « Non assignés »).
+- **Prochaine action** : PR → CI verte → merge → `db:migrate` (2 migrations additives : `20261205144955`, `20261205145217` ; `migration list --linked` avant) → barrer D37, D38, D39 au registre, clore le lot.
+- **En attente de David** : rien. À lui signaler : le « Se désabonner » de la messagerie n'arrête que le premier enfant d'un courriel groupé (limite écrite dans la doc du carnet).
+- **Pièges en cours** : D37 retourne L83 (un élève sorti de toutes ses classes redevient joignable, voulu).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-carnet-notifications-2` · `fix/ecarts-carnet-notifications-2`.
 
 ## Écarts du lot
 
 | Écart | Constat                                                                       | État    |
 | ----- | ----------------------------------------------------------------------------- | ------- |
-| D37   | le prof ne peut pas envoyer une notification à son nom à un élève hors-classe | phase 0 |
-| D38   | un parent de deux enfants reçoit deux courriels d'alerte le même jour         | phase 0 |
-| D39   | le carnet d'un élève qui change de classe repart de zéro                      | phase 0 |
+| D37   | le prof ne peut pas envoyer une notification à son nom à un élève hors-classe | corrigé |
+| D38   | un parent de deux enfants reçoit deux courriels d'alerte le même jour         | corrigé |
+| D39   | le carnet d'un élève qui change de classe repart de zéro                      | corrigé |
 
 ## Vérification (2026-12-05)
 
@@ -59,5 +59,6 @@ _Mis à jour le 2026-12-05, à l'ouverture du lot._
 
 ## Historique
 
+- 2026-12-05 : D37, D38, D39 codés ; revues (liste vide refusée par la policy, `userIds` borné, limite du désabonnement écrite) ; empreinte de la policy mise à jour.
 - 2026-12-05 : phase 0 validée (« je suis tes recos »).
 - 2026-12-05 : lot réservé et worktree créé par `pnpm ecarts lancer` ; écarts vérifiés ; phase 0 posée.

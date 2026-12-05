@@ -366,8 +366,12 @@ export async function sendCarnetLinkEmail(
  * recevoir »). Pas de `List-Unsubscribe-Post` : SvelteKit refuse, avant tout
  * hook, un POST de formulaire sans en-tête `Origin` de notre site (le clic
  * « un seul geste » des messageries).
+ *
+ * Un lien par enfant du courriel (D38) : la liste de l'en-tête en admet
+ * plusieurs (RFC 2369). Une messagerie suit en général le premier : seul le
+ * premier enfant est arrêté par ce bouton (limite écrite dans
+ * docs/systeme/carnet-de-liaison.md) ; chaque partie du courriel garde le sien.
  */
-/** Un lien par enfant du courriel (D38) : la liste de l'en-tête en admet plusieurs (RFC 2369). */
 function carnetUnsubscribeHeaders(stopLinks: string[]): Record<string, string> {
 	return { 'List-Unsubscribe': stopLinks.map((link) => `<${link}>`).join(', ') };
 }

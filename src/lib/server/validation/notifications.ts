@@ -96,8 +96,17 @@ export const createNotificationSchema = z.object({
 
 	// Target fields (conditional - validated separately based on targetType)
 	roles: z.array(userRoleFormSchema).optional(),
-	classIds: z.array(uuidSchema).min(1, 'Sélectionnez au moins une classe').optional(),
-	userIds: z.array(uuidSchema).min(1, 'Sélectionnez au moins un utilisateur').optional()
+	classIds: z
+		.array(uuidSchema)
+		.min(1, 'Sélectionnez au moins une classe')
+		.max(100, 'Trop de classes sélectionnées')
+		.optional(),
+	// Borné : la liste part dans un `.in()` de PostgREST (adresse de la requête)
+	userIds: z
+		.array(uuidSchema)
+		.min(1, 'Sélectionnez au moins un utilisateur')
+		.max(500, "Trop d'élèves sélectionnés")
+		.optional()
 });
 
 /**

@@ -200,6 +200,9 @@ formulaire sans `Origin` de notre site (Q39).
 - Épisodes non marqués après un envoi réussi (erreur de base) : ils repartent une semaine plus
   tard. Le passage quotidien finit alors en erreur, que le cron journalise (L80) ; les courriels
   suivants partent quand même.
+- Courriel de plusieurs enfants (D38) : le « Se désabonner » de la messagerie
+  (`List-Unsubscribe`) suit en général le premier lien de l'en-tête, donc n'arrête que le premier
+  enfant ; les autres s'arrêtent par leur propre lien, dans leur partie du courriel.
 - Arrêter puis reprendre les courriels resignale une exception encore en cours (voulu : le
   parent qui reprend veut l'état présent).
 - Une adhésion archivée sans date de départ (`left_at` nul, archivée avant

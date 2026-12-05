@@ -73,7 +73,7 @@ const POLICIES = [
 		// Changée exprès par 20261205144955 (D37 : tout élève, hors-classe
 		// compris, en ciblage nominatif) ; avant : 49989b797469f2d1175f4b61ce2b1c3e
 		// (20261128163026, L83), puis e4ff05319199094167b49bec6a20e1d9.
-		'62fe66333f0d601d9f7887edd145acca'
+		'0161b6f57dcac9a4daae80e08f25175c'
 	],
 	[
 		'notifications',

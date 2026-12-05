@@ -6,7 +6,9 @@
 -- d'adhésion active (L83, 20261128163026) : un élève hors-classe (aucune
 -- classe active, rubrique « Non assignés ») ne pouvait pas être visé. Elle
 -- accepte désormais tout compte de rôle élève ; un prof, un admin ou un
--- identifiant inconnu restent refusés. Le ciblage par classe ne change pas.
+-- identifiant inconnu restent refusés, comme une liste vide ou absente (déjà
+-- refusée sur NULL ; une liste vide passait le `<@`). Le ciblage par classe ne
+-- change pas.
 --
 -- Question d'accès (tranchée par David le 2026-12-05, « je suis tes recos ») :
 -- un élève hors-classe peut lire une notification que le prof lui adresse à
@@ -33,6 +35,8 @@ alter policy "Teachers can create notifications for their classes" on public.not
 			)
 			or (
 				target_type = 'users'
+				-- Au moins un destinataire : `not exists` est vrai sur NULL ou vide
+				and coalesce(cardinality(target_user_ids), 0) > 0
 				and not exists (
 					select 1
 					from unnest(target_user_ids) as cible(id)
