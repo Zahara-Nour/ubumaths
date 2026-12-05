@@ -88,6 +88,10 @@ sur une PR de Dependabot, le jeton prend les droits de `permissions` ; sur une P
 Écarté : autoriser `pull_request_target` dans les réglages (réglage de sécurité, et moins sûr). Les mises à jour
 de sécurité de Dependabot ont le même `update-type` (`version-update:semver-*`) : elles passent par la même règle.
 
+`security-auditor` : aucun finding bloquant ; commentaires corrigés (fetch-metadata ne vérifie que le premier
+commit). Noté, non fait : une montée de `dependabot/fetch-metadata` s'exécute avec le jeton en écriture
+avant d'être mergée (risque faible : 3 jours de délai, action de GitHub, un seul collaborateur).
+
 C : `dependabot.yml`, groupes `appli-minor-and-patch` (`dependency-type: production`) et `dev-minor-and-patch`.
 
 ## Question 5 (A, posée le 2026-12-05)

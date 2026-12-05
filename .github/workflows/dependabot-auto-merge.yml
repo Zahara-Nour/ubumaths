@@ -14,9 +14,8 @@ name: Dependabot auto-merge
 #
 # Durci le 2026-10-11 (audit), parce que ce jeton peut écrire dans le dépôt :
 # - condition sur l'AUTEUR de la PR et sur son dépôt d'origine, pas sur
-#   `github.actor` : un attaquant peut faire mettre à jour la branche de sa PR
-#   (depuis un fork) par Dependabot, et `github.actor` vaut alors
-#   `dependabot[bot]` ;
+#   `github.actor` : `github.actor` vaut `dependabot[bot]` dès que Dependabot
+#   agit sur une PR (rebase), même ouverte par quelqu'un d'autre ;
 # - `fetch-metadata` épinglé par SHA : il s'exécute avec ce jeton, et un tag se
 #   déplace (cas tj-actions, 2025). Dependabot met le SHA à jour (commentaire
 #   de version en fin de ligne) ;
@@ -37,8 +36,9 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
 
     steps:
-      # Vérifie aussi, de son côté, l'auteur de la PR, l'auteur du commit et sa
-      # signature : un second verrou, indépendant de la condition ci-dessus.
+      # Vérifie aussi, de son côté, l'auteur de la PR, puis l'auteur et la
+      # signature du PREMIER commit seulement (un commit poussé ensuite sur la
+      # branche n'est pas vérifié ; seul un collaborateur du dépôt le peut).
       - name: Fetch Dependabot metadata
         id: meta
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
