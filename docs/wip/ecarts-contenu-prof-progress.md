@@ -8,11 +8,11 @@ status: D41 mergé (#3686), D43 en PR
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, D43 en PR._
+_Mis à jour le 2026-12-05, D43 en PR #3688._
 
 - **État** : D41 mergé (#3686). D43 fait sur `fix/ecarts-contenu-prof-d43` (migration
-  `20261205155549_dictionnaire_au_prof`, page et API sous l'espace prof) ; PR ouverte, CI en cours.
-- **Prochaine action** : PR mergée → `db:migrate` depuis la branche mergée (migration additive :
+  `20261205155549_dictionnaire_au_prof`, page et API sous l'espace prof) ; PR #3688 ouverte, CI en cours.
+- **Prochaine action** : `pnpm pr:merger 3688` (attend la CI, merge) ; PR mergée → `db:migrate` depuis la branche mergée (migration additive :
   4 conditions réunies, cf. § D43), puis « Reprendre ici » et clôture du lot (versement).
 - **En attente de David** : rien. Entre `db:migrate` et le prochain `deploy:prod`, ni l'admin ni le
   prof n'éditent le dictionnaire en prod (ancienne page admin refusée par la RLS, nouvelle pas livrée).
