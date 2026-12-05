@@ -216,6 +216,8 @@ arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des pr
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
 bilans), `NUIT_WORKTREE`, `NUIT_PORT`. `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
 que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
+`NUIT_SEULEMENT=failles`, avec `--essai` seulement : ne joue que l'étape des failles (les trois autres
+sont dites « sautées ») ; ex. `NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`.
 
 Code : `scripts/nuit/` (`logique.ts` décide, `index.ts` lance ; lus par le typecheck, `tsconfig.json`),
 tests `scripts/__tests__/nuit.test.ts` (règles, et le script lui-même : bilan affiché, second

@@ -36,6 +36,7 @@
  * Variables : `NUIT_ETAT` (dossier des bilans), `NUIT_WORKTREE`, `NUIT_PORT`
  * (5190), `NUIT_REF` (`origin/main` ; une branche pour essayer avant un merge),
  * `NUIT_FAILLES_FORCER=1` (la PR des failles un autre jour que le lundi, pour essayer),
+ * `NUIT_SEULEMENT=failles` (avec `--essai` : la seule étape des failles),
  * `NUIT_VERIFS` (arguments de Playwright en plus : un fichier, pour un essai court ; ses
  * `--project` remplacent les navigateurs de la nuit, joués en une fois, sans garde).
  * Sorties : 0 fait (même avec des rouges : c'est le bilan qui le dit) · 1 une
@@ -800,8 +801,9 @@ async function faillesStep(
 				'list',
 				'--state',
 				'open',
-				'--search',
-				`head:${FAILLES_BRANCH}`,
+				// Pas de `--search head:` : le préfixe de branche est filtré par `parseFaillesPr`.
+				'--limit',
+				'200',
 				'--json',
 				'number,url,headRefName,statusCheckRollup'
 			],
@@ -928,6 +930,18 @@ async function play(date: string, trial: boolean): Promise<Night> {
 			return { date, commit: 'inconnu', proofs: down, verifs: down, guards: down, failles: down };
 		}
 		const head = await run('git', ['rev-parse', '--short', 'HEAD'], worktree, { minutes: 1 });
+		// Essai de la seule étape des failles (une nuit complète dure des heures) : `--essai` seulement.
+		if (trial && process.env.NUIT_SEULEMENT === 'failles') {
+			const skipped = { ok: false, failure: 'sautée (NUIT_SEULEMENT=failles)' } as const;
+			return {
+				date,
+				commit: head.output.trim() || 'inconnu',
+				proofs: skipped,
+				verifs: skipped,
+				guards: skipped,
+				failles: await faillesStep(worktree, trial, date)
+			};
+		}
 		return {
 			date,
 			commit: head.output.trim() || 'inconnu',
