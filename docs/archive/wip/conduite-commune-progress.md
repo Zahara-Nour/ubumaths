@@ -1,21 +1,19 @@
 ---
 title: La conduite d'une ligne sort de l'Atelier (module commun pour l'Atelier, pnpm math, la calculatrice) — journal
 date: 2026-12-05
-status: ouvert ; phase 0 validée, PR en préparation
+status: clos (#3695)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3695 (chantier clos)._
 
-- **État** : extraction, aperçu, pleine précision, doc `docs/systeme/conduite.md` ; revue opus
-  faite et corrigée (§ « Revue »). Écart V217 (phrase de `.dériver` seul) au registre.
-- **Prochaine action** : CI de la PR puis merge (`pnpm pr:merger`) ; prévenir « calc » (B1 peut
-  partir : `bareHolderOf`, `previewInput`, `fullPrecision`) ; versement du journal (chantier clos).
+- **État** : chantier clos, #3695 mergée ; la conduite vit dans `src/lib/conduite/`
+  (doc durable : `docs/systeme/conduite.md`). « calc » prévenue (B1 peut partir).
+- **Prochaine action** : aucune. La suite est la phase B1 du chantier `calculatrice`.
 - **En attente de David** : rien.
-- **Pièges** : une nouvelle façon de ranger doit entrer dans `HOLDER_WRITES` / `MEMORY_WRITES`
-  (`conduite/line.ts`), sinon l'aperçu rangerait.
-- **Worktree / branche** : `ubumaths-wt-conduite-commune`, `refactor/conduite-commune`.
+- **Pièges** : une nouvelle façon de ranger doit entrer dans `HOLDER_WRITES` / `MEMORY_WRITES`.
+- **Worktree / branche** : retirés.
 
 ## Pourquoi
 
