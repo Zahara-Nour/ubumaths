@@ -8,19 +8,20 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 1 (L141 + L142) en préparation._
+_Mis à jour le 2026-12-05, après #3664._
 
-- **État** : PR 1 (L141 + L142) ouverte, revue `code-reviewer` faite (1 point corrigé : une
-  relecture jetée réarme sa minuterie). Après son merge : barrer L141 et L142 au registre.
-- **Prochaine action** : merger PR 1, puis PR 2 selon les réponses de David.
-- **En attente de David** (questions posées le 2026-12-05) : phase 0 de V140 (clavier rendu à la
-  carte VIP) et de E98 (balise `strict-origin` à la place de `no-referrer`) ; question d'accès de
-  L143 (le prof qui examine un signalement ouvre les pièces jointes du message signalé, seul ou
-  avec le contexte) ; T35 (écrire la purge des comptes inactifs depuis 5 ans, ou ajuster la
-  politique).
-- **Pièges en cours** : la preuve de L141 est une recherche de texte : ne pas écrire
-  `this.BUDDY_TTL) {` dans le cache élève.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-divers`, `fix/ecarts-divers`.
+- **État** : L141 et L142 corrigés (#3664, mergée) et barrés au registre. Restent V140, E98,
+  L143, T35. Le worktree a été retiré par `pr:merger` : en recréer un (`fix/ecarts-divers-2`)
+  pour la PR 2.
+- **Prochaine action** : selon les réponses de David, PR 2 = V140 + E98 (+ L143 si l'accès est
+  tranché) ; T35 à part.
+- **En attente de David** (questions posées le 2026-12-05) : V140 (clavier rendu à la carte VIP
+  qui avait ouvert la fenêtre empilée ?) ; E98 (`strict-origin` à la place de `no-referrer` sur
+  les trois pages à jeton ?) ; L143, question d'accès (pièces jointes du message signalé seul,
+  ou aussi des 10 messages de contexte) ; T35 (purge des comptes inactifs depuis 5 ans, migration
+  destructive, ou politique ajustée).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : aucun pour l'instant (prochain : `../ubumaths-wt-ecarts-divers-2`).
 
 ## Vérification des écarts (2026-12-05)
 
@@ -55,3 +56,4 @@ _Mis à jour le 2026-12-05, PR 1 (L141 + L142) en préparation._
   minuterie → `rearmIfOrphan` dans les deux caches, test rouge puis vert. Laissés : nouvel essai
   toutes les minutes sans limite (comportement de L43) ; réponse des classes non validée par Zod
   (même lecture que `TeacherDashboard`).
+- 2026-12-05 : #3664 mergée (L141, L142), lignes barrées au registre.
