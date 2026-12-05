@@ -43,7 +43,7 @@ supprimé) — **tout est encore dans le code**. Trois évolutions majeures depu
 2. ✅ **Lacune « error logs PII » fermée** : `sanitizeErrorData()` masque secrets/emails avant insertion.
 3. ⚠️ **Deux régressions de rétention/export** sur les données pédagogiques (voir §Écarts).
 
-**Verdict** : conformité globale **maintenue**, mais **2 trous réels à corriger** + registre des
+**Verdict** : conformité globale **maintenue**, mais **2 trous réels à corriger** (le n°1 est refermé par C11, voir plus bas) + registre des
 sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à rafraîchir.
 
 ---
@@ -71,6 +71,15 @@ sous-traitants **incomplet** (IA tierce non listée) + des **docts datés** à r
 > d'après les triggers d'audit) mais **ne sont pas réintégrées au cron**. Or la
 > [politique de confidentialité §7](<../../../src/routes/(public)/legal/confidentialite>) **promet
 > « 5 ans »**. → décider : réimplémenter le cleanup sur les nouvelles tables, ou ajuster la promesse.
+>
+> ✅ **Refermé le 2026-10-11 par C11** (vérifié le 2026-12-05, écart T35) : `run_retention_c11()`,
+> appelée en tête de `run_cleanup_expired_data()`, supprime chaque dimanche les comptes élèves sans
+> activité depuis 5 ans (connexion, session rafraîchie ou présence ; comptes de test exclus) par
+> `delete_user_account` puis `auth.users` : `exercise_completions` et `exercise_assignments` effacées
+> par la fonction, le reste de la pédagogie (`student_exercise_mastery`, `skill_attempts`…) par
+> cascade. Prod (lecture seule, 2026-12-05) : cron `rgpd-retention-cleanup` actif, dernier passage
+> réussi, 0 compte concerné (plus ancien profil élève : 2025-10-11). Détail : [rgpd.md](rgpd.md).
+> Test : `tests/integration/conservation-c11.test.ts`.
 
 ### 2. Droit à l'effacement (Art. 17)
 

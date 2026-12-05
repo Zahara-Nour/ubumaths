@@ -17,7 +17,12 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 
 ## Règles fixées par David (2026-12-01), à ne pas rediscuter
 
-- **Petites séries** : une notion × un type, **5 à 10 questions**. Un **Bilan** par partie : au moins une
+- **Petites séries** : une notion × un type, **une dizaine de questions, ordre de grandeur et non limite ; pas de
+  minimum** (David, 2026-12-05 : un minimum force à meubler avec des questions sans intérêt ; quelques questions de
+  plus, bien choisies, valent mieux qu'un arrêt à 10). Une série de 2 ou 3 questions qui comptent vaut mieux
+  qu'une série remplie. On n'écrit un modèle que s'il vérifie quelque chose que la série ne vérifie pas encore,
+  après avoir lu **les variations** des modèles retenus : un modèle à 4 variations peut donner plusieurs questions
+  différentes (`quantity` > 1, le tirage ne répète pas). Un **Bilan** par partie : au moins une
   question par notion, coupé en `Bilan 1`, `Bilan 2` au-delà de ~30 questions.
 - **Types**, dans cet ordre : Cours (`course`), Méthodes (`methods`), Démonstrations (`proofs`),
   Algorithmes (`algorithms`, Python ou Blockly), Applications (`applications`), Problèmes (`problems`),
@@ -79,7 +84,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   - deux modèles qui se ressemblent ne sont pas forcément des doublons : « faire tourner un programme »
     puis « l'écrire » forment une progression, et on garde les deux ;
   - un « À savoir » à choix ou à phrase ↔ notation va en **Cours**, pas en Applications ;
-  - une série de plus de 10 modèles : proposer de la couper, sans le faire d'office ;
+  - une série nettement plus longue qu'une dizaine de questions : dire pourquoi chaque question en plus vaut sa
+    place, ou proposer de la couper, sans le faire d'office ;
   - la liste des modèles **à écrire**, série par série.
 - Attendre la validation.
 
