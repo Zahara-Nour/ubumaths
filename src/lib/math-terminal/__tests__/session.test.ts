@@ -148,11 +148,12 @@ describe('B7 — un objet en attente', () => {
 		);
 	});
 
-	// PR C3 : une ligne de calcul répond avec la lettre attendue, comme l'Atelier
+	// PR C3 : une ligne de calcul répond avec la lettre attendue ; depuis l'étape D,
+	// écrite comme l'Atelier, sans « (variables: …) »
 	it.each([
-		['g(2)', '2b  (variables: b)'],
-		['2g(3) + 1', '6b+1  (variables: b)'],
-		["g'(1)", 'b  (variables: b)']
+		['g(2)', '2b'],
+		['2g(3) + 1', '6b+1'],
+		["g'(1)", 'b']
 	])('%s répond avec la lettre attendue : %s', (line, expected) => {
 		expect(last('g(x) = b x', line)).toBe(expected);
 	});
@@ -170,21 +171,22 @@ describe('B7 — un objet en attente', () => {
 	});
 });
 
-describe('B8 — ce que `pnpm math` ne lit pas encore', () => {
+// Étape D (PR D1) : la conduite de l'Atelier lit tous les genres ; le détail est
+// dans `pnpm-math-complet.test.ts`
+describe('B8 — tous les genres se définissent', () => {
 	it.each([
-		['A = (1 ; 2)', 'Les points'],
-		['L = 1 ; 2 ; 3', 'Les listes'],
-		['f(x) = x^2 sur [0;5]', 'Un ensemble après « sur »'],
-		['f(x) = x pour x<2 ; x^2 pour x>=2', 'Les fonctions par morceaux'],
-		['u(n+1) = 2u(n)', 'Les suites récurrentes'],
-		['u_{n+1} = 2u_n', 'Les suites récurrentes'],
-		['d : y = 3x-2', 'Les courbes'],
-		['d = 5 km', 'Les grandeurs']
-	])('%s', (line, subject) => {
+		['A = (1 ; 2)', 'A', 'point'],
+		['L = 1 ; 2 ; 3', 'L', 'list'],
+		['f(x) = x^2 sur [0;5]', 'f', 'function'],
+		['f(x) = x pour x<2 ; x^2 pour x>=2', 'f', 'function'],
+		['u(n+1) = 2u(n)', 'u', 'sequence'],
+		['u_{n+1} = 2u_n', 'u', 'sequence'],
+		['d : y = 3x-2', 'd', 'curve'],
+		['d = 5 km', 'd', 'value']
+	])('%s', (line, name, kind) => {
 		const { texts, session } = play(line);
-		expect(texts[0]).toContain(subject);
-		expect(texts[0]).toContain('pas encore dans pnpm math');
-		expect(session.memory.names).toEqual([]);
+		expect(texts[0]).not.toContain('pas encore');
+		expect(session.memory.get(name)).toMatchObject({ kind });
 	});
 });
 
@@ -212,8 +214,9 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 		['.def f(x) = x^2', 'f(x) = 2x+3'],
 		['.let a = 2', 'a = 2'],
 		['a := 2', 'a = 2'],
-		['b <- 5', 'a = 2'],
-		['f(x) := x^2', 'f(x) = 2x+3'],
+		// La phrase de l'Atelier, depuis l'étape D (une seule conduite)
+		['b <- 5', 'b = 5'],
+		['f(x) := x^2', 'f(x) = x^2'],
 		['.undef f', '.supprimer f'],
 		['.unset a', '.supprimer f'],
 		['.clear', '.supprimer f'],

@@ -146,10 +146,13 @@ describe('garde : une seule lecture, un seul rangement', () => {
 	it("l'Atelier et pnpm math n'ont plus leur lecture propre", () => {
 		expect(calcul).not.toMatch(/function defineObject\b/);
 		expect(session).not.toMatch(/function define\b/);
-		for (const source of [calcul, session]) {
-			expect(source).not.toMatch(/const DEFINITION\s*=/);
-			expect(source).toContain('readDefinitionLine');
-			expect(source).toContain('storeDefinition');
-		}
+		for (const source of [calcul, session]) expect(source).not.toMatch(/const DEFINITION\s*=/);
+		expect(calcul).toContain('readDefinitionLine');
+		expect(calcul).toContain('storeDefinition');
+		// Étape D (PR D1) : `pnpm math` ne lit plus rien lui-même, il passe par la
+		// conduite de l'Atelier
+		expect(session).toContain('runInput(');
+		expect(session).not.toContain('readDefinitionLine');
+		expect(session).not.toContain('storeDefinition');
 	});
 });

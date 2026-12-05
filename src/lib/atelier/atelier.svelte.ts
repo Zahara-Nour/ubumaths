@@ -548,6 +548,14 @@ export class Atelier {
 	}
 
 	/**
+	 * L'Atelier devant la conduite d'une ligne (`CalcHolder.screen`) : c'est lui
+	 * qui a la grille et les cartes. `pnpm math`, sans écran, n'en a pas.
+	 */
+	get screen(): Atelier {
+		return this;
+	}
+
+	/**
 	 * Ni objet, ni grille (titres et mise en forme compris) : ce que
 	 * `isBlankAtelier(serialize())` dirait, sans tout ranger. Réactif.
 	 */

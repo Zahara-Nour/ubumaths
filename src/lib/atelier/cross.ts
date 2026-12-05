@@ -12,7 +12,7 @@
  * @module atelier/cross
  */
 
-import type { Atelier } from './atelier.svelte';
+import type { CalcHolder } from './calc-holder';
 import { isList, isQualitative, type ListObject } from './types';
 import { categoriesOn, commonRows, droppedNote } from './pairs';
 import type { StatChartSpec } from '#lib/ubumark/types/stat-chart.ts';
@@ -45,7 +45,7 @@ const DISPLAYS: Readonly<Record<string, CrossTableDisplay>> = {
 // Fonctions
 // =============================================================================
 
-function listNamed(atelier: Atelier, name: string): ListObject | null {
+function listNamed(atelier: CalcHolder, name: string): ListObject | null {
 	const object = atelier.get(name);
 	return object !== undefined && isList(object) ? object : null;
 }
@@ -100,7 +100,7 @@ function distinct(categories: readonly string[]): string[] {
 }
 
 /** `.croiser L M [lignes | colonnes | fréquences]` */
-export function crossCommand(atelier: Atelier, argument: string): CrossResult {
+export function crossCommand(atelier: CalcHolder, argument: string): CrossResult {
 	const parts = argument.trim().split(/\s+/);
 	if (parts.length < 2 || parts.length > 3) return { ok: false, message: USAGE };
 	const [rowsName, columnsName, option] = parts;

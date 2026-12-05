@@ -2,36 +2,31 @@
  * La session de `pnpm math` (registre-reference, étape B ; ADR 0048, troisième
  * étage) : un outil sans écran, avec SA mémoire des objets et le registre.
  *
- * Une ligne tapée → un texte. Une ligne qui définit est un geste de la mémoire ;
- * tout le reste passe par la porte du registre (`executeTyped`, ADR 0046).
+ * Une ligne tapée → un texte. Une ligne qui n'est pas une commande passe par
+ * LA conduite de l'Atelier (`runInput`, `atelier/calcul.ts`, étape D, PR D1) :
+ * mêmes contrôles, même rangement, même réponse, sans écran. Les commandes
+ * passent par la porte du registre (`executeTyped`, ADR 0046).
  *
  * Chaque calcul reçoit le contexte de calcul de la mémoire (étape C, PR C1) :
  * le registre ne retient rien, aucun nom ne vit à côté de la mémoire (V166).
  *
- * Une ligne qui définit (PR C2) : lue par le registre (`readDefinitionLine`, la
- * même lecture que l'Atelier), rangée par le geste commun de la mémoire
- * (`object-memory/definition.ts`). Les écritures de l'ancien sac du registre
- * (retiré en C9b) répondent ici ce qu'on tape à la place (`SACK_*`).
+ * La conduite lit et range les définitions elle-même (la lecture du registre,
+ * le geste commun de la mémoire) ; ce fichier écrit seulement la réponse. Les
+ * commandes de l'ancien sac du registre (retiré en C9b) répondent ici ce qu'on
+ * tape à la place (`SACK_*`).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
-import { calculationContextOf, consoleContextOf } from '#lib/atelier/engine.ts';
+import { consoleContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
-import { readingMode } from '#lib/atelier/parse.ts';
-import { piecesOf } from '#lib/atelier/piecewise.ts';
-import { looksLikePoint } from '#lib/atelier/geometry.ts';
-import { readNaturalQuantities } from '#lib/atelier/natural-quantities.ts';
+import { runInput, type CalcResult, type LineSession } from '#lib/atelier/calcul.ts';
+import type { CalcHolder } from '#lib/atelier/calc-holder.ts';
+import { DEFAULT_DOMAIN_MODE } from '#lib/atelier/domain-mode.ts';
 import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
 import type { AtelierObject } from '#lib/atelier/types.ts';
-import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
-import { reciprocalsWrittenIn } from '#lib/mathAST/cli/core/context-reciprocals.ts';
-import {
-	derivativeDefinitionRefusal,
-	planDefinition,
-	storeDefinition
-} from '#lib/object-memory/definition.ts';
+import { figureSeparatorOf } from '#lib/atelier/card-state.ts';
+import { intervalLabelOf } from '#lib/atelier/interval.ts';
 
 // =============================================================================
 // Types
@@ -40,6 +35,8 @@ import {
 export interface TerminalSession {
 	readonly memory: ObjectMemory;
 	readonly engine: WebReplEngine;
+	/** La session de la conduite commune : la mémoire, tenue sans écran. */
+	readonly calc: LineSession;
 }
 
 export interface LineOutcome {
@@ -55,12 +52,6 @@ export interface LineOutcome {
 
 const QUIT = new Set(['quit', 'exit', 'q', 'quitter']);
 
-/** `u(n+1) = …` : une suite récurrente. */
-const RECURRENCE = /^\s*[A-Za-z](?:_\d+)?\s*\(\s*n\s*\+\s*1\s*\)\s*=(?!=)/;
-
-/** `d : y = 3x − 2` : une courbe (`a : b`, sans relation, reste la division). */
-const CURVE_DEFINITION = /^\s*[A-Za-z](?:_\d+)?\s*:(?!=)\s*.*[=<>≤≥]/s;
-
 /** Les commandes d'écriture, dont la sortie EST l'arbre ou le LaTeX : rien n'en est retiré. */
 const WRITING_TOOLS: ReadonlySet<string> = new Set([
 	'parse',
@@ -73,9 +64,6 @@ const WRITING_TOOLS: ReadonlySet<string> = new Set([
 
 /** Les lignes que les commandes de calcul ajoutent pour d'autres outils que le terminal. */
 const OTHER_WRITINGS = /^(?:LaTeX|Custom|Hash):\s/;
-
-/** `a := 2`, `b <- 5`, `f(x) := …` : les affectations de l'ancien sac du registre (retiré en C9b). */
-const SACK_ASSIGNMENT = /^\s*[A-Za-z_][A-Za-z0-9_]*\s*(?:\([^)]*\))?\s*(?::=|<-)/;
 
 const UNREADABLE = 'Cette ligne ne se lit pas.';
 
@@ -111,29 +99,69 @@ const SESSION_HELP = [
 // =============================================================================
 
 export function createSession(): TerminalSession {
-	return { memory: new ObjectMemory(), engine: new WebReplEngine() };
+	const memory = new ObjectMemory();
+	const engine = new WebReplEngine();
+	return { memory, engine, calc: { atelier: holderOf(memory), engine } };
+}
+
+/**
+ * Ce que la conduite demande à l'outil (`CalcHolder`), sur la mémoire nue :
+ * ranger, c'est la mémoire qui range ; ni tracé, ni carte dérivée (pas d'écran) ;
+ * le réglage du domaine est celui de l'Atelier par défaut.
+ */
+function holderOf(memory: ObjectMemory): CalcHolder {
+	return {
+		memory,
+		domainMode: DEFAULT_DOMAIN_MODE,
+		get names() {
+			return memory.names;
+		},
+		get functionNames() {
+			return memory.functionNames;
+		},
+		get objects() {
+			return memory.objects;
+		},
+		get: (name) => memory.get(name),
+		create: (input, provenance) => memory.create(input, provenance),
+		update: (name, definition, provenance, letter, interval) =>
+			memory.update(name, definition, provenance, letter, interval),
+		setSequence: (name, patch) => memory.setSequence(name, patch),
+		firstTermRefusal: (term) => memory.firstTermRefusal(term),
+		removalOf: (name) => memory.removalOf(name),
+		rememberLaw: (variable, head) => memory.rememberLaw(variable, head),
+		lawOf: (variable) => memory.lawOf(variable),
+		approximateNames: () => memory.approximateNames(),
+		angleQuantities: () => memory.angleQuantities()
+	};
 }
 
 /** Traiter une ligne tapée dans `pnpm math`. */
 export function runLine(session: TerminalSession, typed: string): LineOutcome {
-	// `f⁻¹`, `f^-1` d'une fonction de la session : écrits `f^{-1}`, la forme rangée
-	const line = reciprocalsWrittenIn(typed.trim(), calculationContextOf(session.memory));
+	const line = typed.trim();
 	if (line === '') return { text: '' };
 	if (line.startsWith('.')) return runCommand(session, line);
+	return { text: written(session.memory, runInput(session.calc, line)) };
+}
 
-	// `u_n = …`, `u_{n+1} = …` : l'écriture du cours, lue comme `u(n) = …`
-	const written = withCallNotation(line);
-	if (RECURRENCE.test(written)) return { text: notYet('Les suites récurrentes') };
-	if (SACK_ASSIGNMENT.test(written)) return { text: DEFINE_INSTEAD };
-	if (CURVE_DEFINITION.test(written)) return { text: notYet('Les courbes') };
-	const derivative = derivativeDefinitionRefusal(written);
-	if (derivative !== null) return { text: derivative };
+/** Ce que le terminal écrit d'une réponse de la conduite : le texte de l'Atelier, sans écran. */
+function written(memory: ObjectMemory, result: CalcResult): string {
+	switch (result.kind) {
+		case 'vide':
+			return '';
+		case 'definition':
+			return withNote(describe(memory, memory.get(result.name) ?? result.object), result.note);
+		case 'refus':
+			return withNote(result.message, result.note);
+		case 'calcul':
+		case 'commande':
+			return withNote(result.output, result.note);
+	}
+}
 
-	// LA lecture du registre : la forme du membre de gauche décide, « == » demande
-	const reading = readDefinitionLine(written, calculationContextOf(session.memory));
-	if (reading?.reads === 'refusal') return { text: reading.message };
-	if (reading?.reads === 'definition') return { text: defineStored(session, reading.line) };
-	return { text: calculate(session, written) };
+/** Le texte, suivi de sa note sur une ligne à elle. */
+function withNote(text: string, note: string | undefined): string {
+	return note === undefined ? text : `${text}\n${note}`;
 }
 
 /** `.objets`, `.supprimer f`, `.renommer f g`, la fin, ou une commande du registre. */
@@ -218,46 +246,44 @@ function withoutOtherWritings(text: string): string {
 		.trimEnd();
 }
 
-function notYet(subject: string): string {
-	return `${subject} : pas encore dans pnpm math.`;
-}
-
 /**
- * Ranger ce que la ligne définit — les deux temps du geste commun, enchaînés :
- * un objet redéfini est toujours remplacé, et la note le dit. Rend ce que le
- * terminal écrit.
+ * Un objet sur une ligne, comme sa carte l'écrit : `f(t) = t^2 sur [0 ; 5]`,
+ * `u(n+1) = 2u(n) avec u(0) = 3`, `d : y = 3x - 2` — suivi de son état s'il n'est
+ * pas prêt.
  */
-function defineStored(session: TerminalSession, line: DefinitionLine): string {
-	const { memory } = session;
-	const { parameter } = line;
-	const body = line.body.trim();
-	const mode = readingMode('text');
-
-	if (parameter === undefined && looksLikePoint(body)) return notYet('Les points');
-	if (piecesOf(body, mode) !== null) return notYet('Les fonctions par morceaux');
-	if (line.set !== undefined) return notYet('Un ensemble après « sur »');
-	if (parameter === undefined && body.includes(';')) return notYet('Les listes');
-	// `d = 5 km` : l'Atelier y lit une grandeur, pas cinq fois k fois m
-	if (parameter === undefined && readNaturalQuantities(body, memory.names).text !== body) {
-		return notYet('Les grandeurs');
-	}
-
-	const planned = planDefinition(memory, { ...line, body }, 'text');
-	if (!planned.ok) return planned.message;
-	const stored = storeDefinition(memory, planned.plan);
-	if (!stored.ok) return stored.message;
-	const shown = describe(memory, stored.object);
-	return stored.note === null ? shown : `${shown}\n${stored.note}`;
-}
-
-/** Un objet sur une ligne : `f(t) = t^2`, suivi de son état s'il n'est pas prêt. */
 function describe(memory: ObjectMemory, object: AtelierObject): string {
-	const head =
-		object.kind === 'function' || object.kind === 'sequence'
-			? `${object.name}(${typedLetterOf(memory, object)})`
-			: object.name;
-	const line = `${head} = ${studentDefinitionOf(memory, object)}`;
+	const line = `${headOf(memory, object)} ${studentDefinitionOf(memory, object)}${tailOf(object)}`;
 	return object.status === 'ok' || object.message === undefined
 		? line
 		: `${line} — ${object.message}`;
+}
+
+/** Le nom et le signe : `f(x) =`, `u(n+1) =`, `d :`, `A =`. */
+function headOf(memory: ObjectMemory, object: AtelierObject): string {
+	switch (object.kind) {
+		case 'function':
+			return `${object.name}(${typedLetterOf(memory, object)}) =`;
+		case 'sequence': {
+			const letter = typedLetterOf(memory, object);
+			const rank = object.mode === 'recurrence' ? `${letter}+1` : letter;
+			return `${object.name}(${rank}) =`;
+		}
+		case 'point':
+		case 'curve':
+			return `${object.name} ${figureSeparatorOf(object)}`;
+		default:
+			return `${object.name} =`;
+	}
+}
+
+/** Ce que la carte écrit après la formule : l'ensemble « sur », le premier terme. */
+function tailOf(object: AtelierObject): string {
+	if (object.kind === 'function') {
+		const interval = intervalLabelOf(object);
+		return interval === null ? '' : ` sur ${interval}`;
+	}
+	if (object.kind === 'sequence' && object.mode === 'recurrence' && object.firstTerm !== '') {
+		return ` avec ${object.name}(${object.firstIndex}) = ${object.firstTerm}`;
+	}
+	return '';
 }

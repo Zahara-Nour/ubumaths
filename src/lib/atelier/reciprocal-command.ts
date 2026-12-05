@@ -28,7 +28,7 @@ import type { ReciprocalOutcome } from './reciprocal';
  * @param answered - Ce que le registre a répondu à la ligne
  */
 export function reciprocalLine(
-	atelier: Atelier,
+	atelier: Atelier | undefined,
 	input: string,
 	answered: ReplExecutionResult
 ): CalcResult {
@@ -39,7 +39,8 @@ export function reciprocalLine(
 			...(answered.error?.code === NOT_BIJECTIVE && { formulas: true as const })
 		};
 	}
-	if (answered.reciprocal !== undefined) {
+	// Sans écran (`pnpm math`), pas de carte : la ligne du registre seule
+	if (answered.reciprocal !== undefined && atelier !== undefined) {
 		return reciprocalResult(atelier, answered.reciprocal.base, answered.reciprocal.on, input);
 	}
 	return {
