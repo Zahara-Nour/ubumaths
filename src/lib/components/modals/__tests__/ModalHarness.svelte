@@ -3,13 +3,17 @@
 	import ModalStackRenderer from '../ModalStackRenderer.svelte';
 	import { modalStack } from '#lib/stores/modalStack.svelte.ts';
 	import OwnDialogModal from './OwnDialogModal.svelte';
+	import StackingModal from './StackingModal.svelte';
 	import TwoButtonsModal from './TwoButtonsModal.svelte';
 
-	let { canDismiss = true, ownDialog = false }: { canDismiss?: boolean; ownDialog?: boolean } =
-		$props();
+	let {
+		canDismiss = true,
+		ownDialog = false,
+		stacking = false
+	}: { canDismiss?: boolean; ownDialog?: boolean; stacking?: boolean } = $props();
 
 	function open(): void {
-		const component = ownDialog ? OwnDialogModal : TwoButtonsModal;
+		const component = stacking ? StackingModal : ownDialog ? OwnDialogModal : TwoButtonsModal;
 		modalStack.push({ component, props: {}, canDismiss });
 	}
 </script>

@@ -62,6 +62,32 @@ describe('ModalStackRenderer (V73)', () => {
 		await expect.poll(focusedText).toBe('Ouvrir');
 	});
 
+	it('écart V140 : après une fenêtre empilée, le clavier revient sur l’élément qui l’avait ouverte', async () => {
+		await render(ModalHarness, { stacking: true });
+		await page.getByRole('button', { name: 'Ouvrir' }).click();
+		await expect.poll(focusedText).toBe('Carte 1');
+		await userEvent.keyboard('{Tab}');
+		expect(focusedText()).toBe('Carte 2');
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(focusedText).toBe('Premier');
+		await userEvent.keyboard('{Escape}');
+		await expect.element(page.getByText('Fenêtre du dessous')).toBeVisible();
+		await expect.poll(focusedText).toBe('Carte 2');
+	});
+
+	it('après la fenêtre du dessous, le clavier revient sur le bouton de la page', async () => {
+		await render(ModalHarness, { stacking: true });
+		await page.getByRole('button', { name: 'Ouvrir' }).click();
+		await expect.poll(focusedText).toBe('Carte 1');
+		await userEvent.keyboard('{Tab}{Enter}');
+		await expect.poll(focusedText).toBe('Premier');
+		await userEvent.keyboard('{Escape}');
+		await expect.poll(focusedText).toBe('Carte 2');
+		await userEvent.keyboard('{Escape}');
+		await expect.poll(() => document.querySelector('.modal-layer')).toBeNull();
+		await expect.poll(focusedText).toBe('Ouvrir');
+	});
+
 	it('un clic sur le fond ferme la fenêtre', async () => {
 		await openModal();
 		const backdrop = document.querySelector<HTMLElement>('[data-modal-backdrop]');

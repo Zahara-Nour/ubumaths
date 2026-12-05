@@ -246,8 +246,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
     essai crée un second compte. L'orphelin est supprimé la nuit suivante (§ « Comptes
     orphelins », PR 4) ;
   - les journaux de requêtes de Vercel gardent le chemin, donc le jeton (comme `/carnet/[token]`) ;
-  - pas de repli sans JavaScript : avec `no-referrer`, un POST de formulaire natif part avec
-    `Origin: null` et la garde CSRF le refuse ; `use:enhance` envoie la vraie origine.
+  - le formulaire marche aussi sans JavaScript : la page porte `strict-origin` (Referer réduit à
+    l'origine, jamais le chemin) ; avec l'ancien `no-referrer`, un POST natif partait avec
+    `Origin: null`, refusé par la garde CSRF (écart E98).
 
 - **Comptes orphelins** (PR 4, décision de David du 2026-11-25 : suppression automatique) :
   `src/lib/server/private-lessons/orphans.ts`. À la création, `redeemInvitation` pose sur le
