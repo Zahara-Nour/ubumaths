@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, découpage validé, cartes de `cours-suites` réparties._
+_Mis à jour le 2026-12-05, inventaire fait._
 
-- **État** : découpage validé (36 séries) ; les 30 brouillons de `cours-suites` répartis dans les séries
-  (§ « Cartes de cours-suites ») · **Prochaine action** : inventaire des modèles publiés (tous niveaux), qui
-  peut combler une partie des manques, puis composition (validation 2) · **En attente de David** : avis sur les
-  4 retouches proposées · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
+- **État** : découpage validé (36 séries) ; cartes de `cours-suites` réparties, 4 retouches validées ; inventaire
+  fait (§ « Inventaire ») · **Prochaine action** : composition, page à cocher par série (validation 2) ·
+  **En attente de David** : niveaux 1re gén. / 1re techno acceptés ou non (§ « Inventaire », question) · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
   publiées avec le lot des modèles manquants de ce chantier (le chantier `cours-suites` s'y fond) · les cartes
   de cours (non évaluables) ne vont pas dans les Bilans (Contrôle blanc) · **Worktree / branche** : aucun.
 
@@ -121,3 +120,54 @@ Retouches proposées (brouillons, donc sans risque) :
    plus qu'elle n'enseigne).
 4. **B11** rangée sous 1SPE-214 (accroissements constants) alors qu'elle mêle les deux types : la ranger sous
    1SPE-379 ou 1SPE-230 (modéliser) ? Sans effet sur les séries, seulement sur l'arbre.
+
+David (2026-12-05) : « go » sur les 4 retouches recommandées (B9 coupé, titres « Méthode : … », C17 v1
+« forcément », B11 rangée sous 1SPE-379). Elles se font dans le lot des modèles manquants.
+
+## Inventaire des modèles existants (prod, publiés, 2026-12-05)
+
+Publiés, utilisables en 1re spé (`1_SPE` dans les niveaux) sauf mention. Ids courts. Brouillons de
+`cours-suites` : voir § précédent. Approfondissements (Hanoï `77a5b60b`, carrés `96d19805`, cubes `9eac8754`,
+emprunt `061e83b5`) écartés.
+
+| Série                                                 | Modèles publiés                                                                                                                                                                                                           | Manque                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Généralités · Modes · Cours                           | (A1–A4)                                                                                                                                                                                                                   | 1                                        |
+| Généralités · Modes · Méthodes                        | aucun                                                                                                                                                                                                                     | 5                                        |
+| Généralités · Modes · Applications                    | `7703e625` `79d69593` `1239554b` `f36ce3ff` calculer un terme, `4a51f887` termes donnés par un algorithme, `81322162` suite que génère un algorithme, `158ecaa4` exprimer le terme suivant                                | —                                        |
+| Généralités · Modes · Problèmes                       | `05edc72b` motif → explicite, `41100a51` motif → récurrence, `89594aa7` motif : nombre d'éléments, `45da9678` de l'énoncé à l'expression                                                                                  | 1 (1SPE-435 : 0 modèle)                  |
+| Généralités · Représentation graphique · Applications | `b2aead94` placer les premiers termes, `a430a698` lire un terme, `4f8f420a` associer formule et nuage, `baefb288` lire un terme sur l'escalier, `8d4e5302` lire premier terme et raison                                   | —                                        |
+| Généralités · Sens de variation · Cours               | (E26, E28)                                                                                                                                                                                                                | 3                                        |
+| Généralités · Sens de variation · Méthodes            | (E27, E29)                                                                                                                                                                                                                | 3                                        |
+| Généralités · Sens de variation · Applications        | `1bbfa5f2` différence de deux termes, `ecba8a9e` signe de uₙ₊₁ − uₙ, `cdb5a1cf` quotient, `bf3e3211` conjecturer sur un nuage, `63791bb6` rang à partir duquel monotone                                                   | —                                        |
+| Généralités · Notion de limite · Cours                | (F30, F31)                                                                                                                                                                                                                | 3                                        |
+| Généralités · Notion de limite · Applications         | `849aabbc` conjecturer la limite, `146a7c79` comportement sur l'escalier                                                                                                                                                  | 3                                        |
+| Généralités · Algorithmes                             | `47213fe6` terme en Python, `31a77ba9` valeur renvoyée (terme), `e4eaaf16` somme avec Python, `e3835833` écrire une somme, `cb9886cf` `025ad9fa` Syracuse / Fibonacci, `ff3a3a15` `1534a5f4` factorielle (1SPE-238)       | —                                        |
+| Arithmétiques · Définition et sens · Cours            | (B5, B9, B10, B12)                                                                                                                                                                                                        | 1                                        |
+| Arithmétiques · Définition et sens · Méthodes         | (B7, B8)                                                                                                                                                                                                                  | 3                                        |
+| Arithmétiques · Définition et sens · Applications     | `d2943133` `f63408c5` `61e2ac1f` `55bb8507` reconnaître (explicite, récurrence, termes, nuage), `1315d326` `c23840b6` raison, `98c3f740` accroissement constant, `bd27e002` fonction affine, `5cb7f6ce` sens de variation | —                                        |
+| Arithmétiques · Terme général · Cours                 | (B6, B9 coupé)                                                                                                                                                                                                            | 3                                        |
+| Arithmétiques · Terme général · Applications          | `7247dbb0` `337d31c3` `a8b51d16` `8ed02829` calculer un terme, `373fc5b4` `65e96f31` terme général, `0af4bf32` deviner le terme général                                                                                   | — (4 « calculer un terme » : doublons ?) |
+| Arithmétiques · Somme · Cours                         | (D20, D22a, D23)                                                                                                                                                                                                          | 2                                        |
+| Arithmétiques · Somme · Applications                  | `44b32cad` termes consécutifs, `ef807ee9` premiers entiers                                                                                                                                                                | 3                                        |
+| Arithmétiques · Démonstrations                        | `a81c4c9f` terme général, `5fbb9a04` 1 + 2 + ⋯ + n                                                                                                                                                                        | 3                                        |
+| Géométriques · Définition et sens · Cours             | (C13, C16, C17, C18)                                                                                                                                                                                                      | 1                                        |
+| Géométriques · Définition et sens · Méthodes          | (C15, C19)                                                                                                                                                                                                                | 3                                        |
+| Géométriques · Définition et sens · Applications      | `84114cb2` `cea65372` `fcf1057e` `d1010214` reconnaître, `85afd455` `349e1be5` raison, `b6753dff` taux constant, `5042401b` `2938b16b` sens de variation, `8b59ca4b` évolution répétée (2de + 1re spé)                    | —                                        |
+| Géométriques · Terme général · Cours                  | (C14)                                                                                                                                                                                                                     | 4                                        |
+| Géométriques · Terme général · Applications           | `ab4d55f7` `279cf28f` `727fb88a` `cf51cb93` calculer un terme, `eca755e6` `e67b1cbd` terme général, `95c38330` `fc921674` deviner                                                                                         | —                                        |
+| Géométriques · Somme · Cours                          | (D21, D22b, D23)                                                                                                                                                                                                          | 2                                        |
+| Géométriques · Somme · Applications                   | `b72fae4a` termes consécutifs, `e7cfe442` 1 + q + ⋯ + qⁿ                                                                                                                                                                  | 3                                        |
+| Géométriques · Démonstrations                         | `acaeb02a` terme général, `b554a47f` 1 + q + ⋯ + qⁿ                                                                                                                                                                       | 3                                        |
+| Modéliser · Arith. ou géom. · Cours                   | (B11, C16)                                                                                                                                                                                                                | 3                                        |
+| Modéliser · Arith. ou géom. · Méthodes                | aucun                                                                                                                                                                                                                     | 5                                        |
+| Modéliser · Arith. ou géom. · Problèmes               | `aeb1389d` évolution en % et suite géométrique, `f3100c29` `70e682f9` `c90fa022` intérêts simples ou composés, `103cf8d9` `27d77564` valeur d'un placement, `d2067413` arith. ou géom. sur un nuage                       | —                                        |
+| Modéliser · Seuil · Applications                      | `eb9517ed` seuil arith. par le calcul, `0b686e01` seuil géom. avec un tableau                                                                                                                                             | 3 (1 avec la 1re gén.)                   |
+| Modéliser · Seuil · Algorithmes                       | `44196bc2` écrire un algorithme de seuil, `19961e67` valeur renvoyée (seuil)                                                                                                                                              | 3                                        |
+
+Hors 1re spé, candidats : **1re gén.** `7314d829` seuil exponentiel par le calcul, `1a82af47` seuil sur un graphique ;
+**1re techno** `0e64a8b0`, `28d1c03e` « Cours : sens de variation d'une suite arithmétique / géométrique » (doublons
+probables de B10, C17, C18) ; **2de** `e12e58cb` `d98aa53a` trouver le coefficient multiplicateur (déjà couvert par C16).
+
+**Bilan** : Applications, Problèmes et Algorithmes des Généralités sont couverts. À écrire, environ **60 modèles** :
+~21 Cours, 19 Méthodes, 12 Applications (limite, sommes, seuil), 6 Démonstrations, 3 Algorithmes (seuil), 1 Problème.
