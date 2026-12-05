@@ -26,7 +26,7 @@ import {
 	type Experiment,
 	type HasardSettings
 } from './hasard';
-import { MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiques';
+import { EMPTY_HOLE, MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiques';
 
 // Types
 
@@ -125,11 +125,18 @@ const hasardSchema = z.strictObject({
 	urn: z.array(z.strictObject({ name: field, count: field })).max(MAX_URN_COLORS)
 });
 
-/** Une case de la grille : rendue en `{@html}`, donc la liste blanche aussi (vide permis). */
+/**
+ * Une case de la grille : rendue en `{@html}`, donc la liste blanche aussi
+ * (vide permis). Un trou laissé vide (`\placeholder{}`) n'est pas affiché :
+ * il ne fait pas tomber la grille (revue).
+ */
 const cell = z
 	.string()
 	.max(MAX_CELL_LENGTH)
-	.refine((latex) => latex === '' || isSafeLatex(latex));
+	.refine((latex) => {
+		const shown = latex.replace(EMPTY_HOLE, '');
+		return shown.trim() === '' || isSafeLatex(shown);
+	});
 
 const statRowsSchema = z
 	.array(z.strictObject({ value: cell, count: cell }))

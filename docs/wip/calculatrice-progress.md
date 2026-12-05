@@ -7,9 +7,11 @@
 
 _Mis à jour le 2026-12-05, pendant K11a (PR à ouvrir)._
 
-- **État** : K0 à K8 mergées. **K11a** (Statistiques à une variable) écrite, testée, vue à l'écran,
-  sur `feat/calculatrice-k11a` ; revue en cours, PR à ouvrir.
-- **Prochaine action** : merger K11a ; puis au choix de David — **tableau de valeurs** de
+- **État** : K0 à K8 mergées. **K11a** (Statistiques à une variable) écrite, testée (318 tests
+  de la calculatrice verts, lint rapide propre), vue à l'écran, revue faite et corrigée ;
+  commitée sur `feat/calculatrice-k11a`, **pas encore poussée**.
+- **Prochaine action** : `pnpm check:incremental` (0 erreur attendue ; verrou pris au moment du
+  /clear), `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger <n>` ; puis puis au choix de David — **tableau de valeurs** de
   Fonctions (`.tabuler`, `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ;
   K12 : phase 0 à faire.
 - **En attente de David** : les écarts de choix de K11a (§ « K11a — écriture »).
@@ -1497,3 +1499,19 @@ fenêtre » / « maximum local » d'après la fenêtre (`extremumName`, `extrema
   5. Pas de diagramme au-delà de 40 valeurs différentes (phrase à la place).
   6. Téléphone couché : pas d'agencement à part (Calculs en a un) ; le clavier entier, la page
      défile.
+
+### K11a — revue (2026-12-05, `code-reviewer` Sonnet : « à corriger », aucun bloquant)
+
+Corrigés, tests ajoutés :
+
+- Fraction à numérateur négatif ou avec √ (`\frac{-1}{3}`, `\frac{\sqrt{2}}{2}`), π seul : refusés
+  « Écris un nombre. » ; réécrits avant la ligne posée (`sqrt(…)`, `((a)/(b))`, π reste `\pi`,
+  que le registre lit — `pi` en mot, non).
+- Espace des milliers (`12 500`) : collée (12500) ; une case que le registre ne lit pas seule
+  (`3-`) est marquée au lieu d'afficher la syntaxe `.stats`.
+- Lecteur d'écran : chaque case dit son contenu (`speakLatexInFrench`), pas seulement sa place.
+- Échap quitte la saisie (Tab rendu au navigateur, WCAG 2.1.2).
+- Trou de modèle laissé vide : ni affiché brut, ni cause de perte de la grille au rechargement.
+- « Case trop longue » reste dit ; boîte à moustaches impossible (notation scientifique) : une
+  phrase.
+- Laissé (hors cas réels) : effectifs de 10²⁰ écrits `≈`.

@@ -146,8 +146,20 @@ const LABELS: Readonly<Record<string, string>> = {
 const NOT_A_NUMBER = 'Écris un nombre.';
 
 /** Un nombre écrit : chiffres, virgule, opérations, parenthèses ; √ et π permis. */
-const NUMBER_TEXT = /^[\d\s,.()+\-*/^{}]+$/;
-const ALLOWED_WORDS = /\\sqrt|\\pi/g;
+const NUMBER_TEXT = /^[\d\s,.()+\-*/^{}]*$/;
+const ALLOWED_WORDS = /sqrt|\\pi(?![A-Za-z])/g;
+
+/** √ en mot, que le registre lit (`\sqrt{2}` → `sqrt(2)`) : une fraction autour se lit ensuite ; π reste `\pi`. */
+const LATEX_SQRT = /\\sqrt\{([^{}]*)\}/g;
+
+/** Une fraction que `calcTextOf` laisse en LaTeX (`\frac{-1}{3}`, `\frac{\sqrt{2}}{2}`) : sans accolade dedans. */
+const LATEX_FRACTION = /\\frac\{([^{}]*)\}\{([^{}]*)\}/g;
+
+/** Le séparateur de milliers (l'espace tapée devient `\,`, lue « 1 000 ») : « 12 500 » vaut 12500. */
+const THOUSANDS = /(?<=\d)\s+(?=\d)/g;
+
+/** Un trou de modèle laissé vide : retiré pour l'affichage et le stockage. */
+export const EMPTY_HOLE = /\\placeholder\{\}/g;
 
 /** Les chiffres écrits après la virgule d'une fraction : bien plus que les 7 montrés. */
 const FRACTION_DIGITS = 40;
@@ -169,8 +181,35 @@ function isBlank(cell: string): boolean {
 function cellText(latex: string, words: readonly CommandWord[]): string | null {
 	const converted = calcTextOf(latex, words);
 	if (!converted.ok) return null;
-	const text = converted.text.trim();
+	let text = converted.text.trim().replace(THOUSANDS, '');
+	// Les fractions que la lecture n'a pas réécrites, de l'intérieur vers l'extérieur
+	for (let previous = ''; previous !== text;) {
+		previous = text;
+		text = text.replace(LATEX_SQRT, 'sqrt($1)').replace(LATEX_FRACTION, '(($1)/($2))');
+	}
+	if (text === '') return null;
 	return NUMBER_TEXT.test(text.replace(ALLOWED_WORDS, '')) ? text : null;
+}
+
+/**
+ * Le registre a refusé la ligne : la première case qui ne se calcule pas seule
+ * (`+3`, `3-`), à marquer ; `null` : le refus porte sur la série (effectifs).
+ */
+function unreadableCell(
+	rows: readonly StatRow[],
+	engine: CalculsEngine,
+	context: ReturnType<typeof contextOf>
+): { row: number; column: StatColumn } | null {
+	for (const [index, row] of rows.entries()) {
+		for (const column of ['value', 'count'] as const) {
+			if (isBlank(row[column])) continue;
+			const text = cellText(row[column], engine.allWords);
+			if (text !== null && !engine.registry.executeTyped(text, context).success) {
+				return { row: index, column };
+			}
+		}
+	}
+	return null;
 }
 
 /**
@@ -296,8 +335,11 @@ export function runStatistics(rows: readonly StatRow[], settings: StatsSettings)
 		return { kind: 'refusal', ...refusal };
 	}
 	// Aucun nom dans une case (lettres refusées) : le contexte d'une mémoire vide
-	const result = engine.registry.executeTyped(built.line, contextOf(createNameMemory(), 'rad'));
+	const context = contextOf(createNameMemory(), 'rad');
+	const result = engine.registry.executeTyped(built.line, context);
 	if (!result.success) {
+		const cell = unreadableCell(rows, engine, context);
+		if (cell !== null) return { kind: 'refusal', ...cell, message: NOT_A_NUMBER };
 		return {
 			kind: 'refusal',
 			message: result.error?.message || result.output || 'Ces données ne se lisent pas.'

@@ -61,6 +61,29 @@ describe('K11a-N1 — la grille fabrique la ligne .stats', () => {
 		expect(built).toEqual({ ok: true, line: '.stats 8,5 ; (1/3)' });
 	});
 
+	it('fraction à numérateur négatif, √, π, fractions imbriquées (revue)', () => {
+		const built = statsLineOf(
+			list('\\frac{-1}{3}', '\\frac{\\sqrt{2}}{2}', '\\pi', '\\frac{\\frac{1}{2}}{3}'),
+			engine.allWords
+		);
+		expect(built).toEqual({
+			ok: true,
+			line: '.stats ((-1)/(3)) ; ((sqrt(2))/(2)) ; \\pi ; (((1/2))/(3))'
+		});
+		const outcome = runStatistics(list('\\frac{-1}{3}', '\\frac{\\sqrt{2}}{2}', '\\pi'), {
+			engine,
+			preset: 'lycee'
+		});
+		expect(outcome.kind).toBe('summary');
+	});
+
+	it('l’espace des milliers : « 12 500 » vaut 12500 (revue)', () => {
+		expect(statsLineOf(list('12\\,500'), engine.allWords)).toEqual({
+			ok: true,
+			line: '.stats 12500'
+		});
+	});
+
 	it('les lignes vides sont sautées', () => {
 		const rows = [...list('12'), { value: '', count: '' }, ...list('9')];
 		expect(statsLineOf(rows, engine.allWords)).toEqual({ ok: true, line: '.stats 12 ; 9' });
@@ -131,6 +154,15 @@ describe('K11a-E1 — une case qui ne va pas est marquée', () => {
 		expect(outcome).toEqual({
 			kind: 'refusal',
 			message: 'Effectif total nul : aucune donnée à décrire.'
+		});
+	});
+
+	it('une case que le registre ne lit pas seule (3−) : marquée, pas la syntaxe .stats (revue)', () => {
+		expect(runStatistics(list('12', '3-'), { engine, preset: 'lycee' })).toMatchObject({
+			kind: 'refusal',
+			row: 1,
+			column: 'value',
+			message: 'Écris un nombre.'
 		});
 	});
 

@@ -30,9 +30,11 @@
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
 		clearRow,
+		EMPTY_HOLE,
 		emptyRows,
 		MAX_CELL_LENGTH,
 		MAX_ROWS,
@@ -70,6 +72,8 @@
 		value: 'Valeur',
 		count: 'Effectif'
 	};
+	const FULL_NOTICE = `${MAX_ROWS} lignes au plus.`;
+	const TOO_LONG_NOTICE = 'Cette case est trop longue : elle n’est pas gardée.';
 	const COPY_LABELS: Readonly<Record<CopyChoice['kind'], string>> = {
 		exact: 'exacte',
 		approx: 'approchée',
@@ -124,7 +128,7 @@
 	function writeCell(latex: string) {
 		if (latex === cellOf(at)) return;
 		if (latex.length > MAX_CELL_LENGTH) {
-			notice = 'Cette case est trop longue.';
+			notice = TOO_LONG_NOTICE;
 			return;
 		}
 		notice = null;
@@ -133,7 +137,9 @@
 	}
 
 	function apply(move: GridMove) {
-		notice = move.full ? `${MAX_ROWS} lignes au plus.` : null;
+		// « Trop longue » reste dit jusqu'à la prochaine saisie gardée (revue)
+		if (move.full) notice = FULL_NOTICE;
+		else if (notice === FULL_NOTICE) notice = null;
 		if (move.rows !== rows) onrows(move.rows);
 		at = move.at;
 		outcome = null;
@@ -145,7 +151,6 @@
 	function choose(position: GridPosition) {
 		commitField();
 		at = position;
-		notice = null;
 		keyboardHidden = false;
 		focusField();
 	}
@@ -155,7 +160,6 @@
 		commitField();
 		const next = runStatistics(rows, { engine, preset });
 		outcome = next;
-		notice = null;
 		if (next.kind === 'summary') {
 			screen = 'summary';
 			return;
@@ -194,6 +198,12 @@
 			event.preventDefault();
 			event.stopPropagation();
 		};
+		// Échap rend Tab au navigateur : la saisie se quitte au clavier (WCAG 2.1.2, revue)
+		if (event.key === 'Escape') {
+			take();
+			mathField()?.blur();
+			return;
+		}
 		if (event.key === 'Tab' && !event.shiftKey) {
 			take();
 			press({ kind: 'grid', move: 'next-cell' });
@@ -204,6 +214,18 @@
 			take();
 			showSummary();
 		}
+	}
+
+	/** Une case telle qu'affichée : un trou de modèle laissé vide n'y paraît pas. */
+	function shownCell(latex: string): string {
+		return latex.replace(EMPTY_HOLE, '');
+	}
+
+	/** Ce qu'un lecteur d'écran dit d'une case : sa place, puis son contenu. */
+	function cellName(row: StatRow, index: number, column: StatColumn, marked: boolean): string {
+		const content = shownCell(row[column]);
+		const said = content.trim() === '' ? ', vide' : ` : ${speakLatexInFrench(content)}`;
+		return `${COLUMN_LABELS[column]}, ligne ${index + 1}${said}${marked ? ', à corriger' : ''}`;
 	}
 
 	function isMarked(row: number, column: StatColumn): boolean {
@@ -308,6 +330,11 @@
 					Trop de valeurs différentes pour le diagramme en bâtons.
 				</p>
 			{/if}
+			{#if preset === 'lycee' && summary.box === null}
+				<p class="text-sm text-muted-foreground">
+					Valeurs trop petites ou trop grandes pour dessiner la boîte à moustaches.
+				</p>
+			{/if}
 			{#if summary.box !== null}
 				<section class="space-y-1" aria-label="Boîte à moustaches">
 					<div class="text-sm font-semibold">Boîte à moustaches</div>
@@ -349,14 +376,12 @@
 											? 'bg-primary/10 ring-2 ring-primary'
 											: 'hover:bg-muted'} {marked ? 'ring-2 ring-destructive' : ''}"
 										aria-current={current ? 'true' : undefined}
-										aria-label="{COLUMN_LABELS[column]}, ligne {index + 1}{row[column] === ''
-											? ', vide'
-											: ''}{marked ? ', à corriger' : ''}"
+										aria-label={cellName(row, index, column, marked)}
 										onpointerdown={(event) => event.preventDefault()}
 										onclick={() => choose({ row: index, column })}
 									>
-										{#if row[column] !== ''}
-											{@render math(row[column])}
+										{#if shownCell(row[column]).trim() !== ''}
+											{@render math(shownCell(row[column]))}
 										{:else if column === 'count' && current && simpleList}
 											<span class="text-sm text-muted-foreground">1 si vide</span>
 										{/if}

@@ -26,9 +26,9 @@ function button(container: HTMLElement, name: string): HTMLButtonElement {
 
 async function mount(preset: Preset, start: StatRow[], oncopy?: (latex: string) => void) {
 	let rows: readonly StatRow[] = start;
-	const onrows = vi.fn((next: readonly StatRow[]) => {
+	const onrows = vi.fn(async (next: readonly StatRow[]) => {
 		rows = next;
-		screen.rerender({ rows: next });
+		await screen.rerender({ rows: next });
 	});
 	const screen = await render(StatistiquesApp, {
 		engine,
@@ -105,6 +105,8 @@ describe('Statistiques', () => {
 
 	it('K11a-N1 : toucher une case la choisit, la saisie y écrit', async () => {
 		const { container } = await mount('college', [{ value: '12', count: '' }]);
+		// Le lecteur d'écran entend le contenu de la case (revue)
+		expect(container.querySelector('[aria-label="Valeur, ligne 1 : 12"]')).not.toBeNull();
 		await userEvent.click(button(container, 'Effectif, ligne 1, vide'));
 		expect(container.textContent).toContain('Effectif, ligne 1');
 	});

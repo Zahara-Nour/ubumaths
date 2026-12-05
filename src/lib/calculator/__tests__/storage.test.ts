@@ -266,6 +266,13 @@ describe('K11a-L1 — la grille de Statistiques rouvre avec la page', () => {
 		expect(loaded.calculators.college.lines).toHaveLength(1);
 	});
 
+	it('un trou de modèle laissé vide ne fait pas tomber la grille (revue)', () => {
+		const storage = new MemoryStorage();
+		const holed = [{ value: '\\frac{\\placeholder{}}{3}', count: '' }];
+		saveState(setStatistiques({ ...emptyState(), preset: 'lycee' }, 'lycee', holed), storage);
+		expect(loadState(storage).calculators.lycee.statistiques).toEqual(holed);
+	});
+
 	it('plus de 200 lignes : la grille tombe', () => {
 		const storage = new MemoryStorage();
 		const many = Array.from({ length: MAX_ROWS + 1 }, () => ({ value: '1', count: '' }));
