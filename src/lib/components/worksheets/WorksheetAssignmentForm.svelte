@@ -224,11 +224,16 @@
 	async function loadClassStudents(classId: string): Promise<void> {
 		try {
 			const response = await fetch(`/api/classes/${classId}/students`);
-			if (!response.ok) return;
+			if (!response.ok) {
+				// Relue au prochain élève nommé
+				requestedClassIds.delete(classId);
+				return;
+			}
 			const body = (await response.json()) as { students?: ClassStudent[] };
 			classStudents = { ...classStudents, [classId]: body.students ?? [] };
 		} catch (err) {
-			// Sans la liste, l'avertissement se tait : il ne refuse rien
+			// Sans la liste, l'avertissement se tait (il ne refuse rien) ; relue au prochain élève nommé
+			requestedClassIds.delete(classId);
 			console.error('Élèves de la classe illisibles :', err);
 		}
 	}

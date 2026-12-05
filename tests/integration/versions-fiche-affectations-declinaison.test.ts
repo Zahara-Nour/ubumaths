@@ -60,6 +60,7 @@ let pg: Client;
 let profId: string;
 let prof: SupabaseClient;
 let classeId: string;
+let autreClasseId: string;
 let exo: { id: string; version: string };
 
 // ============================================================================
@@ -217,6 +218,7 @@ beforeAll(async () => {
 		classeId,
 		s.id
 	]);
+	autreClasseId = ((await TestData.class().create()) as { id: string }).id;
 	exo = await nouvelExercice();
 	prof = await connecte(p.email);
 });
@@ -325,7 +327,7 @@ describe('PATCH : changer la déclinaison d’une affectation', () => {
 		});
 	});
 
-	it('une déclinaison d’une autre fiche : 400, rien d’écrit (version comprise)', async () => {
+	it('une déclinaison d’une autre fiche : 400, rien d’écrit (version et classes comprises)', async () => {
 		const fiche = await nouvelleFiche();
 		const autre = await nouvelleFiche();
 		const etrangere = await nouvelleDeclinaison(autre.id, 'Soutien');
@@ -341,12 +343,25 @@ describe('PATCH : changer la déclinaison d’une affectation', () => {
 		const r = await appel(
 			patchAssignment,
 			{ assignmentId: affectation },
-			{ body: { worksheet_version_id: v2, worksheet_track_id: etrangere }, method: 'PATCH' }
+			{
+				body: {
+					worksheet_version_id: v2,
+					worksheet_track_id: etrangere,
+					class_ids: [autreClasseId]
+				},
+				method: 'PATCH'
+			}
 		);
 		expect(r.status).toBe(400);
 		expect(await affectationDe(affectation)).toEqual({
 			worksheet_version_id: fiche.v1,
 			worksheet_track_id: fiche.principale
 		});
+		// Refus avant toute écriture : les classes de l'affectation n'ont pas bougé
+		const classes = await sql<{ class_id: string }>(
+			'select class_id from public.worksheet_assignment_classes where assignment_id = $1',
+			[affectation]
+		);
+		expect(classes.map((c) => c.class_id)).toEqual([classeId]);
 	});
 });

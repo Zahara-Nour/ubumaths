@@ -5,9 +5,9 @@
 _Mis à jour le 2026-12-05, pendant la 2c-2._
 
 - **État** : 2c-2 (écran des affectations, Q31 à Q33) codée sur `feat/versions-fiches-2c2`, tests
-  verts, rendu vu (`e2e/verifs/affectations-declinaison.spec.ts`) ; revues en cours, PR à ouvrir.
+  verts, rendu vu (`e2e/verifs/affectations-declinaison.spec.ts`), revues faites ; PR ouverte.
   Code de la 2b-2, 2c-1 (et bientôt 2c-2) sur `main`, pas en prod (`deploy:prod` sur demande).
-- **Prochaine action** : revues, PR, merge ; puis fin de chantier (versement dans `docs/systeme/`,
+- **Prochaine action** : CI verte → merge ; puis fin de chantier (versement dans `docs/systeme/`,
   journal archivé) si rien d'autre n'est au découpage.
 - **En attente de David** : rien.
 - **Pièges en cours** : défaut antérieur L145 au registre (exceptions de correction et ancien
@@ -704,3 +704,8 @@ sa classe ; aucune règle nouvelle).
   montre que celles-là ; élèves des classes servies lus à la demande). Module pur
   `worksheets/assignment-track.ts` (10 tests). Gestes joués par
   `e2e/verifs/affectations-declinaison.spec.ts` (vert, Chrome) ; captures vues.
+- Revues (2026-12-05). Code : aucun bloquant ; corrigé : une lecture des élèves en échec est
+  retentée au prochain élève nommé. Sécurité : aucun bloquant ; ajouté : PATCH refusé avec
+  `class_ids` → classes intactes (test). Noté : course « déclinaison supprimée entre contrôle et
+  écriture » au PATCH (classes déjà écrites, 500), comme pour les versions, sans enjeu d'accès.
+  Accès : le prof (ou l'admin) choisit une déclinaison de SA fiche ; personne ne gagne ni ne perd.
