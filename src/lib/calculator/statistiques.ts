@@ -245,7 +245,10 @@ export function statsLineOf(rows: readonly StatRow[], words: readonly CommandWor
  * Une division posée : aucun flottant, aucun chiffre faux. `exact` : la
  * division s'est arrêtée.
  */
-function fractionDecimal(fraction: string, scale: bigint): { full: string; exact: boolean } | null {
+export function fractionDecimal(
+	fraction: string,
+	scale: bigint
+): { full: string; exact: boolean } | null {
 	const match = FRACTION.exec(fraction.trim());
 	if (match === null) return null;
 	const numerator = BigInt(match[1]) * scale;

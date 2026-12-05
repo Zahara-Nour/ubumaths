@@ -112,7 +112,7 @@ interface Dressed {
 }
 
 /** Une case lue par le registre. */
-interface Parameter {
+export interface Parameter {
 	/** Ce que la ligne posée au registre écrit */
 	readonly text: string;
 	/** Ce que le titre écrit (LaTeX) */
@@ -139,7 +139,7 @@ const TOO_MANY = 'Trop de points : resserre la fenêtre.';
 const TRIGONOMETRY = /(?:sin|cos|tan)/;
 
 /** Une réponse exacte qui garde une fonction trigonométrique (`\sin\left(\dfrac{\pi}{18}\right)`). */
-const TRIGONOMETRY_LATEX = /\\(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
+export const TRIGONOMETRY_LATEX = /\\(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
 
 const UNREADABLE = 'Le registre n’a pas su répondre.';
 
@@ -279,7 +279,7 @@ function shortest(value: Dressed): string {
  * Le contexte de la question : celui de Calculs (noms, pleine précision), lu
  * en radians — en DEG, ses fonctions et valeurs y sont déjà converties.
  */
-function questionContext(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
+export function questionContext(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
 	return { ...contextOf(memory, angleUnit), angleUnit: 'rad' };
 }
 
@@ -288,10 +288,10 @@ function questionContext(memory: NameMemory, angleUnit: AngleUnit): CalculationC
  * exacte pour le titre, son écriture pour la ligne posée, sa valeur pour le
  * dessin. Un refus : sa phrase.
  */
-function readParameter(
+export function readParameter(
 	latex: string,
 	label: string,
-	settings: CurveSettings
+	settings: Pick<CurveSettings, 'engine' | 'memory' | 'angleUnit'>
 ): Parameter | { readonly refused: string } {
 	if (latex.trim() === '') return { refused: `Tape la valeur de ${label}.` };
 	const converted = calcTextOf(latex, settings.engine.allWords);

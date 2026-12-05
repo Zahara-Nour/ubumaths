@@ -17,6 +17,11 @@
 	saisie, avec le clavier de la calculatrice. Le résultat vient du registre
 	(`fonctions.ts`), marqué sur le dessin et écrit en lignes sous la courbe ;
 	dans une question, une ligne se copie dans la réponse (Q-K8-5).
+
+	Deux onglets, « Courbe » et « Tableau » (Q-TV-1 (a)) : le tableau de valeurs
+	(collège et lycée) a une colonne par fonction dont l'œil est ouvert (Q-TV-2
+	(a)) ; ses cases Début / Fin / Pas se tapent dans la saisie, vides = bornes du
+	registre (`tableau.ts`). Dans une question, une image touchée se copie.
 -->
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
@@ -56,6 +61,7 @@
 	import { CALCULATOR_SHORTCUTS, type KeyAction } from '#lib/calculator/keyboard.ts';
 	import { acceptedCommands, type Preset } from '#lib/calculator/presets.ts';
 	import type { CopyChoice } from '#lib/calculator/question.ts';
+	import { runTable, type TableBounds, type TableOutcome } from '#lib/calculator/tableau.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
 	// Types
@@ -72,9 +78,10 @@
 		oncopy?: (latex: string) => void;
 	}
 
-	/** Ce que la saisie attend : l'expression d'une fonction, ou une case d'un outil. */
+	/** Ce que la saisie attend : l'expression d'une fonction, une case d'un outil ou du tableau. */
 	type Input =
 		| { readonly kind: 'define'; readonly name: string }
+		| { readonly kind: 'bound'; readonly key: keyof TableBounds }
 		| {
 				readonly kind: 'parameter';
 				readonly tool: CurveTool;
@@ -101,6 +108,12 @@
 		tangent: ['a'],
 		integral: ['a', 'b']
 	};
+	const BOUND_LABELS: Readonly<Record<keyof TableBounds, string>> = {
+		from: 'Début',
+		to: 'Fin',
+		step: 'Pas'
+	};
+	const BOUND_KEYS = ['from', 'to', 'step'] as const;
 	const COPY_LABELS: Readonly<Record<CopyChoice['kind'], string>> = {
 		exact: 'exacte',
 		approx: 'approchée',
@@ -131,6 +144,11 @@
 	let field = $state<NaturalField>();
 	let touch = $state(false);
 	let fitted = false;
+	let view = $state<'courbe' | 'tableau'>('courbe');
+	/** Les cases du tableau (LaTeX), vides = bornes du registre */
+	let bounds = $state<TableBounds>({ from: '', to: '', step: '' });
+	/** L'image touchée, à copier (ligne, colonne) */
+	let picked = $state<{ row: number; column: number } | null>(null);
 
 	const curves = $derived.by(() => {
 		void version;
@@ -151,9 +169,32 @@
 				askedViewport.yMax !== store.viewport.yMax)
 	);
 	const result = $derived(outcome?.kind === 'result' && !stale ? outcome : null);
+	const visibleNames = $derived(
+		curves.filter((curve) => !hidden.includes(curve.name)).map((curve) => curve.name)
+	);
+	const table = $derived.by((): TableOutcome | null => {
+		if (view !== 'tableau') return null;
+		return runTable(visibleNames, bounds, { engine, memory, angleUnit });
+	});
+	const pickedImage = $derived.by(() => {
+		if (picked === null || table?.kind !== 'table') return null;
+		const row = table.rows[picked.row];
+		const image = row?.images[picked.column];
+		const name = table.columns[picked.column];
+		if (image === undefined || image.kind !== 'value' || name === undefined) return null;
+		const head = `${name}\\left(${row.x}\\right)`;
+		const approx =
+			image.approx === undefined
+				? ''
+				: ` ${image.relation === '=' ? '=' : '\\approx'} ${image.approx}`;
+		// En DEG, une exacte qui garde un sinus s'écrit déjà `\approx 0,1736` (Q8)
+		const sign = image.exact.startsWith('\\approx') ? '' : '= ';
+		return { latex: `${head} ${sign}${image.exact}${approx}`, image };
+	});
 	const prompt = $derived.by(() => {
 		if (input === null) return '';
 		if (input.kind === 'define') return `${input.name}(x) =`;
+		if (input.kind === 'bound') return `${BOUND_LABELS[input.key]} =`;
 		return `${input.labels[input.typed.length]} =`;
 	});
 
@@ -224,6 +265,29 @@
 		latex = '';
 	}
 
+	function showView(next: 'courbe' | 'tableau') {
+		view = next;
+		closeMenu();
+		cancelInput();
+		message = null;
+		picked = null;
+	}
+
+	/** Une case Début / Fin / Pas : la saisie la demande, avec ce qui y est déjà tapé. */
+	function startBound(key: keyof TableBounds) {
+		message = null;
+		picked = null;
+		input = { kind: 'bound', key };
+		latex = bounds[key];
+	}
+
+	function boundShown(key: keyof TableBounds): string {
+		if (bounds[key] !== '') return bounds[key];
+		return table?.kind === 'table'
+			? table.bounds[key].replaceAll('π', '\\pi').replace(',', '{,}')
+			: '';
+	}
+
 	function ask(request: CurveRequest) {
 		outcome = runCurveTool(request, { engine, memory, angleUnit, viewport: store.viewport });
 		shownFor = request.name;
@@ -234,6 +298,11 @@
 	function handleSubmit(typed: string): boolean {
 		if (input === null) return false;
 		if (input.kind === 'define') return define(input.name, typed, false);
+		if (input.kind === 'bound') {
+			bounds = { ...bounds, [input.key]: typed.trim() };
+			input = null;
+			return true;
+		}
 		const typedNow = [...input.typed, typed];
 		if (typedNow.length < input.labels.length) {
 			input = { ...input, typed: typedNow };
@@ -424,150 +493,291 @@
 		</Button>
 	</div>
 
-	<!-- La courbe -->
-	<div class="relative min-h-0 flex-1 overflow-hidden rounded-lg border border-border">
-		{#if curves.length === 0}
-			<p class="absolute inset-x-0 top-1/3 z-10 px-4 text-center text-muted-foreground">
-				Touche « + Fonction » pour tracer une courbe.
-			</p>
-		{/if}
-		<div class="calculatrice-courbe h-full">
-			<GraphSVG analysisMarks={false} overlay={marks} />
+	<!-- Courbe ou tableau (Q-TV-1 (a)) -->
+	<div class="flex shrink-0 gap-1" role="tablist" aria-label="Vue">
+		{#each [{ id: 'courbe', label: 'Courbe' }, { id: 'tableau', label: 'Tableau' }] as const as tab (tab.id)}
+			<Button
+				variant={view === tab.id ? 'secondary' : 'ghost'}
+				size="sm"
+				class="h-8"
+				role="tab"
+				aria-selected={view === tab.id}
+				onclick={() => showView(tab.id)}>{tab.label}</Button
+			>
+		{/each}
+	</div>
+
+	{#if view === 'tableau'}
+		<!-- Le tableau de valeurs -->
+		<div
+			class="flex shrink-0 flex-wrap items-center gap-1.5"
+			role="group"
+			aria-label="Bornes du tableau"
+		>
+			{#each BOUND_KEYS as key (key)}
+				<Button
+					variant={input?.kind === 'bound' && input.key === key ? 'secondary' : 'outline'}
+					size="sm"
+					class="h-8 gap-1.5 text-xs"
+					aria-label="{BOUND_LABELS[key]} : modifier"
+					onclick={() => startBound(key)}
+				>
+					<span class="text-muted-foreground">{BOUND_LABELS[key]}</span>
+					{#if boundShown(key) !== ''}{@render math(boundShown(key))}{/if}
+				</Button>
+			{/each}
 		</div>
-		<div class="absolute top-1 right-1 flex gap-1">
-			{#if preset === 'lycee'}
+		<div
+			class="calculatrice-tableau min-h-0 flex-1 overflow-auto rounded-lg border border-border"
+			aria-live="polite"
+		>
+			{#if curves.length === 0}
+				<p class="p-4 text-center text-muted-foreground">
+					Touche « + Fonction » pour tabuler une fonction.
+				</p>
+			{:else if table === null || table.kind === 'empty'}
+				<p class="p-4 text-center text-muted-foreground">
+					Ouvre l’œil d’une fonction pour la tabuler.
+				</p>
+			{:else if table.kind === 'refusal'}
+				<p class="p-3 text-sm text-destructive">{table.message}</p>
+			{:else}
+				<table class="w-full table-fixed border-collapse text-center">
+					<thead class="sticky top-0 z-10 bg-muted">
+						<tr>
+							<th scope="col" class="border-b border-border px-2 py-1 font-semibold">
+								{@render math('x')}
+							</th>
+							{#each table.columns as name (name)}
+								<th scope="col" class="border-b border-l border-border px-2 py-1 font-semibold">
+									{@render math(`${name}\\left(x\\right)`)}
+								</th>
+							{/each}
+						</tr>
+					</thead>
+					<tbody>
+						{#each table.rows as row, rowIndex (rowIndex)}
+							<tr class="border-b border-border last:border-b-0">
+								<th scope="row" class="bg-muted/40 px-2 py-1 font-normal">
+									{@render math(row.x)}
+								</th>
+								{#each row.images as image, column (column)}
+									<td class="border-l border-border p-0">
+										{#if image.kind === 'missing'}
+											<span class="block px-2 py-1">
+												—
+												<span class="block text-xs text-muted-foreground">{image.reason}</span>
+											</span>
+										{:else}
+											{@const isPicked = picked?.row === rowIndex && picked.column === column}
+											{#snippet value()}
+												{@render math(image.exact)}
+												{#if image.approx !== undefined}
+													<span class="block text-xs text-muted-foreground">
+														{@render math(
+															`${image.relation === '=' ? '=' : '\\approx'} ${image.approx}`
+														)}
+													</span>
+												{/if}
+											{/snippet}
+											{#if oncopy !== undefined}
+												<button
+													type="button"
+													class="block w-full px-2 py-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring {isPicked
+														? 'bg-primary/10'
+														: ''}"
+													aria-pressed={isPicked}
+													aria-label="Image par {table.columns[column]}, ligne {rowIndex +
+														1} : choisir pour la copier"
+													onclick={() => (picked = isPicked ? null : { row: rowIndex, column })}
+												>
+													{@render value()}
+												</button>
+											{:else}
+												<span class="block px-2 py-1">{@render value()}</span>
+											{/if}
+										{/if}
+									</td>
+								{/each}
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{/if}
+		</div>
+		{#if table?.kind === 'table' && table.note !== null}
+			<p class="shrink-0 text-sm text-muted-foreground">{table.note}</p>
+		{/if}
+		{#if pickedImage !== null && oncopy !== undefined && input === null}
+			<div
+				class="flex shrink-0 flex-wrap items-center justify-between gap-1 rounded-lg border border-border p-2"
+			>
+				<span class="text-lg">
+					{@render math(pickedImage.latex)}
+				</span>
+				<span class="flex gap-1">
+					{#each pickedImage.image.choices as choice (choice.kind)}
+						<Button
+							variant="ghost"
+							size="sm"
+							class="h-7 gap-1 px-2 text-xs text-muted-foreground"
+							aria-label="Copier la valeur {COPY_LABELS[choice.kind]} dans la réponse"
+							title="Copier dans la réponse"
+							onclick={() => oncopy(choice.latex)}
+						>
+							<ClipboardPaste class="size-3.5" aria-hidden="true" />
+							{COPY_LABELS[choice.kind]}
+						</Button>
+					{/each}
+				</span>
+			</div>
+		{/if}
+	{:else}
+		<!-- La courbe -->
+		<div class="relative min-h-0 flex-1 overflow-hidden rounded-lg border border-border">
+			{#if curves.length === 0}
+				<p class="absolute inset-x-0 top-1/3 z-10 px-4 text-center text-muted-foreground">
+					Touche « + Fonction » pour tracer une courbe.
+				</p>
+			{/if}
+			<div class="calculatrice-courbe h-full">
+				<GraphSVG analysisMarks={false} overlay={marks} />
+			</div>
+			<div class="absolute top-1 right-1 flex gap-1">
+				{#if preset === 'lycee'}
+					<Button
+						variant="outline"
+						size="sm"
+						class="h-8 bg-background px-2 font-mono text-xs"
+						aria-label={angleUnit === 'rad'
+							? 'Angles en radians : passer en degrés'
+							: 'Angles en degrés : passer en radians'}
+						onclick={() => {
+							clearResult();
+							onangleunit(angleUnit === 'rad' ? 'deg' : 'rad');
+						}}>{angleUnit === 'rad' ? 'RAD' : 'DEG'}</Button
+					>
+				{/if}
+				<Button
+					variant="outline"
+					size="icon"
+					class="size-8 bg-background"
+					aria-label="Agrandir"
+					onclick={() => store.zoom(1 / 1.5)}
+				>
+					<ZoomInIcon class="size-4" aria-hidden="true" />
+				</Button>
+				<Button
+					variant="outline"
+					size="icon"
+					class="size-8 bg-background"
+					aria-label="Réduire"
+					onclick={() => store.zoom(1.5)}
+				>
+					<ZoomOutIcon class="size-4" aria-hidden="true" />
+				</Button>
+				<Button
+					variant="outline"
+					size="icon"
+					class="size-8 bg-background"
+					aria-label="Fenêtre de départ"
+					onclick={() => store.resetViewport()}
+				>
+					<HouseIcon class="size-4" aria-hidden="true" />
+				</Button>
 				<Button
 					variant="outline"
 					size="sm"
-					class="h-8 bg-background px-2 font-mono text-xs"
-					aria-label={angleUnit === 'rad'
-						? 'Angles en radians : passer en degrés'
-						: 'Angles en degrés : passer en radians'}
-					onclick={() => {
-						clearResult();
-						onangleunit(angleUnit === 'rad' ? 'deg' : 'rad');
-					}}>{angleUnit === 'rad' ? 'RAD' : 'DEG'}</Button
+					class="h-8 gap-1 bg-background px-2 text-xs"
+					onclick={fit}
 				>
-			{/if}
-			<Button
-				variant="outline"
-				size="icon"
-				class="size-8 bg-background"
-				aria-label="Agrandir"
-				onclick={() => store.zoom(1 / 1.5)}
-			>
-				<ZoomInIcon class="size-4" aria-hidden="true" />
-			</Button>
-			<Button
-				variant="outline"
-				size="icon"
-				class="size-8 bg-background"
-				aria-label="Réduire"
-				onclick={() => store.zoom(1.5)}
-			>
-				<ZoomOutIcon class="size-4" aria-hidden="true" />
-			</Button>
-			<Button
-				variant="outline"
-				size="icon"
-				class="size-8 bg-background"
-				aria-label="Fenêtre de départ"
-				onclick={() => store.resetViewport()}
-			>
-				<HouseIcon class="size-4" aria-hidden="true" />
-			</Button>
-			<Button
-				variant="outline"
-				size="sm"
-				class="h-8 gap-1 bg-background px-2 text-xs"
-				onclick={fit}
-			>
-				<ScanIcon class="size-4" aria-hidden="true" />
-				Ajuster
-			</Button>
+					<ScanIcon class="size-4" aria-hidden="true" />
+					Ajuster
+				</Button>
+			</div>
 		</div>
-	</div>
 
-	<!-- « Sur la courbe » (lycée) et son résultat -->
-	{#if preset === 'lycee' && current !== null && input === null}
-		<div class="shrink-0 space-y-2">
-			<Button
-				variant={menuOpen ? 'secondary' : 'outline'}
-				size="sm"
-				aria-expanded={menuOpen}
-				onclick={() => (menuOpen ? closeMenu() : (menuOpen = true))}
-			>
-				Sur la courbe de {current.name}
-			</Button>
-			{#if menuOpen && !choosingOther}
-				<div
-					class="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
-					role="group"
-					aria-label="Sur la courbe"
+		<!-- « Sur la courbe » (lycée) et son résultat -->
+		{#if preset === 'lycee' && current !== null && input === null}
+			<div class="shrink-0 space-y-2">
+				<Button
+					variant={menuOpen ? 'secondary' : 'outline'}
+					size="sm"
+					aria-expanded={menuOpen}
+					onclick={() => (menuOpen ? closeMenu() : (menuOpen = true))}
 				>
-					{#each TOOLS as { tool, label } (tool)}
-						<Button
-							variant="outline"
-							size="sm"
-							class="h-auto min-h-9 text-xs whitespace-normal"
-							disabled={tool === 'intersection' && others.length === 0}
-							onclick={() => startTool(tool)}>{label}</Button
-						>
-					{/each}
-				</div>
-			{:else if choosingOther}
-				<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Seconde courbe">
-					<span class="text-sm text-muted-foreground">Avec quelle courbe ?</span>
-					{#each others as other (other.name)}
-						<Button
-							variant="outline"
-							size="sm"
-							onclick={() => {
-								closeMenu();
-								if (current !== null)
-									ask({ tool: 'intersection', name: current.name, other: other.name });
-							}}>{other.name}</Button
-						>
-					{/each}
-				</div>
-			{/if}
-		</div>
-	{/if}
+					Sur la courbe de {current.name}
+				</Button>
+				{#if menuOpen && !choosingOther}
+					<div
+						class="grid grid-cols-2 gap-1.5 sm:grid-cols-3"
+						role="group"
+						aria-label="Sur la courbe"
+					>
+						{#each TOOLS as { tool, label } (tool)}
+							<Button
+								variant="outline"
+								size="sm"
+								class="h-auto min-h-9 text-xs whitespace-normal"
+								disabled={tool === 'intersection' && others.length === 0}
+								onclick={() => startTool(tool)}>{label}</Button
+							>
+						{/each}
+					</div>
+				{:else if choosingOther}
+					<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Seconde courbe">
+						<span class="text-sm text-muted-foreground">Avec quelle courbe ?</span>
+						{#each others as other (other.name)}
+							<Button
+								variant="outline"
+								size="sm"
+								onclick={() => {
+									closeMenu();
+									if (current !== null)
+										ask({ tool: 'intersection', name: current.name, other: other.name });
+								}}>{other.name}</Button
+							>
+						{/each}
+					</div>
+				{/if}
+			</div>
+		{/if}
 
-	{#if outcome !== null && input === null}
-		<div class="shrink-0 rounded-lg border border-border p-2" aria-live="polite">
-			{#if stale}
-				<p class="text-sm text-muted-foreground">La fenêtre a changé : relance l’outil.</p>
-			{:else if outcome.kind === 'refusal'}
-				<p class="text-sm text-destructive">{outcome.message}</p>
-			{:else}
-				<p class="text-base">{@render math(outcome.title)}</p>
-				<ul class="max-h-40 space-y-0.5 overflow-y-auto">
-					{#each outcome.lines as line, index (index)}
-						<li class="flex flex-wrap items-center justify-between gap-1">
-							<span class="text-lg">{@render math(line.latex)}</span>
-							{#if oncopy !== undefined && line.choices.length > 0}
-								<span class="flex gap-1">
-									{#each line.choices as choice (choice.kind)}
-										<Button
-											variant="ghost"
-											size="sm"
-											class="h-7 gap-1 px-2 text-xs text-muted-foreground"
-											aria-label="Copier la valeur {COPY_LABELS[choice.kind]} dans la réponse"
-											title="Copier dans la réponse"
-											onclick={() => oncopy(choice.latex)}
-										>
-											<ClipboardPaste class="size-3.5" aria-hidden="true" />
-											{COPY_LABELS[choice.kind]}
-										</Button>
-									{/each}
-								</span>
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		</div>
+		{#if outcome !== null && input === null}
+			<div class="shrink-0 rounded-lg border border-border p-2" aria-live="polite">
+				{#if stale}
+					<p class="text-sm text-muted-foreground">La fenêtre a changé : relance l’outil.</p>
+				{:else if outcome.kind === 'refusal'}
+					<p class="text-sm text-destructive">{outcome.message}</p>
+				{:else}
+					<p class="text-base">{@render math(outcome.title)}</p>
+					<ul class="max-h-40 space-y-0.5 overflow-y-auto">
+						{#each outcome.lines as line, index (index)}
+							<li class="flex flex-wrap items-center justify-between gap-1">
+								<span class="text-lg">{@render math(line.latex)}</span>
+								{#if oncopy !== undefined && line.choices.length > 0}
+									<span class="flex gap-1">
+										{#each line.choices as choice (choice.kind)}
+											<Button
+												variant="ghost"
+												size="sm"
+												class="h-7 gap-1 px-2 text-xs text-muted-foreground"
+												aria-label="Copier la valeur {COPY_LABELS[choice.kind]} dans la réponse"
+												title="Copier dans la réponse"
+												onclick={() => oncopy(choice.latex)}
+											>
+												<ClipboardPaste class="size-3.5" aria-hidden="true" />
+												{COPY_LABELS[choice.kind]}
+											</Button>
+										{/each}
+									</span>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 	{/if}
 
 	{#if message !== null && input === null}
@@ -582,6 +792,8 @@
 					{#if input.kind === 'parameter'}
 						{@const tool = input.tool}
 						{TOOLS.find((entry) => entry.tool === tool)?.label} de {current?.name} :
+					{:else if input.kind === 'bound'}
+						Tableau :
 					{/if}
 					{prompt}
 				</span>

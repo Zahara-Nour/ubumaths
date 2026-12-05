@@ -5,19 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3683 (K11a, Statistiques à une variable)._
+_Mis à jour le 2026-12-05, tableau de valeurs codé, revue en cours (pas de PR)._
 
-- **État** : K0 à K8 et **K11a** mergées (#3683 : grille Valeur | Effectif, Résumé collège /
-  lycée, tableau des fréquences, bâtons, boîte à moustaches, copie ; revue corrigée).
-- **Prochaine action** : au choix de David — **tableau de valeurs** de Fonctions (`.tabuler`,
-  `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ; K12 : phase 0 à faire.
-- **En attente de David** : les 6 écarts de choix de K11a (§ « K11a — écriture ») ; le choix de
-  la prochaine PR.
-- **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
-  module « résoudre ». Un calcul exact de `2^(10^9)` gèle. En DEG, une commande d'analyse qui
-  écrit sin / cos est refusée dans Calculs (passer par f). Dans une case de Statistiques, π
-  s'écrit `\pi` pour le registre (`pi` en mot est refusé).
-- **Worktree / branche** : aucun.
+- **État** : K0 à K8 et K11a mergées. Tableau de valeurs de Fonctions (phase 0 validée,
+  Q-TV-1 (a), Q-TV-2 (a)) codé et commité sur la branche, vu à l'écran, tests verts ; revue
+  `code-reviewer` lancée, son retour pas encore lu. Aucun push.
+- **Prochaine action** : relancer la revue si son retour est perdu (`code-reviewer` sur
+  `git diff origin/main`), corriger, `check:incremental`, `types:cliquet`, un seul push, PR,
+  `pnpm pr:merger`.
+- **En attente de David** : rien.
+- **Pièges en cours** : le registre laisse les fractions sans approchée (habillage ici par
+  `fractionDecimal`). `parseStudentDomainPieces` ne retire pas « S ≈ ». `2^(10^9)` exact gèle.
+  Plus de session `registre-reference` : demandes au registre par David.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-tableau`, `feat/calculatrice-tableau`.
 
 ---
 
@@ -1565,3 +1565,24 @@ Sonnet.
   phrase casse au prochain merge de `main` dans une branche.
 - `unitsWritten` (`atelier/listing.ts`) : `5[km]` → `5 km`, réutilisable.
 - Écart V216 inscrit (`.résoudre 2+2` → phrase de lecture trompeuse).
+
+### Tableau de valeurs — validé (David, 2026-12-05, « je te suis ») et écriture (branche `feat/calculatrice-tableau`)
+
+- **Validé** : Q-TV-1 (a) onglets « Courbe » / « Tableau » ; Q-TV-2 (a) une colonne par fonction
+  visible. Les 6 écarts de choix de K11a sont gardés tels quels.
+- **Logique** `tableau.ts` (`runTable`) : `.tabulate f de A à B pas S` au registre par fonction
+  visible, contexte de « Sur la courbe » (`questionContext`, exportée de `fonctions.ts` avec
+  `readParameter` et `TRIGONOMETRY_LATEX`). Une borne seule tapée : l'autre vient du registre
+  (`.tabulate f` sans bornes). Une case en DEG avec sin / cos passe par `readParameter`, les
+  autres vont telles quelles au registre (refus mot pour mot : « « a » n’a pas de valeur. »).
+- **Écart trouvé à l'écriture** : le registre laisse une fraction sans approchée (`1/3`, Q-C8c-1 de
+  `registre-reference`). Habillage ici, comme K11a : division posée (`fractionDecimal`, exportée
+  de `statistiques.ts`) → `= −0,2` si elle tombe juste, sinon `≈ −0,3333` (4 décimales, comme
+  les approchées du registre).
+- **Écran** `FonctionsApp.svelte` : onglets, cases Début / Fin / Pas (saisie et clavier de la
+  calculatrice), tableau à colonnes égales (`table-fixed`), en-tête collant, image touchée →
+  barre de copie exacte / approchée dans une question.
+- **Tests** : `tableau.test.ts` (18, rouges avant le module), `fonctions.svelte.test.ts` (+4).
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree) :
+  f = 1/x et g = x², tableau de −5 à 5, pas 1/2, refus « plus de 10 000 lignes ». Seul 404 : le
+  son `plonk.wav` de MathLive, sans rapport.
