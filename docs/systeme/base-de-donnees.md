@@ -680,7 +680,8 @@ Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode
 ### Dictionnaire (mots mathématiques)
 
 Les mots mathématiques et leurs définitions par niveau (ADR 0022) : `dictionary_entries`, et
-`dictionary_entry_versions` pour l'historique des modifications de l'admin. Code : `src/lib/dictionary/`,
+`dictionary_entry_versions` pour l'historique des modifications du prof (`is_teacher()`, l'admin
+jusqu'à l'écart D43, migration `20261205155549`). Code : `src/lib/dictionary/`,
 chargement serveur `src/lib/server/dictionary/load.ts` ; affichage : glossaire public et mots
 cliquables (`src/lib/dictionary/`). Chaque entrée a une adresse fixe `slug` (`/glossaire/<slug>`),
 posée à la création et figée par le trigger `dictionary_entries_slug` (droits de l'appelant) :

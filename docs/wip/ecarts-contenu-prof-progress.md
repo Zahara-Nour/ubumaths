@@ -1,26 +1,23 @@
 ---
 title: Lot d'écarts contenu-prof — journal
 date: 2026-12-05
-status: D41 mergé (#3686), D43 à faire
+status: D41 mergé (#3686), D43 en PR
 ---
 
 # Lot `contenu-prof` (D41, D43)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3686._
+_Mis à jour le 2026-12-05, D43 en PR._
 
-- **État** : D41 mergé (#3686, sans migration ; livré au prochain `deploy:prod`). D43 pas commencé.
-- **Prochaine action** : D43, worktree neuf depuis `origin/main`
-  (`git worktree add -b fix/ecarts-contenu-prof-d43 ../ubumaths-wt-ecarts-contenu-prof-d43 origin/main`) :
-  migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()` →
-  `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
-  tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
-  `docs/systeme/dictionnaire.md`, ADR 0022 amendé. Phase 0 déjà validée ; poser à David la question
-  d'accès avant le SQL (« qui pourra lire quoi… »), sauf si déjà tranchée dans ce journal (greper).
-- **En attente de David** : rien.
+- **État** : D41 mergé (#3686). D43 fait sur `fix/ecarts-contenu-prof-d43` (migration
+  `20261205155549_dictionnaire_au_prof`, page et API sous l'espace prof) ; PR ouverte, CI en cours.
+- **Prochaine action** : PR mergée → `db:migrate` depuis la branche mergée (migration additive :
+  4 conditions réunies, cf. § D43), puis « Reprendre ici » et clôture du lot (versement).
+- **En attente de David** : rien. Entre `db:migrate` et le prochain `deploy:prod`, ni l'admin ni le
+  prof n'éditent le dictionnaire en prod (ancienne page admin refusée par la RLS, nouvelle pas livrée).
 - **Pièges en cours** : une seule personne a le rôle prof (l'« autre auteur » des tests est l'admin).
-- **Worktree / branche** : aucun (celui de D41 retiré).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-contenu-prof-d43` · `fix/ecarts-contenu-prof-d43`.
 
 ## Constats (2026-12-05)
 
@@ -106,3 +103,31 @@ jamais envoyé au navigateur). Il recoupe 1 et 2 ci-dessus ; en plus :
 - 9 : test de route, `requireRole` qui lève 403 → rien lu ni écrit, appelé avec `'teacher'`
   (égalité stricte du rôle : l'admin est refusé).
 - Tests d'intégration neufs : retrait refusé (8), réparation sans principale, ajout sans principale.
+
+## D43 (2026-12-05)
+
+- Question d'accès : déjà tranchée (§ Décisions, D43). Mesure prod (MCP lecture seule) : 675 entrées,
+  66 versions, toutes sans auteur (migrations) ; 0 masquée ; policies en prod = les 5 attendues.
+- Migration `20261205155549_dictionnaire_au_prof.sql` : 4 policies `is_admin()` → `is_teacher()`
+  (renommées « Teacher can … »), garde du trigger `dictionary_entries_keep_version` idem ; rollback
+  en commentaire ; aucune donnée touchée.
+- Code : `server/dictionary/admin.ts` → `editor.ts` (`loadEditorDictionary`) ; routes
+  `api/teacher/dictionnaire/**` (`requireRole(locals, 'teacher')` + `locals.supabase`) ; page
+  `dashboard/teacher/contenu/dictionnaire` (onglet de « Mes contenus ») ; lien du menu admin retiré ;
+  `isDictionaryEditor` (prof) remplace `isDictionaryAdmin` ; historique : auteur inconnu → « un auteur ».
+  `admin-draft.ts` / `AdminDictionaryRow` gardent leur nom (renommage cosmétique laissé).
+- Tests : intégration **rouges sans la migration (16)**, verts avec (57, dont `dictionnaire-lecture`
+  et la garde SECURITY DEFINER, qui accepte maintenant `is_teacher()`) ; route (vraie `requireRole`,
+  le prof élevé écrit avec SON client) ; nav ; `?frais` réservé au prof ; e2e `base-locale-paquet9`
+  (dictionnaire vu par le prof).
+- Écran (Playwright, base locale) : prof → masquer, réafficher, historique ; admin → ancienne page
+  404, page du prof 403, API 403.
+- Docs : `dictionnaire.md`, `exercices.md`, `base-de-donnees.md`, `tableaux-de-bord-et-navigation.md`,
+  `comptes-classes-ecoles.md`, `CONTEXT.md`, ADR 0022 amendé (titre, index).
+- Revue `code-reviewer` : aucun bloquant ; doc corrigée (CONTEXT, titre ADR, index).
+- `security-auditor` (Opus) : aucun bloquant ; personne d'autre ne gagne d'accès (policies prod
+  relues, `is_teacher()` exacte, rôle prof non auto-attribuable), `loadVersions` sans fuite, Zod et
+  CSRF en place. Corrigé : rollback de la fonction écrit en entier. Noté : le contenu rendu aux
+  élèves est maintenant écrit par le prof (contraintes image / « Voir aussi » toujours actives).
+- Conditions de `db:migrate` : (1) accès tranché, (2) rouge sans migration prouvé, (3) audit sans
+  bloquant, (4) additive + rollback → réunies.

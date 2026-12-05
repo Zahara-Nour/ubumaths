@@ -1,7 +1,6 @@
 /**
  * Page du dictionnaire, dans « Mes contenus » du prof (ADR 0022, comportements 5 à 9 ;
- * écart D43) : toutes les
- * entrées, masquées comprises. Les enregistrements passent par
+ * écart D43) : toutes les entrées, masquées comprises. Les enregistrements passent par
  * `/api/teacher/dictionnaire`, qui vérifie les règles de cohérence.
  */
 

@@ -1,4 +1,4 @@
-# 0022 — Le dictionnaire vit en base, l'admin le modifie
+# 0022 — Le dictionnaire vit en base, le prof le modifie (l'admin jusqu'au 2026-12-05)
 
 - **Statut** : acceptée — **amendée le 2026-12-05** (écart D43) : le prof modifie, plus l'admin
 - **Date** : 2026-10-10 · **Décidée par** : David

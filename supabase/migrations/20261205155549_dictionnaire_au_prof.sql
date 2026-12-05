@@ -35,8 +35,26 @@
 --   drop policy "Teacher can read dictionary history" on public.dictionary_entry_versions;
 --   create policy "Admins can read dictionary history" on public.dictionary_entry_versions
 --     for select to authenticated using ((select public.is_admin()));
---   -- et la fonction ci-dessous avec « not public.is_admin() » dans la garde
---   -- (corps de 20261015090000_dictionnaire_historique_par_trigger.sql).
+--   create or replace function public.dictionary_entries_keep_version()
+--   returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+--   begin
+--     if coalesce(auth.role(), '') in ('anon', 'authenticated') and not public.is_admin() then
+--       raise exception 'Écriture refusée : droits insuffisants.' using errcode = 'insufficient_privilege';
+--     end if;
+--     if tg_op = 'UPDATE' then
+--       insert into public.dictionary_entry_versions (entry_id, entry, saved_by)
+--       values (old.id, to_jsonb(old), auth.uid());
+--       new.created_at := old.created_at;
+--     else
+--       new.created_at := now();
+--     end if;
+--     new.updated_at := now();
+--     new.updated_by := auth.uid();
+--     return new;
+--   end;
+--   $$;
+--   alter function public.dictionary_entries_keep_version() owner to postgres;
+--   revoke execute on function public.dictionary_entries_keep_version() from public, anon, authenticated;
 -- ============================================================================
 
 -- 1. Trigger d'historique : garde d'appelant prof
