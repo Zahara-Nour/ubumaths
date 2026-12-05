@@ -107,4 +107,103 @@ describe('Fonctions', () => {
 		expect(container.textContent).toContain('La fenêtre a changé : relance l’outil.');
 		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(0);
 	});
+
+	describe('Tableau de valeurs (Q-TV-1 (a), Q-TV-2 (a))', () => {
+		const LINES = ['f\\left(x\\right)=\\frac{1}{x}', 'g\\left(x\\right)=x^2'];
+
+		function headers(container: HTMLElement): number {
+			return container.querySelectorAll('.calculatrice-tableau thead th').length;
+		}
+
+		it('l’onglet « Tableau » : une colonne par fonction visible, de −5 à 5', async () => {
+			const { container } = await mount('college', LINES);
+			expect(container.querySelector('.calculatrice-tableau')).toBeNull();
+			await userEvent.click(button(container, 'Tableau'));
+			expect(container.querySelector('.calculatrice-courbe')).toBeNull();
+			expect(headers(container)).toBe(3);
+			expect(container.querySelectorAll('.calculatrice-tableau tbody tr')).toHaveLength(11);
+			// TV-L1 : f en 0, pas de valeur
+			expect(container.querySelector('.calculatrice-tableau tbody')?.textContent).toContain(
+				'pas de valeur'
+			);
+
+			await userEvent.click(
+				container.querySelector('[aria-label="Cacher la courbe de f"]') as HTMLElement
+			);
+			expect(headers(container)).toBe(2);
+			await userEvent.click(
+				container.querySelector('[aria-label="Cacher la courbe de g"]') as HTMLElement
+			);
+			expect(container.textContent).toContain('Ouvre l’œil d’une fonction pour la tabuler.');
+		});
+
+		it('TV-N3 : une image touchée se copie, exacte ou approchée', async () => {
+			const oncopy = vi.fn();
+			const { container } = await mount('lycee', LINES, oncopy);
+			await userEvent.click(button(container, 'Tableau'));
+			// 3e ligne : x = −3, f(−3) = −1/3
+			const cell = container.querySelector('[aria-label^="f de moins 3 :"]') as HTMLElement;
+			expect(cell).not.toBeNull();
+			await userEvent.click(cell);
+			await userEvent.click(
+				container.querySelector(
+					'[aria-label="Copier la valeur exacte dans la réponse"]'
+				) as HTMLElement
+			);
+			expect(oncopy).toHaveBeenCalledWith('-\\dfrac{1}{3}');
+			await userEvent.click(
+				container.querySelector(
+					'[aria-label="Copier la valeur approchée dans la réponse"]'
+				) as HTMLElement
+			);
+			expect(oncopy).toHaveBeenCalledWith('-0{,}3333');
+		});
+
+		it('hors d’une question, les cases ne sont pas des boutons', async () => {
+			const { container } = await mount('lycee', LINES);
+			await userEvent.click(button(container, 'Tableau'));
+			expect(container.querySelector('.calculatrice-tableau tbody button')).toBeNull();
+		});
+
+		it('une image choisie suit sa fonction : cacher f ne copie pas une autre case', async () => {
+			const { container } = await mount('lycee', LINES, vi.fn());
+			await userEvent.click(button(container, 'Tableau'));
+			await userEvent.click(
+				container.querySelector('[aria-label^="f de moins 3 :"]') as HTMLElement
+			);
+			expect(
+				container.querySelector('[aria-label="Copier la valeur exacte dans la réponse"]')
+			).not.toBeNull();
+			await userEvent.click(
+				container.querySelector('[aria-label="Cacher la courbe de f"]') as HTMLElement
+			);
+			expect(container.querySelector('[aria-label^="Copier"]')).toBeNull();
+		});
+
+		it('un refus se dit au-dessus, le tableau d’avant reste (TV-L3)', async () => {
+			const { container } = await mount('lycee', LINES);
+			await userEvent.click(button(container, 'Tableau'));
+			await userEvent.click(container.querySelector('[aria-label^="Début"]') as HTMLElement);
+			await vi.waitFor(() =>
+				expect(document.activeElement?.tagName.toLowerCase()).toBe('math-field')
+			);
+			await userEvent.keyboard('8');
+			await userEvent.keyboard('{Enter}');
+			await vi.waitFor(() =>
+				expect(container.textContent).toContain('La fin doit être après le début.')
+			);
+			expect(container.querySelectorAll('.calculatrice-tableau tbody tr')).toHaveLength(11);
+			// « Par défaut » rend la borne du registre
+			await userEvent.click(container.querySelector('[aria-label^="Début"]') as HTMLElement);
+			await userEvent.click(button(container, 'Par défaut'));
+			expect(container.textContent).not.toContain('La fin doit être après le début.');
+		});
+
+		it('une case de borne ouvre la saisie', async () => {
+			const { container } = await mount('lycee', LINES);
+			await userEvent.click(button(container, 'Tableau'));
+			await userEvent.click(container.querySelector('[aria-label^="Pas"]') as HTMLElement);
+			expect(container.querySelector('.calculatrice-saisie')?.textContent).toContain('Pas =');
+		});
+	});
 });

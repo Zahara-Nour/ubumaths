@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -245,6 +245,24 @@ lycée de la calculatrice : refusées (décision 13).
   tangente et aire par le grapheur (`tangentAt`, `integral` de la fonction).
 - **Copie** (Q-K8-5) : dans une question, chaque ligne propose exacte / approchée (l'extremum :
   sa valeur ; l'intersection : le couple).
+- **Tableau de valeurs** (collège et lycée ; phase 0 « Tableau de valeurs », Q-TV-1 (a) et
+  Q-TV-2 (a)) : deux onglets, « Courbe » et « Tableau ». `tableau.ts` (`runTable`) pose
+  `.tabulate f de A à B pas S` au registre, une fois par fonction dont l'œil est ouvert (une
+  colonne chacune, toutes aux bornes de la première), avec le contexte de « Sur la courbe »
+  (`questionContext`, radians sur les corps convertis : en DEG, sin 30 = 1/2). Cases Début / Fin /
+  Pas tapées dans la saisie ; vides = bornes du registre (−5, 5, pas 1, ou l'intervalle fermé de
+  f) ; une borne seule tapée prend l'autre au registre. Chaque image : l'exacte (`latex` de la
+  case), puis l'approchée du registre (4 décimales) ; une fraction, que le registre laisse sans
+  arrondi (Q-C8c-1), reçoit son écriture décimale par division posée (`= −0,2`) ou arrondie à
+  4 décimales (`≈ −0,3333`) ; en DEG, une exacte qui garde un sinus ne se montre qu'en approchée
+  (Q8). Sans valeur : « — » et la raison du registre ; pas qui ne tombe pas juste : la note du
+  registre ; refus (200 lignes, pas nul, fin avant le début, lettre sans valeur) : la phrase du
+  registre, au-dessus du dernier tableau sans refus, qui reste affiché. Une case ne porte qu'un
+  nombre (« Fin : écris un seul nombre. » pour `1 pas 2`) ; « Par défaut » rend la borne du
+  registre (une case vide ne se valide pas). Approchée trop petite pour 4 décimales : notation
+  scientifique. L'image choisie pour la copie est retenue par fonction et abscisse. Coût : celui
+  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x`. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
+  colonne f′ (décision 15). Le tableau des termes d'une suite attend Suites (K10).
 
 ## Statistiques à une variable (K11a)
 
