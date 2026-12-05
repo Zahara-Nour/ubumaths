@@ -8,14 +8,19 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture (aucune PR encore)._
+_Mis à jour le 2026-12-05, PR 1 (L141 + L142) en préparation._
 
-- **État** : les six écarts vérifiés dans le code, tous encore vrais. L141 et L142 en cours (sans
-  question : comportement de L43 déjà suivi par David ; échappement comme les autres courriels).
-- **Prochaine action** : PR 1 = L141 + L142 ; puis E98, V140, L143 selon les réponses de David.
-- **En attente de David** : phase 0 de V140 et E98 ; question d'accès de L143 ; décision de T35
-  (purge à 5 ans ou politique ajustée).
-- **Pièges en cours** : aucun.
+- **État** : L141 et L142 corrigés et commités sur la branche (tests rouges sur l'ancien code,
+  verts ; preuve L141 verte ; typecheck 0 ; cliquet tenu ; garde de doc verte). Revue
+  `code-reviewer` en cours.
+- **Prochaine action** : PR 1 (L141 + L142), puis PR 2 selon les réponses de David.
+- **En attente de David** (questions posées le 2026-12-05) : phase 0 de V140 (clavier rendu à la
+  carte VIP) et de E98 (balise `strict-origin` à la place de `no-referrer`) ; question d'accès de
+  L143 (le prof qui examine un signalement ouvre les pièces jointes du message signalé, seul ou
+  avec le contexte) ; T35 (écrire la purge des comptes inactifs depuis 5 ans, ou ajuster la
+  politique).
+- **Pièges en cours** : la preuve de L141 est une recherche de texte : ne pas écrire
+  `this.BUDDY_TTL) {` dans le cache élève.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-divers`, `fix/ecarts-divers`.
 
 ## Vérification des écarts (2026-12-05)
@@ -40,3 +45,9 @@ _Mis à jour le 2026-12-05, à l'ouverture (aucune PR encore)._
   politique §7 promet « profil supprimé après 5 ans sans activité, données pédagogiques avec ».
 
 ## Historique
+
+- 2026-12-05 : journal ouvert, six écarts vérifiés. L142 : `escapeHtml` sur le prénom du HTML.
+  L141 : relecture à l'échéance étendue au Palotin (lecture `GET /api/student/buddy` déplacée dans
+  `src/lib/utils/student-buddy-fetch.ts`) et au cache prof (élèves, récompenses, avertissements,
+  classes par `GET /api/teacher/classes`) ; quatre tests du cache prof qui assertaient la
+  disparition à l'échéance réécrits.
