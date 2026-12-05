@@ -1,19 +1,21 @@
 ---
 title: Lot d'écarts mathast-accolades (E100, V209) — journal
 date: 2026-12-05
-status: phase 0 posée, en attente de David
+status: phase 0 validée, E100 corrigé, PR à ouvrir
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant la première PR._
+_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
 
-- **État** : causes trouvées pour E100 et V209, phase 0 posée à David (ci-dessous) ; rien de codé.
-- **Prochaine action** : selon la réponse, test rouge E100 (déjà dans `tests/ecarts/mathast.test.ts`)
-  → correctif dans `src/lib/mathAST/cli/core/input-detector.ts` → test ordinaire à côté.
-- **En attente de David** : Q1 (E100) et Q2 (V209).
-- **Pièges en cours** : `3{x^{-1}}/(x-2)` porte `^{`, marque du LaTeX qui l'emporte aujourd'hui ;
-  la nouvelle règle doit passer AVANT les marques LaTeX, comme `sin(`.
+- **État** : phase 0 validée par David (« je te suis », Q1 et Q2). E100 corrigé
+  (`BRACE_AFTER_OPERAND` dans `cli/core/input-detector.ts`, test
+  `cli/__tests__/input-detector-accolades.test.ts`, preuve retirée de `tests/ecarts/`) ; #1333 vert
+  à l'écran (`test:verifs`, ordi-chrome). V209 : à clore au registre, non visible, sans code.
+- **Prochaine action** : appliquer la revue Opus (ci-dessous) → PR → merge → registre (E100 barré avec la PR, V209 clos) →
+  « fait » dans `ecarts-lots.md` → journal archivé.
+- **En attente de David** : rien.
+- **Pièges en cours** : la virgule décimale LaTeX `0{,}5` est exclue de la règle (rouge sans).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-accolades`, `fix/ecarts-mathast-accolades`.
 
 ## Constats (2026-12-05)
@@ -47,3 +49,22 @@ _Mis à jour le 2026-12-05, avant la première PR._
   2(x+1)/3 au lieu d'une erreur.
 - **Q2 (V209)** : aucun élève ne voit ce texte (lieux ci-dessus) → le clore au registre comme non
   visible, sans code ?
+
+**Réponse de David (2026-12-05)** : « je te suis » — Q1 et Q2 acceptées.
+
+## Correction (2026-12-05)
+
+- Règle `BRACE_AFTER_OPERAND` : `(?<!\\[a-zA-Z]*)[\p{L}\p{N})]\{(?!,\})`, testée avant les marques
+  LaTeX. Premier essai sans `(?!,\})` : `virgule-decimale.test.ts` rouge (`0{,}5x+3=1`).
+- Suites `mathAST/cli`, `atelier`, `grapheur`, `calculator` : 12 209 verts. Preuves de
+  `tests/ecarts/mathast.test.ts` : 24 rouges au lieu de 25 (E100 retiré), aucune autre ne change.
+- Doc : `docs/systeme/mathast/README.md`, paragraphe du portier.
+
+## Revue Opus (2026-12-05) — à appliquer
+
+- **Important** : `\frac 1{2}`, `\dfrac 1{x}` (espace après la commande) partent au parseur maison
+  et cassent. Regard arrière → `(?<!\\[a-zA-Z]+\s*)` ; ajouter `\frac 1{2}` aux cas « reste du
+  LaTeX ».
+- **Mineur** : le test des cas maison vérifie seulement « sans erreur » ; asserter aussi la lecture
+  (3x²/(x³ − 2) en x = 2 vaut 2, ou `toCustom` du lu).
+- Au merge : barrer E100 au registre (sa preuve `tests/ecarts/… › E100` n'existe plus).
