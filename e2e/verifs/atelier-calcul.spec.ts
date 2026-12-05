@@ -564,7 +564,7 @@ test('#1333 — grapheur : aire sous une courbe avec un pôle dans l’intervall
 	await expect(pole.getByRole('spinbutton', { name: /borne inférieure/ })).toHaveValue('-5');
 	await expect(pole).toContainText('aire = —');
 	// E2 : la carte dit pourquoi (le pôle), comme la console
-	// Rouge depuis C10b-3 (#3648) : la ligne posée au registre est illisible (E100, 2026-12-05)
+	// La ligne posée au registre (`3{x^2}/(x^3-2)`) se lit en notation maison (E100, 2026-12-05)
 	await expect(pole).toContainText('singularité en x ≈ 1,26');
 	// Témoin : sans pôle, la même fenêtre donne l'aire
 	const witness = await areaOf('g');

@@ -468,6 +468,12 @@ reconnaît ces unités comme de la syntaxe maison, et depuis le 2026-11-03 tout 
 `\cdot` et refuse le symbole Unicode (MathLive ne l'écrit jamais). Tests :
 `parser/custom/__tests__/multiplication-symbols.test.ts`, `cli/__tests__/input-detector-units.test.ts`.
 
+Accolade collée (E100, 2026-12-05) : un nombre, une lettre ou `)` collé à `{` (`3{x^2}/(x^3-2)`,
+l'écriture de `toCustom` pour 3 × x²/(x³ − 2), que la vue Graphe pose au registre) désigne aussi la
+syntaxe maison, même avec `^{` ailleurs : le parseur LaTeX refuse ce collage (« « { » inattendu
+ici »). Derrière une commande (`\frac{`, `\sqrt{`) et pour la virgule décimale `0{,}5`, rien ne
+change (`cli/__tests__/input-detector-accolades.test.ts`).
+
 Exposants (2026-10-20, chantier lecture-grandeurs, `parser/exponent-rules.ts`). Le parseur maison lit
 un signe suivi d'UN nombre ou d'UNE lettre comme l'exposant : `10^-3` = `10^{-3}`, `10^+3` = `10^{+3}`,
 `10^-3+4` = `10^{-3}+4`, `10^-3[m]` = `10^{-3}[m]`. Avant, il exigeait les accolades (« Negative exponent
