@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant la première PR._
+_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
 
-- **État** : V215 vérifié dans le code, bug réel ; phase 0 posée à David, en attente.
-- **Prochaine action** : selon la réponse, test rouge puis correctif dans `src/routes/(protected)/messages/+layout.svelte`.
-- **En attente de David** : réponse à la phase 0 (ci-dessous).
+- **État** : V215 corrigé sur la branche (phase 0 validée par David), tests verts, vu à l'écran.
+- **Prochaine action** : PR, CI, merge, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-messagerie-3` · `fix/ecarts-messagerie-3`.
 
@@ -23,3 +23,13 @@ _Mis à jour le 2026-12-05, avant la première PR._
 - Phase 0 : arrivée sur la messagerie → le compteur montre tout de suite le nombre de messages
   non lus (3 en base → 3) ; idem pour la pastille du menu sur téléphone, qui suit aussi les
   changements (ouvrir un message la fait baisser).
+
+### 2026-12-05 — correctif
+
+- Phase 0 validée par David (« je valide »), pastille mobile comprise.
+- `messages/+layout.svelte` : `onMount` → `privateMessages.loadUnreadCount()` ; `mobileNavItems`
+  en `$derived`. Test `messages/__tests__/layout-compteur-non-lus.svelte.test.ts`, rouge avant
+  chacune des deux corrections.
+- Vu à l'écran (`pnpm voir /messages/inbox --compte eleve --ordi`) : « Messages non lus : 2 » à
+  l'arrivée, pour 2 messages non lus. Le menu mobile (tiroir à ouvrir) n'est vu que par le test
+  dans Chromium : `pnpm voir` ne clique pas.
