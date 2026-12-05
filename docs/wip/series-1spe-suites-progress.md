@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-05, inventaire fait._
 
 - **État** : découpage validé (36 séries) ; cartes de `cours-suites` réparties, 4 retouches validées ; inventaire
   fait (§ « Inventaire ») · **Prochaine action** : composition, page à cocher par série (validation 2) ·
-  **En attente de David** : niveaux 1re gén. / 1re techno acceptés ou non (§ « Inventaire », question) · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
+  **En attente de David** : Démonstrations, 3 questions par modèle ou 6 modèles à écrire (§ « Démonstrations ») · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
   publiées avec le lot des modèles manquants de ce chantier (le chantier `cours-suites` s'y fond) · les cartes
   de cours (non évaluables) ne vont pas dans les Bilans (Contrôle blanc) · **Worktree / branche** : aucun.
 
@@ -171,3 +171,14 @@ probables de B10, C17, C18) ; **2de** `e12e58cb` `d98aa53a` trouver le coefficie
 
 **Bilan** : Applications, Problèmes et Algorithmes des Généralités sont couverts. À écrire, environ **60 modèles** :
 ~21 Cours, 19 Méthodes, 12 Applications (limite, sommes, seuil), 6 Démonstrations, 3 Algorithmes (seuil), 1 Problème.
+
+David (2026-12-05) : « je valide tout » → `niveauxAcceptes` : **1_GEN** pour `7314d829` et `1a82af47` (seuil) ;
+1re techno et 2de non.
+
+## Démonstrations : 2 modèles par partie (question à David, 2026-12-05)
+
+Chaque partie n'a que 2 démonstrations au BO, donc 2 modèles publiés (`a81c4c9f`, `5fbb9a04` ; `acaeb02a`,
+`b554a47f`), et chacun a **4 variations** (étapes à compléter, étapes à ranger). Le tirage d'une série répartit
+les variations à parts égales sans répéter une question (`src/lib/questions/series-draw.ts`). Recommandation :
+`quantity: 3` sur chaque modèle → 6 questions, 3 variations différentes de chaque démonstration, **aucun modèle à
+écrire** (au lieu de 6). Écart au gabarit du skill (`quantity: 1`), d'où la question.
