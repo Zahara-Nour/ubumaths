@@ -39,7 +39,11 @@ connues. Les **évaluations** gardent leur fenêtre de 5 semaines (Q14).
 
 Tout se compte depuis la rentrée **et depuis l'arrivée de l'élève** dans une classe au carnet
 (Q43 ; la plus ancienne de ses adhésions actives, `class_members.joined_at`) : ni semaine, ni
-évaluation échue d'avant son arrivée. Une évaluation sans échéance non faite reste tant
+évaluation échue d'avant son arrivée. **Un changement de classe ne remet rien à zéro** (D39,
+migration `20261205145217`) : pour la régularité et l'alerte d'inactivité, une adhésion
+archivée quittée depuis la rentrée (`left_at`) compte aussi ; le parent garde les cases depuis
+la rentrée. Les évaluations restent celles des classes actuelles, depuis l'arrivée dans
+celles-ci (une évaluation de la nouvelle classe échue avant l'arrivée n'alerte pas). Une évaluation sans échéance non faite reste tant
 qu'elle n'est pas faite, si elle date de l'année scolaire en cours (créée au plus tôt un mois
 avant la rentrée : préparation d'été ; Q27).
 
@@ -155,47 +159,52 @@ seulement). Module `src/lib/server/carnet/courriels.ts` (`runCarnetDaily`), dans
    et par exception en cours (évaluation non faite dans les 7 jours après l'échéance, une par
    évaluation, si l'échéance suit l'arrivée de l'élève ; plus ancienne révision en retard depuis plus de N jours ; aucun jour actif sur
    les N derniers jours de classe hors vacances, depuis la rentrée et l'arrivée de l'élève ; année scolaire inconnue →
-   pas d'inactivité) et ferme ceux qui ont disparu ; `carnet_exception_plan` rend un courriel
-   par adresse qui a des épisodes non signalés, si aucun courriel d'exception ou trimestriel
-   n'est parti vers elle depuis 6 j 12 h (Q19, Q33) ; pendant les vacances, seules les
-   évaluations non faites partent. Épisode marqué signalé après l'envoi ; en échec, nouvel
+   pas d'inactivité) et ferme ceux qui ont disparu ; `carnet_exception_plan` rend une ligne
+   par adresse et par élève qui a des épisodes non signalés, si aucun courriel d'exception ou
+   trimestriel n'est parti vers elle depuis 6 j 12 h (Q19, Q33) ; pendant les vacances, seules
+   les évaluations non faites partent. **Un courriel par adresse** (D38, `groupByEmail`, casse
+   ignorée) : un parent inscrit pour deux enfants reçoit le même jour un seul courriel, une
+   partie par enfant ; deux adresses ne sont jamais regroupées. Épisode marqué signalé après l'envoi ; en échec, nouvel
    essai le lendemain (E6).
 4. **Trimestriel** (E4, Q34), lu **après** l'envoi des exceptions : `carnet_quarterly_plan`,
    trimestre fini depuis 30 jours au plus (`academic_periods`), hors vacances, sous le
    plafond ; « a travaillé régulièrement » (un jour actif dans 2 semaines de classe sur 3) et
-   « révisions à jour », sans aucun nombre ; rien de vrai → rien ne part.
+   « révisions à jour », sans aucun nombre ; rien de vrai → rien ne part. Même regroupement
+   par adresse que les exceptions (D38).
 
 Au plus 150 courriels par passage (la moitié du quota Brevo), le reste le lendemain ; seuls les
-courriels tentés comptent. Deux passages ne tournent jamais ensemble : un passage `running` de
+courriels tentés comptent (un courriel de deux enfants compte pour un). Deux passages ne tournent jamais ensemble : un passage `running` de
 moins de 30 min dans `background_job_runs` fait répondre 409 au suivant (cron et bouton de
 l'admin). Courriels :
 `getCarnetExceptionEmail*`, `getCarnetQuarterlyEmail*` (`src/lib/email-templates/carnet.ts`),
-une phrase par motif, jamais plus que le carnet.
+une phrase par motif, jamais plus que le carnet. Ils prennent la liste des enfants du
+courriel : un seul enfant, le courriel d'avant D38 mot pour mot ; plusieurs, l'objet nomme
+chacun (« Léa et Tom ») et chaque partie a son bouton et son « Ne plus recevoir ».
 
-**Jeton d'un courriel** (Q38) : chaque courriel d'exception ou trimestriel porte son propre
-jeton, haché dans `parent_notifications.access_token_hash` (ligne écrite « sent » avant
-l'envoi, repassée « failed » si Brevo refuse : un courriel parti compte toujours dans le plafond,
+**Jeton d'un courriel** (Q38) : chaque enfant d'un courriel d'exception ou trimestriel a sa
+ligne et son propre jeton, haché dans `parent_notifications.access_token_hash` (lignes écrites
+« sent » avant l'envoi, toutes repassées « failed » si Brevo refuse : un courriel parti compte toujours dans le plafond,
 même si le passage est coupé). `carnet_contact_by_token` accepte le lien du parent ou ce
 jeton, tant que le lien qui était actif au moment de l'envoi vit : un lien neuf (retrait puis
 ressaisie, rentrée, lien perdu) ne ranime pas les anciens courriels. Le courriel mène au carnet
 et à son bas (`#courriels`, bouton « Ne plus recevoir ») ; en-tête `List-Unsubscribe` vers ce
-même lien. Pas de `List-Unsubscribe-Post` : SvelteKit refuse, avant tout hook, un POST de
+même lien (un lien par enfant, dans l'ordre du courriel). Pas de `List-Unsubscribe-Post` : SvelteKit refuse, avant tout hook, un POST de
 formulaire sans `Origin` de notre site (Q39).
 
 ### Limites connues
 
 - Le plafond d'un courriel par semaine vaut par adresse **et par élève** : un parent de deux
-  élèves peut recevoir deux courriels le même jour ; un lien et un courriel d'exception peuvent
-  partir le même jour (Q33 : les liens ne comptent pas).
+  élèves dont les alertes tombent à deux jours différents reçoit deux courriels (le même jour,
+  un seul : D38) ; un lien et un courriel d'exception peuvent partir le même jour (Q33 : les
+  liens ne comptent pas).
 - Épisodes non marqués après un envoi réussi (erreur de base) : ils repartent une semaine plus
   tard. Le passage quotidien finit alors en erreur, que le cron journalise (L80) ; les courriels
   suivants partent quand même.
 - Arrêter puis reprendre les courriels resignale une exception encore en cours (voulu : le
   parent qui reprend veut l'état présent).
-- Un élève qui change de classe en cours d'année, ou retiré puis remis dans sa classe (un
-  retrait efface l'adhésion) : tout repart de sa nouvelle arrivée. Le parent ne voit plus les
-  semaines ni les évaluations échues d'avant ; l'alerte d'inactivité attend N jours (jamais de
-  fausse alarme).
+- Une adhésion archivée sans date de départ (`left_at` nul, archivée avant
+  `20260915160000`) ne compte pas : pour cet élève, le carnet repart de l'arrivée dans sa
+  classe actuelle.
 - L'effacement des 90 jours efface aussi les adresses « Je ne suis pas le parent » et retirées :
   leur empreinte ne bloque plus une ressaisie.
 - Le journal des courriels (`parent_notifications`) est effacé au bout d'**un an** (Q42) : l'élève,

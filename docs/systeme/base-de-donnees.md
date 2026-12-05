@@ -416,7 +416,9 @@ carnet si elle date de l'année en cours (Q27). Migration `20261117113154` : `ca
 `carnet_current_exceptions` comptent depuis l'**arrivée** de l'élève dans une classe au carnet
 (`class_members.joined_at`, Q43), pas seulement depuis la rentrée. Migration `20261117222600` :
 la régularité de `carnet_payload` court depuis la semaine de la rentrée (53 semaines au plus ; 5
-sans année scolaire connue), les évaluations restent sur 5 semaines. Migration `20261117134539` :
+sans année scolaire connue), les évaluations restent sur 5 semaines. Migration `20261205145217`
+(D39) : pour la régularité et l'inactivité, une adhésion archivée quittée depuis la rentrée
+(`class_members.left_at`) compte dans l'arrivée : un changement de classe ne remet rien à zéro. Migration `20261117134539` :
 `carnet_erase_old_notifications` (cron, `service_role` seul) efface les lignes de
 `parent_notifications` de plus d'un an (Q42).
 
@@ -736,7 +738,9 @@ Deux systèmes distincts, à ne pas confondre :
   aux participants (policies sur `realtime.messages`, [realtime.md](realtime.md)).
 - **Messagerie** (style courriel) : `private_messages` → `message_inbox` (un destinataire, un dossier
   `user_folders`), `message_drafts`, `message_attachments_v2`.
-- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`.
+- `notifications` (+ `notification_reads`), `moderation_logs`, `user_restrictions`. Le professeur
+  insère une notification pour ses classes ou pour tout compte élève, hors-classe compris
+  (`20261205144955`, D37).
 
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des

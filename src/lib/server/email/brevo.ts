@@ -367,14 +367,15 @@ export async function sendCarnetLinkEmail(
  * hook, un POST de formulaire sans en-tête `Origin` de notre site (le clic
  * « un seul geste » des messageries).
  */
-function carnetUnsubscribeHeaders(stopLink: string): Record<string, string> {
-	return { 'List-Unsubscribe': `<${stopLink}>` };
+/** Un lien par enfant du courriel (D38) : la liste de l'en-tête en admet plusieurs (RFC 2369). */
+function carnetUnsubscribeHeaders(stopLinks: string[]): Record<string, string> {
+	return { 'List-Unsubscribe': stopLinks.map((link) => `<${link}>`).join(', ') };
 }
 
-/** Carnet de liaison : courriel d'exception, vers une adresse confirmée (E1, E5, Q38). */
+/** Carnet de liaison : courriel d'exception, vers une adresse confirmée (E1, E5, Q38), un ou plusieurs enfants (D38). */
 export async function sendCarnetExceptionEmail(
 	toEmail: string,
-	data: CarnetExceptionEmailData
+	children: CarnetExceptionEmailData[]
 ): Promise<EmailSendResult> {
 	const {
 		getCarnetExceptionSubject,
@@ -385,18 +386,18 @@ export async function sendCarnetExceptionEmail(
 
 	return sendEmail(
 		toEmail,
-		getCarnetExceptionSubject(data),
-		getCarnetExceptionEmailHtml(data),
-		getCarnetExceptionEmailText(data),
+		getCarnetExceptionSubject(children),
+		getCarnetExceptionEmailHtml(children),
+		getCarnetExceptionEmailText(children),
 		undefined,
-		carnetUnsubscribeHeaders(getCarnetStopLink(data.token))
+		carnetUnsubscribeHeaders(children.map((c) => getCarnetStopLink(c.token)))
 	);
 }
 
-/** Carnet de liaison : message de fin de trimestre (E4, Q34). */
+/** Carnet de liaison : message de fin de trimestre (E4, Q34), un ou plusieurs enfants (D38). */
 export async function sendCarnetQuarterlyEmail(
 	toEmail: string,
-	data: CarnetQuarterlyEmailData
+	children: CarnetQuarterlyEmailData[]
 ): Promise<EmailSendResult> {
 	const {
 		getCarnetQuarterlySubject,
@@ -407,11 +408,11 @@ export async function sendCarnetQuarterlyEmail(
 
 	return sendEmail(
 		toEmail,
-		getCarnetQuarterlySubject(data),
-		getCarnetQuarterlyEmailHtml(data),
-		getCarnetQuarterlyEmailText(data),
+		getCarnetQuarterlySubject(children),
+		getCarnetQuarterlyEmailHtml(children),
+		getCarnetQuarterlyEmailText(children),
 		undefined,
-		carnetUnsubscribeHeaders(getCarnetStopLink(data.token))
+		carnetUnsubscribeHeaders(children.map((c) => getCarnetStopLink(c.token)))
 	);
 }
 
