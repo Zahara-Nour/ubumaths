@@ -11,6 +11,7 @@ couvre:
   - src/lib/utils/buddy-absence.ts
   - src/lib/utils/buddy-constance.ts
   - src/lib/utils/buddy-xp.ts
+  - src/lib/utils/student-buddy-fetch.ts
   - 'src/routes/api/student/buddy/**'
 ---
 
@@ -399,7 +400,9 @@ qui remplit le plafond au plus juste (rien de tronque) ne l'annonce pas. Ou la c
   seance).
 
 `receiveBuddyGain` met ensuite le widget a jour sans rechargement (`updateBuddyXpOptimistic` si le
-Palotin est en cache, sinon relecture de `GET /api/student/buddy`, qui contient deja le gain).
+Palotin est en cache, sinon relecture de `GET /api/student/buddy`, qui contient deja le gain ;
+lecture partagee avec la relecture a l'echeance du cache eleve, `src/lib/utils/student-buddy-fetch.ts`,
+ecart L141).
 
 ### Mots affiches
 
