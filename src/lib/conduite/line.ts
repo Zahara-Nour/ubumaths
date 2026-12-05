@@ -131,7 +131,8 @@ import {
 	KIND_NAMES,
 	planDefinition,
 	storeDefinition,
-	storeFirstTerm
+	storeFirstTerm,
+	type DefinitionPlan
 } from '#lib/object-memory/definition.ts';
 import { radiansInLatex, radiansInText } from '#lib/atelier/angle-radians.ts';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
@@ -249,6 +250,13 @@ export interface LineSession {
 	 * mémoire (PR C9a, C9-L1). Absent : la console de l'élève.
 	 */
 	readonly quiet?: true;
+	/**
+	 * La valeur approchée à pleine précision du registre (`fullDecimal`), portée
+	 * par les lignes de calcul : la calculatrice écrit ses chiffres significatifs
+	 * avec (chantier `conduite-commune`, Q3). Absent : rien de plus, la réponse
+	 * est la même.
+	 */
+	readonly fullPrecision?: true;
 }
 
 /**
@@ -298,6 +306,10 @@ export type CalcResult =
 			 * interdit, mesures à l'appui.
 			 */
 			readonly ast?: MathNode;
+			/** La valeur à pleine précision du registre, en LaTeX ; seulement si `fullPrecision`. */
+			readonly fullDecimal?: string;
+			/** `true` : `fullDecimal` est la valeur exacte ; `false` : un arrondi. Avec `fullDecimal`. */
+			readonly fullDecimalExact?: boolean;
 			readonly alternative?: Alternative;
 			/** Une aide sur l'écriture (`5km` collé, lot C des grandeurs) */
 			readonly note?: string;
@@ -397,6 +409,19 @@ export type ActionOutcome =
 	  }
 	| { readonly ok: false; readonly message: string };
 
+/**
+ * Ce qu'une ligne ferait, sans rien ranger (`previewInput`) :
+ * - `definition` : elle rangerait cette définition (`plan.existing` : l'objet
+ *   qu'elle remplacerait) — un refus du rangement lui-même ne se lit qu'au vrai passage ;
+ * - `ranger` : elle range autre chose (un point, une courbe, un premier terme,
+ *   une loi, une carte, la grille) : à lancer pour de vrai ;
+ * - `reponse` : elle ne range rien, voici sa réponse, celle du vrai passage.
+ */
+export type LinePreview =
+	| { readonly kind: 'definition'; readonly plan: DefinitionPlan }
+	| { readonly kind: 'ranger' }
+	| { readonly kind: 'reponse'; readonly result: CalcResult };
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -412,6 +437,37 @@ export type ActionOutcome =
  * proposer `12 ; 15 ; 9` à la place de `12,15,9` donne une saisie qui passe.
  */
 const SERIES_COMMANDS: ReadonlySet<string> = new Set(['stats', 'linreg']);
+
+/** Ce qu'un aperçu n'appelle jamais sur l'outil : ce qui range ou montre. */
+const HOLDER_WRITES: ReadonlySet<PropertyKey> = new Set([
+	'create',
+	'update',
+	'setSequence',
+	'setPlotted',
+	'createDerivative',
+	'rememberLaw'
+]);
+
+/** Ce qu'un aperçu n'appelle jamais sur la mémoire des objets. */
+const MEMORY_WRITES: ReadonlySet<PropertyKey> = new Set([
+	'create',
+	'update',
+	'rename',
+	'remove',
+	'removeWithDependents',
+	'setSequence',
+	'setCalcMode',
+	'setLastAnswer',
+	'setAngleUnit',
+	'setLaws',
+	'rememberLaw',
+	'setPouch',
+	'setReciprocalOn',
+	'editCells',
+	'nameColumn',
+	'unnameColumn',
+	'restore'
+]);
 
 /** Ce qu'on répond quand le moteur n'a pas su lire une commande, et ne l'a pas dit. */
 const UNREADABLE_COMMAND =
@@ -521,6 +577,18 @@ function indexedTermOf(
 	const kind = atelier.get(match[1])?.kind;
 	if (kind !== 'sequence' && kind !== 'function') return null;
 	return { base: match[1], index: match[2], kind };
+}
+
+// =============================================================================
+// Variables
+// =============================================================================
+
+/** Les outils gardés d'un aperçu (`previewInput`) : rien ne s'y range. */
+const previewHolders = new WeakSet<CalcHolder>();
+
+/** L'aperçu s'arrête là où la ligne rangerait : ce qu'elle aurait fait. */
+class PreviewHalt {
+	constructor(readonly preview: LinePreview) {}
 }
 
 // =============================================================================
@@ -717,6 +785,10 @@ function storedDefinition(
 
 	const planned = planDefinition(atelier, { ...line, body }, provenance);
 	if (!planned.ok) return { kind: 'refus', message: planned.message };
+	// L'aperçu : ce qui serait rangé, juste avant de ranger
+	if (previewHolders.has(atelier)) {
+		throw new PreviewHalt({ kind: 'definition', plan: planned.plan });
+	}
 	const stored = storeDefinition(atelier, planned.plan);
 	if (!stored.ok) return { kind: 'refus', message: stored.message };
 	// Ce qui se trace (fonction, suite) et qu'on CRÉE dans Calcul est tracé
@@ -1026,7 +1098,12 @@ function calculate(
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
 	const memory = session.atelier.memory;
-	const result = session.engine.execute(line, consoleContextOf(memory), options);
+	const context = consoleContextOf(memory);
+	const result = session.engine.execute(
+		line,
+		session.fullPrecision === true ? { ...context, fullPrecision: true } : context,
+		options
+	);
 	// Le mode réglé et la dernière réponse : la mémoire les garde, pas le registre (PR C9a)
 	if (session.quiet !== true) {
 		if (result.mode !== undefined) memory.setCalcMode(result.mode);
@@ -2180,6 +2257,64 @@ export function runInput(
 	);
 }
 
+/**
+ * Ce que ferait la ligne, sans rien ranger ni rien changer à la mémoire
+ * (chantier `conduite-commune`, Q3) : la calculatrice demande « Remplacer f ? »
+ * avant de ranger, puis relance la ligne par `runInput`.
+ *
+ * La ligne passe par la même conduite que `runInput`, sur un outil gardé : elle
+ * s'arrête juste avant de ranger une définition (`definition`), ou dès qu'elle
+ * voudrait ranger autre chose ou toucher l'écran (`ranger`). Sinon, sa réponse
+ * est celle du vrai passage, sans dernière réponse ni mode retenus (`quiet`).
+ */
+export function previewInput(
+	session: LineSession,
+	text: string,
+	provenance: Provenance = 'text'
+): LinePreview {
+	const atelier = guardedHolder(session.atelier);
+	previewHolders.add(atelier);
+	try {
+		return {
+			kind: 'reponse',
+			result: runInput({ ...session, atelier, quiet: true }, text, provenance)
+		};
+	} catch (halt) {
+		if (halt instanceof PreviewHalt) return halt.preview;
+		throw halt;
+	}
+}
+
+/** L'outil vu par un aperçu : tout se lit, rien ne s'écrit (l'écran non plus). */
+function guardedHolder(holder: CalcHolder): CalcHolder {
+	const memory = guarded(holder.memory, MEMORY_WRITES);
+	return new Proxy(holder, {
+		get(target, key) {
+			if (key === 'memory') return memory;
+			// L'écran (`.tabuler`, `.relever`, la carte f⁻¹) : la ligne y écrirait
+			if (key === 'screen' && target.screen !== undefined) halt();
+			return guardedValue(target, key, HOLDER_WRITES);
+		}
+	});
+}
+
+/** Un objet dont les méthodes `writes` arrêtent l'aperçu ; les autres, liées à lui. */
+function guarded<T extends object>(target: T, writes: ReadonlySet<PropertyKey>): T {
+	return new Proxy(target, { get: (t, key) => guardedValue(t, key, writes) });
+}
+
+function guardedValue(target: object, key: PropertyKey, writes: ReadonlySet<PropertyKey>): unknown {
+	const value: unknown = Reflect.get(target, key, target);
+	if (typeof value !== 'function') return value;
+	if (writes.has(key)) return halt;
+	return (value as (...args: unknown[]) => unknown).bind(target);
+}
+
+/** La ligne rangerait quelque chose : l'aperçu s'arrête, elle est à lancer pour de vrai. */
+function halt(): never {
+	throw new PreviewHalt({ kind: 'ranger' });
+}
+
 /** Les commandes qui lisent `avec` / `dans` comme une hypothèse (§ 3). */
 const HYPOTHESIS_COMMANDS = new Set(['simplify', 'factor', 'expand', 'diff']);
 
@@ -2937,7 +3072,8 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 				input,
 				output: result.output,
 				...(result.answer !== undefined && { latex: result.answer }),
-				...(result.ast !== undefined && { ast: result.ast })
+				...(result.ast !== undefined && { ast: result.ast }),
+				...fullDecimalOf(result)
 			};
 		}
 		// mêlé à une fraction (`u(3)+1/3`) ou au-delà de 15 chiffres (`u(1)^2`), le décimal
@@ -2951,7 +3087,8 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 			input,
 			output: `≈ ${decimal?.text ?? rendered.text.replace(/^≈\s*/, '')}`,
 			latex: `\\approx ${decimal?.latex ?? latex.replace(/^\\approx\s*/, '')}`,
-			...(kept !== undefined && { ast: kept })
+			...(kept !== undefined && { ast: kept }),
+			...fullDecimalOf(result)
 		};
 	}
 	return {
@@ -2959,6 +3096,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		input,
 		output: rendered.text,
 		...(latex !== undefined && { latex }),
+		...fullDecimalOf(result),
 		// « Garder » range la grandeur exacte, pas son écriture juxtaposée (`2 h 30 min`) ;
 		// sinon l'écriture affichée (Q27, lot 5d : `2x+3x` se garde `5x`)
 		...(result.success && kept !== undefined && { ast: kept }),
@@ -2967,6 +3105,18 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 			: calculationAlternative(result)),
 		...notesOf(...reading.notes, tooLongNote(result)),
 		...(steps !== null && { steps })
+	};
+}
+
+/** La valeur à pleine précision du registre, quand l'outil l'a demandée (`fullPrecision`). */
+function fullDecimalOf(result: ReplExecutionResult): {
+	fullDecimal?: string;
+	fullDecimalExact?: boolean;
+} {
+	if (result.fullDecimal === undefined) return {};
+	return {
+		fullDecimal: result.fullDecimal,
+		...(result.fullDecimalExact !== undefined && { fullDecimalExact: result.fullDecimalExact })
 	};
 }
 
