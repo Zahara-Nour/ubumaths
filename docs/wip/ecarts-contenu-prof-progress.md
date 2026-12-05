@@ -1,22 +1,25 @@
 ---
 title: Lot d'écarts contenu-prof — journal
 date: 2026-12-05
-status: phase 0 envoyée à David, en attente
+status: D41 en revue, D43 à faire
 ---
 
 # Lot `contenu-prof` (D41, D43)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture (aucune PR)._
+_Mis à jour le 2026-12-05 (PR D41 en préparation)._
 
-- **État** : code lu, phases 0 de D41 et D43 envoyées à David ; rien de codé.
-- **Prochaine action** : réponses de David → tests rouges (intégration : RLS) → code.
-- **En attente de David** : phase 0 de D41 (rangement des exercices) et D43 (dictionnaire au prof),
-  dont la question d'accès de chacune (migration).
-- **Pièges en cours** : D43 contredit l'ADR 0022 (« l'admin le modifie ») → amender l'ADR dans la
-  même PR. Le MCP Supabase de prod est refusé (jeton) : le compte de 100 exercices non rangés date
-  du 2026-11-24.
+- **État** : phase 0 de D41 et D43 validée par David (« je valide », 2026-12-05). D41 codé sur la
+  branche (bloc « Notions » de la page d'un exercice, API `/api/exercises/[id]/notions`, filtre
+  « non rangées » de la liste), tests verts, écran vu ; revues en cours. D43 pas commencé.
+- **Prochaine action** : revues D41 → PR → merge ; puis D43 (migration : écriture du dictionnaire
+  au prof, l'admin la perd ; ADR 0022 amendé), dans une autre PR.
+- **En attente de David** : rien.
+- **Pièges en cours** : D41 n'a **pas** besoin de migration (policies « prof ET auteur » déjà là,
+  `20261007120000`). Un exercice dont l'auteur n'est pas le compte prof ne se range pas (ni par
+  l'écran, ni par la base) : compte des non rangés par auteur en prod non lu (MCP Supabase refusé,
+  jeton). Une seule personne a le rôle prof : dans un test, l'« autre auteur » est l'admin.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-contenu-prof` · `fix/ecarts-contenu-prof`.
 
 ## Constats (2026-12-05)
@@ -37,3 +40,26 @@ _Mis à jour le 2026-12-05, à l'ouverture (aucune PR)._
 - Précédent : `20261024120100_constructions_ecriture_prof_seul.sql` (`is_teacher()`, l'admin
   n'écrit plus).
 - Cartes VIP : restent à l'admin (décision du 2026-11-24).
+
+## Décisions (2026-12-05, « je valide »)
+
+- **D41** : bloc « Notions » sur la page d'un exercice (plusieurs notions, une principale, la
+  première ajoutée ; retirer la principale passe l'étoile à la suivante ; retrait refusé si un point
+  coché en dépend, le point nommé) ; exercice sans notion permis (hors programme) ; filtre « non
+  rangées » dans la liste. Accès : prof seul (en fait prof **et** auteur, déjà en base).
+- **D43** : dictionnaire dans l'espace prof sans élévation ; page admin retirée ; l'admin perd
+  écriture, lecture des masqués et de l'historique ; le prof les gagne ; élèves et visiteurs
+  inchangés ; cartes VIP à l'admin ; ADR 0022 amendé. Deux PR, D41 d'abord.
+
+## D41 (2026-12-05)
+
+- `src/lib/server/exercise-notions.ts` (lecture des lignes rendues à chaque écriture ; 23514 du
+  retrait → 409 avec le code du point lu dans le message de la garde, sans accent donc lisible par
+  PostgREST) ; route `src/routes/api/exercises/[id]/notions/+server.ts` (prof, auteur, Zod strict) ;
+  `ExerciseNotionsEditor.svelte` (`refreshAll()` après chaque geste) ; `getTeacherExercises` lit
+  `exercise_classifications(node_id)`, rend `ranked`, filtre `unranked` par
+  `.filter('exercise_classifications', 'is', null)` (prouvé en intégration).
+- Tests : `tests/integration/exercice-notions.test.ts` (7, verts), test de route (11, verts).
+- Écran vu (Playwright, base locale, compte prof) : filtre (105 non rangées en local), ajout de deux
+  notions, étoile, retrait, points du programme qui apparaissent.
+- Docs : `docs/systeme/exercices.md`, `docs/systeme/cours-et-chapitres.md`.
