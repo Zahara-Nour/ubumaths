@@ -140,7 +140,7 @@ Derniers numéros : V214 · L145 · M60 · C44 · D46 · T38 · E99
 - L66 · bug latent · mathAST · aucun effet visible connu, les étapes d'un bouton qui rétrécit le domaine ne sont pas vérifiées une à une · preuve : à la main · à faire (pas de test de preuve possible : aucune saisie connue ne le déclenche, cf. docs/archive/wip/ecarts-tri/mathast-a.md)
 - L67 · bug latent · mathAST · simplifier 1/(1/x) + 1/(1/x) ne regroupe pas en 2/(1/x) sur la ligne (le bouton « pour x ≠ 0 » donne 2x) · preuve : test tests/ecarts/mathast.test.ts › L67 · à faire
 - V86 · bug visible · mathAST · simplifier exp(10000000 ln 2) fige l'Atelier une douzaine de secondes puis affiche un nombre de millions de chiffres · preuve : test tests/ecarts/mathast.test.ts › V86 · à faire
-- L68 · bug latent · mathAST · 2^{1/3} − ∛2 ne se simplifie pas en 0, les deux écritures ne sont pas reconnues égales · preuve : test tests/ecarts/mathast.test.ts › L68 · à faire
+- ~~L68 · bug latent · mathAST · 2^{1/3} − ∛2 ne se simplifie pas en 0, les deux écritures ne sont pas reconnues égales · preuve : test tests/ecarts/mathast.test.ts › L68 · à faire~~ · clos le 2026-12-05 (preuve verte)
 - V87 · bug visible · mathAST · simplifier √2 − √3 − 1 réordonne en √2 − 1 − √3 avec une étape « par puissances décroissantes de x » sans x · preuve : test tests/ecarts/mathast.test.ts › V87 · à faire
 - ~~L69 · bug latent · mathAST · simplifier cos(0,5π)x donne 0 sans aucune étape · preuve : test tests/ecarts/mathast.test.ts › L69 · à faire~~ · clos le 2026-12-01 (#3554)
 - ~~V88 · bug visible · mathAST · simplifier sin(−(π/6)) s'arrête sur −sin((π/6)) avec une double parenthèse, sans donner −1/2 · preuve : test tests/ecarts/mathast.test.ts › V88 · à faire~~ · clos le 2026-12-01 (#3554)
