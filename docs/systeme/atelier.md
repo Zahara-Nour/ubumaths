@@ -78,7 +78,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/grid-functions.ts`         | Les fonctions du tableur (SOMME, ARRONDI…) : appels, plages, calcul en arbre équilibré, aide de la barre                                                                                                                                                                                                |
 | `src/lib/atelier/cell-format.ts`            | La mise en forme des cases (reprise de V4) : zones, styles résolus, formats de nombre, rangement                                                                                                                                                                                                        |
 | `src/lib/atelier/cell-colors.ts`            | Les couleurs de la mise en forme : CSS du texte et du fond, réglages de contraste mesurés                                                                                                                                                                                                               |
-| `src/lib/atelier/tabulate.ts`               | Tabuler une fonction dans la grille : le tableau en formules, ses refus, `.tabuler`, valeurs par défaut                                                                                                                                                                                                 |
+| `src/lib/atelier/tabulate.ts`               | Tabuler une fonction dans la grille : demande le tableau au registre (`askTabulation`), en fait des formules (`planTabulation`), `.tabuler`, valeurs par défaut                                                                                                                                         |
 | `src/lib/atelier/to-python.ts`              | « Ouvrir dans Python » : `pythonOf` traduit un objet (et ce qu'il cite) en code Python, `pythonPageOf` en fait l'adresse `/python?code=`                                                                                                                                                                |
 | `src/lib/atelier/from-python.ts`            | « Ouvrir dans l'atelier » depuis `/python` : `offerOf` dit ce que le menu propose pour une liste rapportée par le worker (liste, ses effectifs, ou refus nommé)                                                                                                                                         |
 | `src/lib/atelier/python-mailbox.ts`         | La boîte aux lettres à usage unique de ce pont : `postToAtelier` dépose dans `localStorage`, `takeFromPython` relit (Zod) et efface                                                                                                                                                                     |
@@ -1218,14 +1218,23 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   validée le 2026-10-15) : `Atelier.tabulate({ name, from, to, step })` écrit, dans les deux
   premières colonnes libres, les abscisses (`-2`, `=A1+0,5`, `=A2+0,5`…) et les images (`=f(A1)`…),
   titrées `x` et `f(x)` (la lettre de l'élève : `t`, `f(t)`) — un tableau **vivant**, en un seul
-  geste (T6). `planTabulation` (`tabulate.ts`) prépare et refuse, tout ou rien : pas ⩽ 0, fin avant
-  le début, borne illisible ou vide, plus de 200 lignes, moins de deux colonnes libres, objet qui
-  n'est pas une fonction ; une fonction en attente (`f(x) = k*x` sans k : la phrase de Calcul) et une
-  réciproque `f⁻¹` (la grille ne sait pas encore l'appeler) ; une fonction à indice `f_1` se tabule
+  geste (T6). **Depuis la PR C8c de `registre-reference` (2026-12-05), le registre lit la commande,
+  dit ses refus et calcule les lignes** (`.tabulate`, `cli/core/tabulation.ts`) : `askTabulation`
+  (`tabulate.ts`) lui pose `.tabulate f de … à … pas …` avec le contexte de l'atelier, puis
+  `planTabulation` en fait les formules, tout ou rien. Refus (phrases du registre) : pas ⩽ 0, fin
+  avant le début, borne sans valeur (« « z » n'a pas de valeur. ») ou illisible, plus de 200 lignes
+  (l'Atelier dit « la grille en a 200 », `gridRowsMessage`), objet qui n'est pas une fonction, une
+  fonction en attente (`f(x) = k*x` sans k : la phrase de Calcul), une réciproque `f⁻¹` (« tabule f,
+  et lis son tableau à l'envers », qu'elle existe ou non : la grille ne sait pas l'appeler) ; dans
+  l'Atelier seulement, une suite (le registre la tabule, Q-C8-4) et moins de deux colonnes libres.
+  Sans pas, le pas vaut 1 (Q-C8c-2, carte comprise) ; une borne ou un pas qui a une valeur compte
+  (`a`, `π/4`, une mesure `AC` remplacée par `measuredArgument`, Q-C8c-4) : la première case
+  s'écrit `=a`, le pas `=A1+(π/4)` — les valeurs suivent `a`, le nombre de lignes reste celui du
+  geste. `f′` se tabule (`=f'(A1)`, titre `f′(x)`). Une fonction à indice `f_1` se tabule
   depuis que le parseur lit `f_1(…)` comme un appel (2026-10-15). Un pas
   qui ne tombe pas juste s'arrête à la dernière abscisse ⩽ fin, et une note la dit telle que la case
   la montre (`12/7`). Tabuler deux fois écrit deux nouvelles colonnes (Q-L3-4). Valeurs par défaut
-  (`tabulationDefaults`, Q-L3-3) : de −5 à 5 pas 1, ou les bornes d'un intervalle fermé `[a ; b]`
+  (`tabulationDefaults`, Q-L3-3, calculées par le registre) : de −5 à 5 pas 1, ou les bornes d'un intervalle fermé `[a ; b]`
   (pas 1, ou (b − a)/10 arrondi à l'entier supérieur au-delà de 20 — jamais un pas flottant). `.tabuler f de -2 à 3 pas 0,5` (ou `.tabuler f`) passe par
   `tabulateCommand`, branchée avec les commandes qui lisent des NOMS (`SIMULATIONS` de
   `calcul.ts`) ; une expression sans nom est refusée avec la façon de faire (Q-L2-3). Le décor de

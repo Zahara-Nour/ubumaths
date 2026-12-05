@@ -118,7 +118,7 @@ import {
 	type StoredFormat,
 	type StylePatch
 } from './cell-format';
-import { planTabulation, type TabulationRequest } from './tabulate';
+import { askTabulation, planTabulation, type TabulationRequest } from './tabulate';
 import { HistoryStack } from './history-stack';
 import { DEFAULT_SLIDER, pouchOf, toPouch, widenedSlider, type PouchOf } from './pouch';
 import {
@@ -1678,23 +1678,27 @@ export class Atelier {
 	 * titrées `x` et `f(x)`. Un seul geste (T6), tout ou rien ; jamais
 	 * d'écrasement (Q-L3-4 : tabuler deux fois écrit deux nouvelles colonnes).
 	 */
-	tabulate(request: TabulationRequest):
+	tabulate(request: TabulationRequest | string):
 		| {
 				ok: true;
+				/** Ce qui est tabulé : `f`, `f'`. */
+				name: string;
 				columns: [number, number];
 				rows: number;
 				note: string | null;
 		  }
 		| Refused {
-		const object = this.get(request.name);
+		// La lecture, les refus et les lignes : au registre (PR C8c)
+		const tabulation = askTabulation(this.#memory, request);
+		if ('ok' in tabulation) return tabulation;
+		const object = this.get(tabulation.name.replace(/'+$/, ''));
 		const [x = 0, image = 1] = this.freeColumns;
 		const letter = object === undefined ? INTERNAL_LETTER : typedLetterOf(this, object);
-		const plan = planTabulation(object, request, letter, { x, image });
-		if (!plan.ok) return plan;
+		const plan = planTabulation(tabulation, letter, { x, image });
 		if (this.freeColumns.length < 2) {
 			return { ok: false, message: 'Il faut deux colonnes libres dans la grille.' };
 		}
-		const written = this.step(`tabuler ${displayName(request.name)}`, () => {
+		const written = this.step(`tabuler ${displayName(tabulation.name)}`, () => {
 			const edited = this.editCells(plan.edits);
 			if (!edited.ok) return edited;
 			this.setTitle(x, plan.titles[0]);
@@ -1708,7 +1712,7 @@ export class Atelier {
 			plan.shortOf === null || last.kind !== 'number'
 				? null
 				: `Le pas ne tombe pas juste sur ${plan.shortOf} : le tableau s’arrête à ${last.shown}.`;
-		return { ok: true, columns: [x, image], rows: plan.rows, note };
+		return { ok: true, name: tabulation.name, columns: [x, image], rows: plan.rows, note };
 	}
 
 	/** La zone utilisée de la grille (`ObjectMemory.usedExtent`) ; la vue y ajoute sa marge. */
