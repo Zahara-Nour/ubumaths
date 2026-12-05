@@ -478,12 +478,22 @@ export class Atelier {
 		const setAngleUnit = (value: AngleUnit) => {
 			this.#angleUnit = value;
 		};
+		const calcMode = () => this.#calcMode;
+		const setCalcMode = (value: 'exact' | 'decimal') => {
+			this.#calcMode = value;
+		};
 		return {
 			get angleUnit() {
 				return angleUnit();
 			},
 			set angleUnit(value) {
 				setAngleUnit(value);
+			},
+			get calcMode() {
+				return calcMode();
+			},
+			set calcMode(value) {
+				setCalcMode(value);
 			},
 			cells,
 			titles,
@@ -1327,18 +1337,18 @@ export class Atelier {
 	}
 
 	/**
-	 * Le mode de la console (exact / décimal), que la carte d'une mesure recopie
-	 * pour dire ce que dit Calcul (`valueAnswerOf`, revue de la PR 2). Posé par le
-	 * pupitre après chaque saisie ; hors `serialize()`.
+	 * Le mode de la console (exact / décimal), que la carte d'une mesure suit pour
+	 * dire ce que dit Calcul (`valueAnswerOf`, revue de la PR 2). Tenu par la
+	 * mémoire (PR C9a), rangé ici pour que l'écran le suive ; hors `serialize()`.
 	 */
 	#calcMode = $state<'exact' | 'decimal'>('exact');
 
 	get calcMode(): 'exact' | 'decimal' {
-		return this.#calcMode;
+		return this.memory.calcMode;
 	}
 
 	setCalcMode(mode: 'exact' | 'decimal'): void {
-		this.#calcMode = mode;
+		this.memory.setCalcMode(mode);
 	}
 
 	/**

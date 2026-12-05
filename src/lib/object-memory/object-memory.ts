@@ -128,6 +128,8 @@ import { listCitedMessage } from '#lib/atelier/list-cited.ts';
 import { figureCitedMessage, figureFullMessage } from '#lib/atelier/geometry.ts';
 import { partsOf, specOf, type ConstructionSpec } from '#lib/atelier/construction-spec.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
+import type { EvalMode } from '#lib/mathAST/cli/core/eval-state.ts';
+import type { LastAnswer } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { quantityProblem } from '#lib/mathAST/cli/quantities.ts';
 import {
 	citesMeasure,
@@ -420,6 +422,12 @@ export interface ObjectStore {
 	 * `setAngleUnit` seulement.
 	 */
 	angleUnit: AngleUnit;
+	/**
+	 * Le mode exact / décimal : un réglage de calcul (ADR 0048, PR C9a), rangé ici
+	 * pour que l'écran de l'outil le suive (la carte d'une mesure). Écrit par
+	 * `setCalcMode` seulement ; ni enregistré, ni annulé.
+	 */
+	calcMode: EvalMode;
 }
 
 /**
@@ -436,7 +444,8 @@ export function plainStore(): ObjectStore {
 		get listEntries() {
 			return listEntriesOf(this.items);
 		},
-		angleUnit: DEFAULT_ANGLE_UNIT
+		angleUnit: DEFAULT_ANGLE_UNIT,
+		calcMode: 'exact'
 	};
 }
 
@@ -536,6 +545,30 @@ export class ObjectMemory {
 
 	get angleUnit(): AngleUnit {
 		return this.#store.angleUnit;
+	}
+
+	/** Le mode exact / décimal, donné au calcul par le contexte (PR C9a). */
+	get calcMode(): EvalMode {
+		return this.#store.calcMode;
+	}
+
+	setCalcMode(mode: EvalMode): void {
+		if (mode !== this.#store.calcMode) this.#store.calcMode = mode;
+	}
+
+	/**
+	 * La dernière réponse de la console (PR C9a, Q-C9-1 (a)) : ce que reprennent
+	 * `.arbre` tapé seul et `.convertir`. Pas un objet : ni enregistrée, ni
+	 * annulée, ni suivie par l'écran. Seule une ligne de la console la change.
+	 */
+	#lastAnswer: LastAnswer | undefined = undefined;
+
+	get lastAnswer(): LastAnswer | undefined {
+		return this.#lastAnswer;
+	}
+
+	setLastAnswer(answer: LastAnswer): void {
+		this.#lastAnswer = answer;
 	}
 
 	/** Changer l'unité des angles recalcule les mesures d'angle (`T = angle(…)`). */

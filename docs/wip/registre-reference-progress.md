@@ -6982,3 +6982,9 @@ calculatrice).
 registre avec deux contextes) ; gardes : plus aucun champ du moteur qui survive à un appel
 (`lastAst`, `lastQuantity`, `lastWritten`), plus de `getState` / `getEvalState` / `setCalcMode`
 dans `src`. Revue : `code-reviewer` Opus. Pas de migration, pas de données d'élèves.
+
+### Réponses de David (2026-12-05, « je valide ») — NE PAS reposer
+
+Q-C9-1 (a) la dernière réponse est gardée par la mémoire des objets ; Q-C9-2 (a) les sept
+commandes, `:=`, `<-`, `.vars`, `.fns` du moteur retirés du registre ; Q-C9-3 (b) deux PR,
+**C9a** mode et dernière réponse, **C9b** retrait du sac et des commandes, gardes, doc versée.

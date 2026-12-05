@@ -232,8 +232,20 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		...(sets.size > 0 && { sets }),
 		...(piecewise.size > 0 && { piecewise })
 	};
-	contexts.set(memory, { mark, context });
-	return context;
+	const live = withConsoleState(context, memory);
+	contexts.set(memory, { mark, context: live });
+	return live;
+}
+
+/**
+ * Le mode et la dernière réponse (PR C9a) : lus dans la mémoire à chaque lecture
+ * du contexte, sans changer sa marque — ils bougent à chaque ligne, les objets non.
+ */
+function withConsoleState(context: CalculationContext, memory: ObjectMemory): CalculationContext {
+	return Object.defineProperties(context, {
+		mode: { get: () => memory.calcMode, enumerable: true },
+		previous: { get: () => memory.lastAnswer, enumerable: true }
+	});
 }
 
 /**

@@ -19,7 +19,8 @@ import type { RenderedStep } from '../../common/step-renderer-base';
 import type { FunctionBindings } from '../../eval/function-bindings';
 import type { KnownKind } from './definition-line';
 import type { AngleUnit } from './angle-unit';
-import type { RecurrenceSequence } from './eval-state';
+import type { EvalMode, RecurrenceSequence } from './eval-state';
+import type { QuantityAnswer } from '../quantities';
 import type { ContextList } from './context-lists';
 
 /** L'ensemble de définition d'une fonction de l'appelant, quand ce n'est pas son domaine naturel. */
@@ -186,4 +187,26 @@ export interface CalculationContext {
 	 * demandent pas.
 	 */
 	readonly fullPrecision?: boolean;
+	/**
+	 * Le mode exact / décimal de l'appelant (ADR 0048 ; PR C9a) : tenu par sa mémoire
+	 * des objets, réglé par `.mode` (le registre le dit dans `ReplExecutionResult.mode`).
+	 * Absent : exact.
+	 */
+	readonly mode?: EvalMode;
+	/**
+	 * La dernière réponse de l'appelant (PR C9a, Q-C9-1 (a)) : ce que reprend une
+	 * commande sans expression (`.arbre`) et `.convert`. Tenue par sa mémoire des
+	 * objets ; le registre rend la nouvelle dans `ReplExecutionResult.lastAnswer`.
+	 */
+	readonly previous?: LastAnswer;
+}
+
+/**
+ * La dernière réponse d'une console (PR C9a) : sa dernière expression, et sa
+ * dernière grandeur avec l'écriture que l'élève en a vue (une durée composée).
+ */
+export interface LastAnswer {
+	readonly expression?: MathNode;
+	readonly quantity?: MathNode;
+	readonly written?: QuantityAnswer;
 }

@@ -197,9 +197,12 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 	it('lire une série ne change pas la dernière expression', () => {
 		const made = session();
 		const context = () => calculationContextOf(made.atelier.memory);
-		expect(made.engine.executeTyped('3[km]', context()).success).toBe(true);
-		made.engine.executeTyped('.stats a ; 3', context());
+		const quantity = made.engine.executeTyped('3[km]', context());
+		expect(quantity.lastAnswer?.quantity).toBeDefined();
+		// La dernière réponse est rangée par la mémoire (PR C9a)
+		if (quantity.lastAnswer !== undefined) made.atelier.memory.setLastAnswer(quantity.lastAnswer);
 
+		expect(made.engine.executeTyped('.stats a ; 3', context()).lastAnswer).toBeUndefined();
 		expect(made.engine.executeTyped('.convert m', context()).success).toBe(true);
 	});
 });

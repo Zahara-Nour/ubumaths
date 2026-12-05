@@ -62,13 +62,7 @@ import { simplify } from '#lib/mathAST/simplify/simplify.ts';
 import { getPolynomialDegree } from '#lib/mathAST/analysis/expression-classify.ts';
 import { findNodes } from '#lib/mathAST/transforms.ts';
 import { parse as parseUnit } from '#lib/mathAST/units/parser.ts';
-import {
-	resolveCommand,
-	suggestFor,
-	commandCatalog,
-	ATELIER_ONLY_COMMANDS,
-	plain
-} from './commands';
+import { resolveCommand, suggestFor, commandCatalog, ATELIER_ONLY_COMMANDS } from './commands';
 import { renderResult } from './render';
 import { figureCitedMessage, looksLikePoint, splitCoordinates } from './geometry';
 import { DEV_HELP_ARGUMENT, studentHelpText } from './help';
@@ -228,6 +222,12 @@ export interface CalcSession {
 	 * Injectée par les tests pour vérifier une simulation au chiffre près.
 	 */
 	readonly seed?: () => number;
+	/**
+	 * Une session qui calcule POUR quelqu'un — la carte d'une mesure, l'essai d'une
+	 * conversion : ses lignes ne changent ni le mode ni la dernière réponse de la
+	 * mémoire (PR C9a, C9-L1). Absent : la console de l'élève.
+	 */
+	readonly quiet?: true;
 }
 
 /**
@@ -869,12 +869,6 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	survey: (atelier, argument) => surveyCommand(atelier, argument)
 };
 
-/** Ce que répond `.mode`, en français. */
-const MODE_MESSAGES: Readonly<Record<'exact' | 'decimal', string>> = {
-	exact: 'Mode exact : les résultats restent exacts (fractions, racines).',
-	decimal: 'Mode décimal : les résultats sont donnés en valeur approchée.'
-};
-
 /** Une graine neuve, à 4 chiffres : facile à lire et à recopier (Q76) */
 function randomSeed(): number {
 	return 1000 + Math.floor(Math.random() * 9000);
@@ -965,7 +959,14 @@ function calculate(
 	line: string,
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
-	return session.engine.execute(line, calculationContextOf(session.atelier.memory), options);
+	const memory = session.atelier.memory;
+	const result = session.engine.execute(line, calculationContextOf(memory), options);
+	// Le mode réglé et la dernière réponse : la mémoire les garde, pas le registre (PR C9a)
+	if (session.quiet !== true) {
+		if (result.mode !== undefined) memory.setCalcMode(result.mode);
+		if (result.lastAnswer !== undefined) memory.setLastAnswer(result.lastAnswer);
+	}
+	return result;
 }
 
 /**
@@ -1201,17 +1202,7 @@ function runEngineCommand(
 		if (piecewise !== null) return { kind: 'refus', message: piecewise };
 	}
 
-	// `.latex` et `.texte` SANS expression n'ont rien à écrire : refus qui montre
-	// l'écriture attendue. (Ils basculaient autrefois le mode de saisie du moteur,
-	// héritage de `/cas`, `sqrt(2)*sqrt(8)` devenant « s q r t » : bascule
-	// retirée du moteur le 2026-10-13.)
-	const typedNothing = space === -1 || resolved.slice(space + 1).trim() === '';
-	if ((name === 'latex' || name === 'custom') && typedNothing) {
-		return {
-			kind: 'refus',
-			message: `Écris l'expression après la commande : « .${known.french} x^2/2 ».`
-		};
-	}
+	// `.latex` et `.texte` SANS expression : le registre les refuse (PR C9a)
 
 	// `.aide` : l'aide de l'ÉLÈVE, en français (décision de David, 2026-10-09).
 	// L'aide du moteur — anglaise, pour le développeur — reste derrière
@@ -1243,30 +1234,13 @@ function runEngineCommand(
 	// a exporter » après dix calculs). Ce qui arrive ici porte un argument.
 	if (name === 'export') return { kind: 'refus', message: EXPORT_ALONE };
 
-	// `.mode`, `.exact`, `.décimal` : le moteur répond en anglais (« Mode set
-	// to: exact ») et ne lit pas `décimal` avec son accent. L'atelier change le
-	// mode lui-même et répond en français (décision de David, 2026-10-09).
+	// `.mode`, `.exact`, `.décimal` : le registre lit la ligne et la dit en français,
+	// la mémoire range le mode (PR C9a ; phrases de David, 2026-10-09)
 	if (name === 'mode' || name === 'exact' || name === 'decimal') {
-		const modeArgument =
-			name !== 'mode'
-				? name
-				: space === -1
-					? ''
-					: plain(resolved.slice(space + 1).trim()).toLowerCase();
-		if (modeArgument === 'exact' || modeArgument === 'decimal') {
-			engine.execute(`.${modeArgument}`);
-			return { kind: 'commande', input, output: MODE_MESSAGES[modeArgument] };
-		}
-		if (modeArgument === '') {
-			const current = engine.getEvalState().mode === 'decimal' ? 'decimal' : 'exact';
-			const other = current === 'exact' ? '.mode décimal' : '.mode exact';
-			return {
-				kind: 'commande',
-				input,
-				output: `Mode actuel : ${current === 'exact' ? 'exact' : 'décimal'}. ${MODE_MESSAGES[current]} Pour changer : ${other}.`
-			};
-		}
-		return { kind: 'refus', message: 'Écris « .mode exact » ou « .mode décimal ».' };
+		const result = calculate(session, resolved);
+		return result.success
+			? { kind: 'commande', input, output: result.output }
+			: { kind: 'refus', message: result.output };
 	}
 
 	// Les simulations lisent des NOMS de listes : elles passent avant la substitution
@@ -1478,7 +1452,7 @@ function runEngineCommand(
 	// étapes). On sort donc ici, avant `engine.execute` — sans repli : ce que
 	// rend `runAtelierCommand` est tout ce que l'élève verra.
 	if (ATELIER_ONLY_COMMANDS.has(known.name)) {
-		const mode = engine.getEvalState().mode === 'decimal' ? 'decimal' : 'exact';
+		const mode = session.atelier.memory.calcMode;
 		return runAtelierCommand(known.name, input, argument, mode);
 	}
 
@@ -1498,17 +1472,7 @@ function runEngineCommand(
 	const reading = keyworded === null ? null : readCommandArguments(keyworded, rawArgument);
 	if (reading !== null && !reading.ok) return { kind: 'refus', message: reading.message };
 	const typedArgs = reading?.args ?? null;
-	if (
-		name === 'equiv' &&
-		typedArgs !== null &&
-		typedArgs.other === null &&
-		!rawArgument.includes('===')
-	) {
-		return {
-			kind: 'refus',
-			message: 'Écris « et » entre les deux expressions : .équivalent (x+1)^2 et x^2+2x+1'
-		};
-	}
+	// `.équivalent` à un seul membre : le registre le refuse (PR C9a)
 	// Chaque partie, un angle pris par un sin, cos, tan en nombre de radians
 	const args =
 		read.args === null ? null : mapCommandArguments(read.args, (part) => inRadians(part) ?? part);
@@ -2402,11 +2366,11 @@ export function valueAnswerOf(
 } | null {
 	let session = cardSessions.get(atelier);
 	if (session === undefined) {
-		session = { atelier, engine: new WebReplEngine(), seed: () => 1 };
+		session = { atelier, engine: new WebReplEngine(), seed: () => 1, quiet: true };
 		cardSessions.set(atelier, session);
 	}
-	// Le mode de la console (exact / décimal) : la carte dit ce que dit Calcul
-	session.engine.getState().mode = atelier.calcMode;
+	// Le mode de la console (exact / décimal) : la carte le lit dans la mémoire, par le
+	// contexte de calcul, et dit ce que dit Calcul (PR C9a)
 	const result = runInput(session, name);
 	if (result.kind !== 'calcul') return null;
 	// « Valeur approchée » : `\approx 1{,}4142`, ou `= 3{,}4` quand le décimal est exact
@@ -2654,7 +2618,11 @@ function convertNaturally(
 	provenance: Provenance
 ): CalcResult {
 	probeEngine ??= new WebReplEngine();
-	const probe = computeInput({ ...session, engine: probeEngine }, conversion.quantity, provenance);
+	const probe = computeInput(
+		{ ...session, engine: probeEngine, quiet: true },
+		conversion.quantity,
+		provenance
+	);
 	if (probe.kind !== 'calcul' || probe.ast === undefined) return probe;
 	if (findNodes(probe.ast, isUnit).length === 0) {
 		return {
