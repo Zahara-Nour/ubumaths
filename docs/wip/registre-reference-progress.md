@@ -6,17 +6,19 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3657 (C10c : la grille demande sa valeur au registre)._
+_Mis à jour le 2026-12-05, phase 0 de C8c écrite (après #3657)._
 
-- **État** : C10c mergée (#3657) : grille → registre, V192, V196, grands nombres, retours de la
-  revue Opus ; écarts V213 et V214 inscrits. C10 close.
-- **Prochaine action** : phase 0 de **C8c** (`.tabuler`, suite comprise, et commandes de données),
-  puis C9. V188 : K11b.
-- **En attente de David** : rien.
+- **État** : C10 close. Phase 0 de **C8c** (`.tabuler` au registre) écrite, section « PR C8c —
+  phase 0 » en fin de journal ; sonde non suivie dans le worktree (deviendra le test).
+- **Prochaine action** : attendre la validation de David, puis tests rouges, code, revue Opus.
+  Puis C9. V188 : K11b.
+- **En attente de David** : Q-C8c-1 à Q-C8c-6 (écriture `sin(1) ≈ 0,8415`, pas oublié = 1,
+  suite sans bornes, bornes valuées, commandes de données laissées à l'Atelier, une PR).
 - **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
-  route, David est à distance ; le budget d'une case (20 ms) ne compte pas le premier calcul du
-  registre (`registryWarm`) ; tests client des `.svelte` touchés fichier par fichier avant push.
-- **Worktree / branche** : aucun (worktree c10c retiré) ; C8c → `ubumaths-wt-registre-reference-c8c`.
+  route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c8c`, `feat/registre-reference-c8c`.
+
+- **Bloc précédent (après #3657)** : C10c mergée ; prochaine : phase 0 de C8c.
 
 - **Bloc précédent (après C10c codée)** : C10c revue et corrigée, PR ouverte.
 
@@ -6729,3 +6731,94 @@ calcule sans unités, la phrase juste ; Q-C10c-4 (a) un grand nombre écrit comm
   dans `tests/ecarts/mathast.test.ts`), V214 (refus manqué après simplification, `=0*ln(0)` → 0).
 - **Session** : ~5 h perdues le 2026-12-04 (18 h 30 → 23 h 35) sur une demande d'autorisation
   (`rm` + `git worktree remove --force` pour ranger la mesure), David à distance.
+
+## PR C8c — phase 0 : `.tabuler` au registre (2026-12-05, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c8c`, branche `feat/registre-reference-c8c`. Déjà
+validé dans la phase 0 de C8 (NE PAS reposer) : C8-N4, C8-L1, C8-L2, C8-E2, C8-E3, Q-C8-4 (a)
+le registre tabule une suite, l'Atelier continue de refuser ; Q-C8-6 (a) réponse rangée.
+
+### Sonde (`src/lib/atelier/__tests__/tabuler-au-registre.test.ts`, non suivie, deviendra le test) : 48 lignes
+
+Atelier (`runInput` + cases de la grille), registre avec le contexte, registre seul, `pnpm math`.
+Décor : `a = 2`, `f(x) = x^2`, `g(x) = 1/x`, `r(x) = sqrt(x)`, `h(x) = k x` (en attente),
+`q` et `m` sur un intervalle fermé, `t(x) = sin(x)`, `w(x) = a x + 1`, `p` par morceaux,
+`u(n) = 2n+1`, récurrence `v`, listes `L`, `M`.
+
+- **Le registre ne connaît aucune des huit commandes** (`.tabulate`, `.survey`, `.simulate`,
+  `.frequency`, `.samples`, `.cross`, `.filter`, `.compare`) : « Commande inconnue », avec ou
+  sans contexte, et dans `pnpm math`. Aucune divergence à mesurer : tout est neuf.
+- **L'Atelier** : tableau dans la grille, juste partout (défauts −5 à 5 ; intervalle fermé `q`
+  de 0 à 30 pas 3, `m` de −1 à 1 ; `1/3` en fractions ; pas qui ne tombe pas juste → la note ;
+  morceaux ; paramètre valué `w`). Depuis C10c chaque case est déjà calculée par le registre.
+  Refus : sans pas (`de -2 à 3`), borne `a` ou `π` (« n'est pas un nombre »), pas 0, plus de
+  200 lignes, expression, en attente (`h`), suite, inconnue, `f'` (« « f' » n'existe pas… »),
+  `f^-1` (même phrase, la réciproque n'existant pas).
+- **Une case sans valeur** : grille `1/x` en 0 → « Division par zéro. », `sqrt(x)` en −1 →
+  « Le résultat n'est pas un nombre réel. » ; le tableau continue.
+- **Écriture** : tapé seul, `t(1)` → `sin(1)` et `r(2)` → `sqrt(2)` (exact, sans valeur
+  approchée) ; la grille montre `≈ 0,8415`, `≈ 1,4142`.
+- **Commandes de données** : elles prennent l'`Atelier` pour créer leurs listes par une étape
+  qu'on annule (`atelier.create`), `.relever` touche aussi la figure, les titres et les objets.
+  Les passer à la mémoire seule perdrait l'annulation, ou la referait à côté.
+
+### Ce qui est construit
+
+- Le registre sert `.tabuler` (fonction ou suite, d'après le contexte) : il lit la commande,
+  dit ses refus, calcule les lignes et les répond en texte, plus les lignes rangées (`rows`).
+- L'Atelier lui demande la lecture et les refus (défauts compris), puis garde son geste :
+  formules dans la grille, titres, la phrase « Tableau de f écrit dans la grille… ».
+
+### Comportements proposés
+
+- **C8c-N1** registre, `.tabuler f de 0 à 2 pas 0,5` : une ligne de tête « Tableau de f, de 0 à 2
+  pas 0,5 (5 lignes) », puis `f(0) = 0`, `f(0,5) = 0,25`, `f(1) = 1`, `f(1,5) = 2,25`,
+  `f(2) = 4` : chaque valeur écrite comme `f(0,5)` tapé seul (Q-C8c-1 pour `sin(1)`).
+- **C8c-N2** registre, `.tabuler u de 0 à 5` (pas 1) : `u(0) = 1` … `u(5) = 11` ; récurrence
+  `v` : termes exacts (`v(30) = 4294967295`). Atelier : refus d'aujourd'hui (Q-C8-4).
+- **C8c-N3** lignes rangées : pour chaque ligne, l'abscisse (texte, valeur), l'image (texte,
+  valeur, exacte ou non, fraction s'il y en a une), ou la raison de son absence.
+- **C8c-L1** défauts : fonction comme l'Atelier (−5 à 5 pas 1, intervalle fermé) ; suite selon
+  Q-C8c-3.
+- **C8c-L2** une image sans valeur : `g(0) : pas de valeur (division par zéro)` ; le tableau continue.
+- **C8c-L3** plus de 200 lignes : « Ce tableau aurait 1001 lignes, au plus 200 : agrandis le
+  pas. » au registre ; l'Atelier garde sa phrase (« la grille en a 200 »).
+- **C8c-E1** les refus de l'Atelier relevés ci-dessus, mêmes phrases dans les deux.
+- **C8c-E2** sans contexte : `.tabuler f` → « « f » n'existe pas… ».
+
+### Questions
+
+- **Q-C8c-1 — Une image qui n'est pas un décimal.** Tapé seul, `t(1)` répond `sin(1)` ; la grille
+  montre `≈ 0,8415`. Dans le tableau en texte : (a) les deux, `t(1) = sin(1) ≈ 0,8415`,
+  `r(2) = sqrt(2) ≈ 1,4142` ; (b) la valeur approchée seule, comme la grille. Une fraction reste
+  exacte (`f(1/3) = 1/9`) dans les deux cas. Reco : (a), la calculatrice choisit dans les lignes
+  rangées.
+- **Q-C8c-2 — Le pas oublié.** `.tabuler f de -2 à 3` est refusé aujourd'hui (« Écris par
+  exemple … pas 0,5 »). Pour une suite, on écrira souvent `.tabuler u de 0 à 10`. (a) Sans pas,
+  le pas vaut 1, partout (Atelier compris) ; (b) pas 1 pour une suite seulement, la fonction garde
+  son refus ; (c) le pas reste obligatoire. Reco : (a).
+- **Q-C8c-3 — Une suite sans bornes, et son pas.** `.tabuler u` : (a) du premier rang (u₀ ou u₁,
+  celui de la définition) aux dix rangs suivants, pas 1 ; un pas non entier (`pas 0,5`) est
+  refusé : « Le rang avance d'un nombre entier : écris par exemple pas 1. » ; (b) bornes
+  obligatoires pour une suite. Reco : (a).
+- **Q-C8c-4 — Une borne qui a une valeur.** `.tabuler f de 0 à a pas 1` (a = 2) et `de 0 à π
+pas π/4` sont refusés (« « a » n'est pas un nombre »), alors que C8a et C8b comptent ce qui a
+  une valeur. (a) Les bornes et le pas comptent ce qui a une valeur, partout ; la grille écrit
+  la valeur exacte (`=π/4`) ; (b) des nombres seulement, comme aujourd'hui. Reco : (a).
+- **Q-C8c-5 — Les commandes de données** (`.relever`, `.simuler`, `.fréquence`, `.échantillons`,
+  `.croiser`, `.filtrer`, `.comparer`). La phase 0 de C8 disait « elles reçoivent la mémoire au
+  lieu de l'Atelier, sans changement de réponse ». La sonde montre qu'elles créent leurs listes
+  par une étape qu'on annule : sans l'Atelier, l'annulation serait à refaire. Personne d'autre ne
+  les appelle (le tirage reste à la calculatrice, décision 17). (a) Les laisser à l'Atelier,
+  hors du chantier (l'ADR le dira) ; (b) les passer à la mémoire quand même, dans C8c. Reco : (a).
+- **Q-C8c-6 — Découpage.** (a) Une seule PR (registre, Atelier, réponses des questions 1 à 4) ;
+  (b) deux : le registre d'abord, l'Atelier ensuite. Reco : (a).
+
+**Vus, non touchés** : `.tabuler f'` refusé (« « f' » n'existe pas dans l'atelier… », alors que
+`f'(1)` se calcule) et `.tabuler f^-1` répond la même phrase sans dire qu'il faut d'abord
+`.réciproque f` — pas de cas réel connu, non proposés.
+
+**Tests (rouges d'abord)** : la sonde devient `tabuler-au-registre.test.ts` (registre avec et sans
+contexte, `pnpm math`, Atelier à la lettre, grille) ; `tabuler.test.ts`, `morceaux-tabuler.test.ts`
+inchangés sauf réponses de Q-C8c-2 et 4. Revue : `code-reviewer` Opus. Pas de migration. Session
+« calc » prévenue de la forme des lignes rangées avant le merge.
