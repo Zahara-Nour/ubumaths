@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -209,6 +209,42 @@ lycée de la calculatrice : refusées (décision 13).
   liste des tirages ne sont pas annoncés en bloc.
 - Refus d'une phrase (K4-E1) : bornes non entières, a > b, n nul ou non entier, urne vide, couleur
   sans nom, deux couleurs du même nom, nombre de boules non entier.
+
+## Fonctions (K8)
+
+- **Où** : `fonctions.ts` (liste, outils, habillage), `FonctionsApp.svelte` (écran) ; branchée dans
+  la coquille et dans le panneau d'une question (`QuestionCalculatorPanel`, copie Q-K8-5).
+- **Liste** (Q-K8-1 (a)) : les fonctions de la mémoire des noms, celles de Calculs
+  (`curveFunctionsOf`) ; tracées par le grapheur (un `GrapheurStore` à l'application) avec leur
+  corps du contexte de calcul (`contextOf`, noms remplacés, lu en degrés en DEG : K8-N4). Œil =
+  courbe cachée (non gardé d'une visite à l'autre) ; toucher une fonction la choisit ; « + Fonction »
+  ouvre la case `g(x) = ▢` (première lettre libre de f, g, h, k, m, p…), « Modifier » la même case
+  pour f. La ligne `g(x) = …` passe par `runCalculsLine` : mêmes refus, même « Remplacer f ? ».
+- **Courbe** : `GraphSVG` avec `analysisMarks={false}` (aucune marque d'office, Q-K8-4 et K8-L3) ;
+  la fonction choisie porte le point glissant de l'Atelier (`reading`), qui lit l'image (K8-N2) ;
+  « Ajuster » au premier tracé ; boutons ± / maison / Ajuster, RAD / DEG au lycée.
+- **« Sur la courbe »** (lycée) : zéros, minimum / maximum, antécédents de k, intersection,
+  nombre dérivé et tangente, intégrale, sur la fonction choisie. Les cases (k ; a ; a puis b) se
+  tapent l'une après l'autre dans la saisie (le `NaturalField` et le clavier de la calculatrice).
+  `runCurveTool` tape au registre la ligne d'un élève, **avec le contexte de la calculatrice lu
+  en radians** (en DEG, les corps y sont déjà convertis ; `.solve` ne range aucun point pour une
+  réponse en degrés) : `.solve f(x) = 0 | k | g(x) dans ]a ; b[` (fenêtre arrondie vers
+  l'extérieur, `outwardBounds`), `.variations f(x) dans …`, `.tangent f(x) en a`,
+  `.integrate f(x) de a à b`. Une case (k, a, b) est d'abord lue par le registre dans l'unité
+  choisie (valeur exacte pour le titre, valeur pour le dessin ; en DEG, une case trigonométrique
+  passe par sa valeur).
+- **Résultat** : points rangés de la réponse, seuls ceux de la fenêtre (Q-K8-3 (a)), **12 au
+  plus** (« Trop de points : resserre la fenêtre. », K8-L1) ; aucun → « Aucun zéro / extremum /
+  antécédent de k / point d'intersection dans la fenêtre. » (K8-L2, aussi depuis
+  `EQUATION_UNSOLVED` et `VARIATIONS_UNSUPPORTED`) ; les autres refus du registre, mot pour mot
+  (K8-E1). Extremum (Q-K8-6) : « maximum » ou « maximum local » d'après l'étude de f sur tout
+  son ensemble (`.variations f(x)` sans `dans`) ; à défaut, « maximum sur la fenêtre » ou
+  « maximum local » d'après la fenêtre. Chaque coordonnée est habillée comme Calculs (décision 14) : l'exacte et son
+  approchée à 7 chiffres, que le registre donne en relisant l'écriture exacte (`fullDecimal`) ;
+  l'approchée seule quand l'exacte manque. Marques sur le dessin (`overlay`), droite y = k,
+  tangente et aire par le grapheur (`tangentAt`, `integral` de la fonction).
+- **Copie** (Q-K8-5) : dans une question, chaque ligne propose exacte / approchée (l'extremum :
+  sa valeur ; l'intersection : le couple).
 
 ## Pièges
 
