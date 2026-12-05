@@ -19,7 +19,8 @@ _Mis à jour le 2026-12-05, phase 0 du branchement sur l'Atelier envoyée à Dav
   caractère perdu si on tape juste après le clic dans le champ (attendre 400 ms). K11b attend V188.
   `2^(10^9)` exact gèle.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`
-  (vide, serveur de dev sur 5176).
+  (vide, serveur arrêté). Extraction : worktree `ubumaths-wt-conduite-commune`, branche
+  `refactor/conduite-commune`, qui prévient au merge.
 
 ---
 
