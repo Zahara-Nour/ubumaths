@@ -1,6 +1,6 @@
 """Écrit les modèles neufs du chantier series-1spe-suites dans scripts/questions/1spe-series-suites/.
 
-Phase 0 : docs/wip/series-1spe-suites-progress.md, section « Lot des modèles : phase 0 », validée par
+Phase 0 : docs/archive/wip/series-1spe-suites-progress.md, section « Lot des modèles : phase 0 », validée par
 David le 2026-12-05 (« je valide ») : 24 modèles (A à F, n° 1 à 24 ; B9b né de la coupe de B9).
 
 - Marqueur « question de cours » (`options.courseQuestion`) sur les Cours et les Méthodes ; les cartes
