@@ -43,8 +43,16 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 	resoudre: 'Résoudre'
 };
 
-/** Les applications déjà construites (K1 : Calculs, K4 : Hasard, K8 : Fonctions ; les autres suivent). */
-export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs', 'fonctions', 'hasard']);
+/**
+ * Les applications déjà construites (K1 : Calculs, K4 : Hasard, K8 : Fonctions,
+ * K11a : Statistiques à une variable ; les autres suivent).
+ */
+export const READY_APPS: ReadonlySet<AppId> = new Set([
+	'calculs',
+	'fonctions',
+	'hasard',
+	'statistiques'
+]);
 
 /**
  * Les commandes en mots qui n'ont pas d'application à elles (décision 22,
@@ -60,7 +68,8 @@ export const PRESET_COMMANDS: Readonly<Record<Preset, readonly string[]>> = {
 /**
  * Les commandes qui font ce que fait une application : acceptées seulement si
  * l'une de ces applications est là (décision 22). `intégrer` : Fonctions du
- * lycée seulement.
+ * lycée seulement ; `ajustement` (deux variables) : Statistiques du lycée
+ * seulement (décisions 11 et 16).
  */
 const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
 	['résoudre', ['resoudre']],
@@ -72,6 +81,9 @@ const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
 	['binomiale', ['probabilites']],
 	['géométrique', ['probabilites']]
 ]);
+
+/** Des commandes d'application que le collège n'a pas : l'analyse, les deux variables. */
+const LYCEE_ONLY_COMMANDS: ReadonlySet<string> = new Set(['intégrer', 'ajustement']);
 
 /**
  * `simuler` (décision 22) : le tirage reste à l'application Hasard (décision
@@ -112,7 +124,7 @@ export function commandStatus(
 	const owners = APP_COMMANDS.get(french);
 	if (owners === undefined)
 		return PRESET_COMMANDS.lycee.includes(french) ? 'app-missing' : 'unknown';
-	if (french === 'intégrer' && preset !== 'lycee') return 'app-missing';
+	if (LYCEE_ONLY_COMMANDS.has(french) && preset !== 'lycee') return 'app-missing';
 	return owners.some((app) => presentApps(preset, apps).includes(app)) ? 'accepted' : 'app-missing';
 }
 

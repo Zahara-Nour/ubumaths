@@ -73,13 +73,13 @@ describe('case « Calculatrice » de l’éditeur (K3-N1)', () => {
 	});
 
 	it('la dernière application ne se décoche pas ; sans application prête, un avertissement', async () => {
-		const { container, read } = await mount(['4'], { preset: 'college', apps: ['statistiques'] });
-		expect(checkbox(container, 'Statistiques (bientôt)').disabled).toBe(true);
+		const { container, read } = await mount(['4'], { preset: 'lycee', apps: ['suites'] });
+		expect(checkbox(container, 'Suites (bientôt)').disabled).toBe(true);
 		expect(container.textContent).toContain("l'élève ne verra pas de bouton");
 
 		await userEvent.click(checkbox(container, 'Calculs'));
 		flushSync();
-		expect(read()).toEqual({ preset: 'college', apps: ['calculs', 'statistiques'] });
+		expect(read()).toEqual({ preset: 'lycee', apps: ['calculs', 'suites'] });
 		expect(container.textContent).not.toContain("l'élève ne verra pas de bouton");
 	});
 });

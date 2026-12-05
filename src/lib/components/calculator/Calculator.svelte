@@ -7,7 +7,8 @@
 	Elle rouvre là où l'élève l'a laissée : l'état reste dans le navigateur
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
-	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; les autres tuiles annoncent leur arrivée.
+	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; K11a : Statistiques ; les autres
+	tuiles annoncent leur arrivée.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -16,6 +17,8 @@
 	import CalculsApp from './CalculsApp.svelte';
 	import HasardApp from './HasardApp.svelte';
 	import FonctionsApp from './FonctionsApp.svelte';
+	import StatistiquesApp from './StatistiquesApp.svelte';
+	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
@@ -37,6 +40,7 @@
 		saveState,
 		setHasard,
 		setNames,
+		setStatistiques,
 		type CalculatorState,
 		type CalculsLine,
 		type StateStorage
@@ -79,6 +83,11 @@
 	function changeHasard(settings: HasardSettings) {
 		if (preset === null) return;
 		update(setHasard(calculator, preset, settings));
+	}
+
+	function changeStatistiques(rows: readonly StatRow[]) {
+		if (preset === null) return;
+		update(setStatistiques(calculator, preset, rows));
 	}
 
 	/** La mémoire des noms a changé : ses lignes sont gardées avec l'état (Q-K7-3). */
@@ -179,6 +188,14 @@
 			<HasardApp settings={current.hasard ?? DEFAULT_HASARD} onsettings={changeHasard} />
 		{:else if engine === null || memories === null}
 			<p class="py-6 text-center text-muted-foreground">Chargement…</p>
+		{:else if current.app === 'statistiques'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<StatistiquesApp
+				{engine}
+				{preset}
+				rows={current.statistiques ?? emptyRows()}
+				onrows={changeStatistiques}
+			/>
 		{:else if current.app === 'fonctions'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
 			<FonctionsApp

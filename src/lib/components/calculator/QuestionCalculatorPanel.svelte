@@ -53,6 +53,8 @@
 	import { createNameMemory } from '#lib/calculator/names.ts';
 	import HasardApp from './HasardApp.svelte';
 	import FonctionsApp from './FonctionsApp.svelte';
+	import StatistiquesApp from './StatistiquesApp.svelte';
+	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
@@ -115,6 +117,8 @@
 	const memory = createNameMemory();
 	let ans = $state<string | null>(null);
 	let hasard = $state<HasardSettings>(DEFAULT_HASARD);
+	/** La grille de Statistiques (K11a-L1) : le temps de la question */
+	let statRows = $state.raw<readonly StatRow[]>(emptyRows());
 	// Une seule application : ouverte directement, sans accueil (décision 9)
 	// svelte-ignore state_referenced_locally
 	let app = $state<AppId | null>(apps.length === 1 ? apps[0] : null);
@@ -272,6 +276,16 @@
 		<HasardApp settings={hasard} onsettings={(next) => (hasard = next)} />
 	{:else if engine === null}
 		<p class="py-6 text-center text-muted-foreground">Chargement…</p>
+	{:else if app === 'statistiques'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<StatistiquesApp
+			{engine}
+			{preset}
+			rows={statRows}
+			onrows={(next) => (statRows = next)}
+			{apps}
+			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
+		/>
 	{:else if app === 'fonctions'}
 		<h2 class="sr-only">{APP_LABELS[app]}</h2>
 		<FonctionsApp

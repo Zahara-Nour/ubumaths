@@ -26,6 +26,7 @@ import {
 	type Experiment,
 	type HasardSettings
 } from './hasard';
+import { MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiques';
 
 // Types
 
@@ -59,6 +60,8 @@ export interface PresetCalculator {
 	readonly hasard?: HasardSettings;
 	/** Les noms (K7, Q-K7-3), en lignes de texte relues par `restoreNames` ; absents : aucun */
 	readonly names?: readonly string[];
+	/** La grille de Statistiques (K11a-L1), telle que tapée ; absente : une grille vide */
+	readonly statistiques?: readonly StatRow[];
 }
 
 export interface CalculatorState {
@@ -122,6 +125,17 @@ const hasardSchema = z.strictObject({
 	urn: z.array(z.strictObject({ name: field, count: field })).max(MAX_URN_COLORS)
 });
 
+/** Une case de la grille : rendue en `{@html}`, donc la liste blanche aussi (vide permis). */
+const cell = z
+	.string()
+	.max(MAX_CELL_LENGTH)
+	.refine((latex) => latex === '' || isSafeLatex(latex));
+
+const statRowsSchema = z
+	.array(z.strictObject({ value: cell, count: cell }))
+	.min(1)
+	.max(MAX_ROWS);
+
 function calculatorSchema(preset: Preset) {
 	return z.object({
 		app: z
@@ -133,7 +147,9 @@ function calculatorSchema(preset: Preset) {
 		// Abîmés : ceux de départ, le reste de l'état est gardé
 		hasard: hasardSchema.optional().catch(undefined),
 		// Relus par le geste de la mémoire (`restoreNames`) : une ligne refusée y tombe
-		names: z.array(z.string().max(MAX_NAME_LINE_LENGTH)).max(MAX_NAMES).optional().catch(undefined)
+		names: z.array(z.string().max(MAX_NAME_LINE_LENGTH)).max(MAX_NAMES).optional().catch(undefined),
+		// Abîmée : une grille vide, le reste de l'état est gardé
+		statistiques: statRowsSchema.optional().catch(undefined)
 	});
 }
 
@@ -217,6 +233,15 @@ export function setHasard(
 	hasard: HasardSettings
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, hasard }));
+}
+
+/** La grille de Statistiques (K11a-L1), après chaque case tapée. */
+export function setStatistiques(
+	state: CalculatorState,
+	preset: Preset,
+	statistiques: readonly StatRow[]
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, statistiques }));
 }
 
 /** Les noms (K7), après chaque geste de la mémoire. */

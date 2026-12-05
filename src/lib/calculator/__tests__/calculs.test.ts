@@ -192,8 +192,10 @@ describe('K1-L1 — commande d’une application absente', () => {
 		);
 	});
 
-	it('stats → même refus ; simuler au lycée → même refus', () => {
-		expect(shown(run('\\text{stats}\\,1;2;3', 'lycee'))).toMatch(/pas dans cette calculatrice/);
+	it('binomiale → même refus ; simuler au lycée → même refus', () => {
+		expect(shown(run('\\text{binomiale}\\,10\\,0{,}3', 'lycee'))).toMatch(
+			/pas dans cette calculatrice/
+		);
 		expect(shown(run('\\text{simuler}\\,10', 'lycee'))).toMatch(/pas dans cette calculatrice/);
 	});
 
