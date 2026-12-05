@@ -1,21 +1,26 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; prochaine : C8c
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; prochaine : C9
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, C8c codée et revue (après #3657)._
+_Mis à jour le 2026-12-05, après #3662 (C8c : `.tabuler` au registre)._
 
-- **État** : C8c codée, revue Opus corrigée, PR ouverte (section « PR C8c — fait »). Session
-  « calc » prévenue de la forme de `tabulation`.
-- **Prochaine action** : CI verte → merge, puis phase 0 de **C9** (dernier état caché, clôture).
-  V188 : K11b.
-- **En attente de David** : rien.
-- **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
-  route, David est à distance ; tests client des `.svelte` touchés fichier par fichier avant push.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c8c`, `feat/registre-reference-c8c`.
+- **État** : C8c mergée (#3662) : `.tabuler` au registre (fonctions, `f'`, suites), réponse
+  rangée `tabulation` (avec `latex`, demande de « calc »), Atelier par le registre. C8 close.
+- **Prochaine action** : phase 0 de **C9** (dernier état caché : mode, dernière expression,
+  dernière grandeur ; le sac ; `.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'` ;
+  gardes ; doc versée). V188 : K11b.
+- **En attente de David** : supprimer la sonde non suivie
+  `ubumaths-wt-registre-reference-c8c/src/lib/atelier/__tests__/sonde-pi.test.ts` (`rm`), puis
+  retirer ce worktree et sa branche (`git worktree remove` + `git branch -d`).
+- **Pièges** : jamais de commande de la liste `ask` en cours de route, David est à distance ;
+  une sonde vitest se met dans le fichier de test FINAL (sinon un `rm` à demander).
+- **Worktree / branche** : c8c à retirer (ci-dessus) ; C9 → `ubumaths-wt-registre-reference-c9`.
+
+- **Bloc précédent (C8c codée et revue)** : PR ouverte, session « calc » prévenue.
 
 - **Bloc précédent (après #3657)** : C10c mergée ; prochaine : phase 0 de C8c.
 
