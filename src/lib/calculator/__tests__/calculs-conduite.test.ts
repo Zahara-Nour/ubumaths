@@ -44,7 +44,7 @@ const SOLVE_REFUSED =
 const DIFFERENCES: Readonly<Record<string, string>> = {
 	// Q-K7-4 : rien n'est gardé ; c n'existe pas, `c(2)` est le produit (l'Atelier : c en attente)
 	'c(x)=kx': '« k » n’a pas de valeur : définis d’abord k.',
-	'c(2)': '2 c',
+	'c(2)': '2 c', // pas un refus
 	'f(x)=x^2\\text{ sur }[0;5]': 'Un ensemble après « sur » n’est pas dans cette calculatrice.',
 	'f(7)': 'Fonction inconnue : f — définis-la d’abord, par exemple f(x) = x^2',
 	'h(x)=x\\text{ pour }x<0;x^2\\text{ pour }x\\ge0':
@@ -96,14 +96,23 @@ function calcShown(outcome: CalculsOutcome): string {
 	return outcome.kind;
 }
 
-/** Ce que l'Atelier montre de la même ligne, dans les mêmes termes. */
+/** Pour la sonde : une réponse se distingue d'un refus (revue de B1 : `2+` montré en réponse). */
+function calcCompared(outcome: CalculsOutcome): string {
+	return outcome.kind === 'refusal' ? `REFUS ${outcome.message}` : calcShown(outcome);
+}
+
+/** Ce que l'Atelier montre de la même ligne, dans les mêmes termes (refus marqués). */
 function atelierShown(result: CalcResult): string {
 	switch (result.kind) {
 		case 'calcul':
 		case 'commande':
-			return result.latex ?? result.output.replace(/^Erreur de calcul : /, '');
+			if (result.latex !== undefined) return result.latex;
+			// Un calcul sans résultat : l'erreur que la conduite recopie (`2+`, `1/0`)
+			return result.kind === 'calcul' && result.ast === undefined
+				? `REFUS ${result.output.replace(/^Erreur de calcul : /, '')}`
+				: result.output;
 		case 'refus':
-			return result.note === undefined ? result.message : `${result.message} ${result.note}`;
+			return `REFUS ${result.note === undefined ? result.message : `${result.message} ${result.note}`}`;
 		case 'definition':
 			return result.object.status === 'ok' ? 'stored' : 'pending';
 		case 'vide':
@@ -151,11 +160,53 @@ describe('B1 — nominal : la réponse de l’Atelier, habillée par la calculat
 		expect(calculator()('\\frac{1}{0}')).toEqual({ kind: 'refusal', message: 'Division par zéro' });
 	});
 
+	it('2+ : une erreur de lecture reste un refus (revue de B1)', () => {
+		expect(calculator()('2+')).toEqual({
+			kind: 'refusal',
+			message: 'Expression incomplète : il manque quelque chose à la fin'
+		});
+	});
+
+	it('3 km : la grandeur seule, pas « 3 km = 3 km » (revue de B1)', () => {
+		expect(calculator()('3\\,km')).toEqual({
+			kind: 'answer',
+			exact: '3~\\mathrm{km}',
+			ans: '3~\\mathrm{km}'
+		});
+	});
+
 	it('DEG : cos(60) → 1/2, et le corps d’une fonction lu en degrés (Q-K7-1)', () => {
 		const run = calculator('lycee', 'deg');
 		expect(calcShown(run('\\cos(60)'))).toBe('\\dfrac{1}{2}');
 		run('h(x)=\\cos(x)');
 		expect(calcShown(run('h(60)'))).toBe('\\dfrac{1}{2}');
+	});
+});
+
+describe('B1 — DEG : une commande qui cite un nom le lit en degrés (revue de B1)', () => {
+	it('f(x) = cos(x) : intégrer, simplifier, évaluer, dériver, tabuler', () => {
+		const run = calculator('lycee', 'deg');
+		run('f(x)=\\cos(x)');
+		expect(calcShown(run('\\text{intégrer }f\\text{ de }0\\text{ à }90'))).toBe(
+			'\\dfrac{180}{\\pi}'
+		);
+		expect(calcShown(run('\\text{simplifier }f(60)'))).toBe('\\dfrac{1}{2}');
+		expect(calcShown(run('\\text{évaluer }f(x)\\text{ en }x=60'))).toBe('f(60) = \\dfrac{1}{2}');
+		expect(calcShown(run('\\text{dériver }f'))).toContain(
+			'\\sin\\left( \\dfrac{\\pi x}{180} \\right)'
+		);
+		expect(calcShown(run('\\text{tabuler }f'))).toContain('f(1) = cos(π/180) ≈ 0,9998');
+	});
+
+	it('limite de sin(x)/x en 0 → π/180 ; une valeur nommée aussi (a = sin(30))', () => {
+		const run = calculator('lycee', 'deg');
+		run('g(x)=\\sin(x)');
+		expect(calcShown(run('\\text{limite }\\frac{g(x)}{x}\\text{ en }0'))).toMatch(
+			/= \\dfrac\{\\pi\}\{180\}$/
+		);
+		run('a=\\sin(30)');
+		run('k(x)=ax');
+		expect(calcShown(run('\\text{dériver }k'))).toBe("k'\\left( x \\right) = \\dfrac{1}{2}");
 	});
 });
 
@@ -220,6 +271,11 @@ describe('B1 — erreur : ce que la calculatrice n’a pas, dit par elle', () =>
 		});
 	});
 
+	it('v_{max} n’est pas un terme de suite ; u_{n+1} si (revue de B1)', () => {
+		expect(calcShown(calculator()('2v_{max}'))).toBe('2 v_{m a x}');
+		expect(calculator()('u_{n+1}')).toEqual({ kind: 'refusal', message: SEQUENCES });
+	});
+
 	it('une valeur gardée sous le nom u_1 n’est pas une suite', () => {
 		const run = calculator();
 		expect(run('u_1=4')).toMatchObject({ kind: 'refusal' });
@@ -238,13 +294,13 @@ describe.each(['sonde-cas.json', 'sonde-vrai-champ.json'])(
 				const run = calculator();
 				const atelier = { atelier: new Atelier(), engine: new WebReplEngine() };
 				for (const [, latex] of group) {
-					const calc = calcShown(run(latex));
+					const calc = calcCompared(run(latex));
 					const expected = DIFFERENCES[latex];
 					const typed = calcTextOf(latex, engine.allWords);
 					if (!typed.ok) throw new Error(`${latex} ne se lit pas`);
 					const answer = atelierShown(runInput(atelier, typed.text));
 					if (expected !== undefined) {
-						expect(calc, latex).toBe(expected);
+						expect(calc, latex).toBe(latex === 'c(2)' ? expected : `REFUS ${expected}`);
 					} else {
 						expect(calc, latex).toBe(answer);
 					}

@@ -150,8 +150,9 @@ const UNREADABLE = 'Cette ligne ne se lit pas.';
 /** Une ligne que la conduite rangerait (une courbe, une loi…) : la calculatrice ne la garde pas. */
 const NOT_KEPT = 'Cette ligne ne se garde pas dans cette calculatrice.';
 
-/** Un terme de suite cité (`u_3`, `v_{10}`) : les suites ne sont pas (encore) dans la calculatrice. */
-const SEQUENCE_TERM_CITED = /(?<![A-Za-z\\])[uvw]_(?:\d+|\{[^{}]*\})/;
+/** Un terme de suite cité (`u_3`, `v_{10}`, `u_{n+1}` ; pas `v_{max}`) : les suites ne sont pas (encore) dans la calculatrice. */
+const SEQUENCE_TERM_CITED =
+	/(?<![A-Za-z\\])[uvw]_(?:\d+|n|\{(?:\d+|n(?:[+-]\d+)?)\})(?![A-Za-z\d])/;
 
 /** `A(1 ; 2)` : un point écrit comme au collège, une majuscule devant son couple. */
 const POINT_CALL = /^\s*[A-Z](?:_\{?\w+\}?)?\s*\([^()]*;[^()]*\)\s*$/;
@@ -466,6 +467,8 @@ function defineLine(
 	if (preview.kind === 'ranger') return refusal(NOT_KEPT);
 
 	const { plan } = preview;
+	// Un genre que `keepRefusal` n'aurait pas vu : rien n'est rangé
+	if (plan.kind !== 'value' && plan.kind !== 'function') return refusal(NOT_KEPT);
 	const confirm = confirmOf(memory, plan, replace);
 	if (confirm !== null) return confirm;
 
@@ -478,6 +481,18 @@ function defineLine(
 		kind: 'stored',
 		message: plan.existing === undefined ? 'Gardé dans la mémoire.' : 'Remplacé dans la mémoire.'
 	};
+}
+
+/**
+ * Une grandeur (Q-B1) : l'approchée écrit son unité `\\unit{km}`, l'exacte
+ * `\\mathrm{km}` ; écrite comme l'exacte, et seule quand elles se confondent
+ * (`3 km`, pas « 3 km = 3 km », revue de B1).
+ */
+function withUnitsWritten(shown: ReturnType<typeof dressed>): ReturnType<typeof dressed> {
+	if (shown.approx === undefined || !shown.approx.includes('\\unit{')) return shown;
+	const approx = shown.approx.replace(/\\unit\{([^{}]*)\}/g, '\\mathrm{$1}');
+	if (shown.relation === '=' && approx === shown.exact) return { exact: shown.exact };
+	return { ...shown, approx };
 }
 
 /** La réponse de la conduite, habillée par la calculatrice (décision 14). */
@@ -503,9 +518,10 @@ function outcomeOf(
 	}
 	const note = result.note === undefined ? {} : { note: result.note };
 	if (result.latex === undefined) {
-		// Une erreur du registre (`1/0`) : la phrase, en refus
-		if (CALCULATION_ERROR.test(result.output)) {
-			return refusal(result.output.replace(CALCULATION_ERROR, ''));
+		// Un calcul sans résultat (ni LaTeX ni arbre) : une erreur de lecture (`2+`) ou du
+		// registre (`1/0`) que la conduite recopie ; la phrase, en refus
+		if (result.kind === 'calcul' && result.ast === undefined) {
+			return refusal(result.output.replace(CALCULATION_ERROR, '') || UNREADABLE);
 		}
 		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
 	}
@@ -518,7 +534,7 @@ function outcomeOf(
 		...(result.fullDecimal !== undefined && { fullDecimal: result.fullDecimal }),
 		...(result.fullDecimalExact !== undefined && { fullDecimalExact: result.fullDecimalExact })
 	};
-	const shown = dressed(answered, angleUnit);
+	const shown = withUnitsWritten(dressed(answered, angleUnit));
 	if (shown.exact === undefined && shown.approx === undefined) {
 		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
 	}

@@ -49,9 +49,11 @@ montrée par la carte d'une mesure).
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 
 - `readContext` : le contexte de calcul tel que l'outil le lit, appliqué à chaque calcul du
-  registre (`calculate`). La calculatrice en degrés y relit le corps de ses fonctions en degrés
-  (`inCalculatorUnit` de `calculator/calculs.ts`). Les étapes et les remplacements de noms lisent
-  encore le contexte de la mémoire tel quel.
+  registre (`calculate`, `.tabuler`) et à chaque lecture qui remplace un nom par sa formule
+  (`sessionContextOf` : `.intégrer f`, `.dériver f`, `.évaluer`, `.limite`…). La calculatrice en
+  degrés y relit le corps de ses fonctions et ses valeurs en degrés (`inCalculatorUnit` de
+  `calculator/calculs.ts`). Seuls les boutons d'une carte (`runAction`, Atelier seulement) lisent
+  le contexte de la mémoire tel quel.
 
 ## L'aperçu (`previewInput`)
 

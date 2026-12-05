@@ -94,7 +94,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   `h(x) = cos(x)`, `h(60)` → 1/2 ; `a = sin(30)`, `a` → 1/2 ;
   `k(x) = arccos(x)`, `k(1/2)` → 60. Fait dans le contexte que la calculatrice donne
   (`contextOf`, et `readContext` de la session de la conduite, appliqué à chaque calcul du
-  registre), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
+  registre et à chaque remplacement d'un nom par sa formule : `intégrer f`, `dériver f`,
+  `tabuler f`), donc pour les calculs comme pour les commandes ; l'Atelier, qui ne donne pas
   d'`angleUnit`, ne change pas.
 - **Bande « Mémoire »** (Q-K7-2, `CalculsApp.svelte`) : au-dessus de l'historique, chaque nom
   avec sa définition (`nameChipsOf`, `fieldLatexOf`) ; le toucher l'insère (`f(▢)` pour une
