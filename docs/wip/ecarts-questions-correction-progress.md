@@ -2,15 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant la première PR._
+_Mis à jour le 2026-12-05, à l'ouverture de la PR._
 
-- **État** : les quatre écarts corrigés sur la branche (tests verts). Décisions de David prises
-  (§ Phase 0).
-- **Prochaine action** : revue `code-reviewer` (Opus : mathAST et correction des
-  réponses), `check:incremental`, `types:cliquet`, une seule PR.
+- **État** : les quatre écarts corrigés (L87, E95, V156, V137) ; revue `code-reviewer` (Opus) sans
+  finding bloquant ; PR ouverte, CI en cours.
+- **Prochaine action** : merge à la CI verte ; puis, sur `main`, barrer L87, V137, V156, E95 au
+  registre, `fait (#PR, date)` dans `ecarts-lots.md`, journal archivé.
 - **En attente de David** : rien.
-- **Pièges en cours** : V137 et V156 touchent mathAST (pas en même temps qu'un lot mathAST) ; preuves
-  rejouées par `ECARTS_PREUVES=1 pnpm exec vitest run --project=ecarts <fichier> -t <id>`.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-questions-correction` · `fix/ecarts-questions-correction`.
 
 ## Écarts du lot
@@ -65,3 +64,14 @@ Questions posées le 2026-12-04, recommandations données le 2026-12-05, « ok �
 - **V156** : toute factorisation complète et juste est juste, quels que soient les signes des
   facteurs (mêmes facteurs à un signe près, tout ordre).
 - **E95** : 7√(1/2) pour 7/√2 → case orange, « juste, mais pas écrite sous la forme demandée ».
+
+## Revue (2026-12-05)
+
+`code-reviewer` (Opus) : rien de bloquant. Repris : commentaire de `hasRootOfFraction` (toute
+racine d'une fraction, ∛(1/2) compris) ; invariant « indice minimal » dit non garanti par
+`createRadical`, `mulRadicalsSameIndex`, `mulRadicals` (sans appelant hors de `radical.ts`).
+Laissés : coût d'un `integerNthRoot` de plus par racine carrée (négligeable) ; `(3 − x)²` pour
+`(x − 3)²` toujours refusé pour la forme (puissances hors V156, côté prudent) ; `√(8/9)` acceptable
+(lettre de la décision, aucune réponse du modèle n'y mène). Relevé hors périmètre, non inscrit (pas
+de cas réel) : `areEquivalent('\sqrt{2}', '\sqrt[1000]{2^{500}}')` ne rend pas la main, sur `main`
+aussi.

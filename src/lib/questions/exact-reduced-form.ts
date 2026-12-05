@@ -444,7 +444,7 @@ export function analyzeExactNoRadicalDenominator(
 	return analysis;
 }
 
-/** Une racine carrée d'une fraction non entière (√(1/2), √(9/2)) est écrite dans `node` */
+/** Une racine (carrée ou d'indice n) d'une fraction non entière (√(1/2), ∛(1/2)) est écrite dans `node` */
 function hasRootOfFraction(node: MathNode): boolean {
 	if (node.type === 'function' && node.name === 'sqrt' && node.args.length === 1) {
 		const radicand = extractExactRational(node.args[0]);

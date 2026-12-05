@@ -20,7 +20,7 @@ function statusOf(expected: string, answer: string): string {
 		templateId: 'v156',
 		statement: 'Factorise' as ResolvedMarkdown,
 		blanks: [{ expectedAnswer: expected, type: 'math' }],
-		grades: ['1SPE'],
+		grades: ['1_SPE'],
 		level: 1,
 		generatedAt: '2026-12-05T00:00:00.000Z'
 	};
