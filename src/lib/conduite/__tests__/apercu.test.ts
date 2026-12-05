@@ -99,6 +99,23 @@ describe("l'aperçu d'une ligne qui ne range rien : sa réponse, mot pour mot", 
 		previewInput(session, '2+3');
 		expect(session.atelier.memory.lastAnswer).toEqual(previous);
 	});
+	// L149 : la conversion calcule la grandeur, puis `.convertir` la relit ; l'aperçu
+	// ne la range pas, et répondait « Il n'y a pas de grandeur à convertir »
+	it.each(['3 km en m', '2 h 30 min en min', '1,5 kg en g'])('une conversion : %s', (line) => {
+		expect(previewInput(sessionWith(), line)).toEqual({
+			kind: 'reponse',
+			result: runInput(sessionWith(), line)
+		});
+	});
+
+	it('une conversion ne laisse ni grandeur ni dernière réponse dans la mémoire', () => {
+		const session = sessionWith();
+		runInput(session, '5 km');
+		const previous = session.atelier.memory.lastAnswer;
+		previewInput(session, '3 h en min');
+		expect(session.atelier.memory.lastAnswer).toEqual(previous);
+		expect(runInput(session, '.convertir m')).toMatchObject({ output: '5 km = 5000 m' });
+	});
 });
 
 describe("l'aperçu d'une ligne qui range autre chose qu'une définition : « à lancer pour de vrai »", () => {

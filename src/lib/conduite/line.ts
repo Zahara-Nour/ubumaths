@@ -22,7 +22,7 @@ import { assignmentRefusal } from '#lib/mathAST/cli/core/assignment-refusal.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
-import type { CalculationContext } from '#lib/mathAST/cli/core/calculation-context.ts';
+import type { CalculationContext, LastAnswer } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
 import { numericNode } from '#lib/mathAST/common/numeric.ts';
@@ -251,6 +251,11 @@ export interface LineSession {
 	 * mémoire (PR C9a, C9-L1). Absent : la console de l'élève.
 	 */
 	readonly quiet?: true;
+	/**
+	 * La dernière réponse d'une ligne `quiet`, que la mémoire ne garde pas, rendue
+	 * à l'appelant qui la relit aussitôt : la conversion d'un aperçu (L149).
+	 */
+	readonly quietAnswer?: (answer: LastAnswer) => void;
 	/**
 	 * La valeur approchée à pleine précision du registre (`fullDecimal`), portée
 	 * par les lignes de calcul : la calculatrice écrit ses chiffres significatifs
@@ -1133,6 +1138,8 @@ function calculate(
 	if (session.quiet !== true) {
 		if (result.mode !== undefined) memory.setCalcMode(result.mode);
 		if (result.lastAnswer !== undefined) memory.setLastAnswer(result.lastAnswer);
+	} else if (result.lastAnswer !== undefined) {
+		session.quietAnswer?.(result.lastAnswer);
 	}
 	return result;
 }
@@ -2795,9 +2802,26 @@ function convertNaturally(
 			message: `« ${conversion.quantity} » n'est pas une grandeur : il n'y a rien à convertir en ${conversion.unit}.`
 		};
 	}
-	computeInput(session, conversion.quantity, provenance);
-	const converted = runCommand(session, `.convertir ${conversion.unit}`);
+	// Une session `quiet` (l'aperçu de la calculatrice) ne range pas la grandeur :
+	// `.convertir` la relit dans le contexte, où elle est posée (L149)
+	let answer: LastAnswer | undefined;
+	const computing =
+		session.quiet === true
+			? { ...session, quietAnswer: (last: LastAnswer) => (answer = last) }
+			: session;
+	computeInput(computing, conversion.quantity, provenance);
+	const converted = runCommand(withPrevious(session, answer), `.convertir ${conversion.unit}`);
 	return converted.kind === 'commande' ? { ...converted, input } : converted;
+}
+
+/** La session qui lit `previous` comme dernière réponse, s'il y en a une. */
+function withPrevious(session: LineSession, previous: LastAnswer | undefined): LineSession {
+	if (previous === undefined) return session;
+	const read = session.readContext;
+	return {
+		...session,
+		readContext: (live) => ({ ...(read === undefined ? live : read(live)), previous })
+	};
 }
 
 /**
