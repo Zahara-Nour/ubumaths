@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3661._
 
-- **État** : les quatre écarts corrigés (L87, E95, V156, V137) ; revue `code-reviewer` (Opus) sans
-  finding bloquant ; PR ouverte, CI en cours.
-- **Prochaine action** : merge à la CI verte ; puis, sur `main`, barrer L87, V137, V156, E95 au
-  registre, `fait (#PR, date)` dans `ecarts-lots.md`, journal archivé.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-questions-correction` · `fix/ecarts-questions-correction`.
+- **État** : lot fini. L87, V137, V156, E95 corrigés (#3661, mergée le 2026-12-05), barrés au
+  registre ; `fait (#3661)` dans `ecarts-lots.md` ; journal archivé.
+- **Prochaine action** : aucune (`/prendre-lot` pour le lot suivant).
+- **En attente de David** : rien. · **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pr:merger`.
 
 ## Écarts du lot
 
