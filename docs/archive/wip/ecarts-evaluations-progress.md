@@ -2,18 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3666. Lot clos._
 
-- **État** : D22 et D23 codés, revus (`code-reviewer` + `security-auditor` sans bloquant), points de
-  revue (a)-(f) corrigés (§ « Corrections après revue »). PR ouverte, `pnpm pr:merger` en fond.
-- **Prochaine action** : PR mergée → avant `db:migrate` : `migration list --linked` (rien d'autre en
-  attente), plus les lectures prod de l'audit (fonctions qui appellent `student_can_read_evaluation`,
-  policies sur `student_can_read_*`, nombre d'évaluations par statut ; MCP lecture seule) →
-  `db:migrate` → barrer D22, D23 → clore le lot.
-- **En attente de David** : rien (phase 0 validée le 2026-12-05).
-- **Pièges en cours** : base LOCALE déjà migrée ; écart L147 (RPC sans filtre des membres archivés)
-  au registre, hors de ce lot.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-evaluations` · `fix/ecarts-evaluations`.
+- **État** : D22 et D23 livrés (#3666 mergée), migration `20261205072436` appliquée en prod
+  (`db:migrate`, seule en attente), D22 et D23 barrés au registre, journal archivé.
+- **Lectures de l'audit** : le MCP prod a refusé la connexion (jeton absent) ; faites sur la pile
+  locale, qui suit les mêmes migrations. Seuls `student_can_read_series` et trois policies
+  (contrôle, série, assignation) dépendent de `student_can_read_evaluation` : c'est l'accès tranché.
+- **Prochaine action** : aucune. Le code arrive en prod au prochain `deploy:prod` (demandé par David).
+- **En attente de David** : rien.
 
 ## Constat (2026-12-05)
 
