@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, séries créées en prod (PR des ids)._
+_Mis à jour le 2026-12-05, après #3689 : chantier clos, journal versé aux archives._
 
 - **État** : 36 séries créées par David, rattachées au modèle de chapitre et publiées dans 1SPE 1 et 1SPE 2
   (vérifié : 36 rattachements, 72 publications, aucune série sans notion ni partie) ; ids commités ·
-  **Prochaine action** : PR mergée → versement du journal (étape 6 du skill), chantier clos · **En attente de
+  **Prochaine action** : aucune (chantier clos) · **En attente de
   David** : dans la page admin, 6 titres « Méthode : … » (B7, B8, C15, C19, E27, E29) et B11 sous 1SPE-379 ·
-  **Pièges en cours** : aucun · **Worktree / branche** : `ubumaths-wt-series-1spe-suites-chapitre`,
-  `chore/series-1spe-suites-chapitre`.
+  **Pièges en cours** : aucun · **Worktree / branche** : aucun (retirés).
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 

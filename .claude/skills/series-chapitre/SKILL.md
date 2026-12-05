@@ -42,6 +42,8 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
   **partie** (facultative, vide → la notion de niveau notion).
 - **Titre** : `<nom court du niveau> · <groupe> · <type>` ; bilan : `<nom court> · <partie> · Bilan`. Le nom
   court vient de `shortName` dans `src/lib/types/grades.ts` (« 1ère Spé », pas « 1re spé »).
+  Un même groupe dans deux parties (« Terme général » des arithmétiques et des géométriques) donnerait deux
+  titres identiques, que le script refuse : `<nom court> · <partie courte> · <groupe> · <type>` (Suites, 2026-12-05).
 - On peut prendre des modèles **des années antérieures** s'ils conviennent. Un modèle peut aller dans
   plusieurs séries (sa maîtrise compte partout).
 
@@ -101,6 +103,9 @@ Pièges propres à ces modèles :
 - **Le point impose le niveau** : `migration-rangement.ts` refuse un point qui n'est pas d'un niveau du
   modèle (niveaux lus **en base**). Un cours de 2de rangé sous un point de 2de → modèle **de 2de seul**
   (`grades: ['2']`), et la série de 1re spé le prend quand même. Le dire en phase 0.
+- **Titre d'un brouillon déjà en prod** : `create-questions --mettre-a-jour` refuse tout titre changé ; un
+  renommage se fait dans la page admin du modèle, par David. Un titre neuf identique à un modèle de la prod est
+  refusé aussi : le choisir distinct dès le lot.
 - **`courseCard` vaut pour tout le modèle** et le rend non évaluable : une carte « énonce la définition »
   est un **modèle à part**, jamais une variation d'un modèle de questions.
 - Méthodes : un choix multiple incomplet est jugé « forme non optimale », pas faux. Le vérifier dans
