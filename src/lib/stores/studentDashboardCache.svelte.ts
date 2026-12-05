@@ -41,6 +41,7 @@ import type { BuddyState } from '#lib/types/buddy.ts';
 import type { StudentVipCards } from '#lib/types/vip-card.ts';
 import type { StudentWarningCounts } from '#lib/server/warnings.ts';
 import { createLogger } from '#lib/utils/logger.ts';
+import { fetchStudentBuddy } from '#lib/utils/student-buddy-fetch.ts';
 import { browser } from '$app/env';
 import { SvelteMap } from 'svelte/reactivity';
 
@@ -158,13 +159,13 @@ export class StudentDashboardCache {
 	private readonly logger = createLogger('studentDashboardCache.svelte.ts', 'trace');
 
 	/**
-	 * Relecture à l'échéance (écart L43, comportement suivi par David le 2026-11-28) :
-	 * à la fin de sa durée de vie, une entrée déjà lue (récompenses, avertissements
-	 * d'une période) est relue toute seule. L'écran garde l'ancienne valeur jusqu'à
+	 * Relecture à l'échéance (écart L43, comportement suivi par David le 2026-11-28 ;
+	 * Palotin : écart L141) : à la fin de sa durée de vie, une entrée déjà lue
+	 * (récompenses, avertissements d'une période, Palotin) est relue toute seule. L'écran garde l'ancienne valeur jusqu'à
 	 * l'arrivée de la nouvelle. Un onglet caché ne relit pas : il relit quand
 	 * l'élève revient dessus. Navigateur seulement (le singleton existe aussi au
 	 * serveur, vide).
-	 * Clé : 'rewards' ou 'warnings:<periodId>'.
+	 * Clé : 'rewards', 'warnings:<periodId>' ou 'buddy'.
 	 * @private
 	 */
 	private refreshTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -364,18 +365,12 @@ export class StudentDashboardCache {
 
 	/**
 	 * Get student buddy synchronously
-	 * Returns null if cache is empty, expired, or no buddy chosen
+	 * Dernière valeur connue, même arrivée à échéance (elle est alors en cours de
+	 * relecture, écart L141) ; null si rien n'a été lu ou sans Palotin choisi.
 	 * Use in $derived for reactive UI
 	 */
 	getBuddySync(): BuddyState | null {
-		const cached = this.buddyCache;
-		const now = Date.now();
-
-		if (cached && now - cached.fetchedAt < this.BUDDY_TTL) {
-			return cached.buddy;
-		}
-
-		return null;
+		return this.buddyCache?.buddy ?? null;
 	}
 
 	// ========================================================================
@@ -580,12 +575,14 @@ export class StudentDashboardCache {
 	hydrateBuddy(buddy: BuddyState | null): void {
 		if (!buddy) {
 			this.buddyCache = null;
+			this.disarmRefresh('buddy');
 			return;
 		}
 		this.buddyCache = {
 			buddy,
 			fetchedAt: Date.now()
 		};
+		this.armRefresh('buddy', Date.now() + this.BUDDY_TTL);
 		this.log('trace', '[Cache] Hydrated buddy cache');
 	}
 
@@ -629,6 +626,7 @@ export class StudentDashboardCache {
 	 */
 	invalidateBuddy(): void {
 		this.buddyCache = null;
+		this.disarmRefresh('buddy');
 		this.log('trace', 'Cache invalidated: buddy');
 	}
 
@@ -693,6 +691,8 @@ export class StudentDashboardCache {
 		for (const [periodId, cached] of this.warningsCache) {
 			if (now - cached.fetchedAt >= this.WARNINGS_TTL) void this.refresh(`warnings:${periodId}`);
 		}
+		const buddyAge = this.buddyCache ? now - this.buddyCache.fetchedAt : 0;
+		if (buddyAge >= this.BUDDY_TTL) void this.refresh('buddy');
 	}
 
 	/**
@@ -719,6 +719,17 @@ export class StudentDashboardCache {
 				const now = Date.now();
 				this.rewardsCache = { rewards, fetchedAt: now };
 				this.armRefresh('rewards', now + this.REWARDS_TTL);
+			} else if (key === 'buddy') {
+				const before = this.buddyCache;
+				if (!before) return;
+				const buddy = await fetchStudentBuddy();
+				if (this.buddyCache !== before) return;
+				if (buddy === undefined) {
+					this.armRefresh(key, Date.now() + this.RETRY_DELAY);
+					return;
+				}
+				// Plus de Palotin côté serveur : le cache se vide, comme à l'hydratation
+				this.hydrateBuddy(buddy);
 			} else {
 				const periodId = key.slice('warnings:'.length);
 				const before = this.warningsCache.get(periodId);

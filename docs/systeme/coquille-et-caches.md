@@ -196,20 +196,24 @@ les lit dans un `$derived` se met à jour quand le cache change.
    qui repart. Les autres gardent leur horodatage. Test :
    `src/lib/stores/__tests__/cache-optimiste-echeance.test.ts`.
 
-**Lecture synchrone** pour l'affichage : `get*Sync()` rend l'entrée si elle est encore fraîche,
-sinon `null` (ou `[]`). `getRewardsMapReactive(classId)` rend la `SvelteMap` sans contrôle de TTL.
-Exception, le cache élève : `getRewardsSync()` et `getWarningsSync(periodId)` rendent la
-**dernière valeur connue**, même arrivée à échéance (`null` seulement si rien n'a été lu).
+**Lecture synchrone** pour l'affichage : `get*Sync()` (élèves, récompenses, avertissements,
+classes, Palotin) rend la **dernière valeur connue**, même arrivée à échéance (`null` ou `[]`
+seulement si rien n'a été lu) ; `hasStudentsCached(classId)` est vrai dès qu'une liste a été lue.
+`getRewardsMapReactive(classId)` rend la `SvelteMap` de même. Seules les périodes
+(`getPeriodsSync`) rendent encore `null` passé leur heure.
 
-**Relecture à l'échéance (cache élève)** : à la fin de leurs 10 minutes, les récompenses et les
-avertissements déjà lus sont relus tout seuls (`armRefresh`, une minuterie par entrée, réarmée à
+**Relecture à l'échéance (les deux caches)** : à la fin de sa durée de vie, une entrée déjà lue
+est relue toute seule : chez l'élève, récompenses, avertissements et Palotin
+(`GET /api/student/buddy`, `src/lib/utils/student-buddy-fetch.ts`) ; chez le prof, élèves,
+récompenses, avertissements et classes (`GET /api/teacher/classes`, puis `hydrateAllClasses`) (`armRefresh`, une minuterie par entrée, réarmée à
 chaque écriture). L'écran garde l'ancienne valeur jusqu'à l'arrivée de la nouvelle ; une relecture
 en échec ne touche pas au cache et réessaie une minute plus tard. Une relecture dont l'entrée a
 changé pendant qu'elle était en route (gain optimiste, hydratation, lecture refaite) est jetée. Un onglet caché ne relit pas : il relit, au retour sur l'onglet
 (`visibilitychange`), les entrées arrivées à échéance pendant l'absence. Une invalidation annule la
-relecture programmée. Navigateur seulement. Comportement suivi par David le 2026-11-28 (écart L43) ;
-le Palotin, sans lecture d'API dans ce cache, n'est pas relu. Test :
-`src/lib/stores/__tests__/studentDashboardCache-relecture.svelte.test.ts`.
+relecture programmée. Navigateur seulement. Comportement suivi par David le 2026-11-28 (écart L43),
+étendu au Palotin et au cache prof (écart L141). Tests :
+`src/lib/stores/__tests__/studentDashboardCache-relecture.svelte.test.ts`,
+`teacherDashboardCache-relecture.svelte.test.ts`.
 
 **Purge des classes** : `hydrateAllClasses(classes)` reçoit la liste **complète** des classes du
 prof et retire du cache celles qui n'y sont plus (supprimées, désactivées) ; une liste vide vide le
@@ -339,10 +343,9 @@ du 2026-11-11 : `reading 'id'` sur `/dev/modeles`, onglet d'avant 0.81.0).
 
 ## Pièges
 
-- **Les getters `*Sync` du cache prof et `getBuddySync` ne suivent pas leur échéance** : écart
-  L141 au [registre](../ecarts/registre.md).
-- **Les classes du cache prof ne viennent que de l'hydratation** : aucune lecture d'API ne
-  remplit une classe seule (`getAllClassesSync` lit ce que les pages ont versé).
+- **Les classes du cache prof viennent de l'hydratation** : aucune lecture d'API ne remplit une
+  classe seule (`getAllClassesSync` lit ce que les pages ont versé) ; la relecture à l'échéance
+  relit seulement la liste déjà versée.
 - **Le layout prof refuse l'admin.** Une garde `teacher || admin` dans une page sous
   `/dashboard/teacher` ne rendrait pas la page accessible à l'admin : le 403 du layout passe
   avant. Mais le load d'une page tourne **en parallèle** de celui du layout : il ne lit rien de
