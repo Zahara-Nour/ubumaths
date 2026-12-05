@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcSession } from '../calcul';
@@ -173,13 +174,12 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 	});
 
 	it('une commande glissée dans une série ne touche pas au moteur (revue)', () => {
-		const engine = new WebReplEngine();
-		engine.executeTyped('a := 2');
+		const { runTyped } = consoleSession('a = 2');
 
-		expect(engine.executeTyped('.stats .unset a ; 1').success).toBe(false);
-		expect(engine.executeTyped('.stats .decimal ; 1').success).toBe(false);
-		expect(engine.executeTyped('a').output).toBe('2');
-		expect(engine.executeTyped('1/3').output).toBe('1/3');
+		expect(runTyped('.stats .supprimer a ; 1').success).toBe(false);
+		expect(runTyped('.stats .decimal ; 1').success).toBe(false);
+		expect(runTyped('a').output).toBe('2');
+		expect(runTyped('1/3').output).toBe('1/3');
 	});
 
 	it('une valeur très petite, très grande ou avec une unité (revue)', () => {

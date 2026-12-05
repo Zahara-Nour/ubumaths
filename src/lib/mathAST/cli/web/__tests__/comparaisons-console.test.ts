@@ -6,13 +6,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 
+/** La dernière ligne, les autres passées avant sur la mémoire des objets (PR C9b). */
 function run(...inputs: string[]) {
-	const engine = new WebReplEngine();
-	let last = engine.execute(inputs[0]);
-	for (const input of inputs.slice(1)) last = engine.execute(input);
-	return last;
+	return consoleSession(...inputs.slice(0, -1)).run(inputs[inputs.length - 1]);
 }
 
 describe('« différent de » : != ', () => {
@@ -28,8 +26,8 @@ describe('« différent de » : != ', () => {
 	});
 
 	it('avec une variable liée', () => {
-		expect(run('x := 5', 'x != 5').output).toBe('false');
-		expect(run('x := 5', 'x != 4').output).toBe('true');
+		expect(run('a = 5', 'a != 5').output).toBe('false');
+		expect(run('a = 5', 'a != 4').output).toBe('true');
 	});
 
 	it('la factorielle, avec une espace, reste une factorielle', () => {
@@ -55,8 +53,8 @@ describe('une chaîne de comparaisons : vraie si chaque maillon l’est', () => 
 	});
 
 	it('avec une variable liée', () => {
-		expect(run('x := 2', '1 < x < 3').output).toBe('true');
-		expect(run('x := 4', '1 < x < 3').output).toBe('false');
+		expect(run('a = 2', '1 < a < 3').output).toBe('true');
+		expect(run('a = 4', '1 < a < 3').output).toBe('false');
 	});
 
 	it('une variable libre : l’expression reste écrite', () => {
@@ -85,7 +83,7 @@ describe('les cas de la revue', () => {
 	});
 
 	it('!= avec du LaTeX et une variable liée', () => {
-		expect(run('x := 4', '\\sqrt{x} != 2').output).toBe('false');
+		expect(run('a = 4', '\\sqrt{a} != 2').output).toBe('false');
 	});
 
 	it.each([
@@ -99,7 +97,7 @@ describe('les cas de la revue', () => {
 	});
 
 	it('une chaîne avec un = et une variable liée', () => {
-		expect(run('x := 2', '1 < x = 2').output).toBe('true');
+		expect(run('a = 2', '1 < a = 2').output).toBe('true');
 	});
 
 	it('une chaîne avec un = passe par le plafond de calcul', () => {

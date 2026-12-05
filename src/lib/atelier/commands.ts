@@ -452,33 +452,6 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 ]);
 
 /**
- * Les commandes du registre qui n'existent PAS dans l'atelier (décision de
- * David, 2026-10-13 : « elles ne sont pas censées exister »).
- *
- * Elles écrivent dans l'`EvalState` du moteur, alors que **l'atelier détient
- * les noms** (Q1 option B) : le panneau fait la même chose (`a = 3`,
- * `f(x) = x^2`, supprimer une carte). Hors du catalogue, tapées en entier,
- * elles répondent comme toute commande inconnue — sans refus particulier.
- *
- * ⚠️ Elles étaient d'abord « indisponibles » : grisées dans la liste, mais
- * exécutées quand on les tapait. Mesuré le 2026-10-13 : `.effacer` vidait le
- * moteur (`a + 1` rendait « a+1 » avec `a = 3` au panneau), `.définir` créait
- * une fonction invisible. Ne pas les remettre au catalogue sous une autre forme.
- *
- * `inv` : la réciproque donnée à la main, jamais vérifiée. La vraie
- * réciproque, calculée, est `.réciproque` (`reciprocal`, servie par l'atelier).
- */
-export const ENGINE_COMMANDS_LEFT_OUT: ReadonlySet<string> = new Set([
-	'let',
-	'def',
-	'clear',
-	'unset',
-	'undef',
-	'inv',
-	"def'"
-]);
-
-/**
  * Poser dans un atelier le décor d'un exemple (Q79) : `L` → une liste, `f(x)`
  * → une fonction (`.tabuler f`, lot 3 du tableur), `point:A` → un point et
  * `value:S` → une valeur, écrits comme dans Calcul (`.relever`, géométrie lot 2).
@@ -515,11 +488,15 @@ export function stageExampleSetup(
  * (`mathAST/cli/core/reciprocal-answer.ts`, `reciproque-registre.test.ts`).
  */
 export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
+	// `.valeurs`, `.fonctions` : faites depuis les cartes (`listing.ts`) ; `vars` et `fns`
+	// du registre, qui listaient son sac, sont retirées (PR C9b de `registre-reference`)
+	'vars',
+	'fns',
 	'factor',
 	// `.développer` : l'intention `developper` (`expand.ts`)
 	'expand',
-	// `.réciproque` : calculée, vérifiée — rien à voir avec `inv` du moteur, laissée de
-	// côté (`ENGINE_COMMANDS_LEFT_OUT`). Au registre depuis le 2026-11-30 (même calcul,
+	// `.réciproque` : calculée, vérifiée — rien à voir avec l'ancienne `inv` du moteur,
+	// retirée en C9b. Au registre depuis le 2026-11-30 (même calcul,
 	// `cli/core/reciprocal-answer.ts`) ; l'Atelier la sert lui-même pour ses cartes `f⁻¹`,
 	// ses curseurs et ses étapes (`reciprocal.ts`)
 	'reciprocal',
@@ -617,6 +594,15 @@ export function plain(text: string): string {
 // =============================================================================
 
 /**
+ * Les raccourcis des commandes que l'atelier sert seul et que le registre n'a plus : ceux
+ * de `vars` et `fns`, retirées du registre en C9b (`registre-reference`), gardés tels quels.
+ */
+const ATELIER_ONLY_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
+	['vars', ['v', 'variables']],
+	['fns', ['functions', 'funcs']]
+]);
+
+/**
  * Les commandes à proposer, dans l'ordre d'affichage.
  *
  * ⚠️ La liste vient du **registre réel** : une commande ajoutée au moteur
@@ -661,7 +647,7 @@ export function commandCatalog(engine: WebReplEngine): AtelierCommand[] {
 		// Une commande traduite mais absente du registre ne s'invente pas : le
 		// moteur ne saurait pas l'exécuter — sauf si c'est l'atelier qui la sert.
 		if (!registry && !OFF_REGISTRY.has(name) && !ATELIER_ONLY_COMMANDS.has(name)) continue;
-		add(name, translation, registry?.aliases ?? []);
+		add(name, translation, registry?.aliases ?? ATELIER_ONLY_ALIASES.get(name) ?? []);
 	}
 	for (const [name, translation] of OFF_REGISTRY) {
 		if (TRANSLATIONS.has(name)) continue;

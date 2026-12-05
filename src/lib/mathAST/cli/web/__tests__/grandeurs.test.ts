@@ -9,6 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 
 /** Ce que la console répond, sur une console neuve (ou celle donnée). */
 function run(input: string, engine = new WebReplEngine()) {
@@ -77,9 +78,7 @@ describe('les erreurs de dimension, en français', () => {
 
 describe('le mode décimal', () => {
 	function decimal(input: string) {
-		const engine = new WebReplEngine();
-		engine.execute('.mode decimal');
-		return run(input, engine);
+		return consoleSession('.mode décimal').run(input);
 	}
 
 	it('une écriture décimale exacte, sans ≈', () => {
@@ -99,9 +98,7 @@ describe('le mode décimal', () => {
 
 describe('.convert', () => {
 	function after(first: string, then: string) {
-		const engine = new WebReplEngine();
-		engine.execute(first);
-		return engine.execute(then);
+		return consoleSession(first).run(then);
 	}
 
 	it('exprime la dernière grandeur dans une autre unité, exactement', () => {
@@ -183,19 +180,13 @@ describe('températures', () => {
 	});
 
 	it('.convert passe d’une échelle à l’autre', () => {
-		const engine = new WebReplEngine();
-		engine.execute('20[°C]');
-
-		expect(engine.execute('.convert K').output).toBe('20 °C = 293.15 K');
+		expect(consoleSession('20[°C]').run('.convert K').output).toBe('20 °C = 293.15 K');
 	});
 });
 
 describe('.convert entre degrés et radians', () => {
 	it('180 ° = π rad, exactement', () => {
-		const engine = new WebReplEngine();
-		engine.execute('180[°]');
-
-		expect(engine.execute('.convert rad').output).toBe('180 ° = \\pi rad');
+		expect(consoleSession('180[°]').run('.convert rad').output).toBe('180 ° = \\pi rad');
 	});
 });
 
@@ -212,10 +203,7 @@ describe('le bouton ≈', () => {
 
 	// Revue : l'arbre dessinait « = » entre deux valeurs arrondies
 	it('en mode décimal, une conversion arrondie s’écrit ≈ jusque dans l’arbre', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.mode decimal');
-		engine.execute('10[km]/4[h]');
-		const result = engine.execute('.convert m/s');
+		const result = consoleSession('.mode décimal', '10[km]/4[h]').run('.convert m/s');
 
 		expect(result.output).toBe('2.5 km/h ≈ 0.6944 m/s');
 		expect(result.ast?.type === 'relation' && result.ast.relation).toBe('≈');

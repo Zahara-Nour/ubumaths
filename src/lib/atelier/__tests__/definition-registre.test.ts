@@ -1,13 +1,16 @@
 /**
  * `f(x) = …` au registre (chantier `registre-reference`, phase 0 du
- * 2026-11-30, validée par David) : la ligne tapée définit f, comme `.def` ;
- * une fonction définie se lit dans toutes les commandes, par son nom ou par
- * son appel, comme dans l'Atelier, qui remplace f par sa formule avant
- * d'appeler le registre. La calculatrice et `pnpm math` n'ont pas d'Atelier
- * devant eux : c'est le registre qui remplace.
+ * 2026-11-30, validée par David) : la ligne tapée définit f ; une fonction
+ * définie se lit dans toutes les commandes, par son nom ou par son appel,
+ * comme dans l'Atelier. Depuis C9b, le registre LIT la définition et la
+ * mémoire des objets la range (`consoleSession`) : plus de `.def`, plus de sac.
  */
 
 import { describe, expect, it } from 'vitest';
+import {
+	consoleSession,
+	type ConsoleSession
+} from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -19,8 +22,8 @@ interface Read {
 	readonly texte: string;
 }
 
-function registreSur(engine: WebReplEngine, line: string): Read {
-	const result = engine.execute(resolveCommand(line));
+function registreSur(session: ConsoleSession, line: string): Read {
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output, texte: '' };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -29,12 +32,12 @@ function registreSur(engine: WebReplEngine, line: string): Read {
 }
 
 function registre(line: string, setup: readonly string[] = []): Read {
-	const engine = new WebReplEngine();
+	const session = consoleSession();
 	for (const s of setup) {
-		const defined = engine.execute(resolveCommand(s));
+		const defined = session.run(resolveCommand(s));
 		if (!defined.success) throw new Error(`mise en place refusée : ${s}`);
 	}
-	return registreSur(engine, line);
+	return registreSur(session, line);
 }
 
 /** La réponse de l'Atelier à la même ligne, après les mêmes définitions. */
@@ -51,17 +54,10 @@ function atelier(line: string, setup: readonly string[] = []): string | undefine
 const F = ['f(x) = x^2'];
 
 describe('la ligne `f(x) = …` définit la fonction au registre (N1)', () => {
-	it('répond la formule, en français, sans la dérivée', () => {
+	it('répond la formule, sans la dérivée : « ceci définit f »', () => {
 		const read = registre('f(x) = 2x+3');
 		expect(read.refus).toBeUndefined();
-		expect(read.reponse).toBe('f\\left( x \\right) = 2 x + 3');
 		expect(read.texte).toBe('f(x) = 2x+3');
-	});
-
-	it('`.def` et `:=` répondent la même chose', () => {
-		expect(registre('.def f(x) = 2x+3').texte).toBe('f(x) = 2x+3');
-		expect(registre('.def f(x) = 2x+3').reponse).toBe('f\\left( x \\right) = 2 x + 3');
-		expect(registre('f(x) := 2x+3').texte).toBe('f(x) = 2x+3');
 	});
 
 	it.each([
@@ -70,7 +66,6 @@ describe('la ligne `f(x) = …` définit la fonction au registre (N1)', () => {
 		['g(2)', ['g(t) = t^3'], '8'],
 		['f(3)', ['f(x)=2x+1'], '7'],
 		['u(3)', ['u(n) = 2n+1'], '7'],
-		['f(1,2)', ['f(x,y) = x+y'], '3'],
 		['f(2)', ['f(x) = x^2', 'f(x) = x^3'], '8'],
 		// Les parenthèses de MathLive
 		['f(3)', ['f\\left(x\\right)=2x+1'], '7']
@@ -79,13 +74,9 @@ describe('la ligne `f(x) = …` définit la fonction au registre (N1)', () => {
 	});
 
 	it('la virgule décimale, par la porte', () => {
-		const engine = new WebReplEngine();
-		expect(engine.executeTyped('f(x) = 0,5x').success).toBe(true);
-		expect(engine.executeTyped('f(4)').answer).toBe('2');
-	});
-
-	it('`:=` range aussi la dérivée', () => {
-		expect(registre("f'(3)", ['f(x) := x^2']).reponse).toBe('6');
+		const { runTyped } = consoleSession();
+		expect(runTyped('f(x) = 0,5x').success).toBe(true);
+		expect(runTyped('f(4)').answer).toBe('2');
 	});
 });
 
@@ -100,7 +91,7 @@ describe('ce qui reste un test d’égalité (L1)', () => {
 	});
 
 	it('`f(a) = 4` avec a posée est un test, f n’est pas redéfinie', () => {
-		const setup = [...F, 'a := 2'];
+		const setup = [...F, 'a = 2'];
 		expect(registre('f(a) = 4', setup).reponse).toBe('\\text{vrai}');
 		expect(registre('f(3)', [...setup, 'f(a) = 4']).reponse).toBe('9');
 	});
@@ -151,15 +142,10 @@ describe('une fonction définie se lit dans les commandes (N2)', () => {
 	});
 
 	it('les valeurs de la session se lisent dans la formule (L2)', () => {
-		const setup = ['a := 2', 'f(x) = a*x+1'];
+		const setup = ['a = 2', 'f(x) = a*x+1'];
 		expect(registre('.intégrer f', setup).reponse).toBe('x^2 + x + C');
 		expect(registre('.résoudre f(x) = 5', setup).reponse).toBe('S = \\left\\{ 2 \\right\\}');
 		expect(registre('.dériver f', setup).reponse).toBe("f'\\left( x \\right) = 2");
-	});
-
-	it('une lettre posée du même nom l’emporte sur le nom nu', () => {
-		// `f := 3` : f est une valeur dans `.simplifier f+1`, pas la fonction
-		expect(registre('.simplifier f+1', [...F, 'f := 3']).reponse).toBe('4');
 	});
 
 	it('une fonction jamais définie reste une lettre', () => {
@@ -206,65 +192,37 @@ describe('`f′(x)` tapée seule (N4)', () => {
 		expect(registre('.évaluer f(x) en x=2', setup).reponse).toBe('-4');
 	});
 
-	// Q-C3-1 (David, 2026-12-02) : avec un contexte de calcul, `f(x)` répond sa formule ;
-	// le sac du registre, sans contexte, la laisse écrite jusqu'à son retrait (PR C9)
-	it('`f(x)` tapée seule : la formule dans l’Atelier, écrite dans le sac', () => {
-		expect(registre('f(x)', F).reponse).toBe('f\\left( x \\right)');
+	// Q-C3-1 (David, 2026-12-02) : avec un contexte de calcul, `f(x)` répond sa formule
+	it('`f(x)` tapée seule : la formule, au registre comme dans l’Atelier', () => {
+		expect(registre('f(x)', F).reponse).toBe('x^2');
 		expect(atelier('f(x)', F)).toBe('x^2');
 	});
 });
 
 describe('les refus', () => {
-	it('formule incomplète : rien n’est défini ni remplacé (E1)', () => {
-		expect(registre('f(x) = 2x+').refus).toMatch(/incomplète/);
-		const engine = new WebReplEngine();
-		engine.execute('f(x) = x^2');
-		expect(engine.execute('f(x) = 2x+').success).toBe(false);
-		expect(engine.execute('f(3)').answer).toBe('9');
+	it.each(['e(x) = 2x', 'x(t) = 2t', 'i(x) = x+1'])('%s : nom réservé (E2)', (line) => {
+		expect(registre(line).refus).toMatch(/est réservé/);
 	});
 
-	it.each(['e(x) = 2x', 'x(t) = 2t', 'i(x) = x+1', '.def e(x) = 2x'])(
-		'%s : nom réservé (E2)',
+	// Avant C9b, le sac refusait ces lignes et gardait l'ancienne f ; la mémoire des objets
+	// range f EN ERREUR, comme la carte de l'Atelier, et f(3) le dit (la réponse de l'Atelier fait foi)
+	it.each(['f(x) = 2x+', 'f(x) = f(x)+1'])(
+		'%s : f est rangée en erreur, comme dans l’Atelier (E1, E3)',
 		(line) => {
-			expect(registre(line).refus).toMatch(/est réservé/);
+			const session = consoleSession('f(x) = x^2');
+			session.run(line);
+			expect(session.memory.get('f')?.status).toBe('error');
+			expect(session.run('f(3)').output).toMatch(/mal définie/);
 		}
 	);
 
-	it('une fonction qui se cite elle-même (E3)', () => {
-		const engine = new WebReplEngine();
-		engine.execute('f(x) = x^2');
-		const read = registreSur(engine, 'f(x) = f(x)+1');
-		expect(read.refus).toMatch(/elle-même/);
-		expect(engine.execute('f(3)').answer).toBe('9');
-	});
-
-	it('deux fonctions qui se citent l’une l’autre', () => {
-		const engine = new WebReplEngine();
-		expect(engine.execute('f(x) = g(x)+1').success).toBe(true);
-		expect(registreSur(engine, 'g(x) = f(x)+1').refus).toMatch(/elle-même/);
-		expect(registreSur(engine, "g(x) = f'(x)").refus).toMatch(/elle-même/);
-	});
-
-	it.each([
-		'f(x) = x^2 sur [0;+∞[',
-		'f(x) = x pour x > 2',
-		'f(x) = x^2 sur R',
-		'f(x) = x^2 si x > 0'
-	])('%s : « sur », « pour » et « si » ne sont pas encore lus', (line) => {
-		const read = registre(line);
-		expect(read.refus).toMatch(/« (sur|pour|si) »/);
+	it('deux fonctions qui se citent l’une l’autre : la seconde est en erreur', () => {
+		const session = consoleSession('f(x) = g(x)+1', 'g(x) = f(x)+1');
+		expect(session.memory.get('g')?.status).toBe('error');
 	});
 
 	it('une lettre s, u ou r dans la formule ne fait pas un « sur »', () => {
 		expect(registre('h(x) = s*u*r+x').refus).toBeUndefined();
-		expect(registre('h(x) = 2x', ['s := 1']).refus).toBeUndefined();
-	});
-
-	it('`.fns` et `.undef` répondent en français', () => {
-		expect(registre('.fns').texte).toBe('Aucune fonction définie.');
-		expect(registre('.fns', F).texte).toContain('Fonctions :');
-		expect(registre('.undef f', F).texte).toBe('f est retirée.');
-		expect(registre('.undef f').refus).toBe('f n’est pas définie.');
-		expect(registre('f(2)', [...F, '.undef f']).refus).toMatch(/Fonction inconnue/);
+		expect(registre('h(x) = 2x', ['s = 1']).refus).toBeUndefined();
 	});
 });

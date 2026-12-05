@@ -210,3 +210,14 @@ export interface LastAnswer {
 	readonly quantity?: MathNode;
 	readonly written?: QuantityAnswer;
 }
+
+/**
+ * Le contexte vide : aucun objet, mode exact, pas de dernière réponse. C'est
+ * celui d'un appel sans contexte (PR C9b) — le corpus, les questions du
+ * Grapheur : une ligne seule, rien d'avant.
+ */
+export const NO_CONTEXT: CalculationContext = Object.freeze({
+	values: new Map(),
+	functions: Object.freeze({}),
+	names: new Map()
+});

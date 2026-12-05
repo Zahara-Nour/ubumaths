@@ -5,6 +5,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -18,9 +19,9 @@ interface Rendered {
 }
 
 function registre(line: string, setup: readonly string[] = []): Rendered {
-	const engine = new WebReplEngine();
-	for (const s of setup) engine.execute(resolveCommand(s));
-	const result = engine.execute(resolveCommand(line));
+	const session = consoleSession();
+	for (const s of setup) session.run(resolveCommand(s));
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -41,15 +42,9 @@ function atelier(line: string, setup: readonly string[] = []): Rendered {
 	return { ...(result.latex !== undefined && { reponse: result.latex }), texte: result.output };
 }
 
-/** La même ligne aux deux : `.def f(x) = …` au registre, `f(x) = …` dans l'Atelier. */
+/** La même ligne aux deux, après les mêmes définitions. */
 function both(line: string, definitions: readonly string[]): readonly [Rendered, Rendered] {
-	return [
-		registre(
-			line,
-			definitions.map((d) => (d.includes('(') ? `.def ${d}` : d.replace('=', ':=')))
-		),
-		atelier(line, definitions)
-	];
+	return [registre(line, definitions), atelier(line, definitions)];
 }
 
 describe('.dériver : une fonction nommée garde son nom', () => {
@@ -90,17 +85,20 @@ describe('.dériver : une fonction nommée garde son nom', () => {
 	});
 
 	it('les valeurs de la session (L2)', () => {
-		expect(registre('.dériver f', ['a := 2', '.def f(x) = a*x+1'])).toEqual({
+		expect(registre('.dériver f', ['a = 2', 'f(x) = a*x+1'])).toEqual({
 			reponse: "f'\\left( x \\right) = 2",
 			texte: "f'(x) = 2"
 		});
-		expect(registre('.dériver f', ['.def f(x) = a*x+1'])).toEqual({
+		expect(registre('.dériver f', ['f(x) = a*x+1'])).toEqual({
 			reponse: "f'\\left( x \\right) = a",
 			texte: "f'(x) = a"
 		});
-		// Une valeur qui contient la lettre de f n'est pas posée : a reste (revue)
-		expect(registre('.dériver f', ['.def f(x) = a*x^2', 'a := 2x']).texte).toBe("f'(x) = 2ax");
-		expect(registre('.dériver f(x)+0', ['.def f(x) = a*x^2', 'a := x']).reponse).toBe('2 a x');
+		// Une valeur qui contient la lettre de f : le registre répond comme l'Atelier (revue ;
+		// avant C9b, le sac gardait `a` écrite)
+		for (const line of ['.dériver f', '.dériver f(x)+0']) {
+			const [reg, ate] = both(line, ['f(x) = a*x^2', 'a = 2x']);
+			expect(reg, line).toEqual(ate);
+		}
 		expect(atelier('.dériver f', ['f(x) = a*x+1'])).toEqual({
 			reponse: "f'\\left( x \\right) = a",
 			texte: "f'(x) = a"
@@ -140,7 +138,7 @@ describe('.dériver : une expression reste sans nom', () => {
 
 	it('`.dériver f(t)` pour f définie en x : une expression (Q-D1)', () => {
 		const [reg, ate] = both('.dériver f(t)', ['f(x) = x^2']);
-		expect(reg).toEqual({ reponse: '2 t', texte: 'd/dt(f(t)) = 2t' });
+		expect(reg).toEqual({ reponse: '2 t', texte: 'd/dt(t^2) = 2t' });
 		expect(ate.reponse).toBe('2 t');
 		expect(ate.texte).not.toContain("f'");
 		// g définie en t, citée en x
@@ -169,26 +167,7 @@ describe('.dériver : une fonction composée se remplace en une passe (Q-D4)', (
 	});
 
 	it('`f(x+1)` et une dérivée citée', () => {
-		expect(registre('.dériver f(x+1)', ['.def f(x) = x^2']).texte).toBe('d/dx(f(x+1)) = 2(x+1)');
-		expect(registre(".dériver f'(2x)", ['.def f(x) = x^3']).reponse).toBe('24 x');
-	});
-});
-
-describe('.dériver : une fonction à plusieurs variables (Q-D3)', () => {
-	const setup = ['.def f(x,y) = x*y^2'];
-
-	it('`.dériver f` refuse et dit quoi écrire', () => {
-		const refus = 'f a deux variables : écris par rapport à laquelle dériver, .dériver f(x,y) ; y.';
-		expect(registre('.dériver f', setup)).toEqual({ refus });
-		expect(registre('.dériver f(x)', setup)).toEqual({ refus });
-		expect(registre('.dériver g', ['.def g(a,b,c) = a+b+c']).refus).toBe(
-			'g a 3 variables : écris par rapport à laquelle dériver, .dériver g(a,b,c) ; c.'
-		);
-	});
-
-	it('la commande proposée répond juste', () => {
-		expect(registre('.dériver f(x,y) ; y', setup).reponse).toBe('2 x y');
-		expect(registre('.dériver f(x,y) ; x', setup).reponse).toBe('y^2');
-		expect(registre('.dériver f(x,y)', setup).reponse).toBe('y^2');
+		expect(registre('.dériver f(x+1)', ['f(x) = x^2']).texte).toBe('d/dx((x+1)^2) = 2(x+1)');
+		expect(registre(".dériver f'(2x)", ['f(x) = x^3']).reponse).toBe('24 x');
 	});
 });

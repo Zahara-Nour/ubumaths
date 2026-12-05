@@ -36,7 +36,8 @@ describe('les erreurs de lecture courantes, en français', () => {
 		['\\lim_{x} x', /\\to/],
 		['log_(2)', /indice/],
 		['\\begin{foo}', /Environnement inconnu : foo/],
-		["f'(2)", /f'/],
+		// Sans contexte, le contexte vide : la phrase de l'Atelier (PR C9b)
+		["f'(2)", /« f » n'existe pas : sa dérivée non plus/],
 		['2|x', /Valeur absolue non fermée/],
 		['| 2 + 3', /Valeur absolue non fermée/],
 		// V44 : restaient en anglais (2026-10-13)
@@ -101,7 +102,7 @@ describe('la traduction ne touche que le message', () => {
 
 	it.each([
 		['.mode zz', /exact/],
-		['.taylor sin(x)', /Forme attendue/],
+		['.taylor sin(x)', /Il manque l'ordre/],
 		['.def-deriv f 2x', /Commande inconnue/]
 	])('%s : la consigne reste, en français', (input, expected) => {
 		const line = run(input);

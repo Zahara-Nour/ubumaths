@@ -172,7 +172,7 @@ const PARAMETER_BLOCKED: ReadonlySet<string> = new Set([
 /**
  * Les commandes qui lisent une EXPRESSION, où les noms du contexte sont
  * remplacés. Les autres lisent un nom (`.reciprocal f`), des données
- * (`.stats`), ou écrivent dans le sac (`.def`, `.let`…).
+ * (`.stats`).
  */
 const EXPRESSION_COMMANDS: ReadonlySet<string> = new Set([
 	'custom',

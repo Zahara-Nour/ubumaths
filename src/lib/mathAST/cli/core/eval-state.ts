@@ -1,9 +1,9 @@
 /**
- * Evaluation State Management for CLI/REPL
- *
- * Manages variable bindings, function definitions, and evaluation mode
- * for interactive sessions. State is passed via CommandContext (not global)
- * for testability.
+ * L'état d'évaluation d'UNE ligne : les valeurs, les fonctions, le mode, les
+ * récurrences que lisent le parseur et les commandes, passé par
+ * `CommandContext`. Le registre le construit d'après le contexte de calcul au
+ * début de chaque appel et le jette ensuite (`withContext`) : ce n'est plus un
+ * sac de session (PR C9b du chantier `registre-reference`, ADR 0048).
  *
  * @module mathAST/cli/core/eval-state
  */
@@ -26,8 +26,8 @@ import type { PiecewiseFunction } from './calculation-context';
 export type EvalMode = 'exact' | 'decimal';
 
 /**
- * State for evaluation in REPL sessions
- * Tracks variable bindings, function definitions, and current evaluation mode
+ * L'état d'évaluation d'une ligne : valeurs, fonctions, mode (construit
+ * d'après le contexte de calcul, jamais gardé d'un appel à l'autre).
  */
 export interface EvalState {
 	/** Map of variable names to their bound MathNode values */
@@ -48,7 +48,7 @@ export interface EvalState {
 	/**
 	 * Le premier rang des suites réglé chez l'appelant (la carte de l'Atelier),
 	 * quand il n'est pas 0 : `.variations u` et `.résoudre` sur les rangs partent
-	 * de là. Donné par le contexte de calcul (PR C5) ; absent dans le sac.
+	 * de là. Donné par le contexte de calcul (PR C5).
 	 */
 	firstRanks?: ReadonlyMap<string, number>;
 	/**
@@ -116,76 +116,6 @@ export function bindingsToRecord(bindings: Map<string, MathNode>): EvalBindings 
 }
 
 // =============================================================================
-// State Operations
-// =============================================================================
-
-/**
- * Set a variable binding in the state
- * @param state - Evaluation state to modify
- * @param name - Variable name
- * @param value - MathNode value to bind
- */
-export function setBinding(state: EvalState, name: string, value: MathNode): void {
-	state.bindings.set(name, value);
-}
-
-/**
- * Get a variable binding from the state
- * @param state - Evaluation state
- * @param name - Variable name
- * @returns The bound MathNode or undefined if not found
- */
-export function getBinding(state: EvalState, name: string): MathNode | undefined {
-	return state.bindings.get(name);
-}
-
-/**
- * Check if a variable is bound in the state
- * @param state - Evaluation state
- * @param name - Variable name
- * @returns True if the variable has a binding
- */
-export function hasBinding(state: EvalState, name: string): boolean {
-	return state.bindings.has(name);
-}
-
-/**
- * Remove a variable binding from the state
- * @param state - Evaluation state to modify
- * @param name - Variable name to unset
- * @returns True if the binding was removed, false if it didn't exist
- */
-export function unsetBinding(state: EvalState, name: string): boolean {
-	return state.bindings.delete(name);
-}
-
-/**
- * Clear all bindings from the state
- * @param state - Evaluation state to modify
- */
-export function clearBindings(state: EvalState): void {
-	state.bindings.clear();
-}
-
-/**
- * Get the number of bindings in the state
- * @param state - Evaluation state
- * @returns Number of variable bindings
- */
-export function getBindingCount(state: EvalState): number {
-	return state.bindings.size;
-}
-
-/**
- * Get all variable names in the state
- * @param state - Evaluation state
- * @returns Array of variable names
- */
-export function getBindingNames(state: EvalState): string[] {
-	return Array.from(state.bindings.keys());
-}
-
-// =============================================================================
 // Mode Operations
 // =============================================================================
 
@@ -196,16 +126,6 @@ export function getBindingNames(state: EvalState): string[] {
  */
 export function setMode(state: EvalState, mode: EvalMode): void {
 	state.mode = mode;
-}
-
-/**
- * Toggle evaluation mode between exact and decimal
- * @param state - Evaluation state to modify
- * @returns The new mode after toggling
- */
-export function toggleMode(state: EvalState): EvalMode {
-	state.mode = state.mode === 'exact' ? 'decimal' : 'exact';
-	return state.mode;
 }
 
 // =============================================================================
@@ -244,95 +164,6 @@ export function createFunctionBinding(
 }
 
 /**
- * Set the derivative for an existing function
- * @param state - Evaluation state to modify
- * @param name - Function name
- * @param derivative - The derivative expression
- * @returns True if the function exists and was updated, false otherwise
- */
-export function setFunctionDerivative(
-	state: EvalState,
-	name: string,
-	derivative: MathNode
-): boolean {
-	const existing = state.functions[name];
-	if (!existing) {
-		return false;
-	}
-
-	state.functions[name] = {
-		...existing,
-		derivative
-	};
-	return true;
-}
-
-/**
- * Set the inverse for an existing function
- * @param state - Evaluation state to modify
- * @param name - Function name
- * @param inverse - The inverse expression
- * @returns True if the function exists and was updated, false otherwise
- */
-export function setFunctionInverse(state: EvalState, name: string, inverse: MathNode): boolean {
-	const existing = state.functions[name];
-	if (!existing) {
-		return false;
-	}
-
-	state.functions[name] = {
-		...existing,
-		inverse
-	};
-	return true;
-}
-
-/**
- * Set the domain for an existing function
- * @param state - Evaluation state to modify
- * @param name - Function name
- * @param domain - The domain of definition
- * @returns True if the function exists and was updated, false otherwise
- */
-export function setFunctionDomain(state: EvalState, name: string, domain: Domain): boolean {
-	const existing = state.functions[name];
-	if (!existing) {
-		return false;
-	}
-
-	state.functions[name] = {
-		...existing,
-		domain
-	};
-	return true;
-}
-
-/**
- * Remove a function binding from the state
- * @param state - Evaluation state to modify
- * @param name - Function name to remove
- * @returns True if the function was removed, false if it didn't exist
- */
-export function removeFunctionBinding(state: EvalState, name: string): boolean {
-	if (!(name in state.functions)) {
-		return false;
-	}
-
-	delete state.functions[name];
-	state.functionNames.delete(name);
-	return true;
-}
-
-/**
- * Get all function names defined in the state
- * @param state - Evaluation state
- * @returns Array of function names
- */
-export function getFunctionNames(state: EvalState): string[] {
-	return Array.from(state.functionNames);
-}
-
-/**
  * Get a function definition from the state
  * @param state - Evaluation state
  * @param name - Function name
@@ -340,43 +171,4 @@ export function getFunctionNames(state: EvalState): string[] {
  */
 export function getFunction(state: EvalState, name: string): FunctionDefinition | undefined {
 	return state.functions[name];
-}
-
-/**
- * Check if a function is defined in the state
- * @param state - Evaluation state
- * @param name - Function name
- * @returns True if the function has a definition
- */
-export function hasFunction(state: EvalState, name: string): boolean {
-	return name in state.functions;
-}
-
-/**
- * Get the number of function definitions in the state
- * @param state - Evaluation state
- * @returns Number of function definitions
- */
-export function getFunctionCount(state: EvalState): number {
-	return state.functionNames.size;
-}
-
-/**
- * Clear all function definitions from the state
- * @param state - Evaluation state to modify
- */
-export function clearFunctions(state: EvalState): void {
-	state.functions = {};
-	state.functionNames.clear();
-	state.recurrences.clear();
-}
-
-/**
- * Clear all state (bindings, functions, and reset mode)
- * @param state - Evaluation state to modify
- */
-export function clearAllState(state: EvalState): void {
-	clearBindings(state);
-	clearFunctions(state);
-	state.mode = 'exact';
 }

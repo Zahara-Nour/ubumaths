@@ -16,11 +16,11 @@
 
 import type { MathNode } from '../../types';
 import type { EvalState, RecurrenceSequence } from './eval-state';
-import { bindingsToRecord, removeFunctionBinding } from './eval-state';
+import { bindingsToRecord } from './eval-state';
 import { compile } from '../../eval/compile';
 import { getVariables, substitute } from '../../eval/substitute';
 import { numericNode } from '../../common/numeric';
-import { add, func, multiply, number, power, relation, variable } from '../../factory';
+import { func, multiply, number, power, variable } from '../../factory';
 import {
 	isDerivativeFunction,
 	isFunction,
@@ -32,7 +32,6 @@ import {
 } from '../../guards';
 import { mapNode } from '../../transforms';
 import { substituteFunction } from '../../eval/function-bindings';
-import { toCustom, toLatex } from '../../index';
 import {
 	exactRecurrenceTerm,
 	exactTermNode,
@@ -52,14 +51,6 @@ export type SequenceRead<T> =
 export type TermsRead =
 	| { readonly ok: true; readonly value: MathNode; readonly approximate: boolean }
 	| { readonly ok: false; readonly message: string };
-
-/** Une ligne `u(n+1) = …` lue : la suite à ranger, et la réponse à montrer. */
-export interface RecurrenceLine {
-	readonly name: string;
-	readonly body: MathNode;
-	/** `avec u(0) = 3` : le premier terme écrit sur la ligne */
-	readonly first?: { readonly index: number; readonly term: MathNode };
-}
 
 // =============================================================================
 // Constantes
@@ -85,7 +76,6 @@ const RECURRENCE_LINE =
 	/^([A-Za-z])\s*(?:\\left)?\(\s*n\s*\+\s*(\d+)\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(n) = …` : la ligne d'une suite explicite (son corps ne doit pas citer u). */
-const EXPLICIT_LINE = /^([A-Za-z])\s*(?:\\left)?\(\s*n\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(0) = 3`, `u_0 = 3`, `u_{1} = 5` : un terme posé à un rang entier. */
 const TERM_LINE =
@@ -150,16 +140,6 @@ function derivedCallMessage(node: MathNode, name: string): string | null {
 	return isInverseFunction(node) ? inverseMessage(name) : null;
 }
 
-/** La première dérivée ou réciproque de la suite `name` dans l'arbre, dite en refus. */
-function derivedCallIn(node: MathNode, name: string): string | null {
-	let found: string | null = null;
-	mapNode(node, (n) => {
-		found ??= derivedCallMessage(n, name);
-		return n;
-	});
-	return found;
-}
-
 /**
  * Le refus de donner à `name` une suite (une récurrence, ou `u_n = …`), ou
  * `null` — les règles de l'Atelier : une fonction de x ou un nombre gardent
@@ -182,41 +162,9 @@ export function sequenceNameRefusal(state: EvalState, name: string): string | nu
 	return `${clash} existe déjà : avec une suite ${name}, ${clash} désignerait son terme de rang ${index}. Renomme ${clash}, ou choisis un autre nom.`;
 }
 
-/** Le refus d'un premier terme sans valeur (`u(0) = x`, `u(0) = u(1)`). */
-function firstTermMessage(name: string, index: number): string {
-	return `Le premier terme de ${name} doit être un nombre (ou une valeur de la session) : ${name}(${index}) = 3, par exemple.`;
-}
-
-/**
- * Le premier terme posé, s'il a une valeur dès maintenant (`3`, `1/3`, une
- * valeur `a` de la session) ; le refus sinon — rien n'est alors défini.
- */
-export function checkedFirstTerm(
-	state: EvalState,
-	name: string,
-	index: number,
-	term: MathNode
-): SequenceRead<MathNode> {
-	return compiledValue(state, term) === null
-		? { ok: false, message: firstTermMessage(name, index) }
-		: { ok: true, value: term };
-}
-
 /** Le refus de ce qui n'est pas une récurrence d'ordre 1, avec la forme qu'on lit. */
 function orderOneMessage(name: string): string {
 	return `Je ne lis qu'une récurrence d'ordre 1 : ${name}(n+1) = … en fonction de ${name}(n).`;
-}
-
-/**
- * La récurrence de la session que cite l'argument d'une commande (`u`, `u(…)`,
- * `u_…`), ou `null`. Lue dans le texte, comme l'Atelier : l'argument porte des
- * mots (`en +∞`, `; t`) qu'aucun parseur ne lit en entier.
- */
-export function citedRecurrence(state: EvalState, argument: string): string | null {
-	for (const name of state.recurrences.keys()) {
-		if (new RegExp(`(?<![A-Za-z\\\\])${name}(?![A-Za-z])`).test(argument)) return name;
-	}
-	return null;
 }
 
 // =============================================================================
@@ -287,50 +235,16 @@ export function rankedTermsAsCalls(node: MathNode, state: EvalState): MathNode {
 // =============================================================================
 
 /**
- * `u(n) = u(n-1)+2` : une suite explicite qui se cite — le refus montre la
- * forme qu'on lit. `null` pour toute autre ligne.
+ * Le refus d'une récurrence qui n'est pas d'ordre 1 (`u(n+2) = u(n+1) + u(n)`),
+ * ou `null`. Une récurrence d'ordre 1 est lue par `readDefinitionLine` ; si n a
+ * une valeur, `u(n+2) = 7` est un test.
  */
-export function selfCitingExplicitRefusal(line: string): string | null {
-	const match = EXPLICIT_LINE.exec(line);
-	if (match === null) return null;
-	const [, name, body] = match;
-	return new RegExp(`(?<![A-Za-z\\\\])${name}\\s*(?:\\(|\\\\left|_)`).test(body)
-		? orderOneMessage(name)
-		: null;
-}
-
-/**
- * La ligne `u(n+1) = … [avec u(0) = 3]` lue, ou `null` si ce n'en est pas une
- * (ou si n a une valeur dans la session : `u(n+1) = 7` y est un test).
- */
-export function readRecurrenceLine(
-	line: string,
-	state: EvalState,
-	parseBody: (text: string, withName: string) => SequenceRead<MathNode>
-): SequenceRead<RecurrenceLine> | null {
+export function orderOneRefusal(line: string, state: EvalState): string | null {
 	const match = RECURRENCE_LINE.exec(line);
 	if (match === null || state.bindings.has(INDEX)) return null;
-	const [, name, shift, written] = match;
-	const named = sequenceNameRefusal(state, name);
-	if (named !== null) return { ok: false, message: named };
-	if (shift !== '1') return { ok: false, message: orderOneMessage(name) };
-
-	const { relation: bodyText, clause } = splitFirstTerm(written);
-	const body = parseBody(bodyText, name);
-	if (!body.ok) return body;
-	const derived = derivedCallIn(body.value, name);
-	if (derived !== null) return { ok: false, message: derived };
-	if (!citesOnlyPreviousTerm(body.value, name))
-		return { ok: false, message: orderOneMessage(name) };
-
-	if (clause === null) return { ok: true, value: { name, body: body.value } };
-	const first = readFirstTermClause(clause, name);
-	if (!first.ok) return first;
-	const { index, termText } = first.value;
-	const parsed = parseBody(termText, name);
-	const term = parsed.ok ? checkedFirstTerm(state, name, index, parsed.value) : parsed;
-	if (!term.ok) return term;
-	return { ok: true, value: { name, body: body.value, first: { index, term: term.value } } };
+	const [, name, shift] = match;
+	if (shift === '1') return null;
+	return sequenceNameRefusal(state, name) ?? orderOneMessage(name);
 }
 
 /** Le corps d'une récurrence et ce qui suit « avec » (`u(0) = 3`), s'il y en a. */
@@ -371,93 +285,6 @@ export function readTermLine(
 /** Le premier terme se pose-t-il à ce rang (u₀ ou u₁) ? */
 export function isFirstIndex(index: number): boolean {
 	return FIRST_INDEXES.has(index);
-}
-
-/** Le corps ne cite-t-il la suite qu'au rang n (`u(n)`), jamais `u(n-1)`, `u(n+1)` ni `u` seule ? */
-function citesOnlyPreviousTerm(body: MathNode, name: string): boolean {
-	let only = true;
-	mapNode(body, (n) => {
-		if (isFunction(n) && n.name === name) {
-			const [argument] = n.args;
-			if (n.args.length !== 1 || !isVariable(argument) || argument.name !== INDEX) only = false;
-		}
-		if (
-			(isVariable(n) && n.name === name) ||
-			(isSubscript(n) && isVariable(n.base) && n.base.name === name)
-		) {
-			only = false;
-		}
-		return n;
-	});
-	return only;
-}
-
-/**
- * Ranger la récurrence : elle remplace la fonction u s'il y en avait une. Sans
- * premier terme écrit, celui d'avant reste (la relation retapée ne le perd
- * pas) ; sinon u₀ = 0.
- */
-export function defineRecurrence(state: EvalState, line: RecurrenceLine): RecurrenceSequence {
-	const before = state.recurrences.get(line.name);
-	const sequence: RecurrenceSequence = {
-		body: line.body,
-		firstIndex: line.first?.index ?? before?.firstIndex ?? 0,
-		firstTerm: line.first?.term ?? before?.firstTerm ?? number('0')
-	};
-	removeFunctionBinding(state, line.name);
-	state.recurrences.set(line.name, sequence);
-	return sequence;
-}
-
-/** La réponse d'une récurrence définie : la relation, puis son premier terme. */
-export function recurrenceAnswer(
-	name: string,
-	sequence: RecurrenceSequence
-): {
-	readonly output: string;
-	readonly answer: string;
-	readonly ast: MathNode;
-} {
-	const defined = relation('=', func(name, [add(variable(INDEX), number('1'))]), sequence.body);
-	const first = relation(
-		'=',
-		func(name, [number(String(sequence.firstIndex))]),
-		sequence.firstTerm
-	);
-	return {
-		output: `${toCustom(defined)} ; ${toCustom(first)}`,
-		answer: `${toLatex(defined)} \\quad ${toLatex(first)}`,
-		ast: defined
-	};
-}
-
-/**
- * `u(0) = 3`, `u_1 = 5` tapé seul quand u est DÉJÀ une récurrence : le premier
- * terme, au rang 0 ou 1. `null` pour toute autre ligne : un autre rang, une
- * suite explicite, restent des tests d'égalité.
- */
-export function firstTermLine(
-	line: string,
-	state: EvalState
-): { readonly name: string; readonly index: number; readonly termText: string } | null {
-	const term = readTermLine(line);
-	return term !== null && state.recurrences.has(term.name) && isFirstIndex(term.index)
-		? term
-		: null;
-}
-
-/** Poser le premier terme d'une récurrence. */
-export function setFirstTerm(
-	state: EvalState,
-	name: string,
-	index: number,
-	term: MathNode
-): RecurrenceSequence | null {
-	const sequence = state.recurrences.get(name);
-	if (sequence === undefined) return null;
-	const next = { ...sequence, firstIndex: index, firstTerm: term };
-	state.recurrences.set(name, next);
-	return next;
 }
 
 // =============================================================================

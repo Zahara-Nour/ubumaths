@@ -10,12 +10,11 @@
 
 import { describe, it, expect } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 import { toCustom } from '../../../index';
 
 function decimal(input: string) {
-	const engine = new WebReplEngine();
-	engine.execute('.mode decimal');
-	return engine.execute(input);
+	return consoleSession('.mode décimal').run(input);
 }
 
 describe('le mode décimal : 4 décimales, ≈ seulement si c’est arrondi', () => {

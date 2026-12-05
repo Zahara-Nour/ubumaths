@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
+import { consoleSession } from './console-session';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { runInput } from '#lib/atelier/calcul.ts';
 import { resolveCommand } from '#lib/atelier/commands.ts';
@@ -189,9 +190,7 @@ describe('`.dériver` dit la restriction effacée, et lit avec / dans (PR H-b)',
 
 	it('une fonction définie : la restriction de sa formule est dite', () => {
 		// Revue : `.diff f(x)` ne voyait que l'appel, et ne disait rien
-		const engine = new WebReplEngine();
-		engine.execute('.def f(x) = ln(x)');
-		engine.execute('.def g(x) = f(x)/f(x)');
+		const engine = { execute: consoleSession('f(x) = ln(x)', 'g(x) = f(x)/f(x)').run };
 		// Citée par son nom seul, la fonction garde son nom (David, 2026-11-30)
 		const named = (name: string) => `${name}'\\left( x \\right) = `;
 		expect(engine.execute('.diff f(x)').answer).toBe(`${named('f')}\\dfrac{1}{x}${POUR}x > 0`);

@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { renderResult } from '../render';
 
@@ -35,10 +36,9 @@ describe('ce qui se rend en mathématiques', () => {
 
 	// §3 N3 : le mode décimal se voit
 	it('rend une valeur décimale quand le mode le demande', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.decimal');
+		const { run } = consoleSession('.decimal');
 
-		expect(renderResult(engine.execute('sqrt(8)')).latex).toMatch(/2[.,]8/);
+		expect(renderResult(run('sqrt(8)')).latex).toMatch(/2[.,]8/);
 	});
 });
 
@@ -58,10 +58,10 @@ describe('ce qui ne se rend PAS en mathématiques', () => {
 	it('rend le texte tel quel quand une commande répond en phrases', () => {
 		const engine = new WebReplEngine();
 
-		const rendered = renderResult(engine.execute('.vars'));
+		const rendered = renderResult(engine.execute('.mode'));
 
 		expect(rendered.latex).toBeUndefined();
-		expect(rendered.text).toContain('variable');
+		expect(rendered.text).toContain('Mode actuel');
 	});
 
 	it('laisse une erreur en texte', () => {
@@ -165,9 +165,7 @@ describe('ce qui ne regarde pas l’élève', () => {
 // `tidy` ne doit pas recalculer `3 × 10²⁰` en 300000000000000000000
 describe('la notation scientifique à l’écran (mode décimal)', () => {
 	function decimal(input: string) {
-		const engine = new WebReplEngine();
-		engine.execute('.mode decimal');
-		return renderResult(engine.execute(input)).latex;
+		return renderResult(consoleSession('.mode décimal').run(input)).latex;
 	}
 
 	it('une valeur arrondie', () => {

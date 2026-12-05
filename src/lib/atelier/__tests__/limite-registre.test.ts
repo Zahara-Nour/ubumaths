@@ -10,6 +10,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -98,8 +99,8 @@ interface Rendered {
 	readonly texte?: string;
 }
 
-function registre(line: string, engine = new WebReplEngine()): Rendered {
-	const result = engine.execute(resolveCommand(line));
+function registre(line: string, session = consoleSession()): Rendered {
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -240,18 +241,15 @@ describe('ce qui reste à l’Atelier', () => {
 
 describe('le registre seul', () => {
 	it('une fonction de la session est lue, pas supposée continue (revue)', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.def h(x) = 1/x');
-		expect(registre('.limite h(x) en 0', engine)).toEqual({
+		const session = consoleSession('h(x) = 1/x');
+		expect(registre('.limite h(x) en 0', session)).toEqual({
 			texte: 'Pas de limite en 0 : à gauche -∞, à droite +∞.'
 		});
-		expect(registre('.limite h(x) en +∞', engine).reponse).toBe('0');
+		expect(registre('.limite h(x) en +∞', session).reponse).toBe('0');
 	});
 
 	it('une valeur de la session est lue', () => {
-		const engine = new WebReplEngine();
-		engine.execute('a := 2');
-		expect(registre('.limite a*x en 1', engine).reponse).toBe('2');
+		expect(registre('.limite a*x en 1', consoleSession('a = 2')).reponse).toBe('2');
 	});
 
 	it('une phrase rend l’expression lue, pas la ligne entière', () => {
@@ -260,9 +258,7 @@ describe('le registre seul', () => {
 	});
 
 	it('une commande tapée seule est refusée, même après une expression', () => {
-		const engine = new WebReplEngine();
-		engine.execute('1/x');
-		expect(registre('.limite', engine)).toEqual({
+		expect(registre('.limite', consoleSession('1/x'))).toEqual({
 			refus: 'Il manque l’expression : .limite 1/x en 0, par exemple.'
 		});
 	});

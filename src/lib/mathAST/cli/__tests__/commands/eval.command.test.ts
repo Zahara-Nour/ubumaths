@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { EvalCommand } from '../../commands/eval.command';
 import { parse } from '../../core/pipeline';
-import { createEvalState, setBinding } from '../../core/eval-state';
+import { createEvalState } from '../../core/eval-state';
 import type { CommandContext } from '../../types';
 
 describe('EvalCommand', () => {
@@ -51,7 +51,7 @@ describe('EvalCommand', () => {
 		it('evaluates simple variable substitution', () => {
 			const pipelineResult = parse('x + 2');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -70,8 +70,8 @@ describe('EvalCommand', () => {
 		it('evaluates with multiple variables', () => {
 			const pipelineResult = parse('x + y');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('5').ast!);
-			setBinding(evalState, 'y', parse('3').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
+			evalState.bindings.set('y', parse('3').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -90,7 +90,7 @@ describe('EvalCommand', () => {
 		it('shows current mode in output', () => {
 			const pipelineResult = parse('x^2');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -108,7 +108,7 @@ describe('EvalCommand', () => {
 		it('returns evaluated AST', () => {
 			const pipelineResult = parse('x * 2');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -128,7 +128,7 @@ describe('EvalCommand', () => {
 			const pipelineResult = parse('x / 2');
 			const evalState = createEvalState();
 			evalState.mode = 'exact';
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -147,7 +147,7 @@ describe('EvalCommand', () => {
 			const pipelineResult = parse('x / 2');
 			const evalState = createEvalState();
 			evalState.mode = 'decimal';
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -254,7 +254,7 @@ describe('EvalCommand', () => {
 		it('handles expressions with undefined variables', () => {
 			const pipelineResult = parse('x + y');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('5').ast!);
+			evalState.bindings.set('x', parse('5').ast!);
 			// y is not defined
 
 			const ctx: CommandContext = {
@@ -276,7 +276,7 @@ describe('EvalCommand', () => {
 		it('handles complex expressions', () => {
 			const pipelineResult = parse('x^2 + 2*x + 1');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('3').ast!);
+			evalState.bindings.set('x', parse('3').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -294,7 +294,7 @@ describe('EvalCommand', () => {
 		it('handles trigonometric functions', () => {
 			const pipelineResult = parse('sin(x)');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('0').ast!);
+			evalState.bindings.set('x', parse('0').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -312,8 +312,8 @@ describe('EvalCommand', () => {
 		it('handles fractions', () => {
 			const pipelineResult = parse('x / y');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('10').ast!);
-			setBinding(evalState, 'y', parse('3').ast!);
+			evalState.bindings.set('x', parse('10').ast!);
+			evalState.bindings.set('y', parse('3').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,
@@ -348,7 +348,7 @@ describe('EvalCommand', () => {
 		it('handles negative numbers', () => {
 			const pipelineResult = parse('x');
 			const evalState = createEvalState();
-			setBinding(evalState, 'x', parse('-5').ast!);
+			evalState.bindings.set('x', parse('-5').ast!);
 
 			const ctx: CommandContext = {
 				ast: pipelineResult.ast,

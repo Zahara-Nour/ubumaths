@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { consoleSession } from '../web/__tests__/console-session';
 import { parseLatex } from '#lib/mathAST/parser/index.ts';
 import { evaluate } from '#lib/mathAST/eval/evaluate.ts';
 import {
@@ -132,10 +133,7 @@ describe('la valeur approchée des solutions de .solve', () => {
 
 describe('la valeur exacte d’un calcul fait en mode décimal', () => {
 	it('le moteur la donne avec la valeur décimale', () => {
-		const engine = new WebReplEngine();
-		engine.execute('.mode decimal');
-
-		const result = engine.execute('sqrt(2)/2');
+		const result = consoleSession('.mode décimal').run('sqrt(2)/2');
 
 		expect(result.exactLatex).toContain('\\sqrt{2}');
 	});

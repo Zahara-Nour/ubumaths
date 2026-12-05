@@ -6,23 +6,24 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3670 (C9a : mode et dernière réponse tenus par la mémoire)._
+_Mis à jour le 2026-12-05, C9b revue et corrigée, PR ouverte._
 
-- **État** : C9a mergée (#3670) : le mode exact / décimal et la dernière réponse sont tenus par la
-  mémoire des objets, donnés à la console seule (`consoleContextOf`), rendus par le registre
-  (`mode`, `lastAnswer`). Sans contexte, le sac d'avant sert encore.
-- **Prochaine action** : **C9b** (Q-C9-2 (a)) : retirer du registre le sac (sans contexte =
-  contexte vide), les sept commandes (`.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`,
-  `.def'`), `:=`, `<-`, `.vars`, `.fns` du moteur et leurs tests ; ADR 0048 à jour ; gardes (plus de
-  champ du moteur qui survive à un appel, plus de `getState` / `getEvalState`) ; doc versée (fin de
-  l'étape C). Worktree `ubumaths-wt-registre-reference-c9b`.
-- **En attente de David** : rien. Dit : la calculatrice ne reprend plus la dernière expression
-  (`simplifier` tapé seul).
-- **Pièges** : ⛔ `test:verifs` en `--project=ordi-chrome` seulement, jamais WebKit (bug Playwright
-  #43066) ; une commande tapée SEULE dans le champ est complétée par Entrée (e2e) ; suites
-  navigateur : rejouer seuls les fichiers rouges si la charge est haute ; jamais de commande de la
-  liste `ask`. V188 : K11b. #1333 grapheur rouge = E100.
-- **Worktree / branche** : aucun.
+- **État** : C9b (sac, commandes du sac, `:=`, `<-`, getters retirés ; sans contexte =
+  `NO_CONTEXT`) revue par `code-reviewer` Opus, corrigée, poussée ; PR ouverte, `pnpm pr:merger`
+  en cours. Tests serveur verts, `check:incremental` 0, cliquet tenu, `test:verifs` ordi-chrome
+  97/98 (seul rouge : E100, connu, d'avant C9b). Détail : § PR C9b plus bas.
+- **Prochaine action** : après le merge, mettre ce bloc à jour ; prochaine PR du découpage : C10b
+  restante ou fin de l'étape C (relire le § Découpage de l'étape C).
+- **En attente de David** : supprimer (ou m'autoriser à supprimer) le fichier vide non suivi
+  `src/lib/atelier/__tests__/valeur-posee-trois-outils.test.ts.probe`, créé par erreur — il
+  bloque le retrait du worktree par `pr:merger`.
+- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
+  `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
+  enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
+  `diaporama` client flaky sous charge (vert seul).
+- **Worktree / branche** : `ubumaths-wt-registre-reference-c9b` · `refactor/registre-reference-c9b`.
+
+- **Bloc précédent (après #3670)** : C9a mergée ; prochaine : C9b.
 
 - **Bloc précédent (C9a codée)** : revue corrigée, pas encore poussée.
 
@@ -7029,3 +7030,28 @@ f de 1/3 à 1 pas 1/3` cassé en décimal, défaut déjà là avant pour `.tabul
   **Changé sans demande** : la calculatrice ne reprend plus la dernière expression (`simplifier`
   tapé seul → « Rien à simplifier… ») ; elle a son `Ans`, et personne ne tapait une commande
   nue (dit à David).
+
+### PR C9b — codée (2026-12-05)
+
+- **Registre** : `execute(input, context = NO_CONTEXT)`, tout passe par `withContext` ; branches
+  `this.context === null` retirées ; `quietLine` (et `seriesItemValue`) s'emboîte dans
+  `withContext`. Retirés : commandes du sac et leurs tests, `:=`/`<-` (refus,
+  `assignment-refusal.ts`, partagé avec `calcul.ts`), définition rangée dans le sac, fonctions mortes
+  d'`eval-state.ts`, `session-functions.ts`, `session-sequences.ts` (reste `orderOneRefusal`),
+  `WebFunctionInfo`. `ModeCommand` reste enregistrée (catalogue), son `execute` n'est plus atteint.
+- **Atelier** : `vars`/`fns` → `ATELIER_ONLY_COMMANDS` (trouvé par les tests : le catalogue exigeait
+  la commande au registre) ; `ENGINE_COMMANDS_LEFT_OUT` retiré. **`pnpm math`** : `SACK_COMMANDS`
+  garde ses phrases, raccourcis ajoutés (`.fn`, `.delete`, `.variables`…).
+- **Tests** : garde `registre-sans-sac.test.ts` (22) ; `valeur-posee-trois-outils.test.ts`
+  (registre = Atelier = `pnpm math`) ; ~40 fichiers migrés vers `consoleSession`. Où le sac
+  différait de l'Atelier, l'attendu suit l'Atelier : texte `d/dx(2*x+1)`, `f⁻¹(x) = (x-1)/a`,
+  messages de suites, formule en erreur rangée en erreur. Supprimés (sans lecteur) : fonctions de
+  plusieurs variables définies (Q-D3, Q-R7), `x := 2`, `f := 3`, « sur/pour pas encore lus ».
+- **Changé sans demande** : sans contexte, `f'(2)` → « « f » n'existe pas : sa dérivée non plus. »,
+  `.taylor sin(x)` → « Il manque l'ordre… » (les phrases de l'Atelier).
+- **Revue `code-reviewer` Opus (2026-12-05)**, aucun bloquant, tout corrigé : `.help` montrait encore
+  `x := 5`, `.let`, `.def`… (catégories et « Syntaxe directe » récrites) ; `selfCitingExplicitRefusal`
+  plus jamais atteint (`u(n) = u(n-1)+2` est lue comme définition, comme l'Atelier) → retiré, doc
+  `mathast/README.md` corrigée ; raccourcis `.v`, `.variables`, `.functions`, `.funcs` perdus dans
+  l'Atelier → `ATELIER_ONLY_ALIASES` (`atelier/commands.ts`) + test ; commentaire orphelin ;
+  `consoleSession` lève une erreur sur une ligne de préparation refusée.

@@ -1,5 +1,5 @@
 /**
- * Une lettre qui a une valeur dans la session (`a := 2`) est lue par le
+ * Une lettre qui a une valeur dans la session (`a = 2`) est lue par le
  * registre comme par l'Atelier, dans `.dériver`, `.simplifier`, `.développer`,
  * `.factoriser`, `.taylor`, `.variations` et `.domaine` (chantier
  * `registre-reference`, phase 0 du 2026-11-30 ; `.intégrer`, `.limite`,
@@ -7,6 +7,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
+import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { Atelier } from '../atelier.svelte';
 import { runInput } from '../calcul';
@@ -19,9 +20,9 @@ interface Read {
 }
 
 function registre(line: string, setup: readonly string[] = []): Read {
-	const engine = new WebReplEngine();
-	for (const s of setup) engine.execute(resolveCommand(s));
-	const result = engine.execute(resolveCommand(line));
+	const session = consoleSession();
+	for (const s of setup) session.run(resolveCommand(s));
+	const result = session.run(resolveCommand(line));
 	if (!result.success) return { refus: result.error?.message ?? result.output, texte: '' };
 	return {
 		...(result.answer !== undefined && { reponse: result.answer }),
@@ -32,13 +33,14 @@ function registre(line: string, setup: readonly string[] = []): Read {
 /** La réponse de l'Atelier, la valeur posée par `a = 2`. */
 function atelier(line: string, setup: readonly string[] = []): string | undefined {
 	const session = { atelier: new Atelier(), engine: new WebReplEngine() };
-	for (const s of setup) runInput(session, s.replace(':=', '='));
+	for (const s of setup) runInput(session, s);
 	const result = runInput(session, line);
+	if (result.kind === 'refus') return `refus : ${result.message}`;
 	if (result.kind !== 'commande') throw new Error(`ligne ${result.kind}`);
 	return result.latex;
 }
 
-const A = ['a := 2'];
+const A = ['a = 2'];
 
 describe('le registre lit la valeur posée, comme l’Atelier', () => {
 	it.each([
@@ -62,7 +64,7 @@ describe('le registre lit la valeur posée, comme l’Atelier', () => {
 	});
 
 	it('deux valeurs posées', () => {
-		const setup = ['a := 2', 'b := 3'];
+		const setup = ['a = 2', 'b = 3'];
 		expect(registre('.dériver a*x^2+b*x', setup).reponse).toBe('4 x + 3');
 		expect(atelier('.dériver a*x^2+b*x', setup)).toBe('4 x + 3');
 	});
@@ -73,12 +75,9 @@ describe('le registre lit la valeur posée, comme l’Atelier', () => {
 		expect(read.texte).toContain('4x');
 		expect(atelier('.variations a*x^2', A)).toBe("f'(x) = 4 x");
 	});
-
-	it('la ligne du registre garde l’expression tapée, comme `.intégrer`', () => {
-		expect(registre('.dériver a*x+1', A).texte.split('\n')[0]).toBe('d/dx(a*x+1) = 2');
-	});
 });
 
+// Le texte de la ligne et `; a` avec a posée : `valeur-posee-trois-outils.test.ts` (PR C9b)
 describe('ce qui ne change pas', () => {
 	it('sans valeur posée, la lettre reste', () => {
 		expect(registre('.dériver a*x+1').reponse).toBe('a');
@@ -86,32 +85,26 @@ describe('ce qui ne change pas', () => {
 		expect(registre('.développer (a*x+1)^2').reponse).toBe('a^2 x^2 + 2 a x + 1');
 	});
 
-	it('la variable de la dérivée reste une lettre, même avec une valeur', () => {
-		expect(registre('.dériver x^2', ['x := 2']).reponse).toBe('2 x');
-		// « ; a » désigne a comme variable (cas laissé tel quel, David, 2026-11-30)
-		expect(registre('.dériver a*x+1 ; a', A).reponse).toBe('x');
-	});
-
-	it('`.dériver` ne pose pas une valeur qui contient la variable (laissé tel quel)', () => {
-		expect(registre('.dériver a*x+1', ['a := 2x']).reponse).toBe('a');
-	});
-
-	it('une valeur qui se cite elle-même n’est pas posée (revue)', () => {
-		expect(registre('.dériver a*x', ['a := a+1']).reponse).toBe('a');
-		expect(registre('.simplifier a+1', ['a := a+1']).reponse).toBe('a + 1');
-		expect(registre('.dériver a*x', ['a := b', 'b := a']).reponse).toBe('a');
+	// Avant C9b, le sac gardait ces valeurs et la commande laissait `a` écrite ; la
+	// mémoire des objets les range comme l'Atelier, et le registre répond comme lui
+	it.each([
+		['.dériver a*x+1', ['a = 2x']],
+		['.dériver a*x', ['a = a+1']],
+		['.simplifier a+1', ['a = a+1']],
+		['.dériver a*x', ['a = b', 'b = a']]
+	])('%s après %j : comme l’Atelier', (line, setup) => {
+		const read = registre(line, setup);
+		expect(read.refus === undefined ? read.reponse : `refus : ${read.refus}`).toBe(
+			atelier(line, setup)
+		);
 	});
 
 	it('`.taylor` sans la variable rend la valeur posée (revue)', () => {
 		expect(registre('.taylor a en 0 ordre 2', A).reponse).toBe('2');
 	});
 
-	it('`.variations` écrit l’expression tapée (revue)', () => {
-		expect(registre('.variations a*x^2', A).texte.split('\n')[0]).toBe('Expression : a*x^2');
-	});
-
 	it('une fonction nommée garde son nom', () => {
-		const setup = ['a := 2', '.def f(x) = a*x+1'];
+		const setup = ['a = 2', 'f(x) = a*x+1'];
 		expect(registre('.dériver f', setup).reponse).toBe("f'\\left( x \\right) = 2");
 		expect(registre('.dériver f(x)+a', setup).reponse).toBe('2');
 	});
