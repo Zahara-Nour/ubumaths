@@ -5,18 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, B1 écrite et revue, PR ouverte._
+_Mis à jour le 2026-12-05, après #3697 (B1 : Calculs par la conduite)._
 
-- **État** : B1 (Calculs par la conduite) écrite, revue Opus corrigée (DEG des commandes à
-  travers un nom), PR ouverte sur `feat/calculatrice-conduite` (§ « B1 — écriture », « B1 — revue »).
-- **Prochaine action** : après le merge, B2 (Fonctions, Tableau, Statistiques : leurs 6 appels au
-  registre passent par la conduite), puis K12.
+- **État** : B1 mergée (#3697) : Calculs passe par la conduite, refus de la calc avant, habillage
+  après ; revue Opus corrigée (DEG des commandes à travers un nom). § « B1 — écriture », « B1 — revue ».
+- **Prochaine action** : B2 (Fonctions, Tableau, Statistiques : leurs 6 appels au registre passent
+  par la conduite, `lineSessionOf` de `calculs.ts`), nouveau worktree ; puis K12.
 - **En attente de David** : `c(2)` après le refus de `c(x) = kx` → `2c` comme l'Atelier (reco a), ou
   refus propre à la calc (b) ? (§ « B1 — écriture », dernier point).
 - **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu) et L149 (aperçu d'une
-  conversion) au registre. Comparer à `runInput` d'un `new Atelier()`, pas à `pnpm math`. Premier
-  caractère perdu si on tape juste après le clic (attendre 400 ms). K11b attend V188.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`.
+  conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
+  `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
+- **Worktree / branche** : aucun (B1 retirée) ; B2 → `ubumaths-wt-calculatrice-b2`.
 
 ---
 
