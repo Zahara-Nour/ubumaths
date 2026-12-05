@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V215 · L148 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V216 · L148 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -458,3 +458,4 @@ Derniers numéros : V215 · L148 · M60 · C44 · D46 · T38 · E100
 - E100 · vérification à l'écran · grapheur (aire, registre) · l'aire sous f(x) = 3x^2/(x^3-2) (bornes −5 et 5, pôle x ≈ 1,26 dedans) affiche « « { » inattendu ici. » au lieu du refus « … singularité en x ≈ 1,26 » : la vue Graphe pose au registre « .integrate 3{x^2}/(x^3-2) de -5 à 5 » (toCustom de 3×x²/(…), fraction entre accolades derrière le nombre) ; parseCustom la relit, mais la ligne du registre (WebReplEngine) la refuse (PARSE_ERROR). Même écriture pour .tangent, .solve, .variations, .asymptotes d'une telle f (grapheur/registry-questions.ts) : zéros, extremums, tangente, asymptotes sans doute muets aussi. Arrivé avec C10b-3 (#3648) ; trouvé par la nuit du 2026-12-05 (atelier-calcul.spec.ts, #1333 grapheur, Chrome, Firefox, Android) · preuve : test tests/ecarts/mathast.test.ts › E100 · à faire
 - ~~L147 · bug latent · classes · get_teacher_classes_with_students ne filtre pas class_members.status : les pages d'affectation des decks et des exercices (et les autres lecteurs de la RPC) listent aussi les anciens membres archivés d'une classe · preuve : à la main · à faire~~ · clos le 2026-12-05 (#3677, migration appliquée en prod)
 - L148 · bug latent · carnet / jeton · sur les pages à jeton (/carnet/[token], /carnet/confirmer/[token], /auth/register/invitation/[token]), SvelteKit place les <link rel="modulepreload"> avant la balise <meta name="referrer"> : ces préchargements peuvent partir avec l'en-tête du site (strict-origin-when-cross-origin), donc l'adresse complète, jeton compris, dans le Referer, vers le site lui-même seulement (jamais un tiers) ; correctif possible : en-tête Referrer-Policy: strict-origin posé par ces routes, que hooks.server.ts n'écraserait plus (relevé par security-auditor sur la PR de E98, 2026-12-05) · preuve : à la main · en attente de David (deploy:prod de #3677 et #3682, voir verifications-manuelles.md)
+- V216 · bug visible · mathAST · Atelier et pnpm math : `.résoudre 2+2` répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » alors que l’expression se lit ; le registre seul disait « L’entrée doit être une équation (ex: 2x + 3 = 0) » (vu à la revue de D2, registre-reference) · preuve : à la main · à faire
