@@ -5,21 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-03, phases 0 de K8 et K11a validées ; forme finale de `.résoudre` reçue (C10a, #3635)._
+_Mis à jour le 2026-12-05, K8 (Fonctions) écrite, PR à ouvrir._
 
-- **État** : K0 à K7 mergées. Phases 0 validées : **K8** (Fonctions, § « K8 — phase 0 » et
-  « Q-K8-1, 3, 4, 5 tranchées ») et **K11a** (Statistiques à une variable, § « K11a — phase 0 »).
-  Règle de l'ADR 0049 (complément du 2026-12-03) : une seule réponse par question, au registre.
-- **Prochaine action** : attendre `registre-reference`. **K8 attend C10b** (points rangés des
-  questions du dessin). **K11a attend** l'exactitude des grandeurs de `.stats` et les fréquences /
-  effectifs cumulés : **C8a bis**, juste après C10a (ordre validé par David). Dès l'un livré : worktree `calculatrice-k8` ou
-  `calculatrice-k11a`, tests d'abord. K11b attend V188 ; K12 et tableaux de valeurs attendent C8c.
-- **Ordre de `registre-reference`** (validé par David) : C10a (V189, V190), C8a bis (→ K11a), C10b (→ K8), C10c (grille), C8c, C9.
+- **État** : K0 à K7 mergées ; **K8 écrite** (branche `feat/calculatrice-k8`, § « K8 — écriture »),
+  sans le tableau de valeurs. `registre-reference` a livré C8a bis (#3637), C10b-1 à 4, C10c, C8c
+  (#3662, `TabulationCell.latex` ajouté à notre demande), C9 : plus rien ne bloque K11a ni K8.
+- **Prochaine action** : revue, PR de K8, merge. Ensuite : **tableau de valeurs** de Fonctions
+  (`.tabuler`, C8c ; courte phase 0 à faire, K8-E2 levé) ou **K11a** (phase 0 validée).
+  K11b attend V188 ; K12 (phase 0 à faire).
 - **En attente de David** : rien.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
-  module « résoudre » (§ « Forme finale de `.résoudre` »). Au doigt, « Remplacer f ? » replie le clavier (laissé) ; un calcul
-  exact de `2^(10^9)` gèle (valeur approchée d'abord dans `integer-argument.ts`).
-- **Worktree / branche** : aucun.
+  module « résoudre ». Un calcul exact de `2^(10^9)` gèle. Étiquettes du point glissant du
+  grapheur larges (105 px au moins, `labelBoxWidth`) : lourdes sur téléphone, laissées.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k8` · `feat/calculatrice-k8`.
 
 ---
 
@@ -1409,3 +1407,25 @@ node? }` (texte et LaTeX à la française par la porte ; `node` = valeur exacte)
   ]0 ; 1000[) ; dérivée non calculable sans intervalle (demande un intervalle).
 - Ordonnées exactes réduites partout dans le registre (`2∛2`, `∜125/5`, `2√6/5`).
 - Suite : C10b-3 (tangente, intégrale), C10b-4 (asymptotes).
+
+### K8 — écriture (2026-12-05, branche `feat/calculatrice-k8`)
+
+- Go de David (« go ») après les messages de `registre-reference` : C10b entier, C8c et C9 mergés.
+- **Logique** `fonctions.ts` : `curveFunctionsOf` (mémoire de K7, corps du contexte de calcul,
+  converti en DEG), `nextFunctionName`, `defineFunction` (la ligne `g(x) = …` par
+  `runCalculsLine`), `runCurveTool` (six outils). Chemin retenu après sonde : lignes **tapées**
+  (porte `executeTyped`) avec le contexte de la calculatrice lu en radians — la langue interne
+  refuse `\pi` (`toCustom` l'écrit ainsi), et `.solve` ne range aucun point pour une réponse en
+  degrés. Coordonnées habillées par `dressed` de `calculs.ts` (exportée, comme `contextOf`) : le
+  registre relit l'écriture exacte pour donner `fullDecimal`.
+- **Écran** `FonctionsApp.svelte` ; `GraphSVG` gagne `analysisMarks` et `overlay` (doc du
+  grapheur) ; `outwardBounds` exporté de `registry-questions.ts`. Fonctions dans `READY_APPS` :
+  `tabuler`, `évaluer`, `intégrer` (lycée) passent désormais dans Calculs.
+- **Tests** : `fonctions.test.ts` (22, rouges avant le module), `fonctions.svelte.test.ts` (5) ;
+  deux tests qui prenaient Fonctions pour une application « pas prête » passent à Suites /
+  Statistiques.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree, sans
+  erreur de console) : deux fonctions, zéros, antécédents de 3 (droite y = 3), intersection,
+  tangente en 1, intégrale de 0 à 1, saisie d'une case avec le clavier entier.
+- Écart de choix (à dire à David) : l'outil s'applique à la **fonction choisie** dans la liste
+  (pas de second choix de courbe après l'outil, sauf la seconde courbe d'une intersection).

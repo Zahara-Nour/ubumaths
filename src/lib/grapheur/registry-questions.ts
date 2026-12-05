@@ -101,7 +101,7 @@ const results = new Map<string, RegistryAnswer>();
  * (langue interne) : `[-2.0004 ; 8.3337]` → `-2.01`, `8.34`. `null` pour une
  * fenêtre vide ou non finie.
  */
-function outwardBounds(xMin: number, xMax: number): { lower: string; upper: string } | null {
+export function outwardBounds(xMin: number, xMax: number): { lower: string; upper: string } | null {
 	const width = xMax - xMin;
 	if (!Number.isFinite(width) || !(width > 0)) return null;
 	const exponent = Math.floor(Math.log10(width)) - ROUNDING_DIGITS;

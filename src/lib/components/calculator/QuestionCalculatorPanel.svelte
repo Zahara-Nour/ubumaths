@@ -52,6 +52,7 @@
 	import CalculsApp from './CalculsApp.svelte';
 	import { createNameMemory } from '#lib/calculator/names.ts';
 	import HasardApp from './HasardApp.svelte';
+	import FonctionsApp from './FonctionsApp.svelte';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
@@ -271,6 +272,16 @@
 		<HasardApp settings={hasard} onsettings={(next) => (hasard = next)} />
 	{:else if engine === null}
 		<p class="py-6 text-center text-muted-foreground">Chargement…</p>
+	{:else if app === 'fonctions'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<FonctionsApp
+			{engine}
+			{preset}
+			{memory}
+			{angleUnit}
+			onangleunit={(unit) => (angleUnit = unit)}
+			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
+		/>
 	{:else}
 		<CalculsApp
 			{engine}

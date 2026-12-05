@@ -7,7 +7,7 @@
 	Elle rouvre là où l'élève l'a laissée : l'état reste dans le navigateur
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
-	K1 : Calculs ; K4 : Hasard ; les autres tuiles annoncent leur arrivée.
+	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; les autres tuiles annoncent leur arrivée.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -15,6 +15,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import CalculsApp from './CalculsApp.svelte';
 	import HasardApp from './HasardApp.svelte';
+	import FonctionsApp from './FonctionsApp.svelte';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
@@ -178,6 +179,16 @@
 			<HasardApp settings={current.hasard ?? DEFAULT_HASARD} onsettings={changeHasard} />
 		{:else if engine === null || memories === null}
 			<p class="py-6 text-center text-muted-foreground">Chargement…</p>
+		{:else if current.app === 'fonctions'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<FonctionsApp
+				{engine}
+				{preset}
+				memory={memories[preset]}
+				onnames={changeNames}
+				{angleUnit}
+				onangleunit={(unit) => (angleUnit = unit)}
+			/>
 		{:else}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
 			<CalculsApp

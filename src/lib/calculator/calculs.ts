@@ -152,7 +152,7 @@ function refusal(message: string): CalculsOutcome {
  * même du registre (`inAngleUnit`), sa lettre comptée comme un nombre ; le
  * contexte de l'Atelier, lui, ne change pas (il n'a pas d'`angleUnit`).
  */
-function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
+export function contextOf(memory: NameMemory, angleUnit: AngleUnit): CalculationContext {
 	const base = calculationContextOf(memory);
 	if (angleUnit === 'rad') return { ...base, angleUnit, fullPrecision: true };
 	const valueNames = [...base.values.keys()];
@@ -219,7 +219,7 @@ function writingRefusal(text: string, preset: Preset): string | null {
  * une seule quand elles se confondent. En degrés, une réponse qui garde une
  * fonction trigonométrique ne montre que l'approchée (Q8).
  */
-function dressed(
+export function dressed(
 	result: ReplExecutionResult,
 	angleUnit: AngleUnit
 ): { exact?: string; relation?: '=' | '≈'; approx?: string } {
