@@ -9,6 +9,11 @@ But : **une seule porte d'entrée pour tous les écarts** (décision de David du
 
 Argument : `/prendre-lot` (la skill choisit) ou `/prendre-lot <nom>` (David choisit). Un argument qui est une **question** n'est pas un nom de lot : y répondre, sans rien réserver.
 
+**Sessions lancées par `pnpm ecarts lancer`** (plusieurs lots en parallèle, David ne fait rien ; décision du 2026-12-05) :
+
+- `/prendre-lot --ranger` : étapes 1 et 2 seulement (lire, ranger, commiter, pousser), puis une ligne « Rangement poussé. » et s'arrêter. Rien d'autre : ni lot pris, ni worktree. La commande attend ce push, puis ferme la fenêtre.
+- `/prendre-lot <nom>` dont « Pris par » vaut déjà `ecarts-<nom> (date)` **et** dont le worktree `../ubumaths-wt-ecarts-<nom>` existe sans journal `docs/wip/ecarts-<nom>-progress.md` : la commande a rangé, réservé et créé le worktree (branche `fix/ecarts-<nom>`). Faire l'étape 1, sauter les étapes 2 à 4 (**ne pas ranger** : une autre session le fait), puis l'étape 5 dans ce worktree.
+
 ## 1. Lire l'état
 
 Toujours depuis le dépôt principal, à jour :
@@ -49,7 +54,7 @@ Jamais dans un lot **en cours** (une autre session y travaille) : lot neuf à c�
 Compter les lots **en cours**. Puis, dans l'ordre :
 
 1. **Quatre lots en cours ou plus → ne rien prendre.** Le dire à David (liste des lots en cours) et s'arrêter.
-2. **David a nommé un lot** : le prendre s'il est libre. En cours ou fini → le dire et s'arrêter. S'il enfreint une règle ci-dessous, le dire et attendre sa réponse.
+2. **David a nommé un lot** : le prendre s'il est libre. En cours ou fini → le dire et s'arrêter (sauf session lancée par `pnpm ecarts lancer`, voir plus haut). S'il enfreint une règle ci-dessous, le dire et attendre sa réponse.
 3. **Sinon, le premier lot libre de haut en bas** (tableau « Lots », puis tableau mathAST), en sautant :
    - un lot **mathAST** si un autre lot mathAST est en cours ;
    - **`formatdate`** tant qu'un autre lot est en cours ou libre ;
@@ -74,7 +79,7 @@ La réservation n'existe que **poussée** : ne rien commencer avant.
 
 ## 5. Ouvrir le chantier
 
-- Sujet `ecarts-<lot>` · worktree `../ubumaths-wt-ecarts-<lot>` · branche `fix/ecarts-<lot>` (`chore/…` pour du code mort ou des commentaires) · journal `docs/wip/ecarts-<lot>-progress.md` avec son bloc « Reprendre ici », commité au premier commit.
+- Sujet `ecarts-<lot>` · worktree `../ubumaths-wt-ecarts-<lot>` · branche `fix/ecarts-<lot>` (`chore/…` pour du code mort ou des commentaires ; déjà créés, `fix/…`, quand `pnpm ecarts lancer` a ouvert la session) · journal `docs/wip/ecarts-<lot>-progress.md` avec son bloc « Reprendre ici », commité au premier commit.
 - Lire au registre les lignes du lot, et elles seules : `grep -E "^- (V187|V191) · " docs/ecarts/registre.md`.
 - Lire [registre-des-ecarts.md](../../../docs/pratiques/registre-des-ecarts.md) si la session ne l'a pas encore lu ; et le « Reprendre ici » du chantier que les « Notes » du lot citent.
 

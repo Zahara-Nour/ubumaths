@@ -19,7 +19,9 @@ status: 1 lot en cours (questions-correction)
 **Pour traiter les écarts, David tape `/prendre-lot`**, toujours, quel que soit le type d'écart
 (V, L, M, C, D, T ou E : ceux des vérifications à l'écran vont dans les lots comme les autres). La
 session range d'abord ce qui est « À ranger », puis prend le premier lot libre. La skill
-[`prendre-lot`](../../.claude/skills/prendre-lot/SKILL.md) dit comment.
+[`prendre-lot`](../../.claude/skills/prendre-lot/SKILL.md) dit comment. **Plusieurs lots à la
+fois : `pnpm ecarts lancer`** (range, réserve, ouvre une session tmux par lot ;
+[registre-des-ecarts.md](../pratiques/registre-des-ecarts.md#pnpm-ecarts-lancer--plusieurs-lots-en-parallèle)).
 
 Un écart neuf (`pnpm ecarts ajouter`, tâche de nuit, revue) n'a pas besoin d'être écrit ici à son
 inscription : la commande de la skill le trouve toute seule (ouvert au registre, absent d'ici).
