@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 2 revue appliquée, push en cours._
+_Mis à jour le 2026-12-05, après #3672. Lot clos, journal archivé._
 
-- **État** : PR 2 (L144, L145, L146) codée, revue et audit appliqués, tests verts (13 neufs, 51 suites voisines / 592 tests), typecheck 0. Détail : § « PR 2 » plus bas.
-- **Prochaine action** : PR ouverte → `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, puis `migration list --linked` et `db:migrate` (4 conditions réunies), puis barrer L144-L146 au registre et mettre à jour `docs/wip/ecarts-lots.md` (commit de doc sur `main`).
-- **En attente de David** : rien.
-- **Pièges en cours** : un seul compte prof possible en base (`enforce_single_teacher`) ; `VF006` refuse avant la policy L146 (le test de reprise coupe la garde dans sa transaction) ; pas d'accès MCP à la prod (jeton absent).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-2` · `fix/ecarts-fiches-2`.
+- **État** : lot `fiches-2` fini. PR 1 (#3665 : T38, L140) et PR 2 (#3672 : L144, L145, L146) mergées ; migration `20261205104313` jouée en prod (`db:migrate`, seule en attente). Écarts barrés au registre.
+- **Prochaine action** : aucune. **En attente de David** : rien (code des PR en prod au prochain `deploy:prod`).
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ### 2026-12-05 — PR 1 : T38, L140
 
@@ -36,3 +34,4 @@ David : « je te suis » (recommandations adoptées).
 - Tests : `fiches-exercice-cite-et-affectations.test.ts` (10). Sans la migration, rouges : L144 (PostgREST, `deleteExercise`), L145 ; la reprise prouve les trois contre le rollback. Test de VF012 remis à jour (il vérifiait la cascade de L144). 41 suites d'intégration voisines vertes (509 tests).
 - Revue (`code-reviewer`) et audit (`security-auditor`, Opus, aucun bloquant) appliqués : VF014 verrouille fiches et versions citantes (`for no key update`, ordre de VF012) avant de lire leur statut ; garde d'appelant prof ou admin (`insufficient_privilege`) ; déclencheur déclaré dans `DECLENCHEURS_DEFINER_VERIFIES` ; détail réduit aux fiches de l'auteur de l'exercice (refus gardé pour toutes) ; message « Cet exercice fait partie d’une version prête de la fiche « … » : il ne peut plus être supprimé. » (la version peut être archivée ou jamais distribuée) ; doc : `worksheet_id` modifiable par la policy UPDATE, fermé par la FK composite et VF006.
 - Trois tests de plus : course avec une publication (la suppression attend puis rend VF014), détail réduit (fiche de l'admin citant l'exercice du prof), claims `service_role` non gardés. Sans le verrou et sans le filtre, les deux premiers rouges (copie de la migration restaurée ensuite). 51 suites d'intégration voisines vertes (592 tests), 105 fichiers unitaires verts.
+- **Mergée** (#3672, 2026-12-05). Migration jouée en prod. L144, L145, L146 barrés au registre.
