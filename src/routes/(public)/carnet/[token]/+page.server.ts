@@ -43,8 +43,9 @@ async function setEmails(event: RequestEvent, stopped: boolean) {
 export const load: PageServerLoad = async (event) => {
 	// Le suivi d'un élève : ni moteur de recherche, ni cache partagé. Referer :
 	// `<meta name="referrer" content="strict-origin">` dans la page, l'origine sans le
-	// chemin (`no-referrer` refusait les formulaires sans JavaScript, écart E98 ; l'en-tête
-	// est posé pour tout le site par hooks.server.ts).
+	// chemin (`no-referrer` refusait les formulaires sans JavaScript, écart E98), et le
+	// même en-tête Referrer-Policy posé par hooks.server.ts (écart L148,
+	// `#lib/server/referrer-policy.ts`).
 	event.setHeaders({
 		'X-Robots-Tag': 'noindex, nofollow',
 		'Cache-Control': 'private, no-store'

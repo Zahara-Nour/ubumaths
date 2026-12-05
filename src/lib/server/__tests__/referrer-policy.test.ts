@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { referrerPolicyFor } from '../referrer-policy.ts';
+
+// Écart L148 : sur les pages dont l'adresse porte un jeton, le Referer ne doit
+// jamais contenir le chemin, même pour les préchargements que SvelteKit place
+// avant la balise <meta name="referrer"> de la page.
+describe('referrerPolicyFor (écart L148)', () => {
+	it.each([
+		'/(public)/carnet/[token]',
+		'/(public)/carnet/confirmer/[token]',
+		'/(public)/auth/register/invitation/[token]'
+	])('page à jeton %s : origine seule (strict-origin)', (routeId) => {
+		expect(referrerPolicyFor(routeId)).toBe('strict-origin');
+	});
+
+	it('autre page : la règle du site', () => {
+		expect(referrerPolicyFor('/(public)/carnet/lien-perdu')).toBe(
+			'strict-origin-when-cross-origin'
+		);
+	});
+
+	it('route inconnue (404 sans route) : la règle du site', () => {
+		expect(referrerPolicyFor(null)).toBe('strict-origin-when-cross-origin');
+	});
+});
