@@ -40,6 +40,7 @@
 	import { curveColorValue } from '#lib/grapheur/colors.ts';
 	import { isExplicitFunction } from '#lib/grapheur/types.ts';
 	import type { CoordinateTransformer } from '#lib/grapheur/viewport.ts';
+	import type { Viewport } from '#lib/grapheur/types.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
@@ -123,8 +124,10 @@
 	/** Intersection : la seconde courbe à choisir */
 	let choosingOther = $state(false);
 	let outcome = $state<CurveOutcome | null>(null);
-	/** La fonction et l'outil du résultat montré */
+	/** La fonction du résultat montré */
 	let shownFor = $state<string | null>(null);
+	/** Zéros, extremums, antécédents, intersection : la fenêtre où ils ont été cherchés */
+	let askedViewport = $state<Viewport | null>(null);
 	let field = $state<NaturalField>();
 	let touch = $state(false);
 	let fitted = false;
@@ -139,7 +142,15 @@
 	const commands = $derived(
 		acceptedCommands(preset).filter((french) => words.some((word) => word.french === french))
 	);
-	const result = $derived(outcome?.kind === 'result' ? outcome : null);
+	/** Les points d'une fenêtre qui a changé (zoom, déplacement) ne valent plus : à relancer */
+	const stale = $derived(
+		askedViewport !== null &&
+			(askedViewport.xMin !== store.viewport.xMin ||
+				askedViewport.xMax !== store.viewport.xMax ||
+				askedViewport.yMin !== store.viewport.yMin ||
+				askedViewport.yMax !== store.viewport.yMax)
+	);
+	const result = $derived(outcome?.kind === 'result' && !stale ? outcome : null);
 	const prompt = $derived.by(() => {
 		if (input === null) return '';
 		if (input.kind === 'define') return `${input.name}(x) =`;
@@ -183,6 +194,7 @@
 	function clearResult() {
 		outcome = null;
 		shownFor = null;
+		askedViewport = null;
 	}
 
 	function cancelInput() {
@@ -215,6 +227,8 @@
 	function ask(request: CurveRequest) {
 		outcome = runCurveTool(request, { engine, memory, angleUnit, viewport: store.viewport });
 		shownFor = request.name;
+		const windowed = request.tool !== 'tangent' && request.tool !== 'integral';
+		askedViewport = windowed ? { ...store.viewport } : null;
 	}
 
 	function handleSubmit(typed: string): boolean {
@@ -323,7 +337,7 @@
 {/snippet}
 
 {#snippet marks(transformer: CoordinateTransformer, width: number)}
-	{#if result !== null && shownFor !== null}
+	{#if result !== null && shownFor !== null && !hidden.includes(shownFor)}
 		{@const color = colorOf(shownFor)}
 		{#if result.level !== undefined}
 			{@const y = transformer.mathToSvg(0, result.level).y}
@@ -522,7 +536,9 @@
 
 	{#if outcome !== null && input === null}
 		<div class="shrink-0 rounded-lg border border-border p-2" aria-live="polite">
-			{#if outcome.kind === 'refusal'}
+			{#if stale}
+				<p class="text-sm text-muted-foreground">La fenêtre a changé : relance l’outil.</p>
+			{:else if outcome.kind === 'refusal'}
 				<p class="text-sm text-destructive">{outcome.message}</p>
 			{:else}
 				<p class="text-base">{@render math(outcome.title)}</p>

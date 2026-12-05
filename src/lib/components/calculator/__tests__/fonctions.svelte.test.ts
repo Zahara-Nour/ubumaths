@@ -97,4 +97,14 @@ describe('Fonctions', () => {
 		await userEvent.click(button(container, 'Zéros'));
 		expect(container.textContent).toContain('Aucun zéro dans la fenêtre.');
 	});
+
+	it('les points d’une fenêtre qui a changé ne valent plus : à relancer', async () => {
+		const { container } = await mount('lycee', ['f\\left(x\\right)=x^2-4x+1']);
+		await userEvent.click(button(container, 'Sur la courbe de f'));
+		await userEvent.click(button(container, 'Zéros'));
+		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(2);
+		await userEvent.click(container.querySelector('[aria-label="Agrandir"]') as HTMLElement);
+		expect(container.textContent).toContain('La fenêtre a changé : relance l’outil.');
+		expect(container.querySelectorAll('.calculatrice-point')).toHaveLength(0);
+	});
 });

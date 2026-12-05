@@ -295,6 +295,7 @@
 			onangleunit={(unit) => (angleUnit = unit)}
 			lineActions={wide ? lineActions : undefined}
 			allowTwoColumns={false}
+			{apps}
 		/>
 	{/if}
 {/snippet}

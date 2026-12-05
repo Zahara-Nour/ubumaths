@@ -118,6 +118,11 @@ interface Parameter {
 	/** Ce que le titre écrit (LaTeX) */
 	readonly latex: string;
 	readonly value: number;
+	/**
+	 * La case n'est connue qu'en valeur approchée (en DEG, `sin(10)`) : la ligne
+	 * posée porte un décimal, les coordonnées qui en sortent ne sont pas exactes.
+	 */
+	readonly approximate: boolean;
 }
 
 // Constantes
@@ -132,6 +137,11 @@ const TOO_MANY = 'Trop de points : resserre la fenêtre.';
 
 /** Une fonction trigonométrique dans une case : en DEG, on passe par sa valeur. */
 const TRIGONOMETRY = /(?:sin|cos|tan)/;
+
+/** Une réponse exacte qui garde une fonction trigonométrique (`\sin\left(\dfrac{\pi}{18}\right)`). */
+const TRIGONOMETRY_LATEX = /\\(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
+
+const UNREADABLE = 'Le registre n’a pas su répondre.';
 
 /** `-1{,}8794`, `2`, `1{,}2 \times 10^{-5}` : une écriture décimale de `fullDecimal`. */
 const FULL_DECIMAL = /^(-?\d+(?:\{,\}\d+)?)(?: \\times 10\^\{?(-?\d+)\}?)?$/;
@@ -205,10 +215,11 @@ function valueOf(fullDecimal: string | undefined): number | null {
  */
 function dressCoordinate(
 	coordinate: AnswerCoordinate,
-	engine: CalculsEngine,
-	context: CalculationContext
+	settings: { engine: CalculsEngine; context: CalculationContext; angleUnit: AngleUnit },
+	approximate = false
 ): Dressed {
-	if (!coordinate.exact) {
+	const { engine, context, angleUnit } = settings;
+	if (!coordinate.exact || approximate) {
 		const approx = significant(decimalOf(coordinate.value), false);
 		return approx === null ? { exact: coordinate.latex } : { relation: '≈', approx: approx.latex };
 	}
@@ -223,7 +234,8 @@ function dressCoordinate(
 				fullDecimalExact: reading.fullDecimalExact === true
 			})
 		},
-		'rad'
+		// En DEG, une exacte qui garde cos / sin / tan ne se montre qu'en approchée (Q8)
+		angleUnit
 	);
 }
 
@@ -293,12 +305,27 @@ function readParameter(
 	}
 	const value = valueOf(result.fullDecimal) ?? Number(result.answer?.replace('{,}', '.'));
 	if (!Number.isFinite(value)) return { refused: `${label} doit être un nombre.` };
-	// En DEG, `cos(60)` relu en radians par la question : on passe par sa valeur
-	const text =
-		settings.angleUnit === 'deg' && TRIGONOMETRY.test(converted.text) && result.fullDecimal
-			? result.fullDecimal.replace(/\{,\}/g, ',')
-			: converted.text;
-	return { text, latex: result.answer ?? latex, value };
+	if (settings.angleUnit === 'rad' || !TRIGONOMETRY.test(converted.text)) {
+		return { text: converted.text, latex: result.answer ?? latex, value, approximate: false };
+	}
+	// En DEG, la question relirait `cos(30)` en radians : on passe par sa valeur
+	// exacte quand elle n'a plus de fonction trigonométrique (`sqrt(3)/2`), sinon
+	// par son approchée, et ce qui en sort n'est plus exact
+	if (result.answer !== undefined && !TRIGONOMETRY_LATEX.test(result.answer) && result.output) {
+		return { text: result.output, latex: result.answer, value, approximate: false };
+	}
+	const approx = significant(decimalOf(value), false);
+	return {
+		text: decimalOf(value).replace('{,}', ','),
+		latex: approx?.latex ?? String(value),
+		value,
+		approximate: true
+	};
+}
+
+/** La phrase d'un refus du registre, jamais vide. */
+function refusalOf(result: { error?: { message?: string }; output?: string }): CurveOutcome {
+	return refusal(result.error?.message || result.output || UNREADABLE);
 }
 
 /** La fenêtre en intervalle ouvert de la ligne posée : `]-10,01 ; 10,01[`. */
@@ -328,7 +355,14 @@ function windowPoints(
 	points: readonly AnswerPoint[],
 	viewport: Viewport
 ): readonly AnswerPoint[] | null {
-	const inside = points.filter((p) => p.x.value >= viewport.xMin && p.x.value <= viewport.xMax);
+	// La fenêtre en x ET en y : un point hors du dessin n'est ni listé ni marqué
+	const inside = points.filter(
+		(p) =>
+			p.x.value >= viewport.xMin &&
+			p.x.value <= viewport.xMax &&
+			p.y.value >= viewport.yMin &&
+			p.y.value <= viewport.yMax
+	);
 	return inside.length > MAX_POINTS ? null : inside;
 }
 
@@ -336,6 +370,20 @@ function windowPoints(
 function extremumName(extremum: AnswerPoint['extremum']): string {
 	const sense = extremum?.endsWith('minimum') ? 'minimum' : 'maximum';
 	return extremum?.startsWith('global') ? sense : `${sense} local`;
+}
+
+/** Ce que dit un ensemble qui couvre la fenêtre (LaTeX), ou `null`. */
+function wholeWindowPhrase(request: CurveRequest, parameter: Parameter | null): string | null {
+	switch (request.tool) {
+		case 'zeros':
+			return `${request.name} \\text{ est nulle sur toute la fenêtre.}`;
+		case 'antecedents':
+			return `${request.name}\\left(x\\right) = ${parameter?.latex ?? 'k'} \\text{ pour tout } x \\text{ de la fenêtre.}`;
+		case 'intersection':
+			return `\\text{Les courbes de } ${request.name} \\text{ et } ${request.other} \\text{ sont confondues dans la fenêtre.}`;
+		default:
+			return null;
+	}
 }
 
 /**
@@ -361,26 +409,33 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 	}
 	const f = request.name;
 	const ask = (line: string) => engine.registry.executeTyped(line, context);
+	const dressing = { engine, context, angleUnit };
 
 	if (request.tool === 'tangent') {
 		const at = readParameter(request.at, 'a', settings);
 		if ('refused' in at) return refusal(at.refused);
 		const result = ask(`.tangent ${f}(x) en ${at.text}`);
-		if (!result.success) return refusal(result.error?.message || result.output);
+		if (!result.success) return refusalOf(result);
 		const contact = result.points?.[0];
 		const lines: ToolLine[] = [];
-		let title = `\\text{Tangente à } ${f} \\text{ en } ${at.latex}`;
+		// Le nombre dérivé, puis l'équation de la tangente : chacun se copie (Q-K8-5)
 		if (contact?.slope !== undefined) {
-			const slope = dressCoordinate(contact.slope, engine, context);
-			title = `${f}'\\left(${at.latex}\\right) = ${valueLatex(slope)}`;
-			if (slope.exact === undefined && slope.relation === '≈') {
-				title = `${f}'\\left(${at.latex}\\right) ${valueLatex(slope)}`;
-			}
+			const slope = dressCoordinate(contact.slope, dressing, at.approximate);
+			lines.push({
+				latex: equalsLatex(`${f}'\\left(${at.latex}\\right)`, slope),
+				choices: choicesOf(slope)
+			});
 		}
-		if (result.answer !== undefined) lines.push({ latex: result.answer, choices: [] });
+		if (result.answer !== undefined) {
+			const exactLine = result.approached !== true && !at.approximate;
+			lines.push({
+				latex: result.answer,
+				choices: exactLine ? [{ kind: 'exact', label: 'Équation', latex: result.answer }] : []
+			});
+		}
 		return {
 			kind: 'result',
-			title,
+			title: `\\text{Tangente à } ${f} \\text{ en } ${at.latex}`,
 			lines,
 			marks: contact === undefined ? [] : [{ x: contact.x.value, y: contact.y.value }],
 			tangentAt: contact?.x.value ?? at.value
@@ -393,9 +448,8 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 		const to = readParameter(request.to, 'b', settings);
 		if ('refused' in to) return refusal(to.refused);
 		const result = ask(`.integrate ${f}(x) de ${from.text} à ${to.text}`);
-		if (!result.success) return refusal(result.error?.message || result.output);
-		if (result.integral === undefined) return refusal(result.output);
-		const value = dressCoordinate(result.integral, engine, context);
+		if (!result.success || result.integral === undefined) return refusalOf(result);
+		const value = dressCoordinate(result.integral, dressing, from.approximate || to.approximate);
 		return {
 			kind: 'result',
 			title: `\\int_{${from.latex}}^{${to.latex}} ${f}\\left(x\\right) \\,\\mathrm{d}x`,
@@ -406,7 +460,7 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 	}
 
 	const interval = windowInterval(viewport);
-	if (interval === null) return refusal(TOO_MANY);
+	if (interval === null) return refusal('La fenêtre est vide : touche la maison.');
 	let k: Parameter | null = null;
 	if (request.tool === 'antecedents') {
 		const read = readParameter(request.k, 'k', settings);
@@ -423,7 +477,7 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 					: `.solve ${f}(x) = ${request.other}(x) dans ${interval}`;
 	const result = ask(line);
 	if (!result.success) {
-		const message = result.error?.message || result.output;
+		const message = result.error?.message || result.output || UNREADABLE;
 		const code = result.error?.code;
 		if (code === 'EQUATION_UNSOLVED' && /aucune solution/i.test(message)) {
 			return refusal(nonePhrase(request, k));
@@ -434,6 +488,17 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 		}
 		return refusal(message);
 	}
+	// Tous les nombres de la fenêtre sont solutions (`f(x) = f(x)`) : aucun point rangé,
+	// mais un ensemble qui n'est pas vide
+	if (
+		result.points === undefined &&
+		result.answer !== undefined &&
+		!/\\emptyset/.test(result.answer)
+	) {
+		const whole = wholeWindowPhrase(request, k);
+		if (whole !== null) return { kind: 'result', title: whole, lines: [], marks: [] };
+	}
+	const approximate = k?.approximate === true;
 	const all = (result.points ?? []).filter(
 		(p) => request.tool !== 'extrema' || p.extremum !== undefined
 	);
@@ -447,8 +512,8 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 			kind: 'result',
 			title: `\\text{Extremums de } ${f}`,
 			lines: points.map((p) => {
-				const x = dressCoordinate(p.x, engine, context);
-				const y = dressCoordinate(p.y, engine, context);
+				const x = dressCoordinate(p.x, dressing, approximate);
+				const y = dressCoordinate(p.y, dressing, approximate);
 				const name = extremumName(p.extremum);
 				return {
 					latex: `\\text{${name} } ${valueLatex(y)} \\text{ en } ${equalsLatex('x', x)}`,
@@ -463,28 +528,31 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 			kind: 'result',
 			title: `${f} \\text{ et } ${request.other} \\text{ se coupent en}`,
 			lines: points.map((p) => {
-				const x = dressCoordinate(p.x, engine, context);
-				const y = dressCoordinate(p.y, engine, context);
-				const exactPair = x.exact !== undefined && y.exact !== undefined;
-				const pair = (a: string, b: string) => `\\left(${a} \\,;\\, ${b}\\right)`;
-				const approxPair = pair(x.approx ?? shortest(x), y.approx ?? shortest(y));
-				const exactLatex = exactPair ? pair(shortest(x), shortest(y)) : null;
+				const x = dressCoordinate(p.x, dressing, approximate);
+				const y = dressCoordinate(p.y, dressing, approximate);
+				const pair = (first: string, second: string) => `\\left(${first} \\,;\\, ${second}\\right)`;
+				// Un entier ou un décimal exact n'a que son écriture décimale (`relation: '='`)
+				const exactOf = (value: Dressed) =>
+					value.exact ?? (value.relation === '=' ? value.approx : undefined);
+				const exactX = exactOf(x);
+				const exactY = exactOf(y);
+				const exactLatex =
+					exactX !== undefined && exactY !== undefined ? pair(exactX, exactY) : null;
+				const approxLatex = pair(x.approx ?? shortest(x), y.approx ?? shortest(y));
 				const choices: CopyChoice[] = [];
-				if (exactLatex !== null)
+				if (exactLatex !== null) {
 					choices.push({ kind: 'exact', label: 'Valeur exacte', latex: exactLatex });
-				if (exactLatex !== approxPair && (x.approx !== undefined || y.approx !== undefined)) {
-					choices.push({ kind: 'approx', label: 'Valeur approchée', latex: approxPair });
 				}
-				return {
-					latex:
-						exactLatex === null
-							? `${pair(valueLatex(x), valueLatex(y))}`
-							: (x.approx === undefined || x.relation === '=') &&
-								  (y.approx === undefined || y.relation === '=')
-								? exactLatex
-								: `${exactLatex} \\approx ${approxPair}`,
-					choices
-				};
+				const rounded = x.relation === '≈' || y.relation === '≈';
+				if (rounded)
+					choices.push({ kind: 'approx', label: 'Valeur approchée', latex: approxLatex });
+				const latex =
+					exactLatex === null
+						? `${pair(valueLatex(x), valueLatex(y))}`
+						: rounded
+							? `${exactLatex} \\approx ${approxLatex}`
+							: exactLatex;
+				return { latex, choices };
 			}),
 			marks
 		};
@@ -494,9 +562,9 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 		title:
 			request.tool === 'zeros'
 				? `\\text{Zéros de } ${f}`
-				: `${f}\\left(x\\right) = ${k?.latex ?? ''}`,
+				: `${f}\\left(x\\right) ${k?.approximate ? '\\approx' : '='} ${k?.latex ?? ''}`,
 		lines: points.map((p) => {
-			const x = dressCoordinate(p.x, engine, context);
+			const x = dressCoordinate(p.x, dressing, approximate);
 			return { latex: equalsLatex('x', x), choices: choicesOf(x) };
 		}),
 		marks,

@@ -18,7 +18,7 @@ import {
 	type ToolLine
 } from '../fonctions';
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
-import type { Preset } from '../presets';
+import type { AppId, Preset } from '../presets';
 
 const engine = createCalculsEngine();
 const WINDOW = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
@@ -157,7 +157,10 @@ describe('K8-N3 — les outils « Sur la courbe », valeurs du registre', () => 
 	});
 
 	it('intersection de f et g', () => {
-		expect(written(run(memory, { tool: 'intersection', name: 'f', other: 'g' }))).toEqual([
+		const tall = { xMin: -10, xMax: 10, yMin: -20, yMax: 20 };
+		expect(
+			written(run(memory, { tool: 'intersection', name: 'f', other: 'g' }, { viewport: tall }))
+		).toEqual([
 			'f \\text{ et } g \\text{ se coupent en}',
 			'\\left(0 \\,;\\, 1\\right)',
 			'\\left(6 \\,;\\, 13\\right)'
@@ -166,7 +169,17 @@ describe('K8-N3 — les outils « Sur la courbe », valeurs du registre', () => 
 
 	it('nombre dérivé et tangente', () => {
 		const outcome = run(memory, { tool: 'tangent', name: 'f', at: '1' });
-		expect(written(outcome)).toEqual(["f'\\left(1\\right) = -2", 'y = -2 x']);
+		expect(written(outcome)).toEqual([
+			'\\text{Tangente à } f \\text{ en } 1',
+			"f'\\left(1\\right) = -2",
+			'y = -2 x'
+		]);
+		if (outcome.kind !== 'result') throw new Error('refus');
+		// Q-K8-5 : le nombre dérivé et l'équation se copient
+		expect(outcome.lines.map((line) => line.choices.map((choice) => choice.latex))).toEqual([
+			['-2'],
+			['y = -2 x']
+		]);
 		if (outcome.kind !== 'result') throw new Error('refus');
 		expect(outcome.tangentAt).toBe(1);
 	});
@@ -174,7 +187,7 @@ describe('K8-N3 — les outils « Sur la courbe », valeurs du registre', () => 
 	it('tangente en π/4, abscisse exacte tapée au clavier', () => {
 		const sine = memoryWith(['f\\left(x\\right)=\\sin\\left(x\\right)']);
 		const outcome = run(sine, { tool: 'tangent', name: 'f', at: '\\frac{\\pi}{4}' });
-		expect(written(outcome)[0]).toBe(
+		expect(written(outcome)[1]).toBe(
 			"f'\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{\\sqrt{2}}{2} \\approx 0{,}7071068"
 		);
 		if (outcome.kind !== 'result') throw new Error('refus');
@@ -267,5 +280,136 @@ describe('K8-E — refus du registre, mot pour mot', () => {
 		expect(written(run(createNameMemory(), { tool: 'zeros', name: 'f' }))).toEqual([
 			'REFUS « f » n’est plus dans la mémoire.'
 		]);
+	});
+});
+
+describe('revue de K8 — cas qui trompaient', () => {
+	it('tous les nombres de la fenêtre sont solutions : on le dit', () => {
+		const same = memoryWith([
+			'f\\left(x\\right)=\\left(x+1\\right)^2',
+			'g\\left(x\\right)=x^2+2x+1'
+		]);
+		expect(written(run(same, { tool: 'intersection', name: 'f', other: 'g' }))).toEqual([
+			'\\text{Les courbes de } f \\text{ et } g \\text{ sont confondues dans la fenêtre.}'
+		]);
+		const constant = memoryWith(['f\\left(x\\right)=3']);
+		expect(written(run(constant, { tool: 'antecedents', name: 'f', k: '3' }))[0]).toMatch(
+			/pour tout/
+		);
+	});
+
+	it('intersection à coordonnées mixtes : (1/2 ; 1), exacte et approchée', () => {
+		const memory = memoryWith(['f\\left(x\\right)=2x', 'g\\left(x\\right)=1']);
+		const outcome = run(memory, { tool: 'intersection', name: 'f', other: 'g' });
+		if (outcome.kind !== 'result') throw new Error('refus');
+		expect(outcome.lines[0].choices.map((choice) => [choice.kind, choice.latex])).toEqual([
+			['exact', '\\left(\\dfrac{1}{2} \\,;\\, 1\\right)']
+		]);
+		expect(outcome.lines[0].latex).not.toMatch(/=/);
+	});
+
+	it('un point hors de la fenêtre en hauteur n’est pas listé', () => {
+		const memory = memoryWith(['f\\left(x\\right)=-\\left(x-1\\right)^2+100']);
+		expect(written(run(memory, { tool: 'extrema', name: 'f' }))).toEqual([
+			'REFUS Aucun extremum dans la fenêtre.'
+		]);
+	});
+
+	it('DEG : k = cos(30) passe par sa valeur exacte √3/2', () => {
+		const memory = memoryWith(['f\\left(x\\right)=x^2']);
+		const outcome = run(
+			memory,
+			{ tool: 'antecedents', name: 'f', k: '\\cos\\left(30\\right)' },
+			{ angleUnit: 'deg' }
+		);
+		const lines = written(outcome);
+		expect(lines[0]).toBe('f\\left(x\\right) = \\dfrac{\\sqrt{3}}{2}');
+		expect(lines.join(' ')).not.toMatch(/21650635094611/);
+	});
+
+	it('DEG : k = sin(10) n’a que des valeurs approchées', () => {
+		const memory = memoryWith(['f\\left(x\\right)=x']);
+		const outcome = run(
+			memory,
+			{ tool: 'antecedents', name: 'f', k: '\\sin\\left(10\\right)' },
+			{ angleUnit: 'deg' }
+		);
+		expect(written(outcome)).toEqual([
+			'f\\left(x\\right) \\approx 0{,}1736482',
+			'x \\approx 0{,}1736482'
+		]);
+		if (outcome.kind !== 'result') throw new Error('refus');
+		expect(outcome.lines[0].choices.map((choice) => choice.kind)).toEqual(['approx']);
+	});
+
+	it('DEG : une intégrale exacte qui garde un cosinus ne se montre qu’en approchée (Q8)', () => {
+		const memory = memoryWith(['f\\left(x\\right)=\\sin\\left(x\\right)']);
+		const outcome = run(
+			memory,
+			{ tool: 'integral', name: 'f', from: '0', to: '1' },
+			{ angleUnit: 'deg' }
+		);
+		if (outcome.kind !== 'result') throw new Error('refus');
+		expect(outcome.lines[0].latex).toMatch(/^\\approx 0\{,\}00872/);
+		expect(outcome.lines[0].choices.map((choice) => choice.kind)).toEqual(['approx']);
+	});
+
+	it('DEG : zéros de sin dans [−400 ; 400], exacts, tous les 180', () => {
+		const memory = memoryWith(['f\\left(x\\right)=\\sin\\left(x\\right)']);
+		const wide = { xMin: -400, xMax: 400, yMin: -2, yMax: 2 };
+		expect(
+			written(
+				run(memory, { tool: 'zeros', name: 'f' }, { angleUnit: 'deg', viewport: wide })
+			).slice(1)
+		).toEqual(['x = -360', 'x = -180', 'x = 0', 'x = 180', 'x = 360']);
+	});
+});
+
+describe('revue de K8 — Calculs, maintenant que Fonctions existe', () => {
+	function calc(
+		latex: string,
+		options: {
+			preset?: Preset;
+			angleUnit?: AngleUnit;
+			apps?: readonly AppId[];
+		} = {}
+	) {
+		const preset = options.preset ?? 'lycee';
+		return runCalculsLine(latex, {
+			engine,
+			preset,
+			memory: createNameMemory(),
+			angleUnit: options.angleUnit ?? 'rad',
+			ans: null,
+			...(options.apps !== undefined && { apps: options.apps })
+		});
+	}
+
+	it('intégrer est accepté au lycée, en radians', () => {
+		const outcome = calc('\\text{intégrer}\\,x^2\\text{ de }0\\text{ à }1');
+		expect(outcome).toMatchObject({
+			kind: 'answer',
+			exact: expect.stringMatching(/frac\{1\}\{3\}/)
+		});
+	});
+
+	it.each<[Preset, string]>([
+		['lycee', '\\text{intégrer}\\,\\sin\\left(x\\right)\\text{ de }0\\text{ à }90'],
+		['college', '\\text{évaluer}\\,\\cos\\left(x\\right)\\text{ en }x=60']
+	])('%s, en DEG : une commande d’analyse qui écrit sin / cos est refusée', (preset, line) => {
+		expect(calc(line, { preset, angleUnit: 'deg' })).toEqual({
+			kind: 'refusal',
+			message:
+				'En degrés, définis d’abord la fonction (f(x) = sin(x)), puis tape la commande avec f.'
+		});
+	});
+
+	it('une question sans Fonctions refuse intégrer (décision 22)', () => {
+		const outcome = calc('\\text{intégrer}\\,x^2\\text{ de }0\\text{ à }1', { apps: ['calculs'] });
+		expect(outcome.kind).toBe('refusal');
+		expect(
+			calc('\\text{intégrer}\\,x^2\\text{ de }0\\text{ à }1', { apps: ['calculs', 'fonctions'] })
+				.kind
+		).toBe('answer');
 	});
 });

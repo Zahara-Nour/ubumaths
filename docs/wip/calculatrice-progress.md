@@ -5,7 +5,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, K8 (Fonctions) écrite, PR à ouvrir._
+_Mis à jour le 2026-12-05, K8 (Fonctions) écrite et revue, une question à David avant la PR._
 
 - **État** : K0 à K7 mergées ; **K8 écrite** (branche `feat/calculatrice-k8`, § « K8 — écriture »),
   sans le tableau de valeurs. `registre-reference` a livré C8a bis (#3637), C10b-1 à 4, C10c, C8c
@@ -13,7 +13,8 @@ _Mis à jour le 2026-12-05, K8 (Fonctions) écrite, PR à ouvrir._
 - **Prochaine action** : revue, PR de K8, merge. Ensuite : **tableau de valeurs** de Fonctions
   (`.tabuler`, C8c ; courte phase 0 à faire, K8-E2 levé) ou **K11a** (phase 0 validée).
   K11b attend V188 ; K12 (phase 0 à faire).
-- **En attente de David** : rien.
+- **En attente de David** : **Q-K8-6** (§ « K8 — revue ») : « maximum » d'un extremum global sur la
+  seule fenêtre.
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
   module « résoudre ». Un calcul exact de `2^(10^9)` gèle. Étiquettes du point glissant du
   grapheur larges (105 px au moins, `labelBoxWidth`) : lourdes sur téléphone, laissées.
@@ -1429,3 +1430,36 @@ node? }` (texte et LaTeX à la française par la porte ; `node` = valeur exacte)
   tangente en 1, intégrale de 0 à 1, saisie d'une case avec le clavier entier.
 - Écart de choix (à dire à David) : l'outil s'applique à la **fonction choisie** dans la liste
   (pas de second choix de courbe après l'outil, sauf la seconde courbe d'une intersection).
+
+### K8 — revue (2026-12-05, `code-reviewer` Opus : « à corriger »)
+
+Corrigés (tests ajoutés, rouges sur l'ancien code d'après les sondes de la revue) :
+
+- **Calculs en DEG** : `intégrer sin(x) de 0 à 90` répondait 1 − cos(90 rad) (commande ouverte par
+  `READY_APPS`). Une commande d'analyse (`intégrer`, `évaluer`, `tabuler`, `dériver`, `limite`)
+  qui écrit sin / cos / tan est refusée en DEG : « En degrés, définis d'abord la fonction
+  (f(x) = sin(x)), puis tape la commande avec f. » (par une fonction nommée, le contexte la relit
+  en degrés). Le défaut existait déjà pour `dériver`.
+- **Commandes selon les applications de la question** (décision 22) : `commandStatus` /
+  `acceptedCommands` prennent les applications cochées ; le panneau les passe à Calculs. En prod,
+  aucun modèle n'a encore de réglage « Calculatrice » (requête en lecture, 2026-12-05) : rien
+  de publié ne change.
+- **Ensemble = toute la fenêtre** (`(x+1)²` et `x²+2x+1`, `f(x) = 3` et k = 3) : « Les courbes
+  … sont confondues dans la fenêtre. » / « f(x) = 3 pour tout x de la fenêtre. » / « f est nulle
+  sur toute la fenêtre. » au lieu de « Aucun… ».
+- **DEG, case trigonométrique** : `cos(30)` passe par sa valeur exacte `sqrt(3)/2` ; `sin(10)` par
+  son approchée, et tout ce qui en sort est approché (plus de fausse fraction à 15 chiffres).
+  L'habillage suit l'unité réelle (Q8 : une exacte qui garde un cosinus, en DEG, approchée seule).
+- **Intersection** à coordonnées mixtes `(1/2 ; 1)` : copie exacte proposée, plus de `1/2 = 0,5`.
+- **Tangente** : f′(a) et l'équation sur deux lignes, chacune copiable ; titre « Tangente à f en a ».
+- **Fenêtre en y aussi** : un point hors du dessin n'est ni listé ni marqué.
+- Refus jamais vides ; fenêtre vide : « La fenêtre est vide : touche la maison. »
+- **Zoom ou déplacement** après un outil à points : « La fenêtre a changé : relance l'outil. »,
+  marques effacées ; marques d'une courbe cachée par l'œil masquées.
+
+**Q-K8-6 — à trancher par David** : `.variations … dans ]a ; b[` dit « global » pour un extremum
+global sur la FENÊTRE. x³ − 3x vue sur [−1,5 ; 1,5] → « maximum 2 en x = −1 », alors que sur ℝ
+c'est un maximum local ; dézoomé, il devient « maximum local ». (a) écrire « maximum sur la
+fenêtre » quand c'est global sur la fenêtre, « maximum local » sinon (reco : vrai et lisible,
+le mot dit ce qui a été cherché) ; (b) toujours « maximum local » ; (c) demander à `.variations`
+l'étude sur ℝ pour décider global / local (plus juste, mais l'étude exacte peut échouer).
