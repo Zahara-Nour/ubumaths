@@ -1,27 +1,20 @@
 ---
 title: Lot d'écarts « divers »
 date: 2026-12-05
-status: en cours
+status: clos
 ---
 
 # Lot `divers` : V140, L141, L142, L143, E98, T35
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3673._
+_Mis à jour le 2026-12-05, lot clos._
 
-- **État** : L141, L142 (#3664), V140, E98 (#3669), L143 (#3673) corrigés et barrés au registre.
-  Reste T35. Aucun worktree ouvert.
-- **Prochaine action** : PR 4 = T35, option (a) validée par David le 2026-12-05 : purge réelle des
-  comptes inactifs depuis 5 ans (politique §7 : profil supprimé avec ses données pédagogiques).
-  D'abord : compter en lecture seule (MCP prod) les comptes concernés ; relire
-  `run_cleanup_expired_data()` (dernière version : `20261121205833_mesures_web_vitals.sql`) et
-  `delete_user_account`. Migration DESTRUCTIVE : s'arrêter avant `db:migrate` et expliquer à David
-  ce qui serait perdu ; ne pas merger sans son go.
-- **En attente de David** : rien (L143 : accès laissé ouvert quel que soit le statut du
-  signalement, validé le 2026-12-05).
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun (prochain : `../ubumaths-wt-ecarts-divers-4`, `fix/ecarts-divers-4`).
+- **État** : lot fini. V140, L141, L142, E98, L143 corrigés (#3664, #3669, #3673) ; T35 clos sans
+  code (faux écart : purge C11 en place depuis le 2026-10-11).
+- **Prochaine action** : aucune. L148, relevé pendant le lot, reste à ranger (`/prendre-lot`).
+- **En attente de David** : rien.
+- **Worktree / branche** : aucun.
 
 ## Vérification des écarts (2026-12-05)
 
@@ -40,7 +33,7 @@ _Mis à jour le 2026-12-05, après #3673._
   `Origin: null` sur un POST ; `csrfHandle` le refuse. Trois pages portent la balise :
   `/carnet/confirmer/[token]`, `/carnet/[token]`, `/auth/register/invitation/[token]`, toutes
   avec des formulaires POST.
-- **T35** (purge pédagogique) : vrai. `run_cleanup_expired_data()` (dernière version :
+- **T35** (purge pédagogique) : ⚠️ conclusion FAUSSE, corrigée plus bas (2026-12-05, lot clos). `run_cleanup_expired_data()` (dernière version :
   `20261121205833_mesures_web_vitals.sql`) n'efface aucun profil ni aucune donnée pédagogique ; la
   politique §7 promet « profil supprimé après 5 ans sans activité, données pédagogiques avec ».
 
@@ -80,3 +73,12 @@ _Mis à jour le 2026-12-05, après #3673._
 - 2026-12-05 : #3673 mergée (L143), ligne barrée au registre. Décisions de David (« je valide »,
   sur recommandation) : L143, accès aux pièces jointes quel que soit le statut du signalement
   (le prof doit pouvoir rouvrir un signalement classé) ; T35, option (a), purge réelle.
+- 2026-12-05 : T35 repris pour la PR 4, finalement **sans code** : la vérification ci-dessus avait
+  manqué `run_retention_c11()` (C11, 2026-10-11), appelée en tête de `run_cleanup_expired_data()`,
+  qui fait déjà l'option (a) choisie par David : comptes élèves sans activité depuis 5 ans supprimés
+  avec leurs données pédagogiques. Prod en lecture seule (`supabase db query --linked` ; le MCP
+  n'avait pas de jeton) : fonction présente et appelée, cron `rgpd-retention-cleanup` actif
+  (dimanche 3 h), dernier passage du 2026-11-29 réussi, 0 compte concerné (80 élèves, plus ancien
+  profil le 2025-10-11, aucun inactif depuis 2 ans). Aucune clé étrangère en SET NULL ne garde une
+  donnée pédagogique de l'élève (seulement des colonnes d'auteur). `conservation-c11.test.ts` vert
+  (6/6). Trou n°1 de `docs/systeme/conformite/README.md` marqué refermé, T35 barré, lot clos.
