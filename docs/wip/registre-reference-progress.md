@@ -13,12 +13,10 @@ _Mis à jour le 2026-12-05, après #3662 (C8c : `.tabuler` au registre)._
 - **Prochaine action** : phase 0 de **C9** (dernier état caché : mode, dernière expression,
   dernière grandeur ; le sac ; `.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`, `.def'` ;
   gardes ; doc versée). V188 : K11b.
-- **En attente de David** : supprimer la sonde non suivie
-  `ubumaths-wt-registre-reference-c8c/src/lib/atelier/__tests__/sonde-pi.test.ts` (`rm`), puis
-  retirer ce worktree et sa branche (`git worktree remove` + `git branch -d`).
+- **En attente de David** : rien (worktree c8c retiré le 2026-12-05).
 - **Pièges** : jamais de commande de la liste `ask` en cours de route, David est à distance ;
   une sonde vitest se met dans le fichier de test FINAL (sinon un `rm` à demander).
-- **Worktree / branche** : c8c à retirer (ci-dessus) ; C9 → `ubumaths-wt-registre-reference-c9`.
+- **Worktree / branche** : aucun ; C9 → `ubumaths-wt-registre-reference-c9`.
 
 - **Bloc précédent (C8c codée et revue)** : PR ouverte, session « calc » prévenue.
 
