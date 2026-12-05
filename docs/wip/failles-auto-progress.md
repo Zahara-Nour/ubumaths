@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR 1 (B + C) ouverte._
+_Mis à jour le 2026-12-05, après #3691 (PR 1 : B + C)._
 
-- **État** : phase 0 : David « je te suis » aux 4 recommandations ; cause de la panne trouvée (GitHub bloque
-  `pull_request_target` sur les dépôts publics depuis le 2026-12-02) ; PR 1 = B (workflow en `pull_request`) +
-  C (groupes appli / dev) · **Prochaine action** : PR 1 mergée → fermer #3591 → A + D (PR 2) selon la réponse
-  à la question 5 · **En attente de David** : question 5 (où tourne la tâche du lundi) · **Pièges en cours** :
-  une PR ouverte par le `GITHUB_TOKEN` ne déclenche pas la CI · **Worktree / branche** :
-  `ubumaths-wt-failles-auto`, `ci/failles-auto`.
+- **État** : PR 1 mergée (#3691 : auto-merge sur `pull_request`, groupes appli / dev) ; #3591 fermée par
+  Dependabot (groupe retiré) ; « @dependabot rebase » posté sur #3668 pour voir l'auto-merge réparé · **Prochaine
+  action** : PR 2 = A + D dans la tâche de nuit (choix b1) · **En attente de David** : rien · **Pièges en cours** :
+  une PR ouverte par le `GITHUB_TOKEN` ne déclenche pas la CI ; vérifier l'auto-merge de #3668 ·
+  **Worktree / branche** : `ubumaths-wt-failles-auto-nuit`, `ci/failles-auto-nuit`.
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
@@ -106,3 +105,30 @@ elle ne pourrait jamais passer au vert. Deux façons :
   allumé.
 
 Recommandation : (b).
+
+David (2026-12-05) : « je suis tes recos ». **Contradiction relevée après coup** : la tâche de nuit est, par
+décision de David du 2026-11-25 (`docs/pratiques/tache-de-nuit.md`), un script qui « ne merge rien, n'ouvre
+aucune PR ». La question 5 ne le disait pas : la réponse ne tranche pas ce point → question 6.
+
+## Question 6 (posée le 2026-12-05)
+
+Où mettre la tâche du lundi, sans revenir en silence sur la décision du 2026-11-25 ?
+
+- (b1) **Dans la tâche de nuit**, qui ouvrirait alors une PR le lundi : revient sur la décision du 2026-11-25.
+- (b2) **Une tâche launchd à part**, le lundi à 6 h (comme le relevé des durées, `local.durees-releve`) :
+  `pnpm failles --lancer` ouvre la PR ; la tâche de nuit reste telle quelle et ajoute seulement la ligne D.
+- (b3) **Rien d'automatique pour la PR** : la nuit signale (D) ; une commande `pnpm failles` ouvre la PR quand
+  on la lance (session ou David).
+
+Recommandation : (b2).
+
+David (2026-12-05) : « je veux la meilleure decision meme s'il faut modifier la regle de nuit. » → choix de
+Claude, délégué par David : **(b1), dans la tâche de nuit**, avec une exception écrite à sa règle (« n'ouvre
+aucune PR, sauf la PR des failles du lundi »). Pourquoi : ni 4ᵉ tâche launchd ni 2ᵉ worktree (la nuit a le sien),
+aucune collision (étapes enchaînées dans un seul processus), un seul bilan et une seule notification.
+
+## PR 1 mergée (#3691, 2026-12-05)
+
+Vu sur la PR : le workflow d'auto-merge démarre de nouveau (`pull_request`, `skipped` hors Dependabot), là où
+`pull_request_target` finissait en `startup_failure`. #3591 fermée par Dependabot (« The group that created
+this PR has been removed from your configuration »).
