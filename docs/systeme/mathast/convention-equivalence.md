@@ -172,6 +172,15 @@ jour ; 23 en prod dont 6 sur 4 modèles PUBLIÉS : « Réduire une racine carré
 racine carrée », « Trouver un nombre positif de carré donné », « Réduire une expression avec des
 racines carrées »), 18 synthétiques. Aucune attendue réelle ne change de verdict.
 
+## Même racine, indice différent (V137, 2026-12-05)
+
+La forme normale garde un radical à **indice minimal** (`reduceRadicalIndex`, `normal/radical.ts`) :
+`⁴√4 = √2`, `⁶√8 = √2`, `⁴√9 = √3`, `⁶√4 = ∛2`, et `4^{1/4}` ≡ `√2`, `4^{3/4}` ≡ `2√2`,
+`∜2 · ∜2` ≡ `√2`. `⁴√8` et `∛4` restent tels quels. Une réponse de bonne valeur à un attendu écrit en
+puissance (`√2` pour `4^{1/4}`) est donc reconnue : « bonne valeur, pas la forme demandée »
+(`bad_form`), comme `2` pour `8^{1/3}` (décision de David du 2026-12-05). Les radicandes
+fractionnaires ne sont pas traités (V199).
+
 ## Racine d'une fraction numérique : même valeur que sa forme rationalisée
 
 Depuis le 2026-10-23 (chantier simplify-carte, § 40) : `√(1/3) ≡ √3/3`, `√(3/2) ≡ √6/2`,

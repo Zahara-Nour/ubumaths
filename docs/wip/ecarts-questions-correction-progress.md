@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-05, avant la première PR._
 
-- **État** : L87, E95, V156 corrigés sur la branche (tests verts) ; V137 confié à `mathast-expert`
-  (réduction d'indice des radicaux, `normal/radical.ts`). Décisions de David prises (§ Phase 0).
-- **Prochaine action** : intégrer V137, revue `code-reviewer` (Opus : mathAST et correction des
+- **État** : les quatre écarts corrigés sur la branche (tests verts). Décisions de David prises
+  (§ Phase 0).
+- **Prochaine action** : revue `code-reviewer` (Opus : mathAST et correction des
   réponses), `check:incremental`, `types:cliquet`, une seule PR.
 - **En attente de David** : rien.
 - **Pièges en cours** : V137 et V156 touchent mathAST (pas en même temps qu'un lot mathAST) ; preuves
@@ -18,7 +18,7 @@ _Mis à jour le 2026-12-05, avant la première PR._
 | Écart | Constat vérifié le 2026-12-04                                                                          | État                     |
 | ----- | ------------------------------------------------------------------------------------------------------ | ------------------------ |
 | L87   | horloge à régler en option d'un choix : aucun refus                                                    | corrigé (refus, message) |
-| V137  | `√2` ou `2^(1/2)` pour `4^(1/4)` : « faux » ; `areEquivalent` ne voit pas l'égalité                    | en cours (agent)         |
+| V137  | `√2` ou `2^(1/2)` pour `4^(1/4)` : « faux » ; `areEquivalent` ne voit pas l'égalité                    | corrigé                  |
 | V156  | `(3−x)(−5x−3)` pour `(x−3)(5x+3)` : `bad_form` (contrainte `form`, comparée à l'écriture de l'attendu) | corrigé                  |
 | E95   | `7√(1/2)` pour `7/√2` : le juge « sans racine au dénominateur » refuse (« Simplifie la racine »)       | corrigé                  |
 
@@ -50,7 +50,11 @@ _Mis à jour le 2026-12-05, avant la première PR._
   `sin^2(x)`, oracle des primitives rouge ; `(5x + 4 − 1)` accepté). Version retenue : opposé écrit
   terme à terme, passé par la chaîne cosmétique, comparé écriture contre écriture.
 - Suites `src/lib/utils`, `src/lib/mathAST`, `src/lib/questions` : 38 318 verts.
-- Docs : `systeme/questions.md` (E95), `systeme/mathast/convention-equivalence.md` (V156).
+- Docs : `systeme/questions.md` (E95), `systeme/mathast/convention-equivalence.md` (V156, V137).
+- **V137** (agent `mathast-expert`, vérifié) : `normalizeSqrt` (branche B1) gardait l'indice
+  d'origine (`⁴√4` ≠ `√2`). `reduceRadicalIndex` (indice minimal) dans `normalize.ts`, et dans
+  `algebraic.ts` (`mulRadicalList`, division de radicaux). Preuve verte ; 38 343 tests verts.
+  Laissé : `mulRadicals` de `radical.ts` (hors chemin de la forme normale, `_indexGcd` inutilisé).
 
 ## Phase 0
 
