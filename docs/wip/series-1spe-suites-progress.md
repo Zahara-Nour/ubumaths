@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, lot écrit (PR des fichiers)._
+_Mis à jour le 2026-12-05, après #3681 (lot mergé)._
 
-- **État** : phase 0 validée (« je valide ») ; lot écrit, `scripts/questions/1spe-series-suites/` (24 modèles,
-  specs vertes, essai local, page à cocher : https://claude.ai/artifact/By4Z2rxfL39xgQgrVoA7o1) ; retouches B9,
-  C17 dans `1spe-cours-suites/` (B11 recopiée de la prod) · **Prochaine action** : PR des fichiers mergée →
-  worktree de rangement sur `origin/main` → David crée les brouillons et met à jour B9, C17 (commandes au
-  § « Lot écrit ») → migration de rangement → relecture dans `/dev/modeles` · **En attente de David** : les
-  commandes en prod ; 6 titres « Méthode : … » et le rangement de B11 à faire dans la page admin (aucun script
-  ne le fait) · **Pièges en cours** : cartes jamais en Bilan ; `create-questions` refuse un titre changé ;
-  1SPE-435 sur `45da9678` impossible (déjà 1SPE-375, un point par programme) · **Worktree / branche** :
-  `ubumaths-wt-series-1spe-suites`, `feat/series-1spe-suites`.
+- **État** : lot de 24 modèles et retouches B9, C17 mergés (#3681) ; page à cocher du lot :
+  https://claude.ai/artifact/By4Z2rxfL39xgQgrVoA7o1 · **Prochaine action** : après les commandes de David, commiter
+  les ids écrits dans `1spe-series-suites/`, puis migration de rangement (`migration-rangement.ts`) → PR →
+  `db:migrate` → relecture dans `/dev/modeles` · **En attente de David** : (1)
+  `pnpm tsx /Users/david/Coding/js/ubumaths-wt-series-1spe-suites-rangement/scripts/create-questions.ts --dir /Users/david/Coding/js/ubumaths-wt-series-1spe-suites-rangement/scripts/questions/1spe-series-suites --publier` ;
+  (2) même commande avec `--dir …/scripts/questions/1spe-cours-suites --publier --mettre-a-jour` (B9, C17) ;
+  (3) dans la page admin : titres « Méthode : … » de B7, B8, C15, C19, E27, E29, et B11 rangée sous 1SPE-379 ·
+  **Pièges en cours** : cartes jamais en Bilan ; tag 1SPE-435 sur `45da9678` abandonné (ADR 0020) ·
+  **Worktree / branche** : `ubumaths-wt-series-1spe-suites-rangement`, `chore/series-1spe-suites-rangement`.
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -363,3 +363,14 @@ sur `45da9678`.
 - Commandes de David (après le merge, chemins du worktree de rangement, donnés à ce moment-là) :
   `create-questions --dir …/1spe-series-suites --publier` puis `--dir …/1spe-cours-suites --publier --mettre-a-jour`
   (B9 et C17 seuls diffèrent).
+
+## Création en prod et rangement (2026-12-05)
+
+- David a lancé les deux commandes : 24 brouillons créés (ids dans les fichiers), B9 (2 variations) et C17
+  (« forcément ») mis à jour, vérifiés en prod (lecture seule).
+- Migration `20261205152939_questions_1spe_series_suites_rangement_tags.sql` (générée par
+  `migration-rangement.ts`) : nœud + un point pour chacun des 24 modèles ; additive, rollback en commentaire ;
+  `tests/integration/migrations-rangement-tags.test.ts` rouge sans la migration (fichier retiré : 5 échecs),
+  vert avec (391 tests) ; `docs/systeme/base-de-donnees.md` inchangée (données de modèles, pas de schéma). Question d'accès (phase 0) : personne ne lit rien de neuf.
+- Encore à faire par David dans la page admin (vu en prod : pas encore fait) : titres « Méthode : … » de B7, B8,
+  C15, C19, E27, E29 ; B11 sous 1SPE-379.
