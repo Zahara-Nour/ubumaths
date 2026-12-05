@@ -13,13 +13,12 @@ _Mis à jour le 2026-12-05, après #3695 (conduite-commune) : B1 peut partir._
   validée) : `git merge origin/main` dans le worktree d'abord (#3695), lire `docs/systeme/conduite.md`
   et § « conduite-commune mergée » (`previewInput`, `fullPrecision`).
 - **En attente de David** : rien (phase 0 validée : Q-B1 à Q-B4 en (a), § « validée »).
-- **Pièges en cours** : scripts de la sonde dans le scratchpad de la session (`sonde-branche.ts`,
-  `champ.mjs`, `cas.json`, `vrai.json`), à verser au premier commit de code. Test de
-  non-régression : comparer à `runInput` d'un `new Atelier()`, pas à `pnpm math`. Premier
-  caractère perdu si on tape juste après le clic dans le champ (attendre 400 ms). K11b attend V188.
-  `2^(10^9)` exact gèle.
+- **Pièges en cours** : sonde versée sur la branche (`scripts/sondes/calculatrice/`, fixtures
+  `tests/fixtures/calculatrice/sonde-*.json`). Test de non-régression : comparer à `runInput` d'un
+  `new Atelier()`, pas à `pnpm math`. Premier caractère perdu si on tape juste après le clic dans
+  le champ (attendre 400 ms). K11b attend V188. `2^(10^9)` exact gèle.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-conduite` · `feat/calculatrice-conduite`
-  (vide, serveur arrêté). Extraction : worktree `ubumaths-wt-conduite-commune`, branche
+  (sonde versée, poussée ; pas de PR ; serveur arrêté). Extraction : worktree `ubumaths-wt-conduite-commune`, branche
   `refactor/conduite-commune`, qui prévient au merge.
 
 ---
