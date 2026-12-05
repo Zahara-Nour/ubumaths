@@ -18,10 +18,10 @@
 --
 -- Tests : tests/integration/classes-du-prof-membres-actifs.test.ts
 --
--- Rollback : rejouer la définition de
--- 20261003120000_rpc_urgent_classes_eleves.sql, c'est-à-dire la même fonction
--- avec `LEFT JOIN class_members cm ON c.id = cm.class_id` (sans
--- `AND cm.status = 'active'`).
+-- Rollback : rejouer cette définition avec
+-- `LEFT JOIN class_members cm ON c.id = cm.class_id` (sans
+-- `AND cm.status = 'active'`), en gardant `SET search_path = public, pg_temp`
+-- (le rollback écrit dans 20261003120000 porte un search_path périmé).
 -- =============================================================================
 
 CREATE OR REPLACE FUNCTION public.get_teacher_classes_with_students(p_is_test_mode boolean DEFAULT false)

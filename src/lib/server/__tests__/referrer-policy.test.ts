@@ -1,5 +1,6 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { referrerPolicyFor } from '../referrer-policy.ts';
+import { referrerPolicyFor, TOKEN_ROUTE_IDS } from '../referrer-policy.ts';
 
 // Écart L148 : sur les pages dont l'adresse porte un jeton, le Referer ne doit
 // jamais contenir le chemin, même pour les préchargements que SvelteKit place
@@ -17,6 +18,10 @@ describe('referrerPolicyFor (écart L148)', () => {
 		expect(referrerPolicyFor('/(public)/carnet/lien-perdu')).toBe(
 			'strict-origin-when-cross-origin'
 		);
+	});
+
+	it.each([...TOKEN_ROUTE_IDS])('le dossier de la route %s existe', (routeId) => {
+		expect(existsSync(`src/routes${routeId}`)).toBe(true);
 	});
 
 	it('route inconnue (404 sans route) : la règle du site', () => {
