@@ -18,7 +18,7 @@ import {
 } from '#lib/utils/programme-tree.ts';
 import { loadActiveNodes } from '#lib/server/classification-nodes.ts';
 import { listExerciseNotions } from '#lib/server/exercise-notions.ts';
-import type { ExerciseNotionView } from '#lib/exercises/exercise-notion-view.ts';
+import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger(

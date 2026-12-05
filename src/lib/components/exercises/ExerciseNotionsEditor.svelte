@@ -14,7 +14,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import ClassificationNodePicker from '#lib/components/questions/ClassificationNodePicker.svelte';
 	import type { TreeNode } from '#lib/questions/classification-tree.ts';
-	import type { ExerciseNotionView } from '#lib/exercises/exercise-notion-view.ts';
+	import type { ExerciseNotionView } from '#lib/types/exercise-notion-view.ts';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
 	import { lore } from '#lib/config/lore.ts';
 

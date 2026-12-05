@@ -4,7 +4,6 @@ couvre:
   - 'src/lib/server/{exercises,exercise-assignments,exercise-import-export,exercise-share-tokens,resource-tags,exercise-versions-access}.ts'
   - 'src/lib/server/validation/{exercises,exercise-mastery,image-upload,tags,exercise-versions}.ts'
   - src/lib/exercises/edited-version.ts
-  - src/lib/exercises/exercise-notion-view.ts
   - src/lib/server/exercise-notions.ts
   - 'src/lib/types/exercise-*.ts'
   - 'src/routes/api/exercises/**'
