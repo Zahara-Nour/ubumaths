@@ -17,7 +17,11 @@ du lot, relecture) et pour les écritures en prod, qu'il lance lui-même.
 
 ## Règles fixées par David (2026-12-01), à ne pas rediscuter
 
-- **Petites séries** : une notion × un type, **5 à 10 questions**. Un **Bilan** par partie : au moins une
+- **Petites séries** : une notion × un type, **10 questions au plus, pas de minimum** (David, 2026-12-05 : un
+  minimum force à meubler avec des questions sans intérêt). Une série de 2 ou 3 questions qui comptent vaut mieux
+  qu'une série remplie. On n'écrit un modèle que s'il vérifie quelque chose que la série ne vérifie pas encore,
+  après avoir lu **les variations** des modèles retenus : un modèle à 4 variations peut donner plusieurs questions
+  différentes (`quantity` > 1, le tirage ne répète pas). Un **Bilan** par partie : au moins une
   question par notion, coupé en `Bilan 1`, `Bilan 2` au-delà de ~30 questions.
 - **Types**, dans cet ordre : Cours (`course`), Méthodes (`methods`), Démonstrations (`proofs`),
   Algorithmes (`algorithms`, Python ou Blockly), Applications (`applications`), Problèmes (`problems`),

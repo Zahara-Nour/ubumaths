@@ -6,7 +6,8 @@ _Mis à jour le 2026-12-05, inventaire fait._
 
 - **État** : découpage validé (36 séries) ; cartes de `cours-suites` réparties, 4 retouches validées ; inventaire
   fait (§ « Inventaire ») · **Prochaine action** : composition, page à cocher par série (validation 2) ·
-  **En attente de David** : Démonstrations, 3 questions par modèle ou 6 modèles à écrire (§ « Démonstrations ») · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
+  **En attente de David** : rien ; règle des 5 questions minimum abandonnée (§ « Plus de minimum ») : les manques
+  de l'inventaire sont à recompter à la composition, variations lues · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
   publiées avec le lot des modèles manquants de ce chantier (le chantier `cours-suites` s'y fond) · les cartes
   de cours (non évaluables) ne vont pas dans les Bilans (Contrôle blanc) · **Worktree / branche** : aucun.
 
@@ -182,3 +183,14 @@ Chaque partie n'a que 2 démonstrations au BO, donc 2 modèles publiés (`a81c4c
 les variations à parts égales sans répéter une question (`src/lib/questions/series-draw.ts`). Recommandation :
 `quantity: 3` sur chaque modèle → 6 questions, 3 variations différentes de chaque démonstration, **aucun modèle à
 écrire** (au lieu de 6). Écart au gabarit du skill (`quantity: 1`), d'où la question.
+
+## Plus de minimum par série (David, 2026-12-05)
+
+« d'où vient cette contrainte d'au moins 5 questions par série ? c'est contre-productif : ça nous force à remplir
+avec des questions qui risquent d'être inintéressantes. il faut aussi étudier les différentes variations des
+questions si on veut vraiment meubler. » La règle « 5 à 10 questions » venait du journal `bilan-chapitre`
+(2026-12-01), reprise dans le skill et appliquée ici comme un minimum. Désormais : 10 au plus, pas de minimum
+(skill mis à jour). Les colonnes « Manque » ci-dessus comptaient pour atteindre 5 : **elles ne valent plus**. À la
+composition, chaque série dit ce que ses modèles et leurs variations vérifient, et on n'écrit que ce qui manque
+vraiment au BO (une notion sans aucune question). Démonstrations : 2 modèles par partie, `quantity` à fixer selon
+les variations.
