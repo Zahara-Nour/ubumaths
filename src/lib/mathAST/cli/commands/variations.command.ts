@@ -43,7 +43,7 @@ import { toCustom } from '../../custom-generator';
 import { readableText, reducedDerivative } from '../../variations/display';
 import { formatEndpointValue as formatBound } from '../../domain/format';
 import { DomainUnresolvedError } from '../../domain/errors';
-import { VariationError, VariationUnsupportedError } from '../../variations/types';
+import { DerivativeFailureError, VariationUnsupportedError } from '../../variations/types';
 import {
 	crowdedExtrema,
 	extremaOnInterval,
@@ -71,9 +71,6 @@ import type {
 // =============================================================================
 // Constantes
 // =============================================================================
-
-/** Le message de `computeVariations` quand la dérivée ne se calcule pas (`|x − 2|`). */
-const DERIVATIVE_FAILURE = 'Cannot compute derivative';
 
 /** Ce qui a empêché l'étude, dit à l'élève (PR C10b-2, Q-C10b2-2 et 3 (a)). */
 const MISSING_STUDY: Readonly<Record<MissingStudy, string>> = {
@@ -413,7 +410,7 @@ export class VariationsCommand extends BaseCommand {
 		} catch (err) {
 			// La dérivée ne se calcule pas (`|x − 2|`) : repli approché sur un
 			// intervalle borné, sinon le refus qui en demande un (PR C10b-2)
-			if (err instanceof VariationError && err.message === DERIVATIVE_FAILURE) {
+			if (err instanceof DerivativeFailureError) {
 				return this.derivativeFallback(analyzed, variable, studied?.domain ?? null, typed);
 			}
 			// Domaine non résolu : refus en français, jamais un domaine faux

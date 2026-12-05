@@ -269,11 +269,8 @@ const IDENTICAL: readonly (readonly [Provenance, string, string])[] = [
 	],
 	['mathfield', 'A+1', 'REFUS: On ne calcule pas encore avec des points.'],
 	['mathfield', 'I=\\left(1;2\\right)', 'DEF I point «\\left(1;2\\right)» ok'],
-	[
-		'mathfield',
-		'A\\left(1;2\\right)',
-		'CALC A\\left(1;2\\right) → Il manque \\right pour fermer la parenthèse | -'
-	],
+	// V183 : la phrase du point, comme en texte (David, 2026-12-04)
+	['mathfield', 'A\\left(1;2\\right)', 'REFUS: Pour définir un point, écris A = (1 ; 2).'],
 	['mathfield', 'P=\\left(AC;0\\right)', 'DEF P point «\\left(AC;0\\right)» ok'],
 	['mathfield', 'd\\colon y=3x-2', 'DEF d curve «y=3x-2» ok'],
 	['text', '.dériver A x', 'REFUS: On ne calcule pas encore avec des points.'],

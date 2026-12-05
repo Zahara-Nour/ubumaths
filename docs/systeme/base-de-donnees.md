@@ -468,6 +468,17 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   sur la ligne de même `line_id`, celui d'un exercice absent de la nouvelle version est effacé
   (Q14) ; les signalements restent sur la ligne de l'ancienne version. `line_id` et
   `worksheet_version_id` d'une ligne ou d'une section ne changent plus après création (`VF007`).
+  Une version prête d'une fiche publiée garde sa **composition** (`20261204133101`) : ni ajout, ni
+  retrait, ni déplacement (position, section), ni remplacement par un autre exercice
+  (`exercise_id`) hors brouillon (`VF012`, déclencheur
+  `worksheet_exercises_composition_guard`, SECURITY DEFINER, même règle que
+  `isWorksheetVersionEditable` par `worksheet_version_editable`) ; une section d'une version prête
+  qui contient un exercice ne se supprime donc pas. Restent permis : points, consigne et autres
+  coquilles, le passage à une autre version de l'exercice (ADR 0044), et les cascades (fiche,
+  version ou exercice supprimés : la suppression d'un exercice ou d'un compte se comporte comme
+  avant). Seuls les comptes connectés (`anon`, `authenticated`) sont gardés : le rôle service et les
+  migrations (scripts de contenu qui écrivent des fiches publiées) ne le sont pas. Test :
+  `tests/integration/versions-fiche-lignes-figees.test.ts`.
   `VF004` et `VF006` prennent le même verrou consultatif sur la fiche (`20261204101645`) :
   « passer à la v2 » et « repasser la v2 en préparation » écrits en même temps passent l'un après
   l'autre, la seconde écriture est refusée.
@@ -499,7 +510,40 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   (`student_has_worksheet_line_access`, aussi dans `student_has_exercise_access`), et une section
   seulement si elle est vide ou si l'une de ses lignes lui est lisible
   (`student_has_worksheet_section_access`) ; les liens de partage montrent la principale. Test :
-  `tests/integration/versions-fiche-declinaisons.test.ts`.
+  `tests/integration/versions-fiche-declinaisons.test.ts`. **PR 2b-1** (`20261204110232`) :
+  ajouter ou retirer une exclusion d'une version prête hors brouillon est refusé (`VF011`,
+  `worksheet_line_version_editable`, même règle que `isWorksheetVersionEditable`), sauf en cascade
+  (ligne, déclinaison ou fiche supprimée). **Numéros d'une déclinaison**
+  (`worksheet_track_line_labels(version, déclinaison)`, droits de l'appelant) : les lignes de la
+  version dans la déclinaison, avec leur numéro affiché — la principale numérotée partout (trous
+  chez une déclinaison qui en retire), un exercice en plus « 3+ », « 3++ » d'après le dernier
+  exercice principal qui le précède, compté parmi les exercices en plus de CETTE déclinaison (Q27) ;
+  ordre de `groupExercisesForDisplay`. L'élève reçoit ceux de sa copie par
+  `student_worksheet_line_labels(affectation)` (SECURITY DEFINER, affectation atteinte ; ni nom ni
+  ligne exclue). Test : `tests/integration/versions-fiche-declinaisons-2b1.test.ts`. **PR 2b-2**
+  (`20261204155155`) : une version commence par un exercice de la principale (pas de « + » en
+  tête, Q26) ; déclencheurs **différés** (fin de transaction : `reorder_worksheet_exercises` passe par
+  des positions provisoires) sur l'exclusion ajoutée, la ligne ajoutée, déplacée ou supprimée, la
+  section déplacée ou supprimée → `VF013` (`worksheet_head_guard`,
+  `worksheet_version_starts_in_main`). Seuls `anon` et `authenticated` sont gardés, et le filtre est
+  dans le `WHEN` de chaque déclencheur : un événement différé en attente empêcherait une migration
+  d'écrire une ligne puis de modifier la table dans la même transaction. Test :
+  `tests/integration/versions-fiche-declinaisons-tete.test.ts`.
+- **L'ancien membre garde sa version** (ADR 0050 Q30, PR 2c-1, `20261204230956`) :
+  `worksheet_assignment_history` (affectation, version, déclinaison, `valid_from`) garde les versions
+  et déclinaisons successives d'une affectation, écrites par le déclencheur
+  `worksheet_assignments_history` (création : `valid_from = '-infinity'` ; puis une ligne par
+  changement ; reprise : la version et la déclinaison actuelles, depuis toujours). Aucune policy :
+  ni le prof ni l'élève ne la lisent. `student_assignment_view(affectation)` (DEFINER, au plus une
+  ligne) dit ce que `auth.uid()` lit : élève d'une classe active visée ou élève nommé, la version et
+  la déclinaison **actuelles**, de même pour un élève resté inscrit dans une classe fermée (Q34) ; sinon ancien membre parti (`student_former_departures`, mêmes conditions
+  que `had_class_access_to_assignment`, qui devient « il y en a une »), celles du jour de son
+  **dernier départ** (`left_at`) ; départ inconnu : les premières. Les prédicats élève (`student_has_worksheet_version_access`, `_line_access`,
+  `_section_access`, `student_can_report_worksheet_line`, `student_worksheet_line_labels`) passent par
+  elle ; les routes élève lisent la version par `student_assignment_views(affectations[])` (500 au
+  plus), jamais par `worksheet_assignments.worksheet_version_id`. Une version ou une déclinaison
+  supprimée emporte ses lignes d'historique (l'ancien membre parti avec elle ne lit plus rien par l'affectation : jamais une version d'après son départ).
+  Test : `tests/integration/versions-fiche-ancien-membre.test.ts`.
 - **Catégorie et notions d'une fiche** ([ADR 0041](../adr/0041-categorie-et-notions-d-une-fiche.md),
   `20261119173341`) : `worksheets.category` (`technical_practice`, `applications`, `automatisms`,
   `review` ; NULL hors `type = 'worksheet'`, CHECK 23514) et `worksheet_classifications` (fiche →
@@ -585,6 +629,8 @@ instances.
 
 Code : `src/lib/server/worksheets/`, `src/lib/worksheets/`, `src/routes/api/worksheets`. Rédaction
 des fiches : [pratiques/fiches-exercices.md](../pratiques/fiches-exercices.md).
+
+_Vérifié le 2026-12-04._
 
 ### Évaluations
 
@@ -681,7 +727,8 @@ Deux systèmes distincts, à ne pas confondre :
 Accès : on lit les messages des conversations dont on est participant, et ceux qu'on a envoyés ou
 reçus ; le professeur lit la messagerie pour la modérer et supprime (logiquement) les messages des
 chats de classe ; l'admin lit tout. Un message que son destinataire a supprimé ne lui est plus ouvert,
-ni seul ni dans un fil (`20261128161241`).
+ni seul ni dans un fil (`20261128161241`). Un message que son expéditeur a supprimé ne quitte que ses
+envoyés et son fil : le destinataire le garde (`20261204224351`).
 
 Écriture (`20261016101500`, `20261016101600`) : un message envoyé ne se réécrit plus. Les
 rôles de l'API ne peuvent modifier que `private_messages.deleted_by_sender` et

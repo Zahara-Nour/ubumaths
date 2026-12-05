@@ -24,6 +24,7 @@
  * - Access via class membership or individual assignment
  */
 
+import { fetchStudentAssignmentViews } from '#lib/server/worksheets/student-assignment-view.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
@@ -63,7 +64,6 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				`
 				id,
 				worksheet_id,
-				worksheet_version_id,
 				available_from,
 				closes_at,
 				show_corrections,
@@ -155,9 +155,13 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 			(assignments ?? []).map((a) => a.id)
 		);
 
-		// Exercise counts per version of the worksheet: each assignment shows the version it
-		// designates (ADR 0050)
-		const versionIds = [...new Set((assignments ?? []).map((a) => a.worksheet_version_id))];
+		// Nombre d'exercices de la version que l'élève lit par chaque affectation (ADR 0050) : un
+		// ancien membre garde celle du jour de son départ (Q30)
+		const views = await fetchStudentAssignmentViews(
+			locals.supabase,
+			(assignments ?? []).map((a) => a.id)
+		);
+		const versionIds = [...new Set([...views.values()].map((v) => v.worksheet_version_id))];
 
 		const exerciseCountMap = new Map<string, number>();
 
@@ -199,7 +203,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				available_from: assignment.available_from,
 				closes_at: assignment.closes_at,
 				show_corrections: assignment.show_corrections ?? false,
-				exercise_count: exerciseCountMap.get(assignment.worksheet_version_id) ?? 0
+				exercise_count:
+					exerciseCountMap.get(views.get(assignment.id)?.worksheet_version_id ?? '') ?? 0
 			};
 		});
 

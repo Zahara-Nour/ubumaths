@@ -246,7 +246,9 @@ il y ajoute la vérification des instructions (`checkScratchProgram`), faite hor
   nuage de points, schéma en barres (collège) ; variations, arbre, courbe (lycée). Le texte n’est pas recopié :
   `src/lib/block-catalog/showcase.ts` renvoie à un exemple d’une fiche (slug + titre), un renvoi
   cassé fait échouer `showcase.test.ts`. Rendu sans `showAuthoringErrors` ; le texte du prof est
-  replié sous « Voir ce qu’écrit le prof », comme « Voir le script » de `/demo/geometrie`.
+  replié sous « Voir ce qu’écrit le prof », comme « Voir le script » de `/demo/geometrie`. Le rendu
+  est dans une boîte `min-w-0`, comme sur la page d'aide des blocs : sans elle, un dessin plus large
+  que la carte débordait des deux côtés, rogné (écart E94, schéma en barres au téléphone).
 - **`/demo/cartes`** (vitrine, PR 6c) : 4 cartes VIP (`VipCardHolo`), une par rareté (Coup
   Double, Super Bonus, Game of throne, Batman and Robin), écrites dans `cartes.ts` avec les textes
   du catalogue. Leurs images sont recopiées dans `static/images/demo-cartes/` : la page ne lit ni

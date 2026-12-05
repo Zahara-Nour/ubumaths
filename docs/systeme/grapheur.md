@@ -56,26 +56,25 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 
 ### Modèle — `src/lib/grapheur/`
 
-| Fichier                                                                                    | Rôle                                                                                                                                       |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/grapheur/types.ts`                                                                | Union `Plottable`, `Parameter`, types d'analyse, `COORDINATE_LIMIT`                                                                        |
-| `src/lib/grapheur/evaluator.ts`                                                            | Saisie LaTeX → AST mathAST (`parseFunction`), évaluation (`evaluateAt`, `createEvaluator`), variables libres                               |
-| `src/lib/grapheur/analysis.ts`                                                             | Zéros, extremums, asymptotes (`analyzeFunction`, `analyzeAllFunctions`), dérivée, tangente, intégrale, courbure, caches (`sampleCached`)   |
-| `src/lib/grapheur/asymptotes-exactes.ts`                                                   | Asymptotes d'une fraction rationnelle par division euclidienne (`exactAsymptotes`)                                                         |
-| `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                               |
-| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                             |
-| `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`)     |
-| `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées |
-| `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue             |
-| `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                            |
-| `src/lib/grapheur/exact.ts`                                                                | Valeur exacte d'un terme de suite (`exactTermValue`), ou `null`                                                                            |
-| `src/lib/grapheur/pinned-labels.ts`                                                        | Étiquettes figées par un clic (`cyclePinnedLabels`) — non persistées                                                                       |
-| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`)                                                                           |
-| `src/lib/grapheur/slider.ts`                                                               | Curseur piloté par entiers (`toSliderIndex`, `fromSliderIndex`, `SLIDER_STEPS`)                                                            |
-| `src/lib/grapheur/export.ts`                                                               | Export SVG / PNG (`prepareSvgForExport`, `exportSvg`, `exportPng`)                                                                         |
-| `src/lib/grapheur/gestes-fenetre.ts`                                                       | Zoom à deux doigts (`pinchViewport`) et touche « Ajuster » (`fitToCurves`), sans DOM                                                       |
-| `src/lib/grapheur/banc-trace.ts`                                                           | Banc des courbes difficiles (`BENCH_CASES`), comparé au simulateur NumWorks sur `/dev/banc-trace`                                          |
-| `src/lib/grapheur/viewport.ts`, `src/lib/grapheur/bezier.ts`, `src/lib/grapheur/colors.ts` | **Ré-exports** de `geometry-core` (voir plus bas)                                                                                          |
+| Fichier                                                                                    | Rôle                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/grapheur/types.ts`                                                                | Union `Plottable`, `Parameter`, types d'analyse, `COORDINATE_LIMIT`                                                                                                                                          |
+| `src/lib/grapheur/evaluator.ts`                                                            | Saisie LaTeX → AST mathAST (`parseFunction`), évaluation (`evaluateAt`, `createEvaluator`), variables libres                                                                                                 |
+| `src/lib/grapheur/analysis.ts`                                                             | Zéros, extremums, asymptotes (`analyzeFunction`, `analyzeAllFunctions`), dérivée, tangente, intégrale, courbure, caches (`sampleCached`)                                                                     |
+| `src/lib/grapheur/asymptote-labels.ts`                                                     | Placement des étiquettes d'asymptotes dans le cadre (`placeAsymptoteLabels`)                                                                                                                                 |
+| `src/lib/grapheur/intersections.ts`                                                        | Intersections entre courbes visibles (`findAllIntersections`), demandées au registre (`registry-questions.ts`)                                                                                               |
+| `src/lib/grapheur/registry-questions.ts`                                                   | Questions posées au registre des commandes : `.solve f = 0` / `f = g` `dans ]xMin ; xMax[`, lecture des points rangés (`solvedPoints`) ; `.variations`, `.tangent`, `.integrate`, `.asymptotes` (C10b-2 à 4) |
+| `src/lib/grapheur/restriction.ts`                                                          | Courbe restreinte à un ensemble : morceaux à tracer (`pieceViewports`, `cutViewports`), points de bord (`curveMarkers`), analyses filtrées                                                                   |
+| `src/lib/grapheur/image-reading.ts`                                                        | Lecture graphique de l'image : point lu (`readingAt`), pointillés (`readingGeometry`), nombres écrits, aimantation, phrase lue                                                                               |
+| `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                                                                                              |
+| `src/lib/grapheur/exact.ts`                                                                | Valeur exacte d'un terme de suite (`exactTermValue`), ou `null`                                                                                                                                              |
+| `src/lib/grapheur/pinned-labels.ts`                                                        | Étiquettes figées par un clic (`cyclePinnedLabels`) — non persistées                                                                                                                                         |
+| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`)                                                                                                                                             |
+| `src/lib/grapheur/slider.ts`                                                               | Curseur piloté par entiers (`toSliderIndex`, `fromSliderIndex`, `SLIDER_STEPS`)                                                                                                                              |
+| `src/lib/grapheur/export.ts`                                                               | Export SVG / PNG (`prepareSvgForExport`, `exportSvg`, `exportPng`)                                                                                                                                           |
+| `src/lib/grapheur/gestes-fenetre.ts`                                                       | Zoom à deux doigts (`pinchViewport`) et touche « Ajuster » (`fitToCurves`), sans DOM                                                                                                                         |
+| `src/lib/grapheur/banc-trace.ts`                                                           | Banc des courbes difficiles (`BENCH_CASES`), comparé au simulateur NumWorks sur `/dev/banc-trace`                                                                                                            |
+| `src/lib/grapheur/viewport.ts`, `src/lib/grapheur/bezier.ts`, `src/lib/grapheur/colors.ts` | **Ré-exports** de `geometry-core` (voir plus bas)                                                                                                                                                            |
 
 ### État — `src/lib/stores/`
 
@@ -301,51 +300,64 @@ dérivée ne se calcule pas (|x − 2| a son minimum en 2) ou que f'(x) = 0 n'es
 exacte n'est pas lancée (`1/cos(x)` dézoomé : 6 s auparavant). Fenêtre si dézoomée que le balayage
 dépend de son pas (sin(100x) sur ]0 ; 1000[) : le registre refuse, et aucun extremum n'est marqué.
 
-`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros et
-extremums viennent du registre (ci-dessus) ; sinon balayage numérique (`findRoots`,
-`findExtrema`). Un nombre de plus de 10 chiffres significatifs (`0.3333333333333333`) coupe tout
+**Tangente et aire : au registre aussi** (PR C10b-3) : `.tangent <f> en x₀` et
+`.integrate <f> de a à b` (`tangentLine`, `integralLine`, réponse entière gardée par ligne :
+`askRegistryAnswer`). `tangentQuestion` (`analysis.ts`) rend une droite (pente exacte, ou mesurée
+quand la dérivée ne se calcule pas : |x − 2| en 3 → y ≈ x − 2), une tangente verticale (√x en 0 :
+dite, pas tracée) ou le refus du registre (angle de |x − 2| en 2) ; `tangentAt` n'en garde que la
+droite, tracée depuis l'arbre de la réponse. `integralUnder` prend la valeur du registre (exacte,
+ou approchée sans primitive connue : e^(−x²) sur [0 ; 1] ≈ 0,7468, la même que `.intégrer`) et
+garde son contour ; `integralRefusal` rend la phrase du registre, mot pour mot.
+
+`analyzeFunction` est **hybride** : quand l'AST est disponible (`buildAnalysisAST`), zéros,
+extremums et asymptotes viennent du registre (ci-dessus et ci-dessous) ; sinon balayage numérique
+(`findRoots`, `findExtrema`, `find*Asymptotes`). Un nombre de plus de 10 chiffres significatifs (`0.3333333333333333`) coupe tout
 le chemin exact, asymptotes comprises (`hasUnwieldyNumber`) : l'arithmétique exacte y prenait
 plusieurs secondes, dans l'interface (2026-10-15). Un échantillon presque nul n'est une racine que si |f| y est un **minimum local**
 (`touchesZero`, mathAST) : un seuil absolu donnait à e^(−x) une racine par échantillon au-delà de
 x ≈ 28 (2026-10-15).
 
-Asymptotes, **symbolique d'abord** : sur une fraction rationnelle, `exactAsymptotes` donne
-horizontale, oblique et polynomiale (courbe) d'un coup, avec leur LaTeX. Ailleurs, repli
-numérique : `findHorizontalAsymptotes`, `findObliqueAsymptotes`, `findPolynomialAsymptotes`
-ajustent un polynôme sur des abscisses lointaines (`fitPolynomialBranch`, extrapolation de
-Richardson). Pour les **horizontales**, la limite symbolique de mathAST (`evaluateLimit` en ±∞,
-en cache par AST) vient en renfort, sans jamais retirer une asymptote : elle **ajoute** celle que
-les sondes voient converger trop lentement (ln(x)/√x, 1/ln x) et **confirme** celle qu'elles
-trouvent, avec son écriture exacte (`y = e` pour (1 + 1/x)^x) ; en désaccord, le numérique garde
-la main (2026-10-15). Une limite ou un coefficient plus petit que son incertitude (écart entre les deux
-dernières sondes, dispersion des extrapolations) vaut **0** (`snapToZero`) : ln(x)/x recevait
-`y = 0,0000862`. Les abscisses de sondage (`LARGE_X_VALUES`) ne sont volontairement **pas** des
-puissances de 10 (elles tombaient sur la période de `cos(πx/50)`).
-Quand ni ces sondes ni la limite symbolique ne concluent, des sondes **très lointaines**
-(`HUGE_X_VALUES`, 1e3 à 1e96) passent par le même critère de convergence : (ln x)²/√x vaut encore
-0,38 en x ≈ 137 000 et n'avait pas son asymptote y = 0 (L61, 2026-11-28). ln x seul ne converge
-pas ainsi : ses écarts entre sondes ne rétrécissent pas.
+**Asymptotes : au registre** (PR C10b-4, 2026-12-04) : `.asymptotes <f> dans ]xMin ; xMax[`
+(`asymptotesLine`, `registryAsymptotes` de `registry-questions.ts`, réponse entière gardée par
+ligne ; l'intervalle ne borne que les verticales). Le registre range chaque asymptote
+(`result.asymptotes` : genre, côté, coefficients à pleine précision, équation LaTeX, `approached`) ;
+`asymptotesFromRegistry` (`analysis.ts`) les range dans les quatre familles du tracé : une
+asymptote exacte porte son équation (`exactLatex`, verticales comprises : `x = \dfrac{\pi}{2}`),
+une approchée aucune (l'étiquette écrit la valeur mesurée) ; une famille de verticales rangée
+seule (trop serrées dans la fenêtre) n'est pas tracée ; les verticales hors de la fenêtre sont
+écartées. Refus du registre : aucune asymptote. Ligne que le registre ne relit pas
+(`PARSE_ERROR` : une fonction par morceaux s'écrit `{ … si … }`, qu'il ne lit pas) : la question
+n'a pas été posée, `registryAsymptotes` rend `null` et le sondage d'avant reprend (revue de C10b-4). Le calcul (division euclidienne d'une fraction
+rationnelle, limites L, m, p, discontinuités de `getAllDiscontinuities`, repli approché par
+sondage quand le moteur de limites ne conclut pas : arctan, 1/(1 + e^(−x)) en +∞) est décrit dans
+[mathast/README.md](mathast/README.md). Une courbe qui **se confond** avec une droite n'a pas
+cette droite pour asymptote : |x − 2| n'a plus de fausse oblique y = x − 2 (V195).
 
-Asymptotes **verticales** (`findVerticalAsymptotes`) : les singularités de l'expression
-(`singularities`, via `getAllDiscontinuities` de mathAST, en cache par AST) passent d'abord. Un
-point isolé est retenu si une limite unilatérale infinie est établie symboliquement (e^(1/x) en 0,
-que l'évaluateur rend `null` dès qu'il dépasse les flottants), sinon la sonde numérique tranche
-(le trou de sin(x)/x est écarté). Une famille périodique de pôles (tan, 1/cos : base + k·période,
-que l'analyse n'énumère que sur [−2π ; 2π]) est placée sur **toute** la fenêtre — ou pas du
-tout au-delà d'un pôle pour deux échantillons (`MAX_PERIODIC_POLES_PER_SAMPLE`), et le balayage
-n'y ajoute alors aucun trait isolé (2026-10-15). Vient ensuite le balayage : intervalles où le domaine change ou dont le saut dépasse
-la fenêtre. `divergesAt` confirme chaque candidat en exigeant que |f| croisse d'au moins ×1,2 à
-**chaque** sonde fine (1e-7, 1e-11, 1e-15 × |x|) : eˣ passait sinon pour divergente dès x ≈ 139,
-une fausse asymptote par échantillon (2026-10-15).
+Le **sondage numérique** est descendu dans `mathAST/analysis/asymptotes-numeric.ts` ;
+`findVerticalAsymptotes`, `findHorizontalAsymptotes`, `findObliqueAsymptotes`,
+`findPolynomialAsymptotes` d'`analysis.ts` en sont des enveloppes (identifiant de la courbe
+ajouté), pour le chemin sans AST. Ce sondage ajuste un polynôme sur des abscisses lointaines
+(`fitPolynomialBranch`, extrapolation de Richardson). Une limite ou un coefficient plus petit que
+son incertitude vaut **0** (`snapToZero`) : ln(x)/x recevait `y = 0,0000862`. Les abscisses de
+sondage (`LARGE_X_VALUES`) ne sont volontairement **pas** des puissances de 10 (elles tombaient
+sur la période de `cos(πx/50)`) ; des sondes **très lointaines** (`HUGE_X_VALUES`, 1e3 à 1e96)
+prennent le relais d'une convergence lente ((ln x)²/√x, L61). Verticales : intervalles où le
+domaine change ou dont le saut dépasse la fenêtre, confirmés par `divergesAt` (|f| croît d'au
+moins ×1,2 à **chaque** sonde fine, 1e-7, 1e-11, 1e-15 × |x| : eˣ passait sinon pour divergente
+dès x ≈ 139). `differsFromPolynomial` refuse une courbe qui rejoint son polynôme d'un coup
+(écart net juste avant le point où il disparaît : |x − 2|) et garde celle qui s'en approche
+(écart au niveau du bruit : tanh, eˣ).
+
+_Vérifié le 2026-12-04._
 
 Une asymptote unilatérale (`direction: 'left' | 'right'`) n'est tracée **que de son côté**
 (décision de David, 2026-09-15). Les intersections sont une question au registre (exact, puis
 méthode approchée) : une tangence est trouvée, ce que l'ancien balayage par changement de signe
 ratait.
 
-Les **étiquettes** (`asymptote-labels.ts`) : une horizontale, oblique ou polynomiale garde son
-écriture exacte quand l'analyse la fournit (`exactLatex`, « y = e ») ; sinon, et pour toute
-verticale, `valueLatex` écrit l'abscisse ou l'ordonnée calculée comme en classe — `e`, un
+Les **étiquettes** (`asymptote-labels.ts`) : une asymptote garde son écriture exacte quand le
+registre la fournit (`exactLatex`, « y = e », « x = √2 », verticales comprises depuis C10b-4) ;
+sinon `valueLatex` écrit l'abscisse ou l'ordonnée calculée comme en classe — `e`, un
 multiple simple de π (`x = \frac{\pi}{2}`, dénominateurs 1, 2, 3, 4, 6), un entier, sinon
 4 chiffres significatifs avec la **virgule** décimale (`2{,}5`). Avant le 2026-10-26 : `x=2.718`.
 L'anti-chevauchement compare les boîtes **affichées** (`label-box.ts`, partagé avec

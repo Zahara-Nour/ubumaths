@@ -1,5 +1,10 @@
 import { lore } from '#lib/config/lore.ts';
 
+/** Longueur maximale d'un sujet, comme `sendMessageSchema` côté serveur */
+export const MESSAGE_SUBJECT_MAX = 200;
+
+const REPLY_PREFIX = 'Re: ';
+
 /** Ce qu'il faut d'un message pour savoir à qui répondre */
 export interface ReplySource {
 	sender_id: string;
@@ -54,4 +59,19 @@ export function messageRoleLabel(role: string | null | undefined): string {
 	if (role === 'student') return lore.entities.student;
 	if (role === 'admin') return 'Administrateur';
 	return '';
+}
+
+/**
+ * Sujet d'une réponse : « Re: » devant le sujet d'origine, sans le doubler. Un
+ * sujet trop long pour « Re: » est coupé, avec « … », pour tenir dans
+ * `MESSAGE_SUBJECT_MAX` (écart L130 : l'envoi était refusé).
+ */
+export function replySubject(subject: string): string {
+	if (subject.startsWith(REPLY_PREFIX)) return subject.slice(0, MESSAGE_SUBJECT_MAX);
+	const reply = `${REPLY_PREFIX}${subject}`;
+	if (reply.length <= MESSAGE_SUBJECT_MAX) return reply;
+	let kept = subject.slice(0, MESSAGE_SUBJECT_MAX - REPLY_PREFIX.length - 1);
+	// Ne pas laisser une moitié d'emoji en fin de sujet
+	if (/[\uD800-\uDBFF]$/.test(kept)) kept = kept.slice(0, -1);
+	return `${REPLY_PREFIX}${kept}…`;
 }

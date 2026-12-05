@@ -605,9 +605,10 @@ class CustomPrattParser {
 			case 'DOUBLE_LBRACKET':
 				return BP.MULTIPLY;
 
-			// `3!27!` : un nombre juste après une factorielle (cf. shouldInsertImplicitMultiply)
+			// `3!27!` : un nombre juste après une factorielle ; `(-1)^n 2^n` (V211) —
+			// cf. shouldInsertImplicitMultiply
 			case 'NUMBER':
-				return this.previousToken?.type === 'EXCLAMATION' ? BP.MULTIPLY : BP.NONE;
+				return this.shouldInsertImplicitMultiply() ? BP.MULTIPLY : BP.NONE;
 
 			default:
 				break;
@@ -1563,7 +1564,9 @@ class CustomPrattParser {
 		// Sauf juste après une factorielle : `3!27!` = 3! × 27! (écriture de `\frac{30!}{3!27!}`)
 		if (token.type === 'NUMBER') {
 			if (this.previousToken?.type === 'EXCLAMATION') return true;
-			return false;
+			// Ni après une espace, sauf un nombre qui porte son propre exposant :
+			// `(-1)^n 2^n` = (−1)ⁿ × 2ⁿ (V211, David, 2026-12-04) ; `x 2` reste refusé
+			return this.spaceBeforeCurrentToken() && this.peekNextToken().type === 'CARET';
 		}
 
 		// AT can be composition (f@g) or color (@red{...})
@@ -1798,6 +1801,14 @@ class CustomPrattParser {
 		);
 	}
 
+	/** Une espace entre le jeton lu et le jeton courant ? */
+	private spaceBeforeCurrentToken(): boolean {
+		const previous = this.previousToken;
+		return (
+			previous !== undefined && previous.position + previous.length < this.currentToken.position
+		);
+	}
+
 	/** Un exposant sans accolades : un nombre, une lettre ou un symbole */
 	private parseSinglePowerOperand(): MathNode {
 		// Number: auto-grouped (entire number, e.g., x^12 is fine)
@@ -1808,8 +1819,10 @@ class CustomPrattParser {
 		// Single letter only
 		if (this.check('LETTER')) {
 			const letter = this.parseVariable();
-			// Check for following letter (error case: x^ab)
-			if (this.check('LETTER')) {
+			// Check for following letter (error case: x^ab). Une espace les sépare
+			// (`(-1)^n u(n)`, `2^n x`) : un produit, comme en LaTeX et sur la ligne
+			// de calcul (V161)
+			if (this.check('LETTER') && !this.spaceBeforeCurrentToken()) {
 				this.error(
 					'Multiple letters in exponent require braces: use x^{ab}',
 					this.currentToken.position,

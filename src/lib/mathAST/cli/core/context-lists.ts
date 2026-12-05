@@ -46,6 +46,9 @@ export type SeriesRead =
 	  }
 	| { readonly ok: false; readonly message: string };
 
+/** La commande de séries : `.stats` ou `.ajustement` (`linreg`). */
+export type SeriesCommand = 'stats' | 'linreg';
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -78,6 +81,55 @@ function citations(name: string): RegExp {
 /** « L est une liste : utilise .stats L » — la phrase des cartes et de la ligne de calcul. */
 export function listCitedSentence(name: string): string {
 	return `${name} est une liste : utilise .stats ${name}`;
+}
+
+/**
+ * Le refus d'une liste prise dans un calcul DANS une commande de séries (`.stats L + 1`) :
+ * l'élève tape déjà la commande, la phrase dit d'écrire la liste seule (David,
+ * 2026-12-03, V182).
+ */
+export function listInSeriesSentence(name: string, command: SeriesCommand): string {
+	return command === 'stats'
+		? `Dans .stats, écris ${name} seule : .stats ${name}`
+		: `Dans .ajustement, écris ${name} seule.`;
+}
+
+/**
+ * Les nombres d'une liste, écrits pour la commande qui les relit : en décimal, sans
+ * exposant, 15 chiffres au plus en tout (ce que relit `.ajustement`). `String()` écrit `1e-7` (relu `1e − 7`)
+ * et `0.3333333333333333` (refusé : plus de 15 chiffres), V181.
+ */
+function written(values: readonly number[]): string {
+	return values.map(writtenNumber).join(' ; ');
+}
+
+/** Un nombre en décimal, sans exposant, 15 chiffres au plus (le zéro de `0,…` compté). */
+function writtenNumber(value: number): string {
+	const integerDigits = Math.max(1, Math.floor(Math.log10(Math.abs(value))) + 1);
+	return value.toLocaleString('en-US', {
+		maximumFractionDigits: Math.max(0, 15 - integerDigits),
+		useGrouping: false
+	});
+}
+
+/**
+ * Une liste dont un nombre ne s'écrit pas en 15 chiffres sans le changer : plus de
+ * 15 chiffres avant la virgule (`1e21`), ou si petit qu'il deviendrait 0 ou perdrait
+ * ses chiffres (`1e-20`) — revue de V181. L'arrondi d'un `1/3` au 15e chiffre passe.
+ */
+function hasUnwritableNumber(values: readonly number[]): boolean {
+	return values.some((value) => {
+		if (value === 0) return false;
+		const text = writtenNumber(value);
+		const digits = text.replace(/[-.]/g, '').length;
+		return digits > 15 || Math.abs(Number(text) - value) > 1e-12 * Math.abs(value);
+	});
+}
+
+/** Le refus d'une liste que la commande ne sait pas relire (`hasUnwritableNumber`). */
+function unwritableSentence(name: string, command: SeriesCommand): string {
+	const shown = command === 'stats' ? '.stats' : '.ajustement';
+	return `${name} contient un nombre trop grand ou trop petit pour ${shown} (15 chiffres au plus).`;
 }
 
 /** Les lignes où chaque liste a une valeur ; `dropped` = celles qui n'en ont que dans certaines. */
@@ -128,7 +180,11 @@ export function listCitedRefusal(typed: string, context: CalculationContext): st
  * telle quelle (la commande dit que ce ne sont pas des nombres). Une liste
  * prise dans un calcul (`2L`, `L + 1`) est refusée.
  */
-export function seriesWithLists(typed: string, context: CalculationContext): SeriesRead {
+export function seriesWithLists(
+	typed: string,
+	context: CalculationContext,
+	command: SeriesCommand
+): SeriesRead {
 	const lists = context.lists?.();
 	if (lists === undefined || lists.size === 0) return { ok: true, text: typed, note: null };
 
@@ -139,7 +195,15 @@ export function seriesWithLists(typed: string, context: CalculationContext): Ser
 	if (pair !== null && xs?.numeric === true && ys?.numeric === true) {
 		const { rows, dropped } = commonRows([xs, ys]);
 		if (rows.length === 0) return { ok: false, message: noCommonRowsSentence(pair[1], pair[2]) };
-		const series = `${valuesOn(xs, rows).join(' ; ')} : ${valuesOn(ys, rows).join(' ; ')}`;
+		for (const [name, list] of [
+			[pair[1], xs],
+			[pair[2], ys]
+		] as const) {
+			if (hasUnwritableNumber(valuesOn(list, rows))) {
+				return { ok: false, message: unwritableSentence(name, command) };
+			}
+		}
+		const series = `${written(valuesOn(xs, rows))} : ${written(valuesOn(ys, rows))}`;
 		text = `${series}${typed.slice(pair[0].length)}`;
 		if (dropped > 0) note = droppedNote(dropped);
 	}
@@ -149,14 +213,18 @@ export function seriesWithLists(typed: string, context: CalculationContext): Ser
 	const formatted = typed.includes('\\');
 	for (const [name, list] of lists) {
 		let refused = false;
+		let unwritable = false;
 		text = text.replace(citations(name), (cited, offset: number, whole: string) => {
 			const alone =
 				ALONE_BEFORE.test(whole.slice(0, offset)) &&
 				ALONE_AFTER.test(whole.slice(offset + cited.length));
 			if (!alone && !formatted) refused = true;
-			return alone && list.values.length > 0 ? list.values.join(' ; ') : cited;
+			if (!alone || list.values.length === 0) return cited;
+			if (hasUnwritableNumber(list.values)) unwritable = true;
+			return written(list.values);
 		});
-		if (refused) return { ok: false, message: listCitedSentence(name) };
+		if (refused) return { ok: false, message: listInSeriesSentence(name, command) };
+		if (unwritable) return { ok: false, message: unwritableSentence(name, command) };
 	}
 	return { ok: true, text, note };
 }

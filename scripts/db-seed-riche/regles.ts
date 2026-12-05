@@ -126,6 +126,8 @@ export const INVENTE: readonly string[] = [
 	'worksheet_assignment_classes',
 	'worksheet_assignment_students',
 	'worksheet_assignment_exercise_settings',
+	// Écrite par le déclencheur des affectations (ADR 0050, Q30)
+	'worksheet_assignment_history',
 	'worksheet_error_reports',
 	'exercise_assignments',
 	'exercise_completions',

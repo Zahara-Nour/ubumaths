@@ -12,7 +12,7 @@ couvre:
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la grille demande sa valeur au registre, PR C10c, 2026-12-04 ; la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
 > registre, 2026-11-09).
 
 ## À quoi ça sert
@@ -358,7 +358,9 @@ Calcul ces refus ne créent rien. Un point se tape `A = (1 ; 2)` (G3) : `looksLi
 (un « ; » de premier niveau, ou une virgule qui sépare : `(1, 2)` est refusé par P6, `(1,2)` reste
 le décimal 1,2 de #983) ; `parsePoint` lit chaque coordonnée comme une valeur (virgule décimale,
 fractions, P3), sans unité (P8), sans x ni y. `A(1 ; 2)` répond « Pour définir un point, écris
-A = (1 ; 2). » (P5). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
+A = (1 ; 2). » (P5), tapé aussi dans le champ de maths (`A\left(1;2\right)`, V183) ; `C(10 ; 3)`
+ajoute « pour une combinaison, écris 3 parmi 10 » (V185). `3 parmi 10` se lit `binom(10 ; 3)`
+(`withChooseWritten`, `calcul.ts`, V185, David, 2026-12-04). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
 Calcul (`figureAnswer`, `object-memory/figure-line.ts`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
 (`A + 1`, `2A`) ou une définition (`a = A + 1`) est refusé (« On ne calcule pas encore avec des
 points. », `figureCitedMessage`, P9), y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
@@ -558,8 +560,9 @@ Tout autre second membre garde son arc (`2cos(π/5) − 1`, `1/3`).
 `familyInDegrees`) et que l'inconnue est un angle (elle figure dans un sin, cos, tan) — V129,
 2026-11-26 ; `domainOfDegrees`, `solve.command.ts`, `degreeValues`, `solve-latex.ts` :
 `.résoudre cos(x) = cos(20°) dans [0;360]` → `S = {20° ; 340°}`. Les bornes sont converties en
-radians pour le calcul, les solutions relues en degrés (tout ou rien : `sin(x) = 2sin(10°) dans
-[0;360]` garde ses deux arcsin). Une borne avec π (`dans [0 ; 2π]`) garde la lecture en
+radians pour le calcul, les solutions relues en degrés. Sans mesure simple en degrés, elles
+restent en degrés, approchées au dixième (`approximateDegreeValues`, V136, David, 2026-12-04) :
+`sin(x) = 2sin(10°) dans [0;360]` → `S ≈ {20,3° ; 159,7°}`. Une borne avec π (`dans [0 ; 2π]`) garde la lecture en
 radians (π/9 et 17π/9), comme `x^2 = cos(20°) dans [0;5]`, où x n'est pas un angle.
 Le moteur de `.résoudre` reçoit les degrés tels quels : le registre les lit lui-même. **Une variable en degrés** (choix prudent, à trancher par David) :
 `f(x) = cos(x°)` est acceptée — exacte, `cos(πx/180)`, et c'est l'arbre que trace le Graphe ; un
@@ -863,7 +866,9 @@ passe l'ARBRE substitué au moteur : le texte maison (`toCustom`, `{ x si x<2, �
 Q3 (au registre depuis la PR C6a : `piecewiseRefusalIn`, `context-arguments.ts`) : toute commande sauf `.domaine`, `.tabuler`, `.évaluer` (elle répond l'image, comme `f(3)` — Q-C6-1, David, 2026-12-02) et `.résoudre` d'une équation,
 `f′` et les boutons sauf « Image », « Tabuler » et « Résoudre » refusent une fonction par morceaux ou qui en cite une (« f est définie par
 morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (réunion des conditions de
-ses morceaux) ». La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
+ses morceaux) ». `.domaine k` d'une fonction qui CITE des morceaux (`k(x) = g(x) + 1`) est refusée :
+« .domaine ne sait pas encore lire une fonction qui cite une fonction par morceaux. » (V180,
+David, 2026-12-04) ; le refus des autres commandes ne la propose plus pour une telle fonction. La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
 `\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
 `parse.ts`.
 
@@ -997,7 +1002,12 @@ tous deux 2. `g(x) = f(2x)` hérite de {x : 2x ∈ I} (`citedIntervals` rend aus
 une tangente hors de l'ensemble (une borne fermée est dedans) et une aire dont [a ; b] sort
 sont refusées, le refus écrit sous le réglage (`tangentRefusal`, `areaRefusal`) ; une aire que le
 calcul refuse (un pôle entre les bornes) dit pourquoi sous « aire = — » (`integralRefusal` de
-`grapheur/analysis.ts`, le refus d'`integrateDefinite` : « … singularité en x ≈ 1,26 », E2, 2026-11-23) ; `plot-sync`
+`grapheur/analysis.ts`, le refus du registre, mot pour mot celui de `.intégrer`, E2, 2026-11-23) ;
+tangente et aire sont demandées au registre (PR C10b-3, `tangentQuestion`, `integralUnder`) :
+le panneau montre l'équation de la tangente (l'approchée quand l'exacte dépasse 60 caractères),
+la pente et l'aire exactes puis approchées (« f′(x₀) = −sin(6/5) ≈ −0,932 », « aire = sin(1) ≈
+0,8415 », « aire ≈ 0,7468 » sans primitive), « tangente verticale : x = 0 », ou le refus d'un
+angle (« Pas de tangente en 2 : la courbe fait un angle… ») ; `plot-sync`
 ne les dessine pas (`allowedDisplay`). **g)** Le lien `?f=x^2 sur [0;+∞[` lit « sur »
 (`atelierFromCurves`, `splitInterval`).
 
@@ -1113,12 +1123,18 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   sous un exposant (`2^A1`, `2^-A1`) —, puis la valeur de la cellule la remplace dans l'arbre (le
   texte d'une valeur ne repasse jamais par le parseur). Les objets de
   l'atelier passent par `gridContext` (`engine.ts`), préparé une fois par recalcul : `f'`, `f⁻¹`,
-  suites (`u(4)` ; une récurrence lit ses termes calculés, en décimal), valeurs et fonctions ; `f`
+  suites (`u(4)` ; une récurrence reste un appel, que le registre remplace par son terme EXACT, PR C10c), valeurs et fonctions ; `f`
   hors de son ensemble donne le refus de Calcul (`outsideIntervalMessage`), contrôlé APRÈS le
   remplacement des valeurs de l'atelier (`=f(b)`), `f′` nommée avec ses primes ; rang d'une suite
   (« Le rang de u doit être un entier positif. ») ; une grandeur à unité citée est refusée (pas
   d'unités dans les cellules).
-- **Calcul** (`computeGrid`) : parcours en profondeur (ordre, cycles), valeur EXACTE ; une cellule
+- **Calcul** (`computeGrid`) : parcours en profondeur (ordre, cycles), valeur EXACTE **demandée au
+  registre** (PR C10c de `registre-reference`, Q-C10c-1 (a)) : cases, plages, fonctions du tableur
+  et objets remplacés, l'arbre va à `WebReplEngine.calculateRead` — la même fonction que la ligne
+  tapée dans Calcul, après sa lecture (`=sin(30°)` → 1/2, `=u(3)` → 15 exact, `=2^100` →
+  `≈ 1,2677 × 10^30`, l'écriture approchée du registre). Le moteur seul (`engineValue`) calcule
+  encore une case déjà approchée, un angle (`=60°`, écrit en degrés) et une écriture exacte trop
+  longue gardée par le registre ; une cellule
   dont le calcul exact a pris plus de 20 ms rend ses dépendantes décimales (repli après coup : un
   calcul exact ne s'interrompt pas, mesuré) ; une valeur exacte plus longue que 24 caractères
   entre en décimal dans les formules qui la citent (`MAX_EXACT_CITED` : une colonne d'intérêts
@@ -1128,7 +1144,10 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   mathématique de la case quand elle est exacte et courte, `\frac` et non `\dfrac` ; `exactLatex` :
   l'écriture exacte complète, bornée), `word`, ou `error` (`label` « erreur » ou
   « cycle », la phrase dans `message` — Q-L2-1). Refus en français : formule illisible, mot cité,
-  nombre non réel (`sqrt(-1)`, `i`), logarithme d'un nombre négatif ou nul, nom inconnu (« k n’est pas défini dans l’atelier : crée-le dans Mes objets (k = 2). », Q-L2-3),
+  nombre non réel (`sqrt(-1)`, `i`), logarithme d'un nombre négatif ou nul, `arcsin`/`arccos`
+  hors de [-1 ; 1] (phrases du registre, `cli/core/value-refusal.ts`, V192), unité tapée (« Une
+  cellule calcule sans unités : écris le nombre seul, et l’unité (km) dans le titre de la colonne. »,
+  V196), nom inconnu (« k n’est pas défini dans l’atelier : crée-le dans Mes objets (k = 2). », Q-L2-3),
   liste ou fonction citée comme un nombre, cellule hors de A1-Z200, division par zéro, cycle
   (« Cycle : A1 dépend d’elle-même (par B1). »), dépendance en erreur.
 - **Recalcul ciblé** : à la fin de `recomputeAll` et après une saisie dans une colonne sans nom
@@ -1807,6 +1826,19 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > (`.latex u_3`) écrit ce qui est tapé. **`.évaluer u en n=3`** (`u(n)`, `u_n`) d'une
 > récurrence répond le terme, comme `u(3)` (Q-C5-2, David : « u(3), c'est comme f(3) » ;
 > `evaluatedTermLine`). Tests : `suites-dans-le-contexte.test.ts`.
+>
+> **Lot d'écarts `atelier-suites` (2026-12-04)**. Une suite explicite part du premier rang où
+> son terme existe (`s(n) = 1/n` → rang 1, `firstRankOf` dans `build` d'`object-memory.ts`) ;
+> sa formule changée : un rang trouvé tout seul suit la nouvelle formule (`1/n` retapé en `2n+1`
+> repart de 0), un rang réglé sur la carte ne descend pas mais remonte s'il le faut (V167,
+> `#keptFirstIndex`). La carte refuse un rang sous ce premier terme (`setSequence`), et une suite
+> relue sans rang enregistré prend celui de son mode (récurrence : 0), si bien qu'un rang survit à
+> l'enregistrement et à « Annuler ». Un rang sous le premier de la carte d'une explicite, écrit
+> ou calculé (`u(2-1)`, `u(k)`), est refusé avec la phrase de la récurrente
+> (« u(1) n'existe pas : la suite commence au rang 3. », `withRecurrenceTerms`, V176). `u = 3`
+> sur une suite récurrente est refusé, rien ne change (« u est une suite : pour changer sa
+> relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. », V177). Tests :
+> `ecarts-atelier-suites.test.ts`.
 >
 > **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
 > détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
@@ -3072,7 +3104,8 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
 - `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
 - `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
-- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`calcul.ts`). Le bouton « Variations » d'une carte passe encore par `variationsRendering` seul
+- `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`calcul.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1,5708 en +∞ ») ; pas de « Comment ? ». La vue Graphe pose la même ligne
+- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`calcul.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
 - syntaxe des commandes — `src/lib/mathAST/cli/core/variable-argument.ts`
 
 **`.résoudre` en détail** (`solve-steps.ts`). `generateEquationSteps` (niveau `college`) choisit
@@ -3283,6 +3316,10 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     seulement approchée (`sqrt(2)`) n'en a pas, ni ce qui en dépend ; l'écart type n'en a que si
     la variance est un carré. Le tableau valeur / effectif / fréquence (`40 %`, `2/5`) / effectif
     cumulé est rangé à part (`result.frequencyRows`), absent du texte (Q-C8a bis-1, David).
+    Un effectif est un nombre entier : `.stats 1 ; 2 : 1,5 ; 3` est refusée (« Un effectif est un
+    nombre entier : 1,5 n'en est pas un. », V186, David, 2026-12-04).
+    Une commande de calcul juge les unités de son argument comme une ligne quand il se lit en
+    entier, sans lettre : `.simplifier 90° + 1` est refusée (V184).
     Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
     écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,

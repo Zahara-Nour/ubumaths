@@ -124,7 +124,19 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 			points: result.points.map((point) => ({
 				...point,
 				x: writtenCoordinate(point.x),
-				y: writtenCoordinate(point.y)
+				y: writtenCoordinate(point.y),
+				...(point.slope !== undefined && { slope: writtenCoordinate(point.slope) })
+			}))
+		}),
+		...(result.integral !== undefined && { integral: writtenCoordinate(result.integral) }),
+		// Les asymptotes rangées : leur équation comme `latex` (`y \approx 1{,}5708`)
+		...(result.asymptotes !== undefined && {
+			asymptotes: result.asymptotes.map((asymptote) => ({
+				...asymptote,
+				latex: decimalCommaLatex(asymptote.latex),
+				...(asymptote.family !== undefined && {
+					family: { ...asymptote.family, latex: decimalCommaLatex(asymptote.family.latex) }
+				})
 			}))
 		}),
 		...(result.frequencyRows !== undefined && {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import RestrictedRichText from '#lib/components/rich-text/RestrictedRichText.svelte';
-	import { messageRoleLabel, replyRecipientId } from '#lib/utils/message-reply.ts';
+	import { messageRoleLabel, replyRecipientId, replySubject } from '#lib/utils/message-reply.ts';
 	import { page } from '$app/state';
 	import { privateMessages } from '#lib/stores/privateMessages.svelte.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
@@ -76,9 +76,7 @@
 
 		const params = new URLSearchParams({
 			replyTo: threadRootId,
-			subject: rootMessage.subject.startsWith('Re: ')
-				? rootMessage.subject
-				: `Re: ${rootMessage.subject}`,
+			subject: replySubject(rootMessage.subject),
 			recipientId: replyTo
 		});
 		goto(`/messages/compose?${params.toString()}`);

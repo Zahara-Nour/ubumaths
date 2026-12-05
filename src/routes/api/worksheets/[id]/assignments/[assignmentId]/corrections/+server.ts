@@ -7,6 +7,7 @@
  * PUT - Update correction settings (global, per-exercise, or bulk)
  */
 
+import { fetchTrackLabels } from '#lib/server/worksheets/track-labels.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
@@ -83,7 +84,9 @@ async function verifyAssignmentAccess(
 	// Fetch assignment and verify it belongs to this worksheet
 	const { data: assignment, error: assignmentError } = await supabase
 		.from('worksheet_assignments')
-		.select('id, worksheet_id, worksheet_version_id, created_by, show_corrections')
+		.select(
+			'id, worksheet_id, worksheet_version_id, worksheet_track_id, created_by, show_corrections'
+		)
 		.eq('id', assignmentId)
 		.eq('worksheet_id', worksheetId)
 		.single();
@@ -132,12 +135,19 @@ export const GET: RequestHandler = async ({ locals, params }) => {
 		throw error(500, 'Impossible de charger les réglages');
 	}
 
+	// Les exercices de la copie : ceux de la déclinaison de l'affectation, dans l'ordre de la fiche
+	const trackLabels = await fetchTrackLabels(locals.supabase, assignment);
+
 	// Validate response
 	const validated = validateJsonResponse(
 		correctionSettingsResponseSchema,
 		{
 			show_corrections: assignment.show_corrections ?? false,
-			exercise_settings: exerciseSettings ?? []
+			exercise_settings: exerciseSettings ?? [],
+			track_lines: [...trackLabels].map(([worksheet_exercise_id, label]) => ({
+				worksheet_exercise_id,
+				label
+			}))
 		},
 		'GET /api/worksheets/[id]/assignments/[assignmentId]/corrections'
 	);

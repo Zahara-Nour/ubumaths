@@ -19,6 +19,7 @@
  *   corrigé qui ne vaudrait pour personne. `per_student_copies` le dit.
  */
 
+import { fetchTrackLabels, withTrackLabels } from '#lib/server/worksheets/track-labels.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { worksheetVersionTotalPoints } from '#lib/server/worksheets/worksheet-version.ts';
 import { error } from '@sveltejs/kit';
@@ -185,9 +186,12 @@ export const GET: RequestHandler = async ({ params, locals, url }) => {
 			worksheet_sections: worksheetRow.worksheet_sections.filter(
 				(section) => section.worksheet_version_id === version
 			),
-			worksheet_exercises: worksheetRow.worksheet_exercises
-				.filter((line) => line.worksheet_version_id === version)
-				.map((line) => withLineVersion(line))
+			// Les lignes de la déclinaison de l'affectation, avec leur numéro (« 3+ », ADR 0050)
+			worksheet_exercises: withTrackLabels(
+				worksheetRow.worksheet_exercises.filter((line) => line.worksheet_version_id === version),
+				await fetchTrackLabels(locals.supabase, assignment),
+				false
+			).map((line) => withLineVersion(line))
 		} as unknown as WorksheetForCopy;
 
 		// La copie de la classe, recalculée (ADR 0023) : la même que l'aperçu

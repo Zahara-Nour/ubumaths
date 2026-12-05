@@ -334,6 +334,28 @@ export function degreeValues(
 	};
 }
 
+/**
+ * Des solutions sans mesure simple en degrés, en valeurs approchées au dixième de
+ * degré (V136, David, 2026-12-04 : `sin(x) = 2sin(10°) dans [0;360]` → 20,3° et
+ * 159,7°). `null` si une valeur n'est pas un nombre.
+ */
+export function approximateDegreeValues(
+	values: readonly MathNode[]
+): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
+	const angles: MathNode[] = [];
+	for (const value of values) {
+		const radians = computeNumericValue(value);
+		if (radians === null || !Number.isFinite(radians)) return null;
+		const tenths = Math.round((radians * 1800) / Math.PI);
+		const angle = withUnit(numericNode(String(Math.abs(tenths) / 10)), DEGREE_UNIT);
+		angles.push(tenths < 0 ? opposite(angle) : angle);
+	}
+	return {
+		latex: angles.map((angle) => toLatex(angle)),
+		text: angles.map((angle) => toCustom(angle))
+	};
+}
+
 /** Les facteurs premiers d'un entier ≥ 1 (`20` → [2, 2, 5]). */
 function primeFactors(n: number): number[] {
 	const factors: number[] = [];

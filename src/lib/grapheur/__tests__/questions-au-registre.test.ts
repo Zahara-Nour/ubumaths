@@ -11,12 +11,22 @@ import {
 	analyzeAllFunctions,
 	bindParameters,
 	buildAnalysisAST,
+	integralRefusal,
+	integralUnder,
+	tangentAt,
+	tangentQuestion,
 	toAnalysisInputs
 } from '../analysis';
 import { createEvaluator } from '../evaluator';
 import { findAllIntersections } from '../intersections';
 import { parseFunction } from '../evaluator';
-import { registryLine, variationsLine } from '../registry-questions';
+import {
+	asymptotesLine,
+	integralLine,
+	registryLine,
+	tangentLine,
+	variationsLine
+} from '../registry-questions';
 import type { ExplicitFunction, Viewport } from '../types';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 
@@ -203,5 +213,146 @@ describe('extremums demandés au registre (C10b-2)', () => {
 		expect(analysis.extrema).toHaveLength(1);
 		const [high] = analyzeAllFunctions(toAnalysisInputs([curve('x^2-4x+20')]), viewport);
 		expect(high.extrema).toHaveLength(0);
+	});
+});
+
+describe('tangente et intégrale demandées au registre (C10b-3)', () => {
+	it('les lignes posées : .tangent <f> en a, .integrate <f> de a à b', () => {
+		const ast = parseFunction('x^2-4x+1').ast;
+		if (!ast) throw new Error('lecture');
+		expect(tangentLine(ast, 1)).toBe('.tangent x^2-4x+1 en 1');
+		expect(tangentLine(ast, 1e-7)).toBe('.tangent x^2-4x+1 en 0.0000001');
+		expect(integralLine(ast, 0, 2.5)).toBe('.integrate x^2-4x+1 de 0 à 2.5');
+	});
+
+	it('x² − 4x + 1 en 1 : pente −2 exacte, y = −2x', () => {
+		const answer = tangentQuestion(curve('x^2-4x+1'), 1);
+		expect(answer.kind).toBe('line');
+		if (answer.kind !== 'line') return;
+		expect(answer.tangent.slope).toBe(-2);
+		expect(answer.tangent.y).toBe(-2);
+		expect(answer.tangent.approached).toBe(false);
+		expect(answer.tangent.equationLatex).toBe('y = -2 x');
+		expect(answer.tangent.slopeLatex).toBe('-2');
+	});
+
+	it('sin(x²) en 2 : la pente exacte 4cos(4)', () => {
+		const tangent = tangentAt(curve('\\sin(x^2)'), 2);
+		expect(tangent?.slope).toBeCloseTo(-2.6145744834544478, 10);
+		expect(tangent?.slopeLatex).toBe('4 \\cos\\left( 4 \\right)');
+	});
+
+	it('|x − 2| en 3 : pente mesurée (repli), y ≈ x − 2', () => {
+		const tangent = tangentAt(curve('|x-2|'), 3);
+		expect(tangent?.slope).toBeCloseTo(1, 6);
+		expect(tangent?.approached).toBe(true);
+		expect(tangent?.equationLatex).toBe('y \\approx x - 2');
+	});
+
+	it('|x − 2| en 2 : pas de tangente, la phrase du registre', () => {
+		const answer = tangentQuestion(curve('|x-2|'), 2);
+		expect(answer).toEqual({
+			kind: 'refused',
+			message: 'Pas de tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite).'
+		});
+		expect(tangentAt(curve('|x-2|'), 2)).toBeUndefined();
+	});
+
+	it('√x en 0 : tangente verticale, dite, pas tracée', () => {
+		const answer = tangentQuestion(curve('\\sqrt{x}'), 0);
+		expect(answer).toEqual({ kind: 'vertical', equationLatex: 'x = 0' });
+		expect(tangentAt(curve('\\sqrt{x}'), 0)).toBeUndefined();
+	});
+
+	it('intégrale exacte : e^x − 2x de 0 à 1 = e − 2', () => {
+		const area = integralUnder(curve('e^x-2x'), 0, 1);
+		expect(area?.value).toBeCloseTo(Math.E - 2, 10);
+		expect(area?.exact).toBeDefined();
+		// \exponentialE : le e de MathLive, celui de la carte .intégrer
+		expect(area?.exactLatex).toBe('\\exponentialE - 2');
+	});
+
+	it('intégrale sans primitive : e^(−x²) de 0 à 1 ≈ 0,7468, la même que .intégrer', () => {
+		const area = integralUnder(curve('e^{-x^2}'), 0, 1);
+		expect(area?.value).toBeCloseTo(0.746824, 4);
+		expect(area?.exact).toBeUndefined();
+	});
+
+	it('pôle entre les bornes : le refus du registre, mot pour mot', () => {
+		const f = curve('\\frac{2x+1}{x-1}');
+		expect(integralUnder(f, 0, 2)).toBeUndefined();
+		expect(integralRefusal(f, 0, 2)).toBe(
+			"L'intégrale diverge ou n'est pas définie sur [0 ; 2] : la primitive n'y est pas définie (x ≈ 1)."
+		);
+	});
+});
+
+describe('asymptotes demandées au registre (C10b-4)', () => {
+	const analysisOf = (latex: string, window: Viewport = viewport) =>
+		analyzeAllFunctions(toAnalysisInputs([curve(latex)]), window)[0];
+
+	it('la ligne posée : .asymptotes <f> dans ]a ; b[', () => {
+		const ast = parseFunction('\\frac{1}{x}').ast;
+		if (!ast) throw new Error('lecture');
+		expect(asymptotesLine(ast, { xMin: -2.0004, xMax: 8.3337, yMin: -5, yMax: 15 })).toBe(
+			'.asymptotes 1/x dans ]-2.02 ; 8.35['
+		);
+	});
+
+	it('(2x + 1)/(x − 1) : x = 1 et y = 2, exactes', () => {
+		const analysis = analysisOf('\\frac{2x+1}{x-1}');
+		expect(analysis.verticalAsymptotes.map((a) => [a.x, a.exactLatex])).toEqual([[1, 'x = 1']]);
+		expect(analysis.horizontalAsymptotes.map((a) => [a.y, a.direction, a.exactLatex])).toEqual([
+			[2, 'both', 'y = 2']
+		]);
+	});
+
+	it('V195 : |x − 2| n’a pas d’asymptote (plus de faux y = x − 2)', () => {
+		const analysis = analysisOf('|x-2|');
+		expect(analysis.obliqueAsymptotes).toEqual([]);
+		expect(analysis.horizontalAsymptotes).toEqual([]);
+		expect(analysis.verticalAsymptotes).toEqual([]);
+	});
+
+	it('tan x : les verticales de la fenêtre, abscisses exactes (π/2, …)', () => {
+		const analysis = analysisOf('\\tan(x)', { xMin: -5, xMax: 5, yMin: -10, yMax: 10 });
+		expect(analysis.verticalAsymptotes.map((a) => a.x)).toEqual(
+			[-1.5, -0.5, 0.5, 1.5].map((k) => k * Math.PI)
+		);
+		expect(analysis.verticalAsymptotes[2].exactLatex).toBe('x = \\dfrac{\\pi}{2}');
+	});
+
+	it('√(x² + 1) : y = −x en −∞, y = x en +∞, exactes', () => {
+		const analysis = analysisOf('\\sqrt{x^2+1}');
+		expect(analysis.obliqueAsymptotes.map((a) => [a.m, a.b, a.direction, a.exactLatex])).toEqual([
+			[-1, 0, 'left', 'y = -x'],
+			[1, 0, 'right', 'y = x']
+		]);
+	});
+
+	it('arctan : deux horizontales APPROCHÉES, sans écriture exacte', () => {
+		const analysis = analysisOf('\\arctan(x)');
+		const found = analysis.horizontalAsymptotes.map((a) => [a.direction, a.exactLatex]);
+		expect(found).toEqual([
+			['left', undefined],
+			['right', undefined]
+		]);
+		expect(analysis.horizontalAsymptotes[1].y).toBeCloseTo(Math.PI / 2, 3);
+	});
+
+	it('fonction par morceaux, ligne que le registre ne relit pas : le sondage d’avant', () => {
+		// `toCustom` écrit `{ e^x si x<0, 1+x si x>=0 }`, illisible pour le registre :
+		// la question n'a pas été posée, ce n'est pas un refus (revue de C10b-4)
+		const analysis = analysisOf(
+			'\\begin{cases} e^{x} & \\text{si } x < 0 \\\\ 1+x & \\text{si } x \\ge 0 \\end{cases}'
+		);
+		expect(analysis.horizontalAsymptotes.map((a) => [a.y, a.direction])).toEqual([[0, 'left']]);
+	});
+
+	it('x³/(x − 1) : la courbe asymptote y = x² + x + 1', () => {
+		const analysis = analysisOf('\\frac{x^3}{x-1}');
+		expect(analysis.polynomialAsymptotes.map((a) => [a.coefficients, a.direction])).toEqual([
+			[[1, 1, 1], 'both']
+		]);
 	});
 });

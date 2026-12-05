@@ -42,7 +42,7 @@ const LEAD: Readonly<Record<ApproachReason, string>> = {
  * Une coordonnée approchée sans ses zéros de fin : `f(-2,1708) ≈ -1`, pas
  * `≈ -1,0000` (l'exemple de David, Q-C10b2-1).
  */
-function approximateTrimmed(value: number): AnswerCoordinate | null {
+export function approximateTrimmed(value: number): AnswerCoordinate | null {
 	const coordinate = approximateCoordinate(value);
 	if (coordinate === null) return null;
 	const trim = (written: string) =>

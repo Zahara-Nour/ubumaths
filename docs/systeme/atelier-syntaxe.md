@@ -44,6 +44,8 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 | limite                          | `.limite EXPR en POINT[+\|-]`                                | `.limite (x^2-1)/(x-1) en 1` · `.limite 1/x en 0+`                   |
 | taylor                          | `.taylor EXPR ordre N [en A] [pour VAR]`                     | `.taylor e^x ordre 3 en 1`                                           |
 | variations                      | `.variations EXPR [pour VAR] [dans ENSEMBLE]`                | `.variations x^2 dans [0;+∞[`                                        |
+| tangente (C10b-3)               | `.tangente EXPR en A [pour VAR]`                             | `.tangente f en 1` → `y = -2x` · `.tangente sqrt(x) en 0`            |
+| asymptotes (C10b-4)             | `.asymptotes EXPR [pour VAR] [dans INTERVALLE]`              | `.asymptotes (2x+1)/(x-1)` · `.asymptotes tan(x) dans ]-5;5[`        |
 | réciproque                      | `.réciproque FONCTION [sur INTERVALLE]`                      | `.réciproque f` · `.réciproque x^2 sur [0;+∞[`                       |
 | tabuler (ordre fixe, lot 3)     | `.tabuler FONCTION [de A à B pas P]`                         | `.tabuler f de -2 à 3 pas 0,5` · `.tabuler f`                        |
 | relever (ordre fixe, géométrie) | `.relever E1 ; E2 quand T va de A à B pas P [dans X ; Y]`    | `.relever AM ; S quand M va de 0 à 1 pas 0,05 dans X ; Y`            |
@@ -54,6 +56,29 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 | décomposer                      | `.décomposer N`                                              | `.décomposer 360` → `2³ × 3² × 5`                                    |
 
 - `[…]` = facultatif. Ordre des mots-clés libre (`en 1 ordre 3` accepté).
+- **`.tangente`** (PR C10b-3 de `registre-reference`, 2026-12-04) : l'équation réduite, exacte
+  (`y = 4cos(4)x + …`) ; dérivée non calculable (`|x-2|`, partie entière) → pentes mesurées à
+  gauche et à droite : égales, « Tangente approchée : y ≈ x - 2 » ; différentes, refus « Pas de
+  tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite). » ; pente infinie
+  (`sqrt(x)`, `x^(2/3)` en 0) → « Tangente verticale en 0 : x = 0 ». Le point peut être une
+  valeur exacte sans variable (V207, 2026-12-04) : `en π/4`, `en 2\pi/3`, `en -π/6`, `en e`,
+  `en sqrt(2)`, `en ln(2)`, ou une valeur de l'Atelier (`en a`) → équation exacte ; `pi` en
+  lettres reste refusé comme partout ; un point en degrés (`en 45°`), infini ou sans valeur réelle
+  (`en 1/0`) est refusé. `.taylor` garde un point décimal ou fractionnaire. Calcul :
+  `mathAST/analysis/tangent.ts`. La vue Graphe et le panneau de la courbe posent la même ligne.
+- **`.asymptotes`** (PR C10b-4 de `registre-reference`, 2026-12-04) : une phrase par asymptote,
+  verticales puis horizontales, obliques, courbes, avec leur côté (« Asymptote verticale : x = 0
+  (à droite). », « Asymptote horizontale : y = 2 en -∞ et en +∞. ») ; « Aucune asymptote. » sinon
+  (|x − 2| compris : une courbe qui se confond avec une droite n'a pas cette droite pour
+  asymptote). Limite que le moteur ne sait pas calculer (arctan en +∞) : asymptote approchée,
+  dite « (approchée) », `y ≈ 1,5708`. `dans` ne borne que les verticales ; sans `dans`, une
+  infinité de verticales s'écrit en famille (`x = π/2 + kπ, k ∈ ℤ`). Lettre libre : refus « Le
+  résultat dépend de a… ». Calcul : `mathAST/analysis/asymptotes.ts`. _Vérifié le 2026-12-04._
+- **`.intégrer f de A à B`** sans primitive connue (`e^(-x^2)`), bornes numériques : valeur
+  approchée `≈ 0,7468` (même approximation que l'aire de la vue Graphe ; PR C10b-3) ; avec une
+  lettre libre, refus inchangé. Pôle entre les bornes : refus, le même mot pour mot partout.
+- `; VAR` après un intervalle à la française (`dans [0 ; +∞[ ; t`) : lu malgré les crochets
+  déséquilibrés (`splitVariableArgument`, PR C10b-3).
 - **Les noms d'objets dans les parties** (PR C4 de `registre-reference`, 2026-12-02) : c'est le
   registre qui remplace les noms de l'appelant (`f`, `a`, `f(2x)`, `f'(x)`), partie par partie —
   l'expression, les bornes, la valeur après `en`, l'intervalle, la seconde expression

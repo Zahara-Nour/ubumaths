@@ -1,10 +1,32 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; prochaine : C8a bis
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; prochaine : C8c
 ---
 
 ## Reprendre ici
+
+_Mis à jour le 2026-12-05, après #3657 (C10c : la grille demande sa valeur au registre)._
+
+- **État** : C10c mergée (#3657) : grille → registre, V192, V196, grands nombres, retours de la
+  revue Opus ; écarts V213 et V214 inscrits. C10 close.
+- **Prochaine action** : phase 0 de **C8c** (`.tabuler`, suite comprise, et commandes de données),
+  puis C9. V188 : K11b.
+- **En attente de David** : rien.
+- **Pièges** : jamais de commande de la liste `ask` (rm, `worktree remove --force`) en cours de
+  route, David est à distance ; le budget d'une case (20 ms) ne compte pas le premier calcul du
+  registre (`registryWarm`) ; tests client des `.svelte` touchés fichier par fichier avant push.
+- **Worktree / branche** : aucun (worktree c10c retiré) ; C8c → `ubumaths-wt-registre-reference-c8c`.
+
+- **Bloc précédent (après C10c codée)** : C10c revue et corrigée, PR ouverte.
+
+- **Bloc précédent (après #3653)** : C10b-4 mergée (`.asymptotes` au registre, vue Graphe) ;
+  C10b close.
+
+- **Bloc précédent (après #3651)** : V207 mergée (`.tangente` en un point exact, intégrale
+  numérique en Gauss-Kronrod).
+
+- **Bloc précédent (après #3643)** :
 
 _Mis à jour le 2026-12-04, après #3643 (C10b-2)._
 
@@ -6326,3 +6348,384 @@ constats principaux. **Corrigé** (`extrema-on-interval.ts`, `variations.command
   faux (pas comparé à `main`, sonde bloquée) — à vérifier, écart probable.
 - `7^(47/12)` → `343·¹²√1977326743` (juste, illisible) ; le repli « dérivée non calculable » se
   reconnaît au texte du message `Cannot compute derivative` (un code serait plus sûr).
+
+## PR C10b-3 — tangente et intégrale : sonde et questions (2026-12-04, TRANCHÉES par David : « je valide », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-3`, branche `feat/registre-reference-c10b-3`.
+Sonde jetable (supprimée) : `tangentAt` / `integralUnder` du grapheur contre `f'(a)`, `f(a)` et
+`.integrate f a b` du registre, 12 tangentes et 12 intégrales.
+
+- **Tangente** : le registre donne le nombre dérivé EXACT (`f'(2) = 4cos(4)` pour sin(x²)), le
+  grapheur un flottant ; mêmes valeurs partout où les deux répondent. Aucun des deux pour
+  |x − 2| en 3 ni la partie entière en 0,5 (dérivée non calculable) ; le registre dit alors
+  « Dérivée g' sans définition : définis d'abord g » — FAUX, g est définie (écart à inscrire).
+  √x en 0, 1/x en 0 : les deux refusent (« Division par zéro » côté registre).
+- **Intégrale** : mêmes valeurs exactes (−2/3, e − 2, sin 1, 13/2, −1, 2) et même refus du
+  pôle mot pour mot. ⚠️ **Deux réponses** pour e^(−x²) sur [0 ; 1], sin(x²) sur [0 ; 3],
+  x^x sur [0,5 ; 2] : le dessin dit « aire ≈ 0,7468 » (approximation numérique de
+  `integrateDefinite`), la commande refuse « Impossible d'intégrer cette expression » (elle
+  n'autorise l'approché qu'avec `--numeric`). Partie entière sur [0 ; 2,5] : les deux refusent,
+  le grapheur avec « singularité en x ≈ 1 » (l'aire vaut 2 ; écart à inscrire).
+- Temps : 1 à 4 ms par question.
+
+### Comportements proposés (retouches et N3, déjà tranchés)
+
+- **R1** Le bouton « Variations » d'une carte répond comme `.variations` tapé : réponse
+  approchée sans tableau quand le registre répond approché ; refus du registre → son refus,
+  jamais un tableau (aujourd'hui le bouton dessine le tableau sans regarder la réponse).
+- **R2** Le repli « dérivée non calculable » se reconnaît à une classe d'erreur à part
+  (`DerivativeFailureError`), plus au texte `Cannot compute derivative`.
+- **N3-1** `.tangente f en 1` (ou `.tangente x^2 - 4x + 1 en 1`) → `y = -2x`, réduite et exacte,
+  avec le point de contact rangé ; refus du registre → pas de tangente sur le dessin.
+- **N3-2** `.intégrer f de 0 à 1` range sa valeur (exacte et approchée).
+- **N3-3** La vue Graphe et le panneau de la courbe demandent tangente et aire au registre ; le
+  panneau montre l'exacte puis l'approchée quand elles diffèrent (« f′(1,2) = −sin(1,2) ≈ −0,932 »,
+  « aire = e − 2 ≈ 0,718 ») et l'équation de la tangente. Le tracé (droite, surface hachurée),
+  la longueur d'arc et le cercle osculateur restent au grapheur (C10b-L1).
+
+### Questions
+
+- **Q-C10b3-1 — Dérivée que le registre ne sait pas calculer** (|x − 2| en 3, partie entière
+  en 0,5). (a) Repli approché, comme les extremums : pentes à gauche et à droite mesurées ;
+  égales → « Tangente approchée : y ≈ x − 2 » ; différentes → « Pas de tangente en 2 : la
+  courbe fait un angle (pente −1 à gauche, 1 à droite) ». (b) Refus « Je ne sais pas dériver
+  cette fonction ». Reco (a).
+- **Q-C10b3-2 — Tangente verticale** (√x en 0). (a) Dite : « Tangente verticale en 0 : x = 0 »,
+  pas tracée (le tracé ne sait dessiner que y = …). (b) Dite et tracée. (c) Refus comme
+  aujourd'hui. Reco (a).
+- **Q-C10b3-3 — Intégrale sans primitive connue** (e^(−x²) de 0 à 1). (a) `.intégrer` répond
+  « ≈ 0,7468 » par la même approximation que le dessin (une seule réponse). (b) Le dessin
+  refuse aussi. Reco (a).
+
+### Réponses de David (2026-12-04, « je valide ») — NE PAS reposer
+
+Q-C10b3-1 (a) repli approché, pentes à gauche et à droite (angle → pas de tangente, dit) ;
+Q-C10b3-2 (a) tangente verticale dite, pas tracée ; Q-C10b3-3 (a) `.intégrer` répond ≈ par la
+même approximation que le dessin. Écarts inscrits sur `main` : **V204** (« Dérivée g' sans
+définition » pour |x − 2|), **V205** (aire de la partie entière refusée).
+
+### PR C10b-3 — fait (2026-12-04)
+
+- **R1** Bouton « Variations » d'une carte = `.variations` tapé : réponse approchée du registre sans
+  tableau, refus sans tableau, tableau seulement quand le registre a répondu (`computeAction`).
+  Le bouton d'une fonction « sur [0 ; +∞[ » était en fait refusé par le registre (`dans [0 ; +∞[ ; x`
+  illisible : crochets déséquilibrés dans `splitVariableArgument`), le tableau le cachait ; lecture
+  corrigée (antérieur, **changé sans demande**).
+- **R2** `DerivativeFailureError` (`variations/types.ts`) au lieu du texte `Cannot compute derivative`.
+- **`.tangente`** (agent `mathast-expert`) : `mathAST/analysis/tangent.ts`, `tangent.command.ts` ;
+  `y = -2 x` exacte, réduite en m x + p ; repli par pentes à gauche et à droite (Q-C10b3-1) ;
+  tangente verticale `x = 0`, aussi pour un point de rebroussement (`x^(2/3)`, `sqrt(|x|)` en 0 :
+  **changé sans demande**) ; champs `AnswerPoint.slope`, `verticalTangent`, `approached`. La carte de
+  l'Atelier montre la réponse en LaTeX (`calcul.ts`).
+- **`.intégrer`** : sans primitive, bornes numériques, sans paramètre → `≈ 0,7468` (Q-C10b3-3) ;
+  champ `integral` ; `--numeric` sans effet. **Changé sans demande** : `1/((x-1)cos x) de 0 à 1`
+  refuse par « diverge… en x = 1 » au lieu de « Impossible d'intégrer » ; V205 (partie entière)
+  refuse maintenant par « diverge », comme le dessin.
+- **Vue Graphe et panneau** : `tangentQuestion`, `tangentAt`, `integralUnder`, `integralRefusal`
+  demandent au registre (`tangentLine`, `integralLine`, `askRegistryAnswer`) ; `integrateDefinite`
+  et l'ancien calcul de pente retirés d'`analysis.ts`. Panneau : équation (approchée au-delà de 60
+  caractères de LaTeX : cos x en 1,2), pente et aire exactes puis approchées, « tangente
+  verticale : x = 0 », refus de l'angle.
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, liens `/grapheur?a=…`, 0 erreur) : x² − 4x + 1,
+  cos x, e^(−x²), |x − 2| en 3 et en 2, √x en 0.
+- Tests : 28 + 8 (registre, Atelier), 3 (bouton), 9 (vue Graphe), 3 (`splitVariableArgument`),
+  rouges d'abord ; lot large 17 899 verts ; `check:incremental` 0 ; cliquet tenu.
+- **Vus, non touchés** : Simpson adaptatif d'`integrateDefinite` juste à ~10⁻⁴ (sin(x²) sur
+  [0 ; 3] : 0,77362 au lieu de 0,77356, l'arrondi affiché reste juste) ; valeurs figées fausses de
+  `pole-irrationnel.test.ts` (≈ 1,2037 pour ≈ 1,2054) ; fausse asymptote y = x − 2 de |x − 2|
+  toujours là (C10b-4).
+
+### PR C10b-3 — revue `code-reviewer` Opus (2026-12-04) : 1 bloquant, 3 importants, 3 mineurs — À CORRIGER
+
+Constats (sonde jetable de ~75 lignes, supprimée), tous dans `mathAST/analysis/tangent.ts` /
+`cli/commands/tangent.command.ts` ; tests rouges d'abord pour chacun :
+
+1. **Bloquant** `tangentLine` (`tangent.ts:200-202`) : ordonnée à l'origine exacte négative et non
+   numérique → double négation : `.tangente ln(x) en 2` → `y = x/2-(-(ln(2)-1))` (attendu
+   `y = x/2 + ln(2) - 1`) ; aussi `ln(x) en 0.5`, `cos(x) en 3`, `sin(x) en 5`.
+   `tidy(opposite(intercept))` ne distribue pas le moins. Visible dans l'Atelier et le panneau.
+2. **Important** pente mesurée « infinie » qui l'emporte sur une dérivée exacte finie près d'un
+   bord (`tangent.ts:150-154`, `:236`) : `sqrt(x) en 0.0000001` → « verticale » (pente ≈ 1581) ;
+   `sqrt(x-3) en 3.0000001`, `sqrt(1-x^2) en 0.9999999`. Piste : l'exacte d'abord, ou exiger les
+   deux côtés.
+3. **Important** pentes mesurées aux grandes / petites abscisses (`sideOf`) : `abs(x) en 100000000`
+   → `y ≈ x-202.6558` (bruit flottant ; attendu y = x) ; `abs(x) en 0.0000001` → « Je ne sais pas
+   calculer la pente » (attendu y = x). Pas relatif à |a|.
+4. **Important** lettre libre : `.tangente a x^2 en 1` → « la fonction n'est pas définie en 1 »
+   (faux) ; dire qu'il manque la valeur de a (comme `.intégrer`, `PARAMETER_DEPENDS`). La vue
+   Graphe lie les paramètres avant : non touchée.
+5. Mineur : `x^(1/20) en 0` → « pas continue en 0 » (racine très plate prise pour un saut ;
+   attendu verticale). Exotique : refus honnête acceptable.
+6. Mineur : `x^3 en 0.30000000000000004` → équation à 50 décimales dite exacte (ligne tapée
+   seulement ; le curseur arrondit).
+7. Mineur : tangente approchée, pente et ordonnée à l'origine arrondies chacune à 4 décimales
+   (`tangent.command.ts:186-190`) → la droite tracée (`result.ast`) ne passe plus exactement par le
+   point de contact ; une pente < 0,00005 devient 0. Tracer depuis les valeurs pleines (`value`).
+
+**Vérifié juste par la revue** : tangentes `x^2 en 1/3`, `cos x en 1.2`, `1/x en 2`, `x e^x en 1` ;
+angles `abs(x-2) en 2`, `sqrt(x^2) en 0` ; approchées `abs(x-2) en 3`, `x abs(x) en 0`, `floor(x)
+en 0.5`, `abs(sin(1000x)) en 1` ; verticales `cbrt`, `x^(2/3)`, `sqrt(1-x^2)` au bord ; `.intégrer`
+(1/√x de 0 à 1 = 2 exact, approchées, pôles, paramètres) ; `splitVariableArgument` sans régression ;
+curseur ≈ 2,7 ms par cran ; R1, R2, règles du dépôt.
+
+**Vus, antérieurs, hors PR** : `.integrate floor(x) de 0 à 3` refusé (V205) ; `.integrate
+e^(-x^2)/sqrt(x) de 0 à 1` → « diverge » alors qu'elle converge (≈ 1,49) — **écart à inscrire** ;
+avertissement `toFixed` de `pnpm lint:fast` à `web-repl-engine.ts:2688` (hors diff).
+
+### PR C10b-3 — corrections de la revue (2026-12-04) : faites, 2e revue Opus sans bloquant
+
+- Points 1-5 et 7 corrigés (agent `mathast-expert`, 14 tests rouges d'abord, aucun test existant
+  modifié) : `y = x/2+ln(2)-1` ; dérivée exacte finie = elle répond (√x en 0,0000001 → droite
+  exacte), seul un angle net (deux pentes mesurées en désaccord) la récuse ; pas de mesure ×
+  max(1, |a|) (|x| en 1e8 et 1e-7 → y ≈ x) ; lettre libre → `PARAMETER_DEPENDS` (« Le résultat
+  dépend de a… ») ; x^(1/20) en 0 → « Je ne sais pas calculer la pente… » (floor en 1 garde « pas
+  continue ») ; droite approchée tracée depuis les valeurs pleines. Point 6 laissé.
+- 2e revue `code-reviewer` Opus : aucun bloquant ; angles cachés cherchés (`abs(x^2-1) en 1`,
+  `sqrt((x-1)^2) en 1`, `max(x,0) en 0`…) tous refusés à juste titre ; pas de régression.
+- **Vus, non touchés** : `x^(1/3) en -8` → `y = {x(-8)^{-2/3}}/3+…` (juste, non simplifié ; hors
+  lycée, x^(1/3) seulement pour x > 0) ; accolades de `toCustom` dans le texte
+  (`{29999999sqrt(10)}/20000`) ; `abs(x)^(3/2) en 0` refusé (pente 0, refus honnête) ;
+  `abs(x) en -3` approchée au lieu d'exacte ; point écrit avec π / e / `sqrt(2)` refusé par
+  `.tangente` ; `x^3 en 0.30000000000000004` (point 6). Écart V206 inscrit (`e^(-x^2)/sqrt(x)`).
+
+### PR V207 — fait (2026-12-04)
+
+- **`.tangente` en un point exact** (validé par David) : `en \pi/4`, `en 2\pi/3`, `en -π/6`,
+  `en e`, `en sqrt(2)`, `en ln(2)`, `en -sqrt(3)/3`, une valeur de l'Atelier (`en a`), une
+  fonction (`en f(2)`, `en g(1)` dans l'Atelier) → équation exacte (`y = √2x/2 + √2/2 − π√2/8`).
+  `variable-argument.ts` : pour `tangent` seul, `en` garde une expression dans `centerText`
+  (`center` = `null`) ; `.taylor` inchangé (π refusé). `pi` en lettres : refus habituel
+  (décision du 2026-10-06, **non rouverte** ; le constat V207 disait `pi/4`). Refus : point qui
+  contient la variable, illisible, avec unité (`45°`), infini, sans valeur réelle (`1/0`). π et °
+  écrits tels quels dans les phrases.
+- **`pole-irrationnel.test.ts`** : il passait encore par le calcul (registre `.intégrer`) et
+  figeait les valeurs FAUSSES que l'élève voyait : ∫₁² 1/√|x³−2| ≈ 1,2037 (vrai 1,205405) et
+  l'ordre 0,6 ≈ 1,3792 (vrai 1,386697 ; références par changement de variable x = ∛2 ∓ t^k,
+  Simpson composé 400 000 / 800 000 pas). Cause : Simpson adaptatif borné à la profondeur 15
+  près d'une singularité intégrable intérieure. **Changé** : le repli d'`integrateDefinite` est
+  un Gauss-Kronrod G7-K15 adaptatif global (`adaptiveGaussKronrod`, `numeric.ts`), qui rend son
+  erreur estimée ; au-delà de 5·10⁻⁶ → refus « Je ne sais pas calculer cette intégrale avec
+  assez de précision… » (**changé sans demande** : ordre 0,7 à 0,85 comme 1/|x−1|^0,8, et
+  ∫₀²⁰⁰ sin(x²), qui rendaient une valeur fausse). Effet de bord voulu : sin(x²) sur [0 ; 3]
+  juste à 10⁻¹⁰ (0,77362 avant). `improper.ts` et la géométrie gardent Simpson.
+- Revue `code-reviewer` Opus : 1 bloquant (lint `no-loss-of-precision` des constantes), 2
+  importants (précision trompeuse pour un ordre 0,6 à 0,85 ; `en 45°` lu `cos(45°)x + …`), 4
+  mineurs ; tous corrigés sauf le 7 (`en \sqrt{0.5}` : mode décimal déclenché par le `.`,
+  √2 exact mêlé à 0,5 décimal, laissé). Rien de divergent rendu fini trouvé.
+- Vérifié à l'écran (Claude dans Chrome, lien du tailnet, Atelier) : `sin(x) en π/4`,
+  `cos(x) en 2\pi/3` → équations exactes en LaTeX ; `en pi/4` → « Écris π avec \pi… ».
+- Tests rouges d'abord (V207 : 16 + 3 Atelier ; intégrale : 3 ; revue : 6 + 3) ; lot large
+  49 711 verts ; `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
+- Écart **V210** inscrit : `.intégrer 1/sqrt(abs(x-1.3)) de 1 à 2` refusé (f = ∞ exactement en un
+  point de la grille), alors qu'elle converge ; même famille que V206.
+
+## PR C10b-4 — asymptotes : sonde et questions (2026-12-04, TRANCHÉES par David : « je te suis », les trois (a))
+
+Worktree `ubumaths-wt-registre-reference-c10b-4`, branche `feat/registre-reference-c10b-4`.
+Sonde jetable (supprimée) : `analyzeFunction` de la vue Graphe (fenêtre [−10 ; 10]) contre
+`.limit … en ±∞`, `.limit … en a à gauche / à droite` et `.dom` du registre, 29 fonctions et
+36 limites. `.asymptotes` : « Commande inconnue » (prévu, N4).
+
+- **Vue Graphe** : verticales approchées seules (tan : ±1,5708…) ; horizontales et obliques
+  exactes pour une fraction rationnelle (division euclidienne, courbe x² + x + 1 de x³/(x − 1)
+  comprise), sondage numérique sinon (sigmoïde y = 1, arctan ±1,5708, √(x² + 1) → y = x en +∞ et
+  y = −x en −∞, x + e^(−x), 2x − 1 + ln x / x : justes, sans écriture exacte). (x² − 1)/(x − 1),
+  √x, x ln x, sin x : aucune (juste). ⚠️ |x − 2| → « oblique y = x − 2 en +∞ » : la courbe
+  elle-même (V195).
+- **Registre** : limites justes et immédiates (0 à 1 ms) pour les fractions rationnelles, e^x,
+  ln, √(x² + 1)/x et √(x² + 1) − x, √(x² + x) − x = 1/2, limites à gauche / à droite (ln en 0⁺,
+  1/ln x en 1⁻, tan en π/2⁻, e^(1/x) en 0⁺ et 0⁻) ; domaine exact, tan compris
+  (`ℝ \ {π/2 + kπ}`). **Ne sait pas** : arctan en ±∞, 1/(1 + e^(−x)) en +∞ (mais 0 en −∞),
+  |x − 2| en +∞, (2x − 1 + ln x / x)/x, x e^(1/x) − x (= 1, exercice classique de Tle),
+  ln(1 + eˣ) − x, (x − ln x)/x.
+
+### Comportements proposés
+
+- **C10b-4-N1** `.asymptotes f` (alias `.asymptotes`, langue interne `.asymptotes`) répond une
+  ligne par asymptote, exacte quand les limites le sont :
+  `.asymptotes (2x+1)/(x-1)` → « Asymptote verticale : x = 1. Asymptote horizontale : y = 2 en
+  −∞ et en +∞. » ; `(x²+3x)/(x−2)` → « … oblique : y = x + 5 en −∞ et en +∞ » ; `x³/(x−1)` →
+  « Courbe asymptote : y = x² + x + 1 … » ; `ln x` → « Asymptote verticale : x = 0 (à droite) » ;
+  `eˣ` → « Asymptote horizontale : y = 0 en −∞ » ; aucune → « Aucune asymptote. »
+- **C10b-4-N2** Verticales : points exclus du domaine et bornes finies du domaine, gardés quand
+  une limite à gauche ou à droite est infinie ((x² − 1)/(x − 1) en 1 : limite 2, pas
+  d'asymptote). Horizontales / obliques / courbes : division euclidienne pour une fraction
+  rationnelle ; sinon m = lim f(x)/x, p = lim f(x) − mx de chaque côté.
+- **C10b-4-N3** Une courbe qui SE CONFOND avec une droite n'a pas cette droite pour asymptote
+  (|x − 2| : aucune ; décidé, V195).
+- **C10b-4-N4** Points rangés : chaque asymptote rangée (genre, côté, coefficients, écriture
+  exacte et LaTeX) ; la vue Graphe pose `.asymptotes f dans ]xMin ; xMax[` (l'intervalle ne
+  limite que les verticales) et trace ce qu'elle lit ; refus → rien de tracé (C10b-E1).
+- **C10b-4-N5** Retrait du code mort de `grapheur/analysis.ts` (sondages d'asymptotes,
+  `findRoots` / `findExtrema` s'ils ne servent plus qu'au repli sans AST — à mesurer).
+
+### Questions
+
+- **Q-C10b4-1 — Le registre ne sait pas calculer la limite** (arctan en +∞, 1/(1 + e^(−x)) en
+  +∞, x e^(1/x) − x). (a) Asymptote APPROCHÉE, dite comme telle : « Asymptote horizontale
+  (approchée) : y ≈ 1 en +∞ », par le sondage du dessin descendu dans `mathAST` (comme les
+  extremums et l'intégrale approchés) ; le moteur de limites reçoit un écart à part (lot
+  mathAST). (b) Pas d'asymptote dite ni tracée tant que la limite n'est pas calculée (le dessin
+  perd la sigmoïde et arctan). Reco (a).
+- **Q-C10b4-2 — Une infinité de verticales** (tan x). (a) Sans intervalle, la famille exacte
+  « x = π/2 + kπ, k ∈ ℤ », comme `.résoudre sin(x) = 0` ; avec `dans`, la liste. (b) Sans
+  intervalle, refus qui demande un intervalle. Reco (a).
+- **Q-C10b4-3 — L'écriture de la réponse** (exemples de N1 : une phrase par asymptote, son genre,
+  son côté « en −∞ et en +∞ » / « à droite »). (a) Comme N1. (b) Seulement les équations, sans
+  genre ni côté (« x = 1 ; y = 2 »). Reco (a).
+
+### Réponses de David (2026-12-04, « je te suis ») — NE PAS reposer
+
+Q-C10b4-1 (a) limite non calculée → asymptote APPROCHÉE, dite comme telle, sondage descendu dans
+`mathAST` ; écart à inscrire pour le moteur de limites. Q-C10b4-2 (a) tan sans intervalle →
+famille exacte `x = π/2 + kπ, k ∈ ℤ`, liste avec `dans`. Q-C10b4-3 (a) une phrase par
+asymptote, genre et côté (exemples de N1).
+
+### PR C10b-4 — fait (2026-12-04)
+
+- **`.asymptotes f [dans I]`** (agent `mathast-expert`) : `mathAST/analysis/asymptotes.ts`
+  (`asymptotesOf`), `cli/commands/asymptotes.command.ts` (alias `asymptote`) ; une phrase par
+  asymptote, genre et côté (Q-C10b4-3) ; fraction rationnelle → division euclidienne ; sinon L,
+  m, p par les limites (`safeLimit` / `knownValue` exportés de `limit-answer.ts`) ; verticales :
+  `getAllDiscontinuities` + bornes du domaine ; famille `x = π/2 + kπ` sans intervalle, liste
+  avec (Q-C10b4-2) ; limite non conclue → asymptote APPROCHÉE (Q-C10b4-1) ; champ rangé
+  `asymptotes` (`AnswerAsymptote`) ; carte de l'Atelier en LaTeX comme `.tangente`.
+- **Sondage descendu** dans `mathAST/analysis/asymptotes-numeric.ts` ; `find*Asymptotes`
+  d'`analysis.ts` en sont des enveloppes (chemin sans AST). **V195 (moitié asymptote) réglé** :
+  `differsFromPolynomial` refuse une courbe qui rejoint sa droite d'un coup (|x − 2|).
+- **Vue Graphe** : `.asymptotes <f> dans ]xMin ; xMax[` (`asymptotesLine`, `registryAsymptotes`,
+  `asymptotesFromRegistry`) ; étiquettes verticales exactes (`x = \dfrac{\pi}{2}`, `x = √2`) ;
+  `asymptotes-exactes.ts` retiré ; ligne non relue (`PARSE_ERROR`, fonction par morceaux) →
+  sondage d'avant (pas un refus).
+- **Revue `code-reviewer` Opus** : 4 importants (abscisse approchée dite exacte pour
+  1/(x³ − 2) ; `ln(x) dans ]0;+∞[` sans verticale ; fonction par morceaux sans asymptote dans
+  la vue Graphe ; ln(1 + eˣ) sans y = x en +∞), 3 mineurs (texte « y = -1/2x » ambigu,
+  commentaires en anglais, raccord C¹ par morceaux) : tous corrigés sauf le raccord C¹
+  (exotique, comme sur `main`), tests rouges d'abord.
+- **Changé sans demande, à dire à David** : étiquette verticale exacte au lieu de l'arrondi
+  (`x = 7 + e`, `x = ∛2`, et `x = 3/10` pour un paramètre lié à 0,3) ; ordre des asymptotes
+  d'un même genre : −∞ avant +∞ ; `1/(x^3+x+1)` : verticale « (approchée) : x ≈ -0,6823 »
+  (Cardan refusé) ; un intervalle ouvert garde une verticale posée sur sa borne.
+- **Vus, non touchés** : étiquette d'une horizontale APPROCHÉE écrite « y = 1,571 » (pas ≈),
+  comme avant ; texte brut `cbrt(2)` (le LaTeX ∛2 est montré) ; `0,5x` gardé décimal alors
+  qu'une fraction rationnelle écrit `x/2`. Écart **V212** inscrit sur `main` (limites que le
+  moteur ne conclut pas : arctan, sigmoïde en +∞, x e^(1/x) − x, ln(1 + eˣ) − x…).
+- Vérifié à l'écran (`pnpm voir --chrome --ordi`, `/grapheur?f=…`, 0 erreur) : (2x+1)/(x−1),
+  tan x, |x − 2| (plus de fausse oblique), arctan ; carte de l'Atelier vérifiée par `runInput`
+  (Claude dans Chrome déconnecté). Tests : 37 073 serveur, 114 client du grapheur ;
+  `check:incremental` 0 ; cliquet tenu ; `lint:fast` propre.
+
+## PR C10c — phase 0 : la grille demande sa valeur au registre (2026-12-04, À VALIDER par David)
+
+Worktree `ubumaths-wt-registre-reference-c10c`, branche `feat/registre-reference-c10c`.
+
+### Sonde (jetable, supprimée) : 60 formules, `computeGrid` contre `executeTyped` avec le contexte
+
+Atelier : `f(x) = x^2-4x+1`, `a = 2`, `u(n+1) = 2u(n)+1`, `u(0) = 1`, `L = 12 ; 15 ; 9 ; 14`.
+
+- **Le chemin de la grille** (`formula.ts`) : sa propre lecture (`A1`, plages, `;`, `1e-7`,
+  `PI()`, fonctions du tableur), remplacement des cases, des appels, des termes de suite et des
+  objets (`context.expand`), puis `evaluate` de mathAST **directement**, et sa mise en forme
+  (`numberValue`, `shownValue`, `inDegrees`). Le registre (`executeExpression` →
+  `createAutoEvaluationResult`) appelle aussi `evaluate`, avec ses gardes (résultat trop long,
+  produit de puissances, factorielles) : ce sont deux chemins, pas deux moteurs.
+- **Accords** (≈ 40 formules) : fractions, décimaux, `sqrt(8)`, `ln(e^2)`, `exp(1)`, `cos(1)`,
+  `floor`, `round`, `abs`, `max`, `f(2)`, `f(√2)`, `f'(1)`, `a + 1`, `a/3`, `1/0`, refus de `pi`.
+- **La grille moins juste** : `sin(30°)`, `cos(60°)` → `≈ 0,5`, `tan(45°)` → `≈ 1`,
+  `sin(45°)` → `≈ 0,7071` (registre : 1/2, 1, √2/2) ; `u(3)`, `u(10)` → `≈ 15`, `≈ 2047` (la
+  grille lit les termes de récurrence en décimaux, le registre exacts) ; `2^100` →
+  `≈ 1,2676506002282294e+30` (texte de `String()`), `100!` → `≈ 9,33…e+157` ;
+  `(1+sqrt(5))/2` → `≈ 1,618` sans écriture exacte (registre : (1 + √5)/2).
+- **Le registre sans refus** (V192) : `ln(0)`, `ln(-1)`, `sqrt(-1)`, `arcsin(2)` recopiés ; la
+  grille refuse d'une phrase.
+- **Unités** (V196) : `=5 km + 300 m` → « k n'est pas défini dans l'atelier » ; la grille a une
+  règle écrite (« d est une grandeur (12 km) : une cellule calcule sans unités »), mais elle ne
+  voit pas une unité tapée.
+- **Propre à la grille, inchangé** : sa lecture (`1e-7` → 0,0000001, que le registre lit
+  e − 7 ; `PI()`), ses fonctions (`SI`, `NB.SI`, plages, `ARRONDI`, `ALEA`, `SOMME`,
+  `MOYENNE`…), ses refus de case (vide, mot, cycle), le budget (case trop chère → ses
+  dépendantes en ≈), l'écriture `60°`.
+- **Temps** : 0,1 à 3 ms par formule de chaque côté (27 ms grille, 19 ms registre pour les 60).
+
+### Comportements proposés
+
+- **C10c-N1** Une formule calcule par le registre, une fois cases, plages, appels et objets
+  remplacés : `=sin(30°)` → `0,5`, valeur exacte 1/2 ; `=tan(45°)` → `1` ; `=sin(45°)` →
+  `≈ 0,7071`, valeur exacte √2/2.
+- **C10c-N2** `=u(3)` → `15` exact (termes exacts du registre, V159) ; `=(1+sqrt(5))/2` → valeur
+  exacte (1 + √5)/2 sous la barre.
+- **C10c-N3** La grille garde sa lecture, ses fonctions de tableur, ses refus de case, son budget
+  et son affichage (décimal fini écrit en décimal : `=2/4` → `0,5`, Q-P3 (a)).
+- **C10c-L1** Une case citée qui vaut une écriture exacte (`=sqrt(8)` en A1, `=A1^2` en A2) :
+  A2 = 8 exact, comme aujourd'hui.
+- **C10c-E1** Refus du registre → la case est en erreur avec sa phrase (`=ln(0)` → « Le
+  logarithme n'est défini que pour un nombre strictement positif. »).
+- **Mesure** : `computeGrid` sur une grille de 300 formules, avant / après.
+
+### Questions
+
+- **Q-C10c-1 — Comment la grille pose sa question.** Une formule de la grille n'est pas une
+  ligne de Calcul : elle cite des cases (`A1`), écrit `1e-7`, `MOYENNE(A1:A5)`. (a) La grille
+  lit sa formule comme aujourd'hui, remplace les cases par leurs valeurs, puis donne le calcul
+  (déjà lu) au registre, qui le calcule par **la même fonction** que la ligne tapée dans Calcul.
+  (b) Comme la vue Graphe : la grille réécrit sa formule en ligne de Calcul et la tape (il faut
+  réécrire en texte la valeur exacte de chaque case citée, `2√2`, puis la relire). Reco (a).
+- **Q-C10c-2 — `=ln(0)`, `=sqrt(-1)`, `=arcsin(2)`** (V192, lot `mathast-refus-valeurs`) : la
+  grille refuse, le registre recopie. Exemple : `ln(0)` tapé dans Calcul répond aujourd'hui
+  « ln(0) ». (a) C10c apprend ces refus au registre, avec les phrases de la grille : Calcul
+  refusera aussi `ln(0)` ; V192 sort de son lot. (b) La grille garde son refus à part, V192
+  reste au lot. Reco (a) : sinon les deux outils répondent différemment à la même question.
+- **Q-C10c-3 — `=5 km + 300 m`** (V196). La grille calcule sans unités (règle déjà écrite).
+  (a) Garder la règle, avec la bonne phrase : « Une cellule calcule sans unités : écris
+  5,3 (km) dans le titre de la colonne. » au lieu de « k n'est pas défini ». (b) La case
+  accepte les grandeurs et montre `5,3 km`. Reco (a).
+- **Q-C10c-4 — Un très grand nombre** (`=2^100`). La case montre
+  `≈ 1,2676506002282294e+30`. (a) La case prend l'écriture approchée du registre, la même que
+  Calcul : `≈ 1,2677 × 10^30`, l'entier exact sous la barre. (b) Garder. Reco (a).
+- **Q-C10c-5 — Découpage.** (a) Une seule PR (le calcul, V192, la phrase des unités, l'écriture
+  des grands nombres). (b) Deux : le calcul d'abord, V192 et les phrases ensuite. Reco (a).
+
+### Réponses de David (2026-12-04, « je valide ») — NE PAS reposer
+
+Q-C10c-1 (a) la grille lit sa formule, remplace les cases, puis le registre calcule par la même
+fonction que la ligne de Calcul ; Q-C10c-2 (a) le registre apprend les refus de V192 avec les
+phrases de la grille (V192 sort du lot `mathast-refus-valeurs`) ; Q-C10c-3 (a) une cellule
+calcule sans unités, la phrase juste ; Q-C10c-4 (a) un grand nombre écrit comme Calcul
+(`≈ 1,2677 × 10^30`) ; Q-C10c-5 (a) une seule PR.
+
+### PR C10c — fait (2026-12-04)
+
+- **Registre** : `WebReplEngine.calculateRead(ast, context)` — un calcul déjà lu, par la même
+  fonction que la ligne tapée (`calculation`, extraite d'`executeExpression` : appels du contexte,
+  termes de suite, valeur). V192 : `cli/core/value-refusal.ts` (`valueRefusalOf`) refuse
+  `ln(0)`, `log(0)`, `sqrt(-1)`, `(-8)^(1/2)`, `arcsin(2)`, `arccos(-3)`, `tan(π/2)` d'une phrase,
+  quand le calcul décimal le dit et qu'aucune valeur approchée n'existe ; les nombres complexes
+  (`2i`, `(1+i)^2`) restent des calculs.
+- **Grille** (`formula.ts`) : cases, plages, fonctions du tableur, objets remplacés, puis
+  `registry.calculateRead` (`registryValue`) ; le moteur seul (`engineValue`) pour une case déjà
+  approchée, un angle (`=60°`) et une écriture exacte trop longue gardée. Écriture `≈` du registre
+  (`approximateText` : `≈ 1,2677 × 10^30`, `1 × 10^20` sans ≈) ; un décimal fini reste celui de la
+  grille (`=1/1024`). Unité tapée (`typedUnitMessage`, V196). Phrases des refus communes.
+- **Changé sans demande, à dire à David** : `arcsin(2)` dit « arcsin n’est défini que pour un
+  nombre entre -1 et 1. » (la grille disait « Je n’ai pas su calculer cette formule. ») ;
+  la valeur approchée garde ses 4 décimales (`(1+sqrt(5))/2` : `≈ 1,6180`, avant `≈ 1,618`) ;
+  la phrase des unités ne recopie pas la valeur (« écris le nombre seul, et l’unité (km) dans le
+  titre de la colonne »).
+- **Vus, non touchés** : `ln(i)` répond `0` au registre (faux, i n'est pas réel) ; `0^(-1)` est
+  écrit `1/0` par Calcul avant son refus.
+- **Mesure** (300 formules, 10 genres × 30 lignes, `computeGrid` sans état précédent, médiane de
+  7 passes, alterné avec `origin/main` sous la même charge) : ≈ 25-30 ms avant, ≈ 43 ms après
+  (× 1,5 à 1,7) ; le surcoût vient des écritures exactes (`(1+√5)/2·A`, `ln(A)`), que le registre
+  calcule désormais. Moins de 0,2 ms par formule ; la grille ne refait que les cases touchées.
+- **Revue `code-reviewer` Opus** — corrigé : rang d'une suite récurrente pris dans une case
+  (`=u(D1)`, `=u(D1+1)` refusés : bloquant, `withRanks`) ; raison anglaise du moteur dans la case
+  (`=100000!` → « Le résultat est trop grand pour être calculé. ») ; écriture exacte trop longue
+  recalculée par la grille (`=(1+1/10000)^10000`, 5 s) → la valeur approchée du registre
+  (`≈ 2,7181`) ; `=1000!`, `=2^3000` → « Le résultat est trop grand pour être calculé par la
+  grille (≈ 4,0239 × 10^2567). » ; V192 ne refuse plus un résultat qui garde un `i`
+  (`sqrt(-1)*i`, `sqrt(-1)+i` : calculs de complexes dans Calcul, comme `2i+sqrt(-1)`) ; `=D1 km`
+  → la phrase des unités ; `=D1+1` avec D1 = `=60°` refusé (angle + nombre), testé. Écarts
+  inscrits : V213 (fonction d'un complexe qui perd sa partie imaginaire, `exp(i)` → e, preuve
+  dans `tests/ecarts/mathast.test.ts`), V214 (refus manqué après simplification, `=0*ln(0)` → 0).
+- **Session** : ~5 h perdues le 2026-12-04 (18 h 30 → 23 h 35) sur une demande d'autorisation
+  (`rm` + `git worktree remove --force` pour ranger la mesure), David à distance.

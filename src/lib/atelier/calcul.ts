@@ -153,7 +153,7 @@ import {
 	type FigureDesk
 } from '#lib/object-memory/figure-line.ts';
 import { VALUE_FORBIDDEN, typedValueLatex } from '#lib/mathAST/cli/commands/eval.command.ts';
-import { isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
+import { hasUnitDescendant, isBoolean, isNumber, isOpposite, isUnit } from '#lib/mathAST/guards.ts';
 import { deriveSteps } from './derive-steps';
 import { variationsRendering } from './variations-steps';
 import { simplifySteps } from './simplify-steps';
@@ -518,6 +518,11 @@ function isSemicolonList(input: string): boolean {
 		read.line.parameter === undefined &&
 		read.line.body.includes(';')
 	);
+}
+
+/** `u = 3` quand u est une suite récurrente : rien ne change (V177, David, 2026-12-04). */
+function recurrenceKeptMessage(name: string): string {
+	return `${name} est une suite : pour changer sa relation, écris ${name}(n+1) = … ; son premier terme se règle sur sa carte.`;
 }
 
 function kindKeptRefusal(name: string, kind: ObjectKind): CalcResult {
@@ -1290,6 +1295,20 @@ function runEngineCommand(
 	if (SIMULATIONS[known.name] === undefined) {
 		const bare = bareFunctionRefusal(typedArgument);
 		if (bare !== null) return { kind: 'refus', message: bare };
+		// V184 : `.simplifier 90° + 1` répondait `90° + 1`, la ligne le refuse. Un
+		// argument lu en entier (sans mot-clé), avec une unité et sans lettre, jugé sur
+		// ses unités comme une ligne (`naturalReadingRefusal`) : `cos(20°)x` se calcule
+		// Pas dans une commande d'ÉCRITURE (`.latex 90° + 1`) : elle montre ce qui est tapé
+		const argumentAst = WRITING_COMMANDS.has(known.name)
+			? null
+			: astOf(typedArgument, 'text', session.atelier.functionNames);
+		const units =
+			argumentAst === null ||
+			!hasUnitDescendant(argumentAst) ||
+			variablesOf(argumentAst, session.atelier.functionNames).size > 0
+				? null
+				: quantityProblem(argumentAst);
+		if (units !== null) return { kind: 'refus', message: units };
 	}
 	// V58 : `.dériver f` avec f en erreur répondait `d/dx(f) = 0`. Les
 	// simulations lisent des noms de listes, pas des objets à calculer
@@ -1702,6 +1721,17 @@ function runEngineCommand(
 				...(guarded?.alternative !== undefined && { alternative: guarded.alternative })
 			};
 		}
+	}
+
+	// `.tangente` (PR C10b-3) : la réponse du registre en LaTeX — `y = -2 x`,
+	// `y \approx x - 2` (pente mesurée), `x = 0` (tangente verticale)
+	// `.asymptotes` (PR C10b-4) : de même, une phrase par asymptote
+	if (
+		(name === 'tangent' || name === 'asymptotes') &&
+		result.success &&
+		result.answer !== undefined
+	) {
+		return { kind: 'commande', input, output: rendered.text, latex: result.answer, ...noted };
 	}
 
 	// ⚠️ `.variations` rendait le bloc d'un terminal (`{-2}/{(2x-1)^2}`, `-inf`,
@@ -2636,15 +2666,41 @@ function convertNaturally(
 	return converted.kind === 'commande' ? { ...converted, input } : converted;
 }
 
+/**
+ * `3 parmi 10`, `3\text{ parmi }10` (MathLive) : k parmi n, deux entiers SEULS — ni
+ * après un indice, un exposant ou une lettre (`x_3`, `2^3`), ni suivis d'un exposant,
+ * d'une factorielle, d'une lettre, d'une parenthèse ou d'un groupe de chiffres
+ * (`10^2`, `2n`, `1 000`), revue de V185.
+ */
+const CHOOSE_WRITTEN =
+	/(?<![\w^_.,{])(\d+)\s*(?:\\text\{\s*parmi\s*\}|\bparmi\b)\s*(\d+)(?![\d^!(A-Za-z_.,]|\s\d)/g;
+
+/** Le mot « parmi » laissé par `withChooseWritten` : une écriture qu'il ne lit pas. */
+const CHOOSE_LEFT = /\bparmi\b/;
+
+/** Le refus d'un « k parmi n » que l'atelier ne lit pas (`2 parmi 2n`, `3 parmi 10^2`). */
+const CHOOSE_REFUSED = 'Écris « k parmi n » avec deux entiers, par exemple 3 parmi 10.';
+
+/**
+ * `3 parmi 10` écrit `binom(10 ; 3)`, la seule écriture que lisent les parseurs :
+ * « k parmi n » est celle du cours (V185, David, 2026-12-04).
+ */
+function withChooseWritten(text: string): string {
+	return text.replace(CHOOSE_WRITTEN, (_, k: string, n: string) => `binom(${n} ; ${k})`);
+}
+
 function computeInput(session: CalcSession, text: string, provenance: Provenance): CalcResult {
 	// `f^-1`, `f^(-1)`, `f⁻¹` d'une fonction de l'atelier : écrits `f^{-1}`, la
 	// réciproque que lisent les parseurs (décision (1) de David, 2026-10-13)
 	// `ln\left(x\right)` de MathLive : ln de x, pas l·n·(x) (`withLatexFunctionNames`)
 	const written = reciprocalsWrittenIn(
-		withLatexFunctionNames(text.trim()),
+		withChooseWritten(withLatexFunctionNames(text.trim())),
 		calculationContextOf(session.atelier.memory)
 	);
 	if (written === '') return { kind: 'vide' };
+	if (!written.startsWith('.') && CHOOSE_LEFT.test(written)) {
+		return { kind: 'refus', message: CHOOSE_REFUSED };
+	}
 	// `cos(60°)`, `\cos(60^{\circ})` : l'unité degré, avant toute lecture (`degrees.ts`).
 	// Une commande le fait sur son argument de calcul (`runCommand`) : les
 	// commandes de données lisent des modalités
@@ -2792,6 +2848,10 @@ function computeInput(session: CalcSession, text: string, provenance: Provenance
 			// Un point, une courbe gardent leur type (V62) : `A = 5` ne les change pas
 			if (existingObject?.kind === 'point' || existingObject?.kind === 'curve') {
 				return kindKeptRefusal(name, existingObject.kind);
+			}
+			// `u = 3` sur une récurrence : une faute de frappe effaçait sa relation (V177)
+			if (existingObject?.kind === 'sequence' && existingObject.mode === 'recurrence') {
+				return { kind: 'refus', message: recurrenceKeptMessage(name) };
 			}
 		}
 		// `f(x) = x^2 sur [0;+∞[` : l'ensemble est lu à part par la lecture commune
@@ -3301,8 +3361,14 @@ function computeAction(
 		}
 	}
 
-	// Le même rendu que `.variations` tapé : dérivée, détail, tableau
-	if (actionId === 'variations') {
+	// Le même rendu que `.variations` tapé : dérivée, détail, tableau. Réponse
+	// en extremums APPROCHÉS (PR C10b-3, R1) : celle du registre, jamais le
+	// tableau, qui serait faux (sin(x²)) ou absent (|x − 2|)
+	if (actionId === 'variations' && result.success && result.approached === true) {
+		return { ok: true, output: rendered.text, latex: result.answer ?? rendered.latex };
+	}
+	// Le tableau seulement quand le registre a répondu, comme la commande tapée
+	if (actionId === 'variations' && result.success) {
 		const rendering = variationsRendering(expression, latexName(name), letter, within);
 		if (rendering !== null) {
 			return {

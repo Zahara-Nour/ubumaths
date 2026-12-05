@@ -49,7 +49,10 @@
 								class="flex min-h-32 items-center justify-center overflow-x-auto"
 								data-block-render
 							>
-								<MarkdownRenderer content={source} />
+								<!-- min-w-0 : sans lui, le rendu garde la largeur du dessin et déborde des deux côtés (E94, comme la page d'aide) -->
+								<div class="min-w-0">
+									<MarkdownRenderer content={source} />
+								</div>
 							</div>
 							<details class="rounded-md border bg-muted/50">
 								<summary class="cursor-pointer px-3 py-2 text-sm font-medium text-muted-foreground">

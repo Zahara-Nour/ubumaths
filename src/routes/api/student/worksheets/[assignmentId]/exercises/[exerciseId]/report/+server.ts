@@ -39,6 +39,7 @@
  *   a notification for the worksheet owner (teacher)
  */
 
+import { fetchStudentAssignmentView } from '#lib/server/worksheets/student-assignment-view.ts';
 import { WORKSHEET_LINE_VERSION, withLineVersion } from '#lib/server/exercise-versions.ts';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -118,7 +119,6 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 				`
 				id,
 				worksheet_id,
-				worksheet_version_id,
 				guidance_level,
 				individualized,
 				worksheets!inner (
@@ -142,14 +142,20 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 			created_by: string;
 		};
 
+		const view = await fetchStudentAssignmentView(locals.supabase, assignmentId);
+		if (!view) {
+			throw error(404, 'Devoir non trouve');
+		}
+
 		// Step 3: Find the worksheet_exercise by exercise_id within this worksheet
 		const { data: worksheetLine, error: weError } = await locals.supabase
 			.from('worksheet_exercises')
 			.select(
 				`id, line_id, position, variation_index, exercise:exercises (id, title), ${WORKSHEET_LINE_VERSION}`
 			)
-			// La ligne de la version que désigne l'affectation (ADR 0050)
-			.eq('worksheet_version_id', assignment.worksheet_version_id)
+			// La ligne de la version que l'élève lit (ADR 0050, Q30 : un ancien membre garde celle
+			// du jour de son départ)
+			.eq('worksheet_version_id', view.worksheet_version_id)
 			.eq('exercise_id', exerciseId)
 			.single();
 
@@ -228,7 +234,12 @@ export const POST: RequestHandler = async ({ locals, params, request }) => {
 
 		// Step 7: le numéro de l'exercice dans LA COPIE de cet élève (D6) ;
 		// inconnu → null, jamais la position brute
-		const numbering = await fetchCopyNumbering(locals.supabase, worksheet.id, [assignmentId]);
+		const numbering = await fetchCopyNumbering(
+			locals.supabase,
+			worksheet.id,
+			[assignmentId],
+			'student'
+		);
 
 		// Step 8: Build response
 		const reportView: StudentErrorReportView = {

@@ -145,6 +145,10 @@ const SET_COMMANDS: ReadonlySet<string> = new Set([
 /** Les commandes qui savent lire une fonction par morceaux (`context-pieces.ts`). */
 const PIECEWISE_COMMANDS: ReadonlySet<string> = new Set(['domain', 'eval', 'solve', 'tabulate']);
 
+/** Le refus de `.domaine` d'une fonction qui cite une fonction par morceaux (V180). */
+const PIECEWISE_CITED_DOMAIN =
+	'.domaine ne sait pas encore lire une fonction qui cite une fonction par morceaux.';
+
 /** Un objet qu'aucune ligne ne peut citer (en erreur, en attente d'une fonction), ou une lettre déjà posée. */
 export const OBJECT_REFUSED = 'INPUT_REFUSED' satisfies ErrorCode;
 
@@ -651,6 +655,12 @@ export function piecewiseRefusalIn(
 		if (waiting !== null) return waiting;
 		const citing = piecewiseFunctionsCitedIn(context, typed).find((cited) => !cited.itself);
 		return citing === undefined ? null : piecewiseCommandMessage(citing, label);
+	}
+	// `.domaine k` avec k(x) = g(x) + 1 : l'ensemble de k ne se lit pas encore (V180,
+	// David, 2026-12-04) ; celui de g, oui
+	if (command === 'domain') {
+		const citing = piecewiseFunctionsCitedIn(context, typed).some((cited) => !cited.itself);
+		return citing ? PIECEWISE_CITED_DOMAIN : null;
 	}
 	if (PIECEWISE_COMMANDS.has(command)) return null;
 	return piecewiseCommandRefusal(context, label, typed);

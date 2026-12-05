@@ -11,6 +11,12 @@ import { tableMock } from '#lib/server/worksheets/__tests__/table-mock.ts';
 import { assignmentCopyScope, copyDisplayNumbers } from '#lib/worksheets/worksheet-copy.ts';
 
 const TEACHER = '550e8400-e29b-41d4-a716-446655440001';
+// Fiche sans déclinaison ni exclusion : toutes les lignes, numérotées par leur rang (ADR 0050)
+vi.mock('#lib/server/worksheets/track-labels.ts', async (importOriginal) =>
+	(await import('#lib/server/worksheets/__tests__/track-labels-mock.ts')).allLinesInTrack(
+		await importOriginal()
+	)
+);
 vi.mock('#lib/server/middleware/auth.ts', () => ({
 	requireRoles: async () => ({ user: { id: TEACHER }, profile: { role: 'teacher' } })
 }));

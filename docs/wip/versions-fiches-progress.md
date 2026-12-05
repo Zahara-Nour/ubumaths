@@ -2,19 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-04, après #3645._
+_Mis à jour le 2026-12-05, après #3656._
 
-- **État** : 1a, 1b, 1c, 2a et correctifs (#3645 : F1 par `student_can_report_worksheet_line`,
-  verrou VF004/VF006) mergés et migrés en prod (contrôle : policy et 2 gardes à jour, 9
-  signalements intacts). Rien de livré (`deploy:prod` sur demande de David).
-- **Prochaine action** : 2b-1 (invisible) dans `ubumaths-wt-versions-fiches-2b1`, plan validé
-  (§ « Plan de la PR 2b ») ; puis 2b-2 éditeur.
+- **État** : 2c-1 mergée (#3656) ; migration `20261204230956` (ancien membre, Q30 / Q34) appliquée
+  en prod. Code de la 2b-2 et de la 2c-1 sur `main`, pas encore en prod (`deploy:prod` sur demande
+  de David).
+- **Prochaine action** : PR 2c-2, écran des affectations (Q31 menu « Déclinaison », Q32 badge
+  « v2 · Soutien », Q33 avertissement élève nommé déjà servi par sa classe), dans un worktree neuf.
 - **En attente de David** : rien.
-- **Pièges en cours** : rollbacks enchaînés correctifs → 2a → 1c → 1b → 1a dans les tests ;
-  `-- end;` refusé dans un rollback (écrire `-- end $$;`) ; affectation en mode `replica` : version
-  ET principale à la main ; l'élève ne lit ni déclinaison ni exclusion (numéros « 3+ » côté élève :
-  fonction SECURITY DEFINER).
-- **Worktree / branche** : aucun (retiré après #3645).
+- **Pièges en cours** : chaînes de reprise socle, éditeur, 2a : rollback de `20261204230956`
+  d'abord ; une migration modifiée après sa pose dans la pile de test → `pnpm db:test:reset` ;
+  nouvelle table → la classer dans `scripts/db-seed-riche/regles.ts` ; défaut antérieur L145 au
+  registre (exceptions de correction et ancien membre).
+- **Worktree / branche** : aucun (retiré après #3656).
 
 ## Origine
 
@@ -512,3 +512,185 @@ exclusions d'une version prête hors brouillon), Q23 (2b-1 invisible, puis 2b-2 
 existe une, menu de déclinaison dans l'onglet PDF ; liste des exercices toujours entière), Q25
 (pastille seulement avec une déclinaison nommée ; « Toutes » / « Réservé à : … », cases à cocher
 Principale comprise), Q26 (un geste qui mettrait un « + » en tête est refusé, avec message).
+
+## Journal de la 2b-1 (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-2b1`, branche `feat/versions-fiches-2b1`.
+- Migration `20261204110232_declinaisons_fiche_2b1` : **garde Q19 en base** (VF011) ; ajout et
+  retrait d'une exclusion refusés sur une version prête hors brouillon
+  (`worksheet_line_version_editable`, même règle que `isWorksheetVersionEditable`) ; les cascades
+  passent (ligne, déclinaison, fiche supprimées) ; « Nouvelle version » recopie toujours.
+- Test `tests/integration/versions-fiche-declinaisons-2b1.test.ts` (6) ; preuve rouge sans la
+  migration (rollback joué dans la pile de test) : les 2 tests VF011 rouges, puis verts une fois
+  rejouée. Décors des tests 2a et correctifs : exclusions écrites au brouillon, puis publication ;
+  tests 2a qui changent des exclusions : fiche repassée au brouillon. Rollback de la 2b-1 en tête
+  des chaînes 1a, 1b, 2a, rejouée en dernier.
+
+- **Q27** (posée le 2026-12-04) : un « + » se compte-t-il dans la fiche entière ou dans chaque
+  déclinaison ? Exemple : 3 (principale), A (Autonomes seuls), B (Soutien seuls). Fiche entière :
+  A = 3+, B = 3++ partout (Soutien voit 1, 2, 3, 3++). Par déclinaison : A = 3+ chez les
+  Autonomes, B = 3+ chez Soutien (deux « 3+ » différents). Reco : fiche entière.
+- **Q27 tranchée** (David, 2026-12-04) : **dans chaque déclinaison** (reco écartée). A = 3+ chez
+  les Autonomes, B = 3+ chez Soutien ; un « + » suit le dernier exercice principal qui le précède
+  dans la fiche (présent ou non dans la déclinaison), et se compte parmi les exercices en plus de
+  CETTE déclinaison.
+- Numérotation : `worksheet_track_line_labels` (SQL, ordre de `groupExercisesForDisplay`, test qui
+  compare) ; `student_worksheet_line_labels` (DEFINER, garde `student_reaches_worksheet_assignment`).
+  TS : `track-labels.ts` (`keepTrackLines`, `withTrackLabels`), `display_label` sur les lignes ;
+  copie mélangée sans numéro (Q18). Routes filtrées : API élève, aperçu, corrigé, progression,
+  corrections visibles, signalements (`exercise_position` devient texte, `null` = inconnu),
+  `exercise-number` (principale), lien élève vers un exercice (affectation dont la copie contient
+  la ligne). Simulacre `track-labels-mock.ts` pour les tests de routes ; `declinaison.test.ts`
+  (vraie exclusion, vrai « 1+ », rouge sans le champ du schéma).
+- Revues : `security-auditor` aucun bloquant ; `code-reviewer` prêt. Corrigés : borne Zod des
+  numéros (« 3+++… » long), cas élève (affectation terminée, pas encore ouverte), repli sur le
+  numéro d'avant pour une ligne sortie de la déclinaison, test de route réel, lien élève.
+- **Q28** (soulevée par l'audit, 2026-12-04) : une fiche publiée repassée au brouillon rend les
+  exclusions de sa version prête modifiables (Q19 dit « hors brouillon ») ; ses élèves verraient la
+  copie changer. Garder (règle Q19 telle quelle) ou figer dès qu'une affectation existe ?
+- **Mergée** (#3647, 2026-12-04) ; un test d'intégration des signalements attendait un nombre
+  (corrigé) ; `db:migrate` joué (seule migration en attente).
+
+## Composition d'une version prête figée en base (2026-12-04)
+
+- Défauts restants après la 2b-1 (revues) et recos validées par David (« je valide ») : point 1
+  (lignes d'une version prête non figées en base) en petite PR ; point 2 (test du lien élève) au
+  début de la 2b-2 ; point 3 (ancien membre) à la prochaine migration ; point 4 (lectures des
+  signalements) à mesurer. **Q28 tranchée** : on garde la règle (brouillon = modifiable).
+- Question d'accès validée : personne ne gagne d'accès ; l'auteur perd l'ajout, le retrait et le
+  déplacement directs d'un exercice d'une version prête hors brouillon.
+- Relevé avant d'écrire : D1/A5 (coquilles sur place) tenues aujourd'hui par le brouillon seul (les
+  routes refusent toute modification d'une version prête hors brouillon) ; le passage d'un exercice
+  à une autre de ses versions (ADR 0044) est permis sur une fiche publiée → laissé permis ; points
+  et consigne laissés permis en base.
+- Migration `20261204133101` (VF012) ; test (10) : reprise (rollback puis rejeu), refus
+  ajout/retrait/déplacement/section supprimée, coquilles et version d'exercice permises, v2 en
+  préparation et brouillon permis, cascades (fiche, version prête inutilisée, exercice supprimé).
+  Le test a trouvé deux trous de la première écriture : suppression d'une fiche (lignes avant
+  versions) et d'un exercice (cascade) refusées.
+- Revues (code Opus + sécurité Opus), sans bloquant ; corrigé : remplacer l'exercice d'une ligne
+  (`exercise_id`) refusé comme retrait + ajout ; verrou `for no key update` sur la fiche (comme
+  VF011) ; cascade « exercice supprimé » jouée par l'auteur connecté. Non retenus : suppression
+  d'un exercice cité par une version distribuée (défaut d'avant, chantier à part si David le
+  veut) ; garde d'appelant avant la détection de cascade (aucun chemin réel).
+- Première suite complète : 59 rouges, la garde refusait aussi les écritures sans rôle connecté
+  (décors, et surtout `scripts/create-*.ts` / `update-*.ts` par le rôle service sur des fiches
+  publiées) → garde limitée à `anon`/`authenticated`, conforme à la question d'accès (« l'auteur
+  perd… »), cas de test ajouté. Reprise du socle : rollback de `20261204133101` ajouté en tête.
+- Suite complète : 9180 verts ; 14 rouges (4 fichiers hors chantier) dus aux données laissées par
+  les suites interrompues → verts après `db:test:reset` (57/57). Test de la garde : 12 cas.
+- **Mergée** (#3650, 2026-12-04), `db:migrate` joué (seule migration en attente). Défaut d'avant
+  laissé hors PR : L144 au registre.
+
+## Journal de la 2b-2 (2026-12-04)
+
+- Worktree `ubumaths-wt-versions-fiches-declinaisons`, branche `feat/versions-fiches-declinaisons`.
+- Point 2 des défauts de la 2b-1 : test du lien élève
+  (`dashboard/student/worksheets/exercice/[id]/__tests__/page.server.test.ts`, 4) : la distribution
+  dont la copie ne contient pas la ligne est sautée, la plus récente gagne, aucune → 404, la base est
+  interrogée pour la ligne visée. Preuve rouge : sans le contrôle de la copie, 3 rouges.
+- Relevé : la base de la 2a suffit à l'éditeur (l'auteur crée, renomme, supprime une déclinaison et
+  pose ses exclusions sous la RLS ; VF008 à VF011 tiennent les refus). Seul trou : Q26 (« + » en
+  tête) n'est tenu nulle part ; un « + » en tête s'écrit « + » (préfixe vide) dans
+  `worksheet_track_line_labels`. Gestes qui le produisent : retirer le 1er exercice de la principale,
+  monter un exercice réservé en tête, déplacer une section, supprimer le 1er exercice.
+- **Q29** (posée le 2026-12-04) : où tenir Q26 ? Reco : garde en base (déclencheur différé, refus
+  VF013, un seul message pour tous les gestes ; les réordonnancements passent déjà par une fonction,
+  donc une seule transaction). Question d'accès : personne ne gagne de lecture ; l'auteur perd le
+  droit de faire commencer une fiche par un exercice absent de la principale. Autre voie : contrôle
+  dans chaque route (4 ou 5 routes, sans migration). Si migration : le « point 3 (ancien membre) »
+  validé pour la prochaine migration doit y entrer, mais son correctif n'est pas écrit dans le
+  journal → à redemander.
+- **Q29 tranchée** (David, 2026-12-04, « je te suis ») : garde en base (VF013). Point 3 (ancien
+  membre) : sans réponse, **non tranché**, laissé de côté (rien ne change pour lui).
+- Migration `20261204155155_declinaisons_fiche_tete` (VF013) : déclencheurs différés (fin de
+  transaction) sur exclusion ajoutée, ligne ajoutée / déplacée / supprimée, section déplacée /
+  supprimée ; filtre `anon`/`authenticated` dans le `WHEN` de chaque déclencheur. Piège trouvé par
+  `versions-exercices.test.ts` : sans ce `WHEN`, un événement différé en attente faisait échouer
+  une migration qui écrit une ligne puis modifie la table (« pending trigger events »). Test
+  `versions-fiche-declinaisons-tete.test.ts` (14) ; preuve rouge (rollback joué dans la pile de
+  test) : les 6 gestes refusés passent sans la migration. Chaînes de reprise 2a, 1b, socle : son
+  rollback en premier, rejouée en dernier.
+- Routes : `api/worksheets/[id]/tracks` (GET, POST), `tracks/[trackId]` (PATCH, DELETE),
+  `exercises/[exerciseId]/tracks` (PUT) ; module `server/worksheets/worksheet-tracks.ts` (refus
+  lisibles) ; VF013 → 409 dans les réordonnancements, la modification et la suppression d'un
+  exercice ou d'une section. Supprimer une section sort ses exercices un par un, du dernier au
+  premier (la tête de la section reste en place jusqu'au bout : jamais de « + » en tête en cours
+  de route ; test par la route, preuve rouge avec l'ancien ordre). Test
+  `versions-fiche-declinaisons-editeur.test.ts` (12, auteur connecté).
+- Écran : carte « Déclinaisons » (`WorksheetTracksCard`), pastille et cases (`LineTracksControl`),
+  numéros de la base dans la liste (`editorLineLabel` : la principale, sinon la première
+  déclinaison qui contient l'exercice — choix de Claude, non posé à David), menu « Déclinaison à
+  imprimer » de l'onglet PDF (Principale par défaut). Module pur `worksheets/worksheet-tracks.ts`
+  (7 tests). Vu à l'écran (`pnpm voir --compte prof`, fiche d'essai locale) : carte, numéros
+  1, 2, 2+, 3, pastilles. Gestes joués par `e2e/verifs/declinaisons-fiche.spec.ts` (vert, Chrome) :
+  ajouter une déclinaison, réserver un exercice par ses cases (« 2+ »), refus du « + » en tête avec
+  son message, menu « Déclinaison à imprimer ».
+- Revues (2026-12-04) : sécurité sans bloquant. Corrigé : garde d'appelant prof/admin dans
+  `worksheet_head_guard` + déclaration au garde-fou (d) ; cascade d'un exercice supprimé non
+  refusée (test) ; routes des déclinaisons refusent une fiche archivée (409) ; plafond de 20
+  déclinaisons à la création ; doublons refusés ; numéros relus après glisser-déposer et
+  suppression ; suppression de section du dernier au premier. Accepté et commenté : cases d'une
+  pastille perdues si la ligne disparaît menu ouvert. Non fait : fusion `withTrackLabels` /
+  `linesOfTrack` (essayée, cassait `copy-numbering`, gardée à part). Piège : PL/pgSQL n'évalue
+  pas un `and` dans l'ordre (`v_row.exercise_id` inconnu sur une exclusion).
+- **Validé par David** (2026-12-04, « je valide ») : numéro d'un exercice réservé dans la liste de
+  l'éditeur = celui de la 1re déclinaison qui le contient (A, B réservé, C → 1, 1+, 2).
+- **Point 3 validé par David** (2026-12-04, « je valide ») : un ancien membre d'une classe ne lit
+  que la version de sa propre copie, jamais celle où l'affectation est passée ensuite (Léa, partie
+  de la 2de 3, garde la v1). Migration en tête de la 2c ; question d'accès en miroir à poser
+  (« qui ne pourra plus lire ce qu'il lisait ? » : l'ancien membre, la nouvelle version).
+
+## Plan de la PR 2c — affectations (2026-12-04, questions posées à David)
+
+- Worktree `ubumaths-wt-versions-fiches-affectations`, branche `feat/versions-fiches-affectations`.
+- Relevé : une affectation porte déjà `worksheet_track_id` (principale par défaut, 2a) ; le
+  formulaire a le menu de version et sa confirmation (1c) ; la liste a le badge « v1 » et « Passer à
+  la v2 ». Un ancien membre lit l'affectation par `had_class_access_to_assignment` (borné par
+  `left_at`) et donc la version et la déclinaison **actuelles** de l'affectation. Aucune trace
+  n'existe de la version qu'avait l'affectation à une date donnée (la copie `worksheet_instances`
+  est par fiche, pas par version) : le point 3 demande d'en garder une.
+- Étapes : (1) migration point 3 ; (2) API : POST et PATCH acceptent `worksheet_track_id` (même
+  fiche, sinon 400), GET rend la déclinaison ; (3) écran : menu « Déclinaison », confirmation,
+  badge dans la liste.
+- Questions Q30 à Q33 : voir le message à David du 2026-12-04.
+
+**Validé par David le 2026-12-04 (« je valide »)** : Q30 (historique des versions et déclinaisons
+d'une affectation ; l'ancien membre relit celles du jour de son départ, la première si la date est
+inconnue ; il perd la lecture de la nouvelle version ou déclinaison, ne gagne que celle de son
+départ), Q31 (menu « Déclinaison » sous la version, dès une déclinaison nommée, Principale par
+défaut ; une seule confirmation au changement), Q32 (badge « v2 · Soutien », rien pour la
+Principale), Q33 (avertissement dans le formulaire pour un élève nommé qui reçoit déjà la fiche par
+sa classe ; aucune règle nouvelle).
+
+## Journal de la 2c-1 (2026-12-04)
+
+- Découpage (annoncé à David) : **2c-1** invisible (point 3 / Q30 en base et routes élève) puis
+  **2c-2** écran (Q31 à Q33).
+- Migration `20261204230956_versions_fiche_ancien_membre` : `worksheet_assignment_history`
+  (déclencheur, `clock_timestamp`, `'-infinity'` à la création et à la reprise, aucune policy),
+  `student_former_departures` (conditions de `had_class_access_to_assignment`, qui devient
+  « il y en a une »), `student_assignment_view` / `student_assignment_views` ; prédicats élève
+  réécrits (version, ligne, section, signalement, numéros). Routes élève (copie, liste, signalement,
+  lien vers un exercice) et numérotation élève (`display-number.ts`) lisent la vue, jamais la colonne.
+- Test `tests/integration/versions-fiche-ancien-membre.test.ts` (22). Preuve rouge : rollback joué
+  dans la pile de test, 8 rouges et 8 sautés (décor), et dans le test de reprise Léa lit la v2 sans
+  la migration. Suites liées : 46 fichiers, 1 114 tests verts ; garde DEFINER verte.
+- Revues. Sécurité : aucun bloquant ; corrigé : après suppression de la version ou de la déclinaison
+  du départ, l'ancien membre relisait une version d'après son départ → plus aucune vue (test rouge
+  avec l'ancien tri) ; `clock_timestamp`. Code : corrigé, numéros des signalements d'un ancien
+  membre (`fetchCopyNumbering` élève sur sa vue, test) ; tests ajoutés (trois versions, deux départs,
+  ancien membre et nommé). Hors PR : **L145** (antérieur) un ancien membre ne lit aucune exception
+  « correction visible ». À trancher : **Q34**.
+- **Q34** (posée le 2026-12-04) : un élève resté inscrit dans une classe que l'admin **ferme** est
+  traité en ancien membre ; sa date de départ est inconnue, donc il relirait la **première** version.
+  Exemple : la 2de 3 passe en v2 en mars, la classe est fermée en juin : toute la classe relirait la
+  v1, sans ses réponses de la v2. Avant la 2c-1, elle relisait la v2. Reco : classe fermée et élève
+  pas parti → la version et la déclinaison **actuelles** ; « première version » réservée aux
+  adhésions archivées sans date.
+- **Q34 tranchée** (David, 2026-12-04, « je te suis ») : classe fermée, élève resté inscrit → la
+  version et la déclinaison actuelles (`student_former_departures.departed`, rang 1 de la vue).
+- **Mergée** (#3656, 2026-12-04) après deux correctifs de CI (table à classer dans le seed ; migration
+  réhorodatée `20261204230956`, une migration de la messagerie l'ayant dépassée). `db:migrate` le
+  2026-12-05 (seule migration en attente) ; contrôle en lecture : 12 affectations, 12 lignes
+  d'historique, déclencheur et 3 fonctions présents.

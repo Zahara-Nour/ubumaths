@@ -66,6 +66,13 @@ interface Exo {
 const MIGRATION = 'supabase/migrations/20261204063208_declinaisons_fiche_socle.sql';
 /** Les correctifs d'avant la 2b, après la 2a : leur rollback tout en premier, rejoués en dernier */
 const MIGRATION_CORRECTIFS = 'supabase/migrations/20261204101645_versions_fiche_correctifs.sql';
+/** La 2b-1 (exclusions figées), après les correctifs : son rollback avant le leur, rejouée en dernier */
+const MIGRATION_2B1 = 'supabase/migrations/20261204110232_declinaisons_fiche_2b1.sql';
+/** Pas de « + » en tête (VF013), après la 2b-1 : son rollback tout en premier, rejouée en dernier */
+const MIGRATION_TETE = 'supabase/migrations/20261204155155_declinaisons_fiche_tete.sql';
+/** L'ancien membre garde sa version (Q30), après VF013 : son rollback tout en premier, rejouée en dernier */
+const MIGRATION_ANCIEN_MEMBRE =
+	'supabase/migrations/20261204230956_versions_fiche_ancien_membre.sql';
 
 const SUPABASE_URL = process.env.SUPABASE_TEST_URL || 'http://localhost:54321';
 const ANON_KEY =
@@ -146,7 +153,7 @@ async function nouvelExercice(suffixe: string): Promise<Exo> {
 async function nouvelleFiche(): Promise<Fiche> {
 	const fiche = await un<{ id: string }>(
 		`insert into public.worksheets (title, type, status, created_by)
-		 values ($1, 'worksheet', 'published', $2) returning id`,
+		 values ($1, 'worksheet', 'draft', $2) returning id`,
 		[RUN, profId]
 	);
 	const v1 = await un<{ id: string }>(
@@ -191,6 +198,9 @@ async function nouvelleFiche(): Promise<Fiche> {
 		);
 	await exclure(ligneB, principale.id);
 	await exclure(ligneC, autonomes.id);
+	// Exclusions écrites au brouillon, puis la fiche est publiée : une version prête d'une fiche
+	// publiée ne change plus de composition (VF011, 2b-1)
+	await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 
 	const affectation = await un<{ id: string }>(
 		`insert into public.worksheet_assignments (worksheet_id, created_by, status)
@@ -231,6 +241,11 @@ async function sectionsLues(client: SupabaseClient, ficheId: string): Promise<st
 		.eq('worksheet_id', ficheId);
 	expect(error).toBeNull();
 	return (data ?? []).map((s) => s.id as string).sort();
+}
+
+/** La fiche repasse au brouillon : ses exclusions se modifient de nouveau (Q19, VF011) */
+async function brouillon(ficheId: string): Promise<void> {
+	await sql(`update public.worksheets set status = 'draft' where id = $1`, [ficheId]);
 }
 
 async function changerDeclinaison(affectation: string, trackId: string): Promise<void> {
@@ -290,6 +305,9 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 				  where not exists (select 1 from public.worksheets w where w.id = wa.worksheet_id)`
 			);
 			// Une fiche et une affectation d'avant les déclinaisons, faites après le rollback
+			await pg.query(extractRollback(MIGRATION_ANCIEN_MEMBRE));
+			await pg.query(extractRollback(MIGRATION_TETE));
+			await pg.query(extractRollback(MIGRATION_2B1));
 			await pg.query(extractRollback(MIGRATION_CORRECTIFS));
 			await pg.query(extractRollback(MIGRATION));
 			const table = await sql<{ t: string | null }>(
@@ -309,6 +327,9 @@ describe('reprise : rollback documenté, puis migration rejouée depuis son fich
 
 			await pg.query(readFileSync(MIGRATION, 'utf-8'));
 			await pg.query(readFileSync(MIGRATION_CORRECTIFS, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_2B1, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_TETE, 'utf-8'));
+			await pg.query(readFileSync(MIGRATION_ANCIEN_MEMBRE, 'utf-8'));
 			const principale = await un<{ id: string; name: string | null }>(
 				'select id, name from public.worksheet_tracks where worksheet_id = $1 and is_main',
 				[fiche.id]
@@ -427,6 +448,7 @@ describe('déclinaisons : la principale, les noms', () => {
 describe('exclusions : une ligne dans au moins une déclinaison', () => {
 	it('exclure une ligne de toutes les déclinaisons est refusé (B12, VF009)', async () => {
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		// B n'est déjà que dans les « Autonomes »
 		expect(
 			await essayer(
@@ -439,6 +461,7 @@ describe('exclusions : une ligne dans au moins une déclinaison', () => {
 
 	it('deux écritures en même temps ne laissent pas une ligne sans déclinaison (verrou sur la fiche)', async () => {
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		const t1 = await connectPostgresClient();
 		const t2 = await connectPostgresClient();
 		const exclure =
@@ -490,6 +513,7 @@ describe('exclusions : une ligne dans au moins une déclinaison', () => {
 
 	it('déclinaison d’une autre fiche refusée (B14)', async () => {
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		const autre = await nouvelleFiche();
 		expect(
 			await essayer(
@@ -508,6 +532,7 @@ describe('exclusions : une ligne dans au moins une déclinaison', () => {
 
 	it('supprimer une déclinaison qui laisserait une ligne sans déclinaison est refusé (VF010) ; sinon accepté', async () => {
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		// B n'est que dans les « Autonomes »
 		expect(
 			await essayer('delete from public.worksheet_tracks where id = $1', [fiche.autonomes])
@@ -528,6 +553,7 @@ describe('exclusions : une ligne dans au moins une déclinaison', () => {
 
 	it('une déclinaison utilisée par une affectation ne se supprime pas (B11)', async () => {
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		await sql(
 			'delete from public.worksheet_exercise_track_exclusions where worksheet_exercise_id = $1',
 			[fiche.ligneB]
@@ -595,6 +621,7 @@ describe('élève : les lignes de SA déclinaison, rien d’autre', () => {
 		// principale
 		const exoSeul = await nouvelExercice('seul');
 		const fiche = await nouvelleFiche();
+		await brouillon(fiche.id);
 		const ligne = await un<{ id: string }>(
 			`insert into public.worksheet_exercises (worksheet_id, section_id, exercise_id, exercise_version_id, position, points)
 			 values ($1, $2, $3, $4, 1, 1) returning id`,
@@ -605,6 +632,7 @@ describe('élève : les lignes de SA déclinaison, rien d’autre', () => {
 			 values ($1, $2)`,
 			[ligne.id, fiche.principale]
 		);
+		await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 		const lu = async () =>
 			(await eleve.rpc('student_has_exercise_access', { p_exercise_id: exoSeul.id })).data;
 		expect(await lu()).toBe(false);

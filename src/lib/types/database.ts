@@ -13708,6 +13708,53 @@ export type Database = {
 					}
 				];
 			};
+			worksheet_assignment_history: {
+				Row: {
+					assignment_id: string;
+					id: string;
+					valid_from: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				};
+				ComputedFields: never;
+				Insert: {
+					assignment_id: string;
+					id?: string;
+					valid_from?: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				};
+				Update: {
+					assignment_id?: string;
+					id?: string;
+					valid_from?: string;
+					worksheet_track_id?: string;
+					worksheet_version_id?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: 'worksheet_assignment_history_assignment_id_fkey';
+						columns: ['assignment_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_assignments';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_history_worksheet_track_id_fkey';
+						columns: ['worksheet_track_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_tracks';
+						referencedColumns: ['id'];
+					},
+					{
+						foreignKeyName: 'worksheet_assignment_history_worksheet_version_id_fkey';
+						columns: ['worksheet_version_id'];
+						isOneToOne: false;
+						referencedRelation: 'worksheet_versions';
+						referencedColumns: ['id'];
+					}
+				];
+			};
 			worksheet_assignment_students: {
 				Row: {
 					assignment_id: string;
@@ -16117,6 +16164,7 @@ export type Database = {
 					attachments: Json;
 					content: Json;
 					edited_at: string;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					is_starred: boolean;
 					message_id: string;
@@ -16429,6 +16477,7 @@ export type Database = {
 					attachment_count: number;
 					content: Json;
 					has_attachments: boolean;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					is_starred: boolean;
 					message_id: string;
@@ -16462,6 +16511,7 @@ export type Database = {
 				Returns: {
 					content: Json;
 					has_attachments: boolean;
+					in_conversation: boolean;
 					is_group_message: boolean;
 					message_id: string;
 					plain_text: string;
@@ -16664,6 +16714,10 @@ export type Database = {
 				}[];
 			};
 			mathou_decoration_slot: { Args: { p_decoration: string }; Returns: string };
+			messagerie_dans_une_conversation: {
+				Args: { p_message_id: string; p_user_id: string };
+				Returns: boolean;
+			};
 			messagerie_nom_affiche: {
 				Args: { p_firstname: string; p_full_name: string; p_lastname: string };
 				Returns: string;
@@ -17088,11 +17142,33 @@ export type Database = {
 					seed: string;
 				}[];
 			};
+			student_assignment_view: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				}[];
+			};
+			student_assignment_views: {
+				Args: { p_assignment_ids: string[] };
+				Returns: {
+					assignment_id: string;
+					worksheet_track_id: string;
+					worksheet_version_id: string;
+				}[];
+			};
 			student_can_read_evaluation: { Args: { p_evaluation_id: string }; Returns: boolean };
 			student_can_read_series: { Args: { p_series_id: string }; Returns: boolean };
 			student_can_report_worksheet_line: {
 				Args: { p_assignment_id: string; p_line_id: string };
 				Returns: boolean;
+			};
+			student_former_departures: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					departed: boolean;
+					left_at: string;
+				}[];
 			};
 			student_has_exercise_access:
 				| { Args: { p_exercise_id: string }; Returns: boolean }
@@ -17102,6 +17178,13 @@ export type Database = {
 			student_has_worksheet_section_access: { Args: { p_section_id: string }; Returns: boolean };
 			student_has_worksheet_version_access: { Args: { p_version_id: string }; Returns: boolean };
 			student_reaches_worksheet_assignment: { Args: { p_assignment_id: string }; Returns: boolean };
+			student_worksheet_line_labels: {
+				Args: { p_assignment_id: string };
+				Returns: {
+					label: string;
+					worksheet_exercise_id: string;
+				}[];
+			};
 			student_worksheet_version_total_points: { Args: { p_version_id: string }; Returns: number };
 			submit_riddle_attempt: {
 				Args: {
@@ -17313,6 +17396,16 @@ export type Database = {
 					week_best_reward: number;
 				}[];
 			};
+			worksheet_line_version_editable: { Args: { p_line_id: string }; Returns: boolean };
+			worksheet_track_line_labels: {
+				Args: { p_track_id: string; p_version_id: string };
+				Returns: {
+					label: string;
+					worksheet_exercise_id: string;
+				}[];
+			};
+			worksheet_version_editable: { Args: { p_version_id: string }; Returns: boolean };
+			worksheet_version_starts_in_main: { Args: { p_version_id: string }; Returns: boolean };
 		};
 		Enums: {
 			consent_status: 'pending' | 'granted' | 'expired';
