@@ -15,7 +15,7 @@ import type { GeoElement } from '#lib/geometry-core/types/elements.ts';
 import { isArcByAngles, isPolygon } from '#lib/geometry-core/types/elements.ts';
 import type { Figure } from '#lib/geometry-core/graph/figure.ts';
 import type { ScalarParam } from '#lib/geometry-core/types/geo-value.ts';
-import { isScalarRef } from '#lib/geometry-core/types/geo-value.ts';
+import { isInfinityParam, isScalarRef } from '#lib/geometry-core/types/geo-value.ts';
 
 const BASE = ['A = point(0, 0)', 'B = point(4, 0)'];
 
@@ -32,6 +32,7 @@ function idOf(exec: ConstructionExecutor, name: string): string {
 }
 
 function num(p: ScalarParam, fig: Figure): number {
+	if (isInfinityParam(p)) return NaN;
 	return isScalarRef(p) ? (fig.getScalarValue(p.scalarRef) ?? NaN) : geoToNumber(p);
 }
 
