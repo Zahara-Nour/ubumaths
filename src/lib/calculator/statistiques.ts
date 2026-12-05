@@ -20,7 +20,7 @@ import { calcTextOf, type CommandWord } from '#lib/atelier/natural-input.ts';
 import type { AnswerQuantity } from '#lib/mathAST/cli/web/types.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import type { StatChartNode } from '#lib/ubumark/types/stat-chart.ts';
-import { contextOf, type CalculsEngine } from './calculs';
+import { contextOf, readValue, type CalculsEngine } from './calculs';
 import { createNameMemory } from './names';
 import { significant } from './significant';
 import type { Preset } from './presets';
@@ -197,14 +197,15 @@ function cellText(latex: string, words: readonly CommandWord[]): string | null {
  */
 function unreadableCell(
 	rows: readonly StatRow[],
-	engine: CalculsEngine,
-	context: ReturnType<typeof contextOf>
+	engine: CalculsEngine
 ): { row: number; column: StatColumn } | null {
+	// Une case passe par la conduite, comme une ligne de Calculs (B2) ; sans nom
+	const memory = createNameMemory();
 	for (const [index, row] of rows.entries()) {
 		for (const column of ['value', 'count'] as const) {
 			if (isBlank(row[column])) continue;
 			const text = cellText(row[column], engine.allWords);
-			if (text !== null && !engine.registry.executeTyped(text, context).success) {
+			if (text !== null && readValue(text, engine, memory, 'rad').kind !== 'value') {
 				return { row: index, column };
 			}
 		}
@@ -341,7 +342,7 @@ export function runStatistics(rows: readonly StatRow[], settings: StatsSettings)
 	const context = contextOf(createNameMemory(), 'rad');
 	const result = engine.registry.executeTyped(built.line, context);
 	if (!result.success) {
-		const cell = unreadableCell(rows, engine, context);
+		const cell = unreadableCell(rows, engine);
 		if (cell !== null) return { kind: 'refusal', ...cell, message: NOT_A_NUMBER };
 		return {
 			kind: 'refusal',
