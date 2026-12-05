@@ -61,7 +61,10 @@ Cette zone couvre cinq choses :
 
 - Pages : `src/routes/(protected)/messages/` — `inbox/`, `sent/`, `drafts/`, `compose/`,
   `archived/`, `[id]/`, `thread/[id]/`. `+page.ts` redirige vers `/messages/inbox`. Le menu
-  vit dans `+layout.svelte` (deux listes de liens, élève et prof).
+  vit dans `+layout.svelte` (deux listes de liens, élève et prof). Il charge le compteur
+  « Messages non lus » à son arrivée (`loadUnreadCount`) : la messagerie n'est pas sous
+  `/dashboard`, dont le layout le charge aussi (`activityStore`) ; la pastille du menu sur
+  téléphone suit ce compteur (V215).
 - Store : `src/lib/stores/privateMessages.svelte.ts` (`privateMessages`). Il n'appelle que les
   routes `/api/messages/*`, jamais la base directement.
 - API : `src/routes/api/messages/` —
