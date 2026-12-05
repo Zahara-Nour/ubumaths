@@ -243,7 +243,7 @@ export function composedMessage(cited: {
 	readonly set: Domain;
 }): string {
 	const call = cited.call.replace(/-/g, '−');
-	return `${cited.name} est définie sur ${intervalText(cited.set)} : dans ${call}, ${cited.argument.replace(/-/g, '−')} doit y être, et l'atelier ne sait en tirer l'ensemble de l'inconnue que pour une expression de la forme ax + b (2x, x − 3, 2x + 1). Écris l'expression de ${call} en toutes lettres.`;
+	return `${cited.name} est définie sur ${intervalText(cited.set)} : dans ${call}, ${cited.argument.replace(/-/g, '−')} doit y être ; l'ensemble de l'inconnue ne s'en tire que pour une expression de la forme ax + b (2x, x − 3, 2x + 1). Écris l'expression de ${call} en toutes lettres.`;
 }
 
 /** La condition d'une composée, en français : « 2x doit être dans [0 ; +∞[ ». */

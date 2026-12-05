@@ -460,7 +460,7 @@ export function reciprocalOfCallerFunction(
 		// Un nom d'objet qui n'existe pas (`g`) : jamais lu comme l'expression `g`
 		const plain = target.replace(/'+$/, '');
 		return NAME_SHAPE.test(plain) && !RESERVED_NAMES.has(plain)
-			? refused(`« ${target} » n'existe pas dans l'atelier.`)
+			? refused(`« ${target} » n'existe pas.`)
 			: null;
 	}
 	const entry = reciprocals(target, on);

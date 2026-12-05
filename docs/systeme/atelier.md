@@ -119,11 +119,11 @@ Ceux du code et de l'interface :
 
 **Vue Calcul** (saisie, commandes, historique) :
 
-- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`). La conduite d'une ligne est COMMUNE à l'Atelier et à `pnpm math` (étape D, PR D1) : elle reçoit une `LineSession`, dont l'outil (`CalcHolder`, `calc-holder.ts`, un type seul) range dans sa mémoire ; l'Atelier y ajoute `screen` (lui-même : la grille et les cartes de `.tabuler`, `.relever`, `f⁻¹`), `setPlotted` et `createDerivative`. Sans `screen`, `.tabuler` et `.relever` répondent « .tabuler : seulement dans l'Atelier. » et `.réciproque f` répond sans carte. `CalcSession` = la session de l'Atelier lui-même
+- `src/lib/atelier/calcul.ts` — **Aiguillage de la saisie** (`runInput`) : définition, calcul ou commande ; actions de carte (`runAction`). La conduite d'une ligne est COMMUNE à l'Atelier et à `pnpm math` (étape D, PR D1) : elle reçoit une `LineSession`, dont l'outil (`CalcHolder`, `calc-holder.ts`, un type seul) range dans sa mémoire ; l'Atelier y ajoute `screen` (lui-même : la grille et les cartes de `.tabuler`, `.relever`, `f⁻¹`), `setPlotted` et `createDerivative`. Sans `screen` (`pnpm math`, PR D2) : les commandes de `SCREEN_COMMANDS` (`.simuler`, `.fréquence`, `.échantillons`, `.croiser`, `.filtrer`, `.comparer`, `.relever`, `.exporter`) répondent « .simuler : seulement dans l'Atelier. » et sortent de `.aide` (`studentHelpText(engine, hidden)`) ; `.tabuler` rend le tableau du registre en texte ; une loi écrit E, V, σ sous sa phrase ; `.réciproque f` répond sans carte. `CalcSession` = la session de l'Atelier lui-même
 - `src/lib/atelier/desk.svelte.ts` — `CalcDesk`, le pupitre : historique, actions venues du panneau, garder une ligne, rejeu
 - `src/lib/atelier/commands.ts` — Catalogue français des commandes (`commandCatalog`, `resolveCommand`, `suggestFor`)
 - `src/lib/atelier/help.ts` — `.aide` pour l'élève (`studentHelpText`) ; l'aide du moteur derrière `.aide dev`
-- `src/lib/atelier/listing.ts` — `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`)
+- `src/lib/atelier/listing.ts` — `.valeurs` et `.fonctions` : les cartes du panneau, en français (`valuesListing`, `functionsListing`) ; une grandeur s'y écrit comme sa réponse, `d = 5 km` (`unitsWritten`, aussi pour les lignes de `pnpm math`, PR D2 de `registre-reference`)
 - `src/lib/atelier/render.ts` — Rendu d'un résultat du moteur en LaTeX, sans jamais reparser la sortie texte
 - `src/lib/mathAST/cli/core/decimal-comma.ts` — Virgule décimale à l'affichage, refus des virgules ambiguës à la saisie : la traduction commune à la porte du registre (`cli/core/door.ts`, ADR 0046) et aux objets propres à l'atelier ; sorti de `atelier/` le 2026-11-29. L'argument d'une commande et la ligne de calcul de `calcul.ts` passent par la porte elle-même (`readTypedPart` : refus puis traduction, d'un seul appel)
 - `src/lib/atelier/simplify-steps.ts` — `.simplifier` par étapes (`simplifySteps`)
@@ -3238,7 +3238,7 @@ fonction de l'atelier) ; `CommandArguments.assignments`, dans l'ordre tapé
 2a+3b en a=1,5 ; b=2, par exemple. » Refus (`eval.command.ts`) : lettre donnée deux fois (« La
 valeur de a est donnée deux fois. »), lettre absente de l'expression (« « c » n'apparaît pas dans
 … »), valeur déjà posée dans l'atelier, redonnée, à une ou plusieurs lettres (`calcul.ts`, avant
-le moteur : « a vaut déjà 5 dans l'atelier : retire « a=1 », ou efface a avant. »), lettre sans valeur (« Il manque la valeur de b : .évaluer 2a+3b en a=1 ; b=3, par
+le moteur : « a vaut déjà 5 : retire « a=1 », ou efface a avant. »), lettre sans valeur (« Il manque la valeur de b : .évaluer 2a+3b en a=1 ; b=3, par
 exemple. », aussi à une seule valeur donnée), valeur interdite (« Pour $a = 1$ et $b = 0$, ce
 calcul n'a pas de valeur : … »). Un « ; » final sans valeur (`en a=1 ; b`) : « Il manque la
 valeur de b : … » (« x a déjà sa valeur : retire « ; x ». » si la lettre en a une). Une
@@ -3362,7 +3362,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     refusent « Le résultat dépend de a… » (avant : c et u lues comme des lettres inconnues,
     `.résoudre u_n = 11` → `S = {11}`).
   - **La lettre nommée vaut déjà quelque chose** (Q-C4-2) : `a = 2` puis `.dériver a^2 pour a`
-    → « a vaut déjà 2 dans l'atelier : efface a avant. » (avant : 0), comme `.évaluer 2a en a=1`.
+    → « a vaut déjà 2 : efface a avant. » (avant : 0), comme `.évaluer 2a en a=1`.
   - **Une suite ne se dérive pas** (Q-C4-3) : `.dériver u` → « « u » est une suite : elle n'a
     pas de dérivée. » (avant : 2) ; un terme (`.dériver u_3 x^2`) reste un nombre.
   - **Commandes d'écriture** (Q-C4-4) : `.latex f` → `x^2`, `.latex f(x) + a` → `x^2 + 2`

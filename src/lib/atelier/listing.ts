@@ -46,8 +46,18 @@ export function valuesListing(atelier: CalcHolder): string {
 	if (values.length === 0) return NO_VALUES;
 	return [
 		'Tes valeurs :',
-		...values.map((v) => `  ${v.name} = ${studentDefinitionOf(atelier, v) || '…'}${stateOf(v)}`)
+		...values.map(
+			(v) => `  ${v.name} = ${unitsWritten(studentDefinitionOf(atelier, v)) || '…'}${stateOf(v)}`
+		)
 	].join('\n');
+}
+
+/**
+ * Une grandeur comme sa réponse, pas en écriture interne : `5[km]` → `5 km`,
+ * `2[h] 30[min]` → `2 h 30 min`, `90[°]` → `90°` (registre-reference, PR D2).
+ */
+export function unitsWritten(definition: string): string {
+	return definition.replace(/\[°\]/g, '°').replace(/(?<=[\d)])\[([^\]]+)\]/g, ' $1');
 }
 
 /**

@@ -223,7 +223,7 @@ describe('C6-E3 — les refus de f⁻¹', () => {
 		['.évaluer c^{-1} en x=-4', OUTSIDE('-4')],
 		[
 			'.résoudre c^{-1}(x^2) = 2',
-			"REFUS: c⁻¹ est définie sur [0 ; +∞[ : dans c⁻¹(x^2), x^2 doit y être, et l'atelier ne sait en tirer l'ensemble de l'inconnue que pour une expression de la forme ax + b (2x, x − 3, 2x + 1). Écris l'expression de c⁻¹(x^2) en toutes lettres."
+			"REFUS: c⁻¹ est définie sur [0 ; +∞[ : dans c⁻¹(x^2), x^2 doit y être ; l'ensemble de l'inconnue ne s'en tire que pour une expression de la forme ax + b (2x, x − 3, 2x + 1). Écris l'expression de c⁻¹(x^2) en toutes lettres."
 		],
 		[
 			'p^{-1}(x) = 2x',
@@ -281,7 +281,7 @@ describe('C6-N6 — .réciproque, avec le contexte', () => {
 			'.réciproque c sur [-1;0]',
 			"REFUS: c n'est définie que sur [0 ; +∞[ : sur [−1 ; 0], il ne reste que 0."
 		],
-		['.réciproque z', "REFUS: « z » n'existe pas dans l'atelier."],
+		['.réciproque z', "REFUS: « z » n'existe pas."],
 		['.réciproque a', 'REFUS: Seule une fonction a une réciproque : « a » est une valeur.'],
 		['.réciproque u', 'REFUS: Seule une fonction a une réciproque : « u » est une suite.'],
 		['.réciproque p^{-1}', "REFUS: La réciproque de p⁻¹, c'est p."],
@@ -297,7 +297,7 @@ describe('C6-N6 — .réciproque, avec le contexte', () => {
 		]
 	])('%s → %s', (line, answer) => {
 		if (line === "REFUS p'") {
-			const refusal = "REFUS: « p' » n'existe pas dans l'atelier.";
+			const refusal = "REFUS: « p' » n'existe pas.";
 			expect(inAtelier(BASE, ".réciproque p'")).toBe(refusal);
 			expect(inRegistry(BASE, ".réciproque p'")).toBe(refusal);
 			return;

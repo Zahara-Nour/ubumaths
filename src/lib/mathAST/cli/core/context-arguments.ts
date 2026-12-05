@@ -818,14 +818,14 @@ export function withContextArgument(
 		const value = context.values.get(posed.name);
 		const shown = value === undefined ? '' : posedValueText(value);
 		return refusal(
-			`${posed.name} vaut déjà ${shown} dans l'atelier : retire « ${posed.name}=${posed.value} », ou efface ${posed.name} avant.`
+			`${posed.name} vaut déjà ${shown} : retire « ${posed.name}=${posed.value} », ou efface ${posed.name} avant.`
 		);
 	}
 	const variableValue =
 		typedArgs.variable === null ? undefined : context.values.get(typedArgs.variable);
 	if (typedArgs.variable !== null && variableValue !== undefined) {
 		return refusal(
-			`${typedArgs.variable} vaut déjà ${posedValueText(variableValue)} dans l'atelier : efface ${typedArgs.variable} avant.`
+			`${typedArgs.variable} vaut déjà ${posedValueText(variableValue)} : efface ${typedArgs.variable} avant.`
 		);
 	}
 	if (command === 'diff') {

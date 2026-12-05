@@ -191,7 +191,7 @@ export function tabulatedName(name: string): string {
 }
 
 export function unknownTabulationMessage(name: string): string {
-	return `« ${name} » n’existe pas dans l’atelier : définis-la d’abord, par exemple ${name}(${EXAMPLE_LETTER}) = x^2.`;
+	return `« ${name} » n’existe pas : définis-la d’abord, par exemple ${name}(${EXAMPLE_LETTER}) = x^2.`;
 }
 
 export function notAFunctionMessage(name: string): string {

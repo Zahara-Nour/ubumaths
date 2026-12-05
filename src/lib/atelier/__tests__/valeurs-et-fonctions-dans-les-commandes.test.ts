@@ -190,12 +190,12 @@ describe('C4-E2 — objet en erreur cité', () => {
 describe('C4-E3, Q-C4-2 — la lettre nommée vaut déjà quelque chose', () => {
 	const setup = ['a = 2'];
 	it('.évaluer 2a en a=1', () => {
-		const message = "a vaut déjà 2 dans l'atelier : retire « a=1 », ou efface a avant.";
+		const message = 'a vaut déjà 2 : retire « a=1 », ou efface a avant.';
 		expect(inAtelier(setup, '.évaluer 2a en a=1')).toBe(`REFUS: ${message}`);
 		expect(inTerminal(setup, '.évaluer 2a en a=1')).toBe(message);
 	});
 	it('.dériver a^2 pour a', () => {
-		const message = "a vaut déjà 2 dans l'atelier : efface a avant.";
+		const message = 'a vaut déjà 2 : efface a avant.';
 		expect(inAtelier(setup, '.dériver a^2 pour a')).toBe(`REFUS: ${message}`);
 		expect(inTerminal(setup, '.dériver a^2 pour a')).toBe(message);
 		expect(inRegistry(setup, '.dériver a^2 pour a')).toBe(`REFUS: ${message}`);

@@ -319,10 +319,7 @@ describe('les refus, mêmes phrases partout (C8c-E1, C8c-L3)', () => {
 			'On tabule une fonction nommée : définis-la d’abord, par exemple k(x) = x^2, puis .tabuler k de 0 à 3.'
 		],
 		['.tabuler h', "Le résultat dépend de k : donne-lui une valeur (k = 2) pour l'étudier."],
-		[
-			'.tabuler z',
-			'« z » n’existe pas dans l’atelier : définis-la d’abord, par exemple z(x) = x^2.'
-		],
+		['.tabuler z', '« z » n’existe pas : définis-la d’abord, par exemple z(x) = x^2.'],
 		['.tabuler a', 'On tabule une fonction : « a » n’en est pas une.']
 	])('%s', (line, message) => {
 		expect(inRegistry(line)).toBe(`REFUS: ${message}`);
@@ -351,7 +348,7 @@ describe('sans contexte, et dans `pnpm math` (C8c-E2)', () => {
 	it('sans contexte, la fonction n’existe pas', () => {
 		const result = new WebReplEngine().executeTyped('.tabulate f');
 		expect(result.error?.message).toBe(
-			'« f » n’existe pas dans l’atelier : définis-la d’abord, par exemple f(x) = x^2.'
+			'« f » n’existe pas : définis-la d’abord, par exemple f(x) = x^2.'
 		);
 	});
 

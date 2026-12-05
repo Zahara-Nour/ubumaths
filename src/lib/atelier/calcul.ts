@@ -849,7 +849,10 @@ function lawLine(name: LawCommandName): DataCommand {
 			};
 		}
 		atelier.rememberLaw(result.law.variable, result.law.head);
-		return { ok: true, text: result.law.sentence, chart: result.chart };
+		// Sans écran (`pnpm math`), la scène ne se voit pas : ses indicateurs (E, V, σ)
+		// s'écrivent sous la phrase, comme le registre les rend (étape D, PR D2)
+		const text = atelier.screen === undefined ? result.output : result.law.sentence;
+		return { ok: true, text, chart: result.chart };
 	};
 }
 
@@ -872,10 +875,11 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	exponential: lawLine('exponential'),
 	// Loi normale (2026-10-09) : `gaussian`, `normal` est la forme normale du moteur
 	gaussian: lawLine('gaussian'),
-	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille
-	tabulate: (atelier, argument) =>
+	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;
+	// sans grille (`pnpm math`), le tableau du registre, en texte (Q-C8c, PR D2)
+	tabulate: (atelier, argument, _seed, session) =>
 		atelier.screen === undefined
-			? { ok: false, message: screenOnly('tabuler') }
+			? tabulationText(session, argument)
 			: tabulateCommand(atelier.screen, argument),
 	// `.relever` (géométrie lot 2, PR 4) : lit le NOM de ce qui varie et des
 	// mesures (`AM`) que la substitution des noms défigurerait ; crée deux listes
@@ -885,9 +889,39 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 			: surveyCommand(atelier.screen, argument)
 };
 
+/**
+ * Les commandes servies par l'écran seul (Q-D2 de `registre-reference`) : les
+ * données, qui rangent des listes pour la grille et les graphiques, et l'export
+ * de l'historique. `pnpm math` les refuse d'une phrase et ne les montre pas
+ * dans `.aide`. `.tabuler` n'en est pas : sans grille, le tableau s'écrit en texte.
+ */
+export const SCREEN_COMMANDS: ReadonlySet<string> = new Set([
+	'simulate',
+	'frequency',
+	'samples',
+	'cross',
+	'filter',
+	'compare',
+	'survey',
+	'export'
+]);
+
 /** Une commande qui écrit dans la grille ou pose une carte, tapée sans écran (Q-D2). */
 function screenOnly(command: string): string {
 	return `.${command} : seulement dans l'Atelier.`;
+}
+
+/** Le tableau de valeurs du registre, en texte : `.tabuler` sans grille. */
+function tabulationText(
+	session: LineSession,
+	argument: string
+): ReturnType<typeof simulateCommand> {
+	// La porte qui lit la virgule décimale (`pas 0,5`), à l'aller et au retour
+	const memory = session.atelier.memory;
+	const result = session.engine.executeTyped(`.tabulate ${argument}`, consoleContextOf(memory));
+	return result.success
+		? { ok: true, text: result.output }
+		: { ok: false, message: result.error?.message ?? result.output };
 }
 
 /** Une graine neuve, à 4 chiffres : facile à lire et à recopier (Q76) */
@@ -951,7 +985,7 @@ const EXPORT_ALONE =
 	'« .exporter » s’écrit seul : il télécharge l’historique en JSON, pour le rejouer.';
 
 /** La commande du catalogue qu'un nom tapé désigne (français, nom moteur ou raccourci). */
-function catalogCommandOf(engine: WebReplEngine, typed: string) {
+export function catalogCommandOf(engine: WebReplEngine, typed: string) {
 	const wanted = typed.toLowerCase();
 	return commandCatalog(engine).find(
 		(c) => c.name.toLowerCase() === wanted || c.aliases.some((a) => a.toLowerCase() === wanted)
@@ -1173,6 +1207,11 @@ function runEngineCommand(
 	 * C'est aussi ce qui permet aux étapes pédagogiques de reconnaître la
 	 * commande : sans ça, `.simp` ne dépliait rien là où `.simplifier` dépliait.
 	 */
+	// Sans écran (`pnpm math`) : les commandes de données, qui rangent des listes
+	// pour la grille et les graphiques, et l'export de l'historique (Q-D2)
+	if (session.atelier.screen === undefined && SCREEN_COMMANDS.has(known.name)) {
+		return { kind: 'refus', message: screenOnly(known.french) };
+	}
 	const name = known.name.toLowerCase();
 	// `.évaluer cos(60°)*x en x=2` : l'unité degré dans l'argument d'une commande
 	// de CALCUL (`degrees.ts`) ; les commandes de données (`SIMULATIONS`) lisent
@@ -1212,7 +1251,8 @@ function runEngineCommand(
 						.trim()
 						.toLowerCase();
 		if (helpArgument !== DEV_HELP_ARGUMENT) {
-			return { kind: 'commande', input, output: studentHelpText(engine) };
+			const hidden = session.atelier.screen === undefined ? SCREEN_COMMANDS : undefined;
+			return { kind: 'commande', input, output: studentHelpText(engine, hidden) };
 		}
 		const developer = engine.execute('.help');
 		return { kind: 'commande', input, output: renderResult(developer, { fromCommand: true }).text };

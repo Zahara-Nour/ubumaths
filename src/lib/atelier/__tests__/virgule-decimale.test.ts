@@ -469,13 +469,13 @@ describe('la règle de la virgule dans la saisie (décision de David)', () => {
 	// `(1 ; 2)` seul : l'aide du point depuis la géométrie (`geometrie-modele.test.ts`)
 	it.each(['(1;2)+(3;4)', '(1 ; 2 ; 3)'])('un couple est refusé : %s', (input) => {
 		expect(said(runInput(session(), input))).toBe(
-			"Les couples (a ; b) ne sont pas encore pris en charge dans l'atelier."
+			'Les couples (a ; b) ne sont pas encore pris en charge.'
 		);
 	});
 
 	it.each(['{1 ; 2 ; 3}', '{1,5 ; 2}'])('un ensemble est refusé : %s', (input) => {
 		expect(said(runInput(session(), input))).toBe(
-			"Les ensembles {a ; b} ne sont pas encore pris en charge dans l'atelier."
+			'Les ensembles {a ; b} ne sont pas encore pris en charge.'
 		);
 	});
 

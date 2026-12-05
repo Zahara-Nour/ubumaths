@@ -2,10 +2,11 @@
  * La session de `pnpm math` (registre-reference, étape B ; ADR 0048, troisième
  * étage) : un outil sans écran, avec SA mémoire des objets et le registre.
  *
- * Une ligne tapée → un texte. Une ligne qui n'est pas une commande passe par
- * LA conduite de l'Atelier (`runInput`, `atelier/calcul.ts`, étape D, PR D1) :
- * mêmes contrôles, même rangement, même réponse, sans écran. Les commandes
- * passent par la porte du registre (`executeTyped`, ADR 0046).
+ * Une ligne tapée → un texte. Toute ligne passe par LA conduite de l'Atelier
+ * (`runInput`, `atelier/calcul.ts`, étape D, PR D1 pour les lignes, PR D2 pour
+ * les commandes) : mêmes contrôles, même rangement, même réponse, sans écran.
+ * Restent ici les mots de la session (`.objets`, `.supprimer`, `.renommer`,
+ * `.quit`), que l'Atelier tient par ses boutons.
  *
  * Chaque calcul reçoit le contexte de calcul de la mémoire (étape C, PR C1) :
  * le registre ne retient rien, aucun nom ne vit à côté de la mémoire (V166).
@@ -13,20 +14,25 @@
  * La conduite lit et range les définitions elle-même (la lecture du registre,
  * le geste commun de la mémoire) ; ce fichier écrit seulement la réponse. Les
  * commandes de l'ancien sac du registre (retiré en C9b) répondent ici ce qu'on
- * tape à la place (`SACK_*`).
+ * tape à la place (`SACK_COMMANDS`).
  */
 
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
-import { consoleContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
-import { runInput, type CalcResult, type LineSession } from '#lib/atelier/calcul.ts';
+import {
+	catalogCommandOf,
+	runInput,
+	type CalcResult,
+	type LineSession
+} from '#lib/atelier/calcul.ts';
 import type { CalcHolder } from '#lib/atelier/calc-holder.ts';
 import { DEFAULT_DOMAIN_MODE } from '#lib/atelier/domain-mode.ts';
 import { studentDefinitionOf, typedLetterOf } from '#lib/atelier/letter.ts';
 import type { AtelierObject } from '#lib/atelier/types.ts';
 import { figureSeparatorOf } from '#lib/atelier/card-state.ts';
 import { intervalLabelOf } from '#lib/atelier/interval.ts';
+import { unitsWritten } from '#lib/atelier/listing.ts';
 
 // =============================================================================
 // Types
@@ -52,6 +58,9 @@ export interface LineOutcome {
 
 const QUIT = new Set(['quit', 'exit', 'q', 'quitter']);
 
+/** Un point donné par ses coordonnées : `(0;0)`, `(1,5 ; -2)` ; `milieu(A, B)` n'en est pas. */
+const COORDINATES = /^\s*\(([^;()]+);([^;()]+)\)\s*$/;
+
 /** Les commandes d'écriture, dont la sortie EST l'arbre ou le LaTeX : rien n'en est retiré. */
 const WRITING_TOOLS: ReadonlySet<string> = new Set([
 	'parse',
@@ -65,26 +74,23 @@ const WRITING_TOOLS: ReadonlySet<string> = new Set([
 /** Les lignes que les commandes de calcul ajoutent pour d'autres outils que le terminal. */
 const OTHER_WRITINGS = /^(?:LaTeX|Custom|Hash):\s/;
 
-const UNREADABLE = 'Cette ligne ne se lit pas.';
-
 const DEFINE_INSTEAD =
 	'Dans pnpm math, un objet se définit en l’écrivant : f(x) = 2x+3, u(n) = 2n+1, a = 2.';
 const REMOVE_INSTEAD = 'Dans pnpm math, un objet se supprime par son nom : .supprimer f';
-const LIST_INSTEAD = 'Dans pnpm math, la liste des objets : .objets';
 
 /**
  * Les commandes de l'ancien sac du registre (retirées en C9b), avec leurs
- * raccourcis, et ce qu'on tape à la place (Q-B5).
+ * raccourcis, et ce qu'on tape à la place (Q-B5). Les listes (`.valeurs`,
+ * `.fonctions`) sont celles de l'Atelier, servies par la conduite (PR D2).
  */
 const SACK_COMMANDS: ReadonlyMap<string, string> = new Map([
 	...['def', 'fn', "def'", "fn'", 'let', 'inv', 'inverse'].map((c) => [c, DEFINE_INSTEAD] as const),
 	...['undef', 'delfn', 'rmfn', 'unset', 'del', 'delete', 'clear', 'clr'].map(
 		(c) => [c, REMOVE_INSTEAD] as const
-	),
-	...['fns', 'functions', 'funcs', 'vars', 'v', 'variables'].map((c) => [c, LIST_INSTEAD] as const)
+	)
 ]);
 
-/** Ce que l'aide du registre ne dit pas : les mots de la session, et ceux qu'elle refuse. */
+/** Ce que l'aide de l'Atelier ne dit pas : les mots de la session (Q-D5). */
 const SESSION_HELP = [
 	'Dans pnpm math :',
 	'  f(x) = 2x+3, u(n) = 2n+1, a = 2 — définir ou redéfinir un objet',
@@ -164,7 +170,7 @@ function withNote(text: string, note: string | undefined): string {
 	return note === undefined ? text : `${text}\n${note}`;
 }
 
-/** `.objets`, `.supprimer f`, `.renommer f g`, la fin, ou une commande du registre. */
+/** `.objets`, `.supprimer f`, `.renommer f g`, la fin, ou une commande de la conduite. */
 function runCommand(session: TerminalSession, line: string): LineOutcome {
 	const [head, ...rest] = line.slice(1).split(/\s+/);
 	const word = plain(head).toLowerCase();
@@ -194,46 +200,21 @@ function runCommand(session: TerminalSession, line: string): LineOutcome {
 			text: renamed.ok ? `« ${rest[0]} » s’appelle maintenant « ${rest[1]} ».` : renamed.message
 		};
 	}
-
-	const resolved = resolveCommand(line);
-	const command = engineCommandOf(session.engine, resolved);
-	const refused = SACK_COMMANDS.get(command);
+	const refused = SACK_COMMANDS.get(word);
 	if (refused !== undefined) return { text: refused };
-	const answer = calculate(session, resolved);
-	// `.h x+1` : le raccourci est celui de l'aide ET de l'empreinte, le registre choisit
-	// l'empreinte — une réponse n'est jamais vidée de sa seule ligne
+
+	// Toute autre commande : LA conduite de l'Atelier, sans écran (étape D, PR D2) —
+	// le même catalogue, les mêmes refus ; `.aide` est celle de l'Atelier (Q-D5)
+	const result = runInput(session.calc, line);
+	const answer = written(memory, result);
+	const command = catalogCommandOf(session.engine, resolveCommand(line).slice(1).split(/\s+/)[0]);
+	if (command?.name === 'help' && rest.length === 0)
+		return { text: `${SESSION_HELP}\n\n${answer}` };
+	// `.simplifier x+x` : l'Atelier montre la réponse, pas les écritures pour d'autres
+	// outils ; une réponse n'est jamais vidée de sa seule ligne
 	const lighter = withoutOtherWritings(answer);
-	const text = WRITING_TOOLS.has(command) || lighter === '' ? answer : lighter;
-	return { text: command === 'help' && rest.length === 0 ? `${SESSION_HELP}\n\n${text}` : text };
-}
-
-/** Le nom, au registre, de la commande d'une ligne (`.define …` → `def`) ; le mot tapé sinon. */
-function engineCommandOf(engine: WebReplEngine, line: string): string {
-	const word = line.slice(1).split(/\s+/)[0].toLowerCase();
-	const known = engine.getCommands().find((c) => c.name === word || c.aliases.includes(word));
-	return known?.name ?? word;
-}
-
-/**
- * Une ligne de calcul : le registre, par sa porte, avec le contexte de calcul de
- * la mémoire (ADR 0048 ; étape C, PR C1). Le registre ne retient rien : une
- * écriture que la session n'a pas reconnue et qu'il rangerait ne laisse rien —
- * seul ce que la mémoire porte existe — le mode exact / décimal et la dernière
- * réponse compris (PR C9a) : le registre les rend, la mémoire les range.
- */
-function calculate(session: TerminalSession, line: string): string {
-	// Un objet en attente ou en erreur cité : le registre le lit dans le contexte, et
-	// répond avec la lettre attendue ou refuse comme l'Atelier (PR C3, C4)
-	const result = session.engine.executeTyped(line, consoleContextOf(session.memory));
-	// Une loi : la session la retient à côté de ses objets, `P(X ⩽ 3)` la relira (PR C8b)
-	if (result.law !== undefined) session.memory.rememberLaw(result.law.variable, result.law.head);
-	if (result.mode !== undefined) session.memory.setCalcMode(result.mode);
-	if (result.lastAnswer !== undefined) session.memory.setLastAnswer(result.lastAnswer);
-	// Un refus peut ne porter son message que dans `error` (`.résoudre 2+2`)
-	const text = result.output || result.error?.message || (result.success ? '' : UNREADABLE);
-	// Une formule remplacée dans une commande s'écrit en langue interne, où le quotient
-	// en ligne est `:/` : le terminal montre `1/x`, comme l'Atelier (`render.ts`)
-	return text.replace(/:\//g, '/');
+	const writing = command !== undefined && WRITING_TOOLS.has(command.name);
+	return { text: writing || lighter === '' ? answer : lighter };
 }
 
 /** La réponse sans ses lignes « LaTeX: », « Custom: », « Hash: », ni les blancs qu'elles laissent. */
@@ -248,17 +229,31 @@ function withoutOtherWritings(text: string): string {
 
 /**
  * Un objet sur une ligne, comme sa carte l'écrit : `f(t) = t^2 sur [0 ; 5]`,
- * `u(n+1) = 2u(n) avec u(0) = 3`, `d : y = 3x - 2` — suivi de son état s'il n'est
- * pas prêt.
+ * `u(n+1) = 2u(n) avec u(0) = 3`, `d : y = 3x - 2` ; un point donné par ses
+ * coordonnées comme sa réponse, `A(0 ; 0)` (après D1) — suivi de son état s'il
+ * n'est pas prêt.
  */
 function describe(memory: ObjectMemory, object: AtelierObject): string {
-	const line = `${headOf(memory, object)} ${studentDefinitionOf(memory, object)}${tailOf(object)}`;
+	const coordinates = object.kind === 'point' ? COORDINATES.exec(object.definition) : null;
+	const line =
+		coordinates === null
+			? `${headOf(memory, object)} ${writtenDefinitionOf(memory, object)}${tailOf(object)}`
+			: `${object.name}(${coordinates[1].trim()} ; ${coordinates[2].trim()})`;
 	return object.status === 'ok' || object.message === undefined
 		? line
 		: `${line} — ${object.message}`;
 }
 
-/** Le nom et le signe : `f(x) =`, `u(n+1) =`, `d :`, `A =`. */
+/**
+ * La formule comme la carte l'écrit ; une grandeur comme sa réponse (`5[km]` →
+ * `5 km`, `90[°]` → `90°`), pas en écriture interne (après D1).
+ */
+function writtenDefinitionOf(memory: ObjectMemory, object: AtelierObject): string {
+	const definition = studentDefinitionOf(memory, object);
+	return object.kind === 'value' ? unitsWritten(definition) : definition;
+}
+
+/** Le nom et le signe : `f(x) =`, `u(n+1) =`, `d :`, `I =`. */
 function headOf(memory: ObjectMemory, object: AtelierObject): string {
 	switch (object.kind) {
 		case 'function':

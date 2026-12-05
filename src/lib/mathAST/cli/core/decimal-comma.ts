@@ -133,8 +133,7 @@ const DIGIT_CHAIN = /\d+(?:[.,]\d+){2,}/g;
 const DECIMAL_COMMA = /(?<=\d),(?=\d)/g;
 
 /** Le message d'un couple : `(1 ; 2)` n'est pas lu par Calcul. */
-export const COUPLE_MESSAGE =
-	"Les couples (a ; b) ne sont pas encore pris en charge dans l'atelier.";
+export const COUPLE_MESSAGE = 'Les couples (a ; b) ne sont pas encore pris en charge.';
 
 /**
  * Plusieurs virgules entre chiffres hors d'une commande de séries : aucune
@@ -144,8 +143,7 @@ export const SERIES_HINT =
 	'Une virgule sert à écrire un nombre décimal, comme 0,5. Pour une série de valeurs, utilise « ; » dans une commande, par exemple .stats 1 ; 2 ; 3.';
 
 /** Le message d'un ensemble : `{1 ; 2}` n'est pas lu par Calcul. */
-export const SET_MESSAGE =
-	"Les ensembles {a ; b} ne sont pas encore pris en charge dans l'atelier.";
+export const SET_MESSAGE = 'Les ensembles {a ; b} ne sont pas encore pris en charge.';
 
 /**
  * Ce qui précède une accolade de GROUPE LaTeX, pas d'ensemble : `\frac{`,

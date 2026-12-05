@@ -142,7 +142,7 @@ export function reciprocalOfFunction(
 	on?: string
 ): ReciprocalOutcome {
 	const object = memory.get(base);
-	if (object === undefined) return refused(`« ${base} » n'existe pas dans l'atelier.`);
+	if (object === undefined) return refused(`« ${base} » n'existe pas.`);
 	const shown = displayName(base);
 	if (object.kind !== 'function') {
 		return refused(
