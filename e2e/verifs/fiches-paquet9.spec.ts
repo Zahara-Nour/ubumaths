@@ -209,7 +209,8 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 	await login(page, TEACHER.email, TEACHER.password);
 	const tree = await treeOf();
 
-	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise
+	// Les 50 fiches reprises sont dans la base locale : même nombre que la reprise (nuit du
+	// 2026-12-05 : « Essai déclinaisons », créée à la main le 2026-12-04, comptait en plus)
 	const all = await sql<{
 		id: string;
 		title: string;
@@ -220,7 +221,10 @@ test('#2938 #2939 — liste du prof : titres par branche des fiches reprises, ti
 		`select id, title, type, category, custom_title from worksheets
 		 where created_by = $1
 		   and (description is null or (description not like $2 and description not like 'Verifs%'))
-		   and title not like 'Verifs%'`,
+		   and title not like 'Verifs%'
+		   -- Les fiches reprises gardent leur date d'origine, toutes d'avant le remplissage ;
+		   -- une fiche créée à la main sur la base locale après lui n'est pas de la reprise
+		   and created_at <= (select created_at from auth.users where email = 'eleve02@local.test')`,
 		[TEACHER_ID, `${PREFIX}%`]
 	);
 	expect(all.length).toBe(50);
