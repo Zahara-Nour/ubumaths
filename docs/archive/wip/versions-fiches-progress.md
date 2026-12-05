@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3659._
+_Mis à jour le 2026-12-05 : **chantier clos** (David, « on clôture »)._
 
 - **État** : découpage entier mergé (1a #3636, 1b #3638, 1c #3641, 2a #3644, correctif #3645,
-  2b-1 #3647, 2b-2 #3654, 2c-1 #3656, 2c-2 #3659). Code de la 2b-2, 2c-1 et 2c-2 sur `main`, pas
-  en prod (`deploy:prod` sur demande de David).
-- **Prochaine action** : sur le go de David, fin de chantier : versement du durable dans
-  `docs/systeme/` (déjà largement fait dans `fiches-et-pdf.md`), journal archivé.
-- **En attente de David** : clore le chantier ?
-- **Pièges en cours** : défauts antérieurs au registre, L145 (exceptions de correction et ancien
-  membre) et L146 (policy d'insertion d'une affectation sans contrôle de l'auteur de la fiche).
-- **Worktree / branche** : aucun (retiré après #3659).
+  2b-1 #3647, 2b-2 #3654, 2c-1 #3656, 2c-2 #3659). Code de la 2b-2, 2c-1 et 2c-2 sur `main` ; en
+  prod au prochain `deploy:prod` (sur demande de David).
+- **Versé** : `docs/systeme/fiches-et-pdf.md` (versions, déclinaisons, affectations, ancien membre),
+  `docs/systeme/base-de-donnees*.md` (tables), `CONTEXT.md` (Version de fiche, Déclinaison),
+  ADR 0050 ; pièges des déclencheurs différés et du `and` PL/pgSQL dans
+  `docs/pratiques/base-de-donnees.md`.
+- **Reste, hors chantier** : L145 et L146 au registre des écarts (`docs/wip/ecarts-lots.md`).
+- **Worktree / branche** : aucun.
 
 ## Origine
 

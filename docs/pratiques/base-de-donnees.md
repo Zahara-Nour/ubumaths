@@ -56,6 +56,18 @@ pnpm db:status     # diagnostic : profiles manquants vs auth.users
 
 ---
 
+### Pièges des déclencheurs et du PL/pgSQL
+
+- **Déclencheur de contrainte différé (`deferrable initially deferred`) + migration qui écrit** : un événement en
+  attente fait échouer, plus loin dans la même transaction, un `alter table` sur la table
+  (« cannot ALTER TABLE because it has pending trigger events »). Une garde qui ne vise que les
+  gestes des utilisateurs filtre le rôle dans le `WHEN` du déclencheur
+  (`when (coalesce(auth.role(), '') in ('anon', 'authenticated'))`) : les migrations, jouées sans
+  rôle d'API, ne l'empilent plus. Exemple : `20261204155155_declinaisons_fiche_tete` (VF013).
+- **PL/pgSQL n'évalue pas un `and` dans l'ordre** (aucun court-circuit garanti) : dans
+  `if tg_table_name = 'x' and v_row.colonne is null`, le second membre peut être évalué même quand
+  le premier est faux, et échouer si `v_row` n'a pas ce champ. Imbriquer deux `if`, ou un `case`.
+
 ## Règle des types (non négociable)
 
 > CLAUDE.md règle #6.

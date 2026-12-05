@@ -1,7 +1,7 @@
 # 0050 — Versions d'une fiche (historique) et déclinaisons (travail différencié)
 
 - **Statut** : acceptée — phase 0 du chantier `versions-fiches` (journal
-  [`docs/wip/versions-fiches-progress.md`](../wip/versions-fiches-progress.md))
+  [`docs/archive/wip/versions-fiches-progress.md`](../archive/wip/versions-fiches-progress.md))
 - **Date** : 2026-12-03 · **Décidée par** : David (« je valide », puis réponses aux questions)
 - **Complète l'[ADR 0044](0044-versions-d-un-exercice.md)** (versions d'un exercice) et **corrige
   son « Écarté »** : les versions côte à côte avaient été écartées sur une demande mal cadrée ;
