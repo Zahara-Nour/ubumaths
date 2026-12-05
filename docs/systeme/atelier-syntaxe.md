@@ -85,7 +85,7 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
   (`mapCommandArguments`, `variable-argument.ts` ; `withContextArgument`,
   `mathAST/cli/core/context-arguments.ts`) — jamais la variable après `pour` ni la lettre après
   `en`. Une lettre nommée qui vaut déjà quelque chose est refusée : `.dériver a^2 pour a` et
-  `.évaluer 2a en a=1` avec `a = 2` → « a vaut déjà 2 dans l'atelier… ».
+  `.évaluer 2a en a=1` avec `a = 2` → « a vaut déjà 2… ».
 - **`dans`** (`.résoudre`, `.variations`, lot 2 de l'intervalle, 2026-10-13) : un intervalle borné
   comme avant, ou tout ce que lit `parseStudentDomain` — borne infinie (`[0;+∞[`), réunion,
   `ℝ \ {0}` (`studyDomain`, `src/lib/mathAST/domain/study.ts`). L'ensemble d'une fonction de l'atelier

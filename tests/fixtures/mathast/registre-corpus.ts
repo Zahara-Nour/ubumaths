@@ -1,7 +1,7 @@
 /**
  * Corpus du registre des commandes — le CONTRAT de la réponse brute
  * (chantier `registre-reference`, décision D4, question Q6 ; journal
- * `docs/wip/registre-reference-progress.md`).
+ * `docs/archive/wip/registre-reference-progress.md`).
  *
  * Une entrée = une ligne tapée par l'élève et la réponse brute écrite À
  * L'AVANCE, d'après l'ADR 0032 (la forme se choisit par le but de la

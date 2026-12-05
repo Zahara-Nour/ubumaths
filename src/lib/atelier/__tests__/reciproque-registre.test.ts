@@ -280,7 +280,7 @@ describe('.réciproque : ce qui reste à l’Atelier, et les différences gardé
 		});
 		expect(runInput(session, '.réciproque g')).toEqual({
 			kind: 'refus',
-			message: "« g » n'existe pas dans l'atelier."
+			message: "« g » n'existe pas."
 		});
 	});
 

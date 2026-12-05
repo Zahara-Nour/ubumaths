@@ -175,7 +175,8 @@ describe('D-N6 — garde-fous de lecture', () => {
 describe('D-N7 — `.objets` et `.supprimer`', () => {
 	it('les nouveaux genres, avec leur ligne', () => {
 		const objects = last('A = (0;0)', 'L = 1 ; 2 ; 3 ; 4', 'd : y = 3x - 2', '.objets');
-		expect(objects.split('\n')).toEqual(['A = (0;0)', 'L = 1 ; 2 ; 3 ; 4', 'd : y = 3x - 2']);
+		// Un point donné par ses coordonnées s'écrit comme sa réponse (PR D2)
+		expect(objects.split('\n')).toEqual(['A(0 ; 0)', 'L = 1 ; 2 ; 3 ; 4', 'd : y = 3x - 2']);
 	});
 
 	it('`.supprimer A` emporte ce qui en dépend', () => {

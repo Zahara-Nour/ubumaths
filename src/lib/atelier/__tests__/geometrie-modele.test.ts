@@ -564,7 +564,7 @@ describe('5. commandes et couple tapé seul', () => {
 
 	it.each(['(1 ; 2 ; 3)', '(1;2)+(3;4)'])('%s garde le refus des couples', (input) => {
 		expect(refusal(runInput(session(), input))).toBe(
-			"Les couples (a ; b) ne sont pas encore pris en charge dans l'atelier."
+			'Les couples (a ; b) ne sont pas encore pris en charge.'
 		);
 	});
 });

@@ -161,7 +161,7 @@ const IDENTICAL: readonly (readonly [Provenance, string, string])[] = [
 	['text', 'distance(A, Z)', 'REFUS: « Z » n’est pas encore défini.'],
 	['text', 'aire(A, B)', 'REFUS: aire demande au moins trois points.'],
 	['text', 'aire(A, C, B, E)', 'REFUS: Le polygone ACBE est croisé : ses côtés se coupent.'],
-	['text', 'mediatrice(A, B)', 'REFUS: « mediatrice » n’est pas encore dans l’atelier.'],
+	['text', 'mediatrice(A, B)', 'REFUS: « mediatrice » ne se construit pas encore.'],
 	['text', 'A(1 ; 2)', 'REFUS: Pour définir un point, écris A = (1 ; 2).'],
 	['text', '(1 ; 2)', 'REFUS: Pour définir un point, nomme-le : D = (1 ; 2).'],
 	['text', '(ab)', 'REFUS: « a » n’est pas un point.'],

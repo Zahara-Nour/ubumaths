@@ -37,7 +37,7 @@ describe('une valeur posée, lue pareil par les trois outils', () => {
 	it.each([
 		['.dériver a*x+1', 'd/dx(2*x+1) = 2'],
 		['.variations a*x^2', 'Expression : 2*x^2'],
-		['.dériver a*x+1 ; a', "a vaut déjà 2 dans l'atelier : efface a avant."],
+		['.dériver a*x+1 ; a', 'a vaut déjà 2 : efface a avant.'],
 		// La formule de f⁻¹ garde la lettre a, comme sa carte
 		['.réciproque f', 'f⁻¹(x) = (x-1)/a, ℝ → ℝ']
 	])('%s → %s', (line, attendu) => {

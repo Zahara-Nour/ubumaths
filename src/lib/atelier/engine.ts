@@ -941,7 +941,7 @@ export function substitutedAstOf(
 	{ readonly ok: true; readonly ast: MathNode } | { readonly ok: false; readonly message: string } {
 	const object = memory.get(name);
 	if (object === undefined) {
-		return { ok: false, message: `« ${name} » n'existe pas dans l'atelier.` };
+		return { ok: false, message: `« ${name} » n'existe pas.` };
 	}
 	// ⚠️ **Évaluer et dériver n'ont pas les mêmes exigences.**
 	//

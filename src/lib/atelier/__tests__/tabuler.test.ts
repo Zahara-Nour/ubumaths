@@ -306,7 +306,7 @@ describe('§2 la commande .tabuler', () => {
 		const s = session();
 
 		expect(outputOf(runInput(s, '.tabuler h'))).toBe(
-			'refus : « h » n’existe pas dans l’atelier : définis-la d’abord, par exemple h(x) = x^2.'
+			'refus : « h » n’existe pas : définis-la d’abord, par exemple h(x) = x^2.'
 		);
 	});
 

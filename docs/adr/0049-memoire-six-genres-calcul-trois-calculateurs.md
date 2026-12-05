@@ -2,7 +2,7 @@
 
 - **Statut** : acceptée — complète l'[ADR 0048](0048-calcul-memoire-outils-trois-etages.md), dont
   elle ferme le point ouvert (mise en œuvre : chantier `registre-reference`,
-  `docs/wip/registre-reference-progress.md`)
+  `docs/archive/wip/registre-reference-progress.md`)
 - **Date** : 2026-12-01 · **Décidée par** : David (« je valide les recos des 3 premiers points »)
 - **Complétée** le 2026-12-03 (« je valide ») : une seule réponse par question, voir
   [§ Complément](#complément-du-2026-12-03--une-seule-réponse-par-question) ; le point 2 de la
@@ -66,7 +66,7 @@ Lu le 2026-12-01 dans `src/lib/atelier/atelier.svelte.ts` (`recomputeAll`, `#ref
 
 ## Complément du 2026-12-03 : une seule réponse par question
 
-**Constat** (sonde du 2026-12-03, `docs/wip/registre-reference-progress.md` § « Sonde « une
+**Constat** (sonde du 2026-12-03, `docs/archive/wip/registre-reference-progress.md` § « Sonde « une
 réponse par question » ») :
 
 - **La vue Graphe était un quatrième calculateur**, non compté au point 2. `grapheur/analysis.ts`

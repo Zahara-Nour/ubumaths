@@ -294,14 +294,14 @@ describe('intersection(a, b, k) : courbes par équation et fonctions', () => {
 	it('fonction et cercle : pas encore dans l’atelier (refus, comme le DSL)', () => {
 		const s = plane('f(x) = x^2');
 		expect(refusal(runInput(s, 'E = intersection(f, c, 1)'))).toBe(
-			'L’intersection d’une fonction et d’un cercle n’est pas encore dans l’atelier.'
+			'L’intersection d’une fonction et d’un cercle ne se calcule pas encore.'
 		);
 	});
 
 	it('une courbe implicite : refus', () => {
 		const s = plane('K : x^3 + y^3 = 1');
 		expect(refusal(runInput(s, 'E = intersection(d, K, 1)'))).toBe(
-			'K est une courbe implicite : ses intersections ne sont pas encore dans l’atelier.'
+			'K est une courbe implicite : ses intersections ne se calculent pas encore.'
 		);
 	});
 

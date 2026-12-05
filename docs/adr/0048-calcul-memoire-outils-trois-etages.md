@@ -1,7 +1,7 @@
 # 0048 — Calcul, mémoire, outils : trois étages
 
 - **Statut** : acceptée — complète l'[ADR 0046](0046-registre-en-langue-interne-une-porte-traduit.md)
-  (mise en œuvre : chantier `registre-reference`, `docs/wip/registre-reference-progress.md`)
+  (mise en œuvre : chantier `registre-reference`, `docs/archive/wip/registre-reference-progress.md`)
   · point ouvert fermé par l'[ADR 0049](0049-memoire-six-genres-calcul-trois-calculateurs.md)
 - **Date** : 2026-12-01 · **Décidée par** : David (« je valide », sur la forme en trois étages puis
   sur les deux termes)

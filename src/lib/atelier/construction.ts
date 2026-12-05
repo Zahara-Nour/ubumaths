@@ -431,7 +431,7 @@ function supportOf(spec: SupportSpec, ctx: Context): Support {
 		};
 	}
 	throw new Failure(
-		`${name} est une courbe implicite : ses intersections ne sont pas encore dans l’atelier.`,
+		`${name} est une courbe implicite : ses intersections ne se calculent pas encore.`,
 		'unsupported'
 	);
 }

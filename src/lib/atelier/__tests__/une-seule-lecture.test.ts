@@ -155,4 +155,10 @@ describe('garde : une seule lecture, un seul rangement', () => {
 		expect(session).not.toContain('readDefinitionLine');
 		expect(session).not.toContain('storeDefinition');
 	});
+
+	it('pnpm math ne parle plus au registre lui-même : ses commandes aussi passent par la conduite (PR D2)', () => {
+		expect(session).not.toMatch(/\.execute(?:Typed)?\(/);
+		expect(session).not.toContain('consoleContextOf');
+		expect(session).not.toContain('pas encore');
+	});
 });

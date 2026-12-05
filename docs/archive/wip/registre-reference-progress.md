@@ -1,26 +1,23 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; étape D : D1 mergée (#3678), prochaine D2
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; étape D : D1 mergée (#3678), prochaine D2 ; étape D : D1 (#3678) et D2 mergées ; CHANTIER CLOS le 2026-12-05
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3678 (D1)._
+_Mis à jour le 2026-12-05, PR D2 : CHANTIER CLOS (journal archivé avec cette PR)._
 
-- **État** : D1 MERGÉE (#3678) : `pnpm math` passe par `runInput`, la conduite de l'Atelier
-  (`CalcHolder`, `LineSession`) ; plus aucun « pas encore » sur les lignes. Les commandes passent
-  encore par le registre seul. Pas de `deploy:prod` demandé.
-- **Prochaine action** : PR D2 (phase 0 validée, Q-D2, Q-D3, Q-D5) : commandes par la conduite,
-  `.aide` de l'Atelier, commandes de données refusées (`screenOnly`, à tester), phrases sans
-  « dans l'atelier », gardes, doc versée, clôture du chantier ; PLUS les trois défauts d'écriture
-  de `describe` (§ « Après D1 — défauts relevés », fin du journal).
-- **En attente de David** : rien.
-- **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
-  `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
-  enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
-  `diaporama` client flaky sous charge (vert seul).
-- **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-d2`).
+- **État** : étapes A, B, C, D mergées ; D2 = commandes de `pnpm math` par la conduite, écran
+  seul refusé, `.aide` de l'Atelier, phrases sans lieu, écriture des grandeurs et des points.
+- **Suite** : futur chantier « retirer l'arrondi du registre » (Q5), noté dans la mémoire
+  (archives, § Futurs chantiers) ; V216 au registre des écarts.
+- **En attente de David** : rien. Pas de `deploy:prod` demandé.
+- **Worktree / branche** : `ubumaths-wt-registre-reference-d2` (retiré par `pr:merger`).
+
+- **Bloc précédent (D2 codée, revue faite)** : six corrections de revue et quatre questions.
+
+- **Bloc précédent (après #3678)** : D1 mergée ; prochaine : D2.
 
 - **Bloc précédent (après #3674)** : C9b mergée ; prochaine : recompter l'étape C.
 
@@ -391,7 +388,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   **calculatrice** d'un futur chantier. Il rend la **réponse brute**, la même pour tous. Un outil
   habille la réponse, il ne la remplace jamais.
 - **D2** La forme de la réponse = **la forme propre** du travail `tidy` / `simplify` :
-  [ADR 0032](../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (forme cible selon le but de la
+  [ADR 0032](../../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (forme cible selon le but de la
   commande, puis `tidy`). Table : `docs/systeme/mathast/README.md` § Quelle fonction pour quel besoin.
 - **D3** **Les étapes restent dans l'Atelier** seulement. Elles doivent aboutir à la réponse du
   registre.
@@ -1259,7 +1256,7 @@ complet d'abord, sans coder, rendu à David avec la phase 0.
 
 ## Frontière de la virgule — inventaire et phase 0 (2026-11-29, À VALIDER par David)
 
-ADR écrit : [0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md) ; glossaire :
+ADR écrit : [0046](../../adr/0046-registre-en-langue-interne-une-porte-traduit.md) ; glossaire :
 « langue interne », « langue de saisie », « registre des commandes » (`CONTEXT.md`). Aucun code.
 
 ### Qui traduit quoi aujourd'hui (grep du 2026-11-29, hors tests)
@@ -7266,3 +7263,67 @@ Ce que `pnpm math` écrit d'un objet défini (`describe`, `math-terminal/session
 
 Plus : tester la branche « seulement dans l'Atelier » (`screenOnly`, `calcul.ts`) dès que D2 rend
 les commandes joignables par la conduite (nit de la revue de D1).
+
+## PR D2 — les commandes par la conduite (2026-12-05)
+
+Worktree `ubumaths-wt-registre-reference-d2`, branche `feat/registre-reference-d2`.
+
+- **Commandes** : `runCommand` (`math-terminal/session.ts`) garde les mots de la session
+  (`.objets`, `.supprimer`, `.renommer`, `.quit`) et les mots de l'ancien sac (`.def`, `.clear`…,
+  Q-B5) ; tout le reste → `runInput`. Plus d'appel au registre dans `session.ts` (garde dans
+  `une-seule-lecture.test.ts` : ni `execute`, ni `consoleContextOf`, ni « pas encore »).
+  Changé, l'Atelier faisant foi : `.s` simplifie et `.h` est l'aide (raccourcis du catalogue, le
+  registre les donnait à `solve` et `hash`) ; `.valeurs`, `.fonctions`, `.vars`, `.fns` → les
+  listes de l'Atelier (avant : « Dans pnpm math, la liste des objets : .objets ») ; `.parse` sans
+  sa ligne « LaTeX: » ; `.résoudre 2+2` → la phrase de l'Atelier.
+- **Q-D2** : `SCREEN_COMMANDS` (`calcul.ts`) — `simulate`, `frequency`, `samples`, `cross`,
+  `filter`, `compare`, `survey`, `export` ; sans `screen`, refus « .simuler : seulement dans
+  l'Atelier. » AVANT tout contrôle d'argument. **Trouvé** : depuis D1, les simulations marchaient
+  déjà sans écran (types élargis à `CalcHolder`) ; la décision (a) est appliquée telle quelle,
+  le point est rapporté à David. `.exporter` ajouté (« il télécharge l'historique », faux sans
+  écran). `.tabuler` sans grille : le tableau du registre en texte (`tabulationText`, par
+  `executeTyped` pour la virgule de `pas 0,5`), comme avant D1. Une loi sans écran : la phrase
+  puis E, V, σ (`result.output`), comme avant.
+- **Q-D5** : `studentHelpText(engine, hidden)` ; la conduite passe `SCREEN_COMMANDS` quand il n'y
+  a pas d'écran ; `session.ts` y met devant les mots de la session (`.aide` seule).
+- **Q-D3** : sans lieu, Atelier compris — `vaut déjà 2 : efface a avant.` / `: retire « a=1 »…`
+  (`context-arguments.ts`), couples et ensembles (`decimal-comma.ts`), `.tabuler` d'un nom
+  absent (`tabulation.ts`), `« z » n'existe pas.` (`context-reciprocals.ts`, `reciprocal.ts`,
+  `engine.ts`), la phrase de l'ensemble d'une réciproque (`context-sets.ts`). Gardent « dans
+  l'atelier » : la grille (`formula.ts`), `.relever` (`survey.ts`), Python (`to-python.ts`),
+  les constructions (« pas encore dans l'atelier »).
+- **Défauts de `describe`** : (2) une grandeur s'écrit comme sa réponse, `d = 5 km`,
+  `t = 2 h 30 min`, `w = 90°` ; (3) un point à coordonnées `A(0 ; 0)` à la définition et dans
+  `.objets` ; un point construit garde `I = milieu(A, B)`. Vu en essayant `pnpm math` pour de
+  bon : `.valeurs` de l'Atelier écrivait aussi `d = 5[km]` → `unitsWritten` (`listing.ts`),
+  commun aux deux. (1) **Non changé, vérifié** : la carte
+  de l'Atelier montre `u(0) = 0` dans son champ et le calcul s'en sert (`u(5)` → `0`) ; écrire
+  « premier terme à donner » serait faux. Rapporté à David.
+- **Tests** : `commandes-par-la-conduite.test.ts` (37) ; rouges sur `origin/main` : 26 sur 37 (les
+  11 verts étaient déjà pareils : sac, `.mode`, lois, construction, récurrence…). Neuf tests
+  de `session.test.ts` / `pnpm-math-complet.test.ts` remis d'accord avec l'Atelier ; phrases
+  Q-D3 dans dix fichiers de tests. Suites `atelier`, `object-memory`, `mathAST/cli`,
+  `math-terminal`, `differentiation` : 11 793 verts.
+- **Doc** : `docs/systeme/pnpm-math.md` (commandes, écran seul, phrases sans lieu ; la section
+  « ce qui reste à l'étape D » retirée), `atelier.md` (`calcul.ts`, phrases), `atelier-syntaxe.md`,
+  `mathast/README.md` (phrase).
+- **Clôture du chantier — recomptage** : étapes A, B, C, D toutes mergées (D2 une fois mergée).
+  **Reste une promesse hors découpage** : « retirer l'arrondi du registre (Q5), qui revient à ce
+  chantier, plus tard » (2026-12-02, après K0 de « calc » ; défauts de `decimal` vus par sa
+  revue, non inscrits). Question posée à David avant d'archiver le journal.
+
+### PR D2 — revue `code-reviewer` Opus et réponses de David (2026-12-05)
+
+- **Revue** : aucun bloquant. Corrigés : test Atelier de `.valeurs` (`5 km`, `2 h 30 min`, `90°`,
+  `(3/4) km`) ; phrases « pas encore dans l'atelier » des constructions, que `pnpm math` atteint
+  → sans lieu (« « médiatrice » ne se construit pas encore. », « L'intersection d'une fonction et
+  d'un cercle ne se calcule pas encore. », point_sur d'une conique, argument nommé inconnu,
+  courbe implicite) ; coordonnées coupées sur le « ; » hors parenthèses (`C(sqrt(2) ; 1)`) ;
+  `.limite`, `.signe`, `mediatrice` ajoutés aux tests joués des deux côtés ; refus
+  `SCREEN_COMMANDS` placé sous `const name`. `.résoudre 2+2` (phrase de lecture trompeuse) →
+  **V216** au registre des écarts.
+- **Réponses de David (« je valide » mes recos) — NE PAS reposer** : commandes de données
+  refusées sans écran (Q-D2 tenue, même si elles marcheraient) ; `avec u(0) = 0` laissé (valeur
+  de la carte, le calcul s'en sert ; un « en attente » serait un écart de l'Atelier) ; le retrait
+  de l'arrondi du registre (Q5) sort du chantier, futur chantier ; chantier clos avec D2, journal
+  archivé ; fichiers de sonde et worktree jetable retirés.

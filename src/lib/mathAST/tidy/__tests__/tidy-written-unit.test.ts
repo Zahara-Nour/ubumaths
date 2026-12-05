@@ -3,7 +3,7 @@
  * unité TAPÉE.
  *
  * Spécification : règle de l'unité du résultat reprise à zéro par David le
- * 2026-11-02 (docs/wip/registre-reference-progress.md § Unité du résultat).
+ * 2026-11-02 (docs/archive/wip/registre-reference-progress.md § Unité du résultat).
  * Pour une grandeur numérique :
  * 1. parmi les unités tapées (pour un produit, une unité tapée par dimension de
  *    base, ou l'unité composée tapée), celle où la valeur s'écrit avec le MOINS

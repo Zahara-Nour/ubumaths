@@ -1,7 +1,8 @@
 /**
  * La session de `pnpm math` (registre-reference, étape B) : une mémoire des
- * objets à elle, sans écran, et le registre par sa porte. Une ligne → un texte.
- * Les cas suivent la phase 0 (B1 à B12, journal du chantier).
+ * objets à elle, sans écran. Une ligne → un texte. Les cas suivent la phase 0
+ * (B1 à B12, journal du chantier) ; depuis l'étape D, toute ligne passe par la
+ * conduite de l'Atelier, et la réponse de l'Atelier fait foi.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -195,13 +196,13 @@ describe('B9 — les outils de développement restent', () => {
 		expect(last('.tree x^2')).toContain('Superscript');
 	});
 
-	it('.h, raccourci de l’empreinte, garde sa seule ligne', () => {
-		expect(last('.h x+1')).toBe(last('.hash x+1'));
-		expect(last('.h x+1')).toContain('Hash:');
+	it('.hash garde sa seule ligne ; `.h` est l’aide, comme au catalogue (PR D2)', () => {
+		expect(last('.hash x+1')).toContain('Hash:');
+		expect(last('.h x+1')).toMatch(/^Commandes disponibles/);
 	});
 
-	it('.parse garde ses lignes LaTeX et Custom', () => {
-		expect(last('.parse x^2')).toMatch(/LaTeX:[\s\S]*Custom:/);
+	it('.parse garde sa ligne Custom, comme dans l’Atelier (PR D2)', () => {
+		expect(last('.parse x^2')).toMatch(/Superscript[\s\S]*Custom:/);
 	});
 
 	it('.latex avec une expression', () => {
@@ -220,16 +221,22 @@ describe('B10 — rien ne s’écrit à côté de la mémoire (Q-B5)', () => {
 		['.undef f', '.supprimer f'],
 		['.unset a', '.supprimer f'],
 		['.clear', '.supprimer f'],
-		['.fns', '.objets'],
-		['.vars', '.objets'],
 		// Leurs raccourcis aussi, retirés du registre avec elles (PR C9b)
 		['.fn f(x) = x^2', 'f(x) = 2x+3'],
-		['.delete a', '.supprimer f'],
-		['.variables', '.objets']
+		['.delete a', '.supprimer f']
 	])('%s est refusée et dit quoi taper', (line, instead) => {
 		const { texts, session } = play(line);
 		expect(texts[0]).toContain(instead);
 		expect(session.memory.names).toEqual([]);
+	});
+
+	// Les listes de l'Atelier, depuis la PR D2 (les commandes par la conduite)
+	it.each([
+		['.fns', 'Aucune fonction dans tes objets. Pour en créer une : f(x) = x^2'],
+		['.vars', 'Aucune valeur dans tes objets. Pour en créer une : a = 5'],
+		['.valeurs', 'Aucune valeur dans tes objets. Pour en créer une : a = 5']
+	])('%s : la liste de l’Atelier', (line, text) => {
+		expect(last(line)).toBe(text);
 	});
 
 	it('une ligne que la session ne lit pas comme une définition ne pose rien non plus', () => {
@@ -287,8 +294,10 @@ describe('B11 — les refus de la mémoire', () => {
 		expect(session.memory.names).toEqual([]);
 	});
 
-	it('un refus du registre sans texte dit quand même son message', () => {
-		expect(last('.résoudre 2+2')).toBe("L'entrée doit être une équation (ex: 2x + 3 = 0)");
+	it('un refus sans texte du registre dit quand même un message (celui de l’Atelier)', () => {
+		expect(last('.résoudre 2+2')).toBe(
+			'Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.'
+		);
 		expect(last('.dériver')).not.toBe('');
 	});
 
@@ -313,10 +322,10 @@ describe('l’aide', () => {
 		const text = last(line);
 		expect(text.startsWith('Dans pnpm math :')).toBe(true);
 		expect(text).toContain('.objets');
-		expect(text).toContain('diff');
+		expect(text).toContain('.dériver');
 	});
 
-	it('l’aide d’une commande reste celle du registre', () => {
+	it('`.aide diff` : l’aide générale de l’Atelier, sans les mots de la session', () => {
 		expect(last('.aide diff')).not.toContain('Dans pnpm math');
 	});
 });

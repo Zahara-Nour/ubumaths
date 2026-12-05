@@ -392,7 +392,7 @@ describe('Revue de la PR 3', () => {
 
 		expect(written()).toEqual([]);
 		expect(toolbox.notice).toBe(
-			'L’intersection d’une fonction et d’un cercle n’est pas encore dans l’atelier.'
+			'L’intersection d’une fonction et d’un cercle ne se calcule pas encore.'
 		);
 	});
 
