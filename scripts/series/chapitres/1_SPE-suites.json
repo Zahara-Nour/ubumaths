@@ -1,0 +1,1799 @@
+{
+	"modeleDeChapitre": {
+		"titre": "Modéliser un phénomène discret : les suites",
+		"id": "8a9cb8f3-8f01-467f-ae02-67f90f3bc9e1"
+	},
+	"grade": "1_SPE",
+	"niveauxAcceptes": ["1_GEN"],
+	"base": "cnevnzsvixxpnurautls.supabase.co",
+	"series": [
+		{
+			"id": "4d0dcf69-e047-4996-9596-bd4ab737c1c2",
+			"title": "1ère Spé · Modes de génération · Cours",
+			"series_type": "course",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": "Modes de génération",
+			"part_name": "Généralités sur les suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : deux façons de définir une suite",
+					"templateId": "57129cb5-7c81-4e2c-b3a5-d55a12ea8b34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : suite définie explicitement ou par récurrence ?",
+					"templateId": "cc4ceb8a-4757-4011-83bc-76a5fa1c9859",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les modes de génération d'une suite",
+					"templateId": "9f740496-6e16-4eb5-9205-08104ad1bb33",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : notations uₙ₊₁, uₙ + 1, (uₙ)",
+					"templateId": "a6932b68-3701-49e3-8e92-838051e48110",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ff3482ca-9c5a-4f2c-a8e3-db452f149c21",
+			"title": "1ère Spé · Modes de génération · Méthodes",
+			"series_type": "methods",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": "Modes de génération",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : calculer un terme éloigné d'une suite",
+					"templateId": "9e029e35-4f9a-4f0d-99a3-9c64839a749f",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite définie par un motif",
+					"templateId": "9cbe0e49-5c2d-41cd-96bc-586a894803b8",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b2f54ca9-f5d9-418a-964c-2cac77dc10b6",
+			"title": "1ère Spé · Modes de génération · Applications",
+			"series_type": "applications",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": "Modes de génération",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un terme",
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "1239554b-d442-4be6-8867-d9dc38311999",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "f36ce3ff-9ae5-435e-b6c2-affe0ad902ec",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer le terme suivant",
+					"templateId": "158ecaa4-7fa7-4313-a6be-bf60fc538ab6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Termes d'une suite donnée par un algorithme",
+					"templateId": "4a51f887-48be-4eda-a58e-00ae529c15a1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître la suite que génère un algorithme",
+					"templateId": "81322162-3f57-46ab-b4c9-dd45c14f0b18",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ef5d2cce-e821-4e54-851e-b232fd0d201a",
+			"title": "1ère Spé · Modes de génération · Problèmes",
+			"series_type": "problems",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": "Modes de génération",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Motif : nombre d'éléments à une étape",
+					"templateId": "89594aa7-17b2-45cb-9991-0483d311796f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Motif : relation explicite",
+					"templateId": "05edc72b-5253-454c-91d6-b001fa50e12c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Motif : relation de récurrence",
+					"templateId": "41100a51-0ca9-436e-9d90-13ff62f01331",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2677a4ab-73e2-4dd2-8b86-71510241cf40",
+			"title": "1ère Spé · Représentation graphique · Applications",
+			"series_type": "applications",
+			"notion": "représentation graphique",
+			"notion_node_id": "320aaed2-0b03-4c5b-829e-8d85af280187",
+			"group_name": "Représentation graphique",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Placer les premiers termes d'une suite",
+					"templateId": "b2aead94-d41d-4f82-bf62-2620a590d403",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un terme sur un graphique",
+					"templateId": "a430a698-851d-40b9-b4b0-146153788397",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Associer une formule à un nuage de points",
+					"templateId": "4f8f420a-c93b-4d99-8fe2-acfac2d38cbe",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un terme sur l'escalier",
+					"templateId": "baefb288-6fb4-4fad-8e71-114145799ab6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Lire le premier terme et la raison sur un graphique",
+					"templateId": "8d4e5302-a133-441d-a618-69abb9cb4b63",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0663814b-3b9a-49bb-89a2-19fa43171cf9",
+			"title": "1ère Spé · Sens de variation · Cours",
+			"series_type": "course",
+			"notion": "sens de variation",
+			"notion_node_id": "a71c3140-1000-46ee-94aa-6934cf284c8c",
+			"group_name": "Sens de variation",
+			"part_name": "Généralités sur les suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : méthodes pour le sens de variation d'une suite",
+					"templateId": "9c19a6ab-ab08-4c50-b64e-6bbaa7f5cf08",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le sens de variation d'une suite",
+					"templateId": "947675fa-a17d-484c-94fa-c67f548816a6",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition d'une suite croissante, décroissante",
+					"templateId": "2b9ee139-76cc-41c5-a696-bce1d08aa07e",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "33960e4e-cbfc-49ee-b08a-0cf96a75d48e",
+			"title": "1ère Spé · Sens de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "sens de variation",
+			"notion_node_id": "a71c3140-1000-46ee-94aa-6934cf284c8c",
+			"group_name": "Sens de variation",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : choisir la méthode pour le sens de variation",
+					"templateId": "102fd5f2-5120-4aac-9217-2c383e4420e4",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : trouver l'erreur (sens de variation)",
+					"templateId": "77cbab8d-affa-4240-89e3-c3ba81f3ec44",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier le sens de variation (étapes)",
+					"templateId": "9371f836-a871-4e6a-9c6e-aecb38696229",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "56094835-77e8-4254-813d-8f6281ba73b5",
+			"title": "1ère Spé · Sens de variation · Applications",
+			"series_type": "applications",
+			"notion": "sens de variation",
+			"notion_node_id": "a71c3140-1000-46ee-94aa-6934cf284c8c",
+			"group_name": "Sens de variation",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer la différence de deux termes consécutifs",
+					"templateId": "1bbfa5f2-1c32-4a81-92cf-b9e7c5996977",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation à partir du signe de u(n+1) − u(n)",
+					"templateId": "ecba8a9e-bedb-478d-a324-a4f3fbdb3967",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation par le quotient u(n+1)/u(n)",
+					"templateId": "cdb5a1cf-f8df-4ab1-9305-4d1b5b790711",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer le sens de variation d'une suite sur un nuage de points",
+					"templateId": "bf3e3211-3dc9-4a91-964a-eb8a68350903",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Rang à partir duquel une suite est monotone",
+					"templateId": "63791bb6-782b-46c4-b57f-7b10921f6b99",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite par la fonction associée",
+					"templateId": "97ef3367-7ad6-4955-8e6e-979722e34c89",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "b9a33d2c-05d2-43ce-b892-f5526fae8357",
+			"title": "1ère Spé · Notion de limite · Cours",
+			"series_type": "course",
+			"notion": "définition (Limites de suites)",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Notion de limite",
+			"part_name": "Généralités sur les suites",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : conjecturer une limite à partir d'une description",
+					"templateId": "43f277b2-0bbd-470f-93ce-357bc913e4f6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une suite",
+					"templateId": "958f5f05-e87d-443c-a976-da2072563c34",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : tend vers +∞, converge vers ℓ",
+					"templateId": "ba77e306-c810-4150-98a8-c9649423c4cc",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ebc20c51-42fc-43b7-b26d-ba696280d9b9",
+			"title": "1ère Spé · Notion de limite · Applications",
+			"series_type": "applications",
+			"notion": "définition (Limites de suites)",
+			"notion_node_id": "2ba0557b-7f27-484b-b83a-d1a9f5152000",
+			"group_name": "Notion de limite",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Conjecturer la limite d'une suite",
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Comportement d'une suite sur l'escalier",
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs",
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "cd09b595-658c-46f6-8b5c-1394e84b6a1a",
+			"title": "1ère Spé · Généralités sur les suites · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": "Généralités sur les suites",
+			"part_name": "Généralités sur les suites",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur renvoyée par une fonction Python qui calcule un terme",
+					"templateId": "31a77ba9-520c-4f35-82b3-066492b512c1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite en Python",
+					"templateId": "47213fe6-916d-4a34-99b9-3c2aff317fa0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme de termes avec Python",
+					"templateId": "e4eaaf16-407c-4a8b-9ba0-a93f28312fd6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire le calcul d'une somme de termes en Python",
+					"templateId": "e3835833-6781-47de-8f09-7ebc60340a10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite de Syracuse, suite de Fibonacci en Python",
+					"templateId": "025ad9fa-e109-457c-9d46-0b5467fbce0a",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire les premiers termes de Syracuse ou de Fibonacci en Python",
+					"templateId": "cb9886cf-2784-4d9e-97cb-b0d3b494d5cf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une factorielle avec Python",
+					"templateId": "ff3a3a15-6e89-4914-99f5-d059c7789f67",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire le calcul d'une factorielle en Python",
+					"templateId": "1534a5f4-a87f-42f2-b274-bf4c4609145d",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "90720971-a1fa-45ac-8d79-0913121277eb",
+			"title": "1ère Spé · Généralités sur les suites · Bilan",
+			"series_type": "review",
+			"notion": "Généralités sur les suites",
+			"notion_node_id": "4c4951c2-b67d-433e-980e-cba64674d5df",
+			"group_name": null,
+			"part_name": "Généralités sur les suites",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : suite définie explicitement ou par récurrence ?",
+					"templateId": "cc4ceb8a-4757-4011-83bc-76a5fa1c9859",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : notations uₙ₊₁, uₙ + 1, (uₙ)",
+					"templateId": "a6932b68-3701-49e3-8e92-838051e48110",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "7703e625-8a3e-48bd-b4d3-245201766457",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme",
+					"templateId": "1239554b-d442-4be6-8867-d9dc38311999",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Exprimer le terme suivant",
+					"templateId": "158ecaa4-7fa7-4313-a6be-bf60fc538ab6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "De l'énoncé à l'expression de la suite",
+					"templateId": "45da9678-f16d-4168-9e19-aefcd4197edb",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Motif : relation de récurrence",
+					"templateId": "41100a51-0ca9-436e-9d90-13ff62f01331",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Lire un terme sur un graphique",
+					"templateId": "a430a698-851d-40b9-b4b0-146153788397",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Placer les premiers termes d'une suite",
+					"templateId": "b2aead94-d41d-4f82-bf62-2620a590d403",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le sens de variation d'une suite",
+					"templateId": "947675fa-a17d-484c-94fa-c67f548816a6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : choisir la méthode pour le sens de variation",
+					"templateId": "102fd5f2-5120-4aac-9217-2c383e4420e4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer la différence de deux termes consécutifs",
+					"templateId": "1bbfa5f2-1c32-4a81-92cf-b9e7c5996977",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation à partir du signe de u(n+1) − u(n)",
+					"templateId": "ecba8a9e-bedb-478d-a324-a4f3fbdb3967",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation par le quotient u(n+1)/u(n)",
+					"templateId": "cdb5a1cf-f8df-4ab1-9305-4d1b5b790711",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur la limite d'une suite",
+					"templateId": "958f5f05-e87d-443c-a976-da2072563c34",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite",
+					"templateId": "849aabbc-4576-4644-a5c6-5b840b4dbbb9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comportement d'une suite sur l'escalier",
+					"templateId": "146a7c79-ad5c-443c-85a1-c8d0014c2ad8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur renvoyée par une fonction Python qui calcule un terme",
+					"templateId": "31a77ba9-520c-4f35-82b3-066492b512c1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer une somme de termes avec Python",
+					"templateId": "e4eaaf16-407c-4a8b-9ba0-a93f28312fd6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : calculer un terme éloigné d'une suite",
+					"templateId": "9e029e35-4f9a-4f0d-99a3-9c64839a749f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : relation de récurrence ou formule explicite ?",
+					"templateId": "37c78d5e-347c-46ba-a70c-21d99917d75e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : suite définie par un motif",
+					"templateId": "9cbe0e49-5c2d-41cd-96bc-586a894803b8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : définition d'une suite croissante, décroissante",
+					"templateId": "2b9ee139-76cc-41c5-a696-bce1d08aa07e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : étudier le sens de variation (étapes)",
+					"templateId": "9371f836-a871-4e6a-9c6e-aecb38696229",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite par la fonction associée",
+					"templateId": "97ef3367-7ad6-4955-8e6e-979722e34c89",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Conjecturer la limite d'une suite d'après des valeurs",
+					"templateId": "494426b8-f625-45d4-bac6-972a78a3e758",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "fe0c4179-8977-476f-92a7-9a4f9ec2f812",
+			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Cours",
+			"series_type": "course",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite arithmétique",
+					"templateId": "cd169e7f-0d79-4893-82eb-68c7944bef7e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur les suites arithmétiques",
+					"templateId": "98962cae-001d-4b0a-af06-ea69703cf06d",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une suite arithmétique selon sa raison",
+					"templateId": "24b7e5dc-4d78-4039-8e9e-24d4bffeed4d",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représentation graphique d'une suite arithmétique",
+					"templateId": "b0992067-bf43-4366-9869-4257a97266ae",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "47be0ce6-e2a5-48ed-8b2d-31fad0805768",
+			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : démontrer qu'une suite est arithmétique (étapes)",
+					"templateId": "a9d3af96-8fe0-4571-a1f2-8922ae4aadf8",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?",
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique",
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2d7f0e13-bc48-4b81-9bf7-d3526eec2e91",
+			"title": "1ère Spé · Arithmétiques · Définition et sens de variation · Applications",
+			"series_type": "applications",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa forme explicite",
+					"templateId": "d2943133-ebf7-424d-946a-8fed6cfa76be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence",
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes",
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique sur un nuage de points",
+					"templateId": "55bb8507-9f2e-4e1d-b190-fc8f356c8f4c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "1315d326-1a4b-4abc-af93-f8ab9aeecc66",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution à accroissement constant",
+					"templateId": "98c3f740-1fae-440f-a5d1-142a85029a36",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmétique et fonction affine",
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite arithmétique",
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8e22f070-1c52-4b1c-86fc-0848ea67b18a",
+			"title": "1ère Spé · Arithmétiques · Terme général · Cours",
+			"series_type": "course",
+			"notion": "terme général (arithmétiques)",
+			"notion_node_id": "51c396af-438d-4b70-9e45-0dc7ffb39549",
+			"group_name": "Terme général",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule du terme général d'une suite arithmétique",
+					"templateId": "74333045-1969-4a61-85d2-6627e2956f3b",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : terme général d'une suite arithmétique (carte)",
+					"templateId": "d60b13b6-ad3d-430e-8fd6-96058a616b10",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite arithmétique",
+					"templateId": "d3e06ee8-c863-46ab-834a-573c5e03d730",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "f5b08d91-614d-433a-b54d-de564dde1a8b",
+			"title": "1ère Spé · Arithmétiques · Terme général · Applications",
+			"series_type": "applications",
+			"notion": "terme général (arithmétiques)",
+			"notion_node_id": "51c396af-438d-4b70-9e45-0dc7ffb39549",
+			"group_name": "Terme général",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "373fc5b4-63af-409d-a1b9-1320ae9b3b75",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "0af4bf32-b97e-493d-bea4-917b6bbdf6f2",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "8ba4bd1c-0102-41ed-a3a5-88f643204378",
+			"title": "1ère Spé · Arithmétiques · Somme des termes · Cours",
+			"series_type": "course",
+			"notion": "somme des termes (arithmétiques)",
+			"notion_node_id": "3890b49e-ea75-49dd-8ecf-8a82671a79f1",
+			"group_name": "Somme des termes",
+			"part_name": "Suites arithmétiques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule de 1 + 2 + ⋯ + n",
+					"templateId": "9bfe6c4c-a0b9-4590-9f3f-3115bc628741",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de termes consécutifs d'une suite arithmétique",
+					"templateId": "e2743a04-3a87-4781-abae-4b402edb9b75",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre de termes d'une somme",
+					"templateId": "252e85d9-3493-49b4-bc3b-6ca1462077e3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite arithmétique ?",
+					"templateId": "d5f82a95-cfa5-4c8e-94ac-b43002221657",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "60f629a3-8c51-417d-8a88-563971af2b29",
+			"title": "1ère Spé · Arithmétiques · Somme des termes · Applications",
+			"series_type": "applications",
+			"notion": "somme des termes (arithmétiques)",
+			"notion_node_id": "3890b49e-ea75-49dd-8ecf-8a82671a79f1",
+			"group_name": "Somme des termes",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme de termes consécutifs d'une suite arithmétique",
+					"templateId": "44b32cad-1803-4ff2-a649-4c502610b43c",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des premiers entiers",
+					"templateId": "ef807ee9-f95b-469a-a6a8-4232e933b4c6",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes d'une suite arithmétique en situation",
+					"templateId": "87a4c384-1de1-4430-959b-c654a58c43dc",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "9bee9316-e8d7-4213-95b5-b63659f005a2",
+			"title": "1ère Spé · Suites arithmétiques · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": "Suites arithmétiques",
+			"part_name": "Suites arithmétiques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer le terme général d'une suite arithmétique",
+					"templateId": "a81c4c9f-7a25-48a4-89c4-d48cadf0fa1b",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la somme 1 + 2 + ⋯ + n",
+					"templateId": "5fbb9a04-d4c3-4810-b717-075493df916b",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ef783c82-2125-414a-bea8-df03bb44659d",
+			"title": "1ère Spé · Suites arithmétiques · Bilan",
+			"series_type": "review",
+			"notion": "Suites arithmétiques",
+			"notion_node_id": "7ed1251c-fd0a-4319-8715-aeac8e2dee22",
+			"group_name": null,
+			"part_name": "Suites arithmétiques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur les suites arithmétiques",
+					"templateId": "98962cae-001d-4b0a-af06-ea69703cf06d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : sens de variation d'une suite arithmétique selon sa raison",
+					"templateId": "24b7e5dc-4d78-4039-8e9e-24d4bffeed4d",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : représentation graphique d'une suite arithmétique",
+					"templateId": "b0992067-bf43-4366-9869-4257a97266ae",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle méthode pour une suite arithmétique ?",
+					"templateId": "86db3cc4-5386-470f-9e49-a19792245c85",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : démontrer qu'une suite est arithmétique (étapes)",
+					"templateId": "a9d3af96-8fe0-4571-a1f2-8922ae4aadf8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa forme explicite",
+					"templateId": "d2943133-ebf7-424d-946a-8fed6cfa76be",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de sa relation de récurrence",
+					"templateId": "f63408c5-ec96-4a17-92bc-15796e0b9a61",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique à partir de ses premiers termes",
+					"templateId": "61e2ac1f-c21d-46ce-b5e2-57a72b9680af",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite arithmétique",
+					"templateId": "c23840b6-f01c-4d33-ac40-4c5f9c2b6eab",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite arithmétique",
+					"templateId": "5cb7f6ce-8c71-4874-9b42-cd9afd4a1c29",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Suite arithmétique et fonction affine",
+					"templateId": "bd27e002-ca19-444e-948b-f8ed4fc8bbb5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite arithmétique",
+					"templateId": "74333045-1969-4a61-85d2-6627e2956f3b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite arithmétique",
+					"templateId": "65e96f31-31fe-4c2b-b894-e689b998b849",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite arithmétique",
+					"templateId": "a8b51d16-261f-4acd-a2c2-933d3ea9bab5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "0af4bf32-b97e-493d-bea4-917b6bbdf6f2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de 1 + 2 + ⋯ + n",
+					"templateId": "9bfe6c4c-a0b9-4590-9f3f-3115bc628741",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre de termes d'une somme",
+					"templateId": "252e85d9-3493-49b4-bc3b-6ca1462077e3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes consécutifs d'une suite arithmétique",
+					"templateId": "44b32cad-1803-4ff2-a649-4c502610b43c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des premiers entiers",
+					"templateId": "ef807ee9-f95b-469a-a6a8-4232e933b4c6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer le terme général d'une suite arithmétique",
+					"templateId": "a81c4c9f-7a25-48a4-89c4-d48cadf0fa1b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la somme 1 + 2 + ⋯ + n",
+					"templateId": "5fbb9a04-d4c3-4810-b717-075493df916b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas arithmétique",
+					"templateId": "2e6b5733-11ef-4cc8-bb4e-576e1c29bf17",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite arithmétique",
+					"templateId": "d3e06ee8-c863-46ab-834a-573c5e03d730",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite arithmétique ?",
+					"templateId": "d5f82a95-cfa5-4c8e-94ac-b43002221657",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes d'une suite arithmétique en situation",
+					"templateId": "87a4c384-1de1-4430-959b-c654a58c43dc",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "854bd950-74d9-40b7-848a-b24138942ff7",
+			"title": "1ère Spé · Géométriques · Définition et sens de variation · Cours",
+			"series_type": "course",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : définition d'une suite géométrique",
+					"templateId": "20ecab00-054c-4b8a-a68e-55755edafc03",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le sens de variation d'une suite géométrique",
+					"templateId": "93f113af-e4a5-4344-869d-94187669f345",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quand une suite géométrique est-elle croissante ?",
+					"templateId": "97088e3d-75fc-4936-bbf8-857227661b45",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a20ba53c-14e4-465b-8536-a7d4c5fd69d5",
+			"title": "1ère Spé · Géométriques · Définition et sens de variation · Méthodes",
+			"series_type": "methods",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Cours : démontrer qu'une suite est géométrique (étapes)",
+					"templateId": "6586e882-13d0-45f2-b445-a2fb20a5b701",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : trouver l'erreur (suite géométrique)",
+					"templateId": "a43de156-28a4-4a65-90d9-97c5f2deee18",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas géométrique",
+					"templateId": "e5bcf304-ea9f-4add-971f-21678964a97b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "2dd3030f-2c59-4402-b06d-ba3f1aec6914",
+			"title": "1ère Spé · Géométriques · Définition et sens de variation · Applications",
+			"series_type": "applications",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Définition et sens de variation",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Reconnaître une suite géométrique à partir de sa forme explicite",
+					"templateId": "84114cb2-cb00-4526-a9d3-a03a3a15976b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de sa relation de récurrence",
+					"templateId": "cea65372-59a4-48b7-adeb-ffd56d6cf8d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de ses premiers termes",
+					"templateId": "fcf1057e-da6f-40ce-b40d-5a66830d44b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique sur un nuage de points",
+					"templateId": "d1010214-1537-4b3d-9b99-1b3718a5d981",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite géométrique",
+					"templateId": "85afd455-84a0-4caa-82c0-36840b19a219",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite géométrique",
+					"templateId": "349e1be5-65c5-49ce-b8e5-627a0c4a0bf5",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution à taux constant",
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique de raison positive",
+					"templateId": "5042401b-ceb0-4dc2-aa48-b83e90ee4bf2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique, quelle que soit sa raison",
+					"templateId": "2938b16b-952e-4700-95eb-628bf1260c64",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "881ea983-ad1a-49d8-830d-a470408e0767",
+			"title": "1ère Spé · Géométriques · Terme général · Cours",
+			"series_type": "course",
+			"notion": "terme général (géométriques)",
+			"notion_node_id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"group_name": "Terme général",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : terme général d'une suite géométrique (carte)",
+					"templateId": "f39405e8-e6e7-41c2-8ee0-0cdc7e4affe4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+					"templateId": "bce85a8f-b47b-4f16-ad84-13c83e9a0f1b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "e17db2d7-a00d-4ddf-abbf-041e1c46c630",
+			"title": "1ère Spé · Géométriques · Terme général · Applications",
+			"series_type": "applications",
+			"notion": "terme général (géométriques)",
+			"notion_node_id": "c89e6615-e4f2-447e-baba-ac49c14dee5a",
+			"group_name": "Terme général",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Calculer un terme d'une suite géométrique",
+					"templateId": "727fb88a-0cb7-4937-88c7-c522dffe04f4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique",
+					"templateId": "cf51cb93-c89b-477d-bfed-eb3cffae5edf",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique",
+					"templateId": "e67b1cbd-3a00-4379-bb4c-5a39ddff360f",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique",
+					"templateId": "eca755e6-dd1f-4a49-996d-88168fcfc4e5",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "fc921674-ee4f-488c-9fe4-5598795c0508",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "95c38330-063f-4ade-b1ae-152b84bce20f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "31e26dcb-0753-499d-8d6a-b3f668b6b6b0",
+			"title": "1ère Spé · Géométriques · Somme des termes · Cours",
+			"series_type": "course",
+			"notion": "somme des termes (géométriques)",
+			"notion_node_id": "2adca282-538d-4779-81aa-84b368d1765f",
+			"group_name": "Somme des termes",
+			"part_name": "Suites géométriques",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : formule de 1 + q + ⋯ + qⁿ",
+					"templateId": "53facec2-c6a6-4d77-8880-74ca4d3d43df",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : somme de termes consécutifs d'une suite géométrique",
+					"templateId": "7f63ea6b-63dc-4123-a4dc-8cc6043d0942",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : nombre de termes d'une somme",
+					"templateId": "252e85d9-3493-49b4-bc3b-6ca1462077e3",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite géométrique ?",
+					"templateId": "df2538e5-7d2f-4474-83f1-c139f4719981",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "674947ff-1049-4d53-a2dc-b5b0b7443e35",
+			"title": "1ère Spé · Géométriques · Somme des termes · Applications",
+			"series_type": "applications",
+			"notion": "somme des termes (géométriques)",
+			"notion_node_id": "2adca282-538d-4779-81aa-84b368d1765f",
+			"group_name": "Somme des termes",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Somme de termes consécutifs d'une suite géométrique",
+					"templateId": "b72fae4a-f8c1-4758-a4d7-9a7523cda877",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des puissances successives de q",
+					"templateId": "e7cfe442-6653-4f97-a74e-08b8853d3305",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes d'une suite géométrique en situation",
+					"templateId": "81fd9797-4e4d-4551-947d-1bfac58a45fa",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "23ff6adc-4d15-4582-b9ec-db7104f401d7",
+			"title": "1ère Spé · Suites géométriques · Démonstrations",
+			"series_type": "proofs",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": "Suites géométriques",
+			"part_name": "Suites géométriques",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Démontrer le terme général d'une suite géométrique",
+					"templateId": "acaeb02a-e934-43b6-99bc-46bb1ffb4f0f",
+					"quantity": 4,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la somme 1 + q + ⋯ + qⁿ",
+					"templateId": "b554a47f-1b2e-4530-a979-44d785890adf",
+					"quantity": 4,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ae229d1c-25a9-4d52-a822-af5f1a72886a",
+			"title": "1ère Spé · Suites géométriques · Bilan",
+			"series_type": "review",
+			"notion": "Suites géométriques",
+			"notion_node_id": "c90700c5-6111-437b-b66f-fdc76f3b1720",
+			"group_name": null,
+			"part_name": "Suites géométriques",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : vrai ou faux sur le sens de variation d'une suite géométrique",
+					"templateId": "93f113af-e4a5-4344-869d-94187669f345",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quand une suite géométrique est-elle croissante ?",
+					"templateId": "97088e3d-75fc-4936-bbf8-857227661b45",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : démontrer qu'une suite est géométrique (étapes)",
+					"templateId": "6586e882-13d0-45f2-b445-a2fb20a5b701",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : trouver l'erreur (suite géométrique)",
+					"templateId": "a43de156-28a4-4a65-90d9-97c5f2deee18",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de sa forme explicite",
+					"templateId": "84114cb2-cb00-4526-a9d3-a03a3a15976b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de sa relation de récurrence",
+					"templateId": "cea65372-59a4-48b7-adeb-ffd56d6cf8d1",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite géométrique à partir de ses premiers termes",
+					"templateId": "fcf1057e-da6f-40ce-b40d-5a66830d44b9",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Déterminer la raison d'une suite géométrique",
+					"templateId": "85afd455-84a0-4caa-82c0-36840b19a219",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution à taux constant",
+					"templateId": "b6753dff-47c1-40c6-8001-aebdf1e436d0",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Sens de variation d'une suite géométrique, quelle que soit sa raison",
+					"templateId": "2938b16b-952e-4700-95eb-628bf1260c64",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule du terme général d'une suite géométrique",
+					"templateId": "5394f049-d2f5-4b46-a7e9-6e0c964c77f6",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Terme général d'une suite géométrique",
+					"templateId": "e67b1cbd-3a00-4379-bb4c-5a39ddff360f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique",
+					"templateId": "cf51cb93-c89b-477d-bfed-eb3cffae5edf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Calculer un terme d'une suite géométrique",
+					"templateId": "727fb88a-0cb7-4937-88c7-c522dffe04f4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Deviner le terme général à partir d'une liste des premiers termes",
+					"templateId": "fc921674-ee4f-488c-9fe4-5598795c0508",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : formule de 1 + q + ⋯ + qⁿ",
+					"templateId": "53facec2-c6a6-4d77-8880-74ca4d3d43df",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes consécutifs d'une suite géométrique",
+					"templateId": "b72fae4a-f8c1-4758-a4d7-9a7523cda877",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme des puissances successives de q",
+					"templateId": "e7cfe442-6653-4f97-a74e-08b8853d3305",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer le terme général d'une suite géométrique",
+					"templateId": "acaeb02a-e934-43b6-99bc-46bb1ffb4f0f",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Démontrer la somme 1 + q + ⋯ + qⁿ",
+					"templateId": "b554a47f-1b2e-4530-a979-44d785890adf",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : montrer qu'une suite n'est pas géométrique",
+					"templateId": "e5bcf304-ea9f-4add-971f-21678964a97b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : vrai ou faux sur le terme général d'une suite géométrique",
+					"templateId": "bce85a8f-b47b-4f16-ad84-13c83e9a0f1b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : quelle formule pour une somme de termes d'une suite géométrique ?",
+					"templateId": "df2538e5-7d2f-4474-83f1-c139f4719981",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Somme de termes d'une suite géométrique en situation",
+					"templateId": "81fd9797-4e4d-4551-947d-1bfac58a45fa",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "a50868b2-8829-454e-a856-52670ef2253b",
+			"title": "1ère Spé · Arithmétique ou géométrique ? · Cours",
+			"series_type": "course",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Arithmétique ou géométrique ?",
+			"part_name": "Modéliser une évolution",
+			"form": "flash",
+			"items": [
+				{
+					"modele": "Cours : arithmétique ou géométrique ? (situation)",
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : accroissement constant, taux constant",
+					"templateId": "01c36f90-5c4b-4ea4-9fb0-d2de97122c2f",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "348f93c8-284e-4a21-8280-42eb42ec9d46",
+			"title": "1ère Spé · Arithmétique ou géométrique ? · Méthodes",
+			"series_type": "methods",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Arithmétique ou géométrique ?",
+			"part_name": "Modéliser une évolution",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?",
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "0ad888c7-c1ed-4385-857e-8328e8db8aee",
+			"title": "1ère Spé · Arithmétique ou géométrique ? · Problèmes",
+			"series_type": "problems",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": "Arithmétique ou géométrique ?",
+			"part_name": "Modéliser une évolution",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Évolution en pourcentage et suite géométrique",
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts simples",
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts composés",
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique ou géométrique sur un nuage de points",
+					"templateId": "d2067413-da43-42bb-a24c-642d2a3cc5e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle",
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"quantity": 3,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "ec3b9669-6466-4ec0-b704-5e00c5af8e71",
+			"title": "1ère Spé · Seuil · Applications",
+			"series_type": "applications",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une évolution",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Seuil d'une suite arithmétique par le calcul",
+					"templateId": "eb9517ed-85ed-4702-b8d0-e155f5a5d474",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, par le calcul",
+					"templateId": "7314d829-b61a-4bf8-8a6a-0df9770bb60c",
+					"quantity": 2,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "87644f66-4f11-49d4-8613-f650145bfc3b",
+			"title": "1ère Spé · Seuil · Algorithmes",
+			"series_type": "algorithms",
+			"notion": "seuil",
+			"notion_node_id": "a751dbea-ec1a-4e53-b0fc-14299cf28f91",
+			"group_name": "Seuil",
+			"part_name": "Modéliser une évolution",
+			"form": "typing",
+			"items": [
+				{
+					"modele": "Valeur renvoyée par une fonction Python de seuil",
+					"templateId": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+					"quantity": 3,
+					"delay": 0
+				},
+				{
+					"modele": "Écrire un algorithme de seuil en Python",
+					"templateId": "44196bc2-c1f7-4c66-8727-fb31d3a61dc4",
+					"quantity": 2,
+					"delay": 0
+				}
+			]
+		},
+		{
+			"id": "be9fb26f-ddfe-485c-9a82-01138a321536",
+			"title": "1ère Spé · Modéliser une évolution · Bilan",
+			"series_type": "review",
+			"notion": "Modèles d'évolution",
+			"notion_node_id": "2e8fffa8-99c2-4048-a96a-a3311925645f",
+			"group_name": null,
+			"part_name": "Modéliser une évolution",
+			"form": "interactive",
+			"items": [
+				{
+					"modele": "Cours : arithmétique ou géométrique ? (situation)",
+					"templateId": "5dadd081-d6ba-4df6-be07-d42f4a27ade2",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : coefficient multiplicateur d'une évolution",
+					"templateId": "cd8ec0e7-d454-44ce-9139-9c4e0a7e9252",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Évolution en pourcentage et suite géométrique",
+					"templateId": "aeb1389d-0805-4421-9b25-1fcb4e4f4670",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Intérêts simples ou composés : nature de la suite",
+					"templateId": "c90fa022-9493-4812-adb7-c785babee9d4",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts composés",
+					"templateId": "27d77564-e109-4681-8a64-13a3ee1729cd",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur d'un placement à intérêts simples",
+					"templateId": "103cf8d9-a014-44d0-a4a0-08d94749a60e",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Reconnaître une suite arithmétique ou géométrique sur un nuage de points",
+					"templateId": "d2067413-da43-42bb-a24c-642d2a3cc5e8",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite arithmétique par le calcul",
+					"templateId": "eb9517ed-85ed-4702-b8d0-e155f5a5d474",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Seuil d'une suite géométrique avec un tableau de valeurs",
+					"templateId": "0b686e01-725c-448d-9e10-b295cf9b4128",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, par le calcul",
+					"templateId": "7314d829-b61a-4bf8-8a6a-0df9770bb60c",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Problème de seuil d'une évolution exponentielle, sur un graphique",
+					"templateId": "1a82af47-4609-4627-b1fb-295afa41d32b",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Valeur renvoyée par une fonction Python de seuil",
+					"templateId": "19961e67-88c4-43bf-a76b-6a2af61dedf3",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Cours : croissance linéaire ou exponentielle",
+					"templateId": "bb7ea1ae-e8dc-4ada-8305-384584d81e71",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser des relevés, différences ou quotients ?",
+					"templateId": "70ace26c-f114-484c-96f2-9030d39cd923",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : modéliser une situation par une suite (étapes)",
+					"templateId": "54a012bf-b4ca-4248-aee0-010159e1fefe",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Méthode : trouver un seuil, par le calcul ou par un algorithme ?",
+					"templateId": "8222c89c-aadc-44d4-8d61-3cb179e45638",
+					"quantity": 1,
+					"delay": 0
+				},
+				{
+					"modele": "Comparer une évolution linéaire et une évolution exponentielle",
+					"templateId": "4057b985-53e1-4849-bca2-005881e0c74b",
+					"quantity": 1,
+					"delay": 0
+				}
+			]
+		}
+	]
+}
