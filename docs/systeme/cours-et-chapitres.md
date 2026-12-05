@@ -241,8 +241,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   notion (règles 1 et 2 posées en base) ; un modèle sans nœud se range d'abord. L'édition d'un
   exercice propose, pour chacun de **ses niveaux** (et ceux de ses points déjà tagués, pour
   pouvoir les retirer), les points posés sur l'un de ses nœuds de
-  rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun, et
-  aucun écran ne range un exercice (rangements posés par migration).
+  rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun :
+  le prof le range d'abord, dans le bloc « Notions » de la même page ([exercices.md](exercices.md)).
 - Écritures de points (POST `coverage`, POST `exercise-tags`, points cochés à la création d'une
   séance) : un point archivé est refusé (**400** « Point archivé »), ou écarté à la création.
   Les DELETE de `coverage`, `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro
