@@ -388,7 +388,7 @@ pr:merger` lancé juste après un push lit la CI de l'ancien commit ; sonder par
   **calculatrice** d'un futur chantier. Il rend la **réponse brute**, la même pour tous. Un outil
   habille la réponse, il ne la remplace jamais.
 - **D2** La forme de la réponse = **la forme propre** du travail `tidy` / `simplify` :
-  [ADR 0032](../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (forme cible selon le but de la
+  [ADR 0032](../../adr/0032-la-forme-affichee-se-choisit-par-le-but.md) (forme cible selon le but de la
   commande, puis `tidy`). Table : `docs/systeme/mathast/README.md` § Quelle fonction pour quel besoin.
 - **D3** **Les étapes restent dans l'Atelier** seulement. Elles doivent aboutir à la réponse du
   registre.
@@ -1256,7 +1256,7 @@ complet d'abord, sans coder, rendu à David avec la phase 0.
 
 ## Frontière de la virgule — inventaire et phase 0 (2026-11-29, À VALIDER par David)
 
-ADR écrit : [0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md) ; glossaire :
+ADR écrit : [0046](../../adr/0046-registre-en-langue-interne-une-porte-traduit.md) ; glossaire :
 « langue interne », « langue de saisie », « registre des commandes » (`CONTEXT.md`). Aucun code.
 
 ### Qui traduit quoi aujourd'hui (grep du 2026-11-29, hors tests)

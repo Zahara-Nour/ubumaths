@@ -1,7 +1,7 @@
 # Calculatrice de Chiphre — journal de chantier
 
 > Session `calc`, ouverte le 2026-12-01. Pas de worktree : rien n'est codé, le code viendra après
-> l'étape D du chantier [`registre-reference`](registre-reference-progress.md).
+> l'étape D du chantier [`registre-reference`](../archive/wip/registre-reference-progress.md).
 
 ## Reprendre ici
 
