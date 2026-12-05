@@ -354,7 +354,6 @@ function withExpressionAnswer(result: ReplExecutionResult): ReplExecutionResult 
 /** Une comparaison que le calcul ne tranche pas : refus destiné à l'élève (décision C du lot 2) */
 export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
 
-/** Un refus en français, dit tel quel. */
 /**
  * Le refus d'une commande d'écriture sans expression, ou de `.équivalent` à un seul
  * membre (PR C9a : les phrases de l'Atelier) ; `null` sinon.
@@ -370,6 +369,7 @@ function unreadCommandRefusal(command: string, args: string): string | null {
 	return null;
 }
 
+/** Un refus en français, dit tel quel. */
 function refusedResult(message: string): ReplExecutionResult {
 	return { success: false, output: message, error: { code: 'INPUT_REFUSED', message } };
 }

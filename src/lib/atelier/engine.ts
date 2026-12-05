@@ -232,20 +232,33 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 		...(sets.size > 0 && { sets }),
 		...(piecewise.size > 0 && { piecewise })
 	};
-	const live = withConsoleState(context, memory);
-	contexts.set(memory, { mark, context: live });
-	return live;
+	contexts.set(memory, { mark, context });
+	return context;
 }
 
+/** Le contexte de la console, par contexte des objets : refait quand les objets changent. */
+const consoleContexts = new WeakMap<CalculationContext, CalculationContext>();
+
 /**
- * Le mode et la dernière réponse (PR C9a) : lus dans la mémoire à chaque lecture
- * du contexte, sans changer sa marque — ils bougent à chaque ligne, les objets non.
+ * Le contexte de calcul d'une LIGNE DE LA CONSOLE (PR C9a) : celui des objets, plus
+ * le mode exact / décimal et la dernière réponse, lus dans la mémoire à chaque
+ * lecture — ils bougent à chaque ligne, les objets non. La grille et le tableau de
+ * valeurs prennent `calculationContextOf`, sans eux : une case `=1/3` reste exacte
+ * en mode décimal, et ne dépend pas de l'heure où elle a été tapée (revue de C9a).
  */
-function withConsoleState(context: CalculationContext, memory: ObjectMemory): CalculationContext {
-	return Object.defineProperties(context, {
-		mode: { get: () => memory.calcMode, enumerable: true },
-		previous: { get: () => memory.lastAnswer, enumerable: true }
-	});
+export function consoleContextOf(memory: ObjectMemory): CalculationContext {
+	const context = calculationContextOf(memory);
+	const known = consoleContexts.get(context);
+	if (known !== undefined) return known;
+	const live: CalculationContext = Object.defineProperties(
+		{ ...context },
+		{
+			mode: { get: () => memory.calcMode, enumerable: true },
+			previous: { get: () => memory.lastAnswer, enumerable: true }
+		}
+	);
+	consoleContexts.set(context, live);
+	return live;
 }
 
 /**

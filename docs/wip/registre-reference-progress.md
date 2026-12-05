@@ -6,17 +6,23 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 de C9 écrite._
+_Mis à jour le 2026-12-05, C9a codée, revue et corrigée, pas encore poussée._
 
-- **État** : phase 0 de **C9** écrite (section « PR C9 — phase 0 », en bas) : mode dans la
-  mémoire, dernière réponse, retrait du sac et des sept commandes, gardes, doc versée. Rien n'est
-  codé. Sonde : `src/lib/atelier/__tests__/dernier-etat-cache.test.ts` (deviendra le test).
-- **Prochaine action** : selon les réponses, tests rouges puis code (C9a si Q-C9-3 (b)).
-- **En attente de David** : Q-C9-1 (qui garde la dernière réponse), Q-C9-2 (retrait des
-  commandes du sac), Q-C9-3 (découpage).
-- **Pièges** : jamais de commande de la liste `ask` en cours de route, David est à distance ;
-  une sonde vitest se met dans le fichier de test FINAL. V188 : K11b.
+- **État** : phase 0 de C9 validée (Q-C9-1 (a), Q-C9-2 (a), Q-C9-3 (b) : C9a puis C9b). **C9a**
+  (mode et dernière réponse tenus par la mémoire) commitée sur la branche : tests verts (serveur
+  Atelier, `pnpm math`, registre, calculatrice, mathAST), `check:incremental` 0, cliquet tenu,
+  revue Opus corrigée, vu à l'écran (Chrome ; #1333 = E100, connu). Section « PR C9a — fait ».
+- **Prochaine action** : relancer `pnpm test:client src/lib/components/atelier src/lib/atelier`
+  (lancé avant le `/clear`, résultat non lu) ; `docs:check-a-jour --depuis origin/main` ; push,
+  PR, `pnpm pr:merger <n>` ; puis phase C9b (retrait du sac et des commandes, gardes, doc versée).
+- **En attente de David** : rien. Lui dire : la calculatrice ne reprend plus la dernière
+  expression (`simplifier` tapé seul) — changé sans demande, voir « PR C9a — fait ».
+- **Pièges** : ⛔ `test:verifs` en `--project=ordi-chrome` seulement, jamais WebKit (bug
+  Playwright #43066, WindowServer) ; une commande tapée SEULE dans le champ est complétée par
+  Entrée (e2e) ; jamais de commande de la liste `ask`. V188 : K11b.
 - **Worktree / branche** : `ubumaths-wt-registre-reference-c9`, `refactor/registre-reference-c9`.
+
+- **Bloc précédent (phase 0 de C9 écrite)** : en attente des réponses de David.
 
 - **Bloc précédent (après #3662)** : C8c mergée ; prochaine : phase 0 de C9.
 
@@ -6988,3 +6994,34 @@ dans `src`. Revue : `code-reviewer` Opus. Pas de migration, pas de données d'é
 Q-C9-1 (a) la dernière réponse est gardée par la mémoire des objets ; Q-C9-2 (a) les sept
 commandes, `:=`, `<-`, `.vars`, `.fns` du moteur retirés du registre ; Q-C9-3 (b) deux PR,
 **C9a** mode et dernière réponse, **C9b** retrait du sac et des commandes, gardes, doc versée.
+
+### PR C9a — fait (2026-12-05)
+
+- **Registre** : avec un contexte, le mode (`context.mode`, absent = exact) et la dernière réponse
+  (`context.previous`, `LastAnswer` : expression, grandeur, écriture vue) sont posés au début de
+  l'appel et remis ensuite (`withContext`) ; la porte rend `mode` quand la ligne le règle et
+  `lastAnswer` quand elle change (`withAnswerState`). `.mode`, `.exact`, `.decimal` : phrases de
+  l'Atelier, `décimal` avec ou sans accent (`cli/core/calculation-mode.ts`). `.latex` / `.texte`
+  nus et `.équivalent` à un membre refusés par le registre ; les deux refus de `calcul.ts` retirés.
+  Sans contexte, le sac d'avant (C9b).
+- **Mémoire** : `calcMode` dans le rangement prêté (comme `angleUnit`, la carte d'une mesure le
+  suit), `lastAnswer` à côté (ni rangée, ni enregistrée, ni annulée). `consoleContextOf(memory)`
+  (`engine.ts`) : le contexte des objets plus ces deux-là, en lecture directe ;
+  `calculationContextOf` reste sans eux (grille, tableau de valeurs, calculatrice).
+- **Atelier** : `calculate` range ce que rend le registre, sauf une session `quiet` (carte d'une
+  mesure, essai de `convertNaturally`) ; plus de recopie du mode par le pupitre ni dans le moteur
+  des cartes ; `Atelier.setCalcMode` retiré. **`pnpm math`** range pareil (`session.ts`).
+- **Tests** : `dernier-etat-cache.test.ts` (19) ; rouge par la sonde (10 sur 17 avant le code,
+  les 7 verts gardent le comportement d'aujourd'hui). `calculation-context.test.ts` et
+  `series-avec-valeurs.test.ts` remis d'accord (ils vérifiaient que le moteur gardait l'état).
+  Vu à l'écran : `e2e/verifs/atelier-mode-derniere-reponse.spec.ts` + `atelier-console` +
+  `atelier-calcul`, Chrome et iPhone : tout vert sauf #1333 grapheur (E100, connu, antérieur).
+  Une commande tapée SEULE dans le champ (`.mode`, `.hash`) est complétée par Entrée : vérifiée
+  par les tests unitaires seulement.
+- **Revue `code-reviewer` Opus** — corrigé avec son test : le mode passait par le contexte commun,
+  donc la grille (`=1/3` → `0,3333` selon l'heure de la saisie) et le tableau de valeurs (`.tabuler
+f de 1/3 à 1 pas 1/3` cassé en décimal, défaut déjà là avant pour `.tabuler` tapé) le lisaient →
+  `consoleContextOf` pour la console seule. Commentaire déplacé, `setCalcMode` mort : corrigés.
+  **Changé sans demande** : la calculatrice ne reprend plus la dernière expression (`simplifier`
+  tapé seul → « Rien à simplifier… ») ; elle a son `Ans`, et personne ne tapait une commande
+  nue (dit à David).

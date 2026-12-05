@@ -229,3 +229,25 @@ describe('le registre ne retient rien (C9-N6)', () => {
 		expect(engine.executeTyped('.convert m', empty).success).toBe(false);
 	});
 });
+
+describe('le mode de la console ne touche ni la grille ni le tableau (revue de C9a)', () => {
+	function shown(atelier: Atelier, column: number, row: number): string {
+		const value = atelier.cellValue(column, row);
+		return value.kind === 'number' ? value.shown : value.kind;
+	}
+
+	it('une case `=1/3` posée en mode décimal reste exacte', () => {
+		const made = atelierSession();
+		inAtelier(made, '.mode décimal');
+		made.atelier.editCells([{ column: 0, row: 1, text: '=1/3' }]);
+		expect(shown(made.atelier, 0, 1)).toBe('1/3');
+	});
+
+	it('`.tabuler` en mode décimal tabule comme en exact', () => {
+		const made = atelierSession();
+		inAtelier(made, 'f(x) = x^2');
+		inAtelier(made, '.mode décimal');
+		expect(inAtelier(made, '.tabuler f de 1/3 à 1 pas 1/3')).toContain('3 lignes');
+		expect(shown(made.atelier, 1, 1)).toBe('1/9');
+	});
+});

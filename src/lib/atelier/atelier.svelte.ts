@@ -1347,10 +1347,6 @@ export class Atelier {
 		return this.memory.calcMode;
 	}
 
-	setCalcMode(mode: 'exact' | 'decimal'): void {
-		this.memory.setCalcMode(mode);
-	}
-
 	/**
 	 * Le déplacement des points à la souris (réglage, 2026-10-22) : aimanté ou
 	 * fluide. Un réglage de ce navigateur, hors `serialize()` ; rien à recalculer.

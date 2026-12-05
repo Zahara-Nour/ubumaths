@@ -46,7 +46,7 @@ import {
 	withLatexFunctionNames
 } from './parse';
 import { INTERNAL_LETTER, renameVariable, typedLetterOf } from './letter';
-import { calculationContextOf, expressionOf } from './engine';
+import { calculationContextOf, consoleContextOf, expressionOf } from './engine';
 import { solvePiecewiseEquation } from './piecewise-solve';
 import { piecewiseEquationOf } from '#lib/mathAST/cli/core/piecewise-solve.ts';
 import { intervalDomainOf, ONLY_FUNCTIONS, outsideIntervalMessage } from './interval';
@@ -960,7 +960,7 @@ function calculate(
 	options?: { readonly argumentRead?: boolean }
 ): ReplExecutionResult {
 	const memory = session.atelier.memory;
-	const result = session.engine.execute(line, calculationContextOf(memory), options);
+	const result = session.engine.execute(line, consoleContextOf(memory), options);
 	// Le mode réglé et la dernière réponse : la mémoire les garde, pas le registre (PR C9a)
 	if (session.quiet !== true) {
 		if (result.mode !== undefined) memory.setCalcMode(result.mode);

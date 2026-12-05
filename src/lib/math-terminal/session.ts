@@ -17,7 +17,7 @@
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
-import { calculationContextOf } from '#lib/atelier/engine.ts';
+import { calculationContextOf, consoleContextOf } from '#lib/atelier/engine.ts';
 import { plain, resolveCommand } from '#lib/atelier/commands.ts';
 import { readingMode } from '#lib/atelier/parse.ts';
 import { piecesOf } from '#lib/atelier/piecewise.ts';
@@ -198,7 +198,7 @@ function engineCommandOf(engine: WebReplEngine, line: string): string {
 function calculate(session: TerminalSession, line: string): string {
 	// Un objet en attente ou en erreur cité : le registre le lit dans le contexte, et
 	// répond avec la lettre attendue ou refuse comme l'Atelier (PR C3, C4)
-	const result = session.engine.executeTyped(line, calculationContextOf(session.memory));
+	const result = session.engine.executeTyped(line, consoleContextOf(session.memory));
 	// Une loi : la session la retient à côté de ses objets, `P(X ⩽ 3)` la relira (PR C8b)
 	if (result.law !== undefined) session.memory.rememberLaw(result.law.variable, result.law.head);
 	if (result.mode !== undefined) session.memory.setCalcMode(result.mode);
