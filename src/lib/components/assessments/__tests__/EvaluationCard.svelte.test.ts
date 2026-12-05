@@ -87,3 +87,73 @@ describe('EvaluationCard — tentative ouverte après une tentative terminée', 
 		expect(container.textContent).not.toContain('Reprendre');
 	});
 });
+
+describe('EvaluationCard — contrôle archivé (D22)', () => {
+	function buttons(container: HTMLElement): string[] {
+		return [...container.querySelectorAll('button')].map(
+			(b) => b.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+		);
+	}
+
+	async function renderTeacher(status: 'published' | 'archived') {
+		const handlers = {
+			onAssign: vi.fn(),
+			onViewResults: vi.fn(),
+			onArchive: vi.fn(),
+			onUnarchive: vi.fn()
+		};
+		const result = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status },
+			variant: 'teacher',
+			...handlers
+		});
+		return { ...result, ...handlers };
+	}
+
+	it('prof, contrôle publié : « Archiver » à côté d’« Assigner » et « Résultats »', async () => {
+		const { container, onArchive } = await renderTeacher('published');
+		expect(buttons(container)).toEqual(['Assigner', 'Résultats', 'Archiver']);
+		[...container.querySelectorAll('button')]
+			.find((b) => b.textContent?.includes('Archiver'))!
+			.click();
+		expect(onArchive).toHaveBeenCalledTimes(1);
+	});
+
+	it('prof, contrôle archivé : « Résultats » et « Désarchiver », plus d’« Assigner »', async () => {
+		const { container, onUnarchive } = await renderTeacher('archived');
+		expect(buttons(container)).toEqual(['Résultats', 'Désarchiver']);
+		[...container.querySelectorAll('button')]
+			.find((b) => b.textContent?.includes('Désarchiver'))!
+			.click();
+		expect(onUnarchive).toHaveBeenCalledTimes(1);
+	});
+
+	it('élève, archivé et composé : sa note et « Voir les résultats »', async () => {
+		const { container } = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status: 'archived' },
+			variant: 'student',
+			assignmentData: assignment({}),
+			onViewResults: vi.fn()
+		});
+		const text = container.textContent?.replace(/\s+/g, ' ') ?? '';
+		expect(text).toContain('16/20');
+		expect(buttons(container)).toEqual(['Voir les résultats']);
+	});
+
+	it('élève, archivé jamais composé : « Archivé », rien à commencer', async () => {
+		const { container } = await render(EvaluationCard, {
+			evaluation: { ...evaluation, status: 'archived' },
+			variant: 'student',
+			assignmentData: assignment({
+				status: 'expired',
+				attempts_count: 0,
+				best_grade: null,
+				last_attempt_at: null
+			}),
+			onStart: vi.fn()
+		});
+		expect(buttons(container)).toEqual(['Archivé']);
+		expect(container.querySelector('button')?.disabled).toBe(true);
+		expect(container.textContent).not.toContain('Expiré');
+	});
+});

@@ -10,7 +10,8 @@ import {
 	assignEvaluation,
 	getEvaluation,
 	getEvaluationResults,
-	getStudentAssignments
+	getStudentAssignments,
+	planStudentAssignments
 } from '../evaluations';
 import { called, createFakeSupabase, type Result } from './helpers/fake-supabase';
 import type { DbSeries } from '#lib/types/evaluation.ts';
@@ -234,6 +235,121 @@ describe('getStudentAssignments', () => {
 		};
 		const fake = createFakeSupabase((table) => responses[table]);
 		expect(await getStudentAssignments(fake.client, STUDENT)).toEqual([]);
+	});
+
+	describe('contrôle archivé (D22) : l’élève le garde, ne compose plus', () => {
+		function archivedWith(sessions: Result) {
+			const responses: Record<string, Result> = {
+				class_members: { data: [] },
+				evaluation_assignments: {
+					data: [
+						{
+							id: ASSIGNMENT,
+							evaluation_id: EVALUATION,
+							class_id: null,
+							student_id: STUDENT,
+							assigned_by: TEACHER,
+							assigned_at: '2026-09-30T10:00:00Z',
+							evaluation: evaluationRow({ status: 'archived' })
+						}
+					]
+				},
+				test_sessions: sessions
+			};
+			return createFakeSupabase((table) => responses[table]);
+		}
+
+		it('composé : terminé, avec sa meilleure note, sans « Reprendre »', async () => {
+			const fake = archivedWith({
+				data: [
+					{ evaluation_id: EVALUATION, grade: 14, completed_at: '2026-09-30T11:00:00Z' },
+					{ evaluation_id: EVALUATION, grade: null, completed_at: null }
+				]
+			});
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({
+				status: 'completed',
+				best_grade: 14,
+				has_open_attempt: false
+			});
+			expect(assignment.evaluation.status).toBe('archived');
+		});
+
+		it('jamais composé : clos (expired), plus rien à commencer', async () => {
+			const fake = archivedWith({ data: [] });
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({ status: 'expired', has_open_attempt: false });
+		});
+
+		it('seulement une tentative ouverte : clos, pas « en cours »', async () => {
+			const fake = archivedWith({
+				data: [{ evaluation_id: EVALUATION, grade: null, completed_at: null }]
+			});
+			const [assignment] = await getStudentAssignments(fake.client, STUDENT);
+			expect(assignment).toMatchObject({ status: 'expired', has_open_attempt: false });
+		});
+	});
+});
+
+describe('planStudentAssignments (D23)', () => {
+	const LEA = '11111111-aaaa-4aaa-8aaa-111111111111';
+	const TOM = '22222222-aaaa-4aaa-8aaa-222222222222';
+	const ZOE = '33333333-aaaa-4aaa-8aaa-333333333333';
+	const K4B = 'b4b4b4b4-bbbb-4bbb-8bbb-b4b4b4b4b4b4';
+	const K3A = 'a3a3a3a3-aaaa-4aaa-8aaa-a3a3a3a3a3a3';
+	const classes = [
+		{ id: K4B, students: [{ id: LEA, firstname: 'Léa', lastname: null }] },
+		{
+			id: K3A,
+			students: [
+				{ id: TOM, firstname: 'Tom', lastname: null },
+				{ id: ZOE, firstname: 'Zoé', lastname: null }
+			]
+		}
+	];
+
+	it('nominal : les élèves cochés sont nommés', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, TOM],
+				selectedClassIds: [],
+				existing: [],
+				classes
+			})
+		).toEqual({ toAssign: [LEA, TOM], alreadyCovered: [] });
+	});
+
+	it('sa classe a déjà le contrôle : pas ajouté, signalé', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, TOM],
+				selectedClassIds: [],
+				existing: [{ class_id: K3A, student_id: null }],
+				classes
+			})
+		).toEqual({ toAssign: [LEA], alreadyCovered: [TOM] });
+	});
+
+	it('sa classe est cochée en même temps : pas ajouté, signalé', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [LEA, ZOE],
+				selectedClassIds: [K4B],
+				existing: [],
+				classes
+			})
+		).toEqual({ toAssign: [ZOE], alreadyCovered: [LEA] });
+	});
+
+	it('déjà nommé : pas une seconde fois ; un doublon dans la liste compte une fois', () => {
+		expect(
+			planStudentAssignments({
+				studentIds: [TOM, TOM, ZOE],
+				selectedClassIds: [],
+				existing: [{ class_id: null, student_id: ZOE }],
+				classes
+			})
+		).toEqual({ toAssign: [TOM], alreadyCovered: [ZOE] });
 	});
 });
 
