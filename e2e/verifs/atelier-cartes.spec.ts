@@ -410,7 +410,8 @@ test('cartes de fonction (lot 3) — une ligne, Entrée range, point de couleur,
 	// Bornes par défaut −5 et 5 : ∫ x² = 2 × 125/3 = 250/3 ≈ 83,33
 	await expect(shown.getByRole('spinbutton', { name: /borne inférieure/ })).toHaveValue('-5');
 	await expect(shown.getByRole('spinbutton', { name: /borne supérieure/ })).toHaveValue('5');
-	await expect(shown).toContainText('aire = 83,33');
+	// Valeur exacte puis approchée depuis C10b-3 (#3648) : « aire = 250/3 ≈ 83,33 »
+	await expect(shown).toContainText(/aire = .*250.*3.*≈ 83,33/);
 
 	// Tabuler : une petite fenêtre de / à / pas
 	await (await openOptions(page, 'f')).getByRole('menuitem', { name: 'Tabuler' }).click();

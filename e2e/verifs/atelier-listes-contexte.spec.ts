@@ -29,10 +29,14 @@ test('listes (C7a) : `.stats L`, `L : M` par ligne, une liste n’est pas un nom
 	expect(fit.refused).toBe(false);
 	await expect(fit.line).toContainText('n = 4');
 
-	for (const line of ['L + 1', '.simplifier L', '.résoudre x = L', '.stats 2L']) {
+	for (const line of ['L + 1', '.simplifier L', '.résoudre x = L']) {
 		const refused = await calc(page, line);
 		expect(refused.refused, line).toBe(true);
 		await expect(refused.line).toContainText('L est une liste : utilise .stats L');
 	}
+	// Déjà dans .stats : la phrase dit d'écrire la liste seule (V182, choisie par David le 2026-12-03)
+	const inStats = await calc(page, '.stats 2L');
+	expect(inStats.refused).toBe(true);
+	await expect(inStats.line).toContainText('Dans .stats, écris L seule : .stats L');
 	await page.screenshot({ path: test.info().outputPath('listes-c7a.png'), fullPage: true });
 });
