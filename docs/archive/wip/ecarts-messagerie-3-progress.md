@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-05, après #3671._
 
-- **État** : V215 corrigé sur la branche (phase 0 validée par David), tests verts, vu à l'écran.
-- **Prochaine action** : PR, CI, merge, puis clore le lot (registre, `ecarts-lots.md`, archive).
+- **État** : lot fini, V215 clos (#3671), journal archivé.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-messagerie-3` · `fix/ecarts-messagerie-3`.
+- **Worktree / branche** : retirés.
 
 ## Historique
 
