@@ -91,7 +91,7 @@ describe('action delete', () => {
 			status: 409,
 			data: {
 				message:
-					"Cet exercice fait partie de la fiche publiée « Équations du premier degré » : le supprimer l'enlèverait des copies des élèves."
+					'Cet exercice fait partie d’une version prête de la fiche « Équations du premier degré » : il ne peut plus être supprimé.'
 			}
 		});
 	});
@@ -104,7 +104,7 @@ describe('action delete', () => {
 			status: 409,
 			data: {
 				message: expect.stringContaining(
-					'fait partie des fiches publiées « Fiche A », « Fiche B » :'
+					'fait partie de versions prêtes des fiches « Fiche A », « Fiche B » :'
 				)
 			}
 		});
@@ -112,7 +112,7 @@ describe('action delete', () => {
 		vi.mocked(deleteExercise).mockResolvedValue({ error: new ExerciseInWorksheetError([]) });
 		expect(await (actions.delete as DeleteAction)(deleteEvent(EXERCISE_ID))).toMatchObject({
 			status: 409,
-			data: { message: expect.stringContaining("fait partie d'une fiche publiée :") }
+			data: { message: expect.stringContaining('fait partie d’une version prête d’une fiche :') }
 		});
 	});
 

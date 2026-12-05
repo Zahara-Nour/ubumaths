@@ -475,15 +475,18 @@ Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-tem
   `isWorksheetVersionEditable` par `worksheet_version_editable`) ; une section d'une version prête
   qui contient un exercice ne se supprime donc pas. Restent permis : points, consigne et autres
   coquilles, le passage à une autre version de l'exercice (ADR 0044), et les cascades (fiche ou
-  version supprimées). Un **exercice cité par une version prête d'une fiche publiée ne se supprime
-  pas** (écart L144, `20261205104313`, déclencheur `exercises_guard_cited_by_ready_version`,
-  SECURITY DEFINER, BEFORE DELETE sur `exercises`) : `VF014`, détail = identifiants des fiches, que
-  `deleteExercise` traduit en `ExerciseInWorksheetError` (409 qui nomme les fiches) ; fiche au
-  brouillon ou version en préparation, la suppression passe avec sa cascade ; la suppression d'un
-  compte (rôle service) n'est pas gardée. Test :
-  `tests/integration/fiches-exercice-cite-et-affectations.test.ts`. Seuls les comptes connectés (`anon`, `authenticated`) sont gardés : le rôle service et les
-  migrations (scripts de contenu qui écrivent des fiches publiées) ne le sont pas. Test :
-  `tests/integration/versions-fiche-lignes-figees.test.ts`.
+  version supprimées). Seuls les comptes connectés (`anon`, `authenticated`) sont gardés : le rôle
+  service et les migrations (scripts de contenu qui écrivent des fiches publiées) ne le sont pas.
+  Test : `tests/integration/versions-fiche-lignes-figees.test.ts`.
+  Un **exercice cité par une version prête d'une fiche publiée ne se supprime pas** (écart L144,
+  `20261205104313`, déclencheur `exercises_guard_cited_by_ready_version`, SECURITY DEFINER, BEFORE
+  DELETE sur `exercises`) : `VF014`, refus pour toute fiche, archivée ou jamais distribuée comprise ;
+  le détail ne porte que les identifiants des fiches de l'auteur de l'exercice, que
+  `deleteExercise` traduit en `ExerciseInWorksheetError` (409 qui nomme les fiches). Il verrouille
+  fiches et versions citantes (`for no key update`, comme VF012) : une publication en cours passe
+  avant. Fiche au brouillon ou version en préparation : la suppression passe avec sa cascade. Rôle
+  service (suppression d'un compte élève, scripts) : pas gardé. Test :
+  `tests/integration/fiches-exercice-cite-et-affectations.test.ts`.
   `VF004` et `VF006` prennent le même verrou consultatif sur la fiche (`20261204101645`) :
   « passer à la v2 » et « repasser la v2 en préparation » écrits en même temps passent l'un après
   l'autre, la seconde écriture est refusée.
@@ -569,8 +572,10 @@ p_fields, p_notions)`, `security invoker` (droits et RLS de l'appelant, accès i
 - `worksheet_assignments` (distribution) → `worksheet_assignment_classes`,
   `worksheet_assignment_students`, `worksheet_assignment_exercise_settings`.
   Créer une affectation : l'auteur de la fiche ou l'admin seulement (policy INSERT, écart L146,
-  `20261205104313`). Les réglages « correction visible » se lisent par l'élève qui lit
-  l'affectation, ancien membre compris (`can_read_assignment`, écart L145). Test :
+  `20261205104313`). La policy UPDATE laisse l'auteur changer `worksheet_id` : la clé étrangère
+  composite (version de la même fiche) et la garde de version `VF006` ferment ce chemin.
+  Les réglages « correction visible » se lisent par l'élève qui lit l'affectation, ancien membre
+  compris (`can_read_assignment`, écart L145). Test :
   `tests/integration/fiches-exercice-cite-et-affectations.test.ts`.
   `worksheet_assignments.guidance_level` : **niveau de guidage** des exercices pour cette
   affectation (`guided` par défaut, `intermediate`, `autonomous`) — [ADR 0023](../adr/0023-copie-d-une-fiche-niveau-de-guidage-par-affectation.md).

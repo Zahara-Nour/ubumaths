@@ -18,7 +18,8 @@
  * Ce que le test prouve :
  * 1. Reprise : le rollback écrit en commentaire rend les trois comportements d'avant ; la
  *    migration rejouée depuis son fichier les ferme.
- * 2. L144 par PostgREST et par `deleteExercise`.
+ * 2. L144 par PostgREST et par `deleteExercise` ; détail réduit aux fiches de l'auteur ; une
+ *    publication en cours fait attendre la suppression (verrou) ; service non gardé.
  * 3. L145 : Léa (partie) lit le réglage ; un inconnu non ; une affectation d'après son départ non.
  * 4. L146 : le prof ne crée pas d'affectation sur une fiche de l'admin ; l'auteur et l'admin oui.
  *
@@ -32,7 +33,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Client } from 'pg';
 import { cleanupAllTestData } from '../helpers/database/trigger-test-helpers';
 import { DEFAULT_TEST_PASSWORD } from '../helpers/database/supabase-client';
-import { getPostgresClient } from '../helpers/database/postgres-client';
+import { connectPostgresClient, getPostgresClient } from '../helpers/database/postgres-client';
 import { TestData } from '../helpers/database/test-data-factory';
 import { extractRollback } from '../helpers/database/migration-rollback';
 import { deleteExercise, ExerciseInWorksheetError } from '../../src/lib/server/exercises';
@@ -156,13 +157,23 @@ async function nouvelleFiche(
 	return { id: fiche.id, v1: v1.id, ligne: ligne.id, affectation: affectation.id };
 }
 
-/** Une fiche publiée de l'admin (v1 prête), sans exercice */
-async function ficheDeLAdmin(titre: string): Promise<string> {
+/** Une fiche publiée de l'admin (v1 prête), citant `exo` s'il est donné */
+async function ficheDeLAdmin(
+	titre: string,
+	exo?: { id: string; version: string }
+): Promise<string> {
 	const fiche = await un<{ id: string }>(
 		`insert into public.worksheets (title, type, status, created_by)
 		 values ($1, 'worksheet', 'draft', $2) returning id`,
 		[titre, comptes.admin.id]
 	);
+	if (exo) {
+		await sql(
+			`insert into public.worksheet_exercises (worksheet_id, exercise_id, exercise_version_id, position, points)
+			 values ($1, $2, $3, 0, 1)`,
+			[fiche.id, exo.id, exo.version]
+		);
+	}
 	await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 	return fiche.id;
 }
@@ -401,10 +412,91 @@ describe('L144 : un exercice cité par une version prête ne se supprime pas', (
 		expect(await exerciceExiste(exo.id)).toBe(false);
 	});
 
+	it('fiche d’un autre compte : refus, le détail ne nomme que les fiches de l’auteur', async () => {
+		const exo = await nouvelExercice('autre-compte');
+		const ficheAdmin = await ficheDeLAdmin(`${RUN} autre-compte admin`, exo);
+		const seule = await auteur.from('exercises').delete().eq('id', exo.id).select('id');
+		expect(seule.error?.code).toBe('VF014');
+		expect(seule.error?.details).toBe('');
+		const result = await deleteExercise(
+			auteur as unknown as SupabaseClient<Database>,
+			exo.id,
+			comptes.auteur.id
+		);
+		expect((result.error as ExerciseInWorksheetError).worksheetTitles).toEqual([]);
+
+		const fiche = await nouvelleFiche(`${RUN} autre-compte auteur`, exo);
+		const deux = await auteur.from('exercises').delete().eq('id', exo.id).select('id');
+		expect(deux.error?.code).toBe('VF014');
+		expect(deux.error?.details).toBe(fiche.id);
+		expect(deux.error?.details).not.toContain(ficheAdmin);
+		expect(await exerciceExiste(exo.id)).toBe(true);
+	});
+
+	it('publication en cours : la suppression attend, puis voit la fiche publiée', async () => {
+		const exo = await nouvelExercice('course');
+		const fiche = await nouvelleFiche(`${RUN} course`, exo);
+		await sql(`update public.worksheets set status = 'draft' where id = $1`, [fiche.id]);
+		const publication = await connectPostgresClient();
+		const suppression = await connectPostgresClient();
+		try {
+			// La publication tient la fiche, pas encore validée
+			await publication.query('begin');
+			await publication.query(`update public.worksheets set status = 'published' where id = $1`, [
+				fiche.id
+			]);
+			await suppression.query('begin');
+			await suppression.query(`select set_config('request.jwt.claims', $1, true)`, [
+				JSON.stringify({ sub: comptes.auteur.id, role: 'authenticated' })
+			]);
+			await suppression.query('set local role authenticated');
+			let fini = false;
+			const resultat = suppression
+				.query('delete from public.exercises where id = $1', [exo.id])
+				.then(
+					(r) => `${r.rowCount}`,
+					(e: unknown) => (e as { code?: string }).code ?? 'erreur'
+				)
+				.finally(() => {
+					fini = true;
+				});
+			await new Promise((r) => setTimeout(r, 300));
+			// Sans le verrou, la suppression lisait la fiche au brouillon et passait
+			expect(fini).toBe(false);
+			await publication.query('commit');
+			expect(await resultat).toBe('VF014');
+		} finally {
+			await suppression.query('rollback').catch(() => undefined);
+			await publication.query('rollback').catch(() => undefined);
+			await suppression.end();
+			await publication.end();
+		}
+		expect(await exerciceExiste(exo.id)).toBe(true);
+	});
+
 	it('le service (suppression de compte, scripts) n’est pas gardé', async () => {
 		const exo = await nouvelExercice('service');
 		await nouvelleFiche(`${RUN} service`, exo);
 		await sql('delete from public.exercises where id = $1', [exo.id]);
+		expect(await exerciceExiste(exo.id)).toBe(false);
+	});
+
+	it('le rôle service_role (claims de PostgREST) n’est pas gardé', async () => {
+		const exo = await nouvelExercice('service-role');
+		await nouvelleFiche(`${RUN} service-role`, exo);
+		await pg.query('begin');
+		try {
+			await pg.query(`select set_config('request.jwt.claims', $1, true)`, [
+				JSON.stringify({ role: 'service_role' })
+			]);
+			await pg.query('set local role service_role');
+			const r = await pg.query('delete from public.exercises where id = $1', [exo.id]);
+			expect(r.rowCount).toBe(1);
+			await pg.query('commit');
+		} catch (e) {
+			await pg.query('rollback');
+			throw e;
+		}
 		expect(await exerciceExiste(exo.id)).toBe(false);
 	});
 });

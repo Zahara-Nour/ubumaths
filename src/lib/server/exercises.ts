@@ -536,9 +536,8 @@ export class ExerciseCitedError extends Error {
 
 /**
  * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
- * l'exercice (L144, VF014). La supprimer l'enlèverait des copies déjà
- * distribuées. `worksheetTitles` : les fiches que l'appelant peut lire
- * (vide si aucune).
+ * l'exercice (L144, VF014). `worksheetTitles` : les fiches de l'auteur de
+ * l'exercice que l'appelant peut lire (vide si aucune).
  */
 export class ExerciseInWorksheetError extends Error {
 	constructor(readonly worksheetTitles: string[]) {
@@ -546,15 +545,19 @@ export class ExerciseInWorksheetError extends Error {
 	}
 }
 
-/** Message du refus `ExerciseInWorksheetError`, pour le professeur */
+/**
+ * Message du refus `ExerciseInWorksheetError`, pour le professeur. La version
+ * prête peut être celle d'une fiche archivée ou jamais distribuée : le message
+ * ne parle pas des copies des élèves.
+ */
 export function exerciseInWorksheetMessage(titles: string[]): string {
 	const where =
 		titles.length === 0
-			? "d'une fiche publiée"
+			? 'd’une version prête d’une fiche'
 			: titles.length === 1
-				? `de la fiche publiée « ${titles[0]} »`
-				: `des fiches publiées ${titles.map((t) => `« ${t} »`).join(', ')}`;
-	return `Cet exercice fait partie ${where} : le supprimer l'enlèverait des copies des élèves.`;
+				? `d’une version prête de la fiche « ${titles[0]} »`
+				: `de versions prêtes des fiches ${titles.map((t) => `« ${t} »`).join(', ')}`;
+	return `Cet exercice fait partie ${where} : il ne peut plus être supprimé.`;
 }
 
 /** Violation de clé étrangère (Postgres) : une autre ligne cite celle-ci */

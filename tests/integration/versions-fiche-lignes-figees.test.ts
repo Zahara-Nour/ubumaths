@@ -12,7 +12,8 @@
  *    version de l'exercice (ADR 0044) restent permis.
  * 3. Version en préparation, fiche au brouillon (Q28) : tout se modifie.
  * 4. Cascades : fiche supprimée, version prête inutilisée supprimée. Un exercice cité par la
- *    version prête ne se supprime plus (L144, VF014 : tests/integration/fiches-exercice-cite-et-affectations.test.ts).
+ *    version prête ne se supprime plus (L144, VF014 :
+ *    tests/integration/fiches-exercice-cite-et-affectations.test.ts).
  * 5. Le service et les migrations (sans rôle connecté) ne sont pas gardés.
  * 6. Remplacer l'exercice d'une ligne par un autre est refusé comme un retrait plus un ajout.
  *
