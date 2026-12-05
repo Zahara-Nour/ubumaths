@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, découpage proposé._
+_Mis à jour le 2026-12-05, découpage validé, cartes de `cours-suites` réparties._
 
-- **État** : découpage proposé (validation 1), rien d'autre · **Prochaine action** : après validation,
-  inventaire des modèles publiés (tous niveaux) · **En attente de David** : validation du découpage, 3 questions
-  ci-dessous · **Pièges en cours** : les 30 cartes « Cours : … » du chantier
-  [`cours-suites`](cours-suites-progress.md) sont encore en **brouillon** (relecture en attente) : les séries Cours
-  en dépendent · **Worktree / branche** : aucun (journal sur `main`).
+- **État** : découpage validé (36 séries) ; les 30 brouillons de `cours-suites` répartis dans les séries
+  (§ « Cartes de cours-suites ») · **Prochaine action** : inventaire des modèles publiés (tous niveaux), qui
+  peut combler une partie des manques, puis composition (validation 2) · **En attente de David** : avis sur les
+  4 retouches proposées · **Pièges en cours** : les 30 cartes sont en **brouillon** ; elles seront relues et
+  publiées avec le lot des modèles manquants de ce chantier (le chantier `cours-suites` s'y fond) · les cartes
+  de cours (non évaluables) ne vont pas dans les Bilans (Contrôle blanc) · **Worktree / branche** : aucun.
 
 ## Chapitre (prod, lecture seule, 2026-12-05)
 
@@ -75,3 +76,48 @@ Questions :
    aujourd'hui → modèles à écrire pour atteindre 5) ; ou une seule série pour le chapitre, sans partie ?
 3. **Cartes de cours** : les 30 brouillons de `cours-suites` sont la base des séries Cours. Faut-il finir leur
    relecture (série temporaire `501be155`) dans ce chantier ?
+
+## Réponses de David (2026-12-05)
+
+- « je valide tout » : découpage validé tel quel (36 séries, une série Démonstrations par partie) ;
+  approfondissements hors séries.
+- Les cartes de `cours-suites` : « étudie bien ces cartes pour voir celles que l'on peut utiliser / modifier
+  pour le plan ». Leur relecture et leur publication passent dans ce chantier.
+
+## Cartes de cours-suites → séries (2026-12-05)
+
+Prod identique aux fichiers `scripts/questions/1spe-cours-suites/` (seule B11 modifiée, le 2026-11-14).
+Carte = carte de cours (non évaluable, jamais en Bilan). Une même carte peut aller dans deux séries.
+
+| Série                                                | Cartes retenues                                  | Il manque (avant inventaire)                     |
+| ---------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| Généralités · Modes de génération · Cours            | A1 carte, A2, A3, A4                             | 1 (motif, algorithme : aucun cours sur 369, 370) |
+| Généralités · Modes de génération · Méthodes         | —                                                | 5                                                |
+| Généralités · Sens de variation · Cours              | E26 carte, E28                                   | 3 (définition croissante / décroissante)         |
+| Généralités · Sens de variation · Méthodes           | E27 (choisir la méthode), E29 (trouver l'erreur) | 3                                                |
+| Généralités · Notion de limite · Cours               | F30, F31                                         | 3 (cartes « tend vers +∞ », « converge vers ℓ ») |
+| Arithmétiques · Définition et sens · Cours           | B5 carte, B9 (v1, v4), B10, B12                  | 1                                                |
+| Arithmétiques · Définition et sens · Méthodes        | B7 (étapes à ranger), B8                         | 3                                                |
+| Arithmétiques · Terme général · Cours                | B6, B9 (v2, v3)                                  | 3                                                |
+| Arithmétiques · Somme des termes · Cours             | D20, D22a carte, D23                             | 2                                                |
+| Géométriques · Définition et sens · Cours            | C13 carte, C16, C17, C18                         | 1                                                |
+| Géométriques · Définition et sens · Méthodes         | C15 (étapes à ranger), C19 (trouver l'erreur)    | 3                                                |
+| Géométriques · Terme général · Cours                 | C14                                              | 4                                                |
+| Géométriques · Somme des termes · Cours              | D21, D22b carte, D23                             | 2                                                |
+| Modéliser · Arithmétique ou géométrique ? · Cours    | B11 (associer), C16                              | 3                                                |
+| Modéliser · Arithmétique ou géométrique ? · Méthodes | —                                                | 5                                                |
+
+Les 30 cartes servent toutes. B7, B8, C15, C19, E27, E29 sont des **Méthodes** (choisir ou ordonner une
+démarche sans calcul), pas des Cours. Aucune ne sert aux Démonstrations (B7, C15 = « démontrer qu'une suite
+est arithmétique », pas une démonstration du BO).
+
+Retouches proposées (brouillons, donc sans risque) :
+
+1. **B9 coupé en deux** : v1, v4 (définition) restent ; v2, v3 (u₁₀ − u₄ = 6r, uₙ = u₁ + nr) deviennent un
+   modèle « vrai ou faux sur le terme général », pour la série Terme général.
+2. **Titres des 6 Méthodes** : « Méthode : … » au lieu de « Cours : … » (le marqueur « question de cours »
+   reste : CONTEXT.md y range les méthodes).
+3. **C17 v1** : « est croissante » → « est **forcément** croissante » (réponse Faux : la phrase actuelle piège
+   plus qu'elle n'enseigne).
+4. **B11** rangée sous 1SPE-214 (accroissements constants) alors qu'elle mêle les deux types : la ranger sous
+   1SPE-379 ou 1SPE-230 (modéliser) ? Sans effet sur les séries, seulement sur l'arbre.
