@@ -12,10 +12,9 @@ _Mis à jour le 2026-12-05 (PR D41 en préparation)._
 
 - **État** : phase 0 de D41 et D43 validée par David (« je valide », 2026-12-05). D41 codé sur la
   branche (bloc « Notions » de la page d'un exercice, API `/api/exercises/[id]/notions`, filtre
-  « non rangées » de la liste), tests verts, écran vu ; revues en cours. D43 pas commencé.
-- **Prochaine action** : corriger les findings de `code-reviewer` (liste ci-dessous, § Revue D41),
-  relancer `security-auditor` (Opus, `git diff origin/main...HEAD -- src tests` ; son résultat a été
-  perdu au `/clear`), puis PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
+  « non rangées » de la liste), tests verts, écran vu ; revues faites (aucun bloquant), corrections à faire. D43 pas commencé.
+- **Prochaine action** : corriger les findings des deux revues (§ Revue D41, ci-dessous ; revues
+  faites, ne pas les relancer), relancer les tests touchés, puis PR → `pnpm pr:merger`. Puis D43, nouvelle branche depuis `origin/main` :
   migration (garde `dictionary_entries_keep_version` et les 4 policies `is_admin()` →
   `is_teacher()`), page et API sous l'espace prof, `load.ts` (lecture fraîche pour le prof), menu,
   tests (`dictionnaire-admin`, `dictionnaire-en-base`, route), `e2e/verifs/base-locale-paquet9`,
@@ -86,3 +85,11 @@ Aucun bloquant. À faire, sans migration :
 5. `ExerciseNotionsEditor.svelte` : `res.json()` non typé → `unknown` + garde.
 6. Nit : deux commentaires « Rangement » à la suite dans `exercices/[id]/+page.server.ts`.
 7. Nit : libellé « Seulement les {lore}s » (pluriel en dur ; chercher un pluriel dans `lore.ts`).
+
+`security-auditor` (Opus, 2026-12-05) : **aucun bloquant, personne ne gagne ni ne perd d'accès**
+(route = prédicat RLS « prof ET auteur », Zod strict, CSRF, aucun message brut renvoyé, `node_id`
+jamais envoyé au navigateur). Il recoupe 1 et 2 ci-dessus ; en plus :
+
+8. `removeExerciseNotion` : zéro ligne supprimée ET notion encore dans la liste relue → `REFUSED`
+   (aujourd'hui sans effet, la route garde l'accès ; protège un appel futur sans garde).
+9. Test de route : refus d'un élève / de l'admin (`requireRole` qui lève 403) non fixé par un test.
