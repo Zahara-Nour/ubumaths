@@ -54,6 +54,11 @@ import {
 	readLock,
 	mergeReplay,
 	nightVerifsArgs,
+	SURFACES_BEFORE_WEBKIT,
+	SURFACES_DURING_WEBKIT,
+	surfaceCount,
+	webkitHold,
+	webkitRunaway,
 	notificationPhrase,
 	notifiedOutages,
 	struckIds,
@@ -567,9 +572,9 @@ describe('struckIds', () => {
 	});
 });
 
-describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
-	it('sans NUIT_VERIFS : tous les projets sauf ceux de WebKit', () => {
-		expect(nightVerifsArgs([], VERIFS_PROJECTS)).toEqual([
+describe('navigateurs de la nuit : WebKit à part, en dernier (2026-12-05)', () => {
+	it('sans NUIT_VERIFS : d’abord tous les projets sauf ceux de WebKit', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project=ordi-chrome',
 			'--project=ordi-firefox',
 			'--project=android',
@@ -577,25 +582,76 @@ describe('navigateurs de la nuit (sans WebKit, 2026-12-01)', () => {
 		]);
 	});
 
-	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets', () => {
-		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+	it('puis ceux de WebKit, à part', () => {
+		expect(nightVerifsArgs([], VERIFS_PROJECTS, 'webkit')).toEqual([
+			'--project=ordi-safari',
+			'--project=iphone'
+		]);
+	});
+
+	it('un fichier dans NUIT_VERIFS : joué sur les mêmes projets, dans chaque partie', () => {
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project=ordi-chrome',
 			'--project=ordi-firefox',
 			'--project=android',
 			'--project=firefox-390',
 			'carnet.spec.ts'
 		]);
-	});
-
-	it('des projets nommés dans NUIT_VERIFS : ils remplacent ceux de la nuit, WebKit compris', () => {
-		expect(nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS)).toEqual([
+		expect(nightVerifsArgs(['carnet.spec.ts'], VERIFS_PROJECTS, 'webkit')).toEqual([
+			'--project=ordi-safari',
 			'--project=iphone',
 			'carnet.spec.ts'
 		]);
-		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS)).toEqual([
+	});
+
+	it('des projets nommés dans NUIT_VERIFS : joués tels quels dans la première partie, pas de seconde', () => {
+		expect(
+			nightVerifsArgs(['--project=iphone', 'carnet.spec.ts'], VERIFS_PROJECTS, 'main')
+		).toEqual(['--project=iphone', 'carnet.spec.ts']);
+		expect(nightVerifsArgs(['--project', 'ordi-safari'], VERIFS_PROJECTS, 'main')).toEqual([
 			'--project',
 			'ordi-safari'
 		]);
+		expect(nightVerifsArgs(['--project=iphone'], VERIFS_PROJECTS, 'webkit')).toBeNull();
+	});
+});
+
+describe('garde de WindowServer avant et pendant WebKit (Playwright #43066)', () => {
+	it('compteur illisible : WebKit pas joué, dit pourquoi', () => {
+		expect(webkitHold(null, 1_000)).toMatch(/compteur des images de WindowServer illisible/);
+		expect(webkitHold(1_000, null)).toMatch(/compteur des images de WindowServer illisible/);
+	});
+
+	it('peu d’images gardées depuis le début de la nuit : WebKit joué', () => {
+		expect(webkitHold(30_000, 30_000 + SURFACES_BEFORE_WEBKIT)).toBeNull();
+	});
+
+	it('trop d’images gardées avant WebKit : pas joué, avec le compte', () => {
+		expect(webkitHold(30_000, 30_000 + SURFACES_BEFORE_WEBKIT + 1)).toBe(
+			`WindowServer garde déjà ${SURFACES_BEFORE_WEBKIT + 1} images de plus qu’au début de la nuit (au plus ${SURFACES_BEFORE_WEBKIT})`
+		);
+	});
+
+	it('pendant WebKit : arrêté au-delà de la limite, rien en deçà', () => {
+		expect(webkitRunaway(30_000, 30_000 + SURFACES_DURING_WEBKIT)).toBeNull();
+		expect(webkitRunaway(30_000, 30_000 + SURFACES_DURING_WEBKIT + 1)).toBe(
+			`arrêté : WindowServer a gardé ${SURFACES_DURING_WEBKIT + 1} images pendant WebKit (au plus ${SURFACES_DURING_WEBKIT})`
+		);
+		expect(webkitRunaway(30_000, null)).toBeNull();
+	});
+
+	it('le compteur de ioclasscount', () => {
+		expect(surfaceCount('IOSurface = 47675\n')).toBe(47_675);
+		expect(surfaceCount('rien\n')).toBeNull();
+	});
+});
+
+describe('bilan : WebKit pas joué ou arrêté', () => {
+	it('la raison est gardée et relue', () => {
+		const current = night({
+			verifs: { ok: true, data: { tests: { [TEST_A]: 'green' }, webkit: 'arrêté : trop d’images' } }
+		});
+		expect(formatSummary(current, [night()])).toContain('⚠️ WebKit : arrêté : trop d’images');
 	});
 });
 

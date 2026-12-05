@@ -19,10 +19,10 @@ pnpm voir /atelier --chrome             # Chromium au lieu de WebKit
 pnpm voir /atelier --port 5177          # si deux serveurs tournent dans le worktree
 ```
 
-> ⚠️ **Depuis macOS 27.2.1 (2026-11-28), WebKit ne démarre plus** sur le Mac mini : Playwright
-> 1.65 n'a qu'un WebKit pour macOS 26 (`webkit-mac-26-arm64`, révision 2388), qui attend en vain
-> (« browserType.launch: Timeout ») ; la réinstallation n'y change rien. **Ajouter `--chrome`**
-> jusqu'à une version de Playwright qui livre un WebKit pour macOS 27.
+> WebKit démarre sous macOS 27.2.1 (vérifié le 2026-12-05 : WebKit 27.2, page ouverte en
+> 0,7 s). L'avertissement du 2026-11-30 (« WebKit ne démarre plus ») datait sans doute de la
+> session graphique tombée ce jour-là (WindowServer planté par WebKit : voir
+> [tache-de-nuit.md](tache-de-nuit.md)).
 
 ## Ce qu'elle fait
 

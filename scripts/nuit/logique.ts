@@ -40,6 +40,8 @@ export interface VerifsData {
 	tests: Record<string, TestStatus>;
 	/** Le second essai des rouges n'a pas pu tourner : pourquoi. */
 	replay?: string;
+	/** WebKit pas joué ou arrêté en route (WindowServer) : pourquoi. */
+	webkit?: string;
 }
 
 export interface Guard {
@@ -98,12 +100,17 @@ const TEST_STATUSES: TestStatus[] = ['green', 'red', 'flaky', 'skipped'];
 /** Préfixe d'un fichier de test qui ne se charge pas (rouge sans test à rejouer). */
 export const LOAD_ERROR = 'erreur de chargement ›';
 /**
- * Moteurs que la nuit ne joue pas. WebKit (iPhone, Safari) faisait planter WindowServer
- * sous macOS 27.2.1 (nuits du 2026-11-29 et du 2026-11-30, session graphique fermée,
- * nuit tuée) ; la nuit du 2026-12-01, sans lui, a fini. David, 2026-12-01 : nuit sans
- * WebKit, à remettre quand Playwright 1.66 aura un WebKit pour macOS 27.
+ * WebKit et WindowServer (Playwright #43066, défaut de macOS). Écran en veille — le Mac
+ * mini n'a qu'une télé, toujours endormie —, WindowServer garde chaque image capturée de
+ * WebKit jusqu'au réveil de l'écran, puis abandonne et ferme la session graphique (nuits du
+ * 2026-11-29 et du 2026-11-30). Les traces de WebKit n'ont plus de captures (`traceFor`) ;
+ * par prudence, WebKit joue À PART et EN DERNIER : pas joué si WindowServer garde déjà
+ * plus de `SURFACES_BEFORE_WEBKIT` images qu'au début de la nuit, arrêté s'il en garde
+ * plus de `SURFACES_DURING_WEBKIT` pendant (David, 2026-12-05).
  */
-export const NIGHT_SKIPPED_ENGINES: readonly string[] = ['webkit'];
+export const SURFACES_BEFORE_WEBKIT = 5_000;
+export const SURFACES_DURING_WEBKIT = 20_000;
+const WEBKIT = 'webkit';
 
 const STEP_NAMES = {
 	proofs: 'preuves des écarts pas jouées',
@@ -231,7 +238,8 @@ function isVerifsData(data: unknown): boolean {
 		isRecord(data) &&
 		isRecord(data.tests) &&
 		Object.values(data.tests).every((s) => TEST_STATUSES.includes(s as TestStatus)) &&
-		(data.replay === undefined || typeof data.replay === 'string')
+		(data.replay === undefined || typeof data.replay === 'string') &&
+		(data.webkit === undefined || typeof data.webkit === 'string')
 	);
 }
 
@@ -526,7 +534,7 @@ function proofsBlock(current: Night, previous: Night[]): string {
 function verifsBlock(current: Night): string {
 	const title = 'Vérifications à l’écran';
 	if (!current.verifs.ok) return `${title} : ${STEP_NAMES.verifs} : ${current.verifs.failure}`;
-	const { tests, replay } = current.verifs.data;
+	const { tests, replay, webkit } = current.verifs.data;
 	const statuses = Object.values(tests);
 	const count = (status: TestStatus): number => statuses.filter((s) => s === status).length;
 	const flaky = count('flaky') > 0 ? `, ${plural(count('flaky'), 'instable')}` : '';
@@ -534,6 +542,7 @@ function verifsBlock(current: Night): string {
 		`${title} : ${plural(count('green'), 'vert')}, ${plural(count('red'), 'rouge')}${flaky}, ${plural(count('skipped'), 'sauté')}`
 	];
 	if (replay !== undefined) lines.push(`  ⚠️ second essai pas joué : ${replay}`);
+	if (webkit !== undefined) lines.push(`  ⚠️ WebKit : ${webkit}`);
 	for (const name of redTests(current.verifs.data)) lines.push(`  rouge : ${name}`);
 	for (const [name, status] of Object.entries(tests)) {
 		if (status === 'flaky') lines.push(`  instable (vert au second essai) : ${name}`);
@@ -608,16 +617,42 @@ export function parseArgs(args: string[]): Args | null {
 }
 
 /**
- * Arguments de Playwright de la nuit : `NUIT_VERIFS` tel quel s'il nomme ses projets
- * (`--project`), sinon les projets dont le moteur n'est pas sauté, devant lui.
+ * Arguments de Playwright d'une partie de la nuit : `main`, les projets dont le moteur
+ * n'est pas WebKit ; `webkit`, les siens, joués après. `NUIT_VERIFS` passe devant les
+ * deux ; s'il nomme ses projets (`--project`), il est joué tel quel dans `main` et
+ * `webkit` n'a rien à jouer (`null`).
  */
 export function nightVerifsArgs(
 	filter: readonly string[],
-	projects: readonly { name: string; engine: string }[]
-): string[] {
-	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) return [...filter];
-	const played = projects.filter((project) => !NIGHT_SKIPPED_ENGINES.includes(project.engine));
+	projects: readonly { name: string; engine: string }[],
+	part: 'main' | 'webkit'
+): string[] | null {
+	if (filter.some((arg) => arg === '--project' || arg.startsWith('--project='))) {
+		return part === 'main' ? [...filter] : null;
+	}
+	const played = projects.filter((project) => (project.engine === WEBKIT) === (part === WEBKIT));
+	if (played.length === 0) return null;
 	return [...played.map((project) => `--project=${project.name}`), ...filter];
+}
+
+/** Le nombre d'images que garde WindowServer, lu dans la sortie de `ioclasscount IOSurface`. */
+export function surfaceCount(output: string): number | null {
+	const found = /IOSurface = (\d+)/.exec(output);
+	return found === null ? null : Number(found[1]);
+}
+
+/** Pourquoi WebKit ne joue pas cette nuit, ou `null` : il joue. */
+export function webkitHold(start: number | null, now: number | null): string | null {
+	if (start === null || now === null) return 'compteur des images de WindowServer illisible';
+	const kept = now - start;
+	if (kept <= SURFACES_BEFORE_WEBKIT) return null;
+	return `WindowServer garde déjà ${kept} images de plus qu’au début de la nuit (au plus ${SURFACES_BEFORE_WEBKIT})`;
+}
+
+/** Pourquoi arrêter WebKit en route, ou `null` ; un compteur illisible ne l'arrête pas. */
+export function webkitRunaway(start: number, now: number | null): string | null {
+	if (now === null || now - start <= SURFACES_DURING_WEBKIT) return null;
+	return `arrêté : WindowServer a gardé ${now - start} images pendant WebKit (au plus ${SURFACES_DURING_WEBKIT})`;
 }
 
 /**
