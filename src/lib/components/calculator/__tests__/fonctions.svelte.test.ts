@@ -31,8 +31,8 @@ function button(container: HTMLElement, name: string): HTMLButtonElement {
 	return found;
 }
 
-function mount(preset: Preset, lines: readonly string[], oncopy?: (latex: string) => void) {
-	return render(FonctionsApp, {
+async function mount(preset: Preset, lines: readonly string[], oncopy?: (latex: string) => void) {
+	return await render(FonctionsApp, {
 		engine,
 		preset,
 		memory: memoryWith(lines, preset),
