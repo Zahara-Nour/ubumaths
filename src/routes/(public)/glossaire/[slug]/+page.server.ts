@@ -10,7 +10,7 @@
 
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { isDictionaryAdmin, loadGlossary } from '#lib/server/dictionary/load.ts';
+import { isDictionaryEditor, loadGlossary } from '#lib/server/dictionary/load.ts';
 import { findPrincipal } from '#lib/dictionary/card.ts';
 import {
 	glossaryDescription,
@@ -34,7 +34,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	let glossary;
 	try {
-		glossary = await loadGlossary(locals.supabase, { fresh: isDictionaryAdmin(locals) });
+		glossary = await loadGlossary(locals.supabase, { fresh: isDictionaryEditor(locals) });
 	} catch (cause) {
 		logger.error('[glossaire] dictionnaire illisible', cause);
 		throw error(503, 'Le glossaire est momentanément indisponible.');

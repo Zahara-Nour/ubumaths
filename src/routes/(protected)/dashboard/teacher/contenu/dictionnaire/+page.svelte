@@ -1,6 +1,6 @@
 <!--
-	Page d'admin du dictionnaire (ADR 0022, comportements 5 à 9)
-	============================================================
+	Page du dictionnaire, onglet de « Mes contenus » (ADR 0022, comportements 5 à 9 ; écart D43)
+	==========================================================================================
 
 	Chercher un mot (accents et majuscules ignorés), ouvrir sa fiche, la
 	modifier, ajouter une entrée, masquer ou réafficher. Les règles de
@@ -52,7 +52,7 @@
 </script>
 
 <svelte:head>
-	<title>Dictionnaire — Administration — Chiphre</title>
+	<title>Dictionnaire — Mes contenus — Chiphre</title>
 </svelte:head>
 
 <section class="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">

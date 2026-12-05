@@ -1,6 +1,6 @@
 ---
 couvre:
-  - 'src/routes/api/admin/{add-to-class,annuaire,anti-fraud,class-composition-source,class-students,compose-class,dictionnaire,elevate,exercises,health-stats,remove-from-class,schools,search-users,users,vip-cards}/**'
+  - 'src/routes/api/admin/{add-to-class,annuaire,anti-fraud,class-composition-source,class-students,compose-class,elevate,exercises,health-stats,remove-from-class,schools,search-users,users,vip-cards}/**'
   - 'src/routes/api/{classes,students}/**'
   - 'src/routes/api/teacher/{classes,send-welcome-email}/**'
   - 'src/routes/api/student/{profile,age-declaration}/**'
@@ -41,7 +41,7 @@ couvre:
 > [CONTEXT.md](../../CONTEXT.md).
 >
 > Le `couvre:` déborde sur des sous-dossiers décrits ailleurs, cités ici sans détail :
-> `api/admin/dictionnaire` → [dictionnaire.md](dictionnaire.md) ; `api/admin/vip-cards`,
+> `api/admin/vip-cards`,
 > `api/classes/[classId]/gidouilles`, `api/students/[id]/vip-cards` →
 > [jeux-et-economie.md](jeux-et-economie.md) ; `api/admin/anti-fraud`,
 > `api/teacher/classes/[classId]/anti-fraud` → [srs.md](srs.md) ;

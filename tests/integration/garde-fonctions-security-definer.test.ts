@@ -205,8 +205,8 @@ function sansCommentaires(corps: string): string {
 function defautsDeGarde(corps: string): string[] {
 	const code = sansCommentaires(corps);
 	const garde = code.search(/auth\.role\(\)/);
-	// `is_admin()` est plus stricte que `is_teacher_or_admin()` : elle garde aussi
-	const prof = code.search(/public\.(?:is_teacher_or_admin|is_admin)\(\)/);
+	// `is_admin()` et `is_teacher()` sont plus strictes que `is_teacher_or_admin()` : elles gardent aussi
+	const prof = code.search(/public\.(?:is_teacher_or_admin|is_teacher|is_admin)\(\)/);
 	const refus = code.search(/errcode\s*=\s*'insufficient_privilege'/);
 	const lecture = code.search(/\b(?:from|join|update|into)\s+public\.\w+/i);
 	return [

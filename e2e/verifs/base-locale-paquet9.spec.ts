@@ -798,6 +798,11 @@ test.describe('Base locale — compte prof, lecture seule', () => {
 		await expectFits(session.page, label);
 	}
 
+	// #2977, puis écart D43 : le dictionnaire est passé de l'admin au prof (« Mes contenus »)
+	test('#2977 / D43 : Mes contenus › Dictionnaire (675 entrées)', async () => {
+		await check('/dashboard/teacher/contenu/dictionnaire', [/675 entrées/], 'dictionnaire');
+	});
+
 	test('#3011 : Modération › gestion — un signalement en attente, un élève muet', async () => {
 		await check(
 			'/dashboard/teacher/moderation/gestion',
@@ -1177,8 +1182,7 @@ test.describe('Base locale — compte admin, lecture seule', () => {
 		expect(session.foreignImages, 'image lue hors du serveur local').toEqual([]);
 	});
 
-	test('#2977 : dictionnaire (675 entrées) et relecture des modèles (verdicts présents)', async () => {
-		await check('/dashboard/admin/dictionnaire', [/675 entrées/], 'dictionnaire');
+	test('#2977 : relecture des modèles (verdicts présents)', async () => {
 		await check(
 			'/dev/modeles',
 			['Revue des modèles de questions', /modèles en base/, /\d+ validés/],

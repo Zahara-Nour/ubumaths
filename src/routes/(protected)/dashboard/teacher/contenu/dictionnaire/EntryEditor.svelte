@@ -98,7 +98,7 @@
 				return;
 			}
 			const saved: AdminDictionaryRow = await response.json();
-			// Le site montre tout de suite la modification à l'admin
+			// Le site montre tout de suite la modification au prof
 			markDictionaryEdited();
 			void refreshLexiconRuntime();
 			versions = null;
@@ -113,18 +113,18 @@
 
 	function save() {
 		const entry = draftToInput(draft);
-		if (row) void send({ entry }, `/api/admin/dictionnaire/${row.id}`, 'PATCH');
-		else void send(entry, '/api/admin/dictionnaire', 'POST');
+		if (row) void send({ entry }, `/api/teacher/dictionnaire/${row.id}`, 'PATCH');
+		else void send(entry, '/api/teacher/dictionnaire', 'POST');
 	}
 
 	function toggleHidden() {
-		if (row) void send({ hidden: !row.hidden }, `/api/admin/dictionnaire/${row.id}`, 'PATCH');
+		if (row) void send({ hidden: !row.hidden }, `/api/teacher/dictionnaire/${row.id}`, 'PATCH');
 	}
 
 	async function loadVersions() {
 		if (!row) return;
 		try {
-			const response = await fetch(`/api/admin/dictionnaire/${row.id}/versions`);
+			const response = await fetch(`/api/teacher/dictionnaire/${row.id}/versions`);
 			if (!response.ok) throw new Error(`HTTP ${response.status}`);
 			versions = await response.json();
 		} catch {

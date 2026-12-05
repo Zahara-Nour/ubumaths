@@ -66,13 +66,14 @@ Couleur de fond selon le rôle du profil (élève, prof, admin).
   (ce que reçoivent ses parents, toujours visible, ADR 0040), Messages (messagerie privée `/messages` ; pastille : messages non lus), amis, Chat, le
   marché s'il est ouvert, la Chatterie (Mathoux, [mathoux.md](mathoux.md)), inventaire, Mes
   Signalements.
-- **Prof** : accueil, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus,
+- **Prof** : accueil, Classes, Mes cours, Cahier de textes, Programme, Avancement, Mes contenus (dont
+  l'onglet Dictionnaire, écart D43),
   Aide à l'écriture (`/aide-ecriture`, espace réservé au prof : jamais chez l'élève ni l'admin), Recherche, observations, export des compétences, Séries, Contrôles en ligne, Mes exercices
   Python, Figures (figures géométriques stockées), Gamification (badge : demandes de cartes VIP en attente), Modération, Messages (pastille : messages non lus), amis, Chat,
   Administration. Ce dernier lien renvoie un prof non élevé vers l'écran d'élévation
   (`dashboard/admin/+layout.server.ts`).
 - **Admin** : accueil, Administration et ses pages (écoles, cours particuliers, utilisateurs, classes, questions,
-  dictionnaire, cartes VIP, signalements, suivi du site, tâches CRON, documentation, intégrité des données, débogage,
+  cartes VIP, signalements, suivi du site, tâches CRON, documentation, intégrité des données, débogage,
   réglages). « Debug » mène à `/dev`, espace hors du tableau de bord ; « Intégrité des données »
   (`/dashboard/admin/integrite-donnees`) a son propre lien.
 - **Pied**, sous un séparateur : Mon profil, Déconnexion.
