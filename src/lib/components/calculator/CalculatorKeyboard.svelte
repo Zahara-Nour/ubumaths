@@ -26,7 +26,7 @@
 		type CalculatorKey,
 		type KeyAction
 	} from '#lib/calculator/keyboard.ts';
-	import type { Preset } from '#lib/calculator/presets.ts';
+	import type { AppId, Preset } from '#lib/calculator/presets.ts';
 
 	// Types
 	interface Props {
@@ -41,9 +41,20 @@
 		barStart?: Snippet;
 		/** Téléphone couché : les 12 touches à gauche, le pavé à droite (mode `full`) */
 		wide?: boolean;
+		/** Le bloc et la touche de l'application : Calculs (et Fonctions), ou Statistiques (⇥) */
+		app?: AppId;
 	}
 
-	let { preset, commands, mode, onpress, onhide, barStart, wide = false }: Props = $props();
+	let {
+		preset,
+		commands,
+		mode,
+		onpress,
+		onhide,
+		barStart,
+		wide = false,
+		app = 'calculs'
+	}: Props = $props();
 
 	// Constantes
 	const BAR_KEYS: readonly CalculatorKey[] = [
@@ -67,8 +78,8 @@
 	// Variables
 	let toolsOpen = $state(false);
 
-	const block = $derived(appBlock(preset));
-	const pad = $derived(fixedPad(preset));
+	const block = $derived(appBlock(preset, app));
+	const pad = $derived(fixedPad(preset, app));
 	const families = $derived(toolFamilies(preset, commands));
 
 	// Fonctions
@@ -90,7 +101,7 @@
 	function tone(key: CalculatorKey): string {
 		if (key.action.kind === 'submit') return 'bg-primary text-primary-foreground font-semibold';
 		if (key.action.kind === 'tools') return 'calc-key-tools font-semibold';
-		if (key.action.kind === 'command') return 'calc-key-action';
+		if (key.action.kind === 'command' || key.action.kind === 'grid') return 'calc-key-action';
 		if (key.accent) return 'bg-background text-primary font-semibold';
 		return /^[\d,]$/.test(key.label) ? 'bg-background' : 'calc-key-operator';
 	}

@@ -14,11 +14,13 @@ import {
 	saveState,
 	setHasard,
 	setNames,
+	setStatistiques,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
 	type CalculatorState
 } from '../storage';
 import { DEFAULT_HASARD } from '../hasard';
+import { MAX_ROWS } from '../statistiques';
 
 class MemoryStorage {
 	readonly items = new Map<string, string>();
@@ -234,5 +236,47 @@ describe('K7 (Q-K7-3) — les noms rouvrent avec la page', () => {
 			expect(read.calculators.lycee.names).toBeUndefined();
 			expect(read.calculators.lycee.lines).toHaveLength(1);
 		}
+	});
+});
+
+describe('K11a-L1 — la grille de Statistiques rouvre avec la page', () => {
+	const rows = [
+		{ value: '12', count: '3' },
+		{ value: '\\frac{1}{3}', count: '' },
+		{ value: '', count: '' }
+	];
+
+	it('gardée puis relue telle que tapée, par préréglage', () => {
+		const storage = new MemoryStorage();
+		const state = setStatistiques({ ...emptyState(), preset: 'lycee' }, 'lycee', rows);
+		saveState(state, storage);
+		const loaded = loadState(storage);
+		expect(loaded.calculators.lycee.statistiques).toEqual(rows);
+		expect(loaded.calculators.college.statistiques).toBeUndefined();
+	});
+
+	it('une case forgée (hors liste blanche) : la grille tombe, le reste revient', () => {
+		const storage = new MemoryStorage();
+		const state = addLine({ ...emptyState(), preset: 'college' }, 'college', line(1), '2');
+		const stored = JSON.parse(JSON.stringify(state));
+		stored.calculators.college.statistiques = [{ value: '\\href{x}{y}', count: '' }];
+		storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(stored));
+		const loaded = loadState(storage);
+		expect(loaded.calculators.college.statistiques).toBeUndefined();
+		expect(loaded.calculators.college.lines).toHaveLength(1);
+	});
+
+	it('un trou de modèle laissé vide ne fait pas tomber la grille (revue)', () => {
+		const storage = new MemoryStorage();
+		const holed = [{ value: '\\frac{\\placeholder{}}{3}', count: '' }];
+		saveState(setStatistiques({ ...emptyState(), preset: 'lycee' }, 'lycee', holed), storage);
+		expect(loadState(storage).calculators.lycee.statistiques).toEqual(holed);
+	});
+
+	it('plus de 200 lignes : la grille tombe', () => {
+		const storage = new MemoryStorage();
+		const many = Array.from({ length: MAX_ROWS + 1 }, () => ({ value: '1', count: '' }));
+		saveState(setStatistiques({ ...emptyState(), preset: 'college' }, 'college', many), storage);
+		expect(loadState(storage).calculators.college.statistiques).toBeUndefined();
 	});
 });

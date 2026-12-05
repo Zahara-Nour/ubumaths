@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -245,6 +245,45 @@ lycée de la calculatrice : refusées (décision 13).
   tangente et aire par le grapheur (`tangentAt`, `integral` de la fonction).
 - **Copie** (Q-K8-5) : dans une question, chaque ligne propose exacte / approchée (l'extremum :
   sa valeur ; l'intersection : le couple).
+
+## Statistiques à une variable (K11a)
+
+- **Où** : `statistiques.ts` (grille, ligne posée, habillage, graphiques), `StatistiquesApp.svelte`
+  (écran) ; branchée dans la coquille et dans le panneau d'une question. Deux variables (point
+  moyen, ajustement) : K11b, après V188.
+- **Données** : une grille « Valeur | Effectif » ; la colonne Effectif entièrement vide = une liste
+  simple (chaque ligne compte 1), sinon chaque valeur demande son effectif. La case choisie
+  s'écrit dans la saisie de la calculatrice (`NaturalField`, clavier de la calculatrice :
+  décimaux, fractions, √, π). Touches (décision 27) : bloc « Ligne suivante », « Case → »,
+  « Effacer la ligne » (`appBlock(preset, 'statistiques')`), ⇥ à la place de la touche de
+  l'application dans le pavé (`fixedPad(preset, 'statistiques')`), action `{ kind: 'grid' }` que
+  `NaturalField` ignore. ↵ (décision 28) et Entrée : le Résumé. Au clavier de l'ordinateur :
+  Tab = Case →, Maj + Entrée = Ligne suivante (pris avant le champ, `onkeydowncapture`). Avant
+  chaque changement de case, la saisie est écrite dans sa case (`commitField`) : Tab frappé
+  juste après un chiffre arrive avant l'`input` du champ. Au doigt, ⌄ cache le clavier pour voir
+  la grille. 200 lignes au plus (`MAX_ROWS`).
+- **Ligne posée** (`statsLineOf`) : `.stats v1 ; v2 ; … [: e1 ; e2 ; …]`, les lignes vides sautées ;
+  une case qui n'est pas un nombre écrit (lettre, `;`, case à trous vide) est marquée et choisie,
+  « Écris un nombre. » (K11a-E1) ; aucune donnée : « Entre au moins une valeur. » ; les autres
+  refus du registre mot pour mot (effectif négatif, total nul).
+- **Résumé** (décision 16) : collège = effectif total, moyenne, médiane, minimum, maximum,
+  étendue ; lycée = en plus Q1, Q3, écart interquartile, écart type (ni variance ni déciles,
+  décision 10). **Écriture** (Q-K11-1 (a), exception à la décision 14) : la décimale seule,
+  7 chiffres significatifs, `=` si elle tombe juste, `≈` sinon (`Moyenne ≈ 11,85714`). Les
+  chiffres viennent de la fraction du registre (`fraction` des `quantities`, C8a bis), par une
+  division posée sans flottant ; sans fraction (écart type d'une variance non carrée), du
+  flottant, toujours `≈`. Chaque ligne se copie dans une question (`=` : « Valeur exacte »,
+  `≈` : « Valeur approchée »).
+- **Tableau** (Q-K11-2 (a)) : valeur / effectif / fréquence en % / effectif cumulé, rangé par
+  valeur, valeurs égales réunies : `frequencyRows` du registre, même écriture.
+- **Graphiques** : diagramme en bâtons (bloc ``barres fabriqué, `parseStatChartContent`, dessiné
+par `StatChart`), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
+lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de recalculé).
+- **Gardée** : page publique, champ `statistiques` de l'état du préréglage (cases telles que
+  tapées, 200 caractères au plus, liste blanche `isSafeLatex` : elles sont rendues en `{@html}` ;
+  abîmée → grille vide) ; question : le temps de la question.
+- **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
+  registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
 
 ## Pièges
 

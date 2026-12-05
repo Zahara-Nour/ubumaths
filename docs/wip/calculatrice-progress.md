@@ -5,20 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3675 (K8, Fonctions)._
+_Mis à jour le 2026-12-05, pendant K11a (PR à ouvrir)._
 
-- **État** : K0 à K8 mergées (K8 : application Fonctions, outils « Sur la courbe », Q-K8-6 :
-  « maximum » d'après l'étude sur tout l'ensemble, à défaut « sur la fenêtre »). Rien ne bloque
-  plus côté `registre-reference` (C8a bis, C10, C8c, C9 livrées).
-- **Prochaine action** : au choix de David — **tableau de valeurs** de Fonctions (`.tabuler`,
-  `TabulationCell.latex` ; courte phase 0 à écrire) ou **K11a** (phase 0 validée, worktree
-  `calculatrice-k11a`, tests d'abord). K11b attend V188 ; K12 : phase 0 à faire.
-- **En attente de David** : le choix de la prochaine PR.
+- **État** : K0 à K8 mergées. **K11a** (Statistiques à une variable) écrite, testée (318 tests
+  de la calculatrice verts, lint rapide propre), vue à l'écran, revue faite et corrigée ;
+  commitée sur `feat/calculatrice-k11a`, **pas encore poussée**.
+- **Prochaine action** : `pnpm check:incremental` (0 erreur attendue ; verrou pris au moment du
+  /clear), `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger <n>` ; puis puis au choix de David — **tableau de valeurs** de
+  Fonctions (`.tabuler`, `TabulationCell.latex` ; courte phase 0 à écrire). K11b attend V188 ;
+  K12 : phase 0 à faire.
+- **En attente de David** : les écarts de choix de K11a (§ « K11a — écriture »).
 - **Pièges en cours** : `parseStudentDomainPieces` ne retire pas « S ≈ » (C10a) : à prévoir au
-  module « résoudre ». Un calcul exact de `2^(10^9)` gèle. Étiquettes du point glissant du
-  grapheur larges (105 px au moins) : lourdes sur téléphone, laissées. En DEG, une commande
-  d'analyse qui écrit sin / cos est refusée dans Calculs (passer par f).
-- **Worktree / branche** : aucun.
+  module « résoudre ». Un calcul exact de `2^(10^9)` gèle. En DEG, une commande d'analyse qui
+  écrit sin / cos est refusée dans Calculs (passer par f).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k11a` / `feat/calculatrice-k11a`.
 
 ---
 
@@ -1468,3 +1468,50 @@ l'étude sur ℝ pour décider global / local (plus juste, mais l'étude exacte 
 l'étude sur tout l'ensemble (`.variations f(x)` sans `dans`) — « maximum » / « maximum local » ;
 à défaut (étude refusée, approchée, ou qui ne range pas ce point, comme sin), « maximum sur la
 fenêtre » / « maximum local » d'après la fenêtre (`extremumName`, `extremaOnReals`).
+
+### K11a — écriture (2026-12-05, branche `feat/calculatrice-k11a`)
+
+- Go de David (« je te laisse choisir. go ») : K11a prise avant le tableau de valeurs, sa phase 0
+  étant déjà validée.
+- **Logique** `statistiques.ts` : `statsLineOf` (la grille → `.stats …`, case marquée),
+  `runStatistics` (registre, grandeurs du préréglage, habillage Q-K11-1 (a) par division posée
+  de `fraction`, tableau `frequencyRows`, blocs `barres et `boite-a-moustaches fabriqués),
+  `nextCell` / `nextRow` / `clearRow`. **Écran** `StatistiquesApp.svelte` (Données / Résumé),
+  branché dans la coquille et le panneau d'une question. Clavier : bloc et ⇥ de Statistiques
+  (`appBlock` / `fixedPad` prennent l'application), action `grid`. Stockage : champ
+  `statistiques` (Zod, `isSafeLatex`, 200 lignes). `READY_APPS` + `statistiques`.
+- **Tests** : `statistiques.test.ts` (40, la commande `stats` de Calculs rouge avant
+  `READY_APPS`), `statistiques.svelte.test.ts` (6), `storage.test.ts` (+3) ; deux tests qui
+  prenaient Statistiques pour « pas prête » passent à Suites / binomiale.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 au clavier virtuel et ordi 1440 au
+  clavier physique, serveur du worktree, sans erreur de console) : saisie, ⌄ / « Clavier »,
+  Résumé lycée et collège, tableau, bâtons, boîte. Défauts trouvés et corrigés : Tab frappé juste
+  après un chiffre perdait la case (`commitField`) ; en-tête de grille transparent ; clavier qui
+  sortait de l'écran du téléphone ; « Case suivante » déjà le nom de ▢→ (renommée « Case à
+  droite »).
+- **Écarts de choix (à dire à David)** :
+  1. ↵ (et Entrée) ouvre le Résumé (décision 28 : la touche qui calcule) ; Tab = Case →,
+     Maj + Entrée = Ligne suivante au clavier de l'ordinateur.
+  2. Copie : les lignes du Résumé seulement (K11a-N4), pas les cases du tableau.
+  3. Fréquences en % écrites comme le Résumé : 7 chiffres, `≈ 14,28571 %`.
+  4. `ajustement` tapé dans Calculs : lycée seulement (deux variables, décisions 11 et 16) ;
+     sinon il passait au collège dès Statistiques prête.
+  5. Pas de diagramme au-delà de 40 valeurs différentes (phrase à la place).
+  6. Téléphone couché : pas d'agencement à part (Calculs en a un) ; le clavier entier, la page
+     défile.
+
+### K11a — revue (2026-12-05, `code-reviewer` Sonnet : « à corriger », aucun bloquant)
+
+Corrigés, tests ajoutés :
+
+- Fraction à numérateur négatif ou avec √ (`\frac{-1}{3}`, `\frac{\sqrt{2}}{2}`), π seul : refusés
+  « Écris un nombre. » ; réécrits avant la ligne posée (`sqrt(…)`, `((a)/(b))`, π reste `\pi`,
+  que le registre lit — `pi` en mot, non).
+- Espace des milliers (`12 500`) : collée (12500) ; une case que le registre ne lit pas seule
+  (`3-`) est marquée au lieu d'afficher la syntaxe `.stats`.
+- Lecteur d'écran : chaque case dit son contenu (`speakLatexInFrench`), pas seulement sa place.
+- Échap quitte la saisie (Tab rendu au navigateur, WCAG 2.1.2).
+- Trou de modèle laissé vide : ni affiché brut, ni cause de perte de la grille au rechargement.
+- « Case trop longue » reste dit ; boîte à moustaches impossible (notation scientifique) : une
+  phrase.
+- Laissé (hors cas réels) : effectifs de 10²⁰ écrits `≈`.

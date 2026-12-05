@@ -15,7 +15,7 @@
  * @module calculator/keyboard
  */
 
-import type { Preset } from './presets';
+import type { AppId, Preset } from './presets';
 import type { CalculsLine } from './storage';
 
 // Types
@@ -30,7 +30,11 @@ export type KeyAction =
 	| { readonly kind: 'submit' }
 	| { readonly kind: 'tools' }
 	/** Une commande en mots : son modèle à trous (`résoudre ▢ = ▢`) */
-	| { readonly kind: 'template'; readonly french: string };
+	| { readonly kind: 'template'; readonly french: string }
+	/** Une touche des tableaux (Statistiques, K11a) : case suivante, ligne suivante, effacer la ligne */
+	| { readonly kind: 'grid'; readonly move: GridMoveKind };
+
+export type GridMoveKind = 'next-cell' | 'next-row' | 'clear-row';
 
 export interface CalculatorKey {
 	/** Ce qui est écrit sur la touche */
@@ -40,7 +44,7 @@ export interface CalculatorKey {
 	readonly action: KeyAction;
 	/** Ordinateur : ce qu'on tape au clavier pour l'obtenir (décision 31) */
 	readonly shortcut?: string;
-	/** Deux colonnes (↵) */
+	/** Deux colonnes (↵, les touches de la grille) */
 	readonly wide?: boolean;
 	/** La touche de l'application, marquée d'une couleur */
 	readonly accent?: boolean;
@@ -111,6 +115,35 @@ const APP_KEYS: Readonly<Record<Preset, CalculatorKey>> = {
 	}
 };
 
+/** « Case → » : la touche ⇥ du pavé dans les tableaux, et celle du bloc (décision 27). */
+const NEXT_CELL: CalculatorKey = {
+	label: 'Case →',
+	name: 'Case à droite',
+	action: { kind: 'grid', move: 'next-cell' },
+	shortcut: 'Tab'
+};
+
+/** Le bloc de Statistiques (décision 27) : les trois touches de la grille. */
+const STATISTICS_BLOCK: readonly CalculatorKey[] = [
+	{
+		label: 'Ligne suivante',
+		name: 'Ligne suivante',
+		action: { kind: 'grid', move: 'next-row' },
+		shortcut: 'Maj ↵',
+		wide: true
+	},
+	{ ...NEXT_CELL, wide: true },
+	{
+		label: 'Effacer la ligne',
+		name: 'Effacer la ligne',
+		action: { kind: 'grid', move: 'clear-row' },
+		wide: true
+	}
+];
+
+/** La touche de l'application dans les tableaux : ⇥ (décision 27). */
+const TABLE_KEY: CalculatorKey = { ...NEXT_CELL, label: '⇥', accent: true };
+
 /**
  * Les raccourcis que le bloc affiche et que MathLive n'a pas (décision 31) :
  * `abs` → la valeur absolue, le curseur dedans.
@@ -121,8 +154,12 @@ export const CALCULATOR_SHORTCUTS: Readonly<Record<string, string>> = {
 
 // Fonctions
 
-/** Le pavé fixe (décision 27), rangée par rangée : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3 + − x · 0 , ×10ⁿ Ans ↵. */
-export function fixedPad(preset: Preset): CalculatorKey[] {
+/**
+ * Le pavé fixe (décision 27), rangée par rangée : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ ·
+ * 1 2 3 + − x · 0 , ×10ⁿ Ans ↵. La touche de l'application : ⇥ dans
+ * Statistiques, sinon celle de Calculs.
+ */
+export function fixedPad(preset: Preset, app: AppId = 'calculs'): CalculatorKey[] {
 	return [
 		...['7', '8', '9'].map(DIGIT),
 		insert('(', '(', 'Parenthèse ouvrante'),
@@ -136,7 +173,7 @@ export function fixedPad(preset: Preset): CalculatorKey[] {
 		insert('+', '+', 'Plus'),
 		// Une seule touche « − » : le moins se lit d'après sa place (décision 12)
 		insert('−', '-', 'Moins'),
-		APP_KEYS[preset],
+		app === 'statistiques' ? TABLE_KEY : APP_KEYS[preset],
 		DIGIT('0'),
 		insert(',', '{,}', 'Virgule'),
 		insert('×10ⁿ', '\\times10^{#0}', 'Fois dix puissance'),
@@ -145,9 +182,9 @@ export function fixedPad(preset: Preset): CalculatorKey[] {
 	];
 }
 
-/** Les 12 touches du bloc de Calculs, selon le préréglage. */
-export function appBlock(preset: Preset): readonly CalculatorKey[] {
-	return APP_BLOCKS[preset];
+/** Les touches du bloc de l'application : celles de Calculs (12, selon le préréglage), ou de Statistiques. */
+export function appBlock(preset: Preset, app: AppId = 'calculs'): readonly CalculatorKey[] {
+	return app === 'statistiques' ? STATISTICS_BLOCK : APP_BLOCKS[preset];
 }
 
 /**
