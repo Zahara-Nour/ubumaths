@@ -2,15 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3665._
+_Mis à jour le 2026-12-05, PR 2 en cours (rien de poussé)._
 
-- **État** : T38 et L140 corrigés (#3665, mergée, barrés au registre). L144, L145, L146 vérifiés, vrais ; tous trois demandent une migration.
-- **Prochaine action** : PR 2 (L144, L145, L146), nouveau worktree `../ubumaths-wt-ecarts-fiches-2` depuis `origin/main`. Phase 0 tranchée (voir le journal, 2026-12-05) : tests d'intégration rouges d'abord, puis migration additive avec rollback, `security-auditor` + `code-reviewer`.
+- **État** : PR 2 (L144, L145, L146) codée et commitée sur `fix/ecarts-fiches-2`, **non poussée, PR pas ouverte**. Tests verts (10 neufs + 509 voisins), typecheck 0, doc système à jour. Détail : § « PR 2 » plus bas.
+- **Prochaine action** : appliquer la revue `code-reviewer` (déjà rendue) : (1) verrou `for no key update` sur les fiches qui citent l'exercice dans `exercises_cited_by_ready_version_guard`, avant le test d'état (course avec une publication), et le test qui va avec ; (2) test du garde avec les claims `role: service_role` ; (3) message : la garde vise aussi les fiches archivées et les versions prêtes jamais distribuées → « d'une version prête de la fiche « … » » ou équivalent, apostrophes typographiques `’` comme la route voisine ; (5) lignes > 100 car. dans `docs/systeme/base-de-donnees.md` et l'en-tête de `versions-fiche-lignes-figees.test.ts`. Puis **relancer `security-auditor` (Opus)** : son audit était en cours au `/clear`, résultat perdu. Puis un seul push, PR, `pnpm check:migrations --pr <n>`, `pnpm pr:merger <n>`, `db:migrate` (4 conditions : question d'accès tranchée ✔, rouges vérifiés ✔, auditeur sans bloquant, additive + rollback ✔ ; `migration list --linked` avant), puis barrer L144-L146 au registre et mettre à jour `docs/wip/ecarts-lots.md` (commit de doc sur `main`).
 - **En attente de David** : rien.
-- **Pièges en cours** : pas d'accès MCP à la prod dans cette session (jeton absent) ; cascade `worksheet_exercises_exercise_id_fkey ON DELETE CASCADE` (L144) ; policies L145 `Students can view exercise settings…` (`can_access_assignment`), L146 `Teachers can create assignments` (schéma de base).
-- **Worktree / branche** : aucun (retiré au merge de #3665).
-
-## Journal
+- **Pièges en cours** : un seul compte prof possible en base (`enforce_single_teacher`) ; `VF006` refuse avant la policy L146 (le test de reprise coupe la garde dans sa transaction) ; pas d'accès MCP à la prod (jeton absent).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-fiches-2` · `fix/ecarts-fiches-2`.
 
 ### 2026-12-05 — PR 1 : T38, L140
 
@@ -28,3 +26,11 @@ David : « je te suis » (recommandations adoptées).
 - **L146** : seuls l'auteur de la fiche et l'admin créent une affectation sur une fiche (policy INSERT : `exists (worksheets w where w.id = worksheet_id and (w.created_by = auth.uid() or is_admin()))`). ⚠️ À vérifier avant le SQL : la publication d'un chapitre (`ensureWorksheetDistributed`, `chapters-publication.ts`) peut-elle affecter une fiche de l'admin au nom du prof ? Si oui, s'arrêter et le dire à David.
 - **L145** : un ancien membre lit les réglages « correction visible » des affectations qu'il relit déjà (même prédicat que sa lecture de l'affectation), rien d'autre.
 - **L144** : suppression d'un exercice cité par une fiche publiée (version prête) **refusée**, message qui nomme la fiche.
+
+### 2026-12-05 — PR 2 : L144, L145, L146
+
+- **Point à vérifier de L146** : non. Un prof ne lit que ses fiches (`Users can view worksheets`) et ses modèles de chapitre : la publication d'un chapitre (`ensureWorksheetDistributed`) n'affecte jamais une fiche d'autrui à son nom.
+- **Mono-professeur** : un second compte prof est refusé par la base (`enforce_single_teacher`). Le cas réel de L146 est le prof qui affecte une fiche de l'admin. Il était déjà refusé, par accident : la garde de version `VF006` (déclencheur invoker) ne trouve pas la version d'une fiche que le prof ne lit pas, et passe avant la policy. Le test de reprise coupe cette garde dans sa transaction pour éprouver la policy seule.
+- Migration `20261205104313_fiches_ecarts_l144_l145_l146` : déclencheur BEFORE DELETE `exercises_guard_cited_by_ready_version` (`VF014`, détail = identifiants des fiches ; service non gardé) ; policy des réglages par `can_read_assignment` ; policy INSERT des affectations avec `exists(worksheets … created_by = auth.uid() or is_admin())`.
+- `deleteExercise` → `ExerciseInWorksheetError` (titres lus par le client de l'appelant) ; action de page et API : 409, « Cet exercice fait partie de la fiche publiée « … » : le supprimer l'enlèverait des copies des élèves. »
+- Tests : `fiches-exercice-cite-et-affectations.test.ts` (10). Sans la migration, rouges : L144 (PostgREST, `deleteExercise`), L145 ; la reprise prouve les trois contre le rollback. Test de VF012 remis à jour (il vérifiait la cascade de L144). 41 suites d'intégration voisines vertes (509 tests).

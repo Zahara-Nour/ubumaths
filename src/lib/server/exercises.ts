@@ -534,8 +534,59 @@ export class ExerciseCitedError extends Error {
 	}
 }
 
+/**
+ * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
+ * l'exercice (L144, VF014). La supprimer l'enlèverait des copies déjà
+ * distribuées. `worksheetTitles` : les fiches que l'appelant peut lire
+ * (vide si aucune).
+ */
+export class ExerciseInWorksheetError extends Error {
+	constructor(readonly worksheetTitles: string[]) {
+		super('Exercise cited by a ready worksheet version');
+	}
+}
+
+/** Message du refus `ExerciseInWorksheetError`, pour le professeur */
+export function exerciseInWorksheetMessage(titles: string[]): string {
+	const where =
+		titles.length === 0
+			? "d'une fiche publiée"
+			: titles.length === 1
+				? `de la fiche publiée « ${titles[0]} »`
+				: `des fiches publiées ${titles.map((t) => `« ${t} »`).join(', ')}`;
+	return `Cet exercice fait partie ${where} : le supprimer l'enlèverait des copies des élèves.`;
+}
+
 /** Violation de clé étrangère (Postgres) : une autre ligne cite celle-ci */
 const FOREIGN_KEY_VIOLATION = '23503';
+
+/** Refus de la base : exercice cité par une version prête (L144) */
+const CITED_BY_READY_VERSION = 'VF014';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Titres des fiches dont la base a rendu les identifiants (détail du refus VF014) */
+async function citingWorksheetTitles(
+	supabase: SupabaseClient<Database>,
+	details: string | undefined
+): Promise<string[]> {
+	const ids = (details ?? '')
+		.split(',')
+		.map((id) => id.trim())
+		.filter((id) => UUID_PATTERN.test(id))
+		.slice(0, 20);
+	if (ids.length === 0) return [];
+	const { data, error } = await supabase
+		.from('worksheets')
+		.select('title')
+		.in('id', ids)
+		.order('title');
+	if (error) {
+		logger.error('Fiches citant l’exercice illisibles :', error);
+		return [];
+	}
+	return (data ?? []).map((w) => w.title);
+}
 
 /**
  * Delete an exercise
@@ -565,6 +616,12 @@ export async function deleteExercise(
 		.eq('id', id)
 		.eq('created_by', userId)
 		.select('id');
+
+	if (error?.code === CITED_BY_READY_VERSION) {
+		return {
+			error: new ExerciseInWorksheetError(await citingWorksheetTitles(supabase, error.details))
+		};
+	}
 
 	if (error?.code === FOREIGN_KEY_VIOLATION) {
 		const { count } = await supabase

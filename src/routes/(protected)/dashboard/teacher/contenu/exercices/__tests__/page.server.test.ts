@@ -23,7 +23,7 @@ vi.mock('#lib/server/exercises.ts', async (importOriginal) => ({
 	deleteExercise: vi.fn()
 }));
 
-const { deleteExercise, EXERCISE_NOT_DELETED, ExerciseCitedError } =
+const { deleteExercise, EXERCISE_NOT_DELETED, ExerciseCitedError, ExerciseInWorksheetError } =
 	await import('#lib/server/exercises.ts');
 const { actions } = await import('../+page.server');
 
@@ -77,6 +77,42 @@ describe('action delete', () => {
 		expect(result).toMatchObject({
 			status: 409,
 			data: { message: expect.stringContaining('des séances du cahier de texte') }
+		});
+	});
+
+	it('L144 : exercice d’une fiche publiée → 409, le message nomme la fiche', async () => {
+		vi.mocked(deleteExercise).mockResolvedValue({
+			error: new ExerciseInWorksheetError(['Équations du premier degré'])
+		});
+
+		const result = await (actions.delete as DeleteAction)(deleteEvent(EXERCISE_ID));
+
+		expect(result).toMatchObject({
+			status: 409,
+			data: {
+				message:
+					"Cet exercice fait partie de la fiche publiée « Équations du premier degré » : le supprimer l'enlèverait des copies des élèves."
+			}
+		});
+	});
+
+	it('L144 : plusieurs fiches, ou aucune lisible', async () => {
+		vi.mocked(deleteExercise).mockResolvedValue({
+			error: new ExerciseInWorksheetError(['Fiche A', 'Fiche B'])
+		});
+		expect(await (actions.delete as DeleteAction)(deleteEvent(EXERCISE_ID))).toMatchObject({
+			status: 409,
+			data: {
+				message: expect.stringContaining(
+					'fait partie des fiches publiées « Fiche A », « Fiche B » :'
+				)
+			}
+		});
+
+		vi.mocked(deleteExercise).mockResolvedValue({ error: new ExerciseInWorksheetError([]) });
+		expect(await (actions.delete as DeleteAction)(deleteEvent(EXERCISE_ID))).toMatchObject({
+			status: 409,
+			data: { message: expect.stringContaining("fait partie d'une fiche publiée :") }
 		});
 	});
 

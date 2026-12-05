@@ -12,7 +12,9 @@ import {
 	getExercise,
 	updateExercise,
 	deleteExercise,
-	EXERCISE_NOT_DELETED
+	EXERCISE_NOT_DELETED,
+	ExerciseInWorksheetError,
+	exerciseInWorksheetMessage
 } from '#lib/server/exercises.ts';
 import type { Database } from '#lib/types/database.ts';
 import { validateUpdateExercise } from '#lib/server/validation/index.ts';
@@ -133,6 +135,10 @@ export const DELETE: RequestHandler = async ({ locals, params }) => {
 		}
 		if (result.error.message === 'Exercise not found') {
 			throw error(404, 'Exercice introuvable');
+		}
+		// Cité par une version prête d'une fiche publiée (L144) : refus nommé
+		if (result.error instanceof ExerciseInWorksheetError) {
+			throw error(409, exerciseInWorksheetMessage(result.error.worksheetTitles));
 		}
 		// La base n'a supprimé aucune ligne (refus RLS silencieux) : jamais un succès.
 		if (result.error.message === EXERCISE_NOT_DELETED) {
