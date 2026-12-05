@@ -84,6 +84,9 @@ const TRIGONOMETRY = /(?:sin|cos|tan)/;
 /** Les décimales de l'approchée d'une fraction, comme celles du registre (`0,8660`). */
 const TABLE_DECIMALS = 4;
 
+/** Les mots de la ligne `.tabulate … de A à B pas S`, interdits dans une case. */
+const BOUND_WORDS = /(?:^|[^A-Za-z])(?:de|pas|à)(?![A-Za-z])/i;
+
 const LABELS: Readonly<Record<keyof TableBounds, string>> = {
 	from: 'Début',
 	to: 'Fin',
@@ -102,6 +105,16 @@ function refusal(message: string): TableOutcome {
 }
 
 /**
+ * Une valeur arrondie à 4 décimales (`-0,3333`) ; trop petite pour elles
+ * (1/30000), en notation scientifique (`3{,}333 \times 10^{-5}`), jamais `0,0000`.
+ */
+function roundedLatex(value: number): string {
+	if (Math.abs(value) >= 10 ** -TABLE_DECIMALS) return decimalLatex(value.toFixed(TABLE_DECIMALS));
+	const [mantissa, exponent] = value.toExponential(TABLE_DECIMALS - 1).split('e');
+	return `${decimalLatex(mantissa)} \\times 10^{${Number(exponent)}}`;
+}
+
+/**
  * L'écriture décimale d'une fraction du registre (`1/3`, qu'il laisse sans
  * arrondi, Q-C8c-1) : exacte par division posée quand elle tombe juste, sinon
  * arrondie comme ses autres approchées.
@@ -111,7 +124,7 @@ function fractionWritten(cell: TabulationCell): { relation: '=' | '≈'; latex: 
 	const division = fractionDecimal(cell.text, 1n);
 	if (division === null) return null;
 	if (division.exact) return { relation: '=', latex: division.full };
-	return { relation: '≈', latex: decimalLatex(cell.value.toFixed(TABLE_DECIMALS)) };
+	return { relation: '≈', latex: roundedLatex(cell.value) };
 }
 
 /** Une case d'image du registre, habillée comme une réponse de Calculs (décision 14, Q8). */
@@ -159,6 +172,8 @@ function boundText(
 ): { text: string } | { refused: string } {
 	const converted = calcTextOf(latex, settings.engine.allWords);
 	if (!converted.ok) return { refused: converted.message };
+	// Une case ne porte qu'un nombre : « 1 pas 2 » écrirait le pas dans la Fin
+	if (BOUND_WORDS.test(converted.text)) return { refused: `${label} : écris un seul nombre.` };
 	if (settings.angleUnit === 'rad' || !TRIGONOMETRY.test(converted.text)) {
 		return { text: converted.text };
 	}

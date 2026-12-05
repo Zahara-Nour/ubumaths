@@ -5,18 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, tableau de valeurs codé, revue en cours (pas de PR)._
+_Mis à jour le 2026-12-05, tableau de valeurs codé et revu, PR à ouvrir._
 
-- **État** : K0 à K8 et K11a mergées. Tableau de valeurs de Fonctions (phase 0 validée,
-  Q-TV-1 (a), Q-TV-2 (a)) codé et commité sur la branche, vu à l'écran, tests verts ; revue
-  `code-reviewer` lancée, son retour pas encore lu. Aucun push.
-- **Prochaine action** : relancer la revue si son retour est perdu (`code-reviewer` sur
-  `git diff origin/main`), corriger, `check:incremental`, `types:cliquet`, un seul push, PR,
-  `pnpm pr:merger`.
-- **En attente de David** : rien.
-- **Pièges en cours** : le registre laisse les fractions sans approchée (habillage ici par
+- **État** : K0 à K8 et K11a mergées. Tableau de valeurs de Fonctions codé, revu (aucun
+  bloquant, corrigés), tests verts, vu à l'écran ; PR ouverte à cette mise à jour (voir `gh pr
+list --search head:feat/calculatrice-tableau`), puis `pnpm pr:merger`.
+- **Prochaine action** : après le merge, au choix de David — K12 (Probabilités, phase 0) ;
+  K11b attend V188 (plus de session `registre-reference` : passer par David).
+- **En attente de David** : (1) la reco de `registre-reference` (brancher la calc sur la
+  conduite de l'Atelier, 15 écarts sondés, § « sonde calculatrice face à l'Atelier ») ;
+  (2) e^x cos x lent au registre (2,9 s / 200 lignes), à inscrire comme écart ou non.
+- **Pièges en cours** : le registre laisse les fractions sans approchée (habillage par
   `fractionDecimal`). `parseStudentDomainPieces` ne retire pas « S ≈ ». `2^(10^9)` exact gèle.
-  Plus de session `registre-reference` : demandes au registre par David.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-tableau`, `feat/calculatrice-tableau`.
 
 ---
@@ -1586,3 +1586,38 @@ Sonnet.
 - **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree) :
   f = 1/x et g = x², tableau de −5 à 5, pas 1/2, refus « plus de 10 000 lignes ». Seul 404 : le
   son `plonk.wav` de MathLive, sans rapport.
+
+### Tableau de valeurs — revue (2026-12-05, `code-reviewer` : aucun bloquant)
+
+Corrigés, tests ajoutés (22 unités, 12 composant) :
+
+- Une borne tapée revenait impossible à remettre au défaut (`NaturalField` ne valide pas un champ
+  vide) : bouton « Par défaut » dans la saisie d'une borne.
+- Un refus effaçait le tableau (contraire à TV-L3) : refus écrit au-dessus, dernier tableau sans
+  refus gardé, bornes montrées d'après lui.
+- Lecteur d'écran : chaque image dit « f de moins 3 : … » (`speakLatexInFrench`), chaque borne sa
+  valeur ; `aria-live` réduit à une phrase (« Tableau de f, g : 11 lignes. »). Onglets : boutons
+  `aria-pressed` (le motif `tablist` n'était pas tenu).
+- `1 pas 2` dans une case écrivait le pas dans la Fin : « Fin : écris un seul nombre. » (test rouge
+  sans la garde, vérifié).
+- `startBound` laissait « Remplacer f ? » affiché ; l'image choisie était retenue par indices
+  (cacher f décalait la copie) : retenue par fonction et abscisse.
+- Approchée d'une petite fraction (1/30000) : `3,333 × 10⁻⁵`, jamais `0,0000`.
+- Laissé : la revue disait « 10 000 lignes » faux ; c'est bien la phrase du registre pour un pas
+  minuscule (0,001), « 1001 lignes » pour 0 à 1000 pas 1.
+- **Coût mesuré** (Mac mini, 200 lignes) : 10 à 85 ms par fonction courante (x² − 3x + 1, sin,
+  √x + 1/x) ; **e^x cos x : 2,9 s en RAD, 5,5 s en DEG**, tout dans le registre (image exacte de
+  chaque ligne). Le tableau par défaut (11 lignes) reste sous 0,2 s. À dire à David : un défaut
+  de performance du registre, pas contourné ici.
+
+### Message de `registre-reference` (close) : sonde calculatrice face à l'Atelier (2026-12-05)
+
+À la demande de David, 54 lignes (Lycée, RAD) : 28 pareilles, 11 refus voulus, **15 suspectes**,
+dont certaines sûres : `f'(x) = 3x` lu comme comparaison (« faux ») ; `c(x) = k x` refusé puis
+`c(2)` → `2c` ; `A = (0;0)` → « Les listes ne sont pas dans cette calculatrice. » ; `(1 ; 2)` →
+« Il manque « ) » ». À confirmer avec le vrai champ : `milieu(A, B)`, unités (`3 km`, `2 h 30 min`),
+`\ln x` calculé sans parenthèses, `dériver` seul → phrase d'usage en anglais interne. Constat :
+la calc appelle le registre sans la conduite de l'Atelier (dérivée définie, points, objets en
+attente). **Reco de `registre-reference`, NON tranchée par David** : sortir la conduite de
+`atelier/calcul.ts` dans un module commun et brancher la calc dessus, refus de préréglage
+par-dessus. Rien engagé. Script : scratchpad de la session `registre-reference` (`sonde-calc.ts`).

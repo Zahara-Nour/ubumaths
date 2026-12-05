@@ -228,4 +228,42 @@ describe('TV-E1 — cases refusées', () => {
 			message: '« z » n’est plus dans la mémoire.'
 		});
 	});
+
+	it('un début seul au-delà de la fin du registre : son refus', () => {
+		expect(table(memory, ['k'], { from: '8' })).toEqual({
+			kind: 'refusal',
+			message: 'La fin doit être après le début.'
+		});
+	});
+
+	it('une case ne porte qu’un nombre : « 1 pas 2 » refusé', () => {
+		expect(table(memory, ['k'], { from: '0', to: '1\\text{ pas }2' })).toEqual({
+			kind: 'refusal',
+			message: 'Fin : écris un seul nombre.'
+		});
+	});
+});
+
+describe('Revue — cas voisins', () => {
+	it('une fraction trop petite pour 4 décimales : notation scientifique, jamais 0,0000', () => {
+		const memory = memoryWith(['f\\left(x\\right)=\\frac{1}{x}']);
+		const outcome = table(memory, ['f'], { from: '30000', to: '30000' });
+		if (outcome.kind !== 'table') throw new Error(JSON.stringify(outcome));
+		expect(outcome.rows[0].images[0]).toMatchObject({
+			relation: '≈',
+			approx: '3{,}333 \\times 10^{-5}'
+		});
+	});
+
+	it('plusieurs colonnes, pas qui ne tombe pas juste : une note, mêmes abscisses', () => {
+		const outcome = table(memoryWith([INVERSE, SQUARE]), ['f', 'k'], {
+			from: '1',
+			to: '2',
+			step: '0{,}3'
+		});
+		if (outcome.kind !== 'table') throw new Error(JSON.stringify(outcome));
+		expect(outcome.rows.map((row) => row.x)).toEqual(['1', '1{,}3', '1{,}6', '1{,}9']);
+		expect(outcome.rows.every((row) => row.images.length === 2)).toBe(true);
+		expect(outcome.note).toBe('Le pas ne tombe pas juste sur 2 : le tableau s’arrête à 1,9.');
+	});
 });

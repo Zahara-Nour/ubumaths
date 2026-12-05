@@ -142,9 +142,8 @@ describe('Fonctions', () => {
 			const { container } = await mount('lycee', LINES, oncopy);
 			await userEvent.click(button(container, 'Tableau'));
 			// 3e ligne : x = −3, f(−3) = −1/3
-			const cell = container.querySelector(
-				'[aria-label="Image par f, ligne 3 : choisir pour la copier"]'
-			) as HTMLElement;
+			const cell = container.querySelector('[aria-label^="f de moins 3 :"]') as HTMLElement;
+			expect(cell).not.toBeNull();
 			await userEvent.click(cell);
 			await userEvent.click(
 				container.querySelector(
@@ -166,12 +165,44 @@ describe('Fonctions', () => {
 			expect(container.querySelector('.calculatrice-tableau tbody button')).toBeNull();
 		});
 
+		it('une image choisie suit sa fonction : cacher f ne copie pas une autre case', async () => {
+			const { container } = await mount('lycee', LINES, vi.fn());
+			await userEvent.click(button(container, 'Tableau'));
+			await userEvent.click(
+				container.querySelector('[aria-label^="f de moins 3 :"]') as HTMLElement
+			);
+			expect(
+				container.querySelector('[aria-label="Copier la valeur exacte dans la réponse"]')
+			).not.toBeNull();
+			await userEvent.click(
+				container.querySelector('[aria-label="Cacher la courbe de f"]') as HTMLElement
+			);
+			expect(container.querySelector('[aria-label^="Copier"]')).toBeNull();
+		});
+
+		it('un refus se dit au-dessus, le tableau d’avant reste (TV-L3)', async () => {
+			const { container } = await mount('lycee', LINES);
+			await userEvent.click(button(container, 'Tableau'));
+			await userEvent.click(container.querySelector('[aria-label^="Début"]') as HTMLElement);
+			await vi.waitFor(() =>
+				expect(document.activeElement?.tagName.toLowerCase()).toBe('math-field')
+			);
+			await userEvent.keyboard('8');
+			await userEvent.keyboard('{Enter}');
+			await vi.waitFor(() =>
+				expect(container.textContent).toContain('La fin doit être après le début.')
+			);
+			expect(container.querySelectorAll('.calculatrice-tableau tbody tr')).toHaveLength(11);
+			// « Par défaut » rend la borne du registre
+			await userEvent.click(container.querySelector('[aria-label^="Début"]') as HTMLElement);
+			await userEvent.click(button(container, 'Par défaut'));
+			expect(container.textContent).not.toContain('La fin doit être après le début.');
+		});
+
 		it('une case de borne ouvre la saisie', async () => {
 			const { container } = await mount('lycee', LINES);
 			await userEvent.click(button(container, 'Tableau'));
-			await userEvent.click(
-				container.querySelector('[aria-label="Pas : modifier"]') as HTMLElement
-			);
+			await userEvent.click(container.querySelector('[aria-label^="Pas"]') as HTMLElement);
 			expect(container.querySelector('.calculatrice-saisie')?.textContent).toContain('Pas =');
 		});
 	});

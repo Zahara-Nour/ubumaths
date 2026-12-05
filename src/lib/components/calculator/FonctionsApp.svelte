@@ -62,6 +62,7 @@
 	import { acceptedCommands, type Preset } from '#lib/calculator/presets.ts';
 	import type { CopyChoice } from '#lib/calculator/question.ts';
 	import { runTable, type TableBounds, type TableOutcome } from '#lib/calculator/tableau.ts';
+	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
 	// Types
@@ -147,8 +148,10 @@
 	let view = $state<'courbe' | 'tableau'>('courbe');
 	/** Les cases du tableau (LaTeX), vides = bornes du registre */
 	let bounds = $state<TableBounds>({ from: '', to: '', step: '' });
-	/** L'image touchée, à copier (ligne, colonne) */
-	let picked = $state<{ row: number; column: number } | null>(null);
+	/** L'image touchée, à copier : sa fonction et son abscisse (pas des indices, l'œil les décale) */
+	let picked = $state<{ name: string; x: string } | null>(null);
+	/** Le dernier tableau sans refus : il reste affiché sous un refus (TV-L3) */
+	let lastTable: Extract<TableOutcome, { kind: 'table' }> | null = null;
 
 	const curves = $derived.by(() => {
 		void version;
@@ -176,12 +179,26 @@
 		if (view !== 'tableau') return null;
 		return runTable(visibleNames, bounds, { engine, memory, angleUnit });
 	});
+	/** Le tableau montré : le dernier sans refus, le refus dit au-dessus (TV-L3, TV-E1) */
+	const shownTable = $derived.by(() => {
+		if (table?.kind === 'table') lastTable = table;
+		if (table === null || table.kind === 'empty') return null;
+		return lastTable;
+	});
+	const tableRefusal = $derived(table?.kind === 'refusal' ? table.message : null);
+	/** Ce que le lecteur d'écran entend à chaque recalcul : une phrase, pas 200 lignes */
+	const tableStatus = $derived.by(() => {
+		if (table?.kind !== 'table') return tableRefusal ?? '';
+		const rows = table.rows.length;
+		return `Tableau de ${table.columns.join(', ')} : ${rows} ligne${rows > 1 ? 's' : ''}.`;
+	});
 	const pickedImage = $derived.by(() => {
 		if (picked === null || table?.kind !== 'table') return null;
-		const row = table.rows[picked.row];
-		const image = row?.images[picked.column];
-		const name = table.columns[picked.column];
-		if (image === undefined || image.kind !== 'value' || name === undefined) return null;
+		const { name, x } = picked;
+		const column = table.columns.indexOf(name);
+		const row = table.rows.find((candidate) => candidate.x === x);
+		const image = column === -1 ? undefined : row?.images[column];
+		if (row === undefined || image === undefined || image.kind !== 'value') return null;
 		const head = `${name}\\left(${row.x}\\right)`;
 		const approx =
 			image.approx === undefined
@@ -276,6 +293,7 @@
 	/** Une case Début / Fin / Pas : la saisie la demande, avec ce qui y est déjà tapé. */
 	function startBound(key: keyof TableBounds) {
 		message = null;
+		confirming = null;
 		picked = null;
 		input = { kind: 'bound', key };
 		latex = bounds[key];
@@ -283,8 +301,8 @@
 
 	function boundShown(key: keyof TableBounds): string {
 		if (bounds[key] !== '') return bounds[key];
-		return table?.kind === 'table'
-			? table.bounds[key].replaceAll('π', '\\pi').replace(',', '{,}')
+		return shownTable !== null
+			? shownTable.bounds[key].replaceAll('π', '\\pi').replace(',', '{,}')
 			: '';
 	}
 
@@ -494,14 +512,13 @@
 	</div>
 
 	<!-- Courbe ou tableau (Q-TV-1 (a)) -->
-	<div class="flex shrink-0 gap-1" role="tablist" aria-label="Vue">
+	<div class="flex shrink-0 gap-1" role="group" aria-label="Vue">
 		{#each [{ id: 'courbe', label: 'Courbe' }, { id: 'tableau', label: 'Tableau' }] as const as tab (tab.id)}
 			<Button
 				variant={view === tab.id ? 'secondary' : 'ghost'}
 				size="sm"
 				class="h-8"
-				role="tab"
-				aria-selected={view === tab.id}
+				aria-pressed={view === tab.id}
 				onclick={() => showView(tab.id)}>{tab.label}</Button
 			>
 		{/each}
@@ -519,7 +536,9 @@
 					variant={input?.kind === 'bound' && input.key === key ? 'secondary' : 'outline'}
 					size="sm"
 					class="h-8 gap-1.5 text-xs"
-					aria-label="{BOUND_LABELS[key]} : modifier"
+					aria-label="{BOUND_LABELS[key]}{boundShown(key) === ''
+						? ''
+						: ` ${speakLatexInFrench(boundShown(key))}`} : modifier"
 					onclick={() => startBound(key)}
 				>
 					<span class="text-muted-foreground">{BOUND_LABELS[key]}</span>
@@ -527,10 +546,11 @@
 				</Button>
 			{/each}
 		</div>
-		<div
-			class="calculatrice-tableau min-h-0 flex-1 overflow-auto rounded-lg border border-border"
-			aria-live="polite"
-		>
+		<p class="sr-only" aria-live="polite">{tableStatus}</p>
+		{#if tableRefusal !== null && curves.length > 0}
+			<p class="shrink-0 text-sm text-destructive">{tableRefusal}</p>
+		{/if}
+		<div class="calculatrice-tableau min-h-0 flex-1 overflow-auto rounded-lg border border-border">
 			{#if curves.length === 0}
 				<p class="p-4 text-center text-muted-foreground">
 					Touche « + Fonction » pour tabuler une fonction.
@@ -539,16 +559,15 @@
 				<p class="p-4 text-center text-muted-foreground">
 					Ouvre l’œil d’une fonction pour la tabuler.
 				</p>
-			{:else if table.kind === 'refusal'}
-				<p class="p-3 text-sm text-destructive">{table.message}</p>
-			{:else}
+			{:else if shownTable !== null}
+				{@const shown = shownTable}
 				<table class="w-full table-fixed border-collapse text-center">
 					<thead class="sticky top-0 z-10 bg-muted">
 						<tr>
 							<th scope="col" class="border-b border-border px-2 py-1 font-semibold">
 								{@render math('x')}
 							</th>
-							{#each table.columns as name (name)}
+							{#each shown.columns as name (name)}
 								<th scope="col" class="border-b border-l border-border px-2 py-1 font-semibold">
 									{@render math(`${name}\\left(x\\right)`)}
 								</th>
@@ -556,7 +575,7 @@
 						</tr>
 					</thead>
 					<tbody>
-						{#each table.rows as row, rowIndex (rowIndex)}
+						{#each shown.rows as row (row.x)}
 							<tr class="border-b border-border last:border-b-0">
 								<th scope="row" class="bg-muted/40 px-2 py-1 font-normal">
 									{@render math(row.x)}
@@ -569,7 +588,8 @@
 												<span class="block text-xs text-muted-foreground">{image.reason}</span>
 											</span>
 										{:else}
-											{@const isPicked = picked?.row === rowIndex && picked.column === column}
+											{@const name = shown.columns[column]}
+											{@const isPicked = picked?.name === name && picked.x === row.x}
 											{#snippet value()}
 												{@render math(image.exact)}
 												{#if image.approx !== undefined}
@@ -587,9 +607,10 @@
 														? 'bg-primary/10'
 														: ''}"
 													aria-pressed={isPicked}
-													aria-label="Image par {table.columns[column]}, ligne {rowIndex +
-														1} : choisir pour la copier"
-													onclick={() => (picked = isPicked ? null : { row: rowIndex, column })}
+													aria-label="{name} de {speakLatexInFrench(row.x)} : {speakLatexInFrench(
+														image.exact
+													)}, choisir pour copier"
+													onclick={() => (picked = isPicked ? null : { name, x: row.x })}
 												>
 													{@render value()}
 												</button>
@@ -605,8 +626,8 @@
 				</table>
 			{/if}
 		</div>
-		{#if table?.kind === 'table' && table.note !== null}
-			<p class="shrink-0 text-sm text-muted-foreground">{table.note}</p>
+		{#if tableRefusal === null && shownTable !== null && shownTable.note !== null}
+			<p class="shrink-0 text-sm text-muted-foreground">{shownTable.note}</p>
 		{/if}
 		{#if pickedImage !== null && oncopy !== undefined && input === null}
 			<div
@@ -797,7 +818,24 @@
 					{/if}
 					{prompt}
 				</span>
-				<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelInput}>Annuler</Button>
+				<span class="flex gap-1">
+					{#if input.kind === 'bound'}
+						{@const key = input.key}
+						<!-- Une case vide ne se valide pas (NaturalField) : la borne du registre revient ici -->
+						<Button
+							variant="ghost"
+							size="sm"
+							class="h-7 text-xs"
+							onclick={() => {
+								bounds = { ...bounds, [key]: '' };
+								cancelInput();
+							}}>Par défaut</Button
+						>
+					{/if}
+					<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelInput}
+						>Annuler</Button
+					>
+				</span>
 			</div>
 			{#if confirming !== null}
 				<div

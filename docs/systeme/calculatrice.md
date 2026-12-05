@@ -257,7 +257,11 @@ lycée de la calculatrice : refusées (décision 13).
   4 décimales (`≈ −0,3333`) ; en DEG, une exacte qui garde un sinus ne se montre qu'en approchée
   (Q8). Sans valeur : « — » et la raison du registre ; pas qui ne tombe pas juste : la note du
   registre ; refus (200 lignes, pas nul, fin avant le début, lettre sans valeur) : la phrase du
-  registre. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
+  registre, au-dessus du dernier tableau sans refus, qui reste affiché. Une case ne porte qu'un
+  nombre (« Fin : écris un seul nombre. » pour `1 pas 2`) ; « Par défaut » rend la borne du
+  registre (une case vide ne se valide pas). Approchée trop petite pour 4 décimales : notation
+  scientifique. L'image choisie pour la copie est retenue par fonction et abscisse. Coût : celui
+  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x`. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
   colonne f′ (décision 15). Le tableau des termes d'une suite attend Suites (K10).
 
 ## Statistiques à une variable (K11a)
