@@ -5,9 +5,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, B2 en PR (branche `feat/calculatrice-b2`)._
+_Mis à jour le 2026-12-06, après #3698 (B2 : les cases passent par la conduite)._
 
-- **État** : B2 écrite (Q-B2-1 (a)) : les valeurs tapées dans les cases de Fonctions, Tableau,
+- **État** : B2 mergée (#3698, Q-B2-1 (a)) : les valeurs tapées dans les cases de Fonctions, Tableau,
   Statistiques passent par la conduite (`readValue`, aperçu) ; les questions de l'application
   restent au registre en direct, comme l'Atelier. § « B2 — écriture ».
 - **Prochaine action** : K12.
@@ -15,7 +15,7 @@ _Mis à jour le 2026-12-06, B2 en PR (branche `feat/calculatrice-b2`)._
 - **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu) et L149 (aperçu d'une
   conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
   `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-b2` (retiré au merge).
+- **Worktree / branche** : aucun (B2 retirée) ; K12 → nouveau worktree.
 
 ---
 
