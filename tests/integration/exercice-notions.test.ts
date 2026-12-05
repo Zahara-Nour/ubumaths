@@ -6,7 +6,8 @@
  * - ajout répété : rien ne change ; branche : refus en français ;
  * - changer de principale ; retirer la principale : la suivante le devient ;
  * - retirer une notion dont dépend un point coché : refus qui nomme le point ;
- * - l'exercice d'un autre auteur : refus, rien d'écrit ;
+ * - l'exercice d'un autre auteur : refus, rien d'écrit (ajout comme retrait) ;
+ * - rangé sans principale (bascule interrompue) : réparé à la relecture ;
  * - la liste du prof marque les non rangés et sait ne montrer qu'eux.
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -80,6 +81,21 @@ async function seedExercise(createdBy: string): Promise<string> {
 	const exercise = await TestData.exercise(createdBy).create();
 	createdExerciseIds.push(exercise.id);
 	return exercise.id;
+}
+
+/** Rangement écrit en base sans passer par le module (état de départ d'un test). */
+async function placeDirectly(
+	exerciseId: string,
+	nodeId: string,
+	isPrimary: boolean,
+	position: number
+): Promise<void> {
+	const pg = await getPostgresClient();
+	await pg.query(
+		`insert into public.exercise_classifications (exercise_id, node_id, is_primary, position)
+		 values ($1, $2, $3, $4)`,
+		[exerciseId, nodeId, isPrimary, position]
+	);
 }
 
 async function rowsOf(exerciseId: string) {
@@ -216,6 +232,45 @@ describe('Rangement d’un exercice sur ses notions (D41)', () => {
 		const result = await addExerciseNotion(teacherClient, exercise, notionA);
 		expect(result).toMatchObject({ ok: false, status: 403 });
 		expect(await rowsOf(exercise)).toEqual([]);
+	});
+
+	it('retrait sur l’exercice public d’un autre auteur : zéro ligne, notion toujours là → refus', async () => {
+		// Public : le prof lit ses rangements, mais ne peut pas les supprimer.
+		// (Un exercice qu'il ne lit pas passe pour « déjà retiré » : rien n'est révélé.)
+		const exercise = await seedExercise(adminId);
+		const pg = await getPostgresClient();
+		await pg.query('update public.exercises set is_public = true where id = $1', [exercise]);
+		await placeDirectly(exercise, notionA, true, 0);
+
+		const result = await removeExerciseNotion(teacherClient, exercise, notionA);
+		expect(result).toMatchObject({ ok: false, status: 403 });
+		expect(await rowsOf(exercise)).toEqual([{ node_id: notionA, is_primary: true }]);
+	});
+
+	it('rangé sans principale (bascule interrompue) : la relecture répare, la première le devient', async () => {
+		const exercise = await seedExercise(teacherId);
+		await placeDirectly(exercise, notionA, false, 0);
+		await placeDirectly(exercise, notionB, false, 1);
+
+		// Retrait d'une notion absente : rien à retirer, mais la relecture finale répare.
+		const result = await removeExerciseNotion(teacherClient, exercise, subnotionB);
+		expect(result).toMatchObject({ ok: true });
+		expect(await rowsOf(exercise)).toEqual([
+			{ node_id: notionA, is_primary: true },
+			{ node_id: notionB, is_primary: false }
+		]);
+	});
+
+	it('ajout sur un exercice rangé sans principale : la notion ajoutée le devient', async () => {
+		const exercise = await seedExercise(teacherId);
+		await placeDirectly(exercise, notionA, false, 0);
+
+		const result = await addExerciseNotion(teacherClient, exercise, notionB);
+		expect(result).toMatchObject({ ok: true });
+		expect(await rowsOf(exercise)).toEqual([
+			{ node_id: notionA, is_primary: false },
+			{ node_id: notionB, is_primary: true }
+		]);
 	});
 
 	it('liste du prof : `ranked` sur chaque ligne, filtre « non rangées »', async () => {

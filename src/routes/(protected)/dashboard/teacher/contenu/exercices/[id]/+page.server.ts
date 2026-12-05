@@ -129,9 +129,9 @@ export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
 	}
 	const taggedPointIds = (tagRows ?? []).map((r) => r.point_id);
 
-	// Rangement de l'exercice : la base n'accepte que les points posés sur l'un
-	// de ses nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
-	// Rangement (D41) : notions de l'exercice, principale d'abord, et l'arbre pour en ajouter.
+	// Rangement de l'exercice (D41) : ses notions, principale d'abord, et l'arbre
+	// pour en ajouter. La base n'accepte que les points posés sur l'un de ses
+	// nœuds ou sur leur notion (règle 1) ; non rangé, il n'en reçoit aucun.
 	let placements: Awaited<ReturnType<typeof listExerciseNotions>>;
 	let activeNodes: Awaited<ReturnType<typeof loadActiveNodes>>;
 	try {

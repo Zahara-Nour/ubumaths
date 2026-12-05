@@ -3,13 +3,13 @@
  * Les règles de la base (branche, point coché, RLS) sont prouvées par
  * tests/integration/exercice-notions.test.ts.
  */
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { error } from '@sveltejs/kit';
 import { createFakeSupabase, type Call } from '#lib/server/__tests__/helpers/fake-supabase.ts';
 
 const TEACHER_ID = '11111111-1111-4111-8111-111111111111';
-vi.mock('#lib/server/middleware/auth.ts', () => ({
-	requireRole: async () => ({ user: { id: TEACHER_ID } })
-}));
+const auth = vi.hoisted(() => ({ requireRole: vi.fn() }));
+vi.mock('#lib/server/middleware/auth.ts', () => auth);
 
 import { DELETE, PATCH, POST } from '../+server';
 
@@ -47,7 +47,23 @@ function post(fake: ReturnType<typeof fakeWith>, body: unknown, id = EXERCISE_ID
 // Tests
 // ============================================================================
 
+beforeEach(() => {
+	auth.requireRole.mockReset();
+	auth.requireRole.mockResolvedValue({ user: { id: TEACHER_ID } });
+});
+
 describe('POST /api/exercises/[id]/notions', () => {
+	it('pas prof (élève, admin) : 403 de `requireRole`, rien lu ni écrit', async () => {
+		auth.requireRole.mockImplementation(async () => {
+			error(403, 'Accès refusé');
+		});
+		const fake = fakeWith(TEACHER_ID);
+		await expect(post(fake, { node_id: NODE_ID })).rejects.toMatchObject({ status: 403 });
+		expect(auth.requireRole).toHaveBeenCalledWith(expect.anything(), 'teacher');
+		expect(fake.on('exercises')).toEqual([]);
+		expect(fake.on('exercise_classifications')).toEqual([]);
+	});
+
 	it('auteur, notion valide : 200 et la liste à jour', async () => {
 		const fake = fakeWith(TEACHER_ID);
 		const response = await post(fake, { node_id: NODE_ID });

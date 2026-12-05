@@ -46,6 +46,12 @@
 	// Fonctions
 	// ============================================================================
 
+	/** Message `{ error }` d'une réponse d'erreur de l'API, s'il y en a un. */
+	function errorOf(body: unknown): string | null {
+		if (typeof body !== 'object' || body === null || !('error' in body)) return null;
+		return typeof body.error === 'string' ? body.error : null;
+	}
+
 	async function send(method: 'POST' | 'PATCH' | 'DELETE', nodeId: string): Promise<boolean> {
 		const base = `/api/exercises/${exerciseId}/notions`;
 		const url = method === 'DELETE' ? `${base}?node_id=${nodeId}` : base;
@@ -57,8 +63,8 @@
 				body: method === 'DELETE' ? undefined : JSON.stringify({ node_id: nodeId })
 			});
 			if (!res.ok) {
-				const body = await res.json().catch(() => ({}));
-				toaster.error(body?.error ?? 'Le rangement n’a pas pu être enregistré');
+				const body: unknown = await res.json().catch(() => null);
+				toaster.error(errorOf(body) ?? 'Le rangement n’a pas pu être enregistré');
 				return false;
 			}
 			await refreshAll();

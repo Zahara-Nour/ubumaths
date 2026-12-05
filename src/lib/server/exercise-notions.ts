@@ -16,8 +16,11 @@
  * Chaque écriture lit les lignes rendues (`.select()`) : un refus RLS rend zéro
  * ligne, sans erreur.
  *
- * Principale : la première notion ajoutée l'est ; quand on la retire, la
- * suivante (plus petite position) le devient.
+ * Principale : la notion ajoutée sur un exercice sans principale l'est ; quand
+ * on la retire, la suivante (plus petite position) le devient. Une bascule se
+ * fait en deux écritures (l'index unique « une principale au plus » l'impose) :
+ * si l'exercice reste sans principale (écriture interrompue), la relecture
+ * finale (`done`) la répare en promouvant la première notion.
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
@@ -37,6 +40,8 @@ export type NotionChange =
 	| { ok: true; notions: ExerciseNotion[] }
 	| { ok: false; status: 400 | 403 | 404 | 409 | 500; message: string };
 
+type NotionFailure = Extract<NotionChange, { ok: false }>;
+
 interface DbError {
 	code?: string;
 	message?: string;
@@ -48,7 +53,19 @@ interface DbError {
 
 const COLUMNS = 'node_id, is_primary, position';
 
-const REFUSED: NotionChange = {
+const CHANGED: NotionFailure = {
+	ok: false,
+	status: 409,
+	message: 'L’exercice a changé entre-temps : rechargez la page.'
+};
+
+const UNREADABLE: NotionFailure = {
+	ok: false,
+	status: 500,
+	message: 'Le rangement n’a pas pu être relu : rechargez la page.'
+};
+
+const REFUSED: NotionFailure = {
 	ok: false,
 	status: 403,
 	message: 'Rangement refusé : seul le prof auteur de l’exercice peut le ranger.'
@@ -81,7 +98,7 @@ export function pointCodeOfGuard(message: string | undefined): string | null {
 	return match ? match[1] : null;
 }
 
-function failure(where: string, error: DbError): NotionChange {
+function failure(where: string, error: DbError): NotionFailure {
 	if (error.code === '42501') return REFUSED;
 	if (error.code === '23503') {
 		return { ok: false, status: 400, message: 'Notion introuvable.' };
@@ -90,8 +107,45 @@ function failure(where: string, error: DbError): NotionChange {
 	return { ok: false, status: 500, message: 'Le rangement n’a pas pu être enregistré.' };
 }
 
+/** Liste relue sans lever : `null` si elle est illisible (erreur journalisée). */
+async function readNotions(
+	supabase: SupabaseClient<Database>,
+	exerciseId: string
+): Promise<ExerciseNotion[] | null> {
+	try {
+		return await listExerciseNotions(supabase, exerciseId);
+	} catch (err) {
+		logger.error('[notions] relecture :', err);
+		return null;
+	}
+}
+
+/**
+ * Liste finale rendue après une écriture réussie. Un exercice rangé sans
+ * principale (bascule interrompue) est réparé : la première notion le devient.
+ */
 async function done(supabase: SupabaseClient<Database>, exerciseId: string): Promise<NotionChange> {
-	return { ok: true, notions: await listExerciseNotions(supabase, exerciseId) };
+	const notions = await readNotions(supabase, exerciseId);
+	if (!notions) return UNREADABLE;
+	if (notions.length === 0 || notions.some((n) => n.is_primary)) return { ok: true, notions };
+
+	const promoted = await markPrimary(supabase, exerciseId, notions[0].node_id);
+	if (!promoted.ok) return promoted;
+	const repaired = await readNotions(supabase, exerciseId);
+	return repaired ? { ok: true, notions: repaired } : UNREADABLE;
+}
+
+async function insertNotion(
+	supabase: SupabaseClient<Database>,
+	exerciseId: string,
+	nodeId: string,
+	isPrimary: boolean,
+	position: number
+) {
+	return supabase
+		.from('exercise_classifications')
+		.insert({ exercise_id: exerciseId, node_id: nodeId, is_primary: isPrimary, position })
+		.select(COLUMNS);
 }
 
 /** Range l'exercice sur `nodeId` ; déjà rangé là : rien ne change. */
@@ -100,19 +154,31 @@ export async function addExerciseNotion(
 	exerciseId: string,
 	nodeId: string
 ): Promise<NotionChange> {
-	const current = await listExerciseNotions(supabase, exerciseId);
+	const current = await readNotions(supabase, exerciseId);
+	if (!current) return UNREADABLE;
 	if (current.some((n) => n.node_id === nodeId)) return { ok: true, notions: current };
 
 	const position = current.reduce((max, n) => Math.max(max, n.position + 1), 0);
-	const { data, error } = await supabase
-		.from('exercise_classifications')
-		.insert({
-			exercise_id: exerciseId,
-			node_id: nodeId,
-			is_primary: current.length === 0,
-			position
-		})
-		.select(COLUMNS);
+	let { data, error } = await insertNotion(
+		supabase,
+		exerciseId,
+		nodeId,
+		!current.some((n) => n.is_primary),
+		position
+	);
+
+	if (error?.code === '23505') {
+		// Ajout simultané (autre onglet). Soit la même notion vient d'être
+		// rangée (l'état voulu est atteint), soit une autre est devenue
+		// principale (index « une principale au plus ») : on réessaie une fois
+		// sans la marquer principale.
+		const now = await readNotions(supabase, exerciseId);
+		if (!now) return UNREADABLE;
+		if (now.some((n) => n.node_id === nodeId)) return done(supabase, exerciseId);
+		const next = now.reduce((max, n) => Math.max(max, n.position + 1), 0);
+		({ data, error } = await insertNotion(supabase, exerciseId, nodeId, false, next));
+		if (error?.code === '23505') return CHANGED;
+	}
 
 	if (error) {
 		if (error.code === '23514') {
@@ -122,8 +188,6 @@ export async function addExerciseNotion(
 				message: 'Choisissez une notion ou une sous-notion : une branche ne se range pas.'
 			};
 		}
-		// Ajout simultané (autre onglet) : l'état voulu est atteint.
-		if (error.code === '23505') return done(supabase, exerciseId);
 		return failure('ajout', error);
 	}
 	if (!data || data.length === 0) return REFUSED;
@@ -157,14 +221,14 @@ export async function removeExerciseNotion(
 		return failure('retrait', error);
 	}
 
-	const removedPrimary = (data ?? []).some((n) => n.is_primary);
-	if (removedPrimary) {
-		const [next] = await listExerciseNotions(supabase, exerciseId);
-		if (next) {
-			const promoted = await markPrimary(supabase, exerciseId, next.node_id);
-			if (!promoted.ok) return promoted;
-		}
+	if (!data || data.length === 0) {
+		// Zéro ligne : déjà retirée (rien à faire), ou refus RLS silencieux si
+		// la notion est toujours là.
+		const now = await readNotions(supabase, exerciseId);
+		if (!now) return UNREADABLE;
+		if (now.some((n) => n.node_id === nodeId)) return REFUSED;
 	}
+	// La principale retirée, `done` promeut la suivante.
 	return done(supabase, exerciseId);
 }
 
@@ -174,7 +238,8 @@ export async function setPrimaryExerciseNotion(
 	exerciseId: string,
 	nodeId: string
 ): Promise<NotionChange> {
-	const current = await listExerciseNotions(supabase, exerciseId);
+	const current = await readNotions(supabase, exerciseId);
+	if (!current) return UNREADABLE;
 	const target = current.find((n) => n.node_id === nodeId);
 	if (!target) {
 		return { ok: false, status: 404, message: 'L’exercice n’est pas rangé sur cette notion.' };
@@ -190,7 +255,13 @@ export async function setPrimaryExerciseNotion(
 			.eq('is_primary', true)
 			.select(COLUMNS);
 		if (error) return failure('principale retirée', error);
-		if (!data || data.length === 0) return REFUSED;
+		if (!data || data.length === 0) {
+			// Zéro ligne : la principale a changé entre-temps (autre onglet),
+			// ou refus silencieux. Plus aucune principale : on poursuit.
+			const now = await readNotions(supabase, exerciseId);
+			if (!now) return UNREADABLE;
+			if (now.some((n) => n.is_primary)) return CHANGED;
+		}
 	}
 	const promoted = await markPrimary(supabase, exerciseId, nodeId);
 	if (!promoted.ok) return promoted;
@@ -201,14 +272,18 @@ async function markPrimary(
 	supabase: SupabaseClient<Database>,
 	exerciseId: string,
 	nodeId: string
-): Promise<NotionChange> {
+): Promise<{ ok: true } | NotionFailure> {
 	const { data, error } = await supabase
 		.from('exercise_classifications')
 		.update({ is_primary: true })
 		.eq('exercise_id', exerciseId)
 		.eq('node_id', nodeId)
 		.select(COLUMNS);
-	if (error) return failure('principale posée', error);
+	if (error) {
+		// Une autre est devenue principale entre-temps (index unique).
+		if (error.code === '23505') return CHANGED;
+		return failure('principale posée', error);
+	}
 	if (!data || data.length === 0) return REFUSED;
-	return { ok: true, notions: [] };
+	return { ok: true };
 }
