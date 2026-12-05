@@ -32,6 +32,14 @@ describe('le catalogue des commandes', () => {
 		expect(catalog.map((c) => c.name)).toContain('variations');
 	});
 
+	it('garde les raccourcis de .valeurs et .fonctions, que le registre n’a plus (C9b)', () => {
+		const catalog = commandCatalog(new WebReplEngine());
+		const aliasesOf = (name: string) => catalog.find((c) => c.name === name)?.aliases;
+
+		expect(aliasesOf('vars')).toEqual(expect.arrayContaining(['v', 'variables']));
+		expect(aliasesOf('fns')).toEqual(expect.arrayContaining(['functions', 'funcs']));
+	});
+
 	it('décrit chaque commande en français', () => {
 		const engine = new WebReplEngine();
 

@@ -76,7 +76,6 @@ const RECURRENCE_LINE =
 	/^([A-Za-z])\s*(?:\\left)?\(\s*n\s*\+\s*(\d+)\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(n) = …` : la ligne d'une suite explicite (son corps ne doit pas citer u). */
-const EXPLICIT_LINE = /^([A-Za-z])\s*(?:\\left)?\(\s*n\s*(?:\\right)?\)\s*=(?![=>])\s*(.*)$/s;
 
 /** `u(0) = 3`, `u_0 = 3`, `u_{1} = 5` : un terme posé à un rang entier. */
 const TERM_LINE =
@@ -163,7 +162,6 @@ export function sequenceNameRefusal(state: EvalState, name: string): string | nu
 	return `${clash} existe déjà : avec une suite ${name}, ${clash} désignerait son terme de rang ${index}. Renomme ${clash}, ou choisis un autre nom.`;
 }
 
-/** Le refus d'un premier terme sans valeur (`u(0) = x`, `u(0) = u(1)`). */
 /** Le refus de ce qui n'est pas une récurrence d'ordre 1, avec la forme qu'on lit. */
 function orderOneMessage(name: string): string {
 	return `Je ne lis qu'une récurrence d'ordre 1 : ${name}(n+1) = … en fonction de ${name}(n).`;
@@ -235,19 +233,6 @@ export function rankedTermsAsCalls(node: MathNode, state: EvalState): MathNode {
 // =============================================================================
 // Fonctions — définir
 // =============================================================================
-
-/**
- * `u(n) = u(n-1)+2` : une suite explicite qui se cite — le refus montre la
- * forme qu'on lit. `null` pour toute autre ligne.
- */
-export function selfCitingExplicitRefusal(line: string): string | null {
-	const match = EXPLICIT_LINE.exec(line);
-	if (match === null) return null;
-	const [, name, body] = match;
-	return new RegExp(`(?<![A-Za-z\\\\])${name}\\s*(?:\\(|\\\\left|_)`).test(body)
-		? orderOneMessage(name)
-		: null;
-}
 
 /**
  * Le refus d'une récurrence qui n'est pas d'ordre 1 (`u(n+2) = u(n+1) + u(n)`),

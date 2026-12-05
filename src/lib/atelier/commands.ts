@@ -594,6 +594,15 @@ export function plain(text: string): string {
 // =============================================================================
 
 /**
+ * Les raccourcis des commandes que l'atelier sert seul et que le registre n'a plus : ceux
+ * de `vars` et `fns`, retirées du registre en C9b (`registre-reference`), gardés tels quels.
+ */
+const ATELIER_ONLY_ALIASES: ReadonlyMap<string, readonly string[]> = new Map([
+	['vars', ['v', 'variables']],
+	['fns', ['functions', 'funcs']]
+]);
+
+/**
  * Les commandes à proposer, dans l'ordre d'affichage.
  *
  * ⚠️ La liste vient du **registre réel** : une commande ajoutée au moteur
@@ -638,7 +647,7 @@ export function commandCatalog(engine: WebReplEngine): AtelierCommand[] {
 		// Une commande traduite mais absente du registre ne s'invente pas : le
 		// moteur ne saurait pas l'exécuter — sauf si c'est l'atelier qui la sert.
 		if (!registry && !OFF_REGISTRY.has(name) && !ATELIER_ONLY_COMMANDS.has(name)) continue;
-		add(name, translation, registry?.aliases ?? []);
+		add(name, translation, registry?.aliases ?? ATELIER_ONLY_ALIASES.get(name) ?? []);
 	}
 	for (const [name, translation] of OFF_REGISTRY) {
 		if (TRANSLATIONS.has(name)) continue;

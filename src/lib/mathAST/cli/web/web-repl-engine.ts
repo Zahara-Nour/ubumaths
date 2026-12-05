@@ -115,7 +115,6 @@ import {
 	courseNotationName,
 	orderOneRefusal,
 	evaluatedTermLine,
-	selfCitingExplicitRefusal,
 	sequenceNameRefusal,
 	rankedTermsAsCalls,
 	withCallNotation,
@@ -1127,8 +1126,7 @@ export class WebReplEngine {
 	}
 
 	/**
-	 * Le refus d'une ligne de suite mal écrite, ou `null` : `u(n) = u(n-1)+2`
-	 * (une relation se tape au rang suivant), `u(n+2) = …` (ordre 1 seulement),
+	 * Le refus d'une ligne de suite mal écrite, ou `null` : `u(n+2) = …` (ordre 1 seulement),
 	 * `f_n = 3` quand le nom est déjà pris par une fonction ou une valeur. Une ligne qui définit une suite est
 	 * lue plus haut (`readDefinitionLine`).
 	 */
@@ -1137,7 +1135,7 @@ export class WebReplEngine {
 		const taken = course === null ? null : sequenceNameRefusal(this.evalState, course);
 		if (taken !== null) return taken;
 		const written = withCallNotation(line);
-		return selfCitingExplicitRefusal(written) ?? orderOneRefusal(written, this.evalState);
+		return orderOneRefusal(written, this.evalState);
 	}
 
 	/**

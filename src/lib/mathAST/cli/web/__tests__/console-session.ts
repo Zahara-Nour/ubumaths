@@ -63,7 +63,11 @@ export function consoleSession(...lines: readonly string[]): ConsoleSession {
 	};
 	const run = (line: string) => stored(engine.execute(line, consoleContextOf(memory)));
 	const runTyped = (line: string) => stored(engine.executeTyped(line, consoleContextOf(memory)));
-	for (const line of lines) run(line);
+	// Une ligne de préparation refusée fausserait le test qui suit : on le dit tout de suite
+	for (const line of lines) {
+		const prepared = run(line);
+		if (!prepared.success) throw new Error(`Préparation refusée : ${line} → ${prepared.output}`);
+	}
 	return { memory, engine, run, runTyped };
 }
 
