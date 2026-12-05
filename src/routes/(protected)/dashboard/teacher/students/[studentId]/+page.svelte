@@ -36,6 +36,8 @@
 		completed: 'Rendu',
 		expired: 'Non rendu, date limite passée'
 	};
+	/** Archivé sans copie rendue (D22) : pas de date limite en cause */
+	const ARCHIVED_UNANSWERED_LABEL = 'Non rendu, contrôle archivé';
 
 	// Deux parents : la liste des classes, ou l'analytique d'une classe (grille A)
 	const back = $derived(studentFollowUpReturn(page.url.searchParams));
@@ -181,7 +183,9 @@
 									{formatGrade(evaluation.best_grade)}
 								{:else}
 									<span class="font-normal text-muted-foreground"
-										>{STATUS_LABELS[evaluation.status]}</span
+										>{evaluation.archived && evaluation.status === 'expired'
+											? ARCHIVED_UNANSWERED_LABEL
+											: STATUS_LABELS[evaluation.status]}</span
 									>
 								{/if}
 							</span>

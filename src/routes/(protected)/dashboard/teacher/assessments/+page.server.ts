@@ -27,7 +27,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 /**
  * Changer le statut du contrôle dont l'id est dans le formulaire. `from` : le
- * statut attendu (archiver = un contrôle publié ; désarchiver = un archivé).
+ * statut attendu (publier = un brouillon ; archiver = un publié ; désarchiver
+ * = un archivé).
  */
 async function changeStatus(
 	request: Request,
@@ -49,8 +50,8 @@ async function changeStatus(
 }
 
 export const actions: Actions = {
-	/** Publier un brouillon */
-	publish: ({ request, locals }) => changeStatus(request, locals, 'published'),
+	/** Publier un brouillon (seulement un brouillon : un archivé se désarchive) */
+	publish: ({ request, locals }) => changeStatus(request, locals, 'published', 'draft'),
 	/** Archiver un contrôle publié (D22) : l'élève garde sa note, ne compose plus */
 	archive: ({ request, locals }) => changeStatus(request, locals, 'archived', 'published'),
 	/** Remettre un contrôle archivé parmi les publiés */

@@ -280,17 +280,21 @@ brouillon modifiable (`[id]/edit` refuse hors `draft`) → publier → assigner 
 refuse si non publiée) → archiver, et désarchiver au besoin.
 
 **Assigner** (`[id]/assign`) : des classes entières et/ou des élèves précis (D23, 2026-12-05). Les
-élèves proposés sont les membres **actifs** des classes du prof, rangés par classe, dans son mode test
-(`getAssignableClasses`). Un élève hors de ces classes est refusé (400 : l'action relit la liste, la
+élèves proposés sont les membres **actifs** des classes du prof, rangés par classe, dans le mode test
+du prof **propriétaire** du contrôle, même quand un admin assigne (`getAssignableClasses`). Un élève hors de ces classes est refusé (400 : l'action relit la liste, la
 page n'est pas une garde). Un élève qui a déjà le contrôle (classe déjà destinataire, classe cochée en
 même temps, ou déjà nommé) est marqué « L'a déjà » et n'est pas nommé une seconde fois
 (`planStudentAssignments`) : l'écran dit combien ont été écartés. Deux notifications : une pour les
 classes, une pour les élèves nommés. Les élèves sans classe ne sont pas proposés (la policy
-d'insertion exige une inscription).
+d'insertion exige une inscription). Un élève **nommé** qui quitte ensuite sa classe garde le contrôle
+(l'assignation le nomme, elle ne passe pas par la classe), publié comme archivé ; le prof retire
+l'assignation s'il ne doit plus l'avoir.
 
 **Archiver** (D22, 2026-12-05) : bouton « Archiver » sur un contrôle **publié** seulement
-(`setEvaluationStatus(…, 'archived', 'published')` ; un autre statut rend 404), « Désarchiver » le
-remet parmi les publiés. Le prof garde « Résultats ». L'élève destinataire garde le contrôle et sa
+(`setEvaluationStatus(…, 'archived', 'published')`), « Désarchiver » le remet parmi les publiés ;
+« Publier » ne vaut que pour un brouillon (`from: 'draft'`). Statut changé entre-temps (deux
+onglets) : déjà celui voulu → succès sans rien écrire, autre → 409 « recharge la page » ; contrôle
+invisible → 404. Le prof garde « Résultats ». L'élève destinataire garde le contrôle et sa
 note (la RLS lui laisse lire un contrôle `published` ou `archived`, migration
 `20261205072436`) mais ne compose plus : `resolveAssignmentAccess` répond 403 « Ce contrôle est
 archivé », même pour reprendre une tentative ouverte. Dans sa liste, un contrôle archivé composé est
@@ -332,7 +336,9 @@ d'attente).
 ### Envoyer (`submitEvaluationAttempt`)
 
 1. Séance relue sous RLS ; déjà close → 409 `AttemptAlreadySubmittedError` qui **porte la copie déjà
-   notée** (`readSubmittedCopy`), pour l'élève dont la réponse s'est perdue.
+   notée** (`readSubmittedCopy`), pour l'élève dont la réponse s'est perdue. Statut du contrôle relu
+   sous RLS (`assertStillPublished`) : archivé depuis l'ouverture de la copie → 403 « Ce contrôle est
+   archivé », rien d'écrit, la copie reste ouverte (elle s'envoie de nouveau si le prof désarchive).
 2. Course reçue après temps limite + 30 s (`COURSE_GRACE_SECONDS`) → `late` : note 0, aucune réponse
    enregistrée.
 3. Case « choix » : les positions AFFICHÉES reçues sont ramenées aux indices d'origine

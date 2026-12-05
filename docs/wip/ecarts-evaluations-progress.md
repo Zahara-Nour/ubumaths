@@ -2,32 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, avant l'ouverture de la PR (aucune PR encore)._
+_Mis à jour le 2026-12-05, à l'ouverture de la PR._
 
-- **État** : D22 et D23 codés, testés (rouges sans le code), vus à l'écran, commités et poussés sur la
-  branche. Revues faites : `code-reviewer` et `security-auditor` **sans bloquant** (la migration peut
-  être jouée en prod). Reste à traiter les points ci-dessous, en un seul push.
-- **À corriger avant la PR** :
-  (a) `submitEvaluationAttempt` (`evaluation-attempts.ts` ~761) ne relit pas le statut : une copie
-  ouverte avant l'archivage peut encore être envoyée → relire `evaluations.status` depuis
-  `session.evaluation_id`, 403 si archivé, plus un test (le commentaire ~436 le promet déjà) ;
-  (b) `getStudentEvaluations` (`src/lib/server/stats/student-follow-up.ts` ~393-407, suivi d'un élève
-  côté prof) : un archivé non composé y paraît « expiré » et le commentaire dit « contrôles publiés »
-  → libellé « Archivé » ou filtre ;
-  (c) action `publish` sans `from: 'draft'` ;
-  (d) un admin qui nomme des élèves reçoit un 400 : `assign/+page.server.ts` ~122 lit les classes de
-  `user.id`, pas celles du propriétaire du contrôle ;
-  (e) 404 « Contrôle introuvable » quand le statut attendu ne va pas (deux onglets) → message plus
-  juste ;
-  (f) en-tête de la migration et doc : un élève nommé sorti de sa classe garde l'accès (comme avant
-  au publié) → le dire.
-- **Puis** : PR (commit avec `Doc-inchangée: questions.md, la correction ne change pas`) → CI verte →
-  `pnpm pr:merger` → avant `db:migrate` : `migration list --linked`, plus les lectures prod de l'audit
-  (fonctions qui appellent `student_can_read_evaluation`, policies sur `student_can_read_*`, nombre
-  d'évaluations par statut ; MCP lecture seule) → barrer D22, D23 → clore le lot.
+- **État** : D22 et D23 codés, revus (`code-reviewer` + `security-auditor` sans bloquant), points de
+  revue (a)-(f) corrigés (§ « Corrections après revue »). PR ouverte, `pnpm pr:merger` en fond.
+- **Prochaine action** : PR mergée → avant `db:migrate` : `migration list --linked` (rien d'autre en
+  attente), plus les lectures prod de l'audit (fonctions qui appellent `student_can_read_evaluation`,
+  policies sur `student_can_read_*`, nombre d'évaluations par statut ; MCP lecture seule) →
+  `db:migrate` → barrer D22, D23 → clore le lot.
 - **En attente de David** : rien (phase 0 validée le 2026-12-05).
-- **Pièges en cours** : base LOCALE déjà migrée (`db:a-jour` fait) ; serveur de dev arrêté ; écart
-  L147 (RPC sans filtre des membres archivés) inscrit au registre, hors de ce lot.
+- **Pièges en cours** : base LOCALE déjà migrée ; écart L147 (RPC sans filtre des membres archivés)
+  au registre, hors de ce lot.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-evaluations` · `fix/ecarts-evaluations`.
 
 ## Constat (2026-12-05)
@@ -62,5 +47,23 @@ _Mis à jour le 2026-12-05, avant l'ouverture de la PR (aucune PR encore)._
 - Écran : carte (Archiver, Résultats + Désarchiver, « Archivé » côté élève), page « Assigner » (bloc
   « Des Galopins précis »). Vus par `pnpm voir` (prof : liste et page Assigner ; élève : contrôle
   archivé non composé), 0 erreur de console.
-- Limite connue : une tentative déjà ouverte au moment de l'archivage peut encore être envoyée
-  (`submitEvaluationAttempt` ne lit pas le statut, comme avant) ; on ne peut plus la reprendre.
+
+## Corrections après revue (2026-12-05)
+
+Chaque test vu rouge sans le code, vert avec.
+
+- (a) `submitEvaluationAttempt` relit le statut sous RLS (`assertStillPublished`) : archivé → 403,
+  rien d'écrit, la copie reste ouverte et s'envoie si le prof désarchive
+  (`evaluation-notee-serveur.test.ts`, 2 tests ; 52/52 verts).
+- (b) Suivi d'un élève : `StudentEvaluation.archived` ; un archivé non rendu affiche « Non rendu,
+  contrôle archivé » au lieu de « date limite passée ».
+- (c) Action `publish` filtrée sur `draft`.
+- (d) Le finding se trompait de cause : la fonction SQL des classes rend toutes les classes actives
+  au prof comme à l'admin, et chargement comme action lisaient le même mode test. Le 400 n'arrivait
+  donc pas. Vrai défaut : l'admin voyait et nommait les élèves de SON mode test. Les deux lisent
+  maintenant le mode du propriétaire (`evaluation.created_by` ; l'admin lit toutes les préférences
+  sous RLS).
+- (e) `setEvaluationStatus` : statut changé entre-temps → déjà celui voulu = succès sans écriture,
+  sinon 409 « recharge la page » ; invisible → 404.
+- (f) En-tête de la migration et `evaluations.md` : un élève nommé sorti de sa classe garde le
+  contrôle (comme avant au publié).

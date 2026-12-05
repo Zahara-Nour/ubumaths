@@ -25,7 +25,10 @@ import type { AssignableClass } from '#lib/types/evaluation.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '#lib/types/database.ts';
 
-/** Classes du prof et leurs membres actifs, dans son mode (test ou vrais élèves) */
+/**
+ * Classes du prof et leurs membres actifs, dans son mode (test ou vrais élèves).
+ * `teacherId` : le propriétaire du contrôle, même quand un admin assigne.
+ */
 async function loadAssignableClasses(
 	supabase: SupabaseClient<Database>,
 	teacherId: string
@@ -57,7 +60,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 		}
 
 		const [{ classes: classesWithData, assignable }, existingAssignments] = await Promise.all([
-			loadAssignableClasses(locals.supabase, user.id),
+			loadAssignableClasses(locals.supabase, evaluation.created_by),
 			getEvaluationAssignments(locals.supabase, evaluation.id)
 		]);
 
@@ -120,11 +123,12 @@ export const actions: Actions = {
 			if (!evaluation) return fail(404, { message: 'Contrôle introuvable' });
 
 			// Un élève se nomme seulement s'il est membre actif d'une classe du prof
+			// propriétaire, dans son mode (un admin assigne pour lui)
 			let toAssign: string[] = [];
 			let alreadyCovered: string[] = [];
 			if (studentIds.length > 0) {
 				const [{ assignable }, existing] = await Promise.all([
-					loadAssignableClasses(locals.supabase, user.id),
+					loadAssignableClasses(locals.supabase, evaluation.created_by),
 					getEvaluationAssignments(locals.supabase, evaluation.id)
 				]);
 				const known = new Set(assignable.flatMap((c) => c.students.map((st) => st.id)));

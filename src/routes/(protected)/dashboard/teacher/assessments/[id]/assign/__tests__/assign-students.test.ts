@@ -15,11 +15,15 @@ vi.mock('#lib/server/students.ts', () => ({
 		{ id: K3A, name: '3e A', description: null, student_count: 1 }
 	]
 }));
-vi.mock('#lib/server/test-mode.ts', () => ({ getTeacherTestMode: async () => false }));
+// Le prof est en vrais élèves ; l'admin, lui, en mode test (ses propres élèves de test)
+vi.mock('#lib/server/test-mode.ts', () => ({
+	getTeacherTestMode: async (userId: string) => userId !== TEACHER
+}));
 
 import { actions } from '../+page.server';
 
 const TEACHER = '22222222-2222-4222-8222-222222222222';
+const ADMIN = '66666666-6666-4666-8666-666666666666';
 const EVALUATION = '55555555-5555-4555-8555-555555555555';
 const K4B = 'b4b4b4b4-bbbb-4bbb-8bbb-b4b4b4b4b4b4';
 const K3A = 'a3a3a3a3-aaaa-4aaa-8aaa-a3a3a3a3a3a3';
@@ -61,11 +65,12 @@ const member = (classId: string, id: string, firstname: string) => ({
 /** `existing` : assignations déjà en base */
 function post(
 	targets: { class_ids?: string[]; student_ids?: string[] },
-	existing: { class_id: string | null; student_id: string | null }[] = []
+	existing: { class_id: string | null; student_id: string | null }[] = [],
+	actor: { id: string; role: 'teacher' | 'admin' } = { id: TEACHER, role: 'teacher' }
 ) {
 	const fake = createFakeSupabase((table, calls) => {
 		if (table === 'profiles') {
-			return { data: { id: TEACHER, role: 'teacher', firstname: 'Ada', lastname: 'Prof' } };
+			return { data: { id: actor.id, role: actor.role, firstname: 'Ada', lastname: 'Prof' } };
 		}
 		if (table === 'evaluations') return { data: EVALUATION_ROW };
 		if (table === 'class_members') {
@@ -87,7 +92,7 @@ function post(
 		params: { id: EVALUATION },
 		locals: {
 			supabase: fake.client,
-			safeGetSession: async () => ({ user: { id: TEACHER }, session: {} })
+			safeGetSession: async () => ({ user: { id: actor.id }, session: {} })
 		}
 	} as never);
 	return { promise, fake };
@@ -107,6 +112,14 @@ beforeEach(() => {
 });
 
 describe('action « Assigner » : élèves précis (D23)', () => {
+	it('admin sur le contrôle du prof : les élèves du PROF (son mode), pas ceux de l’admin', async () => {
+		const { promise, fake } = post({ student_ids: [LEA] }, [], { id: ADMIN, role: 'admin' });
+		expect(await promise).toMatchObject({ success: true, studentCount: 1 });
+		expect(insertedRows(fake)).toEqual([
+			expect.objectContaining({ class_id: null, student_id: LEA })
+		]);
+	});
+
 	it('nominal : Léa et Zoé sont nommées et prévenues, elles seules', async () => {
 		const { promise, fake } = post({ student_ids: [LEA, ZOE] });
 		expect(await promise).toMatchObject({ success: true, studentCount: 2, classCount: 0 });

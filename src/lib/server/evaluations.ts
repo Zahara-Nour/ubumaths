@@ -267,8 +267,9 @@ export async function updateEvaluation(
 
 /**
  * Changer le statut d'une évaluation (publier, archiver, désarchiver).
- * `from` : le statut attendu avant le changement (archiver = seulement un
- * contrôle publié, D22) ; un autre statut, comme une ligne invisible, rend 404.
+ * `from` : le statut attendu avant le changement (publier = un brouillon,
+ * archiver = un publié, D22). Ligne invisible → 404 ; statut déjà changé ailleurs
+ * (deux onglets) → rien à faire s'il vaut déjà `status`, sinon 409.
  */
 export async function setEvaluationStatus(
 	supabase: TypedSupabaseClient,
@@ -284,9 +285,25 @@ export async function setEvaluationStatus(
 		logger.error('[setEvaluationStatus] Écriture impossible :', error);
 		throw new EvaluationError(500, 'Enregistrement impossible, réessayer dans un instant');
 	}
-	if (!data || data.length === 0) {
-		throw new EvaluationError(404, 'Contrôle introuvable');
+	if (data && data.length > 0) return;
+	if (!from) throw new EvaluationError(404, 'Contrôle introuvable');
+
+	// Aucune ligne touchée : invisible, ou statut changé entre-temps (autre onglet)
+	const { data: current, error: readError } = await supabase
+		.from('evaluations')
+		.select('status')
+		.eq('id', evaluationId)
+		.maybeSingle();
+	if (readError) {
+		logger.error('[setEvaluationStatus] Relecture impossible :', readError);
+		throw new EvaluationError(500, 'Enregistrement impossible, réessayer dans un instant');
 	}
+	if (!current) throw new EvaluationError(404, 'Contrôle introuvable');
+	if (current.status === status) return;
+	throw new EvaluationError(
+		409,
+		'Ce contrôle a changé entre-temps (dans un autre onglet ?) : recharge la page'
+	);
 }
 
 // ===========================================================================

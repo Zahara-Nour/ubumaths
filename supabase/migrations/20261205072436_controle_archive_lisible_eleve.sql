@@ -18,6 +18,9 @@
 --     C'est ce qu'il lisait déjà avant l'archivage : rien de neuf.
 --   · INCHANGÉ : un brouillon reste illisible pour l'élève ; un ancien membre
 --     (archivé) de la classe ne lit rien ; anon rien ; prof et admin comme avant.
+--   · Élève NOMMÉ (D23) sorti ensuite de sa classe : garde la lecture, comme
+--     avant pour un contrôle publié (l'assignation le nomme, sans passer par la
+--     classe). Le prof retire l'assignation s'il ne doit plus le lire.
 --   · Ses séances et réponses : déjà lisibles par lui (policies de test_sessions
 --     et test_answers, indépendantes du statut).
 --
