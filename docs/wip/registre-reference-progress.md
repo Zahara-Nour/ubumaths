@@ -6,21 +6,17 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, C9b codée (pas encore poussée)._
+_Mis à jour le 2026-12-05, C9b revue et corrigée, PR ouverte._
 
-- **État** : C9b codée et commitée sur `refactor/registre-reference-c9b` (worktree
-  `ubumaths-wt-registre-reference-c9b`), 3 commits, RIEN de poussé, pas de PR. Sans contexte =
-  `NO_CONTEXT` ; sac, `.def` `.let` `.undef` `.unset` `.clear` `.inv` `.def'` `.vars` `.fns`, `:=`,
-  `<-`, `getState`/`getEvalState`/`getFunctions` retirés ; `a := 2` → phrase de l'Atelier
-  (`core/assignment-refusal.ts`). Tests serveur verts (37 551), `check:incremental` 0, cliquet tenu,
-  docs à jour (ADR 0048 précisée, `docs/systeme/contexte-de-calcul.md`). Détail : § PR C9b plus bas.
-- **Prochaine action** : (1) relancer la revue `code-reviewer` Opus (interrompue, aucun résultat) et
-  corriger ; (2) `VERIFS_PORT=5181 pnpm test:verifs --project=ordi-chrome` sur atelier-console,
-  atelier-calcul, atelier-mode-derniere-reponse, atelier-cartes (lancé, résultat non lu) ;
-  (3) pousser, PR, `pnpm pr:merger`.
+- **État** : C9b (sac, commandes du sac, `:=`, `<-`, getters retirés ; sans contexte =
+  `NO_CONTEXT`) revue par `code-reviewer` Opus, corrigée, poussée ; PR ouverte, `pnpm pr:merger`
+  en cours. Tests serveur verts, `check:incremental` 0, cliquet tenu, `test:verifs` ordi-chrome
+  97/98 (seul rouge : E100, connu, d'avant C9b). Détail : § PR C9b plus bas.
+- **Prochaine action** : après le merge, mettre ce bloc à jour ; prochaine PR du découpage : C10b
+  restante ou fin de l'étape C (relire le § Découpage de l'étape C).
 - **En attente de David** : supprimer (ou m'autoriser à supprimer) le fichier vide non suivi
   `src/lib/atelier/__tests__/valeur-posee-trois-outils.test.ts.probe`, créé par erreur — il
-  bloquerait le retrait du worktree.
+  bloque le retrait du worktree par `pr:merger`.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
@@ -7053,3 +7049,9 @@ f de 1/3 à 1 pas 1/3` cassé en décimal, défaut déjà là avant pour `.tabul
   plusieurs variables définies (Q-D3, Q-R7), `x := 2`, `f := 3`, « sur/pour pas encore lus ».
 - **Changé sans demande** : sans contexte, `f'(2)` → « « f » n'existe pas : sa dérivée non plus. »,
   `.taylor sin(x)` → « Il manque l'ordre… » (les phrases de l'Atelier).
+- **Revue `code-reviewer` Opus (2026-12-05)**, aucun bloquant, tout corrigé : `.help` montrait encore
+  `x := 5`, `.let`, `.def`… (catégories et « Syntaxe directe » récrites) ; `selfCitingExplicitRefusal`
+  plus jamais atteint (`u(n) = u(n-1)+2` est lue comme définition, comme l'Atelier) → retiré, doc
+  `mathast/README.md` corrigée ; raccourcis `.v`, `.variables`, `.functions`, `.funcs` perdus dans
+  l'Atelier → `ATELIER_ONLY_ALIASES` (`atelier/commands.ts`) + test ; commentaire orphelin ;
+  `consoleSession` lève une erreur sur une ligne de préparation refusée.
