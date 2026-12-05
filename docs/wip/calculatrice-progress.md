@@ -5,19 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, tableau de valeurs codé et revu, PR à ouvrir._
+_Mis à jour le 2026-12-05, après #3690 (tableau de valeurs de Fonctions)._
 
-- **État** : K0 à K8 et K11a mergées. Tableau de valeurs de Fonctions codé, revu (aucun
-  bloquant, corrigés), tests verts, vu à l'écran ; PR ouverte à cette mise à jour (voir `gh pr
-list --search head:feat/calculatrice-tableau`), puis `pnpm pr:merger`.
-- **Prochaine action** : après le merge, au choix de David — K12 (Probabilités, phase 0) ;
-  K11b attend V188 (plus de session `registre-reference` : passer par David).
+- **État** : K0 à K8, K11a et le tableau de valeurs de Fonctions mergés (#3690 : onglets
+  Courbe / Tableau, une colonne par fonction visible, revue corrigée).
+- **Prochaine action** : au choix de David — K12 (Probabilités, phase 0 à faire) ; K11b attend
+  V188 (plus de session `registre-reference` : passer par David).
 - **En attente de David** : (1) la reco de `registre-reference` (brancher la calc sur la
   conduite de l'Atelier, 15 écarts sondés, § « sonde calculatrice face à l'Atelier ») ;
   (2) e^x cos x lent au registre (2,9 s / 200 lignes), à inscrire comme écart ou non.
 - **Pièges en cours** : le registre laisse les fractions sans approchée (habillage par
   `fractionDecimal`). `parseStudentDomainPieces` ne retire pas « S ≈ ». `2^(10^9)` exact gèle.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-tableau`, `feat/calculatrice-tableau`.
+- **Worktree / branche** : aucun.
 
 ---
 
