@@ -43,7 +43,10 @@
 
 <svelte:head>
 	<title>Créer l'espace de votre enfant — Chiphre</title>
-	<meta name="referrer" content="no-referrer" />
+	<!-- Le jeton est dans l'adresse : le Referer ne porte que l'origine du site, jamais le
+	     chemin. Pas `no-referrer` : un formulaire envoyé avant le JavaScript partirait avec
+	     `Origin: null`, refusé par csrfHandle (écart E98). -->
+	<meta name="referrer" content="strict-origin" />
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

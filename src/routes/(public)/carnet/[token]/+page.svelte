@@ -24,8 +24,10 @@
 <svelte:head>
 	<title>Carnet de liaison — {name}</title>
 	<meta name="robots" content="noindex, nofollow" />
-	<!-- Le jeton est dans l'adresse : aucun Referer, même vers le site lui-même -->
-	<meta name="referrer" content="no-referrer" />
+	<!-- Le jeton est dans l'adresse : le Referer ne porte que l'origine du site, jamais le
+	     chemin. Pas `no-referrer` : un formulaire envoyé avant le JavaScript partirait avec
+	     `Origin: null`, refusé par csrfHandle (écart E98). -->
+	<meta name="referrer" content="strict-origin" />
 </svelte:head>
 
 <div class="mx-auto w-full max-w-2xl space-y-6 p-4">

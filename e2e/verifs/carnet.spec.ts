@@ -169,19 +169,26 @@ test('#2731 carnet, côté professeur et courriels', async ({ page, browser }) =
 	// Le parent confirme : page « lien envoyé », puis le courriel du lien.
 	const parent = await parentPage(browser);
 	await shootEmail(parent, confirmB, '2731-courriel-confirmation');
-	// Page prête avant le clic : avant le JavaScript, la confirmation part en 403 (E98)
-	await parent.goto(await emailLink(confirmB, 'Confirmer mon adresse'), {
-		waitUntil: 'networkidle'
-	});
+	// Confirmation SANS JavaScript (écart E98) : un parent sur un téléphone lent touche le
+	// bouton avant le chargement du script ; le formulaire part à l'ancienne et doit passer
+	// (avant : `no-referrer` → `Origin: null` → 403 « origine illisible »).
+	const confirmLink = await emailLink(confirmB, 'Confirmer mon adresse');
+	await parent.goto(confirmLink);
 	await expect(parent.getByRole('button', { name: 'Confirmer mon adresse' })).toBeVisible();
 	await expect(
 		parent.getByRole('button', { name: 'Je ne suis pas le parent de cet élève' })
 	).toBeVisible();
 	await shootPage(parent, '2724-confirmer');
-	await parent.getByRole('button', { name: 'Confirmer mon adresse' }).click();
+	const sansScript = await browser.newContext({ javaScriptEnabled: false });
+	const parentSansScript = await sansScript.newPage();
+	await parentSansScript.goto(confirmLink);
+	await parentSansScript.getByRole('button', { name: 'Confirmer mon adresse' }).click();
 	await expect(
-		parent.getByText('Le lien de votre carnet vient de vous être envoyé', { exact: false })
+		parentSansScript.getByText('Le lien de votre carnet vient de vous être envoyé', {
+			exact: false
+		})
 	).toBeVisible();
+	await sansScript.close();
 	const linkB = await waitForEmail(parents.b, 2);
 	expect(linkB.subject).toBe(`Le carnet de liaison de ${b.firstname}`);
 	await expectFirstnameOnly(linkB, b);
