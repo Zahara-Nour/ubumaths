@@ -43,8 +43,8 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 	resoudre: 'Résoudre'
 };
 
-/** Les applications déjà construites (K1 : Calculs, K4 : Hasard ; les autres suivent, K5 à K12). */
-export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs', 'hasard']);
+/** Les applications déjà construites (K1 : Calculs, K4 : Hasard, K8 : Fonctions ; les autres suivent). */
+export const READY_APPS: ReadonlySet<AppId> = new Set(['calculs', 'fonctions', 'hasard']);
 
 /**
  * Les commandes en mots qui n'ont pas d'application à elles (décision 22,
@@ -90,27 +90,36 @@ export function startingAngleUnit(preset: Preset): AngleUnit {
 	return preset === 'college' ? 'deg' : 'rad';
 }
 
-/** Les applications présentes ET construites, celles dont les commandes sont acceptées. */
-function presentApps(preset: Preset): AppId[] {
-	return PRESET_APPS[preset].filter((app) => READY_APPS.has(app));
+/**
+ * Les applications présentes ET construites, celles dont les commandes sont
+ * acceptées. `apps` : celles que l'élève voit (une question n'en coche que
+ * certaines, décision 22) ; absent : toutes celles du préréglage.
+ */
+function presentApps(preset: Preset, apps: readonly AppId[] = PRESET_APPS[preset]): AppId[] {
+	return PRESET_APPS[preset].filter((app) => READY_APPS.has(app) && apps.includes(app));
 }
 
 /**
  * Ce que devient la commande `french` (nom du catalogue de l'Atelier) dans ce
  * préréglage. `aide` est traitée à part (la calculatrice a son aide).
  */
-export function commandStatus(french: string, preset: Preset): CommandStatus {
+export function commandStatus(
+	french: string,
+	preset: Preset,
+	apps?: readonly AppId[]
+): CommandStatus {
 	if (PRESET_COMMANDS[preset].includes(french)) return 'accepted';
-	const apps = APP_COMMANDS.get(french);
-	if (apps === undefined) return PRESET_COMMANDS.lycee.includes(french) ? 'app-missing' : 'unknown';
+	const owners = APP_COMMANDS.get(french);
+	if (owners === undefined)
+		return PRESET_COMMANDS.lycee.includes(french) ? 'app-missing' : 'unknown';
 	if (french === 'intégrer' && preset !== 'lycee') return 'app-missing';
-	return apps.some((app) => presentApps(preset).includes(app)) ? 'accepted' : 'app-missing';
+	return owners.some((app) => presentApps(preset, apps).includes(app)) ? 'accepted' : 'app-missing';
 }
 
 /** Les commandes acceptées dans ce préréglage, `aide` comprise : la complétion ne propose qu'elles. */
-export function acceptedCommands(preset: Preset): string[] {
+export function acceptedCommands(preset: Preset, apps?: readonly AppId[]): string[] {
 	const fromApps = [...APP_COMMANDS.keys()].filter(
-		(french) => commandStatus(french, preset) === 'accepted'
+		(french) => commandStatus(french, preset, apps) === 'accepted'
 	);
 	return [...PRESET_COMMANDS[preset], ...fromApps, HELP_COMMAND];
 }
