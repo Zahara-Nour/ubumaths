@@ -35,7 +35,7 @@ pnpm voir <page> [--compte prof]    # image iPhone/Safari + erreurs de console d
 pnpm lien [--stop | --liste]        # lien HTTPS du tailnet + QR code vers SON serveur de dev → docs/pratiques/tester-sur-un-autre-appareil.md
 pnpm prevenir <lien | question | geste "…">   # notification à David quand la session ATTEND un geste de lui (jamais « CI verte » ni « fini ») → docs/pratiques/prevenir-david.md
 pnpm retours [<n> | --liste]        # retour envoyé par le bouton « Signaler » de SON serveur de dev → docs/pratiques/signaler-depuis-la-page.md
-pnpm ecarts [rejouer | ajouter …]   # registre des écarts (docs/ecarts/registre.md) : liste, rejeu des preuves, nouveau numéro → docs/pratiques/registre-des-ecarts.md
+pnpm ecarts [rejouer | ajouter … | lancer [<lot>…]]   # registre des écarts (docs/ecarts/registre.md) : liste, rejeu des preuves, nouveau numéro ; `lancer` range puis ouvre une session par lot (tmux) → docs/pratiques/registre-des-ecarts.md
 pnpm outils [lancer [<lot>…] | reserver <lot>] [--essai]   # lots des outils manquants (docs/wip/outils-lots.md) : réserve et ouvre une session par lot (tmux, Remote Control) → skill /prendre-outil
 pnpm nuit                           # bilan de la tâche de nuit (2 h, launchd : preuves des écarts, test:verifs:tout, gardes de doc) → docs/pratiques/tache-de-nuit.md
 pnpm maintenance:on / :off          # mode maintenance prod
