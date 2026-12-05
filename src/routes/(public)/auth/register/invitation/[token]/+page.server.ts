@@ -12,8 +12,9 @@
  * - La page ne voit que l'invitation de SON lien (prénom, niveau, école, échéance), jamais
  *   l'adresse du parent (décision 7). Lien plus valable : même réponse, rien de révélé.
  * - Le jeton est dans le chemin (N3 de l'audit de la PR 2) : `<meta name="referrer"
- *   content="no-referrer">` dans la page (l'en-tête est posé pour tout le site par
- *   hooks.server.ts), aucune ressource tierce, chemin masqué dans l'analytique et le
+ *   content="strict-origin">` dans la page : l'origine sans le chemin (`no-referrer`
+ *   refusait les formulaires sans JavaScript, écart E98 ; l'en-tête est posé pour tout le
+ *   site par hooks.server.ts), aucune ressource tierce, chemin masqué dans l'analytique et le
  *   journal des erreurs (`#lib/utils/analytics-redact.ts`), ni indexation ni cache partagé.
  *   Le jeton ne redescend pas dans les données de la page.
  * - Limite de débit par IP (celle des inscriptions) sur la validation.

@@ -8,20 +8,20 @@ status: en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3664._
+_Mis à jour le 2026-12-05, PR 2 (V140 + E98) prête._
 
-- **État** : L141 et L142 corrigés (#3664, mergée) et barrés au registre. Restent V140, E98,
-  L143, T35. Le worktree a été retiré par `pr:merger` : en recréer un (`fix/ecarts-divers-2`)
-  pour la PR 2.
-- **Prochaine action** : selon les réponses de David, PR 2 = V140 + E98 (+ L143 si l'accès est
-  tranché) ; T35 à part.
-- **En attente de David** (questions posées le 2026-12-05) : V140 (clavier rendu à la carte VIP
-  qui avait ouvert la fenêtre empilée ?) ; E98 (`strict-origin` à la place de `no-referrer` sur
-  les trois pages à jeton ?) ; L143, question d'accès (pièces jointes du message signalé seul,
-  ou aussi des 10 messages de contexte) ; T35 (purge des comptes inactifs depuis 5 ans, migration
-  destructive, ou politique ajustée).
+- **État** : L141, L142 clos (#3664). V140 et E98 corrigés sur `fix/ecarts-divers-2` (phase 0
+  validée par David le 2026-12-05 : « je valide »), revues faites (`code-reviewer`,
+  `security-auditor` : rien de bloquant ; L148 inscrit au registre). Après le merge : barrer V140
+  et E98 au registre.
+- **Prochaine action** : merger PR 2 ; puis L143 et T35 dès que David a tranché.
+- **En attente de David** : L143, question d'accès (pièces jointes du message signalé seul,
+  recommandé, ou aussi des 10 messages de contexte) ; T35 (purge des comptes inactifs depuis
+  5 ans, migration destructive, ou politique ajustée). « je valide » ne tranchait pas ces deux
+  choix à options : reposés.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : aucun pour l'instant (prochain : `../ubumaths-wt-ecarts-divers-2`).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-divers-2`, `fix/ecarts-divers-2` (retiré au
+  merge par `pr:merger`).
 
 ## Vérification des écarts (2026-12-05)
 
@@ -57,3 +57,9 @@ _Mis à jour le 2026-12-05, après #3664._
   toutes les minutes sans limite (comportement de L43) ; réponse des classes non validée par Zod
   (même lecture que `TeacherDashboard`).
 - 2026-12-05 : #3664 mergée (L141, L142), lignes barrées au registre.
+- 2026-12-05 : David valide V140 et E98. E98 : `strict-origin` à la place de `no-referrer` sur les
+  trois pages à jeton ; `carnet.spec.ts` confirme l'adresse sans JavaScript (rouge 403 avant, vert
+  après, ordi-chrome). V140 : `ModalStackRenderer` retient le rang de l'élément focalisé au push et
+  le rend au retour ; test navigateur rouge puis vert. Parcours VIP réel non rejoué (il faut un
+  élève avec une carte de pioche) : le test navigateur couvre le mécanisme. Audit : jeton possible
+  dans le Referer des préchargements de scripts, vers le site seulement, antérieur → L148.

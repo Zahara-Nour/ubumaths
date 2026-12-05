@@ -222,8 +222,10 @@ formulaire sans `Origin` de notre site (Q39).
   cahier et le cours : ses dates saisies, sinon le 31 août ; une fin d'année à plus de 18 mois
   de l'envoi retombe sur le 31 août qui vient ; un lien émis avant le 2026-11-28 garde son 31 août) ; le
   courriel du lien annonce ce jour.
-- Le jeton ne sort pas : `noindex`, `Cache-Control: private, no-store`, aucun Referer
-  (`<meta name="referrer" content="no-referrer">`, liens `noreferrer`), masqué en `[token]`
+- Le jeton ne sort pas : `noindex`, `Cache-Control: private, no-store`, Referer réduit à
+  l'origine du site (`<meta name="referrer" content="strict-origin">` : jamais le chemin ;
+  `no-referrer` faisait partir les formulaires sans JavaScript avec `Origin: null`, refusés par
+  la garde CSRF, écart E98), liens `noreferrer`, masqué en `[token]`
   dans l'analytique Vercel et dans le journal des erreurs (`redactSecretUrl`,
   [surveillance-des-erreurs.md](surveillance-des-erreurs.md)). Il reste dans les journaux
   d'exécution de Vercel (inhérent à un jeton dans l'adresse).

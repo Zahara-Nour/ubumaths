@@ -268,8 +268,10 @@ dedans, et met `inert` sur les autres enfants de son parent (le reste du layout 
 zones `aria-live` (les toasts, que les fenêtres émettent). À la fermeture, il retire `inert` et rend
 le clavier à l'élément retenu. Le fond est un frère de la fenêtre, pas son parent. Le conteneur ne
 prend `role="dialog"` que si la fenêtre n'en porte pas déjà un (la plupart, titrés par
-`aria-labelledby`). Limite connue (V140) : après une fenêtre empilée, la fenêtre d'en dessous est
-recréée, et le clavier va sur son premier bouton, pas sur l'élément qui avait ouvert la seconde.
+`aria-labelledby`). Fenêtre empilée (écart V140) : la fenêtre d'en dessous est démontée au push et
+recréée au pop. Au push, le renderer retient le rang (parmi les éléments focusables) de l'élément
+qui avait le clavier dans la fenêtre d'en dessous ; au retour, il rend le clavier à l'élément de
+même rang (la carte touchée), sinon au premier.
 
 Les ouvertures passent surtout par `src/lib/utils/vip-card-modals.ts` et `bonus-modals.ts` ;
 aussi par le Démineur (`minesweeper.svelte.ts`), `RewardsBlock` et la page
