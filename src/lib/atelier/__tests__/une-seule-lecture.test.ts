@@ -11,7 +11,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 
 function atelier(setup: readonly string[] = []): CalcSession {
@@ -140,7 +141,7 @@ describe("les mêmes phrases dans l'Atelier et pnpm math", () => {
 });
 
 describe('garde : une seule lecture, un seul rangement', () => {
-	const calcul = readFileSync('src/lib/atelier/calcul.ts', 'utf8');
+	const calcul = readFileSync('src/lib/conduite/line.ts', 'utf8');
 	const session = readFileSync('src/lib/math-terminal/session.ts', 'utf8');
 
 	it("l'Atelier et pnpm math n'ont plus leur lecture propre", () => {

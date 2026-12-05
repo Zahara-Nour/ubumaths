@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { WebReplEngine } from '../web-repl-engine';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
-import { runInput } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
 
 // =============================================================================
 // Fonctions

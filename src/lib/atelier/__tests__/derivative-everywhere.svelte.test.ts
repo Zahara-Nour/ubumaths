@@ -20,7 +20,7 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { GrapheurStore } from '#lib/stores/grapheur.svelte.ts';
 import { syncPlots } from '../plot-sync';
 import { expressionOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 function atelierWithDerivative() {
 	const atelier = new Atelier();

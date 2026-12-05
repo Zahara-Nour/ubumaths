@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { resolveCommand } from '../commands';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
 

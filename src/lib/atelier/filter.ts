@@ -15,7 +15,7 @@
  * @module atelier/filter
  */
 
-import type { CalcHolder } from './calc-holder';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
 import { isList, isQualitative, type ListObject } from './types';
 import { nextName } from './names';
 import { individualEntries, readListValue } from './parse';

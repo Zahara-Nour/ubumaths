@@ -14,7 +14,7 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult } from '#lib/atelier/calcul.ts';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
 import { parseLatex } from '../../parser';
 import { computeDomain } from '../compute';
 

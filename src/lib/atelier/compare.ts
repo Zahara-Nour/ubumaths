@@ -13,7 +13,7 @@
  * @module atelier/compare
  */
 
-import type { CalcHolder } from './calc-holder';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
 import { isList, isQualitative, type ListObject } from './types';
 import { summarizeList, type Summary } from '#lib/statistics/describe.ts';
 import { buildComparisonScene } from '#lib/ubumark/utils/comparison-scene.ts';

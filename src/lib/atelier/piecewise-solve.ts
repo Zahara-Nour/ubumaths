@@ -32,7 +32,7 @@
 import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import type { Domain } from '#lib/mathAST/domain/types.ts';
 import type { MathNode } from '#lib/mathAST/types.ts';
-import type { CalcHolder } from './calc-holder';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
 import { isEmpty, union } from '#lib/mathAST/domain/algebra.ts';
 import { hasDecimalLiteral } from '#lib/mathAST/tidy/decimal.ts';
 import { closedInterval, intervalSet } from '#lib/mathAST/domain/factory.ts';

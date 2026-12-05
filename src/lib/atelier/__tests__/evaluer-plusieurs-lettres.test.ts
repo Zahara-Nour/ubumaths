@@ -20,7 +20,8 @@ import type { RenderedStep } from '#lib/mathAST/common/step-renderer-base.ts';
 import { parse } from '#lib/mathAST/cli/core/pipeline.ts';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { evaluateSteps } from '../evaluate-steps';
 
 // =============================================================================

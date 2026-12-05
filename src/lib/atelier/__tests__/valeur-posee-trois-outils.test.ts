@@ -12,7 +12,7 @@ import { consoleSession } from '#lib/mathAST/cli/web/__tests__/console-session.t
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { resolveCommand } from '../commands';
 
 /** La première ligne de ce que dit chaque outil, `a = 2` et `f(x) = a*x+1` posées avant. */

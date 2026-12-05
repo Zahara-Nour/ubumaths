@@ -17,7 +17,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runAction, runInput, runReciprocal, type CalcSession } from '../calcul';
+import { runAction, runInput, runReciprocal } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
@@ -377,7 +378,7 @@ describe('tranché après C6a — le bouton « Résoudre » d’une carte par mo
 });
 
 describe('garde — ce qui est sorti de calcul.ts', () => {
-	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const source = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 	it.each([
 		'expandReciprocals',
 		'reciprocalRefusalIn',

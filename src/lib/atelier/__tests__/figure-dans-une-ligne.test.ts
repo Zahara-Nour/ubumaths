@@ -18,7 +18,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcResult, type CalcSession } from '../calcul';
+import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import type { Provenance } from '../parse';
 import { ObjectMemory } from '#lib/object-memory/object-memory.ts';
 import {
@@ -508,7 +509,7 @@ describe('le module conduit la figure sans Atelier', () => {
 });
 
 describe('`calcul.ts` ne conduit plus la figure', () => {
-	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const source = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 
 	it.each([
 		'constructionLine',

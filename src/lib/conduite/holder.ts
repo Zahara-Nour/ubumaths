@@ -11,9 +11,9 @@
 import type { DefinitionHolder } from '#lib/object-memory/definition.ts';
 import type { FigureHolder } from '#lib/object-memory/figure-line.ts';
 import type { Created, ObjectMemory, Refused, Updated } from '#lib/object-memory/object-memory.ts';
-import type { Provenance } from './parse';
-import type { Atelier } from './atelier.svelte';
-import type { DomainMode } from './domain-mode';
+import type { Provenance } from '#lib/atelier/parse.ts';
+import type { Atelier } from '#lib/atelier/atelier.svelte.ts';
+import type { DomainMode } from '#lib/atelier/domain-mode.ts';
 
 // =============================================================================
 // Types

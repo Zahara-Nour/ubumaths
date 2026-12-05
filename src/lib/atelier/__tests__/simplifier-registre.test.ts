@@ -15,7 +15,7 @@ import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { degreeSignWritten } from '#lib/mathAST/cli/core/degrees.ts';
 import { simplifySteps } from '../simplify-steps';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 const LINES: readonly string[] = [
 	// Le signe du produit tapé tel quel (input-detector-signe-produit)

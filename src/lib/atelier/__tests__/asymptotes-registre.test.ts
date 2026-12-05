@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { calculationContextOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 describe('.asymptotes dans l’Atelier', () => {
 	it('la carte montre la réponse en LaTeX', () => {

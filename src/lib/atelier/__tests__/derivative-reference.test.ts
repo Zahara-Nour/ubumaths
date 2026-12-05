@@ -18,7 +18,7 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { expressionOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 function withF(definition = 'x^2-3x+1') {
 	const atelier = new Atelier();

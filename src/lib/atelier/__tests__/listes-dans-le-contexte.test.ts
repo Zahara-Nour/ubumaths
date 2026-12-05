@@ -15,7 +15,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 
@@ -221,7 +222,7 @@ describe('une liste citée comme un nombre (C7-E3, Q-C7-2)', () => {
 });
 
 describe('garde : ce qui est sorti de calcul.ts (PR C7a)', () => {
-	const source = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const source = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 
 	it.each(['withListsByRow', 'listValuesIn', 'listCitedAsNumber', 'function prepared'])(
 		'%s n’y est plus',

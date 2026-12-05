@@ -8,7 +8,8 @@
 import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runInput, type CalcSession } from '#lib/atelier/calcul.ts';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '#lib/atelier/calcul.ts';
 import { createSession, runLine, type TerminalSession } from '../session';
 
 // =============================================================================

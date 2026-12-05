@@ -18,7 +18,7 @@ import {
 	stageExampleSetup
 } from '../commands';
 import { Atelier } from '../atelier.svelte';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 import { CalcDesk } from '../desk.svelte';
 
 describe('le catalogue des commandes', () => {

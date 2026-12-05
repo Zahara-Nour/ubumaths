@@ -12,7 +12,7 @@
  * @module atelier/listing
  */
 
-import type { CalcHolder } from './calc-holder';
+import type { CalcHolder } from '#lib/conduite/holder.ts';
 import type { AtelierObject, FunctionObject, ObjectStatus } from './types';
 import { derivativeOf, displayName, reciprocalOf } from './names';
 import { astOf } from './parse';

@@ -14,7 +14,7 @@ import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { calculationContextOf } from '../engine';
-import { runInput } from '../calcul';
+import { runInput } from '#lib/conduite/line.ts';
 
 function run(line: string): ReplExecutionResult {
 	const atelier = new Atelier();

@@ -13,7 +13,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import { runAction, runInput, type CalcSession } from '../calcul';
+import { runAction, runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
 import { calculationContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
@@ -342,7 +343,7 @@ describe('revue Opus de C4', () => {
 });
 
 describe('garde — le remplacement des commandes a quitté calcul.ts et pnpm math', () => {
-	const calcul = readFileSync(new URL('../calcul.ts', import.meta.url), 'utf8');
+	const calcul = readFileSync(new URL('../../conduite/line.ts', import.meta.url), 'utf8');
 	const session = readFileSync(new URL('../../math-terminal/session.ts', import.meta.url), 'utf8');
 	it.each([
 		'function substituteNames',
