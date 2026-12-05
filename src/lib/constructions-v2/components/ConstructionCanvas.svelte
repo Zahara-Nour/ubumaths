@@ -349,7 +349,8 @@
 		>
 			{#each animatingIdArray as id (id)}
 				{@const el = figure.getElementById(id)}
-				{#if el?.type === 'segment'}
+				<!-- Vecteur : trait seul pendant le tracé, la pointe vient avec le vecteur entier à l'arrivée -->
+				{#if el?.type === 'segment' || el?.type === 'vectorByPoints'}
 					{@const seg = partialSegmentSVG(id, figure, transformer, drawProgress)}
 					{#if seg}
 						<line
@@ -501,7 +502,8 @@
 								style:fill={sty.color}
 							/>
 						{/if}
-						{#if el && el.label}
+						<!-- Nom masqué (`labelHidden` : `etiquette="aucune"`, nom `_…`) : rond seul, comme GeometryCanvas -->
+						{#if el && el.label && !el.labelHidden}
 							{@const auto = el.labelOffset ? undefined : labelPlacements.get(id)}
 							<text
 								x={auto ? auto.x - pt.cx : (el.labelOffset?.dx ?? sty.pointSize + 4)}

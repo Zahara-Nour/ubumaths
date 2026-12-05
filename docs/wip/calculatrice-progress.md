@@ -1514,3 +1514,41 @@ Corrigés, tests ajoutés :
 - « Case trop longue » reste dit ; boîte à moustaches impossible (notation scientifique) : une
   phrase.
 - Laissé (hors cas réels) : effectifs de 10²⁰ écrits `≈`.
+
+### Tableau de valeurs de Fonctions — phase 0 (2026-12-05, À VALIDER par David)
+
+Ce qui existe : `.tabuler` au registre (C8c, #3662) rend des lignes rangées (`tabulation` :
+abscisse, image ou raison de son absence, `TabulationCell.latex` pour l'exacte, `approximate`
+quand l'exacte n'est pas un décimal) ; bornes par défaut −5, 5, pas 1 (ou celles de l'intervalle
+fermé de f) ; au plus 200 lignes. La commande `tabuler` tapée dans Calculs marche depuis K8. Le
+tableau des termes d'une suite attend K10 (Suites).
+
+**Comportements proposés** :
+
+- **TV-N1** Collège et lycée : dans Fonctions, le tableau de la fonction choisie, avec trois cases
+  Début / Fin / Pas, remplies d'office par le registre (−5, 5, 1). Deux colonnes `x | f(x)`.
+- **TV-N2** Chaque case écrit l'exacte, et l'approchée en dessous quand l'exacte n'est pas un
+  décimal (décision 14) : `f(3) = 1/9`, puis `≈ 0,1111`.
+- **TV-N3** Dans une question, toucher une case de f(x) propose exacte / approchée pour la réponse,
+  comme l'historique (décision 7).
+- **TV-N4** En DEG, `sin x` se tabule en degrés (même chemin que les outils de K8).
+- **TV-L1** Pas de valeur (1/x en 0) : la case écrit « — », et la raison du registre en petit
+  (« pas de valeur (division par zéro) »).
+- **TV-L2** Un pas qui ne tombe pas juste (0 à 1 pas 0,3) : la note du registre sous le tableau.
+- **TV-L3** Plus de 200 lignes : le refus du registre, mot pour mot ; le tableau d'avant reste.
+- **TV-E1** Case Début / Fin / Pas illisible ou pas nul / négatif : le refus du registre, sous la
+  case.
+- Pas de colonne f′ (décision 15 ne la prévoit pas ; décision 10 : seulement sur cas réel).
+
+**Questions** :
+
+- **Q-TV-1 — Où ?** (a) deux onglets en haut de Fonctions, « Courbe » et « Tableau » (reco : le
+  téléphone n'a pas la place pour les deux, c'est le geste des calculatrices) ; (b) le tableau
+  sous la courbe, la page défile.
+- **Q-TV-2 — Plusieurs fonctions ?** (a) une colonne par fonction visible (œil ouvert) :
+  `x | f(x) | g(x)`, pour comparer f et g aux mêmes x (reco : exercice courant, « pour quelles
+  valeurs f(x) > g(x) ? ») ; (b) la fonction choisie seule.
+
+Tests prévus : unités (lecture des lignes rangées, cases vides, refus, DEG, plusieurs colonnes),
+composant (onglet, cases, copie), vu à l'écran téléphone et ordinateur. Revue : `code-reviewer`
+Sonnet.

@@ -23,6 +23,7 @@ import { VOIES_PERPENDICULAIRE_EUCLIDE, VOIES_PERPENDICULAIRE_EQUERRE } from './
 import { VOIES_CERCLE_CIRCONSCRIT_EUCLIDE } from './cercle_circonscrit';
 import { VOIES_TRANSPORTE_EUCLIDE } from './transporte';
 import { VOIES_MILIEU_MESURE } from './milieu';
+import { VOIES_TRIANGLE_EQUILATERAL_EUCLIDE } from './triangle_equilateral';
 
 export const REGISTRY: ChoreographyRegistry = {
 	mediatrice: {
@@ -66,6 +67,12 @@ export const REGISTRY: ChoreographyRegistry = {
 		euclide: undefined,
 		equerre: undefined,
 		mesure: VOIES_MILIEU_MESURE
+	},
+	triangle_equilateral: {
+		direct: undefined,
+		euclide: VOIES_TRIANGLE_EQUILATERAL_EUCLIDE,
+		equerre: undefined,
+		mesure: undefined
 	}
 };
 

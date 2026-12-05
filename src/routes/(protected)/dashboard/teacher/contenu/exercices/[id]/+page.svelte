@@ -30,7 +30,8 @@
 		Loader2,
 		ListTodo,
 		ChevronRight,
-		ChevronDown
+		ChevronDown,
+		FolderTree
 	} from '@lucide/svelte';
 	import { templatePreviewReturn } from '#lib/navigation/return-links.ts';
 	import { worksheetReturnHref } from '#lib/worksheets/exercise-edit-link.ts';
@@ -52,6 +53,7 @@
 	import type { ExerciseShareToken } from '#lib/exercises/types.ts';
 	import { getExerciseContentSafe } from '#lib/exercises/types.ts';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
+	import ExerciseNotionsEditor from '#lib/components/exercises/ExerciseNotionsEditor.svelte';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 
@@ -628,6 +630,27 @@
 		/>
 	{/key}
 
+	<!-- Notions (rangement dans l'arbre, D41) : elles disent quels points se cochent plus bas -->
+	<Card.Root class="mt-6">
+		<Card.Header>
+			<Card.Title class="flex items-center gap-2">
+				<FolderTree class="h-5 w-5 text-primary" />
+				Notions
+			</Card.Title>
+			<Card.Description>
+				Range cette {lore.learning.exercise} sur ses notions : leurs points du programme deviennent cochables
+				ci-dessous. L’étoile marque la notion principale.
+			</Card.Description>
+		</Card.Header>
+		<Card.Content>
+			<ExerciseNotionsEditor
+				exerciseId={data.exercise.id}
+				nodes={data.nodes}
+				notions={data.notions}
+			/>
+		</Card.Content>
+	</Card.Root>
+
 	<!-- Points de programme (tagging → couverture auto dans le cahier de texte) -->
 	<Card.Root class="mt-6">
 		<Card.Header>
@@ -643,8 +666,8 @@
 		<Card.Content class="space-y-4">
 			{#if data.exerciseUnranked}
 				<p class="text-sm text-muted-foreground">
-					Cette {lore.learning.exercise} n’est rangée dans aucune notion : aucun point du programme ne
-					peut lui être associé.
+					Cette {lore.learning.exercise} n’est rangée dans aucune notion : ajoute une notion ci-dessus
+					pour cocher ses points du programme.
 				</p>
 			{:else if data.curriculumByGrade.length === 0}
 				<p class="text-sm text-muted-foreground">

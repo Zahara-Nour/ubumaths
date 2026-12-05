@@ -20,7 +20,9 @@ import {
 	isPointElement,
 	isLine,
 	isSegment,
-	isRay
+	isRay,
+	isPolygon,
+	isVectorByPoints
 } from '#lib/geometry-core/types/elements.ts';
 import { SymbolTable } from '#lib/geometry-core/dsl/symbol-table.ts';
 import type { ResolvedArgs, ResolvedValue } from '#lib/geometry-core/dsl/builtins.ts';
@@ -44,6 +46,7 @@ import { ChoreographyError } from './choreographies/types';
 import { CHOREOGRAPHED_BUILTINS } from './choreographies/registry';
 import { applyFinalVisibility } from './choreographies/visibility';
 import { createAuxLabeler, createNameTaken, shownName } from './choreographies/names';
+import { buildPolygonSideTraces, polygonSides } from './choreographies/polygon-sides';
 
 /**
  * A single entry in the timeline plan.
@@ -66,7 +69,22 @@ interface PlanEntry {
 	readonly voie: Voie | null;
 	/** Sub-step metadata (null for non-decorated statements). */
 	readonly subStep: SubStep | null;
+	/**
+	 * Polygone sans chorégraphie tracé côté par côté à la règle (D28) : les
+	 * sous-étapes viennent de `buildImplicitTrace`, pas d'une voie.
+	 */
+	readonly implicitTrace?: boolean;
 }
+
+/**
+ * Visibilité finale du tracé d'un polygone sans chorégraphie : le polygone
+ * visible, les segments d'appui (`hiddenSupport`) cachés.
+ */
+const IMPLICIT_TRACE_TRIPLE: DecoratorTriple = {
+	contrainte: 'direct',
+	methode: null,
+	visibilite: 'squelette'
+};
 import {
 	DEFAULT_STEP_DURATION,
 	DEFAULT_PAUSE_DURATION,
@@ -422,6 +440,8 @@ export class ConstructionExecutor {
 					entry.decoratorTriple,
 					this.stepper
 				);
+			} else if (entry.implicitTrace) {
+				this._lastChoreographyResult = this.buildImplicitTrace(this.stepper.figure, sizeBefore);
 			} else {
 				this._lastChoreographyResult = null;
 			}
@@ -455,14 +475,16 @@ export class ConstructionExecutor {
 		// when this is the LAST sub-step of a chorégraphié statement. The
 		// visibility is intentionally not applied here — it would interfere
 		// with elements currently being animated.
+		const finalTriple =
+			entry.decoratorTriple ?? (entry.implicitTrace ? IMPLICIT_TRACE_TRIPLE : null);
 		if (
 			entry.isLastEntryOfStatement &&
-			entry.decoratorTriple !== null &&
+			finalTriple !== null &&
 			this._lastChoreographyResult !== null
 		) {
 			this._pendingVisibility = {
 				produced: this._lastChoreographyResult.produced,
-				triple: entry.decoratorTriple
+				triple: finalTriple
 			};
 		}
 		return true;
@@ -569,7 +591,7 @@ export class ConstructionExecutor {
 			if (subStep.secondaryInstrument === 'pencil' && subStep.animateDrawableIds.length > 0) {
 				const segId = subStep.animateDrawableIds[0];
 				const seg = this.stepper.figure.getElementById(segId);
-				if (seg && seg.type === 'segment') {
+				if (seg && (isSegment(seg) || isVectorByPoints(seg))) {
 					const startPos = this.stepper.figure.getPosition(seg.startId);
 					if (startPos) {
 						secondary.x = geoToNumber(startPos.x);
@@ -1006,7 +1028,7 @@ export class ConstructionExecutor {
 		this._instrumentEndPoses.clear();
 
 		for (const el of newElements) {
-			if (el.type === 'segment') {
+			if (isSegment(el) || isVectorByPoints(el)) {
 				const p1 = fig.getPosition(el.startId);
 				const p2 = fig.getPosition(el.endId);
 				if (!p1 || !p2) continue;
@@ -1263,11 +1285,57 @@ export class ConstructionExecutor {
 	}
 
 	/**
+	 * Tracé d'un polygone sans chorégraphie (D28) : l'instruction a créé un
+	 * seul polygone visible, sans autre objet à tracer (segment, cercle,
+	 * droite…). Ses côtés sont tracés à la règle un par un, ceux déjà tracés
+	 * par un segment visible sautés. Null si l'instruction ne s'y prête pas
+	 * ou si tous les côtés sont déjà tracés (le polygone apparaît alors d'un
+	 * coup, comme avant). Mêmes appels, donc mêmes ids, à la pré-passe et à
+	 * l'exécution.
+	 */
+	private buildImplicitTrace(fig: Figure, sizeBefore: number): ChoreographyResult | null {
+		const created = fig
+			.getAllElements()
+			.slice(sizeBefore)
+			.filter((el) => el.visible !== false);
+		const polygons = created.filter(isPolygon);
+		if (polygons.length !== 1) return null;
+		const others = created.some(
+			(el) => DRAWABLE_TYPES.has(el.type) || el.type === 'line' || el.type === 'ray'
+		);
+		if (others) return null;
+		const polygonId = polygons[0].id;
+		const { subSteps, segmentIds } = buildPolygonSideTraces(
+			fig,
+			polygonId,
+			polygonSides(fig, polygonId)
+		);
+		if (subSteps.length === 0) return null;
+		// Le reste de ce qui est créé avec le polygone (marque d'angle droit d'un
+		// `carre`…) attend, comme lui, la fin du dernier côté.
+		const extras = created
+			.filter((el) => el.id !== polygonId && !isPointElement(el))
+			.map((el) => el.id);
+		if (extras.length > 0) {
+			for (const id of extras) fig.hideElement(id);
+			const last = subSteps[subSteps.length - 1];
+			subSteps[subSteps.length - 1] = {
+				...last,
+				animateDrawableIds: [...last.animateDrawableIds, ...extras]
+			};
+		}
+		return {
+			subSteps,
+			produced: { principal: polygonId, charnieres: [], traces: [], hiddenSupport: segmentIds }
+		};
+	}
+
+	/**
 	 * Pose du crayon au bout d'un segment tracé : à l'extrémité, incliné de
 	 * 45° sur le trait comme pendant le tracé (`pencilRotation` de la toile).
 	 */
 	private pencilEndPose(el: GeoElement, fig: Figure): InstrumentPose | null {
-		if (!isSegment(el)) return null;
+		if (!isSegment(el) && !isVectorByPoints(el)) return null;
 		const p1 = fig.getPosition(el.startId);
 		const p2 = fig.getPosition(el.endId);
 		if (!p1 || !p2) return null;
@@ -1428,6 +1496,35 @@ export class ConstructionExecutor {
 					}
 					// Choreography returned no sub-steps (stub) — fall through to
 					// legacy timing path so the script still progresses.
+				}
+
+				// ─── Polygone sans chorégraphie : un pas par côté, à la règle (D28) ───
+				const implicit = triple ? null : this.buildImplicitTrace(fig, sizeBefore);
+				if (implicit) {
+					applyFinalVisibility(fig, implicit.produced, IMPLICIT_TRACE_TRIPLE);
+					const subSteps = implicit.subSteps;
+					for (let j = 0; j < subSteps.length; j++) {
+						const timing = this.computeSubStepTiming(subSteps[j], speedFactor, instrumentPos);
+						durations.push(timing.totalDuration);
+						this._stepPhases.push(timing.phases);
+						this._plan.push({
+							statement: stmt,
+							isStatementBoundary: j === 0,
+							isLastEntryOfStatement: j === subSteps.length - 1,
+							decoratorTriple: null,
+							voie: null,
+							subStep: subSteps[j],
+							implicitTrace: true
+						});
+						if (timing.newInstrumentPos) {
+							instrumentPos[timing.newInstrumentPos.type] = {
+								x: timing.newInstrumentPos.x,
+								y: timing.newInstrumentPos.y,
+								rotation: timing.newInstrumentPos.rotation
+							};
+						}
+					}
+					continue;
 				}
 
 				// ─── Legacy non-chorégraphié timing ───
@@ -1666,7 +1763,7 @@ export class ConstructionExecutor {
 		for (const el of newElements) {
 			if (!DRAWABLE_TYPES.has(el.type)) continue;
 
-			if (el.type === 'segment') {
+			if (isSegment(el) || isVectorByPoints(el)) {
 				const p1 = fig.getPosition(el.startId);
 				const p2 = fig.getPosition(el.endId);
 				if (p1 && p2) {
