@@ -6,10 +6,10 @@
  *   lui-même, l'origine seule vers les autres).
  * - Les pages dont l'adresse porte un jeton (carnet de liaison, invitation) :
  *   `strict-origin`, l'origine seule partout. Leur balise
- *   `<meta name="referrer" content="strict-origin">` ne suffit pas : SvelteKit
- *   place les `<link rel="modulepreload">` avant elle dans le `<head>`, et ces
- *   préchargements pouvaient partir avec l'adresse complète, jeton compris
- *   (écart L148). Pas `no-referrer` : un formulaire envoyé avant le JavaScript
+ *   `<meta name="referrer" content="strict-origin">` ne suffit pas : ce qui la
+ *   précède dans le `<head>` (icônes de `app.html`, feuilles CSS préchargées)
+ *   peut partir avant elle avec l'adresse complète, jeton compris (écart L148).
+ *   L'en-tête vaut dès le premier octet. Pas `no-referrer` : un formulaire envoyé avant le JavaScript
  *   serait refusé par la garde d'origine (écart E98).
  *
  * @module server/referrer-policy

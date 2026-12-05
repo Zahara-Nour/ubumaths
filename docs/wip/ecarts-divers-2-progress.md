@@ -5,11 +5,11 @@
 _Mis à jour le 2026-12-05, avant la PR._
 
 - **État** : L147 et L148 corrigés sur la branche (commités, pas poussés), tests verts.
-  `code-reviewer` : rien de bloquant, mineurs corrigés. `security-auditor` : lancé, rapport à lire
-  (relancer s'il est perdu).
+  `code-reviewer` et `security-auditor` : aucun finding bloquant, mineurs corrigés.
 - **Question ouverte à David** : `/cours/[token]`, `/cahier/[token]`, `/consent/[token]` (relevé
   par `code-reviewer`) ont le même trou et pas de balise referrer : les ajouter à
-  `TOKEN_ROUTE_IDS` ou non (hors registre, pas de cas réel).
+  `TOKEN_ROUTE_IDS` ou non (hors registre, pas de cas réel). `security-auditor` ajoute `/l/[code]`
+  et demande, pour `consent`, de vérifier d'abord le formulaire sans JavaScript.
 - **Prochaine action** : PR → CI → merge ; puis `db:migrate` depuis la branche mergée
   (migration additive, 4 conditions réunies) ; puis clore le lot (registre, `ecarts-lots.md`,
   journal archivé).
@@ -42,3 +42,7 @@ _Mis à jour le 2026-12-05, avant la PR._
   pages, lien invalide (404) compris ; `strict-origin-when-cross-origin` ailleurs.
 - `code-reviewer` : rien de bloquant ; corrigés : rollback (search_path), JSDoc, test qui vérifie
   que les dossiers des routes existent.
+- `security-auditor` : aucun finding bloquant. Cause corrigée dans le commentaire : en dev, ce
+  qui précède la balise referrer, ce sont les icônes d'`app.html` et des scripts en ligne
+  (`resolve` ne précharge que le CSS), pas des `modulepreload`. Le correctif (en-tête) vaut quelle
+  que soit la cause.
