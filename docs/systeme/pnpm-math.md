@@ -95,9 +95,11 @@ argument est une ligne à rejouer.
   « Fonction: f(x) = x^2 ») — le registre les lit dans le contexte (`context-calls.ts`). Le
   terme indicé d'une suite explicite ou d'une fonction (`u_3`) y est lu comme `u(3)`, comme
   dans l'Atelier.
-- **Rien à côté de la mémoire** : les lignes qui écriraient un sac sont refusées avec ce qu'il
-  faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
-  `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
+- **Rien à côté de la mémoire** : les écritures de l'ancien sac du registre (retirées du registre
+  en PR C9b, 2026-12-05) répondent ce qu'il faut taper à la place — `.def`, `.def'`, `.let`,
+  `.inv` (écrire `f(x) = …`, `a = 2`), `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`,
+  `.vars` (`.objets`), leurs raccourcis compris (`.fn`, `.delete`, `.variables`…), `a := 2`,
+  `b <- 5`.
   Ce qu'une autre ligne écrirait part avec elle. Le mode exact / décimal et la dernière réponse
   (`.arbre` tapé seul, `.convertir m`) sont tenus par la mémoire de la session (registre-reference,
   PR C9a) : le registre les rend (`mode`, `lastAnswer`), la session les range ; `.mode décimal`

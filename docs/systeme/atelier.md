@@ -1668,10 +1668,11 @@ et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue
 est reprise telle quelle par `calcul.ts`, le quotient et le reste en note ; « par » est un mot-clé
 de modèle (`diviser ▢ par ▢`, `natural-input.ts`), `divise` et `décompose` des conjugaisons. Les commandes
 anglaises continuent de marcher (le registre est partagé avec le REPL de mathAST, `pnpm math`). Sept commandes du
-moteur **n'existent pas dans l'atelier** (`ENGINE_COMMANDS_LEFT_OUT` : `let`, `def`, `clear`,
-`unset`, `undef`, `inv`, `def'` — décision de David, 2026-10-13) : elles écriraient des noms dans le
-moteur, alors que les noms se créent dans le panneau. Hors du catalogue, tapées en entier, elles
-répondent comme toute commande inconnue. `.auto` (bascule du mode de saisie de l'ancienne `/cas`,
+moteur **n'existaient pas dans l'atelier** (`let`, `def`, `clear`, `unset`, `undef`, `inv`, `def'`
+— décision de David, 2026-10-13) : elles écrivaient des noms dans le moteur, alors que les noms se
+créent dans le panneau. Elles sont retirées du registre lui-même depuis la PR C9b de
+`registre-reference` (2026-12-05), avec `vars` et `fns` (l'Atelier sert seul `.valeurs` et
+`.fonctions`, depuis ses cartes) : tapées, elles répondent comme toute commande inconnue. `.auto` (bascule du mode de saisie de l'ancienne `/cas`,
 retirée du moteur le 2026-10-13) n'est pas au catalogue non plus.
 
 **La réponse du registre fait foi** (chantier `registre-reference`, 2026-11-01) : chaque commande
@@ -1794,8 +1795,8 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > de la ligne (plus de `d/dx((x^2)) = 2x`) ; `.dériver f'` répond `f''(x) = …`, g(t) = t³ répond
 > `g'(t) = 3t²`, la restriction suit (`f'(x) = 1/x, pour x > 0`, ôtée par `avec x > 0`). Une
 > **expression** rend la dérivée seule : `.dériver 2x+3`, `.dériver f(x)+1`, `.dériver f(2x)`,
-> `.dériver f(t)` pour f définie en x. Le registre fait de même pour les fonctions de sa session
-> (`.def f(x) = …`) ; l'Atelier, qui remplace f par sa formule avant de l'appeler, pose le nom
+> `.dériver f(t)` pour f définie en x. Le registre fait de même pour les fonctions que lui donne
+> le contexte de calcul ; l'Atelier, qui remplace f par sa formule avant de l'appeler, pose le nom
 > lui-même (`derivativeNameOf` de `calcul.ts`), par le même module
 > (`mathAST/cli/core/derivative-name.ts` : `typedFunctionName`, `namesTheFunction`,
 > `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
@@ -1852,10 +1853,10 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > relation, écris u(n+1) = … ; son premier terme se règle sur sa carte. », V177). Tests :
 > `ecarts-atelier-suites.test.ts`.
 >
-> **Suites de la session du registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`,
-> détail dans [mathast/README.md](mathast/README.md)). Le registre seul lit `u(n+1) = 0,5u(n)+3`
-> comme une récurrence d'ordre 1 (rangée dans `EvalState.recurrences`, jamais reçue de
-> l'Atelier), calcule ses termes (`u(5)`, `u_5`), lit `u_n` et `u_{n+1}` comme `u(n)` et
+> **Suites au registre** (2026-12-01, `mathAST/cli/core/session-sequences.ts`, détail dans
+> [mathast/README.md](mathast/README.md)). Le registre lit `u(n+1) = 0,5u(n)+3` comme une
+> récurrence d'ordre 1 (« ceci définit u » ; la mémoire des objets la range — avant la PR C9b, le
+> sac du registre la rangeait aussi, sans contexte), calcule ses termes (`u(5)`, `u_5`), lit `u_n` et `u_{n+1}` comme `u(n)` et
 > `u(n+1)` dans les commandes et refuse une récurrence citée dans une commande, avec les
 > messages de l'Atelier. Trois écritures valent **aussi dans l'Atelier** (`calcul.ts`, mêmes
 > lecteurs de texte que le registre) : l'écriture du cours `u_n = 2n+1` et
@@ -1878,7 +1879,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > qui lit aussi le terme indicé `f_3` depuis que `calcul.ts` ne le récrit plus). Le registre
 > refuse comme l'Atelier un nom déjà pris
 > (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
-> dérivée et la réciproque d'une suite (« « u » est une suite : elle ne se dérive pas. »). La
+> dérivée et la réciproque d'une suite (« « u » est une suite : elle n'a pas de dérivée. »). La
 > carte garde ses champs « premier terme » et « à partir du rang ». Tests :
 > `suites-registre.test.ts`.
 >
@@ -2042,8 +2043,7 @@ nombre (`3! = 6`). Un « non » sans parenthèses porte sur toute la comparaison
 opérateur logique (`non + 1`, `x et y` parlent de variables ; `b && !c` de booléens) ; `||` et les mots entourés d'espaces,
 `||` hors d'une valeur absolue (`||-2||`, `| 2 || 3 |`) ; un « non » seulement en tête, après `(`,
 `,` ou un « et »/« ou » (`5 !`, `|-3|!` sont des factorielles), un mot `non` seulement suivi de ce
-qu'il nie (`non > 1` est une variable) ; aucun mot dans `\text{…}`. `.def f(x) = x == 2` ne tente
-plus de dérivée. Le message
+qu'il nie (`non > 1` est une variable) ; aucun mot dans `\text{…}`. Le message
 d'une comparaison non évaluable nomme la vraie cause (relation non tranchée, « non » sans
 parenthèses, variable sans valeur). Une entrée à plusieurs `=` ou dont un membre est une comparaison (`1 < 2 = 2`) est lue
 en entier comme une chaîne : `executeEquality` la coupait au `=` et comparait un booléen à un
@@ -2393,7 +2393,8 @@ Trois ponts à **sens unique**, tous idempotents (une empreinte évite de refair
 - `calculationContextOf` (`engine.ts`) : l'atelier détient les noms, `WebReplEngine` n'est qu'un
   calculateur, qui reçoit le contexte de calcul à chaque ligne et ne retient rien (Q1, option B ;
   ADR 0048 ; jusqu'au 2026-12-02 l'Atelier recopiait ses objets dans le sac du registre,
-  `syncEngine`). `b <- 5`, `a := 2`, `f(x) := x^2` tapés dans Calcul sont refusés d'une phrase
+  `syncEngine` ; le sac lui-même est retiré depuis la PR C9b, 2026-12-05 : sans contexte, le
+  registre calcule sur le contexte vide). `b <- 5`, `a := 2`, `f(x) := x^2` tapés dans Calcul sont refusés d'une phrase
   (« Pour définir « b », écris b = 5. », V166 : plus de valeur fantôme). Une fonction liée s'y lit
   comme une fonction quel que soit son nom (`k(x) = x+1` puis `k(0)` → 1 ; avant le 2026-10-13,
   seuls f, g, h, u, v, w l'étaient) : le moteur passe son état à chaque lecture ;

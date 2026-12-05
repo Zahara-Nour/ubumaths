@@ -74,6 +74,13 @@ ou approché, l'unité d'angle. Jamais une couleur, une carte ou un tracé.
 - L'`EvalState` cesse d'être un état caché du registre : ce qu'il porte devient le contexte de
   calcul, donné à chaque appel. Les commandes qui écrivent un état (`.def`, `.let`, `.undef`,
   `.unset`, `.clear`, `.inv`, `.def'`) deviennent des gestes de la mémoire des objets.
+  **Précisé le 2026-12-05** (Q-C9-2 (a), David : « je valide » ; fait en PR C9b) : ces sept
+  commandes sont **retirées** du registre, avec `.vars`, `.fns`, `:=` et `<-`, plutôt que gardées
+  comme autres écritures des gestes — les gestes existent déjà (`f(x) = …`, `a = 2`,
+  `.supprimer f`, `.objets`, `.valeurs`, `.fonctions`). `a := 2` répond la phrase de l'Atelier
+  (« Pour définir « a », écris a = 2. ») ; `pnpm math` garde ses phrases pour les commandes
+  retirées. Sans contexte, le registre calcule sur le contexte vide : entre deux appels, il ne
+  garde rien (le mode et la dernière réponse sont tenus par la mémoire depuis la PR C9a).
 - L'Atelier cesse de recopier ses objets dans le moteur et de remplacer les noms dans le texte : une
   seule lecture des noms, celle du calcul, dans le contexte. Les arguments passés à la main
   (`startsAt`) disparaissent dans le contexte.
