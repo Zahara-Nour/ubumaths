@@ -1,27 +1,25 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; prochaine : C9
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; prochaine : phase 0 de l'étape D
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, C9b revue et corrigée, PR ouverte._
+_Mis à jour le 2026-12-05, après #3674 (C9b : le registre ne retient plus rien)._
 
-- **État** : C9b (sac, commandes du sac, `:=`, `<-`, getters retirés ; sans contexte =
-  `NO_CONTEXT`) revue par `code-reviewer` Opus, corrigée, poussée ; PR ouverte, `pnpm pr:merger`
-  en cours. Tests serveur verts, `check:incremental` 0, cliquet tenu, `test:verifs` ordi-chrome
-  97/98 (seul rouge : E100, connu, d'avant C9b). Détail : § PR C9b plus bas.
-- **Prochaine action** : après le merge, mettre ce bloc à jour ; prochaine PR du découpage : C10b
-  restante ou fin de l'étape C (relire le § Découpage de l'étape C).
-- **En attente de David** : supprimer (ou m'autoriser à supprimer) le fichier vide non suivi
-  `src/lib/atelier/__tests__/valeur-posee-trois-outils.test.ts.probe`, créé par erreur — il
-  bloque le retrait du worktree par `pr:merger`.
+- **État** : C9b mergée (#3674) : sac, commandes du sac, `:=`, `<-`, getters retirés ; sans
+  contexte = `NO_CONTEXT`. Toutes les PR de l'étape C du découpage sont mergées (C1 à C8c, C9a,
+  C9b, C10a, C10b-1 à 4, C10c). Aucun worktree ouvert. Pas de `deploy:prod` demandé.
+- **Prochaine action** : (1) recompter le découpage de l'étape C (§ « Étape C — découpage fin »,
+  ligne ~3870) contre les PR mergées et le code avant de la dire close ; (2) phase 0 de l'étape D
+  (`pnpm math` complet, puis la calculatrice), à faire valider par David avant de coder.
+- **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
   `diaporama` client flaky sous charge (vert seul).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c9b` · `refactor/registre-reference-c9b`.
+- **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-<suite>`).
 
 - **Bloc précédent (après #3670)** : C9a mergée ; prochaine : C9b.
 
@@ -7031,7 +7029,7 @@ f de 1/3 à 1 pas 1/3` cassé en décimal, défaut déjà là avant pour `.tabul
   tapé seul → « Rien à simplifier… ») ; elle a son `Ans`, et personne ne tapait une commande
   nue (dit à David).
 
-### PR C9b — codée (2026-12-05)
+### PR C9b — fait (2026-12-05, #3674)
 
 - **Registre** : `execute(input, context = NO_CONTEXT)`, tout passe par `withContext` ; branches
   `this.context === null` retirées ; `quietLine` (et `seriesItemValue`) s'emboîte dans
