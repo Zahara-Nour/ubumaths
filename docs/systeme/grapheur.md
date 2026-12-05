@@ -99,6 +99,12 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 | `ColorPicker.svelte`, `LineWidthPicker.svelte`, `LineStylePicker.svelte`                                                | Réglages de trait, réutilisés par une carte de l'atelier (`CurveSettings`)                                                                                                                                                                                                                                                                                                                                                                                   |
 | `ViewportControls.svelte`, `ExportButton.svelte`, `CoordinatesDisplay.svelte`, `KeyboardHandler.svelte`                 | Zoom, vue de départ (icône maison), « Ajuster », export, « Agrandir le graphe » (⤢, seulement si l'appelant donne `onToggleExpanded`) ; ces icônes se replient derrière un bouton ‹ / › (dépliées par défaut, choix gardé en `localStorage`, clé `grapheur-outils-replies`, lu au montage), « Réduire » restant visible si le graphe est agrandi ; coordonnées, raccourcis clavier (`+ - flèches Échap g 0`), sauf touche déjà prise ou zone `data-own-keys` |
 
+`GraphSVG` a deux réglages pour qui l'embarque : `analysisMarks={false}` éteint les trois couches
+d'analyse (asymptotes, points remarquables, intersections : la calculatrice, K8, ne marque que
+ce que ses outils demandent) ; `overlay` est un snippet `(transformer, width, height)` dessiné
+par-dessus les courbes. `outwardBounds` de `registry-questions.ts` est exporté : la calculatrice
+pose la même fenêtre arrondie vers l'extérieur.
+
 Branchement avec l'atelier : `src/lib/atelier/plot-sync.ts` (`syncPlots`) et
 `src/lib/components/atelier/AtelierContainer.svelte` — décrits dans [atelier.md](atelier.md).
 `syncPlots` transmet chaque définition en **LaTeX** (`graphLatexOf`), pas en notation maison :
