@@ -949,6 +949,10 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 		justification:
 			'déclencheur différé : refuse qu’une version de fiche commence par un exercice absent de la principale (ADR 0050, Q26, VF013), cascade d’un exercice supprimé permise ; DEFINER pour lire toutes les exclusions quelle que soit la RLS ; ne rend rien ; garde d’appelant prof ou admin'
 	},
+	'exercises_cited_by_ready_version_guard()': {
+		justification:
+			'déclencheur BEFORE DELETE d’exercises : refuse la suppression d’un exercice cité par une version prête d’une fiche publiée (L144, VF014) ; DEFINER pour compter les fiches que la RLS cache à l’appelant ; ne rend que les identifiants des fiches de l’auteur de l’exercice ; garde d’appelant prof ou admin'
+	},
 	'dictionary_entries_keep_version()': {
 		justification:
 			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'

@@ -534,8 +534,62 @@ export class ExerciseCitedError extends Error {
 	}
 }
 
+/**
+ * Refus de `deleteExercise` : une version prête d'une fiche publiée cite
+ * l'exercice (L144, VF014). `worksheetTitles` : les fiches de l'auteur de
+ * l'exercice que l'appelant peut lire (vide si aucune).
+ */
+export class ExerciseInWorksheetError extends Error {
+	constructor(readonly worksheetTitles: string[]) {
+		super('Exercise cited by a ready worksheet version');
+	}
+}
+
+/**
+ * Message du refus `ExerciseInWorksheetError`, pour le professeur. La version
+ * prête peut être celle d'une fiche archivée ou jamais distribuée : le message
+ * ne parle pas des copies des élèves.
+ */
+export function exerciseInWorksheetMessage(titles: string[]): string {
+	const where =
+		titles.length === 0
+			? 'd’une version prête d’une fiche'
+			: titles.length === 1
+				? `d’une version prête de la fiche « ${titles[0]} »`
+				: `de versions prêtes des fiches ${titles.map((t) => `« ${t} »`).join(', ')}`;
+	return `Cet exercice fait partie ${where} : il ne peut plus être supprimé.`;
+}
+
 /** Violation de clé étrangère (Postgres) : une autre ligne cite celle-ci */
 const FOREIGN_KEY_VIOLATION = '23503';
+
+/** Refus de la base : exercice cité par une version prête (L144) */
+const CITED_BY_READY_VERSION = 'VF014';
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Titres des fiches dont la base a rendu les identifiants (détail du refus VF014) */
+async function citingWorksheetTitles(
+	supabase: SupabaseClient<Database>,
+	details: string | undefined
+): Promise<string[]> {
+	const ids = (details ?? '')
+		.split(',')
+		.map((id) => id.trim())
+		.filter((id) => UUID_PATTERN.test(id))
+		.slice(0, 20);
+	if (ids.length === 0) return [];
+	const { data, error } = await supabase
+		.from('worksheets')
+		.select('title')
+		.in('id', ids)
+		.order('title');
+	if (error) {
+		logger.error('Fiches citant l’exercice illisibles :', error);
+		return [];
+	}
+	return (data ?? []).map((w) => w.title);
+}
 
 /**
  * Delete an exercise
@@ -565,6 +619,12 @@ export async function deleteExercise(
 		.eq('id', id)
 		.eq('created_by', userId)
 		.select('id');
+
+	if (error?.code === CITED_BY_READY_VERSION) {
+		return {
+			error: new ExerciseInWorksheetError(await citingWorksheetTitles(supabase, error.details))
+		};
+	}
 
 	if (error?.code === FOREIGN_KEY_VIOLATION) {
 		const { count } = await supabase

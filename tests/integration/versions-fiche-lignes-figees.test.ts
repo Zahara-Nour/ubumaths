@@ -11,8 +11,9 @@
  *    d'une fiche publiée (VF012) ; les coquilles (points, consigne) et le passage à une autre
  *    version de l'exercice (ADR 0044) restent permis.
  * 3. Version en préparation, fiche au brouillon (Q28) : tout se modifie.
- * 4. Cascades : fiche supprimée, exercice supprimé par son auteur connecté, version prête
- *    inutilisée supprimée.
+ * 4. Cascades : fiche supprimée, version prête inutilisée supprimée. Un exercice cité par la
+ *    version prête ne se supprime plus (L144, VF014 :
+ *    tests/integration/fiches-exercice-cite-et-affectations.test.ts).
  * 5. Le service et les migrations (sans rôle connecté) ne sont pas gardés.
  * 6. Remplacer l'exercice d'une ligne par un autre est refusé comme un retrait plus un ajout.
  *
@@ -377,7 +378,7 @@ describe('cascades : elles passent sur une version prête', () => {
 		expect(await lignesDe(fiche.v1)).toEqual([]);
 	});
 
-	it('un exercice supprimé part de la version prête, comme avant (suppression de compte comprise)', async () => {
+	it('un exercice cité par la version prête ne se supprime plus (L144, VF014)', async () => {
 		const fiche = await nouvelleFiche();
 		const autre = await un<{ id: string }>(
 			`insert into public.exercises (title, category, created_by, is_public)
@@ -398,11 +399,10 @@ describe('cascades : elles passent sur une version prête', () => {
 		await sql(`update public.worksheets set status = 'published' where id = $1`, [fiche.id]);
 		expect(await lignesDe(fiche.v1)).toHaveLength(3);
 
-		// Par l'auteur CONNECTÉ : la garde d'appelant s'exerce sur la cascade
-		const { data, error } = await prof.from('exercises').delete().eq('id', autre.id).select('id');
-		expect(error).toBeNull();
-		expect(data).toHaveLength(1);
-		expect(await lignesDe(fiche.v1)).toHaveLength(2);
+		// Par l'auteur CONNECTÉ : la suppression est refusée avant la cascade
+		const { error } = await prof.from('exercises').delete().eq('id', autre.id).select('id');
+		expect(error?.code).toBe('VF014');
+		expect(await lignesDe(fiche.v1)).toHaveLength(3);
 	});
 
 	it('une version prête qu’aucune affectation n’utilise se supprime avec sections et exercices', async () => {

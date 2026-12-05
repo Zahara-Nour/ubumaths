@@ -7,7 +7,9 @@ import {
 	getTeacherExercises,
 	deleteExercise,
 	EXERCISE_NOT_DELETED,
-	ExerciseCitedError
+	ExerciseCitedError,
+	ExerciseInWorksheetError,
+	exerciseInWorksheetMessage
 } from '#lib/server/exercises.ts';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -147,6 +149,9 @@ export const actions: Actions = {
 		// L113 : des séances du cahier de texte citent l'exercice, qui reste
 		if (result.error instanceof ExerciseCitedError) {
 			return fail(409, { message: exerciseCitedMessage(result.error.sessions) });
+		}
+		if (result.error instanceof ExerciseInWorksheetError) {
+			return fail(409, { message: exerciseInWorksheetMessage(result.error.worksheetTitles) });
 		}
 		if (result.error) {
 			logger.error('Error deleting exercise:', result.error);
