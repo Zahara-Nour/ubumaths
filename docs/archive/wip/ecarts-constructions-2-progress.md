@@ -1,20 +1,20 @@
 ---
 title: Écarts — lot constructions-2
 date: 2026-12-05
-status: PR ouverte
+status: clos le 2026-12-05 — #3684
 ---
 
 # Écarts — lot `constructions-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR ouverte._
+_Mis à jour le 2026-12-05, clôture._
 
-- **État** : V139, D27, D28 codés, testés (tests rouges avant le code), vus à l'écran (`/constructions/essais`, Chromium headless), revue `code-reviewer` Opus sans bloquant ; mineur « marque d'angle droit d'un `carre` affichée avant les côtés » corrigé. PR ouverte.
-- **Prochaine action** : CI verte → merge, puis clôture du lot sur `main` (registre barré, `fait (#PR)`, journal archivé).
-- **En attente de David** : rien.
+- **État** : chantier clos. #3684 mergée ; V139, D27, D28 barrés au registre ; lot « fait » dans `ecarts-lots.md`.
+- **Prochaine action** : aucune.
+- **En attente de David** : `pnpm deploy:prod` pour que V139 disparaisse du carré en prod.
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-constructions-2`, `fix/ecarts-constructions-2`.
+- **Worktree / branche** : aucun (retirés par `pnpm pr:merger`).
 
 ## Écarts du lot
 
