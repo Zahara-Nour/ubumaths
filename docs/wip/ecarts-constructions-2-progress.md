@@ -1,17 +1,17 @@
 ---
 title: Écarts — lot constructions-2
 date: 2026-12-05
-status: phase 0 validée, code en cours
+status: PR ouverte
 ---
 
 # Écarts — lot `constructions-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, phase 0 validée._
+_Mis à jour le 2026-12-05, PR ouverte._
 
-- **État** : phase 0 validée par David (« je valide », toutes les recommandations : 1A, 2a squelette, 2b cercle non, 3 côté déjà tracé sauté). Code en cours.
-- **Prochaine action** : coder selon les réponses de David (tests rouges d'abord, agent `geometry-expert`), dans l'ordre V139 → D27 → D28, une PR.
+- **État** : V139, D27, D28 codés, testés (tests rouges avant le code), vus à l'écran (`/constructions/essais`, Chromium headless), revue `code-reviewer` Opus sans bloquant ; mineur « marque d'angle droit d'un `carre` affichée avant les côtés » corrigé. PR ouverte.
+- **Prochaine action** : CI verte → merge, puis clôture du lot sur `main` (registre barré, `fait (#PR)`, journal archivé).
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-constructions-2`, `fix/ecarts-constructions-2`.
@@ -62,3 +62,11 @@ C est du même côté qu'aujourd'hui sans `@euclide` (à gauche en allant de A v
 - `vecteur(A, B)` : tracé comme le segment [AB] à la règle, la pointe de flèche apparaît quand le crayon arrive en B.
 - Un côté déjà tracé avant (par un `segment(A, B)` du script) est retracé quand même ? Recommandation : **non, on le saute** (pas de double passage).
 - Les autres objets qui apparaissent d'un coup (courbes, textes, angles) ne changent pas.
+
+## Fait (2026-12-05)
+
+- **V139** : `hideUnderscoreLabel` (`dsl/interpreter.ts`) : point nommé `_…` créé nom masqué ; `etiquette=` explicite l'emporte, alias `_q = A` sans effet. Calque de fondu des points du lecteur (`ConstructionCanvas.svelte`) : respectait mal `labelHidden` (aussi pour `etiquette="aucune"`), corrigé.
+- **D27** : `choreographies/triangle_equilateral.ts`, voie `deux_arcs` : écartement AB, arc depuis A, arc depuis B, C au croisement (charnière, lettre C ou C′), [AB] sauté si un segment visible existe, [AC], [BC]. `cercle @euclide` reste une erreur.
+- **D28** : `buildImplicitTrace` (`executor.ts`) + `choreographies/polygon-sides.ts` : tout polygone créé seul (polygone, carre, triangle…) tracé côté par côté, segments d'appui en `hiddenSupport` ; ce qui est créé avec lui (marque d'angle droit d'un `carre`) attend la fin du dernier côté (mineur de la revue). Vecteur dans `DRAWABLE_TYPES`, pointe à l'arrivée.
+- **Revue** (Opus) : rien de bloquant. Laissé : `triangle_equilateral(point(0,0), point(4,0)) @euclide` (arguments écrits en ligne) retombe sans message sur l'apparition d'un coup, comme `mediatrice` déjà ; pas de cas réel.
+- **Doc** : `docs/systeme/geometrie/constructions.md` et `README.md`.

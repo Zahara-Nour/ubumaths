@@ -1311,6 +1311,19 @@ export class ConstructionExecutor {
 			polygonSides(fig, polygonId)
 		);
 		if (subSteps.length === 0) return null;
+		// Le reste de ce qui est créé avec le polygone (marque d'angle droit d'un
+		// `carre`…) attend, comme lui, la fin du dernier côté.
+		const extras = created
+			.filter((el) => el.id !== polygonId && !isPointElement(el))
+			.map((el) => el.id);
+		if (extras.length > 0) {
+			for (const id of extras) fig.hideElement(id);
+			const last = subSteps[subSteps.length - 1];
+			subSteps[subSteps.length - 1] = {
+				...last,
+				animateDrawableIds: [...last.animateDrawableIds, ...extras]
+			};
+		}
 		return {
 			subSteps,
 			produced: { principal: polygonId, charnieres: [], traces: [], hiddenSupport: segmentIds }

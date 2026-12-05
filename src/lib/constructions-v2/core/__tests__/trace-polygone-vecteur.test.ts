@@ -158,6 +158,24 @@ describe('D28 — polygone tracé côté par côté', () => {
 		const S = exec.figure.getPosition(idOf(exec, 'S'));
 		expect(S).toBeDefined();
 	});
+
+	it("carre(A, B) : la marque d'angle droit attend la fin du dernier côté", () => {
+		const exec = load(['A = point(0, 0)', 'B = point(4, 0)', 'q = carre(A, B)']);
+		exec.step();
+		exec.step();
+		const marks = () =>
+			exec.figure.getAllElements().filter((el) => el.type === 'angle' && el.visible !== false);
+		const total = exec.totalSteps;
+		// Premiers côtés : ni polygone ni marque
+		while (exec.currentStepIndex < total - 2) {
+			exec.step();
+			expect(marks()).toHaveLength(0);
+		}
+		exec.step(); // dernier côté : marque révélée avec le polygone, masquée par la toile pendant le tracé
+		const visibleMarks = marks();
+		expect(visibleMarks.length).toBeGreaterThan(0);
+		for (const m of visibleMarks) expect(exec.lastStepNewElementIds).toContain(m.id);
+	});
 });
 
 describe('D28 — vecteur tracé à la règle', () => {
