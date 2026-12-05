@@ -6,21 +6,25 @@ status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergé
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, C9a codée, revue et corrigée, pas encore poussée._
+_Mis à jour le 2026-12-05, après #3670 (C9a : mode et dernière réponse tenus par la mémoire)._
 
-- **État** : phase 0 de C9 validée (Q-C9-1 (a), Q-C9-2 (a), Q-C9-3 (b) : C9a puis C9b). **C9a**
-  (mode et dernière réponse tenus par la mémoire) commitée sur la branche : tests verts (serveur
-  Atelier, `pnpm math`, registre, calculatrice, mathAST), `check:incremental` 0, cliquet tenu,
-  revue Opus corrigée, vu à l'écran (Chrome ; #1333 = E100, connu). Section « PR C9a — fait ».
-- **Prochaine action** : relancer `pnpm test:client src/lib/components/atelier src/lib/atelier`
-  (lancé avant le `/clear`, résultat non lu) ; `docs:check-a-jour --depuis origin/main` ; push,
-  PR, `pnpm pr:merger <n>` ; puis phase C9b (retrait du sac et des commandes, gardes, doc versée).
-- **En attente de David** : rien. Lui dire : la calculatrice ne reprend plus la dernière
-  expression (`simplifier` tapé seul) — changé sans demande, voir « PR C9a — fait ».
-- **Pièges** : ⛔ `test:verifs` en `--project=ordi-chrome` seulement, jamais WebKit (bug
-  Playwright #43066, WindowServer) ; une commande tapée SEULE dans le champ est complétée par
-  Entrée (e2e) ; jamais de commande de la liste `ask`. V188 : K11b.
-- **Worktree / branche** : `ubumaths-wt-registre-reference-c9`, `refactor/registre-reference-c9`.
+- **État** : C9a mergée (#3670) : le mode exact / décimal et la dernière réponse sont tenus par la
+  mémoire des objets, donnés à la console seule (`consoleContextOf`), rendus par le registre
+  (`mode`, `lastAnswer`). Sans contexte, le sac d'avant sert encore.
+- **Prochaine action** : **C9b** (Q-C9-2 (a)) : retirer du registre le sac (sans contexte =
+  contexte vide), les sept commandes (`.def`, `.let`, `.undef`, `.unset`, `.clear`, `.inv`,
+  `.def'`), `:=`, `<-`, `.vars`, `.fns` du moteur et leurs tests ; ADR 0048 à jour ; gardes (plus de
+  champ du moteur qui survive à un appel, plus de `getState` / `getEvalState`) ; doc versée (fin de
+  l'étape C). Worktree `ubumaths-wt-registre-reference-c9b`.
+- **En attente de David** : rien. Dit : la calculatrice ne reprend plus la dernière expression
+  (`simplifier` tapé seul).
+- **Pièges** : ⛔ `test:verifs` en `--project=ordi-chrome` seulement, jamais WebKit (bug Playwright
+  #43066) ; une commande tapée SEULE dans le champ est complétée par Entrée (e2e) ; suites
+  navigateur : rejouer seuls les fichiers rouges si la charge est haute ; jamais de commande de la
+  liste `ask`. V188 : K11b. #1333 grapheur rouge = E100.
+- **Worktree / branche** : aucun.
+
+- **Bloc précédent (C9a codée)** : revue corrigée, pas encore poussée.
 
 - **Bloc précédent (phase 0 de C9 écrite)** : en attente des réponses de David.
 
