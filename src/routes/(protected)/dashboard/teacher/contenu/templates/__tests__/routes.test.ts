@@ -765,6 +765,11 @@ describe('Template Actions', () => {
 					data: { id: 'inst-1' },
 					error: null
 				});
+			// Rang le plus haut de la classe : le chapitre se range après (`nextChapterDisplayOrder`)
+			mockSupabase._mockChain.maybeSingle.mockResolvedValueOnce({
+				data: { display_order: 2 },
+				error: null
+			});
 
 			const formData = new FormData();
 			formData.append('classId', TEST_IDS.class);
@@ -783,6 +788,9 @@ describe('Template Actions', () => {
 
 			expect(result).toHaveProperty('success', true);
 			expect(result).toHaveProperty('chapterId', TEST_IDS.chapter);
+			expect(mockSupabase._mockChain.insert).toHaveBeenCalledWith(
+				expect.objectContaining({ display_order: 3 })
+			);
 		});
 
 		it('should reject instantiation into class not owned by teacher', async () => {

@@ -180,6 +180,7 @@ on:
       - 'src/routes/*/dashboard/teacher/contenu/worksheets/templates/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/programme/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/cours/*/*/*page.server.ts'
+      - 'src/routes/*/dashboard/teacher/cours/*/*page.server.ts'
       - 'src/routes/*/dashboard/teacher/contenu/templates/*/*page.server.ts'
       - 'src/routes/*/presques-evaluations/*page.server.ts'
       - 'src/routes/*/automaths/test/*page.server.ts'

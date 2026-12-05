@@ -172,8 +172,8 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
     (`readInBatches`). Une lecture en échec : le bloc le dit, la page reste.
 - **Bloc « Contrôles »** (`getStudentEvaluations`) : `getStudentAssignments` (celle de l'écran de l'élève)
   appelée avec le **client du prof** (RLS : ses contrôles, ses classes, les séances de ses élèves). Un
-  contrôle publié assigné deux fois (classe et nommément) : une ligne. Par ligne : titre, **meilleure note
-  sur 20** (Q36) ou statut (« Pas commencé », « En cours », « Rendu », « Non rendu, date limite passée »),
+  contrôle publié ou archivé assigné deux fois (classe et nommément) : une ligne. Par ligne : titre, **meilleure note
+  sur 20** (Q36) ou statut (« Pas commencé », « En cours », « Rendu », « Non rendu, date limite passée », ou « Non rendu, contrôle archivé » pour un archivé, D22),
   lien vers les résultats (`?depuis=suivi&eleve=<uuid>`, retour vers le suivi). Du plus récent au plus
   ancien (création du contrôle), **sans date affichée** ; ni contenu de série ni tentatives envoyés.
 - **Bloc « Régularité »** (`getStudentRegularity`) : la ligne de l'élève, **mêmes règles que la grille C**

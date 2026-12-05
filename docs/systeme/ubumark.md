@@ -235,8 +235,14 @@ compilation) : `generators/__tests__/coupures-colonnes.test.ts`. Le texte d'aute
 contenu `[…]`, un intervalle écrit en texte (`]2 ; 3[`) le fermait trop tôt et le PDF ne compilait
 plus (déjà vrai avant, selon la place du crochet). `escapeTypst` échappe aussi la barre qui ouvre un `//` ou un `/*` :
 Typst y lisait un commentaire et la fin de la ligne disparaissait du PDF (L85). Titre de section,
-sa consigne et consigne d'exercice d'une fiche passent par `escapeTypstBrackets` (T23) : test
-`src/lib/worksheets/document/__tests__/texte-du-prof-typst.test.ts`, qui compile pour de vrai.
+sa consigne et consigne d'exercice d'une fiche passent par `escapeTypstBrackets` (T23), comme la
+consigne d'une affectation et le texte des cellules de tableau, donc du titre d'exercice (L140) :
+test `src/lib/worksheets/document/__tests__/texte-du-prof-typst.test.ts`, qui compile pour de vrai.
+**Dièse en formule** (T38) : en maths Typst, `#` ouvre du code ; `convertLatexToTypstMath` rend
+chaque `#` et `\#` de l'auteur en `\#` (`protectAuthorHashes`, antislashs lus par paires : le `#`
+de `\\#` aussi), sauf la couleur hexadécimale de `\textcolor{#FF5722}{…}`. La couleur d'un
+`\textcolor` n'est recopiée que si elle est hexadécimale ou un nom (`red`, `blue.darken`) ;
+sinon le contenu reste noir.
 
 **Titre d'exercice jamais seul en bas de page** (chantier coupures-pdf, PR 2, 2026-11-09). Le titre
 (`sticky`) ne suit le début de l'énoncé parti sur la page suivante que si le **premier morceau** du

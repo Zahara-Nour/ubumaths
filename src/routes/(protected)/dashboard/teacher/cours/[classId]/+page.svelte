@@ -8,12 +8,14 @@
 	 * - Create new chapters
 	 * - Create from template
 	 * - Edit/delete existing chapters
-	 * - Reorder chapters via drag and drop
+	 * - Reorder chapters via drag and drop (appui long au doigt)
 	 * - Toggle visibility
 	 */
 
-	import { enhance } from '$app/forms';
-	import { refreshAll } from '$app/navigation';
+	import { deserialize, enhance } from '$app/forms';
+	import { dndzone, TRIGGERS, type DndEvent } from 'svelte-dnd-action';
+	import { flip } from 'svelte/animate';
+	import { invalidateAll, refreshAll } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import BackLink from '#lib/components/navigation/BackLink.svelte';
@@ -54,7 +56,26 @@
 		form: ActionData;
 	}
 
+	type ChapterItem = PageData['chapters'][number];
+
+	/** Durée de l'animation des cartes qui se décalent pendant le glisser. */
+	const FLIP_MS = 200;
+	/**
+	 * Appui long avant de saisir une carte au doigt : sans lui, faire défiler la
+	 * liste sur iPhone attrapait le chapitre sous le doigt.
+	 */
+	const TOUCH_DELAY_MS = 300;
+
 	let { data, form }: Props = $props();
+
+	/**
+	 * La liste affichée : celle du serveur, réécrite pendant le glisser, puis
+	 * remplacée à chaque nouveau chargement (`$derived` réassignable).
+	 */
+	let chaptersLocal = $derived<ChapterItem[]>(data.chapters);
+	/** L'ordre d'avant le glisser, rétabli si l'enregistrement échoue. */
+	let orderBeforeDrag: ChapterItem[] | null = null;
+	let isReordering = $state(false);
 
 	// Dialog states
 	let showCreateDialog = $state(false);
@@ -160,6 +181,57 @@
 		showEditDialog = true;
 	}
 
+	// ===== Glisser-déposer des chapitres =====
+
+	function chaptersConsider(event: CustomEvent<DndEvent<ChapterItem>>) {
+		if (event.detail.info.trigger === TRIGGERS.DRAG_STARTED) {
+			orderBeforeDrag = chaptersLocal;
+		}
+		chaptersLocal = event.detail.items;
+	}
+
+	async function chaptersFinalize(event: CustomEvent<DndEvent<ChapterItem>>) {
+		const before = orderBeforeDrag ?? chaptersLocal;
+		orderBeforeDrag = null;
+		chaptersLocal = event.detail.items;
+
+		const ids = chaptersLocal.map((c) => c.id);
+		if (ids.join() === before.map((c) => c.id).join()) return;
+
+		isReordering = true;
+		const error = await saveOrder(ids);
+		isReordering = false;
+
+		if (error) {
+			chaptersLocal = before;
+			toaster.error(error);
+		}
+		// Relire la base dans les deux cas : un échec au milieu a pu laisser un
+		// ordre à moitié écrit, et un autre onglet a pu changer la liste.
+		await invalidateAll();
+	}
+
+	/** Enregistre l'ordre ; rend le message d'erreur à afficher, ou `null`. */
+	async function saveOrder(ids: string[]): Promise<string | null> {
+		const body = new FormData();
+		body.set('order', JSON.stringify(ids));
+		try {
+			const response = await fetch('?/reorder', {
+				method: 'POST',
+				body,
+				headers: { 'x-sveltekit-action': 'true' }
+			});
+			const result = deserialize(await response.text());
+			if (result.type === 'success') return null;
+			if (result.type === 'failure' && typeof result.data?.error === 'string') {
+				return result.data.error;
+			}
+		} catch {
+			// Réseau coupé : même message que le refus inattendu ci-dessous.
+		}
+		return 'Impossible d’enregistrer l’ordre des chapitres';
+	}
+
 	// Open delete dialog
 	function openDeleteDialog(chapter: (typeof data.chapters)[0]) {
 		selectedChapter = chapter;
@@ -235,111 +307,126 @@
 		</Card.Root>
 	{:else}
 		<!-- Chapters list -->
-		<div class="space-y-4">
-			{#each data.chapters as chapter, index (chapter.id)}
-				<Card.Root class="group relative transition-shadow hover:shadow-md">
-					<Card.Content class="flex items-center gap-4 p-4">
-						<!-- Drag handle (for future drag&drop) -->
-						<div class="cursor-grab text-muted-foreground/40">
-							<GripVertical class="h-5 w-5" />
-						</div>
+		<div
+			class="space-y-4"
+			aria-label="Chapitres, à réordonner par glisser-déposer"
+			use:dndzone={{
+				items: chaptersLocal,
+				type: 'class-chapter',
+				flipDurationMs: FLIP_MS,
+				dragDisabled: isReordering,
+				delayTouchStart: TOUCH_DELAY_MS,
+				dropTargetStyle: { outline: '2px dashed var(--color-ring)', outlineOffset: '4px' }
+			}}
+			onconsider={chaptersConsider}
+			onfinalize={chaptersFinalize}
+		>
+			{#each chaptersLocal as chapter, index (chapter.id)}
+				<div animate:flip={{ duration: FLIP_MS }}>
+					<Card.Root class="group relative transition-shadow hover:shadow-md">
+						<Card.Content class="flex items-center gap-4 p-4">
+							<!-- Poignée : toute la carte se glisse, elle le signale -->
+							<div class="cursor-grab text-muted-foreground" title="Glisser pour réordonner">
+								<GripVertical class="h-5 w-5" />
+							</div>
 
-						<!-- Order number -->
-						<div
-							class="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-medium"
-						>
-							{index + 1}
-						</div>
+							<!-- Order number -->
+							<div
+								class="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-medium"
+							>
+								{index + 1}
+							</div>
 
-						<!-- Chapter info -->
-						<div class="min-w-0 flex-1">
-							<div class="flex items-center gap-2">
-								<h3 class="truncate font-medium">{chapter.title}</h3>
-								{#if !chapter.isVisible}
-									<Badge variant="secondary" class="flex items-center gap-1">
-										<EyeOff class="h-3 w-3" />
-										Invisible des élèves
-									</Badge>
+							<!-- Chapter info -->
+							<div class="min-w-0 flex-1">
+								<div class="flex items-center gap-2">
+									<h3 class="truncate font-medium">{chapter.title}</h3>
+									{#if !chapter.isVisible}
+										<Badge variant="secondary" class="flex items-center gap-1">
+											<EyeOff class="h-3 w-3" />
+											Invisible des élèves
+										</Badge>
+									{/if}
+								</div>
+								{#if chapter.description}
+									<p class="mt-1 truncate text-sm text-muted-foreground">
+										{chapter.description}
+									</p>
 								{/if}
+								<div class="mt-2 flex gap-4 text-xs text-muted-foreground">
+									<span>{chapter.documentCount} doc{chapter.documentCount !== 1 ? 's' : ''}</span>
+									<span
+										>{chapter.checklistItemCount} objectif{chapter.checklistItemCount !== 1
+											? 's'
+											: ''}</span
+									>
+									<span
+										>{chapter.exerciseCount}
+										{lore.learning.exercise}{chapter.exerciseCount !== 1 ? 's' : ''}</span
+									>
+								</div>
 							</div>
-							{#if chapter.description}
-								<p class="mt-1 truncate text-sm text-muted-foreground">
-									{chapter.description}
-								</p>
-							{/if}
-							<div class="mt-2 flex gap-4 text-xs text-muted-foreground">
-								<span>{chapter.documentCount} doc{chapter.documentCount !== 1 ? 's' : ''}</span>
-								<span
-									>{chapter.checklistItemCount} objectif{chapter.checklistItemCount !== 1
-										? 's'
-										: ''}</span
-								>
-								<span
-									>{chapter.exerciseCount}
-									{lore.learning.exercise}{chapter.exerciseCount !== 1 ? 's' : ''}</span
-								>
-							</div>
-						</div>
 
-						<!-- Actions -->
-						<div
-							class="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100"
-						>
-							<!-- Toggle visibility -->
-							<form method="POST" action="?/toggleVisibility" use:enhance>
-								<input type="hidden" name="chapterId" value={chapter.id} />
-								<input type="hidden" name="isVisible" value={!chapter.isVisible} />
+							<!-- Actions -->
+							<div
+								class="flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100"
+							>
+								<!-- Toggle visibility -->
+								<form method="POST" action="?/toggleVisibility" use:enhance>
+									<input type="hidden" name="chapterId" value={chapter.id} />
+									<input type="hidden" name="isVisible" value={!chapter.isVisible} />
+									<Button
+										type="submit"
+										variant="ghost"
+										size="icon-sm"
+										title={chapter.isVisible
+											? 'Rendre invisible des élèves'
+											: 'Rendre visible des élèves'}
+										aria-label={chapter.isVisible
+											? `Rendre ${chapter.title} invisible des élèves`
+											: `Rendre ${chapter.title} visible des élèves`}
+									>
+										{#if chapter.isVisible}
+											<Eye class="h-4 w-4" />
+										{:else}
+											<EyeOff class="h-4 w-4" />
+										{/if}
+									</Button>
+								</form>
+
+								<!-- Edit -->
 								<Button
-									type="submit"
 									variant="ghost"
 									size="icon-sm"
-									title={chapter.isVisible
-										? 'Rendre invisible des élèves'
-										: 'Rendre visible des élèves'}
-									aria-label={chapter.isVisible
-										? `Rendre ${chapter.title} invisible des élèves`
-										: `Rendre ${chapter.title} visible des élèves`}
+									onclick={() => openEditDialog(chapter)}
+									title="Modifier"
 								>
-									{#if chapter.isVisible}
-										<Eye class="h-4 w-4" />
-									{:else}
-										<EyeOff class="h-4 w-4" />
-									{/if}
+									<Pencil class="h-4 w-4" />
 								</Button>
-							</form>
 
-							<!-- Edit -->
-							<Button
-								variant="ghost"
-								size="icon-sm"
-								onclick={() => openEditDialog(chapter)}
-								title="Modifier"
-							>
-								<Pencil class="h-4 w-4" />
-							</Button>
+								<!-- Delete -->
+								<Button
+									variant="ghost"
+									size="icon-sm"
+									onclick={() => openDeleteDialog(chapter)}
+									title="Supprimer"
+									class="text-destructive hover:text-destructive"
+								>
+									<Trash2 class="h-4 w-4" />
+								</Button>
 
-							<!-- Delete -->
-							<Button
-								variant="ghost"
-								size="icon-sm"
-								onclick={() => openDeleteDialog(chapter)}
-								title="Supprimer"
-								class="text-destructive hover:text-destructive"
-							>
-								<Trash2 class="h-4 w-4" />
-							</Button>
-
-							<!-- Open detail -->
-							<Button
-								href="/dashboard/teacher/cours/{data.classData.id}/{chapter.id}"
-								variant="outline"
-								size="sm"
-							>
-								Gerer le contenu
-							</Button>
-						</div>
-					</Card.Content>
-				</Card.Root>
+								<!-- Open detail -->
+								<Button
+									href="/dashboard/teacher/cours/{data.classData.id}/{chapter.id}"
+									variant="outline"
+									size="sm"
+								>
+									Gerer le contenu
+								</Button>
+							</div>
+						</Card.Content>
+					</Card.Root>
+				</div>
 			{/each}
 		</div>
 	{/if}

@@ -128,6 +128,20 @@ export interface AssignmentWithDetails extends DbEvaluationAssignment {
 	status: StudentEvaluationStatus;
 }
 
+/** Un élève qu'on peut nommer sur un contrôle, rangé sous l'une de ses classes */
+export interface AssignableStudent {
+	id: string;
+	firstname: string;
+	lastname: string | null;
+}
+
+/** Une classe du prof et ses membres ACTIFS (page « Assigner », D23) */
+export interface AssignableClass {
+	id: string;
+	name: string;
+	students: AssignableStudent[];
+}
+
 /** Une ligne du tableau de résultats du professeur */
 export interface EvaluationResult {
 	assignment_id: string;

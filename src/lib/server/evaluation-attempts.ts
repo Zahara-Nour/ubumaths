@@ -433,6 +433,11 @@ async function resolveAssignmentAccess(
 		}
 		throw new EvaluationError(404, 'Contrôle introuvable');
 	}
+	// Archivé (D22) : l'élève le relit (copie, note) mais ne compose plus, même
+	// une tentative ouverte avant l'archivage
+	if (evaluation.status === 'archived') {
+		throw new EvaluationError(403, 'Ce contrôle est archivé');
+	}
 	if (evaluation.status !== 'published') throw new EvaluationError(404, 'Contrôle introuvable');
 
 	const open = await findOpenAttempt(userClient, evaluation.id, userId);
@@ -748,10 +753,31 @@ function withSubmittedCopyDetails(
 }
 
 /**
+ * Le contrôle d'une copie à envoyer est-il toujours publié ? Archivé (D22) :
+ * une copie ouverte avant l'archivage ne s'envoie plus, comme elle ne se reprend
+ * plus. Lu sous RLS, comme tous les droits : l'élève destinataire lit le
+ * contrôle archivé (migration 20261205072436) ; invisible → 404.
+ */
+async function assertStillPublished(userClient: Db, evaluationId: string): Promise<void> {
+	const { data, error } = await userClient
+		.from('evaluations')
+		.select('status')
+		.eq('id', evaluationId)
+		.maybeSingle();
+	if (error) {
+		logger.error('[evaluation-attempts] Statut du contrôle illisible :', error);
+		throw new EvaluationError(500, 'Impossible de relire la tentative, réessayer dans un instant');
+	}
+	if (data?.status === 'archived') throw new EvaluationError(403, 'Ce contrôle est archivé');
+	if (data?.status !== 'published') throw new EvaluationError(404, 'Tentative introuvable');
+}
+
+/**
  * Envoyer une tentative : corriger, noter, enregistrer.
  *
  * @throws EvaluationError 404 (séance inconnue, d'un autre, pas une évaluation),
- *   409 (déjà terminée ; rien n'est écrit), 500 (panne)
+ *   403 (contrôle archivé depuis l'ouverture ; rien n'est écrit), 409 (déjà
+ *   terminée ; rien n'est écrit), 500 (panne)
  */
 export async function submitEvaluationAttempt(
 	actors: AttemptActors,
@@ -779,6 +805,7 @@ export async function submitEvaluationAttempt(
 	if (session.completed_at) {
 		throw new AttemptAlreadySubmittedError(await readSubmittedCopy(actors, attemptId));
 	}
+	await assertStillPublished(userClient, session.evaluation_id);
 
 	const questions = await regenerateAttempt(service, attemptId);
 	const totalQuestions = questions.length;
