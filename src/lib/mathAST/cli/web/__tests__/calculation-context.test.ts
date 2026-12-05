@@ -91,14 +91,18 @@ describe('le registre ne retient rien (C1-N3)', () => {
 	});
 });
 
-describe('ce qui reste au registre jusqu’à C9', () => {
-	it('le mode exact / décimal tient d’un appel à l’autre (C1-N4)', () => {
+describe('le mode exact / décimal vient du contexte (PR C9a)', () => {
+	it('le registre le dit, l’appelant le range, l’appel suivant le lit dans le contexte', () => {
 		const engine = new WebReplEngine();
-		engine.execute('.decimal', context());
-		expect(engine.getState().mode).toBe('decimal');
-		expect(engine.execute('1/3', context()).output.startsWith('≈')).toBe(true);
+		expect(engine.execute('.decimal', context()).mode).toBe('decimal');
+		expect(engine.execute('1/3', context()).output.startsWith('≈')).toBe(false);
+		expect(engine.execute('1/3', { ...context(), mode: 'decimal' }).output.startsWith('≈')).toBe(
+			true
+		);
 	});
+});
 
+describe('ce qui reste au registre jusqu’à C9b', () => {
 	it('sans contexte, le sac d’avant sert encore', () => {
 		const engine = new WebReplEngine();
 		engine.execute('a := 2');

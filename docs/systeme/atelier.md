@@ -262,6 +262,10 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   **Le prêt du rangement est facultatif** : `new ObjectMemory()` a son propre tableau
   (`plainStore()`), `new ObjectMemory({ store, owner })` reçoit celui de l'outil. Descendus dans
   la mémoire : l'unité d'angle (`angleUnit`, `setAngleUnit` — un réglage de calcul, ADR 0048),
+  le mode exact / décimal (`calcMode`, `setCalcMode`, rangé comme l'unité d'angle ; PR C9a de
+  `registre-reference`), la dernière réponse de la console (`lastAnswer`, `setLastAnswer` : ce que
+  reprennent `.arbre` seul et `.convertir` ; ni rangée, ni enregistrée, ni annulée — seule une
+  ligne de la console la change : la session d'une carte ou d'un essai est `quiet`, `calcul.ts`),
   `reciprocalOutcome`, `setReciprocalOn` (l'intervalle tapé de la carte `f⁻¹`) et `sweep`
   (`.relever`). Tests : `__tests__/sans-atelier.test.ts` (une mémoire seule juge des objets qui se
   citent, une réciproque, une mesure d'angle).
@@ -486,7 +490,7 @@ angle (choix prudent) ; le champ de la carte montre `\operatorname{aire}` (`meas
 par un sin, cos, tan devient un nombre de radians (`angle-radians.ts`, dont la réduction sur l'arbre,
 `radiansInTrigonometry`, vit dans `mathAST/cli/core/angle-radians.ts`) : le moteur n'évalue pas le
 cosinus d'une grandeur dans une fonction (`g(x) = cos(R)·x`, R = 90°). La carte recopie le mode
-de la console (`Atelier.calcMode`, posé par le pupitre après chaque saisie). Revue (2026-10-18) : une mesure se cite aussi
+de la console, tenu par la mémoire (`memory.calcMode`, donné par le contexte de calcul ; PR C9a — avant, posé par le pupitre après chaque saisie). Revue (2026-10-18) : une mesure se cite aussi
 dans les nombres d'une construction (`cercle(A ; AM)`) et dans des coordonnées (`G = (aire(B, C, D) ;
 0)`, `engine.substitutedTextOf` → `Atelier.measuredTextOf`) ; `A = (AM ; 0)` est refusé (circulaire) ;
 renommer un point réécrit les `AM` (`renamePairs`, texte et LaTeX) ; seul un polygone CROISÉ (deux
@@ -1695,10 +1699,9 @@ Chemin d'une commande dans `runCommand` (`calcul.ts`), dans cet ordre :
 3. `.aide`, `.mode`, `.exact`, `.décimal`, `.valeurs`, `.fonctions` : traités par l'atelier, en
    français (`.valeurs` et `.fonctions` listent les CARTES du panneau, `src/lib/atelier/listing.ts`,
    pas l'état du moteur) ; `.exporter` suivi d'autre chose : refus ; `.latex` et
-   `.texte` sans expression : refus (garde née de la bascule du mode de saisie de `/cas`, qui
-   faisait lire de travers tous les calculs suivants ; la bascule est retirée du moteur depuis le
-   2026-10-13, et sans expression la commande du registre reprendrait la dernière expression du
-   moteur) ;
+   `.texte` sans expression, `.équivalent` à un seul membre : refusés par le registre lui-même
+   depuis la PR C9a (mêmes phrases dans `pnpm math`) ; `.mode`, `.exact`, `.décimal` : lus et dits
+   par le registre, le mode rangé par la mémoire ;
 4. commandes de données (table `SIMULATIONS`) : lisent des **noms de listes**, avant toute
    substitution ;
 5. sinon : virgule décimale, `π`, `f'(x)` puis noms d'objets remplacés par leurs expressions ;
@@ -3101,7 +3104,7 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - calculs, commandes du registre — `WebReplEngine` (`src/lib/mathAST/cli/web/web-repl-engine.ts`)
 - écrire une grandeur (`5 km`) — `readNaturalQuantities` (`src/lib/atelier/natural-quantities.ts`) : « un nombre, une espace, une unité », puis tout terme de nombres (`10^3 m`, `2π m` ; une lettre reste de l'algèbre), calculs et valeurs seulement ; une durée composée reste juxtaposée (`2[h] 30[min]`, refusée collée à `*` ou `/`), [grandeurs.md](grandeurs.md)
 - grandeur dans le champ d'une carte — `definitionFromField` / `fieldLatexOf` (`src/lib/atelier/mathfield.ts`) : la même lecture sur le LaTeX de MathLive (`2\,h\,30\,\min`) ; une durée composée est rangée juxtaposée (`2\unit{h}30\unit{min}`, lue en bloc par le parseur) et revient `2 h 30 min` (l'ancien rangement `(2[h]+30[min])` aussi ; dans un calcul : `(1 h + 30 min) × 2`, relu aussi, le × gardé) ; virgule de l'élève (`2{,}5`, valeurs et fonctions) ; une unité montrée par le champ reste une unité (`10^3 m`) ; une fraction de chiffres suivie d'une unité aussi, dans la forme compacte de MathLive (`\frac12\,m`, 2026-10-26)
-- conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`calcul.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`) : une ligne refusée ne change pas la dernière grandeur de l'élève ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
+- conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`calcul.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`), dans une session `quiet` : une ligne refusée ne change pas la dernière grandeur de l'élève (tenue par la mémoire, PR C9a) ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
 - calcul avec des grandeurs, `.convertir` — `computeQuantity` / `convertQuantity` (`src/lib/mathAST/cli/quantities.ts`) : `tidy`, unité écrite d'abord — comme `{{eval}}` ; contrat : [grandeurs.md](grandeurs.md)
 - `.simplifier` — `generatePedagogicalSimplifySteps`, intention `auto` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)
 - `.factoriser` — même pipeline, intention `factoriser`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit

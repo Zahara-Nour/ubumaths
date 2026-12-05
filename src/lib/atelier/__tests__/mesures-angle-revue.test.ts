@@ -227,7 +227,7 @@ describe('revue : la carte suit le mode décimal de la console', () => {
 		const s = plane();
 		runInput(s, 'M = AC/3');
 		runInput(s, '.décimal');
-		s.atelier.setCalcMode('decimal');
+		s.atelier.memory.setCalcMode('decimal');
 		const console = answer(runInput(s, 'M'));
 		expect(console).toBe('≈ 1,6667');
 		expect(valueAnswerOf(s.atelier, 'M')?.text).toBe(console);

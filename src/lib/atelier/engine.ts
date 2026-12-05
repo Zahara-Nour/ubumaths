@@ -236,6 +236,31 @@ export function calculationContextOf(memory: ObjectMemory): CalculationContext {
 	return context;
 }
 
+/** Le contexte de la console, par contexte des objets : refait quand les objets changent. */
+const consoleContexts = new WeakMap<CalculationContext, CalculationContext>();
+
+/**
+ * Le contexte de calcul d'une LIGNE DE LA CONSOLE (PR C9a) : celui des objets, plus
+ * le mode exact / décimal et la dernière réponse, lus dans la mémoire à chaque
+ * lecture — ils bougent à chaque ligne, les objets non. La grille et le tableau de
+ * valeurs prennent `calculationContextOf`, sans eux : une case `=1/3` reste exacte
+ * en mode décimal, et ne dépend pas de l'heure où elle a été tapée (revue de C9a).
+ */
+export function consoleContextOf(memory: ObjectMemory): CalculationContext {
+	const context = calculationContextOf(memory);
+	const known = consoleContexts.get(context);
+	if (known !== undefined) return known;
+	const live: CalculationContext = Object.defineProperties(
+		{ ...context },
+		{
+			mode: { get: () => memory.calcMode, enumerable: true },
+			previous: { get: () => memory.lastAnswer, enumerable: true }
+		}
+	);
+	consoleContexts.set(context, live);
+	return live;
+}
+
 /**
  * Les réciproques, pour le contexte (PR C6b) : calculées par la mémoire quand
  * une ligne les cite, pas avant (`computeReciprocal` étudie les variations et

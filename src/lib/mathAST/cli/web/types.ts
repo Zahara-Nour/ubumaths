@@ -6,6 +6,8 @@
 
 import type { DefinitionLine, FirstTerm } from '../core/definition-line';
 import type { MathNode } from '../../types';
+import type { EvalMode } from '../core/eval-state';
+import type { LastAnswer } from '../core/calculation-context';
 import type { RenderedStep } from '../../common/step-renderer-base';
 import type { UnderCondition } from '../../pedagogical-simplify/under-condition';
 import type { StatChartScene } from '../../../ubumark/utils/stat-chart-scene';
@@ -414,6 +416,18 @@ export interface ReplExecutionResult {
 	 * écriture (`2 h 30 min` juxtaposées) : c'est elle que « Garder » range.
 	 */
 	readonly quantityAst?: MathNode;
+
+	/**
+	 * Le mode que règle cette ligne (`.mode décimal`, `.exact`), avec un contexte de
+	 * calcul : l'appelant le range dans sa mémoire (PR C9a). Le registre ne le garde pas.
+	 */
+	readonly mode?: EvalMode;
+
+	/**
+	 * La dernière réponse après cette ligne, quand elle a changé, avec un contexte de
+	 * calcul : la console de l'appelant la range dans sa mémoire (PR C9a).
+	 */
+	readonly lastAnswer?: LastAnswer;
 }
 
 // =============================================================================

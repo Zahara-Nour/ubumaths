@@ -11,7 +11,7 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '../atelier.svelte';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcSession } from '../calcul';
-import { calculationContextOf } from '../engine';
+import { calculationContextOf, consoleContextOf } from '../engine';
 import { resolveCommand } from '../commands';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 
@@ -196,10 +196,13 @@ describe('ce qui n’a pas de valeur est refusé (C8-E1)', () => {
 
 	it('lire une série ne change pas la dernière expression', () => {
 		const made = session();
-		const context = () => calculationContextOf(made.atelier.memory);
-		expect(made.engine.executeTyped('3[km]', context()).success).toBe(true);
-		made.engine.executeTyped('.stats a ; 3', context());
+		const context = () => consoleContextOf(made.atelier.memory);
+		const quantity = made.engine.executeTyped('3[km]', context());
+		expect(quantity.lastAnswer?.quantity).toBeDefined();
+		// La dernière réponse est rangée par la mémoire (PR C9a)
+		if (quantity.lastAnswer !== undefined) made.atelier.memory.setLastAnswer(quantity.lastAnswer);
 
+		expect(made.engine.executeTyped('.stats a ; 3', context()).lastAnswer).toBeUndefined();
 		expect(made.engine.executeTyped('.convert m', context()).success).toBe(true);
 	});
 });

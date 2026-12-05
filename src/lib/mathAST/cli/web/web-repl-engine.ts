@@ -195,6 +195,14 @@ import {
 	unknownTabulationMessage
 } from '../core/tabulation';
 import type { KnownKind } from '../core/definition-line';
+import type { LastAnswer } from '../core/calculation-context';
+import {
+	MODE_COMMANDS,
+	MODE_MESSAGES,
+	MODE_USAGE,
+	currentModeMessage,
+	requestedMode
+} from '../core/calculation-mode';
 import {
 	conditionsLeft,
 	hypothesisVerdict,
@@ -345,6 +353,21 @@ function withExpressionAnswer(result: ReplExecutionResult): ReplExecutionResult 
 
 /** Une comparaison que le calcul ne tranche pas : refus destiné à l'élève (décision C du lot 2) */
 export const RELATION_UNDECIDABLE = 'RELATION_UNDECIDABLE' satisfies ErrorCode;
+
+/**
+ * Le refus d'une commande d'écriture sans expression, ou de `.équivalent` à un seul
+ * membre (PR C9a : les phrases de l'Atelier) ; `null` sinon.
+ */
+function unreadCommandRefusal(command: string, args: string): string | null {
+	if ((command === 'latex' || command === 'custom') && args === '') {
+		const french = command === 'custom' ? 'texte' : 'latex';
+		return `Écris l'expression après la commande : « .${french} x^2/2 ».`;
+	}
+	if (command === 'equiv' && args !== '' && !/===|"|\bet\b/.test(args)) {
+		return 'Écris « et » entre les deux expressions : .équivalent (x+1)^2 et x^2+2x+1';
+	}
+	return null;
+}
 
 /** Un refus en français, dit tel quel. */
 function refusedResult(message: string): ReplExecutionResult {
@@ -593,7 +616,9 @@ export class WebReplEngine {
 			this.argumentRead = options?.argumentRead === true;
 			try {
 				const result = withFrenchErrors(this.executeUnderHypotheses(input));
-				return this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+				const marked: ReplExecutionResult =
+					this.contextCalls && result.success ? { ...result, contextCalls: true } : result;
+				return this.withAnswerState(marked, context);
 			} finally {
 				this.argumentRead = outer;
 			}
@@ -606,13 +631,22 @@ export class WebReplEngine {
 	 * du sac — et ce que la ligne écrirait (`b := 5`, `.def g(x) = …`) part avec elle.
 	 * Le contexte donné n'est pas modifié.
 	 *
-	 * ⚠️ Restent au registre jusqu'à la PR C9 : le mode exact / décimal, la dernière
-	 * expression et la dernière grandeur (`.convert`).
+	 * Le mode et la dernière réponse (dernière expression, dernière grandeur) sont
+	 * ceux du contexte (PR C9a) : posés au début, rendus par `withAnswerState`,
+	 * remis ensuite à ceux du sac.
 	 */
 	private withContext<T>(context: CalculationContext, run: () => T): T {
 		const own = this.evalState;
 		const ownAngleUnit = this.angleUnit;
 		const ownFullPrecision = this.fullPrecision;
+		const ownAnswer = {
+			lastAst: this.lastAst,
+			lastQuantity: this.lastQuantity,
+			lastWritten: this.lastWritten
+		};
+		this.lastAst = context.previous?.expression;
+		this.lastQuantity = context.previous?.quantity ?? null;
+		this.lastWritten = context.previous?.written;
 		this.angleUnit = context.angleUnit ?? 'rad';
 		this.fullPrecision = context.fullPrecision === true;
 		const outer = this.context;
@@ -626,7 +660,7 @@ export class WebReplEngine {
 				...Object.keys(context.functions),
 				...Object.keys(context.pending?.functions ?? {})
 			]),
-			mode: own.mode,
+			mode: context.mode ?? 'exact',
 			// Les récurrences de l'appelant, et le premier rang de ses suites (PR C5)
 			recurrences: new Map(context.recurrences),
 			...(context.firstRanks !== undefined && { firstRanks: context.firstRanks }),
@@ -636,12 +670,52 @@ export class WebReplEngine {
 		try {
 			return run();
 		} finally {
-			own.mode = this.evalState.mode;
 			this.evalState = own;
+			Object.assign(this, ownAnswer);
 			this.angleUnit = ownAngleUnit;
 			this.fullPrecision = ownFullPrecision;
 			this.context = outer;
 		}
+	}
+
+	/**
+	 * Ce que la ligne a changé, pour l'appelant qui le range (PR C9a) : le mode
+	 * réglé (`.mode décimal`), la dernière réponse quand elle n'est plus celle
+	 * du contexte. Appelé dans `withContext`, avant que le sac revienne.
+	 */
+	private withAnswerState(
+		result: ReplExecutionResult,
+		context: CalculationContext
+	): ReplExecutionResult {
+		const previous = context.previous;
+		const answerChanged =
+			this.lastAst !== previous?.expression ||
+			this.lastQuantity !== (previous?.quantity ?? null) ||
+			this.lastWritten !== previous?.written;
+		const modeChanged = this.evalState.mode !== (context.mode ?? 'exact');
+		if (!answerChanged && !modeChanged) return result;
+		const lastAnswer: LastAnswer = {
+			...(this.lastAst !== undefined && { expression: this.lastAst }),
+			...(this.lastQuantity !== null && { quantity: this.lastQuantity }),
+			...(this.lastWritten !== undefined && { written: this.lastWritten })
+		};
+		return {
+			...result,
+			...(modeChanged && { mode: this.evalState.mode }),
+			...(answerChanged && { lastAnswer })
+		};
+	}
+
+	/**
+	 * `.mode`, `.exact`, `.decimal` avec un contexte (PR C9a) : le mode demandé, posé
+	 * le temps de la ligne — `withAnswerState` le rend à l'appelant, qui le range.
+	 */
+	private executeModeCommand(cmdName: string, args: string): ReplExecutionResult {
+		const wanted = requestedMode(cmdName, args);
+		if (wanted === null) return refusedResult(MODE_USAGE);
+		if (wanted === '') return { success: true, output: currentModeMessage(this.evalState.mode) };
+		this.evalState.mode = wanted;
+		return { success: true, output: MODE_MESSAGES[wanted] };
 	}
 
 	/**
@@ -969,6 +1043,11 @@ export class WebReplEngine {
 		const cmdName = parts[0].toLowerCase();
 		const args = parts.slice(1).join(' ').trim();
 
+		// Le mode, réglage du contexte : le registre le lit et le dit (PR C9a)
+		if (this.context !== null && MODE_COMMANDS.has(cmdName)) {
+			return this.executeModeCommand(cmdName, args);
+		}
+
 		// Evaluation mode shortcuts: .exact and .decimal
 		if (cmdName === 'exact') {
 			this.evalState.mode = 'exact';
@@ -1032,6 +1111,13 @@ export class WebReplEngine {
 					message: `Unknown command: ${cmdName}`
 				}
 			};
+		}
+
+		// Ce que l'Atelier refuse, dit ici pour tous (PR C9a, C9-N5) : `.latex` et `.texte`
+		// sans expression n'ont rien à écrire ; `.équivalent` compare DEUX expressions
+		if (this.context !== null) {
+			const refusal = unreadCommandRefusal(command.name, args);
+			if (refusal !== null) return refusedResult(refusal);
 		}
 
 		// `.eval u en n=3` d'une récurrence : son terme, `u(3)` (Q-C5-2)

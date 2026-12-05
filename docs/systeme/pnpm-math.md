@@ -98,7 +98,10 @@ argument est une ligne à rejouer.
 - **Rien à côté de la mémoire** : les lignes qui écriraient un sac sont refusées avec ce qu'il
   faut taper à la place — `.def`, `.def'`, `.let`, `.inv` (écrire `f(x) = …`, `a = 2`),
   `.undef`, `.unset`, `.clear` (`.supprimer f`), `.fns`, `.vars` (`.objets`), `a := 2`, `b <- 5`.
-  Ce qu'une autre ligne écrirait part avec elle ; le mode exact / décimal, lui, reste (jusqu'à C9).
+  Ce qu'une autre ligne écrirait part avec elle. Le mode exact / décimal et la dernière réponse
+  (`.arbre` tapé seul, `.convertir m`) sont tenus par la mémoire de la session (registre-reference,
+  PR C9a) : le registre les rend (`mode`, `lastAnswer`), la session les range ; `.mode décimal`
+  répond les phrases de l'Atelier, `.latex` et `.texte` nus sont refusés comme dans l'Atelier.
 - **Refusés aussi d'une phrase** : courbe (`d : y = 3x-2` ; `6 : 3` reste la division), fonction
   de plusieurs variables (`f(x,y) = …` → « Les fonctions de plusieurs variables ne sont pas
   encore lues ici. », la phrase du registre), grandeur (`d = 5 km`), dérivée définie à la main
