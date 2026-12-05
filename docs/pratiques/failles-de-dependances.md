@@ -56,6 +56,14 @@ Du plus sûr au moins sûr, prendre le premier qui marche :
 Un cas exploitable touche la prod : **prévenir David** (`pnpm prevenir question "…"`) avant d'agir,
 avec la réponse du tri.
 
+## Automatique : la PR des failles du lundi
+
+Chaque lundi, la [tâche de nuit](tache-de-nuit.md) lance `pnpm audit --fix` (planchers `overrides`)
+et ouvre la PR `chore(deps): failles du <date>`, avec auto-merge sauf montée de version majeure
+(« à relire : tar 7 → 8 »). Elle ne remplace pas le tri ci-dessus : une faille exploitable chez nous
+ou dont le correctif a moins de 3 jours (`minimumReleaseAge`) se traite à la main. Le bilan de nuit
+dit combien d'alertes sont ouvertes et l'état de cette PR. Détail : [tache-de-nuit.md](tache-de-nuit.md).
+
 ## Historique
 
 | Date       | Avis                                                | Tri                                                                                              | Suite                                                                                                                                                        |

@@ -7,8 +7,11 @@ couvre:
 
 > **Une seule** tâche de nuit sur le Mac mini (décision de David du 2026-11-24). Elle rejoue ce
 > que personne ne rejoue le jour : les preuves des écarts, les vérifications à l'écran sur les six
-> navigateurs, les gardes de doc. C'est un **script** lancé par launchd, pas une session Claude
-> (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un rouge, il le signale.
+> navigateurs, les gardes de doc, les failles des dépendances. C'est un **script** lancé par launchd,
+> pas une session Claude (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un
+> rouge, il le signale. **Seule exception : la PR des failles du lundi** (décision de David du
+> 2026-12-05, chantier `failles-auto`), qu'il ouvre et dont il active l'auto-merge si rien ne monte
+> d'une version majeure.
 
 ```bash
 pnpm nuit                    # le bilan de la dernière nuit
@@ -36,6 +39,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 | 1. Preuves des écarts      | `pnpm ecarts rejouer --barrer --json=…`                                                                                         | les fichiers seulement      |
 | 2. Vérifications à l'écran | `pnpm test:verifs:tout` (quatre navigateurs, puis WebKit à part, sous garde), puis les rouges de chaque partie une seconde fois | serveur de dev, base locale |
 | 3. Gardes de doc           | `docs:check-links`, `docs:check-refs --strict`, `docs:check-a-jour --couverture`                                                | les fichiers seulement      |
+| 4. Failles                 | `gh api …/dependabot/alerts`, `gh pr list` ; le lundi : `pnpm audit --fix`, `pnpm install`, `gh pr create`                      | `gh` connecté, réseau       |
 
 - **Preuve verte** : la ligne est barrée dans le [registre](../ecarts/registre.md), commitée et
   poussée sur `main` (`docs(ecarts): preuves vertes de la nuit…`). C'est le **seul** commit de la
@@ -71,6 +75,22 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
 - **Décor daté de la base locale** : un test dont le décor a passé (tournoi fini, semaine
   changée…) se dit sauté, avec la date du remplissage, au lieu d'être rouge
   (`e2e/verifs/helpers/decor-date.ts`) ; `pnpm db:neuf` le remet au jour.
+- **Failles** (étape 4, la dernière). Chaque nuit : relevé des alertes Dependabot ouvertes du
+  dépôt (total, et graves = `high` + `critical`) et de la PR des failles ouverte (branche
+  `chore/failles-*`) avec l'état de sa CI : verte, rouge, en cours. **Le lundi** (jour de la
+  nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
+  `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
+--no-frozen-lockfile`, branche `chore/failles-<date>`, commit de `pnpm-workspace.yaml` et
+  `pnpm-lock.yaml`, push, `gh pr create` (le texte liste chaque faille corrigée, paquet, gravité,
+  version corrigée, et les planchers posés). **Auto-merge** (`gh pr merge --auto --merge`)
+  seulement si aucun plancher ne force une version **majeure** nouvelle (`tar` 7 → 8) ; sinon la
+  PR reste ouverte et le bilan dit « à relire : tar 7 → 8 ». Une clé neuve de `overrides` se
+  compare à la plus basse version installée (lue dans l'audit d'avant). Dans tous les cas, le
+  worktree est remis sur `origin/main`, propre, la branche locale supprimée (un worktree sale
+  bloquerait la nuit suivante). `pnpm install` en échec : worktree remis propre, étape en panne.
+  Une PR rouge n'est **pas** une panne : la ligne du bilan le dit, sans notification. `--essai` :
+  relevé fait, et le lundi le bilan montre ce que `audit --fix` changerait, puis le worktree est
+  remis propre ; aucun commit, push ni PR. Voir aussi [failles-de-dependances.md](failles-de-dependances.md).
 - Une étape qui échoue n'arrête pas les suivantes.
 
 ## Le bilan
@@ -94,7 +114,13 @@ Vérifications à l'écran : 812 verts, 1 rouge, 2 instables, 40 sautés
   instable (vert au second essai) : ordi-firefox › tortue.spec.ts › répéter 360 fois
 
 Gardes de doc : 3 vertes
+
+Failles : 23 ouvertes (19 graves) · PR des failles : #3702 en cours
 ```
+
+La ligne « Failles » : `PR des failles : #n verte | rouge | en cours | ouverte cette nuit
+(auto-merge | à relire : …) | aucune`. Les bilans écrits avant le 2026-12-05 n'ont pas ce champ
+(`failles`, facultatif) : ils restent lisibles.
 
 La première nuit (aucune nuit d'avant), le bilan l'écrit en tête : « Première nuit : tout rouge
 compte comme nouveau. »
@@ -116,7 +142,8 @@ combien, rien du contenu (ntfy est un service extérieur).
 | une preuve cassée, une garde de doc rouge                      | oui la première nuit, non ensuite    |
 | une preuve verte barrée                                        | non (elle est dans le bilan)         |
 | des lignes barrées mais pas poussées                           | oui, puis un rappel tous les 7 jours |
-| une étape n'a pas pu tourner                                   | oui, puis un rappel tous les 7 jours |
+| une étape n'a pas pu tourner (failles comprises)               | oui, puis un rappel tous les 7 jours |
+| la PR des failles est rouge                                    | non (la ligne du bilan le dit)       |
 | première nuit                                                  | oui s'il y a un rouge                |
 | la nuit d'avant est morte en route, sans bilan                 | oui, dès le départ de la suivante    |
 
@@ -135,7 +162,7 @@ nuit qui la lit : son début compte comme notifié.
 
 Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas jouées : … ») :
 
-- **préparation** (les trois étapes) : `.env.local` absent du dépôt principal (le serveur de dev
+- **préparation** (les quatre étapes) : `.env.local` absent du dépôt principal (le serveur de dev
   parlerait à la base distante : la tâche n'y va pas), `git fetch` en échec après 1 h 30 d'essais
   (internet coupé : un essai de 2 minutes toutes les 5 minutes, 18 fois, puis la panne dit
   « (18 essais) » ; un `.lock` laissé par un git tué arrête les essais aussitôt, la tâche ne l'efface pas ; chaque essai raté est écrit dans `launchd.log` ; défaut 12, nuit du 2026-12-02 tuée par une coupure d'une heure), `pnpm install` en
@@ -146,6 +173,8 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
   arrêtée : `pnpm db:start`), suite arrêtée au bout de 4 heures (la commande et toute sa
   descendance sont arrêtées, navigateurs compris ; le serveur de dev l'est par la tâche), fichier
   de test qui ne se charge pas (une ligne « erreur de chargement », rouge) ;
+- **failles** : `gh` pas connecté ou sans accès aux alertes, réseau coupé, `pnpm audit` illisible,
+  `pnpm install` ou `git push` refusé : la cause est dans le bilan, le worktree est remis propre ;
 - **panne réparée dans la journée** (`.env.local` remis, port libéré…) : le bilan de 2 h existe,
   `--lancer` est refusé jusqu'au lendemain ; `--lancer --essai` vérifie la réparation sans rien
   barrer ni notifier ;
@@ -153,7 +182,7 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
   verrou dont le processus a disparu, ou vieux de plus de 8 heures, est repris. La nuit n'attend
   aucun autre verrou (ni `supabase`, ni `typecheck`) : seuls les verrous d'élèves partagés entre
   fichiers de vérifications la font attendre ;
-- **erreur imprévue** : les trois étapes sont dites en panne avec le message, jamais un silence ;
+- **erreur imprévue** : les quatre étapes sont dites en panne avec le message, jamais un silence ;
 - **notification pas partie** (réseau coupé) : `pnpm nuit` le dit, et les mêmes rouges sont
   renvoyés la nuit suivante ;
 - **nuit tuée en route** (2026-11-29 : WindowServer a planté à 2 h 31, la session graphique s'est
@@ -181,11 +210,12 @@ Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas j
 NUIT_REF=feat/ma-branche NUIT_VERIFS="carnet.spec.ts" pnpm nuit --lancer --essai
 ```
 
-`--essai` joue les trois étapes sans rien barrer, commiter ni notifier, et écrit `essai.json`, qui
+`--essai` joue les quatre étapes sans rien barrer, commiter, pousser, ouvrir de PR ni notifier, et écrit `essai.json`, qui
 ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défaut). `NUIT_VERIFS` :
 arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
-bilans), `NUIT_WORKTREE`, `NUIT_PORT`.
+bilans), `NUIT_WORKTREE`, `NUIT_PORT`. `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
+que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
 
 Code : `scripts/nuit/` (`logique.ts` décide, `index.ts` lance ; lus par le typecheck, `tsconfig.json`),
 tests `scripts/__tests__/nuit.test.ts` (règles, et le script lui-même : bilan affiché, second

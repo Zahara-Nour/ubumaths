@@ -1,0 +1,65 @@
+{
+	"advisories": {
+		"1251016": {
+			"findings": [
+				{
+					"version": "11.0.5",
+					"paths": [".>glob>minimatch"],
+					"dev": false
+				}
+			],
+			"id": 1251016,
+			"title": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+			"module_name": "minimatch",
+			"vulnerable_versions": ">=11.0.0 <=11.0.6",
+			"patched_versions": ">=11.0.7",
+			"severity": "high",
+			"github_advisory_id": "GHSA-cf2h-pxjq-68xw",
+			"url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
+		},
+		"1251034": {
+			"findings": [
+				{
+					"version": "11.0.5",
+					"paths": [".>glob>minimatch"],
+					"dev": false
+				}
+			],
+			"id": 1251034,
+			"title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+			"module_name": "minimatch",
+			"vulnerable_versions": ">=7.4.0 <=11.0.7",
+			"patched_versions": ">=11.0.8",
+			"severity": "moderate",
+			"github_advisory_id": "GHSA-c859-jr93-m5j4",
+			"url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+		},
+		"1251052": {
+			"findings": [
+				{
+					"version": "7.5.22",
+					"paths": [".>@sveltejs/adapter-vercel>@vercel/nft>@mapbox/node-pre-gyp>tar"],
+					"dev": true
+				}
+			],
+			"id": 1251052,
+			"title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+			"module_name": "tar",
+			"vulnerable_versions": ">=7.5.22 <8.0.0",
+			"patched_versions": ">=8.0.0",
+			"severity": "high",
+			"github_advisory_id": "GHSA-25mm-r35j-6hgm",
+			"url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
+		}
+	},
+	"metadata": {
+		"vulnerabilities": {
+			"info": 0,
+			"low": 0,
+			"moderate": 1,
+			"high": 2,
+			"critical": 0
+		},
+		"totalDependencies": 1021
+	}
+}

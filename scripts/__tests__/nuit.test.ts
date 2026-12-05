@@ -44,9 +44,19 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, it, expect } from 'vitest';
 import {
+	countAlerts,
 	deliveredNotice,
 	deadNight,
+	faillesLine,
+	faillesPrBody,
 	formatSummary,
+	installedVersions,
+	isMonday,
+	majorBumps,
+	parseAudit,
+	parseFaillesPr,
+	parseOverrides,
+	prState,
 	gitLockLeft,
 	isNight,
 	lockIsStale,
@@ -71,6 +81,7 @@ import {
 	redsToNotify,
 	staleDays,
 	withPatience,
+	type FaillesData,
 	type Night
 } from '../nuit/logique.ts';
 import { parseArgs as parsePrevenirArgs } from '../prevenir/logique.ts';
@@ -823,6 +834,214 @@ describe('nuit morte en route (défaut 10)', () => {
 		expect(formatSummary(night(), [])).not.toContain('morte en route');
 		expect(isNight(current)).toBe(true);
 		expect(isNight({ ...current, died: 3 })).toBe(false);
+	});
+});
+
+describe('failles : la 4e étape de la nuit', () => {
+	const auditJson: unknown = JSON.parse(
+		readFileSync(resolve(__dirname, '../../tests/fixtures/nuit/audit-extrait.json'), 'utf8')
+	);
+
+	it.each([
+		['2026-12-07', true],
+		['2026-12-08', false],
+		['2026-12-06', false],
+		['2026-12-14', true]
+	])('lundi : %s → %s', (date, monday) => {
+		expect(isMonday(date)).toBe(monday);
+	});
+
+	describe('montées majeures entre deux jeux de planchers', () => {
+		it('>=7.5.21 → >=8.0.2 : majeure', () => {
+			expect(majorBumps({ tar: '>=7.5.21' }, { tar: '>=8.0.2' }, {})).toEqual(['tar 7 → 8']);
+		});
+		it('^3.4.12 → ^3.4.18 : pas une majeure', () => {
+			expect(majorBumps({ 'dompurify@3': '^3.4.12' }, { 'dompurify@3': '^3.4.18' }, {})).toEqual(
+				[]
+			);
+		});
+		it('plancher inchangé ou retiré : rien', () => {
+			expect(majorBumps({ tar: '>=7.5.21', a: '1.0.0' }, { tar: '>=7.5.21' }, {})).toEqual([]);
+		});
+		it('clé neuve : comparée à la version installée avant', () => {
+			const installed = { tar: ['7.5.22'], minimatch: ['11.0.5'] };
+			expect(majorBumps({}, { tar: '>=8.0.0' }, installed)).toEqual(['tar 7 → 8']);
+			expect(majorBumps({}, { minimatch: '>=11.0.7' }, installed)).toEqual([]);
+		});
+		it('clé neuve, version installée inconnue : à relire', () => {
+			expect(majorBumps({}, { 'cookie@<0.7.0': '>=0.7.0' }, {})).toEqual(['cookie ? → 0']);
+		});
+		it('clé avec portée et sélecteur : le nom du paquet seul', () => {
+			expect(majorBumps({}, { '@scope/pkg@2': '>=3.0.0' }, { '@scope/pkg': ['2.1.0'] })).toEqual([
+				'@scope/pkg 2 → 3'
+			]);
+		});
+	});
+
+	it('lit les planchers de pnpm-workspace.yaml (guillemets, sélecteurs, commentaires)', () => {
+		const yaml = [
+			'packages:',
+			'  - x',
+			'overrides:',
+			"  esbuild: '>=0.28.1'",
+			'  parse5: 7.2.1',
+			'  # commentaire',
+			'  dompurify@3: ^3.4.12',
+			"  cookie@<0.7.0: '>=0.7.0'",
+			'',
+			'minimumReleaseAge: 4320',
+			'  autre: 1'
+		].join('\n');
+		expect(parseOverrides(yaml)).toEqual({
+			esbuild: '>=0.28.1',
+			parse5: '7.2.1',
+			'dompurify@3': '^3.4.12',
+			'cookie@<0.7.0': '>=0.7.0'
+		});
+		expect(parseOverrides('packages: []\n')).toEqual({});
+	});
+
+	describe('pnpm audit --json (extrait réel)', () => {
+		it('lit paquet, gravité, version corrigée, avis, version installée', () => {
+			const advisories = parseAudit(auditJson);
+			expect(advisories).not.toBeNull();
+			expect(advisories?.map((a) => [a.module, a.severity, a.patched])).toEqual([
+				['minimatch', 'high', '>=11.0.7'],
+				['minimatch', 'moderate', '>=11.0.8'],
+				['tar', 'high', '>=8.0.0']
+			]);
+			expect(advisories?.[2].ghsa).toMatch(/^GHSA-/);
+			expect(installedVersions(advisories ?? [])).toEqual({
+				minimatch: ['11.0.5'],
+				tar: ['7.5.22']
+			});
+		});
+		it('aucune faille : liste vide, pas une erreur', () => {
+			expect(parseAudit({ advisories: {}, metadata: {} })).toEqual([]);
+		});
+		it.each([[null], ['x'], [{}], [{ advisories: { 1: { module_name: 3 } } }]])(
+			'forme inattendue : refusée (%j)',
+			(value) => {
+				expect(parseAudit(value)).toBeNull();
+			}
+		);
+	});
+
+	it('compte les alertes ouvertes et les graves (high, critical)', () => {
+		expect(countAlerts('high\nmoderate\ncritical\nlow\n\n')).toEqual({ open: 4, severe: 2 });
+		expect(countAlerts('')).toEqual({ open: 0, severe: 0 });
+	});
+
+	describe('état de la PR des failles', () => {
+		const ok = { status: 'COMPLETED', conclusion: 'SUCCESS' };
+		it('verte, rouge, en cours', () => {
+			expect(prState([ok, { status: 'COMPLETED', conclusion: 'SKIPPED' }])).toBe('green');
+			expect(prState([ok, { status: 'COMPLETED', conclusion: 'FAILURE' }])).toBe('red');
+			expect(prState([ok, { status: 'IN_PROGRESS', conclusion: '' }])).toBe('pending');
+			expect(prState([{ state: 'SUCCESS' }])).toBe('green');
+			expect(prState([{ state: 'FAILURE' }])).toBe('red');
+			expect(prState([{ state: 'PENDING' }])).toBe('pending');
+		});
+		it('un rouge l’emporte sur un en cours ; aucune vérification : en cours', () => {
+			expect(
+				prState([
+					{ status: 'IN_PROGRESS', conclusion: '' },
+					{ status: 'COMPLETED', conclusion: 'FAILURE' }
+				])
+			).toBe('red');
+			expect(prState([])).toBe('pending');
+		});
+		it('la PR est celle de la branche chore/failles-*', () => {
+			const list = [
+				{ number: 5, url: 'u5', headRefName: 'chore/autre', statusCheckRollup: [ok] },
+				{ number: 7, url: 'u7', headRefName: 'chore/failles-2026-12-07', statusCheckRollup: [ok] }
+			];
+			expect(parseFaillesPr(list)).toEqual({ number: 7, url: 'u7', state: 'green' });
+			expect(parseFaillesPr([])).toBeNull();
+			expect(() => parseFaillesPr({})).toThrow();
+		});
+	});
+
+	describe('ligne du bilan', () => {
+		const base: FaillesData = { open: 4, severe: 2, pr: null };
+		const line = (changes: Partial<FaillesData>): string => {
+			const text = formatSummary(night({ failles: { ok: true, data: { ...base, ...changes } } }), [
+				night()
+			]);
+			return text.split('\n').find((l) => l.startsWith('Failles')) ?? '';
+		};
+		it('sans PR', () => {
+			expect(line({})).toBe('Failles : 4 ouvertes (2 graves) · PR des failles : aucune');
+			expect(faillesLine(base)).toBe(line({}));
+		});
+		it('PR verte, rouge, en cours', () => {
+			const pr = { number: 12, url: 'u' };
+			expect(line({ pr: { ...pr, state: 'green' } })).toContain('PR des failles : #12 verte');
+			expect(line({ pr: { ...pr, state: 'red' } })).toContain('PR des failles : #12 rouge');
+			expect(line({ pr: { ...pr, state: 'pending' } })).toContain('PR des failles : #12 en cours');
+		});
+		it('ouverte cette nuit : auto-merge, ou à relire', () => {
+			expect(line({ opened: { number: 13, url: 'u', review: [] } })).toContain(
+				'#13 ouverte cette nuit (auto-merge)'
+			);
+			expect(line({ opened: { number: 13, url: 'u', review: ['tar 7 → 8'] } })).toContain(
+				'#13 ouverte cette nuit (à relire : tar 7 → 8)'
+			);
+		});
+		it('1 faille, 0 grave : singulier', () => {
+			expect(line({ open: 1, severe: 0 })).toContain('1 ouverte (0 grave)');
+		});
+		it('essai : ce que audit --fix changerait', () => {
+			const text = formatSummary(
+				night({ failles: { ok: true, data: { ...base, preview: ['tar : >=7.5.21 → >=8.0.2'] } } }),
+				[night()]
+			);
+			expect(text).toContain('audit --fix changerait : tar : >=7.5.21 → >=8.0.2');
+		});
+		it('étape en panne : nommée avec sa cause', () => {
+			const text = formatSummary(night({ failles: { ok: false, failure: 'gh : pas de réseau' } }), [
+				night()
+			]);
+			expect(text).toContain('Failles : failles pas relevées : gh : pas de réseau');
+		});
+		it('nuit d’avant sans le champ : pas de ligne Failles', () => {
+			expect(formatSummary(night(), [night()])).not.toContain('Failles');
+		});
+	});
+
+	it('texte de la PR : chaque faille, les planchers, la ligne de doc', () => {
+		const advisories = parseAudit(auditJson) ?? [];
+		const body = faillesPrBody(advisories, ['tar : >=7.5.21 → >=8.0.2'], ['tar 7 → 8']);
+		expect(body).toContain('tar');
+		expect(body).toContain('>=8.0.0');
+		expect(body).toContain('high');
+		expect(body).toContain('GHSA-');
+		expect(body).toContain('tar : >=7.5.21 → >=8.0.2');
+		expect(body).toContain('à relire : tar 7 → 8');
+		expect(body).toContain(
+			'Doc-inchangée: planchers de sécurité, aucun comportement décrit ne change'
+		);
+		expect(faillesPrBody(advisories, [], [])).not.toContain('à relire');
+	});
+
+	it('une panne des failles se notifie comme les autres, une PR rouge non', () => {
+		const down = night({ failles: { ok: false, failure: 'gh : 401' } });
+		expect(notifiedOutages([night()], down)).toEqual(['failles']);
+		expect(newReds([night()], down)[0]).toContain('failles pas relevées : gh : 401');
+		const red = night({
+			failles: { ok: true, data: { open: 1, severe: 1, pr: { number: 3, url: 'u', state: 'red' } } }
+		});
+		expect(newReds([night()], red)).toEqual([]);
+	});
+
+	it('isNight : avec et sans failles', () => {
+		const data: FaillesData = { open: 0, severe: 0, pr: null };
+		expect(isNight(night())).toBe(true);
+		expect(isNight(JSON.parse(JSON.stringify(night({ failles: { ok: true, data } }))))).toBe(true);
+		expect(isNight(night({ failles: { ok: false, failure: 'x' } }))).toBe(true);
+		expect(isNight({ ...night(), failles: { ok: true, data: { open: 'x' } } })).toBe(false);
+		expect(isNight({ ...night(), failles: 3 })).toBe(false);
+		expect(isNight({ ...night(), outages: ['failles'] })).toBe(true);
 	});
 });
 
