@@ -76,7 +76,7 @@ Docs voisines, à lire plutôt que recopier :
 
 | Fichier                    | Rôle                                                                                                                                                                                                                                                                                                      |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `chapters.ts`              | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                                                                                        |
+| `chapters.ts`              | CRUD des chapitres et de leurs contenus (documents, objectifs, exercices, fiches) ; ordre des chapitres `nextChapterDisplayOrder`, `reorderChapters` ; lectures élève `getChapterWithContent`, `toggleChecklistItem`.                                                                                     |
 | `chapters-publication.ts`  | `setContentPublication` : écrit `published_at` sur un contenu, via la table de correspondance **fermée** `TABLES` (type de contenu → table) ; `listDistributedWorksheetIds`.                                                                                                                              |
 | `chapter-sections.ts`      | Sections : `listSections`, `createSection`, `renameSection`, `deleteSection`, `reorderSections`, `assignToSection`, `placeInSection`.                                                                                                                                                                     |
 | `chapter-series.ts`        | Séries rattachées : `linkSeries`, `setSeriesForm`, `unlinkSeries`, `listChapterSeries`, `listAvailableSeries` ; erreurs typées `ChapterSeriesError` (→ 404 / 409 / 500).                                                                                                                                  |
@@ -287,6 +287,15 @@ chaque contenu (`chapter_documents`, `chapter_exercises`, `chapter_worksheets`,
 `chapter_checklist_items`, `chapter_series`) a son propre `published_at`
 ([ADR 0005](../adr/0005-publication-par-element-acces-herite-de-la-classe.md)). Le **chapitre** est
 publié par un booléen, ses **contenus** par une date.
+
+**Ordre des chapitres** (`display_order`, chantier `ordre-chapitres`, 2026-12-05) : un chapitre
+créé à la main ou ajouté depuis un modèle se range **en dernier** de sa classe
+(`nextChapterDisplayOrder` ; l'ajout depuis un modèle posait le rang 0, ex aequo). Le prof
+réordonne par glisser-déposer dans `dashboard/teacher/cours/[classId]` (`svelte-dnd-action` ; au
+doigt, appui long de 300 ms pour ne pas gêner le défilement) ; l'action `reorder` refuse le tout,
+avant d'écrire, si un chapitre n'est pas de la classe (`ChapterNotInClassError`, 400). À rang
+égal, toutes les listes départagent par `id`, comme le lien du cours (`display_order, id`) : prof,
+élève, lien et paquets de révision montrent le même ordre.
 
 Une **section** (`chapter_sections`) range les contenus par **moment du cours** plutôt que par
 type. Elle appartient à un seul chapitre ; un contenu sans section est « non classé ». Les cinq
@@ -709,6 +718,7 @@ Jeton ou identifiant mal formé (Zod) → 404 **sans** appel à la base ; `null`
   `class-course-share-token`,
   `security-share-tokens`, `journal-entry-homework`, `journal-pending-activities`,
   `curriculum-api`, `curriculum-coverage`, `curriculum-tracking-rls`, `template-tags`,
+  `ordre-chapitres` (rang en dernier depuis un modèle, action `reorder`, départage par `id`),
   `modele-possede-son-contenu` (base du lien), `modele-adoption`, `modele-serveur` (ADR 0029 :
   éditer, instancier, retirer, servir à l'élève, masquer, détacher, supprimer, faire un modèle),
   `purge-tests-lignes-de-lien` (la purge des tests et `global-setup` passent malgré les
