@@ -1,6 +1,6 @@
 /**
- * Écriture du dictionnaire par l'admin (ADR 0022, comportements 5 à 16)
- * =====================================================================
+ * Écriture du dictionnaire par le prof (ADR 0022, comportements 5 à 16 ; écart D43)
+ * ================================================================================
  *
  * Chaque enregistrement relit tout le dictionnaire (entrées masquées
  * comprises), applique la modification en mémoire et vérifie les règles de
@@ -8,10 +8,10 @@
  * trigger de la base (auteur et date posés par elle). Après une écriture, la
  * lecture gardée en mémoire par le serveur est oubliée.
  *
- * Le client reçu est celui de `requireAdmin` : la RLS (`is_admin()`) et le
- * trigger (`auth.uid()`) voient l'admin.
+ * Le client reçu est celui du prof connecté (`locals.supabase`, jamais celui de
+ * l'élévation) : la RLS (`is_teacher()`) et le trigger (`auth.uid()`) voient le prof.
  *
- * @module server/dictionary/admin
+ * @module server/dictionary/editor
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -28,7 +28,7 @@ import {
 import { forgetDictionary } from './load';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
-const logger = createServerLogger('server/dictionary/admin');
+const logger = createServerLogger('server/dictionary/editor');
 
 // ---------------------------------------------------------------------------
 // Types
@@ -44,7 +44,7 @@ export type SaveResult =
 // Constantes
 // ---------------------------------------------------------------------------
 
-export const ADMIN_DICTIONARY_COLUMNS = `id, position, hidden, updated_at, ${DICTIONARY_COLUMNS}`;
+export const EDITOR_DICTIONARY_COLUMNS = `id, position, hidden, updated_at, ${DICTIONARY_COLUMNS}`;
 
 const PAGE_SIZE = 1000;
 const VERSIONS_MAX = 50;
@@ -54,14 +54,14 @@ const VERSIONS_MAX = 50;
 // ---------------------------------------------------------------------------
 
 /** Tout le dictionnaire, entrées masquées comprises, dans l'ordre d'origine. */
-export async function loadAdminDictionary(
+export async function loadEditorDictionary(
 	supabase: SupabaseClient<Database>
 ): Promise<AdminDictionaryRow[]> {
 	const rows: AdminDictionaryRow[] = [];
 	for (let from = 0; ; from += PAGE_SIZE) {
 		const { data, error } = await supabase
 			.from('dictionary_entries')
-			.select(ADMIN_DICTIONARY_COLUMNS)
+			.select(EDITOR_DICTIONARY_COLUMNS)
 			.order('position')
 			.order('id')
 			.range(from, from + PAGE_SIZE - 1);
@@ -86,7 +86,7 @@ function toChecked(rows: readonly (DictionaryRow & { hidden: boolean })[]): Chec
 	});
 }
 
-/** Ligne de la base pour une saisie de l'admin (jsonb : forme validée par Zod). */
+/** Ligne de la base pour une saisie du prof (jsonb : forme validée par Zod). */
 function toColumns(input: DictionaryEntryInput) {
 	return {
 		...input,
@@ -107,7 +107,7 @@ export async function createEntry(
 	supabase: SupabaseClient<Database>,
 	input: DictionaryEntryInput
 ): Promise<SaveResult> {
-	const rows = await loadAdminDictionary(supabase);
+	const rows = await loadEditorDictionary(supabase);
 	const draft = { ...toColumns(input), hidden: false };
 	const problems = newProblems(toChecked(rows), toChecked([...rows, draft]));
 	if (problems.length > 0) return { ok: false, status: 400, problems };
@@ -118,7 +118,7 @@ export async function createEntry(
 		// L'adresse est posée par le trigger `dictionary_entries_slug` (terme + sens), qui
 		// écrase toute valeur reçue : la colonne est obligatoire pour le type, pas pour nous.
 		.insert({ ...toColumns(input), position, slug: '' })
-		.select(ADMIN_DICTIONARY_COLUMNS)
+		.select(EDITOR_DICTIONARY_COLUMNS)
 		.single();
 	if (error?.code === '23505')
 		return { ok: false, status: 400, problems: [duplicateProblem(input)] };
@@ -135,7 +135,7 @@ export async function updateEntry(
 	id: string,
 	change: { entry?: DictionaryEntryInput; hidden?: boolean }
 ): Promise<SaveResult> {
-	const rows = await loadAdminDictionary(supabase);
+	const rows = await loadEditorDictionary(supabase);
 	const current = rows.find((row) => row.id === id);
 	if (!current) return { ok: false, status: 404, problems: ['Entrée introuvable.'] };
 
@@ -151,7 +151,7 @@ export async function updateEntry(
 		.from('dictionary_entries')
 		.update(patch)
 		.eq('id', id)
-		.select(ADMIN_DICTIONARY_COLUMNS)
+		.select(EDITOR_DICTIONARY_COLUMNS)
 		.single();
 	if (error?.code === '23505' && change.entry) {
 		return { ok: false, status: 400, problems: [duplicateProblem(change.entry)] };
@@ -183,7 +183,7 @@ export async function loadVersions(
 			.from('profiles')
 			.select('id, firstname, lastname, full_name')
 			.in('id', authorIds);
-		// Sans les noms, l'historique reste lisible : « admin » à la place
+		// Sans les noms, l'historique reste lisible : « un auteur » à la place
 		if (profilesError) logger.error('[dictionnaire] auteurs illisibles', profilesError);
 		for (const p of profiles ?? []) {
 			const name = p.full_name ?? [p.firstname, p.lastname].filter(Boolean).join(' ');
@@ -193,12 +193,12 @@ export async function loadVersions(
 	return data.map((v) => ({
 		id: v.id,
 		savedAt: v.saved_at,
-		savedBy: v.saved_by ? (names.get(v.saved_by) ?? 'admin') : null,
+		savedBy: v.saved_by ? (names.get(v.saved_by) ?? 'un auteur') : null,
 		entry: withoutAuthorId(v.entry)
 	}));
 }
 
-/** La version telle que l'admin la lit : sans l'identifiant de compte de l'auteur précédent */
+/** La version telle que le prof la lit : sans l'identifiant de compte de l'auteur précédent */
 function withoutAuthorId(entry: Json): Json {
 	if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return entry;
 	const { updated_by: _authorId, ...rest } = entry;

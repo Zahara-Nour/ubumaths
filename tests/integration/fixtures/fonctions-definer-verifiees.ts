@@ -955,6 +955,6 @@ export const DECLENCHEURS_DEFINER_VERIFIES: Record<string, DeclencheurDefinerVer
 	},
 	'dictionary_entries_keep_version()': {
 		justification:
-			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant admin ; auteur = auth.uid()'
+			'historique du dictionnaire : seule voie d’écriture des versions (plus d’INSERT direct) ; garde d’appelant prof (écart D43, avant : admin) ; auteur = auth.uid()'
 	}
 };

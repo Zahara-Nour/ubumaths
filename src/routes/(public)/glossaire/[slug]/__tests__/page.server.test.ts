@@ -50,7 +50,7 @@ const glossary: Glossary = {
 const loadGlossary = vi.fn(async () => glossary);
 vi.mock('#lib/server/dictionary/load.ts', () => ({
 	loadGlossary: (...args: unknown[]) => loadGlossary(...(args as [])),
-	isDictionaryAdmin: () => false
+	isDictionaryEditor: () => false
 }));
 
 const { load } = await import('../+page.server');

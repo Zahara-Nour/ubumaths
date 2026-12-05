@@ -10,7 +10,7 @@ import type { PageServerLoad } from './$types';
 import type { StudentVipCards } from '#lib/types/vip-card.ts';
 import { countAvailableConsumableUses } from '#lib/utils/vip-cards.ts';
 import { error } from '@sveltejs/kit';
-import { isDictionaryAdmin, loadDictionary } from '#lib/server/dictionary/load.ts';
+import { isDictionaryEditor, loadDictionary } from '#lib/server/dictionary/load.ts';
 import { playableTerms } from './dictionary-words';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -26,7 +26,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	let words;
 	try {
-		words = playableTerms(await loadDictionary(supabase, { fresh: isDictionaryAdmin(locals) }));
+		words = playableTerms(await loadDictionary(supabase, { fresh: isDictionaryEditor(locals) }));
 	} catch (cause) {
 		logger.error('[mathémo] dictionnaire illisible', cause);
 		throw error(503, 'Mathémo est momentanément indisponible.');
