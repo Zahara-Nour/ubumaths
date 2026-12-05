@@ -1,24 +1,25 @@
 ---
 title: Le registre des commandes, référence commune (pnpm math, Atelier, calculatrice) — journal
 date: 2026-11-01
-status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; phase 0 de l'étape D écrite, à valider par David
+status: ADR 0048 et 0049 acceptées ; étape A close (A1 à A6), étape B mergée (#3587, #3589) ; étape C découpée en neuf PR, C1 (#3600) et C2 (#3604), C3 (#3607 : valeurs et fonctions sur une ligne de calcul) et C4 (#3610 : valeurs et fonctions dans les commandes) mergées, C5 (#3613 : suites lues d'après le contexte de calcul) mergées ; C6a (#3619 : « sur » et morceaux), C6b (#3622 : réciproque) C7a (#3627 : listes) et C7b (#3629 : la figure) mergées ; C8a (#3633 : statistiques) et C8b (#3634 : lois) mergées ; phase 0 de C10 validée (ADR 0049 complétée) ; C10a (#3635 : V189, V190) mergée ; C10c (#3657) mergée ; C8c (#3662) mergée ; C9a (#3670) et C9b (#3674) mergées ; étape C recomptée et close ; étape D : D1 mergée (#3678), prochaine D2
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, PR D1 codée et revue (pas encore mergée)._
+_Mis à jour le 2026-12-05, après #3678 (D1)._
 
-- **État** : phase 0 de D validée (Q-D1 à Q-D6, toutes (a)). PR D1 codée, revue Opus sans
-  bloquant : `pnpm math` passe par `runInput` (type `CalcHolder`, `LineSession`). Pas de
-  `deploy:prod` demandé.
-- **Prochaine action** : merger D1, puis PR D2 (commandes par la conduite : `.aide` de l'Atelier,
-  commandes de données refusées, phrases sans « dans l'atelier », gardes, doc versée, clôture).
+- **État** : D1 MERGÉE (#3678) : `pnpm math` passe par `runInput`, la conduite de l'Atelier
+  (`CalcHolder`, `LineSession`) ; plus aucun « pas encore » sur les lignes. Les commandes passent
+  encore par le registre seul. Pas de `deploy:prod` demandé.
+- **Prochaine action** : PR D2 (phase 0 validée, Q-D2, Q-D3, Q-D5) : commandes par la conduite,
+  `.aide` de l'Atelier, commandes de données refusées (`screenOnly`, à tester), phrases sans
+  « dans l'atelier », gardes, doc versée, clôture du chantier.
 - **En attente de David** : rien.
 - **Pièges** : ⛔ `test:verifs` en ordi-chrome seulement ; `vars`/`fns` sont dans
   `ATELIER_ONLY_COMMANDS` (sinon `.valeurs`/`.fonctions` de l'Atelier cassent) ; tests qui
   enchaînent des lignes → `consoleSession` (`cli/web/__tests__/console-session.ts`) ;
   `diaporama` client flaky sous charge (vert seul).
-- **Worktree / branche** : `ubumaths-wt-registre-reference-d1`, `feat/registre-reference-d1`.
+- **Worktree / branche** : aucun (le prochain : `ubumaths-wt-registre-reference-d2`).
 
 - **Bloc précédent (après #3674)** : C9b mergée ; prochaine : recompter l'étape C.
 
