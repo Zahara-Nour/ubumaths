@@ -11,6 +11,7 @@ couvre:
   - src/lib/utils/buddy-absence.ts
   - src/lib/utils/buddy-constance.ts
   - src/lib/utils/buddy-xp.ts
+  - src/lib/utils/student-buddy-fetch.ts
   - 'src/routes/api/student/buddy/**'
 ---
 
