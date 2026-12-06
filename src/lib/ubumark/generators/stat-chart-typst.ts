@@ -1012,9 +1012,11 @@ function figureTypst(scene: StatChartScene, size: CourbeSize): string {
 						: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`
 				}`;
 			}
-			// `diagramme: oui` : les bâtons sous le tableau ; loi géométrique : la mention dessous
-			if (scene.chart === undefined) return lawTypst(scene);
-			return `${lawTypst(scene)}\n${barsTypst(scene.chart, size)}${
+			// `diagramme: oui` : les bâtons sous le tableau ; loi géométrique : la mention dessous ;
+			// approximation sans dessin (trop de valeurs) : la mention seule (L1d-bis)
+			return `${lawTypst(scene)}${
+				scene.chart === undefined ? '' : `\n${barsTypst(scene.chart, size)}`
+			}${
 				scene.chartNote === undefined
 					? ''
 					: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`

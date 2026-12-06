@@ -493,6 +493,10 @@
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}
 			{/if}
+			{#if !law.chart && !law.densityChart && law.chartNote}
+				<!-- Approximation sans dessin (trop de valeurs) : la mention seule (L1d-bis) -->
+				<div class="stat-mention">{law.chartNote}</div>
+			{/if}
 		{:else if crossTable}
 			<!-- Zone de défilement focalisable : sans élément focalisable dedans, un
 			     tableau qui déborde ne défile pas au clavier (Safari macOS ; WCAG 2.1.1,

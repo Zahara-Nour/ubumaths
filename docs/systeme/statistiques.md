@@ -292,7 +292,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     support disparaît : P(X ⩽ 25) → P(Y ⩽ 25,5) ; le contraire de [l ; h] est celui de
     [l − 1 + d ; h + 1 − d]). La probabilité exacte de l'écart est recalculée en flottants par
     les queues de la loi (`sourceTailLaw`) ; la ligne exacte reste celle de la loi. La loi
-    donnée par un tableau n'a pas encore d'approximation (refus).
+    donnée par un tableau n'a pas encore d'approximation (refus). Dessin coupé à μ ± 4σ ou
+    absent (plus de 60 valeurs) : une mention dessous le dit, avec la probabilité des valeurs
+    non représentées (L1d-bis ; détail dans [ubumark.md](ubumark.md)).
 
 ## Qui l'utilise
 
