@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, après #3713._
 
 - **État** : L1a (#3708) et L1b (#3713) mergées : Poisson, Student, khi-deux au bloc ```loi et dans l'Atelier (`.poisson`, `.student`, `.khideux`), binomiale jusqu'à 10⁶, probabilités loin du centre (« ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (contraire) »).
 - **Prochaine action** : L1c — quantiles `P(X ⩽ ?) = 0,95` (registre, bloc, aire et flèche) ; rend aussi `intervalle:` / `seuil:` au-delà de n = 1000 ; nouveau worktree `ubumaths-wt-lois-post-bac-l1c`.
-- **En attente de David** : valider les 7 choix de L1b (§ « PR L1b » ci-dessous : binomiale > 1000 sans tableau, tableau de Poisson, Q-L1-4 limitée aux lois de la phase 0, σ à 2 décimales, dessin refusé pour χ²(ν ≲ 0,003), P(A | B) « non calculée »).
+- **En attente de David** : rien (les 7 choix de L1b validés le 2026-12-06).
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath, venv `~/.venvs/scipy`) ; un quantile haut du khi-deux rend `Infinity` pour ν ⩽ 10⁻⁶ (L1a) ; `n` est réservé dans l'Atelier. Aucun dépôt d'`extern/` copié ni traduit.
 - **Worktree / branche** : aucun (celui de L1b retiré) ; L1c : à créer.
 
@@ -66,7 +66,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1b`, branche `feat/lois-post-bac-l1b`.
   commandes `.poisson`, `.student`, `.khideux` (noms moteur `poisson`, `student`, `chisquared`).
 - Calcul des événements : `statistics/law-events.ts` (événement ET contraire, chacun par ses queues) ;
   écriture : `statistics/probability-text.ts`.
-- **Choix faits en codant, à faire valider par David** (rien d'écrit dans la phase 0) :
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (rien d'écrit dans la phase 0) :
   1. Binomiale n > 1000 : **ni tableau ni bâtons**. La phase 0 disait « le tableau seulement autour de
      l'espérance » ; or, relevé dans le code, au-delà de 30 valeurs (n ⩾ 30) la binomiale n'a déjà ni
      tableau ni bâtons : B(1001) en aurait eu, B(1000) non. Choix qui ne change rien (même règle
