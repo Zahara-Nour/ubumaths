@@ -119,6 +119,12 @@ describe('.loi : limites et refus, la phrase du bloc mot pour mot', () => {
 		expect(inTerminal(line)).toBe(message);
 	});
 
+	it('P est la ligne des probabilités : refusée comme variable (revue)', () => {
+		expect(inTerminal('.loi P 1 ; 2 : 0,5 ; 0,5')).toBe(
+			'P est la ligne des probabilités : choisis une autre lettre'
+		);
+	});
+
 	it('13 valeurs : la limite du bloc', () => {
 		const values = Array.from({ length: 13 }, (_, i) => i + 1).join(' ; ');
 		const probabilities = Array.from({ length: 13 }, () => '1/13').join(' ; ');

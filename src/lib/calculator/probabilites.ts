@@ -128,6 +128,9 @@ const NOT_A_PROBABILITY = 'Écris une probabilité, comme P(X ⩽ 4).';
 const ONE_PROBABILITY = 'Écris une seule probabilité, comme P(X ⩽ 4).';
 const NO_VALUE = 'Entre au moins une valeur et sa probabilité.';
 
+/** Une case de probabilité en pourcentage : `25\%`, `25 %` (groupe 1 : le nombre) */
+const PERCENT_CELL = /^(.*?)\s*\\?%\s*$/;
+
 /** La grandeur rangée de chaque ligne E, V, σ de la loi d'un tableau */
 const MOMENT_IDS: Readonly<Record<string, string>> = {
 	E: 'expectation',
@@ -308,9 +311,11 @@ function tableLine(
 	const probabilities: string[] = [];
 	for (const { row, index } of filled) {
 		for (const column of ['value', 'count'] as const) {
-			const text = cellText(row[column], settings.engine.allWords);
+			// Une probabilité en pourcentage (`25 %`), comme la commande la lit (revue)
+			const percent = column === 'count' ? PERCENT_CELL.exec(row[column]) : null;
+			const text = cellText(percent?.[1] ?? row[column], settings.engine.allWords);
 			if (text === null) return { kind: 'refusal', row: index, column, message: NOT_A_NUMBER };
-			(column === 'value' ? values : probabilities).push(text);
+			(column === 'value' ? values : probabilities).push(percent === null ? text : `${text}%`);
 		}
 	}
 	return { line: `.distribution ${VARIABLE} ${values.join(' ; ')} : ${probabilities.join(' ; ')}` };

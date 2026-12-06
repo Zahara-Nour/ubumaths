@@ -120,3 +120,14 @@ describe('la loi d’un tableau — limites et erreurs', () => {
 		});
 	});
 });
+
+describe('la loi d’un tableau — revue', () => {
+	it('des probabilités en pourcentage, comme la commande', () => {
+		expect(
+			law([
+				['1', '25\\%'],
+				['2', '75\\%']
+			]).moments[0].text
+		).toBe('E(X) = 7/4 = 1,75');
+	});
+});

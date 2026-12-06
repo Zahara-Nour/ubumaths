@@ -432,6 +432,10 @@ function distributionCommand(argument: string, valueOf: ParameterValue): LawComm
 	const table = TABLE_LAW.exec(written);
 	if (!table) return lawUsageError(written, DISTRIBUTION_EXAMPLE);
 	const [, variable, writtenValues, writtenProbabilities] = table;
+	// `P = …` est la ligne des probabilités du bloc : `.loi P …` la donnerait deux fois (revue)
+	if (variable === 'P') {
+		return { ok: false, message: 'P est la ligne des probabilités : choisis une autre lettre' };
+	}
 	const values = tablePieces(writtenValues);
 	const probabilities = tablePieces(writtenProbabilities);
 	if (values === null || probabilities === null) {
