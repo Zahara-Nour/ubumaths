@@ -686,8 +686,10 @@
 			const cleaned: QuestionVariation = {
 				...(variation.statement?.trim() ? { statement: variation.statement } : {}),
 				...(filteredVars && filteredVars.length > 0 ? { variables: filteredVars } : {}),
+				// Copie profonde : elle lit chaque champ des cases (bonne réponse comprise), donc
+				// l'aperçu se recalcule quand seule une bonne réponse change (écart E101)
 				...(questionType === 'fill_in_blanks' && variation.blanks && variation.blanks.length > 0
-					? { blanks: variation.blanks }
+					? { blanks: $state.snapshot(variation.blanks) as QuestionVariation['blanks'] }
 					: {}),
 				...(cleanedBlankDefaults ? { blankDefaults: cleanedBlankDefaults } : {}),
 				// Coup de pouce (idée 5) : la case « première étape » l'emporte sur un texte resté
