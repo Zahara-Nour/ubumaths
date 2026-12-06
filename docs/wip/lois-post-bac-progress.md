@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR L1a en cours (pas encore ouverte)._
+_Mis à jour le 2026-12-06, après #3708._
 
-- **État** : L1a (calcul seul) prête, PR ouverte (CI en cours) : référence de Student à grand ν corrigée (`mp.quad` à erreur absolue → intégrande normalisé, accord 10⁻⁴⁵ avec `betainc`) ; revue opus faite et corrigée (quantiles hors des flottants → 0 ou ±∞, p > ½ par l'autre queue, sous-normaux, bornes non entières, fractions continues réécrites depuis DLMF par un Lentz générique). 350 tests verts.
-- **Prochaine action** : merger L1a quand la CI est verte ; puis L1b (bloc et commandes, cf. découpage ci-dessous).
+- **État** : L1a (calcul seul) mergée (#3708) : Poisson, Student, khi-deux, binomiale n > 1000, quantiles en flottants dans `src/lib/statistics/`, 350 tests ; quantile hors des flottants → 0 ou ±∞ (à l'affichage de dire « < 10⁻³⁰⁰ »).
+- **Prochaine action** : L1b — les trois lois au registre et dans ` ```loi ` (`.poisson`, `.student`, `.khideux`), moments, refus, petites probabilités et « ≈ 1 » (Q-L1-4), binomiale jusqu'à 10⁶ ; nouveau worktree `ubumaths-wt-lois-post-bac-l1b`.
 - **En attente de David** : rien.
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath) ; `mp.quad` sur un intégrande minuscule = normaliser d'abord. Aucun dépôt d'`extern/` copié ni traduit. Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`).
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
+- **Worktree / branche** : aucun (celui de L1a retiré) ; L1b : à créer.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
