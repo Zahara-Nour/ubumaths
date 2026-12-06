@@ -7,6 +7,8 @@
  * Tests : scripts/__tests__/nuit.test.ts. Doc : docs/pratiques/tache-de-nuit.md.
  */
 
+import { commandeDeSessionClaude } from '../lots/commandes.ts';
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -103,7 +105,16 @@ export interface Night {
 	died?: string;
 	/** Nuit morte dont la notification n'est pas partie : reprise la nuit suivante. */
 	diedPending?: string;
+	/** Tri du matin : la ligne du bilan (absente sans rouge nouveau, et avant le 2026-12-06). */
+	triage?: string;
 }
+
+/**
+ * Tri du matin (David, 2026-12-06) : une session Claude ouverte en fin de nuit pour trier
+ * les rouges nouveaux, ou la raison de ne pas l'ouvrir.
+ */
+export type TriageDecision =
+	{ open: true; subject: string; branch: string } | { open: false; reason: string };
 
 /** Ce que dit le fichier verrou d'une nuit lancée. */
 export interface LockContent {
@@ -124,6 +135,12 @@ export type Args = { command: 'show' } | { command: 'run'; trial: boolean };
 // ============================================================================
 // Constantes
 // ============================================================================
+
+/** Au-delà, la machine ou la base a lâché plutôt que les tests : pas de tri (David, 2026-12-06). */
+export const TRIAGE_MAX = 15;
+const TRIAGE_PREFIX = 'trier-nuit-';
+/** Les rouges que le tri du matin rejoue : tests à l'écran et preuves d'écarts. */
+const TRIABLE = /^(test rouge|preuve cassée) : /;
 
 const WORST_FIRST: TestStatus[] = ['red', 'flaky', 'skipped', 'green'];
 const DAY_MS = 86_400_000;
@@ -328,6 +345,7 @@ export function isNight(value: unknown): value is Night {
 		(value.pending === undefined || isStringArray(value.pending)) &&
 		(value.died === undefined || typeof value.died === 'string') &&
 		(value.diedPending === undefined || typeof value.diedPending === 'string') &&
+		(value.triage === undefined || typeof value.triage === 'string') &&
 		(value.outages === undefined ||
 			(isStringArray(value.outages) &&
 				value.outages.every((k) => OUTAGE_KEYS.includes(k as OutageKey))))
@@ -559,6 +577,63 @@ export function newGaps(previous: Night[], current: Night): string[] {
 }
 
 // ============================================================================
+// Fonctions : tri du matin
+// ============================================================================
+
+/**
+ * Ouvrir ou non la session du tri du matin. `null` : aucun test rouge ni preuve cassée nouveaux. Jamais deux tris
+ * à la fois : celui d'une nuit d'avant encore ouvert (fenêtre tmux) l'empêche.
+ */
+export function triageDecision(
+	reds: string[],
+	windows: string[],
+	date: string
+): TriageDecision | null {
+	// Une panne d'étape ou une garde de doc ne se trie pas en rejouant : la session n'y peut rien
+	const triable = reds.filter((red) => TRIABLE.test(red));
+	if (triable.length === 0) return null;
+	if (triable.length > TRIAGE_MAX) {
+		return {
+			open: false,
+			reason: `${triable.length} rouges nouveaux, plus de ${TRIAGE_MAX} : la machine ou la base plutôt que les tests`
+		};
+	}
+	const running = windows.find((name) => name.startsWith(TRIAGE_PREFIX));
+	if (running !== undefined) return { open: false, reason: `${running} encore ouvert` };
+	return { open: true, subject: `${TRIAGE_PREFIX}${date}`, branch: `test/verifs-nuit-${date}` };
+}
+
+/** La commande de la fenêtre tmux du tri : `chemins` complète le PATH de launchd (sans `.zshrc`). */
+export function triageCommand(
+	date: string,
+	principal: string,
+	worktree: string,
+	chemins: string[]
+): string {
+	return commandeDeSessionClaude({
+		worktree,
+		principal,
+		argument: `/trier-nuit ${date}`,
+		nom: `${TRIAGE_PREFIX}${date}`,
+		chemins
+	});
+}
+
+/** La ligne du bilan : la décision, ou la panne à l'ouverture (texte). */
+export function triageLine(outcome: TriageDecision | string): string {
+	if (typeof outcome === 'string') return `⚠️ Tri du matin : pas ouvert, ${outcome}`;
+	return outcome.open
+		? `Tri du matin : session ${outcome.subject} ouverte (tmux, Remote Control)`
+		: `Tri du matin : pas ouvert (${outcome.reason})`;
+}
+
+/** Les mots ajoutés à la notification : sans détail ni barre oblique (`pnpm prevenir`). */
+export function triageNote(outcome: TriageDecision | string): string {
+	if (typeof outcome === 'string') return 'tri du matin en panne';
+	return outcome.open ? 'tri du matin ouvert' : 'pas de tri du matin';
+}
+
+// ============================================================================
 // Fonctions : bilan
 // ============================================================================
 
@@ -677,7 +752,8 @@ export function formatSummary(current: Night, previous: Night[]): string {
 		proofsBlock(current, previous),
 		verifsBlock(current),
 		guardsBlock(current),
-		faillesBlock(current)
+		faillesBlock(current),
+		current.triage ?? null
 	]
 		.filter((block): block is string => block !== null)
 		.join('\n\n');

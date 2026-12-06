@@ -84,6 +84,11 @@ import {
 	redsToNotify,
 	staleDays,
 	withPatience,
+	TRIAGE_MAX,
+	triageCommand,
+	triageDecision,
+	triageLine,
+	triageNote,
 	type FaillesData,
 	type Night
 } from '../nuit/logique.ts';
@@ -1113,6 +1118,80 @@ describe('failles : la 4e étape de la nuit', () => {
 	});
 });
 
+describe('tri du matin', () => {
+	const reds = (n: number) => Array.from({ length: n }, (_, i) => `test rouge : t${i}`);
+
+	it('aucun rouge nouveau : pas de session', () => {
+		expect(triageDecision([], [], '2026-12-07')).toBeNull();
+	});
+
+	it('pannes et gardes de doc seules : pas de session (ni test rouge, ni preuve cassée)', () => {
+		expect(
+			triageDecision(
+				['vérifications à l’écran : en panne (port pris)', 'garde de doc rouge : docs:check-links'],
+				[],
+				'2026-12-07'
+			)
+		).toBeNull();
+		expect(
+			triageDecision(['preuve cassée : V35 (x)', 'garde de doc rouge : y'], [], '2026-12-07')
+		).toMatchObject({ open: true });
+	});
+
+	it('des rouges nouveaux : session trier-nuit-<date>, branche et worktree à elle', () => {
+		expect(triageDecision(reds(4), ['main', 'ecarts-divers'], '2026-12-07')).toEqual({
+			open: true,
+			subject: 'trier-nuit-2026-12-07',
+			branch: 'test/verifs-nuit-2026-12-07'
+		});
+	});
+
+	it(`plus de ${TRIAGE_MAX} rouges nouveaux : pas de tri, la raison dite`, () => {
+		expect(triageDecision(reds(TRIAGE_MAX), [], '2026-12-07')).toMatchObject({ open: true });
+		const decision = triageDecision(reds(TRIAGE_MAX + 1), [], '2026-12-07');
+		expect(decision).toEqual({
+			open: false,
+			reason: `${TRIAGE_MAX + 1} rouges nouveaux, plus de ${TRIAGE_MAX} : la machine ou la base plutôt que les tests`
+		});
+	});
+
+	it('le tri de la veille encore ouvert : pas de second', () => {
+		expect(triageDecision(reds(2), ['trier-nuit-2026-12-06'], '2026-12-07')).toEqual({
+			open: false,
+			reason: 'trier-nuit-2026-12-06 encore ouvert'
+		});
+	});
+
+	it('commande : PATH de launchd complété, install dans le worktree, Claude depuis le dépôt principal', () => {
+		const c = triageCommand('2026-12-07', "/d/l'ubu", '/d/wt', ['/h/.local/bin', '/n/bin']);
+		expect(c).toBe(
+			`export PATH='/h/.local/bin:/n/bin':"$PATH" && cd '/d/wt' && pnpm install --prefer-offline && cd '/d/l'\\''ubu' && exec claude '/trier-nuit 2026-12-07' -n 'trier-nuit-2026-12-07' --remote-control 'trier-nuit-2026-12-07'; echo '⛔ lancement de trier-nuit-2026-12-07 raté'; exec zsh -l`
+		);
+	});
+
+	it('ligne du bilan et mot de la notification', () => {
+		expect(triageLine({ open: true, subject: 'trier-nuit-2026-12-07', branch: 'b' })).toBe(
+			'Tri du matin : session trier-nuit-2026-12-07 ouverte (tmux, Remote Control)'
+		);
+		expect(triageLine({ open: false, reason: 'x encore ouvert' })).toBe(
+			'Tri du matin : pas ouvert (x encore ouvert)'
+		);
+		expect(triageLine('tmux refusé')).toBe('⚠️ Tri du matin : pas ouvert, tmux refusé');
+		expect(triageNote({ open: true, subject: 's', branch: 'b' })).toBe('tri du matin ouvert');
+		expect(triageNote({ open: false, reason: 'r' })).toBe('pas de tri du matin');
+		expect(triageNote('panne')).toBe('tri du matin en panne');
+	});
+
+	it('le bilan montre la ligne du tri ; isNight l’accepte', () => {
+		const n = night({ triage: 'Tri du matin : pas ouvert (x)' });
+		expect(formatSummary(n, [night({ date: '2026-11-25' })])).toContain(
+			'Tri du matin : pas ouvert (x)'
+		);
+		expect(isNight(JSON.parse(JSON.stringify(n)))).toBe(true);
+		expect(isNight({ ...night(), triage: 3 })).toBe(false);
+	});
+});
+
 describe('pnpm nuit (le script)', () => {
 	const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
 	const INDEX = resolve(__dirname, '../nuit/index.ts');
@@ -1131,6 +1210,7 @@ describe('pnpm nuit (le script)', () => {
 			env: {
 				...process.env,
 				NUIT_ETAT: state,
+				NUIT_TRI: 'non',
 				NUIT_WORKTREE: join(state, 'pas-de-worktree'),
 				NUIT_REF: 'refs/nuit/inexistante',
 				// … et sa notification ne partirait pas (canal ntfy absent).
@@ -1220,6 +1300,7 @@ describe('pnpm nuit (le script)', () => {
 				env: {
 					...process.env,
 					NUIT_ETAT: state,
+					NUIT_TRI: 'non',
 					NUIT_WORKTREE: join(state, 'pas-de-worktree'),
 					NUIT_REF: 'refs/nuit/inexistante',
 					PREVENIR_CANAL: join(state, 'canal'),

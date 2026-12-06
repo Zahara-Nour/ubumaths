@@ -99,6 +99,10 @@ import {
 	staleDays,
 	struckIds,
 	withPatience,
+	triageCommand,
+	triageDecision,
+	triageLine,
+	triageNote,
 	type Advisory,
 	type BrokenProof,
 	type FaillesData,
@@ -107,8 +111,10 @@ import {
 	type ProofsData,
 	type Step,
 	type TestStatus,
+	type TriageDecision,
 	type VerifsData
 } from './logique.ts';
+import { ouvrirFenetre, preparerWorktree } from '../lots/effets.ts';
 import { VERIFS_PROJECTS } from '../../e2e/verifs/projets.ts';
 
 // ============================================================================
@@ -138,6 +144,8 @@ const LAST_RUN_WEBKIT = join(OUTPUTS, 'dernier-passage-webkit.json');
 const WATCH_MS = 30_000;
 const PORT = Number(process.env.NUIT_PORT ?? 5190);
 const REF = process.env.NUIT_REF ?? 'origin/main';
+/** Session tmux du tri du matin (celle de `pnpm ecarts lancer`). */
+const TRIAGE_TMUX = process.env.NUIT_TMUX ?? 'main';
 /** Pour essayer sans jouer toute la suite : `NUIT_VERIFS="carnet.spec.ts"` (arguments de Playwright). */
 const VERIFS_FILTER = (process.env.NUIT_VERIFS ?? '').split(' ').filter((a) => a !== '');
 const REGISTRY = 'docs/ecarts/registre.md';
@@ -883,6 +891,48 @@ function inspectLock(): {
 	};
 }
 
+/** Les fenêtres tmux de toutes les sessions (aucune si tmux ne tourne pas). */
+function tmuxWindows(): string[] {
+	const r = spawnSync('tmux', ['list-windows', '-a', '-F', '#{window_name}'], { encoding: 'utf8' });
+	return r.status === 0 ? r.stdout.split('\n').filter((name) => name !== '') : [];
+}
+
+/**
+ * Tri du matin (David, 2026-12-06) : s'il y a des rouges nouveaux, une session Claude
+ * `/trier-nuit <date>` dans un worktree à elle, fenêtre tmux, Remote Control. Elle ne merge
+ * jamais. `null` : rien à trier. Avec `--essai`, dit ce qu'elle ferait sans rien ouvrir.
+ */
+async function openTriage(
+	date: string,
+	reds: string[],
+	trial: boolean
+): Promise<TriageDecision | string | null> {
+	if (process.env.NUIT_TRI === 'non') return null;
+	const decision = triageDecision(reds, tmuxWindows(), date);
+	if (decision === null || !decision.open) return decision;
+	let depot: string;
+	try {
+		depot = await mainRepository();
+	} catch (error) {
+		return error instanceof Error ? error.message : String(error);
+	}
+	const worktree = join(dirname(depot), `ubumaths-wt-${decision.subject}`);
+	// `.zshrc` n'est pas lu sous launchd : claude (~/.local/bin) et pnpm (PATH de la tâche)
+	const paths = [join(homedir(), '.local/bin'), ...(process.env.PATH ?? '').split(':')].filter(
+		(dir) => dir !== ''
+	);
+	const command = triageCommand(date, depot, worktree, paths);
+	if (trial) {
+		console.log(`\n(essai) tri du matin : ${worktree}, tmux ${TRIAGE_TMUX}:${decision.subject}`);
+		console.log(`  ${command}`);
+		return decision;
+	}
+	const failure = preparerWorktree(depot, worktree, decision.branch);
+	if (failure !== null) return failure.split('\n')[0];
+	if (!ouvrirFenetre(TRIAGE_TMUX, decision.subject, depot, command)) return 'tmux refusé';
+	return decision;
+}
+
 /** Envoie la notification ; `true` si `pnpm prevenir` dit l'avoir envoyée. */
 async function notify(phrase: string): Promise<boolean> {
 	const sent = await run(
@@ -1001,6 +1051,8 @@ async function launch(trial: boolean): Promise<void> {
 		// La nuit morte d'avant, ou celle dont la notification n'était pas partie.
 		const died = lock.died ?? previous.at(0)?.diedPending ?? null;
 		if (died !== null) night.died = died;
+		const triage = await openTriage(date, redsToNotify(previous, night), trial);
+		if (triage !== null) night.triage = triageLine(triage);
 		console.log(formatSummary(night, previous));
 		if (trial) {
 			writeFileSync(join(STATE, 'essai.json'), `${JSON.stringify(night, null, '\t')}\n`);
@@ -1015,7 +1067,9 @@ async function launch(trial: boolean): Promise<void> {
 		const diedToNotify = diedNotified ? null : died;
 		if (reds.length > 0 || diedToNotify !== null) {
 			// Le message dit combien, rien du contenu : David lit le bilan par `pnpm nuit`.
-			if (!(await notify(notificationPhrase(reds, diedToNotify)))) {
+			const phrase = notificationPhrase(reds, diedToNotify);
+			const withTriage = triage === null ? phrase : `${phrase} ; ${triageNote(triage)}`;
+			if (!(await notify(withTriage))) {
 				if (reds.length > 0) night.pending = reds;
 				if (diedToNotify !== null) night.diedPending = diedToNotify;
 			}
