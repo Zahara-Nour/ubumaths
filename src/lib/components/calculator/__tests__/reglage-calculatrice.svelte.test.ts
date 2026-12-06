@@ -55,8 +55,8 @@ describe('case « Calculatrice » de l’éditeur (K3-N1)', () => {
 			apps: ['calculs', 'fonctions', 'suites', 'statistiques', 'probabilites', 'resoudre']
 		});
 		expect(button(container, 'Lycée').getAttribute('aria-pressed')).toBe('true');
-		// Les applications pas encore prêtes se cochent, annoncées « bientôt »
-		expect(container.textContent).toContain('Suites (bientôt)');
+		// Toutes prêtes depuis Suites (K10a) : aucune annoncée « bientôt »
+		expect(container.textContent).not.toContain('(bientôt)');
 
 		// Collège : ses applications à lui, toutes cochées
 		await userEvent.click(button(container, 'Collège'));
@@ -72,14 +72,13 @@ describe('case « Calculatrice » de l’éditeur (K3-N1)', () => {
 		expect(read()).toBeNull();
 	});
 
-	it('la dernière application ne se décoche pas ; sans application prête, un avertissement', async () => {
+	it('la dernière application ne se décoche pas ; Suites seule suffit (K10a)', async () => {
 		const { container, read } = await mount(['4'], { preset: 'lycee', apps: ['suites'] });
-		expect(checkbox(container, 'Suites (bientôt)').disabled).toBe(true);
-		expect(container.textContent).toContain("l'élève ne verra pas de bouton");
+		expect(checkbox(container, 'Suites').disabled).toBe(true);
+		expect(container.textContent).not.toContain("l'élève ne verra pas de bouton");
 
 		await userEvent.click(checkbox(container, 'Calculs'));
 		flushSync();
 		expect(read()).toEqual({ preset: 'lycee', apps: ['calculs', 'suites'] });
-		expect(container.textContent).not.toContain("l'élève ne verra pas de bouton");
 	});
 });
