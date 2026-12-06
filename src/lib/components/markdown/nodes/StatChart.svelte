@@ -530,11 +530,14 @@
 				<!-- `répartition: oui` (L1f) : la loi et sa fonction de répartition côte à côte,
 				     l'une sous l'autre quand la place manque (téléphone), et le curseur
 				     qui les relie (L1f-b) -->
-				<LawCdfPair
-					lawChart={(law.densityChart ?? law.chart)!}
-					cdfChart={law.cdfChart}
-					variable={law.variable}
-				/>
+				<!-- Une autre loi (aperçu en direct) : le curseur repart de la médiane -->
+				{#key law.cdfChart}
+					<LawCdfPair
+						lawChart={(law.densityChart ?? law.chart)!}
+						cdfChart={law.cdfChart}
+						variable={law.variable}
+					/>
+				{/key}
 				{#if law.chartNote}
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}

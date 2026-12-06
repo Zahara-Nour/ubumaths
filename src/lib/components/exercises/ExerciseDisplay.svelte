@@ -40,6 +40,7 @@
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
 	import { detailedCorrection } from '#lib/questions/correction-detail.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
 	import { exerciseCapitalPairs } from '#lib/questions/capital-pairs.ts';
 	import InCorrection from '#lib/components/markdown/InCorrection.svelte';
 
@@ -195,6 +196,8 @@
 
 	// Sens de `AB` (longueur ou produit) : le thème de l'exercice décide (Q-J)
 	provideCapitalPairs(() => exerciseCapitalPairs(exercise.topic));
+	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'un exercice (Q-F-1, L1f-b)
+	provideLawCursorOff();
 </script>
 
 <!-- ============================================================================ -->

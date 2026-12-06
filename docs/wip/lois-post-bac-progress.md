@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1f-b en cours._
+_Mis à jour le 2026-12-06, L1f-b prête (PR à ouvrir / ouverte)._
 
-- **État** : L1a à L1f-a mergées. **L1f-b en cours** (phase 0 § 6f validée, Q-F-1 à Q-F-4 en (a)) : curseur sous les deux dessins, bouton « Répartition » dans l'Atelier.
-- **Prochaine action** : tests rouges (scène : `cursor` de `CdfScene` ; composant ; Atelier), puis code.
-- **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`) : Q-F-4 (a) = retenu tant que la page est ouverte (à dire à David). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
+- **État** : L1a à L1f-a mergées. **L1f-b codée, revue faite** : curseur sous les deux dessins (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier ; tests verts, rendu vu (`test:verifs`).
+- **Prochaine action** : PR de L1f-b, CI, merge ; puis L1g (poignées de l'aire, Atelier seulement, Q-L1-6) — phase 0 § 6a déjà écrite.
+- **En attente de David** : rien (Q-F-4 : le choix du bouton vaut tant que la page est ouverte, signalé).
+- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -324,6 +324,10 @@ Worktree `ubumaths-wt-lois-post-bac-l1f-b`, branche `feat/lois-post-bac-l1f-b`. 
   exercices de fiche de l'élève (ExerciseDisplay, ExerciseModal).
 - Q-F-4 : une ligne rechargée n'a plus de dessin (vrai pour tous les dessins) : le choix vaut tant
   que la page est ouverte.
+- Revue Sonnet (2026-12-06), aucun bloquant : curseur oublié dans `exercises/ExerciseDisplay`
+  (page d'exercice de l'élève) → coupé ; `{#key}` autour de `LawCdfPair` (une autre loi : le
+  curseur repart de la médiane) ; G(0,01), bâtons coupés avant 0,5 : départ au dernier bâton
+  (testé). Laissé : l'aimantation aux entiers s'applique quel que soit le pas (sans effet faux).
 
 ## À la clôture
 

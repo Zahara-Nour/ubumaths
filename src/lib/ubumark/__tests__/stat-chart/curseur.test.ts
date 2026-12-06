@@ -126,6 +126,12 @@ describe('loi discrète', () => {
 		expect(stopAt(cursor, 3).text).toBe('F(3) = P(G ⩽ 3) ≈ 0,488');
 	});
 
+	it('G(0,01) : bâtons coupés avant la médiane, départ au dernier bâton dessiné', () => {
+		const cursor = cursorOf('G ~ G(0,01)');
+		expect(cursor.stops[cursor.start].x).toBe(cursor.stops.at(-1)!.x);
+		expect(cursor.stops[cursor.start].level).toBeLessThan(0.5);
+	});
+
 	it('P(3) : départ en 3', () => {
 		const cursor = cursorOf('N ~ P(3)');
 		expect(cursor.stops[cursor.start].x).toBe(3);
