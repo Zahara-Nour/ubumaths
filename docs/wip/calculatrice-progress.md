@@ -10,7 +10,7 @@ _Mis à jour le 2026-12-06, phase 0 de K9 écrite._
 - **État** : K9 (Résoudre) choisie par David (« je te laisse choisir »). Phase 0 écrite :
   § « K9 — phase 0 », sonde de 60 lignes dans la vraie ligne de Calculs (test jetable supprimé).
 - **Prochaine action** : attendre la validation de la phase 0 (Q-K9-1 à 6), puis tests rouges.
-- **En attente de David** : Q-K9-1 à Q-K9-6 (systèmes coupés en K9b ? sans intervalle ? etc.).
+- **En attente de David** : Q-K9-1 à Q-K9-6 (degrés tranchés : refus en DEG, K9-N3).
 - **Pièges en cours** : aucun solveur de systèmes dans mathAST ; en DEG, `résoudre cos(x) = 1/2`
   répond en radians (seule la voie par f est juste). Écarts V218, L149, L150, L151 au registre.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
@@ -2178,9 +2178,11 @@ x − y = 1`, `\begin{cases}`, « et » → « Je n'ai pas su lire cette express
   registre telle quelle (`S = …`), approchée en dessous (Q-K9-4).
 - **K9-N2** La commande `résoudre` est acceptée dans Calculs dès que Résoudre est présente (déjà
   prévu par `APP_COMMANDS`) ; « sur » se lit comme « dans ».
-- **K9-N3** Degrés : en DEG, les deux membres sont relus en degrés comme le corps d'une fonction
-  (`inAngleUnit`) : `cos(x) = 1/2` → `S = {−60 + 360k ; 60 + 360k, k ∈ ℤ}` ; `dans [0 ; 360]` →
-  `{60 ; 300}`.
+- **K9-N3** Degrés — **tranché par David (2026-12-06, « ok pour a ») : refus en DEG**. Une ligne
+  `résoudre` qui contient sin, cos, tan (ou leurs réciproques) en DEG → « Résoudre travaille en
+  radians : passe en RAD. » (comme `dériver`, `intégrer`, `limite`) ; `x² = 4`, `ln(x) = 2`
+  restent résolues en DEG. Raison : Résoudre est du lycée seul, les équations trigonométriques se
+  résolvent en radians (1re spé) ; la vraie correction en degrés n'a pas de cas réel.
 - **K9-N4** Décision 32 complétée : `f(x) = 0` sur f existante → « Remplacer f » / « Résoudre » /
   « Annuler » (Résoudre seulement si l'application est là).
 - **K9-N5** Noms : `a`, `f`, `g` de la calculatrice servent (`x² = a`, `f(x) = g(x)`).
