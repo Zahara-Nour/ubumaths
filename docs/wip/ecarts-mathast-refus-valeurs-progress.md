@@ -5,10 +5,10 @@
 _Mis à jour le 2026-12-06, ouverture du lot._
 
 - **État** : écarts sondés (§ « Sonde du 2026-12-06 »). V168, V169, V175 déjà corrigés (à clore
-  au registre). Phase 0 posée à David pour les huit autres.
-- **Prochaine action** : lire les réponses de David à la phase 0, puis preuves rouges dans
+  au registre). Phase 0 validée (§ « Phase 0 »).
+- **Prochaine action** : preuves rouges dans
   `tests/ecarts/mathast.test.ts` et corrections.
-- **En attente de David** : la phase 0 (§ « Phase 0 »).
+- **En attente de David** : rien.
 - **Pièges en cours** : sonder par `pnpm math` (calcul, refus) ; la valeur approchée (`decimal`,
   `fullDecimal`) se lit par `WebReplEngine.executeTyped` (script `tsx` jetable).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs` ·
@@ -37,4 +37,14 @@ valeurs approchées et les degrés).
 
 ## Phase 0
 
-Posée à David le 2026-12-06 (message de la session). Réponses : à venir.
+Posée et **validée par David le 2026-12-06** (« je valide tes recos ») :
+
+1. **V213** : `exp(i)` répond `e^i` comme `e^(i)` ; `ln(i)`, `ln(2i)`, `log(i)` refusés avec la
+   phrase de `ln(−2)`.
+2. **V214** : un morceau hors du domaine refuse tout le calcul, même multiplié par 0 ou élevé à
+   la puissance 0 (`0×ln(0)`, `ln(0)−ln(0)`, `ln(0)^0`, `arcsin(2)×0` dans la grille).
+3. **V193** : `a mod b` se lit `mod(a ; b)`, même priorité que × (`2 + 7 mod 3` = 3) ; reste
+   positif comme `mod(…)` (`7 mod -3` = 1).
+4. **V174, V170 à V173** (sans choix) : `f(1,5) = 2,25` vrai ; valeurs approchées justes au
+   dernier chiffre affiché (`≈ 1,0000 × 10⁻¹²`, « ≈ » pour `e^(10⁻¹⁰) − 1`,
+   `floor(e^40)` = 235385266837019985, `floor(1 − π·10⁻²⁰)` = 0), refus plutôt qu'un nombre faux.

@@ -650,19 +650,85 @@ describe('V202 — lois : X = 5 après une loi sur X', () => {
 	});
 });
 
-describe('V213 — une fonction appliquée à un nombre complexe garde sa partie imaginaire', () => {
-	// Aujourd'hui : la partie imaginaire disparaît (exp(i) → e, ln(2i) → ln(2), ln(i) → 0).
-	// La réponse attendue (valeur complexe ou refus) reste à choisir : la preuve dit
-	// seulement que ces réponses fausses ne sortent plus.
-	it.each([
-		['exp(i)', 'e'],
-		['ln(2i)', 'ln(2)'],
-		['ln(i)', '0'],
-		['log(i)', '0']
-	])('%s ne répond pas %s', (input, faux) => {
-		const result = run(input);
-		expect('output' in result ? result.output : '').not.toBe(faux);
+/** La réponse du registre (valeur approchée comprise), contexte vide. */
+function typed(line: string) {
+	return new WebReplEngine().executeTyped(line, {
+		values: new Map(),
+		functions: {},
+		names: new Map()
 	});
+}
+
+describe('V170 — valeur approchée de ln(1+10^(-12)) juste au dernier chiffre', () => {
+	// Aujourd'hui : 1,0001 × 10⁻¹² (erreur du flottant sur 1 + 10⁻¹²).
+	it('≈ 1,0000 × 10⁻¹²', () => {
+		expect(typed('ln(1+10^(-12))').decimal).toBe('1{,}0000 \\times 10^{-12}');
+	});
+});
+
+describe('V171 — valeur approchée arrondie non déclarée exacte', () => {
+	// Aujourd'hui : « = 1 × 10⁻¹⁰ », déclarée exacte.
+	it('e^(10^(-10)) - 1 : arrondie', () => {
+		expect(typed('e^(10^(-10))-1').decimalExact).toBe(false);
+	});
+});
+
+describe('V172 — valeur approchée de tan près de π/2 juste au dernier chiffre', () => {
+	// Aujourd'hui : 37320539,6344.
+	it('tan(1,5707963) ≈ 37320539,5867', () => {
+		expect(typed('tan(1.5707963)').decimal).toBe('37320539{,}5867');
+	});
+});
+
+describe('V173 — partie entière d’une valeur venue d’un flottant', () => {
+	// Aujourd'hui : 235385266837019168 et 1.
+	it('floor(e^40) = 235385266837019985', () => {
+		expect(textOf(run('floor(e^40)'))).toBe('235385266837019985');
+	});
+	it('floor(1 - π·10^(-20)) = 0', () => {
+		expect(textOf(run('floor(1-π*10^(-20))'))).toBe('0');
+	});
+});
+
+describe('V174 — égalité avec une fonction appliquée à un décimal à virgule', () => {
+	// Aujourd'hui : « false ».
+	it('f(x) = x^2 puis f(1,5) = 2,25 : vrai', () => {
+		expect(textOf(runAll('f(x)=x^2', 'f(1,5)=2,25'))).toBe('true');
+	});
+});
+
+describe('V193 — a mod b se lit mod(a ; b)', () => {
+	// Aujourd'hui : « 7dmo-3 », « Nombre « 3 » écrit après un facteur ».
+	it.each([
+		['10 mod 3', '1'],
+		['7 mod -3', '1'],
+		['2+7 mod 3', '3']
+	])('%s = %s', (input, expected) => {
+		expect(textOf(run(input))).toBe(expected);
+	});
+});
+
+describe('V213 — une fonction appliquée à un nombre complexe garde sa partie imaginaire', () => {
+	// Aujourd'hui : exp(i) → e, ln(2i) → ln(2), ln(i) → 0, log(i) → 0.
+	// Phase 0 (David, 2026-12-06) : exp(i) comme e^(i) ; ln, log d'un complexe refusés.
+	it('exp(i) répond e^i', () => {
+		expect(textOf(run('exp(i)'))).toBe('e^i');
+	});
+	it.each(['ln(2i)', 'ln(i)', 'log(i)'])('%s est refusé comme ln(-2)', (input) => {
+		const result = run(input);
+		expect(result.kind).toBe('refus');
+		expect(textOf(result)).toBe(textOf(run('ln(-2)')));
+	});
+});
+
+describe('V214 — un morceau hors du domaine refuse tout le calcul', () => {
+	// Aujourd'hui : 0, 0, 1, 0, 0 (le calcul exact simplifie d'abord).
+	it.each(['0*ln(0)', 'ln(-1)*0', 'arcsin(2)*0', 'ln(0)-ln(0)', 'ln(0)^0'])(
+		'%s est refusé',
+		(input) => {
+			expect(run(input).kind).toBe('refus');
+		}
+	);
 });
 
 describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée', () => {
