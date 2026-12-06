@@ -28,7 +28,7 @@ import {
 import { computeNumericValueOrInfinity } from '#lib/mathAST/eval/numeric-value.ts';
 import { textbookWriting } from '#lib/mathAST/reciprocal/writing.ts';
 import { solve } from '#lib/mathAST/solve/solve.ts';
-import { isSolverFailure } from '#lib/mathAST/solve/types.ts';
+import { hasPeriodicFamily, isSolverFailure } from '#lib/mathAST/solve/types.ts';
 import { equals, variable as variableNode } from '#lib/mathAST/factory.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
 import { hideIndexedNames } from '#lib/mathAST/common/indexed-names.ts';
@@ -325,7 +325,7 @@ function letteredFormula(
 	let solutions;
 	try {
 		const solved = solve(equals(variableNode(y), lettered), { variable: INTERNAL_LETTER });
-		if (isSolverFailure(solved) || solved.periodicSolutions) return null;
+		if (isSolverFailure(solved) || hasPeriodicFamily(solved)) return null;
 		solutions = solved.solutions;
 	} catch {
 		return null;

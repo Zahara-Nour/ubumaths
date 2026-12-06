@@ -67,7 +67,7 @@ import {
 	solveOnRanks
 } from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
-import { isSolverFailure } from '../../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
 import {
 	isFunction,
 	isInfinity,
@@ -2019,6 +2019,16 @@ export class SolveCommand extends BaseCommand {
 				const exactSet = solutionsSetText(result.solutions, writing);
 				const approximateSet = approximateSolutionsText(result.solutions);
 				const periodicText = periodicSolutionsText(result, writing);
+				// Une famille qui ne s'écrit pas (`sin x / (x − π)` : kπ privé de π)
+				// n'est pas la liste d'une période : `S = {0}` passait pour toutes
+				// les solutions (V149). Refus honnête, l'intervalle borné les énumère.
+				if (periodicText === null && hasPeriodicFamily(result)) {
+					return {
+						success: false,
+						output: '',
+						error: { code: EQUATION_UNSOLVED, message: INFINITELY_MANY_MESSAGE }
+					};
+				}
 				const exactText = periodicText ?? exactSet;
 				const decimalText = periodicText ?? approximateSet ?? exactSet;
 				const canToggle = periodicText === null && approximateSet !== null;

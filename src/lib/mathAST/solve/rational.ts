@@ -23,6 +23,14 @@ import type { MathNode, RelationNode } from '../types';
 import type { PeriodicSolutionFamily, Solution, SolveResult, SolveOptions } from './types';
 import { isSolverFailure } from './types';
 import { differencePeriodicFamily } from './periodic';
+import {
+	type FamilyCuts,
+	type FamilyOnDomain,
+	combineCuts,
+	cutsOfExpression,
+	familyOnCuts,
+	firstMembers
+} from './family-domain';
 import type { SolveStepRecorder } from './types';
 import { canonicalForm } from '../normal';
 import { equals, number } from '../factory';
@@ -166,7 +174,39 @@ export function tryRationalDecomposition(
 		validSolutions.push(enriched);
 	}
 
+	// La famille du numérateur sur le domaine du quotient, quand les chemins
+	// ci-dessous ne la gardent pas entière : `tan x + 1/tan x = 2` (tan non
+	// définie partout, V145), `sin x / x` (kπ privé de 0 → k ∈ ℤ*, V149),
+	// `sin 2x / (sin x (x − π/2))`, dont toutes les solutions listées sont
+	// des pôles.
+	const onDomain = (): SolveResult | null => {
+		const candidate = numResult.periodicSolutions ?? numResult.droppedPeriodicSolutions;
+		if (candidate === undefined) return null;
+		const cut = quotientFamilyOnDomain(
+			candidate,
+			expr,
+			[numerator, ...denominatorsToCheck],
+			denominatorsToCheck,
+			variable,
+			solveFn
+		);
+		if (cut === null) return null;
+		return {
+			variable,
+			status: 'multiple',
+			solutions: cut.kind === 'whole' ? validSolutions : firstMembers(cut.family),
+			equationType: 'rational',
+			strategy: 'algebraic',
+			steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+			...(cut.kind === 'whole'
+				? { periodicSolutions: cut.family }
+				: { droppedPeriodicSolutions: candidate, restrictedSolutions: cut.family })
+		};
+	};
+
 	if (validSolutions.length === 0) {
+		const onQuotientDomain = onDomain();
+		if (onQuotientDomain !== null) return onQuotientDomain;
 		return {
 			variable,
 			status: 'no-solution',
@@ -211,6 +251,11 @@ export function tryRationalDecomposition(
 			? familyWithoutPoles(numeratorFamily, denominatorsToCheck, variable, solveFn)
 			: null;
 
+	if (family === undefined && reduced === null) {
+		const onQuotientDomain = onDomain();
+		if (onQuotientDomain !== null) return onQuotientDomain;
+	}
+
 	if (reduced !== null) {
 		return {
 			variable,
@@ -232,6 +277,12 @@ export function tryRationalDecomposition(
 		steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
 		...(numResult.periodicSolutions !== undefined &&
 			family === undefined && { droppedPeriodicSolutions: numResult.periodicSolutions }),
+		// Famille déjà écartée par le numérateur (`cos x · √(sin x)`, domaine
+		// non lu) : elle suit, sinon la liste d'une période passait pour complète
+		...(numResult.periodicSolutions === undefined &&
+			numResult.droppedPeriodicSolutions !== undefined && {
+				droppedPeriodicSolutions: numResult.droppedPeriodicSolutions
+			}),
 		...(family !== undefined && {
 			periodicSolutions: family,
 			...(numResult.displayFamilies !== undefined && {
@@ -290,6 +341,60 @@ function familyWithoutPoles(
 				: differencePeriodicFamily(rest, poles.periodicSolutions, []);
 	}
 	return rest;
+}
+
+/**
+ * La famille sur le domaine du quotient : coupes du domaine de l'expression
+ * (à défaut, de chacun de ses morceaux : numérateur, dénominateurs), et zéros
+ * de chaque dénominateur retirés. `null` si un domaine ne se lit pas, si un
+ * dénominateur ne se résout pas, ou si la famille coupée ne s'écrit pas.
+ *
+ * Un dénominateur dont la famille de zéros est elle-même écartée
+ * (`√x sin x` : kπ, k ∈ ℕ) retire la famille entière : les membres retirés
+ * en trop sont hors de son domaine, donc déjà coupés.
+ */
+function quotientFamilyOnDomain(
+	family: PeriodicSolutionFamily,
+	whole: MathNode,
+	parts: readonly MathNode[],
+	denominators: readonly MathNode[],
+	variable: string,
+	solveFn: (eq: RelationNode, options?: SolveOptions) => SolveResult
+): FamilyOnDomain | null {
+	const cuts: FamilyCuts[] = [];
+	const wholeCuts = cutsOfExpression(whole, variable);
+	if (wholeCuts !== null) cuts.push(wholeCuts);
+	for (const part of parts) {
+		const partCuts = cutsOfExpression(part, variable);
+		if (partCuts === null) return null;
+		cuts.push(partCuts);
+	}
+	for (const denominator of denominators) {
+		let poles: SolveResult;
+		try {
+			poles = solveFn(equals(denominator, number('0')), { variable, verbosity: 'result' });
+		} catch {
+			return null;
+		}
+		if (isSolverFailure(poles) || poles.status === 'infinite') return null;
+		const polesFamily = poles.periodicSolutions ?? poles.droppedPeriodicSolutions;
+		cuts.push(
+			polesFamily === undefined
+				? { lower: null, removedFamilies: [], removedPoints: poles.solutions }
+				: {
+						lower: null,
+						removedFamilies: [
+							{
+								baseSolutions: polesFamily.baseSolutions,
+								period: polesFamily.period,
+								periodNumeric: polesFamily.periodNumeric
+							}
+						],
+						removedPoints: [...(polesFamily.isolatedSolutions ?? []), ...poles.solutions]
+					}
+		);
+	}
+	return familyOnCuts(family, combineCuts(cuts));
 }
 
 // =============================================================================

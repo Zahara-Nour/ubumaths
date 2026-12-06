@@ -25,7 +25,7 @@ import { subtract } from '../../factory';
 import { isInfinity } from '../../guards';
 import { toCustom } from '../../custom-generator';
 import { solve } from '../../solve';
-import { isSolverFailure } from '../../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
 import { solveInequality } from '../../solve/inequality';
 import { intersect } from '../../domain/algebra';
 import { computeDomain } from '../../domain/compute';
@@ -450,7 +450,7 @@ function equationOnRanks(relation: RelationNode, first: number, within: Domain |
 	try {
 		const result = solve(relation, { variable: RANK });
 		if (isSolverFailure(result)) return unsolved;
-		if (result.periodicSolutions !== undefined) return { ok: false, message: UNRANKED };
+		if (hasPeriodicFamily(result)) return { ok: false, message: UNRANKED };
 		if (result.status === 'infinite') {
 			if (result.domainUnresolved !== undefined) return unsolved;
 			const runs = within === null ? [{ from: first, to: Infinity }] : ranksOf(within, first);

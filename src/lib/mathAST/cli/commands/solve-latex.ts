@@ -21,9 +21,9 @@
 
 import type { MathNode } from '../../types';
 import type { SolveResult, Solution } from '../../solve';
-import type { PeriodicSolutionFamily } from '../../solve/types';
+import type { FamilyIntegers, PeriodicSolutionFamily } from '../../solve/types';
 import { mergePeriodicFamilies } from '../../solve/periodic';
-import { isSolverFailure } from '../../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
 import type { Domain, IntervalSet } from '../../domain/types';
 import type { ZeroInfo } from '../../sign/types';
 import type { AnswerQuantity } from '../web/types';
@@ -416,9 +416,11 @@ function degreeMembers(
  */
 function familyMembers(
 	periodic: PeriodicSolutionFamily,
-	writing: SolutionWriting
+	writing: SolutionWriting,
+	reduce = true
 ): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
-	const family = shortestFamily(periodic);
+	// Une famille restreinte garde SA base : k ∈ ℕ* compte à partir d'elle
+	const family = reduce ? shortestFamily(periodic) : periodic;
 	if (family.baseSolutions.length === 0) return null;
 	if (writing.degrees === true) {
 		const inDegrees = degreeMembers(family, writing.decimal);
@@ -471,22 +473,52 @@ function isolatedMembers(
  * une période par famille, `sin 2x = sin x` → 2kπ ou π/3 + 2kπ/3), sinon la
  * famille réunie.
  */
-function periodicMembers(
-	result: SolveResult,
-	writing: SolutionWriting
-): { readonly latex: readonly string[]; readonly text: readonly string[] } | null {
-	if (result.periodicSolutions === undefined) return null;
+function periodicMembers(result: SolveResult, writing: SolutionWriting): PeriodicMembers | null {
+	const restricted =
+		result.periodicSolutions === undefined ? result.restrictedSolutions : undefined;
+	const periodic =
+		restricted === undefined
+			? result.periodicSolutions
+			: {
+					baseSolutions: [restricted.base],
+					period: restricted.period,
+					periodNumeric: restricted.periodNumeric,
+					...(restricted.isolatedSolutions && { isolatedSolutions: restricted.isolatedSolutions })
+				};
+	if (periodic === undefined) return null;
 	// Un point isolé sans mesure simple en degrés : toute la réponse en radians
-	const inDegrees = isolatedMembers(result.periodicSolutions, writing);
+	const inDegrees = isolatedMembers(periodic, writing);
 	const used = inDegrees === null ? { ...writing, degrees: false } : writing;
-	const isolated = inDegrees ?? isolatedMembers(result.periodicSolutions, used);
-	const members = familiesMembers(result, result.periodicSolutions, used);
+	const isolated = inDegrees ?? isolatedMembers(periodic, used);
+	const members =
+		restricted === undefined
+			? familiesMembers(result, periodic, used)
+			: familyMembers(periodic, used, false);
 	if (isolated === null || members === null) return null;
+	const integers = INTEGERS[restricted?.integers ?? 'ℤ'];
 	return {
 		latex: [...isolated.latex, ...members.latex],
-		text: [...isolated.text, ...members.text]
+		text: [...isolated.text, ...members.text],
+		integersLatex: integers.latex,
+		integersText: integers.text
 	};
 }
+
+/** Les membres écrits d'une famille, et l'ensemble de ses rangs k. */
+interface PeriodicMembers {
+	readonly latex: readonly string[];
+	readonly text: readonly string[];
+	readonly integersLatex: string;
+	readonly integersText: string;
+}
+
+/** L'ensemble des rangs k, en LaTeX et en texte (V147, V149 : ℕ, ℕ*, ℤ*). */
+const INTEGERS: Readonly<Record<FamilyIntegers | 'ℤ', { latex: string; text: string }>> = {
+	ℤ: { latex: '\\mathbb{Z}', text: 'ℤ' },
+	'ℤ*': { latex: '\\mathbb{Z}^*', text: 'ℤ*' },
+	ℕ: { latex: '\\mathbb{N}', text: 'ℕ' },
+	'ℕ*': { latex: '\\mathbb{N}^*', text: 'ℕ*' }
+};
 
 /** Les membres des familles seules : l'écriture du manuel d'abord, sinon la famille réunie. */
 function familiesMembers(
@@ -516,7 +548,7 @@ function periodicLatex(
 ): string | null {
 	const members = periodicMembers(result, writing);
 	if (members === null) return null;
-	return `S = \\left\\{ ${members.latex.join(' \\,;\\, ')} ,\\; k \\in \\mathbb{Z} \\right\\}`;
+	return `S = \\left\\{ ${members.latex.join(' \\,;\\, ')} ,\\; k \\in ${members.integersLatex} \\right\\}`;
 }
 
 /**
@@ -531,7 +563,7 @@ export function periodicSolutionsText(
 ): string | null {
 	const members = periodicMembers(result, writing);
 	if (members === null) return null;
-	return `S = {${members.text.join(' ; ')}, k ∈ ℤ}`;
+	return `S = {${members.text.join(' ; ')}, k ∈ ${members.integersText}}`;
 }
 
 /**
@@ -619,7 +651,7 @@ function isRationalWriting(node: MathNode): boolean {
  */
 export function solutionQuantities(result: SolveResult): AnswerQuantity[] | null {
 	if (result.status !== 'unique' && result.status !== 'multiple') return null;
-	if (result.solutions.length === 0 || result.periodicSolutions !== undefined) return null;
+	if (result.solutions.length === 0 || hasPeriodicFamily(result)) return null;
 	const quantities: AnswerQuantity[] = [];
 	for (const [index, s] of sorted(result.solutions).entries()) {
 		if (s.condition !== undefined) return null;
@@ -760,7 +792,7 @@ export function solutionsLatex(
 			if (periodic !== null) return periodic;
 			// Une famille qu'on ne sait pas écrire : ne pas la faire passer pour
 			// un nombre fini de solutions
-			if (result.periodicSolutions !== undefined) return null;
+			if (hasPeriodicFamily(result)) return null;
 			if (hasApproximateSolution(result.solutions)) return approximateSetLatex(result.solutions);
 			const ordered = sorted(result.solutions);
 			const common = commonCondition(ordered);
@@ -801,7 +833,7 @@ export function solutionsLatex(
  */
 export function solutionsApproximationLatex(result: SolveResult): string | null {
 	if (result.status !== 'unique' && result.status !== 'multiple') return null;
-	if (result.solutions.length === 0 || result.periodicSolutions !== undefined) return null;
+	if (result.solutions.length === 0 || hasPeriodicFamily(result)) return null;
 	if (periodicLatex(result) !== null) return null;
 	// La réponse est déjà approchée : le bouton redirait la même chose (C10a-L2)
 	if (hasApproximateSolution(result.solutions)) return null;

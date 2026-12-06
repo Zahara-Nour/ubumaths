@@ -57,12 +57,19 @@ import type {
 	SolvingStrategy,
 	EquationSolver
 } from './types';
-import { DEFAULT_SOLVE_OPTIONS, SolveError, isSolverFailure } from './types';
+import { DEFAULT_SOLVE_OPTIONS, SolveError, hasPeriodicFamily, isSolverFailure } from './types';
 import { trySubstitution } from './substitution';
 import { tryLiteralParameter } from './literal-parameter';
 import { trySinCosRatio } from './sin-cos-ratio';
 import { tryTrigEquality } from './trig-equality';
 import { mergePeriodicFamilies } from './periodic';
+import {
+	type FamilyOnDomain,
+	combineCuts,
+	cutsOfExpression,
+	familyOnCuts,
+	firstMembers
+} from './family-domain';
 import { isDelimiter, isDivision, isMultiplication, isOpposite, isRelation } from '../guards';
 import {
 	classifyEquation,
@@ -395,6 +402,10 @@ function familyOfSubResults(
 	subResults: readonly SolveResult[]
 ): PeriodicSolutionFamily | null | 'incomplete' {
 	const withSolutions = subResults.filter((r) => r.solutions.length > 0);
+	// Une famille écartée ne se recopie pas en points isolés
+	if (withSolutions.some((r) => r.periodicSolutions === undefined && hasPeriodicFamily(r))) {
+		return 'incomplete';
+	}
 	const families = withSolutions.flatMap((r) => (r.periodicSolutions ? [r.periodicSolutions] : []));
 	if (families.length === 0) return null;
 	const isolated = withSolutions.flatMap((r) => (r.periodicSolutions ? [] : r.solutions));
@@ -483,8 +494,12 @@ function tryProductDecomposition(
 
 			allSolutions.push(...factorResult.solutions.map(ensureApproximate));
 
-			if (factorResult.periodicSolutions) {
-				periodicFamilies.push(factorResult.periodicSolutions);
+			// Une famille écartée par le facteur (`sin x / x`) est recoupée plus
+			// bas par le domaine de chaque facteur : la prendre pour une liste
+			// finie perdait ses autres membres.
+			const factorFamily = factorResult.periodicSolutions ?? factorResult.droppedPeriodicSolutions;
+			if (factorFamily) {
+				periodicFamilies.push(factorFamily);
 			} else {
 				isolatedSolutions.push(...factorResult.solutions.map(ensureApproximate));
 			}
@@ -507,22 +522,47 @@ function tryProductDecomposition(
 	// Plusieurs familles (sin x · cos x) : on les RÉUNIT — n'attacher que la
 	// première faisait perdre des zéros au module de signe. Sans période
 	// commune, on rend la main : jamais de famille partielle.
-	const family = productFamily(periodicFamilies, isolatedSolutions);
-	if (periodicFamilies.length > 0 && family === null) return null;
+	const merged = productFamily(periodicFamilies, isolatedSolutions);
+	if (periodicFamilies.length > 0 && merged === null) return null;
 
 	const deduplicated = deduplicateSolutions(allSolutions);
 	deduplicated.sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0));
 
+	const onDomain =
+		merged === null ? null : productFamilyOnDomain(merged, variableFactors, variable);
+	const family = onDomain?.kind === 'whole' ? onDomain.family : null;
+	const restricted = onDomain?.kind === 'restricted' ? onDomain.family : undefined;
+
 	return {
 		variable,
 		// Une famille périodique, c'est une infinité de solutions.
-		status: deduplicated.length === 1 && family === null ? 'unique' : 'multiple',
-		solutions: deduplicated,
+		status: deduplicated.length === 1 && merged === null ? 'unique' : 'multiple',
+		solutions: restricted === undefined ? deduplicated : firstMembers(restricted),
 		equationType: 'mixed',
 		strategy: 'algebraic',
 		steps: recorder.getStepsFiltered(opts.verbosity),
-		...(family ? { periodicSolutions: family } : {})
+		...(family ? { periodicSolutions: family } : {}),
+		...(merged !== null && family === null && { droppedPeriodicSolutions: merged }),
+		...(restricted !== undefined && { restrictedSolutions: restricted })
 	};
+}
+
+/**
+ * La famille d'un produit nul sur le domaine de ses facteurs : un membre où un
+ * facteur n'est pas défini n'est pas solution. `√(x − 2) cos x = 0` →
+ * π/2 + kπ, k ∈ ℕ* (V147) ; `tan(x − 1) sin(2x − 2) = 0` → 1 + kπ (V148).
+ * `null` quand un domaine ne se lit pas ou que la famille coupée ne s'écrit
+ * pas : la famille est alors écartée (`droppedPeriodicSolutions`), jamais
+ * rendue entière par défaut.
+ */
+function productFamilyOnDomain(
+	family: PeriodicSolutionFamily,
+	factors: readonly MathNode[],
+	variable: string
+): FamilyOnDomain | null {
+	const cuts = factors.map((factor) => cutsOfExpression(unwrapGrouping(factor), variable));
+	if (cuts.some((cut) => cut === null)) return null;
+	return familyOnCuts(family, combineCuts(cuts.filter((cut) => cut !== null)));
 }
 
 // =============================================================================
@@ -871,12 +911,17 @@ function tryPowerDecomposition(
 
 	return {
 		variable,
-		status: solutions.length === 1 ? 'unique' : 'multiple',
+		status: solutions.length === 1 && !hasPeriodicFamily(baseResult) ? 'unique' : 'multiple',
 		solutions,
 		equationType: 'mixed',
 		strategy: 'algebraic',
 		steps: recorder.getStepsFiltered(opts.verbosity),
-		...(baseResult.periodicSolutions ? { periodicSolutions: baseResult.periodicSolutions } : {})
+		...(baseResult.periodicSolutions ? { periodicSolutions: baseResult.periodicSolutions } : {}),
+		// La famille écartée et sa forme coupée suivent : (√x sin x)² = 0
+		...(baseResult.droppedPeriodicSolutions && {
+			droppedPeriodicSolutions: baseResult.droppedPeriodicSolutions
+		}),
+		...(baseResult.restrictedSolutions && { restrictedSolutions: baseResult.restrictedSolutions })
 	};
 }
 
@@ -1785,7 +1830,7 @@ function trySquareRootIsolation(
 		} finally {
 			radicalDecompositionDepth--;
 		}
-		if (isSolverFailure(subResult) || subResult.periodicSolutions) return null;
+		if (isSolverFailure(subResult) || hasPeriodicFamily(subResult)) return null;
 		if (subResult.status === 'infinite') return null;
 
 		let vAt: (x: number) => number;
@@ -1874,8 +1919,14 @@ function filterSolutionsByDomain(
 		}
 	}
 
+	// Une famille, gardée ou écartée, c'est une infinité de solutions : la
+	// liste d'une période réduite à un membre n'en fait pas une solution unique
 	const newStatus: import('./types').SolutionStatus =
-		kept.length === 0 ? 'no-solution' : kept.length === 1 ? 'unique' : result.status;
+		kept.length === 0
+			? 'no-solution'
+			: kept.length === 1 && !hasPeriodicFamily(result)
+				? 'unique'
+				: result.status;
 
 	return {
 		...withoutExcludedIsolated(result, kept),
@@ -2078,6 +2129,16 @@ function withIndexedRestored(
 		}),
 		...(result.droppedPeriodicSolutions && {
 			droppedPeriodicSolutions: restoreFamily(result.droppedPeriodicSolutions)
+		}),
+		...(result.restrictedSolutions && {
+			restrictedSolutions: {
+				...result.restrictedSolutions,
+				base: restoreSolution(result.restrictedSolutions.base),
+				period: restore(result.restrictedSolutions.period),
+				...(result.restrictedSolutions.isolatedSolutions && {
+					isolatedSolutions: result.restrictedSolutions.isolatedSolutions.map(restoreSolution)
+				})
+			}
 		}),
 		...(result.displayFamilies && { displayFamilies: result.displayFamilies.map(restoreFamily) })
 	};

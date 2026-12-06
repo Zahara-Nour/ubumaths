@@ -27,7 +27,7 @@
 
 import type { FunctionNode, MathNode, RelationNode } from '../types';
 import type { Solution, SolveOptions, SolveResult, SolveStep } from './types';
-import { isSolverFailure } from './types';
+import { hasPeriodicFamily, isSolverFailure } from './types';
 import {
 	add,
 	equals,
@@ -151,7 +151,7 @@ function solveBranches(
 	const results: SolveResult[] = [];
 	for (const branch of branches) {
 		const result = solve(branch, { variable, verbosity: opts.verbosity });
-		if (isSolverFailure(result) || result.periodicSolutions) return null;
+		if (isSolverFailure(result) || hasPeriodicFamily(result)) return null;
 		results.push(result);
 	}
 
@@ -344,7 +344,7 @@ function solveAbsoluteEqualsExpression(
 	const branchSteps: SolveStep[] = [];
 	for (const branch of [equals(subtract(u, v), number('0')), equals(add(u, v), number('0'))]) {
 		const result = solve(branch, { variable, verbosity: opts.verbosity });
-		if (isSolverFailure(result) || result.periodicSolutions || result.status === 'infinite') {
+		if (isSolverFailure(result) || hasPeriodicFamily(result) || result.status === 'infinite') {
 			return null;
 		}
 		branchSteps.push(...result.steps);

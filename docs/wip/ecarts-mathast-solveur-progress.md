@@ -73,6 +73,19 @@ PR 3 le reste (V141, V142, V150, V197, V198).
 
 ## Journal
 
+### 2026-12-06 — PR 2 : familles périodiques (V145 à V149)
+
+- Worktree `ubumaths-wt-ecarts-mathast-solveur-periodiques`, branche `fix/ecarts-mathast-solveur-periodiques`.
+- **V146** : `extractLinearForm` rend `2·1` pour le coefficient de `2(x + 1)` ; `createLinearPeriodicExclusion` le lisait non rationnel et passait aux valeurs approchées. `foldedRational` (`domain/compute.ts`) plie l'arithmétique des constantes. Écriture : celle de `tan(2x+2)` aujourd'hui, `−1 + π/4 + kπ/2` (pas `π/4 − 1`, ordre des termes non changé).
+- **Module neuf `solve/family-domain.ts`** : le domaine lu en « coupes » (borne inférieure d'un seul intervalle non majoré, familles retirées, points retirés) ; `familyOnCuts` rend la famille entière (privée de familles par la brique) ou restreinte à une base et des rangs ℕ / ℕ* / ℤ*, sinon `null`. Domaine illisible (deux intervalles, borne supérieure, non calculé) → `null`.
+- **Type** : `RestrictedSolutionFamily` (`restrictedSolutions`), toujours avec `droppedPeriodicSolutions`, jamais avec `periodicSolutions` : les lecteurs existants voient une famille écartée. `hasPeriodicFamily(result)` (gardée OU écartée) remplace `periodicSolutions` seul dans les lecteurs qui refusent une famille (valeur absolue, paramètre littéral, radical, changement de variable, morceaux, rangs entiers, réciproque ×2) : ils prenaient déjà la liste d'une période de `sin x / x` pour complète.
+- **Produit nul (V147, V148)** : coupes du domaine de CHAQUE facteur (`√x tan x` se lit facteur par facteur, pas en entier). Domaine illisible ou famille non écrite → famille écartée, jamais rendue entière par défaut.
+- **Quotient (V145, V149)** : quand les chemins existants ne gardent pas la famille, coupes du domaine de l'expression (à défaut de ses morceaux) et zéros des dénominateurs retirés (une famille de pôles elle-même écartée est retirée entière : le surplus est hors du domaine).
+- **Affichage** : `k ∈ ℕ*` (texte), `k \in \mathbb{N}^*` (LaTeX). Famille écartée sans écriture → refus « Une infinité de solutions… dans [0 ; 10] » au lieu de la liste d'une période (`sin x / (x − π)` : kπ privé de π, rang 1, aucune écriture validée).
+- Statut : une famille (gardée ou écartée) n'est jamais « unique » (`filterSolutionsByDomain`).
+- Piège : le numérateur d'un quotient peut rendre une famille ÉCARTÉE (`cos x · √(sin x)`) ; le quotient doit la propager (`periodique-non-borne.test.ts` l'a vu).
+- Tests : `familles-coupees-par-le-domaine.test.ts` (23, dont 22 rouges sur `origin/main`, vérifié dans un worktree jetable) ; `points-isoles-et-poles.test.ts` mis à jour (il affirmait `S = {π}`).
+
 ### 2026-12-06 — PR 1 : revue et ouverture
 
 - `merge origin/main` propre ; `check:incremental` 0, cliquet tenu, `docs:check-a-jour` vert ; suite verte (45 600 tests).

@@ -37,7 +37,7 @@ import { toLatex } from '../../latex-generator';
 import { toCustom } from '../../custom-generator';
 import { transformAST } from '../../visitor';
 import { solve } from '../../solve/solve';
-import { isSolverFailure } from '../../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
 import { solveInequality } from '../../solve/inequality';
 import { inequalitySolutionLatex, PLAIN_WRITING } from '../commands/solve-latex';
 import { piecewiseCommandMessage, type CitedPiecewise } from './context-pieces';
@@ -205,7 +205,7 @@ function equationWithin(node: RelationNode, letter: string, within: Domain): Mat
 		return null;
 	}
 	if (isSolverFailure(result)) return null;
-	if (result.periodicSolutions !== undefined || result.periodicityNote !== undefined) return null;
+	if (hasPeriodicFamily(result) || result.periodicityNote !== undefined) return null;
 	if (result.status === 'infinite' || result.status === 'approximate') return null;
 	const kept: MathNode[] = [];
 	for (const solution of result.solutions) {

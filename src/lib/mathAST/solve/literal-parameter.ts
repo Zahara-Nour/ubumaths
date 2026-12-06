@@ -30,7 +30,7 @@
 
 import type { FunctionNode, MathNode, RelationNode, RelationType } from '../types';
 import type { Solution, SolveOptions, SolveResult, EquationType } from './types';
-import { isSolverFailure } from './types';
+import { hasPeriodicFamily, isSolverFailure } from './types';
 import {
 	divide,
 	equals,
@@ -402,7 +402,8 @@ export function tryLiteralParameter(
 	} finally {
 		layerDepth--;
 	}
-	if (isSolverFailure(inner) || inner.status === 'infinite' || inner.periodicSolutions) return null;
+	if (isSolverFailure(inner) || inner.status === 'infinite' || hasPeriodicFamily(inner))
+		return null;
 
 	const recorder = createStepRecorder();
 	recorder.recordStep('inverse-function', layer.description, equation, next, 'summarized');
