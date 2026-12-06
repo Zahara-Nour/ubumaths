@@ -34,7 +34,6 @@
 	import CalculatorIcon from '@lucide/svelte/icons/calculator';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import { questionApps, readCalculatorOption } from '#lib/calculator/question.ts';
-	import { CALCULATOR_IN_QUESTIONS_OPEN } from '#lib/calculator/question-open.ts';
 	import type QuestionCalculatorPanelType from './QuestionCalculatorPanel.svelte';
 
 	// Types
@@ -68,7 +67,7 @@
 
 	const option = $derived(readCalculatorOption(options));
 	const apps = $derived(questionApps(option));
-	const available = $derived(CALCULATOR_IN_QUESTIONS_OPEN && option !== null && apps.length > 0);
+	const available = $derived(option !== null && apps.length > 0);
 	// Verso, correction : cachée (K3-E2) ; revenue au recto, telle qu'elle était
 	const visible = $derived(open && !hidden && buttonShown);
 

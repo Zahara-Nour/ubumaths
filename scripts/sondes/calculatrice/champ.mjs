@@ -1,11 +1,11 @@
-// Sonde : taper au clavier dans le vrai champ de /nouvelle-calculatrice (Lycée), lire le LaTeX puis la réponse
+// Sonde : taper au clavier dans le vrai champ de /calculatrice (Lycée), lire le LaTeX puis la réponse
 import { chromium } from 'playwright';
 const groups = JSON.parse(process.argv[2]);
 const browser = await chromium.launch();
 for (const g of groups) {
 	const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 	const page = await ctx.newPage();
-	await page.goto('http://localhost:5176/nouvelle-calculatrice', { waitUntil: 'networkidle' });
+	await page.goto('http://localhost:5176/calculatrice', { waitUntil: 'networkidle' });
 	await page.getByRole('button', { name: /Lycée/ }).first().click();
 	await page
 		.getByRole('button', { name: /^Calculs/ })
