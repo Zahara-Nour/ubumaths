@@ -192,10 +192,6 @@ function cellText(latex: string, words: readonly CommandWord[]): string | null {
 	return NUMBER_TEXT.test(text.replace(ALLOWED_WORDS, '')) ? text : null;
 }
 
-/**
- * Le registre a refusé la ligne : la première case qui ne se calcule pas seule
- * (`+3`, `3-`), à marquer ; `null` : le refus porte sur la série (effectifs).
- */
 /** La case se lit-elle comme une valeur ? Trop imbriquée (`SecurityError`) : non (L150). */
 function readsAsValue(
 	text: string,
@@ -210,6 +206,10 @@ function readsAsValue(
 	}
 }
 
+/**
+ * Le registre a refusé la ligne : la première case qui ne se calcule pas seule
+ * (`+3`, `3-`), à marquer ; `null` : le refus porte sur la série (effectifs).
+ */
 function unreadableCell(
 	rows: readonly StatRow[],
 	engine: CalculsEngine
