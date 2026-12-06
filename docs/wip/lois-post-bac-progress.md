@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité)._
+_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité) ; plafond validé._
 
 - **État** : L1a à L1e mergées, puis #3725 : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi dans l'Atelier.
-- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § lot 1) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
-- **En attente de David** : fractions géantes rangées pour une binomiale (B(100 ; 0,3) : 100 chiffres sur 100) — ma reco : ranger le flottant entier au-delà de ~15 chiffres ; s'il valide, petite PR avant L1f.
+- **Prochaine action** : petite PR `ubumaths-wt-lois-post-bac-plafond` — dans `lawValueLine` (conduite/line.ts), ranger le flottant entier au lieu de la fraction quand elle dépasse ~15 chiffres (numérateur ou dénominateur) ; test rouge d'abord (B(100 ; 0,3), `A = P(X <= 30)`), note inchangée. Puis L1f — densité et répartition côte à côte, curseur, quantile lu sur F.
+- **En attente de David** : rien. **Tranché par David (2026-12-06, « je suis tes recos »)** : plafond ~15 chiffres pour la fraction rangée, flottant entier au-delà.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
 - **Worktree / branche** : aucun.
 
