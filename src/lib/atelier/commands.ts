@@ -509,7 +509,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 
 /**
  * Poser dans un atelier le décor d'un exemple (Q79) : `L` → une liste, `f(x)`
- * → une fonction (`.tabuler f`, lot 3 du tableur), `point:A` → un point et
+ * → une fonction (`.tabuler f`, lot 3 du tableur), `u(n)` → une suite
+ * (`.seuil`, `.somme`), `point:A` → un point et
  * `value:S` → une valeur, écrits comme dans Calcul (`.relever`, géométrie lot 2).
  */
 export function stageExampleSetup(
@@ -518,12 +519,16 @@ export function stageExampleSetup(
 ): void {
 	for (const [key, definition] of Object.entries(setup ?? {})) {
 		const call = /^([A-Za-z])\(x\)$/.exec(key);
+		// `u(n)` : une suite explicite (`.seuil`, `.somme`, K10b du chantier calculatrice)
+		const sequence = /^([A-Za-z])\(n\)$/.exec(key);
 		const kinded = /^(point|value):(.+)$/.exec(key);
 		// `law:X` : la loi retenue de X (`.approcher X par N`, L1d), sans carte
 		const law = /^law:([A-Z])$/.exec(key);
 		if (law !== null) atelier.rememberLaw(law[1], definition);
 		else if (call !== null) atelier.create({ kind: 'function', name: call[1], definition });
-		else if (kinded !== null) {
+		else if (sequence !== null) {
+			atelier.create({ kind: 'sequence', name: sequence[1], definition }, 'text');
+		} else if (kinded !== null) {
 			const kind = kinded[1] === 'point' ? 'point' : 'value';
 			atelier.create({ kind, name: kinded[2], definition }, 'text');
 		} else atelier.create({ kind: 'list', name: key, definition });
@@ -626,6 +631,28 @@ const OFF_REGISTRY: ReadonlyMap<string, Translation> = new Map([
 			description:
 				'Ajustement affine de deux séries : droite, point moyen G, r ; prévisions après « en » (x = 10, y = 7), changement de variable après « ; » (z = ln(y), t = x²…)',
 			example: '.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30 en x = 8'
+		}
+	],
+	[
+		// K10b du chantier calculatrice : servies par le moteur (`cli/core/threshold-sum.ts`)
+		'threshold',
+		{
+			french: 'seuil',
+			section: 'analyser',
+			description: 'Le premier rang n où une condition sur les termes d’une suite est vraie',
+			example: '.seuil u(n) > 100',
+			// L'exemple cite une suite : il se joue dans cet atelier (Q79)
+			exampleSetup: { 'u(n)': '2n+1' }
+		}
+	],
+	[
+		'sum',
+		{
+			french: 'somme',
+			section: 'analyser',
+			description: 'La somme des termes d’une suite, d’un rang à un autre',
+			example: '.somme u de 0 à 10',
+			exampleSetup: { 'u(n)': '2n+1' }
 		}
 	],
 	['exact', { french: 'exact', description: 'Passer aux valeurs exactes', runsAlone: true }],

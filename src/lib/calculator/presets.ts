@@ -78,6 +78,9 @@ const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
 	['résoudre', ['resoudre']],
 	['tabuler', ['fonctions', 'suites']],
 	['évaluer', ['fonctions', 'suites']],
+	// Seuil et somme d'une suite (K10b)
+	['seuil', ['suites']],
+	['somme', ['suites']],
 	['intégrer', ['fonctions']],
 	['stats', ['statistiques']],
 	['ajustement', ['statistiques']],

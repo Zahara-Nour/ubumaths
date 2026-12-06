@@ -18,7 +18,7 @@
 
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import { fieldLatexOf } from '#lib/atelier/mathfield.ts';
-import { runCalculsLine, type CalculsEngine } from './calculs';
+import { runCalculsLine, type CalculsEngine, type CalculsOutcome } from './calculs';
 import { MAX_SEQUENCES, nameChipsOf, type NameMemory } from './names';
 import { runTable, type TableOutcome } from './tableau';
 import { questionContext } from './fonctions';
@@ -69,6 +69,21 @@ export type SequenceDefinition =
 export interface RankBounds {
 	readonly from: string;
 	readonly to: string;
+}
+
+/**
+ * La réponse d'une case Seuil ou Somme (K10b) : rien tant qu'elle est vide, la
+ * réponse de la ligne de Calculs, ou son refus.
+ */
+export type SequenceToolOutcome =
+	| { readonly kind: 'none' }
+	| Extract<CalculsOutcome, { kind: 'answer' }>
+	| { readonly kind: 'refusal'; readonly message: string };
+
+/** La case Somme : la suite, et ses rangs De / À (LaTeX, `''` = défaut). */
+export interface SumRequest {
+	readonly name: string;
+	readonly bounds: RankBounds;
 }
 
 /** Les points d'une suite dans le nuage : (n ; u(n)) des cases qui ont une valeur. */
@@ -228,6 +243,64 @@ export function runSequenceTable(
 		to = read;
 	}
 	return runTable(names, { from: String(from), to: String(to), step: '' }, settings);
+}
+
+/** La ligne de Calculs, et sa réponse ramenée à ce que montre une case de Suites. */
+function toolOutcome(line: string, settings: SequenceSettings): SequenceToolOutcome {
+	const outcome = runCalculsLine(line, {
+		engine: settings.engine,
+		preset: settings.preset,
+		memory: settings.memory,
+		angleUnit: settings.angleUnit,
+		ans: null,
+		...(settings.apps !== undefined && { apps: settings.apps })
+	});
+	if (outcome.kind === 'answer' || outcome.kind === 'refusal') return outcome;
+	return { kind: 'refusal', message: 'Cette ligne ne se calcule pas ici.' };
+}
+
+/**
+ * La case Seuil (K10b, Q-K10-5 (a)) : `u(n) < 0,01` tapée, le premier rang n où
+ * elle est vraie, par la ligne `seuil …` de Calculs (mêmes refus).
+ */
+export function runThreshold(condition: string, settings: SequenceSettings): SequenceToolOutcome {
+	if (condition.trim() === '') return { kind: 'none' };
+	return toolOutcome(`seuil ${condition}`, settings);
+}
+
+/** Les rangs De / À d'une somme sans rien tapé : le premier rang de la suite, dix de plus. */
+export function sumDefaults(
+	name: string,
+	settings: Pick<SequenceSettings, 'engine' | 'memory' | 'angleUnit'>
+): RankBounds {
+	const from = firstRankOf(name, settings) ?? 0;
+	return { from: String(from), to: String(from + DEFAULT_SPAN) };
+}
+
+/**
+ * La case Somme (K10b, Q-K10-6 (a)) : u(De) + … + u(À), par la ligne `somme …`
+ * de Calculs. De vide : le premier rang de la suite ; À vide : De + 10, comme
+ * le tableau.
+ */
+export function runSum(
+	request: SumRequest | null,
+	settings: SequenceSettings
+): SequenceToolOutcome {
+	if (request === null) return { kind: 'none' };
+	const { name, bounds } = request;
+	let from = Number(sumDefaults(name, settings).from);
+	if (bounds.from.trim() !== '') {
+		const read = rankOf(bounds.from, 'De');
+		if (typeof read !== 'number') return { kind: 'refusal', message: read.refused };
+		from = read;
+	}
+	let to = from + DEFAULT_SPAN;
+	if (bounds.to.trim() !== '') {
+		const read = rankOf(bounds.to, 'À');
+		if (typeof read !== 'number') return { kind: 'refusal', message: read.refused };
+		to = read;
+	}
+	return toolOutcome(`somme ${name} de ${from} à ${to}`, settings);
 }
 
 /** Le nuage : les cases du tableau qui ont une valeur, suite par suite. */

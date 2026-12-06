@@ -2074,6 +2074,23 @@ function runEngineCommand(
 		}
 	}
 
+	// `.seuil` (K10b du chantier calculatrice) : `n = 7`, et en note les termes qui
+	// l'encadrent ; `.somme` : la réponse d'un calcul (exacte, approchée en dessous),
+	// comme `u(5)` tapé seul
+	if (name === 'threshold' && result.success && result.answer !== undefined) {
+		return { kind: 'commande', input, output: result.answer, latex: result.answer, ...noted };
+	}
+	if (name === 'sum' && result.success && result.answer !== undefined) {
+		return {
+			kind: 'calcul',
+			input,
+			output: result.output,
+			latex: result.answer,
+			...(result.ast !== undefined && { ast: result.ast }),
+			...fullDecimalOf(result)
+		};
+	}
+
 	// `.tangente` (PR C10b-3) : la réponse du registre en LaTeX — `y = -2 x`,
 	// `y \approx x - 2` (pente mesurée), `x = 0` (tangente verticale)
 	// `.asymptotes` (PR C10b-4) : de même, une phrase par asymptote

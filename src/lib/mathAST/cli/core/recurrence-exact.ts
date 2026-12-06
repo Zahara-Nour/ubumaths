@@ -72,10 +72,29 @@ export function exactRecurrenceTerm(
 	rank: number,
 	maxCharacters: number = MAX_EXACT_CHARACTERS
 ): Rational | null {
+	let n = recurrence.firstIndex;
+	for (const value of exactRecurrenceTerms(recurrence, maxCharacters)) {
+		// `>=` : un rang avant le premier rend le premier terme, comme avant le générateur
+		if (n >= rank) return value;
+		n++;
+	}
+	return null;
+}
+
+/**
+ * Les termes exacts, du premier au dernier qui s'écrit (K10b : `.seuil` et
+ * `.somme` les lisent en une seule passe, sans recommencer à chaque rang) :
+ * le générateur s'arrête au premier terme sans fraction lisible.
+ */
+export function* exactRecurrenceTerms(
+	recurrence: ExactRecurrence,
+	maxCharacters: number = MAX_EXACT_CHARACTERS
+): Generator<Rational, void, void> {
 	const { step, indexName, previousName, firstIndex, firstTerm } = recurrence;
 	let value = readable(firstTerm, maxCharacters);
 	let previousSize = 0;
-	for (let n = firstIndex; value !== null && n < rank; n++) {
+	for (let n = firstIndex; value !== null; n++) {
+		yield value;
 		// Une taille qui se multiplie (`u(n)^2/3`) : le terme suivant dépassera
 		// sûrement la borne — on s'arrête AVANT de le calculer, il coûterait cher
 		const size = sizeOf(value);
@@ -84,7 +103,7 @@ export function exactRecurrenceTerm(
 			size >= GROWTH * previousSize &&
 			size * (size / previousSize) > maxCharacters * MARGIN
 		) {
-			return null;
+			return;
 		}
 		previousSize = size;
 		value = readable(
@@ -92,11 +111,10 @@ export function exactRecurrenceTerm(
 			maxCharacters
 		);
 	}
-	return value;
 }
 
 /** Les chiffres d'une fraction, numérateur et dénominateur. */
-function sizeOf(value: Rational): number {
+export function sizeOf(value: Rational): number {
 	return value.n.toString().length + (value.d === 1n ? 0 : value.d.toString().length);
 }
 
@@ -116,17 +134,22 @@ export function termBeyondFloat(
 ):
 	| { readonly ok: true; readonly node: MathNode }
 	| { readonly ok: false; readonly message: string } {
-	if (!overflow) {
-		return {
-			ok: false,
-			message: `${name}(${rank}) ne se calcule pas : un des termes jusqu'à lui n'est pas un nombre réel.`
-		};
-	}
+	if (!overflow) return { ok: false, message: notRealTermMessage(name, rank) };
 	const exact =
 		recurrence === null ? null : exactRecurrenceTerm(recurrence, rank, MAX_LARGE_TERM_CHARACTERS);
 	return exact === null
-		? { ok: false, message: `${name}(${rank}) est trop grand pour être calculé.` }
+		? { ok: false, message: tooLargeTermMessage(name, rank) }
 		: { ok: true, node: scientificNode(exact) };
+}
+
+/** Un terme qu'aucun calcul ne tient plus. */
+export function tooLargeTermMessage(name: string, rank: number): string {
+	return `${name}(${rank}) est trop grand pour être calculé.`;
+}
+
+/** Un terme qui n'est pas un nombre réel (`√` d'un négatif en chemin). */
+export function notRealTermMessage(name: string, rank: number): string {
+	return `${name}(${rank}) ne se calcule pas : un des termes jusqu'à lui n'est pas un nombre réel.`;
 }
 
 /**
@@ -175,7 +198,7 @@ function scaledDigits(numerator: bigint, denominator: bigint, exponent: number):
  * être lu. L'évaluateur du moteur dit lui-même s'il a arrondi (`exact`), comme
  * pour la valeur exacte du grapheur (`grapheur/exact.ts`).
  */
-function readable(node: MathNode, maxCharacters: number): Rational | null {
+export function readable(node: MathNode, maxCharacters: number): Rational | null {
 	let value: Rational | null;
 	try {
 		const result = evaluate(node);

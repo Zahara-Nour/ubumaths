@@ -57,13 +57,13 @@ export type TermsRead =
 // =============================================================================
 
 /** La lettre du rang : une suite explicite est une fonction de n. */
-const INDEX = 'n';
+export const INDEX = 'n';
 
 /** Le terme précédent, tel que l'itération le lit (le nom du grapheur, `PREV_TERM_VARIABLE`). */
-const PREVIOUS_TERM = '__prev';
+export const PREVIOUS_TERM = '__prev';
 
 /** Comme l'Atelier (`MAX_SEQUENCE_TERMS` du grapheur) : au-delà, le calcul s'arrête. */
-const MAX_TERMS = 1000;
+export const MAX_TERMS = 1000;
 
 /** Les rangs de départ qu'on écrit au registre (u₀ ou u₁). */
 const FIRST_INDEXES: ReadonlySet<number> = new Set([0, 1]);
@@ -114,7 +114,7 @@ export function explicitSequenceBody(state: EvalState, name: string): MathNode |
 }
 
 /** u est-elle une suite de la session, explicite ou récurrente ? */
-function isSessionSequence(state: EvalState, name: string): boolean {
+export function isSessionSequence(state: EvalState, name: string): boolean {
 	return state.recurrences.has(name) || isExplicitSequence(state, name);
 }
 
@@ -470,7 +470,7 @@ function recurrenceTerm(
  * Le corps prêt à itérer : `u(n)` devient le terme précédent, les fonctions et
  * les valeurs de la session leur formule. Une lettre sans valeur est refusée.
  */
-function compiledStep(
+export function compiledStep(
 	state: EvalState,
 	name: string,
 	sequence: RecurrenceSequence
@@ -498,7 +498,7 @@ function compiledStep(
 }
 
 /** Les fonctions de la session citées par le corps (`u(n+1) = f(u(n))`), remplacées par leur formule. */
-function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
+export function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
 	try {
 		return substituteFunction(node, state.functions);
 	} catch {
@@ -507,7 +507,7 @@ function withFunctionsReplaced(node: MathNode, state: EvalState): MathNode {
 }
 
 /** La valeur d'un premier terme (`3`, `1/2`, `a`), ou `null`. */
-function compiledValue(state: EvalState, term: MathNode): number | null {
+export function compiledValue(state: EvalState, term: MathNode): number | null {
 	if (isRelation(term)) return null;
 	try {
 		const value = compile(substitute(term, bindingsToRecord(state.bindings)))({});
@@ -518,7 +518,7 @@ function compiledValue(state: EvalState, term: MathNode): number | null {
 }
 
 /** Un nombre calculé en nœud : `5.8125`, ou `3.2·10^301` pour l'écriture en puissance de JS. */
-function termNode(value: number): MathNode {
+export function termNode(value: number): MathNode {
 	const [mantissa, exponent] = String(value).split('e');
 	return exponent === undefined
 		? numericNode(mantissa)
