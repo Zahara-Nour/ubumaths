@@ -150,7 +150,7 @@ describe('C10b-2 — étude exacte : les extremums rangés en points', () => {
 // =============================================================================
 
 describe('C10b-2 — Q-C10b2-1 (a) : un extremum manqué par l’étude → réponse approchée', () => {
-	it('sin(x²) dans ]-3 ; 3[ : sept extremums, les exacts gardés, pas de tableau', () => {
+	it('sin(x²) dans ]-3 ; 3[ : sept extremums approchés, pas de tableau', () => {
 		const result = run('.variations sin(x^2) dans ]-3;3[');
 		expect(result.success).toBe(true);
 		expect(result.approached).toBe(true);
@@ -160,11 +160,14 @@ describe('C10b-2 — Q-C10b2-1 (a) : un extremum manqué par l’étude → rép
 			expected.map((e) => (e.kind === 'min' ? 'local_minimum' : 'local_maximum'))
 		);
 		points.forEach((p, i) => expect(p.x).toBeCloseTo(expected[i].x, 3));
-		// −√(2π)/2, 0, √(2π)/2 : trouvés par l'étude, gardés exacts
-		expect(points.map((p) => p.exact)).toEqual([false, false, true, true, true, false, false]);
-		expect(result.output).toMatch(/^Extremums approchés : maximum local : f\(-2,8025\) ≈ 1 ; /);
+		// f′ = 2x cos(x²) = 0 n'est pas résolue (V198 : le solveur ne rend plus
+		// les seuls zéros de x² = π/2 comme s'ils étaient tous) : tout est approché
+		expect(points.every((p) => !p.exact)).toBe(true);
+		expect(result.output).toMatch(
+			/^Je ne sais pas résoudre f'\(x\) = 0 ; extremums approchés : maximum local : f\(-2,8025\) ≈ 1 ; /
+		);
 		expect(result.output).toContain('minimum local : f(-2,1708) ≈ -1');
-		expect(result.output).toContain('minimum local : f(0) = 0');
+		expect(result.output).toContain('minimum local : f(0) ≈ 0');
 		expect(result.answer).toContain('\\approx');
 
 		const shown = runInput(
