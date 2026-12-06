@@ -1004,6 +1004,14 @@ const LAW_CALL_QUANTITY: Readonly<Record<string, (id: string) => boolean>> = {
 	V: (id) => id === 'variance'
 };
 
+/** L'événement d'un exemple, aux signes du cours (`T <= 2` → `T ⩽ 2`) */
+function shownLawInside(inside: string): string {
+	return inside
+		.replace(/\s*(?:<=|\\leqslant|\\leq|\\le)\s*/g, ' ⩽ ')
+		.replace(/\s*(?:>=|\\geqslant|\\geq|\\ge)\s*/g, ' ⩾ ')
+		.trim();
+}
+
 /** Un flottant écrit pour la ligne de définition, sans « e-16 » que la lecture ne connaît pas */
 function storedFloat(value: number): string {
 	const plain = String(value);
@@ -1036,7 +1044,32 @@ function lawValueLine(
 			atelier.get(letter) === undefined &&
 			(inside.match(/[A-Z]/g) ?? []).some((name) => atelier.lawOf(name) !== undefined)
 	);
-	if (calls.length === 0) return null;
+	if (calls.length === 0) {
+		// `P(X ⩽ (1+2))` : l'appel n'est pas lu, la raison est l'écriture (revue)
+		const opened = /(?<![A-Za-z_\\])[PEV]\(/.test(definition[2]);
+		const law = (definition[2].match(/[A-Z]/g) ?? []).some(
+			(name) => atelier.lawOf(name) !== undefined
+		);
+		return opened && law
+			? {
+					refusal: `${written} : écris l’événement sans parenthèses, par exemple P(${(definition[2].match(/[A-Z]/g) ?? []).find((name) => atelier.lawOf(name) !== undefined)} ⩽ 3)`
+				}
+			: null;
+	}
+	// `A = P(X ⩽ ?) = 0,95` : le quantile se tape seul
+	const quantile = calls.find(([, , inside]) => inside.includes('?'));
+	if (quantile !== undefined) {
+		const asked = definition[2].trim();
+		return { refusal: `un quantile ne se range pas encore dans une lettre : tape ${asked} seul` };
+	}
+	// `A = P(T ⩽ 2) = 0,5` : sans ce refus, A rangeait « false » (revue)
+	const outside = calls.reduce((rest, [call]) => rest.replace(call, ''), definition[2]);
+	if (/[=<>⩽⩾≤≥]|\\(?:le|ge|leq|geq|leqslant|geqslant|neq|lt|gt)\b/.test(outside)) {
+		const [, letter, inside] = calls[0];
+		return {
+			refusal: `${written} : à droite du « = », écris seulement le calcul à ranger, par exemple ${definition[1]} = ${letter}(${shownLawInside(inside)})`
+		};
+	}
 	// Le calcul seul, sans toucher la dernière réponse ni le mode (`quiet`)
 	const asking: LineSession = {
 		atelier,
@@ -1056,7 +1089,8 @@ function lawValueLine(
 		}
 		const value = quantity.fraction ?? (quantity.exact ? null : storedFloat(quantity.value));
 		const text = value ?? quantity.text.replace(',', '.');
-		if (!quantity.exact) notes.push(`${quantity.label} ≈ ${quantity.text}, rangée sans arrondi`);
+		const note = `${quantity.label} ≈ ${quantity.text}, rangée sans arrondi`;
+		if (!quantity.exact && !notes.includes(note)) notes.push(note);
 		right = right.replace(call, right.trim() === call ? text : `(${text})`);
 	}
 	return {

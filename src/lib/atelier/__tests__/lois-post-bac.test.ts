@@ -438,6 +438,30 @@ describe('ranger une probabilité, une espérance, une variance', () => {
 		expect(output(a.value('A \\times 10^{305}'))).toMatch(/^5,78/);
 	});
 
+	it('exponentielle, uniforme continue, LaTeX de MathLive, deux fois la même question', () => {
+		expect(output(stored('.exponentielle T 0,5', 'A = P(T > 2)').value('A'))).toMatch(
+			/^0,36787944117144/
+		);
+		expect(output(stored('.uniforme X 1 6', 'A=P\\left(X\\leqslant 2\\right)').value('A'))).toBe(
+			'1/3'
+		);
+		const twice = stored('.exponentielle T 0,5', 'A = P(T <= 2) + P(T <= 2)');
+		expect(twice.note).toBe('P(T ⩽ 2) ≈ 0,632, rangée sans arrondi');
+	});
+
+	// Revue : sans ces refus, `A = P(T <= 2) = 0,5` rangeait « false »
+	it('refus : égalité enchaînée, quantile, parenthèses dans l’événement', () => {
+		expect(atelier('.exponentielle T 0,5', 'A = P(T <= 2) = 0,5').text).toBe(
+			'REFUS: A = P(T <= 2) = 0,5 : à droite du « = », écris seulement le calcul à ranger, par exemple A = P(T ⩽ 2)'
+		);
+		expect(atelier('.normale X 0 1', 'A = P(X <= ?) = 0,95').text).toBe(
+			'REFUS: un quantile ne se range pas encore dans une lettre : tape P(X <= ?) = 0,95 seul'
+		);
+		expect(atelier('.binomiale X 10 0,3', 'A = P(X <= (1+2))').text).toBe(
+			'REFUS: A = P(X <= (1+2)) : écris l’événement sans parenthèses, par exemple P(X ⩽ 3)'
+		);
+	});
+
 	it('une fonction E de l’élève reste la sienne', () => {
 		const made = session();
 		runInput(made, '.uniforme X 1 6');
