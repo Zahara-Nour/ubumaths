@@ -183,12 +183,23 @@
 				const onScreen = transformer.mathToSvg(point.at, point.y);
 				return Math.hypot(onScreen.x - svgX, onScreen.y - svgY) <= TOUCH_DISTANCE;
 			});
-		if (touched === undefined) {
-			movedSliders.clear();
-			return;
-		}
-		movedSliders.set(touched.id, snapReading(x));
+		movedSliders.clear();
+		if (touched === undefined) return;
+		// Aimanté au demi, sauf si le demi sort de la restriction (revue)
+		const snapped = snapReading(x);
+		const fits = readingAt(touched, snapped, grapheurStore.parameterBindings) !== null;
+		movedSliders.set(touched.id, fits ? snapped : x);
 	}
+
+	// Au toucher, une courbe cachée ou supprimée perd son point : réaffichée, elle
+	// ne le retrouve pas sans un nouveau toucher (revue)
+	$effect(() => {
+		if (!readingOnTouch) return;
+		const shown = new Set(grapheurStore.visibleFunctions.map((func) => func.id));
+		for (const id of [...movedSliders.keys()]) {
+			if (!shown.has(id)) movedSliders.delete(id);
+		}
+	});
 
 	// ==========================================================================
 	// Interaction State

@@ -278,6 +278,24 @@ describe('lecture graphique — la calculatrice : le point au toucher (David, 20
 		expect(container.querySelector('[role="slider"]')).toBeNull();
 	});
 
+	it('une courbe cachée perd son point : réaffichée, pas de point sans toucher', async () => {
+		const id = plotted('x^2', []);
+		const { container } = await render(GraphSVG, {
+			context: grapheurContext(grapheurStore),
+			props: { readingOnTouch: true }
+		});
+		await sized(container);
+		tap(container, 2, 4);
+		await settle();
+		expect(container.querySelector('[role="slider"]')).not.toBeNull();
+
+		grapheurStore.updateFunction(id, { visible: false });
+		await settle();
+		grapheurStore.updateFunction(id, { visible: true });
+		await settle();
+		expect(container.querySelector('[role="slider"]')).toBeNull();
+	});
+
 	it('sans le réglage (l’Atelier), le point reste posé d’office', async () => {
 		plotted('x^2', []);
 		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
@@ -313,7 +331,6 @@ describe('lecture graphique — une seule étiquette collée au point (David, 20
 		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
 		await settle();
 		const text = container.querySelector('g.image-readings [data-source="console"]')!.textContent!;
-		expect(text).toMatch(/f\(≈ ?1,41\)|f\(1,41\)/);
-		expect(text).toContain('≈');
+		expect(text).toContain('f(1,41) ≈ 2');
 	});
 });

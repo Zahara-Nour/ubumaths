@@ -11,10 +11,9 @@ _Mis à jour le 2026-12-06, après #3730 (essais avant l'ouverture)._
   `feat/calculatrice-ouverture-prod` : `/calculatrice` publique, page NumWorks retirée, masque des
   questions retiré, plan du site (§ « Ouverture ») ; plus le point glissant au toucher et une
   seule étiquette au point (§ « Point glissant »).
-- **Prochaine action** : point glissant commité, PAS encore poussé : relancer une revue
-  `code-reviewer` (Sonnet) du dernier commit (grapheur commun), corriger, pousser sur #3731 ;
-  merger **seulement après le « oui » de David** (Q2) ; puis versement (doc finale, journal
-  archivé). Proposer à David la bulle de survol `(−6.01, 33.12)` (§ « Point glissant »).
+- **Prochaine action** : merger #3731 **seulement après le « oui » de David** (Q2) ; puis
+  versement (doc finale, journal archivé). Proposer à David la bulle de survol `(−6.01, 33.12)`
+  (§ « Point glissant »). Pas vu à l'écran : l'étiquette unique dans l'Atelier (tests verts).
 - **En attente de David** : « oui » pour ouvrir ; un lien vers la calculatrice dans la navigation
   (barre de gauche) ? Rien de décidé.
 - **Pièges en cours** : merger = la prochaine `deploy:prod` l'ouvre ; dossier
@@ -2622,3 +2621,6 @@ pose le point glissant ») ; ses deux boîtes de 105 px, sur les axes, loin du p
 - **Vu, à proposer à David** : la bulle de survol à la souris (`CurveHover`, `formatGraphValue`)
   écrit `(−6.01, 33.12)` : points décimaux et virgule séparatrice à l'anglaise, aussi dans
   l'Atelier.
+- Revue `code-reviewer` (Sonnet), aucun bloquant ; corrigé : courbe cachée qui retrouvait son
+  point, toucher d'une 2e courbe qui gardait le 1er point, demi hors restriction, test vague,
+  doc des réglages de `GraphSVG`.

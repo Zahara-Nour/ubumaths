@@ -99,7 +99,9 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 | `ColorPicker.svelte`, `LineWidthPicker.svelte`, `LineStylePicker.svelte`                                                | Réglages de trait, réutilisés par une carte de l'atelier (`CurveSettings`)                                                                                                                                                                                                                                                                                                                                                                                   |
 | `ViewportControls.svelte`, `ExportButton.svelte`, `CoordinatesDisplay.svelte`, `KeyboardHandler.svelte`                 | Zoom, vue de départ (icône maison), « Ajuster », export, « Agrandir le graphe » (⤢, seulement si l'appelant donne `onToggleExpanded`) ; ces icônes se replient derrière un bouton ‹ / › (dépliées par défaut, choix gardé en `localStorage`, clé `grapheur-outils-replies`, lu au montage), « Réduire » restant visible si le graphe est agrandi ; coordonnées, raccourcis clavier (`+ - flèches Échap g 0`), sauf touche déjà prise ou zone `data-own-keys` |
 
-`GraphSVG` a deux réglages pour qui l'embarque : `analysisMarks={false}` éteint les trois couches
+`GraphSVG` a quatre réglages pour qui l'embarque : `readingOnTouch` pose le point glissant au
+toucher d'une courbe seulement (la calculatrice ; voir « Lecture graphique de l'image ») ;
+`analysisMarks={false}` éteint les trois couches
 d'analyse (asymptotes, points remarquables, intersections : la calculatrice, K8, ne marque que
 ce que ses outils demandent) ; `overlay` est un snippet `(transformer, width, height)` dessiné
 par-dessus les courbes ; `xName` nomme l'axe horizontal (`n` pour le nuage des termes de Suites,
@@ -171,7 +173,8 @@ l'axe des abscisses et `f(a)` sur celui des ordonnées, loin du point et qui se 
 
 **Le point glissant au toucher** (`GraphSVG` `readingOnTouch`, la calculatrice) : pas de point
 d'office ; un toucher (appui sans glisser) à moins de 24 px d'une courbe lue y pose son point,
-aimanté au demi ; un toucher ailleurs les retire. Sans le réglage (l'Atelier), le point est posé
+aimanté au demi (sauf si le demi sort de la restriction) et retire les autres ; un toucher
+ailleurs les retire tous ; une courbe cachée ou supprimée perd le sien. Sans le réglage (l'Atelier), le point est posé
 au milieu de la fenêtre.
 
 Le point glissant (`ReadingSliders`) est un `role="slider"` en **HTML, à côté du SVG** : le SVG est
