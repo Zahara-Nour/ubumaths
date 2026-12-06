@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K10b (seuil et somme) écrite et revue, PR à ouvrir._
+_Mis à jour le 2026-12-06, après #3729 (K10b)._
 
-- **État** : K10b sur `feat/calculatrice-k10b` : `.seuil` / `.somme` au registre, dans Calculs et
-  sous le tableau de Suites ; revue Opus faite, ses 4 points corrigés (§ « K10b — revue »).
-- **Prochaine action** : PR de K10b, CI, merge. Puis la « Fin » du découpage (K1 à K12 faits) :
-  ouvrir la page en prod (Q2), doc système, versement du journal — recompter le découpage contre
-  les PR mergées avant de proposer la clôture.
+- **État** : K10b (seuil et somme : `.seuil` / `.somme` au registre, dans Calculs et sous le tableau
+  de Suites) mergée (#3729). Revue Opus : un bloquant et trois points corrigés (§ « K10b — revue »).
+  K1 à K12 sont faits.
+- **Prochaine action** : la « Fin » du découpage : ouvrir la page en prod (Q2), doc système,
+  versement du journal — recompter d'abord le découpage contre les PR mergées et le code.
 - **En attente de David** : rien.
 - **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
   une récurrente ; test de composant K7-N3 parfois rouge (instable).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k10b` / `feat/calculatrice-k10b`.
+- **Worktree / branche** : aucun (celui de K10b retiré).
 
 ---
 
