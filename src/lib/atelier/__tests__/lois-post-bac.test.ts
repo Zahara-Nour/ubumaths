@@ -285,3 +285,90 @@ describe('revue de L1d (Atelier)', () => {
 		);
 	});
 });
+
+describe('somme S = X + Y (L1e)', () => {
+	const DICE = ['.uniforme X 1 6', '.uniforme Y 1 6'];
+
+	it('deux dés : la phrase dit l’indépendance, le bloc donne la loi, E et V décomposées', () => {
+		const { text, chart } = atelier(...DICE, 'S = X + Y');
+		expect(text).toBe('S = X + Y, X et Y supposées indépendantes : S prend 11 valeurs, de 2 à 12');
+		expect(chart?.indicators).toEqual([
+			'E(S) = E(X) + E(Y) = 7',
+			'V(S) = V(X) + V(Y) = 35/6 ≈ 5,83',
+			'σ(S) ≈ 2,42'
+		]);
+		expect(chart?.chart?.bars).toHaveLength(11);
+	});
+
+	it('la loi de S est retenue : P(S = 7), E(S), un quantile la relisent', () => {
+		expect(atelier(...DICE, 'S=X+Y', 'P(S = 7)').text).toBe('P(S = 7) = 1/6 ≈ 0,17');
+		expect(atelier(...DICE, 'S = X + Y', 'E(S)').text).toBe('E(S) = E(X) + E(Y) = 7');
+		expect(atelier(...DICE, 'S = X + Y', 'P(S ⩽ ?) = 0,9').text).toBe(
+			'plus petite valeur x telle que P(S ⩽ x) ⩾ 0,9 : x = 10 (P(S ⩽ 9) ≈ 0,833 < 0,9 et P(S ⩽ 10) ≈ 0,917 ⩾ 0,9)'
+		);
+	});
+
+	it('famille reconnue, loi .loi en opérande, approximation de S', () => {
+		expect(atelier('.binomiale X 10 0,3', '.binomiale Y 5 0,3', 'S = X + Y').text).toBe(
+			'S = X + Y, X et Y supposées indépendantes : S suit B(15 ; 0,3)'
+		);
+		expect(atelier('.loi X 0 ; 1 : 0,5 ; 0,5', '.uniforme Y 1 6', 'S = X + Y').text).toBe(
+			'S = X + Y, X et Y supposées indépendantes : S prend 7 valeurs, de 1 à 7'
+		);
+		const approached = atelier(
+			'.binomiale X 100 0,3',
+			'.binomiale Y 50 0,3',
+			'S = X + Y',
+			'.approcher S par N'
+		);
+		expect(approached.chart?.indicators).toContain(
+			'Approximation : N(45 ; 31,5), même espérance et même variance que S'
+		);
+	});
+
+	it('refus : X + X, sans loi, X − Y, 2X + 1, X × Y, trois variables, lettre déjà prise', () => {
+		expect(atelier('.uniforme X 1 6', 'S = X + X').text).toBe(
+			'REFUS: X + X = 2X, ce n’est pas la somme de deux tirages : définis une deuxième variable Y de même loi'
+		);
+		expect(atelier('.uniforme X 1 6', 'S = X + Z').text).toBe(
+			'REFUS: Z n’a pas de loi : écris d’abord sa loi, par exemple .uniforme Z 1 6'
+		);
+		const notYet =
+			' : seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y';
+		expect(atelier(...DICE, 'S = X - Y').text).toBe(`REFUS: S = X − Y${notYet}`);
+		expect(atelier('.uniforme X 1 6', 'S = 2X+1').text).toBe(`REFUS: S = 2X+1${notYet}`);
+		expect(atelier(...DICE, 'S = X\\times Y').text).toBe(`REFUS: S = X × Y${notYet}`);
+		expect(atelier(...DICE, 'S = X + Y', 'T = S + X').text).toBe(
+			'REFUS: S est déjà une somme : la somme de trois variables n’est pas encore prise en charge'
+		);
+		expect(atelier(...DICE, 'X = X + Y').text).toBe(
+			'REFUS: X = X + Y : choisis une autre lettre pour la somme'
+		);
+		expect(atelier(...DICE, 'S = X + Y', 'S = 5').text).toBe(
+			'REFUS: S est déjà une variable aléatoire (S = X + Y, X et Y supposées indépendantes) : choisis une autre lettre'
+		);
+	});
+
+	it('somme non calculée : E(S) et V(S)', () => {
+		expect(atelier('.geometrique X 0,2', '.binomiale Y 10 0,3', 'S = X + Y').text).toBe(
+			'REFUS: Je ne sais pas encore donner la loi de cette somme ; E(S) = E(X) + E(Y) = 8 et V(S) = V(X) + V(Y) = 22,1'
+		);
+	});
+
+	it('sans variable aléatoire, une définition reste une définition', () => {
+		const made = session();
+		runInput(made, 'A = 3');
+		expect(runInput(made, 'B = A + 1').kind).toBe('definition');
+	});
+
+	it('pnpm math : la phrase, puis E, V, σ', () => {
+		expect(terminal(...DICE, 'S = X + Y')).toBe(
+			[
+				'S = X + Y, X et Y supposées indépendantes : S prend 11 valeurs, de 2 à 12',
+				'E(S) = E(X) + E(Y) = 7',
+				'V(S) = V(X) + V(Y) = 35/6 ≈ 5,83',
+				'σ(S) ≈ 2,42'
+			].join('\n')
+		);
+	});
+});

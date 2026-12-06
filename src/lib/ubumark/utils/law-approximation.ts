@@ -507,10 +507,11 @@ export function approximationWindowNote(
 ): string | undefined {
 	const en = locale === 'en';
 	if (!window.drawn) {
-		const count = window.count === null ? '' : ` (${window.count})`;
+		// Fenêtre vide (sans doute inatteignable) : rien à dire plutôt que « trop de valeurs »
+		if (window.count === null) return undefined;
 		return en
-			? `too many values to draw${count}: only the probabilities are given`
-			: `trop de valeurs à dessiner${count} : seules les probabilités sont données`;
+			? `too many values to draw (${window.count}): only the probabilities are given`
+			: `trop de valeurs à dessiner (${window.count}) : seules les probabilités sont données`;
 	}
 	const exactLaw = sourceTailLaw(sourceOfLaw(law)!);
 	const { support } = exactLaw;

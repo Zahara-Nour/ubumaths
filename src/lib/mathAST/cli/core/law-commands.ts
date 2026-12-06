@@ -25,6 +25,7 @@ import {
 	type StatChartScene
 } from '../../../ubumark/utils/stat-chart-scene';
 import { approximationName } from '../../../ubumark/utils/law-approximation';
+import { readSumLine } from '../../../ubumark/utils/law-sum';
 import type { AnswerQuantity } from '../web/types';
 import {
 	isEventProbability,
@@ -638,6 +639,77 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 		variable,
 		head: kept.join('\n')
 	};
+}
+
+// =============================================================================
+// Somme de deux variables (L1e)
+// =============================================================================
+
+/** La tête retenue d'une somme : `S = X + Y`, puis les lois de X et de Y */
+const SUM_HEAD = /^[A-Z] = [A-Z] \+ [A-Z]\n/;
+
+/** La tête d'un tableau retenue (`X = 1 ; 2` puis `P = …`) */
+const TABLE_HEAD_LINES = /^([A-Z]) = (.*)\nP = (.*)$/;
+
+/**
+ * La ligne du bloc qui pose la loi d'un opérande, d'après sa tête retenue : la
+ * loi seule, sans approximation ; un tableau sur une ligne
+ * (`X = 1 ; 2 : 0,5 ; 0,5`) ; refus pour une somme (trois variables : pas encore)
+ */
+function operandLine(variable: string, head: string): string | { readonly refusal: string } {
+	if (SUM_HEAD.test(head)) {
+		return {
+			refusal: `${variable} est déjà une somme : la somme de trois variables n’est pas encore prise en charge`
+		};
+	}
+	const law = head
+		.split('\n')
+		.filter((line) => !APPROXIMATION_LINE.test(line))
+		.join('\n');
+	const table = TABLE_HEAD_LINES.exec(law);
+	return table === null ? law : `${table[1]} = ${table[2]} : ${table[3]}`;
+}
+
+/**
+ * `S = X + Y` dans l'Atelier (L1e ; phase 0, § 5) : X et Y ont une loi retenue ;
+ * le bloc ```loi de la somme (`S = X + Y` puis les deux lois) la calcule, et sa
+ * tête est ce que l'Atelier retient — `P(S ⩽ 7)`, `E(S)` la relisent. La phrase
+ * dit toujours que X et Y sont supposées indépendantes.
+ */
+export function lawSum(line: string, lawOf: LawOf): LawCommandResult {
+	const sum = readSumLine(line);
+	if (sum === null) return { ok: false, message: 'Écris la somme ainsi : S = X + Y' };
+	const operands: string[] = [];
+	for (const letter of new Set([sum.left, sum.right])) {
+		const head = lawOf(letter);
+		if (head === undefined) {
+			return {
+				ok: false,
+				message: `${letter} n’a pas de loi : écris d’abord sa loi, par exemple .uniforme ${letter} 1 6`
+			};
+		}
+		const operand = operandLine(letter, head);
+		if (typeof operand !== 'string') return { ok: false, message: operand.refusal };
+		operands.push(operand);
+	}
+	const written = `${sum.variable} = ${sum.left} + ${sum.right}`;
+	// `S = X + X` : le bloc refuse (une seule loi suffit à le dire)
+	const head = [written, ...operands, ...(operands.length === 1 ? operands : [])].join('\n');
+	const node = parseStatChartContent('loi', [head, INDICATORS, 'diagramme: oui'].join('\n'));
+	if (node.spec === null || node.spec.law === null) {
+		const message = node.errors[0]?.message ?? 'Écris la somme ainsi : S = X + Y';
+		return { ok: false, message: message.replace(/^Ligne \d+ : /, '') };
+	}
+	const law = node.spec.law;
+	const chart = buildStatChartScene(node.spec, { locale: 'fr' });
+	const independent = `${written}, ${sum.left} et ${sum.right} supposées indépendantes`;
+	const family = law.sum?.family ?? null;
+	const values = law.values;
+	const text =
+		family !== null
+			? `${independent} : ${sum.variable} suit ${family}`
+			: `${independent} : ${sum.variable} prend ${values.length} valeurs, de ${values[0]} à ${values[values.length - 1]}`;
+	return { ok: true, text, chart, variable: sum.variable, head };
 }
 
 // =============================================================================

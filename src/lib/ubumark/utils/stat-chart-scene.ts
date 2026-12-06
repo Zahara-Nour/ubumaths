@@ -22,6 +22,7 @@
 import type {
 	DensityQuery,
 	LawData,
+	LawSum,
 	LawThreshold,
 	StatChartDatum,
 	StatChartDirection,
@@ -35,6 +36,7 @@ import type {
 	QueryInterval
 } from '../types/stat-chart';
 import { STAT_CHART_LIMITS } from '../types/stat-chart';
+import { SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
 import type { CourbeColor } from '../types/courbe';
 import type { ContentLocale } from '#lib/types/locale.ts';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
@@ -3338,24 +3340,33 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
  * a refusé `probabilités:` avec une probabilité « ? ».
  */
 function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
-	const values = law.values.map((v) => Fraction.parse(v) ?? Fraction.ZERO);
-	const probabilities = law.probabilities.map((p) => Fraction.parse(p ?? '') ?? Fraction.ZERO);
+	const values = law.values.map(lawFraction);
+	const probabilities = law.probabilities.map((p) => lawFraction(p ?? ''));
+	const small = shownAsFractions(probabilities);
 	const lines: string[] = [];
 	const lineValues: IndicatorValue[] = [];
 	for (const query of law.tableQueries ?? []) {
 		const low = query.low === null ? null : Fraction.parse(query.low);
 		const high = query.high === null ? null : Fraction.parse(query.high);
-		let sum = Fraction.ZERO;
-		values.forEach((x, i) => {
-			const aboveLow = low === null || (query.lowStrict ? x.greaterThan(low) : !low.greaterThan(x));
-			const belowHigh =
-				high === null || (query.highStrict ? high.greaterThan(x) : !x.greaterThan(high));
-			if (aboveLow && belowHigh) sum = sum.add(probabilities[i]);
-		});
+		const sum = Fraction.sum(
+			probabilities.filter((_, i) => {
+				const x = values[i];
+				const aboveLow =
+					low === null || (query.lowStrict ? x.greaterThan(low) : !low.greaterThan(x));
+				const belowHigh =
+					high === null || (query.highStrict ? high.greaterThan(x) : !x.greaterThan(high));
+				return aboveLow && belowHigh;
+			})
+		);
 		const display = query.display
 			.replace(/-/g, '−')
 			.replace(locale === 'en' ? /,/g : /\./g, locale === 'en' ? '.' : ',');
-		lines.push(`${display} ${exactWithDecimal(sum, locale)}`);
+		// La loi d'une somme (L1e) aux fractions géantes : arrondie, comme une loi binomiale
+		lines.push(
+			small
+				? `${display} ${exactWithDecimal(sum, locale)}`
+				: queryLine(query.display, { num: sum.num, den: sum.den }, SUM_PLACES, locale, true)
+		);
 		lineValues.push(exactValue(sum));
 	}
 	return { lines, values: lineValues };
@@ -3367,6 +3378,56 @@ function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
  * premier quantile quand il ouvre `probabilités:` (`quantileDrawn`).
  */
 function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
+	const scene = buildLawWithAnswers(spec, locale);
+	const sum = spec.law!.sum;
+	return sum === undefined ? scene : withSum(scene, sum, spec.law!.variable, locale);
+}
+
+/**
+ * La loi d'une somme (L1e ; phase 0, § 5) : le titre dit d'où elle vient
+ * (« Loi de S = X + Y (X et Y supposées indépendantes) : B(15 ; 0,3) »), E et V
+ * aussi (« E(S) = E(X) + E(Y) = 7 ») ; les lignes restent alignées sur leurs valeurs
+ */
+function withSum(scene: LawScene, sum: LawSum, variable: string, locale: ContentLocale): LawScene {
+	const en = locale === 'en';
+	const head = `${variable} = ${sum.left} + ${sum.right}`;
+	const origin = en
+		? `Distribution of ${head} (${sum.left} and ${sum.right} assumed independent)`
+		: `Loi de ${head} (${sum.left} et ${sum.right} supposées indépendantes)`;
+	const plain = en ? `Distribution of ${variable}` : `Loi de ${variable}`;
+	const retitle = (title: string) =>
+		title.startsWith(plain) ? `${origin}${title.slice(plain.length)}` : title;
+	const expand = (line: string) => {
+		const moment = /^(E|V)\(([A-Z])\) (?=[=≈])/.exec(line);
+		if (moment === null || moment[2] !== variable) return line;
+		const [whole, letter] = moment;
+		return `${letter}(${variable}) = ${letter}(${sum.left}) + ${letter}(${sum.right}) ${line.slice(whole.length)}`;
+	};
+	return {
+		...scene,
+		accessibleTitle: retitle(scene.accessibleTitle),
+		description: retitle(scene.description ?? scene.accessibleTitle),
+		indicators: scene.indicators.map(expand),
+		...(scene.indicatorParts !== undefined && {
+			indicatorParts: scene.indicatorParts.map((part) => {
+				const first = part.segments[0];
+				if (first === undefined || first.exponent) return part;
+				const text = expand(first.text);
+				return text === first.text
+					? part
+					: {
+							segments: [{ ...first, text }, ...part.segments.slice(1)],
+							spoken: expand(part.spoken)
+						};
+			})
+		})
+	};
+}
+
+/**
+ * Une loi et ses quantiles (`P(X ⩽ ?) = 0,95`, L1c) et ses approximations (L1d)
+ */
+function buildLawWithAnswers(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const scene = buildLawBase(spec, locale);
 	const law = spec.law!;
 	const quantiles = law.quantiles ?? [];
@@ -3581,18 +3642,32 @@ function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	if (law.uniform !== null) return buildUniformScene(spec, law, locale);
 	if (law.density !== null) return buildDensityScene(spec, law, locale);
 	const spoken = CROSS_TABLE_SPOKEN[locale];
+	// La loi calculée d'une somme (L1e) : jusqu'à 1 000 valeurs, fractions géantes
+	const summed = law.sum !== undefined && law.sum.family === null ? law.sum : null;
+	const exactValues = law.values.map(lawFraction);
+	const exactProbabilities = law.probabilities.map((p) => lawFraction(p ?? ''));
+	const small = summed === null || shownAsFractions(exactProbabilities);
 
 	let indicators: string[] = [];
 	let indicatorValues: IndicatorValue[] | undefined;
 	if (law.indicators.length > 0) {
 		// Le parseur a refusé les indicateurs avec une probabilité « ? »
-		const values = law.values.map((v) => Fraction.parse(v) ?? Fraction.ZERO);
-		const probabilities = law.probabilities.map((p) => Fraction.parse(p ?? '') ?? Fraction.ZERO);
-		const outcome = randomVariable(values, probabilities);
+		const outcome = randomVariable(exactValues, exactProbabilities);
 		if (outcome === null || !outcome.ok) {
 			throw new Error(`Loi invalide : ${outcome?.ok === false ? outcome.message : 'vide'}`);
 		}
-		indicators = formatLawIndicators(law.variable, outcome.value, locale, law.indicators);
+		indicators = law.indicators.map((indicator) => {
+			const line = formatLawIndicators(law.variable, outcome.value, locale, [indicator])[0];
+			const value =
+				indicator === 'esperance'
+					? outcome.value.expectation
+					: indicator === 'variance'
+						? outcome.value.variance
+						: null;
+			// Somme : E et V en décimal quand il tombe juste (5,5 plutôt que 11/2 ≈ 5,5)
+			if (summed === null || value === null || !value.isDecimal() || value.den === 1n) return line;
+			return `${indicator === 'esperance' ? 'E' : 'V'}(${law.variable}) = ${exactDecimal(value, locale)}`;
+		});
 		// Les mêmes valeurs, sans arrondi (`.loi` de la calculatrice, K12b)
 		indicatorValues = momentValues(law, outcome.value);
 	}
@@ -3603,6 +3678,28 @@ function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	}
 
 	const title = locale === 'en' ? `Distribution of ${law.variable}` : `Loi de ${law.variable}`;
+	const tableHidden = summed !== null && law.values.length > SUM_TABLE_VALUES;
+	const cells: SceneCell[] = tableHidden
+		? []
+		: law.probabilities.map((p, i) =>
+				p === null || law.masked.includes(i)
+					? { text: '', hidden: true, srText: null }
+					: {
+							text: small
+								? asWritten(p, locale)
+								: roundedText(
+										exactProbabilities[i].num,
+										exactProbabilities[i].den,
+										SUM_PLACES,
+										locale
+									).text,
+							hidden: false,
+							srText: null
+						}
+			);
+	const shownValues = law.values.map((v) => asWritten(v, locale));
+	const sumChart =
+		summed?.chart === true ? sumBars(spec, law, shownValues, exactProbabilities, locale) : null;
 	return {
 		kind: 'loi',
 		title: spec.title,
@@ -3612,14 +3709,70 @@ function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 		indicators,
 		...(indicatorValues !== undefined && { indicatorValues }),
 		variable: law.variable,
-		values: law.values.map((v) => asWritten(v, locale)),
-		probabilities: law.probabilities.map((p, i) =>
-			p === null || law.masked.includes(i)
-				? { text: '', hidden: true, srText: null }
-				: { text: asWritten(p, locale), hidden: false, srText: null }
-		),
-		hiddenLabel: spoken.hidden
+		values: shownValues,
+		probabilities: cells,
+		hiddenLabel: spoken.hidden,
+		...(summed !== null && {
+			tableHidden,
+			// Arrondies, comme une loi binomiale : verticales si la ligne déborde d'une colonne
+			// de fiche ; en fractions (deux dés), à l'horizontale comme une loi donnée par un tableau
+			vertical: !small && cells.length * (SUM_PLACES + 3) > BINOMIAL_ROW_CHARACTERS
+		}),
+		...(sumChart?.chart !== undefined && { chart: sumChart.chart }),
+		...(sumChart?.note !== undefined && { chartNote: sumChart.note })
 	};
+}
+
+/** Une loi donnée par un tableau, écrite par l'auteur ou calculée (somme, L1e, sans plafond de chiffres) */
+function lawFraction(text: string): Fraction {
+	return Fraction.parse(text) ?? Fraction.parseComputed(text) ?? Fraction.ZERO;
+}
+
+/** Décimales des probabilités arrondies de la loi d'une somme (L1e), comme une loi binomiale */
+const SUM_PLACES = 3;
+
+/** Les probabilités d'une somme se montrent en fractions sous ce dénominateur (1/36), arrondies au-delà */
+const SUM_FRACTION_DENOMINATOR = 10_000n;
+
+/** Toutes les probabilités ont-elles un petit dénominateur (deux dés : 36) ? */
+function shownAsFractions(probabilities: readonly Fraction[]): boolean {
+	return probabilities.every((p) => p.den <= SUM_FRACTION_DENOMINATOR);
+}
+
+/**
+ * `diagramme: oui` de la loi d'une somme (L1e) : ses bâtons, jusqu'à 60 valeurs ;
+ * au-delà, la mention, comme les deux lois superposées (L1d-bis)
+ */
+function sumBars(
+	spec: StatChartSpec,
+	law: LawData,
+	labels: readonly string[],
+	probabilities: readonly Fraction[],
+	locale: ContentLocale
+): { chart?: BarScene; note?: string } {
+	const count = law.values.length;
+	if (count > SUM_CHART_VALUES) {
+		return {
+			note:
+				locale === 'en'
+					? `too many values to draw (${count}): only the probabilities are given`
+					: `trop de valeurs à dessiner (${count}) : seules les probabilités sont données`
+		};
+	}
+	const chart = lawBars(
+		spec,
+		labels,
+		probabilities.map((p) => ({ num: p.num, den: p.den })),
+		SUM_PLACES,
+		law.variable,
+		locale
+	);
+	// Plus de 20 bâtons : une valeur sur cinq écrite, comme les approximations (L1d)
+	if (count > APPROXIMATION_LABELS_EVERY_VALUE) {
+		chart.labels = chart.labels.map((label, i) => (i % 5 === 0 ? label : { ...label, text: '' }));
+		chart.rotateLabels = false;
+	}
+	return { chart };
 }
 
 // ============================================================================
