@@ -78,6 +78,11 @@ Worktree `ubumaths-wt-lois-post-bac-l1b`, branche `feat/lois-post-bac-l1b`.
      binomiale) ; géométrique, exponentielle et uniforme inchangées (« P(X ⩽ 1000) ≈ 1,000 » reste
      pour G(p)). Les cases du tableau gardent « 0,000 ».
   5. σ arrondi à 2 décimales (« σ(X) ≈ 1,73 »), la règle de toutes les lois ; la phase 0 écrivait 1,732.
+  6. Après la revue (Opus) : `diagramme: oui` refusé pour χ²(ν) quand le quantile 99,9 % est
+     sous 1 (ν ≲ 0,003 : toute la masse collée à 0 ; sans ce refus, l'axe tournait sans fin pour
+     ν = 10⁻⁵). Le calcul reste. Pas de plancher sur ν lui-même (Q-L1-2 : « ν réel > 0 »).
+  7. P(A | B) dont P(B) < 10⁻³⁰⁰ (P(X = 0 | X ⩽ 1) pour P(10⁶)) : « non calculée (la condition a
+     une probabilité < 10⁻³⁰⁰) » au lieu d'une valeur fausse.
 
 ## Références
 

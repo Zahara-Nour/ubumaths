@@ -2419,7 +2419,7 @@ function floatQueryLine(
 
 /** La valeur sans arrondi d'une probabilité en flottants (`indicatorValues`) */
 function floatValue(probability: FloatProbability): IndicatorValue {
-	return { float: probability.value };
+	return probability.conditionTooSmall === true ? null : { float: probability.value };
 }
 
 /**
@@ -2474,7 +2474,15 @@ function buildPoissonScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 				chart: probabilityBars(
 					spec,
 					law.values,
-					masses.map((mass) => ({ value: mass, shown: `≈ ${cell(mass)}` })),
+					masses.map((mass) => ({
+						value: mass,
+						// Lu par le lecteur d'écran : jamais « ≈ 0,000 » pour une valeur possible
+						shown: floatProbabilityText(
+							{ value: mass, complement: 1 - mass, possible: true, complementPossible: true },
+							poisson.places,
+							locale
+						)
+					})),
 					law.variable,
 					locale
 				),
@@ -3001,7 +3009,8 @@ function densityChart(
 		computeGridStep(width / (xMax - xMin), { targetPx: TICK_TARGET_PX }).major || xMax - xMin;
 	const first = Math.ceil(xMin / step - 1e-9);
 	const xTicks: SceneTick[] = [];
-	for (let k = first; k * step <= xMax + 1e-9; k++) {
+	// Tolérance relative au pas : une tolérance absolue ne finit pas quand xMax est minuscule
+	for (let k = first; k * step <= xMax + step * 1e-9; k++) {
 		const value = Number((k * step).toPrecision(12));
 		xTicks.push({ value, label: formatTick(value, locale) });
 	}

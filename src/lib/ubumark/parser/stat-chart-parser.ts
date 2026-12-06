@@ -101,6 +101,7 @@ import {
 } from '#lib/statistics/variable-change.ts';
 import { BINOMIAL_MAX_N } from '#lib/statistics/binomial.ts';
 import { BINOMIAL_FLOAT_MAX_N } from '#lib/statistics/binomial-float.ts';
+import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
 import { GEOMETRIC_MAX_K } from '#lib/statistics/geometric.ts';
 import { UNIFORM_MAX_VALUES } from '#lib/statistics/uniform.ts';
 import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
@@ -1895,7 +1896,12 @@ function parseQuery(
 	if (variable !== name) {
 		return `probabilités : « ${text} » parle de ${variable}, la variable est ${name}`;
 	}
-	const bound = (raw: string) => toNumber(raw);
+	const written: number[] = [];
+	const bound = (raw: string) => {
+		const value = toNumber(raw);
+		written.push(value);
+		return value;
+	};
 	let low = first;
 	let high = last;
 	let display: string;
@@ -1921,6 +1927,10 @@ function parseQuery(
 			return `probabilités : « ${text} » : les bornes dans l’ordre (la plus petite d’abord)`;
 		}
 		display = `P(${two![1]} ${left} ${variable} ${right} ${two![5]})`;
+	}
+	// Une borne écrite au-delà des flottants (309 chiffres) : Infinity ne passe pas le JSON
+	if (written.some((value) => !Number.isFinite(value))) {
+		return `probabilités : « ${text} » : borne trop grande`;
 	}
 	return { display, low, high };
 }
@@ -2696,6 +2706,18 @@ function checkDensity(
 			return at(
 				optionLines.repartition ?? 0,
 				`répartition : la loi ${named} n’a pas de formule pour F(x)`
+			);
+		}
+		// ν minuscule : toute la masse du khi-deux est collée à 0 (quantile 99,9 % < 1, ou au-delà
+		// des flottants), la courbe n'apprend rien et son axe n'aurait plus de graduations
+		if (
+			density.family === 'chi-squared' &&
+			options.binomialChart &&
+			!(chiSquaredQuantile(nu.toNumber(), 'upper', 1e-3) >= 1)
+		) {
+			return at(
+				optionLines.diagramme ?? density.line,
+				'diagramme : χ²(ν) avec ν si petit est collée à 0, pas de courbe à dessiner'
 			);
 		}
 		law = { family: density.family, nu: density.nu };

@@ -33,6 +33,8 @@ export interface FloatProbability {
 	readonly complement: number;
 	readonly possible: boolean;
 	readonly complementPossible: boolean;
+	/** P(A | B) dont P(B) est sous les flottants : pas de valeur à donner */
+	readonly conditionTooSmall?: boolean;
 }
 
 /** m × 10^e, 1 ⩽ m < 10 */
@@ -120,6 +122,11 @@ export function floatProbabilityText(
 	const { value, complement, possible, complementPossible } = probability;
 	if (!possible) return '= 0';
 	if (!complementPossible) return '= 1';
+	if (probability.conditionTooSmall === true) {
+		return locale === 'en'
+			? 'not computed (the condition has probability < 10⁻³⁰⁰)'
+			: 'non calculée (la condition a une probabilité < 10⁻³⁰⁰)';
+	}
 	if (value <= 0) return BELOW_FLOATS;
 	if (roundsToZero(value, places)) return `≈ ${smallProbabilityText(value, locale)}`;
 	if (roundsToZero(complement, places)) {

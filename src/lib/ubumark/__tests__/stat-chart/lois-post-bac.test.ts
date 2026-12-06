@@ -266,3 +266,40 @@ describe('loi binomiale au-delà de n = 1 000', () => {
 		);
 	});
 });
+
+describe('cas limites relevés à la revue', () => {
+	it('χ²(ν) avec ν minuscule : pas de courbe (elle tournerait sans fin), le calcul reste', () => {
+		expect(refusal('K ~ χ²(0,00001)\ndiagramme: oui')).toMatch(
+			/diagramme : χ²\(ν\) avec ν si petit/
+		);
+		expect(scene('K ~ χ²(0,00001)\nprobabilités: P(K ⩽ 1)').indicators.at(-1)).toMatch(
+			/^P\(K ⩽ 1\) ≈ 1 /
+		);
+		// ν = 0,01 : quantile 99,9 % ≈ 2,1, la courbe se dessine
+		expect(scene('K ~ χ²(0,01)\ndiagramme: oui').densityChart?.points.length).toBeGreaterThan(0);
+	});
+
+	it('P(A | B) dont P(B) est sous les flottants : non calculée, jamais « < 10⁻³⁰⁰ »', () => {
+		const law = scene('X ~ P(1000000)\nprobabilités: P(X = 0 | X ⩽ 1)');
+		expect(law.indicators.at(-1)).toBe(
+			'P(X = 0 | X ⩽ 1) non calculée (la condition a une probabilité < 10⁻³⁰⁰)'
+		);
+		expect(law.indicatorValues?.at(-1)).toBeNull();
+		expect(scene('Y ~ N(0 ; 1)\nprobabilités: P(Y > 40 | Y > 39)').indicators.at(-1)).toMatch(
+			/non calculée/
+		);
+	});
+
+	it('une borne au-delà des flottants est refusée', () => {
+		expect(refusal(`X ~ P(3)\nprobabilités: P(X ⩾ ${'9'.repeat(400)})`)).toMatch(
+			/borne trop grande/
+		);
+	});
+
+	it('bâtons de Poisson, texte lu : jamais « ≈ 0,000 » pour une valeur possible', () => {
+		const law = scene("X ~ P(3)\njusqu'à: 14\ndiagramme: oui");
+		// P(X = 14) = e⁻³·3¹⁴/14! ≈ 2,73 × 10⁻⁶
+		expect(law.chart?.description).toContain('P(X = 14) ≈ 2,7 × 10⁻⁶');
+		expect(law.chart?.description).not.toMatch(/0,000[ ;.]/);
+	});
+});

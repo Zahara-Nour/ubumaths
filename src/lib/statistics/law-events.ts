@@ -50,6 +50,13 @@ interface Piece {
 }
 
 // =============================================================================
+// Constantes
+// =============================================================================
+
+/** En deçà, P(B) n'a plus assez de chiffres pour diviser (flottants dénormalisés) */
+const CONDITION_FLOOR = 1e-300;
+
+// =============================================================================
 // Fonctions
 // =============================================================================
 
@@ -139,11 +146,14 @@ export function eventProbability(law: TailLaw, event: LawEvent): FloatProbabilit
 			value: given > 0 ? both.value / given : 0,
 			complement: given > 0 ? rest / given : 0,
 			possible: both.possible,
-			complementPossible: (before?.possible ?? false) || (after?.possible ?? false)
+			complementPossible: (before?.possible ?? false) || (after?.possible ?? false),
+			// P(B) possible mais sous les flottants : le quotient serait faux, pas petit
+			...(given < CONDITION_FLOOR && { conditionTooSmall: true })
 		};
 	}
 	if (event.complement !== true) return result;
 	return {
+		...result,
 		value: result.complement,
 		complement: result.value,
 		possible: result.complementPossible,
