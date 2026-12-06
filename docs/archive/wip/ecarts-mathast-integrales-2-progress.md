@@ -15,7 +15,7 @@ _Mis à jour le 2026-12-06, après #3702 : lot clos, journal archivé._
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales-2` · `fix/ecarts-mathast-integrales-2`.
 
-Suite de [`mathast-integrales`](../archive/wip/ecarts-mathast-integrales-progress.md) (#3700), dont la revue a laissé ces trois écarts.
+Suite de [`mathast-integrales`](ecarts-mathast-integrales-progress.md) (#3700), dont la revue a laissé ces trois écarts.
 
 ## Vérification du 2026-12-06 (ce que répond l'Atelier)
 
