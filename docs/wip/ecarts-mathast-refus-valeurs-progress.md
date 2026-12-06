@@ -136,6 +136,13 @@ Corrigés, avec un test par contre-exemple (`valeur-garantie.test.ts`) :
 5. Laissé, noté : le résultat dépend de l'horloge (250 ms) ; aucun cas courant au-delà de 9 ms.
    Remarque : `round` de l'arbre brut arrondit la moitié vers le haut (−2,5 → −2), `normalize`
    loin de zéro (−3) — antérieur (`Math.round`), hors lot.
+6. **Trouvé après la revue — boucle sans fin** : `required-form-exact-reduced.test.ts`
+   (`\sqrt{10^{38}+1}`) ne finissait pas. `normalizeSqrt` lit désormais le radicande en entier
+   exact ; `extractPerfectPower` (`normal/radical.ts`) cherchait les facteurs par division
+   d'essai jusqu'à √n — 10¹⁹ divisions (sur main, le flottant 1e38, aux petits facteurs, passait
+   vite mais faux). Division d'essai bornée à 10⁶ (factorisation entière jusqu'à 10¹², comme
+   avant), puis reste puissance exacte extrait. Une saisie d'élève aurait bloqué le serveur.
+   Trouvé par balayage dossier par dossier (`src/lib/questions` seul au-delà de 240 s).
 
 ## PR 1 — refus et lecture (2026-12-06)
 

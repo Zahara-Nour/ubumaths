@@ -8,5 +8,11 @@
 
 export { compareEnclosures, enclosure, type ExactValue } from './enclosure';
 export { guaranteed, type Guaranteed } from './guaranteed';
-export { containsZero, isPoint, type Enclosure, type UndecidedReason } from './arithmetic';
+export {
+	containsZero,
+	decimalScaled,
+	isPoint,
+	type Enclosure,
+	type UndecidedReason
+} from './arithmetic';
 export { compare, magnitude, signOf, toFraction, type Binary } from './binary';

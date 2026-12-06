@@ -151,3 +151,23 @@ describe('revue Opus de la PR 2 : contre-exemples, sur l’arbre brut (sans norm
 		});
 	});
 });
+
+// Après la revue : écrire une borne de 20 millions de bits par sa fraction exacte coûtait
+// 660 ms (`exact-trop-long.test.ts`) ; au-delà de 2^±4096, la mantisse se lit après division
+// par 10^k
+describe('valeur hors d’échelle : écrite sans fraction exacte', () => {
+	it.each([
+		// bc : 5000·log₁₀ π = 2485,74936… ; 10^0,74936… = 5,61517…
+		['-(π^5000)', '-5.6152', 2485],
+		// bc : −20000 / ln 10 = −8685,88963… ; 10^0,11036… = 1,28932…
+		['e^(-20000)', '1.2893', -8686],
+		// le chemin exact (lent) : 8,1899 × 10⁶⁰²⁰⁵⁹⁹, et son inverse
+		['sqrt(2)^40000000', '8.1899', 6020599],
+		['sqrt(2)^(-40000000)', '1.2210', -6020600]
+	])('%s ≈ %s × 10^%i, vite', (input, digits, exponent) => {
+		const start = performance.now();
+		const value = guaranteedApproximationOf(parseCustom(input));
+		expect(performance.now() - start).toBeLessThan(100);
+		expect(value).toEqual({ digits, exponent, exact: false });
+	});
+});

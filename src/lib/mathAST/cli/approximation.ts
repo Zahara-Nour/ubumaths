@@ -45,6 +45,7 @@ import {
 } from '../eval/evaluate';
 import {
 	containsZero,
+	decimalScaled,
 	guaranteed,
 	isPoint,
 	magnitude,
@@ -281,10 +282,34 @@ function decideDigits(box: Enclosure): ApproximateDigits | null {
 		return exactDigitsOf(n, d);
 	}
 	if (containsZero(box)) return null;
+	if (Math.abs(magnitude(box.lo)) > HUGE_MAGNITUDE) return decideHugeDigits(box);
 	const low = boundFraction(box.lo);
 	const high = boundFraction(box.hi);
 	const lowDigits = roundedDigitsOf(low.n, low.d);
 	return sameWriting(lowDigits, roundedDigitsOf(high.n, high.d)) ? lowDigits : null;
+}
+
+/**
+ * Au-delà de 2^±4096 (1 233 chiffres), une borne ne passe plus par sa fraction exacte :
+ * `√2^{40000000}` en avait 20 millions de bits, et l'écrire coûtait 660 ms.
+ */
+const HUGE_MAGNITUDE = 4096;
+
+/**
+ * `decideDigits` d'une valeur hors d'échelle : l'encadrement divisé par 10^k (mantisse de
+ * l'ordre de 1), les deux bornes de la mantisse écrites en notation scientifique, k ajouté.
+ */
+function decideHugeDigits(box: Enclosure): ApproximateDigits | null {
+	const bits = Math.max(bitLength(box.lo.m), bitLength(box.hi.m));
+	const ctx = { p: bits + 64, deadline: Number.POSITIVE_INFINITY };
+	const { mantissa, exponent } = decimalScaled(box, ctx);
+	const write = (bound: Enclosure['lo']): ApproximateDigits => {
+		const { n, d } = boundFraction(bound);
+		const digits = scientific(n, d, PLACES, false);
+		return { ...digits, exponent: (digits.exponent ?? 0) + exponent, exact: false };
+	};
+	const lowDigits = write(mantissa.lo);
+	return sameWriting(lowDigits, write(mantissa.hi)) ? lowDigits : null;
 }
 
 /**

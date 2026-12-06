@@ -9,6 +9,7 @@ import {
 	add,
 	compare,
 	fromFixed,
+	magnitude,
 	multiply,
 	negate,
 	ONE,
@@ -155,6 +156,24 @@ export function power(a: Enclosure, k: bigint, ctx: Context): Enclosure {
 		checkTime(ctx);
 	}
 	return result;
+}
+
+/**
+ * a = mantisse × 10^exposant, la mantisse entre 1/2 et 20 environ (a sans 0, PR 2 de
+ * `ecarts-mathast-refus-valeurs`) : écrire `√2^{40000000}` en notation scientifique sans passer
+ * par sa fraction exacte (20 millions de bits, puis 10^6020599 : 660 ms). 10^|exposant| s'encadre
+ * par exponentiation rapide, à la précision du contexte.
+ */
+export function decimalScaled(
+	a: Enclosure,
+	ctx: Context
+): { readonly mantissa: Enclosure; readonly exponent: number } {
+	const exponent = Math.floor((magnitude(a.lo) - 1) * Math.log10(2));
+	const scale = power(point({ m: 10n, e: 0 }), BigInt(Math.abs(exponent)), ctx);
+	const mantissa = exponent >= 0 ? ratio(a, scale, ctx) : product(a, scale, ctx);
+	// 10^k ne contient jamais 0 : `ratio` ne rend pas `null`
+	if (mantissa === null) throw new Undecided();
+	return { mantissa, exponent };
 }
 
 /** a², jamais négatif (le produit de deux bornes de signes contraires le serait). */
