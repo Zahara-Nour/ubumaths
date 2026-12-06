@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, revue de la PR 1 corrigée, PR à ouvrir._
+_Mis à jour le 2026-12-06, après #3727._
 
-- **État** : PR 1 (V174, V193, V213, V214) corrigée après la revue Opus (§ « PR 1 — corrections
-  de la revue ») ; tests ciblés verts, `check:incremental` 0.
-- **Prochaine action** : ouvrir la PR 1, `pnpm pr:merger`. Puis PR 2 (V170 à V173, valeurs
-  approchées en haute précision ; preuves rouges dans `tests/ecarts/mathast.test.ts`).
+- **État** : PR 1 (V174, V193, V213, V214) mergée (#3727), revue corrigée ; V224 inscrit
+  (`i + ln(-1)`, hors lot). Worktree et branche retirés.
+- **Prochaine action** : PR 2 (V170 à V173, valeurs approchées justes au dernier chiffre affiché,
+  phase 0 § point 4 ; preuves rouges dans `tests/ecarts/mathast.test.ts`) — nouveau worktree
+  `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees`.
 - **En attente de David** : rien.
 - **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact seul casse `1/0` :
   le décimal filtre, l'exact confirme (l'appel reste dans le résultat exact).
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs` ·
-  `fix/ecarts-mathast-refus-valeurs`.
+- **Worktree / branche** : aucun (à créer pour la PR 2).
 
 ---
 
