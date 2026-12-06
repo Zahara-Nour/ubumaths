@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-06, L1e en cours (avant la PR)._
 
 - **État** : L1e codée et commitée (5963ec9699) : 53 tests verts, suites voisines vertes (434 fichiers), `check:incremental` et cliquet OK. Revue Opus faite : 1 point à corriger + 3 messages (§ PR L1e).
-- **Prochaine action** : corriger le point 1 de la revue (test rouge d'abord), reprendre les messages 2 à 4, lire le résultat de `test:verifs` (test « somme S = X + Y » ajouté), doc système (`statistiques.md`, `ubumark.md`, `atelier.md`), puis PR et merge.
+- **Prochaine action** : corriger le point 1 de la revue (test rouge d'abord), reprendre les messages 2 à 4, lire le résultat de `test:verifs` (test « somme S = X + Y » ajouté), doc système (`statistiques.md`, `ubumark.md`, `atelier.md`), puis PR et merge. **Branche pas encore poussée** : le pre-push refuse tant que 5 docs ne sont pas à jour (`atelier-syntaxe.md`, `conduite.md`, `mathast/README.md`, `statistiques.md`, `ubumark.md` ; `pnpm docs:check-a-jour --depuis origin/main`).
 - **En attente de David** : rien. À lui signaler : choix faits en codant (§ PR L1e), somme de trois variables refusée pour l'instant.
 - **Pièges en cours** : `Fraction.parse` plafonne à 15 chiffres → loi calculée lue par `Fraction.parseComputed` ; serveur de dev du worktree sur 5176 (l'arrêter par le port) ; mêmes pièges qu'avant (mpmath, `n` réservé, `VERIFS_PORT`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1e` · `feat/lois-post-bac-l1e`.
