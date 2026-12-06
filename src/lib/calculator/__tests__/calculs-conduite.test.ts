@@ -1,5 +1,5 @@
 /**
- * B1 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « Brancher la
+ * B1 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « Brancher la
  * calc — phase 0 », validée par David le 2026-12-05) : Calculs passe par la
  * conduite de l'Atelier (`#lib/conduite/line.ts`). La même ligne y reçoit la même
  * réponse que dans l'Atelier, sauf ce que la calculatrice refuse avant (préréglage,

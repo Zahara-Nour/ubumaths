@@ -7,8 +7,8 @@ couvre:
 
 # La calculatrice
 
-> En construction (chantier [`calculatrice`](../wip/calculatrice-progress.md), décisions et phase 0
-> dans son journal). Écrite à K1 (2026-12-02) ; complétée à chaque PR, versée en entier à la fin.
+> Chantier [`calculatrice`](../archive/wip/calculatrice-progress.md) clos le 2026-12-06 (#3733) ;
+> décisions (Q1…Q9) et phase 0 dans son journal archivé.
 > À ne pas confondre avec les **guides calculatrices** ([guides-calculatrices.md](guides-calculatrices.md))
 > ni avec le simulateur Upsilon (`/upsilon`). L'ancienne page NumWorks `(protected)/calculatrice` est
 > retirée : la calculatrice a pris son adresse à l'ouverture (Q9).
@@ -23,6 +23,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
 
 - **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`) : ouverte par David
   après essai (Q2 ; adresse provisoire `/nouvelle-calculatrice` pendant la construction).
+  Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
   (K10a), toutes le sont.
