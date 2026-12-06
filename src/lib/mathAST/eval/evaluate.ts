@@ -822,14 +822,13 @@ function evaluateFunctionToRational(
 			}
 			if (numArgs.length !== 1) throw new Error('round requires 1 or 2 arguments');
 			return fromInteger(rationalIntegerPart(rationalArgs[0], 'round'));
+		// Sur les rationnels, jamais sur leurs flottants : `min(1/3; 1)·3 − 1` valait « = −1 × 10⁻¹⁶ »
 		case 'min':
 			if (numArgs.length < 1) throw new Error('min requires at least 1 argument');
-			result = Math.min(...numArgs);
-			break;
+			return rationalArgs.reduce((least, r) => (subReduced(r, least).n < 0n ? r : least));
 		case 'max':
 			if (numArgs.length < 1) throw new Error('max requires at least 1 argument');
-			result = Math.max(...numArgs);
-			break;
+			return rationalArgs.reduce((most, r) => (subReduced(r, most).n > 0n ? r : most));
 		case 'sinh':
 			if (numArgs.length !== 1) throw new Error('sinh requires exactly 1 argument');
 			result = Math.sinh(numArgs[0]);

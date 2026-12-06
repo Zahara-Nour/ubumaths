@@ -2,15 +2,22 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 2 en phase 0 bis._
+_Mis à jour le 2026-12-06, PR 2 commitée sur sa branche, pas encore poussée._
 
-- **État** : PR 1 mergée (#3727). PR 2 (V170 à V173) : David choisit le calcul sûr (encadrement
-  en grands entiers) plutôt que le refus seul ; phase 0 bis écrite (§ PR 2), rien codé.
-- **Prochaine action** : après validation de la phase 0 bis, module de calcul sûr dans
-  `src/lib/mathAST/eval/`, branché sur `approximateDigitsOf` et les parties entières.
-- **En attente de David** : validation de la phase 0 bis (5 points).
-- **Pièges en cours** : `approximateDigitsOf` est le passage unique de l'affichage ≈ ;
-  `floor` se calcule dans `evaluateRoundingFunctions` (flottant).
+- **État** : PR 2 (V170 à V173, calcul sûr par encadrement, `src/lib/mathAST/eval/enclosure/`)
+  codée, revue Opus faite et corrigée (§ PR 2 — revue), V225 inscrit. mathAST + conduite +
+  atelier verts (36 849) AVANT les corrections de revue.
+- **Prochaine action** : (1) trouver le test qui BOUCLE hors de mathAST : la suite serveur
+  `--exclude mathAST/conduite/atelier` a gardé un worker 19 min (arrêté) — relancer dossier par
+  dossier de `src/lib` (+ `src/routes`, `scripts`) pour trouver le fichier, puis la cause (sans
+  doute une entrée de l'encadrement sans heure limite) ; (2) relancer mathAST + conduite + atelier
+  (corrections de revue : `min`/`max` exacts) ; (3) vérif à l'écran (serveur 5176, Claude dans
+  Chrome : `ln(1+10^(-12))`, `floor(e^40)`, `floor(4*sin(π/10)-sqrt(5))`) ; (4) push, PR,
+  `pnpm pr:merger`.
+- **En attente de David** : rien.
+- **Pièges en cours** : `>>` sur un négatif arrondit vers −∞ (`scaledProduct`) ; remplacements
+  scriptés : vérifier le nombre d'occurrences ; la preuve `tests/ecarts` ne tourne qu'avec
+  `ECARTS_PREUVES=1 … --project ecarts`.
 - **Worktree / branche** : `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees` ·
   `fix/ecarts-mathast-refus-valeurs-approchees`.
 
@@ -111,6 +118,24 @@ pleine précision de la calculatrice passe aussi par l'encadrement.
   chiffres, cos(10^30) et floor(e^40) ont un champ ; `mode-decimal` : 37320539,5867). Preuves V170
   à V173 retirées de `tests/ecarts/`, lignes barrées au registre.
 - mathAST + conduite + atelier : 36 849 tests verts ; `check:incremental` 0 ; cliquet tenu.
+
+## PR 2 — revue Opus et corrections (2026-12-06)
+
+Aucune valeur fausse par le chemin de l'Atelier (60 encadrements comparés à `bc -l` à 300
+chiffres, `floor(e^1000)` juste sur 435 chiffres, calculs courants inchangés, 0 à 9 ms).
+Corrigés, avec un test par contre-exemple (`valeur-garantie.test.ts`) :
+
+1. **Important** — `add` (`binary.ts`) supposait des mantisses de p bits au plus ;
+   `floor(2^1000) + 2^1000·π` sortait de l'encadrement (3,3662 × 10³⁰¹ au lieu de 4,4378). Chaque
+   terme est d'abord arrondi à p bits dans la direction de la borne.
+2. **Important** — `min`/`max` (`evaluate.ts`) passaient par le flottant sans être comptés :
+   `min(1/3;1)·3 − 1` → « = −1 × 10⁻¹⁶ ». Calculés sur les rationnels ; l'encadrement prend
+   `min`/`max` à n arguments.
+3. Mineur — `(−2)^(1/65)` (racine impaire d'indice > 64 d'un négatif) refusée : ⁿ√−x = −ⁿ√x.
+4. Mineur — un flottant qui lève (`ln(10^400)`) n'essayait pas l'encadrement : 921,0340.
+5. Laissé, noté : le résultat dépend de l'horloge (250 ms) ; aucun cas courant au-delà de 9 ms.
+   Remarque : `round` de l'arbre brut arrondit la moitié vers le haut (−2,5 → −2), `normalize`
+   loin de zéro (−3) — antérieur (`Math.round`), hors lot.
 
 ## PR 1 — refus et lecture (2026-12-06)
 

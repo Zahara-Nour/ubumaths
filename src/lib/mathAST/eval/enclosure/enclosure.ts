@@ -222,18 +222,6 @@ function encloseLog(
 	return logBase(x, base, ctx);
 }
 
-/** Les fonctions à deux arguments dont l'encadrement est immédiat. */
-function encloseBinaryFunction(name: string, a: Enclosure, b: Enclosure): Enclosure | null {
-	switch (name) {
-		case 'min':
-			return { lo: minimum([a.lo, b.lo]), hi: minimum([a.hi, b.hi]) };
-		case 'max':
-			return { lo: maximum([a.lo, b.lo]), hi: maximum([a.hi, b.hi]) };
-		default:
-			return null;
-	}
-}
-
 function encloseFunction(node: FunctionNode, ctx: Context, options: Options): Enclosure | null {
 	const asPower = rewriteFunctionPower(node);
 	if (asPower) return enclose(asPower, ctx, options);
@@ -257,8 +245,12 @@ function encloseFunction(node: FunctionNode, ctx: Context, options: Options): En
 		args.push(value);
 	}
 	checkTime(ctx);
+	if ((name === 'min' || name === 'max') && args.length >= 1) {
+		const pick = name === 'min' ? minimum : maximum;
+		return { lo: pick(args.map((a) => a.lo)), hi: pick(args.map((a) => a.hi)) };
+	}
 	if (args.length === 2) {
-		return encloseBinaryFunction(name, args[0], args[1]) ?? exactEnclosure(node, ctx, options);
+		return exactEnclosure(node, ctx, options);
 	}
 	if (args.length !== 1) return exactEnclosure(node, ctx, options);
 	const [x] = args;
@@ -333,9 +325,6 @@ function encloseFunction(node: FunctionNode, ctx: Context, options: Options): En
 			for (let i = 2n; i <= n; i += 1n) result *= i;
 			return fromFraction(result, 1n, ctx);
 		}
-		case 'min':
-		case 'max':
-			return x;
 		default:
 			return exactEnclosure(node, ctx, options);
 	}

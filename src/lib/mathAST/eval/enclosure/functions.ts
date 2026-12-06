@@ -235,6 +235,11 @@ export function root(a: Enclosure, index: bigint, ctx: Context): Enclosure | nul
 	if (index === 1n) return a;
 	const odd = index % 2n === 1n;
 	if (index > BigInt(MAX_ROOT_INDEX)) {
+		// Indice impair d'un négatif : ⁿ√−x = −ⁿ√x
+		if (odd && signOf(a.hi) < 0) {
+			const mirrored = root(opposite(a), index, ctx);
+			return mirrored === null ? null : opposite(mirrored);
+		}
 		if (signOf(a.lo) <= 0) {
 			if (isPoint(a) && signOf(a.lo) === 0) return ZERO_ENCLOSURE;
 			if (odd || signOf(a.hi) > 0) throw new Undecided();

@@ -82,8 +82,10 @@ export function negate(x: Binary): Binary {
 export function add(a: Binary, b: Binary, direction: Direction, p: number): Binary {
 	if (a.m === 0n) return rounded(b, direction, p);
 	if (b.m === 0n) return rounded(a, direction, p);
-	const x = widened(a, p);
-	const y = widened(b, p);
+	// Chaque terme d'abord ramené à p bits dans la même direction (toujours rigoureux) : un
+	// terme plus long (`floor(2^{1000})`, mantisse de 1 001 bits) faussait la branche « loin »
+	const x = widened(rounded(a, direction, p), p);
+	const y = widened(rounded(b, direction, p), p);
 	const [big, small] = x.e >= y.e ? [x, y] : [y, x];
 	const gap = big.e - small.e;
 	if (gap <= 2 * p) {

@@ -10,6 +10,8 @@ import { describe, it, expect } from 'vitest';
 import { Atelier } from '#lib/atelier/atelier.svelte.ts';
 import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
 import { runInput, type CalcResult } from '#lib/conduite/line.ts';
+import { parseCustom } from '#lib/mathAST/parser/custom/index.ts';
+import { guaranteedApproximationOf } from '#lib/mathAST/cli/approximation.ts';
 
 // =============================================================================
 // Fonctions
@@ -112,5 +114,40 @@ describe('point 4 — une partie entière pile sur un entier non reconnu', () =>
 
 	it('une partie entière qui se tranche reste calculée : floor(ln(8)/ln(2)) = 3', () => {
 		expect(typed('floor(ln(8)/ln(2))').output).toBe('3');
+	});
+});
+
+describe('revue Opus de la PR 2 : contre-exemples, sur l’arbre brut (sans normalize)', () => {
+	it('une somme dont un terme a plus de bits que la précision reste encadrée', () => {
+		// floor(2^1000) + 2^1000·π = 2^1000 (1 + π) ≈ 4,4378 × 10³⁰¹ (avant : 3,3662 × 10³⁰¹)
+		expect(guaranteedApproximationOf(parseCustom('floor(2^1000)+2^1000*π'))).toEqual({
+			digits: '4.4378',
+			exponent: 301,
+			exact: false
+		});
+	});
+
+	it('min et max se calculent sur les rationnels : pas de faux « = »', () => {
+		expect(guaranteedApproximationOf(parseCustom('min(1/3,1)*3-1'))).toEqual({
+			digits: '0',
+			exponent: null,
+			exact: true
+		});
+		expect(guaranteedApproximationOf(parseCustom('min(1/3,1/2,1)*3-1+π-π'))).toMatchObject({
+			digits: '0'
+		});
+	});
+
+	it('racine d’indice impair au-delà de 64 d’un négatif : (−2)^(1/65) ≈ −1,0107', () => {
+		expect(typed('(-2)^(1/65)').decimal).toBe('-1{,}0107');
+	});
+
+	it('une valeur hors du flottant se lit sur l’encadrement : ln(10^400) ≈ 921,0340', () => {
+		// bc : 921,03403719761827360719…
+		expect(guaranteedApproximationOf(parseCustom('ln(10^400)'))).toEqual({
+			digits: '921.0340',
+			exponent: null,
+			exact: false
+		});
 	});
 });

@@ -326,11 +326,14 @@ function computeGuaranteedApproximation(node: MathNode): GuaranteedApproximation
 	if (getVariables(node).size > 0) return null;
 	// L'arbre d'une grandeur a perdu le sens de son unité : pas de valeur approchée
 	if (findNodes(node, isUnit).length > 0) return null;
-	let exact: Rational | null;
+	// Un calcul par flottant qui lève (`ln(10^{400})`, hors d'échelle) : l'encadrement peut
+	// encore la donner ; hors du domaine, il ne l'encadre pas non plus
+	let exact: Rational | null = null;
+	let thrown = false;
 	try {
 		exact = evaluateNodeToRationalExactly(node);
 	} catch {
-		return null;
+		thrown = true;
 	}
 	if (exact !== null) {
 		if (exact.d === 0n) return null;
@@ -348,7 +351,7 @@ function computeGuaranteedApproximation(node: MathNode): GuaranteedApproximation
 	}
 	// Une expression que l'encadrement ne connaît pas : son flottant, jamais « = », et seulement
 	// si la borne de son erreur garantit le dernier chiffre affiché
-	if (rationalOf(node) === null) return null;
+	if (thrown || rationalOf(node) === null) return null;
 	return measuredDigitsOf(node) ?? { refusal: UNSURE_VALUE_REFUSAL };
 }
 
