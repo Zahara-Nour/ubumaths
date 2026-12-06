@@ -381,8 +381,9 @@ s'allonge de plus de 30 s. Un brouillon d'ADR ne s'écrirait qu'à ce moment-là
    chronomètre le corpus).
 3. **Les six lenteurs du § 4.3** : pas de chantier, elles restent dans ce rapport. `bitLength` se
    corrige à la première occasion où `normal/rational.ts` est touché. La binomiale à p décimal, la
-   régression exacte et le tirage normal sont signalés à `lois-post-bac` ; la dérivation (217 mises
-   au propre) à `fusion-moteurs`.
+   régression exacte et le tirage normal ont été signalés à la session `lois-post-bac` le
+   2026-12-06. La dérivation (217 mises au propre) est à signaler à `fusion-moteurs` quand ce
+   chantier rouvrira : il n'a pas de session ouverte aujourd'hui.
 4. **Tirage d'une loi normale** : l'inversion reste. À revoir seulement si le lot 3 de
    `lois-post-bac` anime la simulation en continu, en commençant par le calcul du quantile.
 5. **Rust reste installé** sur le Mac mini (rustup, cible `wasm32-unknown-unknown`,
@@ -391,5 +392,5 @@ s'allonge de plus de 30 s. Un brouillon d'ADR ne s'écrirait qu'à ce moment-là
    sur la convention de `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois).
 7. **Scripts du premier relevé** : copiés hors du dépôt dans `~/Coding/js/ubumaths-etude-rust-wasm/`
    (trois dossiers : `mesures-symbolique`, `mesures-numerique`, `banc-wasm`).
-8. **Rappel de la reprise** : une ligne à ajouter par la session `lois-post-bac` dans la liste de
-   clôture de son journal : « refaire les mesures de `docs/wip/etude-moteur-rust-wasm.md` ».
+8. **Rappel de la reprise** : demandé le 2026-12-06 à la session `lois-post-bac`, qui l'ajoute à la
+   liste de clôture de son journal : « refaire les mesures de `docs/wip/etude-moteur-rust-wasm.md` ».
