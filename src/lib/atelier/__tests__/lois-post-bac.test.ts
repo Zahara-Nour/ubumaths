@@ -355,18 +355,6 @@ describe('somme S = X + Y (L1e)', () => {
 		);
 	});
 
-	// Revue de L1e, message 2 : P(…), E(…), V(…) ne sont pas des opérandes d'une somme ;
-	// sans refus, A retenait « P(X<=3) » non calculé
-	it('A = P(X ⩽ 3), M = E(X) : refus qui dit de taper le calcul seul', () => {
-		const notYet =
-			' : une probabilité, une espérance ou une variance ne se range pas encore dans une lettre ; tape';
-		expect(atelier('.uniforme X 1 6', 'A = P(X <= 3)').text).toBe(
-			`REFUS: A = P(X <= 3)${notYet} P(X <= 3) seul`
-		);
-		expect(atelier('.uniforme X 1 6', 'M = E(X)').text).toBe(`REFUS: M = E(X)${notYet} E(X) seul`);
-		expect(atelier('.uniforme X 1 6', 'D = V(X)').text).toBe(`REFUS: D = V(X)${notYet} V(X) seul`);
-	});
-
 	it('C = B + X, B une valeur : le refus dit que B n’est pas une variable aléatoire', () => {
 		expect(atelier('.uniforme X 1 6', 'B = 2', 'C = B + X').text).toBe(
 			'REFUS: C = B + X : B est déjà une valeur, pas une variable aléatoire ; seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y'
@@ -397,5 +385,89 @@ describe('somme S = X + Y (L1e)', () => {
 				'σ(S) ≈ 2,42'
 			].join('\n')
 		);
+	});
+});
+
+/**
+ * `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` : le calcul rangé dans la lettre (validé par
+ * David le 2026-12-06, après #3724). Loi exacte : la fraction ; loi en flottants : la
+ * valeur sans arrondi, la note dit l'arrondi montré.
+ */
+describe('ranger une probabilité, une espérance, une variance', () => {
+	function stored(...lines: string[]) {
+		const made = session();
+		let result = runInput(made, lines[0]);
+		for (const line of lines.slice(1, -1)) result = runInput(made, line);
+		const defined = runInput(made, lines[lines.length - 1]);
+		void result;
+		if (defined.kind !== 'definition') throw new Error(`reçu ${defined.kind}`);
+		return { note: defined.note, value: (line: string) => runInput(made, line) };
+	}
+	const output = (result: ReturnType<typeof runInput>) =>
+		result.kind === 'calcul' || result.kind === 'commande' ? result.output : result.kind;
+
+	it('loi exacte : la fraction, sans note quand elle est montrée telle quelle', () => {
+		const a = stored('.uniforme X 1 6', 'A = P(X <= 3)');
+		expect(a.note).toBeUndefined();
+		expect(output(a.value('A'))).toBe('1/2');
+		expect(output(a.value('1 - A'))).toBe('1/2');
+		expect(output(stored('.uniforme X 1 6', 'M = E(X)').value('M'))).toBe('7/2');
+		expect(output(stored('.uniforme X 1 6', 'D = V(X)').value('D'))).toBe('35/12');
+	});
+
+	it('dans une expression : B = 1 − P(X ⩽ 2)', () => {
+		expect(output(stored('.uniforme X 1 6', 'B = 1 - P(X <= 2)').value('B'))).toBe('2/3');
+	});
+
+	it('binomiale : la fraction exacte rangée, la note dit l’arrondi montré', () => {
+		const a = stored('.binomiale X 10 0,3', 'A = P(X <= 3)');
+		expect(a.note).toBe('P(X ⩽ 3) ≈ 0,650, rangée sans arrondi');
+		expect(output(a.value('A'))).toBe('406006699/625000000');
+	});
+
+	it('normale : la valeur sans arrondi', () => {
+		const a = stored('.normale X 0 1', 'A = P(X <= 1)');
+		expect(a.note).toBe('P(X ⩽ 1) ≈ 0,841, rangée sans arrondi');
+		expect(output(a.value('A'))).toMatch(/^0,84134474606854/);
+	});
+
+	it('une valeur minuscule (10⁻³⁰⁵) se range aussi', () => {
+		const a = stored('.binomiale X 2000 0,3', 'A = P(X <= 2)');
+		expect(a.note).toBe('P(X ⩽ 2) ≈ 5,8 × 10⁻³⁰⁵, rangée sans arrondi');
+		expect(output(a.value('A > 0'))).not.toBe('refus');
+		expect(output(a.value('A \\times 10^{305}'))).toMatch(/^5,78/);
+	});
+
+	it('exponentielle, uniforme continue, LaTeX de MathLive, deux fois la même question', () => {
+		expect(output(stored('.exponentielle T 0,5', 'A = P(T > 2)').value('A'))).toMatch(
+			/^0,36787944117144/
+		);
+		expect(output(stored('.uniforme X 1 6', 'A=P\\left(X\\leqslant 2\\right)').value('A'))).toBe(
+			'1/3'
+		);
+		const twice = stored('.exponentielle T 0,5', 'A = P(T <= 2) + P(T <= 2)');
+		expect(twice.note).toBe('P(T ⩽ 2) ≈ 0,632, rangée sans arrondi');
+	});
+
+	// Revue : sans ces refus, `A = P(T <= 2) = 0,5` rangeait « false »
+	it('refus : égalité enchaînée, quantile, parenthèses dans l’événement', () => {
+		expect(atelier('.exponentielle T 0,5', 'A = P(T <= 2) = 0,5').text).toBe(
+			'REFUS: A = P(T <= 2) = 0,5 : à droite du « = », écris seulement le calcul à ranger, par exemple A = P(T ⩽ 2)'
+		);
+		expect(atelier('.normale X 0 1', 'A = P(X <= ?) = 0,95').text).toBe(
+			'REFUS: un quantile ne se range pas encore dans une lettre : tape P(X <= ?) = 0,95 seul'
+		);
+		expect(atelier('.binomiale X 10 0,3', 'A = P(X <= (1+2))').text).toBe(
+			'REFUS: A = P(X <= (1+2)) : écris l’événement sans parenthèses, par exemple P(X ⩽ 3)'
+		);
+	});
+
+	it('une fonction E de l’élève reste la sienne', () => {
+		const made = session();
+		runInput(made, '.uniforme X 1 6');
+		runInput(made, 'E(x) = 2x');
+		const defined = runInput(made, 'M = E(3)');
+		expect(defined.kind).toBe('definition');
+		expect(output(runInput(made, 'M'))).toBe('6');
 	});
 });

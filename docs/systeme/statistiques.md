@@ -315,7 +315,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/mathAST/cli/core/law-commands.ts` (les commandes de lois, au REGISTRE depuis la PR
   C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ; `E(X)`,
   `V(X)`, `σ(X)` et plusieurs questions séparées par « ; » tapées seules, `lawMoment` et
-  `lawQueries`, V187 et V191, 2026-12-04 ; lois binomiale et géométrique : la scène rend la
+  `lawQueries`, V187 et V191, 2026-12-04 ; lois binomiale et géométrique (puis toutes : uniformes,
+  normale, exponentielle, 2026-12-06, pour ranger `A = P(X ⩽ 1)` dans l'Atelier) : la scène rend la
   valeur sans arrondi de chaque ligne (`LawScene.indicatorValues` : fraction exacte et flottant,
   le flottant seul au-delà de 400 chiffres), que `lawQuantities` met dans `value` et `fraction`
   des grandeurs, K12a de la calculatrice, 2026-12-06 ; `.loi X v1 ; v2 : p1 ; p2`

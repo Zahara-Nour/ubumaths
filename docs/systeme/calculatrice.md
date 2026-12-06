@@ -18,12 +18,13 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
-  les applications pas encore construites sont marquées « Bientôt » (`READY_APPS`).
+  une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
+  (K10a), toutes le sont.
 - **Calculs** (`CalculsApp.svelte`, `calculs.ts`) : la saisie est le `NaturalField` de l'Atelier ;
   sa ligne LaTeX devient un texte par `calcTextOf`, puis passe par **la conduite de l'Atelier**
   (`#lib/conduite/line.ts`, [conduite.md](conduite.md), depuis B1) sur sa mémoire des noms
@@ -32,7 +33,7 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   (ADR 0049, complément du 2026-12-05). **La calculatrice ne calcule rien elle-même** : elle
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
-    qu'une valeur ou une fonction est refusée (« Cette ligne ne se garde pas dans cette
+    qu'une valeur, une fonction ou (avec Suites) une suite est refusée (« Cette ligne ne se garde pas dans cette
     calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
     réponse, que relit la ligne suivante (`ans`). Exception (K12a) : `binomiale` et `géométrique`
     (`LAW_COMMANDS`) passent pour de vrai, la conduite retient la loi et `P(X ⩽ 4)` tapé ensuite
@@ -45,10 +46,13 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   - Refusés avant la conduite, avec la phrase de la calculatrice (Q-B4) : une fonction de la
     grille (`mediane(L)` → « La médiane se calcule dans l'application Statistiques. ») ; la
     géométrie (`milieu(A, B)`, une mesure, `(1 ; 2)`, `A(1 ; 2)` → « Les points ne sont pas dans
-    cette calculatrice. ») ; un terme de suite (`u_3`), sauf une valeur gardée sous ce nom.
+    cette calculatrice. ») ; un terme de suite (`u_3`) sans l'application Suites, sauf une valeur
+    gardée sous ce nom ; avec Suites, un terme d'une suite qui n'existe pas (« « w » n'est pas
+    définie : définis d'abord la suite… », `undefinedSequence`).
   - Refusés avant la conduite aussi : une opération en tête (`+3` ; pas d'`Ans` implicite), les
-    suites (`u(n) = …`, `u(n+1) = …`, `u_0 = 3` : « pas encore » au lycée d'ici K10, « pas au
-    collège » au collège), `u(0) = 3` ou `f(2) = 5` quand u ou f n'est pas une fonction gardée
+    suites sans l'application Suites (`u(n) = …`, `u(n+1) = …`, `u_0 = 3` : « pas au collège » au
+    collège, « pas dans cette calculatrice » dans une question qui ne coche pas Suites ; avec
+    Suites, voir « Suites » plus bas), `u(0) = 3` ou `f(2) = 5` quand u ou f n'est pas une fonction gardée
     (« « f » n'est pas définie… » ; f gardée, c'est une comparaison jugée), les commandes
     hors préréglage, `log`, et au collège ln / exp / e / valeur absolue / racine n-ième, derrière une
     commande aussi (`simplifier ln(x)`). Après un
@@ -96,10 +100,11 @@ calculatrice (`keepRefusal`), puis l'aperçu de la conduite (son `plan` dit si e
 `confirmOf`), puis `runInput` la range ; pas prête, elle est retirée (`undoUnready`). La
 relecture du navigateur (`restoreNames`) appelle encore le geste commun en direct.
 
-- **Gardés** : des valeurs (`a = 5`, `a_1 = 2`) et des fonctions (`f(x) = 2x + 3`, `f(t) = …`).
+- **Gardés** : des valeurs (`a = 5`, `a_1 = 2`), des fonctions (`f(x) = 2x + 3`, `f(t) = …`) et,
+  quand l'application Suites est là (K10a, `keepRefusal(…, sequences)`), des suites.
   La ligne s'écrit dans l'historique avec « Gardé dans la mémoire. » (ou « Remplacé… ») ; `Ans`
   ne change pas. Un nom changé change ceux qui le citent (la mémoire recalcule).
-- **Refusés** : les suites (K10), les listes, l'ensemble après « sur », les morceaux, les points
+- **Refusés** : les suites sans l'application Suites, les listes, l'ensemble après « sur », les morceaux, les points
   (avant les listes : `A = (0;0)` est un point), les grandeurs ; `x = 3`, `f(x, y) = …` et les
   autres refus de la conduite, mot pour mot ; plus de
   `MAX_NAMES` (30) noms.
@@ -109,7 +114,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   demande sous la saisie (« f est déjà définie : … », « Remplacer f » / « Annuler »), sans fenêtre.
   « Remplacer f » rejoue la ligne avec `replace: true` ; la question ne vaut que pour la ligne
   du champ : corrigée, elle se ferme (revue de K7). Une valeur se remplace sans demander ; la
-  même formule retapée ne demande rien. « Résoudre » (K9-N4) s'y ajoute quand l'application est
+  même formule retapée ne demande rien. Une suite aussi (K10-N5, `sequenceChanged`) : relation,
+  mode ou premier terme changés, comparés écrits comme le champ les montre (`fieldLatexOf`). « Résoudre » (K9-N4) s'y ajoute quand l'application est
   là : la ligne devient `résoudre f(x) = 0`, f reste.
 - **Degrés** (Q-K7-1) : en DEG, le corps de chaque fonction gardée, et chaque valeur gardée, est
   relu par `inAngleUnit` (la lecture du registre), sa lettre comptée comme un nombre :
@@ -306,7 +312,7 @@ lycée de la calculatrice : refusées (décision 13).
   registre (une case vide ne se valide pas). Approchée trop petite pour 4 décimales : notation
   scientifique. L'image choisie pour la copie est retenue par fonction et abscisse. Coût : celui
   du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x`. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
-  colonne f′ (décision 15). Le tableau des termes d'une suite attend Suites (K10).
+  colonne f′ (décision 15). Le tableau des termes d'une suite : application Suites, plus bas.
 
 ## Statistiques à une variable (K11a)
 
@@ -470,6 +476,48 @@ _Vérifié le 2026-12-06._
   |x|, e, ▢^▢ dans Outils (famille « Résoudre »). Dans une question, chaque réponse se copie.
 - **Gardée** : champ `resoudre` de l'état (lycée seulement ; 50 résolutions ; bornes 200
   caractères, liste blanche, forgée → vidée) ; question : le temps de la question.
+
+## Suites (K10a, lycée)
+
+- **Où** : `suites.ts` (cases d'une suite, tableau, nuage), `SuitesApp.svelte` (écran) ;
+  branchée dans la coquille et dans le panneau d'une question (`apps` transmis). Décision 18,
+  phase 0 de K10 validée le 2026-12-06 ; seuil et somme viennent en K10b (registre).
+- **Une seule mémoire** (Q-K10-2 (a)) : les suites sont des objets de la mémoire des noms
+  (`sequencesOf`), tapées dans Calculs ou définies dans Suites. Dans Calculs (lycée, Suites
+  présente : `hasApp('suites', …)`), `u(n+1) = 0,5u(n) + 3 avec u(0) = 3`, `u_{n+1} = 2u_n avec
+u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés par la conduite,
+  exacte et approchée ; `tabuler u`, `évaluer v en n=3` acceptés ; `u(0) = 5` seul change le
+  premier terme (« Premier terme changé. », `firstTermLine`). Un terme sans écriture exacte
+  (`√(u(n) + 2)`) : l'approchée seule à 7 chiffres, `Ans` en pleine précision (`approximateOnly`
+  de `outcomeOf`). Bande « Mémoire » : `u(n+1) = … ; u(0) = 3`, toucher insère `u(▢)` ; gardées
+  dans le navigateur en lignes `u(n+1) = … avec u(0) = 3` (`savedNamesOf`).
+- **Refus** : récurrence sans premier terme (Q-K10-3, `firstTermMissing` : « Donne le premier
+  terme : w(n+1) = 2w(n) avec w(0) = 3. » ; l'Atelier posait u(0) = 0 en silence), ordre 2
+  (`p(n+2) = …` passe à la conduite, `SHIFTED_RANK`, qui répond qu'elle ne lit que l'ordre 1),
+  rang décalé, départ autre que 0 ou 1, lettre réservée, nom pris : les phrases du registre. Une
+  valeur ne cite pas une récurrente (`a = u(2)` refusé, règle du registre). **Limite**
+  (Q-K10-4 (b)) : `limite v` d'une explicite reste (c'est `limite 2x + 1`) ; une récurrente →
+  « La limite d'une suite récurrente se conjecture avec le tableau des termes. »
+  (`RECURRENCE_LIMIT`).
+- **Écran** : les suites en haut (couleur, œil, « Modifier ») ; « + Suite » prend u, v ou w libre,
+  trois suites au plus (`nextSequenceName`, `MAX_SEQUENCES`). Définir : « Par récurrence »
+  (premier terme u₀ ou u₁) ou « Par formule », puis la saisie demande la relation, puis le
+  premier terme ; la ligne de Calculs (`definitionLatex`) passe par `runCalculsLine`
+  (`defineSequence`), d'où les mêmes refus et « Remplacer u ? ». Onglets « Tableau » et « Nuage ».
+  Tableau des termes : `runSequenceTable`, pas 1, une colonne par suite dont l'œil est ouvert ;
+  Début vide = le plus grand des premiers rangs que le registre tabule (`1/n` part de 1), Fin
+  vide = Début + 10 ; un rang tapé doit être un entier (« Début : un rang entier… ») ; les cases
+  sont celles de `runTable` (`tableau.ts`, qui accepte une récurrente du contexte), un terme sans
+  écriture exacte en `≈ 1,4142`, un terme trop grand en « — » et sa raison. Nuage : les cases du
+  tableau (`cloudsOf`, aucun second calcul) en points sur le grapheur (`overlay`, axe `n`),
+  cadrés à chaque tableau (`cloudViewport`), « Ajuster ». Pas de limite ni de sens de variation
+  automatiques (décision 18). Dans une question, un terme touché propose exacte / approchée.
+- **Clavier** : bloc de 12 touches (Q-K10-8 : u(n) v(n) w(n) avec √ x² ▢^▢ ln eˣ π < Outils),
+  touche de l'application `n` au pavé fixe (`RANK_KEY`).
+- **Pas gardé** : l'œil, les cases Début / Fin et l'onglet (comme Fonctions) ; les suites, oui,
+  avec les noms.
+
+_Vérifié le 2026-12-06._
 
 ## Pièges
 

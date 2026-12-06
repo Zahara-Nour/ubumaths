@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3724 (L1e)._
+_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité)._
 
-- **État** : L1a à L1e mergées (L1e : somme S = X + Y, revue Opus reprise, doc système à jour).
+- **État** : L1a à L1e mergées, puis #3725 : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi dans l'Atelier.
 - **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § lot 1) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
-- **En attente de David** : rien. Signalés après #3724 : choix de L1e (§ PR L1e), `A = P(X ⩽ 3)` refusé plutôt que calculé (ajout possible s'il le veut).
+- **En attente de David** : fractions géantes rangées pour une binomiale (B(100 ; 0,3) : 100 chiffres sur 100) — ma reco : ranger le flottant entier au-delà de ~15 chiffres ; s'il valide, petite PR avant L1f.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
 - **Worktree / branche** : aucun.
 
@@ -245,6 +245,22 @@ Worktree `ubumaths-wt-lois-post-bac-l1e`, branche `feat/lois-post-bac-l1e`.
   3. `.uniforme S 1 4` puis `S = X + Y` remplace S sans rien dire (cohérent avec une commande de loi).
   4. `.approcher U par N` sur une somme calculée : « pas encore pour une loi donnée par un tableau »
      alors que l'élève n'a pas écrit de tableau → message propre à la somme.
+
+## PR « ranger une probabilité » (2026-12-06, après #3724)
+
+Worktree `ubumaths-wt-lois-post-bac-ranger`, branche `feat/lois-post-bac-ranger`. Validé par David
+(« je valide », recommandation : ranger plutôt que refuser).
+
+- Atelier : `lawValueLine` (conduite/line.ts) calcule chaque `P(…)`, `E(…)`, `V(…)` sur une loi
+  retenue comme tapé seul (session `quiet`, `fullPrecision`), la remplace par sa valeur (fraction,
+  sinon flottant entier, `storedFloat` pour 10⁻³⁰⁵) et relit la ligne comme une définition ; note
+  « P(X ⩽ 1) ≈ 0,841, rangée sans arrondi ». Une fonction `P`/`E`/`V` de l'élève reste la sienne.
+- Scène : les lois uniformes (discrète, continue), normale et exponentielle n'avaient pas
+  d'`indicatorValues` → valeur arrondie (0,333, 0,841) ; ajoutées (`exponentialValue`). Effet de
+  bord voulu : la calculatrice (K12a) a aussi ces valeurs entières.
+- Revue Sonnet : `A = P(T <= 2) = 0,5` rangeait `false` → refus ; quantile `A = P(X <= ?) = 0,95`
+  et `P(X <= (1+2))` → refus qui disent la raison ; note dédoublée. Point ouvert pour David :
+  fractions géantes (binomiale).
 
 ## À la clôture
 

@@ -994,6 +994,111 @@ function lawLine(name: LawCommandName): DataCommand {
 	};
 }
 
+/** `P(X ⩽ 3)`, `E(X)`, `V(X)` dans une ligne : la lettre, puis ce qu'elle interroge */
+const LAW_CALL = /(?<![A-Za-z_\\])([PEV])\(([^()]*)\)/g;
+
+/** La grandeur rangée de chaque question (`AnswerQuantity.id`) */
+const LAW_CALL_QUANTITY: Readonly<Record<string, (id: string) => boolean>> = {
+	P: (id) => id.startsWith('probability'),
+	E: (id) => id === 'expectation',
+	V: (id) => id === 'variance'
+};
+
+/** L'événement d'un exemple, aux signes du cours (`T <= 2` → `T ⩽ 2`) */
+function shownLawInside(inside: string): string {
+	return inside
+		.replace(/\s*(?:<=|\\leqslant|\\leq|\\le)\s*/g, ' ⩽ ')
+		.replace(/\s*(?:>=|\\geqslant|\\geq|\\ge)\s*/g, ' ⩾ ')
+		.trim();
+}
+
+/** Un flottant écrit pour la ligne de définition, sans « e-16 » que la lecture ne connaît pas */
+function storedFloat(value: number): string {
+	const plain = String(value);
+	if (!plain.includes('e')) return plain;
+	const [mantissa, exponent] = value.toExponential(15).split('e');
+	return `(${mantissa}\\times10^{${Number(exponent)}})`;
+}
+
+/**
+ * `A = P(X ⩽ 3)`, `M = E(X)`, `B = 1 − P(X ⩽ 2)` (validé par David le 2026-12-06,
+ * après #3724) : chaque question sur une loi retenue est calculée comme tapée seule,
+ * puis remplacée par sa valeur sans arrondi — la fraction d'une loi exacte, le
+ * flottant entier sinon ; la ligne réécrite se range comme une définition. La note
+ * dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841, rangée sans arrondi »). Une fonction
+ * `E` ou `P` de l'élève reste la sienne. null : aucune question sur une loi.
+ */
+function lawValueLine(
+	session: LineSession,
+	input: string
+):
+	| { readonly rewritten: string; readonly note: string | null }
+	| { readonly refusal: string }
+	| null {
+	const written = input.replace(/\\(?:left|right)/g, '').trim();
+	const definition = /^([A-Za-z](?:_\d+)?)\s*=\s*(.+)$/.exec(written);
+	if (definition === null) return null;
+	const { atelier } = session;
+	const calls = [...definition[2].matchAll(LAW_CALL)].filter(
+		([, letter, inside]) =>
+			atelier.get(letter) === undefined &&
+			(inside.match(/[A-Z]/g) ?? []).some((name) => atelier.lawOf(name) !== undefined)
+	);
+	if (calls.length === 0) {
+		// `P(X ⩽ (1+2))` : l'appel n'est pas lu, la raison est l'écriture (revue)
+		const opened = /(?<![A-Za-z_\\])[PEV]\(/.test(definition[2]);
+		const law = (definition[2].match(/[A-Z]/g) ?? []).some(
+			(name) => atelier.lawOf(name) !== undefined
+		);
+		return opened && law
+			? {
+					refusal: `${written} : écris l’événement sans parenthèses, par exemple P(${(definition[2].match(/[A-Z]/g) ?? []).find((name) => atelier.lawOf(name) !== undefined)} ⩽ 3)`
+				}
+			: null;
+	}
+	// `A = P(X ⩽ ?) = 0,95` : le quantile se tape seul
+	const quantile = calls.find(([, , inside]) => inside.includes('?'));
+	if (quantile !== undefined) {
+		const asked = definition[2].trim();
+		return { refusal: `un quantile ne se range pas encore dans une lettre : tape ${asked} seul` };
+	}
+	// `A = P(T ⩽ 2) = 0,5` : sans ce refus, A rangeait « false » (revue)
+	const outside = calls.reduce((rest, [call]) => rest.replace(call, ''), definition[2]);
+	if (/[=<>⩽⩾≤≥]|\\(?:le|ge|leq|geq|leqslant|geqslant|neq|lt|gt)\b/.test(outside)) {
+		const [, letter, inside] = calls[0];
+		return {
+			refusal: `${written} : à droite du « = », écris seulement le calcul à ranger, par exemple ${definition[1]} = ${letter}(${shownLawInside(inside)})`
+		};
+	}
+	// Le calcul seul, sans toucher la dernière réponse ni le mode (`quiet`)
+	const asking: LineSession = {
+		atelier,
+		engine: session.engine,
+		...(session.readContext !== undefined && { readContext: session.readContext }),
+		quiet: true,
+		fullPrecision: true
+	};
+	const notes: string[] = [];
+	let right = definition[2];
+	for (const [call, letter] of calls) {
+		const result = calculate(asking, call);
+		if (!result.success) return { refusal: result.error?.message ?? result.output };
+		const quantity = result.quantities?.find((q) => LAW_CALL_QUANTITY[letter](q.id));
+		if (quantity === undefined) {
+			return { refusal: `${call} : cette valeur ne se range pas encore dans une lettre` };
+		}
+		const value = quantity.fraction ?? (quantity.exact ? null : storedFloat(quantity.value));
+		const text = value ?? quantity.text.replace(',', '.');
+		const note = `${quantity.label} ≈ ${quantity.text}, rangée sans arrondi`;
+		if (!quantity.exact && !notes.includes(note)) notes.push(note);
+		right = right.replace(call, right.trim() === call ? text : `(${text})`);
+	}
+	return {
+		rewritten: `${definition[1]} = ${right}`,
+		note: notes.length === 0 ? null : notes.join(' ; ')
+	};
+}
+
 /**
  * `S = X + Y`, X et Y des variables aléatoires retenues (L1e ; phase 0, § 5) : la
  * loi de S, retenue comme celle d'une commande de loi. Une autre écriture qui
@@ -1010,16 +1115,6 @@ function lawSumLine(session: LineSession, input: string): CalcResult | null {
 	const definition = /^([A-Z])\s*=\s*(.+)$/.exec(written);
 	if (definition === null) return null;
 	const { atelier } = session;
-	// `A = P(X ⩽ 3)`, `M = E(X)` : sans ce refus, A retiendrait « P(X<=3) » non
-	// calculé (revue de L1e) ; tapé seul, le calcul se fait
-	const call = /\b[PEV]\(([^)]*)\)/.exec(definition[2]);
-	const calledLaw = (call?.[1].match(/[A-Z]/g) ?? []).some((l) => atelier.lawOf(l) !== undefined);
-	if (call !== null && calledLaw) {
-		return {
-			kind: 'refus',
-			message: `${written} : une probabilité, une espérance ou une variance ne se range pas encore dans une lettre ; tape ${call[0]} seul`
-		};
-	}
 	const letters = definition[2].replace(/\\[a-zA-Z]+/g, '').match(/[A-Z]/g) ?? [];
 	if (!letters.some((letter) => atelier.lawOf(letter) !== undefined)) return null;
 	// `C = B + X`, B une valeur : dire ce qu'est B plutôt que « B n'a pas de loi »
@@ -3103,6 +3198,15 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
 	const curve = storeCurve(figureDeskOf(session), input, provenance);
 	if (curve !== null) return figureResult(curve);
+
+	// `A = P(X ⩽ 3)` : la valeur rangée, la ligne réécrite se lit comme une définition
+	const lawValue = lawValueLine(session, input);
+	if (lawValue !== null) {
+		if ('refusal' in lawValue) return { kind: 'refus', message: lawValue.refusal };
+		const stored = computeInput(session, lawValue.rewritten, provenance);
+		if (stored.kind !== 'definition' || lawValue.note === null) return stored;
+		return { ...stored, ...notesOf(stored.note ?? null, lawValue.note) };
+	}
 
 	// `S = X + Y` quand X et Y sont des variables aléatoires (L1e) : la loi de la somme
 	const sum = lawSumLine(session, input);

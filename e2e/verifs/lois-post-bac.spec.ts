@@ -208,3 +208,23 @@ test('somme S = X + Y : tableau, bâtons, ou la mention', async ({ page }, info)
 	await none.line.scrollIntoViewIfNeeded();
 	await none.line.screenshot({ path: info.outputPath('somme-sans-dessin.png') });
 });
+
+/**
+ * `A = P(X ⩽ 1)` (après #3724) : la valeur rangée sans arrondi, la note dit
+ * l'arrondi montré ; `1 − A` relit la valeur.
+ */
+test('ranger une probabilité : la note sous la ligne, A relu', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1200 });
+	await openAtelier(page);
+	await calc(page, '.normale X 0 1');
+	const stored = await calc(page, 'A = P(X <= 1)');
+	expect(stored.refused).toBe(false);
+	await expect(stored.line).toContainText('P(X ⩽ 1) ≈ 0,841, rangée sans arrondi');
+	await stored.line.screenshot({ path: info.outputPath('ranger-normale.png') });
+	const read = await calc(page, '1 - A');
+	expect(read.text).toContain('0,1586552539');
+	await calc(page, '.uniforme D 1 6');
+	const exact = await calc(page, 'B = P(D <= 2)');
+	expect(exact.refused).toBe(false);
+	await exact.line.screenshot({ path: info.outputPath('ranger-uniforme.png') });
+});

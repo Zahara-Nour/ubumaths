@@ -263,6 +263,22 @@ describe('une suite au registre (C8c-N2, Q-C8-4, Q-C8c-3)', () => {
 		expect(s[1]).toBe('s(1) = 5');
 	});
 
+	it('un terme sans écriture exacte : son arrondi seul, une fois (K10a du chantier calculatrice)', () => {
+		const made = session();
+		runInput(made, 'm(n+1) = sqrt(m(n)+2)');
+		runInput(made, 'm(0) = 0');
+		const result = registry('.tabuler m de 0 à 1', made);
+		// Avant : `m(1) = ≈ 1.4142135623731 ≈ 1,4142`
+		expect(result.output.split('\n').slice(1)).toEqual(['m(0) = 0', 'm(1) ≈ 1,4142']);
+		expect(result.tabulation?.rows[1].image).toMatchObject({
+			text: '1,4142',
+			approximate: '1,4142',
+			approximateOnly: true
+		});
+		expect(result.tabulation?.rows[1].image?.value).toBeCloseTo(Math.SQRT2, 10);
+		expect(result.tabulation?.rows[1].image?.latex).toBeUndefined();
+	});
+
 	it('un rang entier, à partir du premier', () => {
 		expect(inRegistry('.tabuler u de 0 à 5 pas 0,5')).toBe(
 			'REFUS: Le rang avance d’un nombre entier : écris par exemple pas 1.'

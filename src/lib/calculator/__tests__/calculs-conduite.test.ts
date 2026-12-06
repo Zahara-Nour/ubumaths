@@ -31,7 +31,8 @@ type Case = readonly [string, string];
 const engine = createCalculsEngine();
 
 const POINTS = 'Les points ne sont pas dans cette calculatrice.';
-const SEQUENCES = 'Les suites ne sont pas encore dans cette calculatrice.';
+/** K10a : un terme d'une suite qui n'existe pas */
+const NO_SEQUENCE_U = '« u » n’est pas définie : définis d’abord la suite, comme u(n) = 2n + 1.';
 const MEDIAN = 'La médiane se calcule dans l’application Statistiques.';
 /** K9a : la calculatrice dit ce qui manque avant le registre */
 const SOLVE_MISSING_SIGN = 'Il manque le signe = (ou <, >, ≤, ≥) : résoudre x² = 4.';
@@ -50,10 +51,8 @@ const DIFFERENCES: Readonly<Record<string, string>> = {
 	'h(x)=x\\text{ pour }x<0;x^2\\text{ pour }x\\ge0':
 		'Les fonctions par morceaux ne sont pas dans cette calculatrice.',
 	'h(-2)': 'Fonction inconnue : h — définis-la d’abord, par exemple h(x) = x^2',
-	'u(n)=2n+1': SEQUENCES,
-	'u(3)': 'Fonction inconnue : u — définis-la d’abord, par exemple u(x) = x^2',
-	'v(n+1)=2v(n)': SEQUENCES,
-	u_3: SEQUENCES,
+	// Q-K10-3 : pas de premier terme posé en silence
+	'v(n+1)=2v(n)': 'Donne le premier terme : v(n+1) = 2v(n) avec v(0) = 3.',
 	'A=(0;0)': POINTS,
 	'B=(4;2)': POINTS,
 	'(1;2)': POINTS,
@@ -258,7 +257,7 @@ describe('B1 — erreur : ce que la calculatrice n’a pas, dit par elle', () =>
 			'\\text{moyenne}(L)',
 			'Les statistiques d’une liste se calculent dans l’application Statistiques.'
 		],
-		['u_3', SEQUENCES]
+		['u_3', NO_SEQUENCE_U]
 	])('%s → %s', (latex, message) => {
 		expect(calculator()(latex)).toEqual({ kind: 'refusal', message });
 	});
@@ -272,7 +271,7 @@ describe('B1 — erreur : ce que la calculatrice n’a pas, dit par elle', () =>
 
 	it('v_{max} n’est pas un terme de suite ; u_{n+1} si (revue de B1)', () => {
 		expect(calcShown(calculator()('2v_{max}'))).toBe('2 v_{m a x}');
-		expect(calculator()('u_{n+1}')).toEqual({ kind: 'refusal', message: SEQUENCES });
+		expect(calculator()('u_{n+1}')).toEqual({ kind: 'refusal', message: NO_SEQUENCE_U });
 	});
 
 	it('une valeur gardée sous le nom u_1 n’est pas une suite', () => {

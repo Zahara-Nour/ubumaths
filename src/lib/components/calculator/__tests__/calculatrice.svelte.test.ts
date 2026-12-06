@@ -51,10 +51,11 @@ describe('la calculatrice de la page publique', () => {
 		const tiles = await waitFor(() =>
 			first.container.querySelector('ul[aria-label="Applications"]')
 		);
-		// Suites seule annonce encore son arrivée (Résoudre prête depuis K9a)
+		// Toutes les applications sont prêtes depuis Suites (K10a)
 		expect(button(tiles as HTMLElement, 'Calculs').disabled).toBe(false);
 		expect(button(tiles as HTMLElement, 'Résoudre').disabled).toBe(false);
-		expect(button(tiles as HTMLElement, 'Suites').disabled).toBe(true);
+		expect(button(tiles as HTMLElement, 'Suites').disabled).toBe(false);
+		expect(tiles.textContent).not.toContain('Bientôt');
 		expect(tiles.textContent).toContain('Probabilités');
 		expect(tiles.textContent).not.toContain('Hasard');
 

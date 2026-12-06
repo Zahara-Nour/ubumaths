@@ -1271,6 +1271,10 @@ Danse = 7            ```                                     ```
   discrète, espérance ⩽ 0 pour P, V(T) inexistante, loi donnée par un tableau (pas encore) ou
   somme calculée hors famille (« pas encore pour la loi de S = X + Y… ») —
   `src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`.
+- ` ```loi ` : **chaque loi** rend `LawScene.indicatorValues`, la valeur sans arrondi de chaque
+  ligne, alignée sur `indicators` (fraction exacte ou flottant ; `exponentialValue` suit les cas de
+  `exponentialLine`) — l'uniforme discrète, l'uniforme continue, la normale et l'exponentielle
+  depuis le 2026-12-06 (l'Atelier range `A = P(X ⩽ 1)`), test : `stat-chart/density.test.ts`.
 - ` ```loi ` d'une **somme** (chantier lois-post-bac, PR L1e, 2026-12-06) : `S = X + Y` puis les
   deux lois (`X ~ U(1 ; 6)`, `Y ~ B(5 ; 0,3)`, ou un tableau `X = …` / `P = …`), X et Y supposées
   indépendantes. Lecture : `readLawSum` (parseur) et `utils/law-sum.ts` (`readSumLine`,

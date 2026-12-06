@@ -45,7 +45,7 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 
 /**
  * Les applications déjà construites (K1 : Calculs, K4 : Hasard, K8 : Fonctions,
- * K11a : Statistiques à une variable, K12a : Probabilités, K9a : Résoudre ; Suites suit).
+ * K11a : Statistiques à une variable, K12a : Probabilités, K9a : Résoudre, K10a : Suites).
  */
 export const READY_APPS: ReadonlySet<AppId> = new Set([
 	'calculs',
@@ -53,7 +53,8 @@ export const READY_APPS: ReadonlySet<AppId> = new Set([
 	'hasard',
 	'statistiques',
 	'probabilites',
-	'resoudre'
+	'resoudre',
+	'suites'
 ]);
 
 /**
@@ -113,6 +114,11 @@ export function startingAngleUnit(preset: Preset): AngleUnit {
  */
 function presentApps(preset: Preset, apps: readonly AppId[] = PRESET_APPS[preset]): AppId[] {
 	return PRESET_APPS[preset].filter((app) => READY_APPS.has(app) && apps.includes(app));
+}
+
+/** L'application `app` est-elle présente et construite (`apps` : celles d'une question) ? */
+export function hasApp(app: AppId, preset: Preset, apps?: readonly AppId[]): boolean {
+	return presentApps(preset, apps).includes(app);
 }
 
 /**

@@ -102,7 +102,8 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 `GraphSVG` a deux réglages pour qui l'embarque : `analysisMarks={false}` éteint les trois couches
 d'analyse (asymptotes, points remarquables, intersections : la calculatrice, K8, ne marque que
 ce que ses outils demandent) ; `overlay` est un snippet `(transformer, width, height)` dessiné
-par-dessus les courbes. `outwardBounds` de `registry-questions.ts` est exporté : la calculatrice
+par-dessus les courbes ; `xName` nomme l'axe horizontal (`n` pour le nuage des termes de Suites,
+K10a ; `x` par défaut, transmis à `AxisLines`). `outwardBounds` de `registry-questions.ts` est exporté : la calculatrice
 pose la même fenêtre arrondie vers l'extérieur.
 
 Branchement avec l'atelier : `src/lib/atelier/plot-sync.ts` (`syncPlots`) et
