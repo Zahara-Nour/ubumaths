@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1f-a : revue traitée, PR ouverte._
+_Mis à jour le 2026-12-06, après #3732 (L1f-a)._
 
-- **État** : L1a à L1e mergées, #3725, #3728. L1f découpée en deux : **L1f-a** (F dessinée à côté de la loi, quantile lu sur F, écran et PDF) codée, testée, vue à l'écran et dans le PDF ; **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier.
-- **Prochaine action** : merger la PR L1f-a dès la CI verte ; puis L1f-b.
-- **En attente de David** : rien (6 choix de L1f-a validés le 2026-12-06).
+- **État** : L1a à L1e mergées, #3725, #3728, **L1f-a mergée (#3732)** : F dessinée à côté de la loi, quantile lu sur F, écran et PDF. Reste **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier pour afficher F.
+- **Prochaine action** : L1f-b — phase 0 (comportements du curseur et du bouton) à faire valider par David avant de coder.
+- **En attente de David** : rien.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f`, `feat/lois-post-bac-l1f`.
+- **Worktree / branche** : aucun (L1f-a retiré) ; L1f-b : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -262,7 +262,7 @@ Worktree `ubumaths-wt-lois-post-bac-ranger`, branche `feat/lois-post-bac-ranger`
   et `P(X <= (1+2))` → refus qui disent la raison ; note dédoublée. Point ouvert pour David :
   fractions géantes (binomiale).
 
-## PR L1f-a — fonction de répartition dessinée (2026-12-06)
+## PR L1f-a — fonction de répartition dessinée (2026-12-06, #3732 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phase 0 § 6b et § 6e.
 
