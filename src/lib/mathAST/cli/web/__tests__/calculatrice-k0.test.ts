@@ -246,14 +246,14 @@ describe('revue de K0 — aucun chiffre rendu n’est faux', () => {
 		});
 	}
 
-	it('une valeur mal conditionnée garde ses seuls chiffres sûrs : tan(1,5707963)', () => {
+	it('une valeur mal conditionnée garde ses 15 chiffres sûrs : tan(1,5707963)', () => {
 		const result = typed('tan(1,5707963)');
-		// La vraie valeur : 37320539,5867… (le flottant de 1,5707963 fausse déjà le 9ᵉ chiffre)
+		// La vraie valeur : 37320539,5867… (le flottant de 1,5707963 faussait déjà le 9ᵉ chiffre ;
+		// l'encadrement garanti les donne tous, PR 2 de `ecarts-mathast-refus-valeurs`)
 		const full = result.fullDecimal ?? '';
 		const digits = full.split(' ')[0].replace(/\D/g, '');
-		expect(digits.length).toBeGreaterThanOrEqual(5);
-		expect(digits.length).toBeLessThan(15);
-		expect(digits).toBe(roundedTruth('37320539586716541320', digits.length));
+		expect(digits).toBe(roundedTruth('37320539586716541320', 15));
+		expect(result.fullDecimalExact).toBe(false);
 	});
 
 	it('un calcul exact garde ses 15 chiffres : 0,3^1000, 2^64', () => {
@@ -334,15 +334,18 @@ describe('seconde revue de K0 — sur demande, et honnête', () => {
 		expect(quantity.decimal).toBe('3{,}3333~\\unit{km}');
 	});
 
-	it('cos(10^30) : le premier ordre ne vaut plus, pas de champ', () => {
-		expect(typed('cos(10^30)').fullDecimal).toBeUndefined();
-		expect(typed('cos(10^30)', 'deg').fullDecimal).toBeUndefined();
+	it('cos(10^30) : l’encadrement réduit l’argument avec un π assez long (bc : −0,99593…)', () => {
+		// Avant l'encadrement garanti : pas de champ (le premier ordre ne valait plus)
+		expect(typed('cos(10^30)').fullDecimal).toBe('-0{,}995931194405396');
+		// 10³⁰ degrés = 280° modulo 360 : cos 80° (bc : 0,17364817766693…)
+		expect(typed('cos(10^30)', 'deg').fullDecimal).toBe('0{,}173648177666930');
 	});
 
-	it('une fonction d’arrondi d’un argument flottant : pas de champ', () => {
-		expect(typed('floor(1-π·10^(-20))').fullDecimal).toBeUndefined();
-		expect(typed('floor(e^40)').fullDecimal).toBeUndefined();
-		expect(typed('round(√2)').fullDecimal).toBeUndefined();
+	it('une fonction d’arrondi d’un argument flottant : tranchée par l’encadrement', () => {
+		// Avant : pas de champ (le flottant pouvait se tromper d'entier, V173)
+		expect(typed('floor(1-π·10^(-20))').fullDecimal).toBe('0');
+		expect(typed('floor(e^40)').fullDecimal).toBe('2{,}35385266837020 \\times 10^{17}');
+		expect(typed('round(√2)').fullDecimal).toBe('1');
 	});
 
 	it('une fonction d’arrondi d’un rationnel reste exacte : floor(7/2) → 3', () => {

@@ -79,6 +79,39 @@ Comportements proposés :
 5. **Erreur — calcul hors de portée** (un encadrement qui ne se resserre pas assez dans le temps
    donné, argument géant) → refus « Valeur impossible à calculer sûrement. » au lieu d'un nombre.
 
+Phase 0 bis **validée par David le 2026-12-06** (« je valide »). Recos validées ensuite : le
+module sort de `cli/` pour `src/lib/mathAST/eval/enclosure/` (tous les outils ; `eval` ne doit pas
+importer `cli`), nom « encadrement » (`enclosure`, « intervalle » désigne déjà des ensembles), la
+pleine précision de la calculatrice passe aussi par l'encadrement.
+
+## PR 2 — le calcul sûr (2026-12-06)
+
+- Commit 1 : `cli/interval.ts` déménage dans `eval/enclosure/` (aucun changement de comportement ;
+  la lecture d'un nombre écrit ne passe plus par `evaluate`).
+- `binary.ts` (nombres binaires, arrondis dirigés, précision `p` en paramètre), `arithmetic.ts`
+  (encadrements, `Undecided`, `OutOfTime`), `constants.ts` (π de Machin, ln 2), `functions.ts`
+  (exp, ln, racines, trigonométrie et réciproques, hyperboliques, parties entières),
+  `enclosure.ts` (lecture d'une expression ; `enclosure` garde l'ancien comportement à 256 bits
+  pour `bounded-comparison`), `guaranteed.ts` (pilote 256 → 4 096 bits, 250 ms).
+- `evaluate.ts` : `evaluateNodeToRationalExactly` (compteur `floats` de la sonde),
+  `exactRationalOrNull`, `sureIntegerPart` ; floor/ceil/round exacts sur un rationnel ; notation
+  scientifique lue exactement (`1e-12`).
+- `approximation.ts` : `guaranteedApproximationOf` / `approximationRefusalOf` derrière
+  `approximateDigitsOf` ; `fullPrecisionDigitsOf` par l'encadrement. `web-repl-engine.ts` rend le
+  refus. `normalize.ts` : parties entières par `sureIntegerPart`.
+- **Trouvé en route** (défaut du calcul EXACT, antérieur) : `getRationalExponent` et l'indice de
+  `normalizeSqrt` lisaient les entiers par `parseInt`/`parseFloat` — `e^{10^{-30}}` devenait une
+  racine d'indice 1000000000000000019884624838656. Lus en entiers exacts.
+- Pièges rencontrés : un `>>` sur un terme négatif arrondit vers −∞ (la série de ln bouclait sur
+  −1 : `scaledProduct` tronque vers 0, et chaque boucle de série regarde l'heure) ; un remplacement
+  scripté dans `normalize.ts` s'est posé deux fois (branche `abs` aussi) — corrigé.
+- Tests : `eval/enclosure/__tests__/garanti.test.ts` (références `bc -l`, deux de mes références
+  tapées étaient fausses, corrigées par `bc`), `cli/web/__tests__/valeur-garantie.test.ts` ;
+  tests qui affirmaient l'ancienne limite mis à jour (`calculatrice-k0` : tan(1,5707963) a ses 15
+  chiffres, cos(10^30) et floor(e^40) ont un champ ; `mode-decimal` : 37320539,5867). Preuves V170
+  à V173 retirées de `tests/ecarts/`, lignes barrées au registre.
+- mathAST + conduite + atelier : 36 849 tests verts ; `check:incremental` 0 ; cliquet tenu.
+
 ## PR 1 — refus et lecture (2026-12-06)
 
 - **V214** : `domainRefusalIn` (`cli/core/value-refusal.ts`) essaie seul, en décimal, chaque appel

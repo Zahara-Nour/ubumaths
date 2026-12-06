@@ -37,7 +37,20 @@ import {
 import { multiply, number, opposite, power } from '../factory';
 import { findNodes } from '../transforms';
 import { getVariables } from '../eval/substitute';
-import { evaluateNodeToRational, evaluateNodeToRationalWithError } from '../eval/evaluate';
+import {
+	evaluateNodeToRational,
+	evaluateNodeToRationalExactly,
+	evaluateNodeToRationalWithError,
+	exactRationalOrNull
+} from '../eval/evaluate';
+import {
+	containsZero,
+	guaranteed,
+	isPoint,
+	magnitude,
+	toFraction,
+	type Enclosure
+} from '../eval/enclosure';
 import { addReduced, floatToRational, mulReduced, subReduced } from '../normal/rational';
 
 // =============================================================================
@@ -160,7 +173,7 @@ function decimalExponent(size: bigint, d: bigint): number {
  * entiers exacts. Une retenue garde la mantisse sous 10 : 9,99996 × 10⁹ s'écrit
  * 1,0000 × 10¹⁰.
  */
-function scientific(n: bigint, d: bigint, places = PLACES): ApproximateDigits {
+function scientific(n: bigint, d: bigint, places = PLACES, strip = true): ApproximateDigits {
 	const scale = 10n ** BigInt(places);
 	const negative = n < 0n;
 	const size = negative ? -n : n;
@@ -177,7 +190,7 @@ function scientific(n: bigint, d: bigint, places = PLACES): ApproximateDigits {
 	}
 	const mantissa = withPlaces(negative ? -q : q, places);
 	const exact = remainder === 0n;
-	return { digits: exact ? withoutTrailingZeros(mantissa) : mantissa, exponent, exact };
+	return { digits: exact && strip ? withoutTrailingZeros(mantissa) : mantissa, exponent, exact };
 }
 
 /**
@@ -186,7 +199,7 @@ function scientific(n: bigint, d: bigint, places = PLACES): ApproximateDigits {
  * l'exactitude se décidait à 10 décimales et l'écriture à 4 chiffres, si bien que
  * 0,0000123456 s'écrivait « = 0.00001235 ».
  */
-function fourSignificantDigits(n: bigint, d: bigint): ApproximateDigits {
+function fourSignificantDigits(n: bigint, d: bigint, strip = true): ApproximateDigits {
 	const negative = n < 0n;
 	const size = negative ? -n : n;
 	// 10^k ⩽ valeur < 10^(k+1), k = −6 ou −5 : les 4 chiffres vont jusqu'à 10^(k−3)
@@ -202,22 +215,14 @@ function fourSignificantDigits(n: bigint, d: bigint): ApproximateDigits {
 	const text = `0.${q.toString().padStart(places, '0')}`;
 	const exact = remainder === 0n;
 	return {
-		digits: `${negative ? '-' : ''}${exact ? withoutTrailingZeros(text) : text}`,
+		digits: `${negative ? '-' : ''}${exact && strip ? withoutTrailingZeros(text) : text}`,
 		exponent: null,
 		exact
 	};
 }
 
-/**
- * L'écriture décimale d'une expression numérique : arrondie à 4 décimales
- * (demi loin de zéro, en entiers exacts), ou exacte si elle y tient ; hors de
- * [10⁻⁶ ; 10⁹[, en notation scientifique. `null` pour une expression littérale,
- * une grandeur ou une valeur non réelle.
- */
-export function approximateDigitsOf(node: MathNode): ApproximateDigits | null {
-	const rational = rationalOf(node);
-	if (rational === null) return null;
-	const { n, d } = rational;
+/** L'écriture décimale d'une valeur rationnelle EXACTE (d > 0), « = » si elle y tient. */
+function exactDigitsOf(n: bigint, d: bigint): ApproximateDigits {
 	if (n === 0n) return { digits: '0', exponent: null, exact: true };
 	const size = n < 0n ? -n : n;
 	// Décision b : un entier exact jusqu'à 15 chiffres, écrit en entier
@@ -231,10 +236,165 @@ export function approximateDigitsOf(node: MathNode): ApproximateDigits | null {
 	if (remainder === 0n) {
 		return { digits: withoutTrailingZeros(withPlaces(scaled / d)), exponent: null, exact: true };
 	}
+	return { digits: withPlaces(roundedPlaces(n, d)), exponent: null, exact: false };
+}
+
+/** n × 10⁴ / d arrondi à l'entier, demi loin de zéro (d > 0). */
+function roundedPlaces(n: bigint, d: bigint): bigint {
+	const scaled = n * SCALE;
+	const remainder = scaled % d;
 	const half = 2n * (remainder < 0n ? -remainder : remainder) >= d;
-	// Ici |valeur| ⩾ 10⁻⁴ : l'arrondi ne tombe jamais sur « -0.0000 »
-	const q = scaled / d + (half ? (n < 0n ? -1n : 1n) : 0n);
-	return { digits: withPlaces(q), exponent: null, exact: false };
+	return scaled / d + (half ? (n < 0n ? -1n : 1n) : 0n);
+}
+
+/**
+ * L'écriture ARRONDIE d'une valeur non nulle (d > 0), toujours avec ses zéros : la même règle
+ * qu'`exactDigitsOf`, sans le cas exact — pour comparer les deux bornes d'un encadrement.
+ */
+function roundedDigitsOf(n: bigint, d: bigint): ApproximateDigits {
+	const size = n < 0n ? -n : n;
+	if (size >= d * SCIENTIFIC_FROM || size * SCIENTIFIC_BELOW_INVERSE < d) {
+		return { ...scientific(n, d, PLACES, false), exact: false };
+	}
+	if (size * SCALE < d) return { ...fourSignificantDigits(n, d, false), exact: false };
+	return { digits: withPlaces(roundedPlaces(n, d)), exponent: null, exact: false };
+}
+
+/** Deux écritures identiques (chiffres et puissance de 10). */
+function sameWriting(a: ApproximateDigits, b: ApproximateDigits): boolean {
+	return a.digits === b.digits && a.exponent === b.exponent;
+}
+
+/** La fraction d'une borne, dénominateur positif. */
+function boundFraction(bound: Enclosure['lo']): { n: bigint; d: bigint } {
+	return toFraction(bound);
+}
+
+/**
+ * L'écriture décimale tranchée par un encadrement : un point (valeur connue exactement) s'écrit
+ * comme une valeur exacte ; sinon les deux bornes doivent s'écrire pareil — c'est alors la
+ * bonne écriture, au dernier chiffre près. `null` : à refaire avec plus de bits.
+ */
+function decideDigits(box: Enclosure): ApproximateDigits | null {
+	if (isPoint(box)) {
+		const { n, d } = boundFraction(box.lo);
+		return exactDigitsOf(n, d);
+	}
+	if (containsZero(box)) return null;
+	const low = boundFraction(box.lo);
+	const high = boundFraction(box.hi);
+	const lowDigits = roundedDigitsOf(low.n, low.d);
+	return sameWriting(lowDigits, roundedDigitsOf(high.n, high.d)) ? lowDigits : null;
+}
+
+/**
+ * Refus d'une valeur approchée qui ne se tranche pas au plafond de précision (phase 0 bis de la
+ * PR 2 de `ecarts-mathast-refus-valeurs`, points 4 et 5, validés par David le 2026-12-06).
+ */
+export const UNSURE_INTEGER_PART_REFUSAL =
+	'Valeur trop proche d’un entier pour en donner la partie entière sûrement.';
+export const UNSURE_VALUE_REFUSAL = 'Valeur impossible à calculer sûrement.';
+
+/** Sous 2⁻¹⁰⁰⁰, un encadrement autour de 0 au plafond s'écrit « ≈ 0 » (point 3). */
+const ZERO_MAGNITUDE = -1000;
+
+/** Une valeur approchée garantie, ou le refus d'une valeur qui ne se tranche pas. */
+export type GuaranteedApproximation = ApproximateDigits | { readonly refusal: string };
+
+/** Le dernier calcul, gardé : l'Atelier demande les chiffres puis le refus du même arbre. */
+const lastGuaranteed = new WeakMap<MathNode, GuaranteedApproximation | null>();
+
+/**
+ * La valeur approchée GARANTIE d'une expression numérique (PR 2 de
+ * `ecarts-mathast-refus-valeurs`, V170 à V173) :
+ * - sans flottant (rationnels, puissances entières, racines qui tombent juste) : la fraction
+ *   exacte, « = » si l'écriture y tient ;
+ * - sinon (π, e, fonction transcendante) : un ENCADREMENT garanti (`eval/enclosure`), resserré
+ *   jusqu'à ce que ses deux bornes s'écrivent pareil — jamais « = » ;
+ * - un encadrement qui reste autour de 0 au plafond : « ≈ 0 » ; un autre, indécis : un refus.
+ *
+ * `null` pour une expression littérale, une grandeur ou une valeur non réelle.
+ */
+export function guaranteedApproximationOf(node: MathNode): GuaranteedApproximation | null {
+	if (lastGuaranteed.has(node)) return lastGuaranteed.get(node) ?? null;
+	const value = computeGuaranteedApproximation(node);
+	lastGuaranteed.set(node, value);
+	return value;
+}
+
+function computeGuaranteedApproximation(node: MathNode): GuaranteedApproximation | null {
+	if (getVariables(node).size > 0) return null;
+	// L'arbre d'une grandeur a perdu le sens de son unité : pas de valeur approchée
+	if (findNodes(node, isUnit).length > 0) return null;
+	let exact: Rational | null;
+	try {
+		exact = evaluateNodeToRationalExactly(node);
+	} catch {
+		return null;
+	}
+	if (exact !== null) {
+		if (exact.d === 0n) return null;
+		return exact.d < 0n ? exactDigitsOf(-exact.n, -exact.d) : exactDigitsOf(exact.n, exact.d);
+	}
+	const result = guaranteed(node, decideDigits, exactRationalOrNull);
+	if (result.status === 'decided') return result.value;
+	if (result.status === 'undecided') {
+		if (result.reason === 'integer') return { refusal: UNSURE_INTEGER_PART_REFUSAL };
+		const box = result.enclosure;
+		if (box !== null && containsZero(box) && isTiny(box)) {
+			return { digits: '0', exponent: null, exact: false };
+		}
+		return { refusal: UNSURE_VALUE_REFUSAL };
+	}
+	// Une expression que l'encadrement ne connaît pas : son flottant, jamais « = », et seulement
+	// si la borne de son erreur garantit le dernier chiffre affiché
+	if (rationalOf(node) === null) return null;
+	return measuredDigitsOf(node) ?? { refusal: UNSURE_VALUE_REFUSAL };
+}
+
+/**
+ * L'écriture d'une valeur lue par le flottant, si ses deux bornes d'erreur
+ * (`evaluateNodeToRationalWithError`) s'écrivent pareil ; `null` sinon.
+ */
+function measuredDigitsOf(node: MathNode): ApproximateDigits | null {
+	let measured: { readonly value: Rational; readonly error: number | null };
+	try {
+		measured = evaluateNodeToRationalWithError(node);
+	} catch {
+		return null;
+	}
+	const { value, error } = measured;
+	if (error === null || value.d === 0n || value.n === 0n) return null;
+	const { n, d } = value.d < 0n ? { n: -value.n, d: -value.d } : value;
+	const margin = floatToRational(error);
+	const low = mulReduced({ n, d }, subReduced(ONE, margin));
+	const high = mulReduced({ n, d }, addReduced(ONE, margin));
+	const lowDigits = roundedDigitsOf(low.n, low.d);
+	return sameWriting(lowDigits, roundedDigitsOf(high.n, high.d)) ? lowDigits : null;
+}
+
+/** Les deux bornes sous 2⁻¹⁰⁰⁰ en valeur absolue. */
+function isTiny(box: Enclosure): boolean {
+	const small = (bound: Enclosure['lo']) => bound.m === 0n || magnitude(bound) < ZERO_MAGNITUDE;
+	return small(box.lo) && small(box.hi);
+}
+
+/**
+ * L'écriture décimale d'une expression numérique : arrondie à 4 décimales
+ * (demi loin de zéro, en entiers exacts), ou exacte si elle y tient ; hors de
+ * [10⁻⁶ ; 10⁹[, en notation scientifique. Juste au dernier chiffre affiché
+ * (`guaranteedApproximationOf`). `null` pour une expression littérale, une
+ * grandeur, une valeur non réelle, ou une valeur refusée (`approximationRefusalOf`).
+ */
+export function approximateDigitsOf(node: MathNode): ApproximateDigits | null {
+	const value = guaranteedApproximationOf(node);
+	return value === null || 'refusal' in value ? null : value;
+}
+
+/** Le refus d'une valeur approchée qui ne se tranche pas sûrement, ou `null`. */
+export function approximationRefusalOf(node: MathNode): string | null {
+	const value = guaranteedApproximationOf(node);
+	return value !== null && 'refusal' in value ? value.refusal : null;
 }
 
 /**
@@ -292,11 +452,72 @@ function significantDigits(n: bigint, d: bigint, count: number): ApproximateDigi
 export function fullPrecisionDigitsOf(node: MathNode, typed?: MathNode): ApproximateDigits | null {
 	// Un champ de plus, additif : son échec ne doit jamais faire tomber `decimal` ni la ligne
 	try {
+		if (getVariables(node).size > 0) return null;
+		if (findNodes(node, isUnit).length > 0) return null;
+		const exact = evaluateNodeToRationalExactly(node);
+		if (exact !== null) return exactFullDigitsOf(exact);
+		const result = guaranteed(
+			node,
+			(box) => fullDigitsOfEnclosure(box, FULL_SIGNIFICANT),
+			exactRationalOrNull
+		);
+		if (result.status === 'decided') return result.value;
+		if (result.status === 'undecided') {
+			// Au plafond : les chiffres sûrs qui restent, moins de 15
+			const box = result.enclosure;
+			if (box === null || result.reason === 'integer') return null;
+			for (let count = FULL_SIGNIFICANT - 1; count >= 1; count -= 1) {
+				const digits = fullDigitsOfEnclosure(box, count);
+				if (digits !== null) return digits;
+			}
+			return null;
+		}
+		// Une expression que l'encadrement ne connaît pas : la borne d'erreur du flottant
 		if (roundsAFloat(node) || (typed !== undefined && roundsAFloat(typed))) return null;
 		return guaranteedDigitsOf(node);
 	} catch {
 		return null;
 	}
+}
+
+/** La pleine précision d'une valeur rationnelle exacte. */
+function exactFullDigitsOf(value: Rational): ApproximateDigits | null {
+	if (value.d === 0n) return null;
+	const { n, d } = value.d < 0n ? { n: -value.n, d: -value.d } : value;
+	if (n === 0n) return { digits: '0', exponent: null, exact: true };
+	const size = n < 0n ? -n : n;
+	if (d === 1n && size < WHOLE_BELOW) return { digits: n.toString(), exponent: null, exact: true };
+	return fullWritten(n, d, FULL_SIGNIFICANT);
+}
+
+/**
+ * `count` chiffres significatifs de n / d (d > 0), en notation scientifique hors de
+ * [10⁻⁶ ; 10⁹[ ou quand les chiffres n'atteignent pas les unités — plutôt que des zéros qui
+ * auraient l'air justes (37 300 000 pour 3 chiffres).
+ */
+function fullWritten(n: bigint, d: bigint, count: number): ApproximateDigits {
+	const size = n < 0n ? -n : n;
+	const inScientific = size >= d * SCIENTIFIC_FROM || size * SCIENTIFIC_BELOW_INVERSE < d;
+	return inScientific || count - 1 < decimalExponent(size, d)
+		? scientific(n, d, count - 1)
+		: significantDigits(n, d, count);
+}
+
+/** `count` chiffres sûrs d'un encadrement : ses deux bornes s'écrivent pareil, ou `null`. */
+function fullDigitsOfEnclosure(box: Enclosure, count: number): ApproximateDigits | null {
+	if (isPoint(box)) {
+		const { n, d } = boundFraction(box.lo);
+		return exactFullDigitsOf({ n, d });
+	}
+	if (containsZero(box)) return null;
+	const low = boundFraction(box.lo);
+	const high = boundFraction(box.hi);
+	const lowDigits = fullWritten(low.n, low.d, count);
+	const highDigits = fullWritten(high.n, high.d, count);
+	// Une borne qui tombe pile (`exact`) perd ses zéros : on compare les valeurs écrites
+	return sameWriting(lowDigits, highDigits) && !lowDigits.exact && !highDigits.exact
+		? { ...lowDigits, exact: false }
+		: null;
 }
 
 /** Les fonctions à sauts : un argument à peine faux change tout le résultat. */

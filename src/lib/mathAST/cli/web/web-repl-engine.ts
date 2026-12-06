@@ -125,6 +125,7 @@ import {
 } from '../core/session-sequences';
 import {
 	approximateDigitsOf,
+	approximationRefusalOf,
 	fullPrecisionDigitsOf,
 	approximateLatexOf,
 	approximationLatex,
@@ -1676,6 +1677,11 @@ export class WebReplEngine {
 			// approchée tapé tel quel (√2 y entre par son flottant, dont la puissance déborde)
 			const approximated = computed.status === 'value' ? computed.node : exactResult.node;
 			const digits = approximateDigitsOf(approximated);
+			// Une valeur qui ne se tranche pas sûrement (une partie entière pile sur un entier,
+			// un encadrement qui ne se resserre pas) : refusée, jamais devinée (phase 0 bis de
+			// la PR 2 de `ecarts-mathast-refus-valeurs`, points 4 et 5)
+			const unsure = digits === null ? approximationRefusalOf(approximated) : null;
+			if (unsure !== null) return refusedResult(unsure);
 			const currentMode = this.evalState.mode;
 			// V192 : un calcul hors du domaine (`ln(0)`, `sqrt(-1)`, `arcsin(2)`) n'a pas de
 			// valeur — refusé d'une phrase, celle de la grille (Q-C10c-2 (a)), au lieu de
