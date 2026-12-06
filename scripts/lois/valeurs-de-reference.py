@@ -12,7 +12,7 @@ Toutes les valeurs sont calculées par **mpmath à 50 chiffres** :
 - queues des petits paramètres (⩽ 2000) : fonctions gamma et bêta incomplètes
   de mpmath ; des grands (trop lentes là) : sommes directes des P(X = k)
   (Poisson, binomiale, khi-deux à ν pair, qui est une loi de Poisson :
-  P(K ⩽ x) = P(Y ⩾ ν/2) pour Y ~ P(x/2)) ou intégrale de la densité (Student) ;
+  P(K ⩽ x) = P(Y ⩾ ν/2) pour Y ~ P(x/2)) ou intégrale de la densité normalisée (Student, cf. `student`) ;
 - quantiles : dichotomie (petits paramètres), ou Newton en mpmath depuis le
   quantile de SciPy (grands paramètres).
 
@@ -355,8 +355,15 @@ def student():
             if petit:
                 au_dela = mp.betainc(m_nu / 2, mp.mpf(0.5), 0, m_nu / (m_nu + t * t), regularized=True) / 2
             else:
+                # mp.quad juge sa convergence sur une erreur ABSOLUE (~ 10⁻⁵⁰) :
+                # sur un intégrande de 10⁻³⁰⁰ il s'arrête au premier pas (faux à
+                # 10⁻⁸). On intègre donc f(a + u·h)/f(a), d'ordre 1, avec
+                # h = 1/|(ln f)'(a)| l'échelle de décroissance. Vérifié contre
+                # mp.betainc : accord à 10⁻⁴⁵ pour ν = 10⁴ et 10⁶.
                 a = abs(t)
-                au_dela = mp.quad(densite, [a, a + 1, a + 10, mp.inf])
+                d_a = densite(a)
+                h = (m_nu + a * a) / ((m_nu + 1) * a)
+                au_dela = mp.quad(lambda u: densite(a + u * h) / d_a, [0, 1, 4, 16, 64, mp.inf]) * d_a * h
             return (1 - au_dela, au_dela) if t > 0 else (au_dela, 1 - au_dela)
 
         ts = [-40, -3, -1, 0, 0.5, 1.96, 3, 10, 100, 1e10]
