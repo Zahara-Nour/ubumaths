@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V225 · L151 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V227 · L151 · M60 · C44 · D46 · T38 · E101
 
 ## Écarts
 
@@ -472,3 +472,5 @@ Derniers numéros : V225 · L151 · M60 · C44 · D46 · T38 · E101
 - ~~V223 · bug visible · registre (.résoudre) · une racine proche d'un bord du domaine de définition est oubliée par la recherche approchée : « .résoudre ln(x)=x-3 dans [-10;10] » → S ≈ {4,5052}, alors que « dans [0;1] » trouve aussi S ≈ {0,0525} (findZeros : l'échantillon en 0 n'est pas défini, la racine entre 0 et 0,1 n'est pas vue ; la calculatrice le déclenche seule depuis K9a, recherche entre −10 et 10 sans intervalle ; relevé par la revue de K9a, 2026-12-06) · preuve : à la main · à faire~~ · clos le 2026-12-06 (#3723 ; tests/ecarts/mathast.test.ts › V223)
 - V224 · bug visible · mathAST · dans un calcul qui contient i, un morceau hors du domaine réel n'est pas refusé : i + ln(-1) répond ln(-1) + i au lieu de la phrase de ln(-2) (le contrôle saute toute expression avec i, revue du lot mathast-refus-valeurs) · preuve : à la main · à faire
 - V225 · bug visible · mathAST · deux conventions d'arrondi pour round : l'évaluation de l'arbre brut (evaluate, encadrement) arrondit la moitié vers le haut (round(-2,5) = -2), normalize loin de zéro (round(-2,5) = -3, ce que montre l'Atelier) ; un appelant qui évalue sans normaliser répond autrement (relevé à la revue Opus de la PR 2 de ecarts-mathast-refus-valeurs, antérieur, 2026-12-06) · preuve : à la main · à faire
+- V226 · bug visible · mathAST · dans la grille de l'Atelier (onglet Données), « =ln(1+10^(-12)) » s'écrit « ≈ 0 » alors que le calcul (registre, console) donne la valeur garantie 1,0000 × 10⁻¹² : la grille recalcule en flottant une case dont l'écriture exacte reste une fonction (engineValue, src/lib/atelier/formula.ts) au lieu de reprendre la valeur approchée du registre ; vu à l'écran le 2026-12-06 (fin du lot mathast-refus-valeurs) · preuve : à la main · à faire
+- V227 · bug visible · mathAST · dans la grille de l'Atelier (onglet Données), « =-(π^5000) » répond « Je n'ai pas su calculer cette formule » alors que le calcul donne −5,6152 × 10²⁴⁸⁵ et que « =sqrt(2)^40000000 » dit bien « trop grand… (≈ 8,1899 × 10^6020599) » : même cause que V226 (la grille recalcule en flottant, qui déborde) ; vu à l'écran le 2026-12-06 · preuve : à la main · à faire
