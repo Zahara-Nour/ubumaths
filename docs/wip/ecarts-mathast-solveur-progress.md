@@ -11,8 +11,8 @@ status: phase 0 posée, en attente de David
 _Mis à jour le 2026-12-06, avant la première PR._
 
 - **État** : les 11 écarts (V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198) revérifiés à la sonde le 2026-12-06 : tous encore vrais. Phase 0 posée à David dans le message de la session (comportements attendus, un exemple par écart).
-- **Prochaine action** : réponses de David → tests de preuve rouges, puis corrections, V164 en premier (David, 2026-12-01).
-- **En attente de David** : questions 2 à 11 de la phase 0 (V164 et socle validés).
+- **Prochaine action** : PR 1, socle du module de signe (V164) : tests rouges, puis code.
+- **En attente de David** : rien (phase 0 entièrement validée le 2026-12-06).
 - **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-solveur` · `fix/ecarts-mathast-solveur`.
 
@@ -50,6 +50,25 @@ Questions posées le 2026-12-06 (réponses à recopier ici) :
   « comme en classe » dans `pedagogical-solve/` pour le produit par une exponentielle, le tableau
   de signes d'un produit de facteurs, « somme de positifs ». Fonctions bornées (2 + sin x) :
   plus tard, aucun cas d'élève.
-- Questions 2 à 11 (V141, V142, V145 à V150, V197, V198) : **sans réponse**, à reposer.
+- **Questions 2 à 11 — toutes les recommandations validées par David le 2026-12-06** :
+  - V141 : `sqrt(x+a)=1` → S = {1 − a}, sans condition.
+  - V142 : `x-x=a`, `0x=a` → refus « Le résultat dépend de a : donne-lui une valeur (a = 2) pour
+    l'étudier. » (comme `a*x=1`).
+  - V145 : `tan(x) + 1/tan(x) = 2` → {π/4 + kπ, k ∈ ℤ} ; tan(x+1) → π/4 − 1 + kπ.
+  - V146 : `.domaine tan(2(x+1))` → ℝ ∖ {π/4 − 1 + kπ/2, k ∈ ℤ}, exact.
+  - V147 : familles filtrées par le domaine, écrites avec ℕ* : `sqrt(x-2)cos(x)=0` →
+    {2 ; π/2 + kπ, k ∈ ℕ*} ; `ln(x)sin(x)=0` → {1 ; kπ, k ∈ ℕ*}. Cas trop dur → refus honnête.
+  - V148 : membres sur une valeur interdite retirés : `tan(x-1)sin(2x-2)=0` → {1 + kπ, k ∈ ℤ} ;
+    `(x-π/2)tan(x)cos(x)=0` → {kπ, k ∈ ℤ}.
+  - V149 : `sin(x)/x=0` → {kπ, k ∈ ℤ*} ; `sin 2x/(sin x (x − π/2))=0` → {π/2 + kπ, k ∈ ℤ*} ;
+    `sin 2x/(√x sin x)=0` → {π/2 + kπ, k ∈ ℕ}.
+  - V150 : `abs(1/x)=2` → {−1/2 ; 1/2} ; `abs(x/(x+1))=x` → {0} ; sinon refus honnête, jamais
+    « pas su lire ».
+  - V197 : bornes approchées « S ≈ » à 4 décimales (règle de V190).
+  - V198 : `.variations sin(x^2)` sur ℝ → refus « f′ s'annule une infinité de fois : donne un
+    intervalle » ; avec intervalle, inchangé.
+
+Découpage en PR (proposé) : PR 1 socle du signe (V164) · PR 2 familles périodiques (V145 à V149) ·
+PR 3 le reste (V141, V142, V150, V197, V198).
 
 ## Journal
