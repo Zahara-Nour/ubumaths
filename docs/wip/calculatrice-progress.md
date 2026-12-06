@@ -2255,3 +2255,61 @@ comme Calculs. Comportements ci-dessous validés.
 - Inscrit : **V223** (racine près d'un bord du domaine oubliée par la recherche approchée,
   `ln(x) = x − 3` sur [−10 ; 10] ne voit pas 0,0525) — défaut du registre, antérieur, que la
   recherche automatique rend plus visible.
+
+### K9b — phase 0 : systèmes 2 × 2 (2026-12-06, À VALIDER par David)
+
+Ordre pris dans le découpage validé (Q-K9-1 (a) : K9a puis K9b, avant K10). **Cas réels** :
+2de, « point d'intersection de deux droites sécantes données par leur équation réduite » (BO,
+`2.md`) ; modèles `idees-2de-geometrie-neufs/q2-resoudre-systeme.json` et
+`q2-probleme-deux-inconnues.json` (réponse en couple `(x ; y)`) ; Tle (géométrie repérée).
+**Dans le code** : aucun solveur de systèmes ; `determinant` et `inverse` exacts existent
+(`mathAST/matrix/operations.ts`) ; la calculatrice refuse aujourd'hui (`SYSTEMS`,
+`calculator/resoudre.ts`). Le solveur va **au registre** (décidé, Q-K9-1) : l'Atelier aura donc
+aussi `.résoudre 2x + y = 5 et x − y = 1`, même réponse, sans étapes.
+
+**Questions (recommandation en premier)** :
+
+- **Q-K9b-1 Écrire un système dans la ligne de Calculs** : (a) **`résoudre 2x + y = 5 et x − y = 1`**,
+  « et » comme on le dit, `;` accepté aussi ; (b) `;` seulement.
+- **Q-K9b-2 Dans l'application Résoudre** : (a) **un bouton « + une équation »** sous la case :
+  deux cases remplies = un système, « − » pour revenir à une seule (les cases « de / à »
+  disparaissent alors) ; (b) deux onglets « Équation » / « Système ».
+- **Q-K9b-3 Une infinité de solutions** (`x + y = 1 et 2x + 2y = 2`) : (a) **l'écriture du lycée**
+  `S = {(x ; 1 − x), x ∈ ℝ}` ; (b) une phrase : « Les deux équations disent la même chose : une
+  infinité de solutions, les couples (x ; 1 − x). »
+- **Q-K9b-4 Système qui n'est pas du premier degré** (`x + y = 5 et xy = 6`) : (a) **refus** :
+  « Je ne résous que les systèmes du premier degré (sans x², ni xy). » ; (b) le résoudre aussi
+  (substitution vers le second degré). Reco (a) : Q-K9-1 disait « linéaires », et en 1re ce cas
+  se ramène à la main à une équation du second degré, que Résoudre sait déjà faire.
+
+**Comportements (K9b)** :
+
+- **K9b-N1** `2x + y = 5 et x − y = 1` → `S = {(2 ; 1)}`.
+- **K9b-N2** Solution non décimale : `S = {(7/3 ; −1/3)}` puis `≈ {(2,333333 ; −0,3333333)}`
+  (décision 14, 7 chiffres comme Q-K9-4).
+- **K9b-N3** Les inconnues peuvent être des deux côtés, entre parenthèses, avec des fractions,
+  décimaux ou racines : `y = 2x − 3 et y = −x + 6` → `S = {(3 ; 3)}` ;
+  `2(x + y) = 3 et x = y/2` ; `√2·x + y = 1 et x − y = 0` → valeurs exactes avec √2.
+- **K9b-N4** Les inconnues = les deux lettres sans valeur dans la calculatrice (K9-N5 : `a = 5`
+  puis `ax + y = 1 et x − y = 2` donne a = 5). Le couple suit l'ordre alphabétique (x puis y) ;
+  si les lettres ne sont pas x et y, la réponse dit l'ordre : « Couples (a ; b) : S = {(2 ; 1)} ».
+- **K9b-N5** Dans Calculs, `résoudre … et …` dès que Résoudre est là ; « reprendre » remplit les
+  deux cases ; « copier » dans une question copie la réponse.
+- **K9b-L1** Aucune solution (`x + y = 1 et x + y = 2`) → `S = ∅`.
+- **K9b-L2** Une infinité (Q-K9b-3) : y écrit en fonction de x (`S = {(x ; 1 − x), x ∈ ℝ}`) ;
+  quand y ne s'écrit pas en fonction de x (`x + 0y = 1 et 2x = 2`, rare) → `S = {(1 ; y), y ∈ ℝ}`.
+- **K9b-L3** Une équation à une seule inconnue (`x = 2 et x + y = 5`) → `S = {(2 ; 3)}`.
+- **K9b-E1** Pas du premier degré → refus (Q-K9b-4).
+- **K9b-E2** Trois équations ou trois inconnues → « Cette calculatrice résout les systèmes de deux
+  équations à deux inconnues. » (décision 20).
+- **K9b-E3** Une inéquation dans le système (`x + y < 3 et x − y = 1`) → « Les systèmes
+  d'inéquations ne sont pas dans cette calculatrice. »
+- **K9b-E4** Un intervalle avec un système (`… dans [0 ; 1]`) → « Pas d'intervalle pour un
+  système. »
+- **K9b-E5** Une seule équation à deux inconnues (`x + y = 1`) : le refus de K9-E2 devient
+  « Deux inconnues : ajoute une deuxième équation (… et x − y = 1). »
+- **K9b-E6** Deux équations à la même inconnue seule (`x = 2 et 2x = 4`) → « Une seule inconnue :
+  écris une seule équation. »
+- **Découpage** : une PR, comme K9a — registre (agent `mathast-expert`, Opus, tests rouges
+  d'abord), puis calculatrice. **Revue** `code-reviewer` Opus. Vu à l'écran : sonde Playwright
+  Chromium, téléphone et ordinateur.
