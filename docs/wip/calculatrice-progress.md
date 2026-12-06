@@ -5,13 +5,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3704 (K12b : loi donnée par un tableau)._
+_Mis à jour le 2026-12-06, après #3704 (K12b) et la validation de la phase 0 de K12c._
 
 - **État** : K12b mergée (#3704) : `.loi X 1 ; 2 : 0,5 ; 0,5` au registre (moteur
   `distribution`), `loi` dans Calculs, Probabilités › Tableau (grille `CalculatorGrid`, partagée
   avec Statistiques). § « K12b — écriture », « K12b — revue ».
-- **Prochaine action** : K12c (phase 0 écrite, § « K12c — phase 0 ») une fois les comportements validés ; puis K11b (attend V188).
-- **En attente de David** : valider les comportements de K12c (recos 1 et 2 validées).
+- **Prochaine action** : écrire K12c (phase 0 validée, § « K12c — phase 0 ») dans un worktree
+  `calculatrice-k12c`, tests rouges d'abord ; puis K11b (attend V188).
+- **En attente de David** : rien.
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
   du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
 - **Worktree / branche** : aucun (K12b retirée).
@@ -1952,7 +1953,7 @@ Probabilités ».
   case `\sqrt{2}` n'est pas marquée (la phrase du registre est dite) ; recopier la phrase
   « X prend les valeurs … » ne redéfinit pas la loi.
 
-### K12c — phase 0 (2026-12-06, recos validées par David : « je valide » ; comportements À VALIDER)
+### K12c — phase 0 (2026-12-06, recos et comportements VALIDÉS par David : « je valide », deux fois)
 
 Deux recos validées : (1) `P(X ⩽ a)` pour une loi donnée par un tableau, calculé par le bloc
 ```loi lui-même (fiches, Atelier, `pnpm math`, calc : un seul calcul) ; (2) la fraction copiable
