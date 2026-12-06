@@ -1152,6 +1152,8 @@
 						</g>
 					{/if}
 					{#each cdf.readings ?? [] as reading, i (i)}
+						<!-- Dans la moitié droite du cadre, l'écriture passe à gauche de a (sinon elle sort) -->
+						{@const right = reading.x > (cdf.xMin + cdf.xMax) / 2}
 						<!-- Quantile lu sur F (§ 6e) : de p sur l'axe vertical à la courbe, puis jusqu'à a -->
 						<g class="stat-lecture stat-quantile">
 							<polyline
@@ -1160,7 +1162,11 @@
 								)},{cy(0)}"
 							/>
 							<text x={cx(cdf.xMin) + 4} y={cy(reading.level) - 4}>{reading.levelText}</text>
-							<text x={cx(reading.x) + 5} y={cy(0) - 6}>{reading.text}</text>
+							<text
+								x={cx(reading.x) + (right ? -5 : 5)}
+								y={cy(0) - 6}
+								text-anchor={right ? 'end' : 'start'}>{reading.text}</text
+							>
 						</g>
 					{/each}
 				{/if}

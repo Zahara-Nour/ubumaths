@@ -1299,6 +1299,8 @@ Danse = 7            ```                                     ```
   F (`CdfScene.readings`, hauteur `QuantileDrawing.marks[].level`) : de p sur l'axe vertical à la
   courbe puis jusqu'à a, en pointillés — loi à densité, toutes les formes (F(a) = 1 − p pour `⩾`,
   (1 − p)/2 et (1 + p)/2 pour deux « ? ») ; loi discrète, `⩽` seulement (le saut en k franchit p).
+  L'écriture de a passe à gauche de a dans la moitié droite du cadre ; une valeur hors du cadre
+  (G(0,2), k = 14 au-delà des bâtons) n'est lue ni sur F ni sur les bâtons, la réponse reste écrite.
   À l'écran : côte à côte (`.stat-cote-a-cote`, l'un sous l'autre quand la place manque) ; PDF :
   deux petits dessins dans une grille (`sideBySide`, taille `petite`). Sans `diagramme: oui`, U et E
   gardent leur seule ligne « F(x) = … » ; les autres lois refusent (« F se dessine à côté de la

@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1f-a en cours (PR à ouvrir)._
+_Mis à jour le 2026-12-06, L1f-a : revue traitée, PR ouverte._
 
 - **État** : L1a à L1e mergées, #3725, #3728. L1f découpée en deux : **L1f-a** (F dessinée à côté de la loi, quantile lu sur F, écran et PDF) codée, testée, vue à l'écran et dans le PDF ; **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier.
-- **Prochaine action** : traiter la revue Sonnet de L1f-a (§ « PR L1f-a », « Revue »), puis PR L1f-a et merge ; puis L1f-b.
+- **Prochaine action** : merger la PR L1f-a dès la CI verte ; puis L1f-b.
 - **En attente de David** : rien (6 choix de L1f-a validés le 2026-12-06).
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f`, `feat/lois-post-bac-l1f`.
@@ -294,7 +294,14 @@ Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phas
   6. Atelier : `.uniforme` et `.exponentielle` écrivaient déjà `répartition: oui` ; elles
      montrent donc maintenant les deux dessins côte à côte. Les autres commandes, au bouton (L1f-b).
 
-- **Revue Sonnet (2026-12-06), aucun bloquant** — à traiter avant la PR :
+- **Revue traitée (2026-12-06)** : point 2, les bâtons (L1c, `quantileBars`) et la densité
+  (`quantileOverlay`) ne marquent rien hors du cadre, sans mention, la réponse restant écrite →
+  même règle pour F, fixée par un test (G(0,2), k = 14) ; filtre `series !== 1` testé (B(20 ; 0,1)
+  approchée par P, vu rouge sans le filtre) ; écriture de a à gauche de a dans la moitié droite du
+  cadre, écran et PDF (N(0 ; 1) à 0,999, testé en navigateur). Laissés : libellé de bâton illisible
+  (aucune loi actuelle n'en produit), graduations serrées (lisibles dans le PDF), alignement
+  bâtons / escalier (axes différents par nature).
+- **Revue Sonnet (2026-12-06), aucun bloquant** :
   1. Typst : déjà compilé par `compile-prod.mjs` (pages vues) ; rien à faire, sinon un test qui compile.
   2. **Lecture perdue en silence** : G(0,2), `P(X ⩽ ?) = 0,95` → k = 14, hors du cadre de F (0 à 11) : aucune lecture, aucune mention (filtre `mark.x > frame.xMax` de `cdfChart`). Vérifier
      d'abord ce que font déjà les bâtons (L1c) dans ce cas, puis même règle pour F (mention ou rien).

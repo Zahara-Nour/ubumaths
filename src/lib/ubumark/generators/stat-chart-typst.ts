@@ -677,11 +677,13 @@ function cdfTypst(scene: CdfScene, size: CourbeSize): string {
 	}
 	for (const reading of scene.readings ?? []) {
 		const level = Y(reading.level);
+		// Dans la moitié droite du cadre, l'écriture passe à gauche de a (sinon elle sort)
+		const right = reading.x > (scene.xMin + scene.xMax) / 2;
 		lines.push(
 			'  // lecture sur F',
 			`  line((0, ${level}), (${X(reading.x)}, ${level}), (${X(reading.x)}, 0), stroke: (paint: luma(60), thickness: 0.6pt, dash: "dashed"), mark: (end: ">", fill: luma(60)))`,
 			`  content((0.05, ${level}), anchor: "south-west", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(reading.levelText)}))`,
-			`  content((${fmt(Number(X(reading.x)) + 0.08)}, 0.06), anchor: "south-west", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(reading.text)}))`
+			`  content((${fmt(Number(X(reading.x)) + (right ? -0.08 : 0.08))}, 0.06), anchor: "${right ? 'south-east' : 'south-west'}", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(reading.text)}))`
 		);
 	}
 	lines.push(

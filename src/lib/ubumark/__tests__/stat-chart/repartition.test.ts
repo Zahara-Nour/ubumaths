@@ -144,6 +144,16 @@ describe('lois discrètes : l’escalier', () => {
 		expect(chart.steps!.map((step) => step.from)).toEqual([0.5, 1, 2, 2.5, 3.5, 4, 5]);
 	});
 
+	it('B(20 ; 0,1) approchée par P(2) : l’escalier suit X seule, pas les bâtons hachurés', () => {
+		const law = scene('X ~ B(20 ; 0,1)\ndiagramme: oui\napproximation: P\nrépartition: oui');
+		const own = law.chart!.bars.filter((bar) => bar.series !== 1);
+		expect(own.length).toBeLessThan(law.chart!.bars.length);
+		const steps = law.cdfChart!.steps!;
+		expect(steps).toHaveLength(own.length + 1);
+		// F(0) = 0,9²⁰ : la loi binomiale, pas e⁻²
+		expect(steps[1].y).toBeCloseTo(0.9 ** 20, 12);
+	});
+
 	it('B(100 ; 0,3) : ni bâtons ni escalier, sans refus', () => {
 		const law = scene('X ~ B(100 ; 0,3)\ndiagramme: oui\nrépartition: oui');
 		expect(law.chart).toBeUndefined();
@@ -194,6 +204,16 @@ describe('quantile lu sur F (§ 6e)', () => {
 		expect(reading).toEqual({ x: 8, level: 0.95, levelText: '0,95', text: 'k = 8' });
 	});
 
+	it('G(0,2), P(X ⩽ ?) = 0,95 : k = 14 hors des bâtons, ni flèche ni lecture, comme les bâtons (L1c)', () => {
+		const law = scene(
+			'X ~ G(0,2)\nprobabilités: P(X ⩽ ?) = 0,95\ndiagramme: oui\nrépartition: oui'
+		);
+		expect(law.indicators.join(' ')).toContain('k = 14');
+		expect(law.chart!.bars.some((bar) => bar.mark !== undefined)).toBe(false);
+		expect(law.cdfChart!.xMax).toBeLessThan(14);
+		expect(law.cdfChart!.readings).toBeUndefined();
+	});
+
 	it('loi discrète, autre forme que ⩽ : pas de lecture sur F', () => {
 		expect(cdf('X ~ B(10 ; 0,5)\nprobabilités: P(X ⩾ ?) = 0,95').readings).toBeUndefined();
 	});
@@ -222,6 +242,17 @@ describe('PDF', () => {
 			typst.indexOf('// fonction de répartition')
 		);
 		expect(typst).toContain('// lecture sur F');
+	});
+
+	it('lecture dans la moitié droite : l’écriture de k à gauche de k', () => {
+		const right = generateStatChartTypst(
+			block('X ~ B(10 ; 0,5)\ndiagramme: oui\nrépartition: oui\nprobabilités: P(X ⩽ ?) = 0,95')
+		);
+		expect(right).toMatch(/anchor: "south-east", box\([^\n]*k = 8/);
+		const left = generateStatChartTypst(
+			block('X ~ B(10 ; 0,5)\ndiagramme: oui\nrépartition: oui\nprobabilités: P(X ⩽ ?) = 0,05')
+		);
+		expect(left).toMatch(/anchor: "south-west", box\([^\n]*k = 2/);
 	});
 
 	it('l’escalier d’une loi discrète', () => {

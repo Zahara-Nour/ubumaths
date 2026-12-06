@@ -86,6 +86,24 @@ describe('l’escalier et la lecture du quantile', () => {
 		expect(getComputedStyle(reading.querySelector('polyline')!).strokeDasharray).not.toBe('none');
 	});
 
+	it('N(0 ; 1), P(Y ⩽ ?) = 0,999 : « a ≈ 3,09 » à gauche de a, dans le dessin de F', async () => {
+		const screen = await render(StatChart, {
+			target: mainElement(1100),
+			props: {
+				scene: sceneOf(
+					'Y ~ N(0 ; 1)\ndiagramme: oui\nrépartition: oui\nprobabilités: P(Y ⩽ ?) = 0,999'
+				)
+			}
+		});
+		const [, cdf] = drawings(screen.container);
+		const label = [
+			...screen.container.querySelectorAll<SVGTextElement>('.stat-cote-a-cote .stat-lecture text')
+		].find((text) => text.textContent?.startsWith('a ≈'))!;
+		expect(label).toBeDefined();
+		expect(label.getAttribute('text-anchor')).toBe('end');
+		expect(label.getBoundingClientRect().right).toBeLessThanOrEqual(cdf.right);
+	});
+
 	it('sans `répartition:` : un seul dessin, comme avant', async () => {
 		const screen = await render(StatChart, {
 			target: mainElement(1100),
