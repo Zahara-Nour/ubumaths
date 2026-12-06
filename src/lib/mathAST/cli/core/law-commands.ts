@@ -609,7 +609,13 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 			};
 		}
 		option = other;
-	} else return lawUsageError(written, APPROXIMATE_EXAMPLE);
+	} else {
+		// `par Poisson`, `par normale` : la liste des choix (phase 0, § 4)
+		return {
+			ok: false,
+			message: `approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+		};
+	}
 	// La loi de X sans son approximation précédente, puis la nouvelle
 	const law = head.split('\n').filter((line) => !APPROXIMATION_LINE.test(line));
 	const kept = [...law, `approximation: ${option}`];

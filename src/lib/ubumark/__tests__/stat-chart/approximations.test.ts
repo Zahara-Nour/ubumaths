@@ -263,3 +263,37 @@ describe('deux lois superposées (§ 6d)', () => {
 		expect(typst).toContain('N(30 ; 21)');
 	});
 });
+
+describe('revue de L1d', () => {
+	it('une condition qui couvre tout le support ne s’écrit pas', () => {
+		const lines = answers('X ~ B(100 ; 0,3)\napproximation: N\nprobabilités: P(X ⩽ 25 | X ⩾ 0)');
+		expect(lines[2]).toBe('avec N(30 ; 21) : P(X ⩽ 25) ≈ 0,138, écart ≈ 0,026');
+	});
+
+	it('événement ponctuel avec condition : écrit, « loi à densité »', () => {
+		const lines = answers('X ~ B(100 ; 0,3)\napproximation: N\nprobabilités: P(X = 30 | X ⩾ 25)');
+		expect(lines[2]).toBe('avec N(30 ; 21) : P(X = 30 | X ⩾ 25) = 0 (loi à densité)');
+	});
+
+	it('quantile dessiné avec P : seuls les bâtons de la loi exacte sont marqués', () => {
+		const chart = scene(
+			'X ~ B(20 ; 0,1)\ndiagramme: oui\napproximation: P\nprobabilités: P(X ⩽ ?) = 0,9'
+		).chart!;
+		expect(chart.bars.filter((bar) => bar.series === 1 && bar.mark !== undefined)).toEqual([]);
+		expect(chart.bars.filter((bar) => bar.series === 1 && bar.highlighted !== undefined)).toEqual(
+			[]
+		);
+		expect(chart.bars.filter((bar) => bar.mark !== undefined)).toHaveLength(1);
+	});
+
+	it('paramètre décimal long : écrit en entier', () => {
+		expect(answers('X ~ B(7 ; 0,1234567)\napproximation: N')[0]).toBe(
+			'Approximation : N(0,8641969 ; 0,75750600257577), même espérance et même variance que X'
+		);
+	});
+
+	it('G par P : la valeur 0 est dessinée', () => {
+		const chart = scene('X ~ G(0,5)\ndiagramme: oui\napproximation: P').chart!;
+		expect(chart.bars[0].label).toBe('0');
+	});
+});

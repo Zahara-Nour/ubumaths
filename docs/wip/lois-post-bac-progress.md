@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3715 (L1c)._
+_Mis à jour le 2026-12-06, L1d en PR._
 
-- **État** : L1a à L1c mergées (L1c : quantiles au bloc ```loi et dans l'Atelier, revue Opus corrigée). Aucun worktree ouvert.
-- **Prochaine action** : L1d — approximations `.approcher X par N | P | Y`, deux lois superposées, correction de continuité (Q-L1-5) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1d`.
-- **En attente de David** : rien. (Choix fait seul en L1c, à lui signaler s'il ne l'a pas vu : encadrement strict d'un tableau sans point d'avant/d'après → une unité plus loin.)
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable, rien au dépôt). Aucun dépôt d'`extern/` copié.
-- **Worktree / branche** : aucun.
+- **État** : L1a à L1c mergées ; L1d (approximations `.approcher X par N | P | Z`, option `approximation:` du bloc, deux lois superposées, correction de continuité) codée, revue Opus corrigée, PR ouverte.
+- **Prochaine action** : merger L1d à CI verte, puis L1e — somme `S = X + Y` ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
+- **En attente de David** : valider les 7 choix faits en codant L1d (section « PR L1d ») et la question de la mention sous un dessin coupé ou absent.
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/compile-prod.mjs` (compilateur de la prod) + `pages-png.py` avec le venv `../ubumaths/scripts/fiches/.venv`. Aucun dépôt d'`extern/` copié.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1d`, `feat/lois-post-bac-l1d`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -167,6 +167,17 @@ Worktree `ubumaths-wt-lois-post-bac-l1d`, branche `feat/lois-post-bac-l1d`.
      le cadre de la loi exacte, l'autre courbe en pointillés, l'axe vertical à la plus haute.
   7. `.approcher X par N` : N et P sont toujours les familles, jamais une variable de l'élève.
      Le décor de l'exemple du catalogue retient une loi (`law:X` dans `exampleSetup`).
+- **Revue Opus (2026-12-06)** : rien de bloquant, valeurs justes partout où elle a sondé.
+  Corrigés, test rouge d'abord (`approximations.test.ts`, « revue de L1d ») : condition qui
+  couvre tout le support plus écrite (« P(X ⩽ 25 | X) ») ; quantile dessiné avec P : seuls les
+  bâtons de la loi exacte marqués ; paramètre choisi écrit jusqu'à 40 décimales (tronqué à 12,
+  il faussait le calcul) ; P(X = 30 | X ⩾ 25) sans correction écrit « = 0 (loi à densité) » ;
+  G par P : le bâton de 0 dessiné ; `.approcher X par Poisson` → la liste des choix.
+  **Question laissée à David** : au-delà de 60 valeurs (B(200 ; 0,3) par P : 63), ou une loi
+  écrite loin de la loi exacte, le dessin disparaît sans mention ; et une loi dissymétrique est
+  coupée à μ + 4σ (G(0,2) : jusqu'à 23, P(X > 23) ≈ 0,006) sans « valeurs suivantes non
+  représentées ». Ajouter une mention ? (recommandation : oui, la mention des lois géométrique
+  et de Poisson.)
 
 ## Références
 

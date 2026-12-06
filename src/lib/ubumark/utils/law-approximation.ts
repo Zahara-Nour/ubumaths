@@ -119,7 +119,8 @@ function parameterText(value: Fraction, decimal: boolean): string {
 	if (value.den === 1n) return value.num.toString();
 	if (decimal && value.isDecimal()) {
 		let places = 0;
-		while (places < 12 && (value.num * 10n ** BigInt(places)) % value.den !== 0n) places++;
+		// Jusqu'à 40 décimales, comme σ² de `.normale` : une valeur tronquée servirait au calcul
+		while (places < 40 && (value.num * 10n ** BigInt(places)) % value.den !== 0n) places++;
 		const scaled = (value.num * 10n ** BigInt(places)) / value.den;
 		const negative = scaled < 0n;
 		const digits = (negative ? -scaled : scaled).toString().padStart(places + 1, '0');
@@ -283,8 +284,12 @@ function eventText(variable: string, event: LawEvent, locale: ContentLocale): st
 	} else {
 		main = sideText(variable, event.low, event.high, locale);
 	}
-	if (event.condition === undefined) return `P(${main})`;
-	const given = sideText(variable, event.condition.low, event.condition.high, locale);
+	// Une condition qui couvre tout le support (P(X ⩽ 25 | X ⩾ 0)) ne dit rien : pas écrite
+	const condition = event.condition;
+	if (condition === undefined || (condition.low === null && condition.high === null)) {
+		return `P(${main})`;
+	}
+	const given = sideText(variable, condition.low, condition.high, locale);
 	return `P(${main} | ${given})`;
 }
 
@@ -427,10 +432,8 @@ export function approximationLines(law: LawData, locale: ContentLocale): Approxi
 		const plain = continuousEvent(event, exactLaw.support, 0);
 		const plainText = eventText(variable, plain, locale);
 		const point =
-			plain.complement !== true &&
-			plain.condition === undefined &&
-			plain.low !== null &&
-			plain.low === plain.high;
+			// P(X = 30), P(X = 30 | X ⩾ 25) : 0 sous une loi à densité
+			plain.complement !== true && plain.low !== null && plain.low === plain.high;
 		const first = point
 			? `${plainText} = 0 (${en ? 'continuous distribution' : 'loi à densité'})`
 			: plainText === shownDisplay(display, locale)
@@ -474,7 +477,9 @@ export function approximationWindow(law: LawData): { first: number; last: number
 		);
 		spans.push([mu - 4 * sigma, mu + 4 * sigma]);
 	}
-	const first = Math.max(support.low, Math.floor(Math.min(...spans.map(([low]) => low))));
+	// La loi de Poisson qui approche commence à 0, même quand la loi exacte commence à 1 (G)
+	const low = approximating.family === 'poisson' ? Math.min(support.low, 0) : support.low;
+	const first = Math.max(low, Math.floor(Math.min(...spans.map(([low]) => low))));
 	const last = Math.min(support.high, Math.ceil(Math.max(...spans.map(([, high]) => high))));
 	if (!(last >= first) || last - first + 1 > MAX_BARS) return null;
 	return { first, last };

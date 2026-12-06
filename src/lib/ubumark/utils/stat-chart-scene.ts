@@ -3548,6 +3548,8 @@ function quantileBars(chart: BarScene, drawing: QuantileDrawing): BarScene {
 	return {
 		...chart,
 		bars: chart.bars.map((bar) => {
+			// Les bâtons hachurés de la loi qui approche (L1d) ne sont ni coloriés ni marqués
+			if (bar.series === 1) return bar;
 			const x = valueOf(bar.label);
 			const mark = drawing.marks.find((m) => m.x === x);
 			return {

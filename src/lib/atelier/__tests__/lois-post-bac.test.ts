@@ -277,3 +277,11 @@ describe('approximations : .approcher X par N | P | Y (L1d)', () => {
 		expect(names).toContain('approcher');
 	});
 });
+
+describe('revue de L1d (Atelier)', () => {
+	it('famille inconnue écrite en mot : la liste des choix', () => {
+		expect(atelier('.binomiale X 100 0,3', '.approcher X par Poisson').text).toBe(
+			'REFUS: approche X par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
+		);
+	});
+});
