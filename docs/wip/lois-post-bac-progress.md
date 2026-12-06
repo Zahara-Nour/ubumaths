@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-06, PR L1a en cours (pas encore ouverte)._
 
-- **État** : phase 0 du lot 1 validée ; L1a (calcul seul) écrite, `check:incremental` = 0, PAS ENCORE COMMITÉE (verrou git périmé du worktree, retrait demandé à David). Référence refaite en mpmath (script 2 min 30) : 79/81 tests verts ; restent T(10⁴) et T(10⁶), quantile lower p = 10⁻³⁰⁰ (écart 7 × 10⁻⁹ et 3 × 10⁻⁸).
-- **Prochaine action** : commiter tout le worktree (fichiers listés par `git status`) ; puis rendre fiable la référence de Student à grand ν dans les queues extrêmes : `mp.quad` y varie de 5 × 10⁻⁵ selon le découpage (vérifié : t = 37,0598209 donne 9,99953 ou 9,99999795 × 10⁻³⁰¹) ; essayer `quad` avec `error=True`, `maxdegree` plus haut et des points serrés près de la borne, ou retirer ces p du fichier en le disant ; puis revue `code-reviewer` (opus), PR, merge.
-- **En attente de David** : retirer le verrou git périmé du worktree (`index.lock`, 02:49, aucun processus).
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath). Aucun code d'`extern/` repris. Chantier voisin : calculatrice K12b (`.loi`).
+- **État** : L1a (calcul seul) prête, PR ouverte (CI en cours) : référence de Student à grand ν corrigée (`mp.quad` à erreur absolue → intégrande normalisé, accord 10⁻⁴⁵ avec `betainc`) ; revue opus faite et corrigée (quantiles hors des flottants → 0 ou ±∞, p > ½ par l'autre queue, sous-normaux, bornes non entières, fractions continues réécrites depuis DLMF par un Lentz générique). 350 tests verts.
+- **Prochaine action** : merger L1a quand la CI est verte ; puis L1b (bloc et commandes, cf. découpage ci-dessous).
+- **En attente de David** : rien.
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath) ; `mp.quad` sur un intégrande minuscule = normaliser d'abord. Aucun dépôt d'`extern/` copié ni traduit. Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -52,6 +52,12 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
 7. **L1g — Poignées** de l'aire (Atelier seulement, Q-L1-6).
 8. **L1h — Paramètres au curseur** (loi refaite en direct).
 
+## PR L1a — calcul (2026-12-06, en cours)
+
+- Modules : `special-functions.ts` (ln Γ par l'erreur de Stirling, gamma et bêta incomplètes, point-selle de Loader), `tails.ts` (queues, encadrements, quantiles), `poisson.ts`, `student.ts`, `chi-squared.ts`, `binomial-float.ts` ; `normalQuantileOf`, `exponentialQuantile` dans `density.ts`.
+- Φ⁻¹ : le pas de Halley était sauté au-delà de |z| = 37 (N(100 ; 15²), p = 10⁻³⁰⁰ : écart 1,2 × 10⁻¹⁰) ; il ne l'est plus que si la densité sous-déborde.
+- **SciPy n'est pas une référence à 1e-10** (mesuré) : P(X = k) de Poisson et densité du khi-deux par différence de ln Γ (~ 10⁻⁹ à 10⁶), queues de Poisson et du khi-deux à 10⁶ fausses à ~ 10⁻⁸ (P(X > 1 008 000) pour P(10⁶) : 6,7450852681 × 10⁻¹⁶ au lieu de 6,7450853567 × 10⁻¹⁶, vérifié par somme directe), quantiles de T(0,5) faux aux queues extrêmes. Référence : mpmath à 50 chiffres (même venv), SciPy en départ et contre-vérification.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -65,3 +71,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; revue des ressources hors graphiques, 37 fiches, tranchée (D8) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
 - 2026-12-06 : phase 0 du lot 1 écrite (lois de Poisson, Student, khi-deux, quantiles, précision, approximations, somme, représentations D6) ; questions Q-L1-1 à Q-L1-7 posées à David.
 - 2026-12-06 : phase 0 du lot 1 validée par David (« je suis tes recos ») ; lot 1 découpé en 8 PR (L1a à L1h).
+- 2026-12-06 : L1a. Référence mpmath : `mp.quad` juge sa convergence en erreur ABSOLUE, faux à 10⁻⁸ sur un intégrande de 10⁻³⁰⁰ → normaliser par f(a). Revue opus : 3 erreurs numériques corrigées (débordement de x/m dans la déviance, quantile sous-dépassé rendu faux sans signal, quantile `lower` près de 1 qui perdait 7 chiffres), ressemblance des fractions continues avec jStat (forme Numerical Recipes) supprimée par une réécriture depuis DLMF 8.9.2 et 8.17.22 avec un Lentz générique. Laissés : χ² à ν < 10⁻³ (queue haute à 10⁻⁹, écrit dans la doc), `logGamma` près de 1 et 2 (sans effet), coût d'arrêt près de u = 0.
