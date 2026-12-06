@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, phase 0 du lot 1 validée (aucune PR)._
+_Mis à jour le 2026-12-06, PR L1a en cours (pas encore ouverte)._
 
-- **État** : phase 0 du lot 1 validée par David ([lois-post-bac-phase0-lot1.md](lois-post-bac-phase0-lot1.md), recommandations suivies) ; découpage en 8 PR ci-dessous ; aucun code.
-- **Prochaine action** : PR L1a (calcul seul) dans le worktree `ubumaths-wt-lois-post-bac`, branche `feat/lois-post-bac-calcul`.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Les points d'un nuage ne se glissent pas aujourd'hui (outil neuf du lot 3). Un paramètre de loi est lu une fois (L1h le change). Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`), seulement pour produire les valeurs de référence.
+- **État** : phase 0 du lot 1 validée ; L1a (calcul seul) écrite, `check:incremental` = 0, PAS ENCORE COMMITÉE (verrou git périmé du worktree, retrait demandé à David). Référence refaite en mpmath (script 2 min 30) : 79/81 tests verts ; restent T(10⁴) et T(10⁶), quantile lower p = 10⁻³⁰⁰ (écart 7 × 10⁻⁹ et 3 × 10⁻⁸).
+- **Prochaine action** : commiter tout le worktree (fichiers listés par `git status`) ; puis rendre fiable la référence de Student à grand ν dans les queues extrêmes : `mp.quad` y varie de 5 × 10⁻⁵ selon le découpage (vérifié : t = 37,0598209 donne 9,99953 ou 9,99999795 × 10⁻³⁰¹) ; essayer `quad` avec `error=True`, `maxdegree` plus haut et des points serrés près de la borne, ou retirer ces p du fichier en le disant ; puis revue `code-reviewer` (opus), PR, merge.
+- **En attente de David** : retirer le verrou git périmé du worktree (`index.lock`, 02:49, aucun processus).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath). Aucun code d'`extern/` repris. Chantier voisin : calculatrice K12b (`.loi`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
 
 ## Décisions de cadrage (David, 2026-12-06)
