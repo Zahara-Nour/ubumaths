@@ -2,7 +2,7 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la PR._
+_Mis à jour le 2026-12-06, avant la PR (doc : rien ne décrit l’écriture LaTeX des options)._
 
 - **État** : L151 corrigé sur la branche (options de la ligne de loi passées par `eventText`,
   comme la probabilité tapée seule) ; test `src/lib/atelier/__tests__/loi-option-champ.test.ts`
