@@ -429,6 +429,10 @@ const NORMAL_REGEX = /^([A-Z])\s*(?:~|suit)\s*N\s*\(\s*(.+?)\s*(?:;|,\s+)\s*(.+?
 const DENSITY_CDF_ONLY =
 	'seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν) ou χ²(ν))';
 
+/** `répartition:` (L1f) : les lois qui se dessinent */
+const CDF_LAWS_ONLY =
+	'seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν)) ou la loi d’une somme';
+
 /** `X ~ P(3)`, `X ~ Poisson(3)` (L1b) */
 const POISSON_REGEX = /^([A-Z])\s*(?:~|suit)\s*(?:P|Poisson)\s*\(\s*(.+?)\s*\)$/;
 
@@ -2797,27 +2801,12 @@ function checkDensity(
 		if (variance === null || variance.isNegative() || variance.equals(Fraction.ZERO)) {
 			return at(density.line, 'N(μ ; σ²) : σ² est un nombre strictement positif');
 		}
-		// F n'a pas de formule : Φ se lit à la calculatrice
-		if (options.cdf) {
-			return at(
-				optionLines.repartition ?? 0,
-				'répartition : la loi normale n’a pas de formule pour F(x)'
-			);
-		}
 		law = { family: 'normal', mu: density.mu, variance: density.variance };
 		support = { low: -Infinity, high: Infinity, text: 'dans ℝ' };
 	} else if (density.family === 'student' || density.family === 'chi-squared') {
 		const shown = density.family === 'student' ? 'T(ν) : ν' : 'χ²(ν) : ν';
 		const nu = positiveParameter(density.nu, shown);
 		if (typeof nu === 'string') return at(density.line, nu);
-		// F n'a pas de formule, comme pour la loi normale (son dessin : L1f)
-		if (options.cdf) {
-			const named = density.family === 'student' ? 'de Student' : 'du khi-deux';
-			return at(
-				optionLines.repartition ?? 0,
-				`répartition : la loi ${named} n’a pas de formule pour F(x)`
-			);
-		}
 		// ν minuscule : toute la masse du khi-deux est collée à 0 (quantile 99,9 % < 1, ou au-delà
 		// des flottants), la courbe n'apprend rien et son axe n'aurait plus de graduations
 		if (
@@ -4576,11 +4565,21 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		lawNamed?.family === 'normal' ||
 		lawNamed?.family === 'student' ||
 		lawNamed?.family === 'chi-squared';
-	for (const key of ['repartition', 'aire'] as const) {
-		if (errors.length === 0 && seenOptions.has(key) && !isDensity) {
-			const line = optionLines[key] ?? 0;
+	if (errors.length === 0 && seenOptions.has('aire') && !isDensity) {
+		const line = optionLines.aire ?? 0;
+		errors.push({ message: `Ligne ${line} : aire : ${DENSITY_CDF_ONLY}`, line });
+	}
+	// `répartition:` (L1f) : la formule de F pour U([a ; b]) et E(λ) ; son dessin, avec
+	// `diagramme: oui`, pour toute loi qui se dessine (nommée, ou loi d'une somme)
+	if (errors.length === 0 && seenOptions.has('repartition') && options.cdf) {
+		const line = optionLines.repartition ?? 0;
+		const drawable = lawBinomial !== null || lawNamed !== null || sumFinite !== null;
+		const formula = lawNamed?.family === 'uniform-density' || lawNamed?.family === 'exponential';
+		if (!drawable) {
+			errors.push({ message: `Ligne ${line} : répartition : ${CDF_LAWS_ONLY}`, line });
+		} else if (!formula && !options.binomialChart) {
 			errors.push({
-				message: `Ligne ${line} : ${OPTION_SPELLING[key] ?? key} : ${DENSITY_CDF_ONLY}`,
+				message: `Ligne ${line} : répartition : F se dessine à côté de la loi, avec diagramme: oui`,
 				line
 			});
 		}
@@ -4814,6 +4813,11 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		if (typeof approximation === 'string') {
 			errors.push({ message: `Ligne ${line} : approximation : ${approximation}`, line });
 		} else law = { ...law, approximation };
+	}
+
+	// `répartition: oui` et `diagramme: oui` (L1f) : F dessinée à côté de la loi
+	if (errors.length === 0 && law !== null && options.cdf && options.binomialChart) {
+		law = { ...law, cdfDrawn: true };
 	}
 
 	let toPlace: number[] | null = null;

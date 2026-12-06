@@ -247,6 +247,11 @@ export interface LawData {
 	approximation?: LawApproximation;
 	/** `S = X + Y` (L1e) : la somme d'où vient la loi, sinon absente */
 	sum?: LawSum;
+	/**
+	 * `répartition: oui` avec `diagramme: oui` (L1f) : la fonction de répartition
+	 * dessinée à côté de la loi ; absente sinon
+	 */
+	cdfDrawn?: boolean;
 }
 
 /**

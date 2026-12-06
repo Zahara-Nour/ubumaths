@@ -377,8 +377,9 @@ describe('lois à densité — erreurs situées', () => {
 		expect(errorOf(`${E}\ndiagramme: oui\naire: X ⩽ 2`)).toBe(
 			'Ligne 3 : aire : écrire P(X ⩽ 2), P(1 ⩽ X ⩽ 3) ou P(X > a | X > b)'
 		);
+		// L1f : l'escalier de F se dessine, avec `diagramme: oui`
 		expect(errorOf('X ~ G(0,2)\nrépartition: oui')).toBe(
-			'Ligne 2 : répartition : seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν) ou χ²(ν))'
+			'Ligne 2 : répartition : F se dessine à côté de la loi, avec diagramme: oui'
 		);
 	});
 });

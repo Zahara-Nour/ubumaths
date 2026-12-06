@@ -1288,6 +1288,25 @@ Danse = 7            ```                                     ```
   Y supposées indépendantes) », « E(S) = E(X) + E(Y) = 7 »). Une loi infinie hors famille : refus
   avec E(S) et V(S). Refus : `X + X` (« ce n'est pas la somme de deux tirages »), `X − Y`, `2X + 1`,
   `X × Y` (`combinationRefusal`) — `src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts`.
+- ` ```loi ` avec la **fonction de répartition dessinée** (chantier lois-post-bac, PR L1f-a,
+  2026-12-06) : `répartition: oui` avec `diagramme: oui` → `LawData.cdfDrawn`, et la scène
+  `LawScene.cdfChart` (`CdfScene`, genre `repartition`) à côté du dessin de la loi : la courbe de F
+  d'une loi à densité, sur le cadre et les graduations de la densité (`cdfCurve` ; exacte pour
+  l'uniforme, par les queues pour N, T et χ²), ou l'escalier d'une loi discrète tiré des bâtons
+  dessinés (`steps`, une marge de l'écart le plus petit de chaque côté, point plein à gauche de
+  chaque palier, ouvert à droite). Toutes les lois qui se dessinent : nommées et loi d'une somme ;
+  sans bâtons (B(100 ; 0,3)), pas de F. Le premier quantile, quand il est dessiné, se lit aussi sur
+  F (`CdfScene.readings`, hauteur `QuantileDrawing.marks[].level`) : de p sur l'axe vertical à la
+  courbe puis jusqu'à a, en pointillés — loi à densité, toutes les formes (F(a) = 1 − p pour `⩾`,
+  (1 − p)/2 et (1 + p)/2 pour deux « ? ») ; loi discrète, `⩽` seulement (le saut en k franchit p).
+  L'écriture de a passe à gauche de a dans la moitié droite du cadre ; une valeur hors du cadre
+  (G(0,2), k = 14 au-delà des bâtons) n'est lue ni sur F ni sur les bâtons, la réponse reste écrite.
+  À l'écran : côte à côte (`.stat-cote-a-cote`, l'un sous l'autre quand la place manque) ; PDF :
+  deux petits dessins dans une grille (`sideBySide`, taille `petite`). Sans `diagramme: oui`, U et E
+  gardent leur seule ligne « F(x) = … » ; les autres lois refusent (« F se dessine à côté de la
+  loi, avec diagramme: oui ») ; une loi donnée par un tableau refuse `répartition:` (pas de dessin) —
+  `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts`,
+  `src/lib/components/markdown/nodes/__tests__/StatChart-repartition.svelte.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
