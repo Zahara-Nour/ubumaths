@@ -2,7 +2,8 @@
 	/**
 	 * La lecture graphique de l'image : des pointillés de `a` sur l'axe des
 	 * abscisses jusqu'à la courbe, puis jusqu'à `f(a)` sur l'axe des ordonnées,
-	 * avec les deux valeurs écrites au pied des traits.
+	 * et une seule étiquette collée au point, `f(2) = 4` (David, 2026-12-06 : deux
+	 * boîtes posées sur les axes, loin du point, gênaient la lecture).
 	 *
 	 * Deux sources (lot 3 bis de `docs/archive/wip/atelier-refonte-interface-phase0.md`) :
 	 * les calculs `f(a)` de la console (`reading.at`) et le point glissant de
@@ -21,7 +22,6 @@
 		readingNumber,
 		type ReadingPoint
 	} from '#lib/grapheur/image-reading.ts';
-	import { labelBoxRect, labelRectsOverlap } from '#lib/grapheur/label-box.ts';
 	import GraphLabel from './GraphLabel.svelte';
 
 	let {
@@ -43,6 +43,7 @@
 	const drawn = $derived.by(() =>
 		grapheurStore.visibleFunctions.filter(isExplicitFunction).flatMap((func) => {
 			if (func.reading === undefined) return [];
+			const name = func.reading.name;
 			const bindings = grapheurStore.parameterBindings;
 			const fromConsole = func.reading.at
 				.map((at) => readingAt(func, at, bindings))
@@ -53,60 +54,22 @@
 			return [
 				...fromConsole,
 				...(slider === null ? [] : [{ point: slider, source: 'curseur' as const }])
-			].map((entry) => {
-				const geometry = readingGeometry(entry.point, transformer, width, height);
-				const atText = written(entry.point.at);
-				const valueText = written(entry.point.y);
-				const canvas = { width, height };
-				// E28 : f(x) proche de 0, l'étiquette de f(x) (sur l'axe des ordonnées)
-				// recouvre celle de x (au-dessus de l'axe des abscisses) : x passe dessous ;
-				// si dessous la recouvre aussi (axe près du bas du cadre, essais de David,
-				// 2026-12-06), x passe à gauche de son point
-				const valueRect = labelBoxRect(
-					geometry.horizontal.x2,
-					geometry.horizontal.y2,
-					{ text: valueText, latex: null },
-					canvas
-				);
-				const atRect = (below: boolean, left: boolean) =>
-					labelBoxRect(
-						geometry.vertical.x1,
-						geometry.vertical.y1,
-						{ text: atText, latex: null },
-						canvas,
-						below,
-						left
-					);
-				const placements = [
-					{ below: false, left: false },
-					{ below: true, left: false },
-					{ below: false, left: true },
-					{ below: true, left: true }
-				];
-				const placement =
-					placements.find(
-						({ below, left }) => !labelRectsOverlap(atRect(below, left), valueRect)
-					) ?? placements[0];
-				const atBelow = placement.below;
-				const atLeft = placement.left;
-				return {
-					...entry,
-					key: `${func.id}-${entry.source}-${entry.point.at}`,
-					color: curveColorValue(func.color),
-					geometry,
-					atText,
-					valueText,
-					atBelow,
-					atLeft
-				};
-			});
+			].map((entry) => ({
+				...entry,
+				key: `${func.id}-${entry.source}-${entry.point.at}`,
+				color: curveColorValue(func.color),
+				geometry: readingGeometry(entry.point, transformer, width, height),
+				label: labelOf(name, entry.point)
+			}));
 		})
 	);
 
-	/** `≈ 1,41` ou `2,25` : comme la console. */
-	function written(value: number): string {
-		const number = readingNumber(value);
-		return number.approx ? `≈ ${number.text}` : number.text;
+	/** `f(2) = 4`, `f(1,41) ≈ 1,99` : le nom, l'abscisse, l'image, d'un seul tenant. */
+	function labelOf(name: string, point: ReadingPoint): string {
+		const at = readingNumber(point.at);
+		const value = readingNumber(point.y);
+		const relation = at.approx || value.approx ? '≈' : '=';
+		return `${name}(${at.text}) ${relation} ${value.text}`;
 	}
 </script>
 
@@ -144,19 +107,9 @@
 				stroke-width="1.5"
 			/>
 			<GraphLabel
-				x={vertical.x1}
-				y={vertical.y1}
-				content={{ text: reading.atText, latex: null }}
-				accent={reading.color}
-				below={reading.atBelow}
-				left={reading.atLeft}
-				canvasWidth={width}
-				canvasHeight={height}
-			/>
-			<GraphLabel
-				x={horizontal.x2}
-				y={horizontal.y2}
-				content={{ text: reading.valueText, latex: null }}
+				x={point.x}
+				y={point.y}
+				content={{ text: reading.label, latex: null }}
 				accent={reading.color}
 				canvasWidth={width}
 				canvasHeight={height}

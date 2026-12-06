@@ -69,7 +69,7 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 | `src/lib/grapheur/sequence.ts`                                                             | Suites explicites et récurrentes (`parseSequence`, `computeSequenceTerms`, `computeCobwebPath`)                                                                                                              |
 | `src/lib/grapheur/exact.ts`                                                                | Valeur exacte d'un terme de suite (`exactTermValue`), ou `null`                                                                                                                                              |
 | `src/lib/grapheur/pinned-labels.ts`                                                        | Étiquettes figées par un clic (`cyclePinnedLabels`) — non persistées                                                                                                                                         |
-| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`)                                                                                                                                             |
+| `src/lib/grapheur/format.ts`                                                               | Forme décimale unique d'une valeur affichée (`formatGraphValue`), à la française : `0,375`, et `(1,5 ; 2,25)` pour un point                                                                                  |
 | `src/lib/grapheur/slider.ts`                                                               | Curseur piloté par entiers (`toSliderIndex`, `fromSliderIndex`, `SLIDER_STEPS`)                                                                                                                              |
 | `src/lib/grapheur/export.ts`                                                               | Export SVG / PNG (`prepareSvgForExport`, `exportSvg`, `exportPng`)                                                                                                                                           |
 | `src/lib/grapheur/gestes-fenetre.ts`                                                       | Zoom à deux doigts (`pinchViewport`) et touche « Ajuster » (`fitToCurves`), sans DOM                                                                                                                         |
@@ -99,7 +99,9 @@ couleur + style de trait ; la **fenêtre** (`Viewport`) est le rectangle `xMin�
 | `ColorPicker.svelte`, `LineWidthPicker.svelte`, `LineStylePicker.svelte`                                                | Réglages de trait, réutilisés par une carte de l'atelier (`CurveSettings`)                                                                                                                                                                                                                                                                                                                                                                                   |
 | `ViewportControls.svelte`, `ExportButton.svelte`, `CoordinatesDisplay.svelte`, `KeyboardHandler.svelte`                 | Zoom, vue de départ (icône maison), « Ajuster », export, « Agrandir le graphe » (⤢, seulement si l'appelant donne `onToggleExpanded`) ; ces icônes se replient derrière un bouton ‹ / › (dépliées par défaut, choix gardé en `localStorage`, clé `grapheur-outils-replies`, lu au montage), « Réduire » restant visible si le graphe est agrandi ; coordonnées, raccourcis clavier (`+ - flèches Échap g 0`), sauf touche déjà prise ou zone `data-own-keys` |
 
-`GraphSVG` a deux réglages pour qui l'embarque : `analysisMarks={false}` éteint les trois couches
+`GraphSVG` a quatre réglages pour qui l'embarque : `readingOnTouch` pose le point glissant au
+toucher d'une courbe seulement (la calculatrice ; voir « Lecture graphique de l'image ») ;
+`analysisMarks={false}` éteint les trois couches
 d'analyse (asymptotes, points remarquables, intersections : la calculatrice, K8, ne marque que
 ce que ses outils demandent) ; `overlay` est un snippet `(transformer, width, height)` dessiné
 par-dessus les courbes ; `xName` nomme l'axe horizontal (`n` pour le nuage des termes de Suites,
@@ -161,15 +163,19 @@ option allumée. `reading.at` porte les abscisses lues dans la console de l'atel
 restriction, elle n'est jamais sérialisée. Pour chaque abscisse, et pour le point glissant de la
 courbe, `ImageReadings` (au-dessus des courbes, sous les points remarquables) dessine en
 pointillés de la couleur de la courbe le trait de `(a ; 0)` au point puis du point à `(0 ; f(a))`
-— un axe hors de la fenêtre se lit sur le bord —, le point, et `a` / `f(a)` dans deux
-`GraphLabel` (exact s'il tient en deux décimales, sinon `≈` arrondi au centième ; à partir de
-10¹⁵, toujours `≈` en écriture scientifique, `1 × 10²¹`, les centièmes n'y étant plus sûrs). Rien hors de
-l'ensemble de définition ni hors de la restriction (`readingAt`). Quand f(a) est proche de 0, la
-boîte de `f(a)` recouvre celle de `a` : `a` passe **sous** l'axe (`GraphLabel` `below`,
-`labelBoxCenterYBelow`), si dessous ne la recouvre pas aussi ; sinon (axe des abscisses près du
-bas du cadre, où dessous ne tient pas) `a` passe **à gauche** de son point (`GraphLabel` `left`,
-`labelBoxSpan(…, toLeft)`), au-dessus puis dessous. Les deux boîtes se comparent par
-`labelBoxRect` / `labelRectsOverlap` (`label-box.ts`, E28 ; essais de la calculatrice, 2026-12-06).
+— un axe hors de la fenêtre se lit sur le bord —, le point, et **une seule étiquette collée au
+point**, `f(2) = 4` ou `f(1,41) ≈ 1,99` (`GraphLabel` ; chaque nombre exact s'il tient en deux
+décimales, sinon arrondi au centième, et `≈` dès que l'un l'est ; à partir de 10¹⁵, écriture
+scientifique, `1 × 10²¹`, les centièmes n'y étant plus sûrs). Rien hors de l'ensemble de
+définition ni hors de la restriction (`readingAt`). Avant le 2026-12-06 : deux boîtes, `a` sur
+l'axe des abscisses et `f(a)` sur celui des ordonnées, loin du point et qui se chevauchaient
+(E28) ; David : une seule, au point.
+
+**Le point glissant au toucher** (`GraphSVG` `readingOnTouch`, la calculatrice) : pas de point
+d'office ; un toucher (appui sans glisser) à moins de 24 px d'une courbe lue y pose son point,
+aimanté au demi (sauf si le demi sort de la restriction) et retire les autres ; un toucher
+ailleurs les retire tous ; une courbe cachée ou supprimée perd le sien. Sans le réglage (l'Atelier), le point est posé
+au milieu de la fenêtre.
 
 Le point glissant (`ReadingSliders`) est un `role="slider"` en **HTML, à côté du SVG** : le SVG est
 `aria-hidden` et enveloppé dans `role="img"`, dont les enfants ne sont pas atteignables. `GraphSVG`

@@ -49,7 +49,7 @@ describe('CurveHover — termes de suite', () => {
 		expect(math?.textContent).toContain('u');
 		// MathLive a rendu la fraction, et ce n'est pas la décimale.
 		expect(math?.querySelector('.ML__latex')).not.toBeNull();
-		expect(math?.textContent).not.toContain('0.375');
+		expect(math?.textContent).not.toContain('0,375');
 	});
 
 	it('nomme le rang survolé', async () => {

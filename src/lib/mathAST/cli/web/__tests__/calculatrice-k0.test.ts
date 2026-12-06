@@ -1,5 +1,5 @@
 /**
- * K0 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, phase 0
+ * K0 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, phase 0
  * validée le 2026-12-02) : ce que le registre rend de plus pour la calculatrice,
  * sans rien changer pour l'Atelier, `pnpm math` ni le corpus.
  *

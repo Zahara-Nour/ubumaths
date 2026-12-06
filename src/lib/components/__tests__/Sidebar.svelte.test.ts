@@ -39,6 +39,11 @@ describe('Sidebar (Outils libres)', () => {
 			await expect.element(page.getByText('Atelier', { exact: true })).toBeInTheDocument();
 		});
 
+		it('affiche Calculatrice pour un visiteur', async () => {
+			await render(Sidebar, { profile: null });
+			await expect.element(page.getByText('Calculatrice', { exact: true })).toBeInTheDocument();
+		});
+
 		// G1 (décision de David, 2026-10-04) : l'atelier est l'entrée unique —
 		// `/grapheur` reste une adresse valable, mais n'a plus d'entrée à lui
 		it('n’a plus d’entrée Grapheur', async () => {

@@ -15,7 +15,8 @@ import {
 	FlaskConical,
 	Zap,
 	Newspaper,
-	KeyRound
+	KeyRound,
+	SquareFunction
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
 
@@ -60,6 +61,8 @@ export const PUBLIC_NAV_ITEMS: NavItem[] = [
 	{ label: 'La Tortue', href: '/tortue', icon: Turtle },
 	// Programmes de calcul (chantier blockly) : publique, aucune donnée serveur
 	{ label: 'Programmes de calcul', href: '/programmes-de-calcul', icon: Blocks },
+	// La calculatrice (chantier calculatrice) : publique, rien n'y est enregistré côté serveur
+	{ label: 'Calculatrice', href: '/calculatrice', icon: SquareFunction },
 	{ label: 'Upsilon', href: '/upsilon', icon: Calculator },
 	// Sans `roles` : l'atelier, Automaths et le Shtam ne lisent aucune donnée serveur
 	// réservée, ils sont donc ouverts, y compris hors connexion.

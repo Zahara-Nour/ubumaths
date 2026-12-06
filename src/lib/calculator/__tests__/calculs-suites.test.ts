@@ -1,5 +1,5 @@
 /**
- * K10a du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « K10 —
+ * K10a du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « K10 —
  * phase 0 », validée par David le 2026-12-06) : les suites tapées dans Calculs
  * (Q-K10-2 (a)), au lycée, quand l'application Suites est là. Les lignes sont
  * écrites comme les rend le champ MathLive (LaTeX).

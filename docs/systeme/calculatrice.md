@@ -2,15 +2,16 @@
 couvre:
   - 'src/lib/calculator/**'
   - 'src/lib/components/calculator/**'
-  - 'src/routes/(public)/nouvelle-calculatrice/**'
+  - 'src/routes/(public)/calculatrice/**'
 ---
 
 # La calculatrice
 
-> En construction (chantier [`calculatrice`](../wip/calculatrice-progress.md), décisions et phase 0
-> dans son journal). Écrite à K1 (2026-12-02) ; complétée à chaque PR, versée en entier à la fin.
+> Chantier [`calculatrice`](../archive/wip/calculatrice-progress.md) clos le 2026-12-06 (#3733) ;
+> décisions (Q1…Q9) et phase 0 dans son journal archivé.
 > À ne pas confondre avec les **guides calculatrices** ([guides-calculatrices.md](guides-calculatrices.md))
-> ni avec la page NumWorks `(protected)/calculatrice`.
+> ni avec le simulateur Upsilon (`/upsilon`). L'ancienne page NumWorks `(protected)/calculatrice` est
+> retirée : la calculatrice a pris son adresse à l'ouverture (Q9).
 
 ## À quoi ça sert
 
@@ -20,8 +21,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
 
 ## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a, seuil et somme en K10b)
 
-- **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
-  prod jusqu'à ce que David l'ouvre.
+- **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`) : ouverte par David
+  après essai (Q2 ; adresse provisoire `/nouvelle-calculatrice` pendant la construction).
+  Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
   (K10a), toutes le sont.
@@ -195,9 +197,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   au moins une, sans doublon. À la lecture, `readCalculatorOption` est indulgente : application
   inconnue ou retirée ignorée, valeur fausse → pas de calculatrice, la question s'affiche.
   L'élève ne voit que les applications construites (`questionApps`) ; aucune → pas de bouton.
-- **Masquée en production** (case du prof et bouton de l'élève) : `CALCULATOR_IN_QUESTIONS_OPEN`
-  (`question-open.ts`, `dev`), à part de `question.ts` que lisent des scripts hors SvelteKit. Un
-  modèle qui a déjà le réglage montre la case même en prod, pour ne pas le perdre en silence.
+- **Ouverte** (case du prof et bouton de l'élève) depuis l'ouverture du chantier ; le masque de
+  la construction (`CALCULATOR_IN_QUESTIONS_OPEN`, `question-open.ts`) est retiré.
 - **Où le bouton apparaît** : prop `showCalculator` de `FlashCard` et `QuestionCard`, passée par
   les formes où l'élève répond — Flash-cards, Saisie, révision (SRS), évaluation
   (`TestInteractive` ; l'évaluation notée ne reçoit que la question publique : `toPublicQuestion`
@@ -282,7 +283,9 @@ lycée de la calculatrice : refusées (décision 13).
   ouvre la case `g(x) = ▢` (première lettre libre de f, g, h, k, m, p…), « Modifier » la même case
   pour f. La ligne `g(x) = …` passe par `runCalculsLine` : mêmes refus, même « Remplacer f ? ».
 - **Courbe** : `GraphSVG` avec `analysisMarks={false}` (aucune marque d'office, Q-K8-4 et K8-L3) ;
-  la fonction choisie porte le point glissant de l'Atelier (`reading`), qui lit l'image (K8-N2) ;
+  la fonction choisie porte le point glissant de l'Atelier (`reading`), qui lit l'image (K8-N2),
+  posé seulement quand on touche la courbe et retiré quand on touche ailleurs (`readingOnTouch`),
+  avec une seule étiquette au point, `f(−6) = 33` (David, 2026-12-06) ;
   « Ajuster » au premier tracé ; boutons ± / maison / Ajuster, RAD / DEG au lycée.
 - **« Sur la courbe »** (lycée) : zéros, minimum / maximum, antécédents de k, intersection,
   nombre dérivé et tangente, intégrale, sur la fonction choisie. Les cases (k ; a ; a puis b) se

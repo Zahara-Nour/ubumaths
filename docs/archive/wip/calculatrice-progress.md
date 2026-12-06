@@ -1,22 +1,21 @@
 # Calculatrice de Chiphre — journal de chantier
 
 > Session `calc`, ouverte le 2026-12-01. Pas de worktree : rien n'est codé, le code viendra après
-> l'étape D du chantier [`registre-reference`](../archive/wip/registre-reference-progress.md).
+> l'étape D du chantier [`registre-reference`](registre-reference-progress.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, essais de David avant l'ouverture (branche `fix/calculatrice-essais`)._
+_Mis à jour le 2026-12-06 : chantier CLOS après #3733 (versement)._
 
-- **État** : K1 à K12 mergées. Essais de David et de Claude avant l'ouverture : 7 défauts corrigés
-  sur `fix/calculatrice-essais` (§ « Essais avant l'ouverture »), PR à ouvrir puis merger.
-- **Prochaine action** : après le merge, la PR d'ouverture (Q2, Q9) : `/calculatrice` devient la
-  nôtre, page NumWorks retirée, `CALCULATOR_IN_QUESTIONS_OPEN` ouvert, `sitemap-pages.ts` ; puis
-  doc système versée et journal archivé.
-- **En attente de David** : son « oui » pour ouvrir en prod, après essai (Q2) ; il essaie.
-- **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
-  une récurrente ; test de composant K7-N3 parfois rouge (instable).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-ouverture` · `fix/calculatrice-essais`,
-  serveur de dev sur 5176 (lien du tailnet `:8444`).
+- **État** : clos. Calculatrice publique sur `/calculatrice` (#3731), lien dans la barre de gauche
+  et bulle de survol en français (#3733) ; en ligne au prochain `deploy:prod` (David seul).
+- **Durable** : [docs/systeme/calculatrice.md](../../systeme/calculatrice.md) et
+  [grapheur.md](../../systeme/grapheur.md) ; ce journal garde les décisions (Q1…Q9) et l'historique.
+- **Non fait, à proposer à David** : bulle de survol dans le nuage de Suites (points en
+  surimpression, la bulle ne les voit pas) ; losange de lecture qui reste sur l'axe à x = −6 après
+  « Remplacer f ».
+- **Restes à ranger par David** : dossier `../ubumaths-wt-calculatrice-ouverture` (reste
+  `.svelte-kit`) ; une sauvegarde `lint-staged automatic backup` dans `git stash`.
 
 ---
 
@@ -41,10 +40,10 @@ l'Atelier, pour des maths bien écrites.
 
 - **D1 de `registre-reference`** : le registre des commandes donne la réponse brute, la même pour
   l'Atelier, `pnpm math` et la calculatrice ; l'outil l'habille, ne la remplace jamais.
-- **[ADR 0048](../adr/0048-calcul-memoire-outils-trois-etages.md)** : la calculatrice a SA mémoire
+- **[ADR 0048](../../adr/0048-calcul-memoire-outils-trois-etages.md)** : la calculatrice a SA mémoire
   des objets (même code que l'Atelier, son propre contenu) ; elle n'ajoute que touches et écran.
   Elle prête à sa mémoire un tableau que son écran suit.
-- **[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)** : la mémoire connaît
+- **[ADR 0049](../../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)** : la mémoire connaît
   six genres ; la calculatrice dit lesquels elle accepte (elle peut refuser `A = (1 ; 2)`).
 - **Q4 de `registre-reference`** : les commandes de noms (définir, effacer) restent au registre,
   pour la calculatrice. La virgule se pose à l'affichage.
@@ -139,7 +138,7 @@ l'Atelier, pour des maths bien écrites.
     commencer). Un seul écran « Résumé ». **Collège** : effectif total, moyenne (pondérée avec
     effectifs), médiane, étendue, min, max, fréquences en %, effectifs cumulés (3e). **Lycée** : en
     plus Q1, Q3, écart interquartile, écart-type. **Quartiles du programme de 2de**, comme partout
-    dans Chiphre ([statistiques.md](../systeme/statistiques.md)), jamais ceux des calculatrices du
+    dans Chiphre ([statistiques.md](../../systeme/statistiques.md)), jamais ceux des calculatrices du
     commerce. Graphiques : diagramme en bâtons (collège), plus boîte à moustaches (lycée) ; écartés
     pour commencer : diagramme circulaire, histogramme. **Deux variables (lycée)** : colonnes x, y →
     nuage, point moyen, droite d'ajustement tracée, coefficient r (Tle complémentaires), calcul de y
@@ -833,8 +832,8 @@ avec K7 / K10.
 4. ~~Ce que le prof règle dans un modèle~~ → décision 10.
 5. ~~Liste explicite des fonctionnalités~~ → décisions 11, 13 et 15 à 20. Ancien texte :
    **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
-   niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
-   [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
+   niveau, [guides-calculatrices-taches.md](../../wip/guides-calculatrices-taches.md) et
+   [guides-calculatrices-progress.md](../../wip/guides-calculatrices-progress.md) § Liste des tâches) ;
    graphique au collège ou non.
 6. ~~La saisie~~ → décision 21 (reste la liste des commandes en mots). Ancien texte :
    **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
@@ -864,11 +863,11 @@ Questions laissées par `registre-reference` « pour la calculatrice » :
 ## Ce qu'on reprend des essais passés
 
 **L'ancienne `/calc`** (retirée le 2026-10-25, chantier
-[`retrait-calc`](../archive/wip/retrait-calc-progress.md) ; code complet dans `518139d664^`) :
+[`retrait-calc`](retrait-calc-progress.md) ; code complet dans `518139d664^`) :
 un seul champ, calcul ou commande ; sous chaque réponse « Tracer », « Étapes », « Copier » ; clavier
 en deux temps (rangée scientifique sin, cos, ln, √, π…, puis « Plus ») ; ↑ ↓ pour rappeler.
 
-**La console de l'Atelier** ([atelier.md](../systeme/atelier.md) § La console déroulante,
+**La console de l'Atelier** ([atelier.md](../../systeme/atelier.md) § La console déroulante,
 § Réglages et écriture mathématique) : écriture mathématique MathLive ; le premier mot décide
 (« résoudre … » sans point) ; modèles à trous (« intégrer ▢ de ▢ à ▢ ») ; complétion dès les
 premières lettres ; refus qui expliquent (« écris ln(x) avec des parenthèses ») ; clavier virtuel à
@@ -1246,7 +1245,7 @@ Conséquences :
 
 ### Message de `registre-reference` : C10, une seule réponse par question (2026-12-03)
 
-- David a validé (« je valide ») la phase 0 qui complète l'[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)
+- David a validé (« je valide ») la phase 0 qui complète l'[ADR 0049](../../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)
   (§ « Complément du 2026-12-03 ») : **une seule réponse par question**, calculée au registre.
   La vue Graphe lui demande zéros, extremums, antécédents de k, intersections, nombre dérivé,
   intégrale et asymptotes ; il répond en **points rangés** (abscisse, ordonnée, exacte quand
@@ -2589,3 +2588,46 @@ exposant tapé au clavier garde la suite (`e^x>2` → `e^{x>2}`, comportement de
   `prix = 5` → « faux » : une comparaison qui juge un mot inconnu est refusée aussi.
 - Laissés (mineurs) : un produit de quatre lettres distinctes (`abcd`) est refusé comme un mot,
   sans cas réel ; `×\frac{1}{2}` en tête cite « Ans × … » sans le nombre.
+
+### Ouverture (2026-12-06, branche `feat/calculatrice-ouverture-prod`)
+
+- `(public)/nouvelle-calculatrice` → `(public)/calculatrice`, sans le `+page.server.ts` qui
+  rendait 404 hors développement ; `SeoHead` (titre, description), plus de `noindex`.
+- `(protected)/calculatrice` (simulateur NumWorks en cadre) retirée (Q9) ; Upsilon reste sur
+  `/upsilon` ; `static/numworks-simulator.html` laissé.
+- `CALCULATOR_IN_QUESTIONS_OPEN` (`question-open.ts`) retiré : case du prof et bouton de l'élève
+  toujours là.
+- `sitemap-pages.ts` : `/calculatrice` listée, l'exclusion de `/nouvelle-calculatrice` retirée.
+- Vu : `/calculatrice` 200 avec son titre, `/nouvelle-calculatrice` 404, `sitemap.xml` la cite.
+- **Pas de merge avant le « oui » de David** (Q2).
+
+### Point glissant (2026-12-06, même branche, David : « je valide »)
+
+Question de David sur la démo : « quel est ce point qui apparaît ? Ses étiquettes sont gênantes ».
+C'était le point glissant de lecture d'image, posé d'office (écart avec K8-N2 : « toucher la courbe
+pose le point glissant ») ; ses deux boîtes de 105 px, sur les axes, loin du point.
+
+- **Décidé** : (1) calculatrice : le point n'apparaît qu'au toucher de la courbe, toucher ailleurs
+  le retire (`GraphSVG` `readingOnTouch`) ; l'Atelier le garde d'office. (2) **Partout** (Atelier
+  compris) : une seule étiquette collée au point, `f(−6) = 33`, `f(1,41) ≈ 1,99`.
+- Fait : `ImageReadings` (une étiquette), `GraphSVG` (`touchReading`, 24 px), le placement des deux
+  boîtes retiré (`label-box.ts`, `GraphLabel` `below`) avec ses tests E28. Vu à l'écran : rien
+  d'office, toucher en x = −6 → `f(−6) = 33` au point, toucher ailleurs → plus rien.
+- **Vu, à proposer à David** : la bulle de survol à la souris (`CurveHover`, `formatGraphValue`)
+  écrit `(−6.01, 33.12)` : points décimaux et virgule séparatrice à l'anglaise, aussi dans
+  l'Atelier.
+- Revue `code-reviewer` (Sonnet), aucun bloquant ; corrigé : courbe cachée qui retrouvait son
+  point, toucher d'une 2e courbe qui gardait le 1er point, demi hors restriction, test vague,
+  doc des réglages de `GraphSVG`.
+
+## Lien et bulle (2026-12-06)
+
+- David : « oui aux 3 » → #3731 mergée ; lien « Calculatrice » (icône `SquareFunction`, Upsilon
+  garde `Calculator`) avant Upsilon dans `public-nav-items.ts`, donc barre et tiroir ;
+  `formatGraphValue` à la virgule, point `(x ; y)`, décimale LaTeX `{,}` (`latexDecimal`).
+- Vu dans Chrome (tailnet) : lien actif sur `/calculatrice` ; Fonctions : `(−6,08 ; 33,96)`,
+  `Min : (0 ; −3)`, `Racine : x = √3`, `Racine : x = 0,3473` (x³−3x+1), `Max : (−1 ; 3)` ; point
+  au toucher `f(−6) = 33` intact ; Atelier : `u₃ = 9/2` au survol, `u₃ = 4,5` figé.
+- Non vu : tiroir du téléphone (fenêtre non réductible) ; il lit la même liste.
+- Remarqué, hors PR : le nuage de Suites n'a pas de bulle (points en surimpression, pas des
+  suites du grapheur) ; après « Remplacer f », le diamant de lecture reste sur l'axe à x = −6.
