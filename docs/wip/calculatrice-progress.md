@@ -9,8 +9,8 @@ _Mis à jour le 2026-12-06, phase 0 de K9 écrite._
 
 - **État** : K9 (Résoudre) choisie par David (« je te laisse choisir »). Phase 0 écrite :
   § « K9 — phase 0 », sonde de 60 lignes dans la vraie ligne de Calculs (test jetable supprimé).
-- **Prochaine action** : attendre la validation de la phase 0 (Q-K9-1 à 6), puis tests rouges.
-- **En attente de David** : Q-K9-1 à Q-K9-6 (degrés tranchés : refus en DEG, K9-N3).
+- **Prochaine action** : K9a validée → tests rouges, puis écriture (registre puis calculatrice).
+- **En attente de David** : rien (phase 0 validée le 2026-12-06).
 - **Pièges en cours** : aucun solveur de systèmes dans mathAST ; en DEG, `résoudre cos(x) = 1/2`
   répond en radians (seule la voie par f est juste). Écarts V218, L149, L150, L151 au registre.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
@@ -2171,7 +2171,12 @@ x − y = 1`, `\begin{cases}`, « et » → « Je n'ai pas su lire cette express
   toucher une ligne propose « copier » (dans une question) et « reprendre » ; (b) une seule
   résolution à la fois.
 
-**Comportements proposés (K9a, avec les recos)** :
+**Validé par David (2026-12-06)** : « ok pour a » (degrés : refus en DEG, K9-N3) puis « je valide
+les autres recos » → Q-K9-1 (a) K9a / K9b, Q-K9-2 (a) [−10 ; 10] dit, Q-K9-3 (a) deux cases
+bornes comprises, Q-K9-4 (a) approchée des équations seules, Q-K9-5 le bloc proposé, Q-K9-6 (a)
+comme Calculs. Comportements ci-dessous validés.
+
+**Comportements (K9a)** :
 
 - **K9-N1** Lycée seulement (décision 11). Tuile « Résoudre » ; case « Équation ou inéquation »
   (champ de Calculs, son clavier), cases « de » / « à » facultatives, ↵ résout. Réponse du
