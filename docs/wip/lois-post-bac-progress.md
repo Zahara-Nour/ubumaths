@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité) ; plafond validé._
+_Mis à jour le 2026-12-06, PR du plafond (fix/lois-post-bac-plafond) ouverte._
 
-- **État** : L1a à L1e mergées, puis #3725 : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi dans l'Atelier.
-- **Prochaine action** : petite PR `ubumaths-wt-lois-post-bac-plafond` — dans `lawValueLine` (conduite/line.ts), ranger le flottant entier au lieu de la fraction quand elle dépasse ~15 chiffres (numérateur ou dénominateur) ; test rouge d'abord (B(100 ; 0,3), `A = P(X <= 30)`), note inchangée. Puis L1f — densité et répartition côte à côte, curseur, quantile lu sur F.
-- **En attente de David** : rien. **Tranché par David (2026-12-06, « je suis tes recos »)** : plafond ~15 chiffres pour la fraction rangée, flottant entier au-delà.
+- **État** : L1a à L1e mergées, #3725 (`A = P(X ⩽ 3)` range la valeur sans arrondi), puis la PR du plafond : une fraction de plus de 15 chiffres (numérateur ou dénominateur) se range en flottant entier, avec la note (B(100 ; 0,3), `A = P(X <= 30)`).
+- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § « Découpage du lot 1 »).
+- **En attente de David** : rien.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : aucun après le merge de la PR du plafond.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -288,3 +288,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : phase 0 du lot 1 écrite (lois de Poisson, Student, khi-deux, quantiles, précision, approximations, somme, représentations D6) ; questions Q-L1-1 à Q-L1-7 posées à David.
 - 2026-12-06 : phase 0 du lot 1 validée par David (« je suis tes recos ») ; lot 1 découpé en 8 PR (L1a à L1h).
 - 2026-12-06 : L1a. Référence mpmath : `mp.quad` juge sa convergence en erreur ABSOLUE, faux à 10⁻⁸ sur un intégrande de 10⁻³⁰⁰ → normaliser par f(a). Revue opus : 3 erreurs numériques corrigées (débordement de x/m dans la déviance, quantile sous-dépassé rendu faux sans signal, quantile `lower` près de 1 qui perdait 7 chiffres), ressemblance des fractions continues avec jStat (forme Numerical Recipes) supprimée par une réécriture depuis DLMF 8.9.2 et 8.17.22 avec un Lentz générique. Laissés : χ² à ν < 10⁻³ (queue haute à 10⁻⁹, écrit dans la doc), `logGamma` près de 1 et 2 (sans effet), coût d'arrêt près de u = 0.
+- 2026-12-06 : PR du plafond — `lawValueLine` range le flottant entier quand la fraction exacte passe 15 chiffres (`STORED_FRACTION_DIGITS`, `tooLongFraction`) ; la note « ≈ …, rangée sans arrondi » est écrite aussi pour une valeur exacte ainsi plafonnée.

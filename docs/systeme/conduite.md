@@ -63,8 +63,8 @@ montrée par la carte d'une mesure).
   une ligne sans variable aléatoire reste une définition. Avant elle, `lawValueLine` (2026-12-06,
   après #3724) range une question sur une loi retenue : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)`,
   `B = 1 − P(X ⩽ 2)` — chaque question calculée comme tapée seule (session `quiet`,
-  `fullPrecision`), remplacée par sa valeur sans arrondi (la `fraction` de la grandeur, sinon le
-  flottant entier, `storedFloat` pour « 10⁻³⁰⁵ »), puis la ligne réécrite relue comme une
+  `fullPrecision`), remplacée par sa valeur sans arrondi (la `fraction` de la grandeur si numérateur et
+  dénominateur tiennent en 15 chiffres, sinon le flottant entier — B(100 ; 0,3) —, `storedFloat` pour « 10⁻³⁰⁵ »), puis la ligne réécrite relue comme une
   définition ; la note dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841, rangée sans arrondi »). Une
   fonction `P`, `E` ou `V` de l'élève reste la sienne ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit

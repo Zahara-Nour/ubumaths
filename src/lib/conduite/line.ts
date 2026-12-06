@@ -1020,13 +1020,24 @@ function storedFloat(value: number): string {
 	return `(${mantissa}\\times10^{${Number(exponent)}})`;
 }
 
+/** Chiffres au plus du numérateur ou du dénominateur d'une fraction rangée (David, 2026-12-06) */
+const STORED_FRACTION_DIGITS = 15;
+
+/** `406006699/625000000` se range ; une fraction de 100 chiffres, non */
+function tooLongFraction(fraction: string): boolean {
+	return fraction
+		.replace(/^-/, '')
+		.split('/')
+		.some((part) => part.length > STORED_FRACTION_DIGITS);
+}
+
 /**
  * `A = P(X ⩽ 3)`, `M = E(X)`, `B = 1 − P(X ⩽ 2)` (validé par David le 2026-12-06,
  * après #3724) : chaque question sur une loi retenue est calculée comme tapée seule,
  * puis remplacée par sa valeur sans arrondi — la fraction d'une loi exacte, le
- * flottant entier sinon ; la ligne réécrite se range comme une définition. La note
- * dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841, rangée sans arrondi »). Une fonction
- * `E` ou `P` de l'élève reste la sienne. null : aucune question sur une loi.
+ * flottant entier sinon ou quand elle passe 15 chiffres ; la ligne réécrite se
+ * range comme une définition. La note dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841,
+ * rangée sans arrondi »). Une fonction `E` ou `P` de l'élève reste la sienne. null : aucune question sur une loi.
  */
 function lawValueLine(
 	session: LineSession,
@@ -1087,10 +1098,16 @@ function lawValueLine(
 		if (quantity === undefined) {
 			return { refusal: `${call} : cette valeur ne se range pas encore dans une lettre` };
 		}
-		const value = quantity.fraction ?? (quantity.exact ? null : storedFloat(quantity.value));
+		// Une fraction trop longue (B(100 ; 0,3) : ~100 chiffres) se range en flottant entier
+		const fraction =
+			quantity.fraction !== undefined && !tooLongFraction(quantity.fraction)
+				? quantity.fraction
+				: undefined;
+		const capped = quantity.fraction !== undefined && fraction === undefined;
+		const value = fraction ?? (quantity.exact && !capped ? null : storedFloat(quantity.value));
 		const text = value ?? quantity.text.replace(',', '.');
 		const note = `${quantity.label} ≈ ${quantity.text}, rangée sans arrondi`;
-		if (!quantity.exact && !notes.includes(note)) notes.push(note);
+		if ((!quantity.exact || capped) && !notes.includes(note)) notes.push(note);
 		right = right.replace(call, right.trim() === call ? text : `(${text})`);
 	}
 	return {
