@@ -1,20 +1,16 @@
 ---
 title: Lot d'écarts mathast-solveur-2
 date: 2026-12-06
-status: PR ouverte
+status: clos — #3723 mergée
 ---
 
 # Lot `mathast-solveur-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR ouverte._
+_Mis à jour le 2026-12-06, après #3723._
 
-- **État** : V223 corrigé (phase 0 validée par David), revu (Opus : 1 finding corrigé, fausse racine près d'un trou isolé), PR ouverte sur `fix/ecarts-mathast-solveur-2`.
-- **Prochaine action** : CI verte → merge ; puis sur `main` : V223 barré au registre, `fait (#PR)` dans `ecarts-lots.md`, journal archivé.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-2` · `fix/ecarts-mathast-solveur-2`.
+- **État** : lot clos, V223 barré au registre. · **Prochaine action** : aucune. · **En attente de David** : rien. · **Pièges** : aucun. · **Worktree / branche** : retirés.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
