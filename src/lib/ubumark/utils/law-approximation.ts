@@ -183,7 +183,12 @@ export function parseApproximation(
 	drawn: boolean
 ): LawApproximation | string {
 	const source = sourceOfLaw(law);
-	if (source === null) return 'pas encore pour une loi donnée par un tableau';
+	if (source === null) {
+		// La loi d'une somme calculée (L1e) : l'élève n'a écrit aucun tableau
+		return law.sum === undefined
+			? 'pas encore pour une loi donnée par un tableau'
+			: `pas encore pour la loi de ${law.variable} = ${law.sum.left} + ${law.sum.right} : seules les sommes binomiales, de Poisson, normales ou du khi-deux s’approchent`;
+	}
 	const text = written.trim();
 	const decimal = writtenDecimal(law);
 	const variable = law.variable;

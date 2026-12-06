@@ -1009,8 +1009,27 @@ function lawSumLine(session: LineSession, input: string): CalcResult | null {
 	const definition = /^([A-Z])\s*=\s*(.+)$/.exec(written);
 	if (definition === null) return null;
 	const { atelier } = session;
+	// `A = P(X ⩽ 3)`, `M = E(X)` : sans ce refus, A retiendrait « P(X<=3) » non
+	// calculé (revue de L1e) ; tapé seul, le calcul se fait
+	const call = /\b[PEV]\(([^)]*)\)/.exec(definition[2]);
+	const calledLaw = (call?.[1].match(/[A-Z]/g) ?? []).some((l) => atelier.lawOf(l) !== undefined);
+	if (call !== null && calledLaw) {
+		return {
+			kind: 'refus',
+			message: `${written} : une probabilité, une espérance ou une variance ne se range pas encore dans une lettre ; tape ${call[0]} seul`
+		};
+	}
 	const letters = definition[2].replace(/\\[a-zA-Z]+/g, '').match(/[A-Z]/g) ?? [];
 	if (!letters.some((letter) => atelier.lawOf(letter) !== undefined)) return null;
+	// `C = B + X`, B une valeur : dire ce qu'est B plutôt que « B n'a pas de loi »
+	const other = letters.find((letter) => atelier.lawOf(letter) === undefined);
+	const otherObject = other === undefined ? undefined : atelier.get(other);
+	if (other !== undefined && otherObject !== undefined) {
+		return {
+			kind: 'refus',
+			message: `${written} : ${other} est déjà ${KIND_NAMES[otherObject.kind]}, pas une variable aléatoire ; seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y`
+		};
+	}
 	if (readSumLine(written) === null) {
 		return {
 			kind: 'refus',

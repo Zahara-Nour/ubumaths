@@ -3342,7 +3342,9 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
 	const values = law.values.map(lawFraction);
 	const probabilities = law.probabilities.map((p) => lawFraction(p ?? ''));
-	const small = shownAsFractions(probabilities);
+	// Seule la loi d'une somme calculée s'arrondit ; celle de l'auteur reste exacte
+	const summed = law.sum !== undefined && law.sum.family === null;
+	const small = !summed || shownAsFractions(probabilities);
 	const lines: string[] = [];
 	const lineValues: IndicatorValue[] = [];
 	for (const query of law.tableQueries ?? []) {

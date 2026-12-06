@@ -355,6 +355,33 @@ describe('somme S = X + Y (L1e)', () => {
 		);
 	});
 
+	// Revue de L1e, message 2 : P(…), E(…), V(…) ne sont pas des opérandes d'une somme ;
+	// sans refus, A retenait « P(X<=3) » non calculé
+	it('A = P(X ⩽ 3), M = E(X) : refus qui dit de taper le calcul seul', () => {
+		const notYet =
+			' : une probabilité, une espérance ou une variance ne se range pas encore dans une lettre ; tape';
+		expect(atelier('.uniforme X 1 6', 'A = P(X <= 3)').text).toBe(
+			`REFUS: A = P(X <= 3)${notYet} P(X <= 3) seul`
+		);
+		expect(atelier('.uniforme X 1 6', 'M = E(X)').text).toBe(`REFUS: M = E(X)${notYet} E(X) seul`);
+		expect(atelier('.uniforme X 1 6', 'D = V(X)').text).toBe(`REFUS: D = V(X)${notYet} V(X) seul`);
+	});
+
+	it('C = B + X, B une valeur : le refus dit que B n’est pas une variable aléatoire', () => {
+		expect(atelier('.uniforme X 1 6', 'B = 2', 'C = B + X').text).toBe(
+			'REFUS: C = B + X : B est déjà une valeur, pas une variable aléatoire ; seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y'
+		);
+	});
+
+	// Revue de L1e, message 4 : l'élève n'a écrit aucun tableau
+	it('.approcher sur une somme calculée : un refus propre à la somme', () => {
+		expect(
+			atelier('.uniforme X 1 6', '.uniforme Y 1 6', 'S = X + Y', '.approcher S par N').text
+		).toBe(
+			'REFUS: pas encore pour la loi de S = X + Y : seules les sommes binomiales, de Poisson, normales ou du khi-deux s’approchent'
+		);
+	});
+
 	it('sans variable aléatoire, une définition reste une définition', () => {
 		const made = session();
 		runInput(made, 'A = 3');
