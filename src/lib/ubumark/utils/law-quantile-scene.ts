@@ -232,7 +232,11 @@ function tableAdapter(law: LawData, locale: ContentLocale): DiscreteAdapter {
 		.map((written, i) => ({
 			written,
 			value: Fraction.parse(written) ?? Fraction.ZERO,
-			probability: Fraction.parse(law.probabilities[i] ?? '') ?? Fraction.ZERO
+			probability:
+				// La loi calculée d'une somme (L1e) : fractions sans plafond de chiffres
+				Fraction.parse(law.probabilities[i] ?? '') ??
+				Fraction.parseComputed(law.probabilities[i] ?? '') ??
+				Fraction.ZERO
 		}))
 		.sort((left, right) => (left.value.greaterThan(right.value) ? 1 : -1));
 	const cumulative = cumulativeRatios(rows.map((row) => row.probability));

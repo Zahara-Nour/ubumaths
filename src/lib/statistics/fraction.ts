@@ -105,6 +105,30 @@ export class Fraction {
 	}
 
 	/**
+	 * Une fraction CALCULÉE (`Fraction.toString`), sans plafond de chiffres :
+	 * la loi d'une somme (L1e) a des probabilités comme 7^10·5^5 / 10^15 ;
+	 * jamais pour une écriture d'auteur (`parse` la borne). Null sinon.
+	 */
+	static parseComputed(text: string): Fraction | null {
+		const match = /^(-?\d+)(?:\/(\d+))?$/.exec(text.trim());
+		if (match === null || match[2] === '0') return null;
+		return new Fraction(BigInt(match[1]), BigInt(match[2] ?? '1'));
+	}
+
+	/**
+	 * Σ num/den, termes NON réduits, sur le plus petit dénominateur commun, réduite
+	 * une seule fois : la loi d'une somme (L1e) a 1 000 probabilités de 3 000
+	 * chiffres, que des `add` successifs réduisaient chacun (une seconde, mesuré)
+	 */
+	static sum(terms: readonly { num: bigint; den: bigint }[]): Fraction {
+		let den = 1n;
+		for (const term of terms) den = (den / gcd(den, term.den)) * term.den;
+		let num = 0n;
+		for (const term of terms) num += term.num * (den / term.den);
+		return new Fraction(num, den);
+	}
+
+	/**
 	 * La fraction d'un décimal de la machine (`1/6` vaut 0,1666… dans une liste
 	 * de l'atelier), par fractions continues, dénominateur ≤ 10 000, à 10⁻⁹
 	 * près ; null si aucune ne convient (π).

@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3720 (L1d-bis)._
+_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité)._
 
-- **État** : L1a à L1d et L1d-bis mergées (mention sous un dessin d'approximation coupé ou absent).
-- **Prochaine action** : PR L1e — somme `S = X + Y` (découpage du lot 1, point 5) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
-- **En attente de David** : rien. À lui signaler : choix fait en L1d-bis, la mention vaut aussi pour le côté gauche coupé (B(100 ; 0,3) : « valeurs en deçà de 11… ; valeurs au-delà de 49… »).
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/rendu-fiche.ts` puis `compile-prod.mjs` + `pages-png.py` avec le venv `scripts/fiches/.venv` du dépôt principal ; `test:verifs` sur un port libre (`VERIFS_PORT`). Aucun dépôt d'`extern/` copié.
+- **État** : L1a à L1e mergées, puis #3725 : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi dans l'Atelier.
+- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § lot 1) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
+- **En attente de David** : fractions géantes rangées pour une binomiale (B(100 ; 0,3) : 100 chiffres sur 100) — ma reco : ranger le flottant entier au-delà de ~15 chiffres ; s'il valide, petite PR avant L1f.
+- **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
 - **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -198,6 +198,69 @@ Worktree `ubumaths-wt-lois-post-bac-l1d-bis`, branche `feat/lois-post-bac-l1d-bi
   1,56 × 10⁻⁶, 2,21 × 10⁻⁵).
 - Vérifié : 7 tests (« L1d-bis »), `test:verifs` ordi-chrome (G(0,2) par N, B(200 ; 0,3) par P,
   captures vues), fiche compilée par `compile-prod.mjs` et sa page relue.
+
+## PR L1e — somme S = X + Y (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1e`, branche `feat/lois-post-bac-l1e`.
+
+- **Tranché par David (2026-12-06, « je suis tes recos »)** : jusqu'à 1 000 valeurs (phase 0) ;
+  tableau affiché jusqu'à 12 valeurs, au-delà les bâtons seuls ; le bloc d'une fiche apprend
+  `S = X + Y` suivi des deux lois. Constat qui a amené la question : la loi donnée par un tableau est
+  plafonnée à 12 valeurs (`STAT_CHART_LIMITS.lawValues`) et ses nombres à 15 chiffres.
+- Calcul : `statistics/law-sum.ts` (toutes les paires sur dénominateurs communs) ;
+  `Fraction.sum` (une seule réduction) et `Fraction.parseComputed` (sans plafond, jamais pour une
+  saisie) ; `randomVariable` passe par `Fraction.sum` (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s).
+- Bloc : `ubumark/utils/law-sum.ts` (lecture, familles, moments des refus) ; parseur
+  `readLawSum` (les trois lignes vidées ; famille → `S ~ …` à la place ; loi finie posée comme un
+  tableau après la lecture) ; `LawData.sum` ; scène `withSum` (titre, « E(S) = E(X) + E(Y) = 7 »).
+- Atelier : `lawSum` (law-commands), `lawSumLine` (conduite/line.ts) ; la tête retenue est
+  `S = X + Y` puis les deux lois (un tableau sur une ligne `X = 1 ; 2 : 0,5 ; 0,5`).
+- Vérifié face à SciPy et aux fractions de Python : deux dés, B(10 ; 0,3) + B(5 ; 0,5)
+  (P(S = 0) = 282475249/320000000000, P(S ⩽ 4) = 0,2987), B(15 ; 0,3), B(500 ; 0,3) +
+  B(499 ; 0,5) (P(S ⩽ 400) = 0,5271).
+- **Choix faits en codant, à signaler à David** :
+  1. Titre « Loi de S = X + Y (X et Y supposées indépendantes) » (+ « : B(15 ; 0,3) » pour une
+     famille) ; phrase de l'Atelier « S = X + Y, X et Y supposées indépendantes : S prend 11
+     valeurs, de 2 à 12 » ou « … : S suit B(15 ; 0,3) ».
+  2. Probabilités en fractions si tous les dénominateurs sont ⩽ 10 000 (deux dés), sinon arrondies
+     à 3 décimales (comme une loi binomiale) ; E et V en décimal quand il tombe juste.
+  3. Plus de 60 valeurs : aucun bâton, la mention de L1d-bis (« trop de valeurs à dessiner (71) »).
+  4. Somme de trois variables (`T = S + Z`) refusée : « S est déjà une somme… pas encore ».
+  5. Les lois de X et Y sont lues une fois : changer X ensuite ne refait pas S (comme les
+     paramètres d'une loi).
+- Revue a posteriori de #3720 (Sonnet) : rien à corriger ; branche inatteignable « trop de valeurs »
+  sans nombre → plus de mention (corrigé ici). Test L1d-bis de `e2e/verifs` qui cherchait
+  `rect.stat-baton` (classe inexistante, test vide) → `rect.stat-barre`.
+- **Revue Opus (2026-12-06)**, reprise le jour même (e5926d9abc) — 1 : `small` limité aux sommes
+  calculées ; 2 : `A = P(X ⩽ 3)`, `M = E(X)` refusés (« tape P(X ⩽ 3) seul » : sans ce refus, A
+  retenait « P(X<=3) » non calculé, comme avant L1e), `C = B + X` dit « B est déjà une valeur, pas
+  une variable aléatoire » ; 3 : laissé (une commande de loi remplace aussi sans rien dire) ; 4 :
+  message propre à la somme. Détail de la revue :
+  1. **À corriger** : `tableQueryLines` arrondit aussi les lois d'AUTEUR de dénominateur > 10 000
+     (`P = 0,00001 ; 0,99999` : « ≈ 1,0 × 10⁻⁵ » au lieu de « = 1/100000 ») → limiter `small` aux
+     sommes calculées, test rouge d'abord.
+  2. `A = P(X <= 3)`, `M = E(X)`, `C = B + X` (B valeur) captés par `lawSumLine` avec un message de
+     somme hors sujet → ne capter que les lignes où toutes les majuscules sont des lois, ou un
+     message juste.
+  3. `.uniforme S 1 4` puis `S = X + Y` remplace S sans rien dire (cohérent avec une commande de loi).
+  4. `.approcher U par N` sur une somme calculée : « pas encore pour une loi donnée par un tableau »
+     alors que l'élève n'a pas écrit de tableau → message propre à la somme.
+
+## PR « ranger une probabilité » (2026-12-06, après #3724)
+
+Worktree `ubumaths-wt-lois-post-bac-ranger`, branche `feat/lois-post-bac-ranger`. Validé par David
+(« je valide », recommandation : ranger plutôt que refuser).
+
+- Atelier : `lawValueLine` (conduite/line.ts) calcule chaque `P(…)`, `E(…)`, `V(…)` sur une loi
+  retenue comme tapé seul (session `quiet`, `fullPrecision`), la remplace par sa valeur (fraction,
+  sinon flottant entier, `storedFloat` pour 10⁻³⁰⁵) et relit la ligne comme une définition ; note
+  « P(X ⩽ 1) ≈ 0,841, rangée sans arrondi ». Une fonction `P`/`E`/`V` de l'élève reste la sienne.
+- Scène : les lois uniformes (discrète, continue), normale et exponentielle n'avaient pas
+  d'`indicatorValues` → valeur arrondie (0,333, 0,841) ; ajoutées (`exponentialValue`). Effet de
+  bord voulu : la calculatrice (K12a) a aussi ces valeurs entières.
+- Revue Sonnet : `A = P(T <= 2) = 0,5` rangeait `false` → refus ; quantile `A = P(X <= ?) = 0,95`
+  et `P(X <= (1+2))` → refus qui disent la raison ; note dédoublée. Point ouvert pour David :
+  fractions géantes (binomiale).
 
 ## À la clôture
 

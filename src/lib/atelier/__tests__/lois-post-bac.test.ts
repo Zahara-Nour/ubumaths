@@ -285,3 +285,189 @@ describe('revue de L1d (Atelier)', () => {
 		);
 	});
 });
+
+describe('somme S = X + Y (L1e)', () => {
+	const DICE = ['.uniforme X 1 6', '.uniforme Y 1 6'];
+
+	it('deux dés : la phrase dit l’indépendance, le bloc donne la loi, E et V décomposées', () => {
+		const { text, chart } = atelier(...DICE, 'S = X + Y');
+		expect(text).toBe('S = X + Y, X et Y supposées indépendantes : S prend 11 valeurs, de 2 à 12');
+		expect(chart?.indicators).toEqual([
+			'E(S) = E(X) + E(Y) = 7',
+			'V(S) = V(X) + V(Y) = 35/6 ≈ 5,83',
+			'σ(S) ≈ 2,42'
+		]);
+		expect(chart?.chart?.bars).toHaveLength(11);
+	});
+
+	it('la loi de S est retenue : P(S = 7), E(S), un quantile la relisent', () => {
+		expect(atelier(...DICE, 'S=X+Y', 'P(S = 7)').text).toBe('P(S = 7) = 1/6 ≈ 0,17');
+		expect(atelier(...DICE, 'S = X + Y', 'E(S)').text).toBe('E(S) = E(X) + E(Y) = 7');
+		expect(atelier(...DICE, 'S = X + Y', 'P(S ⩽ ?) = 0,9').text).toBe(
+			'plus petite valeur x telle que P(S ⩽ x) ⩾ 0,9 : x = 10 (P(S ⩽ 9) ≈ 0,833 < 0,9 et P(S ⩽ 10) ≈ 0,917 ⩾ 0,9)'
+		);
+	});
+
+	it('famille reconnue, loi .loi en opérande, approximation de S', () => {
+		expect(atelier('.binomiale X 10 0,3', '.binomiale Y 5 0,3', 'S = X + Y').text).toBe(
+			'S = X + Y, X et Y supposées indépendantes : S suit B(15 ; 0,3)'
+		);
+		expect(atelier('.loi X 0 ; 1 : 0,5 ; 0,5', '.uniforme Y 1 6', 'S = X + Y').text).toBe(
+			'S = X + Y, X et Y supposées indépendantes : S prend 7 valeurs, de 1 à 7'
+		);
+		const approached = atelier(
+			'.binomiale X 100 0,3',
+			'.binomiale Y 50 0,3',
+			'S = X + Y',
+			'.approcher S par N'
+		);
+		expect(approached.chart?.indicators).toContain(
+			'Approximation : N(45 ; 31,5), même espérance et même variance que S'
+		);
+	});
+
+	it('refus : X + X, sans loi, X − Y, 2X + 1, X × Y, trois variables, lettre déjà prise', () => {
+		expect(atelier('.uniforme X 1 6', 'S = X + X').text).toBe(
+			'REFUS: X + X = 2X, ce n’est pas la somme de deux tirages : définis une deuxième variable Y de même loi'
+		);
+		expect(atelier('.uniforme X 1 6', 'S = X + Z').text).toBe(
+			'REFUS: Z n’a pas de loi : écris d’abord sa loi, par exemple .uniforme Z 1 6'
+		);
+		const notYet =
+			' : seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y';
+		expect(atelier(...DICE, 'S = X - Y').text).toBe(`REFUS: S = X − Y${notYet}`);
+		expect(atelier('.uniforme X 1 6', 'S = 2X+1').text).toBe(`REFUS: S = 2X+1${notYet}`);
+		expect(atelier(...DICE, 'S = X\\times Y').text).toBe(`REFUS: S = X × Y${notYet}`);
+		expect(atelier(...DICE, 'S = X + Y', 'T = S + X').text).toBe(
+			'REFUS: S est déjà une somme : la somme de trois variables n’est pas encore prise en charge'
+		);
+		expect(atelier(...DICE, 'X = X + Y').text).toBe(
+			'REFUS: X = X + Y : choisis une autre lettre pour la somme'
+		);
+		expect(atelier(...DICE, 'S = X + Y', 'S = 5').text).toBe(
+			'REFUS: S est déjà une variable aléatoire (S = X + Y, X et Y supposées indépendantes) : choisis une autre lettre'
+		);
+	});
+
+	it('somme non calculée : E(S) et V(S)', () => {
+		expect(atelier('.geometrique X 0,2', '.binomiale Y 10 0,3', 'S = X + Y').text).toBe(
+			'REFUS: Je ne sais pas encore donner la loi de cette somme ; E(S) = E(X) + E(Y) = 8 et V(S) = V(X) + V(Y) = 22,1'
+		);
+	});
+
+	it('C = B + X, B une valeur : le refus dit que B n’est pas une variable aléatoire', () => {
+		expect(atelier('.uniforme X 1 6', 'B = 2', 'C = B + X').text).toBe(
+			'REFUS: C = B + X : B est déjà une valeur, pas une variable aléatoire ; seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y'
+		);
+	});
+
+	// Revue de L1e, message 4 : l'élève n'a écrit aucun tableau
+	it('.approcher sur une somme calculée : un refus propre à la somme', () => {
+		expect(
+			atelier('.uniforme X 1 6', '.uniforme Y 1 6', 'S = X + Y', '.approcher S par N').text
+		).toBe(
+			'REFUS: pas encore pour la loi de S = X + Y : seules les sommes binomiales, de Poisson, normales ou du khi-deux s’approchent'
+		);
+	});
+
+	it('sans variable aléatoire, une définition reste une définition', () => {
+		const made = session();
+		runInput(made, 'A = 3');
+		expect(runInput(made, 'B = A + 1').kind).toBe('definition');
+	});
+
+	it('pnpm math : la phrase, puis E, V, σ', () => {
+		expect(terminal(...DICE, 'S = X + Y')).toBe(
+			[
+				'S = X + Y, X et Y supposées indépendantes : S prend 11 valeurs, de 2 à 12',
+				'E(S) = E(X) + E(Y) = 7',
+				'V(S) = V(X) + V(Y) = 35/6 ≈ 5,83',
+				'σ(S) ≈ 2,42'
+			].join('\n')
+		);
+	});
+});
+
+/**
+ * `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` : le calcul rangé dans la lettre (validé par
+ * David le 2026-12-06, après #3724). Loi exacte : la fraction ; loi en flottants : la
+ * valeur sans arrondi, la note dit l'arrondi montré.
+ */
+describe('ranger une probabilité, une espérance, une variance', () => {
+	function stored(...lines: string[]) {
+		const made = session();
+		let result = runInput(made, lines[0]);
+		for (const line of lines.slice(1, -1)) result = runInput(made, line);
+		const defined = runInput(made, lines[lines.length - 1]);
+		void result;
+		if (defined.kind !== 'definition') throw new Error(`reçu ${defined.kind}`);
+		return { note: defined.note, value: (line: string) => runInput(made, line) };
+	}
+	const output = (result: ReturnType<typeof runInput>) =>
+		result.kind === 'calcul' || result.kind === 'commande' ? result.output : result.kind;
+
+	it('loi exacte : la fraction, sans note quand elle est montrée telle quelle', () => {
+		const a = stored('.uniforme X 1 6', 'A = P(X <= 3)');
+		expect(a.note).toBeUndefined();
+		expect(output(a.value('A'))).toBe('1/2');
+		expect(output(a.value('1 - A'))).toBe('1/2');
+		expect(output(stored('.uniforme X 1 6', 'M = E(X)').value('M'))).toBe('7/2');
+		expect(output(stored('.uniforme X 1 6', 'D = V(X)').value('D'))).toBe('35/12');
+	});
+
+	it('dans une expression : B = 1 − P(X ⩽ 2)', () => {
+		expect(output(stored('.uniforme X 1 6', 'B = 1 - P(X <= 2)').value('B'))).toBe('2/3');
+	});
+
+	it('binomiale : la fraction exacte rangée, la note dit l’arrondi montré', () => {
+		const a = stored('.binomiale X 10 0,3', 'A = P(X <= 3)');
+		expect(a.note).toBe('P(X ⩽ 3) ≈ 0,650, rangée sans arrondi');
+		expect(output(a.value('A'))).toBe('406006699/625000000');
+	});
+
+	it('normale : la valeur sans arrondi', () => {
+		const a = stored('.normale X 0 1', 'A = P(X <= 1)');
+		expect(a.note).toBe('P(X ⩽ 1) ≈ 0,841, rangée sans arrondi');
+		expect(output(a.value('A'))).toMatch(/^0,84134474606854/);
+	});
+
+	it('une valeur minuscule (10⁻³⁰⁵) se range aussi', () => {
+		const a = stored('.binomiale X 2000 0,3', 'A = P(X <= 2)');
+		expect(a.note).toBe('P(X ⩽ 2) ≈ 5,8 × 10⁻³⁰⁵, rangée sans arrondi');
+		expect(output(a.value('A > 0'))).not.toBe('refus');
+		expect(output(a.value('A \\times 10^{305}'))).toMatch(/^5,78/);
+	});
+
+	it('exponentielle, uniforme continue, LaTeX de MathLive, deux fois la même question', () => {
+		expect(output(stored('.exponentielle T 0,5', 'A = P(T > 2)').value('A'))).toMatch(
+			/^0,36787944117144/
+		);
+		expect(output(stored('.uniforme X 1 6', 'A=P\\left(X\\leqslant 2\\right)').value('A'))).toBe(
+			'1/3'
+		);
+		const twice = stored('.exponentielle T 0,5', 'A = P(T <= 2) + P(T <= 2)');
+		expect(twice.note).toBe('P(T ⩽ 2) ≈ 0,632, rangée sans arrondi');
+	});
+
+	// Revue : sans ces refus, `A = P(T <= 2) = 0,5` rangeait « false »
+	it('refus : égalité enchaînée, quantile, parenthèses dans l’événement', () => {
+		expect(atelier('.exponentielle T 0,5', 'A = P(T <= 2) = 0,5').text).toBe(
+			'REFUS: A = P(T <= 2) = 0,5 : à droite du « = », écris seulement le calcul à ranger, par exemple A = P(T ⩽ 2)'
+		);
+		expect(atelier('.normale X 0 1', 'A = P(X <= ?) = 0,95').text).toBe(
+			'REFUS: un quantile ne se range pas encore dans une lettre : tape P(X <= ?) = 0,95 seul'
+		);
+		expect(atelier('.binomiale X 10 0,3', 'A = P(X <= (1+2))').text).toBe(
+			'REFUS: A = P(X <= (1+2)) : écris l’événement sans parenthèses, par exemple P(X ⩽ 3)'
+		);
+	});
+
+	it('une fonction E de l’élève reste la sienne', () => {
+		const made = session();
+		runInput(made, '.uniforme X 1 6');
+		runInput(made, 'E(x) = 2x');
+		const defined = runInput(made, 'M = E(3)');
+		expect(defined.kind).toBe('definition');
+		expect(output(runInput(made, 'M'))).toBe('6');
+	});
+});
