@@ -43,6 +43,7 @@ import {
 	type Preset
 } from './presets';
 import { significant } from './significant';
+import { dressLawLines } from './quantities';
 import {
 	confirmOf,
 	keepRefusal,
@@ -150,9 +151,30 @@ const UNREADABLE = 'Cette ligne ne se lit pas.';
 /** Une ligne que la conduite rangerait (une courbe, une loi…) : la calculatrice ne la garde pas. */
 const NOT_KEPT = 'Cette ligne ne se garde pas dans cette calculatrice.';
 
+/**
+ * Les commandes de loi de Probabilités (décision 22) : la conduite RETIENT la loi
+ * (`P(X ⩽ 4)` tapé ensuite la relit, K12a), la ligne passe pour de vrai.
+ */
+const LAW_COMMANDS: ReadonlySet<string> = new Set(['binomiale', 'géométrique']);
+
+/** L'usage d'une commande de loi du registre, écrit avec son point (`.binomiale X 10 0,3`). */
+const LAW_USAGE = /(?<=: )\.(binomiale|geometrique)(?= )/g;
+
+/** Les mots des commandes de loi de la calculatrice (décision 22) */
+const LAW_WORDS: Readonly<Record<string, string>> = {
+	binomiale: 'binomiale',
+	geometrique: 'géométrique'
+};
+
+/** Le refus d'une question sur une variable sans loi : il cite des lois que la calculatrice n'a pas. */
+const NO_LAW = /^([A-Z]) n’a pas de loi : définis-la avec une commande de loi/;
+
 /** Un terme de suite cité (`u_3`, `v_{10}`, `u_{n+1}` ; pas `v_{max}`) : les suites ne sont pas (encore) dans la calculatrice. */
 const SEQUENCE_TERM_CITED =
 	/(?<![A-Za-z\\])[uvw]_(?:\d+|n|\{(?:\d+|n(?:[+-]\d+)?)\})(?![A-Za-z\d])/;
+
+/** `C(10 ; 3)` : k parmi n écrit comme sur d'autres calculatrices (n, puis k). */
+const COMBINATION_CALL = /^\s*C\s*\(\s*(\d+)\s*;\s*(\d+)\s*\)\s*$/;
 
 /** `A(1 ; 2)` : un point écrit comme au collège, une majuscule devant son couple. */
 const POINT_CALL = /^\s*[A-Z](?:_\{?\w+\}?)?\s*\([^()]*;[^()]*\)\s*$/;
@@ -392,10 +414,31 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 
 	// L'aperçu de la conduite d'abord : ce qui rangerait n'est pas dans la calculatrice
 	const preview = previewInput(session, text);
-	if (preview.kind !== 'reponse') return refusal(NOT_KEPT);
+	// Une loi : la conduite la retient, comme dans l'Atelier (K12a)
+	const law = preview.kind === 'ranger' && command !== undefined && LAW_COMMANDS.has(command);
+	if (preview.kind !== 'reponse' && !law) return refusal(NOT_KEPT);
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
 	// dernière réponse, que relit la ligne suivante (`ans`)
-	return outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
+	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
+	return outcome.kind === 'refusal'
+		? { ...outcome, message: lawRefusal(outcome.message, preset) }
+		: outcome;
+}
+
+/**
+ * `P(X ⩽ 4)` sans loi : la phrase de la conduite cite `.normale` ; la calculatrice
+ * dit ce qu'elle a (K12a). L'usage d'une commande de loi perd son point. Toute
+ * autre phrase, telle quelle.
+ */
+function lawRefusal(message: string, preset: Preset): string {
+	// L'usage d'une commande de loi, écrit comme dans la calculatrice : sans point
+	const usage = message.replace(LAW_USAGE, (_, name: string) => LAW_WORDS[name] ?? name);
+	const variable = NO_LAW.exec(usage)?.[1];
+	if (variable === undefined) return usage;
+	if (!PRESET_APPS[preset].includes('probabilites')) {
+		return 'Les lois de probabilité ne sont pas dans cette calculatrice.';
+	}
+	return `${variable} n’a pas de loi : définis-la d’abord, par exemple binomiale ${variable} 10 0,3.`;
 }
 
 /**
@@ -478,6 +521,11 @@ function elsewhereRefusal(text: string, memory: NameMemory, preset: Preset): str
 		return 'Les statistiques d’une liste se calculent dans l’application Statistiques.';
 	}
 	if (grid !== null) return `${grid} n’est pas une fonction de cette calculatrice.`;
+	// `C(10 ; 3)` : une combinaison écrite comme sur d'autres calculatrices (K12a)
+	const combination = COMBINATION_CALL.exec(text);
+	if (combination !== null && PRESET_APPS[preset].includes('probabilites')) {
+		return `Pour une combinaison, écris ${combination[2]} parmi ${combination[1]}.`;
+	}
 	// `milieu(A, B)`, `distance(A, B)`, `(1 ; 2)`, `A(1 ; 2)` : la géométrie n'est pas
 	// dans la calculatrice (la conduite proposerait de nommer le point)
 	if (
@@ -574,7 +622,11 @@ function outcomeOf(
 		if (result.kind === 'calcul' && result.ast === undefined) {
 			return refusal(result.output.replace(CALCULATION_ERROR, '') || UNREADABLE);
 		}
-		return { kind: 'answer', text: result.output || UNREADABLE, ans, ...note };
+		// Une loi (`binomiale`, `P(X ⩽ 4)`) : ses valeurs à 7 chiffres (Q-K12-1 (a))
+		const quantities = result.kind === 'commande' ? result.quantities : undefined;
+		const text =
+			quantities === undefined ? result.output : dressLawLines(result.output, quantities);
+		return { kind: 'answer', text: text || UNREADABLE, ans, ...note };
 	}
 	// Une commande : la réponse de la conduite, mot pour mot (D1, Q-B2) ; `Ans` ne change pas
 	if (isCommand || result.kind === 'commande') {

@@ -45,13 +45,14 @@ export const APP_LABELS: Readonly<Record<AppId, string>> = {
 
 /**
  * Les applications déjà construites (K1 : Calculs, K4 : Hasard, K8 : Fonctions,
- * K11a : Statistiques à une variable ; les autres suivent).
+ * K11a : Statistiques à une variable, K12a : Probabilités ; les autres suivent).
  */
 export const READY_APPS: ReadonlySet<AppId> = new Set([
 	'calculs',
 	'fonctions',
 	'hasard',
-	'statistiques'
+	'statistiques',
+	'probabilites'
 ]);
 
 /**

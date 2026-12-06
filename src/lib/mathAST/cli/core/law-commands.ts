@@ -18,7 +18,11 @@
 
 import { Fraction } from '../../../statistics/fraction';
 import { parseStatChartContent } from '../../../ubumark/parser/stat-chart-parser';
-import { buildStatChartScene, type StatChartScene } from '../../../ubumark/utils/stat-chart-scene';
+import {
+	buildStatChartScene,
+	type IndicatorValue,
+	type StatChartScene
+} from '../../../ubumark/utils/stat-chart-scene';
 import type { AnswerQuantity } from '../web/types';
 import { isEventProbability, lawMomentOf, lawQueriesOf, type LawCommandName } from './law-lines';
 
@@ -49,9 +53,18 @@ export type ParameterValue = (written: string) => string | null | { readonly ref
 /** Le refus d'un paramètre, remonté jusqu'à la porte des commandes (`lawCommand`) */
 class ParameterRefused extends Error {}
 
-/** `P(X ⩽ 3)` tapé seul : la ligne de la probabilité, ou le refus */
+/**
+ * `P(X ⩽ 3)` tapé seul : la ligne de la probabilité, ou le refus. `value` : la
+ * valeur que la ligne arrondit, sans arrondi (`LawScene.indicatorValues`).
+ */
 export type LawEventResult =
-	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
+	| { readonly ok: true; readonly text: string; readonly value?: IndicatorValue }
+	| { readonly ok: false; readonly message: string };
+
+/** `P(X ⩽ 3) ; E(X)` tapé seul : les lignes, et leurs valeurs sans arrondi, ligne pour ligne */
+export type LawQueriesResult =
+	| { readonly ok: true; readonly text: string; readonly values: readonly IndicatorValue[] }
+	| { readonly ok: false; readonly message: string };
 
 // =============================================================================
 // Constantes
@@ -506,10 +519,11 @@ export function lawEvent(
 		return { ok: false, message: message.replace(/^Ligne \d+ : (?:probabilités : )?/, '') };
 	}
 	const scene = buildStatChartScene(node.spec, { locale: 'fr' });
-	const line = scene.indicators[scene.indicators.length - 1];
-	return line === undefined
-		? { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' }
-		: { ok: true, text: line };
+	const last = scene.indicators.length - 1;
+	const line = scene.indicators[last];
+	if (line === undefined) return { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' };
+	const value = scene.kind === 'loi' ? scene.indicatorValues?.[last] : undefined;
+	return { ok: true, text: line, ...(value !== undefined && { value }) };
 }
 
 /** Le refus d'une question sur une variable sans loi retenue */
@@ -541,15 +555,17 @@ export function lawMoment(
 		'loi',
 		[head, `indicateurs: ${MOMENT_INDICATORS[moment.letter]}`].join('\n')
 	);
-	const line =
-		node.spec === null ? undefined : buildStatChartScene(node.spec, { locale: 'fr' }).indicators[0];
-	return line === undefined
-		? {
-				ok: false,
-				message:
-					node.errors[0]?.message.replace(/^Ligne \d+ : /, '') ?? 'Écris la grandeur ainsi : E(X)'
-			}
-		: { ok: true, text: line };
+	const scene = node.spec === null ? null : buildStatChartScene(node.spec, { locale: 'fr' });
+	const line = scene?.indicators[0];
+	if (scene === null || line === undefined) {
+		return {
+			ok: false,
+			message:
+				node.errors[0]?.message.replace(/^Ligne \d+ : /, '') ?? 'Écris la grandeur ainsi : E(X)'
+		};
+	}
+	const value = scene.kind === 'loi' ? scene.indicatorValues?.[0] : undefined;
+	return { ok: true, text: line, ...(value !== undefined && { value }) };
 }
 
 /**
@@ -560,16 +576,18 @@ export function lawMoment(
 export function lawQueries(
 	lawOf: (variable: string) => string | undefined,
 	input: string
-): LawEventResult {
+): LawQueriesResult {
 	const pieces = lawQueriesOf(input);
 	if (pieces === null) return { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' };
 	const lines: string[] = [];
+	const values: IndicatorValue[] = [];
 	for (const piece of pieces) {
 		const answer = isEventProbability(piece) ? lawEvent(lawOf, piece) : lawMoment(lawOf, piece);
 		if (!answer.ok) return answer;
 		lines.push(answer.text);
+		values.push(answer.value ?? null);
 	}
-	return { ok: true, text: lines.join('\n') };
+	return { ok: true, text: lines.join('\n'), values };
 }
 
 // =============================================================================
@@ -644,37 +662,57 @@ function probabilityOf(id: string, line: string): AnswerQuantity | null {
  * lignes), l'intervalle de fluctuation (`intervalLow`, `intervalHigh`,
  * `intervalProbability`) et le seuil (`threshold`, `thresholdProbability`).
  *
- * ⚠️ `value` est la valeur MONTRÉE : arrondie comme le dessin quand `exact` est
- * faux (le bloc ne rend pas ses valeurs sans arrondi).
+ * `values` (lois binomiale et géométrique, K12a de la calculatrice) : la valeur
+ * sans arrondi de chaque ligne (`LawScene.indicatorValues`) ; `value` et
+ * `fraction` la prennent. ⚠️ Sans elle (lois uniforme, exponentielle, normale),
+ * `value` est la valeur MONTRÉE : arrondie comme le dessin quand `exact` est faux.
  */
-export function lawQuantities(indicators: readonly string[]): AnswerQuantity[] {
+export function lawQuantities(
+	indicators: readonly string[],
+	values: readonly IndicatorValue[] = []
+): AnswerQuantity[] {
 	const quantities: AnswerQuantity[] = [];
-	const push = (quantity: AnswerQuantity | null) => {
-		if (quantity !== null) quantities.push(quantity);
+	const push = (quantity: AnswerQuantity | null, value: IndicatorValue = null) => {
+		if (quantity !== null) quantities.push(withValue(quantity, value));
 	};
 	let probabilities = 0;
-	for (const line of indicators) {
+	for (const [index, line] of indicators.entries()) {
+		const value = values[index] ?? null;
 		const moment = /^([EVσ])\([A-Z]\)/.exec(line);
 		if (moment !== null) {
-			push(quantityOf(MOMENT_IDS[moment[1]], moment[0], line.slice(moment[0].length)));
+			push(quantityOf(MOMENT_IDS[moment[1]], moment[0], line.slice(moment[0].length)), value);
 			continue;
 		}
 		if (line.startsWith('P(')) {
-			push(probabilityOf(`probability${++probabilities}`, line));
+			push(probabilityOf(`probability${++probabilities}`, line), value);
 			continue;
 		}
 		const interval = /^I = \[(\S+) ; (\S+)\] : (P\([A-Z] ∈ I\) (?:=|≈) \S+)/.exec(line);
 		if (interval !== null) {
 			push(quantityOf('intervalLow', 'a', ` = ${interval[1]}`));
 			push(quantityOf('intervalHigh', 'b', ` = ${interval[2]}`));
-			push(probabilityOf('intervalProbability', interval[3]));
+			push(probabilityOf('intervalProbability', interval[3]), value);
 			continue;
 		}
 		const threshold = / : k = (\S+) \((P\(.*\) (?:=|≈) [^()]+)\)$/.exec(line);
 		if (threshold !== null) {
 			push(quantityOf('threshold', 'k', ` = ${threshold[1]}`));
-			push(probabilityOf('thresholdProbability', threshold[2]));
+			push(probabilityOf('thresholdProbability', threshold[2]), value);
 		}
 	}
 	return quantities;
+}
+
+/**
+ * La grandeur avec sa valeur sans arrondi, quand le dessin la rend (K12a de la
+ * calculatrice) : `value` exacte (flottant de la fraction, ou l'écart type
+ * irrationnel) et `fraction` quand elle est rationnelle. Le texte reste celui du dessin.
+ */
+function withValue(quantity: AnswerQuantity, value: IndicatorValue): AnswerQuantity {
+	if (value === null) return quantity;
+	return {
+		...quantity,
+		value: value.float,
+		...(value.fraction !== undefined && { fraction: value.fraction })
+	};
 }

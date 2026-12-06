@@ -14,6 +14,7 @@ import {
 	saveState,
 	setHasard,
 	setNames,
+	setProbabilites,
 	setStatistiques,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
@@ -278,5 +279,38 @@ describe('K11a-L1 — la grille de Statistiques rouvre avec la page', () => {
 		const many = Array.from({ length: MAX_ROWS + 1 }, () => ({ value: '1', count: '' }));
 		saveState(setStatistiques({ ...emptyState(), preset: 'college' }, 'college', many), storage);
 		expect(loadState(storage).calculators.college.statistiques).toBeUndefined();
+	});
+});
+
+describe('K12a — les cases de Probabilités rouvrent avec la page', () => {
+	const settings = {
+		law: 'binomiale' as const,
+		n: '10',
+		p: '\\frac{1}{3}',
+		question: 'P(X\\le4)',
+		threshold: ''
+	};
+
+	it('gardées puis relues telles que tapées', () => {
+		const storage = new MemoryStorage();
+		saveState(setProbabilites({ ...emptyState(), preset: 'lycee' }, 'lycee', settings), storage);
+		expect(loadState(storage).calculators.lycee.probabilites).toEqual(settings);
+	});
+
+	it('une case forgée, une loi inconnue ou une case trop longue : les cases tombent, le reste revient', () => {
+		for (const forged of [
+			{ ...settings, question: '\\href{x}{y}' },
+			{ ...settings, law: 'normale' },
+			{ ...settings, n: '1'.repeat(201) }
+		]) {
+			const storage = new MemoryStorage();
+			const state = addLine({ ...emptyState(), preset: 'lycee' }, 'lycee', line(1), '2');
+			const stored = JSON.parse(JSON.stringify(state));
+			stored.calculators.lycee.probabilites = forged;
+			storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(stored));
+			const loaded = loadState(storage);
+			expect(loaded.calculators.lycee.probabilites).toBeUndefined();
+			expect(loaded.calculators.lycee.lines).toHaveLength(1);
+		}
 	});
 });

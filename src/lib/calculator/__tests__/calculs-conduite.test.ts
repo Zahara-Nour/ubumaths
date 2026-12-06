@@ -34,7 +34,7 @@ const POINTS = 'Les points ne sont pas dans cette calculatrice.';
 const SEQUENCES = 'Les suites ne sont pas encore dans cette calculatrice.';
 const MEDIAN = 'La médiane se calcule dans l’application Statistiques.';
 const SOLVE_REFUSED =
-	'« résoudre » n’est pas dans cette calculatrice. Commandes : factoriser, développer, simplifier, dériver, limite, domaine, réciproque, tabuler, évaluer, intégrer, stats, ajustement.';
+	'« résoudre » n’est pas dans cette calculatrice. Commandes : factoriser, développer, simplifier, dériver, limite, domaine, réciproque, tabuler, évaluer, intégrer, stats, ajustement, binomiale, géométrique.';
 
 /**
  * Les lignes où la calculatrice ne répond pas comme l'Atelier, voulu : ce qu'elle

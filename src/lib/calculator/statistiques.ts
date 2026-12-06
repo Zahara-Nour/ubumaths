@@ -22,7 +22,7 @@ import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts'
 import type { StatChartNode } from '#lib/ubumark/types/stat-chart.ts';
 import { contextOf, readValue, type CalculsEngine } from './calculs';
 import { createNameMemory } from './names';
-import { significant } from './significant';
+import { plainDecimal, shownQuantity, type ShownValue } from './quantities';
 import type { Preset } from './presets';
 import type { CopyChoice } from './question';
 
@@ -59,12 +59,6 @@ export type StatsLine =
 			readonly row?: number;
 			readonly column?: StatColumn;
 	  };
-
-/** Une valeur montrée : `=` ou `≈`, puis la décimale (LaTeX, virgule `{,}`). */
-export interface ShownValue {
-	readonly relation: '=' | '≈';
-	readonly latex: string;
-}
 
 /** Une ligne du Résumé, et ce qu'elle copie dans la réponse (K11a-N4). */
 export interface SummaryLine extends ShownValue {
@@ -161,11 +155,6 @@ const THOUSANDS = /(?<=\d)\s+(?=\d)/g;
 /** Un trou de modèle laissé vide : retiré pour l'affichage et le stockage. */
 export const EMPTY_HOLE = /\\placeholder\{\}/g;
 
-/** Les chiffres écrits après la virgule d'une fraction : bien plus que les 7 montrés. */
-const FRACTION_DIGITS = 40;
-
-const FRACTION = /^(-?\d+)(?:\/(\d+))?$/;
-
 // Fonctions
 
 /** Une grille neuve : une ligne vide. */
@@ -240,65 +229,10 @@ export function statsLineOf(rows: readonly StatRow[], words: readonly CommandWor
 	return { ok: true, line };
 }
 
-/**
- * Les chiffres d'une fraction du registre (`83/7`), multipliée par `scale`
- * (100 pour un pourcentage), écrits comme un `fullDecimal` : `11{,}857142…`.
- * Une division posée : aucun flottant, aucun chiffre faux. `exact` : la
- * division s'est arrêtée.
- */
-export function fractionDecimal(
-	fraction: string,
-	scale: bigint
-): { full: string; exact: boolean } | null {
-	const match = FRACTION.exec(fraction.trim());
-	if (match === null) return null;
-	const numerator = BigInt(match[1]) * scale;
-	const denominator = BigInt(match[2] ?? '1');
-	if (denominator === 0n) return null;
-	const negative = numerator < 0n;
-	const absolute = negative ? -numerator : numerator;
-	const integer = absolute / denominator;
-	let rest = absolute % denominator;
-	let digits = '';
-	while (rest !== 0n && digits.length < FRACTION_DIGITS) {
-		rest *= 10n;
-		digits += String(rest / denominator);
-		rest %= denominator;
-	}
-	const sign = negative ? '-' : '';
-	const full = digits === '' ? `${sign}${integer}` : `${sign}${integer}{,}${digits}`;
-	return { full, exact: rest === 0n };
-}
-
-/** Un flottant écrit comme un `fullDecimal` : `1{,}80701580581050`, `2{,}5 \times 10^{-7}`. */
-function floatDecimal(value: number): string {
-	const [mantissa, exponent] = value.toPrecision(15).split('e');
-	const written = mantissa.replace('.', '{,}');
-	return exponent === undefined ? written : `${written} \\times 10^{${Number(exponent)}}`;
-}
-
-/** La valeur montrée d'une grandeur (Q-K11-1 (a)) ; `scale` : 100 pour une fréquence en %. */
-function shown(quantity: AnswerQuantity, scale = 1): ShownValue {
-	const fromFraction =
-		quantity.fraction === undefined ? null : fractionDecimal(quantity.fraction, BigInt(scale));
-	const rounded =
-		fromFraction === null
-			? significant(floatDecimal(quantity.value * scale), false)
-			: significant(fromFraction.full, fromFraction.exact);
-	// Une écriture inattendue : le texte du registre, arrondi
-	if (rounded === null) return { relation: '≈', latex: quantity.text.replace(',', '{,}') };
-	return { relation: rounded.exact ? '=' : '≈', latex: rounded.latex };
-}
-
 function copyChoice(value: ShownValue): CopyChoice {
 	return value.relation === '='
 		? { kind: 'exact', label: 'Valeur exacte', latex: value.latex }
 		: { kind: 'approx', label: 'Valeur approchée', latex: value.latex };
-}
-
-/** Une décimale LaTeX en texte d'un bloc (`0{,}3333333` → `0,3333333`). */
-function plain(latex: string): string {
-	return latex.replace(/\{,\}/g, ',').replace(/ \\times 10\^\{(-?\d+)\}/, ' × 10^$1');
 }
 
 /** Un nombre du dessin, écrit pour un bloc (`11,857142857`). */
@@ -312,7 +246,7 @@ function barsOf(table: readonly FrequencyLine[], counts: readonly number[]): Sta
 	if (table.length > MAX_BARS) return null;
 	const lines = table.map((row, index) => {
 		const count = blockNumber(counts[index]);
-		return count === null ? null : `${plain(row.value.latex)} = ${count}`;
+		return count === null ? null : `${plainDecimal(row.value.latex)} = ${count}`;
 	});
 	if (lines.some((entry) => entry === null)) return null;
 	const node = parseStatChartContent('barres', lines.join('\n'));
@@ -354,15 +288,15 @@ export function runStatistics(rows: readonly StatRow[], settings: StatsSettings)
 	const lines = ids.flatMap((id): SummaryLine[] => {
 		const quantity = quantities.find((entry) => entry.id === id);
 		if (quantity === undefined) return [];
-		const value = shown(quantity);
+		const value = shownQuantity(quantity);
 		return [{ id, label: LABELS[id], ...value, choices: [copyChoice(value)] }];
 	});
 	const frequencyRows = result.frequencyRows ?? [];
 	const table = frequencyRows.map((row) => ({
-		value: shown(row.value),
-		count: shown(row.count),
-		frequency: shown(row.frequency, 100),
-		cumulative: shown(row.cumulativeCount)
+		value: shownQuantity(row.value),
+		count: shownQuantity(row.count),
+		frequency: shownQuantity(row.frequency, 100),
+		cumulative: shownQuantity(row.cumulativeCount)
 	}));
 	return {
 		kind: 'summary',

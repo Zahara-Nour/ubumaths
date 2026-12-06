@@ -2163,7 +2163,10 @@ export class WebReplEngine {
 				output: [outcome.text, ...outcome.chart.indicators].join('\n'),
 				chart: outcome.chart,
 				law: { variable: outcome.variable, head: outcome.head, sentence: outcome.text },
-				quantities: lawQuantities(outcome.chart.indicators)
+				quantities: lawQuantities(
+					outcome.chart.indicators,
+					outcome.chart.kind === 'loi' ? outcome.chart.indicatorValues : undefined
+				)
 			};
 		}
 		if (line.startsWith('.')) return null;
@@ -2188,7 +2191,7 @@ export class WebReplEngine {
 			? {
 					success: true,
 					output: outcome.text,
-					quantities: lawQuantities(outcome.text.split('\n'))
+					quantities: lawQuantities(outcome.text.split('\n'), outcome.values)
 				}
 			: refusedResult(outcome.message);
 	}

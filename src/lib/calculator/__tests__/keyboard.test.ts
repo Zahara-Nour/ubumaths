@@ -131,19 +131,30 @@ describe('le bloc de l’application (décisions 27 et 31)', () => {
 });
 
 describe('« Outils » (décision 29)', () => {
-	it('lycée : cinq familles, dans l’ordre de la maquette', () => {
+	it('lycée : six familles, dans l’ordre de la maquette, Probabilités comprise (Q-K12-3)', () => {
 		const families = toolFamilies('lycee', ['factoriser', 'dériver', 'aide']);
 		expect(families.map((family) => family.title)).toEqual([
 			'Commandes',
 			'Comparer',
 			'Trigonométrie',
 			'Puissances et racines',
+			'Probabilités',
 			'Lettres'
 		]);
 		expect(labels(families[0].keys)).toEqual(['factoriser', 'dériver', 'aide']);
 		expect(labels(families[1].keys)).toEqual(['=', '≠', '<', '≤', '>', '≥']);
 		expect(labels(families[2].keys)).toEqual(['sin⁻¹', 'cos⁻¹', 'tan⁻¹', '°']);
 		expect(labels(families[3].keys)).toEqual(['x³', 'x⁻¹', 'ⁿ√▢']);
+		expect(labels(families[4].keys)).toEqual(['n!', 'k parmi n']);
+		expect(families[4].keys.map((key) => key.action)).toEqual([
+			{ kind: 'insert', latex: '!' },
+			{ kind: 'insert', latex: '\\binom{#?}{#?}' }
+		]);
+	});
+
+	it('collège : pas de famille Probabilités (décision 11)', () => {
+		const titles = toolFamilies('college', ['aide']).map((family) => family.title);
+		expect(titles).not.toContain('Probabilités');
 	});
 
 	it('collège : les réciproques sont déjà dans le bloc, pas de racine n-ième (refusée)', () => {

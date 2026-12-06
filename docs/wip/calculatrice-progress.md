@@ -1882,3 +1882,32 @@ l'Atelier et la calc). Rien codé.
 2. **K12b — Tableau** : commande `.loi` au registre (si Q-K12-2 (a)), puis la grille.
 
 Revue : `code-reviewer` Opus (correction des réponses). Écran : `pnpm voir` + Claude dans Chrome.
+
+**Réponses de David (2026-12-06)** : phase 0 de K12 **validée**. **Q-K12-1 (a)** 7 chiffres
+significatifs (`P(X ⩽ 4) ≈ 0,8497317`) ; **Q-K12-2 (a)** ce chantier écrit la commande `.loi` au
+registre (K12b) ; **Q-K12-3 (a)** touches n! et parmi dans Calculs du lycée, « Outils ›
+Probabilités ».
+
+### K12a — écriture (2026-12-06, branche `feat/calculatrice-k12`)
+
+- **Registre** : `LawScene.indicatorValues` (binomiale, géométrique) : la valeur sans arrondi de
+  chaque ligne du dessin (fraction exacte et flottant ; flottant seul au-delà de 400 chiffres :
+  réduire G(p) à 14 chiffres, k = 999, coûtait 1 s, test de vitesse de `geometric.test.ts`).
+  `lawQuantities(indicators, values)` les met dans `value` et `fraction` ; `lawEvent`,
+  `lawMoment`, `lawQueries` les rendent aussi. Le texte du dessin ne change pas (3 décimales).
+- **Conduite** : avec `fullPrecision`, une ligne de loi et `P(X ⩽ 3)` portent `quantities`.
+- **Calc** : `quantities.ts` (sorti de `statistiques.ts` : `fractionDecimal`, `shownQuantity`,
+  `plainDecimal`, plus `dressLawLines`). Calculs : `binomiale` / `géométrique` passent pour de vrai
+  (la loi est retenue, pas gardée au rechargement), lignes à 7 chiffres, refus sans loi et usage
+  sans point dits par la calc, `C(10;3)` → « écris 3 parmi 10 ». Outils › Probabilités (lycée) :
+  n!, k parmi n. Application : `probabilites.ts` + `ProbabilitesApp.svelte` (cases boutons comme
+  Début / Fin / Pas, modèles à trous de la question, réponse et k copiables), coquille et panneau
+  d'une question, état gardé (Zod, liste blanche).
+- Tests : `probabilites.test.ts` (18), `calculs-k12.test.ts` (6), `probabilites.svelte.test.ts`
+  (5), clavier, état, registre (`lois-au-registre.test.ts` : 4 neufs, 2 mis à jour). Rouges sur
+  `main` : la sonde du début (binomiale refusée, `P(X = 10) ≈ 0,000`, `C(10;3)` → points).
+- Écran vu (Playwright Chromium, téléphone 390 et ordi 1440, script du scratchpad) : loi,
+  saisie avec modèles, réponse, géométrique ; aucune erreur de console. Trouvé : « Effacer »
+  doublait la touche ⌫ du clavier → « Vider la case ».
+- Laissé, à dire à David : le tableau de la loi garde les 3 décimales du dessin (les valeurs
+  à 7 chiffres sont dans les lignes) ; une loi tapée dans Calculs se perd au rechargement.

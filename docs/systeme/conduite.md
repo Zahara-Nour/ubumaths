@@ -47,8 +47,10 @@ montrée par la carte d'une mesure).
   (`fullDecimal`, en LaTeX avec la virgule, `0{,}9166…`, comme à la porte du registre, et
   `fullDecimalExact` : valeur exacte ou arrondi), demandée par
   `fullPrecision: true` dans le contexte. La calculatrice écrit ses chiffres significatifs avec.
-  Sans ce réglage (l'Atelier, `pnpm math`), la réponse ne change pas. Seules les lignes de calcul
-  la portent, pas encore les commandes. Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
+  Sans ce réglage (l'Atelier, `pnpm math`), la réponse ne change pas. Les lignes de calcul la
+  portent ; parmi les commandes, seules les lignes de loi (`.binomiale`, `P(X ⩽ 3)` tapé seul,
+  K12a de la calculatrice) portent les grandeurs rangées du registre (`quantities`, valeurs sans
+  arrondi pour les lois binomiale et géométrique). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 
 - `readContext` : le contexte de calcul tel que l'outil le lit, appliqué à chaque calcul du

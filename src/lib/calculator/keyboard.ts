@@ -222,6 +222,18 @@ export function toolFamilies(preset: Preset, commands: readonly string[]): ToolF
 		},
 		{ title: 'Trigonométrie', keys: [...trigonometry, insert('°', '\\degree', 'Degré')] },
 		{ title: 'Puissances et racines', keys: powers },
+		// n! et k parmi n (décision 19) : au lycée, rangées ici pour Calculs (Q-K12-3 (a))
+		...(preset === 'lycee'
+			? [
+					{
+						title: 'Probabilités',
+						keys: [
+							insert('n!', '!', 'Factorielle'),
+							insert('k parmi n', '\\binom{#?}{#?}', 'k parmi n')
+						]
+					}
+				]
+			: []),
 		{
 			title: 'Lettres',
 			keys: ['x', 'y', 'a', 'b', 'k', 'n', 't'].map((letter) =>
