@@ -145,6 +145,7 @@ import {
 	INEQUALITY_UNSOLVED,
 	PARAMETER_DEPENDS
 } from '#lib/mathAST/cli/commands/solve.command.ts';
+import { systemEquations } from '#lib/mathAST/cli/commands/solve-system.ts';
 import { VALUE_AWAITED } from '#lib/mathAST/cli/core/context-calls.ts';
 import {
 	awaitedRefusalIn,
@@ -1770,7 +1771,17 @@ function runEngineCommand(
 	// dans la lettre de la fonction (`context-arguments.ts`)
 	let finalArgs = args;
 	const letterNote = read.note;
-	if (finalArgs !== null && finalArgs.variable === null && name !== 'eval' && name !== 'equiv') {
+	// Un système (`.résoudre a + b = 3 et a − b = 1`, K9b) : ses inconnues sont ses
+	// deux lettres libres, lues par le registre — rien à deviner
+	const isSystem =
+		name === 'solve' && finalArgs !== null && systemEquations(finalArgs.expression) !== null;
+	if (
+		finalArgs !== null &&
+		finalArgs.variable === null &&
+		name !== 'eval' &&
+		name !== 'equiv' &&
+		!isSystem
+	) {
 		const parsed = parseCommandExpression(finalArgs.expression).ast;
 		if (derivesFunction) finalArgs = { ...finalArgs, variable: INTERNAL_LETTER };
 		else if (parsed !== undefined) {

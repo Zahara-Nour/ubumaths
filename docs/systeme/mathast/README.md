@@ -74,7 +74,7 @@ test, ~14 000 cas (`it(`/`test(`).
 - `differentiation/` — `differentiate`
 - `integration/` — `integrate` (primitives, intégrales définies, numérique)
 - `limits/` — limites (dont `analyzeSign` unilatéral de `limits/one-sided.ts`)
-- `solve/` — `solve`, `solveEquation`
+- `solve/` — `solve`, `solveEquation` ; `solve/linear-system.ts` : systèmes 2 × 2 du premier degré (`solveLinearSystem`, voir « Systèmes de deux équations » plus bas)
 - `reciprocal/` — `computeReciprocal` : f⁻¹ sur un intervalle, ensembles de départ et d'arrivée, étapes, refus (non bijective — sin, cos, tan : arcsin… nommée, sans commande —, constante, ne sait pas) — voir [reciproque.md](reciproque.md)
 - `domain/` — `computeDomain`, `findZeros`, intervalles
 - `periodic-points/` — **la** forme des valeurs qui reviennent (points de base + période commune + points isolés, ADR 0047) et ses opérations : réunion, points communs, différence, appartenance, mise en écriture. Exact quand les points se lisent `c + qπ` ; comparaison approchée sur demande de l'appelant (le solveur seul). N'importe ni `domain/` ni `solve/` : `PeriodicExclusion` (`basePoints`, `isolatedPoints`) et `PeriodicSolutionFamily` (`isolatedSolutions`) passent par elle
@@ -435,6 +435,28 @@ l'inconnue à chercher. » Seule une identité (`a + b = b + a`) se conclut enco
 Rappel du contrat (`types.ts`) : un échec du solveur vaut `no-solution` + `error`, sans
 `conclusive` ; tout appelant teste `isSolverFailure` avant le statut. Tests :
 `solve/__tests__/inconnue-non-precisee.test.ts`.
+
+**Systèmes de deux équations à deux inconnues** (K9b du chantier `calculatrice`, 2026-12-06).
+`.résoudre ÉQ1 et ÉQ2` (ou `ÉQ1 ; ÉQ2`) : `cli/commands/solve-system.ts` lit la ligne
+(`systemEquations` coupe au premier niveau sur le mot `et` ou sur `;`, seulement si chaque morceau
+porte un signe de relation — `x^2 = 4 ; t` reste une équation en t, `dans [0;1]` est déjà retiré
+par la lecture des mots-clés), `solve/linear-system.ts` résout. Chaque équation est lue
+a·u + b·v + c = 0 sur sa forme canonique (`linearCoefficientsOf` : `polynomialCoefficients` en u
+puis en v, coefficients sans lettre), puis Cramer en valeurs exactes (`exactValueToShow`) ; un
+déterminant nul est tranché sur les valeurs numériques (coefficients constants), puis : lignes
+incompatibles → ∅, proportionnelles → une droite de solutions (v en fonction de u, ou u fixé et
+v libre), deux identités → ℝ². Le couple unique est remis dans les deux équations avant d'être
+rendu (garde-fou). Inconnues : les lettres libres après remplacement des valeurs du contexte
+(`e`, `π`, `i` n'en sont pas), dans l'ordre alphabétique. Réponse (LaTeX) :
+`S = \left\{ \left( 2 \,;\, 1 \right) \right\}` ; infinité :
+`S = \left\{ \left( x \,;\, 1 - x \right),\; x \in \mathbb{R} \right\}` ; aucune : `S = \emptyset` ;
+lettres autres que x et y : préfixe `\text{Couples } \left( a \,;\, b \right) : `. Le couple unique
+range ses coordonnées (`quantities` : `solution1` = première inconnue, `solution2` = seconde,
+`label` = la lettre, `fraction` si rationnelle) et sa valeur approchée (`approximateLatex`, 4
+décimales). Refus (code `INPUT_REFUSED`, constantes exportées `SYSTEM_*_MESSAGE`) : pas du premier
+degré, plus de deux équations ou d'inconnues, une inéquation, un intervalle, une seule inconnue.
+Tests : `solve/__tests__/linear-system.test.ts`, `cli/web/__tests__/web-repl-solve-systemes.test.ts`,
+`atelier/__tests__/resoudre-systemes.test.ts`.
 
 Écart V40 (2026-10-13) : **valeur absolue d'une expression affine**. `tryAbsoluteValue`
 (`solve/absolute-value.ts`), premier repli après la classification, remplace la valeur absolue
@@ -2068,8 +2090,10 @@ Doublons qui restent, chacun pour un autre besoin :
   inéquation, une famille sans intervalle, une solution sous condition. `writeTyped` les écrit à la
   française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : le balayage
   (`findNumericRoots` d'`analysis/roots.ts`, exporté) complète TOUJOURS l'exact
-  (`completedZeros`, `solve.command.ts`) — l'exact se dit résolu pour `sin(x²)` ou `cos(1/x)`
-  et ne rend que des solutions de base. Bornes ouvertes ou fermées respectées ; un candidat qui
+  (`completedZeros`, `solve.command.ts`) — sin, cos ou tan d'un argument non affine
+  (`sin(x²)`, `cos(1/x)`) est un échec de l'exact depuis V198 (2026-12-06) : il ne rendait que
+  la période k = 0 de u = α + 2kπ, présentée comme complète ; le balayage donne alors toutes les
+  solutions, approchées. Bornes ouvertes ou fermées respectées ; un candidat qui
   n'annule pas l'expression à l'échelle de ses voisines est un saut (`floor(x) = 0.5`,
   `annulsFunction` de `critical-points.ts`) ; un zéro du balayage à moins d'un demi-pas d'un
   zéro exact est celui-là. Si le balayage ajoute un zéro, ou si l'exact a échoué, l'ensemble

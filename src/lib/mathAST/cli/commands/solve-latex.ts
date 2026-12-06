@@ -695,6 +695,30 @@ export function intervalSolutionQuantities(
 	return rankedQuantities(ordered, variable);
 }
 
+/**
+ * Une coordonnée exacte du couple solution d'un système (K9b), rangée sous
+ * `id` avec son nom (`x`, `y`) : `text` son écriture exacte, `fraction` pour une
+ * valeur rationnelle. `null` sans valeur numérique finie.
+ */
+export function exactCoordinateQuantity(
+	value: MathNode,
+	id: string,
+	label: string
+): AnswerQuantity | null {
+	const shown = exactValueToShow(value);
+	const approximate = computeNumericValue(shown);
+	if (approximate === null || !Number.isFinite(approximate)) return null;
+	const text = toCustom(shown);
+	return {
+		id,
+		label,
+		value: approximate,
+		text,
+		exact: true,
+		...(isRationalWriting(shown) && { fraction: text })
+	};
+}
+
 /** Une solution à ranger : celle du solveur ou un zéro trouvé dans un intervalle. */
 interface RankedSolution {
 	readonly value: MathNode;

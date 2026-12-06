@@ -8,10 +8,11 @@ _Mis à jour le 2026-12-06, après le premier relevé (aucune PR)._
   Conclusion provisoire : non. David a répondu à toutes les questions du rapport (§ 10, « je valide
   tes recos »). Rien n'est lancé en Rust.
 - **Prochaine action** : aucune avant la clôture du chantier `lois-post-bac`. À ce moment-là, la
-  reprise ci-dessous.
+  reprise ci-dessous, qui commence par poser le relevé dans la tâche de nuit.
 - **En attente de David** : le signal « `lois-post-bac` est clos, machine au repos ».
-- **Pièges en cours** : ne pas lancer plusieurs séries de mesures en même temps (le premier relevé
-  a été pris à une charge de 19 à 40 pour 12 cœurs, médianes pessimistes) ; les fonctions du
+- **Pièges en cours** : les mesures se prennent de nuit, par la tâche de nuit, jamais à la main en
+  journée ni plusieurs séries à la fois (le premier relevé a été pris de jour, à une charge de 19 à
+  40 pour 12 cœurs, médianes pessimistes) ; les fonctions du
   grapheur mémoïsent par contenu, changer une constante à chaque appel pour mesurer à froid ; les
   modules à runes (`atelier.svelte.ts`) ne s'importent pas sous `tsx`.
 - **Worktree / branche** : aucun (étude documentaire sur `main`). Un worktree sera à ouvrir pour
@@ -19,21 +20,29 @@ _Mis à jour le 2026-12-06, après le premier relevé (aucune PR)._
 
 ## La reprise, dans l'ordre
 
-1. **Refaire toutes les mesures du § 3 du rapport**, une série à la fois, sans autre session
-   active : calcul symbolique (corpus de l'Atelier, correction), calcul numérique existant, bancs
-   JS contre Rust/WASM. Scripts du premier relevé : `~/Coding/js/ubumaths-etude-rust-wasm/`
-   (hors du dépôt). Rust est installé (rustup, cible `wasm32-unknown-unknown`, `wasm-bindgen-cli`,
-   `wasm-opt`).
-2. **Mesurer ce que `lois-post-bac` a ajouté** (§ 6 du rapport) : quantiles, queues de
-   distribution, binomiale au-delà de n = 1000, loi d'une somme, aire coloriée à bornes glissantes,
-   nuage déplaçable, simulation du théorème central limite, tests sur 10 000 valeurs.
-3. **Mesurer sur iPhone** : petite page de développement qui chronomètre le corpus, ouverte par le
-   lien de `pnpm lien` (code, donc worktree et PR).
-4. **Relevé nocturne du temps de calcul du corpus** : petite PR, sur la convention de
-   `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois).
-5. **Appliquer le critère du § 7 du rapport** et mettre à jour la recommandation. Si les trois
-   conditions sont réunies : proposer le pilote (simulation seule) et écrire un brouillon d'ADR en
-   statut « proposé ». Sinon : classer l'étude et verser le durable dans `docs/systeme/`.
+**Les mesures se prennent de nuit** (David, 2026-12-06) : c'est la tâche de nuit qui les lance,
+machine au repos, en dernière étape, après ses suites de tests (les étapes de la nuit se suivent,
+elles ne tournent pas ensemble). Aucune série n'est relancée à la main en journée.
+
+1. **Poser d'abord le relevé nocturne** (petite PR, worktree) : une étape de plus dans la tâche de
+   nuit, qui chronomètre le corpus de l'Atelier et la correction, sur la convention de
+   `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois). Elle reste en
+   place après l'étude : c'est le suivi durable du temps de calcul.
+2. **Faire jouer par la même étape, quelques nuits seulement, les autres séries du § 3 du
+   rapport** : calcul numérique existant, bancs JS contre Rust/WASM, et ce que `lois-post-bac` a
+   ajouté (§ 6 du rapport : quantiles, queues de distribution, binomiale au-delà de n = 1000, loi
+   d'une somme, aire coloriée à bornes glissantes, nuage déplaçable, simulation du théorème central
+   limite, tests sur 10 000 valeurs). Une série après l'autre. Scripts du premier relevé, à
+   reprendre : `~/Coding/js/ubumaths-etude-rust-wasm/` (hors du dépôt). Rust est installé (rustup,
+   cible `wasm32-unknown-unknown`, `wasm-bindgen-cli`, `wasm-opt`) ; launchd ne lit pas `.zshrc`,
+   le script doit charger `~/.cargo/env` lui-même.
+3. **Mesurer sur iPhone**, de jour : petite page de développement qui chronomètre le corpus,
+   ouverte par le lien de `pnpm lien`. C'est le téléphone qui calcule, la charge du Mac ne compte
+   pas.
+4. **Lire les relevés de plusieurs nuits**, appliquer le critère du § 7 du rapport et mettre à jour
+   la recommandation. Si les trois conditions sont réunies : proposer le pilote (simulation seule)
+   et écrire un brouillon d'ADR en statut « proposé ». Sinon : classer l'étude, retirer les séries
+   ponctuelles de la nuit (le relevé du corpus reste) et verser le durable dans `docs/systeme/`.
 
 ## Restes hors reprise
 

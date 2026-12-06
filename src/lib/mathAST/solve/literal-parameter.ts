@@ -418,7 +418,15 @@ export function tryLiteralParameter(
 		// La valeur elle-même doit exister : e/a (ln(ax) = 1) exige a ≠ 0
 		const condition = parameterCondition(conditions, [value]);
 		if (condition === null) return null;
-		if (condition.kind === 'never') continue;
+		if (condition.kind === 'never') {
+			// La condition des couches seule (√u = −1 : c ⩾ 0 jamais) : pas de
+			// solution. Sinon c'est la VALEUR qui n'existe pas pour ce second
+			// membre : la formule générale ne s'applique pas — `√(x/(x + a)) = 1`,
+			// x = −ak/(k − 1) en k = 1, alors que tout x ≠ 0 convient si a = 0
+			// (revue de V141). Refus, jamais ∅.
+			if (parameterCondition(conditions)?.kind === 'never') continue;
+			return null;
+		}
 		solutions.push({
 			value,
 			exact: solution.exact,
