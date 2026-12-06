@@ -2,18 +2,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 1 (refus et lecture) codée et commitée, pas encore ouverte._
+_Mis à jour le 2026-12-06, PR 1 commitée et poussée (pas ouverte), revue Opus rendue : à corriger._
 
-- **État** : PR 1 = V174, V193, V213, V214 corrigés (tests ordinaires dans
-  `cli/web/__tests__/refus-hors-du-domaine.test.ts`, grille dans `grille-registre.test.ts`) ;
-  V168, V169, V175 clos sans code. Reste V170 à V173 (valeurs approchées), PR 2.
-- **Prochaine action** : PR 1 : relancer la revue `code-reviewer` (Opus) sur `git diff origin/main` si son rapport n'est pas noté ici, (non-régression verte le 2026-12-06 : 54 468 tests, `check:incremental` 0 erreur, `types:cliquet` tenu) ; puis ouvrir la PR et `pnpm pr:merger`. Ensuite PR 2 — évaluateur en haute précision pour les valeurs approchées et
-  `floor`/`ceil`/`round` d'une valeur venue d'un flottant (preuves rouges dans
-  `tests/ecarts/mathast.test.ts › V170…V173`).
+- **État** : PR 1 (V174, V193, V213, V214) sur la branche ; non-régression verte (54 468 tests),
+  `check:incremental` 0, cliquet tenu. Revue Opus : 2 bloquants + 1 important (§ « PR 1 — revue »).
+- **Prochaine action** : `git merge origin/main` ; corriger les 3 points de la revue (tests
+  d'abord) ; relancer les tests ciblés ; ouvrir la PR, `pnpm pr:merger`. Puis PR 2 (V170 à V173,
+  valeurs approchées en haute précision ; preuves rouges dans `tests/ecarts/mathast.test.ts`).
 - **En attente de David** : rien.
-- **Pièges en cours** : `findFirst` rend `undefined`, pas `null`. `normalize` : seuls `exp`, `ln`,
-  `log` d'un complexe sont opaques (`conj`, `cabs`, `Re`, `Im` ont leurs règles). Un refus pris sur
-  l'exact non évaluable casse `1/0` (« Erreur de calcul : … » attendu) : ne pas y revenir.
+- **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact non évaluable
+  casse `1/0` : ne pas y revenir. `normalizeOpaqueNode` ne canonise pas les arguments.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs` ·
   `fix/ecarts-mathast-refus-valeurs`.
 
@@ -64,3 +62,25 @@ Posée et **validée par David le 2026-12-06** (« je valide tes recos ») :
   déplie les fonctions de la session.
 - **V193** : jeton `MOD` du parseur maison (`mod` seul, sans `(`), priorité de × ; le détecteur
   de format envoie `mod` au parseur maison.
+
+## PR 1 — revue Opus (2026-12-06)
+
+1. **Bloquant — `domainRefusalIn` refuse sur un arrondi du flottant** : `arccos(2cos(π/3))`,
+   `sqrt(1-2cos(π/3))`, `sqrt(1-sin(π/4)^2-cos(π/4)^2)` → refus (main : 0). Correction : garder le
+   décimal comme filtre, confirmer par `evaluate(call, { mode: 'exact' })` (refus seulement si
+   l'exact est aussi impossible / reste hors domaine). Ajouter ces trois saisies aux tests.
+2. **Bloquant — `normalize` 2c rend `exp`/`ln`/`log` d'un complexe opaques sans canoniser** :
+   `e^(it)=e^(ti)`, `e^(it)*e^(it)=e^(2it)`, `(e^(it))^2=e^(2it)`, `exp(i*t)=e^(i*t)`,
+   `exp(i*a)*exp(i*b)=exp(i*(a+b))` → false (main : true) ; `areEquivalent` aussi
+   (`e^{ia}e^{ib}` / `e^{i(a+b)}`). Main rendait déjà `exp(2i)` → e^{2i} : le défaut est dans la
+   règle qui lit le coefficient de i quand l'argument n'est pas un pur multiple de i (`exp(i)` → e,
+   `exp(ln2+i)` → 2e). Corriger cette règle, ne pas toucher `exp` en bloc ; ajouter ces égalités
+   aux tests.
+3. **Important — `isLogOfComplex` descend dans `abs`** : `ln(abs(i))`, `ln(|3+4i|)` refusés (main :
+   0 et ln|3+4i|). Ne pas descendre dans `abs`/`cabs`.
+4. Mineurs, même mécanisme, identiques sur main : une expression avec `i` saute le contrôle
+   (`i+ln(-1)`) ; le chemin des égalités n'appelle pas `domainRefusalIn` (`0*ln(0)=0` → true,
+   `ln(0)=0` → false, alors que `ln(0)<1` est refusé). À trancher : dans PR 1 (peu coûteux pour les
+   égalités) ou au registre.
+
+- Vérifié sans finding : `mod` (y compris `mode`, `\bmod`, priorité), V174, temps de calcul.
