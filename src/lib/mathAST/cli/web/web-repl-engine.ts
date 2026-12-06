@@ -173,6 +173,24 @@ import {
 	tooManyRowsMessage,
 	unknownTabulationMessage
 } from '../core/tabulation';
+import {
+	SUM_MAX_TERMS,
+	findThreshold,
+	notASequenceMessage,
+	prepareCondition,
+	readSum,
+	readThreshold,
+	sequenceSum,
+	sumIntegerMessage,
+	sumOrderMessage,
+	sumStartMessage,
+	thresholdAnswer,
+	tooManyTermsMessage,
+	unknownSequenceMessage,
+	type ThresholdTerm
+} from '../core/threshold-sum';
+import { exactTermNode, scientificNode, sizeOf } from '../core/recurrence-exact';
+import { termNode } from '../core/session-sequences';
 import type { KnownKind } from '../core/definition-line';
 import type { LastAnswer } from '../core/calculation-context';
 import {
@@ -965,6 +983,10 @@ export class WebReplEngine {
 
 		// `.tabulate f de 0 à 2 pas 0.5` : le tableau de valeurs (PR C8c)
 		if (cmdName === 'tabulate') return this.executeTabulate(args);
+
+		// `.threshold u(n) < 0.01`, `.sum u de 0 à 10` : seuil et somme d'une suite (K10b)
+		if (cmdName === 'threshold') return this.executeThreshold(args);
+		if (cmdName === 'sum') return this.executeSum(args);
 
 		// Look up command in registry
 		const command = this.registry.get(cmdName);
@@ -2398,6 +2420,116 @@ export class WebReplEngine {
 				rows
 			}
 		};
+	}
+
+	/**
+	 * `.threshold CONDITION` (K10b, Q-K10-5 (a)) : le premier rang n où la
+	 * condition sur les termes de rang n est vraie, et dessous les termes qui
+	 * l'encadrent (« u(6) = 0.015625 et u(7) = 0.0078125. »).
+	 */
+	private executeThreshold(args: string): ReplExecutionResult {
+		const reading = readThreshold(args);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { left, comparator, right } = reading.value;
+		const sides: MathNode[] = [];
+		for (const text of [left, right]) {
+			const parsed = this.parseCalculation(text);
+			if (parsed.ast === undefined) return refusedResult(`« ${text} » ne se lit pas.`);
+			sides.push(parsed.ast);
+		}
+		const prepared = prepareCondition(
+			{ left: sides[0], right: sides[1] },
+			comparator,
+			this.evalState
+		);
+		if (!prepared.ok) return refusedResult(prepared.message);
+		for (const name of prepared.value.names) {
+			const waiting = this.notReadyMessage(name);
+			if (waiting !== null) return refusedResult(waiting);
+		}
+		const found = findThreshold(this.evalState, prepared.value);
+		if (!found.ok) return refusedResult(found.message);
+		const { rank, previous, found: terms } = found.value;
+		const note = `${[previous, terms]
+			.filter((group) => group.length > 0)
+			.map((group) => group.map((term) => this.thresholdTermText(term)).join(', '))
+			.join(' et ')}.`;
+		const answer = thresholdAnswer(rank);
+		return {
+			success: true,
+			output: this.argumentRead ? answer : `${answer}\n${note}`,
+			latex: answer,
+			answer,
+			note
+		};
+	}
+
+	/** `u(7) = 0.0078125`, `u(3) = 1/9 ≈ 0.1111`, `w(4) ≈ 1.9616` : un terme sous le seuil. */
+	private thresholdTermText({ name, term, decimalWritten }: ThresholdTerm): string {
+		const call = `${name}(${term.rank})`;
+		if (term.exact === null && Number.isNaN(term.value)) return `${call} n'a pas de valeur`;
+		if (term.exact !== null && sizeOf(term.exact) <= MAX_EXACT_CHARACTERS) {
+			const result = this.quietLine(toCustom(exactTermNode(term.exact, decimalWritten)));
+			const cell = this.tabulationCell(result);
+			if (cell !== null) {
+				// Une fraction se lit mal à côté d'un seuil décimal : son arrondi aussi
+				const approximate =
+					cell.approximate ?? (cell.text.includes('/') ? result.decimal : undefined);
+				return approximate === undefined
+					? `${call} = ${cell.text}`
+					: `${call} = ${cell.text} ≈ ${approximate}`;
+			}
+		}
+		if (term.exact !== null && !Number.isFinite(term.value)) {
+			return `${call} ≈ ${toCustom(scientificNode(term.exact))}`;
+		}
+		const cell = this.tabulationCell(this.quietLine(String(Number(term.value.toPrecision(15)))));
+		return `${call} ≈ ${cell?.approximate ?? Number(term.value.toPrecision(7))}`;
+	}
+
+	/**
+	 * `.sum NOM de A à B` (K10b, Q-K10-6 (a)) : la somme des termes de rang A à B,
+	 * répondue comme un calcul — exacte si tous les termes le sont, approchée
+	 * sinon. Bornes valuées comme `.tabulate` (`a`).
+	 */
+	private executeSum(args: string): ReplExecutionResult {
+		const reading = readSum(args);
+		if (!reading.ok) return refusedResult(reading.message);
+		const { name } = reading.value;
+		const kind = this.kindOfName(name);
+		if (kind === undefined) return refusedResult(unknownSequenceMessage(name));
+		if (kind !== 'sequence') return refusedResult(notASequenceMessage(name));
+		const waiting = this.notReadyMessage(name);
+		if (waiting !== null) return refusedResult(waiting);
+
+		const bounds: number[] = [];
+		for (const text of [reading.value.from, reading.value.to]) {
+			if (/=|<-/.test(text) || text.startsWith('.')) return refusedResult(boundRefusal(text));
+			const cell = this.tabulationCell(this.quietLine(text));
+			if (cell === null) return refusedResult(boundRefusal(text));
+			bounds.push(cell.value);
+		}
+		const [from, to] = bounds;
+		if (!Number.isInteger(from) || !Number.isInteger(to)) {
+			return refusedResult(sumIntegerMessage());
+		}
+		const firstRank = this.firstRankOf(name);
+		if (from < firstRank) return refusedResult(sumStartMessage(name, firstRank));
+		if (to < from) return refusedResult(sumOrderMessage());
+		const count = to - from + 1;
+		if (count > SUM_MAX_TERMS) return refusedResult(tooManyTermsMessage(count));
+
+		const sum = sequenceSum(this.evalState, name, from, to);
+		if (!sum.ok) return refusedResult(sum.message);
+		const { exact, value, decimalWritten } = sum.value;
+		if (exact !== null)
+			return this.createAutoEvaluationResult(exactTermNode(exact, decimalWritten));
+		if (!Number.isFinite(value)) {
+			return refusedResult('Cette somme est trop grande pour être calculée.');
+		}
+		return saidApproximate(
+			this.createAutoEvaluationResult(termNode(Number(value.toPrecision(15))))
+		);
 	}
 
 	/** A `.stats` refusal worded by the statistics module. */

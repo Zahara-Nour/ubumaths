@@ -70,6 +70,11 @@ montrée par la carte d'une mesure).
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 
+- `.seuil` et `.somme` (K10b du chantier calculatrice) : le registre les sert (`threshold-sum.ts`) ;
+  la conduite ne leur oppose pas le refus des récurrences (`recurrenceRefusalIn`), rend `.seuil` en
+  commande (`n = 7`, les termes qui l'encadrent en note) et `.somme` en calcul (`fullDecimal`
+  compris), comme `u(5)` tapé seul.
+
 - `readContext` : le contexte de calcul tel que l'outil le lit, appliqué à chaque calcul du
   registre (`calculate`, `.tabuler`) et à chaque lecture qui remplace un nom par sa formule
   (`sessionContextOf` : `.intégrer f`, `.dériver f`, `.évaluer`, `.limite`…). La calculatrice en

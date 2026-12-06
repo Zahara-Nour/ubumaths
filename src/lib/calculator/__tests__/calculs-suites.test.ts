@@ -301,3 +301,48 @@ describe('revue de K10a', () => {
 		expect(run('w(n)=5n', { replace: true }).kind).toBe('stored');
 	});
 });
+
+describe('K10b — seuil et somme dans Calculs (Q-K10-5 (a), Q-K10-6 (a))', () => {
+	const HALF = 'u(n+1)=0{,}5u(n)\\text{ avec }u(0)=1';
+
+	it('seuil : n, et dessous les deux termes qui l’encadrent', () => {
+		const run = calculator();
+		run(HALF);
+		const outcome = run('seuil u\\left(n\\right)<0{,}01');
+		expect(shown(outcome)).toBe('n = 7');
+		expect(outcome.kind === 'answer' && outcome.note).toBe('u(6) = 0,015625 et u(7) = 0,0078125.');
+		expect(shown(run('seuil u(n)\\le\\frac{1}{8}'))).toBe('n = 3');
+	});
+
+	it('somme : exacte et approchée comme un calcul, et Ans la garde', () => {
+		const run = calculator();
+		run(HALF);
+		expect(shown(run('somme u de 0 à 3'))).toBe('= 1{,}875');
+		run('t(n+1)=\\frac{t(n)}{3}+1\\text{ avec }t(0)=1');
+		const thirds = run('somme t de 0 à 4');
+		expect(shown(thirds)).toBe('\\dfrac{547}{81} ≈ 6{,}753086');
+		expect(thirds.kind === 'answer' && thirds.ans).toBe('\\dfrac{547}{81}');
+	});
+
+	it('somme d’une suite non exacte : 7 chiffres, jamais 15 (K10-L2)', () => {
+		const run = calculator();
+		run('s(n+1)=\\sqrt{s(n)+2}\\text{ avec }s(0)=0');
+		expect(shown(run('somme s de 0 à 2'))).toMatch(/^≈ 3{,}26\d{4}$/);
+	});
+
+	it('les refus de la calculatrice s’écrivent sans point', () => {
+		const run = calculator();
+		run(HALF);
+		expect(shown(run('somme u'))).toBe('REFUS Écris par exemple somme u de 0 à 10.');
+		expect(shown(run('seuil u(n)=3'))).toBe(
+			'REFUS Un seuil compare avec <, >, ⩽ ou ⩾ : écris par exemple seuil u(n) < 0,01.'
+		);
+		expect(shown(run('seuil u(n)<0'))).toBe('REFUS Pas atteint avant n = 1000.');
+	});
+
+	it('au collège, ou sans l’application Suites : refusés', () => {
+		expect(calculator('college')('somme u de 0 à 3').kind).toBe('refusal');
+		const run = calculator('lycee', ['calculs', 'fonctions']);
+		expect(run('seuil u(n)<1').kind).toBe('refusal');
+	});
+});

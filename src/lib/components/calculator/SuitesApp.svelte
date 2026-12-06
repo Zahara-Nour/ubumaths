@@ -15,6 +15,10 @@
 	une colonne par suite dont l'œil est ouvert, cases Début / Fin (pas 1) ; le
 	nuage reprend ses cases (n ; u(n)). Pas de limite ni de sens de variation
 	automatiques (décision 18). Dans une question, un terme touché se copie.
+
+	Sous le tableau (K10b) : la case Seuil (une condition sur u(n), le premier
+	rang n où elle est vraie) et la case Somme (une suite, ses rangs De / À),
+	calculées par les lignes `seuil …` et `somme …` de Calculs.
 -->
 <script lang="ts">
 	import '#lib/utils/mathlive-styles.ts';
@@ -43,9 +47,13 @@
 		emptyDraft,
 		nextSequenceName,
 		runSequenceTable,
+		runSum,
+		runThreshold,
 		sequencesOf,
+		sumBoundsShown,
 		type RankBounds,
-		type SequenceDraft
+		type SequenceDraft,
+		type SequenceToolOutcome
 	} from '#lib/calculator/suites.ts';
 	import { savedNamesOf, type NameMemory } from '#lib/calculator/names.ts';
 	import { CALCULATOR_SHORTCUTS, type KeyAction } from '#lib/calculator/keyboard.ts';
@@ -70,17 +78,23 @@
 		oncopy?: (latex: string) => void;
 	}
 
-	/** Ce que la saisie attend : la relation (ou la formule), le premier terme, une borne. */
+	/**
+	 * Ce que la saisie attend : la relation (ou la formule), le premier terme, une
+	 * borne du tableau, la condition du seuil, un rang de la somme.
+	 */
 	type Input =
 		| { readonly kind: 'formula' }
 		| { readonly kind: 'first-term' }
-		| { readonly kind: 'bound'; readonly key: keyof RankBounds };
+		| { readonly kind: 'bound'; readonly key: keyof RankBounds }
+		| { readonly kind: 'threshold' }
+		| { readonly kind: 'sum-bound'; readonly key: keyof RankBounds };
 
 	let { engine, preset, memory, onnames, angleUnit, apps, oncopy }: Props = $props();
 
 	// Constantes
 	const TOUCH_QUERY = '(pointer: coarse)';
 	const BOUND_LABELS: Readonly<Record<keyof RankBounds, string>> = { from: 'Début', to: 'Fin' };
+	const SUM_LABELS: Readonly<Record<keyof RankBounds, string>> = { from: 'De', to: 'À' };
 	const BOUND_KEYS = ['from', 'to'] as const;
 	const COPY_LABELS: Readonly<Record<CopyChoice['kind'], string>> = {
 		exact: 'exacte',
@@ -105,6 +119,12 @@
 	let view = $state<'tableau' | 'nuage'>('tableau');
 	/** Les cases Début / Fin (LaTeX), vides = défaut */
 	let bounds = $state<RankBounds>({ from: '', to: '' });
+	/** La condition de la case Seuil (LaTeX), vide = rien à chercher */
+	let threshold = $state('');
+	/** La suite de la case Somme, `null` = la première de la liste */
+	let sumName = $state<string | null>(null);
+	/** Les rangs De / À de la somme (LaTeX), vides = défaut */
+	let sumBounds = $state<RankBounds>({ from: '', to: '' });
 	/** Le terme touché, à copier : sa suite et son rang */
 	let picked = $state<{ name: string; n: string } | null>(null);
 	/** Le dernier tableau sans refus : il reste affiché sous un refus */
@@ -136,6 +156,27 @@
 		return lastTable;
 	});
 	const tableRefusal = $derived(table.kind === 'refusal' ? table.message : null);
+	const toolSettings = $derived({ engine, memory, angleUnit, preset, ...(apps && { apps }) });
+	const thresholdOutcome = $derived.by((): SequenceToolOutcome => {
+		void version;
+		return runThreshold(threshold, toolSettings);
+	});
+	/** La suite sommée : celle choisie si elle existe encore, sinon la première */
+	const sumTarget = $derived(
+		sequences.find((entry) => entry.name === sumName)?.name ?? sequences[0]?.name ?? null
+	);
+	const sumOutcome = $derived.by((): SequenceToolOutcome => {
+		void version;
+		return runSum(sumTarget === null ? null : { name: sumTarget, bounds: sumBounds }, toolSettings);
+	});
+	const sumShownBounds = $derived.by((): RankBounds => {
+		void version;
+		return sumBoundsShown(sumTarget === null ? null : { name: sumTarget, bounds: sumBounds }, {
+			engine,
+			memory,
+			angleUnit
+		});
+	});
 	const clouds = $derived(cloudsOf(table));
 	/** Ce que le lecteur d'écran entend à chaque recalcul : une phrase, pas 200 lignes */
 	const tableStatus = $derived.by(() => {
@@ -159,11 +200,18 @@
 		const sign = image.exact.startsWith('\\approx') ? '' : '= ';
 		return { latex: `${head} ${sign}${image.exact}${approx}`, image };
 	});
+	/** Ce que la saisie remplit : le tableau, le seuil, la somme ou la suite. */
+	const inputTitle = $derived.by(() => {
+		if (input?.kind === 'bound') return 'Tableau :';
+		if (input?.kind === 'threshold') return 'Seuil :';
+		if (input?.kind === 'sum-bound') return 'Somme :';
+		return draft === null ? '' : `Suite ${draft.name} :`;
+	});
 	const prompt = $derived.by(() => {
-		if (input === null || draft === null) {
-			return input?.kind === 'bound' ? `${BOUND_LABELS[input.key]} =` : '';
-		}
-		if (input.kind === 'bound') return `${BOUND_LABELS[input.key]} =`;
+		if (input?.kind === 'bound') return `${BOUND_LABELS[input.key]} =`;
+		if (input?.kind === 'sum-bound') return `${SUM_LABELS[input.key]} =`;
+		if (input?.kind === 'threshold') return 'le premier n tel que';
+		if (input === null || draft === null) return '';
 		if (input.kind === 'first-term') return `${draft.name}(${draft.firstIndex}) =`;
 		return draft.mode === 'explicit' ? `${draft.name}(n) =` : `${draft.name}(n+1) =`;
 	});
@@ -224,7 +272,29 @@
 	function showView(next: 'tableau' | 'nuage') {
 		view = next;
 		picked = null;
-		if (input?.kind === 'bound') cancelInput();
+		if (input?.kind === 'bound' || input?.kind === 'threshold' || input?.kind === 'sum-bound') {
+			cancelInput();
+		}
+	}
+
+	/** La case Seuil : la saisie demande la condition, avec ce qui y est déjà tapé. */
+	function startThreshold() {
+		message = null;
+		confirming = null;
+		draft = null;
+		picked = null;
+		input = { kind: 'threshold' };
+		latex = threshold;
+	}
+
+	/** Un rang De / À de la somme : la saisie le demande. */
+	function startSumBound(key: keyof RankBounds) {
+		message = null;
+		confirming = null;
+		draft = null;
+		picked = null;
+		input = { kind: 'sum-bound', key };
+		latex = sumBounds[key];
 	}
 
 	/** Une case Début / Fin : la saisie la demande, avec ce qui y est déjà tapé. */
@@ -246,6 +316,17 @@
 		if (input === null) return false;
 		if (input.kind === 'bound') {
 			bounds = { ...bounds, [input.key]: typed.trim() };
+			input = null;
+			return true;
+		}
+		if (input.kind === 'sum-bound') {
+			sumBounds = { ...sumBounds, [input.key]: typed.trim() };
+			input = null;
+			return true;
+		}
+		if (input.kind === 'threshold') {
+			// La virgule du clavier de l'ordinateur (`0,01`) s'écrit comme celle du pavé (`0{,}01`)
+			threshold = typed.trim().replace(/(\d),(?=\d)/g, '$1{,}');
 			input = null;
 			return true;
 		}
@@ -314,6 +395,25 @@
 		{@html html}
 	{:else}
 		<span class="font-mono text-sm">{source}</span>
+	{/if}
+{/snippet}
+
+{#snippet toolAnswer(outcome: SequenceToolOutcome, label: string)}
+	{#if outcome.kind === 'refusal'}
+		<span class="text-xs text-destructive" role="status">{outcome.message}</span>
+	{:else if outcome.kind === 'answer'}
+		<span class="flex flex-wrap items-baseline gap-x-1.5" role="status" aria-label={label}>
+			{#if outcome.text !== undefined}
+				<span>{outcome.text}</span>
+			{:else}
+				{#if outcome.exact !== undefined}{@render math(outcome.exact)}{/if}
+				{#if outcome.approx !== undefined}
+					<span class={outcome.exact === undefined ? '' : 'text-muted-foreground'}>
+						{@render math(`${outcome.relation === '≈' ? '\\approx' : '='} ${outcome.approx}`)}
+					</span>
+				{/if}
+			{/if}
+		</span>
 	{/if}
 {/snippet}
 
@@ -521,6 +621,69 @@
 				</span>
 			</div>
 		{/if}
+		{#if sequences.length > 0}
+			<!-- Seuil et somme (K10b, Q-K10-5 (a), Q-K10-6 (a)) -->
+			<div
+				class="calculatrice-outils shrink-0 space-y-1 rounded-lg border border-border p-2 text-sm"
+				role="group"
+				aria-label="Seuil et somme"
+			>
+				<div class="flex flex-wrap items-center gap-1.5">
+					<span class="w-14 shrink-0 text-xs text-muted-foreground">Seuil</span>
+					<Button
+						variant={input?.kind === 'threshold' ? 'secondary' : 'outline'}
+						size="sm"
+						class="h-8 gap-1.5 text-xs"
+						aria-label={threshold === ''
+							? 'Seuil : taper une condition'
+							: `Seuil, condition ${speakLatexInFrench(threshold)} : modifier`}
+						onclick={startThreshold}
+					>
+						{#if threshold === ''}
+							<span class="text-muted-foreground">Condition</span>
+						{:else}
+							{@render math(threshold)}
+						{/if}
+					</Button>
+					{@render toolAnswer(thresholdOutcome, 'Seuil')}
+				</div>
+				{#if thresholdOutcome.kind === 'answer' && thresholdOutcome.note !== undefined}
+					<span class="block pl-15.5 text-xs text-muted-foreground">{thresholdOutcome.note}</span>
+				{/if}
+				<div class="flex flex-wrap items-center gap-1.5">
+					<span class="w-14 shrink-0 text-xs text-muted-foreground">Somme</span>
+					{#if sequences.length > 1}
+						<span class="flex gap-0.5" role="group" aria-label="Suite sommée">
+							{#each sequences as entry (entry.name)}
+								<Button
+									variant={sumTarget === entry.name ? 'secondary' : 'ghost'}
+									size="sm"
+									class="h-8 px-2"
+									aria-pressed={sumTarget === entry.name}
+									aria-label="Sommer les termes de {entry.name}"
+									onclick={() => (sumName = entry.name)}>{@render math(entry.name)}</Button
+								>
+							{/each}
+						</span>
+					{:else if sumTarget !== null}
+						{@render math(sumTarget)}
+					{/if}
+					{#each BOUND_KEYS as key (key)}
+						<Button
+							variant={input?.kind === 'sum-bound' && input.key === key ? 'secondary' : 'outline'}
+							size="sm"
+							class="h-8 gap-1.5 text-xs"
+							aria-label="Somme, {SUM_LABELS[key]} {sumShownBounds[key]} : modifier"
+							onclick={() => startSumBound(key)}
+						>
+							<span class="text-muted-foreground">{SUM_LABELS[key]}</span>
+							{#if sumShownBounds[key] !== ''}{@render math(sumShownBounds[key])}{/if}
+						</Button>
+					{/each}
+					{@render toolAnswer(sumOutcome, 'Somme')}
+				</div>
+			</div>
+		{/if}
 	{:else}
 		<!-- Le nuage des termes : les cases du tableau -->
 		<div class="relative min-h-0 flex-1 overflow-hidden rounded-lg border border-border">
@@ -555,8 +718,7 @@
 		<div class="calculatrice-saisie shrink-0 space-y-1 border-t border-border pt-2">
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				<span class="text-sm font-semibold">
-					{#if input.kind === 'bound'}Tableau :{:else if draft !== null}Suite {draft.name} :{/if}
-					{prompt}
+					{`${inputTitle} ${prompt}`.trim()}
 				</span>
 				<span class="flex gap-1">
 					{#if input.kind === 'bound'}
@@ -570,6 +732,27 @@
 								bounds = { ...bounds, [key]: '' };
 								cancelInput();
 							}}>Par défaut</Button
+						>
+					{:else if input.kind === 'sum-bound'}
+						{@const key = input.key}
+						<Button
+							variant="ghost"
+							size="sm"
+							class="h-7 text-xs"
+							onclick={() => {
+								sumBounds = { ...sumBounds, [key]: '' };
+								cancelInput();
+							}}>Par défaut</Button
+						>
+					{:else if input.kind === 'threshold' && threshold !== ''}
+						<Button
+							variant="ghost"
+							size="sm"
+							class="h-7 text-xs"
+							onclick={() => {
+								threshold = '';
+								cancelInput();
+							}}>Effacer</Button
 						>
 					{/if}
 					<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelInput}

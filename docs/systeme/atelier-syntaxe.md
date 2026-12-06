@@ -49,6 +49,8 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 | asymptotes (C10b-4)             | `.asymptotes EXPR [pour VAR] [dans INTERVALLE]`              | `.asymptotes (2x+1)/(x-1)` · `.asymptotes tan(x) dans ]-5;5[`        |
 | réciproque                      | `.réciproque FONCTION [sur INTERVALLE]`                      | `.réciproque f` · `.réciproque x^2 sur [0;+∞[`                       |
 | tabuler (ordre fixe, lot 3)     | `.tabuler FONCTION [de A à B pas P]`                         | `.tabuler f de -2 à 3 pas 0,5` · `.tabuler f`                        |
+| seuil (K10b)                    | `.seuil CONDITION SUR u(n)`                                  | `.seuil u(n) < 0,01` → `n = 7` · `.seuil v(n) > 50u(n)`              |
+| somme (K10b)                    | `.somme SUITE de A à B`                                      | `.somme u de 0 à 10` · `.somme u(n) de 1 à a`                        |
 | relever (ordre fixe, géométrie) | `.relever E1 ; E2 quand T va de A à B pas P [dans X ; Y]`    | `.relever AM ; S quand M va de 0 à 1 pas 0,05 dans X ; Y`            |
 | domaine                         | `.domaine EXPR [pour VAR]`                                   | inchangé (un seul argument)                                          |
 | simplifier / factoriser         | `.commande EXPR [avec CONDITION \| dans ENSEMBLE]`           | `.simplifier (x^2-1)/(x+1) avec x ≠ -1`                              |

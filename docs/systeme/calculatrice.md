@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a, seuil et somme en K10b)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -477,16 +477,17 @@ _Vérifié le 2026-12-06._
 - **Gardée** : champ `resoudre` de l'état (lycée seulement ; 50 résolutions ; bornes 200
   caractères, liste blanche, forgée → vidée) ; question : le temps de la question.
 
-## Suites (K10a, lycée)
+## Suites (K10a et K10b, lycée)
 
 - **Où** : `suites.ts` (cases d'une suite, tableau, nuage), `SuitesApp.svelte` (écran) ;
   branchée dans la coquille et dans le panneau d'une question (`apps` transmis). Décision 18,
-  phase 0 de K10 validée le 2026-12-06 ; seuil et somme viennent en K10b (registre).
+  phase 0 de K10 validée le 2026-12-06 ; seuil et somme en K10b (`.seuil`, `.somme` du registre).
 - **Une seule mémoire** (Q-K10-2 (a)) : les suites sont des objets de la mémoire des noms
   (`sequencesOf`), tapées dans Calculs ou définies dans Suites. Dans Calculs (lycée, Suites
   présente : `hasApp('suites', …)`), `u(n+1) = 0,5u(n) + 3 avec u(0) = 3`, `u_{n+1} = 2u_n avec
 u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés par la conduite,
-  exacte et approchée ; `tabuler u`, `évaluer v en n=3` acceptés ; `u(0) = 5` seul change le
+  exacte et approchée ; `tabuler u`, `évaluer v en n=3` acceptés ; `seuil u(n) < 0,01` et
+  `somme u de 0 à 10` aussi (K10b, `APP_COMMANDS` : Suites seulement) ; `u(0) = 5` seul change le
   premier terme (« Premier terme changé. », `firstTermLine`). Un terme sans écriture exacte
   (`√(u(n) + 2)`) : l'approchée seule à 7 chiffres, `Ans` en pleine précision (`approximateOnly`
   de `outcomeOf`). Bande « Mémoire » : `u(n+1) = … ; u(0) = 3`, toucher insère `u(▢)` ; gardées
@@ -512,9 +513,18 @@ u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés
   tableau (`cloudsOf`, aucun second calcul) en points sur le grapheur (`overlay`, axe `n`),
   cadrés à chaque tableau (`cloudViewport`), « Ajuster ». Pas de limite ni de sens de variation
   automatiques (décision 18). Dans une question, un terme touché propose exacte / approchée.
+- **Seuil et somme** (K10b, Q-K10-5 (a), Q-K10-6 (a)) : sous le tableau, la case Seuil (une
+  condition sur u(n), tapée dans la saisie ; `runThreshold` passe la ligne `seuil …` de Calculs) répond
+  `n = 7` et dessous les termes qui l'encadrent (la `note` du registre : « u(6) = 0,015625 et
+  u(7) = 0,0078125. ») ; la case Somme (une suite au choix, rangs De / À ; `runSum`, ligne `somme …`)
+  répond comme un calcul — De vide = premier rang de la suite, À vide = De + 10 (`sumDefaults`).
+  Dans Calculs, `somme` est répondue comme un calcul (exacte, approchée à 7 chiffres, `Ans` la garde :
+  `asCommand` faux) ; `seuil` comme une commande, sa note dessous ; les refus du registre perdent
+  le point de `.seuil` / `.somme` (`SEQUENCE_USAGE`). Le calcul est celui du registre
+  (`cli/core/threshold-sum.ts`, voir [mathast/README.md](mathast/README.md)).
 - **Clavier** : bloc de 12 touches (Q-K10-8 : u(n) v(n) w(n) avec √ x² ▢^▢ ln eˣ π < Outils),
   touche de l'application `n` au pavé fixe (`RANK_KEY`).
-- **Pas gardé** : l'œil, les cases Début / Fin et l'onglet (comme Fonctions) ; les suites, oui,
+- **Pas gardé** : l'œil, les cases Début / Fin, Seuil, Somme et l'onglet (comme Fonctions) ; les suites, oui,
   avec les noms.
 
 _Vérifié le 2026-12-06._

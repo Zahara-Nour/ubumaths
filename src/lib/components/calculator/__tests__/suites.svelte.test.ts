@@ -104,4 +104,21 @@ describe('Suites', () => {
 		expect(container.textContent).toContain('Suite u : u(n) =');
 		expect(container.textContent).not.toContain('Premier terme');
 	});
+
+	it('K10b : la case Somme sous le tableau, une suite au choix ; Seuil ouvre la saisie', async () => {
+		const { container } = await mount(['u(n+1)=0{,}5u(n)\\text{ avec }u(0)=1', 'v(n)=2n+1']);
+		const tools = container.querySelector('[aria-label="Seuil et somme"]') as HTMLElement;
+		const sum = () =>
+			(tools.querySelector('[aria-label="Somme"]') as HTMLElement).textContent?.replace(/\s+/g, '');
+		// De 0 à 10 par défaut, comme le tableau : 2 − 0,5^10
+		expect(sum()).toContain('1,9990234375');
+		await userEvent.click(
+			tools.querySelector('[aria-label="Sommer les termes de v"]') as HTMLElement
+		);
+		expect(sum()).toContain('121');
+		await userEvent.click(
+			tools.querySelector('[aria-label="Seuil : taper une condition"]') as HTMLElement
+		);
+		expect(container.textContent).toContain('Seuil : le premier n tel que');
+	});
 });

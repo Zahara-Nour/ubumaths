@@ -175,7 +175,11 @@ describe('le catalogue des commandes', () => {
 			// avant, elle n'a rien à convertir. Le décor ressemble donc à un
 			// atelier où l'élève a déjà travaillé, pas à un moteur vierge — posé
 			// par la mémoire des objets, comme dans la console (PR C9b)
-			const result = consoleSession('a = 3', 'f(x) = x^2', '1200[m]').run(
+			// `.seuil`, `.somme` (K10b) : leur exemple cite une suite, déclarée par son décor
+			const sequences = Object.entries(command.exampleSetup ?? {})
+				.filter(([key]) => /^[A-Za-z]\(n\)$/.test(key))
+				.map(([key, definition]) => `${key} = ${definition}`);
+			const result = consoleSession('a = 3', 'f(x) = x^2', '1200[m]', ...sequences).run(
 				resolveCommand(command.example)
 			);
 			expect(

@@ -16,6 +16,8 @@ import {
 	emptyDraft,
 	nextSequenceName,
 	runSequenceTable,
+	runSum,
+	runThreshold,
 	sequencesOf,
 	type SequenceDraft
 } from '../suites';
@@ -279,5 +281,53 @@ describe('la fenêtre du nuage', () => {
 			])
 		).toEqual({ xMin: -1, xMax: 2, yMin: 1, yMax: 3 });
 		expect(cloudViewport([{ name: 'u', points: [] }])).toBeNull();
+	});
+});
+
+describe('K10b — les cases Seuil et Somme sous le tableau', () => {
+	/** La réponse d'une case comme l'écran la montre : exacte, relation, approchée. */
+	function shownTool(outcome: ReturnType<typeof runSum>): string {
+		if (outcome.kind !== 'answer') return outcome.kind;
+		return [outcome.exact, outcome.relation, outcome.approx].filter(Boolean).join(' ');
+	}
+
+	function withHalf(): NameMemory {
+		const memory = createNameMemory();
+		defineSequence(draft({ formula: '0{,}5u\\left(n\\right)', firstTerm: '1' }), settings(memory));
+		return memory;
+	}
+
+	it('Seuil : vide, rien ; sinon n et les termes qui l’encadrent', () => {
+		const memory = withHalf();
+		expect(runThreshold('', settings(memory))).toEqual({ kind: 'none' });
+		const outcome = runThreshold('u\\left(n\\right)<0{,}01', settings(memory));
+		expect(outcome.kind === 'answer' && outcome.exact).toBe('n = 7');
+		expect(outcome.kind === 'answer' && outcome.note).toBe('u(6) = 0,015625 et u(7) = 0,0078125.');
+		expect(runThreshold('u(n)<0', settings(memory))).toEqual({
+			kind: 'refusal',
+			message: 'Pas atteint avant n = 1000.'
+		});
+	});
+
+	it('Somme : De et À par défaut comme le tableau (premier rang, dix de plus)', () => {
+		const memory = withHalf();
+		expect(runSum(null, settings(memory))).toEqual({ kind: 'none' });
+		const all = runSum({ name: 'u', bounds: { from: '', to: '' } }, settings(memory));
+		// 1 + 0,5 + … + 0,5^10 = 2 − 0,5^10
+		expect(shownTool(all)).toBe('1{,}9990234375');
+		const three = runSum({ name: 'u', bounds: { from: '0', to: '3' } }, settings(memory));
+		expect(shownTool(three)).toBe('= 1{,}875');
+	});
+
+	it('Somme : un rang qui n’est pas entier, un refus du registre', () => {
+		const memory = withHalf();
+		expect(runSum({ name: 'u', bounds: { from: '0{,}5', to: '' } }, settings(memory))).toEqual({
+			kind: 'refusal',
+			message: 'De : un rang entier, comme 0 ou 10.'
+		});
+		expect(runSum({ name: 'u', bounds: { from: '5', to: '3' } }, settings(memory))).toEqual({
+			kind: 'refusal',
+			message: 'La fin doit être après le début.'
+		});
 	});
 });

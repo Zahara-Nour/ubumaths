@@ -220,6 +220,9 @@ const TRIGONOMETRY_TEXT = /(?<![A-Za-z])(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
 const RECURRENCE_LIMIT =
 	/^« ?([A-Za-z]) ?» est une suite récurrente|^([A-Za-z]) est une suite récurrente : \.limite/;
 
+/** `.seuil u(n) < 0,01`, `.somme u de 0 à 10` cités par un refus du registre (K10b). */
+const SEQUENCE_USAGE = /\.(seuil|somme)(?= )/g;
+
 const RECURRENCE_LIMIT_MESSAGE =
 	'La limite d’une suite récurrente se conjecture avec le tableau des termes.';
 
@@ -465,7 +468,9 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	if (preview.kind !== 'reponse' && !law) return refusal(NOT_KEPT);
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
 	// dernière réponse, que relit la ligne suivante (`ans`)
-	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
+	// `somme` (K10b) se répond comme un calcul : exacte, approchée dessous, et `Ans` la garde
+	const asCommand = command !== undefined && command !== 'somme';
+	const outcome = outcomeOf(runInput(session, text), asCommand, angleUnit, ans);
 	if (command === SOLVE_COMMAND) {
 		return solveOutcome({ session, text, interval: solveInterval, angleUnit, ans }, outcome);
 	}
@@ -475,6 +480,10 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		RECURRENCE_LIMIT.test(outcome.message)
 	) {
 		return refusal(RECURRENCE_LIMIT_MESSAGE);
+	}
+	if (outcome.kind === 'refusal' && (command === 'seuil' || command === 'somme')) {
+		// L'usage écrit comme dans la calculatrice : sans point (K10b)
+		return refusal(outcome.message.replace(SEQUENCE_USAGE, '$1'));
 	}
 	return outcome.kind === 'refusal'
 		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }

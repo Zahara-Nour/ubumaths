@@ -1660,7 +1660,7 @@ lettres ») est refusé aussi. Test : `src/lib/atelier/__tests__/fonction-sans-p
 | Source                     | Où                            | Exemples                                                                                                               |
 | -------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | registre du moteur         | `WebReplEngine.getCommands()` | `.dériver`, `.résoudre`, `.intégrer`, `.variations`, `.taylor`, `.diviser`, `.décomposer`                              |
-| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.exact`, `.décimal`                                                            |
+| branchées hors registre    | table `OFF_REGISTRY`          | `.convertir`, `.stats`, `.ajustement`, `.seuil`, `.somme`, `.exact`, `.décimal`                                        |
 | servies par l'atelier seul | `ATELIER_ONLY_COMMANDS`       | `.factoriser`, `.développer` (aussi au registre : même calcul), `.réciproque`, `.limite`, `.simuler`, `.relever`, lois |
 
 La table `TRANSLATIONS` donne pour chaque commande son nom français, sa description, son exemple
@@ -3848,7 +3848,8 @@ max(2,5 ; x)` puis `f(1)` répond `5/2` (avant le 2026-10-13 : « Écriture non 
 4. Les tests du catalogue rejouent **chaque exemple** (`commands.test.ts`, `aide-calcul.test.ts`) :
    un exemple qui refuse ou rend une ligne vide fait échouer la suite. Un exemple qui cite des
    objets déclare son décor dans `exampleSetup` (`stageExampleSetup`) : `L` → une liste, `f(x)` →
-   une fonction, `point:A` et `value:S` → un point et une valeur écrits comme dans Calcul
+   une fonction, `u(n)` → une suite (`.seuil`, `.somme` ; posée aussi dans la console du test des
+   commandes du registre), `point:A` et `value:S` → un point et une valeur écrits comme dans Calcul
    (`.relever`, dont l'exemple est le problème de l'aire).
 
 **Une action de carte** — ajouter l'action au type dans `BY_KIND` (`actions.ts`), puis son traitement dans

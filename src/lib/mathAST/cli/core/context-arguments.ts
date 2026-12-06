@@ -262,6 +262,12 @@ function citesTerm(
 const RANK_COMMANDS: ReadonlySet<string> = new Set(['solve', 'variations', 'limit']);
 
 /**
+ * `.seuil` et `.somme` (K10b du chantier calculatrice) parcourent les termes
+ * d'une suite, récurrente comprise, rang après rang (`threshold-sum.ts`).
+ */
+const SEQUENCE_COMMANDS: ReadonlySet<string> = new Set(['threshold', 'sum']);
+
+/**
  * Le refus d'une commande de calcul qui cite une suite RÉCURRENTE (PR C5), ou
  * `null` : ses termes s'itèrent un par un, aucune commande ne l'étudie. `.dériver`
  * et `.limite` gardent leur phrase ; une commande d'écriture écrit ce qui est tapé.
@@ -271,7 +277,13 @@ export function recurrenceRefusalIn(
 	typed: string,
 	context: CalculationContext
 ): string | null {
-	if (context.recurrences === undefined || WRITING_COMMANDS.has(command)) return null;
+	if (
+		context.recurrences === undefined ||
+		WRITING_COMMANDS.has(command) ||
+		SEQUENCE_COMMANDS.has(command)
+	) {
+		return null;
+	}
 	for (const name of context.recurrences.keys()) {
 		if (!citesName(typed, name) && !citesTerm(typed, name, context)) continue;
 		// `.dériver u` : la suite elle-même ; `.dériver u(2)`, un terme : le refus des récurrences
