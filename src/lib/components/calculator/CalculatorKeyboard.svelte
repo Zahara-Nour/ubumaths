@@ -267,6 +267,10 @@
 	.calc-keyboard-full .calc-tools {
 		height: 21rem;
 	}
+	/* Ordinateur (clavier en bloc) : la liste défile sous la saisie au lieu de l'écraser (V229) */
+	.calc-keyboard:not(.calc-keyboard-full) .calc-tools {
+		max-height: min(21rem, 40dvh);
+	}
 	/* Couché : quatre rangées de touches, moins la ligne « ‹ Clavier » */
 	.calc-keyboard-wide .calc-tools {
 		height: 8.75rem;
