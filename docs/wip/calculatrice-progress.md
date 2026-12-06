@@ -1829,3 +1829,56 @@ l'Atelier et la calc). Rien codé.
   `runStatistics` laisse remonter `SecurityError` (profondeur > 100), déjà sur `main`.
 - Écran : script Playwright (Chromium) pas allé au-delà de l'accueil (bouton « Fonctions » non
   trouvé, 3 essais) ; le chemin d'affichage d'un refus de case n'a pas changé.
+
+### K12 — Probabilités : phase 0 (2026-12-06, worktree `calculatrice-k12`, À VALIDER par David)
+
+**Sonde** (calc et `runInput` d'un `new Atelier()`, mêmes lignes) :
+
+- Déjà juste dans Calculs : `5!` → 120, `3 parmi 10` → 120, `\binom{10}{3}` → 120.
+- Au registre, prêt : `.binomiale X 10 0,3` (loi, tableau, bâtons, E, V, σ, seuil), puis
+  `P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)` ; `.geometrique Y 0,2` de même. Dans la calc
+  aujourd'hui : « « binomiale » n'est pas dans cette calculatrice » (pas d'application).
+- Le registre écrit les probabilités à **3 décimales** (`P(X ⩽ 4) ≈ 0,850`).
+- **Manque au registre** : la variable aléatoire donnée par un tableau (valeurs, probabilités).
+  Le calcul existe pour le bloc ```loi (`statistics/random-variable.ts` : E, V, σ, refus si la
+  somme ≠ 1), mais aucune commande ne le pose.
+- Écart vu : `C(10;3)` → la calc dit « Les points ne sont pas dans cette calculatrice. »,
+  l'Atelier dit mieux « … pour une combinaison, écris 3 parmi 10. ».
+
+**Comportements proposés**
+
+- _Nominal_ — Lycée, tuile Probabilités : on choisit Binomiale ou Géométrique, on remplit n et p
+  (ou p), et on lit d'office le tableau de la loi, les bâtons, E, V, σ. Une case « Question »
+  prend `P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)` → `P(X ⩽ 4) ≈ 0,8497317`. Une case
+  « Seuil » prend 0,95 → plus petit k tel que P(X ⩽ k) ⩾ 0,95.
+- _Nominal_ — Troisième choix « Tableau » : une grille Valeur | Probabilité (comme Statistiques) →
+  E(X), V(X), σ(X), exactes quand elles le sont (`E(X) = 21/10 = 2,1`).
+- _Limite_ — p = 0 ou 1, n = 0, n très grand : réponse ou refus du registre, mot pour mot. Somme
+  des probabilités du tableau ≠ 1 → « La somme des probabilités fait 11/10, pas 1. ».
+- _Erreur_ — case vide ou non numérique → la case marquée, « Écris un nombre. » (comme B2).
+- Collège : pas de Probabilités (décision 11), inchangé.
+
+**Questions**
+
+- **Q-K12-1 — Combien de chiffres pour une probabilité ?** Le registre écrit `≈ 0,850` ; un
+  exercice qui demande « arrondir à 10⁻⁴ » ne se fait pas avec ça. (a) 7 chiffres significatifs,
+  comme tout le reste de la calc : `P(X ⩽ 4) ≈ 0,8497317` ; le registre rend la valeur entière
+  aux commandes de loi (`fullPrecision`, déjà là pour les calculs) (reco) ; (b) 3 décimales,
+  la réponse de l'Atelier telle quelle.
+- **Q-K12-2 — Qui écrit la commande du tableau ?** `registre-reference` est close. (a) Ce chantier
+  l'écrit (K12b) : une commande `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3` au registre, même calcul que
+  le bloc ```loi, donc la même réponse dans l'Atelier, `pnpm math` et la calc (reco) ; (b) une
+  autre session s'en charge, K12b l'attend.
+- **Q-K12-3 — Où vont les touches n! et « k parmi n » ?** Le clavier ne montre que les touches de
+  l'application ouverte, et un calcul comme `3 parmi 10 × 0,3³ × 0,7⁷` se tape dans Calculs.
+  (a) Dans Calculs du lycée, rangées dans « Outils › Probabilités » (reco) ; (b) seulement dans
+  l'application Probabilités.
+
+**Découpage** (une PR = une session) :
+
+1. **K12a — Binomiale et géométrique** : tuile Probabilités prête, écran des deux lois,
+   questions et seuil par les commandes du registre (questions de l'application en direct,
+   comme B2 ; valeurs des cases par `readValue`), touches n! et parmi, phrase de `C(10;3)`.
+2. **K12b — Tableau** : commande `.loi` au registre (si Q-K12-2 (a)), puis la grille.
+
+Revue : `code-reviewer` Opus (correction des réponses). Écran : `pnpm voir` + Claude dans Chrome.
