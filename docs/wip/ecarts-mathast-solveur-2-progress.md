@@ -1,19 +1,19 @@
 ---
 title: Lot d'écarts mathast-solveur-2
 date: 2026-12-06
-status: phase 0 posée, en attente de David
+status: PR ouverte
 ---
 
 # Lot `mathast-solveur-2`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, ouverture du lot._
+_Mis à jour le 2026-12-06, PR ouverte._
 
-- **État** : V223 vérifié (bug réel), cause trouvée, phase 0 posée à David (§ Phase 0).
-- **Prochaine action** : réponse de David → tests rouges (`tests/ecarts/mathast.test.ts` + test unitaire de `findNumericRoots`) → correctif → PR.
-- **En attente de David** : la phase 0 de V223.
-- **Pièges en cours** : `calculatrice` travaille sur `.résoudre` (K9b mergé, #3722) ; ne toucher que la recherche approchée.
+- **État** : V223 corrigé (phase 0 validée par David), revu (Opus : 1 finding corrigé, fausse racine près d'un trou isolé), PR ouverte sur `fix/ecarts-mathast-solveur-2`.
+- **Prochaine action** : CI verte → merge ; puis sur `main` : V223 barré au registre, `fait (#PR)` dans `ecarts-lots.md`, journal archivé.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-2` · `fix/ecarts-mathast-solveur-2`.
 
 ## Sonde du 2026-12-06 (avant tout code)
@@ -39,3 +39,13 @@ chose à n'importe quel bord du domaine de définition (ln, racine carrée, 1/x�
 - **Limite** : racine très collée au bord, `ln(x)=x-10` → x ≈ 0,0000454 trouvée.
 - **Erreur (rien à inventer)** : au bord d'une asymptote sans racine (`1/x = 5` cherché du côté
   négatif, `ln(x) = 5 + x`…), aucune fausse solution ajoutée.
+
+Validée par David le 2026-12-06 (« je valide »).
+
+## Correctif
+
+`rootNearDomainEdge` (`roots.ts`) : dans un pas dont une seule extrémité est définie, dichotomie
+sur « défini ou non » jusqu'au bord, puis bissection entre le point défini le plus proche du bord
+et l'échantillon. Le point n'est gardé que si |f| y est presque nul (sinon c'est un saut : près
+de `(eˣ − 1)/x` en 0, l'arrondi simule un changement de signe — finding de la revue Opus), et la
+sonde d'asymptote est raccourcie à la distance au bord. Preuve : `tests/ecarts/mathast.test.ts › V223`.

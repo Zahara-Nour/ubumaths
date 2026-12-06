@@ -664,3 +664,18 @@ describe('V213 — une fonction appliquée à un nombre complexe garde sa partie
 		expect('output' in result ? result.output : '').not.toBe(faux);
 	});
 });
+
+describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée', () => {
+	// Aujourd'hui : le balayage saute le pas [0 ; 0,1], où ln n'est pas défini en 0.
+	it('ln(x)=x-3 dans [-10;10] : les deux solutions', () => {
+		expect(textOf(run('.résoudre ln(x)=x-3 dans [-10;10]'))).toBe('S ≈ {0,0525 ; 4,5052}');
+	});
+
+	it('ln(x)=x-10 dans [-10;10] : la solution collée au bord', () => {
+		expect(textOf(run('.résoudre ln(x)=x-10 dans [-10;10]'))).not.toMatch(/aucune solution/);
+	});
+
+	it('témoin : ln(x)=x+5 n’a pas de solution', () => {
+		expect(textOf(run('.résoudre ln(x)=x+5 dans [-10;10]'))).toMatch(/aucune solution/);
+	});
+});
