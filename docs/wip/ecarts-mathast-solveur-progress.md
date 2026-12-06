@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 en cours
+status: clos — PR 1 (#3716), PR 2 (#3719), PR 3 (#3721) mergées
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 3 ouverte._
+_Mis à jour le 2026-12-06, après #3721._
 
-- **État** : PR 1 (#3716) et PR 2 (#3719) mergées. PR 3 (V141, V142, V150, V198) ouverte, revue faite. V197 clos à part (K9a).
-- **Prochaine action** : CI verte → merge ; puis clore le lot (`ecarts-lots.md`, n° de PR au registre à la place de « PR 3 du lot », versement du journal).
-- **En attente de David** : rien. Tranché le 2026-12-06 : valeurs approchées acceptées sur intervalle borné pour sin(u), u non affine ; refus générique gardé pour V198 (pas « une infinité »).
-- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`.
-- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-reste` · `fix/ecarts-mathast-solveur-reste`.
+- **État** : lot clos. V164 (#3716), V145 à V149 (#3719), V141, V142, V150, V198 (#3721) barrés au registre ; V197 clos par K9a.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien. Tranché : valeurs approchées sur intervalle borné pour sin(u), u non affine ; refus générique pour V198.
+- **Pièges durables** : sin(u) = c, u non affine = échec de l'exact (le balayage sur intervalle borné prend le relais) ; famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`.
+- **Worktree / branche** : aucun.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
