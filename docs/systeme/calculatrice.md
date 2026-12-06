@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs, Probabilités en K12a et K12b)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -311,7 +311,7 @@ lycée de la calculatrice : refusées (décision 13).
 
 - **Où** : `statistiques.ts` (grille, ligne posée, habillage, graphiques), `StatistiquesApp.svelte`
   (écran) ; branchée dans la coquille et dans le panneau d'une question. Deux variables (point
-  moyen, ajustement) : K11b, après V188.
+  moyen, ajustement) : section suivante.
 - **Données** : une grille « Valeur | Effectif » ; la colonne Effectif entièrement vide = une liste
   simple (chaque ligne compte 1), sinon chaque valeur demande son effectif. La case choisie
   s'écrit dans la saisie de la calculatrice (`NaturalField`, clavier de la calculatrice :
@@ -349,6 +349,41 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   abîmée → grille vide) ; question : le temps de la question.
 - **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
   registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
+
+## Statistiques à deux variables (K11b, lycée)
+
+- **Où** : `deux-variables.ts` (grille, ligne posée, habillage, nuage), `StatistiquesDeuxVariables.svelte`
+  (écran) ; au lycée seulement (décision 11), deux boutons « Une variable » / « Deux variables »
+  en haut de `StatistiquesApp.svelte` (K11b-N1). Au collège, des réglages restés ouverts ne
+  s'ouvrent pas.
+- **Données** : la grille de K11a (`CalculatorGrid`), colonnes « x | y » (`value` = x, `count` =
+  y), mêmes touches, 100 lignes au plus (`MAX_PAIRS`, la limite du registre et du bloc
+  ```nuage). ↵ : le Résumé.
+
+  ```
+- **Ligne posée** (`fitLineOf`) : `.linreg x1 ; x2 : y1 ; y2` (nom interne de `.ajustement`) ;
+  lignes vides sautées ; une ligne à moitié remplie marque sa case vide (« Il manque y sur cette
+  ligne. ») ; case non numérique : « Écris un nombre. » ; moins de deux points : « Entre au moins
+  deux points. » ; abscisses toutes égales : la phrase du registre.
+- **Résumé** (K11b-N3, Q-K11b-2 (a)) : la droite (`y ≈ 3,685714x + 7,933333`, `=` quand a et b
+  tombent juste, `1x` et `+ 0` effacés : `equationOf`), puis a, b, abscisse et ordonnée de G, r
+  (absent si les y sont tous égaux), écrits comme le Résumé à une variable (`shownQuantity`, 7
+  chiffres). Chaque ligne et l'équation (`y=…`, sans `≈`) se copient dans une question.
+- **Prévoir** (K11b-N4, Q-K11b-1 (b)) : « x connu » ou « y connu », puis une case (bouton qui
+  s'écrit dans la saisie, comme les cases de Probabilités) ; la prévision part avec la droite
+  (`.linreg … ; x = 8`) et revient rangée (`predictions`, V188) : `y ≈ 37,41905
+(extrapolation)`, copiable ; pente nulle : la phrase du registre (« tout x convient ») ; case
+  illisible : « Écris un nombre. », le Résumé reste.
+- **Nuage** : bloc ```nuage fabriqué (`chartOf` : points, `ajustement: affine`, `indicateurs:
+point moyen`, `prévoir:` de la case) ; le bloc calcule sa droite avec les mêmes fonctions que le
+  registre (`ubumark/utils/scatter-lines.ts`). Une case calculée (`sqrt(2)`) passe par `readValue`
+  pour son nombre ; un nombre que le bloc n'écrit pas : pas de dessin, une phrase.
+- **Gardée** : champ `deuxVariables` de l'état du préréglage Lycée (`open`, `rows`, `axis`,
+  `given` ; cases en liste blanche `isSafeLatex`, abîmé → « Une variable », grille vide), à part
+  de la grille à une variable ; question : le temps de la question.
+- Pas d'écran pour le changement de variable (`z = ln(y)`, décision 16 : sur modèle réel).
+
+_Vérifié le 2026-12-06._
 
 ## Probabilités (K12a et K12b, lycée)
 
