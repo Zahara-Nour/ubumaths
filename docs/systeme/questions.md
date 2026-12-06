@@ -167,7 +167,8 @@ pour tous », la graine de série `SERIES_SEED_PARAM`). L'ancienne forme (catég
   trois-là servent aussi à `SharedFieldsEditor` —, `DisplayOptionsEditor`,
   `ValidationOptionsEditor`, `CourseQuestionToggle` (`options.courseQuestion`, cochée et
   désactivée pour une carte de cours), `CalculatorOptionEditor` (`options.calculator`, masquée en
-  prod tant que la calculatrice n'est pas ouverte), `QuestionPreview` (instance générée, graine affichée, autre
+  prod tant que la calculatrice n'est pas ouverte), `QuestionPreview` (instance générée, régénérée à chaque changement du modèle, bonne réponse
+  d'une case comprise, car `buildTemplate` copie les cases en profondeur ; graine affichée, autre
   graine, choix de la variation, taille d'affichage) et `QuestionTemplateHelpDialogs` (sept fenêtres d'aide statiques).
 - Liste admin (`dashboard/admin/questions/`) : une `QuestionTemplateCard` par modèle (badge de
   type, « Cours », niveaux ; aperçu, édition, duplication, suppression).

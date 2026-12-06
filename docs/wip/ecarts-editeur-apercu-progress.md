@@ -1,14 +1,14 @@
 ---
 title: Écarts, lot editeur-apercu (E101) — journal
 date: 2026-12-06
-status: phase 0 posée, en attente de David
+status: PR ouverte
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la première PR._
+_Mis à jour le 2026-12-06, PR ouverte._
 
-- **État** : E101 vérifié dans le code (cause trouvée, ci-dessous) ; phase 0 posée à David · **Prochaine action** : réponse de David → test rouge (aperçu qui suit la bonne réponse), correctif dans `buildTemplate`, PR · **En attente de David** : la phase 0 ci-dessous · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-editeur-apercu`, `fix/ecarts-editeur-apercu`
+- **État** : E101 corrigé sur la branche (phase 0 validée par David le 2026-12-06), PR ouverte · **Prochaine action** : merge, puis clore le lot (E101 barré au registre, « fait (#PR) » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-editeur-apercu`, `fix/ecarts-editeur-apercu`
 
 ---
 
@@ -29,3 +29,12 @@ Correctif envisagé : `buildTemplate` prend une copie profonde des cases (`$stat
 - **Case ordinaire** : taper `5` au lieu de `4` dans la bonne réponse d'une case → l'aperçu corrige aussitôt avec `5`.
 - **Limite** : l'aperçu se régénère à chaque frappe dans la bonne réponse (comme aujourd'hui à chaque frappe dans l'énoncé) ; ce que l'élève avait coché dans l'aperçu est effacé.
 - **Erreur** : aucune nouvelle.
+
+Phase 0 validée par David le 2026-12-06 (« je valide »).
+
+## Correctif (2026-12-06)
+
+- `buildTemplate` : `blanks: $state.snapshot(variation.blanks)`. Doc `docs/systeme/questions.md` (ligne `QuestionPreview`) mise à jour.
+- Test `src/lib/components/__tests__/QuestionTemplateForm-apercu-bonne-reponse.svelte.test.ts` : rouge sans le correctif (« Faux » au lieu de « Juste »), vert avec. Piège : l'aperçu se charge en différé ; un clic avant son montage rend le test vert à tort, donc on attend que la question soit affichée.
+- Vérifications à l'écran #1816 #1822 (`pnpm test:verifs … --project=ordi-chrome -g 1816`) : 4 vertes.
+- Revue `code-reviewer` (Sonnet) : aucun finding bloquant.
