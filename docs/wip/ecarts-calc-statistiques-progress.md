@@ -24,3 +24,8 @@ _Mis à jour le 2026-12-06, avant la PR._
   `readsAsValue` la compte comme « ne se lit pas » quand `unreadableCell` cherche la case.
 - Test : `statistiques.test.ts`, « une case trop imbriquée… (L150) », rouge avant (SecurityError),
   vert après ; colonne Valeur et colonne Effectif.
+- Revue `code-reviewer` (Sonnet) : correctif juste ; docblock de `unreadableCell` déplacé par
+  l'insertion, remis en place ; case de test ramenée sous la limite de 200 caractères
+  (`-` × 150 puis `1`), revérifiée rouge sans le correctif, verte avec.
+- Rendu non vu à l'écran : le refus passe par le même affichage que « 3− » (case marquée), déjà
+  en place ; seul le cœur (`runStatistics`) changeait.
