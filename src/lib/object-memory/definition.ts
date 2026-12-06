@@ -118,7 +118,7 @@ export const KIND_NAMES: Readonly<Record<ObjectKind, string>> = {
 };
 
 /** `f'(x) = …`, `f’ = …` : une dérivée au membre de gauche. */
-const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?['’]+)\s*(?:\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
+const DERIVATIVE_DEFINITION = /^\s*([A-Za-z](?:_\d+)?['’]+)\s*(\(\s*[A-Za-z]\s*\))?\s*=(?!=)/;
 
 // =============================================================================
 // Fonctions
@@ -164,13 +164,23 @@ export function definedKindOf(parameter: string | undefined, body: string): Obje
 /**
  * §2 E1 : `f'(x) = 3x` ne définit rien — `f′` est la dérivée de `f`. Le refus,
  * ou `null` : la ligne n'a pas cette forme.
+ *
+ * Quand f est une fonction de l'atelier (`isFunction`), `f'(x) = 3x` est souvent
+ * une équation : le refus dit aussi comment la résoudre (V218, David, 2026-12-06).
  */
-export function derivativeDefinitionRefusal(line: string): string | null {
+export function derivativeDefinitionRefusal(
+	line: string,
+	isFunction: (name: string) => boolean = () => false
+): string | null {
 	const match = DERIVATIVE_DEFINITION.exec(line);
 	if (match === null) return null;
 	const typedName = match[1].replace(/’/g, "'");
 	const base = derivativeOf(typedName)?.base ?? typedName;
-	return `${displayName(typedName)} est la dérivée de ${base} : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver ${base}`;
+	const refusal = `${displayName(typedName)} est la dérivée de ${base} : elle se calcule, elle ne se définit pas. Pour l'obtenir : .dériver ${base}`;
+	const equation = match[2] !== undefined && isFunction(base);
+	return equation
+		? `${refusal}. Pour résoudre l'équation : .résoudre ${line.trim().replace(/’/g, "'")}`
+		: refusal;
 }
 
 /**
