@@ -7,12 +7,12 @@ date: 2026-12-05
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, à l'ouverture (aucune PR)._
+_Mis à jour le 2026-12-06, avant la PR._
 
-- **État** : lot pris (V17, V64, V98, V99, V100, V101, V205, V206, V210) ; les neuf écarts revérifiés le 2026-12-05, tous encore vrais (sondes par `runInput`, preuves rouges).
-- **Prochaine action** : phase 0 posée à David (§ Phase 0, 3 questions) ; coder après sa réponse.
-- **En attente de David** : réponses de la phase 0.
-- **Pièges en cours** : lot mathAST, un seul à la fois ; sondes par `runInput`, jamais `pnpm math`.
+- **État** : code fait et commité sur la branche (V17, message de V205, V206, V210) ; V64, V98, V99, V100, V101 clos sans code (décision de David) ; registre à jour sur la branche. Suite large : 46 201 verts, 2 rouges dans `pedagogical-integration/__tests__/primitive-ecriture.test.ts` (eˣ sin x lycée et supérieur), qui fixent l'ancienne dernière étape `(sin x/2 − cos x/2)eˣ` → attendre `½(sin x − cos x)eˣ`. `check:incremental` et `types:cliquet` verts.
+- **Prochaine action** : corriger ces 2 attentes, relancer le fichier, revue `code-reviewer` (Opus), PR, CI, merge ; puis clore le lot (`ecarts-lots.md` « fait (#PR) », journal archivé).
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales` · `fix/ecarts-mathast-integrales`.
 
 ## Vérification du 2026-12-05 (ce que répond l'Atelier)
@@ -35,7 +35,7 @@ Témoin : `.intégrer 1/sqrt(x) de 0 à 1` répond bien 2.
 
 ## Phase 0
 
-Posée à David le 2026-12-05. Comportements proposés (sans question, sauf avis contraire) :
+Posée à David le 2026-12-05 (dépassée par ses décisions du 2026-12-06, plus bas). Comportements proposés (sans question, sauf avis contraire) :
 
 - **V17** : `½(sin x − cos x)eˣ + C` (forme écrite au registre).
 - **V99** : `ln(a)/2   (a > 0)`, une seule condition.
@@ -50,3 +50,9 @@ Questions :
 1. **V64, `1/(x² + 2x + a²)`** : la primitive change de forme selon a (arctan si a > 1 ou a < −1, logarithmes si −1 < a < 1, `−1/(x + 1)` si a = ±1). Réponse par cas, ou refus qui le dit ?
 2. **V64, `(x + 1)^a` de 0 à 1** : `(2^(a+1) − 1)/(a + 1)   (a ≠ −1)` seul, ou avec en plus « pour a = −1 : ln 2 » ?
 3. **V98** : condition écrite `a ⩾ 1,5` (comme tapé) ou `a ⩾ 3/2` (comme dans le résultat `√(a − 3/2)`) ?
+
+### Décisions de David (2026-12-06)
+
+- « D'où viennent ces intégrales à paramètres ? […] on ne va pas s'amuser à traiter "toutes" les formes possibles » : V64, V98, V99, V100, V101 viennent de revues (contre-revue de #1367, restes « exotiques » d'`ecarts-conditions`), aucun cas réel → **clos sans code**, tests de preuve retirés.
+- V206, V210 : « change le message. je suis tes recos. » → le repli numérique ne dit plus « diverge » sans pôle : « Je ne sais pas calculer cette intégrale sur [a ; b] : … » (`numericIntegrand` rend `unsure`, `singularity.ts`). V205 (partie entière) traité de même : refus qui parle d'un point où la fonction n'est pas continue, pas d'une singularité ; la valeur 2 n'est pas calculée.
+- V17 : `½(sin x − cos x)eˣ + C` (`trigFactorForm`, `class-form.ts`), et la dernière étape du « Comment ? » dit la même chose (`pedagogical-integration/pipeline.ts`). Vaut pour toute la famille eᵃˣ·sin/cos(bx) (même formule) : `1/13 (2 sin 3x − 3 cos 3x)e²ˣ`.
