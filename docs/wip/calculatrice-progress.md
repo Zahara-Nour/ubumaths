@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-06, après #3698 (B2 : les cases passent par la conduite
   restent au registre en direct, comme l'Atelier. § « B2 — écriture ».
 - **Prochaine action** : K12.
 - **En attente de David** : rien (`c(2)` → `2c` tranché (a), 2026-12-06).
-- **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu) et L149 (aperçu d'une
+- **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu), L150 (Statistiques : `SecurityError` non attrapée) et L149 (aperçu d'une
   conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
   `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
 - **Worktree / branche** : aucun (B2 retirée) ; K12 → nouveau worktree.

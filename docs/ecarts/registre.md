@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V218 · L149 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V218 · L150 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -462,3 +462,4 @@ Derniers numéros : V218 · L149 · M60 · C44 · D46 · T38 · E100
 - V217 · bug visible · mathAST · Atelier et pnpm math : `.dériver` tapé seul répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » alors qu’il n’y a rien à lire ; proposition de « calc » (chantier calculatrice) : « Rien à dériver : écris une expression après « dériver », comme dériver x^3. » ; même famille que V216 (vu au chantier conduite-commune, hors de sa PR : la phrase change une réponse) · preuve : à la main · à faire
 - V218 · bug visible · mathAST · Atelier (champ « Écriture mathématique ») et calculatrice : le champ MathLive écrit f′ en f^{\prime} ; calcTextOf le laisse tel quel, la conduite n’y voit pas la dérivée : f^{\prime}(x)=3x (f définie) répond « faux » au lieu de « f′ est la dérivée de f : elle se calcule… », alors que f'(x)=3x tapé en texte reçoit cette phrase ; f^{\prime}(2) sans doute mal lu aussi (vu au chantier calculatrice, B1, dans le vrai champ) · preuve : à la main · à faire
 - L149 · bug latent · conduite · previewInput ne rend pas la réponse du vrai passage pour une conversion : « 3 km en m » répond à l’aperçu « Il n'y a pas de grandeur à convertir… » et « 3 km = 3000 m » par runInput ; convertNaturally calcule la grandeur puis .convertir relit la dernière réponse, que l’aperçu (quiet) ne retient pas ; la calculatrice relance la ligne par runInput après l’aperçu (chantier calculatrice, B1) · preuve : à la main · à faire
+- L150 · bug latent · calculatrice · Statistiques : une case trop imbriquée (profondeur > 100) fait remonter SecurityError, runStatistics ne l'attrape pas (Fonctions et Tableau refusent « Cette valeur ne se lit pas. ») ; vu à la revue de #3698, déjà sur main avant · preuve : à la main · à faire
