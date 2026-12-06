@@ -41,7 +41,7 @@
 	import { curveColorValue } from '#lib/grapheur/colors.ts';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { isExplicitFunction } from '#lib/grapheur/types.ts';
-	import { snapReading } from '#lib/grapheur/image-reading.ts';
+	import { readingAt, snapReading } from '#lib/grapheur/image-reading.ts';
 	import ImageReadings from './ImageReadings.svelte';
 	import ReadingSliders from './ReadingSliders.svelte';
 
@@ -50,6 +50,7 @@
 		class: className = '',
 		onSvgReady,
 		analysisMarks = true,
+		readingOnTouch = false,
 		overlay,
 		xName = 'x'
 	}: {
@@ -60,6 +61,12 @@
 		 * d'office (la calculatrice, K8 : les points ne viennent que des outils).
 		 */
 		analysisMarks?: boolean;
+		/**
+		 * `true` : le point glissant n'est pas posé d'office ; toucher la courbe le
+		 * pose là, toucher ailleurs le retire (la calculatrice, K8-N2 ; David,
+		 * 2026-12-06). L'Atelier le pose d'office au milieu de la fenêtre.
+		 */
+		readingOnTouch?: boolean;
 		/** Ce que l'appelant dessine par-dessus les courbes (la calculatrice : ses points). */
 		overlay?: Snippet<[transformer: CoordinateTransformer, width: number, height: number]>;
 		/** Le nom de l'axe horizontal (la calculatrice : n pour le nuage d'une suite) */
@@ -149,9 +156,39 @@
 			grapheurStore.visibleFunctions
 				.filter(isExplicitFunction)
 				.filter((func) => func.reading !== undefined)
-				.map((func) => [func.id, movedSliders.get(func.id) ?? snapReading((xMin + xMax) / 2)])
+				.flatMap((func): [string, number][] => {
+					const moved = movedSliders.get(func.id);
+					if (moved !== undefined) return [[func.id, moved]];
+					return readingOnTouch ? [] : [[func.id, snapReading((xMin + xMax) / 2)]];
+				})
 		);
 	});
+
+	/** Distance en pixels sous laquelle un toucher est « sur la courbe ». */
+	const TOUCH_DISTANCE = 24;
+
+	/**
+	 * Un toucher (`readingOnTouch`) au point (`svgX`, `svgY`) : sur une courbe lue,
+	 * son point glissant vient là ; ailleurs, les points glissants s'en vont.
+	 */
+	function touchReading(svgX: number, svgY: number): void {
+		// La distance se mesure à l'abscisse touchée ; le point posé est aimanté ensuite
+		const x = transformer.svgToMath(svgX, svgY).x;
+		const touched = grapheurStore.visibleFunctions
+			.filter(isExplicitFunction)
+			.filter((func) => func.reading !== undefined)
+			.find((func) => {
+				const point = readingAt(func, x, grapheurStore.parameterBindings);
+				if (point === null) return false;
+				const onScreen = transformer.mathToSvg(point.at, point.y);
+				return Math.hypot(onScreen.x - svgX, onScreen.y - svgY) <= TOUCH_DISTANCE;
+			});
+		if (touched === undefined) {
+			movedSliders.clear();
+			return;
+		}
+		movedSliders.set(touched.id, snapReading(x));
+	}
 
 	// ==========================================================================
 	// Interaction State
@@ -495,10 +532,13 @@
 		// the label already there. The target comes from the press, not from now:
 		// pressing marks the graph as interacting, which puts the analyses to
 		// sleep and leaves nothing under the cursor.
-		if (press?.target) {
+		if (press) {
 			const travel = Math.hypot(e.clientX - press.x, e.clientY - press.y);
-			if (travel <= CLICK_TOLERANCE) {
+			if (travel <= CLICK_TOLERANCE && press.target) {
 				grapheurStore.togglePinnedLabel(press.target);
+			} else if (travel <= CLICK_TOLERANCE && readingOnTouch) {
+				const rect = (e.currentTarget as Element).getBoundingClientRect();
+				touchReading(press.x - rect.left, press.y - rect.top);
 			}
 		}
 		endGesture();

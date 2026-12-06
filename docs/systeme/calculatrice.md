@@ -282,7 +282,9 @@ lycée de la calculatrice : refusées (décision 13).
   ouvre la case `g(x) = ▢` (première lettre libre de f, g, h, k, m, p…), « Modifier » la même case
   pour f. La ligne `g(x) = …` passe par `runCalculsLine` : mêmes refus, même « Remplacer f ? ».
 - **Courbe** : `GraphSVG` avec `analysisMarks={false}` (aucune marque d'office, Q-K8-4 et K8-L3) ;
-  la fonction choisie porte le point glissant de l'Atelier (`reading`), qui lit l'image (K8-N2) ;
+  la fonction choisie porte le point glissant de l'Atelier (`reading`), qui lit l'image (K8-N2),
+  posé seulement quand on touche la courbe et retiré quand on touche ailleurs (`readingOnTouch`),
+  avec une seule étiquette au point, `f(−6) = 33` (David, 2026-12-06) ;
   « Ajuster » au premier tracé ; boutons ± / maison / Ajuster, RAD / DEG au lycée.
 - **« Sur la courbe »** (lycée) : zéros, minimum / maximum, antécédents de k, intersection,
   nombre dérivé et tangente, intégrale, sur la fonction choisie. Les cases (k ; a ; a puis b) se

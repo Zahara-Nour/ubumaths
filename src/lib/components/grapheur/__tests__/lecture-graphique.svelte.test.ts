@@ -58,81 +58,6 @@ describe('lecture graphique — les calculs de la console', () => {
 		expect(reading!.textContent).toContain('4');
 	});
 
-	it('E28 — f(1,5) sur x² − 2 (f(x) proche de 0) : x passe sous l’axe, les deux étiquettes ne se touchent pas', async () => {
-		plotted('x^2-2', [1.5]);
-		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
-		await settle();
-
-		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
-		const [atBox, valueBox] = [...reading.querySelectorAll('rect.tooltip-bg')];
-		const axisY = attr(reading.querySelector('line.lecture-verticale')!, 'y1');
-		const box = (r: Element) => ({
-			left: attr(r, 'x'),
-			right: attr(r, 'x') + attr(r, 'width'),
-			top: attr(r, 'y'),
-			bottom: attr(r, 'y') + attr(r, 'height')
-		});
-		const a = box(atBox);
-		const b = box(valueBox);
-		const touch = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-		expect(touch, 'étiquettes de x et de f(x) séparées').toBe(false);
-		// x sous l'axe des abscisses
-		expect(a.top).toBeGreaterThan(axisY);
-	});
-
-	it('E28 — f(1,4) sur x² − 2 (f(x) juste sous l’axe) : les deux étiquettes ne se touchent pas', async () => {
-		plotted('x^2-2', [1.4]);
-		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
-		await settle();
-
-		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
-		const [atBox, valueBox] = [...reading.querySelectorAll('rect.tooltip-bg')].map((r) => ({
-			left: attr(r, 'x'),
-			right: attr(r, 'x') + attr(r, 'width'),
-			top: attr(r, 'y'),
-			bottom: attr(r, 'y') + attr(r, 'height')
-		}));
-		const touch =
-			atBox.left < valueBox.right &&
-			valueBox.left < atBox.right &&
-			atBox.top < valueBox.bottom &&
-			valueBox.top < atBox.bottom;
-		expect(touch, 'étiquettes de x et de f(x) séparées').toBe(false);
-	});
-
-	it('f(0) sur x² − 3 (axe des abscisses près du bas, point juste dessous) : les deux étiquettes ne se touchent pas (essais de David, 2026-12-06)', async () => {
-		// La fenêtre de la calculatrice pour x² − 3 : dessous, plus de place
-		grapheurStore.setViewport({ xMin: -10, xMax: 10, yMin: -5, yMax: 107 });
-		plotted('x^2-3', [0]);
-		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
-		await settle();
-
-		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
-		const [atBox, valueBox] = [...reading.querySelectorAll('rect.tooltip-bg')].map((r) => ({
-			left: attr(r, 'x'),
-			right: attr(r, 'x') + attr(r, 'width'),
-			top: attr(r, 'y'),
-			bottom: attr(r, 'y') + attr(r, 'height')
-		}));
-		const touch =
-			atBox.left < valueBox.right &&
-			valueBox.left < atBox.right &&
-			atBox.top < valueBox.bottom &&
-			valueBox.top < atBox.bottom;
-		expect(touch, 'étiquettes de x et de f(x) séparées').toBe(false);
-	});
-
-	it('E28 — f(2) sur x² : l’étiquette de x reste au-dessus de l’axe', async () => {
-		plotted('x^2', [2]);
-		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
-		await settle();
-
-		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
-		const atBox = reading.querySelector('rect.tooltip-bg')!;
-		const axisY = attr(reading.querySelector('line.lecture-verticale')!, 'y1');
-		expect(attr(atBox, 'y') + attr(atBox, 'height')).toBeLessThan(axisY);
-	});
-
 	it('hors de l’ensemble de définition : rien de dessiné', async () => {
 		plotted('\\sqrt{x}', [-1]);
 		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
@@ -303,5 +228,92 @@ describe('lecture graphique — le point glissant au pointeur', () => {
 
 		expect(live()).not.toBe(second);
 		expect(live()?.trim()).toBe(second?.trim());
+	});
+});
+
+describe('lecture graphique — la calculatrice : le point au toucher (David, 2026-12-06)', () => {
+	beforeEach(() => {
+		grapheurStore = new GrapheurStore();
+		grapheurStore.setInteracting(false);
+		grapheurStore.setViewport({ xMin: -5, xMax: 5, yMin: -5, yMax: 5 });
+	});
+
+	/** Toucher le graphe au point (x ; y) du repère : appuyer puis lever, sans bouger. */
+	function tap(container: HTMLElement, x: number, y: number) {
+		const svg = container.querySelector('svg[viewBox]') as SVGSVGElement;
+		const frame = svg.getBoundingClientRect();
+		const { xMin, xMax, yMin, yMax } = grapheurStore.viewport;
+		const clientX = frame.left + ((x - xMin) / (xMax - xMin)) * frame.width;
+		const clientY = frame.top + ((yMax - y) / (yMax - yMin)) * frame.height;
+		const options = { bubbles: true, button: 0, pointerId: 1, isPrimary: true, clientX, clientY };
+		svg.dispatchEvent(new PointerEvent('pointerdown', options));
+		svg.dispatchEvent(new PointerEvent('pointerup', options));
+	}
+
+	async function sized(container: HTMLElement) {
+		await vi.waitFor(() => {
+			const svg = container.querySelector('svg[viewBox]')!;
+			const frame = svg.getBoundingClientRect();
+			expect(Number(svg.getAttribute('viewBox')!.split(' ')[2])).toBeCloseTo(frame.width, 0);
+		});
+	}
+
+	it('aucun point d’office ; toucher la courbe le pose là ; toucher ailleurs le retire', async () => {
+		plotted('x^2', []);
+		const { container } = await render(GraphSVG, {
+			context: grapheurContext(grapheurStore),
+			props: { readingOnTouch: true }
+		});
+		await sized(container);
+		expect(container.querySelector('[role="slider"]')).toBeNull();
+
+		tap(container, 2, 4);
+		await settle();
+		const slider = container.querySelector('[role="slider"]') as HTMLElement;
+		expect(slider).not.toBeNull();
+		expect(slider.getAttribute('aria-valuenow')).toBe('2');
+
+		tap(container, 2, -4);
+		await settle();
+		expect(container.querySelector('[role="slider"]')).toBeNull();
+	});
+
+	it('sans le réglage (l’Atelier), le point reste posé d’office', async () => {
+		plotted('x^2', []);
+		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
+		await settle();
+		expect(container.querySelector('[role="slider"]')).not.toBeNull();
+	});
+});
+
+describe('lecture graphique — une seule étiquette collée au point (David, 2026-12-06)', () => {
+	beforeEach(() => {
+		grapheurStore = new GrapheurStore();
+		grapheurStore.setInteracting(false);
+		grapheurStore.setViewport({ xMin: -5, xMax: 5, yMin: -5, yMax: 5 });
+	});
+
+	it('f(2) sur x² : une étiquette « f(2) = 4 », près du point', async () => {
+		plotted('x^2', [2]);
+		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
+		await settle();
+
+		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
+		const boxes = reading.querySelectorAll('rect.tooltip-bg');
+		expect(boxes).toHaveLength(1);
+		expect(reading.textContent).toContain('f(2) = 4');
+		const point = reading.querySelector('circle.lecture-point')!;
+		const box = boxes[0];
+		const gap = Math.abs(attr(box, 'y') + attr(box, 'height') / 2 - attr(point, 'cy'));
+		expect(gap, 'étiquette à hauteur du point').toBeLessThan(40);
+	});
+
+	it('une lecture approchée : « f(1,41) ≈ 1,99 »', async () => {
+		plotted('x^2', [Math.SQRT2]);
+		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
+		await settle();
+		const text = container.querySelector('g.image-readings [data-source="console"]')!.textContent!;
+		expect(text).toMatch(/f\(≈ ?1,41\)|f\(1,41\)/);
+		expect(text).toContain('≈');
 	});
 });

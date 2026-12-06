@@ -662,7 +662,7 @@
 				</p>
 			{/if}
 			<div class="calculatrice-courbe h-full">
-				<GraphSVG analysisMarks={false} overlay={marks} />
+				<GraphSVG analysisMarks={false} readingOnTouch overlay={marks} />
 			</div>
 			<div class="absolute top-1 right-1 flex gap-1">
 				{#if preset === 'lycee'}

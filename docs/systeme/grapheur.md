@@ -161,15 +161,18 @@ option allumée. `reading.at` porte les abscisses lues dans la console de l'atel
 restriction, elle n'est jamais sérialisée. Pour chaque abscisse, et pour le point glissant de la
 courbe, `ImageReadings` (au-dessus des courbes, sous les points remarquables) dessine en
 pointillés de la couleur de la courbe le trait de `(a ; 0)` au point puis du point à `(0 ; f(a))`
-— un axe hors de la fenêtre se lit sur le bord —, le point, et `a` / `f(a)` dans deux
-`GraphLabel` (exact s'il tient en deux décimales, sinon `≈` arrondi au centième ; à partir de
-10¹⁵, toujours `≈` en écriture scientifique, `1 × 10²¹`, les centièmes n'y étant plus sûrs). Rien hors de
-l'ensemble de définition ni hors de la restriction (`readingAt`). Quand f(a) est proche de 0, la
-boîte de `f(a)` recouvre celle de `a` : `a` passe **sous** l'axe (`GraphLabel` `below`,
-`labelBoxCenterYBelow`), si dessous ne la recouvre pas aussi ; sinon (axe des abscisses près du
-bas du cadre, où dessous ne tient pas) `a` passe **à gauche** de son point (`GraphLabel` `left`,
-`labelBoxSpan(…, toLeft)`), au-dessus puis dessous. Les deux boîtes se comparent par
-`labelBoxRect` / `labelRectsOverlap` (`label-box.ts`, E28 ; essais de la calculatrice, 2026-12-06).
+— un axe hors de la fenêtre se lit sur le bord —, le point, et **une seule étiquette collée au
+point**, `f(2) = 4` ou `f(1,41) ≈ 1,99` (`GraphLabel` ; chaque nombre exact s'il tient en deux
+décimales, sinon arrondi au centième, et `≈` dès que l'un l'est ; à partir de 10¹⁵, écriture
+scientifique, `1 × 10²¹`, les centièmes n'y étant plus sûrs). Rien hors de l'ensemble de
+définition ni hors de la restriction (`readingAt`). Avant le 2026-12-06 : deux boîtes, `a` sur
+l'axe des abscisses et `f(a)` sur celui des ordonnées, loin du point et qui se chevauchaient
+(E28) ; David : une seule, au point.
+
+**Le point glissant au toucher** (`GraphSVG` `readingOnTouch`, la calculatrice) : pas de point
+d'office ; un toucher (appui sans glisser) à moins de 24 px d'une courbe lue y pose son point,
+aimanté au demi ; un toucher ailleurs les retire. Sans le réglage (l'Atelier), le point est posé
+au milieu de la fenêtre.
 
 Le point glissant (`ReadingSliders`) est un `role="slider"` en **HTML, à côté du SVG** : le SVG est
 `aria-hidden` et enveloppé dans `role="img"`, dont les enfants ne sont pas atteignables. `GraphSVG`

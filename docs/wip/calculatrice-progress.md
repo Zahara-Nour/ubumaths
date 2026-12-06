@@ -7,11 +7,14 @@
 
 _Mis à jour le 2026-12-06, après #3730 (essais avant l'ouverture)._
 
-- **État** : #3730 mergée (7 défauts des essais). PR d'ouverture prête sur
+- **État** : #3730 mergée (7 défauts des essais). PR d'ouverture **#3731** sur
   `feat/calculatrice-ouverture-prod` : `/calculatrice` publique, page NumWorks retirée, masque des
-  questions retiré, plan du site (§ « Ouverture »).
-- **Prochaine action** : merger la PR d'ouverture **seulement après le « oui » de David** (Q2 : il
-  ouvre après essai) ; puis versement : doc système finale, journal archivé.
+  questions retiré, plan du site (§ « Ouverture ») ; plus le point glissant au toucher et une
+  seule étiquette au point (§ « Point glissant »).
+- **Prochaine action** : point glissant commité, PAS encore poussé : relancer une revue
+  `code-reviewer` (Sonnet) du dernier commit (grapheur commun), corriger, pousser sur #3731 ;
+  merger **seulement après le « oui » de David** (Q2) ; puis versement (doc finale, journal
+  archivé). Proposer à David la bulle de survol `(−6.01, 33.12)` (§ « Point glissant »).
 - **En attente de David** : « oui » pour ouvrir ; un lien vers la calculatrice dans la navigation
   (barre de gauche) ? Rien de décidé.
 - **Pièges en cours** : merger = la prochaine `deploy:prod` l'ouvre ; dossier
@@ -2603,3 +2606,19 @@ exposant tapé au clavier garde la suite (`e^x>2` → `e^{x>2}`, comportement de
 - `sitemap-pages.ts` : `/calculatrice` listée, l'exclusion de `/nouvelle-calculatrice` retirée.
 - Vu : `/calculatrice` 200 avec son titre, `/nouvelle-calculatrice` 404, `sitemap.xml` la cite.
 - **Pas de merge avant le « oui » de David** (Q2).
+
+### Point glissant (2026-12-06, même branche, David : « je valide »)
+
+Question de David sur la démo : « quel est ce point qui apparaît ? Ses étiquettes sont gênantes ».
+C'était le point glissant de lecture d'image, posé d'office (écart avec K8-N2 : « toucher la courbe
+pose le point glissant ») ; ses deux boîtes de 105 px, sur les axes, loin du point.
+
+- **Décidé** : (1) calculatrice : le point n'apparaît qu'au toucher de la courbe, toucher ailleurs
+  le retire (`GraphSVG` `readingOnTouch`) ; l'Atelier le garde d'office. (2) **Partout** (Atelier
+  compris) : une seule étiquette collée au point, `f(−6) = 33`, `f(1,41) ≈ 1,99`.
+- Fait : `ImageReadings` (une étiquette), `GraphSVG` (`touchReading`, 24 px), le placement des deux
+  boîtes retiré (`label-box.ts`, `GraphLabel` `below`) avec ses tests E28. Vu à l'écran : rien
+  d'office, toucher en x = −6 → `f(−6) = 33` au point, toucher ailleurs → plus rien.
+- **Vu, à proposer à David** : la bulle de survol à la souris (`CurveHover`, `formatGraphValue`)
+  écrit `(−6.01, 33.12)` : points décimaux et virgule séparatrice à l'anglaise, aussi dans
+  l'Atelier.
