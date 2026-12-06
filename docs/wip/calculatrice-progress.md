@@ -5,19 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3711 (K12c)._
+_Mis à jour le 2026-12-06, K11b revue, PR en cours._
 
-- **État** : K12c mergée (#3711) : `probabilités:` d'une loi donnée par un tableau calculée par
-  le bloc ```loi (somme exacte, `P(X ⩾ 2) = 1/2 = 0,5`), `.loi … ; P(X ⩾ 2)` au registre, case
-  Question de Probabilités › Tableau, fraction courte copiable (exacte + approchée).
-  § « K12c — écriture », « K12c — revue ».
-- **Prochaine action** : K11b (Statistiques à deux variables), V188 compris : `registre-reference`
-  est clos sans l'avoir fait, l'écart est à nous (`ecarts-lots.md`). Phase 0 en cours.
+- **État** : K11b (Statistiques à deux variables) et V188 écrits, testés, vus à l'écran, doc à
+  jour, revue faite (aucun bloquant).
+  Phase 0 validée (Q-K11b-1 (b), Q-K11b-2 (a)). § « K11b — écriture ».
+- **Prochaine action** : PR de K11b ouverte → CI → `pnpm pr:merger <n>`. Dire à David les 3 écarts
+  de choix de « K11b — écriture ». Puis K10 (Suites) ou ce que David choisit.
 - **En attente de David** : rien.
-- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
-  du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
-  Remplir la grille au clavier dans un script Playwright : toucher d'abord la case, frappes lentes.
-- **Worktree / branche** : aucun (K12c retirée).
+- **Pièges en cours** : le registre direct ne connaît que `.linreg` (`.ajustement` = nom français,
+  traduit par la conduite). Serveur de dev du worktree sur le port 5178 (à arrêter par le port).
+  Écarts V218, L149, L150, L151 au registre.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k11b`, `feat/calculatrice-k11b`.
 
 ---
 
@@ -2019,3 +2018,105 @@ des réponses). Écran : Playwright Chromium + Claude dans Chrome.
   binomiale inchangée, injections (« ; », saut de ligne, `|`).
 - Écran vu (Playwright Chromium, 390 et 1440) : grille, Calculer, case Question → saisie et
   modèles à la place de la grille, ↵ → `P(X ⩾ 2) = 1/2 = 0,5` ; aucune erreur de console.
+
+### K11b — phase 0 : Statistiques à deux variables, V188 compris (2026-12-06, À VALIDER par David)
+
+Worktree `ubumaths-wt-calculatrice-k11b`, branche `feat/calculatrice-k11b`. V188 n'attend plus
+personne : `registre-reference` est clos sans l'avoir fait, l'écart est rangé chez nous
+(`ecarts-lots.md`).
+
+**Sonde** (`pnpm math`) :
+
+- `.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30 ; x = 8 ; y = 40` →
+  `y = 3,686x + 7,933`, a, b, G(3,5 ; 20,833), r ≈ 0,998, « Pour x = 8 : y ≈ 37,419
+  (extrapolation) », « Pour y = 40 : x ≈ 8,700 (extrapolation) ». Rangés (`quantities`) : a, b,
+  G, r, avec `fraction` (a = 129/35) ; **pas les prévisions** (V188).
+- 2 points acceptés ; abscisses toutes égales refusées (« regression impossible ») ; pente nulle
+  et `y = 5` : « tout x convient » ; décimaux et fractions lus. Au plus 100 points, 20 prévisions
+  (`STAT_CHART_LIMITS`).
+- Changement de variable (`; z = ln(y)`) : rangés sous les mêmes noms qu'en affine
+  (« Coefficient directeur a »), rien ne dit que c'est la droite en z (V188).
+- Le dessin existe : bloc ```nuage (`ajustement: affine`, `indicateurs: point moyen ; équation ;
+r`, `prévoir: x = 7`), qui calcule avec les mêmes fonctions que le registre
+  (`ubumark/utils/scatter-lines.ts`).
+
+**Comportements proposés** :
+
+- **K11b-N1** Lycée seulement (décision 11) : en haut de Statistiques, deux boutons « Une
+  variable » / « Deux variables », comme « Courbe » / « Tableau » de Fonctions. Collège : rien ne
+  change.
+- **K11b-N2** Saisie : la même grille que K11a, colonnes « x | y », mêmes touches (décision 27),
+  ↵ ouvre le Résumé. La grille fabrique la ligne `.ajustement …` envoyée au registre. Gardée à
+  part de la grille à une variable (on passe de l'une à l'autre sans rien perdre), 100 lignes.
+- **K11b-N3** Résumé : équation de la droite, a, b, point moyen G (deux lignes : x̄ et ȳ),
+  r ; chaque ligne se copie dans la réponse (décision 7). Sous le Résumé : le nuage, la droite et
+  G (bloc ```nuage).
+- **K11b-N4** Case « Prévoir » sous le Résumé (décision 16 : interpoler, extrapoler) : on tape
+  un x, la calculatrice répond `y ≈ 37,41905` et dit « extrapolation » ou « interpolation » ; le
+  point se place sur le nuage ; copiable.
+- **K11b-N5** `ajustement …` tapé dans Calculs marche déjà au lycée (K11a, écart de choix 4) :
+  rien à faire.
+- **K11b-L1** Pente nulle : la droite horizontale ; prévoir un y → « tout x convient » ou « aucun
+  x », mot pour mot du registre.
+- **K11b-E1** Case non numérique → marquée, « Écris un nombre » (comme K11a) ; une ligne avec x
+  sans y (ou l'inverse) → marquée ; abscisses toutes égales, moins de 2 points → refus du
+  registre mot pour mot.
+- **K11b-V188** Au registre (petit ajout, dans cette PR) : chaque prévision rangée comme une
+  grandeur (« y pour x = 8 », exacte avec `fraction` en affine, plus « interpolation » ou
+  « extrapolation ») ; avec un changement de variable, les noms disent la droite :
+  « Coefficient directeur a de z = ax + b ». Pas d'écran pour le changement de variable
+  (décision 16 : plus tard, sur modèle réel).
+
+**Questions** :
+
+- **Q-K11b-1 — Prévoir dans les deux sens ?** Exemple : ventes y selon l'année x. (a) x → y
+  seulement, comme le dit la décision 16 (« quelles ventes en x = 8 ? ») ; (b) aussi y → x
+  (« en quelle année les ventes atteindront 40 ? »), que le registre sait déjà faire (reco : la
+  question est aussi courante que l'autre dans les sujets, et les calculatrices du commerce font
+  les deux).
+- **Q-K11b-2 — Comment écrire a, b et l'équation ?** Exemple : a = 129/35. (a) comme le Résumé
+  de K11a : décimale seule, 7 chiffres, `=` si elle tombe juste : `a ≈ 3,685714`,
+  `y ≈ 3,685714x + 7,933333` (reco : même règle partout dans Statistiques, Q-K11-1) ; (b)
+  arrondies au millième comme le registre : `y = 3,686x + 7,933`, 7 chiffres seulement dans la
+  copie.
+
+Tests prévus : registre (prévisions rangées, noms en z, rouges avant), unités (grille → ligne
+`.ajustement`, Résumé, prévision, refus), composant (bascule, copie), stockage ; vu à l'écran
+téléphone et ordinateur. Revue : `code-reviewer` Sonnet (le registre touché est
+`web-repl-engine`, pas mathAST).
+
+**Réponse de David (2026-12-06, « je te suis »)** : phase 0 de K11b **validée** ; **Q-K11b-1 (b)**
+prévoir dans les deux sens (x → y et y → x) ; **Q-K11b-2 (a)** a, b et l'équation en décimale
+seule, 7 chiffres, `=` si elle tombe juste.
+
+### K11b — écriture (2026-12-06, branche `feat/calculatrice-k11b`)
+
+- **V188 au registre** : `.linreg` range ses prévisions (`predictions`, `AnswerPrediction` :
+  `axis`, `given`, `result` en grandeur `predictedY` / `predictedX`, exacte en affine, `null`
+  sans valeur, `interpolation`, `sentence`) ; `exactPredictionLines` / `changedPredictionLines`
+  rendent leurs `outcomes` ; la porte met la virgule ; avec un changement de variable, les noms
+  disent la droite (« Coefficient directeur a de z = ax + b », « … du nuage (x ; z) »).
+  Tests rouges avant : `series-avec-valeurs.test.ts` (+6). V188 clos au registre des écarts.
+- **Calculatrice** : `deux-variables.ts` (`fitLineOf` → `.linreg …`, nom interne : `.ajustement`
+  est refusé par le registre direct ; `runFit`, `equationOf`, `chartOf` = bloc ```nuage avec
+  `prévoir:`), `StatistiquesDeuxVariables.svelte`, bascule dans `StatistiquesApp.svelte` (lycée),
+  état `deuxVariables` (Zod, lycée seulement, 100 lignes). Prévision : un second appel au
+  registre avec `; x = …`, pour qu'une case illisible laisse le Résumé.
+- **Tests** : `deux-variables.test.ts` (22), `storage.test.ts` (+3), `statistiques.svelte.test.ts`
+  (+6). Les `ResizeObserver loop` de la console viennent des tests de K11a, pas de K11b.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree, sans
+  erreur de console) : bascule, grille x | y, Résumé (`y ≈ 3,685714x + 7,933333`, r ≈ 0,9976845),
+  x = 8 → `y ≈ 37,41905 (extrapolation)`, y connu = 40 → `x ≈ 8,700258`, pointillés sur le nuage,
+  retour à « Une variable » avec sa grille.
+- **Écarts de choix (à dire à David)** :
+  1. Boutons « x connu » / « y connu » devant la case (une seule case, l'axe choisi à côté).
+  2. Une seule prévision à la fois (le registre en accepte 20).
+  3. Le dessin du nuage recalcule sa droite (bloc ```nuage, mêmes fonctions que le registre :
+     `scatter-lines.ts`), comme le bloc d'une fiche.
+
+### K11b — revue (2026-12-06, `code-reviewer` Sonnet : aucun bloquant, prête)
+
+- Corrigé : une case « Prévoir » abîmée au rechargement (hors liste blanche) se vide seule, la
+  grille x | y reste (`given … .catch('')`, test ajouté).
+- Laissés (mineurs) : a ou b en notation scientifique s'écrit `2,5 × 10⁻⁷x` (rare, correct) ;
+  revenir à « Deux variables » rouvre « Données », la grille gardée (choix, pas un défaut).

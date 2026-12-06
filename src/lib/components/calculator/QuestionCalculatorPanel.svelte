@@ -57,6 +57,7 @@
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
+	import { DEFAULT_PAIRED, type PairedSettings } from '#lib/calculator/deux-variables.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
@@ -121,6 +122,8 @@
 	let hasard = $state<HasardSettings>(DEFAULT_HASARD);
 	/** La grille de Statistiques (K11a-L1) : le temps de la question */
 	let statRows = $state.raw<readonly StatRow[]>(emptyRows());
+	/** Statistiques à deux variables (K11b) : le temps de la question */
+	let paired = $state.raw<PairedSettings>(DEFAULT_PAIRED);
 	/** Les cases de Probabilités (K12a) : le temps de la question */
 	let probabilites = $state.raw<ProbabilitesSettings>(DEFAULT_PROBABILITES);
 	// Une seule application : ouverte directement, sans accueil (décision 9)
@@ -287,6 +290,8 @@
 			{preset}
 			rows={statRows}
 			onrows={(next) => (statRows = next)}
+			{paired}
+			onpaired={(next) => (paired = next)}
 			{apps}
 			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
 		/>

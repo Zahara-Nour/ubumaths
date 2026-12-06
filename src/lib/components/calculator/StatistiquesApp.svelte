@@ -11,6 +11,10 @@
 	  question (K11a-N4), le tableau valeur / effectif / fréquence / effectif
 	  cumulé, le diagramme en bâtons, la boîte à moustaches au lycée.
 
+	Au lycée, « Une variable » / « Deux variables » (K11b-N1) : la seconde ouvre
+	`StatistiquesDeuxVariables` (nuage, droite d'ajustement, prévisions), sa grille
+	gardée à part de celle-ci.
+
 	Rien n'est calculé ici : `runStatistics` pose la ligne `.stats …` au registre.
 	La grille remonte au parent telle que tapée (page publique : gardée dans le
 	navigateur ; question : le temps qu'on y est).
@@ -22,6 +26,8 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import CalculatorGrid from './CalculatorGrid.svelte';
+	import StatistiquesDeuxVariables from './StatistiquesDeuxVariables.svelte';
+	import type { PairedSettings } from '#lib/calculator/deux-variables.ts';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
@@ -43,19 +49,26 @@
 		/** La grille, telle que tapée ; vide : une ligne vide */
 		rows: readonly StatRow[];
 		onrows: (rows: readonly StatRow[]) => void;
+		/** Deux variables (lycée, K11b) : la bascule, la grille x | y, la case « Prévoir » */
+		paired: PairedSettings;
+		onpaired: (settings: PairedSettings) => void;
 		/** Les applications que l'élève voit (une question) */
 		apps?: readonly AppId[];
 		/** Dans une question : copier une valeur dans la réponse (K11a-N4) */
 		oncopy?: (latex: string) => void;
 	}
 
-	let { engine, preset, rows: given, onrows, apps, oncopy }: Props = $props();
+	let { engine, preset, rows: given, onrows, paired, onpaired, apps, oncopy }: Props = $props();
 
 	// Constantes
 	const COLUMN_LABELS: Readonly<Record<StatColumn, string>> = {
 		value: 'Valeur',
 		count: 'Effectif'
 	};
+	const MODES = [
+		{ open: false, label: 'Une variable' },
+		{ open: true, label: 'Deux variables' }
+	] as const;
 	const COPY_LABELS: Readonly<Record<CopyChoice['kind'], string>> = {
 		exact: 'exacte',
 		approx: 'approchée',
@@ -68,6 +81,8 @@
 	let outcome = $state<StatsOutcome | null>(null);
 
 	const rows = $derived(given.length === 0 ? emptyRows() : given);
+	/** Deux variables : au lycée seulement (décision 11) */
+	const twoVariables = $derived(preset === 'lycee' && paired.open);
 	const commands = $derived(acceptedCommands(preset, apps));
 	const refusal = $derived(outcome?.kind === 'refusal' ? outcome : null);
 	const summary = $derived(outcome?.kind === 'summary' ? outcome : null);
@@ -96,6 +111,11 @@
 	function backToData() {
 		screen = 'data';
 		outcome = null;
+	}
+
+	function chooseMode(open: boolean) {
+		if (open === paired.open) return;
+		onpaired({ ...paired, open });
 	}
 </script>
 
@@ -128,7 +148,37 @@
 {/snippet}
 
 <div class="calculatrice-statistiques flex min-h-0 flex-1 flex-col gap-2">
-	{#if screen === 'summary' && summary !== null}
+	{#if preset === 'lycee'}
+		<div
+			class="flex shrink-0 self-start rounded-lg border border-border p-0.5"
+			role="group"
+			aria-label="Nombre de variables"
+		>
+			{#each MODES as mode (mode.label)}
+				<button
+					type="button"
+					class="rounded-md px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-ring {mode.open ===
+					twoVariables
+						? 'bg-primary text-primary-foreground'
+						: 'text-muted-foreground hover:bg-muted'}"
+					aria-pressed={mode.open === twoVariables}
+					onclick={() => chooseMode(mode.open)}
+				>
+					{mode.label}
+				</button>
+			{/each}
+		</div>
+	{/if}
+	{#if twoVariables}
+		<StatistiquesDeuxVariables
+			{engine}
+			{preset}
+			{commands}
+			settings={paired}
+			onsettings={onpaired}
+			{oncopy}
+		/>
+	{:else if screen === 'summary' && summary !== null}
 		<div class="flex shrink-0 items-center justify-between gap-2">
 			<Button variant="ghost" size="sm" class="-ml-2" onclick={backToData}>
 				<ChevronLeft class="size-4" aria-hidden="true" />

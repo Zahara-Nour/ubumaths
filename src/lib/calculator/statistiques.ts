@@ -138,7 +138,7 @@ const LABELS: Readonly<Record<string, string>> = {
 	deviation: 'Écart type'
 };
 
-const NOT_A_NUMBER = 'Écris un nombre.';
+export const NOT_A_NUMBER = 'Écris un nombre.';
 
 /** Un nombre écrit : chiffres, virgule, opérations, parenthèses ; √ et π permis. */
 const NUMBER_TEXT = /^[\d\s,.()+\-*/^{}]*$/;
@@ -163,7 +163,7 @@ export function emptyRows(): StatRow[] {
 	return [{ value: '', count: '' }];
 }
 
-function isBlank(cell: string): boolean {
+export function isBlank(cell: string): boolean {
 	return cell.trim() === '';
 }
 
@@ -246,14 +246,14 @@ export function statsLineOf(rows: readonly StatRow[], words: readonly CommandWor
 	return { ok: true, line };
 }
 
-function copyChoice(value: ShownValue): CopyChoice {
+export function copyChoice(value: ShownValue): CopyChoice {
 	return value.relation === '='
 		? { kind: 'exact', label: 'Valeur exacte', latex: value.latex }
 		: { kind: 'approx', label: 'Valeur approchée', latex: value.latex };
 }
 
 /** Un nombre du dessin, écrit pour un bloc (`11,857142857`). */
-function blockNumber(value: number): string | null {
+export function blockNumber(value: number): string | null {
 	const written = String(Number(value.toPrecision(12)));
 	return /e/i.test(written) ? null : written.replace('.', ',');
 }
@@ -282,7 +282,7 @@ function boxOf(quantities: readonly AnswerQuantity[]): StatChartNode | null {
 }
 
 /** La ligne `.stats` posée au registre ; `null` : une case trop imbriquée (`SecurityError`, L150). */
-function executeStats(
+export function executeStats(
 	line: string,
 	context: ReturnType<typeof contextOf>,
 	engine: CalculsEngine

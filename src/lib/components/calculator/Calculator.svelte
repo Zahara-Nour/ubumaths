@@ -21,6 +21,7 @@
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
+	import { DEFAULT_PAIRED, type PairedSettings } from '#lib/calculator/deux-variables.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
 	import {
@@ -44,6 +45,7 @@
 		setNames,
 		setProbabilites,
 		setStatistiques,
+		setDeuxVariables,
 		type CalculatorState,
 		type CalculsLine,
 		type StateStorage
@@ -91,6 +93,11 @@
 	function changeStatistiques(rows: readonly StatRow[]) {
 		if (preset === null) return;
 		update(setStatistiques(calculator, preset, rows));
+	}
+
+	function changeDeuxVariables(settings: PairedSettings) {
+		if (preset === null) return;
+		update(setDeuxVariables(calculator, preset, settings));
 	}
 
 	function changeProbabilites(settings: ProbabilitesSettings) {
@@ -203,6 +210,8 @@
 				{preset}
 				rows={current.statistiques ?? emptyRows()}
 				onrows={changeStatistiques}
+				paired={current.deuxVariables ?? DEFAULT_PAIRED}
+				onpaired={changeDeuxVariables}
 			/>
 		{:else if current.app === 'probabilites'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>

@@ -3325,7 +3325,9 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     Une lettre seule sans valeur : « « z » n’a pas de valeur. » ; un mot, un calcul sans valeur,
     une liste de mots : le refus d'avant (« certaines valeurs ne sont pas des nombres valides »).
     La réponse porte aussi ses grandeurs rangées (`result.quantities`, Q-C8-6), que l'Atelier ne
-    lit pas : elles servent à la calculatrice.
+    lit pas : elles servent à la calculatrice. Les prévisions de `.ajustement` sont rangées à part
+    (`result.predictions`, V188, 2026-12-06) ; avec un changement de variable, les noms des
+    grandeurs disent la droite (« Coefficient directeur a de z = ax + b »).
     Pour `.stats` (PR C8a bis, 2026-12-03) : chaque grandeur rationnelle porte sa valeur pleine
     (`fraction` : `83/7`), calculée en fractions (`exactSummary`, `statistics/exact-summary.ts`,
     mêmes règles que `describe`) ; `1/3` ou `a` qui vaut 1/3 restent exacts. Une valeur
