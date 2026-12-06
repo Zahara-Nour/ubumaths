@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, cadrage et représentations graphiques tranchés (au
 
 - **État** : cadrage D1 à D6 validé par David, aucun code.
 - **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
-- **En attente de David** : rien. Proposition non tranchée : les graphiques de données de D6 forment un lot 3, après les tests.
+- **En attente de David** : revue de toutes les ressources (au-delà des graphiques), en cours.
 - **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes.
 - **Worktree / branche** : aucun pour l'instant.
 
@@ -28,6 +28,7 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
     - données et simulation : histogramme d'une liste, classes réglables ; boîtes à moustaches côte à côte ; diagramme en points ; nuage aux points qu'on déplace (droite et r en direct) ; carrés des écarts dessinés ; théorème central limite en simulation ; loi des grands nombres (existe déjà, à garder telle quelle).
   - **Plus tard (10)** : loi construite en tirant les barres ; univers qui rétrécit (probabilité conditionnelle) ; Bayes et le test médical ; estimation de π au hasard ; rééchantillonnage ; test par permutation ; les deux risques et la puissance ; boîte avec valeurs aberrantes ; courbe des fréquences cumulées dans l'Atelier ; diagramme quantile-quantile.
   - **Non (2)** : courbe de densité lissée ; matrice de corrélations.
+- **D7 — Lot 3** (David, 2026-12-06) : les graphiques de données et de simulation de D6 forment un lot 3, après les tests.
 - **D5 — Hors champ** : modèles linéaires complets, ANOVA, séries temporelles, classification.
 
 ## Références
