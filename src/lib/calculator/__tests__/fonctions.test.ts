@@ -1,5 +1,5 @@
 /**
- * K8 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « K8 — phase 0 »
+ * K8 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « K8 — phase 0 »
  * et « Q-K8-1, 3, 4, 5 tranchées », validées par David le 2026-12-03) : l'application
  * Fonctions, sa liste de fonctions (la mémoire de K7) et les outils « Sur la courbe »,
  * dont chaque valeur vient du registre (ADR 0049, une seule réponse par question).

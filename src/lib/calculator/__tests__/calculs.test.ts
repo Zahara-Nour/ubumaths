@@ -1,5 +1,5 @@
 /**
- * K1 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « Phase 0 ») :
+ * K1 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « Phase 0 ») :
  * l'application Calculs, sans noms. Les lignes sont écrites comme les rend le
  * champ MathLive (LaTeX), et la réponse vient du registre (D1).
  */

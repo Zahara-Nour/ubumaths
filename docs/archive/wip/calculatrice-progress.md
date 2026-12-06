@@ -1,23 +1,21 @@
 # Calculatrice de Chiphre — journal de chantier
 
 > Session `calc`, ouverte le 2026-12-01. Pas de worktree : rien n'est codé, le code viendra après
-> l'étape D du chantier [`registre-reference`](../archive/wip/registre-reference-progress.md).
+> l'étape D du chantier [`registre-reference`](registre-reference-progress.md).
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3731 (ouverture : « oui » de David)._
+_Mis à jour le 2026-12-06 : chantier CLOS après #3733 (versement)._
 
-- **État** : #3731 mergée, la calculatrice est publique (en ligne au prochain `deploy:prod`,
-  demandé par David seul). PR du lien « Calculatrice » dans la barre et de la bulle de survol en
-  français (`(1,5 ; 2,25)`) sur `feat/calculatrice-lien-bulle` (§ « Lien et bulle »).
-- **Prochaine action** : merger la PR du lien et de la bulle (CI verte) ; puis versement : doc
-  finale, journal archivé dans `docs/archive/`.
-- **En attente de David** : rien. À lui proposer : bulle de survol dans le nuage de Suites (absente,
-  points en surimpression) ; diamant de lecture qui reste sur l'axe quand f change.
-- **Pièges en cours** : dossier `../ubumaths-wt-calculatrice-ouverture` (reste `.svelte-kit`) à
-  effacer par David ; une sauvegarde `lint-staged automatic backup` dans `git stash`.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-lien` · `feat/calculatrice-lien-bulle`,
-  serveur 5176 (lien du tailnet `:8444/calculatrice`).
+- **État** : clos. Calculatrice publique sur `/calculatrice` (#3731), lien dans la barre de gauche
+  et bulle de survol en français (#3733) ; en ligne au prochain `deploy:prod` (David seul).
+- **Durable** : [docs/systeme/calculatrice.md](../../systeme/calculatrice.md) et
+  [grapheur.md](../../systeme/grapheur.md) ; ce journal garde les décisions (Q1…Q9) et l'historique.
+- **Non fait, à proposer à David** : bulle de survol dans le nuage de Suites (points en
+  surimpression, la bulle ne les voit pas) ; losange de lecture qui reste sur l'axe à x = −6 après
+  « Remplacer f ».
+- **Restes à ranger par David** : dossier `../ubumaths-wt-calculatrice-ouverture` (reste
+  `.svelte-kit`) ; une sauvegarde `lint-staged automatic backup` dans `git stash`.
 
 ---
 
@@ -42,10 +40,10 @@ l'Atelier, pour des maths bien écrites.
 
 - **D1 de `registre-reference`** : le registre des commandes donne la réponse brute, la même pour
   l'Atelier, `pnpm math` et la calculatrice ; l'outil l'habille, ne la remplace jamais.
-- **[ADR 0048](../adr/0048-calcul-memoire-outils-trois-etages.md)** : la calculatrice a SA mémoire
+- **[ADR 0048](../../adr/0048-calcul-memoire-outils-trois-etages.md)** : la calculatrice a SA mémoire
   des objets (même code que l'Atelier, son propre contenu) ; elle n'ajoute que touches et écran.
   Elle prête à sa mémoire un tableau que son écran suit.
-- **[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)** : la mémoire connaît
+- **[ADR 0049](../../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)** : la mémoire connaît
   six genres ; la calculatrice dit lesquels elle accepte (elle peut refuser `A = (1 ; 2)`).
 - **Q4 de `registre-reference`** : les commandes de noms (définir, effacer) restent au registre,
   pour la calculatrice. La virgule se pose à l'affichage.
@@ -140,7 +138,7 @@ l'Atelier, pour des maths bien écrites.
     commencer). Un seul écran « Résumé ». **Collège** : effectif total, moyenne (pondérée avec
     effectifs), médiane, étendue, min, max, fréquences en %, effectifs cumulés (3e). **Lycée** : en
     plus Q1, Q3, écart interquartile, écart-type. **Quartiles du programme de 2de**, comme partout
-    dans Chiphre ([statistiques.md](../systeme/statistiques.md)), jamais ceux des calculatrices du
+    dans Chiphre ([statistiques.md](../../systeme/statistiques.md)), jamais ceux des calculatrices du
     commerce. Graphiques : diagramme en bâtons (collège), plus boîte à moustaches (lycée) ; écartés
     pour commencer : diagramme circulaire, histogramme. **Deux variables (lycée)** : colonnes x, y →
     nuage, point moyen, droite d'ajustement tracée, coefficient r (Tle complémentaires), calcul de y
@@ -834,8 +832,8 @@ avec K7 / K10.
 4. ~~Ce que le prof règle dans un modèle~~ → décision 10.
 5. ~~Liste explicite des fonctionnalités~~ → décisions 11, 13 et 15 à 20. Ancien texte :
    **Liste explicite des fonctionnalités** de chaque préréglage (base : le relevé des usages par
-   niveau, [guides-calculatrices-taches.md](guides-calculatrices-taches.md) et
-   [guides-calculatrices-progress.md](guides-calculatrices-progress.md) § Liste des tâches) ;
+   niveau, [guides-calculatrices-taches.md](../../wip/guides-calculatrices-taches.md) et
+   [guides-calculatrices-progress.md](../../wip/guides-calculatrices-progress.md) § Liste des tâches) ;
    graphique au collège ou non.
 6. ~~La saisie~~ → décision 21 (reste la liste des commandes en mots). Ancien texte :
    **La saisie** : MathLive acquis ; commandes en mots (« résoudre »…) ou touches seulement ?
@@ -865,11 +863,11 @@ Questions laissées par `registre-reference` « pour la calculatrice » :
 ## Ce qu'on reprend des essais passés
 
 **L'ancienne `/calc`** (retirée le 2026-10-25, chantier
-[`retrait-calc`](../archive/wip/retrait-calc-progress.md) ; code complet dans `518139d664^`) :
+[`retrait-calc`](retrait-calc-progress.md) ; code complet dans `518139d664^`) :
 un seul champ, calcul ou commande ; sous chaque réponse « Tracer », « Étapes », « Copier » ; clavier
 en deux temps (rangée scientifique sin, cos, ln, √, π…, puis « Plus ») ; ↑ ↓ pour rappeler.
 
-**La console de l'Atelier** ([atelier.md](../systeme/atelier.md) § La console déroulante,
+**La console de l'Atelier** ([atelier.md](../../systeme/atelier.md) § La console déroulante,
 § Réglages et écriture mathématique) : écriture mathématique MathLive ; le premier mot décide
 (« résoudre … » sans point) ; modèles à trous (« intégrer ▢ de ▢ à ▢ ») ; complétion dès les
 premières lettres ; refus qui expliquent (« écris ln(x) avec des parenthèses ») ; clavier virtuel à
@@ -1247,7 +1245,7 @@ Conséquences :
 
 ### Message de `registre-reference` : C10, une seule réponse par question (2026-12-03)
 
-- David a validé (« je valide ») la phase 0 qui complète l'[ADR 0049](../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)
+- David a validé (« je valide ») la phase 0 qui complète l'[ADR 0049](../../adr/0049-memoire-six-genres-calcul-trois-calculateurs.md)
   (§ « Complément du 2026-12-03 ») : **une seule réponse par question**, calculée au registre.
   La vue Graphe lui demande zéros, extremums, antécédents de k, intersections, nombre dérivé,
   intégrale et asymptotes ; il répond en **points rangés** (abscisse, ordonnée, exacte quand

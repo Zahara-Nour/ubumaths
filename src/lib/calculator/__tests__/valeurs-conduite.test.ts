@@ -1,5 +1,5 @@
 /**
- * B2 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « B2 — question
+ * B2 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « B2 — question
  * avant d'écrire », Q-B2-1 (a), David le 2026-12-06) : les valeurs TAPÉES dans les
  * cases de Fonctions (k, a, b), de Tableau (bornes) et de Statistiques (grille)
  * passent par la conduite de l'Atelier, comme une ligne de Calculs. Les questions

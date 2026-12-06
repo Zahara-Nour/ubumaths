@@ -1,5 +1,5 @@
 /**
- * K7 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « K7 — phase 0 »,
+ * K7 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « K7 — phase 0 »,
  * validée par David le 2026-12-03) : les noms, au collège comme au lycée. Les
  * lignes sont écrites comme les rend le champ MathLive (LaTeX).
  */

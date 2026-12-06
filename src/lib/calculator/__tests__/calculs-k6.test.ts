@@ -1,5 +1,5 @@
 /**
- * K6 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « K6 — phase 0
+ * K6 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « K6 — phase 0
  * détaillée », validée par David le 2026-12-03) : division euclidienne et facteurs
  * premiers dans Calculs, au collège seulement (décision 13). Les lignes sont
  * écrites comme les rend le champ MathLive (LaTeX).

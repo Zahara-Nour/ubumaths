@@ -1,5 +1,5 @@
 /**
- * Tableau de valeurs de Fonctions (`docs/wip/calculatrice-progress.md`, § « Tableau de
+ * Tableau de valeurs de Fonctions (`docs/archive/wip/calculatrice-progress.md`, § « Tableau de
  * valeurs de Fonctions — phase 0 », validée par David le 2026-12-05 : Q-TV-1 (a) onglets,
  * Q-TV-2 (a) une colonne par fonction visible). Chaque valeur vient de `.tabulate` du
  * registre (ADR 0049, une seule réponse par question).

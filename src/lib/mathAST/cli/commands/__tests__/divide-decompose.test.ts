@@ -1,5 +1,5 @@
 /**
- * K6 du chantier calculatrice (`docs/wip/calculatrice-progress.md`, § « K6 — phase 0
+ * K6 du chantier calculatrice (`docs/archive/wip/calculatrice-progress.md`, § « K6 — phase 0
  * détaillée », validée par David le 2026-12-03) : la division euclidienne et la
  * décomposition en facteurs premiers, deux commandes du registre sans mémoire.
  * Les lignes passent par la porte du registre (`executeTyped`, virgule décimale).
