@@ -394,7 +394,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const preview = previewInput(session, text);
 	if (preview.kind !== 'reponse') return refusal(NOT_KEPT);
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
-	// dernière réponse, qu'une conversion relit (`3 km en m`)
+	// dernière réponse, que relit la ligne suivante (`ans`)
 	return outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
 }
 

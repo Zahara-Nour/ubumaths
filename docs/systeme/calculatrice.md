@@ -33,8 +33,8 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   refuse avant ce qu'elle n'a pas et habille la réponse après.
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur ou une fonction est refusée (« Cette ligne ne se garde pas dans cette
-    calculatrice. ») ; sinon elle est relancée par `runInput` (l'aperçu ne retient pas la dernière
-    réponse, qu'une conversion relit : écart L149).
+    calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
+    réponse, que relit la ligne suivante (`ans`).
   - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
     collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
     « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
