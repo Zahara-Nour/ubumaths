@@ -5,18 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K11b revue, PR en cours._
+_Mis à jour le 2026-12-06, après #3714 (K11b)._
 
-- **État** : K11b (Statistiques à deux variables) et V188 écrits, testés, vus à l'écran, doc à
-  jour, revue faite (aucun bloquant).
-  Phase 0 validée (Q-K11b-1 (b), Q-K11b-2 (a)). § « K11b — écriture ».
-- **Prochaine action** : PR de K11b ouverte → CI → `pnpm pr:merger <n>`. Dire à David les 3 écarts
-  de choix de « K11b — écriture ». Puis K10 (Suites) ou ce que David choisit.
-- **En attente de David** : rien.
+- **État** : K11b mergée (#3714) : Statistiques à deux variables au lycée (grille x | y, droite,
+  a, b, G, r à 7 chiffres, « Prévoir » dans les deux sens, nuage) ; V188 corrigé au registre
+  (prévisions rangées `predictions`, noms en z ou en t) et clos. § « K11b — écriture », « revue ».
+- **Prochaine action** : à choisir par David (K10 Suites, ou autre). Lui dire les 3 écarts de
+  choix de « K11b — écriture » s'il ne les a pas lus.
+- **En attente de David** : le choix de la suite.
 - **Pièges en cours** : le registre direct ne connaît que `.linreg` (`.ajustement` = nom français,
-  traduit par la conduite). Serveur de dev du worktree sur le port 5178 (à arrêter par le port).
-  Écarts V218, L149, L150, L151 au registre.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k11b`, `feat/calculatrice-k11b`.
+  traduit par la conduite). Écarts V218, L149, L150, L151 au registre.
+- **Worktree / branche** : aucun (K11b retirée).
 
 ---
 
