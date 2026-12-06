@@ -48,7 +48,7 @@ describe('CurveHover — valeurs exactes', () => {
 		// MathLive a bien rendu la formule, ce n'est pas du texte brut.
 		expect(math?.querySelector('.ML__latex')).not.toBeNull();
 		// Le texte rendu porte le radical, pas « 1,414 ».
-		expect(math?.textContent).not.toContain('1.41');
+		expect(math?.textContent).not.toContain('1,41');
 	});
 
 	it('affiche l’ordonnée simplifiée du sommet de x²−2', async () => {
@@ -68,7 +68,14 @@ describe('CurveHover — valeurs exactes', () => {
 		const { container } = await hoverAt(1.146, 0);
 
 		expect(container.querySelector('.tooltip-math')).toBeNull();
-		expect(container.querySelector('text.tooltip-text')?.textContent).toContain('Racine');
+		expect(container.querySelector('text.tooltip-text')?.textContent).toBe('Racine : x = 1,146');
+	});
+
+	it('écrit un point de la courbe à la française : virgule décimale, point-virgule', async () => {
+		grapheurStore.addFunction('x^2');
+		const { container } = await hoverAt(1.5, 2.25);
+
+		expect(container.querySelector('text.tooltip-text')?.textContent).toBe('(1,5 ; 2,25)');
 	});
 
 	it('n’affiche rien quand le curseur est loin de tout', async () => {

@@ -5,21 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3730 (essais avant l'ouverture)._
+_Mis à jour le 2026-12-06, après #3731 (ouverture : « oui » de David)._
 
-- **État** : #3730 mergée (7 défauts des essais). PR d'ouverture **#3731** sur
-  `feat/calculatrice-ouverture-prod` : `/calculatrice` publique, page NumWorks retirée, masque des
-  questions retiré, plan du site (§ « Ouverture ») ; plus le point glissant au toucher et une
-  seule étiquette au point (§ « Point glissant »).
-- **Prochaine action** : merger #3731 **seulement après le « oui » de David** (Q2) ; puis
-  versement (doc finale, journal archivé). Proposer à David la bulle de survol `(−6.01, 33.12)`
-  (§ « Point glissant »). Pas vu à l'écran : l'étiquette unique dans l'Atelier (tests verts).
-- **En attente de David** : « oui » pour ouvrir ; un lien vers la calculatrice dans la navigation
-  (barre de gauche) ? Rien de décidé.
-- **Pièges en cours** : merger = la prochaine `deploy:prod` l'ouvre ; dossier
-  `../ubumaths-wt-calculatrice-ouverture` (reste `.svelte-kit`) à effacer par David ; une
-  sauvegarde `lint-staged automatic backup` dans `git stash` (commit fait, contenu dans la branche).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-prod` · `feat/calculatrice-ouverture-prod`,
+- **État** : #3731 mergée, la calculatrice est publique (en ligne au prochain `deploy:prod`,
+  demandé par David seul). PR du lien « Calculatrice » dans la barre et de la bulle de survol en
+  français (`(1,5 ; 2,25)`) sur `feat/calculatrice-lien-bulle` (§ « Lien et bulle »).
+- **Prochaine action** : merger la PR du lien et de la bulle (CI verte) ; puis versement : doc
+  finale, journal archivé dans `docs/archive/`.
+- **En attente de David** : rien. À lui proposer : bulle de survol dans le nuage de Suites (absente,
+  points en surimpression) ; diamant de lecture qui reste sur l'axe quand f change.
+- **Pièges en cours** : dossier `../ubumaths-wt-calculatrice-ouverture` (reste `.svelte-kit`) à
+  effacer par David ; une sauvegarde `lint-staged automatic backup` dans `git stash`.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-lien` · `feat/calculatrice-lien-bulle`,
   serveur 5176 (lien du tailnet `:8444/calculatrice`).
 
 ---
@@ -2624,3 +2621,15 @@ pose le point glissant ») ; ses deux boîtes de 105 px, sur les axes, loin du p
 - Revue `code-reviewer` (Sonnet), aucun bloquant ; corrigé : courbe cachée qui retrouvait son
   point, toucher d'une 2e courbe qui gardait le 1er point, demi hors restriction, test vague,
   doc des réglages de `GraphSVG`.
+
+## Lien et bulle (2026-12-06)
+
+- David : « oui aux 3 » → #3731 mergée ; lien « Calculatrice » (icône `SquareFunction`, Upsilon
+  garde `Calculator`) avant Upsilon dans `public-nav-items.ts`, donc barre et tiroir ;
+  `formatGraphValue` à la virgule, point `(x ; y)`, décimale LaTeX `{,}` (`latexDecimal`).
+- Vu dans Chrome (tailnet) : lien actif sur `/calculatrice` ; Fonctions : `(−6,08 ; 33,96)`,
+  `Min : (0 ; −3)`, `Racine : x = √3`, `Racine : x = 0,3473` (x³−3x+1), `Max : (−1 ; 3)` ; point
+  au toucher `f(−6) = 33` intact ; Atelier : `u₃ = 9/2` au survol, `u₃ = 4,5` figé.
+- Non vu : tiroir du téléphone (fenêtre non réductible) ; il lit la même liste.
+- Remarqué, hors PR : le nuage de Suites n'a pas de bulle (points en surimpression, pas des
+  suites du grapheur) ; après « Remplacer f », le diamant de lecture reste sur l'axe à x = −6.

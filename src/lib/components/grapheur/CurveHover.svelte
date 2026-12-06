@@ -196,7 +196,7 @@
 	 *
 	 * Discriminated on `type` so a term cannot be pushed without the name that
 	 * labels it — an optional field would let `getLabel` fall back in silence to
-	 * the plain `(3, 0.375)` of a curve point.
+	 * the plain `(3 ; 0,375)` of a curve point.
 	 */
 	type SnapCandidate = SnapCandidateBase &
 		(
@@ -557,6 +557,11 @@
 		intersection: 'Inter'
 	};
 
+	/** A decimal for LaTeX: the comma braced, so MathLive adds no space after it. */
+	function latexDecimal(value: number): string {
+		return formatGraphValue(value).replace(',', '{,}');
+	}
+
 	/**
 	 * Build the tooltip label for a hover point.
 	 *
@@ -566,7 +571,7 @@
 	 * it when present.
 	 */
 	function getLabel(point: LabelSource, showsExact = true): HoverLabel {
-		// A term is read as `u_3 = 0.375`: the rank is what names it, and it is
+		// A term is read as `u_3 = 0,375`: the rank is what names it, and it is
 		// exact — no need to go through the curve formatting.
 		if (point.type === 'sequence') {
 			// The exact value is what the maths say: -3/8, not -0.375. Computed for
@@ -574,7 +579,7 @@
 			// or when no exact form is readable.
 			const exact =
 				showsExact && point.sequenceSpec ? exactTermValue(point.sequenceSpec, point.mathX) : null;
-			const value = exact ? toLatex(exact) : formatGraphValue(point.mathY);
+			const value = exact ? toLatex(exact) : latexDecimal(point.mathY);
 			return {
 				text: `${point.sequenceName}${point.mathX} = ${formatGraphValue(point.mathY)}`,
 				latex: `${point.sequenceName}_{${point.mathX}} = ${value}`
@@ -586,7 +591,7 @@
 
 		const text = isRoot
 			? `Racine : x = ${formatGraphValue(point.mathX)}`
-			: `${prefix ? `${prefix} : ` : ''}(${formatGraphValue(point.mathX)}, ${formatGraphValue(point.mathY)})`;
+			: `${prefix ? `${prefix} : ` : ''}(${formatGraphValue(point.mathX)} ; ${formatGraphValue(point.mathY)})`;
 
 		if (!showsExact || !point.exactX) return { text, latex: null };
 
@@ -594,7 +599,7 @@
 		const latex = isRoot
 			? `\\text{Racine : } x = ${x}`
 			: `\\text{${prefix ?? ''} : } \\left( ${x} \\, ; \\, ${
-					point.exactY ? toLatex(point.exactY) : formatGraphValue(point.mathY)
+					point.exactY ? toLatex(point.exactY) : latexDecimal(point.mathY)
 				} \\right)`;
 
 		return { text, latex };
