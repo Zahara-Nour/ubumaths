@@ -61,6 +61,9 @@ const EPSILON = 1e-16;
 /** Garde de l'algorithme de Lentz contre une division par 0 */
 const TINY = 1e-300;
 
+/** Coefficients aₙ, bₙ (n ⩾ 1) d'une fraction continue b₀ + a₁/(b₁ + a₂/(b₂ + …)) */
+type ContinuedFractionTerm = (n: number) => { readonly a: number; readonly b: number };
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -101,7 +104,12 @@ export function logGamma(x: number): number {
  */
 export function deviance(x: number, m: number): number {
 	if (x === 0) return m;
-	if (Math.abs(x - m) >= 0.1 * (x + m)) return x * Math.log(x / m) + m - x;
+	if (Math.abs(x - m) >= 0.1 * (x + m)) {
+		// x/m déborde quand m est minuscule (χ² en x ≈ 10⁻³¹⁰) : ln x − ln m
+		const ratio = x / m;
+		const logRatio = Number.isFinite(ratio) ? Math.log(ratio) : Math.log(x) - Math.log(m);
+		return x * logRatio + m - x;
+	}
 	const v = (x - m) / (x + m);
 	const vSquared = v * v;
 	let sum = (x - m) * v;
@@ -146,6 +154,29 @@ export function binomialDensityRaw(k: number, n: number, p: number, q: number): 
 }
 
 /**
+ * Valeur de b₀ + a₁/(b₁ + a₂/(b₂ + …)), évaluée de gauche à droite par
+ * l'algorithme de Lentz modifié (Thompson et Barnett, J. Comput. Phys. 64,
+ * 1986) : les réduites fₙ = fₙ₋₁·Cₙ·Dₙ, avec Cₙ = bₙ + aₙ/Cₙ₋₁ et
+ * Dₙ = 1/(bₙ + aₙDₙ₋₁) ; un 0 est remplacé par `TINY`. Arrêt quand le facteur
+ * CₙDₙ ne change plus fₙ.
+ */
+function continuedFraction(first: number, term: ContinuedFractionTerm): number {
+	const nonZero = (value: number): number => (value === 0 ? TINY : value);
+	let value = nonZero(first);
+	let numeratorRatio = value;
+	let inverseDenominator = 0;
+	for (let n = 1; n < MAX_ITERATIONS; n++) {
+		const { a, b } = term(n);
+		inverseDenominator = 1 / nonZero(b + a * inverseDenominator);
+		numeratorRatio = nonZero(b + a / numeratorRatio);
+		const factor = numeratorRatio * inverseDenominator;
+		value *= factor;
+		if (Math.abs(factor - 1) < EPSILON) break;
+	}
+	return value;
+}
+
+/**
  * Fonctions gamma incomplètes régularisées, P(a, x) (`lower`) et Q(a, x)
  * (`upper`), a > 0. La plus petite est calculée directement : la série
  * P = e^(−x) xᵃ/Γ(a + 1) · Σ xⁿ/((a + 1)…(a + n)) sous x < a + 1, la fraction
@@ -166,58 +197,30 @@ export function gammaRegularized(a: number, x: number): TailPair {
 		const lower = factor * sum;
 		return { lower, upper: 1 - lower };
 	}
-	// Q(a, x) = e^(−x) xᵃ/Γ(a) · 1/(x + 1 − a − 1(1 − a)/(x + 3 − a − 2(2 − a)/(…)))
-	let b = x + 1 - a;
-	let c = 1 / TINY;
-	let d = 1 / b;
-	let fraction = d;
-	for (let i = 1; i < MAX_ITERATIONS; i++) {
-		const coefficient = -i * (i - a);
-		b += 2;
-		d = coefficient * d + b;
-		if (Math.abs(d) < TINY) d = TINY;
-		c = b + coefficient / c;
-		if (Math.abs(c) < TINY) c = TINY;
-		d = 1 / d;
-		const delta = d * c;
-		fraction *= delta;
-		if (Math.abs(delta - 1) < EPSILON) break;
-	}
-	const upper = a * factor * fraction;
+	// DLMF 8.9.2 (forme paire) : Q(a, x) = e^(−x) xᵃ/Γ(a) / G avec
+	// G = (x + 1 − a) − 1(1 − a)/((x + 3 − a) − 2(2 − a)/((x + 5 − a) − …))
+	const denominator = continuedFraction(x + 1 - a, (n) => ({
+		a: -n * (n - a),
+		b: x + 1 - a + 2 * n
+	}));
+	const upper = (a * factor) / denominator;
 	return { lower: 1 - upper, upper };
 }
 
 /**
- * Fraction continue de la bêta incomplète, 1/(1 + d₁/(1 + d₂/(1 + …))) avec
- * d₂ₘ₊₁ = −(a + m)(a + b + m)x / ((a + 2m)(a + 2m + 1)) et
+ * Fraction continue de la bêta incomplète (DLMF 8.17.22) : 1/(1 + d₁/(1 +
+ * d₂/(1 + …))) avec d₂ₘ₊₁ = −(a + m)(a + b + m)x / ((a + 2m)(a + 2m + 1)) et
  * d₂ₘ = m(b − m)x / ((a + 2m − 1)(a + 2m)) ; converge vite sous
- * x < (a + 1)/(a + b + 2). Algorithme de Lentz.
+ * x < (a + 1)/(a + b + 2).
  */
 function betaContinuedFraction(x: number, a: number, b: number): number {
-	let c = 1;
-	let d = 1 - ((a + b) * x) / (a + 1);
-	if (Math.abs(d) < TINY) d = TINY;
-	d = 1 / d;
-	let fraction = d;
-	for (let m = 1; m < MAX_ITERATIONS; m++) {
-		const even = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
-		d = 1 + even * d;
-		if (Math.abs(d) < TINY) d = TINY;
-		c = 1 + even / c;
-		if (Math.abs(c) < TINY) c = TINY;
-		d = 1 / d;
-		fraction *= d * c;
-		const odd = (-(a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
-		d = 1 + odd * d;
-		if (Math.abs(d) < TINY) d = TINY;
-		c = 1 + odd / c;
-		if (Math.abs(c) < TINY) c = TINY;
-		d = 1 / d;
-		const delta = d * c;
-		fraction *= delta;
-		if (Math.abs(delta - 1) < EPSILON) break;
-	}
-	return fraction;
+	const coefficient = (n: number): number => {
+		const m = Math.floor(n / 2);
+		return n % 2 === 0
+			? (m * (b - m) * x) / ((a + n - 1) * (a + n))
+			: (-(a + m) * (a + b + m) * x) / ((a + n - 1) * (a + n));
+	};
+	return 1 / continuedFraction(1, (n) => ({ a: coefficient(n), b: 1 }));
 }
 
 /**

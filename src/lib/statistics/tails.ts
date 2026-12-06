@@ -44,6 +44,13 @@ export interface ContinuousLaw {
 
 const MAX_STEPS = 400;
 
+/**
+ * Écart toléré entre ln(queue au quantile rendu) et ln p : au-delà, le vrai
+ * quantile n'est pas un flottant (sous 5 × 10⁻³²⁴ ou au-delà de 1,8 × 10³⁰⁸)
+ * et la recherche s'est arrêtée au bord des flottants.
+ */
+const OUT_OF_RANGE_LOG_GAP = 1e-6;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -72,9 +79,17 @@ export function betweenTails(belowA: TailPair, atB: TailPair): number {
  * Le quantile d'une loi à densité : Newton sur ln(queue) − ln p (bonne
  * convergence jusque dans les queues extrêmes, p = 10⁻³⁰⁰), gardé dans un
  * encadrement qui se resserre ; dichotomie quand le pas de Newton en sort.
+ *
+ * - p > ½ : la question est posée par l'autre queue, avec 1 − p (exact en
+ *   flottants pour p ⩾ ½) : la queue petite garde tous ses chiffres, la grande
+ *   (1 − petite) en perdrait jusqu'à 7 pour p = 1 − 10⁻¹⁴.
+ * - Quantile hors des flottants : la valeur arrondie au flottant le plus
+ *   proche, 0 (support [0 ; +∞[) ou ±∞, jamais une valeur fausse sans signal ;
+ *   l'appelant dit « < 10⁻³⁰⁰ » ou « > 10³⁰⁰ ».
  */
 export function continuousQuantile(law: ContinuousLaw, tail: Tail, p: number): number {
 	checkProbability(p);
+	if (p > 0.5) return continuousQuantile(law, tail === 'lower' ? 'upper' : 'lower', 1 - p);
 	// Support [0 ; +∞[ : recherche sur u = ln x, où une queue près de 0 (χ²,
 	// P(K ⩽ x) ≈ c·x^(ν/2)) devient presque affine : Newton y converge en
 	// quelques pas, là où la dichotomie mettrait des centaines de pas jusqu'à 10⁻³⁰⁰
@@ -95,6 +110,15 @@ export function continuousQuantile(law: ContinuousLaw, tail: Tail, p: number): n
 		const gap = Math.log(tail === 'lower' ? pair.lower : pair.upper) - target;
 		return tail === 'lower' ? gap : -gap;
 	};
+	const x = searchQuantile(law, tail, h);
+	if (Math.abs(h(x)) <= OUT_OF_RANGE_LOG_GAP) return x;
+	// Arrêt au bord des flottants : le vrai quantile est au-delà, du côté de sa
+	// queue (p ⩽ ½ ici : un quantile `lower` est sous la médiane)
+	return tail === 'lower' ? -Infinity : Infinity;
+}
+
+/** Recherche de x tel que h(x) = 0 (h croissante), Newton gardé par un encadrement */
+function searchQuantile(law: ContinuousLaw, tail: Tail, h: (x: number) => number): number {
 	// Encadrement [low ; high] : élargi depuis l'approximation sur un support infini
 	let low = law.low;
 	let high = law.high;

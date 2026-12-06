@@ -131,7 +131,8 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   quatre fonctions pour chaque loi — masse ou densité, queues (`…Tails` : P(X ⩽ x) et
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
   `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
-  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶). Calcul seul : ni bloc, ni commande
+  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶). Lois discrètes : une borne non entière
+  est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Calcul seul : ni bloc, ni commande
   encore (PR L1b et suivantes).
 
 ### Seuils (`threshold.ts`)
@@ -229,13 +230,19 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `tails.ts`) : chaque queue est calculée directement quand elle est petite, jamais
     « 1 − l'autre » (P(T > 100) pour T(5) juste à 10 chiffres) ; P(X = k) par le point-selle de
     Loader (erreur de Stirling δ et déviance bd0), pas par une différence de ln Γ qui perdrait
-    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté. Réécrit
-    depuis les formules, aucun code repris (décision de David du 2026-12-06).
+    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté. Gamma et
+    bêta incomplètes : série, ou fraction continue de DLMF 8.9.2 et 8.17.22 évaluée par un seul
+    algorithme de Lentz modifié (Thompson et Barnett, 1986). Réécrit depuis les formules, aucun
+    code repris (décision de David du 2026-12-06). Limite connue : χ² à ν < 10⁻³, la queue haute
+    sous x < ν/2 + 1 vient de 1 − P (écart ~ 10⁻⁹ pour ν = 10⁻⁶), hors des usages scolaires.
 13. **Quantiles** (`tails.ts`) : loi à densité, x tel que P(X ⩽ x) = p (`lower`) ou
     P(X > x) = p (`upper`), Newton sur ln(queue) dans un encadrement, sur ln x pour un support
     [0 ; +∞[ (χ² près de 0) ; loi discrète, le plus petit k tel que P(X ⩽ k) ⩾ p ou
     P(X > k) ⩽ p (la règle de `seuil:`). p hors de ]0 ; 1[ : `RangeError` (l'appelant l'a déjà
-    refusé à l'élève).
+    refusé à l'élève). Loi à densité : p > ½ se pose par l'autre queue avec 1 − p (sinon
+    jusqu'à 7 chiffres perdus pour p = 1 − 10⁻¹⁴) ; un quantile hors des flottants (χ²(1) à
+    p = 10⁻²⁰⁰ : x ≈ 10⁻⁴⁰⁰ ; T(0,5) à p = 10⁻²⁰⁰ : t ≈ 10³⁹⁹) rend le flottant le plus proche,
+    0 ou ±∞, jamais une valeur fausse : à l'affichage de dire « < 10⁻³⁰⁰ » ou « > 10³⁰⁰ ».
 
 ## Qui l'utilise
 
@@ -317,18 +324,19 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 
 `pnpm test:server src/lib/statistics/__tests__/` (13 fichiers) :
 
-| Fichier                                         | Couvre                                                                                                   |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                            |
-| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                              |
-| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                       |
-| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                             |
-| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                          |
-| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                    |
-| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                              |
-| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                             |
-| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                               |
-| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10 |
+| Fichier                                         | Couvre                                                                                                              |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                       |
+| `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                         |
+| `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                  |
+| `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                        |
+| `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                     |
+| `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                               |
+| `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                         |
+| `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                        |
+| `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                          |
+| `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
+| `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
 `scripts/lois/valeurs-de-reference.py` (mpmath à 50 chiffres et SciPy, dans un venv **hors du

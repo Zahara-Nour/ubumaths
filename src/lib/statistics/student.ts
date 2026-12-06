@@ -40,11 +40,16 @@ const FAR_TAIL_X = 1e-280;
  * Densité en t : Γ((ν + 1)/2) / (√(νπ) Γ(ν/2)) · (1 + t²/ν)^(−(ν + 1)/2).
  * Le rapport des Γ, écrit avec a = ν/2 par les erreurs de Stirling
  * (δ(a + ½) − δ(a) + a ln(1 + 1/(2a)) − ½), garde sa précision pour ν = 10⁶.
+ * Quand t² déborde (|t| > ~10¹⁵⁴), ln(1 + t²/ν) s'écrit 2 ln|t| − ln ν.
  */
 export function studentDensity(nu: number, t: number): number {
 	const a = nu / 2;
 	const logRatio = stirlingError(a + 0.5) - stirlingError(a) + a * Math.log1p(1 / (2 * a)) - 0.5;
-	return Math.exp(logRatio - ((nu + 1) / 2) * Math.log1p((t * t) / nu)) / Math.sqrt(2 * Math.PI);
+	const scaledSquare = (t * t) / nu;
+	const logBase = Number.isFinite(scaledSquare)
+		? Math.log1p(scaledSquare)
+		: 2 * Math.log(Math.abs(t)) - Math.log(nu);
+	return Math.exp(logRatio - ((nu + 1) / 2) * logBase) / Math.sqrt(2 * Math.PI);
 }
 
 /**

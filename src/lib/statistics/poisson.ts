@@ -33,20 +33,24 @@ export function poissonMass(lambda: number, k: number): number {
 	return poissonDensityRaw(k, lambda);
 }
 
-/** P(X ⩽ k) et P(X > k), k entier */
+/** P(X ⩽ k) et P(X > k) ; k non entier : P(X ⩽ ⌊k⌋) */
 export function poissonTails(lambda: number, k: number): TailPair {
 	if (k < 0) return { lower: 0, upper: 1 };
-	const pair = gammaRegularized(k + 1, lambda);
+	const pair = gammaRegularized(Math.floor(k) + 1, lambda);
 	return { lower: pair.upper, upper: pair.lower };
 }
 
-/** P(kLow ⩽ X ⩽ kHigh), bornes entières incluses ; `null` : pas de borne de ce côté */
+/**
+ * P(kLow ⩽ X ⩽ kHigh), bornes incluses ; `null` : pas de borne de ce côté.
+ * Bornes non entières : ramenées aux entiers qu'elles encadrent (⌈kLow⌉, ⌊kHigh⌋).
+ */
 export function poissonProbability(
 	lambda: number,
 	kLow: number | null,
 	kHigh: number | null
 ): number {
-	const from = kLow === null ? 0 : Math.max(kLow, 0);
+	const from = kLow === null ? 0 : Math.max(Math.ceil(kLow), 0);
+	if (kHigh !== null) kHigh = Math.floor(kHigh);
 	if (kHigh !== null && kHigh < from) return 0;
 	if (kHigh === null) return from === 0 ? 1 : poissonTails(lambda, from - 1).upper;
 	if (from === 0) return poissonTails(lambda, kHigh).lower;

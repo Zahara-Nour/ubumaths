@@ -33,22 +33,26 @@ export function binomialMassFloat(n: number, p: number, k: number): number {
 	return binomialDensityRaw(k, n, p, 1 - p);
 }
 
-/** P(X ⩽ k) et P(X > k), k entier */
+/** P(X ⩽ k) et P(X > k) ; k non entier : P(X ⩽ ⌊k⌋) */
 export function binomialTailsFloat(n: number, p: number, k: number): TailPair {
 	if (k < 0) return { lower: 0, upper: 1 };
 	if (k >= n) return { lower: 1, upper: 0 };
-	return betaRegularized(1 - p, p, n - k, k + 1);
+	const whole = Math.floor(k);
+	return betaRegularized(1 - p, p, n - whole, whole + 1);
 }
 
-/** P(kLow ⩽ X ⩽ kHigh), bornes entières incluses ; `null` : pas de borne de ce côté */
+/**
+ * P(kLow ⩽ X ⩽ kHigh), bornes incluses ; `null` : pas de borne de ce côté.
+ * Bornes non entières : ramenées aux entiers qu'elles encadrent (⌈kLow⌉, ⌊kHigh⌋).
+ */
 export function binomialProbabilityFloat(
 	n: number,
 	p: number,
 	kLow: number | null,
 	kHigh: number | null
 ): number {
-	const from = kLow === null ? 0 : Math.max(kLow, 0);
-	const to = kHigh === null ? n : Math.min(kHigh, n);
+	const from = kLow === null ? 0 : Math.max(Math.ceil(kLow), 0);
+	const to = kHigh === null ? n : Math.min(Math.floor(kHigh), n);
 	if (to < from) return 0;
 	if (from === 0) return binomialTailsFloat(n, p, to).lower;
 	if (to === n) return binomialTailsFloat(n, p, from - 1).upper;
