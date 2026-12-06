@@ -42,6 +42,14 @@ describe('V141 — paramètre sous le radical : la solution littérale reste', (
 		expect(answer(`.résoudre ${equation}`)).toBe(expected);
 	});
 
+	// Revue : la sous-équation vide (x/(x + a) = 1 → ∅) ne vaut pas pour a = 0
+	it.each(['\\sqrt{\\frac{x}{x+a}}=1', '\\sqrt{\\frac{x+a}{x}}=1'])(
+		'%s : refus, jamais ∅ (tout x ≠ 0 convient si a = 0)',
+		(equation) => {
+			expect(answer(`.résoudre ${equation}`)).toBe(DEPENDS_ON_A);
+		}
+	);
+
 	it('√(x + a) = −1 : toujours aucune solution', () => {
 		expect(answer('.résoudre \\sqrt{x+a}=-1')).toBe('S=\\emptyset');
 	});

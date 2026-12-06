@@ -8,11 +8,11 @@ status: PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 en cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 3 en cours._
+_Mis à jour le 2026-12-06, PR 3 poussée, sans PR ouverte._
 
-- **État** : PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 (V141, V142, V150, V198) codée et testée sur sa branche ; V197 clos à part (K9a).
-- **Prochaine action** : revue `code-reviewer` (opus), PR, merge ; puis clore le lot (`ecarts-lots.md`, versement du journal).
-- **En attente de David** : rien de bloquant. Signalé : V198 — garder le refus générique (« Points critiques : non déterminés … donne un intervalle ») ou démontrer « une infinité » ? Et l'exactitude perdue de √π sur intervalle borné (valeurs approchées) : acceptable ?
+- **État** : PR 1 (#3716) et PR 2 (#3719) mergées. PR 3 (V141, V142, V150, V198) codée, revue (opus), important 1 corrigé, poussée sur sa branche ; **PR non ouverte**. V197 clos à part (K9a).
+- **Prochaine action** : selon la réponse de David à la question ci-dessous, ouvrir la PR telle quelle, ou garder l'exactitude sur intervalle borné avant.
+- **En attente de David** : sin(u) = c, u non affine (sin(x²)) — sur un intervalle borné, accepter des valeurs approchées (√π → 1,7725 ; `.variations sin(x^2) dans [0;2]` sans tableau exact) ou garder l'exact (plus de code : liste exacte transmise au balayage, produit nul compris) ? Signalé aussi : refus générique au lieu de « f′ s'annule une infinité de fois ».
 - **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`. Famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`, jamais `periodicSolutions`.
 - **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-reste` · `fix/ecarts-mathast-solveur-reste`.
 
@@ -82,7 +82,9 @@ PR 3 le reste (V141, V142, V150, V197, V198).
 - **V150** : `tryRationalDecomposition` rappelait `solve` sur la même équation quand la forme canonique n'est pas une fraction (`|1/x| − 2`, fraction DANS une fonction) ; sa garde de profondeur est neuve à chaque appel → RangeError. Garde : forme canonique non fraction et identique → `null` ; le repli valeur absolue (`absolute-value.ts`) résout alors {−1/2 ; 1/2}, {0}.
 - **V198** : la cause est dans `solve`, pas dans `.variations` : `tryTrigRecursiveDecomposition` ne gardait que k = 0 de u = α + 2kπ (limite documentée), `sin(x²) = 0` → {0 ; ±√π} présenté comme complet. Faux aussi pour `.résoudre` sur ℝ : `sin(x²) = 1/2`, `cos(√x) = 0`, `sin(1/x) = 0`, `.variations sin(sqrt(x))`. Désormais un échec (sauf |c| > 1 → ∅) : `.résoudre` sur ℝ → « Je ne sais pas la résoudre exactement : donne un intervalle… » ; `.variations sin(x^2)` → « Points critiques : non déterminés … donne un intervalle ». Sur un intervalle borné, le balayage donne les solutions, mais **approchées** (√π et ±√(2π)/2 n'y sont plus exactes : `resoudre-approche-et-points` et `variations-extremums-registre` mis à jour).
 - **Écart à la phase 0 (V198)** : phrase validée « f′ s'annule une infinité de fois : donne un intervalle » ; la phrase rendue est le refus générique ci-dessus (même geste demandé). Dire « une infinité » exigerait de démontrer que l'argument n'est pas borné (limites) : non fait, à proposer à David.
-- Tests : `ecarts-solveur-reste.test.ts` (17, dont 13 rouges sur `origin/main`, vérifié en remettant les trois sources de `main`) ; `trig-periodic.test.ts` réécrit (il affirmait la limite k = 0).
+- Revue `code-reviewer` (opus) : **important 1** — `√(x/(x + a)) = 1`, `√((x + a)/x) = 1` répondaient ∅ (faux si a = 0 ; `main` débordait de pile). Deux gardes : `tryRadicalDecomposition` rend la main quand la sous-équation est vide et que le radicande cite une lettre ; `tryLiteralParameter` (`literal-parameter.ts`) ne saute plus une solution dont la VALEUR n'existe pas pour ce second membre (x = −ak/(k − 1) en k = 1) : refus. **Important 2** — l'exactitude perdue sur intervalle borné est plus large que √π : `.variations sin(x^2) dans [0;2]` (tableau exact et complet sur `main`) → extremums approchés ; `.résoudre cos(x^2)=1/2 dans [-2;2]` → S ≈ ; grapheur, bornes `numtype` de sin(x²) sur [0 ; 2] (→ non calculées). **Question posée à David.** Mineurs : u borné (`sin(arctan x) = 1/2`) refusé alors que k = 0 suffisait (exotique) ; `.résoudre sin(x^2)=0 dans ]0;+inf[` dit « Je ne sais pas encore résoudre cette équation » (sans proposer d'intervalle) ; règle `trig-recursive-decomposition` morte retirée de `descriptions-fr.ts`.
+- Suite `src/lib` : 73 428 verts, 2 rouges de la même cause que l'important 2 (`grapheur/questions-au-registre`, `numtype/precise-bounds`), mis à jour.
+- Tests : `ecarts-solveur-reste.test.ts` (19, dont 13 rouges sur `origin/main`, vérifié en remettant les trois sources de `main`) ; `trig-periodic.test.ts` réécrit (il affirmait la limite k = 0).
 
 ### 2026-12-06 — PR 2 : familles périodiques (V145 à V149)
 

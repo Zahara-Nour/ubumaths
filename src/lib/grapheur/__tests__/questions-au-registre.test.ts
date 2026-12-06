@@ -170,7 +170,7 @@ describe('extremums demandés au registre (C10b-2)', () => {
 		expect(min.exactY && toLatex(min.exactY)).toBe('-3');
 	});
 
-	it('sin(x²) sur [-3 ; 3] : les sept extremums, les trois exacts gardés', () => {
+	it('sin(x²) sur [-3 ; 3] : les sept extremums, approchés', () => {
 		const [analysis] = analyzeAllFunctions(toAnalysisInputs([curve('\\sin(x^2)')]), {
 			xMin: -3,
 			xMax: 3,
@@ -186,15 +186,8 @@ describe('extremums demandés au registre (C10b-2)', () => {
 			'min',
 			'max'
 		]);
-		expect(analysis.extrema.map((e) => e.exactX !== undefined)).toEqual([
-			false,
-			false,
-			true,
-			true,
-			true,
-			false,
-			false
-		]);
+		// f′(x) = 0 n'est plus résolue sur ℝ (V198) : les sept sont approchés
+		expect(analysis.extrema.every((e) => e.exactX === undefined)).toBe(true);
 	});
 
 	it('V195 (moitié extremums) : |x − 2| a son minimum en 2', () => {

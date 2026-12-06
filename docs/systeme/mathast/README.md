@@ -2068,8 +2068,10 @@ Doublons qui restent, chacun pour un autre besoin :
   inéquation, une famille sans intervalle, une solution sous condition. `writeTyped` les écrit à la
   française. **Méthode approchée** de `.solve … dans I`, I UN intervalle borné : le balayage
   (`findNumericRoots` d'`analysis/roots.ts`, exporté) complète TOUJOURS l'exact
-  (`completedZeros`, `solve.command.ts`) — l'exact se dit résolu pour `sin(x²)` ou `cos(1/x)`
-  et ne rend que des solutions de base. Bornes ouvertes ou fermées respectées ; un candidat qui
+  (`completedZeros`, `solve.command.ts`) — sin, cos ou tan d'un argument non affine
+  (`sin(x²)`, `cos(1/x)`) est un échec de l'exact depuis V198 (2026-12-06) : il ne rendait que
+  la période k = 0 de u = α + 2kπ, présentée comme complète ; le balayage donne alors toutes les
+  solutions, approchées. Bornes ouvertes ou fermées respectées ; un candidat qui
   n'annule pas l'expression à l'échelle de ses voisines est un saut (`floor(x) = 0.5`,
   `annulsFunction` de `critical-points.ts`) ; un zéro du balayage à moins d'un demi-pas d'un
   zéro exact est celui-là. Si le balayage ajoute un zéro, ou si l'exact a échoué, l'ensemble

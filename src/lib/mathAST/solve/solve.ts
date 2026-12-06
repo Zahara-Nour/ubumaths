@@ -1569,8 +1569,13 @@ function tryRadicalDecomposition(
 		if (isSolverFailure(subResult)) return null;
 		family = familyOfSubResults([subResult]);
 		if (family === 'incomplete') return null;
+		// ∅ quand le radicande cite une lettre libre : ∅ pour une valeur de la
+		// lettre, pas pour toutes (`√(x/(x + a)) = 1` : tout x ≠ 0 si a = 0,
+		// revue de V141). On rend la main, comme sans le radical.
+		const empty = subResult.status === 'no-solution' || subResult.status === 'no-real-solution';
+		if (empty && [...getVariables(argument)].some((name) => name !== variable)) return null;
 
-		if (subResult.status !== 'no-solution' && subResult.status !== 'no-real-solution') {
+		if (!empty) {
 			for (const sol of subResult.solutions) {
 				let approx = sol.approximate;
 				if (approx === undefined) {
