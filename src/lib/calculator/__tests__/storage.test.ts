@@ -314,7 +314,7 @@ describe('K11b-N2 — deux variables rouvrent avec la page, à part', () => {
 
 	it('abîmées (case forgée, plus de 100 lignes) : elles tombent, le reste revient', () => {
 		const storage = new MemoryStorage();
-		const forged = { ...paired, given: '\\href{x}{y}' };
+		const forged = { ...paired, rows: [{ value: '\\href{x}{y}', count: '1' }] };
 		saveState(setDeuxVariables({ ...emptyState(), preset: 'lycee' }, 'lycee', forged), storage);
 		expect(loadState(storage).calculators.lycee.deuxVariables).toBeUndefined();
 
@@ -324,6 +324,16 @@ describe('K11b-N2 — deux variables rouvrent avec la page, à part', () => {
 		const loaded = loadState(storage);
 		expect(loaded.calculators.lycee.deuxVariables).toBeUndefined();
 		expect(loaded.preset).toBe('lycee');
+	});
+});
+
+describe('K11b — une case « Prévoir » abîmée ne fait pas tomber la grille (revue)', () => {
+	it('la case seule se vide', () => {
+		const storage = new MemoryStorage();
+		const rows = [{ value: '1', count: '2' }];
+		const forged = { open: true, rows, axis: 'x' as const, given: '\\href{x}{y}' };
+		saveState(setDeuxVariables({ ...emptyState(), preset: 'lycee' }, 'lycee', forged), storage);
+		expect(loadState(storage).calculators.lycee.deuxVariables).toEqual({ ...forged, given: '' });
 	});
 });
 

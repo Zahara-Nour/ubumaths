@@ -161,7 +161,8 @@ const pairedSchema = z.strictObject({
 	open: z.boolean(),
 	rows: z.array(statRowSchema).min(1).max(MAX_PAIRS),
 	axis: z.enum(['x', 'y']),
-	given: cell.pipe(z.string().max(MAX_GIVEN_LENGTH))
+	// Abîmée : la case seule se vide, la grille x | y reste (revue de K11b)
+	given: cell.pipe(z.string().max(MAX_GIVEN_LENGTH)).catch('')
 });
 
 const probabilitesSchema = z.strictObject({

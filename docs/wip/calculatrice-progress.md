@@ -5,14 +5,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K11b écrite (pas encore de PR)._
+_Mis à jour le 2026-12-06, K11b revue, PR en cours._
 
 - **État** : K11b (Statistiques à deux variables) et V188 écrits, testés, vus à l'écran, doc à
-  jour ; 4 commits sur `feat/calculatrice-k11b`, pas encore poussés (seule la phase 0 l'est).
+  jour, revue faite (aucun bloquant).
   Phase 0 validée (Q-K11b-1 (b), Q-K11b-2 (a)). § « K11b — écriture ».
-- **Prochaine action** : revue `code-reviewer` Sonnet lancée avant le /clear ; son rapport est
-  perdu après le /clear → la relancer sur `git diff origin/main...HEAD -- src`, corriger, puis
-  push, PR, `pnpm pr:merger <n>`. Dire à David les 3 écarts de choix de « K11b — écriture ».
+- **Prochaine action** : PR de K11b ouverte → CI → `pnpm pr:merger <n>`. Dire à David les 3 écarts
+  de choix de « K11b — écriture ». Puis K10 (Suites) ou ce que David choisit.
 - **En attente de David** : rien.
 - **Pièges en cours** : le registre direct ne connaît que `.linreg` (`.ajustement` = nom français,
   traduit par la conduite). Serveur de dev du worktree sur le port 5178 (à arrêter par le port).
@@ -2114,3 +2113,10 @@ seule, 7 chiffres, `=` si elle tombe juste.
   2. Une seule prévision à la fois (le registre en accepte 20).
   3. Le dessin du nuage recalcule sa droite (bloc ```nuage, mêmes fonctions que le registre :
      `scatter-lines.ts`), comme le bloc d'une fiche.
+
+### K11b — revue (2026-12-06, `code-reviewer` Sonnet : aucun bloquant, prête)
+
+- Corrigé : une case « Prévoir » abîmée au rechargement (hors liste blanche) se vide seule, la
+  grille x | y reste (`given … .catch('')`, test ajouté).
+- Laissés (mineurs) : a ou b en notation scientifique s'écrit `2,5 × 10⁻⁷x` (rare, correct) ;
+  revenir à « Deux variables » rouvre « Données », la grille gardée (choix, pas un défaut).
