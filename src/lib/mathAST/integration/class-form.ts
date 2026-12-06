@@ -605,6 +605,53 @@ export function exponentialFactorForm(expr: MathNode, variable: string): MathNod
 }
 
 /**
+ * Somme dont une partie seulement porte E = bᵘ (V221) : ces termes-là mis en
+ * facteur par `exponentialFactorForm`, les autres gardés tels quels, dans
+ * l'ordre tapé (`expFirst` : l'intégrande commence par un terme
+ * exponentiel) : ∫ eˣ sin x + x = ½(sin x − cos x)eˣ + ½x² (décision de
+ * David, 2026-12-06). null si F n'est pas une telle somme ou si les termes
+ * exponentiels n'ont pas de forme factorisée.
+ */
+export function exponentialFactorFormInSum(
+	expr: MathNode,
+	variable: string,
+	expFirst: boolean
+): MathNode | null {
+	const terms = signedTerms(expr);
+	if (terms.length < 3) return null;
+	const isExponential = (t: SignedTerm): boolean => hasVariableExponential(t.node, variable);
+	const exponentialTerms = terms.filter(isExponential);
+	const others = terms.filter((t) => !isExponential(t));
+	if (exponentialTerms.length < 2 || others.length === 0) return null;
+	const grouped = exponentialFactorForm(sumOf(exponentialTerms), variable);
+	if (grouped === null) return null;
+	const groupedTerm: SignedTerm = isOpposite(grouped)
+		? { negative: true, node: grouped.operand }
+		: { negative: false, node: grouped };
+	return sumOf(expFirst ? [groupedTerm, ...others] : [...others, groupedTerm]);
+}
+
+/** Le premier terme tapé (somme comprise) porte une exponentielle bᵘ */
+export function startsWithExponential(expr: MathNode, variable: string): boolean {
+	const [first] = signedTerms(unwrap(expr));
+	return hasVariableExponential(first.node, variable);
+}
+
+/** Le nœud contient une exponentielle bᵘ (b constante, u contenant la variable) */
+function hasVariableExponential(node: MathNode, variable: string): boolean {
+	return (
+		findNodes(
+			node,
+			(n) =>
+				(isSuperscript(n) &&
+					containsVariable(n.superscript, variable) &&
+					!containsVariable(n.base, variable)) ||
+				(isFunction(n) && n.name === 'exp' && containsVariable(n, variable))
+		).length > 0
+	);
+}
+
+/**
  * ½(sin x − cos x)eˣ seulement (V17) : la forme eᵛ·trig d'`exponentialFactorForm`,
  * pour la dernière étape du « Comment ? » (même écriture que la réponse) ; null
  * pour toute autre forme.
@@ -661,8 +708,9 @@ function integerTimes(n: bigint, node: MathNode): SignedTerm {
 /**
  * Cofacteur α sin u + β cos u (même u, α et β rationnels non nuls) de E = eᵛ :
  * k (a sin u + b cos u) E, k rationnel commun (a, b entiers premiers entre
- * eux), sinus en tête sauf s'il est seul négatif ; k < 0 quand les deux le
- * sont. null pour toute autre forme.
+ * eux), sinus toujours en tête ; k < 0 quand le sinus est négatif :
+ * −½(sin x − cos x)eˣ (décision de David, 2026-12-06, V220). null pour toute
+ * autre forme.
  */
 function trigFactorForm(cofactor: MathNode, e: MathNode, variable: string): MathNode | null {
 	const trigs = findNodes(cofactor, (n) => isFunction(n) && (n.name === 'sin' || n.name === 'cos'));
@@ -701,9 +749,8 @@ function trigFactorForm(cofactor: MathNode, e: MathNode, variable: string): Math
 
 	const abs = (v: bigint): bigint => (v < 0n ? -v : v);
 	const denominator = (alpha.d * beta.d) / gcdPositive(alpha.d, beta.d);
-	const both = alpha.n < 0n && beta.n < 0n;
 	const k: Rational = {
-		n: (both ? -1n : 1n) * gcdPositive(abs(alpha.n), abs(beta.n)),
+		n: (alpha.n < 0n ? -1n : 1n) * gcdPositive(abs(alpha.n), abs(beta.n)),
 		d: denominator
 	};
 	const a = divRational(alpha, k);
@@ -711,7 +758,7 @@ function trigFactorForm(cofactor: MathNode, e: MathNode, variable: string): Math
 	if (a.d !== 1n || b.d !== 1n) return null;
 	const sinTerm = integerTimes(a.n, sinNode);
 	const cosTerm = integerTimes(b.n, cosNode);
-	const inner = sumOf(sinTerm.negative ? [cosTerm, sinTerm] : [sinTerm, cosTerm]);
+	const inner = sumOf([sinTerm, cosTerm]);
 	const body = multiply(delimiter('parentheses', inner), e, 'implicit');
 	const magnitude: Rational = { n: abs(k.n), d: k.d };
 	const product =

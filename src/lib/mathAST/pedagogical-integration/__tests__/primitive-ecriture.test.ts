@@ -389,6 +389,68 @@ function expectExactDerivative(F: MathNode, integrand: string): void {
 	expect(areEquivalent(derivative, parseLatex(integrand))).toBe(true);
 }
 
+// V220 : IPP cyclique pour toute la famille eᵃˣ·sin/cos(bx), coefficient
+// devant compris ; la dernière étape écrit la même forme que la réponse de
+// `.intégrer` (décision de David, 2026-12-06)
+const CYCLIC_CASES: readonly Case[] = [
+	{
+		integrand: 'e^{2x}\\sin(3x)',
+		expected:
+			'\\dfrac{1}{13} \\left( 2 \\sin\\left( 3 x \\right) - 3 \\cos\\left( 3 x \\right) \\right) \\exponentialE^{2 x}'
+	},
+	{
+		integrand: 'e^x\\sin(2x)',
+		expected:
+			'\\dfrac{1}{5} \\left( \\sin\\left( 2 x \\right) - 2 \\cos\\left( 2 x \\right) \\right) \\exponentialE^x'
+	},
+	{
+		integrand: 'e^{2x}\\cos(x)',
+		expected:
+			'\\dfrac{1}{5} \\left( \\sin\\left( x \\right) + 2 \\cos\\left( x \\right) \\right) \\exponentialE^{2 x}'
+	},
+	{
+		integrand: 'e^{-3x}\\cos(2x)',
+		expected:
+			'\\dfrac{1}{13} \\left( 2 \\sin\\left( 2 x \\right) - 3 \\cos\\left( 2 x \\right) \\right) \\exponentialE^{-3 x}'
+	},
+	{
+		integrand: '3e^x\\sin(x)',
+		expected:
+			'\\dfrac{3}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
+	},
+	{
+		integrand: '-e^x\\sin(x)',
+		expected:
+			'-\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
+	},
+	{
+		integrand: 'e^x\\cos(-2x)',
+		expected:
+			'\\dfrac{1}{5} \\left( 2 \\sin\\left( 2 x \\right) + \\cos\\left( 2 x \\right) \\right) \\exponentialE^x'
+	}
+];
+
+describe('V220 : IPP cyclique, toute la famille eᵃˣ·sin/cos(bx)', () => {
+	for (const level of LEVELS) {
+		it.each(CYCLIC_CASES)(
+			`${level} — ∫ $integrand dx s'écrit $expected`,
+			({ integrand, expected }) => {
+				const { result, rendered } = run(integrand, level, 'summarized');
+				expect(finalPrimitiveLatex(rendered)).toBe(expected);
+				expect(toLatexSafe(result.antiderivative)).toBe(expected);
+				expectExactDerivative(result.antiderivative, integrand);
+			}
+		);
+	}
+
+	it('∫ e^{x/2} sin(x/3) dx : 6/13 (3 sin(x/3) − 2 cos(x/3)) e^{x/2}, F′ = f', () => {
+		const { result } = run('e^{x/2}\\sin(x/3)', 'lycee', 'summarized');
+		const latex = toLatexSafe(result.antiderivative);
+		expect(latex.startsWith('\\dfrac{6}{13} \\left( 3 \\sin')).toBe(true);
+		expectExactDerivative(result.antiderivative, 'e^{x/2}\\sin(x/3)');
+	});
+});
+
 describe('exponentielle commune : développée puis mise en facteur', () => {
 	for (const level of LEVELS) {
 		it.each(EXP_FACTOR_CASES)(

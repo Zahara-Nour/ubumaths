@@ -49,6 +49,7 @@ import {
 	divide,
 	euler,
 	fraction,
+	func,
 	multiply,
 	number,
 	opposite,
@@ -70,7 +71,7 @@ import {
 	simplifiedMultiply,
 	simplifiedPower
 } from '../common/simplify';
-import { extractExactRational, numericNode, rationalToNode } from '../common/numeric';
+import { extractExactRational, rationalToNode } from '../common/numeric';
 import {
 	absBigInt,
 	absRational,
@@ -81,7 +82,8 @@ import {
 	mulRational,
 	negRational,
 	ONE,
-	rational
+	rational,
+	subRational
 } from '../normal/rational';
 import type { Rational } from '../normal/types';
 import { toLatex } from '../latex-generator';
@@ -103,7 +105,6 @@ import {
 	containsVariable,
 	createContext,
 	flattenSum,
-	isCyclicIppPattern,
 	isExactVariable,
 	isReciprocalOfVariable,
 	matchArcsinForm,
@@ -127,7 +128,8 @@ import type {
 	PartsMatch
 } from './_helpers';
 import { abs, ln } from '../factory';
-import { findProportionalityConstant, findProportionalityRatio } from '../integration/patterns';
+import { findProportionalityRatio } from '../integration/patterns';
+import { extractExpTrigPattern } from '../integration/exp-trig';
 import { forbiddenValueOnInterval, numericValueOrNaN } from '../integration/forbidden-value';
 import { withUniformCoefficients, withValueInRegister } from '../integration/coefficient-register';
 import { isCertainlyPositive } from './positivity';
@@ -863,8 +865,18 @@ function integrateNode(integrand: MathNode, ctx: DispatchContext): DispatchResul
 	//     polynomial × transcendental) doesn't match exp×sin (neither factor
 	//     is polynomial), so regular IPP would never fire ; but the cyclic
 	//     pattern detector handles the case via algebraic resolution.
-	if (ctx.strategy.enableCyclicParts && isCyclicIppPattern(integrand, ctx.variable)) {
-		return integrateCyclicIPP(integrand, ctx);
+	//     Coefficient devant (3eˣ sin x, −eˣ sin x) : sorti d'abord ; cos(−2x)
+	//     lu cos(2x), sin(−2x) lu −sin(2x) (V220).
+	if (ctx.strategy.enableCyclicParts) {
+		const cyclic = extractExpTrigPattern(integrand, ctx.variable);
+		if (cyclic) {
+			const pure = multiply(cyclic.exp, func(cyclic.trigFunc, [cyclic.trigArg]), 'implicit');
+			const { coefficient } = cyclic;
+			if (coefficient.n === 1n && coefficient.d === 1n) {
+				return integrateCyclicIPP(integrand, pure, ctx);
+			}
+			return integrateExtractConstant(integrand, { c: rationalToNode(coefficient), f: pure }, ctx);
+		}
 	}
 
 	// 9b. Integration by parts (lycée Tle spé + sup).
@@ -1526,10 +1538,16 @@ function integrateInverseTrig(
  *   4. `choose-u-dv` (2nd) — u₁, dv₁, du₁, v₁
  *   5. `apply-cyclic-ipp` — algebraic resolution
  */
-function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): DispatchResult {
+function integrateCyclicIPP(
+	integrand: MathNode,
+	pure: MathNode,
+	ctx: DispatchContext
+): DispatchResult {
+	// `pure` = e^{ax}·trig(bx) sans coefficient, b > 0 ; `integrand` = la
+	// saisie (cos(−2x) compris), montrée par la première étape seulement.
 	// Pick u₀ = exp factor, dv₀ = trig factor (LIATE-friendly).
-	const u0 = pickExpFactor(integrand, ctx.variable);
-	const dv0 = pickTrigFactor(integrand, ctx.variable);
+	const u0 = pickExpFactor(pure, ctx.variable);
+	const dv0 = pickTrigFactor(pure, ctx.variable);
 
 	let du0: MathNode;
 	try {
@@ -1555,16 +1573,17 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		/* keep raw */
 	}
 
-	// f₁ may come back as `opposite(multiplication(...))` (because v₀ = -cos
-	// has propagated its sign). Extract the sign factor c₁ and the clean
-	// product g₁ for the second IPP.
-	const { sign: c1, inner: g1 } = unwrapSign(f1);
-	if (g1.type !== 'multiplication' || !isCyclicIppPattern(g1, ctx.variable)) {
+	// f₁ = c₁·g₁ : c₁ rationnel exact (−1 pour eˣ sin x, −2/3 pour e²ˣ sin 3x),
+	// g₁ = e^{ax}·trig(bx) pour la seconde IPP (V220)
+	const inner = extractExpTrigPattern(f1, ctx.variable);
+	if (inner === null) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
 			'cyclic IPP: inner integrand f₁ is not a cyclic pattern'
 		);
 	}
+	const c1 = inner.coefficient;
+	const g1 = multiply(inner.exp, func(inner.trigFunc, [inner.trigArg]), 'implicit');
 	const u1 = pickExpFactor(g1, ctx.variable);
 	const dv1 = pickTrigFactor(g1, ctx.variable);
 
@@ -1583,7 +1602,7 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 	const v1 = v1Sub.antiderivative;
 
 	// h = v₁ · du₁ (the integrand of the second-IPP's residual ∫ v₁·du₁ dx).
-	// We compare h to the ORIGINAL integrand to detect the cycle.
+	// We compare h to the integrand to detect the cycle.
 	const hRaw = simplifiedMultiply(v1, du1);
 	let h = hRaw;
 	try {
@@ -1592,7 +1611,7 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		/* keep raw */
 	}
 
-	const k2 = findProportionalityConstant(h, integrand);
+	const k2 = findProportionalityRatio(h, pure);
 	if (k2 === null) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
@@ -1600,23 +1619,24 @@ function integrateCyclicIPP(integrand: MathNode, ctx: DispatchContext): Dispatch
 		);
 	}
 
-	// Algebraic resolution :
+	// Algebraic resolution (rationnels exacts) :
 	//     I = u₀v₀ - I₁
 	//     I₁ = c₁·K₁ where K₁ = u₁v₁ - K₂  and  K₂ = k₂·I
 	//   ⇒ I = u₀v₀ - c₁·(u₁v₁ - k₂·I) = u₀v₀ - c₁·u₁v₁ + c₁·k₂·I
 	//   ⇒ I·(1 - c₁·k₂) = u₀v₀ - c₁·u₁v₁
-	const denomValue = 1 - c1 * k2;
-	if (Math.abs(denomValue) < 1e-12) {
+	const denom = subRational(ONE, mulRational(c1, k2));
+	if (denom.n === 0n) {
 		throw new PedagogicalIntegrationNotImplemented(
 			integrand,
-			'cyclic IPP: degenerate cycle (1 - c₁·k₂ ≈ 0)'
+			'cyclic IPP: degenerate cycle (1 - c₁·k₂ = 0)'
 		);
 	}
 	const u0v0 = simplifiedMultiply(u0, v0);
 	const u1v1Raw = simplifiedMultiply(u1, v1);
-	const u1v1Signed = c1 === 1 ? u1v1Raw : opposite(u1v1Raw);
+	const u1v1Signed =
+		c1.n === 1n && c1.d === 1n ? u1v1Raw : simplifiedMultiply(rationalToNode(c1), u1v1Raw);
 	const numerator = subtract(u0v0, u1v1Signed);
-	const antiderivative = simplifiedDivide(numerator, numericNode(denomValue));
+	const antiderivative = simplifiedDivide(numerator, rationalToNode(denom));
 
 	const identify = buildStep(ctx, {
 		rule: 'identify-parts',

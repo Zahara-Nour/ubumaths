@@ -62,6 +62,8 @@ import {
 	arctanClassForm,
 	dropConstantTerms,
 	exponentialFactorForm,
+	exponentialFactorFormInSum,
+	startsWithExponential,
 	groupLnTerms,
 	lnOfEvenPowerAsAbs,
 	positiveLeadForm,
@@ -892,8 +894,15 @@ function integrateWithinBudget(rawExpr: MathNode, options?: IntegrateOptions): I
 			finalAntiderivative = expAsEulerPower(finalAntiderivative);
 		}
 		// (x − 1)eˣ, 2ˣ(x/ln 2 − 1/(ln 2)²) : facteur exponentiel mis en évidence
+		// dans une somme, les seuls termes exponentiels, ordre tapé (V221)
 		finalAntiderivative =
-			exponentialFactorForm(finalAntiderivative, variable) ?? finalAntiderivative;
+			exponentialFactorForm(finalAntiderivative, variable) ??
+			exponentialFactorFormInSum(
+				finalAntiderivative,
+				variable,
+				startsWithExponential(rawExpr, variable)
+			) ??
+			finalAntiderivative;
 		// tan x − x plutôt que −x + tan x : un seul terme négatif, placé derrière
 		finalAntiderivative = positiveLeadForm(finalAntiderivative, variable);
 	}
