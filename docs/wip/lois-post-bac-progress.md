@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, L1f-a en cours (PR à ouvrir)._
 
 - **État** : L1a à L1e mergées, #3725, #3728. L1f découpée en deux : **L1f-a** (F dessinée à côté de la loi, quantile lu sur F, écran et PDF) codée, testée, vue à l'écran et dans le PDF ; **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier.
 - **Prochaine action** : traiter la revue Sonnet de L1f-a (§ « PR L1f-a », « Revue »), puis PR L1f-a et merge ; puis L1f-b.
-- **En attente de David** : les 6 choix faits en codant de L1f-a (§ « PR L1f-a »).
+- **En attente de David** : rien (6 choix de L1f-a validés le 2026-12-06).
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f`, `feat/lois-post-bac-l1f`.
 
@@ -278,7 +278,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phas
   12 paliers, points ouverts creux, lecture en pointillés), `test:verifs` ordi-chrome
   (`.uniforme`, `.exponentielle`, téléphone ; captures vues), PDF compilé par `compile-prod.mjs`
   (N avec quantile, T à deux « ? », U, B(10 ; 0,5) avec k = 8, G(0,2), χ²(4) ; pages vues).
-- **Choix faits en codant, à valider par David** (la phase 0 ne les tranche pas) :
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (« je valide ») :
   1. L1f en deux PR : L1f-a (les dessins, la lecture du quantile), L1f-b (le curseur, le bouton
      de l'Atelier pour afficher F).
   2. F se dessine avec `diagramme: oui` (comme la loi elle-même). Sans lui : U et E gardent leur
