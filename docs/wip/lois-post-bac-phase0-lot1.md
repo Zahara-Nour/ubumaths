@@ -1,6 +1,6 @@
 # Phase 0 — lot 1 du chantier `lois-post-bac` : lois de Poisson, Student, khi-deux, quantiles, représentations
 
-_Rédigée le 2026-12-06. **À valider par David avant tout code.** Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
+_Rédigée le 2026-12-06. **Validée par David le 2026-12-06** (« je suis tes recos » : Q-L1-1 telle que proposée, (a) pour Q-L1-2 à Q-L1-7). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
 
 Le lot 1 (D3, D6, D8) couvre : trois lois nouvelles, les quantiles de toutes les lois, les calculs
 précis loin du centre et pour n > 1000, les approximations annoncées, la loi d'une somme, et cinq
@@ -197,7 +197,9 @@ Tests, intervalles de confiance (lot 2) ; graphiques de données, nuage aux poin
 (lot 3) ; tirages simulés des trois lois nouvelles dans ` ```simulation ` ; X − Y, aX + b ;
 hypergéométrique, Fisher, gamma, bêta (après le lot 2, D3).
 
-## Questions à David
+## Questions à David — tranchées le 2026-12-06
+
+Réponse de David : « je suis tes recos ». Q-L1-1 : les noms proposés ; Q-L1-2 à Q-L1-7 : (a).
 
 - **Q-L1-1** : les noms du § 1 vous vont-ils (`.poisson X 3`, `.student T 10`, `.khideux K 4` ;
   `X ~ P(3)`, `T ~ T(10)`, `K ~ χ²(4)`) ?

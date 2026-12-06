@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, phase 0 du lot 1 écrite (aucune PR)._
+_Mis à jour le 2026-12-06, phase 0 du lot 1 validée (aucune PR)._
 
-- **État** : cadrage D1 à D8 tranché ; phase 0 du lot 1 écrite dans [lois-post-bac-phase0-lot1.md](lois-post-bac-phase0-lot1.md), aucun code.
-- **Prochaine action** : relire les réponses de David aux questions Q-L1-1 à Q-L1-7, les consigner dans la phase 0, puis découper le lot 1 en PR (worktree `ubumaths-wt-lois-post-bac`).
-- **En attente de David** : validation de la phase 0 du lot 1 et réponses Q-L1-1 à Q-L1-7.
-- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Les points d'un nuage ne se glissent pas aujourd'hui (seuls ceux de géométrie, `atelier/point-drag.ts`) : outil neuf du lot 3. Un paramètre de loi est lu une fois (pas de recalcul au curseur). Chantier voisin : calculatrice K12b (`.loi`, application Probabilités). Valeurs de référence : SciPy à installer à part sur le Mac, hors du projet.
-- **Worktree / branche** : aucun pour l'instant.
+- **État** : phase 0 du lot 1 validée par David ([lois-post-bac-phase0-lot1.md](lois-post-bac-phase0-lot1.md), recommandations suivies) ; découpage en 8 PR ci-dessous ; aucun code.
+- **Prochaine action** : PR L1a (calcul seul) dans le worktree `ubumaths-wt-lois-post-bac`, branche `feat/lois-post-bac-calcul`.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Les points d'un nuage ne se glissent pas aujourd'hui (outil neuf du lot 3). Un paramètre de loi est lu une fois (L1h le change). Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`), seulement pour produire les valeurs de référence.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -41,6 +41,17 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
   - **Non (1)** : corrections pour tests multiples.
 - **D5 — Hors champ** : modèles linéaires complets, ANOVA, séries temporelles, classification.
 
+## Découpage du lot 1 (2026-12-06)
+
+1. **L1a — Calcul** (`src/lib/statistics/`, tests seuls) : fonctions spéciales (log-gamma, gamma et bêta incomplètes régularisées), lois de Poisson, Student, khi-deux (densité, répartition, queues, quantiles), quantiles des lois existantes, binomiale approchée au-delà de n = 1000 ; valeurs de référence SciPy dans `tests/fixtures/`.
+2. **L1b — Les trois lois** au registre et dans ` ```loi ` (`.poisson`, `.student`, `.khideux`), moments, refus ; petites probabilités et « ≈ 1 » (Q-L1-4) ; binomiale jusqu'à n = 1 000 000.
+3. **L1c — Quantiles** `P(X ⩽ ?) = 0,95` : registre, bloc, dessin de l'aire et de la flèche.
+4. **L1d — Approximations** `.approcher X par N | P | Y`, deux lois superposées, correction de continuité (Q-L1-5).
+5. **L1e — Somme** `S = X + Y`.
+6. **L1f — Densité et répartition côte à côte**, curseur, quantile lu sur F.
+7. **L1g — Poignées** de l'aire (Atelier seulement, Q-L1-6).
+8. **L1h — Paramètres au curseur** (loi refaite en direct).
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -53,3 +64,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 
 - 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; revue des ressources hors graphiques, 37 fiches, tranchée (D8) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
 - 2026-12-06 : phase 0 du lot 1 écrite (lois de Poisson, Student, khi-deux, quantiles, précision, approximations, somme, représentations D6) ; questions Q-L1-1 à Q-L1-7 posées à David.
+- 2026-12-06 : phase 0 du lot 1 validée par David (« je suis tes recos ») ; lot 1 découpé en 8 PR (L1a à L1h).
