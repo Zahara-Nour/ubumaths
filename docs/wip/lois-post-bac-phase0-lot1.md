@@ -1,0 +1,220 @@
+# Phase 0 — lot 1 du chantier `lois-post-bac` : lois de Poisson, Student, khi-deux, quantiles, représentations
+
+_Rédigée le 2026-12-06. **Validée par David le 2026-12-06** (« je suis tes recos » : Q-L1-1 telle que proposée, (a) pour Q-L1-2 à Q-L1-7). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
+
+Le lot 1 (D3, D6, D8) couvre : trois lois nouvelles, les quantiles de toutes les lois, les calculs
+précis loin du centre et pour n > 1000, les approximations annoncées, la loi d'une somme, et cinq
+représentations (aire aux bornes qu'on fait glisser, densité et fonction de répartition côte à côte,
+paramètres au curseur, deux lois superposées, quantile lu à l'envers).
+
+## Ce qui existe déjà (relevé du 2026-12-06, dans le code)
+
+- Cinq lois : `.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, calculées par le
+  registre (`mathAST/cli/core/law-commands.ts`), qui écrit le bloc ` ```loi ` et dessine sa scène.
+  `P(X ⩽ 3)`, `E(X)` tapés seuls relisent la loi retenue. Exact en fractions pour les lois discrètes
+  (binomiale jusqu'à n = 1000, `BINOMIAL_MAX_N`), flottants pour les lois à densité.
+- Le bloc ` ```loi ` colorie déjà une aire à bornes **fixes** (`aire: P(2 ⩽ X ⩽ 5)`) et trace F(x)
+  pour la loi uniforme et l'exponentielle (`répartition: oui`, refusé pour la normale : « pas de
+  formule pour F(x) »).
+- `seuil: P(X > k) ⩽ 0,05` (binomiale, géométrique) cherche déjà le plus petit k ; `intervalle: 95 %`
+  donne l'intervalle de fluctuation binomial. **Aucun quantile pour les lois à densité** : Φ⁻¹ existe
+  (`normalQuantile`) mais ne sert qu'aux tirages.
+- Φ est précis dans les queues (Φ(−8) ≈ 6,2 × 10⁻¹⁶).
+- Un paramètre qui a une valeur compte (`.binomiale X m p`), mais **lu une fois**, au moment de la
+  commande : bouger le curseur de `m` ne refait pas la loi.
+- **Les points d'un nuage ne se déplacent pas** (vérifié pour D6) : seuls les points de géométrie se
+  glissent (`atelier/point-drag.ts`) ; ni ` ```nuage `, ni le graphique de `.ajustement`. C'est donc un
+  outil neuf, au lot 3.
+- Chantier voisin : la calculatrice (K12b, worktree `ubumaths-wt-calculatrice-k12b`) ajoute `.loi`
+  (loi finie) et l'application Probabilités. Le lot 1 ne touche pas à cette application ; ses quantiles
+  marcheront aussi sur une loi `.loi`.
+
+## 1. Les trois lois nouvelles
+
+**Écriture proposée** (Q-L1-1) :
+
+| Loi      | Commande        | Dans un bloc                     | Paramètre                 |
+| -------- | --------------- | -------------------------------- | ------------------------- |
+| Poisson  | `.poisson X 3`  | `X ~ P(3)` ou `X ~ Poisson(3)`   | λ > 0                     |
+| Student  | `.student T 10` | `T ~ T(10)` ou `T ~ Student(10)` | ν > 0 (degrés de liberté) |
+| Khi-deux | `.khideux K 4`  | `K ~ χ²(4)` ou `K ~ khi2(4)`     | ν > 0                     |
+
+- **Nominal** : `.poisson X 3` → « X suit P(3) », le diagramme en bâtons de k = 0 à 10 puis « … »
+  (comme la géométrique, `jusqu'à:` pour aller plus loin), E(X) = 3, V(X) = 3, σ(X) ≈ 1,732.
+  `P(X = 2)` → « P(X = 2) ≈ 0,224 ». `.student T 10` → la courbe en cloche, E(T) = 0,
+  V(T) = 10/8 = 1,25. `.khideux K 4` → la courbe sur [0 ; +∞[, E(K) = 4, V(K) = 8.
+- **Limite** :
+  - Student à ν ⩽ 1 : « E(T) n'existe pas pour ν ⩽ 1 » ; à 1 < ν ⩽ 2 : E(T) = 0 et « V(T) n'existe pas
+    pour ν ⩽ 2 » (pas de valeur infinie écrite).
+  - ν non entier (`.student T 12,4`) **accepté** : le test de Student à deux échantillons (lot 2) en
+    donne (Q-L1-2).
+  - P(X = 2,5) pour Poisson → 0, avec la note « X ne prend que des valeurs entières » (comme les
+    autres lois discrètes).
+  - Le khi-deux à ν = 1 ou 2 : la courbe part de l'infini ou d'un point fini en 0, dessin coupé en haut
+    avec la mention « la courbe monte au-delà du cadre ».
+- **Erreur** : `.poisson X -2` → « P(λ) : λ est un nombre strictement positif » ; `.student T 0` →
+  « T(ν) : ν est un nombre strictement positif » ; λ ou ν au-delà de 1 000 000 → refus qui dit la
+  borne. Lettre déjà prise (liste, fonction) : même refus que les autres lois.
+
+## 2. Quantiles de toutes les lois
+
+**Écriture proposée** (Q-L1-3) : la probabilité connue, la borne cherchée en `?`, comme le `?` des
+blocs (`P = 1/2 ; ?`).
+
+| L'élève tape (X ~ N(0 ; 1)) | Réponse                                            |
+| --------------------------- | -------------------------------------------------- |
+| `P(X ⩽ ?) = 0,95`           | `P(X ⩽ a) = 0,95 pour a ≈ 1,645`                   |
+| `P(X > ?) = 0,05`           | `P(X > a) = 0,05 pour a ≈ 1,645`                   |
+| `P(? ⩽ X ⩽ ?) = 0,95`       | `P(a ⩽ X ⩽ b) = 0,95 pour a ≈ −1,960 et b ≈ 1,960` |
+
+- **Deux `?`** : autant de probabilité laissée de chaque côté (2,5 % à gauche, 2,5 % à droite), écrit
+  sous la réponse. Pour une loi symétrique, l'intervalle est centré ; pour le khi-deux, il ne l'est pas
+  (c'est celui des intervalles de confiance d'une variance).
+- **Lois discrètes** : en général aucun k ne tombe pile. Réponse : le plus petit k tel que
+  P(X ⩽ k) ⩾ 0,95, avec les deux probabilités qui le justifient, comme l'algorithme de seuil de
+  Terminale ; pour X ~ P(4) : « k = 8 : P(X ⩽ 7) ≈ 0,949 < 0,95 et P(X ⩽ 8) ≈ 0,979 ⩾ 0,95 ». `P(X > ?) = 0,05` → le
+  plus petit k tel que P(X > k) ⩽ 0,05 (même règle que `seuil:`). Deux `?` → l'intervalle de
+  `intervalle: 95 %`. Si une valeur tombe pile, la réponse dit « = ».
+- **Arrondi** : au millième (1,645 ; 1,960 ; 2,228), comme les tables ; `arrondi:` le change dans un
+  bloc.
+- **Où** : dans l'Atelier (une ligne après la loi, comme `P(X ⩽ 3)`), dans `pnpm math`, et dans le
+  bloc ` ```loi ` (`probabilités: P(X ⩽ ?) = 0,95`), donc dans les fiches et les modèles de questions.
+- **Limite** : `P(X ⩽ ?) = 0,5` pour N(μ ; σ²) → μ, écrit exact (« = »). Loi exponentielle,
+  `P(X ⩽ ?) = 0,5` → `a = ln(2)/λ ≈ …` (valeur exacte écrite quand elle a une forme simple :
+  uniforme, exponentielle ; sinon approchée).
+- **Erreur** : probabilité 0, 1 ou hors de [0 ; 1] → « la probabilité est strictement entre 0 et 1 » ;
+  `P(X = ?) = 0,2` → « un quantile se cherche avec ⩽, <, ⩾ ou > » ; `P(? ⩽ X ⩽ 3) = 0,4` (un seul
+  `?` dans un encadrement) → refusé en v1, la phrase dit d'écrire `P(X ⩽ ?) = …` ; aucune loi
+  retenue sur X → même refus qu'aujourd'hui pour `P(X ⩽ 3)`.
+
+## 3. Calculs précis loin du centre, et n > 1000
+
+- **Nominal** : `.normale Y 0 1` puis `P(Y > 8)` → « P(Y > 8) ≈ 6,2 × 10⁻¹⁶ » (deux chiffres
+  significatifs, écriture scientifique), jamais « 0 » ni « ≈ 0,000 ». Même chose pour Student,
+  khi-deux, Poisson, binomiale.
+- **Probabilité proche de 1** (Q-L1-4) : `P(Y ⩽ 8)` → « P(Y ⩽ 8) ≈ 1 (l'événement contraire a une
+  probabilité ≈ 6,2 × 10⁻¹⁶) », plutôt que « ≈ 1,000 ».
+- **Binomiale au-delà de n = 1000** : jusqu'à n = 1 000 000. E et V restent exacts ; les
+  probabilités deviennent approchées (« ≈ » au lieu de la fraction), calculées sans perte de
+  précision relative. Le tableau des valeurs n'est plus écrit en entier : seulement autour de
+  l'espérance, là où le diagramme a des bâtons visibles, avec la mention « valeurs hors du dessin :
+  probabilité < 0,0001 ». Jusqu'à n = 1000, rien ne change (fractions exactes).
+- **Limite** : probabilité plus petite que le plus petit nombre que la machine sait écrire (vers
+  10⁻³⁰⁰, `P(Y > 40)`) → « P(Y > 40) < 10⁻³⁰⁰ », jamais « = 0 ».
+- **Erreur** : n > 1 000 000 → « B(n ; p) : n au plus 1 000 000 ».
+- **Tests** : valeurs de référence calculées par SciPy (installé à part sur le Mac, hors du projet),
+  rangées dans `tests/fixtures/`, avec le script qui les produit ; écart relatif toléré 10⁻¹⁰, queues
+  comprises.
+
+## 4. Approximations annoncées
+
+**Écriture proposée** : `.approcher X par N` ou `par P` (paramètres choisis par l'Atelier, qui le
+dit), ou `.approcher X par Y` (une autre loi définie par l'élève, paramètres à lui).
+
+- **Nominal** : `.binomiale X 100 0,3` puis `.approcher X par N` → « X ~ B(100 ; 0,3) approchée par
+  N(30 ; 21) : même espérance, même variance », les bâtons et la courbe superposés. Ensuite
+  `P(X ⩽ 25)` répond sur deux lignes :
+  « P(X ⩽ 25) ≈ 0,163 (exacte) ; avec N(30 ; 21) : ≈ 0,138, écart ≈ 0,025 ».
+- `.approcher X par P` (binomiale → Poisson de même espérance, λ = np) ; `.approcher T par Z` avec
+  `Z ~ N(0 ; 1)` (Student et loi normale centrée réduite, la comparaison classique).
+- **Correction de continuité** (discrète → densité) : Q-L1-5.
+- **Pas de règle « l'approximation est valable si n ⩾ 30, np ⩾ 5… »** : elles varient selon les
+  manuels ; l'écart affiché est le juge. (Les conditions d'application des tests sont au lot 2, D8.)
+- **Limite** : `.approcher X par N` sur une loi déjà normale → « X suit déjà une loi normale » ;
+  approcher par P une loi d'espérance négative ou nulle → refus qui le dit. Retaper une loi sur X
+  retire l'approximation.
+- **Erreur** : `.approcher X par Q` (famille inconnue) → la liste des choix ; X sans loi → « X n'a pas
+  de loi : écris d'abord .binomiale X … ».
+
+## 5. Loi d'une somme de deux variables
+
+**Écriture proposée** : `S = X + Y`, X et Y deux variables aléatoires déjà définies, **supposées
+indépendantes** — la phrase le dit toujours.
+
+- **Nominal** : deux dés, `.uniforme X 1 6`, `.uniforme Y 1 6`, `S = X + Y` → « S = X + Y, X et Y
+  supposées indépendantes », le tableau de S de 2 à 12 en fractions exactes (P(S = 7) = 1/6), le
+  diagramme, E(S) = E(X) + E(Y) = 7, V(S) = V(X) + V(Y) = 35/6.
+- Familles qui se reconnaissent : B(n ; p) + B(m ; p) = B(n + m ; p) ; P(λ) + P(μ) = P(λ + μ) ;
+  N + N = N(μ₁ + μ₂ ; σ₁² + σ₂²) ; χ²(a) + χ²(b) = χ²(a + b). La phrase nomme la loi obtenue.
+- Deux lois finies quelconques (dont `.loi` de K12b) : le tableau par toutes les paires.
+- **Limite** : `S = X + X` → refus : « X + X = 2X, ce n'est pas la somme de deux tirages : définis
+  une deuxième variable Y de même loi ». Somme dont le tableau dépasserait 1000 valeurs → refus qui
+  le dit.
+- **Erreur** : somme qu'on ne sait pas calculer en lot 1 (uniforme à densité + exponentielle,
+  géométrique + binomiale…) → « Je ne sais pas encore donner la loi de cette somme ; E(S) = … et
+  V(S) = … » (les moments, eux, se calculent toujours). `S = X − Y`, `S = 2X + 1`, `S = X × Y` :
+  hors lot 1, refus qui le dit.
+
+## 6. Représentations du lot 1 (D6)
+
+### a. L'aire coloriée aux bornes qu'on fait glisser
+
+- **Nominal** : après `P(1 ⩽ Y ⩽ 2)`, l'aire est coloriée avec une poignée sur chaque borne. Glisser
+  une poignée **réécrit la ligne** (comme on glisse un point de géométrie : la ligne tapée change,
+  tout suit), la probabilité se met à jour en direct.
+- Aimantation : aux entiers pour une loi discrète (pas d'entre-deux) ; pour une loi à densité, aux
+  entiers quand on passe près, sinon au centième.
+- `P(Y ⩽ 2)` : une seule poignée ; la borne infinie ne se glisse pas.
+- **Limite** : une poignée ne passe pas l'autre (elle s'arrête dessus) ; elle s'arrête au bord du
+  dessin. Une loi discrète montre les bâtons comptés en couleur, pas une aire.
+- **Où** (Q-L1-6) : dans l'Atelier seulement. Dans une fiche, un exercice ou le PDF, l'aire reste à
+  bornes fixes, comme aujourd'hui.
+
+### b. Densité et fonction de répartition côte à côte, reliées par un curseur
+
+- **Nominal** : `répartition: oui` (bloc) ou le menu de la carte de la loi dans l'Atelier → deux
+  dessins côte à côte (l'un sous l'autre sur téléphone). Un curseur en x : l'aire jusqu'à x à gauche,
+  la hauteur F(x) à droite, la même valeur écrite (« F(1,2) ≈ 0,885 »).
+- **Loi normale, Student, khi-deux** : F se dessine (calculée) ; seule sa **formule** reste non
+  écrite. Le refus actuel « la loi normale n'a pas de formule pour F(x) » devient : le dessin, sans
+  formule. Loi discrète : bâtons à gauche, escalier à droite.
+- **Limite** : le curseur s'arrête aux bords du dessin. Dans le PDF : les deux dessins, sans curseur.
+
+### c. Paramètres de la loi au curseur
+
+- **Nominal** : `m = 10`, `s = 4` (des valeurs à curseur), puis `.normale Y m s` : bouger le curseur
+  de `m` **refait la loi en direct** : la courbe glisse, les lignes `P(Y ⩽ 12)` et les quantiles en
+  dessous se recalculent. Nouveau : aujourd'hui la valeur est lue une fois.
+- **Limite** : un curseur qui passe par une valeur interdite (`s = 0`, `p = 1,2`) → la carte montre le
+  refus à la place du dessin, et revient dès que la valeur redevient permise. Le cadre du dessin
+  suit la loi, sans sauter à chaque cran (il s'élargit, ne rétrécit qu'au relâchement).
+
+### d. Deux lois superposées
+
+- Ce sont les approximations (§ 4) : la loi approchée en bâtons, l'autre en courbe ou en bâtons
+  creux, une légende. Pas d'autre commande.
+
+### e. Quantile lu à l'envers
+
+- **Nominal** : la réponse à `P(X ⩽ ?) = 0,95` dessine l'aire de 0,95 et une flèche de l'aire vers
+  la valeur a sur l'axe ; avec la fonction de répartition affichée (b), le trait part de 0,95 sur
+  l'axe vertical, rejoint la courbe, puis descend sur a.
+- Loi discrète : la flèche sur le bâton de k, l'escalier montrant le saut qui franchit 0,95.
+
+## Ce qui n'est pas dans le lot 1
+
+Tests, intervalles de confiance (lot 2) ; graphiques de données, nuage aux points qu'on déplace
+(lot 3) ; tirages simulés des trois lois nouvelles dans ` ```simulation ` ; X − Y, aX + b ;
+hypergéométrique, Fisher, gamma, bêta (après le lot 2, D3).
+
+## Questions à David — tranchées le 2026-12-06
+
+Réponse de David : « je suis tes recos ». Q-L1-1 : les noms proposés ; Q-L1-2 à Q-L1-7 : (a).
+
+- **Q-L1-1** : les noms du § 1 vous vont-ils (`.poisson X 3`, `.student T 10`, `.khideux K 4` ;
+  `X ~ P(3)`, `T ~ T(10)`, `K ~ χ²(4)`) ?
+- **Q-L1-2** : Student avec un nombre de degrés de liberté non entier (12,4), utile au lot 2 :
+  (a) accepté (recommandé) ; (b) entiers seulement.
+- **Q-L1-3** : écrire un quantile : (a) `P(X ⩽ ?) = 0,95` (recommandé : c'est la question telle
+  qu'on la lit) ; (b) une commande `.quantile X 0,95`.
+- **Q-L1-4** : `P(Y ⩽ 8)` pour N(0 ; 1) : (a) « ≈ 1 (l'événement contraire a une probabilité
+  ≈ 6,2 × 10⁻¹⁶) » (recommandé) ; (b) « ≈ 1,000 ».
+- **Q-L1-5** : correction de continuité (binomiale approchée par une loi normale,
+  P(X ⩽ 25) ≈ P(Y ⩽ 25,5)) : (a) les deux valeurs approchées, avec et sans (recommandé : on voit ce
+  que la correction gagne) ; (b) sans ; (c) avec seulement.
+- **Q-L1-6** : poignées sur l'aire : (a) dans l'Atelier seulement (recommandé) ; (b) aussi dans les
+  fiches à l'écran.
+- **Q-L1-7** : les ressources de D8 qui n'ont pas de lot (centrer-réduire, regrouper en classes,
+  coefficient de variation, mode, covariance, quartiles des deux moitiés, tirer dans une liste) :
+  (a) au lot 3 avec les graphiques de données (recommandé ; la vérification TI et Casio des quartiles
+  s'y fera) ; (b) un lot à part avant le lot 2.
