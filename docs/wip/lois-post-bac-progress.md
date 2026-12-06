@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, cadrage et représentations graphiques tranchés (aucune PR)._
+_Mis à jour le 2026-12-06, cadrage complet D1 à D8 (aucune PR)._
 
-- **État** : cadrage D1 à D6 validé par David, aucun code.
-- **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
-- **En attente de David** : trancher les 37 idées des ressources (hors graphiques) sur la page à cocher https://claude.ai/artifact/FeuerbyxEw8bcBgJeAiWjR ; je relis ensuite ses choix et les écris ici (D8).
-- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes.
+- **État** : cadrage, graphiques (D6) et ressources (D8) tranchés par David, aucun code.
+- **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; précision loin du centre ; approximations annoncées ; loi d'une somme ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
+- **En attente de David** : rien. Question ouverte pour la phase 0 concernée : quelle convention de calculatrice pour les quartiles de comparaison (D8) ?
+- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes. Valeurs de référence : SciPy à installer à part sur le Mac, hors du projet.
 - **Worktree / branche** : aucun pour l'instant.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -29,6 +29,16 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
   - **Plus tard (10)** : loi construite en tirant les barres ; univers qui rétrécit (probabilité conditionnelle) ; Bayes et le test médical ; estimation de π au hasard ; rééchantillonnage ; test par permutation ; les deux risques et la puissance ; boîte avec valeurs aberrantes ; courbe des fréquences cumulées dans l'Atelier ; diagramme quantile-quantile.
   - **Non (2)** : courbe de densité lissée ; matrice de corrélations.
 - **D7 — Lot 3** (David, 2026-12-06) : les graphiques de données et de simulation de D6 forment un lot 3, après les tests.
+- **D8 — Ressources hors graphiques** (page à cocher https://claude.ai/artifact/FeuerbyxEw8bcBgJeAiWjR, 37 fiches, réponses relues le 2026-12-06) :
+  - **Garder (17)** :
+    - lois et calculs : loi d'une somme de deux variables ; approximations annoncées (valeur exacte et écart à côté) ; calculs précis loin du centre et pour n > 1000 ; valeurs de référence calculées par SciPy pour nos tests automatiques ;
+    - indicateurs : centrer-réduire une liste (score z) ; regrouper une liste en classes ; coefficient de variation ; mode ; covariance affichée ;
+    - quartiles : garder **en plus** la convention des calculatrices, pour la comparer aux quartiles du programme (commentaire de David ; la convention du programme reste celle de l'Atelier). Question ouverte : quelle calculatrice (TI, Casio et NumWorks ne calculent pas pareil) ;
+    - tests (lot 2) : comparer deux proportions ; test z d'une moyenne (σ connu) ;
+    - présentation des réponses : réponse de test toujours bâtie pareil ; hypothèses en clair, unilatéral ou bilatéral ; valeur critique et région de rejet ; erreur-type et marge d'erreur ; conditions d'application rappelées ;
+    - simulation : tirer au hasard dans une liste, avec ou sans remise.
+  - **Plus tard (18)** : loi d'un couple ; lois de Pascal, Weibull et log-normale, Cauchy, et les autres lois de R ; asymétrie et aplatissement ; ajustements non affines directs ; corrélation de rang ; test F ; test sur la pente ; **ANOVA** (D5 assoupli : plus tard, plus hors champ) ; tests sans hypothèse de normalité ; tests de normalité ; test exact de Fisher, McNemar, Poisson ; puissance et taille d'échantillon ; taille d'effet ; répéter une expérience décrite par l'élève ; jeux de données d'exemple.
+  - **Non (1)** : corrections pour tests multiples.
 - **D5 — Hors champ** : modèles linéaires complets, ANOVA, séries temporelles, classification.
 
 ## Références
@@ -41,4 +51,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 
 ## Historique
 
-- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
+- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; revue des ressources hors graphiques, 37 fiches, tranchée (D8) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
