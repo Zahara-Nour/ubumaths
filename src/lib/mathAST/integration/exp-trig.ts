@@ -12,11 +12,10 @@ import type { MathNode } from '../types';
 import type { Rational } from '../normal/types';
 import { differentiate } from '../differentiation';
 import { containsVariable } from '../common/contains-variable';
-import { rationalToNode } from '../common/numeric';
 import { exactRational } from '../normal';
 import { ONE, negRational } from '../normal/rational';
 import { substitute } from '../eval/substitute';
-import { multiply, number } from '../factory';
+import { fraction, multiply, number } from '../factory';
 import {
 	isEulerConstant,
 	isFunction,
@@ -81,10 +80,19 @@ export function extractExpTrigPattern(expr: MathNode, variable: string): ExpTrig
 		typedTrig = trig;
 		b = negRational(slope);
 		const x: MathNode = { type: 'variable', name: variable };
-		trigArg = b.n === 1n && b.d === 1n ? x : multiply(rationalToNode(b), x, 'implicit');
+		trigArg = positiveSlopeArg(b, x);
 		if (trigFunc === 'sin') coefficient = negRational(coefficient);
 	}
 	return { coefficient, exp, a, trigFunc, trigArg, b, ...(typedTrig && { typedTrig }) };
+}
+
+/**
+ * bx pour la pente b = p/q > 0, écrit comme on le tape : x, 2x, x/2, 2x/3
+ * (jamais ½x : il s'écrit dans le titre de l'étape de parité, V222)
+ */
+function positiveSlopeArg(b: Rational, x: MathNode): MathNode {
+	const numerator = b.n === 1n ? x : multiply(number(b.n.toString()), x, 'implicit');
+	return b.d === 1n ? numerator : fraction(numerator, number(b.d.toString()));
 }
 
 /** Facteurs d'un produit, signes moins sortis (−eˣ·sin x → −, [eˣ, sin x]) */

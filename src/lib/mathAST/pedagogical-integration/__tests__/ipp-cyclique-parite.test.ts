@@ -100,6 +100,13 @@ describe('V222 : parité montrée avant l’IPP cyclique', () => {
 		);
 	});
 
+	it('pente fractionnaire écrite comme tapée : sin(−x/2) = −sin(x/2), jamais ½x', () => {
+		const title = run('e^{-x}\\sin(-\\frac{x}{2})').rendered.find(
+			(s) => s.rule === 'apply-trig-parity'
+		)?.title;
+		expect(title).toContain('-\\sin\\left( \\dfrac{x}{2} \\right)');
+	});
+
 	it('primitives inchangées', () => {
 		expect(toLatex(run('e^x\\cos(-2x)').result.antiderivative)).toBe(
 			'\\dfrac{1}{5} \\left( 2 \\sin\\left( 2 x \\right) + \\cos\\left( 2 x \\right) \\right) \\exponentialE^x'
