@@ -225,9 +225,12 @@ function solveExact(
 			});
 		}
 
-		// Periodic solutions (e.g., sin(x) = 0 → x = kπ)
-		if (result.periodicSolutions) {
-			const { baseSolutions, periodNumeric } = result.periodicSolutions;
+		// Periodic solutions (e.g., sin(x) = 0 → x = kπ). Une famille écartée
+		// (`√(x − 2) cos x` : membres hors du domaine) s'énumère aussi :
+		// `annulsFunction` rejette les membres où f′ n'est pas définie.
+		const family = result.periodicSolutions ?? result.droppedPeriodicSolutions;
+		if (family) {
+			const { baseSolutions, periodNumeric } = family;
 			for (const base of baseSolutions) {
 				const baseNum = base.approximate ?? evaluateToNumber(base.value);
 				if (baseNum === null) continue;

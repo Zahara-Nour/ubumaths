@@ -149,6 +149,34 @@ export interface PeriodicSolutionFamily {
 }
 
 /**
+ * Les entiers k d'une famille restreinte : ℕ (k ≥ 0), ℕ* (k ≥ 1), ℤ* (k ≠ 0).
+ */
+export type FamilyIntegers = 'ℕ' | 'ℕ*' | 'ℤ*';
+
+/**
+ * Une famille coupée par le domaine, qui s'écrit encore avec UNE base :
+ * `√(x − 2) cos x = 0` → π/2 + kπ, k ∈ ℕ* (V147) ; `sin x / x = 0` → kπ,
+ * k ∈ ℤ* (V149). Les membres : `base + k·period` pour k dans `integers`.
+ *
+ * Toujours accompagnée de `droppedPeriodicSolutions` (la famille entière),
+ * jamais de `periodicSolutions` : un lecteur qui ne connaît que la famille
+ * entière la voit écartée et reste prudent (il filtre par le domaine ou
+ * refuse). Seuls l'affichage et l'énumération bornée la lisent.
+ */
+export interface RestrictedSolutionFamily {
+	/** La base écrite (le membre de rang k = 0) */
+	readonly base: Solution;
+	/** La période, symbolique */
+	readonly period: MathNode;
+	/** La période, approchée */
+	readonly periodNumeric: number;
+	/** Les rangs k des membres */
+	readonly integers: FamilyIntegers;
+	/** Les solutions hors de la famille (`2` dans `√(x − 2) cos x = 0`) */
+	readonly isolatedSolutions?: readonly Solution[];
+}
+
+/**
  * Result of solving an equation.
  */
 export interface SolveResult {
@@ -203,6 +231,13 @@ export interface SolveResult {
 	readonly droppedPeriodicSolutions?: PeriodicSolutionFamily;
 
 	/**
+	 * La famille écartée (`droppedPeriodicSolutions`), coupée par le domaine,
+	 * quand elle s'écrit encore avec une base et des rangs ℕ, ℕ* ou ℤ*
+	 * (V147, V149). Voir `RestrictedSolutionFamily`.
+	 */
+	readonly restrictedSolutions?: RestrictedSolutionFamily;
+
+	/**
 	 * L'écriture du manuel, quand elle diffère de `periodicSolutions` : une
 	 * famille par branche de la résolution, chacune avec SA période
 	 * (`sin 2x = sin x` : 2kπ ou π/3 + 2kπ/3). Même ensemble que
@@ -234,6 +269,17 @@ export interface SolveResult {
  */
 export function isSolverFailure(result: SolveResult): boolean {
 	return result.error !== undefined && result.conclusive !== true && result.solutions.length === 0;
+}
+
+/**
+ * Le solveur a trouvé une famille périodique, gardée (`periodicSolutions`) ou
+ * écartée (`droppedPeriodicSolutions`). Dans les deux cas `solutions` ne liste
+ * qu'une période : un lecteur qui ne sait lire qu'un ensemble FINI doit
+ * refuser. Ne tester que `periodicSolutions` prenait la liste d'une période de
+ * `sin x / x = 0` pour toutes les solutions.
+ */
+export function hasPeriodicFamily(result: SolveResult): boolean {
+	return result.periodicSolutions !== undefined || result.droppedPeriodicSolutions !== undefined;
 }
 
 // =============================================================================

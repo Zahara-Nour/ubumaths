@@ -60,10 +60,11 @@ describe('Quotient : la famille du numérateur privée des pôles (V144)', () =>
 		expect(answer(equation)).toBe(expected);
 	});
 
-	it('sin(x)/x = 0 : comportement d’aujourd’hui gardé (kπ privé de 0 ne s’écrit pas)', () => {
-		// La brique rend `null` pour une famille privée d'un de ses points : la
-		// famille reste écartée (`droppedPeriodicSolutions`), comme avant la PR.
-		expect(answer('sin(x)/x=0')).toBe('S=\\left\\{\\pi\\right\\}');
+	it('sin(x)/x = 0 : kπ privé de 0, k ∈ ℤ* (V149)', () => {
+		// La brique rend `null` pour une famille privée d'un de ses points ; la
+		// famille coupée par le domaine s'écrit avec les rangs ℤ*
+		// (`familles-coupees-par-le-domaine.test.ts`).
+		expect(answer('sin(x)/x=0')).toBe('S=\\left\\{k\\pi,\\;k\\in\\mathbb{Z}^*\\right\\}');
 	});
 });
 
@@ -80,8 +81,9 @@ describe('Un point isolé hors du domaine n’est pas affiché (revue de la PR 3
 		expect(answer(equation)).toBe(expected);
 	});
 
-	// La famille elle-même n'est pas filtrée par le domaine (défaut antérieur,
-	// au registre) : on n'affirme ici que l'absence du point isolé interdit.
+	// La famille elle-même est filtrée par le domaine depuis V147
+	// (`familles-coupees-par-le-domaine.test.ts`) : on affirme ici l'absence
+	// du point isolé interdit.
 	it.each([
 		['x\\ln(x)\\cos(x)=0', '\\left\\{0\\,;'],
 		['(x+1)\\ln(x)\\cos(x)=0', '\\left\\{-1\\,;'],

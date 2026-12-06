@@ -68,7 +68,7 @@ import {
 	solveOnRanks
 } from '../core/integer-ranks';
 import { solve, type SolvingVerbosity, SolveError, unwrapGroupingMembers } from '../../solve';
-import { isSolverFailure } from '../../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../../solve/types';
 import {
 	isFunction,
 	isInfinity,
@@ -1573,18 +1573,11 @@ export class SolveCommand extends BaseCommand {
 		}
 	}
 
-	/** Le solveur trouve-t-il une famille périodique de solutions ? */
-	private hasPeriodicSolutions(equation: RelationNode, variable: string): boolean {
-		try {
-			return solve(equation, { variable }).periodicSolutions !== undefined;
-		} catch {
-			return false;
-		}
-	}
-
 	/**
 	 * Le solveur a trouvé une famille périodique, gardée ou écartée (`cos x/√x`) :
-	 * ses solutions ne se cherchent pas par balayage (PR C10b-1).
+	 * ses solutions ne se cherchent pas par balayage (PR C10b-1), ni ne
+	 * s'énumèrent sur un ensemble non borné (`√(x − 2) cos x = 0 dans
+	 * [0 ; +∞[` rendait {2 ; 3π/2}, revue de la PR 2 d'ecarts-mathast-solveur).
 	 */
 	private hasPeriodicFamily(equation: RelationNode, variable: string): boolean {
 		try {
@@ -1773,7 +1766,7 @@ export class SolveCommand extends BaseCommand {
 		// Une famille périodique sur un ensemble NON borné (`sin(x) = 0` sur
 		// [0 ; +∞[) : `findZeros` n'en rendrait que les premiers termes — une
 		// réponse finie, donc fausse (revue du lot 2 de l'intervalle)
-		if (!bounded && this.hasPeriodicSolutions(equation, variable)) {
+		if (!bounded && this.hasPeriodicFamily(equation, variable)) {
 			return {
 				success: false,
 				output: '',
@@ -2029,6 +2022,16 @@ export class SolveCommand extends BaseCommand {
 				const exactSet = solutionsSetText(result.solutions, writing);
 				const approximateSet = approximateSolutionsText(result.solutions);
 				const periodicText = periodicSolutionsText(result, writing);
+				// Une famille qui ne s'écrit pas (`sin x / (x − π)` : kπ privé de π)
+				// n'est pas la liste d'une période : `S = {0}` passait pour toutes
+				// les solutions (V149). Refus honnête, l'intervalle borné les énumère.
+				if (periodicText === null && hasPeriodicFamily(result)) {
+					return {
+						success: false,
+						output: '',
+						error: { code: EQUATION_UNSOLVED, message: INFINITELY_MANY_MESSAGE }
+					};
+				}
 				const exactText = periodicText ?? exactSet;
 				const decimalText = periodicText ?? approximateSet ?? exactSet;
 				const canToggle = periodicText === null && approximateSet !== null;

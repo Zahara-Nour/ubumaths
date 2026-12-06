@@ -22,7 +22,7 @@ import type { MathNode } from '../types';
 import type { Domain } from '../domain/types';
 import type { RenderedStep } from '../common/step-renderer-base';
 import type { PeriodicSolutionFamily, Solution } from '../solve/types';
-import { isSolverFailure } from '../solve/types';
+import { hasPeriodicFamily, isSolverFailure } from '../solve/types';
 import { solve } from '../solve/solve';
 import { equals, fraction, opposite, subtract, variable as variableNode } from '../factory';
 import { isLogical, isRelation } from '../guards';
@@ -726,7 +726,7 @@ function reciprocalOn(
 	let solutions: readonly Solution[];
 	try {
 		const result = solve(equals(variableNode(letter), f), { variable });
-		if (isSolverFailure(result) || result.periodicSolutions) return cannotSolve();
+		if (isSolverFailure(result) || hasPeriodicFamily(result)) return cannotSolve();
 		solutions = result.solutions;
 	} catch {
 		return cannotSolve();
