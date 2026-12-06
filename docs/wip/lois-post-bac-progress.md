@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3728 (plafond des fractions rangées)._
+_Mis à jour le 2026-12-06, L1f-a : revue traitée, PR ouverte._
 
-- **État** : L1a à L1e mergées, #3725 (`A = P(X ⩽ 3)` range la valeur sans arrondi), puis #3728 : une fraction de plus de 15 chiffres (numérateur ou dénominateur) se range en flottant entier, avec la note (B(100 ; 0,3), `A = P(X <= 30)`).
-- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § « Découpage du lot 1 »).
-- **En attente de David** : rien.
-- **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
-- **Worktree / branche** : aucun.
+- **État** : L1a à L1e mergées, #3725, #3728. L1f découpée en deux : **L1f-a** (F dessinée à côté de la loi, quantile lu sur F, écran et PDF) codée, testée, vue à l'écran et dans le PDF ; **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier.
+- **Prochaine action** : merger la PR L1f-a dès la CI verte ; puis L1f-b.
+- **En attente de David** : rien (6 choix de L1f-a validés le 2026-12-06).
+- **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f`, `feat/lois-post-bac-l1f`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -262,6 +262,57 @@ Worktree `ubumaths-wt-lois-post-bac-ranger`, branche `feat/lois-post-bac-ranger`
   et `P(X <= (1+2))` → refus qui disent la raison ; note dédoublée. Point ouvert pour David :
   fractions géantes (binomiale).
 
+## PR L1f-a — fonction de répartition dessinée (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phase 0 § 6b et § 6e.
+
+- Constat du relevé : `répartition: oui` n'écrivait que la **formule** de F (U, E), aucun dessin ;
+  les lois discrètes la refusaient, N, T et χ² aussi (« pas de formule pour F(x) »).
+- Parseur : `répartition:` accepté pour toute loi qui se dessine ; `LawData.cdfDrawn` avec
+  `diagramme: oui`. Scène : `LawScene.cdfChart` (`CdfScene`, genre `repartition`) — courbe de F
+  sur le cadre de la densité (`cdfCurve`), ou escalier tiré des bâtons (`steps`) ; lecture du
+  quantile (`readings`, hauteur `QuantileDrawing.marks[].level`). Écran : `.stat-cote-a-cote`
+  (flex qui passe à la ligne) ; PDF : `cdfTypst`, `sideBySide`.
+- Vérifié : 23 tests (`repartition.test.ts`), 4 tests de composant en navigateur
+  (`StatChart-repartition.svelte.test.ts` : côte à côte à 1100 px, l'un sous l'autre à 360 px,
+  12 paliers, points ouverts creux, lecture en pointillés), `test:verifs` ordi-chrome
+  (`.uniforme`, `.exponentielle`, téléphone ; captures vues), PDF compilé par `compile-prod.mjs`
+  (N avec quantile, T à deux « ? », U, B(10 ; 0,5) avec k = 8, G(0,2), χ²(4) ; pages vues).
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (« je valide ») :
+  1. L1f en deux PR : L1f-a (les dessins, la lecture du quantile), L1f-b (le curseur, le bouton
+     de l'Atelier pour afficher F).
+  2. F se dessine avec `diagramme: oui` (comme la loi elle-même). Sans lui : U et E gardent leur
+     seule ligne « F(x) = … », comme avant ; les autres lois refusent : « répartition : F se
+     dessine à côté de la loi, avec diagramme: oui ».
+  3. Loi discrète : l'escalier suit les bâtons dessinés (géométrique et Poisson coupées au même
+     endroit ; pas de bâtons, comme B(100 ; 0,3) : pas d'escalier, sans refus). Une loi donnée
+     par un tableau refuse `répartition:` (elle ne se dessine pas aujourd'hui).
+  4. Quantile lu sur l'escalier : seulement pour `P(X ⩽ ?) = p` (le saut en k franchit p) ; les
+     autres formes ne se lisent pas d'un seul trait. Lois à densité : toutes les formes.
+  5. PDF : les deux dessins en taille `petite` côte à côte, quelle que soit `taille:` (deux
+     grands ne tiennent pas dans une colonne).
+  6. Atelier : `.uniforme` et `.exponentielle` écrivaient déjà `répartition: oui` ; elles
+     montrent donc maintenant les deux dessins côte à côte. Les autres commandes, au bouton (L1f-b).
+
+- **Revue traitée (2026-12-06)** : point 2, les bâtons (L1c, `quantileBars`) et la densité
+  (`quantileOverlay`) ne marquent rien hors du cadre, sans mention, la réponse restant écrite →
+  même règle pour F, fixée par un test (G(0,2), k = 14) ; filtre `series !== 1` testé (B(20 ; 0,1)
+  approchée par P, vu rouge sans le filtre) ; écriture de a à gauche de a dans la moitié droite du
+  cadre, écran et PDF (N(0 ; 1) à 0,999, testé en navigateur). Laissés : libellé de bâton illisible
+  (aucune loi actuelle n'en produit), graduations serrées (lisibles dans le PDF), alignement
+  bâtons / escalier (axes différents par nature).
+- **Revue Sonnet (2026-12-06), aucun bloquant** :
+  1. Typst : déjà compilé par `compile-prod.mjs` (pages vues) ; rien à faire, sinon un test qui compile.
+  2. **Lecture perdue en silence** : G(0,2), `P(X ⩽ ?) = 0,95` → k = 14, hors du cadre de F (0 à 11) : aucune lecture, aucune mention (filtre `mark.x > frame.xMax` de `cdfChart`). Vérifier
+     d'abord ce que font déjà les bâtons (L1c) dans ce cas, puis même règle pour F (mention ou rien).
+  3. Escalier coupé (G(0,2)) : le dernier palier va de 10 à 11 = F(10), ce qui est JUSTE (saut
+     suivant en 11) ; la mention « valeurs suivantes non représentées » est déjà dessous. Finding
+     écarté, à dire dans la PR.
+  - Mineurs : filtre `series !== 1` sans test ; libellé de bâton illisible par `Number()` → pas de F
+    sans le dire ; 11 graduations serrées en taille `petite` (vu dans le PDF : lisible) ; étiquette
+    de lecture près de `xMax` qui peut déborder ; bâtons et escalier non alignés horizontalement
+    (axe par rang contre axe numérique).
+
 ## À la clôture
 
 - Prévenir David qu'il est temps de refaire les mesures de
@@ -289,3 +340,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : phase 0 du lot 1 validée par David (« je suis tes recos ») ; lot 1 découpé en 8 PR (L1a à L1h).
 - 2026-12-06 : L1a. Référence mpmath : `mp.quad` juge sa convergence en erreur ABSOLUE, faux à 10⁻⁸ sur un intégrande de 10⁻³⁰⁰ → normaliser par f(a). Revue opus : 3 erreurs numériques corrigées (débordement de x/m dans la déviance, quantile sous-dépassé rendu faux sans signal, quantile `lower` près de 1 qui perdait 7 chiffres), ressemblance des fractions continues avec jStat (forme Numerical Recipes) supprimée par une réécriture depuis DLMF 8.9.2 et 8.17.22 avec un Lentz générique. Laissés : χ² à ν < 10⁻³ (queue haute à 10⁻⁹, écrit dans la doc), `logGamma` près de 1 et 2 (sans effet), coût d'arrêt près de u = 0.
 - 2026-12-06 : #3728 (plafond) — `lawValueLine` range le flottant entier quand la fraction exacte passe 15 chiffres (`STORED_FRACTION_DIGITS`, `tooLongFraction`) ; la note « ≈ …, rangée sans arrondi » est écrite aussi pour une valeur exacte ainsi plafonnée.
+- 2026-12-06 : L1f-a — F dessinée (courbe ou escalier) à côté de la loi, quantile lu sur F, écran et PDF ; L1f découpée en L1f-a et L1f-b (curseur).

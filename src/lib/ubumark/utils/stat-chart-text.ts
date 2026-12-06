@@ -115,6 +115,9 @@ interface StatText {
 		shadedArea: (event: string) => string;
 		/** Fonction de répartition */
 		cdfUniform: (formula: string, interval: string) => string;
+		/** Son dessin (L1f) : titre et axe vertical */
+		cdfChart: string;
+		cdfAxis: string;
 		cdfExponential: (exponent: string) => string;
 		/** Lecture d'un exposant : « e puissance −1 » */
 		power: string;
@@ -267,6 +270,8 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			cdfUniform: (formula, interval) =>
 				`F(x) = ${formula} pour x ∈ ${interval} ; 0 avant, 1 après`,
 			cdfExponential: (exponent) => `F(x) = 1 − e^(${exponent}) pour x ⩾ 0`,
+			cdfChart: 'Fonction de répartition',
+			cdfAxis: 'F(x)',
 			power: 'puissance'
 		},
 		simulation: {
@@ -396,6 +401,8 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			shadedArea: (event) => `shaded area: ${event}`,
 			cdfUniform: (formula, interval) => `F(x) = ${formula} for x ∈ ${interval}; 0 before, 1 after`,
 			cdfExponential: (exponent) => `F(x) = 1 − e^(${exponent}) for x ⩾ 0`,
+			cdfChart: 'Cumulative distribution function',
+			cdfAxis: 'F(x)',
 			power: 'to the power'
 		},
 		simulation: {
