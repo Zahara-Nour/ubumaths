@@ -512,9 +512,9 @@ test('#1379 — page des templates : un template créé apparaît dans « Style 
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Nom du template').fill('Verifs mon style renommé');
 	await page.getByRole('button', { name: 'Sauvegarder' }).click();
-	await expect(
-		page.getByText(/Sauvegard|sauvegard|mis à jour|Operation reussie/).first()
-	).toBeVisible();
+	// Le message de l'action, pas « Sauvegard… » : le bouton « Sauvegarder » le contenait déjà et
+	// la page des fiches s'ouvrait avant l'enregistrement (rouge sous Firefox, nuit du 2026-12-06)
+	await expect(page.getByText('Template mis a jour', { exact: true })).toBeVisible();
 	const renamed = await open();
 	expect(renamed).toContain('Verifs mon style renommé');
 	expect(renamed).not.toContain('Verifs mon style');

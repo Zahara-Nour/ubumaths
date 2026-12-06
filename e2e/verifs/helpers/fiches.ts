@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Download, type Page } from '@playwright/test';
 import { sql, withFirstVersion, LATEST_VERSION_OF } from './carnet';
 
 /**
@@ -38,6 +38,14 @@ export const FICHES_TMP = resolve('.captures/verifs/fiches/pdf');
 
 /** Nom proposé au téléchargement, par fichier enregistré (« … - Fiche et corrigé.pdf ») */
 export const suggestedNames = new Map<string, string>();
+
+/**
+ * Nom proposé au téléchargement, en NFC : le WebKit de Playwright (macOS) le rend décomposé
+ * (« é » = « e » + accent combinant), identique à l'œil mais pas pour `toBe` (nuit du 2026-12-06).
+ */
+function suggestedName(download: Download): string {
+	return download.suggestedFilename().normalize('NFC');
+}
 
 export interface FicheExercise {
 	id: string;
@@ -227,7 +235,7 @@ export async function savePdf(
 	const target = resolve(FICHES_TMP, saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
@@ -329,7 +337,7 @@ export async function studentPdf(
 	const target = resolve(FICHES_TMP, options.saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
@@ -426,7 +434,7 @@ export async function previewPdf(
 	const target = resolve(FICHES_TMP, options.saveAs);
 	mkdirSync(dirname(target), { recursive: true });
 	await download.saveAs(target);
-	suggestedNames.set(target, download.suggestedFilename());
+	suggestedNames.set(target, suggestedName(download));
 	return target;
 }
 
