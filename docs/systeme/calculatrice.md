@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs, Probabilités en K12a)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -34,7 +34,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   - Chaque ligne passe d'abord par l'aperçu (`previewInput`) : une ligne qui rangerait autre chose
     qu'une valeur ou une fonction est refusée (« Cette ligne ne se garde pas dans cette
     calculatrice. ») ; sinon elle est relancée par `runInput` : l'aperçu ne retient pas la dernière
-    réponse, que relit la ligne suivante (`ans`).
+    réponse, que relit la ligne suivante (`ans`). Exception (K12a) : `binomiale` et `géométrique`
+    (`LAW_COMMANDS`) passent pour de vrai, la conduite retient la loi et `P(X ⩽ 4)` tapé ensuite
+    la relit (la loi n'est pas gardée avec l'état : elle se perd au rechargement).
   - Ce que la conduite donne en plus de l'ancien appel direct : les unités dans un calcul, au
     collège comme au lycée (`3 km en m` → `3 km = 3000 m`, Q-B1) ; `f'(x) = 3x` tapé en texte →
     « f′ est la dérivée de f… » (dans le champ, `f^{\prime}` n'est pas encore lu : écart V218) ;
@@ -61,6 +63,14 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.
+  - Les lignes d'une loi (`binomiale`, `P(X ⩽ 4)`, K12a) : la conduite rend les grandeurs du
+    registre (`quantities`, avec `fullPrecision`) ; `dressLawLines` (`quantities.ts`) réécrit à
+    7 chiffres chaque valeur que le dessin arrondit à 3 décimales (`P(X ⩽ 4) ≈ 0,8497317`,
+    `P(X = 10) = 5,9049 × 10⁻⁶`, Q-K12-1 (a)). `P(X ⩽ 4)` sans loi : « X n'a pas de loi :
+    définis-la d'abord, par exemple binomiale X 10 0,3. » (la phrase de la conduite citait
+    `.normale`) ; l'usage d'une commande de loi perd son point (« binomiale X 10 0,3 »).
+    `C(10 ; 3)` au lycée : « Pour une combinaison, écris 3 parmi 10. » (au lieu de « Les
+    points… ») ; n!, `3 parmi 10` et `\binom{10}{3}` calculent, exacts.
 - **Les cases des autres applications** (B2, Q-B2-1) : une valeur tapée dans une case (k, a, b de
   Fonctions, une borne de Tableau, une case de la grille de Statistiques) passe elle aussi par la
   conduite, par son aperçu (`readValue` de `calculs.ts` : rien n'est rangé). Un point, une
@@ -72,7 +82,8 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
   (`grapheur/registry-questions.ts`, `atelier/tabulate.ts`) : elles lisent ses champs rangés
   (`points`, `tabulation`, `quantities`), que la conduite ne rend pas.
 - **État** (`storage.ts`) : dans le `localStorage` (`chiphre-calculatrice`), un état par
-  préréglage (application ouverte, 100 lignes, `Ans`, les noms) ; relu par Zod ligne par ligne,
+  préréglage (application ouverte, 100 lignes, `Ans`, les noms, les cases de Hasard, de
+  Statistiques et de Probabilités) ; relu par Zod ligne par ligne,
   chaque formule passée par `isSafeLatex` (elle est rendue en `{@html}`). Rien ne part au serveur.
 
 ## Les noms (K7)
@@ -129,7 +140,9 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
     collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles
-    (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines, lettres).
+    (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines,
+    probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a) —,
+    lettres).
     Ni appui long, ni « 2nde ».
 - **Selon l'appareil** (`CalculsApp.svelte`, `matchMedia`) : au doigt (`pointer: coarse`), le
   clavier entier sous la saisie, ⌄ le cache, « Clavier » le rend, RAD / DEG et « Tout effacer »
@@ -333,6 +346,34 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   abîmée → grille vide) ; question : le temps de la question.
 - **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
   registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
+
+## Probabilités (K12a, lycée)
+
+- **Où** : `probabilites.ts` (cases, ligne posée, habillage), `ProbabilitesApp.svelte` (écran) ;
+  branchée dans la coquille et dans le panneau d'une question. Variable aléatoire donnée par un
+  tableau : K12b (commande `.loi` à écrire au registre, Q-K12-2 (a)).
+- **Cases** (décision 19) : Binomiale (n, p) ou Géométrique (p), puis « Question » (`P(X ⩽ 4)`,
+  `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`, quatre modèles à trous au-dessus de la saisie) et
+  « Seuil » (0,95 → `seuil P(X ⩽ k) ⩾ 0,95`). Les cases sont des boutons, comme Début / Fin / Pas
+  de Fonctions : toucher l'une l'écrit dans la saisie (`NaturalField`, clavier de la calculatrice),
+  ↵ la valide (n validée ouvre p si p est vide) ; « Vider la case » efface une question ou un seuil.
+  La variable est toujours X.
+- **Ligne posée** (`runLaw`) : `.binomial X n p ; seuil … ; P(…)` (ou `.geometric X p ; …`), au
+  registre en direct comme les autres questions d'une application (Q-B2-1 (a)) ; n, p et le seuil
+  passent par `readValue` (fraction, pourcentage, nom de Calculs : `q` gardé vaut 0,25). Un « ; »
+  dans une case est refusé (il glisserait une option de plus). Refus du registre mot pour mot, la
+  case en cause marquée (retrouvée en relançant la loi seule, puis avec la question) ; n et p
+  vides : rien à montrer.
+- **Écran** : la phrase (`X suit B(10 ; 0,3)`), E, V, σ, la réponse et le seuil réécrits à
+  7 chiffres (`dressLawLines`), puis le tableau et les bâtons du registre (`StatChart`, scène du
+  registre sans ses lignes arrondies). Le tableau garde les 3 décimales du dessin. Dans une
+  question, la réponse (valeur approchée ou exacte) et k se copient.
+- **Gardée** : champ `probabilites` de l'état (cases telles que tapées, 200 caractères, liste
+  blanche `isSafeLatex` ; abîmées → cases vides) ; question : le temps de la question.
+- **Valeurs sans arrondi** : le registre les rend depuis K12a (`LawScene.indicatorValues`,
+  [statistiques.md](statistiques.md)) ; `shownQuantity` (`quantities.ts`, sorti de
+  `statistiques.ts`) écrit la fraction par une division posée, le flottant à défaut (fraction
+  au-delà de 400 chiffres, écart type irrationnel).
 
 ## Pièges
 

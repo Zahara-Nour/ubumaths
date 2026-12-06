@@ -422,7 +422,17 @@ export interface LawScene extends SceneCommon {
 	chartNote?: string;
 	/** Loi à densité, `diagramme: oui` : la courbe et l'aire hachurée (PR b) */
 	densityChart?: DensityScene;
+	/**
+	 * Lois binomiale et géométrique (chantier calculatrice, K12a) : pour chaque
+	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
+	 * fraction exacte (`3/125`) quand elle est rationnelle, et toujours son flottant ;
+	 * `null` : rien à rendre (ligne d'explication, seuil introuvable).
+	 */
+	indicatorValues?: IndicatorValue[];
 }
+
+/** La valeur sans arrondi d'une ligne d'indicateurs d'une loi (`LawScene.indicatorValues`) */
+export type IndicatorValue = { fraction?: string; float: number } | null;
 
 /**
  * Tableau d'effectifs (```effectifs, Q125-Q129) : une ligne des valeurs, une
@@ -1834,14 +1844,20 @@ function intervalParts(binomial: NonNullable<LawData['binomial']>) {
 	return { level, half: Fraction.ONE.sub(level).mul(new Fraction(1n, 2n)) };
 }
 
+/** Des lignes d'indicateurs et leurs valeurs sans arrondi, ligne pour ligne */
+interface IndicatorLines {
+	lines: string[];
+	values: IndicatorValue[];
+}
+
 /** `intervalle:` (Q140) : I et P(X ∈ I), puis la règle qui a choisi a et b */
 function intervalLines(
 	distribution: BinomialDistribution,
 	binomial: NonNullable<LawData['binomial']>,
 	variable: string,
 	locale: ContentLocale
-): string[] {
-	if (binomial.interval === null) return [];
+): IndicatorLines {
+	if (binomial.interval === null) return { lines: [], values: [] };
 	const { level, half } = intervalParts(binomial);
 	const { a, b, num, den } = binomialInterval(distribution, level);
 	const shownLevel = exactDecimal(level, locale);
@@ -1850,15 +1866,71 @@ function intervalLines(
 	const { text, exact } = roundedText(num, den, Math.max(binomial.places, levelPlaces), locale);
 	const sign = exact ? '=' : '≈';
 	const shownHalf = exactDecimal(half, locale);
-	return locale === 'en'
-		? [
-				`I = [${a}, ${b}]: P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
-				`a and b chosen so that P(${variable} < a) ⩽ ${shownHalf} and P(${variable} > b) ⩽ ${shownHalf}`
-			]
-		: [
-				`I = [${a} ; ${b}] : P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
-				`a et b choisis pour que P(${variable} < a) ⩽ ${shownHalf} et P(${variable} > b) ⩽ ${shownHalf}`
-			];
+	const lines =
+		locale === 'en'
+			? [
+					`I = [${a}, ${b}]: P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
+					`a and b chosen so that P(${variable} < a) ⩽ ${shownHalf} and P(${variable} > b) ⩽ ${shownHalf}`
+				]
+			: [
+					`I = [${a} ; ${b}] : P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
+					`a et b choisis pour que P(${variable} < a) ⩽ ${shownHalf} et P(${variable} > b) ⩽ ${shownHalf}`
+				];
+	return { lines, values: [fractionValue({ num, den }), null] };
+}
+
+/** Une probabilité exacte en valeur d'indicateur (`IndicatorValue`) */
+function fractionValue({ num, den }: { num: bigint; den: bigint }): IndicatorValue {
+	if (den === 0n) return null;
+	// Au-delà de 400 chiffres, réduire coûte une seconde (G(p) à 14 chiffres, k = 999) :
+	// le flottant seul, qui suffit à 7 chiffres significatifs
+	if (den > EXACT_VALUE_LIMIT || num > EXACT_VALUE_LIMIT || -num > EXACT_VALUE_LIMIT) {
+		return { float: ratioNumber(num, den) };
+	}
+	const fraction = new Fraction(num, den);
+	return { fraction: fraction.toString(), float: ratioNumber(fraction.num, fraction.den) };
+}
+
+/** La plus grande fraction rendue telle quelle dans `indicatorValues` */
+const EXACT_VALUE_LIMIT = 10n ** 400n;
+
+/**
+ * num/den en flottant, sans `Infinity / Infinity` : B(1000 ; 0,3) a des
+ * dénominateurs de 1 000 chiffres ; on retire les bits de trop aux deux.
+ */
+function ratioNumber(num: bigint, den: bigint): number {
+	const n = Number(num);
+	const d = Number(den);
+	if (Number.isFinite(n) && Number.isFinite(d)) return n / d;
+	const hexDigits = Math.max((num < 0n ? -num : num).toString(16).length, den.toString(16).length);
+	const shift = BigInt(Math.max(0, hexDigits * 4 - 1000));
+	return Number(num >> shift) / Number(den >> shift);
+}
+
+/** Une fraction en valeur d'indicateur */
+function exactValue(fraction: Fraction): IndicatorValue {
+	return fractionValue({ num: fraction.num, den: fraction.den });
+}
+
+/** E, V, σ d'une loi en valeurs d'indicateurs, dans l'ordre de `law.indicators` */
+function momentValues(law: LawData, moments: RandomVariableLaw): IndicatorValue[] {
+	return law.indicators.map((indicator): IndicatorValue => {
+		switch (indicator) {
+			case 'esperance':
+				return exactValue(moments.expectation);
+			case 'variance':
+				return exactValue(moments.variance);
+			case 'ecart-type':
+				return moments.exactDeviation === null
+					? { float: moments.deviation }
+					: exactValue(moments.exactDeviation);
+		}
+	});
+}
+
+/** La valeur d'une ligne de seuil : P au k trouvé, rien sans k */
+function thresholdValue(result: ThresholdResult): IndicatorValue {
+	return result.k === null || result.beyond ? null : fractionValue(result);
 }
 
 /** `seuil:` (Q140, surréservation) : le plus petit (ou le plus grand) k */
@@ -1867,12 +1939,17 @@ function thresholdLines(
 	binomial: NonNullable<LawData['binomial']>,
 	variable: string,
 	locale: ContentLocale
-): string[] {
+): IndicatorLines {
 	const threshold = binomial.threshold;
-	if (threshold === null) return [];
+	if (threshold === null) return { lines: [], values: [] };
 	const alpha = Fraction.parse(threshold.alpha) ?? Fraction.ZERO;
 	const result = binomialThreshold(distribution, threshold.event, threshold.comparison, alpha);
-	return [thresholdLine(threshold, result, String(binomial.n), variable, binomial.places, locale)];
+	return {
+		lines: [
+			thresholdLine(threshold, result, String(binomial.n), variable, binomial.places, locale)
+		],
+		values: [thresholdValue(result)]
+	};
 }
 
 /** Un entier avec séparateur de milliers : « 1 000 » / « 1,000 » (espace ordinaire) */
@@ -2022,18 +2099,25 @@ function buildBinomialScene(spec: StatChartSpec, law: LawData, locale: ContentLo
 		const name = indicator === 'esperance' ? 'E' : 'V';
 		return `${name}(${law.variable}) = ${exactDecimal(value, locale)}`;
 	};
+	const queryValues = binomial.queries.map((query) =>
+		conditional((contains) => binomialProbability(distribution, contains), query)
+	);
+	const interval = intervalLines(distribution, binomial, law.variable, locale);
+	const threshold = thresholdLines(distribution, binomial, law.variable, locale);
 	const indicators = [
 		...law.indicators.map(momentLine),
-		...intervalLines(distribution, binomial, law.variable, locale),
-		...thresholdLines(distribution, binomial, law.variable, locale),
-		...binomial.queries.map((query) =>
-			queryLine(
-				query.display,
-				conditional((contains) => binomialProbability(distribution, contains), query),
-				binomial.places,
-				locale
-			)
+		...interval.lines,
+		...threshold.lines,
+		...binomial.queries.map((query, i) =>
+			queryLine(query.display, queryValues[i], binomial.places, locale)
 		)
+	];
+	// Les mêmes valeurs, sans arrondi, ligne pour ligne (K12a de la calculatrice)
+	const indicatorValues: IndicatorValue[] = [
+		...momentValues(law, moments),
+		...interval.values,
+		...threshold.values,
+		...queryValues.map(fractionValue)
 	];
 	return {
 		kind: 'loi',
@@ -2042,6 +2126,7 @@ function buildBinomialScene(spec: StatChartSpec, law: LawData, locale: ContentLo
 		description: title,
 		pixelSize: { width: 0, height: 0 },
 		indicators,
+		indicatorValues,
 		variable: law.variable,
 		values: law.values,
 		// Pas de tableau au-delà de 30 valeurs : rien à arrondir (revue)
@@ -2176,19 +2261,27 @@ function buildGeometricScene(spec: StatChartSpec, law: LawData, locale: ContentL
 	const text = STAT_TEXT[locale].law;
 	const title = text.title(law.variable, text.geometric(asWritten(geometric.p, locale)));
 	const exact = law.values.map((_, i) => geometricProbability(p, i + 1, i + 1));
-	const queries = geometric.queries.map((query) => {
+	const queryValues = geometric.queries.map((query) => {
 		const exactValue =
 			query.given === null
 				? geometricProbability(p, query.low, query.high)
 				: // P(X ⩾ low | X ⩾ given) = q^(low − given) : la loi est sans mémoire
 					geometricConditional(p, query.low, query.given);
-		return queryLine(
-			query.display,
-			contrary(exactValue, query.complement),
-			geometric.places,
-			locale
-		);
+		return contrary(exactValue, query.complement);
 	});
+	const queries = geometric.queries.map((query, i) =>
+		queryLine(query.display, queryValues[i], geometric.places, locale)
+	);
+	const thresholdResult =
+		geometric.threshold === null
+			? null
+			: geometricThreshold(
+					p,
+					geometric.threshold.event,
+					geometric.threshold.comparison,
+					Fraction.parse(geometric.threshold.alpha) ?? Fraction.ZERO
+				);
+	const moments = geometricMoments(p);
 	const ellipsis: SceneCell = { text: '…', hidden: false, srText: null };
 	return {
 		kind: 'loi',
@@ -2197,19 +2290,14 @@ function buildGeometricScene(spec: StatChartSpec, law: LawData, locale: ContentL
 		description: title,
 		pixelSize: { width: 0, height: 0 },
 		indicators: [
-			...namedMomentLines(law, geometricMoments(p), /[.,%]/.test(geometric.p), locale),
+			...namedMomentLines(law, moments, /[.,%]/.test(geometric.p), locale),
 			// `seuil:` (manche 14) : k cherché de 0 à 1 000
-			...(geometric.threshold === null
+			...(geometric.threshold === null || thresholdResult === null
 				? []
 				: [
 						thresholdLine(
 							geometric.threshold,
-							geometricThreshold(
-								p,
-								geometric.threshold.event,
-								geometric.threshold.comparison,
-								Fraction.parse(geometric.threshold.alpha) ?? Fraction.ZERO
-							),
+							thresholdResult,
 							thousands(GEOMETRIC_MAX_K, locale),
 							law.variable,
 							geometric.places,
@@ -2217,6 +2305,12 @@ function buildGeometricScene(spec: StatChartSpec, law: LawData, locale: ContentL
 						)
 					]),
 			...queries
+		],
+		// Les mêmes valeurs, sans arrondi, ligne pour ligne (K12a de la calculatrice)
+		indicatorValues: [
+			...momentValues(law, moments),
+			...(thresholdResult === null ? [] : [thresholdValue(thresholdResult)]),
+			...queryValues.map(fractionValue)
 		],
 		variable: law.variable,
 		values: [...law.values, '…'],

@@ -27,6 +27,12 @@ import {
 	type HasardSettings
 } from './hasard';
 import { EMPTY_HOLE, MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiques';
+import {
+	LAW_KINDS,
+	MAX_PROBABILITES_FIELD_LENGTH,
+	type LawKind,
+	type ProbabilitesSettings
+} from './probabilites';
 
 // Types
 
@@ -62,6 +68,8 @@ export interface PresetCalculator {
 	readonly names?: readonly string[];
 	/** La grille de Statistiques (K11a-L1), telle que tapée ; absente : une grille vide */
 	readonly statistiques?: readonly StatRow[];
+	/** Les cases de Probabilités (K12a), telles que tapées ; absentes : des cases vides */
+	readonly probabilites?: ProbabilitesSettings;
 }
 
 export interface CalculatorState {
@@ -138,6 +146,17 @@ const cell = z
 		return shown.trim() === '' || isSafeLatex(shown);
 	});
 
+/** Une case de Probabilités : rendue en `{@html}`, liste blanche comme la grille (vide permis). */
+const lawField = cell.pipe(z.string().max(MAX_PROBABILITES_FIELD_LENGTH));
+
+const probabilitesSchema = z.strictObject({
+	law: z.enum(LAW_KINDS as [LawKind, ...LawKind[]]),
+	n: lawField,
+	p: lawField,
+	question: lawField,
+	threshold: lawField
+});
+
 const statRowsSchema = z
 	.array(z.strictObject({ value: cell, count: cell }))
 	.min(1)
@@ -156,7 +175,9 @@ function calculatorSchema(preset: Preset) {
 		// Relus par le geste de la mémoire (`restoreNames`) : une ligne refusée y tombe
 		names: z.array(z.string().max(MAX_NAME_LINE_LENGTH)).max(MAX_NAMES).optional().catch(undefined),
 		// Abîmée : une grille vide, le reste de l'état est gardé
-		statistiques: statRowsSchema.optional().catch(undefined)
+		statistiques: statRowsSchema.optional().catch(undefined),
+		// Abîmées : des cases vides, le reste de l'état est gardé
+		probabilites: probabilitesSchema.optional().catch(undefined)
 	});
 }
 
@@ -249,6 +270,15 @@ export function setStatistiques(
 	statistiques: readonly StatRow[]
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, statistiques }));
+}
+
+/** Les cases de Probabilités (K12a), après chaque case tapée. */
+export function setProbabilites(
+	state: CalculatorState,
+	preset: Preset,
+	probabilites: ProbabilitesSettings
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, probabilites }));
 }
 
 /** Les noms (K7), après chaque geste de la mémoire. */

@@ -379,18 +379,33 @@ describe('la loi retenue (Q-C8-3)', () => {
 describe('les grandeurs rangées d’une loi (Q-C8-6)', () => {
 	it('E, V, σ et chaque probabilité, à côté du texte', () => {
 		const answered = registry('.binomiale X 10 1/3 P(X = 2) ; P(X ⩽ 10)');
+		// `value` et `fraction` sans arrondi, le texte arrondi comme le dessin (K12a de la calculatrice)
 		expect(answered.quantities).toEqual([
 			{
 				id: 'expectation',
 				label: 'E(X)',
-				value: 3.33,
+				value: 10 / 3,
 				text: '3,33',
 				exact: false,
 				fraction: '10/3'
 			},
-			{ id: 'variance', label: 'V(X)', value: 2.22, text: '2,22', exact: false, fraction: '20/9' },
-			{ id: 'deviation', label: 'σ(X)', value: 1.49, text: '1,49', exact: false },
-			{ id: 'probability1', label: 'P(X = 2)', value: 0.195, text: '0,195', exact: false },
+			{
+				id: 'variance',
+				label: 'V(X)',
+				value: 20 / 9,
+				text: '2,22',
+				exact: false,
+				fraction: '20/9'
+			},
+			{ id: 'deviation', label: 'σ(X)', value: Math.sqrt(20 / 9), text: '1,49', exact: false },
+			{
+				id: 'probability1',
+				label: 'P(X = 2)',
+				value: 1280 / 6561,
+				text: '0,195',
+				exact: false,
+				fraction: '1280/6561'
+			},
 			{ id: 'probability2', label: 'P(X ⩽ 10)', value: 1, text: '1', exact: true, fraction: '1' }
 		]);
 	});
@@ -439,8 +454,73 @@ describe('les grandeurs rangées d’une loi (Q-C8-6)', () => {
 		const made = session();
 		made.atelier.memory.rememberLaw('X', 'X ~ B(10 ; 0,3)');
 		expect(registry('P(X ⩽ 3)', made).quantities).toEqual([
-			{ id: 'probability1', label: 'P(X ⩽ 3)', value: 0.65, text: '0,650', exact: false }
+			{
+				id: 'probability1',
+				label: 'P(X ⩽ 3)',
+				value: 0.6496107184,
+				text: '0,650',
+				exact: false,
+				fraction: '406006699/625000000'
+			}
 		]);
+	});
+});
+
+describe('les valeurs sans arrondi des lois binomiale et géométrique (K12a de la calculatrice)', () => {
+	it('une probabilité que le dessin écrit 0,000 garde sa valeur', () => {
+		const tiny = registry('.binomiale X 10 0,3 P(X = 10)').quantities?.find(
+			(quantity) => quantity.id === 'probability1'
+		);
+		expect(tiny).toEqual({
+			id: 'probability1',
+			label: 'P(X = 10)',
+			value: 0.0000059049,
+			text: '0,000',
+			exact: false,
+			fraction: '59049/10000000000'
+		});
+	});
+
+	it('le seuil et l’intervalle : la probabilité au k trouvé', () => {
+		const byId = new Map(
+			registry('.binomiale X 10 0,3 intervalle 0,95 ; seuil P(X ⩽ k) ⩾ 0,95').quantities?.map(
+				(quantity) => [quantity.id, quantity]
+			)
+		);
+		expect(byId.get('thresholdProbability')).toMatchObject({
+			text: '0,953',
+			fraction: '4763255063/5000000000'
+		});
+		expect(byId.get('intervalProbability')?.fraction).toMatch(/^\d+\/\d+$/);
+		expect(byId.get('intervalProbability')?.value).toBeCloseTo(0.9894, 4);
+	});
+
+	it('la loi géométrique, et une probabilité tapée seule', () => {
+		const quantities = registry('.geometrique X 0,2 seuil P(X ⩽ k) ⩾ 0,95').quantities;
+		expect(quantities?.find((quantity) => quantity.id === 'thresholdProbability')).toMatchObject({
+			fraction: '5835080169/6103515625'
+		});
+		const made = session();
+		made.atelier.memory.rememberLaw('Y', 'Y ~ G(0,2)');
+		expect(registry('P(Y = 2) ; E(Y)', made).quantities).toEqual([
+			{
+				id: 'probability1',
+				label: 'P(Y = 2)',
+				value: 0.16,
+				text: '0,16',
+				exact: true,
+				fraction: '4/25'
+			},
+			{ id: 'expectation', label: 'E(Y)', value: 5, text: '5', exact: true, fraction: '5' }
+		]);
+	});
+
+	it('n = 1 000 : le flottant seul, sans fraction géante', () => {
+		const quantity = registry('.binomiale X 1000 0,3 P(X ⩽ 300)').quantities?.find(
+			(entry) => entry.id === 'probability1'
+		);
+		expect(quantity?.fraction).toBeUndefined();
+		expect(quantity?.value).toBeCloseTo(0.5155, 3);
 	});
 });
 

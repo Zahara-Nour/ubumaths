@@ -22,7 +22,7 @@ import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { calcTextOf } from '#lib/atelier/natural-input.ts';
 import type { CalculsEngine } from './calculs';
 import { questionContext, readParameter, TRIGONOMETRY_LATEX } from './fonctions';
-import { fractionDecimal } from './statistiques';
+import { fractionDecimal } from './quantities';
 import type { NameMemory } from './names';
 import type { CopyChoice } from './question';
 

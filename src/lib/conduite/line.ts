@@ -21,7 +21,7 @@ import type { MathNode } from '#lib/mathAST/types.ts';
 import { assignmentRefusal } from '#lib/mathAST/cli/core/assignment-refusal.ts';
 import type { Provenance } from '#lib/atelier/parse.ts';
 import { RELATION_UNDECIDABLE, WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
-import type { ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
+import type { AnswerQuantity, ReplExecutionResult } from '#lib/mathAST/cli/web/types.ts';
 import type { CalculationContext, LastAnswer } from '#lib/mathAST/cli/core/calculation-context.ts';
 import { displayUnitsInLatex } from '#lib/mathAST/units/display.ts';
 import { getVariables, substitute } from '#lib/mathAST/eval/substitute.ts';
@@ -364,6 +364,11 @@ export type CalcResult =
 			readonly summary?: readonly RenderedStep[];
 			/** Le graphique d'une simulation, dessiné sous la ligne (Q80) */
 			readonly chart?: StatChartScene;
+			/**
+			 * Les grandeurs rangées d'une loi (`.binomiale`, `P(X ⩽ 3)`), sans arrondi
+			 * quand le registre les a ; seulement si `fullPrecision` (calculatrice, K12a).
+			 */
+			readonly quantities?: readonly AnswerQuantity[];
 			/** Le tableau de variations de `.variations`, quand il se dessine */
 			readonly table?: VariationTableNode;
 			/**
@@ -545,9 +550,14 @@ function isLawQueryLine(atelier: CalcHolder, input: string): boolean {
 function eventProbability(session: LineSession, input: string): CalcResult {
 	// Le registre relit la loi dans le contexte de calcul (`lawOf`, PR C8b)
 	const result = calculate(session, input);
-	return result.success
-		? { kind: 'commande', input, output: result.output }
-		: { kind: 'refus', message: result.error?.message ?? result.output };
+	if (!result.success) return { kind: 'refus', message: result.error?.message ?? result.output };
+	return {
+		kind: 'commande',
+		input,
+		output: result.output,
+		...(session.fullPrecision === true &&
+			result.quantities !== undefined && { quantities: result.quantities })
+	};
 }
 
 /**
@@ -934,7 +944,15 @@ type DataCommand = (
 	argument: string,
 	seed: number,
 	session: LineSession
-) => ReturnType<typeof simulateCommand>;
+) => ReturnType<typeof simulateCommand> | LawLineOutcome;
+
+/** Une ligne de loi réussie : comme une simulation, avec ses grandeurs rangées */
+type LawLineOutcome = {
+	readonly ok: true;
+	readonly text: string;
+	readonly chart: StatChartScene;
+	readonly quantities?: readonly AnswerQuantity[];
+};
 
 /**
  * Une commande de loi : le registre la calcule (PR C8b) — la phrase, la scène du
@@ -961,7 +979,13 @@ function lawLine(name: LawCommandName): DataCommand {
 		// Sans écran (`pnpm math`), la scène ne se voit pas : ses indicateurs (E, V, σ)
 		// s'écrivent sous la phrase, comme le registre les rend (étape D, PR D2)
 		const text = atelier.screen === undefined ? result.output : result.law.sentence;
-		return { ok: true, text, chart: result.chart };
+		return {
+			ok: true,
+			text,
+			chart: result.chart,
+			...(session.fullPrecision === true &&
+				result.quantities !== undefined && { quantities: result.quantities })
+		};
 	};
 }
 
@@ -1504,7 +1528,9 @@ function runEngineCommand(
 					kind: 'commande',
 					input,
 					output: outcome.text,
-					...(outcome.chart && { chart: outcome.chart })
+					...(outcome.chart && { chart: outcome.chart }),
+					...('quantities' in outcome &&
+						outcome.quantities !== undefined && { quantities: outcome.quantities })
 				}
 			: { kind: 'refus', message: outcome.message };
 	}

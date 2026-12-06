@@ -54,6 +54,8 @@
 	import HasardApp from './HasardApp.svelte';
 	import FonctionsApp from './FonctionsApp.svelte';
 	import StatistiquesApp from './StatistiquesApp.svelte';
+	import ProbabilitesApp from './ProbabilitesApp.svelte';
+	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
@@ -119,6 +121,8 @@
 	let hasard = $state<HasardSettings>(DEFAULT_HASARD);
 	/** La grille de Statistiques (K11a-L1) : le temps de la question */
 	let statRows = $state.raw<readonly StatRow[]>(emptyRows());
+	/** Les cases de Probabilités (K12a) : le temps de la question */
+	let probabilites = $state.raw<ProbabilitesSettings>(DEFAULT_PROBABILITES);
 	// Une seule application : ouverte directement, sans accueil (décision 9)
 	// svelte-ignore state_referenced_locally
 	let app = $state<AppId | null>(apps.length === 1 ? apps[0] : null);
@@ -283,6 +287,18 @@
 			{preset}
 			rows={statRows}
 			onrows={(next) => (statRows = next)}
+			{apps}
+			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
+		/>
+	{:else if app === 'probabilites'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<ProbabilitesApp
+			{engine}
+			{preset}
+			{memory}
+			{angleUnit}
+			settings={probabilites}
+			onsettings={(next) => (probabilites = next)}
 			{apps}
 			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
 		/>

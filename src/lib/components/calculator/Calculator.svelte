@@ -7,8 +7,8 @@
 	Elle rouvre là où l'élève l'a laissée : l'état reste dans le navigateur
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
-	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; K11a : Statistiques ; les autres
-	tuiles annoncent leur arrivée.
+	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; K11a : Statistiques ; K12a :
+	Probabilités ; les autres tuiles annoncent leur arrivée.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -18,6 +18,8 @@
 	import HasardApp from './HasardApp.svelte';
 	import FonctionsApp from './FonctionsApp.svelte';
 	import StatistiquesApp from './StatistiquesApp.svelte';
+	import ProbabilitesApp from './ProbabilitesApp.svelte';
+	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_HASARD, type HasardSettings } from '#lib/calculator/hasard.ts';
 	import { createCalculsEngine, type CalculsEngine } from '#lib/calculator/calculs.ts';
@@ -40,6 +42,7 @@
 		saveState,
 		setHasard,
 		setNames,
+		setProbabilites,
 		setStatistiques,
 		type CalculatorState,
 		type CalculsLine,
@@ -88,6 +91,11 @@
 	function changeStatistiques(rows: readonly StatRow[]) {
 		if (preset === null) return;
 		update(setStatistiques(calculator, preset, rows));
+	}
+
+	function changeProbabilites(settings: ProbabilitesSettings) {
+		if (preset === null) return;
+		update(setProbabilites(calculator, preset, settings));
 	}
 
 	/** La mémoire des noms a changé : ses lignes sont gardées avec l'état (Q-K7-3). */
@@ -195,6 +203,16 @@
 				{preset}
 				rows={current.statistiques ?? emptyRows()}
 				onrows={changeStatistiques}
+			/>
+		{:else if current.app === 'probabilites'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<ProbabilitesApp
+				{engine}
+				{preset}
+				memory={memories[preset]}
+				{angleUnit}
+				settings={current.probabilites ?? DEFAULT_PROBABILITES}
+				onsettings={changeProbabilites}
 			/>
 		{:else if current.app === 'fonctions'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>

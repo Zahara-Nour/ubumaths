@@ -194,11 +194,12 @@ describe('K1-L1 — commande d’une application absente', () => {
 		);
 	});
 
-	it('binomiale → même refus ; simuler au lycée → même refus', () => {
-		expect(shown(run('\\text{binomiale}\\,10\\,0{,}3', 'lycee'))).toMatch(
-			/pas dans cette calculatrice/
-		);
+	it('simuler au lycée → même refus ; binomiale passe (Probabilités, K12a)', () => {
 		expect(shown(run('\\text{simuler}\\,10', 'lycee'))).toMatch(/pas dans cette calculatrice/);
+		// Sans variable : l'usage, écrit comme une commande de la calculatrice (sans point)
+		expect(shown(run('\\text{binomiale}\\,10\\,0{,}3', 'lycee'))).toBe(
+			'REFUS Écris la commande ainsi : binomiale X 10 0,3'
+		);
 	});
 
 	it('K4 : simuler au collège → l’application Hasard, sans passer par le registre', () => {

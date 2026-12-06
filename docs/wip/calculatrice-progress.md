@@ -5,17 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3698 (B2 : les cases passent par la conduite)._
+_Mis à jour le 2026-12-06, K12a en PR (Probabilités : binomiale et géométrique)._
 
-- **État** : B2 mergée (#3698, Q-B2-1 (a)) : les valeurs tapées dans les cases de Fonctions, Tableau,
-  Statistiques passent par la conduite (`readValue`, aperçu) ; les questions de l'application
-  restent au registre en direct, comme l'Atelier. § « B2 — écriture ».
-- **Prochaine action** : K12.
-- **En attente de David** : rien (`c(2)` → `2c` tranché (a), 2026-12-06).
-- **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu), L150 (Statistiques : `SecurityError` non attrapée) et L149 (aperçu d'une
-  conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
-  `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
-- **Worktree / branche** : aucun (B2 retirée) ; K12 → nouveau worktree.
+- **État** : K12a écrite, revue faite (corrigée), en PR ; phase 0 de K12 validée (Q-K12-1 à 3 (a)).
+  § « K12 — Probabilités : phase 0 », « K12a — écriture », « K12a — revue ».
+- **Prochaine action** : après le merge, K12b (commande `.loi` au registre, puis la grille
+  Valeur | Probabilité).
+- **En attente de David** : rien (à lui dire : tableau de la loi à 3 décimales, loi de Calculs
+  perdue au rechargement).
+- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. Comparer à `runInput` d'un
+  `new Atelier()`. Le registre attend `.binomial` / `.geometric` (noms anglais) en direct.
+  K11b attend V188.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k12`, `feat/calculatrice-k12` (serveur 5176).
 
 ---
 
@@ -1829,3 +1830,100 @@ l'Atelier et la calc). Rien codé.
   `runStatistics` laisse remonter `SecurityError` (profondeur > 100), déjà sur `main`.
 - Écran : script Playwright (Chromium) pas allé au-delà de l'accueil (bouton « Fonctions » non
   trouvé, 3 essais) ; le chemin d'affichage d'un refus de case n'a pas changé.
+
+### K12 — Probabilités : phase 0 (2026-12-06, worktree `calculatrice-k12`, À VALIDER par David)
+
+**Sonde** (calc et `runInput` d'un `new Atelier()`, mêmes lignes) :
+
+- Déjà juste dans Calculs : `5!` → 120, `3 parmi 10` → 120, `\binom{10}{3}` → 120.
+- Au registre, prêt : `.binomiale X 10 0,3` (loi, tableau, bâtons, E, V, σ, seuil), puis
+  `P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)` ; `.geometrique Y 0,2` de même. Dans la calc
+  aujourd'hui : « « binomiale » n'est pas dans cette calculatrice » (pas d'application).
+- Le registre écrit les probabilités à **3 décimales** (`P(X ⩽ 4) ≈ 0,850`).
+- **Manque au registre** : la variable aléatoire donnée par un tableau (valeurs, probabilités).
+  Le calcul existe pour le bloc ```loi (`statistics/random-variable.ts` : E, V, σ, refus si la
+  somme ≠ 1), mais aucune commande ne le pose.
+- Écart vu : `C(10;3)` → la calc dit « Les points ne sont pas dans cette calculatrice. »,
+  l'Atelier dit mieux « … pour une combinaison, écris 3 parmi 10. ».
+
+**Comportements proposés**
+
+- _Nominal_ — Lycée, tuile Probabilités : on choisit Binomiale ou Géométrique, on remplit n et p
+  (ou p), et on lit d'office le tableau de la loi, les bâtons, E, V, σ. Une case « Question »
+  prend `P(X ⩽ 4)`, `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)` → `P(X ⩽ 4) ≈ 0,8497317`. Une case
+  « Seuil » prend 0,95 → plus petit k tel que P(X ⩽ k) ⩾ 0,95.
+- _Nominal_ — Troisième choix « Tableau » : une grille Valeur | Probabilité (comme Statistiques) →
+  E(X), V(X), σ(X), exactes quand elles le sont (`E(X) = 21/10 = 2,1`).
+- _Limite_ — p = 0 ou 1, n = 0, n très grand : réponse ou refus du registre, mot pour mot. Somme
+  des probabilités du tableau ≠ 1 → « La somme des probabilités fait 11/10, pas 1. ».
+- _Erreur_ — case vide ou non numérique → la case marquée, « Écris un nombre. » (comme B2).
+- Collège : pas de Probabilités (décision 11), inchangé.
+
+**Questions**
+
+- **Q-K12-1 — Combien de chiffres pour une probabilité ?** Le registre écrit `≈ 0,850` ; un
+  exercice qui demande « arrondir à 10⁻⁴ » ne se fait pas avec ça. (a) 7 chiffres significatifs,
+  comme tout le reste de la calc : `P(X ⩽ 4) ≈ 0,8497317` ; le registre rend la valeur entière
+  aux commandes de loi (`fullPrecision`, déjà là pour les calculs) (reco) ; (b) 3 décimales,
+  la réponse de l'Atelier telle quelle.
+- **Q-K12-2 — Qui écrit la commande du tableau ?** `registre-reference` est close. (a) Ce chantier
+  l'écrit (K12b) : une commande `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3` au registre, même calcul que
+  le bloc ```loi, donc la même réponse dans l'Atelier, `pnpm math` et la calc (reco) ; (b) une
+  autre session s'en charge, K12b l'attend.
+- **Q-K12-3 — Où vont les touches n! et « k parmi n » ?** Le clavier ne montre que les touches de
+  l'application ouverte, et un calcul comme `3 parmi 10 × 0,3³ × 0,7⁷` se tape dans Calculs.
+  (a) Dans Calculs du lycée, rangées dans « Outils › Probabilités » (reco) ; (b) seulement dans
+  l'application Probabilités.
+
+**Découpage** (une PR = une session) :
+
+1. **K12a — Binomiale et géométrique** : tuile Probabilités prête, écran des deux lois,
+   questions et seuil par les commandes du registre (questions de l'application en direct,
+   comme B2 ; valeurs des cases par `readValue`), touches n! et parmi, phrase de `C(10;3)`.
+2. **K12b — Tableau** : commande `.loi` au registre (si Q-K12-2 (a)), puis la grille.
+
+Revue : `code-reviewer` Opus (correction des réponses). Écran : `pnpm voir` + Claude dans Chrome.
+
+**Réponses de David (2026-12-06)** : phase 0 de K12 **validée**. **Q-K12-1 (a)** 7 chiffres
+significatifs (`P(X ⩽ 4) ≈ 0,8497317`) ; **Q-K12-2 (a)** ce chantier écrit la commande `.loi` au
+registre (K12b) ; **Q-K12-3 (a)** touches n! et parmi dans Calculs du lycée, « Outils ›
+Probabilités ».
+
+### K12a — écriture (2026-12-06, branche `feat/calculatrice-k12`)
+
+- **Registre** : `LawScene.indicatorValues` (binomiale, géométrique) : la valeur sans arrondi de
+  chaque ligne du dessin (fraction exacte et flottant ; flottant seul au-delà de 400 chiffres :
+  réduire G(p) à 14 chiffres, k = 999, coûtait 1 s, test de vitesse de `geometric.test.ts`).
+  `lawQuantities(indicators, values)` les met dans `value` et `fraction` ; `lawEvent`,
+  `lawMoment`, `lawQueries` les rendent aussi. Le texte du dessin ne change pas (3 décimales).
+- **Conduite** : avec `fullPrecision`, une ligne de loi et `P(X ⩽ 3)` portent `quantities`.
+- **Calc** : `quantities.ts` (sorti de `statistiques.ts` : `fractionDecimal`, `shownQuantity`,
+  `plainDecimal`, plus `dressLawLines`). Calculs : `binomiale` / `géométrique` passent pour de vrai
+  (la loi est retenue, pas gardée au rechargement), lignes à 7 chiffres, refus sans loi et usage
+  sans point dits par la calc, `C(10;3)` → « écris 3 parmi 10 ». Outils › Probabilités (lycée) :
+  n!, k parmi n. Application : `probabilites.ts` + `ProbabilitesApp.svelte` (cases boutons comme
+  Début / Fin / Pas, modèles à trous de la question, réponse et k copiables), coquille et panneau
+  d'une question, état gardé (Zod, liste blanche).
+- Tests : `probabilites.test.ts` (18), `calculs-k12.test.ts` (6), `probabilites.svelte.test.ts`
+  (5), clavier, état, registre (`lois-au-registre.test.ts` : 4 neufs, 2 mis à jour). Rouges sur
+  `main` : la sonde du début (binomiale refusée, `P(X = 10) ≈ 0,000`, `C(10;3)` → points).
+- Écran vu (Playwright Chromium, téléphone 390 et ordi 1440, script du scratchpad) : loi,
+  saisie avec modèles, réponse, géométrique ; aucune erreur de console. Trouvé : « Effacer »
+  doublait la touche ⌫ du clavier → « Vider la case ».
+- Laissé, à dire à David : le tableau de la loi garde les 3 décimales du dessin (les valeurs
+  à 7 chiffres sont dans les lignes) ; une loi tapée dans Calculs se perd au rechargement.
+
+### K12a — revue (2026-12-06, `code-reviewer` Opus : « à corriger », aucun bloquant)
+
+- Alignement `indicators` ↔ `indicatorValues` vérifié cas par cas : rien.
+- **Corrigé** : la probabilité de l'intervalle restait à 3 décimales dans Calculs (l'étiquette `a`
+  déplaçait la recherche de `dressLawLines` : les grandeurs exactes ne la déplacent plus) ; le
+  refus « X n'a pas de loi » conseillait `binomiale` dans une question sans Probabilités (il lit
+  maintenant les applications de la question) ; la saisie de n restait ouverte après
+  « Géométrique » ; seuil et intervalle de la binomiale calculés une fois (`IndicatorLines`) ;
+  `switch` exhaustif dans `momentValues`. Tests ajoutés.
+- **Inscrit** : L151 (une ligne de loi avec une option à comparaison tapée au champ,
+  `binomiale X 10 0,3 ; P(X\le4)`, est refusée — Atelier aussi : écart du registre).
+- **Laissé** (observations) : une probabilité sous 10⁻³⁰⁸ (B(1000 ; 0,3), P(X = 1000)) s'écrit 0
+  (cas exotique) ; dans la case Question, le refus du registre garde son préfixe
+  « probabilités : » et `\mid` (conditionnelle) n'est pas lu (la phase 0 ne la promettait pas).
