@@ -421,7 +421,8 @@ dessinée : `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts`, son curs
 chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi — `cursorTailLaw`,
 `stat-chart-scene.ts`) : `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts` ; leurs commandes :
 `src/lib/atelier/__tests__/lois-post-bac.test.ts`, le bouton « Répartition » :
-`src/lib/atelier/__tests__/repartition-bouton.test.ts`.
+`src/lib/atelier/__tests__/repartition-bouton.test.ts`, les poignées de l'aire (le geste, l'événement
+réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`.
 
 ## Décisions
 
