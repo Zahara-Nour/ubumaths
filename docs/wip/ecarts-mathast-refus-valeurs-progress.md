@@ -1,0 +1,97 @@
+# Lot d'écarts `mathast-refus-valeurs`
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-06, revue de la PR 1 corrigée, PR à ouvrir._
+
+- **État** : PR 1 (V174, V193, V213, V214) corrigée après la revue Opus (§ « PR 1 — corrections
+  de la revue ») ; tests ciblés verts, `check:incremental` 0.
+- **Prochaine action** : ouvrir la PR 1, `pnpm pr:merger`. Puis PR 2 (V170 à V173, valeurs
+  approchées en haute précision ; preuves rouges dans `tests/ecarts/mathast.test.ts`).
+- **En attente de David** : rien.
+- **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact seul casse `1/0` :
+  le décimal filtre, l'exact confirme (l'appel reste dans le résultat exact).
+- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs` ·
+  `fix/ecarts-mathast-refus-valeurs`.
+
+---
+
+## Sonde du 2026-12-06
+
+Par `pnpm math` (conduite de l'Atelier) et `WebReplEngine.executeTyped` (registre, pour les
+valeurs approchées et les degrés).
+
+| Écart | Saisie                                | Réponse aujourd'hui                                 | Verdict       |
+| ----- | ------------------------------------- | --------------------------------------------------- | ------------- |
+| V168  | `sqrt(-1)`, `sqrt(-4)+1`              | « Le résultat n'est pas un nombre réel. »           | déjà corrigé  |
+| V169  | `ln(0)`, `ln(-2)`                     | « Le logarithme n'est défini que pour un nombre … » | déjà corrigé  |
+| V175  | `tan(90)` en degrés                   | « tan n'est pas définie en cette valeur (…) »       | déjà corrigé  |
+| V170  | `ln(1+10^(-12))`                      | approchée 1,0001 × 10⁻¹²                            | toujours vrai |
+| V171  | `e^(10^(-10))-1`                      | approchée 1 × 10⁻¹⁰ déclarée exacte                 | toujours vrai |
+| V172  | `tan(1.5707963)`                      | approchée 37320539,6344                             | toujours vrai |
+| V173  | `floor(e^40)`, `floor(1-π·10^(-20))`  | 235385266837019168, 1                               | toujours vrai |
+| V174  | `f(x)=x^2` puis `f(1,5)=2,25`         | false (`1,5^2=2,25` : true)                         | toujours vrai |
+| V193  | `7 mod -3`, `10 mod 3`                | `7dmo-3`, « Nombre « 3 » écrit après un facteur »   | toujours vrai |
+| V213  | `exp(i)`, `ln(2i)`, `ln(i)`, `log(i)` | e, ln(2), 0, 0 (`e^(i)` répond bien e^i)            | toujours vrai |
+| V214  | `0*ln(0)`, `ln(0)-ln(0)`, `ln(0)^0`   | 0, 0, 1                                             | toujours vrai |
+
+## Phase 0
+
+Posée et **validée par David le 2026-12-06** (« je valide tes recos ») :
+
+1. **V213** : `exp(i)` répond `e^i` comme `e^(i)` ; `ln(i)`, `ln(2i)`, `log(i)` refusés avec la
+   phrase de `ln(−2)`.
+2. **V214** : un morceau hors du domaine refuse tout le calcul, même multiplié par 0 ou élevé à
+   la puissance 0 (`0×ln(0)`, `ln(0)−ln(0)`, `ln(0)^0`, `arcsin(2)×0` dans la grille).
+3. **V193** : `a mod b` se lit `mod(a ; b)`, même priorité que × (`2 + 7 mod 3` = 3) ; reste
+   positif comme `mod(…)` (`7 mod -3` = 1).
+4. **V174, V170 à V173** (sans choix) : `f(1,5) = 2,25` vrai ; valeurs approchées justes au
+   dernier chiffre affiché (`≈ 1,0000 × 10⁻¹²`, « ≈ » pour `e^(10⁻¹⁰) − 1`,
+   `floor(e^40)` = 235385266837019985, `floor(1 − π·10⁻²⁰)` = 0), refus plutôt qu'un nombre faux.
+
+## PR 1 — refus et lecture (2026-12-06)
+
+- **V214** : `domainRefusalIn` (`cli/core/value-refusal.ts`) essaie seul, en décimal, chaque appel
+  sans variable avant le calcul exact ; appelé par `executeTyped` (et donc la grille par le
+  registre). Une expression avec `i` n'est pas jugée (calcul de complexes, revue de C10c).
+- **V213** : `normalize` laisse `exp`, `ln`, `log` d'un complexe opaques (avant : coefficient de i
+  seul) ; `exp(i)` s'affiche `e^i` par `toEulerPowers` ; `ln`/`log` d'un complexe refusés par
+  `domainRefusalIn`.
+- **V174** : la comparaison algébrique de la console (`=`) recevait `g(1/2)` non déplié ; elle
+  déplie les fonctions de la session.
+- **V193** : jeton `MOD` du parseur maison (`mod` seul, sans `(`), priorité de × ; le détecteur
+  de format envoie `mod` au parseur maison.
+
+## PR 1 — revue Opus (2026-12-06)
+
+1. **Bloquant — `domainRefusalIn` refuse sur un arrondi du flottant** : `arccos(2cos(π/3))`,
+   `sqrt(1-2cos(π/3))`, `sqrt(1-sin(π/4)^2-cos(π/4)^2)` → refus (main : 0). Correction : garder le
+   décimal comme filtre, confirmer par `evaluate(call, { mode: 'exact' })` (refus seulement si
+   l'exact est aussi impossible / reste hors domaine). Ajouter ces trois saisies aux tests.
+2. **Bloquant — `normalize` 2c rend `exp`/`ln`/`log` d'un complexe opaques sans canoniser** :
+   `e^(it)=e^(ti)`, `e^(it)*e^(it)=e^(2it)`, `(e^(it))^2=e^(2it)`, `exp(i*t)=e^(i*t)`,
+   `exp(i*a)*exp(i*b)=exp(i*(a+b))` → false (main : true) ; `areEquivalent` aussi
+   (`e^{ia}e^{ib}` / `e^{i(a+b)}`). Main rendait déjà `exp(2i)` → e^{2i} : le défaut est dans la
+   règle qui lit le coefficient de i quand l'argument n'est pas un pur multiple de i (`exp(i)` → e,
+   `exp(ln2+i)` → 2e). Corriger cette règle, ne pas toucher `exp` en bloc ; ajouter ces égalités
+   aux tests.
+3. **Important — `isLogOfComplex` descend dans `abs`** : `ln(abs(i))`, `ln(|3+4i|)` refusés (main :
+   0 et ln|3+4i|). Ne pas descendre dans `abs`/`cabs`.
+4. Mineurs, même mécanisme, identiques sur main : une expression avec `i` saute le contrôle
+   (`i+ln(-1)`) ; le chemin des égalités n'appelle pas `domainRefusalIn` (`0*ln(0)=0` → true,
+   `ln(0)=0` → false, alors que `ln(0)<1` est refusé). À trancher : dans PR 1 (peu coûteux pour les
+   égalités) ou au registre.
+
+- Vérifié sans finding : `mod` (y compris `mode`, `\bmod`, priorité), V174, temps de calcul.
+
+## PR 1 — corrections de la revue (2026-12-06)
+
+1. `domainRefusalIn` confirme le refus du décimal en exact : refus seulement si l'appel reste dans
+   le résultat exact (l'exact rend `ln(0)` tel quel, `arccos(2cos(π/3))` → 0).
+2. Cause de V213 trouvée : `isIntegerValue` (normalize) ne regardait pas le facteur i — `exp(i)`
+   lu `exp(1)` → e, `ln(i)` lu `ln(1)` → 0. Corrigé là ; la règle 2c (exp/ln/log d'un complexe
+   opaques) est retirée. Les cinq égalités d'exponentielles complexes et `areEquivalent` à nouveau
+   vraies ; `exp(ln(2)+i)` → 2e^i.
+3. `isLogOfComplex` ne descend plus dans `abs`/`cabs` (`ln(abs(i))` = 0).
+4. Mineurs : le chemin des égalités appelle `domainRefusalIn` (`0·ln(0) = 0`, `ln(0) = 0`
+   refusés, conforme à la phase 0 de V214) ; `i + ln(-1)` inscrit au registre (V224).

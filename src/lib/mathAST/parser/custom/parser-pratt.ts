@@ -450,6 +450,9 @@ class CustomPrattParser {
 			case 'STAR':
 				return this.parseMultiplication(left, 'cross');
 
+			case 'MOD':
+				return this.parseModulo(left);
+
 			case 'COLON_SLASH':
 				return this.parseDivision(left, 'inline');
 
@@ -553,6 +556,7 @@ class CustomPrattParser {
 			case 'STAR':
 			case 'COLON_SLASH':
 			case 'COLON':
+			case 'MOD':
 				return BP.MULTIPLY;
 
 			case 'CARET':
@@ -1423,6 +1427,16 @@ class CustomPrattParser {
 		return this.unitTerm.binary(left, right, (factor, value) =>
 			this.applyColorWithOperator(MathAST.multiply(factor, value, style), operatorColor)
 		);
+	}
+
+	/**
+	 * `a mod b` (V193, phase 0 de David du 2026-12-06) : l'appel `mod(a, b)`, à la
+	 * priorité de × — `2 + 7 mod 3` = 2 + mod(7, 3).
+	 */
+	private parseModulo(left: MathNode): MathNode {
+		this.advance(); // consume `mod`
+		const right = this.parseExpression(BP.MULTIPLY);
+		return MathAST.func('mod', [left, right]);
 	}
 
 	/**

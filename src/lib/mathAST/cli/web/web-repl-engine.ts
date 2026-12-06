@@ -6,7 +6,7 @@
  */
 
 import { NO_CONTEXT, type CalculationContext } from '../core/calculation-context';
-import { valueRefusalOf } from '../core/value-refusal';
+import { domainRefusalIn, valueRefusalOf } from '../core/value-refusal';
 import { dependsOnMessage } from '../core/parameter-refusal';
 import { NO_NAMES, readDefinitionLine, type DefinitionLine } from '../core/definition-line';
 import type { MathNode, RelationNode } from '../../types';
@@ -1251,17 +1251,18 @@ export class WebReplEngine {
 		let substituted1 = Object.keys(bindings).length > 0 ? substitute(left, bindings) : left;
 		let substituted2 = Object.keys(bindings).length > 0 ? substitute(right, bindings) : right;
 
+		// V214 : un morceau hors du domaine refuse l'égalité comme le calcul
+		// (`0·ln(0) = 0` répondait `true`, `ln(0) = 0` `false` ; revue)
+		const expanded1 = withFunctionsExpanded(substituted1, this.evalState.functions);
+		const expanded2 = withFunctionsExpanded(substituted2, this.evalState.functions);
+		const outOfDomain = domainRefusalIn(expanded1) ?? domainRefusalIn(expanded2);
+		if (outOfDomain !== null) return refusedResult(outOfDomain);
+
 		// Le plafond de calcul, membre par membre (`boundedComparison`) :
 		// `2^{30000000}/2^{29999999} = 2` prenait 3,5 s, et
 		// `(1+1/100000)^{100000}×(1+1/100000)^{-100000} = 1` plus de 300 s
 		try {
-			const bounded = boundedComparison(
-				relation(
-					'=',
-					withFunctionsExpanded(substituted1, this.evalState.functions),
-					withFunctionsExpanded(substituted2, this.evalState.functions)
-				)
-			);
+			const bounded = boundedComparison(relation('=', expanded1, expanded2));
 			if (bounded !== null && isBoolean(bounded)) return this.createEqualityResult(bounded.value);
 			if (bounded !== null && isRelation(bounded)) {
 				substituted1 = bounded.left;
@@ -1306,8 +1307,13 @@ export class WebReplEngine {
 
 		// Comparaison algébrique par la forme d'équivalence (ADR 0006) : `normalize`
 		// seul ignore les identités lourdes (`sin²x + cos²x = 1` répondait `false`)
+		// … sur les membres où les fonctions de la session sont dépliées (V174 : `g(1/2)`
+		// restait un appel opaque, et `g(1/2) = 3/2` répondait `false`)
 		try {
-			const [form1, form2] = equivalenceForms(substituted1, substituted2);
+			const [form1, form2] = equivalenceForms(
+				withFunctionsExpanded(substituted1, this.evalState.functions),
+				withFunctionsExpanded(substituted2, this.evalState.functions)
+			);
 			const isEquivalent = normalFormsEquivalent(form1, form2);
 
 			return this.createEqualityResult(isEquivalent);
@@ -1562,6 +1568,10 @@ export class WebReplEngine {
 			// … prévu sur les fonctions de l'utilisateur DÉVELOPPÉES : `u(100000)` avec
 			// `u(n) = (1+1/n)^n` (la suite de limite e) échappait au garde-fou (revue)
 			const expanded = withFunctionsExpanded(substituted, this.evalState.functions);
+			// V214 : un morceau hors du domaine refuse tout le calcul, avant que le calcul
+			// exact ne le fasse disparaître (`0·ln(0)` → 0) ; V213 : `ln(i)` aussi
+			const outOfDomain = domainRefusalIn(expanded);
+			if (outOfDomain !== null) return refusedResult(outOfDomain);
 			const tooLongToCompute = isTooLongToCompute(expanded);
 			// … sauf un produit de puissances, calculé sur ses facteurs compensés
 			// (`10^{60000}/10^{59990}` = 10¹⁰ ; le moteur, puissance par puissance, mettait

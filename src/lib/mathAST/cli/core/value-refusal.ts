@@ -7,6 +7,12 @@
  * grille disait déjà.
  */
 
+import type { MathNode } from '../../types';
+import { isComplex, isFunction } from '../../guards';
+import { findNodes, getChildren } from '../../transforms';
+import { getVariables } from '../../eval/substitute';
+import { evaluate } from '../../eval/evaluate';
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -50,4 +56,59 @@ export function valueRefusalOf(reason: string): string | null {
 		if (match !== null) return phrase(match);
 	}
 	return null;
+}
+
+/**
+ * La phrase du premier appel hors du domaine d'une expression sans variable, ou
+ * `null` (V214) : le calcul exact simplifie avant de refuser — `0·ln(0)` → 0,
+ * `ln(0) − ln(0)` → 0, `ln(0)^0` → 1. Un morceau sans valeur refuse tout le calcul
+ * (phase 0 de David, 2026-12-06). Chaque appel est donc essayé seul, en décimal,
+ * et le refus confirmé en exact : le décimal arrondit (`2cos(π/3)` vaut
+ * 1,0000000000000002 et `arccos` refusait, revue) ; l'exact garde l'appel qu'il
+ * ne sait pas calculer (`ln(0)` → `ln(0)`) et calcule le reste (`arccos(1)` → 0).
+ *
+ * Un logarithme d'un complexe (`ln(i)`, V213) est refusé comme `ln(-2)`. Hors de
+ * lui, une expression qui contient `i` est un calcul de nombres complexes
+ * (`sqrt(-1)·i`, revue de C10c) : on ne la juge pas ici. Un appel à une fonction
+ * de l'utilisateur, inconnue à ce stade, n'a pas de raison : il passe.
+ *
+ * @example
+ * domainRefusalIn(parse('0*ln(0)'))   // 'Le logarithme n’est défini…'
+ * domainRefusalIn(parse('2*ln(3)'))   // null
+ */
+export function domainRefusalIn(node: MathNode): string | null {
+	// V213 : le logarithme d'un complexe n'est pas au programme — refusé comme `ln(-2)`
+	if (findNodes(node, isLogOfComplex).length > 0) return LOG_DOMAIN_MESSAGE;
+	if (findNodes(node, isComplex).length > 0) return null;
+	for (const call of findNodes(node, isFunction)) {
+		if (getVariables(call).size > 0) continue;
+		const result = evaluate(call, { mode: 'decimal' });
+		if (result.status !== 'unevaluable') continue;
+		const refusal = valueRefusalOf(result.reason);
+		if (refusal !== null && staysOutOfDomainExactly(call)) return refusal;
+	}
+	return null;
+}
+
+/** Le calcul exact de l'appel n'en vient pas à bout : l'appel reste, ou l'exact refuse aussi. */
+function staysOutOfDomainExactly(call: MathNode & { type: 'function' }): boolean {
+	const exact = evaluate(call, { mode: 'exact' });
+	if (exact.status !== 'value') return true;
+	return findNodes(exact.node, (node) => isFunction(node) && node.name === call.name).length > 0;
+}
+
+/** Les modules : `|3+4i|` est un réel positif, son logarithme existe. */
+const MODULUS_FUNCTIONS: ReadonlySet<string> = new Set(['abs', 'cabs']);
+
+/** `ln(…)`, `log(…)` d'un argument qui contient `i` hors d'un module. */
+function isLogOfComplex(node: MathNode): boolean {
+	return (
+		isFunction(node) && /^(ln|log)/i.test(node.name) && node.args.some(hasComplexOutsideModulus)
+	);
+}
+
+function hasComplexOutsideModulus(node: MathNode): boolean {
+	if (isComplex(node)) return true;
+	if (isFunction(node) && MODULUS_FUNCTIONS.has(node.name)) return false;
+	return getChildren(node).some(hasComplexOutsideModulus);
 }
