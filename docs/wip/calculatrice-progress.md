@@ -5,17 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3722 (K9b)._
+_Mis à jour le 2026-12-06, pendant K10a (branche `feat/calculatrice-k10`, PR pas encore ouverte)._
 
-- **État** : K9 (Résoudre) fini : K9a (#3717) et K9b, les systèmes 2 × 2 (#3722), sont mergés.
-  Revue Opus : 4 points corrigés ; le déterminant à 1e-10 près est laissé (§ « K9b — revue »).
-- **Prochaine action** : le lot suivant du découpage validé (§ « Découpage proposé ») : K10,
-  Suites (décision 18), prévu « après C5 ». Vérifier que C5 est livré avant la phase 0.
+- **État** : K10 phase 0 validée (Q-K10-4 (b), le reste selon les recos). K10a écrit et commité
+  (Suites dans Calculs, application Suites, tableau, nuage, clavier, doc) ; tests verts, vu à
+  l'écran (ordi + iPhone). Revue `code-reviewer` lancée, résultat pas encore lu.
+- **Prochaine action** : relancer la revue `code-reviewer` si son rapport est perdu
+  (`git diff origin/main...HEAD -- src`), corriger, écrire « K10a — revue », pousser, ouvrir la
+  PR, `pnpm pr:merger`. Puis K10b : seuil et somme au registre (revue Opus).
 - **En attente de David** : rien.
-- **Pièges en cours** : registre et calculatrice : « ; » sépare un système si chaque morceau a
-  un signe ; `pour x` est ignoré avec un système ; flèche haut = première équation seule. Écarts
-  V218, V223, L149–L151.
-- **Worktree / branche** : aucun (celui de K9b a été retiré).
+- **Pièges en cours** : un premier terme `u(0)` est obligatoire dans la calculatrice (pas dans
+  l'Atelier) ; une valeur ne cite pas une récurrente ; serveur de dev du worktree sur le port 5178.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k10` · `feat/calculatrice-k10`.
 
 ---
 
@@ -2410,7 +2411,15 @@ C5 est livré (#3613). **Sonde** (`pnpm math`, la conduite de l'Atelier) :
 - **Q-K10-8 Le bloc de 12 touches** : **u(n) v(n) w(n) avec √ ▢² ▢^▢ ln eˣ π < Outils** (n est la
   touche de l'application du pavé fixe, décision 27).
 
-**Comportements proposés (K10a)** :
+**Validé par David (2026-12-06)** : Q-K10-4 → **(b)** après explication (« ok pour b ») : la
+limite d'une suite explicite reste dans Calculs (`limite v` = `limite 2x + 1`, refuser ne
+servirait à rien) ; pas de limite automatique dans l'application Suites (décision 18) ; une
+récurrente : « La limite d'une suite récurrente se conjecture avec le tableau des termes. »
+« je valide les autres » → Q-K10-1 (a) K10a / K10b, Q-K10-2 (a), Q-K10-3 (a) refus, Q-K10-5 (a),
+Q-K10-6 (a), Q-K10-7 (a), Q-K10-8 le bloc proposé. Comportements ci-dessous validés (K10-E3 :
+Q-K10-3 et Q-K10-4 (b)).
+
+**Comportements (K10a)** :
 
 - **K10-N1** Lycée seulement (décision 11). Tuile « Suites ». Une suite : nom (u, v, w), mode
   formule (`u(n) = 2n + 1`) ou récurrence (`u(n+1) = 0,5u(n) + 3`, premier terme u₀ ou u₁).
@@ -2430,3 +2439,30 @@ C5 est livré (#3613). **Sonde** (`pnpm math`, la conduite de l'Atelier) :
 - **K10-E3** Q-K10-3 et Q-K10-4.
 - État dans le navigateur (Zod), dans une question : état local. **Revue** : `code-reviewer`
   Sonnet (K10a), Opus (K10b, registre). Vu à l'écran : `pnpm voir`, ordinateur et iPhone.
+
+### K10a — écriture (2026-12-06, branche `feat/calculatrice-k10`)
+
+- **Calculs** (`calculs.ts`, `names.ts`) : avec l'application Suites (`hasApp('suites', …)`,
+  lycée ou cochée dans une question), les suites se gardent dans la mémoire des noms
+  (`KINDS_KEPT`), se relisent du navigateur (`u(n+1) = … avec u(0) = 3`), s'affichent dans la
+  bande « Mémoire » ; `u(0) = 5` seul change le premier terme ; décision 32 pour une suite
+  (`sequenceChanged`, comparée écrite comme le champ : sinon « Modifier u » sans rien changer
+  demandait « Remplacer u ? ») ; Q-K10-3 (`firstTermMissing`) ; Q-K10-4 (b) (`RECURRENCE_LIMIT`) ;
+  terme non exact → approchée seule (`approximateOnly`) ; `p(n+2) = …` laissé à la conduite
+  (« ordre 1 ») ; `w_3` sans w → `undefinedSequence`. Sans Suites : « Les suites ne sont pas dans
+  cette calculatrice. » (lycée), collège inchangé.
+- **Registre** : `TabulationCell.approximateOnly` (défaut 5 de la sonde) : `m(1) ≈ 1,4142` au lieu
+  de `m(1) = ≈ 1,4142135623731 ≈ 1,4142`. Test dans `tabuler-au-registre.test.ts`.
+- **Application** (`suites.ts`, `SuitesApp.svelte`) : comme la phase 0. Début vide = le plus grand
+  des premiers rangs que le registre tabule (`v(n) = 1/n` part de 1 : `firstIndex` de la mémoire
+  disait 0). Nuage par `overlay` du grapheur, axe nommé `n` (`xName`, ajouté à `GraphSVG` /
+  `AxisLines`).
+- **Clavier** : bloc Suites et touche `n` (`keyboard.ts`).
+- Toutes les applications sont prêtes : tests « Bientôt » de la coquille et du réglage du prof
+  mis à jour.
+- **Vu à l'écran** (sonde Playwright Chromium, ordi 1440 et iPhone 15, `/nouvelle-calculatrice`) :
+  u par récurrence, v par formule, w non exacte, tableau à trois colonnes, nuage, « Modifier u »
+  → « Remplacer u ? », puis `u(5)` = 96 et `limite u` refusée dans Calculs. Aucune erreur de
+  console. Case vide + ↵ : rien (le champ ne valide pas une case vide).
+- Tests : calculatrice 555 (serveur) + 88 (composants), `tabuler-au-registre` ; typecheck 0 ;
+  cliquet tenu ; doc : `calculatrice.md` (section Suites), `grapheur.md`, `mathast/README.md`.
