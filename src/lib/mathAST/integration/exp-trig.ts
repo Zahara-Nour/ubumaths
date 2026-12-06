@@ -38,6 +38,8 @@ export interface ExpTrigPattern {
 	readonly trigArg: MathNode;
 	/** Pente b > 0 de l'argument */
 	readonly b: Rational;
+	/** Le sinus ou le cosinus tel que tapé, quand la parité l'a réécrit (cos(−2x)) */
+	readonly typedTrig?: MathNode;
 }
 
 /**
@@ -74,13 +76,15 @@ export function extractExpTrigPattern(expr: MathNode, variable: string): ExpTrig
 	let coefficient = negative ? negRational(product) : product;
 	let trigArg = trig.args[0];
 	let b = slope;
+	let typedTrig: MathNode | undefined;
 	if (slope.n < 0n && isZeroAt(trigArg, variable)) {
+		typedTrig = trig;
 		b = negRational(slope);
 		const x: MathNode = { type: 'variable', name: variable };
 		trigArg = b.n === 1n && b.d === 1n ? x : multiply(rationalToNode(b), x, 'implicit');
 		if (trigFunc === 'sin') coefficient = negRational(coefficient);
 	}
-	return { coefficient, exp, a, trigFunc, trigArg, b };
+	return { coefficient, exp, a, trigFunc, trigArg, b, ...(typedTrig && { typedTrig }) };
 }
 
 /** Facteurs d'un produit, signes moins sortis (−eˣ·sin x → −, [eˣ, sin x]) */

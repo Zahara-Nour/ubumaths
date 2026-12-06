@@ -213,6 +213,8 @@ function defaultDescription(rule: PedagogicalIntegrationRule): string {
 			return 'Formule de l’intégration par parties';
 		case 'apply-cyclic-ipp':
 			return 'Résolution algébrique (IPP cyclique)';
+		case 'apply-trig-parity':
+			return 'Parité de la fonction trigonométrique';
 		case 'decompose-rational':
 			return 'Décomposition en éléments simples';
 		case 'apply-partial-fractions':

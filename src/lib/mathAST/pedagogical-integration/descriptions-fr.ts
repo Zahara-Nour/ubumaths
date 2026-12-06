@@ -251,6 +251,24 @@ function partsFormulaSentence(bindings: IntegrationBindings): string {
 }
 
 // =============================================================================
+// Parité (V222)
+// =============================================================================
+
+/** `typed` est un sinus : sin(−u) = −sin(u) (sinon un cosinus, cos(−u) = cos(u)) */
+function isSineParity(b: IntegrationBindings): boolean {
+	return b.typed?.type === 'function' && b.typed.name === 'sin';
+}
+
+/**
+ * « La fonction cosinus est paire : cos(−2x) = cos(2x) », « La fonction sinus
+ * est impaire : sin(−2x) = −sin(2x) » (décision de David du 2026-12-06)
+ */
+function parityTitle(b: IntegrationBindings): string {
+	const head = isSineParity(b) ? 'La fonction sinus est impaire' : 'La fonction cosinus est paire';
+	return `${head} : ${math(`${bind(b, 'typed')} = ${bind(b, 'rewritten')}`)}`;
+}
+
+// =============================================================================
 // TITLES
 // =============================================================================
 
@@ -290,6 +308,7 @@ const LYCEE_TITLES: RuleFnMap<TitleFn> = {
 	'apply-parts-formula': () => `Formule de l'IPP : ${PARTS_FORMULA_PRIMITIVE}`,
 	'apply-cyclic-ipp': () =>
 		"IPP cyclique : on retrouve l'intégrale de départ, on résout l'équation",
+	'apply-trig-parity': parityTitle,
 	'decompose-rational': (b) =>
 		`Décomposition en éléments simples : on cherche A et B tels que la fraction se décompose en ${math(`\\dfrac{A}{${bind(b, 'factor1')}} + \\dfrac{B}{${bind(b, 'factor2')}}`)}`,
 	'apply-partial-fractions': (b) =>
@@ -334,6 +353,7 @@ const SUPERIEUR_TITLES: RuleFnMap<TitleFn> = {
 	'choose-u-dv': (b) => math(`u = ${bind(b, 'u')},\\ dv = ${bind(b, 'dv')}`),
 	'apply-parts-formula': () => '$\\int u\\,dv = uv - \\int v\\,du$',
 	'apply-cyclic-ipp': () => '$I\\,(1 - k) = u_0 v_0 - u_1 v_1$',
+	'apply-trig-parity': parityTitle,
 	'decompose-rational': (b) =>
 		b.p
 			? '$\\dfrac{P(x)}{Q(x)} = \\dfrac{A}{p_1x+q_1} + \\dfrac{B}{p_2x+q_2}$'
@@ -403,6 +423,10 @@ const LYCEE_EXPLANATIONS: RuleFnMap<ExplainFn> = {
 		`On pose ${math(`u(x) = ${bind(b, 'u')}`)} et ${math(`v'(x) = ${bind(b, 'dv')}`)}, donc ${math(`u'(x) = ${bind(b, 'du')}`)} et ${math(`v(x) = ${bind(b, 'v')}`)}.`,
 	'apply-parts-formula': () =>
 		`On applique la formule ${PARTS_FORMULA_PRIMITIVE}, puis on calcule l'intégrale restante.`,
+	'apply-trig-parity': (b) =>
+		isSineParity(b)
+			? 'La fonction sinus est impaire : pour tout réel $u$, $\\sin(-u) = -\\sin(u)$. On remplace dans l’intégrale, le signe $-$ apparaît devant.'
+			: 'La fonction cosinus est paire : pour tout réel $u$, $\\cos(-u) = \\cos(u)$. On remplace dans l’intégrale.',
 	'apply-cyclic-ipp': () =>
 		"Après deux IPP successives, l'intégrale de départ I réapparaît dans le second membre. On obtient une équation du type I = expression − k·I, qu'on résout pour I : I = expression / (1 − k).",
 	'decompose-rational': (b) =>
@@ -480,6 +504,7 @@ const DEFAULT_DESCRIPTIONS: Record<PedagogicalIntegrationRule, string> = {
 	'choose-u-dv': 'Choix de u et dv',
 	'apply-parts-formula': "Formule de l'intégration par parties",
 	'apply-cyclic-ipp': 'Résolution algébrique (IPP cyclique)',
+	'apply-trig-parity': 'Parité de la fonction trigonométrique',
 	'decompose-rational': 'Décomposition en éléments simples',
 	'apply-partial-fractions': 'Intégration des éléments simples',
 	'add-constant': "Constante d'intégration",
