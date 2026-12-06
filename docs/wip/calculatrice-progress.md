@@ -5,17 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K9a revue et corrigée (PR à ouvrir)._
+_Mis à jour le 2026-12-06, après #3717 (K9a)._
 
-- **État** : K9a (Résoudre : équations et inéquations) écrite, revue (Opus, aucun bloquant,
-  corrigée), vue à l'écran. § « K9a — écriture », « K9a — revue ».
-- **Prochaine action** : PR, CI, merge (`pnpm pr:merger`) ; puis K9b (systèmes 2 × 2, solveur
-  neuf au registre) ou K10 Suites, au choix de David.
-- **En attente de David** : savoir que l'Atelier répond aussi `e^x > 5` → `S = ]ln 5 ; +∞[`
-  (avant : `x > ln 5 ≈ 1,61`) ; le seuil `n > … ≈` reste pour les suites.
+- **État** : K9a mergée (#3717) : application Résoudre (équations et inéquations, lycée),
+  `résoudre` dans Calculs, « Résoudre » dans la question de la décision 32 ; au registre,
+  `ln(x) > 2` → `S = ]e² ; +∞[`, V197 clos, solutions rangées avec `dans`. § « K9a — écriture »,
+  « K9a — revue ».
+- **Prochaine action** : à choisir par David : K9b (systèmes 2 × 2, solveur neuf au registre,
+  phase 0 d'abord) ou K10 Suites.
+- **En attente de David** : le choix de la suite ; savoir que l'Atelier répond aussi `e^x > 5` →
+  `S = ]ln 5 ; +∞[` (avant : `x > ln 5 ≈ 1,61`), le seuil `n > … ≈` restant pour les suites.
 - **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, V223, L149, L150,
   L151 au registre.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
+- **Worktree / branche** : aucun (K9a retirée).
 
 ---
 
