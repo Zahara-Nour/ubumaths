@@ -1,7 +1,8 @@
 /**
  * Les commandes de lois du registre : `.binomial`, `.geometric`, `.uniform`,
  * `.exponential`, `.gaussian` (registre-reference, étape C, PR C8b ; avant :
- * `atelier/law-commands.ts` et `atelier/binomial.ts`, manche 13 et Q142).
+ * `atelier/law-commands.ts` et `atelier/binomial.ts`, manche 13 et Q142), et
+ * `.distribution`, la loi donnée par un tableau (K12b du chantier calculatrice).
  *
  * Chaque commande écrit le bloc ```loi correspondant et en construit la scène :
  * les MÊMES textes et les mêmes valeurs que dans une fiche, sans code de calcul
@@ -24,7 +25,13 @@ import {
 	type StatChartScene
 } from '../../../ubumark/utils/stat-chart-scene';
 import type { AnswerQuantity } from '../web/types';
-import { isEventProbability, lawMomentOf, lawQueriesOf, type LawCommandName } from './law-lines';
+import {
+	isEventProbability,
+	isTableHead,
+	lawMomentOf,
+	lawQueriesOf,
+	type LawCommandName
+} from './law-lines';
 
 // =============================================================================
 // Types
@@ -77,6 +84,7 @@ const UNIFORM_EXAMPLE = '.uniforme X 1 6 ou .uniforme X [0 ; 10]';
 const EXPONENTIAL_EXAMPLE = '.exponentielle T 0,5';
 const NORMAL_EXAMPLE = '.normale Y 0 1';
 const BINOMIAL_EXAMPLE = '.binomiale X 10 0,3';
+const DISTRIBUTION_EXAMPLE = '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3';
 
 /** Un nombre écrit (`10`, `0,3`, `1/3`, `30%`, `-1`) : rien à calculer */
 const WRITTEN_PARAMETER = /^[-−+]?\d+(?:[.,]\d+)?(?:\/\d+)?%?$/;
@@ -90,6 +98,9 @@ const INTERVAL = /^([A-Z])\s+\[([^\]\n\r]*)\](?:\s*(.*))?$/;
 
 /** Un intervalle mal fermé, ou des bornes séparées par « ; » sans crochets */
 const BROKEN_INTERVAL = /^[A-Z]\s+(?:[[\]]|[^\s;[\]]+\s*;)|^[A-Z]\s+\S+\s+[^\s]*[[\];]/;
+
+/** `X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3` : la variable, les valeurs, puis leurs probabilités */
+const TABLE_LAW = /^([A-Z])\s+([^:]*):(.*)$/;
 
 /** `jusqu'à 15`, apostrophe droite ou courbe */
 const UP_TO = /^jusqu['’]à(?:\s+(.*))?$/i;
@@ -400,8 +411,62 @@ function normalCommand(argument: string, valueOf: ParameterValue): LawCommandRes
 	return runLawBlock(lines, variable, null, NORMAL_EXAMPLE);
 }
 
+/** Les morceaux d'une liste écrite avec « ; » ; `null` si l'un est vide (`1 ; ; 3`) */
+function tablePieces(written: string): string[] | null {
+	const pieces = written.split(';').map((piece) => piece.trim());
+	return pieces.some((piece) => piece === '') ? null : pieces;
+}
+
+/**
+ * `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3` (K12b du chantier calculatrice, Q-K12-2 (a)) :
+ * la loi donnée par un tableau, posée au bloc ```loi (`X = …`, `P = …`) — le même
+ * calcul que dans une fiche (`statistics/random-variable.ts`) : E, V, σ, et les refus
+ * du bloc (somme ≠ 1, probabilité hors de [0 ; 1], valeur en double). Une valeur
+ * calculée (`1/6`, `1-0,3`, `a`) passe par `valueOf`, comme un paramètre de loi.
+ * La tête retenue tient sur deux lignes : `P(X ⩽ 2)` ne se calcule pas pour elle
+ * (le bloc ne le fait pas), `E(X)` si.
+ */
+function distributionCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const table = TABLE_LAW.exec(written);
+	if (!table) return lawUsageError(written, DISTRIBUTION_EXAMPLE);
+	const [, variable, writtenValues, writtenProbabilities] = table;
+	// `P = …` est la ligne des probabilités du bloc : `.loi P …` la donnerait deux fois (revue)
+	if (variable === 'P') {
+		return { ok: false, message: 'P est la ligne des probabilités : choisis une autre lettre' };
+	}
+	const values = tablePieces(writtenValues);
+	const probabilities = tablePieces(writtenProbabilities);
+	if (values === null || probabilities === null) {
+		return {
+			ok: false,
+			message: `Une case est vide : écris la loi ainsi : ${DISTRIBUTION_EXAMPLE}`
+		};
+	}
+	// Le bloc d'une fiche permet « ? » (une probabilité à trouver) : rien ne s'en calcule ici
+	if (probabilities.includes('?') || values.includes('?')) {
+		return {
+			ok: false,
+			message: 'Écris chaque valeur et chaque probabilité : « ? » ne se calcule pas'
+		};
+	}
+	const head = [
+		`${variable} = ${values.map((value) => parameter(value, valueOf)).join(' ; ')}`,
+		`P = ${probabilities.map((probability) => parameter(probability, valueOf)).join(' ; ')}`
+	];
+	const outcome = runLawBlock([...head, INDICATORS], variable, null, DISTRIBUTION_EXAMPLE);
+	if (!outcome.ok) return outcome;
+	const shown = head.map((line) => line.replace(/^[A-Z] = /, ''));
+	return {
+		...outcome,
+		text: `${variable} prend les valeurs ${shown[0]} avec les probabilités ${shown[1]}`,
+		head: head.join('\n')
+	};
+}
+
 // =============================================================================
-// La porte des cinq commandes
+// La porte des six commandes
 // =============================================================================
 
 const COMMANDS: Readonly<
@@ -411,7 +476,8 @@ const COMMANDS: Readonly<
 	geometric: geometricCommand,
 	uniform: uniformCommand,
 	exponential: exponentialCommand,
-	gaussian: normalCommand
+	gaussian: normalCommand,
+	distribution: distributionCommand
 };
 
 /**
@@ -502,6 +568,13 @@ export function lawEvent(
 	}
 	const head = lawOf(variable);
 	if (head === undefined) return { ok: false, message: noLawMessage(variable) };
+	// Le bloc ne calcule `probabilités:` que pour les lois nommées (K12b)
+	if (isTableHead(head)) {
+		return {
+			ok: false,
+			message: `La loi de ${variable} est donnée par un tableau : additionne les probabilités des valeurs voulues`
+		};
+	}
 	// `P(2X ⩽ 3)`, `P(X² ⩽ 4)` : hors des formes que lisent les lois (revue)
 	if (!eventShapes(variable).some((shape) => shape.test(event))) {
 		const v = variable;
@@ -528,7 +601,7 @@ export function lawEvent(
 
 /** Le refus d'une question sur une variable sans loi retenue */
 function noLawMessage(variable: string): string {
-	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale), par exemple .normale ${variable} 0 1`;
+	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .loi), par exemple .normale ${variable} 0 1`;
 }
 
 /** L'indicateur du bloc ```loi de chaque grandeur tapée seule */
@@ -662,9 +735,9 @@ function probabilityOf(id: string, line: string): AnswerQuantity | null {
  * lignes), l'intervalle de fluctuation (`intervalLow`, `intervalHigh`,
  * `intervalProbability`) et le seuil (`threshold`, `thresholdProbability`).
  *
- * `values` (lois binomiale et géométrique, K12a de la calculatrice) : la valeur
- * sans arrondi de chaque ligne (`LawScene.indicatorValues`) ; `value` et
- * `fraction` la prennent. ⚠️ Sans elle (lois uniforme, exponentielle, normale),
+ * `values` (lois binomiale et géométrique, K12a de la calculatrice ; loi d'un
+ * tableau, K12b) : la valeur sans arrondi de chaque ligne
+ * (`LawScene.indicatorValues`) ; `value` et `fraction` la prennent. ⚠️ Sans elle (lois uniforme, exponentielle, normale),
  * `value` est la valeur MONTRÉE : arrondie comme le dessin quand `exact` est faux.
  */
 export function lawQuantities(

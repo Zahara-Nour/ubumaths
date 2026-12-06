@@ -3339,7 +3339,10 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
     écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,
-    `.uniforme`, `.exponentielle`, `.normale` sont calculées par le REGISTRE
+    `.uniforme`, `.exponentielle`, `.normale` — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
+    donnée par un tableau (nom moteur `distribution`, K12b de la calculatrice, 2026-12-06 :
+    E, V, σ ; sa tête retenue tient sur deux lignes, `X = …` et `P = …`, et `P(X ⩽ a)` est
+    refusé pour elle, le bloc ne le calculant pas) — sont calculées par le REGISTRE
     (`lawCommand`, `mathAST/cli/core/law-commands.ts`), qui écrit le bloc ```loi et en construit
     la scène. Sa réponse porte la phrase et les lignes du dessin en texte (`output`), la scène
     (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
@@ -3941,7 +3944,7 @@ mots-clés (2026-10-08) · virgule décimale, `.aide` élève, lois retenues (20
 partage par URL et mode éphémère, persistance locale, suppression en cascade, export et rejeu,
 résolution / dérivation / simplification / factorisation / variations par étapes, statistiques
 (`.stats`, `.ajustement`, listes qualitatives, `.croiser`, `.filtrer`, `.comparer`, `.simuler`),
-lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`).
+lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi`).
 
 **Livré aussi, en production** (vérifié le 2026-10-24 sur la branche `production`) :
 

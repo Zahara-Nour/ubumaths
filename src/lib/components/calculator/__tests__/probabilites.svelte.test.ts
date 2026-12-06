@@ -80,4 +80,52 @@ describe('Probabilités', () => {
 		await userEvent.click(button(container, /^Copier la probabilité/));
 		expect(oncopy).toHaveBeenCalledWith('0{,}8497317');
 	});
+
+	it('K12b — Tableau : la grille, puis Calculer donne E, V, σ, copiables', async () => {
+		const oncopy = vi.fn();
+		const rows = [
+			{ value: '1', count: '0{,}2' },
+			{ value: '2', count: '0{,}5' },
+			{ value: '3', count: '0{,}3' }
+		];
+		const { container } = await mount({ law: 'tableau', rows }, oncopy);
+		expect(container.querySelector('[aria-label="Loi de X"]')).not.toBeNull();
+		expect(container.querySelector('[aria-label^="Probabilité, ligne 2 : "]')).not.toBeNull();
+		// Ni case n ni case p
+		expect(() => button(container, /^p :/)).toThrow();
+		await userEvent.click(button(container, /^Calculer$/));
+		expect(container.textContent).toContain(
+			'X prend les valeurs 1 ; 2 ; 3 avec les probabilités 0,2 ; 0,5 ; 0,3'
+		);
+		expect(container.textContent).toContain('E(X) = 21/10 = 2,1');
+		expect(container.textContent).toContain('σ(X) = 7/10 = 0,7');
+		await userEvent.click(button(container, /^Copier E\(X\)/));
+		expect(oncopy).toHaveBeenCalledWith('2{,}1');
+	});
+
+	it('K12b — Tableau : somme ≠ 1 dite ; une case vide marquée et choisie', async () => {
+		const { container } = await mount({
+			law: 'tableau',
+			rows: [
+				{ value: '1', count: '0{,}2' },
+				{ value: '2', count: '0{,}9' }
+			]
+		});
+		await userEvent.click(button(container, /^Calculer$/));
+		expect(container.textContent).toContain('La somme des probabilités fait 11/10, pas 1.');
+
+		const empty = await mount({ law: 'tableau', rows: [{ value: '1', count: '' }] });
+		await userEvent.click(button(empty.container, /^Calculer$/));
+		const marked = empty.container.querySelector(
+			'[aria-label="Probabilité, ligne 1, vide, à corriger"]'
+		);
+		expect(marked?.getAttribute('aria-current')).toBe('true');
+	});
+
+	it('K12b — passer de Binomiale à Tableau', async () => {
+		const { container, onsettings } = await mount({ n: '10', p: '0{,}3' });
+		await userEvent.click(button(container, /^Tableau$/));
+		expect(onsettings).toHaveBeenCalledWith(expect.objectContaining({ law: 'tableau' }));
+		expect(container.textContent).toContain('Écris chaque valeur et sa probabilité');
+	});
 });

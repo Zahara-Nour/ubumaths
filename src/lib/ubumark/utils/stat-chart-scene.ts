@@ -423,7 +423,8 @@ export interface LawScene extends SceneCommon {
 	/** Loi à densité, `diagramme: oui` : la courbe et l'aire hachurée (PR b) */
 	densityChart?: DensityScene;
 	/**
-	 * Lois binomiale et géométrique (chantier calculatrice, K12a) : pour chaque
+	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
+	 * un tableau (K12b) : pour chaque
 	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
 	 * fraction exacte (`3/125`) quand elle est rationnelle, et toujours son flottant ;
 	 * `null` : rien à rendre (ligne d'explication, seuil introuvable).
@@ -2826,6 +2827,7 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const spoken = CROSS_TABLE_SPOKEN[locale];
 
 	let indicators: string[] = [];
+	let indicatorValues: IndicatorValue[] | undefined;
 	if (law.indicators.length > 0) {
 		// Le parseur a refusé les indicateurs avec une probabilité « ? »
 		const values = law.values.map((v) => Fraction.parse(v) ?? Fraction.ZERO);
@@ -2835,6 +2837,8 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 			throw new Error(`Loi invalide : ${outcome?.ok === false ? outcome.message : 'vide'}`);
 		}
 		indicators = formatLawIndicators(law.variable, outcome.value, locale, law.indicators);
+		// Les mêmes valeurs, sans arrondi (`.loi` de la calculatrice, K12b)
+		indicatorValues = momentValues(law, outcome.value);
 	}
 
 	const title = locale === 'en' ? `Distribution of ${law.variable}` : `Loi de ${law.variable}`;
@@ -2845,6 +2849,7 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 		description: title,
 		pixelSize: { width: 0, height: 0 },
 		indicators,
+		...(indicatorValues !== undefined && { indicatorValues }),
 		variable: law.variable,
 		values: law.values.map((v) => asWritten(v, locale)),
 		probabilities: law.probabilities.map((p, i) =>

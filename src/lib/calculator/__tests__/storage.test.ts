@@ -314,3 +314,37 @@ describe('K12a — les cases de Probabilités rouvrent avec la page', () => {
 		}
 	});
 });
+
+describe('K12b — la grille de la loi d’un tableau rouvre avec la page', () => {
+	const settings = {
+		law: 'tableau' as const,
+		rows: [
+			{ value: '1', count: '\\frac{1}{4}' },
+			{ value: '2', count: '0{,}75' }
+		],
+		n: '',
+		p: '',
+		question: '',
+		threshold: ''
+	};
+
+	it('gardée puis relue telle que tapée', () => {
+		const storage = new MemoryStorage();
+		saveState(setProbabilites({ ...emptyState(), preset: 'lycee' }, 'lycee', settings), storage);
+		expect(loadState(storage).calculators.lycee.probabilites).toEqual(settings);
+	});
+
+	it('une grille forgée ou de plus de 12 lignes tombe ; la loi et les cases restent', () => {
+		const many = Array.from({ length: 13 }, () => ({ value: '1', count: '1' }));
+		for (const rows of [[{ value: '\\href{x}{y}', count: '1' }], many]) {
+			const storage = new MemoryStorage();
+			const stored = JSON.parse(
+				JSON.stringify(setProbabilites({ ...emptyState(), preset: 'lycee' }, 'lycee', settings))
+			);
+			stored.calculators.lycee.probabilites.rows = rows;
+			storage.setItem(CALCULATOR_STORAGE_KEY, JSON.stringify(stored));
+			const { rows: _rows, ...rest } = settings;
+			expect(loadState(storage).calculators.lycee.probabilites).toEqual(rest);
+		}
+	});
+});
