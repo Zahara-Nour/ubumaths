@@ -191,6 +191,65 @@ indépendantes** — la phrase le dit toujours.
   l'axe vertical, rejoint la courbe, puis descend sur a.
 - Loi discrète : la flèche sur le bâton de k, l'escalier montrant le saut qui franchit 0,95.
 
+### f. L1f-b : le curseur et le bouton (phase 0 du 2026-12-06, après #3732)
+
+Relevé dans le code : les deux dessins de L1f-a sont des images figées (`StatChart.svelte`, rien
+ne bouge) ; dans l'Atelier, une loi n'a pas de carte ni de menu : elle s'affiche **sous sa ligne de
+calcul** (`CalculView.svelte`), avec les boutons de la ligne (Garder, Copier, Comment…). Le « menu
+de la carte » du § b devient donc un **bouton de la ligne**. `.uniforme` et `.exponentielle`
+montrent déjà F ; les autres lois, jamais dans l'Atelier.
+
+**Le curseur**
+
+- **Nominal, loi à densité** : `.normale Y 0 1`, F affichée. Sous les deux dessins, une réglette
+  (curseur) ; on peut aussi glisser le doigt ou la souris directement sur l'un des deux dessins.
+  À la position x = 1,2 :
+  - à gauche, l'aire de −∞ à 1,2 est coloriée, un trait vertical en 1,2 ;
+  - à droite, le point (1,2 ; F(1,2)) sur la courbe, avec des pointillés vers les deux axes ;
+  - écrit sous les dessins : « F(1,2) = P(Y ⩽ 1,2) ≈ 0,885 », écrit comme si on avait tapé
+    `P(Y ⩽ 1,2)` (même arrondi, même « ≈ 1 » loin du centre).
+- **Départ** : le curseur part de la médiane (F = 0,5 : N(0 ; 1) → 0 ; E(0,5) → ln(2)/0,5 ≈ 1,386).
+- **Pas** : un nombre rond, environ 1/100 de la largeur du dessin (0,01 ; 0,1 ; 1…), aimanté aux
+  entiers quand on passe près (comme les poignées du § a).
+- **Loi discrète** : B(10 ; 0,5). Le curseur saute d'entier en entier ; les bâtons jusqu'à k en
+  couleur, les autres en gris ; à droite, le palier de l'escalier en k marqué ; « F(4) = P(X ⩽ 4)
+  ≈ 0,377 ».
+- **Ce qui était déjà dessiné** (aire d’un événement, lecture d’un quantile) quand le curseur
+  bouge : **question Q-F-3**.
+- **Clavier et lecteur d'écran** : la réglette se prend au Tab, flèches gauche / droite d'un pas,
+  Début / Fin aux bords ; elle annonce « x = 1,2, F(1,2) ≈ 0,885 ».
+- **Limite** : le curseur s'arrête aux bords du dessin ; une géométrique (bâtons coupés à 10)
+  s'arrête au dernier bâton dessiné.
+- **Limite** : χ²(1) (courbe coupée en haut du cadre) : rien de spécial, l'aire suit la courbe coupée.
+- **Limite** : le PDF garde les deux dessins sans curseur (déjà le cas depuis L1f-a).
+- **Erreur** : aucune ; le curseur n'existe que si F est dessinée.
+
+**Le bouton de l'Atelier**
+
+- **Nominal** : sous une ligne qui pose une loi qui se dessine (`.normale Y 0 1`, `.binomiale X 10
+0,5`, `.poisson`, `.student`, `.khideux`, `.géométrique`), un bouton **« Répartition »**
+  (enfoncé / relâché, comme « Résumé / Détaillé ») : enfoncé, F apparaît à côté de la loi, avec le
+  curseur ; relâché, la loi seule.
+- `.uniforme` et `.exponentielle` : le bouton existe aussi, **enfoncé au départ** (rien ne change
+  pour elles).
+- **Limite** : pas de bouton quand F ne se dessine pas : B(100 ; 0,3) (ni bâtons ni escalier), loi
+  donnée par un tableau, somme `S = X + Y` posée par tableau.
+- **Limite** : le choix reste quand on retape la ligne ou qu'on revient sur la page ? → **Q-F-4**.
+
+**Questions à David (L1f-b)**
+
+- **Q-F-1** : où le curseur apparaît : (a) partout à l'écran (Atelier, fiche, cours), **sauf dans
+  une question d'exercice** où il donnerait la réponse (« calcule P(X ⩽ 4) ») (recommandé) ;
+  (b) partout à l'écran ; (c) dans l'Atelier seulement.
+- **Q-F-2** : deux lois superposées (une approximation, § d) avec F : (a) pas de curseur pour
+  l'instant, les dessins restent (recommandé : deux F superposées est un autre dessin) ; (b) le
+  curseur lit les deux lois et écrit les deux valeurs.
+- **Q-F-3** : ce qui était déjà dessiné (aire d'un événement, lecture d'un quantile) quand on
+  bouge le curseur : (a) caché tant que le curseur a bougé, un bouton « Revenir » le remet
+  (recommandé) ; (b) les deux à la fois, l'aire du curseur par-dessus.
+- **Q-F-4** : le bouton « Répartition » de l'Atelier : (a) retenu pour la ligne, même après avoir
+  quitté la page (recommandé) ; (b) oublié en quittant la page.
+
 ## Ce qui n'est pas dans le lot 1
 
 Tests, intervalles de confiance (lot 2) ; graphiques de données, nuage aux points qu'on déplace
