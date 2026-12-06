@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V244 · L151 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V245 · L151 · M60 · C44 · D46 · T38 · E101
 
 ## Écarts
 
@@ -491,3 +491,4 @@ Derniers numéros : V244 · L151 · M60 · C44 · D46 · T38 · E101
 - V242 · bug visible · calculatrice (Suites) · pas de bulle au survol d'un point du nuage des termes (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire
 - V243 · bug visible · calculatrice (Fonctions) · après « Remplacer f », le losange de lecture reste sur l'axe à x = −6 au lieu de suivre la nouvelle courbe (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire
 - V244 · bug visible · calculatrice (Calculs) · au lycée en mode DEG, « arccos(0,5) » répond « 60 » sans le signe ° (de même arcsin, arctan) ; décision de David : ajouter « ° » au lycée en mode DEG, rien au collège où tout est en degrés (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire
+- V245 · bug visible · calculatrice (Calculs) · « 0^0 » tapé dans Calculs répond « 1 » ; décision de David : refuser dans le calcul tapé par l'élève (« 0⁰ n'est pas défini. »), garder 1 dans les calculs internes (loi binomiale avec p = 0…) (vu aux essais poussés dans Chrome par le lien du tailnet, 2026-12-06) · preuve : à la main · à faire
