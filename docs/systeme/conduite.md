@@ -59,9 +59,14 @@ montrée par la carte d'une mesure).
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. `S = X + Y`,
   X et Y des variables aléatoires retenues (PR L1e), est lu par `lawSumLine` avant la lecture des
   définitions : la loi de S retenue comme celle d'une commande de loi ; `S = X − Y`, `2X + 1`,
-  `C = B + X` (B une valeur : « B est déjà une valeur, pas une variable aléatoire ») refusés, de
-  même `A = P(X ⩽ 3)`, `M = E(X)` (« ne se range pas encore dans une lettre ; tape P(X ⩽ 3) seul ») ;
-  une ligne sans variable aléatoire reste une définition ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
+  `C = B + X` (B une valeur : « B est déjà une valeur, pas une variable aléatoire ») refusés ;
+  une ligne sans variable aléatoire reste une définition. Avant elle, `lawValueLine` (2026-12-06,
+  après #3724) range une question sur une loi retenue : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)`,
+  `B = 1 − P(X ⩽ 2)` — chaque question calculée comme tapée seule (session `quiet`,
+  `fullPrecision`), remplacée par sa valeur sans arrondi (la `fraction` de la grandeur, sinon le
+  flottant entier, `storedFloat` pour « 10⁻³⁰⁵ »), puis la ligne réécrite relue comme une
+  définition ; la note dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841, rangée sans arrondi »). Une
+  fonction `P`, `E` ou `V` de l'élève reste la sienne ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 

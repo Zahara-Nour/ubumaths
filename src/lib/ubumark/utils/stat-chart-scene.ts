@@ -2611,6 +2611,10 @@ function buildUniformScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	const one = uniformProbability(uniform.a, uniform.b, uniform.a, uniform.a);
 	const exact = tableHidden ? [] : law.values.map(() => one);
 	const values = law.values.map((v) => asWritten(v, locale));
+	const moments = uniformMoments(uniform.a, uniform.b);
+	const answers = uniform.queries.map((query) =>
+		conditional((contains) => uniformCount(uniform.a, uniform.b, contains), query)
+	);
 	return {
 		kind: 'loi',
 		title: spec.title,
@@ -2618,16 +2622,13 @@ function buildUniformScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		description: title,
 		pixelSize: { width: 0, height: 0 },
 		indicators: [
-			...namedMomentLines(law, uniformMoments(uniform.a, uniform.b), false, locale),
-			...uniform.queries.map((query) =>
-				queryLine(
-					query.display,
-					conditional((contains) => uniformCount(uniform.a, uniform.b, contains), query),
-					uniform.places,
-					locale
-				)
+			...namedMomentLines(law, moments, false, locale),
+			...uniform.queries.map((query, i) =>
+				queryLine(query.display, answers[i], uniform.places, locale)
 			)
 		],
+		// Sans arrondi : l'Atelier range `A = P(X ⩽ 2)` (1/3, pas 0,333)
+		indicatorValues: [...momentValues(law, moments), ...answers.map(fractionValue)],
 		variable: law.variable,
 		values,
 		probabilities: namedCells(law, exact, uniform.places, locale),
@@ -2773,6 +2774,28 @@ function exponentialLine(
 	if (!startsAtZero) parts.push(term(query.low!, low));
 	if (high !== null) parts.push(term(query.high!, high));
 	return `${display} = ${join(parts, startsAtZero)} ${approxText(value, places, locale)}`;
+}
+
+/**
+ * La valeur sans arrondi d'une ligne de `exponentialLine` (mêmes cas, même ordre) :
+ * point, conditionnelle sans mémoire, contraire `P(|T − 2| > 1)`, encadrement.
+ */
+function exponentialValue(query: DensityQuery, lambda: Fraction): number {
+	if (query.point) return 0;
+	const read = (text: string | null) => (text === null ? null : Fraction.parse(text));
+	const rate = lambda.toNumber();
+	if (query.given !== null) {
+		const a = Math.max(read(query.low)?.toNumber() ?? 0, 0);
+		const b = Math.max(read(query.given)?.toNumber() ?? 0, 0);
+		if (b === 0) return exponentialValue({ ...query, given: null }, lambda);
+		return a <= b ? 1 : Math.exp(-rate * (a - b));
+	}
+	const inside = exponentialProbability(
+		rate,
+		read(query.low)?.toNumber() ?? null,
+		read(query.high)?.toNumber() ?? null
+	);
+	return query.complement === true ? 1 - inside : inside;
 }
 
 /** F d'une loi uniforme : « (x − 2)/3 », « x/10 » */
@@ -3242,6 +3265,8 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	let decimal: boolean;
 	let cdf: string;
 	let lines: string[];
+	// La valeur sans arrondi de chaque ligne (l'Atelier la range : `A = P(X ⩽ 1)`)
+	let values: IndicatorValue[];
 	if (density.law.family === 'uniform') {
 		const { a: aText, b: bText } = density.law;
 		const a = Fraction.parse(aText) ?? Fraction.ZERO;
@@ -3256,9 +3281,13 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		decimal = /[.,]/.test(aText + bText);
 		cdf = text.cdfUniform(uniformCdf(a, b, locale), interval);
 		const read = (value: string | null) => (value === null ? null : Fraction.parse(value));
+		const exactValues: Fraction[] = [];
 		lines = density.queries.map((query) => {
 			const display = shownEvent(query.display, locale);
-			if (query.point) return `${display} = 0 (${text.pointZero(law.variable)})`;
+			if (query.point) {
+				exactValues.push(Fraction.ZERO);
+				return `${display} = 0 (${text.pointZero(law.variable)})`;
+			}
 			const inside = uniformDensityProbability(a, b, read(query.low), read(query.high));
 			const event = query.complement === true ? Fraction.ONE.sub(inside) : inside;
 			const value =
@@ -3269,8 +3298,10 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 								uniformDensityProbability(a, b, read(query.given), null)
 							)
 						);
+			exactValues.push(value);
 			return `${display} ${exactProbabilityText(value, density.places, locale)}`;
 		});
+		values = exactValues.map(exactValue);
 	} else if (density.law.family === 'normal') {
 		const { mu: muText, variance: varianceText } = density.law;
 		const mu = Fraction.parse(muText) ?? Fraction.ZERO;
@@ -3282,9 +3313,11 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		cdf = '';
 		// Par les queues : « ≈ 6,2 × 10⁻¹⁶ », « ≈ 1 (l’événement contraire…) » (L1b, Q-L1-4)
 		const tailLaw = densityTailLaw(density.law)!;
-		lines = density.queries.map(
-			(query) => tailLawLine(tailLaw, query, law.variable, density.places, locale).line
+		const answers = density.queries.map((query) =>
+			tailLawLine(tailLaw, query, law.variable, density.places, locale)
 		);
+		lines = answers.map((answer) => answer.line);
+		values = answers.map((answer) => answer.value);
 	} else if (density.law.family === 'student' || density.law.family === 'chi-squared') {
 		return buildPostBacDensityScene(spec, law, density.law, locale);
 	} else {
@@ -3306,12 +3339,18 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 			}
 			return exponentialLine(query, lambdaText, law.variable, density.places, locale);
 		});
+		values = density.queries.map((query) => ({ float: exponentialValue(query, lambda) }));
 	}
 	const title = text.title(law.variable, name);
 	const indicators = [
 		...namedMomentLines(law, moments, decimal, locale),
 		...(density.cdf ? [cdf] : []),
 		...lines
+	];
+	const indicatorValues = [
+		...momentValues(law, moments),
+		...(density.cdf ? [null] : []),
+		...values
 	];
 	return {
 		kind: 'loi',
@@ -3320,6 +3359,7 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		description: title,
 		pixelSize: { width: 0, height: 0 },
 		indicators,
+		indicatorValues,
 		// De vrais exposants à l'écran et dans le PDF (fiche compilée : « e^(−1) » en clair)
 		...(indicators.some((line) => line.includes('e^(')) && {
 			indicatorParts: indicators.map((line) => exponentParts(line, locale))
