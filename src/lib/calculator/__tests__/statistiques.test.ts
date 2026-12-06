@@ -166,6 +166,23 @@ describe('K11a-E1 — une case qui ne va pas est marquée', () => {
 		});
 	});
 
+	it('une case trop imbriquée (profondeur > 100) : marquée, sans SecurityError (L150)', () => {
+		// 151 caractères : sous la limite d'une case (200), profondeur 151
+		const deep = '-'.repeat(150) + '1';
+		expect(runStatistics(list('12', deep), { engine, preset: 'lycee' })).toEqual({
+			kind: 'refusal',
+			row: 1,
+			column: 'value',
+			message: 'Écris un nombre.'
+		});
+		expect(runStatistics(table(['12', '1'], ['3', deep]), { engine, preset: 'lycee' })).toEqual({
+			kind: 'refusal',
+			row: 1,
+			column: 'count',
+			message: 'Écris un nombre.'
+		});
+	});
+
 	it('une case non numérique passe par le refus marqué', () => {
 		expect(runStatistics(list('12', 'x'), { engine, preset: 'lycee' })).toEqual({
 			kind: 'refusal',

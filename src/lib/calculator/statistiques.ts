@@ -18,6 +18,7 @@
 
 import { calcTextOf, type CommandWord } from '#lib/atelier/natural-input.ts';
 import type { AnswerQuantity } from '#lib/mathAST/cli/web/types.ts';
+import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import type { StatChartNode } from '#lib/ubumark/types/stat-chart.ts';
 import { contextOf, readValue, type CalculsEngine } from './calculs';
@@ -191,6 +192,20 @@ function cellText(latex: string, words: readonly CommandWord[]): string | null {
 	return NUMBER_TEXT.test(text.replace(ALLOWED_WORDS, '')) ? text : null;
 }
 
+/** La case se lit-elle comme une valeur ? Trop imbriquée (`SecurityError`) : non (L150). */
+function readsAsValue(
+	text: string,
+	engine: CalculsEngine,
+	memory: ReturnType<typeof createNameMemory>
+): boolean {
+	try {
+		return readValue(text, engine, memory, 'rad').kind === 'value';
+	} catch (cause) {
+		if (cause instanceof SecurityError) return false;
+		throw cause;
+	}
+}
+
 /**
  * Le registre a refusé la ligne : la première case qui ne se calcule pas seule
  * (`+3`, `3-`), à marquer ; `null` : le refus porte sur la série (effectifs).
@@ -205,9 +220,7 @@ function unreadableCell(
 		for (const column of ['value', 'count'] as const) {
 			if (isBlank(row[column])) continue;
 			const text = cellText(row[column], engine.allWords);
-			if (text !== null && readValue(text, engine, memory, 'rad').kind !== 'value') {
-				return { row: index, column };
-			}
+			if (text !== null && !readsAsValue(text, engine, memory)) return { row: index, column };
 		}
 	}
 	return null;
@@ -330,6 +343,20 @@ function boxOf(quantities: readonly AnswerQuantity[]): StatChartNode | null {
 	return node.spec === null ? null : node;
 }
 
+/** La ligne `.stats` posée au registre ; `null` : une case trop imbriquée (`SecurityError`, L150). */
+function executeStats(
+	line: string,
+	context: ReturnType<typeof contextOf>,
+	engine: CalculsEngine
+): ReturnType<CalculsEngine['registry']['executeTyped']> | null {
+	try {
+		return engine.registry.executeTyped(line, context);
+	} catch (cause) {
+		if (cause instanceof SecurityError) return null;
+		throw cause;
+	}
+}
+
 /** Le Résumé de la grille (K11a-N2 à N4), ou la case qui ne va pas / le refus du registre. */
 export function runStatistics(rows: readonly StatRow[], settings: StatsSettings): StatsOutcome {
 	const { engine, preset } = settings;
@@ -340,13 +367,13 @@ export function runStatistics(rows: readonly StatRow[], settings: StatsSettings)
 	}
 	// Aucun nom dans une case (lettres refusées) : le contexte d'une mémoire vide
 	const context = contextOf(createNameMemory(), 'rad');
-	const result = engine.registry.executeTyped(built.line, context);
-	if (!result.success) {
+	const result = executeStats(built.line, context, engine);
+	if (result === null || !result.success) {
 		const cell = unreadableCell(rows, engine);
 		if (cell !== null) return { kind: 'refusal', ...cell, message: NOT_A_NUMBER };
 		return {
 			kind: 'refusal',
-			message: result.error?.message || result.output || 'Ces données ne se lisent pas.'
+			message: result?.error?.message || result?.output || 'Ces données ne se lisent pas.'
 		};
 	}
 	const quantities = result.quantities ?? [];
