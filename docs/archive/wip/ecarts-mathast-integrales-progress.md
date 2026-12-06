@@ -7,10 +7,10 @@ date: 2026-12-05
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, à l'ouverture de la PR._
+_Mis à jour le 2026-12-06, après #3700 : lot clos, journal archivé._
 
 - **État** : code fait (V17, message de V205, V206, V210) ; V64, V98-V101 clos sans code (décision de David). Revue `code-reviewer` (Opus) : rien de bloquant ; point « à corriger » traité (un saut avant un pôle masquait le « diverge » : balayage repris après chaque saut) ; 3 points mineurs inscrits au registre (V219, V220, V221, sur `main`). Suites intégration + pedagogical-integration + atelier + écarts : 11 349 verts.
-- **Prochaine action** : CI de la PR, merge ; puis clore le lot (`ecarts-lots.md` « fait (#PR) », journal archivé), sur `main`.
+- **Prochaine action** : aucune, lot clos (#3700 mergée). Suites au registre : V219, V220, V221.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales` · `fix/ecarts-mathast-integrales`.
