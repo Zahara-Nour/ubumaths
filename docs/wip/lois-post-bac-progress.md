@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1e en cours (avant la PR)._
+_Mis à jour le 2026-12-06, L1e prête, PR en cours d'ouverture._
 
-- **État** : L1e codée et commitée (5963ec9699) : 53 tests verts, suites voisines vertes (434 fichiers), `check:incremental` et cliquet OK. Revue Opus faite : 1 point à corriger + 3 messages (§ PR L1e).
-- **Prochaine action** : corriger le point 1 de la revue (test rouge d'abord), reprendre les messages 2 à 4, lancer `test:verifs` sur le seul fichier (`VERIFS_PORT=<port> pnpm test:verifs e2e/verifs/lois-post-bac.spec.ts --project=ordi-chrome` : le filtre `lois-post-bac` seul a lancé toute la suite, coupée à 590 s sans atteindre le test « somme S = X + Y ») et regarder les captures, doc système (`statistiques.md`, `ubumark.md`, `atelier.md`), puis PR et merge. **Branche pas encore poussée** : le pre-push refuse tant que 5 docs ne sont pas à jour (`atelier-syntaxe.md`, `conduite.md`, `mathast/README.md`, `statistiques.md`, `ubumark.md` ; `pnpm docs:check-a-jour --depuis origin/main`).
-- **En attente de David** : rien. À lui signaler : choix faits en codant (§ PR L1e), somme de trois variables refusée pour l'instant.
-- **Pièges en cours** : `Fraction.parse` plafonne à 15 chiffres → loi calculée lue par `Fraction.parseComputed` ; serveur de dev arrêté (le relancer sur 5176+ par `env -u PUBLIC_SUPABASE_URL … pnpm dev`) ; mêmes pièges qu'avant (mpmath, `n` réservé, `VERIFS_PORT`).
+- **État** : L1e codée, revue Opus reprise (points 1, 2, 4 corrigés ; 3 laissé, cohérent avec une commande de loi), `test:verifs` du fichier vert (5/5, captures regardées), doc système à jour, `origin/main` fusionnée.
+- **Prochaine action** : PR L1e → CI verte → `pnpm pr:merger`, puis « Reprendre ici » après merge et L1f.
+- **En attente de David** : rien. À lui signaler : choix faits en codant (§ PR L1e), somme de trois variables refusée, `A = P(X ⩽ 3)` refusé (« tape P(X ⩽ 3) seul ») au lieu de retenir un calcul non fait.
+- **Pièges en cours** : `Fraction.parse` plafonne à 15 chiffres → loi calculée lue par `Fraction.parseComputed` ; `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`), le filtre seul lance toute la suite ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; mpmath, `n` réservé, `VERIFS_PORT`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1e` · `feat/lois-post-bac-l1e`.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -231,7 +231,11 @@ Worktree `ubumaths-wt-lois-post-bac-l1e`, branche `feat/lois-post-bac-l1e`.
 - Revue a posteriori de #3720 (Sonnet) : rien à corriger ; branche inatteignable « trop de valeurs »
   sans nombre → plus de mention (corrigé ici). Test L1d-bis de `e2e/verifs` qui cherchait
   `rect.stat-baton` (classe inexistante, test vide) → `rect.stat-barre`.
-- **Revue Opus (2026-12-06), à faire avant la PR** :
+- **Revue Opus (2026-12-06)**, reprise le jour même (e5926d9abc) — 1 : `small` limité aux sommes
+  calculées ; 2 : `A = P(X ⩽ 3)`, `M = E(X)` refusés (« tape P(X ⩽ 3) seul » : sans ce refus, A
+  retenait « P(X<=3) » non calculé, comme avant L1e), `C = B + X` dit « B est déjà une valeur, pas
+  une variable aléatoire » ; 3 : laissé (une commande de loi remplace aussi sans rien dire) ; 4 :
+  message propre à la somme. Détail de la revue :
   1. **À corriger** : `tableQueryLines` arrondit aussi les lois d'AUTEUR de dénominateur > 10 000
      (`P = 0,00001 ; 0,99999` : « ≈ 1,0 × 10⁻⁵ » au lieu de « = 1/100000 ») → limiter `small` aux
      sommes calculées, test rouge d'abord.
