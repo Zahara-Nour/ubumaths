@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, cadrage complet D1 à D8 (aucune PR)._
+_Mis à jour le 2026-12-06, phase 0 du lot 1 écrite (aucune PR)._
 
-- **État** : cadrage, graphiques (D6) et ressources (D8) tranchés par David, aucun code.
-- **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; précision loin du centre ; approximations annoncées ; loi d'une somme ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes. Valeurs de référence : SciPy à installer à part sur le Mac, hors du projet.
+- **État** : cadrage D1 à D8 tranché ; phase 0 du lot 1 écrite dans [lois-post-bac-phase0-lot1.md](lois-post-bac-phase0-lot1.md), aucun code.
+- **Prochaine action** : relire les réponses de David aux questions Q-L1-1 à Q-L1-7, les consigner dans la phase 0, puis découper le lot 1 en PR (worktree `ubumaths-wt-lois-post-bac`).
+- **En attente de David** : validation de la phase 0 du lot 1 et réponses Q-L1-1 à Q-L1-7.
+- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Les points d'un nuage ne se glissent pas aujourd'hui (seuls ceux de géométrie, `atelier/point-drag.ts`) : outil neuf du lot 3. Un paramètre de loi est lu une fois (pas de recalcul au curseur). Chantier voisin : calculatrice K12b (`.loi`, application Probabilités). Valeurs de référence : SciPy à installer à part sur le Mac, hors du projet.
 - **Worktree / branche** : aucun pour l'instant.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -52,3 +52,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 ## Historique
 
 - 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; revue des ressources hors graphiques, 37 fiches, tranchée (D8) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
+- 2026-12-06 : phase 0 du lot 1 écrite (lois de Poisson, Student, khi-deux, quantiles, précision, approximations, somme, représentations D6) ; questions Q-L1-1 à Q-L1-7 posées à David.
