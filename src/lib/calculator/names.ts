@@ -4,16 +4,18 @@
  *
  * La calculatrice a SA mémoire des objets (ADR 0048) : la classe commune
  * `ObjectMemory`, rangée par la conduite de l'Atelier (`calculs.ts`, depuis B1),
- * comme `pnpm math`. Elle n'y range que des valeurs et des fonctions : les
- * suites viennent avec K10, le reste (listes, ensembles après « sur »,
- * morceaux, points, grandeurs) n'est pas dans la calculatrice. Ce module dit ce
+ * comme `pnpm math`. Elle n'y range que des valeurs, des fonctions et, avec
+ * l'application Suites (K10a, lycée), des suites ; le reste (listes, ensembles
+ * après « sur », morceaux, points, grandeurs) n'est pas dans la calculatrice. Ce module dit ce
  * qu'elle refuse avant la conduite (`keepRefusal`), quand elle demande
  * (`confirmOf`) et ce qu'elle défait après (`undoUnready`).
  *
  * Deux règles propres à la calculatrice :
  * - décision 32 : `f(x) = …` sur une f qui existe demande avant de remplacer ;
  * - Q-K7-4 : un nom qui en cite un inconnu (`b = c + 1`) est refusé, rien
- *   n'est gardé (l'Atelier le garderait « en attente »).
+ *   n'est gardé (l'Atelier le garderait « en attente ») ;
+ * - Q-K10-3 : une récurrence sans premier terme est refusée (l'Atelier
+ *   poserait u(0) = 0 sans rien dire).
  *
  * La mémoire se garde dans le navigateur (Q-K7-3) en lignes de texte, relues
  * par le même geste : une ligne forgée ou refusée tombe.
@@ -73,7 +75,7 @@ const SEQUENCE_TERM = /^[uvw]_\d+$/;
 /** Les points (et ce qui en construit ou en mesure) : pas dans la calculatrice. */
 export const POINTS_REFUSAL = 'Les points ne sont pas dans cette calculatrice.';
 
-const KINDS_KEPT: ReadonlySet<AtelierObject['kind']> = new Set(['value', 'function']);
+const KINDS_KEPT: ReadonlySet<AtelierObject['kind']> = new Set(['value', 'function', 'sequence']);
 
 // Fonctions
 
@@ -81,19 +83,36 @@ export function createNameMemory(): NameMemory {
 	return new ObjectMemory();
 }
 
-/** Le refus des suites : K10 au lycée, jamais au collège (décision 11). */
+/**
+ * Le refus des suites sans l'application Suites : jamais au collège (décision
+ * 11), ni dans une question qui ne la coche pas (décision 10).
+ */
 export function sequencesRefusal(preset: Preset): string {
 	return preset === 'college'
 		? 'Les suites ne sont pas dans la calculatrice du collège.'
-		: 'Les suites ne sont pas encore dans cette calculatrice.';
+		: 'Les suites ne sont pas dans cette calculatrice.';
 }
 
-/** Ce que la calculatrice ne range pas, ou `null`. */
-function shapeRefusal(line: DefinitionLine, preset: Preset): string | null {
+/** `u_3`, `u_0 = 3` sans suite u, l'application Suites présente. */
+export function undefinedSequence(letter: string): string {
+	return `« ${letter} » n’est pas définie : définis d’abord la suite, comme ${letter}(n) = 2n + 1.`;
+}
+
+/** Q-K10-3 : la récurrence s'écrit avec son premier terme. */
+export function firstTermMissing(name: string, relation: string): string {
+	return `Donne le premier terme : ${name}(n+1) = ${relation} avec ${name}(0) = 3.`;
+}
+
+/**
+ * Ce que la calculatrice ne range pas, ou `null`. `sequences` : l'application
+ * Suites est là (K10a).
+ */
+function shapeRefusal(line: DefinitionLine, preset: Preset, sequences: boolean): string | null {
 	const { parameter } = line;
 	const body = line.body.trim();
 	if (parameter === 'n' || line.recurrence !== undefined || SEQUENCE_TERM.test(line.name)) {
-		return sequencesRefusal(preset);
+		if (!sequences) return sequencesRefusal(preset);
+		return SEQUENCE_TERM.test(line.name) ? undefinedSequence(line.name[0]) : null;
 	}
 	if (line.set !== undefined) return 'Un ensemble après « sur » n’est pas dans cette calculatrice.';
 	if (piecesOf(body, readingMode('text')) !== null) {
@@ -125,8 +144,18 @@ function notReadyMessage(object: AtelierObject): string {
 	return object.message ?? 'Cette définition ne se lit pas.';
 }
 
-/** Le nom et sa définition, en LaTeX : `a = 5`, `f\left(t\right) = t^2`. */
+/**
+ * Le nom et sa définition, en LaTeX : `a = 5`, `f\left(t\right) = t^2`,
+ * `u\left(n+1\right) = 2u\left(n\right)` et son premier terme.
+ */
 function chipLatex(memory: NameMemory, object: AtelierObject): string {
+	if (object.kind === 'sequence') {
+		const body = fieldLatexOf(object, memory.functionNames);
+		if (object.mode === 'explicit') return `${object.name}\\left(n\\right) = ${body}`;
+		const term = fieldLatexOf({ ...object, definition: object.firstTerm }, memory.functionNames);
+		const first = `${object.name}\\left(${object.firstIndex}\\right) = ${term}`;
+		return `${object.name}\\left(n+1\\right) = ${body}\\ ;\\ ${first}`;
+	}
 	if (object.kind !== 'function') {
 		return `${object.name} = ${fieldLatexOf(object, memory.functionNames)}`;
 	}
@@ -141,10 +170,17 @@ function chipLatex(memory: NameMemory, object: AtelierObject): string {
 export function keepRefusal(
 	memory: NameMemory,
 	line: DefinitionLine,
-	preset: Preset
+	preset: Preset,
+	sequences = false
 ): string | null {
-	const refused = shapeRefusal(line, preset);
+	const refused = shapeRefusal(line, preset, sequences);
 	if (refused !== null) return refused;
+	// Q-K10-3 : sans premier terme, sauf une récurrence qui en a déjà un
+	const before = memory.get(line.name);
+	const hasFirstTerm = before?.kind === 'sequence' && before.mode === 'recurrence';
+	if (line.recurrence !== undefined && line.recurrence.first === undefined && !hasFirstTerm) {
+		return firstTermMissing(line.name, line.body.trim());
+	}
 	if (isQuantity(memory, line)) return 'Les grandeurs ne se gardent pas dans cette calculatrice.';
 	if (memory.get(line.name) === undefined && memory.objects.length >= MAX_NAMES) {
 		return `${MAX_NAMES} noms au plus : efface-en un dans la mémoire.`;
@@ -163,14 +199,30 @@ export function confirmOf(
 	replace: boolean
 ): Extract<Definition, { kind: 'confirm' }> | null {
 	const before = plan.existing;
-	if (
-		before?.kind === 'function' &&
-		!replace &&
-		(before.definition !== plan.definition || (before.letter ?? 'x') !== (plan.letter ?? 'x'))
-	) {
-		return { kind: 'confirm', name: plan.name, current: chipLatex(memory, before) };
-	}
-	return null;
+	if (before === undefined || replace) return null;
+	const changed =
+		(before.kind === 'function' &&
+			(before.definition !== plan.definition || (before.letter ?? 'x') !== (plan.letter ?? 'x'))) ||
+		(before.kind === 'sequence' && sequenceChanged(before, plan));
+	return changed ? { kind: 'confirm', name: plan.name, current: chipLatex(memory, before) } : null;
+}
+
+/** Une suite retapée autrement : formule, mode ou premier terme (décision 32, K10-N5). */
+function sequenceChanged(
+	before: Extract<AtelierObject, { kind: 'sequence' }>,
+	plan: DefinitionPlan
+): boolean {
+	// Comparées écrites comme le champ les montre : `\\frac{w(n)}{2}` tapé dans la
+	// ligne et `\\dfrac{w\\left( n \\right)}{2}` relu des cases sont la même relation
+	const written = (definition: string) => fieldLatexOf({ ...before, definition }, []);
+	if (written(before.definition) !== written(plan.definition)) return true;
+	const wanted = plan.sequence;
+	if (wanted === undefined) return false;
+	return (
+		(wanted.mode !== undefined && wanted.mode !== before.mode) ||
+		(wanted.firstIndex !== undefined && wanted.firstIndex !== before.firstIndex) ||
+		(wanted.firstTerm !== undefined && written(wanted.firstTerm) !== written(before.firstTerm))
+	);
 }
 
 /**
@@ -196,6 +248,11 @@ export function undoUnready(
 			before.kind === 'function' ? before.letter : undefined,
 			before.kind === 'function' ? (before.interval ?? null) : undefined
 		);
+		// Une suite reprend aussi son mode et son premier terme
+		if (before.kind === 'sequence') {
+			const { mode, firstIndex, firstTerm } = before;
+			memory.setSequence(before.name, { mode, firstIndex, firstTerm });
+		}
 	}
 	return message;
 }
@@ -210,8 +267,7 @@ export function nameChipsOf(memory: NameMemory): NameChip[] {
 	return keptObjects(memory).map((object) => ({
 		name: object.name,
 		latex: chipLatex(memory, object),
-		insert:
-			object.kind === 'function' ? `${object.name}\\left(\\placeholder{}\\right)` : object.name
+		insert: object.kind === 'value' ? object.name : `${object.name}\\left(\\placeholder{}\\right)`
 	}));
 }
 
@@ -227,6 +283,11 @@ export function removeName(memory: NameMemory, name: string): string[] {
 /** Les noms en lignes de texte, à garder dans le navigateur (Q-K7-3). */
 export function savedNamesOf(memory: NameMemory): string[] {
 	const lines = keptObjects(memory).map((object) => {
+		if (object.kind === 'sequence') {
+			return object.mode === 'explicit'
+				? `${object.name}(n) = ${object.definition}`
+				: `${object.name}(n+1) = ${object.definition} avec ${object.name}(${object.firstIndex}) = ${object.firstTerm}`;
+		}
 		const head =
 			object.kind === 'function' ? `${object.name}(${typedLetterOf(memory, object)})` : object.name;
 		return `${head} = ${studentDefinitionOf(memory, object)}`;
@@ -240,7 +301,8 @@ export function savedNamesOf(memory: NameMemory): string[] {
 function restoreLine(memory: NameMemory, line: string): void {
 	const reading = readDefinitionLine(line, calculationContextOf(memory));
 	if (reading?.reads !== 'definition') return;
-	if (shapeRefusal(reading.line, 'lycee') !== null || isQuantity(memory, reading.line)) return;
+	if (shapeRefusal(reading.line, 'lycee', true) !== null || isQuantity(memory, reading.line))
+		return;
 	const planned = planDefinition(
 		memory,
 		{ ...reading.line, body: reading.line.body.trim() },

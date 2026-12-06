@@ -1,0 +1,249 @@
+/**
+ * L'application Suites de la calculatrice (K10a du chantier calculatrice,
+ * décision 18 ; phase 0 de K10 validée par David le 2026-12-06).
+ *
+ * Les suites sont celles de la mémoire des noms (Q-K10-2 (a)) : u tapée dans
+ * Calculs (`u(n+1) = 0,5u(n) + 3 avec u(0) = 3`) est dans Suites, et une
+ * suite définie ici sert à `u(5)` dans Calculs. Une suite se range par la
+ * ligne même de Calculs (`runCalculsLine`) : mêmes refus, même « Remplacer u ? »
+ * (décision 32, K10-N5), premier terme obligatoire (Q-K10-3).
+ *
+ * Rien n'est calculé ici (D1) : le tableau des termes est celui de `.tabulate`
+ * du registre (`tableau.ts`), et le nuage reprend ses cases (n ; u(n)), sans
+ * second calcul. Pas de limite ni de sens de variation automatiques
+ * (décision 18 : ce serait l'exercice).
+ *
+ * @module calculator/suites
+ */
+
+import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
+import { fieldLatexOf } from '#lib/atelier/mathfield.ts';
+import { runCalculsLine, type CalculsEngine } from './calculs';
+import { nameChipsOf, type NameMemory } from './names';
+import { runTable, type TableOutcome } from './tableau';
+import { questionContext } from './fonctions';
+import type { AppId, Preset } from './presets';
+
+// Types
+
+export type SequenceMode = 'explicit' | 'recurrence';
+
+/** Une suite de la mémoire, telle que la liste la montre. */
+export interface SequenceEntry {
+	readonly name: string;
+	/** `u\left(n+1\right) = … ;\ u\left(0\right) = 3`, comme la bande « Mémoire » */
+	readonly latex: string;
+	readonly mode: SequenceMode;
+	/** Le rang du premier terme (u₀ ou u₁) */
+	readonly firstIndex: number;
+}
+
+/** Ce que l'élève remplit pour définir une suite (Q-K10-7 (a)). Les cases : du LaTeX. */
+export interface SequenceDraft {
+	readonly name: string;
+	readonly mode: SequenceMode;
+	readonly firstIndex: 0 | 1;
+	/** `2n+1` (formule) ou `0{,}5u\left(n\right)+3` (récurrence) */
+	readonly formula: string;
+	/** Le premier terme d'une récurrence (ignoré pour une formule) */
+	readonly firstTerm: string;
+}
+
+export interface SequenceSettings {
+	readonly engine: CalculsEngine;
+	readonly memory: NameMemory;
+	readonly angleUnit: AngleUnit;
+	readonly preset: Preset;
+	readonly apps?: readonly AppId[];
+	/** « Remplacer u » choisi (décision 32) */
+	readonly replace?: boolean;
+}
+
+export type SequenceDefinition =
+	| { readonly kind: 'stored' }
+	| { readonly kind: 'confirm'; readonly name: string; readonly current: string }
+	| { readonly kind: 'refusal'; readonly message: string };
+
+/** Les cases Début / Fin du tableau des termes (pas 1) : le LaTeX tapé, `''` = défaut. */
+export interface RankBounds {
+	readonly from: string;
+	readonly to: string;
+}
+
+/** Les points d'une suite dans le nuage : (n ; u(n)) des cases qui ont une valeur. */
+export interface SequenceCloud {
+	readonly name: string;
+	readonly points: readonly { readonly n: number; readonly value: number }[];
+}
+
+// Constantes
+
+/** Les lettres que propose « + Suite » (décision 18 : u, v, w). */
+export const SEQUENCE_LETTERS = ['u', 'v', 'w'] as const;
+
+/** Trois suites au plus dans l'application (Q-K10-7 (a)). */
+export const MAX_SEQUENCES = 3;
+
+/** Sans Fin tapée : dix rangs après le début, comme le registre (`sequenceDefaults`). */
+const DEFAULT_SPAN = 10;
+
+/** Un rang tapé : un entier positif ou nul, écrit en chiffres. */
+const RANK = /^\d{1,4}$/;
+
+// Fonctions
+
+/** Les suites de la mémoire, dans l'ordre où elles ont été créées. */
+export function sequencesOf(memory: NameMemory): SequenceEntry[] {
+	const chips = new Map(nameChipsOf(memory).map((chip) => [chip.name, chip.latex]));
+	const entries: SequenceEntry[] = [];
+	for (const object of memory.objects) {
+		if (object.kind !== 'sequence') continue;
+		const latex = chips.get(object.name);
+		// Pas prête (elle ne l'est jamais longtemps, Q-K7-4) : pas dans la liste
+		if (latex === undefined) continue;
+		entries.push({
+			name: object.name,
+			latex,
+			mode: object.mode,
+			firstIndex: object.firstIndex
+		});
+	}
+	return entries;
+}
+
+/** La lettre de « + Suite » : u, v ou w libre, ou `null` (trois suites, ou lettres prises). */
+export function nextSequenceName(memory: NameMemory): string | null {
+	if (sequencesOf(memory).length >= MAX_SEQUENCES) return null;
+	return SEQUENCE_LETTERS.find((letter) => memory.get(letter) === undefined) ?? null;
+}
+
+/** Une suite à modifier : ses cases, remplies d'après la mémoire ; `null` si `name` n'en est pas une. */
+export function draftOf(memory: NameMemory, name: string): SequenceDraft | null {
+	const object = memory.get(name);
+	if (object === undefined || object.kind !== 'sequence') return null;
+	return {
+		name,
+		mode: object.mode,
+		firstIndex: object.firstIndex === 1 ? 1 : 0,
+		formula: fieldLatexOf(object, memory.functionNames),
+		firstTerm:
+			object.mode === 'recurrence'
+				? fieldLatexOf({ ...object, definition: object.firstTerm }, memory.functionNames)
+				: ''
+	};
+}
+
+/** Une suite neuve : récurrence de premier terme u₀, cases vides. */
+export function emptyDraft(name: string): SequenceDraft {
+	return { name, mode: 'recurrence', firstIndex: 0, formula: '', firstTerm: '' };
+}
+
+/**
+ * La ligne de Calculs qui définit la suite : `u\left(n\right)=…`, ou
+ * `u\left(n+1\right)=…\text{ avec }u\left(0\right)=…`.
+ */
+export function definitionLatex(draft: SequenceDraft): string {
+	const { name, formula } = draft;
+	if (draft.mode === 'explicit') return `${name}\\left(n\\right)=${formula}`;
+	return `${name}\\left(n+1\\right)=${formula}\\text{ avec }${name}\\left(${draft.firstIndex}\\right)=${draft.firstTerm}`;
+}
+
+/** Ranger la suite par la ligne de Calculs ; ce que l'écran en dit. */
+export function defineSequence(
+	draft: SequenceDraft,
+	settings: SequenceSettings
+): SequenceDefinition {
+	if (draft.formula.trim() === '') {
+		return {
+			kind: 'refusal',
+			message:
+				draft.mode === 'explicit'
+					? `Tape la formule de ${draft.name}(n).`
+					: `Tape la relation de ${draft.name}(n+1).`
+		};
+	}
+	if (draft.mode === 'recurrence' && draft.firstTerm.trim() === '') {
+		return {
+			kind: 'refusal',
+			message: `Tape le premier terme ${draft.name}(${draft.firstIndex}).`
+		};
+	}
+	const outcome = runCalculsLine(definitionLatex(draft), {
+		engine: settings.engine,
+		preset: settings.preset,
+		memory: settings.memory,
+		angleUnit: settings.angleUnit,
+		ans: null,
+		...(settings.apps !== undefined && { apps: settings.apps }),
+		...(settings.replace === true && { replace: true })
+	});
+	if (outcome.kind === 'stored') return { kind: 'stored' };
+	if (outcome.kind === 'confirm') return outcome;
+	if (outcome.kind === 'refusal') return outcome;
+	// Une réponse au lieu d'une définition (une égalité jugée) : la ligne ne définit pas
+	return { kind: 'refusal', message: `Cette ligne ne définit pas la suite ${draft.name}.` };
+}
+
+/** Une case Début / Fin lue : un entier tapé, ou le refus. */
+function rankOf(latex: string, label: string): number | { refused: string } {
+	const typed = latex.replace(/\s/g, '');
+	if (!RANK.test(typed)) return { refused: `${label} : un rang entier, comme 0 ou 10.` };
+	return Number(typed);
+}
+
+/**
+ * Le premier rang que le registre tabule pour `name` (`u(n) = 1/n` part de 1),
+ * ou `null` s'il refuse : sa phrase viendra avec le tableau.
+ */
+function firstRankOf(
+	name: string,
+	settings: Pick<SequenceSettings, 'engine' | 'memory' | 'angleUnit'>
+): number | null {
+	const context = questionContext(settings.memory, settings.angleUnit);
+	const defaults = settings.engine.registry.executeTyped(`.tabulate ${name}`, context);
+	const from = Number(defaults.tabulation?.from);
+	return defaults.success && Number.isInteger(from) ? from : null;
+}
+
+/**
+ * Le tableau des termes des suites `names` (celles dont l'œil est ouvert), de
+ * Début à Fin, pas 1 (Q-K10-7 (a)). Début vide : le plus grand des premiers
+ * rangs que le registre tabule ; Fin vide : Début + 10.
+ */
+export function runSequenceTable(
+	names: readonly string[],
+	bounds: RankBounds,
+	settings: Pick<SequenceSettings, 'engine' | 'memory' | 'angleUnit'>
+): TableOutcome {
+	if (names.length === 0) return { kind: 'empty' };
+	const firstRanks = names.map((name) => firstRankOf(name, settings) ?? 0);
+	let from = Math.max(0, ...firstRanks);
+	if (bounds.from.trim() !== '') {
+		const read = rankOf(bounds.from, 'Début');
+		if (typeof read !== 'number') return { kind: 'refusal', message: read.refused };
+		from = read;
+	}
+	let to = from + DEFAULT_SPAN;
+	if (bounds.to.trim() !== '') {
+		const read = rankOf(bounds.to, 'Fin');
+		if (typeof read !== 'number') return { kind: 'refusal', message: read.refused };
+		to = read;
+	}
+	return runTable(names, { from: String(from), to: String(to), step: '' }, settings);
+}
+
+/** Le nuage : les cases du tableau qui ont une valeur, suite par suite. */
+export function cloudsOf(table: TableOutcome | null): SequenceCloud[] {
+	if (table?.kind !== 'table') return [];
+	return table.columns.map((name, column) => ({
+		name,
+		points: table.rows.flatMap((row) => {
+			const image = row.images[column];
+			const n = Number(row.x);
+			if (image?.kind !== 'value' || !Number.isFinite(n) || !Number.isFinite(image.value)) {
+				return [];
+			}
+			return [{ n, value: image.value }];
+		})
+	}));
+}

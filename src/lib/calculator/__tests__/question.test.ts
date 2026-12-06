@@ -106,9 +106,12 @@ describe('lecture côté élève (K3-L2, K3-L3, K3-E1)', () => {
 		).toBeNull();
 	});
 
-	it("l'élève ne voit que les applications construites", () => {
-		expect(questionApps({ preset: 'lycee', apps: ['calculs', 'suites'] })).toEqual(['calculs']);
-		expect(questionApps({ preset: 'lycee', apps: ['suites'] })).toEqual([]);
+	it("l'élève voit les applications cochées, toutes construites depuis Suites (K10a)", () => {
+		expect(questionApps({ preset: 'lycee', apps: ['calculs', 'suites'] })).toEqual([
+			'calculs',
+			'suites'
+		]);
+		expect(questionApps({ preset: 'lycee', apps: ['suites'] })).toEqual(['suites']);
 	});
 });
 

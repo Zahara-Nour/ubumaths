@@ -2260,13 +2260,17 @@ export class WebReplEngine {
 		// tapée seule : la calculatrice la rend avec MathLive (demande de « calc »)
 		const latex = /^-?\d+(?:\.\d+)?$/.test(text) ? undefined : (result.answer ?? result.latex);
 		const withLatex = latex === undefined ? {} : { latex };
+		const rounded = approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1');
+		// Sans écriture exacte (`≈ 1.4142135623731`, un terme de récurrence) : l'arrondi seul
+		if (text.startsWith('≈'))
+			return { text: rounded, value, approximate: rounded, approximateOnly: true };
 		return exactDecimal
 			? { text, value, ...withLatex }
 			: {
 					text,
 					value,
 					...withLatex,
-					approximate: approximate.replace(/ \\times 10\^\{(-?\d+)\}$/, ' × 10^$1')
+					approximate: rounded
 				};
 	}
 
@@ -2355,9 +2359,11 @@ export class WebReplEngine {
 			}
 			rows.push({ x, image: cell });
 			lines.push(
-				cell.approximate === undefined
-					? `${call} = ${cell.text}`
-					: `${call} = ${cell.text} ≈ ${cell.approximate}`
+				cell.approximateOnly === true
+					? `${call} ≈ ${cell.approximate}`
+					: cell.approximate === undefined
+						? `${call} = ${cell.text}`
+						: `${call} = ${cell.text} ≈ ${cell.approximate}`
 			);
 		}
 		const fits = tabulationFits(from, to, step, count);
