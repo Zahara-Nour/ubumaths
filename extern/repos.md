@@ -19,3 +19,4 @@ Dépôts clonés dans `extern/` pour inspiration et comparaison. Leur contenu es
 - https://github.com/typst/typst.git
 - https://github.com/Zahara-Nour/new-tinymath.git — ancien site UbuMaths (TinyMath)
 - https://github.com/Navadra/navadra-jeu.git — jeu Navadra d'origine (chantier navadra)
+- https://github.com/wch/r-source.git — R (miroir en lecture) : lois (`src/nmath/`), tests et graphiques statistiques (`src/library/stats/`, `graphics/`). ⚠️ Licence GPL : lire pour comprendre, ne rien copier ni traduire ligne à ligne dans Chiphre ; repartir des articles cités en tête des fichiers.
