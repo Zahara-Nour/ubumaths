@@ -85,6 +85,9 @@ const EXPONENTIAL_EXAMPLE = '.exponentielle T 0,5';
 const NORMAL_EXAMPLE = '.normale Y 0 1';
 const BINOMIAL_EXAMPLE = '.binomiale X 10 0,3';
 const DISTRIBUTION_EXAMPLE = '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3';
+const POISSON_EXAMPLE = '.poisson X 3';
+const STUDENT_EXAMPLE = '.student T 10';
+const CHI_SQUARED_EXAMPLE = '.khideux K 4';
 
 /** Un nombre écrit (`10`, `0,3`, `1/3`, `30%`, `-1`) : rien à calculer */
 const WRITTEN_PARAMETER = /^[-−+]?\d+(?:[.,]\d+)?(?:\/\d+)?%?$/;
@@ -374,6 +377,71 @@ function exponentialCommand(argument: string, valueOf: ParameterValue): LawComma
 }
 
 /**
+ * `.poisson X 3 [P(X = 2) ; P(X > 5 | X > 2) ; jusqu'à 15]` (L1b) : X suit P(λ),
+ * le diagramme en bâtons comme la loi géométrique
+ */
+function poissonCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const head = ONE_PARAMETER.exec(written);
+	if (!head) return lawUsageError(written, POISSON_EXAMPLE);
+	const [, variable, writtenLambda, rest] = head;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
+	const lambda = parameter(writtenLambda, valueOf);
+	const lines = [`${variable} ~ P(${lambda})`, INDICATORS, 'diagramme: oui'];
+	const queries: string[] = [];
+	for (const option of lawOptions(rest)) {
+		const upTo = UP_TO.exec(option);
+		if (upTo) {
+			if (upTo[1] === undefined || upTo[1].trim() === '') {
+				return { ok: false, message: "« jusqu'à » sans valeur : écrire par exemple jusqu'à 15" };
+			}
+			lines.push(`jusqu'à: ${upTo[1].trim()}`);
+		} else if (query(option)) queries.push(option);
+		else {
+			return {
+				ok: false,
+				message: `« ${option} » : écrire P(${variable} ⩽ 3) ou jusqu'à 15`
+			};
+		}
+	}
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+	return runLawBlock(lines, variable, null, POISSON_EXAMPLE);
+}
+
+/**
+ * `.student T 10 [P(T ⩽ 2,228)]` et `.khideux K 4 [P(K > 9,488)]` (L1b) : une
+ * loi à densité à un paramètre ν, la courbe sous la ligne. `head` : la ligne de
+ * tête du bloc pour ν (`T(10)`, `χ²(4)`).
+ */
+function degreesCommand(
+	argument: string,
+	valueOf: ParameterValue,
+	head: (nu: string) => string,
+	example: string
+): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const match = ONE_PARAMETER.exec(written);
+	if (!match) return lawUsageError(written, example);
+	const [, variable, writtenNu, rest] = match;
+	const spaced = spacedParameterRefusal(rest);
+	if (spaced !== null) return spaced;
+	const nu = parameter(writtenNu, valueOf);
+	const lines = [`${variable} ~ ${head(nu)}`, INDICATORS, 'diagramme: oui'];
+	const queries: string[] = [];
+	for (const option of lawOptions(rest)) {
+		if (!query(option)) {
+			return { ok: false, message: `« ${option} » : écrire P(${variable} ⩽ 2)` };
+		}
+		queries.push(option);
+	}
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+	return runLawBlock(lines, variable, null, example);
+}
+
+/**
  * σ² écrit pour le bloc : décimal exact (`0,25`), sinon fraction (`1/9`) ;
  * `N(μ ; σ²)` est la notation du programme, la calculatrice demande σ
  */
@@ -483,7 +551,7 @@ function distributionCommand(argument: string, valueOf: ParameterValue): LawComm
 }
 
 // =============================================================================
-// La porte des six commandes
+// La porte des commandes de lois
 // =============================================================================
 
 const COMMANDS: Readonly<
@@ -494,7 +562,12 @@ const COMMANDS: Readonly<
 	uniform: uniformCommand,
 	exponential: exponentialCommand,
 	gaussian: normalCommand,
-	distribution: distributionCommand
+	distribution: distributionCommand,
+	poisson: poissonCommand,
+	student: (argument, valueOf) =>
+		degreesCommand(argument, valueOf, (nu) => `T(${nu})`, STUDENT_EXAMPLE),
+	chisquared: (argument, valueOf) =>
+		degreesCommand(argument, valueOf, (nu) => `χ²(${nu})`, CHI_SQUARED_EXAMPLE)
 };
 
 /**
@@ -612,7 +685,7 @@ export function lawEvent(
 
 /** Le refus d'une question sur une variable sans loi retenue */
 function noLawMessage(variable: string): string {
-	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .loi), par exemple .normale ${variable} 0 1`;
+	return `${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale ${variable} 0 1`;
 }
 
 /** L'indicateur du bloc ```loi de chaque grandeur tapée seule */
@@ -687,8 +760,18 @@ const MOMENT_IDS: Readonly<Record<string, string>> = {
 /** Un nombre écrit par le bloc : `3`, `2,1`, `−1,96`, `1 000` */
 const SHOWN_NUMBER = /^[-−]?\d[\d\s\u202f\u00a0]*(?:,\d+)?$/;
 const SHOWN_FRACTION = /^[-−]?\d+\/\d+$/;
+/** Une petite probabilité écrite par le bloc : `6,2 × 10⁻¹⁶` (L1b) */
+const SHOWN_SCIENTIFIC = /^(\d+(?:,\d+)?) × 10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/;
+const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 
 function numberOf(shown: string): number {
+	const scientific = SHOWN_SCIENTIFIC.exec(shown);
+	if (scientific !== null) {
+		const exponent = [...scientific[2]]
+			.map((c) => (c === '⁻' ? '-' : String(SUPERSCRIPT_DIGITS.indexOf(c))))
+			.join('');
+		return Number(`${scientific[1].replace(',', '.')}e${exponent}`);
+	}
 	return Number(
 		shown
 			.replace(/[\s\u202f\u00a0]/g, '')
@@ -716,7 +799,7 @@ function quantityOf(id: string, label: string, rest: string): AnswerQuantity | n
 	const parts = rest.split(/ (=|≈) /);
 	if (parts.length < 3 || parts[0] !== '') return null;
 	const text = parts[parts.length - 1];
-	if (!SHOWN_NUMBER.test(text)) return null;
+	if (!SHOWN_NUMBER.test(text) && !SHOWN_SCIENTIFIC.test(text)) return null;
 	const exact = parts[parts.length - 2] === '=';
 	const written = parts.slice(2, -1).find((part) => SHOWN_FRACTION.test(part));
 	const fraction =

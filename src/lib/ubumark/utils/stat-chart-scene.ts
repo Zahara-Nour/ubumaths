@@ -56,7 +56,8 @@ import {
 	formatFraction,
 	formatLawApproxValue,
 	formatLawIndicators,
-	formatStatNumber
+	formatStatNumber,
+	withDecimalMark
 } from '#lib/statistics/format.ts';
 import { Fraction } from '#lib/statistics/fraction.ts';
 import {
@@ -126,12 +127,26 @@ import {
 	exponentialDensity,
 	exponentialMoments,
 	exponentialProbability,
+	normalCdf,
 	normalDensity,
 	normalMoments,
-	normalProbability,
 	uniformDensityMoments,
 	uniformDensityProbability
 } from '#lib/statistics/density.ts';
+import { poissonMass, poissonTails } from '#lib/statistics/poisson.ts';
+import { studentDensity, studentQuantile, studentTails } from '#lib/statistics/student.ts';
+import {
+	chiSquaredDensity,
+	chiSquaredQuantile,
+	chiSquaredTails
+} from '#lib/statistics/chi-squared.ts';
+import { binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
+import { eventProbability, type LawEvent, type TailLaw } from '#lib/statistics/law-events.ts';
+import {
+	exactExtremeProbabilityText,
+	floatProbabilityText,
+	type FloatProbability
+} from '#lib/statistics/probability-text.ts';
 
 // ============================================================================
 // TYPES
@@ -419,7 +434,7 @@ export interface LawScene extends SceneCommon {
 	vertical?: boolean;
 	/** Loi binomiale, `diagramme: oui` : les bâtons de la loi (I en couleur, Q140) */
 	chart?: BarScene;
-	/** Loi géométrique, `diagramme: oui` : « valeurs suivantes non représentées » */
+	/** Lois géométrique et de Poisson, `diagramme: oui` : « valeurs suivantes non représentées » ; χ²(ν), ν < 2 : « la courbe monte au-delà du cadre » (L1b) */
 	chartNote?: string;
 	/** Loi à densité, `diagramme: oui` : la courbe et l'aire hachurée (PR b) */
 	densityChart?: DensityScene;
@@ -2004,12 +2019,38 @@ function lawBars(
 	variable: string,
 	locale: ContentLocale
 ): BarScene {
+	return probabilityBars(
+		spec,
+		labels,
+		exact.map(({ num, den }) => {
+			const { text, exact: isExact } = roundedText(num, den, places, locale);
+			return {
+				value: new Fraction(num, den).toNumber() || Number(num) / Number(den),
+				shown: `${isExact ? '=' : '≈'} ${text}`
+			};
+		}),
+		variable,
+		locale
+	);
+}
+
+/**
+ * Les bâtons d'une loi, hauteur P(X = k) ; `shown` : ce qu'en dit le lecteur
+ * d'écran (« ≈ 0,224 »). Lois exactes (`lawBars`) et en flottants (Poisson, L1b).
+ */
+function probabilityBars(
+	spec: StatChartSpec,
+	labels: readonly string[],
+	bars: readonly { value: number; shown: string }[],
+	variable: string,
+	locale: ContentLocale
+): BarScene {
 	const chartSpec: StatChartSpec = {
 		...spec,
 		kind: 'barres',
-		data: exact.map(({ num, den }, i) => ({
+		data: bars.map(({ value }, i) => ({
 			label: labels[i],
-			value: new Fraction(num, den).toNumber() || Number(num) / Number(den),
+			value,
 			interval: null,
 			line: 0
 		})),
@@ -2035,10 +2076,7 @@ function lawBars(
 	const longest = Math.max(...labels.map((label) => label.length));
 	const bandPx = built.pixelSize.width / built.labels.length;
 	// « P(X = 3) ≈ 0,267 » : lu sans ambiguïté (« 3 0,267, 4 0,200 » mêlait les virgules, revue)
-	const shown = exact.map(({ num, den }, i) => {
-		const { text, exact: isExact } = roundedText(num, den, places, locale);
-		return `P(${variable} = ${labels[i]}) ${isExact ? '=' : '≈'} ${text}`;
-	});
+	const shown = bars.map((bar, i) => `P(${variable} = ${labels[i]}) ${bar.shown}`);
 	return {
 		...built,
 		yMax,
@@ -2111,7 +2149,7 @@ function buildBinomialScene(spec: StatChartSpec, law: LawData, locale: ContentLo
 		...interval.lines,
 		...threshold.lines,
 		...binomial.queries.map((query, i) =>
-			queryLine(query.display, queryValues[i], binomial.places, locale)
+			queryLine(query.display, queryValues[i], binomial.places, locale, true)
 		)
 	];
 	// Les mêmes valeurs, sans arrondi, ligne pour ligne (K12a de la calculatrice)
@@ -2195,10 +2233,14 @@ function queryLine(
 	display: string,
 	{ num, den }: { num: bigint; den: bigint },
 	places: number,
-	locale: ContentLocale
+	locale: ContentLocale,
+	// Loi binomiale (L1b, Q-L1-4) : « ≈ 9,3 × 10⁻³⁰² », « ≈ 1 (l’événement contraire…) »
+	extremes = false
 ): string {
-	const { text, exact } = roundedText(num, den, places, locale);
 	const shown = locale === 'en' ? display.replace(/,/g, '.') : display.replace(/\./g, ',');
+	const extreme = extremes ? exactExtremeProbabilityText(num, den, places, locale) : null;
+	if (extreme !== null) return `${shown} ${extreme}`;
+	const { text, exact } = roundedText(num, den, places, locale);
 	return `${shown} ${exact ? '=' : '≈'} ${text}`;
 }
 
@@ -2324,6 +2366,169 @@ function buildGeometricScene(spec: StatChartSpec, law: LawData, locale: ContentL
 			chartNote: text.notShown
 		}),
 		vertical: (law.values.length + 1) * (geometric.places + 3) > BINOMIAL_ROW_CHARACTERS
+	};
+}
+
+// ============================================================================
+// LOIS EN FLOTTANTS : POISSON, BINOMIALE AU-DELÀ DE n = 1 000 (L1b)
+// ============================================================================
+
+/** P(λ) vue par ses queues : valeurs entières à partir de 0 */
+function poissonTailLaw(lambda: number): TailLaw {
+	return {
+		tails: (k) => poissonTails(lambda, k),
+		support: { low: 0, high: Infinity },
+		discrete: true
+	};
+}
+
+/** B(n ; p) en flottants ; p = 0 ou 1 : la loi tient en une valeur */
+function binomialTailLaw(n: number, p: number): TailLaw {
+	const support =
+		p === 0 ? { low: 0, high: 0 } : p === 1 ? { low: n, high: n } : { low: 0, high: n };
+	return { tails: (k) => binomialTailsFloat(n, p, k), support, discrete: true };
+}
+
+/** Une requête de loi discrète (bornes entières, `null` : pas de borne) en événement */
+function discreteEvent(query: {
+	low: number;
+	high: number | null;
+	complement?: boolean;
+	condition?: { low: number; high: number | null };
+}): LawEvent {
+	const bound = (value: number | null) => (value === null || value === Infinity ? null : value);
+	return {
+		low: query.low,
+		high: bound(query.high),
+		...(query.condition !== undefined && {
+			condition: { low: query.condition.low, high: bound(query.condition.high) }
+		}),
+		...(query.complement === true && { complement: true })
+	};
+}
+
+/** Une ligne de probabilité en flottants : « P(X ⩽ 4) ≈ 0,815 » (Q-L1-4 pour les extrêmes) */
+function floatQueryLine(
+	display: string,
+	probability: FloatProbability,
+	places: number,
+	locale: ContentLocale
+): string {
+	return `${normalEvent(display, locale)} ${floatProbabilityText(probability, places, locale)}`;
+}
+
+/** La valeur sans arrondi d'une probabilité en flottants (`indicatorValues`) */
+function floatValue(probability: FloatProbability): IndicatorValue {
+	return { float: probability.value };
+}
+
+/**
+ * Loi de Poisson (`X ~ P(λ)`, L1b) : le tableau k = 0 à `jusqu'à:`, puis « … »
+ * (caché au-delà de k = 30) ; E par défaut ; probabilités en flottants, par
+ * leurs queues ; les bâtons coupés au même k.
+ */
+function buildPoissonScene(spec: StatChartSpec, law: LawData, locale: ContentLocale): LawScene {
+	const poisson = law.poisson!;
+	const lambdaFraction = Fraction.parse(poisson.lambda) ?? Fraction.ONE;
+	const lambda = lambdaFraction.toNumber();
+	const text = STAT_TEXT[locale].law;
+	const title = text.title(law.variable, text.poisson(asWritten(poisson.lambda, locale)));
+	const tailLaw = poissonTailLaw(lambda);
+	const probabilities = poisson.queries.map((query) =>
+		eventProbability(tailLaw, discreteEvent(query))
+	);
+	const moments: RandomVariableLaw = {
+		expectation: lambdaFraction,
+		variance: lambdaFraction,
+		deviation: Math.sqrt(lambda),
+		exactDeviation: lambdaFraction.sqrt()
+	};
+	const masses = law.values.map((_, k) => poissonMass(lambda, k));
+	const cell = (mass: number) => withDecimalMark(mass.toFixed(poisson.places), locale);
+	const cells: SceneCell[] = masses.map((mass, k) =>
+		law.masked.includes(k)
+			? { text: '', hidden: true, srText: null }
+			: { text: cell(mass), hidden: false, srText: null }
+	);
+	const ellipsis: SceneCell = { text: '…', hidden: false, srText: null };
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [
+			...namedMomentLines(law, moments, /[.,%]/.test(poisson.lambda), locale),
+			...poisson.queries.map((query, i) =>
+				floatQueryLine(query.display, probabilities[i], poisson.places, locale)
+			)
+		],
+		indicatorValues: [...momentValues(law, moments), ...probabilities.map(floatValue)],
+		variable: law.variable,
+		values: poisson.tableHidden ? [] : [...law.values, '…'],
+		probabilities: poisson.tableHidden ? [] : [...cells, ellipsis],
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden: poisson.tableHidden,
+		...(poisson.chart &&
+			!poisson.tableHidden && {
+				chart: probabilityBars(
+					spec,
+					law.values,
+					masses.map((mass) => ({ value: mass, shown: `≈ ${cell(mass)}` })),
+					law.variable,
+					locale
+				),
+				chartNote: text.notShown
+			}),
+		vertical: (law.values.length + 1) * (poisson.places + 3) > BINOMIAL_ROW_CHARACTERS
+	};
+}
+
+/**
+ * Loi binomiale au-delà de n = 1 000 (L1b, phase 0 § 3) : E et V exacts, les
+ * probabilités approchées en flottants (par leurs queues), sans tableau ni
+ * bâtons — comme toute loi binomiale de plus de 30 valeurs.
+ */
+function buildBinomialFloatScene(
+	spec: StatChartSpec,
+	law: LawData,
+	locale: ContentLocale
+): LawScene {
+	const binomial = law.binomialFloat!;
+	const p = Fraction.parse(binomial.p) ?? Fraction.ZERO;
+	const text = STAT_TEXT[locale].law;
+	const title = text.title(law.variable, text.binomial(binomial.n, asWritten(binomial.p, locale)));
+	const expectation = new Fraction(BigInt(binomial.n)).mul(p);
+	const variance = expectation.mul(Fraction.ONE.sub(p));
+	const moments: RandomVariableLaw = {
+		expectation,
+		variance,
+		deviation: Math.sqrt(variance.toNumber()),
+		exactDeviation: variance.sqrt()
+	};
+	const tailLaw = binomialTailLaw(binomial.n, p.toNumber());
+	const probabilities = binomial.queries.map((query) =>
+		eventProbability(tailLaw, discreteEvent(query))
+	);
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [
+			// p écrit en décimal : E et V aussi, comme jusqu'à n = 1 000
+			...namedMomentLines(law, moments, /[.,%]/.test(binomial.p), locale),
+			...binomial.queries.map((query, i) =>
+				floatQueryLine(query.display, probabilities[i], binomial.places, locale)
+			)
+		],
+		indicatorValues: [...momentValues(law, moments), ...probabilities.map(floatValue)],
+		variable: law.variable,
+		values: [],
+		probabilities: [],
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden: true
 	};
 }
 
@@ -2539,26 +2744,106 @@ function normalParameters(law: { mu: string; variance: string }): { mu: number; 
 }
 
 /**
- * Une probabilité d'une loi normale : toujours approchée (Φ n'a pas de forme
- * exacte), « ≈ 1,000 » plutôt que « = 1 » pour P(X ⩽ 10) ; « = 0 » pour P(X = x)
+ * Une loi à densité de la phase 0 (normale, Student, khi-deux) vue par ses
+ * queues, pour `eventProbability` (L1b) ; null pour l'uniforme et l'exponentielle,
+ * écrites en valeurs exactes
  */
-function normalValueText(value: number, places: number, locale: ContentLocale): string {
-	const text = Math.min(Math.max(value, 0), 1).toFixed(places);
-	return `≈ ${locale === 'en' ? text : text.replace('.', ',')}`;
+function densityTailLaw(law: NonNullable<LawData['density']>['law']): TailLaw | null {
+	switch (law.family) {
+		case 'normal': {
+			const { mu, sigma } = normalParameters(law);
+			return {
+				tails: (x) => ({ lower: normalCdf((x - mu) / sigma), upper: normalCdf((mu - x) / sigma) }),
+				support: { low: -Infinity, high: Infinity },
+				discrete: false
+			};
+		}
+		case 'student': {
+			const nu = Fraction.parse(law.nu)?.toNumber() ?? 1;
+			return {
+				tails: (t) => studentTails(nu, t),
+				support: { low: -Infinity, high: Infinity },
+				discrete: false
+			};
+		}
+		case 'chi-squared': {
+			const nu = Fraction.parse(law.nu)?.toNumber() ?? 1;
+			return {
+				tails: (x) => chiSquaredTails(nu, x),
+				support: { low: 0, high: Infinity },
+				discrete: false
+			};
+		}
+		default:
+			return null;
+	}
 }
 
-/** La valeur d'un événement d'une loi normale ; la conditionnelle P(A ∩ B)/P(B) */
-function normalQueryValue(law: { mu: string; variance: string }, query: DensityQuery): number {
-	const { mu, sigma } = normalParameters(law);
-	const read = (value: string | null) =>
-		value === null ? null : (Fraction.parse(value)?.toNumber() ?? null);
+/** Un événement de loi à densité en bornes numériques ; la conditionnelle P(X > a | X > b) */
+function densityEvent(query: DensityQuery): LawEvent {
+	const read = (text: string | null) =>
+		text === null ? null : (Fraction.parse(text)?.toNumber() ?? null);
 	if (query.given !== null) {
-		// P(X > a | X > b), a > b : P(X > a)/P(X > b)
-		const given = normalProbability(mu, sigma, read(query.given), null);
-		return given === 0 ? 0 : normalProbability(mu, sigma, read(query.low), null) / given;
+		return { low: read(query.low), high: null, condition: { low: read(query.given), high: null } };
 	}
-	const inside = normalProbability(mu, sigma, read(query.low), read(query.high));
-	return query.complement === true ? 1 - inside : inside;
+	return {
+		low: read(query.low),
+		high: read(query.high),
+		...(query.complement === true && { complement: true })
+	};
+}
+
+/** La ligne d'une probabilité de loi normale, de Student ou du khi-deux (L1b, Q-L1-4) */
+function tailLawLine(
+	tailLaw: TailLaw,
+	query: DensityQuery,
+	variable: string,
+	places: number,
+	locale: ContentLocale
+): { line: string; value: IndicatorValue } {
+	const display = normalEvent(query.display, locale);
+	if (query.point) {
+		return {
+			line: `${display} = 0 (${STAT_TEXT[locale].law.pointZero(variable)})`,
+			value: { float: 0 }
+		};
+	}
+	const probability = eventProbability(tailLaw, densityEvent(query));
+	return {
+		line: `${display} ${floatProbabilityText(probability, places, locale)}`,
+		value: floatValue(probability)
+	};
+}
+
+/**
+ * E, V, σ de la loi de Student T(ν) (L1b) : E = 0 pour ν > 1, V = ν/(ν − 2)
+ * pour ν > 2 ; sinon « E(T) n’existe pas pour ν ⩽ 1 » (pas de valeur infinie écrite)
+ */
+function studentMomentLines(
+	law: LawData,
+	nuText: string,
+	locale: ContentLocale
+): { lines: string[]; values: IndicatorValue[] } {
+	const nu = Fraction.parse(nuText) ?? Fraction.ONE;
+	const two = new Fraction(2n);
+	const variance = nu.greaterThan(two) ? nu.div(nu.sub(two)) : Fraction.ONE;
+	const moments: RandomVariableLaw = {
+		expectation: Fraction.ZERO,
+		variance,
+		deviation: Math.sqrt(variance.toNumber()),
+		exactDeviation: variance.sqrt()
+	};
+	const text = STAT_TEXT[locale].law;
+	const lines = namedMomentLines(law, moments, /[.,%]/.test(nuText), locale);
+	const values = momentValues(law, moments);
+	law.indicators.forEach((indicator, i) => {
+		const exists = indicator === 'esperance' ? nu.greaterThan(Fraction.ONE) : nu.greaterThan(two);
+		if (exists) return;
+		const letter = indicator === 'esperance' ? 'E' : indicator === 'variance' ? 'V' : 'σ';
+		lines[i] = text.noMoment(`${letter}(${law.variable})`, indicator === 'esperance' ? '1' : '2');
+		values[i] = null;
+	});
+	return { lines, values };
 }
 
 /** L'écriture d'un événement de loi normale : vrai signe moins (« P(−1,96 ⩽ Y) ») */
@@ -2579,9 +2864,10 @@ function areaEvent(density: NonNullable<LawData['density']>, locale: ContentLoca
 	);
 	if (area.point) return `${display} = 0`;
 	const read = (value: string | null) => (value === null ? null : Fraction.parse(value));
-	if (density.law.family === 'normal') {
-		const value = normalQueryValue(density.law, event);
-		return `${display.replace(/-/g, '−')} ${normalValueText(value, density.places, locale)}`;
+	const tailLaw = densityTailLaw(density.law);
+	if (tailLaw !== null) {
+		const probability = eventProbability(tailLaw, densityEvent(event));
+		return `${display.replace(/-/g, '−')} ${floatProbabilityText(probability, density.places, locale)}`;
 	}
 	if (density.law.family === 'uniform') {
 		const a = Fraction.parse(density.law.a) ?? Fraction.ZERO;
@@ -2590,7 +2876,10 @@ function areaEvent(density: NonNullable<LawData['density']>, locale: ContentLoca
 		const value = event.complement === true ? Fraction.ONE.sub(inside) : inside;
 		return `${display} ${exactProbabilityText(value, density.places, locale)}`;
 	}
-	const lambda = Fraction.parse(density.law.lambda)?.toNumber() ?? 1;
+	const lambda =
+		density.law.family === 'exponential'
+			? (Fraction.parse(density.law.lambda)?.toNumber() ?? 1)
+			: 1;
 	const inside = exponentialProbability(
 		lambda,
 		read(event.low)?.toNumber() ?? null,
@@ -2598,6 +2887,14 @@ function areaEvent(density: NonNullable<LawData['density']>, locale: ContentLoca
 	);
 	const value = event.complement === true ? 1 - inside : inside;
 	return `${display} ${approxText(value, density.places, locale)}`;
+}
+
+/** `DENSITY_SAMPLES` + 1 points de la courbe, de `from` à `to` */
+function sampled(from: number, to: number, curve: (x: number) => number): ScenePoint[] {
+	return Array.from({ length: DENSITY_SAMPLES + 1 }, (_, i) => {
+		const x = from + (i / DENSITY_SAMPLES) * (to - from);
+		return { x, y: curve(x) };
+	});
 }
 
 /** La courbe de densité et l'aire hachurée, en unités de la loi */
@@ -2646,6 +2943,31 @@ function densityChart(
 		});
 		support = { low: -Infinity, high: Infinity };
 		curve = (x) => normalDensity(mu, sigma, x);
+	} else if (law.family === 'student') {
+		const nu = Fraction.parse(law.nu)?.toNumber() ?? 1;
+		top = studentDensity(nu, 0);
+		// Symétrique : ±4 en général, jusqu'à ±8 pour les queues lourdes (ν petit)
+		const half = Math.max(4, Math.min(studentQuantile(nu, 'upper', 0.01), 8));
+		xMin = -half;
+		xMax = half;
+		curve = (t) => studentDensity(nu, t);
+		points = sampled(xMin, xMax, curve);
+		support = { low: -Infinity, high: Infinity };
+	} else if (law.family === 'chi-squared') {
+		const nu = Fraction.parse(law.nu)?.toNumber() ?? 1;
+		// De 0 (ou du quantile 0,1 % quand la courbe est loin de 0, ν grand) au quantile 99,9 %
+		const low = chiSquaredQuantile(nu, 'lower', 1e-3);
+		xMax = chiSquaredQuantile(nu, 'upper', 1e-3);
+		xMin = low < xMax - low ? 0 : low;
+		// ν < 2 : la densité part de l'infini ; le cadre s'arrête à la hauteur en x = 5 % de l'axe
+		top =
+			nu < 2
+				? chiSquaredDensity(nu, xMin + (xMax - xMin) / 20)
+				: chiSquaredDensity(nu, Math.max(nu - 2, xMin));
+		const capped = top;
+		curve = (x) => Math.min(chiSquaredDensity(nu, x), nu < 2 ? capped : Infinity);
+		points = sampled(xMin, xMax, curve);
+		support = { low: 0, high: Infinity };
 	} else {
 		const lambda = Fraction.parse(law.lambda)?.toNumber() ?? 1;
 		top = lambda;
@@ -2717,6 +3039,66 @@ function densityChart(
 }
 
 /**
+ * Lois de Student et du khi-deux (`T ~ T(ν)`, `K ~ χ²(ν)`, L1b) : E par
+ * défaut, puis les probabilités en flottants par leurs queues ; la courbe.
+ * Les valeurs sans arrondi suivent, ligne pour ligne.
+ */
+function buildPostBacDensityScene(
+	spec: StatChartSpec,
+	law: LawData,
+	family: { family: 'student'; nu: string } | { family: 'chi-squared'; nu: string },
+	locale: ContentLocale
+): LawScene {
+	const density = law.density!;
+	const text = STAT_TEXT[locale].law;
+	const shownNu = asWritten(family.nu, locale);
+	let moments: { lines: string[]; values: IndicatorValue[] };
+	if (family.family === 'student') {
+		moments = studentMomentLines(law, family.nu, locale);
+	} else {
+		const nu = Fraction.parse(family.nu) ?? Fraction.ONE;
+		const variance = nu.mul(new Fraction(2n));
+		const chi: RandomVariableLaw = {
+			expectation: nu,
+			variance,
+			deviation: Math.sqrt(variance.toNumber()),
+			exactDeviation: variance.sqrt()
+		};
+		moments = {
+			lines: namedMomentLines(law, chi, /[.,%]/.test(family.nu), locale),
+			values: momentValues(law, chi)
+		};
+	}
+	const tailLaw = densityTailLaw(family)!;
+	const queries = density.queries.map((query) =>
+		tailLawLine(tailLaw, query, law.variable, density.places, locale)
+	);
+	const title = text.title(
+		law.variable,
+		family.family === 'student' ? text.student(shownNu) : text.chiSquared(shownNu)
+	);
+	const chart = density.chart ? densityChart(spec, density, law.variable, locale) : undefined;
+	// χ²(ν), ν < 2 : la courbe part de l'infini, coupée en haut du cadre
+	const cut = family.family === 'chi-squared' && (Fraction.parse(family.nu)?.toNumber() ?? 2) < 2;
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [...moments.lines, ...queries.map((query) => query.line)],
+		indicatorValues: [...moments.values, ...queries.map((query) => query.value)],
+		variable: law.variable,
+		values: [],
+		probabilities: [],
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden: true,
+		...(chart !== undefined && { densityChart: chart }),
+		...(chart !== undefined && cut && { chartNote: text.curveCut })
+	};
+}
+
+/**
  * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b) : pas de
  * tableau ; E par défaut, F sur demande, puis les probabilités ; la courbe.
  */
@@ -2766,12 +3148,13 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		decimal = /[.,]/.test(muText + varianceText);
 		// Le parseur refuse `répartition: oui` : F n'a pas de formule
 		cdf = '';
-		const normal = density.law;
-		lines = density.queries.map((query) => {
-			const display = normalEvent(query.display, locale);
-			if (query.point) return `${display} = 0 (${text.pointZero(law.variable)})`;
-			return `${display} ${normalValueText(normalQueryValue(normal, query), density.places, locale)}`;
-		});
+		// Par les queues : « ≈ 6,2 × 10⁻¹⁶ », « ≈ 1 (l’événement contraire…) » (L1b, Q-L1-4)
+		const tailLaw = densityTailLaw(density.law)!;
+		lines = density.queries.map(
+			(query) => tailLawLine(tailLaw, query, law.variable, density.places, locale).line
+		);
+	} else if (density.law.family === 'student' || density.law.family === 'chi-squared') {
+		return buildPostBacDensityScene(spec, law, density.law, locale);
 	} else {
 		const lambdaText = density.law.lambda;
 		const lambda = Fraction.parse(lambdaText) ?? Fraction.ONE;
@@ -2852,7 +3235,9 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const law = spec.law;
 	if (law === null) throw new Error('Loi sans données');
 	if (law.binomial !== null) return buildBinomialScene(spec, law, locale);
+	if (law.binomialFloat != null) return buildBinomialFloatScene(spec, law, locale);
 	if (law.geometric !== null) return buildGeometricScene(spec, law, locale);
+	if (law.poisson != null) return buildPoissonScene(spec, law, locale);
 	if (law.uniform !== null) return buildUniformScene(spec, law, locale);
 	if (law.density !== null) return buildDensityScene(spec, law, locale);
 	const spoken = CROSS_TABLE_SPOKEN[locale];

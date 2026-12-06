@@ -464,6 +464,10 @@
 			{#if law.densityChart}
 				<!-- Loi à densité : la courbe et l'aire hachurée (manche 13, PR b) -->
 				<StatChart scene={law.densityChart} />
+				{#if law.chartNote}
+					<!-- χ²(ν), ν < 2 : la courbe part de l'infini, coupée en haut du cadre (L1b) -->
+					<div class="stat-mention">{law.chartNote}</div>
+				{/if}
 			{/if}
 			{#if law.chart}
 				<!-- `diagramme: oui` : les bâtons de la loi -->

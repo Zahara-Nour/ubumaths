@@ -96,7 +96,7 @@ describe('erreurs : un message, rien de dessiné', () => {
 	});
 
 	it('les erreurs du bloc, sans numéro de ligne', () => {
-		expect(refusal('.binomiale X 0 0,3')).toBe('B(n ; p) : n est un entier de 1 à 1 000');
+		expect(refusal('.binomiale X 0 0,3')).toBe('B(n ; p) : n est un entier de 1 à 1 000 000');
 		expect(refusal('.binomiale X 10 2')).toBe('B(n ; p) : p est un nombre entre 0 et 1');
 		expect(refusal('.binomiale X 10 0,3 P(Y ⩽ 2)')).toBe(
 			'probabilités : « P(Y ⩽ 2) » parle de Y, la variable est X'

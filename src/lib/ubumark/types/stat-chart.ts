@@ -170,8 +170,36 @@ export interface LawData {
 		threshold: LawThreshold | null;
 	} | null;
 	/**
+	 * Loi de Poisson (`X ~ P(λ)`, chantier lois-post-bac, L1b) : valeurs 0 à
+	 * `upTo` dans le tableau, puis « … » ; probabilités en flottants ; sinon null.
+	 */
+	poisson?: {
+		/** λ tel qu'écrit (`3`, `2,5`) */
+		lambda: string;
+		places: number;
+		/** Dernière valeur du tableau : `jusqu'à:`, sinon max(10, ⌈λ + 4√λ⌉) */
+		upTo: number;
+		/** Plus de 30 valeurs (λ grand, sans `jusqu'à:`) : ni tableau ni bâtons */
+		tableHidden: boolean;
+		/** Comme la loi binomiale ; `high` null : pas de borne haute */
+		queries: PoissonQuery[];
+		chart: boolean;
+	} | null;
+	/**
+	 * Loi binomiale au-delà de n = 1 000 (L1b) : les probabilités en flottants,
+	 * sans tableau ni bâtons ; sinon null (et `binomial` porte la loi exacte)
+	 */
+	binomialFloat?: {
+		n: number;
+		/** p tel qu'écrit */
+		p: string;
+		places: number;
+		queries: QueryInterval[];
+	} | null;
+	/**
 	 * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b ;
-	 * `X ~ N(μ ; σ²)`, 2026-10-09) : pas de tableau ; sinon null
+	 * `X ~ N(μ ; σ²)`, 2026-10-09 ; `T ~ T(ν)`, `K ~ χ²(ν)`, L1b) : pas de
+	 * tableau ; sinon null
 	 */
 	density: {
 		/** Paramètres tels qu'écrits (`0,5`, `1/3`) */
@@ -179,7 +207,11 @@ export interface LawData {
 			| { family: 'uniform'; a: string; b: string }
 			| { family: 'exponential'; lambda: string }
 			/** `X ~ N(μ ; σ²)` : μ et σ² tels qu'écrits (2026-10-09) */
-			| { family: 'normal'; mu: string; variance: string };
+			| { family: 'normal'; mu: string; variance: string }
+			/** `T ~ T(ν)`, loi de Student, ν réel > 0 (L1b, Q-L1-2) */
+			| { family: 'student'; nu: string }
+			/** `K ~ χ²(ν)`, loi du khi-deux, ν réel > 0 (L1b) */
+			| { family: 'chi-squared'; nu: string };
 		places: number;
 		queries: DensityQuery[];
 		/** `diagramme: oui` : la courbe de densité */
@@ -197,6 +229,19 @@ export interface LawData {
 		queries: QueryInterval[];
 		chart: boolean;
 	} | null;
+}
+
+/**
+ * Une probabilité d'une loi de Poisson (L1b) : comme `QueryInterval`, sans
+ * borne haute (`null`) quand l'événement ne s'arrête pas (P(X > 5)) — un
+ * infini ne survit pas au JSON
+ */
+export interface PoissonQuery {
+	display: string;
+	low: number;
+	high: number | null;
+	complement?: boolean;
+	condition?: { low: number; high: number | null };
 }
 
 /**
