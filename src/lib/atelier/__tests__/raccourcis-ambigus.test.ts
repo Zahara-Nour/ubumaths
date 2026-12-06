@@ -69,9 +69,12 @@ describe('le catalogue tranche, y compris à l’exécution', () => {
 				// refus en français (« Il n'y a pas de grandeur à convertir ») est juste
 				if (command.name === 'convert') runInput(s, '12[km]+300[m]');
 				const result = runInput(s, `.${alias} ${argument}`);
-				expect(result.kind, `.${alias}`).toBe('commande');
+				// `.somme` (K10b) se répond comme un calcul : exacte, approchée, « Garder »
+				expect(result.kind, `.${alias}`).toBe(command.name === 'sum' ? 'calcul' : 'commande');
 				const vide =
-					result.kind === 'commande' && result.output.trim() === '' && result.latex === undefined;
+					(result.kind === 'commande' || result.kind === 'calcul') &&
+					result.output.trim() === '' &&
+					result.latex === undefined;
 				expect(vide, `« .${alias} ${argument} » rend une ligne vide`).toBe(false);
 			}
 		}
