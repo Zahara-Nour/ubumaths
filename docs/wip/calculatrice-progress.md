@@ -5,17 +5,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3714 (K11b)._
+_Mis à jour le 2026-12-06, phase 0 de K9 écrite._
 
-- **État** : K11b mergée (#3714) : Statistiques à deux variables au lycée (grille x | y, droite,
-  a, b, G, r à 7 chiffres, « Prévoir » dans les deux sens, nuage) ; V188 corrigé au registre
-  (prévisions rangées `predictions`, noms en z ou en t) et clos. § « K11b — écriture », « revue ».
-- **Prochaine action** : à choisir par David (K10 Suites, ou autre). Lui dire les 3 écarts de
-  choix de « K11b — écriture » s'il ne les a pas lus.
-- **En attente de David** : le choix de la suite.
-- **Pièges en cours** : le registre direct ne connaît que `.linreg` (`.ajustement` = nom français,
-  traduit par la conduite). Écarts V218, L149, L150, L151 au registre.
-- **Worktree / branche** : aucun (K11b retirée).
+- **État** : K9 (Résoudre) choisie par David (« je te laisse choisir »). Phase 0 écrite :
+  § « K9 — phase 0 », sonde de 60 lignes dans la vraie ligne de Calculs (test jetable supprimé).
+- **Prochaine action** : attendre la validation de la phase 0 (Q-K9-1 à 6), puis tests rouges.
+- **En attente de David** : Q-K9-1 à Q-K9-6 (systèmes coupés en K9b ? sans intervalle ? etc.).
+- **Pièges en cours** : aucun solveur de systèmes dans mathAST ; en DEG, `résoudre cos(x) = 1/2`
+  répond en radians (seule la voie par f est juste). Écarts V218, L149, L150, L151 au registre.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
 
 ---
 
@@ -2119,3 +2117,85 @@ seule, 7 chiffres, `=` si elle tombe juste.
   grille x | y reste (`given … .catch('')`, test ajouté).
 - Laissés (mineurs) : a ou b en notation scientifique s'écrit `2,5 × 10⁻⁷x` (rare, correct) ;
   revenir à « Deux variables » rouvre « Données », la grille gardée (choix, pas un défaut).
+
+### K9 — phase 0 : Résoudre (2026-12-06, worktree `calculatrice-k9`, À VALIDER par David)
+
+**Sonde** (60 lignes `résoudre …` dans `runCalculsLine`, lycée, RAD et DEG, Résoudre marquée
+prête le temps du test) :
+
+- **Déjà juste** : 1er et 2nd degré (`x² − 4x + 1 = 3` → `S = {2 − √6 ; 2 + √6}`, V189 clos),
+  sans solution (`S = ∅`), `S = ℝ`, inéquations (`x² − 4x + 1 > 0`, `2x − 1 ≤ 5`), quotients
+  (`(x+1)/(x−2) ≥ 0` → `]−∞ ; −1] ∪ ]2 ; +∞[`), valeurs absolues (`|x − 3| < 2` → `]1 ; 5[`),
+  `ln(x) = 2` → `{e²}`, `ln(x) ≤ 1`, `ln(x − 1) < 0`, `eˣ = 3`, `e²ˣ − 3eˣ + 2 = 0` → `{0 ; ln 2}`,
+  bicarrée, `√x = 3`, degré 3 (`S ≈ {−1,8794 ; 0,3473 ; 1,5321}`, V190 clos), trigonométrie
+  (`cos(x) = 1/2` → famille en 2kπ ; `dans [0 ; 2π]` → `{π/3 ; 5π/3}`), autre lettre (`t² = 9`),
+  noms de la calculatrice (`a = 5` puis `x² = a` → `±√5` ; `g(x) = h(x)`, `g(x) > 0`), `x·eˣ = 1
+dans [−10 ; 10]` → `S ≈ {0,5671}`.
+- **Faux ou manquant** :
+  1. **Systèmes 2 × 2 : rien.** Aucun solveur de systèmes dans mathAST (grep) ; `2x + y = 5 ;
+x − y = 1`, `\begin{cases}`, « et » → « Je n'ai pas su lire cette expression ».
+  2. **Degrés** : `résoudre cos(x) = 1/2` en DEG répond en radians ; `dans [0 ; 360]` donne
+     114 solutions en π/3 (radians sur [0 ; 360]). Par une fonction (`f(x) = cos(x)` puis
+     `résoudre f(x) = 1/2`), c'est juste : `−60 + 360k ; 60 + 360k`, `dans [0 ; 360]` → `{60 ; 300}`
+     (le contexte relit le corps en degrés). K0-L3 l'avait renvoyé à K9.
+  3. **`ln(x) > 2` → « x > e² ≈ 7,39 »**, `eˣ > 2` → « x > ln 2 ≈ 0,69 » : pas la forme du lycée
+     (`S = ]e² ; +∞[`, l'exemple même de la décision 20). Défaut du registre, à inscrire.
+  4. **V197** (ouvert) : `1/(x³ − 3x + 1) > 0` → bornes à 16 chiffres.
+  5. **Sans intervalle, pas de solution exacte** (`x·eˣ = 1`) : refus qui montre l'écriture de
+     l'Atelier (« comme .résoudre x* e^{x}=1 dans [-10 ; 10] »).
+  6. **« sur » refusé**, « dans » accepté (`cos(x) = 1/2 sur [0 ; 2π]`, l'exemple de la
+     décision 20).
+  7. **Pas d'approchée à côté de l'exacte** (décision 14) : `S = {2 − √6 ; 2 + √6}` seul. Le
+     registre range pourtant les solutions d'une équation (`quantities`, C10a).
+  8. **Paramètre** : `x² = a` sans a → `S = {√a ; −√a} si a ≥ 0` (décision 20 : écarté).
+  9. Messages : `résoudre x²`, `résoudre 2 + 2` (V216), `x = 1 = 2` → phrases qui ne disent pas
+     ce qui manque.
+
+**Questions (recommandation en premier)** :
+
+- **Q-K9-1 Systèmes** : (a) **couper** : K9a = équations et inéquations (cette PR), K9b =
+  systèmes 2 × 2 linéaires, avec un solveur neuf au registre (mathAST, revue Opus) ; (b) tout
+  dans une PR. Reco (a) : le solveur est un morceau à lui seul.
+- **Q-K9-2 Sans intervalle et sans solution exacte** : (a) **chercher entre −10 et 10** et le
+  dire (« Valeurs cherchées entre −10 et 10 ; donne un intervalle pour chercher ailleurs. ») ;
+  (b) refuser en demandant un intervalle. Reco (a), comme la décision 20 le demande.
+- **Q-K9-3 L'intervalle dans l'application** : (a) **deux cases « de … à … », bornes comprises**,
+  vides = ℝ (`]0 ; π[` reste possible dans la ligne de Calculs) ; (b) une case où l'on tape
+  `[0 ; 2π]` avec ses crochets.
+- **Q-K9-4 L'approchée** : (a) **sous une équation à solutions exactes non décimales, une ligne
+  `≈ {−0,4494897 ; 4,449490}`** (7 chiffres, décision 14) ; inéquations : l'exacte seule ;
+  (b) aussi les bornes des inéquations (le registre ne les range pas : travail au registre).
+- **Q-K9-5 Le bloc de 12 touches** : **= < > ≤ ≥ √ x² ln eˣ cos π Outils** (sin, tan, |x|, e,
+  ▢^▢ dans Outils ; tout au clavier de l'ordinateur).
+- **Q-K9-6 L'écran** : (a) **comme Calculs** : les résolutions s'empilent, la dernière en bas ;
+  toucher une ligne propose « copier » (dans une question) et « reprendre » ; (b) une seule
+  résolution à la fois.
+
+**Comportements proposés (K9a, avec les recos)** :
+
+- **K9-N1** Lycée seulement (décision 11). Tuile « Résoudre » ; case « Équation ou inéquation »
+  (champ de Calculs, son clavier), cases « de » / « à » facultatives, ↵ résout. Réponse du
+  registre telle quelle (`S = …`), approchée en dessous (Q-K9-4).
+- **K9-N2** La commande `résoudre` est acceptée dans Calculs dès que Résoudre est présente (déjà
+  prévu par `APP_COMMANDS`) ; « sur » se lit comme « dans ».
+- **K9-N3** Degrés : en DEG, les deux membres sont relus en degrés comme le corps d'une fonction
+  (`inAngleUnit`) : `cos(x) = 1/2` → `S = {−60 + 360k ; 60 + 360k, k ∈ ℤ}` ; `dans [0 ; 360]` →
+  `{60 ; 300}`.
+- **K9-N4** Décision 32 complétée : `f(x) = 0` sur f existante → « Remplacer f » / « Résoudre » /
+  « Annuler » (Résoudre seulement si l'application est là).
+- **K9-N5** Noms : `a`, `f`, `g` de la calculatrice servent (`x² = a`, `f(x) = g(x)`).
+- **K9-L1** Sans solution exacte, sans intervalle : entre −10 et 10 (Q-K9-2), `S ≈ {…}`, la phrase.
+- **K9-L2** Au registre : `ln(x) > 2` → `S = ]e² ; +∞[` (défaut 3) ; V197 corrigé (4 décimales,
+  `S ≈`). Tests rouges avant.
+- **K9-L3** Trop de solutions dans l'intervalle (plus de 20) : « Trop de solutions dans cet
+  intervalle : prends-le plus petit. »
+- **K9-E1** Pas de signe (`x²`, `2 + 2`) → « Il manque le signe = (ou <, >, ≤, ≥) : résoudre
+  x² = 4. » ; deux signes (`x = 1 = 2`) → « Un seul signe = ou < par ligne. »
+- **K9-E2** Deux inconnues (`x + y = 1`) → « Deux inconnues : les systèmes ne sont pas encore dans
+  cette calculatrice. » (K9b) ; paramètre sans valeur (`x² = a`, a non défini) → « « a » n'a pas
+  de valeur : définis d'abord a (a = 5). »
+- **K9-E3** Les refus du registre en français, jamais l'écriture de l'Atelier (`.résoudre`, `*`).
+- **K9-E4** Collège : pas de Résoudre ; `résoudre` refusé comme aujourd'hui.
+- État gardé dans le navigateur (Zod, 50 résolutions au plus), dans une question : état local.
+- **Revue** : `code-reviewer` Opus (registre mathAST + correction de réponses). Vu à l'écran :
+  `pnpm voir` / sonde Playwright Chromium, iPhone et ordinateur.
