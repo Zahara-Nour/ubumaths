@@ -100,6 +100,28 @@ describe('lecture graphique — les calculs de la console', () => {
 		expect(touch, 'étiquettes de x et de f(x) séparées').toBe(false);
 	});
 
+	it('f(0) sur x² − 3 (axe des abscisses près du bas, point juste dessous) : les deux étiquettes ne se touchent pas (essais de David, 2026-12-06)', async () => {
+		// La fenêtre de la calculatrice pour x² − 3 : dessous, plus de place
+		grapheurStore.setViewport({ xMin: -10, xMax: 10, yMin: -5, yMax: 107 });
+		plotted('x^2-3', [0]);
+		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });
+		await settle();
+
+		const reading = container.querySelector('g.image-readings [data-source="console"]')!;
+		const [atBox, valueBox] = [...reading.querySelectorAll('rect.tooltip-bg')].map((r) => ({
+			left: attr(r, 'x'),
+			right: attr(r, 'x') + attr(r, 'width'),
+			top: attr(r, 'y'),
+			bottom: attr(r, 'y') + attr(r, 'height')
+		}));
+		const touch =
+			atBox.left < valueBox.right &&
+			valueBox.left < atBox.right &&
+			atBox.top < valueBox.bottom &&
+			valueBox.top < atBox.bottom;
+		expect(touch, 'étiquettes de x et de f(x) séparées').toBe(false);
+	});
+
 	it('E28 — f(2) sur x² : l’étiquette de x reste au-dessus de l’axe', async () => {
 		plotted('x^2', [2]);
 		const { container } = await render(GraphSVG, { context: grapheurContext(grapheurStore) });

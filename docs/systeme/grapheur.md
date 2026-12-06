@@ -166,8 +166,10 @@ pointillés de la couleur de la courbe le trait de `(a ; 0)` au point puis du po
 10¹⁵, toujours `≈` en écriture scientifique, `1 × 10²¹`, les centièmes n'y étant plus sûrs). Rien hors de
 l'ensemble de définition ni hors de la restriction (`readingAt`). Quand f(a) est proche de 0, la
 boîte de `f(a)` recouvre celle de `a` : `a` passe **sous** l'axe (`GraphLabel` `below`,
-`labelBoxCenterYBelow`), si dessous ne la recouvre pas aussi ; les deux boîtes se comparent par
-`labelBoxRect` / `labelRectsOverlap` (`label-box.ts`, E28).
+`labelBoxCenterYBelow`), si dessous ne la recouvre pas aussi ; sinon (axe des abscisses près du
+bas du cadre, où dessous ne tient pas) `a` passe **à gauche** de son point (`GraphLabel` `left`,
+`labelBoxSpan(…, toLeft)`), au-dessus puis dessous. Les deux boîtes se comparent par
+`labelBoxRect` / `labelRectsOverlap` (`label-box.ts`, E28 ; essais de la calculatrice, 2026-12-06).
 
 Le point glissant (`ReadingSliders`) est un `role="slider"` en **HTML, à côté du SVG** : le SVG est
 `aria-hidden` et enveloppé dans `role="img"`, dont les enfants ne sont pas atteignables. `GraphSVG`
