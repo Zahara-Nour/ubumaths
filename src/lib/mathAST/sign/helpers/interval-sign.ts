@@ -212,7 +212,9 @@ export function analyzeExpressionStructure(expr: MathNode, variable: string): Ex
  *
  * @param expr - The expression to analyze
  * @param variable - The variable name
- * @param interval - The interval to determine sign on
+ * @param interval - The interval to determine sign on. Signe lu à l’INTÉRIEUR de
+ *   l’intervalle : une borne fermée où l’expression s’annule n’est pas vue
+ *   (`x − 2` sur [2 ; 5] rend `positive`) ; `analyzeSign` découpe les zéros en points.
  * @returns The sign of the expression on the interval
  *
  * @example

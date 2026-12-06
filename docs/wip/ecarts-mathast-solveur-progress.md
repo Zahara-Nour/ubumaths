@@ -1,18 +1,18 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 (V164, socle du signe) en cours
+status: PR 1 (V164, socle du signe) ouverte
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la première PR._
+_Mis à jour le 2026-12-06, PR 1 ouverte._
 
-- **État** : phase 0 validée (11 écarts). PR 1 (V164 + socle du signe) codée et commitée sur la branche (non poussée) : `sign/__tests__/regles-simples.test.ts` (29 tests, rouges avant), règles affine / trinôme / somme / a^u > 0 dans `interval-sign.ts`, signe facteur par facteur (`sampleSignByFactors`), forme écrite d'un produit comparé à 0 (`solve/inequality`), f′ factorisée reprise seulement quand f′ calculée est lue « nulle » sur un intervalle (`variations/compute.ts` ; partout, elle cassait 5 tests des variations périodiques). 5 tests du refus « au-delà de 100 » (#3552) passés à la bonne réponse.
-- **Prochaine action** : relancer la suite (`pnpm test:server src/lib/mathAST src/lib/atelier src/lib/math-terminal src/lib/questions`) : FAITE le 2026-12-06, verte (45 582 tests, après la reprise limitée de f′ factorisée) ; reste `check:incremental`, `types:cliquet`, `docs:check-a-jour --depuis origin/main`, `merge origin/main` (branche en retard), revue `code-reviewer` opus, PR 1. Puis PR 2 (V145 à V149), PR 3 (V141, V142, V150, V197, V198).
-- **En attente de David** : rien (phase 0 entièrement validée le 2026-12-06).
+- **État** : phase 0 validée (11 écarts). PR 1 (V164 + socle du signe) ouverte : règles affine / trinôme / somme / a^u > 0, signe facteur par facteur (`sampleSignByFactors`), forme écrite d'un produit comparé à 0, f′ factorisée reprise si f′ lue « nulle ». Revue opus : 1 important corrigé (facteur minuscule lu « nul » → réponse fausse « complete » ; un « nul » d'échantillonnage d'un facteur vaut « inconnu », 2 tests rouges avant).
+- **Prochaine action** : merger la PR 1 à la CI verte (`pnpm pr:merger`). Puis PR 2 (V145 à V149), PR 3 (V141, V142, V150, V197, V198).
+- **En attente de David** : rien.
 - **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`. `canonicalForm` DÉVELOPPE les produits, et `differentiate` rend f′ développée : le signe se lit sur la forme écrite ou factorisée.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-solveur` · `fix/ecarts-mathast-solveur`.
 
@@ -72,3 +72,9 @@ Découpage en PR (proposé) : PR 1 socle du signe (V164) · PR 2 familles pério
 PR 3 le reste (V141, V142, V150, V197, V198).
 
 ## Journal
+
+### 2026-12-06 — PR 1 : revue et ouverture
+
+- `merge origin/main` propre ; `check:incremental` 0, cliquet tenu, `docs:check-a-jour` vert ; suite verte (45 600 tests).
+- Revue `code-reviewer` (opus) : **important** — `(e^(-x)-e^(-2x))*(x-70) > 0` rendait `complete ]-∞ ; 0[` (faux ; `main` : `partial`). La forme écrite trouve maintenant les zéros 0 et 70 ; sur ]70 ; +∞[ le facteur e^{−x} − e^{−2x} (≈ 10⁻³¹) était lu « nul ». Corrigé dans `sampleSignByFactors` : « nul » d'échantillonnage d'un facteur = « inconnu », et le « nul » du produit entier ne se croit pas non plus → `partial`. Mineur 3 : doc de `determineSignOnInterval` (signe à l'intérieur de l'intervalle).
+- **Limite connue, non inscrite au registre** (cas voisin sans cas réel d'élève) : la forme DÉVELOPPÉE écrite `x*e^(-x) - 50*e^(-x) > 0` rend toujours ∅ (même chose sur `main`) ; même cause que V164 (somme minuscule échantillonnée « nulle »). À inscrire si un élève la tape.

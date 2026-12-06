@@ -119,3 +119,23 @@ describe('x⁴ + eˣ : le signe se démontre sans les zéros', () => {
 		expect(solved(input)).toBe(expected);
 	});
 });
+
+describe('un facteur échantillonné « nul » ne fait pas conclure (revue de V164)', () => {
+	// e^{−x} − e^{−2x} vaut ≈ 10⁻³¹ vers 70 : seul, il se lit « nul ». Le
+	// produit répondait alors « complete ]−∞ ; 0[ », faux (vrai :
+	// ]−∞ ; 0[ ∪ ]70 ; +∞[) ; `main` disait « partial », honnête. Ce « nul »
+	// d'échantillonnage vaut « inconnu ».
+	it('(e^{−x} − e^{−2x})·(x − 70) > 0 est « partial », pas « complete » sur une réponse fausse', () => {
+		expect(solved('(e^(-x)-e^(-2x))*(x-70) > 0')).toMatch(/^partial /);
+	});
+
+	it('le signe de (e^{−x} − e^{−2x})·e^{2x}·(x − 70)·(x − 80) n’est pas « nul » après 70', () => {
+		const result = analyzeSign(parseCustom('(e^(-x)-e^(-2x))*e^(2*x)*(x-70)*(x-80)'), {
+			variable: 'x'
+		});
+		const after70 = result.signedIntervals.filter(
+			(piece) => piece.interval.kind === 'interval' && piece.interval.lower.type === 'open'
+		);
+		expect(after70.map((piece) => piece.sign)).not.toContain('zero');
+	});
+});

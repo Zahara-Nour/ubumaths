@@ -216,9 +216,20 @@ export function sampleSignByFactors(
 ): Sign {
 	const structure = analyzeExpressionStructure(expr, variable);
 	const factors = structure.components ?? [];
+	// Un « nul » lu par échantillonnage ne se croit pas pour un facteur : un
+	// facteur minuscule de signe certain (e^{−x} − e^{−2x} ≈ 10⁻³¹ vers 70)
+	// rendait tout le produit « nul », et `(e^(-x)-e^(-2x))*(x-70) > 0` une
+	// réponse fausse donnée pour complète (revue de V164). Il vaut « inconnu »,
+	// et le « nul » du produit entier échantillonné, minuscule lui aussi, ne se
+	// croit pas davantage : le signe reste inconnu, la réponse « partielle ».
+	let sampledZeroFactor = false;
 	const factorSign = (factor: MathNode): Sign => {
 		const sign = determineSignOnInterval(factor, variable, interval);
-		return sign !== 'unknown' ? sign : sampleSignByFactors(factor, variable, interval, options);
+		if (sign !== 'unknown') return sign;
+		const sampled = sampleSignByFactors(factor, variable, interval, options);
+		if (sampled !== 'zero') return sampled;
+		sampledZeroFactor = true;
+		return 'unknown';
 	};
 
 	let combined: Sign = 'unknown';
@@ -229,9 +240,9 @@ export function sampleSignByFactors(
 	} else if (structure.type === 'quotient' && factors.length === 2) {
 		combined = signOfQuotient(factorSign(factors[0]), factorSign(factors[1]));
 	}
-	return combined !== 'unknown'
-		? combined
-		: sampleSignOnInterval(expr, variable, interval, options);
+	if (combined !== 'unknown') return combined;
+	const whole = sampleSignOnInterval(expr, variable, interval, options);
+	return whole === 'zero' && sampledZeroFactor ? 'unknown' : whole;
 }
 
 /**
