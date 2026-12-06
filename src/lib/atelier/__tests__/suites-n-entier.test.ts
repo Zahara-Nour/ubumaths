@@ -357,10 +357,19 @@ describe('revue de V162 : une valeur minuscule au-delà de 100, refus et pas une
 		}
 	});
 
-	it('.variations de (x-101)e^(-x) : décroissante sur ]102 ; +∞[, f′ lue factorisée (V164)', () => {
+	it('.variations de (x-101)e^(-x) : jamais « constante » sur ]102 ; +∞[', () => {
+		// f′ y est « inconnue », pas « nulle » : la forme factorisée n'est reprise
+		// que sur un signe nul (V164), le refus honnête reste au-delà de 100
 		const read = both('.variations f', ['f(x) = (x-101)*e^(-x)']);
 		for (const side of [read.registre, read.atelier]) {
-			expect(side.output ?? '').toContain(']102 ; +∞[ : -  (f décroissante)');
+			expect(side.output ?? '').toContain(']102 ; +∞[ : ?  (sens indéterminé)');
+		}
+	});
+
+	it('.variations de (x-60)e^(-x) : décroissante sur ]61 ; +∞[, f′ lue factorisée (V164)', () => {
+		const read = both('.variations f', ['f(x) = (x-60)*e^(-x)']);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.output ?? '').toContain(']61 ; +∞[ : -  (f décroissante)');
 		}
 	});
 });
