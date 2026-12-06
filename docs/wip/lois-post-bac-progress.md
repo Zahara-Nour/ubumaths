@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, cadrage complet D1 à D8 (aucune PR)._
 
 - **État** : cadrage, graphiques (D6) et ressources (D8) tranchés par David, aucun code.
 - **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; précision loin du centre ; approximations annoncées ; loi d'une somme ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
-- **En attente de David** : rien. Question ouverte pour la phase 0 concernée : quelle convention de calculatrice pour les quartiles de comparaison (D8) ?
+- **En attente de David** : rien.
 - **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes. Valeurs de référence : SciPy à installer à part sur le Mac, hors du projet.
 - **Worktree / branche** : aucun pour l'instant.
 
@@ -33,7 +33,7 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
   - **Garder (17)** :
     - lois et calculs : loi d'une somme de deux variables ; approximations annoncées (valeur exacte et écart à côté) ; calculs précis loin du centre et pour n > 1000 ; valeurs de référence calculées par SciPy pour nos tests automatiques ;
     - indicateurs : centrer-réduire une liste (score z) ; regrouper une liste en classes ; coefficient de variation ; mode ; covariance affichée ;
-    - quartiles : garder **en plus** la convention des calculatrices, pour la comparer aux quartiles du programme (commentaire de David ; la convention du programme reste celle de l'Atelier). Question ouverte : quelle calculatrice (TI, Casio et NumWorks ne calculent pas pareil) ;
+    - quartiles : garder **en plus** la convention des calculatrices, pour la comparer aux quartiles du programme (commentaire de David ; la convention du programme reste celle de l'Atelier). **Tranché (David, 2026-12-06)** : la méthode des deux moitiés (Q1 = médiane de la moitié basse, Q3 = médiane de la moitié haute, médiane exclue si n impair), nommée par la méthode et non par une marque, affichée après celle du programme : « Q1 = 7, Q3 = 14 (méthode des deux moitiés, celle de certaines calculatrices : Q1 = 6, Q3 = 16) ». Vérifié dans `extern/numworks-epsilon` : NumWorks suit la convention du programme en France (`country_preferences.csv`, `CumulatedFrequency`), les deux moitiés ailleurs ; TI et Casio (réglage « Std ») à vérifier sur la doc des constructeurs en phase 0.
     - tests (lot 2) : comparer deux proportions ; test z d'une moyenne (σ connu) ;
     - présentation des réponses : réponse de test toujours bâtie pareil ; hypothèses en clair, unilatéral ou bilatéral ; valeur critique et région de rejet ; erreur-type et marge d'erreur ; conditions d'application rappelées ;
     - simulation : tirer au hasard dans une liste, avec ou sans remise.
