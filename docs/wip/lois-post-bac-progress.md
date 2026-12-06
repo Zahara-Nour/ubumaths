@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-06, après #3732 (L1f-a)._
 
 - **État** : L1a à L1e mergées, #3725, #3728, **L1f-a mergée (#3732)** : F dessinée à côté de la loi, quantile lu sur F, écran et PDF. Reste **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier pour afficher F.
-- **Prochaine action** : L1f-b — phase 0 (comportements du curseur et du bouton) à faire valider par David avant de coder.
+- **Prochaine action** : L1f-b — phase 0 VALIDÉE (§ 6f de la phase 0, « je suis tes recos », Q-F-1 à Q-F-4 en (a)) : coder (tests d’abord).
 - **En attente de David** : rien.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
 - **Worktree / branche** : aucun (L1f-a retiré) ; L1f-b : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
@@ -341,3 +341,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : L1a. Référence mpmath : `mp.quad` juge sa convergence en erreur ABSOLUE, faux à 10⁻⁸ sur un intégrande de 10⁻³⁰⁰ → normaliser par f(a). Revue opus : 3 erreurs numériques corrigées (débordement de x/m dans la déviance, quantile sous-dépassé rendu faux sans signal, quantile `lower` près de 1 qui perdait 7 chiffres), ressemblance des fractions continues avec jStat (forme Numerical Recipes) supprimée par une réécriture depuis DLMF 8.9.2 et 8.17.22 avec un Lentz générique. Laissés : χ² à ν < 10⁻³ (queue haute à 10⁻⁹, écrit dans la doc), `logGamma` près de 1 et 2 (sans effet), coût d'arrêt près de u = 0.
 - 2026-12-06 : #3728 (plafond) — `lawValueLine` range le flottant entier quand la fraction exacte passe 15 chiffres (`STORED_FRACTION_DIGITS`, `tooLongFraction`) ; la note « ≈ …, rangée sans arrondi » est écrite aussi pour une valeur exacte ainsi plafonnée.
 - 2026-12-06 : L1f-a — F dessinée (courbe ou escalier) à côté de la loi, quantile lu sur F, écran et PDF ; L1f découpée en L1f-a et L1f-b (curseur).
+- 2026-12-06 : phase 0 de L1f-b (curseur, bouton « Répartition ») écrite, § 6f ; validée par David (« je suis tes recos »).

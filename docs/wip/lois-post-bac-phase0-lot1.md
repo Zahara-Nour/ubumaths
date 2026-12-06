@@ -236,7 +236,7 @@ montrent déjà F ; les autres lois, jamais dans l'Atelier.
   donnée par un tableau, somme `S = X + Y` posée par tableau.
 - **Limite** : le choix reste quand on retape la ligne ou qu'on revient sur la page ? → **Q-F-4**.
 
-**Questions à David (L1f-b)**
+**Questions à David (L1f-b) — tranchées le 2026-12-06 : « je suis tes recos », (a) partout ; départ à la médiane, pas d’un centième, bouton « Répartition »**
 
 - **Q-F-1** : où le curseur apparaît : (a) partout à l'écran (Atelier, fiche, cours), **sauf dans
   une question d'exercice** où il donnerait la réponse (« calcule P(X ⩽ 4) ») (recommandé) ;
