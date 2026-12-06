@@ -39,6 +39,7 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 | intégrer (primitive)            | `.intégrer EXPR [pour VAR]`                                  | `.intégrer x^2`                                                      |
 | intégrer (définie)              | `.intégrer EXPR de A à B [pour VAR]`                         | `.intégrer x de 3 à a` · `.intégrer sqrt(x) de 0 à 1/2`              |
 | résoudre                        | `.résoudre ÉQUATION [pour VAR] [dans INTERVALLE]`            | `.résoudre sin(x)=0 dans [0;2\pi]`                                   |
+| résoudre (système)              | `.résoudre ÉQ1 et ÉQ2` (ou `ÉQ1 ; ÉQ2`)                      | `.résoudre 2x+y=5 et x-y=1` → `S = {(2 ; 1)}`                        |
 | évaluer                         | `.évaluer EXPR en VAR=VALEUR [; VAR=VALEUR…]`                | `.évaluer x^2 en x=3` · `.évaluer 2a+3b en a=1,5 ; b=2`              |
 | équivalent                      | `.équivalent EXPR et EXPR`                                   | `.équivalent (x+1)^2 et x^2+2x+1`                                    |
 | limite                          | `.limite EXPR en POINT[+\|-]`                                | `.limite (x^2-1)/(x-1) en 1` · `.limite 1/x en 0+`                   |
@@ -86,6 +87,13 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
   `mathAST/cli/core/context-arguments.ts`) — jamais la variable après `pour` ni la lettre après
   `en`. Une lettre nommée qui vaut déjà quelque chose est refusée : `.dériver a^2 pour a` et
   `.évaluer 2a en a=1` avec `a = 2` → « a vaut déjà 2… ».
+- **`et`** (`.résoudre`, systèmes, K9b du chantier `calculatrice`, 2026-12-06) : deux équations du
+  premier degré à deux inconnues, séparées par `et` ou par un `;` de premier niveau (le `;` ne
+  sépare un système que si les deux morceaux ont chacun un signe de relation : `.résoudre 3 = 2t ; t`
+  reste une équation en t). Les inconnues sont les deux lettres sans valeur, couple dans l'ordre
+  alphabétique ; une variable tapée (`pour`, `; t`) est ignorée ; `dans` est refusé (« Pas
+  d'intervalle pour un système. »). Détail : [mathast/README.md](mathast/README.md), « Systèmes de
+  deux équations ».
 - **`dans`** (`.résoudre`, `.variations`, lot 2 de l'intervalle, 2026-10-13) : un intervalle borné
   comme avant, ou tout ce que lit `parseStudentDomain` — borne infinie (`[0;+∞[`), réunion,
   `ℝ \ {0}` (`studyDomain`, `src/lib/mathAST/domain/study.ts`). L'ensemble d'une fonction de l'atelier

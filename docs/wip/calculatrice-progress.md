@@ -5,19 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3717 (K9a)._
+_Mis à jour le 2026-12-06, K9b prêt, PR ouverte._
 
-- **État** : K9a mergée (#3717) : application Résoudre (équations et inéquations, lycée),
-  `résoudre` dans Calculs, « Résoudre » dans la question de la décision 32 ; au registre,
-  `ln(x) > 2` → `S = ]e² ; +∞[`, V197 clos, solutions rangées avec `dans`. § « K9a — écriture »,
-  « K9a — revue ».
-- **Prochaine action** : à choisir par David : K9b (systèmes 2 × 2, solveur neuf au registre,
-  phase 0 d'abord) ou K10 Suites.
-- **En attente de David** : le choix de la suite ; savoir que l'Atelier répond aussi `e^x > 5` →
-  `S = ]ln 5 ; +∞[` (avant : `x > ln 5 ≈ 1,61`), le seuil `n > … ≈` restant pour les suites.
-- **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, V223, L149, L150,
-  L151 au registre.
-- **Worktree / branche** : aucun (K9a retirée).
+- **État** : K9b (systèmes 2 × 2) écrit, revu (Opus, 4 points corrigés), vu à l'écran ; PR
+  ouverte sur `feat/calculatrice-k9b` (n° dans `gh pr list --search head:feat/calculatrice-k9b`).
+- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis « Reprendre ici » sur `main`,
+  et le lot suivant du découpage (§ « Découpage proposé »).
+- **En attente de David** : rien.
+- **Pièges en cours** : registre : « ; » sépare un système si chaque morceau a un signe (la
+  calculatrice fait pareil depuis la revue) ; `pour x` ignoré avec un système. Écarts V218,
+  V223, L149–L151.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k9b` · `feat/calculatrice-k9b`.
 
 ---
 
@@ -2313,3 +2311,52 @@ aussi `.résoudre 2x + y = 5 et x − y = 1`, même réponse, sans étapes.
 - **Découpage** : une PR, comme K9a — registre (agent `mathast-expert`, Opus, tests rouges
   d'abord), puis calculatrice. **Revue** `code-reviewer` Opus. Vu à l'écran : sonde Playwright
   Chromium, téléphone et ordinateur.
+
+**Validé par David (2026-12-06, « je valide tes recos »)** : Q-K9b-1 (a) « et » et `;`,
+Q-K9b-2 (a) bouton « + une équation », Q-K9b-3 (a) `S = {(x ; 1 − x), x ∈ ℝ}`, Q-K9b-4 (a) refus
+hors premier degré. Comportements K9b validés. Worktree `calculatrice-k9b`, branche
+`feat/calculatrice-k9b`.
+
+### K9b — écriture (2026-12-06, branche `feat/calculatrice-k9b`)
+
+- **Registre** (agent `mathast-expert`, Opus ; 27 rouges sur 28 avant) : `linear-system.ts`
+  (a·u + b·v + c = 0 sur la forme développée, Cramer exact ; couple, ∅, infinité, ℝ², pas du
+  premier degré), `solve-system.ts` (découpage « et » / « ; », refus `INPUT_REFUSED`, réponse),
+  `exactCoordinateQuantity` (`solve-latex.ts`), branchement dans `solve.command.ts` ; la
+  conduite ne devine plus la variable d'un système (`line.ts`). Réponses : `S = \left\{ \left( 2
+\,;\, 1 \right) \right\}`, `S = \left\{ \left( x \,;\, 1 - x \right),\; x \in \mathbb{R} \right\}`,
+  `S = \emptyset`, `S = \mathbb{R}^2`, préfixe `\text{Couples } \left( a \,;\, b \right) :`.
+  `quantities` (couple unique) : `solution1`, `solution2`, label = la lettre, `value` pleine
+  précision, `exact`, `fraction`. Refus du registre : premier degré, taille (« Je ne résous que
+  les systèmes de deux équations à deux inconnues. »), inéquations (« … pas encore pris en
+  charge »), intervalle, une seule inconnue. Doc : `mathast/README.md`, `atelier-syntaxe.md`.
+- **Calculatrice** : `equationsOf` / `equationRefusal` (`resoudre.ts`), refus avant le registre
+  (trois équations, x y z, paramètre, intervalle, « ajoute une deuxième équation ») ; `system`
+  (pas de recherche entre −10 et 10) ; `solveLineOf` / `requestOf` avec `second` ;
+  `ResoudreApp.svelte` : « + une équation », l'autre équation sur un bouton, « − une équation »,
+  système dans l'historique. Doc : `calculatrice.md`.
+- **Fin d'écriture** : attentes des tests au format du registre (`\left( 2 \,;\, 1 \right)`,
+  `\dfrac`) ; `solutionsApprox` écrit l'approchée du couple, `\left\{ \left( 2{,}2 \,;\, -0{,}6
+\right) \right\}`. Doc : `conduite.md` (couple rangé, aucune lettre devinée).
+- **Vu à l'écran** (sonde Playwright Chromium, téléphone 390 et ordinateur 1440, serveur du
+  worktree sur 5180, 0 erreur de console) : « + une équation », la première sur son bouton ;
+  `x + 2y = 1 et 2x − y = 5` → `S = {(11/5 ; −3/5)} = {(2,2 ; −0,6)}` ; `x + y = 2 et x − 2y = 3`
+  → `{(7/3 ; −1/3)} ≈ {(2,333333 ; −0,3333333)}` ; `x + y = 1 et x + y = 2` → `S = ∅` ; le
+  système reste ouvert après la réponse.
+
+### K9b — revue (2026-12-06, `code-reviewer` Opus : « à corriger », aucun bloquant)
+
+Solveur juste sur une quarantaine de cas (N1–N4, L1–L3, fractions, décimaux, √2, π, refus).
+Corrigés, chacun avec un test rouge avant :
+
+1. Régression : `résoudre x^2=4;x` (inconnue nommée après « ; ») était refusé « il manque le
+   signe » par la calculatrice → le morceau sans signe reste avec son équation (`equationsOf`).
+2. `x + z = 1 et x − z = 0` refusé « trois inconnues » → le refus `z` seulement avec x et y.
+3. K9b-E3 : la phrase validée « Les systèmes d'inéquations ne sont pas dans cette calculatrice. »
+   (la calculatrice refuse avant le registre).
+4. K9b-N2 avec d'autres lettres (`a + b = 3 et a − b = 0`) : l'approchée manquait derrière le
+   préfixe « Couples (a ; b) ».
+
+Non retenu : déterminant nul à 1e-10 près (`linear-system.ts`, `0,000001x + …` → ∅) — aucun cas
+d'élève, et une comparaison exacte raterait `√2·√2 − 2`. L'historique (flèche haut) ne rappelle
+que la première équation d'un système (petit manque, laissé).

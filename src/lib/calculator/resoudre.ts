@@ -6,16 +6,18 @@
  * Calculs (`résoudre …`). Ce module dit ce que la calculatrice fait AUTOUR :
  *
  * - avant le registre, les refus qui expliquent : pas de signe, deux signes,
- *   deux inconnues (les systèmes viennent avec K9b), un paramètre sans valeur
+ *   deux inconnues sans deuxième équation, un paramètre sans valeur
  *   (décision 20 : écarté), une équation trigonométrique en degrés (K9-N3 :
  *   Résoudre travaille en radians) ; « sur » se lit « dans » ;
+ * - un système 2 × 2 (K9b) : deux équations, « et » ou « ; » entre elles
+ *   (Q-K9b-1) ; pas d'intervalle, pas de troisième équation ni inconnue ;
  * - sans solution exacte et sans intervalle, la même ligne entre −10 et 10,
  *   et la phrase qui le dit (Q-K9-2) ;
  * - après, l'approchée des solutions d'une équation, d'après les grandeurs
  *   rangées du registre (`quantities`, C10a ; Q-K9-4) ; trop de solutions
  *   (K9-L3) : un refus ;
  * - la ligne que l'application Résoudre envoie (l'équation, deux bornes
- *   comprises ou aucune, Q-K9-3).
+ *   comprises ou aucune, Q-K9-3 ; ou deux équations, Q-K9b-2).
  *
  * @module calculator/resoudre
  */
@@ -31,6 +33,8 @@ import type { CalculsLine } from './storage';
 /** Ce que l'élève a tapé dans l'application Résoudre (LaTeX des cases). */
 export interface SolveRequest {
 	readonly equation: string;
+	/** La deuxième équation d'un système (bouton « + une équation », Q-K9b-2) ; absente ou vide : une équation */
+	readonly second?: string;
 	/** Les bornes de l'intervalle, comprises ; vides toutes deux : ℝ */
 	readonly from: string;
 	readonly to: string;
@@ -49,7 +53,13 @@ export interface ResoudreSettings {
 
 /** Ce que la ligne `.résoudre …` devient avant le registre. */
 export type SolvePreparation =
-	| { readonly ok: true; readonly text: string; readonly interval: boolean }
+	| {
+			readonly ok: true;
+			readonly text: string;
+			readonly interval: boolean;
+			/** Un système (K9b) : pas de recherche entre −10 et 10 */
+			readonly system: boolean;
+	  }
 	| { readonly ok: false; readonly message: string };
 
 // Constantes
@@ -65,6 +75,8 @@ export const MAX_BOUND_LENGTH = 200;
 
 const LINE_PREFIX = `\\text{${SOLVE_COMMAND} }`;
 const LINE_INTERVAL = '\\text{ dans }[';
+/** Entre les deux équations d'un système, dans la ligne de l'application. */
+const LINE_AND = '\\text{ et }';
 
 /** L'intervalle de recherche sans solution exacte (Q-K9-2). */
 export const SEARCH_INTERVAL = '[-10;10]';
@@ -79,7 +91,10 @@ export const MAX_SOLUTIONS = 20;
 
 const MISSING_SIGN = 'Il manque le signe = (ou <, >, ≤, ≥) : résoudre x² = 4.';
 const TWO_SIGNS = 'Un seul signe = ou < par ligne.';
-const SYSTEMS = 'Deux inconnues : les systèmes ne sont pas encore dans cette calculatrice.';
+const SECOND_EQUATION = 'Deux inconnues : ajoute une deuxième équation (… et x − y = 1).';
+const TWO_BY_TWO = 'Cette calculatrice résout les systèmes de deux équations à deux inconnues.';
+const SYSTEM_INTERVAL = 'Pas d’intervalle pour un système.';
+const SYSTEM_INEQUALITY = 'Les systèmes d’inéquations ne sont pas dans cette calculatrice.';
 const DEGREES = 'Résoudre travaille en radians : passe en RAD.';
 const TOO_MANY = 'Trop de solutions dans cet intervalle : prends-le plus petit.';
 const NOTHING_FOUND =
@@ -102,6 +117,9 @@ const RELATION =
 /** sin, cos, tan et leurs réciproques, en LaTeX (`\cos`) ou en texte. */
 const TRIGONOMETRY = /(?<![A-Za-z])(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
 
+/** « et » entre deux équations (texte de `calcTextOf`). */
+const AND_WORD = /\s+et\s+/;
+
 /** `dans …` ou `sur …` après l'équation (texte de `calcTextOf`). */
 const INTERVAL_WORD = /\s(dans|sur)\s/;
 
@@ -110,6 +128,12 @@ const NOT_UNKNOWNS: ReadonlySet<string> = new Set(['e', 'pi', 'π', 'i']);
 
 /** Les solutions rangées par le registre (C10a) : `solution1`, `solution2`… */
 const SOLUTION_ID = /^solution\d+$/;
+
+/** La réponse d'un système : un couple dans l'ensemble (`S = {(2 ; 1)}`). */
+const COUPLE_ANSWER = 'S = \\left\\{ \\left(';
+
+/** Des inconnues autres que x et y : la réponse dit l'ordre (« Couples (a ; b) : S = … »). */
+const COUPLES_NAMED = '\\text{Couples }';
 
 /** Le séparateur des solutions d'une réponse `S = {…}`. */
 const SOLUTION_SEPARATOR = '\\,;\\,';
@@ -124,7 +148,12 @@ export function solveLineOf(request: SolveRequest): Checked {
 	const equation = request.equation.trim();
 	const from = request.from.trim();
 	const to = request.to.trim();
+	const second = request.second?.trim() ?? '';
 	if (equation === '') return { ok: false, message: 'Tape une équation ou une inéquation.' };
+	// Deux équations : un système, sans intervalle (les cases « de / à » disparaissent)
+	if (second !== '') {
+		return { ok: true, latex: `${LINE_PREFIX}${equation}${LINE_AND}${second}` };
+	}
 	if ((from === '') !== (to === '')) {
 		return { ok: false, message: 'Donne les deux bornes, ou aucune.' };
 	}
@@ -140,7 +169,16 @@ export function requestOf(latex: string): SolveRequest | null {
 	if (!latex.startsWith(LINE_PREFIX)) return null;
 	const rest = latex.slice(LINE_PREFIX.length);
 	const at = rest.lastIndexOf(LINE_INTERVAL);
-	if (at === -1 || !rest.endsWith(']')) return { equation: rest, from: '', to: '' };
+	if (at === -1 || !rest.endsWith(']')) {
+		const and = rest.indexOf(LINE_AND);
+		if (and === -1) return { equation: rest, from: '', to: '' };
+		return {
+			equation: rest.slice(0, and),
+			second: rest.slice(and + LINE_AND.length),
+			from: '',
+			to: ''
+		};
+	}
 	// Les bornes, coupées au « ; » hors des accolades et crochets (`\sqrt[3]{2}`)
 	const inside = rest.slice(at + LINE_INTERVAL.length, -1);
 	const cut = topLevelSemicolon(inside);
@@ -152,8 +190,8 @@ function topLevelSemicolon(text: string): number {
 	let depth = 0;
 	for (let index = 0; index < text.length; index++) {
 		const char = text[index];
-		if (char === '{' || char === '[') depth++;
-		else if (char === '}' || char === ']') depth--;
+		if (char === '{' || char === '[' || char === '(') depth++;
+		else if (char === '}' || char === ']' || char === ')') depth--;
 		else if (char === ';' && depth === 0) return index;
 	}
 	return -1;
@@ -182,28 +220,99 @@ export function prepareSolveLine(
 	const equation = (word === null ? argument : argument.slice(0, word.index)).trim();
 	const interval = word === null ? '' : argument.slice(word.index + word[0].length).trim();
 
-	const signs = equation.match(RELATION)?.length ?? 0;
-	if (signs === 0) return { ok: false, message: MISSING_SIGN };
-	if (signs > 1) return { ok: false, message: TWO_SIGNS };
-	if (settings.degrees && TRIGONOMETRY.test(equation)) return { ok: false, message: DEGREES };
-	for (const [, name] of equation.matchAll(FUNCTION_CALL)) {
-		if (!settings.functionNames.includes(name)) {
-			return {
-				ok: false,
-				message: `« ${name} » n’est pas définie : définis-la d’abord, comme ${name}(x) = 2x + 3.`
-			};
+	const equations = equationsOf(equation);
+	for (const one of equations) {
+		const refused = equationRefusal(one, settings);
+		if (refused !== null) return { ok: false, message: refused };
+	}
+
+	// Un système (K9b) : le registre le résout ; la calculatrice dit ce qu'elle n'a pas
+	if (equations.length > 1) {
+		if (equations.length > 2) return { ok: false, message: TWO_BY_TWO };
+		if (interval !== '') return { ok: false, message: SYSTEM_INTERVAL };
+		if (equations.some((one) => one.match(RELATION)?.[0] !== '=')) {
+			return { ok: false, message: SYSTEM_INEQUALITY };
 		}
+		const unknowns = [...new Set(equations.flatMap((one) => unknownLetters(one, settings)))].sort();
+		const others = unknowns.filter((letter) => letter !== 'x' && letter !== 'y');
+		// x, y et z : trois inconnues ; x, y et a : un paramètre sans valeur
+		if (others.includes('z') && unknowns.length > 2) return { ok: false, message: TWO_BY_TWO };
+		if (unknowns.includes('x') && unknowns.includes('y') && others.length > 0) {
+			return { ok: false, message: parameterRefusal(others) };
+		}
+		if (unknowns.length > 2) return { ok: false, message: TWO_BY_TWO };
+		const text = `.${SOLVE_COMMAND} ${equations.join(' et ')}`;
+		return { ok: true, text, interval: false, system: true };
 	}
 
 	const unknowns = unknownLetters(equation, settings);
 	if (unknowns.length > 1) {
-		if (unknowns.includes('x') && unknowns.includes('y')) return { ok: false, message: SYSTEMS };
+		if (unknowns.includes('x') && unknowns.includes('y')) {
+			return { ok: false, message: SECOND_EQUATION };
+		}
 		const unknown = unknowns.includes('x') ? 'x' : unknowns[0];
 		return { ok: false, message: parameterRefusal(unknowns.filter((l) => l !== unknown)) };
 	}
 
 	const written = interval === '' ? equation : `${equation} dans ${interval}`;
-	return { ok: true, text: `.${SOLVE_COMMAND} ${written}`, interval: interval !== '' };
+	return {
+		ok: true,
+		text: `.${SOLVE_COMMAND} ${written}`,
+		interval: interval !== '',
+		system: false
+	};
+}
+
+/**
+ * Les équations d'une ligne : coupées aux « et », puis aux « ; » de premier
+ * niveau (Q-K9b-1) ; une seule le plus souvent. Un morceau sans signe après
+ * un « ; » nomme l'inconnue (`x^2 = 4 ; t`) : il reste avec son équation,
+ * comme au registre (`systemEquations`).
+ */
+function equationsOf(equation: string): string[] {
+	return equation
+		.split(AND_WORD)
+		.flatMap((part) => withNamedUnknowns(splitTopLevel(part)))
+		.map((part) => part.trim());
+}
+
+function withNamedUnknowns(pieces: readonly string[]): string[] {
+	const glued: string[] = [];
+	for (const piece of pieces) {
+		const hasSign = piece.match(RELATION) !== null;
+		if (glued.length > 0 && !hasSign) glued[glued.length - 1] += `;${piece}`;
+		else glued.push(piece);
+	}
+	return glued;
+}
+
+function splitTopLevel(text: string): string[] {
+	const parts: string[] = [];
+	let rest = text;
+	let cut = topLevelSemicolon(rest);
+	while (cut !== -1) {
+		parts.push(rest.slice(0, cut));
+		rest = rest.slice(cut + 1);
+		cut = topLevelSemicolon(rest);
+	}
+	return [...parts, rest];
+}
+
+/** Les refus d'une équation seule : signe, degrés, fonction non définie ; `null` sinon. */
+function equationRefusal(
+	equation: string,
+	settings: { readonly degrees: boolean; readonly functionNames: readonly string[] }
+): string | null {
+	const signs = equation.match(RELATION)?.length ?? 0;
+	if (signs === 0) return MISSING_SIGN;
+	if (signs > 1) return TWO_SIGNS;
+	if (settings.degrees && TRIGONOMETRY.test(equation)) return DEGREES;
+	for (const [, name] of equation.matchAll(FUNCTION_CALL)) {
+		if (!settings.functionNames.includes(name)) {
+			return `« ${name} » n’est pas définie : définis-la d’abord, comme ${name}(x) = 2x + 3.`;
+		}
+	}
+	return null;
 }
 
 /** La même ligne, entre −10 et 10 (Q-K9-2). */
@@ -244,13 +353,17 @@ export function tooManySolutions(answer: string): string | null {
  * `\left\{ -0{,}4494897 \,;\, 4{,}449490 \right\}`, 7 chiffres significatifs,
  * `=` si toutes tombent juste. Rien pour des entiers (la réponse les dit déjà),
  * ni quand le registre a déjà écrit l'approchée (`S ≈ …`), ni sans grandeurs
- * (inéquation, famille périodique).
+ * (inéquation, famille périodique). Un système (K9b-N2) : le couple,
+ * `\left\{ \left( 2{,}2 \,;\, -0{,}6 \right) \right\}`, `solution1` puis `solution2`.
  */
 export function solutionsApprox(
 	answer: string,
 	quantities: readonly AnswerQuantity[] | undefined
 ): { relation: '=' | '≈'; approx: string } | null {
-	if (quantities === undefined || !answer.startsWith('S = ')) return null;
+	const couple =
+		answer.startsWith(COUPLE_ANSWER) ||
+		(answer.startsWith(COUPLES_NAMED) && answer.includes(` : ${COUPLE_ANSWER}`));
+	if (quantities === undefined || (!answer.startsWith('S = ') && !couple)) return null;
 	const solutions = quantities.filter((quantity) => SOLUTION_ID.test(quantity.id));
 	if (solutions.length === 0) return null;
 	if (solutions.every((quantity) => quantity.exact && /^-?\d+$/.test(quantity.fraction ?? ''))) {
@@ -259,6 +372,9 @@ export function solutionsApprox(
 	const shown = solutions.map((quantity) => shownQuantity(quantity));
 	const relation = shown.every((value) => value.relation === '=') ? '=' : '≈';
 	const list = shown.map((value) => value.latex).join(` ${SOLUTION_SEPARATOR} `);
+	if (couple) {
+		return { relation, approx: `\\left\\{ \\left( ${list} \\right) \\right\\}` };
+	}
 	return { relation, approx: `\\left\\{ ${list} \\right\\}` };
 }
 
