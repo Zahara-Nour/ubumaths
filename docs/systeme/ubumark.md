@@ -1268,8 +1268,22 @@ Danse = 7            ```                                     ```
   L1d-bis) : de chaque côté coupé, « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) »
   (« en deçà de 11 », P(X < 11)) ; plus de 60 valeurs : « trop de valeurs à dessiner (63) :
   seules les probabilités sont données », écrite sans dessin. Refus : loi déjà normale ou de Poisson, loi à densité par une loi
-  discrète, espérance ⩽ 0 pour P, V(T) inexistante, loi donnée par un tableau (pas encore) —
+  discrète, espérance ⩽ 0 pour P, V(T) inexistante, loi donnée par un tableau (pas encore) ou
+  somme calculée hors famille (« pas encore pour la loi de S = X + Y… ») —
   `src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`.
+- ` ```loi ` d'une **somme** (chantier lois-post-bac, PR L1e, 2026-12-06) : `S = X + Y` puis les
+  deux lois (`X ~ U(1 ; 6)`, `Y ~ B(5 ; 0,3)`, ou un tableau `X = …` / `P = …`), X et Y supposées
+  indépendantes. Lecture : `readLawSum` (parseur) et `utils/law-sum.ts` (`readSumLine`,
+  `operandLines`, `resolveLawSum`) → `LawData.sum` (`LawSum`). Famille reconnue (B + B de même p,
+  P + P, N + N, χ² + χ²) : le bloc devient `S ~ B(15 ; 0,3)`. Sinon, deux lois finies : la loi de S
+  par toutes les paires (`finiteLawSum`, au plus `SUM_MAX_VALUES` = 1 000 valeurs), posée comme un
+  tableau ; probabilités en fractions si tous les dénominateurs sont ⩽ 10 000, sinon arrondies à
+  3 décimales (`shownAsFractions` — la loi écrite par l'auteur, elle, reste toujours exacte) ;
+  tableau jusqu'à `SUM_TABLE_VALUES` = 12 valeurs, bâtons jusqu'à `SUM_CHART_VALUES` = 60, au-delà
+  la mention « trop de valeurs à dessiner (71) ». Scène : `withSum` (titre « Loi de S = X + Y (X et
+  Y supposées indépendantes) », « E(S) = E(X) + E(Y) = 7 »). Une loi infinie hors famille : refus
+  avec E(S) et V(S). Refus : `X + X` (« ce n'est pas la somme de deux tirages »), `X − Y`, `2X + 1`,
+  `X × Y` (`combinationRefusal`) — `src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
