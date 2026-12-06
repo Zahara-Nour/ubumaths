@@ -61,10 +61,24 @@ type LineValue = { fraction?: string; float: number } | null;
 export interface QuantileDrawing {
 	readonly low: number | null;
 	readonly high: number | null;
-	/** Les valeurs pointées, et leur écriture (« a ≈ 1,645 », « k = 8 ») */
-	readonly marks: readonly { readonly x: number; readonly text: string }[];
+	/**
+	 * Les valeurs pointées, et leur écriture (« a ≈ 1,645 », « k = 8 ») ;
+	 * `level` : la hauteur F(a) d'où part la lecture sur la fonction de
+	 * répartition (L1f, § 6e), absente quand F ne se lit pas ainsi
+	 */
+	readonly marks: readonly {
+		readonly x: number;
+		readonly text: string;
+		readonly level?: CdfLevel;
+	}[];
 	/** La probabilité de l'aire, écrite (`0,95`) */
 	readonly probability: string;
+}
+
+/** Une hauteur lue sur F (L1f) : sa valeur et son écriture (« 0,95 ») */
+export interface CdfLevel {
+	readonly value: number;
+	readonly text: string;
 }
 
 /** Les lignes d'un quantile, leurs valeurs, et son dessin (null : rien à dessiner) */
@@ -402,6 +416,11 @@ function answer(
 	const shownP = writing.shownP;
 	const toValues = (values: (number | null)[]): LineValue[] =>
 		values.map((value) => (value === null ? null : { float: value }));
+	/** La hauteur F(a) = q, écrite exactement (« 0,025 ») */
+	const level = (q: Fraction): CdfLevel => ({
+		value: q.toNumber(),
+		text: exactText(q, locale).text
+	});
 
 	if (adapter.kind === 'continuous') {
 		if (quantile.shape === 'between') {
@@ -421,8 +440,12 @@ function answer(
 					low: low.value,
 					high: high.value,
 					marks: [
-						{ x: low.value, text: markText('a', low, writing) },
-						{ x: high.value, text: markText('b', high, writing) }
+						{ x: low.value, text: markText('a', low, writing), level: level(half) },
+						{
+							x: high.value,
+							text: markText('b', high, writing),
+							level: level(Fraction.ONE.sub(half))
+						}
 					],
 					probability: shownP
 				}
@@ -438,7 +461,14 @@ function answer(
 				? {
 						low: tail === 'lower' ? null : value.value,
 						high: tail === 'lower' ? value.value : null,
-						marks: [{ x: value.value, text: markText('a', value, writing) }],
+						marks: [
+							{
+								x: value.value,
+								text: markText('a', value, writing),
+								// P(X ⩾ a) = p : F(a) = 1 − p
+								level: level(tail === 'lower' ? p : Fraction.ONE.sub(p))
+							}
+						],
 						probability: shownP
 					}
 				: null
@@ -497,7 +527,15 @@ function answer(
 		drawing: found
 			? {
 					...bounds[quantile.shape],
-					marks: [{ x: k, text: `${adapter.letter} = ${adapter.label(result.index)}` }],
+					marks: [
+						{
+							x: k,
+							text: `${adapter.letter} = ${adapter.label(result.index)}`,
+							// `⩽` seulement : le saut de F en k franchit p ; les autres formes
+							// ne se lisent pas d'un trait sur l'escalier
+							...(quantile.shape === '⩽' && { level: level(p) })
+						}
+					],
 					probability: shownP
 				}
 			: null

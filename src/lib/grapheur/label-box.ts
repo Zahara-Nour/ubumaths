@@ -32,15 +32,18 @@ export function labelBoxHeight(latex: string | null | undefined): number {
 
 /**
  * Étendue en abscisse de la boîte posée au point `x` : à droite du point, ou
- * retournée à gauche quand elle sortirait du cadre.
+ * retournée à gauche quand elle sortirait du cadre, ou quand on la demande à
+ * gauche (`toLeft`) et qu'elle y tient.
  */
 export function labelBoxSpan(
 	x: number,
 	text: string,
-	canvasWidth: number
+	canvasWidth: number,
+	toLeft = false
 ): { left: number; right: number; anchor: 'start' | 'end' } {
 	const width = labelBoxWidth(text);
-	if (x + width + LABEL_BOX_MARGIN > canvasWidth) {
+	const fitsLeft = x - LABEL_BOX_MARGIN - width >= 0;
+	if ((toLeft && fitsLeft) || x + width + LABEL_BOX_MARGIN > canvasWidth) {
 		const right = x - LABEL_BOX_MARGIN;
 		return { left: right - width, right, anchor: 'end' };
 	}
@@ -71,7 +74,7 @@ export function labelBoxCenterYBelow(y: number, height: number, canvasHeight: nu
 	return labelBoxCenterY(y, height, canvasHeight);
 }
 
-/** Le rectangle d'une étiquette posée au point (`x`, `y`), au-dessus ou dessous. */
+/** Le rectangle d'une étiquette posée au point (`x`, `y`), au-dessus ou dessous, à droite ou à gauche. */
 export interface LabelRect {
 	readonly left: number;
 	readonly right: number;
@@ -84,9 +87,10 @@ export function labelBoxRect(
 	y: number,
 	content: { text: string; latex: string | null },
 	canvas: { width: number; height: number },
-	below = false
+	below = false,
+	left = false
 ): LabelRect {
-	const span = labelBoxSpan(x, content.text, canvas.width);
+	const span = labelBoxSpan(x, content.text, canvas.width, left);
 	const height = labelBoxHeight(content.latex);
 	const center = below
 		? labelBoxCenterYBelow(y, height, canvas.height)

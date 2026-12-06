@@ -382,7 +382,12 @@
 									{:else}
 										{#if exact !== undefined}{@render math(exact)}{/if}
 										{#if approx !== undefined}
-											<span class="font-normal text-muted-foreground">
+											<!-- Seule, la valeur est LA réponse : le même style qu’une exacte (essais de David, 2026-12-06) -->
+											<span
+												class={exact === undefined
+													? undefined
+													: 'font-normal text-muted-foreground'}
+											>
 												{exact === undefined && relation === '=' ? '' : relation}
 												{@render math(approx)}</span
 											>

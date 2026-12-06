@@ -228,3 +228,40 @@ test('ranger une probabilité : la note sous la ligne, A relu', async ({ page },
 	expect(exact.refused).toBe(false);
 	await exact.line.screenshot({ path: info.outputPath('ranger-uniforme.png') });
 });
+
+/**
+ * La fonction de répartition (PR L1f-a) : `.uniforme` et `.exponentielle`
+ * écrivent `répartition: oui` ; la courbe de la loi et F côte à côte sur une
+ * page large, l'une sous l'autre sur un téléphone.
+ */
+test('répartition : la loi et F côte à côte, l’une sous l’autre sur téléphone', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const uniform = await calc(page, '.uniforme X [0 ; 10] P(2 ⩽ X ⩽ 5)');
+	expect(uniform.refused).toBe(false);
+	const pair = uniform.line.locator('.stat-cote-a-cote').first();
+	const svgs = pair.locator('svg.stat-svg');
+	await expect(svgs).toHaveCount(2);
+	await expect(pair).toContainText('F(x)');
+	const [law, cdf] = [await svgs.nth(0).boundingBox(), await svgs.nth(1).boundingBox()];
+	expect(cdf!.x).toBeGreaterThanOrEqual(law!.x + law!.width - 1);
+	await pair.scrollIntoViewIfNeeded();
+	await uniform.line.screenshot({ path: info.outputPath('repartition-uniforme.png') });
+
+	const exponential = await calc(page, '.exponentielle T 0,5 P(T ⩽ 2)');
+	const expPair = exponential.line.locator('.stat-cote-a-cote').first();
+	await expect(expPair.locator('svg.stat-svg')).toHaveCount(2);
+	await expPair.scrollIntoViewIfNeeded();
+	await exponential.line.screenshot({ path: info.outputPath('repartition-exponentielle.png') });
+
+	// Téléphone : F passe sous la courbe
+	await page.setViewportSize({ width: 390, height: 2400 });
+	const [narrowLaw, narrowCdf] = [await svgs.nth(0).boundingBox(), await svgs.nth(1).boundingBox()];
+	expect(narrowCdf!.y).toBeGreaterThanOrEqual(narrowLaw!.y + narrowLaw!.height - 1);
+	await pair.scrollIntoViewIfNeeded();
+	await pair.screenshot({ path: info.outputPath('repartition-telephone.png') });
+});
