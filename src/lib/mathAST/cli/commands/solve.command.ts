@@ -87,6 +87,7 @@ import { annulsFunction } from '../../analysis/critical-points';
 import { compile } from '../../eval/compile';
 import { numericNode } from '../../common/numeric';
 import { solutionPoints } from './solve-points';
+import { solveSystem, systemEquations } from './solve-system';
 import { closedEndpoint, interval, intervalSet, openEndpoint } from '../../domain/factory';
 import { intersect, isEmpty } from '../../domain/algebra';
 import { normalizeExcludedPoints } from '../../domain/compute';
@@ -1131,6 +1132,10 @@ export class SolveCommand extends BaseCommand {
 				error: { code: 'COMMAND_SYNTAX', message: reading.message }
 			};
 		}
+		// Deux équations, séparées par « et » ou « ; » : un système (K9b). Ses
+		// inconnues sont ses deux lettres libres : une variable tapée est ignorée
+		const system = systemEquations(reading.args.expression);
+		if (system !== null) return solveSystem(system, reading.args.interval, ctx);
 		const { variable: explicitVariable } = reading.args;
 		// `<-` est l'affectation du terminal (`x <- 5`, lue par le REPL avant le
 		// parseur) : dans une inéquation, c'est « < » suivi d'un moins. Sans ça,
