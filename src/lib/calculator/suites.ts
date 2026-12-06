@@ -19,7 +19,7 @@
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import { fieldLatexOf } from '#lib/atelier/mathfield.ts';
 import { runCalculsLine, type CalculsEngine } from './calculs';
-import { nameChipsOf, type NameMemory } from './names';
+import { MAX_SEQUENCES, nameChipsOf, type NameMemory } from './names';
 import { runTable, type TableOutcome } from './tableau';
 import { questionContext } from './fonctions';
 import type { AppId, Preset } from './presets';
@@ -81,9 +81,6 @@ export interface SequenceCloud {
 
 /** Les lettres que propose « + Suite » (décision 18 : u, v, w). */
 export const SEQUENCE_LETTERS = ['u', 'v', 'w'] as const;
-
-/** Trois suites au plus dans l'application (Q-K10-7 (a)). */
-export const MAX_SEQUENCES = 3;
 
 /** Sans Fin tapée : dix rangs après le début, comme le registre (`sequenceDefaults`). */
 const DEFAULT_SPAN = 10;

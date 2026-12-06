@@ -64,6 +64,9 @@ export interface NameChip {
 
 // Constantes
 
+/** Trois suites au plus (Q-K10-7 (a)) : u, v, w. */
+export const MAX_SEQUENCES = 3;
+
 /** Assez pour un exercice, borné pour le navigateur (relu à chaque ouverture). */
 export const MAX_NAMES = 30;
 /** Une ligne gardée plus longue : forgée, on ne la relit pas. */
@@ -96,6 +99,11 @@ export function sequencesRefusal(preset: Preset): string {
 /** `u_3`, `u_0 = 3` sans suite u, l'application Suites présente. */
 export function undefinedSequence(letter: string): string {
 	return `« ${letter} » n’est pas définie : définis d’abord la suite, comme ${letter}(n) = 2n + 1.`;
+}
+
+/** La formule d'une suite explicite cite la suite elle-même (`u(n) = u(n) + 1`) ? */
+function citesItself(line: DefinitionLine): boolean {
+	return new RegExp(`(?<![A-Za-z\\\\])${line.name}\\s*(?:\\\\left)?\\(`).test(line.body);
 }
 
 /** Q-K10-3 : la récurrence s'écrit avec son premier terme. */
@@ -173,6 +181,11 @@ export function keepRefusal(
 	preset: Preset,
 	sequences = false
 ): string | null {
+	// `u_0 = 3` sur une suite explicite : son premier terme vient de sa formule (revue de K10a)
+	const letter = line.name[0];
+	if (sequences && SEQUENCE_TERM.test(line.name) && memory.get(letter)?.kind === 'sequence') {
+		return `« ${letter} » est définie par une formule : ${line.name} se calcule, il ne se pose pas.`;
+	}
 	const refused = shapeRefusal(line, preset, sequences);
 	if (refused !== null) return refused;
 	// Q-K10-3 : sans premier terme, sauf une récurrence qui en a déjà un
@@ -180,6 +193,16 @@ export function keepRefusal(
 	const hasFirstTerm = before?.kind === 'sequence' && before.mode === 'recurrence';
 	if (line.recurrence !== undefined && line.recurrence.first === undefined && !hasFirstTerm) {
 		return firstTermMissing(line.name, line.body.trim());
+	}
+	// `u(n) = u(n) + 1` : l'Atelier la lirait récurrence de premier terme 0 (revue de K10a)
+	if (line.parameter === 'n' && line.recurrence === undefined && citesItself(line)) {
+		return `« ${line.name}(n) = … » cite ${line.name}(n) : pour une récurrence, écris ${line.name}(n+1) = … avec ${line.name}(0) = 3.`;
+	}
+	// Trois suites au plus (Q-K10-7), dans Calculs aussi (revue de K10a)
+	const isSequence = line.parameter === 'n' || line.recurrence !== undefined;
+	const sequenceCount = memory.objects.filter((object) => object.kind === 'sequence').length;
+	if (isSequence && before?.kind !== 'sequence' && sequenceCount >= MAX_SEQUENCES) {
+		return `${MAX_SEQUENCES} suites au plus : efface-en une dans la mémoire.`;
 	}
 	if (isQuantity(memory, line)) return 'Les grandeurs ne se gardent pas dans cette calculatrice.';
 	if (memory.get(line.name) === undefined && memory.objects.length >= MAX_NAMES) {
@@ -297,12 +320,15 @@ export function savedNamesOf(memory: NameMemory): string[] {
 	return lines.filter((line) => line.length <= MAX_NAME_LINE_LENGTH);
 }
 
-/** Une ligne gardée, relue par le geste d'une ligne tapée ; refusée, elle tombe. */
-function restoreLine(memory: NameMemory, line: string): void {
+/**
+ * Une ligne gardée, relue par le geste d'une ligne tapée (mêmes refus que
+ * Calculs : `keepRefusal`) ; refusée, elle tombe.
+ */
+function restoreLine(memory: NameMemory, line: string, preset: Preset): void {
 	const reading = readDefinitionLine(line, calculationContextOf(memory));
 	if (reading?.reads !== 'definition') return;
-	if (shapeRefusal(reading.line, 'lycee', true) !== null || isQuantity(memory, reading.line))
-		return;
+	// Les suites seulement au lycée (une question n'a pas de mémoire gardée)
+	if (keepRefusal(memory, reading.line, preset, preset === 'lycee') !== null) return;
 	const planned = planDefinition(
 		memory,
 		{ ...reading.line, body: reading.line.body.trim() },
@@ -318,12 +344,12 @@ function restoreLine(memory: NameMemory, line: string): void {
  * redéfini d'après un plus récent (`a = b + 1`) attend b le temps de la relecture,
  * puis ce qui reste pas prêt tombe.
  */
-export function restoreNames(lines: readonly string[]): NameMemory {
+export function restoreNames(lines: readonly string[], preset: Preset = 'lycee'): NameMemory {
 	const memory = createNameMemory();
 	for (const line of lines.slice(0, MAX_NAMES)) {
 		if (line.length > MAX_NAME_LINE_LENGTH) continue;
 		try {
-			restoreLine(memory, line);
+			restoreLine(memory, line, preset);
 		} catch (cause) {
 			// Une ligne forgée trop imbriquée : le parseur refuse en levant, elle tombe
 			// (sinon la calculatrice ne s'ouvrirait plus jamais sur ce navigateur)

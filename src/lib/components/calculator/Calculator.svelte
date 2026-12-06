@@ -136,8 +136,8 @@
 		if (calculator.preset !== null) angleUnit = startingAngleUnit(calculator.preset);
 		engine = createCalculsEngine();
 		memories = {
-			college: restoreNames(calculator.calculators.college.names ?? []),
-			lycee: restoreNames(calculator.calculators.lycee.names ?? [])
+			college: restoreNames(calculator.calculators.college.names ?? [], 'college'),
+			lycee: restoreNames(calculator.calculators.lycee.names ?? [], 'lycee')
 		};
 	});
 </script>

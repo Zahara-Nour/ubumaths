@@ -264,3 +264,40 @@ describe('la mémoire : bande, effacement, navigateur', () => {
 		expect(shown(again('u(3)'))).toBe('= 20');
 	});
 });
+
+describe('revue de K10a', () => {
+	it('u(n) = u(n) + 1 (la formule cite u) : refusée, pas de u(0) = 0 en silence', () => {
+		const run = calculator();
+		expect(shown(run('u(n)=u(n)+1'))).toBe(
+			'REFUS « u(n) = … » cite u(n) : pour une récurrence, écris u(n+1) = … avec u(0) = 3.'
+		);
+		expect(savedNamesOf(run.memory)).toEqual([]);
+	});
+
+	it('relue du navigateur, une récurrence sans premier terme tombe', () => {
+		const memory = restoreNames(['u(n+1) = 2u(n)', 'v(n) = v(n)', 'w(n) = 2n']);
+		expect(savedNamesOf(memory)).toEqual(['w(n) = 2n']);
+	});
+
+	it('relue dans la mémoire du collège, une suite tombe', () => {
+		const memory = restoreNames(['a = 2', 'u(n) = 2n'], 'college');
+		expect(savedNamesOf(memory)).toEqual(['a = 2']);
+	});
+
+	it('u_0 = 3 sur une suite explicite : la phrase juste', () => {
+		const run = calculator();
+		run('u(n)=n+1');
+		expect(shown(run('u_0=3'))).toBe(
+			'REFUS « u » est définie par une formule : u_0 se calcule, il ne se pose pas.'
+		);
+	});
+
+	it('trois suites au plus, dans Calculs aussi ; une suite existante se redéfinit', () => {
+		const run = calculator();
+		run('u(n)=n');
+		run('v(n)=2n');
+		run('w(n)=3n');
+		expect(shown(run('p(n)=4n'))).toBe('REFUS 3 suites au plus : efface-en une dans la mémoire.');
+		expect(run('w(n)=5n', { replace: true }).kind).toBe('stored');
+	});
+});

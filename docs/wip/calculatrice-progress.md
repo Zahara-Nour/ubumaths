@@ -9,10 +9,9 @@ _Mis à jour le 2026-12-06, pendant K10a (branche `feat/calculatrice-k10`, PR pa
 
 - **État** : K10 phase 0 validée (Q-K10-4 (b), le reste selon les recos). K10a écrit et commité
   (Suites dans Calculs, application Suites, tableau, nuage, clavier, doc) ; tests verts, vu à
-  l'écran (ordi + iPhone). Revue `code-reviewer` lancée, résultat pas encore lu.
-- **Prochaine action** : relancer la revue `code-reviewer` si son rapport est perdu
-  (`git diff origin/main...HEAD -- src`), corriger, écrire « K10a — revue », pousser, ouvrir la
-  PR, `pnpm pr:merger`. Puis K10b : seuil et somme au registre (revue Opus).
+  l'écran (ordi + iPhone). Revue faite, corrigée (§ « K10a — revue »).
+- **Prochaine action** : PR de K10a ouverte → CI → merge. Puis K10b : seuil et somme au
+  registre (revue Opus).
 - **En attente de David** : rien.
 - **Pièges en cours** : un premier terme `u(0)` est obligatoire dans la calculatrice (pas dans
   l'Atelier) ; une valeur ne cite pas une récurrente ; serveur de dev du worktree sur le port 5178.
@@ -2466,3 +2465,17 @@ Q-K10-3 et Q-K10-4 (b)).
   console. Case vide + ↵ : rien (le champ ne valide pas une case vide).
 - Tests : calculatrice 555 (serveur) + 88 (composants), `tabuler-au-registre` ; typecheck 0 ;
   cliquet tenu ; doc : `calculatrice.md` (section Suites), `grapheur.md`, `mathast/README.md`.
+
+### K10a — revue (2026-12-06, `code-reviewer` Sonnet : aucun bloquant)
+
+- **Corrigés** : (1) une récurrence sans premier terme relue du navigateur posait u(0) = 0 →
+  `restoreLine` passe par `keepRefusal` (mêmes refus que Calculs) ; `u(n) = u(n) + 1`, lue
+  récurrence de premier terme 0 par l'Atelier, refusée aussi dans Calculs (`citesItself`) ;
+  (3) la mémoire du collège relue gardait une suite forgée → `restoreNames(lignes, préréglage)` ;
+  (4) `u_0 = 3` sur une suite explicite : « u est définie par une formule : u_0 se calcule… » ;
+  (5) trois suites au plus aussi dans Calculs (`MAX_SEQUENCES` dans `names.ts`).
+- **Laissés** : (2) `u(0) = 5` tapé seul change le premier terme sans « Remplacer u ? » (une
+  valeur qu'on pose, comme `a = 7` ; à trancher par David s'il veut la question) ; (6) le nuage se
+  recadre à chaque tableau neuf (voulu) ; « Remplacer u ? » avant le refus d'un nom inconnu dans
+  la relation (parcours, pas de donnée fausse).
+- Test de composant K7-N3 (Calculs) rouge une fois sur deux passages, sans lien avec K10a.
