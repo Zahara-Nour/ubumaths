@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3718 et les réponses de David sur L1d._
+_Mis à jour le 2026-12-06, après #3720 (L1d-bis)._
 
-- **État** : L1a à L1d mergées ; les 7 choix de L1d validés tels quels.
-- **Prochaine action** : PR L1d-bis — mention sous un dessin d'approximation coupé ou absent (textes tranchés dans la section « PR L1d ») ; worktree `ubumaths-wt-lois-post-bac-l1d-bis`. Puis L1e — somme `S = X + Y`.
-- **En attente de David** : rien.
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/compile-prod.mjs` + `pages-png.py` avec le venv `scripts/fiches/.venv` du dépôt principal. Aucun dépôt d'`extern/` copié.
+- **État** : L1a à L1d et L1d-bis mergées (mention sous un dessin d'approximation coupé ou absent).
+- **Prochaine action** : PR L1e — somme `S = X + Y` (découpage du lot 1, point 5) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
+- **En attente de David** : rien. À lui signaler : choix fait en L1d-bis, la mention vaut aussi pour le côté gauche coupé (B(100 ; 0,3) : « valeurs en deçà de 11… ; valeurs au-delà de 49… »).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/rendu-fiche.ts` puis `compile-prod.mjs` + `pages-png.py` avec le venv `scripts/fiches/.venv` du dépôt principal ; `test:verifs` sur un port libre (`VERIFS_PORT`). Aucun dépôt d'`extern/` copié.
 - **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
