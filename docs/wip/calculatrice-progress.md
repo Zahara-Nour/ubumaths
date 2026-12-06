@@ -5,18 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K12b en PR (branche `feat/calculatrice-k12b`)._
+_Mis à jour le 2026-12-06, après #3704 (K12b : loi donnée par un tableau)._
 
-- **État** : K12b écrite et revue (Opus, aucun bloquant) : `.loi X 1 ; 2 : 0,5 ; 0,5` au
-  registre (moteur `distribution`), `loi` dans Calculs, choix « Tableau » de Probabilités
-  (grille `CalculatorGrid`, sortie de Statistiques). § « K12b — écriture », « K12b — revue ».
-- **Prochaine action** : merger la PR K12b ; puis la suite du découpage (K11b attend V188).
-- **En attente de David** : dire s'il veut `P(X ⩽ a)` pour une loi d'un tableau (refusé
-  aujourd'hui, le bloc ```loi ne le calcule pas) et la fraction copiable (E = 5/3 se copie
-  seulement en 1,666667, comme K12a).
+- **État** : K12b mergée (#3704) : `.loi X 1 ; 2 : 0,5 ; 0,5` au registre (moteur
+  `distribution`), `loi` dans Calculs, Probabilités › Tableau (grille `CalculatorGrid`, partagée
+  avec Statistiques). § « K12b — écriture », « K12b — revue ».
+- **Prochaine action** : la suite du découpage (K11b attend V188) — relire le découpage avant.
+- **En attente de David** : (1) `P(X ⩽ a)` pour une loi d'un tableau, refusé aujourd'hui (le
+  bloc ```loi ne le calcule pas) : l'ajouter ? (2) E = 5/3 se copie seulement en 1,666667 (comme
+  K12a) : copier aussi la fraction ?
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
-  du bloc). Taper « , » au clavier physique dans une case rend « 0, 2 » (déjà là dans Statistiques).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k12b` / `feat/calculatrice-k12b`.
+  du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
+- **Worktree / branche** : aucun (K12b retirée).
 
 ---
 
