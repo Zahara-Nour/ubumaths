@@ -140,6 +140,52 @@ describe('facteur exponentiel en évidence', () => {
 		expect(primitive(input)).toBe(expected);
 	});
 
+	// V220 : toute la famille eᵃˣ·sin/cos(bx), coefficient devant compris, a et b
+	// rationnels ; sinus toujours en tête, le signe va devant (décision de David,
+	// 2026-12-06 : −eˣ sin x → −½(sin x − cos x)eˣ)
+	it.each([
+		[
+			'\\exponentialE^{-3x}\\cos(2x)',
+			'\\dfrac{1}{13} \\left( 2 \\sin\\left( 2 x \\right) - 3 \\cos\\left( 2 x \\right) \\right) \\exponentialE^{-3 x}'
+		],
+		[
+			'3\\exponentialE^{x}\\sin x',
+			'\\dfrac{3}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'-\\exponentialE^{x}\\sin x',
+			'-\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'\\exponentialE^{x}\\cos(-2x)',
+			'\\dfrac{1}{5} \\left( 2 \\sin\\left( 2 x \\right) + \\cos\\left( 2 x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'\\exponentialE^{x}\\sin(2x)',
+			'\\dfrac{1}{5} \\left( \\sin\\left( 2 x \\right) - 2 \\cos\\left( 2 x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'\\exponentialE^{2x}\\cos x',
+			'\\dfrac{1}{5} \\left( \\sin\\left( x \\right) + 2 \\cos\\left( x \\right) \\right) \\exponentialE^{2 x}'
+		]
+	])('V220 : ∫ %s = %s', (input, expected) => {
+		expect(primitive(input)).toBe(expected);
+	});
+
+	it('V220 : ∫ e^{x/2} sin(x/3) = 6/13 (3 sin(x/3) − 2 cos(x/3)) e^{x/2}', () => {
+		const latex = primitive('\\exponentialE^{x/2}\\sin(x/3)');
+		expect(latex.startsWith('\\dfrac{6}{13} \\left( 3 \\sin')).toBe(true);
+		expect(latex).toContain(' - 2 \\cos');
+	});
+
+	// V221 : une somme garde eˣ·trig en facteur, termes dans l'ordre tapé, comme
+	// la dernière étape du « Comment ? » (décision de David, 2026-12-06)
+	it('V221 : ∫ eˣ sin x + x = ½(sin x − cos x)eˣ + ½x²', () => {
+		expect(primitive('\\exponentialE^{x}\\sin x+x')).toBe(
+			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x + \\dfrac{1}{2} x^2'
+		);
+	});
+
 	it.each([
 		// coefficients non entiers : forme développée gardée
 		[

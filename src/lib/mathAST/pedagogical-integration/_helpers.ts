@@ -921,30 +921,6 @@ export function tryDetectPartialFractions(
 // =============================================================================
 
 /**
- * Detect a cyclic-IPP pattern : `∫ e^(αx) · sin(βx) dx` or
- * `∫ e^(αx) · cos(βx) dx`. After two integration-by-parts the integrand
- * reappears (up to a constant factor), so the pedagogical narrative resolves
- * the algebraic equation `I = expression - k·I → I = expression / (1 - k)`
- * directly.
- *
- * Returns `true` when the integrand is `f · g` with one factor an exponential
- * (function form `exp(...)` or `superscript(e, ...)`) and the other a
- * sine/cosine, both depending on the variable. The actual u, v, du, v', du'
- * computation lives in `integrateCyclicIPP` (pipeline.ts) — this detector
- * only gates the dispatcher.
- */
-export function isCyclicIppPattern(integrand: MathNode, variable: string): boolean {
-	const { inner } = unwrapSign(integrand);
-	if (inner.type !== 'multiplication') return false;
-	const { left, right } = inner;
-	const leftExp = isExpOfVariableExpr(left, variable);
-	const rightExp = isExpOfVariableExpr(right, variable);
-	const leftTrig = isSinOrCosOfVariableExpr(left, variable);
-	const rightTrig = isSinOrCosOfVariableExpr(right, variable);
-	return (leftExp && rightTrig) || (rightExp && leftTrig);
-}
-
-/**
  * Strip a leading `opposite(...)` wrapper, returning the sign and the
  * underlying expression. Used by cyclic IPP : after the first IPP, the new
  * integrand is `v · du` which often comes back wrapped in `opposite` (since
@@ -957,7 +933,7 @@ export function unwrapSign(node: MathNode): { sign: 1 | -1; inner: MathNode } {
 
 /**
  * Pick out the exponential factor of a cyclic-IPP integrand. Looks through
- * a leading opposite. Caller MUST have already passed `isCyclicIppPattern`.
+ * a leading opposite. Caller MUST pass an exp × trig product (`extractExpTrigPattern`).
  */
 export function pickExpFactor(integrand: MathNode, variable: string): MathNode {
 	const { inner } = unwrapSign(integrand);
