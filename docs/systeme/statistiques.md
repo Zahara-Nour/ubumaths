@@ -98,7 +98,10 @@ Trois ajustements affines coexistent, chacun pour un usage :
 | `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
-  (x dans l'étendue observée, bornes comprises).
+  (x dans l'étendue observée, bornes comprises). Leurs lignes (`exactPredictionLines`,
+  `changedPredictionLines` de `scatter-lines.ts`) rendent aussi chaque prévision rangée
+  (`outcomes` : valeur `Fraction` ou décimale, `null` sans valeur, interpolation, ligne), que le
+  registre range dans `predictions` (V188, 2026-12-06).
 - Lecture d'une valeur d'auteur : `readExactValue` (refuse `1e3`, `0x1A`, pourcentages, plus
   de 15 chiffres, dénominateur > `MAX_WRITTEN_DENOMINATOR` = 1000) et `invalidValueReason`
   (le message français). `toSafeNumber` convertit une fraction géante sans `NaN`.

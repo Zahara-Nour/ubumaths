@@ -107,7 +107,6 @@ l'Atelier (`runInput`), jamais `pnpm math`. Agent `mathast-expert`, revue `code-
 | V196       | `registre-reference` | PR C10c (grille)                                                                                                  |
 | D30, V203  | `registre-reference` | l'étape D (`pnpm math` répond comme l'Atelier)                                                                    |
 | V165       | `registre-reference` | C9 (retrait du sac : `a := 2` puis `f(3)` sans contexte ; l'Atelier, `pnpm math` et le contexte répondent déjà 6) |
-| V188       | `calculatrice`       | K11b (réponse rangée de `.ajustement`)                                                                            |
 
 Un chantier qui finit sans corriger un de ses écarts le remet dans un lot.
 
