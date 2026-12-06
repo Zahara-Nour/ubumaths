@@ -12,10 +12,10 @@
  * Encadré : les nombres, `+ − × ÷`, l'opposé, les parenthèses, une puissance d'exposant entier.
  * Le reste (π, une racine, une fonction, une variable) n'a pas d'encadrement : `null`.
  *
- * @module mathAST/cli/interval
+ * @module mathAST/eval/enclosure/enclosure
  */
 
-import type { MathNode } from '../types';
+import type { MathNode } from '../../types';
 import {
 	isAddition,
 	isDelimiter,
@@ -25,8 +25,7 @@ import {
 	isOpposite,
 	isSubtraction,
 	isSuperscript
-} from '../guards';
-import { evaluateNodeToRational } from '../eval/evaluate';
+} from '../../guards';
 
 // =============================================================================
 // Types
@@ -219,10 +218,28 @@ function integerOf(a: Enclosure): bigint | null {
 	return m % unit === 0n ? m / unit : null;
 }
 
+/**
+ * La fraction exacte d'un nombre écrit (`3`, `2.5`, `1e-12`, `2,5`), ou `null`. Lue ici, sans
+ * passer par `evaluate.ts` : l'évaluation importe l'encadrement (parties entières), pas l'inverse.
+ */
+function literalFraction(value: string): { n: bigint; d: bigint } | null {
+	const match = /^(-?)(\d*)(?:[.,](\d*))?(?:[eE]([+-]?\d+))?$/.exec(value.trim());
+	if (match === null) return null;
+	const [, sign, whole, decimals = '', exponentText] = match;
+	if (whole === '' && decimals === '') return null;
+	const exponent = exponentText === undefined ? 0 : Number(exponentText);
+	if (!Number.isSafeInteger(exponent) || Math.abs(exponent) > 100000) return null;
+	let n = BigInt(`${whole}${decimals}` || '0') * (sign === '-' ? -1n : 1n);
+	let d = 10n ** BigInt(decimals.length);
+	if (exponent >= 0) n *= 10n ** BigInt(exponent);
+	else d *= 10n ** BigInt(-exponent);
+	return { n, d };
+}
+
 function enclose(node: MathNode): Enclosure | null {
 	if (isNumber(node)) {
-		const { n, d } = evaluateNodeToRational(node);
-		return fromFraction(n, d);
+		const literal = literalFraction(node.value);
+		return literal === null ? null : fromFraction(literal.n, literal.d);
 	}
 	if (isDelimiter(node)) return enclose(node.content);
 	if (isOpposite(node)) {
