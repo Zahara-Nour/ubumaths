@@ -50,6 +50,8 @@ export type TableImage =
 			readonly relation?: '=' | '≈';
 			readonly approx?: string;
 			readonly choices: readonly CopyChoice[];
+			/** La valeur en flottant, pour le dessin (le nuage de Suites, K10a) */
+			readonly value: number;
 	  }
 	| { readonly kind: 'missing'; readonly reason: string };
 
@@ -129,6 +131,16 @@ function fractionWritten(cell: TabulationCell): { relation: '=' | '≈'; latex: 
 
 /** Une case d'image du registre, habillée comme une réponse de Calculs (décision 14, Q8). */
 function imageOf(cell: TabulationCell, angleUnit: AngleUnit): TableImage {
+	// Un terme sans écriture exacte (K10a) : l'approchée seule
+	if (cell.approximateOnly === true && cell.approximate !== undefined) {
+		const approx = decimalLatex(cell.approximate);
+		return {
+			kind: 'value',
+			value: cell.value,
+			exact: `\\approx ${approx}`,
+			choices: [{ kind: 'approx', label: 'Valeur approchée', latex: approx }]
+		};
+	}
 	const exact = cell.latex ?? decimalLatex(cell.text);
 	const exactChoice: CopyChoice = { kind: 'exact', label: 'Valeur exacte', latex: exact };
 	const fraction = fractionWritten(cell);
@@ -139,6 +151,7 @@ function imageOf(cell: TabulationCell, angleUnit: AngleUnit): TableImage {
 				: { kind: 'approx', label: 'Valeur approchée', latex: fraction.latex };
 		return {
 			kind: 'value',
+			value: cell.value,
 			exact,
 			relation: fraction.relation,
 			approx: fraction.latex,
@@ -146,17 +159,20 @@ function imageOf(cell: TabulationCell, angleUnit: AngleUnit): TableImage {
 		};
 	}
 	const approx = cell.approximate === undefined ? undefined : decimalLatex(cell.approximate);
-	if (approx === undefined) return { kind: 'value', exact, choices: [exactChoice] };
+	if (approx === undefined)
+		return { kind: 'value', value: cell.value, exact, choices: [exactChoice] };
 	// En DEG, une exacte qui garde cos / sin / tan ne se montre qu'en approchée (Q8)
 	if (angleUnit === 'deg' && TRIGONOMETRY_LATEX.test(exact)) {
 		return {
 			kind: 'value',
+			value: cell.value,
 			exact: `\\approx ${approx}`,
 			choices: [{ kind: 'approx', label: 'Valeur approchée', latex: approx }]
 		};
 	}
 	return {
 		kind: 'value',
+		value: cell.value,
 		exact,
 		relation: '≈',
 		approx,
@@ -205,7 +221,9 @@ function tabulate(
 ): TableOutcome {
 	if (names.length === 0) return { kind: 'empty' };
 	const context = questionContext(settings.memory, settings.angleUnit);
-	const missingName = names.find((name) => context.functions[name] === undefined);
+	const missingName = names.find(
+		(name) => context.functions[name] === undefined && !context.recurrences?.has(name)
+	);
 	if (missingName !== undefined) return refusal(`« ${missingName} » n’est plus dans la mémoire.`);
 	const ask = (line: string) => settings.engine.registry.executeTyped(line, context);
 

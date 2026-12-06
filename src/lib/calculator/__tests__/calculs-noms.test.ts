@@ -150,16 +150,14 @@ describe('K7-N3 — f(x) = … sur une f qui existe (décision 32)', () => {
 	});
 });
 
-describe('K7-L1 — les suites', () => {
-	const NOT_YET = 'REFUS Les suites ne sont pas encore dans cette calculatrice.';
+describe('K7-L1 — les suites (gardées depuis K10a, voir calculs-suites.test.ts)', () => {
 	const COLLEGE = 'REFUS Les suites ne sont pas dans la calculatrice du collège.';
 
-	it('lycée : u(n) = …, u(n+1) = …, u_{n+1} = … → pas encore', () => {
+	it('lycée : u(n) = …, u_{n+1} = … avec u_0 = … gardées', () => {
 		const run = calculator('lycee');
-		expect(shown(run('u(n)=2n+1'))).toBe(NOT_YET);
-		expect(shown(run('u(n+1)=2u(n)+1'))).toBe(NOT_YET);
-		expect(shown(run('u_{n+1}=2u_n'))).toBe(NOT_YET);
-		expect(savedNamesOf(run.memory)).toEqual([]);
+		expect(shown(run('u(n)=2n+1'))).toBe('GARDÉ Gardé dans la mémoire.');
+		expect(shown(run('v_{n+1}=2v_n\\text{ avec }v_0=3'))).toBe('GARDÉ Gardé dans la mémoire.');
+		expect(savedNamesOf(run.memory)).toEqual(['u(n) = 2n+1', 'v(n+1) = 2v(n) avec v(0) = 3']);
 	});
 
 	it('collège : pas de suites', () => {
@@ -172,7 +170,7 @@ describe('K7-L1 — les suites', () => {
 		const run = calculator('lycee');
 		expect(shown(run('u(0)=3'))).toMatch(/^REFUS « u » n’est pas définie/);
 		expect(shown(run('u_0=3'))).toBe(
-			'REFUS Les suites ne sont pas encore dans cette calculatrice.'
+			'REFUS « u » n’est pas définie : définis d’abord la suite, comme u(n) = 2n + 1.'
 		);
 		// Une valeur à indice d'une autre lettre reste une valeur
 		expect(run('a_1=5').kind).toBe('stored');
@@ -311,7 +309,7 @@ describe('Q-K7-3 — la mémoire relue', () => {
 
 	it('une ligne forgée ou refusée tombe, les autres restent', () => {
 		const memory = restoreNames(['a = 5', 'u(n) = 2n', 'b = c + 1', 'x = 3', '<img>', 'f(x) = 2x']);
-		expect(nameChipsOf(memory).map((chip) => chip.name)).toEqual(['a', 'f']);
+		expect(nameChipsOf(memory).map((chip) => chip.name)).toEqual(['a', 'u', 'f']);
 	});
 
 	it('une ligne trop imbriquée tombe sans exception, les autres restent', () => {

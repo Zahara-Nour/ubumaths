@@ -85,6 +85,12 @@ export interface TabulationCell {
 	readonly latex?: string;
 	/** Présente quand `text` n'est pas un décimal : l'arrondi à 4 décimales. */
 	readonly approximate?: string;
+	/**
+	 * Une valeur sans écriture exacte (un terme de récurrence `√(u(n) + 2)`) :
+	 * `text` et `approximate` disent son arrondi, sans `latex` (K10a du chantier
+	 * calculatrice : la ligne écrivait `≈ 1,4142135623731 ≈ 1,4142`).
+	 */
+	readonly approximateOnly?: true;
 }
 
 /** Une ligne d'un tableau de valeurs : l'abscisse (ou le rang), l'image ou sa raison. */

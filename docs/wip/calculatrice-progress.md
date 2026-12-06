@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3722 (K9b)._
+_Mis à jour le 2026-12-06, pendant K10a (branche `feat/calculatrice-k10`, PR pas encore ouverte)._
 
-- **État** : K9 (Résoudre) fini : K9a (#3717) et K9b, les systèmes 2 × 2 (#3722), sont mergés.
-  Revue Opus : 4 points corrigés ; le déterminant à 1e-10 près est laissé (§ « K9b — revue »).
-- **Prochaine action** : le lot suivant du découpage validé (§ « Découpage proposé ») : K10,
-  Suites (décision 18), prévu « après C5 ». Vérifier que C5 est livré avant la phase 0.
+- **État** : K10 phase 0 validée (Q-K10-4 (b), le reste selon les recos). K10a écrit et commité
+  (Suites dans Calculs, application Suites, tableau, nuage, clavier, doc) ; tests verts, vu à
+  l'écran (ordi + iPhone). Revue faite, corrigée (§ « K10a — revue »).
+- **Prochaine action** : PR de K10a ouverte → CI → merge. Puis K10b : seuil et somme au
+  registre (revue Opus).
 - **En attente de David** : rien.
-- **Pièges en cours** : registre et calculatrice : « ; » sépare un système si chaque morceau a
-  un signe ; `pour x` est ignoré avec un système ; flèche haut = première équation seule. Écarts
-  V218, V223, L149–L151.
-- **Worktree / branche** : aucun (celui de K9b a été retiré).
+- **Pièges en cours** : un premier terme `u(0)` est obligatoire dans la calculatrice (pas dans
+  l'Atelier) ; une valeur ne cite pas une récurrente ; serveur de dev du worktree sur le port 5178.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k10` · `feat/calculatrice-k10`.
 
 ---
 
@@ -2360,3 +2360,122 @@ Corrigés, chacun avec un test rouge avant :
 Non retenu : déterminant nul à 1e-10 près (`linear-system.ts`, `0,000001x + …` → ∅) — aucun cas
 d'élève, et une comparaison exacte raterait `√2·√2 − 2`. L'historique (flèche haut) ne rappelle
 que la première équation d'un système (petit manque, laissé).
+
+### K10 — phase 0 : Suites (2026-12-06, worktree `calculatrice-k10`, À VALIDER par David)
+
+C5 est livré (#3613). **Sonde** (`pnpm math`, la conduite de l'Atelier) :
+
+- **Déjà juste** : `u(n+1) = 0,5u(n) + 3 avec u(0) = 3`, `u_{n+1} = …`, `v(n) = 2n + 1` gardées ;
+  `u(5)` → 5,90625 ; termes exacts (`u(n+1) = u(n)/3 + 1 avec u(0) = 1` → `u(4) = 121/81`) ;
+  départ u₁ (`avec u(1) = 5`) ; noms (`a = 3`, `t(n+1) = a·t(n)`) ; `u(n+1) = u(n) + n` ;
+  `.tabuler u` (0 à 10) et `.tabuler u de 0 à 4`, explicite et récurrente, `√2 ≈ 1,4142` ;
+  refus justes : ordre 2, `q(n) = q(n−1) + 2`, départ s(2), lettre x, f déjà fonction, u(30)
+  trop grand.
+- **Faux ou manquant** :
+  1. **Pas de somme** au registre (ni commande, ni `\sum` lu : « Il manque } »).
+  2. **Pas de seuil** pour une récurrente (`.résoudre u(n) > 5,99` refusé) ; pour une explicite,
+     `.résoudre v(n) > 100` → `n ≥ 50` (l'inéquation, pas « le premier n »).
+  3. **Récurrence sans premier terme** (`w(n+1) = w(n)/2`) : w(0) = 0 posé en silence.
+  4. `.limite v` → `lim v_n = +∞` (explicite) ; `.limite u` refusé (récurrente).
+  5. Terme non exact d'une récurrente (`w(n+1) = √(w(n) + 2)`) : 15 chiffres dans `pnpm math`
+     (`≈ 1,96157056080646`) ; à revoir dans la calculatrice (7 chiffres, décision 14).
+  6. `u(n) = 3n` après une récurrente u : remplacée sans rien dire (`pnpm math`) ; la
+     calculatrice pose la question de la décision 32.
+
+**Questions (recommandation en premier)** :
+
+- **Q-K10-1 Découpage** : (a) **K10a** = l'application Suites (u, v, w par formule ou récurrence,
+  premier terme, tableau des termes, nuage) et les suites dans Calculs ; **K10b** = seuil et
+  somme, deux commandes neuves au registre (mathAST, revue Opus) ; (b) tout dans une PR.
+- **Q-K10-2 Suites tapées dans Calculs** : (a) **oui, comme les fonctions (K7)** : une seule
+  mémoire, bande « Mémoire », u tapée dans Calculs apparaît dans Suites et inversement ;
+  (b) dans Suites seulement.
+- **Q-K10-3 Sans premier terme** : (a) **refus** « Donne le premier terme : u(n+1) = 2u(n) avec
+  u(0) = 3. » ; dans Suites, la case est obligatoire ; (b) u(0) = 0 comme l'Atelier.
+- **Q-K10-4 Limite d'une suite** : (a) **refus partout** (décision 18 : la limite se conjecture
+  avec le tableau) : « La limite d'une suite se conjecture en faisant défiler le tableau des
+  termes. » ; `limite` d'une fonction reste ; (b) laisser `limite v` dans Calculs.
+- **Q-K10-5 Seuil** (K10b) : (a) **le premier n**, depuis le premier terme, pour lequel la
+  condition est vraie, termes calculés un par un (l'algorithme du cours, explicite et
+  récurrente) ; écrit `seuil u(n) < 0,01` comme le seuil des lois (K12) ; au-delà de n = 1000 :
+  « Pas atteint avant n = 1000. » ; (b) par `résoudre` (explicites seulement, `n ≥ 50`).
+- **Q-K10-6 Somme** (K10b) : (a) **`somme u de 0 à 10`**, exacte si les termes le sont
+  (`u(0) + … + u(4) = 451/81`), approchée en dessous ; 1000 termes au plus ; ∑ pas lu pour
+  l'instant ; (b) aussi ∑ en modèle à trous.
+- **Q-K10-7 L'écran** : (a) **comme Fonctions** : suites u, v, w en haut (trois au plus,
+  « par formule » / « par récurrence », case premier terme avec u₀ ou u₁), onglets « Tableau »
+  et « Nuage » ; tableau à cases Début / Fin (pas 1, défaut : premier rang à premier + 10),
+  une colonne par suite ; nuage des points (n ; u(n)) sur la plage du tableau ; en K10b, Seuil et
+  Somme sous le tableau ; (b) un écran par suite.
+- **Q-K10-8 Le bloc de 12 touches** : **u(n) v(n) w(n) avec √ ▢² ▢^▢ ln eˣ π < Outils** (n est la
+  touche de l'application du pavé fixe, décision 27).
+
+**Validé par David (2026-12-06)** : Q-K10-4 → **(b)** après explication (« ok pour b ») : la
+limite d'une suite explicite reste dans Calculs (`limite v` = `limite 2x + 1`, refuser ne
+servirait à rien) ; pas de limite automatique dans l'application Suites (décision 18) ; une
+récurrente : « La limite d'une suite récurrente se conjecture avec le tableau des termes. »
+« je valide les autres » → Q-K10-1 (a) K10a / K10b, Q-K10-2 (a), Q-K10-3 (a) refus, Q-K10-5 (a),
+Q-K10-6 (a), Q-K10-7 (a), Q-K10-8 le bloc proposé. Comportements ci-dessous validés (K10-E3 :
+Q-K10-3 et Q-K10-4 (b)).
+
+**Comportements (K10a)** :
+
+- **K10-N1** Lycée seulement (décision 11). Tuile « Suites ». Une suite : nom (u, v, w), mode
+  formule (`u(n) = 2n + 1`) ou récurrence (`u(n+1) = 0,5u(n) + 3`, premier terme u₀ ou u₁).
+- **K10-N2** Calculs (Q-K10-2) : `u(n+1) = … avec u(0) = 3`, `u_{n+1} = …`, `u(n) = …` gardées ;
+  `u(5)`, `u_5`, `u(2) + v(3)` calculés, exacte et approchée (décision 14) ; `tabuler u`,
+  `évaluer` acceptés dès que Suites est là (déjà prévu par `APP_COMMANDS`).
+- **K10-N3** Tableau : une ligne par rang, exacte et approchée en dessous si non décimale (comme
+  TV-N2) ; 200 lignes au plus ; dans une question, toucher une case copie exacte / approchée.
+- **K10-N4** Nuage : grapheur commun (`grapheur/sequence.ts`), « Ajuster » au départ.
+- **K10-N5** Décision 32 : `u(n) = …` sur u existante → « Remplacer u » / « Annuler ».
+- **K10-L1** Terme trop grand (`u(30)` de `u(n)² + 1`) : la phrase du registre ; la case du
+  tableau dit « trop grand », les autres restent.
+- **K10-L2** Terme non exact : 7 chiffres, jamais 15 (défaut 5).
+- **K10-E1** Ordre 2, `u(n−1)`, départ autre que 0 ou 1, lettre réservée, nom pris : les refus
+  du registre, en français, jamais l'écriture de l'Atelier.
+- **K10-E2** Collège : pas de Suites, refus actuel inchangé.
+- **K10-E3** Q-K10-3 et Q-K10-4.
+- État dans le navigateur (Zod), dans une question : état local. **Revue** : `code-reviewer`
+  Sonnet (K10a), Opus (K10b, registre). Vu à l'écran : `pnpm voir`, ordinateur et iPhone.
+
+### K10a — écriture (2026-12-06, branche `feat/calculatrice-k10`)
+
+- **Calculs** (`calculs.ts`, `names.ts`) : avec l'application Suites (`hasApp('suites', …)`,
+  lycée ou cochée dans une question), les suites se gardent dans la mémoire des noms
+  (`KINDS_KEPT`), se relisent du navigateur (`u(n+1) = … avec u(0) = 3`), s'affichent dans la
+  bande « Mémoire » ; `u(0) = 5` seul change le premier terme ; décision 32 pour une suite
+  (`sequenceChanged`, comparée écrite comme le champ : sinon « Modifier u » sans rien changer
+  demandait « Remplacer u ? ») ; Q-K10-3 (`firstTermMissing`) ; Q-K10-4 (b) (`RECURRENCE_LIMIT`) ;
+  terme non exact → approchée seule (`approximateOnly`) ; `p(n+2) = …` laissé à la conduite
+  (« ordre 1 ») ; `w_3` sans w → `undefinedSequence`. Sans Suites : « Les suites ne sont pas dans
+  cette calculatrice. » (lycée), collège inchangé.
+- **Registre** : `TabulationCell.approximateOnly` (défaut 5 de la sonde) : `m(1) ≈ 1,4142` au lieu
+  de `m(1) = ≈ 1,4142135623731 ≈ 1,4142`. Test dans `tabuler-au-registre.test.ts`.
+- **Application** (`suites.ts`, `SuitesApp.svelte`) : comme la phase 0. Début vide = le plus grand
+  des premiers rangs que le registre tabule (`v(n) = 1/n` part de 1 : `firstIndex` de la mémoire
+  disait 0). Nuage par `overlay` du grapheur, axe nommé `n` (`xName`, ajouté à `GraphSVG` /
+  `AxisLines`).
+- **Clavier** : bloc Suites et touche `n` (`keyboard.ts`).
+- Toutes les applications sont prêtes : tests « Bientôt » de la coquille et du réglage du prof
+  mis à jour.
+- **Vu à l'écran** (sonde Playwright Chromium, ordi 1440 et iPhone 15, `/nouvelle-calculatrice`) :
+  u par récurrence, v par formule, w non exacte, tableau à trois colonnes, nuage, « Modifier u »
+  → « Remplacer u ? », puis `u(5)` = 96 et `limite u` refusée dans Calculs. Aucune erreur de
+  console. Case vide + ↵ : rien (le champ ne valide pas une case vide).
+- Tests : calculatrice 555 (serveur) + 88 (composants), `tabuler-au-registre` ; typecheck 0 ;
+  cliquet tenu ; doc : `calculatrice.md` (section Suites), `grapheur.md`, `mathast/README.md`.
+
+### K10a — revue (2026-12-06, `code-reviewer` Sonnet : aucun bloquant)
+
+- **Corrigés** : (1) une récurrence sans premier terme relue du navigateur posait u(0) = 0 →
+  `restoreLine` passe par `keepRefusal` (mêmes refus que Calculs) ; `u(n) = u(n) + 1`, lue
+  récurrence de premier terme 0 par l'Atelier, refusée aussi dans Calculs (`citesItself`) ;
+  (3) la mémoire du collège relue gardait une suite forgée → `restoreNames(lignes, préréglage)` ;
+  (4) `u_0 = 3` sur une suite explicite : « u est définie par une formule : u_0 se calcule… » ;
+  (5) trois suites au plus aussi dans Calculs (`MAX_SEQUENCES` dans `names.ts`).
+- **Laissés** : (2) `u(0) = 5` tapé seul change le premier terme sans « Remplacer u ? » (une
+  valeur qu'on pose, comme `a = 7` ; à trancher par David s'il veut la question) ; (6) le nuage se
+  recadre à chaque tableau neuf (voulu) ; « Remplacer u ? » avant le refus d'un nom inconnu dans
+  la relation (parcours, pas de donnée fausse).
+- Test de composant K7-N3 (Calculs) rouge une fois sur deux passages, sans lien avec K10a.

@@ -50,7 +50,8 @@
 		class: className = '',
 		onSvgReady,
 		analysisMarks = true,
-		overlay
+		overlay,
+		xName = 'x'
 	}: {
 		class?: string;
 		onSvgReady?: (svg: SVGSVGElement, width: number, height: number) => void;
@@ -61,6 +62,8 @@
 		analysisMarks?: boolean;
 		/** Ce que l'appelant dessine par-dessus les courbes (la calculatrice : ses points). */
 		overlay?: Snippet<[transformer: CoordinateTransformer, width: number, height: number]>;
+		/** Le nom de l'axe horizontal (la calculatrice : n pour le nuage d'une suite) */
+		xName?: string;
 	} = $props();
 
 	// ==========================================================================
@@ -610,7 +613,7 @@
 			{/if}
 
 			<!-- Coordinate axes -->
-			<AxisLines viewport={grapheurStore.viewport} {transformer} {width} {height} />
+			<AxisLines viewport={grapheurStore.viewport} {transformer} {width} {height} {xName} />
 
 			<!-- Asymptotes : AU-DESSUS des axes, en dessous des courbes.
 		     Dessinées sous les axes, celles de 1/x étaient invisibles : x = 0 et

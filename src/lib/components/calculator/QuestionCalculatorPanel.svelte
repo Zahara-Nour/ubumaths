@@ -56,6 +56,7 @@
 	import StatistiquesApp from './StatistiquesApp.svelte';
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
 	import ResoudreApp from './ResoudreApp.svelte';
+	import SuitesApp from './SuitesApp.svelte';
 	import { DEFAULT_RESOUDRE, type ResoudreSettings } from '#lib/calculator/resoudre.ts';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
@@ -321,6 +322,16 @@
 			onangleunit={(unit) => (angleUnit = unit)}
 			settings={resoudre}
 			onsettings={(next) => (resoudre = next)}
+			{apps}
+			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
+		/>
+	{:else if app === 'suites'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<SuitesApp
+			{engine}
+			{preset}
+			{memory}
+			{angleUnit}
 			{apps}
 			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
 		/>

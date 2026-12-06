@@ -35,6 +35,7 @@ import { calcTextOf, commandWords, type CommandWord } from '#lib/atelier/natural
 import {
 	acceptedCommands,
 	commandStatus,
+	hasApp,
 	HELP_COMMAND,
 	PRESET_APPS,
 	PRESET_COMMANDS,
@@ -60,6 +61,7 @@ import {
 	keepRefusal,
 	POINTS_REFUSAL,
 	sequencesRefusal,
+	undefinedSequence,
 	undoUnready,
 	type NameMemory
 } from './names';
@@ -132,6 +134,9 @@ export type CalculsOutcome =
  */
 const NAMED_VALUE = /^\s*(?![ei]\s*[_(])([A-Za-z])(?:_\{?\w+\}?)?\s*\([^()=]*\)\s*=/;
 
+/** `p(n+2) = …` : un rang décalé à gauche du signe (une récurrence d'ordre 2, ou un essai). */
+const SHIFTED_RANK = /^\s*[A-Za-z]\s*(?:\\left)?\(\s*n\s*[+-]\s*\d+\s*(?:\\right)?\)\s*=/;
+
 /** Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le moins est un nombre. */
 const LEADING_OPERATION =
 	/^\s*(\+|\\times(?![A-Za-z])|\\cdot(?![A-Za-z])|\\div(?![A-Za-z])|\*|\/|\^|\\frac\{\\placeholder\{\}\})/;
@@ -181,7 +186,7 @@ const LAW_WORDS: Readonly<Record<string, string>> = {
 /** Le refus d'une question sur une variable sans loi : il cite des lois que la calculatrice n'a pas. */
 const NO_LAW = /^([A-Z]) n’a pas de loi : définis-la avec une commande de loi/;
 
-/** Un terme de suite cité (`u_3`, `v_{10}`, `u_{n+1}` ; pas `v_{max}`) : les suites ne sont pas (encore) dans la calculatrice. */
+/** Un terme de suite cité (`u_3`, `v_{10}`, `u_{n+1}` ; pas `v_{max}`) : refusé sans l'application Suites. */
 const SEQUENCE_TERM_CITED =
 	/(?<![A-Za-z\\])[uvw]_(?:\d+|n|\{(?:\d+|n(?:[+-]\d+)?)\})(?![A-Za-z\d])/;
 
@@ -211,6 +216,13 @@ const ANALYSIS_COMMANDS: ReadonlySet<string> = new Set([
 /** sin, cos, tan (et leurs réciproques) écrits dans une ligne en texte. */
 const TRIGONOMETRY_TEXT = /(?<![A-Za-z])(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
 
+/** La limite d'une récurrente, refusée par le registre (Q-K10-4 (b)) : la phrase de la calculatrice. */
+const RECURRENCE_LIMIT =
+	/^« ?([A-Za-z]) ?» est une suite récurrente|^([A-Za-z]) est une suite récurrente : \.limite/;
+
+const RECURRENCE_LIMIT_MESSAGE =
+	'La limite d’une suite récurrente se conjecture avec le tableau des termes.';
+
 // Fonctions
 
 /** Le registre et le vocabulaire, faits une fois par calculatrice. */
@@ -232,6 +244,11 @@ export function createCalculsEngine(): CalculsEngine {
 
 function refusal(message: string): CalculsOutcome {
 	return { kind: 'refusal', message };
+}
+
+/** L'application Suites est-elle là (K10a : lycée, et cochée dans une question) ? */
+function sequencesOn(preset: Preset, apps?: readonly AppId[]): boolean {
+	return hasApp('suites', preset, apps);
 }
 
 /**
@@ -383,14 +400,19 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		const written = withCallNotation(text);
 		const reading = readDefinitionLine(written, contextOf(memory, angleUnit));
 		if (reading?.reads === 'refusal') return refusal(reading.message);
-		if (reading?.reads === 'first-term') return refusal(sequencesRefusal(preset));
+		if (reading?.reads === 'first-term') {
+			if (!sequencesOn(preset, apps)) return refusal(sequencesRefusal(preset));
+			return firstTermLine(session, text, angleUnit, ans);
+		}
 		if (reading?.reads === 'definition') {
 			return defineLine(session, text, reading.line, settings, replace);
 		}
 		// `u(0) = 3`, `f(2) = 5` sans u ni f : un premier terme ou une image qu'on
 		// pose, pas une comparaison ; f connue, c'est une comparaison jugée
 		const named = NAMED_VALUE.exec(written)?.[1];
-		if (named !== undefined && !memory.functionNames.includes(named)) {
+		// `p(n+2) = …` avec Suites : la conduite dit qu'elle ne lit que l'ordre 1
+		const shifted = sequencesOn(preset, apps) && SHIFTED_RANK.test(written);
+		if (named !== undefined && !shifted && !memory.functionNames.includes(named)) {
 			return refusal(`« ${named} » n’est pas définie : définis-la d’abord, comme f(x) = 2x + 3.`);
 		}
 	}
@@ -428,7 +450,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		const head = text.split(' ')[0];
 		const word = engine.allWords.find((w) => w.forms.includes(head.toLowerCase()));
 		if (word !== undefined) return refusal(commandRefusal(word.french, preset, apps));
-		const elsewhere = elsewhereRefusal(text, memory, preset);
+		const elsewhere = elsewhereRefusal(text, memory, preset, sequencesOn(preset, apps));
 		if (elsewhere !== null) return refusal(elsewhere);
 	}
 
@@ -446,6 +468,13 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
 	if (command === SOLVE_COMMAND) {
 		return solveOutcome({ session, text, interval: solveInterval, angleUnit, ans }, outcome);
+	}
+	if (
+		command === 'limite' &&
+		outcome.kind === 'refusal' &&
+		RECURRENCE_LIMIT.test(outcome.message)
+	) {
+		return refusal(RECURRENCE_LIMIT_MESSAGE);
 	}
 	return outcome.kind === 'refusal'
 		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }
@@ -575,7 +604,12 @@ export function readValue(
  * Ce qui se calcule ailleurs, ou que la calculatrice n'a pas, dit par elle
  * avant la conduite (phase 0 de B1, Q-B4), ou `null`.
  */
-function elsewhereRefusal(text: string, memory: NameMemory, preset: Preset): string | null {
+function elsewhereRefusal(
+	text: string,
+	memory: NameMemory,
+	preset: Preset,
+	sequences = false
+): string | null {
 	// `mediane(L)` : la conduite parle de la grille de l'Atelier, que la calculatrice n'a pas
 	const grid = gridFunctionNameIn(text);
 	if (grid === 'MEDIANE') return 'La médiane se calcule dans l’application Statistiques.';
@@ -598,10 +632,15 @@ function elsewhereRefusal(text: string, memory: NameMemory, preset: Preset): str
 	) {
 		return POINTS_REFUSAL;
 	}
-	// `u_3` : un terme de suite, sauf une valeur gardée sous ce nom
+	// `u_3` : un terme de suite, sauf une valeur gardée sous ce nom ; avec Suites,
+	// celui d'une suite de la mémoire
 	const term = SEQUENCE_TERM_CITED.exec(text)?.[0];
 	if (term !== undefined && memory.get(term.replace(/[{}]/g, '')) === undefined) {
-		return sequencesRefusal(preset);
+		if (!sequences) return sequencesRefusal(preset);
+		const letter = term[0];
+		if (memory.get(letter)?.kind !== 'sequence') {
+			return undefinedSequence(letter);
+		}
 	}
 	return null;
 }
@@ -618,8 +657,9 @@ function defineLine(
 	settings: CalculsSettings,
 	replace: boolean
 ): CalculsOutcome {
-	const { memory, preset, angleUnit, ans } = settings;
-	const refused = keepRefusal(memory, line, preset);
+	const { memory, preset, angleUnit, ans, apps } = settings;
+	const sequences = sequencesOn(preset, apps);
+	const refused = keepRefusal(memory, line, preset, sequences);
 	if (refused !== null) return refusal(refused);
 
 	const preview = previewInput(session, text);
@@ -629,7 +669,9 @@ function defineLine(
 
 	const { plan } = preview;
 	// Un genre que `keepRefusal` n'aurait pas vu : rien n'est rangé
-	if (plan.kind !== 'value' && plan.kind !== 'function') return refusal(NOT_KEPT);
+	const kept =
+		plan.kind === 'value' || plan.kind === 'function' || (sequences && plan.kind === 'sequence');
+	if (!kept) return refusal(NOT_KEPT);
 	const confirm = confirmOf(memory, plan, replace);
 	if (confirm !== null) return confirm;
 
@@ -642,6 +684,22 @@ function defineLine(
 		kind: 'stored',
 		message: plan.existing === undefined ? 'Gardé dans la mémoire.' : 'Remplacé dans la mémoire.'
 	};
+}
+
+/**
+ * `u(0) = 5` tapé seul, u récurrente : son premier terme change (K10a), par la
+ * conduite ; refusé, la phrase de la conduite.
+ */
+function firstTermLine(
+	session: LineSession,
+	text: string,
+	angleUnit: AngleUnit,
+	ans: string | null
+): CalculsOutcome {
+	const result = runInput(session, text);
+	if (result.kind === 'refus') return refusal(result.message);
+	if (result.kind !== 'definition') return outcomeOf(result, false, angleUnit, ans);
+	return { kind: 'stored', message: 'Premier terme changé.' };
 }
 
 /**
@@ -697,8 +755,11 @@ function outcomeOf(
 		const approx = solutionsApprox(result.latex, quantities);
 		return { kind: 'answer', exact: result.latex, ...approx, ans, ...note };
 	}
+	// Un terme de récurrence qui n'est pas exact (`≈ 1,96157056080646`, K10-L2) :
+	// l'approchée seule, à 7 chiffres
+	const approximateOnly = result.latex.startsWith('\\approx');
 	const answered: Answered = {
-		answer: result.latex,
+		...(!approximateOnly && { answer: result.latex }),
 		...(result.fullDecimal !== undefined && { fullDecimal: result.fullDecimal }),
 		...(result.fullDecimalExact !== undefined && { fullDecimalExact: result.fullDecimalExact })
 	};

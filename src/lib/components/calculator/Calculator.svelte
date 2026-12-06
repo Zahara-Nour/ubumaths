@@ -8,7 +8,7 @@
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
 	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; K11a : Statistiques ; K12a :
-	Probabilités ; K9a : Résoudre ; la tuile Suites annonce son arrivée.
+	Probabilités ; K9a : Résoudre ; K10a : Suites.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -20,6 +20,7 @@
 	import StatistiquesApp from './StatistiquesApp.svelte';
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
 	import ResoudreApp from './ResoudreApp.svelte';
+	import SuitesApp from './SuitesApp.svelte';
 	import { DEFAULT_RESOUDRE, type ResoudreSettings } from '#lib/calculator/resoudre.ts';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
@@ -135,8 +136,8 @@
 		if (calculator.preset !== null) angleUnit = startingAngleUnit(calculator.preset);
 		engine = createCalculsEngine();
 		memories = {
-			college: restoreNames(calculator.calculators.college.names ?? []),
-			lycee: restoreNames(calculator.calculators.lycee.names ?? [])
+			college: restoreNames(calculator.calculators.college.names ?? [], 'college'),
+			lycee: restoreNames(calculator.calculators.lycee.names ?? [], 'lycee')
 		};
 	});
 </script>
@@ -242,6 +243,9 @@
 				settings={current.resoudre ?? DEFAULT_RESOUDRE}
 				onsettings={changeResoudre}
 			/>
+		{:else if current.app === 'suites'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<SuitesApp {engine} {preset} memory={memories[preset]} onnames={changeNames} {angleUnit} />
 		{:else if current.app === 'fonctions'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
 			<FonctionsApp
