@@ -2,22 +2,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 2 commitée sur sa branche, pas encore poussée._
+_Mis à jour le 2026-12-06, PR 2 prête à pousser (boucle trouvée, vérifiée à l'écran)._
 
-- **État** : PR 2 (V170 à V173, calcul sûr par encadrement, `src/lib/mathAST/eval/enclosure/`)
-  codée, revue Opus faite et corrigée (§ PR 2 — revue), V225 inscrit. mathAST + conduite +
-  atelier verts (36 849) AVANT les corrections de revue.
-- **Prochaine action** : (1) trouver le test qui BOUCLE hors de mathAST : la suite serveur
-  `--exclude mathAST/conduite/atelier` a gardé un worker 19 min (arrêté) — relancer dossier par
-  dossier de `src/lib` (+ `src/routes`, `scripts`) pour trouver le fichier, puis la cause (sans
-  doute une entrée de l'encadrement sans heure limite) ; (2) relancer mathAST + conduite + atelier
-  (corrections de revue : `min`/`max` exacts) ; (3) vérif à l'écran (serveur 5176, Claude dans
-  Chrome : `ln(1+10^(-12))`, `floor(e^40)`, `floor(4*sin(π/10)-sqrt(5))`) ; (4) push, PR,
+- **État** : PR 2 (V170 à V173, calcul sûr par encadrement) codée, revue Opus corrigée ; boucle
+  sans fin trouvée et corrigée (§ PR 2 — revue, point 6), écriture lente d'une valeur hors
+  d'échelle corrigée (point 7). Suite serveur entière verte, sauf un test de grille sensible à la
+  charge (point 7) ; vérifiée à l'écran (§ PR 2 — à l'écran).
+- **Prochaine action** : revue Opus du commit c980a1e9a2 → merge `origin/main` → push, PR,
   `pnpm pr:merger`.
-- **En attente de David** : rien.
-- **Pièges en cours** : `>>` sur un négatif arrondit vers −∞ (`scaledProduct`) ; remplacements
-  scriptés : vérifier le nombre d'occurrences ; la preuve `tests/ecarts` ne tourne qu'avec
-  `ECARTS_PREUVES=1 … --project ecarts`.
+- **En attente de David** : retirer `src/lib/mathAST/cli/web/__tests__/tmp-prof/` (fichier de
+  mesure non suivi ; `rm` est dans la liste `ask`).
+- **Pièges en cours** : `>>` sur un négatif arrondit vers −∞ (`scaledProduct`) ; la preuve
+  `tests/ecarts` ne tourne qu'avec `ECARTS_PREUVES=1 … --project ecarts` ; `timeout` sur `pnpm
+exec vitest` laisse des workers : `pkill -9 -f "<worktree>/node_modules/.*vitest"`.
 - **Worktree / branche** : `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees` ·
   `fix/ecarts-mathast-refus-valeurs-approchees`.
 
@@ -143,6 +140,23 @@ Corrigés, avec un test par contre-exemple (`valeur-garantie.test.ts`) :
    vite mais faux). Division d'essai bornée à 10⁶ (factorisation entière jusqu'à 10¹², comme
    avant), puis reste puissance exacte extrait. Une saisie d'élève aurait bloqué le serveur.
    Trouvé par balayage dossier par dossier (`src/lib/questions` seul au-delà de 240 s).
+7. **Trouvé après la revue — `exact-trop-long.test.ts` rouge** : `sqrt(2)^40000000` 660 ms
+   (plafond : 300). La valeur garantie était juste, mais `decideDigits` écrivait les bornes par
+   leur fraction exacte (20 millions de bits, puis 10^6020599). Au-delà de 2^±4096 :
+   `decimalScaled` (`arithmetic.ts`) divise l'encadrement par 10^k, la mantisse s'écrit seule
+   (1 ms ; −π^5000, e^−20000 comparés à `bc -l`). Sous la charge de la suite entière,
+   `tabuler.test.ts` (« deux colonnes… ») a rendu « ≈ 3 » : budget de 20 ms d'une case de la
+   grille (`EXACT_BUDGET_MS`, antérieur) ; même durée que main seul (94 / 93 ms) — non lié.
+
+## PR 2 — à l'écran (2026-12-06, lien du tailnet, Claude dans Chrome)
+
+- Console de l'Atelier : `floor(e^40)` = 235385266837019985 ✓ ; `floor(4*sin(π/10)-sqrt(5))` →
+  « Valeur trop proche d'un entier… » (refus validé) ✓ ; `sqrt(10^38+1)` répond aussitôt ✓.
+- Grille (Données) : `=sqrt(2)^40000000` → « trop grand… (≈ 8,1899 × 10^6020599) » ✓.
+- **Hors lot, antérieur (la grille recalcule en flottant une case à écriture exacte,
+  `engineValue`, `formula.ts` non touché)** : `=ln(1+10^(-12))` s'écrit « ≈ 0 » (registre :
+  1,0000 × 10⁻¹²) ; `=-(π^5000)` → « Je n'ai pas su calculer cette formule » (registre :
+  −5,6152 × 10²⁴⁸⁵). À inscrire au registre si David le veut.
 
 ## PR 1 — refus et lecture (2026-12-06)
 
