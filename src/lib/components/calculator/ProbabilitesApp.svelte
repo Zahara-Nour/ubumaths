@@ -103,6 +103,8 @@
 	// Fonctions
 	function chooseLaw(kind: LawKind) {
 		if (kind === settings.law) return;
+		// La case n n'est plus là en géométrique : sa saisie se ferme (revue de K12a)
+		if (editing === 'n') cancelEditing();
 		onsettings({ ...settings, law: kind });
 	}
 

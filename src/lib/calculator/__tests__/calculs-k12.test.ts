@@ -38,6 +38,24 @@ describe('les lois dans Calculs (K12a)', () => {
 		expect(shown(line('P(X\\le4);E(X)'))).toBe('P(X ⩽ 4) ≈ 0,8497317\nE(X) = 3');
 	});
 
+	it('l’intervalle : sa probabilité aussi à 7 chiffres (revue)', () => {
+		const shownLines = shown(calculator()('binomiale X 10 0{,}3 intervalle 0{,}95'));
+		expect(shownLines).toContain('I = [0 ; 6] : P(X ∈ I) ≈ 0,9894079 ⩾ 0,95');
+	});
+
+	it('une question sans Probabilités : pas de conseil d’une commande refusée (revue)', () => {
+		const memory = createNameMemory();
+		const outcome = runCalculsLine('P(X\\le4)', {
+			engine,
+			preset: 'lycee',
+			memory,
+			angleUnit: 'rad',
+			ans: null,
+			apps: ['calculs']
+		});
+		expect(shown(outcome)).toBe('Les lois de probabilité ne sont pas dans cette calculatrice.');
+	});
+
 	it('géométrique', () => {
 		const line = calculator();
 		expect(shown(line('géométrique Y 0{,}2'))).toBe(

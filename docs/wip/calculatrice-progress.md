@@ -5,17 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3698 (B2 : les cases passent par la conduite)._
+_Mis à jour le 2026-12-06, K12a en PR (Probabilités : binomiale et géométrique)._
 
-- **État** : B2 mergée (#3698, Q-B2-1 (a)) : les valeurs tapées dans les cases de Fonctions, Tableau,
-  Statistiques passent par la conduite (`readValue`, aperçu) ; les questions de l'application
-  restent au registre en direct, comme l'Atelier. § « B2 — écriture ».
-- **Prochaine action** : K12.
-- **En attente de David** : rien (`c(2)` → `2c` tranché (a), 2026-12-06).
-- **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu), L150 (Statistiques : `SecurityError` non attrapée) et L149 (aperçu d'une
-  conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
-  `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
-- **Worktree / branche** : aucun (B2 retirée) ; K12 → nouveau worktree.
+- **État** : K12a écrite, revue faite (corrigée), en PR ; phase 0 de K12 validée (Q-K12-1 à 3 (a)).
+  § « K12 — Probabilités : phase 0 », « K12a — écriture », « K12a — revue ».
+- **Prochaine action** : après le merge, K12b (commande `.loi` au registre, puis la grille
+  Valeur | Probabilité).
+- **En attente de David** : rien (à lui dire : tableau de la loi à 3 décimales, loi de Calculs
+  perdue au rechargement).
+- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. Comparer à `runInput` d'un
+  `new Atelier()`. Le registre attend `.binomial` / `.geometric` (noms anglais) en direct.
+  K11b attend V188.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k12`, `feat/calculatrice-k12` (serveur 5176).
 
 ---
 
@@ -1911,3 +1912,18 @@ Probabilités ».
   doublait la touche ⌫ du clavier → « Vider la case ».
 - Laissé, à dire à David : le tableau de la loi garde les 3 décimales du dessin (les valeurs
   à 7 chiffres sont dans les lignes) ; une loi tapée dans Calculs se perd au rechargement.
+
+### K12a — revue (2026-12-06, `code-reviewer` Opus : « à corriger », aucun bloquant)
+
+- Alignement `indicators` ↔ `indicatorValues` vérifié cas par cas : rien.
+- **Corrigé** : la probabilité de l'intervalle restait à 3 décimales dans Calculs (l'étiquette `a`
+  déplaçait la recherche de `dressLawLines` : les grandeurs exactes ne la déplacent plus) ; le
+  refus « X n'a pas de loi » conseillait `binomiale` dans une question sans Probabilités (il lit
+  maintenant les applications de la question) ; la saisie de n restait ouverte après
+  « Géométrique » ; seuil et intervalle de la binomiale calculés une fois (`IndicatorLines`) ;
+  `switch` exhaustif dans `momentValues`. Tests ajoutés.
+- **Inscrit** : L151 (une ligne de loi avec une option à comparaison tapée au champ,
+  `binomiale X 10 0,3 ; P(X\le4)`, est refusée — Atelier aussi : écart du registre).
+- **Laissé** (observations) : une probabilité sous 10⁻³⁰⁸ (B(1000 ; 0,3), P(X = 1000)) s'écrit 0
+  (cas exotique) ; dans la case Question, le refus du registre garde son préfixe
+  « probabilités : » et `\mid` (conditionnelle) n'est pas lu (la phase 0 ne la promettait pas).

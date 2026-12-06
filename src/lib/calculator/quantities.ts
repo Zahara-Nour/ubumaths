@@ -124,10 +124,12 @@ export function dressLawLines(output: string, quantities: readonly AnswerQuantit
 	// Les grandeurs suivent l'ordre des lignes : chacune se cherche après la précédente
 	let cursor = 0;
 	for (const quantity of quantities) {
+		// Une grandeur exacte ne bouge pas, et ne déplace pas la recherche : l'étiquette
+		// `a` de l'intervalle se trouverait sur la ligne d'après (revue de K12a)
+		if (quantity.exact) continue;
 		const at = dressed.indexOf(quantity.label, cursor);
 		if (at === -1) continue;
 		cursor = at + quantity.label.length;
-		if (quantity.exact) continue;
 		const shown = shownQuantity(quantity);
 		const rounded = `≈ ${quantity.text}`;
 		// La valeur arrondie qui suit l'étiquette, sur sa ligne

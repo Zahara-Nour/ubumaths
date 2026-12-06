@@ -421,7 +421,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	// dernière réponse, que relit la ligne suivante (`ans`)
 	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
 	return outcome.kind === 'refusal'
-		? { ...outcome, message: lawRefusal(outcome.message, preset) }
+		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }
 		: outcome;
 }
 
@@ -430,12 +430,13 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
  * dit ce qu'elle a (K12a). L'usage d'une commande de loi perd son point. Toute
  * autre phrase, telle quelle.
  */
-function lawRefusal(message: string, preset: Preset): string {
+function lawRefusal(message: string, preset: Preset, apps?: readonly AppId[]): string {
 	// L'usage d'une commande de loi, écrit comme dans la calculatrice : sans point
 	const usage = message.replace(LAW_USAGE, (_, name: string) => LAW_WORDS[name] ?? name);
 	const variable = NO_LAW.exec(usage)?.[1];
 	if (variable === undefined) return usage;
-	if (!PRESET_APPS[preset].includes('probabilites')) {
+	// Les applications de la question comptent (revue de K12a) : ne pas conseiller une commande refusée
+	if (commandStatus('binomiale', preset, apps) !== 'accepted') {
 		return 'Les lois de probabilité ne sont pas dans cette calculatrice.';
 	}
 	return `${variable} n’a pas de loi : définis-la d’abord, par exemple binomiale ${variable} 10 0,3.`;

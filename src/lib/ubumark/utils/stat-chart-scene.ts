@@ -1844,14 +1844,20 @@ function intervalParts(binomial: NonNullable<LawData['binomial']>) {
 	return { level, half: Fraction.ONE.sub(level).mul(new Fraction(1n, 2n)) };
 }
 
+/** Des lignes d'indicateurs et leurs valeurs sans arrondi, ligne pour ligne */
+interface IndicatorLines {
+	lines: string[];
+	values: IndicatorValue[];
+}
+
 /** `intervalle:` (Q140) : I et P(X ∈ I), puis la règle qui a choisi a et b */
 function intervalLines(
 	distribution: BinomialDistribution,
 	binomial: NonNullable<LawData['binomial']>,
 	variable: string,
 	locale: ContentLocale
-): string[] {
-	if (binomial.interval === null) return [];
+): IndicatorLines {
+	if (binomial.interval === null) return { lines: [], values: [] };
 	const { level, half } = intervalParts(binomial);
 	const { a, b, num, den } = binomialInterval(distribution, level);
 	const shownLevel = exactDecimal(level, locale);
@@ -1860,15 +1866,17 @@ function intervalLines(
 	const { text, exact } = roundedText(num, den, Math.max(binomial.places, levelPlaces), locale);
 	const sign = exact ? '=' : '≈';
 	const shownHalf = exactDecimal(half, locale);
-	return locale === 'en'
-		? [
-				`I = [${a}, ${b}]: P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
-				`a and b chosen so that P(${variable} < a) ⩽ ${shownHalf} and P(${variable} > b) ⩽ ${shownHalf}`
-			]
-		: [
-				`I = [${a} ; ${b}] : P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
-				`a et b choisis pour que P(${variable} < a) ⩽ ${shownHalf} et P(${variable} > b) ⩽ ${shownHalf}`
-			];
+	const lines =
+		locale === 'en'
+			? [
+					`I = [${a}, ${b}]: P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
+					`a and b chosen so that P(${variable} < a) ⩽ ${shownHalf} and P(${variable} > b) ⩽ ${shownHalf}`
+				]
+			: [
+					`I = [${a} ; ${b}] : P(${variable} ∈ I) ${sign} ${text} ⩾ ${shownLevel}`,
+					`a et b choisis pour que P(${variable} < a) ⩽ ${shownHalf} et P(${variable} > b) ⩽ ${shownHalf}`
+				];
+	return { lines, values: [fractionValue({ num, den }), null] };
 }
 
 /** Une probabilité exacte en valeur d'indicateur (`IndicatorValue`) */
@@ -1907,11 +1915,16 @@ function exactValue(fraction: Fraction): IndicatorValue {
 /** E, V, σ d'une loi en valeurs d'indicateurs, dans l'ordre de `law.indicators` */
 function momentValues(law: LawData, moments: RandomVariableLaw): IndicatorValue[] {
 	return law.indicators.map((indicator): IndicatorValue => {
-		if (indicator === 'esperance') return exactValue(moments.expectation);
-		if (indicator === 'variance') return exactValue(moments.variance);
-		return moments.exactDeviation === null
-			? { float: moments.deviation }
-			: exactValue(moments.exactDeviation);
+		switch (indicator) {
+			case 'esperance':
+				return exactValue(moments.expectation);
+			case 'variance':
+				return exactValue(moments.variance);
+			case 'ecart-type':
+				return moments.exactDeviation === null
+					? { float: moments.deviation }
+					: exactValue(moments.exactDeviation);
+		}
 	});
 }
 
@@ -1926,12 +1939,17 @@ function thresholdLines(
 	binomial: NonNullable<LawData['binomial']>,
 	variable: string,
 	locale: ContentLocale
-): string[] {
+): IndicatorLines {
 	const threshold = binomial.threshold;
-	if (threshold === null) return [];
+	if (threshold === null) return { lines: [], values: [] };
 	const alpha = Fraction.parse(threshold.alpha) ?? Fraction.ZERO;
 	const result = binomialThreshold(distribution, threshold.event, threshold.comparison, alpha);
-	return [thresholdLine(threshold, result, String(binomial.n), variable, binomial.places, locale)];
+	return {
+		lines: [
+			thresholdLine(threshold, result, String(binomial.n), variable, binomial.places, locale)
+		],
+		values: [thresholdValue(result)]
+	};
 }
 
 /** Un entier avec séparateur de milliers : « 1 000 » / « 1,000 » (espace ordinaire) */
@@ -2088,8 +2106,8 @@ function buildBinomialScene(spec: StatChartSpec, law: LawData, locale: ContentLo
 	const threshold = thresholdLines(distribution, binomial, law.variable, locale);
 	const indicators = [
 		...law.indicators.map(momentLine),
-		...interval,
-		...threshold,
+		...interval.lines,
+		...threshold.lines,
 		...binomial.queries.map((query, i) =>
 			queryLine(query.display, queryValues[i], binomial.places, locale)
 		)
@@ -2097,21 +2115,8 @@ function buildBinomialScene(spec: StatChartSpec, law: LawData, locale: ContentLo
 	// Les mêmes valeurs, sans arrondi, ligne pour ligne (K12a de la calculatrice)
 	const indicatorValues: IndicatorValue[] = [
 		...momentValues(law, moments),
-		...(interval.length === 0
-			? []
-			: [fractionValue(binomialInterval(distribution, intervalParts(binomial).level)), null]),
-		...(threshold.length === 0 || binomial.threshold === null
-			? []
-			: [
-					thresholdValue(
-						binomialThreshold(
-							distribution,
-							binomial.threshold.event,
-							binomial.threshold.comparison,
-							Fraction.parse(binomial.threshold.alpha) ?? Fraction.ZERO
-						)
-					)
-				]),
+		...interval.values,
+		...threshold.values,
 		...queryValues.map(fractionValue)
 	];
 	return {
