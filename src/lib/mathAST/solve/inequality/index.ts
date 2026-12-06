@@ -27,7 +27,14 @@ import {
 	type SolveInequalityResult,
 	type InequalityStatus
 } from './types';
-import { isFunction, isRelation } from '../../guards';
+import {
+	isDelimiter,
+	isDivision,
+	isFunction,
+	isMultiplication,
+	isNumber,
+	isRelation
+} from '../../guards';
 import { analyzeSign } from '../../sign';
 import { detectVariable } from '../classify';
 import { number, opposite, relation as relationNode, subtract } from '../../factory';
@@ -131,7 +138,7 @@ export function solveInequality(
 			(options.domain === undefined ||
 				(periodicPoleInside(definition.domain, options.domain) && !isBoundedSet(domain))));
 
-	const signResult = analyzeSign(expression, {
+	const signResult = analyzeSign(writtenFactorsOrCanonical(relation, expression), {
 		variable,
 		domain,
 		numericFallback: options.numericFallback ?? true,
@@ -331,6 +338,27 @@ function periodicPoleInside(periodic: PeriodicExclusion, imposed: Domain): boole
 		if (isolated.some((x) => x >= lo - 1e-9 && x <= hi + 1e-9)) return true;
 	}
 	return false;
+}
+
+/**
+ * L'expression dont on étudie le signe : la forme ÉCRITE quand c'est un produit
+ * ou un quotient comparé à 0, la forme canonique sinon.
+ *
+ * ⚠️ La forme canonique développe : `(x − 50)·e^{−x}` y devient
+ * `x e^{−x} − 50 e^{−x}`, une somme de termes de signes contraires, sans règle ;
+ * échantillonnée sur ]50 ; +∞[ (≈ 10⁻²³), elle était lue « nulle » et
+ * `(x-50)*e^(-x) > 0` répondait S = ∅ (V164, 2026-12-06). Les facteurs écrits
+ * se lisent chacun, comme dans un tableau de signes.
+ */
+function writtenFactorsOrCanonical(relation: RelationNode, canonical: MathNode): MathNode {
+	const right = stripDelimiters(relation.right);
+	if (!isNumber(right) || Number(right.value) !== 0) return canonical;
+	const left = stripDelimiters(relation.left);
+	return isMultiplication(left) || isDivision(left) ? left : canonical;
+}
+
+function stripDelimiters(node: MathNode): MathNode {
+	return isDelimiter(node) ? stripDelimiters(node.content) : node;
 }
 
 /**
