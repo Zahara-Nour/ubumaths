@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1e prête, PR en cours d'ouverture._
+_Mis à jour le 2026-12-06, après #3724 (L1e)._
 
-- **État** : L1e codée, revue Opus reprise (points 1, 2, 4 corrigés ; 3 laissé, cohérent avec une commande de loi), `test:verifs` du fichier vert (5/5, captures regardées), doc système à jour, `origin/main` fusionnée.
-- **Prochaine action** : PR L1e → CI verte → `pnpm pr:merger`, puis « Reprendre ici » après merge et L1f.
-- **En attente de David** : rien. À lui signaler : choix faits en codant (§ PR L1e), somme de trois variables refusée, `A = P(X ⩽ 3)` refusé (« tape P(X ⩽ 3) seul ») au lieu de retenir un calcul non fait.
-- **Pièges en cours** : `Fraction.parse` plafonne à 15 chiffres → loi calculée lue par `Fraction.parseComputed` ; `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`), le filtre seul lance toute la suite ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; mpmath, `n` réservé, `VERIFS_PORT`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1e` · `feat/lois-post-bac-l1e`.
+- **État** : L1a à L1e mergées (L1e : somme S = X + Y, revue Opus reprise, doc système à jour).
+- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § lot 1) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
+- **En attente de David** : rien. Signalés après #3724 : choix de L1e (§ PR L1e), `A = P(X ⩽ 3)` refusé plutôt que calculé (ajout possible s'il le veut).
+- **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
