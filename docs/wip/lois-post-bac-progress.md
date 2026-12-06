@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1f-b prête (PR à ouvrir / ouverte)._
+_Mis à jour le 2026-12-06, après #3735 (L1f-b)._
 
-- **État** : L1a à L1f-a mergées. **L1f-b codée, revue faite** : curseur sous les deux dessins (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier ; tests verts, rendu vu (`test:verifs`).
-- **Prochaine action** : PR de L1f-b, CI, merge ; puis L1g (poignées de l'aire, Atelier seulement, Q-L1-6) — phase 0 § 6a déjà écrite.
-- **En attente de David** : rien (Q-F-4 : le choix du bouton vaut tant que la page est ouverte, signalé).
+- **État** : L1a à L1f mergées ; **L1f-b mergée (#3735)** : curseur entre la loi et F (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier.
+- **Prochaine action** : L1g — poignées de l'aire (Atelier seulement, Q-L1-6) ; phase 0 § 6a écrite : relire, préciser les comportements manquants, faire valider avant de coder.
+- **En attente de David** : rien.
 - **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
+- **Worktree / branche** : aucun (L1f-b retiré) ; L1g : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -313,7 +313,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phas
     de lecture près de `xMax` qui peut déborder ; bâtons et escalier non alignés horizontalement
     (axe par rang contre axe numérique).
 
-## PR L1f-b — curseur et bouton « Répartition » (2026-12-06, en cours)
+## PR L1f-b — curseur et bouton « Répartition » (2026-12-06, #3735 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l1f-b`, branche `feat/lois-post-bac-l1f-b`. Phase 0 § 6f, validée.
 
@@ -358,3 +358,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : #3728 (plafond) — `lawValueLine` range le flottant entier quand la fraction exacte passe 15 chiffres (`STORED_FRACTION_DIGITS`, `tooLongFraction`) ; la note « ≈ …, rangée sans arrondi » est écrite aussi pour une valeur exacte ainsi plafonnée.
 - 2026-12-06 : L1f-a — F dessinée (courbe ou escalier) à côté de la loi, quantile lu sur F, écran et PDF ; L1f découpée en L1f-a et L1f-b (curseur).
 - 2026-12-06 : phase 0 de L1f-b (curseur, bouton « Répartition ») écrite, § 6f ; validée par David (« je suis tes recos »).
+- 2026-12-06 : L1f-b (#3735) — curseur entre la loi et F, bouton « Répartition » de l’Atelier.
