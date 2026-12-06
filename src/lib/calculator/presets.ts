@@ -80,7 +80,9 @@ const APP_COMMANDS: ReadonlyMap<string, readonly AppId[]> = new Map([
 	['stats', ['statistiques']],
 	['ajustement', ['statistiques']],
 	['binomiale', ['probabilites']],
-	['géométrique', ['probabilites']]
+	['géométrique', ['probabilites']],
+	// La loi donnée par un tableau (K12b)
+	['loi', ['probabilites']]
 ]);
 
 /** Des commandes d'application que le collège n'a pas : l'analyse, les deux variables. */

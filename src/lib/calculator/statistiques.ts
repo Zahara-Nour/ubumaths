@@ -167,8 +167,12 @@ function isBlank(cell: string): boolean {
 	return cell.trim() === '';
 }
 
-/** Le texte d'une case pour le registre, ou `null` si ce n'est pas un nombre écrit. */
-function cellText(latex: string, words: readonly CommandWord[]): string | null {
+/**
+ * Le texte d'une case pour le registre, ou `null` si ce n'est pas un nombre écrit.
+ * Ni lettre, ni « ; », ni « : » : la case ne glisse rien de plus dans la ligne
+ * (`.stats`, et `.distribution` de Probabilités, K12b).
+ */
+export function cellText(latex: string, words: readonly CommandWord[]): string | null {
 	const converted = calcTextOf(latex, words);
 	if (!converted.ok) return null;
 	let text = converted.text.trim().replace(THOUSANDS, '');
@@ -199,7 +203,7 @@ function readsAsValue(
  * Le registre a refusé la ligne : la première case qui ne se calcule pas seule
  * (`+3`, `3-`), à marquer ; `null` : le refus porte sur la série (effectifs).
  */
-function unreadableCell(
+export function unreadableCell(
 	rows: readonly StatRow[],
 	engine: CalculsEngine
 ): { row: number; column: StatColumn } | null {
@@ -337,23 +341,30 @@ export function runStatistics(rows: readonly StatRow[], settings: StatsSettings)
 	};
 }
 
-/** Une ligne vide de plus en bas, sauf à 200 lignes. */
-function grown(rows: readonly StatRow[], row: number): { rows: readonly StatRow[]; ok: boolean } {
+/**
+ * Une ligne vide de plus en bas, sauf à `maxRows` lignes (200 ; 12 pour la loi
+ * d'un tableau de Probabilités, K12b).
+ */
+function grown(
+	rows: readonly StatRow[],
+	row: number,
+	maxRows: number
+): { rows: readonly StatRow[]; ok: boolean } {
 	if (row < rows.length) return { rows, ok: true };
-	if (rows.length >= MAX_ROWS) return { rows, ok: false };
+	if (rows.length >= maxRows) return { rows, ok: false };
 	return { rows: [...rows, { value: '', count: '' }], ok: true };
 }
 
 /** « Case → » (⇥) : de la valeur à l'effectif, puis à la valeur de la ligne d'après. */
-export function nextCell(rows: readonly StatRow[], at: GridPosition): GridMove {
+export function nextCell(rows: readonly StatRow[], at: GridPosition, maxRows = MAX_ROWS): GridMove {
 	if (at.column === 'value') return { rows, at: { row: at.row, column: 'count' } };
-	return nextRow(rows, at);
+	return nextRow(rows, at, maxRows);
 }
 
 /** « Ligne suivante » : la valeur de la ligne d'après (une ligne de plus en bas). */
-export function nextRow(rows: readonly StatRow[], at: GridPosition): GridMove {
+export function nextRow(rows: readonly StatRow[], at: GridPosition, maxRows = MAX_ROWS): GridMove {
 	const target = at.row + 1;
-	const next = grown(rows, target);
+	const next = grown(rows, target, maxRows);
 	if (!next.ok) return { rows, at, full: true };
 	return { rows: next.rows, at: { row: target, column: 'value' } };
 }

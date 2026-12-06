@@ -30,6 +30,7 @@ import { EMPTY_HOLE, MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiq
 import {
 	LAW_KINDS,
 	MAX_PROBABILITES_FIELD_LENGTH,
+	MAX_TABLE_ROWS,
 	type LawKind,
 	type ProbabilitesSettings
 } from './probabilites';
@@ -149,18 +150,19 @@ const cell = z
 /** Une case de Probabilités : rendue en `{@html}`, liste blanche comme la grille (vide permis). */
 const lawField = cell.pipe(z.string().max(MAX_PROBABILITES_FIELD_LENGTH));
 
+const statRowSchema = z.strictObject({ value: cell, count: cell });
+
+const statRowsSchema = z.array(statRowSchema).min(1).max(MAX_ROWS);
+
 const probabilitesSchema = z.strictObject({
 	law: z.enum(LAW_KINDS as [LawKind, ...LawKind[]]),
+	// La grille de la loi d'un tableau (K12b) ; abîmée : une grille vide, les cases restent
+	rows: z.array(statRowSchema).min(1).max(MAX_TABLE_ROWS).optional().catch(undefined),
 	n: lawField,
 	p: lawField,
 	question: lawField,
 	threshold: lawField
 });
-
-const statRowsSchema = z
-	.array(z.strictObject({ value: cell, count: cell }))
-	.min(1)
-	.max(MAX_ROWS);
 
 function calculatorSchema(preset: Preset) {
 	return z.object({

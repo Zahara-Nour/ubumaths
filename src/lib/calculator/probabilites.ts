@@ -1,6 +1,7 @@
 /**
  * L'application Probabilités, lois binomiale et géométrique (K12a du chantier
- * calculatrice, décision 19 ; phase 0 K12 validée le 2026-12-06).
+ * calculatrice, décision 19 ; phase 0 K12 validée le 2026-12-06), et loi donnée
+ * par un tableau (K12b : la grille Valeur | Probabilité, ligne `.distribution …`).
  *
  * Les cases (n, p, la question, le seuil) fabriquent la ligne `.binomial …` ou
  * `.geometric …` qu'un élève taperait dans Calculs ; le registre répond (ADR
@@ -18,19 +19,28 @@
 import { calcTextOf } from '#lib/atelier/natural-input.ts';
 import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import type { AnswerQuantity } from '#lib/mathAST/cli/web/types.ts';
+import { SecurityError } from '#lib/mathAST/parser/security.ts';
+import { STAT_CHART_LIMITS } from '#lib/ubumark/types/stat-chart.ts';
 import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { contextOf, readValue, type CalculsEngine } from './calculs';
-import type { NameMemory } from './names';
+import { createNameMemory, type NameMemory } from './names';
 import { dressLawLines, shownQuantity } from './quantities';
 import type { CopyChoice } from './question';
+import { cellText, unreadableCell, type StatColumn, type StatRow } from './statistiques';
 
 // Types
 
-export type LawKind = 'binomiale' | 'geometrique';
+export type LawKind = 'binomiale' | 'geometrique' | 'tableau';
 
 /** Les cases telles que tapées (LaTeX du champ) ; vides : rien de demandé. */
 export interface ProbabilitesSettings {
 	readonly law: LawKind;
+	/**
+	 * La grille de la loi d'un tableau (K12b) : `value` la valeur, `count` SA
+	 * PROBABILITÉ (la forme des lignes de Statistiques, pour partager la grille) ;
+	 * absente : une ligne vide
+	 */
+	readonly rows?: readonly StatRow[];
 	/** Binomiale seulement */
 	readonly n: string;
 	readonly p: string;
@@ -63,6 +73,23 @@ export type LawOutcome =
 			readonly chart: StatChartScene;
 	  };
 
+/** La loi de la grille (K12b) : E, V, σ copiables, ou la case qui ne va pas. */
+export type TableLawOutcome =
+	| {
+			readonly kind: 'refusal';
+			readonly message: string;
+			/** La case à marquer ; absente : le refus porte sur la loi (somme ≠ 1) */
+			readonly row?: number;
+			readonly column?: StatColumn;
+	  }
+	| {
+			readonly kind: 'law';
+			/** « X prend les valeurs 1 ; 2 ; 3 avec les probabilités 0,2 ; 0,5 ; 0,3 » */
+			readonly sentence: string;
+			/** E, V, σ, chacune copiable dans une question */
+			readonly moments: readonly LawLine[];
+	  };
+
 export interface LawSettings {
 	readonly engine: CalculsEngine;
 	readonly memory: NameMemory;
@@ -79,12 +106,16 @@ export const DEFAULT_PROBABILITES: ProbabilitesSettings = {
 	threshold: ''
 };
 
-export const LAW_KINDS: readonly LawKind[] = ['binomiale', 'geometrique'];
+export const LAW_KINDS: readonly LawKind[] = ['binomiale', 'geometrique', 'tableau'];
 
 export const LAW_LABELS: Readonly<Record<LawKind, string>> = {
 	binomiale: 'Binomiale',
-	geometrique: 'Géométrique'
+	geometrique: 'Géométrique',
+	tableau: 'Tableau'
 };
+
+/** Les lignes de la grille : autant que de valeurs dans un bloc ```loi (12). */
+export const MAX_TABLE_ROWS = STAT_CHART_LIMITS.lawValues;
 
 /** Une case tapée : bornée comme les autres cases de la calculatrice. */
 export const MAX_PROBABILITES_FIELD_LENGTH = 200;
@@ -95,6 +126,14 @@ const VARIABLE = 'X';
 const NOT_A_NUMBER = 'Écris un nombre.';
 const NOT_A_PROBABILITY = 'Écris une probabilité, comme P(X ⩽ 4).';
 const ONE_PROBABILITY = 'Écris une seule probabilité, comme P(X ⩽ 4).';
+const NO_VALUE = 'Entre au moins une valeur et sa probabilité.';
+
+/** La grandeur rangée de chaque ligne E, V, σ de la loi d'un tableau */
+const MOMENT_IDS: Readonly<Record<string, string>> = {
+	E: 'expectation',
+	V: 'variance',
+	σ: 'deviation'
+};
 
 /** Les comparaisons du champ, écrites comme les lit le bloc ```loi */
 const COMPARISONS: readonly (readonly [RegExp, string])[] = [
@@ -182,6 +221,8 @@ function failedField(
  * case qui ne va pas avec la phrase du registre mot pour mot.
  */
 export function runLaw(settings: ProbabilitesSettings, lawSettings: LawSettings): LawOutcome {
+	// La loi d'un tableau a sa grille et son calcul (`runTableLaw`)
+	if (settings.law === 'tableau') return { kind: 'empty' };
 	const binomial = settings.law === 'binomiale';
 	if ((binomial && settings.n.trim() === '') || settings.p.trim() === '') return { kind: 'empty' };
 
@@ -245,4 +286,70 @@ export function runLaw(settings: ProbabilitesSettings, lawSettings: LawSettings)
 /** La ligne d'un seuil : trouvé, introuvable, ou au-delà de la recherche */
 function isThresholdLine(line: string): boolean {
 	return /^(plus petit|plus grand|aucun k|tous les k)/.test(line);
+}
+
+function isBlank(cell: string): boolean {
+	return cell.trim() === '';
+}
+
+/**
+ * La ligne `.distribution X v1 ; v2 : p1 ; p2` de la grille (K12b). Une ligne
+ * vide est sautée ; une valeur sans probabilité (ou l'inverse) marque la case vide.
+ */
+function tableLine(
+	rows: readonly StatRow[],
+	settings: LawSettings
+): { readonly line: string } | Extract<TableLawOutcome, { kind: 'refusal' }> {
+	const filled = rows
+		.map((row, index) => ({ row, index }))
+		.filter(({ row }) => !isBlank(row.value) || !isBlank(row.count));
+	if (filled.length === 0) return { kind: 'refusal', message: NO_VALUE };
+	const values: string[] = [];
+	const probabilities: string[] = [];
+	for (const { row, index } of filled) {
+		for (const column of ['value', 'count'] as const) {
+			const text = cellText(row[column], settings.engine.allWords);
+			if (text === null) return { kind: 'refusal', row: index, column, message: NOT_A_NUMBER };
+			(column === 'value' ? values : probabilities).push(text);
+		}
+	}
+	return { line: `.distribution ${VARIABLE} ${values.join(' ; ')} : ${probabilities.join(' ; ')}` };
+}
+
+/**
+ * La loi de la grille (K12b, Q-K12-2 (a)) : la ligne `.distribution …` au
+ * registre, le même calcul que le bloc ```loi d'une fiche ; E, V, σ à 7 chiffres
+ * (Q-K12-1 (a)), la phrase du registre mot pour mot quand il refuse.
+ */
+export function runTableLaw(rows: readonly StatRow[], settings: LawSettings): TableLawOutcome {
+	const built = tableLine(rows, settings);
+	if (!('line' in built)) return built;
+	// Aucun nom dans une case (lettres refusées) : le contexte d'une mémoire vide
+	const context = contextOf(createNameMemory(), 'rad');
+	let result: ReturnType<CalculsEngine['registry']['executeTyped']> | null;
+	try {
+		result = settings.engine.registry.executeTyped(built.line, context);
+	} catch (cause) {
+		// Une case trop imbriquée (L150) : marquée comme dans Statistiques
+		if (!(cause instanceof SecurityError)) throw cause;
+		result = null;
+	}
+	if (result === null || !result.success) {
+		const cell = unreadableCell(rows, settings.engine);
+		if (cell !== null) return { kind: 'refusal', ...cell, message: NOT_A_NUMBER };
+		return {
+			kind: 'refusal',
+			message: result?.error?.message || result?.output || 'Cette loi ne se calcule pas.'
+		};
+	}
+	const quantities = result.quantities ?? [];
+	const lines = dressLawLines(result.output, quantities).split('\n');
+	const find = (id: string) => quantities.find((quantity) => quantity.id === id);
+	return {
+		kind: 'law',
+		sentence: lines[0],
+		moments: lines
+			.filter((entry) => /^[EVσ]\(/.test(entry))
+			.map((text) => ({ text, choices: choicesOf(find(MOMENT_IDS[text[0]]), '') }))
+	};
 }

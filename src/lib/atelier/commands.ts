@@ -221,6 +221,18 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Loi donnée par un tableau (K12b du chantier calculatrice) : le bloc ```loi `X = …`, `P = …`
+		'distribution',
+		{
+			french: 'loi',
+			section: 'probabilites',
+			description: 'Loi donnée par un tableau : valeurs, puis probabilités → E, V, σ',
+			example: '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3',
+			// Aucune liste à citer : un décor VIDE (Q79, Q80), comme `.binomiale`
+			exampleSetup: {}
+		}
+	],
+	[
 		'compare',
 		{
 			french: 'comparer',
@@ -517,7 +529,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'geometric',
 	'uniform',
 	'exponential',
-	'gaussian'
+	'gaussian',
+	'distribution'
 ]);
 
 /**

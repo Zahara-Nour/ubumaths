@@ -155,15 +155,16 @@ const NOT_KEPT = 'Cette ligne ne se garde pas dans cette calculatrice.';
  * Les commandes de loi de Probabilités (décision 22) : la conduite RETIENT la loi
  * (`P(X ⩽ 4)` tapé ensuite la relit, K12a), la ligne passe pour de vrai.
  */
-const LAW_COMMANDS: ReadonlySet<string> = new Set(['binomiale', 'géométrique']);
+const LAW_COMMANDS: ReadonlySet<string> = new Set(['binomiale', 'géométrique', 'loi']);
 
 /** L'usage d'une commande de loi du registre, écrit avec son point (`.binomiale X 10 0,3`). */
-const LAW_USAGE = /(?<=: )\.(binomiale|geometrique)(?= )/g;
+const LAW_USAGE = /(?<=: )\.(binomiale|geometrique|loi)(?= )/g;
 
 /** Les mots des commandes de loi de la calculatrice (décision 22) */
 const LAW_WORDS: Readonly<Record<string, string>> = {
 	binomiale: 'binomiale',
-	geometrique: 'géométrique'
+	geometrique: 'géométrique',
+	loi: 'loi'
 };
 
 /** Le refus d'une question sur une variable sans loi : il cite des lois que la calculatrice n'a pas. */

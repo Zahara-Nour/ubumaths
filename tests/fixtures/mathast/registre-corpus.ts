@@ -1322,7 +1322,7 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			id: 'refus-01',
 			ligne: '.foo x',
 			refus: true,
-			attendu: "« .foo » n'est pas une commande. Peut-être : « .domaine » ou « .fonctions » ?"
+			attendu: "« .foo » n'est pas une commande. Peut-être : « .loi » ou « .domaine » ?"
 		},
 		{
 			id: 'refus-02',

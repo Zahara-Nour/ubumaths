@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs, Probabilités en K12a)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a, tableau de valeurs, Probabilités en K12a et K12b)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -338,6 +338,9 @@ lycée de la calculatrice : refusées (décision 13).
   `≈` : « Valeur approchée »).
 - **Tableau** (Q-K11-2 (a)) : valeur / effectif / fréquence en % / effectif cumulé, rangé par
   valeur, valeurs égales réunies : `frequencyRows` du registre, même écriture.
+- **Grille** : `CalculatorGrid.svelte`, partagée avec la loi d'un tableau de Probabilités (sortie
+  de `StatistiquesApp.svelte` à K12b) : colonnes, nombre de lignes, bouton du calcul, case marquée
+  et refus donnés par l'application ; touches de grille du clavier (`app="statistiques"`).
 - **Graphiques** : diagramme en bâtons (bloc ``barres fabriqué, `parseStatChartContent`, dessiné
 par `StatChart`), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
 lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de recalculé).
@@ -347,11 +350,10 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
 - **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
   registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
 
-## Probabilités (K12a, lycée)
+## Probabilités (K12a et K12b, lycée)
 
 - **Où** : `probabilites.ts` (cases, ligne posée, habillage), `ProbabilitesApp.svelte` (écran) ;
-  branchée dans la coquille et dans le panneau d'une question. Variable aléatoire donnée par un
-  tableau : K12b (commande `.loi` à écrire au registre, Q-K12-2 (a)).
+  branchée dans la coquille et dans le panneau d'une question.
 - **Cases** (décision 19) : Binomiale (n, p) ou Géométrique (p), puis « Question » (`P(X ⩽ 4)`,
   `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`, quatre modèles à trous au-dessus de la saisie) et
   « Seuil » (0,95 → `seuil P(X ⩽ k) ⩾ 0,95`). Les cases sont des boutons, comme Début / Fin / Pas
@@ -368,8 +370,20 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   7 chiffres (`dressLawLines`), puis le tableau et les bâtons du registre (`StatChart`, scène du
   registre sans ses lignes arrondies). Le tableau garde les 3 décimales du dessin. Dans une
   question, la réponse (valeur approchée ou exacte) et k se copient.
+- **Tableau** (K12b, Q-K12-2 (a)) : la grille Valeur | Probabilité (`CalculatorGrid`, 12 lignes
+  au plus comme le bloc ```loi, `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
+  `.distribution X v1 ; v2 : p1 ; p2` au registre (`runTableLaw`) : la phrase, puis E, V, σ,
+  exactes quand elles le sont (`E(X) = 21/10 = 2,1`), sinon à 7 chiffres, chacune copiable dans
+  une question. Une case qui n'est pas un nombre écrit (`cellText` de Statistiques : ni lettre,
+  ni « ; », ni « : ») ou une valeur sans sa probabilité est marquée ; somme ≠ 1, valeur en
+  double… : la phrase du registre mot pour mot. Une case modifiée efface le résultat.
+- **`binomiale`, `géométrique`, `loi` tapés dans Calculs** (décision 22) : acceptés dès que
+  Probabilités est là ; la loi est retenue (`P(X ⩽ 4)`, `E(X)` tapés ensuite), pas gardée au
+  rechargement. `P(X ⩽ a)` après `loi` est refusé par le registre (le bloc ne le calcule pas
+  pour un tableau).
 - **Gardée** : champ `probabilites` de l'état (cases telles que tapées, 200 caractères, liste
-  blanche `isSafeLatex` ; abîmées → cases vides) ; question : le temps de la question.
+  blanche `isSafeLatex` ; abîmées → cases vides ; la grille du tableau dans `rows`, abîmée →
+  grille vide, les cases restent) ; question : le temps de la question.
 - **Valeurs sans arrondi** : le registre les rend depuis K12a (`LawScene.indicatorValues`,
   [statistiques.md](statistiques.md)) ; `shownQuantity` (`quantities.ts`, sorti de
   `statistiques.ts`) écrit la fraction par une division posée, le flottant à défaut (fraction
