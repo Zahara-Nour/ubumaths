@@ -94,6 +94,7 @@ const TWO_SIGNS = 'Un seul signe = ou < par ligne.';
 const SECOND_EQUATION = 'Deux inconnues : ajoute une deuxième équation (… et x − y = 1).';
 const TWO_BY_TWO = 'Cette calculatrice résout les systèmes de deux équations à deux inconnues.';
 const SYSTEM_INTERVAL = 'Pas d’intervalle pour un système.';
+const SYSTEM_INEQUALITY = 'Les systèmes d’inéquations ne sont pas dans cette calculatrice.';
 const DEGREES = 'Résoudre travaille en radians : passe en RAD.';
 const TOO_MANY = 'Trop de solutions dans cet intervalle : prends-le plus petit.';
 const NOTHING_FOUND =
@@ -130,6 +131,9 @@ const SOLUTION_ID = /^solution\d+$/;
 
 /** La réponse d'un système : un couple dans l'ensemble (`S = {(2 ; 1)}`). */
 const COUPLE_ANSWER = 'S = \\left\\{ \\left(';
+
+/** Des inconnues autres que x et y : la réponse dit l'ordre (« Couples (a ; b) : S = … »). */
+const COUPLES_NAMED = '\\text{Couples }';
 
 /** Le séparateur des solutions d'une réponse `S = {…}`. */
 const SOLUTION_SEPARATOR = '\\,;\\,';
@@ -226,10 +230,13 @@ export function prepareSolveLine(
 	if (equations.length > 1) {
 		if (equations.length > 2) return { ok: false, message: TWO_BY_TWO };
 		if (interval !== '') return { ok: false, message: SYSTEM_INTERVAL };
+		if (equations.some((one) => one.match(RELATION)?.[0] !== '=')) {
+			return { ok: false, message: SYSTEM_INEQUALITY };
+		}
 		const unknowns = [...new Set(equations.flatMap((one) => unknownLetters(one, settings)))].sort();
 		const others = unknowns.filter((letter) => letter !== 'x' && letter !== 'y');
 		// x, y et z : trois inconnues ; x, y et a : un paramètre sans valeur
-		if (others.includes('z')) return { ok: false, message: TWO_BY_TWO };
+		if (others.includes('z') && unknowns.length > 2) return { ok: false, message: TWO_BY_TWO };
 		if (unknowns.includes('x') && unknowns.includes('y') && others.length > 0) {
 			return { ok: false, message: parameterRefusal(others) };
 		}
@@ -258,13 +265,25 @@ export function prepareSolveLine(
 
 /**
  * Les équations d'une ligne : coupées aux « et », puis aux « ; » de premier
- * niveau (Q-K9b-1) ; une seule le plus souvent.
+ * niveau (Q-K9b-1) ; une seule le plus souvent. Un morceau sans signe après
+ * un « ; » nomme l'inconnue (`x^2 = 4 ; t`) : il reste avec son équation,
+ * comme au registre (`systemEquations`).
  */
 function equationsOf(equation: string): string[] {
 	return equation
 		.split(AND_WORD)
-		.flatMap((part) => splitTopLevel(part))
+		.flatMap((part) => withNamedUnknowns(splitTopLevel(part)))
 		.map((part) => part.trim());
+}
+
+function withNamedUnknowns(pieces: readonly string[]): string[] {
+	const glued: string[] = [];
+	for (const piece of pieces) {
+		const hasSign = piece.match(RELATION) !== null;
+		if (glued.length > 0 && !hasSign) glued[glued.length - 1] += `;${piece}`;
+		else glued.push(piece);
+	}
+	return glued;
 }
 
 function splitTopLevel(text: string): string[] {
@@ -341,7 +360,10 @@ export function solutionsApprox(
 	answer: string,
 	quantities: readonly AnswerQuantity[] | undefined
 ): { relation: '=' | '≈'; approx: string } | null {
-	if (quantities === undefined || !answer.startsWith('S = ')) return null;
+	const couple =
+		answer.startsWith(COUPLE_ANSWER) ||
+		(answer.startsWith(COUPLES_NAMED) && answer.includes(` : ${COUPLE_ANSWER}`));
+	if (quantities === undefined || (!answer.startsWith('S = ') && !couple)) return null;
 	const solutions = quantities.filter((quantity) => SOLUTION_ID.test(quantity.id));
 	if (solutions.length === 0) return null;
 	if (solutions.every((quantity) => quantity.exact && /^-?\d+$/.test(quantity.fraction ?? ''))) {
@@ -350,7 +372,7 @@ export function solutionsApprox(
 	const shown = solutions.map((quantity) => shownQuantity(quantity));
 	const relation = shown.every((value) => value.relation === '=') ? '=' : '≈';
 	const list = shown.map((value) => value.latex).join(` ${SOLUTION_SEPARATOR} `);
-	if (answer.startsWith(COUPLE_ANSWER)) {
+	if (couple) {
 		return { relation, approx: `\\left\\{ \\left( ${list} \\right) \\right\\}` };
 	}
 	return { relation, approx: `\\left\\{ ${list} \\right\\}` };

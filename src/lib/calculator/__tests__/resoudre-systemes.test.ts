@@ -67,6 +67,17 @@ describe('un système dans Calculs (K9b-N1, Q-K9b-1)', () => {
 		);
 	});
 
+	it('d’autres lettres que x et y : l’approchée du couple aussi (K9b-N2, N4)', () => {
+		const shown = answer(calculator()(solve('a+b=3\\text{ et }a-b=0')));
+		expect(shown.exact).toContain('\\text{Couples }');
+		expect(shown.relation).toBe('=');
+		expect(shown.approx).toBe('\\left\\{ \\left( 1{,}5 \\,;\\, 1{,}5 \\right) \\right\\}');
+	});
+
+	it('x et z : un système 2 × 2 comme un autre', () => {
+		expect(answer(calculator()(solve('x+z=1\\text{ et }x-z=0'))).exact).toContain('\\dfrac{1}{2}');
+	});
+
 	it('un nom de la calculatrice garde sa valeur (K9b-N4)', () => {
 		const line = calculator();
 		line('a=5');
@@ -101,6 +112,12 @@ describe('refus de la calculatrice (K9b-E2, E4, E5)', () => {
 		);
 	});
 
+	it('une inéquation dans le système (K9b-E3)', () => {
+		expect(refusal(calculator()(solve('x+y<3\\text{ et }x-y=1')))).toBe(
+			'Les systèmes d’inéquations ne sont pas dans cette calculatrice.'
+		);
+	});
+
 	it('un intervalle avec un système', () => {
 		expect(refusal(calculator()(solve('x+y=1\\text{ et }x-y=0\\text{ dans }[0;1]')))).toBe(
 			'Pas d’intervalle pour un système.'
@@ -111,6 +128,11 @@ describe('refus de la calculatrice (K9b-E2, E4, E5)', () => {
 		expect(refusal(calculator()(solve('x+y\\text{ et }x-y=0')))).toBe(
 			'Il manque le signe = (ou <, >, ≤, ≥) : résoudre x² = 4.'
 		);
+	});
+
+	it('l’inconnue nommée après « ; » : une seule équation, comme avant K9b', () => {
+		expect(answer(calculator()(solve('x^2=4;x'))).exact).toContain('-2');
+		expect(answer(calculator()(solve('t^2=4;t'))).exact).toContain('-2');
 	});
 
 	it('l’intervalle seul garde son « ; » (pas un système)', () => {
