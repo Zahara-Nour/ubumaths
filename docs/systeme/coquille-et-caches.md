@@ -136,7 +136,7 @@ là, jamais dans un des deux composants. Le lien surligné suit la même règle 
 `isNavItemActive` du même fichier : l'adresse du lien, ou une adresse qui commence par elle + `/`
 (un article du Shtam surligne « Le Shtam ») ; « Accueil » seulement sur `/`. Les liens réservés
 (`roles`) et l'adresse propre à un rôle (`hrefByRole` : « Automaths » mène le prof et l'admin au
-catalogue, l'élève et le visiteur au travail libre) passent par `navItemsForRole`.
+catalogue, l'élève et le visiteur au travail libre) passent par `navItemsForRole`. « Calculatrice » (`/calculatrice`) est ouverte à tous, comme l'Atelier.
 
 Le lien « Aller au contenu » (`+layout.svelte:109-113`, WCAG 2.4.1) est le premier élément
 focusable. Il est caché par une translation (`-translate-y-[200%]`, `focus:translate-y-0`), pas
