@@ -125,7 +125,10 @@ function compareAt(law: PointLaw, i: number, tail: Tail, p: Fraction): number {
 	const chance = chanceAt(law, i, tail);
 	if (isRatio(chance)) return compareRatio(chance, p);
 	const target = p.toNumber();
-	return chance.value === target ? 0 : chance.value > target ? 1 : -1;
+	if (target <= 0.5) return Math.sign(chance.value - target);
+	// p près de 1 : 1 − p et le contraire gardent leurs chiffres, p et la queue non
+	// (G(10⁻⁵), p = 1 − 10⁻¹⁴ : P(X ⩽ k) ⩾ p ⟺ P(X > k) ⩽ 1 − p)
+	return Math.sign(Fraction.ONE.sub(p).toNumber() - chance.complement);
 }
 
 /**

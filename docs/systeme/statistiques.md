@@ -266,11 +266,18 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     géométrique, Poisson, uniforme, loi donnée par un tableau). Règles : `⩽` → le plus petit k
     tel que P(X ⩽ k) ⩾ p ; `<` → P(X < k) ⩾ p ; `>` → P(X > k) ⩽ p ; `⩾` → P(X ⩾ k) ⩽ p ;
     deux « ? » → la règle de `intervalle:` (a le plus petit avec P(X < a) ⩽ α/2, b le plus petit
-    avec P(X > b) ⩽ α/2). La recherche part des flottants, les fractions exactes tranchent
-    (« = » quand la valeur est atteinte pile). Loi à densité : le quantile de `tails.ts` (point
+    avec P(X > b) ⩽ α/2) ; écrits avec `<`, a et b sont décalés d'un cran vers l'extérieur
+    (a − 1 et b + 1, point d'avant et d'après pour un tableau, une unité plus loin hors du
+    tableau) pour que P(a < X < b) soit vrai. k hors du support (B(2 ; 0,5), `P(X ⩾ ?) = 0,2`)
+    → « aucune valeur de X ne vérifie … », comme pour un tableau. La recherche part des
+    flottants, les fractions exactes tranchent (« = » quand la valeur est atteinte pile) ;
+    p > ½ en flottants se compare par le contraire (P(X > k) ⩽ 1 − p), sans quoi p = 1 − 10⁻¹⁴
+    décalait k. Loi à densité : le quantile de `tails.ts` (point
     14), forme exacte quand elle existe (μ pour p = ½, `ln(20)/0,5` pour l'exponentielle,
     fraction pour l'uniforme). `quantile-text.ts` écrit la réponse avec assez de décimales pour
-    qu'aucune probabilité voisine ne s'écrive comme p (au plus 15). `pointThreshold` : le
+    qu'aucune probabilité voisine ne s'écrive comme p (au plus 15), puis en écriture
+    scientifique du côté petit (la probabilité, ou son contraire face à 1 − p) à assez de
+    chiffres significatifs ; p a au plus 15 chiffres (refus qui le dit). `pointThreshold` : le
     `seuil:` de la binomiale au-delà de n = 1000, même recherche que `findThreshold`.
 
 ## Qui l'utilise

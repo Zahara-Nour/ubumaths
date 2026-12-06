@@ -345,3 +345,61 @@ describe('B(n ; p) au-delà de n = 1 000 : intervalle: et seuil: approchés', ()
 		);
 	});
 });
+
+describe('revue de L1c : encadrement strict, extrêmes, hors du support', () => {
+	it('P(? < X < ?) discrète : a et b décalés d’un cran, l’événement strict est vrai', () => {
+		// P(39 < X < 61) = P(40 ⩽ X ⩽ 60) ≈ 0,965 ; P(X ⩽ 39) = P(X ⩾ 61) ≈ 0,0176 ⩽ 0,025
+		expect(answers('X ~ B(100 ; 0,5)\nprobabilités: P(? < X < ?) = 0,95')).toEqual([
+			'P(a < X < b) ≈ 0,965 ⩾ 0,95 pour a = 39 et b = 61',
+			'a et b choisis pour que P(X ⩽ a) ⩽ 0,025 et P(X ⩾ b) ⩽ 0,025'
+		]);
+		// B(20 ; 0,5) : P(X ⩽ 5) ≈ 0,021, P(X ⩽ 6) ≈ 0,058 → bâtons 6 à 14 coloriés, flèches sur 5 et 15
+		const bars = scene('X ~ B(20 ; 0,5)\ndiagramme: oui\nprobabilités: P(? < X < ?) = 0,95').chart!
+			.bars;
+		const highlighted = bars.filter((bar) => bar.highlighted).map((bar) => bar.label);
+		expect([highlighted[0], highlighted[highlighted.length - 1]]).toEqual(['6', '14']);
+		expect(bars.filter((bar) => bar.mark).map((bar) => bar.mark)).toEqual(['a = 5', 'b = 15']);
+	});
+
+	it('P(? < X < ?) d’un tableau : point d’avant, point d’après, une valeur de plus hors du tableau', () => {
+		expect(answers('Z = 1 ; 2 ; 3\nP = 0,1 ; 0,8 ; 0,1\nprobabilités: P(? < Z < ?) = 0,8')).toEqual(
+			[
+				'P(a < Z < b) = 0,8 ⩾ 0,8 pour a = 1 et b = 3',
+				'a et b choisis pour que P(Z ⩽ a) ⩽ 0,1 et P(Z ⩾ b) ⩽ 0,1'
+			]
+		);
+		expect(answers('Z = 1 ; 2,5\nP = 0,5 ; 0,5\nprobabilités: P(? < Z < ?) = 0,9')[0]).toBe(
+			'P(a < Z < b) = 1 ⩾ 0,9 pour a = 0 et b = 3,5'
+		);
+	});
+
+	it('quantile ⩽ près de 1 en flottants : le bon k, des probabilités qui ne s’écrivent pas comme p', () => {
+		// mpmath : 1 − q^k avec q = 1 − 10⁻⁵ ; q^3223603 ≈ 1,0000001 × 10⁻¹⁴, q^3223604 ≈ 9,9999012 × 10⁻¹⁵
+		const contrary = (text: string) => `≈ 1 (l’événement contraire a une probabilité ≈ ${text})`;
+		expect(answers('X ~ G(0,00001)\nprobabilités: P(X ⩽ ?) = 0,99999999999999')).toEqual([
+			`plus petit k tel que P(X ⩽ k) ⩾ 0,99999999999999 : k = 3223604 (P(X ⩽ 3223603) ${contrary('1,0000001 × 10⁻¹⁴')} < 0,99999999999999 et P(X ⩽ 3223604) ${contrary('9,9999012 × 10⁻¹⁵')} ⩾ 0,99999999999999)`
+		]);
+	});
+
+	it('P(X > ?) tout petit : écriture scientifique assez précise', () => {
+		expect(answers('X ~ G(0,00001)\nprobabilités: P(X > ?) = 0,00000000000001')).toEqual([
+			'plus petit k tel que P(X > k) ⩽ 0,00000000000001 : k = 3223604 (P(X > 3223603) ≈ 1,0000001 × 10⁻¹⁴ > 0,00000000000001 et P(X > 3223604) ≈ 9,9999012 × 10⁻¹⁵ ⩽ 0,00000000000001)'
+		]);
+	});
+
+	it('p à plus de 15 chiffres : le refus dit pourquoi', () => {
+		expect(refusal('Y ~ N(0 ; 1)\nprobabilités: P(Y ⩽ ?) = 0,9500000000000001')).toMatch(
+			/la probabilité a au plus 15 chiffres$/
+		);
+	});
+
+	it('hors du support : aucune valeur, comme pour un tableau', () => {
+		// P(X ⩾ 2) = 0,25 > 0,2 ; P(X < 2) = 0,75 < 0,9
+		expect(
+			answers('X ~ B(2 ; 0,5)\ndiagramme: oui\nprobabilités: P(X ⩾ ?) = 0,2 ; P(X < ?) = 0,9')
+		).toEqual([
+			'aucune valeur de X ne vérifie P(X ⩾ k) ⩽ 0,2',
+			'aucune valeur de X ne vérifie P(X < k) ⩾ 0,9'
+		]);
+	});
+});

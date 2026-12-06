@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1c en cours (pas de PR ; branche poussée, `origin/main` fusionné)._
+_Mis à jour le 2026-12-06, L1c : revue corrigée, PR en cours d'ouverture._
 
-- **État** : L1c codée, commitée et poussée (quantiles au bloc ```loi, dans l'Atelier, dessin écran + PDF ; `intervalle:` / `seuil:` au-delà de n = 1000) ; tests verts, `check:incremental` 0, cliquet, `lint:fast`, doc système à jour, rendu vu. Revue Opus faite : 1 bloquant + 4 mineurs, **pas encore corrigés** (§ PR L1c, « Revue »).
-- **Prochaine action** : corriger les 5 points de la revue, tests rouges d'abord (point 1 : **décaler d'un cran**, décision de David) ; relancer les tests, `check:incremental`, puis ouvrir la PR et `pnpm pr:merger <n>` (pas de nouvelle revue sauf gros changement).
-- **En attente de David** : rien (recos suivies le 2026-12-06 : décalage d'un cran + les 6 choix de L1c validés).
+- **État** : L1c codée, les 5 points de la revue Opus corrigés (tests rouges d'abord, § PR L1c « Revue ») ; tests verts, `check:incremental` 0, cliquet, doc système à jour.
+- **Prochaine action** : PR L1c ouverte → `pnpm pr:merger <n>` ; puis L1d (découpage du lot 1, § phase 0).
+- **En attente de David** : rien.
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable, rien au dépôt). Aucun dépôt d'`extern/` copié.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1c` · `feat/lois-post-bac-l1c`.
 
@@ -124,6 +124,14 @@ Worktree `ubumaths-wt-lois-post-bac-l1c`, branche `feat/lois-post-bac-l1c`.
      forme « ≈ 1 (contraire …) » (`quantile-text.ts` ~70-129).
   4. p à plus de 15 chiffres refusé à tort (« strictement entre 0 et 1 ») dans `parseQuantile`.
   5. Hors du support : B(2 ; 0,5), `P(X ⩾ ?) = 0,2` rend k = 3 ; le tableau dit « aucune valeur ».
+- **Revue corrigée (2026-12-06)**, chaque point par un test rouge d'abord (`quantiles.test.ts`,
+  « revue de L1c ») : 1. `P(? < X < ?)` : a − 1 et b + 1 (point d'avant / d'après d'un tableau,
+  une unité plus loin hors du tableau), règle écrite P(X ⩽ a), P(X ⩾ b), bâtons des valeurs
+  retenues coloriés, flèches sur a et b ; 2. p > ½ en flottants comparé par le contraire
+  (G(10⁻⁵), p = 1 − 10⁻¹⁴ : k = 3 223 604, mpmath) ; 3. au-delà de 15 décimales, écriture
+  scientifique du côté petit à assez de chiffres (« ≈ 1 (contraire ≈ 1,0000001 × 10⁻¹⁴) ») —
+  aussi pour p tout petit ; 4. refus « la probabilité a au plus 15 chiffres » ; 5. k hors du
+  support → « aucune valeur de X ne vérifie … » (étiquettes des lois entières bornées au support).
 
 ## Références
 

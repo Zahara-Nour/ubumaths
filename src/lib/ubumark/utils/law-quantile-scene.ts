@@ -84,8 +84,14 @@ interface ContinuousAdapter {
 interface DiscreteAdapter {
 	readonly kind: 'discrete';
 	readonly law: PointLaw;
+	/** L'écriture du point i, null hors du support */
 	readonly label: (i: number) => string | null;
 	readonly value: (i: number) => number;
+	/**
+	 * Le point juste à côté de i (`step` : −1 avant, +1 après), même hors du
+	 * support : `P(? < X < ?)` écrit a et b à l'extérieur des valeurs retenues
+	 */
+	readonly neighbor: (i: number, step: -1 | 1) => { readonly text: string; readonly x: number };
 	readonly letter: 'k' | 'x';
 }
 
@@ -122,8 +128,10 @@ function integerAdapter(law: PointLaw): DiscreteAdapter {
 	return {
 		kind: 'discrete',
 		law,
-		label: (i) => (Number.isFinite(i) ? integerLabel(i) : null),
+		// Hors du support, pas de valeur de X (B(2 ; 0,5), `P(X ⩾ ?) = 0,2` : aucune)
+		label: (i) => (Number.isFinite(i) && i >= law.low && i <= law.high ? integerLabel(i) : null),
 		value: (i) => i,
+		neighbor: (i, step) => ({ text: integerLabel(i + step), x: i + step }),
 		letter: 'k'
 	};
 }
@@ -253,6 +261,14 @@ function tableAdapter(law: LawData, locale: ContentLocale): DiscreteAdapter {
 		},
 		label: (i) => (i >= 0 && i <= last ? asWritten(rows[i].written, locale) : null),
 		value: (i) => rows[Math.min(Math.max(i, 0), last)].value.toNumber(),
+		neighbor: (i, step) => {
+			const j = i + step;
+			if (j >= 0 && j <= last)
+				return { text: asWritten(rows[j].written, locale), x: rows[j].value.toNumber() };
+			// Avant la première valeur, après la dernière : une unité plus loin
+			const beyond = rows[i].value.add(new Fraction(BigInt(step), 1n));
+			return { text: exactText(beyond, locale).text, x: beyond.toNumber() };
+		},
 		letter: 'x'
 	};
 }
@@ -427,24 +443,28 @@ function answer(
 
 	if (quantile.shape === 'between') {
 		const result = betweenQuantile(adapter.law, p);
-		const label = (i: number) => adapter.label(i) ?? integerLabel(i);
+		const strict = quantile.strict === true;
+		// `<` : a et b juste à l'extérieur des valeurs retenues, P(a < X < b) = P(low ⩽ X ⩽ high)
+		const at = (i: number) => ({ text: adapter.label(i) ?? integerLabel(i), x: adapter.value(i) });
+		const a = strict ? adapter.neighbor(result.low, -1) : at(result.low);
+		const b = strict ? adapter.neighbor(result.high, 1) : at(result.high);
 		const written = discreteBetweenLines(
 			writing,
 			result,
-			label,
-			quantile.strict === true,
+			{ a: a.text, b: b.text },
+			strict,
 			shownHalf
 		);
-		const [a, b] = [adapter.value(result.low), adapter.value(result.high)];
 		return {
 			lines: written.lines,
 			values: toValues(written.values),
 			drawing: {
-				low: a,
-				high: b,
+				// Les bâtons coloriés : les valeurs retenues, bornes comprises
+				low: adapter.value(result.low),
+				high: adapter.value(result.high),
 				marks: [
-					{ x: a, text: `a = ${label(result.low)}` },
-					{ x: b, text: `b = ${label(result.high)}` }
+					{ x: a.x, text: `a = ${a.text}` },
+					{ x: b.x, text: `b = ${b.text}` }
 				],
 				probability: shownP
 			}

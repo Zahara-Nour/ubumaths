@@ -19,7 +19,7 @@
  */
 
 import type { StatLocale } from './format';
-import type { Fraction } from './fraction';
+import { Fraction } from './fraction';
 import {
 	chanceValue,
 	isRatio,
@@ -28,7 +28,11 @@ import {
 	type QuantileChance,
 	type QuantileShape
 } from './law-quantile';
-import { exactExtremeProbabilityText, floatProbabilityText } from './probability-text';
+import {
+	exactExtremeProbabilityText,
+	floatProbabilityText,
+	significantProbabilityText
+} from './probability-text';
 import { roundExact } from './rounding';
 
 // =============================================================================
@@ -68,6 +72,9 @@ export interface QuantileWriting {
 
 /** Au plus tant de décimales pour départager une probabilité de p */
 const MAX_PLACES = 15;
+
+/** Au plus tant de chiffres significatifs en écriture scientifique (ceux d'un flottant) */
+const MAX_DIGITS = 17;
 
 /** L'opérateur contraire, pour écrire la probabilité qui ne convient pas encore */
 const FAILING: Readonly<Record<'⩽' | '<' | '⩾' | '>', string>> = {
@@ -116,16 +123,51 @@ function looksLikeP(chance: QuantileChance, places: number, p: Fraction): boolea
 		const { digits, exact } = roundExact(chance.num, chance.den, places);
 		return !exact && Number(digits) === target;
 	}
-	return chance.value !== target && Number(chance.value.toFixed(places)) === target;
+	// Un flottant n'est jamais p « pile » : 1 − q^k peut valoir le flottant de p à 10⁻²⁰ près
+	return Number(chance.value.toFixed(places)) === target;
 }
 
-/** Assez de décimales pour qu'aucune des probabilités ne s'écrive comme p */
-function placesFor(chances: readonly QuantileChance[], writing: QuantileWriting): number {
+/** La probabilité vue de son côté petit : elle-même, ou son contraire si elle passe 1/2 */
+function smallSide(chance: QuantileChance): { small: number; nearOne: boolean } {
+	const value = chanceValue(chance);
+	if (value <= 0.5) return { small: value, nearOne: false };
+	const complement = isRatio(chance)
+		? chanceValue({ num: chance.den - chance.num, den: chance.den })
+		: chance.complement;
+	return { small: complement, nearOne: true };
+}
+
+/**
+ * Une écriture pour chaque probabilité, sans qu'aucune ne s'écrive comme p :
+ * assez de décimales (15 au plus) ; au-delà (p = 1 − 10⁻¹⁴, cumuls voisins à
+ * 10⁻²⁰ de p), écriture scientifique du côté petit — la probabilité, ou son
+ * contraire face à 1 − p — à assez de chiffres significatifs.
+ */
+function chanceWriter(
+	chances: readonly QuantileChance[],
+	writing: QuantileWriting
+): (chance: QuantileChance) => string {
 	let places = Math.max(writing.places, writtenPlaces(writing.shownP));
 	while (places < MAX_PLACES && chances.some((chance) => looksLikeP(chance, places, writing.p))) {
 		places++;
 	}
-	return places;
+	if (!chances.some((chance) => looksLikeP(chance, places, writing.p))) {
+		return (chance) => chanceText(chance, places, writing.locale);
+	}
+	const target = writing.p.toNumber();
+	// 1 − p exact, puis en flottant (1 − 0,99999999999999 en flottants perd des chiffres)
+	const complement = Fraction.ONE.sub(writing.p).toNumber();
+	const same = (chance: QuantileChance, digits: number) => {
+		const { small, nearOne } = smallSide(chance);
+		const reference = nearOne ? complement : target;
+		return small.toExponential(digits - 1) === reference.toExponential(digits - 1);
+	};
+	let digits = 2;
+	while (digits < MAX_DIGITS && chances.some((chance) => same(chance, digits))) digits++;
+	return (chance) => {
+		const { small, nearOne } = smallSide(chance);
+		return significantProbabilityText(small, nearOne, digits, writing.locale);
+	};
 }
 
 /** Une valeur de quantile arrondie : « 1,645 », « −1,960 » ; hors des flottants : « > 10³⁰⁰ » */
@@ -219,7 +261,8 @@ export function discreteOneSideLines(
 				? `plus petit k tel que ${condition} ${HOLDING[shape]} ${shownP}`
 				: `plus petite valeur x telle que ${condition} ${HOLDING[shape]} ${shownP}`;
 	const shown = label(result.index);
-	// Aucune valeur du tableau ne convient (`P(X ⩾ ?)`, la dernière valeur trop probable)
+	// Aucune valeur de X ne convient (`P(X ⩾ ?)`, la dernière valeur trop probable) :
+	// k serait au-delà du support (B(2 ; 0,5), `P(X ⩾ ?) = 0,2` : k = 3, jamais pris)
 	if (shown === null) {
 		return {
 			lines: [
@@ -230,7 +273,7 @@ export function discreteOneSideLines(
 			values: [null]
 		};
 	}
-	const places = placesFor(
+	const write = chanceWriter(
 		result.before === null ? [result.at] : [result.at, result.before],
 		writing
 	);
@@ -241,12 +284,12 @@ export function discreteOneSideLines(
 			values: [pointValue(result.index)]
 		};
 	}
-	const reached = `${oneSideEvent(v, shape, shown)} ${chanceText(result.at, places, locale)} ${HOLDING[shape]} ${shownP}`;
+	const reached = `${oneSideEvent(v, shape, shown)} ${write(result.at)} ${HOLDING[shape]} ${shownP}`;
 	const previous = label(result.index - 1);
 	const parts =
 		result.before === null || previous === null
 			? reached
-			: `${oneSideEvent(v, shape, previous)} ${chanceText(result.before, places, locale)} ${FAILING[shape]} ${shownP} ${locale === 'en' ? 'and' : 'et'} ${reached}`;
+			: `${oneSideEvent(v, shape, previous)} ${write(result.before)} ${FAILING[shape]} ${shownP} ${locale === 'en' ? 'and' : 'et'} ${reached}`;
 	return {
 		lines: [`${smallest}${locale === 'en' ? ':' : ' :'} ${letter} = ${shown} (${parts})`],
 		values: [pointValue(result.index)]
@@ -256,30 +299,29 @@ export function discreteOneSideLines(
 /**
  * Loi discrète, deux `?` : la forme de `intervalle:` — « P(a ⩽ X ⩽ b) ≈ 0,962
  * ⩾ 0,95 pour a = 12 et b = 25 », puis la règle qui a choisi a et b.
+ * `strict` (`P(? < X < ?)`) : a et b sont les points juste à l'extérieur
+ * (décalés d'un cran par l'appelant), la règle s'écrit P(X ⩽ a), P(X ⩾ b).
  */
 export function discreteBetweenLines(
 	writing: QuantileWriting,
 	result: BetweenQuantile,
-	label: (i: number) => string,
+	bounds: { readonly a: string; readonly b: string },
 	strict: boolean,
 	shownHalf: string
 ): QuantileLines {
 	const { variable: v, shownP, locale } = writing;
-	const places = placesFor([result.inside], writing);
+	const write = chanceWriter([result.inside], writing);
 	const event = betweenEvent(v, strict, 'a', 'b');
-	const inside = `${event} ${chanceText(result.inside, places, locale)} ⩾ ${shownP}`;
-	const [a, b] = [label(result.low), label(result.high)];
+	const inside = `${event} ${write(result.inside)} ⩾ ${shownP}`;
+	const { a, b } = bounds;
+	const [below, above] = strict ? ['⩽', '⩾'] : ['<', '>'];
+	const rule = `P(${v} ${below} a) ⩽ ${shownHalf}`;
+	const ruleHigh = `P(${v} ${above} b) ⩽ ${shownHalf}`;
 	return {
 		lines:
 			locale === 'en'
-				? [
-						`${inside} for a = ${a} and b = ${b}`,
-						`a and b chosen so that P(${v} < a) ⩽ ${shownHalf} and P(${v} > b) ⩽ ${shownHalf}`
-					]
-				: [
-						`${inside} pour a = ${a} et b = ${b}`,
-						`a et b choisis pour que P(${v} < a) ⩽ ${shownHalf} et P(${v} > b) ⩽ ${shownHalf}`
-					],
+				? [`${inside} for a = ${a} and b = ${b}`, `a and b chosen so that ${rule} and ${ruleHigh}`]
+				: [`${inside} pour a = ${a} et b = ${b}`, `a et b choisis pour que ${rule} et ${ruleHigh}`],
 		values: [chanceValue(result.inside), null]
 	};
 }

@@ -1928,6 +1928,10 @@ function parseQuantile(text: string, name: string, position: number): LawQuantil
 		strict = left === '<';
 	}
 	const p = Fraction.parse(written);
+	// Au-delà de 15 chiffres, les flottants ne départageraient plus p de ses voisins
+	if (p === null && written.replace(/\D/g, '').length > 15) {
+		return `probabilités : « ${text} » : la probabilité a au plus 15 chiffres`;
+	}
 	if (p === null || p.isNegative() || p.equals(Fraction.ZERO) || !Fraction.ONE.greaterThan(p)) {
 		return `probabilités : « ${text} » : la probabilité est strictement entre 0 et 1`;
 	}
