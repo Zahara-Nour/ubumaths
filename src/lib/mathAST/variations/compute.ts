@@ -43,6 +43,8 @@ import { singlePeriodicFamily } from '../domain/periodic-families';
 import { containsValue, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { assertDomainResolved, DomainUnresolvedError } from '../domain/errors';
 import { analyzeSign } from '../sign';
+import { displayedDerivatives } from './display';
+import { isDivision, isMultiplication, isOpposite } from '../guards';
 import { findCriticalPointsWithStatus, sortCriticalPoints } from './critical-points';
 import {
 	buildMonotonicIntervals,
@@ -54,6 +56,7 @@ import { findExtrema, classifyGlobalExtrema } from './extrema';
 import { computeBoundaryLimits } from './boundary-limits';
 import { compile } from '../eval/compile';
 import { endpointToNumber } from '#lib/math/intervals/endpoint.ts';
+import type { Interval } from '#lib/math/intervals/types.ts';
 import { interval, openEndpoint } from '#lib/math/intervals/factory.ts';
 import { toCustom } from '../custom-generator';
 import { shouldIncludeStep } from '../common/verbosity';
@@ -245,12 +248,19 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 		const signDomain = naturalDomainUndetermined
 			? withinDerivativeDomain(domain, derivative, variable)
 			: domain;
-		derivativeSign = analyzeSign(derivative, {
+		const signOptions = {
 			variable,
 			domain: undefinedAt.length > 0 ? excludePoints(signDomain, undefinedAt) : signDomain,
 			numericFallback: opts.numericFallback,
 			verbosity: opts.verbosity
-		});
+		};
+		derivativeSign = analyzeSign(derivative, signOptions);
+		// f′ lue « nulle » sur tout un intervalle : une somme minuscule (V164) ;
+		// la forme factorisée de l'affichage se lit facteur par facteur
+		if (zeroOnAnInterval(derivativeSign.signedIntervals)) {
+			const factored = factoredForSign(derivative, expr);
+			if (factored !== derivative) derivativeSign = analyzeSign(factored, signOptions);
+		}
 		stepId = recordStep(
 			steps,
 			stepId,
@@ -819,4 +829,35 @@ function formatLimitValue(
 	if (value === 'negative_infinity') return '-infini';
 	if (value === 'indeterminate') return 'indéterminé';
 	return toCustom(value);
+}
+
+/** Un signe « nul » sur un intervalle qui n'est pas réduit à un point. */
+function zeroOnAnInterval(
+	signed: readonly { readonly sign: string; readonly interval: Interval }[]
+): boolean {
+	return signed.some((si) => {
+		if (si.sign !== 'zero') return false;
+		const lower = endpointToNumber(si.interval.lower.value);
+		const upper = endpointToNumber(si.interval.upper.value);
+		return lower === null || upper === null || lower !== upper;
+	});
+}
+
+/**
+ * f′ sous la forme où se lit son signe : la forme FACTORISÉE de l'affichage
+ * quand c'en est un produit ou un quotient, f′ calculée sinon. Seulement quand
+ * f′ calculée est lue « nulle » sur un intervalle : partout ailleurs, la forme
+ * factorisée changeait le tableau des fonctions périodiques (cos(x°), ln(sin x)).
+ *
+ * ⚠️ f′ calculée est développée : pour (x − 60)·e^{−x}, e^{−x} + (x − 60)·(−e^{−x}),
+ * une somme de termes de signes contraires, sans règle ; échantillonnée sur
+ * ]61 ; +∞[ (≈ 10⁻²⁵), elle était lue « nulle » — f « constante », aucun
+ * maximum (V164, 2026-12-06). Factorisée, (61 − x)e^{−x} se lit facteur par
+ * facteur, comme dans le tableau.
+ */
+function factoredForSign(derivative: MathNode, f: MathNode): MathNode {
+	const { factored } = displayedDerivatives(derivative, f);
+	return isMultiplication(factored) || isDivision(factored) || isOpposite(factored)
+		? factored
+		: derivative;
 }

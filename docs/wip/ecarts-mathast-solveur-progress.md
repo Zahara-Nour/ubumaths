@@ -1,0 +1,80 @@
+---
+title: Lot d'écarts mathast-solveur
+date: 2026-12-06
+status: PR 1 mergée (#3716) ; PR 2 (V145 à V149) à faire
+---
+
+# Lot `mathast-solveur`
+
+## Reprendre ici
+
+_Mis à jour le 2026-12-06, après #3716._
+
+- **État** : PR 1 (V164 + socle du signe) mergée (#3716) : règles affine / trinôme / somme / a^u > 0, signe facteur par facteur, forme écrite d'un produit comparé à 0, f′ factorisée reprise si f′ lue « nulle ». Limite connue notée au journal (forme développée écrite, non inscrite).
+- **Prochaine action** : PR 2, familles périodiques (V145 à V149), dans un nouveau worktree `ubumaths-wt-ecarts-mathast-solveur-periodiques`. Puis PR 3 (V141, V142, V150, V197, V198).
+- **En attente de David** : rien (phase 0 validée).
+- **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`. `canonicalForm` DÉVELOPPE les produits, et `differentiate` rend f′ développée : le signe se lit sur la forme écrite ou factorisée.
+- **Worktree / branche** : aucun (celui de la PR 1 retiré) ; PR 2 : `git worktree add -b fix/ecarts-mathast-solveur-periodiques ../ubumaths-wt-ecarts-mathast-solveur-periodiques origin/main`.
+
+## Sonde du 2026-12-06 (avant tout code)
+
+| Écart | Saisie                            | Réponse aujourd'hui                      |
+| ----- | --------------------------------- | ---------------------------------------- |
+| V164  | `.résoudre (x-50)*e^(-x) > 0`     | S = ∅                                    |
+| V141  | `.résoudre sqrt(x+a)=1`           | contradictoire (S = ∅)                   |
+| V142  | `.résoudre x-x=a`, `0x=a`         | contradictoire (S = ∅)                   |
+| V145  | `.résoudre tan(x) + 1/tan(x) = 2` | S = {π/4}                                |
+| V146  | `.domaine tan(2(x+1))`            | ℝ \ {-0,2146018366… + k·1,5707963…}      |
+| V147  | `.résoudre sqrt(x-2)*cos(x)=0`    | S = {2 ; π/2 + kπ}                       |
+| V148  | `.résoudre tan(x-1)*sin(2x-2)=0`  | S = {1 + kπ/2}                           |
+| V149  | `.résoudre sin(x)/x=0`            | S = {π}                                  |
+| V150  | `.résoudre abs(1/x)=2`            | « Je n'ai pas su lire cette expression » |
+| V197  | `.résoudre 1/(x^3-3x+1)>0`        | bornes à 16 chiffres                     |
+| V198  | `.variations sin(x^2)`            | 3 points critiques sur ℝ                 |
+
+Cas voisins déjà justes (repères) : `.résoudre sqrt(x)=a` → S = {a²}, si a ≥ 0 ; `.résoudre a*x=1` →
+« Le résultat dépend de a : donne-lui une valeur (a = 2) pour l'étudier. »
+
+## Phase 0
+
+Questions posées le 2026-12-06 (réponses à recopier ici) :
+
+- **V164 et socle du module de signe — validé par David le 2026-12-06** : dans ce lot,
+  (1) signe lu facteur par facteur quand un facteur d'un produit ou d'un quotient résiste aux
+  règles (au lieu d'échantillonner le produit entier, dont les valeurs passent sous 10⁻¹⁰) ;
+  (2) brancher `signOfSum` (écrit, jamais appelé : `interval-sign.ts` rend « inconnu » pour toute
+  somme) ; (3) ajouter « positif ou nul / négatif ou nul » en interne, pour que x⁴ + eˣ > 0 se
+  démontre sans les zéros ; (4) règles affine (signe de a à droite de la racine) et trinôme (signe
+  de a hors des racines, Δ < 0 : partout).
+- **Chantier à part, validé le 2026-12-06** (phase 0 propre, exemples d'étapes à valider) : étapes
+  « comme en classe » dans `pedagogical-solve/` pour le produit par une exponentielle, le tableau
+  de signes d'un produit de facteurs, « somme de positifs ». Fonctions bornées (2 + sin x) :
+  plus tard, aucun cas d'élève.
+- **Questions 2 à 11 — toutes les recommandations validées par David le 2026-12-06** :
+  - V141 : `sqrt(x+a)=1` → S = {1 − a}, sans condition.
+  - V142 : `x-x=a`, `0x=a` → refus « Le résultat dépend de a : donne-lui une valeur (a = 2) pour
+    l'étudier. » (comme `a*x=1`).
+  - V145 : `tan(x) + 1/tan(x) = 2` → {π/4 + kπ, k ∈ ℤ} ; tan(x+1) → π/4 − 1 + kπ.
+  - V146 : `.domaine tan(2(x+1))` → ℝ ∖ {π/4 − 1 + kπ/2, k ∈ ℤ}, exact.
+  - V147 : familles filtrées par le domaine, écrites avec ℕ* : `sqrt(x-2)cos(x)=0` →
+    {2 ; π/2 + kπ, k ∈ ℕ*} ; `ln(x)sin(x)=0` → {1 ; kπ, k ∈ ℕ*}. Cas trop dur → refus honnête.
+  - V148 : membres sur une valeur interdite retirés : `tan(x-1)sin(2x-2)=0` → {1 + kπ, k ∈ ℤ} ;
+    `(x-π/2)tan(x)cos(x)=0` → {kπ, k ∈ ℤ}.
+  - V149 : `sin(x)/x=0` → {kπ, k ∈ ℤ*} ; `sin 2x/(sin x (x − π/2))=0` → {π/2 + kπ, k ∈ ℤ*} ;
+    `sin 2x/(√x sin x)=0` → {π/2 + kπ, k ∈ ℕ}.
+  - V150 : `abs(1/x)=2` → {−1/2 ; 1/2} ; `abs(x/(x+1))=x` → {0} ; sinon refus honnête, jamais
+    « pas su lire ».
+  - V197 : bornes approchées « S ≈ » à 4 décimales (règle de V190).
+  - V198 : `.variations sin(x^2)` sur ℝ → refus « f′ s'annule une infinité de fois : donne un
+    intervalle » ; avec intervalle, inchangé.
+
+Découpage en PR (proposé) : PR 1 socle du signe (V164) · PR 2 familles périodiques (V145 à V149) ·
+PR 3 le reste (V141, V142, V150, V197, V198).
+
+## Journal
+
+### 2026-12-06 — PR 1 : revue et ouverture
+
+- `merge origin/main` propre ; `check:incremental` 0, cliquet tenu, `docs:check-a-jour` vert ; suite verte (45 600 tests).
+- Revue `code-reviewer` (opus) : **important** — `(e^(-x)-e^(-2x))*(x-70) > 0` rendait `complete ]-∞ ; 0[` (faux ; `main` : `partial`). La forme écrite trouve maintenant les zéros 0 et 70 ; sur ]70 ; +∞[ le facteur e^{−x} − e^{−2x} (≈ 10⁻³¹) était lu « nul ». Corrigé dans `sampleSignByFactors` : « nul » d'échantillonnage d'un facteur = « inconnu », et le « nul » du produit entier ne se croit pas non plus → `partial`. Mineur 3 : doc de `determineSignOnInterval` (signe à l'intérieur de l'intervalle).
+- **Limite connue, non inscrite au registre** (cas voisin sans cas réel d'élève) : la forme DÉVELOPPÉE écrite `x*e^(-x) - 50*e^(-x) > 0` rend toujours ∅ (même chose sur `main`) ; même cause que V164 (somme minuscule échantillonnée « nulle »). À inscrire si un élève la tape.
