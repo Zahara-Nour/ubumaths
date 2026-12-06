@@ -98,6 +98,15 @@ interface StatText {
 		exponential: (lambda: string) => string;
 		/** N(μ ; σ²) (2026-10-09) */
 		normal: (mu: string, variance: string) => string;
+		/** Lois post-bac (L1b) : P(λ), T(ν), χ²(ν) */
+		poisson: (lambda: string) => string;
+		student: (nu: string) => string;
+		chiSquared: (nu: string) => string;
+		/** « E(T) n’existe pas pour ν ⩽ 1 » : `moment` déjà écrit (`E(T)`) */
+		noMoment: (moment: string, bound: string) => string;
+		/** Sous la courbe du khi-deux pour ν < 2 : elle part de l'infini */
+		curveCut: string;
+
 		/** Après « P(X = 3) = 0 » */
 		pointZero: (variable: string) => string;
 		/** Axe vertical et description de la courbe */
@@ -246,6 +255,11 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			uniformDensity: (interval) => `loi uniforme sur ${interval}`,
 			exponential: (lambda) => `E(${lambda})`,
 			normal: (mu, variance) => `N(${mu} ; ${variance})`,
+			poisson: (lambda) => `P(${lambda})`,
+			student: (nu) => `T(${nu})`,
+			chiSquared: (nu) => `χ²(${nu})`,
+			noMoment: (moment, bound) => `${moment} n’existe pas pour ν ⩽ ${bound}`,
+			curveCut: 'la courbe monte au-delà du cadre',
 			pointZero: (variable) => `loi à densité : P(${variable} = x) = 0`,
 			density: 'Densité',
 			densityCurve: 'Courbe de densité',
@@ -371,6 +385,11 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			uniformDensity: (interval) => `uniform distribution on ${interval}`,
 			exponential: (lambda) => `Exp(${lambda})`,
 			normal: (mu, variance) => `N(${mu}, ${variance})`,
+			poisson: (lambda) => `Pois(${lambda})`,
+			student: (nu) => `t(${nu})`,
+			chiSquared: (nu) => `χ²(${nu})`,
+			noMoment: (moment, bound) => `${moment} does not exist for ν ⩽ ${bound}`,
+			curveCut: 'the curve rises above the frame',
 			pointZero: (variable) => `continuous distribution: P(${variable} = x) = 0`,
 			density: 'Density',
 			densityCurve: 'Density curve',

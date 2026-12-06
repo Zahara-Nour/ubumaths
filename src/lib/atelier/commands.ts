@@ -233,6 +233,37 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Lois post-bac (chantier lois-post-bac, L1b) : P(λ), T(ν), χ²(ν)
+		'poisson',
+		{
+			french: 'poisson',
+			section: 'probabilites',
+			description: 'Loi de Poisson P(λ) : tableau, E, V, σ, diagramme, probabilités',
+			example: '.poisson X 3 P(X ⩽ 4)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'student',
+		{
+			french: 'student',
+			section: 'probabilites',
+			description: 'Loi de Student T(ν) : courbe, E, V, σ, probabilités',
+			example: '.student T 10 P(T ⩽ 2,228)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'chisquared',
+		{
+			french: 'khideux',
+			section: 'probabilites',
+			description: 'Loi du khi-deux χ²(ν) : courbe, E, V, σ, probabilités',
+			example: '.khideux K 4 P(K > 9,488)',
+			exampleSetup: {}
+		}
+	],
+	[
 		'compare',
 		{
 			french: 'comparer',
@@ -530,7 +561,10 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'uniform',
 	'exponential',
 	'gaussian',
-	'distribution'
+	'distribution',
+	'poisson',
+	'student',
+	'chisquared'
 ]);
 
 /**

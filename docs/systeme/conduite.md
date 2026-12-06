@@ -51,8 +51,8 @@ montrée par la carte d'une mesure).
   portent ; parmi les commandes, seules les lignes de loi (`.binomiale`, `P(X ⩽ 3)` tapé seul,
   K12a de la calculatrice) portent les grandeurs rangées du registre (`quantities`, valeurs sans
   arrondi pour les lois binomiale et géométrique, et la loi d'un tableau, `.loi`, K12b). La
-  table des commandes de données (`SIMULATIONS`) sert `.loi` par le même `lawLine` que les
-  autres lois ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
+  table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
+  (lois post-bac, PR L1b) par le même `lawLine` que les autres lois ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 

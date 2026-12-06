@@ -1228,6 +1228,16 @@ Danse = 7            ```                                     ```
   `indicatorValues`. Refusées : « sachant que », valeur absolue, autre forme (le message dit les
   formes prises en charge), et avec une probabilité « ? » —
   `src/lib/ubumark/__tests__/stat-chart/loi-tableau-probabilites.test.ts`.
+- ` ```loi ` des lois post-bac (chantier lois-post-bac, PR L1b, 2026-12-06) : `X ~ P(3)` ou
+  `Poisson(3)` (tableau de 0 à max(10, ⌈λ + 4√λ⌉) puis « … », `jusqu'à:`, caché au-delà de
+  k = 30 comme la binomiale, `LawData.poisson`), `T ~ T(10)` ou `Student(12,4)`, `K ~ χ²(4)`,
+  `khi2(4)`, `khideux(4)` (lois à densité, `density.law.family` `student` / `chi-squared` ; courbe
+  du khi-deux coupée en haut pour ν < 2, mention `chartNote` sous la courbe à l'écran et dans le
+  PDF), `X ~ B(n ; p)` jusqu'à n = 10⁶ (`LawData.binomialFloat` au-delà de 1000 : flottants, sans
+  tableau, ni `intervalle:` ni `seuil:`). Probabilités loin du centre : « ≈ 6,2 × 10⁻¹⁶ »,
+  « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ([statistiques.md](statistiques.md), point 11).
+  Pas de ` ```simulation ` de ces trois lois (refus) —
+  `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
