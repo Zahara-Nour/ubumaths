@@ -82,11 +82,13 @@ describe('loi à densité', () => {
 		const scene = sceneOf(NORMAL);
 		const screen = await shown(scene);
 		const [law] = svgs(screen.container);
-		const before = law.querySelector('polygon.stat-aire')!.getBBox().width;
+		const before = law.querySelector<SVGPolygonElement>('polygon.stat-aire')!.getBBox().width;
 		await slideTo(screen.container, scene, 1.2);
 		expect(sentence(screen.container)).toBe('F(1,2) = P(Y ⩽ 1,2) ≈ 0,885');
 		const [lawAfter, cdf] = svgs(screen.container);
-		expect(lawAfter.querySelector('polygon.stat-aire')!.getBBox().width).toBeGreaterThan(before);
+		expect(
+			lawAfter.querySelector<SVGPolygonElement>('polygon.stat-aire')!.getBBox().width
+		).toBeGreaterThan(before);
 		const reading = cdf.querySelector('.stat-lecture')!.textContent!;
 		expect(reading).toContain('0,885');
 		expect(reading).toContain('x = 1,2');
