@@ -165,9 +165,12 @@
 		if (key === 'question') refreshTable('');
 	}
 
-	/** La loi de la grille déjà calculée suit la nouvelle question (K12c). */
+	/**
+	 * La loi de la grille déjà calculée suit la nouvelle question (K12c), même changée
+	 * depuis une autre loi : la question est commune aux trois (revue).
+	 */
 	function refreshTable(question: string) {
-		if (table && tableOutcome !== null) computeTable(question);
+		if (tableOutcome !== null) computeTable(question);
 	}
 
 	function handleSubmit(typed: string): boolean {

@@ -114,4 +114,21 @@ describe('probabilités d’une loi donnée par un tableau — erreurs', () => {
 			'Ligne 3 : probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue'
 		);
 	});
+
+	it('une borne en fraction : le dire (revue)', () => {
+		expect(errorOf(`${LAW}\nprobabilités: P(X ⩽ 1/2)`)).toBe(
+			'Ligne 3 : probabilités : « P(X ⩽ 1/2) » : écrire la borne en décimal (0,5), pas en fraction'
+		);
+	});
+
+	it('une borne trop longue : refusée, jamais lue comme absente (revue)', () => {
+		expect(errorOf(`${LAW}\nprobabilités: P(X = 99999999999999999999)`)).toBe(
+			'Ligne 3 : probabilités : « P(X = 99999999999999999999) » : une borne a trop de chiffres'
+		);
+	});
+
+	it('une ligne `probabilités:` vide avec « ? » : rien à refuser (revue)', () => {
+		const node = parseStatChartContent('loi', 'X = 0 ; 1\nP = 1/2 ; ?\nprobabilités:');
+		expect(node.errors[0]?.message ?? '').not.toContain('probabilités impossibles');
+	});
 });

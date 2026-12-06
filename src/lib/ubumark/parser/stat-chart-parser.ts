@@ -1914,7 +1914,18 @@ function tableQueryForms(name: string): string {
  */
 function parseTableQuery(text: string, name: string): TableQuery | string {
 	const one = QUERY_ONE_SIDE.exec(text);
-	if (!one && !QUERY_TWO_SIDES.test(text)) return tableQueryForms(name);
+	if (!one && !QUERY_TWO_SIDES.test(text)) {
+		// `P(X ⩽ 1/2)` : la bonne forme, mais une borne en fraction (revue de K12c)
+		if (/\d\s*\/\s*\d/.test(text)) {
+			return `probabilités : « ${text} » : écrire la borne en décimal (0,5), pas en fraction`;
+		}
+		return tableQueryForms(name);
+	}
+	// Une borne que les fractions ne lisent pas (trop de chiffres) compterait comme absente (revue)
+	const bounds = one ? [one[3]] : [QUERY_TWO_SIDES.exec(text)![1], QUERY_TWO_SIDES.exec(text)![5]];
+	if (bounds.some((bound) => Fraction.parse(bound) === null)) {
+		return `probabilités : « ${text} » : une borne a trop de chiffres`;
+	}
 	// Variable et ordre des bornes : les contrôles et les messages de toutes les lois
 	const checked = parseQuery(text, name, -Infinity, Infinity);
 	if (typeof checked === 'string') return checked;
@@ -2673,7 +2684,7 @@ function checkLaw(
 	const queriesLine = optionLines.probabilites ?? 0;
 	const known = probs.filter((p): p is Fraction => p !== null);
 	if (known.length < probs.length) {
-		if (options.binomialQueries !== null) {
+		if ((options.binomialQueries ?? '').trim() !== '') {
 			return at(
 				queriesLine,
 				'probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue'
