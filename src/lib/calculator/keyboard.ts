@@ -160,6 +160,34 @@ const SOLVE_BLOCK: readonly CalculatorKey[] = [
 	TOOLS
 ];
 
+/** Le terme de rang n d'une suite : `u(n)`, comme on l'écrit dans la relation. */
+function term(letter: string): CalculatorKey {
+	return insert(`${letter}(n)`, `${letter}\\left(n\\right)`, `${letter} de n`);
+}
+
+/**
+ * Le bloc de Suites (Q-K10-8, validé le 2026-12-06) : les termes, « avec »
+ * (le premier terme tapé dans Calculs), puis ce qu'écrit une relation ; n est
+ * la touche de l'application, au pavé fixe.
+ */
+const SEQUENCES_BLOCK: readonly CalculatorKey[] = [
+	term('u'),
+	term('v'),
+	term('w'),
+	insert('avec', '\\text{ avec }', 'avec, puis le premier terme', 'avec'),
+	SQRT,
+	SQUARE,
+	POWER,
+	fn('ln', 'ln', 'Logarithme népérien', 'ln'),
+	insert('eˣ', 'e^{#0}', 'Exponentielle', 'e^'),
+	PI,
+	insert('<', '<', 'Inférieur à', '<'),
+	TOOLS
+];
+
+/** La touche de l'application dans Suites : n, le rang (décision 27). */
+const RANK_KEY: CalculatorKey = { ...insert('n', 'n', 'La lettre n, le rang'), accent: true };
+
 /** La touche de l'application dans les tableaux : ⇥ (décision 27). */
 const TABLE_KEY: CalculatorKey = { ...NEXT_CELL, label: '⇥', accent: true };
 
@@ -176,7 +204,7 @@ export const CALCULATOR_SHORTCUTS: Readonly<Record<string, string>> = {
 /**
  * Le pavé fixe (décision 27), rangée par rangée : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ ·
  * 1 2 3 + − x · 0 , ×10ⁿ Ans ↵. La touche de l'application : ⇥ dans
- * Statistiques, sinon celle de Calculs.
+ * Statistiques, n dans Suites, sinon celle de Calculs.
  */
 export function fixedPad(preset: Preset, app: AppId = 'calculs'): CalculatorKey[] {
 	return [
@@ -192,7 +220,7 @@ export function fixedPad(preset: Preset, app: AppId = 'calculs'): CalculatorKey[
 		insert('+', '+', 'Plus'),
 		// Une seule touche « − » : le moins se lit d'après sa place (décision 12)
 		insert('−', '-', 'Moins'),
-		app === 'statistiques' ? TABLE_KEY : APP_KEYS[preset],
+		app === 'statistiques' ? TABLE_KEY : app === 'suites' ? RANK_KEY : APP_KEYS[preset],
 		DIGIT('0'),
 		insert(',', '{,}', 'Virgule'),
 		insert('×10ⁿ', '\\times10^{#0}', 'Fois dix puissance'),
@@ -203,11 +231,12 @@ export function fixedPad(preset: Preset, app: AppId = 'calculs'): CalculatorKey[
 
 /**
  * Les touches du bloc de l'application : celles de Calculs (12, selon le
- * préréglage), de Statistiques ou de Résoudre.
+ * préréglage), de Statistiques, de Résoudre ou de Suites.
  */
 export function appBlock(preset: Preset, app: AppId = 'calculs'): readonly CalculatorKey[] {
 	if (app === 'statistiques') return STATISTICS_BLOCK;
 	if (app === 'resoudre') return SOLVE_BLOCK;
+	if (app === 'suites') return SEQUENCES_BLOCK;
 	return APP_BLOCKS[preset];
 }
 

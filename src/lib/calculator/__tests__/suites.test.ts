@@ -9,6 +9,7 @@ import { createCalculsEngine, runCalculsLine } from '../calculs';
 import { createNameMemory, type NameMemory } from '../names';
 import {
 	cloudsOf,
+	cloudViewport,
 	defineSequence,
 	definitionLatex,
 	draftOf,
@@ -246,5 +247,37 @@ describe('K10-N4 — le nuage', () => {
 			}
 		]);
 		expect(cloudsOf(null)).toEqual([]);
+	});
+});
+
+describe('la fenêtre du nuage', () => {
+	it('tous les points, un rang de marge, un dixième de la hauteur', () => {
+		expect(
+			cloudViewport([
+				{
+					name: 'u',
+					points: [
+						{ n: 0, value: 3 },
+						{ n: 10, value: 6 }
+					]
+				},
+				{ name: 'v', points: [{ n: 5, value: 13 }] }
+			])
+		).toEqual({ xMin: -1, xMax: 11, yMin: 2, yMax: 14 });
+	});
+
+	it('une suite constante : une marge quand même ; aucun point : pas de fenêtre', () => {
+		expect(
+			cloudViewport([
+				{
+					name: 'u',
+					points: [
+						{ n: 0, value: 2 },
+						{ n: 1, value: 2 }
+					]
+				}
+			])
+		).toEqual({ xMin: -1, xMax: 2, yMin: 1, yMax: 3 });
+		expect(cloudViewport([{ name: 'u', points: [] }])).toBeNull();
 	});
 });

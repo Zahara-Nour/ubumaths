@@ -23,6 +23,7 @@ import { nameChipsOf, type NameMemory } from './names';
 import { runTable, type TableOutcome } from './tableau';
 import { questionContext } from './fonctions';
 import type { AppId, Preset } from './presets';
+import type { Viewport } from '#lib/grapheur/types.ts';
 
 // Types
 
@@ -246,4 +247,24 @@ export function cloudsOf(table: TableOutcome | null): SequenceCloud[] {
 			return [{ n, value: image.value }];
 		})
 	}));
+}
+
+/**
+ * La fenêtre du nuage : tous ses points, un rang de marge à gauche et à
+ * droite, un dixième de la hauteur en haut et en bas ; `null` sans point.
+ */
+export function cloudViewport(clouds: readonly SequenceCloud[]): Viewport | null {
+	const points = clouds.flatMap((cloud) => cloud.points);
+	if (points.length === 0) return null;
+	const ns = points.map((point) => point.n);
+	const values = points.map((point) => point.value);
+	const low = Math.min(...values);
+	const high = Math.max(...values);
+	const margin = high === low ? Math.max(1, Math.abs(high) / 10) : (high - low) / 10;
+	return {
+		xMin: Math.min(...ns) - 1,
+		xMax: Math.max(...ns) + 1,
+		yMin: low - margin,
+		yMax: high + margin
+	};
 }

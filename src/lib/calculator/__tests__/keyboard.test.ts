@@ -237,3 +237,29 @@ describe('K9a — le bloc de Résoudre (Q-K9-5)', () => {
 		expect(toolFamilies('lycee', ['aide']).map((family) => family.title)).not.toContain('Résoudre');
 	});
 });
+
+describe('K10a — le bloc de Suites (Q-K10-8)', () => {
+	it('les termes, « avec », puis ce qu’écrit une relation ; n au pavé fixe', () => {
+		expect(appBlock('lycee', 'suites').map((key) => key.label)).toEqual([
+			'u(n)',
+			'v(n)',
+			'w(n)',
+			'avec',
+			'√▢',
+			'x²',
+			'▢^▢',
+			'ln',
+			'eˣ',
+			'π',
+			'<',
+			'Outils'
+		]);
+		expect(appBlock('lycee', 'suites')[0].action).toEqual({
+			kind: 'insert',
+			latex: 'u\\left(n\\right)'
+		});
+		const appKey = fixedPad('lycee', 'suites').find((key) => key.accent === true);
+		expect(appKey?.label).toBe('n');
+		expect(appKey?.action).toEqual({ kind: 'insert', latex: 'n' });
+	});
+});
