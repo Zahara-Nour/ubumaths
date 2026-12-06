@@ -144,7 +144,7 @@ describe('Statistiques à deux variables (K11b)', () => {
 	it('K11b-N1 : la bascule au lycée seulement, la grille à une variable gardée', async () => {
 		const college = await mount('college', SERIES);
 		expect(college.container.querySelector('[aria-label="Nombre de variables"]')).toBeNull();
-		college.unmount();
+		await college.unmount();
 
 		const { container, paired, rows } = await mount('lycee', SERIES);
 		await userEvent.click(button(container, 'Deux variables'));
