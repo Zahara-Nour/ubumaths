@@ -376,7 +376,8 @@ s'allonge de plus de 30 s. Un brouillon d'ADR ne s'écrirait qu'à ce moment-là
 ## 10. Décisions de David (2026-12-06, « je valide tes recos »)
 
 1. **Rust** : rien n'est lancé. Toutes les mesures du § 3 se refont à la clôture de `lois-post-bac`,
-   machine au repos, une série à la fois.
+   machine au repos, une série à la fois : elles sont prises par la tâche de nuit, jamais à la main
+   en journée (déroulé : [etude-rust-wasm-progress.md](etude-rust-wasm-progress.md)).
 2. **iPhone** : mesuré à la reprise, dans la même campagne (petite page de développement qui
    chronomètre le corpus).
 3. **Les six lenteurs du § 4.3** : pas de chantier, elles restent dans ce rapport. `bitLength` se
@@ -388,8 +389,8 @@ s'allonge de plus de 30 s. Un brouillon d'ADR ne s'écrirait qu'à ce moment-là
    `lois-post-bac` anime la simulation en continu, en commençant par le calcul du quantile.
 5. **Rust reste installé** sur le Mac mini (rustup, cible `wasm32-unknown-unknown`,
    `wasm-bindgen-cli`, `wasm-opt`).
-6. **Relevé nocturne du temps de calcul du corpus** : oui, à faire à la reprise par une petite PR,
-   sur la convention de `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois).
+6. **Relevé nocturne du temps de calcul du corpus** : oui, posé en premier à la reprise par une
+   petite PR ; c'est lui qui porte les nouvelles mesures. Sur la convention de `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois).
 7. **Scripts du premier relevé** : copiés hors du dépôt dans `~/Coding/js/ubumaths-etude-rust-wasm/`
    (trois dossiers : `mesures-symbolique`, `mesures-numerique`, `banc-wasm`).
 8. **Rappel de la reprise** : demandé le 2026-12-06 à la session `lois-post-bac`, qui l'ajoute à la
