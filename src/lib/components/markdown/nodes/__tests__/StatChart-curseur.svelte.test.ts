@@ -40,7 +40,7 @@ const NORMAL_QUANTILE = `${NORMAL}\nprobabilités: P(Y ⩽ ?) = 0,95`;
 const BINOMIAL = 'X ~ B(10 ; 0,5)\nindicateurs: aucun\ndiagramme: oui\nrépartition: oui';
 
 async function shown(scene: StatChartScene, width?: number) {
-	return render(StatChart, { target: mainElement(width), props: { scene } });
+	return await render(StatChart, { target: mainElement(width), props: { scene } });
 }
 
 /** Les deux SVG : la loi, puis F */
