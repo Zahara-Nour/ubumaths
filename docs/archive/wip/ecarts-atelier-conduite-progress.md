@@ -1,23 +1,21 @@
 ---
 title: Lot d'écarts atelier-conduite — journal
 date: 2026-12-05
-status: en cours
+status: clos
 ---
 
 # Lot `atelier-conduite` (V218, L149)
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR du lot ouverte._
+_Mis à jour le 2026-12-06, après #3699._
 
-- **État** : L149 et V218 corrigés sur la branche ; revue Sonnet faite (rien de bloquant, trois
-  remarques prises). PR unique du lot.
-- **Prochaine action** : CI verte → merge, puis clore le lot (registre barré, `fait (#PR)` dans
-  `ecarts-lots.md`, journal archivé).
+- **État** : lot fini. L149 et V218 corrigés (#3699), barrés au registre, `fait` dans
+  `ecarts-lots.md`. Journal archivé.
+- **Prochaine action** : aucune.
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun. (La calc relance la ligne par `runInput` après l'aperçu : utile
-  pour retenir la dernière réponse, pas seulement pour les conversions.)
-- **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-conduite` · `fix/ecarts-atelier-conduite`.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ---
 
