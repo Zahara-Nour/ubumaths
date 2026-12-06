@@ -5,17 +5,19 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, pendant K10a (branche `feat/calculatrice-k10`, PR pas encore ouverte)._
+_Mis à jour le 2026-12-06, après #3726 (K10a)._
 
-- **État** : K10 phase 0 validée (Q-K10-4 (b), le reste selon les recos). K10a écrit et commité
-  (Suites dans Calculs, application Suites, tableau, nuage, clavier, doc) ; tests verts, vu à
-  l'écran (ordi + iPhone). Revue faite, corrigée (§ « K10a — revue »).
-- **Prochaine action** : PR de K10a ouverte → CI → merge. Puis K10b : seuil et somme au
-  registre (revue Opus).
-- **En attente de David** : rien.
-- **Pièges en cours** : un premier terme `u(0)` est obligatoire dans la calculatrice (pas dans
-  l'Atelier) ; une valeur ne cite pas une récurrente ; serveur de dev du worktree sur le port 5178.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k10` · `feat/calculatrice-k10`.
+- **État** : K10a (application Suites, suites dans Calculs, tableau, nuage) mergée (#3726).
+  Revue Sonnet : 5 points corrigés, 2 laissés (§ « K10a — revue »).
+- **Prochaine action** : K10b, seuil et somme : deux commandes neuves au registre (Q-K10-5 (a) :
+  premier n par les termes un par un, `seuil u(n) < 0,01`, au-delà de n = 1000 « Pas atteint » ;
+  Q-K10-6 (a) : `somme u de 0 à 10`, exacte, 1000 termes au plus), puis leurs cases sous le
+  tableau de Suites. Phase 0 validée ; revue Opus (mathAST). Nouveau worktree.
+- **En attente de David** : faut-il « Remplacer u ? » quand `u(0) = 5` est tapé seul ? (laissé
+  sans question, comme `a = 7`).
+- **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
+  une récurrente ; test de composant K7-N3 parfois rouge (instable).
+- **Worktree / branche** : aucun (celui de K10a retiré).
 
 ---
 
