@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-06, PR 1 (refus et lecture) codée et commitée, pas enc
 - **État** : PR 1 = V174, V193, V213, V214 corrigés (tests ordinaires dans
   `cli/web/__tests__/refus-hors-du-domaine.test.ts`, grille dans `grille-registre.test.ts`) ;
   V168, V169, V175 clos sans code. Reste V170 à V173 (valeurs approchées), PR 2.
-- **Prochaine action** : PR 1 : relancer la revue `code-reviewer` (Opus) sur `git diff origin/main` si son rapport n'est pas noté ici, et le run de non-régression (`pnpm test:server src/lib/mathAST src/lib/atelier src/lib/conduite src/lib/math-terminal src/lib/calculator src/lib/questions src/lib/ubumark`) ; puis ouvrir la PR et `pnpm pr:merger`. Ensuite PR 2 — évaluateur en haute précision pour les valeurs approchées et
+- **Prochaine action** : PR 1 : relancer la revue `code-reviewer` (Opus) sur `git diff origin/main` si son rapport n'est pas noté ici, (non-régression verte le 2026-12-06 : 54 468 tests, `check:incremental` 0 erreur, `types:cliquet` tenu) ; puis ouvrir la PR et `pnpm pr:merger`. Ensuite PR 2 — évaluateur en haute précision pour les valeurs approchées et
   `floor`/`ceil`/`round` d'une valeur venue d'un flottant (preuves rouges dans
   `tests/ecarts/mathast.test.ts › V170…V173`).
 - **En attente de David** : rien.
