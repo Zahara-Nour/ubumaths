@@ -33,8 +33,8 @@ const engine = createCalculsEngine();
 const POINTS = 'Les points ne sont pas dans cette calculatrice.';
 const SEQUENCES = 'Les suites ne sont pas encore dans cette calculatrice.';
 const MEDIAN = 'La médiane se calcule dans l’application Statistiques.';
-const SOLVE_REFUSED =
-	'« résoudre » n’est pas dans cette calculatrice. Commandes : factoriser, développer, simplifier, dériver, limite, domaine, réciproque, tabuler, évaluer, intégrer, stats, ajustement, binomiale, géométrique, loi.';
+/** K9a : la calculatrice dit ce qui manque avant le registre */
+const SOLVE_MISSING_SIGN = 'Il manque le signe = (ou <, >, ≤, ≥) : résoudre x² = 4.';
 
 /**
  * Les lignes où la calculatrice ne répond pas comme l'Atelier, voulu : ce qu'elle
@@ -65,8 +65,7 @@ const DIFFERENCES: Readonly<Record<string, string>> = {
 	'\\operatorname{\\mathrm{median}}e\\left(L\\right)': MEDIAN,
 	'd=5\\text{ km}': 'Les grandeurs ne se gardent pas dans cette calculatrice.',
 	'd\\,=\\,5\\,km': 'Les grandeurs ne se gardent pas dans cette calculatrice.',
-	'\\text{résoudre }x^2=4': SOLVE_REFUSED,
-	'\\text{résoudre }2+2': SOLVE_REFUSED
+	'\\text{résoudre }2+2': SOLVE_MISSING_SIGN
 };
 
 // Fonctions

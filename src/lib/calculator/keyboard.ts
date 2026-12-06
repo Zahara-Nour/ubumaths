@@ -141,6 +141,25 @@ const STATISTICS_BLOCK: readonly CalculatorKey[] = [
 	}
 ];
 
+/**
+ * Le bloc de Résoudre (Q-K9-5, validé le 2026-12-06) : les signes, puis ce
+ * qu'on résout au lycée ; sin, tan, |x|, e et ▢^▢ dans « Outils ».
+ */
+const SOLVE_BLOCK: readonly CalculatorKey[] = [
+	insert('=', '=', 'Égal', '='),
+	insert('<', '<', 'Inférieur à', '<'),
+	insert('>', '>', 'Supérieur à', '>'),
+	insert('≤', '\\le', 'Inférieur ou égal à', '<='),
+	insert('≥', '\\ge', 'Supérieur ou égal à', '>='),
+	SQRT,
+	SQUARE,
+	fn('ln', 'ln', 'Logarithme népérien', 'ln'),
+	insert('eˣ', 'e^{#0}', 'Exponentielle', 'e^'),
+	COS,
+	PI,
+	TOOLS
+];
+
 /** La touche de l'application dans les tableaux : ⇥ (décision 27). */
 const TABLE_KEY: CalculatorKey = { ...NEXT_CELL, label: '⇥', accent: true };
 
@@ -182,9 +201,14 @@ export function fixedPad(preset: Preset, app: AppId = 'calculs'): CalculatorKey[
 	];
 }
 
-/** Les touches du bloc de l'application : celles de Calculs (12, selon le préréglage), ou de Statistiques. */
+/**
+ * Les touches du bloc de l'application : celles de Calculs (12, selon le
+ * préréglage), de Statistiques ou de Résoudre.
+ */
 export function appBlock(preset: Preset, app: AppId = 'calculs'): readonly CalculatorKey[] {
-	return app === 'statistiques' ? STATISTICS_BLOCK : APP_BLOCKS[preset];
+	if (app === 'statistiques') return STATISTICS_BLOCK;
+	if (app === 'resoudre') return SOLVE_BLOCK;
+	return APP_BLOCKS[preset];
 }
 
 /**
@@ -192,8 +216,28 @@ export function appBlock(preset: Preset, app: AppId = 'calculs'): readonly Calcu
  * clair. `commands` : les commandes acceptées dans ce préréglage, dans leur
  * ordre (`acceptedCommands`).
  */
-export function toolFamilies(preset: Preset, commands: readonly string[]): ToolFamily[] {
+export function toolFamilies(
+	preset: Preset,
+	commands: readonly string[],
+	app: AppId = 'calculs'
+): ToolFamily[] {
 	const trigonometry = preset === 'lycee' ? [ARCSIN, ARCCOS, ARCTAN] : ([] as CalculatorKey[]);
+	// Résoudre : ce que son bloc n'a pas (Q-K9-5)
+	const solving: ToolFamily[] =
+		app === 'resoudre'
+			? [
+					{
+						title: 'Résoudre',
+						keys: [
+							SIN,
+							TAN,
+							insert('|x|', '\\left|#0\\right|', 'Valeur absolue', 'abs'),
+							insert('e', 'e', 'e, le nombre d’Euler', 'e'),
+							POWER
+						]
+					}
+				]
+			: [];
 	const powers = [
 		...(preset === 'lycee' ? [CUBE] : []),
 		insert('x⁻¹', '#@^{-1}', 'Inverse'),
@@ -201,6 +245,7 @@ export function toolFamilies(preset: Preset, commands: readonly string[]): ToolF
 		...(preset === 'lycee' ? [insert('ⁿ√▢', '\\sqrt[#?]{#?}', 'Racine n-ième')] : [])
 	];
 	return [
+		...solving,
 		{
 			title: 'Commandes',
 			keys: commands.map((french) => ({

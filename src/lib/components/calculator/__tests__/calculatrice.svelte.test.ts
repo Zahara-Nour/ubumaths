@@ -19,6 +19,15 @@ function button(container: HTMLElement, name: string): HTMLButtonElement {
 	return found;
 }
 
+/**
+ * Le champ, une fois ses écoutes posées (`NaturalField` vide son menu au même
+ * moment) : taper plus tôt se perd (course vue à K9a).
+ */
+function readyField(container: HTMLElement): MathfieldElement | null {
+	const field = container.querySelector<MathfieldElement>('math-field');
+	return field !== null && field.menuItems.length === 0 ? field : null;
+}
+
 async function waitFor<T>(read: () => T | null | undefined): Promise<T> {
 	for (let i = 0; i < 100; i++) {
 		const value = read();
@@ -42,19 +51,20 @@ describe('la calculatrice de la page publique', () => {
 		const tiles = await waitFor(() =>
 			first.container.querySelector('ul[aria-label="Applications"]')
 		);
-		// Calculs seule est prête (K1) ; les autres annoncent leur arrivée
+		// Suites seule annonce encore son arrivée (Résoudre prête depuis K9a)
 		expect(button(tiles as HTMLElement, 'Calculs').disabled).toBe(false);
-		expect(button(tiles as HTMLElement, 'Résoudre').disabled).toBe(true);
+		expect(button(tiles as HTMLElement, 'Résoudre').disabled).toBe(false);
+		expect(button(tiles as HTMLElement, 'Suites').disabled).toBe(true);
 		expect(tiles.textContent).toContain('Probabilités');
 		expect(tiles.textContent).not.toContain('Hasard');
 
 		await userEvent.click(button(tiles as HTMLElement, 'Calculs'));
-		await waitFor(() => first.container.querySelector('math-field'));
+		await waitFor(() => readyField(first.container));
 		await first.unmount();
 
 		// Rouvrir : même préréglage, même application, sans redemander
 		const second = await render(Calculator);
-		await waitFor(() => second.container.querySelector('math-field'));
+		await waitFor(() => readyField(second.container));
 		expect(second.container.textContent).not.toContain('Quelle calculatrice');
 		expect(button(second.container, 'Lycée').getAttribute('aria-pressed')).toBe('true');
 		// Le lycée démarre en radians
@@ -69,9 +79,7 @@ describe('la calculatrice de la page publique', () => {
 		);
 		await userEvent.click(button(screen.container, 'Collège'));
 		await userEvent.click(button(screen.container, 'Calculs'));
-		const field = (await waitFor(() =>
-			screen.container.querySelector('math-field')
-		)) as MathfieldElement;
+		const field = (await waitFor(() => readyField(screen.container))) as MathfieldElement;
 
 		await userEvent.click(field);
 		await vi.waitFor(() => expect(document.activeElement).toBe(field));
@@ -103,9 +111,7 @@ describe('la calculatrice de la page publique', () => {
 		);
 		await userEvent.click(button(screen.container, 'Collège'));
 		await userEvent.click(button(screen.container, 'Calculs'));
-		const field = (await waitFor(() =>
-			screen.container.querySelector('math-field')
-		)) as MathfieldElement;
+		const field = (await waitFor(() => readyField(screen.container))) as MathfieldElement;
 
 		await userEvent.click(field);
 		await vi.waitFor(() => expect(document.activeElement).toBe(field));
@@ -133,9 +139,7 @@ describe('la calculatrice de la page publique', () => {
 		);
 		await userEvent.click(button(first.container, 'Lycée'));
 		await userEvent.click(button(first.container, 'Calculs'));
-		const field = (await waitFor(() =>
-			first.container.querySelector('math-field')
-		)) as MathfieldElement;
+		const field = (await waitFor(() => readyField(first.container))) as MathfieldElement;
 
 		field.value = 'a=5';
 		await userEvent.click(field);
@@ -152,9 +156,7 @@ describe('la calculatrice de la page publique', () => {
 
 		// Rouvrir : le nom est là, et il calcule
 		const second = await render(Calculator);
-		const again = (await waitFor(() =>
-			second.container.querySelector('math-field')
-		)) as MathfieldElement;
+		const again = (await waitFor(() => readyField(second.container))) as MathfieldElement;
 		const reopened = await waitFor(() => second.container.querySelector('[aria-label="Mémoire"]'));
 		expect(reopened.textContent).toContain('a');
 
@@ -180,9 +182,7 @@ describe('la calculatrice de la page publique', () => {
 		);
 		await userEvent.click(button(screen.container, 'Collège'));
 		await userEvent.click(button(screen.container, 'Calculs'));
-		const field = (await waitFor(() =>
-			screen.container.querySelector('math-field')
-		)) as MathfieldElement;
+		const field = (await waitFor(() => readyField(screen.container))) as MathfieldElement;
 
 		field.value = 'f(x)=2x+3';
 		await userEvent.click(field);

@@ -366,8 +366,9 @@ export type CalcResult =
 			/** Le graphique d'une simulation, dessiné sous la ligne (Q80) */
 			readonly chart?: StatChartScene;
 			/**
-			 * Les grandeurs rangées d'une loi (`.binomiale`, `P(X ⩽ 3)`), sans arrondi
-			 * quand le registre les a ; seulement si `fullPrecision` (calculatrice, K12a).
+			 * Les grandeurs rangées d'une loi (`.binomiale`, `P(X ⩽ 3)`) ou les solutions de
+			 * `.résoudre` (K9a), sans arrondi quand le registre les a ; seulement si
+			 * `fullPrecision` (calculatrice, K12a).
 			 */
 			readonly quantities?: readonly AnswerQuantity[];
 			/** Le tableau de variations de `.variations`, quand il se dessine */
@@ -1083,6 +1084,19 @@ function stepsAlternative(solved: SolvedSteps): { alternative?: Alternative } {
 function solutionsAlternative(result: ReplExecutionResult): { alternative?: Alternative } {
 	return result.success && result.approximateLatex !== undefined
 		? { alternative: { label: 'Valeur approchée', latex: result.approximateLatex } }
+		: {};
+}
+
+/**
+ * Les solutions rangées de `.résoudre` (C10a), pour la calculatrice seule
+ * (`fullPrecision`, K9a) : elle en écrit l'approchée à 7 chiffres.
+ */
+function solutionQuantities(
+	session: LineSession,
+	result: ReplExecutionResult
+): { quantities?: readonly AnswerQuantity[] } {
+	return session.fullPrecision === true && result.success && result.quantities !== undefined
+		? { quantities: result.quantities }
 		: {};
 }
 
@@ -1945,6 +1959,7 @@ function runEngineCommand(
 			steps: solved.steps,
 			...summaryField(solved),
 			...stepsAlternative(solved),
+			...solutionQuantities(session, result),
 			...noted
 		};
 	}
@@ -1981,6 +1996,7 @@ function runEngineCommand(
 			// `cos(20°)`, gardé en degrés depuis que `.résoudre` les lit lui-même (PR 2c)
 			latex: degreeSignWritten(displayUnitsInLatex(result.latex)),
 			...solutionsAlternative(result),
+			...solutionQuantities(session, result),
 			...noted
 		};
 	}
