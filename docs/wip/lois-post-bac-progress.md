@@ -133,6 +133,41 @@ Worktree `ubumaths-wt-lois-post-bac-l1c`, branche `feat/lois-post-bac-l1c`.
   aussi pour p tout petit ; 4. refus « la probabilité a au plus 15 chiffres » ; 5. k hors du
   support → « aucune valeur de X ne vérifie … » (étiquettes des lois entières bornées au support).
 
+## PR L1d — approximations (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1d`, branche `feat/lois-post-bac-l1d`.
+
+- Calcul : `statistics/approximation.ts` (N et P choisies, queues des lois, correction de
+  continuité) ; bloc : option `approximation:` (`ubumark/utils/law-approximation.ts`, parseur,
+  scène, Typst, Svelte) ; commande `.approcher X par N | P | Z` (`law-commands.ts`, nom moteur
+  `approximate`).
+- Vérifié face à SciPy (B(100 ; 0,3) par N et par P, T(10) par N(0 ; 5/4) et N(0 ; 1),
+  B(1000 ; 0,002) par P(2), conditionnelle, valeur absolue, près de 1). Rendu vu à l'écran
+  (`test:verifs`, ordi-chrome, trois captures) ; fiche compilée par le compilateur de la
+  production (`scripts/fiches/compile-prod.mjs`) et ses pages relues.
+- **Choix faits en codant, à valider par David** (la phase 0 ne les tranche pas) :
+  1. Le bloc d'une fiche s'écrit `approximation: N` / `P` (paramètres choisis), une loi
+     (`N(30 ; 20)`, `P(λ)`, `T(ν)`, `χ²(ν)`), ou `Z ~ N(0 ; 1)` (ce qu'écrit `.approcher T par Z`).
+     Lois qui approchent : normale, Poisson, Student, khi-deux seulement.
+  2. Écriture : une ligne « Approximation : N(30 ; 21), même espérance et même variance que X »
+     avant les probabilités ; sous chacune « avec N(30 ; 21) : ≈ 0,138, écart ≈ 0,026 », puis
+     « avec N(30 ; 21) et la correction de continuité : P(X ⩽ 25,5) ≈ 0,163, écart ≈ 7,5 × 10⁻⁵ ».
+     Pas de « (exacte) » derrière la ligne exacte (la phase 0 l'écrivait) : la ligne reste
+     celle de la loi, inchangée. Écart à deux chiffres significatifs (0,026 : la phase 0
+     arrondissait 0,0255 à 0,025 dans son exemple).
+  3. « Sans correction » = l'événement relu en entiers, comme la loi exacte le lit : P(X < 25) →
+     P(X ⩽ 24), écrit dans la ligne quand il diffère de l'écrit ; P(X = 30) sans correction
+     « = 0 (loi à densité) ».
+  4. Ni E, V, σ, ni les quantiles n'ont de valeur approchée ; un événement impossible ou certain
+     n'a pas de ligne approchée.
+  5. Loi donnée par un tableau : refusée (« pas encore »).
+  6. Dessin : les bâtons de la loi exacte sur μ ± 4σ, même pour B(100 ; 0,3) qui n'en a pas
+     seule ; plus de 60 valeurs → aucun dessin (les lignes restent) ; au-delà de 20 bâtons, une
+     valeur écrite sur cinq. Par P : deux séries de bâtons, la seconde hachurée. Loi à densité :
+     le cadre de la loi exacte, l'autre courbe en pointillés, l'axe vertical à la plus haute.
+  7. `.approcher X par N` : N et P sont toujours les familles, jamais une variable de l'élève.
+     Le décor de l'exemple du catalogue retient une loi (`law:X` dans `exampleSetup`).
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).

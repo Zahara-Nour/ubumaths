@@ -1249,6 +1249,24 @@ Danse = 7            ```                                     ```
   Refusés : `=` (« un quantile se cherche avec ⩽, <, ⩾ ou > »), un seul « ? » dans un
   encadrement, p hors de ]0 ; 1[, une autre variable —
   `src/lib/ubumark/__tests__/stat-chart/quantiles.test.ts`.
+- ` ```loi ` avec une **approximation** (chantier lois-post-bac, PR L1d, 2026-12-06) :
+  `approximation: N` (loi normale de même espérance et même variance), `approximation: P` (loi
+  de Poisson de même espérance), une loi écrite (`N(30 ; 20)`, `P(λ)`, `T(ν)`, `χ²(ν)`), ou celle
+  d'une variable (`Z ~ N(0 ; 1)`, écrite par `.approcher T par Z`). Parseur : `parseApproximation`
+  (`utils/law-approximation.ts`) → `LawData.approximation` (`LawApproximation`, paramètres écrits
+  en entier, décimal si la loi l'est, sinon fraction : `N(0 ; 5/4)` pour T(10)). Scène : une ligne
+  « Approximation : N(30 ; 21), même espérance et même variance que X » avant les probabilités,
+  puis sous chacune « avec N(30 ; 21) : ≈ 0,138, écart ≈ 0,026 » et, d'une loi à valeurs
+  entières vers une loi à densité, « avec N(30 ; 21) et la correction de continuité :
+  P(X ⩽ 25,5) ≈ 0,163, écart ≈ 7,5 × 10⁻⁵ » (`approximationLines` ; l'événement relu en entiers
+  est écrit quand il change, P(X = 30) vaut 0 sans correction). Avec `diagramme: oui` : les
+  bâtons de la loi exacte sur μ ± 4σ (60 au plus, sinon aucun dessin ; une valeur écrite sur
+  cinq au-delà de 20) et la courbe par-dessus (`BarScene.overlay`), ou deux séries de bâtons
+  pour la loi de Poisson ; une loi à densité garde sa courbe, l'autre en pointillés
+  (`DensityScene.second`, l'axe vertical monte à la plus haute) ; légende des deux lois, à
+  l'écran et dans le PDF. Refus : loi déjà normale ou de Poisson, loi à densité par une loi
+  discrète, espérance ⩽ 0 pour P, V(T) inexistante, loi donnée par un tableau (pas encore) —
+  `src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`

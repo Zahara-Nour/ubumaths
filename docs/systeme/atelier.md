@@ -3356,7 +3356,11 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,
     `P(Y ⩽ ?) = 0,95` ou `P(? ⩽ Y ⩽ ?) = 0,95` (PR L1c, 2026-12-06 : `isEventProbability`
-    l'accepte, deux lignes pour deux « ? », grandeurs rangées `quantile` et `quantileHigh`). De même `E(X)`, `V(X)`,
+    l'accepte, deux lignes pour deux « ? », grandeurs rangées `quantile` et `quantileHigh`).
+    `.approcher X par N | P | Z` (PR L1d, 2026-12-06) relit la loi retenue de X (et celle de Z)
+    et retient à sa place la même tête suivie de `approximation: …` : `P(X ⩽ 25)` tapé seul
+    répond alors sur plusieurs lignes (exacte, puis avec la loi qui approche, et avec la
+    correction de continuité) ; retaper la loi de X retire l'approximation. De même `E(X)`, `V(X)`,
     `σ(X)` (`lawMoment` : la ligne de la carte, `E(X) = 3`) et plusieurs questions séparées par
     « ; » (`lawQueries`, une ligne chacune) — V187, V191, 2026-12-04 ; une fonction `E` de
     l'élève gagne sur `E(X)`, et une loi sur un nom qui est déjà un objet est refusée
