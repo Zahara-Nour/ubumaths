@@ -28,7 +28,7 @@ import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { calcTextOf } from '#lib/atelier/natural-input.ts';
 import { outwardBounds } from '#lib/grapheur/registry-questions.ts';
 import type { Viewport } from '#lib/grapheur/types.ts';
-import { contextOf, dressed, runCalculsLine, type CalculsEngine } from './calculs';
+import { contextOf, dressed, readValue, runCalculsLine, type CalculsEngine } from './calculs';
 import { nameChipsOf, type NameMemory } from './names';
 import { significant } from './significant';
 import type { CopyChoice } from './question';
@@ -294,23 +294,24 @@ export function readParameter(
 	if (latex.trim() === '') return { refused: `Tape la valeur de ${label}.` };
 	const converted = calcTextOf(latex, settings.engine.allWords);
 	if (!converted.ok) return { refused: converted.message };
-	const result = settings.engine.registry.executeTyped(
-		converted.text,
-		contextOf(settings.memory, settings.angleUnit)
-	);
-	if (!result.success) {
-		return { refused: result.error?.message || result.output || 'Cette valeur ne se lit pas.' };
+	// La case passe par la conduite, comme une ligne de Calculs (B2)
+	const result = readValue(converted.text, settings.engine, settings.memory, settings.angleUnit);
+	if (result.kind === 'refused') return { refused: result.message };
+	const value =
+		result.kind === 'value'
+			? (valueOf(result.fullDecimal) ?? Number(result.latex.replace('{,}', '.')))
+			: Number.NaN;
+	if (result.kind !== 'value' || !Number.isFinite(value)) {
+		return { refused: `${label} doit être un nombre.` };
 	}
-	const value = valueOf(result.fullDecimal) ?? Number(result.answer?.replace('{,}', '.'));
-	if (!Number.isFinite(value)) return { refused: `${label} doit être un nombre.` };
 	if (settings.angleUnit === 'rad' || !TRIGONOMETRY.test(converted.text)) {
-		return { text: converted.text, latex: result.answer ?? latex, value, approximate: false };
+		return { text: converted.text, latex: result.latex, value, approximate: false };
 	}
 	// En DEG, la question relirait `cos(30)` en radians : on passe par sa valeur
 	// exacte quand elle n'a plus de fonction trigonométrique (`sqrt(3)/2`), sinon
 	// par son approchée, et ce qui en sort n'est plus exact
-	if (result.answer !== undefined && !TRIGONOMETRY_LATEX.test(result.answer) && result.output) {
-		return { text: result.output, latex: result.answer, value, approximate: false };
+	if (!TRIGONOMETRY_LATEX.test(result.latex) && result.text) {
+		return { text: result.text, latex: result.latex, value, approximate: false };
 	}
 	const approx = significant(decimalOf(value), false);
 	return {

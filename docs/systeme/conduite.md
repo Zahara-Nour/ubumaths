@@ -12,7 +12,8 @@ couvre:
 
 Ce qu'on tape dans un champ (définition, calcul ou commande) passe par **une seule conduite**, la
 même pour l'Atelier, `pnpm math` et, depuis la phase B1 du chantier `calculatrice`, l'application
-Calculs de la calculatrice (ses autres applications suivront en B2). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
+Calculs de la calculatrice, puis en B2 les cases de ses autres applications (les questions qu'elles
+écrivent elles-mêmes vont au registre en direct, comme le graphe de l'Atelier). La même ligne y reçoit la même réponse : les contrôles (dérivée qui ne définit rien,
 points, constructions, grandeurs, objets en attente…), l'ordre où ils se font, la lecture des
 définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur approchée).
 

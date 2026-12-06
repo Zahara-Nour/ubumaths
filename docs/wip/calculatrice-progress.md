@@ -5,18 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3697 (B1 : Calculs par la conduite)._
+_Mis à jour le 2026-12-06, après #3698 (B2 : les cases passent par la conduite)._
 
-- **État** : B1 mergée (#3697) : Calculs passe par la conduite, refus de la calc avant, habillage
-  après ; revue Opus corrigée (DEG des commandes à travers un nom). § « B1 — écriture », « B1 — revue ».
-- **Prochaine action** : B2 (Fonctions, Tableau, Statistiques : leurs 6 appels au registre passent
-  par la conduite, `lineSessionOf` de `calculs.ts`), nouveau worktree ; puis K12.
-- **En attente de David** : `c(2)` après le refus de `c(x) = kx` → `2c` comme l'Atelier (reco a), ou
-  refus propre à la calc (b) ? (§ « B1 — écriture », dernier point).
+- **État** : B2 mergée (#3698, Q-B2-1 (a)) : les valeurs tapées dans les cases de Fonctions, Tableau,
+  Statistiques passent par la conduite (`readValue`, aperçu) ; les questions de l'application
+  restent au registre en direct, comme l'Atelier. § « B2 — écriture ».
+- **Prochaine action** : K12.
+- **En attente de David** : rien (`c(2)` → `2c` tranché (a), 2026-12-06).
 - **Pièges en cours** : écarts V218 (`f^{\prime}` du champ non lu) et L149 (aperçu d'une
   conversion : la calc relance par `runInput`) au registre. Comparer à `runInput` d'un
   `new Atelier()`, pas à `pnpm math`. Attendre 400 ms après le clic dans le champ. K11b attend V188.
-- **Worktree / branche** : aucun (B1 retirée) ; B2 → `ubumaths-wt-calculatrice-b2`.
+- **Worktree / branche** : aucun (B2 retirée) ; K12 → nouveau worktree.
 
 ---
 
@@ -1793,3 +1792,40 @@ code ; si ce n'est pas possible sans toucher la conduite, je reviens avant d'éc
 - **Laissé, sans effet visible** : la relance par `runInput` écrit la dernière réponse de la
   mémoire (un second « Ans » caché que la calc ne lit pas) ; la passer en `quiet` casserait les
   conversions (L149).
+
+### B2 — question avant d'écrire (2026-12-06, worktree `calculatrice-b2`)
+
+Constat au code : des 6 appels, la plupart ne sont pas des lignes tapées mais des **questions
+posées par l'application** (`.tangent f(x) en a`, `.integrate`, `.variations`, `.tabulate`, la
+ligne des statistiques). Elles lisent des champs rangés du registre (`points`, `tabulation`,
+`quantities`, `frequencyRows`, `integral`) que la conduite ne rend pas (`CalcResult`). **L'Atelier
+lui-même pose ces questions au registre en direct** (`grapheur/registry-questions.ts`,
+`atelier/tabulate.ts`, C10). Ce qui est tapé par l'élève : les cases k, a, b, les bornes du
+tableau, les cases de la grille de Statistiques.
+
+**Q-B2-1** posée à David : (a) les valeurs tapées passent par la conduite, les questions de
+l'application restent au registre en direct, comme dans l'Atelier (reco) ; (b) tout par la
+conduite, en lui faisant rendre les champs rangés (deux chemins pour la même question dans
+l'Atelier et la calc). Rien codé.
+
+**Réponses de David (2026-12-06, « je suis tes recos »)** : Q-B2-1 (a) ; `c(2)` après le refus de
+`c(x) = kx` → `2c`, comme l'Atelier (a).
+
+### B2 — écriture (2026-12-06, branche `feat/calculatrice-b2`)
+
+- `calculs.ts` : `readValue(text, engine, memory, angleUnit)` → `value` (LaTeX, texte, `fullDecimal`)
+  / `refused` (phrase du calcul, sans « Erreur de calcul : ») / `not-a-value` (point, construction,
+  terme de suite — `elsewhereRefusal` —, commande, définition, ce qui rangerait). Par
+  `previewInput` : rien n'est rangé.
+- `fonctions.ts` : `readParameter` (cases k, a, b ; bornes de Tableau par `boundText`) passe par
+  `readValue`. `statistiques.ts` : `unreadableCell` aussi. Restent au registre en direct : `.tangent`,
+  `.integrate`, `.variations`, `.tabulate`, la ligne des statistiques, `dressCoordinate`.
+- Visible : `(1;2)` dans une case → « a doit être un nombre. » (avant : « Il manque « ) » ») ;
+  `x=2` → « « x » est réservé… » (avant : « doit être un nombre »). Le reste identique (revue :
+  ~100 entrées comparées, rad et deg).
+- Tests : `valeurs-conduite.test.ts` (10), **7 rouges sans B2**. Doc : `calculatrice.md`,
+  `conduite.md`, complément de l'ADR 0049 (précision du 2026-12-06).
+- Revue `code-reviewer` : aucun bloquant, rien à corriger. Observation hors périmètre :
+  `runStatistics` laisse remonter `SecurityError` (profondeur > 100), déjà sur `main`.
+- Écran : script Playwright (Chromium) pas allé au-delà de l'accueil (bouton « Fonctions » non
+  trouvé, 3 essais) ; le chemin d'affichage d'un refus de case n'a pas changé.
