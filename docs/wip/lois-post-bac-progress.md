@@ -4,10 +4,10 @@
 
 _Mis à jour le 2026-12-06, PR L1a en cours (pas encore ouverte)._
 
-- **État** : phase 0 du lot 1 validée ; L1a (calcul seul) écrite, `check:incremental` = 0, commitée sur la branche (pas encore poussée). Référence refaite en mpmath (script 2 min 30) : 79/81 tests verts ; restent T(10⁴) et T(10⁶), quantile lower p = 10⁻³⁰⁰ (écart 7 × 10⁻⁹ et 3 × 10⁻⁸).
-- **Prochaine action** : rendre fiable la référence de Student à grand ν dans les queues extrêmes : `mp.quad` y varie de 5 × 10⁻⁵ selon le découpage (vérifié : t = 37,0598209 donne 9,99953 ou 9,99999795 × 10⁻³⁰¹) ; essayer `quad` avec `error=True`, `maxdegree` plus haut et des points serrés près de la borne, ou retirer ces p du fichier en le disant ; puis revue `code-reviewer` (opus), PR, merge.
+- **État** : phase 0 du lot 1 validée ; L1a (calcul seul) écrite et commitée sur la branche, `origin/main` fusionné. Référence de Student à grand ν corrigée : `mp.quad` jugeait sa convergence sur une erreur absolue, d'où l'arrêt au premier pas sur un intégrande de 10⁻³⁰⁰ ; intégrande normalisé par f(a), accord à 10⁻⁴⁵ avec `mp.betainc`.
+- **Prochaine action** : tests verts sur la référence régénérée, revue `code-reviewer` (opus), PR, merge.
 - **En attente de David** : rien.
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath). Aucun code d'`extern/` repris. Chantier voisin : calculatrice K12b (`.loi`).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath) ; `mp.quad` sur un intégrande minuscule = normaliser d'abord. Aucun dépôt d'`extern/` copié ni traduit. Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
 
 ## Décisions de cadrage (David, 2026-12-06)

@@ -5,20 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3703 (K12a : Probabilités, binomiale et géométrique)._
+_Mis à jour le 2026-12-06, après #3704 (K12b) et la validation de la phase 0 de K12c._
 
-- **État** : K12a mergée (#3703) : tuile Probabilités, lois à 7 chiffres (le registre rend les
-  valeurs sans arrondi), binomiale / géométrique dans Calculs, n! et parmi dans Outils.
-  § « K12 — Probabilités : phase 0 », « K12a — écriture », « K12a — revue ».
-- **Prochaine action** : K12b — commande `.loi X v1 ; v2 : p1 ; p2` au registre (calcul de
-  `statistics/random-variable.ts`, même que le bloc ```loi, Q-K12-2 (a)), puis la grille
-  Valeur | Probabilité de Probabilités.
-- **En attente de David** : rien (dit : tableau de la loi à 3 décimales, loi de Calculs perdue
-  au rechargement).
-- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. Comparer à `runInput` d'un
-  `new Atelier()`. Le registre attend `.binomial` / `.geometric` (noms anglais) en direct.
-  K11b attend V188.
-- **Worktree / branche** : aucun (K12a retirée) ; K12b → nouveau worktree.
+- **État** : K12b mergée (#3704) : `.loi X 1 ; 2 : 0,5 ; 0,5` au registre (moteur
+  `distribution`), `loi` dans Calculs, Probabilités › Tableau (grille `CalculatorGrid`, partagée
+  avec Statistiques). § « K12b — écriture », « K12b — revue ».
+- **Prochaine action** : écrire K12c (phase 0 validée, § « K12c — phase 0 ») dans un worktree
+  `calculatrice-k12c`, tests rouges d'abord ; puis K11b (attend V188).
+- **En attente de David** : rien.
+- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
+  du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
+- **Worktree / branche** : aucun (K12b retirée).
 
 ---
 
@@ -1929,3 +1926,57 @@ Probabilités ».
 - **Laissé** (observations) : une probabilité sous 10⁻³⁰⁸ (B(1000 ; 0,3), P(X = 1000)) s'écrit 0
   (cas exotique) ; dans la case Question, le refus du registre garde son préfixe
   « probabilités : » et `\mid` (conditionnelle) n'est pas lu (la phase 0 ne la promettait pas).
+
+### K12b — écriture (2026-12-06, branche `feat/calculatrice-k12b`)
+
+- **Registre** : `.distribution` (alias `loi`, `atelier/commands.ts`) dans `law-commands.ts` :
+  `X v1 ; v2 : p1 ; p2` → bloc ```loi `X = …`, `P = …`, E, V, σ (même `randomVariable` que les
+  fiches) ; valeurs calculées par `valueOf` (`a`, `1-0,4`, `1/3`), refus du bloc mot pour mot
+  (somme ≠ 1, valeur en double, 12 valeurs au plus) ; case vide, « ? », minuscule, saut de ligne
+  refusés. Tête retenue sur deux lignes ; `E(X)` la relit, `P(X ⩽ a)` refusé (« additionne les
+  probabilités des valeurs voulues ») ; V202 dit la loi en français (`lawHeadSentence`).
+  `indicatorValues` aussi pour la loi finie (E, V, σ sans arrondi). Refus « sans loi » cite `.loi`.
+- **Calc** : `loi` acceptée dans Calculs avec Probabilités ; Probabilités › Tableau : grille
+  Valeur | Probabilité (12 lignes), « Calculer » → phrase + E, V, σ copiables (`runTableLaw`),
+  case marquée ; grille gardée (`rows`, Zod). `CalculatorGrid.svelte` sortie de StatistiquesApp.
+- Corpus : `refus-01` (`.foo`) propose maintenant `.loi` (suggestion la plus proche).
+- Écran vu (Playwright Chromium, 390 et 1440) : tableau, calcul, somme ≠ 1 ; Statistiques
+  inchangée ; aucune erreur de console.
+
+### K12b — revue (2026-12-06, `code-reviewer` Opus : prête, deux mineurs)
+
+- **Corrigé** : `.loi P …` (bloc lisait deux lignes P) → refus clair ; pourcentages acceptés
+  dans la colonne Probabilité de la grille (`25 %`), comme la commande.
+- **Vu sans dégât** : injection (commande, `valueOf`, grille), alignement des valeurs, tête sur
+  deux lignes (mémoire, annulation), refactor de la grille équivalent.
+- **Laissé** (à dire à David) : E = 5/3 copiable seulement en valeur approchée (comme K12a) ; une
+  case `\sqrt{2}` n'est pas marquée (la phrase du registre est dite) ; recopier la phrase
+  « X prend les valeurs … » ne redéfinit pas la loi.
+
+### K12c — phase 0 (2026-12-06, recos et comportements VALIDÉS par David : « je valide », deux fois)
+
+Deux recos validées : (1) `P(X ⩽ a)` pour une loi donnée par un tableau, calculé par le bloc
+```loi lui-même (fiches, Atelier, `pnpm math`, calc : un seul calcul) ; (2) la fraction copiable
+quand elle est courte (dénominateur de 6 chiffres au plus), lois binomiale, géométrique, tableau.
+
+**Comportements proposés**
+
+- _Nominal_ — bloc / registre : `.loi X 0 ; 1 ; 2 ; 3 : 0,1 ; 0,4 ; 0,3 ; 0,2` puis
+  `P(X ⩾ 2)` → `P(X ⩾ 2) = 1/2 = 0,5` (somme exacte des probabilités des valeurs voulues,
+  écrite comme E(X)). Formes : `P(X = a)`, `P(X ⩽ a)`, `P(X < a)`, `P(X ⩾ a)`, `P(X > a)`,
+  `P(a ⩽ X ⩽ b)` (et `<` des deux côtés). Dans une fiche : `probabilités: P(X ⩾ 2)` accepté
+  pour un bloc `X = … / P = …`.
+- _Nominal_ — calc, Probabilités › Tableau : une case « Question » sous la grille (modèles à
+  trous P(X = ▢), P(X ⩽ ▢), P(X ⩾ ▢), P(▢ ⩽ X ⩽ ▢)) ; « Calculer » donne aussi la réponse,
+  copiable. Calculs : `loi …` puis `P(X ⩾ 2)` répond de même.
+- _Nominal_ — copie : E = 5/3 → deux boutons, « exacte » (`\frac{5}{3}`) et « approchée »
+  (1,666667) ; une valeur décimale exacte (2,1) garde un seul bouton, comme aujourd'hui.
+- _Limite_ — `P(X = 5)` avec 5 hors des valeurs → `P(X = 5) = 0` ; événement qui prend tout →
+  `= 1`. Fraction au dénominateur de plus de 6 chiffres (B(10 ; 0,3), P(X = 10)) → seulement
+  « approchée ». σ irrationnel → seulement « approchée ».
+- _Erreur_ — `P(X > 2 | X > 0)` (conditionnelle) et `P(|X − 1| ⩽ 1)` pour un tableau → refus
+  qui dit les formes prises en charge ; case Question mal écrite → marquée, « Écris une
+  probabilité, comme P(X ⩽ 4). » (comme K12a).
+
+**Découpage** : une PR, K12c (bloc + registre + calc). Revue `code-reviewer` Opus (correction
+des réponses). Écran : Playwright Chromium + Claude dans Chrome.

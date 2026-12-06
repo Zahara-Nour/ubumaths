@@ -8,6 +8,10 @@
 	P(X = 5), P(X ⩾ 3), P(2 ⩽ X ⩽ 5) ; la case « Seuil » prend 0,95 → le plus
 	petit k tel que P(X ⩽ k) ⩾ 0,95.
 
+	« Tableau » (K12b) : la grille Valeur | Probabilité (`CalculatorGrid`, celle
+	de Statistiques) ; ↵ pose la ligne `.distribution …` au registre (`runTableLaw`)
+	et montre E, V, σ, exactes quand elles le sont, copiables dans une question.
+
 	Une case touchée s'écrit dans la saisie de la calculatrice (son `NaturalField`
 	et son clavier) ; ↵ la valide. Rien n'est calculé ici : `runLaw` pose la
 	ligne `.binomial …` au registre et écrit ses valeurs à 7 chiffres
@@ -21,6 +25,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import CalculatorGrid from './CalculatorGrid.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
 	import { calculatorMarkup } from '#lib/calculator/markup.ts';
 	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
@@ -30,12 +35,21 @@
 		LAW_KINDS,
 		LAW_LABELS,
 		MAX_PROBABILITES_FIELD_LENGTH,
+		MAX_TABLE_ROWS,
 		runLaw,
+		runTableLaw,
 		type LawKind,
 		type LawLine,
 		type ProbabilitesField,
-		type ProbabilitesSettings
+		type ProbabilitesSettings,
+		type TableLawOutcome
 	} from '#lib/calculator/probabilites.ts';
+	import {
+		emptyRows,
+		type GridPosition,
+		type StatColumn,
+		type StatRow
+	} from '#lib/calculator/statistiques.ts';
 	import { CALCULATOR_SHORTCUTS, type KeyAction } from '#lib/calculator/keyboard.ts';
 	import { acceptedCommands, type AppId, type Preset } from '#lib/calculator/presets.ts';
 	import type { CopyChoice } from '#lib/calculator/question.ts';
@@ -80,6 +94,10 @@
 		decimal: 'décimale'
 	};
 	const TOO_LONG_NOTICE = 'Cette case est trop longue : elle n’est pas gardée.';
+	const TABLE_COLUMNS: Readonly<Record<StatColumn, string>> = {
+		value: 'Valeur',
+		count: 'Probabilité'
+	};
 
 	// Variables
 	/** La case qui s'écrit dans la saisie ; `null` : aucune */
@@ -88,11 +106,25 @@
 	let notice = $state<string | null>(null);
 	let field = $state<NaturalField>();
 	let touch = $state(false);
+	/** La loi de la grille, après ↵ ; `null` : rien de calculé depuis la dernière case */
+	let tableOutcome = $state<TableLawOutcome | null>(null);
+	let tableAt = $state<GridPosition>({ row: 0, column: 'value' });
 
+	const table = $derived(settings.law === 'tableau');
 	const fields = $derived<readonly ProbabilitesField[]>(
 		settings.law === 'binomiale'
 			? ['n', 'p', 'question', 'threshold']
-			: ['p', 'question', 'threshold']
+			: settings.law === 'geometrique'
+				? ['p', 'question', 'threshold']
+				: []
+	);
+	const tableRows = $derived(settings.rows ?? emptyRows());
+	const tableLaw = $derived(tableOutcome?.kind === 'law' ? tableOutcome : null);
+	const tableRefusal = $derived(tableOutcome?.kind === 'refusal' ? tableOutcome : null);
+	const tableMarked = $derived<GridPosition | null>(
+		tableRefusal?.row !== undefined && tableRefusal.column !== undefined
+			? { row: tableRefusal.row, column: tableRefusal.column }
+			: null
 	);
 	const outcome = $derived(runLaw(settings, { engine, memory, angleUnit }));
 	const law = $derived(outcome.kind === 'law' ? outcome : null);
@@ -103,8 +135,8 @@
 	// Fonctions
 	function chooseLaw(kind: LawKind) {
 		if (kind === settings.law) return;
-		// La case n n'est plus là en géométrique : sa saisie se ferme (revue de K12a)
-		if (editing === 'n') cancelEditing();
+		// La case n n'est plus là en géométrique (revue de K12a), ni aucune case en tableau
+		if (editing !== null && (kind === 'tableau' || editing === 'n')) cancelEditing();
 		onsettings({ ...settings, law: kind });
 	}
 
@@ -144,6 +176,19 @@
 			cancelEditing();
 		}
 		return true;
+	}
+
+	function setTableRows(rows: readonly StatRow[]) {
+		onsettings({ ...settings, rows });
+	}
+
+	/** ↵ dans la grille : la loi, ou la case qui ne va pas, marquée et choisie. */
+	function computeTable() {
+		const next = runTableLaw(tableRows, { engine, memory, angleUnit });
+		tableOutcome = next;
+		if (next.kind === 'refusal' && next.row !== undefined && next.column !== undefined) {
+			tableAt = { row: next.row, column: next.column };
+		}
 	}
 
 	function press(action: KeyAction) {
@@ -218,107 +263,140 @@
 		{/each}
 	</div>
 
-	<!-- Les cases -->
-	<div
-		class="flex shrink-0 flex-wrap items-center gap-1.5"
-		role="group"
-		aria-label="Cases de la loi"
-	>
-		{#each fields as key (key)}
-			{@const marked = refusal?.field === key}
-			<Button
-				variant={editing === key ? 'secondary' : 'outline'}
-				size="sm"
-				class="h-8 gap-1.5 text-xs {marked ? 'border-destructive' : ''}"
-				aria-label="{FIELD_LABELS[key]} : {spoken(key)}, modifier"
-				aria-invalid={marked}
-				onclick={() => startEditing(key)}
-			>
-				<span class="text-muted-foreground">{FIELD_LABELS[key]}</span>
-				{#if settings[key] !== ''}{@render math(settings[key])}{/if}
-			</Button>
-		{/each}
-	</div>
-
-	<!-- La loi des cases, ou la case qui ne va pas -->
-	<div class="min-h-0 flex-1 space-y-2 overflow-y-auto" aria-live="polite">
-		{#if refusal !== null}
-			<p class="text-sm text-destructive">
-				{refusal.field === undefined ? '' : `${FIELD_LABELS[refusal.field]} : `}{refusal.message}
-			</p>
-		{:else if law === null}
-			<p class="text-sm text-muted-foreground">
-				{settings.law === 'binomiale'
-					? 'Touche n puis p pour définir la loi B(n ; p).'
-					: 'Touche p pour définir la loi G(p).'}
-			</p>
-		{:else}
-			<div class="space-y-1 rounded-lg border border-border p-2">
-				<p class="font-semibold">{law.sentence}</p>
+	{#if table}
+		<!-- La loi de la grille, après ↵ -->
+		{#if tableLaw !== null}
+			<div class="shrink-0 space-y-1 rounded-lg border border-border p-2" aria-live="polite">
+				<p class="font-semibold">{tableLaw.sentence}</p>
 				<ul class="space-y-0.5">
-					{#each law.moments as moment (moment)}
-						<li>{moment}</li>
+					{#each tableLaw.moments as moment (moment.text)}
+						{@render answerLine(moment, moment.text.slice(0, 4))}
 					{/each}
-					{#if law.answer !== null}
-						{@render answerLine(law.answer, 'la probabilité')}
-					{/if}
-					{#if law.threshold !== null}
-						{@render answerLine(law.threshold, 'k')}
-					{/if}
 				</ul>
 			</div>
-			<StatChart scene={law.chart} />
+		{:else if tableOutcome === null}
+			<p class="shrink-0 text-sm text-muted-foreground">
+				Écris chaque valeur et sa probabilité, puis touche Calculer.
+			</p>
 		{/if}
-	</div>
-
-	<!-- La saisie : la case choisie -->
-	{#if editing !== null}
-		{@const key = editing}
-		<div class="calculatrice-saisie shrink-0 space-y-1 border-t border-border pt-2">
-			<div class="flex items-center justify-between gap-2">
-				<span class="text-sm font-semibold">{FIELD_LABELS[key]} =</span>
-				<span class="flex gap-1">
-					{#if (key === 'question' || key === 'threshold') && settings[key] !== ''}
-						<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={() => clearField(key)}
-							>Vider la case</Button
-						>
-					{/if}
-					<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelEditing}
-						>Annuler</Button
-					>
-				</span>
-			</div>
-			{#if key === 'question'}
-				<div class="flex flex-wrap gap-1" role="group" aria-label="Modèles de question">
-					{#each QUESTION_TEMPLATES as template (template.label)}
-						<Button
-							variant="outline"
-							size="sm"
-							class="h-7 px-2 text-xs"
-							onpointerdown={(event: PointerEvent) => event.preventDefault()}
-							onclick={() => press({ kind: 'insert', latex: template.latex })}
-							>{template.label}</Button
-						>
-					{/each}
-				</div>
-			{/if}
-			{#if notice !== null}
-				<p class="text-sm text-destructive">{notice}</p>
-			{/if}
-			{#key key}
-				<NaturalField
-					bind:this={field}
-					{words}
-					history={() => []}
-					bind:latex
-					onsubmit={handleSubmit}
-					label="{FIELD_LABELS[key]} ="
-					focusOnMount
-					mathliveKeyboard={false}
-					extraShortcuts={CALCULATOR_SHORTCUTS}
-				/>
-			{/key}
+		<CalculatorGrid
+			{preset}
+			{commands}
+			rows={tableRows}
+			onrows={setTableRows}
+			columns={TABLE_COLUMNS}
+			label="Loi de X"
+			maxRows={MAX_TABLE_ROWS}
+			submitLabel="Calculer"
+			onsubmit={computeTable}
+			onedit={() => (tableOutcome = null)}
+			bind:at={tableAt}
+			marked={tableMarked}
+			message={tableRefusal?.message ?? null}
+		/>
+	{:else}
+		<!-- Les cases -->
+		<div
+			class="flex shrink-0 flex-wrap items-center gap-1.5"
+			role="group"
+			aria-label="Cases de la loi"
+		>
+			{#each fields as key (key)}
+				{@const marked = refusal?.field === key}
+				<Button
+					variant={editing === key ? 'secondary' : 'outline'}
+					size="sm"
+					class="h-8 gap-1.5 text-xs {marked ? 'border-destructive' : ''}"
+					aria-label="{FIELD_LABELS[key]} : {spoken(key)}, modifier"
+					aria-invalid={marked}
+					onclick={() => startEditing(key)}
+				>
+					<span class="text-muted-foreground">{FIELD_LABELS[key]}</span>
+					{#if settings[key] !== ''}{@render math(settings[key])}{/if}
+				</Button>
+			{/each}
 		</div>
-		<CalculatorKeyboard {preset} {commands} mode={touch ? 'full' : 'block'} onpress={press} />
+
+		<!-- La loi des cases, ou la case qui ne va pas -->
+		<div class="min-h-0 flex-1 space-y-2 overflow-y-auto" aria-live="polite">
+			{#if refusal !== null}
+				<p class="text-sm text-destructive">
+					{refusal.field === undefined ? '' : `${FIELD_LABELS[refusal.field]} : `}{refusal.message}
+				</p>
+			{:else if law === null}
+				<p class="text-sm text-muted-foreground">
+					{settings.law === 'binomiale'
+						? 'Touche n puis p pour définir la loi B(n ; p).'
+						: 'Touche p pour définir la loi G(p).'}
+				</p>
+			{:else}
+				<div class="space-y-1 rounded-lg border border-border p-2">
+					<p class="font-semibold">{law.sentence}</p>
+					<ul class="space-y-0.5">
+						{#each law.moments as moment (moment)}
+							<li>{moment}</li>
+						{/each}
+						{#if law.answer !== null}
+							{@render answerLine(law.answer, 'la probabilité')}
+						{/if}
+						{#if law.threshold !== null}
+							{@render answerLine(law.threshold, 'k')}
+						{/if}
+					</ul>
+				</div>
+				<StatChart scene={law.chart} />
+			{/if}
+		</div>
+
+		<!-- La saisie : la case choisie -->
+		{#if editing !== null}
+			{@const key = editing}
+			<div class="calculatrice-saisie shrink-0 space-y-1 border-t border-border pt-2">
+				<div class="flex items-center justify-between gap-2">
+					<span class="text-sm font-semibold">{FIELD_LABELS[key]} =</span>
+					<span class="flex gap-1">
+						{#if (key === 'question' || key === 'threshold') && settings[key] !== ''}
+							<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={() => clearField(key)}
+								>Vider la case</Button
+							>
+						{/if}
+						<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelEditing}
+							>Annuler</Button
+						>
+					</span>
+				</div>
+				{#if key === 'question'}
+					<div class="flex flex-wrap gap-1" role="group" aria-label="Modèles de question">
+						{#each QUESTION_TEMPLATES as template (template.label)}
+							<Button
+								variant="outline"
+								size="sm"
+								class="h-7 px-2 text-xs"
+								onpointerdown={(event: PointerEvent) => event.preventDefault()}
+								onclick={() => press({ kind: 'insert', latex: template.latex })}
+								>{template.label}</Button
+							>
+						{/each}
+					</div>
+				{/if}
+				{#if notice !== null}
+					<p class="text-sm text-destructive">{notice}</p>
+				{/if}
+				{#key key}
+					<NaturalField
+						bind:this={field}
+						{words}
+						history={() => []}
+						bind:latex
+						onsubmit={handleSubmit}
+						label="{FIELD_LABELS[key]} ="
+						focusOnMount
+						mathliveKeyboard={false}
+						extraShortcuts={CALCULATOR_SHORTCUTS}
+					/>
+				{/key}
+			</div>
+			<CalculatorKeyboard {preset} {commands} mode={touch ? 'full' : 'block'} onpress={press} />
+		{/if}
 	{/if}
 </div>

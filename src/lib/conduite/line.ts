@@ -100,6 +100,7 @@ import { crossCommand } from '#lib/atelier/cross.ts';
 import { compareCommand } from '#lib/atelier/compare.ts';
 import {
 	LAW_COMMAND_NAMES,
+	lawHeadSentence,
 	lawMomentOf,
 	lawQueriesOf,
 	typedLawRefusal,
@@ -1008,6 +1009,8 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	exponential: lawLine('exponential'),
 	// Loi normale (2026-10-09) : `gaussian`, `normal` est la forme normale du moteur
 	gaussian: lawLine('gaussian'),
+	// Loi donnée par un tableau (K12b du chantier calculatrice) : même chemin
+	distribution: lawLine('distribution'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;
 	// sans grille (`pnpm math`), le tableau du registre, en texte (Q-C8c, PR D2)
 	tabulate: (atelier, argument, _seed, session) =>
@@ -3014,7 +3017,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		if (law !== undefined) {
 			return {
 				kind: 'refus',
-				message: `${name} est déjà une variable aléatoire (${law.replace(' ~ ', ' suit ')}) : choisis une autre lettre`
+				message: `${name} est déjà une variable aléatoire (${lawHeadSentence(law)}) : choisis une autre lettre`
 			};
 		}
 		const existingObject = session.atelier.get(name);

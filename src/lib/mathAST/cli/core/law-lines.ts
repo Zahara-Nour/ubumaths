@@ -13,23 +13,32 @@
 // Types
 // =============================================================================
 
-export type LawCommandName = 'binomial' | 'geometric' | 'uniform' | 'exponential' | 'gaussian';
+export type LawCommandName =
+	'binomial' | 'geometric' | 'uniform' | 'exponential' | 'gaussian' | 'distribution';
 
 // =============================================================================
 // Constantes
 // =============================================================================
 
-/** Les cinq commandes de lois (`gaussian` : `normal` est la forme normale du moteur) */
+/**
+ * Les six commandes de lois (`gaussian` : `normal` est la forme normale du moteur ;
+ * `distribution` : la loi donnée par un tableau, K12b du chantier calculatrice)
+ */
 export const LAW_COMMAND_NAMES: ReadonlySet<string> = new Set<LawCommandName>([
 	'binomial',
 	'geometric',
 	'uniform',
 	'exponential',
-	'gaussian'
+	'gaussian',
+	'distribution'
 ]);
 
 /** Une ligne qui commence par une commande de loi */
-const LAW_COMMAND_LINE = /^\s*\.(binomial|geometric|uniform|exponential|gaussian)(?=\s|$)/i;
+const LAW_COMMAND_LINE =
+	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution)(?=\s|$)/i;
+
+/** La tête retenue d'une loi donnée par un tableau : `X = 1 ; 2 ; 3`, puis `P = …` (K12b) */
+const TABLE_HEAD = /^([A-Z]) = (.*)\nP = (.*)$/;
 
 /** Un comparateur d'événement : `⩽ ⩾ ≤ ≥ < > =`, `<=`, `>=`, `\leqslant`, `\leq`… */
 const EVENT_COMPARATOR = String.raw`(?:<=|>=|[⩽⩾≤≥<>=]|\\(?:leqslant|geqslant|leq|geq|le|ge|lt|gt))`;
@@ -131,4 +140,20 @@ export function typedLawRefusal(input: string): string | null {
 		return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters[0]} σ, avec σ l’écart type (ici σ² = ${parameters[1]})`;
 	}
 	return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters.join(' ')}`;
+}
+
+/**
+ * La tête retenue d'une loi, dite en français (K12b) : `X ~ B(10 ; 0,3)` →
+ * « X suit B(10 ; 0,3) » ; la tête d'un tableau (deux lignes du bloc) →
+ * « X prend les valeurs 1 ; 2 ; 3 avec les probabilités 0,2 ; 0,5 ; 0,3 ».
+ */
+export function lawHeadSentence(head: string): string {
+	const table = TABLE_HEAD.exec(head);
+	if (table === null) return head.replace(' ~ ', ' suit ');
+	return `${table[1]} prend les valeurs ${table[2]} avec les probabilités ${table[3]}`;
+}
+
+/** La tête retenue est-elle celle d'une loi donnée par un tableau ? */
+export function isTableHead(head: string): boolean {
+	return TABLE_HEAD.test(head);
 }
