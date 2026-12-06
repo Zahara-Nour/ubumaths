@@ -70,3 +70,25 @@ describe('repli numérique : f continue (ou prolongeable) sur [a ; b] → valeur
 		expect(result.approximate).toBeCloseTo(expected, 6);
 	});
 });
+
+// =============================================================================
+// Refus sans « diverge » : saut ou f infinie sans pôle (V205, V206, V210)
+// =============================================================================
+
+describe('repli numérique : intégrale possible mais non calculée → jamais « diverge »', () => {
+	it.each([
+		// V205 : partie entière, un saut en 1 (l'intégrale vaut 2)
+		['\\lfloor x \\rfloor', '0', '2.5', "la fonction n'est pas continue en x ≈ 1"],
+		// V206 : 1/√x en 0, intégrable (≈ 1,49)
+		['\\frac{e^{-x^2}}{\\sqrt{x}}', '0', '1', "la fonction n'est pas définie en x = 0"],
+		// V210 : 1/√|x − 1,3| vaut ∞ exactement sur la grille (≈ 2,77)
+		['\\frac{1}{\\sqrt{|x-1.3|}}', '1', '2', "la fonction n'y est pas définie (x ≈ 1,3)"]
+	])('%s sur [%s ; %s] : « Je ne sais pas calculer »', (latex, lower, upper, reason) => {
+		const result = definite(latex, lower, upper);
+		expect(result.status).toBe('unsupported');
+		expect(result.value).toBeNull();
+		expect(result.error).toBe(
+			`Je ne sais pas calculer cette intégrale sur [${lower} ; ${upper}] : ${reason}`
+		);
+	});
+});

@@ -118,6 +118,28 @@ describe('facteur exponentiel en évidence', () => {
 		expect(primitive(input)).toBe(expected);
 	});
 
+	// V17 : eˣ·trig, le coefficient commun et eˣ mis en facteur une seule fois
+	it.each([
+		[
+			'\\exponentialE^{x}\\sin x',
+			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'\\exponentialE^{x}\\cos x',
+			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) + \\cos\\left( x \\right) \\right) \\exponentialE^x'
+		],
+		[
+			'\\exponentialE^{-x}\\sin x',
+			'-\\dfrac{1}{2} \\left( \\sin\\left( x \\right) + \\cos\\left( x \\right) \\right) \\exponentialE^{-x}'
+		],
+		[
+			'\\exponentialE^{2x}\\sin(3x)',
+			'\\dfrac{1}{13} \\left( 2 \\sin\\left( 3 x \\right) - 3 \\cos\\left( 3 x \\right) \\right) \\exponentialE^{2 x}'
+		]
+	])('V17 : ∫ %s = %s', (input, expected) => {
+		expect(primitive(input)).toBe(expected);
+	});
+
 	it.each([
 		// coefficients non entiers : forme développée gardée
 		[
