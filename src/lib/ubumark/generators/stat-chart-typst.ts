@@ -284,6 +284,14 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 		}
 	}
 
+	// Une loi approchée par une loi à densité (L1d) : la courbe par-dessus les bâtons
+	if (scene.overlay !== undefined) {
+		const paint = TYPST_COLORS[scene.overlay.color];
+		const path = scene.overlay.points.map((p) => `(${X(p.x)}, ${Y(p.y)})`).join(', ');
+		lines.push('  // courbe de la loi qui approche');
+		lines.push(`  line(${path}, stroke: (paint: ${paint}, thickness: 1.1pt, join: "round"))`);
+	}
+
 	// Une étiquette par catégorie, au centre de sa bande (une ou deux barres)
 	for (const label of scene.labels) {
 		const center = X(label.center);
@@ -309,10 +317,13 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 		);
 	}
 
+	const overlay = scene.overlay;
 	const legend =
-		scene.legend === null || second === null
-			? ''
-			: `\n// légende des séries\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 8pt, height: 8pt, fill: hachures, stroke: 0.6pt + ${second}) #h(3pt) #${typstString(scene.legend[1])}])`;
+		overlay !== undefined
+			? `\n// légende des deux lois\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(overlay.legend[0])} #h(10pt) #box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: 1.1pt + ${TYPST_COLORS[overlay.color]}))) #h(3pt) #${typstString(overlay.legend[1])}])`
+			: scene.legend === null || second === null
+				? ''
+				: `\n// légende des séries\n#align(center, text(size: 7.5pt)[#box(width: 8pt, height: 8pt, fill: ${color}) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 8pt, height: 8pt, fill: hachures, stroke: 0.6pt + ${second}) #h(3pt) #${typstString(scene.legend[1])}])`;
 	const table =
 		scene.indicatorTable === null
 			? ''
@@ -591,6 +602,14 @@ function densityTypst(
 	lines.push(
 		`  line(${path(scene.points)}, stroke: (paint: ${color}, thickness: 1.1pt, join: "round"))`
 	);
+	// Une loi approchée par une autre (L1d) : la seconde courbe en pointillés
+	const second = scene.second;
+	if (second !== undefined) {
+		lines.push('  // courbe de la loi qui approche');
+		lines.push(
+			`  line(${path(second.points)}, stroke: (paint: ${TYPST_COLORS[second.color]}, thickness: 1.1pt, dash: "dashed", join: "round"))`
+		);
+	}
 	if (scene.quantile !== undefined) {
 		// Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur
 		const { probability, marks } = scene.quantile;
@@ -613,7 +632,11 @@ function densityTypst(
 		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)
 	);
 	const hatch = `#let hachures = tiling(size: (4pt, 4pt))[#place(line(start: (0pt, 4pt), end: (4pt, 0pt), stroke: 0.8pt + ${color}))]\n`;
-	return `${CETZ_IMPORT}\n${hatch}\n${keptWithTitle(titleBlock(title), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}`;
+	const legend =
+		scene.legend === undefined || second === undefined
+			? ''
+			: `\n// légende des deux lois\n#align(center, text(size: 7.5pt)[#box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: 1.1pt + ${color}))) #h(3pt) #${typstString(scene.legend[0])} #h(10pt) #box(width: 14pt, height: 6pt, align(horizon, line(length: 14pt, stroke: (paint: ${TYPST_COLORS[second.color]}, thickness: 1.1pt, dash: "dashed")))) #h(3pt) #${typstString(scene.legend[1])}])`;
+	return `${CETZ_IMPORT}\n${hatch}\n${keptWithTitle(titleBlock(title), `#align(center, cetz.canvas({\n${lines.join('\n')}\n}))`)}${legend}`;
 }
 
 /**

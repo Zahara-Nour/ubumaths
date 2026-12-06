@@ -2140,19 +2140,25 @@ export class WebReplEngine {
 	private executeLawLine(line: string): ReplExecutionResult | null {
 		const name = lawCommandOf(line);
 		if (name !== null) {
-			const outcome = lawCommand(name, line.replace(/^\s*\.[a-z]+/i, ''), (written) => {
-				// La ligne de loi garde la virgule décimale (`1-0,7`, `2,5a`) : la lire
-				// avant de calculer, comme une série (revue de C8b)
-				const typed = readTypedPart(written, written);
-				if (!typed.ok) return { refusal: typed.message };
-				// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
-				const value = this.seriesItemValue(typed.text, true);
-				if (!value.valued) return null;
-				// `sqrt(2)`, `ln(2)/5`, π : le bloc l'écrirait comme exacte (`E(X) = 7,07…`)
-				if (value.exact === false)
-					return { refusal: approximateParameterRefusal(written, value.text) };
-				return value.text.replace('.', ',');
-			});
+			const outcome = lawCommand(
+				name,
+				line.replace(/^\s*\.[a-z]+/i, ''),
+				(written) => {
+					// La ligne de loi garde la virgule décimale (`1-0,7`, `2,5a`) : la lire
+					// avant de calculer, comme une série (revue de C8b)
+					const typed = readTypedPart(written, written);
+					if (!typed.ok) return { refusal: typed.message };
+					// `n`, `2a`, `1/a` : ce qui a une valeur compte (Q-C8-1), écrit comme une saisie
+					const value = this.seriesItemValue(typed.text, true);
+					if (!value.valued) return null;
+					// `sqrt(2)`, `ln(2)/5`, π : le bloc l'écrirait comme exacte (`E(X) = 7,07…`)
+					if (value.exact === false)
+						return { refusal: approximateParameterRefusal(written, value.text) };
+					return value.text.replace('.', ',');
+				},
+				// `.approcher X par N` (L1d) relit les lois retenues de l'appelant
+				(variable) => this.context.lawOf?.(variable)
+			);
 			if (!outcome.ok) {
 				return {
 					success: false,

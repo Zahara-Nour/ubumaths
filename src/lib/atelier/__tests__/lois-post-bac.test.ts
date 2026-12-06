@@ -204,3 +204,76 @@ describe('grandeurs rangées des quantiles (L1c)', () => {
 		).toBe(14);
 	});
 });
+
+describe('approximations : .approcher X par N | P | Y (L1d)', () => {
+	it('par N : la phrase, la ligne d’approximation, les deux lois dessinées', () => {
+		const { text, chart } = atelier('.binomiale X 100 0,3', '.approcher X par N');
+		expect(text).toBe('X suit B(100 ; 0,3), approchée par N(30 ; 21)');
+		expect(chart?.indicators).toEqual([
+			'E(X) = 30',
+			'V(X) = 21',
+			'σ(X) ≈ 4,58',
+			'Approximation : N(30 ; 21), même espérance et même variance que X'
+		]);
+		expect(chart?.chart?.overlay?.legend).toEqual(['B(100 ; 0,3)', 'N(30 ; 21)']);
+	});
+
+	it('P(X ⩽ 25) tapé seul : exacte, puis sans et avec la correction de continuité', () => {
+		expect(atelier('.binomiale X 100 0,3', '.approcher X par N', 'P(X ⩽ 25)').text).toBe(
+			[
+				'P(X ⩽ 25) ≈ 0,163',
+				'avec N(30 ; 21) : ≈ 0,138, écart ≈ 0,026',
+				'avec N(30 ; 21) et la correction de continuité : P(X ⩽ 25,5) ≈ 0,163, écart ≈ 7,5 × 10⁻⁵'
+			].join('\n')
+		);
+		// Les grandeurs de la loi ne changent pas
+		expect(atelier('.binomiale X 100 0,3', '.approcher X par N', 'E(X)').text).toBe('E(X) = 30');
+	});
+
+	it('par P, et par une loi de l’élève', () => {
+		expect(atelier('.binomiale X 100 0,3', '.approcher X par P').text).toBe(
+			'X suit B(100 ; 0,3), approchée par P(30)'
+		);
+		expect(
+			atelier('.student T 10', '.normale Z 0 1', '.approcher T par Z', 'P(T ⩽ 2,228)').text
+		).toBe('P(T ⩽ 2,228) ≈ 0,975\navec Z ~ N(0 ; 1) : ≈ 0,987, écart ≈ 0,012');
+	});
+
+	it('une seconde approximation remplace la première ; retaper la loi la retire', () => {
+		expect(
+			atelier('.binomiale X 100 0,3', '.approcher X par N', '.approcher X par P', 'P(X ⩽ 25)').text
+		).toBe('P(X ⩽ 25) ≈ 0,163\navec P(30) : ≈ 0,208, écart ≈ 0,045');
+		expect(
+			atelier('.binomiale X 100 0,3', '.approcher X par N', '.binomiale X 100 0,3', 'P(X ⩽ 25)')
+				.text
+		).toBe('P(X ⩽ 25) ≈ 0,163');
+	});
+
+	it('refus en français', () => {
+		expect(atelier('.approcher X par N').text).toBe(
+			'REFUS: X n’a pas de loi : écris d’abord sa loi, par exemple .binomiale X 100 0,3'
+		);
+		expect(atelier('.binomiale X 100 0,3', '.approcher X par Q').text).toBe(
+			'REFUS: Q n’a pas de loi : approche X par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
+		);
+		expect(atelier('.normale Y 0 1', '.approcher Y par N').text).toBe(
+			'REFUS: Y suit déjà une loi normale'
+		);
+		expect(atelier('.binomiale X 100 0,3', '.geometrique G 0,2', '.approcher X par G').text).toBe(
+			'REFUS: G suit G(0,2) : approche par une loi normale, de Poisson, de Student ou du khi-deux'
+		);
+		expect(atelier('.binomiale X 100 0,3', '.approcher X N').text).toBe(
+			'REFUS: Écris la commande ainsi : .approcher X par N'
+		);
+	});
+
+	it('dans pnpm math, et au catalogue', () => {
+		expect(terminal('.binomiale X 100 0,3', '.approcher X par P')).toBe(
+			'X suit B(100 ; 0,3), approchée par P(30)\nE(X) = 30\nV(X) = 21\nσ(X) ≈ 4,58\nApproximation : P(30), même espérance que X'
+		);
+		const names = commandCatalog(new WebReplEngine())
+			.filter((command) => command.section === 'probabilites')
+			.map((command) => command.french);
+		expect(names).toContain('approcher');
+	});
+});

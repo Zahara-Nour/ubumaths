@@ -47,7 +47,7 @@ export interface AtelierCommand {
 	 * Les listes que cite l'exemple (`.simuler L M 100`) : il se joue dans un
 	 * atelier qui les contient, sur le chemin réel de l'élève (Q79). Un décor
 	 * VIDE (`.binomiale`) déclare une commande qui montre un tableau ou un
-	 * graphique sans citer de liste.
+	 * graphique sans citer de liste. `law:X` : la loi retenue de X (`.approcher`).
 	 */
 	readonly exampleSetup?: Readonly<Record<string, string>>;
 	/** La rubrique de `.aide` ; absente = commande de développeur. */
@@ -261,6 +261,19 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			description: 'Loi du khi-deux χ²(ν) : courbe, E, V, σ, probabilités',
 			example: '.khideux K 4 P(K > 9,488)',
 			exampleSetup: {}
+		}
+	],
+	[
+		// `.approcher X par N` (chantier lois-post-bac, L1d) : deux lois superposées
+		'approximate',
+		{
+			french: 'approcher',
+			section: 'probabilites',
+			description:
+				'Approcher une loi par une loi normale (N), de Poisson (P) ou une autre loi : valeurs approchées et écarts',
+			example: '.approcher X par N',
+			// La loi de X d'abord : le décor la retient
+			exampleSetup: { 'law:X': 'X ~ B(100 ; 0,3)' }
 		}
 	],
 	[
@@ -506,7 +519,10 @@ export function stageExampleSetup(
 	for (const [key, definition] of Object.entries(setup ?? {})) {
 		const call = /^([A-Za-z])\(x\)$/.exec(key);
 		const kinded = /^(point|value):(.+)$/.exec(key);
-		if (call !== null) atelier.create({ kind: 'function', name: call[1], definition });
+		// `law:X` : la loi retenue de X (`.approcher X par N`, L1d), sans carte
+		const law = /^law:([A-Z])$/.exec(key);
+		if (law !== null) atelier.rememberLaw(law[1], definition);
+		else if (call !== null) atelier.create({ kind: 'function', name: call[1], definition });
 		else if (kinded !== null) {
 			const kind = kinded[1] === 'point' ? 'point' : 'value';
 			atelier.create({ kind, name: kinded[2], definition }, 'text');
@@ -564,7 +580,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'distribution',
 	'poisson',
 	'student',
-	'chisquared'
+	'chisquared',
+	'approximate'
 ]);
 
 /**

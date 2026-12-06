@@ -24,10 +24,12 @@ import {
 	type IndicatorValue,
 	type StatChartScene
 } from '../../../ubumark/utils/stat-chart-scene';
+import { approximationName } from '../../../ubumark/utils/law-approximation';
 import type { AnswerQuantity } from '../web/types';
 import {
 	isEventProbability,
 	isTableHead,
+	lawHeadSentence,
 	lawMomentOf,
 	lawQueriesOf,
 	type LawCommandName
@@ -56,6 +58,9 @@ export type LawCommandResult =
  * approchée : la loi l'écrirait comme exacte — revue de C8b).
  */
 export type ParameterValue = (written: string) => string | null | { readonly refusal: string };
+
+/** La tête retenue d'une variable aléatoire (`.approcher X par Z`, L1d), si elle en a une */
+export type LawOf = (variable: string) => string | undefined;
 
 /** Le refus d'un paramètre, remonté jusqu'à la porte des commandes (`lawCommand`) */
 class ParameterRefused extends Error {}
@@ -94,6 +99,16 @@ const DISTRIBUTION_EXAMPLE = '.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3';
 const POISSON_EXAMPLE = '.poisson X 3';
 const STUDENT_EXAMPLE = '.student T 10';
 const CHI_SQUARED_EXAMPLE = '.khideux K 4';
+const APPROXIMATE_EXAMPLE = '.approcher X par N';
+
+/** `X par N`, `T par Z` (L1d) */
+const APPROXIMATE = /^([A-Z])\s+par\s+(\S+)$/;
+
+/** La loi d'une variable de l'élève qui peut en approcher une autre : `Z ~ N(0 ; 1)` */
+const APPROXIMATING_HEAD = /^[A-Z] ~ (?:N|P|T|χ²)\(/;
+
+/** La ligne `approximation:` d'une tête retenue (L1d) */
+const APPROXIMATION_LINE = /^approximation:/;
 
 /** Un nombre écrit (`10`, `0,3`, `1/3`, `30%`, `-1`) : rien à calculer */
 const WRITTEN_PARAMETER = /^[-−+]?\d+(?:[.,]\d+)?(?:\/\d+)?%?$/;
@@ -556,12 +571,78 @@ function distributionCommand(argument: string, valueOf: ParameterValue): LawComm
 	};
 }
 
+/**
+ * `.approcher X par N | P | Z` (L1d ; phase 0, § 4) : la loi RETENUE de X, et la
+ * ligne `approximation:` du bloc — N : la loi normale de même espérance et même
+ * variance, P : la loi de Poisson de même espérance, Z : la loi d'une variable
+ * de l'élève. La tête rendue garde la ligne : `P(X ⩽ 25)` tapé seul répond
+ * avec les valeurs approchées. Une nouvelle approximation remplace l'ancienne ;
+ * retaper la loi de X la retire.
+ */
+function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
+	const written = normalizeLawArgument(argument);
+	if (written === null) return { ok: false, message: SINGLE_LINE };
+	const match = APPROXIMATE.exec(written);
+	if (!match) return lawUsageError(written, APPROXIMATE_EXAMPLE);
+	const [, variable, target] = match;
+	const head = lawOf(variable);
+	if (head === undefined) {
+		return {
+			ok: false,
+			message: `${variable} n’a pas de loi : écris d’abord sa loi, par exemple .binomiale ${variable} 100 0,3`
+		};
+	}
+	let option: string;
+	if (target === 'N' || target === 'P') option = target;
+	else if (/^[A-Z]$/.test(target)) {
+		const other = lawOf(target)?.split('\n')[0];
+		if (other === undefined) {
+			return {
+				ok: false,
+				message: `${target} n’a pas de loi : approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+			};
+		}
+		if (!APPROXIMATING_HEAD.test(other)) {
+			return {
+				ok: false,
+				message: `${lawHeadSentence(other)} : approche par une loi normale, de Poisson, de Student ou du khi-deux`
+			};
+		}
+		option = other;
+	} else return lawUsageError(written, APPROXIMATE_EXAMPLE);
+	// La loi de X sans son approximation précédente, puis la nouvelle
+	const law = head.split('\n').filter((line) => !APPROXIMATION_LINE.test(line));
+	const kept = [...law, `approximation: ${option}`];
+	// Les lois à densité de la manche 13 montrent leur fonction de répartition, comme leur commande
+	const cdf = /^[A-Z] ~ (?:U\(\[|E\()/.test(law[0]) ? ['répartition: oui'] : [];
+	const node = parseStatChartContent(
+		'loi',
+		[...kept, INDICATORS, ...cdf, 'diagramme: oui'].join('\n')
+	);
+	const approximation = node.spec?.law?.approximation;
+	if (node.spec === null || approximation === undefined) {
+		const message = node.errors[0]?.message ?? `Écris la commande ainsi : ${APPROXIMATE_EXAMPLE}`;
+		return { ok: false, message: message.replace(/^Ligne \d+ : (?:approximation : )?/, '') };
+	}
+	const chart = buildStatChartScene(node.spec, { locale: 'fr' });
+	return {
+		ok: true,
+		text: `${lawHeadSentence(law.join('\n'))}, approchée par ${approximationName(approximation, 'fr')}`,
+		chart,
+		variable,
+		head: kept.join('\n')
+	};
+}
+
 // =============================================================================
 // La porte des commandes de lois
 // =============================================================================
 
 const COMMANDS: Readonly<
-	Record<LawCommandName, (argument: string, valueOf: ParameterValue) => LawCommandResult>
+	Record<
+		LawCommandName,
+		(argument: string, valueOf: ParameterValue, lawOf: LawOf) => LawCommandResult
+	>
 > = {
 	binomial: binomialCommand,
 	geometric: geometricCommand,
@@ -573,22 +654,25 @@ const COMMANDS: Readonly<
 	student: (argument, valueOf) =>
 		degreesCommand(argument, valueOf, (nu) => `T(${nu})`, STUDENT_EXAMPLE),
 	chisquared: (argument, valueOf) =>
-		degreesCommand(argument, valueOf, (nu) => `χ²(${nu})`, CHI_SQUARED_EXAMPLE)
+		degreesCommand(argument, valueOf, (nu) => `χ²(${nu})`, CHI_SQUARED_EXAMPLE),
+	approximate: (argument, _valueOf, lawOf) => approximateCommand(argument, lawOf)
 };
 
 /**
  * Une commande de loi : la phrase, la scène du bloc, la ligne de tête à retenir
  * — ou le refus. `valueOf` : la valeur d'un paramètre qui n'est pas un nombre
  * écrit (`.binomial X n p`, Q-C8-1) ; sans valeur, le paramètre reste tel quel
- * et le bloc dit lui-même ce qu'il attend.
+ * et le bloc dit lui-même ce qu'il attend. `lawOf` : les lois retenues de
+ * l'appelant (`.approcher X par N`, L1d).
  */
 export function lawCommand(
 	name: LawCommandName,
 	argument: string,
-	valueOf: ParameterValue = () => null
+	valueOf: ParameterValue = () => null,
+	lawOf: LawOf = () => undefined
 ): LawCommandResult {
 	try {
-		return COMMANDS[name](argument, valueOf);
+		return COMMANDS[name](argument, valueOf, lawOf);
 	} catch (refused) {
 		if (refused instanceof ParameterRefused) return { ok: false, message: refused.message };
 		throw refused;
@@ -699,9 +783,22 @@ export function lawEvent(
 			values: lines.map((_, i) => values?.[last - lines.length + 1 + i] ?? null)
 		};
 	}
+	// Une loi approchée (L1d) : la probabilité, puis ses lignes approchées
+	const first = scene.indicators.findLastIndex((shown) => shown.startsWith('P('));
+	if (APPROXIMATED.test(head) && first !== -1 && first < last) {
+		const lines = scene.indicators.slice(first);
+		return {
+			ok: true,
+			text: lines.join('\n'),
+			values: lines.map((_, i) => values?.[first + i] ?? null)
+		};
+	}
 	const value = values?.[last];
 	return { ok: true, text: line, ...(value !== undefined && { value }) };
 }
+
+/** La tête retenue d'une loi approchée (L1d) */
+const APPROXIMATED = /\napproximation:/;
 
 /** Les lignes d'un quantile : deux pour `P(? ⩽ X ⩽ ?) = 0,95` (la règle sous la réponse), sinon une */
 function quantileLineCount(event: string): number {

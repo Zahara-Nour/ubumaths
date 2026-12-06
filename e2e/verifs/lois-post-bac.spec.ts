@@ -85,3 +85,51 @@ test('quantiles : l’aire, la flèche vers a, les bâtons jusqu’à k', async 
 	const alone = await calc(page, 'P(Y > ?) = 0,05');
 	expect(alone.text).toContain('P(Y > a) = 0,05 pour a ≈ 1,645');
 });
+
+/**
+ * Les approximations (PR L1d) : `.approcher X par N` dessine les bâtons de la
+ * loi autour de son espérance et la courbe par-dessus, avec la légende ; par P,
+ * deux séries de bâtons ; une loi à densité, deux courbes. `P(X ⩽ 25)` tapé
+ * seul répond sur trois lignes (exacte, sans et avec la correction de continuité).
+ */
+test('approximations : deux lois superposées, valeurs approchées', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, '.binomiale X 100 0,3');
+	const normal = await calc(page, '.approcher X par N');
+	expect(normal.refused).toBe(false);
+	await expect(normal.line.locator('.reponse')).toContainText(
+		'X suit B(100 ; 0,3), approchée par N(30 ; 21)'
+	);
+	const normalFigure = normal.line.locator('figure.stat-figure').first();
+	await expect(normalFigure.locator('svg polyline.stat-polygone')).toBeVisible();
+	await expect(normalFigure.locator('.stat-legende-series li')).toHaveText([
+		'B(100 ; 0,3)',
+		'N(30 ; 21)'
+	]);
+	await normalFigure.scrollIntoViewIfNeeded();
+	await normalFigure.screenshot({ path: info.outputPath('approximation-normale.png') });
+
+	const query = await calc(page, 'P(X ⩽ 25)');
+	expect(query.text).toContain('avec N(30 ; 21) : ≈ 0,138, écart ≈ 0,026');
+	expect(query.text).toContain('la correction de continuité : P(X ⩽ 25,5) ≈ 0,163');
+
+	await calc(page, '.binomiale B 20 0,1');
+	const poisson = await calc(page, '.approcher B par P');
+	const poissonFigure = poisson.line.locator('figure.stat-figure').first();
+	await expect(poissonFigure.locator('.stat-legende-series li')).toHaveText([
+		'B(20 ; 0,1)',
+		'P(2)'
+	]);
+	await poissonFigure.scrollIntoViewIfNeeded();
+	await poissonFigure.screenshot({ path: info.outputPath('approximation-poisson.png') });
+
+	await calc(page, '.student T 10');
+	const student = await calc(page, '.approcher T par N');
+	const studentFigure = student.line.locator('figure.stat-figure').first();
+	await expect(studentFigure.locator('polyline.stat-polygone-second')).toBeVisible();
+	await studentFigure.scrollIntoViewIfNeeded();
+	await studentFigure.screenshot({ path: info.outputPath('approximation-student.png') });
+});

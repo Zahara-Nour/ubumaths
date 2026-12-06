@@ -715,6 +715,17 @@
 						{/if}
 					{/each}
 
+					{#if bars.overlay}
+						<!-- Une loi approchée par une loi à densité (L1d) : la courbe par-dessus les bâtons -->
+						<polyline
+							class="stat-polygone"
+							points={bars.overlay.points
+								.map((p) => `${sx(p.x).toFixed(2)},${sy(p.y).toFixed(2)}`)
+								.join(' ')}
+							style:stroke={COLOR_VAR[bars.overlay.color]}
+						/>
+					{/if}
+
 					<!-- Noms des catégories -->
 					<g class="stat-categories" aria-hidden="true">
 						{#each bars.labels as label, i (i)}
@@ -791,6 +802,30 @@
 							{name}
 						</li>
 					{/each}
+				</ul>
+			{/if}
+			{#if bars.overlay}
+				<!-- Légende des deux lois (L1d) : les bâtons, puis la courbe -->
+				<ul class="stat-legende-series">
+					<li>
+						<svg width="12" height="12" aria-hidden="true">
+							<rect x="0.5" y="0.5" width="11" height="11" style:fill={COLOR_VAR[bars.color]} />
+						</svg>
+						{bars.overlay.legend[0]}
+					</li>
+					<li>
+						<svg width="18" height="8" aria-hidden="true">
+							<line
+								x1="0"
+								y1="4"
+								x2="18"
+								y2="4"
+								stroke-width="2"
+								style:stroke={COLOR_VAR[bars.overlay.color]}
+							/>
+						</svg>
+						{bars.overlay.legend[1]}
+					</li>
 				</ul>
 			{/if}
 			{#if bars.indicatorTable}
@@ -1024,6 +1059,16 @@
 							.join(' ')}
 						style:stroke={COLOR_VAR[density.color]}
 					/>
+					{#if density.second}
+						<!-- Une loi approchée par une autre (L1d) : la seconde courbe en pointillés -->
+						<polyline
+							class="stat-polygone stat-polygone-second"
+							points={density.second.points
+								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+								.join(' ')}
+							style:stroke={COLOR_VAR[density.second.color]}
+						/>
+					{/if}
 					{#if density.quantile}
 						<!-- Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur -->
 						{@const q = density.quantile}
@@ -1161,6 +1206,27 @@
 				<p class="stat-legende-aire">
 					<span class="stat-carreau" aria-hidden="true"></span>{histogram.carreau.legend}
 				</p>
+			{/if}
+			{#if density?.legend && density.second}
+				<!-- Légende des deux lois (L1d) : trait plein, puis pointillés -->
+				<ul class="stat-legende-series">
+					{#each density.legend as name, i (i)}
+						<li>
+							<svg width="18" height="8" aria-hidden="true">
+								<line
+									x1="0"
+									y1="4"
+									x2="18"
+									y2="4"
+									stroke-width="2"
+									stroke-dasharray={i === 0 ? undefined : '4 3'}
+									style:stroke={COLOR_VAR[i === 0 ? density.color : density.second.color]}
+								/>
+							</svg>
+							{name}
+						</li>
+					{/each}
+				</ul>
 			{/if}
 			{#if cumulative?.legend && cumulative.second}
 				<!-- Légende des deux polygones : trait plein, puis pointillés -->
