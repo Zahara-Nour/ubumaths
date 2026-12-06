@@ -40,7 +40,7 @@ function refusal(outcome: CalculsOutcome): string {
 describe('un système dans Calculs (K9b-N1, Q-K9b-1)', () => {
 	it('« et » entre les deux équations', () => {
 		const shown = answer(calculator()(solve('2x+y=5\\text{ et }x-y=1')));
-		expect(shown.exact).toMatch(/^S = \\left\\\{ \\left\(2 ?\\,;\\, ?1\\right\) \\right\\\}$/);
+		expect(shown.exact).toBe('S = \\left\\{ \\left( 2 \\,;\\, 1 \\right) \\right\\}');
 		// Des entiers : rien de plus
 		expect(shown.approx).toBeUndefined();
 	});
@@ -51,19 +51,19 @@ describe('un système dans Calculs (K9b-N1, Q-K9b-1)', () => {
 
 	it('« ; » entre les deux équations', () => {
 		const shown = answer(calculator()(solve('2x+y=5;x-y=1')));
-		expect(shown.exact).toMatch(/\\left\(2 ?\\,;\\, ?1\\right\)/);
+		expect(shown.exact).toContain('\\left( 2 \\,;\\, 1 \\right)');
 	});
 
 	it('la solution non décimale : l’approchée du couple dessous (K9b-N2)', () => {
 		const shown = answer(calculator()(solve('x+2y=1\\text{ et }2x-y=5')));
 		// x = 11/5, y = −3/5 : décimaux, « = »
 		expect(shown.relation).toBe('=');
-		expect(shown.approx).toBe('\\left\\{ \\left(2{,}2 \\,;\\, -0{,}6\\right) \\right\\}');
+		expect(shown.approx).toBe('\\left\\{ \\left( 2{,}2 \\,;\\, -0{,}6 \\right) \\right\\}');
 		const thirds = answer(calculator()(solve('x+y=2\\text{ et }x-2y=3')));
 		// x = 7/3, y = −1/3
 		expect(thirds.relation).toBe('≈');
 		expect(thirds.approx).toBe(
-			'\\left\\{ \\left(2{,}333333 \\,;\\, -0{,}3333333\\right) \\right\\}'
+			'\\left\\{ \\left( 2{,}333333 \\,;\\, -0{,}3333333 \\right) \\right\\}'
 		);
 	});
 
@@ -72,7 +72,7 @@ describe('un système dans Calculs (K9b-N1, Q-K9b-1)', () => {
 		line('a=5');
 		const shown = answer(line(solve('ax+y=1\\text{ et }x-y=2')));
 		// 5x + y = 1, x − y = 2 : x = 1/2, y = −3/2
-		expect(shown.exact).toMatch(/\\frac\{1\}\{2\}/);
+		expect(shown.exact).toContain('\\dfrac{1}{2}');
 	});
 });
 

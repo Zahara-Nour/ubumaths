@@ -128,6 +128,9 @@ const NOT_UNKNOWNS: ReadonlySet<string> = new Set(['e', 'pi', 'π', 'i']);
 /** Les solutions rangées par le registre (C10a) : `solution1`, `solution2`… */
 const SOLUTION_ID = /^solution\d+$/;
 
+/** La réponse d'un système : un couple dans l'ensemble (`S = {(2 ; 1)}`). */
+const COUPLE_ANSWER = 'S = \\left\\{ \\left(';
+
 /** Le séparateur des solutions d'une réponse `S = {…}`. */
 const SOLUTION_SEPARATOR = '\\,;\\,';
 
@@ -331,7 +334,8 @@ export function tooManySolutions(answer: string): string | null {
  * `\left\{ -0{,}4494897 \,;\, 4{,}449490 \right\}`, 7 chiffres significatifs,
  * `=` si toutes tombent juste. Rien pour des entiers (la réponse les dit déjà),
  * ni quand le registre a déjà écrit l'approchée (`S ≈ …`), ni sans grandeurs
- * (inéquation, famille périodique).
+ * (inéquation, famille périodique). Un système (K9b-N2) : le couple,
+ * `\left\{ \left( 2{,}2 \,;\, -0{,}6 \right) \right\}`, `solution1` puis `solution2`.
  */
 export function solutionsApprox(
 	answer: string,
@@ -346,6 +350,9 @@ export function solutionsApprox(
 	const shown = solutions.map((quantity) => shownQuantity(quantity));
 	const relation = shown.every((value) => value.relation === '=') ? '=' : '≈';
 	const list = shown.map((value) => value.latex).join(` ${SOLUTION_SEPARATOR} `);
+	if (answer.startsWith(COUPLE_ANSWER)) {
+		return { relation, approx: `\\left\\{ \\left( ${list} \\right) \\right\\}` };
+	}
 	return { relation, approx: `\\left\\{ ${list} \\right\\}` };
 }
 
