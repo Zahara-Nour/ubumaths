@@ -11,7 +11,8 @@ _Mis à jour le 2026-12-06, après #3711 (K12c)._
   le bloc ```loi (somme exacte, `P(X ⩾ 2) = 1/2 = 0,5`), `.loi … ; P(X ⩾ 2)` au registre, case
   Question de Probabilités › Tableau, fraction courte copiable (exacte + approchée).
   § « K12c — écriture », « K12c — revue ».
-- **Prochaine action** : K11b (attend V188).
+- **Prochaine action** : K11b (Statistiques à deux variables), V188 compris : `registre-reference`
+  est clos sans l'avoir fait, l'écart est à nous (`ecarts-lots.md`). Phase 0 en cours.
 - **En attente de David** : rien.
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
   du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
