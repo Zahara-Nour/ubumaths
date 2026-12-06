@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR « ranger une probabilité » en cours (après #3724)._
+_Mis à jour le 2026-12-06, après #3725 (ranger une probabilité)._
 
-- **État** : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi (validé par David après #3724) ; revue Sonnet reprise ; test à l'écran vert ; PR ouverte, `pr:merger` en cours.
-- **Prochaine action** : après le merge, L1f — densité et répartition côte à côte, curseur, quantile lu sur F ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
-- **En attente de David** : fractions géantes rangées pour une binomiale (B(100 ; 0,3) : 100 chiffres sur 100) — garder la fraction exacte (validé) ou ranger le flottant au-delà d'une taille ?
+- **État** : L1a à L1e mergées, puis #3725 : `A = P(X ⩽ 3)`, `M = E(X)`, `D = V(X)` rangent la valeur sans arrondi dans l'Atelier.
+- **Prochaine action** : L1f — densité et répartition côte à côte, curseur, quantile lu sur F (découpage § lot 1) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1f`.
+- **En attente de David** : fractions géantes rangées pour une binomiale (B(100 ; 0,3) : 100 chiffres sur 100) — ma reco : ranger le flottant entier au-delà de ~15 chiffres ; s'il valide, petite PR avant L1f.
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5176` ; `Fraction.parse` plafonne à 15 chiffres (`parseComputed` pour un nombre calculé) ; mpmath, `n` réservé, `VERIFS_PORT`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-ranger` · `feat/lois-post-bac-ranger`.
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
