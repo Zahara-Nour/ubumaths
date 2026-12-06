@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3735 (L1f-b)._
+_Mis à jour le 2026-12-06, L1g codée, PR pas encore ouverte._
 
-- **État** : L1a à L1f mergées ; **L1f-b mergée (#3735)** : curseur entre la loi et F (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier.
-- **Prochaine action** : L1g — poignées de l'aire, phase 0 § 6g **validée** (Q-G-1 (a) dessin seul, Q-G-2 (a) bouton « Écrire ») : coder.
+- **État** : L1a à L1f-b mergées ; **L1g (poignées de l'aire) codée et commitée** sur sa branche, tests verts (pur, composant, `test:verifs` ordi-chrome), check:incremental 0, lint rapide, doc système à jour ; section « PR L1g » écrite ci-dessous.
+- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main...HEAD` du worktree (celle lancée avant le /clear est perdue), corriger, `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger`. Ensuite L1h (paramètres au curseur).
 - **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
-- **Worktree / branche** : aucun (L1f-b retiré) ; L1g : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g`.
+- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin. `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5181 --strictPort` (5178 pris par une autre session), `VERIFS_PORT=5181`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g` (serveur de dev 5181 à arrêter : `lsof -ti tcp:5181`).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -329,7 +329,22 @@ Worktree `ubumaths-wt-lois-post-bac-l1f-b`, branche `feat/lois-post-bac-l1f-b`. 
   curseur repart de la médiane) ; G(0,01), bâtons coupés avant 0,5 : départ au dernier bâton
   (testé). Laissé : l'aimantation aux entiers s'applique quel que soit le pas (sans effet faux).
 
-## À la clôture
+## PR L1g — poignées de l'aire (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phase 0 § 6g, validée
+(Q-G-1 (a) : le dessin seul change ; Q-G-2 (a) : bouton « Écrire »).
+
+- Relevé qui a changé la phase 0 : l'historique de l'Atelier ne réécrit jamais une ligne passée
+  (« glisser réécrit la ligne » du § 6a aurait demandé un mécanisme neuf), et `P(…)` tapé seul n'a
+  pas de dessin : les poignées vivent sur la ligne de la loi.
+- Conception : `LawScene.handles` posé par les commandes de loi seulement (`withHandles`) — aucun
+  bloc de fiche n'en a, Q-L1-6 tenue par construction ; la probabilité recalculée avec la tête de la
+  loi de SA ligne (`handleProbability`, même bloc que `lawEvent`) ; « Écrire » absent quand la
+  variable a changé de loi depuis.
+- Écarts à la phase 0, mesurés à l'écran : aimantation 0,4 % de la largeur (1,5 % avalait 1,96 vers 2) ; prise de la poignée en pixels d'écran (le dessin réduit du téléphone la rendait trop petite) ;
+  état gardé par ligne (montrer F remettait les poignées au départ) ; le glisser sélectionnait le
+  texte des graduations (`user-select: none`). Les « pointillés de F aux bornes » du § 6g
+  n'existent pas (F ne lit que le quantile) : rien à faire suivre.
 
 - Prévenir David qu'il est temps de refaire les mesures de
   [etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md) (§ 6 : quantiles, queues, n > 1000, loi
