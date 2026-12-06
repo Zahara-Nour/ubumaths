@@ -9,8 +9,9 @@ _Mis à jour le 2026-12-06, K10b (seuil et somme) écrite et revue, PR à ouvrir
 
 - **État** : K10b sur `feat/calculatrice-k10b` : `.seuil` / `.somme` au registre, dans Calculs et
   sous le tableau de Suites ; revue Opus faite, ses 4 points corrigés (§ « K10b — revue »).
-- **Prochaine action** : PR de K10b, CI, merge ; puis la suite du découpage du chantier (après
-  K10 : K11 Statistiques déjà faites ? vérifier le découpage validé avant de proposer).
+- **Prochaine action** : PR de K10b, CI, merge. Puis la « Fin » du découpage (K1 à K12 faits) :
+  ouvrir la page en prod (Q2), doc système, versement du journal — recompter le découpage contre
+  les PR mergées avant de proposer la clôture.
 - **En attente de David** : rien.
 - **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
   une récurrente ; test de composant K7-N3 parfois rouge (instable).
