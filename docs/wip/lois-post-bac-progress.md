@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1c en cours (pas de PR)._
+_Mis à jour le 2026-12-06, L1c en cours (pas de PR ; branche poussée, `origin/main` fusionné)._
 
-- **État** : L1c codée et commitée sur sa branche (quantiles `P(X ⩽ ?) = 0,95` au bloc, dans l'Atelier, dessin écran + PDF ; `intervalle:` / `seuil:` au-delà de n = 1000) ; tests verts, `check:incremental` 0, cliquet tenu, `lint:fast` propre, doc système à jour, rendu vu. Revue Opus faite : 1 bloquant, 4 mineurs (ci-dessous § PR L1c, « Revue »).
-- **Prochaine action** : corriger la revue (1 selon le choix de David ; 2 à 5), tests rouges d'abord, puis PR + `pnpm pr:merger`.
-- **En attente de David** : (a) `P(? < X < ?)` sur une loi discrète — décaler a et b d'un cran (reco) ou refuser `<` ; (b) valider les 6 choix de L1c (§ PR L1c).
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable dans le scratchpad, rien au dépôt). Aucun dépôt d'`extern/` copié.
+- **État** : L1c codée, commitée et poussée (quantiles au bloc ```loi, dans l'Atelier, dessin écran + PDF ; `intervalle:` / `seuil:` au-delà de n = 1000) ; tests verts, `check:incremental` 0, cliquet, `lint:fast`, doc système à jour, rendu vu. Revue Opus faite : 1 bloquant + 4 mineurs, **pas encore corrigés** (§ PR L1c, « Revue »).
+- **Prochaine action** : corriger les 5 points de la revue, tests rouges d'abord (point 1 : **décaler d'un cran**, décision de David) ; relancer les tests, `check:incremental`, puis ouvrir la PR et `pnpm pr:merger <n>` (pas de nouvelle revue sauf gros changement).
+- **En attente de David** : rien (recos suivies le 2026-12-06 : décalage d'un cran + les 6 choix de L1c validés).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable, rien au dépôt). Aucun dépôt d'`extern/` copié.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1c` · `feat/lois-post-bac-l1c`.
 
 ## Décisions de cadrage (David, 2026-12-06)
@@ -95,7 +95,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1c`, branche `feat/lois-post-bac-l1c`.
 - Vérifié face à SciPy : z₀,₉₅, t₁₀;₀,₉₇₅, χ²(4), B(2000 ; 0,3) (q = 634, I = [560 ; 640]),
   B(10⁶ ; 0,5), G(0,2), P(10⁵). Rendu vu à l'écran (Chrome, `test:verifs`) et PDF compilé par
   typst.ts (aire, flèches, bâtons).
-- **Choix faits en codant, à faire valider par David** (rien d'écrit dans la phase 0) :
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (« je suis tes recos ») :
   1. Écriture des réponses : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 » (densité) ; « plus petit k tel
      que P(X ⩽ k) ⩾ 0,95 : k = 8 (P(X ⩽ 7) ≈ 0,949 < 0,95 et P(X ⩽ 8) ≈ 0,979 ⩾ 0,95) »
      (discrète, les deux cumuls voisins pour justifier) ; « P(X ⩽ k) = 0,5 pour k = 1 » quand la
@@ -117,7 +117,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1c`, branche `feat/lois-post-bac-l1c`.
   1. **Bloquant** : `P(? < X < ?)` discret calculé avec la règle `⩽` puis écrit avec `<` —
      B(100 ; 0,5) rend « P(a < X < b) ≈ 0,965 ⩾ 0,95 pour a = 40 et b = 60 » alors que
      P(40 < X < 60) ≈ 0,943 ; bâtons coloriés faux aussi (`law-quantile-scene.ts` ~428,
-     `quantile-text.ts` ~268). Choix de David : décaler d'un cran ou refuser.
+     `quantile-text.ts` ~268). **Décision de David (2026-12-06) : décaler d'un cran** — `<` : a = point d'après la borne `⩽`… soit l'événement strict vrai, a − 1 et b + 1 en entier, point d'avant / d'après pour un tableau.
   2. Quantile `⩽` près de 1 (G(10⁻⁵), p = 1 − 10⁻¹⁴) décalé : comparer P(X > k) ⩽ 1 − p
      (`law-quantile.ts` ~147).
   3. Cumuls voisins écrits pareil (« ≈ 0,999999999999990 » des deux côtés, « ≈ 1,00000000000000 ») :
