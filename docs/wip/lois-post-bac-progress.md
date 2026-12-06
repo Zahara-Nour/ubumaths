@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1d en PR._
+_Mis à jour le 2026-12-06, après #3718._
 
-- **État** : L1a à L1c mergées ; L1d (approximations `.approcher X par N | P | Z`, option `approximation:` du bloc, deux lois superposées, correction de continuité) codée, revue Opus corrigée, PR ouverte.
-- **Prochaine action** : merger L1d à CI verte, puis L1e — somme `S = X + Y` ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
-- **En attente de David** : valider les 7 choix faits en codant L1d (section « PR L1d ») et la question de la mention sous un dessin coupé ou absent.
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/compile-prod.mjs` (compilateur de la prod) + `pages-png.py` avec le venv `../ubumaths/scripts/fiches/.venv`. Aucun dépôt d'`extern/` copié.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1d`, `feat/lois-post-bac-l1d`.
+- **État** : L1a à L1d mergées (L1d : approximations `.approcher X par N | P | Z`, option `approximation:` du bloc, deux lois superposées, correction de continuité).
+- **Prochaine action** : L1e — somme `S = X + Y` ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
+- **En attente de David** : valider les 7 choix faits en codant L1d (section « PR L1d ») et la question de la mention sous un dessin coupé ou absent (recommandation : oui).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/compile-prod.mjs` + `pages-png.py` avec le venv `scripts/fiches/.venv` du dépôt principal. Aucun dépôt d'`extern/` copié.
+- **Worktree / branche** : aucun (celui de L1d retiré).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
