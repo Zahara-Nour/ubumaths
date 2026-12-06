@@ -7,10 +7,10 @@ date: 2026-12-05
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la PR._
+_Mis à jour le 2026-12-06, à l'ouverture de la PR._
 
-- **État** : code fait et commité sur la branche (V17, message de V205, V206, V210) ; V64, V98, V99, V100, V101 clos sans code (décision de David) ; registre à jour sur la branche. Suite large : 46 201 verts, 2 rouges dans `pedagogical-integration/__tests__/primitive-ecriture.test.ts` (eˣ sin x lycée et supérieur), qui fixent l'ancienne dernière étape `(sin x/2 − cos x/2)eˣ` → attendre `½(sin x − cos x)eˣ`. `check:incremental` et `types:cliquet` verts.
-- **Prochaine action** : corriger ces 2 attentes, relancer le fichier, revue `code-reviewer` (Opus), PR, CI, merge ; puis clore le lot (`ecarts-lots.md` « fait (#PR) », journal archivé).
+- **État** : code fait (V17, message de V205, V206, V210) ; V64, V98-V101 clos sans code (décision de David). Revue `code-reviewer` (Opus) : rien de bloquant ; point « à corriger » traité (un saut avant un pôle masquait le « diverge » : balayage repris après chaque saut) ; 3 points mineurs inscrits au registre (V219, V220, V221, sur `main`). Suites intégration + pedagogical-integration + atelier + écarts : 11 349 verts.
+- **Prochaine action** : CI de la PR, merge ; puis clore le lot (`ecarts-lots.md` « fait (#PR) », journal archivé), sur `main`.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales` · `fix/ecarts-mathast-integrales`.
@@ -56,3 +56,9 @@ Questions :
 - « D'où viennent ces intégrales à paramètres ? […] on ne va pas s'amuser à traiter "toutes" les formes possibles » : V64, V98, V99, V100, V101 viennent de revues (contre-revue de #1367, restes « exotiques » d'`ecarts-conditions`), aucun cas réel → **clos sans code**, tests de preuve retirés.
 - V206, V210 : « change le message. je suis tes recos. » → le repli numérique ne dit plus « diverge » sans pôle : « Je ne sais pas calculer cette intégrale sur [a ; b] : … » (`numericIntegrand` rend `unsure`, `singularity.ts`). V205 (partie entière) traité de même : refus qui parle d'un point où la fonction n'est pas continue, pas d'une singularité ; la valeur 2 n'est pas calculée.
 - V17 : `½(sin x − cos x)eˣ + C` (`trigFactorForm`, `class-form.ts`), et la dernière étape du « Comment ? » dit la même chose (`pedagogical-integration/pipeline.ts`). Vaut pour toute la famille eᵃˣ·sin/cos(bx) (même formule) : `1/13 (2 sin 3x − 3 cos 3x)e²ˣ`.
+
+## 2026-12-06 — revue et PR
+
+- Attentes de `primitive-ecriture.test.ts` (eˣ sin x) passées à `½(sin x − cos x)eˣ`.
+- Revue Opus : `numericIntegrand` s'arrêtait au premier défaut ; ⌊x⌋ + 1/(x − 2,17) sur [0,5 ; 3] disait « Je ne sais pas » (saut en 1) au lieu de « diverge » (pôle en 2,17). Le balayage reprend après chaque saut (50 au plus), puis `denominatorPole`. Tests : 1/(x − a), 1/(x − a)², tan x derrière ⌊x⌋.
+- Laissés au registre : V219 (message « pas définie » pour un saut collé à une borne), V220 (famille eᵃˣ·sin/cos(bx) encore refusée en partie, « Comment ? » qui lève), V221 (eˣ sin x + x : réponse et « Comment ? » écrits différemment).
