@@ -9,9 +9,10 @@ couvre:
 > que personne ne rejoue le jour : les preuves des écarts, les vérifications à l'écran sur les six
 > navigateurs, les gardes de doc, les failles des dépendances. C'est un **script** lancé par launchd,
 > pas une session Claude (David, 2026-11-25) : il ne merge rien, n'ouvre aucune PR, n'analyse pas un
-> rouge, il le signale. **Seule exception : la PR des failles du lundi** (décision de David du
+> rouge, il le signale. **Deux exceptions** : la PR des failles du lundi (décision de David du
 > 2026-12-05, chantier `failles-auto`), qu'il ouvre et dont il active l'auto-merge si rien ne monte
-> d'une version majeure.
+> d'une version majeure ; le **tri du matin** (David, 2026-12-06) : une session Claude qu'il ouvre
+> en fin de nuit pour trier les rouges nouveaux, qui ne merge jamais (§ « Tri du matin »).
 
 ```bash
 pnpm nuit                    # le bilan de la dernière nuit
@@ -163,6 +164,40 @@ une nuit sans ligne à pousser ne coupe pas la panne (on ne sait pas si le push 
 déjà longue de 7 jours quand la règle est arrivée (bilans sans `outages`) rappelle dès la première
 nuit qui la lit : son début compte comme notifié.
 
+## Tri du matin
+
+Décision de David du 2026-12-06 (chantier `verifs-auto`). En fin de nuit, après le bilan et avant
+la notification, s'il y a au moins un **test rouge** ou une **preuve cassée** nouveaux (les pannes
+d'étape et les gardes de doc ne se trient pas en rejouant), la nuit ouvre une session Claude :
+
+- worktree `../ubumaths-wt-trier-nuit-<date>` sur `origin/main`, branche `test/verifs-nuit-<date>`
+  (`preparerWorktree` de `scripts/lots/effets.ts`, `.env` et `.env.local` recopiés) ;
+- fenêtre tmux `trier-nuit-<date>` dans la session `main` (`NUIT_TMUX`), comme `pnpm ecarts
+lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` depuis le dépôt
+  principal, nommée et sous Remote Control ; le `PATH` de la tâche est complété de `~/.local/bin`
+  (launchd ne lit pas `.zshrc`) ;
+- la skill [`/trier-nuit`](../../.claude/skills/trier-nuit/SKILL.md) rejoue chaque rouge seul
+  (jamais WebKit), le classe, corrige les tests, inscrit les vrais défauts au registre, écrit la
+  section de la nuit dans [`docs/wip/trier-nuit-progress.md`](../wip/trier-nuit-progress.md), ouvre
+  la PR, **ne merge jamais**, et prévient David à la fin.
+
+| Cas                                           | Ce que fait la nuit                                                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                                                                   |
+| 1 à 15                                        | ouvre la session ; bilan « session … ouverte »                                                                |
+| plus de 15 (`TRIAGE_MAX`)                     | n'ouvre rien : la machine ou la base a lâché ; raison dite                                                    |
+| une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                                                                      |
+| worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan ; tmux refusé : worktree et branche restent, à retirer à la main |
+
+Seuls comptent les rouges nouveaux de la nuit (`newReds`), pas ceux d'une notification d'hier
+restée en attente. La garde contre un second tri est le nom de la fenêtre tmux : une fenêtre
+`trier-nuit-…` fermée sans PR ne bloque plus la nuit suivante (son worktree daté reste).
+
+La notification de la nuit le dit en fin de phrase : « tri du matin ouvert », « pas de tri du
+matin », « tri du matin en panne ». La ligne est gardée dans le bilan (`triage`). Avec `--essai`,
+la nuit écrit la commande qu'elle lancerait sans rien ouvrir ; `NUIT_TRI=non` coupe le tri (tests
+du script).
+
 ## Pannes
 
 Une étape qui n'a pas pu tourner est dite avec sa cause dans le bilan (« pas jouées : … ») :
@@ -219,7 +254,8 @@ NUIT_REF=feat/ma-branche NUIT_VERIFS="carnet.spec.ts" pnpm nuit --lancer --essai
 ne sert jamais de veille. `NUIT_REF` : le commit joué (`origin/main` par défaut). `NUIT_VERIFS` :
 arguments de Playwright en plus, pour ne jouer qu'un fichier ; s'il nomme des projets
 (`--project=iphone`), ils remplacent ceux de la nuit. Aussi `NUIT_ETAT` (dossier des
-bilans), `NUIT_WORKTREE`, `NUIT_PORT`. `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
+bilans), `NUIT_WORKTREE`, `NUIT_PORT`, `NUIT_TMUX` (session tmux du tri du matin, `main`),
+`NUIT_TRI=non` (pas de tri du matin). `NUIT_FAILLES_FORCER=1` : joue la PR des failles un autre jour
 que le lundi (avec `--essai` : voir ce que `audit --fix` changerait, sans rien ouvrir).
 `NUIT_SEULEMENT=failles`, avec `--essai` seulement : ne joue que l'étape des failles (les trois autres
 sont dites « sautées ») ; ex. `NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`.

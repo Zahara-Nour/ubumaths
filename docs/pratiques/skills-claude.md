@@ -183,6 +183,16 @@ lot elle l'écrit « fait » et te propose `/clear` puis `/prendre-lot` pour le 
 interrompu se reprend par `/reprendre ecarts-<lot>`. Créée le 2026-11-28, seule porte depuis le
 2026-12-04.
 
+## `trier-nuit` — le tri du matin
+
+Ouverte par la tâche de nuit, en fin de nuit, quand il y a des tests rouges ou des preuves
+d'écarts cassées nouveaux (au plus 15) : session `trier-nuit-<date>`, tmux, Remote Control. Elle
+lit `pnpm nuit`, rejoue chaque rouge seul (jamais WebKit), le classe (défaut du test, vrai défaut,
+rouge de charge, question), corrige les tests sans changer l'attendu, inscrit les vrais défauts au
+registre, écrit la section de la nuit dans `docs/wip/trier-nuit-progress.md`, ouvre la PR et te
+prévient. **Elle ne merge jamais** (tâche planifiée). `/trier-nuit` à la main trie la dernière nuit.
+Créée le 2026-12-06 ; doc : [tache-de-nuit.md](tache-de-nuit.md) § « Tri du matin ».
+
 ## Les commandes du projet : retirées le 2026-10-10
 
 Les quatorze commandes de `.claude/commands/` (`/feature`, `/fix`, `/pr`, `/check`…) ont été retirées.

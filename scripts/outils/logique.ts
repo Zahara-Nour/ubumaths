@@ -8,6 +8,8 @@
  * `scripts/__tests__/outils.test.ts`.
  */
 
+import { commandeDeSessionClaude } from '../lots/commandes.ts';
+
 // Types
 
 export type Etat = 'libre' | 'en-cours' | 'fait';
@@ -205,32 +207,16 @@ export function messageDeCommit(lots: Lot[]): string {
 	return `docs(wip): outils-lots, ${lots.length > 1 ? 'lots' : 'lot'} ${noms} pris`;
 }
 
-/** Guillemets simples pour zsh, sans rien laisser interpréter. */
-function citer(texte: string): string {
-	return `'${texte.replaceAll("'", `'\\''`)}'`;
-}
-
 /**
  * La commande de la fenêtre tmux : installer les dépendances dans le worktree,
  * puis Claude depuis le dépôt principal (comme les autres sessions : même
  * mémoire), avec Remote Control, nommé comme le chantier, sur `/prendre-outil`.
  */
 export function commandeDeSession(lot: string, principal: string, worktree: string): string {
-	const nom = sujet(lot);
-	const claude = [
-		'claude',
-		citer(`/prendre-outil ${lot}`),
-		'-n',
-		citer(nom),
-		'--remote-control',
-		citer(nom)
-	].join(' ');
-	// Un échec avant Claude laisse la fenêtre ouverte sur un shell, l'erreur visible.
-	const etapes = [
-		`cd ${citer(worktree)}`,
-		'pnpm install --prefer-offline',
-		`cd ${citer(principal)}`,
-		`exec ${claude}`
-	].join(' && ');
-	return `${etapes}; echo ${citer(`⛔ lancement de ${nom} raté`)}; exec zsh -l`;
+	return commandeDeSessionClaude({
+		worktree,
+		principal,
+		argument: `/prendre-outil ${lot}`,
+		nom: sujet(lot)
+	});
 }

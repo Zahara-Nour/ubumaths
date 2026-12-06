@@ -9,6 +9,8 @@
  * `index.ts`. Tests : `scripts/__tests__/ecarts-lancer.test.ts`.
  */
 
+import { avecRepli, citer, commandeClaude, commandeDeSessionClaude } from '../../lots/commandes.ts';
+
 // Types
 
 export type Etat = 'libre' | 'en-cours' | 'fait';
@@ -223,20 +225,6 @@ export function messageDeCommit(lots: Lot[]): string {
 	return `docs(wip): ecarts-lots, ${lots.length > 1 ? 'lots' : 'lot'} ${noms} pris`;
 }
 
-/** Guillemets simples pour zsh, sans rien laisser interpréter. */
-function citer(texte: string): string {
-	return `'${texte.replaceAll("'", `'\\''`)}'`;
-}
-
-function claude(argument: string, nom: string): string {
-	return ['claude', citer(argument), '-n', citer(nom), '--remote-control', citer(nom)].join(' ');
-}
-
-function avecRepli(etapes: string, nom: string): string {
-	// Un échec avant Claude laisse la fenêtre ouverte sur un shell, l'erreur visible.
-	return `${etapes}; echo ${citer(`⛔ lancement de ${nom} raté`)}; exec zsh -l`;
-}
-
 /**
  * La commande de la fenêtre tmux d'un lot : installer les dépendances dans le
  * worktree, puis Claude depuis le dépôt principal (comme les autres sessions :
@@ -244,20 +232,18 @@ function avecRepli(etapes: string, nom: string): string {
  * `/prendre-lot <lot>`.
  */
 export function commandeDeSession(lot: string, principal: string, worktree: string): string {
-	const nom = sujet(lot);
-	const etapes = [
-		`cd ${citer(worktree)}`,
-		'pnpm install --prefer-offline',
-		`cd ${citer(principal)}`,
-		`exec ${claude(`/prendre-lot ${lot}`, nom)}`
-	].join(' && ');
-	return avecRepli(etapes, nom);
+	return commandeDeSessionClaude({
+		worktree,
+		principal,
+		argument: `/prendre-lot ${lot}`,
+		nom: sujet(lot)
+	});
 }
 
 /** La commande de la fenêtre de rangement : Claude sur `/prendre-lot --ranger`. */
 export function commandeDeRangement(principal: string): string {
 	return avecRepli(
-		`cd ${citer(principal)} && exec ${claude('/prendre-lot --ranger', SUJET_RANGEMENT)}`,
+		`cd ${citer(principal)} && exec ${commandeClaude('/prendre-lot --ranger', SUJET_RANGEMENT)}`,
 		SUJET_RANGEMENT
 	);
 }
