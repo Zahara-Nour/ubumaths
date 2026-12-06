@@ -2,6 +2,10 @@
 
 _Étude du 2026-12-06, demandée par David. Aucun code de production, aucune branche. David tranche._
 
+> **Décision de David, 2026-12-06** : on recommencera les mesures quand le chantier `lois-post-bac`
+> sera terminé et que la machine sera moins chargée. D'ici là, rien n'est lancé en Rust. Les chiffres
+> ci-dessous sont un premier relevé, pris sur une machine très chargée (§ 3.1).
+
 ## Recommandation en 10 lignes
 
 1. **Non, pas maintenant.** Aucun calcul réel de l'élève ou du prof n'est lent : sur les 315 lignes
@@ -308,6 +312,11 @@ mesurés : ce sont des pistes.
 
 David, le 2026-12-06 : le chantier `lois-post-bac` est en cours, l'analyse est à reprendre quand il
 sera terminé. Les mesures du § 3.3 portent sur le code d'avant le chantier.
+
+La reprise refait **toutes** les mesures du § 3 (symbolique, numérique, bancs Rust/WASM), pas
+seulement les statistiques, sur une machine au repos : une seule série à la fois, aucune autre
+session en cours. Les scripts de ce premier relevé étaient jetables (scratchpad) : ils sont à
+réécrire d'après les protocoles des § 3.2 à 3.6.
 
 À mesurer à la clôture du chantier, sur les cas de ses propres tests :
 
