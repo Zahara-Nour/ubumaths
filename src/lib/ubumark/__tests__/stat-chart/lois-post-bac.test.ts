@@ -132,7 +132,8 @@ describe('loi de Student : T ~ T(ν)', () => {
 		expect(refusal('T ~ T(0)')).toBe('Ligne 1 : T(ν) : ν est un nombre strictement positif');
 		expect(refusal('T ~ T(2000000)')).toBe('Ligne 1 : T(ν) : ν au plus 1 000 000');
 		expect(refusal('T ~ T(10)\nrépartition: oui')).toBe(
-			'Ligne 2 : répartition : la loi de Student n’a pas de formule pour F(x)'
+			// L1f : pas de formule, F se dessine
+			'Ligne 2 : répartition : F se dessine à côté de la loi, avec diagramme: oui'
 		);
 	});
 });

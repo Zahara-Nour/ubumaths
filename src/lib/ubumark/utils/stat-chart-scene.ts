@@ -471,6 +471,11 @@ export interface LawScene extends SceneCommon {
 	/** Loi à densité, `diagramme: oui` : la courbe et l'aire hachurée (PR b) */
 	densityChart?: DensityScene;
 	/**
+	 * `répartition: oui` avec `diagramme: oui` (L1f) : la fonction de répartition,
+	 * à côté de la courbe ou des bâtons ; absente sans dessin de la loi
+	 */
+	cdfChart?: CdfScene;
+	/**
 	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
 	 * un tableau (K12b) : pour chaque
 	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
@@ -601,6 +606,34 @@ export interface DensityScene extends SceneCommon {
 }
 
 /**
+ * Fonction de répartition F d'une loi (L1f, phase 0 § 6b), sur l'axe horizontal
+ * du dessin de la loi, y de 0 à 1 : la courbe d'une loi à densité (`points`),
+ * l'escalier d'une loi discrète (`steps`).
+ */
+export interface CdfScene extends SceneCommon {
+	kind: 'repartition';
+	xMin: number;
+	xMax: number;
+	yMax: number;
+	/** Loi à densité : la courbe de F ; null pour une loi discrète */
+	points: ScenePoint[] | null;
+	/**
+	 * Loi discrète : les paliers, F vaut `y` sur [from ; to[ — point plein à
+	 * gauche, ouvert à droite (sauf au bord du cadre) ; null pour une loi à densité
+	 */
+	steps: { from: number; to: number; y: number }[] | null;
+	/**
+	 * Le quantile qui ouvre `probabilités:` lu sur F (§ 6e) : de `level` sur
+	 * l'axe vertical jusqu'à la courbe, puis jusqu'à x sur l'axe ; absente sinon
+	 */
+	readings?: { x: number; level: number; levelText: string; text: string }[];
+	xTicks: SceneTick[];
+	ticks: SceneTick[];
+	axisTitles: { x: string | null; y: string };
+	color: CourbeColor;
+}
+
+/**
  * Nuage de points (```nuage, manche 15) : x de `xMin` à `xMax`, y de `yMin` à
  * `yMax`, axes adaptés aux données (Q171) ; les axes se croisent en
  * (`xMin` ; `yMin`), où aboutissent les pointillés des prévisions.
@@ -683,6 +716,7 @@ export type StatChartScene =
 	| BoxPlotScene
 	| ScatterScene
 	| DensityScene
+	| CdfScene
 	| FrequencyTableScene
 	| ComparisonScene
 	| SimulationScene
@@ -3309,7 +3343,7 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		name = text.normal(asWritten(muText, locale), asWritten(varianceText, locale));
 		moments = normalMoments(mu, variance);
 		decimal = /[.,]/.test(muText + varianceText);
-		// Le parseur refuse `répartition: oui` : F n'a pas de formule
+		// F n'a pas de formule : seulement son dessin (L1f)
 		cdf = '';
 		// Par les queues : « ≈ 6,2 × 10⁻¹⁶ », « ≈ 1 (l’événement contraire…) » (L1b, Q-L1-4)
 		const tailLaw = densityTailLaw(density.law)!;
@@ -3344,12 +3378,12 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	const title = text.title(law.variable, name);
 	const indicators = [
 		...namedMomentLines(law, moments, decimal, locale),
-		...(density.cdf ? [cdf] : []),
+		...(density.cdf && cdf !== '' ? [cdf] : []),
 		...lines
 	];
 	const indicatorValues = [
 		...momentValues(law, moments),
-		...(density.cdf ? [null] : []),
+		...(density.cdf && cdf !== '' ? [null] : []),
 		...values
 	];
 	return {
@@ -3420,9 +3454,135 @@ function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
  * premier quantile quand il ouvre `probabilités:` (`quantileDrawn`).
  */
 function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
-	const scene = buildLawWithAnswers(spec, locale);
-	const sum = spec.law!.sum;
-	return sum === undefined ? scene : withSum(scene, sum, spec.law!.variable, locale);
+	const built = buildLawWithAnswers(spec, locale);
+	const law = spec.law!;
+	const scene = law.sum === undefined ? built : withSum(built, law.sum, law.variable, locale);
+	if (law.cdfDrawn !== true) return scene;
+	const drawing =
+		law.quantileDrawn === true ? (quantileAnswers(law, locale)[0]?.drawing ?? null) : null;
+	const chart = cdfChart(spec, law, scene, drawing, locale);
+	return chart === null ? scene : { ...scene, cdfChart: chart };
+}
+
+/**
+ * La fonction de répartition à côté du dessin de la loi (L1f, phase 0 § 6b) :
+ * loi à densité, la courbe de F sur le cadre de la densité ; loi discrète,
+ * l'escalier des bâtons dessinés. Sans dessin de la loi (trop de valeurs) : null.
+ */
+function cdfChart(
+	spec: StatChartSpec,
+	law: LawData,
+	scene: LawScene,
+	drawing: QuantileDrawing | null,
+	locale: ContentLocale
+): CdfScene | null {
+	const text = STAT_TEXT[locale].law;
+	let frame: { xMin: number; xMax: number; xTicks: SceneTick[] };
+	let points: ScenePoint[] | null = null;
+	let steps: CdfScene['steps'] = null;
+	let height: number;
+	if (scene.densityChart !== undefined && law.density !== null) {
+		const density = scene.densityChart;
+		frame = density;
+		height = density.pixelSize.height;
+		points = cdfCurve(law.density.law, density.xMin, density.xMax);
+	} else if (scene.chart !== undefined) {
+		// Les bâtons de la loi seule (pas ceux, hachurés, d'une loi qui approche)
+		const bars = scene.chart.bars.filter((bar) => bar.series !== 1);
+		const xs = bars.map((bar) => Number(bar.label.replace('−', '-').replace(',', '.')));
+		if (xs.length === 0 || xs.some((x) => !Number.isFinite(x))) return null;
+		// Une marge d'un écart (le plus petit) de chaque côté : 1 pour une loi entière
+		const gaps = xs.slice(1).map((x, i) => x - xs[i]);
+		const margin = gaps.length === 0 ? 1 : Math.min(...gaps);
+		const xMin = Number((xs[0] - margin).toPrecision(12));
+		const xMax = Number((xs.at(-1)! + margin).toPrecision(12));
+		let cumulated = 0;
+		steps = [{ from: xMin, to: xs[0], y: 0 }];
+		bars.forEach((bar, i) => {
+			cumulated += bar.value;
+			steps!.push({ from: xs[i], to: xs[i + 1] ?? xMax, y: Math.min(cumulated, 1) });
+		});
+		height = scene.chart.pixelSize.height;
+		frame = { xMin, xMax, xTicks: integerTicks(xMin, xMax, scene.chart.pixelSize.width, locale) };
+	} else {
+		return null;
+	}
+	const width = COURBE_PIXEL_WIDTH[spec.size];
+	const { yMax, ticks } = valueAxis(1, height, 'pourcentages', locale);
+	// La lecture du quantile (§ 6e) : seulement pour les valeurs qui ont une hauteur sur F
+	const readings = (drawing?.marks ?? []).flatMap((mark) =>
+		mark.level === undefined || mark.x < frame.xMin || mark.x > frame.xMax
+			? []
+			: [{ x: mark.x, level: mark.level.value, levelText: mark.level.text, text: mark.text }]
+	);
+	const read =
+		readings.length === 0
+			? ''
+			: ` ; ${readings.map((reading) => `F(${reading.text.split(' ')[0]}) = ${reading.levelText}, ${reading.text}`).join(' ; ')}`;
+	return {
+		kind: 'repartition',
+		title: null,
+		accessibleTitle: text.cdfChart,
+		description: `${text.cdfChart} (${law.variable})${read}.`,
+		pixelSize: { width, height },
+		indicators: [],
+		xMin: frame.xMin,
+		xMax: frame.xMax,
+		yMax: Math.max(yMax, 1),
+		points,
+		steps,
+		...(readings.length > 0 && { readings }),
+		xTicks: frame.xTicks,
+		ticks,
+		axisTitles: { x: null, y: text.cdfAxis },
+		color: spec.color
+	};
+}
+
+/** Les graduations d'un axe horizontal d'escalier : un pas rond, sur le cadre */
+function integerTicks(
+	xMin: number,
+	xMax: number,
+	width: number,
+	locale: ContentLocale
+): SceneTick[] {
+	const step =
+		computeGridStep(width / (xMax - xMin), { targetPx: TICK_TARGET_PX }).major || xMax - xMin;
+	const ticks: SceneTick[] = [];
+	for (let k = Math.ceil(xMin / step - 1e-9); k * step <= xMax + step * 1e-9; k++) {
+		const value = Number((k * step).toPrecision(12));
+		ticks.push({ value, label: formatTick(value, locale) });
+	}
+	return ticks;
+}
+
+/** La courbe de F d'une loi à densité, de `xMin` à `xMax` */
+function cdfCurve(
+	law: NonNullable<LawData['density']>['law'],
+	xMin: number,
+	xMax: number
+): ScenePoint[] {
+	if (law.family === 'uniform') {
+		// Affine entre a et b : quatre points exacts
+		const a = Fraction.parse(law.a)?.toNumber() ?? 0;
+		const b = Fraction.parse(law.b)?.toNumber() ?? 1;
+		return [
+			...(xMin < a ? [{ x: xMin, y: 0 }] : []),
+			{ x: a, y: 0 },
+			{ x: b, y: 1 },
+			...(xMax > b ? [{ x: xMax, y: 1 }] : [])
+		];
+	}
+	if (law.family === 'exponential') {
+		const lambda = Fraction.parse(law.lambda)?.toNumber() ?? 1;
+		return sampled(xMin, xMax, (x) => (x <= 0 ? 0 : -Math.expm1(-lambda * x)));
+	}
+	const tails = densityTailLaw(law)!.tails;
+	return sampled(xMin, xMax, (x) => {
+		// Hors du support (khi-deux avant 0) : 0
+		if (law.family === 'chi-squared' && x <= 0) return 0;
+		return tails(x).lower;
+	});
 }
 
 /**

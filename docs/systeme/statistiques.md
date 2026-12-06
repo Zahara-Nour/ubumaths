@@ -416,7 +416,8 @@ ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/bin
 loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-bac au bloc :
 `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`, les quantiles :
 `src/lib/ubumark/__tests__/stat-chart/quantiles.test.ts`, les approximations :
-`src/lib/ubumark/__tests__/stat-chart/approximations.test.ts` ; leurs commandes :
+`src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`, la fonction de répartition
+dessinée : `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts` ; leurs commandes :
 `src/lib/atelier/__tests__/lois-post-bac.test.ts`.
 
 ## Décisions

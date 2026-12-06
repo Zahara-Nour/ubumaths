@@ -136,10 +136,11 @@
 	let frequencyTable = $derived(scene?.kind === 'effectifs' ? scene : null);
 	let mean = $derived(scene?.kind === 'moyenne-selon-n' ? scene : null);
 	let density = $derived(scene?.kind === 'densite' ? scene : null);
+	let cdf = $derived(scene?.kind === 'repartition' ? scene : null);
 	let scatter = $derived(scene?.kind === 'nuage' ? scene : null);
 	let boxPlot = $derived(scene?.kind === 'boite-a-moustaches' ? scene : null);
 	/** Histogramme, polygone, moyenne selon n, densité, nuage : abscisses continues, axe vertical gradué */
-	let classChart = $derived(histogram ?? cumulative ?? mean ?? density ?? scatter);
+	let classChart = $derived(histogram ?? cumulative ?? mean ?? density ?? cdf ?? scatter);
 	/** Haut de l'axe vertical : carreaux / effectif (histogramme), 100 % (polygone), moyenne, densité, nuage */
 	let classYMax = $derived(
 		histogram
@@ -148,9 +149,11 @@
 				? mean.yMax
 				: density
 					? density.yMax
-					: scatter
-						? scatter.yMax
-						: 100
+					: cdf
+						? cdf.yMax
+						: scatter
+							? scatter.yMax
+							: 100
 	);
 	/** Bas de l'axe vertical : 0, sauf la moyenne selon n et le nuage (axes adaptés aux données) */
 	let classYMin = $derived(mean ? mean.yMin : scatter ? scatter.yMin : 0);
@@ -476,7 +479,17 @@
 					</table>
 				</div>
 			{/if}
-			{#if law.densityChart}
+			{#if law.cdfChart && (law.densityChart || law.chart)}
+				<!-- `répartition: oui` (L1f) : la loi et sa fonction de répartition côte à côte,
+				     l'une sous l'autre quand la place manque (téléphone) -->
+				<div class="stat-cote-a-cote">
+					<div><StatChart scene={(law.densityChart ?? law.chart)!} /></div>
+					<div><StatChart scene={law.cdfChart} /></div>
+				</div>
+				{#if law.chartNote}
+					<div class="stat-mention">{law.chartNote}</div>
+				{/if}
+			{:else if law.densityChart}
 				<!-- Loi à densité : la courbe et l'aire hachurée (manche 13, PR b) -->
 				<StatChart scene={law.densityChart} />
 				{#if law.chartNote}
@@ -484,7 +497,7 @@
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}
 			{/if}
-			{#if law.chart}
+			{#if law.chart && !law.cdfChart}
 				<!-- `diagramme: oui` : les bâtons de la loi -->
 				<StatChart scene={law.chart} />
 				{#if law.chartNote}
@@ -1096,6 +1109,62 @@
 					{/if}
 				{/if}
 
+				{#if cdf}
+					<!-- Fonction de répartition (L1f) : la courbe, ou l'escalier (point plein
+					     à gauche de chaque palier, ouvert à droite) -->
+					{#if cdf.points}
+						<polyline
+							class="stat-polygone stat-densite"
+							points={cdf.points
+								.map((p) => `${cx(p.x).toFixed(2)},${cy(p.y).toFixed(2)}`)
+								.join(' ')}
+							style:stroke={COLOR_VAR[cdf.color]}
+						/>
+					{/if}
+					{#if cdf.steps}
+						<g class="stat-paliers">
+							{#each cdf.steps as step, i (i)}
+								<line
+									x1={cx(step.from)}
+									y1={cy(step.y)}
+									x2={cx(step.to)}
+									y2={cy(step.y)}
+									style:stroke={COLOR_VAR[cdf.color]}
+								/>
+								{#if step.from > cdf.xMin}
+									<circle
+										cx={cx(step.from)}
+										cy={cy(step.y)}
+										r="3"
+										style:fill={COLOR_VAR[cdf.color]}
+									/>
+								{/if}
+								{#if step.to < cdf.xMax}
+									<circle
+										class="stat-point-ouvert"
+										cx={cx(step.to)}
+										cy={cy(step.y)}
+										r="3"
+										style:stroke={COLOR_VAR[cdf.color]}
+									/>
+								{/if}
+							{/each}
+						</g>
+					{/if}
+					{#each cdf.readings ?? [] as reading, i (i)}
+						<!-- Quantile lu sur F (§ 6e) : de p sur l'axe vertical à la courbe, puis jusqu'à a -->
+						<g class="stat-lecture stat-quantile">
+							<polyline
+								points="{cx(cdf.xMin)},{cy(reading.level)} {cx(reading.x)},{cy(reading.level)} {cx(
+									reading.x
+								)},{cy(0)}"
+							/>
+							<text x={cx(cdf.xMin) + 4} y={cy(reading.level) - 4}>{reading.levelText}</text>
+							<text x={cx(reading.x) + 5} y={cy(0) - 6}>{reading.text}</text>
+						</g>
+					{/each}
+				{/if}
+
 				{#if mean}
 					<!-- Moyenne des tirages selon n (Q81), et la droite y = E(X) s'il y en a une -->
 					{#if mean.reference}
@@ -1676,6 +1745,29 @@
 
 	.stat-aire {
 		stroke-width: 0.75;
+	}
+
+	/* La loi et F (L1f) : côte à côte, l'une sous l'autre quand la place manque */
+	.stat-cote-a-cote {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		justify-content: center;
+		align-items: flex-end;
+	}
+
+	.stat-cote-a-cote > div {
+		flex: 1 1 16rem;
+		min-width: 0;
+	}
+
+	.stat-paliers line {
+		stroke-width: 2;
+	}
+
+	.stat-point-ouvert {
+		fill: var(--color-background);
+		stroke-width: 1.5;
 	}
 
 	.stat-mention {
