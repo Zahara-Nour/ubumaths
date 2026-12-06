@@ -2580,3 +2580,12 @@ Corrigés :
 
 Vus, laissés : `15 % de 80` refusé (« « 80 » est écrit après une lettre… », lisible) ; un
 exposant tapé au clavier garde la suite (`e^x>2` → `e^{x>2}`, comportement de MathLive).
+
+### Essais — revue (2026-12-06, `code-reviewer` Sonnet : « à corriger », aucun bloquant)
+
+- Corrigé : un mot avec un `i` (`prix + 1`, `fraction`) passait, `i` lu comme le nombre
+  imaginaire (`\imaginaryI`) ; `cosinus`, `maximum` pris pour des fonctions (`includes`) : le nom
+  entier seulement, une lettre après au plus (`sinx` garde le refus du registre « écris sin(x) ») ;
+  `prix = 5` → « faux » : une comparaison qui juge un mot inconnu est refusée aussi.
+- Laissés (mineurs) : un produit de quatre lettres distinctes (`abcd`) est refusé comme un mot,
+  sans cas réel ; `×\frac{1}{2}` en tête cite « Ans × … » sans le nombre.

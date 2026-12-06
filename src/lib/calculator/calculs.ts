@@ -405,7 +405,10 @@ function leadingOperationRefusal(operation: string, typed: string): string {
 function unknownWordOf(text: string): string | null {
 	const letters = text.replace(/^\.\S+/, ' ').replace(LATEX_COMMAND, ' ');
 	for (const [run] of letters.matchAll(LETTER_RUN)) {
-		const known = KNOWN_FUNCTION_NAMES.some((name) => name.length > 1 && run.includes(name));
+		// Le nom entier, ou suivi d'une lettre (`sinx`) ; pas `cosinus` ni `maximum` (revue)
+		const known = KNOWN_FUNCTION_NAMES.some(
+			(name) => name.length > 1 && run.startsWith(name) && run.length - name.length <= 1
+		);
 		if (!known) return run;
 	}
 	return null;
@@ -569,7 +572,9 @@ function wordBroken(outcome: CalculsOutcome, word: string): boolean {
 		);
 	}
 	if (outcome.kind !== 'answer' || outcome.exact === undefined) return false;
-	const exact = outcome.exact.replaceAll('\\exponentialE', 'e');
+	// `prix = 5` → « faux » : une comparaison jugée sur des lettres une à une (revue)
+	if (/\\text\{(?:vrai|faux)\}/.test(outcome.exact)) return true;
+	const exact = outcome.exact.replaceAll('\\exponentialE', 'e').replaceAll('\\imaginaryI', 'i');
 	const letters = [...new Set(word.replace(/[^A-Za-z]/g, ''))];
 	return (
 		letters.length > 0 &&

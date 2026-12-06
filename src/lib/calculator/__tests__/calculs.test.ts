@@ -337,7 +337,12 @@ describe('Un mot que la calculatrice ne connaît pas : un refus lisible (essais 
 	it.each([
 		['arrondir 3{,}14159', 'arrondir'],
 		['17\\text{ reste }5', 'reste'],
-		['bonjour+1', 'bonjour']
+		['bonjour+1', 'bonjour'],
+		['prix+1', 'prix'],
+		['fraction', 'fraction'],
+		['cosinus(3)', 'cosinus'],
+		['maximum+1', 'maximum'],
+		['prix=5', 'prix']
 	])('%s → « %s » n’est pas dans cette calculatrice', (line, word) => {
 		const message = shown(run(line, 'college', { ans: '5' }));
 		expect(message).toContain(`« ${word} » n’est pas dans cette calculatrice`);
@@ -355,6 +360,8 @@ describe('Un mot que la calculatrice ne connaît pas : un refus lisible (essais 
 		expect(shown(run('arccos(1)', 'lycee'))).toBe('0');
 		expect(shown(run('\\sqrt{4}', 'college'))).toBe('2');
 		expect(shown(run('floor(2{,}5)', 'lycee'))).toBe('2');
+		// sinx garde le refus du registre, qui dit quoi faire
+		expect(shown(run('sinx', 'lycee'))).toContain('écris sin(x)');
 	});
 });
 
