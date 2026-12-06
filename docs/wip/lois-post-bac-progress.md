@@ -2,15 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, ouverture du chantier (aucune PR)._
+_Mis à jour le 2026-12-06, cadrage et représentations graphiques tranchés (aucune PR)._
 
-- **État** : cadrage validé par David (décisions D1 à D5 ci-dessous), aucun code.
-- **Prochaine action** : phase 0 du lot 1 (Poisson, Student, khi-deux, quantiles, aire coloriée) : comportements en français (nominal / limite / erreur), à faire valider avant de coder.
-- **En attente de David** : trancher les 28 représentations graphiques sur la page à cocher https://claude.ai/artifact/9gGAhooTwtW1HnUDqNwuaa (D4 et D5 déjà reportés) ; je relis ensuite ses choix dans la base de la page et les écris ici.
-- **Pièges en cours** : R (`extern/r-source`) est sous GPL : lire et comparer les nombres, ne rien copier ni traduire ligne à ligne ; repartir des articles cités en tête des fichiers de `src/nmath/`.
+- **État** : cadrage D1 à D6 validé par David, aucun code.
+- **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
+- **En attente de David** : rien. Proposition non tranchée : les graphiques de données de D6 forment un lot 3, après les tests.
+- **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes.
 - **Worktree / branche** : aucun pour l'instant.
 
 ## Décisions de cadrage (David, 2026-12-06)
+
+D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pour l'historique).
 
 - **D1 — Variance** : on propose les deux, σ (division par n, celle du programme, décision du 2026-09-16) **et** s (division par n − 1, l'écart type d'échantillon), comme les calculatrices.
 - **D2 — Tests et « l'Atelier ne valide pas »** :
@@ -19,6 +21,13 @@ _Mis à jour le 2026-12-06, ouverture du chantier (aucune PR)._
   - jamais de phrase sur le monde réel (« donc le traitement est efficace ») ; jamais « on accepte H₀ », toujours « on ne rejette pas H₀ ».
 - **D3 — Ordre** : lot 1 = lois de Poisson, Student, khi-deux, avec les quantiles de toutes les lois, et l'aire coloriée sous la courbe ; lot 2 = tests (proportion, Student à un et deux échantillons et apparié, khi-deux d'adéquation et d'indépendance branché sur `.croiser`), intervalles de confiance. Ensuite : hypergéométrique, Fisher, gamma, bêta.
 - **D4 — Graphiques** : à faire, dans l'ordre : aire coloriée sous la courbe ; histogramme d'une liste avec choix des classes ; boîtes à moustaches côte à côte ; théorème central limite en simulation. Plus tard si besoin : diagramme quantile-quantile, fonction de répartition observée. Écartée : la courbe de densité lissée (réglage de largeur, confusion avec la densité d'une loi).
+- **D6 — Représentations graphiques** (page à cocher https://claude.ai/artifact/9gGAhooTwtW1HnUDqNwuaa, 28 fiches, réponses relues le 2026-12-06 ; reprend et complète D4) :
+  - **Garder (16)** :
+    - lot 1, lois : aire coloriée aux bornes qu'on fait glisser ; densité et fonction de répartition côte à côte, reliées par un curseur ; paramètres de la loi au curseur ; deux lois superposées (approximations) ; quantile lu à l'envers ;
+    - lot 2, tests : dessin d'un test (loi sous H₀, zone de rejet, valeur observée, p-valeur) ; tableau observé / attendu / contributions au khi-deux ; diagramme en mosaïque d'un tableau croisé ; cent intervalles de confiance (ceux qui ratent en rouge) ;
+    - données et simulation : histogramme d'une liste, classes réglables ; boîtes à moustaches côte à côte ; diagramme en points ; nuage aux points qu'on déplace (droite et r en direct) ; carrés des écarts dessinés ; théorème central limite en simulation ; loi des grands nombres (existe déjà, à garder telle quelle).
+  - **Plus tard (10)** : loi construite en tirant les barres ; univers qui rétrécit (probabilité conditionnelle) ; Bayes et le test médical ; estimation de π au hasard ; rééchantillonnage ; test par permutation ; les deux risques et la puissance ; boîte avec valeurs aberrantes ; courbe des fréquences cumulées dans l'Atelier ; diagramme quantile-quantile.
+  - **Non (2)** : courbe de densité lissée ; matrice de corrélations.
 - **D5 — Hors champ** : modèles linéaires complets, ANOVA, séries temporelles, classification.
 
 ## Références
@@ -31,4 +40,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 
 ## Historique
 
-- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
+- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
