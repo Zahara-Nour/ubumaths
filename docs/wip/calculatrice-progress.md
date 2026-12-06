@@ -2485,3 +2485,36 @@ Q-K10-3 et Q-K10-4 (b)).
 **Tranché (David, 2026-12-06, « je te suis »)** : `u(0) = 5` tapé seul change le premier terme sans
 « Remplacer u ? » (geste voulu, comme `a = 7` ; la décision 32 vise une ligne qui écraserait par
 accident ; « Premier terme changé. » et la bande « Mémoire » le disent).
+
+### K10b — seuil et somme (2026-12-06, branche `feat/calculatrice-k10b`)
+
+Phase 0 : Q-K10-5 (a) et Q-K10-6 (a), validées le 2026-12-06 (§ « K10 — phase 0 »). Les détails
+ci-dessous en découlent ; aucune question neuve.
+
+**Comportements (K10b)** :
+
+- **K10b-N1** `seuil u(n) < 0,01` (commande `.threshold` du registre, en français `seuil`) : le
+  premier rang n, depuis le premier terme, où la condition est vraie ; termes calculés un par un,
+  en une seule passe (récurrente ou explicite). Réponse `n = 7`, et dessous les deux termes qui
+  l'encadrent (« u(6) = 0,015625 et u(7) = 0,0078125. »). Comparateurs `<`, `>`, `⩽`, `⩾`
+  (`<=`, `>=`, `≤`, `≥`). La condition cite les termes de rang n (`u(n)`, `u_n`), d'une ou de
+  plusieurs suites (`u(n) > v(n)`), et n (`u(n) > 2n`), et des valeurs gardées (`a`).
+- **K10b-N2** Comparaison exacte quand les termes et la condition le sont (`u(n) ⩽ 1/8` d'une
+  suite de raison 1/2 s'arrête juste sur 1/8), approchée sinon.
+- **K10b-N3** `somme u de 0 à 10` (commande `.sum`, en français `somme`) : u(0) + … + u(10),
+  exacte si tous les termes le sont (`451/81`), approchée sinon, et répondue comme un calcul
+  (exacte et approchée dessous dans la calculatrice). `u(n)`, `u_n` acceptés pour u ; bornes
+  valuées comme `tabuler` (`a`).
+- **K10b-L1** Seuil non atteint en 1000 termes : « Pas atteint avant n = 1000. » (premier rang 0 ;
+  1001 si la suite commence à 1). Un terme trop grand en chemin : « Pas atteint avant n = 30 :
+  u(30) est trop grand pour être calculé. »
+- **K10b-L2** Somme de plus de 1000 termes : refus qui le dit ; condition vraie dès le premier
+  terme : n = ce rang, une seule valeur dessous.
+- **K10b-E1** Refus en français : pas de comparateur, plusieurs, `u(n+1)` dans un seuil, nom
+  inconnu ou qui n'est pas une suite, expression au lieu d'une suite (`somme 2n+1 de 0 à 10` :
+  « définis-la d'abord »), bornes non entières, début avant le premier rang, fin avant le début,
+  bornes absentes.
+- **K10b-N4** Calculatrice : `seuil` et `somme` acceptés avec Suites (lycée, ou cochée dans une
+  question) ; dans l'application Suites, sous le tableau, une case Seuil (la condition) et une
+  case Somme (la suite, De, À), chacune avec sa réponse.
+- **Revue** : `code-reviewer` en `model: opus` (registre, mathAST). Vu à l'écran : `pnpm voir`.
