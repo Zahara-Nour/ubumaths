@@ -477,9 +477,9 @@ export interface LawScene extends SceneCommon {
 	cdfChart?: CdfScene;
 	/**
 	 * L'Atelier (L1f-b) : `cdfChart` calculée mais repliée, montrée par le bouton
-	 * « Répartition » de la ligne ; absente partout ailleurs
+	 * « Répartition » de la ligne (`true`) ; absente partout ailleurs
 	 */
-	cdfHidden?: true;
+	cdfHidden?: boolean;
 	/**
 	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
 	 * un tableau (K12b) : pour chaque
