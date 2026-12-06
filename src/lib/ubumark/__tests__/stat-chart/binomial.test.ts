@@ -259,12 +259,11 @@ describe('X ~ B(n ; p) — erreurs situées', () => {
 		);
 	});
 
-	it('`probabilités:`, `arrondi:`, `diagramme:` : seulement avec une loi nommée', () => {
+	// `probabilités:` d'une loi écrite à la main : calculées (K12c, loi-tableau-probabilites.test.ts)
+	it('`arrondi:`, `diagramme:` : seulement avec une loi nommée', () => {
 		const named =
 			'seulement avec une loi binomiale, géométrique ou uniforme (X ~ B(n ; p), G(p) ou U(a ; b))';
-		expect(errorOf('X = 0 ; 1\nP = 1/2 ; 1/2\nprobabilités: P(X = 1)')).toBe(
-			`Ligne 3 : probabilités : ${named}`
-		);
+		expect(errorOf('X = 0 ; 1\nP = 1/2 ; 1/2\narrondi: 2')).toBe(`Ligne 3 : arrondi : ${named}`);
 		expect(errorOf('X = 0 ; 1\nP = 1/2 ; 1/2\ndiagramme: oui')).toBe(
 			`Ligne 3 : diagramme : ${named}`
 		);

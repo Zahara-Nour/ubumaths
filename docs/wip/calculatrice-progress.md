@@ -5,17 +5,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3704 (K12b) et la validation de la phase 0 de K12c._
+_Mis à jour le 2026-12-06, pendant K12c (branche `feat/calculatrice-k12c`)._
 
-- **État** : K12b mergée (#3704) : `.loi X 1 ; 2 : 0,5 ; 0,5` au registre (moteur
-  `distribution`), `loi` dans Calculs, Probabilités › Tableau (grille `CalculatorGrid`, partagée
-  avec Statistiques). § « K12b — écriture », « K12b — revue ».
-- **Prochaine action** : écrire K12c (phase 0 validée, § « K12c — phase 0 ») dans un worktree
-  `calculatrice-k12c`, tests rouges d'abord ; puis K11b (attend V188).
+- **État** : K12c écrite (§ « K12c — écriture ») : `probabilités:` d'une loi donnée par un
+  tableau calculée par le bloc ```loi, `.loi … ; P(X ⩾ 2)`, case Question de Probabilités ›
+  Tableau, fraction courte copiable. Tests verts, typecheck 0.
+- **Prochaine action** : PR ouverte, CI puis merge ; puis K11b (attend V188).
 - **En attente de David** : rien.
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
   du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
-- **Worktree / branche** : aucun (K12b retirée).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k12c` · `feat/calculatrice-k12c`.
 
 ---
 
@@ -1980,3 +1979,40 @@ quand elle est courte (dénominateur de 6 chiffres au plus), lois binomiale, gé
 
 **Découpage** : une PR, K12c (bloc + registre + calc). Revue `code-reviewer` Opus (correction
 des réponses). Écran : Playwright Chromium + Claude dans Chrome.
+
+### K12c — écriture (2026-12-06, branche `feat/calculatrice-k12c`)
+
+- **Bloc** : `probabilités:` accepté pour une loi `X = … / P = …` (`parseTableQuery`, type
+  `TableQuery` : bornes telles qu'écrites, strictes ou non) ; la scène additionne en fractions les
+  probabilités des valeurs voulues (`tableQueryLines`), ligne écrite comme E(X)
+  (`exactWithDecimal`, exporté de `statistics/format.ts`), valeur sans arrondi dans
+  `indicatorValues`. Refus : « sachant que », valeur absolue, `P(2X ⩽ 3)` → « pour une loi donnée
+  par un tableau, écrire P(X = a), P(X ⩽ a), P(X ⩾ a) ou P(a ⩽ X ⩽ b) » ; probabilité « ? » →
+  refus. Catalogue des blocs mis à jour.
+- **Registre** : `.loi X … : … ; P(X ⩾ 2) ; P(X = 1)` (les pièces qui commencent par `P(` après
+  les probabilités ; une autre pièce après elles → l'usage) ; `P(X ⩽ 2)` tapé ensuite passe par
+  le bloc (le refus « additionne… » a disparu ; pour une tête de tableau, le bloc dit lui-même les
+  formes). Dans la commande, le refus garde le préfixe « probabilités : » (comme `.binomiale`).
+- **Calc** : `runTableLaw(rows, settings, question)` pose la question avec la loi ; refus de la
+  question → `field: 'question'` (retrouvé en relançant la loi seule), préfixe ôté (aussi pour la
+  binomiale, laissé par la revue de K12a). Écran : case Question sous la réponse ; la toucher
+  remplace la grille par la saisie et ses modèles ; une loi déjà calculée suit la question validée
+  ou vidée. Copie : fraction courte (dénominateur ⩽ 999 999) → « exacte » `\frac{…}{…}` +
+  « approchée » ; décimale exacte → un bouton (lois binomiale, géométrique, tableau).
+- Tests : `loi-tableau-probabilites.test.ts` (20, bloc), `loi-tableau-registre.test.ts` (+8),
+  `probabilites-tableau.test.ts` (+11), `probabilites.test.ts` (+3), `calculs-k12b.test.ts` (+1,
+  1 mis à jour), `probabilites.svelte.test.ts` (+3) ; `binomial.test.ts` mis à jour (`arrondi:`
+  au lieu de `probabilités:` pour le refus d'une loi écrite à la main). 41 rouges sur `main`.
+
+### K12c — revue (2026-12-06, `code-reviewer` Opus : « à corriger », sommes justes)
+
+- **Corrigé** : garde de doc (`ubumark.md` mise à jour ; `utilitaires-et-demos.md` : `Doc-inchangée`) ;
+  une borne trop longue pour les fractions comptait comme absente (`P(X = 99…9)` → 1) → refusée ;
+  une borne en fraction (`P(X ⩽ 1/2)`) → « écrire la borne en décimal » ; `probabilités:` vide
+  avec « ? » ne déclenche plus de refus ; la loi de la grille déjà calculée suit une question
+  changée depuis une autre loi (question commune aux trois).
+- **Vu sans dégât** : sommes (bornes strictes, négatifs, décimaux, `0,50`), alignement
+  `indicators` / `indicatorValues` / `lawQuantities` avec E, V, σ, simulation inchangée,
+  binomiale inchangée, injections (« ; », saut de ligne, `|`).
+- Écran vu (Playwright Chromium, 390 et 1440) : grille, Calculer, case Question → saisie et
+  modèles à la place de la grille, ↵ → `P(X ⩾ 2) = 1/2 = 0,5` ; aucune erreur de console.

@@ -369,18 +369,26 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
 - **Écran** : la phrase (`X suit B(10 ; 0,3)`), E, V, σ, la réponse et le seuil réécrits à
   7 chiffres (`dressLawLines`), puis le tableau et les bâtons du registre (`StatChart`, scène du
   registre sans ses lignes arrondies). Le tableau garde les 3 décimales du dessin. Dans une
-  question, la réponse (valeur approchée ou exacte) et k se copient.
+  question, la réponse (valeur approchée ou exacte) et k se copient. Une valeur qui ne tombe pas
+  juste copie aussi sa fraction quand elle est courte (K12c, dénominateur de 6 chiffres au plus,
+  `MAX_COPIED_DENOMINATOR`) : E = 5/3 → « exacte » (`\frac{5}{3}`) et « approchée » (1,666667) ;
+  au-delà (B(10 ; 0,3)) ou σ irrationnel, l'approchée seule ; une décimale exacte, un bouton.
 - **Tableau** (K12b, Q-K12-2 (a)) : la grille Valeur | Probabilité (`CalculatorGrid`, 12 lignes
   au plus comme le bloc ```loi, `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
   `.distribution X v1 ; v2 : p1 ; p2` au registre (`runTableLaw`) : la phrase, puis E, V, σ,
   exactes quand elles le sont (`E(X) = 21/10 = 2,1`), sinon à 7 chiffres, chacune copiable dans
-  une question. Une case qui n'est pas un nombre écrit (`cellText` de Statistiques : ni lettre,
+  une question. Une case « Question » sous la réponse (K12c, mêmes modèles à trous) : la toucher
+  remplace la grille par la saisie ; la question part avec la loi
+  (`.distribution X … : … ; P(X ⩾ 2)`), le bloc calcule la somme exacte
+  (`P(X ⩾ 2) = 1/2 = 0,5`), copiable ; une loi déjà calculée suit la question validée ou vidée.
+  Question refusée (mal écrite, `P(X > 1 | X > 0)`) : la case Question marquée, la phrase dite
+  sans le préfixe « probabilités : » du bloc (de même pour la binomiale). Une case qui n'est pas un nombre écrit (`cellText` de Statistiques : ni lettre,
   ni « ; », ni « : ») ou une valeur sans sa probabilité est marquée ; somme ≠ 1, valeur en
   double… : la phrase du registre mot pour mot. Une case modifiée efface le résultat.
 - **`binomiale`, `géométrique`, `loi` tapés dans Calculs** (décision 22) : acceptés dès que
   Probabilités est là ; la loi est retenue (`P(X ⩽ 4)`, `E(X)` tapés ensuite), pas gardée au
-  rechargement. `P(X ⩽ a)` après `loi` est refusé par le registre (le bloc ne le calcule pas
-  pour un tableau).
+  rechargement. `P(X ⩽ a)` après `loi` : la somme exacte du bloc (K12c,
+  `P(X ⩽ 2) = 7/10 = 0,7`, à 7 chiffres quand elle ne tombe pas juste).
 - **Gardée** : champ `probabilites` de l'état (cases telles que tapées, 200 caractères, liste
   blanche `isSafeLatex` ; abîmées → cases vides ; la grille du tableau dans `rows`, abîmée →
   grille vide, les cases restent) ; question : le temps de la question.

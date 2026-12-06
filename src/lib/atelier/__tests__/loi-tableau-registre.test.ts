@@ -137,13 +137,6 @@ describe('.loi : limites et refus, la phrase du bloc mot pour mot', () => {
 		);
 	});
 
-	it('P(X ⩽ 2) : la loi d’un tableau ne le calcule pas, et le dit', () => {
-		const message =
-			'La loi de X est donnée par un tableau : additionne les probabilités des valeurs voulues';
-		expect(inAtelier(TABLE, 'P(X ⩽ 2)')).toBe(`REFUS: ${message}`);
-		expect(inTerminal(TABLE, 'P(X ⩽ 2)')).toBe(message);
-	});
-
 	it('X = 5 après la loi : la loi dite en français (V202)', () => {
 		expect(inAtelier(TABLE, 'X = 5')).toBe(
 			`REFUS: X est déjà une variable aléatoire (${SENTENCE}) : choisis une autre lettre`
@@ -152,5 +145,47 @@ describe('.loi : limites et refus, la phrase du bloc mot pour mot', () => {
 
 	it('sans loi, le refus cite aussi .loi', () => {
 		expect(inAtelier('E(Y)')).toContain('.normale, .loi)');
+	});
+});
+
+describe('.loi : probabilités (K12c, calculées par le bloc ```loi)', () => {
+	const forms =
+		'pour une loi donnée par un tableau, écrire P(X = a), P(X ⩽ a), P(X ⩾ a) ou P(a ⩽ X ⩽ b)';
+
+	it('P(X ⩽ 2) tapé ensuite relit la loi retenue, partout la même réponse', () => {
+		expect(inAtelier(TABLE, 'P(X ⩽ 2)')).toBe('P(X ⩽ 2) = 7/10 = 0,7');
+		expect(inTerminal(TABLE, 'P(X ⩽ 2)')).toBe('P(X ⩽ 2) = 7/10 = 0,7');
+		expect(inTerminal(TABLE, 'P(X = 5)')).toBe('P(X = 5) = 0');
+		expect(inAtelier(TABLE, 'P(X ⩾ 2) ; E(X)')).toBe('P(X ⩾ 2) = 4/5 = 0,8\nE(X) = 21/10 = 2,1');
+	});
+
+	it('la question après les probabilités, comme pour .binomiale', () => {
+		const line = `${TABLE} ; P(X ⩾ 2) ; P(X = 1)`;
+		expect(inTerminal(line)).toBe(
+			`${SENTENCE}\nE(X) = 21/10 = 2,1\nV(X) = 49/100 = 0,49\nσ(X) = 7/10 = 0,7\nP(X ⩾ 2) = 4/5 = 0,8\nP(X = 1) = 1/5 = 0,2`
+		);
+		const quantities = registry(line).quantities ?? [];
+		const byId = Object.fromEntries(quantities.map((quantity) => [quantity.id, quantity]));
+		expect(byId.probability1).toMatchObject({ fraction: '4/5', value: 0.8, exact: true });
+		expect(byId.probability2).toMatchObject({ fraction: '1/5', value: 0.2 });
+	});
+
+	it('la tête retenue ne garde pas la question', () => {
+		expect(inAtelier(`${TABLE} ; P(X ⩾ 2)`, 'E(X)')).toBe('E(X) = 21/10 = 2,1');
+	});
+
+	it.each(['P(X > 1 | X > 0)', 'P(|X - 1| ⩽ 1)', 'P(2X ⩽ 3)'])(
+		'%s : refus qui dit les formes prises en charge',
+		(query) => {
+			expect(inAtelier(TABLE, query)).toBe(`REFUS: ${forms}`);
+			// Dans la commande, le préfixe du bloc reste, comme pour .binomiale
+			expect(inTerminal(`${TABLE} ; ${query}`)).toBe(`probabilités : ${forms}`);
+		}
+	);
+
+	it('une option qui n’est pas une probabilité, après la question : l’usage', () => {
+		expect(inTerminal(`${TABLE} ; P(X ⩾ 2) ; 0,5`)).toBe(
+			'Écris les probabilités demandées après la loi, comme .loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3 ; P(X ⩾ 2)'
+		);
 	});
 });

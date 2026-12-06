@@ -73,14 +73,19 @@ export type LawOutcome =
 			readonly chart: StatChartScene;
 	  };
 
-/** La loi de la grille (K12b) : E, V, σ copiables, ou la case qui ne va pas. */
+/**
+ * La loi de la grille (K12b) : E, V, σ copiables, et la réponse à la question
+ * (K12c), ou la case qui ne va pas.
+ */
 export type TableLawOutcome =
 	| {
 			readonly kind: 'refusal';
 			readonly message: string;
-			/** La case à marquer ; absente : le refus porte sur la loi (somme ≠ 1) */
+			/** La case de la grille à marquer ; absente : le refus porte sur la loi (somme ≠ 1) */
 			readonly row?: number;
 			readonly column?: StatColumn;
+			/** La case Question à marquer (K12c) */
+			readonly field?: 'question';
 	  }
 	| {
 			readonly kind: 'law';
@@ -88,6 +93,8 @@ export type TableLawOutcome =
 			readonly sentence: string;
 			/** E, V, σ, chacune copiable dans une question */
 			readonly moments: readonly LawLine[];
+			/** `P(X ⩾ 2) = 1/2 = 0,5`, copiable ; null : aucune question */
+			readonly answer: LawLine | null;
 	  };
 
 export interface LawSettings {
@@ -127,6 +134,18 @@ const NOT_A_NUMBER = 'Écris un nombre.';
 const NOT_A_PROBABILITY = 'Écris une probabilité, comme P(X ⩽ 4).';
 const ONE_PROBABILITY = 'Écris une seule probabilité, comme P(X ⩽ 4).';
 const NO_VALUE = 'Entre au moins une valeur et sa probabilité.';
+
+/**
+ * La plus grande fraction copiée telle quelle (K12c) : dénominateur de 6 chiffres
+ * au plus ; au-delà (B(10 ; 0,3), P(X = 10)), la valeur décimale seule.
+ */
+const MAX_COPIED_DENOMINATOR = 999_999n;
+
+/** Une fraction du registre (`-2/9`) : groupes numérateur, dénominateur */
+const QUANTITY_FRACTION = /^(-?)(\d+)\/(\d+)$/;
+
+/** Le préfixe d'un refus du bloc sur la question (`probabilités : …`) */
+const QUERY_PREFIX = /^probabilités : /;
 
 /** Une case de probabilité en pourcentage : `25\%`, `25 %` (groupe 1 : le nombre) */
 const PERCENT_CELL = /^(.*?)\s*\\?%\s*$/;
@@ -190,14 +209,29 @@ function lawLine(
 	return [head, ...options].join(' ; ');
 }
 
-/** Ce que copie une grandeur : sa valeur montrée, à 7 chiffres. */
+/** La fraction d'une grandeur en LaTeX (`\frac{2}{9}`), si elle est courte ; sinon null. */
+function shortFraction(quantity: AnswerQuantity): string | null {
+	const match = QUANTITY_FRACTION.exec(quantity.fraction ?? '');
+	if (match === null || BigInt(match[3]) > MAX_COPIED_DENOMINATOR) return null;
+	return `${match[1]}\\frac{${match[2]}}{${match[3]}}`;
+}
+
+/**
+ * Ce que copie une grandeur : sa valeur montrée, à 7 chiffres ; une valeur qui
+ * ne tombe pas juste copie aussi sa fraction, quand elle est courte (K12c :
+ * E = 5/3 → `\frac{5}{3}` et 1,666667).
+ */
 function choicesOf(quantity: AnswerQuantity | undefined, label: string): CopyChoice[] {
 	if (quantity === undefined) return [];
 	const shown = shownQuantity(quantity);
 	if (quantity.id === 'threshold') return [{ kind: 'exact', label, latex: shown.latex }];
-	return shown.relation === '='
-		? [{ kind: 'exact', label: 'Valeur exacte', latex: shown.latex }]
-		: [{ kind: 'approx', label: 'Valeur approchée', latex: shown.latex }];
+	if (shown.relation === '=')
+		return [{ kind: 'exact', label: 'Valeur exacte', latex: shown.latex }];
+	const approx: CopyChoice = { kind: 'approx', label: 'Valeur approchée', latex: shown.latex };
+	const fraction = shortFraction(quantity);
+	return fraction === null
+		? [approx]
+		: [{ kind: 'exact', label: 'Valeur exacte', latex: fraction }, approx];
 }
 
 /**
@@ -261,7 +295,12 @@ export function runLaw(settings: ProbabilitesSettings, lawSettings: LawSettings)
 	if (!result.success || result.chart === undefined) {
 		const message = result.error?.message || result.output || 'Cette loi ne se calcule pas.';
 		const field = failedField(settings, values, options.question, message, lawSettings);
-		return { kind: 'refusal', field, message };
+		// Le préfixe du bloc se lit mal sous la case Question (revue de K12a)
+		return {
+			kind: 'refusal',
+			field,
+			message: field === 'question' ? message.replace(QUERY_PREFIX, '') : message
+		};
 	}
 
 	const quantities = result.quantities ?? [];
@@ -321,40 +360,72 @@ function tableLine(
 	return { line: `.distribution ${VARIABLE} ${values.join(' ; ')} : ${probabilities.join(' ; ')}` };
 }
 
-/**
- * La loi de la grille (K12b, Q-K12-2 (a)) : la ligne `.distribution …` au
- * registre, le même calcul que le bloc ```loi d'une fiche ; E, V, σ à 7 chiffres
- * (Q-K12-1 (a)), la phrase du registre mot pour mot quand il refuse.
- */
-export function runTableLaw(rows: readonly StatRow[], settings: LawSettings): TableLawOutcome {
-	const built = tableLine(rows, settings);
-	if (!('line' in built)) return built;
+type RegistryResult = ReturnType<CalculsEngine['registry']['executeTyped']>;
+
+/** Une ligne de la grille au registre ; null : une case trop imbriquée (L150) */
+function runTableLine(line: string, settings: LawSettings): RegistryResult | null {
 	// Aucun nom dans une case (lettres refusées) : le contexte d'une mémoire vide
 	const context = contextOf(createNameMemory(), 'rad');
-	let result: ReturnType<CalculsEngine['registry']['executeTyped']> | null;
 	try {
-		result = settings.engine.registry.executeTyped(built.line, context);
+		return settings.engine.registry.executeTyped(line, context);
 	} catch (cause) {
 		// Une case trop imbriquée (L150) : marquée comme dans Statistiques
 		if (!(cause instanceof SecurityError)) throw cause;
-		result = null;
+		return null;
 	}
+}
+
+function refusalText(result: RegistryResult | null): string {
+	return result?.error?.message || result?.output || 'Cette loi ne se calcule pas.';
+}
+
+/**
+ * La loi de la grille (K12b, Q-K12-2 (a)) : la ligne `.distribution …` au
+ * registre, le même calcul que le bloc ```loi d'une fiche ; E, V, σ à 7 chiffres
+ * (Q-K12-1 (a)), la phrase du registre mot pour mot quand il refuse. `question`
+ * (K12c, LaTeX de la case) : `P(X ⩾ 2)` posée après les probabilités, calculée
+ * par le bloc ; refusée, la case Question est marquée.
+ */
+export function runTableLaw(
+	rows: readonly StatRow[],
+	settings: LawSettings,
+	question = ''
+): TableLawOutcome {
+	const built = tableLine(rows, settings);
+	if (!('line' in built)) return built;
+	let asked: string | null = null;
+	if (question.trim() !== '') {
+		const read = questionText(question, settings);
+		if ('refused' in read) return { kind: 'refusal', field: 'question', message: read.refused };
+		asked = read.text;
+	}
+	const result = runTableLine(asked === null ? built.line : `${built.line} ; ${asked}`, settings);
 	if (result === null || !result.success) {
 		const cell = unreadableCell(rows, settings.engine);
 		if (cell !== null) return { kind: 'refusal', ...cell, message: NOT_A_NUMBER };
-		return {
-			kind: 'refusal',
-			message: result?.error?.message || result?.output || 'Cette loi ne se calcule pas.'
-		};
+		// La loi seule passe : la question est en cause
+		if (asked !== null && runTableLine(built.line, settings)?.success === true) {
+			return {
+				kind: 'refusal',
+				field: 'question',
+				message: refusalText(result).replace(QUERY_PREFIX, '')
+			};
+		}
+		return { kind: 'refusal', message: refusalText(result) };
 	}
 	const quantities = result.quantities ?? [];
 	const lines = dressLawLines(result.output, quantities).split('\n');
 	const find = (id: string) => quantities.find((quantity) => quantity.id === id);
+	const answerText = asked === null ? undefined : lines.find((entry) => entry.startsWith('P('));
 	return {
 		kind: 'law',
 		sentence: lines[0],
 		moments: lines
 			.filter((entry) => /^[EVσ]\(/.test(entry))
-			.map((text) => ({ text, choices: choicesOf(find(MOMENT_IDS[text[0]]), '') }))
+			.map((text) => ({ text, choices: choicesOf(find(MOMENT_IDS[text[0]]), '') })),
+		answer:
+			answerText === undefined
+				? null
+				: { text: answerText, choices: choicesOf(find('probability1'), '') }
 	};
 }

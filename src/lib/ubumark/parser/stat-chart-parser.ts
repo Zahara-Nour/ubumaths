@@ -80,7 +80,8 @@ import {
 	type StatChartReading,
 	type StatChartSpec,
 	type StatChartUnit,
-	type QueryInterval
+	type QueryInterval,
+	type TableQuery
 } from '../types/stat-chart';
 import { COURBE_COLORS, COURBE_SIZES, type CourbeColor, type CourbeSize } from '../types/courbe';
 import { resolveNamedColor } from '#lib/theme/named-colors.ts';
@@ -1901,6 +1902,54 @@ function parseQuery(
 	return { display, low, high };
 }
 
+/** Les formes de `probabilités:` pour une loi donnée par un tableau (K12c du chantier calculatrice) */
+function tableQueryForms(name: string): string {
+	return `probabilités : pour une loi donnée par un tableau, écrire P(${name} = a), P(${name} ⩽ a), P(${name} ⩾ a) ou P(a ⩽ ${name} ⩽ b)`;
+}
+
+/**
+ * Une ligne de `probabilités:` d'une loi donnée par un tableau (K12c) : les bornes
+ * TELLES QU'ÉCRITES, les valeurs n'étant pas des entiers consécutifs. Ni
+ * « sachant que » ni valeur absolue. Rend le message d'erreur, sans « Ligne n : ».
+ */
+function parseTableQuery(text: string, name: string): TableQuery | string {
+	const one = QUERY_ONE_SIDE.exec(text);
+	if (!one && !QUERY_TWO_SIDES.test(text)) {
+		// `P(X ⩽ 1/2)` : la bonne forme, mais une borne en fraction (revue de K12c)
+		if (/\d\s*\/\s*\d/.test(text)) {
+			return `probabilités : « ${text} » : écrire la borne en décimal (0,5), pas en fraction`;
+		}
+		return tableQueryForms(name);
+	}
+	// Une borne que les fractions ne lisent pas (trop de chiffres) compterait comme absente (revue)
+	const bounds = one ? [one[3]] : [QUERY_TWO_SIDES.exec(text)![1], QUERY_TWO_SIDES.exec(text)![5]];
+	if (bounds.some((bound) => Fraction.parse(bound) === null)) {
+		return `probabilités : « ${text} » : une borne a trop de chiffres`;
+	}
+	// Variable et ordre des bornes : les contrôles et les messages de toutes les lois
+	const checked = parseQuery(text, name, -Infinity, Infinity);
+	if (typeof checked === 'string') return checked;
+	if (one) {
+		const op = QUERY_OPERATORS[one[2]];
+		const x = one[3];
+		return {
+			display: checked.display,
+			low: op === '=' || op === '⩾' || op === '>' ? x : null,
+			lowStrict: op === '>',
+			high: op === '=' || op === '⩽' || op === '<' ? x : null,
+			highStrict: op === '<'
+		};
+	}
+	const two = QUERY_TWO_SIDES.exec(text)!;
+	return {
+		display: checked.display,
+		low: two[1],
+		lowStrict: QUERY_OPERATORS[two[2]] === '<',
+		high: two[5],
+		highStrict: QUERY_OPERATORS[two[4]] === '<'
+	};
+}
+
 /** `P(|X| ⩽ 1,96)`, `P(|X − 3| > 1)`, `P(|X + 2| < 0,5)` : centre et rayon */
 const QUERY_ABSOLUTE = new RegExp(
 	`^P\\(\\s*\\|\\s*([A-Za-z])\\s*(?:([-−+])\\s*(\\d+(?:[.,]\\d+)?)\\s*)?\\|\\s*${OPERATOR}\\s*(${PLAIN_NUMBER})\\s*\\)$`
@@ -2632,8 +2681,15 @@ function checkLaw(
 		);
 	}
 
+	const queriesLine = optionLines.probabilites ?? 0;
 	const known = probs.filter((p): p is Fraction => p !== null);
 	if (known.length < probs.length) {
+		if ((options.binomialQueries ?? '').trim() !== '') {
+			return at(
+				queriesLine,
+				'probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue'
+			);
+		}
 		if (options.lawIndicators.length > 0) {
 			return at(
 				optionLines.indicateurs ?? 0,
@@ -2661,6 +2717,15 @@ function checkLaw(
 		if (outcome !== null && !outcome.ok) return at(probabilities.line, outcome.message);
 	}
 
+	// `probabilités:` (K12c du chantier calculatrice) : le même calcul que E(X)
+	const tableQueries: TableQuery[] = [];
+	for (const raw of (options.binomialQueries ?? '').split(';')) {
+		if (raw.trim() === '') continue;
+		const query = parseTableQuery(raw.trim(), variable.name);
+		if (typeof query === 'string') return at(queriesLine, query);
+		tableQueries.push(query);
+	}
+
 	const masked: number[] = [];
 	for (const raw of options.lawMasked) {
 		const wanted = Fraction.parse(raw);
@@ -2678,6 +2743,7 @@ function checkLaw(
 			probabilities: probabilities.texts,
 			masked,
 			indicators: options.lawIndicators,
+			...(tableQueries.length > 0 && { tableQueries }),
 			binomial: null,
 			geometric: null,
 			uniform: null,
@@ -4075,7 +4141,15 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		});
 	}
 	for (const key of ['probabilites', 'arrondi', 'diagramme', 'intervalle', 'seuil'] as const) {
-		if (errors.length === 0 && seenOptions.has(key) && lawBinomial === null && lawNamed === null) {
+		// `probabilités:` d'une loi donnée par un tableau : calculées par `checkLaw` (K12c)
+		const tableQueries = key === 'probabilites' && kind === 'loi';
+		if (
+			errors.length === 0 &&
+			seenOptions.has(key) &&
+			lawBinomial === null &&
+			lawNamed === null &&
+			!tableQueries
+		) {
 			const line = optionLines[key] ?? 0;
 			// `probabilités:`, `arrondi:`, `diagramme:` : les trois lois nommées (manche 13)
 			const laws =

@@ -258,7 +258,11 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   le flottant seul au-delà de 400 chiffres), que `lawQuantities` met dans `value` et `fraction`
   des grandeurs, K12a de la calculatrice, 2026-12-06 ; `.loi X v1 ; v2 : p1 ; p2`
   (`distribution`, la loi d'un tableau posée au bloc ```loi, même calcul `randomVariable`, ses
-  E, V, σ aussi sans arrondi), K12b, 2026-12-06 ;
+  E, V, σ aussi sans arrondi), K12b, 2026-12-06 ; `probabilités:` d'une loi donnée par un
+  tableau (`parseTableQuery` au parseur, `TableQuery` ; `tableQueryLines` dans la scène : somme
+  exacte des probabilités des valeurs voulues, bornes comparées en fractions, écrite comme E(X)
+  par `exactWithDecimal` — `P(X ⩾ 2) = 1/2 = 0,5`, 0 hors du tableau ; ni « sachant que » ni
+  valeur absolue ; refusée avec une probabilité « ? »), K12c, 2026-12-06 ;
   l'Atelier, `pnpm math` et la calculatrice passent par là) et `law-lines.ts`
   (`typedLawRefusal` : `X suit B(…)` recopié de la console dit la commande à taper, 2026-10-26),
   `src/lib/components/atelier/DataView.svelte` (la grille :

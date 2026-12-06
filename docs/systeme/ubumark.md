@@ -1220,6 +1220,14 @@ Danse = 7            ```                                     ```
   étage : écran (`StatChart`, `.stat-fraction`, « 1/5 » pour les lecteurs d'écran), PDF
   (`$display(frac(1, 5))$`) ; `text` et la description gardent « Orange — 1/5 ». Le numéro reste dans la
   part ; disque et demi-disque — `src/lib/ubumark/__tests__/stat-chart/etiquettes-fractions.test.ts`.
+- ` ```loi ` donnée par un tableau (`X = …`, `P = …`) avec **`probabilités:`** (K12c du chantier
+  calculatrice, 2026-12-06) : `P(X = a)`, `P(X ⩽ a)`, `<`, `⩾`, `>`, `P(a ⩽ X ⩽ b)` ; somme exacte
+  des probabilités des valeurs voulues, écrite comme E(X) sous le tableau (`P(X ⩾ 2) = 1/2 = 0,5`,
+  0 hors du tableau), après E, V, σ. Parseur : `parseTableQuery` → `LawData.tableQueries`
+  (`TableQuery`, bornes telles qu'écrites) ; scène : `tableQueryLines`, valeurs sans arrondi dans
+  `indicatorValues`. Refusées : « sachant que », valeur absolue, autre forme (le message dit les
+  formes prises en charge), et avec une probabilité « ? » —
+  `src/lib/ubumark/__tests__/stat-chart/loi-tableau-probabilites.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`

@@ -140,3 +140,26 @@ describe('Probabilités — erreur', () => {
 		});
 	});
 });
+
+describe('Probabilités — copie de la fraction courte (K12c)', () => {
+	it('G(1/3), P(X = 2) = 2/9 : exacte et approchée', () => {
+		const answer = law({ law: 'geometrique', p: '\\frac{1}{3}', question: 'P(X=2)' }).answer;
+		expect(answer?.text).toBe('P(X = 2) ≈ 0,2222222');
+		expect(answer?.choices).toEqual([
+			{ kind: 'exact', label: 'Valeur exacte', latex: '\\frac{2}{9}' },
+			{ kind: 'approx', label: 'Valeur approchée', latex: '0{,}2222222' }
+		]);
+	});
+
+	it('B(10 ; 0,3), P(X = 10) : dénominateur de plus de 6 chiffres, la décimale seule', () => {
+		const answer = law({ n: '10', p: '0{,}3', question: 'P(X=10)' }).answer;
+		expect(answer?.choices).toEqual([
+			{ kind: 'exact', label: 'Valeur exacte', latex: '5{,}9049 \\times 10^{-6}' }
+		]);
+	});
+
+	it('G(1/2), P(X = 3) = 1/8 = 0,125 : décimale exacte, un seul bouton', () => {
+		const answer = law({ law: 'geometrique', p: '\\frac{1}{2}', question: 'P(X=3)' }).answer;
+		expect(answer?.choices).toEqual([{ kind: 'exact', label: 'Valeur exacte', latex: '0{,}125' }]);
+	});
+});
