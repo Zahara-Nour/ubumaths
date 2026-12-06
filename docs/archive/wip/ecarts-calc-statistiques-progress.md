@@ -1,10 +1,10 @@
 # Lot d'écarts `calc-statistiques` — journal
 
-> Lot de [`ecarts-lots.md`](ecarts-lots.md), ouvert le 2026-12-06 par `pnpm ecarts lancer`. Écart : L150.
+> Lot de [`ecarts-lots.md`](../../wip/ecarts-lots.md), ouvert le 2026-12-06 par `pnpm ecarts lancer`. Écart : L150.
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la PR._
+_Mis à jour le 2026-12-06, après #3701 : lot fini, journal archivé._
 
 - **État** : L150 reproduit (case `(((…1…)))` à 150 niveaux → `SecurityError AST depth 151` hors de
   `runStatistics`), corrigé : la case est marquée « Écris un nombre. », comme toute case illisible.
