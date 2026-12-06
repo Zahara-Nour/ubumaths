@@ -182,6 +182,27 @@ function lawOptions(rest: string | undefined): string[] {
 		.filter((o) => o !== '');
 }
 
+/** La ligne du bloc qui dessine F à côté de la loi (L1f) */
+const CDF_LINE = 'répartition: oui';
+
+/**
+ * Le bouton « Répartition » de l'Atelier (L1f-b, phase 0 § 6f) : une loi dessinée
+ * sans `répartition: oui` reçoit quand même F, repliée (`cdfHidden`) — mêmes
+ * lignes, même description (vérifié pour toutes les familles). Une loi qui ne
+ * dessine pas F (tableau, B(100 ; 0,3) sans bâtons) reste telle quelle.
+ */
+function withFoldedCdf(lines: readonly string[], scene: StatChartScene): StatChartScene {
+	if (lines.includes(CDF_LINE) || scene.kind !== 'loi' || scene.cdfChart !== undefined) {
+		return scene;
+	}
+	if (scene.densityChart === undefined && scene.chart === undefined) return scene;
+	const node = parseStatChartContent('loi', [...lines, CDF_LINE].join('\n'));
+	if (node.spec === null) return scene;
+	const withCdf = buildStatChartScene(node.spec, { locale: 'fr' });
+	if (withCdf.kind !== 'loi' || withCdf.cdfChart === undefined) return scene;
+	return { ...withCdf, cdfHidden: true };
+}
+
 /**
  * Le bloc d'une fiche, analysé et dessiné comme tel (`lines[0]` : sa ligne de tête) : mêmes messages (sans
  * « Ligne N : »), mêmes valeurs. `text` : la ligne de l'historique, ou null
@@ -199,7 +220,7 @@ function runLawBlock(
 		const message = node.errors[0]?.message ?? `Écris la commande ainsi : ${example}`;
 		return { ok: false, message: message.replace(/^Ligne \d+ : /, '') };
 	}
-	const chart = buildStatChartScene(node.spec, { locale: 'fr' });
+	const chart = withFoldedCdf(lines, buildStatChartScene(node.spec, { locale: 'fr' }));
 	// « loi uniforme sur … » : « X suit LA loi uniforme sur … »
 	const name = chart.accessibleTitle.replace(/^Loi de [A-Z] : /, '').replace(/^loi /, 'la loi ');
 	return { ok: true, text: text ?? `${variable} suit ${name}`, chart, variable, head: lines[0] };
@@ -695,13 +716,14 @@ export function lawSum(line: string, lawOf: LawOf): LawCommandResult {
 	const written = `${sum.variable} = ${sum.left} + ${sum.right}`;
 	// `S = X + X` : le bloc refuse (une seule loi suffit à le dire)
 	const head = [written, ...operands, ...(operands.length === 1 ? operands : [])].join('\n');
-	const node = parseStatChartContent('loi', [head, INDICATORS, 'diagramme: oui'].join('\n'));
+	const lines = [head, INDICATORS, 'diagramme: oui'];
+	const node = parseStatChartContent('loi', lines.join('\n'));
 	if (node.spec === null || node.spec.law === null) {
 		const message = node.errors[0]?.message ?? 'Écris la somme ainsi : S = X + Y';
 		return { ok: false, message: message.replace(/^Ligne \d+ : /, '') };
 	}
 	const law = node.spec.law;
-	const chart = buildStatChartScene(node.spec, { locale: 'fr' });
+	const chart = withFoldedCdf(lines, buildStatChartScene(node.spec, { locale: 'fr' }));
 	const independent = `${written}, ${sum.left} et ${sum.right} supposées indépendantes`;
 	const family = law.sum?.family ?? null;
 	const values = law.values;

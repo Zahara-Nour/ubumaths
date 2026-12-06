@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3732 (L1f-a)._
+_Mis à jour le 2026-12-06, L1f-b prête (PR à ouvrir / ouverte)._
 
-- **État** : L1a à L1e mergées, #3725, #3728, **L1f-a mergée (#3732)** : F dessinée à côté de la loi, quantile lu sur F, écran et PDF. Reste **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier pour afficher F.
-- **Prochaine action** : L1f-b — phase 0 VALIDÉE (§ 6f de la phase 0, « je suis tes recos », Q-F-1 à Q-F-4 en (a)) : coder (tests d’abord).
-- **En attente de David** : rien.
-- **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
-- **Worktree / branche** : aucun (L1f-a retiré) ; L1f-b : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
+- **État** : L1a à L1f-a mergées. **L1f-b codée, revue faite** : curseur sous les deux dessins (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier ; tests verts, rendu vu (`test:verifs`).
+- **Prochaine action** : PR de L1f-b, CI, merge ; puis L1g (poignées de l'aire, Atelier seulement, Q-L1-6) — phase 0 § 6a déjà écrite.
+- **En attente de David** : rien (Q-F-4 : le choix du bouton vaut tant que la page est ouverte, signalé).
+- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f-b`, `feat/lois-post-bac-l1f-b`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -312,6 +312,22 @@ Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phas
     sans le dire ; 11 graduations serrées en taille `petite` (vu dans le PDF : lisible) ; étiquette
     de lecture près de `xMax` qui peut déborder ; bâtons et escalier non alignés horizontalement
     (axe par rang contre axe numérique).
+
+## PR L1f-b — curseur et bouton « Répartition » (2026-12-06, en cours)
+
+Worktree `ubumaths-wt-lois-post-bac-l1f-b`, branche `feat/lois-post-bac-l1f-b`. Phase 0 § 6f, validée.
+
+- Conception : le curseur est calculé d'avance dans la scène (`CdfScene.cursor` : positions, hauteur
+  F(x), texte « F(1,2) = P(Y ⩽ 1,2) ≈ 0,885 ») ; le composant réutilise les dessins existants
+  (aire de la densité, lecture en pointillés de F, bâtons en couleur / gris).
+- Q-F-1 : contexte `law-cursor` coupé dans les énoncés de question (QuestionCard, FlashCard) et les
+  exercices de fiche de l'élève (ExerciseDisplay, ExerciseModal).
+- Q-F-4 : une ligne rechargée n'a plus de dessin (vrai pour tous les dessins) : le choix vaut tant
+  que la page est ouverte.
+- Revue Sonnet (2026-12-06), aucun bloquant : curseur oublié dans `exercises/ExerciseDisplay`
+  (page d'exercice de l'élève) → coupé ; `{#key}` autour de `LawCdfPair` (une autre loi : le
+  curseur repart de la médiane) ; G(0,01), bâtons coupés avant 0,5 : départ au dernier bâton
+  (testé). Laissé : l'aimantation aux entiers s'applique quel que soit le pas (sans effet faux).
 
 ## À la clôture
 

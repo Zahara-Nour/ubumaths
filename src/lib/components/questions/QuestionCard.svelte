@@ -40,6 +40,7 @@
 	import { MarkdownRenderer } from '#lib/components/markdown/index.ts';
 	import { templateGenericFunctions } from '#lib/questions/generic-functions.ts';
 	import { provideCapitalPairs } from '#lib/components/markdown/content-capital-pairs.ts';
+	import { provideLawCursorOff } from '#lib/components/markdown/law-cursor.ts';
 	import {
 		digitGroupingOf,
 		provideDigitGrouping
@@ -127,6 +128,8 @@
 	// Sens de `AB` de l'instance (longueur ou produit) : posé pour toutes les formules
 	// en syntaxe maison rendues dans cette carte ; absent (instance d'avant) : produit
 	provideCapitalPairs(() => instance.capitalPairs);
+	// Curseur des lois coupé : il écrirait P(X ⩽ x), la réponse d'une question (Q-F-1, L1f-b)
+	provideLawCursorOff();
 	// Seuil des espaces de groupement : « Espaces dès 4 chiffres » du modèle, sinon BIPM
 	provideDigitGrouping(() => digitGroupingOf(instance));
 	const prefilledGrouping = () => {

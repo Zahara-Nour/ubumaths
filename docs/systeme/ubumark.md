@@ -1307,6 +1307,22 @@ Danse = 7            ```                                     ```
   loi, avec diagramme: oui ») ; une loi donnée par un tableau refuse `répartition:` (pas de dessin) —
   `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts`,
   `src/lib/components/markdown/nodes/__tests__/StatChart-repartition.svelte.test.ts`.
+- ` ```loi ` : le **curseur** qui relie la loi et F (chantier lois-post-bac, PR L1f-b, 2026-12-06,
+  phase 0 § 6f). La scène calcule d'avance ses positions (`CdfScene.cursor`, `cdfCursor`) : loi à
+  densité, un pas rond (la puissance de 10 la plus proche du centième de la largeur) d'un bord du
+  cadre à l'autre ; loi discrète, les valeurs des bâtons dessinés. Chaque position porte F(x), sa
+  valeur courte pour l'axe et sa phrase « F(1,2) = P(Y ⩽ 1,2) ≈ 0,885 », écrite comme `P(Y ⩽ 1,2)`
+  tapé (par les queues, `floatProbabilityText` ; exacte pour l'uniforme ; une somme calculée : le
+  cumul des bâtons). Départ : la médiane. Pas de curseur pour deux lois superposées (Q-F-2).
+  Écran : `LawCdfPair.svelte` (les deux dessins côte à côte, la réglette, le doigt glissé sur un
+  dessin par la prop `pick` de `StatChart`, aimanté aux entiers pour une densité) dessine l'aire
+  jusqu'à x (ou les bâtons jusqu'à x en couleur, les autres en gris) et la lecture de F(x) en
+  réutilisant `area`, `highlighted` et `readings`. Ce qui était déjà dessiné (aire d'un événement,
+  quantile) reste jusqu'au premier geste ; « Revenir » le remet (Q-F-3). Coupé dans un énoncé de
+  question ou un exercice à faire (`components/markdown/law-cursor.ts`, `provideLawCursorOff`,
+  Q-F-1) ; PDF sans curseur. `LawScene.cdfHidden` : F calculée mais repliée (bouton
+  « Répartition » de l'Atelier) — `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts`,
+  `src/lib/components/markdown/nodes/__tests__/StatChart-curseur.svelte.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`

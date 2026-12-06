@@ -2,8 +2,10 @@
 	StatChart — blocs statistiques (```barres, ```circulaire… ```boite-a-moustaches)
 	=================================================================================
 
-	Diagramme statistique STATIQUE : SVG sans store ni interaction, dessiné
-	depuis la scène pure `buildStatChartScene` (la même que le PDF Typst).
+	Diagramme statistique : SVG sans store, dessiné depuis la scène pure
+	`buildStatChartScene` (la même que le PDF Typst). Seule interaction : le
+	curseur qui relie une loi et sa fonction de répartition (`LawCdfPair`,
+	L1f-b), qui reçoit par `pick` l'abscisse touchée sur un dessin.
 
 	- Barres : axe vertical depuis 0, graduations, noms inclinés si besoin.
 	- Circulaire : secteurs (polygones de la scène) + légende HTML à côté (Q18).
@@ -36,6 +38,7 @@
 	import BarresPlacer from './BarresPlacer.svelte';
 	import BoxPlotChart from './BoxPlotChart.svelte';
 	import BoxPlotPlacer from './BoxPlotPlacer.svelte';
+	import LawCdfPair from './LawCdfPair.svelte';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 
@@ -50,9 +53,14 @@
 		/** Forcer l'affichage des erreurs d'auteur ; sinon, contexte du renderer (élève par défaut) */
 		showErrors?: boolean;
 		class?: string;
+		/**
+		 * Le curseur d'une loi (L1f-b) : l'abscisse touchée ou glissée sur le
+		 * dessin, dans l'unité de la loi (bâtons : la valeur du bâton touché)
+		 */
+		pick?: (x: number) => void;
 	}
 
-	let { node, scene: given, showErrors, class: className = '' }: Props = $props();
+	let { node, scene: given, showErrors, class: className = '', pick }: Props = $props();
 
 	/** Marges autour d'un cadre, en px (celles des barres : `stat-chart-fit.ts`) */
 	const PAD_RIGHT = 12;
@@ -131,6 +139,8 @@
 	let cumulative = $derived(scene?.kind === 'frequences-cumulees' ? scene : null);
 	let crossTable = $derived(scene?.kind === 'tableau-croise' ? scene : null);
 	let law = $derived(scene?.kind === 'loi' ? scene : null);
+	/** F dessinée à côté de la loi : pas quand l'Atelier l'a repliée (`cdfHidden`, L1f-b) */
+	let cdfShown = $derived(law?.cdfChart !== undefined && law.cdfHidden !== true);
 	let simulation = $derived(scene?.kind === 'simulation' ? scene : null);
 	let comparison = $derived(scene?.kind === 'comparaison' ? scene : null);
 	let frequencyTable = $derived(scene?.kind === 'effectifs' ? scene : null);
@@ -238,6 +248,43 @@
 	/** Ordonnée d'écran, de 0 à `classYMax` */
 	function cy(value: number): number {
 		return PAD_TOP + (1 - (value - classYMin) / (classYMax - classYMin || 1)) * plotHeight;
+	}
+
+	/** Le doigt ou la souris est-il posé sur le dessin (curseur, L1f-b) ? */
+	let picking = false;
+
+	/** L'abscisse de la loi sous le pointeur, ou null hors des bâtons */
+	function pickedX(event: PointerEvent): number | null {
+		const svg = event.currentTarget as SVGSVGElement;
+		const rect = svg.getBoundingClientRect();
+		const viewWidth = svg.viewBox.baseVal.width;
+		if (rect.width === 0 || viewWidth === 0) return null;
+		const vx = ((event.clientX - rect.left) * viewWidth) / rect.width;
+		if (barFit) {
+			const position = ((vx - barFit.padLeft) / barFit.plotWidth) * barFit.scene.labels.length;
+			const bar = barFit.scene.bars.find((b) => position >= b.left && position < b.right);
+			const value = bar ? Number(bar.label.replace('−', '-').replace(',', '.')) : NaN;
+			return Number.isFinite(value) ? value : null;
+		}
+		if (!classChart) return null;
+		const ratio = Math.min(Math.max((vx - classPadLeft) / plotWidth, 0), 1);
+		return classChart.xMin + ratio * (classChart.xMax - classChart.xMin);
+	}
+
+	function pointerDown(event: PointerEvent) {
+		picking = true;
+		(event.currentTarget as SVGSVGElement).setPointerCapture?.(event.pointerId);
+		pointerMove(event);
+	}
+
+	function pointerMove(event: PointerEvent) {
+		if (!picking || !pick) return;
+		const x = pickedX(event);
+		if (x !== null) pick(x);
+	}
+
+	function pointerUp() {
+		picking = false;
 	}
 
 	let pieRadius = $derived(plotWidth / 2);
@@ -479,13 +526,18 @@
 					</table>
 				</div>
 			{/if}
-			{#if law.cdfChart && (law.densityChart || law.chart)}
+			{#if cdfShown && law.cdfChart && (law.densityChart || law.chart)}
 				<!-- `répartition: oui` (L1f) : la loi et sa fonction de répartition côte à côte,
-				     l'une sous l'autre quand la place manque (téléphone) -->
-				<div class="stat-cote-a-cote">
-					<div><StatChart scene={(law.densityChart ?? law.chart)!} /></div>
-					<div><StatChart scene={law.cdfChart} /></div>
-				</div>
+				     l'une sous l'autre quand la place manque (téléphone), et le curseur
+				     qui les relie (L1f-b) -->
+				<!-- Une autre loi (aperçu en direct) : le curseur repart de la médiane -->
+				{#key law.cdfChart}
+					<LawCdfPair
+						lawChart={(law.densityChart ?? law.chart)!}
+						cdfChart={law.cdfChart}
+						variable={law.variable}
+					/>
+				{/key}
 				{#if law.chartNote}
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}
@@ -497,7 +549,7 @@
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}
 			{/if}
-			{#if law.chart && !law.cdfChart}
+			{#if law.chart && !cdfShown}
 				<!-- `diagramme: oui` : les bâtons de la loi -->
 				<StatChart scene={law.chart} />
 				{#if law.chartNote}
@@ -574,6 +626,11 @@
 					style:min-width={barsMeasured ? `${barFit.viewWidth}px` : undefined}
 					style:height={barsMeasured ? `${barFit.viewHeight}px` : undefined}
 					class="stat-svg stat-barres"
+					class:stat-saisissable={pick !== undefined}
+					onpointerdown={pick ? pointerDown : undefined}
+					onpointermove={pick ? pointerMove : undefined}
+					onpointerup={pick ? pointerUp : undefined}
+					onpointercancel={pick ? pointerUp : undefined}
 				>
 					<title id={titleId}>{scene.accessibleTitle}</title>
 					<desc id={descId}>{scene.description}</desc>
@@ -861,6 +918,11 @@
 				viewBox="0 0 {classPadLeft + plotWidth + PAD_RIGHT} {PAD_TOP + plotHeight + classPadBottom}"
 				style:max-width="{classPadLeft + plotWidth + PAD_RIGHT}px"
 				class="stat-svg"
+				class:stat-saisissable={pick !== undefined}
+				onpointerdown={pick ? pointerDown : undefined}
+				onpointermove={pick ? pointerMove : undefined}
+				onpointerup={pick ? pointerUp : undefined}
+				onpointercancel={pick ? pointerUp : undefined}
 			>
 				<title id={titleId}>{scene.accessibleTitle}</title>
 				<desc id={descId}>{scene.description}</desc>
@@ -1753,18 +1815,10 @@
 		stroke-width: 0.75;
 	}
 
-	/* La loi et F (L1f) : côte à côte, l'une sous l'autre quand la place manque */
-	.stat-cote-a-cote {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1rem;
-		justify-content: center;
-		align-items: flex-end;
-	}
-
-	.stat-cote-a-cote > div {
-		flex: 1 1 16rem;
-		min-width: 0;
+	/* Curseur (L1f-b) : glisser à l'horizontale sur le dessin ; la page défile encore à la verticale */
+	.stat-saisissable {
+		touch-action: pan-y;
+		cursor: crosshair;
 	}
 
 	.stat-paliers line {

@@ -32,6 +32,7 @@
 	import { insertProposal, proposalsFor, type Proposal } from '#lib/atelier/completion.ts';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
@@ -160,6 +161,33 @@
 		lineVerbosity.set(id, { verbosity, chosen: true });
 		lastVerbosity = verbosity;
 		writeStepsVerbosity(stepsStorage(), verbosity);
+	}
+
+	/**
+	 * Le bouton « Répartition » d'une ligne de loi (L1f-b, phase 0 § 6f) : F à côté
+	 * de la loi, ou repliée. Au départ, ce que dit la scène (`.uniforme [a ; b]`,
+	 * `.exponentielle` : montrée). Non persisté : une ligne rechargée n'a plus de
+	 * dessin (`history-storage.ts`).
+	 */
+	const lineCdf = new SvelteMap<number, boolean>();
+
+	/** La ligne dessine-t-elle une loi qui peut montrer F ? */
+	function hasCdf(entry: Entry): boolean {
+		return entry.chart?.kind === 'loi' && entry.chart.cdfChart !== undefined;
+	}
+
+	function cdfShownOf(entry: Entry): boolean {
+		return lineCdf.get(entry.id) ?? (entry.chart?.kind === 'loi' && entry.chart.cdfHidden !== true);
+	}
+
+	function toggleCdf(entry: Entry) {
+		lineCdf.set(entry.id, !cdfShownOf(entry));
+	}
+
+	/** Le dessin de la ligne, F montrée ou repliée selon son bouton */
+	function shownChart(chart: StatChartScene, entry: Entry): StatChartScene {
+		if (chart.kind !== 'loi' || chart.cdfChart === undefined) return chart;
+		return { ...chart, cdfHidden: !cdfShownOf(entry) };
 	}
 
 	/** Les étapes à montrer : le résumé seulement si la ligne en a un. */
@@ -864,7 +892,19 @@
 				     nombres qu'il illustre -->
 				{#if entry.chart !== undefined}
 					<div class="tableau">
-						<StatChart scene={entry.chart} />
+						{#if hasCdf(entry)}
+							<!-- « Répartition » (L1f-b) : F à côté de la loi, avec son curseur -->
+							<div class="redaction">
+								<button
+									type="button"
+									class="choix"
+									aria-pressed={cdfShownOf(entry)}
+									onclick={() => toggleCdf(entry)}
+									><span class="coche" aria-hidden="true">✓</span>Répartition</button
+								>
+							</div>
+						{/if}
+						<StatChart scene={shownChart(entry.chart, entry)} />
 					</div>
 				{/if}
 			</li>

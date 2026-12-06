@@ -265,3 +265,64 @@ test('répartition : la loi et F côte à côte, l’une sous l’autre sur tél
 	await pair.scrollIntoViewIfNeeded();
 	await pair.screenshot({ path: info.outputPath('repartition-telephone.png') });
 });
+
+/**
+ * Le curseur et le bouton « Répartition » (PR L1f-b, phase 0 § 6f) : sous
+ * `.normale`, le bouton montre F ; la réglette au clavier, la souris glissée sur
+ * F ; « Revenir » quand un quantile était dessiné ; la réglette sur téléphone.
+ */
+test('curseur : le bouton Répartition, la réglette, la souris, Revenir', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const normal = await calc(page, '.normale Y 0 1');
+	expect(normal.refused).toBe(false);
+	const toggle = normal.line.getByRole('button', { name: 'Répartition' });
+	await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+	await expect(normal.line.locator('.stat-cote-a-cote')).toHaveCount(0);
+	await toggle.click();
+	await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+	const pair = normal.line.locator('.stat-cote-a-cote');
+	await expect(pair.locator('svg.stat-svg')).toHaveCount(2);
+	const sentence = normal.line.locator('.stat-curseur-texte');
+	await expect(sentence).toHaveText('F(0) = P(Y ⩽ 0) ≈ 0,500');
+
+	// Clavier : douze pas de 0,1 vers la droite
+	const slider = normal.line.getByRole('slider');
+	await slider.focus();
+	for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight');
+	await expect(sentence).toHaveText('F(1,2) = P(Y ⩽ 1,2) ≈ 0,885');
+	await expect(pair.locator('svg.stat-svg').nth(1)).toContainText('0,885');
+	await normal.line.screenshot({ path: info.outputPath('curseur-clavier.png') });
+
+	// Souris : glissée sur F jusque vers x = −1
+	const cdf = pair.locator('svg.stat-svg').nth(1);
+	const box = (await cdf.boundingBox())!;
+	const view = await cdf.evaluate((svg) => (svg as SVGSVGElement).viewBox.baseVal.width);
+	const at = (x: number) => box.x + ((44 + ((x + 4) / 8) * (view - 56)) * box.width) / view;
+	await page.mouse.move(at(1), box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(at(-1.02), box.y + box.height / 2, { steps: 8 });
+	await page.mouse.up();
+	await expect(sentence).toHaveText('F(−1) = P(Y ⩽ −1) ≈ 0,159');
+	await normal.line.screenshot({ path: info.outputPath('curseur-souris.png') });
+
+	// Un quantile déjà dessiné : il reste jusqu'au premier geste, « Revenir » le remet
+	const binomial = await calc(page, '.binomiale X 10 0,5 P(X ⩽ ?) = 0,95');
+	await binomial.line.getByRole('button', { name: 'Répartition' }).click();
+	const binomialSentence = binomial.line.locator('.stat-curseur-texte');
+	await expect(binomialSentence).toHaveText('Fais glisser le curseur pour lire F(x).');
+	await binomial.line.screenshot({ path: info.outputPath('curseur-quantile-avant.png') });
+	await binomial.line.getByRole('slider').focus();
+	await page.keyboard.press('ArrowLeft');
+	await expect(binomialSentence).toHaveText('F(4) = P(X ⩽ 4) ≈ 0,377');
+	await binomial.line.screenshot({ path: info.outputPath('curseur-batons.png') });
+	await binomial.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(binomialSentence).toHaveText('Fais glisser le curseur pour lire F(x).');
+
+	// Téléphone : F sous la loi, la réglette dessous
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await normal.line.scrollIntoViewIfNeeded();
+	await normal.line.screenshot({ path: info.outputPath('curseur-telephone.png') });
+});
