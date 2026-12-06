@@ -2,17 +2,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3727._
+_Mis à jour le 2026-12-06, PR 2 en phase 0 bis._
 
-- **État** : PR 1 (V174, V193, V213, V214) mergée (#3727), revue corrigée ; V224 inscrit
-  (`i + ln(-1)`, hors lot). Worktree et branche retirés.
-- **Prochaine action** : PR 2 (V170 à V173, valeurs approchées justes au dernier chiffre affiché,
-  phase 0 § point 4 ; preuves rouges dans `tests/ecarts/mathast.test.ts`) — nouveau worktree
-  `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees`.
-- **En attente de David** : rien.
-- **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact seul casse `1/0` :
-  le décimal filtre, l'exact confirme (l'appel reste dans le résultat exact).
-- **Worktree / branche** : aucun (à créer pour la PR 2).
+- **État** : PR 1 mergée (#3727). PR 2 (V170 à V173) : David choisit le calcul sûr (encadrement
+  en grands entiers) plutôt que le refus seul ; phase 0 bis écrite (§ PR 2), rien codé.
+- **Prochaine action** : après validation de la phase 0 bis, module de calcul sûr dans
+  `src/lib/mathAST/eval/`, branché sur `approximateDigitsOf` et les parties entières.
+- **En attente de David** : validation de la phase 0 bis (5 points).
+- **Pièges en cours** : `approximateDigitsOf` est le passage unique de l'affichage ≈ ;
+  `floor` se calcule dans `evaluateRoundingFunctions` (flottant).
+- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees` ·
+  `fix/ecarts-mathast-refus-valeurs-approchees`.
 
 ---
 
@@ -48,6 +48,36 @@ Posée et **validée par David le 2026-12-06** (« je valide tes recos ») :
 4. **V174, V170 à V173** (sans choix) : `f(1,5) = 2,25` vrai ; valeurs approchées justes au
    dernier chiffre affiché (`≈ 1,0000 × 10⁻¹²`, « ≈ » pour `e^(10⁻¹⁰) − 1`,
    `floor(e^40)` = 235385266837019985, `floor(1 − π·10⁻²⁰)` = 0), refus plutôt qu'un nombre faux.
+
+## PR 2 — phase 0 bis : le calcul sûr (2026-12-06)
+
+David choisit le **calcul plus précis** (option 2) plutôt que le refus seul : « être sûr des
+calculs est une des priorités ». Option 1 (refus seul) écartée.
+
+Sonde complémentaire : `cos(10^30)` → ≈ −1,0000 (faux), `sin(10^22)` → ≈ −0,8522 (juste),
+`cos(π/5) − (1+√5)/4` → « = 0 » (le flottant arrondi à une fraction simple), fonctions de la
+console : sqrt, cbrt, exp, ln, log, sin, cos, tan, arcsin, arccos, arctan, sinh, cosh, tanh, abs,
+floor, ceil, round, sign — toutes couvertes par le calcul sûr.
+
+Principe : la valeur approchée n'est plus lue sur un flottant mais sur un **encadrement** garanti
+(π, e, ln, exp, trigo… calculés en grands entiers), resserré tant que le dernier chiffre affiché
+n'est pas décidé.
+
+Comportements proposés :
+
+1. **Nominal** : `ln(1+10^(-12))` ≈ 1,0000 × 10⁻¹² ; `e^(10^(-10)) − 1` ≈ 1,0000 × 10⁻¹⁰ (« ≈ »,
+   jamais « = ») ; `tan(1,5707963)` ≈ 37320539,5867 ; `floor(e^40)` = 235385266837019985 ;
+   `floor(1 − π·10^(-20))` = 0 ; `cos(10^30)` : sa vraie valeur. Les calculs courants (`ln(2)`,
+   `√34`, `tan(1,5)`, `e^20`) ne changent pas.
+2. **« = » seulement pour une valeur prouvée exacte** (sans π, e, ni fonction transcendante restée
+   dans le calcul) ; sinon « ≈ ».
+3. **Limite — une valeur nulle que le calcul exact n'a pas reconnue** : l'encadrement reste autour
+   de 0 sans jamais trancher → « ≈ 0 » (vrai à toutes les décimales affichées), plus de « = 0 ».
+4. **Limite — une partie entière qui tombe pile sur un entier non reconnu** : on ne peut pas
+   décider de quel côté → refus « Valeur trop proche d'un entier pour en donner la partie entière
+   sûrement. »
+5. **Erreur — calcul hors de portée** (un encadrement qui ne se resserre pas assez dans le temps
+   donné, argument géant) → refus « Valeur impossible à calculer sûrement. » au lieu d'un nombre.
 
 ## PR 1 — refus et lecture (2026-12-06)
 
