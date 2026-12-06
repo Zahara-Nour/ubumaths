@@ -188,10 +188,16 @@ describe('K1-N6 — Lycée, commandes sans noms', () => {
 });
 
 describe('K1-L1 — commande d’une application absente', () => {
-	it('résoudre → « pas dans cette calculatrice »', () => {
-		expect(shown(run('\\text{résoudre}\\,x^2=4', 'lycee'))).toMatch(
-			/^REFUS .*pas dans cette calculatrice/
-		);
+	it('résoudre dans une question sans Résoudre → « pas dans cette calculatrice »', () => {
+		const outcome = runCalculsLine('\\text{résoudre}\\,x^2=4', {
+			engine,
+			preset: 'lycee',
+			memory: createNameMemory(),
+			angleUnit: 'rad',
+			ans: null,
+			apps: ['calculs']
+		});
+		expect(shown(outcome)).toMatch(/^REFUS .*pas dans cette calculatrice/);
 	});
 
 	it('simuler au lycée → même refus ; binomiale passe (Probabilités, K12a)', () => {

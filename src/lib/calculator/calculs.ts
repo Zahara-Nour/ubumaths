@@ -45,6 +45,15 @@ import {
 import { significant } from './significant';
 import { dressLawLines } from './quantities';
 import {
+	isUnsolved,
+	prepareSolveLine,
+	searchLineOf,
+	SEARCH_NOTE,
+	SOLVE_COMMAND,
+	solutionsApprox,
+	tooManySolutions
+} from './resoudre';
+import {
 	confirmOf,
 	keepRefusal,
 	POINTS_REFUSAL,
@@ -360,7 +369,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 
 	const converted = calcTextOf(withAns, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
-	const text = converted.text;
+	let text = converted.text;
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
@@ -389,6 +398,18 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	}
 	if (command !== undefined && commandStatus(command, preset, apps) !== 'accepted') {
 		return refusal(commandRefusal(command, preset, apps));
+	}
+	// Résoudre (K9a) : ses refus avant le registre, « sur » lu « dans »
+	let solveInterval = true;
+	if (command === SOLVE_COMMAND) {
+		const prepared = prepareSolveLine(text, {
+			degrees: angleUnit === 'deg',
+			valueNames: [...contextOf(memory, angleUnit).values.keys()],
+			functionNames: memory.functionNames
+		});
+		if (!prepared.ok) return refusal(prepared.message);
+		text = prepared.text;
+		solveInterval = prepared.interval;
 	}
 	if (
 		command !== undefined &&
@@ -421,9 +442,32 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
 	// dernière réponse, que relit la ligne suivante (`ans`)
 	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
+	if (command === SOLVE_COMMAND) return solveOutcome(session, text, outcome, solveInterval, ans);
 	return outcome.kind === 'refusal'
 		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }
 		: outcome;
+}
+
+/**
+ * La réponse de `résoudre` (K9a) : sans solution exacte ni intervalle, la même
+ * ligne entre −10 et 10, et la phrase (Q-K9-2) ; trop de solutions (K9-L3) :
+ * un refus.
+ */
+function solveOutcome(
+	session: LineSession,
+	text: string,
+	outcome: CalculsOutcome,
+	interval: boolean,
+	ans: string | null
+): CalculsOutcome {
+	if (outcome.kind === 'refusal' && !interval && isUnsolved(outcome.message)) {
+		const searched = outcomeOf(runInput(session, searchLineOf(text)), true, 'rad', ans);
+		if (searched.kind !== 'answer') return searched;
+		return solveOutcome(session, text, { ...searched, note: SEARCH_NOTE }, true, ans);
+	}
+	if (outcome.kind !== 'answer' || outcome.exact === undefined) return outcome;
+	const tooMany = tooManySolutions(outcome.exact);
+	return tooMany === null ? outcome : refusal(tooMany);
 }
 
 /**
@@ -630,9 +674,12 @@ function outcomeOf(
 			quantities === undefined ? result.output : dressLawLines(result.output, quantities);
 		return { kind: 'answer', text: text || UNREADABLE, ans, ...note };
 	}
-	// Une commande : la réponse de la conduite, mot pour mot (D1, Q-B2) ; `Ans` ne change pas
+	// Une commande : la réponse de la conduite, mot pour mot (D1, Q-B2) ; `Ans` ne change pas.
+	// Les solutions de `résoudre` : leur approchée dessous (K9a, Q-K9-4)
 	if (isCommand || result.kind === 'commande') {
-		return { kind: 'answer', exact: result.latex, ans, ...note };
+		const quantities = result.kind === 'commande' ? result.quantities : undefined;
+		const approx = solutionsApprox(result.latex, quantities);
+		return { kind: 'answer', exact: result.latex, ...approx, ans, ...note };
 	}
 	const answered: Answered = {
 		answer: result.latex,

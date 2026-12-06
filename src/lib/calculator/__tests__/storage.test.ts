@@ -17,6 +17,7 @@ import {
 	setProbabilites,
 	setStatistiques,
 	setDeuxVariables,
+	setResoudre,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
 	type CalculatorState
@@ -24,6 +25,7 @@ import {
 import { DEFAULT_HASARD } from '../hasard';
 import { MAX_ROWS } from '../statistiques';
 import { MAX_PAIRS } from '../deux-variables';
+import { MAX_SOLVE_LINES, type ResoudreSettings } from '../resoudre';
 
 class MemoryStorage {
 	readonly items = new Map<string, string>();
@@ -401,5 +403,40 @@ describe('K12b — la grille de la loi d’un tableau rouvre avec la page', () =
 			const { rows: _rows, ...rest } = settings;
 			expect(loadState(storage).calculators.lycee.probabilites).toEqual(rest);
 		}
+	});
+});
+
+describe('K9a — Résoudre rouvre avec la page (lycée)', () => {
+	const line: CalculsLine = {
+		input: '\\text{résoudre }x^2=4\\text{ dans }[0;5]',
+		outcome: { kind: 'answer', exact: 'S = \\left\\{ 2 \\right\\}' }
+	};
+	const settings: ResoudreSettings = { lines: [line], from: '0', to: '2\\pi' };
+
+	it('gardé puis relu', () => {
+		const storage = new MemoryStorage();
+		saveState(setResoudre({ ...emptyState(), preset: 'lycee' }, 'lycee', settings), storage);
+		expect(loadState(storage).calculators.lycee.resoudre).toEqual(settings);
+	});
+
+	it('au collège : jamais relu (décision 11)', () => {
+		const storage = new MemoryStorage();
+		saveState(setResoudre({ ...emptyState(), preset: 'college' }, 'college', settings), storage);
+		expect(loadState(storage).calculators.college.resoudre).toBeUndefined();
+	});
+
+	it('une borne forgée se vide seule ; une ligne forgée tombe ; 50 lignes au plus', () => {
+		const storage = new MemoryStorage();
+		const forgedLine = { input: '\\href{x}{y}', outcome: { kind: 'refusal', message: 'x' } };
+		const many = Array.from({ length: MAX_SOLVE_LINES + 5 }, () => line);
+		const forged = { lines: [forgedLine, ...many], from: '\\href{x}{y}', to: '5' };
+		saveState(
+			setResoudre({ ...emptyState(), preset: 'lycee' }, 'lycee', forged as ResoudreSettings),
+			storage
+		);
+		const loaded = loadState(storage).calculators.lycee.resoudre;
+		expect(loaded?.from).toBe('');
+		expect(loaded?.to).toBe('5');
+		expect(loaded?.lines).toHaveLength(MAX_SOLVE_LINES);
 	});
 });

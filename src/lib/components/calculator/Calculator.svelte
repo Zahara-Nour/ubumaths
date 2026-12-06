@@ -8,7 +8,7 @@
 	(décision 25, `storage.ts`), jamais sur le serveur.
 
 	K1 : Calculs ; K4 : Hasard ; K8 : Fonctions ; K11a : Statistiques ; K12a :
-	Probabilités ; les autres tuiles annoncent leur arrivée.
+	Probabilités ; K9a : Résoudre ; la tuile Suites annonce son arrivée.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -19,6 +19,8 @@
 	import FonctionsApp from './FonctionsApp.svelte';
 	import StatistiquesApp from './StatistiquesApp.svelte';
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
+	import ResoudreApp from './ResoudreApp.svelte';
+	import { DEFAULT_RESOUDRE, type ResoudreSettings } from '#lib/calculator/resoudre.ts';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_PAIRED, type PairedSettings } from '#lib/calculator/deux-variables.ts';
@@ -44,6 +46,7 @@
 		setHasard,
 		setNames,
 		setProbabilites,
+		setResoudre,
 		setStatistiques,
 		setDeuxVariables,
 		type CalculatorState,
@@ -103,6 +106,11 @@
 	function changeProbabilites(settings: ProbabilitesSettings) {
 		if (preset === null) return;
 		update(setProbabilites(calculator, preset, settings));
+	}
+
+	function changeResoudre(settings: ResoudreSettings) {
+		if (preset === null) return;
+		update(setResoudre(calculator, preset, settings));
 	}
 
 	/** La mémoire des noms a changé : ses lignes sont gardées avec l'état (Q-K7-3). */
@@ -222,6 +230,17 @@
 				{angleUnit}
 				settings={current.probabilites ?? DEFAULT_PROBABILITES}
 				onsettings={changeProbabilites}
+			/>
+		{:else if current.app === 'resoudre'}
+			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>
+			<ResoudreApp
+				{engine}
+				{preset}
+				memory={memories[preset]}
+				{angleUnit}
+				onangleunit={(unit) => (angleUnit = unit)}
+				settings={current.resoudre ?? DEFAULT_RESOUDRE}
+				onsettings={changeResoudre}
 			/>
 		{:else if current.app === 'fonctions'}
 			<h2 class="sr-only">{APP_LABELS[current.app]}</h2>

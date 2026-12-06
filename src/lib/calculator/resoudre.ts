@@ -1,0 +1,237 @@
+/**
+ * Résoudre (K9a du chantier calculatrice, décision 20 ; phase 0 validée par
+ * David le 2026-12-06, § « K9 — phase 0 » du journal).
+ *
+ * Rien ne se résout ici : la réponse vient du registre (D1), par la ligne de
+ * Calculs (`résoudre …`). Ce module dit ce que la calculatrice fait AUTOUR :
+ *
+ * - avant le registre, les refus qui expliquent : pas de signe, deux signes,
+ *   deux inconnues (les systèmes viennent avec K9b), un paramètre sans valeur
+ *   (décision 20 : écarté), une équation trigonométrique en degrés (K9-N3 :
+ *   Résoudre travaille en radians) ; « sur » se lit « dans » ;
+ * - sans solution exacte et sans intervalle, la même ligne entre −10 et 10,
+ *   et la phrase qui le dit (Q-K9-2) ;
+ * - après, l'approchée des solutions d'une équation, d'après les grandeurs
+ *   rangées du registre (`quantities`, C10a ; Q-K9-4) ; trop de solutions
+ *   (K9-L3) : un refus ;
+ * - la ligne que l'application Résoudre envoie (l'équation, deux bornes
+ *   comprises ou aucune, Q-K9-3).
+ *
+ * @module calculator/resoudre
+ */
+
+import type { AnswerQuantity } from '#lib/mathAST/cli/web/types.ts';
+import { getVariables } from '#lib/mathAST/eval/substitute.ts';
+import { astOf } from '#lib/atelier/parse.ts';
+import { shownQuantity } from './quantities';
+import type { CalculsLine } from './storage';
+
+// Types
+
+/** Ce que l'élève a tapé dans l'application Résoudre (LaTeX des cases). */
+export interface SolveRequest {
+	readonly equation: string;
+	/** Les bornes de l'intervalle, comprises ; vides toutes deux : ℝ */
+	readonly from: string;
+	readonly to: string;
+}
+
+export type Checked =
+	{ readonly ok: true; readonly latex: string } | { readonly ok: false; readonly message: string };
+
+/** L'application Résoudre : ses résolutions et ses bornes, telles que tapées (Q-K9-6 (a)). */
+export interface ResoudreSettings {
+	/** De la plus ancienne à la plus récente ; `input` : la ligne envoyée (`solveLineOf`) */
+	readonly lines: readonly CalculsLine[];
+	readonly from: string;
+	readonly to: string;
+}
+
+/** Ce que la ligne `.résoudre …` devient avant le registre. */
+export type SolvePreparation =
+	| { readonly ok: true; readonly text: string; readonly interval: boolean }
+	| { readonly ok: false; readonly message: string };
+
+// Constantes
+
+export const SOLVE_COMMAND = 'résoudre';
+
+export const DEFAULT_RESOUDRE: ResoudreSettings = { lines: [], from: '', to: '' };
+
+/** Les résolutions gardées : la plus ancienne s'en va au-delà. */
+export const MAX_SOLVE_LINES = 50;
+/** Une borne plus longue n'est pas gardée (une borne, c'est `2\pi`, `-10`). */
+export const MAX_BOUND_LENGTH = 200;
+
+const LINE_PREFIX = `\\text{${SOLVE_COMMAND} }`;
+const LINE_INTERVAL = /\\text\{ dans \}\[([^;\]]*);([^;\]]*)\]$/;
+
+/** L'intervalle de recherche sans solution exacte (Q-K9-2). */
+export const SEARCH_INTERVAL = '[-10;10]';
+export const SEARCH_NOTE =
+	'Valeurs cherchées entre −10 et 10 ; donne un intervalle pour chercher ailleurs.';
+
+/** Le refus du registre quand il ne trouve pas de solution exacte (`EQUATION_UNSOLVED`). */
+const UNSOLVED = /^Je ne sais pas la résoudre exactement/;
+
+/** Au-delà, la liste ne se lit plus (K9-L3) : le registre en accepte bien plus. */
+export const MAX_SOLUTIONS = 20;
+
+const MISSING_SIGN = 'Il manque le signe = (ou <, >, ≤, ≥) : résoudre x² = 4.';
+const TWO_SIGNS = 'Un seul signe = ou < par ligne.';
+const SYSTEMS = 'Deux inconnues : les systèmes ne sont pas encore dans cette calculatrice.';
+const DEGREES = 'Résoudre travaille en radians : passe en RAD.';
+const TOO_MANY = 'Trop de solutions dans cet intervalle : prends-le plus petit.';
+
+/**
+ * Les signes d'une équation ou d'une inéquation, en LaTeX ou en texte. `\le`
+ * ne doit pas prendre `\left` : la lettre qui suit l'exclut.
+ */
+const RELATION =
+	/\\(?:leqslant|geqslant|leq|geq|le|ge|neq|ne|lt|gt)(?![A-Za-z])|<=|>=|!=|[=<>≤≥≠]/g;
+
+/** sin, cos, tan et leurs réciproques, en LaTeX (`\cos`) ou en texte. */
+const TRIGONOMETRY = /(?<![A-Za-z])(?:arc)?(?:sin|cos|tan)(?![A-Za-z])/;
+
+/** `dans …` ou `sur …` après l'équation (texte de `calcTextOf`). */
+const INTERVAL_WORD = /\s(dans|sur)\s/;
+
+/** Des lettres qui ne sont jamais une inconnue : e (Euler, toujours), π, i. */
+const NOT_UNKNOWNS: ReadonlySet<string> = new Set(['e', 'pi', 'π', 'i']);
+
+/** Les solutions rangées par le registre (C10a) : `solution1`, `solution2`… */
+const SOLUTION_ID = /^solution\d+$/;
+
+/** Le séparateur des solutions d'une réponse `S = {…}`. */
+const SOLUTION_SEPARATOR = '\\,;\\,';
+
+// Fonctions
+
+/**
+ * La ligne de Calculs que l'application Résoudre envoie : l'équation, puis
+ * `dans [de ; à]` quand les deux bornes sont données (Q-K9-3 (a)).
+ */
+export function solveLineOf(request: SolveRequest): Checked {
+	const equation = request.equation.trim();
+	const from = request.from.trim();
+	const to = request.to.trim();
+	if (equation === '') return { ok: false, message: 'Tape une équation ou une inéquation.' };
+	if ((from === '') !== (to === '')) {
+		return { ok: false, message: 'Donne les deux bornes, ou aucune.' };
+	}
+	const interval = from === '' ? '' : `\\text{ dans }[${from};${to}]`;
+	return { ok: true, latex: `\\text{${SOLVE_COMMAND} }${equation}${interval}` };
+}
+
+/**
+ * La demande d'une ligne de l'application (« reprendre », l'inverse de
+ * `solveLineOf`) ; `null` : une ligne qui n'en vient pas.
+ */
+export function requestOf(latex: string): SolveRequest | null {
+	if (!latex.startsWith(LINE_PREFIX)) return null;
+	const rest = latex.slice(LINE_PREFIX.length);
+	const interval = LINE_INTERVAL.exec(rest);
+	if (interval === null) return { equation: rest, from: '', to: '' };
+	return { equation: rest.slice(0, interval.index), from: interval[1], to: interval[2] };
+}
+
+/** Une résolution de plus ; la plus ancienne s'en va au-delà de 50. */
+export function withSolveLine(settings: ResoudreSettings, line: CalculsLine): ResoudreSettings {
+	return { ...settings, lines: [...settings.lines, line].slice(-MAX_SOLVE_LINES) };
+}
+
+/**
+ * La ligne `.résoudre …` (texte de `calcTextOf`) avant le registre : ses refus,
+ * et « sur » lu comme « dans ». `valueNames` / `functionNames` : les noms de la
+ * calculatrice, qui ne sont pas des inconnues.
+ */
+export function prepareSolveLine(
+	text: string,
+	settings: {
+		readonly degrees: boolean;
+		readonly valueNames: readonly string[];
+		readonly functionNames: readonly string[];
+	}
+): SolvePreparation {
+	const argument = text.replace(/^\.\S+\s*/, '');
+	const word = INTERVAL_WORD.exec(argument);
+	const equation = (word === null ? argument : argument.slice(0, word.index)).trim();
+	const interval = word === null ? '' : argument.slice(word.index + word[0].length).trim();
+
+	const signs = equation.match(RELATION)?.length ?? 0;
+	if (signs === 0) return { ok: false, message: MISSING_SIGN };
+	if (signs > 1) return { ok: false, message: TWO_SIGNS };
+	if (settings.degrees && TRIGONOMETRY.test(equation)) return { ok: false, message: DEGREES };
+
+	const unknowns = unknownLetters(equation, settings);
+	if (unknowns.length > 1) {
+		if (unknowns.includes('x') && unknowns.includes('y')) return { ok: false, message: SYSTEMS };
+		const unknown = unknowns.includes('x') ? 'x' : unknowns[0];
+		return { ok: false, message: parameterRefusal(unknowns.filter((l) => l !== unknown)) };
+	}
+
+	const written = interval === '' ? equation : `${equation} dans ${interval}`;
+	return { ok: true, text: `.${SOLVE_COMMAND} ${written}`, interval: interval !== '' };
+}
+
+/** La même ligne, entre −10 et 10 (Q-K9-2). */
+export function searchLineOf(text: string): string {
+	return `${text} dans ${SEARCH_INTERVAL}`;
+}
+
+/** Le registre n'a pas trouvé de solution exacte : on cherchera entre −10 et 10. */
+export function isUnsolved(message: string): boolean {
+	return UNSOLVED.test(message);
+}
+
+/** Trop de solutions pour une liste lisible (K9-L3) : le refus, sinon `null`. */
+export function tooManySolutions(answer: string): string | null {
+	if (!/^S (?:=|\\approx) \\left\\\{/.test(answer)) return null;
+	const count = answer.split(SOLUTION_SEPARATOR).length;
+	return count > MAX_SOLUTIONS ? TOO_MANY : null;
+}
+
+/**
+ * L'approchée des solutions d'une équation (Q-K9-4, décision 14) :
+ * `\left\{ -0{,}4494897 \,;\, 4{,}449490 \right\}`, 7 chiffres significatifs,
+ * `=` si toutes tombent juste. Rien pour des entiers (la réponse les dit déjà),
+ * ni quand le registre a déjà écrit l'approchée (`S ≈ …`), ni sans grandeurs
+ * (inéquation, famille périodique).
+ */
+export function solutionsApprox(
+	answer: string,
+	quantities: readonly AnswerQuantity[] | undefined
+): { relation: '=' | '≈'; approx: string } | null {
+	if (quantities === undefined || !answer.startsWith('S = ')) return null;
+	const solutions = quantities.filter((quantity) => SOLUTION_ID.test(quantity.id));
+	if (solutions.length === 0) return null;
+	if (solutions.every((quantity) => quantity.exact && /^-?\d+$/.test(quantity.fraction ?? ''))) {
+		return null;
+	}
+	const shown = solutions.map((quantity) => shownQuantity(quantity));
+	const relation = shown.every((value) => value.relation === '=') ? '=' : '≈';
+	const list = shown.map((value) => value.latex).join(` ${SOLUTION_SEPARATOR} `);
+	return { relation, approx: `\\left\\{ ${list} \\right\\}` };
+}
+
+/** Les lettres de l'équation qui n'ont pas de valeur dans la calculatrice, triées. */
+function unknownLetters(
+	equation: string,
+	names: { readonly valueNames: readonly string[]; readonly functionNames: readonly string[] }
+): string[] {
+	const ast = astOf(equation.replace(RELATION, '='), 'text', names.functionNames);
+	if (ast === null) return [];
+	const known = new Set([...names.valueNames, ...names.functionNames]);
+	return [...getVariables(ast)]
+		.filter((name) => !known.has(name) && !NOT_UNKNOWNS.has(name))
+		.sort();
+}
+
+function parameterRefusal(letters: readonly string[]): string {
+	const [first] = letters;
+	if (letters.length === 1) {
+		return `« ${first} » n’a pas de valeur : définis d’abord ${first} (${first} = 5).`;
+	}
+	const quoted = letters.map((letter) => `« ${letter} »`).join(' et ');
+	return `${quoted} n’ont pas de valeur : définis-les d’abord (${first} = 5).`;
+}

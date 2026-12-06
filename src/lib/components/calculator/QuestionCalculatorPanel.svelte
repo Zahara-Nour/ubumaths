@@ -55,6 +55,8 @@
 	import FonctionsApp from './FonctionsApp.svelte';
 	import StatistiquesApp from './StatistiquesApp.svelte';
 	import ProbabilitesApp from './ProbabilitesApp.svelte';
+	import ResoudreApp from './ResoudreApp.svelte';
+	import { DEFAULT_RESOUDRE, type ResoudreSettings } from '#lib/calculator/resoudre.ts';
 	import { DEFAULT_PROBABILITES, type ProbabilitesSettings } from '#lib/calculator/probabilites.ts';
 	import { emptyRows, type StatRow } from '#lib/calculator/statistiques.ts';
 	import { DEFAULT_PAIRED, type PairedSettings } from '#lib/calculator/deux-variables.ts';
@@ -126,6 +128,8 @@
 	let paired = $state.raw<PairedSettings>(DEFAULT_PAIRED);
 	/** Les cases de Probabilités (K12a) : le temps de la question */
 	let probabilites = $state.raw<ProbabilitesSettings>(DEFAULT_PROBABILITES);
+	/** Résoudre (K9a) : le temps de la question */
+	let resoudre = $state.raw<ResoudreSettings>(DEFAULT_RESOUDRE);
 	// Une seule application : ouverte directement, sans accueil (décision 9)
 	// svelte-ignore state_referenced_locally
 	let app = $state<AppId | null>(apps.length === 1 ? apps[0] : null);
@@ -304,6 +308,19 @@
 			{angleUnit}
 			settings={probabilites}
 			onsettings={(next) => (probabilites = next)}
+			{apps}
+			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
+		/>
+	{:else if app === 'resoudre'}
+		<h2 class="sr-only">{APP_LABELS[app]}</h2>
+		<ResoudreApp
+			{engine}
+			{preset}
+			{memory}
+			{angleUnit}
+			onangleunit={(unit) => (angleUnit = unit)}
+			settings={resoudre}
+			onsettings={(next) => (resoudre = next)}
 			{apps}
 			oncopy={canCopy ? (latex) => oncopy(latex) : undefined}
 		/>

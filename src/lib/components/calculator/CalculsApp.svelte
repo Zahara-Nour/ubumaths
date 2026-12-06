@@ -47,7 +47,13 @@
 		type KeyAction
 	} from '#lib/calculator/keyboard.ts';
 	import type { CalculsLine } from '#lib/calculator/storage.ts';
-	import { acceptedCommands, type AppId, type Preset } from '#lib/calculator/presets.ts';
+	import {
+		acceptedCommands,
+		commandStatus,
+		type AppId,
+		type Preset
+	} from '#lib/calculator/presets.ts';
+	import { SOLVE_COMMAND } from '#lib/calculator/resoudre.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
 	// Types
@@ -117,6 +123,8 @@
 	const commands = $derived(
 		acceptedCommands(preset, apps).filter((french) => words.some((word) => word.french === french))
 	);
+	/** Décision 32 : « Résoudre » s'ajoute à la question quand l'application est là (K9-N4) */
+	const canSolve = $derived(commandStatus(SOLVE_COMMAND, preset, apps) === 'accepted');
 	/** La question « Remplacer f ? » ne vaut que pour la ligne du champ : corrigée, elle se ferme */
 	const pending = $derived(
 		confirming !== null && latex.trim() === confirming.input.trim() ? confirming : null
@@ -186,6 +194,17 @@
 			replace: true,
 			apps
 		});
+		if (outcome.kind === 'confirm') return;
+		if (lying) keyboardHidden = true;
+		if (record(input, outcome)) latex = '';
+	}
+
+	/** « Résoudre » (décision 32, K9-N4) : la ligne devient `résoudre f(x) = 0`, f gardée. */
+	function confirmSolve() {
+		if (pending === null) return;
+		const input = `\\text{${SOLVE_COMMAND} }${pending.input.trim()}`;
+		confirming = null;
+		const outcome = runCalculsLine(input, { engine, preset, memory, angleUnit, ans, apps });
 		if (outcome.kind === 'confirm') return;
 		if (lying) keyboardHidden = true;
 		if (record(input, outcome)) latex = '';
@@ -433,6 +452,14 @@
 							onpointerdown={(event: PointerEvent) => event.preventDefault()}
 							onclick={confirmReplace}>Remplacer {pending.name}</Button
 						>
+						{#if canSolve}
+							<Button
+								variant="secondary"
+								size="sm"
+								onpointerdown={(event: PointerEvent) => event.preventDefault()}
+								onclick={confirmSolve}>Résoudre</Button
+							>
+						{/if}
 						<Button
 							variant="outline"
 							size="sm"
