@@ -297,3 +297,58 @@ describe('revue de L1d', () => {
 		expect(chart.bars[0].label).toBe('0');
 	});
 });
+
+/**
+ * L1d-bis : la mention sous un dessin coupé ou absent (David, 2026-12-06).
+ * SciPy : G(0,2), P(X > 23) = 0,0059 ; B(100 ; 0,3), P(X < 11) = 1,6 × 10⁻⁶,
+ * P(X > 49) = 2,2 × 10⁻⁵ ; B(200 ; 0,3) par P(60) : 29 à 91, 63 valeurs.
+ */
+describe('mention du dessin coupé ou absent (L1d-bis)', () => {
+	it('loi dissymétrique coupée à μ + 4σ : valeurs au-delà non représentées', () => {
+		const law = scene('X ~ G(0,2)\ndiagramme: oui\napproximation: N');
+		expect(law.chart).toBeDefined();
+		expect(law.chartNote).toBe('valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006)');
+	});
+
+	it('coupée des deux côtés : les deux mentions', () => {
+		const law = scene('X ~ B(100 ; 0,3)\ndiagramme: oui\napproximation: N');
+		expect(law.chartNote).toBe(
+			'valeurs en deçà de 11 non représentées (P(X < 11) ≈ 1,6 × 10⁻⁶) ; ' +
+				'valeurs au-delà de 49 non représentées (P(X > 49) ≈ 2,2 × 10⁻⁵)'
+		);
+	});
+
+	it('tout le support dessiné : aucune mention', () => {
+		expect(scene('X ~ B(10 ; 0,5)\ndiagramme: oui\napproximation: N').chartNote).toBeUndefined();
+	});
+
+	it('trop de valeurs : aucun dessin, la mention le dit', () => {
+		const law = scene('X ~ B(200 ; 0,3)\ndiagramme: oui\napproximation: P');
+		expect(law.chart).toBeUndefined();
+		expect(law.chartNote).toBe(
+			'trop de valeurs à dessiner (63) : seules les probabilités sont données'
+		);
+	});
+
+	it('en anglais', () => {
+		expect(scene('X ~ G(0,2)\ndiagramme: oui\napproximation: N', 'en').chartNote).toBe(
+			'values beyond 23 not shown (P(X > 23) ≈ 0.006)'
+		);
+		expect(scene('X ~ B(200 ; 0,3)\ndiagramme: oui\napproximation: P', 'en').chartNote).toBe(
+			'too many values to draw (63): only the probabilities are given'
+		);
+	});
+
+	it('sans dessin demandé : aucune mention', () => {
+		expect(scene('X ~ B(200 ; 0,3)\napproximation: P').chartNote).toBeUndefined();
+	});
+
+	it('la fiche PDF écrit la mention, avec ou sans dessin', () => {
+		const cut = generateStatChartTypst(block('X ~ G(0,2)\ndiagramme: oui\napproximation: N'));
+		expect(cut).toContain('valeurs au-delà de 23 non représentées');
+		const none = generateStatChartTypst(
+			block('X ~ B(200 ; 0,3)\ndiagramme: oui\napproximation: P')
+		);
+		expect(none).toContain('trop de valeurs à dessiner (63)');
+	});
+});
