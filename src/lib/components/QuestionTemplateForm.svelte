@@ -95,7 +95,6 @@
 		readCalculatorOption,
 		type CalculatorOption
 	} from '#lib/calculator/question.ts';
-	import { CALCULATOR_IN_QUESTIONS_OPEN } from '#lib/calculator/question-open.ts';
 	import PrecisionEditor from './PrecisionEditor.svelte';
 	import { templateMarkdown, type TemplateMarkdown } from '#lib/ubumark/index.ts';
 	import ClassificationNodePicker from './questions/ClassificationNodePicker.svelte';
@@ -1519,10 +1518,7 @@
 			isCourseCard={questionType === 'course_card'}
 		/>
 
-		<!-- Masquée en production jusqu'à l'essai de David (Q2 du chantier calculatrice) -->
-		{#if CALCULATOR_IN_QUESTIONS_OPEN || optCalculator !== null}
-			<CalculatorOptionEditor bind:option={optCalculator} {grades} />
-		{/if}
+		<CalculatorOptionEditor bind:option={optCalculator} {grades} />
 
 		<!-- Rangement -->
 		<!--
