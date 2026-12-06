@@ -367,9 +367,9 @@ const EXP_FACTOR_CASES: readonly Case[] = [
 	},
 	{
 		integrand: 'e^x\\sin(x)',
-		// V17 : la forme que donnent les stratégies (pas ½(sin x − cos x)eˣ)
+		// V17 : ½(sin x − cos x)eˣ, forme du registre (trigFactorForm)
 		expected:
-			'\\left( \\dfrac{\\sin\\left( x \\right)}{2} - \\dfrac{\\cos\\left( x \\right)}{2} \\right) \\exponentialE^x'
+			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x'
 	},
 	{ integrand: 'xe^{-x}', expected: '-\\left( x + 1 \\right) \\exponentialE^{-x}' },
 	{

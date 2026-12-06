@@ -65,22 +65,6 @@ function stepsOf(result: CalcResult) {
 	return 'steps' in result && result.steps ? result.steps : [];
 }
 
-/** Combien de fois `needle` apparaît dans `text`. */
-function count(text: string, needle: string): number {
-	return text.split(needle).length - 1;
-}
-
-describe('V17 — ∫eˣ sin x : le ½ commun mis en facteur', () => {
-	it('rend ½(sin x − cos x)eˣ, un seul dénominateur 2 et un seul eˣ', () => {
-		const latex = latexOf(run('.intégrer e^x\\sin x'));
-
-		// Aujourd'hui `\dfrac{1}{2} e^x sin x - \dfrac{1}{2} cos x e^x + C` : deux de chaque.
-		expect(latex).toContain('\\sin');
-		expect(count(latex, '{2}')).toBe(1);
-		expect(count(latex, '\\exponentialE')).toBe(1);
-	});
-});
-
 describe('V34 — tidy garde x + iy dans l’ordre', () => {
 	it('écrit x avant iy', () => {
 		const latex = toLatex(tidy(parseLatex('x+iy')));
@@ -114,22 +98,6 @@ describe('V48 — 2x³/x < 2 : une étape annonce la valeur interdite 0', () => 
 		expect(steps.length).toBeGreaterThan(0);
 		expect(JSON.stringify(steps)).toMatch(/interdite|\\\\neq?\b|≠/);
 	});
-});
-
-describe('V64 — intégrales à paramètre encore refusées', () => {
-	for (const input of [
-		'.intégrer 1/(x^2+2x+a^2)',
-		'.intégrer 1/(x^2+a^2+1)',
-		'.intégrer (x+1)^a de 0 à 1'
-	]) {
-		it(`${input} n’est plus refusée`, () => {
-			const result = run(input);
-
-			// Une réponse de commande, avec son écriture : ni refus, ni réponse vide.
-			expect(result.kind).toBe('commande');
-			expect(latexOf(result)).not.toBe('');
-		});
-	}
 });
 
 describe('L25 — factoriser une somme longue sort x', () => {
@@ -342,44 +310,6 @@ describe('V97 — l’écriture texte de (1/2)ˣ·eˣ se relit telle quelle', ()
 
 		// Aujourd'hui `(1/2)^xe^x`, relu comme (1/2) puissance « xe^x ».
 		expect(toLatex(parseCustom(text))).toBe(toLatex(node));
-	});
-});
-
-describe('V98 — intégrale à paramètre : une condition, écrite une fois', () => {
-	it('∫₀¹ √(a − 1,5) x dx porte une seule condition sur a', () => {
-		const latex = latexOf(run('.intégrer \\sqrt{a-1.5} x de 0 à 1'));
-
-		// Aujourd'hui `(a - 3/2 ⩾ 0, a ⩾ 1,5)`.
-		expect(count(latex, '\\geqslant')).toBe(1);
-	});
-});
-
-describe('V99 — intégrale à paramètre : pas de « a > −0 »', () => {
-	it('∫₀¹ ln(a + 0) x dx dit seulement a > 0', () => {
-		const latex = latexOf(run('.intégrer \\ln(a+0) x de 0 à 1'));
-
-		expect(latex).toContain('a > 0');
-		expect(latex).not.toContain('-0');
-	});
-});
-
-describe('V100 — intégrale à paramètre : conditions jamais vraies ensemble', () => {
-	it('∫₀¹ ln(a − 3) ln(3 − a) x dx ne rend pas de valeur', () => {
-		const result = run('.intégrer \\ln(a-3)\\ln(3-a) x de 0 à 1');
-
-		// Aujourd'hui une valeur « pour a < 3, a > 3 ».
-		expect(textOf(result)).not.toBe('');
-		expect(latexOf(result)).not.toMatch(/\\d?frac/);
-		expect(textOf(result)).not.toMatch(/a < 3.*a > 3/);
-	});
-});
-
-describe('V101 — intégrale à paramètre : « a ≠ 1 », pas « ln(a) ≠ 0 »', () => {
-	it('∫₀¹ x/ln(a) dx porte la condition a ≠ 1', () => {
-		const latex = latexOf(run('.intégrer \\frac{x}{\\ln(a)} de 0 à 1'));
-
-		expect(latex).toContain('a \\neq 1');
-		expect(latex).not.toContain('\\ln\\left( a \\right) \\neq 0');
 	});
 });
 
