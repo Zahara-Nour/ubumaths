@@ -5,16 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, pendant K12c (branche `feat/calculatrice-k12c`)._
+_Mis à jour le 2026-12-06, après #3711 (K12c)._
 
-- **État** : K12c écrite (§ « K12c — écriture ») : `probabilités:` d'une loi donnée par un
-  tableau calculée par le bloc ```loi, `.loi … ; P(X ⩾ 2)`, case Question de Probabilités ›
-  Tableau, fraction courte copiable. Tests verts, typecheck 0.
-- **Prochaine action** : PR ouverte, CI puis merge ; puis K11b (attend V188).
+- **État** : K12c mergée (#3711) : `probabilités:` d'une loi donnée par un tableau calculée par
+  le bloc ```loi (somme exacte, `P(X ⩾ 2) = 1/2 = 0,5`), `.loi … ; P(X ⩾ 2)` au registre, case
+  Question de Probabilités › Tableau, fraction courte copiable (exacte + approchée).
+  § « K12c — écriture », « K12c — revue ».
+- **Prochaine action** : K11b (attend V188).
 - **En attente de David** : rien.
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
   du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k12c` · `feat/calculatrice-k12c`.
+  Remplir la grille au clavier dans un script Playwright : toucher d'abord la case, frappes lentes.
+- **Worktree / branche** : aucun (K12c retirée).
 
 ---
 
