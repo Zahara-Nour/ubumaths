@@ -88,6 +88,7 @@ import {
 	lockIsStale,
 	lockText,
 	mergeReplay,
+	newReds,
 	notificationPhrase,
 	notifiedOutages,
 	parseArgs,
@@ -927,9 +928,16 @@ async function openTriage(
 		console.log(`  ${command}`);
 		return decision;
 	}
-	const failure = preparerWorktree(depot, worktree, decision.branch);
-	if (failure !== null) return failure.split('\n')[0];
-	if (!ouvrirFenetre(TRIAGE_TMUX, decision.subject, depot, command)) return 'tmux refusé';
+	// Le bilan s'écrit toujours : une exception ici (`.env` illisible…) devient une ligne du bilan
+	try {
+		const failure = preparerWorktree(depot, worktree, decision.branch);
+		if (failure !== null) return failure.split('\n')[0];
+		if (!ouvrirFenetre(TRIAGE_TMUX, decision.subject, depot, command)) {
+			return `tmux refusé (${worktree} et ${decision.branch} à retirer)`;
+		}
+	} catch (error) {
+		return (error instanceof Error ? error.message : String(error)).split('\n')[0];
+	}
 	return decision;
 }
 
@@ -1051,7 +1059,9 @@ async function launch(trial: boolean): Promise<void> {
 		// La nuit morte d'avant, ou celle dont la notification n'était pas partie.
 		const died = lock.died ?? previous.at(0)?.diedPending ?? null;
 		if (died !== null) night.died = died;
-		const triage = await openTriage(date, redsToNotify(previous, night), trial);
+		// Les rouges de cette nuit seuls : ceux dont la notification d'hier n'était pas partie
+		// (`pending`) ont pu être triés depuis
+		const triage = await openTriage(date, newReds(previous, night), trial);
 		if (triage !== null) night.triage = triageLine(triage);
 		console.log(formatSummary(night, previous));
 		if (trial) {

@@ -181,13 +181,17 @@ lancer` : `pnpm install` dans le worktree, puis `claude '/trier-nuit <date>'` de
   section de la nuit dans [`docs/wip/trier-nuit-progress.md`](../wip/trier-nuit-progress.md), ouvre
   la PR, **ne merge jamais**, et prévient David à la fin.
 
-| Cas                                           | Ce que fait la nuit                                        |
-| --------------------------------------------- | ---------------------------------------------------------- |
-| aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                |
-| 1 à 15                                        | ouvre la session ; bilan « session … ouverte »             |
-| plus de 15 (`TRIAGE_MAX`)                     | n'ouvre rien : la machine ou la base a lâché ; raison dite |
-| une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                   |
-| worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan               |
+| Cas                                           | Ce que fait la nuit                                                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| aucun test rouge ni preuve cassée nouveaux    | rien, aucune ligne au bilan                                                                                   |
+| 1 à 15                                        | ouvre la session ; bilan « session … ouverte »                                                                |
+| plus de 15 (`TRIAGE_MAX`)                     | n'ouvre rien : la machine ou la base a lâché ; raison dite                                                    |
+| une fenêtre `trier-nuit-…` d'une nuit d'avant | n'en ouvre pas une seconde ; raison dite                                                                      |
+| worktree ou tmux refusé                       | « ⚠️ Tri du matin : pas ouvert, … » au bilan ; tmux refusé : worktree et branche restent, à retirer à la main |
+
+Seuls comptent les rouges nouveaux de la nuit (`newReds`), pas ceux d'une notification d'hier
+restée en attente. La garde contre un second tri est le nom de la fenêtre tmux : une fenêtre
+`trier-nuit-…` fermée sans PR ne bloque plus la nuit suivante (son worktree daté reste).
 
 La notification de la nuit le dit en fin de phrase : « tri du matin ouvert », « pas de tri du
 matin », « tri du matin en panne ». La ligne est gardée dans le bilan (`triage`). Avec `--essai`,
