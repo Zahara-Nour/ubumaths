@@ -12,7 +12,7 @@ _Mis à jour le 2026-12-06, avant la première PR._
 
 - **État** : les 11 écarts (V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198) revérifiés à la sonde le 2026-12-06 : tous encore vrais. Phase 0 posée à David dans le message de la session (comportements attendus, un exemple par écart).
 - **Prochaine action** : réponses de David → tests de preuve rouges, puis corrections, V164 en premier (David, 2026-12-01).
-- **En attente de David** : la phase 0 (section ci-dessous).
+- **En attente de David** : questions 2 à 11 de la phase 0 (V164 et socle validés).
 - **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-solveur` · `fix/ecarts-mathast-solveur`.
 
@@ -38,5 +38,18 @@ Cas voisins déjà justes (repères) : `.résoudre sqrt(x)=a` → S = {a²}, si 
 ## Phase 0
 
 Questions posées le 2026-12-06 (réponses à recopier ici) :
+
+- **V164 et socle du module de signe — validé par David le 2026-12-06** : dans ce lot,
+  (1) signe lu facteur par facteur quand un facteur d'un produit ou d'un quotient résiste aux
+  règles (au lieu d'échantillonner le produit entier, dont les valeurs passent sous 10⁻¹⁰) ;
+  (2) brancher `signOfSum` (écrit, jamais appelé : `interval-sign.ts` rend « inconnu » pour toute
+  somme) ; (3) ajouter « positif ou nul / négatif ou nul » en interne, pour que x⁴ + eˣ > 0 se
+  démontre sans les zéros ; (4) règles affine (signe de a à droite de la racine) et trinôme (signe
+  de a hors des racines, Δ < 0 : partout).
+- **Chantier à part, validé le 2026-12-06** (phase 0 propre, exemples d'étapes à valider) : étapes
+  « comme en classe » dans `pedagogical-solve/` pour le produit par une exponentielle, le tableau
+  de signes d'un produit de facteurs, « somme de positifs ». Fonctions bornées (2 + sin x) :
+  plus tard, aucun cas d'élève.
+- Questions 2 à 11 (V141, V142, V145 à V150, V197, V198) : **sans réponse**, à reposer.
 
 ## Journal
