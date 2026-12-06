@@ -11,6 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import { buildStatChartScene, type LawScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { generateStatChartTypst } from '#lib/ubumark/generators/stat-chart-typst.ts';
 
 const block = (source: string) => parseStatChartContent('loi', source);
 
@@ -43,7 +44,7 @@ describe('loi de Poisson : X ~ P(λ)', () => {
 			'P(X = 2,5) = 0'
 		]);
 		// Les valeurs sans arrondi, ligne pour ligne
-		expect(law.indicatorValues?.[3]?.float).toBeCloseTo(0.224041807655387743, 12);
+		expect(law.indicatorValues?.[3]?.float).toBeCloseTo(0.2240418076553877, 12);
 	});
 
 	it('Poisson(λ) s’écrit aussi en toutes lettres ; E par défaut', () => {
@@ -167,8 +168,15 @@ describe('loi du khi-deux : K ~ χ²(ν)', () => {
 			true
 		);
 		expect(law.chartNote).toBe('la courbe monte au-delà du cadre');
+		// La courbe part du bord haut du cadre, pas d'un palier plat dessous
+		expect(chart.points[0].y).toBeCloseTo(chart.yMax, 6);
 		// ν = 2 : la courbe part de 1/2, rien à couper
 		expect(scene('K ~ χ²(2)\ndiagramme: oui').chartNote).toBeUndefined();
+	});
+
+	it('la mention sous la courbe, dans le PDF aussi', () => {
+		const typst = generateStatChartTypst(block('K ~ χ²(1)\ndiagramme: oui'), { language: 'fr' });
+		expect(typst).toContain('la courbe monte au-delà du cadre');
 	});
 
 	it('ν grand : la courbe autour de ν, pas depuis 0', () => {

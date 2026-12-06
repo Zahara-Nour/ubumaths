@@ -2913,6 +2913,8 @@ function densityChart(
 	let points: ScenePoint[];
 	let support: { low: number; high: number };
 	let curve: (x: number) => number;
+	// La courbe sort par le haut du cadre (χ²(ν), ν < 2)
+	let cut = false;
 	if (law.family === 'uniform') {
 		const a = Fraction.parse(law.a)?.toNumber() ?? 0;
 		const b = Fraction.parse(law.b)?.toNumber() ?? 1;
@@ -2964,10 +2966,10 @@ function densityChart(
 			nu < 2
 				? chiSquaredDensity(nu, xMin + (xMax - xMin) / 20)
 				: chiSquaredDensity(nu, Math.max(nu - 2, xMin));
-		const capped = top;
-		curve = (x) => Math.min(chiSquaredDensity(nu, x), nu < 2 ? capped : Infinity);
+		curve = (x) => chiSquaredDensity(nu, x);
 		points = sampled(xMin, xMax, curve);
 		support = { low: 0, high: Infinity };
+		cut = nu < 2;
 	} else {
 		const lambda = Fraction.parse(law.lambda)?.toNumber() ?? 1;
 		top = lambda;
@@ -2982,6 +2984,19 @@ function densityChart(
 		curve = (x) => exponentialDensity(lambda, x);
 	}
 	const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
+	if (cut) {
+		// χ²(ν), ν < 2 : la courbe décroissante sort par le haut du cadre. Elle part du point
+		// où elle vaut yMax (dichotomie) ; l'aire s'arrête au bord du cadre
+		const density = curve;
+		let [left, right] = [xMin, xMax];
+		for (let i = 0; i < 60; i++) {
+			const middle = (left + right) / 2;
+			if (density(middle) > yMax) left = middle;
+			else right = middle;
+		}
+		points = sampled(right, xMax, density);
+		curve = (x) => Math.min(density(x), yMax);
+	}
 	const step =
 		computeGridStep(width / (xMax - xMin), { targetPx: TICK_TARGET_PX }).major || xMax - xMin;
 	const first = Math.ceil(xMin / step - 1e-9);

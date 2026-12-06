@@ -76,7 +76,7 @@ describe('un événement et son contraire, chacun par ses queues', () => {
 
 	it('loi discrète : bornes entières incluses ; hors du support', () => {
 		const p = eventProbability(POISSON_3, { low: 2, high: 2 });
-		expect(p.value).toBeCloseTo(0.224041807655387743, 13);
+		expect(p.value).toBeCloseTo(0.2240418076553877, 13);
 		expect(p.value + p.complement).toBeCloseTo(1, 14);
 		const outside = eventProbability(POISSON_3, { low: null, high: -1 });
 		expect(outside).toMatchObject({ value: 0, possible: false });
