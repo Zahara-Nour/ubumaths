@@ -417,8 +417,11 @@ loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-b
 `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`, les quantiles :
 `src/lib/ubumark/__tests__/stat-chart/quantiles.test.ts`, les approximations :
 `src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`, la fonction de répartition
-dessinée : `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts` ; leurs commandes :
-`src/lib/atelier/__tests__/lois-post-bac.test.ts`.
+dessinée : `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts`, son curseur (F(x) de
+chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi — `cursorTailLaw`,
+`stat-chart-scene.ts`) : `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts` ; leurs commandes :
+`src/lib/atelier/__tests__/lois-post-bac.test.ts`, le bouton « Répartition » :
+`src/lib/atelier/__tests__/repartition-bouton.test.ts`.
 
 ## Décisions
 

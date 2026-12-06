@@ -3354,7 +3354,12 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     somme exacte, K12c) — sont calculées par le REGISTRE
     (`lawCommand`, `mathAST/cli/core/law-commands.ts`), qui écrit le bloc ```loi et en construit
     la scène. Sa réponse porte la phrase et les lignes du dessin en texte (`output`), la scène
-    (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
+    (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`). Une loi
+    qui se dessine porte aussi sa fonction de répartition, repliée (`withFoldedCdf` :
+    `LawScene.cdfHidden`, mêmes lignes ; PR L1f-b, 2026-12-06) : le bouton **« Répartition »**
+    au-dessus du dessin (`CalculView`, `lineCdf`) la montre à côté de la loi, avec son curseur ;
+    `.uniforme X [a ; b]` et `.exponentielle` partent enfoncés (F montrée comme avant). Le choix
+    vaut tant que la page est ouverte : une ligne rechargée n'a plus de dessin.
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,

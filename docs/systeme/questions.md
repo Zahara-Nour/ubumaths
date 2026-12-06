@@ -758,7 +758,9 @@ correction relues en syntaxe maison (`resolveMarkdownContent`, `resolveCorrectio
 (`generateCorrection`, `readingOf(instance)`) et série figée — `AB^2` s'écrit `AB^2`, `ABC` reste
 `ABC`. À l'écran, les cartes (`QuestionCard`, `FlashCard`, `CorrectionCard`, `CourseCardView`,
 `QuestionPreviewBaseCard`) posent le sens par `provideCapitalPairs` pour les `~…~`. Le
-préremplissage n'est pas relu par le parseur (texte LaTeX tel quel).
+préremplissage n'est pas relu par le parseur (texte LaTeX tel quel). `QuestionCard` et `FlashCard`
+coupent aussi le curseur des lois (`provideLawCursorOff`, lois post-bac, PR L1f-b, Q-F-1) : il
+écrirait F(x) = P(X ⩽ x), la réponse d'une question ; le dessin reste.
 
 Qui génère : le navigateur (Automaths `test`, aperçus, `FlashCard` ; graine neuve par question, ou
 tirée de la graine d'un lien « Mêmes nombres pour tous » par `seriesSeedSequence`), le SRS (`src/lib/srs/generator.ts`,
