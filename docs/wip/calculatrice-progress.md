@@ -5,17 +5,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K9a écrite (avant PR)._
+_Mis à jour le 2026-12-06, K9a revue et corrigée (PR à ouvrir)._
 
-- **État** : K9a (Résoudre : équations et inéquations) écrite, tests verts, vue à l'écran ;
-  revue `code-reviewer` Opus en cours. § « K9a — écriture ».
-- **Prochaine action** : revue `code-reviewer` Opus de la branche (la relancer si son rapport
-  n'est pas dans ce journal), corriger, PR, merge ; puis K9b (systèmes 2 × 2, solveur neuf au
-  registre) ou K10 Suites, au choix de David.
+- **État** : K9a (Résoudre : équations et inéquations) écrite, revue (Opus, aucun bloquant,
+  corrigée), vue à l'écran. § « K9a — écriture », « K9a — revue ».
+- **Prochaine action** : PR, CI, merge (`pnpm pr:merger`) ; puis K9b (systèmes 2 × 2, solveur
+  neuf au registre) ou K10 Suites, au choix de David.
 - **En attente de David** : savoir que l'Atelier répond aussi `e^x > 5` → `S = ]ln 5 ; +∞[`
   (avant : `x > ln 5 ≈ 1,61`) ; le seuil `n > … ≈` reste pour les suites.
-- **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, L149, L150, L151 au
-  registre.
+- **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, V223, L149, L150,
+  L151 au registre.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
 
 ---
@@ -2242,3 +2241,15 @@ comme Calculs. Comportements ci-dessous validés.
 - **Doc** : `mathast/README.md` (seuil du rang n, quantities avec `dans`, V197), `atelier.md`
   (seuil). Écarts de choix : bouton « Vider l'intervalle » ; l'approchée suit aussi une réponse
   avec `dans` (le registre la range désormais).
+
+### K9a — revue (2026-12-06, `code-reviewer` Opus : « à corriger », aucun bloquant)
+
+- Corrigés (tests rouges avant, `resoudre.test.ts` +4) : la recherche entre −10 et 10 qui ne
+  trouve rien le dit (« Je n'ai trouvé aucune solution entre −10 et 10 ; … », `searchRefusal`) ;
+  `cos(x) = 1/2 dans [0 ; 100000]` → « Trop de solutions… » au lieu de « Je ne sais pas encore »
+  (`intervalRefusal`) ; `résoudre f(x) = 0` sans f → « « f » n'est pas définie… » (f, g, h, u,
+  v, w seulement : `x(x + 1) = 0` reste un produit) ; « reprendre » relit une borne à crochets
+  (`\sqrt[3]{2}`, coupe au « ; » de premier niveau) ; la recherche passe l'unité d'angle.
+- Inscrit : **V223** (racine près d'un bord du domaine oubliée par la recherche approchée,
+  `ln(x) = x − 3` sur [−10 ; 10] ne voit pas 0,0525) — défaut du registre, antérieur, que la
+  recherche automatique rend plus visible.

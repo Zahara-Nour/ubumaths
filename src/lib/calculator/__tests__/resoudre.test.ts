@@ -203,3 +203,33 @@ describe('reprendre une résolution (requestOf, l’inverse de solveLineOf)', ()
 		expect(requestOf('2+3')).toBeNull();
 	});
 });
+
+describe('suites de la revue de K9a', () => {
+	it('la recherche entre −10 et 10 ne trouve rien : la phrase le dit', () => {
+		expect(refusal(calculator()(solve('x\\cdot e^{x}=-1')))).toBe(
+			'Je n’ai trouvé aucune solution entre −10 et 10 ; donne un intervalle pour chercher ailleurs.'
+		);
+	});
+
+	it('un très grand intervalle trigonométrique : trop de solutions', () => {
+		expect(refusal(calculator()(solve('\\cos(x)=\\frac{1}{2}\\text{ dans }[0;100000]')))).toBe(
+			'Trop de solutions dans cet intervalle : prends-le plus petit.'
+		);
+	});
+
+	it('une fonction non définie', () => {
+		expect(refusal(calculator()(solve('f(x)=0')))).toBe(
+			'« f » n’est pas définie : définis-la d’abord, comme f(x) = 2x + 3.'
+		);
+		// x(x + 1) reste un produit
+		expect(answer(calculator()(solve('x(x+1)=0'))).exact).toBe(
+			'S = \\left\\{ -1 \\,;\\, 0 \\right\\}'
+		);
+	});
+
+	it('reprendre : une borne avec crochets ou point-virgule', () => {
+		const request = { equation: 'x^2=2', from: '\\sqrt[3]{2}', to: '3' };
+		const line = solveLineOf(request);
+		expect(line.ok && requestOf(line.latex)).toEqual(request);
+	});
+});

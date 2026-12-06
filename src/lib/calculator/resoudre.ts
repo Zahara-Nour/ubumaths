@@ -64,7 +64,7 @@ export const MAX_SOLVE_LINES = 50;
 export const MAX_BOUND_LENGTH = 200;
 
 const LINE_PREFIX = `\\text{${SOLVE_COMMAND} }`;
-const LINE_INTERVAL = /\\text\{ dans \}\[([^;\]]*);([^;\]]*)\]$/;
+const LINE_INTERVAL = '\\text{ dans }[';
 
 /** L'intervalle de recherche sans solution exacte (Q-K9-2). */
 export const SEARCH_INTERVAL = '[-10;10]';
@@ -82,6 +82,15 @@ const TWO_SIGNS = 'Un seul signe = ou < par ligne.';
 const SYSTEMS = 'Deux inconnues : les systèmes ne sont pas encore dans cette calculatrice.';
 const DEGREES = 'Résoudre travaille en radians : passe en RAD.';
 const TOO_MANY = 'Trop de solutions dans cet intervalle : prends-le plus petit.';
+const NOTHING_FOUND =
+	'Je n’ai trouvé aucune solution entre −10 et 10 ; donne un intervalle pour chercher ailleurs.';
+
+/** Les refus du registre après la recherche : rien trouvé, ou une liste qu'il tronque. */
+const NO_SOLUTION_FOUND = /aucune solution/;
+const NOT_YET_SOLVED = /^Je ne sais pas encore résoudre/;
+
+/** `f(x)`, `g(t)` : une fonction citée (une seule lettre de fonction, pas `x(x + 1)`). */
+const FUNCTION_CALL = /(?<![A-Za-z\\])([fghuvw])\s*\(/g;
 
 /**
  * Les signes d'une équation ou d'une inéquation, en LaTeX ou en texte. `\le`
@@ -130,9 +139,24 @@ export function solveLineOf(request: SolveRequest): Checked {
 export function requestOf(latex: string): SolveRequest | null {
 	if (!latex.startsWith(LINE_PREFIX)) return null;
 	const rest = latex.slice(LINE_PREFIX.length);
-	const interval = LINE_INTERVAL.exec(rest);
-	if (interval === null) return { equation: rest, from: '', to: '' };
-	return { equation: rest.slice(0, interval.index), from: interval[1], to: interval[2] };
+	const at = rest.lastIndexOf(LINE_INTERVAL);
+	if (at === -1 || !rest.endsWith(']')) return { equation: rest, from: '', to: '' };
+	// Les bornes, coupées au « ; » hors des accolades et crochets (`\sqrt[3]{2}`)
+	const inside = rest.slice(at + LINE_INTERVAL.length, -1);
+	const cut = topLevelSemicolon(inside);
+	if (cut === -1) return { equation: rest, from: '', to: '' };
+	return { equation: rest.slice(0, at), from: inside.slice(0, cut), to: inside.slice(cut + 1) };
+}
+
+function topLevelSemicolon(text: string): number {
+	let depth = 0;
+	for (let index = 0; index < text.length; index++) {
+		const char = text[index];
+		if (char === '{' || char === '[') depth++;
+		else if (char === '}' || char === ']') depth--;
+		else if (char === ';' && depth === 0) return index;
+	}
+	return -1;
 }
 
 /** Une résolution de plus ; la plus ancienne s'en va au-delà de 50. */
@@ -162,6 +186,14 @@ export function prepareSolveLine(
 	if (signs === 0) return { ok: false, message: MISSING_SIGN };
 	if (signs > 1) return { ok: false, message: TWO_SIGNS };
 	if (settings.degrees && TRIGONOMETRY.test(equation)) return { ok: false, message: DEGREES };
+	for (const [, name] of equation.matchAll(FUNCTION_CALL)) {
+		if (!settings.functionNames.includes(name)) {
+			return {
+				ok: false,
+				message: `« ${name} » n’est pas définie : définis-la d’abord, comme ${name}(x) = 2x + 3.`
+			};
+		}
+	}
 
 	const unknowns = unknownLetters(equation, settings);
 	if (unknowns.length > 1) {
@@ -182,6 +214,22 @@ export function searchLineOf(text: string): string {
 /** Le registre n'a pas trouvé de solution exacte : on cherchera entre −10 et 10. */
 export function isUnsolved(message: string): boolean {
 	return UNSOLVED.test(message);
+}
+
+/**
+ * Le refus de la recherche entre −10 et 10 (revue de K9a) : il parle d'un
+ * intervalle que l'élève n'a pas donné, la calculatrice le dit.
+ */
+export function searchRefusal(message: string): string {
+	return NO_SOLUTION_FOUND.test(message) ? NOTHING_FOUND : `${message} ${SEARCH_NOTE}`;
+}
+
+/**
+ * Un intervalle donné à une équation trigonométrique : le registre renonce à une
+ * liste trop longue (`[0 ; 100000]`) ; c'est « trop de solutions » (K9-L3).
+ */
+export function intervalRefusal(message: string, text: string): string {
+	return NOT_YET_SOLVED.test(message) && TRIGONOMETRY.test(text) ? TOO_MANY : message;
 }
 
 /** Trop de solutions pour une liste lisible (K9-L3) : le refus, sinon `null`. */

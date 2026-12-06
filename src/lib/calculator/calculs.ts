@@ -45,8 +45,10 @@ import {
 import { significant } from './significant';
 import { dressLawLines } from './quantities';
 import {
+	intervalRefusal,
 	isUnsolved,
 	prepareSolveLine,
+	searchRefusal,
 	searchLineOf,
 	SEARCH_NOTE,
 	SOLVE_COMMAND,
@@ -442,7 +444,9 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	// Rien à ranger : le vrai passage donne la réponse. L'aperçu ne retient pas la
 	// dernière réponse, que relit la ligne suivante (`ans`)
 	const outcome = outcomeOf(runInput(session, text), command !== undefined, angleUnit, ans);
-	if (command === SOLVE_COMMAND) return solveOutcome(session, text, outcome, solveInterval, ans);
+	if (command === SOLVE_COMMAND) {
+		return solveOutcome({ session, text, interval: solveInterval, angleUnit, ans }, outcome);
+	}
 	return outcome.kind === 'refusal'
 		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }
 		: outcome;
@@ -454,16 +458,28 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
  * un refus.
  */
 function solveOutcome(
-	session: LineSession,
-	text: string,
-	outcome: CalculsOutcome,
-	interval: boolean,
-	ans: string | null
+	line: {
+		readonly session: LineSession;
+		readonly text: string;
+		readonly interval: boolean;
+		readonly angleUnit: AngleUnit;
+		readonly ans: string | null;
+	},
+	outcome: CalculsOutcome
 ): CalculsOutcome {
+	const { session, text, interval, angleUnit, ans } = line;
 	if (outcome.kind === 'refusal' && !interval && isUnsolved(outcome.message)) {
-		const searched = outcomeOf(runInput(session, searchLineOf(text)), true, 'rad', ans);
+		const searchLine = searchLineOf(text);
+		const searched = outcomeOf(runInput(session, searchLine), true, angleUnit, ans);
+		if (searched.kind === 'refusal') return refusal(searchRefusal(searched.message));
 		if (searched.kind !== 'answer') return searched;
-		return solveOutcome(session, text, { ...searched, note: SEARCH_NOTE }, true, ans);
+		return solveOutcome(
+			{ ...line, text: searchLine, interval: true },
+			{ ...searched, note: SEARCH_NOTE }
+		);
+	}
+	if (outcome.kind === 'refusal' && interval) {
+		return refusal(intervalRefusal(outcome.message, text));
 	}
 	if (outcome.kind !== 'answer' || outcome.exact === undefined) return outcome;
 	const tooMany = tooManySolutions(outcome.exact);
