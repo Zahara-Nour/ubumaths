@@ -49,7 +49,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     cette calculatrice. ») ; un terme de suite (`u_3`) sans l'application Suites, sauf une valeur
     gardée sous ce nom ; avec Suites, un terme d'une suite qui n'existe pas (« « w » n'est pas
     définie : définis d'abord la suite… », `undefinedSequence`).
-  - Refusés avant la conduite aussi : une opération en tête (`+3` ; pas d'`Ans` implicite), les
+  - Refusés avant la conduite aussi : une opération en tête (`×3`, `÷2`, `%` ; pas d'`Ans`
+    implicite), avec un refus qui cite l'opération tapée (« tape Ans × 3 ») ; `+` et `−` en tête
+    sont des signes (`+7` → 7, David, 2026-12-06) ; les
     suites sans l'application Suites (`u(n) = …`, `u(n+1) = …`, `u_0 = 3` : « pas au collège » au
     collège, « pas dans cette calculatrice » dans une question qui ne coche pas Suites ; avec
     Suites, voir « Suites » plus bas), `u(0) = 3` ou `f(2) = 5` quand u ou f n'est pas une fonction gardée
@@ -62,8 +64,17 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     domaine, réciproque au lycée seulement. Les lettres d'un
     calcul passent aux deux (`3x + 2x` → `5x`, réponse du registre), sauf `e`, toujours le nombre
     d'Euler, refusé au collège.
-  - `Ans` : la dernière réponse de calcul, entre parenthèses ; la pleine précision quand l'exacte
-    garde une fonction trigonométrique (elle serait relue dans l'unité du moment).
+  - `Ans` (aussi `ans`, `ANS`) : la dernière réponse de calcul, entre parenthèses ; la pleine
+    précision quand l'exacte garde une fonction trigonométrique (elle serait relue dans l'unité du
+    moment).
+  - Un mot de quatre lettres ou plus que rien ne connaît (`arrondir 3,14`, `17 reste 5`,
+    `bonjour + 1`) : « « arrondir » n'est pas dans cette calculatrice. Commandes : … », quand le
+    registre le lirait en produit de lettres (`b j n o² r u`) ou le refuserait (`unknownWordOf`,
+    `wordBroken`) ; `3 parmi 10` passe. Les refus du registre qui citent du LaTeX sont redits
+    sans lui (`studentRefusal` : « « 80 » est écrit après une lettre… », pas de `\cdot`).
+  - Affichage : une réponse seule (`8`) a le style d'une exacte, l'approchée n'est grisée qu'à côté
+    d'une exacte ; une virgule décimale tapée au clavier (`0,5`) s'affiche sans espace après elle
+    (`calculatorMarkup`).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.

@@ -59,25 +59,36 @@
 				const valueText = written(entry.point.y);
 				const canvas = { width, height };
 				// E28 : f(x) proche de 0, l'étiquette de f(x) (sur l'axe des ordonnées)
-				// recouvre celle de x (au-dessus de l'axe des abscisses) : x passe dessous,
-				// sauf si dessous la recouvre aussi (f(x) juste sous l'axe : rien de mieux)
+				// recouvre celle de x (au-dessus de l'axe des abscisses) : x passe dessous ;
+				// si dessous la recouvre aussi (axe près du bas du cadre, essais de David,
+				// 2026-12-06), x passe à gauche de son point
 				const valueRect = labelBoxRect(
 					geometry.horizontal.x2,
 					geometry.horizontal.y2,
 					{ text: valueText, latex: null },
 					canvas
 				);
-				const atRect = (below: boolean) =>
+				const atRect = (below: boolean, left: boolean) =>
 					labelBoxRect(
 						geometry.vertical.x1,
 						geometry.vertical.y1,
 						{ text: atText, latex: null },
 						canvas,
-						below
+						below,
+						left
 					);
-				const atBelow =
-					labelRectsOverlap(atRect(false), valueRect) &&
-					!labelRectsOverlap(atRect(true), valueRect);
+				const placements = [
+					{ below: false, left: false },
+					{ below: true, left: false },
+					{ below: false, left: true },
+					{ below: true, left: true }
+				];
+				const placement =
+					placements.find(
+						({ below, left }) => !labelRectsOverlap(atRect(below, left), valueRect)
+					) ?? placements[0];
+				const atBelow = placement.below;
+				const atLeft = placement.left;
 				return {
 					...entry,
 					key: `${func.id}-${entry.source}-${entry.point.at}`,
@@ -85,7 +96,8 @@
 					geometry,
 					atText,
 					valueText,
-					atBelow
+					atBelow,
+					atLeft
 				};
 			});
 		})
@@ -137,6 +149,7 @@
 				content={{ text: reading.atText, latex: null }}
 				accent={reading.color}
 				below={reading.atBelow}
+				left={reading.atLeft}
 				canvasWidth={width}
 				canvasHeight={height}
 			/>

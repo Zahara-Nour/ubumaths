@@ -5,17 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3729 (K10b)._
+_Mis à jour le 2026-12-06, essais de David avant l'ouverture (branche `fix/calculatrice-essais`)._
 
-- **État** : K10b (seuil et somme : `.seuil` / `.somme` au registre, dans Calculs et sous le tableau
-  de Suites) mergée (#3729). Revue Opus : un bloquant et trois points corrigés (§ « K10b — revue »).
-  K1 à K12 sont faits.
-- **Prochaine action** : la « Fin » du découpage : ouvrir la page en prod (Q2), doc système,
-  versement du journal — recompter d'abord le découpage contre les PR mergées et le code.
-- **En attente de David** : rien.
+- **État** : K1 à K12 mergées. Essais de David et de Claude avant l'ouverture : 7 défauts corrigés
+  sur `fix/calculatrice-essais` (§ « Essais avant l'ouverture »), PR à ouvrir puis merger.
+- **Prochaine action** : après le merge, la PR d'ouverture (Q2, Q9) : `/calculatrice` devient la
+  nôtre, page NumWorks retirée, `CALCULATOR_IN_QUESTIONS_OPEN` ouvert, `sitemap-pages.ts` ; puis
+  doc système versée et journal archivé.
+- **En attente de David** : son « oui » pour ouvrir en prod, après essai (Q2) ; il essaie.
 - **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
   une récurrente ; test de composant K7-N3 parfois rouge (instable).
-- **Worktree / branche** : aucun (celui de K10b retiré).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-ouverture` · `fix/calculatrice-essais`,
+  serveur de dev sur 5176 (lien du tailnet `:8444`).
 
 ---
 
@@ -2546,3 +2547,45 @@ ci-dessous en découlent ; aucune question neuve.
   affichée suit De comme le calcul (`sumBoundsShown`) ; une fraction de la note reçoit son arrondi.
 - Vérifié par la revue : générateur équivalent à l'ancienne boucle, rangs de départ de plusieurs
   suites, somme approchée tirée de la fraction exacte.
+
+### Essais avant l'ouverture (2026-12-06, branche `fix/calculatrice-essais`)
+
+Découpage recompté contre les PR mergées : K1 à K12 et les PR intermédiaires toutes mergées, ne
+reste que la « Fin ». Essais de David au téléphone, puis de Claude dans Chrome (une soixantaine de
+calculs, Fonctions, Suites, Résoudre).
+
+Décisions de David (« je valide tes recos ») :
+
+- **`+7` → 7** (et `+7 − 7` → 0) : `+` en tête est un signe, comme `−` ; révise la décision 21
+  pour le plus seulement.
+- **A** : `ans`, `ANS` se lisent comme `Ans` (personne n'écrit a·n·s exprès).
+- **B** : `×3`, `÷2`, `%` en tête restent refusés, le refus cite l'opération tapée
+  (« tape Ans × 3 » ; `%` : « tape Ans % »).
+
+Corrigés :
+
+1. `+7` accepté (`LEADING_OPERATION` sans `+`).
+2. `Ans` en toutes casses (`ANS`, drapeau `i`).
+3. Le refus citait toujours « Ans + 3 » : il cite l'opération et le nombre tapés.
+4. Mot inconnu (`arrondir 3,14`, `17 reste 5`, `bonjour + 1`) : « « arrondir » n'est pas dans cette
+   calculatrice. Commandes : … » quand le registre le lirait en produit de lettres ou le
+   refuserait (`3 parmi 10` passe : 120). Refus du registre redits sans LaTeX (`\cdot`, `\%`).
+5. Fonctions : les étiquettes de x (0) et de f(x) (−3) se chevauchaient quand l'axe des abscisses
+   est près du bas du cadre (ni dessus ni dessous ne tenait) : x passe à gauche de son point
+   (`label-box.ts`, moteur commun : l'Atelier en profite).
+6. Une réponse seule (`8`) était grisée, une exacte (`ans + 7`) en gras : la réponse seule prend le
+   style d'une exacte (Calculs et Résoudre).
+7. Suites : l'aperçu montrait `0, 5` (virgule tapée au clavier) : `calculatorMarkup` lit une virgule
+   entre deux chiffres comme décimale.
+
+Vus, laissés : `15 % de 80` refusé (« « 80 » est écrit après une lettre… », lisible) ; un
+exposant tapé au clavier garde la suite (`e^x>2` → `e^{x>2}`, comportement de MathLive).
+
+### Essais — revue (2026-12-06, `code-reviewer` Sonnet : « à corriger », aucun bloquant)
+
+- Corrigé : un mot avec un `i` (`prix + 1`, `fraction`) passait, `i` lu comme le nombre
+  imaginaire (`\imaginaryI`) ; `cosinus`, `maximum` pris pour des fonctions (`includes`) : le nom
+  entier seulement, une lettre après au plus (`sinx` garde le refus du registre « écris sin(x) ») ;
+  `prix = 5` → « faux » : une comparaison qui juge un mot inconnu est refusée aussi.
+- Laissés (mineurs) : un produit de quatre lettres distinctes (`abcd`) est refusé comme un mot,
+  sans cas réel ; `×\frac{1}{2}` en tête cite « Ans × … » sans le nombre.

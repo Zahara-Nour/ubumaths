@@ -39,7 +39,8 @@
 		canvasHeight,
 		pinned = false,
 		accent = null,
-		below = false
+		below = false,
+		left = false
 	}: {
 		/** Point being labelled, in SVG coordinates. */
 		x: number;
@@ -67,6 +68,8 @@
 		accent?: string | null;
 		/** Sous le point plutôt qu'au-dessus (E28 : valeur de x lue sous l'axe). */
 		below?: boolean;
+		/** À gauche du point plutôt qu'à droite, si elle y tient (x et f(x) au même endroit). */
+		left?: boolean;
 	} = $props();
 
 	// Box sizes (a fraction is two storeys tall), the flip near the right edge
@@ -90,7 +93,7 @@
 	/** Position of the box, kept inside the canvas. */
 	const position = $derived.by(() => {
 		// Too close to the right edge: flip to the left of the point.
-		const span = labelBoxSpan(x, content.text, canvasWidth);
+		const span = labelBoxSpan(x, content.text, canvasWidth, left);
 		const anchor = span.anchor;
 		const boxX = anchor === 'start' ? span.left : span.right;
 
