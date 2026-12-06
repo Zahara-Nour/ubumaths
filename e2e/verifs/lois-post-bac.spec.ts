@@ -133,3 +133,34 @@ test('approximations : deux lois superposées, valeurs approchées', async ({ pa
 	await studentFigure.scrollIntoViewIfNeeded();
 	await studentFigure.screenshot({ path: info.outputPath('approximation-student.png') });
 });
+
+/**
+ * La mention du dessin d'approximation (PR L1d-bis) : G(0,2) coupée à μ + 4σ dit
+ * ce qu'elle ne dessine pas ; B(200 ; 0,3) par P a trop de valeurs (63) : aucun
+ * dessin, et la mention le dit.
+ */
+test('approximations : dessin coupé ou absent, la mention dessous', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, '.geometrique G 0,2');
+	const cut = await calc(page, '.approcher G par N');
+	expect(cut.refused).toBe(false);
+	await expect(cut.line.locator('.stat-mention')).toHaveText(
+		'valeurs au-delà de 23 non représentées (P(G > 23) ≈ 0,006)'
+	);
+	await expect(cut.line.locator('figure.stat-figure svg polyline.stat-polygone')).toBeVisible();
+	await cut.line.scrollIntoViewIfNeeded();
+	await cut.line.screenshot({ path: info.outputPath('approximation-coupee.png') });
+
+	await calc(page, '.binomiale Y 200 0,3');
+	const none = await calc(page, '.approcher Y par P');
+	expect(none.refused).toBe(false);
+	await expect(none.line.locator('.stat-mention')).toHaveText(
+		'trop de valeurs à dessiner (63) : seules les probabilités sont données'
+	);
+	await expect(none.line.locator('svg polyline, svg rect.stat-baton')).toHaveCount(0);
+	await none.line.scrollIntoViewIfNeeded();
+	await none.line.screenshot({ path: info.outputPath('approximation-sans-dessin.png') });
+});

@@ -161,6 +161,7 @@ import {
 	approximationLines,
 	approximationName,
 	approximationWindow,
+	approximationWindowNote,
 	sourceMass,
 	sourceName
 } from './law-approximation';
@@ -459,7 +460,11 @@ export interface LawScene extends SceneCommon {
 	vertical?: boolean;
 	/** Loi binomiale, `diagramme: oui` : les bâtons de la loi (I en couleur, Q140) */
 	chart?: BarScene;
-	/** Lois géométrique et de Poisson, `diagramme: oui` : « valeurs suivantes non représentées » ; χ²(ν), ν < 2 : « la courbe monte au-delà du cadre » (L1b) */
+	/**
+	 * Lois géométrique et de Poisson, `diagramme: oui` : « valeurs suivantes non représentées » ;
+	 * χ²(ν), ν < 2 : « la courbe monte au-delà du cadre » (L1b) ; approximation dessinée :
+	 * bâtons coupés ou absents (L1d-bis), écrite même sans dessin
+	 */
 	chartNote?: string;
 	/** Loi à densité, `diagramme: oui` : la courbe et l'aire hachurée (PR b) */
 	densityChart?: DensityScene;
@@ -3435,7 +3440,9 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 			}),
 		...(bars !== null && { chart: drawing !== null ? quantileBars(bars, drawing) : bars }),
 		// Trop de valeurs pour les bâtons (B(10⁶ ; 0,5)) : aucun dessin, les lignes restent
-		...(overlay?.kind === 'none' && { chart: undefined })
+		...(overlay?.kind === 'none' && { chart: undefined }),
+		// Bâtons coupés, ou aucun : la mention dessous (L1d-bis) remplace celle de la loi seule
+		...((overlay?.kind === 'bars' || overlay?.kind === 'none') && { chartNote: overlay.note })
 	};
 }
 
@@ -3444,9 +3451,9 @@ const APPROXIMATION_LABELS_EVERY_VALUE = 20;
 
 /** Le dessin d'une approximation (L1d) : bâtons et courbe ou bâtons hachurés, ou deux courbes */
 type ApproximationOverlay =
-	| { kind: 'bars'; chart: BarScene }
+	| { kind: 'bars'; chart: BarScene; note: string | undefined }
 	| { kind: 'density'; curve: (x: number) => number; legend: [string, string] }
-	| { kind: 'none' };
+	| { kind: 'none'; note: string | undefined };
 
 /**
  * Les deux lois superposées (L1d, § 6d) : une loi à valeurs entières en bâtons
@@ -3471,7 +3478,8 @@ function approximationOverlay(
 		return curve === null ? null : { kind: 'density', curve, legend };
 	}
 	const window = approximationWindow(law);
-	if (window === null) return { kind: 'none' };
+	const note = approximationWindowNote(law, window, locale);
+	if (!window.drawn) return { kind: 'none', note };
 	const values = Array.from({ length: window.last - window.first + 1 }, (_, i) => window.first + i);
 	const places = 3;
 	const bars = probabilityBars(
@@ -3508,7 +3516,8 @@ function approximationOverlay(
 		const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
 		return {
 			kind: 'bars',
-			chart: { ...bars, bars: split, yMax, ticks, legend, secondColor: secondColorOf(bars.color) }
+			chart: { ...bars, bars: split, yMax, ticks, legend, secondColor: secondColorOf(bars.color) },
+			note
 		};
 	}
 	const curve = approximatingDensity(approximating)!;
@@ -3531,7 +3540,8 @@ function approximationOverlay(
 			yMax,
 			ticks,
 			overlay: { points, color: secondColorOf(bars.color), legend }
-		}
+		},
+		note
 	};
 }
 

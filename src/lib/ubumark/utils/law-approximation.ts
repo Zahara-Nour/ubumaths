@@ -44,6 +44,10 @@ import { asWritten } from './scatter-lines';
 // Types
 // =============================================================================
 
+/** Les valeurs entières dessinées (L1d), ou leur nombre quand il y en a trop */
+export type ApproximationWindow =
+	{ drawn: true; first: number; last: number } | { drawn: false; count: number | null };
+
 /** Les lignes d'une approximation : l'annonce, puis celles de chaque probabilité */
 export interface ApproximationLines {
 	header: string;
@@ -66,6 +70,9 @@ const FORM = 'écrire N, P, ou une loi N(μ ; σ²), P(λ), T(ν), χ²(ν)';
 
 /** Au-delà, pas de bâtons : le dessin serait illisible (les lignes restent) */
 const MAX_BARS = 60;
+
+/** Décimales des queues de la mention, celles des bâtons (L1d-bis) */
+const TAIL_PLACES = 3;
 
 // =============================================================================
 // Fonctions — la loi exacte et celle qui approche
@@ -455,9 +462,9 @@ export function approximationLines(law: LawData, locale: ContentLocale): Approxi
 /**
  * Les valeurs entières dessinées : l'espérance ± 4 écarts types (de la loi
  * exacte, et de celle qui approche si ses paramètres sont écrits), dans le
- * support ; null s'il y en aurait plus de 60
+ * support ; pas de dessin s'il y en aurait plus de 60 (`count` : leur nombre)
  */
-export function approximationWindow(law: LawData): { first: number; last: number } | null {
+export function approximationWindow(law: LawData): ApproximationWindow {
 	const source = sourceOfLaw(law)!;
 	const support = sourceTailLaw(source).support;
 	const { expectation, variance } = sourceMoments(source);
@@ -481,8 +488,55 @@ export function approximationWindow(law: LawData): { first: number; last: number
 	const low = approximating.family === 'poisson' ? Math.min(support.low, 0) : support.low;
 	const first = Math.max(low, Math.floor(Math.min(...spans.map(([low]) => low))));
 	const last = Math.min(support.high, Math.ceil(Math.max(...spans.map(([, high]) => high))));
-	if (!(last >= first) || last - first + 1 > MAX_BARS) return null;
-	return { first, last };
+	const count = last - first + 1;
+	if (!Number.isFinite(count) || count < 1) return { drawn: false, count: null };
+	if (count > MAX_BARS) return { drawn: false, count };
+	return { drawn: true, first, last };
+}
+
+/**
+ * La mention sous le dessin (L1d-bis, David, 2026-12-06) : dessin coupé →
+ * « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) », de chaque
+ * côté coupé ; aucun dessin → « trop de valeurs à dessiner (63) : seules les
+ * probabilités sont données » ; tout le support dessiné → rien.
+ */
+export function approximationWindowNote(
+	law: LawData,
+	window: ApproximationWindow,
+	locale: ContentLocale
+): string | undefined {
+	const en = locale === 'en';
+	if (!window.drawn) {
+		const count = window.count === null ? '' : ` (${window.count})`;
+		return en
+			? `too many values to draw${count}: only the probabilities are given`
+			: `trop de valeurs à dessiner${count} : seules les probabilités sont données`;
+	}
+	const exactLaw = sourceTailLaw(sourceOfLaw(law)!);
+	const { support } = exactLaw;
+	const variable = law.variable;
+	const tail = (event: LawEvent) =>
+		floatProbabilityText(eventProbability(exactLaw, event), TAIL_PLACES, locale);
+	const notes: string[] = [];
+	if (window.first > support.low) {
+		const k = boundText(window.first, locale);
+		const p = tail({ low: null, high: window.first - 1 });
+		notes.push(
+			en
+				? `values below ${k} not shown (P(${variable} < ${k}) ${p})`
+				: `valeurs en deçà de ${k} non représentées (P(${variable} < ${k}) ${p})`
+		);
+	}
+	if (window.last < support.high) {
+		const k = boundText(window.last, locale);
+		const p = tail({ low: window.last + 1, high: null });
+		notes.push(
+			en
+				? `values beyond ${k} not shown (P(${variable} > ${k}) ${p})`
+				: `valeurs au-delà de ${k} non représentées (P(${variable} > ${k}) ${p})`
+		);
+	}
+	return notes.length === 0 ? undefined : notes.join(' ; ');
 }
 
 /** P(X = k) de la loi exacte, en flottants */
