@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V221 · L151 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V222 · L151 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -467,3 +467,4 @@ Derniers numéros : V221 · L151 · M60 · C44 · D46 · T38 · E100
 - V220 · bug visible · mathAST · .intégrer refuse une partie de la famille eᵃˣ·sin/cos(bx) : e^{-3x}cos 2x, 3eˣ sin x, −eˣ sin x, eˣ cos(−2x), e^{x/2}sin(x/3) ; le « Comment ? » lève « cyclic IPP: inner integrand f₁ is not a cyclic pattern » pour e^{2x}sin 3x, eˣ sin 2x · preuve : à la main · à faire
 - V221 · bug visible · mathAST · .intégrer eˣ sin x + x : la réponse reste développée (½x² − ½cos x eˣ + ½eˣ sin x) alors que la dernière étape du « Comment ? » écrit ½(sin x − cos x)eˣ + x²/2 · preuve : à la main · à faire
 - L151 · bug latent · registre · Une ligne de loi avec une option à comparaison tapée au champ est refusée : `binomiale X 10 0,3 ; P(X ⩽ 4)` (champ : `P(X\le4)`, que calcTextOf laisse tel quel) → « probabilités : écrire P(X = 3), P(X ⩽ 4)… », idem `seuil P(X>k)\le 0,05`. Atelier et calculatrice. `P(X\le4)` tapé seul marche. Vu à la revue de K12a (calculatrice). · preuve : à la main · à faire
+- V222 · bug visible · mathAST · « Comment ? » de l'IPP cyclique : la parité n'est pas montrée — ∫ eˣ cos(−2x) enchaîne sur v′ = cos(2x) sans étape cos(−2x) = cos(2x) ; ∫ eˣ sin(−2x) s'intitule « On sort le signe − » alors qu'aucun moins n'est tapé devant (pipeline.ts, branche extractExpTrigPattern ; revue de la PR du lot mathast-integrales-2) · preuve : à la main · à faire
