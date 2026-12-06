@@ -173,13 +173,15 @@ describe('facteur exponentiel en évidence', () => {
 	});
 
 	it('V220 : ∫ e^{x/2} sin(x/3) = 6/13 (3 sin(x/3) − 2 cos(x/3)) e^{x/2}', () => {
-		const latex = primitive('\\exponentialE^{x/2}\\sin(x/3)');
-		expect(latex.startsWith('\\dfrac{6}{13} \\left( 3 \\sin')).toBe(true);
-		expect(latex).toContain(' - 2 \\cos');
+		expect(primitive('\\exponentialE^{x/2}\\sin(x/3)')).toBe(
+			'\\dfrac{6}{13} \\left( 3 \\sin\\left( \\dfrac{1}{3} x \\right) - 2 \\cos\\left( \\dfrac{1}{3} x \\right) \\right) \\exponentialE^{\\dfrac{1}{2} x}'
+		);
 	});
 
 	// V221 : une somme garde eˣ·trig en facteur, termes dans l'ordre tapé, comme
-	// la dernière étape du « Comment ? » (décision de David, 2026-12-06)
+	// la dernière étape du « Comment ? » (décision de David, 2026-12-06). Un
+	// terme exponentiel seul négatif passe derrière (`positiveLeadForm`, règle
+	// du 2026-10-08) : −eˣ sin x + x → ½x² − ½(sin x − cos x)eˣ
 	it('V221 : ∫ eˣ sin x + x = ½(sin x − cos x)eˣ + ½x²', () => {
 		expect(primitive('\\exponentialE^{x}\\sin x+x')).toBe(
 			'\\dfrac{1}{2} \\left( \\sin\\left( x \\right) - \\cos\\left( x \\right) \\right) \\exponentialE^x + \\dfrac{1}{2} x^2'

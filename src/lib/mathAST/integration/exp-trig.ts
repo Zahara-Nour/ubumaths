@@ -113,7 +113,7 @@ function affineSlope(node: MathNode, variable: string): Rational | null {
 }
 
 /** u(0) = 0 : u s'écrit sans constante (−2x, x/3) */
-function isZeroAt(node: MathNode, variable: string): boolean {
+export function isZeroAt(node: MathNode, variable: string): boolean {
 	const value = exactRational(substitute(node, { [variable]: number('0') }, { maxIterations: 1 }));
 	return value !== null && value.n === 0n;
 }

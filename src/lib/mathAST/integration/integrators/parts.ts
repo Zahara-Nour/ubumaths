@@ -30,11 +30,21 @@ import {
 	describeApplyPartsFormula
 } from '../descriptions-fr';
 import { integrate } from '../integrate';
-import { multiply, subtract, divide, number, add, func } from '../../factory';
+import {
+	multiply,
+	subtract,
+	divide,
+	number,
+	add,
+	func,
+	opposite,
+	superscript,
+	euler
+} from '../../factory';
 import { numericNode, rationalToNode } from '../../common/numeric';
 import type { Rational } from '../../normal/types';
 import { addRational, divRational, mulRational, negRational } from '../../normal/rational';
-import { extractExpTrigPattern, type ExpTrigPattern } from '../exp-trig';
+import { extractExpTrigPattern, isZeroAt, type ExpTrigPattern } from '../exp-trig';
 import { isMultiplication, isFunction, isSuperscript, isEulerConstant } from '../../guards';
 import { preprocess } from '../../normal/rules';
 import { toCustom } from '../../custom-generator';
@@ -588,7 +598,14 @@ function integrateExpTrigPattern(
 	options: ResolvedIntegrateOptions,
 	recorder: IntegrateStepRecorder
 ): IntegrateResult {
-	const { coefficient, exp, a, b, trigFunc, trigArg } = pattern;
+	const { coefficient, a, b, trigFunc, trigArg } = pattern;
+	// e^{x/2} réécrite e^{½x}, comme ∫ e^{x/2} dx (pas de barre en ligne) ;
+	// exposant avec constante (e^{2x+1}) ou exp(…) gardés tels quels
+	const exponent = isSuperscript(pattern.exp) ? pattern.exp.superscript : null;
+	const exp =
+		exponent !== null && isZeroAt(exponent, variable)
+			? superscript(euler(), linearTerm(a, variable))
+			: pattern.exp;
 	const squares = addRational(mulRational(a, a), mulRational(b, b));
 	const k = divRational(coefficient, squares);
 	// α sin(w) + β cos(w)
@@ -632,6 +649,14 @@ function integrateExpTrigPattern(
 		steps: recorder.getSteps(),
 		constantNote: CONSTANT_OF_INTEGRATION_NOTE
 	};
+}
+
+/** a·x, x pour a = 1, −x pour a = −1 */
+function linearTerm(a: Rational, variable: string): MathNode {
+	const x: MathNode = { type: 'variable', name: variable };
+	if (a.d === 1n && a.n === 1n) return x;
+	if (a.d === 1n && a.n === -1n) return opposite(x);
+	return multiply(rationalToNode(a), x, 'implicit');
 }
 
 /** p ou p/q */

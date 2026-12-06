@@ -7,10 +7,10 @@ date: 2026-12-06
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, code fait, avant la PR._
+_Mis à jour le 2026-12-06, revue faite, PR ouverte._
 
 - **État** : V219 clos sans code (décision de David). V220 et V221 codés, tests verts (mathAST + atelier + math-terminal + questions : 45 510), `check:incremental` 0 erreur.
-- **Prochaine action** : revue `code-reviewer` (Opus), PR, merge, puis clore le lot (registre, `ecarts-lots.md`, journal archivé).
+- **Prochaine action** : CI verte → merge, puis clore le lot (V220, V221 barrés au registre, `ecarts-lots.md`, journal archivé).
 - **En attente de David** : rien.
 - **Pièges en cours** : `pnpm math` en zsh : `print -r` et tableau `L=(…)`, sinon `\c` de `\cos` est mangé par `echo` ; `pnpm -s` refusé, lancer `./node_modules/.bin/tsx src/lib/math-terminal/cli.ts`. `pipeline.ts` ne peut pas importer `integrators/parts.ts` (cycle d'initialisation) : la reconnaissance commune vit dans `integration/exp-trig.ts`.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales-2` · `fix/ecarts-mathast-integrales-2`.
@@ -69,3 +69,11 @@ Questions :
 - `pedagogical-integration/pipeline.ts` : l'IPP cyclique prend un coefficient c₁ rationnel exact (elle ne savait que ±1, donc a = b = 1) ; coefficient devant sorti par « On sort la constante » ; `isCyclicIppPattern` (`_helpers.ts`) supprimée, plus appelée.
 - Reste différent entre les deux moteurs, hors de V221 : `.intégrer` écrit `½x²`, le « Comment ? » `x²/2` (écart global, `e^{2x} + x` aussi) ; pour `x + eˣ sin x`, le « Comment ? » met le facteur exponentiel en tête.
 - `e^{x/2} sin(x/3)` : la normalisation écrit `sin(⅓x)` (comme partout dans le moteur), test sur le début de la forme seulement.
+
+## 2026-12-06 — revue `code-reviewer` (Opus)
+
+Aucun bug de correction (F′ = f sur ~45 entrées : décalages, signes, `exp(…)`, coefficients non rationnels refusés proprement, sommes à bases différentes). Trois points d'affichage :
+
+1. Parité non montrée dans le « Comment ? » (`cos(−2x)`, `sin(−2x)`) → inscrit au registre, **V222**, laissé hors de la PR.
+2. `e^{x/2}` rendu `e^{x / 2}` par `.intégrer` → corrigé : exposant sans constante réécrit `e^{½x}`, comme `∫ e^{x/2}` ; test sur la chaîne entière.
+3. Terme exponentiel seul négatif renvoyé derrière (`positiveLeadForm`, règle du 2026-10-08) → règle existante gardée, commentaire du test V221 précisé.
