@@ -44,6 +44,22 @@ export interface AnswerQuantity {
 }
 
 /**
+ * Une prévision de `.ajustement` (V188, demande de la calculatrice pour K11b), dans
+ * l'ordre tapé : `x = 8` donne y (`predictedY`), `y = 40` donne x (`predictedX`).
+ * `result` est `null` quand il n'y a pas de valeur (pente nulle, hors domaine,
+ * trop grande) : `sentence` dit pourquoi. `sentence` = la ligne d'`output`.
+ */
+export interface AnswerPrediction {
+	readonly axis: 'x' | 'y';
+	/** La valeur donnée, telle que tapée (`8`, `5,5`, `1/3`) */
+	readonly given: string;
+	readonly result: AnswerQuantity | null;
+	/** `true` : dans l'étendue des x du nuage ; `null` sans valeur */
+	readonly interpolation: boolean | null;
+	readonly sentence: string;
+}
+
+/**
  * Une ligne du tableau de `.stats` (PR C8a bis, demande de la calculatrice pour
  * K11a) : quatre grandeurs de la forme de `quantities`. La fréquence a pour
  * `value` une proportion (0.4), pour `text` un pourcentage (`40 %`), pour
@@ -372,6 +388,9 @@ export interface ReplExecutionResult {
 	 * liste simple (effectif 1 chacune). Absent du texte `output` (Q-C8a bis-1 (a)).
 	 */
 	readonly frequencyRows?: readonly FrequencyRowQuantities[];
+
+	/** `.ajustement … ; x = 8` (V188) : les prévisions rangées, absent sans prévision. */
+	readonly predictions?: readonly AnswerPrediction[];
 
 	/**
 	 * Une commande de loi (`.binomial X 10 0,3`, PR C8b) : la variable, la ligne de

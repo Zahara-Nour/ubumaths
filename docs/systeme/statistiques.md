@@ -57,6 +57,8 @@ le module voulu.
 | `src/lib/statistics/student.ts`           | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                      |
 | `src/lib/statistics/chi-squared.ts`       | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                     |
 | `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                      |
+| `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue        |
+| `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) »      |
 | `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                        |
 | `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                   |
 | `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants) |
@@ -98,7 +100,10 @@ Trois ajustements affines coexistent, chacun pour un usage :
 | `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
-  (x dans l'étendue observée, bornes comprises).
+  (x dans l'étendue observée, bornes comprises). Leurs lignes (`exactPredictionLines`,
+  `changedPredictionLines` de `scatter-lines.ts`) rendent aussi chaque prévision rangée
+  (`outcomes` : valeur `Fraction` ou décimale, `null` sans valeur, interpolation, ligne), que le
+  registre range dans `predictions` (V188, 2026-12-06).
 - Lecture d'une valeur d'auteur : `readExactValue` (refuse `1e3`, `0x1A`, pourcentages, plus
   de 15 chiffres, dénominateur > `MAX_WRITTEN_DENOMINATOR` = 1000) et `invalidValueReason`
   (le message français). `toSafeNumber` convertit une fraction géante sans `NaN`.
@@ -132,8 +137,9 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
   `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
   `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶). Lois discrètes : une borne non entière
-  est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Calcul seul : ni bloc, ni commande
-  encore (PR L1b et suivantes).
+  est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Au bloc
+  ```loi et dans l'Atelier depuis la PR L1b (2026-12-06) : `X ~ P(λ)`, `T ~ T(ν)`,
+  `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, point 11.
 
 ### Seuils (`threshold.ts`)
 
@@ -221,12 +227,22 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
    Φ⁻¹ (`normalQuantile`, tirages et quantiles) : approximation rationnelle d'Acklam affinée par
    un pas de Halley sur Φ (≈ 10⁻¹⁵), pas sauté seulement quand la densité sous-déborde
    (|z| > 38,5).
-10. **Intervalle de fluctuation binomial** (`binomialInterval`) : le plus petit [a ; b] tel que
+10. **Probabilités loin du centre** (PR L1b, phase 0 § 3, Q-L1-4) : lois normale, de Student,
+    du khi-deux, de Poisson, binomiale. Chaque événement se calcule avec son contraire, chacun par
+    ses queues (`eventProbability` de `law-events.ts`, `TailLaw` = les queues et le support) ;
+    `floatProbabilityText` écrit « ≈ 0,00029 » (deux chiffres significatifs dès que l'arrondi
+    donnerait 0), « ≈ 6,2 × 10⁻¹⁶ » sous 10⁻⁴, « < 10⁻³⁰⁰ » sous les flottants (jamais « = 0 »
+    pour un événement possible), « ≈ 1 (l’événement contraire a une probabilité ≈ …) » au lieu de
+    « ≈ 1,000 » ; « = 0 » et « = 1 » seulement hors du support. Binomiale exacte (n ⩽ 1000) :
+    `exactExtremeProbabilityText`, même écriture tirée de la fraction, sans limite de taille
+    (« ≈ 9,3 × 10⁻³⁰² »). Lois géométrique, uniforme, exponentielle : inchangées. Les cases du
+    tableau d'une loi gardent l'arrondi ordinaire (« 0,000 »).
+11. **Intervalle de fluctuation binomial** (`binomialInterval`) : le plus petit [a ; b] tel que
     P(X < a) ⩽ α/2 et P(X > b) ⩽ α/2 — le programme n'impose pas de méthode, celle-ci est
     écrite sous le résultat par le bloc.
-11. **Simulation** : une valeur de probabilité nulle n'est jamais tirée ; une moyenne pile sur
+12. **Simulation** : une valeur de probabilité nulle n'est jamais tirée ; une moyenne pile sur
     la marge 2σ/√n compte dedans (tolérance 1e-9).
-12. **Lois en flottants, précision relative jusque dans les queues** (`special-functions.ts`,
+13. **Lois en flottants, précision relative jusque dans les queues** (`special-functions.ts`,
     `tails.ts`) : chaque queue est calculée directement quand elle est petite, jamais
     « 1 − l'autre » (P(T > 100) pour T(5) juste à 10 chiffres) ; P(X = k) par le point-selle de
     Loader (erreur de Stirling δ et déviance bd0), pas par une différence de ln Γ qui perdrait
@@ -235,7 +251,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     algorithme de Lentz modifié (Thompson et Barnett, 1986). Réécrit depuis les formules, aucun
     code repris (décision de David du 2026-12-06). Limite connue : χ² à ν < 10⁻³, la queue haute
     sous x < ν/2 + 1 vient de 1 − P (écart ~ 10⁻⁹ pour ν = 10⁻⁶), hors des usages scolaires.
-13. **Quantiles** (`tails.ts`) : loi à densité, x tel que P(X ⩽ x) = p (`lower`) ou
+14. **Quantiles** (`tails.ts`) : loi à densité, x tel que P(X ⩽ x) = p (`lower`) ou
     P(X > x) = p (`upper`), Newton sur ln(queue) dans un encadrement, sur ln x pour un support
     [0 ; +∞[ (χ² près de 0) ; loi discrète, le plus petit k tel que P(X ⩽ k) ⩾ p ou
     P(X > k) ⩽ p (la règle de `seuil:`). p hors de ]0 ; 1[ : `RangeError` (l'appelant l'a déjà
@@ -326,7 +342,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 
 ## Tests
 
-`pnpm test:server src/lib/statistics/__tests__/` (13 fichiers) :
+`pnpm test:server src/lib/statistics/__tests__/` (14 fichiers) :
 
 | Fichier                                         | Couvre                                                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -341,6 +357,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 | `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                          |
 | `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
 | `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
+| `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`     |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
 `scripts/lois/valeurs-de-reference.py` (mpmath à 50 chiffres et SciPy, dans un venv **hors du
@@ -349,7 +366,9 @@ projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script.
 ⚠️ **Binomiale, géométrique, uniforme, densités et seuils** n'ont pas de test dans le module :
 ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
 `geometric.test.ts`, `geometric-threshold.test.ts`, `uniform.test.ts`, `density.test.ts`) et la
-loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`.
+loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-bac au bloc :
+`src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts` ; leurs commandes :
+`src/lib/atelier/__tests__/lois-post-bac.test.ts`.
 
 ## Décisions
 

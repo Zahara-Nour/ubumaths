@@ -28,6 +28,7 @@ import type {
 	AnswerAsymptote,
 	AnswerCoordinate,
 	AnswerPoint,
+	AnswerPrediction,
 	AnswerQuantity,
 	FrequencyRowQuantities,
 	ReplExecutionResult,
@@ -95,6 +96,7 @@ import {
 	scatterEquation,
 	scatterNumber,
 	shortestDecimal,
+	type PredictionOutcome,
 	type ScatterPrediction
 } from '../../../ubumark/utils/scatter-lines';
 import { STAT_TEXT } from '../../../ubumark/utils/stat-chart-text';
@@ -2527,7 +2529,8 @@ export class WebReplEngine {
 			success: true,
 			output: lines.join('\n'),
 			latex: fitted.latex,
-			quantities: fitted.quantities
+			quantities: fitted.quantities,
+			...(fitted.predictions.length > 0 && { predictions: fitted.predictions })
 		};
 	}
 
@@ -2536,7 +2539,7 @@ export class WebReplEngine {
 		xs: Fraction[],
 		ys: Fraction[],
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string; quantities: AnswerQuantity[] } | null {
+	): LinregLines | null {
 		const fit = bivariateFit(xs, ys);
 		if (fit === null) return null;
 		const text = STAT_TEXT.fr.scatter;
@@ -2553,7 +2556,8 @@ export class WebReplEngine {
 				text.correlation(exactCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
 			);
 		}
-		lines.push(...exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal').lines);
+		const forecast = exactPredictionLines(fit, predictions, LINREG_PLACES, 'internal');
+		lines.push(...forecast.lines);
 		const exact = (id: string, label: string, value: Fraction): AnswerQuantity => ({
 			id,
 			label,
@@ -2580,7 +2584,16 @@ export class WebReplEngine {
 						}
 			);
 		}
-		return { lines, latex: linregLatex('y', 'x', fit.slope, fit.intercept), quantities };
+		return {
+			lines,
+			latex: linregLatex('y', 'x', fit.slope, fit.intercept),
+			quantities,
+			predictions: forecast.outcomes.map((outcome) =>
+				answerPrediction(outcome, (id, label, value) =>
+					value instanceof Fraction ? exact(id, label, value) : null
+				)
+			)
+		};
 	}
 
 	/** `.ajustement` with a change of variable: line in z (or t), relation, predictions. */
@@ -2589,7 +2602,7 @@ export class WebReplEngine {
 		yValues: Fraction[],
 		change: VariableChange,
 		predictions: readonly ScatterPrediction[]
-	): { lines: string[]; latex: string; quantities: AnswerQuantity[] } | null {
+	): LinregLines | null {
 		const xs = xValues.map(toSafeNumber);
 		const ys = yValues.map(toSafeNumber);
 		// The domain was checked above
@@ -2625,11 +2638,20 @@ export class WebReplEngine {
 				text.correlation(decimalCorrelationText(fit.correlation, LINREG_PLACES, 'internal'))
 			);
 		}
-		lines.push(
-			...changedPredictionLines(change, fit, sign, predictions, LINREG_PLACES, 'internal').lines
+		const forecast = changedPredictionLines(
+			change,
+			fit,
+			sign,
+			predictions,
+			LINREG_PLACES,
+			'internal'
 		);
+		lines.push(...forecast.lines);
 		const left = change.on === 'y' ? change.variable : 'y';
 		const term = change.on === 'x' ? change.variable : 'x';
+		// V188 : les noms disent la droite (en z ou en t) et le nuage transformé
+		const line = `${left} = a${term} + b`;
+		const cloud = `du nuage (${pair})`;
 		const decimalQuantity = (id: string, label: string, value: number): AnswerQuantity => ({
 			id,
 			label,
@@ -2637,20 +2659,25 @@ export class WebReplEngine {
 			...round(value)
 		});
 		const quantities = [
-			decimalQuantity('slope', 'Coefficient directeur a', fit.slope),
-			decimalQuantity('intercept', 'Ordonnée à l’origine b', fit.intercept),
-			decimalQuantity('meanX', 'Abscisse du point moyen G', fit.meanX),
-			decimalQuantity('meanY', 'Ordonnée du point moyen G', fit.meanY)
+			decimalQuantity('slope', `Coefficient directeur a de ${line}`, fit.slope),
+			decimalQuantity('intercept', `Ordonnée à l’origine b de ${line}`, fit.intercept),
+			decimalQuantity('meanX', `Abscisse du point moyen G ${cloud}`, fit.meanX),
+			decimalQuantity('meanY', `Ordonnée du point moyen G ${cloud}`, fit.meanY)
 		];
 		if (fit.correlation !== null) {
 			quantities.push(
-				decimalQuantity('correlation', 'Coefficient de corrélation r', fit.correlation)
+				decimalQuantity('correlation', `Coefficient de corrélation r ${cloud}`, fit.correlation)
 			);
 		}
 		return {
 			lines,
 			latex: linregLatex(left, term, shortestDecimal(fit.slope), shortestDecimal(fit.intercept)),
-			quantities
+			quantities,
+			predictions: forecast.outcomes.map((outcome) =>
+				answerPrediction(outcome, (id, label, value) =>
+					typeof value === 'number' ? decimalQuantity(id, label, value) : null
+				)
+			)
 		};
 	}
 }
@@ -2780,6 +2807,38 @@ function frequencyRowQuantities(
 			)
 		};
 	});
+}
+
+/** Ce que rend un ajustement : ses lignes, son LaTeX, ses grandeurs et ses prévisions rangées. */
+interface LinregLines {
+	lines: string[];
+	latex: string;
+	quantities: AnswerQuantity[];
+	predictions: AnswerPrediction[];
+}
+
+/**
+ * Une prévision de `.ajustement`, rangée (V188) : la valeur prévue en grandeur
+ * (`predictedY` « y pour x = 8 », `predictedX` « x pour y = 40 ») par `quantity`,
+ * qui l'écrit comme les autres grandeurs de l'ajustement ; sans valeur, la phrase seule.
+ */
+function answerPrediction(
+	outcome: PredictionOutcome,
+	quantity: (id: string, label: string, value: Fraction | number) => AnswerQuantity | null
+): AnswerPrediction {
+	const { axis, value: given } = outcome.prediction;
+	const other = axis === 'x' ? 'y' : 'x';
+	const id = axis === 'x' ? 'predictedY' : 'predictedX';
+	return {
+		axis,
+		given,
+		interpolation: outcome.interpolation,
+		sentence: outcome.line,
+		result:
+			outcome.value === null
+				? null
+				: quantity(id, `${other} pour ${axis} = ${given}`, outcome.value)
+	};
 }
 
 /** Un côté de `.stats` : ses nombres, et leurs fractions si toutes en ont une (PR C8a bis). */

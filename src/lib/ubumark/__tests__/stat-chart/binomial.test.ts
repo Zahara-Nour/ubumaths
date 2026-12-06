@@ -207,10 +207,11 @@ describe('X ~ B(n ; p) — Typst', () => {
 // =============================================================================
 
 describe('X ~ B(n ; p) — erreurs situées', () => {
-	it('n : un entier de 1 à 1 000 ; p : entre 0 et 1', () => {
-		const n = 'Ligne 1 : B(n ; p) : n est un entier de 1 à 1 000';
+	// n jusqu'à 1 000 000 depuis lois-post-bac (L1b) : approchée au-delà de 1 000
+	it('n : un entier de 1 à 1 000 000 ; p : entre 0 et 1', () => {
+		const n = 'Ligne 1 : B(n ; p) : n est un entier de 1 à 1 000 000';
 		expect(errorOf('X ~ B(0 ; 0,3)')).toBe(n);
-		expect(errorOf('X ~ B(1001 ; 0,3)')).toBe(n);
+		expect(errorOf('X ~ B(1000001 ; 0,3)')).toBe('Ligne 1 : B(n ; p) : n au plus 1 000 000');
 		expect(errorOf('X ~ B(2,5 ; 0,3)')).toBe(n);
 		const p = 'Ligne 1 : B(n ; p) : p est un nombre entre 0 et 1';
 		expect(errorOf('X ~ B(10 ; 1,2)')).toBe(p);
@@ -221,7 +222,9 @@ describe('X ~ B(n ; p) — erreurs situées', () => {
 	it('p : division par zéro, écriture scientifique, trop de chiffres', () => {
 		const p = 'Ligne 1 : B(n ; p) : p est un nombre entre 0 et 1';
 		expect(errorOf('X ~ B(10 ; 1/0)')).toBe(p);
-		expect(errorOf('X ~ B(1e3 ; 0,5)')).toBe('Ligne 1 : B(n ; p) : n est un entier de 1 à 1 000');
+		expect(errorOf('X ~ B(1e3 ; 0,5)')).toBe(
+			'Ligne 1 : B(n ; p) : n est un entier de 1 à 1 000 000'
+		);
 		expect(errorOf('X ~ B(10 ; 0,1234567890123456)')).toBe(
 			'Ligne 1 : B(n ; p) : p a au plus 15 chiffres'
 		);

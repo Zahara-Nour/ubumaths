@@ -67,7 +67,7 @@ function inTerminal(...lines: string[]): string {
 }
 
 const NO_LAW = (variable: string) =>
-	`${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .loi), par exemple .normale ${variable} 0 1`;
+	`${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale ${variable} 0 1`;
 
 describe('une loi répond en texte les lignes de son dessin (C8-N3, Q-C8-2)', () => {
 	it.each([
@@ -168,22 +168,21 @@ describe('une loi répond en texte les lignes de son dessin (C8-N3, Q-C8-2)', ()
 		expect(inAtelier('.binomiale X 10 0.3').text).toBe('X suit B(10 ; 0,3)');
 	});
 
-	it('B(1000 ; 0,3) répond ; au-delà, le refus (C8-L3)', () => {
+	// Au-delà de n = 1 000, approchée jusqu'à 1 000 000 (lois-post-bac, L1b)
+	it('B(1000 ; 0,3) répond ; au-delà de 1 000 000, le refus (C8-L3)', () => {
 		expect(inRegistry('.binomiale X 1000 0,3 P(X ⩽ 300)')).toBe(
 			'X suit B(1000 ; 0,3)\nE(X) = 300\nV(X) = 210\nσ(X) ≈ 14,49\nP(X ⩽ 300) ≈ 0,516'
 		);
-		expect(inRegistry('.binomiale X 1001 0,3')).toBe(
-			'REFUS: B(n ; p) : n est un entier de 1 à 1 000'
-		);
+		expect(inRegistry('.binomiale X 1000001 0,3')).toBe('REFUS: B(n ; p) : n au plus 1 000 000');
 	});
 });
 
 describe('les refus des lois : mêmes phrases dans l’Atelier et au registre (C8-E2)', () => {
 	it.each([
-		['.binomiale X 100000 0,3', 'B(n ; p) : n est un entier de 1 à 1 000'],
+		['.binomiale X 10000000 0,3', 'B(n ; p) : n au plus 1 000 000'],
 		['.binomiale X 10 1,5', 'B(n ; p) : p est un nombre entre 0 et 1'],
 		['.binomiale X 10 a', 'B(n ; p) : p est un nombre entre 0 et 1'],
-		['.binomiale X 2,5 0,3', 'B(n ; p) : n est un entier de 1 à 1 000'],
+		['.binomiale X 2,5 0,3', 'B(n ; p) : n est un entier de 1 à 1 000 000'],
 		['.binomiale x 10 0,3', 'La variable s’écrit en majuscule : .binomiale X 10 0,3'],
 		['.binomiale X 10', 'Écris la commande ainsi : .binomiale X 10 0,3'],
 		['.binomiale', 'Écris la commande ainsi : .binomiale X 10 0,3'],
@@ -203,7 +202,7 @@ describe('les refus des lois : mêmes phrases dans l’Atelier et au registre (C
 		['.geometrique X 2', 'G(p) : p est un nombre strictement positif, au plus 1'],
 		[".geometrique X 0,2 jusqu'à", "« jusqu'à » sans valeur : écrire par exemple jusqu'à 15"],
 		// `n` est une lettre réservée : elle n'a jamais de valeur
-		['.binomiale X n p', 'B(n ; p) : n est un entier de 1 à 1 000'],
+		['.binomiale X n p', 'B(n ; p) : n est un entier de 1 à 1 000 000'],
 		['.uniforme X [0 ; 10[', 'écrire [0 ; 10] avec deux crochets fermés'],
 		['.uniforme X 0 ; 10', 'écrire [0 ; 10] avec deux crochets fermés'],
 		['.uniforme X 6 1', 'U(a ; b) : les bornes dans l’ordre (a < b)'],
@@ -213,7 +212,7 @@ describe('les refus des lois : mêmes phrases dans l’Atelier et au registre (C
 		// Une lettre sans valeur, un objet en attente : le paramètre reste tel quel
 		['.binomiale X 10 z', 'B(n ; p) : p est un nombre entre 0 et 1'],
 		['.binomiale X 10 b', 'B(n ; p) : p est un nombre entre 0 et 1'],
-		['.binomiale X f 0,3', 'B(n ; p) : n est un entier de 1 à 1 000'],
+		['.binomiale X f 0,3', 'B(n ; p) : n est un entier de 1 à 1 000 000'],
 		[
 			'X suit B(10 ; 0,5)',
 			'« X suit B(10 ; 0,5) » est ce que répond la console : pour définir la loi, tape .binomiale X 10 0,5'
@@ -475,7 +474,8 @@ describe('les valeurs sans arrondi des lois binomiale et géométrique (K12a de 
 			id: 'probability1',
 			label: 'P(X = 10)',
 			value: 0.0000059049,
-			text: '0,000',
+			// Jamais « 0,000 » (lois-post-bac, L1b, phase 0 § 3)
+			text: '5,9 × 10⁻⁶',
 			exact: false,
 			fraction: '59049/10000000000'
 		});

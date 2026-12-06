@@ -99,8 +99,8 @@ describe('Probabilités — limite', () => {
 	});
 
 	it.each([
-		[{ n: '0', p: '0{,}3' }, 'n', 'B(n ; p) : n est un entier de 1 à 1 000'],
-		[{ n: '2000', p: '0{,}3' }, 'n', 'B(n ; p) : n est un entier de 1 à 1 000'],
+		[{ n: '0', p: '0{,}3' }, 'n', 'B(n ; p) : n est un entier de 1 à 1 000 000'],
+		[{ n: '2000000', p: '0{,}3' }, 'n', 'B(n ; p) : n au plus 1 000 000'],
 		[{ n: '10', p: '1{,}2' }, 'p', 'B(n ; p) : p est un nombre entre 0 et 1']
 	])('%o : la case %s marquée, la phrase du registre', (settings, field, message) => {
 		expect(run(settings)).toEqual({ kind: 'refusal', field, message });

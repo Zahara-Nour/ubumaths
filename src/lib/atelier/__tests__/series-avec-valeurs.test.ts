@@ -287,3 +287,112 @@ describe('la réponse rangée, à côté du texte (Q-C8-6)', () => {
 		expect(registry('.stats').quantities).toBeUndefined();
 	});
 });
+
+describe('les prévisions de .ajustement, rangées (V188)', () => {
+	it('une prévision de y pour un x, exacte en affine, avec interpolation ou extrapolation', () => {
+		const result = registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7 ; x = 8 ; x = 2');
+
+		expect(result.predictions).toEqual([
+			{
+				axis: 'x',
+				given: '8',
+				interpolation: false,
+				sentence: 'Pour x = 8 : y ≈ 19,333 (extrapolation)',
+				result: {
+					id: 'predictedY',
+					label: 'y pour x = 8',
+					value: 58 / 3,
+					text: '19,333',
+					exact: false,
+					fraction: '58/3'
+				}
+			},
+			{
+				axis: 'x',
+				given: '2',
+				interpolation: true,
+				sentence: 'Pour x = 2 : y ≈ 4,333 (interpolation)',
+				result: {
+					id: 'predictedY',
+					label: 'y pour x = 2',
+					value: 13 / 3,
+					text: '4,333',
+					exact: false,
+					fraction: '13/3'
+				}
+			}
+		]);
+		// Le texte, lui, n'a pas changé
+		expect(result.output).toContain('Pour x = 8 : y ≈ 19,333 (extrapolation)');
+	});
+
+	it('une prévision de x pour un y, écrite comme tapée (virgule)', () => {
+		const result = registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 6 ; y = 5.5');
+		const [only] = result.predictions ?? [];
+
+		expect(only).toMatchObject({ axis: 'y', given: '5,5', interpolation: true });
+		expect(only.result).toEqual({
+			id: 'predictedX',
+			label: 'x pour y = 5,5',
+			value: 2.75,
+			text: '2,75',
+			exact: true,
+			fraction: '11/4'
+		});
+	});
+
+	it('pente nulle : la phrase seule, sans valeur', () => {
+		const result = registry('.ajustement 1 ; 2 ; 3 : 5 ; 5 ; 5 ; y = 5 ; y = 7');
+
+		expect(result.predictions).toEqual([
+			{
+				axis: 'y',
+				given: '5',
+				interpolation: null,
+				sentence: 'Pour y = 5 : tout x convient (pente nulle)',
+				result: null
+			},
+			{
+				axis: 'y',
+				given: '7',
+				interpolation: null,
+				sentence: expect.stringContaining('Pour y = 7 :'),
+				result: null
+			}
+		]);
+	});
+
+	it('sans prévision demandée : pas de champ', () => {
+		expect(registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7').predictions).toBeUndefined();
+	});
+
+	it('avec un changement de variable : prévision en décimaux, sur la relation retrouvée', () => {
+		const result = registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7 ; z = ln(y) ; x = 4');
+		const [only] = result.predictions ?? [];
+
+		expect(only).toMatchObject({ axis: 'x', given: '4', interpolation: false });
+		expect(only.result).toMatchObject({ id: 'predictedY', label: 'y pour x = 4', exact: false });
+		expect(only.result?.fraction).toBeUndefined();
+		expect(only.sentence).toBe(
+			result.output
+				.split('\n')
+				.find((line) => line.includes('Pour x = 4'))
+				?.trim()
+		);
+	});
+
+	it('avec un changement de variable, les noms disent la droite en z ou en t', () => {
+		const inZ = registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7 ; z = ln(y)');
+		expect(inZ.quantities?.map((quantity) => quantity.label)).toEqual([
+			'Coefficient directeur a de z = ax + b',
+			'Ordonnée à l’origine b de z = ax + b',
+			'Abscisse du point moyen G du nuage (x ; z)',
+			'Ordonnée du point moyen G du nuage (x ; z)',
+			'Coefficient de corrélation r du nuage (x ; z)'
+		]);
+
+		const inT = registry('.ajustement 1 ; 2 ; 3 : 2 ; 4 ; 7 ; t = ln(x)');
+		expect(inT.quantities?.[0].label).toBe('Coefficient directeur a de y = at + b');
+		expect(inT.quantities?.[2].label).toBe('Abscisse du point moyen G du nuage (t ; y)');
+	});
+});

@@ -368,7 +368,7 @@ describe('lois à densité — erreurs situées', () => {
 			'Ligne 2 : masquer : pas de tableau pour une loi à densité'
 		);
 		expect(errorOf(`${E}\njusqu'à: 5`)).toBe(
-			"Ligne 2 : jusqu'à : seulement avec une loi géométrique (X ~ G(p))"
+			"Ligne 2 : jusqu'à : seulement avec une loi géométrique ou de Poisson (X ~ G(p) ou P(λ))"
 		);
 	});
 
@@ -378,7 +378,7 @@ describe('lois à densité — erreurs situées', () => {
 			'Ligne 3 : aire : écrire P(X ⩽ 2), P(1 ⩽ X ⩽ 3) ou P(X > a | X > b)'
 		);
 		expect(errorOf('X ~ G(0,2)\nrépartition: oui')).toBe(
-			'Ligne 2 : répartition : seulement avec une loi à densité (X ~ U([a ; b]), E(λ) ou N(μ ; σ²))'
+			'Ligne 2 : répartition : seulement avec une loi à densité (X ~ U([a ; b]), E(λ), N(μ ; σ²), T(ν) ou χ²(ν))'
 		);
 	});
 });

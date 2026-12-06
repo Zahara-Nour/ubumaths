@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3708._
+_Mis à jour le 2026-12-06, après #3713._
 
-- **État** : L1a (calcul seul) mergée (#3708) : Poisson, Student, khi-deux, binomiale n > 1000, quantiles en flottants dans `src/lib/statistics/`, 350 tests ; quantile hors des flottants → 0 ou ±∞ (à l'affichage de dire « < 10⁻³⁰⁰ »).
-- **Prochaine action** : L1b — les trois lois au registre et dans ` ```loi ` (`.poisson`, `.student`, `.khideux`), moments, refus, petites probabilités et « ≈ 1 » (Q-L1-4), binomiale jusqu'à 10⁶ ; nouveau worktree `ubumaths-wt-lois-post-bac-l1b`.
-- **En attente de David** : rien.
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath) ; `mp.quad` sur un intégrande minuscule = normaliser d'abord. Aucun dépôt d'`extern/` copié ni traduit. Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`).
-- **Worktree / branche** : aucun (celui de L1a retiré) ; L1b : à créer.
+- **État** : L1a (#3708) et L1b (#3713) mergées : Poisson, Student, khi-deux au bloc ```loi et dans l'Atelier (`.poisson`, `.student`, `.khideux`), binomiale jusqu'à 10⁶, probabilités loin du centre (« ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (contraire) »).
+- **Prochaine action** : L1c — quantiles `P(X ⩽ ?) = 0,95` (registre, bloc, aire et flèche) ; rend aussi `intervalle:` / `seuil:` au-delà de n = 1000 ; nouveau worktree `ubumaths-wt-lois-post-bac-l1c`.
+- **En attente de David** : rien (les 7 choix de L1b validés le 2026-12-06).
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath, venv `~/.venvs/scipy`) ; un quantile haut du khi-deux rend `Infinity` pour ν ⩽ 10⁻⁶ (L1a) ; `n` est réservé dans l'Atelier. Aucun dépôt d'`extern/` copié ni traduit.
+- **Worktree / branche** : aucun (celui de L1b retiré) ; L1c : à créer.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -52,11 +52,37 @@ D6 remplace la liste des graphiques de D4 là où elles diffèrent (D4 reste pou
 7. **L1g — Poignées** de l'aire (Atelier seulement, Q-L1-6).
 8. **L1h — Paramètres au curseur** (loi refaite en direct).
 
-## PR L1a — calcul (2026-12-06, en cours)
+## PR L1a — calcul (2026-12-06, #3708 mergée)
 
 - Modules : `special-functions.ts` (ln Γ par l'erreur de Stirling, gamma et bêta incomplètes, point-selle de Loader), `tails.ts` (queues, encadrements, quantiles), `poisson.ts`, `student.ts`, `chi-squared.ts`, `binomial-float.ts` ; `normalQuantileOf`, `exponentialQuantile` dans `density.ts`.
 - Φ⁻¹ : le pas de Halley était sauté au-delà de |z| = 37 (N(100 ; 15²), p = 10⁻³⁰⁰ : écart 1,2 × 10⁻¹⁰) ; il ne l'est plus que si la densité sous-déborde.
 - **SciPy n'est pas une référence à 1e-10** (mesuré) : P(X = k) de Poisson et densité du khi-deux par différence de ln Γ (~ 10⁻⁹ à 10⁶), queues de Poisson et du khi-deux à 10⁶ fausses à ~ 10⁻⁸ (P(X > 1 008 000) pour P(10⁶) : 6,7450852681 × 10⁻¹⁶ au lieu de 6,7450853567 × 10⁻¹⁶, vérifié par somme directe), quantiles de T(0,5) faux aux queues extrêmes. Référence : mpmath à 50 chiffres (même venv), SciPy en départ et contre-vérification.
+
+## PR L1b — les trois lois au registre et dans ```loi (2026-12-06, #3713 mergée)
+
+Worktree `ubumaths-wt-lois-post-bac-l1b`, branche `feat/lois-post-bac-l1b`.
+
+- Bloc : `X ~ P(λ)` / `Poisson(λ)`, `T ~ T(ν)` / `Student(ν)`, `K ~ χ²(ν)` / `khi2(ν)` / `khideux(ν)` ;
+  commandes `.poisson`, `.student`, `.khideux` (noms moteur `poisson`, `student`, `chisquared`).
+- Calcul des événements : `statistics/law-events.ts` (événement ET contraire, chacun par ses queues) ;
+  écriture : `statistics/probability-text.ts`.
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (rien d'écrit dans la phase 0) :
+  1. Binomiale n > 1000 : **ni tableau ni bâtons**. La phase 0 disait « le tableau seulement autour de
+     l'espérance » ; or, relevé dans le code, au-delà de 30 valeurs (n ⩾ 30) la binomiale n'a déjà ni
+     tableau ni bâtons : B(1001) en aurait eu, B(1000) non. Choix qui ne change rien (même règle
+     qu'aujourd'hui).
+  2. Binomiale n > 1000 : `intervalle:` et `seuil:` refusés, le message le dit (les quantiles, L1c).
+  3. Poisson : tableau de 0 à max(10, ⌈λ + 4√λ⌉) (au-delà, P(X = k) < 10⁻⁴ ; λ = 3 → 10 comme la
+     phase 0), caché au-delà de k = 30 comme la binomiale ; `jusqu'à:` comme la géométrique.
+  4. Q-L1-4 appliquée aux lois que nomme la phase 0 (normale, Student, khi-deux, Poisson,
+     binomiale) ; géométrique, exponentielle et uniforme inchangées (« P(X ⩽ 1000) ≈ 1,000 » reste
+     pour G(p)). Les cases du tableau gardent « 0,000 ».
+  5. σ arrondi à 2 décimales (« σ(X) ≈ 1,73 »), la règle de toutes les lois ; la phase 0 écrivait 1,732.
+  6. Après la revue (Opus) : `diagramme: oui` refusé pour χ²(ν) quand le quantile 99,9 % est
+     sous 1 (ν ≲ 0,003 : toute la masse collée à 0 ; sans ce refus, l'axe tournait sans fin pour
+     ν = 10⁻⁵). Le calcul reste. Pas de plancher sur ν lui-même (Q-L1-2 : « ν réel > 0 »).
+  7. P(A | B) dont P(B) < 10⁻³⁰⁰ (P(X = 0 | X ⩽ 1) pour P(10⁶)) : « non calculée (la condition a
+     une probabilité < 10⁻³⁰⁰) » au lieu d'une valeur fausse.
 
 ## Références
 
