@@ -50,7 +50,7 @@
 		runSum,
 		runThreshold,
 		sequencesOf,
-		sumDefaults,
+		sumBoundsShown,
 		type RankBounds,
 		type SequenceDraft,
 		type SequenceToolOutcome
@@ -171,20 +171,11 @@
 	});
 	const sumShownBounds = $derived.by((): RankBounds => {
 		void version;
-		const defaults =
-			sumTarget === null
-				? { from: '', to: '' }
-				: sumDefaults(sumTarget, { engine, memory, angleUnit });
-		return {
-			from: sumBounds.from === '' ? defaults.from : sumBounds.from,
-			// À par défaut suit De : dix rangs après lui
-			to:
-				sumBounds.to !== ''
-					? sumBounds.to
-					: sumBounds.from !== '' && /^\d+$/.test(sumBounds.from)
-						? String(Number(sumBounds.from) + 10)
-						: defaults.to
-		};
+		return sumBoundsShown(sumTarget === null ? null : { name: sumTarget, bounds: sumBounds }, {
+			engine,
+			memory,
+			angleUnit
+		});
 	});
 	const clouds = $derived(cloudsOf(table));
 	/** Ce que le lecteur d'écran entend à chaque recalcul : une phrase, pas 200 lignes */

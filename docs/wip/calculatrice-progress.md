@@ -5,19 +5,16 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3726 (K10a)._
+_Mis à jour le 2026-12-06, K10b (seuil et somme) écrite et revue, PR à ouvrir._
 
-- **État** : K10a (application Suites, suites dans Calculs, tableau, nuage) mergée (#3726).
-  Revue Sonnet : 5 points corrigés, 2 laissés (§ « K10a — revue »).
-- **Prochaine action** : K10b, seuil et somme : deux commandes neuves au registre (Q-K10-5 (a) :
-  premier n par les termes un par un, `seuil u(n) < 0,01`, au-delà de n = 1000 « Pas atteint » ;
-  Q-K10-6 (a) : `somme u de 0 à 10`, exacte, 1000 termes au plus), puis leurs cases sous le
-  tableau de Suites. Phase 0 validée ; revue Opus (mathAST). Nouveau worktree.
-- **En attente de David** : rien. (`u(0) = 5` tapé seul : pas de « Remplacer u ? », tranché le
-  2026-12-06, « je te suis ».)
+- **État** : K10b sur `feat/calculatrice-k10b` : `.seuil` / `.somme` au registre, dans Calculs et
+  sous le tableau de Suites ; revue Opus faite, ses 4 points corrigés (§ « K10b — revue »).
+- **Prochaine action** : PR de K10b, CI, merge ; puis la suite du découpage du chantier (après
+  K10 : K11 Statistiques déjà faites ? vérifier le découpage validé avant de proposer).
+- **En attente de David** : rien.
 - **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
   une récurrente ; test de composant K7-N3 parfois rouge (instable).
-- **Worktree / branche** : aucun (celui de K10a retiré).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k10b` / `feat/calculatrice-k10b`.
 
 ---
 
@@ -2518,3 +2515,33 @@ ci-dessous en découlent ; aucune question neuve.
   question) ; dans l'application Suites, sous le tableau, une case Seuil (la condition) et une
   case Somme (la suite, De, À), chacune avec sa réponse.
 - **Revue** : `code-reviewer` en `model: opus` (registre, mathAST). Vu à l'écran : `pnpm voir`.
+
+### K10b — écriture (2026-12-06, branche `feat/calculatrice-k10b`)
+
+- **Registre** : `cli/core/sequence-walk.ts` (termes en une passe : `u(k)` rappelé à chaque rang
+  coûtait 5 s pour mille rangs), `cli/core/threshold-sum.ts` (lecture, condition, seuil, somme),
+  `exactRecurrenceTerms` (générateur de `recurrence-exact.ts`). Moteur : `executeThreshold`
+  (réponse `n = 7`, note des termes qui encadrent), `executeSum` (réponse d'un calcul).
+  `recurrenceRefusalIn` laisse passer les deux commandes ; la conduite rend `.seuil` en commande,
+  `.somme` en calcul. Aide de l'Atelier : `OFF_REGISTRY`, décor `u(n)` de `stageExampleSetup`.
+- **Calculatrice** : `APP_COMMANDS` (Suites), `somme` répondue comme un calcul (Ans), refus sans
+  point ; Suites : cases Seuil et Somme sous le tableau (`runThreshold`, `runSum`, `sumDefaults`,
+  `sumBoundsShown`).
+- **Vu à l'écran** (sonde Playwright Chromium, ordi 1440 et iPhone 15, `/nouvelle-calculatrice`) :
+  seuil `u(n) < 0,01` → n = 7 et sa note, somme de u de 0 à 3 → 1,875, de v → 16 ; aucune erreur
+  de console.
+- Tests : `seuil-somme-au-registre.test.ts`, `calculs-suites`, `suites`, `suites.svelte` ;
+  typecheck 0 ; cliquet tenu ; docs : `calculatrice.md`, `mathast/README.md`, `atelier.md`,
+  `atelier-syntaxe.md`, `conduite.md`.
+
+### K10b — revue (2026-12-06, `code-reviewer` Opus)
+
+- **Bloquant, corrigé** : la comparaison exacte à chaque rang, sans borne (`.seuil t(n)^n >
+10^300` calculait jusqu'à 480 000 chiffres, page figée) → les flottants tranchent quand les
+  membres sont nettement séparés ; fractions seulement près de l'égalité ou au-delà d'un
+  flottant, et jamais un calcul que `isTooLongToCompute` refuse.
+- **Corrigés** : un terme explicite sans valeur (`1/n` en 0) arrêtait tout → le seuil le lit
+  comme une condition fausse, la somme le refuse (« r(0) n'a pas de valeur. ») ; la case À
+  affichée suit De comme le calcul (`sumBoundsShown`) ; une fraction de la note reçoit son arrondi.
+- Vérifié par la revue : générateur équivalent à l'ancienne boucle, rangs de départ de plusieurs
+  suites, somme approchée tirée de la fraction exacte.

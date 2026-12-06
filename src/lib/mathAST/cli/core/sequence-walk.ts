@@ -42,7 +42,10 @@ import { MAX_EXACT_CHARACTERS } from '../exact-size';
 // Types
 // =============================================================================
 
-/** Un terme : sa fraction exacte s'il en a une lisible, et sa valeur approchée. */
+/**
+ * Un terme : sa fraction exacte s'il en a une lisible, et sa valeur approchée
+ * (NaN pour un terme explicite sans valeur, `u(0)` de `1/n`).
+ */
 export interface WalkedTerm {
 	readonly rank: number;
 	readonly exact: Rational | null;
@@ -166,11 +169,11 @@ function explicitWalker(state: EvalState, name: string): SequenceRead<SequenceWa
 			decimalWritten: writesDecimal(body),
 			termAt(rank) {
 				const exact = readable(termOf(body, rank), MAX_EXACT_CHARACTERS);
+				// Un terme sans valeur (`1/n` en 0) n'arrête pas le parcours : les suivants se
+				// calculent sans lui. Sa valeur est NaN ; le seuil y lit une condition fausse,
+				// la somme le refuse (revue de K10b)
 				const value = exact === null ? compute({ [INDEX]: rank }) : rationalToNumber(exact);
-				if (!Number.isFinite(value)) {
-					return { ok: false, message: `${name}(${rank}) n'a pas de valeur.` };
-				}
-				return { ok: true, value: { rank, exact, value } };
+				return { ok: true, value: { rank, exact, value: Number.isFinite(value) ? value : NaN } };
 			}
 		}
 	};

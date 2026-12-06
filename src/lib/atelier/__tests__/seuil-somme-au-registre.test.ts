@@ -38,7 +38,8 @@ const SETUP = [
 	'w(n+1) = sqrt(w(n)+2)',
 	'w(0) = 0',
 	'g(n+1) = g(n)^2',
-	'g(0) = 2'
+	'g(0) = 2',
+	'r(n) = 1/n'
 ];
 
 let made: CalcSession | null = null;
@@ -128,6 +129,21 @@ describe('.seuil : le premier rang où la condition est vraie (K10b-N1)', () => 
 		const start = performance.now();
 		expect(inRegistry('.seuil t(n) > 2')).toBe('REFUS: Pas atteint avant n = 1000.');
 		expect(performance.now() - start).toBeLessThan(3000);
+	});
+
+	it('une condition coûteuse en fractions : les flottants tranchent (revue de K10b)', () => {
+		const start = performance.now();
+		expect(inRegistry('.seuil t(n)^n > 10^300')).toBe('REFUS: Pas atteint avant n = 1000.');
+		expect(performance.now() - start).toBeLessThan(3000);
+	});
+
+	it('une fraction dans la note reçoit son arrondi', () => {
+		expect(inRegistry('.seuil t(n) > 1,4')).toMatch(/^n = \d+\nt\(\d+\) = \d+\/\d+ ≈ 1,\d+ et /);
+	});
+
+	it('un terme explicite sans valeur ne fait pas tout échouer (revue de K10b)', () => {
+		expect(inRegistry('.seuil r(n) < 0,01')).toMatch(/^n = 101\n/);
+		expect(inRegistry('.somme r de 1 à 2')).toBe('3/2');
 	});
 
 	it('les refus, en français (K10b-E1)', () => {

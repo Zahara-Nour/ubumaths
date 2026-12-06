@@ -2457,14 +2457,17 @@ export class WebReplEngine {
 	/** `u(7) = 0.0078125`, `u(3) = 1/9 ≈ 0.1111`, `w(4) ≈ 1.9616` : un terme sous le seuil. */
 	private thresholdTermText({ name, term, decimalWritten }: ThresholdTerm): string {
 		const call = `${name}(${term.rank})`;
+		if (term.exact === null && Number.isNaN(term.value)) return `${call} n'a pas de valeur`;
 		if (term.exact !== null && sizeOf(term.exact) <= MAX_EXACT_CHARACTERS) {
-			const cell = this.tabulationCell(
-				this.quietLine(toCustom(exactTermNode(term.exact, decimalWritten)))
-			);
+			const result = this.quietLine(toCustom(exactTermNode(term.exact, decimalWritten)));
+			const cell = this.tabulationCell(result);
 			if (cell !== null) {
-				return cell.approximate === undefined
+				// Une fraction se lit mal à côté d'un seuil décimal : son arrondi aussi
+				const approximate =
+					cell.approximate ?? (cell.text.includes('/') ? result.decimal : undefined);
+				return approximate === undefined
 					? `${call} = ${cell.text}`
-					: `${call} = ${cell.text} ≈ ${cell.approximate}`;
+					: `${call} = ${cell.text} ≈ ${approximate}`;
 			}
 		}
 		if (term.exact !== null && !Number.isFinite(term.value)) {

@@ -278,6 +278,27 @@ export function sumDefaults(
 }
 
 /**
+ * Les rangs De / À que montre la case Somme, lus comme `runSum` les lit : À vide
+ * suit De (dix rangs après) quand De est un rang, sinon le défaut.
+ */
+export function sumBoundsShown(
+	request: SumRequest | null,
+	settings: Pick<SequenceSettings, 'engine' | 'memory' | 'angleUnit'>
+): RankBounds {
+	if (request === null) return { from: '', to: '' };
+	const { name, bounds } = request;
+	const defaults = sumDefaults(name, settings);
+	const from = bounds.from.trim() === '' ? null : rankOf(bounds.from, 'De');
+	const to =
+		bounds.to.trim() !== ''
+			? bounds.to
+			: typeof from === 'number'
+				? String(from + DEFAULT_SPAN)
+				: defaults.to;
+	return { from: bounds.from.trim() === '' ? defaults.from : bounds.from, to };
+}
+
+/**
  * La case Somme (K10b, Q-K10-6 (a)) : u(De) + … + u(À), par la ligne `somme …`
  * de Calculs. De vide : le premier rang de la suite ; À vide : De + 10, comme
  * le tableau.

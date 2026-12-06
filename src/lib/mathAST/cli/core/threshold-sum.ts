@@ -35,9 +35,9 @@ import {
 	withFunctionsReplaced,
 	type SequenceRead
 } from './session-sequences';
-import { readable, sizeOf } from './recurrence-exact';
+import { MAX_LARGE_TERM_CHARACTERS, readable, sizeOf } from './recurrence-exact';
 import { sequenceWalker, type SequenceWalker, type WalkedTerm } from './sequence-walk';
-import { MAX_EXACT_CHARACTERS } from '../exact-size';
+import { MAX_EXACT_CHARACTERS, isTooLongToCompute } from '../exact-size';
 
 // =============================================================================
 // Types
@@ -112,6 +112,9 @@ const SUM_COMMAND = /^(\S+?)(?:\(n\)|_n|_\{n\})?\s+de\s+(\S+)\s+à\s+(\S+)$/;
 
 /** Une lettre seule : le nom d'une suite. */
 const SEQUENCE_NAME = /^[A-Za-z]$/;
+
+/** Deux membres plus proches que ça (en relatif) se comparent en fractions. */
+const CLOSE = 1e-9;
 
 /** Le terme d'une suite dans la condition, tel que le parcours le remplace. */
 const TERM_PREFIX = '__term_';
@@ -316,15 +319,21 @@ function holds(
 	rank: number,
 	terms: readonly ThresholdTerm[]
 ): boolean {
-	const exactSign = exactComparison(condition, rank, terms);
-	const sign =
-		exactSign ??
-		(() => {
-			const vars: Record<string, number> = { [INDEX]: rank };
-			for (const { name, term } of terms) vars[`${TERM_PREFIX}${name}`] = term.value;
-			const difference = compiled.left(vars) - compiled.right(vars);
-			return Number.isNaN(difference) ? null : Math.sign(difference);
-		})();
+	const vars: Record<string, number> = { [INDEX]: rank };
+	for (const { name, term } of terms) vars[`${TERM_PREFIX}${name}`] = term.value;
+	const left = compiled.left(vars);
+	const right = compiled.right(vars);
+	const difference = left - right;
+	// Les flottants tranchent quand les deux membres sont nettement séparés ; près de
+	// l'égalité (`u(n) ⩽ 1/8`) ou au-delà d'un flottant, les fractions (revue de K10b :
+	// en fractions à chaque rang, `t(n)^n > 10^300` calculait 480 000 chiffres)
+	const separated =
+		Number.isFinite(difference) &&
+		Math.abs(difference) > CLOSE * Math.max(1, Math.abs(left), Math.abs(right));
+	const sign = separated
+		? Math.sign(difference)
+		: (exactComparison(condition, rank, terms) ??
+			(Number.isNaN(difference) ? null : Math.sign(difference)));
 	// Une condition qui n'a pas de sens à ce rang (`ln` d'un négatif) n'est pas vraie
 	if (sign === null) return false;
 	switch (condition.comparator) {
@@ -350,10 +359,11 @@ function exactComparison(
 		if (term.exact === null) return null;
 		values[`${TERM_PREFIX}${name}`] = rationalToNode(term.exact);
 	}
-	const left = readable(substitute(condition.left, values), Number.POSITIVE_INFINITY);
-	if (left === null) return null;
-	const right = readable(substitute(condition.right, values), Number.POSITIVE_INFINITY);
-	if (right === null) return null;
+	const sides = [condition.left, condition.right].map((side) => substitute(side, values));
+	// Un calcul exact qui figerait la page n'est pas tenté : les flottants décident
+	if (sides.some(isTooLongToCompute)) return null;
+	const [left, right] = sides.map((side) => readable(side, MAX_LARGE_TERM_CHARACTERS));
+	if (left === null || right === null) return null;
 	return compareRational(left, right);
 }
 
@@ -374,6 +384,10 @@ export function sequenceSum(
 	for (let rank = from; rank <= to; rank++) {
 		const term = walker.value.termAt(rank);
 		if (!term.ok) return term;
+		// Un terme explicite sans valeur (`1/n` en 0) : la somme n'en a pas
+		if (!Number.isFinite(term.value.value) && term.value.exact === null) {
+			return { ok: false, message: missingTermMessage(name, rank) };
+		}
 		value += term.value.value;
 		exact =
 			exact === null || term.value.exact === null ? null : addRational(exact, term.value.exact);
@@ -393,6 +407,11 @@ export function sequenceSum(
 // =============================================================================
 // Fonctions — les phrases
 // =============================================================================
+
+/** Un terme d'une suite explicite sans valeur (`u(0)` de `1/n`). */
+export function missingTermMessage(name: string, rank: number): string {
+	return `${name}(${rank}) n'a pas de valeur.`;
+}
 
 /** Une suite inconnue dans `.somme` ou `.seuil`. */
 export function unknownSequenceMessage(name: string): string {
