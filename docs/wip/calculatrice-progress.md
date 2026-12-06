@@ -5,19 +5,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3711 (K12c)._
+_Mis à jour le 2026-12-06, K11b écrite (pas encore de PR)._
 
-- **État** : K12c mergée (#3711) : `probabilités:` d'une loi donnée par un tableau calculée par
-  le bloc ```loi (somme exacte, `P(X ⩾ 2) = 1/2 = 0,5`), `.loi … ; P(X ⩾ 2)` au registre, case
-  Question de Probabilités › Tableau, fraction courte copiable (exacte + approchée).
-  § « K12c — écriture », « K12c — revue ».
-- **Prochaine action** : K11b (Statistiques à deux variables), V188 compris : `registre-reference`
-  est clos sans l'avoir fait, l'écart est à nous (`ecarts-lots.md`). Phase 0 écrite.
-- **En attente de David** : validation de la phase 0 de K11b, Q-K11b-1 et Q-K11b-2 (§ « K11b —
-  phase 0 »).
-- **Pièges en cours** : écarts V218, L149, L150, L151 au registre. `.loi P …` refusée (P = ligne
-  du bloc). « , » tapée au clavier physique dans une case rend « 0, 2 » (déjà dans Statistiques).
-  Remplir la grille au clavier dans un script Playwright : toucher d'abord la case, frappes lentes.
+- **État** : K11b (Statistiques à deux variables) et V188 écrits, testés, vus à l'écran, doc à
+  jour ; 4 commits sur `feat/calculatrice-k11b`, pas encore poussés (seule la phase 0 l'est).
+  Phase 0 validée (Q-K11b-1 (b), Q-K11b-2 (a)). § « K11b — écriture ».
+- **Prochaine action** : revue `code-reviewer` Sonnet lancée avant le /clear ; son rapport est
+  perdu après le /clear → la relancer sur `git diff origin/main...HEAD -- src`, corriger, puis
+  push, PR, `pnpm pr:merger <n>`. Dire à David les 3 écarts de choix de « K11b — écriture ».
+- **En attente de David** : rien.
+- **Pièges en cours** : le registre direct ne connaît que `.linreg` (`.ajustement` = nom français,
+  traduit par la conduite). Serveur de dev du worktree sur le port 5178 (à arrêter par le port).
+  Écarts V218, L149, L150, L151 au registre.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k11b`, `feat/calculatrice-k11b`.
 
 ---
@@ -2090,3 +2089,28 @@ téléphone et ordinateur. Revue : `code-reviewer` Sonnet (le registre touché e
 **Réponse de David (2026-12-06, « je te suis »)** : phase 0 de K11b **validée** ; **Q-K11b-1 (b)**
 prévoir dans les deux sens (x → y et y → x) ; **Q-K11b-2 (a)** a, b et l'équation en décimale
 seule, 7 chiffres, `=` si elle tombe juste.
+
+### K11b — écriture (2026-12-06, branche `feat/calculatrice-k11b`)
+
+- **V188 au registre** : `.linreg` range ses prévisions (`predictions`, `AnswerPrediction` :
+  `axis`, `given`, `result` en grandeur `predictedY` / `predictedX`, exacte en affine, `null`
+  sans valeur, `interpolation`, `sentence`) ; `exactPredictionLines` / `changedPredictionLines`
+  rendent leurs `outcomes` ; la porte met la virgule ; avec un changement de variable, les noms
+  disent la droite (« Coefficient directeur a de z = ax + b », « … du nuage (x ; z) »).
+  Tests rouges avant : `series-avec-valeurs.test.ts` (+6). V188 clos au registre des écarts.
+- **Calculatrice** : `deux-variables.ts` (`fitLineOf` → `.linreg …`, nom interne : `.ajustement`
+  est refusé par le registre direct ; `runFit`, `equationOf`, `chartOf` = bloc ```nuage avec
+  `prévoir:`), `StatistiquesDeuxVariables.svelte`, bascule dans `StatistiquesApp.svelte` (lycée),
+  état `deuxVariables` (Zod, lycée seulement, 100 lignes). Prévision : un second appel au
+  registre avec `; x = …`, pour qu'une case illisible laisse le Résumé.
+- **Tests** : `deux-variables.test.ts` (22), `storage.test.ts` (+3), `statistiques.svelte.test.ts`
+  (+6). Les `ResizeObserver loop` de la console viennent des tests de K11a, pas de K11b.
+- **Vu à l'écran** (sonde Playwright Chromium, iPhone 13 et ordi 1440, serveur du worktree, sans
+  erreur de console) : bascule, grille x | y, Résumé (`y ≈ 3,685714x + 7,933333`, r ≈ 0,9976845),
+  x = 8 → `y ≈ 37,41905 (extrapolation)`, y connu = 40 → `x ≈ 8,700258`, pointillés sur le nuage,
+  retour à « Une variable » avec sa grille.
+- **Écarts de choix (à dire à David)** :
+  1. Boutons « x connu » / « y connu » devant la case (une seule case, l'axe choisi à côté).
+  2. Une seule prévision à la fois (le registre en accepte 20).
+  3. Le dessin du nuage recalcule sa droite (bloc ```nuage, mêmes fonctions que le registre :
+     `scatter-lines.ts`), comme le bloc d'une fiche.
