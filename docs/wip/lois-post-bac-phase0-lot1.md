@@ -309,7 +309,7 @@ Relevé dans le code :
   de poignées.
 - **Erreur** : aucune ; pas de poignée, pas de geste.
 
-**Questions à David (L1g)**
+**Questions à David (L1g) — tranchées le 2026-12-06 : « je te suis », (a) à Q-G-1 et à Q-G-2 ; le reste du § 6g tel qu'écrit**
 
 - **Q-G-1** : ce que change le glisser d'une poignée :
   (a) le dessin seul : l'aire suit et la probabilité s'écrit sous le dessin ; la ligne tapée ne
