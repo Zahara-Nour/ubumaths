@@ -14,15 +14,24 @@
 // =============================================================================
 
 export type LawCommandName =
-	'binomial' | 'geometric' | 'uniform' | 'exponential' | 'gaussian' | 'distribution';
+	| 'binomial'
+	| 'geometric'
+	| 'uniform'
+	| 'exponential'
+	| 'gaussian'
+	| 'distribution'
+	| 'poisson'
+	| 'student'
+	| 'chisquared';
 
 // =============================================================================
 // Constantes
 // =============================================================================
 
 /**
- * Les six commandes de lois (`gaussian` : `normal` est la forme normale du moteur ;
- * `distribution` : la loi donnée par un tableau, K12b du chantier calculatrice)
+ * Les commandes de lois (`gaussian` : `normal` est la forme normale du moteur ;
+ * `distribution` : la loi donnée par un tableau, K12b du chantier calculatrice ;
+ * `poisson`, `student`, `chisquared` : chantier lois-post-bac, L1b)
  */
 export const LAW_COMMAND_NAMES: ReadonlySet<string> = new Set<LawCommandName>([
 	'binomial',
@@ -30,12 +39,15 @@ export const LAW_COMMAND_NAMES: ReadonlySet<string> = new Set<LawCommandName>([
 	'uniform',
 	'exponential',
 	'gaussian',
-	'distribution'
+	'distribution',
+	'poisson',
+	'student',
+	'chisquared'
 ]);
 
 /** Une ligne qui commence par une commande de loi */
 const LAW_COMMAND_LINE =
-	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution)(?=\s|$)/i;
+	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution|poisson|student|chisquared)(?=\s|$)/i;
 
 /** La tête retenue d'une loi donnée par un tableau : `X = 1 ; 2 ; 3`, puis `P = …` (K12b) */
 const TABLE_HEAD = /^([A-Z]) = (.*)\nP = (.*)$/;
@@ -67,7 +79,9 @@ const TYPED_COMMANDS: Readonly<Record<string, string>> = {
 	B: '.binomiale',
 	G: '.geometrique',
 	E: '.exponentielle',
-	N: '.normale'
+	N: '.normale',
+	P: '.poisson',
+	T: '.student'
 };
 
 // =============================================================================

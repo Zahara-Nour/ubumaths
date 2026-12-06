@@ -1011,6 +1011,10 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	gaussian: lawLine('gaussian'),
 	// Loi donnée par un tableau (K12b du chantier calculatrice) : même chemin
 	distribution: lawLine('distribution'),
+	// Lois post-bac (chantier lois-post-bac, L1b) : même chemin
+	poisson: lawLine('poisson'),
+	student: lawLine('student'),
+	chisquared: lawLine('chisquared'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;
 	// sans grille (`pnpm math`), le tableau du registre, en texte (Q-C8c, PR D2)
 	tabulate: (atelier, argument, _seed, session) =>

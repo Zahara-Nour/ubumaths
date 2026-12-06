@@ -956,7 +956,12 @@ function figureTypst(scene: StatChartScene, size: CourbeSize): string {
 		case 'loi':
 			// Loi à densité (PR b) : le nom de la loi et la courbe, insécables
 			if (scene.densityChart !== undefined) {
-				return densityTypst(scene.densityChart, size, scene.title ?? scene.accessibleTitle);
+				// χ²(ν), ν < 2 : la mention de la courbe coupée dessous (L1b)
+				return `${densityTypst(scene.densityChart, size, scene.title ?? scene.accessibleTitle)}${
+					scene.chartNote === undefined
+						? ''
+						: `\n#align(center, text(size: 8pt, style: "italic")${textContent(scene.chartNote)})`
+				}`;
 			}
 			// `diagramme: oui` : les bâtons sous le tableau ; loi géométrique : la mention dessous
 			if (scene.chart === undefined) return lawTypst(scene);

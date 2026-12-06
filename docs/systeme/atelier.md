@@ -3339,7 +3339,10 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     Une fonction ou une suite nommée seule dit quoi écrire (PR C8b) : « f est une fonction :
     écris une image, comme f(2) », « v est une suite : écris un terme, comme v(5) ».
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,
-    `.uniforme`, `.exponentielle`, `.normale` — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
+    `.uniforme`, `.exponentielle`, `.normale`, `.poisson X 3`, `.student T 10`, `.khideux K 4`
+    (noms moteur `poisson`, `student`, `chisquared`, chantier lois-post-bac, PR L1b, 2026-12-06 :
+    blocs `X ~ P(λ)`, `T ~ T(ν)`, `K ~ χ²(ν)`, ν non entier accepté ; `.binomiale` jusqu'à
+    n = 1 000 000, approchée au-delà de 1 000) — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
     donnée par un tableau (nom moteur `distribution`, K12b de la calculatrice, 2026-12-06 :
     E, V, σ ; sa tête retenue tient sur deux lignes, `X = …` et `P = …` ; `P(X ⩽ a)` tapé
     ensuite, ou écrit après les probabilités (`; P(X ⩾ 2)`), passe par `probabilités:` du bloc,
@@ -3739,7 +3742,7 @@ de calcul en double. `.binomiale` et les autres lois **ne créent aucune liste**
 stockent des décimaux, une loi B(20 ; 0,3) n'y serait plus exacte — Q142). La console répond
 `X suit B(10 ; 0,5)` : recopiée comme une saisie, cette réponse est refusée avec la commande à
 taper (`typedLawRefusal`, `mathAST/cli/core/law-lines.ts` : `.binomiale X 10 0,5`, `.geometrique`,
-`.exponentielle` ; pour `N(μ ; σ²)`, l'écart type et non la variance), au lieu de « Il manque « ) » »
+`.exponentielle`, `.poisson`, `.student` ; pour `N(μ ; σ²)`, l'écart type et non la variance), au lieu de « Il manque « ) » »
 (2026-10-26).
 
 ---
@@ -3945,7 +3948,8 @@ mots-clés (2026-10-08) · virgule décimale, `.aide` élève, lois retenues (20
 partage par URL et mode éphémère, persistance locale, suppression en cascade, export et rejeu,
 résolution / dérivation / simplification / factorisation / variations par étapes, statistiques
 (`.stats`, `.ajustement`, listes qualitatives, `.croiser`, `.filtrer`, `.comparer`, `.simuler`),
-lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi`).
+lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi` ; `.poisson`,
+`.student`, `.khideux` depuis lois-post-bac L1b, pas encore en production le 2026-12-06).
 
 **Livré aussi, en production** (vérifié le 2026-10-24 sur la branche `production`) :
 
