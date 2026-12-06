@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 mergée (#3716) ; PR 2 (V145 à V149) en revue
+status: PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 à faire
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 2 en cours._
+_Mis à jour le 2026-12-06, après #3719._
 
-- **État** : PR 1 mergée (#3716). PR 2 (V145 à V149) écrite, revue opus faite et corrigée, tests verts ; ouverture de la PR en cours.
-- **Prochaine action** : ouvrir la PR 2, CI verte → merger ; puis barrer V145 à V149 au registre (commit doc sur `main`, avec le n° de PR). Puis PR 3 (V141, V142, V150, V197, V198).
-- **En attente de David** : rien (phase 0 validée). Signalé : domaine écrit « −1 + π/4 + kπ/2 » (comme `tan(2x+2)`), pas « π/4 − 1 ».
-- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`. Famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`, jamais `periodicSolutions` ; tout lecteur qui refuse une famille teste `hasPeriodicFamily`.
-- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-periodiques` · `fix/ecarts-mathast-solveur-periodiques`.
+- **État** : PR 1 (V164, #3716) et PR 2 (V145 à V149, familles coupées par le domaine, #3719) mergées ; V145 à V149 barrés au registre.
+- **Prochaine action** : PR 3 (V141, V142, V150, V197, V198), dans un nouveau worktree `ubumaths-wt-ecarts-mathast-solveur-reste`.
+- **En attente de David** : rien (phase 0 validée). Signalé : domaine écrit « −1 + π/4 + kπ/2 » (comme `tan(2x+2)`), pas « π/4 − 1 » — à changer seulement s'il le demande.
+- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`. Famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`, jamais `periodicSolutions` ; tout lecteur qui refuse une famille teste `hasPeriodicFamily` (`solve/types.ts`).
+- **Worktree / branche** : aucun ; PR 3 : `git worktree add -b fix/ecarts-mathast-solveur-reste ../ubumaths-wt-ecarts-mathast-solveur-reste origin/main`.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
