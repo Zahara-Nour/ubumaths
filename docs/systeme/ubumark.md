@@ -1264,7 +1264,10 @@ Danse = 7            ```                                     ```
   cinq au-delà de 20) et la courbe par-dessus (`BarScene.overlay`), ou deux séries de bâtons
   pour la loi de Poisson ; une loi à densité garde sa courbe, l'autre en pointillés
   (`DensityScene.second`, l'axe vertical monte à la plus haute) ; légende des deux lois, à
-  l'écran et dans le PDF. Refus : loi déjà normale ou de Poisson, loi à densité par une loi
+  l'écran et dans le PDF. Mention dessous (`LawScene.chartNote`, `approximationWindowNote`,
+  L1d-bis) : de chaque côté coupé, « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) »
+  (« en deçà de 11 », P(X < 11)) ; plus de 60 valeurs : « trop de valeurs à dessiner (63) :
+  seules les probabilités sont données », écrite sans dessin. Refus : loi déjà normale ou de Poisson, loi à densité par une loi
   discrète, espérance ⩽ 0 pour P, V(T) inexistante, loi donnée par un tableau (pas encore) —
   `src/lib/ubumark/__tests__/stat-chart/approximations.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).

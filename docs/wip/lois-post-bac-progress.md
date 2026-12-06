@@ -183,6 +183,22 @@ Worktree `ubumaths-wt-lois-post-bac-l1d`, branche `feat/lois-post-bac-l1d`.
   « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) » ; aucun dessin → « trop de
   valeurs à dessiner (63) : seules les probabilités sont données » ; écran et PDF, ~2 tests.
 
+## PR L1d-bis — mention sous le dessin (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1d-bis`, branche `feat/lois-post-bac-l1d-bis`.
+
+- `approximationWindow` rend `{ drawn, first, last }` ou `{ drawn: false, count }` ;
+  `approximationWindowNote` écrit la mention (`LawScene.chartNote`), qui remplace celle de la loi
+  seule quand l'approximation est dessinée ; écran (`StatChart.svelte`, mention seule sans dessin)
+  et PDF (`stat-chart-typst.ts`).
+- **Choix fait en codant** : la mention vaut pour chaque côté coupé, gauche compris — B(100 ; 0,3)
+  écrit « valeurs en deçà de 11 non représentées (P(X < 11) ≈ 1,6 × 10⁻⁶) ; valeurs au-delà de 49
+  non représentées (P(X > 49) ≈ 2,2 × 10⁻⁵) » (comme les lois géométrique et de Poisson, qui le
+  disent toujours). Queues à 3 décimales, deux chiffres significatifs en deçà (SciPy : 0,0059,
+  1,56 × 10⁻⁶, 2,21 × 10⁻⁵).
+- Vérifié : 7 tests (« L1d-bis »), `test:verifs` ordi-chrome (G(0,2) par N, B(200 ; 0,3) par P,
+  captures vues), fiche compilée par `compile-prod.mjs` et sa page relue.
+
 ## À la clôture
 
 - Prévenir David qu'il est temps de refaire les mesures de
