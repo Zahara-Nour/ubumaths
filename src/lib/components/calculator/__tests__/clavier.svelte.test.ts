@@ -213,12 +213,12 @@ describe('le clavier de la calculatrice, à la souris', () => {
 	it('après un refus, ↑ rend la ligne d’avant ; Entrée répétée ne remplit pas l’historique', async () => {
 		const { screen, field } = await openCalculs('Collège');
 		await userEvent.keyboard('2+3{Enter}');
-		await userEvent.keyboard('+3{Enter}');
+		await userEvent.keyboard('*3{Enter}');
 		const history = await waitFor(() =>
 			screen.container.querySelector('ol[aria-label="Historique des calculs"]')
 		);
 		await vi.waitFor(() => expect(history.querySelectorAll('li')).toHaveLength(2));
-		expect(flat(field.value)).toBe('+3');
+		expect(flat(field.value)).toMatch(/^\\(?:cdot|times)3$/);
 
 		await userEvent.keyboard('{Enter}');
 		await userEvent.keyboard('{Enter}');

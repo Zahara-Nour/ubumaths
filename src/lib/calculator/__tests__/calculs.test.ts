@@ -131,15 +131,34 @@ describe('K1-N5 — Ans, et pas d’Ans implicite', () => {
 		expect(shown(run('Ans+1', 'college'))).toMatch(/^REFUS .*Ans/);
 	});
 
-	it('+3 en début de ligne → refus qui explique', () => {
-		const outcome = run('+3', 'college', { ans: '5' });
-		expect(outcome.kind).toBe('refusal');
-		expect(shown(outcome)).toContain('Ans + 3');
-		expect(shown(outcome)).toContain('ligne du dessus');
+	it('+7 en début de ligne est un nombre, comme −7 (David, 2026-12-06)', () => {
+		expect(shown(run('+7', 'college', { ans: '5' }))).toBe('7');
+		expect(shown(run('+7-7', 'lycee', { ans: '5' }))).toBe('0');
 	});
 
-	it('× 2 en début de ligne → même refus', () => {
-		expect(run('\\times2', 'college', { ans: '5' }).kind).toBe('refusal');
+	it('× 3 en début de ligne → refus qui cite LA bonne opération', () => {
+		const outcome = run('\\times3', 'college', { ans: '5' });
+		expect(outcome.kind).toBe('refusal');
+		expect(shown(outcome)).toContain('Ans × 3');
+		expect(shown(outcome)).toContain('ligne du dessus');
+		expect(shown(outcome)).not.toContain('+');
+	});
+
+	it('÷ 2 en début de ligne → « Ans ÷ 2 »', () => {
+		expect(shown(run('\\div2', 'lycee', { ans: '5' }))).toContain('Ans ÷ 2');
+	});
+
+	it('% seul → refus sans LaTeX', () => {
+		const message = shown(run('\\%', 'lycee', { ans: '5' }));
+		expect(message).toMatch(/^REFUS /);
+		expect(message).not.toContain('\\');
+		expect(message).toContain('Ans %,');
+	});
+
+	it('ans et ANS se lisent comme Ans (David, 2026-12-06)', () => {
+		expect(shown(run('ans+7', 'lycee', { ans: '8' }))).toBe('15');
+		expect(shown(run('ANS+1', 'college', { ans: '8' }))).toBe('9');
+		expect(shown(run('\\text{ans}\\times2', 'college', { ans: '5' }))).toBe('10');
 	});
 
 	it('−3 en début de ligne est un nombre (décision 12)', () => {
@@ -311,5 +330,44 @@ describe('K1-E2 — rien ne part vers le serveur', () => {
 		run('\\text{factoriser}\\,x^2-1', 'lycee');
 		run('\\frac{1}{0}', 'college');
 		expect(fetchSpy).not.toHaveBeenCalled();
+	});
+});
+
+describe('Un mot que la calculatrice ne connaît pas : un refus lisible (essais de David, 2026-12-06)', () => {
+	it.each([
+		['arrondir 3{,}14159', 'arrondir'],
+		['17\\text{ reste }5', 'reste'],
+		['bonjour+1', 'bonjour'],
+		['prix+1', 'prix'],
+		['fraction', 'fraction'],
+		['cosinus(3)', 'cosinus'],
+		['maximum+1', 'maximum'],
+		['prix=5', 'prix']
+	])('%s → « %s » n’est pas dans cette calculatrice', (line, word) => {
+		const message = shown(run(line, 'college', { ans: '5' }));
+		expect(message).toContain(`« ${word} » n’est pas dans cette calculatrice`);
+		expect(message).not.toContain('\\');
+	});
+
+	it('15 % de 80 → refus sans \\cdot', () => {
+		const message = shown(run('15\\%\\text{ de }80', 'college', { ans: '5' }));
+		expect(message).toMatch(/^REFUS /);
+		expect(message).not.toContain('\\');
+	});
+
+	it('un produit de lettres et les fonctions passent toujours', () => {
+		expect(shown(run('2ab+3ab', 'college'))).toBe('5 a b');
+		expect(shown(run('arccos(1)', 'lycee'))).toBe('0');
+		expect(shown(run('\\sqrt{4}', 'college'))).toBe('2');
+		expect(shown(run('floor(2{,}5)', 'lycee'))).toBe('2');
+		// sinx garde le refus du registre, qui dit quoi faire
+		expect(shown(run('sinx', 'lycee'))).toContain('écris sin(x)');
+	});
+});
+
+describe('Un mot connu de la conduite garde son propre refus', () => {
+	it('3 parmi 10 → 120 ; reste seul → refusé', () => {
+		expect(shown(run('3 parmi 10', 'lycee'))).toBe('120');
+		expect(shown(run('reste', 'college'))).toContain('« reste » n’est pas dans cette calculatrice');
 	});
 });

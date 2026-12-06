@@ -116,13 +116,13 @@ describe('la calculatrice de la page publique', () => {
 
 		await userEvent.click(field);
 		await vi.waitFor(() => expect(document.activeElement).toBe(field));
-		await userEvent.keyboard('+3{Enter}');
+		await userEvent.keyboard('*3{Enter}');
 		const history = await waitFor(() =>
 			screen.container.querySelector('ol[aria-label="Historique des calculs"]')
 		);
 		// Le refus est dans l'historique, la ligne reste à corriger
 		expect(history.querySelectorAll('li')).toHaveLength(1);
-		expect(field.value.replace(/\s/g, '')).toBe('+3');
+		expect(field.value.replace(/\s/g, '')).toMatch(/^\\(?:cdot|times)3$/);
 
 		// Une ligne acceptée vide le champ
 		field.value = '2+3';

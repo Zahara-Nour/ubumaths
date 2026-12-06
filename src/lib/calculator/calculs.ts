@@ -22,6 +22,7 @@ import type { FunctionBindings } from '#lib/mathAST/eval/function-bindings.ts';
 import { inAngleUnit, type AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/definition-line.ts';
 import { SecurityError } from '#lib/mathAST/parser/security.ts';
+import { KNOWN_FUNCTION_NAMES } from '#lib/mathAST/parser/custom/tokenizer.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { commandCatalog } from '#lib/atelier/commands.ts';
@@ -137,12 +138,40 @@ const NAMED_VALUE = /^\s*(?![ei]\s*[_(])([A-Za-z])(?:_\{?\w+\}?)?\s*\([^()=]*\)\
 /** `p(n+2) = …` : un rang décalé à gauche du signe (une récurrence d'ordre 2, ou un essai). */
 const SHIFTED_RANK = /^\s*[A-Za-z]\s*(?:\\left)?\(\s*n\s*[+-]\s*\d+\s*(?:\\right)?\)\s*=/;
 
-/** Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le moins est un nombre. */
+/**
+ * Une opération en tête de ligne : pas d'`Ans` implicite (décision 21). Le plus et le
+ * moins sont des signes (`+7` → 7, David, 2026-12-06). Groupe 1 : l'opération.
+ */
 const LEADING_OPERATION =
-	/^\s*(\+|\\times(?![A-Za-z])|\\cdot(?![A-Za-z])|\\div(?![A-Za-z])|\*|\/|\^|\\frac\{\\placeholder\{\}\})/;
+	/^\s*(\\times(?![A-Za-z])|\\cdot(?![A-Za-z])|\\div(?![A-Za-z])|\*|\/|\^|\\%|\\frac\{\\placeholder\{\}\})/;
 
-/** `Ans`, tapé lettre à lettre ou fini en mot par le champ. */
-const ANS = /\\(?:text|mathrm|operatorname)\{\s*Ans\s*\}|(?<![A-Za-z\\])Ans(?![A-Za-z])/g;
+/** Le signe que l'élève voit, pour chaque opération en tête de ligne. */
+const OPERATION_SIGNS: Readonly<Record<string, string>> = {
+	'\\times': '×',
+	'\\cdot': '×',
+	'*': '×',
+	'\\div': '÷',
+	'/': '/',
+	'^': '^',
+	'\\%': '%'
+};
+
+/** Le nombre qui suit l'opération (`\times3` → 3), pour l'exemple du refus. */
+const NUMBER_AFTER = /^\s*(\d+(?:\{,\}\d+)?)/;
+
+/** `Ans`, tapé lettre à lettre ou fini en mot par le champ, en toutes casses (`ans`, `ANS`). */
+const ANS = /\\(?:text|mathrm|operatorname)\{\s*ans\s*\}|(?<![A-Za-z\\])ans(?![A-Za-z])/gi;
+
+/**
+ * Un mot de quatre lettres ou plus (`arrondir`, `reste`, `bonjour`) : le registre le
+ * lirait comme un produit de lettres (`b j n o² r u`). Les commandes LaTeX sont ôtées
+ * avant (`\\sqrt`, `\\acute`).
+ */
+const LETTER_RUN = /[A-Za-zÀ-ÿ]{4,}/g;
+const LATEX_COMMAND = /\\[A-Za-z]+/g;
+
+/** Le refus du registre pour un nombre collé derrière une lettre (`x5`), qui cite `\\cdot`. */
+const NUMBER_AFTER_FACTOR = /^Nombre « ([^»]+) » écrit après un facteur/;
 
 /** Le logarithme décimal n'est dans aucun préréglage (décision 13). */
 const DECIMAL_LOG = /\\log(?![A-Za-z])|(?<![A-Za-z\\])log(?![A-Za-z])/;
@@ -357,6 +386,44 @@ function nextAns(result: Answered, ans: string | null): string | null {
 	return result.fullDecimal ?? ans;
 }
 
+/** Le refus d'une opération en tête de ligne, qui cite l'opération tapée (`Ans × 3`). */
+function leadingOperationRefusal(operation: string, typed: string): string {
+	if (operation.startsWith('\\frac')) {
+		return 'Rien avant la fraction : tape Ans devant, ou touche la ligne du dessus pour la reprendre.';
+	}
+	const sign = OPERATION_SIGNS[operation] ?? operation;
+	// % se pose APRÈS un nombre : `Ans %`, rien derrière
+	if (sign === '%') {
+		return 'Rien avant % : tape Ans %, ou touche la ligne du dessus pour la reprendre.';
+	}
+	const rest = typed.slice(typed.indexOf(operation) + operation.length);
+	const number = NUMBER_AFTER.exec(rest)?.[1]?.replace('{,}', ',') ?? '…';
+	return `Rien avant l’opération : tape Ans ${sign} ${number}, ou touche la ligne du dessus pour la reprendre.`;
+}
+
+/** Le premier mot de quatre lettres ou plus que la calculatrice ne connaît pas, ou `null`. */
+function unknownWordOf(text: string): string | null {
+	const letters = text.replace(/^\.\S+/, ' ').replace(LATEX_COMMAND, ' ');
+	for (const [run] of letters.matchAll(LETTER_RUN)) {
+		// Le nom entier, ou suivi d'une lettre (`sinx`) ; pas `cosinus` ni `maximum` (revue)
+		const known = KNOWN_FUNCTION_NAMES.some(
+			(name) => name.length > 1 && run.startsWith(name) && run.length - name.length <= 1
+		);
+		if (!known) return run;
+	}
+	return null;
+}
+
+/** Un refus du registre redit pour un élève : sans LaTeX (`\\cdot`, `\\%`). */
+function studentRefusal(message: string): string {
+	const number = NUMBER_AFTER_FACTOR.exec(message)?.[1];
+	if (number !== undefined) {
+		return `« ${number} » est écrit après une lettre : écris-le devant (${number}x) ou mets × entre les deux.`;
+	}
+	if (message.startsWith('Commande inconnue')) return UNREADABLE;
+	return message;
+}
+
 /**
  * Une ligne de Calculs : sa réponse, son refus ou l'aide. `latex` : ce que
  * rend le champ MathLive.
@@ -376,11 +443,8 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const typed = latex.trim();
 	if (typed === '') return refusal('Tape un calcul.');
 
-	if (LEADING_OPERATION.test(typed)) {
-		return refusal(
-			'Rien avant l’opération : tape Ans + 3, ou touche la ligne du dessus pour la reprendre.'
-		);
-	}
+	const leading = LEADING_OPERATION.exec(typed);
+	if (leading !== null) return refusal(leadingOperationRefusal(leading[1], typed));
 
 	// Ans : la dernière réponse, entre parenthèses
 	ANS.lastIndex = 0;
@@ -485,9 +549,37 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		// L'usage écrit comme dans la calculatrice : sans point (K10b)
 		return refusal(outcome.message.replace(SEQUENCE_USAGE, '$1'));
 	}
+	// Un mot inconnu (`arrondir 3,14`, `bonjour`) : refusé s'il casse la ligne ou s'il
+	// revient en produit de lettres (`b j n o² r u`) ; `3 parmi 10` donne 120 et passe
+	const unknown = command === undefined ? unknownWordOf(text) : null;
+	if (unknown !== null && wordBroken(outcome, unknown)) {
+		return refusal(commandRefusal(unknown, preset, apps));
+	}
 	return outcome.kind === 'refusal'
-		? { ...outcome, message: lawRefusal(outcome.message, preset, apps) }
+		? { ...outcome, message: studentRefusal(lawRefusal(outcome.message, preset, apps)) }
 		: outcome;
+}
+
+/**
+ * Le mot a-t-il cassé la ligne : le refus du registre qui le lit en produit (`Nombre
+ * « 5 » écrit après un facteur`), ou ses lettres rendues une à une (`b j n o^2 r u`) ?
+ * Un autre refus (`3 parmi 2n`) dit déjà ce qui ne va pas : il reste.
+ */
+function wordBroken(outcome: CalculsOutcome, word: string): boolean {
+	if (outcome.kind === 'refusal') {
+		return (
+			NUMBER_AFTER_FACTOR.test(outcome.message) || outcome.message.startsWith('Commande inconnue')
+		);
+	}
+	if (outcome.kind !== 'answer' || outcome.exact === undefined) return false;
+	// `prix = 5` → « faux » : une comparaison jugée sur des lettres une à une (revue)
+	if (/\\text\{(?:vrai|faux)\}/.test(outcome.exact)) return true;
+	const exact = outcome.exact.replaceAll('\\exponentialE', 'e').replaceAll('\\imaginaryI', 'i');
+	const letters = [...new Set(word.replace(/[^A-Za-z]/g, ''))];
+	return (
+		letters.length > 0 &&
+		letters.every((letter) => new RegExp(`(?<![A-Za-z\\\\])${letter}(?![A-Za-z])`).test(exact))
+	);
 }
 
 /**
