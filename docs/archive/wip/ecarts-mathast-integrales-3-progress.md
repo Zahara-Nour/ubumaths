@@ -7,15 +7,15 @@ date: 2026-12-06
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR de V222 ouverte._
+_Mis à jour le 2026-12-06, après #3712 : lot clos, journal archivé._
 
-- **État** : V222 corrigé (étape `apply-trig-parity` avant l'IPP cyclique), revue Opus sans bloquant, son point mineur corrigé (pente x/2 écrite comme tapée).
-- **Prochaine action** : PR mergée → barrer V222 au registre, `fait (#PR)` dans `ecarts-lots.md`, archiver ce journal.
+- **État** : V222 corrigé (#3712 mergée), barré au registre.
+- **Prochaine action** : aucune, lot clos.
 - **En attente de David** : rien.
-- **Pièges en cours** : `tabuler.test.ts` et `grille-registre.test.ts` échouent parfois sous charge (suite complète), verts seuls ; sans rapport avec le lot.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales-3` · `fix/ecarts-mathast-integrales-3`.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
-Suite de [`mathast-integrales-2`](../archive/wip/ecarts-mathast-integrales-2-progress.md) (#3702), dont la revue a laissé V222.
+Suite de [`mathast-integrales-2`](ecarts-mathast-integrales-2-progress.md) (#3702), dont la revue a laissé V222.
 
 ## Vérification du 2026-12-06 (« Comment ? » d'aujourd'hui)
 
