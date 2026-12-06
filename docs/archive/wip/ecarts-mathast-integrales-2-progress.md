@@ -7,12 +7,12 @@ date: 2026-12-06
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, revue faite, PR ouverte._
+_Mis à jour le 2026-12-06, après #3702 : lot clos, journal archivé._
 
-- **État** : V219 clos sans code (décision de David). V220 et V221 codés, tests verts (mathAST + atelier + math-terminal + questions : 45 510), `check:incremental` 0 erreur.
-- **Prochaine action** : CI verte → merge, puis clore le lot (V220, V221 barrés au registre, `ecarts-lots.md`, journal archivé).
+- **État** : V219 clos sans code ; V220, V221 corrigés (#3702 mergée). Revue Opus : V222 (parité non montrée dans le « Comment ? ») inscrit au registre.
+- **Prochaine action** : aucune, lot clos.
 - **En attente de David** : rien.
-- **Pièges en cours** : `pnpm math` en zsh : `print -r` et tableau `L=(…)`, sinon `\c` de `\cos` est mangé par `echo` ; `pnpm -s` refusé, lancer `./node_modules/.bin/tsx src/lib/math-terminal/cli.ts`. `pipeline.ts` ne peut pas importer `integrators/parts.ts` (cycle d'initialisation) : la reconnaissance commune vit dans `integration/exp-trig.ts`.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-integrales-2` · `fix/ecarts-mathast-integrales-2`.
 
 Suite de [`mathast-integrales`](../archive/wip/ecarts-mathast-integrales-progress.md) (#3700), dont la revue a laissé ces trois écarts.
