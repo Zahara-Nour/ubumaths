@@ -67,6 +67,10 @@ const POLE_RATIO = 100;
 const POLE_GROWTH = 50;
 /** Croissance en deçà de laquelle f est tenue pour bornée près de z (saut fini) */
 const BOUNDED_GROWTH = 2;
+/** Défauts non polaires (sauts) franchis au plus en cherchant un pôle plus loin */
+const MAX_DEFECTS = 50;
+/** Reprise du balayage après un défaut, en fraction de [a ; b] */
+const DEFECT_SKIP = 1e-9;
 
 // =============================================================================
 // Outils
@@ -453,10 +457,21 @@ export function numericIntegrand(
 			);
 		}
 	}
-	const found = scanDiscontinuity(extended, lo, hi, 'la fonction', variable);
-	if (found !== null) return refusalAt(extended, found.at, lo, hi, found.reason, variable);
+	// Un saut (partie entière) ne doit pas masquer un pôle plus loin : le
+	// balayage reprend juste après chaque défaut qui n'est pas un pôle
+	let firstUnsure: NumericIntegrand | null = null;
+	let start = lo;
+	for (let defect = 0; defect < MAX_DEFECTS && start < hi; defect++) {
+		const found = scanDiscontinuity(extended, start, hi, 'la fonction', variable);
+		if (found === null) break;
+		const refusal = refusalAt(extended, found.at, lo, hi, found.reason, variable);
+		if (refusal.kind === 'singular') return refusal;
+		firstUnsure ??= refusal;
+		start = Math.max(found.at, start) + (hi - lo) * DEFECT_SKIP;
+	}
 	const pole = denominatorPole(integrand, variable, lo, hi);
-	return pole === null ? { kind: 'regular', f: extended } : { kind: 'singular', reason: pole };
+	if (pole !== null) return { kind: 'singular', reason: pole };
+	return firstUnsure ?? { kind: 'regular', f: extended };
 }
 
 /**

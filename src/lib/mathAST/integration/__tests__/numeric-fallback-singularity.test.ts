@@ -92,3 +92,16 @@ describe('repli numérique : intégrale possible mais non calculée → jamais �
 		);
 	});
 });
+
+describe('repli numérique : un saut avant un pôle ne le masque pas', () => {
+	it.each([
+		['\\lfloor x \\rfloor + \\frac{1}{x-2.17}', '0.5', '3'],
+		['\\lfloor x \\rfloor + \\frac{1}{(x-2.1734)^2}', '0.5', '3'],
+		['\\lfloor x \\rfloor + \\tan x', '0.5', '3']
+	])('%s sur [%s ; %s] : « diverge », pas « Je ne sais pas »', (latex, lower, upper) => {
+		const result = definite(latex, lower, upper);
+		expect(result.value).toBeNull();
+		expect(result.status).toBe('unsupported');
+		expect(result.error).toMatch(/^L'intégrale diverge ou n'est pas définie sur \[/);
+	});
+});
