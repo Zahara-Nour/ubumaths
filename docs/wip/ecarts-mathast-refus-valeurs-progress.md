@@ -2,14 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 2 prête à pousser (boucle trouvée, vérifiée à l'écran)._
+_Mis à jour le 2026-12-06, PR 2 poussée (revue du commit c980a1e9a2 : aucun finding)._
 
-- **État** : PR 2 (V170 à V173, calcul sûr par encadrement) codée, revue Opus corrigée ; boucle
-  sans fin trouvée et corrigée (§ PR 2 — revue, point 6), écriture lente d'une valeur hors
-  d'échelle corrigée (point 7). Suite serveur entière verte, sauf un test de grille sensible à la
-  charge (point 7) ; vérifiée à l'écran (§ PR 2 — à l'écran).
-- **Prochaine action** : revue Opus du commit c980a1e9a2 → merge `origin/main` → push, PR,
-  `pnpm pr:merger`.
+- **État** : PR 2 (V170 à V173, calcul sûr par encadrement) codée, deux revues Opus faites ;
+  boucle sans fin et écriture lente trouvées et corrigées (§ PR 2 — revue, points 6 et 7).
+  Suite serveur verte (sauf `tabuler`, sensible à la charge, point 7) ; vérifiée à l'écran.
+- **Prochaine action** : suivre la CI, `pnpm pr:merger` ; puis demander à David s'il veut les
+  deux défauts de la grille au registre (§ PR 2 — à l'écran).
 - **En attente de David** : retirer `src/lib/mathAST/cli/web/__tests__/tmp-prof/` (fichier de
   mesure non suivi ; `rm` est dans la liste `ask`).
 - **Pièges en cours** : `>>` sur un négatif arrondit vers −∞ (`scaledProduct`) ; la preuve
