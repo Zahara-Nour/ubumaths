@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, cadrage et représentations graphiques tranchés (au
 
 - **État** : cadrage D1 à D6 validé par David, aucun code.
 - **Prochaine action** : phase 0 du lot 1 (lois de Poisson, Student, khi-deux ; quantiles ; représentations du lot 1 en D6) : comportements en français (nominal / limite / erreur), à faire valider avant de coder. Y vérifier si l'Atelier permet déjà de déplacer les points d'un nuage.
-- **En attente de David** : revue de toutes les ressources (au-delà des graphiques), en cours.
+- **En attente de David** : trancher les 37 idées des ressources (hors graphiques) sur la page à cocher https://claude.ai/artifact/FeuerbyxEw8bcBgJeAiWjR ; je relis ensuite ses choix et les écris ici (D8).
 - **Pièges en cours** : aucun dépôt d'`extern/` ne se copie ni ne se traduit, même sous licence permissive (R est sous GPL). Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté est le glissement des bornes.
 - **Worktree / branche** : aucun pour l'instant.
 
