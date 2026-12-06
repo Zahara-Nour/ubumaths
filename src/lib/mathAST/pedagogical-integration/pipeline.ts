@@ -129,7 +129,7 @@ import type {
 } from './_helpers';
 import { abs, ln } from '../factory';
 import { findProportionalityRatio } from '../integration/patterns';
-import { extractExpTrigPattern } from '../integration/exp-trig';
+import { extractExpTrigPattern, type ExpTrigPattern } from '../integration/exp-trig';
 import { forbiddenValueOnInterval, numericValueOrNaN } from '../integration/forbidden-value';
 import { withUniformCoefficients, withValueInRegister } from '../integration/coefficient-register';
 import { isCertainlyPositive } from './positivity';
@@ -865,12 +865,16 @@ function integrateNode(integrand: MathNode, ctx: DispatchContext): DispatchResul
 	//     polynomial × transcendental) doesn't match exp×sin (neither factor
 	//     is polynomial), so regular IPP would never fire ; but the cyclic
 	//     pattern detector handles the case via algebraic resolution.
-	//     Coefficient devant (3eˣ sin x, −eˣ sin x) : sorti d'abord ; cos(−2x)
-	//     lu cos(2x), sin(−2x) lu −sin(2x) (V220).
+	//     Coefficient devant (3eˣ sin x, −eˣ sin x) : sorti d'abord (V220) ;
+	//     cos(−2x) → cos(2x), sin(−2x) → −sin(2x) dans une étape de parité
+	//     montrée avant tout le reste (V222).
 	if (ctx.strategy.enableCyclicParts) {
 		const cyclic = extractExpTrigPattern(integrand, ctx.variable);
 		if (cyclic) {
 			const pure = multiply(cyclic.exp, func(cyclic.trigFunc, [cyclic.trigArg]), 'implicit');
+			if (cyclic.typedTrig) {
+				return integrateTrigParity(integrand, cyclic, pure, cyclic.typedTrig, ctx);
+			}
 			const { coefficient } = cyclic;
 			if (coefficient.n === 1n && coefficient.d === 1n) {
 				return integrateCyclicIPP(integrand, pure, ctx);
@@ -1544,7 +1548,8 @@ function integrateCyclicIPP(
 	ctx: DispatchContext
 ): DispatchResult {
 	// `pure` = e^{ax}·trig(bx) sans coefficient, b > 0 ; `integrand` = la
-	// saisie (cos(−2x) compris), montrée par la première étape seulement.
+	// saisie, montrée par la première étape seulement (une pente négative,
+	// cos(−2x), est réécrite avant par `integrateTrigParity`).
 	// Pick u₀ = exp factor, dv₀ = trig factor (LIATE-friendly).
 	const u0 = pickExpFactor(pure, ctx.variable);
 	const dv0 = pickTrigFactor(pure, ctx.variable);
@@ -1676,6 +1681,40 @@ function integrateCyclicIPP(
 		bindings: { u: u0, v: v0, u2: u1, v2: v1 }
 	});
 	return { antiderivative, steps: [identify, choose1, apply1, choose2, cyclic] };
+}
+
+/**
+ * V222 — Parité montrée avant l'IPP cyclique (décision de David du
+ * 2026-12-06) : `∫ eˣ cos(−2x) dx = ∫ eˣ cos(2x) dx` (« cos est paire »),
+ * `∫ eˣ sin(−2x) dx = ∫ −eˣ sin(2x) dx` (« sin est impaire »). La suite
+ * intègre la forme réécrite comme si elle avait été tapée : pour le sinus,
+ * « On sort le signe − » vient ensuite, le moins étant alors écrit.
+ */
+function integrateTrigParity(
+	integrand: MathNode,
+	cyclic: ExpTrigPattern,
+	pure: MathNode,
+	typedTrig: MathNode,
+	ctx: DispatchContext
+): DispatchResult {
+	const positiveTrig = func(cyclic.trigFunc, [cyclic.trigArg]);
+	const rewrittenTrig = cyclic.trigFunc === 'sin' ? opposite(positiveTrig) : positiveTrig;
+	const { coefficient } = cyclic;
+	const rewritten =
+		coefficient.n === 1n && coefficient.d === 1n
+			? pure
+			: coefficient.n === -1n && coefficient.d === 1n
+				? opposite(pure)
+				: multiply(rationalToNode(coefficient), pure, 'implicit');
+	const parity = buildStep(ctx, {
+		rule: 'apply-trig-parity',
+		before: integrand,
+		after: rewritten,
+		variable: ctx.variable,
+		bindings: { typed: typedTrig, rewritten: rewrittenTrig }
+	});
+	const sub = integrateNode(rewritten, withDeeperRecursion(ctx));
+	return { antiderivative: sub.antiderivative, steps: [parity, ...sub.steps] };
 }
 
 /**
