@@ -273,6 +273,15 @@ function barsTypst(scene: BarScene, size: CourbeSize): string {
 				`  content((${center}, ${fmt(Number(Y(bar.value)) + 0.06)}), anchor: "south", text(size: ${valueSize})${textContent(bar.valueLabel)})`
 			);
 		}
+		if (bar.mark !== undefined) {
+			// Quantile (L1c) : la flèche sur le bâton de k, son écriture au-dessus
+			const tip = Number(Y(bar.value)) + (scene.showValues ? 0.35 : 0.08);
+			lines.push('  // quantile');
+			lines.push(
+				`  line((${center}, ${fmt(tip + 0.45)}), (${center}, ${fmt(tip)}), stroke: 0.6pt, mark: (end: ">", fill: black))`,
+				`  content((${center}, ${fmt(tip + 0.5)}), anchor: "south", text(size: 6.5pt, weight: "semibold")${textContent(bar.mark)})`
+			);
+		}
 	}
 
 	// Une étiquette par catégorie, au centre de sa bande (une ou deux barres)
@@ -582,6 +591,23 @@ function densityTypst(
 	lines.push(
 		`  line(${path(scene.points)}, stroke: (paint: ${color}, thickness: 1.1pt, join: "round"))`
 	);
+	if (scene.quantile !== undefined) {
+		// Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur
+		const { probability, marks } = scene.quantile;
+		const from = `(${X(probability.x)}, ${Y(probability.y)})`;
+		lines.push('  // quantile');
+		for (const mark of marks) {
+			const anchor = mark.side === 'right' ? 'south-west' : 'south-east';
+			const shift = mark.side === 'right' ? 0.08 : -0.08;
+			lines.push(
+				`  line(${from}, (${X(mark.x)}, 0), stroke: 0.6pt, mark: (end: ">", fill: black))`,
+				`  content((${fmt(Number(X(mark.x)) + shift)}, 0.06), anchor: "${anchor}", box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(mark.text)}))`
+			);
+		}
+		lines.push(
+			`  content(${from}, box(fill: white, inset: 1pt, text(size: 6.5pt, weight: "semibold")${textContent(probability.text)}))`
+		);
+	}
 	lines.push(
 		...boundLabels(scene.xTicks, X),
 		...axes(W, H, scene.axisTitles.y, scene.axisTitles.x)

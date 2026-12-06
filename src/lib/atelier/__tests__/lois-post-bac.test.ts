@@ -3,6 +3,7 @@
  * (chantier lois-post-bac, PR L1b ; phase 0 : `docs/wip/lois-post-bac-phase0-lot1.md`
  * § 1, Q-L1-1) : la commande écrit le bloc ```loi, la loi est retenue, `P(X ⩽ 4)`
  * et `E(X)` tapés seuls la relisent ; les refus du bloc, sans « Ligne N : ».
+ * Les quantiles tapés seuls (`P(X ⩽ ?) = 0,95`, PR L1c), en fin de fichier.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -13,6 +14,7 @@ import { type CalcSession } from '../calcul';
 import { commandCatalog } from '../commands';
 import { createSession, runLine } from '#lib/math-terminal/session.ts';
 import type { LawScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { lawQuantities } from '#lib/mathAST/cli/core/law-commands.ts';
 
 function session(): CalcSession {
 	return { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -123,5 +125,82 @@ describe('dans pnpm math', () => {
 			'K suit χ²(4)\nE(K) = 4\nV(K) = 8\nσ(K) ≈ 2,83\nP(K ⩽ 9,488) ≈ 0,950'
 		);
 		expect(terminal('.poisson X 3', 'P(X > 30)')).toBe('P(X > 30) ≈ 4,1 × 10⁻²¹');
+	});
+});
+
+describe('quantiles tapés seuls (L1c)', () => {
+	it('dans l’Atelier : P(Y ⩽ ?) = 0,95 relit la loi retenue', () => {
+		expect(atelier('.normale Y 0 1', 'P(Y ⩽ ?) = 0,95').text).toBe(
+			'P(Y ⩽ a) = 0,95 pour a ≈ 1,645'
+		);
+		expect(atelier('.poisson X 4', 'P(X ⩽ ?) = 0,95').text).toBe(
+			'plus petit k tel que P(X ⩽ k) ⩾ 0,95 : k = 8 (P(X ⩽ 7) ≈ 0,949 < 0,95 et P(X ⩽ 8) ≈ 0,979 ⩾ 0,95)'
+		);
+	});
+
+	it('écrit en LaTeX, comme le rend le clavier mathématique', () => {
+		expect(atelier('.normale Y 0 1', 'P\\left(Y\\le?\\right)=0{,}975').text).toBe(
+			'P(Y ⩽ a) = 0,975 pour a ≈ 1,960'
+		);
+	});
+
+	it('deux « ? » : deux lignes', () => {
+		expect(atelier('.student T 10', 'P(? ⩽ T ⩽ ?) = 0,95').text).toBe(
+			'P(a ⩽ T ⩽ b) = 0,95 pour a ≈ −2,228 et b ≈ 2,228\nautant de probabilité de chaque côté : P(T < a) = P(T > b) = 0,025'
+		);
+	});
+
+	it('mêlés à d’autres questions, dans l’ordre', () => {
+		expect(atelier('.khideux K 4', 'P(K > ?) = 0,05 ; E(K)').text).toBe(
+			'P(K > a) = 0,05 pour a ≈ 9,488\nE(K) = 4'
+		);
+	});
+
+	it('refus en français, sans « Ligne N : »', () => {
+		expect(atelier('.normale Y 0 1', 'P(Y = ?) = 0,2').text).toBe(
+			'REFUS: « P(Y = ?) = 0,2 » : un quantile se cherche avec ⩽, <, ⩾ ou >'
+		);
+		expect(atelier('P(Z ⩽ ?) = 0,95').text).toMatch(/^REFUS: Z n’a pas de loi/);
+	});
+
+	it('dans pnpm math', () => {
+		expect(terminal('.binomiale X 10 0,5', 'P(X ⩽ ?) = 0,623046875')).toBe(
+			'P(X ⩽ k) = 0,623046875 pour k = 5'
+		);
+		expect(terminal('.exponentielle T 0,5', 'P(T ⩽ ?) = 0,5')).toBe(
+			'P(T ⩽ a) = 0,5 pour a = ln(2)/0,5 ≈ 1,386'
+		);
+	});
+
+	it('B(n ; p) au-delà de 1 000 : intervalle et seuil dans la commande', () => {
+		expect(terminal('.binomiale X 2000 0,3 intervalle 0,95 ; seuil P(X > k) ⩽ 0,05')).toContain(
+			'I = [560 ; 640] : P(X ∈ I) ≈ 0,952 ⩾ 0,95'
+		);
+	});
+});
+
+describe('grandeurs rangées des quantiles (L1c)', () => {
+	const byId = (lines: string[]) =>
+		Object.fromEntries(lawQuantities(lines).map((quantity) => [quantity.id, quantity]));
+
+	it('a, k, et b pour deux « ? »', () => {
+		expect(byId(['P(Y ⩽ a) = 0,95 pour a ≈ 1,645']).quantile).toMatchObject({
+			label: 'a',
+			text: '1,645',
+			exact: false
+		});
+		const between = byId(['P(a ⩽ T ⩽ b) = 0,95 pour a ≈ −2,228 et b ≈ 2,228']);
+		expect(between.quantile.value).toBeCloseTo(-2.228, 10);
+		expect(between.quantileHigh.value).toBeCloseTo(2.228, 10);
+		expect(
+			byId([
+				'plus petit k tel que P(X ⩽ k) ⩾ 0,95 : k = 8 (P(X ⩽ 7) ≈ 0,949 < 0,95 et P(X ⩽ 8) ≈ 0,979 ⩾ 0,95)'
+			]).quantile
+		).toMatchObject({ label: 'k', value: 8, exact: true });
+		expect(byId(['P(T ⩽ a) = 0,5 pour a = ln(2)/0,5 ≈ 1,386']).quantile.text).toBe('1,386');
+		// Le seuil reste un seuil
+		expect(
+			byId(['plus petit k tel que P(X > k) ⩽ 0,05 : k = 14 (P(X > 14) ≈ 0,044)']).threshold.value
+		).toBe(14);
 	});
 });

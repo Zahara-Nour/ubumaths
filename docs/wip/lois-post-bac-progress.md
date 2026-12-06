@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3713._
+_Mis à jour le 2026-12-06, L1c : revue corrigée, PR en cours d'ouverture._
 
-- **État** : L1a (#3708) et L1b (#3713) mergées : Poisson, Student, khi-deux au bloc ```loi et dans l'Atelier (`.poisson`, `.student`, `.khideux`), binomiale jusqu'à 10⁶, probabilités loin du centre (« ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (contraire) »).
-- **Prochaine action** : L1c — quantiles `P(X ⩽ ?) = 0,95` (registre, bloc, aire et flèche) ; rend aussi `intervalle:` / `seuil:` au-delà de n = 1000 ; nouveau worktree `ubumaths-wt-lois-post-bac-l1c`.
-- **En attente de David** : rien (les 7 choix de L1b validés le 2026-12-06).
-- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath, venv `~/.venvs/scipy`) ; un quantile haut du khi-deux rend `Infinity` pour ν ⩽ 10⁻⁶ (L1a) ; `n` est réservé dans l'Atelier. Aucun dépôt d'`extern/` copié ni traduit.
-- **Worktree / branche** : aucun (celui de L1b retiré) ; L1c : à créer.
+- **État** : L1c codée, les 5 points de la revue Opus corrigés (tests rouges d'abord, § PR L1c « Revue ») ; tests verts, `check:incremental` 0, cliquet, doc système à jour.
+- **Prochaine action** : PR L1c ouverte → `pnpm pr:merger <n>` ; puis L1d (découpage du lot 1, § phase 0).
+- **En attente de David** : rien.
+- **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable, rien au dépôt). Aucun dépôt d'`extern/` copié.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1c` · `feat/lois-post-bac-l1c`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -83,6 +83,55 @@ Worktree `ubumaths-wt-lois-post-bac-l1b`, branche `feat/lois-post-bac-l1b`.
      ν = 10⁻⁵). Le calcul reste. Pas de plancher sur ν lui-même (Q-L1-2 : « ν réel > 0 »).
   7. P(A | B) dont P(B) < 10⁻³⁰⁰ (P(X = 0 | X ⩽ 1) pour P(10⁶)) : « non calculée (la condition a
      une probabilité < 10⁻³⁰⁰) » au lieu d'une valeur fausse.
+
+## PR L1c — quantiles (2026-12-06)
+
+Worktree `ubumaths-wt-lois-post-bac-l1c`, branche `feat/lois-post-bac-l1c`.
+
+- Moteur : `statistics/law-quantile.ts` (lois discrètes, flottants pour chercher, fractions pour
+  trancher), `statistics/quantile-text.ts` (lignes) ; adaptateurs par loi et dessin :
+  `ubumark/utils/law-quantile-scene.ts`. Atelier : `isEventProbability` accepte le quantile,
+  grandeurs `quantile` / `quantileHigh`. `intervalle:` / `seuil:` rétablis au-delà de n = 1000.
+- Vérifié face à SciPy : z₀,₉₅, t₁₀;₀,₉₇₅, χ²(4), B(2000 ; 0,3) (q = 634, I = [560 ; 640]),
+  B(10⁶ ; 0,5), G(0,2), P(10⁵). Rendu vu à l'écran (Chrome, `test:verifs`) et PDF compilé par
+  typst.ts (aire, flèches, bâtons).
+- **Choix faits en codant, VALIDÉS par David le 2026-12-06** (« je suis tes recos ») :
+  1. Écriture des réponses : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 » (densité) ; « plus petit k tel
+     que P(X ⩽ k) ⩾ 0,95 : k = 8 (P(X ⩽ 7) ≈ 0,949 < 0,95 et P(X ⩽ 8) ≈ 0,979 ⩾ 0,95) »
+     (discrète, les deux cumuls voisins pour justifier) ; « P(X ⩽ k) = 0,5 pour k = 1 » quand la
+     valeur est atteinte pile ; deux « ? » : « P(a ⩽ T ⩽ b) = 0,95 pour a ≈ −2,228 et b ≈ 2,228 »
+     - « autant de probabilité de chaque côté : P(T < a) = P(T > b) = 0,025 ».
+  2. Assez de décimales pour qu'aucun cumul voisin ne s'écrive comme p (« ≈ 0,9497 < 0,95 »),
+     15 au plus.
+  3. Forme exacte quand elle existe : μ pour p = ½ (normale, Student : 0), `ln(20)/0,5 ≈ 5,991`
+     pour l'exponentielle, fraction pour l'uniforme.
+  4. Loi donnée par un tableau : « plus petite valeur x telle que … » ; aucune valeur qui convient
+     → « aucune valeur de X ne vérifie … ».
+  5. Dessin : seulement le premier quantile, et seulement s'il ouvre `probabilités:` sans `aire:` ;
+     `aire:` n'accepte pas de quantile. Densité : aire de p, flèche de « 0,95 » (écrit dans l'aire)
+     vers a, « a ≈ 1,645 » au pied de l'axe ; bâtons : ceux de l'événement en couleur, les autres en
+     gris, flèche « k = 8 » au-dessus du bâton.
+  6. `P(Y = ?) = 0,2` refusé (« un quantile se cherche avec ⩽, <, ⩾ ou > »), un seul « ? » dans un
+     encadrement refusé (le message donne la forme à écrire).
+- **Revue Opus (2026-12-06), à corriger avant la PR** :
+  1. **Bloquant** : `P(? < X < ?)` discret calculé avec la règle `⩽` puis écrit avec `<` —
+     B(100 ; 0,5) rend « P(a < X < b) ≈ 0,965 ⩾ 0,95 pour a = 40 et b = 60 » alors que
+     P(40 < X < 60) ≈ 0,943 ; bâtons coloriés faux aussi (`law-quantile-scene.ts` ~428,
+     `quantile-text.ts` ~268). **Décision de David (2026-12-06) : décaler d'un cran** — `<` : a = point d'après la borne `⩽`… soit l'événement strict vrai, a − 1 et b + 1 en entier, point d'avant / d'après pour un tableau.
+  2. Quantile `⩽` près de 1 (G(10⁻⁵), p = 1 − 10⁻¹⁴) décalé : comparer P(X > k) ⩽ 1 − p
+     (`law-quantile.ts` ~147).
+  3. Cumuls voisins écrits pareil (« ≈ 0,999999999999990 » des deux côtés, « ≈ 1,00000000000000 ») :
+     forme « ≈ 1 (contraire …) » (`quantile-text.ts` ~70-129).
+  4. p à plus de 15 chiffres refusé à tort (« strictement entre 0 et 1 ») dans `parseQuantile`.
+  5. Hors du support : B(2 ; 0,5), `P(X ⩾ ?) = 0,2` rend k = 3 ; le tableau dit « aucune valeur ».
+- **Revue corrigée (2026-12-06)**, chaque point par un test rouge d'abord (`quantiles.test.ts`,
+  « revue de L1c ») : 1. `P(? < X < ?)` : a − 1 et b + 1 (point d'avant / d'après d'un tableau,
+  une unité plus loin hors du tableau), règle écrite P(X ⩽ a), P(X ⩾ b), bâtons des valeurs
+  retenues coloriés, flèches sur a et b ; 2. p > ½ en flottants comparé par le contraire
+  (G(10⁻⁵), p = 1 − 10⁻¹⁴ : k = 3 223 604, mpmath) ; 3. au-delà de 15 décimales, écriture
+  scientifique du côté petit à assez de chiffres (« ≈ 1 (contraire ≈ 1,0000001 × 10⁻¹⁴) ») —
+  aussi pour p tout petit ; 4. refus « la probabilité a au plus 15 chiffres » ; 5. k hors du
+  support → « aucune valeur de X ne vérifie … » (étiquettes des lois entières bornées au support).
 
 ## Références
 

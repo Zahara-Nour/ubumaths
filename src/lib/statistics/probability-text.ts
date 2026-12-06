@@ -136,6 +136,24 @@ export function floatProbabilityText(
 	return `≈ ${withMark(value.toFixed(places), locale)}`;
 }
 
+/**
+ * Une probabilité à `digits` chiffres significatifs, quand l'arrondi décimal ne
+ * suffit plus à la départager d'une autre (quantile, p = 1 − 10⁻¹⁴) : `small`
+ * (la probabilité, ou son contraire si `nearOne`) en écriture scientifique —
+ * « ≈ 9,9999012 × 10⁻¹⁵ », « ≈ 1 (l’événement contraire a une probabilité ≈ …) ».
+ */
+export function significantProbabilityText(
+	small: number,
+	nearOne: boolean,
+	digits: number,
+	locale: StatLocale
+): string {
+	const [mantissa, exponent] = small.toExponential(digits - 1).split('e');
+	const power = [...String(Number(exponent))].map((c) => SUPERSCRIPTS[c] ?? c).join('');
+	const text = `≈ ${withMark(mantissa, locale)} × 10${power}`;
+	return nearOne ? `≈ 1 ${contrary(text, locale)}` : text;
+}
+
 /** m × 10^e d'une fraction num/den (0 < num < den), même hors des flottants */
 function fractionScientific(num: bigint, den: bigint): Scientific {
 	// 17 chiffres significatifs : le quotient entier tient dans un flottant
