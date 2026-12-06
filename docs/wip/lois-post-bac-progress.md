@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-06, après #3735 (L1f-b)._
 
 - **État** : L1a à L1f mergées ; **L1f-b mergée (#3735)** : curseur entre la loi et F (`LawCdfPair`, `CdfScene.cursor`), bouton « Répartition » dans l'Atelier.
-- **Prochaine action** : L1g — poignées de l'aire ; phase 0 § 6g écrite (phase0-lot1.md) : coder dès que Q-G-1 et Q-G-2 sont tranchées.
-- **En attente de David** : Q-G-1 (le glisser change le dessin seul, ou réécrit la ligne) et Q-G-2 (bouton « Écrire »), § 6g.
+- **Prochaine action** : L1g — poignées de l'aire, phase 0 § 6g **validée** (Q-G-1 (a) dessin seul, Q-G-2 (a) bouton « Écrire ») : coder.
+- **En attente de David** : rien.
 - **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin (`history-storage.ts`). `test:verifs` : passer le CHEMIN du fichier ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178`, `VERIFS_PORT=5178`.
 - **Worktree / branche** : aucun (L1f-b retiré) ; L1g : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g`.
 
@@ -360,3 +360,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : phase 0 de L1f-b (curseur, bouton « Répartition ») écrite, § 6f ; validée par David (« je suis tes recos »).
 - 2026-12-06 : L1f-b (#3735) — curseur entre la loi et F, bouton « Répartition » de l’Atelier.
 - 2026-12-06 : phase 0 de L1g (poignées de l'aire) écrite, § 6g ; relevé : l'historique ne réécrit jamais une ligne passée, d'où Q-G-1 ; Q-G-1 et Q-G-2 posées à David.
+- 2026-12-06 : phase 0 de L1g validée par David (« je te suis ») : Q-G-1 (a), Q-G-2 (a).

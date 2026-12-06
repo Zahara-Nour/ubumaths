@@ -279,8 +279,10 @@ Relevé dans le code :
   § a, ajusté à l'échelle de la loi (le centième ne va pas à N(500 ; 100²)). Le curseur de F garde
   son pas (un centième de la largeur).
 - **Loi discrète** : B(10 ; 0,5), `P(2 ⩽ X ⩽ 5)`. Les poignées sautent d'un bâton à l'autre ; les
-  bâtons comptés en couleur, les autres en gris ; « P(2 ⩽ X ⩽ 6) = 837/1024 ≈ 0,817 », exact en fraction
-  quand la loi l'est, comme tapé.
+  bâtons comptés en couleur, les autres en gris ; « P(2 ⩽ X ⩽ 6) ≈ 0,817 », écrite comme
+  `P(2 ⩽ X ⩽ 6)` tapé.
+- **Aimantation** : 0,4 % de la largeur du dessin (N(0 ; 1) : 0,032), plus faible que celle du
+  curseur (1,5 %), pour que 1,96 reste à portée du doigt.
 - **Signes gardés** : `P(2 < X ⩽ 5)` reste `P(a < X ⩽ b)` ; seuls les nombres changent. La poignée
   est sur le nombre écrit (le bâton de 2, gris, pour `2 < X`).
 - **Une seule poignée** : `P(Y ⩽ 2)`, `P(Y > 2)`, `P(X = 3)` (loi discrète, sur le bâton) ; la
@@ -309,7 +311,7 @@ Relevé dans le code :
   de poignées.
 - **Erreur** : aucune ; pas de poignée, pas de geste.
 
-**Questions à David (L1g)**
+**Questions à David (L1g) — tranchées le 2026-12-06 : « je te suis », (a) à Q-G-1 et à Q-G-2 ; le reste du § 6g tel qu'écrit**
 
 - **Q-G-1** : ce que change le glisser d'une poignée :
   (a) le dessin seul : l'aire suit et la probabilité s'écrit sous le dessin ; la ligne tapée ne
