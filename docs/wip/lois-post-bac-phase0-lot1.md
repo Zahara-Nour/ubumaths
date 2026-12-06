@@ -250,6 +250,79 @@ montrent déjà F ; les autres lois, jamais dans l'Atelier.
 - **Q-F-4** : le bouton « Répartition » de l'Atelier : (a) retenu pour la ligne, même après avoir
   quitté la page (recommandé) ; (b) oublié en quittant la page.
 
+### g. L1g : les poignées de l'aire (phase 0 du 2026-12-06, après #3735)
+
+Relevé dans le code :
+
+- Dans l'Atelier, l'aire n'est dessinée que sous la **ligne de la loi** suivie d'une probabilité :
+  `.normale Y 0 1 P(1 ⩽ Y ⩽ 2)` (aire de la **première** probabilité de la ligne). `P(1 ⩽ Y ⩽ 2)`
+  tapé seul répond en texte, **sans dessin** (`lawEvent`). Les poignées vivent donc sur le dessin
+  de la ligne de la loi.
+- **L'historique ne réécrit jamais une ligne passée** : il s'écrit dans l'ordre, on annule ou on
+  rétablit (`desk.svelte.ts`). Le glisser d'un point de géométrie réécrit une **carte** (la
+  définition du point), pas une ligne de l'historique. « Glisser une poignée réécrit la ligne »
+  (§ a) demanderait donc un mécanisme neuf : **question Q-G-1**.
+- Le curseur de L1f-b vit dans le dessin seul (rien n'est réécrit, rien n'est gardé au
+  rechargement) ; glisser le doigt sur le dessin de la loi le déplace déjà.
+
+**Les poignées** (selon Q-G-1 (a), recommandé)
+
+- **Nominal, loi à densité** : `.normale Y 0 1 P(1 ⩽ Y ⩽ 2)`. Sous l'axe, une poignée en 1 et une en
+  2 (un trait vertical et une pastille). Glisser celle de 1 jusqu'à 1,25 : l'aire suit, et sous le
+  dessin s'écrit « P(1,25 ⩽ Y ⩽ 2) ≈ 0,083 », comme si on avait tapé `P(1,25 ⩽ Y ⩽ 2)` (même arrondi,
+  même « ≈ 1 » loin du centre). La ligne tapée et sa réponse ne changent pas.
+- **« Revenir »** remet les poignées en 1 et 2 ; **« Écrire »** ajoute en bas de l'historique la
+  ligne `P(1,25 ⩽ Y ⩽ 2)` et sa réponse, comme tapée (valeur rangée comme une probabilité tapée) :
+  **question Q-G-2**.
+- **Pas** : un nombre rond, environ un millième de la largeur du dessin (N(0 ; 1) : 0,01, donc 1,96
+  s'atteint ; N(100 ; 15²) : 0,1), aimanté aux entiers quand on passe près. C'est le « centième » du
+  § a, ajusté à l'échelle de la loi (le centième ne va pas à N(500 ; 100²)). Le curseur de F garde
+  son pas (un centième de la largeur).
+- **Loi discrète** : B(10 ; 0,5), `P(2 ⩽ X ⩽ 5)`. Les poignées sautent d'un bâton à l'autre ; les
+  bâtons comptés en couleur, les autres en gris ; « P(2 ⩽ X ⩽ 6) = 837/1024 ≈ 0,817 », exact en fraction
+  quand la loi l'est, comme tapé.
+- **Signes gardés** : `P(2 < X ⩽ 5)` reste `P(a < X ⩽ b)` ; seuls les nombres changent. La poignée
+  est sur le nombre écrit (le bâton de 2, gris, pour `2 < X`).
+- **Une seule poignée** : `P(Y ⩽ 2)`, `P(Y > 2)`, `P(X = 3)` (loi discrète, sur le bâton) ; la
+  borne infinie ne se glisse pas.
+- **`P(|Y − 0| ⩽ 1,96)`** : deux poignées en miroir autour de la moyenne ; on en glisse une, l'autre
+  suit ; « P(|Y − 0| ⩽ 1,5) ≈ 0,866 ».
+- **Pas de poignée** : probabilité conditionnelle `P(Y > 1 | Y > 0)` (deux événements, une seule
+  aire ne dit pas lequel bouge) ; `P(Y = 1)` pour une loi à densité (aire nulle) ; un quantile
+  `P(Y ⩽ ?) = 0,95` (l'aire est la réponse) ; deux lois superposées (approximation, comme Q-F-2) ;
+  une loi sans dessin (B(100 ; 0,3), tableau).
+- **Limite** : une poignée ne passe pas l'autre, elle s'arrête dessus (`P(2 ⩽ Y ⩽ 2) = 0` pour une
+  loi à densité, `P(2 ⩽ X ⩽ 2) = P(X = 2)` pour une loi discrète) ; elle s'arrête au bord du dessin.
+  Une borne écrite hors du dessin (`P(Y ⩽ 8)`, dessin de −4 à 4) n'a pas de poignée.
+- **Avec F à côté** (bouton « Répartition ») : sur le dessin de la loi, prendre près d'une poignée
+  la déplace, ailleurs déplace le curseur, comme aujourd'hui. Les pointillés de F aux bornes suivent
+  les poignées. Le curseur déplacé cache l'aire et ses poignées (Q-F-3) ; « Revenir » les remet là
+  où on les avait laissées.
+- **Clavier et lecteur d'écran** : chaque poignée se prend au Tab ; flèches d'un pas, Page haut /
+  bas de dix pas, Début / Fin jusqu'au bord ou à l'autre poignée ; elle annonce « borne gauche
+  1,25, P(1,25 ⩽ Y ⩽ 2) ≈ 0,083 ».
+- **Téléphone** : la poignée se prend dans un carré d'au moins 44 pixels, même si son dessin est
+  plus petit.
+- **Où** (Q-L1-6, tranchée) : dans l'Atelier seulement. Fiche, cours, exercice, PDF : l'aire reste à
+  bornes fixes, sans poignées.
+- **Rechargement** : une ligne rechargée n'a plus de dessin (vrai pour tous les dessins), donc plus
+  de poignées.
+- **Erreur** : aucune ; pas de poignée, pas de geste.
+
+**Questions à David (L1g)**
+
+- **Q-G-1** : ce que change le glisser d'une poignée :
+  (a) le dessin seul : l'aire suit et la probabilité s'écrit sous le dessin ; la ligne tapée ne
+  change pas (recommandé : comme le curseur de F ; l'historique reste un journal écrit dans l'ordre,
+  « Annuler » et l'export ne bougent pas) ;
+  (b) la ligne elle-même : `.normale Y 0 1 P(1 ⩽ Y ⩽ 2)` devient `.normale Y 0 1 P(1,25 ⩽ Y ⩽ 2)`,
+  sa réponse aussi, comme le § a l'écrivait ; il faut un mécanisme neuf (une ligne d'historique
+  modifiée après coup, un glisser = une étape d'« Annuler »).
+- **Q-G-2** (si Q-G-1 (a)) : garder la valeur trouvée :
+  (a) un bouton « Écrire », qui ajoute `P(1,25 ⩽ Y ⩽ 2)` et sa réponse en bas de l'historique
+  (recommandé : la valeur reste et peut servir dans un calcul) ;
+  (b) pas de bouton : on retape la probabilité.
+
 ## Ce qui n'est pas dans le lot 1
 
 Tests, intervalles de confiance (lot 2) ; graphiques de données, nuage aux points qu'on déplace
