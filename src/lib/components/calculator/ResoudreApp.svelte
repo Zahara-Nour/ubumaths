@@ -10,6 +10,11 @@
 	refus sont les siens. Les résolutions s'empilent comme les calculs
 	(Q-K9-6 (a)) ; en toucher une la remet dans la saisie, bornes comprises.
 
+	K9b (phase 0 validée le 2026-12-06) : le bouton « + une équation » ouvre
+	une deuxième équation (Q-K9b-2 (a)) ; deux équations font un système 2 × 2,
+	sans intervalle (les cases « de » et « à » disparaissent) ; « − » revient à
+	une seule. La ligne envoyée : `résoudre … et …`.
+
 	Une case touchée s'écrit dans la saisie (son `NaturalField` et son clavier),
 	comme dans Probabilités ; l'équation en cours attend, puis revient.
 -->
@@ -19,6 +24,8 @@
 	import { on } from 'svelte/events';
 	import ClipboardPaste from '@lucide/svelte/icons/clipboard-paste';
 	import KeyboardIcon from '@lucide/svelte/icons/keyboard';
+	import Minus from '@lucide/svelte/icons/minus';
+	import Plus from '@lucide/svelte/icons/plus';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
@@ -44,7 +51,7 @@
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
 	// Types
-	type Editing = 'equation' | 'from' | 'to';
+	type Editing = 'equation' | 'second' | 'from' | 'to';
 
 	interface Props {
 		engine: CalculsEngine;
@@ -78,6 +85,7 @@
 	const TOUCH_QUERY = '(pointer: coarse)';
 	const LABELS: Readonly<Record<Editing, string>> = {
 		equation: 'Équation ou inéquation',
+		second: 'Deuxième équation',
 		from: 'De',
 		to: 'À'
 	};
@@ -90,8 +98,12 @@
 	// Variables
 	let editing = $state<Editing>('equation');
 	let latex = $state('');
-	/** L'équation en cours, le temps qu'une borne s'écrive */
+	/** L'équation en cours, le temps qu'une borne (ou la deuxième équation) s'écrive */
 	let draft = $state('');
+	/** Un système : deux équations (K9b) */
+	let system = $state(false);
+	/** La deuxième équation, le temps que la première s'écrive */
+	let secondDraft = $state('');
 	let notice = $state<string | null>(null);
 	let field = $state<NaturalField>();
 	let historyElement = $state<HTMLOListElement>();
@@ -103,6 +115,9 @@
 	const words = $derived(engine.presetWords[preset]);
 	const commands = $derived(acceptedCommands(preset, apps));
 	const hasInterval = $derived(settings.from !== '' || settings.to !== '');
+	const fieldLabel = $derived(
+		editing === 'equation' && system ? 'Première équation' : LABELS[editing]
+	);
 	const keyboardMode = $derived<'full' | 'block' | null>(
 		touch ? (keyboardHidden ? null : 'full') : padOpen ? 'full' : 'block'
 	);
@@ -110,13 +125,46 @@
 	// Fonctions
 	function handleSubmit(typed: string): boolean {
 		notice = null;
-		if (editing !== 'equation') return submitBound(editing, typed.trim());
+		if (editing === 'from' || editing === 'to') return submitBound(editing, typed.trim());
+		if (system) return submitSystem(typed);
 		const line = solveLineOf({ equation: typed, from: settings.from, to: settings.to });
 		if (!line.ok) {
 			notice = line.message;
 			return false;
 		}
-		const outcome = runCalculsLine(line.latex, {
+		return solveLine(line.latex);
+	}
+
+	/**
+	 * Un système (K9b) : la première équation validée appelle la deuxième si elle
+	 * est vide ; sinon les deux partent ensemble, et la saisie se vide.
+	 */
+	function submitSystem(typed: string): boolean {
+		const first = editing === 'equation' ? typed : draft;
+		const second = editing === 'second' ? typed : secondDraft;
+		if (editing === 'equation' && first.trim() !== '' && second.trim() === '') {
+			draft = typed;
+			editing = 'second';
+			latex = '';
+			return false;
+		}
+		const line = solveLineOf({ equation: first, second, from: '', to: '' });
+		if (!line.ok) {
+			notice = line.message;
+			return false;
+		}
+		if (!solveLine(line.latex)) return false;
+		draft = '';
+		secondDraft = '';
+		if (editing === 'equation') return true;
+		editing = 'equation';
+		latex = '';
+		return false;
+	}
+
+	/** La ligne au registre, gardée dans l'historique ; `true` : la saisie se vide. */
+	function solveLine(source: string): boolean {
+		const outcome = runCalculsLine(source, {
 			engine,
 			preset,
 			memory,
@@ -128,8 +176,8 @@
 		if (outcome.kind === 'confirm' || outcome.kind === 'stored') return false;
 		const shown: CalculsLine =
 			outcome.kind === 'answer'
-				? { input: line.latex, outcome: withoutAns(outcome) }
-				: { input: line.latex, outcome };
+				? { input: source, outcome: withoutAns(outcome) }
+				: { input: source, outcome };
 		if (isRepeatedRefusal(settings.lines, shown)) return false;
 		onsettings(withSolveLine(settings, shown));
 		// Après un refus, l'équation reste dans la saisie, à corriger
@@ -171,6 +219,40 @@
 		latex = draft;
 	}
 
+	/** « + une équation » : la deuxième équation s'écrit, la première attend. */
+	function addEquation() {
+		notice = null;
+		system = true;
+		draft = latex;
+		editing = 'second';
+		latex = secondDraft;
+	}
+
+	/** « − » : une seule équation, la première revient. */
+	function removeEquation() {
+		notice = null;
+		system = false;
+		secondDraft = '';
+		if (editing !== 'equation') {
+			editing = 'equation';
+			latex = draft;
+		}
+	}
+
+	/** Passer d'une équation du système à l'autre. */
+	function switchEquation() {
+		notice = null;
+		if (editing === 'equation') {
+			draft = latex;
+			editing = 'second';
+			latex = secondDraft;
+		} else {
+			secondDraft = latex;
+			editing = 'equation';
+			latex = draft;
+		}
+	}
+
 	function clearInterval() {
 		onsettings({ ...settings, from: '', to: '' });
 		if (editing !== 'equation') backToEquation();
@@ -188,6 +270,8 @@
 		notice = null;
 		editing = 'equation';
 		latex = request.equation;
+		system = (request.second ?? '') !== '';
+		secondDraft = request.second ?? '';
 		document.querySelector<HTMLElement>('.calculatrice-resoudre math-field')?.focus();
 	}
 
@@ -265,7 +349,15 @@
 					>
 						<span class="sr-only">Reprendre : </span>
 						<span class="block text-lg">
-							{@render math(request?.equation ?? line.input)}
+							{#if request?.second !== undefined}
+								<!-- Un système : ses deux équations l'une sous l'autre -->
+								<span class="inline-flex flex-col border-l-2 border-foreground/60 pl-2">
+									<span>{@render math(request.equation)}</span>
+									<span>{@render math(request.second)}</span>
+								</span>
+							{:else}
+								{@render math(request?.equation ?? line.input)}
+							{/if}
 							{#if request !== null && request.from !== ''}
 								<span class="text-sm text-muted-foreground">
 									sur {@render math(`[${request.from} ; ${request.to}]`)}</span
@@ -361,35 +453,83 @@
 			{/if}
 		</div>
 
-		<!-- L'intervalle, facultatif, bornes comprises (Q-K9-3 (a)) -->
-		<div class="flex flex-wrap items-center gap-1.5 text-sm" role="group" aria-label="Intervalle">
-			<span class="text-muted-foreground">Intervalle</span>
-			<span aria-hidden="true">[</span>
-			{@render boundButton('from')}
-			<span aria-hidden="true">;</span>
-			{@render boundButton('to')}
-			<span aria-hidden="true">]</span>
-			{#if hasInterval}
+		<!-- L'intervalle, facultatif, bornes comprises (Q-K9-3 (a)) ; pas pour un système (K9b) -->
+		{#if system}
+			<!-- L'autre équation du système, à toucher pour la modifier -->
+			<div class="flex flex-wrap items-center gap-1.5 text-sm">
+				<span class="text-muted-foreground"
+					>{editing === 'second' ? 'Première équation' : 'Deuxième équation'}</span
+				>
+				<Button
+					variant="outline"
+					size="sm"
+					class="h-8 min-w-12 text-xs"
+					aria-label="{editing === 'second' ? 'Première équation' : 'Deuxième équation'} : {spoken(
+						editing === 'second' ? draft : secondDraft
+					)}, modifier"
+					onpointerdown={(event: PointerEvent) => event.preventDefault()}
+					onclick={switchEquation}
+				>
+					{#if (editing === 'second' ? draft : secondDraft) === ''}
+						<span class="text-muted-foreground">vide</span>
+					{:else}
+						{@render math(editing === 'second' ? draft : secondDraft)}
+					{/if}
+				</Button>
 				<Button
 					variant="ghost"
 					size="sm"
-					class="h-7 text-xs"
+					class="h-7 gap-1 text-xs"
+					aria-label="Retirer la deuxième équation"
 					onpointerdown={(event: PointerEvent) => event.preventDefault()}
-					onclick={clearInterval}>Vider l’intervalle</Button
+					onclick={removeEquation}
 				>
-			{:else}
-				<span class="text-xs text-muted-foreground">(vide : sur ℝ)</span>
-			{/if}
-		</div>
+					<Minus class="size-3.5" aria-hidden="true" />
+					une équation
+				</Button>
+			</div>
+		{:else}
+			<div class="flex flex-wrap items-center gap-1.5 text-sm" role="group" aria-label="Intervalle">
+				<span class="text-muted-foreground">Intervalle</span>
+				<span aria-hidden="true">[</span>
+				{@render boundButton('from')}
+				<span aria-hidden="true">;</span>
+				{@render boundButton('to')}
+				<span aria-hidden="true">]</span>
+				{#if hasInterval}
+					<Button
+						variant="ghost"
+						size="sm"
+						class="h-7 text-xs"
+						onpointerdown={(event: PointerEvent) => event.preventDefault()}
+						onclick={clearInterval}>Vider l’intervalle</Button
+					>
+				{:else}
+					<span class="text-xs text-muted-foreground">(vide : sur ℝ)</span>
+				{/if}
+			</div>
+		{/if}
 
 		<div class="flex items-center justify-between gap-2">
 			<span class="text-sm font-semibold"
-				>{LABELS[editing]}{editing === 'equation' ? '' : ' ='}</span
+				>{fieldLabel}{editing === 'from' || editing === 'to' ? ' =' : ''}</span
 			>
-			{#if editing !== 'equation'}
+			{#if editing === 'from' || editing === 'to'}
 				<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={backToEquation}
 					>Annuler</Button
 				>
+			{:else if !system}
+				<Button
+					variant="ghost"
+					size="sm"
+					class="h-7 gap-1 text-xs"
+					aria-label="Ajouter une deuxième équation (système)"
+					onpointerdown={(event: PointerEvent) => event.preventDefault()}
+					onclick={addEquation}
+				>
+					<Plus class="size-3.5" aria-hidden="true" />
+					une équation
+				</Button>
 			{/if}
 		</div>
 		{#if notice !== null}
@@ -407,7 +547,7 @@
 							: []}
 					bind:latex
 					onsubmit={handleSubmit}
-					label={LABELS[editing]}
+					label={fieldLabel}
 					focusOnMount
 					mathliveKeyboard={false}
 					extraShortcuts={CALCULATOR_SHORTCUTS}

@@ -4,7 +4,7 @@
  * Résoudre lui envoie (l'équation, l'intervalle facultatif).
  *
  * La réponse vient du registre (D1) ; la calculatrice refuse avant ce qu'elle
- * n'a pas (systèmes, paramètres, degrés), lit « sur » comme « dans », cherche
+ * n'a pas (paramètres, degrés ; les systèmes : resoudre-systemes.test.ts), lit « sur » comme « dans », cherche
  * entre −10 et 10 quand il n'y a pas de solution exacte (Q-K9-2), et écrit
  * l'approchée des solutions sous l'exacte (Q-K9-4, décision 14).
  */
@@ -130,9 +130,9 @@ describe('refus (K9-E1 à E4, K9-L3)', () => {
 		expect(refusal(calculator()(solve('1<x<3')))).toBe('Un seul signe = ou < par ligne.');
 	});
 
-	it('deux inconnues : pas encore les systèmes', () => {
+	it('deux inconnues sans deuxième équation (K9b-E5)', () => {
 		expect(refusal(calculator()(solve('x+y=1')))).toBe(
-			'Deux inconnues : les systèmes ne sont pas encore dans cette calculatrice.'
+			'Deux inconnues : ajoute une deuxième équation (… et x − y = 1).'
 		);
 	});
 

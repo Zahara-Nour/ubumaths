@@ -2,7 +2,8 @@
  * K9a du chantier calculatrice : l'écran de Résoudre — une équation, ↵, la
  * réponse du registre et son approchée ; les bornes « de » / « à » ; « reprendre »
  * remet l'équation et ses bornes ; la copie dans une question. Et la question de
- * la décision 32 dans Calculs, qui gagne « Résoudre » (K9-N4).
+ * la décision 32 dans Calculs, qui gagne « Résoudre » (K9-N4). K9b : le bouton
+ * « + une équation » (Q-K9b-2), un système de deux équations.
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -85,9 +86,7 @@ describe('Résoudre', () => {
 	it('un refus : la phrase, l’équation reste dans la saisie', async () => {
 		const { container } = await mount();
 		await submit(container, 'x+y=1');
-		await vi.waitFor(() =>
-			expect(container.textContent).toContain('les systèmes ne sont pas encore')
-		);
+		await vi.waitFor(() => expect(container.textContent).toContain('ajoute une deuxième équation'));
 		const field = container.querySelector('math-field') as MathfieldElement;
 		expect(field.value.replace(/\s/g, '')).toBe('x+y=1');
 	});
@@ -144,6 +143,57 @@ describe('Résoudre', () => {
 		const { container } = await mount({ lines: [line] }, oncopy);
 		await userEvent.click(button(container, /^Copier la valeur exacte/));
 		expect(oncopy).toHaveBeenCalledWith('S = \\left\\{ \\dfrac{1}{2} \\right\\}');
+	});
+});
+
+describe('Résoudre : un système (K9b, Q-K9b-2)', () => {
+	it('« + une équation » : la deuxième s’écrit, les deux partent ensemble', async () => {
+		const { container, current } = await mount();
+		await write(container, '2x+y=5');
+		await userEvent.click(button(container, /^Ajouter une deuxième équation/));
+		await vi.waitFor(() => expect(container.textContent).toContain('Deuxième équation'));
+		// L'intervalle disparaît
+		expect(container.querySelector('[aria-label="Intervalle"]')).toBeNull();
+		await submit(container, 'x-y=1');
+		await vi.waitFor(() => expect(current().lines).toHaveLength(1));
+		expect(current().lines[0].input).toBe('\\text{résoudre }2x+y=5\\text{ et }x-y=1');
+		expect(current().lines[0].outcome.kind).toBe('answer');
+	});
+
+	it('↵ sur la première équation, la deuxième vide : la deuxième s’ouvre', async () => {
+		const { container, current } = await mount();
+		await write(container, 'x=1');
+		await userEvent.click(button(container, /^Ajouter une deuxième équation/));
+		// Revenir à la première, puis ↵
+		await userEvent.click(button(container, /^Première équation/));
+		await submit(container, 'x+y=3');
+		// La première attend sur son bouton, la saisie prend la deuxième
+		await vi.waitFor(() => expect(button(container, /^Première équation : /)).toBeTruthy());
+		expect(current().lines).toHaveLength(0);
+	});
+
+	it('« − une équation » : retour à une seule équation, l’intervalle revient', async () => {
+		const { container } = await mount();
+		await write(container, 'x^2=4');
+		await userEvent.click(button(container, /^Ajouter une deuxième équation/));
+		await userEvent.click(button(container, /^Retirer la deuxième équation/));
+		await vi.waitFor(() =>
+			expect(container.querySelector('[aria-label="Intervalle"]')).not.toBeNull()
+		);
+		const field = await fieldOf(container);
+		await vi.waitFor(() => expect(field.value.replace(/\s/g, '')).toBe('x^2=4'));
+	});
+
+	it('reprendre un système : les deux équations reviennent', async () => {
+		const line: CalculsLine = {
+			input: '\\text{résoudre }2x+y=5\\text{ et }x-y=1',
+			outcome: { kind: 'answer', exact: 'S = \\left\\{ \\left(2\\,;\\,1\\right) \\right\\}' }
+		};
+		const { container } = await mount({ lines: [line] });
+		await userEvent.click(button(container, /^Reprendre/));
+		await vi.waitFor(() => expect(container.textContent).toContain('Deuxième équation'));
+		const field = container.querySelector('math-field') as MathfieldElement;
+		expect(field.value.replace(/\s/g, '')).toBe('2x+y=5');
 	});
 });
 

@@ -411,7 +411,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		});
 		if (!prepared.ok) return refusal(prepared.message);
 		text = prepared.text;
-		solveInterval = prepared.interval;
+		solveInterval = prepared.interval || prepared.system;
 	}
 	if (
 		command !== undefined &&

@@ -5,19 +5,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3717 (K9a)._
+_Mis à jour le 2026-12-06, K9b en cours (phase 0 validée, écriture)._
 
-- **État** : K9a mergée (#3717) : application Résoudre (équations et inéquations, lycée),
-  `résoudre` dans Calculs, « Résoudre » dans la question de la décision 32 ; au registre,
-  `ln(x) > 2` → `S = ]e² ; +∞[`, V197 clos, solutions rangées avec `dans`. § « K9a — écriture »,
-  « K9a — revue ».
-- **Prochaine action** : à choisir par David : K9b (systèmes 2 × 2, solveur neuf au registre,
-  phase 0 d'abord) ou K10 Suites.
-- **En attente de David** : le choix de la suite ; savoir que l'Atelier répond aussi `e^x > 5` →
-  `S = ]ln 5 ; +∞[` (avant : `x > ln 5 ≈ 1,61`), le seuil `n > … ≈` restant pour les suites.
-- **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, V223, L149, L150,
-  L151 au registre.
-- **Worktree / branche** : aucun (K9a retirée).
+- **État** : K9b (systèmes 2 × 2) en écriture, branche `feat/calculatrice-k9b`, rien poussé.
+  Calculatrice faite et commitée (`resoudre.ts` : `equationsOf`, refus ; `ResoudreApp.svelte` :
+  « + une équation » ; tests `resoudre-systemes.test.ts`, `resoudre.svelte.test.ts` ; doc
+  `calculatrice.md`). 6 tests rouges attendent le solveur du registre.
+- **Prochaine action** : le solveur du registre (agent `mathast-expert` lancé avant le /clear,
+  NON commité : regarder `git status` du worktree — `web-repl-solve-systemes.test.ts`,
+  `solve.command.ts`, `mathast/README.md`, `atelier-syntaxe.md`) ; s'il manque ou est incomplet,
+  le relancer d'après § « K9b — phase 0 ». Puis : `solutionsApprox` pour un couple
+  (`\left\{ \left(2{,}2 \,;\, -0{,}6\right) \right\}`), tests verts, check:incremental,
+  revue Opus, vu à l'écran, PR.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun solveur de systèmes avant K9b. Écarts V218, V223, L149–L151.
+- **Worktree / branche** : `ubumaths-wt-calculatrice-k9b` · `feat/calculatrice-k9b`.
 
 ---
 
@@ -2313,3 +2315,8 @@ aussi `.résoudre 2x + y = 5 et x − y = 1`, même réponse, sans étapes.
 - **Découpage** : une PR, comme K9a — registre (agent `mathast-expert`, Opus, tests rouges
   d'abord), puis calculatrice. **Revue** `code-reviewer` Opus. Vu à l'écran : sonde Playwright
   Chromium, téléphone et ordinateur.
+
+**Validé par David (2026-12-06, « je valide tes recos »)** : Q-K9b-1 (a) « et » et `;`,
+Q-K9b-2 (a) bouton « + une équation », Q-K9b-3 (a) `S = {(x ; 1 − x), x ∈ ℝ}`, Q-K9b-4 (a) refus
+hors premier degré. Comportements K9b validés. Worktree `calculatrice-k9b`, branche
+`feat/calculatrice-k9b`.
