@@ -13,8 +13,8 @@ _Mis à jour le 2026-12-06, après #3726 (K10a)._
   premier n par les termes un par un, `seuil u(n) < 0,01`, au-delà de n = 1000 « Pas atteint » ;
   Q-K10-6 (a) : `somme u de 0 à 10`, exacte, 1000 termes au plus), puis leurs cases sous le
   tableau de Suites. Phase 0 validée ; revue Opus (mathAST). Nouveau worktree.
-- **En attente de David** : faut-il « Remplacer u ? » quand `u(0) = 5` est tapé seul ? (laissé
-  sans question, comme `a = 7`).
+- **En attente de David** : rien. (`u(0) = 5` tapé seul : pas de « Remplacer u ? », tranché le
+  2026-12-06, « je te suis ».)
 - **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
   une récurrente ; test de composant K7-N3 parfois rouge (instable).
 - **Worktree / branche** : aucun (celui de K10a retiré).
@@ -2481,3 +2481,7 @@ Q-K10-3 et Q-K10-4 (b)).
   recadre à chaque tableau neuf (voulu) ; « Remplacer u ? » avant le refus d'un nom inconnu dans
   la relation (parcours, pas de donnée fausse).
 - Test de composant K7-N3 (Calculs) rouge une fois sur deux passages, sans lien avec K10a.
+
+**Tranché (David, 2026-12-06, « je te suis »)** : `u(0) = 5` tapé seul change le premier terme sans
+« Remplacer u ? » (geste voulu, comme `a = 7` ; la décision 32 vise une ligne qui écraserait par
+accident ; « Premier terme changé. » et la bande « Mémoire » le disent).
