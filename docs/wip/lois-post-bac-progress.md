@@ -183,6 +183,18 @@ Worktree `ubumaths-wt-lois-post-bac-l1d`, branche `feat/lois-post-bac-l1d`.
   « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) » ; aucun dessin → « trop de
   valeurs à dessiner (63) : seules les probabilités sont données » ; écran et PDF, ~2 tests.
 
+## À la clôture
+
+- Prévenir David qu'il est temps de refaire les mesures de
+  [etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md) (§ 6 : quantiles, queues, n > 1000, loi
+  d'une somme, aire à bornes glissantes, simulation du TCL, tests sur 10 000 valeurs), machine au
+  repos (décision de David, 2026-12-06, § 10 du rapport).
+
+À savoir (même rapport, § 3.3 et § 4.3, aucun chantier ouvert) : `simulateLawSamples` d'une loi
+normale 1 000 × 1 000 = 126 ms, dont 69 % dans `normalQuantile` ; si le lot 3 anime cette simulation
+en continu, accélérer d'abord le quantile (l'inversion reste). Lentes aussi aux bornes :
+`binomialDistribution` n = 1000 avec p à 15 chiffres (BigInt), `bivariateFit` exact sur 10 000 points.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
