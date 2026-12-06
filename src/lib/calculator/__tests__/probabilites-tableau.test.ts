@@ -19,13 +19,13 @@ const engine = createCalculsEngine();
 
 // Fonctions
 
-function run(rows: readonly (readonly [string, string])[]): TableLawOutcome {
+function run(rows: readonly (readonly [string, string])[], question = ''): TableLawOutcome {
 	const statRows: StatRow[] = rows.map(([value, count]) => ({ value, count }));
-	return runTableLaw(statRows, { engine, memory: createNameMemory(), angleUnit: 'rad' });
+	return runTableLaw(statRows, { engine, memory: createNameMemory(), angleUnit: 'rad' }, question);
 }
 
-function law(rows: readonly (readonly [string, string])[]) {
-	const outcome = run(rows);
+function law(rows: readonly (readonly [string, string])[], question = '') {
+	const outcome = run(rows, question);
 	if (outcome.kind !== 'law') throw new Error(`pas une loi : ${JSON.stringify(outcome)}`);
 	return outcome;
 }
@@ -57,7 +57,9 @@ describe('la loi d’un tableau — nominal', () => {
 			'V(X) = 98/9 ≈ 10,88889',
 			'σ(X) ≈ 3,299832'
 		]);
+		// K12c : la fraction courte se copie aussi (dénominateur de 6 chiffres au plus)
 		expect(outcome.moments[0].choices).toEqual([
+			{ kind: 'exact', label: 'Valeur exacte', latex: '\\frac{8}{3}' },
 			{ kind: 'approx', label: 'Valeur approchée', latex: '2{,}666667' }
 		]);
 		expect(outcome.moments[2].choices[0].kind).toBe('approx');
@@ -129,5 +131,78 @@ describe('la loi d’un tableau — revue', () => {
 				['2', '75\\%']
 			]).moments[0].text
 		).toBe('E(X) = 7/4 = 1,75');
+	});
+});
+
+const FOUR = [
+	['0', '0{,}1'],
+	['1', '0{,}4'],
+	['2', '0{,}3'],
+	['3', '0{,}2']
+] as const;
+
+describe('la loi d’un tableau — la question (K12c)', () => {
+	it('sans question : aucune réponse', () => {
+		expect(law(FOUR).answer).toBeNull();
+	});
+
+	it.each([
+		['P\\left(X\\ge2\\right)', 'P(X ⩾ 2) = 1/2 = 0,5'],
+		['P(X=1)', 'P(X = 1) = 2/5 = 0,4'],
+		['P(X\\le1)', 'P(X ⩽ 1) = 1/2 = 0,5'],
+		['P(1\\le X\\le2)', 'P(1 ⩽ X ⩽ 2) = 7/10 = 0,7'],
+		['P(X=5)', 'P(X = 5) = 0']
+	])('la question %s → %s', (question, text) => {
+		expect(law(FOUR, question).answer?.text).toBe(text);
+	});
+
+	it('la réponse se copie : une décimale exacte, un seul bouton', () => {
+		expect(law(FOUR, 'P(X\\ge2)').answer?.choices).toEqual([
+			{ kind: 'exact', label: 'Valeur exacte', latex: '0{,}5' }
+		]);
+	});
+
+	it('une fraction courte : exacte et approchée', () => {
+		const outcome = law(
+			[
+				['-1', '\\frac{1}{3}'],
+				['1', '\\frac{2}{3}']
+			],
+			'P(X>0)'
+		);
+		expect(outcome.answer?.text).toBe('P(X > 0) = 2/3 ≈ 0,6666667');
+		expect(outcome.answer?.choices).toEqual([
+			{ kind: 'exact', label: 'Valeur exacte', latex: '\\frac{2}{3}' },
+			{ kind: 'approx', label: 'Valeur approchée', latex: '0{,}6666667' }
+		]);
+	});
+
+	it('une question mal écrite : la case Question marquée', () => {
+		expect(run(FOUR, 'X\\ge2')).toEqual({
+			kind: 'refusal',
+			field: 'question',
+			message: 'Écris une probabilité, comme P(X ⩽ 4).'
+		});
+	});
+
+	it('une probabilité conditionnelle : la case Question marquée, les formes dites', () => {
+		expect(run(FOUR, 'P(X>1\\mid X>0)')).toEqual({
+			kind: 'refusal',
+			field: 'question',
+			message:
+				'pour une loi donnée par un tableau, écrire P(X = a), P(X ⩽ a), P(X ⩾ a) ou P(a ⩽ X ⩽ b)'
+		});
+	});
+
+	it('une loi fausse avec une question : le refus porte sur la loi', () => {
+		expect(
+			run(
+				[
+					['1', '0{,}2'],
+					['2', '0{,}5']
+				],
+				'P(X=1)'
+			)
+		).toEqual({ kind: 'refusal', message: 'La somme des probabilités fait 7/10, pas 1.' });
 	});
 });

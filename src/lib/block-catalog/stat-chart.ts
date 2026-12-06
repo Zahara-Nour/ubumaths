@@ -293,7 +293,8 @@ export const statChartEntry: BlockCatalogEntry = {
 					key: 'probabilités',
 					values: 'P(X = 3) ; P(X ⩽ 4) ; P(2 ⩽ X ⩽ 5)',
 					defaultValue: 'aucune',
-					description: 'Loi binomiale : probabilités calculées sous le tableau.'
+					description:
+						'Probabilités calculées sous le tableau : lois nommées, et loi donnée par X = / P = (somme exacte).'
 				},
 				{
 					key: 'diagramme, arrondi',

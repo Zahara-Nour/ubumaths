@@ -51,6 +51,7 @@ import { carreauGrid, usesCarreaux } from './stat-chart-carreaux';
 import { SCALE_TICKS } from './barres-placer';
 import { crossTable } from '#lib/statistics/cross-table.ts';
 import {
+	exactWithDecimal,
 	formatApproxValue,
 	formatFraction,
 	formatLawApproxValue,
@@ -2817,6 +2818,36 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	};
 }
 
+/**
+ * `probabilités:` d'une loi donnée par un tableau (K12c du chantier calculatrice) :
+ * la somme EXACTE des probabilités des valeurs voulues, écrite comme E(X)
+ * (`P(X ⩾ 2) = 1/2 = 0,5`) ; une valeur hors du tableau compte pour 0. Le parseur
+ * a refusé `probabilités:` avec une probabilité « ? ».
+ */
+function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
+	const values = law.values.map((v) => Fraction.parse(v) ?? Fraction.ZERO);
+	const probabilities = law.probabilities.map((p) => Fraction.parse(p ?? '') ?? Fraction.ZERO);
+	const lines: string[] = [];
+	const lineValues: IndicatorValue[] = [];
+	for (const query of law.tableQueries ?? []) {
+		const low = query.low === null ? null : Fraction.parse(query.low);
+		const high = query.high === null ? null : Fraction.parse(query.high);
+		let sum = Fraction.ZERO;
+		values.forEach((x, i) => {
+			const aboveLow = low === null || (query.lowStrict ? x.greaterThan(low) : !low.greaterThan(x));
+			const belowHigh =
+				high === null || (query.highStrict ? high.greaterThan(x) : !x.greaterThan(high));
+			if (aboveLow && belowHigh) sum = sum.add(probabilities[i]);
+		});
+		const display = query.display
+			.replace(/-/g, '−')
+			.replace(locale === 'en' ? /,/g : /\./g, locale === 'en' ? '.' : ',');
+		lines.push(`${display} ${exactWithDecimal(sum, locale)}`);
+		lineValues.push(exactValue(sum));
+	}
+	return { lines, values: lineValues };
+}
+
 function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const law = spec.law;
 	if (law === null) throw new Error('Loi sans données');
@@ -2839,6 +2870,11 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 		indicators = formatLawIndicators(law.variable, outcome.value, locale, law.indicators);
 		// Les mêmes valeurs, sans arrondi (`.loi` de la calculatrice, K12b)
 		indicatorValues = momentValues(law, outcome.value);
+	}
+	if ((law.tableQueries ?? []).length > 0) {
+		const queries = tableQueryLines(law, locale);
+		indicators = [...indicators, ...queries.lines];
+		indicatorValues = [...(indicatorValues ?? []), ...queries.values];
 	}
 
 	const title = locale === 'en' ? `Distribution of ${law.variable}` : `Loi de ${law.variable}`;

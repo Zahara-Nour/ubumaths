@@ -55,12 +55,16 @@ describe('la loi d’un tableau dans Calculs (K12b)', () => {
 		);
 	});
 
-	it('P(X ⩽ 2) : la loi d’un tableau ne le calcule pas, et le dit', () => {
+	it('P(X ⩽ 2) tapé ensuite : la somme exacte (K12c)', () => {
 		const line = calculator();
 		line('loi X 1;2;3:0{,}2;0{,}5;0{,}3');
-		expect(shown(line('P(X\\le2)'))).toBe(
-			'La loi de X est donnée par un tableau : additionne les probabilités des valeurs voulues'
-		);
+		expect(shown(line('P(X\\le2)'))).toBe('P(X ⩽ 2) = 7/10 = 0,7');
+	});
+
+	it('P(X > 0) d’une loi en tiers : la valeur à 7 chiffres (K12c)', () => {
+		const line = calculator();
+		line('loi X -1;1:\\frac{1}{3};\\frac{2}{3}');
+		expect(shown(line('P(X>0)'))).toBe('P(X > 0) = 2/3 ≈ 0,6666667');
 	});
 
 	it('sans Probabilités, la commande est refusée', () => {

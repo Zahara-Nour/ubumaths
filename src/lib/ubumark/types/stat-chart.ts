@@ -101,6 +101,19 @@ export interface QueryInterval {
 }
 
 /**
+ * Une probabilité d'une loi donnée par un tableau (K12c du chantier calculatrice) :
+ * les valeurs x telles que `low` ⩽ x ⩽ `high` (`<` si strict) ; une borne `null`
+ * n'en est pas une. Bornes en nombres écrits (`1,5`, `-1`), comparées en fractions.
+ */
+export interface TableQuery {
+	display: string;
+	low: string | null;
+	lowStrict: boolean;
+	high: string | null;
+	highStrict: boolean;
+}
+
+/**
  * Loi d'une variable aléatoire finie (lot 6, Q41) : valeurs et probabilités
  * TELLES QU'ÉCRITES par l'auteur (`1/6` reste `1/6`).
  */
@@ -113,6 +126,11 @@ export interface LawData {
 	/** Indices des valeurs dont la probabilité est à compléter (`masquer:`) */
 	masked: number[];
 	indicators: LawIndicator[];
+	/**
+	 * Loi donnée par un tableau, `probabilités:` (K12c du chantier calculatrice) :
+	 * calculées après E, V, σ ; absent ou vide : aucune
+	 */
+	tableQueries?: TableQuery[];
 	/**
 	 * Loi binomiale (`X ~ B(n ; p)`, manche 11) : les valeurs sont 0 à n, les
 	 * probabilités calculées (exactes, affichées arrondies) ; sinon null.

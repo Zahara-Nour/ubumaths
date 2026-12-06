@@ -11,6 +11,8 @@
 	« Tableau » (K12b) : la grille Valeur | Probabilité (`CalculatorGrid`, celle
 	de Statistiques) ; ↵ pose la ligne `.distribution …` au registre (`runTableLaw`)
 	et montre E, V, σ, exactes quand elles le sont, copiables dans une question.
+	La case « Question » sous la réponse (K12c) : P(X ⩾ 2), calculée avec la loi ;
+	la toucher remplace la grille par la saisie et ses modèles.
 
 	Une case touchée s'écrit dans la saisie de la calculatrice (son `NaturalField`
 	et son clavier) ; ↵ la valide. Rien n'est calculé ici : `runLaw` pose la
@@ -121,6 +123,8 @@
 	const tableRows = $derived(settings.rows ?? emptyRows());
 	const tableLaw = $derived(tableOutcome?.kind === 'law' ? tableOutcome : null);
 	const tableRefusal = $derived(tableOutcome?.kind === 'refusal' ? tableOutcome : null);
+	/** Le refus qui porte sur la case Question, pas sur la grille */
+	const tableQuestionRefused = $derived(tableRefusal?.field === 'question');
 	const tableMarked = $derived<GridPosition | null>(
 		tableRefusal?.row !== undefined && tableRefusal.column !== undefined
 			? { row: tableRefusal.row, column: tableRefusal.column }
@@ -135,8 +139,10 @@
 	// Fonctions
 	function chooseLaw(kind: LawKind) {
 		if (kind === settings.law) return;
-		// La case n n'est plus là en géométrique (revue de K12a), ni aucune case en tableau
-		if (editing !== null && (kind === 'tableau' || editing === 'n')) cancelEditing();
+		// La case n n'est plus là en géométrique (revue de K12a) ; en tableau, la Question seule
+		if (editing !== null && ((kind === 'tableau' && editing !== 'question') || editing === 'n')) {
+			cancelEditing();
+		}
 		onsettings({ ...settings, law: kind });
 	}
 
@@ -156,6 +162,12 @@
 	function clearField(key: ProbabilitesField) {
 		onsettings({ ...settings, [key]: '' });
 		cancelEditing();
+		if (key === 'question') refreshTable('');
+	}
+
+	/** La loi de la grille déjà calculée suit la nouvelle question (K12c). */
+	function refreshTable(question: string) {
+		if (table && tableOutcome !== null) computeTable(question);
 	}
 
 	function handleSubmit(typed: string): boolean {
@@ -165,6 +177,7 @@
 			return false;
 		}
 		onsettings({ ...settings, [editing]: typed.trim() });
+		if (editing === 'question') refreshTable(typed.trim());
 		// La case suivante encore vide (n puis p), sinon la saisie se ferme
 		const next = fields.find(
 			(key) => key !== editing && (key === 'n' || key === 'p') && settings[key] === ''
@@ -183,8 +196,8 @@
 	}
 
 	/** ↵ dans la grille : la loi, ou la case qui ne va pas, marquée et choisie. */
-	function computeTable() {
-		const next = runTableLaw(tableRows, { engine, memory, angleUnit });
+	function computeTable(question = settings.question) {
+		const next = runTableLaw(tableRows, { engine, memory, angleUnit }, question);
 		tableOutcome = next;
 		if (next.kind === 'refusal' && next.row !== undefined && next.column !== undefined) {
 			tableAt = { row: next.row, column: next.column };
@@ -241,6 +254,70 @@
 	</li>
 {/snippet}
 
+{#snippet fieldButton(key: ProbabilitesField, marked: boolean)}
+	<Button
+		variant={editing === key ? 'secondary' : 'outline'}
+		size="sm"
+		class="h-8 gap-1.5 text-xs {marked ? 'border-destructive' : ''}"
+		aria-label="{FIELD_LABELS[key]} : {spoken(key)}, modifier"
+		aria-invalid={marked}
+		onclick={() => startEditing(key)}
+	>
+		<span class="text-muted-foreground">{FIELD_LABELS[key]}</span>
+		{#if settings[key] !== ''}{@render math(settings[key])}{/if}
+	</Button>
+{/snippet}
+
+<!-- La saisie : la case choisie -->
+{#snippet saisie(key: ProbabilitesField)}
+	<div class="calculatrice-saisie shrink-0 space-y-1 border-t border-border pt-2">
+		<div class="flex items-center justify-between gap-2">
+			<span class="text-sm font-semibold">{FIELD_LABELS[key]} =</span>
+			<span class="flex gap-1">
+				{#if (key === 'question' || key === 'threshold') && settings[key] !== ''}
+					<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={() => clearField(key)}
+						>Vider la case</Button
+					>
+				{/if}
+				<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelEditing}
+					>Annuler</Button
+				>
+			</span>
+		</div>
+		{#if key === 'question'}
+			<div class="flex flex-wrap gap-1" role="group" aria-label="Modèles de question">
+				{#each QUESTION_TEMPLATES as template (template.label)}
+					<Button
+						variant="outline"
+						size="sm"
+						class="h-7 px-2 text-xs"
+						onpointerdown={(event: PointerEvent) => event.preventDefault()}
+						onclick={() => press({ kind: 'insert', latex: template.latex })}
+						>{template.label}</Button
+					>
+				{/each}
+			</div>
+		{/if}
+		{#if notice !== null}
+			<p class="text-sm text-destructive">{notice}</p>
+		{/if}
+		{#key key}
+			<NaturalField
+				bind:this={field}
+				{words}
+				history={() => []}
+				bind:latex
+				onsubmit={handleSubmit}
+				label="{FIELD_LABELS[key]} ="
+				focusOnMount
+				mathliveKeyboard={false}
+				extraShortcuts={CALCULATOR_SHORTCUTS}
+			/>
+		{/key}
+	</div>
+	<CalculatorKeyboard {preset} {commands} mode={touch ? 'full' : 'block'} onpress={press} />
+{/snippet}
+
 <div class="calculatrice-probabilites flex min-h-0 flex-1 flex-col gap-2">
 	<!-- La loi -->
 	<div
@@ -272,6 +349,9 @@
 					{#each tableLaw.moments as moment (moment.text)}
 						{@render answerLine(moment, moment.text.slice(0, 4))}
 					{/each}
+					{#if tableLaw.answer !== null}
+						{@render answerLine(tableLaw.answer, 'la probabilité')}
+					{/if}
 				</ul>
 			</div>
 		{:else if tableOutcome === null}
@@ -279,21 +359,32 @@
 				Écris chaque valeur et sa probabilité, puis touche Calculer.
 			</p>
 		{/if}
-		<CalculatorGrid
-			{preset}
-			{commands}
-			rows={tableRows}
-			onrows={setTableRows}
-			columns={TABLE_COLUMNS}
-			label="Loi de X"
-			maxRows={MAX_TABLE_ROWS}
-			submitLabel="Calculer"
-			onsubmit={computeTable}
-			onedit={() => (tableOutcome = null)}
-			bind:at={tableAt}
-			marked={tableMarked}
-			message={tableRefusal?.message ?? null}
-		/>
+		<!-- La question, calculée avec la loi (K12c) -->
+		<div class="flex shrink-0 flex-wrap items-center gap-1.5" role="group" aria-label="Question">
+			{@render fieldButton('question', tableQuestionRefused)}
+		</div>
+		{#if tableQuestionRefused}
+			<p class="shrink-0 text-sm text-destructive">Question : {tableRefusal?.message}</p>
+		{/if}
+		{#if editing === 'question'}
+			{@render saisie('question')}
+		{:else}
+			<CalculatorGrid
+				{preset}
+				{commands}
+				rows={tableRows}
+				onrows={setTableRows}
+				columns={TABLE_COLUMNS}
+				label="Loi de X"
+				maxRows={MAX_TABLE_ROWS}
+				submitLabel="Calculer"
+				onsubmit={() => computeTable()}
+				onedit={() => (tableOutcome = null)}
+				bind:at={tableAt}
+				marked={tableMarked}
+				message={tableQuestionRefused ? null : (tableRefusal?.message ?? null)}
+			/>
+		{/if}
 	{:else}
 		<!-- Les cases -->
 		<div
@@ -302,18 +393,7 @@
 			aria-label="Cases de la loi"
 		>
 			{#each fields as key (key)}
-				{@const marked = refusal?.field === key}
-				<Button
-					variant={editing === key ? 'secondary' : 'outline'}
-					size="sm"
-					class="h-8 gap-1.5 text-xs {marked ? 'border-destructive' : ''}"
-					aria-label="{FIELD_LABELS[key]} : {spoken(key)}, modifier"
-					aria-invalid={marked}
-					onclick={() => startEditing(key)}
-				>
-					<span class="text-muted-foreground">{FIELD_LABELS[key]}</span>
-					{#if settings[key] !== ''}{@render math(settings[key])}{/if}
-				</Button>
+				{@render fieldButton(key, refusal?.field === key)}
 			{/each}
 		</div>
 
@@ -348,55 +428,8 @@
 			{/if}
 		</div>
 
-		<!-- La saisie : la case choisie -->
 		{#if editing !== null}
-			{@const key = editing}
-			<div class="calculatrice-saisie shrink-0 space-y-1 border-t border-border pt-2">
-				<div class="flex items-center justify-between gap-2">
-					<span class="text-sm font-semibold">{FIELD_LABELS[key]} =</span>
-					<span class="flex gap-1">
-						{#if (key === 'question' || key === 'threshold') && settings[key] !== ''}
-							<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={() => clearField(key)}
-								>Vider la case</Button
-							>
-						{/if}
-						<Button variant="ghost" size="sm" class="h-7 text-xs" onclick={cancelEditing}
-							>Annuler</Button
-						>
-					</span>
-				</div>
-				{#if key === 'question'}
-					<div class="flex flex-wrap gap-1" role="group" aria-label="Modèles de question">
-						{#each QUESTION_TEMPLATES as template (template.label)}
-							<Button
-								variant="outline"
-								size="sm"
-								class="h-7 px-2 text-xs"
-								onpointerdown={(event: PointerEvent) => event.preventDefault()}
-								onclick={() => press({ kind: 'insert', latex: template.latex })}
-								>{template.label}</Button
-							>
-						{/each}
-					</div>
-				{/if}
-				{#if notice !== null}
-					<p class="text-sm text-destructive">{notice}</p>
-				{/if}
-				{#key key}
-					<NaturalField
-						bind:this={field}
-						{words}
-						history={() => []}
-						bind:latex
-						onsubmit={handleSubmit}
-						label="{FIELD_LABELS[key]} ="
-						focusOnMount
-						mathliveKeyboard={false}
-						extraShortcuts={CALCULATOR_SHORTCUTS}
-					/>
-				{/key}
-			</div>
-			<CalculatorKeyboard {preset} {commands} mode={touch ? 'full' : 'block'} onpress={press} />
+			{@render saisie(editing)}
 		{/if}
 	{/if}
 </div>

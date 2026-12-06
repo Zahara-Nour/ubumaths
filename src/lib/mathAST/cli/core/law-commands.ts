@@ -423,8 +423,9 @@ function tablePieces(written: string): string[] | null {
  * calcul que dans une fiche (`statistics/random-variable.ts`) : E, V, σ, et les refus
  * du bloc (somme ≠ 1, probabilité hors de [0 ; 1], valeur en double). Une valeur
  * calculée (`1/6`, `1-0,3`, `a`) passe par `valueOf`, comme un paramètre de loi.
- * La tête retenue tient sur deux lignes : `P(X ⩽ 2)` ne se calcule pas pour elle
- * (le bloc ne le fait pas), `E(X)` si.
+ * La tête retenue tient sur deux lignes ; `P(X ⩽ 2)` et `E(X)` la relisent. Les
+ * questions écrites après les probabilités (`; P(X ⩾ 2)`) passent par
+ * `probabilités:` du bloc (K12c) ; la tête ne les garde pas.
  */
 function distributionCommand(argument: string, valueOf: ParameterValue): LawCommandResult {
 	const written = normalizeLawArgument(argument);
@@ -437,7 +438,17 @@ function distributionCommand(argument: string, valueOf: ParameterValue): LawComm
 		return { ok: false, message: 'P est la ligne des probabilités : choisis une autre lettre' };
 	}
 	const values = tablePieces(writtenValues);
-	const probabilities = tablePieces(writtenProbabilities);
+	const pieces = tablePieces(writtenProbabilities);
+	// Après les probabilités, les questions (`; P(X ⩾ 2)`), comme pour .binomiale (K12c)
+	const firstQuery = pieces?.findIndex((piece) => query(piece) !== null) ?? -1;
+	const probabilities = firstQuery === -1 ? pieces : (pieces?.slice(0, firstQuery) ?? null);
+	const queries = firstQuery === -1 ? [] : (pieces?.slice(firstQuery) ?? []);
+	if (queries.some((piece) => query(piece) === null)) {
+		return {
+			ok: false,
+			message: `Écris les probabilités demandées après la loi, comme ${DISTRIBUTION_EXAMPLE} ; P(X ⩾ 2)`
+		};
+	}
 	if (values === null || probabilities === null) {
 		return {
 			ok: false,
@@ -455,7 +466,9 @@ function distributionCommand(argument: string, valueOf: ParameterValue): LawComm
 		`${variable} = ${values.map((value) => parameter(value, valueOf)).join(' ; ')}`,
 		`P = ${probabilities.map((probability) => parameter(probability, valueOf)).join(' ; ')}`
 	];
-	const outcome = runLawBlock([...head, INDICATORS], variable, null, DISTRIBUTION_EXAMPLE);
+	const lines = [...head, INDICATORS];
+	if (queries.length > 0) lines.push(`probabilités: ${queries.join(' ; ')}`);
+	const outcome = runLawBlock(lines, variable, null, DISTRIBUTION_EXAMPLE);
 	if (!outcome.ok) return outcome;
 	const shown = head.map((line) => line.replace(/^[A-Z] = /, ''));
 	return {
@@ -568,15 +581,9 @@ export function lawEvent(
 	}
 	const head = lawOf(variable);
 	if (head === undefined) return { ok: false, message: noLawMessage(variable) };
-	// Le bloc ne calcule `probabilités:` que pour les lois nommées (K12b)
-	if (isTableHead(head)) {
-		return {
-			ok: false,
-			message: `La loi de ${variable} est donnée par un tableau : additionne les probabilités des valeurs voulues`
-		};
-	}
-	// `P(2X ⩽ 3)`, `P(X² ⩽ 4)` : hors des formes que lisent les lois (revue)
-	if (!eventShapes(variable).some((shape) => shape.test(event))) {
+	// `P(2X ⩽ 3)`, `P(X² ⩽ 4)` : hors des formes que lisent les lois (revue) ; une loi
+	// donnée par un tableau a ses formes à elle, que son bloc dit (K12c)
+	if (!isTableHead(head) && !eventShapes(variable).some((shape) => shape.test(event))) {
 		const v = variable;
 		return {
 			ok: false,

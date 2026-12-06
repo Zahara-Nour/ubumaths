@@ -3341,8 +3341,9 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   - **Les lois** (PR C8b, 2026-12-03 ; Q-C8-2, Q-C8-3, David) : `.binomiale`, `.géométrique`,
     `.uniforme`, `.exponentielle`, `.normale` — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
     donnée par un tableau (nom moteur `distribution`, K12b de la calculatrice, 2026-12-06 :
-    E, V, σ ; sa tête retenue tient sur deux lignes, `X = …` et `P = …`, et `P(X ⩽ a)` est
-    refusé pour elle, le bloc ne le calculant pas) — sont calculées par le REGISTRE
+    E, V, σ ; sa tête retenue tient sur deux lignes, `X = …` et `P = …` ; `P(X ⩽ a)` tapé
+    ensuite, ou écrit après les probabilités (`; P(X ⩾ 2)`), passe par `probabilités:` du bloc,
+    somme exacte, K12c) — sont calculées par le REGISTRE
     (`lawCommand`, `mathAST/cli/core/law-commands.ts`), qui écrit le bloc ```loi et en construit
     la scène. Sa réponse porte la phrase et les lignes du dessin en texte (`output`), la scène
     (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
