@@ -183,7 +183,12 @@ export function parseApproximation(
 	drawn: boolean
 ): LawApproximation | string {
 	const source = sourceOfLaw(law);
-	if (source === null) return 'pas encore pour une loi donnée par un tableau';
+	if (source === null) {
+		// La loi d'une somme calculée (L1e) : l'élève n'a écrit aucun tableau
+		return law.sum === undefined
+			? 'pas encore pour une loi donnée par un tableau'
+			: `pas encore pour la loi de ${law.variable} = ${law.sum.left} + ${law.sum.right} : seules les sommes binomiales, de Poisson, normales ou du khi-deux s’approchent`;
+	}
 	const text = written.trim();
 	const decimal = writtenDecimal(law);
 	const variable = law.variable;
@@ -507,10 +512,11 @@ export function approximationWindowNote(
 ): string | undefined {
 	const en = locale === 'en';
 	if (!window.drawn) {
-		const count = window.count === null ? '' : ` (${window.count})`;
+		// Fenêtre vide (sans doute inatteignable) : rien à dire plutôt que « trop de valeurs »
+		if (window.count === null) return undefined;
 		return en
-			? `too many values to draw${count}: only the probabilities are given`
-			: `trop de valeurs à dessiner${count} : seules les probabilités sont données`;
+			? `too many values to draw (${window.count}): only the probabilities are given`
+			: `trop de valeurs à dessiner (${window.count}) : seules les probabilités sont données`;
 	}
 	const exactLaw = sourceTailLaw(sourceOfLaw(law)!);
 	const { support } = exactLaw;

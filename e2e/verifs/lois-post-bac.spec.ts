@@ -160,7 +160,51 @@ test('approximations : dessin coupé ou absent, la mention dessous', async ({ pa
 	await expect(none.line.locator('.stat-mention')).toHaveText(
 		'trop de valeurs à dessiner (63) : seules les probabilités sont données'
 	);
-	await expect(none.line.locator('svg polyline, svg rect.stat-baton')).toHaveCount(0);
+	await expect(none.line.locator('svg polyline, svg rect.stat-barre')).toHaveCount(0);
 	await none.line.scrollIntoViewIfNeeded();
 	await none.line.screenshot({ path: info.outputPath('approximation-sans-dessin.png') });
+});
+
+/**
+ * La somme `S = X + Y` (PR L1e) : deux dés, le tableau de 2 à 12 en fractions et les
+ * bâtons ; 16 valeurs, les bâtons sans tableau ; 71 valeurs, la mention seule.
+ */
+test('somme S = X + Y : tableau, bâtons, ou la mention', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, '.uniforme X 1 6');
+	await calc(page, '.uniforme Y 1 6');
+	const dice = await calc(page, 'S = X + Y');
+	expect(dice.refused).toBe(false);
+	await expect(dice.line.locator('.reponse')).toContainText(
+		'S = X + Y, X et Y supposées indépendantes : S prend 11 valeurs, de 2 à 12'
+	);
+	const diceFigure = dice.line.locator('figure.stat-figure').first();
+	await expect(diceFigure.locator('table.stat-tableau').first()).toContainText('1/36');
+	await expect(diceFigure).toContainText('E(S) = E(X) + E(Y) = 7');
+	await expect(diceFigure.locator('svg rect.stat-barre')).toHaveCount(11);
+	await diceFigure.scrollIntoViewIfNeeded();
+	await diceFigure.screenshot({ path: info.outputPath('somme-des.png') });
+
+	await calc(page, '.binomiale A 10 0,3');
+	await calc(page, '.binomiale B 5 0,5');
+	const wide = await calc(page, 'T = A + B');
+	expect(wide.refused).toBe(false);
+	const wideFigure = wide.line.locator('figure.stat-figure').first();
+	await expect(wideFigure.locator('table.stat-tableau')).toHaveCount(0);
+	await expect(wideFigure.locator('svg rect.stat-barre')).toHaveCount(16);
+	await wideFigure.scrollIntoViewIfNeeded();
+	await wideFigure.screenshot({ path: info.outputPath('somme-16-valeurs.png') });
+
+	await calc(page, '.binomiale C 40 0,3');
+	await calc(page, '.binomiale D 30 0,5');
+	const none = await calc(page, 'U = C + D');
+	expect(none.refused).toBe(false);
+	await expect(none.line.locator('.stat-mention')).toHaveText(
+		'trop de valeurs à dessiner (71) : seules les probabilités sont données'
+	);
+	await none.line.scrollIntoViewIfNeeded();
+	await none.line.screenshot({ path: info.outputPath('somme-sans-dessin.png') });
 });

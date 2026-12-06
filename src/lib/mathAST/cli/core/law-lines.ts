@@ -55,6 +55,9 @@ const LAW_COMMAND_LINE =
 /** La tête retenue d'une loi donnée par un tableau : `X = 1 ; 2 ; 3`, puis `P = …` (K12b) */
 const TABLE_HEAD = /^([A-Z]) = (.*)\nP = (.*)$/;
 
+/** La tête retenue d'une somme (L1e) : `S = X + Y`, puis les lois de X et de Y */
+const SUM_HEAD = /^([A-Z] = ([A-Z]) \+ ([A-Z]))\n/;
+
 /** La tête retenue d'une loi approchée (L1d) : la loi, puis `approximation: …` */
 const APPROXIMATED_HEAD = /^([\s\S]*)\napproximation: (.*)$/;
 
@@ -188,6 +191,9 @@ export function lawHeadSentence(head: string): string {
 		const by = APPROXIMATING_NAMES[approximated[2]] ?? approximated[2];
 		return `${lawHeadSentence(approximated[1])}, approchée par ${by}`;
 	}
+	// Une somme (L1e) : « S = X + Y, X et Y supposées indépendantes »
+	const sum = SUM_HEAD.exec(head);
+	if (sum !== null) return `${sum[1]}, ${sum[2]} et ${sum[3]} supposées indépendantes`;
 	const table = TABLE_HEAD.exec(head);
 	if (table === null) return head.replace(' ~ ', ' suit ');
 	return `${table[1]} prend les valeurs ${table[2]} avec les probabilités ${table[3]}`;

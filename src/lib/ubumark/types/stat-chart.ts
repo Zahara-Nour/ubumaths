@@ -245,6 +245,23 @@ export interface LawData {
 	quantileDrawn?: boolean;
 	/** `approximation:` (L1d) : la loi qui approche, sinon absente */
 	approximation?: LawApproximation;
+	/** `S = X + Y` (L1e) : la somme d'où vient la loi, sinon absente */
+	sum?: LawSum;
+}
+
+/**
+ * La loi d'une somme `S = X + Y` (L1e) : X et Y supposées indépendantes. La loi
+ * de S est portée par le reste de `LawData` — une loi nommée reconnue
+ * (`family`), ou une loi donnée par un tableau, calculée (valeurs et
+ * probabilités en fractions sans plafond de chiffres).
+ */
+export interface LawSum {
+	left: string;
+	right: string;
+	/** La loi reconnue (`B(15 ; 0,3)`), sinon null : la loi calculée par toutes les paires */
+	family: string | null;
+	/** `diagramme: oui` : les bâtons de la loi calculée (au plus 60 valeurs) */
+	chart: boolean;
 }
 
 /**

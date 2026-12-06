@@ -56,7 +56,12 @@ montrée par la carte d'une mesure).
   conduite n'y devine aucune lettre, le registre lit les deux inconnues). La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
   (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
-  ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
+  ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. `S = X + Y`,
+  X et Y des variables aléatoires retenues (PR L1e), est lu par `lawSumLine` avant la lecture des
+  définitions : la loi de S retenue comme celle d'une commande de loi ; `S = X − Y`, `2X + 1`,
+  `C = B + X` (B une valeur : « B est déjà une valeur, pas une variable aléatoire ») refusés, de
+  même `A = P(X ⩽ 3)`, `M = E(X)` (« ne se range pas encore dans une lettre ; tape P(X ⩽ 3) seul ») ;
+  une ligne sans variable aléatoire reste une définition ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 

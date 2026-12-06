@@ -87,6 +87,13 @@ describe('probabilités d’une loi donnée par un tableau — limites', () => {
 		expect(linesOf('P(X ⩾ 0)')).toEqual(['P(X ⩾ 0) = 1']);
 		expect(linesOf('P(-5 ⩽ X ⩽ 10)')).toEqual(['P(−5 ⩽ X ⩽ 10) = 1']);
 	});
+
+	// Revue de L1e : l'arrondi des grands dénominateurs vaut pour la loi d'une
+	// somme calculée, jamais pour la loi écrite par l'auteur
+	it('une loi d’auteur de dénominateur > 10 000 reste exacte', () => {
+		const law = 'X = 0 ; 1\nP = 0,00001 ; 0,99999';
+		expect(linesOf('P(X = 0)', law)).toEqual(['P(X = 0) = 1/100000 = 0,00001']);
+	});
 });
 
 describe('probabilités d’une loi donnée par un tableau — erreurs', () => {

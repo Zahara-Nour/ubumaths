@@ -110,6 +110,15 @@ import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/
 import { isMaskedValue } from '../utils/masked-value';
 import { isOnGraduation } from '../utils/boxplot-placer';
 import { parseApproximation } from '../utils/law-approximation';
+import {
+	blockNumber,
+	combinationRefusal,
+	operandLines,
+	readSumLine,
+	resolveLawSum,
+	type SumLine
+} from '../utils/law-sum';
+import type { FiniteLaw } from '#lib/statistics/law-sum.ts';
 
 // ============================================================================
 // TYPES
@@ -2989,8 +2998,10 @@ function checkLaw(
 	});
 
 	// Les valeurs ont été lues ligne par ligne : toutes sont des nombres
-	const values = variable.texts.map((text) => Fraction.parse(text ?? '') ?? Fraction.ZERO);
-	const probs = probabilities.texts.map((text) => (text === null ? null : Fraction.parse(text)));
+	// Une loi calculée (somme, L1e) a des fractions sans plafond de chiffres
+	const read = (text: string) => Fraction.parse(text) ?? Fraction.parseComputed(text);
+	const values = variable.texts.map((text) => read(text ?? '') ?? Fraction.ZERO);
+	const probs = probabilities.texts.map((text) => (text === null ? null : read(text)));
 	if (probs.length !== values.length) {
 		return at(
 			probabilities.line,
@@ -3901,6 +3912,94 @@ function allEqual(texts: readonly string[]): boolean {
 }
 
 // ============================================================================
+// SOMME DE DEUX VARIABLES (L1e)
+// ============================================================================
+
+/** `S = X + Y` lue : la loi de S, et les lignes du bloc à lire à la place */
+interface LawSumRead {
+	source: string;
+	sum: SumLine;
+	line: number;
+	/** La loi nommée reconnue (`B(15 ; 0,3)`), écrite à la place de `S = X + Y` */
+	family: string | null;
+	/** La loi calculée par toutes les paires, posée après la lecture des lignes */
+	finite: FiniteLaw | null;
+}
+
+/**
+ * `S = X + Y` et les deux lignes qui suivent, les lois de X et de Y (L1e ;
+ * phase 0, § 5) : chacune lue comme un bloc ```loi à elle seule, puis la loi
+ * de S (`resolveLawSum`). Les trois lignes sont vidées (les numéros des autres
+ * restent justes) ; une famille reconnue s'écrit à la place de la première.
+ * null : pas de somme dans le bloc.
+ */
+function readLawSum(source: string): LawSumRead | { error: StatChartIssue } | null {
+	const lines = source.split('\n');
+	const at = (line: number, message: string) => ({
+		error: { message: `Ligne ${line} : ${message}`, line }
+	});
+	for (const [index, content] of lines.entries()) {
+		const refused = combinationRefusal(content);
+		if (refused !== null) return at(index + 1, refused);
+	}
+	const first = lines.findIndex((content) => readSumLine(content) !== null);
+	if (first === -1) return null;
+	const sum = readSumLine(lines[first])!;
+	const written = `${sum.variable} = ${sum.left} + ${sum.right}`;
+	if (sum.left === sum.right) {
+		const other = sum.left === 'Y' ? 'Z' : 'Y';
+		return at(
+			first + 1,
+			`${sum.left} + ${sum.left} = 2${sum.left}, ce n’est pas la somme de deux tirages : définis une deuxième variable ${other} de même loi`
+		);
+	}
+	if (sum.variable === sum.left || sum.variable === sum.right) {
+		return at(first + 1, `${written} : choisis une autre lettre pour la somme`);
+	}
+	if (lines.slice(first + 1).some((content) => readSumLine(content) !== null)) {
+		return at(first + 1, 'une seule somme par bloc');
+	}
+	// Les deux lignes non vides qui suivent : les lois de X et de Y, dans l'ordre qu'on veut
+	const following = lines
+		.map((content, index) => ({ content: content.trim(), index }))
+		.filter(({ content, index }) => index > first && content !== '')
+		.slice(0, 2)
+		.map(({ content, index }) => ({ index, operand: operandLines(content) }));
+	const laws: LawData[] = [];
+	for (const letter of [sum.left, sum.right]) {
+		const found = following.find(({ operand }) => operand?.variable === letter);
+		if (found === undefined || found.operand === null) {
+			return at(
+				first + 1,
+				`${written} : écrire la loi de ${letter} sur une des deux lignes suivantes, par exemple ${letter} ~ B(10 ; 0,3) ou ${letter} = 1 ; 2 : 0,5 ; 0,5`
+			);
+		}
+		const node = parseStatChartContent('loi', found.operand.lines.join('\n'));
+		const law = node.spec?.law ?? null;
+		if (law === null) {
+			const message = node.errors[0]?.message.replace(/^Ligne \d+ : /, '') ?? 'loi illisible';
+			return at(found.index + 1, `${letter} : ${message}`);
+		}
+		if (law.probabilities.some((p) => p === null)) {
+			return at(found.index + 1, `${letter} : écrire toutes les probabilités (pas de « ? »)`);
+		}
+		laws.push(law);
+	}
+	const resolution = resolveLawSum(sum, laws[0], laws[1]);
+	if (resolution.kind === 'refused') return at(first + 1, resolution.message);
+	const rewritten = [...lines];
+	for (const { index } of following) rewritten[index] = '';
+	rewritten[first] = resolution.kind === 'family' ? `${sum.variable} ~ ${resolution.law}` : '';
+	return {
+		source: rewritten.join('\n'),
+		sum,
+		line: first + 1,
+		family: resolution.kind === 'family' ? resolution.law : null,
+		finite: resolution.kind === 'finite' ? resolution.law : null
+	};
+}
+
+// ============================================================================
 // ANALYSE
 // ============================================================================
 
@@ -3910,6 +4009,11 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 	if (kind === 'nuage') return parseScatterContent(source);
 	// Cinq valeurs par boîte, ou une série brute : une grammaire à part
 	if (kind === 'boite-a-moustaches') return parseBoxPlotContent(source);
+	// `S = X + Y` (L1e) : la loi de S lue d'abord, le reste du bloc ensuite
+	const summed = kind === 'loi' ? readLawSum(source) : null;
+	if (summed !== null && 'error' in summed) {
+		return { type: 'stat-chart', kind, source, spec: null, errors: [summed.error], warnings: [] };
+	}
 	const errors: StatChartIssue[] = [];
 	const data: StatChartDatum[] = [];
 	// `as` : affectée dans le rappel de `forEach`, que TypeScript ne suit pas
@@ -3994,7 +4098,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 	// Tableau d'effectifs (Q126) : en classes si ses lignes s'écrivent [a ; b[
 	let tableClasses: boolean | null = null;
 
-	source.split('\n').forEach((rawLine, index) => {
+	(summed?.source ?? source).split('\n').forEach((rawLine, index) => {
 		const line = index + 1;
 		const content = rawLine.trim();
 		if (content === '') return;
@@ -4439,6 +4543,32 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			line
 		});
 	}
+	// `S = X + Y` (L1e) : la loi calculée par toutes les paires, posée comme un tableau
+	// (sans les plafonds d'une écriture d'auteur : 1 000 valeurs, fractions géantes)
+	const sumFinite = summed?.finite ?? null;
+	if (errors.length === 0 && summed !== null && sumFinite !== null) {
+		if (
+			lawVariable !== null ||
+			lawProbabilities !== null ||
+			lawBinomial !== null ||
+			lawNamed !== null
+		) {
+			errors.push({
+				message: `Ligne ${summed.line} : une seule loi par bloc : celle de ${summed.sum.variable}`,
+				line: summed.line
+			});
+		} else {
+			lawVariable = {
+				name: summed.sum.variable,
+				texts: sumFinite.values.map(blockNumber),
+				line: summed.line
+			};
+			lawProbabilities = {
+				texts: sumFinite.probabilities.map((p) => p.toString()),
+				line: summed.line
+			};
+		}
+	}
 	// `répartition:` et `aire:` : les lois à densité (PR b)
 	const isDensity =
 		lawNamed?.family === 'uniform-density' ||
@@ -4497,7 +4627,9 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			seenOptions.has(key) &&
 			lawBinomial === null &&
 			lawNamed === null &&
-			!tableQueries
+			!tableQueries &&
+			// Les bâtons de la loi d'une somme (L1e)
+			!(key === 'diagramme' && sumFinite !== null)
 		) {
 			const line = optionLines[key] ?? 0;
 			// `probabilités:`, `arrondi:`, `diagramme:` : les trois lois nommées (manche 13)
@@ -4660,6 +4792,19 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 				...(drawn && law.density !== null && { density: { ...law.density, area: null } })
 			};
 		}
+	}
+
+	// `S = X + Y` (L1e) : la loi garde la somme d'où elle vient
+	if (errors.length === 0 && law !== null && summed !== null) {
+		law = {
+			...law,
+			sum: {
+				left: summed.sum.left,
+				right: summed.sum.right,
+				family: summed.family,
+				chart: options.binomialChart
+			}
+		};
 	}
 
 	// `approximation:` (L1d) : vérifiée contre la loi lue

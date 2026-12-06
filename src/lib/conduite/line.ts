@@ -106,6 +106,8 @@ import {
 	typedLawRefusal,
 	type LawCommandName
 } from '#lib/mathAST/cli/core/law-lines.ts';
+import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
+import { combinationRefusal, readSumLine } from '#lib/ubumark/utils/law-sum.ts';
 import { filterCommand } from '#lib/atelier/filter.ts';
 import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { solveSteps, type SolvedSteps } from '#lib/atelier/solve-steps.ts';
@@ -989,6 +991,79 @@ function lawLine(name: LawCommandName): DataCommand {
 			...(session.fullPrecision === true &&
 				result.quantities !== undefined && { quantities: result.quantities })
 		};
+	};
+}
+
+/**
+ * `S = X + Y`, X et Y des variables aléatoires retenues (L1e ; phase 0, § 5) : la
+ * loi de S, retenue comme celle d'une commande de loi. Une autre écriture qui
+ * nomme une variable aléatoire (`S = X − Y`, `S = 2X + 1`) est refusée : elle
+ * aurait fait de S un calcul en attente de « X ». null : aucune variable aléatoire.
+ */
+function lawSumLine(session: LineSession, input: string): CalcResult | null {
+	const written = input
+		.replace(/\\(?:left|right)/g, '')
+		.replace(/\\times/g, ' × ')
+		.replace(/\\cdot/g, ' · ')
+		.replace(/\s+/g, ' ')
+		.trim();
+	const definition = /^([A-Z])\s*=\s*(.+)$/.exec(written);
+	if (definition === null) return null;
+	const { atelier } = session;
+	// `A = P(X ⩽ 3)`, `M = E(X)` : sans ce refus, A retiendrait « P(X<=3) » non
+	// calculé (revue de L1e) ; tapé seul, le calcul se fait
+	const call = /\b[PEV]\(([^)]*)\)/.exec(definition[2]);
+	const calledLaw = (call?.[1].match(/[A-Z]/g) ?? []).some((l) => atelier.lawOf(l) !== undefined);
+	if (call !== null && calledLaw) {
+		return {
+			kind: 'refus',
+			message: `${written} : une probabilité, une espérance ou une variance ne se range pas encore dans une lettre ; tape ${call[0]} seul`
+		};
+	}
+	const letters = definition[2].replace(/\\[a-zA-Z]+/g, '').match(/[A-Z]/g) ?? [];
+	if (!letters.some((letter) => atelier.lawOf(letter) !== undefined)) return null;
+	// `C = B + X`, B une valeur : dire ce qu'est B plutôt que « B n'a pas de loi »
+	const other = letters.find((letter) => atelier.lawOf(letter) === undefined);
+	const otherObject = other === undefined ? undefined : atelier.get(other);
+	if (other !== undefined && otherObject !== undefined) {
+		return {
+			kind: 'refus',
+			message: `${written} : ${other} est déjà ${KIND_NAMES[otherObject.kind]}, pas une variable aléatoire ; seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y`
+		};
+	}
+	if (readSumLine(written) === null) {
+		return {
+			kind: 'refus',
+			message:
+				combinationRefusal(written) ??
+				`${written} : seule la somme de deux variables aléatoires se calcule pour l’instant, par exemple S = X + Y`
+		};
+	}
+	const result = lawSum(written, (variable) => atelier.lawOf(variable));
+	if (!result.ok) return { kind: 'refus', message: result.message };
+	// Un nom, un objet (V187) : S déjà une liste, une fonction…
+	const taken = atelier.get(result.variable);
+	if (taken !== undefined) {
+		return {
+			kind: 'refus',
+			message: `${result.variable} est déjà ${KIND_NAMES[taken.kind]} : choisis une autre lettre pour la somme`
+		};
+	}
+	atelier.rememberLaw(result.variable, result.head);
+	const scene = result.chart;
+	return {
+		kind: 'commande',
+		input,
+		// Sans écran (`pnpm math`) : E, V, σ sous la phrase, comme une commande de loi
+		output:
+			atelier.screen === undefined ? [result.text, ...scene.indicators].join('\n') : result.text,
+		chart: scene,
+		...(session.fullPrecision === true && {
+			quantities: lawQuantities(
+				scene.indicators,
+				scene.kind === 'loi' ? scene.indicatorValues : undefined
+			)
+		})
 	};
 }
 
@@ -3028,6 +3103,10 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 	// Géométrie : `d : y = 3x − 2` (G0, G5), avant d'y lire une division
 	const curve = storeCurve(figureDeskOf(session), input, provenance);
 	if (curve !== null) return figureResult(curve);
+
+	// `S = X + Y` quand X et Y sont des variables aléatoires (L1e) : la loi de la somme
+	const sum = lawSumLine(session, input);
+	if (sum !== null) return sum;
 
 	// LA lecture d'une ligne qui définit, celle du registre (PR C2) : la forme du
 	// membre de gauche décide, « == » demande toujours, `f(a) = 4` avec a et f

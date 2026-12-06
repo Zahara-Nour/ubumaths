@@ -59,6 +59,7 @@ le module voulu.
 | `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                      |
 | `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue        |
 | `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) »      |
+| `src/lib/statistics/law-sum.ts`           | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)    |
 | `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher    |
 | `src/lib/statistics/approximation.ts`     | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité            |
 | `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »           |
@@ -143,6 +144,12 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Au bloc
   ```loi et dans l'Atelier depuis la PR L1b (2026-12-06) : `X ~ P(λ)`, `T ~ T(ν)`,
   `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, point 11.
+- **Somme de deux lois finies** (`law-sum.ts`, PR L1e, 2026-12-06) : `finiteLawSum(x, y,
+maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un dénominateur commun
+  et ne réduit qu'une fois par valeur de S (`Fraction.sum`) ; au-delà de `maxValues` valeurs
+  distinctes, il rend leur nombre sans calculer. `randomVariable` passe aussi par `Fraction.sum`
+  (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s). Les familles (B + B, P + P…) sont reconnues
+  plus haut, dans `ubumark/utils/law-sum.ts`.
 
 ### Seuils (`threshold.ts`)
 
@@ -179,7 +186,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 - `readNumber` : virgule décimale ; `readListValue` : en plus fractions d'entiers, `−`, et la
   virgule MathLive `{,}` (elle lit aussi les fractions des cinq valeurs d'une boîte à moustaches,
   comme celles de `données:`, écart L90). `Fraction.parse` : `1/6`, `0,25`, `25 %` ; `Fraction.fromNumber` :
-  fractions continues, dénominateur ⩽ 10 000, à 10⁻⁹ près (null pour π).
+  fractions continues, dénominateur ⩽ 10 000, à 10⁻⁹ près (null pour π). `Fraction.parse`
+  plafonne une saisie à 15 chiffres ; `Fraction.parseComputed` relit sans plafond un nombre que le
+  code a écrit (la loi d'une somme), jamais une saisie. `Fraction.sum` : une somme réduite une
+  seule fois.
 - `formatSummary` (13 lignes, ordre du programme), `formatApproxValue`, `formatLawApproxValue`
   (deux chiffres significatifs sous 0,01), `formatStatNumber`, `formatFraction`,
   `formatLawIndicators` (`E(X) = 7/2 = 3,5`, `V(X) = 35/12 ≈ 2,92`). `StatLocale` : `fr` | `en`.
