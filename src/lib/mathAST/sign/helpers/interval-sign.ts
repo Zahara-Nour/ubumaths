@@ -12,11 +12,19 @@
  * | Product a·b | sign(a)·sign(b)                           | Yes            |
  * | Quotient a/b| sign(a)·sign(b)                           | Yes            |
  * | Power a^n   | depends on parity of n and sign(a)        | Yes            |
+ * | Power a^u   | a > 0 → positive (eˣ, 2^{−x})             | Yes            |
  * | Function f  | known sign rules (exp→+, etc.)            | Yes            |
- * | Sum a+b     | **'unknown'** — cannot determine           | No             |
- * | Difference  | **'unknown'** — cannot determine           | No             |
+ * | Affine      | signe de a à droite de la racine          | Yes            |
+ * | Trinôme     | signe de a hors des racines (Δ < 0 : partout) | Yes        |
+ * | Sum a+b     | termes tous ≥ 0 dont un > 0 → > 0 (idem ≤) | Yes            |
+ * | Sum (autre) | **'unknown'** — cannot determine           | No             |
  *
- * **Why sums/differences return 'unknown':**
+ * **Sommes (lot `ecarts-mathast-solveur`, 2026-12-06)** : un polynôme de degré 1
+ * ou 2 a son signe par la règle de la classe ; une autre somme a un signe quand
+ * tous ses termes sont du même côté de 0 — avec « positif ou nul » interne
+ * (x⁴ ≥ 0, |u| ≥ 0, √u ≥ 0), pour que x⁴ + eˣ > 0 se démontre. Sinon :
+ *
+ * **Why the other sums/differences return 'unknown':**
  * Knowing sign(a) and sign(b) does NOT determine sign(a+b). For example,
  * if a > 0 and b < 0, then a+b can be positive (5+(-3)=2), negative (3+(-5)=-2),
  * or zero (3+(-3)=0) depending on their magnitudes. Comparing magnitudes would
@@ -46,6 +54,9 @@ import {
 } from '../../guards';
 import { isOddRootIndex } from '../../eval/real-root';
 import { signOfProduct, signOfQuotient, signOfPower, signOfFunction, negateSign } from '../rules';
+import { toPolynomial, polyDegree, type Poly } from '../../factor/polynomial';
+import { mulRational, subRational, rationalToNumber } from '../../normal/rational';
+import { computeNumericValue } from '../../eval/numeric-value';
 
 // =============================================================================
 // Expression Structure Analysis
@@ -242,11 +253,10 @@ export function determineSignOnInterval(
 
 		case 'sum':
 		case 'difference':
-			// Sums and differences cannot be resolved algebraically from component signs.
-			// sign(a) and sign(b) do not determine sign(a ± b) without comparing magnitudes.
-			// Example: (+) + (-) can be +, -, or 0 depending on |a| vs |b|.
-			// The caller will fall back to numeric sampling (see sampling.ts).
-			return 'unknown';
+			// Affine, trinôme, ou termes tous du même côté de 0 ; sinon
+			// sign(a) et sign(b) ne déterminent pas sign(a ± b) — (+) + (−) peut
+			// être +, − ou 0 — et l'appelant se replie sur l'échantillonnage.
+			return strictSign(signBoundOnInterval(expr, variable, interval));
 
 		case 'polynomial':
 		case 'other':
@@ -367,9 +377,11 @@ function determinePowerSign(
 
 	const baseSign = determineSignOnInterval(base, variable, interval);
 
-	// If exponent is unknown, use numeric check
+	// Exposant non numérique (eˣ, 2^{−x}) : a^u > 0 dès que a > 0 ; sinon
+	// inconnu. Sans cette règle, e^{−x} s'échantillonnait — ≈ 10⁻²⁶ en 60,
+	// « nul » (V164)
 	if (exponent === undefined) {
-		return 'unknown';
+		return baseSign === 'positive' ? 'positive' : 'unknown';
 	}
 
 	return signOfPower(baseSign, exponent);
@@ -455,5 +467,170 @@ function getEndpointValue(value: MathNode): number | null {
 		return value.sign === 'positive' ? Infinity : -Infinity;
 	}
 
-	return tryGetNumericValue(value);
+	// Bornes exactes du découpage (7/3, √2, π/4) : la valeur se calcule
+	return tryGetNumericValue(value) ?? computeNumericValue(value);
+}
+
+// =============================================================================
+// Sommes : affine, trinôme, termes de même signe
+// =============================================================================
+
+/**
+ * Signe élargi, interne au module : « positif ou nul », « négatif ou nul ».
+ * x⁴ sur ℝ n'est ni positif (il s'annule en 0) ni nul ; sans ces deux valeurs,
+ * x⁴ + eˣ restait de signe inconnu.
+ */
+type SignBound = Sign | 'nonnegative' | 'nonpositive';
+
+/** Le signe public : « positif ou nul » n'en est pas un. */
+function strictSign(bound: SignBound): Sign {
+	return bound === 'nonnegative' || bound === 'nonpositive' ? 'unknown' : bound;
+}
+
+function negateBound(bound: SignBound): SignBound {
+	if (bound === 'nonnegative') return 'nonpositive';
+	if (bound === 'nonpositive') return 'nonnegative';
+	return negateSign(bound);
+}
+
+/**
+ * Le signe de `expr` sur l'intervalle, « positif ou nul » compris. Les sommes
+ * passent par la règle du polynôme puis par celle des termes ; le reste par
+ * `determineSignOnInterval`, puis par ce qui est au moins ≥ 0 (puissance paire,
+ * |u|, √u) et les produits qui en sont faits.
+ */
+function signBoundOnInterval(expr: MathNode, variable: string, interval: Interval): SignBound {
+	const structure = analyzeExpressionStructure(expr, variable);
+	if (structure.type === 'sum' || structure.type === 'difference') {
+		const polynomial = polynomialSignOnInterval(expr, variable, interval);
+		if (polynomial !== 'unknown') return polynomial;
+		const terms = signedTerms(expr);
+		return signBoundOfSum(
+			terms.map(({ node, negated }) => {
+				const bound = signBoundOnInterval(node, variable, interval);
+				return negated ? negateBound(bound) : bound;
+			})
+		);
+	}
+
+	const sign = determineSignOnInterval(expr, variable, interval);
+	if (sign !== 'unknown') return sign;
+
+	switch (structure.type) {
+		case 'power': {
+			const exponent = structure.exponent;
+			const evenPositive =
+				exponent !== undefined && Number.isInteger(exponent) && exponent > 0 && exponent % 2 === 0;
+			return evenPositive ? 'nonnegative' : 'unknown';
+		}
+		case 'function':
+			return structure.funcName === 'abs' || structure.funcName === 'sqrt'
+				? 'nonnegative'
+				: 'unknown';
+		case 'product': {
+			const factors = structure.components ?? [];
+			if (factors.length === 1 && isOpposite(factors[0])) {
+				return negateBound(signBoundOnInterval(factors[0].operand, variable, interval));
+			}
+			return signBoundOfProduct(factors.map((f) => signBoundOnInterval(f, variable, interval)));
+		}
+		default:
+			return 'unknown';
+	}
+}
+
+/** Les termes d'une somme, une soustraction retournant le signe du terme de droite. */
+function signedTerms(
+	expr: MathNode,
+	negated = false
+): { readonly node: MathNode; readonly negated: boolean }[] {
+	if (isDelimiter(expr)) return signedTerms(expr.content, negated);
+	if (isAddition(expr))
+		return [...signedTerms(expr.left, negated), ...signedTerms(expr.right, negated)];
+	if (isSubtraction(expr)) {
+		return [...signedTerms(expr.left, negated), ...signedTerms(expr.right, !negated)];
+	}
+	return [{ node: expr, negated }];
+}
+
+/**
+ * Une somme dont les termes sont tous ≥ 0 est ≥ 0, et > 0 si l'un l'est (de
+ * même pour ≤ 0). Un terme de signe inconnu, ou deux termes de part et d'autre
+ * de 0 : inconnu.
+ */
+function signBoundOfSum(bounds: readonly SignBound[]): SignBound {
+	const terms = bounds.filter((b) => b !== 'zero');
+	if (terms.length === 0) return 'zero';
+	if (terms.every((b) => b === 'positive' || b === 'nonnegative')) {
+		return terms.includes('positive') ? 'positive' : 'nonnegative';
+	}
+	if (terms.every((b) => b === 'negative' || b === 'nonpositive')) {
+		return terms.includes('negative') ? 'negative' : 'nonpositive';
+	}
+	return 'unknown';
+}
+
+/** Règle des signes d'un produit, « ou nul » gardé dès qu'un facteur l'est. */
+function signBoundOfProduct(bounds: readonly SignBound[]): SignBound {
+	if (bounds.includes('zero')) return 'zero';
+	if (bounds.includes('unknown')) return 'unknown';
+	const negatives = bounds.filter((b) => b === 'negative' || b === 'nonpositive').length;
+	const orZero = bounds.some((b) => b === 'nonnegative' || b === 'nonpositive');
+	if (negatives % 2 === 0) return orZero ? 'nonnegative' : 'positive';
+	return orZero ? 'nonpositive' : 'negative';
+}
+
+/** Écart relatif admis entre une borne et une racine qui lui est égale. */
+const ROOT_TOLERANCE = 1e-9;
+
+/**
+ * Le signe d'un polynôme de degré 1 ou 2 sur l'intervalle, par la règle de la
+ * classe : affine du signe de a à droite de sa racine (du signe opposé à
+ * gauche) ; trinôme du signe de a hors de ses racines, du signe opposé entre
+ * elles, partout si Δ < 0. Δ se calcule en exact. Un intervalle qui contient
+ * une racine en son intérieur : inconnu.
+ */
+function polynomialSignOnInterval(expr: MathNode, variable: string, interval: Interval): Sign {
+	const poly = toPolynomial(expr, variable);
+	if (poly === null) return 'unknown';
+	const degree = polyDegree(poly);
+	if (degree !== 1 && degree !== 2) return 'unknown';
+
+	const bounds = getIntervalBounds(interval);
+	if (bounds === null || bounds.lower === null || bounds.upper === null) return 'unknown';
+	const { lower, upper } = bounds;
+
+	const leading = rationalToNumber(poly[degree]) > 0 ? 'positive' : 'negative';
+	const roots = degree === 1 ? affineRoot(poly) : trinomialRoots(poly);
+
+	const atOrAfter = (root: number) => lower >= root - ROOT_TOLERANCE * Math.max(1, Math.abs(root));
+	const atOrBefore = (root: number) => upper <= root + ROOT_TOLERANCE * Math.max(1, Math.abs(root));
+
+	if (roots.length === 0) return leading;
+	const first = roots[0];
+	const last = roots[roots.length - 1];
+	if (atOrBefore(first) || atOrAfter(last)) {
+		// Affine : à gauche de la racine, du signe opposé à a
+		if (degree === 1 && atOrBefore(first)) return negateSign(leading);
+		return leading;
+	}
+	if (roots.length === 2 && atOrAfter(first) && atOrBefore(last)) return negateSign(leading);
+	return 'unknown';
+}
+
+function affineRoot(poly: Poly): number[] {
+	return [-rationalToNumber(poly[0]) / rationalToNumber(poly[1])];
+}
+
+/** Racines réelles d'un trinôme, dans l'ordre ; Δ = 0 : la racine double, une fois. */
+function trinomialRoots(poly: Poly): number[] {
+	const [c, b, a] = poly;
+	const delta = subRational(mulRational(b, b), mulRational(mulRational(a, c), { n: 4n, d: 1n }));
+	if (delta.n < 0n) return [];
+	const aNum = rationalToNumber(a);
+	const bNum = rationalToNumber(b);
+	if (delta.n === 0n) return [-bNum / (2 * aNum)];
+	const sqrtDelta = Math.sqrt(rationalToNumber(delta));
+	const roots = [(-bNum - sqrtDelta) / (2 * aNum), (-bNum + sqrtDelta) / (2 * aNum)];
+	return roots.sort((x, y) => x - y);
 }

@@ -1,7 +1,7 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: phase 0 posée, en attente de David
+status: PR 1 (V164, socle du signe) en cours
 ---
 
 # Lot `mathast-solveur`
@@ -10,10 +10,10 @@ status: phase 0 posée, en attente de David
 
 _Mis à jour le 2026-12-06, avant la première PR._
 
-- **État** : les 11 écarts (V141, V142, V145, V146, V147, V148, V149, V150, V164, V197, V198) revérifiés à la sonde le 2026-12-06 : tous encore vrais. Phase 0 posée à David dans le message de la session (comportements attendus, un exemple par écart).
-- **Prochaine action** : PR 1, socle du module de signe (V164) : tests rouges, puis code.
+- **État** : phase 0 validée (11 écarts). PR 1 (V164 + socle du signe) codée et commitée sur la branche (non poussée) : `sign/__tests__/regles-simples.test.ts` (29 tests, rouges avant), règles affine / trinôme / somme / a^u > 0 dans `interval-sign.ts`, signe facteur par facteur (`sampleSignByFactors`), forme écrite d'un produit comparé à 0 (`solve/inequality`), f′ factorisée pour le signe (`variations/compute.ts`). 5 tests du refus « au-delà de 100 » (#3552) passés à la bonne réponse.
+- **Prochaine action** : relancer la suite (`pnpm test:server src/lib/mathAST src/lib/atelier src/lib/math-terminal src/lib/questions`), verte → `check:incremental`, `types:cliquet`, doc (`docs:check-a-jour`), revue `code-reviewer` opus, PR 1. Puis PR 2 (V145 à V149), PR 3 (V141, V142, V150, V197, V198).
 - **En attente de David** : rien (phase 0 entièrement validée le 2026-12-06).
-- **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`.
+- **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`. `canonicalForm` DÉVELOPPE les produits, et `differentiate` rend f′ développée : le signe se lit sur la forme écrite ou factorisée.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-solveur` · `fix/ecarts-mathast-solveur`.
 
 ## Sonde du 2026-12-06 (avant tout code)

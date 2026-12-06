@@ -43,6 +43,8 @@ import { singlePeriodicFamily } from '../domain/periodic-families';
 import { containsValue, excludePoints, intersect, isEmpty } from '../domain/algebra';
 import { assertDomainResolved, DomainUnresolvedError } from '../domain/errors';
 import { analyzeSign } from '../sign';
+import { displayedDerivatives } from './display';
+import { isDivision, isMultiplication, isOpposite } from '../guards';
 import { findCriticalPointsWithStatus, sortCriticalPoints } from './critical-points';
 import {
 	buildMonotonicIntervals,
@@ -245,7 +247,7 @@ export function computeVariations(rawExpr: MathNode, options?: VariationOptions)
 		const signDomain = naturalDomainUndetermined
 			? withinDerivativeDomain(domain, derivative, variable)
 			: domain;
-		derivativeSign = analyzeSign(derivative, {
+		derivativeSign = analyzeSign(factoredForSign(derivative, expr), {
 			variable,
 			domain: undefinedAt.length > 0 ? excludePoints(signDomain, undefinedAt) : signDomain,
 			numericFallback: opts.numericFallback,
@@ -819,4 +821,21 @@ function formatLimitValue(
 	if (value === 'negative_infinity') return '-infini';
 	if (value === 'indeterminate') return 'indéterminé';
 	return toCustom(value);
+}
+
+/**
+ * f′ sous la forme où se lit son signe : la forme FACTORISÉE de l'affichage
+ * quand c'en est un produit ou un quotient, f′ calculée sinon.
+ *
+ * ⚠️ f′ calculée est développée : pour (x − 60)·e^{−x}, e^{−x} + (x − 60)·(−e^{−x}),
+ * une somme de termes de signes contraires, sans règle ; échantillonnée sur
+ * ]61 ; +∞[ (≈ 10⁻²⁵), elle était lue « nulle » — f « constante », aucun
+ * maximum (V164, 2026-12-06). Factorisée, (61 − x)e^{−x} se lit facteur par
+ * facteur, comme dans le tableau.
+ */
+function factoredForSign(derivative: MathNode, f: MathNode): MathNode {
+	const { factored } = displayedDerivatives(derivative, f);
+	return isMultiplication(factored) || isDivision(factored) || isOpposite(factored)
+		? factored
+		: derivative;
 }

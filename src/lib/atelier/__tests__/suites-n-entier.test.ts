@@ -342,17 +342,25 @@ describe('V162 : un seuil au-delà de 100', () => {
 });
 
 describe('revue de V162 : une valeur minuscule au-delà de 100, refus et pas une réponse fausse', () => {
-	it.each([['.résoudre (x-100)*e^(-x) > 0'], ['.résoudre e^(-x) < e^(-150)']])('%s', (line) => {
-		const read = both(line, []);
+	it('.résoudre e^(-x) < e^(-150)', () => {
+		const read = both('.résoudre e^(-x) < e^(-150)', []);
 		for (const side of [read.registre, read.atelier]) {
 			expect(side.refus).toBe('Je ne sais pas encore résoudre cette inéquation.');
 		}
 	});
 
-	it('.variations de (x-101)e^(-x) : jamais « constante » sur ]102 ; +∞[', () => {
+	it('.résoudre (x-100)*e^(-x) > 0 : la réponse, lue facteur par facteur (V164)', () => {
+		const read = both('.résoudre (x-100)*e^(-x) > 0', []);
+		for (const side of [read.registre, read.atelier]) {
+			expect(side.refus).toBeUndefined();
+			expect(side.reponse).toBe('S = ]100 ; +\\infty[');
+		}
+	});
+
+	it('.variations de (x-101)e^(-x) : décroissante sur ]102 ; +∞[, f′ lue factorisée (V164)', () => {
 		const read = both('.variations f', ['f(x) = (x-101)*e^(-x)']);
 		for (const side of [read.registre, read.atelier]) {
-			expect(side.output ?? '').toContain(']102 ; +∞[ : ?  (sens indéterminé)');
+			expect(side.output ?? '').toContain(']102 ; +∞[ : -  (f décroissante)');
 		}
 	});
 });

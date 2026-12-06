@@ -67,7 +67,7 @@ import { computeDomain } from '../domain/compute';
 import { assertDomainResolved } from '../domain/errors';
 import { findZerosWithStatus, sortZerosByValue, getUniqueZeros } from './helpers/zeros';
 import { determineSignOnInterval } from './helpers/interval-sign';
-import { sampleSignOnInterval } from './helpers/sampling';
+import { sampleSignByFactors } from './helpers/sampling';
 import { signOverOnePeriod } from './helpers/periodic-sign';
 import {
 	interval,
@@ -259,7 +259,8 @@ export function analyzeSign(rawExpr: MathNode, options?: SignAnalysisOptions): S
 		let reason: string | undefined;
 
 		// Phase b: numeric sampling fallback.
-		// Evaluates the expression at several points inside the interval.
+		// Evaluates the expression at several points inside the interval —
+		// factor by factor for a product or a quotient (V164).
 		// Between consecutive zeros, a continuous function has constant sign (IVT),
 		// so if all samples agree, the sign is determined.
 		//
@@ -279,7 +280,7 @@ export function analyzeSign(rawExpr: MathNode, options?: SignAnalysisOptions): S
 			sign =
 				periodicFamily !== undefined && unbounded
 					? signOverOnePeriod(expr, variable, periodicFamily, sortedZeros, opts.tolerance)
-					: sampleSignOnInterval(expr, variable, int, {
+					: sampleSignByFactors(expr, variable, int, {
 							tolerance: opts.tolerance
 						});
 			if (sign !== 'unknown') {
