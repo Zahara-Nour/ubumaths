@@ -315,8 +315,7 @@ sera terminé. Les mesures du § 3.3 portent sur le code d'avant le chantier.
 
 La reprise refait **toutes** les mesures du § 3 (symbolique, numérique, bancs Rust/WASM), pas
 seulement les statistiques, sur une machine au repos : une seule série à la fois, aucune autre
-session en cours. Les scripts de ce premier relevé étaient jetables (scratchpad) : ils sont à
-réécrire d'après les protocoles des § 3.2 à 3.6.
+session en cours. Les scripts de ce premier relevé sont gardés hors du dépôt (§ 10, point 7).
 
 À mesurer à la clôture du chantier, sur les cas de ses propres tests :
 
@@ -373,3 +372,24 @@ s'allonge de plus de 30 s. Un brouillon d'ADR ne s'écrirait qu'à ce moment-là
 6. **Veux-tu un relevé nocturne du temps de calcul du corpus ?** Exemple : aujourd'hui les 315
    lignes prennent 340 ms au total ; la tâche de nuit pourrait alerter si ce total double, comme
    elle le fait déjà pour la CI.
+
+## 10. Décisions de David (2026-12-06, « je valide tes recos »)
+
+1. **Rust** : rien n'est lancé. Toutes les mesures du § 3 se refont à la clôture de `lois-post-bac`,
+   machine au repos, une série à la fois.
+2. **iPhone** : mesuré à la reprise, dans la même campagne (petite page de développement qui
+   chronomètre le corpus).
+3. **Les six lenteurs du § 4.3** : pas de chantier, elles restent dans ce rapport. `bitLength` se
+   corrige à la première occasion où `normal/rational.ts` est touché. La binomiale à p décimal, la
+   régression exacte et le tirage normal sont signalés à `lois-post-bac` ; la dérivation (217 mises
+   au propre) à `fusion-moteurs`.
+4. **Tirage d'une loi normale** : l'inversion reste. À revoir seulement si le lot 3 de
+   `lois-post-bac` anime la simulation en continu, en commençant par le calcul du quantile.
+5. **Rust reste installé** sur le Mac mini (rustup, cible `wasm32-unknown-unknown`,
+   `wasm-bindgen-cli`, `wasm-opt`).
+6. **Relevé nocturne du temps de calcul du corpus** : oui, à faire à la reprise par une petite PR,
+   sur la convention de `pnpm durees` (référence changée par David seul, alerte au-delà de 1,5 fois).
+7. **Scripts du premier relevé** : copiés hors du dépôt dans `~/Coding/js/ubumaths-etude-rust-wasm/`
+   (trois dossiers : `mesures-symbolique`, `mesures-numerique`, `banc-wasm`).
+8. **Rappel de la reprise** : une ligne à ajouter par la session `lois-post-bac` dans la liste de
+   clôture de son journal : « refaire les mesures de `docs/wip/etude-moteur-rust-wasm.md` ».
