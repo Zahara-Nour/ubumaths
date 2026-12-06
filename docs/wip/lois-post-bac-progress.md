@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1c : revue corrigée, PR en cours d'ouverture._
+_Mis à jour le 2026-12-06, après #3715 (L1c)._
 
-- **État** : L1c codée, les 5 points de la revue Opus corrigés (tests rouges d'abord, § PR L1c « Revue ») ; tests verts, `check:incremental` 0, cliquet, doc système à jour.
-- **Prochaine action** : PR L1c ouverte → `pnpm pr:merger <n>` ; puis L1d (découpage du lot 1, § phase 0).
-- **En attente de David** : rien.
+- **État** : L1a à L1c mergées (L1c : quantiles au bloc ```loi et dans l'Atelier, revue Opus corrigée). Aucun worktree ouvert.
+- **Prochaine action** : L1d — approximations `.approcher X par N | P | Y`, deux lois superposées, correction de continuité (Q-L1-5) ; nouveau worktree `ubumaths-wt-lois-post-bac-l1d`.
+- **En attente de David** : rien. (Choix fait seul en L1c, à lui signaler s'il ne l'a pas vu : encadrement strict d'un tableau sans point d'avant/d'après → une unité plus loin.)
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; compiler du Typst avec cetz hors navigateur demande un faux XHR synchrone (essai jetable, rien au dépôt). Aucun dépôt d'`extern/` copié.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1c` · `feat/lois-post-bac-l1c`.
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
