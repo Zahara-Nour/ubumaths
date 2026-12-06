@@ -1015,6 +1015,11 @@ export function integrateDefinite(
 					"Impossible d'intégrer symboliquement ou numériquement : la fonction ne se calcule pas en nombres"
 				);
 			}
+			if (integrand.kind === 'unsure') {
+				return refused(
+					`Je ne sais pas calculer cette intégrale sur [${boundText(lower)} ; ${boundText(upper)}] : ${integrand.reason}`
+				);
+			}
 			if (integrand.kind === 'singular') {
 				return refused(
 					`L'intégrale diverge ou n'est pas définie sur [${boundText(lower)} ; ${boundText(upper)}] : ${integrand.reason}`

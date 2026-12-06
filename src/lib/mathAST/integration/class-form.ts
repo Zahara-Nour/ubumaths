@@ -14,7 +14,7 @@
  * @module mathAST/integration/class-form
  */
 
-import type { MathNode } from '../types';
+import type { MathNode, SuperscriptNode } from '../types';
 import type { Rational } from '../normal/types';
 import {
 	isAddition,
@@ -566,31 +566,25 @@ function overLnTerm(k: bigint, numerator: MathNode | null, denominator: MathNode
  * 2026-10-08) ; null sinon (forme développée gardée).
  *
  * - b = e, P et Q entiers : (x − 1)eˣ, (2x − 3)eˣ, −(x + 2)e⁻ˣ ;
+ * - b = e, cofacteur α sin u + β cos u (α, β rationnels non nuls) :
+ *   ½(sin x − cos x)eˣ, 1/13 (2 sin 3x − 3 cos 3x)e²ˣ (V17) ;
  * - b ≠ e, P·ln b et Q·(ln b)² entiers : 2ˣ(x/ln 2 − 1/(ln 2)²).
  */
 export function exponentialFactorForm(expr: MathNode, variable: string): MathNode | null {
-	const exponentials = findNodes(
-		expr,
-		(n) =>
-			isSuperscript(n) &&
-			containsVariable(n.superscript, variable) &&
-			!containsVariable(n.base, variable)
-	);
-	if (exponentials.length < 2) return null;
-	const e = exponentials[0];
-	if (!isSuperscript(e)) return null;
-	const hash = hashMathNode(e);
-	if (exponentials.some((n) => hashMathNode(n) !== hash)) return null;
-
-	let cofactor: MathNode;
+	const split = exponentialAndCofactor(expr, variable);
+	if (split === null) return null;
+	const { e, cofactor } = split;
 	let slope: MathNode;
 	try {
-		cofactor = canonicalForm(divide(expr, e, 'fraction'));
-		if (!containsVariable(cofactor, variable)) return null;
 		slope = differentiate(cofactor, { variable });
 	} catch {
 		return null;
 	}
+	if (isEulerConstant(e.base)) {
+		const trig = trigFactorForm(cofactor, e, variable);
+		if (trig !== null) return trig;
+	}
+
 	const atZero = substitute(cofactor, { [variable]: number('0') }, { maxIterations: 1 });
 	const x: MathNode = { type: 'variable', name: variable };
 
@@ -608,4 +602,121 @@ export function exponentialFactorForm(expr: MathNode, variable: string): MathNod
 	const terms = [overLnTerm(p.n, x, ln)];
 	if (q.n !== 0n) terms.push(overLnTerm(q.n, null, power(ln, number('2'))));
 	return multiply(e, delimiter('parentheses', sumOf(terms)), 'implicit');
+}
+
+/**
+ * ½(sin x − cos x)eˣ seulement (V17) : la forme eᵛ·trig d'`exponentialFactorForm`,
+ * pour la dernière étape du « Comment ? » (même écriture que la réponse) ; null
+ * pour toute autre forme.
+ */
+export function exponentialTrigFactorForm(expr: MathNode, variable: string): MathNode | null {
+	const split = exponentialAndCofactor(expr, variable);
+	if (split === null || !isEulerConstant(split.e.base)) return null;
+	return trigFactorForm(split.cofactor, split.e, variable);
+}
+
+/** E = bᵘ présente au moins deux fois dans F (toujours la même), et F/E qui dépend de la variable */
+function exponentialAndCofactor(
+	expr: MathNode,
+	variable: string
+): { e: SuperscriptNode; cofactor: MathNode } | null {
+	const exponentials = findNodes(
+		expr,
+		(n) =>
+			isSuperscript(n) &&
+			containsVariable(n.superscript, variable) &&
+			!containsVariable(n.base, variable)
+	);
+	if (exponentials.length < 2) return null;
+	const e = exponentials[0];
+	if (!isSuperscript(e)) return null;
+	const hash = hashMathNode(e);
+	if (exponentials.some((n) => hashMathNode(n) !== hash)) return null;
+
+	let cofactor: MathNode;
+	try {
+		cofactor = canonicalForm(divide(expr, e, 'fraction'));
+	} catch {
+		return null;
+	}
+	if (!containsVariable(cofactor, variable)) return null;
+	return { e, cofactor };
+}
+
+/** Plus grand diviseur commun de deux entiers positifs */
+function gcdPositive(a: bigint, b: bigint): bigint {
+	return b === 0n ? a : gcdPositive(b, a % b);
+}
+
+/** n·T (n entier non nul), signe à part */
+function integerTimes(n: bigint, node: MathNode): SignedTerm {
+	const negative = n < 0n;
+	const magnitude = negative ? -n : n;
+	return {
+		negative,
+		node: magnitude === 1n ? node : multiply(number(magnitude.toString()), node, 'implicit')
+	};
+}
+
+/**
+ * Cofacteur α sin u + β cos u (même u, α et β rationnels non nuls) de E = eᵛ :
+ * k (a sin u + b cos u) E, k rationnel commun (a, b entiers premiers entre
+ * eux), sinus en tête sauf s'il est seul négatif ; k < 0 quand les deux le
+ * sont. null pour toute autre forme.
+ */
+function trigFactorForm(cofactor: MathNode, e: MathNode, variable: string): MathNode | null {
+	const trigs = findNodes(cofactor, (n) => isFunction(n) && (n.name === 'sin' || n.name === 'cos'));
+	const sinNode = trigs.find((n) => isFunction(n) && n.name === 'sin');
+	const cosNode = trigs.find((n) => isFunction(n) && n.name === 'cos');
+	if (!sinNode || !cosNode || !isFunction(sinNode) || !isFunction(cosNode)) return null;
+	const argument = hashMathNode(sinNode.args[0]);
+	if (trigs.some((n) => isFunction(n) && hashMathNode(n.args[0]) !== argument)) return null;
+
+	// sin u, cos u remplacés par deux symboles : α, β = dérivées partielles constantes
+	const sinHash = hashMathNode(sinNode);
+	const cosHash = hashMathNode(cosNode);
+	const S = '__trigS';
+	const C = '__trigC';
+	const symbolic = mapNode(cofactor, (n) => {
+		const hash = isFunction(n) ? hashMathNode(n) : null;
+		if (hash === sinHash) return { type: 'variable', name: S };
+		if (hash === cosHash) return { type: 'variable', name: C };
+		return n;
+	});
+	if (containsVariable(symbolic, variable)) return null;
+	let alpha: Rational | null;
+	let beta: Rational | null;
+	let rest: Rational | null;
+	try {
+		alpha = exactRational(differentiate(symbolic, { variable: S }));
+		beta = exactRational(differentiate(symbolic, { variable: C }));
+		rest = exactRational(
+			substitute(symbolic, { [S]: number('0'), [C]: number('0') }, { maxIterations: 1 })
+		);
+	} catch {
+		return null;
+	}
+	if (alpha === null || beta === null || rest === null) return null;
+	if (alpha.n === 0n || beta.n === 0n || rest.n !== 0n) return null;
+
+	const abs = (v: bigint): bigint => (v < 0n ? -v : v);
+	const denominator = (alpha.d * beta.d) / gcdPositive(alpha.d, beta.d);
+	const both = alpha.n < 0n && beta.n < 0n;
+	const k: Rational = {
+		n: (both ? -1n : 1n) * gcdPositive(abs(alpha.n), abs(beta.n)),
+		d: denominator
+	};
+	const a = divRational(alpha, k);
+	const b = divRational(beta, k);
+	if (a.d !== 1n || b.d !== 1n) return null;
+	const sinTerm = integerTimes(a.n, sinNode);
+	const cosTerm = integerTimes(b.n, cosNode);
+	const inner = sumOf(sinTerm.negative ? [cosTerm, sinTerm] : [sinTerm, cosTerm]);
+	const body = multiply(delimiter('parentheses', inner), e, 'implicit');
+	const magnitude: Rational = { n: abs(k.n), d: k.d };
+	const product =
+		magnitude.n === 1n && magnitude.d === 1n
+			? body
+			: multiply(rationalToNode(magnitude), body, 'implicit');
+	return k.n < 0n ? opposite(product) : product;
 }

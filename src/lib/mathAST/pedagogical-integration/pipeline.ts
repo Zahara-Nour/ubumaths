@@ -87,6 +87,7 @@ import type { Rational } from '../normal/types';
 import { toLatex } from '../latex-generator';
 import { factorPolynomial, factorizationToNode, integerLinearFactorNode } from '../factor';
 import { tidyTerms } from '../tidy/terms';
+import { exponentialTrigFactorForm } from '../integration/class-form';
 import { requestedForm } from '../requested-form';
 import type { RequestedForm } from '../requested-form';
 import { flattenProductShallow } from '../flatten';
@@ -509,11 +510,11 @@ function developAndFactor(raw: MathNode, ctx: DispatchContext): SimplifyRewritin
 			exponentialFactors(term).some((f) => sameExponential(f, exponential));
 		const carrying = terms.filter(({ term }) => carries(term));
 		const others = terms.filter(({ term }) => !carries(term));
-		const group = runSimplifyIntent(
-			others.length === 0 ? developed : signedSum(carrying),
-			'factoriser',
-			ctx
-		);
+		const carried = others.length === 0 ? developed : signedSum(carrying);
+		// ½(sin x − cos x)eˣ : l'écriture de la réponse (V17), pas (sin x/2 − cos x/2)eˣ
+		const group =
+			exponentialTrigFactorForm(carried, ctx.variable) ??
+			runSimplifyIntent(carried, 'factoriser', ctx);
 		if (group && hasFactor(group, exponential)) {
 			const rest = others.map(({ term, sign }) => ({ term: tidyTerms(term), sign }));
 			// Une seule écriture de l'exposant dans l'étape : celle de la primitive brute

@@ -325,7 +325,8 @@ lycée de la calculatrice : refusées (décision 13).
   la grille. 200 lignes au plus (`MAX_ROWS`).
 - **Ligne posée** (`statsLineOf`) : `.stats v1 ; v2 ; … [: e1 ; e2 ; …]`, les lignes vides sautées ;
   une case qui n'est pas un nombre écrit (lettre, `;`, case à trous vide) est marquée et choisie,
-  « Écris un nombre. » (K11a-E1) ; aucune donnée : « Entre au moins une valeur. » ; les autres
+  « Écris un nombre. » (K11a-E1), trop imbriquée aussi (`SecurityError` du parseur rattrapée,
+  L150) ; aucune donnée : « Entre au moins une valeur. » ; les autres
   refus du registre mot pour mot (effectif négatif, total nul).
 - **Résumé** (décision 16) : collège = effectif total, moyenne, médiane, minimum, maximum,
   étendue ; lycée = en plus Q1, Q3, écart interquartile, écart type (ni variance ni déciles,
