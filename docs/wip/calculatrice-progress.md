@@ -5,14 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, phase 0 de K9 écrite._
+_Mis à jour le 2026-12-06, K9a écrite (avant PR)._
 
-- **État** : K9 (Résoudre) choisie par David (« je te laisse choisir »). Phase 0 écrite :
-  § « K9 — phase 0 », sonde de 60 lignes dans la vraie ligne de Calculs (test jetable supprimé).
-- **Prochaine action** : K9a validée → tests rouges, puis écriture (registre puis calculatrice).
-- **En attente de David** : rien (phase 0 validée le 2026-12-06).
-- **Pièges en cours** : aucun solveur de systèmes dans mathAST ; en DEG, `résoudre cos(x) = 1/2`
-  répond en radians (seule la voie par f est juste). Écarts V218, L149, L150, L151 au registre.
+- **État** : K9a (Résoudre : équations et inéquations) écrite, tests verts, vue à l'écran ;
+  revue `code-reviewer` Opus en cours. § « K9a — écriture ».
+- **Prochaine action** : revue `code-reviewer` Opus de la branche (la relancer si son rapport
+  n'est pas dans ce journal), corriger, PR, merge ; puis K9b (systèmes 2 × 2, solveur neuf au
+  registre) ou K10 Suites, au choix de David.
+- **En attente de David** : savoir que l'Atelier répond aussi `e^x > 5` → `S = ]ln 5 ; +∞[`
+  (avant : `x > ln 5 ≈ 1,61`) ; le seuil `n > … ≈` reste pour les suites.
+- **Pièges en cours** : aucun solveur de systèmes dans mathAST. Écarts V218, L149, L150, L151 au
+  registre.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k9`, `feat/calculatrice-k9`.
 
 ---
@@ -2206,3 +2209,36 @@ comme Calculs. Comportements ci-dessous validés.
 - État gardé dans le navigateur (Zod, 50 résolutions au plus), dans une question : état local.
 - **Revue** : `code-reviewer` Opus (registre mathAST + correction de réponses). Vu à l'écran :
   `pnpm voir` / sonde Playwright Chromium, iPhone et ordinateur.
+
+### K9a — écriture (2026-12-06, branche `feat/calculatrice-k9`)
+
+- **Registre** (agent `mathast-expert`, Opus ; tests `web-repl-solve-k9.test.ts`, 17 rouges sur
+  25 avant) : `ln(x) > 2` → `S = ]e² ; +∞[`, `eˣ > 2` → `S = ]ln 2 ; +∞[` — la forme seuil
+  `… > … ≈ …` (`thresholdOf`, `solve-latex.ts`) ne vaut plus que pour le rang `n` d'une suite
+  (`SEQUENCE_RANK`). ⚠️ **Change aussi l'Atelier** : `e^x > 5` y répondait `x > ln(5) ≈ 1,61`
+  (décision « seuils » du 2026-10-09, pensée pour les suites) ; 4 cas de
+  `seuils-ecriture.test.ts` / `radicaux-lycee.test.ts` passent à l'ensemble. **À dire à David.**
+  V197 corrigé (`isComputedFloat` : borne approchée → `S ≈`, 4 décimales) et clos au registre.
+  `quantities` aussi avec `dans` (ensemble fini, radians : `intervalSolutionQuantities`).
+- **Conduite** : `solutionQuantities` (`line.ts`) passe les solutions rangées de `.résoudre` à la
+  calculatrice seule (`fullPrecision`).
+- **Calculatrice** : `resoudre.ts` (refus avant le registre : signe, deux signes, deux inconnues,
+  paramètre, trigonométrie en DEG ; « sur » → « dans » ; recherche entre −10 et 10 et sa phrase ;
+  trop de solutions > 20 ; approchée à 7 chiffres d'après `quantities` ; `solveLineOf` /
+  `requestOf`), branché dans `runCalculsLine` (`solveOutcome`). `READY_APPS` + `resoudre`.
+  `ResoudreApp.svelte` (historique, cases « de » / « à », saisie et clavier, RAD / DEG, copie dans
+  une question), bloc de 12 touches + famille « Résoudre » dans Outils (`keyboard.ts`), état
+  `resoudre` (Zod, lycée, 50 lignes, borne forgée vidée), panneau d'une question. Décision 32 :
+  bouton « Résoudre » dans « f est déjà définie » (K9-N4).
+- **Tests** : `resoudre.test.ts` (24, rouges avant), `resoudre.svelte.test.ts` (8), storage (+3),
+  keyboard (+1) ; `calculs.test.ts` / `calculs-conduite.test.ts` suivent (résoudre n'est plus
+  refusée au lycée). Défaut trouvé par les tests : l'équation en cours perdue après la borne « à »
+  (le champ se vidait derrière le retour) → `submitBound` rend `false`. Course dans
+  `calculatrice.svelte.test.ts` (taper avant que le champ ait posé ses écoutes) : `readyField`.
+- **Vu à l'écran** (sonde Playwright Chromium, téléphone 390 et ordinateur 1440, serveur du
+  worktree, 0 erreur de console) : `x² − 4x + 1 = 3` → `S = {2 − √6 ; 2 + √6} ≈ {−0,4494897 ;
+4,449490}`, `ln(x) > 2` → `S = ]e² ; +∞[`, `x·eˣ = 1` → `S ≈ {0,5671}` + phrase, `x + y = 1` →
+  refus, `cos(x) = 1/2` sur [0 ; 2π] par les cases → `{π/3 ; 5π/3} ≈ {1,047198 ; 5,235988}`.
+- **Doc** : `mathast/README.md` (seuil du rang n, quantities avec `dans`, V197), `atelier.md`
+  (seuil). Écarts de choix : bouton « Vider l'intervalle » ; l'approchée suit aussi une réponse
+  avec `dans` (le registre la range désormais).
