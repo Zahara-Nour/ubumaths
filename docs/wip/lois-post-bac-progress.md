@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-06, L1f-a en cours (PR à ouvrir)._
 
 - **État** : L1a à L1e mergées, #3725, #3728. L1f découpée en deux : **L1f-a** (F dessinée à côté de la loi, quantile lu sur F, écran et PDF) codée, testée, vue à l'écran et dans le PDF ; **L1f-b** : le curseur qui relie les deux dessins, et le bouton de l'Atelier.
-- **Prochaine action** : la revue (Sonnet) de L1f-a a été lancée avant un `/clear` : son rapport est perdu, la relancer sur la branche (`git diff origin/main`), corriger, puis PR L1f-a et merge ; puis L1f-b.
+- **Prochaine action** : traiter la revue Sonnet de L1f-a (§ « PR L1f-a », « Revue »), puis PR L1f-a et merge ; puis L1f-b.
 - **En attente de David** : les 6 choix faits en codant de L1f-a (§ « PR L1f-a »).
 - **Pièges en cours** : `test:verifs` : passer le CHEMIN du fichier (`e2e/verifs/lois-post-bac.spec.ts`) ; serveur par `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5178` (5176 et 5177 pris par d'autres worktrees), `VERIFS_PORT=5178` ; `Fraction.parse` plafonne à 15 chiffres ; PDF vu par `scripts/fiches/compile-prod.mjs` sur un .typ fait par un script tsx (`generateStatChartTypst`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1f`, `feat/lois-post-bac-l1f`.
@@ -293,6 +293,18 @@ Worktree `ubumaths-wt-lois-post-bac-l1f`, branche `feat/lois-post-bac-l1f`. Phas
      grands ne tiennent pas dans une colonne).
   6. Atelier : `.uniforme` et `.exponentielle` écrivaient déjà `répartition: oui` ; elles
      montrent donc maintenant les deux dessins côte à côte. Les autres commandes, au bouton (L1f-b).
+
+- **Revue Sonnet (2026-12-06), aucun bloquant** — à traiter avant la PR :
+  1. Typst : déjà compilé par `compile-prod.mjs` (pages vues) ; rien à faire, sinon un test qui compile.
+  2. **Lecture perdue en silence** : G(0,2), `P(X ⩽ ?) = 0,95` → k = 14, hors du cadre de F (0 à 11) : aucune lecture, aucune mention (filtre `mark.x > frame.xMax` de `cdfChart`). Vérifier
+     d'abord ce que font déjà les bâtons (L1c) dans ce cas, puis même règle pour F (mention ou rien).
+  3. Escalier coupé (G(0,2)) : le dernier palier va de 10 à 11 = F(10), ce qui est JUSTE (saut
+     suivant en 11) ; la mention « valeurs suivantes non représentées » est déjà dessous. Finding
+     écarté, à dire dans la PR.
+  - Mineurs : filtre `series !== 1` sans test ; libellé de bâton illisible par `Number()` → pas de F
+    sans le dire ; 11 graduations serrées en taille `petite` (vu dans le PDF : lisible) ; étiquette
+    de lecture près de `xMax` qui peut déborder ; bâtons et escalier non alignés horizontalement
+    (axe par rang contre axe numérique).
 
 ## À la clôture
 
