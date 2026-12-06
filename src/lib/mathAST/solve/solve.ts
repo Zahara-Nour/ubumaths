@@ -1922,7 +1922,7 @@ function filterSolutionsByDomain(
 	// Une famille, gardée ou écartée, c'est une infinité de solutions : la
 	// liste d'une période réduite à un membre n'en fait pas une solution unique
 	const newStatus: import('./types').SolutionStatus =
-		kept.length === 0
+		kept.length === 0 && !hasPeriodicFamily(result)
 			? 'no-solution'
 			: kept.length === 1 && !hasPeriodicFamily(result)
 				? 'unique'

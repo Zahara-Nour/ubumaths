@@ -1572,18 +1572,11 @@ export class SolveCommand extends BaseCommand {
 		}
 	}
 
-	/** Le solveur trouve-t-il une famille périodique de solutions ? */
-	private hasPeriodicSolutions(equation: RelationNode, variable: string): boolean {
-		try {
-			return solve(equation, { variable }).periodicSolutions !== undefined;
-		} catch {
-			return false;
-		}
-	}
-
 	/**
 	 * Le solveur a trouvé une famille périodique, gardée ou écartée (`cos x/√x`) :
-	 * ses solutions ne se cherchent pas par balayage (PR C10b-1).
+	 * ses solutions ne se cherchent pas par balayage (PR C10b-1), ni ne
+	 * s'énumèrent sur un ensemble non borné (`√(x − 2) cos x = 0 dans
+	 * [0 ; +∞[` rendait {2 ; 3π/2}, revue de la PR 2 d'ecarts-mathast-solveur).
 	 */
 	private hasPeriodicFamily(equation: RelationNode, variable: string): boolean {
 		try {
@@ -1772,7 +1765,7 @@ export class SolveCommand extends BaseCommand {
 		// Une famille périodique sur un ensemble NON borné (`sin(x) = 0` sur
 		// [0 ; +∞[) : `findZeros` n'en rendrait que les premiers termes — une
 		// réponse finie, donc fausse (revue du lot 2 de l'intervalle)
-		if (!bounded && this.hasPeriodicSolutions(equation, variable)) {
+		if (!bounded && this.hasPeriodicFamily(equation, variable)) {
 			return {
 				success: false,
 				output: '',

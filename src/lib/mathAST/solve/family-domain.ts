@@ -239,7 +239,10 @@ export function familyOnCuts(
 	const memberRanks = (base: number): number[] =>
 		cuts.removedPoints.flatMap((point) => {
 			const value = valueOf(point);
-			const rank = value === null ? null : rankOf(value, base, period);
+			// Un point sans valeur : on ne sait pas s'il est membre, on le compte
+			// (rang NaN, jamais un rang écrit), comme `isRemoved`
+			if (value === null) return [Number.NaN];
+			const rank = rankOf(value, base, period);
 			return rank === null ? [] : [rank];
 		});
 	const touched = bases.some((base) => {
@@ -264,6 +267,7 @@ export function familyOnCuts(
 	const base = valueOf(baseSolution);
 	if (base === null || !Number.isFinite(period) || period <= 0) return null;
 	const ranks = [...new Set(memberRanks(base))].sort((a, b) => a - b);
+	if (ranks.some((rank) => Number.isNaN(rank))) return null;
 	const withIsolated = (restricted: Omit<RestrictedSolutionFamily, 'isolatedSolutions'>) => ({
 		kind: 'restricted' as const,
 		family: { ...restricted, ...(isolated.length > 0 ? { isolatedSolutions: isolated } : {}) }

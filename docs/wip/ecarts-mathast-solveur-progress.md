@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 mergée (#3716) ; PR 2 (V145 à V149) à faire
+status: PR 1 mergée (#3716) ; PR 2 (V145 à V149) en revue
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3716._
+_Mis à jour le 2026-12-06, PR 2 en cours._
 
-- **État** : PR 1 (V164 + socle du signe) mergée (#3716) : règles affine / trinôme / somme / a^u > 0, signe facteur par facteur, forme écrite d'un produit comparé à 0, f′ factorisée reprise si f′ lue « nulle ». Limite connue notée au journal (forme développée écrite, non inscrite).
-- **Prochaine action** : PR 2, familles périodiques (V145 à V149), dans un nouveau worktree `ubumaths-wt-ecarts-mathast-solveur-periodiques`. Puis PR 3 (V141, V142, V150, V197, V198).
-- **En attente de David** : rien (phase 0 validée).
-- **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`. `canonicalForm` DÉVELOPPE les produits, et `differentiate` rend f′ développée : le signe se lit sur la forme écrite ou factorisée.
-- **Worktree / branche** : aucun (celui de la PR 1 retiré) ; PR 2 : `git worktree add -b fix/ecarts-mathast-solveur-periodiques ../ubumaths-wt-ecarts-mathast-solveur-periodiques origin/main`.
+- **État** : PR 1 mergée (#3716). PR 2 (V145 à V149) écrite, revue opus faite et corrigée, tests verts ; ouverture de la PR en cours.
+- **Prochaine action** : ouvrir la PR 2, CI verte → merger ; puis barrer V145 à V149 au registre (commit doc sur `main`, avec le n° de PR). Puis PR 3 (V141, V142, V150, V197, V198).
+- **En attente de David** : rien (phase 0 validée). Signalé : domaine écrit « −1 + π/4 + kπ/2 » (comme `tan(2x+2)`), pas « π/4 − 1 ».
+- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`. Famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`, jamais `periodicSolutions` ; tout lecteur qui refuse une famille teste `hasPeriodicFamily`.
+- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-periodiques` · `fix/ecarts-mathast-solveur-periodiques`.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
@@ -85,6 +85,7 @@ PR 3 le reste (V141, V142, V150, V197, V198).
 - Statut : une famille (gardée ou écartée) n'est jamais « unique » (`filterSolutionsByDomain`).
 - Piège : le numérateur d'un quotient peut rendre une famille ÉCARTÉE (`cos x · √(sin x)`) ; le quotient doit la propager (`periodique-non-borne.test.ts` l'a vu).
 - Tests : `familles-coupees-par-le-domaine.test.ts` (23, dont 22 rouges sur `origin/main`, vérifié dans un worktree jetable) ; `points-isoles-et-poles.test.ts` mis à jour (il affirmait `S = {π}`).
+- Revue `code-reviewer` (opus) : **important 1** — `… dans [0 ; +∞[` rendait {2 ; 3π/2} (garde `hasPeriodicSolutions` sur `periodicSolutions` seul, régression) → `hasPeriodicFamily`. **Important 2** — `sin x / (x(x − π))` disait « toutes les racines annulent le dénominateur » (antérieur) : la famille reste écartée, liste vide, statut `multiple` ; `filterSolutionsByDomain` et `sign/helpers/zeros.ts` ne la lisent plus comme « aucun zéro ». Mineurs : `analysis/roots.ts` énumère la famille écartée (membres définis et nuls) ; un point retiré sans valeur refuse. Mineur 5 (`{5\pi}/2` en texte) : écrivain texte, antérieur, non traité.
 
 ### 2026-12-06 — PR 1 : revue et ouverture
 

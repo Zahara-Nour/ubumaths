@@ -60,7 +60,7 @@ export function findRoots(
 	xMin: number,
 	xMax: number
 ): RootResult[] {
-	const exactRoots = solveExactRoots(expression, variable, xMin, xMax);
+	const exactRoots = solveExactRoots(expression, variable, xMin, xMax, compiledFn);
 	const numericRoots = findNumericRoots(compiledFn, variable, xMin, xMax);
 	return deduplicateRoots(exactRoots, numericRoots);
 }
@@ -73,7 +73,8 @@ function solveExactRoots(
 	expression: MathNode,
 	variable: string,
 	xMin: number,
-	xMax: number
+	xMax: number,
+	compiledFn: CompiledFn
 ): RootResult[] {
 	// Skip symbolic solving for overly complex ASTs (e.g., from intersectLF with float coefficients).
 	// solve() can hang on deeply nested expressions with non-integer number nodes.
@@ -107,9 +108,14 @@ function solveExactRoots(
 			roots.push({ x: xNum, exact: sol.exact });
 		}
 
-		// Periodic solutions (e.g., sin(x) = 0 -> x = k*pi)
-		if (result.periodicSolutions) {
-			const { baseSolutions, periodNumeric } = result.periodicSolutions;
+		// Periodic solutions (e.g., sin(x) = 0 -> x = k*pi). Une famille écartée
+		// (`√x sin x` : membres hors du domaine) s'énumère aussi, en ne gardant
+		// que les membres où la fonction est définie : le balayage numérique
+		// ne voit pas une racine double (`(√x sin x)²`).
+		const dropped = result.periodicSolutions === undefined;
+		const family = result.periodicSolutions ?? result.droppedPeriodicSolutions;
+		if (family) {
+			const { baseSolutions, periodNumeric } = family;
 			for (const base of baseSolutions) {
 				const baseNum = base.approximate ?? evaluateToNumber(base.value);
 				if (baseNum === null) continue;
@@ -120,6 +126,7 @@ function solveExactRoots(
 					const xNum = baseNum + k * periodNumeric;
 					if (xNum < xMin - DEDUP_TOLERANCE || xNum > xMax + DEDUP_TOLERANCE) continue;
 					if (roots.some((r) => Math.abs(r.x - xNum) < DEDUP_TOLERANCE)) continue;
+					if (dropped && !definedZero(compiledFn, variable, xNum)) continue;
 
 					roots.push({ x: xNum, exact: false });
 				}
@@ -130,6 +137,15 @@ function solveExactRoots(
 	} catch {
 		return [];
 	}
+}
+
+/** Écart sous lequel la valeur d'un membre d'une famille écartée compte pour nulle. */
+const DROPPED_MEMBER_TOLERANCE = 1e-9;
+
+/** La fonction est définie en x, et nulle (membre d'une famille écartée). */
+function definedZero(compiledFn: CompiledFn, variable: string, x: number): boolean {
+	const y = compiledFn({ [variable]: x });
+	return Number.isFinite(y) && Math.abs(y) < DROPPED_MEMBER_TOLERANCE;
 }
 
 function evaluateToNumber(node: MathNode): number | null {

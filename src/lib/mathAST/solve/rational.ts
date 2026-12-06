@@ -207,6 +207,21 @@ export function tryRationalDecomposition(
 	if (validSolutions.length === 0) {
 		const onQuotientDomain = onDomain();
 		if (onQuotientDomain !== null) return onQuotientDomain;
+		// Une famille dont la liste d'une période n'a que des pôles n'est pas
+		// sans solution : `sin x / (x(x − π))` a 2π, −π… La famille reste
+		// écartée, et l'affichage refuse au lieu de dire « pas de solution ».
+		const candidate = numResult.periodicSolutions ?? numResult.droppedPeriodicSolutions;
+		if (candidate !== undefined) {
+			return {
+				variable,
+				status: 'multiple',
+				solutions: [],
+				equationType: 'rational',
+				strategy: 'algebraic',
+				steps: [...recorder.getStepsFiltered(opts.verbosity), ...numResult.steps],
+				droppedPeriodicSolutions: candidate
+			};
+		}
 		return {
 			variable,
 			status: 'no-solution',

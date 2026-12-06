@@ -115,6 +115,26 @@ describe('V149 — quotient : la famille privée d’un point, rangs ℤ* ou ℕ
 	});
 });
 
+describe('Revue de la PR : jamais une liste finie ni « pas de solution » pour une famille', () => {
+	it.each([
+		// Ensemble non borné : la famille coupée ne s'énumère pas
+		'\\sqrt{x-2}\\cos(x)=0 dans [0;+\\infty[',
+		'\\frac{\\sin(x)}{x}=0 dans [1;+\\infty[',
+		// Toute la liste d'une période tombe sur des pôles (2π, −π… restent)
+		'\\frac{\\sin(x)}{x(x-\\pi)}=0',
+		'\\frac{\\cos(x)}{(x-\\frac{\\pi}{2})(x+\\frac{\\pi}{2})}=0'
+	])('%s : refus honnête', (equation) => {
+		const shown = answer(`.résoudre ${equation}`);
+		expect(shown).toContain('Une infinité de solutions');
+	});
+
+	it('sin x / (x(x − π)) sur [0 ; 7] : 2π', () => {
+		expect(answer('.résoudre \\frac{\\sin(x)}{x(x-\\pi)}=0 dans [0;7]')).toBe(
+			'S=\\left\\{2\\pi\\right\\}'
+		);
+	});
+});
+
 describe('La famille coupée reste ÉCARTÉE pour les autres lecteurs du solveur', () => {
 	/** Le résultat du solveur pour une équation en LaTeX. */
 	function solved(latex: string) {
