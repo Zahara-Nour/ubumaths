@@ -476,6 +476,11 @@ export interface LawScene extends SceneCommon {
 	 */
 	cdfChart?: CdfScene;
 	/**
+	 * L'Atelier (L1f-b) : `cdfChart` calculée mais repliée, montrée par le bouton
+	 * « Répartition » de la ligne ; absente partout ailleurs
+	 */
+	cdfHidden?: true;
+	/**
 	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
 	 * un tableau (K12b) : pour chaque
 	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
@@ -631,6 +636,25 @@ export interface CdfScene extends SceneCommon {
 	ticks: SceneTick[];
 	axisTitles: { x: string | null; y: string };
 	color: CourbeColor;
+	/**
+	 * Le curseur qui relie les deux dessins (L1f-b, phase 0 § 6f) : ses
+	 * positions de gauche à droite, et le rang de départ (la médiane) ; absent :
+	 * pas de curseur (deux lois superposées, Q-F-2)
+	 */
+	cursor?: { stops: CdfCursorStop[]; start: number };
+}
+
+/** Une position du curseur de la fonction de répartition (L1f-b) */
+export interface CdfCursorStop {
+	x: number;
+	/** x écrit (« 1,2 », « −1,5 ») */
+	xText: string;
+	/** F(x) */
+	level: number;
+	/** F(x) en court, pour l'axe vertical (« 0,885 », « 1 », « 3,2 × 10⁻⁵ ») */
+	levelText: string;
+	/** « F(1,2) = P(Y ⩽ 1,2) ≈ 0,885 », écrit comme `P(Y ⩽ 1,2)` tapé */
+	text: string;
 }
 
 /**
@@ -3519,6 +3543,11 @@ function cdfChart(
 		readings.length === 0
 			? ''
 			: ` ; ${readings.map((reading) => `F(${reading.text.split(' ')[0]}) = ${reading.levelText}, ${reading.text}`).join(' ; ')}`;
+	// Deux lois superposées : pas de curseur pour l'instant (Q-F-2)
+	const cursor =
+		law.approximation === undefined
+			? cdfCursor(law, frame, points !== null ? null : steps!.slice(1), locale)
+			: null;
 	return {
 		kind: 'repartition',
 		title: null,
@@ -3535,8 +3564,177 @@ function cdfChart(
 		xTicks: frame.xTicks,
 		ticks,
 		axisTitles: { x: null, y: text.cdfAxis },
-		color: spec.color
+		color: spec.color,
+		...(cursor !== null && { cursor })
 	};
+}
+
+/** En deçà de cette marge sous 0,5, F n'a pas encore atteint la médiane (flottants) */
+const MEDIAN_TOLERANCE = 1e-12;
+
+/**
+ * Les positions du curseur (L1f-b, § 6f) : loi à densité, un pas rond (la
+ * puissance de 10 la plus proche du centième de la largeur) d'un bord à
+ * l'autre ; loi discrète, les valeurs des bâtons (`steps`, le premier palier
+ * à 0 retiré). Départ : la médiane. Null si la loi n'a aucune position.
+ */
+function cdfCursor(
+	law: LawData,
+	frame: { xMin: number; xMax: number },
+	steps: { from: number; y: number }[] | null,
+	locale: ContentLocale
+): CdfScene['cursor'] | null {
+	const value = cursorValue(law, locale);
+	let xs: number[];
+	if (steps === null) {
+		const step = 10 ** Math.round(Math.log10((frame.xMax - frame.xMin) / 100));
+		xs = [];
+		const last = Math.floor(frame.xMax / step + 1e-9);
+		for (let k = Math.ceil(frame.xMin / step - 1e-9); k <= last; k++) {
+			xs.push(Number((k * step).toPrecision(12)));
+		}
+	} else {
+		xs = steps.map((step) => step.from);
+	}
+	if (xs.length === 0) return null;
+	const stops = xs.map((x, i): CdfCursorStop => {
+		const xText = formatTick(x, locale);
+		const { level, text } = value(x, xText, steps?.[i].y ?? null);
+		return {
+			x,
+			xText,
+			level,
+			levelText: shortProbability(text),
+			text: `F(${xText}) = P(${law.variable} ⩽ ${xText}) ${text}`
+		};
+	});
+	let start: number;
+	if (steps === null) {
+		start = 0;
+		stops.forEach((stop, i) => {
+			if (Math.abs(stop.level - 0.5) < Math.abs(stops[start].level - 0.5)) start = i;
+		});
+	} else {
+		start = stops.findIndex((stop) => stop.level >= 0.5 - MEDIAN_TOLERANCE);
+		if (start === -1) start = stops.length - 1;
+	}
+	return { stops, start };
+}
+
+/** « ≈ 0,885 » → « 0,885 » ; « = 2/5 = 0,4 » → « 0,4 » ; « ≈ 1 (l’événement…) » → « 1 » */
+function shortProbability(text: string): string {
+	const head = text.split(' (')[0];
+	return head
+		.split(/(?:^|\s)[=≈]\s/)
+		.at(-1)!
+		.trim();
+}
+
+/**
+ * F(x) et son écriture après l'événement, pour le curseur : comme `P(X ⩽ x)`
+ * tapé — par les queues (« ≈ 0,885 », « ≈ 1 (l’événement contraire…) »),
+ * en valeur exacte pour la loi uniforme (« = 2/5 = 0,4 ») ; une loi discrète
+ * sans queues (somme calculée) : le cumul des bâtons (`cumulated`).
+ */
+function cursorValue(
+	law: LawData,
+	locale: ContentLocale
+): (x: number, xText: string, cumulated: number | null) => { level: number; text: string } {
+	const density = law.density;
+	if (density?.law.family === 'uniform') {
+		const a = Fraction.parse(density.law.a) ?? Fraction.ZERO;
+		const b = Fraction.parse(density.law.b) ?? Fraction.ONE;
+		return (x, xText) => {
+			const high = Fraction.parse(xText.replace('−', '-').replace(',', '.')) ?? Fraction.ZERO;
+			const value = uniformDensityProbability(a, b, null, high);
+			return {
+				level: value.toNumber(),
+				text: exactProbabilityText(value, density.places, locale)
+			};
+		};
+	}
+	const tailed = cursorTailLaw(law);
+	if (tailed !== null) {
+		return (x) => {
+			const probability = eventProbability(tailed.law, { low: null, high: x });
+			return {
+				level: probability.value,
+				text: floatProbabilityText(probability, tailed.places, locale)
+			};
+		};
+	}
+	return (_x, _xText, cumulated) => {
+		const level = Math.min(cumulated ?? 0, 1);
+		const probability: FloatProbability = {
+			value: level,
+			complement: 1 - level,
+			possible: level > 0,
+			complementPossible: level < 1
+		};
+		return { level, text: floatProbabilityText(probability, 3, locale) };
+	};
+}
+
+/** La loi vue par ses queues pour le curseur, et ses décimales ; null : pas de queues */
+function cursorTailLaw(law: LawData): { law: TailLaw; places: number } | null {
+	const density = law.density;
+	if (density) {
+		if (density.law.family === 'exponential') {
+			const lambda = Fraction.parse(density.law.lambda)?.toNumber() ?? 1;
+			return {
+				law: {
+					tails: (x) =>
+						x <= 0
+							? { lower: 0, upper: 1 }
+							: { lower: -Math.expm1(-lambda * x), upper: Math.exp(-lambda * x) },
+					support: { low: 0, high: Infinity },
+					discrete: false
+				},
+				places: density.places
+			};
+		}
+		const tails = densityTailLaw(density.law);
+		return tails === null ? null : { law: tails, places: density.places };
+	}
+	if (law.binomial) {
+		const p = Fraction.parse(law.binomial.p)?.toNumber() ?? 0;
+		return { law: binomialTailLaw(law.binomial.n, p), places: law.binomial.places };
+	}
+	if (law.poisson) {
+		const lambda = Fraction.parse(law.poisson.lambda)?.toNumber() ?? 1;
+		return { law: poissonTailLaw(lambda), places: law.poisson.places };
+	}
+	if (law.geometric) {
+		// P(X > k) = (1 − p)^k, à partir de 1
+		const logQ = Math.log1p(-(Fraction.parse(law.geometric.p)?.toNumber() ?? 0));
+		return {
+			law: {
+				tails: (k) =>
+					k < 1
+						? { lower: 0, upper: 1 }
+						: { lower: -Math.expm1(k * logQ), upper: Math.exp(k * logQ) },
+				support: { low: 1, high: Infinity },
+				discrete: true
+			},
+			places: law.geometric.places
+		};
+	}
+	if (law.uniform) {
+		const { a, b } = law.uniform;
+		const count = b - a + 1;
+		return {
+			law: {
+				tails: (k) => {
+					const below = Math.min(Math.max(Math.floor(k) - a + 1, 0), count);
+					return { lower: below / count, upper: (count - below) / count };
+				},
+				support: { low: a, high: b },
+				discrete: true
+			},
+			places: law.uniform.places
+		};
+	}
+	return null;
 }
 
 /** Les graduations d'un axe horizontal d'escalier : un pas rond, sur le cadre */
