@@ -145,10 +145,14 @@ function spacedParameterRefusal(rest: string | undefined): LawCommandResult | nu
 	return { ok: false, message: 'Écris chaque paramètre sans espace, par exemple 1-p' };
 }
 
-/** Les options de la ligne, séparées par « ; » */
+/**
+ * Les options de la ligne, séparées par « ; », dans l'écriture du bloc : le
+ * champ écrit `P\left(X\le4\right)`, comme pour la probabilité tapée seule (L151)
+ */
 function lawOptions(rest: string | undefined): string[] {
 	return (rest ?? '')
 		.split(';')
+		.map(eventText)
 		.map((o) => o.trim())
 		.filter((o) => o !== '');
 }
