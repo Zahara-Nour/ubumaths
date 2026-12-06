@@ -2,20 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 2 poussée (revue du commit c980a1e9a2 : aucun finding)._
+_Mis à jour le 2026-12-06, après #3736 : lot clos, journal archivé._
 
-- **État** : PR 2 (V170 à V173, calcul sûr par encadrement) codée, deux revues Opus faites ;
-  boucle sans fin et écriture lente trouvées et corrigées (§ PR 2 — revue, points 6 et 7).
-  Suite serveur verte (sauf `tabuler`, sensible à la charge, point 7) ; vérifiée à l'écran.
-- **Prochaine action** : suivre la CI, `pnpm pr:merger` ; puis demander à David s'il veut les
-  deux défauts de la grille au registre (§ PR 2 — à l'écran).
-- **En attente de David** : retirer `src/lib/mathAST/cli/web/__tests__/tmp-prof/` (fichier de
-  mesure non suivi ; `rm` est dans la liste `ask`).
-- **Pièges en cours** : `>>` sur un négatif arrondit vers −∞ (`scaledProduct`) ; la preuve
-  `tests/ecarts` ne tourne qu'avec `ECARTS_PREUVES=1 … --project ecarts` ; `timeout` sur `pnpm
-exec vitest` laisse des workers : `pkill -9 -f "<worktree>/node_modules/.*vitest"`.
-- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-refus-valeurs-approchees` ·
-  `fix/ecarts-mathast-refus-valeurs-approchees`.
+- **État** : lot fini. PR 1 (#3727 : V174, V193, V213, V214) et PR 2 (#3736 : V170 à V173)
+  mergées ; V168, V169, V175 déjà corrigés à la sonde. Les 11 écarts sont barrés au registre.
+- **Reste, hors lot** : deux défauts de la grille vus à l'écran (§ PR 2 — à l'écran), à inscrire
+  au registre si David le veut ; dossier non suivi `tmp-prof/` dans le worktree, à retirer.
 
 ---
 
