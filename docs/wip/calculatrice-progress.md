@@ -5,18 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K12a en PR (Probabilités : binomiale et géométrique)._
+_Mis à jour le 2026-12-06, après #3703 (K12a : Probabilités, binomiale et géométrique)._
 
-- **État** : K12a écrite, revue faite (corrigée), en PR ; phase 0 de K12 validée (Q-K12-1 à 3 (a)).
+- **État** : K12a mergée (#3703) : tuile Probabilités, lois à 7 chiffres (le registre rend les
+  valeurs sans arrondi), binomiale / géométrique dans Calculs, n! et parmi dans Outils.
   § « K12 — Probabilités : phase 0 », « K12a — écriture », « K12a — revue ».
-- **Prochaine action** : après le merge, K12b (commande `.loi` au registre, puis la grille
-  Valeur | Probabilité).
-- **En attente de David** : rien (à lui dire : tableau de la loi à 3 décimales, loi de Calculs
-  perdue au rechargement).
+- **Prochaine action** : K12b — commande `.loi X v1 ; v2 : p1 ; p2` au registre (calcul de
+  `statistics/random-variable.ts`, même que le bloc ```loi, Q-K12-2 (a)), puis la grille
+  Valeur | Probabilité de Probabilités.
+- **En attente de David** : rien (dit : tableau de la loi à 3 décimales, loi de Calculs perdue
+  au rechargement).
 - **Pièges en cours** : écarts V218, L149, L150, L151 au registre. Comparer à `runInput` d'un
   `new Atelier()`. Le registre attend `.binomial` / `.geometric` (noms anglais) en direct.
   K11b attend V188.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k12`, `feat/calculatrice-k12` (serveur 5176).
+- **Worktree / branche** : aucun (K12a retirée) ; K12b → nouveau worktree.
 
 ---
 
