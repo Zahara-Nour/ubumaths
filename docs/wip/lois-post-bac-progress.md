@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-06, PR L1a en cours (pas encore ouverte)._
 
-- **État** : phase 0 du lot 1 validée ; L1a (calcul seul) écrite et commitée sur la branche, `origin/main` fusionné. Référence de Student à grand ν corrigée : `mp.quad` jugeait sa convergence sur une erreur absolue, d'où l'arrêt au premier pas sur un intégrande de 10⁻³⁰⁰ ; intégrande normalisé par f(a), accord à 10⁻⁴⁵ avec `mp.betainc`.
-- **Prochaine action** : tests verts sur la référence régénérée, revue `code-reviewer` (opus), PR, merge.
+- **État** : L1a (calcul seul) prête, PR ouverte (CI en cours) : référence de Student à grand ν corrigée (`mp.quad` à erreur absolue → intégrande normalisé, accord 10⁻⁴⁵ avec `betainc`) ; revue opus faite et corrigée (quantiles hors des flottants → 0 ou ±∞, p > ½ par l'autre queue, sous-normaux, bornes non entières, fractions continues réécrites depuis DLMF par un Lentz générique). 350 tests verts.
+- **Prochaine action** : merger L1a quand la CI est verte ; puis L1b (bloc et commandes, cf. découpage ci-dessous).
 - **En attente de David** : rien.
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ sur les queues à 10⁶ (référence = mpmath) ; `mp.quad` sur un intégrande minuscule = normaliser d'abord. Aucun dépôt d'`extern/` copié ni traduit. Chantier voisin : calculatrice K12b (`.loi`). SciPy : venv hors du projet (`~/.venvs/scipy`).
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac` · `feat/lois-post-bac-calcul`.
@@ -71,3 +71,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher, tranché par David (D6) ; revue des ressources hors graphiques, 37 fiches, tranchée (D8) ; seul écart avec ma recommandation : le diagramme en points, gardé. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
 - 2026-12-06 : phase 0 du lot 1 écrite (lois de Poisson, Student, khi-deux, quantiles, précision, approximations, somme, représentations D6) ; questions Q-L1-1 à Q-L1-7 posées à David.
 - 2026-12-06 : phase 0 du lot 1 validée par David (« je suis tes recos ») ; lot 1 découpé en 8 PR (L1a à L1h).
+- 2026-12-06 : L1a. Référence mpmath : `mp.quad` juge sa convergence en erreur ABSOLUE, faux à 10⁻⁸ sur un intégrande de 10⁻³⁰⁰ → normaliser par f(a). Revue opus : 3 erreurs numériques corrigées (débordement de x/m dans la déviance, quantile sous-dépassé rendu faux sans signal, quantile `lower` près de 1 qui perdait 7 chiffres), ressemblance des fractions continues avec jStat (forme Numerical Recipes) supprimée par une réécriture depuis DLMF 8.9.2 et 8.17.22 avec un Lentz générique. Laissés : χ² à ν < 10⁻³ (queue haute à 10⁻⁹, écrit dans la doc), `logGamma` près de 1 et 2 (sans effet), coût d'arrêt près de u = 0.
