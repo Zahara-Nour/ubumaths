@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, ouverture du chantier (aucune PR)._
 
 - **État** : cadrage validé par David (décisions D1 à D5 ci-dessous), aucun code.
 - **Prochaine action** : phase 0 du lot 1 (Poisson, Student, khi-deux, quantiles, aire coloriée) : comportements en français (nominal / limite / erreur), à faire valider avant de coder.
-- **En attente de David** : rien.
+- **En attente de David** : trancher les 28 représentations graphiques sur la page à cocher https://claude.ai/artifact/9gGAhooTwtW1HnUDqNwuaa (D4 et D5 déjà reportés) ; je relis ensuite ses choix dans la base de la page et les écris ici.
 - **Pièges en cours** : R (`extern/r-source`) est sous GPL : lire et comparer les nombres, ne rien copier ni traduire ligne à ligne ; repartir des articles cités en tête des fichiers de `src/nmath/`.
 - **Worktree / branche** : aucun pour l'instant.
 
@@ -23,9 +23,12 @@ _Mis à jour le 2026-12-06, ouverture du chantier (aucune PR)._
 
 ## Références
 
-- R : `extern/r-source` (`src/nmath/` pour les lois, `src/library/stats/R/` pour les tests : `t.test.R`, `chisq.test.R`, `binom.test.R`, `prop.test.R`). GPL.
+Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
+
+- Pour les calculs : R (`extern/r-source/src/nmath/`, tests dans `src/library/stats/R/`), stdlib-js, SciPy, Boost.Math (sa doc explique les méthodes), jStat, simple-statistics. Valeurs de référence pour les tests.
+- Pour la pédagogie et la présentation : calculateur de probabilités de GeoGebra (aire coloriée), StatKey (tests par simulation, idée pour plus tard), Seeing Theory, jamovi et JASP (présentation d'un test), appli Probabilités NumWorks.
 - Existant : [docs/systeme/statistiques.md](../systeme/statistiques.md), [docs/systeme/atelier.md](../systeme/atelier.md).
 
 ## Historique
 
-- 2026-12-06 : ouverture, cadrage D1 à D5.
+- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
