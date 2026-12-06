@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V221 · L150 · M60 · C44 · D46 · T38 · E100
+Derniers numéros : V221 · L151 · M60 · C44 · D46 · T38 · E100
 
 ## Écarts
 
@@ -466,3 +466,4 @@ Derniers numéros : V221 · L150 · M60 · C44 · D46 · T38 · E100
 - ~~V219 · bug visible · mathAST · Repli numérique : un saut collé à une borne où f est définie (f(1) = 1, f → 0 à gauche) donne « la fonction n'est pas définie en x = borne » au lieu de « pas continue » (refusalAt, singularity.ts) · preuve : à la main · à faire~~ · clos le 2026-12-06 sans code (décision de David : saut à moins de 10⁻¹² d'une borne seulement, venu d'une revue ; refus sans valeur fausse)
 - V220 · bug visible · mathAST · .intégrer refuse une partie de la famille eᵃˣ·sin/cos(bx) : e^{-3x}cos 2x, 3eˣ sin x, −eˣ sin x, eˣ cos(−2x), e^{x/2}sin(x/3) ; le « Comment ? » lève « cyclic IPP: inner integrand f₁ is not a cyclic pattern » pour e^{2x}sin 3x, eˣ sin 2x · preuve : à la main · à faire
 - V221 · bug visible · mathAST · .intégrer eˣ sin x + x : la réponse reste développée (½x² − ½cos x eˣ + ½eˣ sin x) alors que la dernière étape du « Comment ? » écrit ½(sin x − cos x)eˣ + x²/2 · preuve : à la main · à faire
+- L151 · bug latent · registre · Une ligne de loi avec une option à comparaison tapée au champ est refusée : `binomiale X 10 0,3 ; P(X ⩽ 4)` (champ : `P(X\le4)`, que calcTextOf laisse tel quel) → « probabilités : écrire P(X = 3), P(X ⩽ 4)… », idem `seuil P(X>k)\le 0,05`. Atelier et calculatrice. `P(X\le4)` tapé seul marche. Vu à la revue de K12a (calculatrice). · preuve : à la main · à faire
