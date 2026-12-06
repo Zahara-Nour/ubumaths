@@ -3503,6 +3503,8 @@ function isIntegerValue(form: NormalForm, value: bigint): boolean {
 
 	const coeff = term.coefficient.terms[0];
 	if (coeff.radicals.length !== 0) return false;
+	// `i` n'est pas 1 : `exp(i)` lu comme `exp(1)` répondait e, `ln(i)` 0 (V213)
+	if (coeff.hasImaginaryUnit) return false;
 
 	return coeff.rational.n === value && coeff.rational.d === 1n;
 }

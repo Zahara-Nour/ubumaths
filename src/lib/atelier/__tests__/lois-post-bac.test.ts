@@ -425,6 +425,14 @@ describe('ranger une probabilité, une espérance, une variance', () => {
 		expect(output(a.value('A'))).toBe('406006699/625000000');
 	});
 
+	// Plafond validé par David le 2026-12-06 : au-delà de ~15 chiffres, le flottant entier
+	it('binomiale à grand n : fraction trop longue, le flottant entier rangé', () => {
+		const a = stored('.binomiale X 100 0,3', 'A = P(X <= 30)');
+		expect(a.note).toBe('P(X ⩽ 30) ≈ 0,549, rangée sans arrondi');
+		expect(output(a.value('A'))).toMatch(/^0,54912360076/);
+		expect(output(a.value('1 - A'))).toMatch(/^0,45087639923/);
+	});
+
 	it('normale : la valeur sans arrondi', () => {
 		const a = stored('.normale X 0 1', 'A = P(X <= 1)');
 		expect(a.note).toBe('P(X ⩽ 1) ≈ 0,841, rangée sans arrondi');

@@ -650,18 +650,43 @@ describe('V202 — lois : X = 5 après une loi sur X', () => {
 	});
 });
 
-describe('V213 — une fonction appliquée à un nombre complexe garde sa partie imaginaire', () => {
-	// Aujourd'hui : la partie imaginaire disparaît (exp(i) → e, ln(2i) → ln(2), ln(i) → 0).
-	// La réponse attendue (valeur complexe ou refus) reste à choisir : la preuve dit
-	// seulement que ces réponses fausses ne sortent plus.
-	it.each([
-		['exp(i)', 'e'],
-		['ln(2i)', 'ln(2)'],
-		['ln(i)', '0'],
-		['log(i)', '0']
-	])('%s ne répond pas %s', (input, faux) => {
-		const result = run(input);
-		expect('output' in result ? result.output : '').not.toBe(faux);
+/** La réponse du registre (valeur approchée comprise), contexte vide. */
+function typed(line: string) {
+	return new WebReplEngine().executeTyped(line, {
+		values: new Map(),
+		functions: {},
+		names: new Map()
+	});
+}
+
+describe('V170 — valeur approchée de ln(1+10^(-12)) juste au dernier chiffre', () => {
+	// Aujourd'hui : 1,0001 × 10⁻¹² (erreur du flottant sur 1 + 10⁻¹²).
+	it('≈ 1,0000 × 10⁻¹²', () => {
+		expect(typed('ln(1+10^(-12))').decimal).toBe('1{,}0000 \\times 10^{-12}');
+	});
+});
+
+describe('V171 — valeur approchée arrondie non déclarée exacte', () => {
+	// Aujourd'hui : « = 1 × 10⁻¹⁰ », déclarée exacte.
+	it('e^(10^(-10)) - 1 : arrondie', () => {
+		expect(typed('e^(10^(-10))-1').decimalExact).toBe(false);
+	});
+});
+
+describe('V172 — valeur approchée de tan près de π/2 juste au dernier chiffre', () => {
+	// Aujourd'hui : 37320539,6344.
+	it('tan(1,5707963) ≈ 37320539,5867', () => {
+		expect(typed('tan(1.5707963)').decimal).toBe('37320539{,}5867');
+	});
+});
+
+describe('V173 — partie entière d’une valeur venue d’un flottant', () => {
+	// Aujourd'hui : 235385266837019168 et 1.
+	it('floor(e^40) = 235385266837019985', () => {
+		expect(textOf(run('floor(e^40)'))).toBe('235385266837019985');
+	});
+	it('floor(1 - π·10^(-20)) = 0', () => {
+		expect(textOf(run('floor(1-π*10^(-20))'))).toBe('0');
 	});
 });
 

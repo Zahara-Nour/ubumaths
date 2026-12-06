@@ -1150,7 +1150,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   l'écriture exacte complète, bornée), `word`, ou `error` (`label` « erreur » ou
   « cycle », la phrase dans `message` — Q-L2-1). Refus en français : formule illisible, mot cité,
   nombre non réel (`sqrt(-1)`, `i`), logarithme d'un nombre négatif ou nul, `arcsin`/`arccos`
-  hors de [-1 ; 1] (phrases du registre, `cli/core/value-refusal.ts`, V192), unité tapée (« Une
+  hors de [-1 ; 1] (phrases du registre, `cli/core/value-refusal.ts`, V192 ; un morceau hors du
+  domaine refuse toute la case, même multiplié par 0 : `=0*ln(0)`, V214), unité tapée (« Une
   cellule calcule sans unités : écris le nombre seul, et l’unité (km) dans le titre de la colonne. »,
   V196), nom inconnu (« k n’est pas défini dans l’atelier : crée-le dans Mes objets (k = 2). », Q-L2-3),
   liste ou fonction citée comme un nombre, cellule hors de A1-Z200, division par zéro, cycle
