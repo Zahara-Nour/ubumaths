@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-06, ouverture du chantier (aucune PR)._
 
 - **État** : cadrage validé par David (décisions D1 à D5 ci-dessous), aucun code.
 - **Prochaine action** : phase 0 du lot 1 (Poisson, Student, khi-deux, quantiles, aire coloriée) : comportements en français (nominal / limite / erreur), à faire valider avant de coder.
-- **En attente de David** : rien.
+- **En attente de David** : trancher les 28 représentations graphiques sur la page à cocher https://claude.ai/artifact/9gGAhooTwtW1HnUDqNwuaa (D4 et D5 déjà reportés) ; je relis ensuite ses choix dans la base de la page et les écris ici.
 - **Pièges en cours** : R (`extern/r-source`) est sous GPL : lire et comparer les nombres, ne rien copier ni traduire ligne à ligne ; repartir des articles cités en tête des fichiers de `src/nmath/`.
 - **Worktree / branche** : aucun pour l'instant.
 
@@ -31,4 +31,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 
 ## Historique
 
-- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/`.
+- 2026-12-06 : ouverture, cadrage D1 à D5 ; références clonées dans `extern/` ; inventaire de 28 représentations graphiques publié en page à cocher. Le bloc `loi` colorie déjà un événement écrit (bornes fixes) : la nouveauté de l'aire coloriée est le glissement des bornes.
