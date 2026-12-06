@@ -1251,17 +1251,18 @@ export class WebReplEngine {
 		let substituted1 = Object.keys(bindings).length > 0 ? substitute(left, bindings) : left;
 		let substituted2 = Object.keys(bindings).length > 0 ? substitute(right, bindings) : right;
 
+		// V214 : un morceau hors du domaine refuse l'égalité comme le calcul
+		// (`0·ln(0) = 0` répondait `true`, `ln(0) = 0` `false` ; revue)
+		const expanded1 = withFunctionsExpanded(substituted1, this.evalState.functions);
+		const expanded2 = withFunctionsExpanded(substituted2, this.evalState.functions);
+		const outOfDomain = domainRefusalIn(expanded1) ?? domainRefusalIn(expanded2);
+		if (outOfDomain !== null) return refusedResult(outOfDomain);
+
 		// Le plafond de calcul, membre par membre (`boundedComparison`) :
 		// `2^{30000000}/2^{29999999} = 2` prenait 3,5 s, et
 		// `(1+1/100000)^{100000}×(1+1/100000)^{-100000} = 1` plus de 300 s
 		try {
-			const bounded = boundedComparison(
-				relation(
-					'=',
-					withFunctionsExpanded(substituted1, this.evalState.functions),
-					withFunctionsExpanded(substituted2, this.evalState.functions)
-				)
-			);
+			const bounded = boundedComparison(relation('=', expanded1, expanded2));
 			if (bounded !== null && isBoolean(bounded)) return this.createEqualityResult(bounded.value);
 			if (bounded !== null && isRelation(bounded)) {
 				substituted1 = bounded.left;

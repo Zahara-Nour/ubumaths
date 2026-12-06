@@ -87,6 +87,26 @@ describe('V214 : un morceau hors du domaine refuse tout le calcul', () => {
 	it.each(['0*ln(2)', 'ln(3)-ln(3)', 'sqrt(2)^0'])('%s reste un calcul', (line) => {
 		expect(new WebReplEngine().executeTyped(line).success).toBe(true);
 	});
+
+	// Revue : le décimal arrondit 2cos(π/3) en 1,0000000000000002 ; l'exact vaut 0
+	it.each([
+		['arccos(2cos(π/3))', '0'],
+		['sqrt(1-2cos(π/3))', '0'],
+		['sqrt(1-sin(π/4)^2-cos(π/4)^2)', '0']
+	])('%s = %s, pas un refus sur un arrondi', (line, expected) => {
+		const result = new WebReplEngine().executeTyped(line);
+		expect(result.success).toBe(true);
+		expect(result.output).toBe(expected);
+	});
+
+	// Revue : le chemin des égalités ne refusait pas (`0·ln(0) = 0` répondait true)
+	it.each(['0*ln(0)=0', 'ln(0)=0', '0=ln(0)-ln(0)'])('l’égalité %s est refusée', (line) => {
+		expect(refusal(line)).toBe(LOG);
+	});
+
+	it('2cos(π/3)=1 reste une égalité vraie', () => {
+		expect(new WebReplEngine().executeTyped('2cos(π/3)=1').output).toBe('true');
+	});
 });
 
 describe('V213 : une fonction d’un nombre complexe garde sa partie imaginaire', () => {
@@ -98,6 +118,29 @@ describe('V213 : une fonction d’un nombre complexe garde sa partie imaginaire'
 
 	it.each(['ln(2i)', 'ln(i)', 'log(i)'])('%s est refusé comme ln(-2)', (line) => {
 		expect(refusal(line)).toBe(LOG);
+	});
+
+	// Revue : `|…|` d'un complexe est un réel positif, son logarithme existe
+	it.each([
+		['ln(abs(i))', '0'],
+		['ln(abs(3+4i))', 'ln(|3+4i|)'] // comme main : le module n'est pas calculé sous ln
+	])('%s = %s', (line, expected) => {
+		expect(new WebReplEngine().executeTyped(line).output).toBe(expected);
+	});
+
+	it('exp(ln(2)+i) répond 2e^i', () => {
+		expect(new WebReplEngine().executeTyped('exp(ln(2)+i)').output).toBe('2e^i');
+	});
+
+	// Revue : une exponentielle complexe se compare toujours (main : true)
+	it.each([
+		'e^(it)=e^(ti)',
+		'e^(it)*e^(it)=e^(2it)',
+		'(e^(it))^2=e^(2it)',
+		'exp(i*t)=e^(i*t)',
+		'exp(i*a)*exp(i*b)=exp(i*(a+b))'
+	])('%s est vraie', (line) => {
+		expect(new WebReplEngine().executeTyped(line).output).toBe('true');
 	});
 
 	it('exp(2) reste un calcul réel', () => {

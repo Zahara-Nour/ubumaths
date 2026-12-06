@@ -2,16 +2,15 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 1 commitée et poussée (pas ouverte), revue Opus rendue : à corriger._
+_Mis à jour le 2026-12-06, revue de la PR 1 corrigée, PR à ouvrir._
 
-- **État** : PR 1 (V174, V193, V213, V214) sur la branche ; non-régression verte (54 468 tests),
-  `check:incremental` 0, cliquet tenu. Revue Opus : 2 bloquants + 1 important (§ « PR 1 — revue »).
-- **Prochaine action** : `git merge origin/main` ; corriger les 3 points de la revue (tests
-  d'abord) ; relancer les tests ciblés ; ouvrir la PR, `pnpm pr:merger`. Puis PR 2 (V170 à V173,
-  valeurs approchées en haute précision ; preuves rouges dans `tests/ecarts/mathast.test.ts`).
+- **État** : PR 1 (V174, V193, V213, V214) corrigée après la revue Opus (§ « PR 1 — corrections
+  de la revue ») ; tests ciblés verts, `check:incremental` 0.
+- **Prochaine action** : ouvrir la PR 1, `pnpm pr:merger`. Puis PR 2 (V170 à V173, valeurs
+  approchées en haute précision ; preuves rouges dans `tests/ecarts/mathast.test.ts`).
 - **En attente de David** : rien.
-- **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact non évaluable
-  casse `1/0` : ne pas y revenir. `normalizeOpaqueNode` ne canonise pas les arguments.
+- **Pièges en cours** : `findFirst` rend `undefined`. Un refus pris sur l'exact seul casse `1/0` :
+  le décimal filtre, l'exact confirme (l'appel reste dans le résultat exact).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs` ·
   `fix/ecarts-mathast-refus-valeurs`.
 
@@ -84,3 +83,15 @@ Posée et **validée par David le 2026-12-06** (« je valide tes recos ») :
    égalités) ou au registre.
 
 - Vérifié sans finding : `mod` (y compris `mode`, `\bmod`, priorité), V174, temps de calcul.
+
+## PR 1 — corrections de la revue (2026-12-06)
+
+1. `domainRefusalIn` confirme le refus du décimal en exact : refus seulement si l'appel reste dans
+   le résultat exact (l'exact rend `ln(0)` tel quel, `arccos(2cos(π/3))` → 0).
+2. Cause de V213 trouvée : `isIntegerValue` (normalize) ne regardait pas le facteur i — `exp(i)`
+   lu `exp(1)` → e, `ln(i)` lu `ln(1)` → 0. Corrigé là ; la règle 2c (exp/ln/log d'un complexe
+   opaques) est retirée. Les cinq égalités d'exponentielles complexes et `areEquivalent` à nouveau
+   vraies ; `exp(ln(2)+i)` → 2e^i.
+3. `isLogOfComplex` ne descend plus dans `abs`/`cabs` (`ln(abs(i))` = 0).
+4. Mineurs : le chemin des égalités appelle `domainRefusalIn` (`0·ln(0) = 0`, `ln(0) = 0`
+   refusés, conforme à la phase 0 de V214) ; `i + ln(-1)` inscrit au registre (V224).

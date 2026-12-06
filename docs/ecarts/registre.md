@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V223 · L151 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V224 · L151 · M60 · C44 · D46 · T38 · E101
 
 ## Écarts
 
@@ -470,3 +470,4 @@ Derniers numéros : V223 · L151 · M60 · C44 · D46 · T38 · E101
 - ~~V222 · bug visible · mathAST · « Comment ? » de l'IPP cyclique : la parité n'est pas montrée — ∫ eˣ cos(−2x) enchaîne sur v′ = cos(2x) sans étape cos(−2x) = cos(2x) ; ∫ eˣ sin(−2x) s'intitule « On sort le signe − » alors qu'aucun moins n'est tapé devant (pipeline.ts, branche extractExpTrigPattern ; revue de la PR du lot mathast-integrales-2) · preuve : à la main · à faire~~ · clos le 2026-12-06 (#3712)
 - ~~E101 · vérification à l'écran · éditeur de modèles (aperçu) · l'aperçu interactif de l'éditeur de modèles ne suit pas une bonne réponse changée seule : cocher « Choix C : bonne réponse » (plusieurs bonnes réponses) laisse l'aperçu corriger avec l'ancienne réponse (« Les choix corrects sont: B » pour A et C cochés), même 5 s plus tard ; buildTemplate (QuestionTemplateForm.svelte) passe variation.blanks sans lire expectedAnswer, previewTemplate n'est pas recalculé et QuestionPreview ne régénère pas ; masqué quand une mise à jour de l'énoncé arrive après le clic (machine rapide) ; sans doute aussi la réponse tapée d'une case ordinaire ; trouvé par la nuit du 2026-12-06 (#1816 #1822, Chrome et Firefox, rouge depuis le 2026-12-01), reproduit seul sous Chrome avec le processeur ralenti ×8 (3 rouges sur 3) · preuve : à la main · à faire~~ · clos le 2026-12-06 (#3709)
 - ~~V223 · bug visible · registre (.résoudre) · une racine proche d'un bord du domaine de définition est oubliée par la recherche approchée : « .résoudre ln(x)=x-3 dans [-10;10] » → S ≈ {4,5052}, alors que « dans [0;1] » trouve aussi S ≈ {0,0525} (findZeros : l'échantillon en 0 n'est pas défini, la racine entre 0 et 0,1 n'est pas vue ; la calculatrice le déclenche seule depuis K9a, recherche entre −10 et 10 sans intervalle ; relevé par la revue de K9a, 2026-12-06) · preuve : à la main · à faire~~ · clos le 2026-12-06 (#3723 ; tests/ecarts/mathast.test.ts › V223)
+- V224 · bug visible · mathAST · dans un calcul qui contient i, un morceau hors du domaine réel n'est pas refusé : i + ln(-1) répond ln(-1) + i au lieu de la phrase de ln(-2) (le contrôle saute toute expression avec i, revue du lot mathast-refus-valeurs) · preuve : à la main · à faire
