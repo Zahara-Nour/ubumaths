@@ -27,6 +27,7 @@ import {
 	type HasardSettings
 } from './hasard';
 import { EMPTY_HOLE, MAX_CELL_LENGTH, MAX_ROWS, type StatRow } from './statistiques';
+import { MAX_GIVEN_LENGTH, MAX_PAIRS, type PairedSettings } from './deux-variables';
 import {
 	LAW_KINDS,
 	MAX_PROBABILITES_FIELD_LENGTH,
@@ -69,6 +70,8 @@ export interface PresetCalculator {
 	readonly names?: readonly string[];
 	/** La grille de Statistiques (K11a-L1), telle que tapée ; absente : une grille vide */
 	readonly statistiques?: readonly StatRow[];
+	/** Statistiques à deux variables (K11b-N2, lycée), telles que tapées ; absentes : « Une variable » */
+	readonly deuxVariables?: PairedSettings;
 	/** Les cases de Probabilités (K12a), telles que tapées ; absentes : des cases vides */
 	readonly probabilites?: ProbabilitesSettings;
 }
@@ -154,6 +157,13 @@ const statRowSchema = z.strictObject({ value: cell, count: cell });
 
 const statRowsSchema = z.array(statRowSchema).min(1).max(MAX_ROWS);
 
+const pairedSchema = z.strictObject({
+	open: z.boolean(),
+	rows: z.array(statRowSchema).min(1).max(MAX_PAIRS),
+	axis: z.enum(['x', 'y']),
+	given: cell.pipe(z.string().max(MAX_GIVEN_LENGTH))
+});
+
 const probabilitesSchema = z.strictObject({
 	law: z.enum(LAW_KINDS as [LawKind, ...LawKind[]]),
 	// La grille de la loi d'un tableau (K12b) ; abîmée : une grille vide, les cases restent
@@ -178,6 +188,11 @@ function calculatorSchema(preset: Preset) {
 		names: z.array(z.string().max(MAX_NAME_LINE_LENGTH)).max(MAX_NAMES).optional().catch(undefined),
 		// Abîmée : une grille vide, le reste de l'état est gardé
 		statistiques: statRowsSchema.optional().catch(undefined),
+		// Deux variables (lycée seulement, décision 11) ; abîmées : « Une variable », grille vide
+		deuxVariables:
+			preset === 'lycee'
+				? pairedSchema.optional().catch(undefined)
+				: z.undefined().catch(undefined),
 		// Abîmées : des cases vides, le reste de l'état est gardé
 		probabilites: probabilitesSchema.optional().catch(undefined)
 	});
@@ -272,6 +287,15 @@ export function setStatistiques(
 	statistiques: readonly StatRow[]
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, statistiques }));
+}
+
+/** Statistiques à deux variables (K11b-N2), après chaque case tapée ou bascule. */
+export function setDeuxVariables(
+	state: CalculatorState,
+	preset: Preset,
+	deuxVariables: PairedSettings
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, deuxVariables }));
 }
 
 /** Les cases de Probabilités (K12a), après chaque case tapée. */

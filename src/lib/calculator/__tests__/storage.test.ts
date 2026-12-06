@@ -16,12 +16,14 @@ import {
 	setNames,
 	setProbabilites,
 	setStatistiques,
+	setDeuxVariables,
 	CALCULATOR_STORAGE_KEY,
 	type CalculsLine,
 	type CalculatorState
 } from '../storage';
 import { DEFAULT_HASARD } from '../hasard';
 import { MAX_ROWS } from '../statistiques';
+import { MAX_PAIRS } from '../deux-variables';
 
 class MemoryStorage {
 	readonly items = new Map<string, string>();
@@ -279,6 +281,49 @@ describe('K11a-L1 — la grille de Statistiques rouvre avec la page', () => {
 		const many = Array.from({ length: MAX_ROWS + 1 }, () => ({ value: '1', count: '' }));
 		saveState(setStatistiques({ ...emptyState(), preset: 'college' }, 'college', many), storage);
 		expect(loadState(storage).calculators.college.statistiques).toBeUndefined();
+	});
+});
+
+describe('K11b-N2 — deux variables rouvrent avec la page, à part', () => {
+	const paired = {
+		open: true,
+		rows: [
+			{ value: '1', count: '12' },
+			{ value: '2', count: '\\frac{31}{2}' }
+		],
+		axis: 'y' as const,
+		given: '40'
+	};
+
+	it('gardées puis relues, sans toucher la grille à une variable', () => {
+		const storage = new MemoryStorage();
+		const one = [{ value: '7', count: '' }];
+		let state = setStatistiques({ ...emptyState(), preset: 'lycee' }, 'lycee', one);
+		state = setDeuxVariables(state, 'lycee', paired);
+		saveState(state, storage);
+		const loaded = loadState(storage).calculators.lycee;
+		expect(loaded.deuxVariables).toEqual(paired);
+		expect(loaded.statistiques).toEqual(one);
+	});
+
+	it('au collège : jamais relues (décision 11)', () => {
+		const storage = new MemoryStorage();
+		saveState(setDeuxVariables({ ...emptyState(), preset: 'college' }, 'college', paired), storage);
+		expect(loadState(storage).calculators.college.deuxVariables).toBeUndefined();
+	});
+
+	it('abîmées (case forgée, plus de 100 lignes) : elles tombent, le reste revient', () => {
+		const storage = new MemoryStorage();
+		const forged = { ...paired, given: '\\href{x}{y}' };
+		saveState(setDeuxVariables({ ...emptyState(), preset: 'lycee' }, 'lycee', forged), storage);
+		expect(loadState(storage).calculators.lycee.deuxVariables).toBeUndefined();
+
+		const many = Array.from({ length: MAX_PAIRS + 1 }, () => ({ value: '1', count: '2' }));
+		const tooMany = { ...paired, rows: many };
+		saveState(setDeuxVariables({ ...emptyState(), preset: 'lycee' }, 'lycee', tooMany), storage);
+		const loaded = loadState(storage);
+		expect(loaded.calculators.lycee.deuxVariables).toBeUndefined();
+		expect(loaded.preset).toBe('lycee');
 	});
 });
 
