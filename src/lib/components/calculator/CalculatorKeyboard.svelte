@@ -41,7 +41,7 @@
 		barStart?: Snippet;
 		/** Téléphone couché : les 12 touches à gauche, le pavé à droite (mode `full`) */
 		wide?: boolean;
-		/** Le bloc et la touche de l'application : Calculs (et Fonctions), ou Statistiques (⇥) */
+		/** Le bloc et la touche de l’application : Calculs (et Fonctions), Statistiques (⇥) ou Résoudre */
 		app?: AppId;
 	}
 
@@ -80,7 +80,7 @@
 
 	const block = $derived(appBlock(preset, app));
 	const pad = $derived(fixedPad(preset, app));
-	const families = $derived(toolFamilies(preset, commands));
+	const families = $derived(toolFamilies(preset, commands, app));
 
 	// Fonctions
 	function press(key: CalculatorKey) {

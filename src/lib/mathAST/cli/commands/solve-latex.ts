@@ -48,6 +48,7 @@ import {
 	approximationLatex,
 	approximationNode,
 	approximationText,
+	isFloatWriting,
 	isWrittenNumber,
 	type ApproximateDigits
 } from '../approximation';
@@ -161,13 +162,24 @@ export function logarithmicValueText(value: MathNode, approximate?: number): str
 }
 
 /**
- * Un seuil : l'ensemble est UN intervalle infini d'un côté, sans point exclu,
- * dont la borne finie contient un ln — `]\frac{\ln 0,1}{\ln 0,8} ; +∞[`.
- * Il s'écrit alors `n > …`, valeur approchée comprise ; sinon `null`.
+ * Le rang d'une suite : la seule inconnue dont l'inéquation s'écrit en seuil.
+ * Décision du 2026-10-09 (seuils des suites géométriques) ; toute autre
+ * inconnue garde l'ensemble du lycée, `ln(x) > 2` → `S = ]e² ; +∞[` (K9-L2,
+ * David, 2026-12-06).
+ */
+const SEQUENCE_RANK = 'n';
+
+/**
+ * Un seuil : l'inconnue est le rang `n` d'une suite et l'ensemble est UN
+ * intervalle infini d'un côté, sans point exclu, dont la borne finie contient
+ * un ln — `]\frac{\ln 0,1}{\ln 0,8} ; +∞[`. Il s'écrit alors `n > …`, valeur
+ * approchée comprise ; sinon `null`.
  */
 function thresholdOf(
-	domain: Domain
+	domain: Domain,
+	variable: string
 ): { bound: MathNode; latexSign: string; textSign: string } | null {
+	if (variable !== SEQUENCE_RANK) return null;
 	if (domain.kind !== 'interval_set') return null;
 	if (domain.intervals.length !== 1 || domain.excludedPoints.length > 0) return null;
 	const [{ lower, upper }] = domain.intervals;
@@ -185,7 +197,7 @@ function thresholdOf(
 
 /** Un seuil en LaTeX (`n > \dfrac{…}{…} \approx 10.32`), ou `null`. */
 function thresholdLatex(domain: Domain, variable: string): string | null {
-	const threshold = thresholdOf(domain);
+	const threshold = thresholdOf(domain, variable);
 	if (threshold === null) return null;
 	const value = logarithmicValueLatex(threshold.bound);
 	return value === null ? null : `${variable} ${threshold.latexSign} ${value}`;
@@ -193,7 +205,7 @@ function thresholdLatex(domain: Domain, variable: string): string | null {
 
 /** Le même seuil en texte (`n > ln(0.1)/ln(0.8) ≈ 10.32`), ou `null`. */
 export function inequalityThresholdText(domain: Domain, variable: string): string | null {
-	const threshold = thresholdOf(domain);
+	const threshold = thresholdOf(domain, variable);
 	if (threshold === null) return null;
 	const value = logarithmicValueText(threshold.bound);
 	return value === null ? null : `${variable} ${threshold.textSign} ${value}`;
@@ -586,9 +598,21 @@ export function domainWritten(domain: Domain, writing: SolutionWriting): Domain 
 }
 
 /**
+ * Une borne calculée en flottant : un nombre écrit de plus de 15 chiffres
+ * significatifs (`-1.8793852415718169`), qu'aucun élève ne tape. C'est ainsi
+ * que le domaine de définition range une valeur interdite trouvée seulement
+ * approchée (`1/(x³ − 3x + 1)`, `findZeros`) : elle n'y porte pas de drapeau
+ * `exact` comme les zéros du tableau de signes (V197).
+ */
+function isComputedFloat(node: MathNode): boolean {
+	return isWrittenNumber(node) && !isFloatWriting(node);
+}
+
+/**
  * Un ensemble d'inéquation dont une borne n'est qu'APPROCHÉE (un zéro `exact:
- * false` du tableau de signes) : toutes ses bornes finies en valeurs décimales,
- * `S ≈ ]-1.8794 ; 0.3473[ ∪ …` (V190, C10a-L1). `null` sans borne approchée.
+ * false` du tableau de signes, ou une valeur interdite calculée en flottant) :
+ * toutes ses bornes finies en valeurs décimales, `S ≈ ]-1.8794 ; 0.3473[ ∪ …`
+ * (V190, C10a-L1, V197). `null` sans borne approchée.
  */
 export function approximateInequalitySet(
 	domain: Domain,
@@ -600,7 +624,9 @@ export function approximateInequalitySet(
 	const inexact = new Set(zeros.filter((z) => !z.exact).map((z) => toLatex(z.value)));
 	const bounds = domain.intervals.flatMap((i) => [i.lower.value, i.upper.value]);
 	const points = domain.excludedPoints.map((p) => p.value);
-	if (![...bounds, ...points].some((v) => !isInfinity(v) && inexact.has(toLatex(v)))) return null;
+	const approximate = (v: MathNode) =>
+		!isInfinity(v) && (inexact.has(toLatex(v)) || isComputedFloat(v));
+	if (![...bounds, ...points].some(approximate)) return null;
 	let unwritten = false;
 	const decimal = (node: MathNode): MathNode => {
 		if (isInfinity(node)) return node;
@@ -652,8 +678,38 @@ function isRationalWriting(node: MathNode): boolean {
 export function solutionQuantities(result: SolveResult): AnswerQuantity[] | null {
 	if (result.status !== 'unique' && result.status !== 'multiple') return null;
 	if (result.solutions.length === 0 || hasPeriodicFamily(result)) return null;
+	return rankedQuantities(sorted(result.solutions), result.variable);
+}
+
+/**
+ * Les solutions rangées d'une équation résolue `dans [a ; b]` (K9, demande de
+ * la calculatrice) : les zéros trouvés dans l'intervalle, dans l'ordre, comme
+ * `solutionQuantities`. `null` sans solution.
+ */
+export function intervalSolutionQuantities(
+	zeros: readonly ZeroInfo[],
+	variable: string
+): AnswerQuantity[] | null {
+	if (zeros.length === 0) return null;
+	const ordered = [...zeros].sort((a, b) => (a.approximate ?? 0) - (b.approximate ?? 0));
+	return rankedQuantities(ordered, variable);
+}
+
+/** Une solution à ranger : celle du solveur ou un zéro trouvé dans un intervalle. */
+interface RankedSolution {
+	readonly value: MathNode;
+	readonly approximate?: number;
+	readonly exact: boolean;
+	readonly condition?: MathNode;
+}
+
+/** Les solutions, déjà dans l'ordre de la réponse, rangées ; `null` si l'une ne se range pas. */
+function rankedQuantities(
+	solutions: readonly RankedSolution[],
+	variable: string
+): AnswerQuantity[] | null {
 	const quantities: AnswerQuantity[] = [];
-	for (const [index, s] of sorted(result.solutions).entries()) {
+	for (const [index, s] of solutions.entries()) {
 		if (s.condition !== undefined) return null;
 		const shown = exactValueToShow(s.value);
 		const value = s.approximate ?? computeNumericValue(shown);
@@ -663,7 +719,7 @@ export function solutionQuantities(result: SolveResult): AnswerQuantity[] | null
 		const text = digits === null ? toCustom(shown) : approximationText(digits);
 		quantities.push({
 			id: `solution${index + 1}`,
-			label: `${result.variable}${subscript(index + 1)}`,
+			label: `${variable}${subscript(index + 1)}`,
 			value,
 			text,
 			exact: s.exact,

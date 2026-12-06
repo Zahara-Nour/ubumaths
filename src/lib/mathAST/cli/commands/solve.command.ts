@@ -34,6 +34,7 @@ import {
 	approximateSetText,
 	hasApproximateSolution,
 	solutionQuantities,
+	intervalSolutionQuantities,
 	inequalityThresholdText,
 	logarithmicExactLatex,
 	logarithmicBounds,
@@ -1823,8 +1824,17 @@ export class SolveCommand extends BaseCommand {
 		// Les points de la réponse (C10b-1) : pas en degrés, comme sans `dans`
 		const points =
 			degreeDomain === null ? solutionPoints(equation, variable, zeros, writing.decimal) : null;
-		const withPoints = (result: CommandResult): CommandResult =>
-			points === null ? result : { ...result, points };
+		// Et les solutions rangées (K9, demande de la calculatrice) : un ensemble
+		// fini, en radians comme les points, sans lettre libre
+		const quantities =
+			degreeDomain === null && letters.length === 0
+				? intervalSolutionQuantities(zeros, variable)
+				: null;
+		const withPoints = (result: CommandResult): CommandResult => ({
+			...result,
+			...(points !== null && { points }),
+			...(quantities !== null && { quantities })
+		});
 		// Un zéro seulement approché, ou trouvé par la méthode approchée : l'ensemble
 		// en valeurs décimales, comme sans `dans` (V190, revue de la PR C10a)
 		if (degreeDomain === null && (approached || hasApproximateSolution(zeros))) {

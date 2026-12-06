@@ -3146,7 +3146,9 @@ conclusion dans l'ordre de la réponse. Solutions rangées par valeur croissante
 R-ordre du 2026-11-01 : `(x − 1)(x + 2) = 0` → `S = {−2 ; 1}`, `−x² + x + 1 = 0` aussi) ; une
 solution sans valeur (paramètre) garde l'ordre du calcul. Une solution en ln ne porte plus sa valeur
 approchée (`e^x = 3` → `S = {ln 3}`, `S ≈ {1,0986}` au bouton ≈) ; seul le **seuil** d'une
-inéquation la garde (`0,8ⁿ < 0,1` → `n > ln(0,1)/ln(0,8) ≈ 10,32`, David, 2026-11-03). Le
+inéquation au rang n d'une suite la garde (`0,8ⁿ < 0,1` → `n > ln(0,1)/ln(0,8) ≈ 10,32`, David,
+2026-11-03) ; en x, l'ensemble (`eˣ > 5` → `S = ]ln 5 ; +∞[`, K9a du chantier calculatrice,
+2026-12-06). Le
 bouton ≈ suit la forme de la réponse (`S ≈ {…}`). Garde : `__tests__/resoudre-registre.test.ts`
 (dernière étape = ligne affichée = réponse du registre ; écarts de lecture de la PR 2c — degrés,
 décimaux tapés, paramètre — figés dans `READ_DIFFERENTLY`). L'Atelier affiche encore la fin de

@@ -214,3 +214,26 @@ describe('Entrée répétée sur une ligne refusée (revue de Q11)', () => {
 		expect(isRepeatedRefusal([refused], answered)).toBe(false);
 	});
 });
+
+describe('K9a — le bloc de Résoudre (Q-K9-5)', () => {
+	it('les signes, puis ce qu’on résout ; le reste dans « Outils »', () => {
+		expect(appBlock('lycee', 'resoudre').map((key) => key.label)).toEqual([
+			'=',
+			'<',
+			'>',
+			'≤',
+			'≥',
+			'√▢',
+			'x²',
+			'ln',
+			'eˣ',
+			'cos',
+			'π',
+			'Outils'
+		]);
+		const [solving] = toolFamilies('lycee', ['aide'], 'resoudre');
+		expect(solving.title).toBe('Résoudre');
+		expect(solving.keys.map((key) => key.label)).toEqual(['sin', 'tan', '|x|', 'e', '▢^▢']);
+		expect(toolFamilies('lycee', ['aide']).map((family) => family.title)).not.toContain('Résoudre');
+	});
+});
