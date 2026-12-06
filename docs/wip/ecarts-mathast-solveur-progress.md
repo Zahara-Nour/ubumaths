@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 (V164, socle du signe) ouverte
+status: PR 1 mergée (#3716) ; PR 2 (V145 à V149) à faire
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR 1 ouverte._
+_Mis à jour le 2026-12-06, après #3716._
 
-- **État** : phase 0 validée (11 écarts). PR 1 (V164 + socle du signe) ouverte : règles affine / trinôme / somme / a^u > 0, signe facteur par facteur (`sampleSignByFactors`), forme écrite d'un produit comparé à 0, f′ factorisée reprise si f′ lue « nulle ». Revue opus : 1 important corrigé (facteur minuscule lu « nul » → réponse fausse « complete » ; un « nul » d'échantillonnage d'un facteur vaut « inconnu », 2 tests rouges avant).
-- **Prochaine action** : merger la PR 1 à la CI verte (`pnpm pr:merger`). Puis PR 2 (V145 à V149), PR 3 (V141, V142, V150, V197, V198).
-- **En attente de David** : rien.
+- **État** : PR 1 (V164 + socle du signe) mergée (#3716) : règles affine / trinôme / somme / a^u > 0, signe facteur par facteur, forme écrite d'un produit comparé à 0, f′ factorisée reprise si f′ lue « nulle ». Limite connue notée au journal (forme développée écrite, non inscrite).
+- **Prochaine action** : PR 2, familles périodiques (V145 à V149), dans un nouveau worktree `ubumaths-wt-ecarts-mathast-solveur-periodiques`. Puis PR 3 (V141, V142, V150, V197, V198).
+- **En attente de David** : rien (phase 0 validée).
 - **Pièges en cours** : sonder par `pnpm math` (conduite de l'Atelier) ; `pi` est refusé, taper `\pi` ou `π`. `canonicalForm` DÉVELOPPE les produits, et `differentiate` rend f′ développée : le signe se lit sur la forme écrite ou factorisée.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-solveur` · `fix/ecarts-mathast-solveur`.
+- **Worktree / branche** : aucun (celui de la PR 1 retiré) ; PR 2 : `git worktree add -b fix/ecarts-mathast-solveur-periodiques ../ubumaths-wt-ecarts-mathast-solveur-periodiques origin/main`.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
