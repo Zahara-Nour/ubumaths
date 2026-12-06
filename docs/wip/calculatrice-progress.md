@@ -2086,3 +2086,7 @@ Tests prévus : registre (prévisions rangées, noms en z, rouges avant), unité
 `.ajustement`, Résumé, prévision, refus), composant (bascule, copie), stockage ; vu à l'écran
 téléphone et ordinateur. Revue : `code-reviewer` Sonnet (le registre touché est
 `web-repl-engine`, pas mathAST).
+
+**Réponse de David (2026-12-06, « je te suis »)** : phase 0 de K11b **validée** ; **Q-K11b-1 (b)**
+prévoir dans les deux sens (x → y et y → x) ; **Q-K11b-2 (a)** a, b et l'équation en décimale
+seule, 7 chiffres, `=` si elle tombe juste.

@@ -182,6 +182,22 @@ export function writeTyped(result: ReplExecutionResult): ReplExecutionResult {
 				}
 			}))
 		}),
+		// Les prévisions (V188) : valeur donnée, nom et phrase comme `output` (`y pour x = 5,5`)
+		...(result.predictions !== undefined && {
+			predictions: result.predictions.map((prediction) => ({
+				...prediction,
+				given: decimalCommaText(prediction.given),
+				sentence: decimalCommaText(prediction.sentence),
+				result:
+					prediction.result === null
+						? null
+						: {
+								...prediction.result,
+								label: decimalCommaText(prediction.result.label),
+								text: decimalCommaText(prediction.result.text)
+							}
+			}))
+		}),
 		// La phrase d'à côté cite l'hypothèse tapée (`x ≠ 0,5 ne garantit pas …`)
 		...(result.note !== undefined && { note: decimalCommaProse(result.note) }),
 		...(result.underCondition !== undefined && {
