@@ -53,7 +53,8 @@ montrée par la carte d'une mesure).
   arrondi pour les lois binomiale et géométrique, et la loi d'un tableau, `.loi`, K12b), et
   `.résoudre` ses solutions rangées (`solutionQuantities`, K9a de la calculatrice). La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
-  (lois post-bac, PR L1b) par le même `lawLine` que les autres lois ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
+  (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
+  ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
   « ≈ » : `fullDecimalExact` y vaut alors `false`.
 

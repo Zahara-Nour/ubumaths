@@ -109,6 +109,7 @@ import { carreauGrid, usesCarreaux } from '../utils/stat-chart-carreaux';
 import { adaptedScale, largestChosenAxis, scaleAxis, scaleSnap } from '../utils/barres-placer';
 import { isMaskedValue } from '../utils/masked-value';
 import { isOnGraduation } from '../utils/boxplot-placer';
+import { parseApproximation } from '../utils/law-approximation';
 
 // ============================================================================
 // TYPES
@@ -164,6 +165,8 @@ interface Options {
 	/** Loi à densité : `répartition: oui`, `aire:` tel qu'écrit */
 	cdf: boolean;
 	areaQuery: string | null;
+	/** `approximation:` tel qu'écrit (L1d), vérifié une fois la loi lue */
+	approximation: string | null;
 	/** `classes: N` d'une simulation de loi à densité (manche 14) */
 	simulationClasses: number | null;
 	/** Barres : `axe: 0 à 20, de 2 en 2` */
@@ -278,6 +281,7 @@ const OPTION_KEYS = [
 	'jusqua',
 	'repartition',
 	'aire',
+	'approximation',
 	'axe',
 	'placer',
 	'case',
@@ -330,6 +334,7 @@ const OPTION_KINDS: Partial<Record<OptionKey, readonly StatChartKind[]>> = {
 	jusqua: ['loi', 'simulation'],
 	repartition: ['loi'],
 	aire: ['loi'],
+	approximation: ['loi'],
 	serie: ['barres', 'circulaire', 'histogramme', 'frequences-cumulees'],
 	// Diagramme en barres à construire (chantier « réponses à placer », § 17-18)
 	axe: ['barres'],
@@ -881,6 +886,9 @@ function applyOption(kind: StatChartKind, key: OptionKey, value: string, options
 			return;
 		case 'aire':
 			options.areaQuery = value.trim();
+			return;
+		case 'approximation':
+			options.approximation = value.trim();
 			return;
 		case 'jusqua':
 			options.upTo = parseWhole(
@@ -3950,6 +3958,7 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		upTo: null,
 		cdf: false,
 		areaQuery: null,
+		approximation: null,
 		simulationClasses: null,
 		axis: null,
 		chooseScale: false,
@@ -4651,6 +4660,15 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 				...(drawn && law.density !== null && { density: { ...law.density, area: null } })
 			};
 		}
+	}
+
+	// `approximation:` (L1d) : vérifiée contre la loi lue
+	if (errors.length === 0 && law !== null && options.approximation !== null) {
+		const line = optionLines.approximation ?? 0;
+		const approximation = parseApproximation(options.approximation, law, options.binomialChart);
+		if (typeof approximation === 'string') {
+			errors.push({ message: `Ligne ${line} : approximation : ${approximation}`, line });
+		} else law = { ...law, approximation };
 	}
 
 	let toPlace: number[] | null = null;

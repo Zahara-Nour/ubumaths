@@ -243,6 +243,27 @@ export interface LawData {
 	 * dessin montre son aire (ou ses bâtons) et la flèche vers a (L1c)
 	 */
 	quantileDrawn?: boolean;
+	/** `approximation:` (L1d) : la loi qui approche, sinon absente */
+	approximation?: LawApproximation;
+}
+
+/**
+ * La loi qui approche (`approximation: N`, `approximation: Z ~ N(0 ; 1)`, L1d) :
+ * paramètres TELS QU'ÉCRITS, ou choisis (`chosen`) et écrits comme le bloc les
+ * lit (`30`, `21`, `5/4`, `2,5`).
+ */
+export interface LawApproximation {
+	law:
+		| { family: 'normal'; mu: string; variance: string }
+		| { family: 'poisson'; lambda: string }
+		| { family: 'student'; nu: string }
+		| { family: 'chi-squared'; nu: string };
+	/** Sa variable (`.approcher T par Z`), sinon null */
+	variable: string | null;
+	/** Paramètres choisis : même espérance et même variance (N), même espérance (P) ; null : écrits */
+	chosen: 'moments' | 'expectation' | null;
+	/** `diagramme: oui` : les deux lois superposées */
+	drawn: boolean;
 }
 
 /**

@@ -22,7 +22,8 @@ export type LawCommandName =
 	| 'distribution'
 	| 'poisson'
 	| 'student'
-	| 'chisquared';
+	| 'chisquared'
+	| 'approximate';
 
 // =============================================================================
 // Constantes
@@ -42,15 +43,26 @@ export const LAW_COMMAND_NAMES: ReadonlySet<string> = new Set<LawCommandName>([
 	'distribution',
 	'poisson',
 	'student',
-	'chisquared'
+	'chisquared',
+	// `.approcher X par N` (L1d) : réécrit la loi retenue de X, approchée
+	'approximate'
 ]);
 
 /** Une ligne qui commence par une commande de loi */
 const LAW_COMMAND_LINE =
-	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution|poisson|student|chisquared)(?=\s|$)/i;
+	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution|poisson|student|chisquared|approximate)(?=\s|$)/i;
 
 /** La tête retenue d'une loi donnée par un tableau : `X = 1 ; 2 ; 3`, puis `P = …` (K12b) */
 const TABLE_HEAD = /^([A-Z]) = (.*)\nP = (.*)$/;
+
+/** La tête retenue d'une loi approchée (L1d) : la loi, puis `approximation: …` */
+const APPROXIMATED_HEAD = /^([\s\S]*)\napproximation: (.*)$/;
+
+/** `approximation: N` : paramètres choisis par le bloc, la famille seule se dit */
+const APPROXIMATING_NAMES: Readonly<Record<string, string>> = {
+	N: 'une loi normale',
+	P: 'une loi de Poisson'
+};
 
 /** Un comparateur d'événement : `⩽ ⩾ ≤ ≥ < > =`, `<=`, `>=`, `\leqslant`, `\leq`… */
 const EVENT_COMPARATOR = String.raw`(?:<=|>=|[⩽⩾≤≥<>=]|\\(?:leqslant|geqslant|leq|geq|le|ge|lt|gt))`;
@@ -170,6 +182,12 @@ export function typedLawRefusal(input: string): string | null {
  * « X prend les valeurs 1 ; 2 ; 3 avec les probabilités 0,2 ; 0,5 ; 0,3 ».
  */
 export function lawHeadSentence(head: string): string {
+	// Une loi approchée (L1d) : « X suit B(100 ; 0,3), approchée par N(30 ; 21) »
+	const approximated = APPROXIMATED_HEAD.exec(head);
+	if (approximated !== null) {
+		const by = APPROXIMATING_NAMES[approximated[2]] ?? approximated[2];
+		return `${lawHeadSentence(approximated[1])}, approchée par ${by}`;
+	}
 	const table = TABLE_HEAD.exec(head);
 	if (table === null) return head.replace(' ~ ', ' suit ');
 	return `${table[1]} prend les valeurs ${table[2]} avec les probabilités ${table[3]}`;

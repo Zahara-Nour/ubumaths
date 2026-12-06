@@ -155,6 +155,15 @@ import {
 	type QuantileAnswer,
 	type QuantileDrawing
 } from './law-quantile-scene';
+import { approximatingDensity, approximatingMass } from '#lib/statistics/approximation.ts';
+import {
+	approximatingOf,
+	approximationLines,
+	approximationName,
+	approximationWindow,
+	sourceMass,
+	sourceName
+} from './law-approximation';
 
 // ============================================================================
 // TYPES
@@ -265,6 +274,12 @@ export interface BarScene extends SceneCommon {
 	 * ET son motif (lisible en noir et blanc), pour la légende ; absente sinon
 	 */
 	layers?: SceneLayer[];
+	/**
+	 * Une loi approchée par une loi à densité (L1d) : la courbe par-dessus les
+	 * bâtons, x en catégories (le centre du bâton de k), y en probabilité ; la
+	 * légende : la loi des bâtons, puis celle de la courbe. Absente sinon.
+	 */
+	overlay?: { points: ScenePoint[]; color: CourbeColor; legend: [string, string] };
 }
 
 /** Motif d'une couche de barres empilées, du plein aux croisillons */
@@ -572,6 +587,10 @@ export interface DensityScene extends SceneCommon {
 	ticks: SceneTick[];
 	axisTitles: { x: string | null; y: string };
 	color: CourbeColor;
+	/** Une loi approchée par une autre (L1d) : la seconde courbe, en pointillés ; absente sinon */
+	second?: { points: ScenePoint[]; color: CourbeColor };
+	/** Avec `second` : la loi de la courbe pleine, puis celle des pointillés */
+	legend?: [string, string];
 }
 
 /**
@@ -2938,7 +2957,9 @@ function densityChart(
 	variable: string,
 	locale: ContentLocale,
 	// Le quantile qui ouvre `probabilités:` (L1c) : son aire et ses flèches
-	quantile: QuantileDrawing | null = null
+	quantile: QuantileDrawing | null = null,
+	// La loi qui approche (L1d) : sa densité en pointillés, et la légende
+	approximation: { curve: (x: number) => number; legend: [string, string] } | null = null
 ): DensityScene {
 	const width = COURBE_PIXEL_WIDTH[spec.size];
 	const height = width * STAT_CHART_ASPECT_RATIO;
@@ -3019,6 +3040,9 @@ function densityChart(
 		support = { low: 0, high: Infinity };
 		curve = (x) => exponentialDensity(lambda, x);
 	}
+	// La seconde courbe (L1d), sur le même cadre : l'axe vertical monte à la plus haute des deux
+	const second = approximation === null ? null : sampled(xMin, xMax, approximation.curve);
+	if (second !== null && !cut) top = Math.max(top, ...second.map((point) => point.y));
 	const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
 	if (cut) {
 		// χ²(ν), ν < 2 : la courbe décroissante sort par le haut du cadre. Elle part du point
@@ -3097,7 +3121,16 @@ function densityChart(
 		xTicks,
 		ticks,
 		axisTitles: { x: null, y: text.law.density },
-		color: spec.color
+		color: spec.color,
+		...(second !== null &&
+			approximation !== null && {
+				// Coupée au haut du cadre (χ²(ν), ν < 2 : le cadre suit la loi exacte)
+				second: {
+					points: second.map((point) => ({ x: point.x, y: Math.min(point.y, yMax) })),
+					color: secondColorOf(spec.color)
+				},
+				legend: approximation.legend
+			})
 	};
 }
 
@@ -3332,30 +3365,173 @@ function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const scene = buildLawBase(spec, locale);
 	const law = spec.law!;
 	const quantiles = law.quantiles ?? [];
-	if (quantiles.length === 0) return scene;
-	const answers = quantileAnswers(law, locale);
+	const approximation = law.approximation;
+	if (quantiles.length === 0 && approximation === undefined) return scene;
+	const answers = quantiles.length === 0 ? [] : quantileAnswers(law, locale);
+	const approximated = approximation === undefined ? null : approximationLines(law, locale);
 	const count = lawQueryCount(law);
-	const merge = <T>(lines: readonly T[], extra: (answer: QuantileAnswer) => T[]): T[] =>
-		mergeQuantileLines(lines, count, quantiles, answers.map(extra));
+	/**
+	 * Les lignes de la loi, puis celles des probabilités : chacune suivie de ses
+	 * lignes approchées (L1d), les quantiles à leur place (L1c) ; l'annonce de
+	 * l'approximation juste avant les probabilités
+	 */
+	const merge = <T>(
+		lines: readonly T[],
+		extra: (answer: QuantileAnswer) => T[],
+		added: (text: string) => T
+	): T[] => {
+		const base = lines.length - count;
+		const groups = lines
+			.slice(base)
+			.map((line, i) => [line, ...(approximated?.perQuery[i] ?? []).map(added)]);
+		const merged = mergeQuantileLines(
+			groups,
+			count,
+			quantiles,
+			answers.map((answer) => [extra(answer)])
+		);
+		return [
+			...lines.slice(0, base),
+			...(approximated === null ? [] : [added(approximated.header)]),
+			...merged.flat()
+		];
+	};
+	const plain = (line: string): IndicatorLine => ({
+		segments: [{ text: line, exponent: false }],
+		spoken: line
+	});
 	const drawing = law.quantileDrawn === true ? (answers[0]?.drawing ?? null) : null;
+	const overlay =
+		approximation?.drawn === true ? approximationOverlay(spec, law, scene, locale) : null;
+	const bars = overlay?.kind === 'bars' ? overlay.chart : (scene.chart ?? null);
 	return {
 		...scene,
-		indicators: merge(scene.indicators, (answer) => answer.lines),
+		indicators: merge(
+			scene.indicators,
+			(answer) => answer.lines,
+			(line) => line
+		),
 		...(scene.indicatorValues !== undefined && {
-			indicatorValues: merge(scene.indicatorValues, (answer) => answer.values)
-		}),
-		...(scene.indicatorParts !== undefined && {
-			indicatorParts: merge(scene.indicatorParts, (answer) =>
-				answer.lines.map((line) => ({ segments: [{ text: line, exponent: false }], spoken: line }))
+			indicatorValues: merge<IndicatorValue>(
+				scene.indicatorValues,
+				(answer) => answer.values,
+				() => null
 			)
 		}),
-		...(drawing !== null &&
+		...(scene.indicatorParts !== undefined && {
+			indicatorParts: merge(scene.indicatorParts, (answer) => answer.lines.map(plain), plain)
+		}),
+		...((drawing !== null || overlay?.kind === 'density') &&
 			scene.densityChart !== undefined &&
 			law.density !== null && {
-				densityChart: densityChart(spec, law.density, law.variable, locale, drawing)
+				densityChart: densityChart(
+					spec,
+					law.density,
+					law.variable,
+					locale,
+					drawing,
+					overlay?.kind === 'density' ? overlay : null
+				)
 			}),
-		...(drawing !== null &&
-			scene.chart !== undefined && { chart: quantileBars(scene.chart, drawing) })
+		...(bars !== null && { chart: drawing !== null ? quantileBars(bars, drawing) : bars }),
+		// Trop de valeurs pour les bâtons (B(10⁶ ; 0,5)) : aucun dessin, les lignes restent
+		...(overlay?.kind === 'none' && { chart: undefined })
+	};
+}
+
+/** Au-delà de ce nombre de bâtons, l'approximation n'écrit qu'une valeur sur cinq (L1d) */
+const APPROXIMATION_LABELS_EVERY_VALUE = 20;
+
+/** Le dessin d'une approximation (L1d) : bâtons et courbe ou bâtons hachurés, ou deux courbes */
+type ApproximationOverlay =
+	| { kind: 'bars'; chart: BarScene }
+	| { kind: 'density'; curve: (x: number) => number; legend: [string, string] }
+	| { kind: 'none' };
+
+/**
+ * Les deux lois superposées (L1d, § 6d) : une loi à valeurs entières en bâtons
+ * autour de son espérance (même quand elle a trop de valeurs pour son tableau),
+ * la loi qui approche en courbe (densité) ou en bâtons hachurés (Poisson) ; une
+ * loi à densité : sa courbe, et l'autre en pointillés. La légende nomme les deux.
+ */
+function approximationOverlay(
+	spec: StatChartSpec,
+	law: LawData,
+	scene: LawScene,
+	locale: ContentLocale
+): ApproximationOverlay | null {
+	const approximation = law.approximation!;
+	const legend: [string, string] = [
+		sourceName(scene.accessibleTitle),
+		approximationName(approximation, locale)
+	];
+	const approximating = approximatingOf(approximation);
+	if (law.density !== null) {
+		const curve = approximatingDensity(approximating);
+		return curve === null ? null : { kind: 'density', curve, legend };
+	}
+	const window = approximationWindow(law);
+	if (window === null) return { kind: 'none' };
+	const values = Array.from({ length: window.last - window.first + 1 }, (_, i) => window.first + i);
+	const places = 3;
+	const bars = probabilityBars(
+		spec,
+		values.map(String),
+		values.map((k) => {
+			const mass = sourceMass(law, k);
+			return { value: mass, shown: `≈ ${withDecimalMark(mass.toFixed(places), locale)}` };
+		}),
+		law.variable,
+		locale
+	);
+	// Plus de 20 bâtons (B(100 ; 0,3) : 39) : une valeur sur cinq écrite, à plat ; une
+	// étiquette par bâton reste (le dessin compte les catégories d'après elles)
+	if (values.length > APPROXIMATION_LABELS_EVERY_VALUE) {
+		bars.labels = bars.labels.map((label, i) =>
+			values[i] % 5 === 0 ? label : { ...label, text: '' }
+		);
+		bars.rotateLabels = false;
+	}
+	const height = bars.pixelSize.height;
+	const center = (bar: SceneBar) => (bar.left + bar.right) / 2;
+	if (approximating.family === 'poisson') {
+		// Deux bâtons par valeur : la loi exacte, puis celle de Poisson, hachurée
+		const split = bars.bars.flatMap((bar, i) => {
+			const middle = center(bar);
+			const mass = approximatingMass(approximating, values[i]);
+			return [
+				{ ...bar, right: middle },
+				{ ...bar, value: mass, valueLabel: '', series: 1 as const, left: middle }
+			];
+		});
+		const top = Math.max(...split.map((bar) => bar.value));
+		const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
+		return {
+			kind: 'bars',
+			chart: { ...bars, bars: split, yMax, ticks, legend, secondColor: secondColorOf(bars.color) }
+		};
+	}
+	const curve = approximatingDensity(approximating)!;
+	const first = center(bars.bars[0]);
+	const step = bars.bars.length > 1 ? center(bars.bars[1]) - first : 1;
+	// La courbe d'une demi-unité avant la première valeur à une demi-unité après la dernière
+	const samples = Math.max(DENSITY_SAMPLES, values.length * 4);
+	const from = window.first - 0.5;
+	const to = window.last + 0.5;
+	const points = Array.from({ length: samples + 1 }, (_, i) => {
+		const x = from + ((to - from) * i) / samples;
+		return { x: first + (x - window.first) * step, y: curve(x) };
+	});
+	const top = Math.max(...bars.bars.map((bar) => bar.value), ...points.map((p) => p.y));
+	const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
+	return {
+		kind: 'bars',
+		chart: {
+			...bars,
+			yMax,
+			ticks,
+			overlay: { points, color: secondColorOf(bars.color), legend }
+		}
 	};
 }
 
@@ -3372,6 +3548,8 @@ function quantileBars(chart: BarScene, drawing: QuantileDrawing): BarScene {
 	return {
 		...chart,
 		bars: chart.bars.map((bar) => {
+			// Les bâtons hachurés de la loi qui approche (L1d) ne sont ni coloriés ni marqués
+			if (bar.series === 1) return bar;
 			const x = valueOf(bar.label);
 			const mark = drawing.marks.find((m) => m.x === x);
 			return {
