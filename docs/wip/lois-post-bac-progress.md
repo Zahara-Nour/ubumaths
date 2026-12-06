@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3718._
+_Mis à jour le 2026-12-06, après #3718 et les réponses de David sur L1d._
 
-- **État** : L1a à L1d mergées (L1d : approximations `.approcher X par N | P | Z`, option `approximation:` du bloc, deux lois superposées, correction de continuité).
-- **Prochaine action** : L1e — somme `S = X + Y` ; nouveau worktree `ubumaths-wt-lois-post-bac-l1e`.
-- **En attente de David** : valider les 7 choix faits en codant L1d (section « PR L1d ») et la question de la mention sous un dessin coupé ou absent (recommandation : oui).
+- **État** : L1a à L1d mergées ; les 7 choix de L1d validés tels quels.
+- **Prochaine action** : PR L1d-bis — mention sous un dessin d'approximation coupé ou absent (textes tranchés dans la section « PR L1d ») ; worktree `ubumaths-wt-lois-post-bac-l1d-bis`. Puis L1e — somme `S = X + Y`.
+- **En attente de David** : rien.
 - **Pièges en cours** : SciPy faux à ~ 10⁻⁸ aux queues à 10⁶ (référence = mpmath, `~/.venvs/scipy`) ; `n` réservé dans l'Atelier ; PDF : `scripts/fiches/compile-prod.mjs` + `pages-png.py` avec le venv `scripts/fiches/.venv` du dépôt principal. Aucun dépôt d'`extern/` copié.
-- **Worktree / branche** : aucun (celui de L1d retiré).
+- **Worktree / branche** : aucun.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -178,6 +178,10 @@ Worktree `ubumaths-wt-lois-post-bac-l1d`, branche `feat/lois-post-bac-l1d`.
   coupée à μ + 4σ (G(0,2) : jusqu'à 23, P(X > 23) ≈ 0,006) sans « valeurs suivantes non
   représentées ». Ajouter une mention ? (recommandation : oui, la mention des lois géométrique
   et de Poisson.)
+- **Tranché par David (2026-12-06, « je suis tes recos »)** : les 7 choix ci-dessus sont gardés
+  tels quels ; la mention est ajoutée, dans une petite PR L1d-bis avant L1e : dessin coupé →
+  « valeurs au-delà de 23 non représentées (P(X > 23) ≈ 0,006) » ; aucun dessin → « trop de
+  valeurs à dessiner (63) : seules les probabilités sont données » ; écran et PDF, ~2 tests.
 
 ## Références
 
