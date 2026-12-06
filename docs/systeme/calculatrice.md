@@ -18,7 +18,7 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b)
+## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a)
 
 - **Page** `/nouvelle-calculatrice` (adresse provisoire), **404 hors développement** : masquée en
   prod jusqu'à ce que David l'ouvre.
@@ -109,7 +109,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   demande sous la saisie (« f est déjà définie : … », « Remplacer f » / « Annuler »), sans fenêtre.
   « Remplacer f » rejoue la ligne avec `replace: true` ; la question ne vaut que pour la ligne
   du champ : corrigée, elle se ferme (revue de K7). Une valeur se remplace sans demander ; la
-  même formule retapée ne demande rien. « Résoudre » s'ajoutera avec K9.
+  même formule retapée ne demande rien. « Résoudre » (K9-N4) s'y ajoute quand l'application est
+  là : la ligne devient `résoudre f(x) = 0`, f reste.
 - **Degrés** (Q-K7-1) : en DEG, le corps de chaque fonction gardée, et chaque valeur gardée, est
   relu par `inAngleUnit` (la lecture du registre), sa lettre comptée comme un nombre :
   `h(x) = cos(x)`, `h(60)` → 1/2 ; `a = sin(30)`, `a` → 1/2 ;
@@ -431,6 +432,32 @@ _Vérifié le 2026-12-06._
   [statistiques.md](statistiques.md)) ; `shownQuantity` (`quantities.ts`, sorti de
   `statistiques.ts`) écrit la fraction par une division posée, le flottant à défaut (fraction
   au-delà de 400 chiffres, écart type irrationnel).
+
+## Résoudre (K9a, lycée)
+
+- **Où** : `resoudre.ts` (ce que la calculatrice fait autour du registre), `ResoudreApp.svelte`
+  (écran) ; branchée dans la coquille et dans le panneau d'une question. Décision 20, phase 0 de
+  K9 validée le 2026-12-06 ; les systèmes 2 × 2 attendent K9b (aucun solveur au registre).
+- **Une seule voie** : l'application envoie la ligne de Calculs `résoudre <équation> dans
+[de ; à]` (`solveLineOf`) à `runCalculsLine` ; la commande tapée dans Calculs prend le même
+  chemin. Réponse du registre mot pour mot (`S = …`, `S ≈ …`).
+- **Avant le registre** (`prepareSolveLine`) : pas de signe, deux signes, deux inconnues x et y
+  (« les systèmes ne sont pas encore… »), une autre lettre sans valeur (paramètre, décision 20 :
+  « « a » n'a pas de valeur : définis d'abord a ») — lettres lues par `astOf` + `getVariables`,
+  sans les noms de la calculatrice ni e, π, i ; une équation avec sin, cos, tan en DEG → « passe
+  en RAD » (K9-N3) ; « sur » se lit « dans ».
+- **Après** (`solveOutcome`) : le registre ne trouve pas de solution exacte et rien ne borne →
+  la même ligne `dans [-10;10]`, et la phrase « Valeurs cherchées entre −10 et 10… » (Q-K9-2) ;
+  plus de 20 solutions → refus (K9-L3). L'approchée sous une équation : d'après les solutions
+  rangées du registre (`quantities`, passées par la conduite en `fullPrecision`), 7 chiffres,
+  `=` si toutes tombent juste, rien pour des entiers ni sous `S ≈` (`solutionsApprox`, Q-K9-4).
+- **Écran** : les résolutions s'empilent (Q-K9-6), toucher l'une la remet dans la saisie avec ses
+  bornes (`requestOf`) ; cases « de » / « à » (boutons qui s'écrivent dans la saisie, comme
+  Probabilités ; « de » validée ouvre « à » ; l'équation en cours attend), bornes comprises, les
+  deux ou aucune ; RAD / DEG ; bloc de 12 touches (= < > ≤ ≥ √ x² ln eˣ cos π Outils), sin, tan,
+  |x|, e, ▢^▢ dans Outils (famille « Résoudre »). Dans une question, chaque réponse se copie.
+- **Gardée** : champ `resoudre` de l'état (lycée seulement ; 50 résolutions ; bornes 200
+  caractères, liste blanche, forgée → vidée) ; question : le temps de la question.
 
 ## Pièges
 

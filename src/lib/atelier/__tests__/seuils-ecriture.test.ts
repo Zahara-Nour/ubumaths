@@ -8,6 +8,8 @@
  * 2. Une solution (ou une borne) qui contient un ln reçoit sa valeur approchée
  *    à 2 décimales : `n > \dfrac{\ln(0{,}1)}{\ln(0{,}8)} \approx 10{,}32`.
  *    Rien quand la solution est exacte simple (`2^n = 1024` → 10) ou sans ln.
+ *    Le seuil `n > …` est celui du rang n d'une suite ; une autre inconnue
+ *    reçoit l'ensemble (`e^x > 5` → `S = ]ln 5 ; +∞[`, K9-L2, 2026-12-06).
  * 3. Pas de « premier entier » : c'est le travail de l'élève.
  */
 
@@ -59,8 +61,7 @@ describe('seuil d’une inéquation : décimaux gardés, valeur approchée', () 
 			'2^n>1000',
 			'n>\\dfrac{\\ln\\left(1000\\right)}{\\ln\\left(2\\right)}\\approx9{,}97',
 			'n > ln(1000)/ln(2) ≈ 9,97'
-		],
-		['e^x>5', 'x>\\ln\\left(5\\right)\\approx1{,}61', 'x > ln(5) ≈ 1,61']
+		]
 	])('%s → %s', (input, latex, output) => {
 		const result = solve(input);
 		expect(answer(result)).toBe(latex);
@@ -143,16 +144,16 @@ describe('base e : la même règle (revue, 2026-10-09)', () => {
 		expect(text(result).endsWith(`\n${output}`)).toBe(true);
 	});
 
-	it('le texte d’un seuil est mis au propre comme le LaTeX : e^(2x)>=3', () => {
-		const result = solve('e^(2x)>=3');
-		expect(answer(result)).toBe('x\\geq\\dfrac{\\ln\\left(3\\right)}{2}\\approx0{,}55');
-		expect(text(result)).toBe('x ≥ ln(3)/2 ≈ 0,55');
-	});
-
-	it('e^(-x)>0,5 est résolue : x < … ≈ 0,69', () => {
-		const result = solve('e^(-x)>0.5');
-		expect(answer(result)).toMatch(/^x<.*\\ln.*\\approx0\{,\}69$/);
-		expect(text(result)).toMatch(/^x < .*ln.* ≈ 0,69$/);
+	// Hors du rang n d'une suite, l'ensemble du lycée, pas le seuil « x > … ≈ … »
+	// (K9-L2, David, 2026-12-06) ; le texte est mis au propre comme le LaTeX
+	it.each([
+		['e^x>5', 'S=]\\ln\\left(5\\right);+\\infty[', 'S = ]ln(5) ; +∞['],
+		['e^(2x)>=3', 'S=[\\dfrac{\\ln\\left(3\\right)}{2};+\\infty[', 'S = [ln(3)/2 ; +∞['],
+		['e^(-x)>0.5', 'S=]-\\infty;\\ln\\left(2\\right)[', 'S = ]-∞ ; ln(2)[']
+	])('inéquation en x : %s → l’ensemble', (input, latex, output) => {
+		const result = solve(input);
+		expect(answer(result)).toBe(latex);
+		expect(text(result)).toBe(output);
 	});
 
 	// La réponse est l'ensemble ; sa valeur approchée va au bouton ≈ (David, 2026-11-03)

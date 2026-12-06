@@ -35,6 +35,7 @@ import {
 	type LawKind,
 	type ProbabilitesSettings
 } from './probabilites';
+import { MAX_BOUND_LENGTH, MAX_SOLVE_LINES, type ResoudreSettings } from './resoudre';
 
 // Types
 
@@ -74,6 +75,8 @@ export interface PresetCalculator {
 	readonly deuxVariables?: PairedSettings;
 	/** Les cases de Probabilités (K12a), telles que tapées ; absentes : des cases vides */
 	readonly probabilites?: ProbabilitesSettings;
+	/** Résoudre (K9a, lycée) : ses résolutions et ses bornes ; absentes : rien de résolu */
+	readonly resoudre?: ResoudreSettings;
 }
 
 export interface CalculatorState {
@@ -175,6 +178,15 @@ const probabilitesSchema = z.strictObject({
 	threshold: lawField
 });
 
+/** Une borne de Résoudre : rendue en `{@html}`, liste blanche comme une case (vide permis). */
+const bound = cell.pipe(z.string().max(MAX_BOUND_LENGTH)).catch('');
+
+const resoudreSchema = z.strictObject({
+	lines: linesSchema.transform((lines) => lines.slice(-MAX_SOLVE_LINES)),
+	from: bound,
+	to: bound
+});
+
 function calculatorSchema(preset: Preset) {
 	return z.object({
 		app: z
@@ -195,7 +207,12 @@ function calculatorSchema(preset: Preset) {
 				? pairedSchema.optional().catch(undefined)
 				: z.undefined().catch(undefined),
 		// Abîmées : des cases vides, le reste de l'état est gardé
-		probabilites: probabilitesSchema.optional().catch(undefined)
+		probabilites: probabilitesSchema.optional().catch(undefined),
+		// Résoudre (lycée seulement, décision 11) ; abîmé : rien de résolu
+		resoudre:
+			preset === 'lycee'
+				? resoudreSchema.optional().catch(undefined)
+				: z.undefined().catch(undefined)
 	});
 }
 
@@ -306,6 +323,15 @@ export function setProbabilites(
 	probabilites: ProbabilitesSettings
 ): CalculatorState {
 	return withCalculator(state, preset, (calculator) => ({ ...calculator, probabilites }));
+}
+
+/** Résoudre (K9a), après chaque résolution ou borne tapée. */
+export function setResoudre(
+	state: CalculatorState,
+	preset: Preset,
+	resoudre: ResoudreSettings
+): CalculatorState {
+	return withCalculator(state, preset, (calculator) => ({ ...calculator, resoudre }));
 }
 
 /** Les noms (K7), après chaque geste de la mémoire. */
