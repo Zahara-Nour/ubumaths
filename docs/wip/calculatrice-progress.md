@@ -5,17 +5,17 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, K9b prêt, PR ouverte._
+_Mis à jour le 2026-12-06, après #3722 (K9b)._
 
-- **État** : K9b (systèmes 2 × 2) écrit, revu (Opus, 4 points corrigés), vu à l'écran ; PR
-  ouverte sur `feat/calculatrice-k9b` (n° dans `gh pr list --search head:feat/calculatrice-k9b`).
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis « Reprendre ici » sur `main`,
-  et le lot suivant du découpage (§ « Découpage proposé »).
+- **État** : K9 (Résoudre) fini : K9a (#3717) et K9b, les systèmes 2 × 2 (#3722), sont mergés.
+  Revue Opus : 4 points corrigés ; le déterminant à 1e-10 près est laissé (§ « K9b — revue »).
+- **Prochaine action** : le lot suivant du découpage validé (§ « Découpage proposé ») : K10,
+  Suites (décision 18), prévu « après C5 ». Vérifier que C5 est livré avant la phase 0.
 - **En attente de David** : rien.
-- **Pièges en cours** : registre : « ; » sépare un système si chaque morceau a un signe (la
-  calculatrice fait pareil depuis la revue) ; `pour x` ignoré avec un système. Écarts V218,
-  V223, L149–L151.
-- **Worktree / branche** : `ubumaths-wt-calculatrice-k9b` · `feat/calculatrice-k9b`.
+- **Pièges en cours** : registre et calculatrice : « ; » sépare un système si chaque morceau a
+  un signe ; `pour x` est ignoré avec un système ; flèche haut = première équation seule. Écarts
+  V218, V223, L149–L151.
+- **Worktree / branche** : aucun (celui de K9b a été retiré).
 
 ---
 
