@@ -61,7 +61,10 @@ const CUSTOM_PATTERNS: readonly RegExp[] = [
 	// nth root: sqrt[3](x)
 	/sqrt\[\d+\]/,
 	// Absolute value in custom syntax: \|x\|
-	/\\\|.*\\\|/
+	/\\\|.*\\\|/,
+	// Le reste tapé en toutes lettres, `7 mod 3` (V193) : le mot seul, sans `\` ni
+	// `(` (le parseur LaTeX le lisait m·o·d)
+	/(?<![\\\p{L}])mod(?![\p{L}(])/u
 	// Functions without backslash: sqrt(, sin(, cos(, tan(, ln(, log(, exp(, abs(
 	// These are custom syntax - LaTeX requires \sqrt, \sin, etc.
 	// Also includes statistical functions: mean, median, variance, stdev, min, max, sum

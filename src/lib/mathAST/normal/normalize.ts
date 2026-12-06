@@ -99,7 +99,14 @@ import {
 	piConstant,
 	superscript
 } from '../factory';
-import { isDelimiter, isEulerConstant, isNumber, isOpposite, isSuperscript } from '../guards';
+import {
+	isComplex,
+	isDelimiter,
+	isEulerConstant,
+	isNumber,
+	isOpposite,
+	isSuperscript
+} from '../guards';
 import { findFirst } from '../transforms';
 import { isNonPositiveConstant } from '../common/numeric';
 import { expandEulerPowers } from './rules/euler-power';
@@ -4801,6 +4808,9 @@ function namedRootAsSqrt(
 	return null;
 }
 
+/** Les fonctions réelles dont un argument complexe reste opaque (V213). */
+const COMPLEX_OPAQUE_FUNCTIONS: ReadonlySet<string> = new Set(['exp', 'ln', 'log']);
+
 /**
  * Normalizes a function call.
  * Arguments are normalized first to ensure canonical representation.
@@ -4843,6 +4853,16 @@ function normalizeFunction(
 	//     ¾cbrt(1) + 6cbrt(−8) au lieu de −45/4).
 	const asRoot = namedRootAsSqrt(node);
 	if (asRoot !== null) return normalizeSqrt(asRoot, ctx);
+
+	// 2c. `exp`, `ln`, `log` d'un argument complexe (V213) : leurs règles réelles
+	//     n'en lisaient que le coefficient de i (`exp(i)` → e, `ln(2i)` → ln 2,
+	//     `ln(i)` → 0). Ils restent opaques ; `conj`, `Re`, `cabs`… ont leurs règles.
+	if (
+		COMPLEX_OPAQUE_FUNCTIONS.has(name) &&
+		node.args.some((arg) => findFirst(arg, isComplex) !== undefined)
+	) {
+		return normalizeOpaqueNode(node);
+	}
 
 	// 3. Canonicalize arguments for other functions
 	const canonicalNode = canonicalizeFunctionNode(node, ctx);

@@ -690,47 +690,6 @@ describe('V173 — partie entière d’une valeur venue d’un flottant', () => 
 	});
 });
 
-describe('V174 — égalité avec une fonction appliquée à un décimal à virgule', () => {
-	// Aujourd'hui : « false ».
-	it('f(x) = x^2 puis f(1,5) = 2,25 : vrai', () => {
-		expect(textOf(runAll('f(x)=x^2', 'f(1,5)=2,25'))).toBe('true');
-	});
-});
-
-describe('V193 — a mod b se lit mod(a ; b)', () => {
-	// Aujourd'hui : « 7dmo-3 », « Nombre « 3 » écrit après un facteur ».
-	it.each([
-		['10 mod 3', '1'],
-		['7 mod -3', '1'],
-		['2+7 mod 3', '3']
-	])('%s = %s', (input, expected) => {
-		expect(textOf(run(input))).toBe(expected);
-	});
-});
-
-describe('V213 — une fonction appliquée à un nombre complexe garde sa partie imaginaire', () => {
-	// Aujourd'hui : exp(i) → e, ln(2i) → ln(2), ln(i) → 0, log(i) → 0.
-	// Phase 0 (David, 2026-12-06) : exp(i) comme e^(i) ; ln, log d'un complexe refusés.
-	it('exp(i) répond e^i', () => {
-		expect(textOf(run('exp(i)'))).toBe('e^i');
-	});
-	it.each(['ln(2i)', 'ln(i)', 'log(i)'])('%s est refusé comme ln(-2)', (input) => {
-		const result = run(input);
-		expect(result.kind).toBe('refus');
-		expect(textOf(result)).toBe(textOf(run('ln(-2)')));
-	});
-});
-
-describe('V214 — un morceau hors du domaine refuse tout le calcul', () => {
-	// Aujourd'hui : 0, 0, 1, 0, 0 (le calcul exact simplifie d'abord).
-	it.each(['0*ln(0)', 'ln(-1)*0', 'arcsin(2)*0', 'ln(0)-ln(0)', 'ln(0)^0'])(
-		'%s est refusé',
-		(input) => {
-			expect(run(input).kind).toBe('refus');
-		}
-	);
-});
-
 describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée', () => {
 	// Aujourd'hui : le balayage saute le pas [0 ; 0,1], où ln n'est pas défini en 0.
 	it('ln(x)=x-3 dans [-10;10] : les deux solutions', () => {

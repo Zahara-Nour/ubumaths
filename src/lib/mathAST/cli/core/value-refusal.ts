@@ -7,6 +7,12 @@
  * grille disait déjà.
  */
 
+import type { MathNode } from '../../types';
+import { isComplex, isFunction } from '../../guards';
+import { findNodes } from '../../transforms';
+import { getVariables } from '../../eval/substitute';
+import { evaluate } from '../../eval/evaluate';
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -50,4 +56,42 @@ export function valueRefusalOf(reason: string): string | null {
 		if (match !== null) return phrase(match);
 	}
 	return null;
+}
+
+/**
+ * La phrase du premier appel hors du domaine d'une expression sans variable, ou
+ * `null` (V214) : le calcul exact simplifie avant de refuser — `0·ln(0)` → 0,
+ * `ln(0) − ln(0)` → 0, `ln(0)^0` → 1. Un morceau sans valeur refuse tout le calcul
+ * (phase 0 de David, 2026-12-06). Chaque appel est donc essayé seul, en décimal.
+ *
+ * Un logarithme d'un complexe (`ln(i)`, V213) est refusé comme `ln(-2)`. Hors de
+ * lui, une expression qui contient `i` est un calcul de nombres complexes
+ * (`sqrt(-1)·i`, revue de C10c) : on ne la juge pas ici. Un appel à une fonction
+ * de l'utilisateur, inconnue à ce stade, n'a pas de raison : il passe.
+ *
+ * @example
+ * domainRefusalIn(parse('0*ln(0)'))   // 'Le logarithme n’est défini…'
+ * domainRefusalIn(parse('2*ln(3)'))   // null
+ */
+export function domainRefusalIn(node: MathNode): string | null {
+	// V213 : le logarithme d'un complexe n'est pas au programme — refusé comme `ln(-2)`
+	if (findNodes(node, isLogOfComplex).length > 0) return LOG_DOMAIN_MESSAGE;
+	if (findNodes(node, isComplex).length > 0) return null;
+	for (const call of findNodes(node, isFunction)) {
+		if (getVariables(call).size > 0) continue;
+		const result = evaluate(call, { mode: 'decimal' });
+		if (result.status !== 'unevaluable') continue;
+		const refusal = valueRefusalOf(result.reason);
+		if (refusal !== null) return refusal;
+	}
+	return null;
+}
+
+/** `ln(…)`, `log(…)` d'un argument qui contient `i`. */
+function isLogOfComplex(node: MathNode): boolean {
+	return (
+		isFunction(node) &&
+		/^(ln|log)/i.test(node.name) &&
+		node.args.some((arg) => findNodes(arg, isComplex).length > 0)
+	);
 }

@@ -186,6 +186,17 @@ describe('C10c-E1 : les refus sont ceux du registre', () => {
 	});
 });
 
+describe('V214 : un morceau hors du domaine refuse toute la case', () => {
+	// Avant : 0, le calcul exact simplifiait d'abord (phase 0 de David, 2026-12-06)
+	it.each([
+		['=0*ln(0)', 'Le logarithme n’est défini que pour un nombre strictement positif.'],
+		['=ln(-1)*0', 'Le logarithme n’est défini que pour un nombre strictement positif.'],
+		['=arcsin(2)*0', 'arcsin n’est défini que pour un nombre entre -1 et 1.']
+	])('%s', (formula, expected) => {
+		expect(message(formula)).toBe(expected);
+	});
+});
+
 // =============================================================================
 // C10c-N3 : ce que la grille garde
 // =============================================================================

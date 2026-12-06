@@ -62,3 +62,71 @@ describe('V192 : le registre refuse un calcul hors du domaine', () => {
 		expect(new WebReplEngine().executeTyped('ln(x)').success).toBe(true);
 	});
 });
+
+/** Plusieurs saisies de l'Atelier dans une même session ; la réponse de la dernière. */
+function runAll(...inputs: string[]) {
+	const session = { atelier: new Atelier(), engine: new WebReplEngine() };
+	let result = runInput(session, inputs[0]);
+	for (const input of inputs.slice(1)) result = runInput(session, input);
+	return result;
+}
+
+// Lot `mathast-refus-valeurs`, phase 0 de David du 2026-12-06
+describe('V214 : un morceau hors du domaine refuse tout le calcul', () => {
+	// Avant : 0, 0, 1 — le calcul exact simplifiait d'abord
+	it.each([
+		['0*ln(0)', LOG],
+		['ln(-1)*0', LOG],
+		['ln(0)-ln(0)', LOG],
+		['ln(0)^0', LOG],
+		['arcsin(2)*0', 'arcsin n’est défini que pour un nombre entre -1 et 1.']
+	])('%s', (line, phrase) => {
+		expect(refusal(line)).toBe(phrase);
+	});
+
+	it.each(['0*ln(2)', 'ln(3)-ln(3)', 'sqrt(2)^0'])('%s reste un calcul', (line) => {
+		expect(new WebReplEngine().executeTyped(line).success).toBe(true);
+	});
+});
+
+describe('V213 : une fonction d’un nombre complexe garde sa partie imaginaire', () => {
+	// Avant : exp(i) → e, ln(2i) → ln(2), ln(i) → 0, log(i) → 0
+	it('exp(i) répond e^i, comme e^(i)', () => {
+		expect(new WebReplEngine().executeTyped('exp(i)').output).toBe('e^i');
+		expect(new WebReplEngine().executeTyped('e^(i)').output).toBe('e^i');
+	});
+
+	it.each(['ln(2i)', 'ln(i)', 'log(i)'])('%s est refusé comme ln(-2)', (line) => {
+		expect(refusal(line)).toBe(LOG);
+	});
+
+	it('exp(2) reste un calcul réel', () => {
+		expect(new WebReplEngine().executeTyped('exp(2)').success).toBe(true);
+	});
+});
+
+describe('V174 : une égalité avec une fonction appliquée à un non-entier', () => {
+	// Avant : `false` dès que les membres n'étaient pas des entiers
+	it.each([
+		['f(1,5)=2,25', 'true'],
+		['f(3/2)=9/4', 'true'],
+		['f(1/2)=1/3', 'false'],
+		['f(2)=4', 'true']
+	])('f(x) = x^2 puis %s', (line, expected) => {
+		const result = runAll('f(x)=x^2', line);
+		expect('output' in result ? result.output : '').toBe(expected);
+	});
+});
+
+describe('V193 : a mod b se lit mod(a ; b)', () => {
+	// Avant : « Nombre « 3 » écrit après un facteur », « 7dmo-3 »
+	it.each([
+		['10 mod 3', '1'],
+		['7 mod -3', '1'],
+		['2+7 mod 3', '3'],
+		['10 mod 3 * 2', '2'],
+		['mod(10;3)', '1']
+	])('%s = %s', (line, expected) => {
+		expect(new WebReplEngine().executeTyped(line).output).toBe(expected);
+	});
+});
