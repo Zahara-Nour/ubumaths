@@ -1,20 +1,20 @@
 ---
 title: Lot d'écarts mathast-solveur
 date: 2026-12-06
-status: PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 à faire
+status: PR 1 (#3716) et PR 2 (#3719) mergées ; PR 3 en cours
 ---
 
 # Lot `mathast-solveur`
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, après #3719._
+_Mis à jour le 2026-12-06, PR 3 ouverte._
 
-- **État** : PR 1 (V164, #3716) et PR 2 (V145 à V149, familles coupées par le domaine, #3719) mergées ; V145 à V149 barrés au registre.
-- **Prochaine action** : PR 3 (V141, V142, V150, V197, V198), dans un nouveau worktree `ubumaths-wt-ecarts-mathast-solveur-reste`.
-- **En attente de David** : rien (phase 0 validée). Signalé : domaine écrit « −1 + π/4 + kπ/2 » (comme `tan(2x+2)`), pas « π/4 − 1 » — à changer seulement s'il le demande.
-- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`. Famille coupée = `restrictedSolutions` + `droppedPeriodicSolutions`, jamais `periodicSolutions` ; tout lecteur qui refuse une famille teste `hasPeriodicFamily` (`solve/types.ts`).
-- **Worktree / branche** : aucun ; PR 3 : `git worktree add -b fix/ecarts-mathast-solveur-reste ../ubumaths-wt-ecarts-mathast-solveur-reste origin/main`.
+- **État** : PR 1 (#3716) et PR 2 (#3719) mergées. PR 3 (V141, V142, V150, V198) ouverte, revue faite. V197 clos à part (K9a).
+- **Prochaine action** : CI verte → merge ; puis clore le lot (`ecarts-lots.md`, n° de PR au registre à la place de « PR 3 du lot », versement du journal).
+- **En attente de David** : rien. Tranché le 2026-12-06 : valeurs approchées acceptées sur intervalle borné pour sin(u), u non affine ; refus générique gardé pour V198 (pas « une infinité »).
+- **Pièges en cours** : sonder par `pnpm math` ; `pi` refusé, taper `\pi`.
+- **Worktree / branche** : `ubumaths-wt-ecarts-mathast-solveur-reste` · `fix/ecarts-mathast-solveur-reste`.
 
 ## Sonde du 2026-12-06 (avant tout code)
 
@@ -72,6 +72,19 @@ Découpage en PR (proposé) : PR 1 socle du signe (V164) · PR 2 familles pério
 PR 3 le reste (V141, V142, V150, V197, V198).
 
 ## Journal
+
+### 2026-12-06 — PR 3 : le reste (V141, V142, V150, V198)
+
+- Worktree `ubumaths-wt-ecarts-mathast-solveur-reste`, branche `fix/ecarts-mathast-solveur-reste`.
+- **V197** : déjà clos par K9a (chantier calculatrice, `S ≈` à 4 décimales) ; rien à faire ici.
+- **V141** : `tryRadicalDecomposition` (`solve.ts`) sautait toute solution sans valeur approchée (`1 − a`) → ∅. Une solution littérale est gardée exacte (u = c^(q/p), c ⩾ 0 : toujours dans le domaine).
+- **V142** : `parameterSolveRefusal` lisait le degré sur l'écriture (`x − x` : degré 1, coefficient dominant 1 − 1 = 0, aucun paramètre cité). Degré lu après `simplify` ; degré 0 avec un paramètre → refus « dépend de a » ; `x − x = a − a` reste ℝ.
+- **V150** : `tryRationalDecomposition` rappelait `solve` sur la même équation quand la forme canonique n'est pas une fraction (`|1/x| − 2`, fraction DANS une fonction) ; sa garde de profondeur est neuve à chaque appel → RangeError. Garde : forme canonique non fraction et identique → `null` ; le repli valeur absolue (`absolute-value.ts`) résout alors {−1/2 ; 1/2}, {0}.
+- **V198** : la cause est dans `solve`, pas dans `.variations` : `tryTrigRecursiveDecomposition` ne gardait que k = 0 de u = α + 2kπ (limite documentée), `sin(x²) = 0` → {0 ; ±√π} présenté comme complet. Faux aussi pour `.résoudre` sur ℝ : `sin(x²) = 1/2`, `cos(√x) = 0`, `sin(1/x) = 0`, `.variations sin(sqrt(x))`. Désormais un échec (sauf |c| > 1 → ∅) : `.résoudre` sur ℝ → « Je ne sais pas la résoudre exactement : donne un intervalle… » ; `.variations sin(x^2)` → « Points critiques : non déterminés … donne un intervalle ». Sur un intervalle borné, le balayage donne les solutions, mais **approchées** (√π et ±√(2π)/2 n'y sont plus exactes : `resoudre-approche-et-points` et `variations-extremums-registre` mis à jour).
+- **Écart à la phase 0 (V198)** : phrase validée « f′ s'annule une infinité de fois : donne un intervalle » ; la phrase rendue est le refus générique ci-dessus (même geste demandé). Dire « une infinité » exigerait de démontrer que l'argument n'est pas borné (limites) : non fait, à proposer à David.
+- Revue `code-reviewer` (opus) : **important 1** — `√(x/(x + a)) = 1`, `√((x + a)/x) = 1` répondaient ∅ (faux si a = 0 ; `main` débordait de pile). Deux gardes : `tryRadicalDecomposition` rend la main quand la sous-équation est vide et que le radicande cite une lettre ; `tryLiteralParameter` (`literal-parameter.ts`) ne saute plus une solution dont la VALEUR n'existe pas pour ce second membre (x = −ak/(k − 1) en k = 1) : refus. **Important 2** — l'exactitude perdue sur intervalle borné est plus large que √π : `.variations sin(x^2) dans [0;2]` (tableau exact et complet sur `main`) → extremums approchés ; `.résoudre cos(x^2)=1/2 dans [-2;2]` → S ≈ ; grapheur, bornes `numtype` de sin(x²) sur [0 ; 2] (→ non calculées). **David, 2026-12-06 : valeurs approchées acceptées ; refus générique gardé pour V198.** Mineurs : u borné (`sin(arctan x) = 1/2`) refusé alors que k = 0 suffisait (exotique) ; `.résoudre sin(x^2)=0 dans ]0;+inf[` dit « Je ne sais pas encore résoudre cette équation » (sans proposer d'intervalle) ; règle `trig-recursive-decomposition` morte retirée de `descriptions-fr.ts`.
+- Suite `src/lib` : 73 428 verts, 2 rouges de la même cause que l'important 2 (`grapheur/questions-au-registre`, `numtype/precise-bounds`), mis à jour.
+- Tests : `ecarts-solveur-reste.test.ts` (19, dont 13 rouges sur `origin/main`, vérifié en remettant les trois sources de `main`) ; `trig-periodic.test.ts` réécrit (il affirmait la limite k = 0).
 
 ### 2026-12-06 — PR 2 : familles périodiques (V145 à V149)
 

@@ -220,14 +220,16 @@ describe('C10b-1 — points rangés', () => {
 });
 
 describe('C10b-1, revue — le balayage complète l’exact sur un intervalle borné', () => {
-	it('sin(x^2) = 0 dans [0.5;3.2] : √π, √(2π), √(3π), en S ≈, √π gardée exacte', () => {
+	it('sin(x^2) = 0 dans [0.5;3.2] : √π, √(2π), √(3π), en S ≈', () => {
 		const result = run('.solve sin(x^2)=0 dans [0.5;3.2]');
 		expect(result.answer?.startsWith('S \\approx')).toBe(true);
 		expectClose(
 			coordinates(result),
 			[1, 2, 3].map((k) => [Math.sqrt(k * Math.PI), 0])
 		);
-		expect(result.points?.[0].x.exact).toBe(true);
+		// Le solveur ne rend plus √π seule, comme si elle était la seule (V198) :
+		// le balayage trouve les trois, approchées
+		expect(result.points?.every((p) => !p.x.exact)).toBe(true);
 	});
 
 	it('cos(1/x) = 0 dans [0.1;1] : 2/(5π), 2/(3π), 2/π', () => {

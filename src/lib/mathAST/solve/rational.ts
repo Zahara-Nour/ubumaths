@@ -33,6 +33,7 @@ import {
 } from './family-domain';
 import type { SolveStepRecorder } from './types';
 import { canonicalForm } from '../normal';
+import { nodesEqual } from '../normal/hash';
 import { equals, number } from '../factory';
 import { hasVariable } from '../eval/substitute';
 import { evaluateNodeToApproximatedNumber } from '../eval/evaluate';
@@ -100,6 +101,12 @@ export function tryRationalDecomposition(
 
 	// Step 1 : canonicalize. May or may not produce a single fraction.
 	const canonical = canonicalForm(expr);
+	// Rien de gagné : la forme canonique n'est pas une fraction et c'est
+	// l'expression elle-même (`|1/x| − 2`, la fraction DANS une fonction).
+	// Résoudre « son numérateur » rappellerait `solve` sur la même équation,
+	// avec une garde de profondeur neuve à chaque appel : sans fin (V150,
+	// RangeError). On rend la main aux replis (valeur absolue).
+	if (canonical.type !== 'division' && nodesEqual(canonical, expr)) return null;
 
 	// Decide what the "numerator equation" is :
 	// - if canonical is a division, use its numerator ;

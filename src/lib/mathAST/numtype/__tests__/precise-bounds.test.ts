@@ -443,12 +443,15 @@ describe('precise bounds - compositions', () => {
 	it('sin(x^2) on [0, 2]: non-monotone composition', () => {
 		const ctx = ctxWithBounds('x', 0, 2);
 		const b = boundsOf('\\sin\\left(x^2\\right)', ctx);
-		expect(b).toBeDefined();
-		// x^2 maps [0,2] to [0,4], sin on [0,4] hits -1 and 1
-		// f(0)=0, f(sqrt(pi/2))=1, f(sqrt(pi))=0, f(sqrt(3pi/2))=-1, f(2)=sin(4)
-		// Needs to find the min/max via critical points
-		expect(b!.lower).toBeLessThan(0);
-		expect(b!.upper).toBeCloseTo(1, 2);
+		// f′ = 2x cos(x²) = 0 n'est plus résolue sur ℝ (V198 : le solveur rendait
+		// la seule période k = 0, juste ici par chance). Si des bornes sont
+		// rendues, elles contiennent le vrai ensemble [sin 4 ; 1]
+		if (b) {
+			expect(b.lower).toBeLessThanOrEqual(Math.sin(4));
+			expect(b.upper).toBeGreaterThanOrEqual(1 - 1e-9);
+		} else {
+			expect(b).toBeUndefined();
+		}
 	});
 
 	it('exp(sin(x)) on [0, 2*pi]: composition, solver may fail', () => {
