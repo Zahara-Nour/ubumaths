@@ -7,18 +7,20 @@
 
 _Mis à jour le 2026-12-06, K9b en cours (phase 0 validée, écriture)._
 
-- **État** : K9b (systèmes 2 × 2) en écriture, branche `feat/calculatrice-k9b`, rien poussé.
-  Calculatrice faite et commitée (`resoudre.ts` : `equationsOf`, refus ; `ResoudreApp.svelte` :
-  « + une équation » ; tests `resoudre-systemes.test.ts`, `resoudre.svelte.test.ts` ; doc
-  `calculatrice.md`). 6 tests rouges attendent le solveur du registre.
-- **Prochaine action** : le solveur du registre (agent `mathast-expert` lancé avant le /clear,
-  NON commité : regarder `git status` du worktree — `web-repl-solve-systemes.test.ts`,
-  `solve.command.ts`, `mathast/README.md`, `atelier-syntaxe.md`) ; s'il manque ou est incomplet,
-  le relancer d'après § « K9b — phase 0 ». Puis : `solutionsApprox` pour un couple
-  (`\left\{ \left(2{,}2 \,;\, -0{,}6\right) \right\}`), tests verts, check:incremental,
-  revue Opus, vu à l'écran, PR.
+- **État** : K9b (systèmes 2 × 2), branche `feat/calculatrice-k9b`, 2 commits, rien poussé.
+  Registre fait (`solve/linear-system.ts`, `cli/commands/solve-system.ts`, conduite ; 43 tests
+  verts). Calculatrice faite (`resoudre.ts`, « + une équation » de `ResoudreApp.svelte`).
+  § « K9b — écriture » (rapport du registre) ci-dessous.
+- **Prochaine action** : (1) les tests de `calculator/__tests__/resoudre-systemes.test.ts`
+  attendent `\left(2` et `\frac` ; le registre écrit `\left( 2 \,;\, 1 \right)` et `\dfrac` →
+  corriger les attentes ; (2) `solutionsApprox` pour un couple : `\left\{ \left( 2{,}2 \,;\,
+-0{,}6 \right) \right\}`, 7 chiffres, d'après `quantities` solution1 / solution2 ;
+  (3) tests verts, check:incremental, types:cliquet, revue Opus (code-reviewer), vu à l'écran
+  (`pnpm voir` / sonde Chromium), PR.
 - **En attente de David** : rien.
-- **Pièges en cours** : aucun solveur de systèmes avant K9b. Écarts V218, V223, L149–L151.
+- **Pièges en cours** : registre : « ; » sépare un système si chaque morceau a un signe ;
+  `pour x` ignoré avec un système ; infinité en fraction (`\dfrac{1}{2} x + 1`). Écarts V218,
+  V223, L149–L151.
 - **Worktree / branche** : `ubumaths-wt-calculatrice-k9b` · `feat/calculatrice-k9b`.
 
 ---
@@ -2320,3 +2322,22 @@ aussi `.résoudre 2x + y = 5 et x − y = 1`, même réponse, sans étapes.
 Q-K9b-2 (a) bouton « + une équation », Q-K9b-3 (a) `S = {(x ; 1 − x), x ∈ ℝ}`, Q-K9b-4 (a) refus
 hors premier degré. Comportements K9b validés. Worktree `calculatrice-k9b`, branche
 `feat/calculatrice-k9b`.
+
+### K9b — écriture (2026-12-06, branche `feat/calculatrice-k9b`)
+
+- **Registre** (agent `mathast-expert`, Opus ; 27 rouges sur 28 avant) : `linear-system.ts`
+  (a·u + b·v + c = 0 sur la forme développée, Cramer exact ; couple, ∅, infinité, ℝ², pas du
+  premier degré), `solve-system.ts` (découpage « et » / « ; », refus `INPUT_REFUSED`, réponse),
+  `exactCoordinateQuantity` (`solve-latex.ts`), branchement dans `solve.command.ts` ; la
+  conduite ne devine plus la variable d'un système (`line.ts`). Réponses : `S = \left\{ \left( 2
+\,;\, 1 \right) \right\}`, `S = \left\{ \left( x \,;\, 1 - x \right),\; x \in \mathbb{R} \right\}`,
+  `S = \emptyset`, `S = \mathbb{R}^2`, préfixe `\text{Couples } \left( a \,;\, b \right) :`.
+  `quantities` (couple unique) : `solution1`, `solution2`, label = la lettre, `value` pleine
+  précision, `exact`, `fraction`. Refus du registre : premier degré, taille (« Je ne résous que
+  les systèmes de deux équations à deux inconnues. »), inéquations (« … pas encore pris en
+  charge »), intervalle, une seule inconnue. Doc : `mathast/README.md`, `atelier-syntaxe.md`.
+- **Calculatrice** : `equationsOf` / `equationRefusal` (`resoudre.ts`), refus avant le registre
+  (trois équations, x y z, paramètre, intervalle, « ajoute une deuxième équation ») ; `system`
+  (pas de recherche entre −10 et 10) ; `solveLineOf` / `requestOf` avec `second` ;
+  `ResoudreApp.svelte` : « + une équation », l'autre équation sur un bouton, « − une équation »,
+  système dans l'historique. Doc : `calculatrice.md`.
