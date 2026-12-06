@@ -84,7 +84,12 @@ import { simplifyRadical, integerNthRoot, reduceRadicalIndex } from './radical';
 import { preprocess, expandTrigDefinitions, expandCommensurableArcs } from './rules/index.js';
 import { denormalize, denormalizeMonomial } from './denormalize';
 import { tryUnivariateGcd, dividePolynomials } from './univariate-gcd';
-import { evaluateNodeToApproximatedNumber, exactBinomial, exactFactorial } from '../eval/evaluate';
+import {
+	evaluateNodeToApproximatedNumber,
+	exactBinomial,
+	exactFactorial,
+	sureIntegerPart
+} from '../eval/evaluate';
 import { parse as parseUnit } from '../units/parser';
 import { exactConversion } from '../units/exact';
 import { isMultipliedTemperature } from '../units/conversion';
@@ -1693,6 +1698,8 @@ function getRationalExponent(node: MathNode): Rational | null {
 				return null;
 			}
 		}
+		const whole = exactIntegerOf(node.value);
+		if (whole !== null) return fromInteger(whole);
 		const val = parseFloat(node.value);
 		if (Number.isInteger(val)) {
 			return fromInteger(val);
@@ -1701,24 +1708,32 @@ function getRationalExponent(node: MathNode): Rational | null {
 
 	// Handle opposite nodes (e.g., -1, -2)
 	if (node.type === 'opposite' && node.operand.type === 'number') {
+		const whole = exactIntegerOf(node.operand.value);
+		if (whole !== null) return fromInteger(-whole);
 		const val = parseFloat(node.operand.value);
 		if (Number.isInteger(val)) {
 			return fromInteger(-val);
 		}
 	}
 
-	// Handle fraction nodes (e.g., 1/2, 2/3)
+	// Handle fraction nodes (e.g., 1/2, 2/3) — en entiers EXACTS : `1/10^{30}` lu par
+	// `parseInt` donnait 1/1000000000000000019884624838656 (PR 2 de `ecarts-mathast-refus-valeurs`)
 	if (node.type === 'division') {
 		if (node.numerator.type === 'number' && node.denominator.type === 'number') {
-			const num = parseInt(node.numerator.value, 10);
-			const den = parseInt(node.denominator.value, 10);
-			if (Number.isInteger(num) && Number.isInteger(den) && den !== 0) {
-				return rational(BigInt(num), BigInt(den));
+			const num = exactIntegerOf(node.numerator.value);
+			const den = exactIntegerOf(node.denominator.value);
+			if (num !== null && den !== null && den !== 0n) {
+				return rational(num, den);
 			}
 		}
 	}
 
 	return null;
+}
+
+/** L'entier exact d'une écriture en chiffres seuls (`"42"`, `"-3"`), ou `null`. */
+function exactIntegerOf(value: string): bigint | null {
+	return /^-?\d+$/.test(value) ? BigInt(value) : null;
 }
 
 // =============================================================================
@@ -4315,19 +4330,15 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	// `true` à `ⁿ√x² ≡ x`, `¹√x² ≡ x` et `⁰√x² ≡ x` : trois faux positifs, donc
 	// trois réponses fausses comptées justes. On rend le nœud opaque : on ne
 	// sait pas, on ne conclut pas.
+	// L'indice se lit en ENTIER EXACT : par son flottant, 10³⁰ devenait
+	// 1000000000000000019884624838656 (`e^{10^{-30}}`, PR 2 de `ecarts-mathast-refus-valeurs`)
+	let rootIndex = 2n;
 	if (node.base !== undefined) {
 		const indexValue = getRationalExponent(node.base);
 		if (indexValue === null || indexValue.d !== 1n || indexValue.n < 2n) {
 			return normalizeOpaqueNode(node);
 		}
-	}
-
-	let rootIndex = 2n;
-	if (node.base && node.base.type === 'number') {
-		const indexVal = parseFloat(node.base.value);
-		if (Number.isInteger(indexVal) && indexVal >= 2) {
-			rootIndex = BigInt(Math.floor(indexVal));
-		}
+		rootIndex = indexValue.n;
 	}
 
 	// A0. Indice IMPAIR d'un entier négatif : ⁿ√(−m) = −ⁿ√m. La racine impaire
@@ -4418,10 +4429,10 @@ function normalizeSqrt(node: MathNode & { type: 'function' }, ctx?: NormalizeCon
 	const arg = canonicalNode.args[0];
 
 	// B1. √[n]{m} for positive integer m — use AlgebraicCoefficient (existing logic)
-	if (arg.type === 'number') {
-		const val = parseFloat(arg.value);
-		if (Number.isInteger(val) && val >= 0) {
-			const n = BigInt(Math.floor(val));
+	if (arg.type === 'number' && /^\d+$/.test(arg.value)) {
+		{
+			// Le radicande entier, exact (son flottant arrondit au-delà de 2⁵³)
+			const n = BigInt(arg.value);
 
 			// √0 = 0
 			if (n === 0n) {
@@ -5276,7 +5287,22 @@ function normalizeFunction(
 			return result;
 		}
 
-		// Fall back to numeric evaluation (handles radicals, opaque functions like sin(1), etc.)
+		// Une valeur garantie (radicaux, π, fonctions comme sin(1)) : l'encadrement tranche la
+		// partie entière, jamais le flottant (V173 : `floor(e^40)`, `floor(1 − π·10^{-20})`) ;
+		// à cheval sur un entier, la fonction reste écrite (la valeur approchée la refuse)
+		try {
+			const sure = sureIntegerPart(name, denormalize(argForm));
+			if (sure === 'undecided') return normalizeOpaqueNode(canonicalNode);
+			if (sure !== null) {
+				const result = normalFormFromRational(fromInteger(sure));
+				recordNormalizationStep(ctx, 'rounding-function', node, result, 'summarized');
+				return result;
+			}
+		} catch {
+			// Arbre que l'évaluation ne lit pas : le chemin d'avant
+		}
+
+		// Fall back to numeric evaluation (fonctions que l'encadrement ne connaît pas)
 		try {
 			const argNode = denormalize(argForm);
 			const numericArg = evaluateNodeToApproximatedNumber(argNode);

@@ -650,46 +650,6 @@ describe('V202 — lois : X = 5 après une loi sur X', () => {
 	});
 });
 
-/** La réponse du registre (valeur approchée comprise), contexte vide. */
-function typed(line: string) {
-	return new WebReplEngine().executeTyped(line, {
-		values: new Map(),
-		functions: {},
-		names: new Map()
-	});
-}
-
-describe('V170 — valeur approchée de ln(1+10^(-12)) juste au dernier chiffre', () => {
-	// Aujourd'hui : 1,0001 × 10⁻¹² (erreur du flottant sur 1 + 10⁻¹²).
-	it('≈ 1,0000 × 10⁻¹²', () => {
-		expect(typed('ln(1+10^(-12))').decimal).toBe('1{,}0000 \\times 10^{-12}');
-	});
-});
-
-describe('V171 — valeur approchée arrondie non déclarée exacte', () => {
-	// Aujourd'hui : « = 1 × 10⁻¹⁰ », déclarée exacte.
-	it('e^(10^(-10)) - 1 : arrondie', () => {
-		expect(typed('e^(10^(-10))-1').decimalExact).toBe(false);
-	});
-});
-
-describe('V172 — valeur approchée de tan près de π/2 juste au dernier chiffre', () => {
-	// Aujourd'hui : 37320539,6344.
-	it('tan(1,5707963) ≈ 37320539,5867', () => {
-		expect(typed('tan(1.5707963)').decimal).toBe('37320539{,}5867');
-	});
-});
-
-describe('V173 — partie entière d’une valeur venue d’un flottant', () => {
-	// Aujourd'hui : 235385266837019168 et 1.
-	it('floor(e^40) = 235385266837019985', () => {
-		expect(textOf(run('floor(e^40)'))).toBe('235385266837019985');
-	});
-	it('floor(1 - π·10^(-20)) = 0', () => {
-		expect(textOf(run('floor(1-π*10^(-20))'))).toBe('0');
-	});
-});
-
 describe('V223 — une racine proche d’un bord du domaine n’est pas oubliée', () => {
 	// Aujourd'hui : le balayage saute le pas [0 ; 0,1], où ln n'est pas défini en 0.
 	it('ln(x)=x-3 dans [-10;10] : les deux solutions', () => {

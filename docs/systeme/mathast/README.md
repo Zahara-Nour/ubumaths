@@ -70,7 +70,7 @@ test, ~14 000 cas (`it(`/`test(`).
 - `common/` — moteur de réécriture `rewrite`, `numericNode`, interruption (`AbortError`), bases des enregistreurs et rendus d'étapes, constructeurs simplifiants (`common/simplify.ts`), `e`, `i` jamais variables (`common/reserved-letters.ts`), signe d'une constante sur sa valeur (`constantSign`, `common/constant-sign.ts`)
 - `numtype/` — inférence du type numérique (entier, rationnel, réel…) et `TypeContext`
 - **Calculer** —
-- `eval/` — `substitute`, `evaluate`, `evaluateAstWithModifiers` (`{{eval}}`, grandeurs comprises), `exactValueToShow` (`exact-value.ts`, la valeur exacte à afficher commune, voir ci-dessous), `compile`/`createSafeEvaluator` ; arrondi exact et écriture à N décimales (`decimal-rounding.ts` : `;aN`, `;pN`, `;dN`, `round(x, n)`, contrat dans [ubumark.md](../ubumark.md) « Décimales et arrondis ») ; avertissements non bloquants des tirages (`eval-warnings.ts`, `collectEvalWarnings` / `warnEval`, lus par `question:specs`) ; `indexVariables` / `hasIndexedVariables` (`index-variables.ts`, inconnues indicées `x_1` aplaties en une variable, console et `solve`) ; `forbiddenValue` (`forbidden-value.ts`, `.eval`) : la cause, la plus intérieure, qui prive un calcul sans lettre de valeur réelle (dénominateur nul, racine d'indice pair d'un négatif, logarithme ⩽ 0, 0 à une puissance négative, exposant non entier d'un négatif, tangente où cos s'annule, arcsin/arccos hors de [−1 ; 1]), lue exactement — à ne pas confondre avec `integration/forbidden-value.ts` ; `root(a, n)` (forme du solveur et de `denormalize`) s'évalue et se compile comme `\sqrt[n]{a}`
+- `eval/` — `substitute`, `evaluate`, `evaluateAstWithModifiers` (`{{eval}}`, grandeurs comprises), `exactValueToShow` (`exact-value.ts`, la valeur exacte à afficher commune, voir ci-dessous), l'encadrement garanti d'une valeur (`enclosure/`, voir « La valeur approchée garantie »), `compile`/`createSafeEvaluator` ; arrondi exact et écriture à N décimales (`decimal-rounding.ts` : `;aN`, `;pN`, `;dN`, `round(x, n)`, contrat dans [ubumark.md](../ubumark.md) « Décimales et arrondis ») ; avertissements non bloquants des tirages (`eval-warnings.ts`, `collectEvalWarnings` / `warnEval`, lus par `question:specs`) ; `indexVariables` / `hasIndexedVariables` (`index-variables.ts`, inconnues indicées `x_1` aplaties en une variable, console et `solve`) ; `forbiddenValue` (`forbidden-value.ts`, `.eval`) : la cause, la plus intérieure, qui prive un calcul sans lettre de valeur réelle (dénominateur nul, racine d'indice pair d'un négatif, logarithme ⩽ 0, 0 à une puissance négative, exposant non entier d'un négatif, tangente où cos s'annule, arcsin/arccos hors de [−1 ; 1]), lue exactement — à ne pas confondre avec `integration/forbidden-value.ts` ; `root(a, n)` (forme du solveur et de `denormalize`) s'évalue et se compile comme `\sqrt[n]{a}`
 - `differentiation/` — `differentiate`
 - `integration/` — `integrate` (primitives, intégrales définies, numérique)
 - `limits/` — limites (dont `analyzeSign` unilatéral de `limits/one-sided.ts`)
@@ -339,6 +339,45 @@ l'Atelier). `evaluate` reste inchangé pour les calculs internes.
 Tests : `eval/__tests__/exact-value.test.ts`, et un test par appelant (Atelier `valeur-exacte`,
 `resoudre-valeur-exacte`, `variations/valeur-exacte-affichee`, grapheur `analysis-inputs`, limites
 `valeur-ecrite`, `evaluate-with-modifiers`).
+
+### La valeur approchée garantie (`eval/enclosure/`, PR 2 de `ecarts-mathast-refus-valeurs`)
+
+Décision de David (2026-12-06, « être sûr des calculs est une des priorités ») : une valeur
+approchée est **juste au dernier chiffre affiché** ; « = » seulement pour une valeur prouvée
+exacte ; ce qui ne se tranche pas est refusé, jamais deviné (V170 à V173 : `ln(1 + 10⁻¹²)`
+valait 1,0001 × 10⁻¹², `tan(1,5707963)` 37320539,6344, `floor(e^40)` …168, `floor(1 − π·10⁻²⁰)` 1).
+
+- **L'encadrement** (`eval/enclosure/`) : deux nombres binaires (`binary.ts`) qui contiennent
+  toujours la vraie valeur, chaque opération arrondie vers l'extérieur (`arithmetic.ts`). π (Machin)
+  et ln 2 en virgule fixe (`constants.ts`) ; exp, ln, racines, trigonométrie et réciproques,
+  fonctions hyperboliques (`functions.ts`) par des séries en grands entiers, chaque pas d'erreur
+  borné, l'argument ramené près de 0 (sin et cos : moins le multiple de π/2 le plus proche, avec un
+  π aussi long que la partie entière de l'argument l'exige — `cos(10^30)` juste). Une sous-expression
+  que l'encadrement ne connaît pas (`binom`, `gcd`…) y entre par sa valeur exacte, si elle en a une.
+- **Le pilote** (`guaranteed.ts`) : 256 bits, puis 512, … jusqu'à 4 096 bits ou 250 ms, tant que
+  l'appelant ne tranche pas (`decide`). Rend `decided`, `unsupported` (variable, fonction inconnue,
+  hors du domaine : l'appelant garde son chemin d'avant) ou `undecided` (`reason` : `value` ou
+  `integer`).
+- **Exact ou pas** : `evaluateNodeToRationalExactly` (`eval/evaluate.ts`) rend la fraction exacte,
+  ou `null` dès qu'un flottant est entré (π, e, résultat d'une fonction transcendante, puissance non
+  entière qui ne tombe pas juste). ⚠️ Jamais l'exactitude lue sur la fraction d'un flottant :
+  `floatToRational` la simplifie (`e^{10^{-10}}` → 10000000001/10000000000, d'où un faux « = »).
+- **L'affichage ≈** (`cli/approximation.ts`, `guaranteedApproximationOf`, derrière
+  `approximateDigitsOf`) : exact → les règles de toujours ; sinon les deux bornes de l'encadrement
+  arrondies à 4 décimales (ou 5 chiffres en notation scientifique) doivent s'écrire pareil. Au
+  plafond : un encadrement resté autour de 0 sous 2⁻¹⁰⁰⁰ s'écrit « ≈ 0 » (une valeur nulle que le
+  calcul exact n'a pas reconnue, `cos(π/5) − (1+√5)/4`) ; sinon refus — « Valeur trop proche d'un
+  entier pour en donner la partie entière sûrement. » ou « Valeur impossible à calculer sûrement. »
+  (`approximationRefusalOf`, rendu par `executeTyped`). Une expression que l'encadrement ne connaît
+  pas garde son flottant, vérifié par la borne d'erreur (`evaluateNodeToRationalWithError`), sinon
+  refus. La pleine précision (`fullPrecisionDigitsOf`, 15 chiffres) lit le même encadrement.
+- **Les parties entières** (`floor`, `ceil`, `round`) se tranchent sur le rationnel exact ou sur
+  l'encadrement (`sureIntegerPart`, `eval/evaluate.ts`, appelée par `normalize` et
+  `evaluateRoundingFunctions`) ; à cheval sur un entier, la fonction reste écrite et la valeur
+  approchée la refuse.
+
+Tests : `eval/enclosure/__tests__/garanti.test.ts` (références de `bc -l`, un calcul indépendant),
+`cli/web/__tests__/valeur-garantie.test.ts` (les cinq points de la phase 0 bis).
 
 ## factor/ — le moteur commun de factorisation
 
@@ -1263,8 +1302,8 @@ division par un nombre, identités).
     (`productValue`) : le moteur, lui, calcule chaque puissance avant de compenser
     (`(1+1/100000)^{100000}×(1+1/100000)^{-100000}` : 305 s). Une comparaison passe par le même
     plafond membre par membre (`cli/bounded-comparison.ts`) : produit de puissances par ses
-    facteurs, sinon encadrements rigoureux (`cli/interval.ts` : binaires à 256 bits arrondis
-    vers l'extérieur, `+ − × ÷` et puissances entières), refus s'ils se recouvrent. ⚠️ Jamais
+    facteurs, sinon encadrements rigoureux (`enclosure` de `eval/enclosure/` : binaires à 256 bits
+    arrondis vers l'extérieur, `+ − × ÷` et puissances entières), refus s'ils se recouvrent. ⚠️ Jamais
     la valeur approchée du bouton ≈ pour trancher : elle a donné des sens faux. Une chaîne `a < b < c` est
     vraie si chaque maillon l'est (`evaluateToBoolean`), et passe par le plafond maillon par
     maillon. La console réécrit les opérateurs logiques et d'égalité (`&&`, `and`, `!=`, `==`…) dans la notation du parseur (`cli/core/pipeline.ts`, `withLogicOperators`) — au plus près : mots et « non » seulement s'il y a une comparaison ou un opérateur logique, `||` hors d'une valeur absolue, un « non » sans parenthèses enveloppant toute la comparaison qui le suit. Les messages d'erreur de la console sont traduits à sa sortie (`cli/web/french-errors.ts`, `withFrenchErrors` dans `execute`) : le message seul, remplacé dans la sortie (`knownFrench` : la table seule, sans formule générique, pour l'aide qu'une carte de l'atelier ajoute à son refus) — les parseurs gardent leurs messages anglais (leurs tests les vérifient), et

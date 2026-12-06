@@ -61,7 +61,7 @@ import {
 	gcd as gcdBigInt
 } from '../normal/rational';
 import { integerNthRoot } from '../normal/radical';
-import { number, divide, opposite, boolean as booleanNode } from '../factory';
+import { number, divide, func, opposite, boolean as booleanNode } from '../factory';
 import { numericNode, rationalToNode } from '../common/numeric';
 import { normalize } from '../normal/normalize';
 import { denormalize } from '../normal/denormalize';
@@ -74,6 +74,7 @@ import { rewriteFunctionPower } from '../common/function-power';
 import { compareNumericNodes } from './compare-numeric';
 import { oddDenominatorExponent, realNthRoot } from './real-root';
 import { MAX_ROUNDING_DIGITS, roundToDecimalPlaces } from './decimal-rounding';
+import { guaranteed, isPoint, toFraction } from './enclosure';
 
 /** Indice maximal d'une racine entière exacte. */
 const MAX_EXACT_ROOT_INDEX = 1000n;
@@ -207,6 +208,8 @@ let floatProbe: {
 	seen: number;
 	applied: number;
 	weight: number;
+	/** Les flottants ENTRÉS dans le calcul (résultat d'une fonction, puissance, π, e). */
+	floats: number;
 } | null = null;
 
 /**
@@ -266,6 +269,7 @@ function probed(x: number, weight: number): number {
  * EXACTEMENT (`floatToRational` arrondirait encore à 15 chiffres).
  */
 function probedResult(x: number, ulps: number): Rational {
+	if (floatProbe !== null) floatProbe.floats += 1;
 	if (x === 0) return exactFloatRational(x);
 	return exactFloatRational(probed(x, ulps * relativeUlp(x)));
 }
@@ -273,6 +277,7 @@ function probedResult(x: number, ulps: number): Rational {
 /** π ou e à 50 décimales, sous la sonde : une source d'erreur négligeable, mais comptée. */
 function probedConstant(constant: Rational): Rational {
 	if (floatProbe === null) return constant;
+	floatProbe.floats += 1;
 	floatProbe.seen += 1;
 	if (floatProbe.seen !== floatProbe.target) return constant;
 	floatProbe.applied = PROBE_SHIFT * floatProbe.scale;
@@ -335,7 +340,7 @@ export function evaluateNodeToRationalWithError(node: MathNode): {
 	type Run = { value: Rational; seen: number; applied: number; weight: number };
 	const run = (target: number, scale = 1): Run => {
 		const previous = floatProbe;
-		const probe = { target, scale, seen: 0, applied: 0, weight: 0 };
+		const probe = { target, scale, seen: 0, applied: 0, weight: 0, floats: 0 };
 		floatProbe = probe;
 		try {
 			const value = evaluateNodeToRational(node);
@@ -524,8 +529,18 @@ function roundToMagnitude(num: number, magnitude: number): number {
  * Parses a number string to a Rational.
  * Handles integers, decimals, and scientific notation.
  */
+/** Au-delà, une notation scientifique se lit par son flottant (`1e400` : hors d'échelle). */
+const MAX_SCIENTIFIC_EXPONENT = 400;
+
 function parseNumberToRational(value: string): Rational {
-	// Handle scientific notation
+	// Notation scientifique : exacte, comme l'écriture décimale (`1e-12` = 1/10¹²)
+	const scientific = /^(-?\d*(?:\.\d*)?)[eE]([+-]?\d+)$/.exec(value);
+	if (scientific !== null && Math.abs(Number(scientific[2])) <= MAX_SCIENTIFIC_EXPONENT) {
+		const mantissa = parseNumberToRational(scientific[1]);
+		const exponent = Number(scientific[2]);
+		const scale = fromInteger(10n ** BigInt(Math.abs(exponent)));
+		return exponent >= 0 ? mulReduced(mantissa, scale) : divReduced(mantissa, scale);
+	}
 	if (value.includes('e') || value.includes('E')) {
 		const num = parseFloat(value);
 		return floatProbe === null ? floatToRational(num) : probedResult(num, 0.5);
@@ -607,6 +622,19 @@ export function exactBinomial(n: bigint, k: bigint, bounded = true): bigint {
 		if (bounded) exactIntegerResult(result, 'binom');
 	}
 	return result;
+}
+
+/** ⌊r⌋, ⌈r⌉ ou ⌊r + 1/2⌋ (comme `Math.round`), en entiers exacts. */
+function rationalIntegerPart(r: Rational, kind: 'floor' | 'ceil' | 'round'): bigint {
+	const d = r.d < 0n ? -r.d : r.d;
+	const n = r.d < 0n ? -r.n : r.n;
+	const floorDiv = (a: bigint, b: bigint): bigint => {
+		const q = a / b;
+		return q * b !== a && a < 0n ? q - 1n : q;
+	};
+	if (kind === 'floor') return floorDiv(n, d);
+	if (kind === 'ceil') return -floorDiv(-n, d);
+	return floorDiv(2n * n + d, 2n * d);
 }
 
 function evaluateFunctionToRational(
@@ -782,28 +810,25 @@ function evaluateFunctionToRational(
 		}
 		case 'floor':
 			if (numArgs.length !== 1) throw new Error('floor requires exactly 1 argument');
-			result = Math.floor(numArgs[0]);
-			break;
+			// Sur le rationnel, jamais sur son flottant (`floor(10^20 + 1/2)`)
+			return fromInteger(rationalIntegerPart(rationalArgs[0], 'floor'));
 		case 'ceil':
 			if (numArgs.length !== 1) throw new Error('ceil requires exactly 1 argument');
-			result = Math.ceil(numArgs[0]);
-			break;
+			return fromInteger(rationalIntegerPart(rationalArgs[0], 'ceil'));
 		case 'round':
 			// `round(x, n)` : arrondi EXACT à n décimales, comme `;aN` (2,675 → 2,68)
 			if (numArgs.length === 2) {
 				return roundToDecimalPlaces(rationalArgs[0], roundingPlaces(rationalArgs[1]));
 			}
 			if (numArgs.length !== 1) throw new Error('round requires 1 or 2 arguments');
-			result = Math.round(numArgs[0]);
-			break;
+			return fromInteger(rationalIntegerPart(rationalArgs[0], 'round'));
+		// Sur les rationnels, jamais sur leurs flottants : `min(1/3; 1)·3 − 1` valait « = −1 × 10⁻¹⁶ »
 		case 'min':
 			if (numArgs.length < 1) throw new Error('min requires at least 1 argument');
-			result = Math.min(...numArgs);
-			break;
+			return rationalArgs.reduce((least, r) => (subReduced(r, least).n < 0n ? r : least));
 		case 'max':
 			if (numArgs.length < 1) throw new Error('max requires at least 1 argument');
-			result = Math.max(...numArgs);
-			break;
+			return rationalArgs.reduce((most, r) => (subReduced(r, most).n > 0n ? r : most));
 		case 'sinh':
 			if (numArgs.length !== 1) throw new Error('sinh requires exactly 1 argument');
 			result = Math.sinh(numArgs[0]);
@@ -1122,6 +1147,35 @@ export function evaluateNodeToRational(node: MathNode): Rational {
 	}
 }
 
+/**
+ * La valeur RATIONNELLE EXACTE d'une expression numérique, ou `null` si un flottant y entre
+ * (π, e, le résultat d'une fonction transcendante, une puissance non entière qui ne tombe pas
+ * juste) : sa valeur rationnelle ne serait alors qu'une approximation. Décide qu'une écriture
+ * décimale peut dire « = » (V171).
+ *
+ * @throws comme `evaluateNodeToRational`, si le nœud n'est pas numérique
+ */
+export function evaluateNodeToRationalExactly(node: MathNode): Rational | null {
+	const previous = floatProbe;
+	const probe = { target: 0, scale: 1, seen: 0, applied: 0, weight: 0, floats: 0 };
+	floatProbe = probe;
+	try {
+		const value = evaluateNodeToRational(node);
+		return probe.floats === 0 ? value : null;
+	} finally {
+		floatProbe = previous;
+	}
+}
+
+/** `evaluateNodeToRationalExactly` qui rend `null` au lieu de lever (une variable, un refus). */
+export function exactRationalOrNull(node: MathNode): Rational | null {
+	try {
+		return evaluateNodeToRationalExactly(node);
+	} catch {
+		return null;
+	}
+}
+
 // =============================================================================
 // Validation for Evaluable Expressions
 // =============================================================================
@@ -1382,6 +1436,32 @@ function reduceComputedExponents(node: MathNode): MathNode {
  * @param node - The MathNode to process
  * @returns The processed node with evaluated rounding functions
  */
+/**
+ * La partie entière sûre d'un argument numérique : exacte sur un rationnel, sinon tranchée par
+ * un encadrement garanti ; `'undecided'` si l'encadrement reste à cheval sur un entier (la
+ * fonction reste écrite, la valeur approchée la refuse) ; `null` sans valeur garantie
+ * (variable, fonction que l'encadrement ne connaît pas).
+ */
+export function sureIntegerPart(
+	kind: 'floor' | 'ceil' | 'round',
+	argument: MathNode
+): bigint | 'undecided' | null {
+	try {
+		const exact = evaluateNodeToRationalExactly(argument);
+		if (exact !== null) return rationalIntegerPart(exact, kind);
+	} catch {
+		return null;
+	}
+	const call = func(kind, [argument]);
+	const result = guaranteed(
+		call,
+		(box) => (isPoint(box) ? toFraction(box.lo).n : null),
+		exactRationalOrNull
+	);
+	if (result.status === 'decided') return result.value;
+	return result.status === 'undecided' ? 'undecided' : null;
+}
+
 function evaluateRoundingFunctions(node: MathNode): MathNode {
 	return mapNode(node, (n) => {
 		if (!isFunction(n)) {
@@ -1410,6 +1490,14 @@ function evaluateRoundingFunctions(node: MathNode): MathNode {
 
 		// First, recursively process the argument
 		const processedArg = evaluateRoundingFunctions(n.args[0]);
+
+		// Partie entière : sur le rationnel exact, ou sur un encadrement garanti quand un
+		// flottant entre dans l'argument (V173 : `floor(e^40)`, `floor(1 − π·10^{-20})`)
+		if (funcName !== 'abs') {
+			const sure = sureIntegerPart(funcName as 'floor' | 'ceil' | 'round', processedArg);
+			if (sure === 'undecided') return n;
+			if (sure !== null) return number(sure.toString());
+		}
 
 		// Try to evaluate the argument to a Rational
 		try {

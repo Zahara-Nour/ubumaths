@@ -126,7 +126,8 @@ describe('ce que la console range et montre quand le flottant ne suit pas', () =
 		expect(exact.approximateLatex).toBeUndefined();
 		expect(decimal('\\tan(\\pi/2)').success).toBe(false);
 		expect(decimal('\\tan(\\pi/4)').output).toBe('1');
-		expect(decimal('\\tan(1.5707963)').output).toBe('≈ 37320539.6344');
+		// bc : 37320539,58671… (le flottant donnait …6344, V172)
+		expect(decimal('\\tan(1.5707963)').output).toBe('≈ 37320539.5867');
 	});
 
 	// Le calcul décimal du moteur refuse (nombres complexes, factorielle trop grande) :

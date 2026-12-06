@@ -74,6 +74,14 @@ export function integerNthRoot(n: bigint, index: bigint): bigint | null {
 }
 
 /**
+ * Plus grand facteur essayé par la division d'essai de `extractPerfectPower` (~5 × 10⁵
+ * divisions, quelques dizaines de ms). Au-delà, une puissance d'un grand premier qui ne fait
+ * pas tout le radicande reste dessous : la racine est juste, moins simplifiée. Jusqu'à 10¹²,
+ * le radicande est factorisé entièrement, comme avant la borne.
+ */
+const MAX_TRIAL_FACTOR = 1_000_000n;
+
+/**
  * Finds the largest integer k such that k^index divides n.
  * Returns the pair (k, n/k^index).
  *
@@ -120,11 +128,11 @@ export function extractPerfectPower(n: bigint, index: bigint): [bigint, bigint] 
 		}
 	}
 
-	// Handle any remaining large factors
-	// If remaining > 1 and is a perfect power, extract it
+	// Handle any remaining large factors, jusqu'à MAX_TRIAL_FACTOR : au-delà, un radicande
+	// exact de 40 chiffres sans petit facteur demanderait 10¹⁹ divisions
 	if (remaining > 1n) {
 		let factor = 41n; // Continue from where small primes left off
-		while (factor * factor <= remaining) {
+		while (factor <= MAX_TRIAL_FACTOR && factor * factor <= remaining) {
 			let count = 0n;
 			while (remaining % factor === 0n) {
 				remaining /= factor;
@@ -143,6 +151,11 @@ export function extractPerfectPower(n: bigint, index: bigint): [bigint, bigint] 
 			}
 
 			factor += 2n; // Only odd numbers after 41
+		}
+		// Borne atteinte : le reste peut encore être une puissance exacte (p², p premier géant)
+		if (factor * factor <= remaining) {
+			const root = integerNthRoot(remaining, index);
+			if (root !== null) return [extracted * root, 1n];
 		}
 	}
 

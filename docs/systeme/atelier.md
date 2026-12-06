@@ -2073,7 +2073,7 @@ son propre chemin `executeEquality`, qui compare ensuite les valeurs exactes, pu
 d'équivalence de l'ADR 0006 : `\sin^2(x)+\cos^2(x) = 1` et `\tan(x) = \frac{\sin(x)}{\cos(x)}` répondent
 `true`, ce que `normalize` seul ne voyait pas avant le 2026-10-22) : un membre au-delà du plafond prend sa valeur exacte s'il
 est un produit de puissances, sinon la relation se tranche sur des **encadrements rigoureux**
-(`mathAST/cli/interval.ts` : 256 bits, arrondis vers l'extérieur à chaque opération, la valeur
+(`mathAST/eval/enclosure/` : 256 bits, arrondis vers l'extérieur à chaque opération, la valeur
 exacte toujours dedans) : disjoints, le sens est sûr ; sinon refus (« Membres trop proches pour
 être départagés »). Ce qui ne s'encadre pas (π, racine, fonction) est refusé ; avec une variable
 libre, le refus le dit. ⚠️ Deux essais donnaient des sens FAUX (revue) : comparer les arrondis du
