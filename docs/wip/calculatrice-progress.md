@@ -5,18 +5,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, essais de David avant l'ouverture (branche `fix/calculatrice-essais`)._
+_Mis à jour le 2026-12-06, après #3730 (essais avant l'ouverture)._
 
-- **État** : K1 à K12 mergées. Essais de David et de Claude avant l'ouverture : 7 défauts corrigés
-  sur `fix/calculatrice-essais` (§ « Essais avant l'ouverture »), PR à ouvrir puis merger.
-- **Prochaine action** : après le merge, la PR d'ouverture (Q2, Q9) : `/calculatrice` devient la
-  nôtre, page NumWorks retirée, `CALCULATOR_IN_QUESTIONS_OPEN` ouvert, `sitemap-pages.ts` ; puis
-  doc système versée et journal archivé.
-- **En attente de David** : son « oui » pour ouvrir en prod, après essai (Q2) ; il essaie.
-- **Pièges en cours** : premier terme obligatoire dans la calculatrice ; une valeur ne cite pas
-  une récurrente ; test de composant K7-N3 parfois rouge (instable).
-- **Worktree / branche** : `ubumaths-wt-calculatrice-ouverture` · `fix/calculatrice-essais`,
-  serveur de dev sur 5176 (lien du tailnet `:8444`).
+- **État** : #3730 mergée (7 défauts des essais). PR d'ouverture prête sur
+  `feat/calculatrice-ouverture-prod` : `/calculatrice` publique, page NumWorks retirée, masque des
+  questions retiré, plan du site (§ « Ouverture »).
+- **Prochaine action** : merger la PR d'ouverture **seulement après le « oui » de David** (Q2 : il
+  ouvre après essai) ; puis versement : doc système finale, journal archivé.
+- **En attente de David** : « oui » pour ouvrir ; un lien vers la calculatrice dans la navigation
+  (barre de gauche) ? Rien de décidé.
+- **Pièges en cours** : merger = la prochaine `deploy:prod` l'ouvre ; dossier
+  `../ubumaths-wt-calculatrice-ouverture` (reste `.svelte-kit`) à effacer par David ; une
+  sauvegarde `lint-staged automatic backup` dans `git stash` (commit fait, contenu dans la branche).
+- **Worktree / branche** : `ubumaths-wt-calculatrice-prod` · `feat/calculatrice-ouverture-prod`,
+  serveur 5176 (lien du tailnet `:8444/calculatrice`).
 
 ---
 
@@ -2589,3 +2591,15 @@ exposant tapé au clavier garde la suite (`e^x>2` → `e^{x>2}`, comportement de
   `prix = 5` → « faux » : une comparaison qui juge un mot inconnu est refusée aussi.
 - Laissés (mineurs) : un produit de quatre lettres distinctes (`abcd`) est refusé comme un mot,
   sans cas réel ; `×\frac{1}{2}` en tête cite « Ans × … » sans le nombre.
+
+### Ouverture (2026-12-06, branche `feat/calculatrice-ouverture-prod`)
+
+- `(public)/nouvelle-calculatrice` → `(public)/calculatrice`, sans le `+page.server.ts` qui
+  rendait 404 hors développement ; `SeoHead` (titre, description), plus de `noindex`.
+- `(protected)/calculatrice` (simulateur NumWorks en cadre) retirée (Q9) ; Upsilon reste sur
+  `/upsilon` ; `static/numworks-simulator.html` laissé.
+- `CALCULATOR_IN_QUESTIONS_OPEN` (`question-open.ts`) retiré : case du prof et bouton de l'élève
+  toujours là.
+- `sitemap-pages.ts` : `/calculatrice` listée, l'exclusion de `/nouvelle-calculatrice` retirée.
+- Vu : `/calculatrice` 200 avec son titre, `/nouvelle-calculatrice` 404, `sitemap.xml` la cite.
+- **Pas de merge avant le « oui » de David** (Q2).
