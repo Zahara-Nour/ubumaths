@@ -88,6 +88,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
 	{ path: '/glossaire', title: 'Glossaire', priority: 0.7, changefreq: 'monthly' },
 	{ path: '/atelier', title: 'Atelier', priority: 0.8, changefreq: 'monthly' },
 	{ path: '/grapheur', title: 'Grapheur', priority: 0.7, changefreq: 'monthly' },
+	{ path: '/calculatrice', title: 'Calculatrice', priority: 0.8, changefreq: 'monthly' },
 	{
 		path: '/upsilon',
 		title: 'Calculatrice graphique Upsilon',
@@ -238,13 +239,6 @@ export const SITEMAP_EXCLUSIONS: SitemapExclusion[] = [
 	{
 		pattern: '/calculatrices/**',
 		reason: 'aucun guide relu sur la machine : la page n’annonce que « Bientôt »'
-	},
-
-	// La calculatrice (chantier calculatrice, Q2) : adresse provisoire, 404 en production
-	// jusqu'à ce que David l'ouvre après essai (docs/systeme/calculatrice.md)
-	{
-		pattern: '/nouvelle-calculatrice',
-		reason: 'en construction : 404 en production jusqu’à son ouverture par David'
 	},
 
 	// Routes dynamiques sans source dans le plan

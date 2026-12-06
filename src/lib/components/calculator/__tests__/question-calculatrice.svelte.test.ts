@@ -20,7 +20,6 @@ import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts
 import { resolvedMarkdown, templateMarkdown } from '#lib/ubumark/index.ts';
 
 // Masquée en production (Q2) : ouverte ici
-vi.mock('#lib/calculator/question-open.ts', () => ({ CALCULATOR_IN_QUESTIONS_OPEN: true }));
 
 // Fixtures
 const CALCULS_ONLY = { preset: 'college', apps: ['calculs'] };

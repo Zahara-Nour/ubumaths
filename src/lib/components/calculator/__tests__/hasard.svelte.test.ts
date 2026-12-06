@@ -8,7 +8,7 @@
  * seule s'ouvre directement.
  */
 
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
 import Calculator from '../Calculator.svelte';
@@ -19,7 +19,6 @@ import type { QuestionInstance, QuestionTemplate } from '#lib/questions/types.ts
 import { templateMarkdown } from '#lib/ubumark/index.ts';
 
 // Masquée en production (Q2) : ouverte ici
-vi.mock('#lib/calculator/question-open.ts', () => ({ CALCULATOR_IN_QUESTIONS_OPEN: true }));
 
 // Fonctions
 function button(root: ParentNode, name: string): HTMLButtonElement {
