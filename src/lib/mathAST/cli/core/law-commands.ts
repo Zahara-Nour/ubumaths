@@ -65,7 +65,13 @@ class ParameterRefused extends Error {}
  * valeur que la ligne arrondit, sans arrondi (`LawScene.indicatorValues`).
  */
 export type LawEventResult =
-	| { readonly ok: true; readonly text: string; readonly value?: IndicatorValue }
+	| {
+			readonly ok: true;
+			readonly text: string;
+			readonly value?: IndicatorValue;
+			/** Une réponse de plusieurs lignes (`P(? ⩽ X ⩽ ?) = 0,95`, L1c) : une valeur par ligne */
+			readonly values?: readonly IndicatorValue[];
+	  }
 	| { readonly ok: false; readonly message: string };
 
 /** `P(X ⩽ 3) ; E(X)` tapé seul : les lignes, et leurs valeurs sans arrondi, ligne pour ligne */
@@ -626,7 +632,10 @@ function eventShapes(v: string): RegExp[] {
 		`^P\\(${s}${v}${s}${op}${s}${n}${s}\\)$`,
 		`^P\\(${s}${n}${s}${op}${s}${v}${s}${op}${s}${n}${s}\\)$`,
 		`^P\\(${s}${side}${s}\\|${s}${side}${s}\\)$`,
-		`^P\\(${s}\\|${s}${v}${s}(?:[-+]${s}\\d+(?:[.,]\\d+)?${s})?\\|${s}${op}${s}${n}${s}\\)$`
+		`^P\\(${s}\\|${s}${v}${s}(?:[-+]${s}\\d+(?:[.,]\\d+)?${s})?\\|${s}${op}${s}${n}${s}\\)$`,
+		// Les quantiles (L1c) : `P(X ⩽ ?) = 0,95`, `P(? ⩽ X ⩽ ?) = 0,95` ; le bloc refuse en
+		// français ce qui ne se lit pas (`P(X = ?)`, un seul « ? » dans un encadrement)
+		`^P\\([^()]*\\?[^()]*\\)${s}=${s}\\S.*$`
 	].map((source) => new RegExp(source));
 }
 
@@ -679,8 +688,24 @@ export function lawEvent(
 	const last = scene.indicators.length - 1;
 	const line = scene.indicators[last];
 	if (line === undefined) return { ok: false, message: 'Écris la probabilité ainsi : P(X ⩽ 3)' };
-	const value = scene.kind === 'loi' ? scene.indicatorValues?.[last] : undefined;
+	const values = scene.kind === 'loi' ? scene.indicatorValues : undefined;
+	// `indicateurs: aucun` : toutes les lignes répondent à la question (deux pour
+	// `P(? ⩽ X ⩽ ?) = 0,95`, L1c) ; une loi uniforme ou géométrique écrit E(X) d'office
+	if (event.includes('?') && scene.indicators.length > 1) {
+		const lines = scene.indicators.slice(-quantileLineCount(event));
+		return {
+			ok: true,
+			text: lines.join('\n'),
+			values: lines.map((_, i) => values?.[last - lines.length + 1 + i] ?? null)
+		};
+	}
+	const value = values?.[last];
 	return { ok: true, text: line, ...(value !== undefined && { value }) };
+}
+
+/** Les lignes d'un quantile : deux pour `P(? ⩽ X ⩽ ?) = 0,95` (la règle sous la réponse), sinon une */
+function quantileLineCount(event: string): number {
+	return /^P\(\s*\?/.test(event) ? 2 : 1;
 }
 
 /** Le refus d'une question sur une variable sans loi retenue */
@@ -742,7 +767,7 @@ export function lawQueries(
 		const answer = isEventProbability(piece) ? lawEvent(lawOf, piece) : lawMoment(lawOf, piece);
 		if (!answer.ok) return answer;
 		lines.push(answer.text);
-		values.push(answer.value ?? null);
+		values.push(...(answer.values ?? [answer.value ?? null]));
 	}
 	return { ok: true, text: lines.join('\n'), values };
 }
@@ -823,6 +848,30 @@ function probabilityOf(id: string, line: string): AnswerQuantity | null {
 	return quantityOf(id, label, rest);
 }
 
+/** Un quantile d'une loi discrète (L1c) : « plus petit k tel que … : k = 8 (… ⩾ 0,95) » */
+const DISCRETE_QUANTILE =
+	/^plus petite? (?:k tel|valeur x telle) que .* : ([kx]) = (\S+) \(.*[⩽⩾] [^()]+\)$/;
+
+/**
+ * Les grandeurs d'une ligne de quantile (L1c) : `quantile` (k, ou a), et
+ * `quantileHigh` (b, deux « ? ») ; null si la ligne n'en est pas une.
+ * « P(X ⩽ a) = 0,95 pour a ≈ 1,645 », « P(a ⩽ X ⩽ b) ≈ 0,962 ⩾ 0,95 pour
+ * a = 12 et b = 25 », « P(X ⩽ k) = 0,5 pour k = 1 », « plus petit k … : k = 8 (…) ».
+ */
+function quantilesOf(line: string): AnswerQuantity[] | null {
+	const discrete = DISCRETE_QUANTILE.exec(line);
+	if (discrete !== null) {
+		const quantity = quantityOf('quantile', discrete[1], ` = ${discrete[2]}`);
+		return quantity === null ? null : [quantity];
+	}
+	const answer = /^P\([^()]*\b[abkx]\b[^()]*\) .* pour ([abkx]) (.*)$/.exec(line);
+	if (answer === null) return null;
+	const [first, second] = answer[2].split(' et b ');
+	const quantities = [quantityOf('quantile', answer[1], ` ${first}`)];
+	if (second !== undefined) quantities.push(quantityOf('quantileHigh', 'b', ` ${second}`));
+	return quantities.filter((q): q is AnswerQuantity => q !== null);
+}
+
 /**
  * Les grandeurs d'une loi, lues dans les lignes de son dessin : `expectation`,
  * `variance`, `deviation`, `probability1`, `probability2`… (dans l'ordre des
@@ -848,6 +897,12 @@ export function lawQuantities(
 		const moment = /^([EVσ])\([A-Z]\)/.exec(line);
 		if (moment !== null) {
 			push(quantityOf(MOMENT_IDS[moment[1]], moment[0], line.slice(moment[0].length)), value);
+			continue;
+		}
+		const quantile = quantilesOf(line);
+		if (quantile !== null) {
+			// k ou a prend la valeur sans arrondi de la ligne ; b n'en a pas
+			quantile.forEach((q, i) => push(q, i === 0 ? value : null));
 			continue;
 		}
 		if (line.startsWith('P(')) {

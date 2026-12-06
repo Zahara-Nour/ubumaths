@@ -1234,10 +1234,21 @@ Danse = 7            ```                                     ```
   `khi2(4)`, `khideux(4)` (lois à densité, `density.law.family` `student` / `chi-squared` ; courbe
   du khi-deux coupée en haut pour ν < 2, mention `chartNote` sous la courbe à l'écran et dans le
   PDF), `X ~ B(n ; p)` jusqu'à n = 10⁶ (`LawData.binomialFloat` au-delà de 1000 : flottants, sans
-  tableau, ni `intervalle:` ni `seuil:`). Probabilités loin du centre : « ≈ 6,2 × 10⁻¹⁶ »,
+  tableau ; `intervalle:` et `seuil:` en flottants depuis la PR L1c). Probabilités loin du centre : « ≈ 6,2 × 10⁻¹⁶ »,
   « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ([statistiques.md](statistiques.md), point 11).
   Pas de ` ```simulation ` de ces trois lois (refus) —
   `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`.
+- ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
+  2026-12-06) : `P(X ⩽ ?) = 0,95`, `<`, `⩾`, `>`, ou `P(? ⩽ X ⩽ ?) = 0,95` (deux « ? », même
+  risque de chaque côté) ; toutes les lois, la loi donnée par un tableau comprise. Parseur :
+  `parseQuantile` → `LawData.quantiles` (`LawQuantile`, place parmi les autres probabilités) ;
+  scène : `law-quantile-scene.ts` (`quantileAnswers`, lignes rangées à leur place). Le premier
+  quantile, s'il ouvre `probabilités:` et sans `aire:`, est dessiné (`quantileDrawn`) : l'aire de
+  p sous la courbe et une flèche de « 0,95 » vers a (`DensityScene.quantile`), ou les bâtons de
+  l'événement en couleur et une flèche sur k (`SceneBar.mark`), à l'écran et dans le PDF.
+  Refusés : `=` (« un quantile se cherche avec ⩽, <, ⩾ ou > »), un seul « ? » dans un
+  encadrement, p hors de ]0 ; 1[, une autre variable —
+  `src/lib/ubumark/__tests__/stat-chart/quantiles.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`

@@ -66,6 +66,13 @@ const EVENT_PROBABILITY = new RegExp(
 );
 
 /**
+ * Un quantile tapé seul (L1c) : `P(X ⩽ ?) = 0,95`, `P(? ⩽ X ⩽ ?) = 0,95`,
+ * `P\left(X\le?\right)=0{,}95` — un « ? » dans les parenthèses, puis « = p ».
+ * Les formes refusées (`P(X = ?) = 0,2`) passent aussi : `lawEvent` dit pourquoi.
+ */
+const QUANTILE_PROBABILITY = /^P\s*(?:\\left)?\((?=[^()]*\?)[^()]*\)\s*=\s*[^=;]+$/;
+
+/**
  * Une grandeur de la loi tapée seule : `E(X)`, `V(X)`, `σ(X)`, `\sigma(X)`,
  * `E\left(X\right)` (V187, 2026-12-04). Groupe 1 : la lettre ; groupe 2 : la variable.
  */
@@ -94,9 +101,10 @@ export function lawCommandOf(line: string): LawCommandName | null {
 	return match === null ? null : (match[1].toLowerCase() as LawCommandName);
 }
 
-/** `P(X ⩽ 3)` tapé seul */
+/** `P(X ⩽ 3)` tapé seul, ou un quantile (`P(X ⩽ ?) = 0,95`, L1c) */
 export function isEventProbability(line: string): boolean {
-	return EVENT_PROBABILITY.test(line.trim());
+	const trimmed = line.trim();
+	return EVENT_PROBABILITY.test(trimmed) || QUANTILE_PROBABILITY.test(trimmed);
 }
 
 /**

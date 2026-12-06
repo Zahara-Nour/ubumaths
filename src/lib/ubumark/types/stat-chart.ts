@@ -195,6 +195,10 @@ export interface LawData {
 		p: string;
 		places: number;
 		queries: QueryInterval[];
+		/** `intervalle:` (L1c) : le niveau en fraction, sinon null ; absent : null */
+		interval?: string | null;
+		/** `seuil:` (L1c), sinon null ; absent : null */
+		threshold?: LawThreshold | null;
 	} | null;
 	/**
 	 * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b ;
@@ -229,6 +233,32 @@ export interface LawData {
 		queries: QueryInterval[];
 		chart: boolean;
 	} | null;
+	/**
+	 * Les quantiles de `probabilités:` (`P(X ⩽ ?) = 0,95`, L1c), toutes lois ;
+	 * absent ou vide : aucun. Les autres probabilités restent dans la loi.
+	 */
+	quantiles?: LawQuantile[];
+	/**
+	 * Le premier morceau de `probabilités:` est un quantile, sans `aire:` : le
+	 * dessin montre son aire (ou ses bâtons) et la flèche vers a (L1c)
+	 */
+	quantileDrawn?: boolean;
+}
+
+/**
+ * Un quantile demandé (L1c) : `P(X ⩽ ?) = 0,95`, `P(X > ?) = 0,05`,
+ * `P(? ⩽ X ⩽ ?) = 0,95`. `position` : son rang parmi les morceaux de
+ * `probabilités:`, pour répondre dans l'ordre écrit.
+ */
+export interface LawQuantile {
+	display: string;
+	/** L'opérateur, ou deux `?` (`between`) */
+	shape: '⩽' | '<' | '⩾' | '>' | 'between';
+	/** Deux `?` écrits avec `<` */
+	strict?: boolean;
+	/** p tel qu'écrit (`0,95`, `95 %`), strictement entre 0 et 1 */
+	probability: string;
+	position: number;
 }
 
 /**

@@ -256,14 +256,8 @@ describe('loi binomiale au-delà de n = 1 000', () => {
 		expect(law.indicators[1]).toMatch(/^P\(X ⩽ 300000\) ≈ 0,50\d$/);
 	});
 
-	it('refus : n au-delà de 1 000 000 ; intervalle et seuil au-delà de 1 000', () => {
+	it('refus : n au-delà de 1 000 000 (intervalle et seuil au-delà de 1 000 : L1c, quantiles.test.ts)', () => {
 		expect(refusal('X ~ B(1000001 ; 0,3)')).toBe('Ligne 1 : B(n ; p) : n au plus 1 000 000');
-		expect(refusal('X ~ B(2000 ; 0,3)\nintervalle: 95 %')).toMatch(
-			/^Ligne 2 : intervalle : seulement jusqu’à n = 1 000/
-		);
-		expect(refusal('X ~ B(2000 ; 0,3)\nseuil: P(X > k) ⩽ 0,05')).toMatch(
-			/^Ligne 2 : seuil : seulement jusqu’à n = 1 000/
-		);
 	});
 });
 

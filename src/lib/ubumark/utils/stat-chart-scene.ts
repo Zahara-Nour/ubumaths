@@ -147,6 +147,14 @@ import {
 	floatProbabilityText,
 	type FloatProbability
 } from '#lib/statistics/probability-text.ts';
+import {
+	binomialFloatRuleLines,
+	lawQueryCount,
+	mergeQuantileLines,
+	quantileAnswers,
+	type QuantileAnswer,
+	type QuantileDrawing
+} from './law-quantile-scene';
 
 // ============================================================================
 // TYPES
@@ -210,8 +218,10 @@ export interface SceneBar {
 	layer?: number;
 	/** Barres empilées : bas du morceau (somme des couches du dessous) ; absente = 0 */
 	base?: number;
-	/** Loi binomiale avec `intervalle:` : false hors de I (gris) ; absente sinon */
+	/** Loi binomiale avec `intervalle:`, ou quantile (L1c) : false hors de l'événement (gris) ; absente sinon */
 	highlighted?: boolean;
+	/** Quantile (L1c) : la flèche sur ce bâton, et son écriture (« k = 8 ») ; absente sinon */
+	mark?: string;
 	/**
 	 * Barre à construire par l'élève (`placer:`) : `value` est l'effectif attendu,
 	 * que seule la correction dessine ; absente sinon
@@ -549,6 +559,15 @@ export interface DensityScene extends SceneCommon {
 	points: ScenePoint[];
 	/** L'aire de la probabilité choisie, ou null */
 	area: ScenePoint[] | null;
+	/**
+	 * Le quantile qui ouvre `probabilités:` (L1c) : sa probabilité écrite dans
+	 * l'aire, une flèche vers chaque valeur pointée sur l'axe ; `side` : le côté
+	 * de la flèche où s'écrit la valeur
+	 */
+	quantile?: {
+		probability: ScenePoint & { text: string };
+		marks: { x: number; text: string; side: 'left' | 'right' }[];
+	};
 	xTicks: SceneTick[];
 	ticks: SceneTick[];
 	axisTitles: { x: string | null; y: string };
@@ -2518,6 +2537,8 @@ function buildBinomialFloatScene(
 	const probabilities = binomial.queries.map((query) =>
 		eventProbability(tailLaw, discreteEvent(query))
 	);
+	// `intervalle:`, `seuil:` approchés (L1c), avant les probabilités comme jusqu'à n = 1 000
+	const rules = binomialFloatRuleLines(binomial, law.variable, locale);
 	return {
 		kind: 'loi',
 		title: spec.title,
@@ -2527,11 +2548,16 @@ function buildBinomialFloatScene(
 		indicators: [
 			// p écrit en décimal : E et V aussi, comme jusqu'à n = 1 000
 			...namedMomentLines(law, moments, /[.,%]/.test(binomial.p), locale),
+			...rules.lines,
 			...binomial.queries.map((query, i) =>
 				floatQueryLine(query.display, probabilities[i], binomial.places, locale)
 			)
 		],
-		indicatorValues: [...momentValues(law, moments), ...probabilities.map(floatValue)],
+		indicatorValues: [
+			...momentValues(law, moments),
+			...rules.values,
+			...probabilities.map(floatValue)
+		],
 		variable: law.variable,
 		values: [],
 		probabilities: [],
@@ -2910,7 +2936,9 @@ function densityChart(
 	spec: StatChartSpec,
 	density: NonNullable<LawData['density']>,
 	variable: string,
-	locale: ContentLocale
+	locale: ContentLocale,
+	// Le quantile qui ouvre `probabilités:` (L1c) : son aire et ses flèches
+	quantile: QuantileDrawing | null = null
 ): DensityScene {
 	const width = COURBE_PIXEL_WIDTH[spec.size];
 	const height = width * STAT_CHART_ASPECT_RATIO;
@@ -3016,17 +3044,23 @@ function densityChart(
 	}
 
 	let area: ScenePoint[] | null = null;
-	if (density.area !== null && !density.area.point) {
+	const count = law.family === 'uniform' ? 1 : Math.ceil(DENSITY_SAMPLES / 2);
+	/** Le bord supérieur de l'aire sous la courbe entre `left` et `right` */
+	const edge = (left: number, right: number) =>
+		Array.from({ length: count + 1 }, (_, i) => {
+			const x = left + ((right - left) * i) / count;
+			return { x, y: curve(x) };
+		});
+	let quantileMarks: DensityScene['quantile'];
+	if (quantile !== null) {
+		const from = Math.max(quantile.low ?? -Infinity, support.low, xMin);
+		const to = Math.min(quantile.high ?? Infinity, support.high, xMax);
+		if (to > from) area = [{ x: from, y: 0 }, ...edge(from, to), { x: to, y: 0 }];
+		quantileMarks = quantileOverlay(quantile, from, to, curve, xMin, xMax);
+	} else if (density.area !== null && !density.area.point) {
 		const { low, high } = eventBounds(density.area);
 		const from = Math.max(low, support.low, xMin);
 		const to = Math.min(high, support.high, xMax);
-		const count = law.family === 'uniform' ? 1 : Math.ceil(DENSITY_SAMPLES / 2);
-		/** Le bord supérieur de l'aire sous la courbe entre `left` et `right` */
-		const edge = (left: number, right: number) =>
-			Array.from({ length: count + 1 }, (_, i) => {
-				const x = left + ((right - left) * i) / count;
-				return { x, y: curve(x) };
-			});
 		if (density.area.complement === true) {
 			// `P(|X − m| > a)` : les deux queues, reliées par l'axe (aire nulle entre elles)
 			const left = Math.max(support.low, xMin);
@@ -3042,7 +3076,11 @@ function densityChart(
 
 	const text = STAT_TEXT[locale];
 	const shaded =
-		density.area === null ? '' : ` ; ${text.law.shadedArea(areaEvent(density, locale))}`;
+		quantile !== null
+			? ` ; ${text.law.shadedArea(quantileEvent(quantile, variable, locale))}`
+			: density.area === null
+				? ''
+				: ` ; ${text.law.shadedArea(areaEvent(density, locale))}`;
 	return {
 		kind: 'densite',
 		title: null,
@@ -3055,11 +3093,41 @@ function densityChart(
 		yMax,
 		points,
 		area,
+		...(quantileMarks !== undefined && { quantile: quantileMarks }),
 		xTicks,
 		ticks,
 		axisTitles: { x: null, y: text.law.density },
 		color: spec.color
 	};
+}
+
+/**
+ * Les flèches d'un quantile sur la courbe (L1c, phase 0 § 6e) : la probabilité
+ * écrite dans l'aire, une flèche d'elle vers chaque valeur pointée sur l'axe,
+ * et l'écriture de la valeur à côté (du côté opposé à l'aire).
+ */
+function quantileOverlay(
+	quantile: QuantileDrawing,
+	from: number,
+	to: number,
+	curve: (x: number) => number,
+	xMin: number,
+	xMax: number
+): DensityScene['quantile'] {
+	const middle = to > from ? (from + to) / 2 : (xMin + xMax) / 2;
+	const centre = { x: middle, y: curve(middle) * 0.4 };
+	return {
+		probability: { ...centre, text: quantile.probability },
+		marks: quantile.marks
+			.filter((mark) => mark.x >= xMin && mark.x <= xMax)
+			.map((mark) => ({ x: mark.x, text: mark.text, side: mark.x >= middle ? 'right' : 'left' }))
+	};
+}
+
+/** Pour le lecteur d'écran : « P(X ⩽ a) = 0,95, a ≈ 1,645 » */
+function quantileEvent(quantile: QuantileDrawing, variable: string, locale: ContentLocale): string {
+	const marks = quantile.marks.map((mark) => mark.text).join(locale === 'en' ? ' and ' : ' et ');
+	return `${quantile.probability} (${marks})`;
 }
 
 /**
@@ -3255,7 +3323,67 @@ function tableQueryLines(law: LawData, locale: ContentLocale): IndicatorLines {
 	return { lines, values: lineValues };
 }
 
+/**
+ * Une loi et ses quantiles (`P(X ⩽ ?) = 0,95`, L1c) : les lignes des quantiles
+ * glissées parmi les probabilités, dans l'ordre écrit ; le dessin montre le
+ * premier quantile quand il ouvre `probabilités:` (`quantileDrawn`).
+ */
 function buildLawScene(spec: StatChartSpec, locale: ContentLocale): LawScene {
+	const scene = buildLawBase(spec, locale);
+	const law = spec.law!;
+	const quantiles = law.quantiles ?? [];
+	if (quantiles.length === 0) return scene;
+	const answers = quantileAnswers(law, locale);
+	const count = lawQueryCount(law);
+	const merge = <T>(lines: readonly T[], extra: (answer: QuantileAnswer) => T[]): T[] =>
+		mergeQuantileLines(lines, count, quantiles, answers.map(extra));
+	const drawing = law.quantileDrawn === true ? (answers[0]?.drawing ?? null) : null;
+	return {
+		...scene,
+		indicators: merge(scene.indicators, (answer) => answer.lines),
+		...(scene.indicatorValues !== undefined && {
+			indicatorValues: merge(scene.indicatorValues, (answer) => answer.values)
+		}),
+		...(scene.indicatorParts !== undefined && {
+			indicatorParts: merge(scene.indicatorParts, (answer) =>
+				answer.lines.map((line) => ({ segments: [{ text: line, exponent: false }], spoken: line }))
+			)
+		}),
+		...(drawing !== null &&
+			scene.densityChart !== undefined &&
+			law.density !== null && {
+				densityChart: densityChart(spec, law.density, law.variable, locale, drawing)
+			}),
+		...(drawing !== null &&
+			scene.chart !== undefined && { chart: quantileBars(scene.chart, drawing) })
+	};
+}
+
+/**
+ * Les bâtons d'un quantile (L1c) : ceux de l'événement en couleur, les autres
+ * en gris (comme `intervalle:`), et la flèche sur k. Un `intervalle:` déjà
+ * colorié garde ses couleurs.
+ */
+function quantileBars(chart: BarScene, drawing: QuantileDrawing): BarScene {
+	if (chart.bars.some((bar) => bar.highlighted !== undefined)) return chart;
+	const valueOf = (label: string) => Number(label.replace('−', '-').replace(',', '.'));
+	const inside = (x: number) =>
+		(drawing.low === null || x >= drawing.low) && (drawing.high === null || x <= drawing.high);
+	return {
+		...chart,
+		bars: chart.bars.map((bar) => {
+			const x = valueOf(bar.label);
+			const mark = drawing.marks.find((m) => m.x === x);
+			return {
+				...bar,
+				highlighted: inside(x),
+				...(mark !== undefined && { mark: mark.text })
+			};
+		})
+	};
+}
+
+function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	const law = spec.law;
 	if (law === null) throw new Error('Loi sans données');
 	if (law.binomial !== null) return buildBinomialScene(spec, law, locale);

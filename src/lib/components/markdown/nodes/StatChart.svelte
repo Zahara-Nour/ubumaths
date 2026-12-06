@@ -259,6 +259,21 @@
 	function piePoints(points: ScenePoint[]): string {
 		return points.map((p) => `${pieX(p).toFixed(2)},${pieY(p).toFixed(2)}`).join(' ');
 	}
+
+	/** Le trait d'une flèche d'écran, raccourci au départ de `gap` pixels (L1c) */
+	function arrowLine(x1: number, y1: number, x2: number, y2: number, gap: number) {
+		const length = Math.hypot(x2 - x1, y2 - y1) || 1;
+		const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+		return { x1: x1 + ux * gap, y1: y1 + uy * gap, x2, y2 };
+	}
+
+	/** La pointe d'une flèche d'écran arrivant en (x2, y2), en points de polygone */
+	function arrowHead(x1: number, y1: number, x2: number, y2: number): string {
+		const length = Math.hypot(x2 - x1, y2 - y1) || 1;
+		const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+		const [bx, by] = [x2 - ux * 7, y2 - uy * 7];
+		return `${x2},${y2} ${bx - uy * 3.5},${by + ux * 3.5} ${bx + uy * 3.5},${by - ux * 3.5}`;
+	}
 </script>
 
 {#if node?.spec?.toPlace && scene}
@@ -688,6 +703,16 @@
 								text-anchor="middle">{bar.valueLabel}</text
 							>
 						{/if}
+						{#if bar.mark}
+							<!-- Quantile (L1c) : la flèche sur le bâton de k -->
+							{@const mx = (sx(bar.left) + sx(bar.right)) / 2}
+							{@const tip = Math.max(sy(bar.value) - (bars.showValues ? 14 : 3), 30)}
+							<g class="stat-quantile">
+								<line x1={mx} y1={tip - 16} x2={mx} y2={tip - 6} />
+								<polygon points={arrowHead(mx, tip - 16, mx, tip)} />
+								<text x={mx} y={tip - 20} text-anchor="middle">{bar.mark}</text>
+							</g>
+						{/if}
 					{/each}
 
 					<!-- Noms des catégories -->
@@ -999,6 +1024,27 @@
 							.join(' ')}
 						style:stroke={COLOR_VAR[density.color]}
 					/>
+					{#if density.quantile}
+						<!-- Quantile (L1c) : la probabilité dans l'aire, une flèche vers chaque valeur -->
+						{@const q = density.quantile}
+						{@const from = { x: cx(q.probability.x), y: cy(q.probability.y) }}
+						<g class="stat-quantile">
+							{#each q.marks as mark, i (i)}
+								{@const to = { x: cx(mark.x), y: cy(0) }}
+								{@const shaft = arrowLine(from.x, from.y, to.x, to.y, 9)}
+								<line x1={shaft.x1} y1={shaft.y1} x2={shaft.x2} y2={shaft.y2} />
+								<polygon points={arrowHead(from.x, from.y, to.x, to.y)} />
+								<text
+									x={to.x + (mark.side === 'right' ? 5 : -5)}
+									y={to.y - 6}
+									text-anchor={mark.side === 'right' ? 'start' : 'end'}>{mark.text}</text
+								>
+							{/each}
+							<text x={from.x} y={from.y} text-anchor="middle" dominant-baseline="middle"
+								>{q.probability.text}</text
+							>
+						</g>
+					{/if}
 				{/if}
 
 				{#if mean}
@@ -1480,6 +1526,24 @@
 		stroke: var(--color-foreground);
 		stroke-width: 1.5;
 		stroke-dasharray: 4 3;
+	}
+
+	/* Quantile (L1c) : flèches et écritures en couleur du texte, halo du fond */
+	.stat-quantile line {
+		stroke: var(--color-foreground);
+		stroke-width: 1.5;
+	}
+
+	.stat-quantile polygon {
+		fill: var(--color-foreground);
+	}
+
+	.stat-svg .stat-quantile text {
+		font-weight: 600;
+		fill: var(--color-foreground);
+		paint-order: stroke;
+		stroke: var(--color-background);
+		stroke-width: 3px;
 	}
 
 	/* Halo couleur du fond : l'étiquette reste lisible sur la grille ou le polygone */

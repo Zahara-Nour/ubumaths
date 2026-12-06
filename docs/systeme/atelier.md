@@ -3352,7 +3352,9 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     (`chart`), la ligne de tête du bloc (`law`) et les grandeurs rangées (`quantities`).
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
-    registre, qui la relit dans le contexte de calcul (`lawOf`). De même `E(X)`, `V(X)`,
+    registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,
+    `P(Y ⩽ ?) = 0,95` ou `P(? ⩽ Y ⩽ ?) = 0,95` (PR L1c, 2026-12-06 : `isEventProbability`
+    l'accepte, deux lignes pour deux « ? », grandeurs rangées `quantile` et `quantileHigh`). De même `E(X)`, `V(X)`,
     `σ(X)` (`lawMoment` : la ligne de la carte, `E(X) = 3`) et plusieurs questions séparées par
     « ; » (`lawQueries`, une ligne chacune) — V187, V191, 2026-12-04 ; une fonction `E` de
     l'élève gagne sur `E(X)`, et une loi sur un nom qui est déjà un objet est refusée

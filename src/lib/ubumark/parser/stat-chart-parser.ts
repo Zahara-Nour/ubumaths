@@ -46,6 +46,7 @@ import {
 	type DensityQuery,
 	type LawData,
 	type LawIndicator,
+	type LawQuantile,
 	type LawThreshold,
 	SCATTER_INDICATORS,
 	type BoxPlotBox,
@@ -1876,6 +1877,95 @@ const QUERY_TWO_SIDES = new RegExp(
 	`^P\\(\\s*(${PLAIN_NUMBER})\\s*${OPERATOR}\\s*([A-Za-z])\\s*${OPERATOR}\\s*(${PLAIN_NUMBER})\\s*\\)$`
 );
 
+/** `P(X ⩽ ?) = 0,95` (L1c) : la variable, l'opérateur, p */
+const QUANTILE_ONE_SIDE = new RegExp(
+	`^P\\(\\s*([A-Za-z])\\s*${OPERATOR}\\s*\\?\\s*\\)\\s*=\\s*(.*)$`
+);
+/** `P(? ⩽ X ⩽ ?) = 0,95` (L1c) */
+const QUANTILE_TWO_SIDES = new RegExp(
+	`^P\\(\\s*\\?\\s*${OPERATOR}\\s*([A-Za-z])\\s*${OPERATOR}\\s*\\?\\s*\\)\\s*=\\s*(.*)$`
+);
+/** `P(? ⩽ X ⩽ 3) = 0,4`, `P(2 ⩽ X ⩽ ?) = 0,4` : un seul `?` dans un encadrement */
+const QUANTILE_HALF = new RegExp(
+	`^P\\(\\s*(?:\\?|${PLAIN_NUMBER})\\s*${OPERATOR}\\s*[A-Za-z]\\s*${OPERATOR}\\s*(?:\\?|${PLAIN_NUMBER})\\s*\\)`
+);
+
+/**
+ * Un morceau de `probabilités:` avec un `?` : un quantile (L1c), ou le refus
+ * qui dit comment l'écrire (sans « Ligne n : »). `position` : son rang.
+ */
+function parseQuantile(text: string, name: string, position: number): LawQuantile | string {
+	const form = `probabilités : « ${text} » : écrire P(${name} ⩽ ?) = 0,95, P(${name} > ?) = 0,05 ou P(? ⩽ ${name} ⩽ ?) = 0,95`;
+	const one = QUANTILE_ONE_SIDE.exec(text);
+	const two = one ? null : QUANTILE_TWO_SIDES.exec(text);
+	if (one === null && two === null) {
+		// Un seul `?` dans un encadrement : refusé en v1 (phase 0 § 2)
+		if (QUANTILE_HALF.test(text)) {
+			return `probabilités : « ${text} » : un seul « ? » dans un encadrement ; écrire P(${name} ⩽ ?) = 0,95 ou P(? ⩽ ${name} ⩽ ?) = 0,95`;
+		}
+		return form;
+	}
+	const variable = one?.[1] ?? two![2];
+	if (variable !== name) {
+		return `probabilités : « ${text} » parle de ${variable}, la variable est ${name}`;
+	}
+	const written = (one?.[3] ?? two![4]).trim();
+	if (written === '') return form;
+	let shape: LawQuantile['shape'];
+	let strict = false;
+	if (one) {
+		const op = QUERY_OPERATORS[one[2]];
+		if (op === '=') {
+			return `probabilités : « ${text} » : un quantile se cherche avec ⩽, <, ⩾ ou >`;
+		}
+		shape = op;
+	} else {
+		const [left, right] = [QUERY_OPERATORS[two![1]], QUERY_OPERATORS[two![3]]];
+		if (!['<', '⩽'].includes(left) || left !== right) {
+			return `probabilités : « ${text} » : écrire P(? ⩽ ${name} ⩽ ?) = 0,95 ou P(? < ${name} < ?) = 0,95`;
+		}
+		shape = 'between';
+		strict = left === '<';
+	}
+	const p = Fraction.parse(written);
+	if (p === null || p.isNegative() || p.equals(Fraction.ZERO) || !Fraction.ONE.greaterThan(p)) {
+		return `probabilités : « ${text} » : la probabilité est strictement entre 0 et 1`;
+	}
+	const op = shape === 'between' ? (strict ? '<' : '⩽') : shape;
+	const display =
+		shape === 'between'
+			? `P(? ${op} ${name} ${op} ?) = ${written}`
+			: `P(${name} ${op} ?) = ${written}`;
+	return { display, shape, ...(strict && { strict: true }), probability: written, position };
+}
+
+/**
+ * Les quantiles de `probabilités:` (L1c), mis à part ; le reste repart vers la
+ * loi tel quel. `null` : aucun `?`, rien à changer.
+ */
+function splitQuantiles(
+	raw: string | null,
+	name: string
+): { rest: string | null; quantiles: LawQuantile[] } | string | null {
+	if (raw === null || !raw.includes('?')) return null;
+	const pieces = raw
+		.split(';')
+		.map((piece) => piece.trim())
+		.filter((piece) => piece !== '');
+	const quantiles: LawQuantile[] = [];
+	const rest: string[] = [];
+	for (const [position, piece] of pieces.entries()) {
+		if (!piece.includes('?')) {
+			rest.push(piece);
+			continue;
+		}
+		const quantile = parseQuantile(piece, name, position);
+		if (typeof quantile === 'string') return quantile;
+		quantiles.push(quantile);
+	}
+	return { rest: rest.length === 0 ? null : rest.join(' ; '), quantiles };
+}
+
 /**
  * Une ligne de `probabilités:` traduite en bornes entières P(low ⩽ X ⩽ high),
  * `low` et `high` valant par défaut les bornes de la loi (`high` infini pour
@@ -2189,16 +2279,8 @@ function checkBinomial(
 	const threshold = parseThreshold(options.binomialThreshold, binomial.name);
 	if (typeof threshold === 'string') return at(optionLines.seuil ?? 0, threshold);
 
-	// Au-delà de n = 1 000 : flottants, sans intervalle ni seuil (les quantiles, L1c)
+	// Au-delà de n = 1 000 : flottants ; `intervalle:` et `seuil:` aussi, approchés (L1c)
 	if (n > BINOMIAL_MAX_N) {
-		for (const key of ['intervalle', 'seuil'] as const) {
-			if (optionLines[key] !== undefined) {
-				return at(
-					optionLines[key],
-					`${key} : seulement jusqu’à n = 1 000 (au-delà, les probabilités sont approchées)`
-				);
-			}
-		}
 		return {
 			law: {
 				variable: binomial.name,
@@ -2207,7 +2289,14 @@ function checkBinomial(
 				masked: [],
 				indicators: options.lawIndicators,
 				binomial: null,
-				binomialFloat: { n, p: binomial.p, places: options.places ?? 3, queries },
+				binomialFloat: {
+					n,
+					p: binomial.p,
+					places: options.places ?? 3,
+					queries,
+					interval: options.binomialLevel === null ? null : options.binomialLevel.toString(),
+					threshold
+				},
 				geometric: null,
 				uniform: null,
 				density: null
@@ -4411,6 +4500,19 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 			});
 		}
 	}
+	// Les quantiles (`P(X ⩽ ?) = 0,95`, L1c) : mis à part avant la loi, qui lit
+	// le reste de `probabilités:` comme avant ; rendus à la loi ensuite
+	let quantiles: LawQuantile[] = [];
+	const lawName = lawBinomial?.name ?? lawNamed?.name ?? lawVariable?.name ?? null;
+	if (errors.length === 0 && kind === 'loi' && lawName !== null) {
+		const split = splitQuantiles(options.binomialQueries, lawName);
+		const line = optionLines.probabilites ?? 0;
+		if (typeof split === 'string') errors.push({ message: `Ligne ${line} : ${split}`, line });
+		else if (split !== null) {
+			quantiles = split.quantiles;
+			options.binomialQueries = split.rest;
+		}
+	}
 	const warnings: StatChartIssue[] = [];
 	if (errors.length === 0 && lawBinomial !== null && isSimulation) {
 		// Simulation de B(n ; p) : au plus 30 valeurs, comme le tableau d'une loi (PR b)
@@ -4524,6 +4626,26 @@ export function parseStatChartContent(kind: StatChartKind, source: string): Stat
 		const problem = checkIndicators(kind, options.indicators, data, dataUnit, classMode);
 		if (problem) {
 			errors.push({ message: `Ligne ${indicatorsLine} : ${problem}`, line: indicatorsLine });
+		}
+	}
+
+	if (errors.length === 0 && law !== null && quantiles.length > 0) {
+		const line = optionLines.probabilites ?? 0;
+		// Une probabilité « ? » dans le tableau : la loi est inconnue, comme pour `probabilités:`
+		if (law.probabilities.some((p) => p === null)) {
+			errors.push({
+				message: `Ligne ${line} : probabilités impossibles avec une probabilité « ? » : sa valeur est inconnue`,
+				line
+			});
+		} else {
+			// Le premier morceau est un quantile, sans `aire:` : le dessin le montre
+			const drawn = quantiles[0].position === 0 && options.areaQuery === null;
+			law = {
+				...law,
+				quantiles,
+				...(drawn && { quantileDrawn: true }),
+				...(drawn && law.density !== null && { density: { ...law.density, area: null } })
+			};
 		}
 	}
 

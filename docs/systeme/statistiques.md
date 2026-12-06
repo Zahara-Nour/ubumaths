@@ -59,6 +59,8 @@ le module voulu.
 | `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                      |
 | `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue        |
 | `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) »      |
+| `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher    |
+| `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »           |
 | `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                        |
 | `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                   |
 | `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants) |
@@ -256,6 +258,17 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     jusqu'à 7 chiffres perdus pour p = 1 − 10⁻¹⁴) ; un quantile hors des flottants (χ²(1) à
     p = 10⁻²⁰⁰ : x ≈ 10⁻⁴⁰⁰ ; T(0,5) à p = 10⁻²⁰⁰ : t ≈ 10³⁹⁹) rend le flottant le plus proche,
     0 ou ±∞, jamais une valeur fausse : à l'affichage de dire « < 10⁻³⁰⁰ » ou « > 10³⁰⁰ ».
+15. **Quantiles demandés par l'élève** (`P(X ⩽ ?) = 0,95`, PR L1c, 2026-12-06, phase 0 § 2,
+    Q-L1-3) : `law-quantile.ts` pour les lois discrètes (binomiale exacte ou en flottants,
+    géométrique, Poisson, uniforme, loi donnée par un tableau). Règles : `⩽` → le plus petit k
+    tel que P(X ⩽ k) ⩾ p ; `<` → P(X < k) ⩾ p ; `>` → P(X > k) ⩽ p ; `⩾` → P(X ⩾ k) ⩽ p ;
+    deux « ? » → la règle de `intervalle:` (a le plus petit avec P(X < a) ⩽ α/2, b le plus petit
+    avec P(X > b) ⩽ α/2). La recherche part des flottants, les fractions exactes tranchent
+    (« = » quand la valeur est atteinte pile). Loi à densité : le quantile de `tails.ts` (point
+    14), forme exacte quand elle existe (μ pour p = ½, `ln(20)/0,5` pour l'exponentielle,
+    fraction pour l'uniforme). `quantile-text.ts` écrit la réponse avec assez de décimales pour
+    qu'aucune probabilité voisine ne s'écrive comme p (au plus 15). `pointThreshold` : le
+    `seuil:` de la binomiale au-delà de n = 1000, même recherche que `findThreshold`.
 
 ## Qui l'utilise
 
@@ -364,7 +377,8 @@ projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script.
 ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
 `geometric.test.ts`, `geometric-threshold.test.ts`, `uniform.test.ts`, `density.test.ts`) et la
 loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-bac au bloc :
-`src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts` ; leurs commandes :
+`src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`, les quantiles :
+`src/lib/ubumark/__tests__/stat-chart/quantiles.test.ts` ; leurs commandes :
 `src/lib/atelier/__tests__/lois-post-bac.test.ts`.
 
 ## Décisions
