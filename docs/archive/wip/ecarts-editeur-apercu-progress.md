@@ -1,14 +1,14 @@
 ---
 title: Écarts, lot editeur-apercu (E101) — journal
 date: 2026-12-06
-status: PR ouverte
+status: lot fini (#3709)
 ---
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, PR ouverte._
+_Mis à jour le 2026-12-06, après #3709._
 
-- **État** : E101 corrigé sur la branche (phase 0 validée par David le 2026-12-06), PR ouverte · **Prochaine action** : merge, puis clore le lot (E101 barré au registre, « fait (#PR) » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-editeur-apercu`, `fix/ecarts-editeur-apercu`
+- **État** : lot fini, E101 corrigé et mergé (#3709, pas en prod) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ---
 
