@@ -1,6 +1,6 @@
 # Phase 0 — lot 2 du chantier `lois-post-bac` : tests, intervalles de confiance, représentations
 
-_Rédigée le 2026-12-07, **en attente de la validation de David** (questions Q-L2-1 à Q-L2-8 en fin de page). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
+_Rédigée le 2026-12-07. **Validée par David le 2026-12-07** (« je valide » : recommandations (a) de Q-L2-1 à Q-L2-8). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
 
 Le lot 2 (D2, D3, D6, D8) couvre :
 
@@ -232,7 +232,7 @@ cours avec ` ```loi ` et l'aire coloriée ; un bloc de test viendra si le besoin
   McNemar, tests sans hypothèse de normalité, test par permutation, rééchantillonnage, test F, ANOVA.
 - Non (D8) : corrections pour tests multiples.
 
-## Questions à David
+## Questions à David — tranchées le 2026-12-07 (toutes en (a))
 
 En mots simples, avec ma recommandation. « Je suis tes recos » valide tout.
 
