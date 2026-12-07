@@ -152,6 +152,13 @@ describe('« Outils » (décision 29)', () => {
 		]);
 	});
 
+	it('avec les lois (binomiale acceptée) : la touche « ~ » pour X ~ B(10 ; 0,5) (outil 117)', () => {
+		const families = toolFamilies('lycee', ['binomiale', 'aide']);
+		const probabilities = families.find((family) => family.title === 'Probabilités');
+		expect(labels(probabilities?.keys ?? [])).toEqual(['n!', 'k parmi n', '~']);
+		expect(probabilities?.keys[2].action).toEqual({ kind: 'insert', latex: '\\sim' });
+	});
+
 	it('collège : pas de famille Probabilités (décision 11)', () => {
 		const titles = toolFamilies('college', ['aide']).map((family) => family.title);
 		expect(titles).not.toContain('Probabilités');

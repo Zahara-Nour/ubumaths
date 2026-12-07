@@ -24,6 +24,11 @@ import { readDefinitionLine, type DefinitionLine } from '#lib/mathAST/cli/core/d
 import { SecurityError } from '#lib/mathAST/parser/security.ts';
 import { KNOWN_FUNCTION_NAMES } from '#lib/mathAST/parser/custom/tokenizer.ts';
 import { withCallNotation } from '#lib/mathAST/cli/core/session-sequences.ts';
+import {
+	declaredLawLine,
+	FRENCH_LAW_COMMANDS,
+	lawDeclarationOf
+} from '#lib/mathAST/cli/core/law-lines.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { commandCatalog } from '#lib/atelier/commands.ts';
 import { gridFunctionNameIn, isStatistic } from '#lib/atelier/grid-functions.ts';
@@ -218,6 +223,9 @@ const LAW_WORDS: Readonly<Record<string, string>> = {
  * a fini le mot (V233). Groupe 1 : le mot ; groupe 2 : les paramètres.
  */
 const LAW_CALL = /^\s*\.?(binomiale|géométrique|geometrique)\s*\(([^()]*)\)\s*$/;
+
+/** Les commandes de loi de la calculatrice : `géométrique` avec son accent (décision 22) */
+const CALCULATOR_LAW_COMMANDS = { ...FRENCH_LAW_COMMANDS, geometric: 'géométrique' };
 
 /** Le nombre de paramètres de chaque loi : ceux qui suivent sont l'issue k. */
 const LAW_ARITY: Readonly<Record<string, number>> = { binomiale: 2, géométrique: 1 };
@@ -512,6 +520,12 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	if (!converted.ok) return refusal(converted.message);
 	let text = converted.text;
 	if (ZERO_POWER_ZERO.test(text)) return refusal('0⁰ n’est pas défini.');
+	// `X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)` : la commande `binomiale X 10 0,5` (outil 117)
+	const declared = lawDeclarationOf(text, (name) => memory.functionNames.includes(name));
+	if (declared !== null) {
+		if ('refusal' in declared) return refusal(declared.refusal);
+		text = declaredLawLine(declared, CALCULATOR_LAW_COMMANDS);
+	}
 	const lawCall = lawCallRefusal(text, preset, apps);
 	if (lawCall !== null) return refusal(lawCall);
 

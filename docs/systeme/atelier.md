@@ -3788,11 +3788,16 @@ les variables aléatoires. Les **scènes** (diagrammes, lois, comparaisons) pass
 constructeurs que les blocs ubumark d'une fiche (`src/lib/ubumark/utils/stat-chart-scene.ts`,
 `src/lib/ubumark/parser/stat-chart-parser.ts`…) : mêmes textes, mêmes valeurs exactes, aucun code
 de calcul en double. `.binomiale` et les autres lois **ne créent aucune liste** (les listes
-stockent des décimaux, une loi B(20 ; 0,3) n'y serait plus exacte — Q142). La console répond
-`X suit B(10 ; 0,5)` : recopiée comme une saisie, cette réponse est refusée avec la commande à
-taper (`typedLawRefusal`, `mathAST/cli/core/law-lines.ts` : `.binomiale X 10 0,5`, `.geometrique`,
-`.exponentielle`, `.poisson`, `.student` ; pour `N(μ ; σ²)`, l'écart type et non la variance), au lieu de « Il manque « ) » »
-(2026-10-26).
+stockent des décimaux, une loi B(20 ; 0,3) n'y serait plus exacte — Q142). Une loi se
+déclare aussi par l'écriture du cours (outil 117, David, 2026-12-07) : `X ~ B(10 ; 0,5)`,
+`X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)` (la réponse de la console, recopiée), et de même
+G, U (`U(1 ; 6)` ou `U([0 ; 10])`), E, N, P, T, χ² ou leur mot. La ligne devient la commande
+(`lawDeclarationOf`, `declaredLawLine`, `mathAST/cli/core/law-lines.ts`) et se répond comme
+elle. `N(μ ; σ²)` donne la **variance**, comme la conduite l'écrit partout (Q117-2bis) : la
+commande la reçoit écrite `√σ²` (`.normale Y 30 √21`, `normalCommand`). Refus : un paramètre de
+trop ou de moins (« Écris la loi ainsi : B(n ; p), par exemple X ~ B(10 ; 0,5) »), une minuscule,
+une lettre qui n'est pas une loi, et `X = B(10 ; 0,5)` (« = » donne une valeur à X) — sauf si
+B est une fonction de l'élève.
 
 ---
 

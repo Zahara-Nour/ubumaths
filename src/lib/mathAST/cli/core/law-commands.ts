@@ -547,7 +547,11 @@ function degreesCommand(
  * `N(μ ; σ²)` est la notation du programme, la calculatrice demande σ
  */
 function varianceText(sigma: Fraction): string {
-	const variance = sigma.mul(sigma);
+	return decimalText(sigma.mul(sigma));
+}
+
+/** Une fraction écrite en décimal quand elle l'est (`0,25`), sinon `a/b` */
+function decimalText(variance: Fraction): string {
 	if (!variance.isDecimal()) return variance.toString();
 	let places = 0;
 	while (places < 40 && (variance.num * 10n ** BigInt(places)) % variance.den !== 0n) places++;
@@ -567,12 +571,17 @@ function normalCommand(argument: string, valueOf: ParameterValue): LawCommandRes
 	const spaced = spacedParameterRefusal(rest);
 	if (spaced !== null) return spaced;
 	const mu = parameter(writtenMu, valueOf);
-	const sigmaText = parameter(writtenSigma, valueOf);
-	const sigma = Fraction.parse(sigmaText);
-	if (sigma === null || sigma.isNegative() || sigma.equals(Fraction.ZERO)) {
-		return { ok: false, message: 'σ est un nombre strictement positif' };
+	// `√21` : la variance donnée, écrite par `Y ~ N(30 ; 21)` (outil 117, Q117-2bis)
+	const byVariance = writtenSigma.startsWith('√');
+	const given = Fraction.parse(
+		parameter(byVariance ? writtenSigma.slice(1) : writtenSigma, valueOf)
+	);
+	if (given === null || given.isNegative() || given.equals(Fraction.ZERO)) {
+		const name = byVariance ? 'σ²' : 'σ';
+		return { ok: false, message: `${name} est un nombre strictement positif` };
 	}
-	const lines = [`${variable} ~ N(${mu} ; ${varianceText(sigma)})`, INDICATORS, 'diagramme: oui'];
+	const variance = byVariance ? decimalText(given) : varianceText(given);
+	const lines = [`${variable} ~ N(${mu} ; ${variance})`, INDICATORS, 'diagramme: oui'];
 	const queries: string[] = [];
 	for (const option of lawOptions(rest)) {
 		if (!query(option)) {

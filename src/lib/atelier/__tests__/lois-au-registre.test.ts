@@ -213,10 +213,8 @@ describe('les refus des lois : mêmes phrases dans l’Atelier et au registre (C
 		['.binomiale X 10 z', 'B(n ; p) : p est un nombre entre 0 et 1'],
 		['.binomiale X 10 b', 'B(n ; p) : p est un nombre entre 0 et 1'],
 		['.binomiale X f 0,3', 'B(n ; p) : n est un entier de 1 à 1 000 000'],
-		[
-			'X suit B(10 ; 0,5)',
-			'« X suit B(10 ; 0,5) » est ce que répond la console : pour définir la loi, tape .binomiale X 10 0,5'
-		]
+		// `X suit B(10 ; 0,5)` pose la loi (outil 117) ; l'écriture du cours a ses refus
+		['X ~ B(10)', 'Écris la loi ainsi : B(n ; p), par exemple X ~ B(10 ; 0,5)']
 	])('%s', (line, message) => {
 		expect(inAtelier(line).text).toBe(`REFUS: ${message}`);
 		expect(inRegistry(line)).toBe(`REFUS: ${message}`);

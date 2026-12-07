@@ -105,10 +105,9 @@ describe('les trois commandes dans l’Atelier', () => {
 		expect(atelier('L = 1 ; 2', '.poisson L 3').text).toMatch(/^REFUS: L est déjà/);
 	});
 
-	it('`X suit P(3)` recopié : la commande à taper', () => {
-		expect(atelier('X suit P(3)').text).toBe(
-			'REFUS: « X suit P(3) » est ce que répond la console : pour définir la loi, tape .poisson X 3'
-		);
+	it('`X suit P(3)`, `X ~ P(3)` : la loi posée, comme .poisson X 3 (outil 117)', () => {
+		expect(atelier('X suit P(3)').text).toBe('X suit P(3)');
+		expect(atelier('X ~ P(3)').chart?.indicators).toEqual(['E(X) = 3', 'V(X) = 3', 'σ(X) ≈ 1,73']);
 	});
 
 	it('le catalogue : rubrique probabilités, noms français', () => {
