@@ -70,7 +70,8 @@ export function valueRefusalOf(reason: string): string | null {
  * Un logarithme d'un complexe (`ln(i)`, V213) est refusé comme `ln(-2)`. Une
  * expression qui contient `i` est un calcul de nombres complexes (`sqrt(-1)·i`,
  * revue de C10c) : seuls ses logarithmes y sont jugés (`i + ln(-1)` refusé,
- * V224). Un appel à une fonction
+ * V224), avec la phrase du logarithme même quand l'argument est une racine
+ * d'un négatif (`i·ln(sqrt(-4))`, V246). Un appel à une fonction
  * de l'utilisateur, inconnue à ce stade, n'a pas de raison : il passe.
  *
  * @example
@@ -88,7 +89,11 @@ export function domainRefusalIn(node: MathNode): string | null {
 		const result = evaluate(call, { mode: 'decimal' });
 		if (result.status !== 'unevaluable') continue;
 		const refusal = valueRefusalOf(result.reason);
-		if (refusal !== null && staysOutOfDomainExactly(call)) return refusal;
+		if (refusal === null || !staysOutOfDomainExactly(call)) continue;
+		// V246 : avec i, `ln(sqrt(-4))` bute sur la racine en décimal, mais `sqrt(-4)`
+		// y vaut 2i — c'est le logarithme d'un complexe qui n'a pas de valeur
+		if (complexCalculation && refusal === NOT_REAL_MESSAGE) return LOG_DOMAIN_MESSAGE;
+		return refusal;
 	}
 	return null;
 }
