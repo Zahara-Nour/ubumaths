@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, L2a en cours (phase 0 du lot 2 validée)._
+_Mis à jour le 2026-12-07, après #3752 (L2a mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (calcul des tests et des intervalles, tests seuls) écrite, en revue.
-- **Prochaine action** : finir L2a (revue, PR, merge), puis L2b (`.test`, proportions et moyenne z, s dans `.stats`).
-- **En attente de David** : rien.
+- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a mergée (#3752) : calcul des tests, des intervalles et de s dans `src/lib/statistics/` (`sample.ts`, `hypothesis-tests.ts`, `confidence.ts`), rien de branché.
+- **Prochaine action** : L2b — `.test` dans l'Atelier pour les proportions et la moyenne z (lecture de H₁, du seuil, des données ; réponse bâtie pareil, D2 et D8), s dans `.stats` (§ 7). Worktree `ubumaths-wt-lois-post-bac-l2b` à créer.
+- **En attente de David** : (non bloquant) la p-valeur exacte bilatérale a la structure de celle de SciPy (tolérance 10⁻⁷, dichotomie de l'autre côté), écrite depuis la définition : la garder ?
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2a` · `feat/lois-post-bac-l2a`.
+- **Worktree / branche** : aucun (L2a retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -412,7 +412,7 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
   - Curseur d'office : `#showCitedSliders` dans l'étape de la ligne (Annuler le retire) ;
     `test:verifs` mis à jour (plus de clic au menu), capture `curseur-d-office.png` vue.
 
-## PR L2a — calcul des tests et des intervalles (2026-12-07)
+## PR L2a — calcul des tests et des intervalles (2026-12-07, #3752 mergée)
 
 - Modules : `sample.ts` (n, x̄, s en deux passes corrigées, différences appariées), `hypothesis-tests.ts` (huit tests, `pValueOf`, `criticalValue`, p-valeur exacte binomiale), `confidence.ts` (intervalles). Rien n'est encore branché à l'Atelier.
 - Références : `scripts/lois/valeurs-tests.py` → `tests/fixtures/lois/tests-reference.json` (mpmath à 50 chiffres, SciPy en contre-vérification : écart ⩽ 1,6 × 10⁻¹² sur nos cas). Piège : la référence doit partir des **flottants** que reçoit le code (`mp.mpf(x)`), pas de leur écriture décimale (`mp.mpf(str(x))`) : sinon s de 10⁹ + 0,1… diffère de 2,5 × 10⁻⁸.
