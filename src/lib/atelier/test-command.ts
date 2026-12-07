@@ -244,10 +244,10 @@ function readHypothesis(text: string): Hypothesis | Refusal {
 
 /** `58 sur 100`, `1 200 sur 6 000` */
 function readCount(text: string): { successes: number; trials: number } | null {
-	const match = /^([\d\s ]+?)\s*sur\s*([\d\s ]+)$/.exec(text.trim());
+	const match = /^([\d\s]+?)\s*sur\s*([\d\s]+)$/.exec(text.trim());
 	if (match === null) return null;
-	const successes = Number(match[1].replace(/\s| /g, ''));
-	const trials = Number(match[2].replace(/\s| /g, ''));
+	const successes = Number(match[1].replace(/\s/g, ''));
+	const trials = Number(match[2].replace(/\s/g, ''));
 	return Number.isSafeInteger(successes) && Number.isSafeInteger(trials)
 		? { successes, trials }
 		: null;
