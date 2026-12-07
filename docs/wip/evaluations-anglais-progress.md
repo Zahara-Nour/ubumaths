@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3747._
 
-- **État** : `evaluation:creer` exige l'anglais ; nouvelle commande `evaluation:traduire` ; traduction de l'évaluation de probabilités écrite dans `data/evaluations/probabilites-1spe/` (`en/`, `sol-en/`, clés `_en`) ; simulation en prod verte (10 écritures) · **Prochaine action** : revue, PR, CI, merge · **En attente de David** : après le merge, `! pnpm evaluation:traduire data/evaluations/probabilites-1spe --publier` depuis le dépôt principal · **Pièges en cours** : `scripts/evaluations` n'est pas dans le typecheck (tsconfig : `scripts/nuit` seul) — vérifié à part par `tsgo` avec une config temporaire dans `.svelte-kit/` · **Worktree / branche** : `ubumaths-wt-evaluations-anglais` / `feat/evaluations-anglais`
+- **État** : #3747 mergée (anglais obligatoire, `evaluation:traduire`) ; worktree retiré · **Prochaine action** : aucune côté Claude · **En attente de David** : `! pnpm evaluation:traduire data/evaluations/probabilites-1spe --publier` depuis le dépôt principal, puis clore (journal archivé) · **Pièges en cours** : `scripts/evaluations` hors typecheck (vérifié à part par `tsgo`) · **Worktree / branche** : aucun (retirés)
 
 ## Demande de David (2026-12-07)
 
