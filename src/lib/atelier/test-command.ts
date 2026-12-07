@@ -77,7 +77,7 @@ interface WrittenTest {
 	readonly result: TestResult;
 	/** Lignes après la p-valeur (p-valeur exacte, Q-L2-3) */
 	readonly extra: readonly string[];
-	/** La p-valeur exacte écrite (conditions non remplies, Q-L2-3) : la décision la cite aussi */
+	/** La p-valeur exacte écrite (conditions non remplies, Q-L2-3) : elle lit et décide, seule */
 	readonly exactPValue: number | null;
 }
 
@@ -334,7 +334,7 @@ function conditionsLines(
 	const line = `Conditions : ${conditions.map(conditionText).join(' ; ')} : ${unmet.length === 0 ? 'remplies' : 'non remplies'}.`;
 	if (unmet.length === 0) return { warning: null, line };
 	const after = exactGiven
-		? 'la loi normale approche mal z, la p-valeur exacte est donnée plus bas.'
+		? 'la loi normale approche mal z, la décision se prend avec la p-valeur exacte, donnée plus bas.'
 		: 'la loi normale approche mal z.';
 	return { warning: `Attention : ${unmet.map(conditionText).join(' ; ')} : ${after}`, line };
 }
@@ -355,7 +355,10 @@ function eventText(alternative: Alternative, statistic: string): string {
 function answerText(test: WrittenTest, alpha: number | null): string {
 	const { result } = test;
 	const shownStatistic = formatApproxValue(result.statistic, 'fr');
-	const p = result.pValue;
+	// Conditions non remplies (Q-L2-3) : la p-valeur EXACTE lit et décide, seule ; celle
+	// de z reste écrite, dite peu fiable (David, 2026-12-07, (b) : une seule décision)
+	const exact = test.exactPValue;
+	const p = exact ?? result.pValue;
 	const lines = [
 		...(test.warning === null ? [] : [test.warning]),
 		`${test.title}, ${SIDES[result.alternative]}`,
@@ -363,7 +366,7 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 		test.conditions,
 		test.quantities,
 		`Statistique : ${test.statistic} ${shownStatistic} ; sous H₀, Z suit N(0 ; 1).`,
-		`p-valeur : ${eventText(result.alternative, shownStatistic.slice(2))} ${pValueText(p)}`,
+		`p-valeur : ${eventText(result.alternative, shownStatistic.slice(2))} ${pValueText(result.pValue)}${exact === null ? '' : ' (approximation peu fiable ici)'}`,
 		...test.extra
 	];
 	if (alpha === null) {
@@ -373,25 +376,20 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 		return lines.join('\n');
 	}
 	const percent = `${written(roundNumber(alpha * 100, 6))} %`;
+	const rejected = p < alpha;
+	const decision = `on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`;
+	const comparison = `${comparedPValueText(p, alpha)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, ${decision}`;
+	// La région de rejet de z n'est pas écrite quand z est peu fiable
+	if (exact !== null) {
+		lines.push(`p exacte ${comparison}`);
+		return lines.join('\n');
+	}
 	const c = criticalValue(result.law, result.alternative, alpha);
 	const region =
 		result.alternative === 'two-sided'
 			? `|z| > ${critical(c)}`
 			: `z ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
-	const rejected = p < alpha;
-	lines.push(
-		`Région de rejet au seuil ${percent} : ${region}.`,
-		`p ${comparedPValueText(p, alpha)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`
-	);
-	// Conditions non remplies (Q-L2-3) : la décision selon la p-valeur exacte, à côté
-	// (revue : la seule décision z contredisait parfois l'exacte écrite au-dessus)
-	const exact = test.exactPValue;
-	if (exact !== null) {
-		const exactRejected = exact < alpha;
-		lines.push(
-			`Avec la p-valeur exacte, p ${comparedPValueText(exact, alpha)} ${exactRejected ? '<' : '⩾'} ${written(alpha)} : on ${exactRejected ? 'rejetterait' : 'ne rejetterait pas'} H₀.`
-		);
-	}
+	lines.push(`Région de rejet au seuil ${percent} : ${region}.`, `p ${comparison}`);
 	return lines.join('\n');
 }
 

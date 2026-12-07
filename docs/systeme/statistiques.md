@@ -332,8 +332,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     message en français. **Branché à l'Atelier** par `.test` (PR L2b, `atelier/test-command.ts`) :
     une proportion, deux proportions, une moyenne à σ connu ; la phrase de décision (« on rejette
     H₀ », « on ne rejette pas H₀ », jamais « on accepte ») ou, sans seuil, une lecture de la
-    p-valeur ; une proportion aux conditions non remplies : avertissement en tête et p-valeur
-    exacte à côté (Q-L2-3). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    p-valeur ; une proportion aux conditions non remplies : avertissement en tête, p-valeur de z
+    dite « approximation peu fiable ici », et **la p-valeur exacte décide seule** (lecture ou
+    « p exacte ≈ … : on (ne) rejette (pas) H₀ », sans région de rejet en z ; David, 2026-12-07). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé).
