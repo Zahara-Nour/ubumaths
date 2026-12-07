@@ -1933,6 +1933,8 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
   la condition » — la ligne montre alors `1, pour x ≠ 0`, ses étapes celles du calcul entier, et le
   bouton dit « Sans simplifier ». Lu à la **création** de la ligne : les lignes déjà écrites ne
   bougent pas (Q8), chacune se bascule à la main.
+- **Signe de |u| (V151, 2026-12-07)** : `avec` / `dans` comptent aussi pour `.simplifier` et `.dériver` : sous une hypothèse de signe, √(u²) → |u| → ±u (`.simplifier sqrt(x^2) avec x ≥ 0` → `x`, `.dériver abs(x) avec x > 0` → `1`) ; la ligne dit l'expression tapée, et l'hypothèse ayant servi, jamais « ne change rien » (`mathAST/hypotheses/signed-line.ts`, appelé par `conduite/line.ts` et `web-repl-engine.ts`). `.limite … avec/dans` (côté déduit de la condition) et `.réciproque … avec/dans` (lu comme `sur`) passent par le même lecteur. `.développer` dit « On peut simplifier davantage pour x ≠ … » (V152).
+- **Nombre dérivé d'une fonction avec |u|, ⌊u⌋ (V204, 2026-12-07)** : `g'(3)` de g(x) = |x − 2| → 1, par la formule de g près du point (`localFormulaAt`, `atelier/engine.ts`) ; au point anguleux ou de saut, refus qui dit la raison. `.tangente abs(x) en -3` est exacte (plus de repli approché).
 - **Note** (mode « garder ») : « On peut simplifier davantage pour x ≠ 0 : ajoute « avec x ≠ 0 »
   (ou « dans ℝ \ {0} »). » — `dans` seulement si une seule lettre ; l'une et l'autre se recopient
   telles quelles. Elle part quand la ligne montre la simplification (« Simplifier pour x ≠ 0 ») et
