@@ -26,6 +26,17 @@ overrides:
   # cross-spawn 7.0.x (injection de commande sous Windows, GHSA-ghv9-86vm-4v8m) :
   # arrive par @vercel/functions > @vercel/oidc > @vercel/cli-exec > execa
   cross-spawn@7: ^7.1.0
+  fast-xml-parser@<=5.12.0: ^5.12.1
+  minimatch@>=11.0.0 <=11.0.6: ^11.0.7
+  minimatch@>=11.0.3 <=11.0.7: ^11.0.8
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  tar@<8.0.0: ^8.0.0
+  tar@<8.0.2: ^8.0.2
+  tar@>=7.0.0 <7.5.24: ^7.5.24
+  tar@>=7.0.0 <8.0.0: ^8.0.0
+  tar@>=7.5.0 <8.0.0: ^8.0.0
+  tar@>=7.5.22 <8.0.0: ^8.0.0
+  tar@>=7.5.5 <8.0.0: ^8.0.0
 
 # Âge minimal d'une version avant de l'installer : 3 jours (en minutes). Une
 # version piégée est presque toujours retirée en quelques heures (audit du
