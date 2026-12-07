@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3743._
 
-- **État** : sujets A et B validés par David ; script générique `pnpm evaluation:creer` / `evaluation:verifier` écrit, simulation en prod verte · **Prochaine action** : PR, CI, merge · **En attente de David** : après le merge, `! pnpm evaluation:creer data/evaluations/probabilites-1spe --publier` depuis le dépôt principal (écriture en prod = David) · **Pièges en cours** : `data/` est ignoré par git (`git add -f`) ; dans un worktree, `PYTHON_FICHES` vers le venv du dépôt principal · **Worktree / branche** : `ubumaths-wt-evaluation-probabilites-1spe` / `feat/evaluation-probabilites-1spe`
+- **État** : #3743 mergée (script générique `pnpm evaluation:creer` / `evaluation:verifier`, dossier `data/evaluations/probabilites-1spe/`) ; worktree retiré · **Prochaine action** : aucune côté Claude · **En attente de David** : `! pnpm evaluation:creer data/evaluations/probabilites-1spe --publier` depuis le dépôt principal (écriture en prod = David), puis clore le chantier (journal archivé) · **Pièges en cours** : `data/` ignoré par git (`git add -f`) ; dans un worktree, `PYTHON_FICHES` vers le venv du dépôt principal · **Worktree / branche** : aucun (retirés)
 
 ## Décisions de David (2026-12-07)
 
