@@ -1,0 +1,1427 @@
+{
+	"source": "mpmath 1.4.1 (50 chiffres) et SciPy 1.18.1",
+	"samples": [
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"count": 30,
+			"mean": 12.533333333333333,
+			"deviation": 0.6104454751744168
+		},
+		{
+			"values": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"count": 8,
+			"mean": 5.4375,
+			"deviation": 0.5069164484550543
+		},
+		{
+			"values": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"count": 11,
+			"mean": 6.445454545454545,
+			"deviation": 0.4719399037242695
+		},
+		{
+			"values": [1000000000.1, 1000000000.2, 1000000000.4, 1000000000.3, 1000000000.7],
+			"count": 5,
+			"mean": 1000000000.34,
+			"deviation": 0.23021729436036348
+		},
+		{
+			"values": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"count": 10,
+			"mean": 77.1,
+			"deviation": 8.5693251387337
+		},
+		{
+			"values": [
+				100.2, 100.1, 100.3, 100.25, 100.15, 100.2, 100.22, 100.18, 100.21, 100.19, 100.23, 100.17,
+				100.2, 100.24, 100.16, 100.2, 100.21, 100.19, 100.22, 100.18
+			],
+			"count": 20,
+			"mean": 100.2,
+			"deviation": 0.041039134083405655
+		}
+	],
+	"proportion": [
+		{
+			"successes": 58,
+			"trials": 100,
+			"p0": 0.5,
+			"alternative": "two-sided",
+			"statistic": 1.6,
+			"pValue": 0.10959858339911599,
+			"exactPValue": 0.13321061920721333,
+			"standardError": 0.05
+		},
+		{
+			"successes": 58,
+			"trials": 100,
+			"p0": 0.5,
+			"alternative": "greater",
+			"statistic": 1.6,
+			"pValue": 0.054799291699557995,
+			"exactPValue": 0.06660530960360667,
+			"standardError": 0.05
+		},
+		{
+			"successes": 58,
+			"trials": 100,
+			"p0": 0.5,
+			"alternative": "less",
+			"statistic": 1.6,
+			"pValue": 0.945200708300442,
+			"exactPValue": 0.9556869599429662,
+			"standardError": 0.05
+		},
+		{
+			"successes": 3,
+			"trials": 20,
+			"p0": 0.1,
+			"alternative": "two-sided",
+			"statistic": 0.7453559924999299,
+			"pValue": 0.456056540250256,
+			"exactPValue": 0.44464984940110325,
+			"standardError": 0.0670820393249937
+		},
+		{
+			"successes": 3,
+			"trials": 20,
+			"p0": 0.1,
+			"alternative": "greater",
+			"statistic": 0.7453559924999299,
+			"pValue": 0.228028270125128,
+			"exactPValue": 0.323073194810534,
+			"standardError": 0.0670820393249937
+		},
+		{
+			"successes": 3,
+			"trials": 20,
+			"p0": 0.1,
+			"alternative": "less",
+			"statistic": 0.7453559924999299,
+			"pValue": 0.771971729874872,
+			"exactPValue": 0.8670466765656649,
+			"standardError": 0.0670820393249937
+		},
+		{
+			"successes": 45,
+			"trials": 200,
+			"p0": 0.3,
+			"alternative": "two-sided",
+			"statistic": -2.3145502494313788,
+			"pValue": 0.020637558243972197,
+			"exactPValue": 0.020505890550094007,
+			"standardError": 0.032403703492039304
+		},
+		{
+			"successes": 45,
+			"trials": 200,
+			"p0": 0.3,
+			"alternative": "greater",
+			"statistic": -2.3145502494313788,
+			"pValue": 0.9896812208780139,
+			"exactPValue": 0.9928489152751623,
+			"standardError": 0.032403703492039304
+		},
+		{
+			"successes": 45,
+			"trials": 200,
+			"p0": 0.3,
+			"alternative": "less",
+			"statistic": -2.3145502494313788,
+			"pValue": 0.010318779121986098,
+			"exactPValue": 0.011127316096938736,
+			"standardError": 0.032403703492039304
+		},
+		{
+			"successes": 4,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "two-sided",
+			"statistic": -0.3333333333333333,
+			"pValue": 0.7388826803635272,
+			"exactPValue": 1.0,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 4,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "greater",
+			"statistic": -0.3333333333333333,
+			"pValue": 0.6305586598182363,
+			"exactPValue": 0.74609375,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 4,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "less",
+			"statistic": -0.3333333333333333,
+			"pValue": 0.3694413401817636,
+			"exactPValue": 0.5,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 5,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "two-sided",
+			"statistic": 0.3333333333333333,
+			"pValue": 0.7388826803635272,
+			"exactPValue": 1.0,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 5,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "greater",
+			"statistic": 0.3333333333333333,
+			"pValue": 0.3694413401817636,
+			"exactPValue": 0.5,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 5,
+			"trials": 9,
+			"p0": 0.5,
+			"alternative": "less",
+			"statistic": 0.3333333333333333,
+			"pValue": 0.6305586598182363,
+			"exactPValue": 0.74609375,
+			"standardError": 0.16666666666666666
+		},
+		{
+			"successes": 0,
+			"trials": 50,
+			"p0": 0.2,
+			"alternative": "two-sided",
+			"statistic": -3.5355339059327378,
+			"pValue": 0.0004069520174449589,
+			"exactPValue": 2.253058105666662e-5,
+			"standardError": 0.0565685424949238
+		},
+		{
+			"successes": 0,
+			"trials": 50,
+			"p0": 0.2,
+			"alternative": "greater",
+			"statistic": -3.5355339059327378,
+			"pValue": 0.9997965239912775,
+			"exactPValue": 1.0,
+			"standardError": 0.0565685424949238
+		},
+		{
+			"successes": 0,
+			"trials": 50,
+			"p0": 0.2,
+			"alternative": "less",
+			"statistic": -3.5355339059327378,
+			"pValue": 0.00020347600872247946,
+			"exactPValue": 1.4272476927059599e-5,
+			"standardError": 0.0565685424949238
+		},
+		{
+			"successes": 50,
+			"trials": 50,
+			"p0": 0.9,
+			"alternative": "two-sided",
+			"statistic": 2.3570226039551585,
+			"pValue": 0.01842212545409901,
+			"exactPValue": 0.008373696343230026,
+			"standardError": 0.042426406871192854
+		},
+		{
+			"successes": 50,
+			"trials": 50,
+			"p0": 0.9,
+			"alternative": "greater",
+			"statistic": 2.3570226039551585,
+			"pValue": 0.009211062727049505,
+			"exactPValue": 0.0051537752073201135,
+			"standardError": 0.042426406871192854
+		},
+		{
+			"successes": 50,
+			"trials": 50,
+			"p0": 0.9,
+			"alternative": "less",
+			"statistic": 2.3570226039551585,
+			"pValue": 0.9907889372729505,
+			"exactPValue": 1.0,
+			"standardError": 0.042426406871192854
+		},
+		{
+			"successes": 512,
+			"trials": 1000,
+			"p0": 0.5,
+			"alternative": "two-sided",
+			"statistic": 0.758946638440411,
+			"pValue": 0.44788447826411193,
+			"exactPValue": 0.4670451216527861,
+			"standardError": 0.015811388300841896
+		},
+		{
+			"successes": 512,
+			"trials": 1000,
+			"p0": 0.5,
+			"alternative": "greater",
+			"statistic": 0.758946638440411,
+			"pValue": 0.22394223913205596,
+			"exactPValue": 0.23352256082639306,
+			"standardError": 0.015811388300841896
+		},
+		{
+			"successes": 512,
+			"trials": 1000,
+			"p0": 0.5,
+			"alternative": "less",
+			"statistic": 0.758946638440411,
+			"pValue": 0.776057760867944,
+			"exactPValue": 0.7853951113954284,
+			"standardError": 0.015811388300841896
+		},
+		{
+			"successes": 1,
+			"trials": 400,
+			"p0": 0.05,
+			"alternative": "two-sided",
+			"statistic": -4.358898943540674,
+			"pValue": 1.3071845366762998e-5,
+			"exactPValue": 5.4688817185351514e-8,
+			"standardError": 0.010897247358851683
+		},
+		{
+			"successes": 1,
+			"trials": 400,
+			"p0": 0.05,
+			"alternative": "greater",
+			"statistic": -4.358898943540674,
+			"pValue": 0.9999934640773166,
+			"exactPValue": 0.9999999987713106,
+			"standardError": 0.010897247358851683
+		},
+		{
+			"successes": 1,
+			"trials": 400,
+			"p0": 0.05,
+			"alternative": "less",
+			"statistic": -4.358898943540674,
+			"pValue": 6.535922683381499e-6,
+			"exactPValue": 2.7095834909084374e-8,
+			"standardError": 0.010897247358851683
+		},
+		{
+			"successes": 130,
+			"trials": 400,
+			"p0": 0.25,
+			"alternative": "two-sided",
+			"statistic": 3.4641016151377544,
+			"pValue": 0.0005320055051392497,
+			"exactPValue": 0.0007858054644154969,
+			"standardError": 0.021650635094610966
+		},
+		{
+			"successes": 130,
+			"trials": 400,
+			"p0": 0.25,
+			"alternative": "greater",
+			"statistic": 3.4641016151377544,
+			"pValue": 0.00026600275256962483,
+			"exactPValue": 0.0004524305519860184,
+			"standardError": 0.021650635094610966
+		},
+		{
+			"successes": 130,
+			"trials": 400,
+			"p0": 0.25,
+			"alternative": "less",
+			"statistic": 3.4641016151377544,
+			"pValue": 0.9997339972474304,
+			"exactPValue": 0.9996957704698036,
+			"standardError": 0.021650635094610966
+		}
+	],
+	"twoProportions": [
+		{
+			"first": [58, 100],
+			"second": [45, 110],
+			"alternative": "two-sided",
+			"statistic": 2.474347274952816,
+			"pValue": 0.013347987755635619,
+			"pooled": 0.49047619047619045
+		},
+		{
+			"first": [58, 100],
+			"second": [45, 110],
+			"alternative": "greater",
+			"statistic": 2.474347274952816,
+			"pValue": 0.006673993877817809,
+			"pooled": 0.49047619047619045
+		},
+		{
+			"first": [58, 100],
+			"second": [45, 110],
+			"alternative": "less",
+			"statistic": 2.474347274952816,
+			"pValue": 0.9933260061221821,
+			"pooled": 0.49047619047619045
+		},
+		{
+			"first": [12, 80],
+			"second": [25, 90],
+			"alternative": "two-sided",
+			"statistic": -2.01520558125908,
+			"pValue": 0.043883112979524685,
+			"pooled": 0.21764705882352942
+		},
+		{
+			"first": [12, 80],
+			"second": [25, 90],
+			"alternative": "greater",
+			"statistic": -2.01520558125908,
+			"pValue": 0.9780584435102376,
+			"pooled": 0.21764705882352942
+		},
+		{
+			"first": [12, 80],
+			"second": [25, 90],
+			"alternative": "less",
+			"statistic": -2.01520558125908,
+			"pValue": 0.021941556489762343,
+			"pooled": 0.21764705882352942
+		},
+		{
+			"first": [300, 1000],
+			"second": [280, 1000],
+			"alternative": "two-sided",
+			"statistic": 0.9855685228632576,
+			"pValue": 0.32434489071165457,
+			"pooled": 0.29
+		},
+		{
+			"first": [300, 1000],
+			"second": [280, 1000],
+			"alternative": "greater",
+			"statistic": 0.9855685228632576,
+			"pValue": 0.16217244535582728,
+			"pooled": 0.29
+		},
+		{
+			"first": [300, 1000],
+			"second": [280, 1000],
+			"alternative": "less",
+			"statistic": 0.9855685228632576,
+			"pValue": 0.8378275546441727,
+			"pooled": 0.29
+		}
+	],
+	"meanZ": [
+		{
+			"count": 30,
+			"mean": 12.43,
+			"sigma": 1.2,
+			"mu0": 12,
+			"alternative": "two-sided",
+			"statistic": 1.9626724977268453,
+			"pValue": 0.04968424076147899
+		},
+		{
+			"count": 30,
+			"mean": 12.43,
+			"sigma": 1.2,
+			"mu0": 12,
+			"alternative": "greater",
+			"statistic": 1.9626724977268453,
+			"pValue": 0.024842120380739494
+		},
+		{
+			"count": 30,
+			"mean": 12.43,
+			"sigma": 1.2,
+			"mu0": 12,
+			"alternative": "less",
+			"statistic": 1.9626724977268453,
+			"pValue": 0.9751578796192605
+		},
+		{
+			"count": 100,
+			"mean": 49.1,
+			"sigma": 3,
+			"mu0": 50,
+			"alternative": "two-sided",
+			"statistic": -3.0,
+			"pValue": 0.002699796063260189
+		},
+		{
+			"count": 100,
+			"mean": 49.1,
+			"sigma": 3,
+			"mu0": 50,
+			"alternative": "greater",
+			"statistic": -3.0,
+			"pValue": 0.9986501019683699
+		},
+		{
+			"count": 100,
+			"mean": 49.1,
+			"sigma": 3,
+			"mu0": 50,
+			"alternative": "less",
+			"statistic": -3.0,
+			"pValue": 0.0013498980316300946
+		},
+		{
+			"count": 25,
+			"mean": 7.2,
+			"sigma": 0.5,
+			"mu0": 7,
+			"alternative": "two-sided",
+			"statistic": 2.0,
+			"pValue": 0.04550026389635842
+		},
+		{
+			"count": 25,
+			"mean": 7.2,
+			"sigma": 0.5,
+			"mu0": 7,
+			"alternative": "greater",
+			"statistic": 2.0,
+			"pValue": 0.02275013194817921
+		},
+		{
+			"count": 25,
+			"mean": 7.2,
+			"sigma": 0.5,
+			"mu0": 7,
+			"alternative": "less",
+			"statistic": 2.0,
+			"pValue": 0.9772498680518208
+		}
+	],
+	"student": [
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12,
+			"alternative": "two-sided",
+			"statistic": 4.785336434062752,
+			"df": 29,
+			"pValue": 4.605498412944086e-5,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12,
+			"alternative": "greater",
+			"statistic": 4.785336434062752,
+			"df": 29,
+			"pValue": 2.302749206472043e-5,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12,
+			"alternative": "less",
+			"statistic": 4.785336434062752,
+			"df": 29,
+			"pValue": 0.9999769725079353,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12.6,
+			"alternative": "two-sided",
+			"statistic": -0.598167054257844,
+			"df": 29,
+			"pValue": 0.5543718078372125,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12.6,
+			"alternative": "greater",
+			"statistic": -0.598167054257844,
+			"df": 29,
+			"pValue": 0.7228140960813938,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [
+				12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+				11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+			],
+			"mu0": 12.6,
+			"alternative": "less",
+			"statistic": -0.598167054257844,
+			"df": 29,
+			"pValue": 0.27718590391860626,
+			"standardError": 0.11145158562666266
+		},
+		{
+			"values": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"mu0": 5,
+			"alternative": "two-sided",
+			"statistic": 2.441106164236403,
+			"df": 7,
+			"pValue": 0.04468638464310281,
+			"standardError": 0.17922202909878496
+		},
+		{
+			"values": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"mu0": 5,
+			"alternative": "greater",
+			"statistic": 2.441106164236403,
+			"df": 7,
+			"pValue": 0.022343192321551405,
+			"standardError": 0.17922202909878496
+		},
+		{
+			"values": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"mu0": 5,
+			"alternative": "less",
+			"statistic": 2.441106164236403,
+			"df": 7,
+			"pValue": 0.9776568076784486,
+			"standardError": 0.17922202909878496
+		},
+		{
+			"values": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"mu0": 7,
+			"alternative": "two-sided",
+			"statistic": -3.8971470464996325,
+			"df": 10,
+			"pValue": 0.0029747739669550356,
+			"standardError": 0.14229523493180482
+		},
+		{
+			"values": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"mu0": 7,
+			"alternative": "greater",
+			"statistic": -3.8971470464996325,
+			"df": 10,
+			"pValue": 0.9985126130165225,
+			"standardError": 0.14229523493180482
+		},
+		{
+			"values": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"mu0": 7,
+			"alternative": "less",
+			"statistic": -3.8971470464996325,
+			"df": 10,
+			"pValue": 0.0014873869834775178,
+			"standardError": 0.14229523493180482
+		},
+		{
+			"values": [
+				100.2, 100.1, 100.3, 100.25, 100.15, 100.2, 100.22, 100.18, 100.21, 100.19, 100.23, 100.17,
+				100.2, 100.24, 100.16, 100.2, 100.21, 100.19, 100.22, 100.18
+			],
+			"mu0": 100,
+			"alternative": "two-sided",
+			"statistic": 21.79449471770364,
+			"df": 19,
+			"pValue": 6.64198096921507e-15,
+			"standardError": 0.009176629354822356
+		},
+		{
+			"values": [
+				100.2, 100.1, 100.3, 100.25, 100.15, 100.2, 100.22, 100.18, 100.21, 100.19, 100.23, 100.17,
+				100.2, 100.24, 100.16, 100.2, 100.21, 100.19, 100.22, 100.18
+			],
+			"mu0": 100,
+			"alternative": "greater",
+			"statistic": 21.79449471770364,
+			"df": 19,
+			"pValue": 3.320990484607535e-15,
+			"standardError": 0.009176629354822356
+		},
+		{
+			"values": [
+				100.2, 100.1, 100.3, 100.25, 100.15, 100.2, 100.22, 100.18, 100.21, 100.19, 100.23, 100.17,
+				100.2, 100.24, 100.16, 100.2, 100.21, 100.19, 100.22, 100.18
+			],
+			"mu0": 100,
+			"alternative": "less",
+			"statistic": 21.79449471770364,
+			"df": 19,
+			"pValue": 0.9999999999999967,
+			"standardError": 0.009176629354822356
+		}
+	],
+	"paired": [
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"alternative": "two-sided",
+			"statistic": 4.196271637081412,
+			"df": 9,
+			"pValue": 0.002319463878930112
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"alternative": "greater",
+			"statistic": 4.196271637081412,
+			"df": 9,
+			"pValue": 0.001159731939465056
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"alternative": "less",
+			"statistic": 4.196271637081412,
+			"df": 9,
+			"pValue": 0.9988402680605349
+		}
+	],
+	"twoSample": [
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": false,
+			"alternative": "two-sided",
+			"statistic": -4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.000548234636575952,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": false,
+			"alternative": "greater",
+			"statistic": -4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.999725882681712,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": false,
+			"alternative": "less",
+			"statistic": -4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.000274117318287976,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": true,
+			"alternative": "two-sided",
+			"statistic": -4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.0003458132863484109,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": true,
+			"alternative": "greater",
+			"statistic": -4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.9998270933568258,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"second": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"equalVariances": true,
+			"alternative": "less",
+			"statistic": -4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.00017290664317420545,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": false,
+			"alternative": "two-sided",
+			"statistic": 4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.000548234636575952,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": false,
+			"alternative": "greater",
+			"statistic": 4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.000274117318287976,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": false,
+			"alternative": "less",
+			"statistic": 4.404595253895507,
+			"df": 14.557513119566392,
+			"pValue": 0.999725882681712,
+			"standardError": 0.22884158188271478
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": true,
+			"alternative": "two-sided",
+			"statistic": 4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.0003458132863484109,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": true,
+			"alternative": "greater",
+			"statistic": 4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.00017290664317420545,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+			"second": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+			"equalVariances": true,
+			"alternative": "less",
+			"statistic": 4.457504937142624,
+			"df": 17.0,
+			"pValue": 0.9998270933568258,
+			"standardError": 0.22612527852872563
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": false,
+			"alternative": "two-sided",
+			"statistic": 0.881759876575572,
+			"df": 16.78736554511614,
+			"pValue": 0.3903575709916149,
+			"standardError": 3.402286812653448
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": false,
+			"alternative": "greater",
+			"statistic": 0.881759876575572,
+			"df": 16.78736554511614,
+			"pValue": 0.19517878549580744,
+			"standardError": 3.402286812653448
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": false,
+			"alternative": "less",
+			"statistic": 0.881759876575572,
+			"df": 16.78736554511614,
+			"pValue": 0.8048212145041925,
+			"standardError": 3.402286812653448
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": true,
+			"alternative": "two-sided",
+			"statistic": 0.881759876575572,
+			"df": 18.0,
+			"pValue": 0.38952985693373765,
+			"standardError": 3.402286812653448
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": true,
+			"alternative": "greater",
+			"statistic": 0.881759876575572,
+			"df": 18.0,
+			"pValue": 0.19476492846686883,
+			"standardError": 3.402286812653448
+		},
+		{
+			"first": [72, 80, 65, 91, 77, 84, 69, 75, 88, 70],
+			"second": [70, 76, 66, 85, 74, 79, 69, 71, 83, 68],
+			"equalVariances": true,
+			"alternative": "less",
+			"statistic": 0.881759876575572,
+			"df": 18.0,
+			"pValue": 0.8052350715331312,
+			"standardError": 3.402286812653448
+		}
+	],
+	"goodnessOfFit": [
+		{
+			"observed": [18, 22, 16, 25, 19, 20],
+			"probabilities": [
+				0.16666666666666666, 0.16666666666666666, 0.16666666666666666, 0.16666666666666666,
+				0.16666666666666666, 0.16666666666666666
+			],
+			"statistic": 2.5,
+			"df": 5,
+			"pValue": 0.7764950711233227,
+			"expected": [20.0, 20.0, 20.0, 20.0, 20.0, 20.0]
+		},
+		{
+			"observed": [30, 52, 18],
+			"probabilities": [0.25, 0.5, 0.25],
+			"statistic": 3.04,
+			"df": 2,
+			"pValue": 0.21871188695221477,
+			"expected": [25.0, 50.0, 25.0]
+		},
+		{
+			"observed": [3, 8, 9],
+			"probabilities": [0.2, 0.4, 0.4],
+			"statistic": 0.375,
+			"df": 2,
+			"pValue": 0.8290291181804004,
+			"expected": [4.0, 8.0, 8.0]
+		},
+		{
+			"observed": [80, 10, 10],
+			"probabilities": [0.25, 0.5, 0.25],
+			"statistic": 162.0,
+			"df": 2,
+			"pValue": 6.639677199580735e-36,
+			"expected": [25.0, 50.0, 25.0]
+		}
+	],
+	"independence": [
+		{
+			"table": [
+				[20, 30],
+				[25, 25]
+			],
+			"statistic": 1.0101010101010102,
+			"df": 1,
+			"pValue": 0.3148786413364199,
+			"expected": [
+				[22.5, 27.5],
+				[22.5, 27.5]
+			]
+		},
+		{
+			"table": [
+				[12, 5, 9],
+				[7, 14, 3],
+				[10, 8, 12]
+			],
+			"statistic": 11.10823754789272,
+			"df": 4,
+			"pValue": 0.025374130671098293,
+			"expected": [
+				[9.425, 8.775, 7.8],
+				[8.7, 8.1, 7.2],
+				[10.875, 10.125, 9.0]
+			]
+		},
+		{
+			"table": [
+				[90, 10],
+				[40, 60]
+			],
+			"statistic": 54.94505494505494,
+			"df": 1,
+			"pValue": 1.2394684429928477e-13,
+			"expected": [
+				[65.0, 35.0],
+				[65.0, 35.0]
+			]
+		}
+	],
+	"critical": [
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "two-sided",
+			"alpha": 0.1,
+			"value": 1.6448536269514726
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 1.2815515655446004
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "less",
+			"alpha": 0.1,
+			"value": -1.2815515655446004
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "two-sided",
+			"alpha": 0.05,
+			"value": 1.9599639845400543
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 1.6448536269514726
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "less",
+			"alpha": 0.05,
+			"value": -1.6448536269514726
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "two-sided",
+			"alpha": 0.01,
+			"value": 2.575829303548901
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 2.326347874040841
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "less",
+			"alpha": 0.01,
+			"value": -2.326347874040841
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "two-sided",
+			"alpha": 0.001,
+			"value": 3.290526731491895
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 3.0902323061678136
+		},
+		{
+			"law": "normal",
+			"df": null,
+			"alternative": "less",
+			"alpha": 0.001,
+			"value": -3.0902323061678136
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "two-sided",
+			"alpha": 0.1,
+			"value": 1.6991270265334977
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 1.311433647301551
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "less",
+			"alpha": 0.1,
+			"value": -1.311433647301551
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "two-sided",
+			"alpha": 0.05,
+			"value": 2.0452296421327043
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 1.6991270265334977
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "less",
+			"alpha": 0.05,
+			"value": -1.6991270265334977
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "two-sided",
+			"alpha": 0.01,
+			"value": 2.7563859036706053
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 2.462021360150412
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "less",
+			"alpha": 0.01,
+			"value": -2.462021360150412
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "two-sided",
+			"alpha": 0.001,
+			"value": 3.659405019466333
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 3.396240288356803
+		},
+		{
+			"law": "student",
+			"df": 29,
+			"alternative": "less",
+			"alpha": 0.001,
+			"value": -3.396240288356803
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "two-sided",
+			"alpha": 0.1,
+			"value": 2.065575888878525
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 1.5008853175085575
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "less",
+			"alpha": 0.1,
+			"value": -1.5008853175085575
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "two-sided",
+			"alpha": 0.05,
+			"value": 2.658912347204404
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 2.065575888878525
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "less",
+			"alpha": 0.05,
+			"value": -2.065575888878525
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "two-sided",
+			"alpha": 0.01,
+			"value": 4.2728239930112935
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 3.5270508906260924
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "less",
+			"alpha": 0.01,
+			"value": -3.5270508906260924
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "two-sided",
+			"alpha": 0.001,
+			"value": 7.580740499372559
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 6.421242884295792
+		},
+		{
+			"law": "student",
+			"df": 4.5,
+			"alternative": "less",
+			"alpha": 0.001,
+			"value": -6.421242884295792
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "two-sided",
+			"alpha": 0.1,
+			"value": 6.313751514675043
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 3.0776835371752536
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "less",
+			"alpha": 0.1,
+			"value": -3.0776835371752536
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "two-sided",
+			"alpha": 0.05,
+			"value": 12.706204736174705
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 6.313751514675043
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "less",
+			"alpha": 0.05,
+			"value": -6.313751514675043
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "two-sided",
+			"alpha": 0.01,
+			"value": 63.65674116287158
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 31.82051595377396
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "less",
+			"alpha": 0.01,
+			"value": -31.82051595377396
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "two-sided",
+			"alpha": 0.001,
+			"value": 636.6192487687197
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 318.30883898555044
+		},
+		{
+			"law": "student",
+			"df": 1,
+			"alternative": "less",
+			"alpha": 0.001,
+			"value": -318.30883898555044
+		},
+		{
+			"law": "chi-squared",
+			"df": 4,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 7.779440339734858
+		},
+		{
+			"law": "chi-squared",
+			"df": 4,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 9.487729036781158
+		},
+		{
+			"law": "chi-squared",
+			"df": 4,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 13.276704135987625
+		},
+		{
+			"law": "chi-squared",
+			"df": 4,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 18.466826952903173
+		},
+		{
+			"law": "chi-squared",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.1,
+			"value": 2.7055434540954146
+		},
+		{
+			"law": "chi-squared",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.05,
+			"value": 3.841458820694126
+		},
+		{
+			"law": "chi-squared",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.01,
+			"value": 6.634896601021215
+		},
+		{
+			"law": "chi-squared",
+			"df": 1,
+			"alternative": "greater",
+			"alpha": 0.001,
+			"value": 10.827566170662733
+		}
+	],
+	"intervals": {
+		"proportion": [
+			{
+				"successes": 58,
+				"trials": 100,
+				"level": 0.95,
+				"low": 0.48326431016832055,
+				"high": 0.6767356898316794,
+				"critical": 1.9599639845400543,
+				"standardError": 0.04935585071701226
+			},
+			{
+				"successes": 58,
+				"trials": 100,
+				"level": 0.99,
+				"low": 0.4528677534215348,
+				"high": 0.7071322465784652,
+				"critical": 2.575829303548901,
+				"standardError": 0.04935585071701226
+			},
+			{
+				"successes": 3,
+				"trials": 40,
+				"level": 0.95,
+				"low": 0.0,
+				"high": 0.15662432322623798,
+				"critical": 1.9599639845400543,
+				"standardError": 0.0416458281223942
+			},
+			{
+				"successes": 1,
+				"trials": 10,
+				"level": 0.95,
+				"low": 0.0,
+				"high": 0.28593850969136847,
+				"critical": 1.9599639845400543,
+				"standardError": 0.09486832980505137
+			},
+			{
+				"successes": 397,
+				"trials": 400,
+				"level": 0.9,
+				"low": 0.9854043342302461,
+				"high": 0.9995956657697539,
+				"critical": 1.6448536269514726,
+				"standardError": 0.004313858481684349
+			}
+		],
+		"mean": [
+			{
+				"values": [
+					12.1, 11.4, 13.2, 12.8, 12.5, 11.9, 13.4, 12.2, 12.7, 13.1, 11.8, 12.4, 12.9, 13.6, 12.0,
+					11.7, 12.6, 13.0, 12.3, 12.8, 11.5, 13.3, 12.9, 12.1, 12.6, 13.5, 11.6, 12.4, 12.7, 13.0
+				],
+				"level": 0.95,
+				"low": 12.30538924674699,
+				"high": 12.761277419919676,
+				"critical": 2.0452296421327043
+			},
+			{
+				"values": [5.1, 4.8, 6.2, 5.5, 4.9, 5.7, 6.0, 5.3],
+				"level": 0.99,
+				"low": 4.810315502651537,
+				"high": 6.064684497348463,
+				"critical": 3.499483297350494
+			},
+			{
+				"values": [5.9, 6.4, 6.1, 7.0, 6.6, 5.8, 6.9, 6.3, 6.7, 7.2, 6.0],
+				"level": 0.9,
+				"low": 6.187549964179295,
+				"high": 6.703359126729795,
+				"critical": 1.8124611228116765
+			}
+		]
+	}
+}

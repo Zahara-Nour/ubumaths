@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3748 (L1h mergée) : phase 0 du lot 2 validée._
+_Mis à jour le 2026-12-07, L2a en cours (phase 0 du lot 2 validée)._
 
-- **État** : lot 1 (lois) complet : L1a à L1h mergées, la dernière en #3748. Phase 0 du lot 2 écrite : [lois-post-bac-phase0-lot2.md](lois-post-bac-phase0-lot2.md) (`.test`, `.confiance`, dessin d'un test, khi-deux, mosaïque, cent intervalles, s ; découpage L2a à L2h).
-- **Prochaine action** : créer le worktree `ubumaths-wt-lois-post-bac-l2a` et faire L2a (calcul, tests seuls, références SciPy).
-- **En attente de David** : rien (phase 0 du lot 2 validée : Q-L2-1 à Q-L2-8 en (a)).
+- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (calcul des tests et des intervalles, tests seuls) écrite, en revue.
+- **Prochaine action** : finir L2a (revue, PR, merge), puis L2b (`.test`, proportions et moyenne z, s dans `.stats`).
+- **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
-- **Worktree / branche** : aucun (à créer pour le lot 2).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2a` · `feat/lois-post-bac-l2a`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -411,6 +411,12 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
   - F6 : `<p class="suivi" aria-live>` toujours monté pour une loi (classe `vide` sans marge).
   - Curseur d'office : `#showCitedSliders` dans l'étape de la ligne (Annuler le retire) ;
     `test:verifs` mis à jour (plus de clic au menu), capture `curseur-d-office.png` vue.
+
+## PR L2a — calcul des tests et des intervalles (2026-12-07)
+
+- Modules : `sample.ts` (n, x̄, s en deux passes corrigées, différences appariées), `hypothesis-tests.ts` (huit tests, `pValueOf`, `criticalValue`, p-valeur exacte binomiale), `confidence.ts` (intervalles). Rien n'est encore branché à l'Atelier.
+- Références : `scripts/lois/valeurs-tests.py` → `tests/fixtures/lois/tests-reference.json` (mpmath à 50 chiffres, SciPy en contre-vérification : écart ⩽ 1,6 × 10⁻¹² sur nos cas). Piège : la référence doit partir des **flottants** que reçoit le code (`mp.mpf(x)`), pas de leur écriture décimale (`mp.mpf(str(x))`) : sinon s de 10⁹ + 0,1… diffère de 2,5 × 10⁻⁸.
+- Convention : paramètre impossible → `RangeError` (l'appelant l'aura refusé à l'élève, L2b) ; données qui rendent la statistique indéfinie → `Outcome` en échec, message en français.
 
 ## Références
 

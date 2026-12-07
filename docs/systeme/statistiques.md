@@ -31,7 +31,7 @@ Termes ([CONTEXT.md](../../CONTEXT.md)) : **Série statistique** — toujours av
 
 ## Carte du code
 
-25 modules, 13 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
+36 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
 le module voulu.
 
 | Fichier                                   | Rôle                                                                                                           |
@@ -63,6 +63,9 @@ le module voulu.
 | `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher    |
 | `src/lib/statistics/approximation.ts`     | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité            |
 | `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »           |
+| `src/lib/statistics/sample.ts`            | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées               |
+| `src/lib/statistics/hypothesis-tests.ts`  | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique            |
+| `src/lib/statistics/confidence.ts`        | Intervalles de confiance d'une proportion (f ± z√(f(1 − f)/n)) et d'une moyenne (t ou z)                       |
 | `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                        |
 | `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                   |
 | `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants) |
@@ -305,6 +308,25 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     donnée par un tableau n'a pas encore d'approximation (refus). Dessin coupé à μ ± 4σ ou
     absent (plus de 60 valeurs) : une mention dessous le dit, avec la probabilité des valeurs
     non représentées (L1d-bis ; détail dans [ubumark.md](ubumark.md)).
+17. **Tests d'hypothèse et intervalles de confiance** (PR L2a, 2026-12-07, phase 0 du lot 2,
+    `docs/wip/lois-post-bac-phase0-lot2.md`) : `hypothesis-tests.ts` calcule la statistique, sa loi
+    sous H₀ (`NullLaw` : N(0 ; 1), T(ν), χ²(ν)), la p-valeur (`pValueOf`, par les queues précises du
+    lot 1 : bilatérale = 2 × P(S > |s|), jamais 1 − l'autre queue) et la valeur critique d'un seuil
+    (`criticalValue`) ; **il ne conclut jamais** (D2 : la phrase « on rejette H₀ » est à l'appelant).
+    H₁ = `Alternative` (`two-sided`, `greater`, `less`) ; le khi-deux est à droite seulement.
+    Deux proportions : proportion commune ; deux moyennes : **Welch par défaut** (ν de
+    Welch-Satterthwaite, non entier), variance commune sur demande (Q-L2-2) ; apparié : Student sur
+    les différences. Une proportion : test z **et** p-valeur exacte binomiale à côté (Q-L2-3 ;
+    bilatérale = somme des P(X = j) ⩽ P(X = k) à 10⁻⁷ près en relatif, queue du côté de k plus
+    queue opposée trouvée par dichotomie), conditions rappelées (n ⩾ 30, n p₀ ⩾ 5, n(1 − p₀) ⩾ 5)
+    sans refuser. Khi-deux : tableau observé / attendu / contributions, cases attendues < 5
+    signalées (`smallExpected`), jamais regroupées en silence (Q-L2-4). Intervalles
+    (`confidence.ts`) : proportion f ± z √(f(1 − f)/n), bornes ramenées dans [0 ; 1] (`clamped`,
+    Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **s** (`sample.ts`) en deux passes
+    corrigées (juste pour 10⁹ + 0,1 ; 10⁹ + 0,2…). Paramètre impossible (p₀ hors de ]0 ; 1[,
+    58 sur 40, seuil, niveau) : `RangeError` ; données qui rendent la statistique indéfinie
+    (s = 0, aucune réussite des deux côtés, ligne vide d'un tableau croisé) : `Outcome` en échec,
+    message en français.
 
 ## Qui l'utilise
 
@@ -391,7 +413,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 
 ## Tests
 
-`pnpm test:server src/lib/statistics/__tests__/` (14 fichiers) :
+`pnpm test:server src/lib/statistics/__tests__/` (20 fichiers) :
 
 | Fichier                                         | Couvre                                                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -407,10 +429,14 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 | `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
 | `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
 | `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`     |
+| `tests-reference.test.ts`                       | tests et intervalles face aux valeurs de référence (mpmath, SciPy), écart relatif 1e-10                             |
+| `tests-bords.test.ts`                           | refus, données dégénérées, conditions, cases attendues < 5, bornes ramenées dans [0 ; 1]                            |
 
 Valeurs de référence : `tests/fixtures/lois/scipy-reference.json`, produit par
 `scripts/lois/valeurs-de-reference.py` (mpmath à 50 chiffres et SciPy, dans un venv **hors du
-projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script.
+projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; pour les tests et les
+intervalles : `tests/fixtures/lois/tests-reference.json`, produit par `scripts/lois/valeurs-tests.py`
+(même venv ; il part des flottants que reçoit le code, pas de leur écriture décimale).
 
 ⚠️ **Binomiale, géométrique, uniforme, densités et seuils** n'ont pas de test dans le module :
 ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
