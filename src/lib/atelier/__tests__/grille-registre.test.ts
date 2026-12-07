@@ -318,3 +318,55 @@ describe('Revue de C10c : unités et angles', () => {
 		);
 	});
 });
+
+// =============================================================================
+// Lot `atelier-grille` (2026-12-07) : V226 et V227
+// =============================================================================
+
+/** La valeur montrée de la case D2, qui cite D1. */
+function citedShown(d1: string, d2: string): string {
+	const v = withCells({ D1: d1, D2: d2 }).cellValue(3, 2);
+	return v.kind === 'number' ? v.shown : `(${v.kind})`;
+}
+
+describe('V226 (Q-AG-1 (a)) : une valeur trop petite pour 4 décimales, écrite comme dans Calcul', () => {
+	it('=ln(1+10^(-12)) : ≈ 1,0000 × 10^-12, pas ≈ 0', () => {
+		expect(numberCell('=ln(1+10^(-12))').shown).toBe('≈ 1,0000 × 10^-12');
+	});
+
+	it('=e^(-20) : notation scientifique sous 10⁻⁶', () => {
+		expect(numberCell('=e^(-20)').shown).toBe('≈ 2,0612 × 10^-9');
+	});
+
+	it('=e^(-10) : 4 chiffres significatifs entre 10⁻⁶ et 10⁻⁴', () => {
+		expect(numberCell('=e^(-10)').shown).toBe('≈ 0,00004540');
+	});
+
+	it('une case calculée par la grille seule (D1 approchée) : D2 = D1/10^6', () => {
+		expect(citedShown('=(1+1/10000)^10000', '=D1/10^6')).toBe('≈ 0,000002718');
+		expect(citedShown('=(1+1/10000)^10000', '=D1/10^7')).toBe('≈ 2,7181 × 10^-7');
+	});
+
+	it('au-dessus de 10⁻⁴, rien ne change : ≈ 1,4142 et ≈ 0,0014', () => {
+		expect(numberCell('=sqrt(2)').shown).toBe('≈ 1,4142');
+		expect(citedShown('=sqrt(2)', '=D1/1000')).toBe('≈ 0,0014');
+	});
+
+	it('un décimal exact reste écrit tel quel : =0,00003', () => {
+		expect(numberCell('=0,00003').shown).toBe('0,00003');
+	});
+});
+
+describe('V227 (Q-AG-2) : trop grand pour la grille, avec la valeur du registre', () => {
+	it('=-(π^5000) : la valeur approchée du registre dans le message', () => {
+		expect(message('=-(π^5000)')).toBe(
+			'Le résultat est trop grand pour être calculé par la grille (≈ -5,6152 × 10^2485).'
+		);
+	});
+
+	it('=π^5000 : de même', () => {
+		expect(message('=π^5000')).toBe(
+			'Le résultat est trop grand pour être calculé par la grille (≈ 5,6152 × 10^2485).'
+		);
+	});
+});
