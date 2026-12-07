@@ -378,7 +378,7 @@ Relevé dans le code :
 - **Lecteur d'écran** : la phrase « Avec m = 11 : … » s'annonce au relâchement, pas à chaque cran.
 - **Erreur** : aucune de plus que les refus de la ligne tapée.
 
-**Questions à David (L1h)**
+**Questions à David (L1h) — tranchées le 2026-12-07 : « je suis tes recos », (a) à Q-H-1, Q-H-2 et Q-H-3 ; le reste du § 6h tel qu'écrit**
 
 - **Q-H-1** : quand on bouge le curseur de `m`, qu'est-ce qui change ?
   (a) **le dessin sous la ligne de la loi seul** : la courbe glisse, l'aire et sa probabilité
