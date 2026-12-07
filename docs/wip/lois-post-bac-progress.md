@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3753 (L2b mergée)._
+_Mis à jour le 2026-12-07, après #3755 (décision par la p-valeur exacte mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées.
+- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées ; #3755 : proportion aux conditions non remplies → l'exacte décide seule (David, reco (b)).
 - **Prochaine action** : L2c — Student dans `.test` : un échantillon (liste ou résumé `moyenne ; s ; n`), deux (Welch par défaut, `variances égales`), apparié (`; apparié`, différences écrites) ; remplacer les refus « pas encore » (`STUDENT_LATER`, `TWO_MEANS_LATER`) ; loi T(ν) dans la ligne « sous H₀ » (aujourd'hui écrite N(0 ; 1) en dur dans `answerText`). Worktree `ubumaths-wt-lois-post-bac-l2c` à créer.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome` ; le Write peut écrire `\u202f` en caractère littéral (oxlint `no-irregular-whitespace` au pre-push) ; `\s` le couvre déjà.
-- **Worktree / branche** : aucun (L2b retiré après merge).
+- **Worktree / branche** : aucun (retirés après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -452,4 +452,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-07 : phase 0 du lot 2 validée par David (« je valide ») : Q-L2-1 à Q-L2-8 en (a) ; lot 2 découpé en 8 PR (L2a à L2h).
 - 2026-12-07 : L2a mergée (#3752) ; p-valeur exacte bilatérale gardée telle quelle (David, « je te suis »).
 - 2026-12-07 : L2b mergée (#3753) : `.test` (proportions, moyenne z), s dans `.stats`.
-- 2026-12-07 : **tranché (David, « je te suis », reco (b))** : proportion aux conditions non remplies → la p-valeur EXACTE lit et décide seule ; celle de z reste écrite, « (approximation peu fiable ici) », sans région de rejet en z. PR `feat/lois-post-bac-exacte`.
+- 2026-12-07 : **tranché (David, « je te suis », reco (b))** : proportion aux conditions non remplies → la p-valeur EXACTE lit et décide seule ; celle de z reste écrite, « (approximation peu fiable ici) », sans région de rejet en z. #3755 mergée.
