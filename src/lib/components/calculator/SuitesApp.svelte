@@ -59,7 +59,7 @@
 	import { CALCULATOR_SHORTCUTS, type KeyAction } from '#lib/calculator/keyboard.ts';
 	import { acceptedCommands, type AppId, type Preset } from '#lib/calculator/presets.ts';
 	import type { CopyChoice } from '#lib/calculator/question.ts';
-	import type { TableOutcome } from '#lib/calculator/tableau.ts';
+	import type { TableOutcome, TableRow } from '#lib/calculator/tableau.ts';
 	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 	import type { AngleUnit } from '#lib/mathAST/cli/core/angle-unit.ts';
 
@@ -127,6 +127,8 @@
 	let sumBounds = $state<RankBounds>({ from: '', to: '' });
 	/** Le terme touché, à copier : sa suite et son rang */
 	let picked = $state<{ name: string; n: string } | null>(null);
+	/** Le point du nuage sous la souris ou le doigt (V242) : sa bulle suit le dessin */
+	let hovered = $state<{ name: string; n: number; value: number } | null>(null);
 	/** Le dernier tableau sans refus : il reste affiché sous un refus */
 	let lastTable: Extract<TableOutcome, { kind: 'table' }> | null = null;
 
@@ -184,21 +186,21 @@
 		const rows = table.rows.length;
 		return `Termes de ${table.columns.join(', ')} : ${rows} ligne${rows > 1 ? 's' : ''}.`;
 	});
-	const pickedTerm = $derived.by(() => {
-		if (picked === null || table.kind !== 'table') return null;
-		const { name, n } = picked;
-		const column = table.columns.indexOf(name);
-		const row = table.rows.find((candidate) => candidate.x === n);
-		const image = column === -1 ? undefined : row?.images[column];
-		if (row === undefined || image === undefined || image.kind !== 'value') return null;
-		const head = `${name}\\left(${row.x}\\right)`;
-		const approx =
-			image.approx === undefined
-				? ''
-				: ` ${image.relation === '=' ? '=' : '\\approx'} ${image.approx}`;
-		// Un terme sans écriture exacte s'écrit déjà `\approx 1,4142`
-		const sign = image.exact.startsWith('\\approx') ? '' : '= ';
-		return { latex: `${head} ${sign}${image.exact}${approx}`, image };
+	const pickedTerm = $derived(
+		picked === null ? null : termOf(picked.name, (row) => row.x === picked?.n)
+	);
+	/** La bulle du point survolé (V242) : « n = 3 ; u(3) = 7 » */
+	const hoveredTerm = $derived.by(() => {
+		if (hovered === null) return null;
+		const { name, n, value } = hovered;
+		const term = termOf(name, (row) => Number(row.x) === n);
+		if (term === null) return null;
+		return {
+			latex: `n = ${term.x}\\ ;\\ ${term.latex}`,
+			spoken: `n = ${term.x} ; ${name}(${term.x}) = ${speakLatexInFrench(term.image.exact)}`,
+			n,
+			value
+		};
 	});
 	/** Ce que la saisie remplit : le tableau, le seuil, la somme ou la suite. */
 	const inputTitle = $derived.by(() => {
@@ -217,6 +219,23 @@
 	});
 
 	// Fonctions
+	/** Le terme de `name` à la ligne choisie : `u\left(3\right) = 7`, son image et son rang écrit. */
+	function termOf(name: string, isRow: (row: TableRow) => boolean) {
+		if (table.kind !== 'table') return null;
+		const column = table.columns.indexOf(name);
+		const row = table.rows.find(isRow);
+		const image = column === -1 ? undefined : row?.images[column];
+		if (row === undefined || image === undefined || image.kind !== 'value') return null;
+		const head = `${name}\\left(${row.x}\\right)`;
+		const approx =
+			image.approx === undefined
+				? ''
+				: ` ${image.relation === '=' ? '=' : '\\approx'} ${image.approx}`;
+		// Un terme sans écriture exacte s'écrit déjà `\approx 1,4142`
+		const sign = image.exact.startsWith('\\approx') ? '' : '= ';
+		return { latex: `${head} ${sign}${image.exact}${approx}`, image, x: row.x };
+	}
+
 	function colorOf(name: string): string {
 		const index = sequences.findIndex((entry) => entry.name === name);
 		return index === -1
@@ -272,6 +291,7 @@
 	function showView(next: 'tableau' | 'nuage') {
 		view = next;
 		picked = null;
+		hovered = null;
 		if (input?.kind === 'bound' || input?.kind === 'threshold' || input?.kind === 'sum-bound') {
 			cancelInput();
 		}
@@ -432,8 +452,42 @@
 				class="calculatrice-terme"
 				aria-hidden="true"
 			/>
+			<!-- La cible du survol, plus large que le point (V242) -->
+			<circle
+				cx={at.x}
+				cy={at.y}
+				r="10"
+				fill="transparent"
+				class="calculatrice-terme-cible"
+				aria-hidden="true"
+				onpointerenter={() => (hovered = { name: cloud.name, n: point.n, value: point.value })}
+				onpointerdown={() => (hovered = { name: cloud.name, n: point.n, value: point.value })}
+				onpointerleave={(event) => {
+					// Au doigt, la bulle reste jusqu'au point suivant
+					if (event.pointerType === 'mouse') hovered = null;
+				}}
+			/>
 		{/each}
 	{/each}
+	{#if hoveredTerm !== null}
+		<!-- La bulle DANS le dessin : elle suit le point au glisser, au zoom, au redimensionnement -->
+		{@const at = transformer.mathToSvg(hoveredTerm.n, hoveredTerm.value)}
+		<foreignObject
+			x={at.x - 150}
+			y={at.y - 52}
+			width="300"
+			height="42"
+			class="pointer-events-none overflow-visible"
+		>
+			<div class="flex h-full items-end justify-center">
+				<div
+					class="calculatrice-bulle rounded-md border border-border bg-background px-2 py-1 text-sm whitespace-nowrap shadow"
+				>
+					{@render math(hoveredTerm.latex)}
+				</div>
+			</div>
+		</foreignObject>
+	{/if}
 {/snippet}
 
 <div class="calculatrice-suites flex min-h-0 flex-1 flex-col gap-2">
@@ -695,6 +749,8 @@
 			<div class="calculatrice-nuage h-full">
 				<GraphSVG analysisMarks={false} overlay={points} xName="n" />
 			</div>
+			<!-- Le dessin est masqué aux lecteurs d'écran : la bulle y est dite ici -->
+			<p class="sr-only" role="status">{hoveredTerm?.spoken ?? ''}</p>
 			<div class="absolute top-1 right-1 flex gap-1">
 				<Button
 					variant="outline"

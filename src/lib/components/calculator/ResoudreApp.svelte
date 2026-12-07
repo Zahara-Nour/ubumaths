@@ -350,11 +350,8 @@
 						<span class="sr-only">Reprendre : </span>
 						<span class="block text-lg">
 							{#if request?.second !== undefined}
-								<!-- Un système : ses deux équations l'une sous l'autre -->
-								<span class="inline-flex flex-col border-l-2 border-foreground/60 pl-2">
-									<span>{@render math(request.equation)}</span>
-									<span>{@render math(request.second)}</span>
-								</span>
+								<!-- Un système : ses deux équations l'une sous l'autre, avec l'accolade (V240) -->
+								{@render math(`\\begin{cases}${request.equation}\\\\${request.second}\\end{cases}`)}
 							{:else}
 								{@render math(request?.equation ?? line.input)}
 							{/if}

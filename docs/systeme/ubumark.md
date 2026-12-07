@@ -1366,7 +1366,8 @@ Danse = 7            ```                                     ```
   au moins), le dessin garde sa largeur et défile dans son cadre. Boîtes : axe écrit trop serré
   pour le cadre → une graduation étiquetée sur `labelStride` (les traits restent tous). Le PDF
   n'est pas concerné. Les autres genres (histogramme, nuage, circulaire…) gardent l'ancien
-  comportement (dessin rétréci).
+  comportement (dessin rétréci). Prop `sticks` (calculatrice seulement, V241) : après ce
+  recalcul, les barres deviennent des bâtons fins (`asSticks`) ; sans elle, rien ne change.
 - ` ```barres ` à construire (chantier [reponses-a-placer](../archive/wip/reponses-a-placer-progress.md)
   § 17, 18 ; CP-072, CE1-088, CE2-082) — `src/lib/ubumark/__tests__/stat-chart/barres-placer.test.ts`,
   `BarresPlacer.svelte.test.ts` : `axe: 0 à 20, de 2 en 2` (nœud : `spec.axis`, `{ max, step }` ; part

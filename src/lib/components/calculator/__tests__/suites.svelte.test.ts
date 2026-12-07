@@ -71,6 +71,29 @@ describe('Suites', () => {
 		expect(container.querySelectorAll('.calculatrice-terme')).toHaveLength(11);
 	});
 
+	it('V242 : au survol d’un point du nuage, une bulle dit n et le terme', async () => {
+		const { container } = await mount(['v(n)=2n+1']);
+		await userEvent.click(button(container, 'Nuage'));
+		const target = container.querySelectorAll('.calculatrice-terme-cible')[3] as SVGElement;
+		expect(target).toBeDefined();
+		await userEvent.hover(target);
+		const bubble = await vi.waitFor(() => {
+			const found = container.querySelector('.calculatrice-bulle');
+			expect(found).not.toBeNull();
+			return found as HTMLElement;
+		});
+		expect(container.querySelector('[role="status"].sr-only')?.textContent).toBe(
+			'n = 3 ; v(3) = 7'
+		);
+		// Au-dessus du point, centrée sur lui
+		const point = target.getBoundingClientRect();
+		const box = bubble.getBoundingClientRect();
+		expect(Math.abs(box.left + box.width / 2 - (point.left + point.width / 2))).toBeLessThan(2);
+		expect(box.bottom).toBeLessThanOrEqual(point.top);
+		await userEvent.unhover(target);
+		await vi.waitFor(() => expect(container.querySelector('.calculatrice-bulle')).toBeNull());
+	});
+
 	it('dans une question, un terme touché se copie (exacte ou approchée)', async () => {
 		const oncopy = vi.fn();
 		const { container } = await mount(['u(n+1)=\\frac{u(n)}{3}+1\\text{ avec }u(0)=1'], oncopy);

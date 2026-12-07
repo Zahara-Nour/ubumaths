@@ -29,7 +29,7 @@
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import CalculatorGrid from './CalculatorGrid.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
-	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { calculatorMarkup, withMinusSigns } from '#lib/calculator/markup.ts';
 	import { speakLatexInFrench } from '#lib/utils/formula-speech/french.ts';
 	import type { CalculsEngine } from '#lib/calculator/calculs.ts';
 	import type { NameMemory } from '#lib/calculator/names.ts';
@@ -236,7 +236,7 @@
 
 {#snippet answerLine(line: LawLine, label: string)}
 	<li class="flex flex-wrap items-center justify-between gap-1">
-		<span class="text-base">{line.text}</span>
+		<span class="text-base">{withMinusSigns(line.text)}</span>
 		{#if oncopy !== undefined && line.choices.length > 0}
 			<span class="flex gap-1">
 				{#each line.choices as choice (choice.kind)}
@@ -347,7 +347,7 @@
 		<!-- La loi de la grille, après ↵ -->
 		{#if tableLaw !== null}
 			<div class="shrink-0 space-y-1 rounded-lg border border-border p-2" aria-live="polite">
-				<p class="font-semibold">{tableLaw.sentence}</p>
+				<p class="font-semibold">{withMinusSigns(tableLaw.sentence)}</p>
 				<ul class="space-y-0.5">
 					{#each tableLaw.moments as moment (moment.text)}
 						{@render answerLine(moment, moment.text.slice(0, 4))}
@@ -414,10 +414,10 @@
 				</p>
 			{:else}
 				<div class="space-y-1 rounded-lg border border-border p-2">
-					<p class="font-semibold">{law.sentence}</p>
+					<p class="font-semibold">{withMinusSigns(law.sentence)}</p>
 					<ul class="space-y-0.5">
 						{#each law.moments as moment (moment)}
-							<li>{moment}</li>
+							<li>{withMinusSigns(moment)}</li>
 						{/each}
 						{#if law.answer !== null}
 							{@render answerLine(law.answer, 'la probabilité')}
@@ -427,7 +427,10 @@
 						{/if}
 					</ul>
 				</div>
-				<StatChart scene={law.chart} />
+				<!-- Le titre du tableau sur une ligne, quitte à élargir le tableau (V238) -->
+				<div class="[&_caption]:whitespace-nowrap">
+					<StatChart scene={law.chart} />
+				</div>
 			{/if}
 		</div>
 

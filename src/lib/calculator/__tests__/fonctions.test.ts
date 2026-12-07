@@ -194,11 +194,11 @@ describe('K8-N3 — les outils « Sur la courbe », valeurs du registre', () => 
 		expect(outcome.tangentAt).toBeCloseTo(Math.PI / 4, 10);
 	});
 
-	it('intégrale : aire coloriée, exacte et approchée', () => {
+	it('intégrale : aire coloriée, exacte et approchée, sur une ligne avec « = » (V239)', () => {
 		const outcome = run(memory, { tool: 'integral', name: 'f', from: '0', to: '1' });
 		expect(written(outcome)).toEqual([
-			'\\int_{0}^{1} f\\left(x\\right) \\,\\mathrm{d}x',
-			'-\\dfrac{2}{3} \\approx -0{,}6666667'
+			'',
+			'\\int_{0}^{1} f\\left(x\\right) \\,\\mathrm{d}x = -\\dfrac{2}{3} \\approx -0{,}6666667'
 		]);
 		if (outcome.kind !== 'result') throw new Error('refus');
 		expect(outcome.integral).toEqual({ from: 0, to: 1 });
@@ -350,7 +350,7 @@ describe('revue de K8 — cas qui trompaient', () => {
 			{ angleUnit: 'deg' }
 		);
 		if (outcome.kind !== 'result') throw new Error('refus');
-		expect(outcome.lines[0].latex).toMatch(/^\\approx 0\{,\}00872/);
+		expect(outcome.lines[0].latex).toMatch(/\\mathrm\{d\}x \\approx 0\{,\}00872/);
 		expect(outcome.lines[0].choices.map((choice) => choice.kind)).toEqual(['approx']);
 	});
 
