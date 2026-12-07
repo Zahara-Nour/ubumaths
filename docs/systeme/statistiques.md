@@ -3,7 +3,7 @@ couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
   - 'src/lib/atelier/{chart,compare,desk.svelte,filter,simulate}.ts'
-  - 'src/lib/mathAST/cli/core/{law-commands,law-lines}.ts'
+  - 'src/lib/mathAST/cli/core/{law-commands,law-lines,law-calls}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
   - src/lib/ubumark/types/stat-chart.ts
@@ -360,7 +360,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   valeur absolue ; refusée avec une probabilité « ? »), K12c, 2026-12-06 ;
   l'Atelier, `pnpm math` et la calculatrice passent par là) et `law-lines.ts`
   (`lawDeclarationOf`, `declaredLawLine` : `X ~ B(10 ; 0,5)` ou `X suit B(…)` lu comme sa commande,
-  N(μ ; σ²) avec la variance, outil 117, 2026-12-07),
+  N(μ ; σ²) avec la variance, outil 117, 2026-12-07) et `law-calls.ts` (`lawCallsIn` :
+  `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)`
+  remplacés par leur valeur, prise à `lawEvent`, outil 118, 2026-12-07),
   `src/lib/components/atelier/DataView.svelte` (la grille :
   aperçu des listes par `summarizeList` ; une case ordinaire se lit par `readListValue`, via
   `plainValue` de `src/lib/atelier/formula.ts`).

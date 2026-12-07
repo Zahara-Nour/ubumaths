@@ -3800,6 +3800,13 @@ trop ou de moins (« Écris la loi ainsi : B(n ; p), par exemple X ~ B(10 ; 0,5)
 une lettre qui n'est pas une loi, et `X = B(10 ; 0,5)` (« = » donne une valeur à X) — sauf si
 B est une fonction de l'élève.
 
+Une probabilité se calcule aussi sans déclarer X (outil 118, David, 2026-12-07) :
+`binomiale(10 ; 0,5 ; 3)` = P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` = P(X ⩽ 3), de même
+`géométrique(0,2 ; 3)` et `géométriquecumul(0,2 ; 3)`. Chaque appel devient sa valeur dans la
+ligne (`lawCallsIn`, `mathAST/cli/core/law-calls.ts`), qui se calcule ensuite comme un calcul :
+`1 − binomialecumul(10 ; 0,5 ; 3)` → 0,828125. k impossible → 0 ou 1 ; k manquant → « Il manque
+k : … Pour poser la loi : X ~ B(10 ; 0,5). ». Une loi X déjà posée n'est pas touchée.
+
 ---
 
 ## Invariants

@@ -8,13 +8,13 @@ status: outil 117 livré (#3751), outil 118 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3751._
+_Mis à jour le 2026-12-07, outil 118 prêt, PR ouverte._
 
-- **État** : outil 117 livré (#3751, mergée) ; reste l'outil 118 (`binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3)).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-lois-ecriture-118 ../ubumaths-wt-outil-lois-ecriture origin/main`), vérifier que 118 manque encore, poser sa phase 0 (cas limites seulement, les écritures sont tranchées).
+- **État** : outil 117 livré (#3751) ; outil 118 codé, testé, revu, vu à l'écran ; PR ouverte (CI à suivre).
+- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis sur `main` : 118 « livré (#n) » dans `outils-manquants.md` et `outils-lots.md`, lot `lois-ecriture` clos, journal archivé.
 - **En attente de David** : rien.
-- **Pièges en cours** : la calculatrice refuse aujourd'hui `binomiale(10;0,5;3)` (`lawCallRefusal`, `calculs.ts`) : 118 remplace ce refus ; `\frac` devient `(1)/(3)` dans le texte de la calculatrice.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture`, `feat/outil-lois-ecriture-118`.
 
 ## Ce qui est déjà tranché (journal archivé `ecarts-calc-saisie`, Q-S-4a à Q-S-4c, 2026-12-07)
 
@@ -69,6 +69,41 @@ s'écrit en majuscule.
   N avec la variance ; la phrase de la réponse lève le doute.
 
 - **Q117-2bis tranchée (2026-12-07)** : (a), la variance ; propositions de David validées.
+
+## Phase 0 de l'outil 118 (posée le 2026-12-07)
+
+Sans question (suit l'existant) : `binomiale(10 ; 0,5 ; 3)` = 0,1171875 et `binomialecumul(10 ; 0,5 ; 3)`
+= 0,171875, les valeurs de P(X = 3) et P(X ⩽ 3) ; n ou p faux → le refus de `binomiale X`
+(« B(n ; p) : p est un nombre entre 0 et 1 ») ; seulement là où les lois existent (application
+Probabilités), et dans l'Atelier ; une loi X déjà posée n'est pas touchée.
+
+Réponses de David (2026-12-07) :
+
+- **Q118-1 (ce que la réponse affiche)** : le nombre seul, comme tout calcul (David, 2026-12-07,
+  « oui . go »). Comme tout calcul aussi, p = 1/3 donne l'exacte et l'approchée (5120/19683 ≈
+  0,2601229) ; p décimal donne le décimal exact.
+- **Q118-2 (k impossible : 11, −1, 2,5)** : (a) comme `P(X = 11)` : P(X = k) = 0, cumul 0 ou 1.
+- **Q118-3 (k manquant, `binomiale(10 ; 0,5)`)** : (b) « Il manque k : binomiale(10 ; 0,5 ; 3) donne
+  P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). »
+- **Q118-4 (dans un calcul)** : (b) un nombre dans le calcul : `1 − binomialecumul(10 ; 0,5 ; 3)` → 0,828125.
+- **Q118-5 (géométrique)** : (b) `géométrique(0,2 ; 3)` → P(X = 3) et `géométriquecumul(0,2 ; 3)` → P(X ⩽ 3)
+  aussi.
+
+## Fait pour l'outil 118 (2026-12-07)
+
+- `src/lib/mathAST/cli/core/law-calls.ts` (`lawCallsIn`) : chaque appel `binomiale(…)`,
+  `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)` devient sa valeur (prise à
+  `lawEvent`) entre parenthèses ; branché dans `calculs.ts` (à la place de `lawCallRefusal`) et
+  dans `computeInput` de la conduite (la ligne se relit).
+- Revue (`code-reviewer` Sonnet) : rien de bloquant. Corrigés : une valeur exacte de plus de 15
+  chiffres (B(1000 ; 0,5) donnait un décimal de 1000 chiffres) s'écrit en flottant ; un k
+  fractionnaire (`1/3`) donnait le refus des événements, il donne 0 (cumul : partie entière) ;
+  une fonction de l'élève nommée `binomiale` reste la sienne (dans l'Atelier, un nom de fonction
+  n'a qu'une lettre : sans objet). Laissé : un paramètre qui n'est pas un nombre
+  (`binomiale(n ; 0,5 ; 3)`) est refusé par l'écriture attendue.
+- Vu à l'écran (Chrome, lien du tailnet) : calculatrice du lycée, `binomiale(10;0,5;3)` →
+  0,1171875, `1-binomialecumul(10;0,5;3)` → 0,828125, `binomiale(10;0,5)` → le refus « Il manque
+  k… » ; Atelier, `géométrique(0,2;3)` → 0,128.
 
 ## Fait pour l'outil 117 (2026-12-07)
 

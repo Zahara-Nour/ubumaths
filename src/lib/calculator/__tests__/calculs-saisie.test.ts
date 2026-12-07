@@ -79,30 +79,28 @@ describe('V232 : les espaces de milliers (Q-S-3 (a))', () => {
 	});
 });
 
-describe('V233 : « binomiale(10;0,5;3) » (Q-S-4 (a))', () => {
+describe('V233 : « binomiale(10;0,5;3) » (Q-S-4b, outil 118)', () => {
 	it.each(['binomiale(10;0{,}5;3)', '\\text{binomiale}\\left(10;0{,}5;3\\right)'])(
-		'%s : le refus donne le chemin en deux lignes',
+		'%s : P(X = 3), le nombre seul (Q118-1)',
 		(latex) => {
-			expect(shown(run(latex))).toBe('REFUS Écris d’abord binomiale X 10 0,5, puis P(X = 3).');
+			expect(shown(run(latex))).toBe('0{,}1171875');
 		}
 	);
 
-	it('sans k : la loi seule, puis une probabilité', () => {
+	it('sans k : les deux écritures (Q118-3)', () => {
 		expect(shown(run('binomiale(10;0{,}5)'))).toBe(
-			'REFUS Écris d’abord binomiale X 10 0,5, puis une probabilité comme P(X ⩽ 3).'
+			'REFUS Il manque k : binomiale(10 ; 0,5 ; 3) donne P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5).'
 		);
 	});
 
 	it('binomiale(1 000;0,5;3) : les espaces de milliers ôtés (revue)', () => {
-		expect(shown(run('binomiale(1\\,000;0{,}5;3)'))).toBe(
-			'REFUS Écris d’abord binomiale X 1000 0,5, puis P(X = 3).'
+		expect(shown(run('binomiale(1\\,000;0{,}5)'))).toBe(
+			'REFUS Il manque k : binomiale(1000 ; 0,5 ; 3) donne P(X = 3). Pour poser la loi : X ~ B(1000 ; 0,5).'
 		);
 	});
 
-	it('géométrique(0,2;3) : même chemin', () => {
-		expect(shown(run('\\text{géométrique}\\left(0{,}2;3\\right)'))).toBe(
-			'REFUS Écris d’abord géométrique X 0,2, puis P(X = 3).'
-		);
+	it('géométrique(0,2;3) : P(X = 3) (Q118-5)', () => {
+		expect(shown(run('\\text{géométrique}\\left(0{,}2;3\\right)'))).toBe('0{,}128');
 	});
 
 	it('sans Probabilités : le refus des lois reste', () => {

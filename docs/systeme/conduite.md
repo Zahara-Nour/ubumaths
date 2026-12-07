@@ -62,7 +62,10 @@ montrée par la carte d'une mesure).
   déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
   2026-12-07) est lue dans `computeInput` par `lawDeclarationOf` et passe par `runCommand` sous
   la forme de sa commande (`declaredLawLine`, `.binomiale X 10 0,5`) ; `X = B(10 ; 0,5)` y est
-  refusé, sauf si B est une fonction de l'atelier. `S = X + Y`,
+  refusé, sauf si B est une fonction de l'atelier. Juste avant, `binomiale(10 ; 0,5 ; 3)`,
+  `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)` (outil 118) sont remplacés par
+  leur valeur (`lawCallsIn`, `law-calls.ts`, par le même `lawEvent` que `P(X ⩽ 3)`) et la
+  ligne repasse par `computeInput` : un nombre dans un calcul, sans X retenu. `S = X + Y`,
   X et Y des variables aléatoires retenues (PR L1e), est lu par `lawSumLine` avant la lecture des
   définitions : la loi de S retenue comme celle d'une commande de loi ; `S = X − Y`, `2X + 1`,
   `C = B + X` (B une valeur : « B est déjà une valeur, pas une variable aléatoire ») refusés ;

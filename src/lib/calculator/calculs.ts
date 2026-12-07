@@ -29,6 +29,7 @@ import {
 	FRENCH_LAW_COMMANDS,
 	lawDeclarationOf
 } from '#lib/mathAST/cli/core/law-lines.ts';
+import { lawCallsIn } from '#lib/mathAST/cli/core/law-calls.ts';
 import { calculationContextOf } from '#lib/atelier/engine.ts';
 import { commandCatalog } from '#lib/atelier/commands.ts';
 import { gridFunctionNameIn, isStatistic } from '#lib/atelier/grid-functions.ts';
@@ -217,21 +218,11 @@ const LAW_WORDS: Readonly<Record<string, string>> = {
 	loi: 'loi'
 };
 
-/**
- * Une loi écrite comme sur une calculatrice de poche, ses paramètres entre
- * parenthèses : `binomiale(10;0,5;3)`, `.binomiale (10;0,5;3)` quand le champ
- * a fini le mot (V233). Groupe 1 : le mot ; groupe 2 : les paramètres.
- */
-const LAW_CALL = /^\s*\.?(binomiale|géométrique|geometrique)\s*\(([^()]*)\)\s*$/;
-
 /** `X ~ B(…)` : le « ~ » d'une loi déclarée, écrit sans `\sim` (texte collé) */
 const DECLARED_TILDE = /^(\s*[A-Z]\s*)~/;
 
 /** Les commandes de loi de la calculatrice : `géométrique` avec son accent (décision 22) */
 const CALCULATOR_LAW_COMMANDS = { ...FRENCH_LAW_COMMANDS, geometric: 'géométrique' };
-
-/** Le nombre de paramètres de chaque loi : ceux qui suivent sont l'issue k. */
-const LAW_ARITY: Readonly<Record<string, number>> = { binomiale: 2, géométrique: 1 };
 
 /**
  * `0^0`, `0^{0}`, `(0)^{0}`, `0,0^0` dans le texte tapé : refusé (V245, David,
@@ -540,8 +531,16 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		}
 		text = declaredLawLine(declared, CALCULATOR_LAW_COMMANDS);
 	}
-	const lawCall = lawCallRefusal(text, preset, apps);
-	if (lawCall !== null) return refusal(lawCall);
+	// `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)` : leur valeur dans la ligne, un
+	// nombre comme un autre (outil 118)
+	const calls = lawCallsIn(text, (name) => memory.functionNames.includes(name));
+	if (calls !== null) {
+		if (commandStatus('binomiale', preset, apps) !== 'accepted') {
+			return refusal('Les lois de probabilité ne sont pas dans cette calculatrice.');
+		}
+		if (!calls.ok) return refusal(calls.message);
+		text = calls.text;
+	}
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
@@ -654,32 +653,6 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	return preset === 'lycee' && angleUnit === 'deg' && isInverseTrigCall(text)
 		? inDegrees(outcome)
 		: outcome;
-}
-
-/**
- * Le refus d'une loi écrite comme sur une calculatrice de poche
- * (`binomiale(10;0,5;3)`, V233) : le chemin en deux lignes, avec les nombres
- * tapés ; `null` pour toute autre ligne.
- */
-function lawCallRefusal(text: string, preset: Preset, apps?: readonly AppId[]): string | null {
-	const match = LAW_CALL.exec(text);
-	if (match === null) return null;
-	if (commandStatus('binomiale', preset, apps) !== 'accepted') {
-		return 'Les lois de probabilité ne sont pas dans cette calculatrice.';
-	}
-	const word = match[1] === 'binomiale' ? 'binomiale' : 'géométrique';
-	const arity = LAW_ARITY[word];
-	// Les espaces de milliers ôtés : « binomiale X 1000 0,5 » se relit (revue)
-	const typed = match[2].split(';').map((part) => part.replace(/\s/g, ''));
-	const parameters =
-		typed.length >= arity && typed.slice(0, arity).every((part) => part !== '')
-			? typed.slice(0, arity)
-			: word === 'binomiale'
-				? ['10', '0,5']
-				: ['0,2'];
-	const outcome = typed.length > arity && typed[arity] !== '' ? typed[arity] : null;
-	const then = outcome === null ? 'une probabilité comme P(X ⩽ 3)' : `P(X = ${outcome})`;
-	return `Écris d’abord ${word} X ${parameters.join(' ')}, puis ${then}.`;
 }
 
 /** La ligne n'est-elle qu'un appel d'arccos, arcsin ou arctan (`\arccos(0,5)`) ? */

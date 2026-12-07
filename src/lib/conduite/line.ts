@@ -110,6 +110,7 @@ import {
 	type LawCommandName
 } from '#lib/mathAST/cli/core/law-lines.ts';
 import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
+import { lawCallsIn } from '#lib/mathAST/cli/core/law-calls.ts';
 import { combinationRefusal, readSumLine } from '#lib/ubumark/utils/law-sum.ts';
 import { filterCommand } from '#lib/atelier/filter.ts';
 import type { LawScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
@@ -3254,6 +3255,13 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		// calcul, qui y voyait une fonction inconnue (`droite`) ou un produit A·B
 		const construction = constructionAnswer(figureDeskOf(session), input, provenance);
 		if (construction !== null) return figureResult(construction);
+		// `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)` : leur valeur dans la ligne, un
+		// nombre comme un autre, puis la ligne se relit (outil 118)
+		const calls = lawCallsIn(input, (name) => session.atelier.objects.some((o) => o.name === name));
+		if (calls !== null) {
+			if (!calls.ok) return { kind: 'refus', message: calls.message };
+			return computeInput(session, calls.text, provenance);
+		}
 		// `X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)` : l'écriture du cours, lue comme
 		// `.binomiale X 10 0,5` (outil 117) ; `X = B(10 ; 0,5)` refusé, sauf si B est un
 		// objet de l'atelier (fonction, suite…, revue)

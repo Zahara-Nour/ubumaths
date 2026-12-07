@@ -80,11 +80,16 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     `THOUSANDS_BEFORE_FRACTION`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
     (`PERCENT_OF`). Une commande garde ses espaces, qui séparent ses arguments.
   - Refusés avant la conduite (même lot) : `0^0` tapé → « 0⁰ n'est pas défini. »
-    (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0) ; une loi
-    écrite comme sur une calculatrice de poche, `binomiale(10;0,5;3)` → « Écris d'abord
-    binomiale X 10 0,5, puis P(X = 3). » (`lawCallRefusal` ; sans Probabilités, le refus des
-    lois). L'écriture `binomiale(n ; p ; k)` est l'outil 118
-    d'[outils-manquants.md](../wip/outils-manquants.md).
+    (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0).
+  - Une probabilité sans déclarer X (outil 118, David, 2026-12-07) : `binomiale(10 ; 0,5 ; 3)` =
+    P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` = P(X ⩽ 3), de même `géométrique(0,2 ; 3)` et
+    `géométriquecumul(…)` (`lawCallsIn` de `law-calls.ts`, avant tout le reste). Chaque appel
+    devient sa valeur entre parenthèses (décimal exact, sinon fraction : `(5120/19683)` pour
+    p = 1/3 ; au-delà de 15 chiffres, le flottant, `m*10^(e)` s'il est minuscule), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
+    `1 − binomialecumul(…)` marche (Q118-1, Q118-4). k impossible → 0 ou 1, comme
+    `P(X = 11)` (Q118-2), un k fractionnaire aussi (P(X ⩽ 7/2) = P(X ⩽ 3)) ; k manquant → « Il manque k : binomiale(10 ; 0,5 ; 3) donne
+    P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). » (Q118-3) ; n ou p faux → le refus de la
+    loi ; sans Probabilités, le refus des lois. Une loi X déjà posée n'est pas touchée.
   - Une loi déclarée par l'écriture du cours (outil 117, 2026-12-07) : `X ~ B(10 ; 0,5)`,
     `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)`, `X ~ G(0,2)` deviennent la commande
     (`binomiale X 10 0,5`, `géométrique X 0,2`) avant tout le reste (`lawDeclarationOf`,
