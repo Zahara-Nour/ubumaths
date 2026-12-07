@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3755 (décision par la p-valeur exacte mergée)._
+_Mis à jour le 2026-12-07, L2c en cours (avant la PR)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées ; #3755 : proportion aux conditions non remplies → l'exacte décide seule (David, reco (b)).
-- **Prochaine action** : L2c — Student dans `.test` : un échantillon (liste ou résumé `moyenne ; s ; n`), deux (Welch par défaut, `variances égales`), apparié (`; apparié`, différences écrites) ; remplacer les refus « pas encore » (`STUDENT_LATER`, `TWO_MEANS_LATER`) ; loi T(ν) dans la ligne « sous H₀ » (aujourd'hui écrite N(0 ; 1) en dur dans `answerText`). Worktree `ubumaths-wt-lois-post-bac-l2c` à créer.
+- **État** : lot 1 complet (#3748). Lot 2 : L2a (#3752), L2b (#3753), #3755 mergées. **L2c (Student dans `.test`) codée** sur `feat/lois-post-bac-l2c` : un échantillon (liste ou `moyenne ; s ; n`), Welch par défaut / `variances égales`, apparié (différences écrites, lignes incomplètes écartées) ; 55 tests verts, `check:incremental` 0 erreur, revue Sonnet sans bloquant, rendu vu dans l'Atelier par le lien du tailnet.
+- **Prochaine action** : corriger les mineurs de la revue (s minuscule affiché « 0 », `appariées` / `variance égale` acceptés), pousser, ouvrir la PR, `pnpm pr:merger`. Puis L2d (dessin d'un test, phase 0 § 3).
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome` ; le Write peut écrire `\u202f` en caractère littéral (oxlint `no-irregular-whitespace` au pre-push) ; `\s` le couvre déjà.
-- **Worktree / branche** : aucun (retirés après merge).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2c` / `feat/lois-post-bac-l2c`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -427,6 +427,12 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - Student, deux moyennes, khi-deux : refus « pas encore dans l'Atelier » (L2c, L2e les remplaceront).
 - `.stats` : « Écart type σ ≈ … (division par n) » puis « Écart type d'échantillon s ≈ … (division par n − 1) » ; golden `statistics-commands.golden.json` recapturé (changement voulu).
 - Revue (Sonnet) : corrigés — `RangeError` non attrapée (σ minuscule → statistique infinie : refus, `try/catch` dans `testCommand`) ; nombres bornés (|x| ⩽ 10¹², 10⁹ tirages) ; décision z contredite par l'exacte → ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ » quand les conditions manquent ; « p ≈ 0,05 < 0,05 » → assez de chiffres pour que la comparaison écrite soit vraie (`comparedPValueText`) ; deux seuils ou deux σ refusés.
+
+## PR L2c — Student dans `.test` (2026-12-07)
+
+- `test-command.ts` : Student à un échantillon (liste ; résumé `moyenne ; s ; n`, s et σ ensemble refusés, σ écrit → test z), deux échantillons (Welch par défaut, « ν ≈ 14,6 (Welch) » à une décimale ; `variances égales` → T(n₁ + n₂ − 2), écart type commun écrit), apparié (`apparié`, d = L − M arrondies aux décimales des valeurs, 20 au plus écrites, `droppedNote`). Loi de la ligne « sous H₀ », lettres z/Z ou t/T et région de rejet suivent la loi. Refus `STUDENT_LATER` / `TWO_MEANS_LATER` retirés.
+- Références des tests : `tests/fixtures/lois/tests-reference.json` (mpmath, L2a), mêmes jeux de données.
+- Revue (Sonnet) : aucun bloquant ; mineurs corrigés (voir le commit suivant).
 
 ## Références
 
