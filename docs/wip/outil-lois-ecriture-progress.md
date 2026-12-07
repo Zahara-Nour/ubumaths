@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils lois-ecriture (117, 118)
 date: 2026-12-07
-status: outil 117 codé, revue en cours
+status: outil 117 livré (#3751), outil 118 à faire
 ---
 
 # Lot `lois-ecriture` : écrire une loi comme dans le cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, outil 117 codé et vu à l'écran._
+_Mis à jour le 2026-12-07, après #3751._
 
-- **État** : outil 117 codé (branche), tests verts, vu à l'écran ; revue puis PR. Outil 118 ensuite.
-- **Prochaine action** : PR de 117 ouverte, `pnpm pr:merger` ; puis phase 0 de 118.
-- **En attente de David** : rien. Phase 0 de 117 entièrement tranchée.
-- **Pièges en cours** : `calculs.ts` touché aussi par le lot `calc-saisie` (clos, #3744) : `merge origin/main` avant la PR.
-- **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture` · `feat/outil-lois-ecriture`.
+- **État** : outil 117 livré (#3751, mergée) ; reste l'outil 118 (`binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3)).
+- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-lois-ecriture-118 ../ubumaths-wt-outil-lois-ecriture origin/main`), vérifier que 118 manque encore, poser sa phase 0 (cas limites seulement, les écritures sont tranchées).
+- **En attente de David** : rien.
+- **Pièges en cours** : la calculatrice refuse aujourd'hui `binomiale(10;0,5;3)` (`lawCallRefusal`, `calculs.ts`) : 118 remplace ce refus ; `\frac` devient `(1)/(3)` dans le texte de la calculatrice.
+- **Worktree / branche** : aucun (retiré par `pr:merger`).
 
 ## Ce qui est déjà tranché (journal archivé `ecarts-calc-saisie`, Q-S-4a à Q-S-4c, 2026-12-07)
 
@@ -100,4 +100,4 @@ tapé à la main lit tout ce qui suit `√` comme la variance ; « ~~ » ne donn
 ## Historique
 
 - 2026-12-07 : lot réservé par `pnpm outils lancer` ; code relu ; phase 0 de 117 posée, tranchée
-  (Q117-2 reposée après recherche) ; 117 codé, vu à l'écran.
+  (Q117-2 reposée après recherche) ; 117 codé, vu à l'écran ; #3751 mergée.

@@ -19,10 +19,9 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                                                                                                                                                                  | Points                     | Où c'est écrit                                                        | État    |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------- | ------- |
-| 117 | Calculatrice et Atelier (conduite) : déclarer une loi par l'écriture du cours, `X ~ binomiale(10 ; 0,5)`, `X ~ B(10 ; 0,5)`, `X ~ géométrique(0,2)` (pas `X = …`, « = » pose déjà une valeur) ; ensuite `P(X = 3)`, `E(X)`… comme aujourd'hui. Le refus de `X suit B(10 ; 0,5)` cite `.binomiale` avec son point dans la calculatrice : à reprendre au passage | lois de probabilité, lycée | `docs/wip/ecarts-calc-saisie-progress.md` (Q-S-4a, David, 2026-12-07) | à faire |
-| 118 | Calculatrice et Atelier (conduite) : une probabilité binomiale sans déclarer X, deux noms : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` → P(X ⩽ 3) (sans tiret bas : `_` écrit un indice)                                                                                                                                             | lois de probabilité, lycée | `docs/wip/ecarts-calc-saisie-progress.md` (Q-S-4b, David, 2026-12-07) | à faire |
+| #   | Outil / geste                                                                                                                                                                                                      | Points                     | Où c'est écrit                                                        | État    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | --------------------------------------------------------------------- | ------- |
+| 118 | Calculatrice et Atelier (conduite) : une probabilité binomiale sans déclarer X, deux noms : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` → P(X ⩽ 3) (sans tiret bas : `_` écrit un indice) | lois de probabilité, lycée | `docs/wip/ecarts-calc-saisie-progress.md` (Q-S-4b, David, 2026-12-07) | à faire |
 
 ## 2. Transformations géométriques
 
@@ -72,6 +71,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Loi déclarée par l'écriture du cours (ancien n° 117 : `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)`, et G, U, E, N, P, T, χ² dans l'Atelier ; `N(μ ; σ²)` avec la variance ; `X = B(10 ; 0,5)` refusé ; calculatrice : binomiale et géométrique, touche « ~ ») — #3751
 
 Fraction irréductible, décimal refusé (ancien n° 113 : forme exigée `reducedFraction`, éditeur « Fraction irréductible (−12/5 ; décimal refusé) » ; signe devant la barre juste, au numérateur ou au dénominateur ½ point ; décimal de même valeur refusé ; fraction à réduire, `÷`, `:`, n/1 refusés ; entier seul juste) — #3595, #3598, 2026-12-02, lot `fraction-signe`. Débouchés : 2-249 a692569a v8, 5-047 d4f38d30 v6 (bascule à faire par migration de contenu).
 
