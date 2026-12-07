@@ -112,7 +112,9 @@ describe('chaque grandeur rationnelle porte sa fraction (C8a bis-N1)', () => {
 				'Maximum = 3',
 				'Étendue = 2',
 				'Variance = 0,41',
-				'Écart type ≈ 0,64'
+				'Écart type σ ≈ 0,64 (division par n)',
+				// s, après σ (lois-post-bac, L2b, Q-L2-8) : √(4,1/9)
+				'Écart type d’échantillon s ≈ 0,67 (division par n − 1)'
 			].join('\n')
 		);
 	});

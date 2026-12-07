@@ -1,0 +1,340 @@
+/**
+ * `.test` — tests d'une proportion, de deux proportions et d'une moyenne à σ
+ * connu (chantier lois-post-bac, PR L2b ; phase 0 :
+ * `docs/wip/lois-post-bac-phase0-lot2.md` § 1, Q-L2-1 et Q-L2-3), et s dans
+ * `.stats` (§ 7, Q-L2-8).
+ *
+ * Valeurs de référence : SciPy (`norm.sf`, `binom.sf`), calculées à part.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { Atelier } from '../atelier.svelte';
+import { WebReplEngine } from '#lib/mathAST/cli/web/web-repl-engine.ts';
+import { runInput } from '#lib/conduite/line.ts';
+import { type CalcSession } from '../calcul';
+import { commandCatalog } from '../commands';
+
+// =============================================================================
+// Helpers
+// =============================================================================
+
+function session(lists: Record<string, string> = {}): CalcSession {
+	const atelier = new Atelier();
+	for (const [name, definition] of Object.entries(lists)) {
+		atelier.create({ kind: 'list', name, definition });
+	}
+	return { atelier, engine: new WebReplEngine() };
+}
+
+/** La réponse d'une ligne réussie */
+function answer(input: string, s: CalcSession = session()): string {
+	const result = runInput(s, input);
+	if (result.kind !== 'commande') throw new Error(`refus : ${JSON.stringify(result)}`);
+	return result.output ?? '';
+}
+
+/** Le message d'une ligne refusée */
+function refusal(input: string, s: CalcSession = session()): string {
+	const result = runInput(s, input);
+	expect(result.kind, JSON.stringify(result)).toBe('refus');
+	return result.kind === 'refus' ? result.message : '';
+}
+
+/** Dix mesures, de moyenne 12,26 */
+const MESURES = { L: '12,1 ; 11,8 ; 12,6 ; 12,4 ; 11,9 ; 12,2 ; 12,8 ; 12 ; 12,5 ; 12,3' };
+
+// =============================================================================
+// Cas nominal
+// =============================================================================
+
+describe('la commande se découvre', () => {
+	it('« test » au catalogue, avec son exemple', () => {
+		const entry = commandCatalog(new WebReplEngine()).find((c) => c.french === 'test');
+		expect(entry?.example).toBe('.test p > 0,5 ; 58 sur 100');
+		expect(entry?.section).toBe('statistiques');
+	});
+});
+
+describe('une proportion', () => {
+	it('la réponse bâtie pareil, sans seuil : une lecture, pas de conclusion (D2, D8)', () => {
+		expect(answer('.test p > 0,5 ; 58 sur 100')).toBe(
+			[
+				'Test d’une proportion, unilatéral à droite',
+				'H₀ : p = 0,5    H₁ : p > 0,5',
+				'Conditions : n = 100 ⩾ 30 ; n × p₀ = 50 ⩾ 5 ; n × (1 − p₀) = 50 ⩾ 5 : remplies.',
+				'f = 0,58   erreur-type √(p₀(1 − p₀)/n) = 0,05',
+				'Statistique : z = (f − p₀) / erreur-type = 1,6 ; sous H₀, Z suit N(0 ; 1).',
+				'p-valeur : P(Z ⩾ 1,6) ≈ 0,055',
+				'Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans 5,5 % des cas environ.'
+			].join('\n')
+		);
+	});
+
+	it('au seuil 5 % : la région de rejet, puis « on ne rejette pas H₀ » (jamais « on accepte »)', () => {
+		const text = answer('.test p > 0,5 ; 58 sur 100 au seuil 5 %');
+		const lines = text.split('\n');
+		expect(lines.at(-2)).toBe('Région de rejet au seuil 5 % : z > 1,645.');
+		expect(lines.at(-1)).toBe('p ≈ 0,055 ⩾ 0,05 : au seuil de 5 %, on ne rejette pas H₀.');
+		expect(text).not.toMatch(/accepte|Lecture/);
+	});
+
+	it('au seuil 10 % : on rejette H₀', () => {
+		const lines = answer('.test p > 0,5 ; 58 sur 100 au seuil 10 %').split('\n');
+		expect(lines.at(-2)).toBe('Région de rejet au seuil 10 % : z > 1,282.');
+		expect(lines.at(-1)).toBe('p ≈ 0,055 < 0,1 : au seuil de 10 %, on rejette H₀.');
+	});
+
+	it('bilatéral : ≠, et ses graphies sans symbole (!=, <>)', () => {
+		for (const sign of ['≠', '!=', '<>']) {
+			const text = answer(`.test p ${sign} 0,5 ; 58 sur 100 au seuil 5 %`);
+			expect(text).toContain('Test d’une proportion, bilatéral');
+			expect(text).toContain('H₀ : p = 0,5    H₁ : p ≠ 0,5');
+			expect(text).toContain('p-valeur : P(|Z| ⩾ 1,6) ≈ 0,11');
+			expect(text).toContain('Région de rejet au seuil 5 % : |z| > 1,96.');
+		}
+	});
+
+	it('unilatéral à gauche : <', () => {
+		const text = answer('.test p < 0,5 ; 42 sur 100');
+		expect(text).toContain('Test d’une proportion, unilatéral à gauche');
+		expect(text).toContain('p-valeur : P(Z ⩽ −1,6) ≈ 0,055');
+	});
+
+	it('le seuil n’importe où, en pourcentage, en décimal, « au risque »', () => {
+		const end = 'p ≈ 0,055 ⩾ 0,05 : au seuil de 5 %, on ne rejette pas H₀.';
+		for (const input of [
+			'.test au seuil 5 % p > 0,5 ; 58 sur 100',
+			'.test p > 0,5 au seuil de 5 % ; 58 sur 100',
+			'.test p > 0,5 ; 58 sur 100 ; au seuil 0,05',
+			'.test p > 0,5 ; 58 sur 100 au risque 5 %'
+		]) {
+			expect(answer(input).split('\n').at(-1), input).toBe(end);
+		}
+	});
+
+	it('p₀ en fraction (un dé) et des milliers avec espace', () => {
+		const text = answer('.test p ≠ 1/6 ; 1 200 sur 6 000');
+		expect(text).toContain('H₀ : p = 1/6    H₁ : p ≠ 1/6');
+		expect(text).toContain('f = 0,2');
+	});
+});
+
+describe('une proportion, conditions non remplies (Q-L2-3 (a))', () => {
+	it('le test se fait, la condition manquante dite en tête, la p-valeur exacte donnée', () => {
+		const lines = answer('.test p > 0,1 ; 3 sur 20').split('\n');
+		expect(lines[0]).toBe(
+			'Attention : n = 20 < 30 ; n × p₀ = 2 < 5 : la loi normale approche mal z, la p-valeur exacte est donnée plus bas.'
+		);
+		expect(lines).toContain(
+			'Conditions : n = 20 < 30 ; n × p₀ = 2 < 5 ; n × (1 − p₀) = 18 ⩾ 5 : non remplies.'
+		);
+		// SciPy : binom.sf(2, 20, 0.1) = 0,3231 ; norm.sf(0,745) = 0,228
+		expect(lines).toContain('p-valeur : P(Z ⩾ 0,75) ≈ 0,228');
+		expect(lines).toContain('p-valeur exacte (loi binomiale B(20 ; 0,1)) ≈ 0,323');
+	});
+
+	it('conditions remplies : pas de p-valeur exacte, pas d’avertissement', () => {
+		const text = answer('.test p > 0,5 ; 58 sur 100');
+		expect(text).not.toMatch(/Attention|exacte/);
+	});
+});
+
+describe('deux proportions', () => {
+	it('proportion commune, z et p-valeur (SciPy : p = 0,01335)', () => {
+		const text = answer('.test p1 ≠ p2 ; 58 sur 100 ; 45 sur 110');
+		expect(text.split('\n')).toEqual([
+			'Test de comparaison de deux proportions, bilatéral',
+			'H₀ : p₁ = p₂    H₁ : p₁ ≠ p₂',
+			'Conditions : n₁ = 100 ⩾ 30 ; n₂ = 110 ⩾ 30 ; n₁ × f ≈ 49,05 ⩾ 5 ; n₁ × (1 − f) ≈ 50,95 ⩾ 5 ; n₂ × f ≈ 53,95 ⩾ 5 ; n₂ × (1 − f) ≈ 56,05 ⩾ 5 : remplies.',
+			'f₁ = 0,58   f₂ ≈ 0,409   proportion commune f = (k₁ + k₂)/(n₁ + n₂) ≈ 0,49   erreur-type √(f(1 − f)(1/n₁ + 1/n₂)) ≈ 0,0691',
+			'Statistique : z = (f₁ − f₂) / erreur-type ≈ 2,47 ; sous H₀, Z suit N(0 ; 1).',
+			'p-valeur : P(|Z| ⩾ 2,47) ≈ 0,013',
+			'Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans 1,3 % des cas environ.'
+		]);
+	});
+
+	it('p₁, p_1 et p1 > p2 se lisent', () => {
+		expect(answer('.test p₁ > p₂ ; 58 sur 100 ; 45 sur 110')).toContain(
+			'H₀ : p₁ = p₂    H₁ : p₁ > p₂'
+		);
+		expect(answer('.test p_1 < p_2 ; 58 sur 100 ; 45 sur 110')).toContain('unilatéral à gauche');
+	});
+});
+
+describe('une moyenne, σ connu (test z)', () => {
+	it('d’une liste (SciPy : z = 2,7406, p = 0,00613)', () => {
+		const text = answer('.test μ ≠ 12 ; L ; σ = 0,3', session(MESURES));
+		expect(text.split('\n')).toEqual([
+			'Test d’une moyenne, σ connu (test z), bilatéral',
+			'H₀ : μ = 12    H₁ : μ ≠ 12',
+			'Conditions : 10 valeurs ; le test suppose une population de loi normale, ou un échantillon assez grand (n ⩾ 30).',
+			'x̄ = 12,26   σ = 0,3   erreur-type σ/√n ≈ 0,0949',
+			'Statistique : z = (x̄ − μ₀) / erreur-type ≈ 2,74 ; sous H₀, Z suit N(0 ; 1).',
+			'p-valeur : P(|Z| ⩾ 2,74) ≈ 0,0061',
+			'Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans 0,61 % des cas environ.'
+		]);
+	});
+
+	it('de données résumées (SciPy : z = −1,8257, p = 0,03394)', () => {
+		const text = answer('.test μ < 12 ; moyenne 11,6 ; n 30 ; σ = 1,2 au seuil 5 %');
+		expect(text).toContain('Conditions : 30 valeurs.');
+		expect(text).toContain('p-valeur : P(Z ⩽ −1,83) ≈ 0,034');
+		expect(text).toContain('Région de rejet au seuil 5 % : z < −1,645.');
+		expect(text).toContain('p ≈ 0,034 < 0,05 : au seuil de 5 %, on rejette H₀.');
+	});
+
+	it('sans symboles : mu', () => {
+		expect(answer('.test mu != 12 ; L ; sigma = 0,3', session(MESURES))).toContain(
+			'H₀ : μ = 12    H₁ : μ ≠ 12'
+		);
+	});
+});
+
+// =============================================================================
+// Cas limites
+// =============================================================================
+
+describe('cas limites', () => {
+	it('p-valeur minuscule : jamais « = 0 »', () => {
+		const text = answer('.test p > 0,5 ; 9 000 sur 10 000');
+		expect(text).toContain('p-valeur : P(Z ⩾ 80) < 10⁻³⁰⁰');
+		expect(text).toContain('dans moins de 0,1 % des cas');
+		expect(text).not.toMatch(/= 0(?![,\d])/);
+	});
+
+	it('p-valeur proche de 1', () => {
+		expect(answer('.test p > 0,5 ; 20 sur 100')).toContain('p-valeur : P(Z ⩾ −6) ≈ 1');
+	});
+});
+
+describe('cas limites relevés par la revue', () => {
+	it('σ minuscule : un refus, jamais une exception (statistique infinie)', () => {
+		const tiny = `0,${'0'.repeat(320)}1`;
+		expect(refusal(`.test μ ≠ 5 ; moyenne 4 ; n 30 ; σ = ${tiny}`)).toContain('hors de portée');
+	});
+
+	it('nombres hors de portée : refusés avant le calcul', () => {
+		expect(refusal('.test μ ≠ 1e300 ; moyenne 4 ; n 30 ; σ = 1')).toBeTruthy();
+		expect(refusal('.test μ ≠ 10000000000000 ; moyenne 4 ; n 30 ; σ = 1')).toContain(
+			'hors de portée'
+		);
+		expect(refusal('.test p > 0,5 ; 1 sur 9007199254740991')).toContain('hors de portée');
+	});
+
+	it('conditions non remplies et seuil : la décision selon l’exacte est écrite aussi', () => {
+		// z : p ≈ 0,029 (rejet) ; exacte : P(X ⩽ 2) = 0,0547 (pas de rejet)
+		const lines = answer('.test p < 0,5 ; 2 sur 10 au seuil 5 %').split('\n');
+		expect(lines.at(-2)).toBe('p ≈ 0,029 < 0,05 : au seuil de 5 %, on rejette H₀.');
+		expect(lines.at(-1)).toBe(
+			'Avec la p-valeur exacte, p ≈ 0,055 ⩾ 0,05 : on ne rejetterait pas H₀.'
+		);
+	});
+
+	it('p tout près de α : assez de chiffres pour que la comparaison soit vraie', () => {
+		// SciPy : z = 1,6449 → p = 0,0499952 ; z = 1,645 → p = 0,0499849
+		expect(answer('.test μ > 0 ; moyenne 1,6449 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
+			'p ≈ 0,049995 < 0,05 : au seuil de 5 %, on rejette H₀.'
+		);
+		expect(answer('.test μ > 0 ; moyenne 1,645 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
+			'p ≈ 0,04998 < 0,05 : au seuil de 5 %, on rejette H₀.'
+		);
+	});
+
+	it('deux seuils, deux σ : refusés', () => {
+		expect(refusal('.test p ≠ 0,5 ; 3 sur 10 au seuil 5 % au seuil 1 %')).toBe(
+			'Écris un seul seuil, par exemple au seuil 5 %.'
+		);
+		expect(refusal('.test μ ≠ 12 ; moyenne 11 ; n 30 ; σ = 1 ; σ = 2')).toBe(
+			'σ est écrit deux fois.'
+		);
+	});
+});
+
+// =============================================================================
+// Erreurs
+// =============================================================================
+
+describe('erreurs : le message dit quoi taper', () => {
+	const HYPOTHESIS = 'Écris l’hypothèse H₁, par exemple p > 0,5, μ ≠ 12 ou p1 ≠ p2.';
+
+	it('hypothèse sans signe, sans valeur, ou avec ⩾', () => {
+		expect(refusal('.test p 0,5 ; 58 sur 100')).toBe(HYPOTHESIS);
+		expect(refusal('.test p > ; 58 sur 100')).toBe(HYPOTHESIS);
+		expect(refusal('.test 58 sur 100')).toBe(HYPOTHESIS);
+		expect(refusal('.test p >= 0,5 ; 58 sur 100')).toContain('H₁ s’écrit avec >, < ou ≠');
+		expect(refusal('.test')).toBe(HYPOTHESIS);
+	});
+
+	it('plus de réussites que de tirages', () => {
+		expect(refusal('.test p > 0,5 ; 58 sur 40')).toBe(
+			'58 réussites sur 40 : il ne peut pas y en avoir plus que de tirages.'
+		);
+	});
+
+	it('données d’une proportion absentes ou mal écrites', () => {
+		expect(refusal('.test p > 0,5')).toContain('58 sur 100');
+		expect(refusal('.test p > 0,5 ; 58 / 100')).toContain('58 sur 100');
+		expect(refusal('.test p > 0,5 ; 5,5 sur 100')).toContain('58 sur 100');
+	});
+
+	it('p₀ hors de ]0 ; 1[', () => {
+		expect(refusal('.test p > 1,5 ; 58 sur 100')).toBe(
+			'p₀ = 1,5 : une proportion se teste strictement entre 0 et 1.'
+		);
+		expect(refusal('.test p > 0 ; 58 sur 100')).toContain('strictement entre 0 et 1');
+	});
+
+	it('seuil hors de ]0 % ; 100 %[', () => {
+		expect(refusal('.test p > 0,5 ; 58 sur 100 au seuil 150 %')).toBe(
+			'Le seuil est strictement entre 0 % et 100 %, par exemple au seuil 5 %.'
+		);
+		expect(refusal('.test p > 0,5 ; 58 sur 100 au seuil 0 %')).toContain('strictement');
+	});
+
+	it('σ ⩽ 0', () => {
+		expect(refusal('.test μ ≠ 12 ; L ; σ = 0', session(MESURES))).toBe(
+			'σ = 0 : l’écart type σ doit être strictement positif.'
+		);
+	});
+
+	it('liste inconnue, liste qualitative', () => {
+		expect(refusal('.test μ ≠ 12 ; K ; σ = 1')).toBe('« K » n’est pas une liste de l’atelier.');
+		const words = session({ Q: 'oui ; non ; oui' });
+		expect(refusal('.test μ ≠ 12 ; Q ; σ = 1', words)).toContain('qualitative');
+		expect(refusal('.test μ ≠ 12 ; Q ; σ = 1', words)).toContain('.croiser');
+	});
+
+	it('deux proportions : deux données attendues', () => {
+		expect(refusal('.test p1 ≠ p2 ; 58 sur 100')).toContain('58 sur 100 ; 45 sur 110');
+	});
+
+	it('Student et le khi-deux ne sont pas encore là : le refus le dit', () => {
+		expect(refusal('.test μ ≠ 12 ; L', session(MESURES))).toContain('σ = ');
+		expect(refusal('.test adéquation ; L', session(MESURES))).toContain('pas encore');
+		expect(refusal('.test independance ; L ; M', session(MESURES))).toContain('pas encore');
+	});
+});
+
+// =============================================================================
+// s dans `.stats` (§ 7, Q-L2-8)
+// =============================================================================
+
+describe('.stats écrit σ puis s', () => {
+	it('σ (division par n) puis s (division par n − 1)', () => {
+		const lines = answer('.stats 1 ; 2 ; 3 ; 4 ; 5 ; 6').split('\n');
+		expect(lines.at(-2)).toBe('Écart type σ ≈ 1,71 (division par n)');
+		expect(lines.at(-1)).toBe('Écart type d’échantillon s ≈ 1,87 (division par n − 1)');
+	});
+
+	it('une seule valeur : pas de s', () => {
+		const text = answer('.stats 4 : 1');
+		expect(text).not.toContain('d’échantillon');
+	});
+
+	it('effectifs entiers : s sur l’effectif total', () => {
+		// 1, 1, 3 : σ = √(8/9) ≈ 0,94, s = √(4/3) ≈ 1,15
+		expect(answer('.stats 1 ; 3 : 2 ; 1')).toContain(
+			'Écart type d’échantillon s ≈ 1,15 (division par n − 1)'
+		);
+	});
+});

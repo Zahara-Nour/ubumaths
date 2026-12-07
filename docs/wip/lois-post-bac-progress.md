@@ -419,6 +419,15 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - Revue (Opus) : aucun bloquant. Corrigés : ν de Welch en NaN pour s ≲ 10⁻⁸¹ ou ≳ 10¹⁵⁵ (réécrit sur des rapports) ; résumé non fini ou s < 0 qui passait, ou rendait « s = 0 » ; `pValueOf` acceptait le khi-deux à gauche ; le script n'échouait pas sur un désaccord avec SciPy (arrêt au-delà de 10⁻⁸) ; références de la p-valeur exacte jusqu'à n = 10⁶ ajoutées. **Tranché (David, 2026-12-07, « je te suis »)** : la p-valeur exacte bilatérale garde la structure qui ressemble à celle de SciPy (tolérance 10⁻⁷, dichotomie du côté opposé) : définition de manuel écrite sans lire leur code, et mêmes p-valeurs que R et SciPy ; pas de « double de la plus petite queue », qui s'en écarte pour p₀ ≠ 0,5.
 - Convention : paramètre impossible → `RangeError` (l'appelant l'aura refusé à l'élève, L2b) ; données qui rendent la statistique indéfinie → `Outcome` en échec, message en français.
 
+## PR L2b — `.test` pour les proportions et la moyenne z, s dans `.stats` (2026-12-07)
+
+- `src/lib/atelier/test-command.ts` : lit le seuil (n'importe où, `au seuil 5 %`, `0,05`, `au risque`), H₁ (`≠ > <`, `!=`, `<>`, `mu`, `p₁`, `p_1` ; `⩾` refusé), les données (`58 sur 100`, liste, résumé `moyenne … ; n … ; σ = …`) ; écrit la réponse bâtie pareil (D8). Servie par `SIMULATIONS` (conduite), hors `SCREEN_COMMANDS` : même texte dans `pnpm math`.
+- Arrondis : statistique 2 décimales (`formatApproxValue`), grandeurs 3 chiffres significatifs (au moins 2 décimales), p-valeur 3 décimales (2 chiffres significatifs sous 0,01, `< 10⁻³⁰⁰` si nulle, `≈ 1` au-dessus de 0,9995), valeurs critiques 3 décimales.
+- Q-L2-3 : p-valeur exacte écrite seulement quand une condition manque (avec l'avertissement en tête).
+- Student, deux moyennes, khi-deux : refus « pas encore dans l'Atelier » (L2c, L2e les remplaceront).
+- `.stats` : « Écart type σ ≈ … (division par n) » puis « Écart type d'échantillon s ≈ … (division par n − 1) » ; golden `statistics-commands.golden.json` recapturé (changement voulu).
+- Revue (Sonnet) : corrigés — `RangeError` non attrapée (σ minuscule → statistique infinie : refus, `try/catch` dans `testCommand`) ; nombres bornés (|x| ⩽ 10¹², 10⁹ tirages) ; décision z contredite par l'exacte → ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ » quand les conditions manquent ; « p ≈ 0,05 < 0,05 » → assez de chiffres pour que la comparaison écrite soit vraie (`comparedPValueText`) ; deux seuils ou deux σ refusés.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).

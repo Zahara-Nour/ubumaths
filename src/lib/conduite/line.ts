@@ -98,6 +98,7 @@ import {
 } from '#lib/mathAST/cli/core/typed-line.ts';
 import { crossCommand } from '#lib/atelier/cross.ts';
 import { compareCommand } from '#lib/atelier/compare.ts';
+import { testCommand } from '#lib/atelier/test-command.ts';
 import {
 	LAW_COMMAND_NAMES,
 	lawHeadSentence,
@@ -1281,6 +1282,9 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	filter: (atelier, argument) => filterCommand(atelier, argument),
 	// Comparer deux séries (Q112) : lit des NOMS de listes, pas de hasard
 	compare: (atelier, argument) => compareCommand(atelier, argument),
+	// Test d'hypothèse (lois-post-bac, L2b) : lit H₁ et des NOMS de listes ; du texte
+	// seul, servi aussi sans écran (`pnpm math`)
+	test: (atelier, argument) => testCommand(atelier, argument),
 	// Loi binomiale (Q142) : la scène du bloc ```loi, sans liste créée
 	binomial: lawLine('binomial'),
 	// Lois de maths complémentaires (manche 13, PR c) : même chemin que `.binomiale`

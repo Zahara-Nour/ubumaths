@@ -2100,7 +2100,10 @@ export class WebReplEngine {
 			);
 		}
 
-		const lines = formatSummary(summarized.value, 'internal');
+		const lines = withSampleDeviation(
+			formatSummary(summarized.value, 'internal'),
+			summarized.value
+		);
 		// Les valeurs pleines (PR C8a bis) : pas de fraction pour une valeur calculée
 		// seulement approchée (`sqrt(2)`) ; un effectif approché, ou un nombre trop
 		// long pour une fraction, et ce côté n'en a aucune
@@ -2921,6 +2924,25 @@ function countQuantity(
 		exact: true,
 		...(kept !== null && { fraction: kept.toString() })
 	};
+}
+
+/**
+ * σ puis s dans `.stats` (lois-post-bac, L2b ; phase 0 du lot 2 § 7, Q-L2-8 (a)) :
+ * la ligne de l'écart type devient « Écart type σ ≈ … (division par n) », suivie
+ * de l'écart type d'échantillon s (division par n − 1), celui de Student. Rien
+ * ailleurs : la vue Données et les blocs gardent σ seul (`formatSummary`).
+ * Un effectif total de 1 : pas de s.
+ */
+function withSampleDeviation(lines: string[], summary: Summary): string[] {
+	const head = lines.slice(0, -1);
+	const sigma = `Écart type σ ${formatApproxValue(summary.deviation, 'internal')} (division par n)`;
+	if (summary.count < 2) return [...head, sigma];
+	const s = Math.sqrt((summary.variance * summary.count) / (summary.count - 1));
+	return [
+		...head,
+		sigma,
+		`Écart type d’échantillon s ${formatApproxValue(s, 'internal')} (division par n − 1)`
+	];
 }
 
 /** Les indicateurs de `.stats`, rangés : la valeur, son écriture, sa fraction. */

@@ -153,6 +153,7 @@ Ceux du code et de l'interface :
 | `src/lib/atelier/cross.ts`                 | `.croiser` (tableau croisé de deux listes qualitatives)                                                                              |
 | `src/lib/atelier/filter.ts`                | `.filtrer` (critère `=`, `≠`, `<`… avec `et`, `ou`, `non`)                                                                           |
 | `src/lib/atelier/compare.ts`               | `.comparer` (indicateurs de deux séries, sans phrase de conclusion)                                                                  |
+| `src/lib/atelier/test-command.ts`          | `.test` (lois post-bac, L2b) : H₁, seuil, données lus ; réponse bâtie pareil (D8), texte seul, aussi dans `pnpm math`                |
 | `src/lib/mathAST/cli/core/law-commands.ts` | Les cinq lois, au registre (PR C8b) : `lawCommand`, `P(X ⩽ 3)` seul (`lawEvent`), `E(X)` (`lawMoment`), questions (`lawQueries`)     |
 | `src/lib/atelier/chart.ts`                 | Diagramme en bâtons / barres d'une liste (vue Données)                                                                               |
 | `src/lib/atelier/pairs.ts`                 | Deux listes appariées par LIGNE (P1) : `commonRows`, `valuesOn` (ceux du registre, `context-lists.ts`, PR C7a), `lawMismatchMessage` |

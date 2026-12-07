@@ -359,7 +359,7 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 			const result = engine.execute('.stats 1, 2, 3, 4, 5');
 
 			expect(result.success).toBe(true);
-			expect(result.output).toContain('Écart type ≈ 1.41');
+			expect(result.output).toContain('Écart type σ ≈ 1.41 (division par n)');
 			expect(result.output).toContain('Variance = 2');
 		});
 
@@ -381,7 +381,9 @@ describe('WebReplEngine - Statistics (Phase 4)', () => {
 
 			// Mean 12; squared deviations 0, 9, 9 → 18/3 = 6
 			expect(result.output).toMatch(/Variance = 6\b/);
-			expect(result.output).toContain('Écart type ≈ 2.45');
+			expect(result.output).toContain('Écart type σ ≈ 2.45 (division par n)');
+			// s (division par n − 1) vient APRÈS σ, nommé (lois-post-bac, L2b, Q-L2-8)
+			expect(result.output).toContain('Écart type d’échantillon s = 3 (division par n − 1)');
 		});
 
 		// Depuis le lot 5, toutes les lignes sont écrites : la dispersion d'une
