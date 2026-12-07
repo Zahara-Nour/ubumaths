@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, à l'ouverture (session lancée par `pnpm ecarts lancer`)._
+_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
 
-- **État** : écarts sondés le 2026-12-07 (tableau ci-dessous) ; V157 corrigé depuis (à clore au registre) ; phase 0 tranchée (« ok » sur tout) ; trois agents `mathast-expert` lancés (A : L137-L139 ; B : V151, V204, V208 ; C : V152, V153, V154, V216, V217).
-- **Prochaine action** : rapports des agents → check:incremental, types:cliquet, revue `code-reviewer` (Opus) → PR.
-- **En attente de David** : rien (phase 0 tranchée le 2026-12-07).
-- **Pièges en cours** : sondes par `pnpm math` (= conduite de l'Atelier) ; latents par un script `tsx` hors du dépôt (`pnpm exec tsx <script>` depuis le worktree, sans `--tsconfig`).
+- **État** : les 11 écarts sont corrigés et commités sur la branche (3 agents `mathast-expert`), doc système à jour. Revue Opus 1 → corrigée (x|x| en 0, tolérance flottante, lettre de la condition) ; revue Opus 2 de `derivativeAt` → en cours de correction (dérivée d'ordre ≥ 2 de |x| en 0, ⌊u⌋ multiplié qui reste dérivable, tangente qui contredit g'(0), comparaison exacte).
+- **Prochaine action** : commiter la correction de la revue 2, la relire (`git show`), suites `test:server` des zones touchées, PR, `pnpm pr:merger`.
+- **En attente de David** : rien (point mineur proposé : `.dériver abs(x) avec x ≥ 0` → 1 sans phrase sur la dérivée à droite en 0).
+- **Pièges en cours** : sondes par `pnpm math` ; latents par `pnpm exec tsx <script>` depuis le worktree.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-commandes` · `fix/ecarts-mathast-commandes`.
 
 ## Sonde du 2026-12-07 (avant tout code)
@@ -46,3 +46,12 @@ registre des écarts ; à Q-H2, David a demandé « pourquoi .dériver ne devrai
 3. **V153, V154** : **lire** `avec` et `dans`. `.limite 1/x en 0 avec x > 0` → `+∞` (comme `0+`) ; `.réciproque x^2 avec x > 0` → comme `sur ]0;+∞[` → `√x` ; `dans [0;+∞[` comme `sur`.
 4. **V204** : `g(x) = |x−2|`, `g'(3)` → `1` (loin du point anguleux) ; au point anguleux, la vraie raison (« la valeur absolue n'est pas dérivable en 2 »). **V208** : `.tangente abs(x) en -3` → `y = -x` exacte.
 5. **V216** : `.résoudre 2+2` → « L'entrée doit être une équation, comme 2x + 3 = 0. » ; **V217** : `.dériver` seul → « Rien à dériver : écris une expression après « dériver », comme dériver x^3. »
+
+### 2026-12-07 — corrections, revues
+
+- A : L138, L139 (parseurs Pratt et RD : `^`, `_`, `!` sous la fonction sans parenthèses) ; L137 (drapeau `canonicalOpaquePowers` de `normalize.ts`, chemins d'équivalence seulement : la version générale changeait des écritures affichées).
+- B : V151, V204, V208 (`differentiation/local-formula.ts`, `hypotheses/signed-line.ts`), partie entière comprise.
+- C : V152 (`simplifyWithCondition` depuis `.développer`), V153, V154 (lecteur de `hypotheses/`), V216, V217.
+- Revue Opus 1 : x|x| en 0 refusé à tort, tolérance 1e-9, point affiché `1:/2`, condition sur une autre lettre appliquée à la variable → corrigés.
+- Revue Opus 2 (`derivativeAt`) : voir « Reprendre ici ».
+- Non inscrit (pas de cas réel) : les autres commandes tapées seules (`.simplifier`, `.intégrer`…) gardent la phrase de lecture ratée.
