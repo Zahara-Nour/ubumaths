@@ -56,7 +56,11 @@ montrée par la carte d'une mesure).
   conduite n'y devine aucune lettre, le registre lit les deux inconnues). La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
   (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
-  ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. `S = X + Y`,
+  ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Une loi
+  déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
+  2026-12-07) est lue dans `computeInput` par `lawDeclarationOf` et passe par `runCommand` sous
+  la forme de sa commande (`declaredLawLine`, `.binomiale X 10 0,5`) ; `X = B(10 ; 0,5)` y est
+  refusé, sauf si B est une fonction de l'atelier. `S = X + Y`,
   X et Y des variables aléatoires retenues (PR L1e), est lu par `lawSumLine` avant la lecture des
   définitions : la loi de S retenue comme celle d'une commande de loi ; `S = X − Y`, `2X + 1`,
   `C = B + X` (B une valeur : « B est déjà une valeur, pas une variable aléatoire ») refusés ;
