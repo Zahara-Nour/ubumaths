@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3752 (L2a mergée)._
+_Mis à jour le 2026-12-07, après #3753 (L2b mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a mergée (#3752) : calcul des tests, des intervalles et de s dans `src/lib/statistics/` (`sample.ts`, `hypothesis-tests.ts`, `confidence.ts`), rien de branché.
-- **Prochaine action** : L2b — `.test` dans l'Atelier pour les proportions et la moyenne z (lecture de H₁, du seuil, des données ; réponse bâtie pareil, D2 et D8), s dans `.stats` (§ 7). Worktree `ubumaths-wt-lois-post-bac-l2b` à créer.
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
-- **Worktree / branche** : aucun (L2a retiré après merge).
+- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées.
+- **Prochaine action** : L2c — Student dans `.test` : un échantillon (liste ou résumé `moyenne ; s ; n`), deux (Welch par défaut, `variances égales`), apparié (`; apparié`, différences écrites) ; remplacer les refus « pas encore » (`STUDENT_LATER`, `TWO_MEANS_LATER`) ; loi T(ν) dans la ligne « sous H₀ » (aujourd'hui écrite N(0 ; 1) en dur dans `answerText`). Worktree `ubumaths-wt-lois-post-bac-l2c` à créer.
+- **En attente de David** : dire s'il préfère que la p-valeur EXACTE décide seule quand les conditions d'une proportion manquent (aujourd'hui : décision z, puis la ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ »).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome` ; le Write peut écrire `\u202f` en caractère littéral (oxlint `no-irregular-whitespace` au pre-push) ; `\s` le couvre déjà.
+- **Worktree / branche** : aucun (L2b retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -451,3 +451,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-07 : phase 0 du lot 2 écrite (tests, intervalles de confiance, représentations D6, s de D1) ; questions Q-L2-1 à Q-L2-8 posées à David.
 - 2026-12-07 : phase 0 du lot 2 validée par David (« je valide ») : Q-L2-1 à Q-L2-8 en (a) ; lot 2 découpé en 8 PR (L2a à L2h).
 - 2026-12-07 : L2a mergée (#3752) ; p-valeur exacte bilatérale gardée telle quelle (David, « je te suis »).
+- 2026-12-07 : L2b mergée (#3753) : `.test` (proportions, moyenne z), s dans `.stats`.
