@@ -53,6 +53,12 @@ describe('la ligne de loi refaite avec les valeurs du moment (followLaw)', () =>
 		expect(law.chart.indicators).toContain('P(Y ⩽ 6) ≈ 0,841');
 	});
 
+	it('une valeur négative s’écrit avec le vrai signe moins, comme la loi', () => {
+		const made = session('m = 5', 's = 2', LINE);
+		slide(made, 'm', -5);
+		expect(followed(made, LINE).text).toBe('Avec m = −5, s = 2 : Y suit N(−5 ; 4)');
+	});
+
 	it('ne change rien : la loi retenue reste celle de la ligne tapée', () => {
 		const made = session('m = 5', 's = 2', LINE);
 		slide(made, 'm', 4);

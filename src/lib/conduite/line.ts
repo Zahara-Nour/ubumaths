@@ -1069,7 +1069,8 @@ export function followLaw(session: LineSession, line: string): FollowedLaw | nul
 	if (result.kind !== 'commande' || result.chart?.kind !== 'loi' || law === null) return null;
 	const values = cited.map((name) => {
 		const value = runInput(quiet, name);
-		return `${name} = ${value.kind === 'calcul' ? value.output : '?'}`;
+		// Le vrai signe moins, comme la loi l'écrit (`N(−5 ; 1)`)
+		return `${name} = ${value.kind === 'calcul' ? value.output.replace(/-/g, '−') : '?'}`;
 	});
 	return {
 		ok: true,

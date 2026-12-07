@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { calc, openAtelier } from './helpers/atelier';
+import { calc, cardLocator, openAtelier } from './helpers/atelier';
 
 /**
  * Les lois post-bac dans l'Atelier (chantier lois-post-bac, PR L1b)
@@ -404,4 +404,80 @@ test('poignées : la souris, la probabilité, Écrire, les bâtons', async ({ pa
 	await page.mouse.up();
 	await expect(phrase).toHaveText(/^P\(1 ⩽ Y ⩽ \d,\d+\) ≈ 0,\d+$/);
 	await normal.line.screenshot({ path: info.outputPath('poignees-telephone.png') });
+});
+
+/**
+ * Les paramètres au curseur (PR L1h, phase 0 § 6h) : `.normale Y m s`, puis le
+ * curseur de `m` → le dessin suit et dit « Avec m = … », la réponse de la ligne
+ * reste (Q-H-1) ; pendant un glissé à la souris le cadre ne rétrécit pas ; une
+ * valeur interdite montre le refus à la place du dessin ; `P(Y ⩽ 1)` tapé
+ * ensuite lit la loi du moment (Q-H-2).
+ */
+test('paramètres au curseur : le dessin suit, le cadre tient, le refus, la loi du moment', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'm = 0');
+	await calc(page, 's = 1');
+	const law = await calc(page, '.normale Y m s P(1 ⩽ Y ⩽ 2)');
+	expect(law.refused).toBe(false);
+	await expect(law.line.locator('.reponse')).toContainText('Y suit N(0 ; 1)');
+	await expect(law.line.locator('.suivi')).toHaveCount(0);
+	await law.line.screenshot({ path: info.outputPath('curseur-depart.png') });
+
+	// Une ligne de loi n'est pas un objet : m n'est pas un paramètre, son curseur
+	// s'affiche par le menu de sa carte (⋮ → Curseur)
+	await cardLocator(page, 'm').getByRole('button', { name: 'Options de m', exact: true }).click();
+	await page.getByRole('menuitemcheckbox', { name: 'Curseur' }).click();
+	await page.keyboard.press('Escape');
+
+	// Au clavier : m de 0 à 0,5
+	const slider = page.getByRole('slider', { name: 'Curseur de m' });
+	await slider.focus();
+	for (let press = 0; press < 5; press++) await slider.press('ArrowRight');
+	await expect(slider).toHaveAttribute('aria-valuetext', 'm = 0,5');
+	const sentence = law.line.locator('.suivi');
+	await expect(sentence).toHaveText('Avec m = 0,5, s = 1 : Y suit N(0,5 ; 1)');
+	await expect(law.line.locator('figure.stat-figure').first()).toContainText(
+		'P(1 ⩽ Y ⩽ 2) ≈ 0,242'
+	);
+	// La ligne tapée ne change pas (Q-H-1)
+	await expect(law.line.locator('.reponse')).toContainText('Y suit N(0 ; 1)');
+	await law.line.screenshot({ path: info.outputPath('curseur-clavier.png') });
+
+	// À la souris : le cadre ne rétrécit pas pendant le glissé, il rétrécit au relâchement
+	const ticks = () =>
+		law.line.locator('figure.stat-figure').first().locator('svg text').allTextContents();
+	const before = await ticks();
+	const thumb = (await slider.boundingBox())!;
+	const y = thumb.y + thumb.height / 2;
+	await page.mouse.move(thumb.x + thumb.width / 2, y);
+	await page.mouse.down();
+	await page.mouse.move(thumb.x + thumb.width / 2 - 60, y, { steps: 12 });
+	const during = await ticks();
+	await law.line.screenshot({ path: info.outputPath('curseur-pendant.png') });
+	await page.mouse.up();
+	await expect(sentence).toContainText('Avec m = −');
+	const after = await ticks();
+	await law.line.screenshot({ path: info.outputPath('curseur-relache.png') });
+	// Pendant : le bord droit d'avant reste (le cadre s'est élargi vers la gauche)
+	expect(during.at(-1)).toBe(before.at(-1));
+	expect(after).not.toEqual(during);
+
+	// Une valeur interdite : le refus à la place du dessin, puis le dessin revient
+	await calc(page, 's = 0');
+	await expect(law.line.locator('.suivi.refus')).toHaveText('σ est un nombre strictement positif');
+	await expect(law.line.locator('figure.stat-figure')).toHaveCount(0);
+	await law.line.screenshot({ path: info.outputPath('curseur-refus.png') });
+	await calc(page, 's = 2');
+	await expect(law.line.locator('.suivi.refus')).toHaveCount(0);
+	await expect(law.line.locator('figure.stat-figure').first()).toBeVisible();
+
+	// `P(Y ⩽ 1)` tapé ensuite : la loi du moment (Q-H-2)
+	await calc(page, 'm = 0');
+	const typed = await calc(page, 'P(Y ⩽ 1)');
+	expect(typed.text).toContain('P(Y ⩽ 1) ≈ 0,691');
 });
