@@ -1,24 +1,18 @@
 ---
 title: Lot d'écarts calc-saisie — journal
 date: 2026-12-06
-status: corrections faites, PR à ouvrir
+status: clos le 2026-12-07 (#3744)
 ---
 
 # Lot `calc-saisie` : journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant la PR._
+_Mis à jour le 2026-12-07, après #3744._
 
-- **État** : les 8 écarts corrigés sur la branche, tests verts (rouges vérifiés sans la correction
-  pour Suites et Résoudre), vus à l'écran dans Chrome par le lien du tailnet ; doc
-  `docs/systeme/calculatrice.md` à jour.
-- **Prochaine action** : PR, CI, merge ; puis barrer V230 à V235, V244, V245 au registre et clore
-  le lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : au clavier, MathLive écrit `\,avec\,`, `20\,\%\,de\,80` et
-  `1\,000\,\frac{000}{4}` (la touche / ne prend que le dernier groupe) : tester avec ces formes.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-calc-saisie` · `fix/ecarts-calc-saisie`.
+- **État** : lot fini ; les 8 écarts barrés au registre ; journal archivé.
+- **Prochaine action** : aucune. Les écritures des lois (outils 117 et 118) sont au lot `lois-ecriture`.
+- **En attente de David** : rien. · **Pièges en cours** : aucun.
 
 ## Vérification des écarts (2026-12-06)
 
@@ -97,3 +91,4 @@ avant : `\arccos(0,5)^2` en DEG donne 3600.
 - 2026-12-06 : lot pris par `pnpm ecarts lancer` ; écarts rejoués ; phase 0 posée.
 - 2026-12-07 : phase 0 tranchée (Q-S-4 en trois questions) ; outils 117 et 118 rangés sur `main` ;
   corrections, tests, vérification à l'écran, doc système.
+- 2026-12-07 : #3744 mergée ; écarts barrés ; lot clos, journal archivé.
