@@ -193,6 +193,11 @@ import {
 	type HypothesisSplit
 } from '#lib/mathAST/hypotheses/index.ts';
 import {
+	lineUnderSigns,
+	outputWithTypedExpression,
+	type SignedLine
+} from '#lib/mathAST/hypotheses/signed-line.ts';
+import {
 	answerForConditions,
 	restrictionSuffix,
 	type UnderCondition
@@ -2626,13 +2631,29 @@ export function runInput(
 	const split = provenance === 'text' ? hypothesisOf(session, text) : null;
 	if (split !== null && !split.reading.ok) return { kind: 'refus', message: split.reading.message };
 	const line = split === null ? text : split.split.expression;
-	const computed = computeInput(session, line, provenance);
+	// V151 : sous l'hypothèse, |u| vaut u ou −u quand le signe de u est connu
+	const signed =
+		split !== null && split.reading.ok
+			? lineUnderSigns(line, split.command, split.reading.hypotheses, (expression) =>
+					astOf(expression, 'text', session.atelier.functionNames)
+				)
+			: null;
+	const computed = withTypedExpression(
+		computeInput(session, signed?.line ?? line, provenance),
+		signed
+	);
 	const assumed =
 		split === null || !split.reading.ok
 			? computed
 			: split.command === 'diff'
 				? derivativeUnder(computed, text, split.reading.hypotheses)
-				: withHypotheses(computed, text, split.reading.hypotheses, split.split.written);
+				: withHypotheses(
+						computed,
+						text,
+						split.reading.hypotheses,
+						split.split.written,
+						signed !== null
+					);
 	return resultWithDegreeSign(
 		resultWithDecimalComma(
 			measureLine(
@@ -2754,6 +2775,12 @@ function hypothesisOf(
 	};
 }
 
+/** La réponse calculée sur l'écriture remplacée (V151) dit l'expression tapée. */
+function withTypedExpression(result: CalcResult, signed: SignedLine | null): CalcResult {
+	if (signed === null || result.kind !== 'commande') return result;
+	return { ...result, output: outputWithTypedExpression(result.output, signed) };
+}
+
 /**
  * `.dériver … avec x > 0` : la restriction effacée que l'hypothèse garantit
  * n'est plus dite ; le reste l'est encore, sans phrase à côté (le même calcul
@@ -2781,13 +2808,16 @@ function withHypotheses(
 	result: CalcResult,
 	typed: string,
 	hypotheses: Hypotheses,
-	written: string
+	written: string,
+	signed = false
 ): CalcResult {
 	if (result.kind !== 'calcul' && result.kind !== 'commande') return result;
 	const echoed = { ...result, input: typed };
 	const alternative = result.alternative;
 	// Le verdict est celui du moteur (`mathAST/hypotheses`), le même que le registre
 	const verdict = hypothesisVerdict(alternative?.domain, hypotheses, written);
+	// L'hypothèse a déjà servi, au signe de |u| (V151) : « ne change rien » serait faux
+	if (signed && verdict.kind === 'useless') return echoed;
 	if (alternative === undefined || verdict.kind !== 'applied') {
 		// Une expression tapée ne factorise pas : `.simplifier` le fait (revue)
 		const note =

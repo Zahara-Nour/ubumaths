@@ -33,6 +33,9 @@ import { isRelation } from '../../guards';
 import { dependsOnMessage, lettersText } from './parameter-refusal';
 import { readableText, withPiSymbol } from './limit-answer';
 import { readWrittenSet } from './written-set';
+import { intervalWord } from './interval-words';
+import { parse } from './pipeline';
+import { readHypotheses, splitHypotheses } from '../../hypotheses';
 
 // =============================================================================
 // Types
@@ -72,6 +75,9 @@ const DANGLING_SUR = /(?<![A-Za-z\\])sur\s*$/;
 /** La lettre d'une fonction quand rien ne la dit. */
 const DEFAULT_LETTER = 'x';
 
+/** Un nom cité seul (`f`, `u_1`) : une fonction de la session, rangée en x. */
+const NAME_ALONE = /^[A-Za-z](?:_\d+)?$/;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -89,6 +95,43 @@ export function reciprocalLineRefusal(body: string): string | null {
 	const before = typed.slice(0, dangling.index).trim();
 	if (before === '') return RECIPROCAL_MISSING;
 	return `Il manque l'intervalle après « sur » : .réciproque ${before} sur [0;+∞[, par exemple.`;
+}
+
+/**
+ * La ligne coupée : la fonction, et l'ensemble où on la prend — écrit après
+ * « sur » (ou « pour »), ou donné par `avec` / `dans` (V154, David,
+ * 2026-12-07) : `x^2 avec x > 0` se lit `x^2 sur ]0 ; +∞[`. La condition est
+ * lue comme celle de `.simplifier … avec` (`mathAST/hypotheses`).
+ */
+export function reciprocalLineParts(
+	typed: string
+):
+	| { readonly ok: true; readonly body: string; readonly on?: string }
+	| { readonly ok: false; readonly message: string } {
+	const word = intervalWord(typed.trim(), 'detect');
+	if (word !== null) return { ok: true, body: word.before.trim(), on: word.after.trim() };
+	const split = splitHypotheses(typed.trim());
+	if (split === null) return { ok: true, body: typed.trim() };
+	const ast = parse(split.expression).ast;
+	const letters = ast === undefined ? [] : [...getVariables(hideIndexedNames(ast, latinBase).node)];
+	const letter = variableAmong(letters);
+	const read = readHypotheses(split, new Set([letter]));
+	if (!read.ok) return read;
+	// La condition ne vaut que sur la variable (revue : `avec y > 0` devenait x > 0) ;
+	// une fonction de la session citée seule (`f`) est rangée en x (#905)
+	const named = [...read.hypotheses.keys()];
+	const own =
+		named.length === 1 &&
+		(named[0] === letter ||
+			(NAME_ALONE.test(split.expression.trim()) && named[0] === DEFAULT_LETTER));
+	const domain = own ? read.hypotheses.get(named[0]) : undefined;
+	if (domain === undefined) {
+		return {
+			ok: false,
+			message: `« ${split.keyword} ${split.written} » doit porter sur ${letter}, la variable de la fonction.`
+		};
+	}
+	return { ok: true, body: split.expression, on: formatInterval(domain) };
 }
 
 /**

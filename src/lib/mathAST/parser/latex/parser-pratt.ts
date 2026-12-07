@@ -2344,9 +2344,17 @@ class PrattParser {
 	 * L'argument d'une fonction écrite sans parenthèses, avec la puissance qui le suit :
 	 * `\ln 5^2` est ln(5²), `\sin x^2` est sin(x²), comme dans les manuels (V39, décision
 	 * de David du 2026-11-03). `\ln(5)^2` garde sa lecture, (ln 5)².
+	 * L'indice et la factorielle suivent la même règle : `\ln u_n` est ln(uₙ), `\ln x!`
+	 * est ln(x!) (L138, L139) ; l'argument se lit comme il se lirait seul (`x^2_1`, `x!^2`).
 	 */
 	private withFollowingPower(arg: MathNode): MathNode {
-		return this.check('CARET') ? this.parseSuperscript(arg) : arg;
+		let node = arg;
+		while (true) {
+			if (this.check('CARET')) node = this.parseSuperscript(node);
+			else if (this.check('UNDERSCORE')) node = this.parseSubscript(node);
+			else if (this.check('EXCLAMATION')) node = this.parseFactorial(node);
+			else return node;
+		}
 	}
 
 	/**

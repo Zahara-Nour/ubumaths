@@ -23,6 +23,7 @@ import type { CalculationContext } from './calculation-context';
 import type { ErrorCode } from '../types';
 import { getVariables, substitute } from '../../eval/substitute';
 import { differentiate } from '../../differentiation';
+import { derivativeAt, NotDifferentiableAt } from '../../differentiation/local-formula';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
 import { simplify } from '../../simplify/simplify';
 import { mapNode } from '../../transforms';
@@ -247,6 +248,8 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 	const free = [...getVariables(ast)].some((name) => !context.values.has(name));
 	let divisionByZero = false;
 	let underivable: string | null = null;
+	/** Le point où la dérivée n'existe pas, et pourquoi (`g'(2)`, g(x) = |x − 2|) */
+	const notDifferentiableAt: string[] = [];
 	let replaced = inverses.replaced;
 	const read = mapNode(ast, (node) => {
 		if (isVariable(node)) {
@@ -267,8 +270,17 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 		if (order >= 1) {
 			if (parameter !== 'x' || node.args.length > 1) return node;
 			try {
-				body = derivativeOf(body, order);
-			} catch {
+				// En un point (`g'(3)`) : la formule de g près de ce point, |u| = u ou
+				// −u, ⌊u⌋ constant (V204) ; au point anguleux, la vraie raison
+				const [at] = node.args;
+				body =
+					at !== undefined && getVariables(at).size === 0
+						? derivativeAt(body, parameter, at, derivativeOf, order)
+						: derivativeOf(body, order);
+			} catch (error) {
+				if (error instanceof NotDifferentiableAt && error.studentMessage !== undefined) {
+					notDifferentiableAt.push(error.studentMessage);
+				}
 				underivable ??= node.name;
 				return node;
 			}
@@ -288,6 +300,14 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 		// Hors du plafond de calcul, l'appel reste écrit (`a/2^{30000000}` figeait 51 s)
 		return pendingCited && !isTooLongToCompute(value) ? simplify(value).result : value;
 	});
+	const [reason] = notDifferentiableAt;
+	if (reason !== undefined) {
+		return {
+			reads: 'refusal',
+			message: reason.charAt(0).toUpperCase() + reason.slice(1),
+			code: 'NOT_DIFFERENTIABLE'
+		};
+	}
 	if (underivable !== null) {
 		return {
 			reads: 'refusal',

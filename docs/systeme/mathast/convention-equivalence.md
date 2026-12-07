@@ -321,6 +321,7 @@ Plutôt que de la changer (800-1 200 lignes, écarté le 2026-09-29), trois règ
 - **Base numérique négative** (`mergeNegativeBasePowers`) : `a^{u+k} = a^u·a^k` (k entier) et
   `(a^u)^p(a^v)^q = a^{pu+qv}` (p, q entiers), vrais partout où les deux membres existent.
   `5(-2)^n ≡ -10(-2)^{n-1}`. `(-2)^{2n} ≢ 4^n` (en n = ½ : −2 contre 2).
+- **Exposant opaque** (L137, 2026-12-07) : le drapeau `canonicalOpaquePowers` de `normalize.ts`, posé par `equivalenceForm` et par la comparaison seuls, bâtit la puissance sur sa base et son exposant mis sous forme normale : `x^{i/2} ≡ x^{\frac12 i}`, `x^{y+1} ≡ x^{1+y}`. Sur le chemin de l'affichage il reste éteint : `x^{1.5}` et `\ln(0.1)` gardent l'écriture de l'élève.
 - **Base variable** : **aucune règle** sans hypothèse — `x^a·x^b ≢ x^{a+b}`, `(x^2)^n ≢ x^{2n}`
   (supposer x > 0 d'office donnerait un faux positif en x = −1, n = ½). Tranché par l'ADR 0012 :
   reconnu quand le modèle déclare l'**hypothèse de l'énoncé** x > 0 (section suivante).

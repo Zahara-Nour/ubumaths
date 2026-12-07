@@ -60,8 +60,8 @@ Une fonction usuelle sans parenthèses dans l'expression (`.évaluer ln x en x=1
 
 - `[…]` = facultatif. Ordre des mots-clés libre (`en 1 ordre 3` accepté).
 - **`.tangente`** (PR C10b-3 de `registre-reference`, 2026-12-04) : l'équation réduite, exacte
-  (`y = 4cos(4)x + …`) ; dérivée non calculable (`|x-2|`, partie entière) → pentes mesurées à
-  gauche et à droite : égales, « Tangente approchée : y ≈ x - 2 » ; différentes, refus « Pas de
+  (`y = 4cos(4)x + …`) ; dérivée non calculable (`max(x, 0)` en 0) → pentes mesurées à
+  gauche et à droite (|u| et ⌊u⌋ hors de leurs points anguleux ou de saut : tangente exacte, `abs(x) en -3` → `y = -x`) : égales, « Tangente approchée : y ≈ x - 2 » ; différentes, refus « Pas de
   tangente en 2 : la courbe fait un angle (pente -1 à gauche, 1 à droite). » ; pente infinie
   (`sqrt(x)`, `x^(2/3)` en 0) → « Tangente verticale en 0 : x = 0 ». Le point peut être une
   valeur exacte sans variable (V207, 2026-12-04) : `en π/4`, `en 2\pi/3`, `en -π/6`, `en e`,

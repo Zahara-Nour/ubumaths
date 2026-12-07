@@ -173,6 +173,14 @@ export interface NormalizeContext {
 	 * comportement est celui d'avant les hypothèses.
 	 */
 	readonly assumptions?: AssumptionOracle;
+	/**
+	 * Puissance opaque (exposant non rationnel) bâtie sur sa base et son exposant
+	 * mis sous forme normale, pour que `x^{i/2}` rencontre `x^{\frac12 i}` et
+	 * `x^{y+1}` rencontre `x^{1+y}` (écart L137). Posé par `equivalenceForm` seul :
+	 * sur le chemin de l'affichage, le nœud opaque est rendu tel quel par
+	 * `denormalize`, et l'écriture de l'élève (`x^{1.5}`, `\ln(0.1)`) doit rester.
+	 */
+	readonly canonicalOpaquePowers?: boolean;
 }
 
 /**
@@ -2435,7 +2443,9 @@ export function equivalenceForm(node: MathNode, ctx?: NormalizeContext): NormalF
 		abortChecker: ctx?.abortChecker
 	});
 	const form = canonicalizeDenominatorExponentials(
-		promoteEulerPowers(mergeNegativeBasePowers(normalize(withArcs, ctx), ctx)),
+		promoteEulerPowers(
+			mergeNegativeBasePowers(normalize(withArcs, { ...ctx, canonicalOpaquePowers: true }), ctx)
+		),
 		ctx
 	);
 	return reducePythagorasInNormalForm(form, ctx);
@@ -2865,7 +2875,8 @@ export function equivalenceForms(
 		return [equivalenceForm(a, ctx), equivalenceForm(b, ctx)];
 	} catch (error) {
 		if (error instanceof PythagoreanReductionError) {
-			return [normalize(a, ctx), normalize(b, ctx)];
+			const comparisonCtx: NormalizeContext = { ...ctx, canonicalOpaquePowers: true };
+			return [normalize(a, comparisonCtx), normalize(b, comparisonCtx)];
 		}
 		throw error;
 	}
@@ -3177,8 +3188,15 @@ function normalizeNode(node: MathNode, ctx?: NormalizeContext): NormalForm {
 				return normalizeSymbolicPower(node.base, ratExp, ctx);
 			}
 
-			// General case: treat as opaque term
-			return normalizeOpaqueNode(node);
+			// Cas général : terme opaque. Pour la comparaison seule
+			// (`canonicalOpaquePowers`), bâti sur la base et l'exposant mis sous forme
+			// normale, comme les arguments d'une fonction (`canonicalizeFunctionNode`) :
+			// sur l'arbre brut, `x^{i/2}` ≢ `x^{\frac12 i}` (son tidy) et `x^{y+1}` ≢
+			// `x^{1+y}` (écart L137).
+			if (!ctx?.canonicalOpaquePowers) return normalizeOpaqueNode(node);
+			return normalizeOpaqueNode(
+				superscript(denormalize(baseForm), denormalize(normalizeNode(node.superscript, ctx)))
+			);
 		}
 
 		case 'function': {

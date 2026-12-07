@@ -28,12 +28,13 @@ import type {
 } from '#lib/mathAST/cli/core/calculation-context.ts';
 import type { RecurrenceSequence } from '#lib/mathAST/cli/core/eval-state.ts';
 import type { ContextList } from '#lib/mathAST/cli/core/context-lists.ts';
-import { substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
+import { getVariables, substitute, substituteAll } from '#lib/mathAST/eval/substitute.ts';
 import { substituteFunction } from '#lib/mathAST/eval/function-bindings.ts';
 import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { number } from '#lib/mathAST/factory.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
+import { derivativeAt, NotDifferentiableAt } from '#lib/mathAST/differentiation/local-formula.ts';
 import {
 	finalDerivative,
 	finalDerivativeOf
@@ -662,16 +663,28 @@ function expandedCopy(
 	) {
 		const target = functions[current.name];
 		if (target !== undefined) {
-			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
-			let derived = target.expression;
-			for (let order = 0; order < (current.derivativeOrder ?? 1); order++) {
-				// La forme finale de f′, celle des corrections et de `.dériver`
-				// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
-				// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
-				derived = finalDerivative(differentiate(derived), target.expression);
-			}
-			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			const args = current.args ?? [];
+			// `g'(3)` avec g(x) = |x − 2| : en un point, la formule de g près de ce
+			// point (|u| = u ou −u, ⌊u⌋ constant) se dérive (V204) ; au point
+			// anguleux, `NotDifferentiableAt` dit pourquoi
+			const at = args.length === 1 && getVariables(args[0]).size === 0 ? args[0] : null;
+			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
+			const orders = current.derivativeOrder ?? 1;
+			const derive = (formula: MathNode, times: number): MathNode => {
+				let derived = formula;
+				for (let order = 0; order < times; order++) {
+					// La forme finale de f′, celle des corrections et de `.dériver`
+					// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
+					// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
+					derived = finalDerivative(differentiate(derived), target.expression);
+				}
+				return derived;
+			};
+			const derived =
+				at === null
+					? derive(target.expression, orders)
+					: derivativeAt(target.expression, target.parameters[0] ?? 'x', at, derive, orders);
+			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			if (args.length === 0) return expandDerivatives(derived, functions, reciprocals);
 			// ⚠️ Une seule passe : `f'(2x)` remplace x par 2x, puis plus rien —
 			// itérer donnait cos(1024x) (2026-10-06)
@@ -1018,6 +1031,11 @@ function substitutedTree(
 	} catch (error) {
 		// `g(x) = f⁻¹(x)` avec f non bijective : le refus de `.réciproque f`
 		if (error instanceof ReciprocalUnavailable) return { ok: false, message: error.message };
+		// `g'(2)` avec g(x) = |x − 2| : la vraie raison (V204)
+		if (error instanceof NotDifferentiableAt && error.studentMessage !== undefined) {
+			const reason = error.studentMessage;
+			return { ok: false, message: reason.charAt(0).toUpperCase() + reason.slice(1) };
+		}
 		const derivative = derivativeOf(name);
 		return {
 			ok: false,

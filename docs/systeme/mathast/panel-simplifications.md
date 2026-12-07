@@ -136,7 +136,7 @@ Le moteur pédagogique a aussi `exp-n-ln` : `e^{n \ln x} = xⁿ`, n entier (tidy
 changent le domaine passent au bouton « Simplifier pour … ». La réponse de `.simplifier`, dans l'Atelier comme au registre, est
 `simplifyKeepingDomain` (`pedagogical-simplify/keep-domain.ts`, 2026-11-03 ; à côté, la
 simplification SOUS CONDITION que `avec` / `dans` permettent, `simplifyWithCondition` de
-`under-condition.ts`, 2026-11-29 ; le même fichier porte `erasedRestriction`, la restriction
+`under-condition.ts`, 2026-11-29 ; `.développer` s'en sert pour dire « On peut simplifier davantage pour x ≠ … » quand `tidy` seul n'y arrive pas, V152, 2026-12-07 ; le même fichier porte `erasedRestriction`, la restriction
 que `.dériver` dit avec sa réponse, `1/x, pour x > 0`) : le domaine gardé, pas
 la colonne `simplify` ni `auto` telles quelles. Le calcul du bouton est fini sous condition
 (`finish.ts`, 2026-11-29 : `ln(6x) − ln(2x)` → `ln 3`, pour x > 0) et `e^{ln a} = a` se lit

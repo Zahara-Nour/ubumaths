@@ -21,7 +21,7 @@ définitions, le rangement, l'écriture de la réponse (virgule, degrés, valeur
 
 - `line.ts` — `runInput(session, ligne, provenance)` rend un `CalcResult` (`vide`, `definition`,
   `calcul`, `commande`, `refus`) ; `runAction` (les boutons d'une carte, qui disent ce que dit la
-  commande tapée) ; `promote` (« Garder ») ; `runReciprocal` ; `previewInput` (ci-dessous).
+  commande tapée) ; sous une hypothèse de signe (`avec x > 0`), la ligne calculée est celle où |u| est remplacé par u ou −u (`lineUnderSigns`, V151, 2026-12-07) ; `promote` (« Garder ») ; `runReciprocal` ; `previewInput` (ci-dessous).
   Elle s'appuie sur les modules de `src/lib/atelier/` (lecture, étapes, grille, listes), qui sont
   restés à leur place : aucun ne dépend de Svelte.
 - `holder.ts` — `CalcHolder`, un type seul : ce que la conduite demande à l'outil (sa mémoire des

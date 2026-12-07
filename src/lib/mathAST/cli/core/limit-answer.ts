@@ -51,6 +51,9 @@ import { transformAST, visitAST } from '../../visitor';
 import { findUnknownFunctionCall, unknownFunctionMessage } from '../../parser/custom/tokenizer';
 import { bareFunctionMessage, bareFunctionName } from './variable-argument';
 import { lettersText } from './parameter-refusal';
+import { readHypotheses, splitHypotheses } from '../../hypotheses';
+import { containsValue } from '../../domain/algebra';
+import { evaluateNodeToApproximatedNumber } from '../../eval/evaluate';
 
 // =============================================================================
 // Types
@@ -129,6 +132,9 @@ type Read<T> = ({ readonly ok: true } & T) | { readonly ok: false; readonly mess
 /** La lettre d'une expression sans lettre, et celle qu'on préfère (`.évaluer` fait de même). */
 const DEFAULT_LETTER = 'x';
 
+/** Un nom cité seul (`f`, `u_1`) : une fonction de la session, rangée en x. */
+const NAME_ALONE = /^[A-Za-z](?:_\d+)?$/;
+
 /** Le message d'une expression illisible, celui des autres commandes de l'Atelier. */
 export const LIMIT_UNREADABLE =
 	'Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.';
@@ -179,7 +185,85 @@ export function splitLimitLine(
 			message: `Il manque le point : .limite ${expression} en 0, par exemple.`
 		};
 	}
-	return { ok: true, expression, point };
+	// `en 0 avec x > 0`, `en 0 dans ]0;+∞[` : la condition devient le côté (V153)
+	const assumed = pointUnderHypothesis(expression, point);
+	if (!assumed.ok) return assumed;
+	return { ok: true, expression, point: assumed.point };
+}
+
+/**
+ * Le point d'une ligne qui précise le domaine : `0 avec x > 0`, `0 dans
+ * ]0;+∞[` (V153, David, 2026-12-07). La condition, lue comme celle de
+ * `.simplifier … avec` (`mathAST/hypotheses`), ne laisse à x qu'un côté du
+ * point : le point s'écrit avec ce côté (`0 à droite`, comme `en 0+`). Des
+ * deux côtés, la limite ordinaire ; d'aucun côté, un refus. Sans condition, le
+ * point tel quel.
+ */
+function pointUnderHypothesis(expression: string, point: string): Read<{ readonly point: string }> {
+	const split = splitHypotheses(point);
+	if (split === null) return { ok: true, point };
+	const reading = readLimitPoint(split.expression);
+	if (!reading.ok) return reading;
+	const letters = lettersOf(expression);
+	const letter =
+		reading.value.variable ??
+		(letters.includes(DEFAULT_LETTER) || letters.length === 0
+			? DEFAULT_LETTER
+			: letters.length === 1
+				? letters[0]
+				: DEFAULT_LETTER);
+	const read = readHypotheses(split, new Set([letter]));
+	if (!read.ok) return read;
+	const written = `« ${split.keyword} ${split.written} »`;
+	// La condition ne vaut que sur la variable (revue : `avec y > 0` devenait x > 0) ;
+	// une fonction de la session citée seule (`f`) est rangée en x (#905)
+	const named = [...read.hypotheses.keys()];
+	const own =
+		named.length === 1 &&
+		(named[0] === letter || (NAME_ALONE.test(expression.trim()) && named[0] === DEFAULT_LETTER));
+	const domain = own ? read.hypotheses.get(named[0]) : undefined;
+	if (domain === undefined) {
+		return {
+			ok: false,
+			message: `${written} doit porter sur ${letter}, la variable de la limite.`
+		};
+	}
+	const { point: at, side } = reading.value;
+	const shown = pointTextOf(at, null);
+	const nowhere = {
+		ok: false as const,
+		message: `${written} ne laisse aucune valeur de ${letter} près de ${shown} : la limite ne se cherche pas là.`
+	};
+	if (at.kind === 'infinite') {
+		// Un grand nombre du bon signe : un ensemble borné de ce côté ne le contient pas
+		return containsValue(domain, at.sign === 'positive' ? 1e12 : -1e12)
+			? { ok: true, point: split.expression }
+			: nowhere;
+	}
+	let value: number;
+	try {
+		value = evaluateNodeToApproximatedNumber(at.node);
+	} catch {
+		return { ok: true, point: split.expression };
+	}
+	const step = 1e-9 * Math.max(1, Math.abs(value));
+	const leftIn = containsValue(domain, value - step);
+	const rightIn = containsValue(domain, value + step);
+	if (!leftIn && !rightIn) return nowhere;
+	if ((side === 'left' && !leftIn) || (side === 'right' && !rightIn)) {
+		return {
+			ok: false,
+			message: `${written} ne laisse aucune valeur de ${letter} ${side === 'left' ? 'à gauche' : 'à droite'} de ${shown}.`
+		};
+	}
+	if (side !== null || (leftIn && rightIn)) return { ok: true, point: split.expression };
+	return { ok: true, point: `${split.expression} ${leftIn ? 'à gauche' : 'à droite'}` };
+}
+
+/** Les lettres d'une expression tapée ; aucune si elle ne se lit pas. */
+function lettersOf(expression: string): string[] {
+	const ast = parse(expression).ast;
+	return ast === undefined ? [] : [...getVariables(ast)];
 }
 
 /**
