@@ -7,8 +7,10 @@
  * un `;`, le seuil est facultatif et peut être écrit n'importe où (`au seuil 5 %`).
  *
  * L2b sert trois tests : une proportion, deux proportions, une moyenne à σ
- * connu (test z). Student (L2c) et le khi-deux (L2e) sont refusés d'une phrase
- * qui le dit.
+ * connu (test z). L2c ajoute Student : un échantillon (liste, ou résumé
+ * `moyenne ; s ; n`), deux échantillons (Welch par défaut, Q-L2-2 ;
+ * `variances égales`) et apparié (`apparié`, sur les différences, lignes
+ * incomplètes écartées). Le khi-deux (L2e) est refusé d'une phrase qui le dit.
  *
  * La réponse est toujours bâtie pareil (D8) : le test et son côté, H₀ et H₁,
  * les conditions, les grandeurs et l'erreur-type, la statistique et sa loi sous
@@ -24,20 +26,24 @@
  */
 
 import type { CalcHolder } from '#lib/conduite/holder.ts';
-import { isList, isQualitative } from './types';
+import { isList, isQualitative, type ListObject } from './types';
+import { commonRows, droppedNote, noCommonRowsMessage, valuesOn } from './pairs';
 import {
 	criticalValue,
 	MIN_TRIALS,
 	meanZTest,
 	proportionTest,
+	studentTest,
 	twoProportionsTest,
+	twoSampleStudentTest,
 	type Alternative,
+	type NullLaw,
 	type TestCondition,
 	type TestResult
 } from '#lib/statistics/hypothesis-tests.ts';
-import { sampleSummary } from '#lib/statistics/sample.ts';
+import { pairedDifferences, sampleSummary, type SampleSummary } from '#lib/statistics/sample.ts';
 import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
-import { smallProbabilityText } from '#lib/statistics/probability-text.ts';
+import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 
 // =============================================================================
@@ -97,13 +103,25 @@ const TWO_PROPORTIONS_USAGE =
 	'Écris les données des deux échantillons ainsi : .test p1 ≠ p2 ; 58 sur 100 ; 45 sur 110.';
 
 const MEAN_USAGE =
-	'Écris les données ainsi : une liste (.test μ ≠ 12 ; L ; σ = 1,2) ou un résumé (.test μ ≠ 12 ; moyenne 11,6 ; n 30 ; σ = 1,2).';
+	'Écris les données ainsi : une liste (.test μ ≠ 12 ; L, ou .test μ ≠ 12 ; L ; σ = 1,2 si σ est connu) ou un résumé (.test μ ≠ 12 ; moyenne 11,6 ; s 1,1 ; n 30).';
 
-const STUDENT_LATER =
-	'Sans σ, c’est le test de Student : il n’est pas encore dans l’Atelier. Si σ est connu, écris-le : .test μ ≠ 12 ; L ; σ = 1,2.';
+const DEVIATION_MISSING =
+	'Il manque l’écart type : s, celui de l’échantillon (test de Student : .test μ ≠ 12 ; moyenne 11,6 ; s 1,1 ; n 30), ou σ, celui de la population s’il est connu (test z : … ; σ = 1,2).';
 
-const TWO_MEANS_LATER =
-	'La comparaison de deux moyennes (test de Student) n’est pas encore dans l’Atelier.';
+const S_OR_SIGMA =
+	'Écris s (l’écart type de l’échantillon) ou σ (celui de la population, s’il est connu), pas les deux.';
+
+const TWO_MEANS_USAGE =
+	'Écris les deux listes ainsi : .test μ1 ≠ μ2 ; L ; M (ajoute ; apparié pour des données appariées, ou ; variances égales pour supposer les variances égales).';
+
+const PAIRED_EQUAL_VARIANCES =
+	'Un test apparié porte sur les différences, une seule série : « variances égales » n’a pas de sens ici. Écris ; apparié seul.';
+
+/** Une statistique au-delà s'écrit en écriture scientifique */
+const LARGE_STATISTIC = 1e6;
+
+/** Au-delà, les différences d'un test apparié ne sont pas toutes écrites */
+const MAX_SHOWN_DIFFERENCES = 20;
 
 const CHI_SQUARED_LATER =
 	'Le test du khi-deux (adéquation, indépendance) n’est pas encore dans l’Atelier.';
@@ -273,6 +291,10 @@ function countProblem(count: { successes: number; trials: number }): string | nu
  */
 function quantity(value: number): string {
 	if (value === 0) return '= 0';
+	// Minuscule (s = 10⁻²² écrit dans un résumé, revue) : en écriture scientifique, jamais « = 0 »
+	if (Math.abs(value) < 1e-6) {
+		return `≈ ${scientificNumberText(value, 'fr')}`;
+	}
 	const magnitude = Math.floor(Math.log10(Math.abs(value)));
 	const places = Math.min(12, Math.max(2, 2 - magnitude));
 	const rounded = roundNumber(value, places);
@@ -339,34 +361,55 @@ function conditionsLines(
 	return { warning: `Attention : ${unmet.map(conditionText).join(' ; ')} : ${after}`, line };
 }
 
-/** `P(Z ⩾ 1,6)`, `P(Z ⩽ −1,6)`, `P(|Z| ⩾ 1,6)` */
-function eventText(alternative: Alternative, statistic: string): string {
+/** La statistique et sa variable aléatoire : z et Z (loi normale), t et T (Student) */
+function letters(law: NullLaw): { statistic: string; variable: string } {
+	return law.kind === 'student'
+		? { statistic: 't', variable: 'T' }
+		: { statistic: 'z', variable: 'Z' };
+}
+
+/** « Z suit N(0 ; 1) », « T suit T(7) », « T suit à peu près T(ν), ν ≈ 14,6 (Welch) » */
+function nullLawText(law: NullLaw): string {
+	if (law.kind === 'normal') return 'Z suit N(0 ; 1)';
+	if (law.kind === 'student' && Number.isInteger(law.df)) return `T suit T(${written(law.df)})`;
+	if (law.kind === 'student')
+		return `T suit à peu près T(ν), ν ≈ ${written(roundNumber(law.df, 1))} (Welch)`;
+	throw new RangeError('le khi-deux n’est pas un test de .test pour le moment');
+}
+
+/** `P(Z ⩾ 1,6)`, `P(T ⩽ −1,6)`, `P(|Z| ⩾ 1,6)` */
+function eventText(alternative: Alternative, variable: string, statistic: string): string {
 	switch (alternative) {
 		case 'greater':
-			return `P(Z ⩾ ${statistic})`;
+			return `P(${variable} ⩾ ${statistic})`;
 		case 'less':
-			return `P(Z ⩽ ${statistic})`;
+			return `P(${variable} ⩽ ${statistic})`;
 		case 'two-sided':
-			return `P(|Z| ⩾ ${statistic.replace(/^−/, '')})`;
+			return `P(|${variable}| ⩾ ${statistic.replace(/^−/, '')})`;
 	}
 }
 
 /** La réponse entière, bâtie pareil pour tous les tests (D8) */
 function answerText(test: WrittenTest, alpha: number | null): string {
 	const { result } = test;
-	const shownStatistic = formatApproxValue(result.statistic, 'fr');
+	// Au-delà de 10⁶ (s minuscule, revue), en écriture scientifique : jamais « 2,7e+22 »
+	const shownStatistic =
+		Math.abs(result.statistic) >= LARGE_STATISTIC
+			? `≈ ${scientificNumberText(result.statistic, 'fr')}`
+			: formatApproxValue(result.statistic, 'fr');
 	// Conditions non remplies (Q-L2-3) : la p-valeur EXACTE lit et décide, seule ; celle
 	// de z reste écrite, dite peu fiable (David, 2026-12-07, (b) : une seule décision)
 	const exact = test.exactPValue;
 	const p = exact ?? result.pValue;
+	const letter = letters(result.law);
 	const lines = [
 		...(test.warning === null ? [] : [test.warning]),
 		`${test.title}, ${SIDES[result.alternative]}`,
 		test.hypotheses,
 		test.conditions,
 		test.quantities,
-		`Statistique : ${test.statistic} ${shownStatistic} ; sous H₀, Z suit N(0 ; 1).`,
-		`p-valeur : ${eventText(result.alternative, shownStatistic.slice(2))} ${pValueText(result.pValue)}${exact === null ? '' : ' (approximation peu fiable ici)'}`,
+		`Statistique : ${test.statistic} ${shownStatistic} ; sous H₀, ${nullLawText(result.law)}.`,
+		`p-valeur : ${eventText(result.alternative, letter.variable, shownStatistic.slice(2))} ${pValueText(result.pValue)}${exact === null ? '' : ' (approximation peu fiable ici)'}`,
 		...test.extra
 	];
 	if (alpha === null) {
@@ -387,8 +430,8 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 	const c = criticalValue(result.law, result.alternative, alpha);
 	const region =
 		result.alternative === 'two-sided'
-			? `|z| > ${critical(c)}`
-			: `z ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
+			? `|${letter.statistic}| > ${critical(c)}`
+			: `${letter.statistic} ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
 	lines.push(`Région de rejet au seuil ${percent} : ${region}.`, `p ${comparison}`);
 	return lines.join('\n');
 }
@@ -467,16 +510,48 @@ function twoProportions(hypothesis: Hypothesis, data: readonly string[]): Writte
 	};
 }
 
-/** Les données d'un test de moyenne : une liste, ou un résumé ; σ */
-function meanData(
-	atelier: CalcHolder,
-	data: readonly string[]
-): { count: number; mean: number; sigma: ReadNumber | null; student: boolean } | Refusal {
+/** Une moyenne lue : d'une liste (s calculé) ou d'un résumé (s ou σ écrits) */
+interface MeanData {
+	/** Le nom de la liste, null pour un résumé */
+	readonly listName: string | null;
+	readonly summary: SampleSummary;
+	readonly sigma: ReadNumber | null;
+	/** s écrit dans un résumé ; null pour une liste (s est calculé) */
+	readonly s: ReadNumber | null;
+}
+
+/** La liste numérique de ce nom, ou le refus qui dit pourquoi elle ne va pas */
+function numericList(atelier: CalcHolder, name: string): ListObject | Refusal {
+	const object = atelier.get(name);
+	if (object === undefined || !isList(object)) {
+		return { ok: false, message: `« ${name} » n’est pas une liste de l’atelier.` };
+	}
+	if (isQualitative(object)) {
+		return {
+			ok: false,
+			message: `${object.name} est une liste qualitative : un test de moyenne demande des nombres. Deux listes de mots se croisent : .croiser L M.`
+		};
+	}
+	if (object.status !== 'ok') {
+		return {
+			ok: false,
+			message: object.message ?? `« ${object.name} » ne peut pas être lue pour le moment.`
+		};
+	}
+	if (object.values.length === 0) {
+		return { ok: false, message: `« ${object.name} » n’a pas encore de valeurs.` };
+	}
+	if (object.values.some(tooLarge)) return { ok: false, message: TOO_LARGE };
+	return object;
+}
+
+/** Les données d'un test de moyenne : une liste, ou un résumé ; σ ou s */
+function meanData(atelier: CalcHolder, data: readonly string[]): MeanData | Refusal {
 	let listName: string | null = null;
 	let mean: number | null = null;
 	let count: number | null = null;
 	let sigma: ReadNumber | null = null;
-	let student = false;
+	let s: ReadNumber | null = null;
 	const seen = new Set<string>();
 	for (const part of data) {
 		const keyed = /^(moyenne|sigma|σ|n|s)(?:\s*=\s*|\s+)(\S.*)$/i.exec(part);
@@ -490,44 +565,63 @@ function meanData(
 			seen.add(name);
 			if (key === 'moyenne') mean = number.value;
 			else if (key === 'n') count = number.value;
-			else if (key === 's') student = true;
+			else if (key === 's') s = number;
 			else sigma = number;
 			continue;
 		}
 		if (listName !== null || /\s/.test(part)) return { ok: false, message: MEAN_USAGE };
 		listName = part;
 	}
+	if (s !== null && sigma !== null) return { ok: false, message: S_OR_SIGMA };
 
 	if (listName !== null) {
 		if (mean !== null || count !== null) return { ok: false, message: MEAN_USAGE };
-		const object = atelier.get(listName);
-		if (object === undefined || !isList(object)) {
-			return { ok: false, message: `« ${listName} » n’est pas une liste de l’atelier.` };
-		}
-		if (isQualitative(object)) {
+		const list = numericList(atelier, listName);
+		if ('ok' in list) return list;
+		if (s !== null) {
 			return {
 				ok: false,
-				message: `${object.name} est une liste qualitative : un test de moyenne demande des nombres. Deux listes de mots se croisent : .croiser L M.`
+				message: `${list.name} donne déjà s : écris la liste seule (.test μ ≠ 12 ; ${list.name}) ou un résumé (moyenne ; s ; n).`
 			};
 		}
-		if (object.status !== 'ok') {
-			return {
-				ok: false,
-				message: object.message ?? `« ${object.name} » ne peut pas être lue pour le moment.`
-			};
-		}
-		if (object.values.length === 0) {
-			return { ok: false, message: `« ${object.name} » n’a pas encore de valeurs.` };
-		}
-		if (object.values.some(tooLarge)) return { ok: false, message: TOO_LARGE };
-		const summary = sampleSummary(object.values);
-		return { count: summary.count, mean: summary.mean, sigma, student };
+		return { listName: list.name, summary: sampleSummary(list.values), sigma, s: null };
 	}
 	if (mean === null || count === null) return { ok: false, message: MEAN_USAGE };
 	if (!(Number.isInteger(count) && count >= 1)) {
 		return { ok: false, message: `n = ${written(count)} : l’effectif est un entier ⩾ 1.` };
 	}
-	return { count, mean, sigma, student };
+	return { listName: null, summary: { count, mean, deviation: s?.value ?? NaN }, sigma, s };
+}
+
+/** « 8 valeurs », « 1 valeur » */
+function valuesText(count: number, noun = 'valeur'): string {
+	return `${written(count)} ${noun}${count === 1 ? '' : 's'}`;
+}
+
+/** Les conditions d'un test de moyenne : la normalité rappelée sous n = 30 */
+function meanConditions(count: number, counted: string, normality: string): string {
+	return count >= MIN_TRIALS
+		? `Conditions : ${counted}.`
+		: `Conditions : ${counted} ; ${normality}`;
+}
+
+const ONE_POPULATION_NORMAL = `le test suppose une population de loi normale, ou un échantillon assez grand (n ⩾ ${MIN_TRIALS}).`;
+
+/** Pourquoi s ne permet pas un test de Student, écrit avec le nom de la liste */
+function deviationRefusal(name: string, summary: SampleSummary): Refusal | null {
+	if (summary.count < 2) {
+		return {
+			ok: false,
+			message: `${name} n’a qu’une valeur : il en faut au moins deux pour calculer l’écart type s.`
+		};
+	}
+	if (!(summary.deviation > 0)) {
+		return {
+			ok: false,
+			message: `Les valeurs de ${name} sont toutes égales (s = 0) : la statistique t n’existe pas.`
+		};
+	}
+	return null;
 }
 
 function oneMean(
@@ -539,7 +633,15 @@ function oneMean(
 	if (data.length === 0) return { ok: false, message: MEAN_USAGE };
 	const read = meanData(atelier, data);
 	if ('ok' in read) return read;
-	if (read.sigma === null || read.student) return { ok: false, message: STUDENT_LATER };
+	const hypotheses = `H₀ : μ = ${mu0.written}    H₁ : μ ${SYMBOLS[hypothesis.alternative]} ${mu0.written}`;
+	const conditions = meanConditions(
+		read.summary.count,
+		valuesText(read.summary.count),
+		ONE_POPULATION_NORMAL
+	);
+	if (read.sigma === null)
+		return oneMeanStudent(read, mu0, hypothesis.alternative, hypotheses, conditions);
+
 	const sigma = read.sigma;
 	if (!(sigma.value > 0)) {
 		return {
@@ -547,23 +649,205 @@ function oneMean(
 			message: `σ = ${sigma.written} : l’écart type σ doit être strictement positif.`
 		};
 	}
-	const result = meanZTest(
-		{ count: read.count, mean: read.mean },
-		sigma.value,
-		mu0.value,
-		hypothesis.alternative
-	);
-	const values = `${written(read.count)} ${read.count === 1 ? 'valeur' : 'valeurs'}`;
+	// s n'entre pas dans le test z (NaN pour un résumé qui ne l'écrit pas)
+	const { count, mean } = read.summary;
+	const result = meanZTest({ count, mean }, sigma.value, mu0.value, hypothesis.alternative);
 	return {
 		title: 'Test d’une moyenne, σ connu (test z)',
-		hypotheses: `H₀ : μ = ${mu0.written}    H₁ : μ ${SYMBOLS[hypothesis.alternative]} ${mu0.written}`,
+		hypotheses,
 		warning: null,
-		conditions:
-			read.count >= MIN_TRIALS
-				? `Conditions : ${values}.`
-				: `Conditions : ${values} ; le test suppose une population de loi normale, ou un échantillon assez grand (n ⩾ ${MIN_TRIALS}).`,
-		quantities: `x̄ ${quantity(read.mean)}   σ ${quantity(sigma.value)}   erreur-type σ/√n ${quantity(result.standardError ?? NaN)}`,
+		conditions,
+		quantities: `x̄ ${quantity(read.summary.mean)}   σ ${quantity(sigma.value)}   erreur-type σ/√n ${quantity(result.standardError ?? NaN)}`,
 		statistic: 'z = (x̄ − μ₀) / erreur-type',
+		result,
+		exactPValue: null,
+		extra: []
+	};
+}
+
+/** Student à un échantillon : une liste, ou un résumé avec s */
+function oneMeanStudent(
+	read: MeanData,
+	mu0: ReadNumber,
+	alternative: Alternative,
+	hypotheses: string,
+	conditions: string
+): WrittenTest | Refusal {
+	const { summary } = read;
+	if (read.listName !== null) {
+		const refusal = deviationRefusal(read.listName, summary);
+		if (refusal !== null) return refusal;
+	} else {
+		const s = read.s;
+		if (s === null) return { ok: false, message: DEVIATION_MISSING };
+		if (s.value < 0) return { ok: false, message: `s = ${s.written} : un écart type est positif.` };
+		if (summary.count < 2) {
+			return { ok: false, message: 'Il faut au moins deux valeurs (n ⩾ 2) pour un écart type s.' };
+		}
+		if (s.value === 0) return { ok: false, message: 's = 0 : la statistique t n’existe pas.' };
+	}
+	const outcome = studentTest(summary, mu0.value, alternative);
+	if (!outcome.ok) return outcome;
+	const result = outcome.value;
+	return {
+		title: 'Test de Student à un échantillon',
+		hypotheses,
+		warning: null,
+		conditions,
+		quantities: `x̄ ${quantity(summary.mean)}   s ${quantity(summary.deviation)}   erreur-type s/√n ${quantity(result.standardError ?? NaN)}`,
+		statistic: 't = (x̄ − μ₀) / erreur-type',
+		result,
+		exactPValue: null,
+		extra: []
+	};
+}
+
+/** Le nombre de décimales d'une valeur saisie : 12,1 → 1 ; 0 pour 1e-7 et plus petit */
+function decimalsOf(value: number): number {
+	const text = String(value);
+	if (text.includes('e')) return 0;
+	return text.split('.')[1]?.length ?? 0;
+}
+
+/**
+ * Les différences sans erreur d'arrondi : 12,1 − 11,8 → 0,3 (et non 0,2999…),
+ * arrondies au nombre de décimales des deux valeurs
+ */
+function cleanDifferences(first: readonly number[], second: readonly number[]): number[] {
+	return pairedDifferences(first, second).map((difference, i) => {
+		const places = Math.max(decimalsOf(first[i]), decimalsOf(second[i]));
+		return places === 0 && !Number.isInteger(difference)
+			? difference
+			: roundNumber(difference, places);
+	});
+}
+
+/** `2 ; 4 ; −1 ; …`, les `MAX_SHOWN_DIFFERENCES` premières, puis leur nombre */
+function differencesText(differences: readonly number[]): string {
+	const shown = differences.slice(0, MAX_SHOWN_DIFFERENCES).map(written);
+	if (differences.length > MAX_SHOWN_DIFFERENCES) {
+		shown.push(`… (${written(differences.length)} différences)`);
+	}
+	return shown.join(' ; ');
+}
+
+/** `.test μ1 ≠ μ2 ; L ; M`, avec `apparié` ou `variances égales` */
+function twoMeans(
+	atelier: CalcHolder,
+	hypothesis: Hypothesis,
+	data: readonly string[]
+): WrittenTest | Refusal {
+	let paired = false;
+	let equalVariances = false;
+	const names: string[] = [];
+	for (const part of data) {
+		const plain = plainLower(part).replace(/\s+/g, ' ');
+		if (/^apparie(e)?s?$/.test(plain)) paired = true;
+		else if (/^variances? egales?$/.test(plain)) equalVariances = true;
+		else if (/\s/.test(part)) return { ok: false, message: TWO_MEANS_USAGE };
+		else names.push(part);
+	}
+	if (names.length !== 2) return { ok: false, message: TWO_MEANS_USAGE };
+	if (paired && equalVariances) return { ok: false, message: PAIRED_EQUAL_VARIANCES };
+	const lists: ListObject[] = [];
+	for (const name of names) {
+		const list = numericList(atelier, name);
+		if ('ok' in list) return list;
+		lists.push(list);
+	}
+	const [first, second] = lists;
+	const sign = SYMBOLS[hypothesis.alternative];
+	const hypotheses = `H₀ : μ₁ = μ₂    H₁ : μ₁ ${sign} μ₂`;
+	return paired
+		? pairedTest(first, second, hypothesis.alternative, hypotheses)
+		: twoSamples(first, second, hypothesis.alternative, hypotheses, equalVariances);
+}
+
+function twoSamples(
+	first: ListObject,
+	second: ListObject,
+	alternative: Alternative,
+	hypotheses: string,
+	equalVariances: boolean
+): WrittenTest | Refusal {
+	const summaries = [sampleSummary(first.values), sampleSummary(second.values)] as const;
+	for (const [index, summary] of summaries.entries()) {
+		if (summary.count < 2) {
+			return deviationRefusal([first, second][index].name, summary) as Refusal;
+		}
+	}
+	const outcome = twoSampleStudentTest(summaries[0], summaries[1], alternative, equalVariances);
+	if (!outcome.ok) return outcome;
+	const result = outcome.value;
+	const [a, b] = summaries;
+	const counted = `${written(a.count)} et ${valuesText(b.count)}`;
+	const small = Math.min(a.count, b.count) < MIN_TRIALS;
+	const normality = small
+		? ` ; le test suppose deux populations de loi normale, ou des échantillons assez grands (n ⩾ ${MIN_TRIALS} chacun)`
+		: '';
+	const variances = equalVariances ? ' ; il suppose aussi les deux variances égales' : '';
+	const groups = `x̄₁ ${quantity(a.mean)}   s₁ ${quantity(a.deviation)}   x̄₂ ${quantity(b.mean)}   s₂ ${quantity(b.deviation)}`;
+	const standardError = result.standardError ?? NaN;
+	const spread = equalVariances
+		? `écart type commun s ${quantity(standardError / Math.sqrt(1 / a.count + 1 / b.count))}   erreur-type s√(1/n₁ + 1/n₂) ${quantity(standardError)}`
+		: `erreur-type √(s₁²/n₁ + s₂²/n₂) ${quantity(standardError)}`;
+	return {
+		title: equalVariances
+			? 'Test de Student de comparaison de deux moyennes (variances égales)'
+			: 'Test de Welch (comparaison de deux moyennes)',
+		hypotheses,
+		warning: null,
+		conditions: `Conditions : ${counted}${normality}${variances}.`,
+		quantities: `${groups}   ${spread}`,
+		statistic: 't = (x̄₁ − x̄₂) / erreur-type',
+		result,
+		exactPValue: null,
+		extra: []
+	};
+}
+
+/** Student apparié : un échantillon, les différences d = L − M ligne par ligne, μ₀ = 0 */
+function pairedTest(
+	first: ListObject,
+	second: ListObject,
+	alternative: Alternative,
+	hypotheses: string
+): WrittenTest | Refusal {
+	const common = commonRows([first, second]);
+	if (common.rows.length === 0) return { ok: false, message: noCommonRowsMessage(first, second) };
+	const differences = cleanDifferences(valuesOn(first, common.rows), valuesOn(second, common.rows));
+	const name = `${first.name} − ${second.name}`;
+	const summary = sampleSummary(differences);
+	if (summary.count < 2) {
+		return {
+			ok: false,
+			message: `${first.name} et ${second.name} n’ont qu’une paire : il en faut au moins deux pour calculer l’écart type s.`
+		};
+	}
+	if (!(summary.deviation > 0)) {
+		return {
+			ok: false,
+			message: `Les différences ${name} sont toutes égales (s = 0) : la statistique t n’existe pas.`
+		};
+	}
+	const outcome = studentTest(summary, 0, alternative);
+	if (!outcome.ok) return outcome;
+	const result = outcome.value;
+	const dropped = common.dropped > 0 ? ` (${droppedNote(common.dropped)})` : '';
+	return {
+		title: `Test de Student apparié (sur les différences d = ${name})`,
+		hypotheses,
+		warning: null,
+		conditions: meanConditions(
+			summary.count,
+			`${valuesText(summary.count, 'paire')}${dropped}`,
+			`le test suppose des différences de loi normale, ou assez de paires (n ⩾ ${MIN_TRIALS}).`
+		),
+		quantities: [
+			`d = ${name} : ${differencesText(differences)}`,
+			`d̄ ${quantity(summary.mean)}   s ${quantity(summary.deviation)}   erreur-type s/√n ${quantity(result.standardError ?? NaN)}`
+		].join('\n'),
+		statistic: 't = d̄ / erreur-type',
 		result,
 		exactPValue: null,
 		extra: []
@@ -614,7 +898,8 @@ function runTest(
 			test = oneMean(atelier, hypothesis, data);
 			break;
 		case 'μ1':
-			return { ok: false, message: TWO_MEANS_LATER };
+			test = twoMeans(atelier, hypothesis, data);
+			break;
 	}
 	if ('ok' in test) return test;
 	return { ok: true, text: answerText(test, alpha) };
