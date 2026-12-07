@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant la PR de l'anglais de la 2de._
+_Chantier clos le 2026-12-07._
 
-- **État** : #3747 mergée ; anglais de l'évaluation de probabilités écrit en prod par David et vérifié (simulation : « déjà traduit, à l'identique ») ; évaluation « fonctions affines » de 2de mise au format `data/evaluations/fonctions-affines-2nde/` avec sa traduction, simulation verte (14 écritures) · **Prochaine action** : PR, CI, merge · **En attente de David** : après le merge, `! pnpm evaluation:traduire data/evaluations/fonctions-affines-2nde --publier`, puis clôture du chantier · **Pièges en cours** : `scripts/evaluations` hors typecheck · **Worktree / branche** : `ubumaths-wt-evaluation-fonctions-affines-anglais` / `feat/evaluation-fonctions-affines-anglais`
+- **État** : #3747 (anglais obligatoire, `evaluation:traduire`) et #3749 (anglais de la 2de) mergées ; traductions écrites en prod par David et vérifiées (simulation « déjà traduit, à l'identique » sur les deux dossiers ; 4 fiches et 10 exercices avec titre, énoncé et corrigé anglais) · **Suite** : aucune ; démarche dans `docs/pratiques/evaluations.md`
 
 ## Demande de David (2026-12-07)
 
