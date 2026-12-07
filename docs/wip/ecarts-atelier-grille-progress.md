@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, avant la première PR._
+_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
 
-- **État** : causes trouvées, correction essayée (non commitée) · **Prochaine action** : coder après la réponse de David à Q-AG-1 et Q-AG-2, tests d'abord · **En attente de David** : phase 0 (Q-AG-1, Q-AG-2) · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-grille`, `fix/ecarts-atelier-grille`
+- **État** : V226 et V227 corrigés sur la branche (tests, doc, rendu vu à l'écran) · **Prochaine action** : revue `code-reviewer` (Sonnet) lancée le 2026-12-07, à relancer si son retour s'est perdu ; puis PR, CI, merge ; puis clore le lot (registre barré, « fait » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-grille`, `fix/ecarts-atelier-grille`
 
 ## Causes (2026-12-06)
 
@@ -26,3 +26,27 @@ _Mis à jour le 2026-12-06, avant la première PR._
 - **Q-AG-2 (V227)** : quand le registre a une valeur approchée que la grille ne sait pas refaire,
   la case dit « Le résultat est trop grand pour être calculé par la grille (≈ −5,6152 × 10^2485). »,
   comme `=sqrt(2)^40000000` et `=2^3000`.
+
+## Décisions de David (2026-12-07)
+
+- La grille garde en interne toute la précision (c'était déjà le cas : valeur complète et
+  écriture exacte ; les 4 décimales ne sont que l'affichage) ; le nombre de décimales se choisit
+  déjà à la main (format « Nombre », 0 à 6).
+- **Q-AG-1 (a)**, en notation scientifique de cours (pas `1E-12`) : une valeur approchée trop petite
+  pour 4 décimales s'écrit avec la règle de Calcul — 4 chiffres significatifs sous 10⁻⁴
+  (`≈ 0,00004540`), notation scientifique sous 10⁻⁶ (`≈ 2,0612 × 10^-9`).
+- **Q-AG-2** : « ok ».
+- Gardé en plus, signalé à David : un argument tapé dans la formule n'est plus arrondi pour sa
+  longueur (sans quoi `=ln(1+10^(-12))` montrait `≈ 1,0001 × 10^-12`, dernier chiffre faux).
+  Effet de bord heureux : `=RESTE(10^30+1;7)` donne 2 au lieu d'un refus.
+
+## Fait
+
+- Commit `fix(atelier): …` : `formula.ts` (`take`, `registryValue`, `approximateWriting`), tests
+  dans `grille-registre.test.ts` et `formules-tableur-reste-et-ou.test.ts`, doc
+  `docs/systeme/atelier.md`. 9 336 tests serveur et 303 tests client de l'Atelier verts,
+  `check:incremental` 0 erreur, cliquet tenu.
+- Vu à l'écran (Chrome, lien du tailnet, serveur de la branche) : A1 `≈ 1,0000 × 10^-12`, A2 le
+  message « trop grand… (≈ -5,6152 × 10^2485) ».
+- Limite connue, non inscrite (aucun cas réel) : D1 `=1+10^(-12)`, D2 `=ln(D1)` reste approché en
+  flottants (D1 cité, trop long) : `≈ 1,0001 × 10^-12`.
