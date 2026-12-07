@@ -128,8 +128,8 @@ Simulation par défaut ; `--publier` par David seulement, comme pour `creer`.
 
 ## 5. Les évaluations déjà faites
 
-| Évaluation                            | Dossier                                                              | Script                                                               |
-| ------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Rattrapage second degré, 1re spé      | `data/fiches/eval-rattrapage-second-degre-1spe`                      | `scripts/create-evaluation-rattrapage-second-degre-1spe.ts` (ancien) |
-| Fonctions affines, 2de (sans anglais) | `data/fiches/eval-fonctions-affines-2nde`                            | `scripts/create-evaluation-fonctions-affines-2nde.ts` (ancien)       |
-| Probabilités conditionnelles, 1re spé | `data/evaluations/probabilites-1spe` (fiches `6e18088f`, `8c78c1d5`) | `pnpm evaluation:creer`                                              |
+| Évaluation                            | Dossier                                                                                                  | Script                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Rattrapage second degré, 1re spé      | `data/fiches/eval-rattrapage-second-degre-1spe`                                                          | `scripts/create-evaluation-rattrapage-second-degre-1spe.ts` (ancien)                                    |
+| Fonctions affines, 2de                | `data/evaluations/fonctions-affines-2nde` (français repris de `data/fiches/eval-fonctions-affines-2nde`) | `scripts/create-evaluation-fonctions-affines-2nde.ts` (ancien) ; anglais par `pnpm evaluation:traduire` |
+| Probabilités conditionnelles, 1re spé | `data/evaluations/probabilites-1spe` (fiches `6e18088f`, `8c78c1d5`)                                     | `pnpm evaluation:creer`                                                                                 |

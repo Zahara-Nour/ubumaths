@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3747._
+_Chantier clos le 2026-12-07._
 
-- **État** : #3747 mergée (anglais obligatoire, `evaluation:traduire`) ; worktree retiré · **Prochaine action** : aucune côté Claude · **En attente de David** : `! pnpm evaluation:traduire data/evaluations/probabilites-1spe --publier` depuis le dépôt principal, puis clore (journal archivé) · **Pièges en cours** : `scripts/evaluations` hors typecheck (vérifié à part par `tsgo`) · **Worktree / branche** : aucun (retirés)
+- **État** : #3747 (anglais obligatoire, `evaluation:traduire`) et #3749 (anglais de la 2de) mergées ; traductions écrites en prod par David et vérifiées (simulation « déjà traduit, à l'identique » sur les deux dossiers ; 4 fiches et 10 exercices avec titre, énoncé et corrigé anglais) · **Suite** : aucune ; démarche dans `docs/pratiques/evaluations.md`
 
 ## Demande de David (2026-12-07)
 
@@ -30,3 +30,12 @@ ajouter la traduction anglaise des exercices que l'on vient de mettre en prod. �
 - `creer.ts` : les types générés exigent `worksheet_version_id` à l'insertion d'une ligne de fiche
   (rempli par la base à l'exécution) ; erreur de type héritée du script de 2de, invisible au
   typecheck.
+
+## Fonctions affines, 2de (demandé par David le 2026-12-07)
+
+- Français repris tel quel de `data/fiches/eval-fonctions-affines-2nde` (identique à la base :
+  vérifié par la simulation de `traduire`).
+- Anglais britannique du secondaire : « linear function », « gradient », « y-intercept »,
+  « image » et « preimage » ; coordonnées `(0, 3)`. Formules et blocs de courbe identiques au
+  français, descriptions mises à part (comparaison scriptée). 155 formules × 2 sans problème,
+  0 débord, pages relues.
