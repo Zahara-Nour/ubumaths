@@ -3365,6 +3365,22 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     probabilité écrite dessous, jamais la ligne tapée ; « Écrire » ajoute la probabilité en bas de
     l'historique (`provideLawWriter` dans `CalculView`, `desk.write`), pas quand la variable a
     changé de loi depuis (`lawOf` ≠ la tête de la ligne). Détail : `docs/systeme/ubumark.md`.
+    Une ligne de loi qui cite des valeurs (`.normale Y m s`) **suit leurs curseurs** (PR L1h,
+    2026-12-07, phase 0 § 6h) : son DESSIN seul est refait (Q-H-1), la réponse de la ligne reste,
+    et « Avec m = 11, s = 4 : Y suit N(11 ; 16) » s'écrit au-dessus (annoncé au relâchement,
+    `aria-busy`) ; une valeur interdite montre le refus de la ligne tapée à la place du dessin.
+    `CalcDesk.followedLaw(entry)` lit `Atelier.revision` et `Atelier.sliding` (vrai de `slideTo` à
+    `endGesture`) et passe par `LawFollower` (`atelier/law-follow.ts`) : un calcul par état de
+    l'atelier, le cadre qui s'élargit pendant le glissé et rétrécit au relâchement (`lawChartFor`,
+    `LawData.frame`), une loi lourde (un cran au-delà de 50 ms) refaite au relâchement seulement,
+    la dernière loi gardée quand la valeur disparaît. Les poignées et le curseur de F gardent leur
+    place d'une scène à l'autre de la même ligne (`LawScene.lineKey`). La loi RETENUE est celle du
+    moment (Q-H-2) : le pupitre note la ligne qui a posé chaque loi (`#lawLines`) et la refait
+    avant chaque saisie (`#followLaws`) ; une autre loi posée pour la variable l'efface ; une valeur
+    interdite laisse la dernière loi permise ; « Écrire » compare à `currentLawOf`. ⚠️ Une ligne
+    de loi n'est pas un objet : `m` n'est pas un paramètre, son curseur s'affiche par le menu de
+    sa carte (« Curseur »). Tests : `src/lib/atelier/__tests__/parametres-au-curseur.test.ts`,
+    `src/lib/components/atelier/__tests__/loi-suit-le-curseur.svelte.test.ts`.
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,
