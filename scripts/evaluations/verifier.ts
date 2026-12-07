@@ -4,12 +4,14 @@
  * Vérifier et prévisualiser une évaluation (data/evaluations/<nom>/) avant de l'écrire
  * =====================================================================================
  *
- * D'abord, rendu écran de chaque formule des énoncés et corrigés (`pnpm check:ubumark`, avec
- * les lettres de fonctions déclarées dans le plan). Puis, pour chaque sujet : dispose ses
- * exercices comme une fiche en rédaction (titles.txt, md/, sol/ ; en/ et sol-en/ copiés du
- * français, une évaluation n'a pas de version anglaise), puis lance `scripts/fiches/verifier-fiche.sh` : Typst du vrai générateur, compilateur de prod,
- * débords de colonne, pages en images. Les PDF du sujet et du corrigé sont rassemblés dans
- * le dossier de sortie, avec les pages en PNG à relire.
+ * D'abord, rendu écran de chaque formule des énoncés et corrigés, français et anglais
+ * (`pnpm check:ubumark`, avec les lettres de fonctions déclarées dans le plan). Puis, pour
+ * chaque sujet : dispose ses exercices comme une fiche en rédaction (titles.txt, md/, sol/, en/,
+ * sol-en/), puis lance `scripts/fiches/verifier-fiche.sh` : Typst du vrai générateur,
+ * compilateur de prod, débords de colonne, pages en images. Les PDF du sujet et du corrigé, en
+ * français et en anglais, sont rassemblés dans le dossier de sortie, avec les pages en PNG à
+ * relire. Les PDF anglais gardent les titres français (titles.txt) : seul le contenu est à
+ * relire en anglais.
  *
  * Usage :
  *   pnpm evaluation:verifier data/evaluations/<nom> [--sortie <dossier>]
@@ -19,7 +21,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { chargerEvaluation } from './plan';
@@ -43,7 +45,7 @@ function main() {
 	const lettres = [
 		...new Set(subjects.flatMap((s) => s.exercises.flatMap((e) => e.generic_functions ?? [])))
 	];
-	for (const sous of ['md', 'sol']) {
+	for (const sous of ['md', 'sol', 'en', 'sol-en']) {
 		console.log(`\n=== Formules à l'écran : ${sous}/`);
 		const r = spawnSync(
 			'pnpm',
@@ -67,15 +69,16 @@ function main() {
 
 	for (const s of subjects) {
 		const travail = join(sortie, `travail-${s.label}`);
-		for (const sous of ['md', 'sol']) mkdirSync(join(travail, sous), { recursive: true });
+		for (const sous of ['md', 'sol', 'en', 'sol-en'])
+			mkdirSync(join(travail, sous), { recursive: true });
 		writeFileSync(join(travail, 'titles.txt'), s.exercises.map((e) => e.title).join('\n') + '\n');
 		s.exercises.forEach((e, i) => {
 			const f = `${String(i + 1).padStart(2, '0')}.md`;
 			writeFileSync(join(travail, 'md', f), e.statement + '\n');
 			writeFileSync(join(travail, 'sol', f), e.solution + '\n');
+			writeFileSync(join(travail, 'en', f), e.statement_en + '\n');
+			writeFileSync(join(travail, 'sol-en', f), e.solution_en + '\n');
 		});
-		cpSync(join(travail, 'md'), join(travail, 'en'), { recursive: true });
-		cpSync(join(travail, 'sol'), join(travail, 'sol-en'), { recursive: true });
 
 		console.log(`\n=== Sujet ${s.label} : ${s.title}`);
 		const r = spawnSync('bash', ['scripts/fiches/verifier-fiche.sh', travail, s.title], {
@@ -84,7 +87,9 @@ function main() {
 		if (r.status !== 0) echec = true;
 		for (const [source, cible] of [
 			['fiche', `sujet-${s.label}`],
-			['corrige', `corrige-${s.label}`]
+			['corrige', `corrige-${s.label}`],
+			['fiche-en', `sujet-${s.label}-en`],
+			['corrige-en', `corrige-${s.label}-en`]
 		]) {
 			const pdf = join(travail, `${source}.pdf`);
 			if (existsSync(pdf)) copyFileSync(pdf, join(sortie, `${cible}.pdf`));

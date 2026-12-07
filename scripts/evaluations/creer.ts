@@ -5,7 +5,9 @@
  * ===============================================================================
  *
  * Une évaluation = un ou plusieurs sujets (A, B…), chacun écrit comme une fiche de type
- * `assessment`, brouillon, sans barème, à la durée et à la règle de calculatrice du plan.
+ * `assessment`, brouillon, sans barème, à la durée et à la règle de calculatrice du plan, avec
+ * sa traduction anglaise (titre et consigne de la fiche ; titre, énoncé et corrigé de chaque
+ * exercice). Pour traduire une évaluation déjà en base : `traduire.ts`.
  * Chaque exercice est créé neuf (brouillon, privé, au nom de David), version 1 par
  * `createExercise` (ADR 0044) ; chaque ligne de fiche pointe cette version.
  *
@@ -32,7 +34,8 @@ import {
 import { createExercise } from '#lib/server/exercises.ts';
 import { latestVersionId } from '#lib/server/exercise-versions.ts';
 import type { Database } from '#lib/types/database.ts';
-import { chargerEvaluation, type EvaluationExercise, type EvaluationPlan } from './plan';
+import { chargerEvaluation } from './plan';
+import { configFiche, donneesExercice, traductionFiche } from './contenu';
 
 config({ path: '.env' });
 
@@ -44,30 +47,6 @@ const MODELE_FICHE_ELEVE = '00000000-0000-4000-8000-000000000012';
 const args = process.argv.slice(2);
 const PUBLIER = args.includes('--publier');
 const DOSSIER = args.find((a) => !a.startsWith('--'));
-
-function donneesExercice(plan: EvaluationPlan, e: EvaluationExercise) {
-	return {
-		title: e.title,
-		topic: plan.topic,
-		category: e.category,
-		grades: plan.grades,
-		is_public: false,
-		variations: [
-			{ label: 'guided', statement_md: e.statement, solution_md: e.solution, hints: [] }
-		],
-		generic_functions: e.generic_functions?.length ? e.generic_functions : null
-	};
-}
-
-function configFiche(plan: EvaluationPlan) {
-	return {
-		language: 'fr',
-		show_points: false,
-		calculator: plan.calculator,
-		answers_on_sheet: false,
-		shuffle_exercises: false
-	} as const;
-}
 
 async function main() {
 	if (!DOSSIER) throw new Error('Usage : pnpm evaluation:creer <dossier> [--publier]');
@@ -119,6 +98,7 @@ async function main() {
 		const vf = validateCreateWorksheet({
 			title: s.title,
 			description: plan.description,
+			translations: traductionFiche(plan, s),
 			type: 'assessment',
 			config: configFiche(plan),
 			style_id: MODELE_FICHE_ELEVE,
@@ -169,6 +149,7 @@ async function main() {
 				.insert({
 					title: s.title,
 					description: plan.description,
+					translations: traductionFiche(plan, s),
 					type: 'assessment',
 					config: configFiche(plan),
 					status: 'draft',

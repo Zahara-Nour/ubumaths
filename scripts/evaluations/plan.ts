@@ -5,7 +5,9 @@
  * Disposition du dossier :
  *  - plan.json : niveau, thème, durée, consigne, calculatrice, sujets et leurs exercices ;
  *  - md/<clé>.md : énoncé de chaque exercice (ubumark) ;
- *  - sol/<clé>.md : corrigé de chaque exercice.
+ *  - sol/<clé>.md : corrigé de chaque exercice ;
+ *  - en/<clé>.md, sol-en/<clé>.md : leur traduction anglaise (obligatoire, comme les titres
+ *    `title_en` et la consigne `description_en` du plan).
  *
  * Tout est vérifié ici, avant le moindre rendu ou la moindre écriture : forme du plan (Zod),
  * fichiers présents et non vides, clés et titres uniques. Guide : docs/pratiques/evaluations.md
@@ -46,6 +48,7 @@ const exerciseSchema = z
 	.object({
 		key: nomDeFichier(40),
 		title: titreSchema,
+		title_en: titreSchema,
 		category: z.enum(CATEGORIES),
 		generic_functions: z.array(z.string().min(1).max(10)).max(20).optional()
 	})
@@ -55,6 +58,7 @@ const subjectSchema = z
 	.object({
 		label: nomDeFichier(20),
 		title: titreSchema,
+		title_en: titreSchema,
 		exercises: z.array(exerciseSchema).min(1).max(30)
 	})
 	.strict();
@@ -66,6 +70,7 @@ export const planSchema = z
 		duration_minutes: z.number().int().min(5).max(480),
 		calculator: z.enum(['allowed', 'forbidden']),
 		description: z.string().trim().min(1).max(1000),
+		description_en: z.string().trim().min(1).max(1000),
 		subjects: z.array(subjectSchema).min(1).max(10)
 	})
 	.strict();
@@ -75,11 +80,14 @@ export type EvaluationPlan = z.infer<typeof planSchema>;
 export type EvaluationExercise = z.infer<typeof exerciseSchema> & {
 	statement: string;
 	solution: string;
+	statement_en: string;
+	solution_en: string;
 };
 
 export type EvaluationSubject = {
 	label: string;
 	title: string;
+	title_en: string;
 	exercises: EvaluationExercise[];
 };
 
@@ -133,10 +141,13 @@ export function chargerEvaluation(dossier: string): Evaluation {
 		subjects: plan.subjects.map((s) => ({
 			label: s.label,
 			title: s.title,
+			title_en: s.title_en,
 			exercises: s.exercises.map((e) => ({
 				...e,
 				statement: lireNonVide(join(dossier, 'md', `${e.key}.md`)),
-				solution: lireNonVide(join(dossier, 'sol', `${e.key}.md`))
+				solution: lireNonVide(join(dossier, 'sol', `${e.key}.md`)),
+				statement_en: lireNonVide(join(dossier, 'en', `${e.key}.md`)),
+				solution_en: lireNonVide(join(dossier, 'sol-en', `${e.key}.md`))
 			}))
 		}))
 	};

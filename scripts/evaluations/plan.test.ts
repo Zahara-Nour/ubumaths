@@ -14,16 +14,33 @@ function planValide() {
 		duration_minutes: 55,
 		calculator: 'forbidden',
 		description: 'Calculatrice interdite.',
+		description_en: 'No calculator.',
 		subjects: [
 			{
 				label: 'A',
 				title: 'Évaluation (sujet A)',
-				exercises: [{ key: 'A1', title: 'Questions (sujet A)', category: 'automatisme' }]
+				title_en: 'Test (version A)',
+				exercises: [
+					{
+						key: 'A1',
+						title: 'Questions (sujet A)',
+						title_en: 'Questions (version A)',
+						category: 'automatisme'
+					}
+				]
 			},
 			{
 				label: 'B',
 				title: 'Évaluation (sujet B)',
-				exercises: [{ key: 'B1', title: 'Questions (sujet B)', category: 'application' }]
+				title_en: 'Test (version B)',
+				exercises: [
+					{
+						key: 'B1',
+						title: 'Questions (sujet B)',
+						title_en: 'Questions (version B)',
+						category: 'application'
+					}
+				]
 			}
 		]
 	};
@@ -34,12 +51,18 @@ function creerDossier(plan: unknown, fichiers: Record<string, string> = {}): str
 	dossiers.push(dossier);
 	mkdirSync(join(dossier, 'md'));
 	mkdirSync(join(dossier, 'sol'));
+	mkdirSync(join(dossier, 'en'));
+	mkdirSync(join(dossier, 'sol-en'));
 	writeFileSync(join(dossier, 'plan.json'), JSON.stringify(plan));
 	const defaut = {
 		'md/A1.md': 'Énoncé A1',
 		'sol/A1.md': 'Corrigé A1',
 		'md/B1.md': 'Énoncé B1',
-		'sol/B1.md': 'Corrigé B1'
+		'sol/B1.md': 'Corrigé B1',
+		'en/A1.md': 'Statement A1',
+		'sol-en/A1.md': 'Solution A1',
+		'en/B1.md': 'Statement B1',
+		'sol-en/B1.md': 'Solution B1'
 	};
 	for (const [chemin, texte] of Object.entries({ ...defaut, ...fichiers })) {
 		writeFileSync(join(dossier, chemin), texte);
@@ -63,8 +86,13 @@ describe('chargerEvaluation', () => {
 			key: 'B1',
 			category: 'application',
 			statement: 'Énoncé B1',
-			solution: 'Corrigé B1'
+			solution: 'Corrigé B1',
+			title_en: 'Questions (version B)',
+			statement_en: 'Statement B1',
+			solution_en: 'Solution B1'
 		});
+		expect(evaluation.plan.description_en).toBe('No calculator.');
+		expect(evaluation.subjects[0].title_en).toBe('Test (version A)');
 	});
 
 	it('refuse un corrigé absent', () => {
@@ -98,6 +126,26 @@ describe('chargerEvaluation', () => {
 		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(
 			"Titre d'exercice en double : Questions (sujet A)"
 		);
+	});
+
+	it('exige la traduction anglaise de chaque énoncé et corrigé', () => {
+		const dossier = creerDossier(planValide());
+		rmSync(join(dossier, 'sol-en', 'A1.md'));
+		expect(() => chargerEvaluation(dossier)).toThrow(/Fichier absent : .*sol-en\/A1\.md/);
+	});
+
+	it('exige le titre anglais de chaque exercice', () => {
+		const plan = planValide();
+		delete (plan.subjects[0].exercises[0] as { title_en?: string }).title_en;
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(/exercises\.0\.title_en/);
+	});
+
+	it('exige le titre anglais de chaque sujet et la consigne anglaise', () => {
+		const plan = planValide();
+		delete (plan.subjects[1] as { title_en?: string }).title_en;
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(/subjects\.1\.title_en/);
+		const { description_en: _, ...sansConsigne } = planValide();
+		expect(() => chargerEvaluation(creerDossier(sansConsigne))).toThrow(/description_en/);
 	});
 
 	it('refuse deux sujets de même lettre', () => {
