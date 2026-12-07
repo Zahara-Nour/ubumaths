@@ -326,3 +326,82 @@ test('curseur : le bouton Répartition, la réglette, la souris, Revenir', async
 	await normal.line.scrollIntoViewIfNeeded();
 	await normal.line.screenshot({ path: info.outputPath('curseur-telephone.png') });
 });
+
+/**
+ * Les poignées de l'aire (PR L1g, phase 0 § 6g) : sous `.normale Y 0 1
+ * P(1 ⩽ Y ⩽ 2)`, la poignée de 1 glissée à la souris jusque vers 1,25 ; la
+ * probabilité sous le dessin, la ligne tapée inchangée ; « Écrire » ajoute la
+ * probabilité en bas de l'historique ; les bâtons d'une binomiale ; téléphone.
+ */
+test('poignées : la souris, la probabilité, Écrire, les bâtons', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const normal = await calc(page, '.normale Y 0 1 P(1 ⩽ Y ⩽ 2)');
+	expect(normal.refused).toBe(false);
+	const handles = normal.line.locator('.stat-poignee');
+	await expect(handles).toHaveCount(2);
+	const phrase = normal.line.locator('.stat-poignees-texte');
+	await expect(phrase).toHaveText(/Fais glisser les poignées/);
+	await normal.line.screenshot({ path: info.outputPath('poignees-depart.png') });
+
+	// La poignée de 1, glissée vers 1,25
+	const svg = normal.line.locator('svg.stat-svg').first();
+	const box = (await svg.boundingBox())!;
+	const view = await svg.evaluate((s) => (s as SVGSVGElement).viewBox.baseVal.width);
+	const at = (x: number) => box.x + ((44 + ((x + 4) / 8) * (view - 56)) * box.width) / view;
+	const knob = (await handles.first().locator('circle').last().boundingBox())!;
+	expect(Math.abs(knob.x + knob.width / 2 - at(1))).toBeLessThan(4);
+	await page.mouse.move(at(1), knob.y + knob.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(at(1.25), knob.y + knob.height / 2, { steps: 10 });
+	await page.mouse.up();
+	await expect(phrase).toHaveText(/^P\(1,2\d ⩽ Y ⩽ 2\) ≈ 0,0[89]\d$/);
+	// La ligne tapée ne change pas (Q-G-1)
+	await expect(normal.line).toContainText('P(1 ⩽ Y ⩽ 2) ≈ 0,136');
+	await normal.line.screenshot({ path: info.outputPath('poignees-souris.png') });
+
+	// « Écrire » : la probabilité en bas de l'historique, comme tapée
+	const shown = (await phrase.innerText()).trim();
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await normal.line.getByRole('button', { name: 'Écrire' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	await expect(lines.last()).toContainText(shown);
+
+	// « Revenir » : l'événement écrit
+	await normal.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(phrase).toHaveText(/Fais glisser les poignées/);
+
+	// Loi discrète : au clavier, d'un bâton à l'autre
+	const binomial = await calc(page, '.binomiale X 10 0,5 P(2 ⩽ X ⩽ 5)');
+	await binomial.line.getByRole('slider', { name: 'Poignée de l’aire : borne droite' }).focus();
+	await page.keyboard.press('ArrowRight');
+	await expect(binomial.line.locator('.stat-poignees-texte')).toHaveText('P(2 ⩽ X ⩽ 6) ≈ 0,817');
+	await expect(binomial.line.locator('.stat-poignee-focus')).toHaveCount(1);
+	await binomial.line.screenshot({ path: info.outputPath('poignees-batons.png') });
+
+	// Avec F à côté : les poignées restent sur la loi, là où on les avait laissées
+	await binomial.line.getByRole('button', { name: 'Répartition' }).click();
+	await expect(binomial.line.locator('.stat-poignee')).toHaveCount(2);
+	await expect(binomial.line.locator('.stat-poignees-texte')).toHaveText('P(2 ⩽ X ⩽ 6) ≈ 0,817');
+	await binomial.line.screenshot({ path: info.outputPath('poignees-repartition.png') });
+
+	// Téléphone : dessin réduit, la poignée se prend encore à 20 px à côté
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await normal.line.scrollIntoViewIfNeeded();
+	const small = (await normal.line
+		.locator('.stat-poignee')
+		.nth(1)
+		.locator('circle')
+		.last()
+		.boundingBox())!;
+	const y = small.y + small.height / 2;
+	await page.mouse.move(small.x + small.width / 2 + 20, y);
+	await page.mouse.down();
+	await page.mouse.move(small.x + small.width / 2 + 60, y, { steps: 6 });
+	await page.mouse.up();
+	await expect(phrase).toHaveText(/^P\(1 ⩽ Y ⩽ \d,\d+\) ≈ 0,\d+$/);
+	await normal.line.screenshot({ path: info.outputPath('poignees-telephone.png') });
+});

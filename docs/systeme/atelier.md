@@ -3359,7 +3359,12 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     `LawScene.cdfHidden`, mêmes lignes ; PR L1f-b, 2026-12-06) : le bouton **« Répartition »**
     au-dessus du dessin (`CalculView`, `lineCdf`) la montre à côté de la loi, avec son curseur ;
     `.uniforme X [a ; b]` et `.exponentielle` partent enfoncés (F montrée comme avant). Le choix
-    vaut tant que la page est ouverte : une ligne rechargée n'a plus de dessin.
+    vaut tant que la page est ouverte : une ligne rechargée n'a plus de dessin. Une ligne de loi
+    suivie d'une probabilité (`.normale Y 0 1 P(1 ⩽ Y ⩽ 2)`) porte les **poignées de l'aire**
+    (`withHandles`, `LawScene.handles` ; PR L1g, 2026-12-06) : les glisser change le dessin et la
+    probabilité écrite dessous, jamais la ligne tapée ; « Écrire » ajoute la probabilité en bas de
+    l'historique (`provideLawWriter` dans `CalculView`, `desk.write`), pas quand la variable a
+    changé de loi depuis (`lawOf` ≠ la tête de la ligne). Détail : `docs/systeme/ubumark.md`.
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,
