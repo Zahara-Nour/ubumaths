@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-07, avant l'ouverture de la PR._
 
-- **État** : phase 0 validée ; V224 et V225 corrigés sur la branche (commits locaux, non poussés), tests verts ; revue `code-reviewer` Opus lancée, à lire avant la PR (relancer si perdue).
-- **Prochaine action** : findings de la revue → push → PR ouverte → CI verte → `pnpm pr:merger` → barrer V224, V225 au
-  registre, clore le lot.
+- **État** : V224, V225 corrigés, revue Opus lue et appliquée, PR ouverte.
+- **Prochaine action** : CI verte → `pnpm pr:merger` → barrer V224, V225 au registre, clore le
+  lot.
 - **En attente de David** : rien.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs-2` ·
@@ -52,3 +52,15 @@ Posée le 2026-12-07 :
 3. Tests : `eval/__tests__/round-entier.test.ts` (cinq chemins), V224 dans
    `cli/web/__tests__/refus-hors-du-domaine.test.ts`. Preuves rouges avant le correctif (12
    échecs), vertes après ; suite mathAST entière verte (27 551 tests).
+
+## Revue Opus (2026-12-07)
+
+1. **Important** : `domain/validate.ts` gardait `Math.round` (`1/(round(x)+3)` en x = −2,5 :
+   division par zéro manquée) → `roundHalfAwayFromZero`, test vérifié rouge sans le correctif.
+2. Mineur : repli flottant de `evaluateRoundingFunctions` → `roundHalfAwayFromZero`.
+3. Mineur : commentaires « comme `Math.round` » / « half-up » corrigés.
+4. Mineur : `i·ln(sqrt(-4))` refusé avec « pas un nombre réel » plutôt que la phrase du
+   logarithme (avant : pas refusé) → inscrit au registre (V246), hors du lot.
+
+Vérifié sans finding : limites de `round` aux demi-entiers (`limits/piecewise.ts`), dénominateur
+négatif, encadrement à cheval, −0, calculs de complexes légitimes non refusés.

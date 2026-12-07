@@ -412,8 +412,7 @@ export function ceilRational(r: Rational): bigint {
  * roundRational({ n: 3n, d: 2n })   // 2n  (round(1.5) = 2)
  */
 export function roundRational(r: Rational): bigint {
-	// Round half-up: round(n/d) = floor(n/d + 0.5) = floor((2n + d) / (2d))
-	// For negative: round(-3.5) = -4 (rounds away from zero at .5)
+	// La moitié loin de zéro : round(3.5) = 4, round(-3.5) = -4 (V225)
 	const quotient = r.n / r.d;
 	const remainder = absBigInt(r.n % r.d);
 

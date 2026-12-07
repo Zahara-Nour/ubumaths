@@ -13,6 +13,7 @@ import { parseCustom } from '../../parser/custom';
 import { normalize } from '../../normal/normalize';
 import { denormalize } from '../../normal/denormalize';
 import { toCustom } from '../../index';
+import { getDomainViolations } from '../../domain/validate';
 
 const CASES: readonly (readonly [string, number])[] = [
 	['-5/2', -3],
@@ -53,5 +54,11 @@ describe('V225 : round, la moitié loin de zéro', () => {
 		expect(toCustom(denormalize(normalize(parseCustom(`round(${argument})`))))).toBe(
 			String(expected)
 		);
+	});
+
+	it('domaine : 1/(round(x)+3) interdit en x = −2,5, pas en x = −3,5', () => {
+		const expression = parseCustom('1/(round(x)+3)');
+		expect(getDomainViolations(expression, { x: -2.5 })).not.toHaveLength(0);
+		expect(getDomainViolations(expression, { x: -3.5 })).toHaveLength(0);
 	});
 });

@@ -59,7 +59,8 @@ import {
 	isInteger as isIntegerRational,
 	floatToRational,
 	gcd as gcdBigInt,
-	roundRational
+	roundRational,
+	roundHalfAwayFromZero
 } from '../normal/rational';
 import { integerNthRoot } from '../normal/radical';
 import { number, divide, func, opposite, boolean as booleanNode } from '../factory';
@@ -625,7 +626,7 @@ export function exactBinomial(n: bigint, k: bigint, bounded = true): bigint {
 	return result;
 }
 
-/** ⌊r⌋, ⌈r⌉ ou ⌊r + 1/2⌋ (comme `Math.round`), en entiers exacts. */
+/** ⌊r⌋, ⌈r⌉ ou l'entier le plus proche (la moitié loin de zéro, V225), en entiers exacts. */
 function rationalIntegerPart(r: Rational, kind: 'floor' | 'ceil' | 'round'): bigint {
 	const d = r.d < 0n ? -r.d : r.d;
 	const n = r.d < 0n ? -r.n : r.n;
@@ -1515,7 +1516,7 @@ function evaluateRoundingFunctions(node: MathNode): MathNode {
 					result = Math.ceil(argNum);
 					break;
 				case 'round':
-					result = Math.round(argNum);
+					result = roundHalfAwayFromZero(argNum);
 					break;
 				case 'abs':
 					result = Math.abs(argNum);

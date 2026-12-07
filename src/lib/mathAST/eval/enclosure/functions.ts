@@ -523,7 +523,7 @@ export function sign(a: Enclosure): Enclosure {
 	throw new Undecided();
 }
 
-/** ⌊x⌋ (floor), ⌈x⌉ (ceil) ou ⌊x + 1/2⌋ (round, comme `Math.round`), si l'entier est sûr. */
+/** ⌊x⌋ (floor), ⌈x⌉ (ceil) ou l'entier le plus proche (round, la moitié loin de zéro, V225), si l'entier est sûr. */
 export function integerPart(a: Enclosure, kind: 'floor' | 'ceil' | 'round'): Enclosure {
 	const at = (x: Binary): bigint => {
 		if (kind === 'floor') return floorOf(x);
