@@ -1,0 +1,25 @@
+{
+  "grades": ["1_SPE"],
+  "topic": "Probabilités",
+  "duration_minutes": 55,
+  "calculator": "forbidden",
+  "description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie.",
+  "subjects": [
+    {
+      "label": "A",
+      "title": "Évaluation : probabilités conditionnelles (sujet A)",
+      "exercises": [
+        { "key": "A1", "title": "Probabilités conditionnelles : questions courtes (sujet A)", "category": "automatisme" },
+        { "key": "A2", "title": "Abonnements à une salle de sport (sujet A)", "category": "application" }
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Évaluation : probabilités conditionnelles (sujet B)",
+      "exercises": [
+        { "key": "B1", "title": "Probabilités conditionnelles : questions courtes (sujet B)", "category": "automatisme" },
+        { "key": "B2", "title": "Emprunts à la médiathèque (sujet B)", "category": "application" }
+      ]
+    }
+  ]
+}

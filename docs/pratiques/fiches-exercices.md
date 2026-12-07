@@ -5,6 +5,8 @@ couvre:
 
 # Créer des fiches d'exercices — démarche, choix et pièges
 
+> Une **évaluation** (sujets A/B, type `assessment`) se crée par un dossier et `pnpm evaluation:creer` : [evaluations.md](evaluations.md).
+
 > Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
 > Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*-1spe.ts`.
 
