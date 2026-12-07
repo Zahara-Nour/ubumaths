@@ -13,8 +13,7 @@ _Mis à jour le 2026-12-07, avant la PR._
 - **État** : les 8 écarts corrigés sur la branche, tests verts (rouges vérifiés sans la correction
   pour Suites et Résoudre), vus à l'écran dans Chrome par le lien du tailnet ; doc
   `docs/systeme/calculatrice.md` à jour.
-- **Prochaine action** : lire la revue `code-reviewer` (lancée le 2026-12-07, à relancer si
-  perdue), corriger, puis PR, CI, merge ; puis barrer V230 à V235, V244, V245 au registre et clore
+- **Prochaine action** : PR, CI, merge ; puis barrer V230 à V235, V244, V245 au registre et clore
   le lot.
 - **En attente de David** : rien.
 - **Pièges en cours** : au clavier, MathLive écrit `\,avec\,`, `20\,\%\,de\,80` et
@@ -83,6 +82,15 @@ ci-dessous).
   `\,avec\,`), corrigé ; ensuite la suite est rangée, tableau 2, 4, 8, 16…
 - Résoudre : « + une équation » avec la première vide → la saisie reste sur « Première
   équation » ; ↵ sur la deuxième → « Tape la première équation. », la deuxième attend.
+
+## Revue (2026-12-07, `code-reviewer` Sonnet)
+
+Rien de bloquant. Corrigés : pas de « ° » derrière une réponse qui n'est pas un nombre
+(`arctan(x)`) ; la fraction ne reprend le nombre que s'il est écrit en milliers (deux groupes, ou
+`000` au numérateur : `2 \frac{360}{4}` reste 180) ; espaces de milliers ôtés des paramètres
+cités par le refus de V233. Laissés (exotiques, sans cas réel) : `f(0)^0` refusé comme 0⁰ ;
+`… avec v(0)=2 et v(1)=3` part en refus ; `binomiale(10,0.5)` cite l'exemple par défaut. Déjà là
+avant : `\arccos(0,5)^2` en DEG donne 3600.
 
 ## Historique
 

@@ -66,6 +66,14 @@ describe('V232 : les espaces de milliers (Q-S-3 (a))', () => {
 		}
 	);
 
+	it.each([
+		['1\\,\\frac{000}{4}', '250'],
+		['2\\,\\frac{360}{4}', '180'],
+		['2\\,\\frac{100}{4}', '50']
+	])('%s : la fraction ne reprend qu’un nombre écrit en milliers (revue)', (latex, expected) => {
+		expect(shown(run(latex))).toBe(expected);
+	});
+
 	it('12 345 + 1 : un groupe de trois chiffres après un à trois chiffres', () => {
 		expect(shown(run('12\\,345+1'))).toBe('12346');
 	});
@@ -82,6 +90,12 @@ describe('V233 : « binomiale(10;0,5;3) » (Q-S-4 (a))', () => {
 	it('sans k : la loi seule, puis une probabilité', () => {
 		expect(shown(run('binomiale(10;0{,}5)'))).toBe(
 			'REFUS Écris d’abord binomiale X 10 0,5, puis une probabilité comme P(X ⩽ 3).'
+		);
+	});
+
+	it('binomiale(1 000;0,5;3) : les espaces de milliers ôtés (revue)', () => {
+		expect(shown(run('binomiale(1\\,000;0{,}5;3)'))).toBe(
+			'REFUS Écris d’abord binomiale X 1000 0,5, puis P(X = 3).'
 		);
 	});
 
@@ -129,6 +143,12 @@ describe('V244 : arccos, arcsin, arctan en degrés au lycée (décision de David
 		['\\arctan\\left(1\\right)', '45^{\\circ}']
 	])('%s → %s', (latex, expected) => {
 		expect(shown(run(latex, 'lycee', { angleUnit: 'deg' }))).toBe(expected);
+	});
+
+	it('une réponse qui n’est pas un nombre : rien (revue)', () => {
+		expect(shown(run('\\arctan\\left(x\\right)', 'lycee', { angleUnit: 'deg' }))).not.toContain(
+			'circ'
+		);
 	});
 
 	it('en radians : rien', () => {

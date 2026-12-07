@@ -501,8 +501,12 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 
 	const grouped = withAns.replace(
 		THOUSANDS_BEFORE_FRACTION,
-		(_, head: string, groups: string, numerator: string) =>
-			`\\frac{${head}${groups.replace(/\D/g, '')}${numerator}}`
+		(whole: string, head: string, groups: string, numerator: string) =>
+			// Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
+			// `2 \frac{360}{4}` reste 2 × 360/4 (revue)
+			groups !== '' || numerator === '000'
+				? `\\frac{${head}${groups.replace(/\D/g, '')}${numerator}}`
+				: whole
 	);
 	const converted = calcTextOf(grouped, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
@@ -637,7 +641,8 @@ function lawCallRefusal(text: string, preset: Preset, apps?: readonly AppId[]): 
 	}
 	const word = match[1] === 'binomiale' ? 'binomiale' : 'géométrique';
 	const arity = LAW_ARITY[word];
-	const typed = match[2].split(';').map((part) => part.trim());
+	// Les espaces de milliers ôtés : « binomiale X 1000 0,5 » se relit (revue)
+	const typed = match[2].split(';').map((part) => part.replace(/\s/g, ''));
 	const parameters =
 		typed.length >= arity && typed.slice(0, arity).every((part) => part !== '')
 			? typed.slice(0, arity)
@@ -668,7 +673,10 @@ function isInverseTrigCall(text: string): boolean {
 
 /** Une réponse d'angle en degrés : « ° » derrière l'exacte et l'approchée (V244). */
 function inDegrees(outcome: CalculsOutcome): CalculsOutcome {
-	if (outcome.kind !== 'answer' || outcome.text !== undefined) return outcome;
+	// Une réponse qui n'est pas un nombre (`arctan(x)`) n'est pas un angle écrit (revue)
+	if (outcome.kind !== 'answer' || outcome.text !== undefined || outcome.approx === undefined) {
+		return outcome;
+	}
 	const degree = (latex: string | undefined) =>
 		latex === undefined ? undefined : `${latex}^{\\circ}`;
 	return {
