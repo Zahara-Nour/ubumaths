@@ -79,8 +79,9 @@ Probabilités), et dans l'Atelier ; une loi X déjà posée n'est pas touchée.
 
 Réponses de David (2026-12-07) :
 
-- **Q118-1 (ce que la réponse affiche)** : David demande pourquoi ne pas afficher le nombre seul,
-  comme tout calcul. Réponse donnée : oui, c'est cohérent avec Q118-4 (b) ; en attente de son accord.
+- **Q118-1 (ce que la réponse affiche)** : le nombre seul, comme tout calcul (David, 2026-12-07,
+  « oui . go »). Comme tout calcul aussi, p = 1/3 donne l'exacte et l'approchée (5120/19683 ≈
+  0,2601229) ; p décimal donne le décimal exact.
 - **Q118-2 (k impossible : 11, −1, 2,5)** : (a) comme `P(X = 11)` : P(X = k) = 0, cumul 0 ou 1.
 - **Q118-3 (k manquant, `binomiale(10 ; 0,5)`)** : (b) « Il manque k : binomiale(10 ; 0,5 ; 3) donne
   P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). »
