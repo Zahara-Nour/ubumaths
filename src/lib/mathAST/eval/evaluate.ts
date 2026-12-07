@@ -58,7 +58,8 @@ import {
 	isZero as isZeroRational,
 	isInteger as isIntegerRational,
 	floatToRational,
-	gcd as gcdBigInt
+	gcd as gcdBigInt,
+	roundRational
 } from '../normal/rational';
 import { integerNthRoot } from '../normal/radical';
 import { number, divide, func, opposite, boolean as booleanNode } from '../factory';
@@ -634,7 +635,8 @@ function rationalIntegerPart(r: Rational, kind: 'floor' | 'ceil' | 'round'): big
 	};
 	if (kind === 'floor') return floorDiv(n, d);
 	if (kind === 'ceil') return -floorDiv(-n, d);
-	return floorDiv(2n * n + d, 2n * d);
+	// V225 : la moitié loin de zéro, comme `normalize` (`round(-2,5)` = −3)
+	return roundRational({ n, d });
 }
 
 function evaluateFunctionToRational(

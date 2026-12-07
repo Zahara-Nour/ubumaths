@@ -428,6 +428,18 @@ export function roundRational(r: Rational): bigint {
 }
 
 /**
+ * `round` d'un flottant, la moitié loin de zéro comme `roundRational` (V225) :
+ * `Math.round` envoie la moitié vers +∞ (`Math.round(-2.5)` = −2).
+ *
+ * @example
+ * roundHalfAwayFromZero(-2.5)  // -3
+ * roundHalfAwayFromZero(2.5)   // 3
+ */
+export function roundHalfAwayFromZero(x: number): number {
+	return x < 0 ? -Math.round(-x) : Math.round(x);
+}
+
+/**
  * Computes the reciprocal (inverse) of a rational.
  *
  * @param r - A rational (must not be zero)

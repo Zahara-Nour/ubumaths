@@ -71,6 +71,7 @@ import {
 	floorRational,
 	ceilRational,
 	roundRational,
+	roundHalfAwayFromZero,
 	floatToRational,
 	divRational,
 	powRational,
@@ -5316,7 +5317,7 @@ function normalizeFunction(
 						resultValue = Math.ceil(numericArg);
 						break;
 					case 'round':
-						resultValue = Math.round(numericArg);
+						resultValue = roundHalfAwayFromZero(numericArg);
 						break;
 				}
 				const result = normalFormFromRational(fromInteger(BigInt(resultValue)));

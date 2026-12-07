@@ -15,6 +15,7 @@ import { inferSqrtType } from './power';
 import { absBounds } from '#lib/math/intervals/index.ts';
 import { applyFunctionToBounds } from './function-bounds';
 import { signFromBounds } from './literals';
+import { roundHalfAwayFromZero } from '../../normal/rational';
 
 // =============================================================================
 // Function Type Categories
@@ -377,7 +378,7 @@ function computeRoundingResult(name: string, value: number): number {
 		case 'ceil':
 			return Math.ceil(value);
 		case 'round':
-			return Math.round(value);
+			return roundHalfAwayFromZero(value);
 		case 'trunc':
 			return Math.trunc(value);
 		default:

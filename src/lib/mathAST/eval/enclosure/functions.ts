@@ -528,8 +528,9 @@ export function integerPart(a: Enclosure, kind: 'floor' | 'ceil' | 'round'): Enc
 	const at = (x: Binary): bigint => {
 		if (kind === 'floor') return floorOf(x);
 		if (kind === 'ceil') return -floorOf(negate(x));
+		// V225 : la moitié loin de zéro, comme `normalize` (`round(-2,5)` = −3)
 		const { n, d } = toFraction(x);
-		return divide(2n * n + d, 2n * d, 'down');
+		return n < 0n ? -divide(-2n * n + d, 2n * d, 'down') : divide(2n * n + d, 2n * d, 'down');
 	};
 	const low = at(a.lo);
 	const high = at(a.hi);
