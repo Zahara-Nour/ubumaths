@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, L2c en cours (avant la PR)._
+_Mis à jour le 2026-12-07, après #3757 (Student dans `.test` mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 : L2a (#3752), L2b (#3753), #3755 mergées. **L2c (Student dans `.test`) codée** sur `feat/lois-post-bac-l2c` : un échantillon (liste ou `moyenne ; s ; n`), Welch par défaut / `variances égales`, apparié (différences écrites, lignes incomplètes écartées) ; 55 tests verts, `check:incremental` 0 erreur, revue Sonnet sans bloquant (mineurs corrigés), rendu vu dans l'Atelier par le lien du tailnet.
-- **Prochaine action** : PR L2c ouverte → `pnpm pr:merger`, puis « Reprendre ici » sur `main`. Ensuite L2d (dessin d'un test, phase 0 § 3).
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, **L2c (#3757 : Student à un échantillon, Welch / variances égales, apparié)** mergées.
+- **Prochaine action** : L2d — dessin d'un test (phase 0 § 3 : loi sous H₀, statistique observée, région de rejet coloriée, pas de curseur sur le dessin, Q-L2-6). Worktree `ubumaths-wt-lois-post-bac-l2d` à créer.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2c` / `feat/lois-post-bac-l2c`.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
