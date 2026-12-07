@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3742._
+_Mis à jour le 2026-12-07 : lot clos._
 
-- **État** : V236 à V242 corrigés et mergés (#3742), barrés au registre ; V243 non reproduit · **Prochaine action** : selon la réponse de David sur V243 (reproduire avec sa fonction, ou clore au registre comme non reproduit), puis clore le lot (« Pris par » → `fait`, journal archivé) · **En attente de David** : V243, quelle fonction a remplacé f ? · **Pièges en cours** : `StatChart` partagé avec les exercices (prop `sticks` réservée à la calculatrice) · **Worktree / branche** : retirés par `pr:merger` ; nouveau worktree seulement si V243 demande du code.
+- **État** : lot fini. V236 à V242 corrigés (#3742) ; V243 clos sans code, non reproduit (David ne sait plus quelle fonction il avait tapée) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : `StatChart` partagé avec les exercices (prop `sticks` réservée à la calculatrice) · **Worktree / branche** : retirés.
 
 ## Le lot
 
