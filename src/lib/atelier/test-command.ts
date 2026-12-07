@@ -43,7 +43,7 @@ import {
 } from '#lib/statistics/hypothesis-tests.ts';
 import { pairedDifferences, sampleSummary, type SampleSummary } from '#lib/statistics/sample.ts';
 import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
-import { smallProbabilityText } from '#lib/statistics/probability-text.ts';
+import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 
 // =============================================================================
@@ -116,6 +116,9 @@ const TWO_MEANS_USAGE =
 
 const PAIRED_EQUAL_VARIANCES =
 	'Un test apparié porte sur les différences, une seule série : « variances égales » n’a pas de sens ici. Écris ; apparié seul.';
+
+/** Une statistique au-delà s'écrit en écriture scientifique */
+const LARGE_STATISTIC = 1e6;
 
 /** Au-delà, les différences d'un test apparié ne sont pas toutes écrites */
 const MAX_SHOWN_DIFFERENCES = 20;
@@ -288,6 +291,10 @@ function countProblem(count: { successes: number; trials: number }): string | nu
  */
 function quantity(value: number): string {
 	if (value === 0) return '= 0';
+	// Minuscule (s = 10⁻²² écrit dans un résumé, revue) : en écriture scientifique, jamais « = 0 »
+	if (Math.abs(value) < 1e-6) {
+		return `≈ ${scientificNumberText(value, 'fr')}`;
+	}
 	const magnitude = Math.floor(Math.log10(Math.abs(value)));
 	const places = Math.min(12, Math.max(2, 2 - magnitude));
 	const rounded = roundNumber(value, places);
@@ -385,7 +392,11 @@ function eventText(alternative: Alternative, variable: string, statistic: string
 /** La réponse entière, bâtie pareil pour tous les tests (D8) */
 function answerText(test: WrittenTest, alpha: number | null): string {
 	const { result } = test;
-	const shownStatistic = formatApproxValue(result.statistic, 'fr');
+	// Au-delà de 10⁶ (s minuscule, revue), en écriture scientifique : jamais « 2,7e+22 »
+	const shownStatistic =
+		Math.abs(result.statistic) >= LARGE_STATISTIC
+			? `≈ ${scientificNumberText(result.statistic, 'fr')}`
+			: formatApproxValue(result.statistic, 'fr');
 	// Conditions non remplies (Q-L2-3) : la p-valeur EXACTE lit et décide, seule ; celle
 	// de z reste écrite, dite peu fiable (David, 2026-12-07, (b) : une seule décision)
 	const exact = test.exactPValue;
@@ -731,8 +742,8 @@ function twoMeans(
 	const names: string[] = [];
 	for (const part of data) {
 		const plain = plainLower(part).replace(/\s+/g, ' ');
-		if (plain === 'apparie' || plain === 'apparies') paired = true;
-		else if (plain === 'variances egales') equalVariances = true;
+		if (/^apparie(e)?s?$/.test(plain)) paired = true;
+		else if (/^variances? egales?$/.test(plain)) equalVariances = true;
 		else if (/\s/.test(part)) return { ok: false, message: TWO_MEANS_USAGE };
 		else names.push(part);
 	}

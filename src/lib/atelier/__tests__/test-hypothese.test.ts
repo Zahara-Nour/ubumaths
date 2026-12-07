@@ -252,6 +252,14 @@ describe('Student à un échantillon', () => {
 		expect(answer('.test μ ≠ 5 ; n 8 ; s = 0,5069164484550543 ; moyenne 5,4375')).toBe(text);
 	});
 
+	it('s minuscule : écrit en écriture scientifique, jamais « s = 0 » (revue)', () => {
+		const text = answer('.test μ ≠ 3 ; moyenne 3,5 ; s 0,0000000000000000000001 ; n 30');
+		expect(text).toContain('s ≈ 1,0 × 10⁻²²   erreur-type s/√n ≈ 1,8 × 10⁻²³');
+		expect(text).toContain('t = (x̄ − μ₀) / erreur-type ≈ 2,7 × 10²² ;');
+		expect(text).toContain('P(|T| ⩾ 2,7 × 10²²) < 10⁻³⁰⁰');
+		expect(text).not.toMatch(/s = 0/);
+	});
+
 	it('σ écrit : c’est toujours le test z', () => {
 		expect(answer('.test μ ≠ 5 ; A ; σ = 0,5', session(DEUX_GROUPES))).toContain(
 			'Test d’une moyenne, σ connu (test z)'
@@ -291,6 +299,7 @@ describe('Student à deux échantillons', () => {
 		expect(text).toContain('p-valeur : P(|T| ⩾ 4,46) ≈ 0,00035');
 		// Sans accents
 		expect(answer('.test mu1 != mu2 ; A ; B ; variances egales', session(DEUX_GROUPES))).toBe(text);
+		expect(answer('.test μ1 ≠ μ2 ; A ; B ; variance égale', session(DEUX_GROUPES))).toBe(text);
 	});
 
 	it('unilatéral : μ1 < μ2 (référence Welch : p = 0,000274)', () => {
@@ -322,6 +331,13 @@ describe('Student apparié', () => {
 		expect(text).toContain('d = L − M : 0,3 ; 0,2 ; 0,1');
 		const big = session({ L: '1000000000,1 ; 1000000000,7', M: '1000000000 ; 1000000000,2' });
 		expect(answer('.test μ1 ≠ μ2 ; L ; M ; apparié', big)).toContain('d = L − M : 0,1 ; 0,5');
+	});
+
+	it('« appariées » se lit aussi', () => {
+		const s = session(AVANT_APRES);
+		expect(answer('.test μ1 ≠ μ2 ; L ; M ; appariées', s)).toBe(
+			answer('.test μ1 ≠ μ2 ; L ; M ; apparié', s)
+		);
 	});
 
 	it('lignes incomplètes écartées, et dites', () => {

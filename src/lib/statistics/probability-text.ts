@@ -88,6 +88,13 @@ function scientificOf(value: number): Scientific {
 	return { mantissa: Number(mantissa), exponent: Number(exponent) };
 }
 
+/** Un nombre non nul en écriture scientifique : « 1,0 × 10⁻²² », « −2,7 × 10²² » */
+export function scientificNumberText(value: number, locale: StatLocale): string {
+	if (!(Number.isFinite(value) && value !== 0))
+		throw new RangeError(`nombre fini non nul attendu : ${value}`);
+	return `${value < 0 ? '−' : ''}${scientificText(scientificOf(Math.abs(value)), locale)}`;
+}
+
 /**
  * Une petite probabilité (> 0) à deux chiffres significatifs : « 0,00042 » à
  * partir de 10⁻⁴, « 4,2 × 10⁻⁵ » en deçà

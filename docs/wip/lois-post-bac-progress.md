@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-07, L2c en cours (avant la PR)._
 
-- **État** : lot 1 complet (#3748). Lot 2 : L2a (#3752), L2b (#3753), #3755 mergées. **L2c (Student dans `.test`) codée** sur `feat/lois-post-bac-l2c` : un échantillon (liste ou `moyenne ; s ; n`), Welch par défaut / `variances égales`, apparié (différences écrites, lignes incomplètes écartées) ; 55 tests verts, `check:incremental` 0 erreur, revue Sonnet sans bloquant, rendu vu dans l'Atelier par le lien du tailnet.
-- **Prochaine action** : corriger les mineurs de la revue (s minuscule affiché « 0 », `appariées` / `variance égale` acceptés), pousser, ouvrir la PR, `pnpm pr:merger`. Puis L2d (dessin d'un test, phase 0 § 3).
+- **État** : lot 1 complet (#3748). Lot 2 : L2a (#3752), L2b (#3753), #3755 mergées. **L2c (Student dans `.test`) codée** sur `feat/lois-post-bac-l2c` : un échantillon (liste ou `moyenne ; s ; n`), Welch par défaut / `variances égales`, apparié (différences écrites, lignes incomplètes écartées) ; 55 tests verts, `check:incremental` 0 erreur, revue Sonnet sans bloquant (mineurs corrigés), rendu vu dans l'Atelier par le lien du tailnet.
+- **Prochaine action** : PR L2c ouverte → `pnpm pr:merger`, puis « Reprendre ici » sur `main`. Ensuite L2d (dessin d'un test, phase 0 § 3).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2c` / `feat/lois-post-bac-l2c`.
@@ -432,7 +432,7 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 
 - `test-command.ts` : Student à un échantillon (liste ; résumé `moyenne ; s ; n`, s et σ ensemble refusés, σ écrit → test z), deux échantillons (Welch par défaut, « ν ≈ 14,6 (Welch) » à une décimale ; `variances égales` → T(n₁ + n₂ − 2), écart type commun écrit), apparié (`apparié`, d = L − M arrondies aux décimales des valeurs, 20 au plus écrites, `droppedNote`). Loi de la ligne « sous H₀ », lettres z/Z ou t/T et région de rejet suivent la loi. Refus `STUDENT_LATER` / `TWO_MEANS_LATER` retirés.
 - Références des tests : `tests/fixtures/lois/tests-reference.json` (mpmath, L2a), mêmes jeux de données.
-- Revue (Sonnet) : aucun bloquant ; mineurs corrigés (voir le commit suivant).
+- Revue (Sonnet) : aucun bloquant. Corrigés : s minuscule affiché « s = 0 » et t écrit « 2,7e+22 » → écriture scientifique (`scientificNumberText`, `probability-text.ts`) ; `appariées`, `variance égale` acceptés. Laissés : ν de Welch exactement entier écrit T(ν) sans « (Welch) » (le titre le dit) ; seuil minuscule affiché « 0 % » et n de résumé jusqu'à 10¹² (préexistants).
 
 ## Références
 
