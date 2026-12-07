@@ -1,0 +1,30 @@
+{
+  "grades": ["2"],
+  "topic": "Fonctions affines",
+  "duration_minutes": 20,
+  "calculator": "forbidden",
+  "description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie ; compléter le tableau et tracer la droite sur le sujet.",
+  "description_en": "No calculator. Show your working and justify your answers on paper; complete the table and draw the line on the question sheet.",
+  "subjects": [
+    {
+      "label": "A",
+      "title": "Évaluation : fonctions affines (sujet A)",
+      "title_en": "Test: linear functions (version A)",
+      "exercises": [
+        { "key": "A1", "title": "Question de cours : le nombre m (sujet A)", "title_en": "Knowledge question: the number m (version A)", "category": "automatisme", "generic_functions": ["f"] },
+        { "key": "A2", "title": "Étudier une fonction affine (sujet A)", "title_en": "Studying a linear function (version A)", "category": "automatisme", "generic_functions": ["f"] },
+        { "key": "A3", "title": "Retrouver une fonction affine (sujet A)", "title_en": "Finding a linear function (version A)", "category": "automatisme", "generic_functions": ["g"] }
+      ]
+    },
+    {
+      "label": "B",
+      "title": "Évaluation : fonctions affines (sujet B)",
+      "title_en": "Test: linear functions (version B)",
+      "exercises": [
+        { "key": "B1", "title": "Question de cours : le nombre p (sujet B)", "title_en": "Knowledge question: the number p (version B)", "category": "automatisme", "generic_functions": ["f"] },
+        { "key": "B2", "title": "Étudier une fonction affine (sujet B)", "title_en": "Studying a linear function (version B)", "category": "automatisme", "generic_functions": ["f"] },
+        { "key": "B3", "title": "Retrouver une fonction affine (sujet B)", "title_en": "Finding a linear function (version B)", "category": "automatisme", "generic_functions": ["g"] }
+      ]
+    }
+  ]
+}
