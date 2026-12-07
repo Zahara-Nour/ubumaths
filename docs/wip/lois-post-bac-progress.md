@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3748 (L1h mergée) : lot 1 fini._
+_Mis à jour le 2026-12-07, après #3748 (L1h mergée) : phase 0 du lot 2 validée._
 
-- **État** : lot 1 (lois) complet : L1a à L1h mergées, la dernière en #3748 (loi au curseur de ses paramètres, findings de la revue, curseur d'office, point glissé). Aucun worktree.
-- **Prochaine action** : lot 2 (tests et intervalles de confiance, D3 et D6) : phase 0 à écrire (`docs/wip/lois-post-bac-phase0-lot2.md`) et à faire valider par David avant tout code. Ou mesures Rust/WASM à la clôture du chantier, si David clôt après le lot 1.
-- **En attente de David** : le go pour la phase 0 du lot 2.
+- **État** : lot 1 (lois) complet : L1a à L1h mergées, la dernière en #3748. Phase 0 du lot 2 écrite : [lois-post-bac-phase0-lot2.md](lois-post-bac-phase0-lot2.md) (`.test`, `.confiance`, dessin d'un test, khi-deux, mosaïque, cent intervalles, s ; découpage L2a à L2h).
+- **Prochaine action** : créer le worktree `ubumaths-wt-lois-post-bac-l2a` et faire L2a (calcul, tests seuls, références SciPy).
+- **En attente de David** : rien (phase 0 du lot 2 validée : Q-L2-1 à Q-L2-8 en (a)).
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
 - **Worktree / branche** : aucun (à créer pour le lot 2).
 
@@ -432,3 +432,5 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : L1f-b (#3735) — curseur entre la loi et F, bouton « Répartition » de l’Atelier.
 - 2026-12-06 : phase 0 de L1g (poignées de l'aire) écrite, § 6g ; relevé : l'historique ne réécrit jamais une ligne passée, d'où Q-G-1 ; Q-G-1 et Q-G-2 posées à David.
 - 2026-12-06 : phase 0 de L1g validée par David (« je te suis ») : Q-G-1 (a), Q-G-2 (a).
+- 2026-12-07 : phase 0 du lot 2 écrite (tests, intervalles de confiance, représentations D6, s de D1) ; questions Q-L2-1 à Q-L2-8 posées à David.
+- 2026-12-07 : phase 0 du lot 2 validée par David (« je valide ») : Q-L2-1 à Q-L2-8 en (a) ; lot 2 découpé en 8 PR (L2a à L2h).
