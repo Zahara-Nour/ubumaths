@@ -123,14 +123,18 @@ describe('une proportion, conditions non remplies (Q-L2-3 (a))', () => {
 	it('le test se fait, la condition manquante dite en tête, la p-valeur exacte donnée', () => {
 		const lines = answer('.test p > 0,1 ; 3 sur 20').split('\n');
 		expect(lines[0]).toBe(
-			'Attention : n = 20 < 30 ; n × p₀ = 2 < 5 : la loi normale approche mal z, la p-valeur exacte est donnée plus bas.'
+			'Attention : n = 20 < 30 ; n × p₀ = 2 < 5 : la loi normale approche mal z, la décision se prend avec la p-valeur exacte, donnée plus bas.'
 		);
 		expect(lines).toContain(
 			'Conditions : n = 20 < 30 ; n × p₀ = 2 < 5 ; n × (1 − p₀) = 18 ⩾ 5 : non remplies.'
 		);
 		// SciPy : binom.sf(2, 20, 0.1) = 0,3231 ; norm.sf(0,745) = 0,228
-		expect(lines).toContain('p-valeur : P(Z ⩾ 0,75) ≈ 0,228');
+		expect(lines).toContain('p-valeur : P(Z ⩾ 0,75) ≈ 0,228 (approximation peu fiable ici)');
 		expect(lines).toContain('p-valeur exacte (loi binomiale B(20 ; 0,1)) ≈ 0,323');
+		// Sans seuil : la lecture de l'EXACTE (David, 2026-12-07, (b))
+		expect(lines.at(-1)).toBe(
+			'Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans 32 % des cas environ.'
+		);
 	});
 
 	it('conditions remplies : pas de p-valeur exacte, pas d’avertissement', () => {
@@ -221,13 +225,14 @@ describe('cas limites relevés par la revue', () => {
 		expect(refusal('.test p > 0,5 ; 1 sur 9007199254740991')).toContain('hors de portée');
 	});
 
-	it('conditions non remplies et seuil : la décision selon l’exacte est écrite aussi', () => {
+	it('conditions non remplies et seuil : l’exacte décide seule (David, 2026-12-07, (b))', () => {
 		// z : p ≈ 0,029 (rejet) ; exacte : P(X ⩽ 2) = 0,0547 (pas de rejet)
-		const lines = answer('.test p < 0,5 ; 2 sur 10 au seuil 5 %').split('\n');
-		expect(lines.at(-2)).toBe('p ≈ 0,029 < 0,05 : au seuil de 5 %, on rejette H₀.');
-		expect(lines.at(-1)).toBe(
-			'Avec la p-valeur exacte, p ≈ 0,055 ⩾ 0,05 : on ne rejetterait pas H₀.'
+		const text = answer('.test p < 0,5 ; 2 sur 10 au seuil 5 %');
+		expect(text.split('\n').at(-1)).toBe(
+			'p exacte ≈ 0,055 ⩾ 0,05 : au seuil de 5 %, on ne rejette pas H₀.'
 		);
+		// Une seule décision ; pas de région de rejet en z, peu fiable ici
+		expect(text).not.toMatch(/on rejette H₀|rejetterait|Région de rejet/);
 	});
 
 	it('p tout près de α : assez de chiffres pour que la comparaison soit vraie', () => {
