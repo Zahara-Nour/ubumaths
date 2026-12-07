@@ -76,3 +76,39 @@ describe('tidy : e, i, π devant toutes les lettres', () => {
 		expect(toLatex(tidy(parseLatex(input)))).toBe(expected);
 	});
 });
+
+// Écart L137 : un exposant (ou une base) qui n'est pas un rationnel restait un bloc
+// opaque comparé à l'écriture près, et `tidy` récrit `i/2` en `\frac{1}{2}i` (#3240) :
+// une entrée et son rangement n'étaient plus reconnus égaux. L'exposant et la base se
+// comparent sous leur forme normale, comme l'argument d'une fonction.
+describe('areEquivalent : exposant ou base imaginaire (L137)', () => {
+	it.each([
+		['x^{i/2}', 'x^{(1/2)i}'],
+		['(i/2)^x', '((1/2)i)^x'],
+		['x^{\\frac{i}{2}}', 'x^{\\frac{1}{2}i}'],
+		['x^{3i/2}', 'x^{\\frac{3}{2}i}'],
+		['x^{2i}', 'x^{i\\cdot 2}'],
+		['x^{y+1}', 'x^{1+y}'],
+		['x^{a/2}', 'x^{\\frac{1}{2}a}']
+	])('%s ≡ %s', (a, b) => {
+		expect(equivalent(a, b)).toBe(true);
+	});
+
+	it.each(['x^{i/2}', '(i/2)^x', 'x^{\\frac{i}{2}}', '3x^{5i/2}'])('%s ≡ son tidy', (input) => {
+		const node = parseLatex(input);
+		expect(areEquivalent(node, tidy(node))).toBe(true);
+	});
+
+	it.each([
+		['x^{i/2}', 'x^{1/2}'],
+		['x^{i/2}', 'x^{i}'],
+		['x^{2i}', 'x^{-2i}'],
+		['(i/2)^x', '(1/2)^x'],
+		['x^{i}', 'x^{u_i}'],
+		['x^{y+1}', 'x^{y+2}'],
+		['x^{a/2}', 'x^{a/3}'],
+		['(i/2)^x', '(i/3)^x']
+	])('%s ≢ %s', (a, b) => {
+		expect(equivalent(a, b)).toBe(false);
+	});
+});

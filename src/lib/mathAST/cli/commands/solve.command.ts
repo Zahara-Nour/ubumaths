@@ -1173,9 +1173,10 @@ export class SolveCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Un refus écrit pour l'élève, montré tel quel par la conduite (V216)
 				error: {
-					code: 'PARSE_ERROR',
-					message: "L'entrée doit être une équation (ex: 2x + 3 = 0)"
+					code: 'INPUT_REFUSED',
+					message: 'L’entrée doit être une équation, comme 2x + 3 = 0.'
 				}
 			};
 		}

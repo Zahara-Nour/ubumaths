@@ -235,11 +235,11 @@ describe('tangente et intégrale demandées au registre (C10b-3)', () => {
 		expect(tangent?.slopeLatex).toBe('4 \\cos\\left( 4 \\right)');
 	});
 
-	it('|x − 2| en 3 : pente mesurée (repli), y ≈ x − 2', () => {
+	it('|x − 2| en 3 : pente exacte (V208, David 2026-12-07), y = x − 2', () => {
 		const tangent = tangentAt(curve('|x-2|'), 3);
 		expect(tangent?.slope).toBeCloseTo(1, 6);
-		expect(tangent?.approached).toBe(true);
-		expect(tangent?.equationLatex).toBe('y \\approx x - 2');
+		expect(tangent?.approached).toBeFalsy();
+		expect(tangent?.equationLatex).toBe('y = x - 2');
 	});
 
 	it('|x − 2| en 2 : pas de tangente, la phrase du registre', () => {

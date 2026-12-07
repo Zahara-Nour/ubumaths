@@ -217,6 +217,7 @@ import {
 	type HypothesesReading,
 	type HypothesisSplit
 } from '../../hypotheses';
+import { lineUnderSigns, outputWithTypedExpression } from '../../hypotheses/signed-line';
 import {
 	answerForConditions,
 	literalKeepingDomain,
@@ -742,7 +743,21 @@ export class WebReplEngine {
 				error: { code: 'INPUT_REFUSED', message: assumed.reading.message }
 			};
 		}
-		const result = this.executeInput(assumed.split.expression);
+		// V151 : sous l'hypothèse, |u| vaut u ou −u quand le signe de u est connu
+		const signed = lineUnderSigns(
+			assumed.split.expression,
+			assumed.command,
+			assumed.reading.hypotheses,
+			(expression) => {
+				const read = readTypedLine(expression);
+				return read.ok ? (parse(read.text, this.parseOptions()).ast ?? null) : null;
+			}
+		);
+		const computed = this.executeInput(signed?.line ?? assumed.split.expression);
+		const result =
+			signed === null || !computed.success
+				? computed
+				: { ...computed, output: outputWithTypedExpression(computed.output, signed) };
 		if (!result.success) return result;
 		if (assumed.command === 'diff') return derivativeUnder(result, assumed.reading.hypotheses);
 		const verdict = hypothesisVerdict(
@@ -750,6 +765,8 @@ export class WebReplEngine {
 			assumed.reading.hypotheses,
 			assumed.split.written
 		);
+		// L'hypothèse a déjà servi, au signe de |u| : « ne change rien » serait faux
+		if (signed !== null && verdict.kind === 'useless') return result;
 		if (verdict.kind !== 'applied') return { ...result, note: verdict.note };
 		const { underCondition: _used, ...rest } = result;
 		return {

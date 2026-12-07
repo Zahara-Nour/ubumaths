@@ -158,9 +158,10 @@ export class DiffCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V217)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'No expression to differentiate. Usage: .diff <expression>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message: 'Rien à dériver : écris une expression après « dériver », comme dériver x^3.'
 				}
 			};
 		}

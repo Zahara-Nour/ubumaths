@@ -58,11 +58,11 @@ describe('.tangente dans l’Atelier', () => {
 		expect(outcome.latex).toBe('x = 0');
 	});
 
-	it('virgule décimale : partie entière en 0,5 → y ≈ 0', () => {
+	it('virgule décimale : partie entière en 0,5 → y = 0 (exacte, V208)', () => {
 		const result = typed('.tangente floor(x) en 0,5');
 		expect(result.success).toBe(true);
-		expect(result.approached).toBe(true);
-		expect(result.answer).toBe('y \\approx 0');
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).toBe('y = 0');
 	});
 
 	it('un angle : le refus, dans l’Atelier aussi', () => {

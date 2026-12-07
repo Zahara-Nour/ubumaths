@@ -33,6 +33,9 @@ import { isRelation } from '../../guards';
 import { dependsOnMessage, lettersText } from './parameter-refusal';
 import { readableText, withPiSymbol } from './limit-answer';
 import { readWrittenSet } from './written-set';
+import { intervalWord } from './interval-words';
+import { parse } from './pipeline';
+import { readHypotheses, splitHypotheses } from '../../hypotheses';
 
 // =============================================================================
 // Types
@@ -89,6 +92,39 @@ export function reciprocalLineRefusal(body: string): string | null {
 	const before = typed.slice(0, dangling.index).trim();
 	if (before === '') return RECIPROCAL_MISSING;
 	return `Il manque l'intervalle après « sur » : .réciproque ${before} sur [0;+∞[, par exemple.`;
+}
+
+/**
+ * La ligne coupée : la fonction, et l'ensemble où on la prend — écrit après
+ * « sur » (ou « pour »), ou donné par `avec` / `dans` (V154, David,
+ * 2026-12-07) : `x^2 avec x > 0` se lit `x^2 sur ]0 ; +∞[`. La condition est
+ * lue comme celle de `.simplifier … avec` (`mathAST/hypotheses`).
+ */
+export function reciprocalLineParts(
+	typed: string
+):
+	| { readonly ok: true; readonly body: string; readonly on?: string }
+	| { readonly ok: false; readonly message: string } {
+	const word = intervalWord(typed.trim(), 'detect');
+	if (word !== null) return { ok: true, body: word.before.trim(), on: word.after.trim() };
+	const split = splitHypotheses(typed.trim());
+	if (split === null) return { ok: true, body: typed.trim() };
+	const ast = parse(split.expression).ast;
+	const letters = ast === undefined ? [] : [...getVariables(hideIndexedNames(ast, latinBase).node)];
+	const letter = variableAmong(letters);
+	const read = readHypotheses(split, new Set([letter]));
+	if (!read.ok) return read;
+	// La condition porte sur la variable ; sur une autre lettre de l'expression, refus
+	const named = [...read.hypotheses.keys()];
+	const own = named.length === 1 && !(named[0] !== letter && letters.includes(named[0]));
+	const domain = own ? read.hypotheses.get(named[0]) : undefined;
+	if (domain === undefined) {
+		return {
+			ok: false,
+			message: `« ${split.keyword} ${split.written} » doit porter sur ${letter}, la variable de la fonction.`
+		};
+	}
+	return { ok: true, body: split.expression, on: formatInterval(domain) };
 }
 
 /**

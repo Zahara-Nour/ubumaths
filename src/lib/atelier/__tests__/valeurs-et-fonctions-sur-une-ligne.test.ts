@@ -246,9 +246,12 @@ describe('revue de la sonde — ce que le remplacement ne doit pas casser', () =
 	});
 
 	it("la dérivée de |x| : un refus en français, plus d'exception", () => {
-		const refusal = 'REFUS: La dérivée de « f » ne se calcule pas.';
-		expect(inAtelier(['f(x) = |x|'], "f'(2)")).toBe(refusal);
-		expect(inAtelier(['f(x) = |x|'], "f'")).toBe(refusal);
+		expect(inAtelier(['f(x) = |x|'], "f'")).toBe('REFUS: La dérivée de « f » ne se calcule pas.');
+		// V204 (David, 2026-12-07) : en un point, |x| = x ou −x près de lui ; en 0, la raison
+		expect(inAtelier(['f(x) = 3|x|'], "f'(-2)")).toBe('-3');
+		expect(inAtelier(['f(x) = |x|'], "f'(0)")).toBe(
+			"REFUS: La valeur absolue n'est pas dérivable en 0 : |u| y vaut u d'un côté, −u de l'autre."
+		);
 	});
 
 	it("u'(2) d'une suite : un refus (répondait 0)", () => {

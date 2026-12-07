@@ -162,9 +162,12 @@ describe('.tangent — refus', () => {
 	});
 });
 
+// V208 (David, 2026-12-07) : |u| et ⌊u⌋ hors de leurs points anguleux ou de
+// saut ont une tangente EXACTE (leur formule près de a) ; le repli approché se
+// montre sur max, que le moteur ne dérive pas
 describe('.tangent — repli approché (dérivée non calculable)', () => {
-	it('|x − 2| en 3 : y ≈ x - 2, réponse approchée', () => {
-		const result = run('.tangent abs(x-2) en 3');
+	it('max(x − 2, 0) en 3 : y ≈ x - 2, réponse approchée', () => {
+		const result = run('.tangent max(x-2, 0) en 3');
 		expect(result.success).toBe(true);
 		expect(result.approached).toBe(true);
 		expect(result.answer).toBe('y \\approx x - 2');
@@ -175,18 +178,30 @@ describe('.tangent — repli approché (dérivée non calculable)', () => {
 		expect(point.slope?.value).toBeCloseTo(1, 6);
 	});
 
-	it('partie entière en 0,5 : y ≈ 0, pente 0', () => {
-		const result = run('.tangent floor(x) en 0.5');
-		expect(result.success).toBe(true);
-		expect(result.approached).toBe(true);
-		expect(result.answer).toBe('y \\approx 0');
-		expect(result.points?.[0].slope?.value).toBeCloseTo(0, 6);
-	});
-
-	it('3|x − 2| en 3 : y ≈ 3x - 6 (coefficient ≠ 1)', () => {
-		const result = run('.tangent 3abs(x-2) en 3');
+	it('3max(x − 2, 0) en 3 : y ≈ 3x - 6 (coefficient ≠ 1)', () => {
+		const result = run('.tangent 3max(x-2, 0) en 3');
 		expect(result.success).toBe(true);
 		expect(result.answer).toBe('y \\approx 3 x - 6');
+	});
+});
+
+describe('.tangent — |u| et ⌊u⌋ hors du point anguleux : exacte (V208)', () => {
+	it('|x − 2| en 3 : y = x - 2, pente exacte', () => {
+		const result = run('.tangent abs(x-2) en 3');
+		expect(result.success).toBe(true);
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).toBe('y = x - 2');
+		expect(result.points?.[0].slope).toMatchObject({ value: 1, exact: true });
+	});
+
+	it('3|x − 2| en 1 : y = -3x + 6 (coefficient ≠ 1, u < 0)', () => {
+		expect(run('.tangent 3abs(x-2) en 1').answer).toBe('y = -3 x + 6');
+	});
+
+	it('partie entière en 0,5 : y = 0, exacte', () => {
+		const result = run('.tangent floor(x) en 0.5');
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).toBe('y = 0');
 	});
 });
 
@@ -359,15 +374,15 @@ describe('.tangent — la dérivée exacte finie répond, même près d’un bor
 
 	it.each([
 		['x abs(x)', '0', 'y \\approx 0'],
-		['floor(x)', '0.5', 'y \\approx 0']
+		['max(x, 0)', '1', 'y \\approx x']
 	])('%s en %s : toujours approchée (%s)', (f, typed, answer) => {
 		const result = run(`.tangente ${f} en ${typed}`);
 		expect(result.approached).toBe(true);
 		expect(result.answer).toBe(answer);
 	});
 
-	it('|sin(1000x)| en 1 : approchée, pente 1000cos(1000) au signe de sin(1000)', () => {
-		const result = run('.tangente abs(sin(1000x)) en 1');
+	it('max(sin(1000x), 0) en 1 : approchée, pente 1000cos(1000) (sin(1000) > 0)', () => {
+		const result = run('.tangente max(sin(1000x), 0) en 1');
 		expect(result.approached).toBe(true);
 		const expected = 1000 * Math.cos(1000) * Math.sign(Math.sin(1000));
 		expect((result.points?.[0].slope?.value ?? 0) / expected).toBeCloseTo(1, 4);
@@ -375,8 +390,8 @@ describe('.tangent — la dérivée exacte finie répond, même près d’un bor
 });
 
 describe('.tangent — pas de mesure relatif à a (revue, point 3)', () => {
-	it.each(['100000000', '0.0000001'])('|x| en %s : y ≈ x', (typed) => {
-		const result = run(`.tangente abs(x) en ${typed}`);
+	it.each(['100000000', '0.0000001'])('max(x, 0) en %s : y ≈ x', (typed) => {
+		const result = run(`.tangente max(x, 0) en ${typed}`);
 		expect(result.success).toBe(true);
 		expect(result.answer).toBe('y \\approx x');
 	});
@@ -406,13 +421,13 @@ describe('.tangent — pas de fausse discontinuité (revue, point 5)', () => {
 });
 
 describe('.tangent — la droite approchée tracée passe par le point (revue, point 7)', () => {
-	it('|x − 2| en 3 : la droite rangée vaut f(3) en 3', () => {
-		const result = run('.tangente abs(x-2) en 3');
+	it('max(x − 2, 0) en 3 : la droite rangée vaut f(3) en 3', () => {
+		const result = run('.tangente max(x-2, 0) en 3');
 		expect(Math.abs(lineAt(result, 3) - 1)).toBeLessThan(1e-9);
 	});
 
-	it('|sin x| en 1 : texte arrondi, droite tracée pleine', () => {
-		const result = run('.tangente abs(sin(x)) en 1');
+	it('max(sin x, 0) en 1 : texte arrondi, droite tracée pleine', () => {
+		const result = run('.tangente max(sin(x), 0) en 1');
 		expect(result.approached).toBe(true);
 		expect(result.answer).toBe('y \\approx 0.5403 x + 0.3012');
 		expect(Math.abs(lineAt(result, 1) - Math.sin(1))).toBeLessThan(1e-9);

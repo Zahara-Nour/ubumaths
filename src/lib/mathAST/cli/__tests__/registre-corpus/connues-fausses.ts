@@ -19,9 +19,7 @@ export const REGISTRE_CONNUES_FAUSSES: Readonly<Record<string, string>> = {
 	// `normalFormsEquivalent` rate sin² + cos² (carte ADR 0032 : `areEquivalent`)
 	'equivalent-04': 'valeur : \\text{faux}',
 	// Messages de refus (R6)
-	'refus-01': 'message : Commande inconnue : .foo — tape .help pour la liste',
-	'refus-02':
-		'message : Rien à dériver : écris une expression après la commande. Forme attendue : .diff <expression>[ ; <variable>]'
+	'refus-01': 'message : Commande inconnue : .foo — tape .help pour la liste'
 };
 
 /** L'Atelier (`runInput`, champ `latex`) */
@@ -33,8 +31,6 @@ export const ATELIER_CONNUES_FAUSSES: Readonly<Record<string, string>> = {
 	'equivalent-04': 'sans-reponse : Equivalent: false',
 	'equivalent-05': 'sans-reponse : Equivalent: false',
 	// Messages de refus (R6)
-	'refus-02':
-		'message : Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.',
 	'refus-03':
 		'message : Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.'
 };

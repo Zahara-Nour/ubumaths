@@ -3,8 +3,10 @@
  * `registre-reference`) : le calcul que la commande `.tangent` (`.tangente`) lit.
  *
  * - **Exacte** quand la dérivée se calcule : y = f'(a)(x − a) + f(a) réduite,
- *   pente et ordonnée à l'origine exactes (`sin(x²)` en 2 : 4cos(4)).
- * - **Approchée** quand elle ne se calcule pas (`|x − 2|`, `floor(x)`) : pentes
+ *   pente et ordonnée à l'origine exactes (`sin(x²)` en 2 : 4cos(4)) ; |u| et
+ *   ⌊u⌋ compris hors de leurs points anguleux ou de saut, par leur formule
+ *   près de a (`localFormulaAt`, V208 : |x| en −3 → y = −x).
+ * - **Approchée** quand elle ne se calcule pas (`x|x|` en 0) : pentes
  *   à gauche et à droite mesurées (différences finies d'ordre 2, pas décroissant) ;
  *   égales → tangente approchée, différentes → un angle (Q-C10b3-1 (a)).
  * - **Verticale** quand la pente tend vers ±∞ (√x, ∛x en 0, Q-C10b3-2 (a)).
@@ -21,6 +23,7 @@
 import type { MathNode } from '../types';
 import { add, divide, multiply, subtract, variable as variableNode } from '../factory';
 import { differentiate } from '../differentiation/differentiate';
+import { localFormulaAt } from '../differentiation/local-formula';
 import { compile } from '../eval/compile';
 import { evaluate } from '../eval/evaluate';
 import { substitute } from '../eval/substitute';
@@ -317,7 +320,10 @@ function exactSlope(
 ): { node: MathNode; value: number } | null {
 	let derivative: MathNode;
 	try {
-		derivative = differentiate(expression, { variable, simplify: true });
+		// |u| et ⌊u⌋ près de a : u ou −u, une constante (V208) — la pente est
+		// exacte hors du point anguleux ; en ce point, le repli mesuré répond
+		const local = localFormulaAt(expression, variable, at);
+		derivative = differentiate(local, { variable, simplify: true });
 	} catch {
 		return null;
 	}

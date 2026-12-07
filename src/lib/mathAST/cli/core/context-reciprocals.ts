@@ -35,7 +35,7 @@ import { isFunction } from '../../guards';
 import { parse } from './pipeline';
 import { createEvalState } from './eval-state';
 import { intervalWord } from './interval-words';
-import { reciprocalLineRefusal } from './reciprocal-answer';
+import { reciprocalLineParts, reciprocalLineRefusal } from './reciprocal-answer';
 
 // =============================================================================
 // Types
@@ -446,9 +446,10 @@ export function reciprocalOfCallerFunction(
 		ok: false,
 		refusal: { message, code: 'INPUT_REFUSED' }
 	});
-	const word = intervalWord(typed.trim(), 'detect');
-	const body = (word === null ? typed : word.before).trim();
-	const on = word === null ? undefined : word.after.trim();
+	// `sur I`, ou `avec` / `dans`, lus comme `sur` (V154)
+	const parts = reciprocalLineParts(typed);
+	if (!parts.ok) return refused(parts.message);
+	const { body, on } = parts;
 	const missing = reciprocalLineRefusal(body);
 	if (missing !== null) return refused(missing);
 	// `f^-1`, `f^{-1}`, `f^(-1)`, `f⁻¹` : la réciproque de f⁻¹ est f

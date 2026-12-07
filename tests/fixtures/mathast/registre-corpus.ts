@@ -1328,7 +1328,8 @@ export const REGISTRE_CORPUS: Readonly<Record<string, readonly RegistreCase[]>> 
 			id: 'refus-02',
 			ligne: '.dériver',
 			refus: true,
-			attendu: 'Rien à dériver : écris une expression après la commande.'
+			// V217, phrase validée par David le 2026-12-07
+			attendu: 'Rien à dériver : écris une expression après « dériver », comme dériver x^3.'
 		},
 		{
 			id: 'refus-03',

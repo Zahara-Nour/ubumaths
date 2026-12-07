@@ -4,9 +4,9 @@
 
 _Mis à jour le 2026-12-07, à l'ouverture (session lancée par `pnpm ecarts lancer`)._
 
-- **État** : écarts sondés le 2026-12-07 (tableau ci-dessous) ; V157 corrigé depuis (à clore au registre) ; phase 0 posée à David pour les bugs visibles.
-- **Prochaine action** : réponses de phase 0 → tests rouges (`tests/ecarts/mathast.test.ts`) → corrections. L137, L138, L139 (latents, attendu écrit au registre) peuvent avancer sans attendre.
-- **En attente de David** : phase 0 (V151, V152, V153, V154, V204, V208, V216, V217).
+- **État** : écarts sondés le 2026-12-07 (tableau ci-dessous) ; V157 corrigé depuis (à clore au registre) ; phase 0 tranchée (« ok » sur tout) ; trois agents `mathast-expert` lancés (A : L137-L139 ; B : V151, V204, V208 ; C : V152, V153, V154, V216, V217).
+- **Prochaine action** : rapports des agents → check:incremental, types:cliquet, revue `code-reviewer` (Opus) → PR.
+- **En attente de David** : rien (phase 0 tranchée le 2026-12-07).
 - **Pièges en cours** : sondes par `pnpm math` (= conduite de l'Atelier) ; latents par un script `tsx` hors du dépôt (`pnpm exec tsx <script>` depuis le worktree, sans `--tsconfig`).
 - **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-commandes` · `fix/ecarts-mathast-commandes`.
 
@@ -37,4 +37,12 @@ registre des écarts ; à Q-H2, David a demandé « pourquoi .dériver ne devrai
 
 ### 2026-12-07 — ouverture
 
-- Lot pris par `pnpm ecarts lancer` ; sonde ci-dessus ; phase 0 posée.
+- Lot pris par `pnpm ecarts lancer` ; sonde ci-dessus ; phase 0 posée. V157 clos au registre (c842f46bc7).
+
+### Phase 0 — réponse de David (2026-12-07 : « ok » sur tout)
+
+1. **V151** : « avec » compte. `.simplifier sqrt(x^2) avec x ≥ 0` → `x` ; `.dériver sqrt(x^2) avec x > 0` → `1` ; `.dériver abs(x) avec x > 0` → `1`.
+2. **V152** : `.développer` dit la même phrase que `.simplifier` (« On peut simplifier davantage pour x ≠ −1 … »).
+3. **V153, V154** : **lire** `avec` et `dans`. `.limite 1/x en 0 avec x > 0` → `+∞` (comme `0+`) ; `.réciproque x^2 avec x > 0` → comme `sur ]0;+∞[` → `√x` ; `dans [0;+∞[` comme `sur`.
+4. **V204** : `g(x) = |x−2|`, `g'(3)` → `1` (loin du point anguleux) ; au point anguleux, la vraie raison (« la valeur absolue n'est pas dérivable en 2 »). **V208** : `.tangente abs(x) en -3` → `y = -x` exacte.
+5. **V216** : `.résoudre 2+2` → « L'entrée doit être une équation, comme 2x + 3 = 0. » ; **V217** : `.dériver` seul → « Rien à dériver : écris une expression après « dériver », comme dériver x^3. »

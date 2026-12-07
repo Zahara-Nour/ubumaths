@@ -294,10 +294,8 @@ describe('B11 — les refus de la mémoire', () => {
 		expect(session.memory.names).toEqual([]);
 	});
 
-	it('un refus sans texte du registre dit quand même un message (celui de l’Atelier)', () => {
-		expect(last('.résoudre 2+2')).toBe(
-			'Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.'
-		);
+	it('un refus du registre dit ce qui ne va pas (V216, V217)', () => {
+		expect(last('.résoudre 2+2')).toBe('L’entrée doit être une équation, comme 2x + 3 = 0.');
 		expect(last('.dériver')).not.toBe('');
 	});
 
