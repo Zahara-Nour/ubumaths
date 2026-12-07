@@ -8,13 +8,13 @@ status: outil 117 livré (#3751), outil 118 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3751._
+_Mis à jour le 2026-12-07, phase 0 de l'outil 118 posée._
 
-- **État** : outil 117 livré (#3751, mergée) ; reste l'outil 118 (`binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3)).
-- **Prochaine action** : recréer le worktree (`git worktree add -b feat/outil-lois-ecriture-118 ../ubumaths-wt-outil-lois-ecriture origin/main`), vérifier que 118 manque encore, poser sa phase 0 (cas limites seulement, les écritures sont tranchées).
-- **En attente de David** : rien.
-- **Pièges en cours** : la calculatrice refuse aujourd'hui `binomiale(10;0,5;3)` (`lawCallRefusal`, `calculs.ts`) : 118 remplace ce refus ; `\frac` devient `(1)/(3)` dans le texte de la calculatrice.
-- **Worktree / branche** : aucun (retiré par `pr:merger`).
+- **État** : outil 117 livré (#3751) ; outil 118 : phase 0 posée, Q118-2 à Q118-5 tranchées, Q118-1 en question.
+- **Prochaine action** : réponse de David à Q118-1, puis tests rouges (calculatrice et Atelier), implémentation.
+- **En attente de David** : Q118-1 (le nombre seul, comme un calcul ordinaire ?).
+- **Pièges en cours** : 118 remplace le refus `lawCallRefusal` (`calculs.ts`) ; `rac` devient `(1)/(3)` dans le texte de la calculatrice.
+- **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture`, `feat/outil-lois-ecriture-118`.
 
 ## Ce qui est déjà tranché (journal archivé `ecarts-calc-saisie`, Q-S-4a à Q-S-4c, 2026-12-07)
 
@@ -69,6 +69,24 @@ s'écrit en majuscule.
   N avec la variance ; la phrase de la réponse lève le doute.
 
 - **Q117-2bis tranchée (2026-12-07)** : (a), la variance ; propositions de David validées.
+
+## Phase 0 de l'outil 118 (posée le 2026-12-07)
+
+Sans question (suit l'existant) : `binomiale(10 ; 0,5 ; 3)` = 0,1171875 et `binomialecumul(10 ; 0,5 ; 3)`
+= 0,171875, les valeurs de P(X = 3) et P(X ⩽ 3) ; n ou p faux → le refus de `binomiale X`
+(« B(n ; p) : p est un nombre entre 0 et 1 ») ; seulement là où les lois existent (application
+Probabilités), et dans l'Atelier ; une loi X déjà posée n'est pas touchée.
+
+Réponses de David (2026-12-07) :
+
+- **Q118-1 (ce que la réponse affiche)** : David demande pourquoi ne pas afficher le nombre seul,
+  comme tout calcul. Réponse donnée : oui, c'est cohérent avec Q118-4 (b) ; en attente de son accord.
+- **Q118-2 (k impossible : 11, −1, 2,5)** : (a) comme `P(X = 11)` : P(X = k) = 0, cumul 0 ou 1.
+- **Q118-3 (k manquant, `binomiale(10 ; 0,5)`)** : (b) « Il manque k : binomiale(10 ; 0,5 ; 3) donne
+  P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). »
+- **Q118-4 (dans un calcul)** : (b) un nombre dans le calcul : `1 − binomialecumul(10 ; 0,5 ; 3)` → 0,828125.
+- **Q118-5 (géométrique)** : (b) `géométrique(0,2 ; 3)` → P(X = 3) et `géométriquecumul(0,2 ; 3)` → P(X ⩽ 3)
+  aussi.
 
 ## Fait pour l'outil 117 (2026-12-07)
 
