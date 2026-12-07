@@ -178,7 +178,7 @@ overrides:
   glob@13: ^14.0.4
   minimatch@10: ^11.0.5
   postcss-selector-parser@6: ^6.1.5
-  cross-spawn@7: ^7.1.0
+  cross-spawn@7: ^7.1.2
 
 importers:
 
