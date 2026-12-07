@@ -217,6 +217,10 @@ Les **noms de commandes** s'écrivent déjà sans accent (`.deriver`, `.resoudre
 
 (ancienne écriture acceptée tant qu'elle est sans ambiguïté : aucune valeur décimale.)
 
+### `.test` (lois post-bac, PR L2b)
+
+L'élève écrit **l'hypothèse alternative H₁** avec son signe (Q-L2-1 du lot 2) : `≠` bilatéral, `>` ou `<` unilatéral ; H₀ s'en déduit, toujours « = ». Les données suivent après un `;` : `.test p > 0,5 ; 58 sur 100` (une proportion ; p₀ peut être une fraction, `1/6`), `.test p1 ≠ p2 ; 58 sur 100 ; 45 sur 110` (deux proportions), `.test μ ≠ 12 ; L ; σ = 1,2` ou `.test μ < 12 ; moyenne 11,6 ; n 30 ; σ = 1,2` (une moyenne, σ connu). Le seuil est facultatif et s'écrit n'importe où : `au seuil 5 %`, `au seuil de 1 %`, `au seuil 0,05`, `au risque 5 %`. Sans symboles : `!=` et `<>` pour `≠`, `mu`, `sigma`, `p_1`, `p₁`. `⩾`, `>=`… sont refusés (H₀ est toujours « = »). Student (`.test μ ≠ 12 ; L` sans σ, deux moyennes) et le khi-deux (`adéquation`, `indépendance`) : refus « pas encore dans l'Atelier » jusqu'aux PR L2c et L2e.
+
 ### `.filtrer`
 
 `.filtrer L = fille et M = oui` garde son `et` logique : pas d'expression mathématique, donc pas de conflit avec le `et` de `.équivalent`.
