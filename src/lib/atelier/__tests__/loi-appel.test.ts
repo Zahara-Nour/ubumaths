@@ -39,6 +39,10 @@ describe('binomiale(n ; p ; k) dans l’Atelier', () => {
 		expect(answer('P(X = 0)', on)).toBe(answer('P(X = 0)', withLaw()));
 	});
 
+	it('une valeur minuscule, écrite m × 10^e, se relit (revue)', () => {
+		expect(answer('binomiale(1000 ; 0,5 ; 3)')).toBe(answer('1,55077615695824*10^(-293)'));
+	});
+
 	it('k manquant : les deux écritures (Q118-3)', () => {
 		expect(answer('binomiale(10 ; 0,5)')).toBe(
 			'REFUS Il manque k : binomiale(10 ; 0,5 ; 3) donne P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5).'

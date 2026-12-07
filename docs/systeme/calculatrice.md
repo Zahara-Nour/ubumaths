@@ -85,9 +85,9 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` = P(X ⩽ 3), de même `géométrique(0,2 ; 3)` et
     `géométriquecumul(…)` (`lawCallsIn` de `law-calls.ts`, avant tout le reste). Chaque appel
     devient sa valeur entre parenthèses (décimal exact, sinon fraction : `(5120/19683)` pour
-    p = 1/3), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
+    p = 1/3 ; au-delà de 15 chiffres, le flottant, `m*10^(e)` s'il est minuscule), puis la ligne se calcule comme un calcul : le nombre seul, dans `Ans`, et
     `1 − binomialecumul(…)` marche (Q118-1, Q118-4). k impossible → 0 ou 1, comme
-    `P(X = 11)` (Q118-2) ; k manquant → « Il manque k : binomiale(10 ; 0,5 ; 3) donne
+    `P(X = 11)` (Q118-2), un k fractionnaire aussi (P(X ⩽ 7/2) = P(X ⩽ 3)) ; k manquant → « Il manque k : binomiale(10 ; 0,5 ; 3) donne
     P(X = 3). Pour poser la loi : X ~ B(10 ; 0,5). » (Q118-3) ; n ou p faux → le refus de la
     loi ; sans Probabilités, le refus des lois. Une loi X déjà posée n'est pas touchée.
   - Une loi déclarée par l'écriture du cours (outil 117, 2026-12-07) : `X ~ B(10 ; 0,5)`,

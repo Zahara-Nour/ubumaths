@@ -75,6 +75,10 @@ describe('binomiale(n ; p ; k) dans la calculatrice', () => {
 		expect(shown(run('binomialecumul\\left(10;0{,}5;11\\right)'))).toBe('1');
 	});
 
+	it('une valeur minuscule, écrite m × 10^e, se relit (revue)', () => {
+		expect(shown(run('binomiale\\left(1000;0{,}5;3\\right)'))).toMatch(/1\{,\}55\d*.*10\^\{-293\}/);
+	});
+
 	it('p faux : le refus de la loi', () => {
 		expect(shown(run('binomiale\\left(10;1{,}5;3\\right)'))).toBe(
 			'REFUS B(n ; p) : p est un nombre entre 0 et 1'

@@ -3257,7 +3257,7 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		if (construction !== null) return figureResult(construction);
 		// `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)` : leur valeur dans la ligne, un
 		// nombre comme un autre, puis la ligne se relit (outil 118)
-		const calls = lawCallsIn(input);
+		const calls = lawCallsIn(input, (name) => session.atelier.objects.some((o) => o.name === name));
 		if (calls !== null) {
 			if (!calls.ok) return { kind: 'refus', message: calls.message };
 			return computeInput(session, calls.text, provenance);

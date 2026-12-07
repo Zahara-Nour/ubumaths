@@ -533,7 +533,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	}
 	// `binomiale(10 ; 0,5 ; 3)`, `binomialecumul(…)` : leur valeur dans la ligne, un
 	// nombre comme un autre (outil 118)
-	const calls = lawCallsIn(text);
+	const calls = lawCallsIn(text, (name) => memory.functionNames.includes(name));
 	if (calls !== null) {
 		if (commandStatus('binomiale', preset, apps) !== 'accepted') {
 			return refusal('Les lois de probabilité ne sont pas dans cette calculatrice.');

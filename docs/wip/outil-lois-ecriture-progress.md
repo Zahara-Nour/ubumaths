@@ -8,12 +8,12 @@ status: outil 117 livré (#3751), outil 118 à faire
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, phase 0 de l'outil 118 posée._
+_Mis à jour le 2026-12-07, outil 118 prêt, PR ouverte._
 
-- **État** : outil 117 livré (#3751) ; outil 118 : phase 0 posée, Q118-2 à Q118-5 tranchées, Q118-1 en question.
-- **Prochaine action** : réponse de David à Q118-1, puis tests rouges (calculatrice et Atelier), implémentation.
-- **En attente de David** : Q118-1 (le nombre seul, comme un calcul ordinaire ?).
-- **Pièges en cours** : 118 remplace le refus `lawCallRefusal` (`calculs.ts`) ; `rac` devient `(1)/(3)` dans le texte de la calculatrice.
+- **État** : outil 117 livré (#3751) ; outil 118 codé, testé, revu, vu à l'écran ; PR ouverte (CI à suivre).
+- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis sur `main` : 118 « livré (#n) » dans `outils-manquants.md` et `outils-lots.md`, lot `lois-ecriture` clos, journal archivé.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture`, `feat/outil-lois-ecriture-118`.
 
 ## Ce qui est déjà tranché (journal archivé `ecarts-calc-saisie`, Q-S-4a à Q-S-4c, 2026-12-07)
@@ -88,6 +88,22 @@ Réponses de David (2026-12-07) :
 - **Q118-4 (dans un calcul)** : (b) un nombre dans le calcul : `1 − binomialecumul(10 ; 0,5 ; 3)` → 0,828125.
 - **Q118-5 (géométrique)** : (b) `géométrique(0,2 ; 3)` → P(X = 3) et `géométriquecumul(0,2 ; 3)` → P(X ⩽ 3)
   aussi.
+
+## Fait pour l'outil 118 (2026-12-07)
+
+- `src/lib/mathAST/cli/core/law-calls.ts` (`lawCallsIn`) : chaque appel `binomiale(…)`,
+  `binomialecumul(…)`, `géométrique(…)`, `géométriquecumul(…)` devient sa valeur (prise à
+  `lawEvent`) entre parenthèses ; branché dans `calculs.ts` (à la place de `lawCallRefusal`) et
+  dans `computeInput` de la conduite (la ligne se relit).
+- Revue (`code-reviewer` Sonnet) : rien de bloquant. Corrigés : une valeur exacte de plus de 15
+  chiffres (B(1000 ; 0,5) donnait un décimal de 1000 chiffres) s'écrit en flottant ; un k
+  fractionnaire (`1/3`) donnait le refus des événements, il donne 0 (cumul : partie entière) ;
+  une fonction de l'élève nommée `binomiale` reste la sienne (dans l'Atelier, un nom de fonction
+  n'a qu'une lettre : sans objet). Laissé : un paramètre qui n'est pas un nombre
+  (`binomiale(n ; 0,5 ; 3)`) est refusé par l'écriture attendue.
+- Vu à l'écran (Chrome, lien du tailnet) : calculatrice du lycée, `binomiale(10;0,5;3)` →
+  0,1171875, `1-binomialecumul(10;0,5;3)` → 0,828125, `binomiale(10;0,5)` → le refus « Il manque
+  k… » ; Atelier, `géométrique(0,2;3)` → 0,128.
 
 ## Fait pour l'outil 117 (2026-12-07)
 

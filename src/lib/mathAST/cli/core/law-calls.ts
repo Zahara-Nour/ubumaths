@@ -91,7 +91,10 @@ const NUMBER = /^[-−]?\d+(?:[.,]\d+)?(?:\/\d+)?$/;
  * Remplace chaque appel de loi de la ligne par sa valeur ; `null` si la ligne
  * n'en a aucun.
  */
-export function lawCallsIn(line: string): LawCallsResult | null {
+export function lawCallsIn(
+	line: string,
+	isObjectName: (name: string) => boolean = () => false
+): LawCallsResult | null {
 	let text = '';
 	let from = 0;
 	let found = false;
@@ -105,6 +108,10 @@ export function lawCallsIn(line: string): LawCallsResult | null {
 		const open = start + match[0].length - 1;
 		const close = closingParenthesis(line, open);
 		if (close === -1) continue;
+		// `binomiale(x) = 2x` en tête de ligne : une définition, pas un appel
+		if (line.slice(0, start).trim() === '' && /^\s*=/.test(line.slice(close + 1))) continue;
+		// Une fonction `binomiale` de l'élève : la sienne (comme l'outil 117, revue)
+		if (isObjectName(match[2])) continue;
 		const call = CALL_WORDS[match[2]];
 		const value = callValue(call.family, call.cumulative, line.slice(open + 1, close));
 		if (!value.ok) return value;
@@ -149,13 +156,26 @@ function callValue(family: CallFamily, cumulative: boolean, inside: string): Law
 		};
 	}
 	const lawParameters = parameters.slice(0, family.arity);
-	const k = parameters[family.arity];
-	const result = lawEvent(() => family.head(lawParameters), `P(X ${cumulative ? '⩽' : '='} ${k})`);
+	const k = parameters[family.arity] as string;
+	// Un k non entier (`2,5`, `1/3`) : P(X = k) = 0 et P(X ⩽ k) = P(X ⩽ ⌊k⌋), comme
+	// `P(X = 2,5)` (Q118-2) ; la loi est lue quand même, pour refuser un n ou un p faux
+	const whole = Number.isInteger(numericValue(k)) ? k : String(Math.floor(numericValue(k)));
+	const result = lawEvent(
+		() => family.head(lawParameters),
+		`P(X ${cumulative ? '⩽' : '='} ${whole})`
+	);
 	if (!result.ok) return result;
+	if (!cumulative && whole !== k) return { ok: true, text: '(0)' };
 	if (result.value === undefined || result.value === null) {
 		return { ok: false, message: `${name} : la probabilité ne se calcule pas.` };
 	}
 	return { ok: true, text: `(${valueText(result.value)})` };
+}
+
+/** La valeur d'un nombre tapé (`2,5`, `-1`, `1/3`) */
+function numericValue(written: string): number {
+	const [numerator, denominator = '1'] = written.replace(',', '.').split('/');
+	return Number(numerator) / Number(denominator);
 }
 
 /** Le nombre tapé, sans espaces ni parenthèses autour ; `null` si ce n'en est pas un */
@@ -167,15 +187,27 @@ function numberOf(written: string): string | null {
 	return NUMBER.test(number) ? number.replace('−', '-') : null;
 }
 
+/** Au-delà, une valeur exacte s'écrit en flottant : la ligne resterait lisible (revue, B(1000 ; 0,5)) */
+const MAX_EXACT_DIGITS = 15;
+
 /**
- * La valeur écrite : un décimal exact quand la fraction en a un (`0,1171875`),
- * sinon la fraction (`5120/19683`) ; sans fraction (n très grand), le flottant.
+ * La valeur écrite : un décimal exact quand la fraction en a un court (`0,1171875`),
+ * sinon la fraction si elle est courte (`5120/19683`) ; sinon le flottant.
  */
 function valueText(value: { fraction?: string; float: number }): string {
 	if (value.fraction === undefined) return floatText(value.float);
 	const [numerator, denominator = '1'] = value.fraction.split('/');
 	const decimal = exactDecimal(BigInt(numerator), BigInt(denominator));
-	return decimal ?? `${numerator}/${denominator}`;
+	if (decimal !== null && significantDigits(decimal) <= MAX_EXACT_DIGITS) return decimal;
+	if (decimal === null && numerator.length + denominator.length <= 2 * MAX_EXACT_DIGITS) {
+		return `${numerator}/${denominator}`;
+	}
+	return floatText(value.float);
+}
+
+/** Les chiffres significatifs d'un décimal écrit (`0,0000059049` → 5) */
+function significantDigits(decimal: string): number {
+	return decimal.replace(/\D/g, '').replace(/^0+/, '').length;
 }
 
 /** `a/b` en décimal exact, si b n'a que les facteurs 2 et 5 ; sinon `null` */

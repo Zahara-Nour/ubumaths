@@ -82,6 +82,21 @@ describe('lawCallsIn : la valeur de chaque appel', () => {
 		expect(read('binomiale(2,5;0,5;1)')).toBe('REFUS B(n ; p) : n est un entier de 1 à 1 000 000');
 	});
 
+	it('k fractionnaire : 0, et le cumul jusqu’à sa partie entière (revue)', () => {
+		expect(read('binomiale(10;0,5;1/3)')).toBe('(0)');
+		expect(read('binomialecumul(10;0,5;7/2)')).toBe('(0,171875)');
+		expect(read('binomiale(10;1,5;2,5)')).toBe('REFUS B(n ; p) : p est un nombre entre 0 et 1');
+	});
+
+	it('une valeur exacte trop longue s’écrit en flottant (revue, B(1000 ; 0,5))', () => {
+		expect(read('binomiale(100;0,5;50)')).toBe('(0,0795892373871788)');
+		expect(read('binomiale(1000;0,5;3)')).toBe('(1,55077615695824*10^(-293))');
+	});
+
+	it('une fonction binomiale de l’élève reste la sienne (revue)', () => {
+		expect(lawCallsIn('binomiale(2)', (name) => name === 'binomiale')).toBeNull();
+	});
+
 	it('sans appel : null', () => {
 		expect(read('2+3')).toBeNull();
 		expect(read('.binomiale X 10 0,5')).toBeNull();
