@@ -109,9 +109,13 @@ export const MIN_EXPECTED_COUNT = 5;
 /**
  * Deux probabilités ponctuelles « égales » pour la p-valeur exacte bilatérale :
  * écart relatif sous ce seuil (une loi symétrique donne des P(X = k) égaux en
- * mathématiques, différents au dernier chiffre en flottants)
+ * mathématiques, différents au dernier chiffre en flottants). 10⁻⁷ est la
+ * convention de R et de SciPy : la même p-valeur que leurs tests binomiaux.
  */
 const SAME_MASS = 1e-7;
+
+const ALL_EQUAL_TWO =
+	'Les valeurs des deux échantillons sont toutes égales (s = 0) : la statistique t n’existe pas.';
 
 /** Somme des probabilités d'une adéquation : 1 à cet écart près */
 const PROBABILITY_SUM_TOLERANCE = 1e-9;
@@ -138,11 +142,12 @@ export function nullLawTails(law: NullLaw, x: number): TailPair {
  * loi symétrique : 2 × P(S > |s|)).
  */
 export function pValueOf(law: NullLaw, alternative: Alternative, statistic: number): number {
-	if (alternative === 'greater') return nullLawTails(law, statistic).upper;
-	if (alternative === 'less') return nullLawTails(law, statistic).lower;
-	if (law.kind === 'chi-squared') {
+	if (law.kind === 'chi-squared' && alternative !== 'greater') {
 		throw new RangeError('le khi-deux se teste à droite seulement');
 	}
+	if (!Number.isFinite(statistic)) throw new RangeError(`statistique non finie : ${statistic}`);
+	if (alternative === 'greater') return nullLawTails(law, statistic).upper;
+	if (alternative === 'less') return nullLawTails(law, statistic).lower;
 	return Math.min(1, 2 * nullLawTails(law, Math.abs(statistic)).upper);
 }
 
@@ -310,6 +315,25 @@ export function twoProportionsTest(
 // Fonctions — moyennes
 // =============================================================================
 
+/**
+ * Refuse un résumé impossible (paramètre : l'appelant l'a déjà refusé à
+ * l'élève) : effectif entier ⩾ 1, moyenne finie, s fini et ⩾ 0 (NaN permis
+ * pour une seule valeur). Un s nul n'est pas impossible : c'est un échec du test.
+ */
+function checkSummary(
+	sample: Partial<SampleSummary> & Pick<SampleSummary, 'count' | 'mean'>
+): void {
+	if (!Number.isInteger(sample.count) || sample.count < 1) {
+		throw new RangeError(`effectif entier ⩾ 1 attendu : ${sample.count}`);
+	}
+	if (!Number.isFinite(sample.mean)) throw new RangeError(`moyenne non finie : ${sample.mean}`);
+	const deviation = sample.deviation;
+	if (deviation === undefined || (sample.count === 1 && Number.isNaN(deviation))) return;
+	if (!(Number.isFinite(deviation) && deviation >= 0)) {
+		throw new RangeError(`écart type fini et ⩾ 0 attendu : ${deviation}`);
+	}
+}
+
 /** Test z d'une moyenne, σ de la population connu, H₀ : μ = μ₀ */
 export function meanZTest(
 	sample: Pick<SampleSummary, 'count' | 'mean'>,
@@ -317,8 +341,9 @@ export function meanZTest(
 	mu0: number,
 	alternative: Alternative
 ): TestResult {
-	if (!(sigma > 0)) throw new RangeError(`σ > 0 attendu : ${sigma}`);
-	if (!(sample.count >= 1)) throw new RangeError('échantillon vide');
+	if (!(sigma > 0 && Number.isFinite(sigma))) throw new RangeError(`σ > 0 attendu : ${sigma}`);
+	if (!Number.isFinite(mu0)) throw new RangeError(`μ₀ non fini : ${mu0}`);
+	checkSummary(sample);
 	const standardError = sigma / Math.sqrt(sample.count);
 	const statistic = (sample.mean - mu0) / standardError;
 	const law: NullLaw = { kind: 'normal' };
@@ -333,6 +358,7 @@ export function meanZTest(
 
 /** Pourquoi s ne permet pas un test de Student, s'il ne le permet pas */
 function deviationProblem(sample: SampleSummary): string | null {
+	checkSummary(sample);
 	if (sample.count < 2) return 'Il faut au moins deux valeurs pour calculer l’écart type s.';
 	if (!(sample.deviation > 0)) {
 		return 'Les valeurs sont toutes égales (s = 0) : la statistique t n’existe pas.';
@@ -346,6 +372,7 @@ export function studentTest(
 	mu0: number,
 	alternative: Alternative
 ): Outcome<TestResult> {
+	if (!Number.isFinite(mu0)) throw new RangeError(`μ₀ non fini : ${mu0}`);
 	const problem = deviationProblem(sample);
 	if (problem !== null) return failure(problem);
 	const standardError = sample.deviation / Math.sqrt(sample.count);
@@ -371,28 +398,41 @@ export function twoSampleStudentTest(
 	alternative: Alternative,
 	equalVariances = false
 ): Outcome<TwoMeansTestResult> {
+	checkSummary(first);
+	checkSummary(second);
 	if (first.count < 2 || second.count < 2) {
 		return failure('Il faut au moins deux valeurs dans chaque échantillon pour calculer s.');
 	}
-	const v1 = (first.deviation * first.deviation) / first.count;
-	const v2 = (second.deviation * second.deviation) / second.count;
+	// Tout se calcule sur des rapports à la plus grande valeur : aucun carré ne
+	// déborde ni ne s'annule (s = 10⁻¹⁶⁰ ou 10¹⁶⁰ restent justes, revue de L2a)
 	let standardError: number;
 	let df: number;
 	if (equalVariances) {
 		df = first.count + second.count - 2;
-		const pooledVariance =
-			((first.count - 1) * first.deviation * first.deviation +
-				(second.count - 1) * second.deviation * second.deviation) /
-			df;
-		standardError = Math.sqrt(pooledVariance * (1 / first.count + 1 / second.count));
+		const scale = Math.max(first.deviation, second.deviation);
+		if (scale === 0) return failure(ALL_EQUAL_TWO);
+		const r1 = first.deviation / scale;
+		const r2 = second.deviation / scale;
+		const pooled =
+			scale * Math.sqrt(((first.count - 1) * r1 * r1 + (second.count - 1) * r2 * r2) / df);
+		standardError = pooled * Math.sqrt(1 / first.count + 1 / second.count);
 	} else {
-		standardError = Math.sqrt(v1 + v2);
-		df = ((v1 + v2) * (v1 + v2)) / ((v1 * v1) / (first.count - 1) + (v2 * v2) / (second.count - 1));
+		// a = s/√n de chaque échantillon ; erreur-type √(a₁² + a₂²)
+		const a1 = first.deviation / Math.sqrt(first.count);
+		const a2 = second.deviation / Math.sqrt(second.count);
+		const scale = Math.max(a1, a2);
+		if (scale === 0) return failure(ALL_EQUAL_TWO);
+		standardError = Math.hypot(a1, a2);
+		// Welch-Satterthwaite, avec w = a₁²/(a₁² + a₂²) : ν = 1 / (w²/(n₁ − 1) + (1 − w)²/(n₂ − 1))
+		const x1 = (a1 / scale) ** 2;
+		const x2 = (a2 / scale) ** 2;
+		// 1 − w écrit x₂/(x₁ + x₂) : pas de perte quand w est proche de 1
+		const w1 = x1 / (x1 + x2);
+		const w2 = x2 / (x1 + x2);
+		df = 1 / ((w1 * w1) / (first.count - 1) + (w2 * w2) / (second.count - 1));
 	}
-	if (!(standardError > 0)) {
-		return failure(
-			'Les valeurs des deux échantillons sont toutes égales (s = 0) : la statistique t n’existe pas.'
-		);
+	if (!(standardError > 0 && Number.isFinite(standardError))) {
+		throw new RangeError(`erreur-type non finie : ${standardError}`);
 	}
 	const difference = first.mean - second.mean;
 	const statistic = difference / standardError;

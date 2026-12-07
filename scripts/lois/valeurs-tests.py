@@ -12,11 +12,13 @@ Statistiques, p-valeurs, valeurs critiques et bornes sont calculées par
 **mpmath à 50 chiffres**, depuis les formules :
 - Student : P(T > t) = ½ I_(ν/(ν + t²))(ν/2, ½) pour t > 0 ;
 - khi-deux : P(K > x) = Q(ν/2, x/2) (gamma incomplète régularisée) ;
-- binomiale exacte bilatérale : somme des P(X = j) ⩽ P(X = k) (1 + 10⁻⁷).
+- binomiale exacte bilatérale : 1 moins la somme des P(X = j) > P(X = k) (1 + 10⁻⁷),
+  fenêtre autour du mode parcourue pas à pas (le code, lui, cherche par dichotomie).
 
 SciPy (`ttest_1samp`, `ttest_ind`, `ttest_rel`, `chisquare`,
 `chi2_contingency` sans correction, `binomtest`) sert de contre-vérification :
-les plus grands écarts relatifs sont affichés.
+les plus grands écarts relatifs sont affichés, et au-delà de 10⁻⁸ le script
+s'arrête sans rien écrire.
 
 Écrit `tests/fixtures/lois/tests-reference.json`.
 """
@@ -214,20 +216,39 @@ def binomiale_masse(n, p, k):
 
 
 def binomiale_exacte(k, n, p0, alt):
-    p = mp.mpf(str(p0))
-    masses = [binomiale_masse(n, p, j) for j in range(n + 1)]
+    """Par la définition, sans dichotomie : une queue (sommée de son côté court),
+    ou en bilatéral 1 moins la somme des P(X = j) > P(X = k)(1 + 10⁻⁷) — ces j
+    forment une fenêtre autour du mode, parcourue pas à pas."""
+    p = mp.mpf(p0)
+    masse = lambda j: binomiale_masse(n, p, j)
     if alt == "greater":
-        return sum(masses[k:])
+        return sum(masse(j) for j in range(k, n + 1)) if n - k < k else 1 - sum(masse(j) for j in range(k))
     if alt == "less":
-        return sum(masses[: k + 1])
-    limite = masses[k] * (1 + mp.mpf("1e-7"))
-    return min(mp.mpf(1), sum(m for m in masses if m <= limite))
+        return sum(masse(j) for j in range(k + 1)) if k < n - k else 1 - sum(masse(j) for j in range(k + 1, n + 1))
+    limite = masse(k) * (1 + mp.mpf("1e-7"))
+    mode = int(mp.floor((n + 1) * p))
+    mode = min(mode, n)
+    if masse(mode) <= limite:
+        return mp.mpf(1)
+    dedans = masse(mode)
+    j = mode - 1
+    while j >= 0 and masse(j) > limite:
+        dedans += masse(j)
+        j -= 1
+    j = mode + 1
+    while j <= n and masse(j) > limite:
+        dedans += masse(j)
+        j += 1
+    return min(mp.mpf(1), 1 - dedans)
 
 
 def proportion():
     sortie = []
     cas = [(58, 100, 0.5), (3, 20, 0.1), (45, 200, 0.3), (4, 9, 0.5), (5, 9, 0.5),
-           (0, 50, 0.2), (50, 50, 0.9), (512, 1000, 0.5), (1, 400, 0.05), (130, 400, 0.25)]
+           (0, 50, 0.2), (50, 50, 0.9), (512, 1000, 0.5), (1, 400, 0.05), (130, 400, 0.25),
+           # Au-delà de n = 1000 : la dichotomie du code face à la fenêtre du script (revue de L2a)
+           (3, 100000, 1e-4), (25, 100000, 1e-4), (99990, 100000, 0.9999), (2, 1000000, 1e-6),
+           (501500, 1000000, 0.5)]
     for k, n, p0 in cas:
         p0m = mp.mpf(str(p0))
         se = mp.sqrt(p0m * (1 - p0m) / n)
@@ -347,9 +368,12 @@ def main():
         "critical": critiques(),
         "intervals": intervalles(),
     }
+    ECARTS.sort(reverse=True)
+    # Un désaccord avec SciPy au-delà de 10⁻⁸ : la référence est suspecte, on n'écrit rien
+    if ECARTS and ECARTS[0][0] > 1e-8:
+        raise SystemExit(f"Écart avec SciPy trop grand : {ECARTS[0][0]:.2e} ({ECARTS[0][1]})")
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(donnees, ensure_ascii=False, indent="\t") + "\n")
-    ECARTS.sort(reverse=True)
     print(f"Écrit {SORTIE}")
     print("Plus grands écarts relatifs avec SciPy :")
     for ecart, ou in ECARTS[:8]:

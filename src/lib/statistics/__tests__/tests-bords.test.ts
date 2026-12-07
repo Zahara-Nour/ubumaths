@@ -9,6 +9,7 @@ import {
 	exactBinomialPValue,
 	goodnessOfFitTest,
 	independenceTest,
+	meanZTest,
 	pValueOf,
 	proportionTest,
 	studentTest,
@@ -122,6 +123,58 @@ describe('Student', () => {
 		expect(df).toBeLessThanOrEqual(17);
 	});
 
+	it('Welch : s minuscules ou immenses, ν et p restent finis (revue de L2a)', () => {
+		for (const scale of [1e-155, 1e-200, 1e155]) {
+			for (const equalVariances of [false, true]) {
+				const result = twoSampleStudentTest(
+					{ count: 10, mean: 0, deviation: scale },
+					{ count: 12, mean: scale, deviation: 2 * scale },
+					'two-sided',
+					equalVariances
+				);
+				if (!result.ok) throw new Error(result.message);
+				const { law, pValue, statistic } = result.value;
+				expect(law.kind === 'student' && Number.isFinite(law.df)).toBe(true);
+				expect(Number.isFinite(statistic)).toBe(true);
+				expect(pValue).toBeGreaterThan(0);
+				expect(pValue).toBeLessThanOrEqual(1);
+			}
+		}
+	});
+
+	it('Welch : ν identique à l’échelle près', () => {
+		const df = (scale: number) => {
+			const result = twoSampleStudentTest(
+				{ count: 8, mean: 5, deviation: 0.5 * scale },
+				{ count: 11, mean: 6, deviation: 0.45 * scale },
+				'two-sided'
+			);
+			if (!result.ok || result.value.law.kind !== 'student') throw new Error('test refusé');
+			return result.value.law.df;
+		};
+		expect(df(1e-150)).toBeCloseTo(df(1), 10);
+		expect(df(1e150)).toBeCloseTo(df(1), 10);
+	});
+
+	it('résumé impossible : RangeError, jamais le message « s = 0 » (revue de L2a)', () => {
+		expect(() => sampleSummary([1, 2, NaN])).toThrow(RangeError);
+		expect(() => sampleSummary([1, 2, 1e308, 1e308])).toThrow(RangeError);
+		expect(() => studentTest({ count: 5, mean: 1, deviation: -1 }, 0, 'two-sided')).toThrow(
+			RangeError
+		);
+		expect(() =>
+			twoSampleStudentTest(
+				{ count: 5, mean: 1, deviation: -1 },
+				{ count: 5, mean: 1, deviation: 1 },
+				'two-sided'
+			)
+		).toThrow(RangeError);
+		expect(() => meanZTest({ count: 5, mean: NaN }, 1, 0, 'two-sided')).toThrow(RangeError);
+		expect(() => meanInterval({ count: 5, mean: Infinity, deviation: 1 }, 0.95)).toThrow(
+			RangeError
+		);
+	});
+
 	it('t = 0 : p-valeur bilatérale 1, unilatérales ½', () => {
 		const law = { kind: 'student', df: 5 } as const;
 		expect(pValueOf(law, 'two-sided', 0)).toBe(1);
@@ -175,6 +228,7 @@ describe('khi-deux', () => {
 	it('le khi-deux se teste à droite seulement', () => {
 		const law = { kind: 'chi-squared', df: 3 } as const;
 		expect(() => pValueOf(law, 'two-sided', 2)).toThrow(RangeError);
+		expect(() => pValueOf(law, 'less', 2)).toThrow(RangeError);
 		expect(() => criticalValue(law, 'less', 0.05)).toThrow(RangeError);
 	});
 });

@@ -317,13 +317,16 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     Deux proportions : proportion commune ; deux moyennes : **Welch par défaut** (ν de
     Welch-Satterthwaite, non entier), variance commune sur demande (Q-L2-2) ; apparié : Student sur
     les différences. Une proportion : test z **et** p-valeur exacte binomiale à côté (Q-L2-3 ;
-    bilatérale = somme des P(X = j) ⩽ P(X = k) à 10⁻⁷ près en relatif, queue du côté de k plus
+    bilatérale = somme des P(X = j) ⩽ P(X = k) à 10⁻⁷ près en relatif, convention de R et de SciPy, queue du côté de k plus
     queue opposée trouvée par dichotomie), conditions rappelées (n ⩾ 30, n p₀ ⩾ 5, n(1 − p₀) ⩾ 5)
     sans refuser. Khi-deux : tableau observé / attendu / contributions, cases attendues < 5
     signalées (`smallExpected`), jamais regroupées en silence (Q-L2-4). Intervalles
     (`confidence.ts`) : proportion f ± z √(f(1 − f)/n), bornes ramenées dans [0 ; 1] (`clamped`,
     Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **s** (`sample.ts`) en deux passes
-    corrigées (juste pour 10⁹ + 0,1 ; 10⁹ + 0,2…). Paramètre impossible (p₀ hors de ]0 ; 1[,
+    corrigées (juste pour 10⁹ + 0,1 ; 10⁹ + 0,2…). Welch : erreur-type et ν calculés sur des rapports à la plus grande
+    valeur (`Math.hypot`, poids w₁ et w₂), aucun carré qui déborde ou s'annule pour s = 10⁻²⁰⁰ ou 10¹⁵⁵.
+    Résumé impossible (moyenne ou s non fini, s < 0, valeur non finie) : `RangeError`, jamais le
+    message « s = 0 ». Paramètre impossible (p₀ hors de ]0 ; 1[,
     58 sur 40, seuil, niveau) : `RangeError` ; données qui rendent la statistique indéfinie
     (s = 0, aucune réussite des deux côtés, ligne vide d'un tableau croisé) : `Outcome` en échec,
     message en français.

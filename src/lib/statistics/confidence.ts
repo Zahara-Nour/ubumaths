@@ -54,6 +54,14 @@ function checkLevel(level: number): void {
 	if (!(level > 0 && level < 1)) throw new RangeError(`niveau hors de ]0 ; 1[ : ${level}`);
 }
 
+/** Effectif entier ⩾ 1 et moyenne finie (paramètre : l'appelant l'a déjà refusé) */
+function checkSample(sample: Pick<SampleSummary, 'count' | 'mean'>): void {
+	if (!Number.isInteger(sample.count) || sample.count < 1) {
+		throw new RangeError(`effectif entier ⩾ 1 attendu : ${sample.count}`);
+	}
+	if (!Number.isFinite(sample.mean)) throw new RangeError(`moyenne non finie : ${sample.mean}`);
+}
+
 /** Φ⁻¹(1 − α/2), par la queue basse (précise) : −Φ⁻¹(α/2) */
 function twoSidedNormal(level: number): number {
 	return -normalQuantile((1 - level) / 2);
@@ -117,6 +125,10 @@ export function proportionInterval(
 /** Intervalle de confiance de μ, σ inconnu (Student, s de l'échantillon) */
 export function meanInterval(sample: SampleSummary, level: number): Outcome<ConfidenceInterval> {
 	checkLevel(level);
+	checkSample(sample);
+	if (sample.count >= 2 && !(Number.isFinite(sample.deviation) && sample.deviation >= 0)) {
+		throw new RangeError(`écart type fini et ⩾ 0 attendu : ${sample.deviation}`);
+	}
 	if (sample.count < 2)
 		return failure('Il faut au moins deux valeurs pour calculer l’écart type s.');
 	if (!(sample.deviation > 0)) {
@@ -134,7 +146,7 @@ export function meanIntervalKnownSigma(
 	level: number
 ): ConfidenceInterval {
 	checkLevel(level);
-	if (!(sigma > 0)) throw new RangeError(`σ > 0 attendu : ${sigma}`);
-	if (!(sample.count >= 1)) throw new RangeError('échantillon vide');
+	if (!(sigma > 0 && Number.isFinite(sigma))) throw new RangeError(`σ > 0 attendu : ${sigma}`);
+	checkSample(sample);
 	return interval(sample.mean, sigma / Math.sqrt(sample.count), twoSidedNormal(level), null);
 }

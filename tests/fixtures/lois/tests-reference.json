@@ -132,7 +132,7 @@
 			"alternative": "less",
 			"statistic": -2.3145502494313788,
 			"pValue": 0.010318779121986098,
-			"exactPValue": 0.011127316096938736,
+			"exactPValue": 0.011127316096938747,
 			"standardError": 0.032403703492039304
 		},
 		{
@@ -222,7 +222,7 @@
 			"alternative": "less",
 			"statistic": -3.5355339059327378,
 			"pValue": 0.00020347600872247946,
-			"exactPValue": 1.4272476927059599e-5,
+			"exactPValue": 1.4272476927059589e-5,
 			"standardError": 0.0565685424949238
 		},
 		{
@@ -242,7 +242,7 @@
 			"alternative": "greater",
 			"statistic": 2.3570226039551585,
 			"pValue": 0.009211062727049505,
-			"exactPValue": 0.0051537752073201135,
+			"exactPValue": 0.00515377520732012,
 			"standardError": 0.042426406871192854
 		},
 		{
@@ -292,7 +292,7 @@
 			"alternative": "two-sided",
 			"statistic": -4.358898943540674,
 			"pValue": 1.3071845366762998e-5,
-			"exactPValue": 5.4688817185351514e-8,
+			"exactPValue": 5.4688817185351533e-8,
 			"standardError": 0.010897247358851683
 		},
 		{
@@ -312,7 +312,7 @@
 			"alternative": "less",
 			"statistic": -4.358898943540674,
 			"pValue": 6.535922683381499e-6,
-			"exactPValue": 2.7095834909084374e-8,
+			"exactPValue": 2.7095834909084344e-8,
 			"standardError": 0.010897247358851683
 		},
 		{
@@ -344,6 +344,156 @@
 			"pValue": 0.9997339972474304,
 			"exactPValue": 0.9996957704698036,
 			"standardError": 0.021650635094610966
+		},
+		{
+			"successes": 3,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "two-sided",
+			"statistic": -2.213705050137642,
+			"pValue": 0.026849075314123685,
+			"exactPValue": 0.024606548856301542,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 3,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "greater",
+			"statistic": -2.213705050137642,
+			"pValue": 0.9865754623429381,
+			"exactPValue": 0.9972315121994721,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 3,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "less",
+			"statistic": -2.213705050137642,
+			"pValue": 0.013424537657061843,
+			"exactPValue": 0.010333402489831122,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 25,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "two-sided",
+			"statistic": 4.743653678866376,
+			"pValue": 2.0989757204782036e-6,
+			"exactPValue": 4.6898180995593246e-5,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 25,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "greater",
+			"statistic": 4.743653678866376,
+			"pValue": 1.0494878602391018e-6,
+			"exactPValue": 4.6898180995593246e-5,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 25,
+			"trials": 100000,
+			"p0": 0.0001,
+			"alternative": "less",
+			"statistic": 4.743653678866376,
+			"pValue": 0.9999989505121397,
+			"exactPValue": 0.9999823416690502,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 99990,
+			"trials": 100000,
+			"p0": 0.9999,
+			"alternative": "two-sided",
+			"statistic": 0.0,
+			"pValue": 1.0,
+			"exactPValue": 1.0,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 99990,
+			"trials": 100000,
+			"p0": 0.9999,
+			"alternative": "greater",
+			"statistic": 0.0,
+			"pValue": 0.5,
+			"exactPValue": 0.5830397502973921,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 99990,
+			"trials": 100000,
+			"p0": 0.9999,
+			"alternative": "less",
+			"statistic": 0.0,
+			"pValue": 0.5,
+			"exactPValue": 0.5420765413843016,
+			"standardError": 3.162119542332326e-5
+		},
+		{
+			"successes": 2,
+			"trials": 1000000,
+			"p0": 1e-6,
+			"alternative": "two-sided",
+			"statistic": 1.000000500000375,
+			"pValue": 0.3173102658920686,
+			"exactPValue": 0.2642411176570847,
+			"standardError": 9.99999499999875e-7
+		},
+		{
+			"successes": 2,
+			"trials": 1000000,
+			"p0": 1e-6,
+			"alternative": "greater",
+			"statistic": 1.000000500000375,
+			"pValue": 0.1586551329460343,
+			"exactPValue": 0.2642411176570847,
+			"standardError": 9.99999499999875e-7
+		},
+		{
+			"successes": 2,
+			"trials": 1000000,
+			"p0": 1e-6,
+			"alternative": "less",
+			"statistic": 1.000000500000375,
+			"pValue": 0.8413448670539657,
+			"exactPValue": 0.9196986948985504,
+			"standardError": 9.99999499999875e-7
+		},
+		{
+			"successes": 501500,
+			"trials": 1000000,
+			"p0": 0.5,
+			"alternative": "two-sided",
+			"statistic": 3.0,
+			"pValue": 0.002699796063260189,
+			"exactPValue": 0.002708655306059757,
+			"standardError": 0.0005
+		},
+		{
+			"successes": 501500,
+			"trials": 1000000,
+			"p0": 0.5,
+			"alternative": "greater",
+			"statistic": 3.0,
+			"pValue": 0.0013498980316300946,
+			"exactPValue": 0.0013543276530298784,
+			"standardError": 0.0005
+		},
+		{
+			"successes": 501500,
+			"trials": 1000000,
+			"p0": 0.5,
+			"alternative": "less",
+			"statistic": 3.0,
+			"pValue": 0.9986501019683699,
+			"exactPValue": 0.9986545360216347,
+			"standardError": 0.0005
 		}
 	],
 	"twoProportions": [

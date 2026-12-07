@@ -416,6 +416,7 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 
 - Modules : `sample.ts` (n, x̄, s en deux passes corrigées, différences appariées), `hypothesis-tests.ts` (huit tests, `pValueOf`, `criticalValue`, p-valeur exacte binomiale), `confidence.ts` (intervalles). Rien n'est encore branché à l'Atelier.
 - Références : `scripts/lois/valeurs-tests.py` → `tests/fixtures/lois/tests-reference.json` (mpmath à 50 chiffres, SciPy en contre-vérification : écart ⩽ 1,6 × 10⁻¹² sur nos cas). Piège : la référence doit partir des **flottants** que reçoit le code (`mp.mpf(x)`), pas de leur écriture décimale (`mp.mpf(str(x))`) : sinon s de 10⁹ + 0,1… diffère de 2,5 × 10⁻⁸.
+- Revue (Opus) : aucun bloquant. Corrigés : ν de Welch en NaN pour s ≲ 10⁻⁸¹ ou ≳ 10¹⁵⁵ (réécrit sur des rapports) ; résumé non fini ou s < 0 qui passait, ou rendait « s = 0 » ; `pValueOf` acceptait le khi-deux à gauche ; le script n'échouait pas sur un désaccord avec SciPy (arrêt au-delà de 10⁻⁸) ; références de la p-valeur exacte jusqu'à n = 10⁶ ajoutées. **Soumis à David** : la p-valeur exacte bilatérale a la même structure que celle de SciPy (tolérance 10⁻⁷, dichotomie du côté opposé), écrite depuis la définition sans lire leur code.
 - Convention : paramètre impossible → `RangeError` (l'appelant l'aura refusé à l'élève, L2b) ; données qui rendent la statistique indéfinie → `Outcome` en échec, message en français.
 
 ## Références

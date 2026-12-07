@@ -31,14 +31,20 @@ export interface SampleSummary {
  * n, x̄ et s d'une liste. s en deux passes corrigées : Σ(x − x̄)² moins
  * (Σ(x − x̄))²/n, qui rattrape l'erreur d'arrondi de x̄ (pas de perte quand les
  * valeurs sont grandes et proches, 10⁹ + 0,1 ; 10⁹ + 0,2…).
- * Liste vide : `RangeError` (l'appelant l'a déjà refusée).
+ * Liste vide, valeur non finie, somme qui déborde : `RangeError` (l'appelant
+ * l'a déjà refusée).
  */
 export function sampleSummary(values: readonly number[]): SampleSummary {
 	const count = values.length;
 	if (count === 0) throw new RangeError('échantillon vide');
+	for (const value of values) {
+		if (!Number.isFinite(value)) throw new RangeError(`valeur non finie : ${value}`);
+	}
 	let sum = 0;
 	for (const value of values) sum += value;
 	const mean = sum / count;
+	// Somme débordée (valeurs vers 10³⁰⁸) : l'appelant borne les valeurs avant
+	if (!Number.isFinite(mean)) throw new RangeError('valeurs trop grandes pour leur somme');
 	if (count === 1) return { count, mean, deviation: NaN };
 	let squares = 0;
 	let drift = 0;
