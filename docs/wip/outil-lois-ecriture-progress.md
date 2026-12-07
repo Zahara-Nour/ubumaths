@@ -1,18 +1,18 @@
 ---
 title: Lot d'outils lois-ecriture (117, 118)
 date: 2026-12-07
-status: phase 0 de l'outil 117 posée, en attente de David
+status: outil 117 codé, revue en cours
 ---
 
 # Lot `lois-ecriture` : écrire une loi comme dans le cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, phase 0 de 117 posée._
+_Mis à jour le 2026-12-07, outil 117 codé et vu à l'écran._
 
-- **État** : lot pris ; outils 117 (déclarer `X ~ B(10 ; 0,5)`) puis 118 (`binomiale(10 ; 0,5 ; 3)`) ; aucun code.
-- **Prochaine action** : réponse de David à Q117-2bis (loi normale), puis tests rouges de 117.
-- **En attente de David** : Q117-2bis. Q117-1, 3, 4, 5 tranchées (a).
+- **État** : outil 117 codé (branche), tests verts, vu à l'écran ; revue puis PR. Outil 118 ensuite.
+- **Prochaine action** : revue `code-reviewer` (Sonnet) de 117 lancée le 2026-12-07, à relancer si elle est perdue ; puis PR, `pnpm pr:merger` ; puis phase 0 de 118.
+- **En attente de David** : rien. Phase 0 de 117 entièrement tranchée.
 - **Pièges en cours** : `calculs.ts` touché aussi par le lot `calc-saisie` (clos, #3744) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture` · `feat/outil-lois-ecriture`.
 
@@ -68,6 +68,26 @@ s'écrit en majuscule.
   ambiguë et demander la commande `.normale Y 30 σ`. Recommandation : (a), la conduite écrit déjà
   N avec la variance ; la phrase de la réponse lève le doute.
 
+- **Q117-2bis tranchée (2026-12-07)** : (a), la variance ; propositions de David validées.
+
+## Fait pour l'outil 117 (2026-12-07)
+
+- `lawDeclarationOf` / `declaredLawLine` (`law-lines.ts`) : la ligne `X ~ L(…)` devient la
+  commande ; branchés dans la conduite (`computeInput`), le moteur (`executeLawLine`) et la
+  calculatrice (`runLine`). `typedLawRefusal` retiré. `.normale Y μ √σ²` reçoit la variance.
+- Calculatrice : binomiale et géométrique seulement (autre loi → « Cette calculatrice a les lois
+  binomiale et géométrique… ») ; touche « ~ » dans Outils › Probabilités quand `binomiale` est
+  acceptée ; `NaturalField` écrit « ~ » tapé en `\sim` (sinon MathLive écrivait l'accent `\~`,
+  vu à l'écran).
+- Tests : `loi-declaree.test.ts`, `calculs-loi-declaree.test.ts`, `keyboard.test.ts` ; 33 rouges
+  sur les sources de `main`, verts avec le code.
+- Vu à l'écran (Chrome, serveur du worktree, 5176) : calculatrice lycée, touche « ~ », puis
+  `X ~ B(10;0,5)` → loi, E, V, σ ; `P(X=3)` → 0,1171875 ; `Y~N(0;4)` tapé au clavier → le
+  refus des lois absentes. Atelier : `Y ~ N(30 ; 21)` → V = 21, σ ≈ 4,58, courbe ;
+  `X suit B(10;0,5)` → la loi ; `Z = B(10 ; 0,5)` → « Écris Z ~ B(10 ; 0,5) : « = » donne une
+  valeur à Z. »
+
 ## Historique
 
-- 2026-12-07 : lot réservé par `pnpm outils lancer` ; code relu ; phase 0 de 117 posée.
+- 2026-12-07 : lot réservé par `pnpm outils lancer` ; code relu ; phase 0 de 117 posée, tranchée
+  (Q117-2 reposée après recherche) ; 117 codé, vu à l'écran.
