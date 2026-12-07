@@ -25,6 +25,7 @@ import {
 	wipeFiches,
 	type FicheExercise
 } from './helpers/fiches';
+import { gotoSettled } from './helpers/pages';
 
 /**
  * Fiches d'exercices et leurs PDF — base LOCALE
@@ -757,8 +758,11 @@ test('#1445 #1446 #1457 — « Imprimer une copie par élève » : toutes les co
 	};
 
 	await login(page, TEACHER.email, TEACHER.password);
-	// Depuis l'aperçu de l'affectation : le bouton mène à la page des copies
-	await page.goto(
+	// Depuis l'aperçu de l'affectation : le bouton mène à la page des copies. Page posée
+	// avant le clic : sous WebKit, un clic pendant l'hydratation lançait la navigation
+	// puis l'abandonnait, l'aperçu restait (nuit du 2026-12-07)
+	await gotoSettled(
+		page,
 		`/dashboard/teacher/contenu/worksheets/${wCopies}/assignments/${assignment}/preview`
 	);
 	await page.getByRole('link', { name: 'Imprimer une copie par élève' }).click();

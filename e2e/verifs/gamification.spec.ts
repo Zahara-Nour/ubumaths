@@ -680,13 +680,17 @@ test.describe('Mathoux : fin de séance', () => {
 			// Un Mathou s'endort quand ses points sont à réviser : l'activité du décor vieillit.
 			// Sauté seulement si la base le prouve (eleve12 n'a rien fait depuis un remplissage
 			// vieux de plus de 3 jours) ; sinon, moins de deux Mathoux éveillés reste rouge.
+			// Les essais posés par ce fichier (depuis `startedAt`, retirés à la fin) ne comptent
+			// pas : ils ne réveillent rien (nuit du 2026-12-07, rouge en suite, sauté seul).
 			const stale =
 				awake.length < 2 &&
 				(await decorHolds(
 					`select coalesce(max(sa.created_at), '-infinity') < now() - interval '3 days'
 					    and min(u.created_at) < now() - interval '3 days' as ok
-					   from auth.users u left join skill_attempts sa on sa.student_id = u.id
-					  where u.email = 'eleve12@local.test'`
+					   from auth.users u
+					   left join skill_attempts sa on sa.student_id = u.id and sa.created_at < $1::timestamptz
+					  where u.email = 'eleve12@local.test'`,
+					[startedAt]
 				));
 			test.skip(
 				stale,
