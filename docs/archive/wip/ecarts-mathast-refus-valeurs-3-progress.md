@@ -2,12 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, à l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3756 : lot clos, journal archivé._
 
-- **État** : phase 0 validée ; correctif, tests et revue Opus faits, PR ouverte. · **Prochaine
-  action** : CI verte → merge, barrer V246, clore le lot. · **En attente de David** : rien. ·
-  **Pièges en cours** : aucun. · **Worktree / branche** :
-  `../ubumaths-wt-ecarts-mathast-refus-valeurs-3` / `fix/ecarts-mathast-refus-valeurs-3`.
+- **État** : lot fini. V246 corrigé par #3756 et barré au registre.
+- **Limite connue, laissée** : `i*ln(abs(sqrt(-4)))` (voir « Revue Opus »), sans cas réel.
 
 ---
 
