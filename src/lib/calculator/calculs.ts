@@ -524,6 +524,15 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	const declared = lawDeclarationOf(text, (name) => memory.functionNames.includes(name));
 	if (declared !== null) {
 		if ('refusal' in declared) return refusal(declared.refusal);
+		if (commandStatus('binomiale', preset, apps) !== 'accepted') {
+			return refusal('Les lois de probabilité ne sont pas dans cette calculatrice.');
+		}
+		// `Y ~ N(0 ; 1)` : la calculatrice n'a que ses deux lois (décision 22)
+		if (declared.family !== 'binomial' && declared.family !== 'geometric') {
+			return refusal(
+				'Cette calculatrice a les lois binomiale et géométrique : X ~ B(10 ; 0,5) ou X ~ G(0,2).'
+			);
+		}
 		text = declaredLawLine(declared, CALCULATOR_LAW_COMMANDS);
 	}
 	const lawCall = lawCallRefusal(text, preset, apps);

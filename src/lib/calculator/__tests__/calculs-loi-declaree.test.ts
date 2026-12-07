@@ -52,14 +52,13 @@ describe('X ~ B(10 ; 0,5) dans la calculatrice', () => {
 
 	it('X ~ N(0 ; 1) : la loi normale n’est pas dans la calculatrice', () => {
 		expect(shown(run('X\\sim N\\left(0;1\\right)'))).toBe(
-			shown(run('\\text{normale}\\,X\\,0\\,1'))
+			'REFUS Cette calculatrice a les lois binomiale et géométrique : X ~ B(10 ; 0,5) ou X ~ G(0,2).'
 		);
-		expect(shown(run('X\\sim N\\left(0;1\\right)'))).toContain('REFUS');
 	});
 
 	it('sans Probabilités : le refus des lois', () => {
 		expect(shown(run('X\\sim B\\left(10;0{,}5\\right)', ['resoudre']))).toBe(
-			shown(run('\\text{binomiale}\\,X\\,10\\,0{,}5', ['resoudre']))
+			'REFUS Les lois de probabilité ne sont pas dans cette calculatrice.'
 		);
 	});
 

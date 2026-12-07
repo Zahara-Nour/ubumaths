@@ -220,7 +220,7 @@ function courseWriting(input: string): string {
 		.replace(/\\(?:text|mathrm|operatorname|mathcal)\{([^{}]*)\}/g, '$1')
 		.replace(/\\chi\s*\^\s*(?:2|\{2\})/g, 'χ²')
 		.replace(/χ\s*\^\s*(?:2|\{2\})/g, 'χ²')
-		.replace(/\\sim(?![a-z])/g, ' ~ ')
+		.replace(/\\sim(?![a-z])|\\~/g, ' ~ ')
 		.replace(/\s+/g, ' ')
 		.trim();
 }
