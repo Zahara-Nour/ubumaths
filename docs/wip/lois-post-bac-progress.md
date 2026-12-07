@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, findings de la revue de L1h corrigés, PR à ouvrir._
+_Mis à jour le 2026-12-07, après #3748 (L1h mergée) : lot 1 fini._
 
-- **État** : L1h complète sur `feat/lois-post-bac-l1h` : findings 1 à 6 corrigés, curseur d'office, point glissé = curseur glissé ; tests serveur (atelier + conduite) et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `test:verifs` lois-post-bac 10/10 (ordi-chrome), doc `atelier.md` à jour.
-- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis découpage du lot 1 : PR suivante après L1h.
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
+- **État** : lot 1 (lois) complet : L1a à L1h mergées, la dernière en #3748 (loi au curseur de ses paramètres, findings de la revue, curseur d'office, point glissé). Aucun worktree.
+- **Prochaine action** : lot 2 (tests et intervalles de confiance, D3 et D6) : phase 0 à écrire (`docs/wip/lois-post-bac-phase0-lot2.md`) et à faire valider par David avant tout code. Ou mesures Rust/WASM à la clôture du chantier, si David clôt après le lot 1.
+- **En attente de David** : le go pour la phase 0 du lot 2.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
+- **Worktree / branche** : aucun (à créer pour le lot 2).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -361,7 +361,7 @@ normale 1 000 × 1 000 = 126 ms, dont 69 % dans `normalQuantile` ; si le lot 3 a
 en continu, accélérer d'abord le quantile (l'inversion reste). Lentes aussi aux bornes :
 `binomialDistribution` n = 1000 avec p à 15 chiffres (BigInt), `bivariateFit` exact sur 10 000 points.
 
-## PR L1h — paramètres de la loi au curseur (2026-12-07)
+## PR L1h — paramètres de la loi au curseur (2026-12-07, #3748 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l1h`, branche `feat/lois-post-bac-l1h`. Phase 0 § 6h, validée
 (« je suis tes recos » : Q-H-1 (a) le dessin seul suit ; Q-H-2 (a) la loi retenue est celle du
