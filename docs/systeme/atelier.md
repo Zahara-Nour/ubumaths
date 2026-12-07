@@ -1147,7 +1147,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   argument tapé dans la formule même garde son écriture exacte (`=ln(1+10^(-12))` passe par le
   registre, V226). Une valeur que le registre donne mais que les flottants de la grille ne
   représentent pas (`=-(π^5000)`) se dit « trop grand pour être calculé par la grille », avec la
-  valeur approchée du registre (V227). `cellValue` rend `empty` (avec « A1 est vide. » pour
+  valeur approchée du registre (V227) ; une valeur trop proche de zéro pour eux (`=π^(-5000)`)
+  se refuse de même (« trop proche de zéro… »), jamais une case qui vaut 0. `cellValue` rend `empty` (avec « A1 est vide. » pour
   une formule qui cite une case vide, T5), `number` (`shown` : l'écriture exacte si elle tient en
   12 caractères et n'a pas de lettres, sinon `≈` et 4 décimales — Q2 ; sous 10⁻⁴, la règle de
   Calcul : 4 chiffres significatifs (`≈ 0,00004540`), notation scientifique sous 10⁻⁶

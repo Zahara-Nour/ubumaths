@@ -364,6 +364,13 @@ describe('V227 (Q-AG-2) : trop grand pour la grille, avec la valeur du registre'
 		);
 	});
 
+	it('=π^(-5000) : trop proche de zéro, jamais une case qui vaut 0 (revue)', () => {
+		expect(message('=π^(-5000)')).toBe(
+			'Le résultat est trop proche de zéro pour être calculé par la grille (≈ 1,7809 × 10^-2486).'
+		);
+		expect(citedShown('=π^(-5000)', '=1/D1')).toBe('(error)');
+	});
+
 	it('=π^5000 : de même', () => {
 		expect(message('=π^5000')).toBe(
 			'Le résultat est trop grand pour être calculé par la grille (≈ 5,6152 × 10^2485).'

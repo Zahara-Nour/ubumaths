@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-07, avant l'ouverture de la PR._
 
-- **État** : V226 et V227 corrigés sur la branche (tests, doc, rendu vu à l'écran) · **Prochaine action** : revue `code-reviewer` (Sonnet) lancée le 2026-12-07, à relancer si son retour s'est perdu ; puis PR, CI, merge ; puis clore le lot (registre barré, « fait » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-grille`, `fix/ecarts-atelier-grille`
+- **État** : V226 et V227 corrigés sur la branche (tests, doc, rendu vu à l'écran) · **Prochaine action** : PR, CI, merge ; puis clore le lot (registre barré, « fait » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-grille`, `fix/ecarts-atelier-grille`
 
 ## Causes (2026-12-06)
 
@@ -50,3 +50,7 @@ _Mis à jour le 2026-12-07, avant l'ouverture de la PR._
   message « trop grand… (≈ -5,6152 × 10^2485) ».
 - Limite connue, non inscrite (aucun cas réel) : D1 `=1+10^(-12)`, D2 `=ln(D1)` reste approché en
   flottants (D1 cité, trop long) : `≈ 1,0001 × 10^-12`.
+- Revue `code-reviewer` (Sonnet, 2026-12-07) : aucun gel (23 arguments exacts énormes tapés,
+  ≤ 20 ms), aucun refus légitime masqué, bords de l'écriture justes. Un défaut mineur corrigé :
+  `=π^(-5000)` gardait la valeur 0 (`=1/D1` répondait « Division par zéro ») → refus « trop proche
+  de zéro pour être calculé par la grille (≈ 1,7809 × 10^-2486) ».

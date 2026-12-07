@@ -1200,6 +1200,11 @@ function approximateCell(decimal: string, divided: boolean): CellValue {
 	const shown = approximateText(decimal, false);
 	const value = Number(decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, 'e$1'));
 	if (!Number.isFinite(value)) return error(`${TOO_LARGE.slice(0, -1)} par la grille (${shown}).`);
+	// Trop proche de zéro pour les flottants (`=π^(-5000)`) : jamais une case qui vaut 0
+	// (une formule qui la cite diviserait par zéro) — revue du lot `atelier-grille`
+	if (value === 0 && /[1-9]/.test(decimal)) {
+		return error(`Le résultat est trop proche de zéro pour être calculé par la grille (${shown}).`);
+	}
 	return {
 		kind: 'number',
 		value,
