@@ -11,8 +11,8 @@ status: phase 0 de l'outil 117 posée, en attente de David
 _Mis à jour le 2026-12-07, phase 0 de 117 posée._
 
 - **État** : lot pris ; outils 117 (déclarer `X ~ B(10 ; 0,5)`) puis 118 (`binomiale(10 ; 0,5 ; 3)`) ; aucun code.
-- **Prochaine action** : réponses de David aux questions Q117-1 à Q117-5 ci-dessous, puis tests rouges de 117.
-- **En attente de David** : Q117-1 à Q117-5.
+- **Prochaine action** : réponse de David à Q117-2bis (loi normale), puis tests rouges de 117.
+- **En attente de David** : Q117-2bis. Q117-1, 3, 4, 5 tranchées (a).
 - **Pièges en cours** : `calculs.ts` touché aussi par le lot `calc-saisie` (clos, #3744) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture` · `feat/outil-lois-ecriture`.
 
@@ -55,6 +55,18 @@ Erreurs (rien à trancher, mêmes refus que les commandes) : `X ~ B(10 ; 1,5)` �
 1 » ; `X ~ B(10)` → il manque p, avec l'écriture complète ; `X = B(10 ; 0,5)` → « Écris
 X ~ B(10 ; 0,5) : « = » donne une valeur à X. » ; `x ~ B(…)` (minuscule) → une variable aléatoire
 s'écrit en majuscule.
+
+- **Réponses de David (2026-12-07)** : Q117-1 (a), Q117-3 (a), Q117-4 (a), Q117-5 (a). Q117-2 pas
+  tranchée : « es-tu sûr que la notation N demande en général la variance ? »
+- **Recherche (2026-12-07)** : pas de convention unique. N(μ ; σ²), variance : ancienne
+  Terminale S (2012), licence, prépa, usage international, et la conduite elle-même (`N(30 ; 21)`
+  de `.approcher`, `N(μ₁ + μ₂ ; σ₁² + σ₂²)` des sommes, chantier lois-post-bac). N(μ ; σ), écart
+  type : BTS (programme écrit « espérance μ et écart type σ »), cours de STS, calculatrices et
+  GeoGebra (`Normale(μ, σ)`). La loi normale n'est plus au programme du lycée depuis 2019.
+- **Q117-2bis** : `Y ~ N(30 ; 21)`. (a) variance, et la réponse le dit en toutes lettres
+  (« espérance 30, variance 21, écart type ≈ 4,58 ») ; (b) écart type ; (c) refuser l'écriture
+  ambiguë et demander la commande `.normale Y 30 σ`. Recommandation : (a), la conduite écrit déjà
+  N avec la variance ; la phrase de la réponse lève le doute.
 
 ## Historique
 
