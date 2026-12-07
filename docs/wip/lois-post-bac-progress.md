@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3755 (décision par la p-valeur exacte mergée)._
+_Mis à jour le 2026-12-07, après #3757 (Student dans `.test` mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées ; #3755 : proportion aux conditions non remplies → l'exacte décide seule (David, reco (b)).
-- **Prochaine action** : L2c — Student dans `.test` : un échantillon (liste ou résumé `moyenne ; s ; n`), deux (Welch par défaut, `variances égales`), apparié (`; apparié`, différences écrites) ; remplacer les refus « pas encore » (`STUDENT_LATER`, `TWO_MEANS_LATER`) ; loi T(ν) dans la ligne « sous H₀ » (aujourd'hui écrite N(0 ; 1) en dur dans `answerText`). Worktree `ubumaths-wt-lois-post-bac-l2c` à créer.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, **L2c (#3757 : Student à un échantillon, Welch / variances égales, apparié)** mergées.
+- **Prochaine action** : L2d — dessin d'un test (phase 0 § 3 : loi sous H₀, statistique observée, région de rejet coloriée, pas de curseur sur le dessin, Q-L2-6). Worktree `ubumaths-wt-lois-post-bac-l2d` à créer.
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome` ; le Write peut écrire `\u202f` en caractère littéral (oxlint `no-irregular-whitespace` au pre-push) ; `\s` le couvre déjà.
-- **Worktree / branche** : aucun (retirés après merge).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` (localhost injoignable) ; premier chargement à froid = erreur 500, recharger ; `test:verifs` en `--project=ordi-chrome` ; `\u202f` littéral → oxlint au pre-push.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -427,6 +427,12 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - Student, deux moyennes, khi-deux : refus « pas encore dans l'Atelier » (L2c, L2e les remplaceront).
 - `.stats` : « Écart type σ ≈ … (division par n) » puis « Écart type d'échantillon s ≈ … (division par n − 1) » ; golden `statistics-commands.golden.json` recapturé (changement voulu).
 - Revue (Sonnet) : corrigés — `RangeError` non attrapée (σ minuscule → statistique infinie : refus, `try/catch` dans `testCommand`) ; nombres bornés (|x| ⩽ 10¹², 10⁹ tirages) ; décision z contredite par l'exacte → ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ » quand les conditions manquent ; « p ≈ 0,05 < 0,05 » → assez de chiffres pour que la comparaison écrite soit vraie (`comparedPValueText`) ; deux seuils ou deux σ refusés.
+
+## PR L2c — Student dans `.test` (2026-12-07)
+
+- `test-command.ts` : Student à un échantillon (liste ; résumé `moyenne ; s ; n`, s et σ ensemble refusés, σ écrit → test z), deux échantillons (Welch par défaut, « ν ≈ 14,6 (Welch) » à une décimale ; `variances égales` → T(n₁ + n₂ − 2), écart type commun écrit), apparié (`apparié`, d = L − M arrondies aux décimales des valeurs, 20 au plus écrites, `droppedNote`). Loi de la ligne « sous H₀ », lettres z/Z ou t/T et région de rejet suivent la loi. Refus `STUDENT_LATER` / `TWO_MEANS_LATER` retirés.
+- Références des tests : `tests/fixtures/lois/tests-reference.json` (mpmath, L2a), mêmes jeux de données.
+- Revue (Sonnet) : aucun bloquant. Corrigés : s minuscule affiché « s = 0 » et t écrit « 2,7e+22 » → écriture scientifique (`scientificNumberText`, `probability-text.ts`) ; `appariées`, `variance égale` acceptés. Laissés : ν de Welch exactement entier écrit T(ν) sans « (Welch) » (le titre le dit) ; seuil minuscule affiché « 0 % » et n de résumé jusqu'à 10¹² (préexistants).
 
 ## Références
 

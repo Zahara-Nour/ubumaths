@@ -34,44 +34,44 @@ Termes ([CONTEXT.md](../../CONTEXT.md)) : **Série statistique** — toujours av
 36 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
 le module voulu.
 
-| Fichier                                   | Rôle                                                                                                           |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `src/lib/statistics/describe.ts`          | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                           |
-| `src/lib/statistics/classes.ts`           | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                              |
-| `src/lib/statistics/cumulative.ts`        | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                              |
-| `src/lib/statistics/cross-table.ts`       | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                |
-| `src/lib/statistics/fit.ts`               | `fitAffine` : moindres carrés en flottants, paires complètes (atelier, `.linreg`)                              |
-| `src/lib/statistics/bivariate.ts`         | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                       |
-| `src/lib/statistics/variable-change.ts`   | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                              |
-| `src/lib/statistics/fraction.ts`          | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                |
-| `src/lib/statistics/exact-summary.ts`     | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats` |
-| `src/lib/statistics/random-variable.ts`   | Variable aléatoire finie : contrôle de la loi, E, V (König-Huygens), σ                                         |
-| `src/lib/statistics/binomial.ts`          | B(n ; p) exacte, intervalle de fluctuation, seuil                                                              |
-| `src/lib/statistics/geometric.ts`         | G(p) exacte : P(a ⩽ X ⩽ b), conditionnelle sans mémoire, moments, seuil                                        |
-| `src/lib/statistics/uniform.ts`           | U(a ; b) discrète, exacte                                                                                      |
-| `src/lib/statistics/density.ts`           | Lois à densité : uniforme U([a ; b]) exacte, exponentielle E(λ) et normale N(μ ; σ²)                           |
-| `src/lib/statistics/threshold.ts`         | `findThreshold` : recherche dichotomique du seuil k, commune binomiale / géométrique                           |
-| `src/lib/statistics/special-functions.ts` | ln Γ, gamma et bêta incomplètes régularisées, probabilités de Poisson et binomiale « brutes » (point-selle)    |
-| `src/lib/statistics/tails.ts`             | Queues (`TailPair`), P(a ⩽ X ⩽ b) sans perte, quantiles des lois en flottants (continues et discrètes)         |
-| `src/lib/statistics/poisson.ts`           | P(λ) en flottants : P(X = k), queues, encadrement, quantile                                                    |
-| `src/lib/statistics/student.ts`           | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                      |
-| `src/lib/statistics/chi-squared.ts`       | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                     |
-| `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                      |
-| `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue        |
-| `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) »      |
-| `src/lib/statistics/law-sum.ts`           | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)    |
-| `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher    |
-| `src/lib/statistics/approximation.ts`     | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité            |
-| `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »           |
-| `src/lib/statistics/sample.ts`            | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées               |
-| `src/lib/statistics/hypothesis-tests.ts`  | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique            |
-| `src/lib/statistics/confidence.ts`        | Intervalles de confiance d'une proportion (f ± z√(f(1 − f)/n)) et d'une moyenne (t ou z)                       |
-| `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                        |
-| `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                   |
-| `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants) |
-| `src/lib/statistics/read-value.ts`        | Lire `12,5`, `1/6`, `−3` (virgule décimale, vrai signe moins)                                                  |
-| `src/lib/statistics/outcome.ts`           | `Outcome<T>` : une valeur ou un message français situé — jamais d'exception sur une saisie                     |
-| `src/lib/statistics/limits.ts`            | `STATISTICS_LIMITS.maxValues` = 10 000 (plafond commun)                                                        |
+| Fichier                                   | Rôle                                                                                                                                                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/statistics/describe.ts`          | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                                                                                                       |
+| `src/lib/statistics/classes.ts`           | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                          |
+| `src/lib/statistics/cumulative.ts`        | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                          |
+| `src/lib/statistics/cross-table.ts`       | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                            |
+| `src/lib/statistics/fit.ts`               | `fitAffine` : moindres carrés en flottants, paires complètes (atelier, `.linreg`)                                                                                                          |
+| `src/lib/statistics/bivariate.ts`         | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                                                                                                   |
+| `src/lib/statistics/variable-change.ts`   | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                                                                                                          |
+| `src/lib/statistics/fraction.ts`          | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                                                                                            |
+| `src/lib/statistics/exact-summary.ts`     | Les indicateurs et le tableau d'une série, en fractions (`exactSummary`), pour les valeurs pleines de `.stats`                                                                             |
+| `src/lib/statistics/random-variable.ts`   | Variable aléatoire finie : contrôle de la loi, E, V (König-Huygens), σ                                                                                                                     |
+| `src/lib/statistics/binomial.ts`          | B(n ; p) exacte, intervalle de fluctuation, seuil                                                                                                                                          |
+| `src/lib/statistics/geometric.ts`         | G(p) exacte : P(a ⩽ X ⩽ b), conditionnelle sans mémoire, moments, seuil                                                                                                                    |
+| `src/lib/statistics/uniform.ts`           | U(a ; b) discrète, exacte                                                                                                                                                                  |
+| `src/lib/statistics/density.ts`           | Lois à densité : uniforme U([a ; b]) exacte, exponentielle E(λ) et normale N(μ ; σ²)                                                                                                       |
+| `src/lib/statistics/threshold.ts`         | `findThreshold` : recherche dichotomique du seuil k, commune binomiale / géométrique                                                                                                       |
+| `src/lib/statistics/special-functions.ts` | ln Γ, gamma et bêta incomplètes régularisées, probabilités de Poisson et binomiale « brutes » (point-selle)                                                                                |
+| `src/lib/statistics/tails.ts`             | Queues (`TailPair`), P(a ⩽ X ⩽ b) sans perte, quantiles des lois en flottants (continues et discrètes)                                                                                     |
+| `src/lib/statistics/poisson.ts`           | P(λ) en flottants : P(X = k), queues, encadrement, quantile                                                                                                                                |
+| `src/lib/statistics/student.ts`           | T(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                  |
+| `src/lib/statistics/chi-squared.ts`       | χ²(ν), ν réel > 0 : densité, queues, encadrement, quantile                                                                                                                                 |
+| `src/lib/statistics/binomial-float.ts`    | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                                                                                                  |
+| `src/lib/statistics/law-events.ts`        | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue                                                                                    |
+| `src/lib/statistics/probability-text.ts`  | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ; `scientificNumberText` : tout nombre non nul, « 1,0 × 10⁻²² », « −2,7 × 10²² » |
+| `src/lib/statistics/law-sum.ts`           | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)                                                                                |
+| `src/lib/statistics/law-quantile.ts`      | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher                                                                                |
+| `src/lib/statistics/approximation.ts`     | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité                                                                                        |
+| `src/lib/statistics/quantile-text.ts`     | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »                                                                                       |
+| `src/lib/statistics/sample.ts`            | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées                                                                                           |
+| `src/lib/statistics/hypothesis-tests.ts`  | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique                                                                                        |
+| `src/lib/statistics/confidence.ts`        | Intervalles de confiance d'une proportion (f ± z√(f(1 − f)/n)) et d'une moyenne (t ou z)                                                                                                   |
+| `src/lib/statistics/simulation.ts`        | Échantillonneurs (`LawSampler`) et simulations à graine                                                                                                                                    |
+| `src/lib/statistics/format.ts`            | Mise en forme française : `= 15,75` / `≈ 14,44`, lignes d'indicateurs, E/V/σ                                                                                                               |
+| `src/lib/statistics/rounding.ts`          | **L'arrondi d'affichage, une seule règle** : `roundExact`, `roundFraction` (exacts), `roundNumber` (flottants)                                                                             |
+| `src/lib/statistics/read-value.ts`        | Lire `12,5`, `1/6`, `−3` (virgule décimale, vrai signe moins)                                                                                                                              |
+| `src/lib/statistics/outcome.ts`           | `Outcome<T>` : une valeur ou un message français situé — jamais d'exception sur une saisie                                                                                                 |
+| `src/lib/statistics/limits.ts`            | `STATISTICS_LIMITS.maxValues` = 10 000 (plafond commun)                                                                                                                                    |
 
 Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin relatif).
 
