@@ -232,7 +232,7 @@
 			{#if summary.bars !== null}
 				<section class="space-y-1" aria-label="Diagramme en bâtons">
 					<div class="text-sm font-semibold">Diagramme en bâtons</div>
-					<StatChart node={summary.bars} />
+					<StatChart node={summary.bars} sticks />
 				</section>
 			{:else}
 				<p class="text-sm text-muted-foreground">

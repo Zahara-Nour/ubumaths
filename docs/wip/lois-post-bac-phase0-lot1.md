@@ -279,8 +279,10 @@ Relevé dans le code :
   § a, ajusté à l'échelle de la loi (le centième ne va pas à N(500 ; 100²)). Le curseur de F garde
   son pas (un centième de la largeur).
 - **Loi discrète** : B(10 ; 0,5), `P(2 ⩽ X ⩽ 5)`. Les poignées sautent d'un bâton à l'autre ; les
-  bâtons comptés en couleur, les autres en gris ; « P(2 ⩽ X ⩽ 6) = 837/1024 ≈ 0,817 », exact en fraction
-  quand la loi l'est, comme tapé.
+  bâtons comptés en couleur, les autres en gris ; « P(2 ⩽ X ⩽ 6) ≈ 0,817 », écrite comme
+  `P(2 ⩽ X ⩽ 6)` tapé.
+- **Aimantation** : 0,4 % de la largeur du dessin (N(0 ; 1) : 0,032), plus faible que celle du
+  curseur (1,5 %), pour que 1,96 reste à portée du doigt.
 - **Signes gardés** : `P(2 < X ⩽ 5)` reste `P(a < X ⩽ b)` ; seuls les nombres changent. La poignée
   est sur le nombre écrit (le bâton de 2, gris, pour `2 < X`).
 - **Une seule poignée** : `P(Y ⩽ 2)`, `P(Y > 2)`, `P(X = 3)` (loi discrète, sur le bâton) ; la
@@ -322,6 +324,79 @@ Relevé dans le code :
   (a) un bouton « Écrire », qui ajoute `P(1,25 ⩽ Y ⩽ 2)` et sa réponse en bas de l'historique
   (recommandé : la valeur reste et peut servir dans un calcul) ;
   (b) pas de bouton : on retape la probabilité.
+
+### h. L1h : les paramètres de la loi au curseur (phase 0 du 2026-12-07, après #3741)
+
+Relevé dans le code :
+
+- Une ligne de loi lit ses paramètres **une fois** : `.normale Y m s` remplace `m` et `s` par leurs
+  valeurs du moment (`executeLawLine`, `parameter`) et l'Atelier retient la loi **avec ces nombres**
+  (`rememberLaw` : `Y ~ N(10 ; 16)`). Bouger le curseur de `m` change la carte de `m` et les fonctions
+  qui la citent, mais ni la ligne, ni son dessin, ni la loi retenue.
+- **Aucune ligne de l'historique ne suit un curseur aujourd'hui** : `f(2)` tapé après `f(x) = m x`
+  garde sa réponse quand `m` bouge. L'historique est un journal écrit dans l'ordre (même principe
+  que Q-G-1). Faire « suivre » une ligne est neuf, quelle que soit la réponse à Q-H-1.
+- Une loi n'a pas de carte : son dessin vit sous sa ligne (`CalculView.svelte`), avec le bouton
+  « Répartition », le curseur de F et les poignées. « La carte montre le refus » (§ c) veut donc dire :
+  **sous la ligne, à la place du dessin**.
+- Un glissé de curseur est une étape d'« Annuler » sans ligne ; l'export et le rejeu ne le refont pas.
+
+**Le dessin suit le curseur** (selon Q-H-1 (a), recommandé)
+
+- **Nominal** : `m = 10`, `s = 4`, puis `.normale Y m s P(Y ⩽ 12)`. La ligne répond comme
+  aujourd'hui (« Y suit N(10 ; 16) », P(Y ⩽ 12) ≈ 0,691). On glisse `m` jusqu'à 11 : la courbe glisse
+  en direct, l'aire de `P(Y ⩽ 12)` aussi, et sous le dessin s'écrit
+  « Avec m = 11 : Y suit N(11 ; 16), P(Y ⩽ 12) ≈ 0,599 », comme si on avait tapé la ligne avec 11.
+  La réponse de la ligne tapée ne change pas.
+- **Ce qui suit** : tout ce que le dessin montre (aire de la probabilité de la ligne, quantile lu,
+  F et son curseur, poignées). Les poignées gardent leurs bornes écrites (1 et 2), seule la
+  probabilité change ; le curseur de F garde son x.
+- **Paramètre calculé** : `s = 2a` suit `a` ; la loi suit toutes les valeurs qu'elle cite, avec ou
+  sans curseur à elles, et aussi une valeur retapée (`m = 12` sur une autre ligne).
+- **« Revenir »** (celui de Q-F-3) ne touche pas aux curseurs des valeurs : c'est la carte de `m`
+  qui les règle. Pour retrouver la loi tapée, on remet `m` à 10, ou « Annuler ».
+- **« Écrire »** (celui des poignées, Q-G-2) écrit la probabilité **et** la loi du moment :
+  `P(Y ⩽ 12)` en bas de l'historique se calcule avec la loi que montre le dessin (selon Q-H-2).
+- **Cadre** (tranché au § c) : il s'élargit pendant le glissé, ne rétrécit qu'au relâchement.
+- **Loi discrète** : `n = 10`, `.binomiale X n 0,5` : `n` glissé à 12 redessine 13 bâtons. Une
+  binomiale qui ne se dessine plus (B(100 ; 0,3)) : le dessin disparaît, la phrase sous la ligne
+  reste ; il revient quand `n` redescend.
+- **Limite, valeur interdite** (tranché au § c) : `s` glissé à 0, `p` à 1,2, `n` à 10,3 → sous la
+  ligne, à la place du dessin, le refus qu'aurait la ligne tapée (« σ est un nombre strictement
+  positif ») ; le dessin revient dès que la valeur redevient permise, avec ses poignées là où on
+  les avait laissées.
+- **Limite, calcul lourd** : B(1000 ; p) se calcule en fractions exactes. Si un cran dépasse un
+  vingtième de seconde (mesuré à l'écriture des tests), le dessin suit au **relâchement** pour cette
+  loi, pas à chaque cran.
+- **Limite, valeur supprimée** : `m` supprimée → le dessin reste figé sur sa dernière loi ; rien
+  ne se refuse.
+- **Pas de suivi** : une loi aux nombres écrits (`.normale Y 10 4`) ; une loi donnée par un tableau
+  dont les cases sont des nombres ; deux lois superposées (approximation, `.approcher`) :
+  **question Q-H-3** ; la somme `S = X + Y` (elle lit les lois retenues, pas des valeurs).
+- **Où** : dans l'Atelier seulement (les curseurs n'existent que là).
+- **Rechargement** : une ligne rechargée n'a plus de dessin (vrai pour tous les dessins).
+- **Lecteur d'écran** : la phrase « Avec m = 11 : … » s'annonce au relâchement, pas à chaque cran.
+- **Erreur** : aucune de plus que les refus de la ligne tapée.
+
+**Questions à David (L1h) — tranchées le 2026-12-07 : « je suis tes recos », (a) à Q-H-1, Q-H-2 et Q-H-3 ; le reste du § 6h tel qu'écrit**
+
+- **Q-H-1** : quand on bouge le curseur de `m`, qu'est-ce qui change ?
+  (a) **le dessin sous la ligne de la loi seul** : la courbe glisse, l'aire et sa probabilité
+  suivent, écrites sous le dessin (« Avec m = 11 : … ») ; les lignes tapées gardent leurs réponses
+  (recommandé : comme les poignées et le curseur de F, l'historique reste un journal) ;
+  (b) en plus, **les lignes tapées après** qui lisent Y (`P(Y ⩽ 12)` seule, `P(Y ⩽ ?) = 0,95`)
+  changent leur réponse en direct : c'est ce que le § c promettait (« les lignes en dessous se
+  recalculent »), mais une ligne de l'historique changerait après coup, et un export garderait
+  l'ancienne valeur.
+- **Q-H-2** : après avoir glissé `m` à 11, on tape `P(Y ⩽ 12)` sur une nouvelle ligne. Elle se
+  calcule avec :
+  (a) **la loi du moment**, N(11 ; 16) (recommandé : c'est celle que le dessin montre ; Y est
+  « la loi de paramètres m et s ») ;
+  (b) la loi telle que tapée, N(10 ; 16) (pour changer la loi, on retape `.normale Y m s`).
+- **Q-H-3** : `.approcher X par N` après `.binomiale X n 0,4`, puis `n` glissé :
+  (a) **pas de suivi pour l'instant** : les deux lois superposées restent figées (recommandé :
+  comme Q-F-2, deux lois qui bougent ensemble sont un autre dessin) ;
+  (b) les deux lois suivent `n` (on voit l'approximation s'améliorer quand n grandit).
 
 ## Ce qui n'est pas dans le lot 1
 

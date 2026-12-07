@@ -1323,6 +1323,25 @@ Danse = 7            ```                                     ```
   Q-F-1) ; PDF sans curseur. `LawScene.cdfHidden` : F calculée mais repliée (bouton
   « Répartition » de l'Atelier) — `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts`,
   `src/lib/components/markdown/nodes/__tests__/StatChart-curseur.svelte.test.ts`.
+- ` ```loi ` dans l'Atelier : les **poignées de l'aire** (chantier lois-post-bac, PR L1g,
+  2026-12-06, phase 0 § 6g). `LawScene.handles` n'est posé que par les commandes de loi
+  (`withHandles`, `law-commands.ts`), jamais par un bloc de fiche (Q-L1-6) : sur la première
+  probabilité de la ligne (celle de l'aire), avec la tête de la loi de SA ligne. Module pur
+  `ubumark/utils/law-handles.ts` : formes (`a ⩽ X ⩽ b`, `X ⩽ b`, `X > a`, `X = k` d'une loi
+  discrète, `|X − m| ⩽ a` en miroir ; ni conditionnelle, ni quantile, ni deux lois superposées),
+  positions (densité : la puissance de 10 la plus proche du millième de la largeur, aimantée aux
+  entiers à moins de 0,4 % ; discrète : les bâtons), une poignée qui ne passe pas l'autre, une
+  borne hors du dessin sans poignée, l'événement réécrit (`P(1,25 ⩽ Y ⩽ 2)`) et sa probabilité
+  écrite comme tapée (`handleProbability` : même bloc que `lawEvent`). Écran : l'état
+  (`components/markdown/law-handle-state.svelte.ts`, un par ligne : replier F ne le remet pas au
+  départ) ; `LawHandlesView` (la loi seule) ou `LawCdfPair` (avec F : le doigt près d'une poignée
+  la prend, ailleurs le curseur ; le curseur bougé cache les poignées, Q-F-3) ; `StatChart` dessine
+  les poignées (prop `handles`, prise à 22 px d'écran) ; `LawHandlesControls` : une réglette
+  invisible par poignée (clavier, lecteur d'écran ; le focus se voit en halo), la probabilité,
+  « Revenir », « Écrire » (contexte `components/markdown/law-writer.ts`, fourni par `CalculView`
+  seulement, et seulement si la loi retenue est encore celle de la ligne, Q-G-2). Le dessin seul
+  change (Q-G-1) : la ligne tapée reste — `src/lib/atelier/__tests__/poignees-aire.test.ts`,
+  `src/lib/components/markdown/nodes/__tests__/StatChart-poignees.svelte.test.ts`.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`
@@ -1347,7 +1366,8 @@ Danse = 7            ```                                     ```
   au moins), le dessin garde sa largeur et défile dans son cadre. Boîtes : axe écrit trop serré
   pour le cadre → une graduation étiquetée sur `labelStride` (les traits restent tous). Le PDF
   n'est pas concerné. Les autres genres (histogramme, nuage, circulaire…) gardent l'ancien
-  comportement (dessin rétréci).
+  comportement (dessin rétréci). Prop `sticks` (calculatrice seulement, V241) : après ce
+  recalcul, les barres deviennent des bâtons fins (`asSticks`) ; sans elle, rien ne change.
 - ` ```barres ` à construire (chantier [reponses-a-placer](../archive/wip/reponses-a-placer-progress.md)
   § 17, 18 ; CP-072, CE1-088, CE2-082) — `src/lib/ubumark/__tests__/stat-chart/barres-placer.test.ts`,
   `BarresPlacer.svelte.test.ts` : `axe: 0 à 20, de 2 en 2` (nœud : `spec.axis`, `{ max, step }` ; part

@@ -339,7 +339,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   classes), `src/lib/ubumark/utils/scatter-lines.ts` (lignes du ` ```nuage `),
   `src/lib/ubumark/utils/comparison-scene.ts`, `src/lib/ubumark/types/stat-chart.ts`.
   À l'écran, barres et boîtes à moustaches sont redessinées à la largeur disponible
-  (`src/lib/ubumark/utils/stat-chart-fit.ts`, option `plotWidth` de la scène).
+  (`src/lib/ubumark/utils/stat-chart-fit.ts`, option `plotWidth` de la scène). `asSticks`
+  (même fichier que la scène) fait de chaque barre un bâton fin centré au même endroit (3 px au moins ; deux séries ou des couches restent des barres) : seule
+  la calculatrice s'en sert (prop `sticks` de `StatChart`, V241).
   Barres empilées (`couches:`, outil 114) : `spec.layers`, une scène à part
   (`buildStackedBarScene`, un morceau par couche non nulle), jamais à construire.
   Détails : [ubumark.md](ubumark.md).
@@ -421,7 +423,8 @@ dessinée : `src/lib/ubumark/__tests__/stat-chart/repartition.test.ts`, son curs
 chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi — `cursorTailLaw`,
 `stat-chart-scene.ts`) : `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts` ; leurs commandes :
 `src/lib/atelier/__tests__/lois-post-bac.test.ts`, le bouton « Répartition » :
-`src/lib/atelier/__tests__/repartition-bouton.test.ts`.
+`src/lib/atelier/__tests__/repartition-bouton.test.ts`, les poignées de l'aire (le geste, l'événement
+réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`.
 
 ## Décisions
 

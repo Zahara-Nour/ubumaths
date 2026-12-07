@@ -73,6 +73,21 @@ describe('Statistiques', () => {
 		expect(container.querySelector('[aria-label="Boîte à moustaches"]')).toBeNull();
 	});
 
+	it('V241 : le diagramme en bâtons dessine des bâtons fins, pas des barres', async () => {
+		const { container } = await mount('lycee', SERIES);
+		await userEvent.click(button(container, 'Résumé'));
+		const rects = [
+			...container.querySelectorAll<SVGRectElement>(
+				'[aria-label="Diagramme en bâtons"] rect.stat-barre'
+			)
+		];
+		expect(rects.length).toBeGreaterThan(1);
+		const width = Number(rects[0].getAttribute('width'));
+		const step = Number(rects[1].getAttribute('x')) - Number(rects[0].getAttribute('x'));
+		// Un bâton : au plus un dixième de l'écart entre deux valeurs (les barres en prenaient 0,6)
+		expect(width / step).toBeLessThanOrEqual(0.1);
+	});
+
 	it('K11a-N2 et N3 : au lycée, Q1, Q3, écart type et la boîte à moustaches', async () => {
 		const { container } = await mount('lycee', SERIES);
 		await userEvent.click(button(container, 'Résumé'));

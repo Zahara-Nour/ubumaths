@@ -320,7 +320,7 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
 | `CurveSettings.svelte`       | « Sur le graphique » : couleur, trait, tangente, aire ; `compact` : le point de tangence, les bornes et les nombres seuls                                                                                                                                                                                                     |
 | `CalculView.svelte`          | Le contenu de la console : champ (texte ou écriture mathématique) validé par Entrée ou la touche ↵ du clavier virtuel ou du téléphone, sans bouton « Calculer » (2026-11-14), historique (`>` / `-->`), « Garder »                                                                                                            |
 | `StepsOnDemand.svelte`       | Les étapes d'une ligne dépliée : « Chargement des étapes… » au premier dépliage, puis le rendu ; échec → message et « Réessayer »                                                                                                                                                                                             |
-| `NaturalField.svelte`        | Le champ MathLive de l'écriture mathématique (en essai) : mots finis en texte, complétion, ↑ / ↓, clavier virtuel ; aussi la saisie de la calculatrice (sans clavier MathLive, touches par `press`, raccourcis en plus)                                                                                                       |
+| `NaturalField.svelte`        | Le champ MathLive de l'écriture mathématique (en essai) : mots finis en texte, complétion, ↑ / ↓, clavier virtuel ; aussi la saisie de la calculatrice (sans clavier MathLive, touches par `press`, raccourcis en plus) ; une virgule tapée entre deux chiffres y devient `{,}` à la frappe (V236)                            |
 | `AtelierSettings.svelte`     | Le bouton « Réglages » (icône seule) et sa fenêtre : saisie dans Calcul, angles, déplacement des points                                                                                                                                                                                                                       |
 | `FormulaText.svelte`         | Un message de l'atelier dont les formules `$…$` sont composées (refus de `.réciproque`, valeur interdite de `.évaluer`) ; texte lu par un lecteur d'écran en français (`speakLatexInFrench`, comme les cartes de fonction et la valeur exacte de Données, E32)                                                                |
 | `FigureView.svelte`          | Vue Géométrie : `GeometryCanvas` sur la figure de `syncFigure`, barre d'outils, case « Repère », glisser des points, flèches, message d'un atelier sans figure                                                                                                                                                                |
@@ -3359,7 +3359,12 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     `LawScene.cdfHidden`, mêmes lignes ; PR L1f-b, 2026-12-06) : le bouton **« Répartition »**
     au-dessus du dessin (`CalculView`, `lineCdf`) la montre à côté de la loi, avec son curseur ;
     `.uniforme X [a ; b]` et `.exponentielle` partent enfoncés (F montrée comme avant). Le choix
-    vaut tant que la page est ouverte : une ligne rechargée n'a plus de dessin.
+    vaut tant que la page est ouverte : une ligne rechargée n'a plus de dessin. Une ligne de loi
+    suivie d'une probabilité (`.normale Y 0 1 P(1 ⩽ Y ⩽ 2)`) porte les **poignées de l'aire**
+    (`withHandles`, `LawScene.handles` ; PR L1g, 2026-12-06) : les glisser change le dessin et la
+    probabilité écrite dessous, jamais la ligne tapée ; « Écrire » ajoute la probabilité en bas de
+    l'historique (`provideLawWriter` dans `CalculView`, `desk.write`), pas quand la variable a
+    changé de loi depuis (`lawOf` ≠ la tête de la ligne). Détail : `docs/systeme/ubumark.md`.
     L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,

@@ -479,10 +479,12 @@ function runTool(request: CurveRequest, settings: CurveSettings): CurveOutcome {
 		const result = ask(`.integrate ${f}(x) de ${from.text} à ${to.text}`);
 		if (!result.success || result.integral === undefined) return refusalOf(result);
 		const value = dressCoordinate(result.integral, dressing, from.approximate || to.approximate);
+		// Sur une ligne, avec son « = » (V239) : pas de titre au-dessus
+		const integral = `\\int_{${from.latex}}^{${to.latex}} ${f}\\left(x\\right) \\,\\mathrm{d}x`;
 		return {
 			kind: 'result',
-			title: `\\int_{${from.latex}}^{${to.latex}} ${f}\\left(x\\right) \\,\\mathrm{d}x`,
-			lines: [{ latex: valueLatex(value), choices: choicesOf(value) }],
+			title: '',
+			lines: [{ latex: equalsLatex(integral, value), choices: choicesOf(value) }],
 			marks: [],
 			integral: { from: Math.min(from.value, to.value), to: Math.max(from.value, to.value) }
 		};

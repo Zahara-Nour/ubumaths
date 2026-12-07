@@ -16,6 +16,7 @@ import { createCalculsEngine } from '#lib/calculator/calculs.ts';
 import { createNameMemory } from '#lib/calculator/names.ts';
 import { DEFAULT_RESOUDRE, type ResoudreSettings } from '#lib/calculator/resoudre.ts';
 import type { CalculsLine } from '#lib/calculator/storage.ts';
+import { calculatorMarkup } from '#lib/calculator/markup.ts';
 
 const engine = createCalculsEngine();
 
@@ -205,6 +206,17 @@ describe('Résoudre : un système (K9b, Q-K9b-2)', () => {
 		);
 		const field = await fieldOf(container);
 		await vi.waitFor(() => expect(field.value.replace(/\s/g, '')).toBe('x^2=4'));
+	});
+
+	it('V240 : le système de l’historique s’écrit avec une accolade', async () => {
+		const line: CalculsLine = {
+			input: '\\text{résoudre }2x+y=5\\text{ et }x-y=1',
+			outcome: { kind: 'answer', exact: 'S = \\left\\{ \\left(2\\,;\\,1\\right) \\right\\}' }
+		};
+		const { container } = await mount({ lines: [line] });
+		const braced = calculatorMarkup('\\begin{cases}2x+y=5\\\\x-y=1\\end{cases}');
+		expect(braced).not.toBeNull();
+		expect(button(container, /^Reprendre/).innerHTML).toContain(braced);
 	});
 
 	it('reprendre un système : les deux équations reviennent', async () => {

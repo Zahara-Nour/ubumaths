@@ -25,6 +25,7 @@ import {
 	type StatChartScene
 } from '../../../ubumark/utils/stat-chart-scene';
 import { approximationName } from '../../../ubumark/utils/law-approximation';
+import { lawHandlesFor } from '../../../ubumark/utils/law-handles';
 import { readSumLine } from '../../../ubumark/utils/law-sum';
 import type { AnswerQuantity } from '../web/types';
 import {
@@ -203,6 +204,24 @@ function withFoldedCdf(lines: readonly string[], scene: StatChartScene): StatCha
 	return { ...withCdf, cdfHidden: true };
 }
 
+/** La ligne des probabilités du bloc */
+const QUERIES_LINE = 'probabilités: ';
+
+/**
+ * Les poignées de l'aire (L1g, phase 0 § 6g) : sur la première probabilité de
+ * la ligne, celle que le dessin colorie. Posées ici seulement, par les
+ * commandes de loi : jamais dans un bloc de fiche (Q-L1-6). Une loi donnée par
+ * un tableau (`X = 1 ; 2`) n'en a pas : sa tête tient sur deux lignes.
+ */
+function withHandles(lines: readonly string[], scene: StatChartScene): StatChartScene {
+	if (scene.kind !== 'loi' || /^[A-Z] = /.test(lines[0])) return scene;
+	const queries = lines.find((line) => line.startsWith(QUERIES_LINE));
+	const first = queries?.slice(QUERIES_LINE.length).split(';')[0].trim();
+	if (first === undefined || first === '') return scene;
+	const handles = lawHandlesFor(lines[0], first, scene);
+	return handles === undefined ? scene : { ...scene, handles };
+}
+
 /**
  * Le bloc d'une fiche, analysé et dessiné comme tel (`lines[0]` : sa ligne de tête) : mêmes messages (sans
  * « Ligne N : »), mêmes valeurs. `text` : la ligne de l'historique, ou null
@@ -220,7 +239,10 @@ function runLawBlock(
 		const message = node.errors[0]?.message ?? `Écris la commande ainsi : ${example}`;
 		return { ok: false, message: message.replace(/^Ligne \d+ : /, '') };
 	}
-	const chart = withFoldedCdf(lines, buildStatChartScene(node.spec, { locale: 'fr' }));
+	const chart = withHandles(
+		lines,
+		withFoldedCdf(lines, buildStatChartScene(node.spec, { locale: 'fr' }))
+	);
 	// « loi uniforme sur … » : « X suit LA loi uniforme sur … »
 	const name = chart.accessibleTitle.replace(/^Loi de [A-Z] : /, '').replace(/^loi /, 'la loi ');
 	return { ok: true, text: text ?? `${variable} suit ${name}`, chart, variable, head: lines[0] };

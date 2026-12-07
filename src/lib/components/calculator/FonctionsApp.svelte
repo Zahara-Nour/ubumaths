@@ -771,7 +771,9 @@
 				{:else if outcome.kind === 'refusal'}
 					<p class="text-sm text-destructive">{outcome.message}</p>
 				{:else}
-					<p class="text-base">{@render math(outcome.title)}</p>
+					{#if outcome.title !== ''}
+						<p class="text-base">{@render math(outcome.title)}</p>
+					{/if}
 					<ul class="max-h-40 space-y-0.5 overflow-y-auto">
 						{#each outcome.lines as line, index (index)}
 							<li class="flex flex-wrap items-center justify-between gap-1">

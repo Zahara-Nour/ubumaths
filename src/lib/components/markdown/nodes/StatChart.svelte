@@ -24,6 +24,7 @@
 	import { namedColorScreen, namedColorTable } from '#lib/theme/named-colors.ts';
 	import {
 		PIE_MARKER_PX,
+		asSticks,
 		buildStatChartScene,
 		type BarScene,
 		type BoxPlotScene,
@@ -39,6 +40,8 @@
 	import BoxPlotChart from './BoxPlotChart.svelte';
 	import BoxPlotPlacer from './BoxPlotPlacer.svelte';
 	import LawCdfPair from './LawCdfPair.svelte';
+	import LawHandlesView from './LawHandlesView.svelte';
+	import { barValue, type HandleMark } from '#lib/ubumark/utils/law-handles.ts';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 
@@ -58,9 +61,29 @@
 		 * dessin, dans l'unité de la loi (bâtons : la valeur du bâton touché)
 		 */
 		pick?: (x: number) => void;
+		/** Diagramme en barres dessiné en bâtons fins (calculatrice, V241) */
+		sticks?: boolean;
+		/**
+		 * Les poignées de l'aire (L1g, Atelier seulement) : où les dessiner,
+		 * laquelle a le focus du clavier, et le geste — `grab(role, x)` à chaque
+		 * mouvement d'une poignée prise au doigt ou à la souris
+		 */
+		handles?: {
+			marks: readonly HandleMark[];
+			focused: HandleMark['role'] | null;
+			grab: (role: HandleMark['role'], x: number) => void;
+		};
 	}
 
-	let { node, scene: given, showErrors, class: className = '', pick }: Props = $props();
+	let {
+		node,
+		scene: given,
+		showErrors,
+		class: className = '',
+		pick,
+		sticks = false,
+		handles
+	}: Props = $props();
 
 	/** Marges autour d'un cadre, en px (celles des barres : `stat-chart-fit.ts`) */
 	const PAD_RIGHT = 12;
@@ -197,7 +220,8 @@
 			? fitBarScene(naturalBars, barsAvailable, node?.spec ? rebuildBars : undefined)
 			: null
 	);
-	let bars = $derived(barFit?.scene ?? null);
+	/** Bâtons fins (V241) : après le recalcul à la largeur, qui repart de la spec */
+	let bars = $derived(barFit && sticks ? asSticks(barFit.scene) : (barFit?.scene ?? null));
 
 	/** La scène de ce bloc pour un cadre de cette largeur (barres, boîtes) */
 	function rebuild(width: number): StatChartScene | null {
@@ -252,6 +276,51 @@
 
 	/** Le doigt ou la souris est-il posé sur le dessin (curseur, L1f-b) ? */
 	let picking = false;
+	/** La poignée prise (L1g), ou null */
+	let grabbed: HandleMark['role'] | null = null;
+	/** Une poignée se prend à moins de cette distance, en pixels d'écran (un carré de 44 px) */
+	const HANDLE_REACH_PX = 22;
+	/** Le dessin se saisit-il (curseur ou poignées) ? */
+	let seizable = $derived(pick !== undefined || (handles?.marks.length ?? 0) > 0);
+
+	/** L'abscisse d'écran d'une poignée : sur l'axe continu, ou au centre de son bâton */
+	function handleScreenX(x: number): number | null {
+		if (barFit) {
+			const bar = barFit.scene.bars.find((b) => barValue(b.label) === x);
+			return bar ? sx((bar.left + bar.right) / 2) : null;
+		}
+		return classChart ? cx(x) : null;
+	}
+
+	/**
+	 * L'abscisse du pointeur et la portée d'une poignée, en unités du dessin
+	 * (un dessin réduit, au téléphone, garde une prise de 44 px à l'écran)
+	 */
+	function viewX(event: PointerEvent): { x: number; reach: number } | null {
+		const svg = event.currentTarget as SVGSVGElement;
+		const rect = svg.getBoundingClientRect();
+		const viewWidth = svg.viewBox.baseVal.width;
+		if (rect.width === 0 || viewWidth === 0) return null;
+		const scale = viewWidth / rect.width;
+		return { x: (event.clientX - rect.left) * scale, reach: HANDLE_REACH_PX * scale };
+	}
+
+	/** La poignée la plus proche du pointeur, si elle est à portée */
+	function handleUnder(event: PointerEvent): HandleMark['role'] | null {
+		const view = viewX(event);
+		if (view === null || !handles) return null;
+		const { x: vx, reach } = view;
+		let best: { role: HandleMark['role']; distance: number } | null = null;
+		for (const mark of handles.marks) {
+			const x = handleScreenX(mark.x);
+			if (x === null) continue;
+			const distance = Math.abs(x - vx);
+			if (distance <= reach && (best === null || distance < best.distance)) {
+				best = { role: mark.role, distance };
+			}
+		}
+		return best?.role ?? null;
+	}
 
 	/** L'abscisse de la loi sous le pointeur, ou null hors des bâtons */
 	function pickedX(event: PointerEvent): number | null {
@@ -272,19 +341,26 @@
 	}
 
 	function pointerDown(event: PointerEvent) {
+		// Près d'une poignée : elle se prend ; ailleurs, le curseur (L1g, § 6g)
+		grabbed = handleUnder(event);
+		if (grabbed === null && !pick) return;
+		event.preventDefault();
 		picking = true;
 		(event.currentTarget as SVGSVGElement).setPointerCapture?.(event.pointerId);
 		pointerMove(event);
 	}
 
 	function pointerMove(event: PointerEvent) {
-		if (!picking || !pick) return;
+		if (!picking) return;
 		const x = pickedX(event);
-		if (x !== null) pick(x);
+		if (x === null) return;
+		if (grabbed !== null) handles?.grab(grabbed, x);
+		else pick?.(x);
 	}
 
 	function pointerUp() {
 		picking = false;
+		grabbed = null;
 	}
 
 	let pieRadius = $derived(plotWidth / 2);
@@ -536,7 +612,16 @@
 						lawChart={(law.densityChart ?? law.chart)!}
 						cdfChart={law.cdfChart}
 						variable={law.variable}
+						handles={law.handles}
 					/>
+				{/key}
+				{#if law.chartNote}
+					<div class="stat-mention">{law.chartNote}</div>
+				{/if}
+			{:else if law.handles && (law.densityChart || law.chart)}
+				<!-- L'Atelier (L1g) : l'aire et ses poignées -->
+				{#key law.handles}
+					<LawHandlesView lawChart={(law.densityChart ?? law.chart)!} handles={law.handles} />
 				{/key}
 				{#if law.chartNote}
 					<div class="stat-mention">{law.chartNote}</div>
@@ -549,7 +634,7 @@
 					<div class="stat-mention">{law.chartNote}</div>
 				{/if}
 			{/if}
-			{#if law.chart && !cdfShown}
+			{#if law.chart && !cdfShown && !law.handles}
 				<!-- `diagramme: oui` : les bâtons de la loi -->
 				<StatChart scene={law.chart} />
 				{#if law.chartNote}
@@ -626,11 +711,11 @@
 					style:min-width={barsMeasured ? `${barFit.viewWidth}px` : undefined}
 					style:height={barsMeasured ? `${barFit.viewHeight}px` : undefined}
 					class="stat-svg stat-barres"
-					class:stat-saisissable={pick !== undefined}
-					onpointerdown={pick ? pointerDown : undefined}
-					onpointermove={pick ? pointerMove : undefined}
-					onpointerup={pick ? pointerUp : undefined}
-					onpointercancel={pick ? pointerUp : undefined}
+					class:stat-saisissable={seizable}
+					onpointerdown={seizable ? pointerDown : undefined}
+					onpointermove={seizable ? pointerMove : undefined}
+					onpointerup={seizable ? pointerUp : undefined}
+					onpointercancel={seizable ? pointerUp : undefined}
 				>
 					<title id={titleId}>{scene.accessibleTitle}</title>
 					<desc id={descId}>{scene.description}</desc>
@@ -836,6 +921,9 @@
 							>
 						{/if}
 					</g>
+					{#if handles}
+						{@render handleGlyphs(padTop, sy(0))}
+					{/if}
 				</svg>
 			</div>
 			{#if bars.layers}
@@ -918,11 +1006,11 @@
 				viewBox="0 0 {classPadLeft + plotWidth + PAD_RIGHT} {PAD_TOP + plotHeight + classPadBottom}"
 				style:max-width="{classPadLeft + plotWidth + PAD_RIGHT}px"
 				class="stat-svg"
-				class:stat-saisissable={pick !== undefined}
-				onpointerdown={pick ? pointerDown : undefined}
-				onpointermove={pick ? pointerMove : undefined}
-				onpointerup={pick ? pointerUp : undefined}
-				onpointercancel={pick ? pointerUp : undefined}
+				class:stat-saisissable={seizable}
+				onpointerdown={seizable ? pointerDown : undefined}
+				onpointermove={seizable ? pointerMove : undefined}
+				onpointerup={seizable ? pointerUp : undefined}
+				onpointercancel={seizable ? pointerUp : undefined}
 			>
 				<title id={titleId}>{scene.accessibleTitle}</title>
 				<desc id={descId}>{scene.description}</desc>
@@ -1168,6 +1256,9 @@
 								>{q.probability.text}</text
 							>
 						</g>
+					{/if}
+					{#if handles}
+						{@render handleGlyphs(PAD_TOP, cy(0))}
 					{/if}
 				{/if}
 
@@ -1516,7 +1607,47 @@
 	</div>
 {/if}
 
+<!-- Les poignées de l'aire (L1g) : un trait vertical, une pastille sur l'axe ; le
+     clavier passe par les réglettes de `LawHandlesView` (le focus s'y voit ici) -->
+{#snippet handleGlyphs(top: number, axis: number)}
+	<g class="stat-poignees" aria-hidden="true">
+		{#each handles?.marks ?? [] as mark (mark.role)}
+			{@const x = handleScreenX(mark.x)}
+			{#if x !== null}
+				<g class="stat-poignee" class:stat-poignee-focus={handles?.focused === mark.role}>
+					<line x1={x} y1={top} x2={x} y2={axis} />
+					<circle class="stat-poignee-halo" cx={x} cy={axis} r="10" />
+					<circle cx={x} cy={axis} r="6" />
+				</g>
+			{/if}
+		{/each}
+	</g>
+{/snippet}
+
 <style>
+	/* Les poignées de l'aire (L1g) : la couleur d'accent, un halo au focus du clavier */
+	.stat-poignee line {
+		stroke: var(--color-primary);
+		stroke-width: 1.5;
+	}
+
+	.stat-poignee circle {
+		fill: var(--color-primary);
+		stroke: var(--color-background);
+		stroke-width: 2;
+		cursor: ew-resize;
+	}
+
+	.stat-poignee .stat-poignee-halo {
+		fill: transparent;
+		stroke: none;
+	}
+
+	.stat-poignee-focus .stat-poignee-halo {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+	}
+
 	.stat-figure {
 		overflow-x: auto;
 		margin: 0.5rem 0;
@@ -1816,9 +1947,12 @@
 	}
 
 	/* Curseur (L1f-b) : glisser à l'horizontale sur le dessin ; la page défile encore à la verticale */
+	/* Un dessin qu'on glisse (curseur, poignées) : le geste ne sélectionne pas le texte des graduations */
 	.stat-saisissable {
 		touch-action: pan-y;
 		cursor: crosshair;
+		user-select: none;
+		-webkit-user-select: none;
 	}
 
 	.stat-paliers line {
