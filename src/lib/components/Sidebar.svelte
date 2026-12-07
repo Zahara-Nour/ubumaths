@@ -52,7 +52,11 @@
 {/snippet}
 
 <!-- RAIL SIDEBAR - Vertical icon navigation (Claude AI style) -->
-<aside class="hidden w-20 border-r border-border bg-card/50 shadow-sm md:block dark:bg-card">
+<!-- Fenêtre basse : la barre défile seule ; sinon elle déborde du cadre de la coquille,
+     qui se décale tout seul et reste coincé (V228) -->
+<aside
+	class="hidden w-20 shrink-0 [scrollbar-width:thin] overflow-y-auto border-r border-border bg-card/50 shadow-sm md:block dark:bg-card"
+>
 	<nav class="flex flex-col items-center gap-1 py-4">
 		{#each seriousItems as item (item.href)}
 			{@render itemLink(item)}

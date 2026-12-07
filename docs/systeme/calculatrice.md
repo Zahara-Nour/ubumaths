@@ -159,7 +159,7 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   dénominateur simple). Les touches ne prennent pas le focus (`pointerdown` empêché).
 - **Contenu** (`keyboard.ts`) : pavé fixe 4 × 6 (`fixedPad` : 7 8 9 ( ) ⌫ · 4 5 6 × ÷ ▢/▢ · 1 2 3
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
-    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles
+    collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
     (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines,
     probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a) —,
     lettres).

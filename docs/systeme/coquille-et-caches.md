@@ -52,7 +52,9 @@ Déjà documenté ailleurs, et seulement cité ici :
   thème, plein écran ;
 - sur ordinateur (`md` et plus), une barre d'icônes à gauche (`Sidebar`) : Accueil, Automaths, Jeux,
   Python (élève, prof), La Tortue, Programmes de calcul, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), puis, sous un
-  trait, Zygomatics ;
+  trait, Zygomatics ; sur une fenêtre trop basse, cette barre défile seule (`overflow-y-auto`) :
+  si elle débordait, le cadre `overflow-hidden` qui la porte défilerait tout seul au focus d'un
+  champ et la page resterait décalée (V228) ;
 - sur mobile, le menu ouvre un tiroir (`Sheet`) avec les mêmes liens, le thème, la taille du
   texte et, connecté, « Mon cabinet » et « Déconnexion » ;
 - sur `/` seulement, le bouton « Infos et confidentialité » en bas à droite (`InfoPanel`, règle
