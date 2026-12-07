@@ -97,6 +97,7 @@
 		"fiche:verifier": "bash scripts/fiches/verifier-fiche.sh",
 		"evaluation:verifier": "tsx scripts/evaluations/verifier.ts",
 		"evaluation:creer": "tsx scripts/evaluations/creer.ts",
+		"evaluation:traduire": "tsx scripts/evaluations/traduire.ts",
 		"db:migrate": "supabase db push",
 		"db:start": "bash scripts/with-db-lock.sh bash scripts/pile-de-dev.sh start",
 		"db:stop": "bash scripts/with-db-lock.sh bash scripts/pile-de-dev.sh stop",

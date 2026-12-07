@@ -1,24 +1,49 @@
 {
-  "grades": ["1_SPE"],
+  "grades": [
+    "1_SPE"
+  ],
   "topic": "Probabilités",
   "duration_minutes": 55,
   "calculator": "forbidden",
   "description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie.",
+  "description_en": "No calculator. Show your working and justify your answers on paper.",
   "subjects": [
     {
       "label": "A",
       "title": "Évaluation : probabilités conditionnelles (sujet A)",
+      "title_en": "Test: conditional probability (version A)",
       "exercises": [
-        { "key": "A1", "title": "Probabilités conditionnelles : questions courtes (sujet A)", "category": "automatisme" },
-        { "key": "A2", "title": "Abonnements à une salle de sport (sujet A)", "category": "application" }
+        {
+          "key": "A1",
+          "title": "Probabilités conditionnelles : questions courtes (sujet A)",
+          "title_en": "Conditional probability: short questions (version A)",
+          "category": "automatisme"
+        },
+        {
+          "key": "A2",
+          "title": "Abonnements à une salle de sport (sujet A)",
+          "title_en": "Gym memberships (version A)",
+          "category": "application"
+        }
       ]
     },
     {
       "label": "B",
       "title": "Évaluation : probabilités conditionnelles (sujet B)",
+      "title_en": "Test: conditional probability (version B)",
       "exercises": [
-        { "key": "B1", "title": "Probabilités conditionnelles : questions courtes (sujet B)", "category": "automatisme" },
-        { "key": "B2", "title": "Emprunts à la médiathèque (sujet B)", "category": "application" }
+        {
+          "key": "B1",
+          "title": "Probabilités conditionnelles : questions courtes (sujet B)",
+          "title_en": "Conditional probability: short questions (version B)",
+          "category": "automatisme"
+        },
+        {
+          "key": "B2",
+          "title": "Emprunts à la médiathèque (sujet B)",
+          "title_en": "Borrowing at the media library (version B)",
+          "category": "application"
+        }
       ]
     }
   ]

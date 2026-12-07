@@ -3,7 +3,7 @@ couvre:
   - 'scripts/evaluations/**'
 ---
 
-# Créer une évaluation — un dossier, deux commandes
+# Créer une évaluation — un dossier, trois commandes
 
 > Rédigé le 2026-12-07, avec l'évaluation de probabilités conditionnelles de 1re spé
 > (`data/evaluations/probabilites-1spe/`). Les fiches d'exercices suivent leur propre démarche :
@@ -20,6 +20,8 @@ toutes par le même script, et seul le dossier change.
 plan.json        niveau, thème, durée, consigne, calculatrice, sujets et exercices
 md/<clé>.md      énoncé de chaque exercice (ubumark)
 sol/<clé>.md     corrigé de chaque exercice
+en/<clé>.md      énoncé en anglais (obligatoire)
+sol-en/<clé>.md  corrigé en anglais (obligatoire)
 verif/           facultatif : vérification des calculs (assert_all.py en fractions exactes)
 ```
 
@@ -34,14 +36,17 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
 	"duration_minutes": 55,
 	"calculator": "forbidden",
 	"description": "Calculatrice interdite. Rédiger les calculs et justifier les réponses sur la copie.",
+	"description_en": "No calculator. Show your working and justify your answers on paper.",
 	"subjects": [
 		{
 			"label": "A",
 			"title": "Évaluation : probabilités conditionnelles (sujet A)",
+			"title_en": "Test: conditional probability (version A)",
 			"exercises": [
 				{
 					"key": "A1",
 					"title": "Probabilités conditionnelles : questions courtes (sujet A)",
+					"title_en": "Conditional probability: short questions (version A)",
 					"category": "automatisme"
 				}
 			]
@@ -64,19 +69,25 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
   l'aperçu alors qu'il sera juste dans l'application.
 - **Titres sans guillemet droit** (`"`), et lettres de sujet et clés en lettres, chiffres, `-` ou
   `_` : elles deviennent des noms de fichier. Deux clés ne peuvent différer que par la casse.
-- **Pas de barème** : `show_points` est éteint ; David le fixe lui-même. Pas de version anglaise.
+- **Pas de barème** : `show_points` est éteint ; David le fixe lui-même.
+- **Traduction anglaise obligatoire** (demandée par David le 2026-12-07) : `title_en` de chaque
+  sujet et exercice, `description_en`, et `en/` + `sol-en/` pour chaque exercice. Mêmes formules
+  que le français, décimales avec un point (`0.54`, pas `0{,}54`) ; « sujet A » devient
+  « version A ». Le plan est refusé s'il en manque une seule.
 
 ## 2. Vérifier : `pnpm evaluation:verifier <dossier>`
 
 Dans l'ordre :
 
-1. rendu écran de chaque formule des énoncés et des corrigés (`pnpm check:ubumark`) ;
+1. rendu écran de chaque formule des énoncés et des corrigés, en français et en anglais
+   (`pnpm check:ubumark`) ;
 2. pour chaque sujet, `pnpm fiche:verifier` : Typst du vrai générateur, compilateur de prod,
-   débords de colonne, pages en PNG.
+   débords de colonne, pages en PNG, en français et en anglais.
 
-Les PDF (`sujet-A.pdf`, `corrige-A.pdf`…) sont rassemblés dans un dossier temporaire affiché à la
+Les PDF (`sujet-A.pdf`, `corrige-A.pdf`, `sujet-A-en.pdf`…) sont rassemblés dans un dossier temporaire affiché à la
 fin, ou dans celui de `--sortie <dossier>`. **Relire les pages** : les détecteurs ne voient pas les
-défauts de sens. Les calculs se vérifient à part (`verif/assert_all.py`).
+défauts de sens. Les calculs se vérifient à part (`verif/assert_all.py`). Les PDF anglais gardent
+les titres français : seul le contenu y est à relire.
 
 Dans un worktree, le Python des fiches (PyMuPDF) manque : le prendre dans le dépôt principal,
 `PYTHON_FICHES=../ubumaths/scripts/fiches/.venv/bin/python pnpm evaluation:verifier …`.
@@ -93,15 +104,32 @@ Dans un worktree, le Python des fiches (PyMuPDF) manque : le prendre dans le dé
   ```
   Exercices neufs (brouillons, privés, au nom de David, contenu en version 1 par `createExercise`),
   puis une fiche par sujet (brouillon, `assessment`, durée et calculatrice du plan, sans barème),
-  chaque ligne de fiche pointant la version 1 de son exercice. Au moindre refus, tout ce qui a été
+  chaque ligne de fiche pointant la version 1 de son exercice ; traduction anglaise comprise (titre
+  et consigne de la fiche, titre de l'exercice, énoncé et corrigé de sa variation). Au moindre refus, tout ce qui a été
   créé est supprimé, et ce qui n'a pas pu l'être est nommé.
 
 La base visée est lue dans `.env` (prod) ; le script s'arrête sur toute autre base.
 
-## 4. Les évaluations déjà faites
+## 4. Traduire une évaluation déjà en base : `pnpm evaluation:traduire <dossier> [--publier]`
+
+Pour une évaluation créée sans anglais : après avoir ajouté au dossier `en/`, `sol-en/` et les clés
+`_en` du plan, pose la traduction que `evaluation:creer` aurait écrite (même code, `contenu.ts`).
+Simulation par défaut ; `--publier` par David seulement, comme pour `creer`.
+
+- Chaque sujet est retrouvé par son **titre exact** (une seule fiche `assessment`), ses exercices
+  dans l'ordre du plan ; la traduction du contenu va dans la **version que pointe la ligne de
+  fiche**, écrite en place.
+- **Arrêt** si le français en base (énoncé, corrigé) n'est plus celui du dossier (l'exercice a été
+  retouché dans l'éditeur), ou si une traduction anglaise différente est déjà en base : elle n'est
+  jamais écrasée. Une traduction identique est laissée : relancer ne fait rien.
+- Au moindre refus, tout ce qui a été écrit est remis comme avant.
+- **Ne pas retoucher l'évaluation dans l'éditeur pendant le script** : il écrit ce qu'il a lu au
+  départ, sans relire au moment d'écrire, et son retour arrière remettrait l'état lu.
+
+## 5. Les évaluations déjà faites
 
 | Évaluation                            | Dossier                                                              | Script                                                               |
 | ------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Rattrapage second degré, 1re spé      | `data/fiches/eval-rattrapage-second-degre-1spe`                      | `scripts/create-evaluation-rattrapage-second-degre-1spe.ts` (ancien) |
-| Fonctions affines, 2de                | `data/fiches/eval-fonctions-affines-2nde`                            | `scripts/create-evaluation-fonctions-affines-2nde.ts` (ancien)       |
+| Fonctions affines, 2de (sans anglais) | `data/fiches/eval-fonctions-affines-2nde`                            | `scripts/create-evaluation-fonctions-affines-2nde.ts` (ancien)       |
 | Probabilités conditionnelles, 1re spé | `data/evaluations/probabilites-1spe` (fiches `6e18088f`, `8c78c1d5`) | `pnpm evaluation:creer`                                              |
