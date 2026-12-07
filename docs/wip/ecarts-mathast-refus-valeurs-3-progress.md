@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, à l'ouverture du lot._
+_Mis à jour le 2026-12-07, à l'ouverture de la PR._
 
-- **État** : V246 reproduit ; phase 0 posée à David. · **Prochaine action** : sa réponse, puis
-  test rouge et correctif dans `cli/core/value-refusal.ts`. · **En attente de David** : phase 0
-  ci-dessous. · **Pièges en cours** : aucun. · **Worktree / branche** :
+- **État** : phase 0 validée ; correctif, tests et revue Opus faits, PR ouverte. · **Prochaine
+  action** : CI verte → merge, barrer V246, clore le lot. · **En attente de David** : rien. ·
+  **Pièges en cours** : aucun. · **Worktree / branche** :
   `../ubumaths-wt-ecarts-mathast-refus-valeurs-3` / `fix/ecarts-mathast-refus-valeurs-3`.
 
 ---
@@ -36,3 +36,19 @@ Posée le 2026-12-07 :
    n'est défini que pour un nombre strictement positif. »), comme `i × ln(2i)`.
 2. Sans i, `ln(√(-4))` garde « Le résultat n'est pas un nombre réel. » (la racine n'existe pas
    dans les réels).
+
+**Validée par David le 2026-12-07** (« je te suis »).
+
+## Correctif
+
+1. `domainRefusalIn` (`cli/core/value-refusal.ts`) : dans un calcul avec i, un appel `ln`/`log`
+   refusé « pas un nombre réel » prend la phrase du logarithme.
+2. Tests dans `cli/web/__tests__/refus-hors-du-domaine.test.ts` (Atelier + `WebReplEngine`) :
+   `i*ln(sqrt(-4))` vérifié rouge avant le correctif ; `ln(sqrt(-4))` sans i et `i*ln(1/0)` gardent
+   leur phrase. Tests du CLI mathAST verts (2 309).
+
+## Revue Opus (2026-12-07)
+
+Aucun finding important. Limite connue, laissée (aucun cas réel d'élève) : `i*ln(abs(sqrt(-4)))`
+reçoit la phrase du logarithme alors que |2i| = 2 ; avant, la phrase « pas un nombre réel » y était
+aussi fausse. La vraie cause est le calcul décimal qui ne calcule pas `sqrt(-4)` en complexe.

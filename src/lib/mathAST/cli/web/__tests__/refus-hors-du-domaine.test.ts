@@ -188,3 +188,25 @@ describe('V224 : un calcul avec i garde le contrôle de ses logarithmes', () => 
 		expect(atelier(line).kind).not.toBe('refus');
 	});
 });
+
+describe('V246 : dans un calcul avec i, ln(√(-4)) est refusé pour son logarithme', () => {
+	const atelier = (line: string) =>
+		runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, line);
+	const messageOf = (line: string) => {
+		const outcome = atelier(line);
+		expect(outcome.kind).toBe('refus');
+		return 'message' in outcome ? outcome.message : '';
+	};
+
+	it('i*ln(sqrt(-4)) : √(-4) vaut 2i, c’est le logarithme qui bloque', () => {
+		expect(messageOf('i*ln(sqrt(-4))')).toBe(LOG);
+	});
+
+	it('ln(sqrt(-4)) sans i : la racine n’existe pas dans les réels', () => {
+		expect(messageOf('ln(sqrt(-4))')).toBe(NOT_REAL);
+	});
+
+	it('i*ln(1/0) : la division par zéro garde sa phrase', () => {
+		expect(messageOf('i*ln(1/0)')).toBe('Division par zéro.');
+	});
+});
