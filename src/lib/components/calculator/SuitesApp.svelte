@@ -51,6 +51,7 @@
 		runThreshold,
 		sequencesOf,
 		sumBoundsShown,
+		withFirstTerm,
 		type RankBounds,
 		type SequenceDraft,
 		type SequenceToolOutcome
@@ -352,6 +353,12 @@
 		}
 		if (draft === null) return false;
 		if (input.kind === 'formula') {
+			// « 2v(n) avec v(0) = 2 » : le premier terme est déjà là (V230)
+			const complete = withFirstTerm(draft, typed);
+			if (complete !== null) {
+				draft = complete;
+				return save(false);
+			}
 			draft = { ...draft, formula: typed };
 			if (draft.mode === 'recurrence') {
 				input = { kind: 'first-term' };

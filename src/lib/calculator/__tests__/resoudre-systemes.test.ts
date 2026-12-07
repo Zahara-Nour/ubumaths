@@ -157,10 +157,10 @@ describe('la ligne de l’application, deux équations (Q-K9b-2)', () => {
 		});
 	});
 
-	it('la première case vide et la deuxième remplie : la phrase', () => {
+	it('la première case vide et la deuxième remplie : la phrase nomme la case (V234)', () => {
 		expect(solveLineOf({ equation: '', second: 'x-y=1', from: '', to: '' })).toEqual({
 			ok: false,
-			message: 'Tape une équation ou une inéquation.'
+			message: 'Tape la première équation.'
 		});
 	});
 

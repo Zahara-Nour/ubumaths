@@ -173,6 +173,29 @@ describe('Résoudre : un système (K9b, Q-K9b-2)', () => {
 		expect(current().lines).toHaveLength(0);
 	});
 
+	it('V234 : la première vide, « + une équation » la laisse à écrire', async () => {
+		const { container } = await mount();
+		await userEvent.click(button(container, /^Ajouter une deuxième équation/));
+		await vi.waitFor(() => expect(container.textContent).toContain('Première équation'));
+		// La deuxième attend sur son bouton, vide
+		expect(button(container, /^Deuxième équation/)).toBeTruthy();
+	});
+
+	it('V234 : ↵ sur la deuxième, la première vide : la phrase, la saisie y revient', async () => {
+		const { container, current } = await mount();
+		await write(container, 'x=1');
+		await userEvent.click(button(container, /^Ajouter une deuxième équation/));
+		// La première vidée : revenir, l'effacer, repasser à la deuxième
+		await userEvent.click(button(container, /^Première équation/));
+		await write(container, '');
+		await userEvent.click(button(container, /^Deuxième équation/));
+		await submit(container, 'x-y=1');
+		await vi.waitFor(() => expect(container.textContent).toContain('Tape la première équation.'));
+		expect(current().lines).toHaveLength(0);
+		// La deuxième attend, gardée ; la saisie est sur la première
+		await vi.waitFor(() => expect(button(container, /^Deuxième équation : /)).toBeTruthy());
+	});
+
 	it('« − une équation » : retour à une seule équation, l’intervalle revient', async () => {
 		const { container } = await mount();
 		await write(container, 'x^2=4');
