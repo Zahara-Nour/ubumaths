@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3741 (L1g)._
+_Mis à jour le 2026-12-07, phase 0 de L1h écrite._
 
-- **État** : L1a à L1g mergées (lot 1 : reste L1h). Aucun worktree ouvert.
-- **Prochaine action** : L1h (paramètres de la loi au curseur) : relevé dans le code, puis phase 0 détaillée § 6h dans `lois-post-bac-phase0-lot1.md` (base : § 6c), questions à David, attendre sa validation avant de coder.
-- **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin. `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 518x --strictPort`, `VERIFS_PORT=518x`.
-- **Worktree / branche** : à créer pour L1h (`ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`).
+- **État** : L1a à L1g mergées. Phase 0 de L1h écrite (§ 6h de `lois-post-bac-phase0-lot1.md`), rien de codé.
+- **Prochaine action** : attendre les réponses à Q-H-1, Q-H-2, Q-H-3, puis tests rouges et code dans le worktree.
+- **En attente de David** : Q-H-1 (ce qui suit le curseur : le dessin seul ou les lignes aussi), Q-H-2 (loi retenue = loi du moment ?), Q-H-3 (approximations figées ?).
+- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin ; aucune ligne de l'historique ne suit un curseur aujourd'hui (mécanisme neuf). `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 518x --strictPort`, `VERIFS_PORT=518x`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h` (créés, vides).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
