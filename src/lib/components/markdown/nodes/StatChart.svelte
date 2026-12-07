@@ -24,6 +24,7 @@
 	import { namedColorScreen, namedColorTable } from '#lib/theme/named-colors.ts';
 	import {
 		PIE_MARKER_PX,
+		asSticks,
 		buildStatChartScene,
 		type BarScene,
 		type BoxPlotScene,
@@ -58,9 +59,18 @@
 		 * dessin, dans l'unité de la loi (bâtons : la valeur du bâton touché)
 		 */
 		pick?: (x: number) => void;
+		/** Diagramme en barres dessiné en bâtons fins (calculatrice, V241) */
+		sticks?: boolean;
 	}
 
-	let { node, scene: given, showErrors, class: className = '', pick }: Props = $props();
+	let {
+		node,
+		scene: given,
+		showErrors,
+		class: className = '',
+		pick,
+		sticks = false
+	}: Props = $props();
 
 	/** Marges autour d'un cadre, en px (celles des barres : `stat-chart-fit.ts`) */
 	const PAD_RIGHT = 12;
@@ -197,7 +207,8 @@
 			? fitBarScene(naturalBars, barsAvailable, node?.spec ? rebuildBars : undefined)
 			: null
 	);
-	let bars = $derived(barFit?.scene ?? null);
+	/** Bâtons fins (V241) : après le recalcul à la largeur, qui repart de la spec */
+	let bars = $derived(barFit && sticks ? asSticks(barFit.scene) : (barFit?.scene ?? null));
 
 	/** La scène de ce bloc pour un cadre de cette largeur (barres, boîtes) */
 	function rebuild(width: number): StatChartScene | null {

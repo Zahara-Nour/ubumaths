@@ -782,6 +782,23 @@ const TICK_TARGET_PX = 40;
 /** Largeur d'une barre, en part de sa catégorie */
 const BAR_WIDTH = 0.6;
 
+/** Largeur d'un bâton fin (`asSticks`), en part de sa catégorie */
+const STICK_WIDTH = 0.08;
+
+/**
+ * Le diagramme en bâtons de la calculatrice (V241) : chaque barre devient un
+ * bâton fin, centré au même endroit. Les barres des exercices ne changent pas.
+ */
+export function asSticks(scene: BarScene): BarScene {
+	return {
+		...scene,
+		bars: scene.bars.map((bar) => {
+			const center = (bar.left + bar.right) / 2;
+			return { ...bar, left: center - STICK_WIDTH / 2, right: center + STICK_WIDTH / 2 };
+		})
+	};
+}
+
 /** Au-delà, les noms de catégories sont inclinés */
 const FLAT_LABELS_MAX = 6;
 

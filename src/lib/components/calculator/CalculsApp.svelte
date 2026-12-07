@@ -34,7 +34,7 @@
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import NaturalField from '#lib/components/atelier/NaturalField.svelte';
 	import CalculatorKeyboard from './CalculatorKeyboard.svelte';
-	import { calculatorMarkup } from '#lib/calculator/markup.ts';
+	import { calculatorMarkup, withMinusSigns } from '#lib/calculator/markup.ts';
 	import {
 		runCalculsLine,
 		type CalculsEngine,
@@ -378,7 +378,9 @@
 								{@const { exact, relation, approx, text, note } = line.outcome}
 								<span class="block text-right text-lg font-semibold">
 									{#if text !== undefined}
-										<span class="font-mono text-base font-normal whitespace-pre-wrap">{text}</span>
+										<span class="font-mono text-base font-normal whitespace-pre-wrap"
+											>{withMinusSigns(text)}</span
+										>
 									{:else}
 										{#if exact !== undefined}{@render math(exact)}{/if}
 										{#if approx !== undefined}

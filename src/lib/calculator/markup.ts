@@ -24,3 +24,15 @@ export function calculatorMarkup(source: string): string | null {
 		return null;
 	}
 }
+
+/**
+ * Le trait d'union des réponses en texte du moteur (« f(0) = -3 », « X prend les
+ * valeurs -2 ; 3 ») devient le signe moins « − » à l'affichage (V237) : en tête
+ * d'un nombre ou d'un nom, entre deux espaces, ou après un chiffre ou une
+ * parenthèse. Entre deux lettres (« peut-être »), il reste un trait d'union.
+ */
+const MINUS_SIGN = /(^|[\s([=;:,≈<>⩽⩾{]|[\d)])-(?=[\s\d.,(A-Za-zπ∞√])/gm;
+
+export function withMinusSigns(text: string): string {
+	return text.replace(MINUS_SIGN, '$1−');
+}
