@@ -2,15 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3750 : lot clos, journal archivé._
 
-- **État** : V224, V225 corrigés, revue Opus lue et appliquée, PR ouverte.
-- **Prochaine action** : CI verte → `pnpm pr:merger` → barrer V224, V225 au registre, clore le
-  lot.
-- **En attente de David** : rien.
-- **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-refus-valeurs-2` ·
-  `fix/ecarts-mathast-refus-valeurs-2`.
+- **État** : lot fini. V224 et V225 corrigés par #3750 et barrés au registre.
+- **Reste, hors lot** : V246 (phrase du refus de `i·ln(sqrt(-4))`), relevé par la revue, au
+  registre.
 
 ---
 
