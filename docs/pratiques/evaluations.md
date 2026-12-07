@@ -123,6 +123,8 @@ Simulation par défaut ; `--publier` par David seulement, comme pour `creer`.
   retouché dans l'éditeur), ou si une traduction anglaise différente est déjà en base : elle n'est
   jamais écrasée. Une traduction identique est laissée : relancer ne fait rien.
 - Au moindre refus, tout ce qui a été écrit est remis comme avant.
+- **Ne pas retoucher l'évaluation dans l'éditeur pendant le script** : il écrit ce qu'il a lu au
+  départ, sans relire au moment d'écrire, et son retour arrière remettrait l'état lu.
 
 ## 5. Les évaluations déjà faites
 

@@ -225,8 +225,9 @@ async function main() {
 	const faites: Ecriture[] = [];
 	try {
 		for (const e of ecritures) {
-			await e.ecrire(e.apres);
+			// Comptée AVANT l'appel : une écriture appliquée puis perdue (réseau) est aussi remise
 			faites.push(e);
+			await e.ecrire(e.apres);
 			console.log(`  ✍️  ${e.libelle}`);
 		}
 		console.log('\n✅ Terminé.');
