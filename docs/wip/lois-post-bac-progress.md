@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, L1h codée, revue lue, avant la PR._
+_Mis à jour le 2026-12-07, L1h codée, revue lue, décisions de David prises, avant la PR._
 
 - **État** : L1h codée et commitée sur `feat/lois-post-bac-l1h` (non poussée) : tests serveur et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `lint:fast` propre, `test:verifs` lois-post-bac 10/10 (ordi-chrome), docs système à jour (garde verte).
-- **Prochaine action** : corriger les findings de la revue Sonnet (section L1h, « Revue ») : 1, 2, 3, 6 ; 4 et 5 à juger ; puis pousser, ouvrir la PR, `pnpm pr:merger <n>`.
-- **En attente de David** : le curseur de `m` cité par une ligne de loi ne s'affiche que par le menu de sa carte (« Curseur ») ; l'afficher d'office ?
+- **Prochaine action** : corriger les findings 1, 2, 3, 6 de la revue, ET les trois décisions de David du 2026-12-07 (section L1h, « Décisions après la revue ») ; tests, `test:verifs`, puis pousser, PR, `pnpm pr:merger <n>`.
+- **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
 
@@ -392,8 +392,14 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
      `sliding` (cadre qui saute) — vérifier qu'une valeur de loi peut dépendre d'un point.
   6. Mineur : `<p class="suivi" aria-live>` inséré avec son contenu, mal annoncé : le garder monté
      (vide quand rien à dire).
-- ⚠️ Ouvert, question à David : `m` cité par une ligne de loi n'est pas un paramètre (une ligne n'est
-  pas un objet) : son curseur ne s'affiche que par le menu de sa carte (« Curseur »).
+- **Décisions après la revue (David, 2026-12-07, « je valide » mes trois recos)** :
+  - **Curseur d'office** : une ligne de loi qui cite des valeurs, tapée, affiche le curseur de
+    chacune (`setSliderShown(name, true)`, comme cocher « Curseur » au menu ; retenu avec
+    l'atelier, masquable par le même menu ; dans la même étape que la ligne).
+  - **Finding 4** : vider `lineStates` et `lineCursors` des clés de la vue au démontage de `CalculView`.
+  - **Finding 5** : un point de figure en plein glissé compte comme un curseur en plein glissé
+    (`Atelier.sliding` vrai aussi pendant `dragPoint`, réactif) : cadre qui tient, loi lourde au
+    relâchement.
 
 ## Références
 
