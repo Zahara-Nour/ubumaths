@@ -78,6 +78,21 @@ describe('V153 — `.limite` lit `avec` et `dans`', () => {
 		);
 	});
 
+	it('une condition sur une autre lettre que la variable : refus (revue)', () => {
+		expect(last('.limite 1/x en 0 avec y > 0')).toBe(
+			'« avec y > 0 » doit porter sur x, la variable de la limite.'
+		);
+		expect(last('.limite 1/x en 0 avec a > 0')).toBe(
+			'« avec a > 0 » doit porter sur x, la variable de la limite.'
+		);
+	});
+
+	it('une fonction de la session citée seule : la condition porte sur x', () => {
+		expect(last('f(x) = 1/x', '.limite f en 0 avec x > 0')).toBe(
+			last('f(x) = 1/x', '.limite f en 0+')
+		);
+	});
+
 	it('un côté tapé que la condition contredit : refus', () => {
 		expect(last('.limite 1/x en 0- avec x > 0')).toBe(
 			'« avec x > 0 » ne laisse aucune valeur de x à gauche de 0.'
@@ -94,6 +109,22 @@ describe('V154 — `.réciproque` lit `avec` et `dans` comme `sur`', () => {
 
 	it('`dans [0;+∞[` : comme `sur [0;+∞[`', () => {
 		expect(last('.réciproque x^2 dans [0;+∞[')).toBe(last('.réciproque x^2 sur [0;+∞['));
+	});
+
+	it('une condition sur une autre lettre que la variable : refus (revue)', () => {
+		expect(last('.réciproque x^2 avec a < 0')).toBe(
+			'« avec a < 0 » doit porter sur x, la variable de la fonction.'
+		);
+	});
+
+	it('la variable t : `.réciproque 3t-1 avec t > 0` est lue', () => {
+		expect(last('.réciproque 3t-1 avec t > 0')).toBe(last('.réciproque 3t-1 sur ]0;+∞['));
+	});
+
+	it('une fonction de la session citée seule : la condition porte sur x', () => {
+		expect(last('f(x) = x^2', '.réciproque f avec x > 0')).toBe(
+			last('f(x) = x^2', '.réciproque f sur ]0;+∞[')
+		);
 	});
 
 	it('coefficient ≠ 1 : `.réciproque 3x^2 avec x > 0`', () => {

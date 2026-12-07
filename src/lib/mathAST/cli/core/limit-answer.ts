@@ -132,6 +132,9 @@ type Read<T> = ({ readonly ok: true } & T) | { readonly ok: false; readonly mess
 /** La lettre d'une expression sans lettre, et celle qu'on préfère (`.évaluer` fait de même). */
 const DEFAULT_LETTER = 'x';
 
+/** Un nom cité seul (`f`, `u_1`) : une fonction de la session, rangée en x. */
+const NAME_ALONE = /^[A-Za-z](?:_\d+)?$/;
+
 /** Le message d'une expression illisible, celui des autres commandes de l'Atelier. */
 export const LIMIT_UNREADABLE =
 	'Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes.';
@@ -212,10 +215,12 @@ function pointUnderHypothesis(expression: string, point: string): Read<{ readonl
 	const read = readHypotheses(split, new Set([letter]));
 	if (!read.ok) return read;
 	const written = `« ${split.keyword} ${split.written} »`;
-	// La condition porte sur la variable de la limite ; sur une autre lettre de
-	// l'expression (`k/x … avec k > 0`), elle ne dit rien du côté : refus
+	// La condition ne vaut que sur la variable (revue : `avec y > 0` devenait x > 0) ;
+	// une fonction de la session citée seule (`f`) est rangée en x (#905)
 	const named = [...read.hypotheses.keys()];
-	const own = named.length === 1 && !(named[0] !== letter && letters.includes(named[0]));
+	const own =
+		named.length === 1 &&
+		(named[0] === letter || (NAME_ALONE.test(expression.trim()) && named[0] === DEFAULT_LETTER));
 	const domain = own ? read.hypotheses.get(named[0]) : undefined;
 	if (domain === undefined) {
 		return {

@@ -75,6 +75,9 @@ const DANGLING_SUR = /(?<![A-Za-z\\])sur\s*$/;
 /** La lettre d'une fonction quand rien ne la dit. */
 const DEFAULT_LETTER = 'x';
 
+/** Un nom cité seul (`f`, `u_1`) : une fonction de la session, rangée en x. */
+const NAME_ALONE = /^[A-Za-z](?:_\d+)?$/;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -114,9 +117,13 @@ export function reciprocalLineParts(
 	const letter = variableAmong(letters);
 	const read = readHypotheses(split, new Set([letter]));
 	if (!read.ok) return read;
-	// La condition porte sur la variable ; sur une autre lettre de l'expression, refus
+	// La condition ne vaut que sur la variable (revue : `avec y > 0` devenait x > 0) ;
+	// une fonction de la session citée seule (`f`) est rangée en x (#905)
 	const named = [...read.hypotheses.keys()];
-	const own = named.length === 1 && !(named[0] !== letter && letters.includes(named[0]));
+	const own =
+		named.length === 1 &&
+		(named[0] === letter ||
+			(NAME_ALONE.test(split.expression.trim()) && named[0] === DEFAULT_LETTER));
 	const domain = own ? read.hypotheses.get(named[0]) : undefined;
 	if (domain === undefined) {
 		return {
