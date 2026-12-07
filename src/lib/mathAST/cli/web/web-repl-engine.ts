@@ -145,7 +145,13 @@ import { VALUE_AWAITED, withContextCalls } from '../core/context-calls';
 import { withContextArgument } from '../core/context-arguments';
 import { seriesWithLists } from '../core/context-lists';
 import { seriesWithValues, type ItemValue } from '../core/series-values';
-import { lawCommandOf, lawMomentOf, lawQueriesOf, typedLawRefusal } from '../core/law-lines';
+import {
+	declaredLawLine,
+	lawCommandOf,
+	lawDeclarationOf,
+	lawMomentOf,
+	lawQueriesOf
+} from '../core/law-lines';
 import { lawCommand, lawQuantities, lawQueries } from '../core/law-commands';
 import { outsideSetRefusal, setLookupOf } from '../core/context-sets';
 import { pendingPiecewiseRefusal } from '../core/context-pieces';
@@ -2216,8 +2222,12 @@ export class WebReplEngine {
 			};
 		}
 		if (line.startsWith('.')) return null;
-		const typed = typedLawRefusal(line);
-		if (typed !== null) return refusedResult(typed);
+		// `X ~ B(10 ; 0,5)` : l'écriture du cours, lue comme `.binomial X 10 0,5` (outil 117)
+		const declared = lawDeclarationOf(line, (name) => this.context.names.has(name) === true);
+		if (declared !== null) {
+			if ('refusal' in declared) return refusedResult(declared.refusal);
+			return this.executeLawLine(declaredLawLine(declared));
+		}
 		const pieces = lawQueriesOf(line);
 		if (pieces === null) return null;
 		// `E(X)` avec une fonction `E` de l'appelant : c'est la sienne (V187). Mêlée à

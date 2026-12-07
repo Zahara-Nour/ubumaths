@@ -303,7 +303,9 @@ export function toolFamilies(
 						title: 'Probabilités',
 						keys: [
 							insert('n!', '!', 'Factorielle'),
-							insert('k parmi n', '\\binom{#?}{#?}', 'k parmi n')
+							insert('k parmi n', '\\binom{#?}{#?}', 'k parmi n'),
+							// X ~ B(10 ; 0,5) : déclarer une loi (outil 117), avec les lois
+							...(commands.includes('binomiale') ? [insert('~', '\\sim', 'Suit la loi')] : [])
 						]
 					}
 				]

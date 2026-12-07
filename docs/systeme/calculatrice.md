@@ -83,8 +83,14 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0) ; une loi
     écrite comme sur une calculatrice de poche, `binomiale(10;0,5;3)` → « Écris d'abord
     binomiale X 10 0,5, puis P(X = 3). » (`lawCallRefusal` ; sans Probabilités, le refus des
-    lois). Les écritures `X ~ binomiale(10 ; 0,5)` et `binomiale(n ; p ; k)` sont les outils
-    117 et 118 d'[outils-manquants.md](../wip/outils-manquants.md).
+    lois). L'écriture `binomiale(n ; p ; k)` est l'outil 118
+    d'[outils-manquants.md](../wip/outils-manquants.md).
+  - Une loi déclarée par l'écriture du cours (outil 117, 2026-12-07) : `X ~ B(10 ; 0,5)`,
+    `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)`, `X ~ G(0,2)` deviennent la commande
+    (`binomiale X 10 0,5`, `géométrique X 0,2`) avant tout le reste (`lawDeclarationOf`,
+    `declaredLawLine` de `law-lines.ts`) ; une autre loi (`X ~ N(0 ; 1)`) : « Cette calculatrice a les lois
+    binomiale et géométrique : X ~ B(10 ; 0,5) ou X ~ G(0,2). » ; sans Probabilités, le refus des
+    lois. Le champ écrit « ~ » tapé en `\sim` (raccourci de `NaturalField`). `X = B(10 ; 0,5)` → « Écris X ~ B(10 ; 0,5) : « = » donne une valeur à X. »
   - Affichage : une réponse seule (`8`) a le style d'une exacte, l'approchée n'est grisée qu'à côté
     d'une exacte ; une virgule décimale tapée au clavier (`0,5`) s'affiche sans espace après elle
     (`calculatorMarkup`), dans le champ aussi : entre deux chiffres, elle devient `{,}` dès la
@@ -181,7 +187,8 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   - − x · 0 , ×10ⁿ Ans ↵), la touche de l'application en accent (`x` au lycée ; « ÷ reste » au
     collège, qui apporte le modèle `diviser ▢ par ▢`, x restant dans « Outils › Lettres ») ; bloc de 12 touches par préréglage (`appBlock`) ; « Outils » par familles (liste à hauteur fixe sur téléphone, au plus `min(21rem, 40dvh)` sur ordinateur, qui défile dedans sans recouvrir la saisie, V229)
     (`toolFamilies` : commandes acceptées, comparer, trigonométrie, puissances et racines,
-    probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a) —,
+    probabilités au lycée — n! et `k parmi n`, modèle à trous `\binom{▢}{▢}`, Q-K12-3 (a), puis
+    « ~ » (`\sim`) quand les lois sont là (`binomiale` acceptée, outil 117) —,
     lettres).
     Ni appui long, ni « 2nde ».
 - **Selon l'appareil** (`CalculsApp.svelte`, `matchMedia`) : au doigt (`pointer: coarse`), le

@@ -327,7 +327,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   par `exactWithDecimal` — `P(X ⩾ 2) = 1/2 = 0,5`, 0 hors du tableau ; ni « sachant que » ni
   valeur absolue ; refusée avec une probabilité « ? »), K12c, 2026-12-06 ;
   l'Atelier, `pnpm math` et la calculatrice passent par là) et `law-lines.ts`
-  (`typedLawRefusal` : `X suit B(…)` recopié de la console dit la commande à taper, 2026-10-26),
+  (`lawDeclarationOf`, `declaredLawLine` : `X ~ B(10 ; 0,5)` ou `X suit B(…)` lu comme sa commande,
+  N(μ ; σ²) avec la variance, outil 117, 2026-12-07),
   `src/lib/components/atelier/DataView.svelte` (la grille :
   aperçu des listes par `summarizeList` ; une case ordinaire se lit par `readListValue`, via
   `plainValue` de `src/lib/atelier/formula.ts`).

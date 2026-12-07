@@ -103,7 +103,9 @@ import {
 	lawHeadSentence,
 	lawMomentOf,
 	lawQueriesOf,
-	typedLawRefusal,
+	declaredLawLine,
+	FRENCH_LAW_COMMANDS,
+	lawDeclarationOf,
 	type LawCommandName
 } from '#lib/mathAST/cli/core/law-lines.ts';
 import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
@@ -3248,9 +3250,16 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		// calcul, qui y voyait une fonction inconnue (`droite`) ou un produit A·B
 		const construction = constructionAnswer(figureDeskOf(session), input, provenance);
 		if (construction !== null) return figureResult(construction);
-		// `X suit B(10 ; 0,5)` recopié de la console : la commande à taper
-		const typedLaw = typedLawRefusal(input);
-		if (typedLaw !== null) return { kind: 'refus', message: typedLaw };
+		// `X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)` : l'écriture du cours, lue comme
+		// `.binomiale X 10 0,5` (outil 117) ; `X = B(10 ; 0,5)` refusé, sauf si B est un
+		// objet de l'atelier (fonction, suite…, revue)
+		const declared = lawDeclarationOf(input, (name) =>
+			session.atelier.objects.some((o) => o.name === name)
+		);
+		if (declared !== null) {
+			if ('refusal' in declared) return { kind: 'refus', message: declared.refusal };
+			return runCommand(session, declaredLawLine(declared, FRENCH_LAW_COMMANDS));
+		}
 		// V59 : `ln x`, `sin x` se lisaient l·n·x, s·i·n·x, sans erreur — ligne
 		// de calcul comme définition. Une commande le vérifie sur son argument
 		// Sauf une liste de mots (`L = sin; cos; ln`), que la carte accepte aussi

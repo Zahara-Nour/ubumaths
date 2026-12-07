@@ -454,7 +454,12 @@
 		element.smartMode = false;
 		// L'espace tapée reste `\,`, comme dans les cartes : elle fait l'unité (ADR 0026)
 		element.mathModeSpace = '\\,';
-		element.inlineShortcuts = { ...cleanedShortcuts(element.inlineShortcuts), ...extraShortcuts };
+		// « ~ » tapé : `\sim` de `X ~ B(10 ; 0,5)` (outil 117), pas l'accent `\~`
+		element.inlineShortcuts = {
+			...cleanedShortcuts(element.inlineShortcuts),
+			'~': '\\sim',
+			...extraShortcuts
+		};
 		// Pas de menu ☰ (ni au clic droit) : mode texte ou LaTeX, couleur, style,
 		// matrice donnent des lignes que le moteur ne lit pas (David, 2026-10-15)
 		element.menuItems = [];

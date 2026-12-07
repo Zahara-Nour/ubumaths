@@ -93,18 +93,76 @@ const QUANTILE_PROBABILITY = /^P\s*(?:\\left)?\((?=[^()]*\?)[^()]*\)\s*=\s*[^=;]
  */
 const LAW_MOMENT = /^(E|V|σ|\\sigma)\s*(?:\\left)?\(\s*([A-Z])\s*(?:\\right)?\)$/;
 
-/** `X suit B(10 ; 0,5)` : la réponse de la console, recopiée comme une saisie */
-const TYPED_LAW = /^\s*([A-Z])\s+suit\s+([A-Z])\s*\(([^()]*)\)\s*$/;
+/**
+ * Une loi déclarée par l'écriture du cours (outil 117, David, 2026-12-07) :
+ * `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)` (la réponse
+ * de la console, recopiée). Groupes : la variable, le lien, la loi, les paramètres.
+ */
+const DECLARED_LAW =
+	/^([A-Za-z])\s*(~|∼|\bsuit\b|=)\s*([\p{L}²-]+)\s*\(((?:[^()]|\([^()]*\))*)\)$/u;
 
-/** La commande de chaque loi que la console écrit `X suit L(…)` */
-const TYPED_COMMANDS: Readonly<Record<string, string>> = {
-	B: '.binomiale',
-	G: '.geometrique',
-	E: '.exponentielle',
-	N: '.normale',
-	P: '.poisson',
-	T: '.student'
+/** Les noms d'une loi : la lettre du cours et le mot (sans accent ni majuscule) */
+const DECLARED_FAMILIES: Readonly<Record<string, LawCommandName>> = {
+	B: 'binomial',
+	binomiale: 'binomial',
+	G: 'geometric',
+	geometrique: 'geometric',
+	U: 'uniform',
+	uniforme: 'uniform',
+	E: 'exponential',
+	exponentielle: 'exponential',
+	N: 'gaussian',
+	normale: 'gaussian',
+	P: 'poisson',
+	poisson: 'poisson',
+	T: 'student',
+	student: 'student',
+	'χ²': 'chisquared',
+	khideux: 'chisquared',
+	'khi-deux': 'chisquared'
 };
+
+/** L'écriture du cours de chaque loi, pour les refus */
+const DECLARED_FORMS: Readonly<Partial<Record<LawCommandName, string>>> = {
+	binomial: 'B(n ; p), par exemple X ~ B(10 ; 0,5)',
+	geometric: 'G(p), par exemple X ~ G(0,2)',
+	uniform: 'U(a ; b) ou U([a ; b]), par exemple X ~ U(1 ; 6)',
+	exponential: 'E(λ), par exemple T ~ E(0,5)',
+	gaussian: 'N(μ ; σ²), par exemple Y ~ N(0 ; 1)',
+	poisson: 'P(λ), par exemple X ~ P(3)',
+	student: 'T(ν), par exemple T ~ T(10)',
+	chisquared: 'χ²(ν), par exemple K ~ χ²(4)'
+};
+
+/** Le nombre de paramètres de chaque loi déclarée (un intervalle compte pour un) */
+const DECLARED_ARITY: Readonly<Partial<Record<LawCommandName, number>>> = {
+	binomial: 2,
+	geometric: 1,
+	uniform: 2,
+	exponential: 1,
+	gaussian: 2,
+	poisson: 1,
+	student: 1,
+	chisquared: 1
+};
+
+/** Les commandes de la console, en français (`.binomiale X 10 0,5`) */
+export const FRENCH_LAW_COMMANDS: Readonly<Partial<Record<LawCommandName, string>>> = {
+	binomial: 'binomiale',
+	geometric: 'geometrique',
+	uniform: 'uniforme',
+	exponential: 'exponentielle',
+	gaussian: 'normale',
+	poisson: 'poisson',
+	student: 'student',
+	chisquared: 'khideux'
+};
+
+/** Une comparaison dans un paramètre : `X ~ P(X ⩽ 3)` n'est pas une loi */
+const COMPARISON = /[⩽⩾≤≥<>=]/;
+
+/** Un paramètre qui n'est qu'un nombre (ou un intervalle de nombres) : `X = B(10 ; 0,5)` */
+const NUMERIC_PARAMETERS = /^[\d\s,.;/[\]+−-]+$/;
 
 // =============================================================================
 // Fonctions
@@ -154,29 +212,108 @@ export function isLawLine(line: string): boolean {
 }
 
 /**
- * `X suit B(10 ; 0,5)` tapé : c'est la RÉPONSE de `.binomiale X 10 0,5`. La
- * console dit la commande à taper (écart du lot 9 de verifs-auto, 2026-10-26),
- * au lieu de « Il manque « ) » ». `null` si la saisie n'a pas cette forme.
+ * L'écriture du champ ramenée à celle du cours : `\left(`, `{,}`, `\sim`,
+ * `\text{binomiale}`, `\chi^2`, `\mathcal{B}`.
  */
-export function typedLawRefusal(input: string): string | null {
-	const match = TYPED_LAW.exec(input);
-	if (match === null) return null;
-	const [, variable, law, inside] = match;
-	// « 10 ; 0,5 », « 10;0,5 » ou « 10, 0.5 » : séparés par « ; », sinon par « , »
-	// suivie d'une espace (la virgule seule est décimale)
-	const parameters = (inside.includes(';') ? inside.split(';') : inside.split(/,\s+/))
+function courseWriting(input: string): string {
+	return input
+		.trim()
+		.replace(/\\left\s*\(/g, '(')
+		.replace(/\\right\s*\)/g, ')')
+		.replace(/\{,\}/g, ',')
+		.replace(/\\(?:text|mathrm|operatorname|mathcal)\{([^{}]*)\}/g, '$1')
+		.replace(/\\chi\s*\^\s*(?:2|\{2\})/g, 'χ²')
+		.replace(/χ\s*\^\s*(?:2|\{2\})/g, 'χ²')
+		.replace(/\\sim(?![a-z])|\\~/g, ' ~ ')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+/** Le mot d'une loi, sans accent ni majuscule (`Géométrique` → `geometrique`) */
+function familyOf(name: string): LawCommandName | undefined {
+	const letter = DECLARED_FAMILIES[name];
+	if (letter !== undefined && name.length <= 2) return letter;
+	const word = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+	return word.length > 2 ? DECLARED_FAMILIES[word] : undefined;
+}
+
+/** `10 ; 0,5`, `10, 0.5`, `[0 ; 10]` : les paramètres, un intervalle d'un seul tenant */
+function declaredParameters(inside: string): string[] {
+	const trimmed = inside.trim();
+	if (/^\[[^\]]*\]$/.test(trimmed)) return [trimmed.replace(/\s+/g, ' ')];
+	// « 10 ; 0,5 », « 10;0,5 » ou « 10, 0.5 » : « ; », sinon « , » suivie d'une
+	// espace (la virgule seule est décimale)
+	return (trimmed.includes(';') ? trimmed.split(';') : trimmed.split(/,\s+/))
 		.map((parameter) => parameter.trim())
 		.filter((parameter) => parameter !== '');
-	const written = `« ${variable} suit ${law}(${parameters.join(' ; ')}) » est ce que répond la console`;
-	const command = TYPED_COMMANDS[law];
-	if (command === undefined || parameters.length === 0) {
-		return `${written} : pour définir une loi, tape une commande, par exemple .binomiale X 10 0,3`;
+}
+
+/** Une loi déclarée par l'écriture du cours, lue */
+export type LawDeclaration = {
+	readonly variable: string;
+	readonly family: LawCommandName;
+	readonly parameters: readonly string[];
+};
+
+/**
+ * `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `Y ~ N(30 ; 21)`, `X suit G(0,2)` :
+ * la loi déclarée (outil 117), un refus en français, ou `null` si la ligne n'a pas
+ * cette forme. `X = B(10 ; 0,5)` est refusé : « = » donne une valeur (Q-S-4a) —
+ * sauf quand `isFunction` dit que la lettre est une fonction de l'élève.
+ */
+export function lawDeclarationOf(
+	input: string,
+	isFunction: (name: string) => boolean = () => false
+): LawDeclaration | { readonly refusal: string } | null {
+	const match = DECLARED_LAW.exec(courseWriting(input));
+	if (match === null) return null;
+	const [, variable, link, name, inside] = match;
+	const family = familyOf(name);
+	const parameters = declaredParameters(inside);
+	const written = `${variable.toUpperCase()} ~ ${name}(${parameters.join(' ; ')})`;
+	if (link === '=') {
+		// `A = P(X ⩽ 3)`, `m = E(X)`, `y = f(2)` : pas des lois
+		const numeric = parameters.length > 0 && parameters.every((p) => NUMERIC_PARAMETERS.test(p));
+		const random = variable === variable.toUpperCase();
+		// `C = T(2 ; 3)` : pas le nombre de paramètres de la loi, pas une loi (revue)
+		const arity = family !== undefined && hasArity(family, parameters);
+		if (family === undefined || !random || !numeric || !arity || isFunction(name)) return null;
+		return { refusal: `Écris ${written} : « = » donne une valeur à ${variable}.` };
 	}
-	// N(μ ; σ²) : la commande prend l'écart type, pas la variance
-	if (law === 'N' && parameters.length === 2) {
-		return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters[0]} σ, avec σ l’écart type (ici σ² = ${parameters[1]})`;
+	if (family === undefined) {
+		return {
+			refusal: `« ${name} » n’est pas une loi : écris B, G, U, E, N, P, T ou χ², par exemple ${variable.toUpperCase()} ~ B(10 ; 0,5)`
+		};
 	}
-	return `${written} : pour définir la loi, tape ${command} ${variable} ${parameters.join(' ')}`;
+	if (variable !== variable.toUpperCase()) {
+		return { refusal: `La variable aléatoire s’écrit en majuscule : ${written}` };
+	}
+	if (!hasArity(family, parameters) || parameters.some((p) => COMPARISON.test(p))) {
+		return { refusal: `Écris la loi ainsi : ${DECLARED_FORMS[family]}` };
+	}
+	return { variable, family, parameters };
+}
+
+/** Le nombre de paramètres de la loi ; `U([0 ; 10])`, la loi uniforme à densité, en a un */
+function hasArity(family: LawCommandName, parameters: readonly string[]): boolean {
+	if (family === 'uniform' && parameters.length === 1) return parameters[0].startsWith('[');
+	return parameters.length === DECLARED_ARITY[family];
+}
+
+/**
+ * La commande d'une loi déclarée : `.binomiale X 10 0,5`. `names` : le nom de la
+ * commande de chaque loi (le nom du moteur sinon, `.binomial`). N(μ ; σ²) donne la
+ * variance (Q117-2bis, David, 2026-12-07) : la commande la reçoit écrite `√σ²`.
+ */
+export function declaredLawLine(
+	declaration: LawDeclaration,
+	names: Readonly<Partial<Record<LawCommandName, string>>> = {}
+): string {
+	const { variable, family, parameters } = declaration;
+	// Un paramètre calculé (`1 - p`) s'écrit sans espace dans la commande
+	const written = parameters.map((p) => (p.startsWith('[') ? p : p.replace(/\s+/g, '')));
+	const read = family === 'gaussian' ? [written[0], `√${written[1]}`] : written;
+	return `.${names[family] ?? family} ${variable} ${read.join(' ')}`;
 }
 
 /**
