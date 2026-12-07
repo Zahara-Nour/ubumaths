@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3745._
 
-- **État** : V226 et V227 corrigés sur la branche (tests, doc, rendu vu à l'écran) · **Prochaine action** : PR, CI, merge ; puis clore le lot (registre barré, « fait » dans `ecarts-lots.md`, journal archivé) · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : `../ubumaths-wt-ecarts-atelier-grille`, `fix/ecarts-atelier-grille`
+- **État** : lot clos (V226 et V227 corrigés par #3745, barrés au registre) · **Prochaine action** : aucune · **En attente de David** : rien · **Pièges en cours** : aucun · **Worktree / branche** : retirés
 
 ## Causes (2026-12-06)
 
