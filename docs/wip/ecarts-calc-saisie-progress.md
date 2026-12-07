@@ -13,7 +13,7 @@ _Mis à jour le 2026-12-06, ouverture du lot._
 - **État** : les 8 écarts (V230, V231, V232, V233, V234, V235, V244, V245) sont rejoués et vrais ;
   phase 0 posée (Q-S-1 à Q-S-6), V244 et V245 déjà tranchés.
 - **Prochaine action** : réponses de David → tests rouges → corrections → une PR.
-- **En attente de David** : Q-S-1 à Q-S-6 ci-dessous.
+- **En attente de David** : Q-S-4 (V233) seule ; les autres sont validées.
 - **Pièges en cours** : aucun.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-calc-saisie` · `fix/ecarts-calc-saisie`.
 
@@ -37,7 +37,10 @@ Rejoués par `runCalculsLine` (test jetable, retiré) ou lus dans le code :
 V244 et V245 : tranchés au registre (° au lycée en mode DEG seulement ; « 0⁰ n'est pas défini. »
 dans le calcul tapé, 1 gardé en interne).
 
-Questions posées le 2026-12-06 (réponses : à venir) :
+Questions posées le 2026-12-06. **Réponses de David (2026-12-07)** : recommandations validées pour
+Q-S-1 (a), Q-S-2 (a), Q-S-3 (a), Q-S-5 (b), Q-S-6 (b). Q-S-4 : pas tranchée, David demande ce
+que fait `binomiale X 10 0,5` (réponse donnée : elle pose la loi B(10 ; 0,5) de X et affiche E, V,
+σ ; ensuite `P(X = 3)` donne 0,1171875) ; question reposée.
 
 - **Q-S-1 (V230)** : dans Suites, l'élève tape « v(n+1) = 2v(n) avec v(0) = 2 » dans la case de
   la relation. (a) lire le « avec » : le premier terme est pris, la suite est rangée sans le
