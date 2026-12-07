@@ -130,7 +130,7 @@ describe('une proportion, conditions non remplies (Q-L2-3 (a))', () => {
 		);
 		// SciPy : binom.sf(2, 20, 0.1) = 0,3231 ; norm.sf(0,745) = 0,228
 		expect(lines).toContain('p-valeur : P(Z ⩾ 0,75) ≈ 0,228');
-		expect(lines).toContain('p-valeur exacte, par la loi binomiale B(20 ; 0,1) : ≈ 0,323');
+		expect(lines).toContain('p-valeur exacte (loi binomiale B(20 ; 0,1)) ≈ 0,323');
 	});
 
 	it('conditions remplies : pas de p-valeur exacte, pas d’avertissement', () => {
@@ -204,6 +204,49 @@ describe('cas limites', () => {
 
 	it('p-valeur proche de 1', () => {
 		expect(answer('.test p > 0,5 ; 20 sur 100')).toContain('p-valeur : P(Z ⩾ −6) ≈ 1');
+	});
+});
+
+describe('cas limites relevés par la revue', () => {
+	it('σ minuscule : un refus, jamais une exception (statistique infinie)', () => {
+		const tiny = `0,${'0'.repeat(320)}1`;
+		expect(refusal(`.test μ ≠ 5 ; moyenne 4 ; n 30 ; σ = ${tiny}`)).toContain('hors de portée');
+	});
+
+	it('nombres hors de portée : refusés avant le calcul', () => {
+		expect(refusal('.test μ ≠ 1e300 ; moyenne 4 ; n 30 ; σ = 1')).toBeTruthy();
+		expect(refusal('.test μ ≠ 10000000000000 ; moyenne 4 ; n 30 ; σ = 1')).toContain(
+			'hors de portée'
+		);
+		expect(refusal('.test p > 0,5 ; 1 sur 9007199254740991')).toContain('hors de portée');
+	});
+
+	it('conditions non remplies et seuil : la décision selon l’exacte est écrite aussi', () => {
+		// z : p ≈ 0,029 (rejet) ; exacte : P(X ⩽ 2) = 0,0547 (pas de rejet)
+		const lines = answer('.test p < 0,5 ; 2 sur 10 au seuil 5 %').split('\n');
+		expect(lines.at(-2)).toBe('p ≈ 0,029 < 0,05 : au seuil de 5 %, on rejette H₀.');
+		expect(lines.at(-1)).toBe(
+			'Avec la p-valeur exacte, p ≈ 0,055 ⩾ 0,05 : on ne rejetterait pas H₀.'
+		);
+	});
+
+	it('p tout près de α : assez de chiffres pour que la comparaison soit vraie', () => {
+		// SciPy : z = 1,6449 → p = 0,0499952 ; z = 1,645 → p = 0,0499849
+		expect(answer('.test μ > 0 ; moyenne 1,6449 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
+			'p ≈ 0,049995 < 0,05 : au seuil de 5 %, on rejette H₀.'
+		);
+		expect(answer('.test μ > 0 ; moyenne 1,645 ; n 1 ; σ = 1 au seuil 5 %')).toContain(
+			'p ≈ 0,04998 < 0,05 : au seuil de 5 %, on rejette H₀.'
+		);
+	});
+
+	it('deux seuils, deux σ : refusés', () => {
+		expect(refusal('.test p ≠ 0,5 ; 3 sur 10 au seuil 5 % au seuil 1 %')).toBe(
+			'Écris un seul seuil, par exemple au seuil 5 %.'
+		);
+		expect(refusal('.test μ ≠ 12 ; moyenne 11 ; n 30 ; σ = 1 ; σ = 2')).toBe(
+			'σ est écrit deux fois.'
+		);
 	});
 });
 

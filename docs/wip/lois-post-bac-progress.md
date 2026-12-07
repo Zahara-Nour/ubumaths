@@ -426,6 +426,7 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - Q-L2-3 : p-valeur exacte écrite seulement quand une condition manque (avec l'avertissement en tête).
 - Student, deux moyennes, khi-deux : refus « pas encore dans l'Atelier » (L2c, L2e les remplaceront).
 - `.stats` : « Écart type σ ≈ … (division par n) » puis « Écart type d'échantillon s ≈ … (division par n − 1) » ; golden `statistics-commands.golden.json` recapturé (changement voulu).
+- Revue (Sonnet) : corrigés — `RangeError` non attrapée (σ minuscule → statistique infinie : refus, `try/catch` dans `testCommand`) ; nombres bornés (|x| ⩽ 10¹², 10⁹ tirages) ; décision z contredite par l'exacte → ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ » quand les conditions manquent ; « p ≈ 0,05 < 0,05 » → assez de chiffres pour que la comparaison écrite soit vraie (`comparedPValueText`) ; deux seuils ou deux σ refusés.
 
 ## Références
 

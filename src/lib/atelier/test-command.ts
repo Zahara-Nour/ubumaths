@@ -77,6 +77,8 @@ interface WrittenTest {
 	readonly result: TestResult;
 	/** Lignes après la p-valeur (p-valeur exacte, Q-L2-3) */
 	readonly extra: readonly string[];
+	/** La p-valeur exacte écrite (conditions non remplies, Q-L2-3) : la décision la cite aussi */
+	readonly exactPValue: number | null;
 }
 
 // =============================================================================
@@ -105,6 +107,15 @@ const TWO_MEANS_LATER =
 
 const CHI_SQUARED_LATER =
 	'Le test du khi-deux (adéquation, indépendance) n’est pas encore dans l’Atelier.';
+
+const ONE_LEVEL = 'Écris un seul seuil, par exemple au seuil 5 %.';
+
+const TOO_LARGE =
+	'Ces données sont hors de portée du calcul : des nombres plus raisonnables, s’il te plaît (au plus 10¹² en valeur, 10⁹ tirages).';
+
+/** Au-delà, une donnée n'est pas celle d'un élève et les flottants n'écrivent plus juste (revue) */
+const MAX_MAGNITUDE = 1e12;
+const MAX_TRIALS = 1e9;
 
 const LEVEL_RANGE = 'Le seuil est strictement entre 0 % et 100 %, par exemple au seuil 5 %.';
 
@@ -180,6 +191,11 @@ function readNumber(text: string): ReadNumber | null {
 	return Number.isFinite(value) ? { value, written: written(value) } : null;
 }
 
+/** Un nombre lu au-delà de `MAX_MAGNITUDE` : refusé avant tout calcul */
+function tooLarge(value: number): boolean {
+	return Math.abs(value) > MAX_MAGNITUDE;
+}
+
 /** Un nombre écrit à la française, vrai signe moins */
 function written(value: number): string {
 	return formatStatNumber(value, 'fr');
@@ -189,6 +205,9 @@ function written(value: number): string {
 function readLevel(argument: string): { rest: string; alpha: number | null } | Refusal {
 	const match = LEVEL.exec(argument);
 	if (match === null) return { rest: argument, alpha: null };
+	// Deux seuils dans la ligne (revue) : le second ne se lirait pas en silence
+	const after = argument.slice(match.index + match[0].length);
+	if (LEVEL.test(after)) return { ok: false, message: ONE_LEVEL };
 	const number = readNumber(match[2]);
 	if (number === null) return { ok: false, message: LEVEL_RANGE };
 	// `5 %` ou `0,05` ; `5` sans % se lit aussi en pourcentage
@@ -217,6 +236,7 @@ function readHypothesis(text: string): Hypothesis | Refusal {
 		if (left !== 'p' && left !== 'μ') return refusal;
 		const value = readNumber(right);
 		if (value === null) return refusal;
+		if (tooLarge(value.value)) return { ok: false, message: TOO_LARGE };
 		return { parameter: left, alternative, value };
 	}
 	return refusal;
@@ -236,6 +256,7 @@ function readCount(text: string): { successes: number; trials: number } | null {
 /** `58 sur 40`, `0 sur 0` : le refus, ou null si les nombres vont */
 function countProblem(count: { successes: number; trials: number }): string | null {
 	if (count.trials < 1) return 'Il faut au moins un tirage : par exemple 58 sur 100.';
+	if (count.trials > MAX_TRIALS) return TOO_LARGE;
 	if (count.successes > count.trials) {
 		return `${written(count.successes)} réussites sur ${written(count.trials)} : il ne peut pas y en avoir plus que de tirages.`;
 	}
@@ -270,6 +291,28 @@ function pValueText(p: number): string {
 	if (p >= 0.9995) return '≈ 1';
 	if (p < 0.01) return `≈ ${smallProbabilityText(p, 'fr')}`;
 	return `≈ ${written(roundNumber(p, 3))}`;
+}
+
+/** La valeur que montre `pValueText` (hors `< 10⁻³⁰⁰`) */
+function shownPValue(p: number): number {
+	if (p >= 0.9995) return 1;
+	if (p < 0.01) return Number(p.toPrecision(2));
+	return roundNumber(p, 3);
+}
+
+/**
+ * La p-valeur d'une phrase de décision : assez de chiffres pour que la
+ * comparaison écrite à α soit vraie (revue : « p ≈ 0,05 < 0,05 » se lisait faux).
+ */
+function comparedPValueText(p: number, alpha: number): string {
+	const below = p < alpha;
+	const holds = (shown: number) => (below ? shown < alpha : shown >= alpha);
+	if (p <= 0 || holds(shownPValue(p))) return pValueText(p);
+	for (let digits = 2; digits <= 15; digits++) {
+		const shown = Number(p.toPrecision(digits));
+		if (holds(shown)) return `≈ ${written(shown)}`;
+	}
+	return `≈ ${written(p)}`;
 }
 
 /** « 5,5 % des cas environ », « moins de 0,1 % des cas » */
@@ -338,8 +381,17 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 	const rejected = p < alpha;
 	lines.push(
 		`Région de rejet au seuil ${percent} : ${region}.`,
-		`p ${pValueText(p)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`
+		`p ${comparedPValueText(p, alpha)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`
 	);
+	// Conditions non remplies (Q-L2-3) : la décision selon la p-valeur exacte, à côté
+	// (revue : la seule décision z contredisait parfois l'exacte écrite au-dessus)
+	const exact = test.exactPValue;
+	if (exact !== null) {
+		const exactRejected = exact < alpha;
+		lines.push(
+			`Avec la p-valeur exacte, p ${comparedPValueText(exact, alpha)} ${exactRejected ? '<' : '⩾'} ${written(alpha)} : on ${exactRejected ? 'rejetterait' : 'ne rejetterait pas'} H₀.`
+		);
+	}
 	return lines.join('\n');
 }
 
@@ -375,11 +427,12 @@ function oneProportion(hypothesis: Hypothesis, data: readonly string[]): Written
 		quantities: `f ${quantity(result.frequency)}   erreur-type √(p₀(1 − p₀)/n) ${quantity(result.standardError ?? NaN)}`,
 		statistic: 'z = (f − p₀) / erreur-type',
 		result,
+		exactPValue: exact,
 		extra:
 			exact === null
 				? []
 				: [
-						`p-valeur exacte, par la loi binomiale B(${written(count.trials)} ; ${p0.written}) : ${pValueText(exact)}`
+						`p-valeur exacte (loi binomiale B(${written(count.trials)} ; ${p0.written})) ${pValueText(exact)}`
 					]
 	};
 }
@@ -411,6 +464,7 @@ function twoProportions(hypothesis: Hypothesis, data: readonly string[]): Writte
 		].join('   '),
 		statistic: 'z = (f₁ − f₂) / erreur-type',
 		result,
+		exactPValue: null,
 		extra: []
 	};
 }
@@ -425,12 +479,17 @@ function meanData(
 	let count: number | null = null;
 	let sigma: ReadNumber | null = null;
 	let student = false;
+	const seen = new Set<string>();
 	for (const part of data) {
-		const keyed = /^(moyenne|sigma|σ|n|s)\s*(?:=\s*)?(\S.*)$/i.exec(part);
+		const keyed = /^(moyenne|sigma|σ|n|s)(?:\s*=\s*|\s+)(\S.*)$/i.exec(part);
 		if (keyed !== null) {
 			const key = keyed[1].toLowerCase();
 			const number = readNumber(keyed[2]);
 			if (number === null) return { ok: false, message: MEAN_USAGE };
+			if (tooLarge(number.value)) return { ok: false, message: TOO_LARGE };
+			const name = key === 'sigma' ? 'σ' : key;
+			if (seen.has(name)) return { ok: false, message: `${name} est écrit deux fois.` };
+			seen.add(name);
 			if (key === 'moyenne') mean = number.value;
 			else if (key === 'n') count = number.value;
 			else if (key === 's') student = true;
@@ -462,6 +521,7 @@ function meanData(
 		if (object.values.length === 0) {
 			return { ok: false, message: `« ${object.name} » n’a pas encore de valeurs.` };
 		}
+		if (object.values.some(tooLarge)) return { ok: false, message: TOO_LARGE };
 		const summary = sampleSummary(object.values);
 		return { count: summary.count, mean: summary.mean, sigma, student };
 	}
@@ -507,6 +567,7 @@ function oneMean(
 		quantities: `x̄ ${quantity(read.mean)}   σ ${quantity(sigma.value)}   erreur-type σ/√n ${quantity(result.standardError ?? NaN)}`,
 		statistic: 'z = (x̄ − μ₀) / erreur-type',
 		result,
+		exactPValue: null,
 		extra: []
 	};
 }
@@ -526,8 +587,23 @@ export function testCommand(atelier: CalcHolder, argument: string): TestCommandR
 	}
 	const hypothesis = readHypothesis(parts[0]);
 	if ('ok' in hypothesis) return hypothesis;
-	const data = parts.slice(1);
 
+	// Un calcul impossible qui aurait échappé aux refus (statistique infinie, σ
+	// minuscule : revue) devient un refus, jamais une exception
+	try {
+		return runTest(atelier, hypothesis, parts.slice(1), level.alpha);
+	} catch (thrown) {
+		if (thrown instanceof RangeError) return { ok: false, message: TOO_LARGE };
+		throw thrown;
+	}
+}
+
+function runTest(
+	atelier: CalcHolder,
+	hypothesis: Hypothesis,
+	data: readonly string[],
+	alpha: number | null
+): TestCommandResult {
 	let test: WrittenTest | Refusal;
 	switch (hypothesis.parameter) {
 		case 'p':
@@ -543,5 +619,5 @@ export function testCommand(atelier: CalcHolder, argument: string): TestCommandR
 			return { ok: false, message: TWO_MEANS_LATER };
 	}
 	if ('ok' in test) return test;
-	return { ok: true, text: answerText(test, level.alpha) };
+	return { ok: true, text: answerText(test, alpha) };
 }
