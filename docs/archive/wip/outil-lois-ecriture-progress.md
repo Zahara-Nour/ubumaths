@@ -1,20 +1,20 @@
 ---
 title: Lot d'outils lois-ecriture (117, 118)
 date: 2026-12-07
-status: outil 117 livré (#3751), outil 118 à faire
+status: clos — outils 117 (#3751) et 118 (#3754) livrés, journal archivé le 2026-12-07
 ---
 
 # Lot `lois-ecriture` : écrire une loi comme dans le cours
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, outil 118 prêt, PR ouverte._
+_Mis à jour le 2026-12-07, après #3754._
 
-- **État** : outil 117 livré (#3751) ; outil 118 codé, testé, revu, vu à l'écran ; PR ouverte (CI à suivre).
-- **Prochaine action** : CI verte → `pnpm pr:merger <n>` ; puis sur `main` : 118 « livré (#n) » dans `outils-manquants.md` et `outils-lots.md`, lot `lois-ecriture` clos, journal archivé.
-- **En attente de David** : rien.
+- **État** : chantier clos ; outils 117 (#3751) et 118 (#3754) livrés, lot `lois-ecriture` « fait », journal archivé.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien (en prod au prochain `pnpm deploy:prod`, sur sa demande).
 - **Pièges en cours** : aucun.
-- **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture`, `feat/outil-lois-ecriture-118`.
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Ce qui est déjà tranché (journal archivé `ecarts-calc-saisie`, Q-S-4a à Q-S-4c, 2026-12-07)
 
@@ -133,6 +133,8 @@ tapé à la main lit tout ce qui suit `√` comme la variance ; « ~~ » ne donn
 `NaturalField` (≈ n'y est lu nulle part).
 
 ## Historique
+
+- 2026-12-07 : outil 118, phase 0 tranchée, #3754 mergée ; lot clos, journal archivé.
 
 - 2026-12-07 : lot réservé par `pnpm outils lancer` ; code relu ; phase 0 de 117 posée, tranchée
   (Q117-2 reposée après recherche) ; 117 codé, vu à l'écran ; #3751 mergée.

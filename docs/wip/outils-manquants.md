@@ -19,9 +19,7 @@ _Ménage du 2026-11-28 : n° 41 et 46 passés au § 4 ; #2914 vérifié dans la 
 
 _2026-12-02 : n° 80 passé au § 4 ; les outils notés 81 à 84 le 2026-12-01 deviennent 113 à 116 (81 à 84 désignaient déjà des outils livrés, cités dans `outils-lots.md` et `docs/systeme/`)._
 
-| #   | Outil / geste                                                                                                                                                                                                      | Points                     | Où c'est écrit                                                        | État    |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | --------------------------------------------------------------------- | ------- |
-| 118 | Calculatrice et Atelier (conduite) : une probabilité binomiale sans déclarer X, deux noms : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(10 ; 0,5 ; 3)` → P(X ⩽ 3) (sans tiret bas : `_` écrit un indice) | lois de probabilité, lycée | `docs/wip/ecarts-calc-saisie-progress.md` (Q-S-4b, David, 2026-12-07) | à faire |
+_Rien à faire (2026-12-07, après #3754)._
 
 ## 2. Transformations géométriques
 
@@ -71,6 +69,8 @@ Tranchés hors appli : 5-011, 040, 130, 065, 042, 043, 059, 075, 084 (David, `qu
 2-452, 454, 351 (Q6, `questions-2de` l. 222) ; CP-053, 063-066, 074 ; 6e (« non évaluable », `questions-6` l. 173).
 
 ## 4. Livré (pour mémoire)
+
+Probabilité sans déclarer X (ancien n° 118 : `binomiale(10 ; 0,5 ; 3)` → P(X = 3), `binomialecumul(…)` → P(X ⩽ 3), de même `géométrique(…)`, `géométriquecumul(…)` ; un nombre dans un calcul, calculatrice et Atelier) — #3754, 2026-12-07, lot `lois-ecriture`
 
 Loi déclarée par l'écriture du cours (ancien n° 117 : `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)`, et G, U, E, N, P, T, χ² dans l'Atelier ; `N(μ ; σ²)` avec la variance ; `X = B(10 ; 0,5)` refusé ; calculatrice : binomiale et géométrique, touche « ~ ») — #3751
 

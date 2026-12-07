@@ -1,7 +1,7 @@
 ---
 title: Outils manquants — lots pour des sessions en parallèle
 date: 2026-11-28
-status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; en cours : lois-ecriture
+status: lots écrits le 2026-11-28, tous les outils restants rangés le 2026-11-30, 111 et 112 le 2026-12-01, 113 à 116 le 2026-12-02 ; lois-ecriture fait le 2026-12-07
 ---
 
 # Outils manquants : lots pour des sessions en parallèle
@@ -99,4 +99,4 @@ par lot (worktree + Claude avec Remote Control, dans tmux) ; chaque session suit
 | `fraction-signe`              | 113                                 | mathAST (`requiredForm`, `exactReduced`)                                                             | fait (#3595, 2026-12-02)               | 2-249, 5-047 ; lot mathAST (règle 1) ; forme `reducedFraction` livrée ; bascule des deux modèles (migration de contenu) hors du lot                                                                                                                        |
 | `barres-empilees`             | 114                                 | ` ```barres ` (plusieurs couches par barre, légende)                                                 | fait (#3592, 2026-12-02)               | 1re statistiques, 5-110, 5-137 ; même bloc que `barres-echelles` (#3469)                                                                                                                                                                                   |
 | `courbe-axes`                 | 115, puis 116                       | ` ```courbe ` (second axe vertical, nombres des abscisses en bas du cadre)                           | fait (#3596, #3597, 2026-12-02)        | 1re statistiques 5-096, 5-143 ; 2de 2-367 ; si le second axe va aussi dans ` ```barres `, `merge origin/main` avant la PR (lot `barres-empilees`)                                                                                                          |
-| `lois-ecriture`               | 117, puis 118                       | conduite (`src/lib/mathAST/cli/core/law-lines.ts`, `law-commands.ts`), calculatrice (`calculs.ts`)   | outil-lois-ecriture (2026-12-07)       | Écritures tranchées par David le 2026-12-07 (journal `ecarts-calc-saisie`, Q-S-4a et Q-S-4b) ; phase 0 des cas limites seulement. Après le lot `calc-saisie` (même fichier `calculs.ts`) : `merge origin/main` avant la PR                                 |
+| `lois-ecriture`               | 117, puis 118                       | conduite (`src/lib/mathAST/cli/core/law-lines.ts`, `law-commands.ts`), calculatrice (`calculs.ts`)   | fait (#3751, #3754, 2026-12-07)        | Écritures tranchées par David le 2026-12-07 (journal `ecarts-calc-saisie`, Q-S-4a et Q-S-4b) ; phase 0 des cas limites seulement. Après le lot `calc-saisie` (même fichier `calculs.ts`) : `merge origin/main` avant la PR                                 |
