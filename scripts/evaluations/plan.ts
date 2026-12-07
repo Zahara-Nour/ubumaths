@@ -28,10 +28,24 @@ const CATEGORIES = [
 	'synthese'
 ] as const;
 
+// Titre libre, sans guillemet droit : il passe dans un filtre `in` de PostgREST (creer.ts)
+const titreSchema = z
+	.string()
+	.trim()
+	.min(1)
+	.max(200)
+	.refine((t) => !t.includes('"'), 'guillemet droit interdit, utiliser « »');
+
+// Lettre de sujet et clé d'exercice deviennent des noms de fichier et de dossier
+const nomDeFichier = (max: number) =>
+	z
+		.string()
+		.regex(new RegExp(`^[A-Za-z0-9_-]{1,${max}}$`), `lettres, chiffres, - ou _ (${max} au plus)`);
+
 const exerciseSchema = z
 	.object({
-		key: z.string().regex(/^[A-Za-z0-9_-]{1,40}$/, 'clé : lettres, chiffres, - ou _ (40 au plus)'),
-		title: z.string().trim().min(1).max(200),
+		key: nomDeFichier(40),
+		title: titreSchema,
 		category: z.enum(CATEGORIES),
 		generic_functions: z.array(z.string().min(1).max(10)).max(20).optional()
 	})
@@ -39,8 +53,8 @@ const exerciseSchema = z
 
 const subjectSchema = z
 	.object({
-		label: z.string().trim().min(1).max(20),
-		title: z.string().trim().min(1).max(200),
+		label: nomDeFichier(20),
+		title: titreSchema,
 		exercises: z.array(exerciseSchema).min(1).max(30)
 	})
 	.strict();
@@ -83,7 +97,15 @@ function lireNonVide(chemin: string): string {
 
 /** Lit et vérifie un dossier d'évaluation ; lève une erreur en français au premier défaut. */
 export function chargerEvaluation(dossier: string): Evaluation {
-	const brut: unknown = JSON.parse(lireNonVide(join(dossier, 'plan.json')));
+	const cheminPlan = join(dossier, 'plan.json');
+	let brut: unknown;
+	try {
+		brut = JSON.parse(lireNonVide(cheminPlan));
+	} catch (e) {
+		if (e instanceof SyntaxError)
+			throw new Error(`plan.json illisible (${cheminPlan}) : ${e.message}`);
+		throw e;
+	}
 	const lu = planSchema.safeParse(brut);
 	if (!lu.success) {
 		const i = lu.error.issues[0];
@@ -92,13 +114,19 @@ export function chargerEvaluation(dossier: string): Evaluation {
 	const plan = lu.data;
 
 	const exos = plan.subjects.flatMap((s) => s.exercises);
-	const doublon = <T>(liste: T[]) => liste.find((x, i) => liste.indexOf(x) !== i);
+	// Premier élément déjà vu, comparé à la casse près (macOS : A1.md et a1.md sont un même fichier)
+	const doublon = (liste: string[]) => {
+		const vus = liste.map((x) => x.toLowerCase());
+		return liste.find((_, i) => vus.indexOf(vus[i]) !== i);
+	};
 	const cleDoublon = doublon(exos.map((e) => e.key));
 	if (cleDoublon) throw new Error(`Clé d'exercice en double : ${cleDoublon}`);
 	const titreDoublon = doublon(exos.map((e) => e.title));
 	if (titreDoublon) throw new Error(`Titre d'exercice en double : ${titreDoublon}`);
 	const sujetDoublon = doublon(plan.subjects.map((s) => s.title));
 	if (sujetDoublon) throw new Error(`Titre de sujet en double : ${sujetDoublon}`);
+	const lettreDoublon = doublon(plan.subjects.map((s) => s.label));
+	if (lettreDoublon) throw new Error(`Lettre de sujet en double : ${lettreDoublon}`);
 
 	return {
 		plan,

@@ -100,6 +100,55 @@ describe('chargerEvaluation', () => {
 		);
 	});
 
+	it('refuse deux sujets de même lettre', () => {
+		const plan = planValide();
+		plan.subjects[1].label = 'A';
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow('Lettre de sujet en double : A');
+	});
+
+	it('refuse une lettre de sujet qui sortirait du dossier', () => {
+		const plan = planValide();
+		plan.subjects[1].label = '../x';
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(/subjects\.1\.label/);
+	});
+
+	it('refuse une clé qui sortirait du dossier', () => {
+		const plan = planValide();
+		plan.subjects[1].exercises[0].key = '../x';
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(/subjects\.1\.exercises\.0\.key/);
+	});
+
+	it('refuse deux clés identiques à la casse près (même fichier sur macOS)', () => {
+		const plan = planValide();
+		plan.subjects[1].exercises[0].key = 'a1';
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow("Clé d'exercice en double : a1");
+	});
+
+	it('refuse un titre contenant un guillemet droit', () => {
+		const plan = planValide();
+		plan.subjects[0].exercises[0].title = 'Le "jeu" (sujet A)';
+		expect(() => chargerEvaluation(creerDossier(plan))).toThrow(/exercises\.0\.title/);
+	});
+
+	it('refuse un niveau vide', () => {
+		expect(() => chargerEvaluation(creerDossier({ ...planValide(), grades: [] }))).toThrow(
+			/plan\.json refusé — grades/
+		);
+	});
+
+	it('lit les lettres de fonctions déclarées', () => {
+		const plan = planValide();
+		Object.assign(plan.subjects[0].exercises[0], { generic_functions: ['f', 'g'] });
+		const evaluation = chargerEvaluation(creerDossier(plan));
+		expect(evaluation.subjects[0].exercises[0].generic_functions).toEqual(['f', 'g']);
+	});
+
+	it('nomme plan.json quand il est illisible', () => {
+		const dossier = creerDossier(planValide());
+		writeFileSync(join(dossier, 'plan.json'), '{ "grades": [');
+		expect(() => chargerEvaluation(dossier)).toThrow(/plan\.json illisible/);
+	});
+
 	it('refuse deux exercices de même clé', () => {
 		const plan = planValide();
 		plan.subjects[1].exercises[0].key = 'A1';

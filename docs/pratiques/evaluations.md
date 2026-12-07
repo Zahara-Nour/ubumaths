@@ -58,7 +58,12 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
 - **Titres uniques** : un titre d'exercice ne doit exister ni dans le plan ni dans le thème en base ;
   suffixer par le sujet, « (sujet A) ».
 - `generic_functions` (facultatif, par exercice) : lettres lues comme des fonctions (`f`, `g`).
-  Inutile pour `P(A)` en probabilités, qui s'affiche bien sans.
+  Inutile pour `P(A)` en probabilités, qui s'affiche bien sans. ⚠️ `evaluation:verifier` les passe
+  au contrôle des formules à l'écran, **pas au PDF d'aperçu** (`rendu-fiche.ts` ne les lit qu'en
+  disposition `plan.json`) : avec des lettres déclarées, un `f(x)` peut sortir en produit dans
+  l'aperçu alors qu'il sera juste dans l'application.
+- **Titres sans guillemet droit** (`"`), et lettres de sujet et clés en lettres, chiffres, `-` ou
+  `_` : elles deviennent des noms de fichier. Deux clés ne peuvent différer que par la casse.
 - **Pas de barème** : `show_points` est éteint ; David le fixe lui-même. Pas de version anglaise.
 
 ## 2. Vérifier : `pnpm evaluation:verifier <dossier>`

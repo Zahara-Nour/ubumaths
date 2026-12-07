@@ -27,6 +27,10 @@ import { chargerEvaluation } from './plan';
 const args = process.argv.slice(2);
 const iSortie = args.indexOf('--sortie');
 const sortieDemandee = iSortie >= 0 ? args[iSortie + 1] : undefined;
+if (iSortie >= 0 && (!sortieDemandee || sortieDemandee.startsWith('--'))) {
+	console.error('⛔ --sortie attend un dossier : --sortie <dossier>');
+	process.exit(1);
+}
 const DOSSIER = args.find((a, i) => !a.startsWith('--') && (iSortie < 0 || i !== iSortie + 1));
 
 function main() {
