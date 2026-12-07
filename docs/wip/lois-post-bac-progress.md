@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, phase 0 de L1h validée._
+_Mis à jour le 2026-12-07, L1h codée, avant la PR._
 
-- **État** : L1a à L1g mergées. Phase 0 de L1h écrite (§ 6h de `lois-post-bac-phase0-lot1.md`), rien de codé.
-- **Prochaine action** : tests rouges puis code de L1h dans le worktree (Q-H-1, Q-H-2, Q-H-3 : (a), tranchées le 2026-12-07).
-- **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin ; aucune ligne de l'historique ne suit un curseur aujourd'hui (mécanisme neuf). `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 518x --strictPort`, `VERIFS_PORT=518x`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h` (créés, vides).
+- **État** : L1h codée et commitée sur `feat/lois-post-bac-l1h` (non poussée) : tests serveur et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `lint:fast` propre, `test:verifs` lois-post-bac 10/10 (ordi-chrome), docs système à jour (garde verte).
+- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main...HEAD -- src e2e` (celle de la session d'avant n'a pas été lue), corriger, pousser, ouvrir la PR, `pnpm pr:merger <n>`.
+- **En attente de David** : le curseur de `m` cité par une ligne de loi ne s'affiche que par le menu de sa carte (« Curseur ») ; l'afficher d'office ?
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -360,6 +360,24 @@ Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phas
 normale 1 000 × 1 000 = 126 ms, dont 69 % dans `normalQuantile` ; si le lot 3 anime cette simulation
 en continu, accélérer d'abord le quantile (l'inversion reste). Lentes aussi aux bornes :
 `binomialDistribution` n = 1000 avec p à 15 chiffres (BigInt), `bivariateFit` exact sur 10 000 points.
+
+## PR L1h — paramètres de la loi au curseur (2026-12-07)
+
+Worktree `ubumaths-wt-lois-post-bac-l1h`, branche `feat/lois-post-bac-l1h`. Phase 0 § 6h, validée
+(« je suis tes recos » : Q-H-1 (a) le dessin seul suit ; Q-H-2 (a) la loi retenue est celle du
+moment ; Q-H-3 (a) une approximation ne suit pas).
+
+- Relevé qui a changé la phase 0 : aucune ligne de l'historique ne suivait un curseur ; une loi n'a
+  pas de carte (le refus s'écrit sous la ligne, à la place du dessin).
+- Conception : `followLaw` (conduite) refait la ligne par `runInput`, `rememberLaw` retenu au lieu
+  d'écrire ; `LawFollower` (un calcul par `revision`, cadre élargi pendant `Atelier.sliding`, loi
+  lourde > 50 ms au relâchement) ; le cadre passe par `LawData.frame` et `LawScene.block`
+  (`lawChartFor`) ; poignées et curseur de F gardés par `LawScene.lineKey` ; la loi retenue refaite
+  avant chaque saisie par le pupitre (`#lawLines`).
+- Vu à l'écran : le signe moins de « Avec m = −5 » (trait d'union au départ, corrigé) ; cadre
+  élargi pendant le glissé, resserré au relâchement ; refus en rouge à la place du dessin.
+- ⚠️ Ouvert, question à David : `m` cité par une ligne de loi n'est pas un paramètre (une ligne n'est
+  pas un objet) : son curseur ne s'affiche que par le menu de sa carte (« Curseur »).
 
 ## Références
 
