@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-08, après #3758 (lot clos, journal archivé)._
 
-- **État** : les 11 écarts sont corrigés et commités sur la branche (3 agents `mathast-expert`), doc système à jour. Revue Opus 1 → corrigée (x|x| en 0, tolérance flottante, lettre de la condition) ; revue Opus 2 de `derivativeAt` → en cours de correction (dérivée d'ordre ≥ 2 de |x| en 0, ⌊u⌋ multiplié qui reste dérivable, tangente qui contredit g'(0), comparaison exacte).
-- **Prochaine action** : commiter la correction de la revue 2, la relire (`git show`), suites `test:server` des zones touchées, PR, `pnpm pr:merger`.
-- **En attente de David** : rien (point mineur proposé : `.dériver abs(x) avec x ≥ 0` → 1 sans phrase sur la dérivée à droite en 0).
-- **Pièges en cours** : sondes par `pnpm math` ; latents par `pnpm exec tsx <script>` depuis le worktree.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-commandes` · `fix/ecarts-mathast-commandes`.
+- **État** : lot fini. Les 11 écarts corrigés par #3758 et barrés au registre ; V157 clos sans code (c842f46bc7).
+- **Prochaine action** : aucune.
+- **En attente de David** : point mineur proposé, sans réponse : `.dériver abs(x) avec x ≥ 0` → 1 sans phrase sur la dérivée à droite en 0 (laissé ainsi).
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Sonde du 2026-12-07 (avant tout code)
 
