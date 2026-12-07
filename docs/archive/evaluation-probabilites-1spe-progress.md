@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3743._
+_Chantier clos le 2026-12-07._
 
-- **État** : #3743 mergée (script générique `pnpm evaluation:creer` / `evaluation:verifier`, dossier `data/evaluations/probabilites-1spe/`) ; worktree retiré · **Prochaine action** : aucune côté Claude · **En attente de David** : `! pnpm evaluation:creer data/evaluations/probabilites-1spe --publier` depuis le dépôt principal (écriture en prod = David), puis clore le chantier (journal archivé) · **Pièges en cours** : `data/` ignoré par git (`git add -f`) ; dans un worktree, `PYTHON_FICHES` vers le venv du dépôt principal · **Worktree / branche** : aucun (retirés)
+- **État** : #3743 mergée ; évaluation écrite en prod par David — fiches brouillons `6e18088f` (sujet A) et `8c78c1d5` (sujet B), type `assessment`, 55 min, calculatrice interdite, sans barème · **Suite** : aucune ; démarche des évaluations dans `docs/pratiques/evaluations.md`
 
 ## Décisions de David (2026-12-07)
 
