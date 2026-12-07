@@ -23,7 +23,7 @@ import type { CalculationContext } from './calculation-context';
 import type { ErrorCode } from '../types';
 import { getVariables, substitute } from '../../eval/substitute';
 import { differentiate } from '../../differentiation';
-import { localFormulaAt, NotDifferentiableAt } from '../../differentiation/local-formula';
+import { derivativeAt, NotDifferentiableAt } from '../../differentiation/local-formula';
 import { finalDerivative } from '../../pedagogical-differentiation/final-form';
 import { simplify } from '../../simplify/simplify';
 import { mapNode } from '../../transforms';
@@ -273,11 +273,11 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 				// En un point (`g'(3)`) : la formule de g près de ce point, |u| = u ou
 				// −u, ⌊u⌋ constant (V204) ; au point anguleux, la vraie raison
 				const [at] = node.args;
-				const local =
+				const derive = (formula: MathNode) => derivativeOf(formula, order);
+				body =
 					at !== undefined && getVariables(at).size === 0
-						? localFormulaAt(body, parameter, at)
-						: body;
-				body = derivativeOf(local, order);
+						? derivativeAt(body, parameter, at, derive, order)
+						: derive(body);
 			} catch (error) {
 				if (error instanceof NotDifferentiableAt && error.studentMessage !== undefined) {
 					notDifferentiableAt.push(error.studentMessage);

@@ -9,7 +9,11 @@ import { toCustom } from '../../custom-generator';
 import { parseStudentDomain } from '../../domain/validation/parse-student-domain';
 import type { Domain } from '../../domain/types';
 import type { MathNode } from '../../types';
-import { formulaUnderSigns, localFormulaAt, NotDifferentiableAt } from '../local-formula';
+import { derivativeAt, formulaUnderSigns, NotDifferentiableAt } from '../local-formula';
+import { differentiate } from '../differentiate';
+import { DifferentiationError } from '../types';
+import { computeNumericValue } from '../../eval/numeric-value';
+import { substitute } from '../../eval/substitute';
 
 // =============================================================================
 // Functions
@@ -31,29 +35,49 @@ function assumed(text: string): ReadonlyMap<string, Domain> {
 // Tests
 // =============================================================================
 
-describe('localFormulaAt — la formule près d’un point', () => {
-	it.each([
-		['3abs(x-2)', '3', '3(x-2)'],
-		['3abs(x-2)', '-1', '3*(-(x-2))'],
-		['2floor(x)', '0.5', '2*0'],
-		['x^2', '1', 'x^2']
-	])('%s en %s → %s', (expression, at, expected) => {
-		expect(toCustom(localFormulaAt(read(expression), 'x', read(at)))).toBe(
-			expected.includes('*(') ? expected : toCustom(read(expected))
+describe('derivativeAt — le nombre dérivé en un point', () => {
+	/** g'(at), écrit et calculé. */
+	function at(expression: string, point: string): number | null {
+		const derivative = derivativeAt(read(expression), 'x', read(point), (formula) =>
+			differentiate(formula, { variable: 'x', simplify: true })
 		);
+		return computeNumericValue(substitute(derivative, { x: read(point) }, { maxIterations: 1 }));
+	}
+
+	it.each([
+		['3abs(x-2)', '3', 3],
+		['3abs(x-2)', '-1', -3],
+		['2floor(x)', '0.5', 0],
+		['3x*abs(x)', '0', 0],
+		['3abs(x)^3', '0', 0],
+		['3abs(x^3)', '0', 0],
+		['2floor(x^2)', '0', 0],
+		['2floor(x)', '0.9999999999', 0],
+		['2abs(x-0.0000000001)', '0', -2]
+	])('%s en %s → %d', (expression, point, expected) => {
+		expect(at(expression, point)).toBe(expected);
 	});
 
-	it('au point anguleux : NotDifferentiableAt, la raison en français', () => {
-		expect(() => localFormulaAt(read('3abs(x-2)'), 'x', read('2'))).toThrow(NotDifferentiableAt);
-		let refusal: unknown;
+	/** Le refus pour l'élève, ou `null` pour le refus neutre. */
+	function refusal(expression: string, point: string): string | null | undefined {
 		try {
-			localFormulaAt(read('2floor(x)'), 'x', read('1'));
+			at(expression, point);
 		} catch (error) {
-			refusal = error;
+			if (error instanceof NotDifferentiableAt) return error.studentMessage;
+			if (error instanceof DifferentiationError) return null;
 		}
-		expect(refusal).toBeInstanceOf(NotDifferentiableAt);
-		expect((refusal as NotDifferentiableAt).studentMessage).toBe(
+		return undefined;
+	}
+
+	it('au vrai point anguleux, au saut : la raison en français', () => {
+		expect(refusal('3abs(2x-1)', '1/2')).toBe(
+			"la valeur absolue n'est pas dérivable en 1/2 : |u| y vaut u d'un côté, −u de l'autre."
+		);
+		expect(refusal('2floor(x)', '1')).toBe(
 			"la partie entière n'est pas dérivable en 1 : elle y saute."
+		);
+		expect(refusal('2ceil(x)', '1')).toBe(
+			"la partie entière supérieure n'est pas dérivable en 1 : elle y saute."
 		);
 	});
 });

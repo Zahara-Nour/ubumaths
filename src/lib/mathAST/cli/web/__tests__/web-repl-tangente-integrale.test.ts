@@ -198,6 +198,12 @@ describe('.tangent — |u| et ⌊u⌋ hors du point anguleux : exacte (V208)', (
 		expect(run('.tangent 3abs(x-2) en 1').answer).toBe('y = -3 x + 6');
 	});
 
+	it('x|x| en 0 : les deux côtés ont la pente 0, y = 0 exacte (revue V204)', () => {
+		const result = run('.tangente x abs(x) en 0');
+		expect(result.approached).toBeUndefined();
+		expect(result.answer).toBe('y = 0');
+	});
+
 	it('partie entière en 0,5 : y = 0, exacte', () => {
 		const result = run('.tangent floor(x) en 0.5');
 		expect(result.approached).toBeUndefined();
@@ -372,14 +378,14 @@ describe('.tangent — la dérivée exacte finie répond, même près d’un bor
 		);
 	});
 
-	it.each([
-		['x abs(x)', '0', 'y \\approx 0'],
-		['max(x, 0)', '1', 'y \\approx x']
-	])('%s en %s : toujours approchée (%s)', (f, typed, answer) => {
-		const result = run(`.tangente ${f} en ${typed}`);
-		expect(result.approached).toBe(true);
-		expect(result.answer).toBe(answer);
-	});
+	it.each([['max(x, 0)', '1', 'y \\approx x']])(
+		'%s en %s : toujours approchée (%s)',
+		(f, typed, answer) => {
+			const result = run(`.tangente ${f} en ${typed}`);
+			expect(result.approached).toBe(true);
+			expect(result.answer).toBe(answer);
+		}
+	);
 
 	it('max(sin(1000x), 0) en 1 : approchée, pente 1000cos(1000) (sin(1000) > 0)', () => {
 		const result = run('.tangente max(sin(1000x), 0) en 1');

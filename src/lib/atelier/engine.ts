@@ -34,7 +34,7 @@ import { toCustom } from '#lib/mathAST/custom-generator.ts';
 import { number } from '#lib/mathAST/factory.ts';
 import { toLatex } from '#lib/mathAST/latex-generator.ts';
 import { differentiate } from '#lib/mathAST/differentiation/index.ts';
-import { localFormulaAt, NotDifferentiableAt } from '#lib/mathAST/differentiation/local-formula.ts';
+import { derivativeAt, NotDifferentiableAt } from '#lib/mathAST/differentiation/local-formula.ts';
 import {
 	finalDerivative,
 	finalDerivativeOf
@@ -669,16 +669,21 @@ function expandedCopy(
 			// anguleux, `NotDifferentiableAt` dit pourquoi
 			const at = args.length === 1 && getVariables(args[0]).size === 0 ? args[0] : null;
 			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
-			let derived =
+			const orders = current.derivativeOrder ?? 1;
+			const derive = (formula: MathNode): MathNode => {
+				let derived = formula;
+				for (let order = 0; order < orders; order++) {
+					// La forme finale de f′, celle des corrections et de `.dériver`
+					// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
+					// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
+					derived = finalDerivative(differentiate(derived), target.expression);
+				}
+				return derived;
+			};
+			const derived =
 				at === null
-					? target.expression
-					: localFormulaAt(target.expression, target.parameters[0] ?? 'x', at);
-			for (let order = 0; order < (current.derivativeOrder ?? 1); order++) {
-				// La forme finale de f′, celle des corrections et de `.dériver`
-				// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
-				// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
-				derived = finalDerivative(differentiate(derived), target.expression);
-			}
+					? derive(target.expression)
+					: derivativeAt(target.expression, target.parameters[0] ?? 'x', at, derive, orders);
 			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			if (args.length === 0) return expandDerivatives(derived, functions, reciprocals);
 			// ⚠️ Une seule passe : `f'(2x)` remplace x par 2x, puis plus rien —

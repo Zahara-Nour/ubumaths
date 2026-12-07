@@ -100,3 +100,27 @@ describe('V208 — la tangente à une valeur absolue est exacte hors du point an
 		expect(last(line)).toBe(expected);
 	});
 });
+
+describe('V204, revue — en un point où u s’annule, les deux côtés décident', () => {
+	it.each([
+		['g(x) = 3x*abs(x)', "g'(0)", '0'],
+		['g(x) = 3abs(x)^3', "g'(0)", '0'],
+		['g(x) = 3abs(x^2)', "g'(0)", '0'],
+		['g(x) = 3abs(x^3)', "g'(0)", '0'],
+		['g(x) = 2floor(x^2)', "g'(0)", '0'],
+		// Le point se lit exactement : pas de tolérance flottante
+		['g(x) = 2floor(x)', "g'(0.9999999999)", '0'],
+		['g(x) = 2floor(3x)', "g'(0.3333333333)", '0'],
+		['g(x) = 2abs(x-0.0000000001)', "g'(0)", '-2']
+	])('%s puis %s → %s', (definition, line, expected) => {
+		expect(last(definition, line)).toBe(expected);
+	});
+
+	it.each([
+		['g(x) = 3abs(x)', "g'(0)", 'La valeur absolue n’est pas dérivable en 0'],
+		['g(x) = 3abs(2x-1)', "g'(1/2)", 'La valeur absolue n’est pas dérivable en 1/2'],
+		['g(x) = 2ceil(x)', "g'(1)", 'La partie entière supérieure n’est pas dérivable en 1']
+	])('%s puis %s : refus « %s »', (definition, line, start) => {
+		expect(last(definition, line).replace(/'/g, '’')).toMatch(new RegExp(`^${start} :`));
+	});
+});
