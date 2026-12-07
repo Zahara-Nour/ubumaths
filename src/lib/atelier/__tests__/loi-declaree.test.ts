@@ -115,6 +115,20 @@ describe('ce qui n’est pas une loi déclarée', () => {
 		expect(answer('A = P(X ⩽ 3)', on)).not.toContain('« = » donne une valeur');
 	});
 
+	it('V = U(3) avec une suite U : pas une loi (revue)', () => {
+		const on = session();
+		answer('U(n) = 2n + 1', on);
+		expect(answer('V = U(3)', on)).not.toContain('donne une valeur');
+	});
+
+	it('C = T(2 ; 3) : pas le nombre de paramètres de T, pas une loi (revue)', () => {
+		expect(answer('C = T(2 ; 3)')).not.toContain('donne une valeur');
+	});
+
+	it('X ~ P(X ⩽ 3) : une comparaison n’est pas un paramètre (revue)', () => {
+		expect(answer('X ~ P(X ⩽ 3)')).toBe('REFUS Écris la loi ainsi : P(λ), par exemple X ~ P(3)');
+	});
+
 	it('y = f(2) reste un calcul', () => {
 		expect(answer('y = f(2)')).not.toContain('loi');
 	});

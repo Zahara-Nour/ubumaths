@@ -224,6 +224,9 @@ const LAW_WORDS: Readonly<Record<string, string>> = {
  */
 const LAW_CALL = /^\s*\.?(binomiale|géométrique|geometrique)\s*\(([^()]*)\)\s*$/;
 
+/** `X ~ B(…)` : le « ~ » d'une loi déclarée, écrit sans `\sim` (texte collé) */
+const DECLARED_TILDE = /^(\s*[A-Z]\s*)~/;
+
 /** Les commandes de loi de la calculatrice : `géométrique` avec son accent (décision 22) */
 const CALCULATOR_LAW_COMMANDS = { ...FRENCH_LAW_COMMANDS, geometric: 'géométrique' };
 
@@ -516,7 +519,9 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 				? `\\frac{${head}${groups.replace(/\D/g, '')}${numerator}}`
 				: whole
 	);
-	const converted = calcTextOf(grouped, engine.allWords);
+	// `X ~ B(10 ; 0,5)` collé : le champ lit « ~ » comme une espace, `\sim` est la loi
+	const tilde = grouped.replace(DECLARED_TILDE, '$1\\sim ');
+	const converted = calcTextOf(tilde, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
 	let text = converted.text;
 	if (ZERO_POWER_ZERO.test(text)) return refusal('0⁰ n’est pas défini.');

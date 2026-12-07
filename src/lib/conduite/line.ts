@@ -3251,9 +3251,10 @@ function computeInput(session: LineSession, text: string, provenance: Provenance
 		const construction = constructionAnswer(figureDeskOf(session), input, provenance);
 		if (construction !== null) return figureResult(construction);
 		// `X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)` : l'écriture du cours, lue comme
-		// `.binomiale X 10 0,5` (outil 117) ; `X = B(10 ; 0,5)` refusé
+		// `.binomiale X 10 0,5` (outil 117) ; `X = B(10 ; 0,5)` refusé, sauf si B est un
+		// objet de l'atelier (fonction, suite…, revue)
 		const declared = lawDeclarationOf(input, (name) =>
-			session.atelier.objects.some((o) => o.name === name && o.kind === 'function')
+			session.atelier.objects.some((o) => o.name === name)
 		);
 		if (declared !== null) {
 			if ('refusal' in declared) return { kind: 'refus', message: declared.refusal };

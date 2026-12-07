@@ -11,7 +11,7 @@ status: outil 117 codé, revue en cours
 _Mis à jour le 2026-12-07, outil 117 codé et vu à l'écran._
 
 - **État** : outil 117 codé (branche), tests verts, vu à l'écran ; revue puis PR. Outil 118 ensuite.
-- **Prochaine action** : revue `code-reviewer` (Sonnet) de 117 lancée le 2026-12-07, à relancer si elle est perdue ; puis PR, `pnpm pr:merger` ; puis phase 0 de 118.
+- **Prochaine action** : PR de 117 ouverte, `pnpm pr:merger` ; puis phase 0 de 118.
 - **En attente de David** : rien. Phase 0 de 117 entièrement tranchée.
 - **Pièges en cours** : `calculs.ts` touché aussi par le lot `calc-saisie` (clos, #3744) : `merge origin/main` avant la PR.
 - **Worktree / branche** : `../ubumaths-wt-outil-lois-ecriture` · `feat/outil-lois-ecriture`.
@@ -86,6 +86,16 @@ s'écrit en majuscule.
   refus des lois absentes. Atelier : `Y ~ N(30 ; 21)` → V = 21, σ ≈ 4,58, courbe ;
   `X suit B(10;0,5)` → la loi ; `Z = B(10 ; 0,5)` → « Écris Z ~ B(10 ; 0,5) : « = » donne une
   valeur à Z. »
+
+## Revue (2026-12-07, `code-reviewer` Sonnet)
+
+Rien de bloquant. Corrigés : `X ~ B(10 ; 1/3)` en fraction refusé dans la calculatrice (le champ
+écrit `(1)/(3)`, parenthèses acceptées) ; « = » refusé à tort (`V = U(3)` avec une suite U,
+`C = T(2 ; 3)` : objet de tout genre et nombre de paramètres vérifiés) ; « ~ » collé dans la
+calculatrice ; `X ~ P(X ⩽ 3)` refusé avec l'écriture de la loi. Laissés : une ligne qui ne finit
+pas par « ) » (`X ~ B(10 ; 0,5) ; 3`) garde « Il manque « ) » », comme avant ; `.normale Y μ √v`
+tapé à la main lit tout ce qui suit `√` comme la variance ; « ~~ » ne donne plus ≈ dans les champs
+`NaturalField` (≈ n'y est lu nulle part).
 
 ## Historique
 

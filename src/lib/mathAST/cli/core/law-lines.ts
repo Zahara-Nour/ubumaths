@@ -98,7 +98,8 @@ const LAW_MOMENT = /^(E|V|σ|\\sigma)\s*(?:\\left)?\(\s*([A-Z])\s*(?:\\right)?\)
  * `X ~ B(10 ; 0,5)`, `X ~ binomiale(10 ; 0,5)`, `X suit B(10 ; 0,5)` (la réponse
  * de la console, recopiée). Groupes : la variable, le lien, la loi, les paramètres.
  */
-const DECLARED_LAW = /^([A-Za-z])\s*(~|∼|\bsuit\b|=)\s*([\p{L}²-]+)\s*\(([^()]*)\)$/u;
+const DECLARED_LAW =
+	/^([A-Za-z])\s*(~|∼|\bsuit\b|=)\s*([\p{L}²-]+)\s*\(((?:[^()]|\([^()]*\))*)\)$/u;
 
 /** Les noms d'une loi : la lettre du cours et le mot (sans accent ni majuscule) */
 const DECLARED_FAMILIES: Readonly<Record<string, LawCommandName>> = {
@@ -156,6 +157,9 @@ export const FRENCH_LAW_COMMANDS: Readonly<Partial<Record<LawCommandName, string
 	student: 'student',
 	chisquared: 'khideux'
 };
+
+/** Une comparaison dans un paramètre : `X ~ P(X ⩽ 3)` n'est pas une loi */
+const COMPARISON = /[⩽⩾≤≥<>=]/;
 
 /** Un paramètre qui n'est qu'un nombre (ou un intervalle de nombres) : `X = B(10 ; 0,5)` */
 const NUMERIC_PARAMETERS = /^[\d\s,.;/[\]+−-]+$/;
@@ -271,7 +275,9 @@ export function lawDeclarationOf(
 		// `A = P(X ⩽ 3)`, `m = E(X)`, `y = f(2)` : pas des lois
 		const numeric = parameters.length > 0 && parameters.every((p) => NUMERIC_PARAMETERS.test(p));
 		const random = variable === variable.toUpperCase();
-		if (family === undefined || !random || !numeric || isFunction(name)) return null;
+		// `C = T(2 ; 3)` : pas le nombre de paramètres de la loi, pas une loi (revue)
+		const arity = family !== undefined && hasArity(family, parameters);
+		if (family === undefined || !random || !numeric || !arity || isFunction(name)) return null;
 		return { refusal: `Écris ${written} : « = » donne une valeur à ${variable}.` };
 	}
 	if (family === undefined) {
@@ -282,15 +288,16 @@ export function lawDeclarationOf(
 	if (variable !== variable.toUpperCase()) {
 		return { refusal: `La variable aléatoire s’écrit en majuscule : ${written}` };
 	}
-	if (parameters.length !== DECLARED_ARITY[family] && !isInterval(family, parameters)) {
+	if (!hasArity(family, parameters) || parameters.some((p) => COMPARISON.test(p))) {
 		return { refusal: `Écris la loi ainsi : ${DECLARED_FORMS[family]}` };
 	}
 	return { variable, family, parameters };
 }
 
-/** `U([0 ; 10])` : la loi uniforme à densité, un seul paramètre */
-function isInterval(family: LawCommandName, parameters: readonly string[]): boolean {
-	return family === 'uniform' && parameters.length === 1 && parameters[0].startsWith('[');
+/** Le nombre de paramètres de la loi ; `U([0 ; 10])`, la loi uniforme à densité, en a un */
+function hasArity(family: LawCommandName, parameters: readonly string[]): boolean {
+	if (family === 'uniform' && parameters.length === 1) return parameters[0].startsWith('[');
+	return parameters.length === DECLARED_ARITY[family];
 }
 
 /**

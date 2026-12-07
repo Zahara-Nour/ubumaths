@@ -44,6 +44,17 @@ describe('X ~ B(10 ; 0,5) dans la calculatrice', () => {
 		expect(shown(run(latex))).toBe(BINOMIAL);
 	});
 
+	it('p en fraction : X ~ B(10 ; 1/3), comme binomiale X 10 1/3 (revue)', () => {
+		expect(shown(run('X\\sim B\\left(10;\\frac{1}{3}\\right)'))).toBe(
+			shown(run('\\text{binomiale}\\,X\\,10\\,\\frac{1}{3}'))
+		);
+		expect(shown(run('X\\sim B\\left(10;\\frac{1}{3}\\right)'))).toContain('X suit B(10 ; 1/3)');
+	});
+
+	it('« ~ » collé (sans \\sim) : la loi aussi (revue)', () => {
+		expect(shown(run('X~B(10;0{,}5)'))).toBe(BINOMIAL);
+	});
+
 	it('X ~ G(0,2) : comme géométrique X 0,2', () => {
 		expect(shown(run('X\\sim G\\left(0{,}2\\right)'))).toBe(
 			shown(run('\\text{géométrique}\\,X\\,0{,}2'))
