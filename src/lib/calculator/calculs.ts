@@ -212,6 +212,47 @@ const LAW_WORDS: Readonly<Record<string, string>> = {
 	loi: 'loi'
 };
 
+/**
+ * Une loi écrite comme sur une calculatrice de poche, ses paramètres entre
+ * parenthèses : `binomiale(10;0,5;3)`, `.binomiale (10;0,5;3)` quand le champ
+ * a fini le mot (V233). Groupe 1 : le mot ; groupe 2 : les paramètres.
+ */
+const LAW_CALL = /^\s*\.?(binomiale|géométrique|geometrique)\s*\(([^()]*)\)\s*$/;
+
+/** Le nombre de paramètres de chaque loi : ceux qui suivent sont l'issue k. */
+const LAW_ARITY: Readonly<Record<string, number>> = { binomiale: 2, géométrique: 1 };
+
+/**
+ * `0^0`, `0^{0}`, `(0)^{0}`, `0,0^0` dans le texte tapé : refusé (V245, David,
+ * 2026-12-06). Les calculs internes gardent 0⁰ = 1 (loi binomiale avec p = 0).
+ */
+const ZERO_POWER_ZERO =
+	/(?<![\d,])(?:0(?:,0+)?|\(\s*0(?:,0+)?\s*\))\s*\^\s*(?:\{\s*0(?:,0+)?\s*\}|0(?![\d,]))/;
+
+/**
+ * Un nombre écrit avec des espaces de milliers (`1 000 000`, `12 345`) : un à
+ * trois chiffres, puis des groupes de trois (V232). Pas derrière une virgule.
+ */
+const THOUSANDS = /(?<![\d,])(\d{1,3})((?: \d{3})+)(?!\d)/g;
+
+/**
+ * `1 000 000/4` tapé au clavier : le champ ne met en fraction que le dernier
+ * groupe (`1\,000\,\frac{000}{4}`). Le nombre entier passe au numérateur
+ * (V232, vu à l'écran le 2026-12-07). Groupes 1 et 2 : le nombre avant la
+ * fraction ; groupe 3 : le numérateur, un groupe de trois chiffres.
+ */
+const THOUSANDS_BEFORE_FRACTION =
+	/(?<![\d,}])(\d{1,3})((?:(?:\\,|\\ |~|\s)+\d{3})*)(?:\\,|\\ |~|\s)+\\frac\{(\d{3})\}/g;
+
+/** « 20 % de 80 » : « de » après un pourcentage se lit × (V231). */
+const PERCENT_OF = /\\%\s*de(?![A-Za-zÀ-ÿ])\s*/g;
+
+/**
+ * Une ligne faite d'un seul appel d'arccos, arcsin ou arctan (V244) : en degrés
+ * au lycée, sa réponse est un angle, écrit avec « ° ».
+ */
+const INVERSE_TRIG_CALL = /^\s*\\arc(?:cos|sin|tan)\s*\(/;
+
 /** Le refus d'une question sur une variable sans loi : il cite des lois que la calculatrice n'a pas. */
 const NO_LAW = /^([A-Z]) n’a pas de loi : définis-la avec une commande de loi/;
 
@@ -311,7 +352,7 @@ function inCalculatorUnit(base: CalculationContext, angleUnit: AngleUnit): Calcu
 }
 
 /** L'aide de la calculatrice : ce qu'elle fait dans ce préréglage. */
-export function helpLines(preset: Preset): string[] {
+export function helpLines(preset: Preset, apps?: readonly AppId[]): string[] {
 	const lines = [
 		'Tape un calcul puis Entrée : 3/4 + 1/6, sqrt(34), 2^40.',
 		'Ans : la dernière réponse (Ans + 1).',
@@ -323,6 +364,11 @@ export function helpLines(preset: Preset): string[] {
 			: 'DEG / RAD : l’unité des angles ; 60° est toujours en degrés.',
 		`Commandes : ${PRESET_COMMANDS[preset].join(', ')} (exemple : factoriser x^2 − 1).`
 	);
+	// Celles des applications, acceptées seulement si l'application est là (V235)
+	const fromApps = acceptedCommands(preset, apps).filter(
+		(word) => word !== HELP_COMMAND && !PRESET_COMMANDS[preset].includes(word)
+	);
+	if (fromApps.length > 0) lines.push(`Avec les applications : ${fromApps.join(', ')}.`);
 	return lines;
 }
 
@@ -453,12 +499,31 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 		return refusal('Ans n’a pas encore de valeur : fais d’abord un calcul.');
 	const withAns = citesAns ? typed.replace(ANS, () => `\\left(${ans}\\right)`) : typed;
 
-	const converted = calcTextOf(withAns, engine.allWords);
+	const grouped = withAns.replace(
+		THOUSANDS_BEFORE_FRACTION,
+		(whole: string, head: string, groups: string, numerator: string) =>
+			// Un nombre écrit en milliers : deux groupes avant la fraction, ou `000` dessus ;
+			// `2 \frac{360}{4}` reste 2 × 360/4 (revue)
+			groups !== '' || numerator === '000'
+				? `\\frac{${head}${groups.replace(/\D/g, '')}${numerator}}`
+				: whole
+	);
+	const converted = calcTextOf(grouped, engine.allWords);
 	if (!converted.ok) return refusal(converted.message);
 	let text = converted.text;
+	if (ZERO_POWER_ZERO.test(text)) return refusal('0⁰ n’est pas défini.');
+	const lawCall = lawCallRefusal(text, preset, apps);
+	if (lawCall !== null) return refusal(lawCall);
 
 	// Une commande en mots : le premier mot décide (décision 24)
 	const command = /^\.(\S+)/.exec(text)?.[1];
+	if (command === undefined) {
+		// Hors commande : `1 000 000` est un nombre, « 20 % de 80 » un produit.
+		// Une commande garde ses espaces, qui séparent ses arguments
+		text = text
+			.replace(THOUSANDS, (_, head: string, groups: string) => head + groups.replaceAll(' ', ''))
+			.replace(PERCENT_OF, '\\% \\times ');
+	}
 	const session = lineSessionOf(engine, memory, angleUnit);
 
 	if (command === undefined) {
@@ -483,7 +548,7 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 			return refusal(`« ${named} » n’est pas définie : définis-la d’abord, comme f(x) = 2x + 3.`);
 		}
 	}
-	if (command === HELP_COMMAND) return { kind: 'help', lines: helpLines(preset) };
+	if (command === HELP_COMMAND) return { kind: 'help', lines: helpLines(preset, apps) };
 	if (command === SIMULATE_COMMAND && PRESET_APPS[preset].includes('hasard')) {
 		return refusal('Les simulations se font dans l’application Hasard.');
 	}
@@ -555,9 +620,70 @@ function runLine(latex: string, settings: CalculsSettings): CalculsOutcome {
 	if (unknown !== null && wordBroken(outcome, unknown)) {
 		return refusal(commandRefusal(unknown, preset, apps));
 	}
-	return outcome.kind === 'refusal'
-		? { ...outcome, message: studentRefusal(lawRefusal(outcome.message, preset, apps)) }
+	if (outcome.kind === 'refusal') {
+		return { ...outcome, message: studentRefusal(lawRefusal(outcome.message, preset, apps)) };
+	}
+	return preset === 'lycee' && angleUnit === 'deg' && isInverseTrigCall(text)
+		? inDegrees(outcome)
 		: outcome;
+}
+
+/**
+ * Le refus d'une loi écrite comme sur une calculatrice de poche
+ * (`binomiale(10;0,5;3)`, V233) : le chemin en deux lignes, avec les nombres
+ * tapés ; `null` pour toute autre ligne.
+ */
+function lawCallRefusal(text: string, preset: Preset, apps?: readonly AppId[]): string | null {
+	const match = LAW_CALL.exec(text);
+	if (match === null) return null;
+	if (commandStatus('binomiale', preset, apps) !== 'accepted') {
+		return 'Les lois de probabilité ne sont pas dans cette calculatrice.';
+	}
+	const word = match[1] === 'binomiale' ? 'binomiale' : 'géométrique';
+	const arity = LAW_ARITY[word];
+	// Les espaces de milliers ôtés : « binomiale X 1000 0,5 » se relit (revue)
+	const typed = match[2].split(';').map((part) => part.replace(/\s/g, ''));
+	const parameters =
+		typed.length >= arity && typed.slice(0, arity).every((part) => part !== '')
+			? typed.slice(0, arity)
+			: word === 'binomiale'
+				? ['10', '0,5']
+				: ['0,2'];
+	const outcome = typed.length > arity && typed[arity] !== '' ? typed[arity] : null;
+	const then = outcome === null ? 'une probabilité comme P(X ⩽ 3)' : `P(X = ${outcome})`;
+	return `Écris d’abord ${word} X ${parameters.join(' ')}, puis ${then}.`;
+}
+
+/** La ligne n'est-elle qu'un appel d'arccos, arcsin ou arctan (`\arccos(0,5)`) ? */
+function isInverseTrigCall(text: string): boolean {
+	const head = INVERSE_TRIG_CALL.exec(text);
+	if (head === null) return false;
+	// La parenthèse ouverte se ferme au dernier caractère, et pas avant
+	let depth = 0;
+	const rest = text.slice(head[0].length - 1).trimEnd();
+	for (let index = 0; index < rest.length; index++) {
+		if (rest[index] === '(') depth++;
+		else if (rest[index] === ')') {
+			depth--;
+			if (depth === 0) return index === rest.length - 1;
+		}
+	}
+	return false;
+}
+
+/** Une réponse d'angle en degrés : « ° » derrière l'exacte et l'approchée (V244). */
+function inDegrees(outcome: CalculsOutcome): CalculsOutcome {
+	// Une réponse qui n'est pas un nombre (`arctan(x)`) n'est pas un angle écrit (revue)
+	if (outcome.kind !== 'answer' || outcome.text !== undefined || outcome.approx === undefined) {
+		return outcome;
+	}
+	const degree = (latex: string | undefined) =>
+		latex === undefined ? undefined : `${latex}^{\\circ}`;
+	return {
+		...outcome,
+		...(outcome.exact !== undefined && { exact: degree(outcome.exact) }),
+		...(outcome.approx !== undefined && { approx: degree(outcome.approx) })
+	};
 }
 
 /**

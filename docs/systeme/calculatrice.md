@@ -74,6 +74,17 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     registre le lirait en produit de lettres (`b j n o² r u`) ou le refuserait (`unknownWordOf`,
     `wordBroken`) ; `3 parmi 10` passe. Les refus du registre qui citent du LaTeX sont redits
     sans lui (`studentRefusal` : « « 80 » est écrit après une lettre… », pas de `\cdot`).
+  - Lus avant la conduite (lot `calc-saisie`, 2026-12-07), hors commande en mots : les espaces de
+    milliers (`1 000 000/4` → 250 000, `THOUSANDS` ; au clavier, le champ ne met en fraction que
+    le dernier groupe, `1\,000\,\frac{000}{4}`, et la fraction reprend tout le nombre,
+    `THOUSANDS_BEFORE_FRACTION`) ; « 20 % de 80 » → 16, « de » après un pourcentage lu ×
+    (`PERCENT_OF`). Une commande garde ses espaces, qui séparent ses arguments.
+  - Refusés avant la conduite (même lot) : `0^0` tapé → « 0⁰ n'est pas défini. »
+    (`ZERO_POWER_ZERO` ; la conduite garde 0⁰ = 1 en interne, loi binomiale avec p = 0) ; une loi
+    écrite comme sur une calculatrice de poche, `binomiale(10;0,5;3)` → « Écris d'abord
+    binomiale X 10 0,5, puis P(X = 3). » (`lawCallRefusal` ; sans Probabilités, le refus des
+    lois). Les écritures `X ~ binomiale(10 ; 0,5)` et `binomiale(n ; p ; k)` sont les outils
+    117 et 118 d'[outils-manquants.md](../wip/outils-manquants.md).
   - Affichage : une réponse seule (`8`) a le style d'une exacte, l'approchée n'est grisée qu'à côté
     d'une exacte ; une virgule décimale tapée au clavier (`0,5`) s'affiche sans espace après elle
     (`calculatorMarkup`), dans le champ aussi : entre deux chiffres, elle devient `{,}` dès la
@@ -82,7 +93,13 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     du registre ; entre deux lettres, le trait d'union reste (`withMinusSigns`, V237).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
-    une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.
+    une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée. Au
+    lycée en DEG, une ligne qui n'est qu'un appel d'arccos, arcsin ou arctan répond avec « ° »
+    (`arccos(0,5)` → 60°, `inDegrees`) ; au collège, où tout est en degrés, rien ; `Ans` garde le
+    nombre.
+  - « aide » (`helpLines`) : les commandes du préréglage, puis « Avec les applications : … »,
+    celles que les applications présentes acceptent (`acceptedCommands`, applications d'une
+    question comprises).
   - Les lignes d'une loi (`binomiale`, `P(X ⩽ 4)`, K12a) : la conduite rend les grandeurs du
     registre (`quantities`, avec `fullPrecision`) ; `dressLawLines` (`quantities.ts`) réécrit à
     7 chiffres chaque valeur que le dessin arrondit à 3 décimales (`P(X ⩽ 4) ≈ 0,8497317`,
@@ -488,8 +505,9 @@ _Vérifié le 2026-12-06._
 - **Écran** : les résolutions s'empilent (Q-K9-6), toucher l'une la remet dans la saisie avec ses
   bornes ou sa deuxième équation (`requestOf`) ; « + une équation » (Q-K9b-2) ouvre la deuxième
   équation d'un système : la saisie en prend une, l'autre attend sur un bouton à toucher, les
-  cases « de » / « à » disparaissent, « − une équation » revient à une seule ; ↵ sur la première,
-  la deuxième vide, ouvre la deuxième ; la ligne envoyée : `résoudre ÉQ1 et ÉQ2` ; dans
+  cases « de » / « à » disparaissent, « − une équation » revient à une seule ; la première vide,
+  « + une équation » la laisse à écrire, et ↵ sur la deuxième dit « Tape la première équation. »
+  et y ramène la saisie (V234) ; ↵ sur la première, la deuxième vide, ouvre la deuxième ; la ligne envoyée : `résoudre ÉQ1 et ÉQ2` ; dans
   l'historique, les deux équations l'une sous l'autre, avec une accolade (`\begin{cases}`, V240) ; cases « de » / « à » (boutons qui s'écrivent dans la saisie, comme
   Probabilités ; « de » validée ouvre « à » ; l'équation en cours attend), bornes comprises, les
   deux ou aucune ; RAD / DEG ; bloc de 12 touches (= < > ≤ ≥ √ x² ln eˣ cos π Outils), sin, tan,
@@ -523,7 +541,8 @@ u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés
 - **Écran** : les suites en haut (couleur, œil, « Modifier ») ; « + Suite » prend u, v ou w libre,
   trois suites au plus (`nextSequenceName`, `MAX_SEQUENCES`). Définir : « Par récurrence »
   (premier terme u₀ ou u₁) ou « Par formule », puis la saisie demande la relation, puis le
-  premier terme ; la ligne de Calculs (`definitionLatex`) passe par `runCalculsLine`
+  premier terme ; une relation tapée avec son premier terme (`2u(n) avec u(0) = 2`, touche
+  « avec » ou en lettres) est rangée sans le redemander (`withFirstTerm`, V230) ; la ligne de Calculs (`definitionLatex`) passe par `runCalculsLine`
   (`defineSequence`), d'où les mêmes refus et « Remplacer u ? ». Onglets « Tableau » et « Nuage ».
   Tableau des termes : `runSequenceTable`, pas 1, une colonne par suite dont l'œil est ouvert ;
   Début vide = le plus grand des premiers rangs que le registre tabule (`1/n` part de 1), Fin

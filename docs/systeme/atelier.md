@@ -1143,9 +1143,17 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   dont le calcul exact a pris plus de 20 ms rend ses dépendantes décimales (repli après coup : un
   calcul exact ne s'interrompt pas, mesuré) ; une valeur exacte plus longue que 24 caractères
   entre en décimal dans les formules qui la citent (`MAX_EXACT_CITED` : une colonne d'intérêts
-  composés faisait grossir les fractions, et une racine de la dernière gelait l'onglet). `cellValue` rend `empty` (avec « A1 est vide. » pour
+  composés faisait grossir les fractions, et une racine de la dernière gelait l'onglet) ; un
+  argument tapé dans la formule même garde son écriture exacte (`=ln(1+10^(-12))` passe par le
+  registre, V226). Une valeur que le registre donne mais que les flottants de la grille ne
+  représentent pas (`=-(π^5000)`) se dit « trop grand pour être calculé par la grille », avec la
+  valeur approchée du registre (V227) ; une valeur trop proche de zéro pour eux (`=π^(-5000)`)
+  se refuse de même (« trop proche de zéro… »), jamais une case qui vaut 0. `cellValue` rend `empty` (avec « A1 est vide. » pour
   une formule qui cite une case vide, T5), `number` (`shown` : l'écriture exacte si elle tient en
-  12 caractères et n'a pas de lettres, sinon `≈` et 4 décimales — Q2 ; `latex` : l'écriture
+  12 caractères et n'a pas de lettres, sinon `≈` et 4 décimales — Q2 ; sous 10⁻⁴, la règle de
+  Calcul : 4 chiffres significatifs (`≈ 0,00004540`), notation scientifique sous 10⁻⁶
+  (`≈ 2,0612 × 10^-9`), jamais `≈ 0` — V226, Q-AG-1 (a) ; le format de nombre choisi à la main
+  l'emporte ; `latex` : l'écriture
   mathématique de la case quand elle est exacte et courte, `\frac` et non `\dfrac` ; `exactLatex` :
   l'écriture exacte complète, bornée), `word`, ou `error` (`label` « erreur » ou
   « cycle », la phrase dans `message` — Q-L2-1). Refus en français : formule illisible, mot cité,
@@ -1312,8 +1320,8 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   `RESTE(2/3;1/2)` = 1/6) ; sinon l'arbre `n − d × floor(n/d)`, approché, REFUSÉ quand le
   quotient dépasse 2⁵³ (revue : `RESTE(EXP(50);3)` rendait du bruit). Un argument approché
   (`ArgumentValue.approximate` : une case ≈, ou une écriture exacte trop longue entrée en décimal,
-  `MAX_EXACT_CITED`) ne passe jamais par les entiers longs : `RESTE(10^30+1;7)` est refusé, pas
-  « ≈ 5 ». `d = 0` refusé avant tout calcul ; l'aide dit que le quotient est `ENT(n/d)`. Pas de QUOTIENT
+  `MAX_EXACT_CITED`) ne passe jamais par les entiers longs : `RESTE(D1;7)`, D1 valant
+  `=10^30+1`, est refusé, pas « ≈ 5 » ; tapé dans la formule, `RESTE(10^30+1;7)` = 2 (V226). `d = 0` refusé avant tout calcul ; l'aide dit que le quotient est `ENT(n/d)`. Pas de QUOTIENT
   (Q-RE-6) : `ENT(n/d)` va avec RESTE (−3 et 2), QUOTIENT de LibreOffice non. `=racine(4)`, `=exp(1)` s'écrivent `=RACINE(4)`, `=EXP(1)` ; `sqrt`
   reste lu. **L'aide sous la barre** (`functionHint`) : pendant la frappe, la forme de la fonction
   dont on écrit les arguments (la plus intérieure), ou celles dont on écrit le nom (`=ECART`, trois

@@ -103,6 +103,18 @@ const DEFAULT_SPAN = 10;
 /** Un rang tapé : un entier positif ou nul, écrit en chiffres. */
 const RANK = /^\d{1,4}$/;
 
+/**
+ * « avec » dans la relation (touche du pavé ou tapé en lettres, entre espaces
+ * fines `\,avec\,` au clavier), puis le premier terme : `2v(n)\text{ avec }v(0)=2`
+ * (V230). Groupe 1 : la relation ; groupe 2 :
+ * la lettre ; groupe 3 : le rang ; groupe 4 : le premier terme.
+ */
+const RELATION_WITH_FIRST_TERM =
+	/^(.*?)(?:\s|\\[,;: ])*(?:\\text\{\s*avec\s*\}|(?<![A-Za-z])avec)(?:\s|\\[,;: ])*([uvw])\s*(?:\\left)?\(\s*([01])\s*(?:\\right)?\)\s*=\s*(.+)$/;
+
+/** `v(n+1) =` tapé devant la relation, que la saisie écrit déjà. */
+const RELATION_HEAD = /^\s*([uvw])\s*(?:\\left)?\(\s*n\s*\+\s*1\s*(?:\\right)?\)\s*=\s*/;
+
 // Fonctions
 
 /** Les suites de la mémoire, dans l'ordre où elles ont été créées. */
@@ -159,6 +171,21 @@ export function definitionLatex(draft: SequenceDraft): string {
 	const { name, formula } = draft;
 	if (draft.mode === 'explicit') return `${name}\\left(n\\right)=${formula}`;
 	return `${name}\\left(n+1\\right)=${formula}\\text{ avec }${name}\\left(${draft.firstIndex}\\right)=${draft.firstTerm}`;
+}
+
+/**
+ * Une relation tapée avec son premier terme, `2v(n) avec v(0) = 2` (V230, Q-S-1
+ * (a)) : le brouillon complet, rangé sans redemander le premier terme ; `null`
+ * pour une relation seule, ou dont le « avec » cite une autre suite.
+ */
+export function withFirstTerm(draft: SequenceDraft, typed: string): SequenceDraft | null {
+	if (draft.mode !== 'recurrence') return null;
+	const match = RELATION_WITH_FIRST_TERM.exec(typed.trim());
+	if (match === null || match[2] !== draft.name) return null;
+	const head = RELATION_HEAD.exec(match[1]);
+	if (head !== null && head[1] !== draft.name) return null;
+	const formula = head === null ? match[1] : match[1].slice(head[0].length);
+	return { ...draft, formula, firstIndex: match[3] === '1' ? 1 : 0, firstTerm: match[4].trim() };
 }
 
 /** Ranger la suite par la ligne de Calculs ; ce que l'écran en dit. */
