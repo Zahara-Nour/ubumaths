@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-07, après #3742._
 
-- **État** : V236 à V242 corrigés sur la branche (tests, rendu vu à l'écran, docs) ; V243 non reproduit · **Prochaine action** : PR, CI, merge ; puis barrer V236 à V242 au registre · **En attente de David** : V243, quelle fonction a-t-il mise à la place de f ? (voir § V243) · **Pièges en cours** : `StatChart` est partagé avec les exercices (V238, V241 : calculatrice seulement) · **Worktree / branche** : `../ubumaths-wt-ecarts-calc-affichage`, `fix/ecarts-calc-affichage`, serveur de dev sur 5178.
+- **État** : V236 à V242 corrigés et mergés (#3742), barrés au registre ; V243 non reproduit · **Prochaine action** : selon la réponse de David sur V243 (reproduire avec sa fonction, ou clore au registre comme non reproduit), puis clore le lot (« Pris par » → `fait`, journal archivé) · **En attente de David** : V243, quelle fonction a remplacé f ? · **Pièges en cours** : `StatChart` partagé avec les exercices (prop `sticks` réservée à la calculatrice) · **Worktree / branche** : retirés par `pr:merger` ; nouveau worktree seulement si V243 demande du code.
 
 ## Le lot
 
