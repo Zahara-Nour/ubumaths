@@ -523,13 +523,14 @@ export function sign(a: Enclosure): Enclosure {
 	throw new Undecided();
 }
 
-/** ⌊x⌋ (floor), ⌈x⌉ (ceil) ou ⌊x + 1/2⌋ (round, comme `Math.round`), si l'entier est sûr. */
+/** ⌊x⌋ (floor), ⌈x⌉ (ceil) ou l'entier le plus proche (round, la moitié loin de zéro, V225), si l'entier est sûr. */
 export function integerPart(a: Enclosure, kind: 'floor' | 'ceil' | 'round'): Enclosure {
 	const at = (x: Binary): bigint => {
 		if (kind === 'floor') return floorOf(x);
 		if (kind === 'ceil') return -floorOf(negate(x));
+		// V225 : la moitié loin de zéro, comme `normalize` (`round(-2,5)` = −3)
 		const { n, d } = toFraction(x);
-		return divide(2n * n + d, 2n * d, 'down');
+		return n < 0n ? -divide(-2n * n + d, 2n * d, 'down') : divide(2n * n + d, 2n * d, 'down');
 	};
 	const low = at(a.lo);
 	const high = at(a.hi);

@@ -173,3 +173,18 @@ describe('V193 : a mod b se lit mod(a ; b)', () => {
 		expect(new WebReplEngine().executeTyped(line).output).toBe(expected);
 	});
 });
+
+describe('V224 : un calcul avec i garde le contrôle de ses logarithmes', () => {
+	const atelier = (line: string) =>
+		runInput({ atelier: new Atelier(), engine: new WebReplEngine() }, line);
+
+	it.each(['i + ln(-1)', '2i*ln(-3)'])('%s : refusé comme ln(-1)', (line) => {
+		const outcome = atelier(line);
+		expect(outcome.kind).toBe('refus');
+		expect('message' in outcome ? outcome.message : '').toBe(LOG);
+	});
+
+	it.each(['i + ln(2)', 'sqrt(-4)·i'])('%s : calcul de complexes, pas refusé', (line) => {
+		expect(atelier(line).kind).not.toBe('refus');
+	});
+});

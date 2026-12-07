@@ -9,6 +9,7 @@ import type { MathNode } from '../types';
 import type { DomainViolation } from './types';
 import { getBuiltinDomain, getBuiltinConstraintDescription, hasRestrictedDomain } from './builtins';
 import { containsValue } from './algebra';
+import { roundHalfAwayFromZero } from '../normal/rational';
 import {
 	isOddRootIndex,
 	oddDenominatorExponent,
@@ -381,7 +382,7 @@ function evaluateBuiltinFunction(name: string, arg: number): number | null {
 		case 'ceil':
 			return Math.ceil(arg);
 		case 'round':
-			return Math.round(arg);
+			return roundHalfAwayFromZero(arg);
 		case 'sinh':
 			return Math.sinh(arg);
 		case 'cosh':

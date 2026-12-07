@@ -67,9 +67,10 @@ export function valueRefusalOf(reason: string): string | null {
  * 1,0000000000000002 et `arccos` refusait, revue) ; l'exact garde l'appel qu'il
  * ne sait pas calculer (`ln(0)` → `ln(0)`) et calcule le reste (`arccos(1)` → 0).
  *
- * Un logarithme d'un complexe (`ln(i)`, V213) est refusé comme `ln(-2)`. Hors de
- * lui, une expression qui contient `i` est un calcul de nombres complexes
- * (`sqrt(-1)·i`, revue de C10c) : on ne la juge pas ici. Un appel à une fonction
+ * Un logarithme d'un complexe (`ln(i)`, V213) est refusé comme `ln(-2)`. Une
+ * expression qui contient `i` est un calcul de nombres complexes (`sqrt(-1)·i`,
+ * revue de C10c) : seuls ses logarithmes y sont jugés (`i + ln(-1)` refusé,
+ * V224). Un appel à une fonction
  * de l'utilisateur, inconnue à ce stade, n'a pas de raison : il passe.
  *
  * @example
@@ -79,9 +80,11 @@ export function valueRefusalOf(reason: string): string | null {
 export function domainRefusalIn(node: MathNode): string | null {
 	// V213 : le logarithme d'un complexe n'est pas au programme — refusé comme `ln(-2)`
 	if (findNodes(node, isLogOfComplex).length > 0) return LOG_DOMAIN_MESSAGE;
-	if (findNodes(node, isComplex).length > 0) return null;
+	const complexCalculation = findNodes(node, isComplex).length > 0;
 	for (const call of findNodes(node, isFunction)) {
 		if (getVariables(call).size > 0) continue;
+		// V224 : dans un calcul de complexes, `sqrt(-4)` a une valeur, `ln(-1)` non
+		if (complexCalculation && !isLogCall(call)) continue;
 		const result = evaluate(call, { mode: 'decimal' });
 		if (result.status !== 'unevaluable') continue;
 		const refusal = valueRefusalOf(result.reason);
@@ -100,11 +103,14 @@ function staysOutOfDomainExactly(call: MathNode & { type: 'function' }): boolean
 /** Les modules : `|3+4i|` est un réel positif, son logarithme existe. */
 const MODULUS_FUNCTIONS: ReadonlySet<string> = new Set(['abs', 'cabs']);
 
+/** Un appel à `ln`, `log` (`log2`, `log10`…). */
+function isLogCall(node: MathNode): boolean {
+	return isFunction(node) && /^(ln|log)/i.test(node.name);
+}
+
 /** `ln(…)`, `log(…)` d'un argument qui contient `i` hors d'un module. */
 function isLogOfComplex(node: MathNode): boolean {
-	return (
-		isFunction(node) && /^(ln|log)/i.test(node.name) && node.args.some(hasComplexOutsideModulus)
-	);
+	return isLogCall(node) && isFunction(node) && node.args.some(hasComplexOutsideModulus);
 }
 
 function hasComplexOutsideModulus(node: MathNode): boolean {
