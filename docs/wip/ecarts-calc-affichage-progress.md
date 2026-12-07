@@ -2,9 +2,9 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, phase 0 posée._
+_Mis à jour le 2026-12-07, avant l'ouverture de la PR._
 
-- **État** : huit écarts vérifiés (V236 à V243), phase 0 posée à David · **Prochaine action** : coder selon ses réponses, tests d'abord · **En attente de David** : réponses Q-A-1 à Q-A-8 · **Pièges en cours** : `StatChart` est partagé avec les exercices (V238, V241 : ne toucher que la calculatrice) · **Worktree / branche** : `../ubumaths-wt-ecarts-calc-affichage`, `fix/ecarts-calc-affichage`, serveur de dev sur 5178.
+- **État** : V236 à V242 corrigés sur la branche (tests, rendu vu à l'écran, docs) ; V243 non reproduit · **Prochaine action** : PR, CI, merge ; puis barrer V236 à V242 au registre · **En attente de David** : V243, quelle fonction a-t-il mise à la place de f ? (voir § V243) · **Pièges en cours** : `StatChart` est partagé avec les exercices (V238, V241 : calculatrice seulement) · **Worktree / branche** : `../ubumaths-wt-ecarts-calc-affichage`, `fix/ecarts-calc-affichage`, serveur de dev sur 5178.
 
 ## Le lot
 
@@ -16,8 +16,8 @@ Calculatrice, rendu : V236, V237, V238, V239, V240, V241, V242, V243 (`docs/wip/
   que le LaTeX traite en ponctuation) ; l'historique montre « 0,5 » (la lecture la change en
   `{,}`, `withDecimalCommas`). Champ : `NaturalField.svelte`.
 - **V237** vrai : la réponse de `.tabuler f` est du texte en chasse fixe, « f(0) = -3 », trait
-  d'union U+002D (`CalculsApp.svelte`, réponse `text`). Tableau de loi : valeurs écrites telles
-  quelles dans `StatChart.svelte`.
+  d'union U+002D (`CalculsApp.svelte`, réponse `text`). Le « -2 » de Probabilités est dans la
+  phrase de la loi d'un tableau (« X prend les valeurs -2 ; 3 … »), texte du registre.
 - **V238** vrai : « Loi de X : B(20 ; 0,3) » est la légende (`<caption>`) du tableau de
   `StatChart.svelte`, coupée à la largeur du tableau (deux colonnes étroites).
 - **V239** vrai : `runCurveTool` (`src/lib/calculator/fonctions.ts`) rend l'intégrale en titre et
@@ -25,12 +25,31 @@ Calculatrice, rendu : V236, V237, V238, V239, V240, V241, V242, V243 (`docs/wip/
 - **V240** vrai : `ResoudreApp.svelte` met les deux équations l'une sous l'autre avec une bordure
   gauche (`border-l-2`).
 - **V241** vrai : le diagramme est le bloc `barres` (`barsOf`, `statistiques.ts`), barres larges
-  de 0,6 unité (`BAR_WIDTH`, `stat-chart-scene.ts`).
-- **V242** vrai d'après le code : le nuage est un `GraphSVG` avec des points en `overlay`, sans
-  lecture au survol.
-- **V243** : non reproduit sans survol ; à reproduire à la correction (`reading` passé au
-  grapheur par l'effet de `FonctionsApp.svelte`).
+  de 0,6 unité (`BAR_WIDTH`, `stat-chart-scene.ts`). ⚠️ Les bâtons des lois de Probabilités sont
+  aussi larges (même `buildBarScene`) : la comparaison de Q-A-6 était fausse ; la décision
+  (bâtons fins, calculatrice Statistiques seulement) n'en dépend pas.
+- **V242** vrai : le nuage est un `GraphSVG` avec des points en `overlay`, sans lecture au survol.
+- **V243** non reproduit (2026-12-07) : f(x) = x² − 4, lecture posée en x = −6 (toucher de la
+  courbe), « Modifier » → 2x + 1 → « Remplacer f » : le losange reste sur l'axe en −6 (il y est
+  par construction, `ReadingSliders`) et la lecture suit la nouvelle courbe (« f(−6) = −11 »).
+  Piste : une nouvelle fonction non définie en −6 (`ln(x)`, `√x`) laisse le losange en −6 avec
+  « f n'est pas définie en −6 ». Question posée à David.
 
-## Phase 0 (posée le 2026-12-06)
+## Phase 0 (posée le 2026-12-06, validée le 2026-12-07 : « je valide tes recos »)
 
-Q-A-1 à Q-A-8 : voir le message à David ; réponses à recopier ici.
+- Q-A-1 (a) : virgule entre deux chiffres → `{,}` dès la frappe, tous les champs `NaturalField`.
+- Q-A-2 (a) : signe moins « − » partout où la calculatrice affiche un nombre négatif en texte.
+- Q-A-3 (a) : titre de la loi sur une ligne, au-dessus du tableau, calculatrice seulement.
+- Q-A-4 (a) : intégrale sur une ligne, « ∫₀² f(x) dx = 8/3 ≈ 2,67 ».
+- Q-A-5 (a) : accolade à gauche du système.
+- Q-A-6 (a) : bâtons fins dans la calculatrice seulement.
+- Q-A-7 (a) : bulle « n = 3 ; u(3) = 7 » au survol ou au toucher d'un point du nuage.
+- Q-A-8 (a) : le losange suit la nouvelle courbe (non reproduit, voir V243).
+
+## Journal
+
+- 2026-12-07 : corrections V236 à V242, tests d'abord (rouges vérifiés pour V236, V238, V239,
+  V240, V241, V242 ; V237 reproduit à l'écran avant). Fichier de tests du lot :
+  `src/lib/components/calculator/__tests__/affichage.svelte.test.ts`. Rendu vu à l'écran
+  (Chromium, serveur du worktree) pour les sept. Docs : `calculatrice.md`, `atelier.md`,
+  `statistiques.md`, `ubumark.md`.

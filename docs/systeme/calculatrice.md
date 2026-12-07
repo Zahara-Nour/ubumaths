@@ -76,7 +76,10 @@ applications, leurs commandes et l'unité des angles (`presets.ts`).
     sans lui (`studentRefusal` : « « 80 » est écrit après une lettre… », pas de `\cdot`).
   - Affichage : une réponse seule (`8`) a le style d'une exacte, l'approchée n'est grisée qu'à côté
     d'une exacte ; une virgule décimale tapée au clavier (`0,5`) s'affiche sans espace après elle
-    (`calculatorMarkup`).
+    (`calculatorMarkup`), dans le champ aussi : entre deux chiffres, elle devient `{,}` dès la
+    frappe du chiffre suivant (`tidyDecimalCommas` de `NaturalField`, V236). Une réponse en texte
+    (`tabuler f`, phrase et moments d'une loi) écrit le signe moins « − » au lieu du trait d'union
+    du registre ; entre deux lettres, le trait d'union reste (`withMinusSigns`, V237).
   - Habillage (`significant.ts`) : exacte `=` / `≈` approchée à 7 chiffres significatifs, lue sur
     `fullDecimal` sans flottant ; notation scientifique à partir de 10¹⁰ et sous 10⁻⁴ ; en degrés,
     une exacte qui garde cos / sin / tan ou une réciproque n'est montrée qu'en approchée.
@@ -303,7 +306,8 @@ lycée de la calculatrice : refusées (décision 13).
   `EQUATION_UNSOLVED` et `VARIATIONS_UNSUPPORTED`) ; les autres refus du registre, mot pour mot
   (K8-E1). Extremum (Q-K8-6) : « maximum » ou « maximum local » d'après l'étude de f sur tout
   son ensemble (`.variations f(x)` sans `dans`) ; à défaut, « maximum sur la fenêtre » ou
-  « maximum local » d'après la fenêtre. Chaque coordonnée est habillée comme Calculs (décision 14) : l'exacte et son
+  « maximum local » d'après la fenêtre. L'intégrale tient sur une ligne, sans titre au-dessus :
+  `∫₀² f(x) dx = 8/3 ≈ 2,666667` (V239). Chaque coordonnée est habillée comme Calculs (décision 14) : l'exacte et son
   approchée à 7 chiffres, que le registre donne en relisant l'écriture exacte (`fullDecimal`) ;
   l'approchée seule quand l'exacte manque. Marques sur le dessin (`overlay`), droite y = k,
   tangente et aire par le grapheur (`tangentAt`, `integral` de la fonction).
@@ -363,7 +367,8 @@ lycée de la calculatrice : refusées (décision 13).
   de `StatistiquesApp.svelte` à K12b) : colonnes, nombre de lignes, bouton du calcul, case marquée
   et refus donnés par l'application ; touches de grille du clavier (`app="statistiques"`).
 - **Graphiques** : diagramme en bâtons (bloc ``barres fabriqué, `parseStatChartContent`, dessiné
-par `StatChart`), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
+par `StatChart` avec `sticks` : des bâtons fins, `asSticks`, V241 ; les barres des exercices ne
+changent pas), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
 lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de recalculé).
 - **Gardée** : page publique, champ `statistiques` de l'état du préréglage (cases telles que
   tapées, 200 caractères au plus, liste blanche `isSafeLatex` : elles sont rendues en `{@html}` ;
@@ -424,7 +429,8 @@ _Vérifié le 2026-12-06._
   vides : rien à montrer.
 - **Écran** : la phrase (`X suit B(10 ; 0,3)`), E, V, σ, la réponse et le seuil réécrits à
   7 chiffres (`dressLawLines`), puis le tableau et les bâtons du registre (`StatChart`, scène du
-  registre sans ses lignes arrondies). Le tableau garde les 3 décimales du dessin. Dans une
+  registre sans ses lignes arrondies). Le tableau garde les 3 décimales du dessin ; son titre
+  (`Loi de X : B(20 ; 0,3)`) tient sur une ligne, quitte à élargir le tableau (V238). Dans une
   question, la réponse (valeur approchée ou exacte) et k se copient. Une valeur qui ne tombe pas
   juste copie aussi sa fraction quand elle est courte (K12c, dénominateur de 6 chiffres au plus,
   `MAX_COPIED_DENOMINATOR`) : E = 5/3 → « exacte » (`\frac{5}{3}`) et « approchée » (1,666667) ;
@@ -484,7 +490,7 @@ _Vérifié le 2026-12-06._
   équation d'un système : la saisie en prend une, l'autre attend sur un bouton à toucher, les
   cases « de » / « à » disparaissent, « − une équation » revient à une seule ; ↵ sur la première,
   la deuxième vide, ouvre la deuxième ; la ligne envoyée : `résoudre ÉQ1 et ÉQ2` ; dans
-  l'historique, les deux équations l'une sous l'autre, derrière un trait ; cases « de » / « à » (boutons qui s'écrivent dans la saisie, comme
+  l'historique, les deux équations l'une sous l'autre, avec une accolade (`\begin{cases}`, V240) ; cases « de » / « à » (boutons qui s'écrivent dans la saisie, comme
   Probabilités ; « de » validée ouvre « à » ; l'équation en cours attend), bornes comprises, les
   deux ou aucune ; RAD / DEG ; bloc de 12 touches (= < > ≤ ≥ √ x² ln eˣ cos π Outils), sin, tan,
   |x|, e, ▢^▢ dans Outils (famille « Résoudre »). Dans une question, chaque réponse se copie.
@@ -525,7 +531,9 @@ u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés
   sont celles de `runTable` (`tableau.ts`, qui accepte une récurrente du contexte), un terme sans
   écriture exacte en `≈ 1,4142`, un terme trop grand en « — » et sa raison. Nuage : les cases du
   tableau (`cloudsOf`, aucun second calcul) en points sur le grapheur (`overlay`, axe `n`),
-  cadrés à chaque tableau (`cloudViewport`), « Ajuster ». Pas de limite ni de sens de variation
+  cadrés à chaque tableau (`cloudViewport`), « Ajuster ». Au survol d'un point (au doigt : au
+  toucher, jusqu'au point suivant), une bulle : « n = 3 ; u(3) = 7 », le terme écrit comme dans
+  le tableau (`termOf`, V242). Pas de limite ni de sens de variation
   automatiques (décision 18). Dans une question, un terme touché propose exacte / approchée.
 - **Seuil et somme** (K10b, Q-K10-5 (a), Q-K10-6 (a)) : sous le tableau, la case Seuil (une
   condition sur u(n), tapée dans la saisie ; `runThreshold` passe la ligne `seuil …` de Calculs) répond
