@@ -1150,6 +1150,8 @@ function registryValue(answer: ReplExecutionResult, divided: boolean): CellValue
 	const node = answer.ast;
 	const approx = evaluate(node, { mode: 'decimal' });
 	if (approx.status !== 'value' || typeof approx.value !== 'number') {
+		// Hors des flottants (`=-(π^5000)`, V227) : la valeur approchée du registre
+		if (answer.decimal !== undefined) return approximateCell(answer.decimal, divided);
 		return error(approx.status === 'unevaluable' ? reasonMessage(approx.reason) : NOT_REAL);
 	}
 	const value = approx.value;
@@ -1198,6 +1200,11 @@ function approximateCell(decimal: string, divided: boolean): CellValue {
 	const shown = approximateText(decimal, false);
 	const value = Number(decimal.replace(/\s*\\times\s*10\^\{(-?\d+)\}/, 'e$1'));
 	if (!Number.isFinite(value)) return error(`${TOO_LARGE.slice(0, -1)} par la grille (${shown}).`);
+	// Trop proche de zéro pour les flottants (`=π^(-5000)`) : jamais une case qui vaut 0
+	// (une formule qui la cite diviserait par zéro) — revue du lot `atelier-grille`
+	if (value === 0 && /[1-9]/.test(decimal)) {
+		return error(`Le résultat est trop proche de zéro pour être calculé par la grille (${shown}).`);
+	}
 	return {
 		kind: 'number',
 		value,
@@ -1617,7 +1624,10 @@ function callValue(
 		if (value.kind === 'empty' && !statistic) return value;
 		if (value.kind === 'empty' || value.kind === 'word') return null;
 		if (value.kind === 'error') return cell === null ? value : error(`${cell} est en erreur.`);
-		const long = value.exact && toCustom(value.node).length > MAX_EXACT_CITED;
+		// La limite de longueur vise les cases CITÉES (MAX_EXACT_CITED) : un argument tapé
+		// dans la formule (`=ln(1+10^(-12))`) garde son écriture exacte, et la case passe
+		// par le registre (V226)
+		const long = cell !== null && value.exact && toCustom(value.node).length > MAX_EXACT_CITED;
 		const approached = !value.exact || long || (cell !== null && approximate.has(cell));
 		if (approached) inexact = true;
 		if (value.divided === true) argumentsDivided = true;
@@ -1755,7 +1765,21 @@ function shownValue(
 			return { shown: written, shownExact: true };
 		}
 	}
-	return { shown: `≈ ${decimalCommaText(String(Number(value.toFixed(4))))}`, shownExact: false };
+	return { shown: `≈ ${approximateWriting(value)}`, shownExact: false };
+}
+
+/**
+ * Une valeur approchée de la grille, écrite : 4 décimales sans zéros inutiles ;
+ * sous 10⁻⁴, la règle de Calcul (`mathAST/cli/approximation.ts`) — 4 chiffres
+ * significatifs, puis la notation scientifique sous 10⁻⁶ — au lieu de « ≈ 0 »
+ * (V226, Q-AG-1 (a)).
+ */
+function approximateWriting(value: number): string {
+	const size = Math.abs(value);
+	if (size === 0 || size >= 1e-4) return decimalCommaText(String(Number(value.toFixed(4))));
+	if (size >= 1e-6) return decimalCommaText(value.toPrecision(4));
+	const [mantissa, exponent] = value.toExponential(4).split('e');
+	return `${decimalCommaText(mantissa)} × 10^${Number(exponent)}`;
 }
 
 /**

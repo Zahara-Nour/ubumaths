@@ -89,11 +89,13 @@ describe('§1 RESTE', () => {
 		expect(value('=RESTE(EXP(50);3)')).toBe(
 			'erreur : RESTE : nombres trop grands pour un reste juste.'
 		);
-		// Trop long pour rester exact quand on le cite (MAX_EXACT_CITED) : 1e30, le +1
-		// est perdu — refusé plutôt qu'un « ≈ 5 » faux (le vrai reste est 2)
-		expect(value('=RESTE(10^30+1;7)')).toBe(
-			'erreur : RESTE : nombres trop grands pour un reste juste.'
-		);
+		// Tapé dans la formule, l'argument reste exact (V226) : le vrai reste, 2
+		expect(value('=RESTE(10^30+1;7)')).toBe('2');
+		// Cité depuis une case, il est trop long pour rester exact (MAX_EXACT_CITED) :
+		// 1e30, le +1 est perdu — refusé plutôt qu'un « ≈ 5 » faux
+		const cited = withClass('=RESTE(D1;7)');
+		cited.editCells([{ column: 3, row: 1, text: '=10^30+1' }]);
+		expect(shown(cited, C, 1)).toBe('erreur : RESTE : nombres trop grands pour un reste juste.');
 		expect(value('=RESTE(EXP(5);3)')).toMatch(/^≈ 1,41/);
 	});
 
