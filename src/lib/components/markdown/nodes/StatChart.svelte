@@ -40,7 +40,7 @@
 	import BoxPlotPlacer from './BoxPlotPlacer.svelte';
 	import LawCdfPair from './LawCdfPair.svelte';
 	import LawHandlesView from './LawHandlesView.svelte';
-	import type { HandleMark } from '#lib/ubumark/utils/law-handles.ts';
+	import { barValue, type HandleMark } from '#lib/ubumark/utils/law-handles.ts';
 	import { readAuthoringErrors } from '../authoring-errors';
 	import { OVER_BUDGET_MESSAGE, readRenderBudget, withinBudget } from '../render-budget';
 
@@ -274,9 +274,7 @@
 	/** L'abscisse d'écran d'une poignée : sur l'axe continu, ou au centre de son bâton */
 	function handleScreenX(x: number): number | null {
 		if (barFit) {
-			const bar = barFit.scene.bars.find(
-				(b) => Number(b.label.replace('−', '-').replace(',', '.')) === x
-			);
+			const bar = barFit.scene.bars.find((b) => barValue(b.label) === x);
 			return bar ? sx((bar.left + bar.right) / 2) : null;
 		}
 		return classChart ? cx(x) : null;

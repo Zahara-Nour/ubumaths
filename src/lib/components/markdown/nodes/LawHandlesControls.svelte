@@ -58,7 +58,11 @@
 	}
 
 	function input(event: Event, mark: HandleMark) {
-		handleState.grab(mark.role, Number((event.currentTarget as HTMLInputElement).value));
+		const range = event.currentTarget as HTMLInputElement;
+		handleState.grab(mark.role, Number(range.value));
+		// Une valeur refusée (au-delà de l'autre poignée) : la réglette reprend celle du dessin
+		const placed = handleState.marks.find((m) => m.role === mark.role);
+		if (placed !== undefined) range.value = String(placed.x);
 	}
 
 	function write() {

@@ -4,8 +4,8 @@
 
 _Mis à jour le 2026-12-06, L1g codée, PR pas encore ouverte._
 
-- **État** : L1a à L1f-b mergées ; **L1g (poignées de l'aire) codée et commitée** sur sa branche, tests verts (pur, composant, `test:verifs` ordi-chrome), check:incremental 0, lint rapide, doc système à jour ; section « PR L1g » écrite ci-dessous.
-- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main...HEAD` du worktree (celle lancée avant le /clear est perdue), corriger, `git merge origin/main`, push, ouvrir la PR, `pnpm pr:merger`. Ensuite L1h (paramètres au curseur).
+- **État** : L1a à L1f-b mergées ; **L1g (poignées de l'aire) codée, revue Sonnet faite et corrigée, PR ouverte** (`gh pr list --head feat/lois-post-bac-l1g`) ; tests verts (pur, composant, `test:verifs` ordi-chrome), check:incremental 0, doc système à jour.
+- **Prochaine action** : `pnpm pr:merger <n>` de la PR L1g (attend la CI, merge, retire le worktree) ; puis réécrire ce bloc sur `main`. Ensuite L1h (paramètres au curseur), phase 0 § 6c à relire.
 - **En attente de David** : rien.
 - **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin. `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5181 --strictPort` (5178 pris par une autre session), `VERIFS_PORT=5181`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g` (serveur de dev 5181 à arrêter : `lsof -ti tcp:5181`).
@@ -345,6 +345,11 @@ Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phas
   état gardé par ligne (montrer F remettait les poignées au départ) ; le glisser sélectionnait le
   texte des graduations (`user-select: none`). Les « pointillés de F aux bornes » du § 6g
   n'existent pas (F ne lit que le quantile) : rien à faire suivre.
+- Revue Sonnet (2026-12-07), aucun bloquant : nombre écrit avec un point (`P(Y ⩽ 1.5)`) sans
+  poignée → accepté ; étiquette de bâton « 1 000 » mal lue au dessin → `barValue` partagé ;
+  Début / Fin d'une valeur absolue → vers le centre ou vers le bord selon la poignée ; réglette du
+  lecteur d'écran remise sur la valeur du dessin après un refus. Laissés : `String(1e-7)` (pas
+  minuscule, exotique), glisser au-delà des bâtons sans effet (Début / Fin au clavier).
 
 - Prévenir David qu'il est temps de refaire les mesures de
   [etude-moteur-rust-wasm.md](etude-moteur-rust-wasm.md) (§ 6 : quantiles, queues, n > 1000, loi

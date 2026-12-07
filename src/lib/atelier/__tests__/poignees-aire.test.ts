@@ -57,6 +57,10 @@ describe('où sont les poignées', () => {
 		]);
 	});
 
+	it('nombre écrit avec un point : P(Y ⩽ 1.5)', () => {
+		expect(handlesOf('.normale Y 0 1 P(Y ⩽ 1.5)').start).toEqual([1.5]);
+	});
+
 	it('sur la PREMIÈRE probabilité de la ligne (celle de l’aire)', () => {
 		const handles = handlesOf('.normale Y 0 1 P(Y ⩽ 1) ; P(0 ⩽ Y ⩽ 2)');
 		expect(handles.event).toEqual({ kind: 'below', op: '⩽' });
@@ -166,6 +170,15 @@ describe('valeur absolue : deux poignées en miroir', () => {
 		expect(handleEventText(handles, values)).toBe('P(|Y| ⩽ 1,5)');
 		expect(handleProbability(handles, values)).toBe('P(|Y| ⩽ 1,5) ≈ 0,866');
 		expect(moveHandle(handles, handles.start, left, -1)).toEqual([1]);
+	});
+
+	it('au clavier : Début / Fin vers le centre ou vers le bord, selon la poignée', () => {
+		const [left, right] = handleMarks(handles, handles.start);
+		expect(stepHandle(handles, handles.start, right, 'first')).toEqual([0]);
+		expect(stepHandle(handles, handles.start, left, 'last')).toEqual([0]);
+		const edge = stepHandle(handles, handles.start, right, 'last')[0];
+		expect(stepHandle(handles, handles.start, left, 'first')).toEqual([edge]);
+		expect(edge).toBeGreaterThan(1.96);
 	});
 
 	it('centre écrit gardé : P(|Y − 2| ⩽ 1)', () => {

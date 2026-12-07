@@ -100,13 +100,13 @@ export type HandleKey = 'previous' | 'next' | 'previous-page' | 'next-page' | 'f
 // Constantes
 // =============================================================================
 
-/** Un nombre tel que l'écrit `eventText` (`law-commands.ts`) : moins ASCII, virgule */
-const N = String.raw`-?\d+(?:,\d+)?`;
+/** Un nombre tel que l'écrit `eventText` (`law-commands.ts`) : moins ASCII, virgule ou point */
+const N = String.raw`-?\d+(?:[.,]\d+)?`;
 const S = ' ?';
 const BETWEEN = new RegExp(`^P\\(${S}(${N})${S}(⩽|<)${S}([A-Z])${S}(⩽|<)${S}(${N})${S}\\)$`);
 const ONE_SIDE = new RegExp(`^P\\(${S}([A-Z])${S}(⩽|<|>|⩾|=)${S}(${N})${S}\\)$`);
 const ABSOLUTE = new RegExp(
-	`^P\\(${S}\\|${S}([A-Z])((?:${S}[-+]${S}\\d+(?:,\\d+)?)?)${S}\\|${S}(⩽|<|>|⩾)${S}(${N})${S}\\)$`
+	`^P\\(${S}\\|${S}([A-Z])((?:${S}[-+]${S}\\d+(?:[.,]\\d+)?)?)${S}\\|${S}(⩽|<|>|⩾)${S}(${N})${S}\\)$`
 );
 
 /**
@@ -296,7 +296,19 @@ export function stepHandle(
 ): number[] {
 	const stops = handles.stops;
 	let target: number;
-	if (key === 'first' || key === 'last') {
+	if ((key === 'first' || key === 'last') && handles.event.kind === 'absolute') {
+		// En miroir : vers l'extérieur, le bord du dessin ; vers l'intérieur, le centre (rayon 0)
+		const outward = (mark.role === 'left') === (key === 'first');
+		const edge =
+			mark.role === 'left'
+				? stops.kind === 'grid'
+					? stops.min
+					: stops.values[0]
+				: stops.kind === 'grid'
+					? stops.max
+					: stops.values[stops.values.length - 1];
+		target = outward ? edge : handles.event.center;
+	} else if (key === 'first' || key === 'last') {
 		target =
 			stops.kind === 'grid'
 				? key === 'first'
@@ -315,12 +327,12 @@ export function stepHandle(
 			target = rounded((from + direction * count) * stops.step);
 			target = Math.min(Math.max(target, stops.min), stops.max);
 		} else {
-			const values = stops.values;
-			let at = values.findIndex((v) => v >= mark.x - 1e-9);
-			if (at === -1) at = values.length - 1;
-			if (direction < 0 && values[at] > mark.x + 1e-9) at -= 1;
-			const index = Math.min(Math.max(at + direction * count, 0), values.length - 1);
-			target = values[index];
+			const positions = stops.values;
+			let at = positions.findIndex((v) => v >= mark.x - 1e-9);
+			if (at === -1) at = positions.length - 1;
+			if (direction < 0 && positions[at] > mark.x + 1e-9) at -= 1;
+			const index = Math.min(Math.max(at + direction * count, 0), positions.length - 1);
+			target = positions[index];
 		}
 	}
 	return placeHandle(handles, values, mark, target, false);
@@ -526,8 +538,8 @@ function heightAt(density: DensityScene, x: number): number {
 	return points[points.length - 1].y;
 }
 
-/** Une étiquette de bâton (« −2 », « 3 ») en nombre */
-function barValue(label: string): number {
+/** Une étiquette de bâton (« −2 », « 3 », « 1 000 ») en nombre */
+export function barValue(label: string): number {
 	return Number(label.replace('−', '-').replace(',', '.').replace(/\s/g, ''));
 }
 
