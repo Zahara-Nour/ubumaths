@@ -384,7 +384,11 @@
 	 * le LaTeX affiche « 0, 5 » (ponctuation). Entre deux chiffres, elle devient
 	 * celle du pavé (`{,}`), comme à la lecture (`withDecimalCommas`) ; ailleurs
 	 * elle ne change pas (V236). `{,}` compte deux positions de plus que `,`
-	 * (mesuré) : le curseur se décale d'autant par virgule à sa gauche.
+	 * (mesuré) : le curseur se décale d'autant par virgule réécrite à sa gauche,
+	 * comptée sur la ligne entière (`1,|5` : le chiffre qui suit la virgule est
+	 * APRÈS le curseur, revue). Curseur dans une fraction, un exposant… (sa
+	 * gauche n'est pas un début de la ligne) : rien n'est réécrit, la lecture
+	 * le fera.
 	 */
 	function tidyDecimalCommas() {
 		if (!field) return;
@@ -392,7 +396,11 @@
 		const tidy = withDecimalCommas(value);
 		if (tidy === value) return;
 		const before = field.getValue(0, field.position, 'latex');
-		const position = field.position + 2 * (before.match(/\d,(?=\d)/g)?.length ?? 0);
+		if (!value.startsWith(before)) return;
+		const rewritten = [...value.matchAll(/\d,(?=\d)/g)].filter(
+			(match) => match.index + 1 < before.length
+		).length;
+		const position = field.position + 2 * rewritten;
 		rewriting = true;
 		field.value = tidy;
 		field.position = Math.min(position, field.lastOffset);

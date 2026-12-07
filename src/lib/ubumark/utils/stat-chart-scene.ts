@@ -785,16 +785,24 @@ const BAR_WIDTH = 0.6;
 /** Largeur d'un bâton fin (`asSticks`), en part de sa catégorie */
 const STICK_WIDTH = 0.08;
 
+/** Un bâton n'est jamais plus fin que 3 px, même avec 40 valeurs (revue de V241) */
+const STICK_MIN_PX = 3;
+
 /**
  * Le diagramme en bâtons de la calculatrice (V241) : chaque barre devient un
  * bâton fin, centré au même endroit. Les barres des exercices ne changent pas.
+ * Deux séries ou des barres empilées restent des barres : leurs bâtons se
+ * superposeraient au centre de la catégorie.
  */
 export function asSticks(scene: BarScene): BarScene {
+	if (scene.legend !== null || scene.layers !== undefined) return scene;
+	const bandPx = scene.pixelSize.width / Math.max(1, scene.labels.length);
+	const width = Math.min(BAR_WIDTH, Math.max(STICK_WIDTH, STICK_MIN_PX / bandPx));
 	return {
 		...scene,
 		bars: scene.bars.map((bar) => {
 			const center = (bar.left + bar.right) / 2;
-			return { ...bar, left: center - STICK_WIDTH / 2, right: center + STICK_WIDTH / 2 };
+			return { ...bar, left: center - width / 2, right: center + width / 2 };
 		})
 	};
 }

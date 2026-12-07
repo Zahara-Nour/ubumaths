@@ -29,9 +29,10 @@ describe('withMinusSigns — le signe moins des réponses en texte (V237)', () =
 		expect(withMinusSigns('Tableau de f, de -5 à 5 pas 1')).toBe('Tableau de f, de −5 à 5 pas 1');
 	});
 
-	it('une soustraction : « x - 3 », « 2-x »', () => {
+	it('une soustraction : « x - 3 », « 2-x », « x-2 »', () => {
 		expect(withMinusSigns('x - 3')).toBe('x − 3');
 		expect(withMinusSigns('2-x')).toBe('2−x');
+		expect(withMinusSigns('x-2')).toBe('x−2');
 	});
 
 	it('un trait d’union entre deux mots reste', () => {

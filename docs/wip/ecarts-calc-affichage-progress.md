@@ -53,3 +53,11 @@ Calculatrice, rendu : V236, V237, V238, V239, V240, V241, V242, V243 (`docs/wip/
   `src/lib/components/calculator/__tests__/affichage.svelte.test.ts`. Rendu vu à l'écran
   (Chromium, serveur du worktree) pour les sept. Docs : `calculatrice.md`, `atelier.md`,
   `statistiques.md`, `ubumark.md`.
+- 2026-12-07, revue `code-reviewer` (Sonnet) : corrigés — curseur quand la virgule est tapée au
+  milieu d'un nombre (`1{2,}5`, test rendu déterministe, rouge vérifié) ; bulle dessinée dans le
+  SVG (`foreignObject`), elle suit glisser / zoom, phrase dite par une région `sr-only` ; bâtons
+  de 3 px au moins, deux séries ou couches restent des barres ; `x-2` → `x−2`. Laissés (rares) :
+  virgule dans un `\text{…}` réécrite aussi, pile d'annulation après réécriture du champ.
+- Vu en passant, non inscrit (pas de cas réel) : la calculatrice annonce 40 valeurs au plus pour
+  les bâtons (`MAX_BARS`), le bloc ``barres en refuse au-delà de 30 : entre 31 et 40 valeurs, pas
+  de diagramme.

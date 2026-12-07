@@ -82,7 +82,14 @@ describe('Suites', () => {
 			expect(found).not.toBeNull();
 			return found as HTMLElement;
 		});
-		expect(bubble.getAttribute('aria-label')).toBe('n = 3 ; v(3) = 7');
+		expect(container.querySelector('[role="status"].sr-only')?.textContent).toBe(
+			'n = 3 ; v(3) = 7'
+		);
+		// Au-dessus du point, centrée sur lui
+		const point = target.getBoundingClientRect();
+		const box = bubble.getBoundingClientRect();
+		expect(Math.abs(box.left + box.width / 2 - (point.left + point.width / 2))).toBeLessThan(2);
+		expect(box.bottom).toBeLessThanOrEqual(point.top);
 		await userEvent.unhover(target);
 		await vi.waitFor(() => expect(container.querySelector('.calculatrice-bulle')).toBeNull());
 	});

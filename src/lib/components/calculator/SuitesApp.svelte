@@ -127,8 +127,8 @@
 	let sumBounds = $state<RankBounds>({ from: '', to: '' });
 	/** Le terme touché, à copier : sa suite et son rang */
 	let picked = $state<{ name: string; n: string } | null>(null);
-	/** Le point du nuage sous la souris ou le doigt (V242) : sa bulle, en px du dessin */
-	let hovered = $state<{ name: string; n: number; x: number; y: number } | null>(null);
+	/** Le point du nuage sous la souris ou le doigt (V242) : sa bulle suit le dessin */
+	let hovered = $state<{ name: string; n: number; value: number } | null>(null);
 	/** Le dernier tableau sans refus : il reste affiché sous un refus */
 	let lastTable: Extract<TableOutcome, { kind: 'table' }> | null = null;
 
@@ -192,14 +192,14 @@
 	/** La bulle du point survolé (V242) : « n = 3 ; u(3) = 7 » */
 	const hoveredTerm = $derived.by(() => {
 		if (hovered === null) return null;
-		const { name, n, x, y } = hovered;
+		const { name, n, value } = hovered;
 		const term = termOf(name, (row) => Number(row.x) === n);
 		if (term === null) return null;
 		return {
 			latex: `n = ${term.x}\\ ;\\ ${term.latex}`,
 			spoken: `n = ${term.x} ; ${name}(${term.x}) = ${speakLatexInFrench(term.image.exact)}`,
-			x,
-			y
+			n,
+			value
 		};
 	});
 	/** Ce que la saisie remplit : le tableau, le seuil, la somme ou la suite. */
@@ -460,8 +460,8 @@
 				fill="transparent"
 				class="calculatrice-terme-cible"
 				aria-hidden="true"
-				onpointerenter={() => (hovered = { name: cloud.name, n: point.n, x: at.x, y: at.y })}
-				onpointerdown={() => (hovered = { name: cloud.name, n: point.n, x: at.x, y: at.y })}
+				onpointerenter={() => (hovered = { name: cloud.name, n: point.n, value: point.value })}
+				onpointerdown={() => (hovered = { name: cloud.name, n: point.n, value: point.value })}
 				onpointerleave={(event) => {
 					// Au doigt, la bulle reste jusqu'au point suivant
 					if (event.pointerType === 'mouse') hovered = null;
@@ -469,6 +469,25 @@
 			/>
 		{/each}
 	{/each}
+	{#if hoveredTerm !== null}
+		<!-- La bulle DANS le dessin : elle suit le point au glisser, au zoom, au redimensionnement -->
+		{@const at = transformer.mathToSvg(hoveredTerm.n, hoveredTerm.value)}
+		<foreignObject
+			x={at.x - 150}
+			y={at.y - 52}
+			width="300"
+			height="42"
+			class="pointer-events-none overflow-visible"
+		>
+			<div class="flex h-full items-end justify-center">
+				<div
+					class="calculatrice-bulle rounded-md border border-border bg-background px-2 py-1 text-sm whitespace-nowrap shadow"
+				>
+					{@render math(hoveredTerm.latex)}
+				</div>
+			</div>
+		</foreignObject>
+	{/if}
 {/snippet}
 
 <div class="calculatrice-suites flex min-h-0 flex-1 flex-col gap-2">
@@ -730,17 +749,8 @@
 			<div class="calculatrice-nuage h-full">
 				<GraphSVG analysisMarks={false} overlay={points} xName="n" />
 			</div>
-			{#if hoveredTerm !== null}
-				<div
-					class="calculatrice-bulle pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md border border-border bg-background px-2 py-1 text-sm shadow"
-					style:left="{hoveredTerm.x}px"
-					style:top="{hoveredTerm.y - 10}px"
-					role="status"
-					aria-label={hoveredTerm.spoken}
-				>
-					{@render math(hoveredTerm.latex)}
-				</div>
-			{/if}
+			<!-- Le dessin est masqué aux lecteurs d'écran : la bulle y est dite ici -->
+			<p class="sr-only" role="status">{hoveredTerm?.spoken ?? ''}</p>
 			<div class="absolute top-1 right-1 flex gap-1">
 				<Button
 					variant="outline"

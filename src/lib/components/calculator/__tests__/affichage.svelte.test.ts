@@ -77,6 +77,15 @@ describe('calc-affichage', () => {
 		await vi.waitFor(() => expect(field.value).toBe('0{,}5+1'));
 	});
 
+	it('V236 : une virgule tapée au milieu d’un nombre, le curseur reste juste après elle', async () => {
+		const field = await openCalculs();
+		await userEvent.keyboard('15{ArrowLeft},');
+		// La réécriture d'abord, la frappe suivante ensuite (le cas vu à la revue : `1{2,}5`)
+		await vi.waitFor(() => expect(field.value).toBe('1{,}5'));
+		await userEvent.keyboard('2');
+		await vi.waitFor(() => expect(field.value).toBe('1{,}25'));
+	});
+
 	it('V236 : une virgule qui n’est pas entre deux chiffres ne change pas', async () => {
 		const field = await openCalculs();
 		await userEvent.keyboard('0,');

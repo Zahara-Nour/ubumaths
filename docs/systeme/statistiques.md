@@ -340,7 +340,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/ubumark/utils/comparison-scene.ts`, `src/lib/ubumark/types/stat-chart.ts`.
   À l'écran, barres et boîtes à moustaches sont redessinées à la largeur disponible
   (`src/lib/ubumark/utils/stat-chart-fit.ts`, option `plotWidth` de la scène). `asSticks`
-  (même fichier que la scène) fait de chaque barre un bâton fin centré au même endroit : seule
+  (même fichier que la scène) fait de chaque barre un bâton fin centré au même endroit (3 px au moins ; deux séries ou des couches restent des barres) : seule
   la calculatrice s'en sert (prop `sticks` de `StatChart`, V241).
   Barres empilées (`couches:`, outil 114) : `spec.layers`, une scène à part
   (`buildStackedBarScene`, un morceau par couche non nulle), jamais à construire.
