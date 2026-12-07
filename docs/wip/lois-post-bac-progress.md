@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, L1h codée, avant la PR._
+_Mis à jour le 2026-12-07, L1h codée, revue lue, avant la PR._
 
 - **État** : L1h codée et commitée sur `feat/lois-post-bac-l1h` (non poussée) : tests serveur et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `lint:fast` propre, `test:verifs` lois-post-bac 10/10 (ordi-chrome), docs système à jour (garde verte).
-- **Prochaine action** : relancer la revue `code-reviewer` (Sonnet) sur `git diff origin/main...HEAD -- src e2e` (celle de la session d'avant n'a pas été lue), corriger, pousser, ouvrir la PR, `pnpm pr:merger <n>`.
+- **Prochaine action** : corriger les findings de la revue Sonnet (section L1h, « Revue ») : 1, 2, 3, 6 ; 4 et 5 à juger ; puis pousser, ouvrir la PR, `pnpm pr:merger <n>`.
 - **En attente de David** : le curseur de `m` cité par une ligne de loi ne s'affiche que par le menu de sa carte (« Curseur ») ; l'afficher d'office ?
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
@@ -376,6 +376,22 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
   avant chaque saisie par le pupitre (`#lawLines`).
 - Vu à l'écran : le signe moins de « Avec m = −5 » (trait d'union au départ, corrigé) ; cadre
   élargi pendant le glissé, resserré au relâchement ; refus en rouge à la place du dessin.
+- **Revue Sonnet (2026-12-07), à corriger avant la PR** :
+  1. **Bug** : `.normale Y m s` puis `.normale Y 5 2` (même tête) : `#noteLawLines` (`desk.svelte.ts`)
+     compare les têtes, croit que rien n'a changé et garde la ligne suivie ; `m` glissé à 3, `P(Y ⩽ 5)`
+     donne 0,841 au lieu de 0,500. Détecter la POSE par une commande de loi, pas un changement de
+     tête ; test avec les mêmes nombres.
+  2. **Performance** : `currentLawOf` (appelé par `canWrite`, un `$derived` de `LawHandlesControls`)
+     refait `followLaw` à chaque cran, sans cache ni garde « loi lourde » : le passer par un cache de
+     clé `revision|sliding` (dans `LawFollower` ou le pupitre).
+  3. `LawFollower.keep` jamais appelé ; `#lawLines` et `#follower` survivent à « Repartir de zéro »
+     et au chargement : les vider dans `clear()` / `loaded()`.
+  4. Mineur : `lineStates` (`law-handle-state.svelte.ts`) et `lineCursors` (`LawCdfPair`) jamais
+     purgées (clés par montage de `CalculView`) — purge au démontage, ou accepter.
+  5. Mineur, à confirmer : une valeur qui bouge par un point de figure glissé ne passe pas par
+     `sliding` (cadre qui saute) — vérifier qu'une valeur de loi peut dépendre d'un point.
+  6. Mineur : `<p class="suivi" aria-live>` inséré avec son contenu, mal annoncé : le garder monté
+     (vide quand rien à dire).
 - ⚠️ Ouvert, question à David : `m` cité par une ligne de loi n'est pas un paramètre (une ligne n'est
   pas un objet) : son curseur ne s'affiche que par le menu de sa carte (« Curseur »).
 
