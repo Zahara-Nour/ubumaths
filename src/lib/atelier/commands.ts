@@ -297,6 +297,17 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Servie par l'atelier (`test-command.ts`, chantier lois-post-bac, L2b)
+		'test',
+		{
+			french: 'test',
+			section: 'statistiques',
+			description:
+				'Tester une hypothèse : une proportion, deux proportions, une moyenne (H₁ écrite, seuil facultatif)',
+			example: '.test p > 0,5 ; 58 sur 100'
+		}
+	],
+	[
 		'filter',
 		{
 			french: 'filtrer',
@@ -577,6 +588,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'cross',
 	'filter',
 	'compare',
+	// `.test` (lois-post-bac, L2b) : lit H₁, des noms de listes et des données
+	'test',
 	'binomial',
 	'geometric',
 	'uniform',

@@ -1,0 +1,547 @@
+/**
+ * Atelier — `.test`, un test d'hypothèse écrit par son hypothèse alternative H₁
+ *
+ * Chantier lois-post-bac, PR L2b (phase 0 : `docs/wip/lois-post-bac-phase0-lot2.md`
+ * § 1). L'élève écrit H₁ avec son signe (Q-L2-1) : `≠` bilatéral, `>` ou `<`
+ * unilatéral ; H₀ s'en déduit, toujours avec « = ». Les données suivent après
+ * un `;`, le seuil est facultatif et peut être écrit n'importe où (`au seuil 5 %`).
+ *
+ * L2b sert trois tests : une proportion, deux proportions, une moyenne à σ
+ * connu (test z). Student (L2c) et le khi-deux (L2e) sont refusés d'une phrase
+ * qui le dit.
+ *
+ * La réponse est toujours bâtie pareil (D8) : le test et son côté, H₀ et H₁,
+ * les conditions, les grandeurs et l'erreur-type, la statistique et sa loi sous
+ * H₀, la p-valeur ; puis la région de rejet et la décision si un seuil est
+ * donné, une lecture de la p-valeur sinon (D2). Jamais « on accepte H₀ »,
+ * jamais de phrase sur le monde réel.
+ *
+ * Le calcul vient de `statistics/hypothesis-tests.ts` (L2a) ; ce module lit la
+ * ligne et écrit la réponse. Il ne dessine rien (le dessin du test : L2d) : la
+ * réponse est la même dans l'Atelier et dans `pnpm math`.
+ *
+ * @module atelier/test-command
+ */
+
+import type { CalcHolder } from '#lib/conduite/holder.ts';
+import { isList, isQualitative } from './types';
+import {
+	criticalValue,
+	MIN_TRIALS,
+	meanZTest,
+	proportionTest,
+	twoProportionsTest,
+	type Alternative,
+	type TestCondition,
+	type TestResult
+} from '#lib/statistics/hypothesis-tests.ts';
+import { sampleSummary } from '#lib/statistics/sample.ts';
+import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
+import { smallProbabilityText } from '#lib/statistics/probability-text.ts';
+import { roundNumber } from '#lib/statistics/rounding.ts';
+
+// =============================================================================
+// Types
+// =============================================================================
+
+export type TestCommandResult =
+	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
+
+type Refusal = { readonly ok: false; readonly message: string };
+
+/** Ce que teste H₁ : un paramètre, ou la comparaison de deux */
+type Parameter = 'p' | 'μ' | 'p1' | 'μ1';
+
+/** Un nombre lu dans la ligne, avec son écriture pour la réponse (`1/6`, `0,5`) */
+interface ReadNumber {
+	readonly value: number;
+	readonly written: string;
+}
+
+interface Hypothesis {
+	readonly parameter: Parameter;
+	readonly alternative: Alternative;
+	/** La valeur de H₀ ; absente pour une comparaison (p₁ = p₂) */
+	readonly value?: ReadNumber;
+}
+
+/** Un test calculé, prêt à écrire (les lignes propres au test, puis le tronc commun) */
+interface WrittenTest {
+	readonly title: string;
+	readonly hypotheses: string;
+	/** Les conditions non remplies, dites en tête (Q-L2-3) ; vide si toutes le sont */
+	readonly warning: string | null;
+	readonly conditions: string;
+	readonly quantities: string;
+	readonly statistic: string;
+	readonly result: TestResult;
+	/** Lignes après la p-valeur (p-valeur exacte, Q-L2-3) */
+	readonly extra: readonly string[];
+}
+
+// =============================================================================
+// Constantes
+// =============================================================================
+
+const HYPOTHESIS_USAGE = 'Écris l’hypothèse H₁, par exemple p > 0,5, μ ≠ 12 ou p1 ≠ p2.';
+
+const NOT_EQUAL_ONLY =
+	'H₁ s’écrit avec >, < ou ≠ : H₀ est toujours « = » (par exemple p > 0,5, μ ≠ 12).';
+
+const PROPORTION_USAGE =
+	'Écris les données ainsi : .test p > 0,5 ; 58 sur 100 (58 réussites sur 100 tirages).';
+
+const TWO_PROPORTIONS_USAGE =
+	'Écris les données des deux échantillons ainsi : .test p1 ≠ p2 ; 58 sur 100 ; 45 sur 110.';
+
+const MEAN_USAGE =
+	'Écris les données ainsi : une liste (.test μ ≠ 12 ; L ; σ = 1,2) ou un résumé (.test μ ≠ 12 ; moyenne 11,6 ; n 30 ; σ = 1,2).';
+
+const STUDENT_LATER =
+	'Sans σ, c’est le test de Student : il n’est pas encore dans l’Atelier. Si σ est connu, écris-le : .test μ ≠ 12 ; L ; σ = 1,2.';
+
+const TWO_MEANS_LATER =
+	'La comparaison de deux moyennes (test de Student) n’est pas encore dans l’Atelier.';
+
+const CHI_SQUARED_LATER =
+	'Le test du khi-deux (adéquation, indépendance) n’est pas encore dans l’Atelier.';
+
+const LEVEL_RANGE = 'Le seuil est strictement entre 0 % et 100 %, par exemple au seuil 5 %.';
+
+/** `au seuil 5 %`, `au seuil de 1 %`, `au risque 0,05`, n'importe où dans la ligne */
+const LEVEL = /(^|[\s;])au\s+(?:seuil|risque)\s+(?:de\s+)?(-?[\d.,]+)\s*(%?)/i;
+
+/** Ce qui sépare le paramètre de sa valeur ; `<>` et `!=` avant `<` */
+const SIGNS: readonly (readonly [string, Alternative | 'large'])[] = [
+	['<>', 'two-sided'],
+	['!=', 'two-sided'],
+	['≠', 'two-sided'],
+	['>=', 'large'],
+	['<=', 'large'],
+	['⩾', 'large'],
+	['⩽', 'large'],
+	['≥', 'large'],
+	['≤', 'large'],
+	['>', 'greater'],
+	['<', 'less']
+];
+
+const SIDES: Readonly<Record<Alternative, string>> = {
+	'two-sided': 'bilatéral',
+	greater: 'unilatéral à droite',
+	less: 'unilatéral à gauche'
+};
+
+const SYMBOLS: Readonly<Record<Alternative, string>> = {
+	'two-sided': '≠',
+	greater: '>',
+	less: '<'
+};
+
+/** Les graphies d'un paramètre, accents et indices retirés */
+const PARAMETERS: Readonly<Record<string, Parameter | 'p2' | 'μ2'>> = {
+	p: 'p',
+	μ: 'μ',
+	mu: 'μ',
+	p1: 'p1',
+	p2: 'p2',
+	μ1: 'μ1',
+	μ2: 'μ2',
+	mu1: 'μ1',
+	mu2: 'μ2'
+};
+
+// =============================================================================
+// Fonctions — lecture
+// =============================================================================
+
+/** Accents retirés, en minuscules : `adéquation` → `adequation` */
+function plainLower(text: string): string {
+	return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+/** `p₁`, `p_1`, `P1` → `p1` ; `MU` → `mu` */
+function parameterOf(text: string): Parameter | 'p2' | 'μ2' | undefined {
+	const key = text.replace(/₁/g, '1').replace(/₂/g, '2').replace(/_/g, '').toLowerCase();
+	return PARAMETERS[key];
+}
+
+/** `0,5`, `−3,2`, `1/6`, `12` ; null si ce n'est pas un nombre */
+function readNumber(text: string): ReadNumber | null {
+	const clean = text.trim().replace(/−/g, '-').replace(/\s+/g, '');
+	const fraction = /^(-?\d+)\/(\d+)$/.exec(clean);
+	if (fraction !== null) {
+		const value = Number(fraction[1]) / Number(fraction[2]);
+		if (!Number.isFinite(value)) return null;
+		return { value, written: clean.replace('-', '−') };
+	}
+	if (!/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(clean)) return null;
+	const value = Number(clean.replace(',', '.'));
+	return Number.isFinite(value) ? { value, written: written(value) } : null;
+}
+
+/** Un nombre écrit à la française, vrai signe moins */
+function written(value: number): string {
+	return formatStatNumber(value, 'fr');
+}
+
+/** Le seuil retiré de la ligne : α dans ]0 ; 1[, ou un refus */
+function readLevel(argument: string): { rest: string; alpha: number | null } | Refusal {
+	const match = LEVEL.exec(argument);
+	if (match === null) return { rest: argument, alpha: null };
+	const number = readNumber(match[2]);
+	if (number === null) return { ok: false, message: LEVEL_RANGE };
+	// `5 %` ou `0,05` ; `5` sans % se lit aussi en pourcentage
+	const alpha = match[3] === '%' || number.value >= 1 ? number.value / 100 : number.value;
+	if (!(alpha > 0 && alpha < 1)) return { ok: false, message: LEVEL_RANGE };
+	const rest =
+		argument.slice(0, match.index) + match[1] + argument.slice(match.index + match[0].length);
+	return { rest, alpha };
+}
+
+/** `p > 0,5`, `μ ≠ 12`, `p1 ≠ p2` */
+function readHypothesis(text: string): Hypothesis | Refusal {
+	const refusal = { ok: false as const, message: HYPOTHESIS_USAGE };
+	for (const [sign, alternative] of SIGNS) {
+		const at = text.indexOf(sign);
+		if (at === -1) continue;
+		if (alternative === 'large') return { ok: false, message: NOT_EQUAL_ONLY };
+		const left = parameterOf(text.slice(0, at).trim());
+		const right = text.slice(at + sign.length).trim();
+		if (left === undefined || right === '') return refusal;
+		if (left === 'p1' || left === 'μ1') {
+			const partner = parameterOf(right);
+			if (partner !== (left === 'p1' ? 'p2' : 'μ2')) return refusal;
+			return { parameter: left, alternative };
+		}
+		if (left !== 'p' && left !== 'μ') return refusal;
+		const value = readNumber(right);
+		if (value === null) return refusal;
+		return { parameter: left, alternative, value };
+	}
+	return refusal;
+}
+
+/** `58 sur 100`, `1 200 sur 6 000` */
+function readCount(text: string): { successes: number; trials: number } | null {
+	const match = /^([\d\s ]+?)\s*sur\s*([\d\s ]+)$/.exec(text.trim());
+	if (match === null) return null;
+	const successes = Number(match[1].replace(/\s| /g, ''));
+	const trials = Number(match[2].replace(/\s| /g, ''));
+	return Number.isSafeInteger(successes) && Number.isSafeInteger(trials)
+		? { successes, trials }
+		: null;
+}
+
+/** `58 sur 40`, `0 sur 0` : le refus, ou null si les nombres vont */
+function countProblem(count: { successes: number; trials: number }): string | null {
+	if (count.trials < 1) return 'Il faut au moins un tirage : par exemple 58 sur 100.';
+	if (count.successes > count.trials) {
+		return `${written(count.successes)} réussites sur ${written(count.trials)} : il ne peut pas y en avoir plus que de tirages.`;
+	}
+	return null;
+}
+
+// =============================================================================
+// Fonctions — écriture
+// =============================================================================
+
+/**
+ * Une grandeur intermédiaire, à 3 chiffres significatifs et au moins 2
+ * décimales : `= 0,05`, `≈ 0,0494`, `≈ 12,43`
+ */
+function quantity(value: number): string {
+	if (value === 0) return '= 0';
+	const magnitude = Math.floor(Math.log10(Math.abs(value)));
+	const places = Math.min(12, Math.max(2, 2 - magnitude));
+	const rounded = roundNumber(value, places);
+	const exact = Math.abs(rounded - value) <= 1e-9 * Math.max(1, Math.abs(value));
+	return `${exact ? '=' : '≈'} ${written(rounded)}`;
+}
+
+/** Une valeur critique à 3 décimales : `1,645`, `1,96`, `−2,045` */
+function critical(value: number): string {
+	return written(roundNumber(value, 3));
+}
+
+/** Une p-valeur : `≈ 0,055`, `≈ 0,0061`, `≈ 4,2 × 10⁻⁵`, `< 10⁻³⁰⁰`, `≈ 1` — jamais « = 0 » */
+function pValueText(p: number): string {
+	if (p <= 0) return '< 10⁻³⁰⁰';
+	if (p >= 0.9995) return '≈ 1';
+	if (p < 0.01) return `≈ ${smallProbabilityText(p, 'fr')}`;
+	return `≈ ${written(roundNumber(p, 3))}`;
+}
+
+/** « 5,5 % des cas environ », « moins de 0,1 % des cas » */
+function frequencyText(p: number): string {
+	if (p < 0.001) return 'moins de 0,1 % des cas';
+	return `${written(Number((p * 100).toPrecision(2)))} % des cas environ`;
+}
+
+/** `n = 100 ⩾ 30`, `n × p₀ = 2 < 5`, `n₁ × f ≈ 49,05 ⩾ 5` */
+function conditionText(condition: TestCondition): string {
+	return `${condition.label} ${formatApproxValue(condition.value, 'fr')} ${condition.met ? '⩾' : '<'} ${condition.minimum}`;
+}
+
+function conditionsLines(
+	conditions: readonly TestCondition[],
+	exactGiven: boolean
+): { warning: string | null; line: string } {
+	const unmet = conditions.filter((c) => !c.met);
+	const line = `Conditions : ${conditions.map(conditionText).join(' ; ')} : ${unmet.length === 0 ? 'remplies' : 'non remplies'}.`;
+	if (unmet.length === 0) return { warning: null, line };
+	const after = exactGiven
+		? 'la loi normale approche mal z, la p-valeur exacte est donnée plus bas.'
+		: 'la loi normale approche mal z.';
+	return { warning: `Attention : ${unmet.map(conditionText).join(' ; ')} : ${after}`, line };
+}
+
+/** `P(Z ⩾ 1,6)`, `P(Z ⩽ −1,6)`, `P(|Z| ⩾ 1,6)` */
+function eventText(alternative: Alternative, statistic: string): string {
+	switch (alternative) {
+		case 'greater':
+			return `P(Z ⩾ ${statistic})`;
+		case 'less':
+			return `P(Z ⩽ ${statistic})`;
+		case 'two-sided':
+			return `P(|Z| ⩾ ${statistic.replace(/^−/, '')})`;
+	}
+}
+
+/** La réponse entière, bâtie pareil pour tous les tests (D8) */
+function answerText(test: WrittenTest, alpha: number | null): string {
+	const { result } = test;
+	const shownStatistic = formatApproxValue(result.statistic, 'fr');
+	const p = result.pValue;
+	const lines = [
+		...(test.warning === null ? [] : [test.warning]),
+		`${test.title}, ${SIDES[result.alternative]}`,
+		test.hypotheses,
+		test.conditions,
+		test.quantities,
+		`Statistique : ${test.statistic} ${shownStatistic} ; sous H₀, Z suit N(0 ; 1).`,
+		`p-valeur : ${eventText(result.alternative, shownStatistic.slice(2))} ${pValueText(p)}`,
+		...test.extra
+	];
+	if (alpha === null) {
+		lines.push(
+			`Lecture : si H₀ était vraie, un écart au moins aussi grand arriverait dans ${frequencyText(p)}.`
+		);
+		return lines.join('\n');
+	}
+	const percent = `${written(roundNumber(alpha * 100, 6))} %`;
+	const c = criticalValue(result.law, result.alternative, alpha);
+	const region =
+		result.alternative === 'two-sided'
+			? `|z| > ${critical(c)}`
+			: `z ${result.alternative === 'greater' ? '>' : '<'} ${critical(c)}`;
+	const rejected = p < alpha;
+	lines.push(
+		`Région de rejet au seuil ${percent} : ${region}.`,
+		`p ${pValueText(p)} ${rejected ? '<' : '⩾'} ${written(alpha)} : au seuil de ${percent}, on ${rejected ? 'rejette' : 'ne rejette pas'} H₀.`
+	);
+	return lines.join('\n');
+}
+
+// =============================================================================
+// Fonctions — les tests
+// =============================================================================
+
+function oneProportion(hypothesis: Hypothesis, data: readonly string[]): WrittenTest | Refusal {
+	const p0 = hypothesis.value as ReadNumber;
+	if (!(p0.value > 0 && p0.value < 1)) {
+		return {
+			ok: false,
+			message: `p₀ = ${p0.written} : une proportion se teste strictement entre 0 et 1.`
+		};
+	}
+	if (data.length !== 1) return { ok: false, message: PROPORTION_USAGE };
+	const count = readCount(data[0]);
+	if (count === null) return { ok: false, message: PROPORTION_USAGE };
+	const problem = countProblem(count);
+	if (problem !== null) return { ok: false, message: problem };
+
+	const result = proportionTest(count.successes, count.trials, p0.value, hypothesis.alternative);
+	const exact =
+		result.conditions.some((c) => !c.met) && result.exactPValue !== null
+			? result.exactPValue
+			: null;
+	const conditions = conditionsLines(result.conditions, exact !== null);
+	return {
+		title: 'Test d’une proportion',
+		hypotheses: `H₀ : p = ${p0.written}    H₁ : p ${SYMBOLS[hypothesis.alternative]} ${p0.written}`,
+		warning: conditions.warning,
+		conditions: conditions.line,
+		quantities: `f ${quantity(result.frequency)}   erreur-type √(p₀(1 − p₀)/n) ${quantity(result.standardError ?? NaN)}`,
+		statistic: 'z = (f − p₀) / erreur-type',
+		result,
+		extra:
+			exact === null
+				? []
+				: [
+						`p-valeur exacte, par la loi binomiale B(${written(count.trials)} ; ${p0.written}) : ${pValueText(exact)}`
+					]
+	};
+}
+
+function twoProportions(hypothesis: Hypothesis, data: readonly string[]): WrittenTest | Refusal {
+	if (data.length !== 2) return { ok: false, message: TWO_PROPORTIONS_USAGE };
+	const counts = data.map(readCount);
+	const [first, second] = counts;
+	if (first === null || second === null) return { ok: false, message: TWO_PROPORTIONS_USAGE };
+	for (const count of [first, second]) {
+		const problem = countProblem(count);
+		if (problem !== null) return { ok: false, message: problem };
+	}
+	const outcome = twoProportionsTest(first, second, hypothesis.alternative);
+	if (!outcome.ok) return outcome;
+	const result = outcome.value;
+	const conditions = conditionsLines(result.conditions, false);
+	const [f1, f2] = result.frequencies;
+	return {
+		title: 'Test de comparaison de deux proportions',
+		hypotheses: `H₀ : p₁ = p₂    H₁ : p₁ ${SYMBOLS[hypothesis.alternative]} p₂`,
+		warning: conditions.warning,
+		conditions: conditions.line,
+		quantities: [
+			`f₁ ${quantity(f1)}`,
+			`f₂ ${quantity(f2)}`,
+			`proportion commune f = (k₁ + k₂)/(n₁ + n₂) ${quantity(result.pooledFrequency)}`,
+			`erreur-type √(f(1 − f)(1/n₁ + 1/n₂)) ${quantity(result.standardError ?? NaN)}`
+		].join('   '),
+		statistic: 'z = (f₁ − f₂) / erreur-type',
+		result,
+		extra: []
+	};
+}
+
+/** Les données d'un test de moyenne : une liste, ou un résumé ; σ */
+function meanData(
+	atelier: CalcHolder,
+	data: readonly string[]
+): { count: number; mean: number; sigma: ReadNumber | null; student: boolean } | Refusal {
+	let listName: string | null = null;
+	let mean: number | null = null;
+	let count: number | null = null;
+	let sigma: ReadNumber | null = null;
+	let student = false;
+	for (const part of data) {
+		const keyed = /^(moyenne|sigma|σ|n|s)\s*(?:=\s*)?(\S.*)$/i.exec(part);
+		if (keyed !== null) {
+			const key = keyed[1].toLowerCase();
+			const number = readNumber(keyed[2]);
+			if (number === null) return { ok: false, message: MEAN_USAGE };
+			if (key === 'moyenne') mean = number.value;
+			else if (key === 'n') count = number.value;
+			else if (key === 's') student = true;
+			else sigma = number;
+			continue;
+		}
+		if (listName !== null || /\s/.test(part)) return { ok: false, message: MEAN_USAGE };
+		listName = part;
+	}
+
+	if (listName !== null) {
+		if (mean !== null || count !== null) return { ok: false, message: MEAN_USAGE };
+		const object = atelier.get(listName);
+		if (object === undefined || !isList(object)) {
+			return { ok: false, message: `« ${listName} » n’est pas une liste de l’atelier.` };
+		}
+		if (isQualitative(object)) {
+			return {
+				ok: false,
+				message: `${object.name} est une liste qualitative : un test de moyenne demande des nombres. Deux listes de mots se croisent : .croiser L M.`
+			};
+		}
+		if (object.status !== 'ok') {
+			return {
+				ok: false,
+				message: object.message ?? `« ${object.name} » ne peut pas être lue pour le moment.`
+			};
+		}
+		if (object.values.length === 0) {
+			return { ok: false, message: `« ${object.name} » n’a pas encore de valeurs.` };
+		}
+		const summary = sampleSummary(object.values);
+		return { count: summary.count, mean: summary.mean, sigma, student };
+	}
+	if (mean === null || count === null) return { ok: false, message: MEAN_USAGE };
+	if (!(Number.isInteger(count) && count >= 1)) {
+		return { ok: false, message: `n = ${written(count)} : l’effectif est un entier ⩾ 1.` };
+	}
+	return { count, mean, sigma, student };
+}
+
+function oneMean(
+	atelier: CalcHolder,
+	hypothesis: Hypothesis,
+	data: readonly string[]
+): WrittenTest | Refusal {
+	const mu0 = hypothesis.value as ReadNumber;
+	if (data.length === 0) return { ok: false, message: MEAN_USAGE };
+	const read = meanData(atelier, data);
+	if ('ok' in read) return read;
+	if (read.sigma === null || read.student) return { ok: false, message: STUDENT_LATER };
+	const sigma = read.sigma;
+	if (!(sigma.value > 0)) {
+		return {
+			ok: false,
+			message: `σ = ${sigma.written} : l’écart type σ doit être strictement positif.`
+		};
+	}
+	const result = meanZTest(
+		{ count: read.count, mean: read.mean },
+		sigma.value,
+		mu0.value,
+		hypothesis.alternative
+	);
+	const values = `${written(read.count)} ${read.count === 1 ? 'valeur' : 'valeurs'}`;
+	return {
+		title: 'Test d’une moyenne, σ connu (test z)',
+		hypotheses: `H₀ : μ = ${mu0.written}    H₁ : μ ${SYMBOLS[hypothesis.alternative]} ${mu0.written}`,
+		warning: null,
+		conditions:
+			read.count >= MIN_TRIALS
+				? `Conditions : ${values}.`
+				: `Conditions : ${values} ; le test suppose une population de loi normale, ou un échantillon assez grand (n ⩾ ${MIN_TRIALS}).`,
+		quantities: `x̄ ${quantity(read.mean)}   σ ${quantity(sigma.value)}   erreur-type σ/√n ${quantity(result.standardError ?? NaN)}`,
+		statistic: 'z = (x̄ − μ₀) / erreur-type',
+		result,
+		extra: []
+	};
+}
+
+/** `.test …` */
+export function testCommand(atelier: CalcHolder, argument: string): TestCommandResult {
+	const level = readLevel(argument.trim());
+	if ('ok' in level) return level;
+	const parts = level.rest
+		.split(';')
+		.map((part) => part.trim())
+		.filter((part) => part !== '');
+	if (parts.length === 0) return { ok: false, message: HYPOTHESIS_USAGE };
+	const head = plainLower(parts[0]);
+	if (head.startsWith('adequation') || head.startsWith('independance')) {
+		return { ok: false, message: CHI_SQUARED_LATER };
+	}
+	const hypothesis = readHypothesis(parts[0]);
+	if ('ok' in hypothesis) return hypothesis;
+	const data = parts.slice(1);
+
+	let test: WrittenTest | Refusal;
+	switch (hypothesis.parameter) {
+		case 'p':
+			test = oneProportion(hypothesis, data);
+			break;
+		case 'p1':
+			test = twoProportions(hypothesis, data);
+			break;
+		case 'μ':
+			test = oneMean(atelier, hypothesis, data);
+			break;
+		case 'μ1':
+			return { ok: false, message: TWO_MEANS_LATER };
+	}
+	if ('ok' in test) return test;
+	return { ok: true, text: answerText(test, level.alpha) };
+}
