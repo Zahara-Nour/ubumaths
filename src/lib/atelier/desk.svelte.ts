@@ -25,9 +25,13 @@ import {
 	runReciprocal,
 	promote,
 	derivativeNote,
+	followLaw,
+	followedLawLine,
 	type Alternative,
-	type CalcResult
+	type CalcResult,
+	type FollowedLaw
 } from '#lib/conduite/line.ts';
+import { LawFollower } from './law-follow';
 import { type CalcSession } from './calcul';
 import { summarizeList, summarizeTable } from '#lib/statistics/describe.ts';
 import { formatLawIndicators, formatStatNumber, formatSummary } from '#lib/statistics/format.ts';
@@ -355,6 +359,16 @@ export class CalcDesk {
 	 */
 	download: (entries: readonly Entry[], format: ExportFormat) => void = downloadHistory;
 
+	/** Le dessin des lignes de loi qui suivent un curseur (L1h, Q-H-1) */
+	readonly #follower = new LawFollower();
+
+	/**
+	 * La ligne qui a posé la loi retenue de chaque variable, quand elle cite des
+	 * valeurs (`.normale Y m s`), et la tête retenue depuis (L1h, Q-H-2 : la loi
+	 * retenue est celle du moment). Une autre loi posée pour la variable l'efface.
+	 */
+	readonly #lawLines = new Map<string, { readonly line: string; head: string }>();
+
 	constructor(atelier: Atelier, engine: WebReplEngine = new WebReplEngine()) {
 		this.atelier = atelier;
 		this.session = { atelier, engine };
@@ -623,8 +637,12 @@ export class CalcDesk {
 			if (typed) this.#exportTyped(text);
 			return;
 		}
+		// `P(Y ⩽ 12)` tapé après qu'on a glissé `m` : la loi du moment (L1h, Q-H-2)
+		this.#followLaws();
+		const lawsBefore = new Map(this.atelier.memory.laws);
 		// Une ligne = une étape (lot 5) ; un calcul qui ne change rien n'en fait pas
 		const result = this.#step(lineStepLabel(text), () => runInput(this.session, text, 'text'));
+		this.#noteLawLines(text, lawsBefore);
 		if (result.kind === 'vide') {
 			this.#pendingStep = null;
 			return;
@@ -646,6 +664,62 @@ export class CalcDesk {
 		});
 		this.draft = '';
 		this.notice = null;
+	}
+
+	/**
+	 * La loi refaite de la ligne `entry` avec les valeurs du moment (L1h, Q-H-1),
+	 * ou `null` : la ligne ne dessine pas de loi, ou ne suit aucune valeur. Lit
+	 * l'état de l'atelier : une vue qui l'appelle suit les curseurs.
+	 */
+	followedLaw(entry: Entry): FollowedLaw | null {
+		if (entry.chart?.kind !== 'loi') return null;
+		const moment = { revision: this.atelier.revision, sliding: this.atelier.sliding };
+		return this.#follower.follow(entry.id, entry.label, this.session, moment);
+	}
+
+	/**
+	 * La loi de `variable` telle que la lira la prochaine ligne (L1h, Q-H-2) :
+	 * celle du moment quand elle suit des valeurs, sinon la loi retenue. Ne
+	 * change rien (« Écrire » des poignées la compare à la loi dessinée).
+	 */
+	currentLawOf(variable: string): string | undefined {
+		const retained = this.atelier.lawOf(variable);
+		const followed = this.#lawLines.get(variable);
+		if (followed === undefined || retained !== followed.head) return retained;
+		const law = followLaw(this.session, followed.line);
+		return law?.ok === true ? law.head : retained;
+	}
+
+	/**
+	 * Retenir la ligne qui vient de poser une loi qui cite des valeurs (L1h) ; une
+	 * loi posée autrement pour la même variable ne suit plus l'ancienne ligne.
+	 */
+	#noteLawLines(text: string, before: ReadonlyMap<string, string>): void {
+		const follows = followedLawLine(this.session, text) !== null;
+		for (const [variable, head] of this.atelier.memory.laws) {
+			if (before.get(variable) === head) continue;
+			if (follows) this.#lawLines.set(variable, { line: text, head });
+			else this.#lawLines.delete(variable);
+		}
+	}
+
+	/**
+	 * La loi retenue de chaque variable posée par une ligne qui cite des valeurs,
+	 * refaite avec les valeurs du moment (L1h, Q-H-2). Une valeur interdite (`s`
+	 * glissé à 0) laisse la dernière loi permise ; une loi retenue changée
+	 * autrement (« Repartir de zéro », une autre ligne) n'est plus suivie.
+	 */
+	#followLaws(): void {
+		for (const [variable, followed] of this.#lawLines) {
+			if (this.atelier.lawOf(variable) !== followed.head) {
+				this.#lawLines.delete(variable);
+				continue;
+			}
+			const law = followLaw(this.session, followed.line);
+			if (law?.ok !== true || law.head === followed.head) continue;
+			this.atelier.rememberLaw(variable, law.head);
+			followed.head = law.head;
+		}
 	}
 
 	/**

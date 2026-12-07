@@ -878,6 +878,7 @@ export class Atelier {
 			return { ok: true, object: current, recomputed: [] };
 		}
 		// Tout un glissé = UNE étape (lot 5, PR 2) : fermée au relâchement (`endGesture`)
+		this.#sliding = true;
 		return this.step(
 			`curseur de ${displayName(name)}`,
 			() => this.update(name, written, 'text'),
@@ -1151,7 +1152,20 @@ export class Atelier {
 	/** Fermer le geste continu en cours : le prochain fera une nouvelle étape. */
 	endGesture(): void {
 		this.#draggedPoint = null;
+		this.#sliding = false;
 		this.#history.seal();
+	}
+
+	/** Le curseur d'une valeur est-il en plein glissé (`slideTo` jusqu'à `endGesture`) ? */
+	#sliding = $state(false);
+
+	/**
+	 * Un curseur de valeur est-il en plein glissé ? Une loi qui suit le curseur
+	 * (L1h) ne rétrécit son dessin qu'au relâchement, et une loi lourde à
+	 * calculer ne se redessine qu'à ce moment-là.
+	 */
+	get sliding(): boolean {
+		return this.#sliding;
 	}
 
 	/**

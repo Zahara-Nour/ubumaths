@@ -79,11 +79,12 @@
 
 	/**
 	 * « Écrire » sous les poignées de l'aire (L1g, Q-G-2) : la probabilité
-	 * trouvée, en bas de l'historique, comme tapée — si la loi retenue est encore
-	 * celle de la ligne (sinon `P(…)` lirait une autre loi).
+	 * trouvée, en bas de l'historique, comme tapée — si la loi que lira la ligne
+	 * est encore celle du dessin (sinon `P(…)` lirait une autre loi). Une loi qui
+	 * suit un curseur (L1h, Q-H-2) : celle du moment.
 	 */
 	provideLawWriter({
-		canWrite: (variable, head) => desk.session.atelier.lawOf(variable) === head,
+		canWrite: (variable, head) => desk.currentLawOf(variable) === head,
 		write: (line) => {
 			desk.write(line);
 		}
@@ -184,9 +185,9 @@
 	 */
 	const lineCdf = new SvelteMap<number, boolean>();
 
-	/** La ligne dessine-t-elle une loi qui peut montrer F ? */
-	function hasCdf(entry: Entry): boolean {
-		return entry.chart?.kind === 'loi' && entry.chart.cdfChart !== undefined;
+	/** Le dessin d'une ligne de loi peut-il montrer F ? */
+	function hasCdf(chart: StatChartScene): boolean {
+		return chart.kind === 'loi' && chart.cdfChart !== undefined;
 	}
 
 	function cdfShownOf(entry: Entry): boolean {
@@ -197,10 +198,16 @@
 		lineCdf.set(entry.id, !cdfShownOf(entry));
 	}
 
-	/** Le dessin de la ligne, F montrée ou repliée selon son bouton */
+	/**
+	 * Le dessin de la ligne, F montrée ou repliée selon son bouton ; une loi porte
+	 * sa ligne (`lineKey`, L1h) : quand elle suit un curseur, ses poignées et le
+	 * curseur de F restent où on les a laissés
+	 */
 	function shownChart(chart: StatChartScene, entry: Entry): StatChartScene {
-		if (chart.kind !== 'loi' || chart.cdfChart === undefined) return chart;
-		return { ...chart, cdfHidden: !cdfShownOf(entry) };
+		if (chart.kind !== 'loi') return chart;
+		const lineKey = `${uid}-ligne-${entry.id}`;
+		if (chart.cdfChart === undefined) return { ...chart, lineKey };
+		return { ...chart, lineKey, cdfHidden: !cdfShownOf(entry) };
 	}
 
 	/** Les étapes à montrer : le résumé seulement si la ligne en a un. */
@@ -904,21 +911,38 @@
 				<!-- Le graphique d'une simulation (Q80) : sous la ligne, à côté des
 				     nombres qu'il illustre -->
 				{#if entry.chart !== undefined}
-					<div class="tableau">
-						{#if hasCdf(entry)}
-							<!-- « Répartition » (L1f-b) : F à côté de la loi, avec son curseur -->
-							<div class="redaction">
-								<button
-									type="button"
-									class="choix"
-									aria-pressed={cdfShownOf(entry)}
-									onclick={() => toggleCdf(entry)}
-									><span class="coche" aria-hidden="true">✓</span>Répartition</button
-								>
-							</div>
-						{/if}
-						<StatChart scene={shownChart(entry.chart, entry)} />
-					</div>
+					<!-- Une loi qui cite des valeurs suit leurs curseurs (L1h, Q-H-1) : le
+					     dessin seul, la réponse de la ligne reste -->
+					{@const followed = desk.followedLaw(entry)}
+					{@const chart = followed?.ok === true ? followed.chart : entry.chart}
+					<!-- Annoncés au relâchement du curseur, pas à chaque cran -->
+					{#if followed !== null && !followed.ok}
+						<!-- Une valeur interdite (`s` glissé à 0) : le refus à la place du dessin -->
+						<p class="suivi refus" aria-live="polite" aria-busy={desk.atelier.sliding}>
+							{followed.message}
+						</p>
+					{:else}
+						<div class="tableau">
+							{#if followed !== null && followed.sentence !== entry.text}
+								<p class="suivi" aria-live="polite" aria-busy={desk.atelier.sliding}>
+									{followed.text}
+								</p>
+							{/if}
+							{#if hasCdf(chart)}
+								<!-- « Répartition » (L1f-b) : F à côté de la loi, avec son curseur -->
+								<div class="redaction">
+									<button
+										type="button"
+										class="choix"
+										aria-pressed={cdfShownOf(entry)}
+										onclick={() => toggleCdf(entry)}
+										><span class="coche" aria-hidden="true">✓</span>Répartition</button
+									>
+								</div>
+							{/if}
+							<StatChart scene={shownChart(chart, entry)} />
+						</div>
+					{/if}
 				{/if}
 			</li>
 		{/each}
@@ -1176,6 +1200,15 @@
 		flex-basis: 100%;
 		font-size: 0.8125rem;
 		color: var(--color-muted-foreground);
+	}
+
+	/* La loi refaite avec les valeurs du moment (L1h) : « Avec m = 11 : … » */
+	.suivi {
+		margin: 0.5rem 0 0;
+		font-size: 0.875rem;
+	}
+	.suivi.refus {
+		color: var(--color-destructive);
 	}
 
 	/* Un tableau déborde en largeur bien plus qu'une formule : il défile dans

@@ -14,6 +14,7 @@ import {
 	handleEventText,
 	handleMarks,
 	handleProbability,
+	keptHandleValues,
 	moveHandle,
 	stepHandle,
 	type HandleKey,
@@ -34,9 +35,10 @@ export class LawHandleState {
 	/** « P(1,25 ⩽ Y ⩽ 2) ≈ 0,083 », comme tapée */
 	probability = $derived.by(() => handleProbability(this.handles, this.values));
 
-	constructor(handles: LawHandles) {
+	/** `kept` : les nombres d'une scène d'avant de la même ligne (L1h) */
+	constructor(handles: LawHandles, kept?: readonly number[]) {
 		this.handles = handles;
-		this.values = [...handles.start];
+		this.values = kept === undefined ? [...handles.start] : keptHandleValues(handles, kept);
 	}
 
 	/** La poignée `role` glissée en x */
@@ -67,8 +69,26 @@ export class LawHandleState {
 /** Un état par jeu de poignées (une ligne) : replier ou montrer F ne le remet pas au départ */
 const states = new WeakMap<LawHandles, LawHandleState>();
 
-/** L'état des poignées de cette ligne, créé à la première demande */
-export function handleStateFor(handles: LawHandles): LawHandleState {
+/**
+ * Le dernier état de chaque ligne de l'Atelier (`LawScene.lineKey`, L1h) : une loi
+ * qui suit un curseur est une scène neuve à chaque cran, ses poignées restent
+ */
+const lineStates = new Map<string, LawHandleState>();
+
+/**
+ * L'état des poignées de cette ligne, créé à la première demande. `lineKey` (L1h) :
+ * d'autres poignées pour la même ligne (la loi a suivi un curseur) gardent les
+ * nombres des précédentes
+ */
+export function handleStateFor(handles: LawHandles, lineKey?: string): LawHandleState {
+	if (lineKey !== undefined) {
+		const before = lineStates.get(lineKey);
+		if (before?.handles === handles) return before;
+		const state = states.get(handles) ?? new LawHandleState(handles, before?.values);
+		states.set(handles, state);
+		lineStates.set(lineKey, state);
+		return state;
+	}
 	let state = states.get(handles);
 	if (state === undefined) {
 		state = new LawHandleState(handles);

@@ -114,12 +114,29 @@ export interface TableQuery {
 }
 
 /**
+ * Le cadre du dessin d'une loi (L1h) : quand un curseur fait bouger la loi, le
+ * dessin s'élargit sans sauter à chaque cran, et ne rétrécit qu'au relâchement.
+ * Loi à densité : l'axe horizontal et le haut de l'axe vertical ; bâtons : le
+ * haut de l'axe vertical seul (`xMin`, `xMax` ignorés).
+ */
+export interface LawFrame {
+	readonly xMin: number;
+	readonly xMax: number;
+	readonly yMax: number;
+}
+
+/**
  * Loi d'une variable aléatoire finie (lot 6, Q41) : valeurs et probabilités
  * TELLES QU'ÉCRITES par l'auteur (`1/6` reste `1/6`).
  */
 export interface LawData {
 	/** Une lettre majuscule, autre que P */
 	variable: string;
+	/**
+	 * Le cadre imposé au dessin (L1h, paramètres au curseur) : posé par le code,
+	 * jamais par l'écriture du bloc. Absent : le cadre de la loi.
+	 */
+	frame?: LawFrame;
 	values: string[];
 	/** `null` : probabilité `?`, inconnue et cachée */
 	probabilities: (string | null)[];

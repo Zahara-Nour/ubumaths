@@ -109,7 +109,7 @@ import {
 import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
 import { combinationRefusal, readSumLine } from '#lib/ubumark/utils/law-sum.ts';
 import { filterCommand } from '#lib/atelier/filter.ts';
-import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type { LawScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { solveSteps, type SolvedSteps } from '#lib/atelier/solve-steps.ts';
 import {
 	readNaturalQuantities,
@@ -991,6 +991,94 @@ function lawLine(name: LawCommandName): DataCommand {
 			...(session.fullPrecision === true &&
 				result.quantities !== undefined && { quantities: result.quantities })
 		};
+	};
+}
+
+/**
+ * Une ligne de loi refaite avec les valeurs du moment (L1h, phase 0 § 6h) :
+ * `.normale Y m s` après qu'on a glissé `m`. `text` : « Avec m = 11 : Y suit
+ * N(11 ; 16) » ; `cited` : les valeurs que la ligne cite, dans l'ordre de
+ * l'atelier. Refusée (`s` glissé à 0) : le refus qu'aurait la ligne tapée.
+ */
+export type FollowedLaw =
+	| {
+			readonly ok: true;
+			readonly variable: string;
+			readonly head: string;
+			/** La phrase de la ligne refaite (« Y suit N(11 ; 16) »), comparable à la ligne tapée */
+			readonly sentence: string;
+			readonly text: string;
+			readonly chart: LawScene;
+			readonly cited: readonly string[];
+	  }
+	| { readonly ok: false; readonly message: string; readonly cited: readonly string[] };
+
+/** Les commandes de loi qui ne suivent pas de curseur (Q-H-3 : deux lois superposées) */
+const UNFOLLOWED_LAWS: ReadonlySet<string> = new Set(['approximate']);
+
+/**
+ * La commande de loi de `line` et les valeurs qu'elle cite (L1h), ou `null` : une
+ * ligne qui n'est pas une commande de loi, une approximation (Q-H-3), une loi aux
+ * nombres écrits (`.normale Y 10 4`)
+ */
+export function followedLawLine(
+	session: LineSession,
+	line: string
+): { readonly argument: string; readonly cited: readonly string[] } | null {
+	const typed = /^\s*\.(\S+)(?:\s+([\s\S]*))?$/.exec(line);
+	if (typed === null) return null;
+	const known = catalogCommandOf(session.engine, typed[1]);
+	if (known === undefined || !LAW_COMMAND_NAMES.has(known.name)) return null;
+	if (UNFOLLOWED_LAWS.has(known.name)) return null;
+	const argument = typed[2] ?? '';
+	const cited = session.atelier.names.filter(
+		(name) => session.atelier.get(name)?.kind === 'value' && citesName(argument, name)
+	);
+	return cited.length === 0 ? null : { argument, cited };
+}
+
+/**
+ * La ligne de loi `line` refaite avec les valeurs du moment (L1h), sans rien
+ * écrire : ni loi retenue, ni mode, ni dernière réponse. `null` : la ligne ne
+ * suit aucune valeur (`followedLawLine`).
+ */
+export function followLaw(session: LineSession, line: string): FollowedLaw | null {
+	const followed = followedLawLine(session, line);
+	if (followed === null) return null;
+	const { cited } = followed;
+	let remembered: { readonly variable: string; readonly head: string } | null = null;
+	// L'outil vu par la ligne refaite : tout se lit ; la loi qu'elle retiendrait est
+	// gardée ici, l'atelier ne change pas (la loi retenue suit au calcul suivant, Q-H-2)
+	const atelier = new Proxy(session.atelier, {
+		get(target, key) {
+			if (key === 'rememberLaw') {
+				return (variable: string, head: string) => {
+					remembered = { variable, head };
+				};
+			}
+			const value: unknown = Reflect.get(target, key, target);
+			return typeof value === 'function'
+				? (value as (...args: unknown[]) => unknown).bind(target)
+				: value;
+		}
+	});
+	const quiet: LineSession = { ...session, atelier, quiet: true };
+	const result = runInput(quiet, line);
+	if (result.kind === 'refus') return { ok: false, message: result.message, cited };
+	const law = remembered as { readonly variable: string; readonly head: string } | null;
+	if (result.kind !== 'commande' || result.chart?.kind !== 'loi' || law === null) return null;
+	const values = cited.map((name) => {
+		const value = runInput(quiet, name);
+		return `${name} = ${value.kind === 'calcul' ? value.output : '?'}`;
+	});
+	return {
+		ok: true,
+		variable: law.variable,
+		head: law.head,
+		sentence: result.output,
+		text: `Avec ${values.join(', ')} : ${result.output}`,
+		chart: result.chart,
+		cited
 	};
 }
 

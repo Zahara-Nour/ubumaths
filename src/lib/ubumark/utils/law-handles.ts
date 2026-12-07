@@ -274,6 +274,31 @@ export function handleMarks(handles: LawHandles, values: readonly number[]): Han
 }
 
 /**
+ * Les nombres de poignées laissées ailleurs, gardés pour une autre loi du même
+ * événement (L1h : la loi suit un curseur, les poignées restent où on les a
+ * mises) ; chaque nombre qui ne se glisse plus, ou sort du dessin, revient à
+ * celui de l'événement écrit
+ */
+export function keptHandleValues(handles: LawHandles, previous: readonly number[]): number[] {
+	if (previous.length !== handles.start.length) return [...handles.start];
+	const event = handles.event;
+	const inside = (x: number): boolean => {
+		const stops = handles.stops;
+		return stops.kind === 'grid'
+			? x >= stops.min - 1e-9 && x <= stops.max + 1e-9
+			: stops.values.includes(x);
+	};
+	return previous.map((x, i) => {
+		if (!handles.movable[i]) return handles.start[i];
+		const kept =
+			event.kind === 'absolute'
+				? x >= 0 && inside(rounded(event.center - x)) && inside(rounded(event.center + x))
+				: inside(x);
+		return kept ? x : handles.start[i];
+	});
+}
+
+/**
  * La poignée `mark` glissée en x (unité de la loi) : aimantée aux entiers quand
  * on passe près (loi à densité), posée sur la position permise la plus proche,
  * arrêtée par l'autre poignée et par les bords du dessin.

@@ -19,6 +19,17 @@
 
 	@module components/markdown/nodes/LawCdfPair
 -->
+<script module lang="ts">
+	/**
+	 * La position du curseur de chaque ligne de l'Atelier (`LawScene.lineKey`, L1h) :
+	 * la loi suit un curseur de valeur, chaque cran fait une scène neuve, le curseur
+	 * de F garde son x ; `null` : à son départ. Pas réactive : lue à la création du
+	 * composant seulement
+	 */
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- mémoire, pas un état affiché
+	const lineCursors = new Map<string, number | null>();
+</script>
+
 <script lang="ts">
 	import type {
 		BarScene,
@@ -41,9 +52,11 @@
 		variable: string;
 		/** Les poignées de l'aire (L1g, Atelier seulement) ; absentes ailleurs */
 		handles?: LawHandles;
+		/** La ligne de l'Atelier (L1h) : une autre scène d'elle garde poignées et curseur */
+		lineKey?: string;
 	}
 
-	let { lawChart, cdfChart, variable, handles }: Props = $props();
+	let { lawChart, cdfChart, variable, handles, lineKey }: Props = $props();
 
 	/** Aimantation aux entiers : en deçà de cette part de la largeur du dessin */
 	const INTEGER_MAGNET = 0.015;
@@ -51,11 +64,11 @@
 	const cursorOff = readLawCursorOff();
 	// Le parent refait le composant pour une autre loi (`{#key}`)
 	// svelte-ignore state_referenced_locally
-	const handleState = handles === undefined ? null : handleStateFor(handles);
+	const handleState = handles === undefined ? null : handleStateFor(handles, lineKey);
 
 	let cursor = $derived(cursorOff() ? undefined : cdfChart.cursor);
 	/** Rang de la position du curseur ; null : celle du départ */
-	let chosen = $state<number | null>(null);
+	let chosen = $state<number | null>(keptCursor());
 	let index = $derived(
 		cursor === undefined ? 0 : Math.min(chosen ?? cursor.start, cursor.stops.length - 1)
 	);
@@ -138,17 +151,41 @@
 		return best;
 	}
 
+	/**
+	 * Le rang de départ : celui de la position laissée par une scène d'avant de la
+	 * même ligne (L1h), le plus proche ; null sans elle
+	 */
+	function keptCursor(): number | null {
+		// Lu une fois : le parent refait le composant pour une autre scène (`{#key}`)
+		const key = lineKey;
+		const stops = cursorOff() ? undefined : cdfChart.cursor?.stops;
+		const x = key === undefined ? undefined : lineCursors.get(key);
+		if (stops === undefined || x === undefined || x === null || stops.length === 0) return null;
+		let best = 0;
+		stops.forEach((s, i) => {
+			if (Math.abs(s.x - x) < Math.abs(stops[best].x - x)) best = i;
+		});
+		return best;
+	}
+
+	/** Le curseur posé au rang `rank` (null : à son départ), retenu pour la ligne (L1h) */
+	function choose(rank: number | null) {
+		chosen = rank;
+		if (lineKey === undefined) return;
+		lineCursors.set(lineKey, rank === null ? null : (cursor?.stops[rank]?.x ?? null));
+	}
+
 	function pick(x: number) {
 		if (cursor === undefined) return;
-		chosen = nearest(x);
+		choose(nearest(x));
 	}
 
 	function slide(event: Event) {
-		chosen = Number((event.currentTarget as HTMLInputElement).value);
+		choose(Number((event.currentTarget as HTMLInputElement).value));
 	}
 
 	function restore() {
-		chosen = null;
+		choose(null);
 	}
 </script>
 

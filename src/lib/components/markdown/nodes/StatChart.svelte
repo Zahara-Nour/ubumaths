@@ -613,6 +613,7 @@
 						cdfChart={law.cdfChart}
 						variable={law.variable}
 						handles={law.handles}
+						lineKey={law.lineKey}
 					/>
 				{/key}
 				{#if law.chartNote}
@@ -621,7 +622,11 @@
 			{:else if law.handles && (law.densityChart || law.chart)}
 				<!-- L'Atelier (L1g) : l'aire et ses poignées -->
 				{#key law.handles}
-					<LawHandlesView lawChart={(law.densityChart ?? law.chart)!} handles={law.handles} />
+					<LawHandlesView
+						lawChart={(law.densityChart ?? law.chart)!}
+						handles={law.handles}
+						lineKey={law.lineKey}
+					/>
 				{/key}
 				{#if law.chartNote}
 					<div class="stat-mention">{law.chartNote}</div>
