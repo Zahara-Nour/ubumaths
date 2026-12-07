@@ -27,7 +27,10 @@
 		ScenePoint
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import { Button } from '#lib/components/ui/button/index.ts';
+	import type { LawHandles } from '#lib/ubumark/utils/law-handles.ts';
 	import { readLawCursorOff } from '../law-cursor';
+	import { handleStateFor } from '../law-handle-state.svelte';
+	import LawHandlesControls from './LawHandlesControls.svelte';
 	import StatChart from './StatChart.svelte';
 
 	interface Props {
@@ -36,14 +39,19 @@
 		cdfChart: CdfScene;
 		/** La lettre de la variable (`Y`), pour le nom de la réglette */
 		variable: string;
+		/** Les poignées de l'aire (L1g, Atelier seulement) ; absentes ailleurs */
+		handles?: LawHandles;
 	}
 
-	let { lawChart, cdfChart, variable }: Props = $props();
+	let { lawChart, cdfChart, variable, handles }: Props = $props();
 
 	/** Aimantation aux entiers : en deçà de cette part de la largeur du dessin */
 	const INTEGER_MAGNET = 0.015;
 
 	const cursorOff = readLawCursorOff();
+	// Le parent refait le composant pour une autre loi (`{#key}`)
+	// svelte-ignore state_referenced_locally
+	const handleState = handles === undefined ? null : handleStateFor(handles);
 
 	let cursor = $derived(cursorOff() ? undefined : cdfChart.cursor);
 	/** Rang de la position du curseur ; null : celle du départ */
@@ -53,17 +61,21 @@
 	);
 	let stop = $derived(cursor?.stops[index]);
 
-	/** Ce que la scène dessinait déjà : une aire, une lecture de quantile, des bâtons marqués */
+	/**
+	 * Ce que la scène dessinait déjà : une aire, une lecture de quantile, des
+	 * bâtons marqués, ou l'événement des poignées (L1g)
+	 */
 	let drawnBefore = $derived(
-		lawChart.kind === 'densite'
-			? lawChart.area !== null || lawChart.quantile !== undefined
-			: lawChart.bars.some((bar) => bar.highlighted !== undefined || bar.mark !== undefined)
+		handleState !== null ||
+			(lawChart.kind === 'densite'
+				? lawChart.area !== null || lawChart.quantile !== undefined
+				: lawChart.bars.some((bar) => bar.highlighted !== undefined || bar.mark !== undefined))
 	);
 	/** Le curseur se dessine-t-il ? D'emblée s'il n'y avait rien d'autre, sinon dès qu'il a bougé */
 	let active = $derived(stop !== undefined && (!drawnBefore || chosen !== null));
 
 	let shownLaw = $derived.by((): DensityScene | BarScene => {
-		if (!active || stop === undefined) return lawChart;
+		if (!active || stop === undefined) return handleState?.shown(lawChart) ?? lawChart;
 		const x = stop.x;
 		if (lawChart.kind === 'densite') {
 			return { ...lawChart, area: areaUpTo(lawChart, x), quantile: undefined };
@@ -141,9 +153,25 @@
 </script>
 
 <div class="stat-cote-a-cote">
-	<div><StatChart scene={shownLaw} pick={cursor ? pick : undefined} /></div>
+	<div>
+		<StatChart
+			scene={shownLaw}
+			pick={cursor ? pick : undefined}
+			handles={handleState && !active
+				? {
+						marks: handleState.marks,
+						focused: handleState.focused,
+						grab: (role, x) => handleState.grab(role, x)
+					}
+				: undefined}
+		/>
+	</div>
 	<div><StatChart scene={shownCdf} pick={cursor ? pick : undefined} /></div>
 </div>
+{#if handleState && !active}
+	<!-- Les poignées de l'aire (L1g) : cachées tant que le curseur a bougé (Q-F-3) -->
+	<LawHandlesControls {handleState} />
+{/if}
 {#if cursor && stop}
 	<div class="stat-curseur">
 		<input

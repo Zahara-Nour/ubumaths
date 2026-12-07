@@ -157,6 +157,7 @@ import {
 	type QuantileAnswer,
 	type QuantileDrawing
 } from './law-quantile-scene';
+import type { LawHandles } from './law-handles';
 import { approximatingDensity, approximatingMass } from '#lib/statistics/approximation.ts';
 import {
 	approximatingOf,
@@ -480,6 +481,11 @@ export interface LawScene extends SceneCommon {
 	 * « Répartition » de la ligne (`true`) ; absente partout ailleurs
 	 */
 	cdfHidden?: boolean;
+	/**
+	 * L'Atelier (L1g) : les poignées de l'aire, posées par les commandes de loi
+	 * (`law-commands.ts`) ; absentes partout ailleurs (Q-L1-6)
+	 */
+	handles?: LawHandles;
 	/**
 	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
 	 * un tableau (K12b) : pour chaque

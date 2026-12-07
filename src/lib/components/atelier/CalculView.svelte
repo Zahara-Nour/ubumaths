@@ -32,6 +32,7 @@
 	import { insertProposal, proposalsFor, type Proposal } from '#lib/atelier/completion.ts';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
 	import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
@@ -75,6 +76,18 @@
 		 */
 		mathLatex?: string;
 	} = $props();
+
+	/**
+	 * « Écrire » sous les poignées de l'aire (L1g, Q-G-2) : la probabilité
+	 * trouvée, en bas de l'historique, comme tapée — si la loi retenue est encore
+	 * celle de la ligne (sinon `P(…)` lirait une autre loi).
+	 */
+	provideLawWriter({
+		canWrite: (variable, head) => desk.session.atelier.lawOf(variable) === head,
+		write: (line) => {
+			desk.write(line);
+		}
+	});
 
 	let field = $state<HTMLInputElement | null>(null);
 	let root = $state<HTMLDivElement | null>(null);
