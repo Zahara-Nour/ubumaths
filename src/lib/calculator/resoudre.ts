@@ -149,7 +149,13 @@ export function solveLineOf(request: SolveRequest): Checked {
 	const from = request.from.trim();
 	const to = request.to.trim();
 	const second = request.second?.trim() ?? '';
-	if (equation === '') return { ok: false, message: 'Tape une équation ou une inéquation.' };
+	if (equation === '') {
+		// Un système dont la première manque : la case est nommée (V234)
+		return {
+			ok: false,
+			message: second === '' ? 'Tape une équation ou une inéquation.' : 'Tape la première équation.'
+		};
+	}
 	// Deux équations : un système, sans intervalle (les cases « de / à » disparaissent)
 	if (second !== '') {
 		return { ok: true, latex: `${LINE_PREFIX}${equation}${LINE_AND}${second}` };

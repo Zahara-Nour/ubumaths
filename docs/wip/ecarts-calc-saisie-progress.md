@@ -1,20 +1,24 @@
 ---
 title: Lot d'écarts calc-saisie — journal
 date: 2026-12-06
-status: phase 0 posée, en attente des réponses de David
+status: corrections faites, PR à ouvrir
 ---
 
 # Lot `calc-saisie` : journal
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, ouverture du lot._
+_Mis à jour le 2026-12-07, avant la PR._
 
-- **État** : les 8 écarts (V230, V231, V232, V233, V234, V235, V244, V245) sont rejoués et vrais ;
-  phase 0 posée (Q-S-1 à Q-S-6), V244 et V245 déjà tranchés.
-- **Prochaine action** : réponses de David → tests rouges → corrections → une PR.
-- **En attente de David** : Q-S-4 (V233) seule ; les autres sont validées.
-- **Pièges en cours** : aucun.
+- **État** : les 8 écarts corrigés sur la branche, tests verts (rouges vérifiés sans la correction
+  pour Suites et Résoudre), vus à l'écran dans Chrome par le lien du tailnet ; doc
+  `docs/systeme/calculatrice.md` à jour.
+- **Prochaine action** : lire la revue `code-reviewer` (lancée le 2026-12-07, à relancer si
+  perdue), corriger, puis PR, CI, merge ; puis barrer V230 à V235, V244, V245 au registre et clore
+  le lot.
+- **En attente de David** : rien.
+- **Pièges en cours** : au clavier, MathLive écrit `\,avec\,`, `20\,\%\,de\,80` et
+  `1\,000\,\frac{000}{4}` (la touche / ne prend que le dernier groupe) : tester avec ces formes.
 - **Worktree / branche** : `../ubumaths-wt-ecarts-calc-saisie` · `fix/ecarts-calc-saisie`.
 
 ## Vérification des écarts (2026-12-06)
@@ -40,7 +44,8 @@ dans le calcul tapé, 1 gardé en interne).
 Questions posées le 2026-12-06. **Réponses de David (2026-12-07)** : recommandations validées pour
 Q-S-1 (a), Q-S-2 (a), Q-S-3 (a), Q-S-5 (b), Q-S-6 (b). Q-S-4 : pas tranchée, David demande ce
 que fait `binomiale X 10 0,5` (réponse donnée : elle pose la loi B(10 ; 0,5) de X et affiche E, V,
-σ ; ensuite `P(X = 3)` donne 0,1171875) ; question reposée.
+σ ; ensuite `P(X = 3)` donne 0,1171875) ; question reposée, puis tranchée (Q-S-4a à Q-S-4c
+ci-dessous).
 
 - **Q-S-1 (V230)** : dans Suites, l'élève tape « v(n+1) = 2v(n) avec v(0) = 2 » dans la case de
   la relation. (a) lire le « avec » : le premier terme est pris, la suite est rangée sans le
@@ -61,6 +66,26 @@ que fait `binomiale X 10 0,5` (réponse donnée : elle pose la loi B(10 ; 0,5) d
   (applications comprises : résoudre, tabuler, seuil, binomiale…). (a) toutes sur une ligne ;
   (b) celles de Calculs, puis une ligne « Avec les applications : … ». Recommandation : (b).
 
+- **Q-S-4a à Q-S-4c (V233), tranchées le 2026-12-07** (recommandations validées) : déclarer une
+  loi par `X ~ binomiale(10 ; 0,5)` / `X ~ B(10 ; 0,5)` (pas `X = …`) ; une probabilité sans
+  déclarer X par deux noms, `binomiale(10 ; 0,5 ; 3)` → P(X = 3) et `binomialecumul(…)` →
+  P(X ⩽ 3) ; ces deux écritures sont les outils 117 et 118 (`outils-manquants.md`, lot
+  `lois-ecriture`), ce lot ne fait que le refus « Écris d'abord binomiale X 10 0,5, puis
+  P(X = 3). ».
+
+## Vu à l'écran (2026-12-07, Chrome, lien du tailnet, calculatrice du lycée)
+
+- Calculs : `20 % de 80` (avec et sans espaces) → 16 ; `1 000 000/4` → 250000 (d'abord **0** :
+  le champ écrit `1\,000\,\frac{000}{4}`, corrigé par `THOUSANDS_BEFORE_FRACTION`) ;
+  `binomiale(10;0,5;3)` → le refus en deux lignes ; `0^0` → « 0⁰ n'est pas défini. » ; `aide` →
+  la ligne « Avec les applications » ; DEG, `arccos(0,5)` → 60°.
+- Suites : `2u(n) avec u(0)=2` tapé au clavier → d'abord u(0) redemandé (le champ écrit
+  `\,avec\,`), corrigé ; ensuite la suite est rangée, tableau 2, 4, 8, 16…
+- Résoudre : « + une équation » avec la première vide → la saisie reste sur « Première
+  équation » ; ↵ sur la deuxième → « Tape la première équation. », la deuxième attend.
+
 ## Historique
 
 - 2026-12-06 : lot pris par `pnpm ecarts lancer` ; écarts rejoués ; phase 0 posée.
+- 2026-12-07 : phase 0 tranchée (Q-S-4 en trois questions) ; outils 117 et 118 rangés sur `main` ;
+  corrections, tests, vérification à l'écran, doc système.

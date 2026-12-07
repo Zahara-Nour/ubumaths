@@ -19,6 +19,7 @@ import {
 	runSum,
 	runThreshold,
 	sequencesOf,
+	withFirstTerm,
 	type SequenceDraft
 } from '../suites';
 import type { TableOutcome } from '../tableau';
@@ -329,5 +330,42 @@ describe('K10b — les cases Seuil et Somme sous le tableau', () => {
 			kind: 'refusal',
 			message: 'La fin doit être après le début.'
 		});
+	});
+});
+
+describe('V230 : la relation tapée avec son premier terme (Q-S-1 (a))', () => {
+	const v = { ...emptyDraft('v') };
+
+	it.each([
+		['2v(n)\\text{ avec }v(0)=2', '2v(n)', 0, '2'],
+		['2v\\left(n\\right)\\text{ avec }v\\left(1\\right)=5', '2v\\left(n\\right)', 1, '5'],
+		['2v(n)avecv(0)=2', '2v(n)', 0, '2'],
+		// Tapé au clavier : MathLive met des espaces fines autour du mot (vu à l'écran)
+		['2v\\left(n\\right)\\,avec\\,v\\left(0\\right)=2', '2v\\left(n\\right)', 0, '2'],
+		['v(n+1)=2v(n)\\text{ avec }v(0)=2', '2v(n)', 0, '2']
+	])('%s : relation, rang et premier terme', (typed, formula, firstIndex, firstTerm) => {
+		expect(withFirstTerm(v, typed)).toEqual({ ...v, formula, firstIndex, firstTerm });
+	});
+
+	it('rangée sans redemander le premier terme', () => {
+		const memory = createNameMemory();
+		const complete = withFirstTerm(v, '2v(n)\\text{ avec }v(0)=2');
+		expect(complete).not.toBeNull();
+		expect(defineSequence(complete as SequenceDraft, settings(memory))).toEqual({ kind: 'stored' });
+		expect(
+			runCalculsLine('v(3)', { engine, preset: 'lycee', memory, angleUnit: 'rad', ans: null })
+		).toMatchObject({ kind: 'answer', approx: '16' });
+	});
+
+	it.each([
+		['2v(n)', 'relation seule'],
+		['2v(n)\\text{ avec }u(0)=2', 'le premier terme d’une autre suite'],
+		['u(n+1)=2v(n)\\text{ avec }v(0)=2', 'la relation d’une autre suite']
+	])('%s : rien (%s)', (typed) => {
+		expect(withFirstTerm(v, typed)).toBeNull();
+	});
+
+	it('par formule : rien', () => {
+		expect(withFirstTerm({ ...v, mode: 'explicit' }, '2n\\text{ avec }v(0)=2')).toBeNull();
 	});
 });

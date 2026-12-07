@@ -349,10 +349,8 @@ describe('Un mot que la calculatrice ne connaît pas : un refus lisible (essais 
 		expect(message).not.toContain('\\');
 	});
 
-	it('15 % de 80 → refus sans \\cdot', () => {
-		const message = shown(run('15\\%\\text{ de }80', 'college', { ans: '5' }));
-		expect(message).toMatch(/^REFUS /);
-		expect(message).not.toContain('\\');
+	it('15 % de 80 → 12 : « de » se lit × (V231, Q-S-2 (a))', () => {
+		expect(shown(run('15\\%\\text{ de }80', 'college', { ans: '5' }))).toBe('12');
 	});
 
 	it('un produit de lettres et les fonctions passent toujours', () => {

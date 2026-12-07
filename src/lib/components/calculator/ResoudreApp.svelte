@@ -151,6 +151,12 @@
 		const line = solveLineOf({ equation: first, second, from: '', to: '' });
 		if (!line.ok) {
 			notice = line.message;
+			// La première manque : la saisie y revient, la deuxième attend (V234)
+			if (editing === 'second' && first.trim() === '') {
+				secondDraft = typed;
+				editing = 'equation';
+				latex = '';
+			}
 			return false;
 		}
 		if (!solveLine(line.latex)) return false;
@@ -219,10 +225,15 @@
 		latex = draft;
 	}
 
-	/** « + une équation » : la deuxième équation s'écrit, la première attend. */
+	/**
+	 * « + une équation » : la deuxième équation s'écrit, la première attend ; la
+	 * première vide, elle reste à écrire.
+	 */
 	function addEquation() {
 		notice = null;
 		system = true;
+		// La première est vide : elle s'écrit d'abord (V234)
+		if (latex.trim() === '') return;
 		draft = latex;
 		editing = 'second';
 		latex = secondDraft;

@@ -7,6 +7,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { userEvent } from 'vitest/browser';
+import type { MathfieldElement } from 'mathlive';
 import SuitesApp from '../SuitesApp.svelte';
 import { createCalculsEngine, runCalculsLine } from '#lib/calculator/calculs.ts';
 import { createNameMemory, type NameMemory } from '#lib/calculator/names.ts';
@@ -120,5 +121,30 @@ describe('Suites', () => {
 			tools.querySelector('[aria-label="Seuil : taper une condition"]') as HTMLElement
 		);
 		expect(container.textContent).toContain('Seuil : le premier n tel que');
+	});
+});
+
+/** Taper une ligne dans le champ, puis Entrée sur CE champ. */
+async function submit(container: HTMLElement, latex: string) {
+	await customElements.whenDefined('math-field');
+	await vi.waitFor(() => {
+		const element = container.querySelector<MathfieldElement>('math-field');
+		expect(element?.menuItems).toHaveLength(0);
+	});
+	const field = container.querySelector('math-field') as MathfieldElement;
+	field.value = latex;
+	field.dispatchEvent(new Event('input', { bubbles: true }));
+	field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+}
+
+describe('Suites : la relation tapée avec son premier terme (V230)', () => {
+	it('« 2u(n) avec u(0) = 2 » : la suite est rangée sans redemander u(0)', async () => {
+		const { container } = await mount([]);
+		await userEvent.click(button(container, 'Suite'));
+		await submit(container, '2u(n)\\text{ avec }u(0)=2');
+		await vi.waitFor(() =>
+			expect(container.querySelector('[aria-label="Cacher les termes de u"]')).not.toBeNull()
+		);
+		expect(rows(container)[3]).toMatch(/^3\|16$/);
 	});
 });
