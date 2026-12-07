@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-06, L1g codée, PR pas encore ouverte._
+_Mis à jour le 2026-12-07, après #3741 (L1g)._
 
-- **État** : L1a à L1f-b mergées ; **L1g (poignées de l'aire) codée, revue Sonnet faite et corrigée, PR ouverte** (`gh pr list --head feat/lois-post-bac-l1g`) ; tests verts (pur, composant, `test:verifs` ordi-chrome), check:incremental 0, doc système à jour.
-- **Prochaine action** : `pnpm pr:merger <n>` de la PR L1g (attend la CI, merge, retire le worktree) ; puis réécrire ce bloc sur `main`. Ensuite L1h (paramètres au curseur), phase 0 § 6c à relire.
+- **État** : L1a à L1g mergées (lot 1 : reste L1h). Aucun worktree ouvert.
+- **Prochaine action** : L1h (paramètres de la loi au curseur) : relevé dans le code, puis phase 0 détaillée § 6h dans `lois-post-bac-phase0-lot1.md` (base : § 6c), questions à David, attendre sa validation avant de coder.
 - **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin. `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 5181 --strictPort` (5178 pris par une autre session), `VERIFS_PORT=5181`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1g`, `feat/lois-post-bac-l1g` (serveur de dev 5181 à arrêter : `lsof -ti tcp:5181`).
+- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin. `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 518x --strictPort`, `VERIFS_PORT=518x`.
+- **Worktree / branche** : à créer pour L1h (`ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -329,7 +329,7 @@ Worktree `ubumaths-wt-lois-post-bac-l1f-b`, branche `feat/lois-post-bac-l1f-b`. 
   curseur repart de la médiane) ; G(0,01), bâtons coupés avant 0,5 : départ au dernier bâton
   (testé). Laissé : l'aimantation aux entiers s'applique quel que soit le pas (sans effet faux).
 
-## PR L1g — poignées de l'aire (2026-12-06)
+## PR L1g — poignées de l'aire (2026-12-06, #3741 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phase 0 § 6g, validée
 (Q-G-1 (a) : le dessin seul change ; Q-G-2 (a) : bouton « Écrire »).
