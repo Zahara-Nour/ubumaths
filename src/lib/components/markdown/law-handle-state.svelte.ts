@@ -80,6 +80,14 @@ const lineStates = new Map<string, LawHandleState>();
  * d'autres poignées pour la même ligne (la loi a suivi un curseur) gardent les
  * nombres des précédentes
  */
+/**
+ * Oublier les états des lignes dont la clé commence par `prefix` : la vue de
+ * l'Atelier qui les a montrées est démontée (ses clés ne reviendront pas)
+ */
+export function forgetLineStates(prefix: string): void {
+	for (const key of lineStates.keys()) if (key.startsWith(prefix)) lineStates.delete(key);
+}
+
 export function handleStateFor(handles: LawHandles, lineKey?: string): LawHandleState {
 	if (lineKey !== undefined) {
 		const before = lineStates.get(lineKey);

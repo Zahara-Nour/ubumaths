@@ -19,6 +19,8 @@ import { lawChartFor } from '#lib/mathAST/cli/core/law-commands.ts';
 import { keptHandleValues, type LawHandles } from '#lib/ubumark/utils/law-handles.ts';
 import type { LawScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { type CalcSession } from '../calcul';
+import { pouchOf } from '../pouch';
+import { isValue } from '../types';
 
 function session(...lines: string[]): CalcSession {
 	const made: CalcSession = { atelier: new Atelier(), engine: new WebReplEngine() };
@@ -158,6 +160,81 @@ describe('l’historique (Q-H-1, Q-H-2)', () => {
 	it('une ligne sans loi ne suit rien', () => {
 		const made = desk('m = 5', 'm + 1');
 		expect(made.followedLaw(made.entries.at(-1)!)).toBeNull();
+	});
+
+	it('la même loi retapée aux nombres écrits ne suit plus le curseur (même tête)', () => {
+		// m = 5, s = 2 : `.normale Y 5 2` pose la même tête que `.normale Y m s`
+		const made = desk('m = 5', 's = 2', '.normale Y m s', '.normale Y 5 2');
+		made.atelier.slideTo('m', 3);
+		made.atelier.endGesture();
+		expect(made.currentLawOf('Y')).toBe('Y ~ N(5 ; 4)');
+		made.submit('P(Y ⩽ 5)');
+		expect(made.entries.at(-1)!.text).toBe('P(Y ⩽ 5) ≈ 0,500');
+	});
+
+	it('la loi du moment : refaite une fois par état de l’atelier', () => {
+		const made = desk('m = 5', 's = 2', '.normale Y m s');
+		made.atelier.slideTo('m', 4);
+		expect(made.currentLawOf('Y')).toBe('Y ~ N(4 ; 4)');
+		expect(made.currentLawOf('Y')).toBe('Y ~ N(4 ; 4)');
+		made.atelier.slideTo('m', 3);
+		expect(made.currentLawOf('Y')).toBe('Y ~ N(3 ; 4)');
+		made.atelier.endGesture();
+	});
+
+	it('l’historique vidé : plus aucune loi suivie', () => {
+		const made = desk('m = 5', 's = 2', '.normale Y m s');
+		made.clear();
+		made.atelier.slideTo('m', 3);
+		made.atelier.endGesture();
+		made.submit('P(Y ⩽ 5)');
+		expect(made.entries.at(-1)!.text).toBe('P(Y ⩽ 5) ≈ 0,500');
+	});
+});
+
+describe('le curseur d’office (décision de David du 2026-12-07)', () => {
+	function shown(made: CalcDesk, name: string): boolean {
+		const object = made.atelier.get(name);
+		return object !== undefined && isValue(object) && pouchOf(object).sliderShown === true;
+	}
+
+	it('une ligne de loi qui cite des valeurs montre leurs curseurs', () => {
+		const made = new CalcDesk(new Atelier());
+		for (const line of ['m = 5', 's = 2']) made.submit(line);
+		expect(shown(made, 'm')).toBe(false);
+		made.submit('.normale Y m s');
+		expect(shown(made, 'm')).toBe(true);
+		expect(shown(made, 's')).toBe(true);
+	});
+
+	it('dans l’étape de la ligne : Annuler les retire avec elle', () => {
+		const made = new CalcDesk(new Atelier());
+		for (const line of ['m = 5', 's = 2', '.normale Y m s']) made.submit(line);
+		made.undo();
+		expect(shown(made, 'm')).toBe(false);
+		expect(shown(made, 's')).toBe(false);
+	});
+
+	it('une ligne refusée, une loi aux nombres écrits : aucun curseur', () => {
+		const made = new CalcDesk(new Atelier());
+		for (const line of ['m = 5', 's = 0', '.normale Y m s', '.normale Z 5 2']) {
+			made.submit(line);
+		}
+		expect(shown(made, 'm')).toBe(false);
+		expect(shown(made, 's')).toBe(false);
+	});
+});
+
+describe('un point glissé compte comme un curseur glissé (décision de David du 2026-12-07)', () => {
+	it('sliding vrai pendant le glissé du point, faux au relâchement', () => {
+		const made = new CalcDesk(new Atelier());
+		made.submit('A = (1 ; 2)');
+		expect(made.atelier.get('A')?.kind).toBe('point');
+		expect(made.atelier.sliding).toBe(false);
+		expect(made.atelier.dragPoint('A', 3, 2).ok).toBe(true);
+		expect(made.atelier.sliding).toBe(true);
+		made.atelier.endGesture();
+		expect(made.atelier.sliding).toBe(false);
 	});
 });
 

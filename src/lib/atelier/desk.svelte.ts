@@ -31,7 +31,7 @@ import {
 	type CalcResult,
 	type FollowedLaw
 } from '#lib/conduite/line.ts';
-import { LawFollower } from './law-follow';
+import { LawFollower, SLOW_FOLLOW_MS } from './law-follow';
 import { type CalcSession } from './calcul';
 import { summarizeList, summarizeTable } from '#lib/statistics/describe.ts';
 import { formatLawIndicators, formatStatNumber, formatSummary } from '#lib/statistics/format.ts';
@@ -369,6 +369,16 @@ export class CalcDesk {
 	 */
 	readonly #lawLines = new Map<string, { readonly line: string; head: string }>();
 
+	/**
+	 * La loi du moment de chaque variable suivie (`currentLawOf`), refaite une fois
+	 * par état de l'atelier : « Écrire » des poignées la lit à chaque cran du
+	 * curseur. `slow` : une loi lourde, refaite au relâchement seulement.
+	 */
+	readonly #currentLaws = new Map<
+		string,
+		{ readonly key: string; readonly head: string | undefined; readonly slow: boolean }
+	>();
+
 	constructor(atelier: Atelier, engine: WebReplEngine = new WebReplEngine()) {
 		this.atelier = atelier;
 		this.session = { atelier, engine };
@@ -528,6 +538,17 @@ export class CalcDesk {
 		this.notice = null;
 		this.#typed = [];
 		this.#recalled = null;
+		this.#forgetFollowedLaws();
+	}
+
+	/**
+	 * Oublier les lois suivies (L1h) : l'historique vidé, ou l'atelier remplacé
+	 * par un fichier. Les lignes qui restent se refont à leur prochain dessin.
+	 */
+	#forgetFollowedLaws(): void {
+		this.#lawLines.clear();
+		this.#currentLaws.clear();
+		this.#follower.keep(new Set(this.entries.map((entry) => entry.id)));
 	}
 
 	/**
@@ -558,6 +579,7 @@ export class CalcDesk {
 		this.entries = [...this.entries, ...appended];
 		this.#typed = [...this.#typed, ...history.typed];
 		this.#recalled = null;
+		this.#forgetFollowedLaws();
 	}
 
 	/**
@@ -639,10 +661,14 @@ export class CalcDesk {
 		}
 		// `P(Y ⩽ 12)` tapé après qu'on a glissé `m` : la loi du moment (L1h, Q-H-2)
 		this.#followLaws();
-		const lawsBefore = new Map(this.atelier.memory.laws);
+		const posedBefore = this.atelier.lawPosings();
 		// Une ligne = une étape (lot 5) ; un calcul qui ne change rien n'en fait pas
-		const result = this.#step(lineStepLabel(text), () => runInput(this.session, text, 'text'));
-		this.#noteLawLines(text, lawsBefore);
+		const result = this.#step(lineStepLabel(text), () => {
+			const run = runInput(this.session, text, 'text');
+			this.#showCitedSliders(text, run);
+			return run;
+		});
+		this.#noteLawLines(text, posedBefore);
 		if (result.kind === 'vide') {
 			this.#pendingStep = null;
 			return;
@@ -686,21 +712,49 @@ export class CalcDesk {
 		const retained = this.atelier.lawOf(variable);
 		const followed = this.#lawLines.get(variable);
 		if (followed === undefined || retained !== followed.head) return retained;
+		// Une fois par état de l'atelier (lu ici : la vue qui appelle suit les curseurs)
+		const sliding = this.atelier.sliding;
+		const key = `${this.atelier.revision}|${sliding}|${followed.line}`;
+		const before = this.#currentLaws.get(variable);
+		if (before?.key === key) return before.head;
+		// Lourde : la loi d'avant le glissé, jusqu'au relâchement
+		if (sliding && before?.slow === true && before.key.endsWith(`|${followed.line}`)) {
+			return before.head;
+		}
+		const start = performance.now();
 		const law = followLaw(this.session, followed.line);
-		return law?.ok === true ? law.head : retained;
+		const slow = performance.now() - start > SLOW_FOLLOW_MS;
+		const head = law?.ok === true ? law.head : retained;
+		this.#currentLaws.set(variable, { key, head, slow });
+		return head;
 	}
 
 	/**
 	 * Retenir la ligne qui vient de poser une loi qui cite des valeurs (L1h) ; une
-	 * loi posée autrement pour la même variable ne suit plus l'ancienne ligne.
+	 * loi posée autrement pour la même variable ne suit plus l'ancienne ligne. La
+	 * POSE compte, pas un changement de tête : `.normale Y 5 2` après
+	 * `.normale Y m s` (m = 5, s = 2) ne suit plus `m` ni `s`.
 	 */
-	#noteLawLines(text: string, before: ReadonlyMap<string, string>): void {
+	#noteLawLines(text: string, before: ReadonlyMap<string, number>): void {
 		const follows = followedLawLine(this.session, text) !== null;
-		for (const [variable, head] of this.atelier.memory.laws) {
-			if (before.get(variable) === head) continue;
-			if (follows) this.#lawLines.set(variable, { line: text, head });
+		for (const [variable, posings] of this.atelier.lawPosings()) {
+			if (before.get(variable) === posings) continue;
+			const head = this.atelier.lawOf(variable);
+			this.#currentLaws.delete(variable);
+			if (follows && head !== undefined) this.#lawLines.set(variable, { line: text, head });
 			else this.#lawLines.delete(variable);
 		}
+	}
+
+	/**
+	 * Une ligne de loi qui cite des valeurs (`.normale Y m s`) montre le curseur de
+	 * chacune, comme « Curseur » coché au menu (décision de David du 2026-12-07),
+	 * dans l'étape de la ligne : Annuler les retire avec elle.
+	 */
+	#showCitedSliders(text: string, run: CalcResult): void {
+		if (run.kind !== 'commande' || run.chart?.kind !== 'loi') return;
+		const followed = followedLawLine(this.session, text);
+		for (const name of followed?.cited ?? []) this.atelier.setSliderShown(name, true);
 	}
 
 	/**

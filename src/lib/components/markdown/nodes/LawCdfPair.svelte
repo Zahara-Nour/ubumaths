@@ -28,6 +28,14 @@
 	 */
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- mémoire, pas un état affiché
 	const lineCursors = new Map<string, number | null>();
+
+	/**
+	 * Oublier les curseurs des lignes dont la clé commence par `prefix` : la vue de
+	 * l'Atelier qui les a montrées est démontée (ses clés ne reviendront pas)
+	 */
+	export function forgetLineCursors(prefix: string): void {
+		for (const key of lineCursors.keys()) if (key.startsWith(prefix)) lineCursors.delete(key);
+	}
 </script>
 
 <script lang="ts">

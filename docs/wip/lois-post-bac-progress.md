@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, L1h codée, revue lue, décisions de David prises, avant la PR._
+_Mis à jour le 2026-12-07, findings de la revue de L1h corrigés, PR à ouvrir._
 
-- **État** : L1h codée et commitée sur `feat/lois-post-bac-l1h` (non poussée) : tests serveur et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `lint:fast` propre, `test:verifs` lois-post-bac 10/10 (ordi-chrome), docs système à jour (garde verte).
-- **Prochaine action** : corriger les findings 1, 2, 3, 6 de la revue, ET les trois décisions de David du 2026-12-07 (section L1h, « Décisions après la revue ») ; tests, `test:verifs`, puis pousser, PR, `pnpm pr:merger <n>`.
+- **État** : L1h complète sur `feat/lois-post-bac-l1h` : findings 1 à 6 corrigés, curseur d'office, point glissé = curseur glissé ; tests serveur (atelier + conduite) et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `test:verifs` lois-post-bac 10/10 (ordi-chrome), doc `atelier.md` à jour.
+- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis découpage du lot 1 : PR suivante après L1h.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
@@ -400,6 +400,17 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
   - **Finding 5** : un point de figure en plein glissé compte comme un curseur en plein glissé
     (`Atelier.sliding` vrai aussi pendant `dragPoint`, réactif) : cadre qui tient, loi lourde au
     relâchement.
+- **Corrections après la revue (2026-12-07)** :
+  - F1 : `Atelier.lawPosings()` compte les poses de loi ; `#noteLawLines` compare les poses, plus
+    les têtes. Test « même tête » vérifié ROUGE sans le correctif (0,841 au lieu de 0,500).
+  - F2 : `currentLawOf` en cache (`#currentLaws`, clé `revision|sliding|ligne`, loi lourde gardée
+    pendant le glissé).
+  - F3 : `clear()` et `loaded()` oublient les lois suivies (`#forgetFollowedLaws`, `keep` appelé).
+  - F4 : `forgetLineStates` / `forgetLineCursors` au démontage de `CalculView` (préfixe `uid`).
+  - F5 : `#draggedPoint` réactif ; `sliding` vrai pendant `dragPoint`.
+  - F6 : `<p class="suivi" aria-live>` toujours monté pour une loi (classe `vide` sans marge).
+  - Curseur d'office : `#showCitedSliders` dans l'étape de la ligne (Annuler le retire) ;
+    `test:verifs` mis à jour (plus de clic au menu), capture `curseur-d-office.png` vue.
 
 ## Références
 

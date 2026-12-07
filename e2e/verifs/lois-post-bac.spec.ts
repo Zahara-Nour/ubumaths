@@ -425,17 +425,17 @@ test('paramètres au curseur : le dessin suit, le cadre tient, le refus, la loi 
 	const law = await calc(page, '.normale Y m s P(1 ⩽ Y ⩽ 2)');
 	expect(law.refused).toBe(false);
 	await expect(law.line.locator('.reponse')).toContainText('Y suit N(0 ; 1)');
-	await expect(law.line.locator('.suivi')).toHaveCount(0);
+	// La zone annoncée est là, vide : un lecteur d'écran annoncera ce qui y change
+	await expect(law.line.locator('.suivi')).toHaveText('');
 	await law.line.screenshot({ path: info.outputPath('curseur-depart.png') });
 
-	// Une ligne de loi n'est pas un objet : m n'est pas un paramètre, son curseur
-	// s'affiche par le menu de sa carte (⋮ → Curseur)
-	await cardLocator(page, 'm').getByRole('button', { name: 'Options de m', exact: true }).click();
-	await page.getByRole('menuitemcheckbox', { name: 'Curseur' }).click();
-	await page.keyboard.press('Escape');
+	// Le curseur de chaque valeur citée s'affiche d'office (décision du 2026-12-07)
+	const slider = page.getByRole('slider', { name: 'Curseur de m' });
+	await expect(slider).toBeVisible();
+	await expect(page.getByRole('slider', { name: 'Curseur de s' })).toBeVisible();
+	await cardLocator(page, 'm').screenshot({ path: info.outputPath('curseur-d-office.png') });
 
 	// Au clavier : m de 0 à 0,5
-	const slider = page.getByRole('slider', { name: 'Curseur de m' });
 	await slider.focus();
 	for (let press = 0; press < 5; press++) await slider.press('ArrowRight');
 	await expect(slider).toHaveAttribute('aria-valuetext', 'm = 0,5');

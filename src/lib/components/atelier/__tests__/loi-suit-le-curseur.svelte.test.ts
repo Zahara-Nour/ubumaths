@@ -91,6 +91,21 @@ describe('la loi suit le curseur de ses paramètres (L1h)', () => {
 		expect(desk.entries.at(-1)!.text).toBe('P(1 ⩽ Y ⩽ 2,01) ≈ 0,243');
 	});
 
+	it('la zone annoncée reste montée : vide, puis « Avec … », puis le refus', async () => {
+		const { racine, desk } = afficher('m = 0', 's = 1', LINE);
+		const zone = racine.querySelector('.suivi[aria-live="polite"]');
+		expect(zone, 'zone annoncée absente avant le glissé').not.toBeNull();
+		expect(zone!.textContent?.trim()).toBe('');
+		glisser(desk, 'm', 0.5);
+		await tick();
+		expect(racine.querySelector('.suivi[aria-live="polite"]')).toBe(zone);
+		expect(zone!.textContent).toContain('Avec m = 0,5, s = 1');
+		glisser(desk, 's', 0);
+		await tick();
+		expect(racine.querySelector('.suivi[aria-live="polite"]')).toBe(zone);
+		expect(zone!.classList.contains('refus')).toBe(true);
+	});
+
 	it('une valeur interdite : le refus à la place du dessin, puis le dessin revient', async () => {
 		const { racine, desk } = afficher('m = 0', 's = 1', LINE);
 		glisser(desk, 's', 0);

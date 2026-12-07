@@ -23,7 +23,7 @@
 		plain,
 		type AtelierCommand
 	} from '#lib/atelier/commands.ts';
-	import { tick } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import { MediaQuery, SvelteMap } from 'svelte/reactivity';
 	import { Button } from '#lib/components/ui/button/index.ts';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
@@ -33,6 +33,8 @@
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
+	import { forgetLineStates } from '#lib/components/markdown/law-handle-state.svelte.ts';
+	import { forgetLineCursors } from '#lib/components/markdown/nodes/LawCdfPair.svelte';
 	import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
@@ -428,6 +430,13 @@
 
 	/** Préfixe des ids : deux vues Calcul montées ne doivent pas se confondre. */
 	const uid = $props.id();
+
+	// Les poignées et le curseur de F de chaque ligne de loi sont gardés par clé
+	// `${uid}-ligne-…` (L1h) : la vue démontée, ses clés ne reviendront pas
+	onDestroy(() => {
+		forgetLineStates(`${uid}-ligne-`);
+		forgetLineCursors(`${uid}-ligne-`);
+	});
 
 	/**
 	 * La liste des commandes au clavier (phase 0 `atelier-cas-phase0.md`, PR 1).
@@ -915,19 +924,31 @@
 					     dessin seul, la réponse de la ligne reste -->
 					{@const followed = desk.followedLaw(entry)}
 					{@const chart = followed?.ok === true ? followed.chart : entry.chart}
-					<!-- Annoncés au relâchement du curseur, pas à chaque cran -->
-					{#if followed !== null && !followed.ok}
-						<!-- Une valeur interdite (`s` glissé à 0) : le refus à la place du dessin -->
-						<p class="suivi refus" aria-live="polite" aria-busy={desk.atelier.sliding}>
-							{followed.message}
+					{@const said =
+						followed === null
+							? ''
+							: !followed.ok
+								? followed.message
+								: followed.sentence !== entry.text
+									? followed.text
+									: ''}
+					<!-- Toujours montée pour une loi : un lecteur d'écran n'annonce que ce qui
+					     change dans une zone déjà là ; au relâchement du curseur, pas à chaque
+					     cran (`aria-busy`). Une valeur interdite (`s` glissé à 0) : le refus, à
+					     la place du dessin -->
+					{#if entry.chart.kind === 'loi'}
+						<p
+							class="suivi"
+							class:refus={followed?.ok === false}
+							class:vide={said === ''}
+							aria-live="polite"
+							aria-busy={desk.atelier.sliding}
+						>
+							{said}
 						</p>
-					{:else}
+					{/if}
+					{#if followed === null || followed.ok}
 						<div class="tableau">
-							{#if followed !== null && followed.sentence !== entry.text}
-								<p class="suivi" aria-live="polite" aria-busy={desk.atelier.sliding}>
-									{followed.text}
-								</p>
-							{/if}
 							{#if hasCdf(chart)}
 								<!-- « Répartition » (L1f-b) : F à côté de la loi, avec son curseur -->
 								<div class="redaction">
@@ -1206,6 +1227,9 @@
 	.suivi {
 		margin: 0.5rem 0 0;
 		font-size: 0.875rem;
+	}
+	.suivi.vide {
+		margin: 0;
 	}
 	.suivi.refus {
 		color: var(--color-destructive);
