@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, phase 0 de L1h validée._
+_Mis à jour le 2026-12-07, findings de la revue de L1h corrigés, PR à ouvrir._
 
-- **État** : L1a à L1g mergées. Phase 0 de L1h écrite (§ 6h de `lois-post-bac-phase0-lot1.md`), rien de codé.
-- **Prochaine action** : tests rouges puis code de L1h dans le worktree (Q-H-1, Q-H-2, Q-H-3 : (a), tranchées le 2026-12-07).
+- **État** : L1h complète sur `feat/lois-post-bac-l1h` : findings 1 à 6 corrigés, curseur d'office, point glissé = curseur glissé ; tests serveur (atelier + conduite) et client verts, `check:incremental` 0 erreur, `types:cliquet` tenu, `test:verifs` lois-post-bac 10/10 (ordi-chrome), doc `atelier.md` à jour.
+- **Prochaine action** : PR, `pnpm pr:merger <n>`, puis découpage du lot 1 : PR suivante après L1h.
 - **En attente de David** : rien.
-- **Pièges en cours** : une ligne d'Atelier rechargée ne garde AUCUN dessin ; aucune ligne de l'historique ne suit un curseur aujourd'hui (mécanisme neuf). `test:verifs` : passer le CHEMIN du fichier, `--project=ordi-chrome` ; serveur `env -u PUBLIC_SUPABASE_URL … pnpm dev --port 518x --strictPort`, `VERIFS_PORT=518x`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h` (créés, vides).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; curseur par défaut de −10 à 10. Serveur de dev `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5181 --strictPort`, `VERIFS_PORT=5181`, `--project=ordi-chrome`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l1h`, `feat/lois-post-bac-l1h`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -360,6 +360,57 @@ Worktree `ubumaths-wt-lois-post-bac-l1g`, branche `feat/lois-post-bac-l1g`. Phas
 normale 1 000 × 1 000 = 126 ms, dont 69 % dans `normalQuantile` ; si le lot 3 anime cette simulation
 en continu, accélérer d'abord le quantile (l'inversion reste). Lentes aussi aux bornes :
 `binomialDistribution` n = 1000 avec p à 15 chiffres (BigInt), `bivariateFit` exact sur 10 000 points.
+
+## PR L1h — paramètres de la loi au curseur (2026-12-07)
+
+Worktree `ubumaths-wt-lois-post-bac-l1h`, branche `feat/lois-post-bac-l1h`. Phase 0 § 6h, validée
+(« je suis tes recos » : Q-H-1 (a) le dessin seul suit ; Q-H-2 (a) la loi retenue est celle du
+moment ; Q-H-3 (a) une approximation ne suit pas).
+
+- Relevé qui a changé la phase 0 : aucune ligne de l'historique ne suivait un curseur ; une loi n'a
+  pas de carte (le refus s'écrit sous la ligne, à la place du dessin).
+- Conception : `followLaw` (conduite) refait la ligne par `runInput`, `rememberLaw` retenu au lieu
+  d'écrire ; `LawFollower` (un calcul par `revision`, cadre élargi pendant `Atelier.sliding`, loi
+  lourde > 50 ms au relâchement) ; le cadre passe par `LawData.frame` et `LawScene.block`
+  (`lawChartFor`) ; poignées et curseur de F gardés par `LawScene.lineKey` ; la loi retenue refaite
+  avant chaque saisie par le pupitre (`#lawLines`).
+- Vu à l'écran : le signe moins de « Avec m = −5 » (trait d'union au départ, corrigé) ; cadre
+  élargi pendant le glissé, resserré au relâchement ; refus en rouge à la place du dessin.
+- **Revue Sonnet (2026-12-07), à corriger avant la PR** :
+  1. **Bug** : `.normale Y m s` puis `.normale Y 5 2` (même tête) : `#noteLawLines` (`desk.svelte.ts`)
+     compare les têtes, croit que rien n'a changé et garde la ligne suivie ; `m` glissé à 3, `P(Y ⩽ 5)`
+     donne 0,841 au lieu de 0,500. Détecter la POSE par une commande de loi, pas un changement de
+     tête ; test avec les mêmes nombres.
+  2. **Performance** : `currentLawOf` (appelé par `canWrite`, un `$derived` de `LawHandlesControls`)
+     refait `followLaw` à chaque cran, sans cache ni garde « loi lourde » : le passer par un cache de
+     clé `revision|sliding` (dans `LawFollower` ou le pupitre).
+  3. `LawFollower.keep` jamais appelé ; `#lawLines` et `#follower` survivent à « Repartir de zéro »
+     et au chargement : les vider dans `clear()` / `loaded()`.
+  4. Mineur : `lineStates` (`law-handle-state.svelte.ts`) et `lineCursors` (`LawCdfPair`) jamais
+     purgées (clés par montage de `CalculView`) — purge au démontage, ou accepter.
+  5. Mineur, à confirmer : une valeur qui bouge par un point de figure glissé ne passe pas par
+     `sliding` (cadre qui saute) — vérifier qu'une valeur de loi peut dépendre d'un point.
+  6. Mineur : `<p class="suivi" aria-live>` inséré avec son contenu, mal annoncé : le garder monté
+     (vide quand rien à dire).
+- **Décisions après la revue (David, 2026-12-07, « je valide » mes trois recos)** :
+  - **Curseur d'office** : une ligne de loi qui cite des valeurs, tapée, affiche le curseur de
+    chacune (`setSliderShown(name, true)`, comme cocher « Curseur » au menu ; retenu avec
+    l'atelier, masquable par le même menu ; dans la même étape que la ligne).
+  - **Finding 4** : vider `lineStates` et `lineCursors` des clés de la vue au démontage de `CalculView`.
+  - **Finding 5** : un point de figure en plein glissé compte comme un curseur en plein glissé
+    (`Atelier.sliding` vrai aussi pendant `dragPoint`, réactif) : cadre qui tient, loi lourde au
+    relâchement.
+- **Corrections après la revue (2026-12-07)** :
+  - F1 : `Atelier.lawPosings()` compte les poses de loi ; `#noteLawLines` compare les poses, plus
+    les têtes. Test « même tête » vérifié ROUGE sans le correctif (0,841 au lieu de 0,500).
+  - F2 : `currentLawOf` en cache (`#currentLaws`, clé `revision|sliding|ligne`, loi lourde gardée
+    pendant le glissé).
+  - F3 : `clear()` et `loaded()` oublient les lois suivies (`#forgetFollowedLaws`, `keep` appelé).
+  - F4 : `forgetLineStates` / `forgetLineCursors` au démontage de `CalculView` (préfixe `uid`).
+  - F5 : `#draggedPoint` réactif ; `sliding` vrai pendant `dragPoint`.
+  - F6 : `<p class="suivi" aria-live>` toujours monté pour une loi (classe `vide` sans marge).
+  - Curseur d'office : `#showCitedSliders` dans l'étape de la ligne (Annuler le retire) ;
+    `test:verifs` mis à jour (plus de clic au menu), capture `curseur-d-office.png` vue.
 
 ## Références
 

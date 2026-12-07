@@ -22,8 +22,10 @@ import { parseStatChartContent } from '../../../ubumark/parser/stat-chart-parser
 import {
 	buildStatChartScene,
 	type IndicatorValue,
+	type LawScene,
 	type StatChartScene
 } from '../../../ubumark/utils/stat-chart-scene';
+import type { LawFrame, StatChartSpec } from '../../../ubumark/types/stat-chart';
 import { approximationName } from '../../../ubumark/utils/law-approximation';
 import { lawHandlesFor } from '../../../ubumark/utils/law-handles';
 import { readSumLine } from '../../../ubumark/utils/law-sum';
@@ -192,14 +194,18 @@ const CDF_LINE = 'répartition: oui';
  * lignes, même description (vérifié pour toutes les familles). Une loi qui ne
  * dessine pas F (tableau, B(100 ; 0,3) sans bâtons) reste telle quelle.
  */
-function withFoldedCdf(lines: readonly string[], scene: StatChartScene): StatChartScene {
+function withFoldedCdf(
+	lines: readonly string[],
+	scene: StatChartScene,
+	frame?: LawFrame
+): StatChartScene {
 	if (lines.includes(CDF_LINE) || scene.kind !== 'loi' || scene.cdfChart !== undefined) {
 		return scene;
 	}
 	if (scene.densityChart === undefined && scene.chart === undefined) return scene;
 	const node = parseStatChartContent('loi', [...lines, CDF_LINE].join('\n'));
 	if (node.spec === null) return scene;
-	const withCdf = buildStatChartScene(node.spec, { locale: 'fr' });
+	const withCdf = buildStatChartScene(framed(node.spec, frame), { locale: 'fr' });
 	if (withCdf.kind !== 'loi' || withCdf.cdfChart === undefined) return scene;
 	return { ...withCdf, cdfHidden: true };
 }
@@ -222,6 +228,39 @@ function withHandles(lines: readonly string[], scene: StatChartScene): StatChart
 	return handles === undefined ? scene : { ...scene, handles };
 }
 
+/** La spec du bloc avec le cadre imposé (L1h), ou telle quelle */
+function framed(spec: StatChartSpec, frame: LawFrame | undefined): StatChartSpec {
+	return frame === undefined || spec.law === null ? spec : { ...spec, law: { ...spec.law, frame } };
+}
+
+/**
+ * Le dessin d'une commande de loi : la scène du bloc, F repliée, les poignées,
+ * et les lignes du bloc (`block`), pour le refaire sur un autre cadre (L1h)
+ */
+function lawChartOf(
+	lines: readonly string[],
+	spec: StatChartSpec,
+	frame?: LawFrame
+): StatChartScene {
+	const chart = withHandles(
+		lines,
+		withFoldedCdf(lines, buildStatChartScene(framed(spec, frame), { locale: 'fr' }), frame)
+	);
+	return chart.kind === 'loi' ? { ...chart, block: [...lines] } : chart;
+}
+
+/**
+ * Le dessin d'une commande de loi refait sur le cadre `frame` (L1h : une loi qui
+ * suit un curseur s'élargit sans sauter à chaque cran), d'après ses lignes
+ * (`LawScene.block`) ; `null` si elles ne se lisent plus
+ */
+export function lawChartFor(block: readonly string[], frame: LawFrame): LawScene | null {
+	const node = parseStatChartContent('loi', block.join('\n'));
+	if (node.spec === null) return null;
+	const chart = lawChartOf(block, node.spec, frame);
+	return chart.kind === 'loi' ? chart : null;
+}
+
 /**
  * Le bloc d'une fiche, analysé et dessiné comme tel (`lines[0]` : sa ligne de tête) : mêmes messages (sans
  * « Ligne N : »), mêmes valeurs. `text` : la ligne de l'historique, ou null
@@ -239,10 +278,7 @@ function runLawBlock(
 		const message = node.errors[0]?.message ?? `Écris la commande ainsi : ${example}`;
 		return { ok: false, message: message.replace(/^Ligne \d+ : /, '') };
 	}
-	const chart = withHandles(
-		lines,
-		withFoldedCdf(lines, buildStatChartScene(node.spec, { locale: 'fr' }))
-	);
+	const chart = lawChartOf(lines, node.spec);
 	// « loi uniforme sur … » : « X suit LA loi uniforme sur … »
 	const name = chart.accessibleTitle.replace(/^Loi de [A-Z] : /, '').replace(/^loi /, 'la loi ');
 	return { ok: true, text: text ?? `${variable} suit ${name}`, chart, variable, head: lines[0] };

@@ -22,6 +22,7 @@
 import type {
 	DensityQuery,
 	LawData,
+	LawFrame,
 	LawSum,
 	LawThreshold,
 	StatChartDatum,
@@ -487,6 +488,17 @@ export interface LawScene extends SceneCommon {
 	 */
 	handles?: LawHandles;
 	/**
+	 * L'Atelier (L1h) : les lignes du bloc ```loi écrites par la commande de loi,
+	 * pour refaire le dessin sur un autre cadre (`lawChartFor`) ; absentes ailleurs
+	 */
+	block?: readonly string[];
+	/**
+	 * L'Atelier (L1h) : la ligne de l'historique qui dessine cette loi. Une loi qui
+	 * suit un curseur est redessinée à chaque cran : les poignées et le curseur de F
+	 * gardent leur place d'une scène à l'autre de la même ligne. Absente ailleurs.
+	 */
+	lineKey?: string;
+	/**
 	 * Lois binomiale et géométrique (chantier calculatrice, K12a), loi donnée par
 	 * un tableau (K12b) : pour chaque
 	 * ligne de `indicators`, la valeur que la ligne arrondit, SANS arrondi —
@@ -494,6 +506,28 @@ export interface LawScene extends SceneCommon {
 	 * `null` : rien à rendre (ligne d'explication, seuil introuvable).
 	 */
 	indicatorValues?: IndicatorValue[];
+}
+
+/**
+ * Le cadre du dessin d'une loi (L1h), ou `null` sans dessin : l'axe horizontal
+ * et le haut de l'axe vertical de la densité ; le haut seul pour des bâtons.
+ */
+export function lawFrameOf(scene: LawScene): LawFrame | null {
+	if (scene.densityChart !== undefined) {
+		const { xMin, xMax, yMax } = scene.densityChart;
+		return { xMin, xMax, yMax };
+	}
+	if (scene.chart !== undefined) return { xMin: 0, xMax: 0, yMax: scene.chart.yMax };
+	return null;
+}
+
+/** Le plus petit cadre qui contient les deux (L1h : le dessin s'élargit pendant le glissé) */
+export function unitedLawFrame(a: LawFrame, b: LawFrame): LawFrame {
+	return {
+		xMin: Math.min(a.xMin, b.xMin),
+		xMax: Math.max(a.xMax, b.xMax),
+		yMax: Math.max(a.yMax, b.yMax)
+	};
 }
 
 /** La valeur sans arrondi d'une ligne d'indicateurs d'une loi (`LawScene.indicatorValues`) */
@@ -2203,7 +2237,8 @@ function probabilityBars(
 	const built = buildBarScene(chartSpec, locale);
 	// Un axe de PROBABILITÉS : gradué en décimaux (celui des barres, fait pour des
 	// effectifs entiers, montait à 1 et écrasait les bâtons — fiche compilée)
-	const max = Math.max(...built.bars.map((bar) => bar.value)) || 1;
+	// Le haut imposé (L1h, une loi qui suit un curseur) : il ne descend pas pendant le glissé
+	const max = Math.max(spec.law?.frame?.yMax ?? 0, ...built.bars.map((bar) => bar.value)) || 1;
 	// `pourcentages` : seulement pour lever le pas minimal de 1 des effectifs (pas de « % »)
 	const { yMax, ticks } = valueAxis(max, built.pixelSize.height, 'pourcentages', locale);
 	// Des numéros courts tiennent à plat, même nombreux
@@ -3108,7 +3143,9 @@ function densityChart(
 			{ x: xMax, y: 0 }
 		];
 		support = { low: a, high: b };
-		curve = () => top;
+		// La hauteur de la loi, pas `top` : un cadre imposé (L1h) peut monter plus haut
+		const height = top;
+		curve = () => height;
 	} else if (law.family === 'normal') {
 		const { mu, sigma } = normalParameters(law);
 		top = normalDensity(mu, sigma, mu);
@@ -3158,6 +3195,24 @@ function densityChart(
 		});
 		support = { low: 0, high: Infinity };
 		curve = (x) => exponentialDensity(lambda, x);
+	}
+	// Le cadre imposé (L1h, une loi qui suit un curseur) : la courbe refaite sur lui
+	const frame = spec.law?.frame;
+	if (frame !== undefined && frame.xMax > frame.xMin) {
+		xMin = frame.xMin;
+		xMax = frame.xMax;
+		top = Math.max(top, frame.yMax);
+		points =
+			law.family === 'uniform'
+				? [
+						...(xMin < support.low ? [{ x: xMin, y: 0 }] : []),
+						{ x: support.low, y: 0 },
+						{ x: support.low, y: curve(support.low) },
+						{ x: support.high, y: curve(support.high) },
+						{ x: support.high, y: 0 },
+						...(xMax > support.high ? [{ x: xMax, y: 0 }] : [])
+					]
+				: sampled(xMin, xMax, curve);
 	}
 	// La seconde courbe (L1d), sur le même cadre : l'axe vertical monte à la plus haute des deux
 	const second = approximation === null ? null : sampled(xMin, xMax, approximation.curve);

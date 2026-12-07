@@ -1342,6 +1342,15 @@ Danse = 7            ```                                     ```
   seulement, et seulement si la loi retenue est encore celle de la ligne, Q-G-2). Le dessin seul
   change (Q-G-1) : la ligne tapée reste — `src/lib/atelier/__tests__/poignees-aire.test.ts`,
   `src/lib/components/markdown/nodes/__tests__/StatChart-poignees.svelte.test.ts`.
+- ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
+  2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :
+  `LawData.frame` (le cadre imposé : la densité refaite sur lui, `densityChart` ; le haut des
+  bâtons, `probabilityBars`) et, sur la scène, `LawScene.block` (les lignes du bloc d'une commande
+  de loi, pour le refaire sur un autre cadre, `lawChartFor` dans `law-commands.ts`) et
+  `LawScene.lineKey` (la ligne de l'historique). Chaque cran fait une scène neuve : les poignées
+  gardent leurs nombres (`handleStateFor(handles, lineKey)`, `keptHandleValues` : une borne qui
+  sort du dessin revient à l'écrite), le curseur de F garde son x (`LawCdfPair`, mémoire par
+  ligne) ; `lawFrameOf` et `unitedLawFrame` lisent et unissent les cadres.
 - ` ```tableau-croise ` : `lignes: A ; B`, `colonnes: X ; Y`, `A = 1 ; 2`, `B = 3 ; 4` (même test).
 - ` ```frequences-cumulees ` : `lecture: médiane` puis des classes `[0 ; 10[ = 12` (même test).
 - ` ```effectifs ` : `données: 12 ; 15 ; 12 ; 8 ; 15 ; 12`

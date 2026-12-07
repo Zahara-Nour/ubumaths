@@ -424,7 +424,10 @@ chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi �
 `stat-chart-scene.ts`) : `src/lib/ubumark/__tests__/stat-chart/curseur.test.ts` ; leurs commandes :
 `src/lib/atelier/__tests__/lois-post-bac.test.ts`, le bouton « Répartition » :
 `src/lib/atelier/__tests__/repartition-bouton.test.ts`, les poignées de l'aire (le geste, l'événement
-réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`.
+réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`,
+la loi qui suit le curseur de ses paramètres (le cadre imposé `LawData.frame`, posé par le code
+seulement : la densité refaite sur lui, le haut des bâtons qui ne descend pas pendant un glissé) :
+`src/lib/atelier/__tests__/parametres-au-curseur.test.ts`.
 
 ## Décisions
 

@@ -68,7 +68,13 @@ montrée par la carte d'une mesure).
   définition ; la note dit l'arrondi montré (« P(X ⩽ 1) ≈ 0,841, rangée sans arrondi »). Une
   fonction `P`, `E` ou `V` de l'élève reste la sienne ; le refus « X est déjà une variable aléatoire (…) » dit la loi retenue en
   français (`lawHeadSentence`). Une ligne qui cite une valeur approchée (une mesure d'angle) se dit
-  « ≈ » : `fullDecimalExact` y vaut alors `false`.
+  « ≈ » : `fullDecimalExact` y vaut alors `false`. **Une loi qui suit un curseur** (PR L1h,
+  2026-12-07) : `followedLawLine` dit si une ligne est une commande de loi qui cite des valeurs
+  (`.normale Y m s` ; ni une loi aux nombres écrits, ni `.approcher`, Q-H-3) ; `followLaw` la
+  refait avec les valeurs du moment, par `runInput` en session `quiet` sur un outil dont
+  `rememberLaw` est retenu au lieu d'écrire : la loi, sa phrase, son dessin, « Avec m = 11, s = 4 :
+  … » (vrai signe moins), ou le refus de la ligne tapée (`s` glissé à 0). Rien n'est écrit : le
+  pupitre de l'Atelier s'en sert (`docs/systeme/atelier.md`).
 
 - `.seuil` et `.somme` (K10b du chantier calculatrice) : le registre les sert (`threshold-sum.ts`) ;
   la conduite ne leur oppose pas le refus des récurrences (`recurrenceRefusalIn`), rend `.seuil` en

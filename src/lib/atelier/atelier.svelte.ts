@@ -418,8 +418,11 @@ export class Atelier {
 	#restoring = false;
 	/** L'étape gardée par la dernière `step` (voir `lastStepId`). */
 	#lastStepId: number | null = null;
-	/** Le point glissé à la souris, jusqu'au relâcher (`endGesture`). */
-	#draggedPoint: string | null = null;
+	/**
+	 * Le point glissé à la souris, jusqu'au relâcher (`endGesture`). Réactif : une
+	 * loi qui suit un point glissé garde son cadre jusqu'au relâcher (`sliding`).
+	 */
+	#draggedPoint = $state<string | null>(null);
 	/** La suppression d'un reçu → son étape : le toast « Annuler » ne défait qu'elle. */
 	#receipts = new WeakMap<RemovedWithDependents, StepToken>();
 	/** Les étapes de `replaceWith` qui veulent savoir quand on les quitte (`onLeave`). */
@@ -656,6 +659,20 @@ export class Atelier {
 	 */
 	rememberLaw(variable: string, head: string): void {
 		this.#memory.rememberLaw(variable, head);
+		this.#lawPosings.set(variable, (this.#lawPosings.get(variable) ?? 0) + 1);
+	}
+
+	/** Combien de fois une loi a été posée pour chaque variable (voir `lawPosings`). */
+	readonly #lawPosings = new Map<string, number>();
+
+	/**
+	 * Combien de fois une loi a été posée pour chaque variable (L1h) : la console
+	 * voit qu'une ligne a POSÉ une loi même quand elle a la même tête que la
+	 * précédente (`.normale Y m s` puis `.normale Y 5 2`, avec m = 5 et s = 2).
+	 * Une copie : comparer avant et après une ligne.
+	 */
+	lawPosings(): ReadonlyMap<string, number> {
+		return new Map(this.#lawPosings);
 	}
 
 	/** La ligne de tête de la loi de `variable`, si une commande l'a définie */
@@ -878,6 +895,7 @@ export class Atelier {
 			return { ok: true, object: current, recomputed: [] };
 		}
 		// Tout un glissé = UNE étape (lot 5, PR 2) : fermée au relâchement (`endGesture`)
+		this.#sliding = true;
 		return this.step(
 			`curseur de ${displayName(name)}`,
 			() => this.update(name, written, 'text'),
@@ -1151,7 +1169,22 @@ export class Atelier {
 	/** Fermer le geste continu en cours : le prochain fera une nouvelle étape. */
 	endGesture(): void {
 		this.#draggedPoint = null;
+		this.#sliding = false;
 		this.#history.seal();
+	}
+
+	/** Le curseur d'une valeur est-il en plein glissé (`slideTo` jusqu'à `endGesture`) ? */
+	#sliding = $state(false);
+
+	/**
+	 * Un curseur de valeur, ou un point de figure, est-il en plein glissé ? Une
+	 * loi qui suit le curseur (L1h) ne rétrécit son dessin qu'au relâchement, et
+	 * une loi lourde à calculer ne se redessine qu'à ce moment-là. Un point glissé
+	 * compte comme un curseur (décision de David du 2026-12-07) : une valeur qui
+	 * le cite bouge avec lui.
+	 */
+	get sliding(): boolean {
+		return this.#sliding || this.#draggedPoint !== null;
 	}
 
 	/**

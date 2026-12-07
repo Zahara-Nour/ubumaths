@@ -19,13 +19,15 @@
 	interface Props {
 		lawChart: DensityScene | BarScene;
 		handles: LawHandles;
+		/** La ligne de l'Atelier (L1h) : d'autres poignées pour elle gardent leur place */
+		lineKey?: string;
 	}
 
-	let { lawChart, handles }: Props = $props();
+	let { lawChart, handles, lineKey }: Props = $props();
 
 	// Une autre loi (une autre ligne) : le parent refait le composant (`{#key}`)
 	// svelte-ignore state_referenced_locally
-	const handleState = handleStateFor(handles);
+	const handleState = handleStateFor(handles, lineKey);
 </script>
 
 <StatChart

@@ -21,7 +21,10 @@ function answer(result: CalcResult): string {
 	if (result.kind !== 'calcul' && result.kind !== 'commande') return result.kind;
 	// Les probabilités et le seuil sont dans le dessin, pas dans le texte
 	const chart = 'chart' in result ? result.chart : undefined;
-	return `${result.output}\n${JSON.stringify(chart ?? null)}`;
+	// `block` : les lignes du bloc telles qu'écrites (espaces compris), pour refaire le
+	// dessin (L1h) — la source, pas la réponse
+	const shown = chart?.kind === 'loi' ? { ...chart, block: undefined } : chart;
+	return `${result.output}\n${JSON.stringify(shown ?? null)}`;
 }
 
 /** La ligne dans un Atelier neuf. */
