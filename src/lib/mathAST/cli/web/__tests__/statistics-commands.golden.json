@@ -2,29 +2,29 @@
 	{
 		"command": ".stats 12, 15, 9",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type ≈ 2.45",
-		"typedOutput": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type ≈ 2,45",
+		"output": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2.45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)",
+		"typedOutput": "Effectif : 3\nMoyenne = 12\nMédiane = 12\nQ1 = 9\nQ3 = 15\nÉcart interquartile = 6\nD1 = 9\nD9 = 15\nMinimum = 9\nMaximum = 15\nÉtendue = 6\nVariance = 6\nÉcart type σ ≈ 2,45 (division par n)\nÉcart type d’échantillon s = 3 (division par n − 1)",
 		"latex": null
 	},
 	{
 		"command": ".stats 42",
 		"success": true,
-		"output": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
-		"typedOutput": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
+		"output": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)",
+		"typedOutput": "Effectif : 1\nMoyenne = 42\nMédiane = 42\nQ1 = 42\nQ3 = 42\nÉcart interquartile = 0\nD1 = 42\nD9 = 42\nMinimum = 42\nMaximum = 42\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)",
 		"latex": null
 	},
 	{
 		"command": ".stats 1.5, 2.5, 3.5, 10",
 		"success": true,
-		"output": "Effectif : 4\nMoyenne ≈ 4.38\nMédiane = 3\nQ1 = 1.5\nQ3 = 3.5\nÉcart interquartile = 2\nD1 = 1.5\nD9 = 10\nMinimum = 1.5\nMaximum = 10\nÉtendue = 8.5\nVariance ≈ 11.05\nÉcart type ≈ 3.32",
-		"typedOutput": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nQ1 = 1,5\nQ3 = 3,5\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type ≈ 3,32",
+		"output": "Effectif : 4\nMoyenne ≈ 4.38\nMédiane = 3\nQ1 = 1.5\nQ3 = 3.5\nÉcart interquartile = 2\nD1 = 1.5\nD9 = 10\nMinimum = 1.5\nMaximum = 10\nÉtendue = 8.5\nVariance ≈ 11.05\nÉcart type σ ≈ 3.32 (division par n)\nÉcart type d’échantillon s ≈ 3.84 (division par n − 1)",
+		"typedOutput": "Effectif : 4\nMoyenne ≈ 4,38\nMédiane = 3\nQ1 = 1,5\nQ3 = 3,5\nÉcart interquartile = 2\nD1 = 1,5\nD9 = 10\nMinimum = 1,5\nMaximum = 10\nÉtendue = 8,5\nVariance ≈ 11,05\nÉcart type σ ≈ 3,32 (division par n)\nÉcart type d’échantillon s ≈ 3,84 (division par n − 1)",
 		"latex": null
 	},
 	{
 		"command": ".stats 0.1, 0.1, 0.1",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 0.1\nMédiane = 0.1\nQ1 = 0.1\nQ3 = 0.1\nÉcart interquartile = 0\nD1 = 0.1\nD9 = 0.1\nMinimum = 0.1\nMaximum = 0.1\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
-		"typedOutput": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type = 0",
+		"output": "Effectif : 3\nMoyenne = 0.1\nMédiane = 0.1\nQ1 = 0.1\nQ3 = 0.1\nÉcart interquartile = 0\nD1 = 0.1\nD9 = 0.1\nMinimum = 0.1\nMaximum = 0.1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)",
+		"typedOutput": "Effectif : 3\nMoyenne = 0,1\nMédiane = 0,1\nQ1 = 0,1\nQ3 = 0,1\nÉcart interquartile = 0\nD1 = 0,1\nD9 = 0,1\nMinimum = 0,1\nMaximum = 0,1\nÉtendue = 0\nVariance = 0\nÉcart type σ = 0 (division par n)\nÉcart type d’échantillon s = 0 (division par n − 1)",
 		"latex": null
 	},
 	{
@@ -65,8 +65,8 @@
 	{
 		"command": ".stats 1.5 ; 2.5 ; 10000.25",
 		"success": true,
-		"output": "Effectif : 3\nMoyenne = 3334.75\nMédiane = 2.5\nQ1 = 1.5\nQ3 = 10000.25\nÉcart interquartile = 9998.75\nD1 = 1.5\nD9 = 10000.25\nMinimum = 1.5\nMaximum = 10000.25\nÉtendue = 9998.75\nVariance = 22214445.29\nÉcart type ≈ 4713.22",
-		"typedOutput": "Effectif : 3\nMoyenne = 3334,75\nMédiane = 2,5\nQ1 = 1,5\nQ3 = 10000,25\nÉcart interquartile = 9998,75\nD1 = 1,5\nD9 = 10000,25\nMinimum = 1,5\nMaximum = 10000,25\nÉtendue = 9998,75\nVariance = 22214445,29\nÉcart type ≈ 4713,22",
+		"output": "Effectif : 3\nMoyenne = 3334.75\nMédiane = 2.5\nQ1 = 1.5\nQ3 = 10000.25\nÉcart interquartile = 9998.75\nD1 = 1.5\nD9 = 10000.25\nMinimum = 1.5\nMaximum = 10000.25\nÉtendue = 9998.75\nVariance = 22214445.29\nÉcart type σ ≈ 4713.22 (division par n)\nÉcart type d’échantillon s ≈ 5772.49 (division par n − 1)",
+		"typedOutput": "Effectif : 3\nMoyenne = 3334,75\nMédiane = 2,5\nQ1 = 1,5\nQ3 = 10000,25\nÉcart interquartile = 9998,75\nD1 = 1,5\nD9 = 10000,25\nMinimum = 1,5\nMaximum = 10000,25\nÉtendue = 9998,75\nVariance = 22214445,29\nÉcart type σ ≈ 4713,22 (division par n)\nÉcart type d’échantillon s ≈ 5772,49 (division par n − 1)",
 		"latex": null
 	},
 	{
@@ -79,8 +79,8 @@
 	{
 		"command": ".stats -0.5 ; -1.25",
 		"success": true,
-		"output": "Effectif : 2\nMoyenne ≈ −0.88\nMédiane ≈ −0.88\nQ1 = −1.25\nQ3 = −0.5\nÉcart interquartile = 0.75\nD1 = −1.25\nD9 = −0.5\nMinimum = −1.25\nMaximum = −0.5\nÉtendue = 0.75\nVariance ≈ 0.14\nÉcart type ≈ 0.38",
-		"typedOutput": "Effectif : 2\nMoyenne ≈ −0,88\nMédiane ≈ −0,88\nQ1 = −1,25\nQ3 = −0,5\nÉcart interquartile = 0,75\nD1 = −1,25\nD9 = −0,5\nMinimum = −1,25\nMaximum = −0,5\nÉtendue = 0,75\nVariance ≈ 0,14\nÉcart type ≈ 0,38",
+		"output": "Effectif : 2\nMoyenne ≈ −0.88\nMédiane ≈ −0.88\nQ1 = −1.25\nQ3 = −0.5\nÉcart interquartile = 0.75\nD1 = −1.25\nD9 = −0.5\nMinimum = −1.25\nMaximum = −0.5\nÉtendue = 0.75\nVariance ≈ 0.14\nÉcart type σ ≈ 0.38 (division par n)\nÉcart type d’échantillon s ≈ 0.53 (division par n − 1)",
+		"typedOutput": "Effectif : 2\nMoyenne ≈ −0,88\nMédiane ≈ −0,88\nQ1 = −1,25\nQ3 = −0,5\nÉcart interquartile = 0,75\nD1 = −1,25\nD9 = −0,5\nMinimum = −1,25\nMaximum = −0,5\nÉtendue = 0,75\nVariance ≈ 0,14\nÉcart type σ ≈ 0,38 (division par n)\nÉcart type d’échantillon s ≈ 0,53 (division par n − 1)",
 		"latex": null
 	},
 	{

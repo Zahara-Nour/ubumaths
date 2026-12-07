@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-07, après #3752 (L2a mergée)._
+_Mis à jour le 2026-12-07, après #3753 (L2b mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a mergée (#3752) : calcul des tests, des intervalles et de s dans `src/lib/statistics/` (`sample.ts`, `hypothesis-tests.ts`, `confidence.ts`), rien de branché.
-- **Prochaine action** : L2b — `.test` dans l'Atelier pour les proportions et la moyenne z (lecture de H₁, du seuil, des données ; réponse bâtie pareil, D2 et D8), s dans `.stats` (§ 7). Worktree `ubumaths-wt-lois-post-bac-l2b` à créer.
-- **En attente de David** : (non bloquant) la p-valeur exacte bilatérale a la structure de celle de SciPy (tolérance 10⁻⁷, dichotomie de l'autre côté), écrite depuis la définition : la garder ?
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome`.
-- **Worktree / branche** : aucun (L2a retiré après merge).
+- **État** : lot 1 complet (#3748). Lot 2 validé ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)), découpé en L2a à L2h. L2a (#3752, calcul) et L2b (#3753 : `.test` pour une proportion, deux proportions, une moyenne z, `atelier/test-command.ts` ; s dans `.stats`) mergées.
+- **Prochaine action** : L2c — Student dans `.test` : un échantillon (liste ou résumé `moyenne ; s ; n`), deux (Welch par défaut, `variances égales`), apparié (`; apparié`, différences écrites) ; remplacer les refus « pas encore » (`STUDENT_LATER`, `TWO_MEANS_LATER`) ; loi T(ν) dans la ligne « sous H₀ » (aujourd'hui écrite N(0 ; 1) en dur dans `answerText`). Worktree `ubumaths-wt-lois-post-bac-l2c` à créer.
+- **En attente de David** : dire s'il préfère que la p-valeur EXACTE décide seule quand les conditions d'une proportion manquent (aujourd'hui : décision z, puis la ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ »).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort` ; `test:verifs` en `--project=ordi-chrome` ; le Write peut écrire `\u202f` en caractère littéral (oxlint `no-irregular-whitespace` au pre-push) ; `\s` le couvre déjà.
+- **Worktree / branche** : aucun (L2b retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -416,8 +416,17 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 
 - Modules : `sample.ts` (n, x̄, s en deux passes corrigées, différences appariées), `hypothesis-tests.ts` (huit tests, `pValueOf`, `criticalValue`, p-valeur exacte binomiale), `confidence.ts` (intervalles). Rien n'est encore branché à l'Atelier.
 - Références : `scripts/lois/valeurs-tests.py` → `tests/fixtures/lois/tests-reference.json` (mpmath à 50 chiffres, SciPy en contre-vérification : écart ⩽ 1,6 × 10⁻¹² sur nos cas). Piège : la référence doit partir des **flottants** que reçoit le code (`mp.mpf(x)`), pas de leur écriture décimale (`mp.mpf(str(x))`) : sinon s de 10⁹ + 0,1… diffère de 2,5 × 10⁻⁸.
-- Revue (Opus) : aucun bloquant. Corrigés : ν de Welch en NaN pour s ≲ 10⁻⁸¹ ou ≳ 10¹⁵⁵ (réécrit sur des rapports) ; résumé non fini ou s < 0 qui passait, ou rendait « s = 0 » ; `pValueOf` acceptait le khi-deux à gauche ; le script n'échouait pas sur un désaccord avec SciPy (arrêt au-delà de 10⁻⁸) ; références de la p-valeur exacte jusqu'à n = 10⁶ ajoutées. **Soumis à David** : la p-valeur exacte bilatérale a la même structure que celle de SciPy (tolérance 10⁻⁷, dichotomie du côté opposé), écrite depuis la définition sans lire leur code.
+- Revue (Opus) : aucun bloquant. Corrigés : ν de Welch en NaN pour s ≲ 10⁻⁸¹ ou ≳ 10¹⁵⁵ (réécrit sur des rapports) ; résumé non fini ou s < 0 qui passait, ou rendait « s = 0 » ; `pValueOf` acceptait le khi-deux à gauche ; le script n'échouait pas sur un désaccord avec SciPy (arrêt au-delà de 10⁻⁸) ; références de la p-valeur exacte jusqu'à n = 10⁶ ajoutées. **Tranché (David, 2026-12-07, « je te suis »)** : la p-valeur exacte bilatérale garde la structure qui ressemble à celle de SciPy (tolérance 10⁻⁷, dichotomie du côté opposé) : définition de manuel écrite sans lire leur code, et mêmes p-valeurs que R et SciPy ; pas de « double de la plus petite queue », qui s'en écarte pour p₀ ≠ 0,5.
 - Convention : paramètre impossible → `RangeError` (l'appelant l'aura refusé à l'élève, L2b) ; données qui rendent la statistique indéfinie → `Outcome` en échec, message en français.
+
+## PR L2b — `.test` pour les proportions et la moyenne z, s dans `.stats` (2026-12-07)
+
+- `src/lib/atelier/test-command.ts` : lit le seuil (n'importe où, `au seuil 5 %`, `0,05`, `au risque`), H₁ (`≠ > <`, `!=`, `<>`, `mu`, `p₁`, `p_1` ; `⩾` refusé), les données (`58 sur 100`, liste, résumé `moyenne … ; n … ; σ = …`) ; écrit la réponse bâtie pareil (D8). Servie par `SIMULATIONS` (conduite), hors `SCREEN_COMMANDS` : même texte dans `pnpm math`.
+- Arrondis : statistique 2 décimales (`formatApproxValue`), grandeurs 3 chiffres significatifs (au moins 2 décimales), p-valeur 3 décimales (2 chiffres significatifs sous 0,01, `< 10⁻³⁰⁰` si nulle, `≈ 1` au-dessus de 0,9995), valeurs critiques 3 décimales.
+- Q-L2-3 : p-valeur exacte écrite seulement quand une condition manque (avec l'avertissement en tête).
+- Student, deux moyennes, khi-deux : refus « pas encore dans l'Atelier » (L2c, L2e les remplaceront).
+- `.stats` : « Écart type σ ≈ … (division par n) » puis « Écart type d'échantillon s ≈ … (division par n − 1) » ; golden `statistics-commands.golden.json` recapturé (changement voulu).
+- Revue (Sonnet) : corrigés — `RangeError` non attrapée (σ minuscule → statistique infinie : refus, `try/catch` dans `testCommand`) ; nombres bornés (|x| ⩽ 10¹², 10⁹ tirages) ; décision z contredite par l'exacte → ligne « Avec la p-valeur exacte, … on (ne) rejetterait (pas) H₀ » quand les conditions manquent ; « p ≈ 0,05 < 0,05 » → assez de chiffres pour que la comparaison écrite soit vraie (`comparedPValueText`) ; deux seuils ou deux σ refusés.
 
 ## Références
 
@@ -441,3 +450,5 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-06 : phase 0 de L1g validée par David (« je te suis ») : Q-G-1 (a), Q-G-2 (a).
 - 2026-12-07 : phase 0 du lot 2 écrite (tests, intervalles de confiance, représentations D6, s de D1) ; questions Q-L2-1 à Q-L2-8 posées à David.
 - 2026-12-07 : phase 0 du lot 2 validée par David (« je valide ») : Q-L2-1 à Q-L2-8 en (a) ; lot 2 découpé en 8 PR (L2a à L2h).
+- 2026-12-07 : L2a mergée (#3752) ; p-valeur exacte bilatérale gardée telle quelle (David, « je te suis »).
+- 2026-12-07 : L2b mergée (#3753) : `.test` (proportions, moyenne z), s dans `.stats`.
