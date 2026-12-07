@@ -124,3 +124,38 @@ describe('V204, revue — en un point où u s’annule, les deux côtés décide
 		expect(last(definition, line).replace(/'/g, '’')).toMatch(new RegExp(`^${start} :`));
 	});
 });
+
+describe('V204, seconde revue — chaque ordre compte, le saut de ⌊u⌋ se compare', () => {
+	const NEUTRAL = 'La dérivée de « g » ne se calcule pas.';
+
+	it.each([
+		// g' n'existe pas en 0 : ni g'' ni g'''
+		['g(x) = 3abs(x)', "g''(0)", NEUTRAL],
+		['g(x) = 3abs(x)', "g'''(0)", NEUTRAL],
+		['g(x) = 3abs(x) + x^2', "g''(0)", NEUTRAL],
+		// ⌊u⌋ saute, g reste dérivable
+		['g(x) = 3x^2*floor(x)', "g'(0)", '0'],
+		['g(x) = 3floor(x)*(x-1)^2', "g'(1)", '0'],
+		['g(x) = 3x^3*floor(x)', "g''(0)", '0'],
+		// Déjà justes : restent justes
+		['g(x) = 3x*abs(x)', "g'(0)", '0'],
+		['g(x) = 3abs(x)^3', "g''(0)", '0'],
+		['g(x) = 3abs(x^3)', "g''(0)", '0'],
+		['g(x) = 2floor(x^2)', "g'(0)", '0']
+	])('%s puis %s → %s', (definition, line, expected) => {
+		expect(last(definition, line)).toBe(expected);
+	});
+
+	it.each([
+		['g(x) = 2floor(-x^2)', "g'(0)"],
+		['g(x) = 2sin(abs(x))', "g'(0)"],
+		// Une pente qui diffère de 10⁻¹³ diffère quand même
+		['g(x) = x + abs(x)/10^13', "g'(0)"]
+	])('%s puis %s : refus', (definition, line) => {
+		expect(last(definition, line)).toMatch(/dérivable|ne se calcule pas/);
+	});
+
+	it('tangente : la pente exacte fait foi (|x − 10⁻¹⁰| en 0 → pente −1)', () => {
+		expect(last('.tangente abs(x-0.0000000001) en 0')).toBe('Tangente en 0 : y = -x+0,0000000001');
+	});
+});

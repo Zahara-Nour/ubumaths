@@ -43,6 +43,12 @@ import { differentiate } from './differentiate';
 /** Le signe de u sur tout l'ensemble regardé, ou `null` s'il change ou ne se sait pas. */
 type KnownSign = 'nonnegative' | 'nonpositive';
 
+/** Une valeur exacte au point, et son flottant. */
+interface ExactValue {
+	readonly node: MathNode;
+	readonly value: number;
+}
+
 /** Le point d'un nombre dérivé, et son écriture pour l'élève. */
 interface Point {
 	readonly variable: string;
@@ -94,48 +100,83 @@ export function hasLocalFunctions(node: MathNode): boolean {
 
 /**
  * Le nombre dérivé de `expression` en `variable = at` (un nombre exact : `3`,
- * `1/2`) quand elle contient |u|, ⌊u⌋ ou ⌈u⌉ : `derive` (la dérivation de
- * l'appelant, à l'ordre `order`) appliquée à sa formule près de `at`.
+ * `1/2`) quand elle contient |u|, ⌊u⌋ ou ⌈u⌉. `derive(formule, k)` : la
+ * dérivation de l'appelant, à l'ordre k.
  *
- * - u(a) ≠ 0 : |u| → u ou −u, ⌊u⌋ → sa valeur ; une seule formule, rendue
- *   dérivée (à évaluer en `at` par l'appelant).
- * - u(a) = 0 : la formule à gauche et la formule à droite (le signe de u de
- *   chaque côté : sa première dérivée non nulle en a), dérivées et évaluées
- *   en a. Égales et finies : leur valeur ; différentes : vrai point anguleux.
- * - ⌊u⌋ en un u(a) entier : constant des deux côtés (u ≥ n autour de a), ou
- *   saut — le refus.
+ * - Partout u(a) ≠ 0 et non entier : |u| → u ou −u, ⌊u⌋ → sa valeur ; une
+ *   seule formule, rendue dérivée à l'ordre `order` (à évaluer en `at`).
+ * - Sinon, la formule à gauche et la formule à droite : |u| → ±u selon le
+ *   signe de u de chaque côté (sa première dérivée non nulle en a), ⌊u⌋ → k
+ *   ou k − 1 selon le côté où u passe. Ordre 0 : les deux valent g(a) (sinon
+ *   g saute, le refus « elle y saute ») ; puis CHAQUE ordre de 1 à `order` :
+ *   les deux nombres dérivés égaux, ou le refus (|x| : ni g' ni g'' en 0).
+ *   `x²⌊x⌋` en 0 : 0 ; `x|x|` en 0 : 0.
  *
  * Tout se décide sur des valeurs EXACTES (rationnels) ; un flottant ne sert
- * que loin d'un entier. Sans le savoir sûrement : `DifferentiationError` sans
- * phrase pour l'élève (le refus neutre de l'appelant), jamais une affirmation
- * fausse.
+ * que loin d'un entier ou pour dire « différent » quand l'écart est net. Sans
+ * le savoir sûrement : `DifferentiationError` sans phrase pour l'élève (le
+ * refus neutre de l'appelant), jamais une affirmation fausse.
  *
- * @throws NotDifferentiableAt au vrai point anguleux (ordre 1) ou au saut
+ * @throws NotDifferentiableAt au saut de g, ou à son angle venu de |u| (ordre 1)
  */
 export function derivativeAt(
 	expression: MathNode,
 	variable: string,
 	at: MathNode,
-	derive: (formula: MathNode) => MathNode,
+	derive: (formula: MathNode, order: number) => MathNode,
 	order = 1
 ): MathNode {
-	if (!hasLocalFunctions(expression)) return derive(expression);
+	if (!hasLocalFunctions(expression)) return derive(expression, order);
 	const point: Point = { variable, at, shown: pointShown(at) };
-	const left = formulaOnSide(expression, point, -1);
-	const right = formulaOnSide(expression, point, 1);
-	if (toCustom(left) === toCustom(right)) return derive(left);
-	const leftValue = valueAt(derive(left), point);
-	const rightValue = valueAt(derive(right), point);
-	if (leftValue === null || rightValue === null) throw unknown();
-	if (sameValue(leftValue.value, rightValue.value)) return leftValue.node;
-	if (order !== 1) throw unknown();
-	throw new NotDifferentiableAt(
-		`la valeur absolue n'est pas dérivable en ${point.shown} : |u| y vaut u d'un côté, −u de l'autre.`
-	);
+	const steps = new Set<'floor' | 'ceil'>();
+	const left = formulaOnSide(expression, point, -1, steps);
+	const right = formulaOnSide(expression, point, 1, steps);
+	if (toCustom(left) === toCustom(right) && steps.size === 0) return derive(left, order);
+	// Ordre 0 : g continue en a — ses deux formules y valent g(a)
+	const center = valueAt(expression, point);
+	const sides = [valueAt(left, point), valueAt(right, point)];
+	if (center === null || sides.some((side) => side === null)) throw unknown();
+	for (const side of sides) {
+		const same = sameValue(center, side!);
+		if (same === undefined) throw unknown();
+		if (!same) {
+			if (steps.size === 0) throw unknown();
+			const what = steps.has('floor') ? 'la partie entière' : 'la partie entière supérieure';
+			throw new NotDifferentiableAt(
+				`${what} n'est pas dérivable en ${point.shown} : elle y saute.`
+			);
+		}
+	}
+	// Chaque ordre de 1 à n : un ordre qui diffère, et les suivants n'existent pas
+	let answer: MathNode = center.node;
+	for (let current = 1; current <= order; current++) {
+		const leftValue = valueAt(derive(left, current), point);
+		const rightValue = valueAt(derive(right, current), point);
+		if (leftValue === null || rightValue === null) throw unknown();
+		const same = sameValue(leftValue, rightValue);
+		if (same === undefined) throw unknown();
+		if (!same) {
+			// Un angle de g à l'ordre 1, venu de |u| seule : la phrase dit vrai
+			if (current !== 1 || order !== 1 || steps.size > 0) throw unknown();
+			throw new NotDifferentiableAt(
+				`la valeur absolue n'est pas dérivable en ${point.shown} : |u| y vaut u d'un côté, −u de l'autre.`
+			);
+		}
+		answer = leftValue.node;
+	}
+	return answer;
 }
 
-/** La formule de l'expression juste à gauche (−1) ou à droite (1) du point. */
-function formulaOnSide(expression: MathNode, point: Point, side: -1 | 1): MathNode {
+/**
+ * La formule de l'expression juste à gauche (−1) ou à droite (1) du point.
+ * `steps` reçoit les ⌊u⌋ et ⌈u⌉ qui ont un entier au point (un saut possible).
+ */
+function formulaOnSide(
+	expression: MathNode,
+	point: Point,
+	side: -1 | 1,
+	steps: Set<'floor' | 'ceil'>
+): MathNode {
 	return transformAST(expression, {
 		leaveFunction(node) {
 			if (!isLocalFunction(node)) return undefined;
@@ -144,13 +185,22 @@ function formulaOnSide(expression: MathNode, point: Point, side: -1 | 1): MathNo
 				const sign = signAt(u, point) ?? sideSign(u, point, side);
 				return sign > 0 ? u : negated(u);
 			}
-			return stepValue(node.name === 'floor' ? 'floor' : 'ceil', u, point);
+			return stepValue(node.name === 'floor' ? 'floor' : 'ceil', u, point, side, steps);
 		}
 	});
 }
 
-/** ⌊u⌋ ou ⌈u⌉ près du point : sa valeur, constante, ou le refus du saut. */
-function stepValue(name: 'floor' | 'ceil', u: MathNode, point: Point): MathNode {
+/**
+ * ⌊u⌋ ou ⌈u⌉ juste d'un côté du point : sa valeur, constante. En un u(a) = k
+ * entier, elle dépend du côté où u passe (⌊u⌋ : k au-dessus, k − 1 au-dessous).
+ */
+function stepValue(
+	name: 'floor' | 'ceil',
+	u: MathNode,
+	point: Point,
+	side: -1 | 1,
+	steps: Set<'floor' | 'ceil'>
+): MathNode {
 	const exact = exactRationalOrNull(atPoint(u, point));
 	if (exact === null) {
 		const value = computeNumericValue(atPoint(u, point));
@@ -162,14 +212,11 @@ function stepValue(name: 'floor' | 'ceil', u: MathNode, point: Point): MathNode 
 		const below = n / d - (n % d < 0n ? 1n : 0n);
 		return numericNode((name === 'floor' ? below : below + 1n).toString());
 	}
-	// u(a) = k entier : ⌊u⌋ vaut k autour de a si u ≥ k des deux côtés (⌈u⌉ : u ≤ k)
-	const shifted = subtract(u, numericNode((n / d).toString()));
-	const above = name === 'floor' ? 1 : -1;
-	if (sideSign(shifted, point, -1) === above && sideSign(shifted, point, 1) === above) {
-		return numericNode((n / d).toString());
-	}
-	const what = name === 'floor' ? 'la partie entière' : 'la partie entière supérieure';
-	throw new NotDifferentiableAt(`${what} n'est pas dérivable en ${point.shown} : elle y saute.`);
+	const k = n / d;
+	steps.add(name);
+	const sign = sideSign(subtract(u, numericNode(k.toString())), point, side);
+	const value = name === 'floor' ? (sign > 0 ? k : k - 1n) : sign > 0 ? k + 1n : k;
+	return numericNode(value.toString());
 }
 
 /** Le signe de u au point, exact ; `null` s'il y est nul ; levée si on ne sait pas. */
@@ -204,7 +251,7 @@ function exactSign(node: MathNode): 1 | -1 | 0 | undefined {
 }
 
 /** La valeur exacte d'une expression au point, et son flottant ; `null` sans valeur finie. */
-function valueAt(node: MathNode, point: Point): { node: MathNode; value: number } | null {
+function valueAt(node: MathNode, point: Point): ExactValue | null {
 	try {
 		const result = evaluate(atPoint(node, point), { mode: 'exact' });
 		if (result.status !== 'value') return null;
@@ -215,9 +262,18 @@ function valueAt(node: MathNode, point: Point): { node: MathNode; value: number 
 	}
 }
 
-/** Deux nombres dérivés égaux (valeurs venues d'écritures exactes). */
-function sameValue(a: number, b: number): boolean {
-	return Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(a), Math.abs(b));
+/**
+ * Deux valeurs égales ? Exactement si elles sont rationnelles, ou écrites de
+ * même ; en flottant, seulement si elles diffèrent nettement. `undefined` :
+ * on ne sait pas (le refus neutre).
+ */
+function sameValue(a: ExactValue, b: ExactValue): boolean | undefined {
+	const exactA = exactRationalOrNull(a.node);
+	const exactB = exactRationalOrNull(b.node);
+	if (exactA !== null && exactB !== null) return exactA.n * exactB.d === exactB.n * exactA.d;
+	if (toCustom(a.node) === toCustom(b.node)) return true;
+	const scale = Math.max(1, Math.abs(a.value), Math.abs(b.value));
+	return Math.abs(a.value - b.value) > FLOAT_GUARD * scale ? false : undefined;
 }
 
 function atPoint(node: MathNode, point: Point): MathNode {

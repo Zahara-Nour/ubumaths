@@ -670,9 +670,9 @@ function expandedCopy(
 			const at = args.length === 1 && getVariables(args[0]).size === 0 ? args[0] : null;
 			// Dériver autant de fois que l'apostrophe le demande : `f''` existe.
 			const orders = current.derivativeOrder ?? 1;
-			const derive = (formula: MathNode): MathNode => {
+			const derive = (formula: MathNode, times: number): MathNode => {
 				let derived = formula;
-				for (let order = 0; order < orders; order++) {
+				for (let order = 0; order < times; order++) {
 					// La forme finale de f′, celle des corrections et de `.dériver`
 					// (D1, lot 5a de simplify-carte) : `differentiate` écrit a·n·xⁿ⁻¹ sans
 					// calculer le produit (`3*3x^2` sur la carte f′, retour de David).
@@ -682,7 +682,7 @@ function expandedCopy(
 			};
 			const derived =
 				at === null
-					? derive(target.expression)
+					? derive(target.expression, orders)
 					: derivativeAt(target.expression, target.parameters[0] ?? 'x', at, derive, orders);
 			// `f'` sans argument désigne la fonction ; `f'(2)` demande sa valeur en 2.
 			if (args.length === 0) return expandDerivatives(derived, functions, reciprocals);

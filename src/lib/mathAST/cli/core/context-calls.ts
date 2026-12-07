@@ -273,11 +273,10 @@ export function withContextCalls(typed: MathNode, context: CalculationContext): 
 				// En un point (`g'(3)`) : la formule de g près de ce point, |u| = u ou
 				// −u, ⌊u⌋ constant (V204) ; au point anguleux, la vraie raison
 				const [at] = node.args;
-				const derive = (formula: MathNode) => derivativeOf(formula, order);
 				body =
 					at !== undefined && getVariables(at).size === 0
-						? derivativeAt(body, parameter, at, derive, order)
-						: derive(body);
+						? derivativeAt(body, parameter, at, derivativeOf, order)
+						: derivativeOf(body, order);
 			} catch (error) {
 				if (error instanceof NotDifferentiableAt && error.studentMessage !== undefined) {
 					notDifferentiableAt.push(error.studentMessage);

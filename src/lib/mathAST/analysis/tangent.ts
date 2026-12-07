@@ -23,7 +23,7 @@
 import type { MathNode } from '../types';
 import { add, divide, multiply, subtract, variable as variableNode } from '../factory';
 import { differentiate } from '../differentiation/differentiate';
-import { derivativeAt } from '../differentiation/local-formula';
+import { derivativeAt, hasLocalFunctions } from '../differentiation/local-formula';
 import { compile } from '../eval/compile';
 import { evaluate } from '../eval/evaluate';
 import { substitute } from '../eval/substitute';
@@ -268,10 +268,13 @@ export function tangentAt(expression: MathNode, variable: string, at: MathNode):
 	// La pente exacte, si la dérivée se calcule et est finie en a : c'est elle qui
 	// répond (√x en 10⁻⁷ : 1581, jamais « verticale » sur la foi des mesures).
 	// Seul un angle net la récuse : pentes mesurées à gauche et à droite qui
-	// diffèrent (une formule de dérivée finie en un point anguleux)
+	// diffèrent (une formule de dérivée finie en un point anguleux). Sauf si
+	// `derivativeAt` a comparé les deux côtés (|u|, ⌊u⌋) : sa pente fait foi
+	// (|x − 10⁻¹⁰| en 0 : −1, les mesures y voyaient un angle)
 	const exact = exactSlope(expression, variable, at);
 	if (exact !== null && yExact !== null) {
 		const corner =
+			!exact.sidesCompared &&
 			left.status === 'slope' &&
 			right.status === 'slope' &&
 			!agree(left.value, right.value, SLOPE_AGREEMENT);
@@ -317,7 +320,7 @@ function exactSlope(
 	expression: MathNode,
 	variable: string,
 	at: MathNode
-): { node: MathNode; value: number } | null {
+): { node: MathNode; value: number; sidesCompared: boolean } | null {
 	let derivative: MathNode;
 	try {
 		// |u| et ⌊u⌋ près de a : u ou −u, une constante (V208) — la pente est
@@ -331,5 +334,7 @@ function exactSlope(
 	const node = exactAt(derivative, variable, at);
 	if (node === null) return null;
 	const value = computeNumericValue(node);
-	return value === null || !Number.isFinite(value) ? null : { node, value };
+	return value === null || !Number.isFinite(value)
+		? null
+		: { node, value, sidesCompared: hasLocalFunctions(expression) };
 }
