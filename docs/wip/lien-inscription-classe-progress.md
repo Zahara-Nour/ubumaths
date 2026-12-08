@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, revues faites, avant la PR._
+_Mis à jour le 2026-12-08, décisions 8 et 9 codées, avant les revues du nouveau diff._
 
-- **État** : code commité et **poussé** sur `feat/lien-inscription-classe` (pas encore de PR) ; `serveur.md` mis à jour (garde de doc du pre-push). Revue de code et audit de sécurité faits : **aucun bloquant** (détail § « Revues du 2026-12-08 »).
-- **Prochaine action** : (1) corrections sans décision : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus, `failClosed`), test de rendu de `register/+page.svelte` (champ caché ; `invalid`/`limited`/`error` sans formulaire), `'lib/server/class-signup-link.ts'` dans `ALLOWED_SERVICE_ROLE_PATHS` (`serviceRoleClient.ts:29`), commentaire du limiteur (relecture après envoi raté seulement sans JS) ; (2) **décisions 8 et 9** ci-dessous (tests d'abord) ; (3) inscrire au registre l'écart IPv6 (décision 10, `pnpm ecarts ajouter`) ; (4) vérif à l'écran, revue code + sécurité du nouveau diff, PR, `pnpm pr:merger`.
+- **État** : branche `feat/lien-inscription-classe` (pas encore de PR ; 3 commits locaux non poussés depuis `6a719c629d`). Fait : tests du plafond du lien (IP vide, panne → refus), test de rendu de la page d'inscription, chemin `lib/server/class-signup-link.ts` autorisé pour le client service, commentaire du limiteur ; **décision 9** (code saisi par l'admin : 8 caractères au moins, codes existants inchangés tant qu'ils ne changent pas) ; **décision 8** (`newJoinCode` + bouton « Nouveau code » avec `ConfirmDialog`) ; **L152** (IPv6 /64) inscrit au registre sur `main`. Vérifié à l'écran (Playwright, serveur 5177) : fenêtre, « Renoncer », nouveau code, ancien lien refusé, nouveau lien montre la classe. Tests ciblés verts, `check:incremental` 0 erreur, cliquet tenu.
+- **Prochaine action** : revue `code-reviewer` + `security-auditor` du diff `6a719c629d..HEAD` (auth, données d'élèves) ; `pnpm lint:fast` ; push ; PR ; `pnpm pr:merger`.
 - **En attente de David** : rien pour le code ; hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
-- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté.
+- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté · base locale : classe « 1SPE 1 » du prof local a reçu deux nouveaux codes pendant la vérif (inscriptions refermées).
 - **Worktree / branche** : `../ubumaths-wt-lien-inscription-classe`, `feat/lien-inscription-classe`
 
 ## Revues du 2026-12-08
@@ -94,3 +94,4 @@ l'ENT ou à projeter en QR code, au lieu de faire recopier le code.
 
 - 2026-12-08 : worktree ouvert, phase 0 écrite d'après la conversation.
 - 2026-12-08 : code, tests, doc, vérification à l'écran ; revue de code : aucun bloquant, deux manques de tests ; audit de sécurité : aucun bloquant, 3 questions pour David (§ Revues).
+- 2026-12-08 : corrections des revues, décisions 8 (Nouveau code avec confirmation) et 9 (8 caractères), L152 au registre, vérification à l'écran.
