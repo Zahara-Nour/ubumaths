@@ -20,9 +20,11 @@
 
 	interface Props {
 		onComplete: () => void;
+		/** Ouvert depuis le bandeau du tableau de bord : l'élève peut repartir sans choisir */
+		onCancel?: () => void;
 	}
 
-	let { onComplete }: Props = $props();
+	let { onComplete, onCancel }: Props = $props();
 
 	type QuizStep = 'intro' | 'question' | 'result';
 
@@ -107,6 +109,9 @@
 				</div>
 
 				<Button size="lg" onclick={startQuiz}>C'est parti !</Button>
+				{#if onCancel}
+					<Button variant="ghost" onclick={onCancel}>Plus tard</Button>
+				{/if}
 			</div>
 		{:else if step === 'question'}
 			<PalotinQuizQuestion

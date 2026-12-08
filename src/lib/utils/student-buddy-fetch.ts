@@ -23,7 +23,9 @@ const buddyRowSchema = z.object({
 			change_count: z.number(),
 			equipped_skin_id: z.string().nullable(),
 			constance_week_start: z.iso.date().nullable(),
-			constance_days_this_week: z.number().int().min(0).max(7)
+			constance_days_this_week: z.number().int().min(0).max(7),
+			chosen_at: z.string().nullable(),
+			choice_reminder_dismissed_at: z.string().nullable()
 		})
 		.nullable()
 });

@@ -240,7 +240,8 @@ async function studentWithBuddy(): Promise<Person> {
 	const p = await person('student');
 	const { error } = await service
 		.from('student_buddies')
-		.insert({ student_id: p.id, palotin_type: 'pile' });
+		// Le tirage à la création du compte a déjà posé une ligne : on la fixe
+		.upsert({ student_id: p.id, palotin_type: 'pile' }, { onConflict: 'student_id' });
 	if (error) throw new Error(`décor student_buddies : ${error.message}`);
 	return p;
 }
@@ -332,6 +333,8 @@ describe('la boucle du Palotin tourne', () => {
 		teacher = await person('teacher');
 		withBuddy = await person('student');
 		withoutBuddy = await person('student');
+		// Élève sans Palotin (compte antérieur au tirage à la création) : on retire le tiré
+		await service.from('student_buddies').delete().eq('student_id', withoutBuddy.id);
 
 		// Programme : branche (= le « thème ») > notion > point neuf, validé par le modèle du décor
 		themeId = await insertRow('classification_nodes', {
@@ -373,7 +376,7 @@ describe('la boucle du Palotin tourne', () => {
 		// Le Palotin de l'élève (posé au service, comme après le quiz de choix)
 		const { error: buddyError } = await service
 			.from('student_buddies')
-			.insert({ student_id: withBuddy.id, palotin_type: 'giron' });
+			.upsert({ student_id: withBuddy.id, palotin_type: 'giron' }, { onConflict: 'student_id' });
 		if (buddyError) throw new Error(`décor student_buddies : ${buddyError.message}`);
 	}, 120_000);
 

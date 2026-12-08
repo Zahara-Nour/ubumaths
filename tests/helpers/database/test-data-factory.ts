@@ -111,8 +111,10 @@ export class ProfileBuilder {
 		// create_game_profile_for_new_user → a game_players row. If the final role is
 		// not 'student', remove that artifact so the test profile matches a real
 		// non-student user (teachers/admins have no game_players).
+		// Same for assign_default_palotin → a student_buddies row (palotin drawn at random).
 		if (this.data.role && this.data.role !== 'student') {
 			await client.from('game_players').delete().eq('user_id', this.data.id!);
+			await client.from('student_buddies').delete().eq('student_id', this.data.id!);
 		}
 
 		return data[0];

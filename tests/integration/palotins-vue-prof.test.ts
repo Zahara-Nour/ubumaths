@@ -77,14 +77,19 @@ describe('Palotins d’une classe, lus par le prof', () => {
 		]);
 		if (membres) throw new Error(`décor : classes : ${membres.message}`);
 
-		const { error: palotin } = await service.from('student_buddies').insert({
-			student_id: avecPalotin,
-			palotin_type: 'pile',
-			xp: 130,
-			level: 4,
-			current_streak: 2,
-			longest_streak: 5
-		});
+		const { error: palotin } = await service.from('student_buddies').upsert(
+			{
+				student_id: avecPalotin,
+				palotin_type: 'pile',
+				xp: 130,
+				level: 4,
+				current_streak: 2,
+				longest_streak: 5
+			},
+			{ onConflict: 'student_id' }
+		);
+		// Élève sans Palotin (compte antérieur au tirage à la création) : on retire le tiré
+		await service.from('student_buddies').delete().eq('student_id', sansPalotin);
 		if (palotin) throw new Error(`décor : Palotin : ${palotin.message}`);
 	});
 

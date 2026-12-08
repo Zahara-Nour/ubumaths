@@ -11720,6 +11720,8 @@ export type Database = {
 			student_buddies: {
 				Row: {
 					change_count: number;
+					choice_reminder_dismissed_at: string | null;
+					chosen_at: string | null;
 					constance_days_this_week: number;
 					constance_week_start: string | null;
 					created_at: string;
@@ -11739,6 +11741,8 @@ export type Database = {
 				ComputedFields: never;
 				Insert: {
 					change_count?: number;
+					choice_reminder_dismissed_at?: string | null;
+					chosen_at?: string | null;
 					constance_days_this_week?: number;
 					constance_week_start?: string | null;
 					created_at?: string;
@@ -11757,6 +11761,8 @@ export type Database = {
 				};
 				Update: {
 					change_count?: number;
+					choice_reminder_dismissed_at?: string | null;
+					chosen_at?: string | null;
 					constance_days_this_week?: number;
 					constance_week_start?: string | null;
 					created_at?: string;
