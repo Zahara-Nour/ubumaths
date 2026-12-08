@@ -296,13 +296,25 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// L4b-H : H(N ; K ; n), n tirages sans remise parmi N individus dont K succès
+		'hypergeometric',
+		{
+			french: 'hypergéométrique',
+			section: 'probabilites',
+			description:
+				'Loi hypergéométrique H(N ; K ; n) : n tirages sans remise parmi N individus dont K succès ; tableau, bâtons, E, V, σ, probabilités',
+			example: '.hypergéométrique X 32 4 5 P(X ⩾ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
 		// `.approcher X par N` (chantier lois-post-bac, L1d) : deux lois superposées
 		'approximate',
 		{
 			french: 'approcher',
 			section: 'probabilites',
 			description:
-				'Approcher une loi par une loi normale (N), de Poisson (P) ou une autre loi : valeurs approchées et écarts',
+				'Approcher une loi par une loi normale (N), de Poisson (P), binomiale (B, pour une loi hypergéométrique) ou une autre loi : valeurs approchées et écarts',
 			example: '.approcher X par N',
 			// La loi de X d'abord : le décor la retient
 			exampleSetup: { 'law:X': 'X ~ B(100 ; 0,3)' }
@@ -690,6 +702,7 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'fisher',
 	'gamma',
 	'beta',
+	'hypergeometric',
 	'approximate'
 ]);
 

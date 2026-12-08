@@ -34,6 +34,7 @@ import {
 } from '#lib/statistics/hypothesis-tests.ts';
 import { binomialMassFloat, binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { poissonMass, poissonTails } from '#lib/statistics/poisson.ts';
+import { hypergeometricDistribution, hypergeometricTable } from '#lib/statistics/hypergeometric.ts';
 import { Fraction } from '#lib/statistics/fraction.ts';
 import { formatStatNumber } from '#lib/statistics/format.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
@@ -279,6 +280,19 @@ function discreteLawOf(variable: string, law: LawData, top: number): DiscreteLaw
 			tailFrom: (k) => poissonTails(lambda, k - 1).upper
 		};
 	}
+	if (law.hypergeometric != null) {
+		// L4b-H : une loi finie, ses probabilités exactes (N au plus 1 000)
+		const { population, successes, draws } = law.hypergeometric;
+		const table = hypergeometricTable(hypergeometricDistribution(population, successes, draws));
+		if (table.values.length > MAX_CLASSES) {
+			return `${variable} prend plus de ${MAX_CLASSES} valeurs : ce n’est plus un khi-deux qu’on lit. Regroupe les valeurs en classes.`;
+		}
+		return {
+			values: table.values.map((value) => value.toNumber()),
+			probabilities: table.probabilities.map((p) => p.toNumber()),
+			tailFrom: null
+		};
+	}
 	if (law.uniform !== null) {
 		// Borné avant de lister les valeurs (revue : U(1 ; 10⁹))
 		if (law.uniform.b - law.uniform.a + 1 > MAX_CLASSES) {
@@ -288,7 +302,7 @@ function discreteLawOf(variable: string, law: LawData, top: number): DiscreteLaw
 		return { values, probabilities: values.map(() => 1 / values.length), tailFrom: null };
 	}
 	if (law.density !== null) {
-		return `${variable} suit une loi à densité : l’adéquation se teste ici à une loi discrète (tableau, uniforme, binomiale, géométrique, Poisson).`;
+		return `${variable} suit une loi à densité : l’adéquation se teste ici à une loi discrète (tableau, uniforme, binomiale, hypergéométrique, géométrique, Poisson).`;
 	}
 	if (law.values.length === 0 || law.probabilities.some((p) => p === null)) {
 		return `La loi de ${variable} n’est pas entièrement connue : l’adéquation demande toutes ses probabilités.`;

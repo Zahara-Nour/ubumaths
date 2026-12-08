@@ -106,6 +106,10 @@ interface StatText {
 		fisher: (d1: string, d2: string) => string;
 		gamma: (k: string, lambda: string) => string;
 		beta: (a: string, b: string) => string;
+		/** H(N ; K ; n) (L4b-H) */
+		hypergeometric: (population: number, successes: number, draws: number) => string;
+		/** « X = 0 à coup sûr » : une seule valeur possible (L4b-H) */
+		certain: (variable: string, value: number) => string;
 		/** « Γ(1 ; 3), c’est-à-dire E(3) » (L4b) */
 		alias: (name: string, alias: string) => string;
 		/**
@@ -273,6 +277,8 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			fisher: (d1, d2) => `F(${d1} ; ${d2})`,
 			gamma: (k, lambda) => `Γ(${k} ; ${lambda})`,
 			beta: (a, b) => `Bêta(${a} ; ${b})`,
+			hypergeometric: (N, K, n) => `H(${N} ; ${K} ; ${n})`,
+			certain: (variable, value) => `${variable} = ${value} à coup sûr`,
 			alias: (name, alias) => `${name}, c’est-à-dire ${alias}`,
 			noMoment: (moment, bound, parameter = 'ν') =>
 				`${moment} n’existe pas pour ${parameter} ⩽ ${bound}`,
@@ -410,6 +416,8 @@ export const STAT_TEXT: Record<ContentLocale, StatText> = {
 			fisher: (d1, d2) => `F(${d1}, ${d2})`,
 			gamma: (k, lambda) => `Gamma(${k}, ${lambda})`,
 			beta: (a, b) => `Beta(${a}, ${b})`,
+			hypergeometric: (N, K, n) => `Hypergeometric(${N}, ${K}, ${n})`,
+			certain: (variable, value) => `${variable} = ${value} for certain`,
 			alias: (name, alias) => `${name}, i.e. ${alias}`,
 			noMoment: (moment, bound, parameter = 'ν') =>
 				`${moment} does not exist for ${parameter} ⩽ ${bound}`,
