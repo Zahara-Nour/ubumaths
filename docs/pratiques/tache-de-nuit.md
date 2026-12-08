@@ -23,6 +23,13 @@ pnpm nuit --lancer --essai   # joue tout, sans barrer, commiter, garder comme ve
 Un second `--lancer` le même jour s'arrête (code 1, « déjà jouée ») : le bilan de 2 h sert de
 veille à la nuit suivante, il ne s'écrase pas. Pour rejouer : `--essai`.
 
+**Pas de rejeu contre la prod** (R13, abandonnée par David le 2026-11-27) : rejouer `test:verifs`
+sur chiph.re après chaque `deploy:prod` ferait des rouges sans bug, car les tests dépendent du contenu
+publié. Une page qui plante en prod est déjà vue par le contrôle des pages publiques de
+`deploy:prod` (`scripts/check-production-health.ts`), et la nuit joue le code de `main`. Pour un
+défaut propre au site construit (comme Lightning CSS et `light-dark()`), il faudrait jouer les tests
+de la nuit sur un `build` + `preview` local, pas sur chiph.re.
+
 Installation : `pnpm surveillance:installer` (avec la surveillance du Mac mini et le relevé des
 durées ; `--desinstaller` retire les trois). Journal de launchd : `~/.local/state/nuit/launchd.log`.
 Le plist passe le chemin du dépôt en argument de `bash -c 'cd "$1" && …'`, échappé pour le XML :
