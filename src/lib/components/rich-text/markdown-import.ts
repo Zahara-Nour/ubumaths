@@ -105,6 +105,8 @@ export interface MarkdownImportOptions {
 	genericFunctions?: GenericFunctionConfig;
 	/** Encadrés d'activité du cahier (`> [!cours]`…) : lus seulement dans le cahier. */
 	activityCallouts?: boolean;
+	/** Pastilles de points `[[point:…]]` : lues seulement dans le cahier (sinon texte). */
+	curriculumPoints?: boolean;
 }
 
 /**
@@ -147,7 +149,10 @@ export function markdownToTipTap(markdown: string, options?: MarkdownImportOptio
 
 	try {
 		// Parse markdown to AST using existing parser
-		const ast = parseMarkdown(markdown, { activityCallouts: options?.activityCallouts });
+		const ast = parseMarkdown(markdown, {
+			activityCallouts: options?.activityCallouts,
+			curriculumPoints: options?.curriculumPoints
+		});
 
 		// Convert AST to TipTap JSON
 		return convertDocument(ast);

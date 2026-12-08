@@ -29,9 +29,11 @@
 		activityCallouts?: boolean;
 	}
 
-	// Encadrés d'activité (`> [!cours]`…) : texte de la séance seulement
-	const LESSON_PARSE_OPTIONS = { activityCallouts: true };
-	const OTHER_PARSE_OPTIONS = { activityCallouts: false };
+	// Encadrés d'activité (`> [!cours]`…) : texte de la séance seulement.
+	// Pastilles de points : séance et travaux à faire (elles ne rendent rien ;
+	// le serveur les retire déjà de ce qu'il envoie à l'élève et au lien public).
+	const LESSON_PARSE_OPTIONS = { activityCallouts: true, curriculumPoints: true };
+	const OTHER_PARSE_OPTIONS = { activityCallouts: false, curriculumPoints: true };
 
 	let { content, links, activityCallouts = false }: Props = $props();
 </script>

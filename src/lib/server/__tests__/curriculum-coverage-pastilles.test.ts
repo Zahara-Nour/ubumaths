@@ -11,7 +11,11 @@
  * - pastille + ressource sur le même point : compté une fois, deux origines (L1).
  */
 import { describe, it, expect } from 'vitest';
-import { computeEntryCoverage, reconcileCoverage } from '../curriculum-coverage';
+import {
+	computeEntryCoverage,
+	EntryNotReadableError,
+	reconcileCoverage
+} from '../curriculum-coverage';
 import { createFakeSupabase, journalEntryPointsResponse, type Call } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
@@ -24,11 +28,17 @@ const EXO = '66666666-6666-4666-8666-666666666666';
 const SERIE = '77777777-7777-4777-8777-777777777777';
 const T_SERIE = '88888888-8888-4888-8888-888888888888';
 
+const P_AUTRE_NIVEAU = '99999999-9999-4999-8999-999999999991';
+const P_AUTOMATISME = '99999999-9999-4999-8999-999999999992';
+
 const POINTS = [
-	{ id: P_TANGENTE, archived_at: null },
-	{ id: P_DERIVEE, archived_at: null },
-	{ id: P_DEVOIR, archived_at: null },
-	{ id: P_ARCHIVE, archived_at: '2026-10-01T00:00:00Z' }
+	{ id: P_TANGENTE, archived_at: null, grade: '1SPE' },
+	{ id: P_DERIVEE, archived_at: null, grade: '1SPE' },
+	{ id: P_DEVOIR, archived_at: null, grade: '1SPE' },
+	{ id: P_ARCHIVE, archived_at: '2026-10-01T00:00:00Z', grade: '1SPE' },
+	// Points de 2de : l'un hors de l'arbre de la classe, l'autre dans sa liste d'automatismes
+	{ id: P_AUTRE_NIVEAU, archived_at: null, grade: '2NDE' },
+	{ id: P_AUTOMATISME, archived_at: null, grade: '2NDE' }
 	// P_DISPARU : absent de la base
 ];
 
@@ -50,7 +60,7 @@ function fakeFor(
 			case 'journal_entry_homework':
 				return { data: homework.map((content) => ({ content })) };
 			case 'curriculum_point_automatismes':
-				return { data: [] };
+				return { data: [{ point_id: P_AUTOMATISME }] };
 			case 'exercise_curriculum_points':
 				return { data: [{ exercise_id: EXO, point_id: P_DERIVEE }] };
 			case 'series':
@@ -126,6 +136,22 @@ describe('computeEntryCoverage — origines', () => {
 		expect([...origins.keys()]).toEqual([P_TANGENTE]);
 	});
 
+	it('une pastille d’un point hors du programme de la classe ne compte pas, sauf automatisme (revue F10)', async () => {
+		const fake = fakeFor(`${pastille(P_AUTRE_NIVEAU)} ${pastille(P_AUTOMATISME)}`);
+		const { origins } = await computeEntryCoverage(fake.client as never, ENTRY);
+		expect([...origins.keys()]).toEqual([P_AUTOMATISME]);
+	});
+
+	it('séance illisible (RLS : zéro ligne) : lève, ne rend pas une couverture vide (revue F3)', async () => {
+		const fake = createFakeSupabase((table) => {
+			if (table === 'class_journal_entries') return { data: null };
+			return { data: [] };
+		});
+		await expect(computeEntryCoverage(fake.client as never, ENTRY)).rejects.toBeInstanceOf(
+			EntryNotReadableError
+		);
+	});
+
 	it('une pastille citée deux fois compte une fois', async () => {
 		const fake = fakeFor(`${pastille(P_TANGENTE)} et ${pastille(P_TANGENTE, 'autre libellé')}`);
 		const { origins } = await computeEntryCoverage(fake.client as never, ENTRY);
@@ -186,5 +212,42 @@ describe('reconcileCoverage — le texte fait foi', () => {
 			return { data: [] };
 		});
 		await expect(reconcileCoverage(fake.client as never, ENTRY)).rejects.toThrow(/non supprimées/);
+	});
+
+	it('séance illisible : aucune ligne effacée (revue F3)', async () => {
+		const fake = createFakeSupabase((table, calls) => {
+			if (table === 'class_journal_entries') return { data: null };
+			if (table === 'journal_entry_points') {
+				return journalEntryPointsResponse(calls, [{ point_id: P_TANGENTE, source: 'manual' }]);
+			}
+			return { data: [] };
+		});
+		await expect(reconcileCoverage(fake.client as never, ENTRY)).rejects.toBeInstanceOf(
+			EntryNotReadableError
+		);
+		expect(deleted(fake)).toEqual([]);
+	});
+
+	it('ligne déjà supprimée par une réconciliation concurrente : pas d’erreur (revue F5)', async () => {
+		let deleteDone = false;
+		const fake = createFakeSupabase((table, calls) => {
+			if (table === 'journal_entry_points') {
+				// La suppression ne rend rien (l'autre requête est passée avant) ;
+				// la relecture qui suit trouve la ligne bien partie.
+				if (calls.some((c) => c.method === 'delete')) {
+					deleteDone = true;
+					return { data: [] };
+				}
+				if (deleteDone) return { data: [] };
+				return { data: [{ point_id: P_TANGENTE, source: 'manual' }] };
+			}
+			if (table === 'class_journal_entries') {
+				return { data: { lesson_content: 'vide', classes: { grade: '1SPE' } } };
+			}
+			return { data: [] };
+		});
+		await expect(reconcileCoverage(fake.client as never, ENTRY)).resolves.toEqual({
+			numerosIntrouvables: []
+		});
 	});
 });

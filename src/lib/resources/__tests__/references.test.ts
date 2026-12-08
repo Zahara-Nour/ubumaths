@@ -19,7 +19,10 @@ import {
 	extractResourceReferences,
 	referenceIdsOfKind,
 	referencesToLabels,
-	stripPointReferences
+	stripPointReferences,
+	contentForReader,
+	homeworkForReader,
+	pointMarkupLabel
 } from '../references';
 import { RESOURCE_KINDS } from '../kinds';
 
@@ -199,5 +202,38 @@ describe('pastilles de points `[[point:…]]` (cahier de texte, PR 3)', () => {
 	it('invisible dans les aperçus, avec l’espace qui la précède', () => {
 		expect(referencesToLabels(`Tangente [[point:${P1}|Équation]].`)).toBe('Tangente.');
 		expect(stripPointReferences(`[[point:${P1}|A]] suite`)).toBe(' suite');
+	});
+});
+
+describe('contenu envoyé à l’élève et au lien public (audit de la PR 3)', () => {
+	const ID = '11111111-1111-4111-8111-111111111111';
+
+	it('les pastilles sont retirées du markdown, pas seulement masquées', () => {
+		expect(contentForReader(`Tangente [[point:${ID}|Équation]].`)).toBe('Tangente.');
+	});
+
+	it('une pastille avec sélection (`#3`) est retirée aussi (audit 4)', () => {
+		expect(stripPointReferences(`a [[point:${ID}#3|x]] b`)).toBe('a b');
+	});
+
+	it('séance faite seulement de pastilles : vide pour l’élève (F8)', () => {
+		expect(contentForReader(`[[point:${ID}|A]]\n\n[[point:${ID}|B]]`)).toBeNull();
+		expect(contentForReader(null)).toBeNull();
+	});
+
+	it('travail fait seulement de pastilles : retiré ; les autres gardent ordre et champs', () => {
+		const items = [
+			{ id: 'h1', content: `[[point:${ID}|A]]` },
+			{ id: 'h2', content: `Exercice 3 [[point:${ID}|B]]` }
+		];
+		expect(homeworkForReader(items)).toEqual([{ id: 'h2', content: 'Exercice 3' }]);
+	});
+});
+
+describe('pointMarkupLabel (revue F6)', () => {
+	it('retire ce qui couperait la référence et les marques lues avant elle', () => {
+		expect(pointMarkupLabel('Dérivée de $x^2$ [a|b] *vite* `c` d_e ~f~ \\g')).toBe(
+			'Dérivée de x^2 a b vite c d e f g'
+		);
 	});
 });

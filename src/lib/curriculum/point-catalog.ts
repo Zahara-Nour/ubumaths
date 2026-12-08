@@ -17,6 +17,8 @@
  * @module curriculum/point-catalog
  */
 
+import { pointMarkupLabel } from '#lib/resources/references.ts';
+
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -76,9 +78,9 @@ function fold(value: string): string {
 	return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-/** Repère écrit dans le markdown : ni `]` ni `|`, qui couperaient la référence. */
+/** Repère écrit dans le markdown (caractères retirés : `pointMarkupLabel`), coupé. */
 function markupLabel(name: string): string {
-	return shortPointLabel(name.replace(/[\]|[]/g, ' ')) || 'Point';
+	return shortPointLabel(pointMarkupLabel(name)) || 'Point';
 }
 
 /**

@@ -13,7 +13,7 @@
 import type { RequestHandler } from './$types';
 import { requireRoles } from '#lib/server/middleware/auth.ts';
 import { coverageListQuerySchema } from '#lib/server/validation/curriculum.ts';
-import { computeEntryCoverage } from '#lib/server/curriculum-coverage.ts';
+import { computeEntryCoverage, EntryNotReadableError } from '#lib/server/curriculum-coverage.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
 const logger = createServerLogger('api/teacher/curriculum/coverage/+server');
@@ -32,6 +32,9 @@ export const GET: RequestHandler = async ({ url, locals }) => {
 			coverage: [...origins.entries()].map(([pointId, list]) => ({ pointId, origins: list }))
 		});
 	} catch (e) {
+		if (e instanceof EntryNotReadableError) {
+			return Response.json({ error: 'Séance introuvable' }, { status: 404 });
+		}
 		logger.error('[curriculum] coverage GET failed:', e);
 		return Response.json({ error: 'Échec du chargement de la couverture' }, { status: 500 });
 	}

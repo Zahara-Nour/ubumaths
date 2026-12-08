@@ -202,6 +202,10 @@
 		pointCatalog = null
 	}: Props = $props();
 
+	// Pastilles `[[point:…]]` lues seulement là où le catalogue est fourni (cahier) :
+	// ailleurs, le texte tapé reste visible (audit de la PR 3, chat).
+	let curriculumPoints = $derived(pointCatalog !== null);
+
 	// Resolve configuration: explicit props override preset values
 	let resolvedToolbar = $derived(toolbarOverride ?? EDITOR_PRESETS[preset].toolbar);
 	let resolvedMathTemplates = $derived(
@@ -582,7 +586,8 @@
 						? markdownValue !== undefined
 							? markdownToTipTap(markdownValue, {
 									genericFunctions: genericFunctions ?? undefined,
-									activityCallouts
+									activityCallouts,
+									curriculumPoints
 								})
 							: jsonValue && typeof jsonValue === 'object'
 								? jsonValue
@@ -706,7 +711,8 @@
 			isUpdatingFromProp = true;
 			const json = markdownToTipTap(markdownValue, {
 				genericFunctions: genericFunctions ?? undefined,
-				activityCallouts
+				activityCallouts,
+				curriculumPoints
 			});
 			editor.commands.setContent(json);
 			isUpdatingFromProp = false;
@@ -1145,7 +1151,8 @@
 			try {
 				const json = markdownToTipTap(rawMarkdownContent, {
 					genericFunctions: genericFunctions ?? undefined,
-					activityCallouts
+					activityCallouts,
+					curriculumPoints
 				});
 				isUpdatingFromProp = true;
 				editor.commands.setContent(json);
@@ -2186,7 +2193,7 @@
 					<MarkdownRenderer
 						content={previewMarkdown}
 						mode={previewDisplayMode}
-						parseOptions={{ activityCallouts }}
+						parseOptions={{ activityCallouts, curriculumPoints }}
 						{genericFunctions}
 						showAuthoringErrors
 					/>

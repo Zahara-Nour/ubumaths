@@ -68,44 +68,83 @@ function batches<T>(items: T[]): T[][] {
 	return out;
 }
 
+/** Une page de lecture PostgREST, telle que la rend un `.range(from, to)`. */
+type PageRead<T> = (
+	from: number,
+	to: number
+) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
+
 /**
- * Points rattachés à des modèles de question, restreints au niveau de la
- * classe quand il est connu.
+ * Lit toutes les pages d'une requête : PostgREST coupe sans erreur à 1 000
+ * lignes, et une page tronquée ferait disparaître des points en silence. La
+ * requête doit être triée (sinon deux pages peuvent se chevaucher).
+ */
+async function readAllPages<T>(read: PageRead<T>, context: string): Promise<T[]> {
+	const out: T[] = [];
+	for (let from = 0; ; from += PAGE_SIZE) {
+		const { data, error } = await read(from, from + PAGE_SIZE - 1);
+		if (error) throw new Error(`${context}: ${error.message}`);
+		out.push(...(data ?? []));
+		if (!data || data.length < PAGE_SIZE) break;
+	}
+	return out;
+}
+
+/** Identifiant → points. Les clés sont en minuscules (un uuid cité peut ne pas l'être). */
+type PointsOf = Map<string, Set<string>>;
+
+function addPoint(map: PointsOf, key: string, pointId: string): void {
+	const k = key.toLowerCase();
+	const set = map.get(k) ?? new Set<string>();
+	set.add(pointId);
+	map.set(k, set);
+}
+
+/** Réunion des points de plusieurs identifiants, dans l'ordre des identifiants. */
+function pointsOfIds(map: PointsOf, ids: readonly string[]): Set<string> {
+	const out = new Set<string>();
+	for (const id of ids) for (const p of map.get(id.toLowerCase()) ?? []) out.add(p);
+	return out;
+}
+
+/**
+ * Points de chaque modèle de question, restreints au niveau de la classe
+ * quand il est connu.
  *
  * Une carte partagée entre deux référentiels (ex. T_SPE et T_COMP) porte un
  * point de chaque programme : sans ce filtre, la séance d'une classe de T_SPE
  * couvrirait aussi le point de T_COMP, et le compte de points couverts du
- * cahier de texte serait gonflé. Règle détaillée : `keepLinksOfGrade`.
+ * cahier de texte serait gonflé. Règle détaillée : `keepLinksOfGrade` (carte
+ * par carte : le regroupement par modèle ne la change pas).
  *
  * Exception (outil 108) : un point de la liste d'automatismes du niveau de la
  * classe (`automatismes`) est toujours gardé, même d'un autre niveau — c'est
- * un point que la classe doit entretenir, et la page le montre à cocher.
+ * un point que la classe doit entretenir.
  *
  * Lu par lots d'identifiants, chaque lot par pages : une série entière peut
  * porter des centaines de modèles, et PostgREST coupe sans erreur à 1 000.
  */
-async function templatePointIds(
+async function templatePointsByTemplate(
 	supabase: Sb,
 	templateIds: string[],
 	grade: string | null,
 	context: string,
 	automatismes: ReadonlySet<string> = new Set()
-): Promise<string[]> {
+): Promise<PointsOf> {
 	const data: TemplatePointRow[] = [];
-	for (const batch of batches(templateIds)) {
-		for (let from = 0; ; from += PAGE_SIZE) {
-			const { data: page, error } = await supabase
-				.from('question_template_points')
-				.select('template_id, point_id, curriculum_points(grade)')
-				.in('template_id', batch)
-				.order('template_id', { ascending: true })
-				.order('point_id', { ascending: true })
-				.range(from, from + PAGE_SIZE - 1);
-			if (error) throw new Error(`reconcileCoverage ${context}: ${error.message}`);
-			const rows = (page ?? []) as unknown as TemplatePointRow[];
-			data.push(...rows);
-			if (rows.length < PAGE_SIZE) break;
-		}
+	for (const batch of batches([...new Set(templateIds)])) {
+		const rows = await readAllPages(
+			(from, to) =>
+				supabase
+					.from('question_template_points')
+					.select('template_id, point_id, curriculum_points(grade)')
+					.in('template_id', batch)
+					.order('template_id', { ascending: true })
+					.order('point_id', { ascending: true })
+					.range(from, to),
+			`reconcileCoverage ${context}`
+		);
+		data.push(...(rows as unknown as TemplatePointRow[]));
 	}
 
 	// Un point illisible (absent de la jointure) est écarté AVANT la règle du niveau.
@@ -114,9 +153,12 @@ async function templatePointIds(
 		template_id: r.template_id,
 		grade: r.curriculum_points?.grade ?? null
 	}));
-	const kept = new Set(rows.map((r) => r.point_id));
-	for (const r of programmeRows) if (automatismes.has(r.point_id)) kept.add(r.point_id);
-	return [...kept];
+	const out: PointsOf = new Map();
+	for (const r of rows) addPoint(out, r.template_id, r.point_id);
+	for (const r of programmeRows) {
+		if (automatismes.has(r.point_id)) addPoint(out, r.template_id, r.point_id);
+	}
+	return out;
 }
 
 /**
@@ -138,13 +180,58 @@ async function automatismePointIds(supabase: Sb, grade: string | null): Promise<
 }
 
 /**
- * Points du programme couverts par des évaluations : les modèles PUBLIÉS de
- * leur série, puis leurs points.
+ * Points de chaque évaluation citée : les modèles PUBLIÉS de sa série, puis
+ * leurs points.
  *
  * Remplace la fonction SQL `assessment_curriculum_points` (qui lisait
  * `assessments`) : le calcul se fait ici, sur des tables lisibles par le prof.
  * Un identifiant cité peut être celui d'une évaluation OU, dans un texte écrit
- * avant la séparation, celui de l'ancien assessment (`legacy_assessment_id`).
+ * avant la séparation, celui de l'ancien assessment (`legacy_assessment_id`) :
+ * la carte rendue est indexée par l'identifiant CITÉ, l'un ou l'autre.
+ */
+async function evaluationPointsById(
+	supabase: Sb,
+	ids: string[],
+	grade: string | null,
+	automatismes: ReadonlySet<string>
+): Promise<PointsOf> {
+	const uuids = [...new Set(ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id)))];
+	const out: PointsOf = new Map();
+	if (uuids.length === 0) return out;
+
+	const evaluations: {
+		id: string;
+		legacy_assessment_id: string | null;
+		series: { items: unknown } | null;
+	}[] = [];
+	for (const batch of batches(uuids)) {
+		const list = batch.join(',');
+		const { data, error } = await supabase
+			.from('evaluations')
+			.select('id, legacy_assessment_id, series:series(items)')
+			.or(`id.in.(${list}),legacy_assessment_id.in.(${list})`);
+		if (error) throw new Error(`reconcileCoverage evaluations: ${error.message}`);
+		evaluations.push(...(data ?? []));
+	}
+
+	const byEvaluation = await compositionPointsById(
+		supabase,
+		evaluations.flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : [])),
+		grade,
+		'evaluation',
+		automatismes
+	);
+	for (const e of evaluations) {
+		for (const p of byEvaluation.get(e.id.toLowerCase()) ?? []) {
+			addPoint(out, e.id, p);
+			if (e.legacy_assessment_id) addPoint(out, e.legacy_assessment_id, p);
+		}
+	}
+	return out;
+}
+
+/**
+ * Points du programme couverts par des évaluations (toutes ensemble).
  */
 export async function evaluationCurriculumPoints(
 	supabase: Sb,
@@ -154,82 +241,138 @@ export async function evaluationCurriculumPoints(
 	/** Points de la liste d'automatismes du niveau, gardés quel que soit leur niveau. */
 	automatismes: ReadonlySet<string> = new Set()
 ): Promise<string[]> {
-	const uuids = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
-	if (uuids.length === 0) return [];
-
-	const list = uuids.join(',');
-	const { data: evaluations, error: evalErr } = await supabase
-		.from('evaluations')
-		.select('id, series:series(items)')
-		.or(`id.in.(${list}),legacy_assessment_id.in.(${list})`);
-	if (evalErr) throw new Error(`reconcileCoverage evaluations: ${evalErr.message}`);
-
-	return compositionPoints(
-		supabase,
-		(evaluations ?? []).flatMap((e) => (e.series ? [{ id: e.id, items: e.series.items }] : [])),
-		grade,
-		'evaluation',
-		automatismes
-	);
+	const byId = await evaluationPointsById(supabase, ids, grade, automatismes);
+	return [...pointsOfIds(byId, ids)];
 }
 
 /**
- * Points du programme couverts par des séries travaillées en classe (outil
- * 108) : même règle qu'une évaluation, les modèles PUBLIÉS de la composition.
+ * Points de chaque série travaillée en classe (outil 108) : même règle qu'une
+ * évaluation, les modèles PUBLIÉS de la composition.
  */
-async function seriesCurriculumPoints(
+async function seriesPointsById(
 	supabase: Sb,
 	ids: string[],
 	grade: string | null,
 	automatismes: ReadonlySet<string>
-): Promise<string[]> {
-	const { data, error } = await supabase.from('series').select('id, items').in('id', ids);
-	if (error) throw new Error(`reconcileCoverage series: ${error.message}`);
-	return compositionPoints(supabase, data ?? [], grade, 'series', automatismes);
+): Promise<PointsOf> {
+	const rows: { id: string; items: unknown }[] = [];
+	for (const batch of batches([...new Set(ids)])) {
+		const { data, error } = await supabase.from('series').select('id, items').in('id', batch);
+		if (error) throw new Error(`reconcileCoverage series: ${error.message}`);
+		rows.push(...(data ?? []));
+	}
+	return compositionPointsById(supabase, rows, grade, 'series', automatismes);
 }
 
 /**
- * Points des modèles PUBLIÉS de compositions de séries. Une composition
+ * Points des modèles PUBLIÉS de chaque composition de série. Une composition
  * illisible est ignorée, pas fatale (relue comme partout, ADR 0035).
  */
-async function compositionPoints(
+async function compositionPointsById(
 	supabase: Sb,
 	compositions: { id: string; items: unknown }[],
 	grade: string | null,
 	context: string,
 	automatismes: ReadonlySet<string>
-): Promise<string[]> {
+): Promise<PointsOf> {
+	const out: PointsOf = new Map();
 	const read = readStoredSeriesMany(compositions);
 	const templateIds = [...new Set([...read.values()].flatMap((r) => r.map((i) => i.templateId)))];
-	if (templateIds.length === 0) return [];
+	if (templateIds.length === 0) return out;
 
-	// Seuls les modèles PUBLIÉS comptent ; par lots (longueur de l'URL) et par
-	// pages : PostgREST plafonne une lecture à 1000 lignes, et une page tronquée
-	// ferait disparaître des points en silence.
-	const matching: { id: string }[] = [];
+	// Seuls les modèles PUBLIÉS comptent ; par lots (longueur de l'URL) et par pages.
+	const published = new Set<string>();
 	for (const batch of batches(templateIds)) {
-		for (let from = 0; ; from += PAGE_SIZE) {
-			const { data: page, error: tplErr } = await supabase
-				.from('question_templates')
-				.select('id')
-				.eq('status', 'published')
-				.in('id', batch)
-				.order('id', { ascending: true })
-				.range(from, from + PAGE_SIZE - 1);
-			if (tplErr) throw new Error(`reconcileCoverage ${context} templates: ${tplErr.message}`);
-			matching.push(...(page ?? []));
-			if (!page || page.length < PAGE_SIZE) break;
-		}
+		const page = await readAllPages(
+			(from, to) =>
+				supabase
+					.from('question_templates')
+					.select('id')
+					.eq('status', 'published')
+					.in('id', batch)
+					.order('id', { ascending: true })
+					.range(from, to),
+			`reconcileCoverage ${context} templates`
+		);
+		for (const t of page) published.add(t.id);
 	}
-	if (matching.length === 0) return [];
+	if (published.size === 0) return out;
 
-	return templatePointIds(
+	const ofTemplate = await templatePointsByTemplate(
 		supabase,
-		matching.map((t) => t.id),
+		[...published],
 		grade,
 		`${context} tags`,
 		automatismes
 	);
+	for (const [compositionId, items] of read) {
+		const ids = items.map((i) => i.templateId).filter((id) => published.has(id));
+		for (const p of pointsOfIds(ofTemplate, ids)) addPoint(out, compositionId, p);
+	}
+	return out;
+}
+
+/**
+ * Pastilles qui comptent : celles d'un point du programme de la classe (son
+ * niveau) ou de sa liste d'automatismes — exactement les points que le bilan
+ * de la page sait montrer. Une pastille hors de cet arbre (collée depuis une
+ * classe d'un autre niveau, tapée à la main) reste dans le texte, barrée chez
+ * le prof, et ne compte pas (E1) : sans ce filtre, le serveur la comptait
+ * quand le bilan l'ignorait (revue de la PR 3). Classe sans niveau : pas
+ * d'arbre, aucune pastille ne compte.
+ */
+async function pastillesOfClass(
+	supabase: Sb,
+	pointIds: string[],
+	grade: string | null,
+	automatismes: ReadonlySet<string>
+): Promise<string[]> {
+	if (pointIds.length === 0 || !grade) return [];
+	const ofGrade = new Set<string>();
+	for (const batch of batches(pointIds)) {
+		const { data, error } = await supabase
+			.from('curriculum_points')
+			.select('id, grade')
+			.in('id', batch);
+		if (error) throw new Error(`reconcileCoverage pastilles: ${error.message}`);
+		for (const p of data ?? []) if (p.grade === grade) ofGrade.add(p.id);
+	}
+	return pointIds.filter((id) => ofGrade.has(id) || automatismes.has(id));
+}
+
+/**
+ * Points du programme des exercices, par exercice. Par lots et par pages
+ * (revue de la PR 3 : un chapitre peut porter des milliers de rattachements).
+ */
+async function exercisePointsById(supabase: Sb, exerciseIds: string[]): Promise<PointsOf> {
+	const out: PointsOf = new Map();
+	for (const batch of batches([...new Set(exerciseIds)])) {
+		const rows = await readAllPages(
+			(from, to) =>
+				supabase
+					.from('exercise_curriculum_points')
+					.select('exercise_id, point_id')
+					.in('exercise_id', batch)
+					.order('exercise_id', { ascending: true })
+					.order('point_id', { ascending: true })
+					.range(from, to),
+			'reconcileCoverage exercise tags'
+		);
+		for (const t of rows) addPoint(out, t.exercise_id, t.point_id);
+	}
+	return out;
+}
+
+/**
+ * Séance introuvable ou illisible pour ce lecteur (RLS : zéro ligne, sans
+ * erreur). Levée plutôt que rendre une couverture vide, que `reconcileCoverage`
+ * prendrait pour « plus aucun point » et effacerait.
+ */
+export class EntryNotReadableError extends Error {
+	constructor(entryId: string) {
+		super(`Séance introuvable ou illisible : ${entryId}`);
+		this.name = 'EntryNotReadableError';
+	}
 }
 
 /** D'où vient un point du bilan. */
@@ -320,6 +463,9 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 		.eq('id', entryId)
 		.maybeSingle();
 	if (entryErr) throw new Error(`reconcileCoverage entry: ${entryErr.message}`);
+	// Séance illisible (RLS : zéro ligne, sans erreur) : sans ce refus, le calcul
+	// rendrait une couverture vide, et `reconcileCoverage` effacerait TOUT.
+	if (!entry) throw new EntryNotReadableError(entryId);
 	// Niveau de la classe de la séance : écarte les points de l'autre programme
 	// des cartes partagées. Classe sans niveau → tous les points, comme avant.
 	const classGrade = entry?.classes?.grade ?? null;
@@ -395,68 +541,61 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 		origins.set(pointId, list);
 	};
 
-	// Pastilles d'abord : elles ouvrent la liste des origines de leur point.
-	for (const pointId of extractPointIds(...contents)) add(pointId, { kind: 'pastille' });
+	const pastilles = extractPointIds(...contents);
 
-	const allExerciseIds = [...new Set(sources.flatMap((s) => s.exerciseIds))];
-	const pointsOfExercise = new Map<string, string[]>();
-	if (allExerciseIds.length > 0) {
-		const { data, error } = await supabase
-			.from('exercise_curriculum_points')
-			.select('exercise_id, point_id')
-			.in('exercise_id', allExerciseIds);
-		if (error) throw new Error(`reconcileCoverage exercise tags: ${error.message}`);
-		for (const t of data ?? []) {
-			pointsOfExercise.set(t.exercise_id, [
-				...(pointsOfExercise.get(t.exercise_id) ?? []),
-				t.point_id
-			]);
-		}
-	}
+	// Une lecture par TYPE de ressource, toutes origines ensemble, puis répartie
+	// origine par origine (revue de la PR 3 : une lecture par référence citée).
+	const all = (pick: (s: CoverageSource) => string[]) => [...new Set(sources.flatMap(pick))];
+	const allExerciseIds = all((s) => s.exerciseIds);
+	const allTemplateIds = all((s) => s.templateIds);
+	const allEvaluationIds = all((s) => s.evaluationIds);
+	const allSeriesIds = all((s) => s.seriesIds);
 
 	// Points de la liste d'automatismes de la classe : gardés même d'un autre
 	// niveau (outil 108). Lus seulement s'il y a des modèles à trier.
-	const needsAutomatismes = sources.some(
-		(s) => s.templateIds.length > 0 || s.evaluationIds.length > 0 || s.seriesIds.length > 0
-	);
+	const needsAutomatismes =
+		pastilles.length > 0 ||
+		allTemplateIds.length > 0 ||
+		allEvaluationIds.length > 0 ||
+		allSeriesIds.length > 0;
 	const automatismes = needsAutomatismes
 		? await automatismePointIds(supabase, classGrade)
 		: new Set<string>();
 
+	// Pastilles d'abord : elles ouvrent la liste des origines de leur point.
+	for (const pointId of await pastillesOfClass(supabase, pastilles, classGrade, automatismes)) {
+		add(pointId, { kind: 'pastille' });
+	}
+
+	const empty: PointsOf = new Map();
+	const ofExercise =
+		allExerciseIds.length > 0 ? await exercisePointsById(supabase, allExerciseIds) : empty;
+	const ofTemplate =
+		allTemplateIds.length > 0
+			? await templatePointsByTemplate(
+					supabase,
+					allTemplateIds,
+					classGrade,
+					'question tags',
+					automatismes
+				)
+			: empty;
+	const ofEvaluation =
+		allEvaluationIds.length > 0
+			? await evaluationPointsById(supabase, allEvaluationIds, classGrade, automatismes)
+			: empty;
+	const ofSeries =
+		allSeriesIds.length > 0
+			? await seriesPointsById(supabase, allSeriesIds, classGrade, automatismes)
+			: empty;
+
 	for (const s of sources) {
-		const points = new Set<string>();
-		for (const id of s.exerciseIds) for (const p of pointsOfExercise.get(id) ?? []) points.add(p);
-		if (s.templateIds.length > 0) {
-			for (const p of await templatePointIds(
-				supabase,
-				s.templateIds,
-				classGrade,
-				'question tags',
-				automatismes
-			)) {
-				points.add(p);
-			}
-		}
-		if (s.evaluationIds.length > 0) {
-			for (const p of await evaluationCurriculumPoints(
-				supabase,
-				s.evaluationIds,
-				classGrade,
-				automatismes
-			)) {
-				points.add(p);
-			}
-		}
-		if (s.seriesIds.length > 0) {
-			for (const p of await seriesCurriculumPoints(
-				supabase,
-				s.seriesIds,
-				classGrade,
-				automatismes
-			)) {
-				points.add(p);
-			}
-		}
+		const points = new Set([
+			...pointsOfIds(ofExercise, s.exerciseIds),
+			...pointsOfIds(ofTemplate, s.templateIds),
+			...pointsOfIds(ofEvaluation, s.evaluationIds),
+			...pointsOfIds(ofSeries, s.seriesIds)
+		]);
 		for (const p of points) add(p, s.origin);
 	}
 
@@ -501,9 +640,19 @@ export async function reconcileCoverage(supabase: Sb, entryId: string): Promise<
 			.in('point_id', lot)
 			.select('point_id');
 		if (error) throw new Error(`reconcileCoverage delete: ${error.message}`);
-		// Un refus RLS rend zéro ligne, sans erreur.
+		// Un refus RLS rend zéro ligne, sans erreur. Mais une réconciliation
+		// concurrente (deux enregistrements rapprochés) peut aussi avoir supprimé
+		// la ligne avant nous : seul compte ce qui RESTE, relu.
 		if ((deleted ?? []).length !== lot.length) {
-			throw new Error('reconcileCoverage delete : lignes non supprimées (droits ?)');
+			const { data: left, error: leftErr } = await supabase
+				.from('journal_entry_points')
+				.select('point_id')
+				.eq('entry_id', entryId)
+				.in('point_id', lot);
+			if (leftErr) throw new Error(`reconcileCoverage delete (relecture): ${leftErr.message}`);
+			if ((left ?? []).length > 0) {
+				throw new Error('reconcileCoverage delete : lignes non supprimées (droits ?)');
+			}
 		}
 	}
 
@@ -549,16 +698,22 @@ export async function chapterCurriculumPoints(
 	const ofKind = (c: ChapterContent, kind: string) =>
 		c.items.filter((i) => i.kind === kind).map((i) => i.id);
 
-	// Exercices des fiches, par fiche
+	// Exercices des fiches, par fiche (par lots et par pages : revue de la PR 3)
 	const worksheetIds = [...new Set(chapters.flatMap((c) => ofKind(c, 'worksheet')))];
 	const exercisesOfWorksheet = new Map<string, string[]>();
 	for (const lot of batches(worksheetIds)) {
-		const { data, error } = await supabase
-			.from('worksheet_exercises')
-			.select('worksheet_id, exercise_id')
-			.in('worksheet_id', lot);
-		if (error) throw new Error(`chapterCurriculumPoints fiches : ${error.message}`);
-		for (const row of data ?? []) {
+		const rows = await readAllPages(
+			(from, to) =>
+				supabase
+					.from('worksheet_exercises')
+					.select('worksheet_id, exercise_id')
+					.in('worksheet_id', lot)
+					.order('worksheet_id', { ascending: true })
+					.order('exercise_id', { ascending: true })
+					.range(from, to),
+			'chapterCurriculumPoints fiches'
+		);
+		for (const row of rows) {
 			exercisesOfWorksheet.set(row.worksheet_id, [
 				...(exercisesOfWorksheet.get(row.worksheet_id) ?? []),
 				row.exercise_id
@@ -571,38 +726,24 @@ export async function chapterCurriculumPoints(
 		...ofKind(c, 'worksheet').flatMap((w) => exercisesOfWorksheet.get(w) ?? [])
 	];
 
-	// Points des exercices
 	const exerciseIds = [...new Set(chapters.flatMap(exercisesOf))];
-	const pointsOfExercise = new Map<string, string[]>();
-	for (const lot of batches(exerciseIds)) {
-		const { data, error } = await supabase
-			.from('exercise_curriculum_points')
-			.select('exercise_id, point_id')
-			.in('exercise_id', lot);
-		if (error) throw new Error(`chapterCurriculumPoints exercices : ${error.message}`);
-		for (const t of data ?? []) {
-			pointsOfExercise.set(t.exercise_id, [
-				...(pointsOfExercise.get(t.exercise_id) ?? []),
-				t.point_id
-			]);
-		}
-	}
+	const ofExercise: PointsOf =
+		exerciseIds.length > 0 ? await exercisePointsById(supabase, exerciseIds) : new Map();
 
-	const automatismes = chapters.some((c) => ofKind(c, 'series').length > 0)
-		? await automatismePointIds(supabase, grade)
-		: new Set<string>();
+	// Séries de tous les chapitres lues ensemble, puis réparties
+	const seriesIds = [...new Set(chapters.flatMap((c) => ofKind(c, 'series')))];
+	const automatismes =
+		seriesIds.length > 0 ? await automatismePointIds(supabase, grade) : new Set<string>();
+	const ofSeries: PointsOf =
+		seriesIds.length > 0
+			? await seriesPointsById(supabase, seriesIds, grade, automatismes)
+			: new Map();
 
 	for (const chapter of chapters) {
-		const points = new Set<string>();
-		for (const id of exercisesOf(chapter)) {
-			for (const p of pointsOfExercise.get(id) ?? []) points.add(p);
-		}
-		const seriesIds = ofKind(chapter, 'series');
-		if (seriesIds.length > 0) {
-			for (const p of await seriesCurriculumPoints(supabase, seriesIds, grade, automatismes)) {
-				points.add(p);
-			}
-		}
+		const points = new Set([
+			...pointsOfIds(ofExercise, exercisesOf(chapter)),
+			...pointsOfIds(ofSeries, ofKind(chapter, 'series'))
+		]);
 		out[chapter.chapterId] = [...points];
 	}
 	return out;

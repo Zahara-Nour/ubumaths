@@ -285,6 +285,12 @@ describe('Séance neuve — activités choisies avant enregistrement', () => {
 	it('cumule les points des pastilles du texte et ceux des activités', async () => {
 		const teacher = await TestData.profile().withRole('teacher').create();
 		const klass = (await TestData.class().create()) as { id: string };
+		// Une pastille ne compte que pour un point du programme de la classe (revue F10)
+		const { error: gErr } = await service
+			.from('classes')
+			.update({ grade: TEST_GRADE })
+			.eq('id', klass.id);
+		if (gErr) throw new Error(`niveau de la classe : ${gErr.message}`);
 		const { pointId: manuel } = await makeNewPoint();
 		const { pointId: auto, notionId } = await makeNewPoint();
 		const template = await makeTaggedTemplate([auto], notionId);

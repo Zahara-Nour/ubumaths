@@ -11,6 +11,7 @@
 import type { PageServerLoad } from './$types';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { getUpcomingHomework } from '#lib/server/journal.ts';
+import { contentForReader, homeworkForReader } from '#lib/resources/references.ts';
 import type { UpcomingHomework, JournalDayView } from '#lib/types/journal.ts';
 import { z } from 'zod';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -161,8 +162,12 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		if (entriesError) {
 			logger.error('[Student Cahier de Texte] Error fetching entries:', entriesError);
 		} else {
+			// Pastilles de points retirées AVANT l'envoi : invisibles pour l'élève,
+			// et une séance faite seulement de pastilles est vide pour lui.
 			weekEntries = (entries || []).map((e) => ({
 				...e,
+				lesson_content: contentForReader(e.lesson_content),
+				journal_entry_homework: homeworkForReader(e.journal_entry_homework),
 				classes: e.classes as unknown as { name: string; grade: string | null }
 			}));
 		}

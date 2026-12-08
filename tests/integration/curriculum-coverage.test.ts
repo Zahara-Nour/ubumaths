@@ -35,7 +35,11 @@ import {
 import { DELETE as actDELETE } from '../../src/routes/api/teacher/curriculum/activities/[activityId]/+server';
 import { GET as covGET } from '../../src/routes/api/teacher/curriculum/coverage/+server';
 
-import { reconcileCoverage } from '#lib/server/curriculum-coverage.ts';
+import {
+	computeEntryCoverage,
+	EntryNotReadableError,
+	reconcileCoverage
+} from '#lib/server/curriculum-coverage.ts';
 import { fetchWorksheetCitations } from '#lib/server/worksheets/citations.ts';
 import { latestTestVersionId } from '../helpers/database/trigger-test-helpers';
 import {
@@ -335,10 +339,24 @@ async function coverageMap(ctx: Ctx): Promise<Map<string, string>> {
 }
 
 /**
+ * Donne à la classe de la séance le niveau des points de test : une pastille
+ * ne compte que pour un point du programme de la classe (ou de sa liste
+ * d'automatismes), et une classe sans niveau n'en a pas (revue F10 de la PR 3).
+ */
+async function setClassGrade(ctx: Ctx): Promise<void> {
+	const { error } = await service
+		.from('classes')
+		.update({ grade: TEST_GRADE })
+		.eq('id', ctx.classId);
+	if (error) throw new Error(`niveau de la classe : ${error.message}`);
+}
+
+/**
  * Ajoute une pastille `[[point:…]]` au texte de la séance, puis réconcilie comme
  * l'enregistrement (la couche manuelle depuis la PR 3 du chantier cahier-de-texte).
  */
 async function addPastille(ctx: Ctx, pointId: string): Promise<void> {
+	await setClassGrade(ctx);
 	const { data, error } = await service
 		.from('class_journal_entries')
 		.select('lesson_content')
@@ -978,6 +996,93 @@ describe('Pastilles de points (chantier cahier-de-texte, PR 3)', () => {
 			]
 		});
 	});
+
+	it('une pastille d’un point d’un autre niveau que la classe ne compte pas (revue F10)', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const ailleurs = await svcNewPoint(await makeNotion(), 'P-ailleurs', '6');
+		await addPastille(ctx, ailleurs);
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	/** Audit de sécurité de la PR 3 : le chemin sous la RLS, pas en service-role. */
+	describe('sous la RLS (comptes réels)', () => {
+		async function clientOf(email: string): Promise<App.Locals['supabase']> {
+			return (await createAuthenticatedClient(email)) as unknown as App.Locals['supabase'];
+		}
+
+		async function writeAs(client: App.Locals['supabase'], ctx: Ctx, content: string) {
+			const { data, error } = await client
+				.from('class_journal_entries')
+				.update({ lesson_content: content })
+				.eq('id', ctx.entryId)
+				.select('id');
+			if (error) throw new Error(`écriture du contenu : ${error.message}`);
+			if ((data ?? []).length !== 1) throw new Error('écriture du contenu refusée (RLS)');
+		}
+
+		it('le prof : pastille écrite puis effacée, la couverture suit ; GET la rend', async () => {
+			expect.assertions(4);
+			const ctx = await setup();
+			await setClassGrade(ctx);
+			const point = await svcNewPoint(await makeNotion(), 'P-rls');
+			const prof = await clientOf(ctx.teacher.email);
+
+			await writeAs(prof, ctx, `Tangente [[point:${point}|Tangente]]`);
+			await reconcileCoverage(prof, ctx.entryId);
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+
+			const res = await covGET({
+				url: urlWith({ entry_id: ctx.entryId }),
+				locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
+			} as never);
+			expect(res.status).toBe(200);
+			expect(await res.json()).toEqual({
+				coverage: [{ pointId: point, origins: [{ kind: 'pastille' }] }]
+			});
+
+			await writeAs(prof, ctx, 'Plus de pastille.');
+			await reconcileCoverage(prof, ctx.entryId);
+			expect((await coverageMap(ctx)).size).toBe(0);
+		});
+
+		it('un élève : la séance lui est illisible, rien n’est calculé ni effacé (revue F3)', async () => {
+			expect.assertions(3);
+			const ctx = await setup();
+			await setClassGrade(ctx);
+			const point = await svcNewPoint(await makeNotion(), 'P-eleve');
+			await addPastille(ctx, point);
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+
+			const student = await TestData.profile().withRole('student').create();
+			const eleve = await clientOf(student.email);
+			await expect(computeEntryCoverage(eleve, ctx.entryId)).rejects.toBeInstanceOf(
+				EntryNotReadableError
+			);
+			await expect(reconcileCoverage(eleve, ctx.entryId)).rejects.toBeInstanceOf(
+				EntryNotReadableError
+			);
+		});
+
+		it('un élève : GET du bilan refusé (403), rien effacé', async () => {
+			expect.assertions(2);
+			const ctx = await setup();
+			const point = await svcNewPoint(await makeNotion(), 'P-eleve-get');
+			await addPastille(ctx, point);
+
+			const student = await TestData.profile().withRole('student').create();
+			await expect(
+				covGET({
+					url: urlWith({ entry_id: ctx.entryId }),
+					locals: {
+						...buildLocals({ id: student.id } as User),
+						supabase: await clientOf(student.email)
+					} as App.Locals
+				} as never)
+			).rejects.toMatchObject({ status: 403 });
+			expect((await coverageMap(ctx)).get(point)).toBe('manual');
+		});
+	});
 });
 
 // ============================================================================
@@ -1430,10 +1535,13 @@ describe('Mixed sources', () => {
 			question_template_id: question.id
 		});
 		await addActivityId(ctx, { kind: 'assessment', evaluation_id: assessment });
+		// La pastille donne à la classe le niveau des points (5) : le modèle de
+		// l'évaluation, qui porte un point de 5 et un de 4, ne garde que celui de 5
+		// (`keepLinksOfGrade`). Restent pe, pq, pm.
 		await addPastille(ctx, pm);
 
 		let cov = await coverageMap(ctx);
-		expect(cov.size).toBe(4);
+		expect(cov.size).toBe(3);
 		expect(cov.get(pm)).toBe('manual');
 
 		// La question part, mais son point reste : l'évaluation le porte aussi.
@@ -1442,7 +1550,7 @@ describe('Mixed sources', () => {
 			params: { activityId: qAct }
 		} as never);
 		cov = await coverageMap(ctx);
-		expect(cov.size).toBe(4);
+		expect(cov.size).toBe(3);
 		expect(cov.get(pq)).toBe('auto');
 		expect(cov.get(pe)).toBe('auto');
 		expect(cov.get(pm)).toBe('manual');

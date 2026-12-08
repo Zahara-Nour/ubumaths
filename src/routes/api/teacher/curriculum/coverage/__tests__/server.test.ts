@@ -17,25 +17,27 @@ const ENTRY = '44444444-4444-4444-8444-444444444444';
 const POINT = '11111111-1111-4111-8111-111111111111';
 const URL_BASE = 'http://localhost/api/teacher/curriculum/coverage';
 
-function fakeDb(failing = false) {
+function fakeDb(failing = false, unreadable = false) {
 	return createFakeSupabase((table) => {
 		if (failing) return { data: null, error: { message: 'panne' } };
 		switch (table) {
 			case 'class_journal_entries':
+				// RLS : une séance illisible rend zéro ligne, sans erreur
+				if (unreadable) return { data: null };
 				return {
 					data: { lesson_content: `[[point:${POINT}|Tangente]]`, classes: { grade: '1SPE' } }
 				};
 			case 'curriculum_points':
-				return { data: [{ id: POINT, archived_at: null }] };
+				return { data: [{ id: POINT, archived_at: null, grade: '1SPE' }] };
 			default:
 				return { data: [] };
 		}
 	});
 }
 
-async function get(entryId: string, failing = false) {
+async function get(entryId: string, failing = false, unreadable = false) {
 	const url = new URL(`${URL_BASE}?entry_id=${entryId}`);
-	return api.GET({ url, locals: { supabase: fakeDb(failing).client } } as never);
+	return api.GET({ url, locals: { supabase: fakeDb(failing, unreadable).client } } as never);
 }
 
 describe('GET coverage', () => {
@@ -53,6 +55,10 @@ describe('GET coverage', () => {
 
 	it('lecture en échec : 500, jamais un bilan vide présenté comme juste', async () => {
 		expect((await get(ENTRY, true)).status).toBe(500);
+	});
+
+	it('séance introuvable ou illisible : 404, pas un bilan vide (revue F3)', async () => {
+		expect((await get(ENTRY, false, true)).status).toBe(404);
 	});
 
 	it('plus de cochage à la main : ni POST ni DELETE', () => {

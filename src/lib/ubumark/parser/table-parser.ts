@@ -179,8 +179,39 @@ function parseTableRow(line: string): string[] {
 	const match = line.match(TABLE_ROW_REGEX);
 	if (!match) return [];
 
-	// Split by | and trim whitespace
-	return match[1].split('|').map((cell) => cell.trim());
+	// Split by | and trim whitespace — sauf le `|` d'une référence `[[type:id|libellé]]`
+	return splitCells(match[1]).map((cell) => cell.trim());
+}
+
+/**
+ * Découpe une ligne de tableau sur `|`, sans couper une référence
+ * `[[type:id|libellé]]` (ressource, pastille de point) : son `|` sépare
+ * l'identifiant du libellé, pas deux cellules (revue de la PR 3 du chantier
+ * `cahier-de-texte`). Un `[[` sans `]]` fermant n'est pas une référence.
+ */
+function splitCells(row: string): string[] {
+	const cells: string[] = [];
+	let current = '';
+	let i = 0;
+	while (i < row.length) {
+		if (row.startsWith('[[', i)) {
+			const end = row.indexOf(']]', i + 2);
+			if (end !== -1) {
+				current += row.slice(i, end + 2);
+				i = end + 2;
+				continue;
+			}
+		}
+		if (row[i] === '|') {
+			cells.push(current);
+			current = '';
+		} else {
+			current += row[i];
+		}
+		i++;
+	}
+	cells.push(current);
+	return cells;
 }
 
 /**

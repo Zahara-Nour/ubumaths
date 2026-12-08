@@ -530,8 +530,40 @@ export function parseMarkdown(markdown: string, options: ParseOptions = {}): Doc
 
 	return {
 		type: 'document',
-		children: blocks
+		children: options.curriculumPoints ? blocks : (pointsAsText(blocks) as BlockNode[])
 	};
+}
+
+/**
+ * Hors du cahier de texte, une pastille `[[point:…|…]]` redevient le texte tapé.
+ *
+ * Elle ne rend rien (invisible pour l'élève) : interprétée partout, elle
+ * permettrait de CACHER du texte au prof qui modère un chat (audit de la PR 3).
+ * Parcours générique : une pastille peut se trouver dans n'importe quel nœud
+ * qui porte du texte (paragraphe, titre, cellule, élément de liste…).
+ */
+function pointsAsText(value: unknown): unknown {
+	if (Array.isArray(value)) {
+		const mapped = value.map(pointsAsText);
+		return mapped.some((v, i) => v !== value[i]) ? mapped : value;
+	}
+	// Objets ordinaires seulement : un nœud peut porter une `Map`, une instance…
+	// qu'une copie champ par champ casserait (tableaux de variations).
+	if (value === null || typeof value !== 'object') return value;
+	if (Object.getPrototypeOf(value) !== Object.prototype) return value;
+	const node = value as Record<string, unknown>;
+	if (node.type === 'curriculum-point') {
+		const point = node as unknown as CurriculumPointNode;
+		const text: TextNode = { type: 'text', content: `[[point:${point.uuid}|${point.label}]]` };
+		return text;
+	}
+	let changed = false;
+	const out: Record<string, unknown> = {};
+	for (const [key, child] of Object.entries(node)) {
+		out[key] = pointsAsText(child);
+		if (out[key] !== child) changed = true;
+	}
+	return changed ? out : value;
 }
 
 // ============================================================================

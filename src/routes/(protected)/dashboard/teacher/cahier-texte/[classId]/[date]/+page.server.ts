@@ -372,6 +372,13 @@ async function prepareHomework(
 }
 
 /**
+ * Séance enregistrée, couverture en échec : le dire plutôt que l'avaler, sinon
+ * le bilan « Programme travaillé » montre l'ancien état sans que rien ne l'annonce.
+ */
+const COUVERTURE_NON_MISE_A_JOUR =
+	'Séance enregistrée, mais le bilan du programme n’a pas pu être mis à jour. Réenregistrez dans un instant.';
+
+/**
  * Message d'alerte quand une référence cite un exercice qui n'existe pas.
  *
  * `#7` sur une fiche de six exercices ne casse rien — les autres numéros sont
@@ -494,6 +501,7 @@ export const actions: Actions = {
 				avertissement = decrireNumerosIntrouvables(rapport);
 			} catch (e) {
 				logger.error('[Create Journal Entry] reconcile failed:', e);
+				avertissement = COUVERTURE_NON_MISE_A_JOUR;
 			}
 		}
 
@@ -600,6 +608,7 @@ export const actions: Actions = {
 			avertissement = decrireNumerosIntrouvables(rapport);
 		} catch (e) {
 			logger.error('[Update Journal Entry] reconcile failed:', e);
+			avertissement = COUVERTURE_NON_MISE_A_JOUR;
 		}
 
 		return { success: true, action: 'update', warning: avertissement };

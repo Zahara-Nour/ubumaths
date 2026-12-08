@@ -143,9 +143,13 @@ export function extractPointIds(...contents: (string | null | undefined)[]): str
 	return [...seen];
 }
 
-/** Pastille seule, avec l'espace qui la précède (même grammaire que `REFERENCE_REGEX`). */
+/**
+ * Pastille seule, avec l'espace qui la précède (même grammaire que
+ * `REFERENCE_REGEX`). Une sélection (`#3`), qui n'a pas de sens sur un point,
+ * est retirée aussi : sans cela, le repère brut resterait dans les aperçus.
+ */
 const POINT_REFERENCE_WITH_SPACE =
-	/[ \t]?\[\[point:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\|[^\]]+\]\]/gi;
+	/[ \t]?\[\[point:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:#[\d,-]{1,60})?\|[^\]]+\]\]/gi;
 
 /**
  * Retire les pastilles de points d'un texte : ce que lisent l'élève, le lien
@@ -153,4 +157,44 @@ const POINT_REFERENCE_WITH_SPACE =
  */
 export function stripPointReferences(content: string): string {
 	return content.replace(POINT_REFERENCE_WITH_SPACE, '');
+}
+
+/**
+ * Contenu du cahier tel qu'il part vers un lecteur autre que le prof (élève,
+ * lien public) : sans pastille. Une pastille est invisible, mais pas secrète
+ * tant que le markdown brut l'emporte : le serveur la retire AVANT l'envoi.
+ *
+ * Rend `null` pour un contenu vide une fois les pastilles retirées : une
+ * séance faite seulement de pastilles n'a rien à montrer à l'élève.
+ */
+export function contentForReader(content: string | null | undefined): string | null {
+	if (!content) return null;
+	const stripped = stripPointReferences(content);
+	return stripped.trim() ? stripped : null;
+}
+
+/**
+ * Travaux à faire tels qu'ils partent vers un lecteur autre que le prof : sans
+ * pastille, et sans le travail qui n'était fait QUE de pastilles (rien à faire
+ * pour l'élève). Rend une copie : l'ordre et les autres champs sont gardés.
+ */
+export function homeworkForReader<T extends { content: string }>(items: readonly T[]): T[] {
+	return items.flatMap((item) => {
+		const content = contentForReader(item.content);
+		return content === null ? [] : [{ ...item, content }];
+	});
+}
+
+/**
+ * Repère écrit dans une pastille `[[point:<id>|<repère>]]`, d'après l'intitulé
+ * du point. Retirés : `[`, `]`, `|` (couperaient la référence) et les marques
+ * que l'analyseur lit AVANT les références — `$` (formule : le marqueur
+ * interne `§M:0§` fuyait dans le repère), `*`, `_`, `~`, `` ` ``, `\`. Le
+ * repère n'est qu'une aide à qui lit le markdown brut : l'identifiant fait foi.
+ */
+export function pointMarkupLabel(name: string): string {
+	return name
+		.replace(/[[\]|$*_~`\\]/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
 }
