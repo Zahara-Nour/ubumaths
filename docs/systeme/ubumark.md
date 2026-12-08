@@ -2493,7 +2493,7 @@ Même nœud `espace`, genre `solide`, lu par `parser/solide-parser.ts` (`SolideS
 `pyramide rectangle l p h`, `pyramide triangle a h` (équilatérale), `cylindre r h`, `cone r h`, `boule r` ;
 prisme et pyramide à base **régulière de 5 à 8 côtés** (outil n° 100, lot `solides-plus`, `solide-bases-polygones.test.ts`) : `prisme pentagone a L`
 (ou `hexagone`, `heptagone`, `octogone` : `SOLIDE_POLYGON_SIDES`), `pyramide hexagone a h` ; `pose: debout | couche` (prisme seulement) :
-le prisme triangulaire est couché par défaut (rien n'a changé en prod), celui de 5 à 8 côtés debout ; la pose est rangée dans la forme
+le prisme triangulaire est couché par défaut, celui de 5 à 8 côtés debout ; la pose est rangée dans la forme
 (`prisme-hexagone-couche`, `prisme-triangle-debout`), si bien que `solideTopology` et `polyhedronVertices` n'ont rien d'autre à lire.
 Prisme à n côtés : une base (0 … n−1, premier côté devant ou au sol), puis l'autre dans le même sens ; prisme triangulaire debout : B
 devant, AC au fond (comme le tétraèdre : avec le côté de base devant, le sommet du fond tombait sur l'arête de droite), cotes sur la base
@@ -2509,7 +2509,7 @@ strictement en montant : `hiddenEdges` ne sait que les solides convexes), `cotes
 nombres > 0, virgule ou point, au plus 1000 et 3 décimales, rapport ≤ 10 (`SOLIDE_MAX_RATIO`) ; cône : hauteur > 0,5 × rayon (`SOLIDE_FLAT_CONE`, sinon le sommet tombe dans l’ellipse). Les dimensions sont des **proportions** : le
 dessin est ramené à `SOLIDE_SIZE` = 4 cm sur son plus grand côté. `sommets:` : un nom par sommet (majuscule,
 puis `'` ou un nombre ; `-` sans nom) dans l'ordre de `solideTopology` — cube, pavé ABCD en **bas** (A devant
-gauche, sens direct), EFGH au-dessus (E sur A) ; prisme ABC devant, DEF derrière ; pyramide S puis la base ; tétraèdre (`pyramide triangle`, 2026-11-05, `tetraedre-vue.test.ts`) : base tournée, A au fond à gauche, B devant, C au fond à droite, seule AC en tirets, cote du côté sur [BC] en bas à droite (avec un sommet au fond, ce sommet tombait sur l'arête S – sommet de devant) ;
+gauche, sens direct), EFGH au-dessus (E sur A) ; prisme ABC devant, DEF derrière ; pyramide S puis la base ; tétraèdre (`pyramide triangle`, `tetraedre-vue.test.ts`) : base tournée, A au fond à gauche, B devant, C au fond à droite, seule AC en tirets, cote du côté sur [BC] en bas à droite (avec un sommet au fond, ce sommet tombait sur l'arête S – sommet de devant) ;
 cône S, O ; cylindre O, O' ; boule O (un centre nommé reçoit un point). `marquer:` (virgules) : `face ABCD`
 (n'importe quel ordre) ou `face dessus` (places `devant | derriere | dessus | dessous | gauche | droite` de
 `topology.places`), `arete AE`, `sommet G` ; solides ronds : sommets seulement. `cotes: cm | mm | m | oui |
@@ -2654,6 +2654,8 @@ refusé. Scène : `SolideScene.ticks`, un trait par graduation intérieure, en t
 longueur fixe à l'écran (`TICK_HALF` = 0,09 cm de part et d'autre), calculé après la mise à l'échelle ; aucun
 quand le segment, vu presque par le bout, a des parts plus courtes que `TICK_HALF` ; suit la rotation. Écran : `line.solide-graduation` à bouts droits, après les
 segments, dans `Solide.svelte` et dans la figure à geste `SolideGeste.svelte` (`graduer:` va avec `tracer:`) ; PDF : un `curve` noir `cap: "butt"` par trait. Nom accessible : « [AB] partagé en 3 parts égales ».
+
+_Vérifié le 2026-12-08._
 
 **Repère du solide et points par coordonnées** (chantier [solides-3d](../archive/wip/solides-3d-progress.md), lot 7c,
 `solide-repere.test.ts`) — polyèdres seulement, sommets nommés exigés. `repere: A ; AB, AD, AE`
