@@ -3,6 +3,7 @@ couvre:
   - 'supabase/migrations/**'
   - src/lib/types/database-helpers.ts
   - src/lib/server/exercise-versions.ts
+verifie: 2026-12-08
 ---
 
 # Base de données — ce que la liste des tables ne dit pas
@@ -980,6 +981,8 @@ l'admin) → `google_classroom_courses`, `_coursework`, `_materials`, `_topics` 
 La table de liaison classe ↔ cours `class_google_classroom_links`, vide et lue nulle part, est
 supprimée (M11, migration `20261103170936`).
 
+_Vérifié le 2026-12-08._
+
 ### Outils du professeur (kanban, tableau blanc, constructions, figures, liens courts)
 
 - **Kanban** : `kanban_boards` → `kanban_columns` → `kanban_cards`. Tableau personnel
@@ -1008,18 +1011,23 @@ chemin **interne** du site, en ASCII imprimable (jamais un autre domaine : la co
 le code, `anon` compris, lit la cible par `resolve_short_link`. Personne ne liste la table. Les liens
 n'expirent pas : un QR imprimé ne se reprend pas. Phase 0 : `docs/archive/wip/liens-courts-phase0.md`.
 
+_Vérifié le 2026-12-08._
+
 ### Tuteur et recherche documentaire (RAG)
 
 `tutor_conversations` → `tutor_messages` : l'élève lit et écrit ses conversations, le professeur lit
 celles de tous les élèves. `rag_documents` → `rag_chunks` : documents du professeur ou du système
 (`teacher_id` NULL). Code : `src/lib/server/tutor/`, `src/lib/server/rag/`, `src/routes/api/tutor`.
 
+_Vérifié le 2026-12-08._
+
 ### Exploitation (journaux, configuration, cache)
 
 `app_config` (drapeaux, lisible par tout compte, écrit par l'admin), `error_logs` /
 `error_occurrences` (`src/lib/server/errorMonitoring.ts`), `bug_reports`, `background_job_runs`
 (tâches planifiées, lues par l'admin), `rate_limits` (`service_role` seul, via la RPC
-`check_and_increment_rate_limit` de `src/lib/server/rateLimiter.ts`), `server_cache`.
+`check_and_increment_rate_limit` de `src/lib/server/rateLimiter.ts` ; le tuteur lit la table et
+passe par la RPC `increment_rate_limit`, `src/lib/server/tutor/tutor-rate-limiter.ts`), `server_cache`.
 `bug_reports` (`20261126060048`) : l'auteur d'un rapport n'écrit que ce que l'écran lui propose.
 À la création par un compte connecté, le rapport naît « en attente », daté de maintenant, sans
 capture, sans note, signature ni date de résolution : toute autre valeur est refusée par une
@@ -1053,6 +1061,8 @@ captures de rapport de bug, il rend **tout le dossier `<élève>/`** du bucket
 `bug-report-screenshots`, lu dans `storage.objects` (`20261128162608`, écart T34) : l'élève y
 dépose aussi, par l'API du stockage, des fichiers qu'aucun rapport ne nomme.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 3. Fonctions `SECURITY DEFINER`
@@ -1083,6 +1093,8 @@ authenticated` ne part qu'après le `deploy:prod` qui livre la route (sinon la p
   [rls-echecs-silencieux.md](../pratiques/rls-echecs-silencieux.md#nouvelle-fonction-security-definer--le-garde-fou-q145).
 - **Tester avec un vrai compte** : la plupart des RPC sortent tôt quand `auth.uid()` est NULL. Un
   test sans session passe pour une mauvaise raison.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -1127,6 +1139,8 @@ authenticated` ne part qu'après le `deploy:prod` qui livre la route (sinon la p
   l'arbre, ADR 0020, codes `6-101`…), qui lèvent une exception si le compte n'y est pas. Leur
   rollback (un `delete`) devient **destructif** dès qu'un élève ou un modèle s'accroche à ces points.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 5. Migrations
@@ -1134,6 +1148,8 @@ authenticated` ne part qu'après le `deploy:prod` qui livre la route (sinon la p
 Workflow, additif / destructif, `db:migrate`, tests d'intégration : [pratiques/base-de-donnees.md](../pratiques/base-de-donnees.md).
 Le schéma part du baseline `20260616220000_baseline_schema.sql` (anciennes migrations : `supabase/migrations_archive/`).
 
+_Vérifié le 2026-12-08._
+
 ---
 
-Vérifié contre le code le 2026-10-11 (lecture `anon` de `question_template_points` : 2026-11-18 ; passages `student_last_visits` et `app_metadata` de GoTrue : 2026-10-21 ; avatar et boutique d'avatars : 2026-11-06 ; contenu d'une trace et traces d'un contrôle réservées au serveur : 2026-11-11).
+Revérifiée en entier le 2026-12-08 (`verifie:`).
