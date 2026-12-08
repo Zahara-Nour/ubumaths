@@ -56,7 +56,10 @@ montrée par la carte d'une mesure).
   arrondi pour les lois binomiale et géométrique, et la loi d'un tableau, `.loi`, K12b), et
   `.résoudre` ses solutions rangées (`solutionQuantities`, K9a de la calculatrice ; d'un système
   2 × 2, K9b, le couple : `solution1` pour la première inconnue, `solution2` pour la seconde — la
-  conduite n'y devine aucune lettre, le registre lit les deux inconnues). La
+  conduite n'y devine aucune lettre, le registre lit les deux inconnues). `.ajustement` (`linreg`) sans changement de variable reçoit du registre les valeurs lues
+  (`cloud`) : à l'écran seulement, `cloudChart` pose sous la ligne le nuage aux points qu'on
+  déplace (lois post-bac, PR L3e, `atelier/scatter-drag.ts`, 50 points au plus, axes nommés comme
+  les listes de `.ajustement L : M`) ; `pnpm math` garde le texte. La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
   (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle

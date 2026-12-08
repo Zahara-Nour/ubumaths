@@ -32,6 +32,7 @@
 	import { insertProposal, proposalsFor, type Proposal } from '#lib/atelier/completion.ts';
 	import VariationTable from '#lib/components/markdown/nodes/VariationTable.svelte';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
+	import ScatterDragView from './ScatterDragView.svelte';
 	import { provideLawWriter } from '#lib/components/markdown/law-writer.ts';
 	import { forgetLineStates } from '#lib/components/markdown/law-handle-state.svelte.ts';
 	import { forgetLineCursors } from '#lib/components/markdown/nodes/LawCdfPair.svelte';
@@ -1026,6 +1027,12 @@
 									>
 								</div>
 								<ConfidenceIntervalsChart scene={chart} />
+							{:else if chart.kind === 'nuage' && chart.drag}
+								<!-- Le nuage aux points qu'on déplace (L3e, Q-L3-5) : « Écrire » ajoute
+								     `.ajustement` avec les valeurs du dessin, la ligne reste -->
+								{#key chart.drag}
+									<ScatterDragView scene={chart} write={(line) => desk.write(line)} />
+								{/key}
 							{:else}
 								<StatChart scene={shownChart(chart, entry)} />
 							{/if}
