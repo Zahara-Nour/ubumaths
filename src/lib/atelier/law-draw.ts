@@ -54,7 +54,9 @@ const MAX_WINDOW = 200_000;
 
 /** `0,3`, `3/10`, `30 %` écrits dans une loi : la valeur (le bloc les a vérifiés) */
 function lawNumber(text: string): number {
-	return Fraction.parse(text.replace(/−/g, '-'))?.toNumber() ?? NaN;
+	const clean = text.replace(/−/g, '-');
+	// Une loi calculée (somme, `.loi` exacte) range des fractions longues : `parseComputed` (revue)
+	return (Fraction.parse(clean) ?? Fraction.parseComputed(clean))?.toNumber() ?? NaN;
 }
 
 /**
@@ -108,7 +110,9 @@ function windowDraw(
 function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 	const notDrawn = `La loi de ${variable} ne se tire pas encore ici : prends une loi en tableau, binomiale, géométrique, de Poisson, uniforme, exponentielle ou normale.`;
 	const tooWide = `La loi de ${variable} prend trop de valeurs pour être tirée ici.`;
-	if (law.sum !== undefined) return notDrawn;
+	if (law.sum !== undefined) {
+		return `${variable} est une somme de deux lois : elle ne se tire pas encore ici. Écris sa loi en tableau (.loi ${variable} …), ou prends une autre loi.`;
+	}
 
 	const binomial = law.binomial ?? law.binomialFloat ?? null;
 	if (binomial != null) {
