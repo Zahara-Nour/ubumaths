@@ -16,12 +16,12 @@ couvre:
   - 'src/lib/components/{TagBadgeSelector,GradeBadgeSelector}.svelte'
   - 'src/routes/(protected)/dashboard/student/exercises/**'
   - 'src/routes/(public)/exercice/**'
+verifie: 2026-12-08
 ---
 
 # Exercices : éditeur, partage, affectation, maîtrise
 
-> Première doc de la zone, écrite à partir du code (règle « doc d'abord », 2026-10-12).
-> Vérifié contre le code le 2026-10-12. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -76,7 +76,7 @@ view own exercises`, `created_by = auth.uid()`, depuis 20260618093000 : un prof 
   retirées par 20260902101000, finding H8 : elles exposaient tout exercice partagé). L'accès passe
   par la RPC `SECURITY DEFINER` `get_exercise_by_share_token(p_token)`, qui exige le jeton exact,
   actif et non expiré, met à jour `last_accessed_at` et incrémente `access_count` (depuis
-  20261016100800 ; la page `[id]` affiche ce nombre d'accès).
+  20261016100900 ; la page `[id]` affiche ce nombre d'accès).
 - **Accès élève hors fiche** : `student_has_exercise_access(p_exercise_id, p_student_id)`
   (dernière version : 20261003230000) = exercice public, ou affectation active directe, à une
   classe dont l'adhésion est **active** (20260912150000 : l'élève archivé perd les exercices de
@@ -208,7 +208,7 @@ actives, `pickStudentAssignment`), affiche l'exercice (`ExerciseDisplay mode="in
 ## Partage par jeton
 
 `POST /api/exercises/[id]/share` (auteur seulement) crée un jeton (`generateShareTokenString` :
-16 caractères tirés par CSPRNG, sans `0 O l I`), expiration 7 / 30 / 90 jours ou aucune, et rend
+16 caractères tirés par CSPRNG, sans `0 1 O o I i l`), expiration 7 / 30 / 90 jours à l'écran (l'API accepte 1 à 365) ou aucune, et rend
 l'adresse `/exercice/<slug ou id>?token=…` (`buildShareUrl`). `GET` liste les jetons,
 `DELETE …/share/[tokenId]` révoque (`is_active = false`, filtré sur l'exercice de l'adresse, avec
 `.select()` sans `.single()` : 0 ligne — jeton inconnu, d'un autre exercice ou refus RLS → 404).
@@ -275,8 +275,8 @@ applique la table de contexte des questions — `Graphes et matrices` ou une not
 `provideCapitalPairs` dans `ExerciseDisplay` (toutes ses pages), `ExerciseForm` (suit la notion
 **saisie**, avant enregistrement) et la page `exercices/[id]` ; le PDF le reçoit par
 `generateTypst({ capitalPairs })` ([ubumark.md](ubumark.md), [fiches-et-pdf.md](fiches-et-pdf.md)).
-Au 2026-10-12 aucune notion d'exercice en base n'est « produit » : tous les exercices sont lus en
-longueur. Journal : [longueurs-segments-progress.md](../archive/wip/longueurs-segments-progress.md).
+Que des exercices en base portent une notion « produit » n'est pas vérifié ici (donnée de prod,
+non vérifié le 2026-12-08). Journal : [longueurs-segments-progress.md](../archive/wip/longueurs-segments-progress.md).
 
 ## Pièges
 
@@ -297,5 +297,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### Points non vérifiés
 
 - **`GET /api/exercises`** a un appelant (`ExerciseSelector`, éditeur de fiche) : gardée. Les
-  routes `by-slug/[slug]`, `[id]/stats`, `[id]/export` et `ExerciseParameterizationEditor.svelte`,
-  sans appelant, ont été retirées le 2026-10-12.
+  routes `by-slug/[slug]`, `[id]/stats`, `[id]/export` et `ExerciseParameterizationEditor.svelte`
+  n'existent plus (sans appelant).

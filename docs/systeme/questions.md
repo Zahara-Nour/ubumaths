@@ -34,13 +34,14 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
+verifie: 2026-12-08
 ---
 
 # Questions, exercices de fiche, validation des réponses
 
 > Première doc de référence du module ; le savoir était éparpillé dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -62,7 +63,7 @@ le SRS ([srs.md](srs.md)).
 
 ## Carte du code
 
-### `src/lib/questions/` — le moteur des modèles (208 fichiers suivis, 118 fichiers de test)
+### `src/lib/questions/` — le moteur des modèles (445 fichiers suivis, 290 fichiers de test)
 
 - `src/lib/questions/types.ts` — **Le contrat** : `QuestionTemplate`, `QuestionVariation`, `SharedVariationDefaults`, `TemplateBlank`, `BlankDefaults`, `InstanceBlank`, `QuestionInstance`, `ValidationStatus`, `ConstraintId`, `RequiredForm`, `ValidationRule`, `GeneratedSteps`, `TestSpec`. Aussi `getQuestionType`, `isCourseCard`, `isCourseQuestion`, `mapDbTemplateToForm`.
 - `src/lib/questions/template-schema.ts` — Schéma Zod **strict** `questionTemplateSchema` (éditeur JSON, `checkTemplate`).
@@ -93,7 +94,7 @@ le SRS ([srs.md](srs.md)).
 
 | Fichier                                                                             | Rôle                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/utils/answer-validator.ts`                                                 | **Le juge** : `validateAnswer`, `validateAnswerDetailed`, `validateBlanks`, `validateChoice`, `isBlankValueCorrect` (≈ 2 500 lignes).                                |
+| `src/lib/utils/answer-validator.ts`                                                 | **Le juge** : `validateAnswer`, `validateAnswerDetailed`, `validateBlanks`, `isBlankValueCorrect` (≈ 3 200 lignes).                                                  |
 | `src/lib/mathAST/cosmetic-transforms.ts`                                            | Contrôle de forme unifié `checkForm` (importé sous le nom `checkFormUnified`) et `cosmeticViolations` : les contraintes cosmétiques réelles.                         |
 | `src/lib/math/index.ts`                                                             | `areEquivalent`, `evaluateExpression` : le décideur d'équivalence → [convention-equivalence](mathast/convention-equivalence.md).                                     |
 | `src/lib/mathAST/pedagogical-*/`                                                    | Étapes de correction générées (mode B) ; stratégies par niveau `STRATEGIES`, `STRATEGIES_QUADRATIC`, `STRATEGIES_RATIONAL` (`pedagogical-solve/types.ts`).           |
@@ -780,8 +781,7 @@ la longueur AA'. Ailleurs, ils restent.
 **Points de suspension : `\ldots` ou `\cdots`, jamais `\dots`.** MathLive ne connaît pas `\dots`
 (`convertLatexToMarkup` → `ML__error`) : l'élève verrait la commande brute. `\cdots` dans une somme ou
 une chaîne d'inégalités (voisin `+ < > =`), `\ldots` ailleurs (listes, ensembles, case de tableau,
-« sous la forme $1+\ldots$ »). Les 20 modèles publiés qui en portaient ont été corrigés le 2026-11-29
-(chantier `dots-ldots`, #3411). **Garde** (`validators/dots-command.ts`, lue par `checkTemplate`) : la
+« sous la forme $1+\ldots$ »). **Garde** (`validators/dots-command.ts`, lue par `checkTemplate`) : la
 publication d'un modèle qui porte `\dots` est refusée, avec une raison qui nomme chaque endroit (titre,
 description, consigne, valeurs communes, options, variation N, réponses attendues comprises) ; un brouillon
 l'enregistre, et la génération n'est jamais bloquée (pas dans `validateTemplate`). Les specs de test
@@ -1713,8 +1713,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    Le 0 posé depuis B (graduations vers A) : « doit être sur B ». Limites connues (revue, comme
    `mesure AOB`) : une figure qui affiche la longueur (`cote(A, B)`, un `texte`) n'est pas refusée ; dans
    l'énoncé masqué, seuls les points sont réécrits (un `rayon=6` d'un objet caché reste écrit, la garde ne
-   cherche que `angle=` et `rotation(`). L'énoncé PDF n'est pas encore à l'échelle 1 unité = 1 cm (PR 2
-   du n° 26).
+   cherche que `angle=` et `rotation(`).
 
    Triangle puis mesures (`construction/triangle-measures.ts`, outil n° 97, phase 0 du 2026-11-29,
    `triangleMeasuresOf`) : `verifier: triangle ABC : AC = 4 cm ; BC = 5 cm · mesure MC` — un seul
@@ -2383,8 +2382,7 @@ Tests : `FlashCard-coup-de-pouce.svelte.test.ts`, les tests des trois formes.
 11. **`cleanCoefficients`** nettoie `1x-1y+0=0` en `x-y=0` partout (énoncé, attendu, choix,
     étapes) sans jamais toucher une fonction ni un facteur non premier d'un produit. La
     formule nettoyée est réécrite en notation maison (`readableCustom`) : `toCustom` y écrit la
-    constante d'Euler `e`, relue par le parseur LaTeX du validateur (le remplacement de `\euler`,
-    `CUSTOM_EULER`, est retiré le 2026-10-10). Une formule `$…$` reliée par `\iff`,
+    constante d'Euler `e`, relue par le parseur LaTeX du validateur. Une formule `$…$` reliée par `\iff`,
     `\Leftrightarrow`, `\implies` ou `\Rightarrow` (et leurs variantes `\Long…`) ne se lit pas en entier : chaque morceau est
     nettoyé pour lui-même (`cleanLogicalPieces`, `content-resolver.ts`), seulement s'il contient
     un chiffre (`(E)\iff …` garde ses parenthèses) ; un morceau illisible ou sans rien à
@@ -2465,8 +2463,8 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
 
 ## Tests
 
-- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (118 fichiers de test),
-  `src/lib/utils/__tests__/answer-validator-*.test.ts` (le juge), `src/lib/exercises/` (15).
+- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (290 fichiers de test),
+  `src/lib/utils/__tests__/answer-validator-*.test.ts` (le juge), `src/lib/exercises/` (17).
   Lancer : `pnpm test:server <chemin>`.
 - **Specs de modèle** (`testSpecs`) : variables fixées, réponses, statut attendu ;
   `runAllTestSpecs`, `pnpm question:specs`. Une spec `correct` par variation est exigée pour publier
@@ -2510,9 +2508,10 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 
 ### Points non vérifiés
 
-- **Case graphique (droite graduée)** : `InstanceBlank.type` admet `'graphical'` et
-  `graphicalConfig`, mais aucun générateur ne la produit (la droite à placer passe par
-  `NumberLinePlacer.svelte` et `construire: 'line'`) ; `NumberLineInput.svelte` a été retiré.
+- **Case graphique (droite graduée)** : `InstanceBlank.graphicalConfig` existe (recopié par
+  `public-question.ts`), mais aucun générateur ne le pose (le type `'graphical'` ne sert qu'aux
+  figures, `construction` ; la droite à placer passe par `NumberLinePlacer.svelte` et
+  `construire: 'line'`).
 - **Réponses à placer, restes du chantier** (clos le 2026-10-29, journal
   `docs/archive/wip/reponses-a-placer-progress.md`) : au doigt, le
   glisser qui suit la pose d'un point absent sur une droite attend un peu (relâcher et reprendre) ;

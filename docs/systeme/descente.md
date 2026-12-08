@@ -6,11 +6,12 @@ couvre:
   - src/lib/server/validation/descente.ts
   - 'src/routes/(protected)/dashboard/student/descente/**'
   - 'src/routes/api/descente/**'
+verifie: 2026-12-08
 ---
 
 # La Descente de la Vistule — le jeu de combats
 
-> Vérifié contre le code le 2026-11-18 (étape 2 : apparition des Bêtes ; étape 3 : combat de la recrue). Conception et
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Conception et
 > décisions de David : [navadra-progress.md](../wip/navadra-progress.md) (§ « Tranché », phases 0
 > de la v1 et de l'étape 2). Vocabulaire : [CONTEXT.md](../../CONTEXT.md) (Bête imprévue,
 > coup / sort, carnet de voyage).

@@ -36,6 +36,7 @@ parle de ce code** : carte du code, modèle, invariants, « comment étendre »,
 - Un comportement décrit se **lit dans le code** (ou dans un test), pas dans un ancien journal.
 - `pnpm docs:check-refs --strict` et `pnpm docs:check-links` : 0.
 - Date de vérification **dans la section touchée**, à sa fin : « _Vérifié le AAAA-MM-JJ._ » (remplacer celle qui y est). **Jamais** dans la ligne « Vérifié contre le code » d'en tête : elle ne bouge plus. Toutes les PR la rallongeaient, d'où un conflit à chaque merge (2026-12-01, accord de David).
+- **`verifie:` de l'en-tête YAML : n'y pas toucher.** Il date la dernière revérification **complète** de la doc (chantier `page-documentation`, 2026-12-08), qui décide de son affichage en prod ; une PR qui met une section à jour date la section, pas la doc.
 - Conflit sur cette ligne d'en tête (branche partie avant le 2026-12-01) : garder celle de `main`, mettre la date dans la section.
 
 ## 3 bis. Pas de gros tableau

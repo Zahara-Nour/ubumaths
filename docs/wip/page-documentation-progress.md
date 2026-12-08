@@ -2,12 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, Q1 tranchée (QA à QD), découpage proposé._
+_Mis à jour le 2026-12-08, découpage validé, PR 1 et vague 1 des lots lancées._
 
-- **État** : audit fait ; Q1 tranchée (section « Réponses de David ») ; aucun code.
-  · **Prochaine action** : réponses de David à Q2, Q3, Q4, QE (champ `verifie:`) et au découpage
-  (section « Découpage proposé »), puis worktree et PR 1
-  · **En attente de David** : Q2, Q3, Q4, QE, découpage · **Worktree / branche** : aucun.
+- **État** : décisions prises (sections « Réponses de David » et « Décisions du 2026-12-08 (suite) ») ;
+  revérification par lots : [page-documentation-lots.md](page-documentation-lots.md) (suivi en bas).
+  · **Prochaine action** : PR 1 (lecture) dans le worktree ; vagues de lots suivantes
+  · **En attente de David** : rien · **Pièges** : PR 2 (tri) en prod seulement quand les lots de
+  `systeme/` sont finis · **Worktree / branche** : `ubumaths-wt-page-documentation` / `fix/page-documentation-lecture`.
 
 ## Demande de David (2026-12-08)
 
@@ -130,3 +131,14 @@ Questions : QA (séparer), QB (`pratiques/` en prod ?), QC (tri : méthode et or
 QE : le champ `verifie:` dans l'en-tête YAML remplace la phrase « Vérifié contre le code le … » ; les
 dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent toutes, sans `verifie:`
 (une décision ne se revérifie pas, elle a un statut).
+
+## Décisions du 2026-12-08 (suite) — « je valide » sur les recommandations
+
+- **QE** : `verifie: AAAA-MM-JJ` dans l'en-tête YAML = dernière revérification COMPLÈTE ; les dates
+  d'octobre ne comptent pas ; ADR toutes affichées, sans `verifie:`. Une PR ordinaire n'y touche pas
+  (dates de section, règle du 2026-12-01). Convention écrite dans `docs/README.md` et la skill `doc-a-jour`.
+  Plus tard, petite PR : la garde signale le code modifié après la date `verifie:`.
+- **Q2** : « Code décrit (N chemins) » replié sous le titre.
+- **Q3** : recherche dans le texte, côté serveur, résultat = titre + phrase trouvée (PR 3).
+- **Q4** : au téléphone, texte d'abord, bouton « Sommaire » qui ouvre la liste par-dessus.
+- **Découpage** : validé, avec les lots EN PARALLÈLE de la PR 1 ; PR 2 en prod après les lots de `systeme/`.

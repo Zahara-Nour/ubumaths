@@ -16,13 +16,14 @@ couvre:
   - 'src/routes/api/admin/anti-fraud/**'
   - 'src/routes/api/teacher/classes/*/anti-fraud/**'
   - 'scripts/srs/**'
+verifie: 2026-12-08
 ---
 
 # Révisions espacées (SRS / FSRS)
 
 > Remplace les sept fichiers de [`srs/`](../archive/systeme-2026-06/srs/README.md) (juin 2026, archivés), écrits au temps de la
 > « famille A » du référentiel, abandonnée ([ADR 0008](../adr/0008-referentiel-famille-a-abandonne.md)).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -130,8 +131,7 @@ par `requireTeacherOfClass` (rôle `teacher` seul : le compte admin est refusé 
 (`AntiFraudFlagsList`, `FlagDetailsDialog`, `AntiFraudFilters`), onglet « Surveillance » de
 `dashboard/teacher/classes/[classId]/analytics`. La liste `GET …/flags` rend pour chaque drapeau son
 `point` (`{ id, name }`, lu par `curriculum_points(id, name)`, `null` hors point) et se filtre par
-`?point=<uuid>` ; jusqu'au 2026-11-04 elle lisait une jointure `skills` absente et chaque drapeau
-s'affichait « toutes capacités ».
+`?point=<uuid>`.
 
 ## Le modèle
 
@@ -459,7 +459,3 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   contrôle »). Serveur, policies et tests d'intégration sont en place ; manquent les écrans
   (rattacher un paquet côté prof, bouton « Tout réviser » côté élève). À construire le jour où un
   contrôle se prépare avec un paquet de chapitre ; ne pas les supprimer comme code mort.
-
----
-
-Vérifié contre le code le 2026-10-11.
