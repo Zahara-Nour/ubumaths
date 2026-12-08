@@ -2,20 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après la vague 2 (L08–L11)._
+_Mis à jour le 2026-12-08, après L22, L23, L31, L34, L38, L43._
 
-- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11 sur `main`
-  ([suivi](page-documentation-lots.md#suivi)) ; `verifie:` retiré de `questions.md` ; 2e passe
-  découpée par sections (L22–L45, « Vague 2 bis »).
-  · **Prochaine action** : lancer la vague 2 bis (L22–L45) et la vague 3 (L12–L17) par vagues de 4 à
-  6 agents ; docs restées sans `verifie:` après L08–L11 (`analytique-prof`, `statistiques`,
-  `dictionnaire`, `grandeurs`, `jeux-et-economie`, `mathoux`, `buddy-palotins`,
-  `surveillance-des-erreurs`, `utilitaires-et-demos`, `atelier-syntaxe`, `blockly`, `calculatrice`,
-  `grapheur`) → à découper comme L22–L45 ; puis PR 2 (tri en prod).
+- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11 + L22, L23, L31, L34, L38, L43 sur
+  `main` ([suivi](page-documentation-lots.md#suivi)).
+  · **Prochaine action** : vague suivante, UN agent par fichier (deux agents sur `questions.md` = Edit
+  en échec, réécritures concurrentes) : L24, L32, L35, L39, L44, L45 ; puis L25–L30, L33, L36–L37,
+  L40–L42 et la vague 3 (L12–L17) ; docs sans `verifie:` après L08–L11 → à découper comme L22–L45 ;
+  puis PR 2 (tri en prod). Consigne des lots par sections : `scratchpad/brief-section.txt` perdu au
+  redémarrage → la réécrire d'après « Vague 2 bis ».
   · **En attente de David** : garder la spec complète jamais construite des Palotins ailleurs ? (L09
-  l'a résumée). Écarts au registre : T39, T40, L153–L155, M61, V252, V253, M62, M63, C45.
+  l'a résumée). Base locale en retard sur `20261128135334` (modifiée après application) → `db:neuf` ?
+  Écarts au registre : T39, T40, L153–L159, M61–M63, V252–V254, C45, C46.
   · **Pièges** : agents JAMAIS dans le dépôt principal ; worktree détaché courant
-  `ubumaths-wt-page-documentation-lots2` (l'ancien `…-lots` est à retirer, accord de David).
+  `ubumaths-wt-page-documentation-lots3` (resynchronisé avec `main` doc par doc après chaque copie) ;
+  `…-lots` et `…-lots2` à retirer (accord de David).
 
 ## Demande de David (2026-12-08)
 
