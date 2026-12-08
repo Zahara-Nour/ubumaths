@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V276 · L182 · M80 · C68 · D51 · T40 · E101
+Derniers numéros : V278 · L183 · M80 · C68 · D52 · T40 · E101
 
 ## Écarts
 
@@ -605,3 +605,7 @@ Derniers numéros : V276 · L182 · M80 · C68 · D51 · T40 · E101
 - V275 · bug visible · mathAST · .simplifier e^{\ln(-1/2)} écrit e^{ln(−1) − ln 2} : l'étape ln(a/b) = ln a − ln b (règle ln-quotient du moteur pédagogique) est appliquée à a = −1 et fait apparaître ln(−1). Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V276 · bug visible · mathAST · Étapes et conditions mal écrites : .simplifier \frac{e^{2x}x}{e^x x} propose « pour e ≠ 0 et x ≠ 0 » (condition sur la constante d'Euler, pedagogical-simplify/under-condition.ts) ; .simplifier (x^3-2)/(x^3-2) propose ℝ \ {1,2599210498948732} (décimal au lieu de ∛2) ; .résoudre d'une inéquation rationnelle : la 1re étape « Inéquation rationnelle » porte l'explication du second degré. Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M80 · code mort · mathAST · detectSymmetry (src/lib/mathAST/analysis/symmetry.ts:506) dit « aucune, prouvé » pour ∛x, qui est impaire ; aucun appelant en production (code mort hors réexports). Relevé par le lot L83 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V277 · bug visible · cahier de texte · le prof voit l'intitulé d'un point avec formules en LaTeX brut dans les pastilles (« Notations : $u(n)$… », manuelles comme automatiques, shortPointLabel) et sans ses formules dans le bilan « Programme travaillé » (« Notations : , , , ») · preuve : à la main · à faire
+- D52 · décision produit · cahier de texte · deux points au même début (« Succession de deux épreuves indépendantes : … arbre / … tableau ») donnent deux pastilles identiques une fois coupées à 40 caractères ; seul le survol les distingue · preuve : à la main · à trancher par David (coupe, ou fin de l'intitulé gardée)
+- V278 · bug visible · cahier de texte · une référence citée dont une partie seulement est mise en forme (libellé en gras) n'a pas de pastille automatique dans l'éditeur, alors que le bilan compte ses points (reference-points-extension.ts lit chaque morceau de texte à part) · preuve : à la main · à faire, cas rare
+- L183 · bug latent · cahier de texte · une fiche citée dont la déclinaison est illisible fait échouer tout le calcul du bilan (500) : le prof perd toutes les pastilles automatiques et le bilan se dit non à jour, au lieu d'ignorer cette seule fiche (resolveExercisesAtDisplayNumbers) · preuve : à la main · à faire
