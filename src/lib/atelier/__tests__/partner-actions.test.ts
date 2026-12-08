@@ -22,11 +22,12 @@ const ids = (atelier: Atelier, name: string, partner?: string) =>
 describe('regroupement par partenaire', () => {
 	// Q46 : au plus 9 ; Q78 : 10 avec « Simuler avec probabilités M » ; Q119 :
 	// 11 avec « Comparer avec M » ; 12 avec « Propriétés » (David, 2026-10-23) ;
-	// 13 avec « Ouvrir dans Python » (David, 2026-10-24)
-	it('8 listes : au plus 13 actions', () => {
+	// 13 avec « Ouvrir dans Python » (David, 2026-10-24) ; 14 avec « Histogramme »
+	// (lois-post-bac, phase 0 du lot 3 validée le 2026-12-08, Q-L3-1 (a))
+	it('8 listes : au plus 14 actions', () => {
 		const atelier = atelierWith(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
 
-		expect(actionsFor(atelier.get('A')!, atelier).length).toBeLessThanOrEqual(13);
+		expect(actionsFor(atelier.get('A')!, atelier).length).toBeLessThanOrEqual(14);
 	});
 
 	it('les actions d’UNE partenaire seulement', () => {

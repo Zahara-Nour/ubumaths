@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { calc, cardLocator, openAtelier } from './helpers/atelier';
+import { calc, cardAction, cardLocator, openAtelier } from './helpers/atelier';
 import { nameColumn, openView, setConsole, typeColumn } from './helpers/grille';
 
 /**
@@ -806,4 +806,63 @@ test('.stats et .ajustement : mode, deux moitiés, coefficient de variation, cov
 	await page.setViewportSize({ width: 390, height: 1600 });
 	await stats.line.scrollIntoViewIfNeeded();
 	await stats.line.screenshot({ path: info.outputPath('stats-telephone.png') });
+});
+
+/**
+ * Regrouper en classes (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
+ * écrit le tableau puis l'histogramme ; l'action « Histogramme » de la carte
+ * dessine sous la grille, ses curseurs ne changent que le dessin, « Écrire »
+ * pose la ligne dans la console.
+ */
+test('.classes et l’histogramme réglable de la carte', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(
+		page,
+		'T = 151 ; 152 ; 155 ; 156 ; 158 ; 159 ; 160 ; 160 ; 161 ; 162 ; 163 ; 164 ; 165 ; 165 ; 166 ; 167 ; 168 ; 168 ; 169 ; 170 ; 170 ; 171 ; 172 ; 173 ; 174 ; 175 ; 175 ; 176 ; 177 ; 178 ; 179 ; 180 ; 181 ; 182 ; 183 ; 184 ; 185 ; 186 ; 187 ; 188'
+	);
+	const step = await calc(page, '.classes T pas 5');
+	expect(step.refused).toBe(false);
+	expect(step.text).toContain('T regroupée en 8 classes de largeur 5, de 150 à 190 (40 valeurs)');
+	await expect(step.line.locator('.stat-rectangle')).toHaveCount(8);
+	await step.line.screenshot({ path: info.outputPath('classes-pas.png') });
+
+	const bounds = await calc(page, '.classes T : 150 ; 160 ; 165 ; 170 ; 190');
+	expect(bounds.text).toContain('densité');
+	await bounds.line.screenshot({ path: info.outputPath('classes-bornes.png') });
+
+	const many = await calc(page, '.classes T pas 1');
+	await expect(many.line.locator('.stat-rectangle')).toHaveCount(37);
+	await many.line.screenshot({ path: info.outputPath('classes-37.png') });
+
+	await setConsole(page, false);
+	await cardAction(page, 'T', 'Histogramme');
+	const chart = page.locator('[data-diagramme="T"]');
+	await expect(chart.locator('.stat-rectangle')).toHaveCount(8);
+	await chart.screenshot({ path: info.outputPath('histogramme-carte.png') });
+
+	const width = chart.getByRole('slider', { name: 'Largeur des classes de T' });
+	await width.focus();
+	await page.keyboard.press('ArrowLeft');
+	await page.keyboard.press('ArrowLeft');
+	await page.keyboard.press('ArrowLeft');
+	await expect(width).toHaveAttribute('aria-valuetext', 'largeur 2');
+	await expect(chart.locator('.stat-rectangle')).toHaveCount(19);
+	await expect(chart.locator('code')).toHaveText('.classes T pas 2 de 150');
+	await chart.screenshot({ path: info.outputPath('histogramme-largeur-2.png') });
+
+	await chart.getByRole('button', { name: 'Écrire', exact: true }).click();
+	await expect(chart.getByRole('status')).toHaveText('Écrit dans la console.');
+	await setConsole(page, true);
+	await expect(page.locator('ol.historique > li').last()).toContainText(
+		'T regroupée en 19 classes de largeur 2, de 150 à 188'
+	);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await setConsole(page, false);
+	await openView(page, 'Données');
+	await chart.scrollIntoViewIfNeeded();
+	await chart.screenshot({ path: info.outputPath('histogramme-telephone.png') });
 });

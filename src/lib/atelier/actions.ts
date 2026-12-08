@@ -119,6 +119,8 @@ const BY_KIND: Readonly<Record<AtelierObject['kind'], readonly ObjectAction[]>> 
 	list: [
 		{ id: 'stats', label: 'Statistiques' },
 		{ id: 'chart', label: 'Diagramme en bâtons' },
+		// lois-post-bac, L3b : l'histogramme aux classes réglables, sous la liste
+		{ id: 'histogram', label: 'Histogramme' },
 		{ id: 'scatter', label: 'Nuage de points' },
 		{ id: 'fit', label: 'Ajustement affine' }
 	],
@@ -427,6 +429,7 @@ export function actionsFor(
 				? [
 						BY_KIND.list[0],
 						BY_KIND.list[1],
+						BY_KIND.list[2],
 						...otherChartRemoval(object, atelier, partner),
 						...partnerActions(object, atelier, partner)
 					]
@@ -454,12 +457,13 @@ export function actionsFor(
 			shown !== undefined &&
 			shown.partner === (partner ?? null) &&
 			((root === 'chart' && shownKind === 'barres') ||
-				(root === 'pie' && shownKind === 'circulaire'));
+				(root === 'pie' && shownKind === 'circulaire') ||
+				(root === 'histogram' && shownKind === 'histogramme'));
 		if (removesChart) {
 			// Retirer reste possible quoi qu'il arrive à la liste ou à sa partenaire
 			return {
 				id: action.id,
-				label: 'Retirer le diagramme',
+				label: root === 'histogram' ? 'Retirer l’histogramme' : 'Retirer le diagramme',
 				...(action.partner !== undefined && { partner: action.partner })
 			};
 		}

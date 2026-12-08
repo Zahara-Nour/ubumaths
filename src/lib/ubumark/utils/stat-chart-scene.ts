@@ -1657,7 +1657,17 @@ function boundTicks(spec: StatChartSpec, locale: ContentLocale): SceneTick[] {
 		spec.data[0].interval?.lower ?? 0,
 		...spec.data.map((d) => d.interval?.upper ?? 0)
 	];
-	return bounds.map((value) => ({ value, label: formatTick(value, locale) }));
+	// Plus de classes que le bloc n'en permet (`.classes` de l'Atelier, jusqu'à 50,
+	// lois-post-bac L3b) : une étiquette sur `stride`, sinon elles se chevauchent.
+	// Chaque borne garde son trait. Le bloc (20 classes au plus) n'est pas touché
+	const stride =
+		bounds.length > STAT_CHART_LIMITS.classes + 1
+			? Math.ceil(bounds.length / MANY_BOUNDS_LABELS)
+			: 1;
+	return bounds.map((value, i) => ({
+		value,
+		label: i % stride === 0 ? formatTick(value, locale) : ''
+	}));
 }
 
 /** Indicateurs d'une série en classes (Q28). */
@@ -4519,6 +4529,9 @@ function thousandth(value: number, locale: ContentLocale): string {
  * (U([2 ; 5]) en 7 classes) se lisent, 50 (E(0,5) en 12 classes) se chevauchent.
  */
 const BOUND_LABELS_MAX_CHARS = 34;
+
+/** Étiquettes des bornes au plus, quand les classes dépassent celles du bloc (L3b) */
+const MANY_BOUNDS_LABELS = 11;
 
 /**
  * Un réel affiché (tirages d'une loi à densité) : au millième, sauf sous

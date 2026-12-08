@@ -259,6 +259,12 @@ Le paramètre, puis les données après un `;`, lues comme celles de `.test` : `
 
 _Vérifié le 2026-12-08._
 
+### `.classes` (lois post-bac, PR L3b)
+
+Regrouper une liste de nombres en classes : `.classes L pas 5` (largeur 5, la première classe au multiple de 5 au-dessous du minimum), `.classes L pas 5 de 0` (début écrit), `.classes L : 0 ; 5 ; 10 ; 20` (bornes écrites, classes inégales), `.classes L` (les classes de départ de l'histogramme de la carte : largeur 1, 2 ou 5 × 10ᵏ, au plus 12 classes). Nombres à la virgule décimale, `-10` ou `−10`. Réponse : « L regroupée en 8 classes de largeur 5, de 150 à 190 (40 valeurs) », puis une ligne par classe, « [150 ; 155[ : effectif 2 ; fréquence 0,05 » (au millième), « ; densité 0,4 » en plus quand les largeurs diffèrent ; la dernière classe s'écrit `[185 ; 190]` quand le maximum tombe sur sa borne. Dessous, dans l'Atelier, l'histogramme (hauteur = densité, en carreaux, dès que les largeurs diffèrent, comme le bloc). Refus : liste de mots, pas nul ou négatif, bornes non croissantes, valeurs hors des classes (« 3 valeurs sont hors des classes : 2, 25, 31. »), plus de 50 classes (« prends un pas plus grand »). Texte seul, le même dans `pnpm math` (`atelier/classes-command.ts`). Sous la carte d'une liste, l'action « Histogramme » dessine les classes de départ avec deux curseurs, largeur et début de la première classe, qui ne changent que le dessin ; « Écrire » pose la ligne `.classes L pas 2 de 10` correspondante dans la console.
+
+_Vérifié le 2026-12-08._
+
 ### `.filtrer`
 
 `.filtrer L = fille et M = oui` garde son `et` logique : pas d'expression mathématique, donc pas de conflit avec le `et` de `.équivalent`.
