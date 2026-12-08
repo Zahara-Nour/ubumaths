@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-08, phase 0 validée (aucun code)._
 
 - **État** : phase 0, discussion avec David. Décisions ci-dessous (§ Décisions) ; questions ouvertes (§ Questions ouvertes).
 - **Prochaine action** : PR 1 (recherche `[[`) dans un worktree `cahier-de-texte` ; tests d'abord.
-- **En attente de David** : « lendemain » ou « fin de l'heure » (évaluation, PR 5) ; confirmer la liste des types à `[[` (PR 1).
+- **En attente de David** : rien pour la PR 1. PR 5 : repli pour une classe sans emploi du temps.
 - **Pièges en cours** : la doc de référence est `docs/systeme/cours-et-chapitres.md` (§ Cahier de texte, Séance et travaux, Couverture) ; la saisie `[[` est dans `src/lib/extensions/resource-link-extension.ts`.
 - **Worktree / branche** : aucun (phase 0, journal sur `main`).
 
@@ -58,12 +58,12 @@ Les comportements A à F et le découpage en 6 PR, proposés le 2026-12-08, sont
 
 - **Encadré d'activité** : une **étiquette seule, sans icône** (une couleur d'accent). `/` en début de ligne, bouton « Activité ▾ », Ctrl+Alt+1 à 5 ; `/` au milieu d'une phrase reste un `/`.
 - **Évaluation** : énoncé **et** correction apparaissent **automatiquement** (pas de bouton) après la **dernière** séance, toutes classes du prof confondues, dont l'encadré Évaluation cite ce sujet (calcul **par fiche**). Une séance ajoutée plus tard re-masque le sujet jusqu'à sa date. Calcul côté serveur, lien public compris (corrections visibles sans compte). Avant : texte seul, ni lien ni nom de sujet.
-- **Recherche `[[`** : proposé (à confirmer) — liste cliquable des **types** (Point, Fiche, Exercice, Série, Contrôle, Chapitre, Document…) qui écrit le préfixe, puis suggestions (contenu des chapitres cités, ressources citées récemment) ; aujourd'hui seule une ligne d'aide s'affiche.
+- **Évaluation, moment exact** (David, 2026-12-08) : **dès la fin de l'heure de cours** de la dernière séance (toutes classes) qui utilise le sujet. Heure de fin lue dans l'emploi du temps de la classe ce jour-là ; plusieurs créneaux le même jour → le dernier (à confirmer en PR 5).
+- **Recherche `[[`** : **validé** — liste cliquable des **types** (Point, Fiche, Exercice, Série, Contrôle, Chapitre, Document…) qui écrit le préfixe, puis suggestions (contenu des chapitres cités, ressources citées récemment) ; aujourd'hui seule une ligne d'aide s'affiche.
 
 Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manuelles + bilan en lecture seule, cases retirées ; (4) pastilles automatiques ; (5) évaluation (migration, RLS, lien public → `security-auditor`) ; (6) ménage (menus, libellés, doc).
 
 ## Questions ouvertes
 
-- Évaluation : « après la dernière séance » = **le lendemain** (recommandé) ou **dès la fin de l'heure** (classes à emploi du temps seulement) ?
-- Confirmer la liste des types à `[[`.
+- **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
