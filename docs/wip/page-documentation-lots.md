@@ -137,7 +137,10 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 - **L12** (sonnet) — `systeme/atelier.md` (suite : L46–L56) · **L13** (opus) — `systeme/ubumark.md` (suite : L57–L66)
 - **L14** (opus) — `mathast/reciproque.md`, `structure-expression.md`, `panel-simplifications.md`, `pattern-matching.md`
 - **L69** (opus) — `mathast/tidy-spec.md` · **L70** (opus) — `mathast/convention-equivalence.md`
-- **L71** (opus) — `mathast/README.md` (à découper par sections à l'ouverture si trop gros)
+- **L71** (opus) — `mathast/README.md`, découpée : L71 « À quoi ça sert », « Carte du code », « Le pipeline » ;
+  L72 « factor/ », 1re moitié ; L73 « factor/ », 2de moitié ; L80 « Les nœuds », « Invariants structurels » ;
+  L81 « Le moteur de réécriture et les étapes » ; L82 « Comment étendre », « Tests » ; L83 de « Points
+  ouverts connus » à la fin (puis `verifie:` si tout est signé)
 - **L15** (opus) — `geometrie/README.md` · **L67** (opus) — `geometrie/dsl-builtins.md` · **L68** (opus) — `geometrie/constructions.md`
 - **L16** (sonnet) — `python/store.md`, `worker.md` · **L74** (sonnet) — `python/executor-pattern.md`, `components.md`
 - **L75** (sonnet) — `python/architecture.md` · **L76** (sonnet) — `python/README.md`
