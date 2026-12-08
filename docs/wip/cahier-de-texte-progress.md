@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, aucune PR du chantier encore ouverte._
+_Mis à jour le 2026-12-08, PR 1 en cours (pas encore ouverte)._
 
-- **État** : phase 0 validée ; worktree créé, **aucun code écrit**. Exploration de la PR 1 faite : saisie `[[` dans `resource-link-extension.ts`, préfixes dans `src/lib/resources/prefixes.ts` (`serie:` = `assessment` = les **contrôles**), vue `resources` (dernière version : migration `20260930140000_resources_evaluations.sql`), `search_resources` (SECURITY INVOKER, `p_kinds` plafonné à 12).
-- **Prochaine action** : après la réponse de David aux 2 questions ci-dessous, PR 1 : tests d'abord, puis (a) liste cliquable des types après `[[`, (b) suggestions avant frappe, (c) séries au catalogue (nouveau type de ressource `series` + migration de la vue, rollback en commentaire, tests d'intégration rouges sans la migration, `security-auditor`), (d) `serie:` = séries, `controle:` = contrôles, libellé « Contrôle » (au lieu de « Série de questions »). Mettre `RESOURCE_KINDS`, Zod de `/api/search`, registre et plafond `p_kinds` d'accord.
-- **En attente de David** : (1) confirmer « aucun accès nouveau » pour les séries dans la recherche (prof : les siennes, admin : toutes, élève : celles qu'il lit déjà ; recherche réservée prof/admin) ; doublon contrôle/série laissé, chacun étiqueté ; (2) lien d'une série citée pour l'élève : **(a)** titre seul sans lien (recommandé) ou **(b)** lien vers la page du chapitre qui la contient. Le prof est mené à `/dashboard/teacher/series/[id]/edit`.
-- **Pièges en cours** : la doc de référence est `docs/systeme/cours-et-chapitres.md` ; les séries vivent dans `series` (RLS : propriétaire, admin, élève assigné via `student_can_read_series`) et se rattachent aux chapitres par `chapter_series` ; un contrôle crée aussi une série ; `pnpm prevenir question` ne prend pas de texte.
-- **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-cahier-de-texte`, `feat/cahier-de-texte` (copie du journal la plus récente).
+- **État** : sur la branche, commités et vérifiés à l'écran (Chrome, serveur 5177, compte prof local) : (a) liste cliquable des types après `[[` (`typeChoiceItems`, `TYPE_CHOICES` dans `prefixes.ts`) ; un clic écrit `[[fiche:` et la popup reste ouverte ; (b) suggestions avant frappe : chapitres de la classe tant qu'aucun n'est cité, puis contenu (fiches, exercices) des chapitres cités, puis « Cités récemment » (10 dernières séances), chargées par la page de séance (`loadJournalResourceSuggestions`, aucune nouvelle API) ; (d) `controle:` et libellé « Contrôle ». `check:incremental` 0 erreur.
+- **Prochaine action** : après la réponse de David, (c) séries au catalogue : nouveau type `series` (`kinds.ts`, registre, `KIND_LABELS`, Zod), `serie:` → séries, branche de la vue `resources` (migration, rollback en commentaire, intégration rouge sans elle, `security-auditor`), séries de chapitre (`chapter_series`) dans les suggestions, type « Série » dans `TYPE_CHOICES`. Puis revue (`code-reviewer` + `security-auditor`), doc `cours-et-chapitres.md`, PR.
+- **En attente de David** : (1) confirmer « aucun accès nouveau » pour les séries dans la recherche (prof : les siennes, admin : toutes, élève : celles qu'il lit déjà ; recherche réservée prof/admin) ; doublon contrôle/série laissé, chacun étiqueté ; (2) lien d'une série citée pour l'élève : **(a)** titre seul sans lien (recommandé) ou **(b)** lien vers la page du chapitre qui la contient.
+- **Pièges en cours** : les documents d'un chapitre (`chapter_documents`) ne sont pas un type de ressource, donc pas suggérés ; base locale : fiche + exercice ajoutés au chapitre « Le modèle quadratique » de la classe 1SPE 2 et une référence dans sa séance du 2026-11-20 (données d'essai locales) ; `pnpm prevenir question` ne prend pas de texte.
+- **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-cahier-de-texte`, `feat/cahier-de-texte`.
 
 ## Constat (2026-12-08)
 
