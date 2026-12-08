@@ -266,6 +266,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 /**
+ * Schema for « Nouveau code » (new join code of a class).
+ */
+const newJoinCodeSchema = z.object({
+	classId: formDataTransforms.uuid
+});
+
+/**
  * Schema for toggling a class's self-registration (registration_open).
  */
 const toggleRegistrationSchema = z.object({
@@ -553,6 +560,48 @@ export const actions: Actions = {
 		}
 
 		return { success: true };
+	},
+
+	/**
+	 * « Nouveau code » : remplace le code d'une classe. Les liens et QR codes déjà distribués ne
+	 * marchent plus ; les élèves déjà inscrits ne sont pas touchés. La page demande une
+	 * confirmation avant d'appeler l'action (décision de David du 2026-12-08, chantier
+	 * `lien-inscription-classe` : l'ancien « Régénérer » à un clic tuait les liens sans prévenir).
+	 */
+	newJoinCode: async ({ request, locals }) => {
+		await requireRole(locals, 'teacher');
+
+		const validation = validateFormData(newJoinCodeSchema, await request.formData());
+		if (!validation.success) {
+			return fail(400, { errors: validation.errors });
+		}
+		const { classId } = validation.data;
+
+		// Code neuf et unique, tiré par la base
+		const { data: newCode, error: genError } = await locals.supabase.rpc('generate_join_code');
+		if (genError || !newCode) {
+			logger.error('Error generating join code:', genError);
+			return fail(500, { message: 'Erreur lors de la génération du code' });
+		}
+
+		// Mono-professeur : la RLS borne l'écriture au prof et à l'admin. Un refus de la RLS (ou
+		// une classe inconnue) touche zéro ligne sans erreur : sans les lignes rendues, l'écran
+		// afficherait un code qui n'existe nulle part.
+		const { data: updatedClasses, error: updateError } = await locals.supabase
+			.from('classes')
+			.update({ join_code: newCode })
+			.eq('id', classId)
+			.select('id');
+		if (updateError) {
+			logger.error('Error updating join code:', updateError);
+			return fail(500, { message: 'Erreur lors de la mise à jour du code' });
+		}
+		if (!updatedClasses || updatedClasses.length === 0) {
+			logger.error('[newJoinCode] Aucune ligne modifiée pour', classId);
+			return fail(404, { message: 'Classe introuvable : code non modifié' });
+		}
+
+		return { success: true, joinCode: newCode };
 	},
 
 	/**

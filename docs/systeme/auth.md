@@ -471,10 +471,14 @@ les données de la page. Pas de redirection d'un visiteur connecté : rien ne to
 
 Côté prof : la page des classes affiche le code, le copie, copie le lien d'inscription
 (`classSignupPath`, `src/lib/utils/class-signup-link.ts`) ou l'ouvre en QR code
-(`QrCodeButton`), et ouvre/ferme les inscriptions (`toggleRegistration`). **Pas de bouton
-« Régénérer »** (retiré le 2026-12-08, décision de David : un clic sans confirmation tuait tous les
-liens distribués ; fermer les inscriptions suffit contre un code qui a fui) ; l'admin peut changer
-le code d'une classe dans sa page des classes.
+(`QrCodeButton`), ouvre/ferme les inscriptions (`toggleRegistration`) et crée un **nouveau code**
+(`newJoinCode`) **après une fenêtre de confirmation** (« Les liens et QR codes déjà distribués ne
+marcheront plus. Les élèves déjà inscrits ne sont pas touchés. »). Décisions de David du
+2026-12-08 : l'ancien « Régénérer » à un clic tuait tous les liens distribués sans prévenir ; un
+code qui a fui se neutralise en fermant les inscriptions, ou se remplace par « Nouveau code ».
+L'admin peut aussi changer le code d'une classe dans sa page des classes (8 à 10 caractères pour
+un code saisi à la main, `JOIN_CODE_MIN_LENGTH` : un code court se devinerait sur la page du
+lien).
 
 **Reporté (2026-10-22, David)** : sur `/auth/register` (élève seul), un champ « adresse d'un
 parent » distinct de celui de l'élève, dont le lien de consentement ne partirait qu'après un clic
