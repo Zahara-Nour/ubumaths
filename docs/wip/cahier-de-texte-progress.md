@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 1 prête (ouverture en cours)._
+_Mis à jour le 2026-12-08, après #3779._
 
-- **État** : PR 1 sur la branche : liste des types après `[[` (`[[co` → Contrôle, Construction puis résultats), suggestions avant frappe (chapitres de la classe, contenu des chapitres cités — fiches, exercices, séries —, cités récemment ; les travaux à faire lisent le texte de la séance), `controle:`, séries au catalogue (type `series`, `serie:`, migration `20261208180909_resources_series.sql`, intégration rouge sans elle puis verte). Revues faites : `code-reviewer` (2 points corrigés), `security-auditor` (aucun bloquant ; test renforcé : vue = table pour chaque compte, anon `42501`). Vérifié dans Chrome (5177).
-- **Prochaine action** : PR 1 ouverte → `pnpm pr:merger <n>` ; au merge, `db:migrate` de `20261208180909` (4 conditions réunies ; `migration list --linked` d'abord). Puis **PR 1b** : lien « Lancer » d'une série citée (page `/automaths/serie/<id>`, Saisie, accès élève/lien public pour une série citée dans une séance publiée de la classe ; phase 0 des comportements à écrire, puis tests, `security-auditor`).
-- **En attente de David** : rien pour la PR 1. PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; `pnpm prevenir question` ne prend pas de texte.
-- **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-cahier-de-texte`, `feat/cahier-de-texte`.
+- **État** : PR 1 mergée (#3779) : liste des types après `[[`, suggestions avant frappe (chapitres, contenu des chapitres cités, cités récemment ; travaux à faire compris), `controle:`, séries au catalogue (type `series`, `serie:`). Migration `20261208180909_resources_series` **appliquée en prod** (vue = 138 séries = table, `security_invoker`, anon sans droit). Code pas encore en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : **PR 1b**, lien « Lancer » d'une série citée (décisions 14-15) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-lancer`, tests d'abord, `security-auditor` (accès nouveau : série citée dans une séance publiée de la classe, élève et lien public). Ensuite PR 2 (encadrés d'activité).
+- **En attente de David** : validation des comportements de la PR 1b (à écrire) ; PR 5 : repli pour une classe sans emploi du temps.
+- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; registre : route élève de `series` = `null` jusqu'à la PR 1b.
+- **Worktree / branche** : aucun (PR 1 mergée, worktree retiré).
 
 ## Constat (2026-12-08)
 
