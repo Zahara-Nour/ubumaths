@@ -58,6 +58,51 @@ d'élèves ; sonnet sinon).
 - **L11** (sonnet) — `systeme/calculatrice.md`, `guides-calculatrices.md`, `grapheur.md`, `blockly.md`,
   `atelier-syntaxe.md`
 
+### Vague 2 bis — deuxième passe par sections (découpée le 2026-12-08)
+
+Pour les docs corrigées sans `verifie:` (L01, L04, L06, L07) : chaque lot confronte au code,
+phrase par phrase, **seulement les sections nommées** (bornes = titres ou paragraphes en gras, pas des
+numéros de ligne). Le lot n'ajoute **pas** `verifie:` ; il signe chaque section confrontée
+« _Vérifié le AAAA-MM-JJ._ » en fin de section. La session ajoute `verifie:` quand le dernier lot
+de la doc est fait. Une phrase non confrontable → la marquer « non vérifié le … », pas de `verifie:`
+retenu pour autant si tout le reste l'est.
+
+`systeme/questions.md` (opus) :
+
+- **L22** — « À quoi ça sert », « Carte du code »
+- **L23** — cycle de vie § 1 Le modèle, § 2 Fusion, § 3 Génération
+- **L24** — § 4 Affichage et saisie
+- **L25** — § 5 Validation, du début jusqu'avant « **Arcs de cercle** »
+- **L26** — § 5, de « **Arcs de cercle** » jusqu'avant « **Rayon donné en cm** »
+- **L27** — § 5, de « **Rayon donné en cm** » jusqu'avant « 1. **Bouton « impossible »** »
+- **L28** — § 5, de « 1. **Bouton « impossible »** » à la fin du § 5
+- **L29** — § 6 Résultat attendu, § 7 Correction, § 8 Publication
+- **L30** — « Invariants pédagogiques non évidents » jusqu'à la fin
+
+`systeme/cours-et-chapitres.md` (sonnet) :
+
+- **L31** — « À quoi ça sert », « Carte du code »
+- **L32** — « Le modèle » : Chapitre, sections, contenus ; Publier une fiche ; Modèles de chapitre
+- **L33** — « Séance et travaux à faire » jusqu'à la fin
+
+`systeme/fiches-et-pdf.md` (sonnet) :
+
+- **L34** — « À quoi ça sert », « Carte du code », « Le modèle d'une fiche »
+- **L35** — « La copie d'un élève » (copies par élève comprises)
+- **L36** — « La production PDF », du début jusqu'avant « **Un document, un rendu d'exercice** »
+- **L37** — « La production PDF » depuis « **Un document, un rendu d'exercice** », puis jusqu'à la fin
+
+`systeme/base-de-donnees.md` (opus, contre les migrations) :
+
+- **L38** — § 1 Le modèle d'accès ; § 2 : Établissement et personnes, Programme et suivi par compétences
+- **L39** — § 2 : Questions et exercices, Chapitres et cahier de texte
+- **L40** — § 2 : Fiches
+- **L41** — § 2 : d'« Évaluations » à « Jeux, défis et récompenses » compris
+- **L42** — § 2 : de « Google Classroom » à la fin du § 2 ; § 3, § 4, § 5
+
+Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `systeme/serveur.md` ·
+**L45** `systeme/carte-des-fonctionnalites.md`.
+
 ### Vague 3 (grosses docs, une par lot)
 
 - **L12** (sonnet) — `systeme/atelier.md`
@@ -77,7 +122,7 @@ d'élèves ; sonnet sinon).
 
 | Lot | État                                                                                                                                                                                                                                                                       | Commit     |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| L01 | fait ; ⚠️ chemins, symboles et ~30 nombres vérifiés, mais ~2 500 lignes de comportements relues sans confrontation phrase par phrase → `verifie:` à retirer ou 2e passe découpée                                                                                           | d533692825 |
+| L01 | fait ; ⚠️ chemins, symboles et ~30 nombres vérifiés, mais ~2 500 lignes de comportements relues sans confrontation phrase par phrase → `verifie:` retiré le 2026-12-08 ; 2e passe : L22–L30                                                                                | d533692825 |
 | L02 | fait (6 docs)                                                                                                                                                                                                                                                              | 5053aa120b |
 | L03 | fait ; aucune faille ; à noter : le prof peut écrire `status` et `school_id` de tout profil sauf le sien, admin compris (policy « Teachers and admins can update user status »)                                                                                            | c803e52be5 |
 | L04 | `base-de-donnees.md` corrigée (~30 erreurs d'accès), sans `verifie:` (9 points non confrontés) ; `base-de-donnees-tables.md` générée (`pnpm db:doc`) et à jour → affichage sans date à prévoir                                                                             | 62f961cdaf |

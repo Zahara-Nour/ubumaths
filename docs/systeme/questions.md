@@ -34,14 +34,14 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
-verifie: 2026-12-08
 ---
 
 # Questions, exercices de fiche, validation des réponses
 
 > Première doc de référence du module ; le savoir était éparpillé dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).
-> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Chemins, symboles et nombres revérifiés le 2026-12-08 (lot L01) ; comportements à confronter section par
+> section (lots L22–L30 du chantier `page-documentation`), pas encore de `verifie:`. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
