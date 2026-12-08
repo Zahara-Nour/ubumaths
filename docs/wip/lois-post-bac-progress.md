@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, pendant L4b (revue faite, PR pas encore ouverte)._
+_Mis à jour le 2026-12-08, L4b poussée, PR ouverte (n° dans `gh pr list --search head:feat/lois-post-bac-l4b`)._
 
-- **État** : lots 1 à 3 complets ; L4a mergée (#3787). **L4b** (Fisher, gamma, bêta dans l'Atelier et le bloc) codée, testée, vue à l'écran, doc et journal commités sur la branche, **non poussée**. Hypergéométrique sortie de L4b → PR **L4b-H** avant L4c (voir § PR L4b).
-- **Prochaine action** : corriger les 2 findings de la revue opus (faite, verdict « à corriger ») : (1) Fisher d₁ petit : cadre coupé à 20 × médiane presque vide (F(0,1 ; 20) dessiné sur [0 ; 0,00023]) alors que `checkTwoParameter` garde sur le quantile 99,9 % → garder sur la même borne que le cadre (refus si 20 × médiane < 0,5) ou ne pas couper sous la médiane ; (2) `chooseNormal` (`statistics/approximation.ts` ~l. 152) dit « V(F) n’existe pas pour ν ⩽ 2 » pour Fisher → « pour d₂ ⩽ 4 ». Tests rouges d'abord, puis push, PR, `pnpm pr:merger <n>`. Puis L4b-H, L4c, clôture.
+- **État** : lots 1 à 3 complets ; L4a mergée (#3787). **L4b** (Fisher, gamma, bêta) : revue opus faite, ses 2 findings corrigés (tests rouges d'abord), PR ouverte, `pnpm pr:merger` lancé.
+- **Prochaine action** : si la PR L4b n'est pas `MERGED`, la suivre jusqu'au merge ; puis **L4b-H** (hypergéométrique : registre, bloc, `X ~ H(…)`, tableau et bâtons, approximation de H par B), puis L4c, puis clôture.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b`, `feat/lois-post-bac-l4b` ; serveur de dev sur 5177 arrêté avant /clear.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b`, `feat/lois-post-bac-l4b` (retiré par `pr:merger` au merge ; L4b-H dans un worktree neuf depuis `origin/main`).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -603,7 +603,8 @@ Worktree `ubumaths-wt-lois-post-bac-l4b`, branche `feat/lois-post-bac-l4b` (phas
 - `statistics/two-parameter-densities.ts` : une seule porte (densité, queues, quantile, support, moments exacts, `twoParameterAlias`, `twoParameterInfiniteEdges`, `hasTwoParameters`). Bloc : `density.law = { family: 'fisher' | 'gamma' | 'beta', first, second }` ; parseur `TWO_PARAMETER_REGEXES` + `checkTwoParameter` ; scène `buildTwoParameterScene`, cadre `twoParameterFrame`, 240 points de courbe (60 dessinaient un angle au pic de F(3 ; 20), vu à l'écran). Coupure au haut du cadre généralisée (`topCrossing`) : gauche, droite (Bêta, b < 1) ou les deux (Bêta en U).
 - Titre « Γ(1 ; 3), c’est-à-dire E(3) » (aussi χ²(ν), et loi uniforme sur [0 ; 1] pour Bêta(1 ; 1)) : la phrase de l'Atelier le reprend (« G suit Γ(1 ; 3), c’est-à-dire E(3) »).
 - Atelier : `.fisher`, `.gamma`, `.bêta` (`.beta`), `twoParametersCommand` ; déclaration `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)`, `\Gamma` du clavier mathématique, `Y ~ Bêta(2 ; 5)` ; tirages refusés (refus générique de `law-draw.ts`), somme refusée avec E et V ; `.approcher G par N` marche.
-- Vérifié : tests `ubumark/__tests__/stat-chart/lois-lot4.test.ts` (26), `atelier/__tests__/lois-lot4.test.ts` (+ `loi-declaree`), suites atelier / stat-chart / statistics / calculator / conduite / mathAST cli ; à l'écran `e2e/verifs/lois-lot4.spec.ts` (ordi-chrome) : F(3 ; 20), Γ(0,5 ; 1) coupée, Bêta(0,5 ; 0,5) en U, Bêta(2 ; 5) avec Répartition, poignées de Γ, curseur de k — images regardées.
+- Revue opus (« à corriger », 2 findings, corrigés) : (1) F(0,1 ; 20) passait la garde « collée à 0 » (quantile 99,9 % > 0,5) mais son cadre, coupé à 20 × médiane, faisait [0 ; 0,0002] → une seule borne, `twoParameterFrameHigh`, lue par le cadre et par la garde ; (2) `chooseNormal` disait « ν ⩽ 2 » pour Fisher → « d₂ ⩽ 4 ».
+- Vérifié : tests `ubumark/__tests__/stat-chart/lois-lot4.test.ts` (28), `atelier/__tests__/lois-lot4.test.ts` (+ `loi-declaree`), suites atelier / stat-chart / statistics / calculator / conduite / mathAST cli ; à l'écran `e2e/verifs/lois-lot4.spec.ts` (ordi-chrome) : F(3 ; 20), Γ(0,5 ; 1) coupée, Bêta(0,5 ; 0,5) en U, Bêta(2 ; 5) avec Répartition, poignées de Γ, curseur de k — images regardées.
 
 ## Références
 
@@ -649,3 +650,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : David choisit le lot 4 complet et court, puis la clôture ; phase 0 du lot 4 écrite, Q-L4-1 à Q-L4-4 posées.
 - 2026-12-08 : phase 0 du lot 4 validée par David (« je valide tes recos ») : `H(N ; K ; n)`, Γ(k ; λ) en intensité, approximation de H par B, tirages de F, Γ, Bêta refusés.
 - 2026-12-08 : L4a mergée (#3787) : calcul de F, Γ, Bêta, H ; quantile hors des flottants du bon côté (revue opus).
+- 2026-12-08 : L4b : revue opus, 2 findings corrigés (garde de Fisher sur le bord du cadre, message V(F) pour d₂ ⩽ 4) ; PR ouverte.
