@@ -2246,8 +2246,8 @@ autocomplétion), prérempli par `depart:`, librement modifiable ; « Python se 
 Pyodide n'est pas prêt. Hors question (`PythonAEcrire.svelte`) : le départ en bloc de code, ou
 « Écris en Python la fonction `f`. ». Juge et valeur de la case : [questions.md](questions.md)
 § Natures de réponse (programme Python). Corrigé (`PythonCorrige.svelte`, `BuildAnswer` kind
-`python`) : le programme de l'élève (cadre vert ou rouge, message du verdict), puis la solution de
-l'auteur. PDF (`python-a-ecrire-typst.ts`) : le départ en bloc de code (`python`), jamais la
+`python`) : le programme de l'élève (cadre vert ou rouge, message du verdict s'il est faux), puis la
+solution de l'auteur, seulement si le programme est faux ou absent. PDF (`python-a-ecrire-typst.ts`) : le départ en bloc de code (`python`), jamais la
 solution ; sans départ, « Écris en Python la fonction … » ; en erreur : « Programme Python
 indisponible ». Éditeur riche : bloc de code `python-a-ecrire` (retraits gardés). Fiche du
 catalogue : `block-catalog/python-a-ecrire.ts`.
@@ -2276,7 +2276,8 @@ soit la parité ; repère de A tourné vers B, des autres vers leur voisine de g
 (`gearsReturn`) : plus petit multiple commun des dents ; tours de chaque roue = ce nombre / dents.
 
 Écran (`Engrenages.svelte`) : figure à l'arrêt dans l'énoncé. **Dans une correction** (contexte
-`correction-context.ts`, posé par `CorrectionView`) : bouton « Voir tourner » ; les roues tournent
+`correction-context.ts`, posé par `CorrectionView`, et par `InCorrection.svelte` dans l'aperçu de
+l'éditeur de modèle et la « Solution » d'un exercice) : bouton « Voir tourner » ; les roues tournent
 jusqu'au premier retour de tous les repères (1,6 s par tour de la plus grande roue, de 2 à 20 s),
 avec le compteur de tours ; à la fin, « Les repères sont revenus ensemble à leur place après 36
 dents : A a fait 3 tours, B a fait 2 tours. » (`aria-live`). Mouvement réduit demandé : la phrase
@@ -2329,17 +2330,16 @@ vide à colorier au crayon ; `generatePartageTypst(node, { solved: true })` dess
 corrigé imprimé ne l'appelle encore : les séries d'automatismes ne gèrent pas les blocs à placer).
 
 _Plusieurs figures_ (`unites: N`, de 1 à 5 ; absent = 1) : N figures identiques côte à côte, pour une fraction
-
-> 1 (`colorier: 7/4` sur `unites: 2` de bandes de 4 ; `gris: 7`). `spec.units` ; parts **numérotées à la
-> suite** (figure 2 de N + 1 à 2N), `partageSpecTotal(spec)` ; `spec.colorier.parts` compte sur l'ensemble.
-> Plus de figures que nécessaire est permis (figures à laisser vides). Erreurs : `unites:` hors bornes, fraction
-> ou `gris:` au-delà des figures dessinées (« écris unites: 3 », le nombre qu'il faut ; au-delà de 5 : le
-> plafond). Scènes : `buildPartageScenes(spec)`, une par figure ; écran : un SVG par figure, `flex-wrap` (à la
-> ligne sur téléphone), nom « Bande partagée en parts égales, figure 2 sur 3 », part « Figure 2, part 3 sur
-> 4 » ; un glissé reste dans la figure où il commence. PDF : une `box` par figure, séparées de 0,6 cm, à la ligne
-> quand la page est trop étroite. Attendue : parts / parts d'UNE figure (`'7/4'`) ; `isColoringCorrect` borne
-> les rangs à 5 figures (la réponse attendue ne dit pas combien sont dessinées). Correction : « Tu as colorié
-> 5 parts ; il fallait en colorier 7 (7/4, chaque figure a 4 parts). », figures justes unités pleines d'abord.
+supérieure à 1 (`colorier: 7/4` sur `unites: 2` de bandes de 4 ; `gris: 7`). `spec.units` ; parts **numérotées à la
+suite** (figure 2 de p + 1 à 2p, p parts par figure), `partageSpecTotal(spec)` ; `spec.colorier.parts` compte sur l'ensemble.
+Plus de figures que nécessaire est permis (figures à laisser vides). Erreurs : `unites:` hors bornes, fraction
+ou `gris:` au-delà des figures dessinées (« écris unites: 3 », le nombre qu'il faut ; au-delà de 5 : le
+plafond). Scènes : `buildPartageScenes(spec)`, une par figure ; écran : un SVG par figure, `flex-wrap` (à la
+ligne sur téléphone), nom « Bande partagée en parts égales, figure 2 sur 3 », part « Figure 2, part 3 sur
+4 » ; un glissé reste dans la figure où il commence. PDF : une `box` par figure, séparées de 0,6 cm, à la ligne
+quand la page est trop étroite. Attendue : parts / parts d'UNE figure (`'7/4'`) ; `isColoringCorrect` borne
+les rangs à 5 figures (la réponse attendue ne dit pas combien sont dessinées). Correction : « Tu as colorié
+5 parts ; il fallait en colorier 7 (7/4, chaque figure a 4 parts). », figures justes unités pleines d'abord.
 
 **Schéma en barres** (chantier [schema-barres](../archive/wip/schema-barres-progress.md) ; nombres à écrire par l'élève :
 outil n° 32, chantier `outil-schema-barres`) — `src/lib/ubumark/__tests__/schema-barres/` :
@@ -2383,7 +2383,8 @@ en erreur : messages pour le prof, cadre « Schéma en barres indisponible » po
 suivi d'une espace) reste l'inconnue, écrite « ? » ; ce qui suit le nombre (`?9 €`) reste écrit à droite de la case ;
 `??` = valeur cachée masquée (énoncé d'évaluation, sans réponse). `SchemaBarresCase` { `rank`, `value` tel qu'écrit,
 `after` } sur le segment (`case`), la barre (`braceCase`) ou le schéma (`totalCase`) ; le texte rempli (`label`,
-`brace`, `total`) reste `value + after` ; `spec.cases` = les valeurs, rang par rang, dans l'ordre de lecture : barres
+`brace`, `total`) est la valeur écrite à la française (`schemaBarresNumberText`, `?2.5` → `2,5` ; « ? » pour `??`)
+suivie de `after` ; `spec.cases` = les valeurs, rang par rang, dans l'ordre de lecture : barres
 de haut en bas, parts de gauche à droite, accolade de la barre, puis total. Clés `case: N` (posée par le générateur,
 `caseIndex`) et `solution: oui | non` (`solution`). Erreurs : `?` suivi d'autre chose qu'un nombre, plus de 8 valeurs
 cachées (`SCHEMA_BARRES_CASES`), `case:` sans valeur cachée, `case:` non entière, `solution:` ni oui ni non. Repérage
@@ -2396,6 +2397,8 @@ nombres avec `solution: oui`. Écran (`SchemaBarres.svelte`) : cadres vides seul
 ou rouges) ; snippet `cell(rang)` : la case de saisie posée par-dessus le dessin, en % de la scène, au moins 2,75 rem
 de large, MathLive sans menu ni bouton clavier. Côté question : voir [questions.md](questions.md) (genre `schema-barres`
 des blocs à construire).
+
+_Vérifié le 2026-12-08._
 
 **Assemblage de cubes** (chantier [solides](../archive/wip/solides-progress.md), lot 1 : affichage ; lot 2 : gestes ;
 [ADR 0034](../adr/0034-solides-trois-blocs-un-noeud-une-scene-cavaliere.md)) — `src/lib/ubumark/__tests__/espace/` :
