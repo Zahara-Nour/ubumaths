@@ -1023,18 +1023,234 @@ export function majorBumps(
 	return bumps;
 }
 
-/** Ce que les planchers ont changé, une ligne par clé (`tar : >=7.5.21 → >=8.0.2`). */
+/** Ce que les planchers ont changé, une ligne par clé (`tar : >=7.5.21 → >=8.0.2`), retraits compris. */
 export function overrideChanges(
 	before: Record<string, string>,
 	after: Record<string, string>
 ): string[] {
-	return Object.entries(after)
+	const changed = Object.entries(after)
 		.filter(([key, value]) => before[key] !== value)
 		.map(([key, value]) => `${key} : ${before[key] ?? '(aucun)'} → ${value}`);
+	const removed = Object.entries(before)
+		.filter(([key]) => after[key] === undefined)
+		.map(([key, value]) => `${key} : ${value} → (retiré)`);
+	return [...changed, ...removed];
+}
+
+// ----------------------------------------------------------------------------
+// Planchers fusionnés : `pnpm audit --fix` en écrit un par avis (7 pour tar le
+// 2026-12-07). Un plancher est retiré quand un autre du même paquet couvre les
+// versions qu'il relève et mène au moins aussi haut. La nuit vérifie ensuite que
+// pnpm-lock.yaml résout les mêmes versions (index.ts), sinon elle garde tout.
+// ----------------------------------------------------------------------------
+
+type Version = [number, number, number];
+
+/** Un intervalle de versions ; borne `null` : pas de borne. */
+interface Interval {
+	lo: Version | null;
+	loIncl: boolean;
+	hi: Version | null;
+	hiIncl: boolean;
+}
+
+const ALL_VERSIONS: Interval = { lo: null, loIncl: true, hi: null, hiIncl: true };
+
+function parseVersion(text: string): Version | null {
+	const found = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(text);
+	return found === null ? null : [Number(found[1]), Number(found[2]), Number(found[3])];
+}
+
+function compareVersions(a: Version, b: Version): number {
+	return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+}
+
+/** Intersection de deux intervalles (vide possible : voir `isEmpty`). */
+function intersect(a: Interval, b: Interval): Interval {
+	const result = { ...a };
+	if (b.lo !== null) {
+		const c = result.lo === null ? -1 : compareVersions(result.lo, b.lo);
+		if (c < 0 || (c === 0 && !b.loIncl)) Object.assign(result, { lo: b.lo, loIncl: b.loIncl });
+	}
+	if (b.hi !== null) {
+		const c = result.hi === null ? 1 : compareVersions(result.hi, b.hi);
+		if (c > 0 || (c === 0 && !b.hiIncl)) Object.assign(result, { hi: b.hi, hiIncl: b.hiIncl });
+	}
+	return result;
+}
+
+function isEmpty(r: Interval): boolean {
+	if (r.lo === null || r.hi === null) return false;
+	const c = compareVersions(r.lo, r.hi);
+	return c > 0 || (c === 0 && !(r.loIncl && r.hiIncl));
+}
+
+/** `a` ⊆ `b`. */
+function isSubset(a: Interval, b: Interval): boolean {
+	if (isEmpty(a)) return true;
+	if (b.lo !== null) {
+		if (a.lo === null) return false;
+		const c = compareVersions(a.lo, b.lo);
+		if (c < 0 || (c === 0 && a.loIncl && !b.loIncl)) return false;
+	}
+	if (b.hi !== null) {
+		if (a.hi === null) return false;
+		const c = compareVersions(a.hi, b.hi);
+		if (c > 0 || (c === 0 && a.hiIncl && !b.hiIncl)) return false;
+	}
+	return true;
+}
+
+/**
+ * Le sélecteur d'une clé (`tar` : toutes ; `glob@13` : 13.x ; `tar@>=7.0.0 <8.0.0`) ;
+ * `null` s'il n'est pas lisible ici (`||`, `1.2`, `x`…) : la clé n'est alors jamais touchée.
+ */
+function selectorOf(key: string): Interval | null {
+	const spec = key.slice(overridePackage(key).length);
+	if (spec === '') return ALL_VERSIONS;
+	const range = spec.slice(1).trim();
+	if (/^\d+$/.test(range)) {
+		const major = Number(range);
+		return { lo: [major, 0, 0], loIncl: true, hi: [major + 1, 0, 0], hiIncl: false };
+	}
+	let result = ALL_VERSIONS;
+	for (const token of range.split(/\s+/)) {
+		const found = /^(<=|>=|<|>|=)?(.+)$/.exec(token);
+		const version = found === null ? null : parseVersion(found[2]);
+		if (found === null || version === null) return null;
+		const op = found[1] ?? '=';
+		const bound: Interval =
+			op === '<' || op === '<='
+				? { lo: null, loIncl: true, hi: version, hiIncl: op === '<=' }
+				: op === '>' || op === '>='
+					? { lo: version, loIncl: op === '>=', hi: null, hiIncl: true }
+					: { lo: version, loIncl: true, hi: version, hiIncl: true };
+		result = intersect(result, bound);
+	}
+	return result;
+}
+
+/** Le plancher d'une valeur `^x.y.z` ou `>=x.y.z` ; `null` pour une version figée ou autre. */
+function floorOf(value: string): Version | null {
+	const found = /^(\^|>=)\s*(\S+)$/.exec(value.trim());
+	return found === null ? null : parseVersion(found[2]);
+}
+
+/**
+ * Les planchers devenus inutiles après `audit --fix`, parmi les paquets qu'il a touchés (anciens
+ * planchers compris, décision du 2026-12-08) : A est retiré quand un autre plancher B gardé du
+ * même paquet mène au moins aussi haut et que les versions qu'A relève (son sélecteur, sous son
+ * plancher) sont toutes dans le sélecteur de B. Approximation : pnpm compare un sélecteur à
+ * l'intervalle DEMANDÉ par le dépendant (`^7.0.0`), pas à une version ; c'est la garde du
+ * lockfile (`lockRegressions`, index.ts) qui décide si la fusion est gardée.
+ */
+export function coveredOverrides(
+	before: Record<string, string>,
+	after: Record<string, string>
+): string[] {
+	const touched = new Set(
+		Object.entries(after)
+			.filter(([key, value]) => before[key] !== value)
+			.map(([key]) => overridePackage(key))
+	);
+	const candidates = Object.entries(after).flatMap(([key, value]) => {
+		const selector = selectorOf(key);
+		const floor = floorOf(value);
+		const name = overridePackage(key);
+		if (!touched.has(name) || selector === null || floor === null) return [];
+		const below: Interval = { lo: null, loIncl: true, hi: floor, hiIncl: false };
+		return [{ key, name, selector, floor, raised: intersect(selector, below) }];
+	});
+	const removed = new Set<string>();
+	for (const a of candidates) {
+		const covered = candidates.some(
+			(b) =>
+				b.key !== a.key &&
+				b.name === a.name &&
+				!removed.has(b.key) &&
+				compareVersions(b.floor, a.floor) >= 0 &&
+				isSubset(a.raised, b.selector)
+		);
+		if (covered) removed.add(a.key);
+	}
+	return [...removed];
+}
+
+/**
+ * pnpm-workspace.yaml sans les planchers `keys`, ni le commentaire juste au-dessus de chacun,
+ * sauf si la ligne qui suit est un plancher gardé (le commentaire est alors aussi le sien).
+ */
+export function removeOverrides(yaml: string, keys: string[]): string {
+	const lines = yaml.split('\n');
+	const keyOf = (line: string): string | null =>
+		/^\s+(['"]?)([^'":\s#][^'":]*?)\1:/.exec(line)?.[2] ?? null;
+	const drop = new Set<number>();
+	let inside = false;
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (/^overrides:\s*$/.test(line)) {
+			inside = true;
+			continue;
+		}
+		if (!inside) continue;
+		if (/^\S/.test(line) && !line.startsWith('#')) break;
+		const key = keyOf(line);
+		if (key === null || !keys.includes(key)) continue;
+		drop.add(i);
+		const next = keyOf(lines[i + 1] ?? '');
+		if (next !== null && !keys.includes(next)) continue;
+		for (let j = i - 1; j >= 0 && /^\s+#/.test(lines[j]); j--) drop.add(j);
+	}
+	return lines.filter((_, i) => !drop.has(i)).join('\n');
+}
+
+/**
+ * Ce qui interdit la fusion des planchers, d'après les versions résolues avec la liste complète
+ * (`full`) et avec la liste fusionnée (`compact`) : une version que la liste complète n'avait pas,
+ * ou une version disparue sans version plus haute du même paquet. Vide : fusion gardée.
+ * (2026-12-08 : la liste fusionnée retirait minimatch 11.0.5, touché, gardé par l'ancien plancher.)
+ */
+export function lockRegressions(full: string[], compact: string[]): string[] {
+	const split = (v: string): [string, Version | null] => {
+		const at = v.lastIndexOf('@');
+		return [v.slice(0, at), parseVersion(v.slice(at + 1))];
+	};
+	const added = compact.filter((v) => !full.includes(v)).map((v) => `${v} apparue`);
+	const lost = full
+		.filter((v) => !compact.includes(v))
+		.filter((v) => {
+			const [name, version] = split(v);
+			return !compact.some((w) => {
+				const [other, kept] = split(w);
+				return (
+					other === name && version !== null && kept !== null && compareVersions(kept, version) > 0
+				);
+			});
+		})
+		.map((v) => `${v} disparue sans version plus haute`);
+	return [...added, ...lost];
+}
+
+/** Les versions résolues de pnpm-lock.yaml (`nom@version`, section `packages:`), triées. */
+export function lockVersions(lock: string): string[] {
+	const found = new Set<string>();
+	let inside = false;
+	for (const line of lock.split('\n')) {
+		if (/^\S/.test(line)) inside = line === 'packages:';
+		if (!inside) continue;
+		const key = /^ {2}'?(@?[^@'\s]+)@([^'(:\s]+)/.exec(line);
+		if (key !== null) found.add(`${key[1]}@${key[2]}`);
+	}
+	return [...found].sort();
 }
 
 /** Le texte de la PR des failles. */
-export function faillesPrBody(fixed: Advisory[], changes: string[], review: string[]): string {
+export function faillesPrBody(
+	fixed: Advisory[],
+	changes: string[],
+	review: string[],
+	notes: string[] = []
+): string {
 	const lines = ['## Failles corrigées', ''];
 	if (fixed.length === 0) lines.push('(liste non relevée)');
 	for (const a of fixed) {
@@ -1043,6 +1259,7 @@ export function faillesPrBody(fixed: Advisory[], changes: string[], review: stri
 	}
 	lines.push('', '## Planchers posés (`overrides`, pnpm-workspace.yaml)', '');
 	for (const change of changes) lines.push(`- \`${change}\``);
+	for (const note of notes) lines.push('', note);
 	lines.push('');
 	lines.push(
 		review.length === 0

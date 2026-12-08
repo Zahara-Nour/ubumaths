@@ -2,13 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-05, après #3693 (PR 2 mergée)._
+_Mis à jour le 2026-12-08, PR 3 en cours (branche `fix/failles-planchers`)._
 
-- **État** : PR 1 mergée (#3691) et vérifiée (auto-merge activé sur #3668 et #3692, mergées seules ; alertes
-  23 → 20) ; PR 2 mergée (#3693 : étape « failles » de la tâche de nuit) · **Prochaine action** : nuit du lundi 7 décembre : lire `pnpm nuit`, relire la première PR des failles (tar 7 → 8 : sans
-  auto-merge) → versement du journal · **En attente de David** : la relecture de la PR des failles du 7 · **Pièges
-  en cours** : `audit --fix` ajoute un plancher par avis (liste qui grandit) ; la PR des failles du 7 force tar 8,
-  qui sert au build Vercel · **Worktree / branche** : aucun (retirés).
+- **État** : PR 1 (#3691) et PR 2 (#3693) mergées ; PR des failles du 7 (#3739) relue (go de David le 2026-12-08),
+  en conflit avec #3746 → à fermer, remplacée par la PR 3 (fusion des planchers + failles de la semaine) ·
+  **Prochaine action** : ouvrir la PR 3, CI, la montrer à David (tar 7 → 8), merger, fermer #3739 → versement
+  du journal · **En attente de David** : le go de merge de la PR 3 (montée majeure de tar) · **Pièges en cours** :
+  tar 8 sert au build Vercel (`@vercel/nft` → `node-pre-gyp`) : vérifier le build au prochain `deploy:prod` ·
+  **Worktree / branche** : `../ubumaths-wt-failles-auto-planchers` · `fix/failles-planchers`.
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
@@ -148,3 +149,18 @@ this PR has been removed from your configuration »).
 - Essai (`NUIT_SEULEMENT=failles NUIT_FAILLES_FORCER=1 pnpm nuit --lancer --essai`) : 20 alertes (17 graves),
   aucune PR ouverte, planchers que poserait `audit --fix` affichés, worktree de la nuit propre après.
 - Mesuré : `pnpm audit --fix` sort en 0 quand il corrige.
+
+## PR 3 : planchers fusionnés (2026-12-08)
+
+- PR des failles du 7 (#3739, ouverte par la nuit) relue : `tar` 7.5.22 → 8 (21 avis), `fast-xml-parser` 5.12.1,
+  `minimatch` 11.0.10 ; `tar` ne sert qu'à `@vercel/nft` (build Vercel), Node 22 requis = le nôtre. Go de David
+  pour merger ; **conflit** avec #3746 (cross-spawn) sur les deux fichiers.
+- **Défaut** (go de David, phase 0 du 2026-12-08 : fusionner, retirer les anciens couverts avec leur commentaire,
+  vérifier sur le lockfile) : `audit --fix` écrit un plancher par avis (11 lignes le 7, dont 7 pour `tar`).
+  `coveredOverrides` retire A si B du même paquet mène au moins aussi haut et couvre les versions qu'A relève ;
+  `removeOverrides` retire les lignes. Résultat du 7 : 11 lignes → 3, `tar: '>=7.5.21'` et `minimatch@10` retirés.
+- **Règle de vérification ajustée** (dite à David) : « mêmes versions exactement » refusait le cas réel — la liste
+  complète gardait `minimatch@11.0.5` (touché), la fusion le relève en 11.0.10. Règle : aucune version nouvelle,
+  chaque version disparue a une version plus haute du même paquet (`lockRegressions`).
+- Failles de la semaine refaites sur `origin/main` dans la même PR : `pnpm audit` → « No known vulnerabilities
+  found » ; `tar` résout 8.1.3.
