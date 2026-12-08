@@ -189,30 +189,38 @@ function condition(label: string, value: number, minimum: number): TestCondition
 	return { label, value, minimum, met: value >= minimum };
 }
 
+/** Les valeurs comptées par la p-valeur exacte : X ⩽ `below` ou X ⩾ `above` (null : côté vide) */
+export interface ExactBinomialRegion {
+	readonly below: number | null;
+	readonly above: number | null;
+}
+
 /**
- * p-valeur exacte de k réussites sur n, X ~ B(n ; p₀). Unilatérale : une queue.
- * Bilatérale : la somme des P(X = j) au plus égales à P(X = k), c'est-à-dire la
- * queue du côté de k plus la queue opposée à partir du premier j aussi peu
- * probable (P(X = j) décroît en s'éloignant du mode).
+ * Les valeurs de X ~ B(n ; p₀) que compte la p-valeur exacte (L2d-bis, pour
+ * les colorier) : X ⩽ `below` ou X ⩾ `above`, `null` pour un côté vide.
+ * Unilatérale : une queue. Bilatérale : les j avec P(X = j) au plus égale à
+ * P(X = k), c'est-à-dire la queue du côté de k plus la queue opposée à partir
+ * du premier j aussi peu probable (P(X = j) décroît en s'éloignant du mode) ;
+ * k aussi probable que le mode : toutes les valeurs (`below` = n).
  */
-export function exactBinomialPValue(
+export function exactBinomialRegion(
 	successes: number,
 	trials: number,
 	p0: number,
 	alternative: Alternative
-): number {
+): ExactBinomialRegion {
 	checkCount(successes, trials);
 	if (!(p0 > 0 && p0 < 1)) throw new RangeError(`p₀ hors de ]0 ; 1[ : ${p0}`);
-	if (alternative === 'greater') {
-		return binomialTailsFloat(trials, p0, successes - 1).upper;
-	}
-	if (alternative === 'less') return binomialTailsFloat(trials, p0, successes).lower;
+	if (alternative === 'greater') return { below: null, above: successes };
+	if (alternative === 'less') return { below: successes, above: null };
 
 	const observed = binomialMassFloat(trials, p0, successes);
 	const limit = observed * (1 + SAME_MASS);
 	const mode = Math.floor((trials + 1) * p0);
 	// k aussi probable que le mode (k au mode, ou l'autre mode quand (n + 1)p₀ est entier)
-	if (successes === mode || binomialMassFloat(trials, p0, mode) <= limit) return 1;
+	if (successes === mode || binomialMassFloat(trials, p0, mode) <= limit) {
+		return { below: trials, above: null };
+	}
 	if (successes < mode) {
 		// Plus petit j > mode avec P(X = j) ⩽ P(X = k) : dichotomie sur ]mode ; n]
 		let low = mode;
@@ -222,9 +230,7 @@ export function exactBinomialPValue(
 			if (binomialMassFloat(trials, p0, middle) <= limit) high = middle;
 			else low = middle;
 		}
-		const near = binomialTailsFloat(trials, p0, successes).lower;
-		const far = high > trials ? 0 : binomialTailsFloat(trials, p0, high - 1).upper;
-		return Math.min(1, near + far);
+		return { below: successes, above: high > trials ? null : high };
 	}
 	// k au-dessus du mode : plus grand j < mode avec P(X = j) ⩽ P(X = k)
 	let low = -1;
@@ -234,9 +240,24 @@ export function exactBinomialPValue(
 		if (binomialMassFloat(trials, p0, middle) <= limit) low = middle;
 		else high = middle;
 	}
-	const near = binomialTailsFloat(trials, p0, successes - 1).upper;
-	const far = low < 0 ? 0 : binomialTailsFloat(trials, p0, low).lower;
-	return Math.min(1, near + far);
+	return { below: low < 0 ? null : low, above: successes };
+}
+
+/**
+ * p-valeur exacte de k réussites sur n, X ~ B(n ; p₀) : la probabilité des
+ * valeurs de `exactBinomialRegion`
+ */
+export function exactBinomialPValue(
+	successes: number,
+	trials: number,
+	p0: number,
+	alternative: Alternative
+): number {
+	const { below, above } = exactBinomialRegion(successes, trials, p0, alternative);
+	if (below === trials) return 1;
+	const lower = below === null ? 0 : binomialTailsFloat(trials, p0, below).lower;
+	const upper = above === null ? 0 : binomialTailsFloat(trials, p0, above - 1).upper;
+	return Math.min(1, lower + upper);
 }
 
 /** Test d'une proportion : k réussites sur n, H₀ : p = p₀ (test z, p-valeur exacte à côté) */

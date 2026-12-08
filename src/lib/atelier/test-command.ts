@@ -32,6 +32,7 @@ import { isList, isQualitative, type ListObject } from './types';
 import { commonRows, droppedNote, noCommonRowsMessage, valuesOn } from './pairs';
 import {
 	criticalValue,
+	exactBinomialRegion,
 	MIN_TRIALS,
 	meanZTest,
 	proportionTest,
@@ -48,7 +49,7 @@ import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
 import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
-import { buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
+import { buildExactBinomialTestScene, buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
 
 // =============================================================================
 // Types
@@ -90,6 +91,12 @@ interface WrittenTest {
 	readonly extra: readonly string[];
 	/** La p-valeur exacte écrite (conditions non remplies, Q-L2-3) : elle lit et décide, seule */
 	readonly exactPValue: number | null;
+	/** Avec `exactPValue` : la loi B(n ; p₀) et les réussites observées, pour son dessin (L2d-bis) */
+	readonly exactLaw?: {
+		readonly trials: number;
+		readonly successes: number;
+		readonly p0: ReadNumber;
+	};
 }
 
 // =============================================================================
@@ -424,8 +431,21 @@ function answerOf(
 ): { readonly text: string; readonly chart?: StatChartScene } {
 	const text = answerText(test, alpha);
 	// Conditions non remplies (proportion) : la p-valeur EXACTE décide ; le dessin
-	// de z montrerait une p-valeur dite peu fiable, il n'est pas fait
-	if (test.exactPValue !== null) return { text };
+	// de z montrerait une p-valeur dite peu fiable : les bâtons de B(n ; p₀) à la
+	// place (L2d-bis, Q-L2d-1)
+	if (test.exactPValue !== null) {
+		if (test.exactLaw === undefined) return { text };
+		const { trials, successes, p0 } = test.exactLaw;
+		const chart = buildExactBinomialTestScene({
+			trials,
+			successes,
+			p0: p0.value,
+			p0Written: p0.written,
+			region: exactBinomialRegion(successes, trials, p0.value, test.result.alternative),
+			pValueText: pValueText(test.exactPValue)
+		});
+		return { text, chart };
+	}
 	const { result } = test;
 	const letter = letters(result.law);
 	const large = Math.abs(result.statistic) >= LARGE_STATISTIC;
@@ -552,6 +572,9 @@ function oneProportion(hypothesis: Hypothesis, data: readonly string[]): Written
 		statistic: 'z = (f − p₀) / erreur-type',
 		result,
 		exactPValue: exact,
+		...(exact !== null && {
+			exactLaw: { trials: count.trials, successes: count.successes, p0 }
+		}),
 		extra:
 			exact === null
 				? []

@@ -1350,7 +1350,11 @@ Danse = 7            ```                                     ```
   `rejection` (bornes, zone) et `openLine`. `StatChart` dessine l'aire de la p-valeur dans la couleur
   d'accent, la région de rejet hachurée dans la couleur du texte (motif `${uid}-rejet`), les bornes
   en pointillé, la valeur observée en trait plein, et une légende ; `CalculView` ajoute « Ouvrir la
-  loi » (`desk.write(openLine)`). Pas de curseur (Q-L2-6) —
+  loi » (`desk.write(openLine)`). Pas de curseur (Q-L2-6). Proportion aux conditions non remplies
+  (PR L2d-bis) : `buildExactBinomialTestScene` rend une scène `barres` (`probabilityBars`) avec
+  `test` (`BarTestOverlay` : `pText`, `note`, `openLine`) ; les bâtons de la p-valeur exacte
+  `highlighted`, les autres gris, `mark` sur la valeur observée ; `StatChart` ajoute la légende et
+  la mention des valeurs coupées —
   `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `e2e/verifs/lois-post-bac.spec.ts`.
 - ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
   2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :

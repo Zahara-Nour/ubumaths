@@ -7,6 +7,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	criticalValue,
 	exactBinomialPValue,
+	exactBinomialRegion,
 	goodnessOfFitTest,
 	independenceTest,
 	meanZTest,
@@ -275,5 +276,57 @@ describe('intervalles de confiance', () => {
 		const result = meanIntervalKnownSigma({ count: 25, mean: 10 }, 2, 0.95);
 		expect(result.margin).toBeCloseTo(1.959964 * 0.4, 6);
 		expect(result.df).toBeNull();
+	});
+});
+
+describe('région de la p-valeur exacte (L2d-bis)', () => {
+	/** P(X = k), X ~ B(n ; p), par la formule */
+	function mass(n: number, p: number, k: number): number {
+		let c = 1;
+		for (let i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+		return c * p ** k * (1 - p) ** (n - k);
+	}
+
+	it('unilatérale : une queue, du côté de H₁', () => {
+		expect(exactBinomialRegion(3, 20, 0.1, 'greater')).toEqual({ below: null, above: 3 });
+		expect(exactBinomialRegion(3, 20, 0.1, 'less')).toEqual({ below: 3, above: null });
+	});
+
+	it('bilatérale, deux morceaux non symétriques : X ⩽ 0 et X ⩾ 3 pour 3 sur 20, p₀ = 0,1', () => {
+		expect(exactBinomialRegion(3, 20, 0.1, 'two-sided')).toEqual({ below: 0, above: 3 });
+	});
+
+	it('bilatérale, k sous le mode ; queue opposée vide', () => {
+		expect(exactBinomialRegion(1, 30, 0.3, 'two-sided').below).toBe(1);
+		// P(X = 0) de B(5 ; 0,5) : seule X = 5 est aussi peu probable
+		expect(exactBinomialRegion(0, 5, 0.5, 'two-sided')).toEqual({ below: 0, above: 5 });
+		// 0 sur 2, p₀ = 0,6 : P(X = 2) = 0,36 > P(X = 0) = 0,16, rien de l'autre côté
+		expect(exactBinomialRegion(0, 2, 0.6, 'two-sided')).toEqual({ below: 0, above: null });
+	});
+
+	it('k aussi probable que le mode : toutes les valeurs', () => {
+		expect(exactBinomialRegion(5, 10, 0.5, 'two-sided')).toEqual({ below: 10, above: null });
+	});
+
+	it('la p-valeur exacte est la somme des P(X = j) de la région', () => {
+		const cases: [number, number, number][] = [
+			[3, 20, 0.1],
+			[7, 20, 0.1],
+			[12, 25, 0.3],
+			[1, 40, 0.08],
+			[18, 20, 0.7]
+		];
+		for (const [k, n, p] of cases) {
+			for (const side of ['two-sided', 'greater', 'less'] as const) {
+				const { below, above } = exactBinomialRegion(k, n, p, side);
+				let sum = 0;
+				for (let j = 0; j <= n; j++) {
+					if ((below !== null && j <= below) || (above !== null && j >= above)) {
+						sum += mass(n, p, j);
+					}
+				}
+				expect(exactBinomialPValue(k, n, p, side)).toBeCloseTo(Math.min(1, sum), 12);
+			}
+		}
 	});
 });
