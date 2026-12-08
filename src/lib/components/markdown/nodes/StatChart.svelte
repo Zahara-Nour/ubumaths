@@ -870,7 +870,7 @@
 							>
 						{/if}
 						{#if bar.mark}
-							<!-- Quantile (L1c) : la flèche sur le bâton de k -->
+							<!-- Quantile (L1c), valeur observée d'un test exact (L2d-bis) : la flèche sur le bâton de k -->
 							{@const mx = (sx(bar.left) + sx(bar.right)) / 2}
 							{@const tip = Math.max(sy(bar.value) - (bars.showValues ? 14 : 3), 30)}
 							<g class="stat-quantile">

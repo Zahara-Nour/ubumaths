@@ -232,9 +232,9 @@ export interface SceneBar {
 	layer?: number;
 	/** Barres empilées : bas du morceau (somme des couches du dessous) ; absente = 0 */
 	base?: number;
-	/** Loi binomiale avec `intervalle:`, ou quantile (L1c) : false hors de l'événement (gris) ; absente sinon */
+	/** Loi binomiale avec `intervalle:`, quantile (L1c), test exact (L2d-bis) : false hors de l'événement (gris) ; absente sinon */
 	highlighted?: boolean;
-	/** Quantile (L1c) : la flèche sur ce bâton, et son écriture (« k = 8 ») ; absente sinon */
+	/** Quantile (L1c), valeur observée d'un test exact (L2d-bis) : la flèche sur ce bâton, et son écriture (« k = 8 ») ; absente sinon */
 	mark?: string;
 	/**
 	 * Barre à construire par l'élève (`placer:`) : `value` est l'effectif attendu,
