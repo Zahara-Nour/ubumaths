@@ -2,21 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après L24, L32, L33, L35, L39, L44, L45._
+_Mis à jour le 2026-12-08 au soir, en pleine vague (lots par sections)._
 
-- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11, L22–L24, L31–L35, L38–L39, L43–L45 sur
-  `main` ([suivi](page-documentation-lots.md#suivi)). En cours (worktree `…-lots3`) : L12, L13, L25,
-  L36, L40.
-  · **Prochaine action** : copier chaque lot fini dans `main` (puis recopier le fichier de `main` dans
-  `…-lots3`), UN agent par fichier ; restent L26–L30, L37, L41–L42, vague 3 (L14–L17), docs sans
-  `verifie:` après L08–L11 à découper ; puis PR 2 (tri en prod). Consignes des agents :
-  `scratchpad/brief-section.txt` et `brief-doc-entiere.txt` (perdues au redémarrage → les réécrire
-  d'après « Méthode » et « Vague 2 bis »).
-  · **En attente de David** : spec complète des Palotins à garder ailleurs (L09) ? `db:neuf` (base
-  locale en retard sur `20261128135334`) ? D47 (`flag_stale_python_rechecks` absent de pg_cron en
-  prod : voulu ?). Écarts au registre : T39–T40, L153–L163, M61–M67, V252–V255, C45–C47, D47.
-  · **Pièges** : agents JAMAIS dans le dépôt principal ; `…-lots` et `…-lots2` à retirer (accord de
-  David) ; un `stash@{0}` « lint-staged automatic backup » d'un pre-commit raté (L35), sans perte.
+- **État** : PR 1 (#3770) mergée, pas en prod. Docs avec `verifie:` : voir `grep -l '^verifie:' docs/systeme -r`.
+  Faits : L01–L15, L22–L28, L31–L49, L57–L60, L67–L68 ([suivi](page-documentation-lots.md#suivi)).
+  En cours (worktree `…-lots4`) : L16, L29, L50, L61, L69, L70, L74.
+  · **Prochaine action** : à chaque lot fini, `git pull`, copier par fusion à trois (base = commit de la
+  dernière synchro du fichier, jamais une copie aveugle : un `cp` a déjà effacé une ligne d'une autre
+  session et le travail d'un agent), commit, recopier le fichier de `main` dans `…-lots4`. Restent :
+  L30, L51–L56, L62–L66, L71 (`mathast/README`), L75–L79, docs sans `verifie:` de L08–L11 à découper ;
+  puis PR 2 (tri en prod).
+  · **En attente de David** : spec des Palotins à garder ailleurs (L09) ? `db:neuf` (base locale en
+  retard sur `20261128135334`) ? D47 (`flag_stale_python_rechecks` absent de pg_cron en prod) ?
+  Écarts relevés : T39–T40, L153–L166, M61–M70, V252–V260, C45–C53, D47.
+  · **Pièges** : agents JAMAIS dans le dépôt principal ; UN agent par fichier ; `…-lots`, `…-lots2`,
+  `…-lots3` à retirer (accord de David), tout leur travail est sur `main`.
 
 ## Demande de David (2026-12-08)
 
