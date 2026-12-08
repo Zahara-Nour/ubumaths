@@ -45,8 +45,8 @@ L'atelier est l'**entrée unique** : la barre latérale (`src/lib/components/Sid
 plus d'entrée « Grapheur », `/grapheur` survit pour les favoris et les liens de projection
 (décisions G1/G2 de [atelier-grapheur-phase0.md](../archive/wip/atelier-grapheur-phase0.md)).
 
-**Vocabulaire.** [CONTEXT.md](../../CONTEXT.md) ne définit pas encore les termes de l'atelier.
-Ceux du code et de l'interface :
+**Vocabulaire.** [CONTEXT.md](../../CONTEXT.md) ne définit que **Atelier** et **Carte d'objet**.
+Les termes du code et de l'interface :
 
 - **objet** : un nom + une définition, de quatre types (valeur, fonction, suite, liste) ;
 - **carte** : la présentation d'un objet dans « Mes objets » (`ObjectCard.svelte`). ⚠️ Rien à
@@ -62,11 +62,13 @@ Ceux du code et de l'interface :
   `/cas` (ancien REPL web) est **retirée** depuis le 2026-10-13 : l'adresse mène à `/atelier` en
   308 (`redirectHandle`, `src/lib/server/redirectHandle.ts`).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Carte du code
 
-### Modèle — `src/lib/atelier/` (65 fichiers hors tests)
+### Modèle — `src/lib/atelier/` (114 fichiers hors tests)
 
 | Fichier                                     | Rôle                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +153,7 @@ Ceux du code et de l'interface :
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/atelier/simulate.ts`              | `.simuler`, `.fréquence`, `.échantillons` ; `lawFractions` (loi à partir de deux listes)                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `src/lib/atelier/cross.ts`                 | `.croiser` (tableau croisé de deux listes qualitatives, `crossCounts`) ; dans l'Atelier, le bouton « Tester l'indépendance » (`independenceLine`, L2e) et le bouton « Mosaïque » (`mosaic`, L2f, `components/atelier/MosaicChart.svelte`)                                                                                                                                                                                                                                                                             |
-| `src/lib/atelier/confidence-command.ts`    | `.confiance` (lois post-bac, L2g) : intervalle de confiance d'une proportion (f ± z √(f(1 − f)/n)) ou d'une moyenne (Student, ou σ connu), niveau facultatif (95 %), bornes arrondies vers l'extérieur ; texte seul, même réponse dans `pnpm math`. Cent intervalles (L2h) : `p = 0,3 ; n 50 ; 100 fois` ou `X ; n 50` (loi retenue tirée par `law-draw.ts`), à graine, dessinés sous la ligne (`components/atelier/ConfidenceIntervalsChart.svelte`) avec le bouton « Retirer » (`desk.write`, autre graine)         |
+| `src/lib/atelier/confidence-command.ts`    | `.confiance` (lois post-bac, L2g) : intervalle de confiance d'une proportion (f ± z √(f(1 − f)/n)) ou d'une moyenne (Student, ou σ connu), niveau facultatif (95 %), bornes arrondies vers l'extérieur ; texte seul, même réponse dans `pnpm math`                                                                                                                                                                                                                                                                    |
 | `src/lib/atelier/chi-squared-test.ts`      | `.test adéquation`, `.test indépendance` (lois post-bac, L2e) : lit les données (loi retenue, probabilités, deux listes de mots), écrit les lignes propres au khi-deux et le tableau observé / attendu / contributions (`components/atelier/ChiSquaredTable.svelte`)                                                                                                                                                                                                                                                  |
 | `src/lib/atelier/filter.ts`                | `.filtrer` (critère `=`, `≠`, `<`… avec `et`, `ou`, `non`)                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `src/lib/atelier/compare.ts`               | `.comparer` (indicateurs de deux séries, sans phrase de conclusion)                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -268,7 +270,7 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   le mode exact / décimal (`calcMode`, `setCalcMode`, rangé comme l'unité d'angle ; PR C9a de
   `registre-reference`), la dernière réponse de la console (`lastAnswer`, `setLastAnswer` : ce que
   reprennent `.arbre` seul et `.convertir` ; ni rangée, ni enregistrée, ni annulée — seule une
-  ligne de la console la change : la session d'une carte ou d'un essai est `quiet`, `calcul.ts`),
+  ligne de la console la change : la session d'une carte ou d'un essai est `quiet`, `conduite/line.ts`),
   `reciprocalOutcome`, `setReciprocalOn` (l'intervalle tapé de la carte `f⁻¹`) et `sweep`
   (`.relever`). Tests : `__tests__/sans-atelier.test.ts` (une mémoire seule juge des objets qui se
   citent, une réciproque, une mesure d'angle).
@@ -285,11 +287,11 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
   créerait), `storeCurve` (`d : y = …`), `storePoint` (`A = (1 ; 2)`), `figureAnswer` (`A`, `d`
   tapés seuls ; le refus d'un point ou d'une courbe cités dans un calcul), `pointNotationRefusal`
   (`A(1 ; 2)`), `measuredLine` et `measuredArgument` (une mesure remplacée par sa valeur). Il rend
-  une réponse sans carte (`FigureAnswer`) ; `calcul.ts` garde l'ordre des contrôles d'une ligne et
+  une réponse sans carte (`FigureAnswer`) ; `conduite/line.ts` garde l'ordre des contrôles d'une ligne et
   l'habillage (`figureDeskOf`, `figureResult`, « ≈ », « Garder », étapes retirées). Comportement
   identique à celui d'avant C7b : `atelier/__tests__/figure-dans-une-ligne.test.ts` (98 lignes
   relevées sur le code d'avant ; le module seul, sur une mémoire sans `Atelier` ; garde : plus
-  aucune de ces fonctions dans `calcul.ts`). `pnpm math` passe par là depuis l'étape D (PR D1) : il
+  aucune de ces fonctions dans `conduite/line.ts`). `pnpm math` passe par là depuis l'étape D (PR D1) : il
   appelle `runInput` lui-même (ci-dessous).
 - **Restent dans `atelier.svelte.ts`** : les étapes et l'annulation, la dérivée et la réciproque
   créées d'un geste, curseurs et points glissés, la mise en forme et les diagrammes, la photo
@@ -302,6 +304,7 @@ previous, cause)`, la pochette de l'objet qu'elle s'apprête à ranger — elle 
 | `AtelierContainer.svelte`    | Le conteneur : barre d'icônes, panneau + vues (le **graphe agrandi**, bouton de la barre du graphe : `position: fixed` sur toute la fenêtre, en-tête et menu du site recouverts, panneau, barre et onglets masqués, Échap le réduit sans recadrer le graphe), console déroulante, session, `CalcDesk`, `GrapheurStore` propre |
 | `AtelierSilhouette.svelte`   | La forme de l'atelier rendue par le serveur tant que son JS charge (« Mes objets », barre, onglets, « Chargement de l'atelier… ») ; aucun contrôle, parties visibles `inert`                                                                                                                                                  |
 | `roving-toolbar.ts`          | Motif ARIA « barre d'outils » de la barre d'icônes : un arrêt de tabulation, flèches, Début / Fin                                                                                                                                                                                                                             |
+| `roving-radio-group.ts`      | Motif ARIA « groupe de boutons radio » des réglages de style (`rovingRadioGroup`, `CurveStyleSettings`, `FigureStyleSettings`)                                                                                                                                                                                                |
 | `ToolButton.svelte`          | Un bouton de la barre : icône seule, nom en `aria-label` et en infobulle, indisponible mais focalisable ; compteur (A3)                                                                                                                                                                                                       |
 | `ObjectPanel.svelte`         | « Mes objets » : création, liste des cartes ; replié par défaut sur téléphone                                                                                                                                                                                                                                                 |
 | `ObjectCard.svelte`          | L'aiguillage : confie chaque objet à la carte de son type ; déplie son panneau « Propriétés » (état dans `ObjectPanel`)                                                                                                                                                                                                       |
@@ -368,7 +371,7 @@ le décimal 1,2 de #983) ; `parsePoint` lit chaque coordonnée comme une valeur 
 fractions, P3), sans unité (P8), sans x ni y. `A(1 ; 2)` répond « Pour définir un point, écris
 A = (1 ; 2). » (P5), tapé aussi dans le champ de maths (`A\left(1;2\right)`, V183) ; `C(10 ; 3)`
 ajoute « pour une combinaison, écris 3 parmi 10 » (V185). `3 parmi 10` se lit `binom(10 ; 3)`
-(`withChooseWritten`, `calcul.ts`, V185, David, 2026-12-04). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
+(`withChooseWritten`, `conduite/line.ts`, V185, David, 2026-12-04). Taper `A` répond `A(1 ; 2)`, chaque coordonnée calculée comme une ligne de
 Calcul (`figureAnswer`, `object-memory/figure-line.ts`) ; taper `d` répond son équation. Un point ou une courbe cité dans un calcul
 (`A + 1`, `2A`) ou une définition (`a = A + 1`) est refusé (« On ne calcule pas encore avec des
 points. », `figureCitedMessage`, P9), y compris en argument d'une commande de calcul (`.dériver A` répondait `d/dA(A) = 1` ; lu dans le texte par `citesName`, les commandes de données lisant des modalités ne sont pas touchées). `(1 ; 2)` tapé seul répond « Pour définir un point, nomme-le : A = (1 ; 2). » (nom libre) ; un triplet ou un couple dans un calcul (`(1;2)+(3;4)`) garde le refus des couples, et la carte d'une valeur aussi. Ils citent des valeurs et des fonctions comme tout objet :
@@ -477,7 +480,7 @@ une grandeur, D4 ; critère de la carte) ; `#measures` (fin de `recomputeAll`) r
 `steerable`, et l'`Atelier` le curseur (`#pouchAfter`, cause `recomputed`), quand une valeur devient ou cesse d'être une
 mesure (`S = AM` tapé avant A et M), et met en erreur ce qui ne se calcule pas (polygone croisé,
 sommet d'un angle confondu avec un de ses points). Elle cite ses points (D9, cascade) ; un point cité HORS d'une mesure reste
-refusé (P9). La carte de valeur en montre la valeur (`ValueCard`, ligne `.mesure`, `measureSummaryOf`).
+refusé (P9). La carte de valeur en montre la valeur (`ValueCard`, ligne `.mesure`, ce que répond `valueAnswerOf`).
 Décisions de David (2026-10-18) : **un angle est une grandeur** (`(60[°])`, `((\pi/3)[rad])`
 dans le texte lu par le moteur) — `cos(angle(…))` se calcule, `angle(…) + 1` est refusé par la
 règle des grandeurs, une fonction ou une suite qui cite une mesure d'angle est en erreur (choix
@@ -526,7 +529,7 @@ typographique des angles), et `60{}^{\circ}` en LaTeX (`degreeSignWritten`, appl
 en degrés pris par un sin, cos, tan devient un nombre de radians exact dans l'arbre substitué
 (`h(x) = cos(90°)·x` → `h(1) = 0`, `.variations h` constante, `f(x) = sin(30°) + x` → `f(0) = 1/2`)
 et dans l'argument d'une commande (`radiansInText` : `.évaluer cos(60°)*x en x=2` → 1). Sauf pour `.simplifier`, `.développer`, `.résoudre`, et depuis la PR `.intégrer` de registre-reference (2026-11-29) `.intégrer`, `.dériver`, `.taylor` (`DEGREES_READ`,
-`calcul.ts`, chantier valeurs-remarquables, 2026-10-27) : leurs étapes lisent les degrés et disent
+`conduite/line.ts`, chantier valeurs-remarquables, 2026-10-27) : leurs étapes lisent les degrés et disent
 la valeur remarquable (« On utilise une valeur remarquable : cos(60°) = 1/2 ») ; un angle hors
 table reste en degrés (`.simplifier cos(20°)x`, `.développer x(cos(20°)+1)`, et `.résoudre
 cos(20°)x=1` → `S = {1/cos(20°)}` depuis la PR 2c de registre-reference, 2026-11-09 : ses étapes
@@ -541,7 +544,7 @@ variable en degrés est calculée en radians
 (`.intégrer cos(x°)` → 180 sin(πx/180)/π + C, `.dériver sin(x°)` → π cos(πx/180)/180, sans
 réécriture en degrés : `anglesAsTyped(typed, variable)`), `.taylor cos(20°)*e^x 2` → 0,9397 + …
 (le registre calculait cos(20) en radians). Les étapes de `.intégrer` et `.dériver` calculent
-en radians (`stepsInRadians`, `calcul.ts`), puis écrivent l'angle tapé dans chaque arbre avant
+en radians (`stepsInRadians`, `conduite/line.ts`), puis écrivent l'angle tapé dans chaque arbre avant
 le rendu (`typedAngleWriting`, `stepWithTrees`, `atelier/steps-angles.ts`) : `cos(20°)` de la
 première étape à la dernière, comme la réponse.
 **Une famille périodique s'écrit en degrés** quand la ligne tapée mesure un angle en degrés dans
@@ -589,7 +592,7 @@ ligne, comme pour une mesure (`(60°)^2`, `60°^2`) ; la grille écrit `60°` (`
 `.variations cos(x°)` annonçait « croissante sur ]-∞ ; 0[ » (déjà faux sur main pour
 `cos(πx/180)`) : les zéros périodiques d'un domaine non borné ne sont que ceux d'une période, et
 l'échantillonnage ([-100 ; 100]) ne voyait pas ±180 ; il est coupé sur un intervalle non borné
-dans ce cas (`periodicUnbounded`, `mathAST/sign/helpers/zeros.ts`, `analyze.ts`) — « sens
+dans ce cas (`mathAST/sign/analyze.ts` : sur un intervalle non borné à zéros périodiques, `signOverOnePeriod`, `helpers/periodic-sign.ts`) — « sens
 indéterminé », comme pour `cos(x)`, dont le tableau ne change pas. `20°C` (collé) reste lu comme
 avant (sans effet).
 
@@ -742,7 +745,7 @@ attendait « a ». Seul un indice ENTIER fait un nom : `u_n` reste la notation d
   `registre-reference` (2026-12-02), c'est le REGISTRE qui lit `u_3`, `u_{12}` comme `u(3)`,
   `u(12)`, dans l'arbre de la ligne et d'après le contexte de calcul (`indexedTermsAsCalls`,
   `mathAST/cli/core/context-calls.ts` ; pour une récurrence, `rankedTermsAsCalls` puis
-  `withRecurrenceTerms`, `session-sequences.ts`) : `calcul.ts` ne récrit plus le texte. Un refus
+  `withRecurrenceTerms`, `session-sequences.ts`) : `conduite/line.ts` ne récrit plus le texte. Un refus
   (`v_0 n'existe pas…`) cite ce qui a été tapé, jamais `u(3)` (`withTypedTerms`). Pas devant une
   parenthèse (`u_3(2)` appelle la fonction `u_3`) ni quand un objet `u_3` existe. Les commandes
   de CALCUL aussi (`withContextArgument`) : `.dériver u_3 x^2`, `.évaluer u_3`, `.évaluer x^2
@@ -958,7 +961,7 @@ hors de l'ensemble à sa porte (`outsideSetRefusal`, toute ligne de calcul), l'e
 (`withContextArgument` rend `study`), la garde de `.limite` (`sideWithinSet`), la phrase de
 `.domaine f` (`chosenSetAnswer`, rendue comme une réponse). `.domaine` d'une EXPRESSION qui cite f
 (`.domaine f(x+1)`, f sur [0 ; +∞[) croise son domaine avec l'ensemble choisi : `D = [-1 ; +∞[`
-(Q-C6-2, David, 2026-12-02 ; `domainLineWithin`). `calcul.ts` ne garde que l'habillage.
+(Q-C6-2, David, 2026-12-02 ; `domainLineWithin`). `conduite/line.ts` ne garde que l'habillage.
 Une ligne qui définit : la lecture commune (`readDefinitionLine`) rend l'ensemble écrit après
 « sur » ou « pour » à part (`line.set`), le rangement (`planDefinition`) refuse ce qui n'est pas une
 fonction et une image hors ensemble (`b = f(-1)`) ; `f(x) = x^2 si x > 0` est refusé d'une phrase
@@ -971,7 +974,7 @@ un accès que la mémoire sert QUAND une ligne cite `f⁻¹` (`reciprocalsOf`, `
 `reciprocalOutcome`, gardée tant que la mémoire ne change pas) : la formule en x, l'ensemble de
 départ, la ligne de `.réciproque f` et ses étapes — ou la phrase du refus. Le registre fait alors
 ce que `calcul.ts` faisait à la main : écrire `f^-1`, `f^(-1)`, `f⁻¹` en `f^{-1}`
-(`reciprocalsWritten`, à sa porte ; `calcul.ts` l'appelle à la sienne, parce que ses lectures de
+(`reciprocalsWritten`, à sa porte ; `conduite/line.ts` l'appelle à la sienne, parce que ses lectures de
 figure et de grille passent avant) ; remplacer `f⁻¹(5)` et `f⁻¹` par la formule, sur une ligne de
 calcul (`withContextCalls`) comme dans une commande (`contextExpression`) ; refuser
 (`citedReciprocalRefusal`) une fonction sans réciproque — le refus de `.réciproque f`, code
@@ -1254,7 +1257,7 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
   (`tabulationDefaults`, Q-L3-3, calculées par le registre) : de −5 à 5 pas 1, ou les bornes d'un intervalle fermé `[a ; b]`
   (pas 1, ou (b − a)/10 arrondi à l'entier supérieur au-delà de 20 — jamais un pas flottant). `.tabuler f de -2 à 3 pas 0,5` (ou `.tabuler f`) passe par
   `tabulateCommand`, branchée avec les commandes qui lisent des NOMS (`SIMULATIONS` de
-  `calcul.ts`) ; une expression sans nom est refusée avec la façon de faire (Q-L2-3). Le décor de
+  `conduite/line.ts`) ; une expression sans nom est refusée avec la façon de faire (Q-L2-3). Le décor de
   son exemple (`exampleSetup: { 'f(x)': … }`) est posé par `stageExampleSetup` (`commands.ts`).
   **Depuis la carte** (PR 2) : « Tabuler » (retiré de `NOT_YET` ; grisé avec sa raison pour `f⁻¹`,
   `tabulationNotYet`) ouvre DANS la carte un formulaire « de / à / pas » pré-rempli par
@@ -1525,7 +1528,7 @@ Une cellule est du texte brut ; une cellule qui commence par `=` est une **formu
     l'écran (`relay`) ; une touche relâchée y rend le focus à la cellule (Ctrl sur Mac n'envoie ni
     `copy` ni `paste`).
 - **Calcul ne lit pas une cellule** (Q1) : un calcul qui échoue et cite `B2` répond « B2 est une
-  cellule de la grille : nomme sa colonne pour t’en servir. » (`cellCitedIn`, `calcul.ts`).
+  cellule de la grille : nomme sa colonne pour t’en servir. » (`cellCitedIn`, `conduite/line.ts`).
 
 ### Ce que fait la classe `Atelier`
 
@@ -1678,7 +1681,7 @@ La table `TRANSLATIONS` donne pour chaque commande son nom français, sa descrip
 et sa rubrique de `.aide` (`HelpSection`) ; **son ordre est l'ordre du catalogue**.
 `.diviser 17 par 5` et `.décomposer 360` (K6 du chantier calculatrice, 2026-12-03, rubrique
 « calculer ») : la réponse du registre (`17 = 5 \times 3 + 2`, `2^{3} \times 3^{2} \times 5`)
-est reprise telle quelle par `calcul.ts`, le quotient et le reste en note ; « par » est un mot-clé
+est reprise telle quelle par `conduite/line.ts`, le quotient et le reste en note ; « par » est un mot-clé
 de modèle (`diviser ▢ par ▢`, `natural-input.ts`), `divise` et `décompose` des conjugaisons. Les commandes
 anglaises continuent de marcher (le registre est partagé avec le REPL de mathAST, `pnpm math`). Sept commandes du
 moteur **n'existaient pas dans l'atelier** (`let`, `def`, `clear`, `unset`, `undef`, `inv`, `def'`
@@ -1705,7 +1708,7 @@ l'habille, il ne la remplace pas : `.dériver` et « Dériver » affichent la r�
 par l'Atelier (`src/lib/mathAST/cli/__tests__/registre-corpus/`, `src/lib/atelier/__tests__/registre-corpus.test.ts`) ;
 les écarts d'aujourd'hui sont listés dans `connues-fausses.ts` et se retirent au fil du chantier.
 
-Chemin d'une commande dans `runCommand` (`calcul.ts`), dans cet ordre :
+Chemin d'une commande dans `runCommand` (`conduite/line.ts`), dans cet ordre :
 
 1. `resolveCommand` + recherche dans le catalogue ; inconnue → refus avec au plus deux
    suggestions (`suggestFor`) ;
@@ -1799,7 +1802,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > reste dit, **sans note** (`.dériver x/x avec x > -1` → `0, pour x ≠ 0`), et une hypothèse sans
 > effet ne dit rien. Le registre porte la mention dans `answer` et le détail dans le champ
 > `restriction` (conditions restantes, dérivée seule) ; l'Atelier refait le même tri
-> (`conditionsLeft`, `derivativeUnder` de `calcul.ts`), le bouton « Dériver » d'une carte dit la
+> (`conditionsLeft`, `derivativeUnder` de `conduite/line.ts`), le bouton « Dériver » d'une carte dit la
 > même mention, la carte `f′` porte l'expression seule. Les étapes aboutissent à la dérivée seule.
 > Vérification à l'écran : `e2e/verifs/atelier-deriver-restriction.spec.ts`.
 >
@@ -1810,7 +1813,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > **expression** rend la dérivée seule : `.dériver 2x+3`, `.dériver f(x)+1`, `.dériver f(2x)`,
 > `.dériver f(t)` pour f définie en x. Le registre fait de même pour les fonctions que lui donne
 > le contexte de calcul ; l'Atelier, qui remplace f par sa formule avant de l'appeler, pose le nom
-> lui-même (`derivativeNameOf` de `calcul.ts`), par le même module
+> lui-même (`derivativeNameOf`, `mathAST/cli/core/context-arguments.ts`), par le même module
 > (`mathAST/cli/core/derivative-name.ts` : `typedFunctionName`, `namesTheFunction`,
 > `namedDerivative`, qui préfixe aussi la réponse du champ `restriction`). Les étapes et la carte
 > `f′` ne changent pas ; « Copier » rend la formule sans le nom (§ Copier une réponse). Tests :
@@ -1827,8 +1830,8 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 >
 > **Termes d'une récurrence en valeur exacte** (écart V159, 2026-12-01). `u(5)` d'une
 > récurrence, dans Calcul comme au registre, s'itère en fractions tant que chaque terme est un
-> rationnel d'au plus 1 000 caractères (`exactTermOf`, `engine.ts`, sur
-> `mathAST/cli/core/recurrence-exact.ts`) : `u(60)` de `u(n+1) = 2u(n)` répond
+> rationnel d'au plus 1 000 caractères (`exactRecurrenceTerm`, `mathAST/cli/core/recurrence-exact.ts`, limite
+> `MAX_EXACT_CHARACTERS`, appelé par `web-repl-engine.ts`) : `u(60)` de `u(n+1) = 2u(n)` répond
 > `1152921504606846976`, `u(n+1) = u(n)/3` répond `1/9`, une suite écrite en décimaux répond le
 > décimal exact (`5,90625`). Sans valeur exacte (`√`, terme trop long), le registre garde le
 > flottant (15 chiffres) et le dit (`approximateTerms` sur sa réponse) : la ligne se dit « ≈ »,
@@ -1871,7 +1874,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > récurrence d'ordre 1 (« ceci définit u » ; la mémoire des objets la range — avant la PR C9b, le
 > sac du registre la rangeait aussi, sans contexte), calcule ses termes (`u(5)`, `u_5`), lit `u_n` et `u_{n+1}` comme `u(n)` et
 > `u(n+1)` dans les commandes et refuse une récurrence citée dans une commande, avec les
-> messages de l'Atelier. Trois écritures valent **aussi dans l'Atelier** (`calcul.ts`, mêmes
+> messages de l'Atelier. Trois écritures valent **aussi dans l'Atelier** (`conduite/line.ts`, mêmes
 > lecteurs de texte que le registre) : l'écriture du cours `u_n = 2n+1` et
 > `u_{n+1} = 0,5u_n+3` définit la suite (`withCallNotation` ; avant : `faux`) ; le premier terme
 > d'une récurrence s'écrit, sur la ligne (`u(n+1) = 2u(n)+1 avec u(0) = 3`) ou seul ensuite
@@ -1881,7 +1884,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > `.limite u en +∞`). Depuis la PR C5, ces lignes passent par LA lecture commune
 > (`readDefinitionLine` : `recurrence` sur la ligne lue, ou `first-term`) et le rangement commun
 > (`planDefinition`, `storeDefinition`, `storeFirstTerm`, `object-memory/definition.ts`) :
-> `calcul.ts` n'a plus de lecture propre d'une récurrence. Un premier terme écrit sur la ligne
+> `conduite/line.ts` n'a plus de lecture propre d'une récurrence. Un premier terme écrit sur la ligne
 > est vérifié AVANT de créer la carte (`firstTermRefusal`). **Le premier terme est toute
 > expression qui a une valeur** (Q-C5-1, David, 2026-12-02 : la règle S1 « un nombre ou le nom
 > d'une valeur » est levée) : `3/2`, `1/3`, `sqrt(2)`, `a + 1` — qui suit a, que la suite
@@ -1889,7 +1892,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > qu'il s'écrit en fraction, une racine s'itère en valeur approchée (« ≈ »). Une lettre sans
 > valeur (`u(0) = z`), une grandeur, un terme de la suite elle-même restent refusés, et rien ne
 > change ; de même `u(0) = f(3)` quand 3 est hors de l'ensemble de f (`outsideIntervalRefusal`,
-> qui lit aussi le terme indicé `f_3` depuis que `calcul.ts` ne le récrit plus). Le registre
+> qui lit aussi le terme indicé `f_3` depuis que `conduite/line.ts` ne le récrit plus). Le registre
 > refuse comme l'Atelier un nom déjà pris
 > (« « f » est déjà une fonction… », « « a » est déjà un nombre… », « u_0 existe déjà… »), la
 > dérivée et la réciproque d'une suite (« « u » est une suite : elle n'a pas de dérivée. »). La
@@ -1904,7 +1907,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 > terme u(2) = -4 » ; `n^2-5n` : « plus petit terme u(2) = u(3) = -6 » ; `(-1)^n` : « ni croissante ni
 > décroissante : u(1) < u(0) et u(2) > u(1) »). Signe non trouvé (`sqrt(n)`, `ln(n)`) : refus,
 > jamais l'étude sur ℝ. `.résoudre` d'une ligne qui appelle une suite au rang n
-> (`sequenceCommand`, `calcul.ts` : l'habillage seul depuis la PR C5 — le registre répond sur
+> (`sequenceCommand`, `conduite/line.ts` : l'habillage seul depuis la PR C5 — le registre répond sur
 > les rangs, marqueur `onRanks`, et lit le premier rang de la carte dans le contexte) garde les
 > étapes de la résolution sur ℝ (`onReals`) puis répond sur les
 > rangs : `S = {5}`, « aucun rang » (note : « n = 3/2 n'est pas un entier. »), `n ≥ 50`,
@@ -1984,7 +1987,7 @@ condition sur la ligne. Tests : `domaine-garde.test.ts`.
 
 **Valeur approchée ⇄ valeur exacte** (PR 2 de la même phase 0) : une ligne dont la réponse a une
 autre écriture porte un bouton qui bascule, ligne par ligne, sans rien sauvegarder ni exporter
-(`Alternative` dans `calcul.ts`, `Entry.alternative`). Règle unique, `mathAST/cli/approximation.ts`
+(`Alternative` dans `conduite/line.ts`, `Entry.alternative`). Règle unique, `mathAST/cli/approximation.ts`
 (décisions de David du 2026-10-11) : **4 décimales, zéros compris** (`≈ 5,0990`) ; **=** sans zéros
 inutiles quand l'écriture décimale tient dans l'arrondi (1/4 → `= 0,25`) — décidé sur le RATIONNEL
 (`evaluateNodeToRational`), jamais à une tolérance près ; 4 chiffres significatifs sous 10⁻⁴ ; hors
@@ -2273,7 +2276,7 @@ la **sortie du champ**, et non plus 0,3 s après la frappe. Chaque carte dit son
   Entrée ou à la sortie du champ (`change`), jamais à la frappe ; un refus se dit alors, relié au
   seul champ fautif (`refus-suite-u`), et le champ reprend la valeur retenue. Une suite en
   escalier qui ne peut plus l'être (passée en explicite, ou qui dépend désormais de n) revient au
-  nuage (`#dropImpossibleCobweb`, revue de #1501). Le point de couleur (`CurveStylePopover`, `setSequenceDisplay`)
+  nuage (`#withoutImpossibleCobweb`, revue de #1501). Le point de couleur (`CurveStylePopover`, `setSequenceDisplay`)
   ouvre couleur et trait. Menu : **Affichage** — Nuage / Escalier (choix exclusif ;
   indisponibles tant que la suite n'est pas tracée, l'escalier d'une suite explicite avec la
   raison de `cobwebRefusal`), les **marches** se réglant sous la ligne quand l'escalier est
@@ -2424,9 +2427,9 @@ Trois ponts à **sens unique**, tous idempotents (une empreinte évite de refair
   n'était créé). Le rangement est en deux temps (`object-memory/definition.ts`) :
   `planDefinition` dit ce que la ligne ferait — genre, formule rangée en x, lettre, objet
   existant qu'elle remplacerait, note « f est remplacée… » — ou la refuse, sans rien écrire ;
-  `storeDefinition` crée ou redéfinit. `storedDefinition` (`calcul.ts`) enchaîne les deux et
+  `storeDefinition` crée ou redéfinit. `storedDefinition` (`conduite/line.ts`) enchaîne les deux et
   habille (grandeur `d = 5 km`, tracé d'office, notes). Récurrences, « sur », morceaux, points,
-  courbes et constructions gardent leur lecture dans `calcul.ts` jusqu'aux PR C5 à C7 ;
+  courbes et constructions gardent leur lecture dans `conduite/line.ts` jusqu'aux PR C5 à C7 ;
 - `syncPlots` (`plot-sync.ts`) : l'atelier détient l'état, le grapheur le reflète. Rien de ce qui
   se passe dans le grapheur ne remonte. ⚠️ L'effet qui l'appelle lit et écrit le store : s'il
   cessait d'être idempotent, il bouclerait. Il reçoit aussi les abscisses lues dans la console
@@ -2632,7 +2635,7 @@ refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte
 
 - Le texte vient du **LaTeX** de la ligne (`readableText`, `copy-text.ts`), jamais de `Entry.text`,
   souvent la sortie du terminal (`.résoudre` y met toute sa trace) ; la conversion de MathLive
-  (`convertLatexToAsciiMath`) écrit `(1)/(2)`, `k m`. Elle ne connaît que les commandes que
+  écrit `(1)/(2)`, `k m` : `copy-text.ts` a sa propre lecture du LaTeX. Elle ne connaît que les commandes que
   l'atelier écrit : une autre (tableau, environnement) → le LaTeX est copié, et le retour le dit.
   Garde : l'exemple de chaque commande du catalogue s'écrit en texte (`copie-texte.test.ts`).
 - Le retour (« Copié. », « Copié en LaTeX. », « Ton navigateur a refusé la copie. ») va dans la
@@ -3122,7 +3125,7 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - calculs, commandes du registre — `WebReplEngine` (`src/lib/mathAST/cli/web/web-repl-engine.ts`)
 - écrire une grandeur (`5 km`) — `readNaturalQuantities` (`src/lib/atelier/natural-quantities.ts`) : « un nombre, une espace, une unité », puis tout terme de nombres (`10^3 m`, `2π m` ; une lettre reste de l'algèbre), calculs et valeurs seulement ; une durée composée reste juxtaposée (`2[h] 30[min]`, refusée collée à `*` ou `/`), [grandeurs.md](grandeurs.md)
 - grandeur dans le champ d'une carte — `definitionFromField` / `fieldLatexOf` (`src/lib/atelier/mathfield.ts`) : la même lecture sur le LaTeX de MathLive (`2\,h\,30\,\min`) ; une durée composée est rangée juxtaposée (`2\unit{h}30\unit{min}`, lue en bloc par le parseur) et revient `2 h 30 min` (l'ancien rangement `(2[h]+30[min])` aussi ; dans un calcul : `(1 h + 30 min) × 2`, relu aussi, le × gardé) ; virgule de l'élève (`2{,}5`, valeurs et fonctions) ; une unité montrée par le champ reste une unité (`10^3 m`) ; une fraction de chiffres suivie d'une unité aussi, dans la forme compacte de MathLive (`\frac12\,m`, 2026-10-26)
-- conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`calcul.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`), dans une session `quiet` : une ligne refusée ne change pas la dernière grandeur de l'élève (tenue par la mémoire, PR C9a) ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
+- conversion d'un trait (`2,5 h en min`) — `naturalConversion` / `convertNaturally` (`conduite/line.ts`) : un calcul sans `=`, « en », une unité du module → la grandeur calculée puis `.convertir`, même réponse ; la gauche est d'abord ESSAYÉE sur un moteur à part (`probeEngine`), dans une session `quiet` : une ligne refusée ne change pas la dernière grandeur de l'élève (tenue par la mémoire, PR C9a) ; gauche en erreur → son erreur, pas une grandeur → refus qui la cite. Avant le 2026-10-14 : un produit de lettres (« 2,5 h e n m i n »). Pas dans une définition (`d = … en min`)
 - calcul avec des grandeurs, `.convertir` — `computeQuantity` / `convertQuantity` (`src/lib/mathAST/cli/quantities.ts`) : `tidy`, unité écrite d'abord — comme `{{eval}}` ; contrat : [grandeurs.md](grandeurs.md)
 - `.simplifier` — `generatePedagogicalSimplifySteps`, intention `auto` (ADR 0007) : réduit ; le domaine gardé, une fraction de polynômes se simplifie derrière le bouton « Simplifier pour x ≠ −1 », factorisation et condition montrées (« Garder le domaine ») ; développe seulement si c'est plus court, ne factorise jamais le résultat (`2(x+3)`, `x²+2x+1` restent ; simplify-carte § 33) ; valeurs remarquables de sin, cos, tan avec leur étape, degrés compris (`x cos(π/3)` → `x/2`). Rien à simplifier : la ligne montre l'expression en LaTeX, sans étapes (avant : le bloc du terminal, « Hash: … »)
 - `.factoriser` — même pipeline, intention `factoriser`, niveau lycée (stratégies de l'ADR 0024 : identités à coefficients, Δ, racine évidente) ; aucun repli moteur : « je n'ai pas su » se dit
@@ -3134,8 +3137,8 @@ Doc du moteur : [mathast/README.md](mathast/README.md).
 - `.domaine` — réponse : `computeDomain` (`domain.command.ts` refuse ce qu'il ne résout pas), écrite par `domainToLatex` ; « Comment ? » : `src/lib/mathAST/pedagogical-domain/` niveau lycée, vérifié par `domain-steps-check.ts`
 - `.évaluer` — réponse : `eval.command.ts` — `substitute`, refus d'une valeur interdite (`forbiddenValue`, `mathAST/eval/forbidden-value.ts`, exact), puis `evaluate` ; la ligne est une formule (`evaluatedLine`, voir ci-dessous) ; « Comment ? » : `src/lib/mathAST/pedagogical-arithmetic/` niveau collège, vérifié par `evaluate-steps-check.ts`
 - `.limite` — réponse : `evaluateLimit` (`mathAST/limits`) ; « Comment ? » : `generatePedagogicalLimitSteps` (`src/lib/mathAST/pedagogical-limits/`) niveau lycée, vérifié par `limit-steps-check.ts`
-- `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`calcul.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1,5708 en +∞ ») ; pas de « Comment ? ». La vue Graphe pose la même ligne
-- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`calcul.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
+- `.asymptotes` — réponse du registre (`asymptotes.command.ts`, `mathAST/analysis/asymptotes.ts`, PR C10b-4, 2026-12-04) : une phrase par asymptote, montrée en LaTeX dans la carte comme `.tangente` (`conduite/line.ts`), approchées dites comme telles (« Asymptote horizontale (approchée) : y ≈ 1,5708 en +∞ ») ; pas de « Comment ? ». La vue Graphe pose la même ligne
+- `.variations`, « Variations » — `computeVariations` (`src/lib/mathAST/variations/`) — le même calcul que le tableau ; f′ en deux étapes, « Dérivée » (forme de `.dériver`) puis « On factorise pour étudier le signe » si l'écriture change, la ligne de réponse montrant la forme factorisée (`displayedDerivatives`, lot 5b). Depuis la PR C10b-2 (2026-12-04), `.variations … dans I` (I borné) tapé peut répondre en **extremums approchés** (`approached` du registre : « Extremums approchés : maximum local : f(−2,8025) ≈ 1 ; … » pour sin(x²), « Je ne sais pas étudier le signe de la dérivée ; extremums approchés : minimum local : f(2) ≈ 0 » pour |x − 2|) : la ligne montre alors la réponse du registre, sans tableau ni détail (`conduite/line.ts`). Le bouton « Variations » d'une carte répond pareil depuis la PR C10b-3 (R1) : réponse approchée du registre sans tableau, refus du registre sans tableau, tableau seulement quand le registre a répondu (`computeAction`)
 - syntaxe des commandes — `src/lib/mathAST/cli/core/variable-argument.ts`
 
 **`.résoudre` en détail** (`solve-steps.ts`). `generateEquationSteps` (niveau `college`) choisit
@@ -3225,7 +3228,7 @@ accepté seulement si l'équation tient sur toute une grille ET si `solve` répo
 `isSolverFailure` et rend `null`, sinon « type non supporté » confirmait une conclusion `S = ∅`
 (`x\left|x\right|=4`, qui a la solution 2).
 
-**`.évaluer` en détail** (`calcul.ts`, `eval.command.ts`, décisions de David du 2026-10-14). La
+**`.évaluer` en détail** (`conduite/line.ts`, `eval.command.ts`, décisions de David du 2026-10-14). La
 ligne est une **formule**, plus le texte du terminal (« Result: 9 (exact) Mode: exact », en
 anglais) : `f(3) = 9` quand l'expression tapée est une fonction de l'atelier (`f` ou `f(x)`, dans
 sa lettre : `f(t) = t^2`, `en t=2` → `f(2) = 4` ; une valeur non entière entre `\left(…\right)`,
@@ -3255,7 +3258,7 @@ fonction de l'atelier) ; `CommandArguments.assignments`, dans l'ordre tapé
 `en … pour …`) est refusée, même sans ambiguïté : « Sépare les valeurs avec « ; » : .évaluer
 2a+3b en a=1,5 ; b=2, par exemple. » Refus (`eval.command.ts`) : lettre donnée deux fois (« La
 valeur de a est donnée deux fois. »), lettre absente de l'expression (« « c » n'apparaît pas dans
-… »), valeur déjà posée dans l'atelier, redonnée, à une ou plusieurs lettres (`calcul.ts`, avant
+… »), valeur déjà posée dans l'atelier, redonnée, à une ou plusieurs lettres (`conduite/line.ts`, avant
 le moteur : « a vaut déjà 5 : retire « a=1 », ou efface a avant. »), lettre sans valeur (« Il manque la valeur de b : .évaluer 2a+3b en a=1 ; b=3, par
 exemple. », aussi à une seule valeur donnée), valeur interdite (« Pour $a = 1$ et $b = 0$, ce
 calcul n'a pas de valeur : … »). Un « ; » final sans valeur (`en a=1 ; b`) : « Il manque la
@@ -3320,7 +3323,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   valeur après `en`, l'intervalle, la seconde expression — jamais la variable ni la lettre
   nommée) est lue en ARBRE, ses noms, appels et dérivées remplacés d'après le contexte, puis
   récrite (`toCustom`). Avant : `substituteNames`, `replaceCalls`, `substituteArguments`,
-  `functionLetterOf` dans `calcul.ts`, en texte. `calcul.ts` l'appelle pour ses étapes, y ajoute
+  `functionLetterOf` dans `conduite/line.ts`, en texte. `conduite/line.ts` l'appelle pour ses étapes, y ajoute
   rien de son cru (`f⁻¹` est lue par le registre depuis la PR C6b, les listes depuis la PR C7a),
   puis donne la commande au registre avec `argumentRead` (pas de seconde lecture).
   - **Les listes** (PR C7a, 2026-12-03) : le contexte porte `lists` (les listes qui ont un
@@ -3398,7 +3401,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     (`setSliderShown`, dans l'étape de la ligne : Annuler le retire ; décision de David du
     2026-12-07), masquable par le menu de sa carte. Tests : `src/lib/atelier/__tests__/parametres-au-curseur.test.ts`,
     `src/lib/components/atelier/__tests__/loi-suit-le-curseur.svelte.test.ts`.
-    L'Atelier (`lawLine`, `calcul.ts`) montre la phrase et la scène, et RETIENT la ligne de
+    L'Atelier (`lawLine`, `conduite/line.ts`) montre la phrase et la scène, et RETIENT la ligne de
     tête (`rememberLaw`, dans la mémoire des objets) ; `P(X ⩽ 3)` tapé seul repasse par le
     registre, qui la relit dans le contexte de calcul (`lawOf`) ; un quantile aussi,
     `P(Y ⩽ ?) = 0,95` ou `P(? ⩽ Y ⩽ ?) = 0,95` (PR L1c, 2026-12-06 : `isEventProbability`
@@ -3491,7 +3494,7 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
   `isPositive`) ; l'exposant d'une puissance de x est réduit (`x^{a-1+1}` → `x^a`).
 
 **« Comment ? » d'une ligne de Calcul** (`calculationSteps` dans `evaluate-steps.ts`, branché par
-`typedCalculationSteps` dans `calcul.ts` ; phase 0 du retrait de `/calc`, validée par David le
+`typedCalculationSteps` dans `conduite/line.ts` ; phase 0 du retrait de `/calc`, validée par David le
 2026-10-24). Un calcul **sans lettre** (`2+3*4`, `1/2+1/3`, `5-(-3)`) porte les opérations de
 `.évaluer` (même cœur, `explainedOperations`, mêmes gardes E4-E5), sans « On remplace » ni résumé
 (il redirait la ligne). Seule une division de deux entiers s'écrit en fraction
@@ -3894,7 +3897,7 @@ max(2,5 ; x)` puis `f(1)` répond `5/2` (avant le 2026-10-13 : « Écriture non 
    `TRANSLATIONS` (`commands.ts`) — nom français, description pour un élève, **exemple qui
    marche**, `section` de l'aide. Sans `section`, elle n'apparaît que dans `.aide dev`.
 2. **L'atelier la sert seul** : l'ajouter aussi à `ATELIER_ONLY_COMMANDS`, puis la brancher dans
-   `calcul.ts` — dans `SIMULATIONS` si elle lit des **noms de listes**, sinon dans
+   `conduite/line.ts` — dans `SIMULATIONS` si elle lit des **noms de listes**, sinon dans
    `runAtelierCommand`. Le module de la commande rend `{ ok, text, chart? }` ou un message de refus
    en français.
 3. **Arguments à mots-clés** : déclarer la commande dans `COMMAND_KEYWORDS` et `COMMAND_LABELS`
@@ -3920,21 +3923,23 @@ vit dans l'`Atelier`, hors `serialize()` (comme `charts`, ou `figureFrame` de la
 `NAMED_KEYS` (`construction-read.ts`), le typer (`construction-spec.ts` : `typed`, `FORMS`,
 `natureOf`, `partsOf`), le calculer exact (`construction.ts`), le poser dans `figure-sync.ts` s'il
 dessine un nouveau genre d'élément ; tant qu'il manque, `isLaterWord` le refuse avec sa raison.
-Le mot doit exister dans le DSL (L2 : aucun mot inventé), et `dsl-builtins.md` le décrire.
+Le mot doit exister dans le DSL (L2 : aucun mot inventé), et [`geometrie/dsl-builtins.md`](geometrie/dsl-builtins.md) le décrire.
 
 **Un type d'objet** — le plus coûteux : `ObjectKind` et l'union dans `types.ts`, lecture dans `parse.ts`, schéma de
 `persistence.ts` (et **incrémenter `ATELIER_STATE_VERSION`** si la forme rangée change), actions,
 carte, fusion — et la migration si un nom devient réservé (`migrateReservedNames`). Fait pour la
 v2 (`point`, `curve`, 2026-10-18) : `types.ts`, `names.ts` (`PREFERRED_NAMES`), `parse.ts`
 (`parseDefinition`), `object-memory.ts` (`build`, `cited`, plafond dans `create`), `actions.ts` (`BY_KIND`),
-`calcul.ts`, `persistence.ts`, `ObjectCard.svelte`, `ObjectPanel.svelte` ; les `Record` indexés
+`conduite/line.ts`, `persistence.ts`, `ObjectCard.svelte`, `ObjectPanel.svelte` ; les `Record` indexés
 par le type (`KIND_WORDS`, `KIND_NAMES`) sont signalés par le typecheck.
+
+_Vérifié le 2026-12-08._
 
 ---
 
 ## Tests
 
-- **Modèle et commandes** : `src/lib/atelier/__tests__/` (128 fichiers, dont 24 en
+- **Modèle et commandes** : `src/lib/atelier/__tests__/` (327 fichiers, dont 34 en
   `*.svelte.test.ts` qui tournent dans un vrai navigateur). Les autres tournent en node malgré les
   runes : c'est le **nom du fichier** qui choisit le projet, pas les runes.
 - **Composants** : `src/lib/components/atelier/__tests__/`, harnais
@@ -3957,6 +3962,8 @@ par le type (`KIND_WORDS`, `KIND_NAMES`) sont signalés par le typecheck.
 
 Lancer : `pnpm test:server <fichier>.test.ts`, `pnpm test:client <fichier>.svelte.test.ts`. Aucun
 test d'intégration : l'atelier ne touche pas la base.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -4006,6 +4013,8 @@ traduites côté atelier, pas dans `mathAST` (Q3) · arrivant renommé à la fus
 (`/grapheur`) · suppression en cascade et export JSON / ubumark (2026-10-05) · syntaxe par
 mots-clés (2026-10-08) · virgule décimale, `.aide` élève, lois retenues (2026-10-09).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## État
@@ -4016,7 +4025,7 @@ partage par URL et mode éphémère, persistance locale, suppression en cascade,
 résolution / dérivation / simplification / factorisation / variations par étapes, statistiques
 (`.stats`, `.ajustement`, listes qualitatives, `.croiser`, `.filtrer`, `.comparer`, `.simuler`),
 lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi` ; `.poisson`,
-`.student`, `.khideux` depuis lois-post-bac L1b, pas encore en production le 2026-12-06).
+`.student`, `.khideux` depuis lois-post-bac L1b, pas encore en production le 2026-12-06 — non vérifié le 2026-12-08).
 
 **Livré aussi, en production** (vérifié le 2026-10-24 sur la branche `production`) :
 
