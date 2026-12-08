@@ -1,3 +1,7 @@
+---
+verifie: 2026-12-08
+---
+
 # Les tests de Chiphre
 
 Doc unique du système de tests : où ranger un test, quel runner l'exécute, ce qui tourne où,
@@ -20,12 +24,13 @@ src/<module>/__tests__/
 scripts/**/__tests__/*.test.ts → projet « server » aussi
 
 tests/
-├── integration/             ← Supabase local ; 177 fichiers *.test.ts à plat (pas de sous-dossier par domaine)
-│   ├── database/            ← triggers PL/pgSQL (11 fichiers *.test.ts)
+├── integration/             ← Supabase local ; environ 650 fichiers *.test.ts à plat (pas de sous-dossier par domaine)
+│   ├── database/            ← triggers PL/pgSQL (10 fichiers *.test.ts, plus 2 scripts .sql orphelins, §6)
 │   ├── fixtures/            ← copies figées lues par la suite (seeds de l'arbre des notions, liste blanche DEFINER)
 │   └── global-setup.ts      ← refuse hors pile de test, puis supprime les profs seedés avant la suite
 ├── helpers/                 ← infra partagée (§4)
-├── fixtures/                ← copies figées lues par des tests (lexique/, relecture/)
+├── ecarts/                  ← preuves du registre des écarts (projet `ecarts`, §2)
+├── fixtures/                ← copies figées lues par des tests (lexique/, relecture/, mathast/, lois/, nuit/…)
 ├── seed-test-data.ts        ← seed / nettoyage pour les e2e, lancés à la main (`npx tsx …`),
 └── cleanup-test-data.ts       aucun script pnpm ni config ne les appelle
 
@@ -45,21 +50,23 @@ eslint-rules/*.test.js       ← tests des règles ESLint maison
 
 En cas de doute : « est-ce que ça peut vivre à côté de son code ? » Si oui, `__tests__/`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 2. Quel runner pour quoi — le suffixe route
 
-| Suffixe / fichier                             | Runner                                                    | Config                           | Lancement                                                  |
-| --------------------------------------------- | --------------------------------------------------------- | -------------------------------- | ---------------------------------------------------------- |
-| `src/**`, `scripts/**` `*.test.ts`            | vitest projet **`server`** (node)                         | `vite.config.ts`                 | `pnpm test:server <chemin>`                                |
-| `src/**/*.svelte.test.ts`                     | vitest projet **`client`** (Chromium)                     | `vite.config.ts`                 | `pnpm test:client <chemin>`                                |
-| `src/**/*-real.svelte.test.ts`                | projet `client`, **exclu en CI** (Pyodide réel)           | `vite.config.ts`                 | nightly, ou `pnpm test:client` en local                    |
-| `tests/integration/**/*.test.ts`              | vitest **`integration`** (node, séquentiel)               | `vitest.integration.config.ts`   | `pnpm test:integration`                                    |
-| `tests/ecarts/**/*.test.ts`                   | vitest projet **`ecarts`**, **hors CI** (rouges attendus) | `vite.config.ts`                 | `pnpm ecarts rejouer` ([registre](registre-des-ecarts.md)) |
-| `garde-fonctions-security-definer.test.ts`    | vitest **`definer-guard`** (seul)                         | `vitest.definer-guard.config.ts` | `pnpm test:definer-guard`                                  |
-| `e2e/**/*.spec.ts`                            | Playwright (chromium, firefox, webkit)                    | `playwright.config.ts`           | `pnpm test:e2e`                                            |
-| `e2e/verifs/*.spec.ts`                        | Playwright (6 navigateurs), serveur de dev                | `playwright.verifs.config.ts`    | `pnpm test:verifs` (`VERIFS_PORT`, `VERIFS_URL`)           |
-| `eslint-rules/require-zod-validation.test.js` | node                                                      | —                                | `pnpm test:lint-rules`                                     |
+| Suffixe / fichier                             | Runner                                                    | Config                           | Lancement                                                                                                   |
+| --------------------------------------------- | --------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `src/**`, `scripts/**` `*.test.ts`            | vitest projet **`server`** (node)                         | `vite.config.ts`                 | `pnpm test:server <chemin>`                                                                                 |
+| `src/**/*.svelte.test.ts`                     | vitest projet **`client`** (Chromium)                     | `vite.config.ts`                 | `pnpm test:client <chemin>`                                                                                 |
+| `src/**/*-real.svelte.test.ts`                | projet `client`, **exclu en CI** (Pyodide réel)           | `vite.config.ts`                 | nightly, ou `pnpm test:client` en local                                                                     |
+| `tests/integration/**/*.test.ts`              | vitest **`integration`** (node, séquentiel)               | `vitest.integration.config.ts`   | `pnpm test:integration`                                                                                     |
+| `tests/ecarts/**/*.test.ts`                   | vitest projet **`ecarts`**, **hors CI** (rouges attendus) | `vite.config.ts`                 | `pnpm ecarts rejouer` ([registre](registre-des-ecarts.md)) ; le projet n'existe que sous `ECARTS_PREUVES=1` |
+| `garde-fonctions-security-definer.test.ts`    | vitest **`definer-guard`** (seul)                         | `vitest.definer-guard.config.ts` | `pnpm test:definer-guard`                                                                                   |
+| `e2e/**/*.spec.ts`                            | Playwright (chromium, firefox, webkit)                    | `playwright.config.ts`           | `pnpm test:e2e`                                                                                             |
+| `e2e/verifs/*.spec.ts`                        | Playwright (6 navigateurs), serveur de dev                | `playwright.verifs.config.ts`    | `pnpm test:verifs` (`VERIFS_PORT`, `VERIFS_URL`)                                                            |
+| `eslint-rules/require-zod-validation.test.js` | node                                                      | —                                | `pnpm test:lint-rules`                                                                                      |
 
 Détails qui comptent :
 
@@ -79,6 +86,8 @@ Détails qui comptent :
   n'est pas installé, aucun script ni job ne la lance.
 - **Alias** : les helpers s'importent par `#tests/helpers/index.ts` (import de sous-chemin, cf. [svelte-typescript.md](svelte-typescript.md#imports-lib-et-tests)), jamais
   `'tests/helpers'`. La suite d'intégration importe en relatif (`../helpers/database/…`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -107,7 +116,7 @@ un verrou de plus de 30 min est repris.
 
 **Navigateurs de `pnpm test:verifs`** (`e2e/verifs/projets.ts`) : sans `--project`, l'ordinateur
 Chrome seul (le jour) ; `--project <nom>` pour un autre (`ordi-safari`, `ordi-firefox`, `iphone`,
-`android`, `firefox-390`, motif `ordi-*` admis) ; `pnpm test:verifs:tout` pour tous (environ 15 min).
+`android`, `firefox-390`, motif `ordi-*` admis) ; `pnpm test:verifs:tout` pour tous (environ 15 min : non vérifié le 2026-12-08).
 Un moteur absent arrête tout avec la ligne `pnpm exec playwright install …`. Un test sans sens au
 téléphone (raccourci `Ctrl+…`, clic droit, poignée) porte l'étiquette `@bureau` : sauté sur
 `iphone`, `android`, `firefox-390`. Firefox à 390 px ne joue que les graphiques, les constructions
@@ -214,6 +223,8 @@ et à la main, toute la suite tourne toujours, sans lire ni écrire ce cache.
 
 Le **gate de régression** quotidien reste `test-server` (rapide, déterministe).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 4. Écrire un test d'intégration
@@ -221,10 +232,10 @@ Le **gate de régression** quotidien reste `test-server` (rapide, déterministe)
 ### Lancer
 
 ```bash
-pnpm test:integration    # suite entière (~13 min) : démarre et met à jour la pile de TEST toute seule
+pnpm test:integration    # suite entière (~13 min, non vérifié le 2026-12-08) : démarre et met à jour la pile de TEST toute seule
 pnpm test:integration tests/integration/mon-test.test.ts   # un seul fichier, sous verrou
 pnpm test:integration:watch
-pnpm db:test:stop        # arrêter la pile de test (elle reste allumée après les tests, ~0,7 Go)
+pnpm db:test:stop        # arrêter la pile de test (elle reste allumée après les tests, ~0,7 Go : non vérifié le 2026-12-08)
 pnpm db:test:reset       # la reconstruire de zéro
 ```
 
@@ -236,7 +247,7 @@ la démarre si elle est arrêtée, puis la met d'accord avec la branche avant le
 
 - migrations de la branche qui lui manquent : jouées ;
 - migration d'une autre branche, migration **modifiée depuis son passage**, seed, `config.toml` ou
-  version de la CLI changés : pile **reconstruite de zéro** (environ 35 s), avec un message qui dit
+  version de la CLI changés : pile **reconstruite de zéro** (environ 1 min), avec un message qui dit
   pourquoi. Corriger une migration puis relancer les tests suffit donc : pas de reset à la main ;
 - migration en échec : les tests ne sont pas lancés, le fichier et l'erreur sont affichés.
 
@@ -268,7 +279,7 @@ pile de test, et refuse sinon : il ne supprime jamais rien dans la base de dev.
 | `trigger-test-helpers.ts` | `createServiceRoleClient()` (contourne la RLS : préparer, vérifier), `createTestSupabaseClient()` (anon), `cleanupAllTestData()`, `cleanupTestData()`, `generateTestEmail()` (`<uuid>@test.com`), `waitForCondition()`, `insertTestProfile/Class/Exercise()` |
 | `test-data-factory.ts`    | `TestData.profile() / .class() / .exercise() / .gameCombat() / .privateMessage() / .errorLog()` — builders (`withRole`, `withEmail`, `withFullName`, `withGidouilles`, `withName`, `archived`…) puis `.create()`                                             |
 | `supabase-client.ts`      | `createAuthenticatedClient(email, password = DEFAULT_TEST_PASSWORD)` : vrai `signInWithPassword`, donc `auth.uid()` réel                                                                                                                                     |
-| `postgres-client.ts`      | `getPostgresClient()` (connexion `pg` directe, port 54322 : schéma `auth`, catalogue, transactions), `insertAuthUser()`, `deleteAuthUser()`, `closePostgresClient()`                                                                                         |
+| `postgres-client.ts`      | `getPostgresClient()` (connexion `pg` directe, port de `SUPABASE_DB_PORT`, 54322 par défaut : schéma `auth`, catalogue, transactions), `insertAuthUser()`, `deleteAuthUser()`, `closePostgresClient()`                                                       |
 | `migration-rollback.ts`   | `extractRollback(migrationPath)` : extrait et **exécute** le rollback écrit en commentaire (`-- ROLLBACK:BEGIN` … `-- ROLLBACK:END`) d'une migration de données                                                                                              |
 | `later-migrations.ts`     | `undoLaterMigrations(pg)` : joue, dans la transaction du test, le rollback des migrations de données **postérieures** (liste `LATER`, la plus récente d'abord) avant de rejouer celui d'une ancienne migration                                               |
 | `prod-copies.ts`          | `insertProdCopies()` : copies minimales de modèles / exercices de prod avec leurs vrais identifiants                                                                                                                                                         |
@@ -341,6 +352,8 @@ par `createAuthenticatedClient`.
   une migration, `pnpm db:types` type la nouvelle RPC, sans attendre la prod (cf. CLAUDE.md §Base de données).
 - **Sign-in local en erreur vide** : GoTrue dégradé → dans la suite d'intégration, `pnpm db:test:stop` puis relancer les tests ; sur le serveur de dev, `pnpm db:stop` puis `pnpm db:start`.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 5. Règles
@@ -351,9 +364,9 @@ par `createAuthenticatedClient`.
 - **Aucun test ne lit `docs/`** : un commit 100 % doc part sans CI, un test qui en dépendrait
   casserait en silence (2026-10-08). Un fichier lu par un test est une **copie figée** sous
   `tests/fixtures/` (lexique, relecture) ou `tests/integration/fixtures/` (seeds), mise à jour avec la
-  migration ou le code qui la justifie. Garde : `src/lib/__tests__/tests-sans-lecture-de-docs.test.ts`
-  (seule exception : `scripts/corrections/__tests__/corrections.test.ts`, qui valide
-  `data/corrections/**` — d'où le déclenchement de la CI sur ce dossier).
+  migration ou le code qui la justifie. Garde : `src/lib/__tests__/tests-sans-lecture-de-docs.test.ts`.
+  Les données de travail lues par des tests vivent sous `data/` (`scripts/corrections/__tests__/corrections.test.ts`
+  valide `data/corrections/**` — d'où le déclenchement de la CI sur ce dossier).
 - **Tests ciblés > suite complète** en local (`pnpm test:server <chemin>`), la CI fait le reste.
 
 ### Pièges vitest 4 / vitest-browser-svelte 3
@@ -384,17 +397,22 @@ par `createAuthenticatedClient`.
 - **MathLive** : `await import('mathlive')` dans les tests client (l'import statique produit des
   erreurs SSR au démontage).
 
+_Vérifié le 2026-12-08._
+
 ---
 
-## 6. Tests ignorés ou bloqués (état au 2026-10-10)
+## 6. Tests ignorés ou bloqués
 
-- **Suite d'intégration : aucun** `skip` / `todo`. `draw-vip-cards-race-conditions.test.ts`,
-  longtemps annoncé « BLOCKED » (pas de client authentifié), est **actif** : il utilise
+- **Suite d'intégration** : deux `it.skip` (`competence-referentiel.test.ts`,
+  `database/assignment-triggers.test.ts`) et un `it.skipIf(modeles.length < 2)`
+  (`migrations-contenu-publie.test.ts`). `draw-vip-cards-race-conditions.test.ts`, longtemps
+  annoncé « BLOCKED » (pas de client authentifié), est **actif** : il utilise
   `createAuthenticatedClient`.
 - **Unitaires** : 10 `it.todo` (fonctionnalités non écrites) dans
   `src/lib/geometry-core/dsl/__tests__/builtins-angle.test.ts` (4),
   `src/lib/geometry-core/dsl/__tests__/builtins-transporte.test.ts` (3),
-  `src/lib/mathAST/solve/__tests__/trig-periodic.test.ts` (3).
+  `src/lib/mathAST/solve/__tests__/trig-periodic.test.ts` (3) ; plus les écarts connus de
+  `src/lib/ubumark/__tests__/tableur/tableur-synchro-atelier.test.ts` (liste `ECARTS`).
   `src/lib/constructions-v2/core/__tests__/converter.test.ts` : 3 `describe.skipIf(!hasFixtures)`,
   qui demandent `extern/instrumenpoche-main/` (non suivi par git, `pnpm extern:sync`) → **toujours
   sautés en CI**.
@@ -404,6 +422,8 @@ par `createAuthenticatedClient`.
 - `tests/integration/database/*.sql` (`test_academic_periods_migrations.sql`,
   `test_minesweeper_reference_times.sql`) : scripts SQL qu'aucun runner ni fichier n'appelle.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 7. Backlog (non systématisé)
@@ -412,11 +432,9 @@ Accessibilité (`axe-core` dans les e2e, agent `accessibility-tester`), régress
 (snapshots Playwright pour `GeometryCanvas`), benchmarks (`vitest bench` sur `mathAST`,
 `geometry-core`).
 
+_Vérifié le 2026-12-08._
+
 ---
-
-Vérifié contre le code le 2026-10-10.
-
-Vérifié contre le code le 2026-10-10.
 
 ## Vérifier à l'écran soi-même avant de demander à David
 
@@ -445,3 +463,7 @@ Reste à David, et à lui seul : le vrai iPhone (clavier, barres de Safari, zone
 vidéoprojecteur, la prod avec un vrai compte (la session n'entre aucun mot de passe réel), un
 courriel reçu sur une vraie adresse. Seules ces vérifications deviennent une ligne de
 `docs/wip/verifications-manuelles.md`, et la ligne dit ce que la session a déjà vu.
+
+_Vérifié le 2026-12-08._
+
+Revérifiée en entier le 2026-12-08 (`verifie:`).
