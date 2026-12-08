@@ -52,6 +52,7 @@ import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
 import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
 import type { ChiSquaredTableScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type { MosaicScene } from '#lib/ubumark/utils/mosaic-scene.ts';
 import { buildExactBinomialTestScene, buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
 
 // =============================================================================
@@ -102,6 +103,8 @@ interface WrittenTest {
 	};
 	/** Un khi-deux (L2e) : son tableau observé / attendu / contributions, sous le dessin */
 	readonly chiTable?: ChiSquaredTableScene;
+	/** Un khi-deux d'indépendance (L2f) : la mosaïque, sous le dessin */
+	readonly mosaic?: MosaicScene;
 }
 
 // =============================================================================
@@ -482,7 +485,8 @@ function answerOf(
 		lawName: lawName(result.law),
 		variable: letter.variable,
 		openLine: openLine(result.law, result.alternative, large ? null : shown.slice(2)),
-		...(test.chiTable !== undefined && { chiTable: test.chiTable })
+		...(test.chiTable !== undefined && { chiTable: test.chiTable }),
+		...(test.mosaic !== undefined && { mosaic: test.mosaic })
 	});
 	return { text, chart };
 }
@@ -1022,7 +1026,8 @@ function runChiSquared(
 			result: read.result,
 			extra: [],
 			exactPValue: null,
-			chiTable: read.table
+			chiTable: read.table,
+			...(read.mosaic !== undefined && { mosaic: read.mosaic })
 		};
 		return { ok: true, ...answerOf(test, alpha) };
 	} catch (thrown) {

@@ -357,7 +357,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `.croiser`, `crossCounts`) ; calcul `goodnessOfFitTest` / `independenceTest` (L2a). Effectif
     attendu < 5 : le test se fait, l'avertissement en tête nomme les effectifs (Q-L2-4). Sous la
     réponse, le tableau observé / attendu / contributions, puis le dessin de χ²(ν) ; « Ouvrir la
-    loi » écrit `.khideux K 2 P(K ⩾ 3,04)`. **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    loi » écrit `.khideux K 2 P(K ⩾ 3,04)`. **Mosaïque** (PR L2f, Q-L2-7) : sous `.croiser L M`, le
+    bouton « Mosaïque » ; sous `.test indépendance`, d'office après le dessin de χ²(ν). Une colonne
+    par modalité de M, de largeur proportionnelle à son effectif, découpée selon les fréquences
+    conditionnelles de L (`mosaic-scene.ts`). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé).

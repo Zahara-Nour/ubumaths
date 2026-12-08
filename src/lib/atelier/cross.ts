@@ -22,6 +22,7 @@ import {
 	type CrossTableScene,
 	type StatChartScene
 } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { buildMosaicScene } from '#lib/ubumark/utils/mosaic-scene.ts';
 
 // =============================================================================
 // Types
@@ -213,7 +214,9 @@ export function crossCommand(atelier: CalcHolder, argument: string): CrossResult
 		chart: {
 			...(buildStatChartScene(spec, { locale: 'fr' }) as CrossTableScene),
 			// « Tester l'indépendance » (L2e, phase 0 § 4) : la ligne écrite et jouée
-			independenceLine: `.test indépendance ; ${rowsName} ; ${columnsName}`
+			independenceLine: `.test indépendance ; ${rowsName} ; ${columnsName}`,
+			// « Mosaïque » (L2f, Q-L2-7) : la mosaïque du tableau, sous le bouton
+			mosaic: buildMosaicScene({ rowsName, columnsName, rowLabels, columnLabels, cells })
 		}
 	};
 }

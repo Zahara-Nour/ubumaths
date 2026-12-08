@@ -39,6 +39,7 @@
 	import FormulaText from './FormulaText.svelte';
 	import StepsOnDemand from './StepsOnDemand.svelte';
 	import ChiSquaredTable from './ChiSquaredTable.svelte';
+	import MosaicChart from './MosaicChart.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
 	import {
 		readStepsVerbosity,
@@ -199,6 +200,20 @@
 
 	function toggleCdf(entry: Entry) {
 		lineCdf.set(entry.id, !cdfShownOf(entry));
+	}
+
+	/**
+	 * Le bouton « Mosaïque » d'un tableau croisé (L2f, Q-L2-7) : la mosaïque sous
+	 * le tableau, ou repliée (au départ). Non persisté, comme « Répartition ».
+	 */
+	const lineMosaic = new SvelteMap<number, boolean>();
+
+	function mosaicShownOf(entry: Entry): boolean {
+		return lineMosaic.get(entry.id) ?? false;
+	}
+
+	function toggleMosaic(entry: Entry) {
+		lineMosaic.set(entry.id, !mosaicShownOf(entry));
 	}
 
 	/**
@@ -974,6 +989,16 @@
 									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
 										>Tester l’indépendance</button
 									>
+									{#if chart.mosaic}
+										<!-- « Mosaïque » (L2f, Q-L2-7) : sous le tableau, à la demande -->
+										<button
+											type="button"
+											class="choix"
+											aria-pressed={mosaicShownOf(entry)}
+											onclick={() => toggleMosaic(entry)}
+											><span class="coche" aria-hidden="true">✓</span>Mosaïque</button
+										>
+									{/if}
 								</div>
 							{/if}
 							{#if (chart.kind === 'densite' || chart.kind === 'barres') && chart.test}
@@ -988,6 +1013,13 @@
 								</div>
 							{/if}
 							<StatChart scene={shownChart(chart, entry)} />
+							{#if chart.kind === 'tableau-croise' && chart.mosaic && mosaicShownOf(entry)}
+								<MosaicChart mosaic={chart.mosaic} />
+							{/if}
+							{#if chart.kind === 'densite' && chart.test?.mosaic}
+								<!-- Khi-deux d'indépendance (L2f, Q-L2-7) : la mosaïque d'office, sous le dessin -->
+								<MosaicChart mosaic={chart.test.mosaic} />
+							{/if}
 						</div>
 					{/if}
 				{/if}

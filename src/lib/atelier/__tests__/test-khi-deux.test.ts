@@ -331,6 +331,49 @@ describe('« Tester l’indépendance » sous .croiser', () => {
 });
 
 // =============================================================================
+// La mosaïque (L2f, Q-L2-7) : sous `.croiser`, et d'office sous l'indépendance
+// =============================================================================
+
+describe('la mosaïque', () => {
+	/** fille : oui 4, non 1 ; garçon : oui 1, non 4 */
+	const DESCRIPTION =
+		'Diagramme en mosaïque de L selon M : oui, 5 individus — fille 80 %, garçon 20 % ; non, 5 individus — fille 20 %, garçon 80 %.';
+
+	it('sous .croiser, quel que soit l’affichage choisi', () => {
+		for (const option of ['', ' lignes', ' fréquences']) {
+			const result = runInput(session(ENQUETE), `.croiser L M${option}`);
+			if (result.kind !== 'commande') throw new Error('refus');
+			expect((result.chart as CrossTableScene).mosaic?.chart.description).toBe(DESCRIPTION);
+		}
+	});
+
+	it('sous un test d’indépendance', () => {
+		const { scene } = drawing('.test indépendance ; L ; M', session(ENQUETE));
+		expect(scene.test?.mosaic?.chart.description).toBe(DESCRIPTION);
+		expect(scene.test?.mosaic?.reading).toBe(
+			'Si L et M étaient indépendantes, les découpes seraient à la même hauteur dans toutes les colonnes.'
+		);
+	});
+
+	it('les lignes incomplètes écartées, comme le tableau', () => {
+		const s = session({ L: 'fille ; garçon ; fille ; ; garçon', M: 'oui ; non ; non ; oui ; oui' });
+		const { scene } = drawing('.test indépendance ; L ; M', s);
+		expect(scene.test?.mosaic?.chart.labels.map((label) => label.text)).toEqual([
+			'oui (2)',
+			'non (2)'
+		]);
+	});
+
+	it('pas sous un test d’adéquation', () => {
+		const { scene } = drawing(
+			'.test adéquation ; O ; 1/4 ; 1/2 ; 1/4',
+			session({ O: '30 ; 52 ; 18' })
+		);
+		expect(scene.test?.mosaic).toBeUndefined();
+	});
+});
+
+// =============================================================================
 // Erreurs
 // =============================================================================
 

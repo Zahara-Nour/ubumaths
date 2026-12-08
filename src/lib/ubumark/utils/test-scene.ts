@@ -22,6 +22,7 @@ import type {
 import { binomialMassFloat, binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { floatProbabilityText } from '#lib/statistics/probability-text.ts';
 import type { StatChartSpec } from '#lib/ubumark/types/stat-chart.ts';
+import type { MosaicScene } from './mosaic-scene';
 import { COURBE_PIXEL_WIDTH, formatTick } from './courbe-scene';
 import {
 	probabilityBars,
@@ -62,6 +63,8 @@ export interface TestDrawingInput {
 	readonly openLine: string;
 	/** Un test du khi-deux (L2e) : le tableau observé / attendu / contributions */
 	readonly chiTable?: ChiSquaredTableScene;
+	/** Un khi-deux d'indépendance (L2f) : la mosaïque */
+	readonly mosaic?: MosaicScene;
 }
 
 /** Le test exact d'une proportion (L2d-bis) : X ~ B(n ; p₀), k réussites observées */
@@ -314,7 +317,8 @@ export function buildTestScene(input: TestDrawingInput): DensityScene {
 			pText: input.pText,
 			rejection,
 			openLine: input.openLine,
-			...(input.chiTable !== undefined && { chiTable: input.chiTable })
+			...(input.chiTable !== undefined && { chiTable: input.chiTable }),
+			...(input.mosaic !== undefined && { mosaic: input.mosaic })
 		}
 	};
 }

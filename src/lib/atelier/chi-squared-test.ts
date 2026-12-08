@@ -40,6 +40,7 @@ import { roundNumber } from '#lib/statistics/rounding.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import type { LawData } from '#lib/ubumark/types/stat-chart.ts';
 import type { ChiSquaredCell, ChiSquaredTableScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { buildMosaicScene, type MosaicScene } from '#lib/ubumark/utils/mosaic-scene.ts';
 
 // =============================================================================
 // Types
@@ -57,6 +58,8 @@ export interface ChiSquaredWritten {
 	readonly quantities: string;
 	readonly result: ChiSquaredTestResult;
 	readonly table: ChiSquaredTableScene;
+	/** Indépendance (L2f) : la mosaïque du tableau croisé ; absente en adéquation */
+	readonly mosaic?: MosaicScene;
 }
 
 /** Une loi discrète prête pour l'adéquation : ses classes et leurs probabilités */
@@ -597,6 +600,13 @@ export function independenceCommand(
 			legend:
 				'Dans chaque case : l’effectif observé, l’effectif attendu sous H₀ (entre parenthèses) et la contribution (O − E)²/E.',
 			note: result.smallExpected.length > 0 ? SMALL_NOTE : null
-		}
+		},
+		mosaic: buildMosaicScene({
+			rowsName: rows.name,
+			columnsName: columns.name,
+			rowLabels: cross.rowLabels,
+			columnLabels: cross.columnLabels,
+			cells: cross.cells
+		})
 	};
 }
