@@ -308,6 +308,18 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Servie par l'atelier (`classes-command.ts`, chantier lois-post-bac, L3b)
+		'classes',
+		{
+			french: 'classes',
+			section: 'statistiques',
+			description:
+				'Regrouper une liste de nombres en classes : tableau des effectifs et histogramme (pas, début, ou bornes)',
+			example: '.classes L pas 5',
+			exampleSetup: { L: '151 ; 158 ; 163 ; 165 ; 171 ; 174 ; 180 ; 186' }
+		}
+	],
+	[
 		// Servie par l'atelier (`confidence-command.ts`, chantier lois-post-bac, L2g)
 		'confidence',
 		{
@@ -603,6 +615,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'test',
 	// `.confiance` (lois-post-bac, L2g) : lit des noms de listes et des données
 	'confidence',
+	// `.classes` (lois-post-bac, L3b) : lit un nom de liste, un pas ou des bornes
+	'classes',
 	'binomial',
 	'geometric',
 	'uniform',

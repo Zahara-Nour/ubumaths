@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3775 (L3a mergée)._
+_Mis à jour le 2026-12-08, L3b revue et corrigée, PR à ouvrir._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (« je suis tes recos », Q-L3-1 à Q-L3-9) ; L3a mergée (#3775 : mode, deux moitiés, coefficient de variation, covariance).
-- **Prochaine action** : L3b — `.classes` et histogramme réglable (phase 0 du lot 3 § 3, Q-L3-1 (a)), worktree `ubumaths-wt-lois-post-bac-l3b`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
-- **Worktree / branche** : aucun (retiré après merge).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a mergée (#3775) ; L3b (`.classes` et histogramme réglable) codée, testée, revue (Sonnet) faite et son finding corrigé ; PR ouverte (CI en cours).
+- **Prochaine action** : `git merge origin/main` dans le worktree (6 commits de retard), `pnpm check:incremental`, push, ouvrir la PR L3b, CI verte → merger ; puis L3c — diagramme en points (phase 0 du lot 3 § 4, Q-L3-4 (a)). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien. Tranché le 2026-12-08 (« je te suis ») : `.classes L` sans pas gardée ; plafond des actions d'une carte de liste à 14 accepté ; points mineurs de la revue laissés.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM) ; le bloc ```histogramme s'arrête à 20 classes (`STAT_CHART_LIMITS.classes`).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3b`, `feat/lois-post-bac-l3b`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -507,6 +507,18 @@ Worktree `ubumaths-wt-lois-post-bac-l3a`, branche `feat/lois-post-bac-l3a` (phas
 - Revue (Sonnet) : un finding corrigé — moyenne nulle à l'arrondi flottant près (`.stats 0,1 ; 0,2 ; −0,3` : « Moyenne = 0 » et un coefficient de 10¹⁸ %) : `variationCoefficient` compare la moyenne à la plus grande valeur absolue (10⁻⁹ près). Laissé : « Modes : 1 ; 2 et 3 (effectif 1 chacune) » pour des effectifs tous à 1 (cohérent).
 - Vérifié : 15 tests (`indicateurs-l3a.test.ts`), 12 (`web-repl-engine-indicateurs.test.ts`), suites mathAST/cli, atelier, conduite, math-terminal, statistiques vertes ; `test:verifs` ordi-chrome (« mode, deux moitiés… »), captures regardées : ordinateur, téléphone 390 px, `.ajustement`.
 
+## PR L3b — `.classes` et histogramme réglable (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3b`, branche `feat/lois-post-bac-l3b` (phase 0 du lot 3 § 3, Q-L3-1 (a)).
+
+- `statistics/grouping.ts` : `groupIntoClasses` (pas + début, ou bornes ; valeur sur une borne → classe qui commence là ; dernière classe fermée si le maximum tombe sur sa borne ; refus au-delà de 50 classes), `defaultClassWidth` (plus petite largeur 1, 2 ou 5 × 10ᵏ qui donne au plus 12 classes).
+- `atelier/classes-command.ts` : `.classes L pas 5`, `pas 5 de 0`, `: 0 ; 5 ; 10 ; 20`, et `.classes L` seule (les classes de départ de la carte : ajout hors phase 0, gardé par David le 2026-12-08). Tableau classe / effectif / fréquence (densité si les largeurs diffèrent), même texte dans `pnpm math` ; histogramme par le parseur du bloc. Le bloc s'arrête à 20 classes : au-delà, des classes de même largeur gardent leur dessin (données substituées), étiquettes de bornes espacées (`boundTicks`, 11 au plus) ; classes inégales au-delà de 20 : le tableau et « Histogramme impossible : … ».
+- Carte : action « Histogramme » (liste de nombres seulement), genre `histogramme` de `toggleChart`, caché si la liste devient qualitative. `components/atelier/ListHistogram.svelte` : curseurs largeur / début en unités entières (unité = largeur de départ ÷ 10 si elle s'écrit 1 × 10ᵏ, sinon 10ᵏ), début entre « minimum − largeur + 1 unité » et le minimum ; rien dans l'historique ni dans « Annuler » ; « Écrire » joue `.classes L pas 2 de 150` dans la console (`desk.write`, comme la vue Géométrie).
+- Revue (Sonnet) : un finding corrigé — étendue infinie (`-1e308 ; 1e308`) : `defaultClassWidth` bouclait sans fin (onglet figé) ; garde dans `defaultClassWidth` et refus dans `groupableValues`, deux tests. Laissés (mineurs) : bornes en notation `1e-7` ou au-delà de 4 décimales → « Histogramme impossible » (tableau juste) ; minimum à 10⁻⁹ sous un multiple de l'unité ; message « Écrit dans la console. » qui reste si la liste change ; dernière classe fermée `[a ; b]` dans le texte mais `[a ; b[` sous l'axe (comme le bloc).
+- **Plafond des actions d'une carte de liste : 13 → 14** (tests `partner-actions`, `comparer`), conséquence de l'action « Histogramme » validée en Q-L3-1 (a). Accepté par David le 2026-12-08.
+- Doc : `statistiques.md`, `atelier-syntaxe.md`, `atelier.md`, `conduite.md`.
+- Vérifié : 20 tests (`grouping.test.ts`), 23 (`classes-commande.test.ts`), 2 de composant (`DataView.svelte.test.ts`) ; suites atelier, conduite, mathAST/cli, statistiques, ubumark, nœuds markdown vertes ; `pnpm math` joué à la main ; `test:verifs` ordi-chrome (« .classes et l'histogramme réglable »), captures regardées : `.classes` pas 5, bornes inégales (carreaux), 37 classes (étiquettes espacées), carte avant / après curseur, téléphone 390 px.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -542,3 +554,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : phase 0 du lot 3 écrite (indicateurs de D8, `.classes` et histogramme réglable, diagramme en points, boîtes côte à côte, nuage aux points qu'on déplace, carrés des écarts, TCL, `.centrer`, `.tirer`) ; questions Q-L3-1 à Q-L3-9 posées à David.
 - 2026-12-08 : phase 0 du lot 3 validée par David (« je suis tes recos ») : Q-L3-1 à Q-L3-9 selon la reco ; lot 3 découpé en 8 PR (L3a à L3h).
 - 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
+- 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).

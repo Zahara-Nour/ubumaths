@@ -1147,6 +1147,61 @@ describe('diagramme d’une liste', () => {
 		expect(live()).toBe('Diagramme de L retiré.');
 	});
 
+	// lois-post-bac, L3b (phase 0 du lot 3 § 3) : l'histogramme réglable
+	it('« Histogramme » : classes de départ, curseurs, annonce', async () => {
+		const atelier = new Atelier();
+		atelier.create({
+			kind: 'list',
+			name: 'L',
+			definition: '151 ; 152 ; 155 ; 163 ; 170 ; 177 ; 182 ; 188'
+		});
+		const { container } = await render(AtelierContainer, { atelier, ephemeral: true });
+		await settle();
+		const live = () => container.querySelector('[data-annonce]')?.textContent?.trim();
+
+		await clickAction(container, 'Histogramme');
+		await settle();
+		await new Promise((r) => setTimeout(r, 50));
+
+		expect(container.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Données');
+		expect(live()).toBe('Histogramme de L affiché dans l’onglet Données.');
+		const chart = chartOf(container, 'L');
+		// Largeur 5, de 150 à 190 : 8 classes
+		expect(chart?.querySelectorAll('.stat-rectangle').length).toBe(8);
+		const thumbs = [...(chart?.querySelectorAll('[role="slider"]') ?? [])];
+		expect(thumbs.map((t) => t.getAttribute('aria-label'))).toEqual([
+			'Largeur des classes de L',
+			'Début de la première classe de L'
+		]);
+		expect(thumbs[0].getAttribute('aria-valuetext')).toBe('largeur 5');
+		expect(chart?.querySelector('code')?.textContent).toBe('.classes L pas 5 de 150');
+	});
+
+	it('le curseur de largeur ne change que le dessin ; « Écrire » pose la ligne', async () => {
+		const atelier = new Atelier();
+		atelier.create({
+			kind: 'list',
+			name: 'L',
+			definition: '151 ; 152 ; 155 ; 163 ; 170 ; 177 ; 182 ; 188'
+		});
+		atelier.toggleChart('L', null, 'histogramme');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+		const width = chart?.querySelector('[role="slider"]') as HTMLElement;
+
+		// Une flèche à droite : largeur 6, début au multiple de 6 au-dessous de 151
+		width.focus();
+		await userEvent.keyboard('{ArrowRight}');
+		await settle();
+		expect(width.getAttribute('aria-valuetext')).toBe('largeur 6');
+		expect(chart?.querySelector('code')?.textContent).toBe('.classes L pas 6 de 150');
+		expect(chart?.querySelector('[role="status"]')?.textContent).toBe('');
+
+		await page.getByRole('button', { name: 'Écrire', exact: true }).click();
+		await settle();
+		expect(chart?.querySelector('[role="status"]')?.textContent).toBe('Écrit dans la console.');
+	});
+
 	it('le diagramme nomme sa liste, et la partenaire des effectifs', async () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'list', name: 'L', definition: '2 ; 3' });

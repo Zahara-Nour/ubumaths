@@ -2,7 +2,7 @@
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
-  - 'src/lib/atelier/{chart,compare,desk.svelte,filter,simulate}.ts'
+  - 'src/lib/atelier/{chart,classes-command,compare,desk.svelte,filter,simulate}.ts'
   - 'src/lib/mathAST/cli/core/{law-commands,law-lines,law-calls}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
@@ -42,6 +42,7 @@ le module voulu.
 | `src/lib/statistics/describe.ts`              | Série brute / à effectifs : `Summary`, tableau d'effectifs, fréquences de catégories                                                                                                       |
 | `src/lib/statistics/more-indicators.ts`       | Mode, quartiles des deux moitiés (comparaison avec certaines calculatrices), coefficient de variation : `.stats` seulement                                                                 |
 | `src/lib/statistics/classes.ts`               | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                          |
+| `src/lib/statistics/grouping.ts`              | Regrouper une liste brute en classes (pas et début, ou bornes écrites) ; largeur de départ ronde : `.classes` et l'histogramme réglable (L3b)                                              |
 | `src/lib/statistics/cumulative.ts`            | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                          |
 | `src/lib/statistics/cross-table.ts`           | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                            |
 | `src/lib/statistics/fit.ts`                   | `fitAffine` : moindres carrés en flottants, paires complètes (atelier)                                                                                                                     |
@@ -108,6 +109,15 @@ _Vérifié le 2026-12-08._
   `variationCoefficient` (σ / moyenne en %, null si la moyenne n'est pas strictement positive,
   Q-L3-2). **Les quartiles de l'Atelier restent ceux du programme** : `.stats` n'écrit les deux
   moitiés qu'à côté, et seulement quand ils diffèrent. Ni la vue Données ni les blocs ne les écrivent.
+- `grouping.ts` (lois-post-bac, L3b ; D6, D8) : `groupIntoClasses(values, spec)` regroupe une
+  liste brute, par un pas (`{ kind: 'step', width, start? }`, la première classe au multiple du
+  pas au-dessous du minimum sans `start`) ou des bornes (`{ kind: 'bounds', bounds }`). Une valeur
+  sur une borne va dans la classe qui commence là ; le maximum sur la dernière borne va dans la
+  dernière classe, alors **fermée** (`lastClosed`). Refus : pas nul ou négatif, bornes non
+  croissantes, valeurs hors des classes (« 3 valeurs sont hors des classes : 2, 25, 31. », dix
+  citées au plus), plus de 50 classes (`MAX_GROUPED_CLASSES`). Les bornes passent par
+  `cleanDecimal` (12 chiffres significatifs : 0,1 × 3 = 0,3). `defaultClassWidth` : la plus petite
+  largeur 1, 2 ou 5 × 10ᵏ qui donne au plus 12 classes (1 si toutes les valeurs sont égales).
 - `crossTable(counts, mode)` : modes `effectifs`, `fréquences`, `fréquences par ligne`,
   `fréquences par colonne` (`CrossTableMode`) ; `null` dans une case quand le total de sa ligne
   ou colonne est nul.
@@ -412,6 +422,15 @@ _Vérifié le 2026-12-08._
     (σ / moyenne) » en dernier (espace insécable avant %) ; dans `.ajustement` / `.linreg`, sans
     changement de variable, « Covariance cov(x ; y) = … (division par n) » après r. Le bloc
     ` ```nuage `, la vue Données et l'action « Ajustement affine » ne changent pas (Q-L3-3).
+    **Regrouper en classes** (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
+    (`atelier/classes-command.ts`, syntaxe dans [atelier-syntaxe.md](atelier-syntaxe.md)) et
+    l'action « Histogramme » de la carte d'une liste de nombres (vue Données,
+    `components/atelier/ListHistogram.svelte`). Le dessin passe par le parseur du bloc
+    ` ```histogramme ` ; au-delà de ses 20 classes, des classes de même largeur gardent leur dessin
+    (le bloc est lu sur ses 20 premières, puis reçoit toutes les classes), et `boundTicks`
+    (`stat-chart-scene.ts`) n'écrit qu'une étiquette de borne sur `stride` (11 au plus). Le bloc,
+    à 20 classes au plus, ne change pas. Classes inégales au-delà de 20 : le tableau, et
+    « Histogramme impossible : … » à la place du dessin.
 
 _Vérifié le 2026-12-08._
 
@@ -515,13 +534,14 @@ _Vérifié le 2026-12-08._
 
 ## Tests
 
-`pnpm test:server src/lib/statistics/__tests__/` (20 fichiers) :
+`pnpm test:server src/lib/statistics/__tests__/` (21 fichiers) :
 
 | Fichier                                         | Couvre                                                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `summary.test.ts`                               | quartiles du programme, effectifs, pourcentages, refus situés                                                       |
 | `describe-and-fit.test.ts`                      | `describeList`, `fitAffine`                                                                                         |
 | `classes.test.ts`                               | classes, interpolation, contiguïté                                                                                  |
+| `grouping.test.ts`                              | regrouper une liste : pas, début, bornes, valeur sur une borne, dernière classe fermée, refus, largeur de départ    |
 | `categories.test.ts`, `cross-table.test.ts`     | qualitatives, tableau croisé                                                                                        |
 | `bivariate.test.ts`, `variable-change.test.ts`  | deux variables exactes, changements de variable                                                                     |
 | `random-variable.test.ts`                       | loi finie, `Fraction`                                                                                               |

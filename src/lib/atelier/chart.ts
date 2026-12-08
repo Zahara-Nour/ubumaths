@@ -25,8 +25,12 @@ import { STAT_CHART_LIMITS, type StatChartNode } from '#lib/ubumark/types/stat-c
 // Types
 // =============================================================================
 
-/** Le genre de diagramme d'une liste : la v1 n'a que les bâtons ; circulaire pour une liste qualitative */
-export type ListChartKind = 'barres' | 'circulaire';
+/**
+ * Le genre de diagramme d'une liste : la v1 n'a que les bâtons ; circulaire pour
+ * une liste qualitative ; histogramme réglable pour une liste de nombres
+ * (lois-post-bac, L3b, dessiné par `classes-command.ts`)
+ */
+export type ListChartKind = 'barres' | 'circulaire' | 'histogramme';
 
 export type ListChart =
 	| {
