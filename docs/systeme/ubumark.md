@@ -2662,15 +2662,16 @@ _Vérifié le 2026-12-08._
 (`SolideSpec.repere`, type `SolideRepere` : `origin` et `axes`, le bout de chacun des trois vecteurs ; clé
 absente → pas de champ) ; parenthèses autour facultatives. Lecture (`readRepere`) : une origine, trois
 vecteurs entre points nommés **qui partent tous de l'origine**, pas dans un même plan (volume rapporté à la
-taille du solide). Le repère s'appuie sur les sommets et sur les points déclarés par `milieu` ou `centre`
-**avant le premier point à coordonnées** : jamais sur un point à coordonnées, ni sur un point déclaré après
+taille du solide). Le repère s'appuie sur les sommets et sur les points déclarés sans coordonnées (milieu,
+centre, intersection…) **avant le premier point à coordonnées** : jamais sur un point à coordonnées, ni sur un point déclaré après
 (phrase dédiée, `pointsAfterCoords`). Refusé : solide rond, sommets sans nom, `section:` dans le même bloc ;
 va avec `tracer:` (outil n° 74). Point par coordonnées : `points: M (1 ; 0,5 ; 1)` → `SolidePoint.coords` (le repère et `values`),
 `of` vide, `label` « de coordonnées (1 ; 0,5 ; 1) » ; `solidePoints3` le place en origine + x × premier
 vecteur + y × deuxième + z × troisième. Les éléments de `points:` se séparent aux virgules **hors
 parenthèses** (`splitItems` : `0,5` reste entier) ; coordonnées séparées par `;`, virgule ou point décimal,
 négatifs permis (`-` ou `−`), au plus 3 décimales. Refusé : coordonnées sans `repere:`, deux ou quatre
-coordonnées, point hors du solide agrandi de `DROITE_OVERHANG` × sa plus grande dimension (boîte du solide).
+coordonnées, point qui dépasse le plan d'une face de plus de `DROITE_OVERHANG` × la plus grande dimension
+(`solideHull`, `beyondFace` : le solide est convexe, sa boîte ne suffirait pas).
 Un `repere:` mal écrit ne donne qu'une erreur, la sienne (les points à coordonnées se taisent). Le point sert
 ensuite comme un autre dans `vecteurs:`, `droites:`, `plans:` et les milieux. Scène : les trois vecteurs du
 repère sont trois flèches de `SolideScene.arrows`, après celles de `vecteurs:` et avant les petites flèches
@@ -2732,7 +2733,7 @@ sa hauteur (`min(100%, (100dvh − 9rem) × largeur / hauteur)`). C'est le même
 (snippet `figure`) depuis la même rotation : la grande figure s'ouvre sous l'angle de la petite, tourne si elle
 tourne (doigt, souris, flèches, « Vue de départ »), et la petite garde l'angle laissé. Rien n'est replacé : noms,
 traits et cotes grossissent avec le dessin. Une figure à tourner garde son cadre fixe : sur un téléphone, elle
-gagne environ un tiers, une figure fixe presque le double. Fermeture : croix « Fermer », appui à côté, Échap (sur
+gagne environ un tiers, une figure fixe presque le double (non vérifié le 2026-12-08). Fermeture : croix « Fermer », appui à côté, Échap (sur
 une figure tournée, Échap ramène d'abord la vue de départ) ; le clavier revient sur le bouton. Un autre bloc
 (nouvelle question) referme la fenêtre, qui ne se rouvre pas seule si le premier revient (`enlarged` : un
 `$derived` remis à faux quand `node.source` change). **Pas de bouton** dans un choix à cocher, liste corrigée
@@ -2746,7 +2747,7 @@ reprend la main à la fermeture.
 **Figure que l'on peut tourner** (chantier [solides-3d](../archive/wip/solides-3d-progress.md), lot 2,
 [ADR 0045](../adr/0045-figures-de-l-espace-qui-tournent.md), `solide-tourner.test.ts`,
 `SolideTourner.svelte.test.ts`) — `tourner: oui | non` (éteint par défaut) → `SolideSpec.rotate` (`true`, ou
-absent). Pour l'instant : polyèdres (cube, pavé, prisme, pyramide) avec sommets, `points:`, `vecteurs:`,
+absent). Toutes les formes : polyèdres (cube, pavé, prisme, pyramide) avec sommets, `points:`, `vecteurs:`,
 `marquer:`, `cachees:` ; cylindre, cône, boule (lot 3, plus bas) ; `section:` et `cotes:` (lot 4, plus bas) ;
 figure à geste `tracer:` (lot 5, plus bas).
 Une ligne `tourner:` qu'on ne peut pas suivre (valeur autre que `oui` / `non`) **ne met pas le bloc en erreur** : la phrase va dans `EspaceNode.rotationErrors` (jamais dans
@@ -2755,19 +2756,21 @@ l'auteur lit la phrase au-dessus de la figure (`SolideRotationNote.svelte`, cont
 bloc faux par ailleurs garde ses seules erreurs. Scène : `buildSolideScene(spec, vue)` (`vue` : `EspaceVue` du
 moteur) dessine le polyèdre vu de là, avec les mêmes règles que le dessin fixe (tirets par `hiddenEdges`, noms
 par `freeDirection` / `firstFree`), dans un **cadre fixe** : échelle du dessin fixe, centre du solide (pivot) au
-milieu d'un carré de demi-côté `max(plus grande distance centre → point, demi-étendue du dessin fixe) × échelle
-
-- TURN_PAD`, où la figure tient sous tous les angles de la vue droite — `width`et`height`ne dépendent pas de`vue`, la page ne bouge pas. À `VUE_DE_DEPART`, c'est le dessin fixe déplacé en bloc. Sans `vue`(PDF, bloc sans
-la clé, solide rond coupé ou coté) : le dessin fixe, inchangé. Un vecteur vu par le bout se réduit à un point (pas de
-division par zéro dans`arrowOf`). Écran (`Solide.svelte`) : la vue est un état du composant, attaché au
-texte du bloc (`node.source`) — un autre bloc repart de la vue de départ, rien n'est enregistré ni envoyé.
-Glisser (pointeur capturé, seuil de 4 px, `touch-action: none`: la page ne défile pas sous le doigt) appelle`turnVue`(0,012 rad par pixel) ; au premier mouvement,`oblique` descend de 1 à 0 en 250 ms (passage de la
-cavalière à la vue droite), immédiat si l'appareil demande moins d'animations ; pendant ce passage, le SVG ne
-rogne rien (`overflow: visible`). Clavier : la figure est atteignable (`tabindex="0"`), les flèches tournent de
-  15°, Échap ramène à la vue de départ. Sous la figure, une ligne de hauteur réservée : « Figure à tourner » au
-  repos, le bouton « Vue de départ » dès qu'elle a tourné (retour animé en 350 ms, le clavier reste sur la
-  figure). Nom accessible : celui du dessin fixe, plus « figure que l'on peut tourner ». Chat des élèves : rendu
-  restreint, aucun bloc spécial, donc pas de rotation.
+milieu d'un carré de demi-côté
+`max(plus grande distance centre → point, demi-étendue du dessin fixe) × échelle + TURN_PAD` (0,75 cm), où la figure tient sous tous les angles de la vue droite — `width` et `height` ne
+dépendent pas de `vue`, la page ne bouge pas. À `VUE_DE_DEPART`, c'est le dessin fixe déplacé en bloc. Sans
+`vue` (PDF, bloc sans la clé) : le dessin fixe, inchangé. Un vecteur vu par le bout se réduit à un point (pas de
+division par zéro dans `arrowOf`). Écran : la vue est un état de `createSolideRotation`
+(`solide-rotation.svelte.ts`, lot 5 ci-dessous), attaché au texte du bloc (`node.source`) — un autre bloc
+repart de la vue de départ, rien n'est enregistré ni envoyé. Glisser (pointeur capturé, seuil de 4 px,
+`touch-action: none` : la page ne défile pas sous le doigt) appelle `turnVue` (0,012 rad par pixel) ; au
+premier mouvement, `oblique` descend de 1 à 0 en 250 ms (passage de la cavalière à la vue droite), immédiat si
+l'appareil demande moins d'animations ; le SVG d'une figure à tourner ne rogne rien (`overflow: visible`).
+Clavier : la figure est atteignable (`tabindex="0"`), les flèches tournent de 15°, Échap ramène à la vue de
+départ. Sous la figure, une ligne de hauteur réservée : « Figure à tourner » au repos, le bouton « Vue de
+départ » dès qu'elle a tourné (retour animé en 350 ms, le clavier reste sur la figure). Nom accessible : celui
+du dessin fixe, plus « figure que l'on peut tourner ». Chat des élèves : rendu restreint, aucun bloc spécial,
+donc pas de rotation.
 
 **Vecteur à tracer sur une figure que l'on peut tourner** (lot 5, `SolideGesteTourner.svelte.test.ts`,
 `solide-gestes.test.ts`, comportements 38 à 52 du journal) — `tourner: oui` vaut avec `tracer:`. L'état et les
@@ -2820,7 +2823,7 @@ et coupe de la boule : un ovale de même aplatissement que les bases (boule : ce
 centre, sans étirement) ; coupe du cylindre parallèle à l'axe : rectangle qui tourne autour de l'axe (largeur ×
 |cos yaw|), comme le rayon coté — seuls cas où `vue.yaw` change le dessin d'un solide rond. **Noms** : ceux des
 points de la section (IJKL) sont tenus pendant la rotation comme les autres ; `labelOffsets` compte une place
-par nom (sommets, section, points, vecteurs, dans cet ordre), jamais pour une cote, et existe dès la vue de
+par nom (sommets, section, points, vecteurs, droites, dans cet ordre), jamais pour une cote, et existe dès la vue de
 départ d'une figure cotée. L'angle libre d'un nom (`freeDirection`) se calcule dans le repère du dessin fixe
 (`fixedVertices`), figure tournée comprise : deux angles libres égaux (sommets D et F d'un pavé) sont
 départagés par le dernier chiffre, qui doit être le même au repos que dans le dessin fixe — sinon le nom
@@ -2829,10 +2832,11 @@ que les noms se replacent, les cotes et le renvoi sont ceux du repos (`coteLabel
 
 **Noms tenus pendant la rotation** (demande de David après essai, 2026-11-26 : recalculés à chaque image, ils
 sautaient d'un côté à l'autre de leur point). Une scène tournée rend `labelOffsets` : la place de chaque nom de
-`labels` par rapport à son point d'attache (sommet, point déclaré, milieu du vecteur) ; absente du dessin fixe.
+`labels` par rapport à son point d'attache (sommet, point déclaré, milieu du vecteur, bout de la droite) ;
+absente du dessin fixe.
 Redonnées à `buildSolideScene(spec, vue, held)`, ces places sont appliquées telles quelles au lieu d'être
 cherchées (`nameAt`) ; toutes ou aucune (un nombre de places qui n'est pas celui des noms : placement habituel).
-`Solide.svelte` : `holdNames()` au début d'un mouvement (glissement, flèche du clavier, retour à la vue de
+`solide-rotation.svelte.ts` : `holdNames()` au début d'un mouvement (glissement, flèche du clavier, retour à la vue de
 départ) garde les places du moment ; `settleNames()` à l'arrêt (doigt levé, touche relâchée ou figure quittée,
 fin du passage à la vue droite, fin du retour) fait glisser les noms en 150 ms vers les places de la vue, d'un
 coup si l'appareil demande moins d'animations. Pendant la rotation, un nom tenu peut donc passer sur un trait.
@@ -2857,7 +2861,7 @@ posée par le générateur ; réponse de l'élève `A/G` (noms de l'origine puis
 `A/B|D/C|E/F|H/G`) ; juge `isSolideAnswerCorrect` : l'un des couples. Correction (`solideSolutionVector`) :
 depuis l'origine imposée, sinon depuis le premier point du premier vecteur de la combinaison (s'il la porte,
 sinon le premier couple juste). Phrases (`solideVectorMistake`) : « Il faut placer l’origine et l’extrémité. »
-(origine imposée : « Il faut placer l’extrémité. ») ; « Ton origine et ton extrémité sont au même endroit. » ;
+(origine déjà posée, par l'élève ou d'office : « Il faut placer l’extrémité. ») ; « Ton origine et ton extrémité sont au même endroit. » ;
 « Ta flèche va dans le mauvais sens. » ; « Ta flèche ne part pas de l’origine imposée. » ; sinon « Ta flèche
 représente $\overrightarrow{AC}$, pas $\overrightarrow{AB}+\overrightarrow{AD}-\frac{1}{2}\overrightarrow{AE}$. »
 (`combinationLatex`, formules `$…$` ; un vecteur nommé s'écrit $\vec{u}$, `w1` → $\vec{w_{1}}$). PDF : le solide seul ; `solved` ajoute la flèche juste aux vecteurs
@@ -2867,13 +2871,16 @@ donnés, en vert (dernière des flèches de `buildSolideScene`). **Corrigé dess
 
 À l'écran (`SolideGeste.svelte`, `Espace.svelte` l'aiguille dès que `spec.task` existe et que le bloc est sans erreur ;
 `FillBlanksInput` et `BuildAnswer` reconnaissent `construire: 'solide'`) : le solide de `Solide.svelte`, et sur chaque
-point cliquable un anneau avec une zone de toucher de ~15 px (`role="button"`, « Point A », `aria-pressed` ; « Point A,
-origine » une fois posé). Toucher pose l'origine, puis l'extrémité ; boutons « Origine » / « Extrémité » (choix de ce
+point cliquable un anneau avec une zone de toucher de rayon `HIT_RADIUS` (0,45 cm, réduit à la moitié de l'écart
+entre deux points proches à l'écran) (`role="button"`, « Point A », `aria-pressed` ; « Point A, origine » ou
+« Point A, extrémité » une fois posé). Toucher pose l'origine, puis l'extrémité ; boutons « Origine » / « Extrémité » (choix de ce
 que pose le prochain toucher) et « Effacer » ; origine imposée : A posée d'office, ni toucher ni bouton
 « Origine » / « Extrémité » (il n'y a rien à choisir), seul « Effacer » reste. La flèche de l'élève est dessinée par `solideArrowBetween` (bleu), dès que les deux bouts sont distincts.
 Rien n'est émis avant un toucher (la case reste vide) et le cadre, le dessin, les noms ne donnent aucune réponse.
 Faux : la phrase (`InlineMarkdown`, formules rendues) et un second dessin « Correction » avec la flèche juste en vert ;
 bonne réponse / verso de la copie : la flèche juste seule (`solution`).
+
+_Vérifié le 2026-12-08._
 
 **Patron d'un solide** (chantier [solides](../archive/wip/solides-progress.md), lot 4 : affichage, § 9 du journal) —
 `src/lib/ubumark/__tests__/espace/patron-*.test.ts` :

@@ -18,6 +18,7 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/contenu/notebooks/**'
   - 'src/routes/api/python-*/**'
   - 'src/routes/api/profile/python-settings/**'
+verifie: 2026-12-08
 ---
 
 # Python Ecosystem — UbuMaths
@@ -38,6 +39,8 @@ L'ensemble fonctionne **100% client-side** via Pyodide (CPython 3.12 compilé en
 | [Exercises](#4-exercises)               | `/python-exercises` | API + UI exercices avec validation V2 (AST + behavior orthogonaux) | ✅     |
 | [Examples Library](#5-examples-library) | _(dans Playground)_ | 100 exemples curés en 10 catégories                                | ✅     |
 | [Cloud Files](#6-cloud-files)           | _(dans Playground)_ | Sauvegarde DB + assignation enseignant→classe                      | ✅     |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -60,7 +63,11 @@ L'ensemble fonctionne **100% client-side** via Pyodide (CPython 3.12 compilé en
 - **NumPy** — calcul numérique (à l'import)
 - **Matplotlib** — visualisation, backend AGG (à l'import)
 - **SymPy** — calcul symbolique + LaTeX (à l'import)
-- **Plotly** — graphes interactifs (CDN à l'usage)
+- **Plotly** — paquet Python chargé à l'import ; Plotly.js (CDN `cdn.plot.ly`, v2.27.0) chargé à l'affichage par `PythonOutput`
+
+Le chargement passe par `loadPackagesFromImports` dans `pyodide.worker.ts` (aucun paquet préchargé : `INITIAL_PACKAGES` est vide).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -137,6 +144,8 @@ REPL Python complet en navigateur avec éditeur CodeMirror, sortie multi-format,
 - [progress/python-autocomplete-progress.md](../../archive/python-progress/python-autocomplete-progress.md)
 - [progress/python-lazy-loading-plan.md](../../archive/python-progress/python-lazy-loading-plan.md)
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 2. Notebook
@@ -145,29 +154,31 @@ REPL Python complet en navigateur avec éditeur CodeMirror, sortie multi-format,
 
 Interface Jupyter/Colab-like avec cellules code+markdown+checkpoint, exécution séquentielle, partage classe, export PDF, templates clonables, mode présentation plein écran.
 
-| Fonctionnalité                 | Détails                                                                                                      |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Cellules                       | Code (CodeMirror) + Markdown (`MarkdownEditor` split-view) + Checkpoint                                      |
-| Exécution                      | File d'attente séquentielle, contexte persistant (`notebook_${id}`)                                          |
-| Raccourcis                     | Maj+Entrée, Ctrl/Cmd+Entrée, Alt+Entrée, Ctrl/Cmd+S ; Échap quitte l'édition d'une cellule markdown          |
-| Statuts                        | `In [ ]`, `In [*]`, `In [N]` style Jupyter                                                                   |
-| Outputs                        | stream / error+traceback / display_data / execute_result + PNG matplotlib                                    |
-| Reset kernel                   | Vide le namespace Python (bouton « Réinitialiser », sans confirmation)                                       |
-| Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s)                                             |
-| Partage                        | `ShareNotebookDialog` enseignant→classes, toggle readonly                                                    |
-| Mode readonly                  | Seul l'auteur édite ; un carnet assigné en `readonly` reste exécutable                                       |
-| Carnet d'élève lu par un autre | Rendu restreint, exécution et export PDF refusés (`isForeignStudentNotebook`, `notebook-foreign-content.ts`) |
-| Import/Export                  | Format `.ipynb` Jupyter natif (tests d'import et d'export)                                                   |
-| **PDF export**                 | Pipeline Typst (LaTeX + custom math + outputs + checkpoints), 4 options                                      |
-| **Mode présentation**          | Plein écran cellule-par-cellule via UbuSlides (`scaleContent:false`)                                         |
-| **Templates**                  | Gallery + clone + save-as (notebooks marqués `is_template`)                                                  |
-| **Vue élève prof**             | Toggle `previewMode` — le prof teste sans polluer les résultats                                              |
-| **Sommaire**                   | Outline auto à partir des headings markdown, navigation rapide                                               |
-| **Drag-and-drop**              | Réordonnance des cellules par glisser-déposer (`svelte-dnd-action`)                                          |
-| **Dirty indicator**            | Point bleu dans la gouttière à côté de `[In N]` après édition post-exécution                                 |
-| **Timer**                      | Badge "Exécution… Ns" pour les cellules de plus de 2s                                                        |
-| **Output fold**                | Sorties >20 lignes pliées (head+tail), bouton "Afficher N lignes masquées"                                   |
-| Limites                        | 200 cellules/notebook, 100 outputs/cellule, 50 notebooks/user (templates inclus)                             |
+| Fonctionnalité                 | Détails                                                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Cellules                       | Code (CodeMirror) + Markdown (`MarkdownEditor` split-view) + Checkpoint                                                 |
+| Exécution                      | File d'attente séquentielle, contexte persistant (`notebook_${id}`)                                                     |
+| Raccourcis                     | Maj+Entrée, Ctrl/Cmd+Entrée, Alt+Entrée, Ctrl/Cmd+S ; Échap quitte l'édition d'une cellule markdown                     |
+| Statuts                        | `In [ ]`, `In [*]`, `In [N]` style Jupyter                                                                              |
+| Outputs                        | stream / error+traceback / display_data / execute_result + PNG matplotlib                                               |
+| Reset kernel                   | Vide le namespace Python (bouton « Réinitialiser », sans confirmation)                                                  |
+| Autosave                       | Debounce 5s, defer pendant exécution, undo toast sur delete (8s)                                                        |
+| Partage                        | `ShareNotebookDialog` enseignant→classes, toggle readonly                                                               |
+| Mode readonly                  | Seul l'auteur édite ; tout lecteur non auteur est en lecture seule (cellules, « Tout exécuter », « Vérifier » inactifs) |
+| Carnet d'élève lu par un autre | Rendu restreint, exécution et export PDF refusés (`isForeignStudentNotebook`, `notebook-foreign-content.ts`)            |
+| Import/Export                  | Format `.ipynb` Jupyter natif (tests d'import et d'export)                                                              |
+| **PDF export**                 | Pipeline Typst (LaTeX + custom math + outputs + checkpoints), 4 options                                                 |
+| **Mode présentation**          | Plein écran cellule-par-cellule via UbuSlides (`scaleContent:false`)                                                    |
+| **Templates**                  | Gallery + clone + save-as (notebooks marqués `is_template`)                                                             |
+| **Vue élève prof**             | Toggle `previewMode` — le prof teste sans polluer les résultats                                                         |
+| **Sommaire**                   | Outline auto à partir des headings markdown, navigation rapide                                                          |
+| **Drag-and-drop**              | Réordonnance des cellules par glisser-déposer (`svelte-dnd-action`)                                                     |
+| **Dirty indicator**            | Point bleu dans la gouttière à côté de `[In N]` après édition post-exécution                                            |
+| **Timer**                      | Badge "Exécution… Ns" pour les cellules de plus de 2s                                                                   |
+| **Output fold**                | Sorties >20 lignes pliées (head+tail), bouton "Afficher N lignes masquées"                                              |
+| Limites                        | 200 cellules/notebook, 100 outputs/cellule, 50 notebooks/user (templates inclus)                                        |
+
+_Vérifié le 2026-12-08._
 
 ### V2 — Checkpoint cells (2026-06)
 
@@ -303,15 +314,19 @@ _Vérifié le 2026-12-08._
 - Double-clic pour entrer en édition, Escape pour sortir
 - V1 sans upload image bucket — les `![alt](url)` avec URL hébergées fonctionnent natively via le transpiler
 
+_Vérifié le 2026-12-08._
+
 ### Composants (`src/lib/components/notebook/`)
 
 **Base** : `NotebookView`, `NotebookToolbar`, `NotebookStatusBar`, `NotebookCell`, `CodeCell`, `MarkdownCell`, `CellGutter`, `CellOutputs`, `KeyboardShortcutsHelp`, `NotebookOutline`, `ShareNotebookDialog`, `NotebookPdfDialog`.
 
 **Checkpoints** : `CheckpointCell` (vue élève + bouton Vérifier + reveal indice), `CheckpointEditor` (édition prof avec 3 modes + textarea indice).
 
-**Présentation** (`presentation/`) : `NotebookCodeSlide`, `NotebookCheckpointSlide`.
+**Présentation** (`presentation/`) : `NotebookPresentation` (le `Deck`), `NotebookCodeSlide`, `NotebookCheckpointSlide`.
 
 **Templates** (`templates/`) : `TemplateGallery`, `TemplateCard`, `SaveAsTemplateDialog`.
+
+_Vérifié le 2026-12-08._
 
 ### Progression
 
@@ -337,6 +352,8 @@ _Vérifié le 2026-12-08._
 - [../../wip/notebook-templates-progress.md](../../archive/wip/notebook-templates-progress.md) — templates V1
 - [../../wip/notebook-ui-references.md](../../wip/notebook-ui-references.md) — benchmark Colab/Deepnote/Marimo + backlog UX
 - [../../wip/checkform-unified-progress.md](../../archive/wip/checkform-unified-progress.md) — cosmetic AST transformers (réutilisé par les checkpoints)
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -382,7 +399,9 @@ dans la trace (avant/arrière) via un scrubber.
 ### Dette / suites (settrace V1)
 
 - **Indicateur de boucle** (`LoopIndicator`) : `loops` vide depuis le passage à `sys.settrace` — à réimplémenter si besoin.
-- **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` — optimisable en un message `debug-record`.
+- **Perf** : record-then-replay pilote ~1000 aller-retours `postMessage` (un `debug-step` par pas, `PlaygroundExecutor.recordDebugSession`) — optimisable en un message `debug-record`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -392,7 +411,7 @@ dans la trace (avant/arrière) via un scrubber.
 
 Système d'exercices Python complet : création teacher, soumission élève (assignée + libre), validation côté client via Pyodide isolé, persistance des tentatives, mastery sticky, dashboards prof (résultats par exo, drill-down soumissions, vue par élève cross-exos) et dashboard élève ("Ma progression").
 
-> **État (2026-05-09)** : module pédagogiquement complet. Les éléments de la section TODO sont du backlog low-priority à reprendre après feedback prof réel — pas de nouvelle pédagogie à débloquer.
+> **État** : module pédagogiquement complet. Les éléments du backlog ci-dessous sont low-priority, à reprendre après feedback prof réel.
 
 ### Validation V2 — couches orthogonales (refactor 2026-05-10)
 
@@ -411,7 +430,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
      - dict ↔ dict (clés + valeurs récursives)
      - numérique : tolérance configurable via le champ optionnel `tolerance: { eps_abs, eps_rel }` (compare avec `|a-b| ≤ max(eps_abs, eps_rel * max(|a|, |b|))`). Indispensable pour les algorithmes utilisant des transcendantales (`math.exp`, `math.log`) qui ne sont **pas** mandatées correctly-rounded par IEEE 754 — Pyodide et l'environnement de référence peuvent diverger de quelques ULP.
      - sinon `==` strict (string, bool, None)
-   - **`'variable_check'`** — vérifie la valeur de variables du namespace après exécution du code de l'élève, sans imposer `print(...)`. Le teacher déclare `expected_vars: { x: 6, y: 7 }`, l'élève écrit `x = 2 * 3; y = x + 1` et c'est tout. Comparateur JS pur récursif (`validation/variable-compare.ts`) avec tolérance numérique, types stricts pour scalaires (`True ≠ 1`), tuple ≡ list au niveau JSON. Surface volontairement minimaliste : pas de stdin, pas de `setup_vars`, pas de `test_cases` multiples (utiliser `unit_test` pour ça). 42 tests unit + 13 tests Pyodide réels.
+   - **`'variable_check'`** — vérifie la valeur de variables du namespace après exécution du code de l'élève, sans imposer `print(...)`. Le teacher déclare `expected_vars: { x: 6, y: 7 }`, l'élève écrit `x = 2 * 3; y = x + 1` et c'est tout. Comparateur JS pur récursif (`validation/variable-compare.ts`) avec tolérance numérique, types stricts pour scalaires (`True ≠ 1`), tuple ≡ list au niveau JSON. Surface volontairement minimaliste : pas de stdin, pas de `setup_vars`, pas de `test_cases` multiples (utiliser `unit_test` pour ça). 42 tests unitaires + 14 tests Pyodide réels.
    - **`'reference_solution'`** — test différentiel : le teacher fournit une solution de référence cachée (`reference_code`), et le worker compare la fonction de l'élève contre elle sur un mix de **cas fixes** (sentinelles teacher-curated, `expected` hardcodé) et de **cas générés aléatoirement** (couverture large, reproductible via `seed`). Au moins un des deux doit être présent. Cas fixes : toutes les erreurs remontées. Cas générés : stop au 1er échec (focus contre-exemple style Hypothesis). Args deep-copiés via `copy.deepcopy` avant chaque appel pour ne pas que reference et student se contaminent mutuellement. Pour chaque cas généré, la graine (`seed + i`) est refixée juste avant l'appel de la référence et juste avant celui de l'élève : une fonction qui tire au hasard (`randint`) voit les mêmes nombres des deux côtés (même ordre de tirage exigé). Les cas fixes ne refixent pas la graine. 13 tests Pyodide réels.
 
 **Pipeline** : si AST échoue → on s'arrête (`failed_layer: 'ast'`) ; sinon on exécute le behavior (`failed_layer: 'behavior'` ou `null` si tout passe). `ValidationResult.behavior_kind` indique quel kind a tourné (`'output' | 'unit_test' | 'variable_check' | 'reference_solution'`).
@@ -424,16 +443,16 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 **Ajouté 2026-05-13**. Mode d'édition où le teacher déclare des marqueurs `{{id | "default"}}` dans `starter_code` ; l'éditeur élève (`LockedPythonEditor.svelte` basé sur CodeMirror 6) rend ces zones surlignées + éditables, et **verrouille tout le reste** via `EditorState.transactionFilter`. Anti-triche paresseuse type `return 7` sur les exos `seuil()` parameterless.
 
-| Élément                          | Description                                                                                                             |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Parser (`utils/locked-zones.ts`) | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs, 38 tests                                       |
-| Composant élève                  | `LockedPythonEditor.svelte` — read-only outside zones, undo/redo passthrough, toast sur paste rejeté, bouton ↺ par zone |
-| Composant teacher                | Preview live dans `ExerciseForm.svelte` (debounce 500ms), aide à la syntaxe, banner rouge si marqueurs malformés        |
-| Server gate                      | `superRefine` sur `createExerciseSchema` + `updateExerciseSchema` — refuse les marqueurs malformés au save              |
-| Stockage                         | Marqueurs inline dans `starter_code` (TEXT) — aucun schéma DB additionnel                                               |
-| Single-line uniquement (V1)      | Le `transactionFilter` rejette les inserts contenant `\n`. Couvre 100% des `# à compléter` actuels du corpus Bac.       |
-| Anti-bypass                      | UI uniquement (free-tier Vercel : pas de validation serveur). Acceptable car aucun résultat n'a de poids académique.    |
-| Compatibilité                    | Orthogonal aux 5 stratégies. Exo sans marqueurs = `PythonEditor` classique (rétro-compat).                              |
+| Élément                          | Description                                                                                                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Parser (`utils/locked-zones.ts`) | `parseTemplate`, `reconstructCode`, `renderDefaults` — utilitaires purs, 38 tests                                                                                       |
+| Composant élève                  | `LockedPythonEditor.svelte` — read-only outside zones, undo/redo passthrough, toast sur paste rejeté, bouton ↺ par zone                                                 |
+| Composant teacher                | Preview live dans `ExerciseForm.svelte` (debounce 500ms), aide à la syntaxe, banner rouge si marqueurs malformés                                                        |
+| Server gate                      | `superRefine` sur `createExerciseSchema` + `updateExerciseSchema` — refuse les marqueurs malformés au save                                                              |
+| Stockage                         | Marqueurs inline dans `starter_code` (TEXT) — aucun schéma DB additionnel                                                                                               |
+| Single-line uniquement (V1)      | Le `transactionFilter` rejette les inserts contenant `\n`. Couvre 100% des `# à compléter` actuels du corpus Bac.                                                       |
+| Anti-bypass                      | UI uniquement (free-tier Vercel : pas de validation serveur). Acceptable car aucun résultat n'a de poids académique (« free-tier Vercel » : non vérifié le 2026-12-08). |
+| Compatibilité                    | Orthogonal aux 5 stratégies. Exo sans marqueurs = `PythonEditor` classique (rétro-compat).                                                                              |
 
 → Voir [../../wip/python-locked-zones-progress.md](../../archive/wip/python-locked-zones-progress.md)
 
@@ -441,7 +460,7 @@ Système d'exercices Python complet : création teacher, soumission élève (ass
 
 ### Tests cachés
 
-Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire).
+Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. Quand `true`, le worker redacte `input`/`expected`/`actual`/`diff` avant de renvoyer le résultat — l'élève voit le verdict mais pas l'oracle. Anti-hardcoding et anti-reverse-engineering. Le résultat caché ne garde que `passed`, `hidden` et l'éventuel `error` (`redactIfHidden`, `validation-core/runners.ts`). Zod refuse une config dont tous les test_cases sont cachés (au moins 1 visible obligatoire ; vaut aussi pour les cas fixes de `reference_solution`).
 
 ### Soumissions
 
@@ -452,7 +471,7 @@ Chaque test case (`output` ou `unit_test`) supporte un flag `hidden?: boolean`. 
 
 Le verdict est calculé **côté navigateur** (Pyodide) : il n'est pas re-vérifié côté serveur (la re-vérification, phase 1b, a été abandonnée et ses objets SQL supprimés par `20261016103000_python_recheck_supprime.sql`).
 
-Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code").
+Sur la page consultation, un panneau historique repliable affiche les 10 dernières tentatives de l'élève (icône succès/échec + numéro + date relative + badge "Libre" si applicable + bouton "Charger ce code", absent en mode zones verrouillées).
 
 ### Mastery automatique (Bloc B)
 
@@ -460,7 +479,7 @@ Statut sticky `mastered` (au moins 1 soumission correcte) ou `needs_review` (a e
 
 ### Page résultats prof (Bloc C)
 
-Route `/python-exercises/[id]/results` accessible aux profs auteur **OU** ayant assigné cet exo (le `eq('assigned_by', user.id)` est le seul gate authz côté load). Compose 4 sources DB en `StudentRow[]` : assignments + class_members + submissions + mastery. UI : 4 cards stats (élèves concernés / mastered / needs_review / not_started + % maîtrise), filtre par classe (MySelect, visible si >1 classe), table sortable par nom / tentatives / dernière activité, badges colorés.
+Route `/python-exercises/[id]/results` accessible aux profs auteur **OU** ayant assigné cet exo (pour un non-auteur, le `eq('assigned_by', user.id)` est le seul gate authz côté load). Compose 4 sources DB en `StudentRow[]` : assignments + class_members + submissions + mastery. UI : 4 cards stats (élèves concernés / mastered / needs_review / not_started + % maîtrise), filtre par classe (MySelect, visible si >1 classe), table sortable par nom / tentatives / dernière activité, badges colorés.
 
 Mapping mastery à 3 valeurs alignées sur la DB : `mastered` (sticky DB) / `needs_review` ("À retravailler", DB row OR submissions sans row) / `not_started` (rien). Mêmes mots et mêmes couleurs côté élève (page consultation) que côté prof. Bouton "Voir les résultats" sur la page consultation, visible uniquement aux profs avec accès (`canViewResults` calculé au load).
 
@@ -488,7 +507,7 @@ Les tags d'un exercice Python vivent dans la jonction unifiée `resource_tags` (
 - Submissions immutables (no UPDATE)
 - Étudiants ne voient jamais `solution_code` (RLS + strip API)
 - Validation 100% Zod (UUID, output comparison discriminated union, hidden refine "au moins 1 visible")
-- Isolation namespace Pyodide : chaque validation tourne dans un dict Python neuf (commit `4d39ceaf5`)
+- Isolation namespace Pyodide : chaque validation tourne dans un dict Python neuf
 - Tests cachés : redaction côté worker avant `postMessage` (les fields ne traversent pas la frontière)
 
 ### Composants UI
@@ -525,7 +544,7 @@ pnpm tsx scripts/test-exercise-round-trip.ts          # tous les exos
 pnpm tsx scripts/test-exercise-round-trip.ts <UUID>   # un seul
 ```
 
-Une diff vide garantit qu'éditer-puis-sauvegarder-sans-changement ne mute pas la DB. Cas surface attrapé par cette protection : un `.trim() || null` qui grignotait les `\n` finaux du `starter_code` (commit `77235b4a7`).
+Une diff vide garantit qu'éditer-puis-sauvegarder-sans-changement ne mute pas la DB. Cas surface attrapé par cette protection : un `.trim() || null` qui grignotait les `\n` finaux du `starter_code`.
 
 ### Corpus seedé
 
@@ -560,6 +579,8 @@ Des exercices Bac (2021-2025, académies françaises) ont été seedés en base 
 - [ ] **Tests API filtres GET list** (`tags`/`is_public`/`author_id`/`level`) — qualité technique pure, à traiter si bug remonte
 - [ ] **Custom comparator V2** — étendre `custom` à `unit_test`, server-side validation pour tests vraiment cachés. Niche : profs Python avancés avec besoin custom (logique non-equality)
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ### Usage hors des exercices — case « programme Python » des modèles de questions (outil 49, 2026-11-28)
@@ -580,6 +601,8 @@ runtime le détruit et en crée un autre (`onStuck`). Pas d'autocomplétion dans
 Jamais côté serveur : la case n'entre dans aucun contrôle noté. Test avec le vrai Pyodide :
 `src/lib/questions/python/__tests__/judge-python-case-real.svelte.test.ts` (motif `*-real`, hors CI
 ordinaire).
+
+_Vérifié le 2026-12-08._
 
 ## 5. Examples Library
 
@@ -644,6 +667,8 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 | `POST/DELETE/GET /[id]/assign`   | Assigner à des classes, retirer, lister |
 | `GET /api/python-files/students` | Vue enseignant des fichiers étudiants   |
 
+Aucune interface n'appelle `/assign` ni `/students` aujourd'hui (API seule) : seule l'interface élève des fichiers assignés (`PythonFileManager`) existe.
+
 ### UI
 
 - `PythonFileManager` — dialog avec onglets Mes fichiers / Fichiers assignés (élèves seulement) / Bibliothèque
@@ -653,6 +678,8 @@ Stockage Supabase des fichiers Python avec assignation enseignant→classe.
 ### Progression
 
 - [progress/python-files-progress.md](../../archive/python-progress/python-files-progress.md) — DB + API + UI
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -681,6 +708,8 @@ _Vérifié le 2026-12-08._
 ## Index chronologique
 
 → Voir [progress/INDEX.md](../../archive/python-progress/INDEX.md) pour le récap chronologique de tous les jalons (~100+ commits, 2025-12-04 → 2026-05-09).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -733,15 +762,17 @@ _(Mesures non vérifiées le 2026-12-08.)_
 
 **Avant lazy loading** : ~26MB / 5-10s (tous packages préchargés).
 
-Service Worker active : 0 réseau au 2e chargement.
+Service Worker active : 0 réseau au 2e chargement (cache-first sur `cdn.jsdelivr.net` et `cdn.plot.ly`, `static/service-worker.js`).
+
+_Vérifié le 2026-12-08 (mesures de taille et de durée exceptées)._
 
 ---
 
 ## Lacunes connues / TODO
 
 - [ ] Exercices : export CSV, realtime, custom comparator V2
-- [ ] a11y SVG canvas debug : 25 warnings supprimés via `svelte-ignore`, vraie accessibilité clavier/screen-reader pas implémentée — voir `docs/pratiques/warning-svelte.md`
-- [ ] Tests composants notebook (CheckpointCell ✅ ; les autres `.svelte` non testés, manuels)
+- [ ] a11y des SVG du debugger : seul un `aria-label` sur le diagramme mémoire (`MemoryDiagramView`), pas de navigation clavier ni lecteur d'écran dans les cartes et les flèches — voir `docs/pratiques/warning-svelte.md`
+- [ ] Tests composants notebook (`CheckpointCell`, carnet d'élève lu par autrui, sorties MIME restreintes, glisser-déposer ✅ ; les autres `.svelte` non testés, manuels)
 - [ ] Variable inspector sidebar dans notebook
 - [ ] Notebook search (find in cells)
 
@@ -752,7 +783,7 @@ Service Worker active : 0 réseau au 2e chargement.
 - [ ] « Run all above » sur les slides checkpoint (équivalent Jupyter)
 - [ ] Reset kernel button dans le header présentation
 - [ ] Refactor type union discriminée propre sur `NotebookCell` (élimine le cast `as CheckpointCell`)
-- [x] **Affichage tentatives élève sur le dashboard Résultats** (livré 2026-06-04 commit `b636e4df0` — compteur hybride DB + in-memory)
+- [x] **Affichage tentatives élève sur le dashboard Résultats** (livré — compteur hybride DB + in-memory)
 
 **Templates V2** :
 
@@ -774,3 +805,5 @@ Service Worker active : 0 réseau au 2e chargement.
 
 - [ ] Upload image vers bucket `notebook-images` (bucket dédié + RLS + service)
 - [ ] Système de variables (paramétrisation par élève, comme exos)
+
+_Vérifié le 2026-12-08._

@@ -2784,10 +2784,9 @@ _Vérifié le 2026-12-08._
 
 ### Session, persistance, URL
 
-**Avant l'ouverture : la silhouette** (`AtelierSilhouette.svelte`, chantier amelioration,
-2026-11-11). La page ne pose l'atelier qu'une fois `openLink(…)` résolu, dans le navigateur : le
-serveur ne rendait rien, et l'écran restait vide le temps du JS (≈ 3 s en 4G lente). Il rend
-désormais la silhouette, aux dimensions de l'atelier vide (rien ne saute à l'arrivée) : le titre
+**Avant l'ouverture : la silhouette** (`AtelierSilhouette.svelte`). La page ne pose l'atelier
+qu'une fois `openLink(…)` résolu, dans le navigateur ; en attendant, le serveur rend la silhouette,
+aux dimensions de l'atelier vide (rien ne saute à l'arrivée) : le titre
 `<h1>` et « Chargement de l'atelier… » (`role="status"`) pour les lecteurs d'écran, le reste
 `inert`, sans bouton ni champ. Elle ne rend pas l'atelier utilisable plus tôt. Limite connue : si
 le JS ne charge pas, la silhouette reste, sans message d'échec (le site entier exige le JS). ⚠️ Ses
@@ -2806,16 +2805,18 @@ dimensions recopient `AtelierContainer`, `ObjectPanel` et `ToolButton`. Test :
   (`grid.cells`, sans « ; », triés un par un par
   `salvageGrid`, réunies par `salvageState`) ; une version 1 se relit, ses listes placées en A, B…
   dans l'ordre des cartes. Sans la version 2, un onglet resté sur l'ancien code relirait l'état en
-  jetant la grille, puis l'enregistrerait. **Version 4** (2026-10-18, PR 3 de la géométrie) :
-  `inFigure` (𝒞f affichée dans la vue Géométrie) ; une version 3 se relit, rien n'y est
-  affiché. **Version 3** (2026-10-18, géométrie) : les types
+  jetant la grille, puis l'enregistrerait. **Version 3** (2026-10-18, géométrie) : les types
   `point` et `curve`, et `y` réservé — `migrateReservedNames` renomme un objet `y` à la première
   lettre libre de son type (ses cartes `y′`, `y⁻¹` avec lui), réécrit ce qui le cite (définitions
   sauf celles des courbes, premier terme d'une suite, formules de la grille, `renameInFormula`) et
   rend le renommage : `restore` le met dans son rapport (`renamed`), la session et `openLink` le
   disent (« « y » est désormais réservé aux équations : ton objet s'appelle maintenant k. »), la
   fusion le compte parmi les arrivants renommés en évitant aussi les noms de l'atelier qui reçoit. « Garder dans mon atelier » dit aussi le renommage d'un `y` de l'atelier personnel, relu à cette occasion (`MergeReport.migrated`, `ShareBar.svelte`).
-  Appliquée à toute relecture, quelle que soit la version. Chaque issue est nommée (`LoadOutcome`,
+  Appliquée à toute relecture, quelle que soit la version ; elle renomme aussi une valeur `u_3`
+  rangée à côté d'une suite ou fonction `u` (« « u_3 » se lit désormais u(3) : ton objet s'appelle
+  maintenant … »), sans réécrire les définitions qui la citent. **Version 4** (2026-10-18) :
+  `inFigure` (𝒞f affichée dans la vue Géométrie) ; une version 3 se relit, rien n'y est
+  affiché. Chaque issue est nommée (`LoadOutcome`,
   `SaveOutcome` : stockage indisponible, quota, trop volumineux…).
 - **Session** (`session.ts`) : sauvegarde différée de 500 ms sur `revision`, écrite aussi au
   `pagehide` ; l'événement `storage` signale une écriture d'un autre onglet. Tout ce qui doit être
@@ -2908,13 +2909,15 @@ SET_ASIDE_STORAGE_KEY)`) et les migrations à sa relecture par l'atelier (`y` re
   console seules ne suffisent plus ; absent d'un atelier reçu. Annulable depuis le lot 5 (voir
   « Annuler / Rétablir »).
 
+_Vérifié le 2026-12-08._
+
 ### Annuler / Rétablir (lot 5)
 
 Phase 0 : `docs/archive/wip/atelier-annuler-retablir-phase0.md` (validée par David le 2026-10-19). Une
 **pile de photos** (`history-stack.ts`, pur) : avant et après chaque étape, l'atelier tel que
-`serialize()` le range, plus les diagrammes affichés et la graine des tirages. Annuler remet la
-photo d'avant, Rétablir celle d'après, par la même voie que la relecture (`restore`) — sauf ce
-qu'une relecture remet à zéro et qu'une annulation garde : les lois des variables aléatoires et le
+`serialize()` le range, plus les diagrammes affichés, la graine des tirages et la provenance de
+chaque définition. Annuler remet la photo d'avant, Rétablir celle d'après, par la même relecture
+que `restore` mais sans vider la pile — sauf ce qu'une relecture remet à zéro et qu'une annulation garde : les lois des variables aléatoires et le
 repère de la vue Géométrie. Hors photo, donc jamais annulés : le réglage des angles, le mode de la
 console, le zoom du graphe, l'ouverture de la console, l'onglet.
 
@@ -2966,8 +2969,8 @@ console, le zoom du graphe, l'ouverture de la console, l'onglet.
 - **Jamais une étape** : une relecture (`restore` : chargement, autre onglet, lien reçu, qui
   **vide la pile**), un atelier ouvert par un lien `?f=` (`atelierFromCurves`, sous `untracked`),
   et ce qu'on passe à `untracked` (la carte prête à taper d'un atelier vide, B3).
-- **Plafond** : 100 étapes et 5 Mo de photos, la plus ancienne oubliée au-delà. Perdue au
-  rechargement.
+- **Plafond** : 100 étapes et 5 millions de caractères de photos (`DEFAULT_HISTORY_LIMITS`), la
+  plus ancienne oubliée au-delà, jamais la dernière. Perdue au rechargement.
 - **La barre** : Annuler (`Undo2`) et Rétablir (`Redo2`) à gauche ; le nom du bouton dit l'étape
   (« Annuler : supprimer f »), indisponible avec sa raison quand la pile est vide. Ctrl/⌘+Z annule,
   Ctrl+Y ou Ctrl/⌘+Maj+Z rétablit — **jamais dans un champ** (`FIELD_SELECTOR` : le champ annule sa
@@ -3014,6 +3017,8 @@ console, le zoom du graphe, l'ouverture de la console, l'onglet.
 - **Le rejeu d'un ancien historique** (`replayNow`) vide encore la pile (`restore`) : il contient
   lui-même des annulations, qu'une étape englobante ne saurait pas refaire.
 
+_Vérifié le 2026-12-08._
+
 ### La barre d'icônes, Enregistrer et Charger
 
 Lot 1 de la refonte de l'interface (`docs/archive/wip/atelier-refonte-interface-phase0.md`, validé par
@@ -3036,8 +3041,7 @@ visite à l'autre.
 Un bouton indisponible garde le focus (`aria-disabled`, pas `disabled`) et dit pourquoi, dans son
 infobulle et à l'aide technique (« Ton atelier est vide : il n'y a rien à enregistrer. »).
 « Vide » se lit sur `atelier.isBlank` (ni objet, ni grille) : une grille seule s'enregistre et se
-partage (le lien l'emporte), Enregistrer compte aussi les lignes de console ; jusqu'au 2026-10-26,
-Partager et Enregistrer ne comptaient que les objets (écart du lot 9 de verifs-auto). Sur un
+partage (le lien l'emporte), Enregistrer compte aussi les lignes de console. Sur un
 atelier reçu par lien : ni Repartir de zéro, ni Charger, ni Partager. La barre suit le motif ARIA
 « barre d'outils » (`roving-toolbar.ts`, revue de #1479) : un seul arrêt de tabulation, flèches
 gauche / droite (en boucle), Début et Fin pour aller d'un bouton à l'autre.
@@ -3056,17 +3060,19 @@ navigateur — objets et cellules triés un par un (`salvageState`), console par
 (liste blanche de `safe-latex.ts`). Un atelier qui a des objets ou une grille demande
 confirmation (« Charger remplace l'atelier actuel : Ton objet sera remplacé. La console garde ses
 lignes ; celles du fichier s'ajoutent. », `replacementLoss`) ; la console seule ne compte pas, elle
-n'est pas remplacée (2026-10-19). La confirmation reprenait la phrase du REJEU (« l'historique
-effacé ») jusqu'au 2026-10-26. Comme « Remplacer mon atelier » (R5, B8), l'atelier remplacé est **mis de
+n'est pas remplacée (2026-10-19). Comme « Remplacer mon atelier » (R5, B8), l'atelier remplacé est **mis de
 côté** avant (`keepAside`), la confirmation le dit, et l'avis propose « Retrouver mon atelier
 précédent » ; s'il ne peut pas l'être, rien n'est chargé (B5). Sans stockage (navigateur qui
 n'enregistre rien), Charger reste ce qu'il était, sans copie. Un fichier refusé ne remplace rien, et la raison s'affiche dans les avis
 (« Ce fichier n'est pas un atelier Chiphre. ») ; un objet écarté ou un `y` renommé se dit aussi,
 et ce que la console a perdu (illisible, version plus récente, lignes écartées : `consoleNotice`). Un **ancien historique JSON**
 (`chiphre-calcul`) est reconnu et rejoué comme avant (même confirmation) ; le rejeu vide aussi la
-grille, il demande donc confirmation dès que l'atelier n'est pas vide (`isBlank`), grille seule
-comprise (« ta grille sera remplacée », 2026-10-26). « Garder dans mon atelier » d'un lien qui
+grille, il demande donc confirmation dès que l'atelier n'est pas vide (`isBlank`, grille seule
+comprise : « ta grille sera remplacée ») ou que la console a des lignes (« l'historique actuel sera
+effacé », `replayLoss`). « Garder dans mon atelier » d'un lien qui
 porte une grille le dit (« grille ajoutée », `MergeReport.grid`).
+
+_Vérifié le 2026-12-08._
 
 ### Ouvrir dans Python (2026-10-24)
 
@@ -3103,6 +3109,8 @@ Côté `/python` (Q1) : si l'éditeur contient du code de l'élève (`pythonStor
 
 La carte d'une liste de nombres passe à **13 actions au plus** (David, 2026-10-24).
 
+_Vérifié le 2026-12-08._
+
 ### Ouvrir dans l'atelier, depuis Python (2026-10-25)
 
 Le sens inverse, à sens unique lui aussi (phase 0
@@ -3131,6 +3139,8 @@ Noms (Q6) : un nom Python qui est un nom d'atelier valide (`L`) est gardé ; sin
 lettre libre suivante (`L`, `M`…) et sa colonne a pour **titre** le nom Python (« lancers »,
 « lancers (effectifs) », borné à `MAX_TITLE_LENGTH`).
 
+_Vérifié le 2026-12-08._
+
 ### Export et rejeu de l'historique
 
 Le JSON « pour rejouer » ne se télécharge plus que par `.exporter` tapé ; la barre « Exporter
@@ -3138,8 +3148,8 @@ l'historique » a quitté la vue Calcul (lot 1), et il se relit par **Charger**.
 (`history-export.ts`) :
 
 - **JSON** (`historyToJson`, format `HISTORY_FORMAT` = `chiphre-calcul`) pour rejouer : chaque
-  entrée garde son **geste** (`ReplayStep` : `saisie`, `action`, `supprimer`, `annuler`, `rétablir`, `garder`)
-  et sa réponse ;
+  entrée garde son **geste** (`ReplayStep` : `saisie`, `action`, `supprimer`, `annuler`, `rétablir`,
+  `vider`, `rupture`, `garder` ; `ligne` pour une ligne sans geste) et sa réponse ;
 - **ubumark** (`historyToUbumark`), par le menu « ⋮ » de la console (copier ou télécharger
   l'historique pour une fiche ; le lien sous l'historique est retiré au lot 2), pour recopier
   dans une fiche, formules en `$…$` LaTeX. Le
@@ -3162,6 +3172,8 @@ ancien sens ([grandeurs.md](grandeurs.md)). Désactivé en mode
 éphémère. Une ligne restaurée au rechargement garde son geste : un export fait après
 un rechargement se rejoue comme avant.
 
+_Vérifié le 2026-12-08._
+
 ### Suppression en cascade
 
 Supprimer un objet supprime **aussi ses dépendants**, directs ou en chaîne (décision du
@@ -3176,6 +3188,8 @@ Supprimer un objet supprime **aussi ses dépendants**, directs ou en chaîne (d�
   (retirer le nom d'une colonne puis annuler rend la colonne à sa liste, sans copie).
 
 L'état « en attente » reste pour un nom cité _avant_ d'être défini ; seule la suppression a changé.
+
+_Vérifié le 2026-12-08._
 
 ---
 
