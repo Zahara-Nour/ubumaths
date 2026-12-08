@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-08, après #3785._
 
 - **État** : PR 1 (#3779), PR 1b (#3782) et **PR 2 (#3785, encadrés d'activité) mergées**. Migrations de la PR 1b en prod ; **code pas en prod** (aucun `deploy:prod` demandé). Aucune migration dans #3785.
-- **Prochaine action** : **PR 3** (pastilles manuelles `[[point:…` + bilan « Programme travaillé » en lecture seule, cases retirées ; décisions 3, 4, 7) : écrire les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-pastilles`.
+- **Prochaine action** : **PR 3** : comportements **validés** (section « PR 3 ») ; coder dans le worktree `ubumaths-wt-cahier-de-texte-pastilles`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
 - **Pièges en cours** : encadrés lus seulement avec `activityCallouts` (texte de la séance, jamais les travaux) ; 3 points mineurs de revue laissés (section « PR 2 — réalisation ») ; test à l'écran : le texte chargé peut être remis en place juste après l'ouverture (non creusé) ; une série ne peut pas être vide en base (`series_items_non_empty`) ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; base locale : séance 1SPE-TEST du 2026-11-20 porte des encadrés, celles de 1SPE 1 et 1SPE 2 citent « Épreuves successives » (essais).
 - **Worktree / branche** : aucun (#3785 mergée, worktree retiré).
@@ -75,6 +75,13 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+
+## PR 3 — pastilles manuelles et bilan : comportements validés (2026-12-08)
+
+- **N1** `[[point:tang` : points des chapitres cités d'abord, puis le niveau, puis la liste d'automatismes ; « Point » en tête des types après `[[`. **N2** Pastille = intitulé coupé (~40 car., « … »), complet au survol / toucher ; s'efface d'un bloc. **N3** Partout dans le texte de la séance **et dans le travail à faire** (David : un travail à faire compte déjà par ses références ; le point compte pour la séance qui le donne). **N4** Invisible pour l'élève, le lien public, les aperçus. **N5** Bilan sans cases, branche › notion, origine de chaque point ; Avancement inchangé. **N6** Pastilles en direct dans le bilan ; ressources recalculées à l'enregistrement (après une pause de frappe : PR 4).
+- **L1** Point déjà apporté par une ressource : marqué dans la liste ; ajouté quand même → compté une fois, deux origines. **L2** Archivé : pastille marquée, ne compte plus. **L3** Autre niveau : seulement via la liste d'automatismes. **L4** « Aucun point du programme dans cette séance ». **L5** Anciennes cases (0 en prod) : effacées au prochain enregistrement si sans pastille. **L6** Plus de décoche d'un point automatique.
+- **E1** Point introuvable : pastille barrée chez le prof, ne compte pas, enregistrement OK. **E2** L'identifiant fait foi, intitulé actuel affiché.
+- Points d'un chapitre : **recalculés à l'ouverture** de la séance (séries + fiches du chapitre), rien de stocké. Pas de lien travail ↔ correction : une correction qui recite la fiche compte pour sa séance.
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
