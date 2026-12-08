@@ -1,29 +1,32 @@
 ---
 couvre:
   - 'supabase/migrations/*_security_audit_trigger_minimize.sql'
+verifie: 2026-12-08
 ---
 
 # Database Schema Reference
 
-> ⚠️ **DOCUMENT DATÉ (2026-01-16).** Le code actuel trace `profiles`, **`exercise_completions`**,
-> **`student_exercise_mastery`** (et non student_attempts/progress) ; rétention `audit_logs` réelle =
-> **60 j** via le cron `run_cleanup_expired_data()` (et non 730 j). Voir [`README.md`](README.md) §5.
+> Revérifiée en entier le 2026-12-08 (`verifie:`) contre le baseline et les migrations qui le
+> suivent. `audit_logs` trace les **écritures** sur `profiles`, `exercise_completions`,
+> `student_exercise_mastery` (pas les lectures) ; rétention réelle **60 j** via
+> `run_cleanup_expired_data()`. Voir [`README.md`](README.md) §5.
 
-> Migrations citées : antérieures au baseline, archivées sous `supabase/migrations_archive/` ; le
-> schéma courant est dans `supabase/migrations/20260616220000_baseline_schema.sql`.
+> Migrations « **Migration** » citées : création d'origine, antérieure au baseline, archivée sous
+> `supabase/migrations_archive/` ; le schéma courant est
+> `supabase/migrations/20260616220000_baseline_schema.sql` plus les migrations qui le suivent
+> (citées là où elles changent une table).
 
-> Complete schema documentation for all audit trail tables.
+> Schema documentation for the audit trail tables.
 
 ## Table of Contents
 
 - [Unified Audit Table](#unified-audit-table)
   - [reward_events](#reward_events)
 - [Source Audit Tables](#source-audit-tables)
-  - [gidouilles_history](#gidouilles_history)
+  - [gidouilles_activity](#gidouilles_activity)
   - [bonus_history](#bonus_history)
   - [vip_cards_activity](#vip_cards_activity)
-  - [shop_purchase_history](#shop_purchase_history)
-  - [item_usage_log](#item_usage_log)
+  - [Tables supprimées](#tables-supprimées)
 - [Specialized Audit Tables](#specialized-audit-tables)
   - [moderation_logs](#moderation_logs)
   - [error_logs](#error_logs)
@@ -39,35 +42,44 @@ couvre:
 
 **Migration**: `supabase/migrations_archive/20251121115959_create_reward_events_table.sql`
 
-The central audit table that aggregates all reward-related events from source tables via database triggers.
+The central audit table that aggregates reward-related events via `AFTER INSERT` triggers on
+`gidouilles_activity`, `bonus_history`, `vip_cards_activity`, `student_achievements` and
+`student_warnings` (functions `log_*_to_events`, each skipping a source row already logged).
+Read by `/api/rewards/journal`, `/api/rewards/journal/[studentId]`, the account export
+(`/api/account/export`) and `src/lib/server/reward-journal-balance.ts`.
 
 #### Columns
 
-| Column         | Type                | Nullable | Default             | Description                              |
-| -------------- | ------------------- | -------- | ------------------- | ---------------------------------------- |
-| `id`           | `UUID`              | NOT NULL | `gen_random_uuid()` | Primary key                              |
-| `student_id`   | `UUID`              | NOT NULL | -                   | FK → `profiles(id)`                      |
-| `reward_type`  | `reward_type`       | NOT NULL | -                   | Type of reward (enum)                    |
-| `event_type`   | `reward_event_type` | NOT NULL | -                   | Action type (enum)                       |
-| `amount`       | `INTEGER`           | NULL     | -                   | Amount for currency rewards              |
-| `item_name`    | `TEXT`              | NULL     | -                   | Display name for items/cards             |
-| `description`  | `TEXT`              | NOT NULL | -                   | Human-readable French description        |
-| `metadata`     | `JSONB`             | NOT NULL | `'{}'`              | Additional context data                  |
-| `source_table` | `TEXT`              | NOT NULL | -                   | Origin table name                        |
-| `source_id`    | `UUID`              | NULL     | -                   | ID in source table                       |
-| `class_id`     | `UUID`              | NULL     | -                   | FK → `classes(id)` for teacher filtering |
-| `created_by`   | `UUID`              | NULL     | -                   | FK → `profiles(id)` who triggered event  |
-| `created_at`   | `TIMESTAMPTZ`       | NOT NULL | `now()`             | Event timestamp                          |
+| Column         | Type                | Nullable | Default             | Description                                          |
+| -------------- | ------------------- | -------- | ------------------- | ---------------------------------------------------- |
+| `id`           | `UUID`              | NOT NULL | `gen_random_uuid()` | Primary key                                          |
+| `student_id`   | `UUID`              | NOT NULL | -                   | FK → `profiles(id)` ON DELETE CASCADE                |
+| `reward_type`  | `reward_type`       | NOT NULL | -                   | Type of reward (enum)                                |
+| `event_type`   | `reward_event_type` | NOT NULL | -                   | Action type (enum)                                   |
+| `amount`       | `NUMERIC`           | NULL     | -                   | Required (CHECK `valid_amount`) for gidouilles/bonus |
+| `item_name`    | `TEXT`              | NULL     | -                   | Display name for items/cards                         |
+| `description`  | `TEXT`              | NOT NULL | -                   | Human-readable French description                    |
+| `metadata`     | `JSONB`             | NULL     | `'{}'`              | Additional context data                              |
+| `source_table` | `TEXT`              | NOT NULL | -                   | Origin table name                                    |
+| `source_id`    | `UUID`              | NULL     | -                   | ID in source table                                   |
+| `class_id`     | `UUID`              | NULL     | -                   | FK → `classes(id)` ON DELETE SET NULL                |
+| `created_by`   | `UUID`              | NULL     | -                   | FK → `profiles(id)` ON DELETE SET NULL               |
+| `created_at`   | `TIMESTAMPTZ`       | NOT NULL | `now()`             | Event timestamp                                      |
 
 #### Indexes
 
-| Name                                  | Columns                                                    | Purpose            |
-| ------------------------------------- | ---------------------------------------------------------- | ------------------ |
-| `idx_reward_events_student_time`      | `(student_id, created_at DESC)`                            | Main journal query |
-| `idx_reward_events_student_type_time` | `(student_id, reward_type, created_at DESC)`               | Filtered by type   |
-| `idx_reward_events_class_time`        | `(class_id, created_at DESC)` WHERE `class_id IS NOT NULL` | Teacher view       |
-| `idx_reward_events_source_lookup`     | `(source_table, source_id, student_id)`                    | Deduplication      |
-| `idx_reward_events_event_type`        | `(event_type, created_at DESC)`                            | Analytics          |
+| Name                                  | Columns                                                               | Purpose            |
+| ------------------------------------- | --------------------------------------------------------------------- | ------------------ |
+| `idx_reward_events_student_time`      | `(student_id, created_at DESC)`                                       | Main journal query |
+| `idx_reward_events_student_type_time` | `(student_id, reward_type, created_at DESC)`                          | Filtered by type   |
+| `idx_reward_events_source_lookup`     | `(source_table, source_id, student_id)` WHERE `source_id IS NOT NULL` | Deduplication      |
+| `idx_reward_events_event_type`        | `(event_type, created_at DESC)`                                       | Analytics          |
+
+#### RLS Policies
+
+Lecture : l'élève ses lignes (`student_id = auth.uid()`), le prof celles de ses élèves
+(`is_my_student`), l'admin tout (`is_admin`) ; écriture directe : `service_role` seul (les triggers
+sont `SECURITY DEFINER`).
 
 #### Example Query
 
@@ -80,46 +92,52 @@ ORDER BY created_at DESC
 LIMIT 20;
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Source Audit Tables
 
-### gidouilles_history
+### gidouilles_activity
 
 **Migration**: `supabase/migrations_archive/20251113140344_create_gidouilles_history_table.sql`
+(créée sous le nom `gidouilles_history`, renommée `gidouilles_activity` par
+`20260103235000_rename_gidouilles_history_to_activity.sql` ; les contraintes gardent le préfixe
+`gidouilles_history_`).
 
 Tracks all changes to student gidouilles (virtual currency).
 
 #### Columns
 
-| Column       | Type          | Nullable | Default             | Description                         |
-| ------------ | ------------- | -------- | ------------------- | ----------------------------------- |
-| `id`         | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                         |
-| `student_id` | `UUID`        | NOT NULL | -                   | FK → `profiles(id)`                 |
-| `class_id`   | `UUID`        | NULL     | -                   | FK → `classes(id)`                  |
-| `delta`      | `INTEGER`     | NOT NULL | -                   | Change amount (+/-)                 |
-| `reason`     | `TEXT`        | NULL     | -                   | Reason for change                   |
-| `created_by` | `UUID`        | NULL     | -                   | FK → `profiles(id)` (NULL = system) |
-| `created_at` | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                           |
+| Column       | Type            | Nullable | Default             | Description                                            |
+| ------------ | --------------- | -------- | ------------------- | ------------------------------------------------------ |
+| `id`         | `UUID`          | NOT NULL | `gen_random_uuid()` | Primary key                                            |
+| `student_id` | `UUID`          | NOT NULL | -                   | FK → `profiles(id)` ON DELETE CASCADE                  |
+| `class_id`   | `UUID`          | NULL     | -                   | FK → `classes(id)` ON DELETE SET NULL                  |
+| `delta`      | `NUMERIC(10,2)` | NOT NULL | -                   | Change amount (+/-)                                    |
+| `reason`     | `TEXT`          | NULL     | -                   | Reason for change                                      |
+| `created_by` | `UUID`          | NULL     | -                   | FK → `profiles(id)` ON DELETE SET NULL (NULL = system) |
+| `created_at` | `TIMESTAMPTZ`   | NOT NULL | `now()`             | Timestamp                                              |
 
 #### Indexes
 
-| Name                                  | Columns                         |
-| ------------------------------------- | ------------------------------- |
-| `idx_gidouilles_history_student_time` | `(student_id, created_at DESC)` |
-| `idx_gidouilles_history_class_time`   | `(class_id, created_at DESC)`   |
-| `idx_gidouilles_history_created_at`   | `(created_at DESC)`             |
+| Name                                   | Columns                         |
+| -------------------------------------- | ------------------------------- |
+| `idx_gidouilles_activity_student_time` | `(student_id, created_at DESC)` |
+| `idx_gidouilles_activity_class_time`   | `(class_id, created_at DESC)`   |
+| `idx_gidouilles_activity_created_at`   | `(created_at DESC)`             |
 
 #### Event Mapping to reward_events
 
-| delta                                            | event_type |
-| ------------------------------------------------ | ---------- |
-| `> 0` with `created_by IS NULL`                  | `earned`   |
-| `> 0` with `created_by IS NOT NULL`              | `awarded`  |
-| `< 0` with reason LIKE '%achat%' or '%boutique%' | `spent`    |
-| `< 0` with reason LIKE '%échange%' or '%trade%'  | `traded`   |
-| `< 0` with `created_by IS NOT NULL`              | `removed`  |
-| `< 0` (other)                                    | `spent`    |
+Trigger `trigger_log_gidouilles_to_events` → `log_gidouilles_activity_to_events()` ;
+`amount = ABS(delta)`.
+
+| delta | event_type |
+| ----- | ---------- |
+| `> 0` | `earned`   |
+| `≤ 0` | `spent`    |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -127,18 +145,23 @@ Tracks all changes to student gidouilles (virtual currency).
 
 **Migration**: `supabase/migrations_archive/20251113140345_create_bonus_history_table.sql`
 
-Tracks all changes to student bonus points. Structure identical to `gidouilles_history`.
+Tracks all changes to student bonus points. Structure identical to `gidouilles_activity`, except
+`delta` is `INTEGER` ; indexes `idx_bonus_history_{student_time,class_time,created_at}`.
 
 #### Columns
 
-Same as `gidouilles_history`.
+Same as `gidouilles_activity` (`delta` : `INTEGER`).
 
 #### Event Mapping to reward_events
+
+Trigger `trigger_log_bonus_to_events` → `log_bonus_history_to_events()` ; `amount = delta`.
 
 | delta | event_type |
 | ----- | ---------- |
 | `> 0` | `earned`   |
-| `< 0` | `used`     |
+| `≤ 0` | `used`     |
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -146,19 +169,21 @@ Same as `gidouilles_history`.
 
 **Migration**: `supabase/migrations_archive/20251113140346_create_vip_cards_activity_table.sql`
 
-Tracks VIP card lifecycle events (gained, used, removed).
+Tracks VIP card lifecycle events (gained, used, removed, marketplace actions). Feeds
+`reward_events` through `trigger_log_vip_cards_to_events`. Direct INSERT : `service_role` only
+(policy « System can insert VIP cards activity », restricted by `20261003150000_vip_cartes_verrou.sql`).
 
 #### Columns
 
-| Column             | Type          | Nullable | Default             | Description                                  |
-| ------------------ | ------------- | -------- | ------------------- | -------------------------------------------- |
-| `id`               | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                  |
-| `student_id`       | `UUID`        | NOT NULL | -                   | FK → `profiles(id)`                          |
-| `card_instance_id` | `TEXT`        | NOT NULL | -                   | Unique instance ID                           |
-| `card_template_id` | `TEXT`        | NOT NULL | -                   | Template ID (e.g., `time-master`)            |
-| `action`           | `TEXT`        | NOT NULL | -                   | CHECK IN (`'gained'`, `'used'`, `'removed'`) |
-| `metadata`         | `JSONB`       | NULL     | `'{}'`              | Additional context                           |
-| `created_at`       | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                    |
+| Column             | Type          | Nullable | Default             | Description                                                                                   |
+| ------------------ | ------------- | -------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| `id`               | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                                                                   |
+| `student_id`       | `UUID`        | NOT NULL | -                   | FK → `profiles(id)` ON DELETE CASCADE                                                         |
+| `card_instance_id` | `TEXT`        | NOT NULL | -                   | Unique instance ID                                                                            |
+| `card_template_id` | `TEXT`        | NOT NULL | -                   | Template ID (e.g., `time-master`)                                                             |
+| `action`           | `TEXT`        | NOT NULL | -                   | CHECK IN (`gained`, `used`, `removed`, `traded`, `approved`, `rejected`, `requested`, `sold`) |
+| `metadata`         | `JSONB`       | NULL     | -                   | Additional context                                                                            |
+| `created_at`       | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                                                                     |
 
 #### Indexes
 
@@ -173,57 +198,18 @@ Tracks VIP card lifecycle events (gained, used, removed).
 
 - `UNIQUE(student_id, card_instance_id, action, created_at)` - Prevents race condition duplicates
 
----
-
-### shop_purchase_history
-
-**Migration**: `supabase/migrations_archive/20251121080310_create_shop_system.sql` (lines 159-186)
-
-Complete purchase audit trail with refund support.
-
-#### Columns
-
-| Column                  | Type          | Nullable | Default             | Description                       |
-| ----------------------- | ------------- | -------- | ------------------- | --------------------------------- |
-| `id`                    | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                       |
-| `student_id`            | `UUID`        | NOT NULL | -                   | FK → `profiles(id)`               |
-| `template_id`           | `UUID`        | NOT NULL | -                   | FK → `shop_item_templates(id)`    |
-| `inventory_id`          | `UUID`        | NULL     | -                   | FK → `student_item_inventory(id)` |
-| `quantity`              | `INTEGER`     | NOT NULL | -                   | Purchase quantity                 |
-| `unit_price`            | `INTEGER`     | NOT NULL | -                   | Price per unit at purchase time   |
-| `total_price`           | `INTEGER`     | NOT NULL | -                   | Total cost                        |
-| `discount_applied`      | `INTEGER`     | NOT NULL | `0`                 | Discount amount                   |
-| `purchase_context`      | `JSONB`       | NOT NULL | `'{}'`              | Context (promo codes, events)     |
-| `gidouilles_history_id` | `UUID`        | NULL     | -                   | Link to currency transaction      |
-| `purchased_at`          | `TIMESTAMPTZ` | NOT NULL | `now()`             | Purchase timestamp                |
-| `refunded_at`           | `TIMESTAMPTZ` | NULL     | -                   | Refund timestamp (soft delete)    |
-| `refund_reason`         | `TEXT`        | NULL     | -                   | Refund reason                     |
-| `refunded_by`           | `UUID`        | NULL     | -                   | FK → `auth.users(id)`             |
+_Vérifié le 2026-12-08._
 
 ---
 
-### item_usage_log
+### Tables supprimées
 
-**Migration**: `supabase/migrations_archive/20251121080310_create_shop_system.sql` (lines 195-216)
+`shop_purchase_history` et `item_usage_log` (créées par
+`supabase/migrations_archive/20251121080310_create_shop_system.sql`) ont été supprimées avec le
+système d'objets (`supabase/migrations_archive/20260103120000_remove_items_system.sql`) ; elles
+n'existent plus dans le schéma courant.
 
-Tracks when students use purchased items and their effects.
-
-#### Columns
-
-| Column              | Type          | Nullable | Default             | Description                                 |
-| ------------------- | ------------- | -------- | ------------------- | ------------------------------------------- |
-| `id`                | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                 |
-| `student_id`        | `UUID`        | NOT NULL | -                   | FK → `profiles(id)`                         |
-| `inventory_id`      | `UUID`        | NOT NULL | -                   | FK → `student_item_inventory(id)`           |
-| `template_id`       | `UUID`        | NOT NULL | -                   | FK → `shop_item_templates(id)`              |
-| `used_at`           | `TIMESTAMPTZ` | NOT NULL | `now()`             | Usage timestamp                             |
-| `usage_context`     | `TEXT`        | NOT NULL | -                   | Context (e.g., `minesweeper`, `assessment`) |
-| `usage_data`        | `JSONB`       | NOT NULL | `'{}'`              | Context-specific data                       |
-| `effect_applied`    | `JSONB`       | NOT NULL | `'{}'`              | Applied effect details                      |
-| `effect_expires_at` | `TIMESTAMPTZ` | NULL     | -                   | Effect expiration                           |
-| `reversed_at`       | `TIMESTAMPTZ` | NULL     | -                   | Reversal timestamp                          |
-| `reversal_reason`   | `TEXT`        | NULL     | -                   | Reversal reason                             |
-| `reversed_by`       | `UUID`        | NULL     | -                   | FK → `auth.users(id)`                       |
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -237,16 +223,22 @@ Audit trail for chat moderation actions.
 
 #### Columns
 
-| Column         | Type          | Nullable | Default             | Description                |
-| -------------- | ------------- | -------- | ------------------- | -------------------------- |
-| `id`           | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                |
-| `moderator_id` | `UUID`        | NOT NULL | -                   | FK → `profiles(id)`        |
-| `action`       | `TEXT`        | NOT NULL | -                   | Action type (see below)    |
-| `target_type`  | `TEXT`        | NOT NULL | -                   | Target entity type         |
-| `target_id`    | `UUID`        | NOT NULL | -                   | Affected entity ID (no FK) |
-| `reason`       | `TEXT`        | NULL     | -                   | Action reason              |
-| `metadata`     | `JSONB`       | NOT NULL | `'{}'`              | Additional context         |
-| `created_at`   | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                  |
+| Column         | Type          | Nullable | Default             | Description                                |
+| -------------- | ------------- | -------- | ------------------- | ------------------------------------------ |
+| `id`           | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                |
+| `moderator_id` | `UUID`        | NULL     | -                   | FK → `profiles(id)` ON DELETE SET NULL (¹) |
+| `action`       | `TEXT`        | NOT NULL | -                   | Action type (see below)                    |
+| `target_type`  | `TEXT`        | NOT NULL | -                   | Target entity type                         |
+| `target_id`    | `UUID`        | NOT NULL | -                   | Affected entity ID (no FK)                 |
+| `reason`       | `TEXT`        | NULL     | -                   | Action reason                              |
+| `metadata`     | `JSONB`       | NULL     | `'{}'`              | Additional context                         |
+| `created_at`   | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                  |
+
+(¹) Nullable et `SET NULL` depuis `20260902100000_security_rgpd_erasure.sql` : supprimer le compte
+d'un prof ou d'un admin qui a modéré garde le journal en anonymisant le modérateur.
+
+Policies : un prof ou un admin lit tout le journal et n'y écrit qu'à son nom
+(`moderator_id = auth.uid()`). Lu par `/dashboard/teacher/moderation/gestion`.
 
 #### Action Types
 
@@ -270,11 +262,14 @@ CHECK (target_type IN ('message', 'user', 'conversation', 'report'))
 
 #### Indexes
 
-| Name                            | Columns                           |
-| ------------------------------- | --------------------------------- |
-| `idx_moderation_logs_moderator` | `(moderator_id, created_at DESC)` |
-| `idx_moderation_logs_target`    | `(target_type, target_id)`        |
-| `idx_moderation_logs_action`    | `(action, created_at DESC)`       |
+| Name                         | Columns                     |
+| ---------------------------- | --------------------------- |
+| `idx_moderation_logs_target` | `(target_type, target_id)`  |
+| `idx_moderation_logs_action` | `(action, created_at DESC)` |
+
+(`idx_moderation_logs_moderator` existe mais porte sur la table voisine `message_moderation_logs`.)
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -286,41 +281,41 @@ Comprehensive error monitoring and tracking system.
 
 #### Columns
 
-| Column             | Type          | Nullable | Default             | Description                |
-| ------------------ | ------------- | -------- | ------------------- | -------------------------- |
-| `id`               | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                |
-| `error_type`       | `TEXT`        | NOT NULL | -                   | Error category             |
-| `severity`         | `TEXT`        | NOT NULL | -                   | Severity level             |
-| `message`          | `TEXT`        | NOT NULL | -                   | Error message              |
-| `stack_trace`      | `TEXT`        | NULL     | -                   | Sanitized stack trace      |
-| `error_name`       | `TEXT`        | NULL     | -                   | Error constructor name     |
-| `url`              | `TEXT`        | NOT NULL | -                   | Page URL or endpoint       |
-| `file_path`        | `TEXT`        | NULL     | -                   | Source file location       |
-| `line_number`      | `INTEGER`     | NULL     | -                   | Line number                |
-| `column_number`    | `INTEGER`     | NULL     | -                   | Column number              |
-| `user_id`          | `UUID`        | NULL     | -                   | FK → `profiles(id)`        |
-| `user_role`        | `TEXT`        | NULL     | -                   | User role at time of error |
-| `session_id`       | `TEXT`        | NULL     | -                   | Session identifier         |
-| `request_method`   | `TEXT`        | NULL     | -                   | HTTP method                |
-| `status_code`      | `INTEGER`     | NULL     | -                   | HTTP status code           |
-| `request_headers`  | `JSONB`       | NULL     | -                   | Sanitized request headers  |
-| `request_body`     | `JSONB`       | NULL     | -                   | Sanitized request body     |
-| `response_time`    | `INTEGER`     | NULL     | -                   | Response time (ms)         |
-| `user_agent`       | `TEXT`        | NULL     | -                   | Browser user agent         |
-| `browser_name`     | `TEXT`        | NULL     | -                   | Parsed browser name        |
-| `browser_version`  | `TEXT`        | NULL     | -                   | Parsed browser version     |
-| `os_name`          | `TEXT`        | NULL     | -                   | Operating system           |
-| `device_type`      | `TEXT`        | NULL     | -                   | Device type                |
-| `viewport_width`   | `INTEGER`     | NULL     | -                   | Viewport width             |
-| `viewport_height`  | `INTEGER`     | NULL     | -                   | Viewport height            |
-| `context`          | `JSONB`       | NULL     | `'{}'`              | Additional context         |
-| `tags`             | `TEXT[]`      | NULL     | `'{}'`              | Categorization tags        |
-| `resolved`         | `BOOLEAN`     | NOT NULL | `false`             | Resolution status          |
-| `resolved_by`      | `UUID`        | NULL     | -                   | FK → `profiles(id)`        |
-| `resolved_at`      | `TIMESTAMPTZ` | NULL     | -                   | Resolution timestamp       |
-| `resolution_notes` | `TEXT`        | NULL     | -                   | Resolution notes           |
-| `error_signature`  | `TEXT`        | NULL     | -                   | Hash for deduplication     |
-| `created_at`       | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                  |
+| Column             | Type          | Nullable | Default             | Description                              |
+| ------------------ | ------------- | -------- | ------------------- | ---------------------------------------- |
+| `id`               | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                              |
+| `error_type`       | `TEXT`        | NOT NULL | -                   | Error category                           |
+| `severity`         | `TEXT`        | NOT NULL | `'error'`           | Severity level                           |
+| `message`          | `TEXT`        | NOT NULL | -                   | Error message                            |
+| `stack_trace`      | `TEXT`        | NULL     | -                   | Sanitized stack trace                    |
+| `error_name`       | `TEXT`        | NULL     | -                   | Error constructor name                   |
+| `url`              | `TEXT`        | NOT NULL | -                   | Page URL or endpoint                     |
+| `file_path`        | `TEXT`        | NULL     | -                   | Source file location                     |
+| `line_number`      | `INTEGER`     | NULL     | -                   | Line number                              |
+| `column_number`    | `INTEGER`     | NULL     | -                   | Column number                            |
+| `user_id`          | `UUID`        | NULL     | -                   | FK → `profiles(id)` ON DELETE SET NULL   |
+| `user_role`        | `TEXT`        | NULL     | -                   | CHECK IN (`student`, `teacher`, `admin`) |
+| `session_id`       | `TEXT`        | NULL     | -                   | Session identifier                       |
+| `request_method`   | `TEXT`        | NULL     | -                   | HTTP method                              |
+| `status_code`      | `INTEGER`     | NULL     | -                   | HTTP status code                         |
+| `request_headers`  | `JSONB`       | NULL     | -                   | Sanitized request headers                |
+| `request_body`     | `JSONB`       | NULL     | -                   | Sanitized request body                   |
+| `response_time`    | `INTEGER`     | NULL     | -                   | Response time (ms)                       |
+| `user_agent`       | `TEXT`        | NULL     | -                   | Browser user agent                       |
+| `browser_name`     | `TEXT`        | NULL     | -                   | Parsed browser name                      |
+| `browser_version`  | `TEXT`        | NULL     | -                   | Parsed browser version                   |
+| `os_name`          | `TEXT`        | NULL     | -                   | Operating system                         |
+| `device_type`      | `TEXT`        | NULL     | -                   | Device type                              |
+| `viewport_width`   | `INTEGER`     | NULL     | -                   | Viewport width                           |
+| `viewport_height`  | `INTEGER`     | NULL     | -                   | Viewport height                          |
+| `context`          | `JSONB`       | NULL     | -                   | Additional context                       |
+| `tags`             | `TEXT[]`      | NULL     | -                   | Categorization tags                      |
+| `resolved`         | `BOOLEAN`     | NULL     | `false`             | Resolution status                        |
+| `resolved_by`      | `UUID`        | NULL     | -                   | FK → `profiles(id)` ON DELETE SET NULL   |
+| `resolved_at`      | `TIMESTAMPTZ` | NULL     | -                   | Resolution timestamp                     |
+| `resolution_notes` | `TEXT`        | NULL     | -                   | Resolution notes                         |
+| `error_signature`  | `TEXT`        | NULL     | -                   | Hash for deduplication                   |
+| `created_at`       | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                |
 
 #### Error Types
 
@@ -337,6 +332,13 @@ CHECK (error_type IN (
 CHECK (severity IN ('info', 'warning', 'error', 'critical'))
 ```
 
+Autres contraintes : `message` non vide ; `resolved = true` exige `resolved_by` et `resolved_at`.
+Triggers `trigger_set_error_signature` (BEFORE INSERT) et `trigger_update_error_occurrence`
+(AFTER INSERT). Policies : l'admin lit, écrit, modifie, supprime (`is_admin`) ; `service_role`
+insère.
+
+_Vérifié le 2026-12-08._
+
 ---
 
 ## RGPD Compliance Audit
@@ -345,36 +347,45 @@ CHECK (severity IN ('info', 'warning', 'error', 'critical'))
 
 **Migration**: `supabase/migrations_archive/20260116100000_create_audit_trail.sql`
 
-Generic audit trail for RGPD compliance (Art. 5(2) accountability). Tracks all modifications to sensitive tables via database triggers. Enables answering "who accessed my child's data?" requests.
+Generic audit trail for RGPD compliance (Art. 5(2) accountability). Tracks **writes** (INSERT,
+UPDATE, DELETE) on three tables via database triggers. **Reads are not traced** : the table
+answers "who modified my child's data?", not "who accessed it?".
+
+Contenu enregistré (`audit_trigger_func()`, redéfinie par
+`20260902107000_security_audit_trigger_minimize.sql`, test
+`tests/integration/security-audit-minimize.test.ts`) :
+
+- INSERT : `new_values` = la ligne entière (pour `profiles` : courriel, noms, etc.) ;
+- UPDATE : seulement les clés modifiées, dans `old_values` et `new_values` ;
+- DELETE : aucun instantané (`old_values` et `new_values` NULL), seul `record_id` garde la trace.
+
+`delete_user_account` ne touche pas `audit_logs` : l'instantané d'INSERT et les UPDATE d'un compte
+effacé restent jusqu'à la purge à 60 jours (`user_id` passe à NULL par la FK).
 
 #### Columns
 
-| Column       | Type          | Nullable | Default             | Description                                      |
-| ------------ | ------------- | -------- | ------------------- | ------------------------------------------------ |
-| `id`         | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                      |
-| `user_id`    | `UUID`        | NULL     | -                   | FK → `auth.users(id)` - who performed the action |
-| `action`     | `TEXT`        | NOT NULL | -                   | CHECK IN (`INSERT`, `UPDATE`, `DELETE`)          |
-| `table_name` | `TEXT`        | NOT NULL | -                   | Source table name                                |
-| `record_id`  | `UUID`        | NULL     | -                   | ID of affected record                            |
-| `old_values` | `JSONB`       | NULL     | -                   | Previous values (UPDATE/DELETE)                  |
-| `new_values` | `JSONB`       | NULL     | -                   | New values (INSERT/UPDATE)                       |
-| `ip_address` | `TEXT`        | NULL     | -                   | Client IP (app layer, if available)              |
-| `user_agent` | `TEXT`        | NULL     | -                   | Client user agent (app layer, if available)      |
-| `created_at` | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                        |
+| Column       | Type          | Nullable | Default             | Description                                                                                              |
+| ------------ | ------------- | -------- | ------------------- | -------------------------------------------------------------------------------------------------------- |
+| `id`         | `UUID`        | NOT NULL | `gen_random_uuid()` | Primary key                                                                                              |
+| `user_id`    | `UUID`        | NULL     | -                   | FK → `auth.users(id)` ON DELETE SET NULL - `auth.uid()` of the writer (NULL for `service_role` / system) |
+| `action`     | `TEXT`        | NOT NULL | -                   | CHECK IN (`INSERT`, `UPDATE`, `DELETE`)                                                                  |
+| `table_name` | `TEXT`        | NOT NULL | -                   | Source table name                                                                                        |
+| `record_id`  | `UUID`        | NULL     | -                   | ID of affected record                                                                                    |
+| `old_values` | `JSONB`       | NULL     | -                   | Changed keys before (UPDATE only)                                                                        |
+| `new_values` | `JSONB`       | NULL     | -                   | Whole row (INSERT) or changed keys after (UPDATE)                                                        |
+| `ip_address` | `TEXT`        | NULL     | -                   | Never filled (no code writes it)                                                                         |
+| `user_agent` | `TEXT`        | NULL     | -                   | Never filled (no code writes it)                                                                         |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL | `now()`             | Timestamp                                                                                                |
 
 #### Indexes
 
-| Name                          | Columns                   | Purpose                         |
-| ----------------------------- | ------------------------- | ------------------------------- |
-| `idx_audit_logs_user_id`      | `(user_id)`               | Filter by actor                 |
-| `idx_audit_logs_table_name`   | `(table_name)`            | Filter by table                 |
-| `idx_audit_logs_created_at`   | `(created_at DESC)`       | Chronological queries           |
-| `idx_audit_logs_record_id`    | `(record_id)`             | Find all changes to one record  |
-| `idx_audit_logs_table_record` | `(table_name, record_id)` | "Who touched this user's data?" |
+Aucun index hors la clé primaire `audit_logs_pkey (id)` (les `idx_audit_logs_*` de la migration
+d'origine ne sont pas dans le baseline).
 
 #### Triggers
 
-Automatic triggers capture all changes on sensitive tables:
+`AFTER INSERT OR UPDATE OR DELETE … FOR EACH ROW EXECUTE FUNCTION audit_trigger_func()` on
+three tables:
 
 | Table                      | Trigger Name                     | Events                 |
 | -------------------------- | -------------------------------- | ---------------------- |
@@ -384,18 +395,20 @@ Automatic triggers capture all changes on sensitive tables:
 
 #### RLS Policies
 
-| Policy                                          | Role          | Access |
-| ----------------------------------------------- | ------------- | ------ |
-| Admins can view all audit logs                  | admin         | SELECT |
-| Users can view audit logs for their own data    | authenticated | SELECT |
-| Teachers can view audit logs for their students | teacher       | SELECT |
+| Policy                                          | Condition (role `authenticated`)                                                                               | Access |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------ |
+| Admins can view all audit logs                  | `profiles.role = 'admin'`                                                                                      | SELECT |
+| Users can view audit logs for their own data    | `user_id = auth.uid()`, or own `profiles` row, or `old_values`/`new_values ->> 'student_id' = auth.uid()`      | SELECT |
+| Teachers can view audit logs for their students | `is_teacher_or_admin()` — **toutes** les lignes, sans filtre par élève malgré son nom (modèle mono-professeur) | SELECT |
 
-**Note**: No INSERT/UPDATE/DELETE policies - audit logs are write-only via trigger.
+**Note**: No INSERT/UPDATE/DELETE policies - only the trigger (`SECURITY DEFINER`) and
+`service_role` write. `anon` has no right on the table
+(`20261001170000_anon_retrait_droits_herites.sql`). Aucun code de `src/` ne lit `audit_logs`.
 
 #### Example Queries
 
 ```sql
--- Who accessed/modified this student's profile?
+-- Who modified this student's profile? (reads are not traced)
 SELECT * FROM audit_logs
 WHERE table_name = 'profiles' AND record_id = $student_id
 ORDER BY created_at DESC;
@@ -408,21 +421,30 @@ ORDER BY created_at DESC;
 -- Recent changes to student progress for a specific student
 SELECT * FROM audit_logs
 WHERE table_name IN ('exercise_completions', 'student_exercise_mastery')
-AND (old_values->>'student_id')::UUID = $student_id
-   OR (new_values->>'student_id')::UUID = $student_id
+AND ((old_values->>'student_id')::UUID = $student_id
+   OR (new_values->>'student_id')::UUID = $student_id)
 ORDER BY created_at DESC;
 ```
 
+(Après un UPDATE, `student_id` n'apparaît dans les valeurs que s'il a changé.)
+
 #### Retention
 
-Rétention réelle : **60 jours** — purge par `run_cleanup_expired_data` (job `rgpd-retention-cleanup`,
-hebdomadaire). Les **lectures** ne sont pas tracées (constat C9, 2026-10-11). Ancienne mention
-« 2 years » périmée. `cleanup_old_audit_logs(retention_days)` permet une purge ponctuelle :
+Rétention réelle : **60 jours** — bloc « CLEANUP 6 » de `run_cleanup_expired_data()` (dernière
+définition : `20261121205833_mesures_web_vitals.sql`), lancé par le job pg_cron
+`rgpd-retention-cleanup` le dimanche à 03:00 UTC (planifié par
+`supabase/migrations_archive/20260115100000_pg_cron_rgpd_retention_cleanup.sql` ; présence du job
+en prod non vérifiée le 2026-12-08). `cleanup_old_audit_logs(retention_days)` (défaut 730, son
+commentaire SQL « 2 years » est périmé) permet une purge ponctuelle ; exécutable par `service_role`
+seul (`20261003180000_rpc_lot2_maintenance_prof.sql`, test
+`tests/integration/rpc-lot2-maintenance-prof.test.ts`) :
 
 ```sql
 -- Cleanup logs older than 2 years (730 days)
 SELECT cleanup_old_audit_logs(730);
 ```
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -436,7 +458,8 @@ CREATE TYPE public.reward_type AS ENUM (
   'bonus',
   'vip_card',
   'achievement',
-  'item'
+  'item',
+  'warning'
 );
 ```
 
@@ -456,6 +479,8 @@ CREATE TYPE public.reward_event_type AS ENUM (
 );
 ```
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Schema Relationships Diagram
@@ -463,7 +488,7 @@ CREATE TYPE public.reward_event_type AS ENUM (
 ```
 profiles (id)
     │
-    ├──< gidouilles_history (student_id, created_by)
+    ├──< gidouilles_activity (student_id, created_by)
     │         │
     │         └──> reward_events (via trigger)
     │
@@ -475,27 +500,23 @@ profiles (id)
     │         │
     │         └──> reward_events (via trigger)
     │
-    ├──< shop_purchase_history (student_id)
-    │         │
-    │         └──> reward_events (via trigger)
-    │
-    ├──< item_usage_log (student_id)
-    │         │
-    │         └──> reward_events (via trigger)
-    │
     ├──< student_achievements (student_id)
     │         │
     │         └──> reward_events (via trigger)
     │
-    ├──< marketplace_trades (sender_id, receiver_id)
+    ├──< student_warnings (student_id)
     │         │
-    │         └──> reward_events (via trigger, 2 events per trade)
+    │         └──> reward_events (via triggers: added, removed)
     │
     ├──< moderation_logs (moderator_id)
     │
-    ├──< error_logs (user_id, resolved_by)
+    └──< error_logs (user_id, resolved_by)
+
+auth.users (id)
     │
     └──< audit_logs (user_id) [RGPD Art. 5(2)]
               │
               └── Triggered by: profiles, exercise_completions, student_exercise_mastery
 ```
+
+_Vérifié le 2026-12-08._
