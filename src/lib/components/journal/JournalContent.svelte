@@ -24,9 +24,17 @@
 		links: InternalLinkReader;
 	}
 
+	// Encadrés d'activité (`> [!cours]`…) : lus dans le cahier seulement
+	const JOURNAL_PARSE_OPTIONS = { activityCallouts: true };
+
 	let { content, links }: Props = $props();
 </script>
 
 {#if content?.trim()}
-	<MarkdownRenderer {content} internalLinks={links} projectMediaOnly />
+	<MarkdownRenderer
+		{content}
+		internalLinks={links}
+		projectMediaOnly
+		parseOptions={JOURNAL_PARSE_OPTIONS}
+	/>
 {/if}

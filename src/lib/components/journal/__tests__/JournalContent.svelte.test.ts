@@ -158,6 +158,31 @@ describe('JournalContent — markdown', () => {
 	});
 });
 
+describe('JournalContent — encadrés d’activité', () => {
+	it('élève : l’encadré porte son étiquette, pas le marqueur', async () => {
+		const c = await rendre({
+			content: '> [!exercices]\n> Manuel p. 112',
+			links: { role: 'student' }
+		});
+		const encadre = c.querySelector('[data-activity="exercises"]');
+		expect(encadre).not.toBeNull();
+		expect(encadre?.textContent).toContain('Exercices');
+		expect(encadre?.textContent).toContain('Manuel p. 112');
+		expect(c.textContent).not.toContain('[!');
+	});
+
+	it('lien public : les cinq étiquettes', async () => {
+		const md = ['cours', 'exercices', 'évaluation', 'automatismes', 'correction']
+			.map((w) => `> [!${w}]\n> x`)
+			.join('\n\n');
+		const c = await rendre({ content: md, links: { role: 'public', shareToken: JETON } });
+		const etiquettes = [...c.querySelectorAll('[data-activity] > p:first-child')].map((p) =>
+			p.textContent?.trim()
+		);
+		expect(etiquettes).toEqual(['Cours', 'Exercices', 'Évaluation', 'Automatismes', 'Correction']);
+	});
+});
+
 describe('JournalContent — plus de lecture HTML (après conversion)', () => {
 	it('un contenu à l’ancienne forme HTML n’est plus interprété : les balises restent du texte', async () => {
 		const container = await rendre({

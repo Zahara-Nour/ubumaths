@@ -103,6 +103,7 @@
 	import { createEditorExtensions, getEditorProps } from './editor-config';
 	import { tipTapToMarkdown } from './markdown-export';
 	import { markdownToTipTap } from './markdown-import';
+	import { ACTIVITY_KINDS, ACTIVITY_KIND_LABELS } from '#lib/ubumark/utils/activity-kinds.ts';
 	import MarkdownRenderer from '#lib/components/markdown/MarkdownRenderer.svelte';
 	import CodeEditor from '#lib/components/CodeEditor.svelte';
 	import type { MarkdownDisplayMode } from '#lib/components/markdown/types.ts';
@@ -163,6 +164,11 @@
 		 * à faire, le contenu de la séance, où le chapitre est cité.
 		 */
 		resourceContext?: (() => string) | null;
+		/**
+		 * Encadrés d'activité du cahier (`> [!cours]`…) : menu `/` en début de
+		 * ligne et bouton « Activité ▾ ». Texte de la séance seulement.
+		 */
+		activityCallouts?: boolean;
 	}
 
 	let {
@@ -185,7 +191,8 @@
 		enterToSend = false,
 		resourceGrades = null,
 		resourceSuggestions = null,
-		resourceContext = null
+		resourceContext = null,
+		activityCallouts = false
 	}: Props = $props();
 
 	// Resolve configuration: explicit props override preset values
@@ -228,6 +235,9 @@
 			storage.suggestions = resourceSuggestions;
 			storage.context = resourceContext;
 		}
+		// Même raison : extensions partagées, réglage par éditeur dans le stockage
+		const activityStorage = editor?.storage.activityCallout;
+		if (activityStorage) activityStorage.enabled = activityCallouts;
 	});
 	// Non-reactive flag to prevent update loops (NOT $state - just a guard)
 	let isUpdatingFromProp = false;
@@ -556,7 +566,8 @@
 					mode === 'form'
 						? markdownValue !== undefined
 							? markdownToTipTap(markdownValue, {
-									genericFunctions: genericFunctions ?? undefined
+									genericFunctions: genericFunctions ?? undefined,
+									activityCallouts
 								})
 							: jsonValue && typeof jsonValue === 'object'
 								? jsonValue
@@ -679,7 +690,8 @@
 		if (currentMd !== markdownValue) {
 			isUpdatingFromProp = true;
 			const json = markdownToTipTap(markdownValue, {
-				genericFunctions: genericFunctions ?? undefined
+				genericFunctions: genericFunctions ?? undefined,
+				activityCallouts
 			});
 			editor.commands.setContent(json);
 			isUpdatingFromProp = false;
@@ -1117,7 +1129,8 @@
 			// Exiting markdown edit mode - import markdown back to TipTap
 			try {
 				const json = markdownToTipTap(rawMarkdownContent, {
-					genericFunctions: genericFunctions ?? undefined
+					genericFunctions: genericFunctions ?? undefined,
+					activityCallouts
 				});
 				isUpdatingFromProp = true;
 				editor.commands.setContent(json);
@@ -1284,6 +1297,33 @@
 					>
 						<Sigma class="h-4 w-4" />
 					</Button>
+				{/if}
+
+				<!-- Encadrés d'activité du cahier (le menu `/` en début de ligne fait de même) -->
+				{#if activityCallouts}
+					<DropdownMenu.Root>
+						<DropdownMenu.Trigger {disabled}>
+							{#snippet child({ props })}
+								<button
+									{...props}
+									type="button"
+									title="Encadré d’activité (ou « / » en début de ligne)"
+									class="inline-flex h-9 cursor-pointer items-center justify-center rounded-md px-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+								>
+									Activité ▾
+								</button>
+							{/snippet}
+						</DropdownMenu.Trigger>
+						<DropdownMenu.Content>
+							{#each ACTIVITY_KINDS as kind (kind)}
+								<DropdownMenu.Item
+									onclick={() => editor?.chain().focus().setActivityCallout(kind).run()}
+								>
+									{ACTIVITY_KIND_LABELS[kind]}
+								</DropdownMenu.Item>
+							{/each}
+						</DropdownMenu.Content>
+					</DropdownMenu.Root>
 				{/if}
 
 				<!-- More Dropdown (Advanced Features + Templates) -->
@@ -2124,6 +2164,7 @@
 					<MarkdownRenderer
 						content={previewMarkdown}
 						mode={previewDisplayMode}
+						parseOptions={{ activityCallouts }}
 						{genericFunctions}
 						showAuthoringErrors
 					/>

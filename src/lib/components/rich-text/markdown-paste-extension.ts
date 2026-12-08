@@ -193,7 +193,10 @@ export const MarkdownPaste = Extension.create<MarkdownPasteOptions>({
 						const normalizedText = normalizeMarkdownIndentation(plainText);
 
 						// Convert Markdown to TipTap JSON
-						const json = markdownToTipTap(normalizedText);
+						const json = markdownToTipTap(normalizedText, {
+							// Encadrés d'activité seulement dans l'éditeur du cahier
+							activityCallouts: editor.storage.activityCallout?.enabled ?? false
+						});
 
 						// Only process if we got valid content
 						if (!json.content || json.content.length === 0) {

@@ -13,10 +13,21 @@
 	@see types.ts BlockquoteNode for the AST node type
 -->
 <script lang="ts">
-	import type { BlockNode, CalloutKind, InlineNode, ListItemNode } from '#lib/ubumark/index.ts';
-	import { detailKindLabel } from '#lib/ubumark/index.ts';
+	import type {
+		ActivityKind,
+		BlockNode,
+		CalloutKind,
+		InlineNode,
+		ListItemNode
+	} from '#lib/ubumark/index.ts';
+	import { ACTIVITY_KIND_LABELS, detailKindLabel } from '#lib/ubumark/index.ts';
 	import { readContentLocale } from '../content-locale';
-	import { CALLOUT_CLASSES, CALLOUT_LABEL_CLASSES } from '../detail-styles';
+	import {
+		ACTIVITY_CALLOUT_CLASSES,
+		ACTIVITY_LABEL_CLASSES,
+		CALLOUT_CLASSES,
+		CALLOUT_LABEL_CLASSES
+	} from '../detail-styles';
 	import ParagraphNode from './ParagraphNode.svelte';
 	import HeadingNode from './HeadingNode.svelte';
 	import MathBlock from './MathBlock.svelte';
@@ -33,10 +44,12 @@
 		children: BlockNode[];
 		/** Encadré typé ; absent pour une citation ordinaire */
 		callout?: CalloutKind;
+		/** Encadré d'activité du cahier ; absent ailleurs */
+		activity?: ActivityKind;
 		class?: string;
 	}
 
-	let { children, callout, class: className = '' }: Props = $props();
+	let { children, callout, activity, class: className = '' }: Props = $props();
 
 	// Langue du contenu : même source que le PDF (`detailKindLabel`)
 	const locale = readContentLocale();
@@ -92,9 +105,12 @@
 		return node.type === 'image';
 	}
 
-	function isBlockquoteNode(
-		node: BlockNode
-	): node is { type: 'blockquote'; children: BlockNode[]; callout?: CalloutKind } {
+	function isBlockquoteNode(node: BlockNode): node is {
+		type: 'blockquote';
+		children: BlockNode[];
+		callout?: CalloutKind;
+		activity?: ActivityKind;
+	} {
 		return node.type === 'blockquote';
 	}
 
@@ -156,7 +172,7 @@
 			/>
 		{:else if isBlockquoteNode(child)}
 			<!-- Recursive blockquote rendering -->
-			<Blockquote children={child.children} callout={child.callout} />
+			<Blockquote children={child.children} callout={child.callout} activity={child.activity} />
 		{:else if isCodeBlockNode(child)}
 			<CodeBlock code={child.code} language={child.language} />
 		{:else if child.type === 'horizontal-rule'}
@@ -165,7 +181,19 @@
 	{/each}
 {/snippet}
 
-{#if callout}
+{#if activity}
+	<div
+		role="note"
+		aria-label={ACTIVITY_KIND_LABELS[activity]}
+		data-activity={activity}
+		class="callout-activity my-4 rounded-md border-l-4 px-4 py-2 text-foreground {ACTIVITY_CALLOUT_CLASSES} {className}"
+	>
+		<p class="mb-1 text-sm font-semibold {ACTIVITY_LABEL_CLASSES}">
+			{ACTIVITY_KIND_LABELS[activity]}
+		</p>
+		{@render content()}
+	</div>
+{:else if callout}
 	<div
 		role="note"
 		aria-label={detailKindLabel(callout, locale())}

@@ -291,8 +291,18 @@ export {
 	DETAIL_KIND_LABELS_EN,
 	detailKindLabel,
 	parseDetailKind,
-	parseCalloutKind
+	parseCalloutKind,
+	CALLOUT_KIND_WORDS,
+	isCalloutKind
 } from './utils/detail-kinds';
+export type { ActivityKind } from './utils/activity-kinds';
+export {
+	ACTIVITY_KINDS,
+	ACTIVITY_KIND_LABELS,
+	ACTIVITY_KIND_WORDS,
+	parseActivityKind,
+	isActivityKind
+} from './utils/activity-kinds';
 
 // ============================================================================
 // GENERATOR EXPORTS

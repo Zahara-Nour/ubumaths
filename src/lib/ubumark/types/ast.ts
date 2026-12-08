@@ -14,6 +14,7 @@
  */
 
 import type { CalloutKind, DetailKind } from '../utils/detail-kinds';
+import type { ActivityKind } from '../utils/activity-kinds';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 
 // ============================================================================
@@ -538,6 +539,8 @@ export interface BlockquoteNode extends BaseNode {
 	children: BlockNode[]; // Can contain paragraphs, lists, nested blockquotes
 	/** Encadré typé `> [!méthode]` (ADR 0017) ; absent pour une citation ordinaire */
 	callout?: CalloutKind;
+	/** Encadré d'activité du cahier `> [!cours]` (option `activityCallouts`) */
+	activity?: ActivityKind;
 }
 
 /**

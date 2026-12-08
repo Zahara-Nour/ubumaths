@@ -26,6 +26,18 @@ export const DETAIL_KIND_LABELS: Record<DetailKind, string> = {
 	warning: 'Attention'
 };
 
+/** Mot écrit dans un encadré `> [!mot]`, forme canonique (éditeur riche). */
+export const CALLOUT_KIND_WORDS: Record<CalloutKind, string> = {
+	reminder: 'rappel',
+	method: 'méthode',
+	warning: 'attention'
+};
+
+/** Garde de type : une valeur lue (attribut TipTap…) est-elle un type d'encadré ? */
+export function isCalloutKind(value: unknown): value is CalloutKind {
+	return typeof value === 'string' && Object.hasOwn(CALLOUT_KIND_WORDS, value);
+}
+
 /** Libellés en anglais, pour un document en anglais (PDF ; 2026-10-11). */
 export const DETAIL_KIND_LABELS_EN: Record<DetailKind, string> = {
 	calculation: 'Calculation',
