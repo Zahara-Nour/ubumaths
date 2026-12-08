@@ -159,7 +159,18 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 
 ### Vague 4
 
-- **L18–L20** (sonnet) — `pratiques/*`, en trois lots (à découper à l'ouverture).
+- **Pratiques** (sonnet ; 33 docs, ~7 800 lignes ; découpées le 2026-12-08) : une règle de travail
+  n'est jamais changée, seuls les faits (commandes, chemins, scripts, chiffres) se confrontent.
+  - **L18** — claude-md-pourquoi, shtam-articles, prevenir-david, failles-de-dependances, voir-une-page,
+    qualite, alertes-machine, core-web-vitals, signaler-depuis-la-page, safari-webkit-tdz,
+    corrections-redaction
+  - **L19** — evaluations, commandes, observabilite-erreurs-prod, mesures-mac-mini, warning-svelte,
+    git-workflow
+  - **L20** — registre-des-ecarts, base-de-donnees, rls-echecs-silencieux, notation-unites
+  - **L104** — skills-claude, worktrees, tester-sur-un-autre-appareil, tache-de-nuit
+  - **L105** — css-color-tokens, procedure-restauration, composants-ui
+  - **L106** — svelte-typescript, tests · **L107** — environnement-de-dev · **L108** — couvrir-un-niveau
+  - **L109** — fiches-exercices
 - **L21** — `systeme/programmes/*` (~13 000 lignes, contenu officiel, pas de `couvre:`) : méthode à
   préciser avec David (contre les transcriptions du BO ? utiles en prod ?).
 
