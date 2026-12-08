@@ -5,7 +5,7 @@
 _Mis à jour le 2026-12-08, PR 3 codée (non poussée)._
 
 - **État** : PR 1, 1b, 2 mergées. **PR 3 (pastilles + bilan en lecture seule) codée, 5 commits sur `feat/cahier-de-texte-pastilles`, NON poussée** ; tests verts (unitaires, intégration `curriculum-coverage` + `journal-pending-activities`, écran `cahier-pastilles.spec.ts`), check 0 erreur, lint rapide OK, doc à jour. Code pas en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : relancer la revue (`code-reviewer` + `security-auditor` Opus : API et données lues par les élèves ; celle lancée avant le `/clear` est perdue), corriger, pousser, ouvrir la PR, `pnpm pr:merger`. Puis PR 4 (pastilles automatiques, bilan après une pause de frappe).
+- **Prochaine action** : corriger les findings du `security-auditor` (section « PR 3 — audit de sécurité »), relancer `code-reviewer` (Opus ; celui lancé avant le `/clear` est perdu), pousser, ouvrir la PR, `pnpm pr:merger`. Puis PR 4 (pastilles automatiques, bilan après une pause de frappe).
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
 - **Pièges en cours** : séries citées `[[series:…]]` comptent désormais (à dire dans la PR) ; anciennes cases cochées sans pastille effacées à l'enregistrement ; serveur de dev du worktree sur le port 5176 (à arrêter : `lsof -ti tcp:5176`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
 - **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
@@ -92,6 +92,15 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - Page : bilan en lecture seule (pastilles du texte en direct, origines du serveur), arbre à cases supprimé.
 - Tests : `curriculum-coverage-pastilles.test.ts`, `point-catalog.test.ts`, `curriculum-point-roundtrip.test.ts`, `curriculum-point-extension.svelte.test.ts`, intégration (`curriculum-coverage`, `journal-pending-activities`), à l'écran `e2e/verifs/cahier-pastilles.spec.ts` (`VERIFS_PORT=5176 … --project=ordi-chrome` ; écrit puis remet la séance de 1SPE 1).
 - Vu à l'écran : pastille insérée, bilan « — pastille » et « — Épreuves successives », relue après enregistrement.
+
+### PR 3 — audit de sécurité (2026-12-08, aucun bloquant)
+
+1. **À corriger** : `[[point:` est lu par le parser PARTOUT, chat compris → un élève peut cacher du texte au prof qui modère (rendu vide). N'interpréter `point:` que pour le cahier (option du parser, comme `activityCallouts`) ; ailleurs texte visible ; test du rendu restreint (chat) où `[[point:…|x]]` reste visible. Revoir aussi l'ajout de `curriculum-point` dans `restricted-rendering.ts`.
+2. **À corriger** : tests d'intégration des pastilles et du GET via le client service (pas de RLS). Ajouter un test prof authentifié (`createAuthenticatedClient`) : pastille ajoutée puis effacée, GET ; et un élève : `computeEntryCoverage` ne rend rien, pas d'écriture.
+3. Mineur : pastille masquée ≠ secrète (markdown brut envoyé à l'élève et au lien public). Soit `stripPointReferences` côté serveur avant l'envoi élève / public, soit le dire dans `ubumark.md`.
+4. Mineur : `[[point:<uuid>#3|x]]` reste brut dans les aperçus (`POINT_REFERENCE_WITH_SPACE` sans sélection).
+5. Info : une pastille peut viser un point d'un autre niveau (choix du prof, pas de fuite).
+   Vérifié sans problème : accès par `entry_id`, libellés d'origine tirés du texte, RLS silencieuse relue, injection du repère, prod 0 ligne `journal_entry_points`.
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
