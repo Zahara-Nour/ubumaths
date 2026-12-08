@@ -2,21 +2,21 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après L22, L23, L31, L34, L38, L43._
+_Mis à jour le 2026-12-08, après L24, L32, L33, L35, L39, L44, L45._
 
-- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11 + L22, L23, L31, L34, L38, L43 sur
-  `main` ([suivi](page-documentation-lots.md#suivi)).
-  · **Prochaine action** : vague suivante, UN agent par fichier (deux agents sur `questions.md` = Edit
-  en échec, réécritures concurrentes) : L24, L32, L35, L39, L44, L45 ; puis L25–L30, L33, L36–L37,
-  L40–L42 et la vague 3 (L12–L17) ; docs sans `verifie:` après L08–L11 → à découper comme L22–L45 ;
-  puis PR 2 (tri en prod). Consigne des lots par sections : `scratchpad/brief-section.txt` perdu au
-  redémarrage → la réécrire d'après « Vague 2 bis ».
-  · **En attente de David** : garder la spec complète jamais construite des Palotins ailleurs ? (L09
-  l'a résumée). Base locale en retard sur `20261128135334` (modifiée après application) → `db:neuf` ?
-  Écarts au registre : T39, T40, L153–L159, M61–M63, V252–V254, C45, C46.
-  · **Pièges** : agents JAMAIS dans le dépôt principal ; worktree détaché courant
-  `ubumaths-wt-page-documentation-lots3` (resynchronisé avec `main` doc par doc après chaque copie) ;
-  `…-lots` et `…-lots2` à retirer (accord de David).
+- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11, L22–L24, L31–L35, L38–L39, L43–L45 sur
+  `main` ([suivi](page-documentation-lots.md#suivi)). En cours (worktree `…-lots3`) : L12, L13, L25,
+  L36, L40.
+  · **Prochaine action** : copier chaque lot fini dans `main` (puis recopier le fichier de `main` dans
+  `…-lots3`), UN agent par fichier ; restent L26–L30, L37, L41–L42, vague 3 (L14–L17), docs sans
+  `verifie:` après L08–L11 à découper ; puis PR 2 (tri en prod). Consignes des agents :
+  `scratchpad/brief-section.txt` et `brief-doc-entiere.txt` (perdues au redémarrage → les réécrire
+  d'après « Méthode » et « Vague 2 bis »).
+  · **En attente de David** : spec complète des Palotins à garder ailleurs (L09) ? `db:neuf` (base
+  locale en retard sur `20261128135334`) ? D47 (`flag_stale_python_rechecks` absent de pg_cron en
+  prod : voulu ?). Écarts au registre : T39–T40, L153–L163, M61–M67, V252–V255, C45–C47, D47.
+  · **Pièges** : agents JAMAIS dans le dépôt principal ; `…-lots` et `…-lots2` à retirer (accord de
+  David) ; un `stash@{0}` « lint-staged automatic backup » d'un pre-commit raté (L35), sans perte.
 
 ## Demande de David (2026-12-08)
 
