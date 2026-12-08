@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3784 (L3g mergée)._
+_Mis à jour le 2026-12-08, L3h codée (PR à ouvrir)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775, #3776, #3778, #3780, #3781, #3783, #3784 : théorème central limite, `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
-- **Prochaine action** : L3h (`.centrer` et `.tirer`, § 8), dernière PR du lot 3 — worktree `ubumaths-wt-lois-post-bac-l3h` (branche `feat/lois-post-bac-l3h`), tests d'abord. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; une droite SVG horizontale est « cachée » pour Playwright (boîte de hauteur nulle : `toHaveCount`, pas `toBeVisible`) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : aucun (celui de L3g retiré après le merge).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775 à #3784) ; L3h (`.centrer`, `.tirer`) codée et commitée sur `feat/lois-post-bac-l3h`, revue Sonnet faite (aucun bloquant), pas encore poussée.
+- **Prochaine action** : corriger le mineur de la revue (`listedLine` de `center-draw.ts` écrit `M = 0,333…` sans écran au lieu de l'entrée tapée `1/3` : écrire les entrées de la définition), pousser, ouvrir la PR, `pnpm pr:merger` ; le lot 3 est alors complet. Demander à David la suite : lot 4 (« ensuite » de D3 : hypergéométrique, Fisher, gamma, bêta) ou clôture du chantier (versement, archivage du journal ; mesures de l'étude Rust/WASM à refaire à la clôture).
+- **En attente de David** : la suite après le lot 3.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le texte d'une ligne lu par `calc` commence par « --> » (pas d'ancre `^`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3h` / `feat/lois-post-bac-l3h`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -576,6 +576,15 @@ Worktree `ubumaths-wt-lois-post-bac-l3g`, branche `feat/lois-post-bac-l3g` (phas
 - Revue (Sonnet), aucun bloquant ; corrigés : contrôle « valeurs trop grandes » déplacé dans `sampleMeansAt` (le curseur aussi), phrase sous le curseur plus en `aria-live` (bavarde à chaque cran, le pouce dit n). Laissés : attributs du pouce posés par `$effect` (motif de `ListHistogram`) ; division par un total nul dans `withNormalCurve` impossible (N ⩾ 1).
 - Doc : `statistiques.md`, `ubumark.md`, `atelier.md`, `atelier-syntaxe.md`.
 
+## PR L3h — `.centrer` et `.tirer` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3h`, branche `feat/lois-post-bac-l3h` (phase 0 du lot 3 § 8, Q-L3-8 (c), Q-L3-9 (a)).
+
+- `atelier/center-draw.ts` : `.centrer L` crée `Z` (le nom libre suivant si `Z` est pris), z au millième, σ par défaut (`avec σ` accepté), `avec s` ; texte « L centrée réduite → Z : z = (x − x̄) / σ, au millième » puis « moyenne x̄ = 5 ; écart type σ = 2 (division par n) » (`≈` hors millième). `.tirer L 5` (`sans remise` / `avec remise`), entrées telles que tapées (`individualEntries`, comme `.filtrer N si`), graine dans la première ligne. Branchées dans `SIMULATIONS`, hors de `SCREEN_COMMANDS` : `pnpm math` les sert et écrit la liste créée sous le texte.
+- Choix de la PR (la phase 0 ne les dit pas) : z arrondi au millième dans la liste (la moyenne de Z vaut 0 et son écart type 1 au millième près) ; une case vide de L reste vide dans Z (appariement par ligne, P1) alors que `.tirer` refuse un trou (comme `.filtrer`) ; refus au-delà de 200 individus.
+- Vérifié : `centrer-tirer.test.ts` (26), rouge avant le code (« n'est pas une commande ») ; commands, aide, natural-input, registre-corpus, conduite, math-terminal, classes, simuler (749) ; `test:verifs` ordi-chrome (« .centrer et .tirer : deux listes créées, leurs cartes »), captures regardées (texte de `.centrer`, carte Z).
+- Doc : `atelier-syntaxe.md`, `statistiques.md`, `conduite.md`, `atelier.md`.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -615,3 +624,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3c mergée (#3778) (diagramme en points de la carte). **Tranché (David, « je suis tes recos »)** : plafond à 15 actions, refus « valeurs trop proches » gardé.
 - 2026-12-08 : L3d mergée (#3780) (`.comparer` de 2 à 5 listes, boîtes côte à côte).
 - 2026-12-08 : L3g mergée (#3784) (théorème central limite : `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
+- 2026-12-08 : L3h codée (`.centrer`, `.tirer`) ; dernière PR du lot 3.
