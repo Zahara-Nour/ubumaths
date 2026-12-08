@@ -2,23 +2,23 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08 au soir, en pleine vague (lots par sections)._
+_Mis à jour le 2026-12-08 au soir, lots de revérification finis (L01–L113)._
 
-- **État** : PR 1 (#3770) mergée, pas en prod. Docs avec `verifie:` : voir `grep -l '^verifie:' docs/systeme -r`
-  (dont `questions`, `atelier`, `ubumark`, les 8 de `conformite/`, `python/*`, `grapheur`, `statistiques`,
-  `calculatrice`, `blockly`…). Sans `verifie:` hors programmes : `mathast/README` (reste L73, L80–L83),
-  `buddy-palotins` (L96), `jeux-et-economie` (L97), `mathoux` (L98), `utilitaires-et-demos` (L99), tous en
-  cours dans `…-lots4` ; `base-de-donnees-tables` est générée (pas de lot).
-  · **Prochaine action** : à chaque lot fini, `git pull`, copier par fusion à trois (base = commit de la
-  dernière synchro du fichier), commit, recopier le fichier de `main` dans `…-lots4`. Puis L80–L83
-  (`mathast/README`), vague 4 (pratiques L18–L20 ; programmes L21 : méthode à voir avec David), PR 2.
-  · **En attente de David** : spec des Palotins à garder ailleurs (L09) ? `db:neuf` ? D47 ? D49 (services
-  qui reçoivent l'IP des élèves, absents du registre des sous-traitants) ? V264 (page publique de
-  confidentialité : cookies dits httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture seule) ?
-  `base-de-donnees-tables` vérifiée d'office en prod ? Méthode pour `programmes/` (L21) ?
-  Écarts relevés : T39–T40, L153–L179, M61–M77, V252–V268, C45–C64, D47–D51.
-  · **Pièges** : agents JAMAIS dans le dépôt principal ; UN agent par fichier ; Edit, jamais de réécriture
-  du fichier entier ; `…-lots`, `…-lots2`, `…-lots3` à retirer (accord de David).
+- **État** : PR 1 (#3770) mergée, pas en prod. Lots finis : toutes les docs de `systeme/` et
+  `pratiques/` ont `verifie: 2026-12-08`, sauf `systeme/programmes/*` (L21) et
+  `base-de-donnees-tables.md` (générée par `scripts/generate-db-doc.ts`). Bilan dans
+  [le fichier des lots](page-documentation-lots.md#suivi).
+  · **Prochaine action** : PR 2 (tri en prod), dans un worktree NEUF et une session neuve : seuls
+  `systeme/`, `pratiques/`, `adr/` et la carte embarqués ; une doc sans `verifie:` n'est pas listée ;
+  date sous le titre ; titres lus au build ; revoir les exceptions des gardes « bouton signaler » et
+  « comptes fictifs » (#3766). Spec : § « Découpage » et « Décisions du 2026-12-08 (suite) ».
+  · **En attente de David** : programmes (L21) : méthode, ou hors prod ? `base-de-donnees-tables`
+  affichée d'office ? `couvre:` pour les pratiques qui n'ont que `verifie:` ? Spec des Palotins (L09) ?
+  `db:neuf` ? D47 ? D49 (services qui reçoivent l'IP des élèves, absents du registre) ? V264 (page
+  publique de confidentialité : cookies dits httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture
+  seule) ? L174 (tout prof lit tout `audit_logs`) ? Retrait des worktrees `…-lots` à `…-lots4` (liste `ask`).
+  · **Pièges** : `stash@{0}` « lint-staged automatic backup » laissé tel quel (pas à moi) ; écarts
+  relevés : V252–V276, L153–L182, M61–M80, C45–C68, D47–D51, T39–T40.
 
 ## Demande de David (2026-12-08)
 

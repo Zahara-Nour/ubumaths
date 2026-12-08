@@ -1,18 +1,21 @@
 ---
 couvre:
   - 'scripts/fiches/**'
+verifie: 2026-12-08
 ---
 
 # Créer des fiches d'exercices — démarche, choix et pièges
 
 > Une **évaluation** (sujets A/B, type `assessment`) se crée par un dossier et `pnpm evaluation:creer` : [evaluations.md](evaluations.md).
 
-> Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
-> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*-1spe.ts`.
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Rédigé le 2026-09-26, après les 18 fiches de 1re spécialité (8 thèmes + géométrie repérée).
+> Outillage : `scripts/fiches/` (#453). Scripts de création : `scripts/create-*.ts` (`-1spe`, `-2nde`, `-tcomp`, `-tspe`).
 
 Une fiche se fabrique **hors de l'application** : les exercices sont rédigés en fichiers `.md`
 (ubumark), vérifiés (calculs, rendu écran, PDF de production), puis écrits en base par un script
 gardé. On ne passe par l'éditeur qu'ensuite, pour retoucher.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -246,7 +249,7 @@ Puis versionner le script de création (branche → PR), et mettre à jour ce do
    base ne contient le défaut, « 0 changement » ne prouve rien : c'est le test qui prouve.
 4. Recompiler les fiches existantes les plus exposées (`regen-depuis-base.ts`).
 
-_§ 2.1 à 2.7 vérifiés le 2026-12-08 (scripts, options, garde-fous, ADR, fonctions citées confrontés)._
+_Vérifié le 2026-12-08 (§ 2.1 à 2.7 : scripts, options, garde-fous, ADR 0011/0019/0041/0044, fonctions citées confrontés au code)._
 
 ---
 
@@ -544,12 +547,12 @@ _Vérifié le 2026-12-08 (pièges jusqu'à « Règles d'écriture qui évitent u
 
 Règles d'écriture qui évitent un défaut :
 
-- Indice variable dans un **corrigé** : `u_{ {{a}} }`, jamais `u_{{a}}` (rendu « u₁0 » pour 10 ;
-  l'énoncé, lui, est renormalisé).
+- Indice variable dans un **corrigé** : `u_{ {{a}} }`, jamais `u_{{a}}` (énoncé comme corrigé, une
+  formule `$…$` simple est renormalisée en `u_{10}`, mais une formule que le moteur ne relit pas,
+  `$\displaystyle u_{{a}}$` par exemple, garde `u_10`, rendu « u₁0 » pour 10).
 - Une spec `bad_form` / `unoptimal_form` liste ses `constraintViolations`, sinon elle est rouge.
 - Case de l'énoncé : `$x=?$` (le `?` devient la case).
-- Décimal exact accepté (3,5 pour 7/2) : option de case `acceptDecimal` (pas d'équivalent dans
-  TinyMath). Probabilité ou coefficient où la fraction est aussi légitime que le décimal :
+- Décimal exact accepté (3,5 pour 7/2) : option de case `acceptDecimal`. Probabilité ou coefficient où la fraction est aussi légitime que le décimal :
   attendue écrite EXACTE (`\frac{2}{5}`, jamais `0.4`) + `acceptDecimal` → fraction et décimal
   exact justes, arrondi faux ; aucune règle ne rend une fraction juste pour un décimal attendu
   (cartes `graphes-matrices-expertes/` B-12 à B-14). Ensemble de solutions : case `answerKind: "intervalles"`. Intervalle de croissance,
@@ -570,21 +573,24 @@ Règles d'écriture qui évitent un défaut :
   `rulesSuffice: true` + règle (`{ "type": "custom", "expression": "answer^2 <= answer" }`).
   Réponse juste dans un ensemble (« donne un k tel que f(x) = k ait exactement 2 solutions ») :
   `{ "type": "ensemble", "ensemble": "]-1;0[ \\cup ]2;3[" }`, variables en `{{m}}`, valeurs exclues
-  par `\\setminus \\{…\\}` ; `description` = message de l'élève (sinon « Cette valeur ne convient
-  pas. », jamais les bornes). Une réponse en racine reste refusée (forme) en `rulesSuffice`.
+  par `\\setminus \\{…\\}` ; `description` = message de l'élève (sans elle, en `rulesSuffice`, le
+  retour ordinaire d'une réponse fausse ; « Cette valeur ne convient pas. » seulement pour une
+  règle qui n'est qu'une condition préalable ; jamais les bornes). Une réponse en racine reste
+  refusée (forme) en `rulesSuffice`.
   `isPrime(expr)` y vaut 1 si expr est un entier premier, 0 sinon (non entier, < 2) : contre-exemple
   à « n² + n + 41 est toujours premier » → `"isPrime(answer^2+answer+41) == 0"` ; seul,
-  `"isPrime(answer)"` (non nul = vrai). Au-delà de 10^12, règle non évaluable (réponse fausse,
-  « Impossible de vérifier ta réponse. »). Règles seulement : pas dans `{{eval:…}}` ni dans une
+  `"isPrime(answer)"` (non nul = vrai). Au-delà de 10^12, règle non évaluable : réponse fausse
+  (« Impossible de vérifier ta réponse. » affiché seulement hors `rulesSuffice`). Règles seulement : pas dans `{{eval:…}}` ni dans une
   condition (autre évaluateur). Un
   nombre simple OU une fraction (`\frac{1}{2}`, `-\frac{3}{4}`) y est accepté, valeur exacte jugée
   par les règles ; fraction à simplifier (`\frac{2}{4}`, `\frac{-3}{4}`) → `unoptimal_form`
   (`reducedFractions`), calcul non effectué (`1-1`) → `bad_form` (décision du 2026-10-03). Avec
   `precision`, seul un nombre simple reste admis.
 - Racine simplifiable (`\sqrt{12}` pour `2\sqrt{3}`, `\sqrt{49}` pour 7) : `unoptimal_form`
-  (½, contrainte `reducedRadicals`, « La racine peut être simplifiée. », décision du 2026-10-04 ;
-  avant : `bad_form` / `form`). Spec : `constraintViolations: ["reducedRadicals"]`. Exercice dont
-  l'objet est de réduire ou de trouver la racine : `"constraints": { "reducedRadicals": "strict" }`.
+  (½, contrainte `reducedRadicals`, « La racine peut être simplifiée. », décision du 2026-10-04).
+  Spec : `constraintViolations: ["reducedRadicals"]`. Exercice dont l'objet est de réduire ou de
+  trouver la racine : `"constraints": { "reducedRadicals": "strict" }` dans `options` du modèle
+  (`bad_form`, violations `reducedRadicals` et `form`).
 - Commande LaTeX suivie de `e` : laisser l'espace (`\geqslant e^{…}`) ; collé, `\geqslante` fait
   échouer tout le PDF.
 - Titre de modèle = texte brut : pas de `e^(kx)`, écrire en mots ou en exposants Unicode (`eᵏˣ`).
@@ -674,8 +680,7 @@ exactement (fractions, racines) ; option `vectorMode` (case ou `blankDefaults` ;
 - attendue illisible, non rectangulaire, de dimension > 6 ou à coefficient non défini → specs
   rouges. Règle complète : `docs/systeme/mathast/convention-equivalence.md` (§ Réponse « matrice »).
 - **Matrice à trous dans un énoncé** (`$A^2=\begin{pmatrix}?&?\\?&?\end{pmatrix}$`) : une case
-  par coefficient, affichées depuis le 2026-10-05 (avant, aucune case n'apparaissait dès que la
-  matrice avait plusieurs colonnes ou pas de `\vec` devant).
+  par coefficient, affichées même quand la matrice a plusieurs colonnes ou pas de `\vec` devant.
 
 **Cases « primitive » et « solution-ed » (2026-10-04).** Une primitive, ou une solution d'équation
 différentielle, dans UNE case, jugée par le calcul et jamais par comparaison au texte attendu ;
@@ -722,6 +727,8 @@ besoin de `form: "warn"` pour eux (2026-10-04 ; `\frac{e^3}{e^5}` / `e^{-2}` res
 cellules `{{…}}` dans un énoncé, `\dots`, bloc de code sous « 10. » (#609) ; courbe, tableau, code
 et liste dans l'énoncé d'une question à trous (#607).
 
+_Vérifié le 2026-12-08 (de « Règles d'écriture qui évitent un défaut » à la fin des pièges)._
+
 ## 3. Choix faits avec David
 
 - **Fiches les plus complètes possible** : elles incluent les exercices existants du thème, sans
@@ -741,16 +748,19 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   (2026-10-18 ; a) 1) i) du 2026-09-23 au 2026-10-18 : les renvois « question b) 2) » écrits
   dans cette période se lisent désormais « question 2) b) »).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 4. Notation : ce qui marche (vérifié à l'écran et dans le PDF)
 
 - `~…~` (notation maison) pour les calculs ; `$…$` (LaTeX) pour le reste : vecteurs
   (`$\overrightarrow{AB}$`, `$\vec{n}\begin{pmatrix}a\\b\end{pmatrix}$`), points
-  (`$A(2\,;-1)$`), ensembles, intervalles, primes sur une autre lettre que f, g, h.
-- `~…~` refuse : grec **sans** antislash (`~alpha~` = a·l·p·h·a), grec majuscule (`\Delta`,
-  `\Omega`), `\neq`, `\geq`, `\mapsto`, les primes hors f/g/h (sauf fonctions déclarées : §
-  2 bis, `genericFunctions`), `k<-3` (écrire `k< -3`).
+  (`$A(2\,;-1)$`), ensembles, intervalles, primes sur une autre lettre que f, g, h, u, v, w, F, G, H.
+- `~…~` refuse : grec **sans** antislash (`~alpha~` = a·l·p·h·a), `\neq`, `\geq` (`>=` passe),
+  `\mapsto`, les primes hors f, g, h, u, v, w, F, G, H (sauf fonctions déclarées : § 2 bis,
+  `genericFunctions`), `k<-3` (écrire `k< -3`). Grec majuscule (`\Delta`, `\Omega`) : corrigé,
+  accepté depuis #942.
 - **Décimaux : toujours avec un point** (`~0.3~`, `$0.3$`), dans les deux langues. Jamais `0{,}3`
   (resterait une virgule en anglais).
 - Jamais de crochet `[` `]` dans le texte brut (segment : `$[AB]$`, et pas dans un titre).
@@ -770,7 +780,8 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   qui en donne une va au corrigé. Diagrammes et courbes : blocs natifs ` ```barres `,
   ` ```courbe `, ` ```simulation ` (pas d'image). Variable aléatoire : lettre parlante (S somme,
   G gain), jamais P, E ou V.
-- **Couleurs** des blocs ` ```figure `, ` ```courbe `, ` ```stat-chart `, ` ```line ` (droite
+- **Couleurs** des blocs ` ```figure `, ` ```courbe `, des diagrammes (` ```barres `,
+  ` ```histogramme `, ` ```frequences-cumulees `, option `couleur:`), ` ```line ` (droite
   graduée : `points: A=2 bleu`, `segments: [1, 3] vert`) et ` ```trig ` (`color: rouge`) : écrire un
   **nom** de la palette commune (bleu, rouge, vert, orange, violet, jaune, cyan, marron, rose,
   gris, noir, blanc), ou son nom anglais (`blue`, `red`, `green`, `purple`, `yellow`, `brown`,
@@ -789,42 +800,49 @@ repérée`…). Les titres d'exercices sont uniques par thème (« Bilan techniq
   distinguer aussi par le trait (`pointillé`) ou par une étiquette, jamais par la couleur seule.
   Éviter d'opposer rouge et vert, ou bleu et violet, sans autre indice.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 5. Pièges techniques rencontrés (et corrigés)
 
 **Le PDF est compilé dans le navigateur par typst.ts 0.6.1-rc5** : une seule erreur Typst fait
-échouer tout le PDF de la fiche, sans message à l'enseignant. Le Typst CLI local (0.14) n'est pas
-un témoin : il échoue sur cetz 0.3.0 et accepte ce que 0.6.1-rc5 refuse. D'où `compile-prod.mjs`.
+échouer tout le PDF de la fiche ; l'enseignant ne voit qu'un message générique (« Erreur lors de
+la generation du PDF »), sans la cause. Le Typst CLI local (0.14) n'est pas un témoin : il échoue
+sur cetz 0.3.0 et accepte ce que 0.6.1-rc5 refuse (non vérifié le 2026-12-08 : pas de Typst CLI
+sur la machine). D'où `scripts/fiches/compile-prod.mjs`, qui compile avec le compilateur de la
+production.
 
-| Symptôme dans le PDF                                        | Cause                                              | PR                                 |
-| ----------------------------------------------------------- | -------------------------------------------------- | ---------------------------------- |
-| fiche entière en échec après un vecteur `AB` suivi d'un nom | nom lu comme fonction                              | #437                               |
-| fractions minuscules dans le texte                          | Typst réduit toute fraction en ligne               | #436                               |
-| décimaux d'un arbre en `0″,″3` ; issue sur l'étiquette      | guillemets repassés en primes                      | #443                               |
-| arbre de 3 épreuves débordant sur la colonne voisine        | largeur non ajustée                                | #444                               |
-| `0,0 484` au lieu de `0,048 4` (écran aussi)                | décimales après `{,}` groupées comme un entier     | #445                               |
-| issue `RR` affichée ℝ                                       | `RR`, `NN`, `ZZ`, `QQ`, `CC` = ensembles en Typst  | #446                               |
-| « 0,8 » dans les fiches anglaises                           | formatage français quelle que soit la langue       | #448                               |
-| « 0,3 » d'un `texte` de figure en anglais (écran, PDF)      | texte de figure jamais localisé                    | feat/moteur-regles-fraction-figure |
-| `3p = 0,45` affiché « = 0,45 » dans un `align*`             | seule la 1re ligne gardait son membre de gauche    | #449                               |
-| fiche entière en échec avec `Ω(1 ; 2)`                      | `Omega(` lu comme appel de fonction, `;` = tableau | #451                               |
-| coordonnées de vecteur en colonne minuscules                | matrice en ligne composée en taille d'indice       | #451                               |
+| Symptôme dans le PDF                                        | Cause                                              | PR   |
+| ----------------------------------------------------------- | -------------------------------------------------- | ---- |
+| fiche entière en échec après un vecteur `AB` suivi d'un nom | nom lu comme fonction                              | #437 |
+| fractions minuscules dans le texte                          | Typst réduit toute fraction en ligne               | #436 |
+| décimaux d'un arbre en `0″,″3` ; issue sur l'étiquette      | guillemets repassés en primes                      | #443 |
+| arbre de 3 épreuves débordant sur la colonne voisine        | largeur non ajustée                                | #444 |
+| `0,0 484` au lieu de `0,048 4` (écran aussi)                | décimales après `{,}` groupées comme un entier     | #445 |
+| issue `RR` affichée ℝ                                       | `RR`, `NN`, `ZZ`, `QQ`, `CC` = ensembles en Typst  | #446 |
+| « 0,8 » dans les fiches anglaises                           | formatage français quelle que soit la langue       | #448 |
+| « 0,3 » d'un `texte` de figure en anglais (écran, PDF)      | texte de figure jamais localisé                    | #864 |
+| `3p = 0,45` affiché « = 0,45 » dans un `align*`             | seule la 1re ligne gardait son membre de gauche    | #449 |
+| fiche entière en échec avec `Ω(1 ; 2)`                      | `Omega(` lu comme appel de fonction, `;` = tableau | #451 |
+| coordonnées de vecteur en colonne minuscules                | matrice en ligne composée en taille d'indice       | #451 |
 
 Autres leçons :
 
 - Un détecteur qui ne trouve rien doit prouver qu'il a regardé : l'ancien détecteur de débords
   attendait un dossier et, appelé sur des fichiers, affichait « 0 débord » sans rien analyser.
-  `debord.py` refuse désormais de conclure sans PDF, et se valide sur un témoin fautif.
+  `scripts/fiches/debord.py` refuse désormais de conclure sans PDF (code de sortie 2), et se valide
+  sur un témoin fautif (non vérifié le 2026-12-08 : aucun témoin dans le dépôt).
 - Les tracés (arbres cetz) ne sont pas du texte : un détecteur de texte ne voit pas leurs débords.
+  Corrigé : `debord.py` lit aussi les tracés vectoriels (`page.get_drawings()`).
 - `jsonb` réordonne les clés : relire une ligne écrite en comparant `JSON.stringify` échoue dès
   qu'une clé est ajoutée — comparer avec des clés triées.
-- `worksheet_sections` a une contrainte d'unicité sur la position : réordonner via une position
-  temporaire. Même chose pour `worksheet_exercises`, unique par **(fiche, section, position)** :
-  ranger une fiche existante en sections demande d'abord de passer TOUS ses exercices à des
-  positions provisoires (sinon un ajout heurte un exercice qui n'a pas encore bougé — vu le
-  2026-10-12, défait automatiquement par le script).
+- `worksheet_sections` a une contrainte d'unicité sur la position dans une version de la fiche
+  (`worksheet_version_id`, position) : réordonner via une position temporaire. Même chose pour
+  `worksheet_exercises`, unique par **(version de la fiche, section, position)** : ranger une
+  fiche existante en sections demande d'abord de passer TOUS ses exercices à des positions
+  provisoires (sinon un ajout heurte un exercice qui n'a pas encore bougé).
 - Un sous-agent qui dit avoir « tué » un test peut laisser un `vitest` orphelin à 100 % CPU :
   `ps -axo pid,ppid,etime,%cpu,command | grep "node .*ubumaths-wt-"`.
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._

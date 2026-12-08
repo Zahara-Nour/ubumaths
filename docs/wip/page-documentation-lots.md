@@ -226,3 +226,9 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 | L60     | `ubumark` : QR code → programme de calcul signés                                                                                                                                                                                                                           | c8600bac93 |
 | L67     | `geometrie/dsl-builtins` avec `verifie:` ; V260, L164, C53                                                                                                                                                                                                                 | 8ea86751a7 |
 | L68     | `geometrie/constructions` avec `verifie:` ; L165                                                                                                                                                                                                                           | ee9bf096e7 |
+
+**Suite du 2026-12-08 (soir), L16 à L113** : chaque lot est commité sur `main` sous son numéro
+(`git log --oneline --grep "lot L<n>"`). Bilan : toutes les docs de `systeme/` et `pratiques/` ont
+`verifie: 2026-12-08`, sauf `systeme/programmes/*` (L21, méthode à voir avec David) et
+`systeme/base-de-donnees-tables.md` (générée). Écarts relevés par ces lots : V253–V276, L156–L182,
+M62–M80, C45–C68, D47–D51.

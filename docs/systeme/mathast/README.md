@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'src/lib/mathAST/**'
+verifie: 2026-12-08
 ---
 
 # mathAST — le moteur de calcul symbolique
@@ -8,7 +9,7 @@ couvre:
 > Code : `src/lib/mathAST/` · Agent spécialisé : `mathast-expert` (`.claude/agents/mathast-expert.md`).
 > Cette page remplace la vue d'ensemble de juin 2026 et le `README.md` de `src/lib/mathAST/`
 > (janvier), écrits avant `tidy`, la réécriture de `simplify()` (#378 → #389) et l'ADR 0007.
-> **Vérifié contre le code le 2026-10-11** (les lois au registre, 2026-12-03 ; `.diff f` garde le nom de la fonction, argument d'une fonction définie posé en une passe, 2026-11-30 ; unité du résultat de `tidy`, 2026-11-03 ; domaine : zéros transcendants, 2026-10-15 ; unité × terme, durées juxtaposées, 2026-10-20 ; virgule et point-virgule, 2026-10-21 ; symétrie et égalité de la console, 2026-10-22 ; `tidy` `order` et ordre des facteurs, `\times` devant `3^x`, 2026-10-23 ; espaces de groupement (règle du BIPM, réglage « Espaces dès 4 chiffres »), 2026-10-23 ; registre des règles de superflu, 2026-10-23 ; forme finale de f′, `(eˣ)²` regroupé avec `e^{2x}` par `auto`, racines n-ièmes dans `sqrt-square`/`square-sqrt`/`sqrt-quotient`, 2026-10-23 ; f′ factorisée de l'étude des variations, 2026-10-23 ; valeur exacte à afficher commune, 2026-10-24 ; une fonction en un nombre rangée comme un coefficient, Q30, 2026-10-24 ; `eˣ·eˣ → e^{2x}`, Q29, 2026-10-24 ; des termes à domaine restreint ne s'annulent pas, S3, 2026-10-24 ; forme demandée par l'énoncé, D4, 2026-10-24 ; sommes sous-entendues de f′ ouvertes, lot 5f-1, 2026-10-24 ; étapes de limite : décimaux gardés, développé et factorisé montrés, lot 5f-3, 2026-10-25 ; valeur d'une intégrale bornée à décimaux, Q49, 2026-10-25 ; étapes du solveur écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; inconnue divisée multipliée, membre factorisé défait, Q51-Q52, 2026-10-25 ; puissance d'exposant n/2 écrite avec une racine carrée par `tidy`, quotient et produit de puissances de même base dans `.simplifier`, lot 5f-5, 2026-10-25 ; évaluateur flottant unique des limites (`sin²`, `cos⁻¹`, `∛`), lot 6a, 2026-10-25 ; conditions de `tidyWithConditions` écrites aux points irrationnels, `tan`/`arcsin` (tidy-conditions § 5, 2026-10-26) ; limites en −∞ de (−∞)ⁿ, u^{p/q} hors du domaine, inverse d'une somme à conjuguer, V67-V69, 2026-10-26 ; eᵘ d'une forme indéterminée, polynôme × exponentielle, V68, 2026-10-27 ; u^{−n} en un point où u s'annule lu 1/uⁿ, zéro sans signe d'un facteur sin / cos d'argument non borné, V70-V71, 2026-10-27 ; signe inconnu d'un paramètre jamais lu positif par `normalizeExtended`, coefficient littéral du terme dominant, limites-parametres, 2026-10-27 ; valeurs remarquables de sin, cos, tan dans `reduire`, `auto`, `.développer`, `.résoudre`, 2026-10-27 ; inconnues indicées dans `solve`, solution vérifiée sur une contrainte non résolue, décalage paramétré sans `approximate`, racine de cubique arrondie non exacte, V13/V45/V42/L27, 2026-11-01 ; forme résolue du 1er degré, coefficient devant dans une somme de primitives, règle arctan à coefficient, V32/V27/V64, 2026-11-01 ; `\imaginaryI`, `\exponentialE` lus par rd, nœuds de la fabrique dans `partial-fractions.ts` et le point d'essai de |f| des limites, 2026-11-01 ; lecture des degrés et de `π` par le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, refus de `≈`, 2026-11-03 ; forme finale de f′ dans `.diff` du registre, exponentielle commune sous une barre de nombre, 2026-11-03 ; `.simplify` du registre garde le domaine, `·` `⋅` `×` lus en syntaxe maison par le portier, 2026-11-03 ; `.solve` répond par l'ensemble des solutions, 2026-11-04 ; `.solve` lit comme l'Atelier, 2026-11-09 ; `.solve … dans` refuse une solution à paramètre, 2026-11-29 ; registre en langue interne et porte de la virgule, `cli/core/door.ts`, ADR 0046, 2026-11-29 ; `.integrate`, `.diff`, `.taylor` lisent et écrivent comme l'Atelier, degrés et paramètres, 2026-11-29 ; bornes de sin et cos dans `tidy/sign.ts`, une condition toujours vraie ne se dit plus, 2026-11-29 ; `f(x) = …` définit au registre, fonctions de la session dépliées à la lecture, `cli/core/session-functions.ts`, 2026-11-30 ; suites de la session, récurrence et premier terme, `cli/core/session-sequences.ts`, 2026-12-01 ; valeurs d'une série et réponse rangée, `cli/core/series-values.ts`, 2026-12-03 ; un calcul hors du domaine refusé d'une phrase (`ln(0)`, `sqrt(-1)`, `arcsin(2)`, V192), `cli/core/value-refusal.ts`, et calcul d'un arbre déjà lu (`calculateRead`, la grille de l'Atelier), 2026-12-04 ; `.tabulate` au registre, `cli/core/tabulation.ts`, 2026-12-05 ; `.threshold` et `.sum` d'une suite, `cli/core/threshold-sum.ts` et `sequence-walk.ts`, 2026-12-06 ; règles de signe affine, trinôme, somme, a^u, signe facteur par facteur, V164, 2026-12-06 ; un morceau hors du domaine refuse tout le calcul (`domainRefusalIn`, `0·ln(0)`), `ln`/`log` d'un complexe refusés, `i` jamais lu comme 1 par `normalize` (`exp(i)` → e^i, plus e), égalités refusées comme le calcul, `a mod b` lu `mod(a, b)` par le parseur maison, égalité de la console sur les fonctions de la session dépliées, V213/V214/V193/V174, 2026-12-06 ; les logarithmes d'un calcul de complexes contrôlés (`i + ln(-1)` refusé), `round(x)` arrondit la moitié loin de zéro sur tous les chemins (`round(-2,5)` = −3), V224/V225, 2026-12-07).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -137,7 +138,7 @@ _Vérifié le 2026-12-08 (puce « `cli/` »)._
 
 - `__tests__/` — tests transverses (garde-fous, panel)
 
-_Vérifié le 2026-12-08 (puces de « `cli/core/series-values.ts` » à « `cli/` — les sous-commandes à un coup » exclue)._
+_Vérifié le 2026-12-08 (puces de « `cli/core/series-values.ts` » à « `cli/` — les sous-commandes à un coup » exclue, et puce « `__tests__/` »)._
 
 ## Le pipeline
 
@@ -2080,21 +2081,29 @@ Doublons qui restent, chacun pour un autre besoin :
 
 _Vérifié le 2026-12-08._
 
-## Points ouverts connus (mesurés le 2026-10-10, mis à jour le 2026-10-27)
+## Points ouverts connus (remesurés le 2026-12-08)
+
+Chaque point a été rejoué le 2026-12-08 sur la conduite de l'Atelier (`runInput`, comme
+`pnpm math`) ou sur le moteur directement ; un point corrigé depuis son relevé le dit, avec ce qui
+l'a corrigé.
 
 - Fusion des deux moteurs : `reduire` et `auto` ne passent plus par `normalize` (2026-10-23),
   `developper` non plus (2026-10-25, chantier normalize-usages). Les copies locales de
-  `denormalize(normalize())` passent par `canonicalForm` (lot b), et les 77 appels écrits en
+  `denormalize(normalize())` passent par `canonicalForm` (lot b), et les appels écrits en
   ligne qui restaient aussi (chantier canonical-form, 2026-10-27), sans rien changer à l'écran.
   Une règle ESLint (`no-restricted-syntax`, `eslint.config.js`) refuse tout nouvel appel en
   ligne ; deux exceptions marquées : la définition de `canonicalForm` et le lambda
   `canonicalExponent` de `normalize.ts` (import circulaire).
   **Futur chantier (David, 2026-10-27) : finir la fusion.** `simplify()` sert encore au repli de
-  l'atelier (`conduite/line.ts` : sans étape de `pedagogical-simplify`, `.simplifier` montre
-  la sortie de `simplify()`, calculée en silence — `cos(π/3)/x → 1/(2x)` passait par là avant le
-  chantier valeurs-remarquables), à la commande `simplify` du REPL (`simplify.command.ts`) et à
-  Taylor (`taylor/expand.ts`). Les 3 écarts du panel sont tous en faveur d'`auto` (il sait,
-  `simplify()` non) : ils ne bloquent rien. Question à trancher, après un relevé des entrées
+  `.simplifier` : sans étape de `pedagogical-simplify`, la réponse est celle de `simplify()`,
+  calculée en silence et gardée si le domaine ne change pas (`simplifyWithCondition` /
+  `simplifyKeepingDomain`, `pedagogical-simplify/under-condition.ts` et `keep-domain.ts`, que
+  lisent la commande `simplify` du registre, `simplify.command.ts`, et le bouton de
+  `conduite/line.ts`) — `cos(π/3)/x → 1/(2x)` passait par là avant le chantier
+  valeurs-remarquables, il a ses étapes depuis. Il sert aussi à Taylor (`taylor/expand.ts`) et à
+  des calculs internes du registre (`cli/core/` : `context-arguments.ts`, `context-calls.ts`,
+  `integral-parameters.ts`, `parameter-refusal.ts`, `piecewise-solve.ts`). Les 3 écarts du panel
+  sont tous en faveur d'`auto` (il sait, `simplify()` non) : ils ne bloquent rien. Question à trancher, après un relevé des entrées
   qui tombent dans le repli : sans étape, l'atelier garde-t-il l'expression telle quelle
   (« ce qu'on ne sait pas expliquer, on ne le fait pas », ADR 0007) ou montre-t-il le résultat
   sans étape, comme aujourd'hui ?
@@ -2102,23 +2111,27 @@ _Vérifié le 2026-12-08._
   `docs/archive/wip/simplify-carte-progress.md`) :
   - **bascule des modèles existants** vers la correction automatique (correction écrite →
     `generatedSteps`) : « plus tard » (David, § 67-68, Q38) ;
-  - **`pnpm math` à brancher sur l'atelier** (console Calcul en ligne de commande) : futur
-    chantier (§ 68) ; aujourd'hui les deux divergent ;
+  - ~~**`pnpm math` à brancher sur l'atelier**~~ : corrigé — depuis l'étape D du chantier
+    `registre-reference` (2026-12-05), toute ligne de `pnpm math` passe par la conduite de
+    l'Atelier (`runInput`, `math-terminal/session.ts`, [pnpm-math.md](../pnpm-math.md)) ;
   - **conventions d'échec des évaluateurs** (lot 6, § 100) : des évaluateurs laissent passer NaN,
     d'autres lèvent une exception qui remonte ; le lot « 6c » (une convention, un test rouge par
     site) n'a pas été fait ; le signe d'un pôle (`1/(−x)` en 0 : signe du numérateur ou −0 de
-    `compile`) reste non tranché, ancienne règle par défaut ;
+    `compile`) reste non tranché, ancienne règle par défaut (non vérifié le 2026-12-08) ;
   - **`tidy` dans `evaluate`** (§ 13, option B) : A choisie (une fonction « valeur exacte à
-    afficher »), « B reste possible plus tard » ;
-  - **Q29** (§ 62) : `eˣ·eˣ → e^{2x}` fait ; un `(eˣ)²` tapé devait rester tel quel, ce que `tidy`
-    ne distinguait pas — à vérifier.
+    afficher », `exactValueToShow`), « B reste possible plus tard » ; `eval/evaluate.ts`
+    n'appelle toujours pas `tidy` ;
+  - **Q29** (§ 62) : `eˣ·eˣ → e^{2x}` fait ; un `(eˣ)²` tapé devait rester tel quel. Mesuré :
+    `tidy` le garde, mais `.simplifier (e^x)^2` rend `e^{2x}` (étape « (aᵐ)ⁿ = aᵐⁿ ») — reste à
+    trancher.
 - Laissés par le chantier normalize-usages (2026-10-26), écritures de `developper`, aucune
-  valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2` en deux écritures (le coefficient ne
-  passe devant que pour un dénominateur entier) ; `√8` seul reste écrit (`√8(x+1) → 2√2x +
-2√2`) ; ordre d'une somme d'exponentielles ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le
-  bouton « Simplifier pour x ≠ 0 » donne `−x + 1`, chantier tidy-conditions). `√x√x` → rien
-  à développer (produit sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà
-  écrite) et `∛x∛x → (∛x)²` se regroupent encore.
+  valeur fausse : `(x+1)/π → x/π + 1/π` et `(x+1)/√2 → ½√2x + √2/2`, deux écritures (le
+  coefficient ne passe devant que pour un dénominateur entier) ; `√8(x+1) → 2√2x + 2√2` ;
+  ordre d'une somme d'exponentielles (`.développer eˣ(e^{2x} + 1 + e^{3x})` → `e^{3x} + eˣ +
+e^{4x}`) ; `x(1/x − 1) → −x + x/x` (dans l'atelier, le bouton « Simplifier pour x ≠ 0 »
+  donne `−x + 1`, sans étapes, chantier tidy-conditions). `√x√x` → rien à développer (produit
+  sans parenthèse), mais `√x³√x → (√x)⁴` (une puissance de racine déjà écrite) et
+  `∛x∛x → (∛x)²` se regroupent encore.
 - Laissés par le § 4.2 de tidy-conditions (2026-10-26, `domainChanges` par ensembles), aucune
   valeur fausse : à plusieurs lettres, une réécriture qui rétrécit le domaine n'a ni bouton
   ni simplification quand une condition d'après porte sur deux lettres sans être affine, ou
@@ -2129,14 +2142,17 @@ _Vérifié le 2026-12-08._
   l'écriture, le bouton « pour x > 0 » rend `ln 3` en étapes, `finish.ts`) — corrigé en PR D : `ln(xy) − ln(xy)`, `ln(2x) − ln(2x)`, `ln(x(x+1)) − ln(x(x+1))`
   ont leur bouton `0` (parenthèses implicites écrites après la phase A, et dans `engineAlternative`
   la réponse de `tidy` seul quand elle est plus courte) ; une condition dont les points
-  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0` ; les irrationnels exacts
+  exclus n'ont pas d'écriture exacte reste entière (`x³ − 2 ≠ 0`, mais la note propose
+  « dans ℝ \ {1,2599210498948732} », un décimal ; les irrationnels exacts
   s'écrivent depuis le § 5, `x ≠ √2`) ; le bouton d'un calcul qui passe par
   une étape plus étroite que sa condition n'a pas d'étapes (`e^{ln(x²)}` → `x²`, pour x ≠ 0, a
   depuis le 2026-11-29 l'étape `e^{ln a} = a`, L63 ; `ln(xy) − ln(xy)` celle de `tidy` seul, V80). Corrigé ensuite : `e^{k ln a + c}` (k et a > 0 rationnels)
   se réduit en `aᵏ e^{c}` dans `normalize` (`e^{2 ln 3}` → `9`, `e^{1 + ln 2}` → `2e`, § 5,
   L6 ; `e^{2 ln x}` garde son écriture) ; `e^{ln a}` pour un nombre `a ≤ 0`
   (`e^{ln(−3)}` donnait −3, `e^{ln(−1/2)}` était équivalent à −1/2) n'est plus réduit, ni par
-  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`).
+  `normalize` ni par le moteur pédagogique (`isNonPositiveConstant`). Reste (mesuré le
+  2026-12-08) : `.simplifier e^{\ln(-1/2)}` écrit `e^{ln(−1) − ln 2}`, par l'étape
+  « ln(a/b) = ln(a) − ln(b) » appliquée à a = −1.
 - Laissés à la clôture de tidy-conditions (2026-10-26, journal archivé
   `docs/archive/wip/tidy-conditions-progress.md`), aucune valeur fausse :
   - conditions : `sec`, `csc`, `arccosh` n'ont pas de condition écrivable (la
@@ -2147,18 +2163,24 @@ _Vérifié le 2026-12-08._
     L119, 2026-11-28), `1/(sin x cos x)` et `1/sin x + 1/cos x` → kπ/2 ; depuis le 2026-11-29 (ADR 0047), `1/(sin x cos(2x))`
     s'écrit en plusieurs bases et `1/((x − 1) cos x)` avec un point isolé, cf. « Pôle isolé à
     côté d'une famille périodique ») ;
-    libellés bruts (« pour x^2y > 0 », « 2xy > 0 ») et conditions redondantes (« xy > 0 et
-    x > 0 et y > 0 », « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
+    libellés bruts (`ln(x²y) − ln(x²y)` → « pour x^2y > 0 », `ln(2xy) − ln(2xy)` → « pour
+    2xy > 0 ») et conditions redondantes (« xy > 0 et x > 0 et y > 0 », non reproduit le
+    2026-12-08 ; `ln(x/y) − ln(x/y)` → « x/y > 0 et y ≠ 0 ») ; condition écrite sur le facteur
     (`ln(ln(x) y)` → « pour ln(x) > 0 et y > 0 », sans `avec` proposé) ; `ln(xy) − ln y` sans
-    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; `engineAlternative` ne vérifie pas chaque étape sur l'ensemble annoncé quand le
-    domaine rétrécit ;
+    bouton (corrigé le 2026-11-29, L65 : « pour x > 0 et y > 0 » → `ln x`) ; les étapes du
+    bouton ne sont pas contrôlées sur l'ensemble annoncé quand le domaine rétrécit (`stepsHold`,
+    `pedagogical-simplify/under-condition.ts`, rend vrai d'office dans ce cas) ;
   - différences de ln (corrigées le 2026-11-29, V80, V81, V82) : `.factoriser ln(xy) − ln(xy)`
     (bouton « pour xy > 0 » → `0`, une étape) ; `.simplifier ln x + ln y − ln(xy)` (bouton
     « pour x > 0 et y > 0 » → `0`) ; `.simplifier ln(2x) − ln(2x)` (la ligne garde l'écriture) ;
-  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)`) ;
-  - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000, mais `exp(10000000 ln 2)` n'a pas de
-    plafond (antérieur) ; `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture ;
-    `2^{1/3}` et `∛2` ont des formes normales différentes ;
+  - `tidy` : deux termes gardés sous une barre ne se regroupent pas (`1/(1/x) + 1/(1/x)` ;
+    `.simplifier` garde la ligne, le bouton « pour x ≠ 0 » rend `2x`) ;
+  - `normalize` : `e^{k ln a}` plafonné à |k| ≤ 1000 (`MAX_EXACT_LOG_COEFFICIENT`), mais
+    `exp(10000000 ln 2)` n'a pas de plafond (`canonicalForm` écrit l'entier entier, antérieur) ;
+    `e^{ln 1 + x}`, `e^{2 ln e}`, `e^{2 ln √2}` gardent leur écriture dans `canonicalForm`
+    (`.simplifier` les réduit, en étapes : `eˣ`, `e²`, `2`). ~~`2^{1/3}` et `∛2` ont des formes
+    normales différentes~~ : corrigé, même forme normale (hachage `1*R3:2`, mesuré le
+    2026-12-08) ;
   - Q14 : entre constantes, le rationnel d'abord, donc `√2 − √3 − 1` s'écrit `√2 − 1 − √3`.
 - Laissés par le chantier valeurs-remarquables (2026-10-27) :
   - **`.domaine 1/(x − cos(π/3))` → `ℝ \ {1/2}` voulu plus tard** (David, 2026-10-27) ;
@@ -2166,24 +2188,32 @@ _Vérifié le 2026-12-08._
   - les corrections d'exercices de résolution (`correction-generator.ts`, `pedagogical-solve`)
     n'ont pas l'étape de valeur : seul `.résoudre` de l'atelier la fait (les corrections de
     développement l'ont, par `explainExpansion`) ;
-  - `.simplifier cos(0.5π)x` → `0` sans étape (repli du moteur, décimal) ;
-    `cos(\frac{-\pi}{3})` est refusé comme écriture mélangée ;
-  - revue de la PR (aucune valeur fausse) : `sin(−(π/6))` garde sa parenthèse et n'atteint pas
-    la valeur (`extractPiCoefficient`) ; l'étape réunie de `withValuesTogether` montre la ligne
-    entière, une période du même passage y passe sans être nommée
-    (`sin(π/3) + cos(π/6) + tan(7π/3)`) ; `cos(30° + 30°)` devient `cos(60°)` « au propre » sans
-    que la valeur suive ;
-  - `.résoudre cos(π/5)x = 1` titre « On divise par $\cos(\frac{1}{5}π)$ » (écriture du
-    solveur, antérieur).
+  - ~~`.simplifier cos(0.5π)x` → `0` sans étape~~ : corrigé, étapes « On écrit l'angle en
+    fraction de π : 0,5π = π/2 » puis la valeur remarquable ; ~~`cos(\frac{-\pi}{3})` refusé
+    comme écriture mélangée~~ : corrigé, → `1/2` (étapes : période, puis `cos(5π/3) = 1/2`) ;
+  - revue de la PR (aucune valeur fausse), tout corrigé depuis (mesuré le 2026-12-08) :
+    `sin(−(π/6))` → `−1/2` (étapes « sin est impaire », puis la valeur) ;
+    `sin(π/3) + cos(π/6) + tan(7π/3)` nomme sa période (« tan est π-périodique ») dans une étape
+    à elle (`withValuesTogether`) ; `cos(30° + 30°)` → `1/2` (« au propre », puis
+    `cos(60°) = 1/2`) ;
+  - ~~`.résoudre cos(π/5)x = 1` titre « On divise par $\cos(\frac{1}{5}π)$ »~~ : corrigé, le
+    titre écrit `cos(π/5)`.
 - Laissés par le chantier simplify-carte (2026-10-25), **à trancher par David**, aucun ne donne
   une valeur fausse :
-  - `.intégrer` à bornes : une borne décimale dans une exponentielle mêle les registres
-    (`∫₀^{0,5} 0,5eˣ = \dfrac{1}{2}e^{0,5} − \dfrac{1}{2}`) ; paramètre au dénominateur laissé en
-    fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`) ; `0,5x²` de 0 à a → `\dfrac{1}{6}a³` ;
-  - `.simplifier` : `x(−eˣ)e` non regroupé ; `\frac{e^{2x}x}{eˣx} → \frac{x eˣ}{x}` ;
-  - `factoriser` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)` ; facteurs opposés non
-    reconnus (`(x²−1)/(1−x)` reste) ; `MAX_FRACTIONS = 8` coupe en silence ;
-  - `tidy` : `reduceFractionOfSums` ignore `domain` (`(2x−2)/(x−1)` reste) ;
+  - `.intégrer` à bornes : une borne décimale dans une exponentielle mêlait les registres
+    (`\dfrac{1}{2}e^{0,5} − \dfrac{1}{2}`) ; le LaTeX rend désormais `\dfrac{e^{1/2} − 1}{2}`,
+    la sortie texte mêle encore (`{1/2}e^0,5-1/2`) ; paramètre au dénominateur laissé en
+    fraction (`0,5e^{ax}` de 0 à 1 → `(e^a − 1)/(2a)`, avec « (a ≠ 0) ») ; `0,5x²` de 0 à a →
+    `\dfrac{1}{6}a³` ;
+  - `.simplifier` : `x(−eˣ)e` non regroupé (→ `−e x eˣ`) ; `\frac{e^{2x}x}{eˣx}` : `auto` rend
+    `\frac{x eˣ}{x}` ; l'Atelier garde la ligne et propose `eˣ` « pour e ≠ 0 et x ≠ 0 » (une
+    condition sur la constante e) ;
+  - ~~`factoriser` sur `(a+b)(a−b)/((a−b)(a+b))` rend `(a+b)·1/(a+b)`~~ : l'intention rend `1`,
+    et `.factoriser` répond « n'est pas une somme » avec le bouton `1` « pour a−b ≠ 0 et
+    a+b ≠ 0 » ; facteurs opposés non reconnus (`(x²−1)/(1−x)` → `(x−1)(x+1)/(1−x)`) ;
+    `MAX_FRACTIONS = 8` (`pedagogical-simplify/reduce-steps.ts`) coupe en silence ;
+  - ~~`tidy` : `reduceFractionOfSums` ignore `domain`~~ : corrigé, avec un domaine acquis
+    (`domain: [1/(x−1)]`) `(2x−2)/(x−1)` → `2` ; sans, il reste `2(x−1)/(x−1)` (S3, voulu) ;
   - `detectSymmetry` conclut « aucune, prouvé » pour `∛x`, `x^{1/3}`, `x^{2/3}`,
     `ln(x+√(x²+1))` (sans appelant en production) ;
   - `toCustom` écrit `(1/2)^xe^x`, illisible en syntaxe maison.
@@ -2200,13 +2230,17 @@ _Vérifié le 2026-12-08._
   valeur déjà solution sans condition l'emporte sur sa jumelle conditionnelle (`x³ − a²bx = 0`,
   `x⁴ − a²bx² = 0` : 0 une seule fois, sans condition). Deux conditions différentes restent deux
   cas (`(x² − a²b)(x² − c²d) = 0` : `0 si a = 0` et `0 si c = 0`). Une lettre aussi présente dans le
-  coefficient de x² n'ajoute rien (`a²x² − bc = 0` : pour a = 0 ce n'est plus un second degré).
+  coefficient de x² n'ajoute rien (`a²x² − bc = 0` : pour a = 0 ce n'est plus un second degré) ;
+  l'Atelier refuse d'ailleurs une équation dont le coefficient dominant dépend d'une lettre
+  (`a²x² − bc = 0`, `ax² − 1 = 0`, `x(ax² + bx + c) = 0` : « Le résultat dépend de a : donne-lui
+  une valeur (a = 2) pour l'étudier. », `cli/core/parameter-refusal.ts`).
   Filet : un discriminant non lu dont la forme canonique écrirait deux racines de lettres garde
-  `√Δ` entière ; `ax² − 1 = 0` → condition `a ≥ 0` au lieu de `a > 0` ; conditions non
-  réduites (`4α ≥ 0`, `4a + 4b ≥ 0`), racines peu lisibles (`½√(−4a)`) ; une condition réduite à
-  un point écrite `0 ≤ a ≤ 0`, ses racines gardées : `x³ + a²x = 0` → 0, puis deux racines nulles
-  si a = 0 (redondant, pas faux) ; étapes détaillées en double, coefficient « a » homonyme du
-  paramètre.
+  `√Δ` entière (non vérifié le 2026-12-08) ; ~~`ax² − 1 = 0` → condition `a ≥ 0` au lieu de
+  `a > 0`~~ : refusé par l'Atelier (ci-dessus) ; conditions non réduites (`x² + a + b = 0` →
+  « si −4a − 4b ⩾ 0 » ; `x² + α = 0` dit désormais « si α ⩽ 0 »), racines peu lisibles
+  (`√(−4α)/2`) ; ~~`x³ + a²x = 0` → 0, puis deux racines nulles si a = 0~~ : corrigé, → `{0}` ;
+  étapes détaillées en double, coefficient « a » homonyme du paramètre (non vérifié le
+  2026-12-08 : l'Atelier ne montre pas d'étapes pour ces équations).
 - Solveur pédagogique, écritures perfectibles (simplify-carte § 87, § 89), **à trancher par
   David** : x à droite (`4 < 2(x−1)` → `2 < x − 1`, puis − x, − 2, ÷ (−1) ; échanger les
   membres ?) ; `\frac{2}{3}x = 0,5` → « On multiplie par 1,5 » ; `0,5x = \frac{x}{3} + 1` → « On
@@ -2218,10 +2252,12 @@ _Vérifié le 2026-12-08._
 - `pedagogical-evaluate/` réduit à des types (importés par `pedagogical-arithmetic/`).
 - Cycle dans `runPatternLoop` (`pedagogical-simplify/pipeline.ts`) : sur `x(1+1)` et
   `x(1-1)`, `sum-cubes-numeric` (et `diff-squares-numeric`) tirait jusqu'à la limite de
-  20 itérations sans point fixe. **Corrigé pour `factoriser` le 2026-10-11** : ses règles
-  d'identité ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré : `x(1-1)` →
-  0 étape). Les règles d'origine gardent ce défaut là où elles servent encore (`simplify`, sous
-  barrière de coût) ; la boucle s'arrête toujours sans le signaler.
+  20 itérations sans point fixe. **Corrigé le 2026-10-11** : les règles d'identité de
+  `factoriser` ne touchent plus un nombre seul (`factoriserIdentityRules`, mesuré le 2026-12-08 :
+  `x(1-1)` → `0` en une étape « On réduit chaque facteur »). Les règles d'origine
+  (`algebraicFactoringRules`) ne servent plus qu'à travers elles : ni `simplify()` ni les
+  autres intentions ne les chargent. La boucle s'arrête toujours sans le signaler
+  (`DEFAULT_MAX_ITERATIONS = 20`, `aborted: false`).
 - Cubique à trois racines réelles irrationnelles (`handleCubicThreeReal`, `x^3-3x+1=0`) et
   quartique résolue en flottants (`numericToSymbolic`, `quartic.ts`, `x^4-x-3=0`) : les
   racines sont des flottants arrondis à 10 décimales, marqués `exact: false` depuis L27
@@ -2261,7 +2297,8 @@ _Vérifié le 2026-12-08._
   `EQUATION_UNSOLVED` « Je n’ai trouvé aucune solution dans cet intervalle. » (le balayage ne
   garantit pas l'absence). Famille périodique tronquée, réunion, borne infinie, degrés : la
   réponse ou le refus d'avant ; lettre libre : le refus du paramètre, comme sans `dans`. Limites
-  connues : une racine double hors des 200 échantillons (`e^x − x − 1`), une solution sur tout un
+  connues : une racine double hors des 200 échantillons (`e^x − x − 1` dans [−1 ; 1,3] : « aucune
+  solution » ; dans [−1 ; 1], 0 tombe sur un échantillon et se voit), une solution sur tout un
   palier (`floor(x) = 0`) ne sont pas vues. **Sans intervalle**, l'équation non
   résolue dit d'en donner un (`unsolvedWithoutIntervalMessage`, code `EQUATION_UNSOLVED` gardé).
   La vue Graphe pose ces lignes pour ses zéros et intersections ([grapheur.md](../grapheur.md)).
@@ -2305,10 +2342,13 @@ _Vérifié le 2026-12-08._
   réduite comme non calculée, et `cbrt` comme un radical. Réponses changées : `∛2⁴` → `2∛2`,
   `∜(1/5)` → `∜125/5`, l'extremum de `1 + x − x⁵` → `4∜125/25 + 1`. Non réduits : base négative
   ou non numérique (`(x+1)^{5/3}`), `1/∛2`, réciproque d'un irrationnel, sec / csc / cot.
-- Domaine (`domain/compute.ts`, relevé le 2026-10-15) : `shiftedLinearRoot` construit un nœud
-  `{ type: 'opposite', … }` à la main, hors `factory.ts` (invariant 2) ; l'inversion exacte de
-  `ln u ⊳ c` / `e^u ⊳ c` ne couvre ni u non affine (`\ln(x^2)-1`) ni `log`, `log10`, `log2`
-  avec c ≠ 0 (contrainte `unresolved`).
+- Domaine (`domain/compute.ts`, relevé le 2026-10-15) : ~~`shiftedLinearRoot` construit un nœud
+  `{ type: 'opposite', … }` à la main~~ : corrigé, il passe par `opposite` de `factory.ts`
+  (invariant 2). L'inversion exacte de `ln u ⊳ c` / `e^u ⊳ c` ne couvre pas tout u non affine :
+  `\sqrt{\ln(x^2+1)-1}` et `\sqrt{e^{x^2}-2}` sont refusés (« Je ne sais pas encore déterminer ce
+  domaine. ») ; ~~`\ln(x^2)-1` et `log` avec c ≠ 0~~ se résolvent désormais
+  (`\sqrt{\ln(x^2)-1}` → `]−∞ ; −√e] ∪ [√e ; +∞[`, `\sqrt{\log(x)-1}` → `[10 ; +∞[`,
+  `\sqrt{\log_2(x)-1}` → `[2 ; +∞[`).
 - Limites, évaluation flottante (relevé le 2026-10-25, simplify-carte lot 6a) : `evaluateNumeric`
   (`common/numeric.ts`), seul évaluateur flottant de `limits/` et de `evaluateAtPoint` des limites
   pédagogiques (réglage `'undefined'`), **n'évalue ni π ni e** (`null`). Depuis L76
@@ -2317,22 +2357,25 @@ _Vérifié le 2026-12-08._
   finies sans valeur rationnelle ; preuve avec un évaluateur qui lit π et e :
   `limits/__tests__/l76-exact-sans-evaluateur.test.ts`. Ajouter π et e à l'évaluateur reste à
   NE PAS faire seul : l'oracle des limites voit alors quatre valeurs fausses (`ln(eˣ + 1) − x`
-  en +∞ rendu −∞, au lieu de 0).
+  en +∞ rendu −∞, au lieu de 0 ; non vérifié le 2026-12-08 — aujourd'hui `.limite` la refuse).
 - Limites, laissés par le chantier limites-ecarts (2026-10-27, journal archivé
   `docs/archive/wip/limites-ecarts-progress.md`) :
   - **valeur fausse, antérieure** : `\frac{1}{e^{-1/x}\sin\frac{1}{x}}` en 0⁺ rend +∞ — sur la
     fenêtre dense de `oscillatesUnboundedNear` (`limits/sign-tracking.ts`), e^{−1/x} vaut 0 en
     flottant, aucun changement de signe n'est vu ;
   - refus (pas faux) : u^{−p/q} non entier (`(1-\cos x)^{-1/2}` en 0, +∞ attendu) ; produit
-    f·u^{−n} jamais réécrit en quotient (`x^{-1}\sin x`, `(1-x)^{-1}\ln x`, `x^2(\cos x-1)^{-1}`,
-    alors que `\frac{\ln x}{1-x}` conclut) ; `x^3e^{-x^2+x}`, `x^2e^{-\sqrt{x}}` en +∞,
-    `x^{\frac{4}{2}}` en −∞ ;
-  - approché : `\frac{x^2}{x\sin\frac1x}` en 0⁺ « ≈ 0 » ;
+    f·u^{−n} pas toujours réécrit en quotient (`(1-x)^{-1}\ln x` en 1, `x^2(\cos x-1)^{-1}` en 0,
+    alors que `\frac{\ln x}{1-x}` conclut ; `x^{-1}\sin x` en 0 → 1 depuis). Corrigés depuis
+    (mesuré le 2026-12-08) : `x^3e^{-x^2+x}` et `x^2e^{-\sqrt{x}}` en +∞ → 0, `x^{\frac{4}{2}}`
+    en −∞ → +∞ ;
+  - ~~approché : `\frac{x^2}{x\sin\frac1x}` en 0⁺ « ≈ 0 »~~ : refusé désormais (« Je ne sais pas
+    calculer cette limite. ») ;
   - paramètre de signe inconnu (`e^{kx}` en +∞ rendait +∞) : refusé depuis le chantier
     `limites-parametres` (choix A, #1869) ; la discussion selon le signe de k (choix C) est pour
     plus tard (futur chantier, David, 2026-10-27 ; journal archivé
     `docs/archive/wip/limites-parametres-progress.md`). Depuis V103 (2026-11-24,
-    `limits/parametric.ts`, appelé par `.limite` de l'Atelier seulement) : une limite finie à
+    `limits/parametric.ts`, appelé seulement par la réponse de `.limite`,
+    `cli/core/limit-answer.ts`) : une limite finie à
     paramètre dit sa condition, celle de l'existence de la valeur (`\frac{1}{x^2+k}` en 0 →
     « 1/k, pour k ≠ 0 », `\ln(x+k)` en 0⁺ → « ln k, pour k > 0 », `\tan(x+k)` en 0 → « pour
     k ≠ π/2 + nπ, n ∈ ℤ ») ; sans condition quand la valeur existe pour tout k ou quand
@@ -2343,20 +2386,24 @@ _Vérifié le 2026-12-08._
     (`\frac{x}{x^2+k}` en 0 → « 0, pour k ≠ 0 », `\frac{1}{x}-\frac{1}{x^2+k}` en 0⁺ → « +∞, pour
     k ≠ 0 »). Les refus qui valent la même chose pour
     tout k sont rattrapés terme à terme, au-dessus du moteur (`x^2+kx`, `x+kx^2`, `x\ln x+kx`
-    en 0⁺ → 0, `\frac{k^2+1}{x}` en 0⁺ → +∞) ; `\frac{x}{kx+x^2}` en 0⁺ reste refusé (1/k, pour
-    k ≠ 0, demanderait le moteur). Le « zéro de côté inconnu » dans `normalizeExtended` n'est
-    pas fait (piste toujours ouverte) ;
+    en 0⁺ → 0, `\frac{k^2+1}{x}` en 0⁺ → +∞) ; ~~`\frac{x}{kx+x^2}` en 0⁺ reste refusé~~ :
+    → « 1/k, pour k ≠ 0 » (mesuré le 2026-12-08). Le « zéro de côté inconnu » dans
+    `normalizeExtended` n'est pas fait (piste toujours ouverte ; non vérifié le 2026-12-08) ;
 - Conditions de √ et ln à paramètre (Atelier), laissés par le chantier ecarts-conditions
   (2026-11-01, #2118, journal archivé `docs/archive/wip/ecarts-conditions-progress.md`), aucune
   condition fausse :
-  - doublons d'écritures différentes entre la saisie et la réponse (`\sqrt{a-1.5}` →
-    « a-3/2 ⩾ 0, a ⩾ 1,5 », `\sqrt{a+(-2)}`, `\ln(a^3)`, `1/\sqrt{a^2}`) ; « a > -0 » ;
-    « a^{1:/2} » (`toCustom`) ; « 2a-2 ≠ 0 » non réduit (antérieur) ;
+  - doublons d'écritures différentes entre la saisie et la réponse (`.intégrer \sqrt{a-1.5} x
+de 0 à 1` → « a − 3/2 ⩾ 0, a ⩾ 1,5 », de même `\sqrt{a+(-2)}`, `\ln(a^3)`, `1/\sqrt{a^2}`) ;
+    « a > -0 » et « a^{1:/2} » (`toCustom`) (non reproduits le 2026-12-08) ; « 2a − 2 ≠ 0 »
+    non réduit, à côté de « 4a − 4 ≠ 0 » (antérieur) ;
   - contradictions affichées telles quelles (`\ln(a-3)\ln(3-a)` → « a < 3, a > 3 ») ;
   - `1/\ln(a)` garde « ln(a) ≠ 0 » brut (Q4 de David, laissé) : « a > 0, a ≠ 1 » possible ;
-  - `.intégrer e^{\sqrt{a} x} de 0 à 1` : valeur non réduite
-    (`{-sqrt(a)e^{sqrt(a)*0}+sqrt(a)e^{sqrt(a)*1}}/a`, réduction `tidy` → `fusion-moteurs`),
-    condition juste (a > 0).
+  - `.intégrer e^{\sqrt{a} x} de 0 à 1` : la sortie texte reste non réduite
+    (`{-sqrt(a)e^{sqrt(a)*0}+sqrt(a)e^{sqrt(a)*1}}/a`, réduction `tidy` → `fusion-moteurs`) ;
+    le LaTeX affiché est réduit (`\frac{\sqrt{a}e^{\sqrt{a}} − \sqrt{a}}{a}`) ; condition juste
+    (a > 0).
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -2381,6 +2428,8 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - **Immuabilité par convention** (`readonly`, pas de `Object.freeze`, pour le coût).
 - **Négatifs = `opposite(positif)`**, garde dans `number()` (invariant 1).
 
+_Vérifié le 2026-12-08._
+
 ## Documents liés
 
 - [tidy-spec.md](tidy-spec.md) — contrat de `tidy` (§A), `simplify` avec `tidy` (§B),
@@ -2390,12 +2439,16 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - [convention-equivalence.md](convention-equivalence.md) — ce que `areEquivalent` veut dire.
 - [pattern-matching.md](pattern-matching.md) — le module `pattern`.
 - [reciproque.md](reciproque.md) — la réciproque calculée (`reciprocal/`).
+- [structure-expression.md](structure-expression.md) — la structure d'une expression vue par
+  l'élève (`structure/`).
 - [notation-unites.md](../../pratiques/notation-unites.md) — écrire une grandeur.
 - [grandeurs.md](../grandeurs.md) — lire, calculer, écrire une grandeur : le contrat unique.
 
+_Vérifié le 2026-12-08._
+
 ## Glossaire technique
 
-- **AST / `MathNode`** — l'arbre d'une expression ; union de 29 variantes (`types.ts`).
+- **AST / `MathNode`** — l'arbre d'une expression ; union de 31 variantes (`types.ts`).
 - **constructeur (factory)** — fonction de `factory.ts` qui fabrique un nœud ; seule voie
   sûre (gardes).
 - **`delimiter`** — nœud de parenthèses ; frontière d'aplatissement et de motif.
@@ -2408,7 +2461,10 @@ Décisions de module, toujours en vigueur (ex-`decisions.md` de juin, revérifi�
 - **motif (`Pattern`)** — description d'une forme ; **joker** — partie du motif qui capture
   (`P._`) ; **règle** — motif + remplacement.
 - **intention** — `reduire`, `developper`, `factoriser`, `auto` (`SimplifyIntent`).
-- **palier** — niveau de détail d'une résolution pédagogique (1, 2a, 2b, 3).
+- **palier** — étape du solveur pédagogique d'inéquations, par type : 1 (`solveInequality`, le
+  solveur), 2a (premier degré), 2b (second degré), 3 (rationnelle).
 - **`SchoolLevel`** — `'primaire' | 'college' | 'lycee' | 'superieur'`.
 - **enregistreur (recorder)** — collecte les pas d'un calcul pour les rendre en étapes.
 - **coût** — mesure de la complexité d'une écriture (`computeCost`), juge de `simplify`.
+
+_Vérifié le 2026-12-08._
