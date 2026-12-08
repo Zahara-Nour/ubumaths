@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-08, revues faites, avant la PR._
 
 - **État** : code commité et **poussé** sur `feat/lien-inscription-classe` (pas encore de PR) ; `serveur.md` mis à jour (garde de doc du pre-push). Revue de code et audit de sécurité faits : **aucun bloquant** (détail § « Revues du 2026-12-08 »).
-- **Prochaine action** : (1) appliquer les corrections sans décision : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus, `failClosed`), test de rendu de `register/+page.svelte` (champ caché ; `invalid`/`limited`/`error` sans formulaire), `'lib/server/class-signup-link.ts'` dans `ALLOWED_SERVICE_ROLE_PATHS` (`serviceRoleClient.ts:29`), commentaire du limiteur (relecture après envoi raté seulement sans JS) ; (2) **poser à David les questions Q1-Q3 ci-dessous** ; (3) push, PR, `pnpm pr:merger`.
-- **En attente de David** : Q1-Q3 ; et, hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
+- **Prochaine action** : (1) corrections sans décision : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus, `failClosed`), test de rendu de `register/+page.svelte` (champ caché ; `invalid`/`limited`/`error` sans formulaire), `'lib/server/class-signup-link.ts'` dans `ALLOWED_SERVICE_ROLE_PATHS` (`serviceRoleClient.ts:29`), commentaire du limiteur (relecture après envoi raté seulement sans JS) ; (2) **décisions 8 et 9** ci-dessous (tests d'abord) ; (3) inscrire au registre l'écart IPv6 (décision 10, `pnpm ecarts ajouter`) ; (4) vérif à l'écran, revue code + sécurité du nouveau diff, PR, `pnpm pr:merger`.
+- **En attente de David** : rien pour le code ; hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
 - **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté.
 - **Worktree / branche** : `../ubumaths-wt-lien-inscription-classe`, `feat/lien-inscription-classe`
 
@@ -53,6 +53,16 @@ l'ENT ou à projeter en QR code, au lieu de faire recopier le code.
    distribués ; fermer les inscriptions suffit contre un code qui a fui ; l'admin peut toujours
    changer le code d'une classe).
 7. Hors chantier : le lien pour l'inscription par le parent (`/auth/register/parent`).
+8. **(Q1, 2026-12-08) Bouton « Nouveau code » avec confirmation** sur la page des classes du prof
+   (remplace l'ancien « Régénérer » à un clic) : fenêtre « Les liens et QR codes déjà distribués ne
+   marcheront plus. Les élèves déjà inscrits ne sont pas touchés. Créer un nouveau code ? »
+   (composant de dialogue, jamais `confirm()` du navigateur) ; l'action vérifie les lignes rendues
+   (`.select()`), comme l'ancienne `regenerateJoinCode`.
+9. **(Q2) Codes saisis à la main par l'admin : 8 caractères au moins** (`joinCodeSchema`,
+   `src/lib/server/validation/admin.ts`), pour les codes saisis à partir de maintenant ; codes
+   existants inchangés ; pas de migration.
+10. **(Q3) IPv6 /64 des plafonds par IP : chantier à part**, à inscrire au registre des écarts
+    (touche tous les plafonds du site).
 
 ## Phase 0 — comportements (validés)
 
