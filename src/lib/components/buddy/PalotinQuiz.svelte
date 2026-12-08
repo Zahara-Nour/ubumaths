@@ -11,6 +11,7 @@
 	import { QUIZ_QUESTIONS } from '#lib/config/buddy-quiz.ts';
 	import { scoreQuiz } from '#lib/utils/buddy-xp.ts';
 	import { studentCache } from '#lib/stores/studentDashboardCache.svelte.ts';
+	import { fetchStudentBuddy } from '#lib/utils/student-buddy-fetch.ts';
 	import PalotinQuizQuestion from './PalotinQuizQuestion.svelte';
 	import PalotinResult from './PalotinResult.svelte';
 	import BuddyAvatar from './BuddyAvatar.svelte';
@@ -68,6 +69,14 @@
 				body: JSON.stringify({ palotinType: palotin })
 			});
 
+			if (response.status === 409) {
+				// Choisi entre-temps (autre appareil, changement) : on relit le Palotin et on ferme
+				const current = await fetchStudentBuddy();
+				if (current !== undefined) studentCache.hydrateBuddy(current);
+				toaster.info('Ton Palotin est déjà choisi.');
+				onComplete();
+				return;
+			}
 			if (!response.ok) {
 				const data = await response.json().catch(() => ({}));
 				throw new Error(data.message || 'Erreur lors du choix');
@@ -109,9 +118,6 @@
 				</div>
 
 				<Button size="lg" onclick={startQuiz}>C'est parti !</Button>
-				{#if onCancel}
-					<Button variant="ghost" onclick={onCancel}>Plus tard</Button>
-				{/if}
 			</div>
 		{:else if step === 'question'}
 			<PalotinQuizQuestion
@@ -126,6 +132,12 @@
 				scores={quizResult.scores}
 				onChoose={handleChoose}
 			/>
+		{/if}
+		<!-- Ouvert depuis le bandeau : une sortie à chaque étape (le quiz couvre l'écran) -->
+		{#if onCancel}
+			<div class="mt-4 flex justify-center">
+				<Button variant="ghost" onclick={onCancel}>Plus tard</Button>
+			</div>
 		{/if}
 	</div>
 </div>

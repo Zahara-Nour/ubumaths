@@ -137,7 +137,15 @@ describe('Palotin : écritures réservées au serveur', () => {
 		student = await person('student');
 		newcomer = await person('student');
 		// Élève sans Palotin (compte antérieur au tirage à la création) : on retire le tiré
-		await service.from('student_buddies').delete().eq('student_id', newcomer.id);
+		const { data: retire, error: retireError } = await service
+			.from('student_buddies')
+			.delete()
+			.eq('student_id', newcomer.id)
+			.select('student_id');
+		if (retireError || retire?.length !== 1)
+			throw new Error(
+				`décor : Palotin tiré non retiré : ${retireError?.message ?? 'aucune ligne'}`
+			);
 
 		const { error: buddyError } = await service
 			.from('student_buddies')

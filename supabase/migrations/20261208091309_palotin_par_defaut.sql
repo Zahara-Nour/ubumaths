@@ -45,7 +45,10 @@ COMMENT ON COLUMN public.student_buddies.choice_reminder_dismissed_at IS
 -- Les Palotins existants ont été choisis par le quiz.
 UPDATE public.student_buddies SET chosen_at = created_at WHERE chosen_at IS NULL;
 
--- Un Palotin tiré au hasard pour un profil élève neuf. SECURITY DEFINER : la ligne est écrite
+-- Un Palotin tiré au hasard pour un profil élève neuf. ⚠️ `handle_new_user` crée TOUT profil en
+-- élève (rôle écrit en dur), un prof ou un admin n'est promu qu'ensuite : il garde une ligne
+-- `student_buddies` inutile, sans effet (aucun écran prof ne lit son propre Palotin), comme sa ligne
+-- `game_players` (même trigger AFTER INSERT, `create_game_profile_for_new_user`). SECURITY DEFINER : la ligne est écrite
 -- quel que soit le chemin de création du profil (inscription, parent, import, admin), alors
 -- qu'aucun rôle connecté n'a le droit d'écrire `student_buddies`. Fonction de trigger seulement
 -- (Postgres refuse de l'appeler hors déclencheur) ; elle n'écrit que la ligne du profil inséré.

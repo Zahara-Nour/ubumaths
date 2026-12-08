@@ -334,7 +334,15 @@ describe('la boucle du Palotin tourne', () => {
 		withBuddy = await person('student');
 		withoutBuddy = await person('student');
 		// Élève sans Palotin (compte antérieur au tirage à la création) : on retire le tiré
-		await service.from('student_buddies').delete().eq('student_id', withoutBuddy.id);
+		const { data: retire, error: retireError } = await service
+			.from('student_buddies')
+			.delete()
+			.eq('student_id', withoutBuddy.id)
+			.select('student_id');
+		if (retireError || retire?.length !== 1)
+			throw new Error(
+				`décor : Palotin tiré non retiré : ${retireError?.message ?? 'aucune ligne'}`
+			);
 
 		// Programme : branche (= le « thème ») > notion > point neuf, validé par le modèle du décor
 		themeId = await insertRow('classification_nodes', {

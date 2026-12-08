@@ -91,4 +91,16 @@ describe('PalotinChoiceReminder', () => {
 			.element(screen.getByRole('heading', { level: 2, name: 'Choisis ton Palotin !' }))
 			.not.toBeInTheDocument();
 	});
+
+	it('quiz commencé : « Plus tard » reste là (le quiz couvre l’écran)', async () => {
+		studentCache.hydrateBuddy(buddy());
+		const screen = await render(PalotinChoiceReminder);
+
+		await screen.getByRole('button', { name: 'Choisir' }).click();
+		await screen.getByRole('button', { name: "C'est parti !" }).click();
+		await screen.getByRole('button', { name: 'Plus tard' }).click();
+
+		await expect.element(screen.getByText(/Ton Palotin, c'est Pile/)).toBeVisible();
+		await expect.poll(() => screen.container.querySelector('.fixed.inset-0')).toBeNull();
+	});
 });
