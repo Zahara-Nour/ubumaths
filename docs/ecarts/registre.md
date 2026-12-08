@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V256 · L163 · M68 · C49 · D47 · T40 · E101
+Derniers numéros : V256 · L163 · M68 · C50 · D47 · T40 · E101
 
 ## Écarts
 
@@ -531,3 +531,4 @@ Derniers numéros : V256 · L163 · M68 · C49 · D47 · T40 · E101
 - C49 · commentaire périmé · geometrie · Commentaires périmés : construction/symmetry.ts:779 dit « sinon trait de trop » alors que le code renvoie SYMMETRY_NOT_IN_PLACE_FEEDBACK ; construction/point.ts:496 (assertPoints) dit « sans quadrillage, autre chose qu'un symétrique » (milieu, cercle circonscrit, rotation… sont admis) ; point.ts:264 commente intersection(segment, segment) « figure composée » alors qu'assertPlainPaper l'accepte pour un point seul (voulu ?). Relevé par le lot L25 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V256 · bug visible · fiches · src/routes/api/tutor/conversations/+server.ts (~l. 113-129) lit la version actuelle de l'affectation, pas celle de student_assignment_view : un ancien membre dont l'affectation a changé de version après son départ reçoit un 404 « Exercice absent de ce devoir » sur un exercice visible dans sa copie (les autres routes élève passent par fetchStudentAssignmentView). Relevé par le lot L40 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M68 · code mort · fiches · Policies « Users can view worksheet exercises » et « … sections » (dernière définition 20261204063208_declinaisons_fiche_socle.sql, ~l. 340-385) : la branche « fiche publiée, même établissement » ne peut jamais servir, la RLS de worksheets ne montre plus les fiches d'un collègue (20260618093000…:208). Inoffensif mais trompeur. Relevé par le lot L40 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C50 · commentaire périmé · atelier · En-têtes périmés : src/lib/object-memory/definition.ts (~l. 15-17) dit que « sur », points et courbes gardent leur lecture dans l'Atelier jusqu'aux PR C6/C7 (déplacés depuis dans figure-line.ts, interval.ts) ; src/lib/atelier/virtual-keyboard.ts se dit « Prototype JETABLE » alors qu'il sert en production. Relevé par le lot L46 de page-documentation, 2026-12-08 · preuve : à la main · à faire
