@@ -106,6 +106,10 @@ export function sourceOfLaw(law: LawData): SourceLaw | null {
 			return { family: 'student', nu: read(density.nu) };
 		case 'chi-squared':
 			return { family: 'chi-squared', nu: read(density.nu) };
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return { family: density.family, first: read(density.first), second: read(density.second) };
 	}
 }
 

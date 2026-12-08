@@ -67,7 +67,7 @@ function inTerminal(...lines: string[]): string {
 }
 
 const NO_LAW = (variable: string) =>
-	`${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale ${variable} 0 1`;
+	`${variable} n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .fisher, .gamma, .bêta, .loi), par exemple .normale ${variable} 0 1`;
 
 describe('une loi répond en texte les lignes de son dessin (C8-N3, Q-C8-2)', () => {
 	it.each([

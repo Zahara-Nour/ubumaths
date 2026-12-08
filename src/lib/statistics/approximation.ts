@@ -24,6 +24,12 @@ import { Fraction } from './fraction';
 import type { EventBounds, LawEvent, TailLaw } from './law-events';
 import { poissonMass, poissonTails } from './poisson';
 import { studentDensity, studentTails } from './student';
+import {
+	twoParameterMoments,
+	twoParameterSupport,
+	twoParameterTails,
+	type TwoParameterLaw
+} from './two-parameter-densities';
 
 // =============================================================================
 // Types
@@ -39,7 +45,9 @@ export type SourceLaw =
 	| { readonly family: 'exponential'; readonly lambda: Fraction }
 	| { readonly family: 'normal'; readonly mu: Fraction; readonly variance: Fraction }
 	| { readonly family: 'student'; readonly nu: Fraction }
-	| { readonly family: 'chi-squared'; readonly nu: Fraction };
+	| { readonly family: 'chi-squared'; readonly nu: Fraction }
+	/** F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) : approchées par une loi normale */
+	| TwoParameterLaw;
 
 /** La loi qui approche : normale, de Poisson, de Student ou du khi-deux */
 export type ApproximatingLaw =
@@ -121,6 +129,10 @@ export function sourceMoments(law: SourceLaw): {
 			};
 		case 'chi-squared':
 			return { expectation: law.nu, variance: law.nu.mul(TWO) };
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return twoParameterMoments(law);
 	}
 }
 
@@ -138,9 +150,11 @@ export function chooseNormal(
 	}
 	const { expectation, variance } = sourceMoments(law);
 	if (expectation === null || variance === null) {
+		// T(ν) : pas de variance pour ν ⩽ 2 ; F(d₁ ; d₂) : pour d₂ ⩽ 4 (revue L4b)
+		const bound = law.family === 'fisher' ? 'd₂ ⩽ 4' : 'ν ⩽ 2';
 		return {
 			ok: false,
-			message: `V(${variable}) n’existe pas pour ν ⩽ 2 : écris la loi, par exemple approximation: N(0 ; 1)`
+			message: `V(${variable}) n’existe pas pour ${bound} : écris la loi, par exemple approximation: N(0 ; 1)`
 		};
 	}
 	// B(n ; 0), G(1), U(a ; a) : une seule valeur, pas de loi normale de variance nulle
@@ -241,6 +255,14 @@ export function sourceTailLaw(law: SourceLaw): TailLaw {
 				discrete: false
 			};
 		}
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return {
+				tails: twoParameterTails(law),
+				support: twoParameterSupport(law),
+				discrete: false
+			};
 		default:
 			return approximatingTailLaw(law);
 	}

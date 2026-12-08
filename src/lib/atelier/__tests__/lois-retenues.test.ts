@@ -138,7 +138,7 @@ describe('redéfinir, oublier, refuser', () => {
 
 	it('une variable sans loi : refus qui dit comment la définir', () => {
 		expect(refusal(session(), 'P(X ⩽ 3)')).toBe(
-			'X n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .loi), par exemple .normale X 0 1'
+			'X n’a pas de loi : définis-la avec une commande de loi (.binomiale, .geometrique, .uniforme, .exponentielle, .normale, .poisson, .student, .khideux, .fisher, .gamma, .bêta, .loi), par exemple .normale X 0 1'
 		);
 		const s = session();
 		runInput(s, '.binomiale X 10 0,3');

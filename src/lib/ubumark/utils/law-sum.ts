@@ -21,6 +21,7 @@
 import { Fraction } from '#lib/statistics/fraction.ts';
 import { binomialDistribution } from '#lib/statistics/binomial.ts';
 import { finiteLawSum, type FiniteLaw } from '#lib/statistics/law-sum.ts';
+import { twoParameterMoments } from '#lib/statistics/two-parameter-densities.ts';
 import type { LawData } from '../types/stat-chart';
 
 // =============================================================================
@@ -217,6 +218,15 @@ function momentsOf(law: LawData): Moments {
 				const nu = exact(density.nu);
 				return { expectation: nu, variance: nu.mul(new Fraction(2n)) };
 			}
+			// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) : la somme est refusée, E et V dites
+			case 'fisher':
+			case 'gamma':
+			case 'beta':
+				return twoParameterMoments({
+					family: density.family,
+					first: exact(density.first),
+					second: exact(density.second)
+				});
 		}
 	}
 	const finite = finiteOf(law)!;
