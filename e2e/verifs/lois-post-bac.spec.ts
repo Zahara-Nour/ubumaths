@@ -866,3 +866,48 @@ test('.classes et l’histogramme réglable de la carte', async ({ page }, info)
 	await chart.scrollIntoViewIfNeeded();
 	await chart.screenshot({ path: info.outputPath('histogramme-telephone.png') });
 });
+
+/**
+ * Diagramme en points (PR L3c, phase 0 du lot 3 § 4, Q-L3-4 (a)) : un point par
+ * individu, empilé au-dessus de sa valeur ; moyenne et médiane sous l'axe. Au-delà
+ * de 100 individus, la carte le dit et propose l'histogramme.
+ */
+test('le diagramme en points de la carte', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	await calc(
+		page,
+		'A = 12 ; 15 ; 9 ; 15 ; 20 ; 15 ; 9 ; 11 ; 14 ; 15 ; 13 ; 12 ; 10 ; 16 ; 8 ; 12'
+	);
+	await calc(page, 'B = 12,1 ; 12,15 ; 12,1 ; 12,3 ; 11,95');
+	await setConsole(page, false);
+
+	await cardAction(page, 'A', 'Diagramme en points');
+	const chart = page.locator('[data-diagramme="A"]');
+	await expect(chart.locator('circle.point')).toHaveCount(16);
+	await expect(chart.locator('[data-repere="médiane"]')).toHaveText('médiane = 12,5');
+	await chart.screenshot({ path: info.outputPath('points-carte.png') });
+
+	await cardAction(page, 'B', 'Diagramme en points');
+	const decimals = page.locator('[data-diagramme="B"]');
+	await expect(decimals.locator('circle.point')).toHaveCount(5);
+	await decimals.screenshot({ path: info.outputPath('points-decimales.png') });
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await openView(page, 'Données');
+	await chart.scrollIntoViewIfNeeded();
+	await chart.screenshot({ path: info.outputPath('points-telephone.png') });
+
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await setConsole(page, true);
+	const many = Array.from({ length: 120 }, (_, i) => 150 + (i % 30)).join(' ; ');
+	await calc(page, `C = ${many}`);
+	await setConsole(page, false);
+	await cardAction(page, 'C', 'Diagramme en points');
+	const refused = page.locator('[data-diagramme="C"]');
+	await expect(refused).toContainText('Prends l’histogramme.');
+	await refused.screenshot({ path: info.outputPath('points-trop.png') });
+	await refused.getByRole('button', { name: 'Voir l’histogramme' }).click();
+	await expect(refused.locator('.stat-rectangle').first()).toBeVisible();
+});

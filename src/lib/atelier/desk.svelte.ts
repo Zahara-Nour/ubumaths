@@ -257,7 +257,8 @@ const NUMERIC_ROOTS: ReadonlySet<string> = new Set([
 	'scatter',
 	'fit',
 	'simulate',
-	'histogram'
+	'histogram',
+	'dotplot'
 ]);
 
 /** Les actions que la vue Calcul sait exécuter, et leur libellé dans l'historique. */
@@ -1362,6 +1363,11 @@ export class CalcDesk {
 		// Liste de nombres (lois-post-bac, L3b) : l'histogramme réglable, sous la liste
 		if (root === 'histogram') {
 			this.atelier.toggleChart(name, null, 'histogramme');
+			return 'ok';
+		}
+		// Le diagramme en points (L3c), sous la liste aussi
+		if (root === 'dotplot') {
+			this.atelier.toggleChart(name, null, 'points');
 			return 'ok';
 		}
 		if (root === 'counts') {

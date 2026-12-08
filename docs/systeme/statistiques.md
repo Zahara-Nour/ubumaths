@@ -2,7 +2,7 @@
 couvre:
   - 'src/lib/statistics/**'
   - src/lib/utils/random.ts
-  - 'src/lib/atelier/{chart,classes-command,compare,desk.svelte,filter,simulate}.ts'
+  - 'src/lib/atelier/{chart,classes-command,compare,desk.svelte,dot-plot,filter,simulate}.ts'
   - 'src/lib/mathAST/cli/core/{law-commands,law-lines,law-calls}.ts'
   - src/lib/components/atelier/DataView.svelte
   - src/lib/ubumark/parser/stat-chart-parser.ts
@@ -431,6 +431,14 @@ _Vérifié le 2026-12-08._
     (`stat-chart-scene.ts`) n'écrit qu'une étiquette de borne sur `stride` (11 au plus). Le bloc,
     à 20 classes au plus, ne change pas. Classes inégales au-delà de 20 : le tableau, et
     « Histogramme impossible : … » à la place du dessin.
+    **Diagramme en points** (PR L3c, phase 0 du lot 3 § 4, Q-L3-4 (a)) : l'action « Diagramme en
+    points » de la carte d'une liste de nombres (vue Données) dessine un point par individu, empilé
+    au-dessus de sa valeur EXACTE (12,1 et 12,15 restent deux colonnes), sur un axe à pas rond
+    (1, 2 ou 5 × 10ᵏ) ; moyenne (▲) et médiane du programme (△) sous l'axe, nommées dans une
+    légende. Calcul dans `atelier/dot-plot.ts` (`dotPlotOf`, `listDotPlot`), dessin SVG propre
+    dans `components/atelier/ListDotPlot.svelte` (aucun bloc de document). Au-delà de 100
+    individus ou de 40 valeurs distinctes (`DOT_PLOT_LIMITS`) : refus, « Prends l'histogramme. »
+    et un bouton « Voir l'histogramme ».
 
 _Vérifié le 2026-12-08._
 

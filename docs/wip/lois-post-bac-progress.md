@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3776 (L3b mergée)._
+_Mis à jour le 2026-12-08, L3c revue, corrigée et poussée, PR ouverte._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a mergée (#3775) ; L3b (`.classes` et histogramme réglable) mergée (#3776).
-- **Prochaine action** : L3c — worktree `ubumaths-wt-lois-post-bac-l3c` (branche `feat/lois-post-bac-l3c`), tests d'abord — diagramme en points (phase 0 du lot 3 § 4, Q-L3-4 (a)). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien. Tranché le 2026-12-08 (« je te suis ») : `.classes L` sans pas gardée ; plafond des actions d'une carte de liste à 14 accepté ; points mineurs de la revue laissés.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM) ; le bloc ```histogramme s'arrête à 20 classes (`STAT_CHART_LIMITS.classes`).
-- **Worktree / branche** : aucun (celui de L3b retiré après le merge).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776) mergées ; **L3c (diagramme en points) : PR ouverte, `pnpm pr:merger` lancé**.
+- **Prochaine action** : si la PR L3c n'est pas `MERGED`, la suivre (`gh pr checks`) et merger au vert ; puis L3d (boîtes côte à côte, `.comparer` jusqu'à 5 listes, § 5), nouveau worktree `ubumaths-wt-lois-post-bac-l3d`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : accepter (1) le plafond des actions d'une carte de liste **14 → 15** (« Diagramme en points ») ; (2) le refus neuf « valeurs trop proches » (1 ; 1,001 ; 100), ajouté après la revue.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc ```histogramme s'arrête à 20 classes.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3c` · `feat/lois-post-bac-l3c` (retirés par `pr:merger` au merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -519,6 +519,18 @@ Worktree `ubumaths-wt-lois-post-bac-l3b`, branche `feat/lois-post-bac-l3b` (phas
 - Doc : `statistiques.md`, `atelier-syntaxe.md`, `atelier.md`, `conduite.md`.
 - Vérifié : 20 tests (`grouping.test.ts`), 23 (`classes-commande.test.ts`), 2 de composant (`DataView.svelte.test.ts`) ; suites atelier, conduite, mathAST/cli, statistiques, ubumark, nœuds markdown vertes ; `pnpm math` joué à la main ; `test:verifs` ordi-chrome (« .classes et l'histogramme réglable »), captures regardées : `.classes` pas 5, bornes inégales (carreaux), 37 classes (étiquettes espacées), carte avant / après curseur, téléphone 390 px.
 
+## PR L3c — diagramme en points (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3c`, branche `feat/lois-post-bac-l3c` (phase 0 du lot 3 § 4, Q-L3-4 (a)).
+
+- `atelier/dot-plot.ts` : `dotPlotOf(name, values)` (colonnes aux valeurs EXACTES, axe à pas rond 1, 2 ou 5 × 10ᵏ visant 8 intervalles, une graduation de chaque côté d'une valeur unique ; moyenne et médiane du programme par `describeList`) et `listDotPlot(atelier, name)` (liste de mots, liste en erreur, objet absent). Refus au-delà de 100 individus ou 40 valeurs distinctes (`DOT_PLOT_LIMITS`), « Prends l'histogramme. », `histogram: true`.
+- Carte : action « Diagramme en points » après « Histogramme » (liste de nombres seulement), genre `points` de `toggleChart`, caché si la liste devient qualitative ; « Retirer le diagramme en points » ; annonce « Diagramme en points de L affiché dans l'onglet Données. ».
+- `components/atelier/ListDotPlot.svelte` : SVG propre (aucun bloc de document), largeur = celle de la vue (300 à 640 px, un pixel par unité : le texte garde sa taille sur téléphone) ; diamètre des points borné par la plus haute pile (240 px) et l'écart entre colonnes voisines (3 à 16 px) ; triangles ▲ moyenne / △ médiane sous l'axe, nommés dans une légende fixe (deux repères proches restent lisibles) ; `aria-label` qui dit effectif, étendue, moyenne, médiane. Refus : le message et « Voir l'histogramme » (bascule vers l'histogramme réglable).
+- Revue (Sonnet) : corrigés — moyenne décimale exacte écrite « ≈ » (12,12 venait de 12.120000000000001 : comparaison avec tolérance, test) ; colonnes qui se recouvriraient même au plus petit point (1 ; 1,001 ; 100) : **refus neuf, hors phase 0**, « Des valeurs trop proches… Prends l'histogramme. » ; « −0 » écrit pour une moyenne de −0,001 ; valeurs à plus de 12 chiffres : l'axe se réduisait à un point (division par zéro), refus ; message de refus en `role="status"`. Laissés (mineurs) : étendue de l'`aria-label` arrondie au centième sans « ≈ », « de 5 à 5 » pour un seul individu.
+- **Plafond des actions d'une carte de liste : 14 → 15** (tests `partner-actions`, `comparer`), conséquence de l'action validée en phase 0 § 4 ; à faire accepter par David.
+- Doc : `statistiques.md`, `atelier.md`.
+- Vérifié : 18 tests (`diagramme-points.test.ts`, dont 3 vus rouges avant l'action), 3 de composant (`DataView.svelte.test.ts`) ; suite `src/lib/atelier` (9609) et `DataView` (81) vertes ; `test:verifs` ordi-chrome (« le diagramme en points de la carte »), captures regardées : 16 notes, décimales proches (12,1 / 12,15), téléphone 390 px, 120 individus refusés puis histogramme.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -555,3 +567,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : phase 0 du lot 3 validée par David (« je suis tes recos ») : Q-L3-1 à Q-L3-9 selon la reco ; lot 3 découpé en 8 PR (L3a à L3h).
 - 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
 - 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).
+- 2026-12-08 : L3c codée (diagramme en points de la carte).

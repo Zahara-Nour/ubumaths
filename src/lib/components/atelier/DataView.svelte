@@ -44,6 +44,7 @@
 	import { ConfirmDialog } from '#lib/components/ui/confirm-dialog/index.ts';
 	import StatChart from '#lib/components/markdown/nodes/StatChart.svelte';
 	import ListHistogram from './ListHistogram.svelte';
+	import ListDotPlot from './ListDotPlot.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { AlignCenter, AlignLeft, AlignRight, Bold, Eraser, Italic } from '@lucide/svelte';
 	import type { Component } from 'svelte';
@@ -1377,6 +1378,11 @@
 				<!-- L'histogramme réglable (lois-post-bac, L3b) : ses curseurs ne changent que le dessin -->
 				<section class="diagramme" data-diagramme={list.name}>
 					<ListHistogram name={list.name} {write} />
+				</section>
+			{:else if shown?.kind === 'points'}
+				<!-- Le diagramme en points (lois-post-bac, L3c) : un point par individu -->
+				<section class="diagramme" data-diagramme={list.name}>
+					<ListDotPlot name={list.name} />
 				</section>
 			{:else if shown}
 				{@const chart = listChart(atelier, list.name, shown.partner, shown.kind)}
