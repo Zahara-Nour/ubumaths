@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V259 · L163 · M70 · C52 · D47 · T40 · E101
+Derniers numéros : V260 · L164 · M70 · C53 · D47 · T40 · E101
 
 ## Écarts
 
@@ -539,3 +539,6 @@ Derniers numéros : V259 · L163 · M70 · C52 · D47 · T40 · E101
 - M69 · code mort · atelier · figureSummaryOf (src/lib/atelier/card-state.ts:56) et constructionSummaryOf (src/lib/atelier/construction.ts:944) ne servent qu'à recalcul-equivalence.test.ts ; l'interface passe par figure-properties.ts. Relevé par le lot L47 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V259 · bug visible · geometrie · src/lib/components/geometry/GeometryCanvas.svelte (~l. 2082-2089) : le nom d'une courbe implicite est posé au centre de la toile (dims.width / 2, dims.height / 2), loin de la courbe. Relevé par le lot L15 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M70 · code mort · geometrie · src/lib/geometry-core/validation/checks.ts exporté par le barrel (index.ts:20) sans aucun appelant hors de son test ; et le commentaire de src/lib/ubumark/types/figure.ts (~l. 158-161) dit interactive absent d'un bloc d'exercice, alors que figure-parser.ts (l. 337, 448) le pose dès deplacable: ou rendu:. Relevé par le lot L15 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V260 · bug visible · geometrie · DSL : triangle_rectangle(A, B) (src/lib/geometry-core/dsl/builtins.ts ~l. 5951-5954) pose C par une rotation de B autour de A de angle (45 par défaut) : le triangle n'est rectangle que pour angle=90, mais une marque d'angle droit est posée en A. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L164 · bug latent · geometrie · DSL (builtins.ts) : cercle(O, r) refuse tout argument nommé, styles compris (~l. 2235, même test à 4761), contre STYLE_ARGS ; une valeur inconnue de trait= est ignorée en silence alors que style= lève une erreur (~l. 369-373) ; mesure(segment) conseille longueur(s), qui n'accepte qu'une courbe paramétrique (~l. 2843, bon conseil : distance(A, B)) ; transform-apply.ts (l. 346, 672) lève des Error nues au lieu de DslRuntimeError. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C53 · commentaire périmé · atelier · src/lib/atelier/figure-sync.ts (~l. 17-19) dit que courbe() ne suit pas un curseur dans une conique, alors que createParametricQuadraticCurve (parameterRecipe) le fait. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
