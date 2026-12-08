@@ -5,8 +5,8 @@
 _Mis à jour le 2026-12-08, phase 0 en cours (aucun code)._
 
 - **État** : phase 0, discussion avec David. Décisions ci-dessous (§ Décisions) ; questions ouvertes (§ Questions ouvertes).
-- **Prochaine action** : trancher les questions ouvertes, puis écrire les comportements (nominal / limite / erreur) et les faire valider avant tout code.
-- **En attente de David** : les questions ouvertes.
+- **Prochaine action** : faire valider les comportements de phase 0 (propositions ci-dessous), puis découper en PR.
+- **En attente de David** : validation des propositions.
 - **Pièges en cours** : la doc de référence est `docs/systeme/cours-et-chapitres.md` (§ Cahier de texte, Séance et travaux, Couverture) ; la saisie `[[` est dans `src/lib/extensions/resource-link-extension.ts`.
 - **Worktree / branche** : aucun (phase 0, journal sur `main`).
 
@@ -39,17 +39,20 @@ _Mis à jour le 2026-12-08, phase 0 en cours (aucun code)._
 
 - Pastille manuelle : `[[point:…` (même saisie que les ressources), intitulé court, intitulé complet au survol ; invisible pour l'élève, le lien public et les aperçus.
 - Pastille automatique : **non écrite dans le texte**, affichée par l'éditeur après la référence (style pointillé), recalculée (une séance de septembre s'allume quand son contenu est tagué en juin) ; on la retire en retirant la référence. Doublon manuel/auto : signalé dans la liste, compté une fois.
-- Écarter un point automatique pour une séance : **non** en première version.
 - Évaluation : énoncés visibles après la date de la séance, corrections par un bouton « Montrer la correction » unique pour l'encadré ; avant la date, ni lien ni nom de sujet ; points = union des sujets.
 - `[[point:` : points des chapitres cités en tête, puis tout le programme du niveau et la liste d'automatismes ; pas de section de chapitre.
 - Séries ajoutées au catalogue de `[[` ; suggestions avant toute frappe (contenu des chapitres de Mon cours, ressources citées récemment) ; plus tard, panneau « Ressource » (parcours par Mon cours et par le programme).
 - Travail à faire : reste hors du texte (échéances).
 
+## Décisions du 2026-12-08 (suite)
+
+8. **On n'écarte jamais un point automatique** : un point traité dans un exercice est vu.
+9. **Pas de type « Activité »** : une activité de découverte s'écrit dans un encadré Cours ou Exercices.
+10. **Corrections d'évaluation visibles aussi sur le lien public** (élèves sans compte).
+11. **Manuel en texte libre.**
+12. **Copier une séance vers une autre classe du même niveau** : important, **plus tard** (hors de ce chantier).
+
 ## Questions ouvertes
 
-1. « Activité » (découverte, recherche) : type à part ou dans Cours ?
-2. Corrections d'évaluation visibles aussi sur le lien public sans compte ?
-3. Manuel : texte libre pour commencer ?
-4. Copier une séance vers une autre classe du même niveau : dans ce chantier ou plus tard ?
-5. Écarter un point automatique pour une séance (recommandation : non) ?
-6. Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+- Valider les propositions ci-dessus (§ Propositions), qui deviennent les comportements de phase 0.
+- Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
