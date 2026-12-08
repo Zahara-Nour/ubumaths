@@ -288,10 +288,13 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   (`src/lib/server/search.ts`, RPC `search_resources` sur la vue `resources`). Zod :
   `searchQuerySchema` (2 caractères ou un tag, 50 résultats au plus). Appelants :
   `src/lib/extensions/resource-link-extension.ts` et la page `/dashboard/teacher/recherche`.
-- `/dashboard/admin/docs` et `/dashboard/admin/docs/[...path]` : lisent `docs/` sur le
-  disque au moment de la requête (`src/lib/server/docs-scanner.ts`) et rendent le
-  Markdown en HTML (`src/lib/server/markdown-parser.ts`, `marked`). `getDocumentContent`
-  refuse un chemin qui sort de `docs/` (`..`). Rubriques = dossiers de `docs/`, dans l'ordre
+- `/dashboard/admin/docs` et `/dashboard/admin/docs/[...path]` : lisent les `.md` de `docs/`
+  embarqués dans le code serveur (`import.meta.glob`, chargés à la demande,
+  `src/lib/server/docs-scanner.ts`) et rendent le Markdown en HTML
+  (`src/lib/server/markdown-parser.ts`, `marked`). Jamais de lecture sur le disque : un chemin
+  `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
+  Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seuls les fichiers embarqués se
+  lisent : un chemin qui sort de `docs/` (`..`) ne lit rien (404). Rubriques = dossiers de `docs/`, dans l'ordre
   systeme, pratiques, adr, wip, archive, puis les autres. La recherche (`?q=`, Zod, 100 caractères
   au plus) garde les docs dont le titre ou le chemin contient le texte, sans tenir compte des
   accents (`filterDocCategories`).

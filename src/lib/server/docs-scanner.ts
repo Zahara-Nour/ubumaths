@@ -1,5 +1,3 @@
-import { readdir, readFile } from 'fs/promises';
-import { join, resolve, sep } from 'path';
 import type { DocumentMetadata } from './markdown-parser';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
@@ -12,7 +10,28 @@ export interface DocCategory {
 	docs: DocumentMetadata[];
 }
 
-const DOCS_ROOT = join(process.cwd(), 'docs');
+/**
+ * Les `.md` de `docs/`, embarqués dans le code serveur et chargés à la demande.
+ * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait
+ * embarquer TOUT `docs/` dans la fonction Vercel (images, JSON, scripts : ~135 Mo
+ * inutiles), qui a dépassé 250 Mo à la v0.133.0 (2026-12-08).
+ */
+const DOC_FILES = import.meta.glob<string>('/docs/**/*.md', {
+	query: '?raw',
+	import: 'default'
+});
+
+const DOCS_PREFIX = '/docs/';
+
+/**
+ * Le texte d'un `.md` de `docs/` (`systeme/atelier.md`, `README.md`), ou `null`.
+ * Seuls les fichiers embarqués se lisent : un chemin avec `..` n'en est pas un
+ * (finding M7, lecture hors de `docs/`).
+ */
+export async function readDocFile(relativePath: string): Promise<string | null> {
+	const load = DOC_FILES[DOCS_PREFIX + relativePath];
+	return load === undefined ? null : await load();
+}
 
 /**
  * Rubriques connues : les dossiers de `docs/` (README de `docs/`), dans
@@ -70,81 +89,46 @@ export function filterDocCategories(
 		.filter((category) => category.docs.length > 0);
 }
 
-/**
- * Scan docs directory and return categorized document list
- */
+/** Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). */
 export async function scanDocumentation(): Promise<DocCategory[]> {
-	const categories: DocCategory[] = [];
+	const byCategory = new Map<string, DocumentMetadata[]>();
 
-	// Scan each top-level category
-	const entries = await readdir(DOCS_ROOT, { withFileTypes: true });
-
-	for (const entry of entries) {
-		if (!entry.isDirectory()) continue;
-
-		const categoryName = entry.name;
-		const categoryPath = join(DOCS_ROOT, categoryName);
-		const docs = await scanCategory(categoryPath, categoryName);
-
-		if (docs.length > 0) {
-			categories.push({
-				name: docCategoryName(categoryName),
-				icon: CATEGORY_CONFIG[categoryName]?.icon ?? '📄',
-				path: categoryName,
-				docs
-			});
+	for (const [key, load] of Object.entries(DOC_FILES)) {
+		const [categoryName, ...rest] = key.slice(DOCS_PREFIX.length).split('/');
+		// Les fichiers à la racine de `docs/` (README.md) ne sont dans aucune rubrique.
+		if (rest.length === 0) continue;
+		const docPath = rest.join('/');
+		try {
+			const content = await load();
+			const docs = byCategory.get(categoryName) ?? [];
+			docs.push(extractQuickMetadata(content, categoryName, docPath));
+			byCategory.set(categoryName, docs);
+		} catch (error) {
+			logger.error(`Error reading ${key}:`, error);
 		}
 	}
 
+	const categories = [...byCategory].map(([categoryName, docs]) => ({
+		name: docCategoryName(categoryName),
+		icon: CATEGORY_CONFIG[categoryName]?.icon ?? '📄',
+		path: categoryName,
+		docs: sortDocs(docs)
+	}));
 	return orderDocCategories(categories);
 }
 
-/**
- * Recursively scan a category directory
- */
-async function scanCategory(
-	dirPath: string,
-	categoryName: string,
-	relativePath = ''
-): Promise<DocumentMetadata[]> {
-	const docs: DocumentMetadata[] = [];
-
-	try {
-		const entries = await readdir(dirPath, { withFileTypes: true });
-
-		for (const entry of entries) {
-			const fullPath = join(dirPath, entry.name);
-			const docPath = join(relativePath, entry.name);
-
-			if (entry.isDirectory()) {
-				// Recursively scan subdirectories
-				const subDocs = await scanCategory(fullPath, categoryName, docPath);
-				docs.push(...subDocs);
-			} else if (entry.name.endsWith('.md')) {
-				// Read file to extract metadata
-				const content = await readFile(fullPath, 'utf-8');
-				const metadata = extractQuickMetadata(content, categoryName, docPath);
-				docs.push(metadata);
-			}
-		}
-	} catch (error) {
-		logger.error(`Error scanning ${dirPath}:`, error);
-	}
-
-	// Sort: README first, then by depth (shallower first), then alphabetically
+/** README d'abord, puis les moins profonds, puis par titre. */
+function sortDocs(docs: DocumentMetadata[]): DocumentMetadata[] {
 	return docs.sort((a, b) => {
-		// README files always first
 		const aIsReadme = a.path.endsWith('README.md');
 		const bIsReadme = b.path.endsWith('README.md');
 		if (aIsReadme && !bIsReadme) return -1;
 		if (!aIsReadme && bIsReadme) return 1;
 
-		// Then sort by depth (number of slashes)
 		const aDepth = (a.path.match(/\//g) || []).length;
 		const bDepth = (b.path.match(/\//g) || []).length;
 		if (aDepth !== bDepth) return aDepth - bDepth;
 
-		// Finally alphabetically
 		return a.title.localeCompare(b.title);
 	});
 }
@@ -183,22 +167,9 @@ function extractQuickMetadata(content: string, category: string, path: string): 
 	};
 }
 
-/**
- * Get full document content
- */
+/** Le texte d'une doc d'une rubrique ; erreur si elle n'est pas embarquée. */
 export async function getDocumentContent(categoryPath: string, docPath: string): Promise<string> {
-	// SECURITY (finding M7): the [...path] URL param feeds this; `..` segments (or
-	// %2e%2e decoded by SvelteKit) would escape DOCS_ROOT (LFI). Resolve and assert
-	// containment before reading.
-	const root = resolve(DOCS_ROOT);
-	const fullPath = resolve(root, categoryPath, docPath);
-	if (fullPath !== root && !fullPath.startsWith(root + sep)) {
-		throw new Error(`Invalid document path: ${categoryPath}/${docPath}`);
-	}
-
-	try {
-		return await readFile(fullPath, 'utf-8');
-	} catch {
-		throw new Error(`Document not found: ${categoryPath}/${docPath}`);
-	}
+	const content = await readDocFile(`${categoryPath}/${docPath}`);
+	if (content === null) throw new Error(`Document not found: ${categoryPath}/${docPath}`);
+	return content;
 }

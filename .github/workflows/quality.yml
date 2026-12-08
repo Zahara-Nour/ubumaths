@@ -391,7 +391,11 @@ jobs:
             echo "::error::Sortie du build introuvable (.svelte-kit/output) : la garde ne vérifie rien."
             exit 1
           fi
-          bad=$(grep -rlE -- '__dev/retours|signaler-dev|__devFeedbackBuffer' .svelte-kit/output || true)
+          # Les .md de docs/ embarqués pour la page admin des docs (1re ligne
+          # `// docs/….md?raw`, docs-scanner.ts) parlent de cet outil : du texte, ignoré
+          # (décision de David, 2026-12-08). Tout autre fichier qui le contient échoue.
+          bad=$(grep -rlE -- '__dev/retours|signaler-dev|__devFeedbackBuffer' .svelte-kit/output \
+            | while read -r f; do head -1 "$f" | grep -qE '^// docs/[^ ]+\.md\?raw$' || echo "$f"; done || true)
           if [ -n "$bad" ]; then
             echo "::error::Le bouton « signaler » du serveur de dev est dans le build : $bad"
             exit 1
@@ -407,7 +411,9 @@ jobs:
             echo "::error::Sortie du build introuvable (.svelte-kit/output) : la garde ne vérifie rien."
             exit 1
           fi
-          bad=$(grep -rlE -- 'comptes-fictifs-dev|local-teacher|local-eleve|local-admin|local-student' .svelte-kit/output || true)
+          # .md de docs/ embarqués (`// docs/….md?raw`) ignorés, comme pour le bouton signaler.
+          bad=$(grep -rlE -- 'comptes-fictifs-dev|local-teacher|local-eleve|local-admin|local-student' .svelte-kit/output \
+            | while read -r f; do head -1 "$f" | grep -qE '^// docs/[^ ]+\.md\?raw$' || echo "$f"; done || true)
           if [ -n "$bad" ]; then
             echo "::error::Les comptes fictifs du serveur de dev sont dans le build : $bad"
             exit 1
