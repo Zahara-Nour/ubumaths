@@ -103,6 +103,21 @@ retenu pour autant si tout le reste l'est.
 Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `systeme/serveur.md` ·
 **L45** `systeme/carte-des-fonctionnalites.md`.
 
+`systeme/atelier.md` (sonnet ; L12 a signé « À quoi ça sert », « Comment étendre », « Tests »,
+« Décisions ») :
+
+- **L46** — « Carte du code » (trois sous-sections)
+- **L47** — « Le modèle » : « Objets », première moitié (jusqu'au milieu, borne à un titre en gras)
+- **L48** — « Objets », seconde moitié
+- **L49** — « La grille (vue Données) », « Ce qui se recalcule, et ce qui est gardé »
+- **L50** — « Commandes »
+- **L51** — de « La console déroulante » à « Le panneau Propriétés »
+- **L52** — « Vues », « Réglages et écriture mathématique »
+- **L53** — de « Session, persistance, URL » à la fin du « Modèle »
+- **L54** — « Liens avec `mathAST` et `statistics` », première moitié
+- **L55** — « Liens avec `mathAST` et `statistics` », seconde moitié
+- **L56** — « Invariants », « État »
+
 ### Vague 3 (grosses docs, une par lot)
 
 - **L12** (sonnet) — `systeme/atelier.md`
