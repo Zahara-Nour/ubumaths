@@ -8,6 +8,7 @@ couvre:
   - 'static/programmes/**'
   - 'src/lib/components/{cours,journal,progression,programme}/**'
   - 'src/lib/journal/**'
+  - 'src/lib/curriculum/**'
   - 'src/lib/components/templates/{Chapter,Template}*.svelte'
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
