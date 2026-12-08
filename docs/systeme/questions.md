@@ -34,14 +34,14 @@ couvre:
   - 'src/routes/(protected)/dashboard/teacher/series/**'
   - 'src/routes/(public)/automaths/**'
   - 'src/lib/components/free-practice/**'
+verifie: 2026-12-08
 ---
 
 # Questions, exercices de fiche, validation des réponses
 
 > Première doc de référence du module ; le savoir était éparpillé dans les journaux de
 > [`archive/wip/`](../archive/wip/) (cités ici pour le **pourquoi**, jamais pour le code).
-> Chemins, symboles et nombres revérifiés le 2026-12-08 (lot L01) ; comportements à confronter section par
-> section (lots L22–L30 du chantier `page-documentation`), pas encore de `verifie:`. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -65,7 +65,7 @@ _Vérifié le 2026-12-08._
 
 ## Carte du code
 
-### `src/lib/questions/` — le moteur des modèles (445 fichiers suivis, 290 fichiers de test)
+### `src/lib/questions/` — le moteur des modèles (445 fichiers suivis, 289 fichiers de test)
 
 - `src/lib/questions/types.ts` — **Le contrat** : `QuestionTemplate`, `QuestionVariation`, `SharedVariationDefaults`, `TemplateBlank`, `BlankDefaults`, `InstanceBlank`, `QuestionInstance`, `ValidationStatus`, `ConstraintId`, `RequiredForm`, `ValidationRule`, `GeneratedSteps`, `TestSpec`. Aussi `getQuestionType`, `isCourseCard`, `isCourseQuestion`, `mapDbTemplateToForm`.
 - `src/lib/questions/template-schema.ts` — Schéma Zod **strict** `questionTemplateSchema` (éditeur JSON, `checkTemplate`).
@@ -2396,7 +2396,10 @@ _Vérifié le 2026-12-08._
 4. **Une variation = le même cas pédagogique** : tirée par élève, elle doit avoir une difficulté
    équivalente (CONTEXT.md).
 5. **Le hasard ne se recalcule jamais** depuis la graine : un tirage dépend de tout ce qui précède
-   (une source consommée en ordre). Ajouter un tirage avant un autre change les instances déjà vues.
+   (une source consommée en ordre, `utils/random.ts`). Ajouter un tirage avant un autre change les
+   instances déjà vues. Exceptions assumées : les erreurs prévues et le coup de pouce tirent d'une
+   source à part, sur une graine mélangée (`expectedErrorsSeed`, `hintSeed`), pour ne pas consommer
+   la source principale.
 6. **Indices d'origine vs positions affichées** (case choix) : `expectedAnswer`, la réponse
    enregistrée et `validateAnswer` parlent en ordre d'origine ; l'élève voit l'ordre mélangé
    (`choice.order`). En évaluation, le serveur ramène les positions affichées
@@ -2460,7 +2463,7 @@ _Vérifié le 2026-12-08._
     `\Leftrightarrow`, `\implies` ou `\Rightarrow` (et leurs variantes `\Long…`) ne se lit pas en entier : chaque morceau est
     nettoyé pour lui-même (`cleanLogicalPieces`, `content-resolver.ts`), seulement s'il contient
     un chiffre (`(E)\iff …` garde ses parenthèses) ; un morceau illisible ou sans rien à
-    nettoyer reste à l'octet près. Avant le 2026-11-03, « −1x − 3 = 0 ⟺ x = −3 » s’affichait (corrigé de 2-330).
+    nettoyer reste à l'octet près.
 12. **Mode B échoue en silence** : une exception dans `generateCorrection` est journalisée
     (`console.warn`) et l'instance part sans `_renderedSteps` — l'élève voit la correction sans
     étapes plutôt qu'une erreur.
@@ -2471,6 +2474,8 @@ _Vérifié le 2026-12-08._
     (`units/composite-duration.ts`), passent par `numberToLatexSafe` (`mathAST/common/numeric.ts`,
     décimal développé). Les règles d'écriture de `{{eval:…}}` : [ubumark.md](ubumark.md).
 
+_Vérifié le 2026-12-08._
+
 ## Comment étendre
 
 Règle commune : **TDD collaboratif** (comportements en français validés par David → tests rouges
@@ -2479,7 +2484,9 @@ Règle commune : **TDD collaboratif** (comportements en français validés par D
 **Nouvelle nature de case (`AnswerKind`)** : l'ajouter à `AnswerKind` et `ANSWER_KINDS`
 (`types.ts`, repris par `template-schema.ts`) ; ses réglages dans `TemplateBlank`, `BlankDefaults`,
 `InstanceBlank` et la fusion de `instance-generator.ts` ; un module `src/lib/questions/<nature>/`
-(jugement pur) ; une branche dans `validateSingleBlank` **après** la garde de complexité ; un
+(jugement pur) ; une branche dans `judgeSingleBlank` (appelé par `validateSingleBlank`) **après**
+la garde de complexité (avant seulement si le juge mesure lui-même chaque morceau, comme
+`resolution`), et une dans `validateBlankValue` (valeur seule, cases dans le désordre) ; un
 clavier branché dans `FillBlanksInput.svelte` ; le rendu dans `expected-result.ts` ; les champs
 publics dans `public-question.ts` ; l'éditeur (`QuestionTemplateForm.svelte`,
 `SharedFieldsEditor.svelte`). Modèles : les lots `reponse-*` archivés (intervalles, équation,
@@ -2489,14 +2496,15 @@ vecteur) et `case-primitive-ed-progress.md`.
 case Python (outil 49). La case inscrit une préparation (`readAnswerPreparations().register`) qui
 range le verdict dans la valeur ; le juge de `validateSingleBlank` ne fait que le lire ; un
 verdict venu du navigateur n'est jamais cru par une correction serveur (exclure le modèle des
-contrôles, et `gradeQuestion`).
+contrôles, et le compter faux dans `gradeWithinBudget`, pas dans `gradeQuestion`).
 
 **Nouvelle vérification de figure** (bloc ```figure-a-completer) : un membre de `ConstructionCheck` et
 de `CONSTRUCTION_CHECK_KINDS` (`ubumark/types/construction.ts`), sa lecture dans `readCheck`
 (`construction-parser.ts`), son jugement et son message dans `judgeConstruction`. Un nouvel outil :
-`CONSTRUCTION_TOOLS`, `CHECK_TOOL` (l'outil de chaque vérification ; un seul pour `droite_par`, `carre`,
-`rectangle` ; une palette `PLAIN_PAPER_TOOLS` pour `point` et `symetrique` sans quadrillage, et pour
-`droite` toujours), et sa
+`CONSTRUCTION_TOOLS`, `CHECK_TOOL` (l'outil de chaque vérification, seul dans la palette déduite
+sans `outils:`, comme pour `droite_par`, `carre`, `rectangle` sur quadrillage), `PLAIN_PAPER_TOOLS`
+(palette sur papier uni : `point`, `symetrique`, `droite`, `cercle`, `triangle`, `angle`, mesures,
+`segment`… ; certaines gardées sur quadrillage, la droite y prenant `LINE_GRID_TOOLS`), et sa
 forme dans `parseConstructionAnswer`. `checkTemplate` construit la figure de chaque case « figure » à
 chaque tirage (`constructionPositions`, puis `assertConstructionChecks`) : une figure qui ne se
 construit pas (coordonnée en fraction LaTeX rendue par `eval:`), un point de `verifier:` sans position
@@ -2506,7 +2514,7 @@ Le premier échec (variation, tirage, raison) remonte à l'éditeur (`templatePu
 (`check-template-figure.test.ts`). Un outil qui ne trace aucun trait (le pot de peinture, `colorier`) :
 `traitOf` et `isSupported` (`instruments.ts`) l'écartent, `TOOL_OBJECTS` (`composite.ts`) et `TOOL_LABELS`
 (`FigureACompleterView.svelte`) le nomment. La case publique d'une évaluation
-notée (`toPublicQuestion`) ne porte que `type: 'graphical'`, jamais les vérifications.
+notée (`toPublicQuestion`) ne porte que `type: 'graphical'` et `figure: true`, jamais les vérifications.
 
 **Nouvelle règle de superflu** (écriture inutile qu'on signale à l'élève) : ajouter sa fiche
 dans le registre `src/lib/mathAST/superflu/rules.ts` (identifiant, libellé, message, et sa
@@ -2529,27 +2537,31 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
 
 **Nouveau générateur d'étapes (mode B)** : un membre de `GeneratedSteps`, son schéma dans
 `generatedStepsSchema`, un `case` dans `generateCorrection` vers un pipeline `pedagogical-*`
-(invariants de l'agent mathast ; exemple le plus récent : `pedagogical-solve/quadratic-inequality.ts`).
+(invariants de l'agent mathast ; exemple : `pedagogical-solve/quadratic-inequality.ts`).
 
 **Nouvelle fonction de tirage** (`{{eval:…}}`, conditions) : `variable-resolver.ts` /
 `condition-evaluator.ts` ; pièges connus dans [fiches-exercices](../pratiques/fiches-exercices.md)
 (« Pièges de l'écriture d'un modèle ») et `generator/__tests__/pieges-generation-2.test.ts`.
 
+_Vérifié le 2026-12-08._
+
 ## Tests
 
-- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (290 fichiers de test),
+- Unitaires : `__tests__/` de chaque sous-dossier de `src/lib/questions/` (289 fichiers de test),
   `src/lib/utils/__tests__/answer-validator-*.test.ts` (le juge), `src/lib/exercises/` (17).
   Lancer : `pnpm test:server <chemin>`.
 - **Specs de modèle** (`testSpecs`) : variables fixées, réponses, statut attendu ;
   `runAllTestSpecs`, `pnpm question:specs`. Une spec `correct` par variation est exigée pour publier
   (par lot comme modèle seul).
 - **Garde de rendu de `question:specs`** (`review/textcolor-hors-maths.ts`) : un `\textcolor` hors `$`
-  dans un tirage (énoncé, choix, corrigé, lus par `parseMarkdown`) fait échouer le script — ubumark n'a
-  pas de texte coloré, l'élève lirait le LaTeX brut. Propre au script : `checkTemplate` et la
+  dans un tirage (énoncé, choix, corrigé, lus par `parseMarkdown`) fait échouer le script — ubumark ne
+  lit pas `\textcolor` hors formule (le texte coloré s'y écrit `[texte]{.nom}`, ADR 0042), l'élève
+  lirait le LaTeX brut. Propre au script : `checkTemplate` et la
   publication dans l'appli ne l'appliquent pas (décision de David, 2026-11-02).
-- **Corpus de la relecture** : `data/relecture/` (633 modèles TinyMath relus, 13 lots), rejoué à
-  chaque PR par `src/lib/questions/review/__tests__/corpus-relecture.test.ts` (`checkTemplate`
-  complet) ; il borne aussi la garde de complexité (`answer-complexity-corpus.ts`, en 8 morceaux
+- **Corpus de la relecture** : `data/relecture/` (633 modèles TinyMath relus, 13 lots ; 632 rejoués,
+  un rejeté), rejoué à chaque PR par `src/lib/questions/review/__tests__/corpus-relecture.test.ts`
+  (`checkTemplate` complet) ; avec `scripts/questions`, il borne aussi la garde de complexité
+  (`answer-complexity-corpus.ts`, en 8 morceaux
   `answer-complexity-corpus-part<N>.test.ts` : un seul test dépassait 300 s sur la CI) et le rendu
   sûr (`student-answer-safety.render.test.ts`). Limite : instantané de la relecture, un modèle
   modifié ensuite dans l'éditeur n'est pas couvert.
@@ -2557,6 +2569,8 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
   `pnpm corrections:check`, `pnpm corrections:import` ; rejoués par
   `scripts/corrections/__tests__/lots-ci.test.ts`.
 - Aucun test ne lit `docs/` ([garde](../../src/lib/__tests__/tests-sans-lecture-de-docs.test.ts)).
+
+_Vérifié le 2026-12-08._
 
 ## Décisions (ADR)
 
@@ -2568,7 +2582,13 @@ réponse → `judgeRequiredForm` (modèle : `prime-factors-form.ts`). Préférer
 [0013](../adr/0013-contrainte-de-forme-rebranchee-defaut-strict.md) contrainte `form` en `strict` ·
 [0015](../adr/0015-evaluation-notee-correction-serveur.md) évaluation notée corrigée par le serveur ·
 [0016](../adr/0016-auto-evaluation-meilleur-resultat-du-jour.md) auto-évaluation ·
-[0017](../adr/0017-correction-concise-et-detaillee.md) correction concise / détaillée.
+[0017](../adr/0017-correction-concise-et-detaillee.md) correction concise / détaillée ·
+[0033](../adr/0033-le-qcm-est-une-case.md) le QCM est une case ·
+[0035](../adr/0035-une-serie-enregistre-des-modeles.md) une série enregistre des modèles ·
+[0036](../adr/0036-le-cm-de-la-figure.md) le centimètre de la figure ·
+[0037](../adr/0037-cinq-formes-de-serie-deux-boutons.md) cinq formes de série ·
+[0039](../adr/0039-blocs-interpretes-par-chiphre.md) blocs tortue et calcul interprétés ·
+[0042](../adr/0042-texte-colore-dans-la-prose.md) texte coloré dans la prose.
 
 Décisions de David sans ADR, consignées dans les journaux archivés :
 [publication par lot, arrondi, réponses texte](../archive/wip/publication-lot-et-correction-progress.md) ·
@@ -2576,9 +2596,13 @@ Décisions de David sans ADR, consignées dans les journaux archivés :
 [hypothèses de l'énoncé](../archive/wip/hypotheses-enonce-progress.md) ·
 [pièges de génération](../archive/wip/pieges-generation-2-progress.md).
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
 
 ### Points non vérifiés
 
@@ -2588,12 +2612,15 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   `construire: 'line'`).
 - **Réponses à placer, restes du chantier** (clos le 2026-10-29, journal
   `docs/archive/wip/reponses-a-placer-progress.md`) : au doigt, le
-  glisser qui suit la pose d'un point absent sur une droite attend un peu (relâcher et reprendre) ;
+  glisser qui suit la pose d'un point absent sur une droite attend un peu (relâcher et reprendre)
+  (non vérifié le 2026-12-08) ;
   CP-058 (alignement à la règle) relève de la figure de travail (`figure-et-choix`), pas d'un geste à
   placer. Contenu à faire par les sessions « questions » : les deux modèles « ranger » encore en case,
   `cp-a2/04` et `ce1-2/04`, à réécrire en ` ```ranger ` (au moins 3 étiquettes) ; 6e 06, 07 et CM2
-  sont réécrits (46 modèles publiés à ` ```ranger ` en prod le 2026-11-09). `axe: à choisir` est utilisé par
-  `ce2-7c/08` (CE2-082, publié). Liste tenue à jour : [outils-manquants.md](../wip/outils-manquants.md).
+  sont réécrits. `axe: à choisir` est utilisé par `ce2-7c/08` (CE2-082), `cm1-7/08`, `cm2-14b/03` et
+  `5-proportionnalite-fonctions/01`. Liste tenue à jour : [outils-manquants.md](../wip/outils-manquants.md).
 - `question_templates.type` existe en base et reste lu (filtre `type` de
-  `api/questions/templates`, entre autres), alors que l'affichage déduit le type de la structure (`getQuestionType`) : deux
-  sources pour une même notion.
+  `api/questions/templates`, entre autres), alors que l'affichage déduit le type du marqueur
+  `options.courseCard` (`getQuestionType`) : deux sources pour une même notion.
+
+_Vérifié le 2026-12-08._
