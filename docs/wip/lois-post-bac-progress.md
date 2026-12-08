@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3773 (L2g mergée)._
+_Mis à jour le 2026-12-08, L2h en PR._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a à L2f mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772) ; **L2g (#3773 : `.confiance`)** mergée.
-- **Prochaine action** : **L2h — cent intervalles** (phase 0 § 6 : `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois`, tirage à graine, ceux qui manquent la vraie valeur en rouge, bouton « Retirer »). Dernière PR du lot 2. Worktree `ubumaths-wt-lois-post-bac-l2h`.
-- **En attente de David** : rien de bloquant ; deux choix de L2g à lui signaler (bornes arrondies vers l'extérieur ; f = 0 ou 1 refusés), § PR L2g.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (port libre à vérifier), `test:verifs` avec `VERIFS_PORT=<son port>` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; `roundNumber` garde 12 chiffres significatifs (arrondi d'une borne mise à l'échelle : sous 10⁹) ; un test d'indépendance a deux `figure.stat-figure`.
-- **Worktree / branche** : aucun (retiré après merge).
+- **État** : lot 1 complet (#3748). Lot 2 : L2a à L2g mergées (… #3772, #3773). **L2h (cent intervalles) en PR**, revue faite et corrigée (§ PR L2h).
+- **Prochaine action** : CI de la PR L2h → `pnpm pr:merger <n>` ; puis lot 2 clos : faire le point avec David (lot 3, D7).
+- **En attente de David** : rien de bloquant ; choix à lui signaler : ceux de L2g (§ PR L2g) et de L2h (§ PR L2h : conditions sur la vraie valeur, n ⩾ 30 hors loi normale, « Retirer » = nouvelle ligne).
+- **Pièges en cours** : serveur de dev sur 5176 (`env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`), `VERIFS_PORT=5176 pnpm test:verifs e2e/verifs/lois-post-bac.spec.ts --project=ordi-chrome -g "cent intervalles"` ; `grouped(1000)` = « 1000 » (BIPM) ; `n 30` est aussi une partie du résumé d'une moyenne (seul `… fois` y déclenche le refus).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2h`, `feat/lois-post-bac-l2h`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -483,6 +483,18 @@ Worktree `ubumaths-wt-lois-post-bac-l2g`, branche `feat/lois-post-bac-l2g` (phas
 - **Choix pris sans question (à signaler à David)** : bornes arrondies **vers l'extérieur** à deux chiffres significatifs de la marge, zéros gardés (`[12,10 ; 12,42]`) ; `0 sur 50` et `50 sur 50` **refusés** (la formule rend un point), cas que la phase 0 ne prévoyait pas.
 - Revue (Sonnet) : aucun bloquant, `.test` inchangé. Corrigés : niveau qui s'écrirait 0 % ou 100 % refusé ; moyenne trop grande devant la marge (10¹² ± 0,4 rendait un point) refusée ; `MEAN_USAGE` dit comment écrire le niveau ; décimales bornées à 20. Laissés (voulus) : un nombre seul de ]0 ; 1[ est toujours un niveau (`.confiance μ ; 0,5 ; L` = 50 %, dit dans le titre) ; 0 et 1 sans décimales seulement pour une borne ramenée.
 - Vérifié : 23 tests (`intervalle-confiance.test.ts`), suites atelier / conduite / math-terminal vertes, `test:verifs` ordi-chrome (`.confiance`), captures regardées (ordinateur, téléphone 390 px).
+
+## PR L2h — cent intervalles (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2h`, branche `feat/lois-post-bac-l2h` (phase 0 § 6).
+
+- `statistics/confidence-simulation.ts` : `drawProportionIntervals` (n épreuves de Bernoulli par intervalle, un tirage du hasard chacune) et `drawMeanIntervals` (Student) ; valeur critique calculée une fois ; « contient » avec une tolérance de 10⁻¹² relative.
+- `atelier/law-draw.ts` : la loi retenue de X tirée par inversion (tableau ; binomiale et Poisson par cumul sur E ± 12σ, dichotomie ; géométrique, uniforme, uniforme à densité, exponentielle, normale par formule). Student, khi-deux, somme : refusés.
+- `.confiance` : la vraie valeur à la place des données passe en mode tirages. `p = 0,3` (ou `30 %`) ; `X` (une majuscule autre que P). `n 50` / `n = 50` obligatoire, `100 fois` facultatif (100), niveau comme L2g. Graine dans l'en-tête, comme `.échantillons`.
+- **Choix pris sans question (à signaler à David)** : conditions de la proportion lues sur la VRAIE valeur (n ⩾ 30, n p ⩾ 5, n(1 − p) ⩾ 5), refus si l'une manque ; moyenne : n ⩾ 30 exigé sauf pour une loi normale ; n ⩽ 1000 ; « Retirer » écrit une NOUVELLE ligne (l'historique ne réécrit jamais une ligne passée, Q-G-1) ; `.confiance p ; n 50` et `.confiance μ = 3 ; …` refusés avec l'écriture attendue.
+- Dessin : scène `intervalles` (union `StatChartScene`), `ConfidenceIntervalsChart.svelte` (pas `StatChart`). Ratés rouges, plus épais, dessinés par-dessus (≥ 1,5 px : à 1000 traits, ils disparaissaient — vu sur la capture) ; tracé à la largeur de la console, échelle 1 (au téléphone, le dessin de 600 px réduit rendait les graduations illisibles — vu sur la capture), étiquettes espacées de 44 px. Typst : la phrase seule.
+- Revue (Sonnet) : aucun bloquant ; coûts mesurés au pire (1000 × n 1000, B(10⁶ ; 0,001), P(10⁶) : < 60 ms). Corrigés : nombres longs d'une loi calculée lus (`parseComputed` en repli) ; refus d'une somme de lois qui la nomme. Laissé : lecture de `readDrawSettings` un peu lourde.
+- Vérifié : 31 tests (`cent-intervalles.test.ts`), suites atelier / conduite / statistiques / stat-chart vertes, `test:verifs` ordi-chrome (« cent intervalles »), captures regardées : 100 intervalles, 1000, téléphone 390 px.
 
 ## Références
 

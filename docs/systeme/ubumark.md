@@ -1372,7 +1372,15 @@ Danse = 7            ```                                     ```
   notes). Atelier seul, pas de bloc —
   `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `src/lib/atelier/__tests__/test-khi-deux.test.ts`,
   `src/lib/ubumark/__tests__/stat-chart/mosaique.test.ts`,
-  `e2e/verifs/lois-post-bac.spec.ts`.
+  `e2e/verifs/lois-post-bac.spec.ts`. Cent intervalles (PR L2h, phase 0 § 6) : la scène
+  `intervalles` (`ConfidenceIntervalsScene`, dans l'union `StatChartScene`), bâtie par
+  `buildConfidenceIntervalsScene` (`ubumark/utils/confidence-intervals-scene.ts`) : cadre (tous les
+  intervalles et la vraie valeur, 5 % d'air, [0 ; 1] pour p), graduations, `truth`, `intervals`,
+  `dense` (au-delà de 200), `reading`, `redrawLine` (« Retirer »), description qui donne les numéros
+  des ratés (20 au plus). Dessinée par `components/atelier/ConfidenceIntervalsChart.svelte`, pas
+  par `StatChart` (tracé à la largeur de la console, échelle 1 ; étiquettes de graduation espacées
+  de 44 px au moins) ; Typst n'en écrit que la phrase (jamais dans un document) —
+  `src/lib/atelier/__tests__/cent-intervalles.test.ts`, `e2e/verifs/lois-post-bac.spec.ts`.
 - ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
   2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :
   `LawData.frame` (le cadre imposé : la densité refaite sur lui, `densityChart` ; le haut des

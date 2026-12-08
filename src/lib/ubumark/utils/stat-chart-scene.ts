@@ -643,6 +643,31 @@ export interface MeanScene extends SceneCommon {
 }
 
 /**
+ * Cent intervalles de confiance (atelier, `.confiance p = 0,3 ; n 50 ; 100 fois`,
+ * chantier lois-post-bac, L2h) : l'un sous l'autre, la vraie valeur en trait
+ * vertical, ceux qui la manquent en rouge. Jamais produite par un bloc ubumark :
+ * dessinée par `ConfidenceIntervalsChart.svelte`, pas par `StatChart`.
+ */
+export interface ConfidenceIntervalsScene extends SceneCommon {
+	kind: 'intervalles';
+	/** L'axe horizontal : la valeur du paramètre */
+	xMin: number;
+	xMax: number;
+	xTicks: SceneTick[];
+	/** La vraie valeur, et son étiquette (`p = 0,3`, `μ = 3,5`) */
+	truth: { value: number; label: string };
+	/** Dans l'ordre des tirages, de haut en bas */
+	intervals: { low: number; high: number; estimate: number; contains: boolean }[];
+	/** Au-delà de 200 intervalles : traits fins, sans espace (phase 0 § 6) */
+	dense: boolean;
+	/** « 94 intervalles sur 100 contiennent p = 0,3 (on en attend 95 % en moyenne). » */
+	reading: string;
+	/** La ligne qui refait le tirage avec une autre graine (bouton « Retirer ») */
+	redrawLine: string;
+	axisTitle: string;
+}
+
+/**
  * Courbe de densité (lois à densité, manche 13, PR b), en unités de la loi :
  * x de `xMin` à `xMax`, y de 0 à `yMax` ; l'aire hachurée est un polygone fermé.
  */
@@ -867,6 +892,7 @@ export interface BoxPlotBand {
 
 export type StatChartScene =
 	| BoxPlotScene
+	| ConfidenceIntervalsScene
 	| ScatterScene
 	| DensityScene
 	| CdfScene
