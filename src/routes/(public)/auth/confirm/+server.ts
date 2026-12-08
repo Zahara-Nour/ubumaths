@@ -32,7 +32,8 @@
  * 2. User clicks link → lands at /auth/confirm?token_hash=...&type=signup
  * 3. This handler verifies token → creates session
  * 4. Server sets cookies → user is logged in
- * 5. Redirect to home
+ * 5. Redirect to /dashboard?bienvenue=1 : le tableau de bord dit « adresse confirmée »
+ *    (décision de David du 2026-12-08, chantier `confirmation-arrivee`), sauf `next` explicite
  *
  * Password Reset:
  * 1. User requests reset → Supabase sends recovery email
@@ -56,6 +57,7 @@ import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { createServerLogger } from '#lib/utils/logger.ts';
 import { validateRedirectUrl } from '#lib/server/validateRedirectUrl.ts';
+import { WELCOME_PARAM } from '#lib/utils/welcome-param.ts';
 
 const logger = createServerLogger('auth/confirm/+server.ts');
 
@@ -70,13 +72,29 @@ const VALID_OTP_TYPES = [
 ] as const;
 type OtpType = (typeof VALID_OTP_TYPES)[number];
 
+/** Types qui confirment l'adresse d'un compte neuf (Supabase envoie `signup` ou `email`). */
+const SIGNUP_TYPES: readonly string[] = ['signup', 'email'];
+
+/** Arrivée après la confirmation d'un compte neuf : le tableau de bord lit `bienvenue`. */
+const WELCOME_PATH = `/dashboard?${WELCOME_PARAM}=1`;
+
+const EXPIRED_LINK_MESSAGE =
+	'Ce lien a déjà servi ou a expiré. Si tu as déjà confirmé ton adresse, connecte-toi.';
+const EXPIRED_RECOVERY_MESSAGE =
+	'Ce lien a déjà servi ou a expiré. Redemande un lien par « Mot de passe oublié ».';
+const FAILED_MESSAGE = 'La confirmation a échoué. Merci de réessayer.';
+
+function loginWithError(message: string): string {
+	return '/auth/login?error=' + encodeURIComponent(message);
+}
+
 export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 	// Extract token parameters from the URL
 	const token_hash = url.searchParams.get('token_hash');
 	const type = url.searchParams.get('type');
-	const rawNext = url.searchParams.get('next') ?? '/';
+	const rawNext = url.searchParams.get('next');
 	// Validate redirect URL to prevent open redirect attacks
-	const next = validateRedirectUrl(rawNext, url.origin);
+	const next = validateRedirectUrl(rawNext ?? '/', url.origin);
 
 	logger.info('Auth confirmation request:', { type, hasOtpHash: !!token_hash });
 
@@ -99,11 +117,15 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 
 	if (error) {
 		logger.error('Auth confirmation failed:', error.message);
-		// Redirect to login with error
-		throw redirect(
-			303,
-			'/auth/login?error=' + encodeURIComponent('La confirmation a échoué. Merci de réessayer.')
-		);
+		// Lien déjà utilisé ou expiré : Supabase rend le même code pour les deux. Un élève qui
+		// reclique le lendemain sur le courriel ne doit pas croire à une panne.
+		if (error.code === 'otp_expired') {
+			throw redirect(
+				303,
+				loginWithError(type === 'recovery' ? EXPIRED_RECOVERY_MESSAGE : EXPIRED_LINK_MESSAGE)
+			);
+		}
+		throw redirect(303, loginWithError(FAILED_MESSAGE));
 	}
 
 	logger.info('Auth confirmation successful, type:', type);
@@ -115,8 +137,11 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
 		// Password reset - redirect to password update page
 		logger.info('Password reset confirmed, redirecting to update-password');
 		throw redirect(303, '/auth/update-password');
+	} else if (rawNext === null && SIGNUP_TYPES.includes(type)) {
+		// Compte neuf confirmé : déjà connecté, il arrive sur son tableau de bord, accueilli
+		logger.info('Email confirmed, redirecting to the dashboard');
+		throw redirect(303, WELCOME_PATH);
 	} else {
-		// Email confirmation (signup) - redirect to home or next URL
 		logger.info('Email confirmed, redirecting to:', next);
 		throw redirect(303, next);
 	}

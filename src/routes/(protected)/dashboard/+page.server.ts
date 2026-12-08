@@ -52,10 +52,15 @@ import {
 	type CompetencesProgression
 } from '#lib/server/progression/student-progression.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
+import {
+	WELCOME_PARAM,
+	fetchWelcomeMessage,
+	welcomeMessage
+} from '#lib/server/confirmation-welcome.ts';
 
 const logger = createServerLogger('(protected)/dashboard/+page.server');
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ locals, url }) => {
 	// Get profile from locals (loaded in hooks.server.ts)
 	// This contains the user's role which determines the dashboard view
 	const { profile, supabase } = locals;
@@ -63,6 +68,16 @@ export const load: PageServerLoad = async ({ locals }) => {
 	// TypeScript safety: profile is guaranteed by (protected) layout
 	if (!profile) {
 		throw new Error('Profile missing - this should never happen after auth check');
+	}
+
+	// Arrivée par le lien du courriel de confirmation : message de bienvenue, une fois
+	// (la page retire le paramètre de l'adresse après l'avoir montré).
+	let welcome: string | null = null;
+	if (url.searchParams.get(WELCOME_PARAM) === '1') {
+		welcome =
+			profile.role === 'student'
+				? await fetchWelcomeMessage(supabase, profile.id)
+				: welcomeMessage([]);
 	}
 
 	// For teachers, fetch academic periods (needed for StudentQuickActionsTable)
@@ -215,7 +230,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 			academicPeriods,
 			weekConfig,
 			inbox,
-			progression
+			progression,
+			welcome
 		};
 	}
 
@@ -228,6 +244,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 		weekConfig,
 		inbox: null as StudentWorkInbox | null,
 		// Les autres rôles n'ont pas de progression d'élève : la tuile ne les concerne pas.
-		progression
+		progression,
+		welcome
 	};
 };
