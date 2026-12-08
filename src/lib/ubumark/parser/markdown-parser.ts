@@ -530,7 +530,11 @@ export function parseMarkdown(markdown: string, options: ParseOptions = {}): Doc
 
 	return {
 		type: 'document',
-		children: options.curriculumPoints ? blocks : (pointsAsText(blocks) as BlockNode[])
+		// Parcours seulement s'il peut y avoir une pastille (presque jamais hors du cahier)
+		children:
+			options.curriculumPoints || !/\[\[point:/i.test(markdown)
+				? blocks
+				: (pointsAsText(blocks) as BlockNode[])
 	};
 }
 

@@ -294,7 +294,7 @@ async function compositionPointsById(
 					.range(from, to),
 			`reconcileCoverage ${context} templates`
 		);
-		for (const t of page) published.add(t.id);
+		for (const t of page) published.add(t.id.toLowerCase());
 	}
 	if (published.size === 0) return out;
 
@@ -306,7 +306,7 @@ async function compositionPointsById(
 		automatismes
 	);
 	for (const [compositionId, items] of read) {
-		const ids = items.map((i) => i.templateId).filter((id) => published.has(id));
+		const ids = items.map((i) => i.templateId).filter((id) => published.has(id.toLowerCase()));
 		for (const p of pointsOfIds(ofTemplate, ids)) addPoint(out, compositionId, p);
 	}
 	return out;

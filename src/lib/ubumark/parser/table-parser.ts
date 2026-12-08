@@ -194,7 +194,8 @@ function splitCells(row: string): string[] {
 	let current = '';
 	let i = 0;
 	while (i < row.length) {
-		if (row.startsWith('[[', i)) {
+		// Une RÉFÉRENCE seulement (`[[type:…`) : un `[[` ordinaire ne protège rien
+		if (/^\[\[\w+:/.test(row.slice(i, i + 40))) {
 			const end = row.indexOf(']]', i + 2);
 			if (end !== -1) {
 				current += row.slice(i, end + 2);

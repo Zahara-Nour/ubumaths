@@ -238,8 +238,8 @@ export async function resolveShareToken(
 
 	const journal = (data as PublicJournal | null) ?? null;
 	if (!journal) return null;
-	// Pastilles de points retirées avant l'envoi : invisibles ET absentes du
-	// markdown que reçoit un visiteur sans compte.
+	// Pastilles de points retirées de ce que sert l'appli (la page du lien) ;
+	// la fonction SQL appelée directement par un porteur du jeton les rend encore.
 	return {
 		...journal,
 		entries: journal.entries.map((entry) => ({
