@@ -111,6 +111,15 @@ function emptyToNull<T extends z.ZodType>(schema: T) {
 	);
 }
 
+/**
+ * Longueur minimale d'un code de classe saisi à la main (décision de David du 2026-12-08,
+ * chantier `lien-inscription-classe`) : la page du lien d'inscription montre la classe d'un
+ * code ouvert, un code court se devinerait. Les codes existants plus courts restent valables :
+ * l'action de modification n'applique la règle qu'à un code qui change.
+ */
+export const JOIN_CODE_MIN_LENGTH = 8;
+export const JOIN_CODE_TOO_SHORT_MESSAGE = `Code de classe trop court (${JOIN_CODE_MIN_LENGTH} caractères au moins)`;
+
 /** Code d'inscription d'une classe : lettres, chiffres, `-` et `_`, 10 caractères au plus. */
 const joinCodeSchema = z
 	.string()
@@ -127,10 +136,16 @@ export const adminClassCreateSchema = z.object({
 	),
 	school_id: emptyToNull(uuidSchema),
 	grade: emptyToNull(gradeCodeSchema),
-	join_code: joinCodeSchema.nullish().transform((v) => v ?? '')
+	join_code: joinCodeSchema
+		.refine((v) => v === '' || v.length >= JOIN_CODE_MIN_LENGTH, JOIN_CODE_TOO_SHORT_MESSAGE)
+		.nullish()
+		.transform((v) => v ?? '')
 });
 
-/** Formulaire de modification d'une classe : le code y est toujours saisi. */
+/**
+ * Formulaire de modification d'une classe : le code y est toujours saisi. Sa longueur minimale
+ * n'est vérifiée que s'il change (action `update`), pour garder les codes existants.
+ */
 export const adminClassUpdateSchema = adminClassCreateSchema.extend({
 	id: uuidSchema,
 	join_code: joinCodeSchema.min(1, 'Code de classe requis'),

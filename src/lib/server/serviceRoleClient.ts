@@ -52,6 +52,9 @@ const ALLOWED_SERVICE_ROLE_PATHS = [
 	// Inscription par code de classe : résolution du code par une RPC réservée à
 	// service_role, derrière les limites de débit (pas d'énumération des codes)
 	'/auth/register/+page.server',
+	// Lien d'inscription d'une classe : même RPC, puis nom de la classe et de l'école
+	// d'une classe aux inscriptions ouvertes, derrière le plafond par réseau (fermé en panne)
+	'lib/server/class-signup-link.ts',
 	// Invitation de cours particulier : lecture par le lien (RPC réservée à service_role,
 	// jeton vérifié en base) et création du compte de l'enfant, après la forme du jeton,
 	// le formulaire et la limite de débit

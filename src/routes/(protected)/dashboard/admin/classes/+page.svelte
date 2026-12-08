@@ -518,13 +518,14 @@
 										name="join_code"
 										id="join_code"
 										bind:value={formData.join_code}
-										placeholder="Ex: MATH6A"
+										placeholder="Ex : 1SPE-A26"
 										maxlength="10"
 										class="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-foreground focus:ring-2 focus:ring-ring focus:outline-none"
 										required={!autoGenerateCode}
 									/>
 									<p class="mt-1 text-xs text-muted-foreground">
-										Le code doit être unique (6-10 caractères recommandés)
+										Le code doit être unique, de 8 à 10 caractères (un code plus ancien et plus
+										court reste valable tant qu'il ne change pas)
 									</p>
 								{/if}
 							</div>

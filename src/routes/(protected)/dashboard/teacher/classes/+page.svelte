@@ -59,6 +59,9 @@
 	import ScheduleEntryModal from '#lib/components/ScheduleEntryModal.svelte';
 	import MySelect from '#lib/components/MySelect.svelte';
 	import { toaster } from '#lib/stores/toaster.svelte.ts';
+	import QrCodeButton from '#lib/components/qr/QrCodeButton.svelte';
+	import ConfirmDialog from '#lib/components/ui/confirm-dialog/ConfirmDialog.svelte';
+	import { classSignupPath } from '#lib/utils/class-signup-link.ts';
 	import { enhance } from '$app/forms';
 	import { submitAction, refreshPageData } from '#lib/utils/form-action.ts';
 	import { teacherCache } from '#lib/stores/teacherDashboardCache.svelte.ts';
@@ -73,6 +76,7 @@
 		Loader2,
 		ScrollText,
 		Copy,
+		Link,
 		RefreshCw
 	} from '@lucide/svelte';
 
@@ -86,7 +90,40 @@
 		}
 	}
 
+	// Lien d'inscription de la classe : le code est dedans, l'élève n'a rien à recopier.
+	async function copySignupLink(code: string) {
+		try {
+			await navigator.clipboard.writeText(`${window.location.origin}${classSignupPath(code)}`);
+			toaster.success('Lien d’inscription copié');
+		} catch {
+			toaster.error('Impossible de copier le lien');
+		}
+	}
+
 	let { data }: { data: PageData } = $props();
+
+	// « Nouveau code » (décision de David du 2026-12-08) : toujours après confirmation, car
+	// les liens et QR codes déjà distribués ne marcheront plus.
+	let classForNewCode = $state<{ id: string; name: string } | null>(null);
+	let newCodeDialogOpen = $state(false);
+
+	function askNewJoinCode(classItem: { id: string; name: string }) {
+		classForNewCode = { id: classItem.id, name: classItem.name };
+		newCodeDialogOpen = true;
+	}
+
+	async function confirmNewJoinCode() {
+		if (classForNewCode === null) return;
+		const formData = new FormData();
+		formData.append('classId', classForNewCode.id);
+		const outcome = await submitAction('?/newJoinCode', formData);
+		if (!outcome.ok) {
+			toaster.error(outcome.message);
+			return;
+		}
+		await refreshPageData();
+		toaster.success('Nouveau code créé');
+	}
 
 	// Semaine de l'école : la grille d'emploi du temps et le sélecteur de jour
 	// suivent ses jours de classe, au lieu d'un dimanche-jeudi écrit en dur.
@@ -537,21 +574,20 @@
 										>
 											<Copy class="mr-1 h-3.5 w-3.5" /> Copier
 										</Button>
-										<form
-											method="POST"
-											action="?/regenerateJoinCode"
-											use:enhance={() => {
-												return async ({ result, update }) => {
-													await update();
-													if (result.type === 'success') toaster.success('Nouveau code généré');
-												};
-											}}
+										<Button
+											variant="ghost"
+											size="sm"
+											onclick={() => copySignupLink(classItem.join_code)}
 										>
-											<input type="hidden" name="classId" value={classItem.id} />
-											<Button variant="ghost" size="sm" type="submit">
-												<RefreshCw class="mr-1 h-3.5 w-3.5" /> Régénérer
-											</Button>
-										</form>
+											<Link class="mr-1 h-3.5 w-3.5" /> Copier le lien
+										</Button>
+										<QrCodeButton
+											url={classSignupPath(classItem.join_code)}
+											label={`l’inscription en ${classItem.name}`}
+										/>
+										<Button variant="ghost" size="sm" onclick={() => askNewJoinCode(classItem)}>
+											<RefreshCw class="mr-1 h-3.5 w-3.5" /> Nouveau code
+										</Button>
 									</div>
 
 									<div class="flex flex-wrap items-center gap-2">
@@ -842,6 +878,15 @@
 </div>
 
 <!-- Schedule Entry Modal -->
+<ConfirmDialog
+	bind:open={newCodeDialogOpen}
+	title={`Créer un nouveau code pour ${classForNewCode?.name ?? ''} ?`}
+	description="Les liens et QR codes déjà distribués ne marcheront plus. Les élèves déjà inscrits ne sont pas touchés."
+	confirmLabel="Créer un nouveau code"
+	variant="destructive"
+	onConfirm={confirmNewJoinCode}
+/>
+
 {#if data.school?.timetable}
 	<ScheduleEntryModal
 		bind:open={modalOpen}

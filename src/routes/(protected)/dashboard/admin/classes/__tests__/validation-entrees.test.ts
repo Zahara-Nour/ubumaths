@@ -36,7 +36,7 @@ const CREATE_FIELDS = {
 	description: '',
 	school_id: '',
 	grade: '',
-	join_code: 'math3b'
+	join_code: 'math3b-a'
 };
 
 const UPDATE_FIELDS = { ...CREATE_FIELDS, id: CLASS_ID, join_code: 'ABC123', is_active: 'true' };
@@ -66,7 +66,9 @@ describe('admin/classes : entrée invalide → 400, sans requête', () => {
 		['école qui n’est pas un UUID', { school_id: 'pas-un-uuid' }],
 		['niveau inconnu', { grade: 'septième' }],
 		['code de classe avec espace', { join_code: 'MATH 3B' }],
-		['code de classe de plus de 10 caractères', { join_code: 'ABCDEFGHIJK' }]
+		['code de classe de plus de 10 caractères', { join_code: 'ABCDEFGHIJK' }],
+		// Décision de David du 2026-12-08 : un code saisi à la main se devine moins
+		['code de classe de moins de 8 caractères', { join_code: 'MATH3BA' }]
 	])('create : %s', async (_label, override) => {
 		const { result, client } = await runRejected('create', { ...CREATE_FIELDS, ...override });
 		expect(result).toMatchObject({ status: 400 });
@@ -128,9 +130,72 @@ describe('admin/classes : entrée valide → écrite normalisée', () => {
 			description: null,
 			school_id: SCHOOL_ID,
 			grade: '6',
-			join_code: 'MATH3B',
+			join_code: 'MATH3B-A',
 			school_year_id: YEAR_ID,
 			is_active: true
 		});
+	});
+});
+
+// Décision de David du 2026-12-08 (chantier `lien-inscription-classe`) : 8 caractères au moins
+// pour un code saisi à partir de maintenant ; les codes existants plus courts restent valables.
+describe('admin/classes : longueur du code saisi à la main', () => {
+	beforeEach(() => {
+		vi.resetModules();
+	});
+
+	/** Classe dont le code actuel est `currentCode` ; aucune autre ne porte le nouveau code. */
+	function updateClient(currentCode: string) {
+		const fake = createWriteVerdictSupabase({
+			classes: { awaited: { data: [{ id: CLASS_ID }], error: null } }
+		});
+		// 1re lecture : le code actuel ; 2e : test d'unicité, aucune classe ne porte le nouveau
+		vi.mocked(fake.chains.classes.single as () => Promise<unknown>)
+			.mockResolvedValueOnce({ data: { join_code: currentCode }, error: null })
+			.mockResolvedValueOnce({ data: null, error: { code: 'PGRST116' } });
+		return fake;
+	}
+
+	it('update : nouveau code de moins de 8 caractères → 400, rien d’écrit', async () => {
+		const { client, chains } = updateClient('ABC123');
+		const { actions } = await import('../+page.server');
+		const result = await actions.update({
+			request: formRequest({ ...UPDATE_FIELDS, join_code: 'XYZ7890' }),
+			locals: adminLocals(client)
+		} as never);
+
+		expect(result).toMatchObject({
+			status: 400,
+			data: { message: 'Code de classe trop court (8 caractères au moins)' }
+		});
+		expect(chains.classes.update).not.toHaveBeenCalled();
+	});
+
+	it('update : code existant de 6 caractères inchangé → la classe est modifiée', async () => {
+		const { client, chains } = updateClient('ABC123');
+		const { actions } = await import('../+page.server');
+		const result = await actions.update({
+			request: formRequest({ ...UPDATE_FIELDS, join_code: 'abc123', name: '3e C' }),
+			locals: adminLocals(client)
+		} as never);
+
+		expect(result).toEqual({ success: true });
+		expect(chains.classes.update).toHaveBeenCalledWith(
+			expect.objectContaining({ name: '3e C', join_code: 'ABC123' })
+		);
+	});
+
+	it('update : nouveau code de 8 caractères → accepté', async () => {
+		const { client, chains } = updateClient('ABC123');
+		const { actions } = await import('../+page.server');
+		const result = await actions.update({
+			request: formRequest({ ...UPDATE_FIELDS, join_code: 'XYZ78901' }),
+			locals: adminLocals(client)
+		} as never);
+
+		expect(result).toEqual({ success: true });
+		expect(chains.classes.update).toHaveBeenCalledWith(
+			expect.objectContaining({ join_code: 'XYZ78901' })
+		);
 	});
 });

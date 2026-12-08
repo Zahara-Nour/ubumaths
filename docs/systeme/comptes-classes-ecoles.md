@@ -104,7 +104,10 @@ de 2nde de répondre une fois à la question d'âge.
 
 - Page `src/routes/(protected)/dashboard/admin/classes/+page.server.ts` : actions `create`,
   `update`, `deactivate`, `activate`. Le code d'inscription est saisi ou tiré par la fonction SQL
-  `generate_join_code`. À la création, la classe prend l'**année active de son école**
+  `generate_join_code`. Un code saisi à la main a **8 à 10 caractères** (`JOIN_CODE_MIN_LENGTH`,
+  `src/lib/server/validation/admin.ts`, décision du 2026-12-08) : la page du lien d'inscription
+  montre la classe d'un code ouvert, un code court se devinerait. `update` n'applique la longueur
+  minimale qu'à un code qui change : les codes existants plus courts restent valables. À la création, la classe prend l'**année active de son école**
   (`school_year_id`) ; une école sans année active donne une classe sans année et un avertissement
   à l'admin, une classe sans école reste sans année. `update` ne touche pas à l'année.
 - **Composer une classe** pour une nouvelle année : page
@@ -324,7 +327,10 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élèves (filtrés par le **mode test**), élèves « Non assignés », état du courriel de bienvenue,
   emploi du temps. Actions : `createScheduleEntry`, `updateScheduleEntry`, `deleteScheduleEntry`
   (schémas dans `src/lib/server/validation/classes.ts`), `associateCourse` (Google Classroom),
-  `regenerateJoinCode`, `toggleRegistration` (`classes.registration_open`).
+  `toggleRegistration` (`classes.registration_open`), `newJoinCode`. À côté du code : « Copier »,
+  « Copier le lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`), « QR code »
+  de ce lien et « Nouveau code » (`newJoinCode`, toujours après une fenêtre de confirmation ;
+  [auth.md § Inscription autonome](auth.md#inscription-autonome-authregister)).
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
   `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,
@@ -487,7 +493,8 @@ Unitaires (mocks Supabase) :
   grâce, 409, 403 hors 2nde, écriture par le client service avec `.select()`.
 - `src/routes/(protected)/dashboard/teacher/classes/__tests__/schedule-write-verdict.test.ts` : une
   écriture de créneau qui ne touche aucune ligne n'annonce pas un succès ; même règle pour
-  `regenerateJoinCode` et `toggleRegistration` dans `class-write-verdict.test.ts` (même dossier).
+  `toggleRegistration` et `newJoinCode` dans `class-write-verdict.test.ts` (même dossier), qui
+  vérifie aussi que l'ancien `regenerateJoinCode` à un clic n'existe plus.
 - `src/routes/api/admin/remove-from-class/__tests__/write-verdict.test.ts` (404 sans inscription
   archivée ; la classe quittée sort des classes renvoyées),
   `src/routes/api/admin/add-to-class/__tests__/classes-actives.test.ts`,
