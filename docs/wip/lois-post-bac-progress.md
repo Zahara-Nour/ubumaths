@@ -7,7 +7,7 @@ _Mis à jour le 2026-12-08, après #3780 (L3d mergée)._
 - **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780, boîtes côte à côte sous `.comparer`, de 2 à 5 listes) mergées.
 - **Prochaine action** : L3e — worktree `ubumaths-wt-lois-post-bac-l3e` (branche `feat/lois-post-bac-l3e`), tests d'abord — nuage aux points qu'on déplace sous `.ajustement` (§ 6, sans les carrés des écarts). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme s'arrête à 20 classes, le bloc `boite-a-moustaches à 4 boîtes (`boxPlotSceneOf` passe outre).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre).
 - **Worktree / branche** : aucun (celui de L3d retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
