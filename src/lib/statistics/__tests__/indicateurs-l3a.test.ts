@@ -83,11 +83,15 @@ describe('halvesQuartiles', () => {
 
 describe('variationCoefficient', () => {
 	it('σ / moyenne, en pourcentage', () => {
-		expect(variationCoefficient(2, 8)).toBeCloseTo(25, 12);
+		expect(variationCoefficient(2, 8, 10)).toBeCloseTo(25, 12);
+		// Une série toute petite mais de moyenne vraiment positive
+		expect(variationCoefficient(1e-12, 4e-12, 5e-12)).toBeCloseTo(25, 9);
 	});
 
 	it('moyenne nulle ou négative : pas de coefficient (Q-L3-2)', () => {
-		expect(variationCoefficient(2, 0)).toBeNull();
-		expect(variationCoefficient(2, -3)).toBeNull();
+		expect(variationCoefficient(2, 0, 5)).toBeNull();
+		expect(variationCoefficient(2, -3, 5)).toBeNull();
+		// Moyenne nulle à l'arrondi flottant près (revue de L3a)
+		expect(variationCoefficient(0.2, 1.85e-17, 0.3)).toBeNull();
 	});
 });

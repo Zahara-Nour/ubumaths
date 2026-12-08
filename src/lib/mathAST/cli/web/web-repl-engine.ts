@@ -3046,7 +3046,11 @@ function withMoreIndicators(
 			);
 		}
 	}
-	const coefficient = variationCoefficient(summary.deviation, summary.mean);
+	const coefficient = variationCoefficient(
+		summary.deviation,
+		summary.mean,
+		Math.max(Math.abs(summary.min), Math.abs(summary.max))
+	);
 	if (coefficient !== null) {
 		result.push(
 			// L'espace insécable garde « % » avec son nombre (vu sur la capture du téléphone)

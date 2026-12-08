@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3a codée et commitée, revue à faire._
+_Mis à jour le 2026-12-08, L3a revue, PR ouverte._
 
 - **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
-- **Prochaine action** : L3a codée, vérifiée et commitée sur sa branche (pas de PR). Faire la revue `code-reviewer` (Sonnet) du diff contre `origin/main` (la revue lancée avant le `/clear` est perdue), corriger, puis pousser et ouvrir la PR (`Doc-inchangée:` inutile, `statistiques.md` mis à jour), `pnpm pr:merger`. Ensuite L3b (`.classes` et histogramme réglable). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **Prochaine action** : PR L3a ouverte (`gh pr list --search head:feat/lois-post-bac-l3a`) : CI puis `pnpm pr:merger`, « Reprendre ici » mis à jour sur `main`. Ensuite L3b (`.classes` et histogramme réglable). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
 - **Worktree / branche** : `../ubumaths-wt-lois-post-bac-l3a`, `feat/lois-post-bac-l3a`.
@@ -503,7 +503,8 @@ Worktree `ubumaths-wt-lois-post-bac-l3a`, branche `feat/lois-post-bac-l3a` (phas
 - `statistics/more-indicators.ts` : `modeOf`, `halvesQuartiles` (rangs comptés sur les lignes fusionnées, jamais de série dépliée), `variationCoefficient` (null si moyenne ⩽ 0). `bivariate.ts` : `covariance` (division par n).
 - `.stats` (`withMoreIndicators`, `web-repl-engine.ts`) : mode après la médiane, deux moitiés après Q3 si elles diffèrent, coefficient de variation en dernier ; `.ajustement` : covariance après r (sans changement de variable). Golden de `.stats` / `.linreg` recapturé (changement voulu, seules les lignes neuves diffèrent).
 - Séparateurs « ; » dans les listes du mode et des deux moitiés : la virgule est décimale (« 9, 12 et 15 » se lisait mal). « % » orphelin sur téléphone (vu sur la capture) : ligne réécrite « Coefficient de variation ≈ 26,67 % (σ / moyenne) », espace insécable avant %.
-- Vérifié : 13 tests (`indicateurs-l3a.test.ts`), 12 (`web-repl-engine-indicateurs.test.ts`), suites mathAST/cli, atelier, conduite, math-terminal, statistiques vertes ; `test:verifs` ordi-chrome (« mode, deux moitiés… »), captures regardées : ordinateur, téléphone 390 px, `.ajustement`.
+- Revue (Sonnet) : un finding corrigé — moyenne nulle à l'arrondi flottant près (`.stats 0,1 ; 0,2 ; −0,3` : « Moyenne = 0 » et un coefficient de 10¹⁸ %) : `variationCoefficient` compare la moyenne à la plus grande valeur absolue (10⁻⁹ près). Laissé : « Modes : 1 ; 2 et 3 (effectif 1 chacune) » pour des effectifs tous à 1 (cohérent).
+- Vérifié : 15 tests (`indicateurs-l3a.test.ts`), 12 (`web-repl-engine-indicateurs.test.ts`), suites mathAST/cli, atelier, conduite, math-terminal, statistiques vertes ; `test:verifs` ordi-chrome (« mode, deux moitiés… »), captures regardées : ordinateur, téléphone 390 px, `.ajustement`.
 
 ## Références
 

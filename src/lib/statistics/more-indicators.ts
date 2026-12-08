@@ -74,9 +74,16 @@ export function halvesQuartiles(rows: readonly FrequencyRow[]): HalvesQuartiles 
 
 /**
  * Le coefficient de variation σ / moyenne, en pourcentage ; null quand la moyenne
- * n'est pas strictement positive (Q-L3-2 : il n'a pas de sens).
+ * n'est pas strictement positive (Q-L3-2 : il n'a pas de sens). `magnitude` = la
+ * plus grande valeur absolue de la série : une moyenne négligeable devant elle est
+ * nulle à l'arrondi flottant près (0,1 ; 0,2 ; −0,3 donne 1,85 × 10⁻¹⁷, « Moyenne = 0 »
+ * à l'écran, et un coefficient de 10¹⁸ %, revue de L3a).
  */
-export function variationCoefficient(deviation: number, mean: number): number | null {
-	if (!(mean > 0)) return null;
+export function variationCoefficient(
+	deviation: number,
+	mean: number,
+	magnitude: number
+): number | null {
+	if (!(mean > 1e-9 * magnitude)) return null;
 	return (100 * deviation) / mean;
 }

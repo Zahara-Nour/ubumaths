@@ -79,7 +79,8 @@ describe('.stats : le coefficient de variation, en dernier', () => {
 	});
 
 	it('moyenne nulle ou négative : pas de ligne (Q-L3-2)', () => {
-		for (const command of ['.stats -3 ; 2 ; 1', '.stats -1 ; 1']) {
+		// 0,1 ; 0,2 ; −0,3 : moyenne flottante 1,85 × 10⁻¹⁷, écrite « 0 » (revue de L3a)
+		for (const command of ['.stats -3 ; 2 ; 1', '.stats -1 ; 1', '.stats 0.1 ; 0.2 ; -0.3']) {
 			expect(typedLines(command).some((line) => line.includes('variation'))).toBe(false);
 		}
 	});
