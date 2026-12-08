@@ -7,13 +7,14 @@ couvre:
   - 'src/routes/(public)/atelier/**'
   - 'src/routes/(public)/grapheur/**'
   - src/lib/utils/lazy-loader.svelte.ts
+verifie: 2026-12-08
 ---
 
 # L'atelier (et `/grapheur`)
 
 > Synthèse des journaux archivés `docs/archive/wip/atelier-*`. Syntaxe des commandes de Calcul :
-> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Vérifié contre le code le 2026-10-19 (la grille demande sa valeur au registre, PR C10c, 2026-12-04 ; la figure dans une ligne conduite par `object-memory/figure-line.ts`, une mesure vaut sa valeur dans une commande, PR C7b, 2026-12-03 ; les listes lues par le registre, PR C7a, 2026-12-03 ; la réciproque lue par le registre, PR C6b, 2026-12-03 ; « sur » et morceaux lus par le registre, PR C6a, 2026-12-02 ; « ; » sépare les morceaux, 2026-12-01 ; `.dériver f` garde le nom de la fonction, 2026-11-30 ; `.limite` au registre, calcul commun, 2026-11-30 ; `.factoriser` et `.développer` au registre, calcul commun, 2026-11-29 ; fonctions par morceaux et morceau en un point, 2026-11-28 ; étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3 ; lecture des degrés et de `π` partagée avec le registre, 2026-11-03 ; égalité tapée seule → vrai / faux, `≈` refusé, 2026-11-03 ; `.dériver` affiche la réponse du registre, 2026-11-03 ; valeur exacte à afficher commune, ligne d'un calcul et `S = …` de `.résoudre`, 2026-10-24 ; relecture des virgules rangées, 2026-10-21 ; test d'égalité `a = b`, 2026-10-22 ; cartes de la figure, point de couleur, défilement de la console et noms en couleur du texte, 2026-10-23 ; panneau Propriétés, 2026-10-23 ; π au numérateur d'un périmètre, #1634, 2026-10-24 ; espaces de groupement dès 5 chiffres, 2026-10-23 ; étapes de `.résoudre` écrites comme la réponse, lot 5f-4, 2026-10-25 ; inéquations aussi, Q50, 2026-10-25 ; ouvrir dans l'atelier depuis Python, 2026-10-25 ; ligne réservée sous la barre de la grille et libellé de « Résoudre », 2026-10-26 ; conditions sur la lettre, points irrationnels, `tan`/`arcsin`, `avec x ≥ e`, tidy-conditions § 5 PR A, 2026-10-26 ; Partager et Enregistrer d'une grille seule, confirmation de Charger, `X suit …` tapé, 2026-10-26 ; valeurs remarquables et degrés de `.simplifier`, `.développer`, `.résoudre`, 2026-10-27 ; `.résoudre` répond par l'ensemble des solutions, 2026-11-03 ; degrés et refus V57 lus par le
-> registre, 2026-11-09).
+> [atelier-syntaxe.md](atelier-syntaxe.md) (cité par le code). Revérifiée en entier le 2026-12-08
+> (`verifie:`).
 
 ## À quoi ça sert
 
@@ -3919,14 +3920,15 @@ _Vérifié le 2026-12-08._
 4. **Tout contrôle sur une définition vit dans sa lecture** (`parseDefinition`), jamais dans
    `build()` : `recomputeAll` repart toujours de la lecture et écraserait le reste.
 5. **Une fonction est rangée en x** ; la lettre de l'élève n'est que de l'affichage. Une
-   définition en t qui contient déjà x est refusée (`letterRejection`).
+   définition en t qui contient déjà x est refusée (`internalDefinition`, `letter.ts`).
 6. **Rien ne quitte le navigateur.** Ni requête, ni compte : stockage local et URL seulement.
 7. **Toute entrée venue de dehors passe par Zod** : sauvegarde (`atelierShellSchema`), lien
    (`decodeAtelier`, `curvesFromLink`), historique importé (`readHistory`), lignes de Calcul
    rangées (`loadCalcHistory`, formules par la liste blanche `isSafeLatex`), réglages
    (`curveDisplaySchema`).
 8. **Plafonds D8** : `MAX_LIST_VALUES` (200) par liste, `MAX_LISTS` (8) listes,
-   `MAX_FIGURE_OBJECTS` (50 points et courbes, M2), `MAX_DEFINITION_LENGTH` à la saisie — pour
+   `MAX_FIGURE_OBJECTS` (50 points et courbes, M2), `MAX_DEFINITION_LENGTH` (4 000 caractères
+   par définition rangée, une liste plus longue refusée dès la saisie) — pour
    qu'un atelier tienne dans une URL. La grille :
    26 × 200, 200 caractères par cellule.
 9. **Visible et désactivé avec sa raison**, jamais caché : actions de carte et commandes.
@@ -3949,16 +3951,16 @@ _Vérifié le 2026-12-08._
     `(1 − √5)/2`, `2x = 0,6` → `x = 0,3`) ; les étapes d'une équation suivent la même écriture (`stepsAsShown`, lot 5f-4, voir « `.résoudre` en détail »), unités traduites par `displayUnitsInLatex` ; seule une **commande** peut encore montrer
     son texte s'il ne contient que du LaTeX sûr (lot B des grandeurs, 2026-10-11).
     La constante d'Euler y arrive écrite `e` : `toCustom` l'écrit ainsi et tous les
-    parseurs la relisent comme Euler (depuis le 2026-10-10 ; `withPlainEuler` et le
-    remplacement de `\euler` dans `render.ts` sont retirés). `e` n'est jamais une variable :
-    `.dériver 3e^2 ; e` est refusé (« e est la constante d'Euler, pas une variable »).
+    parseurs la relisent comme Euler. `e` n'est jamais une variable :
+    `.dériver 3e^2 ; e` est refusé (« e est la constante d’Euler, pas une variable. »,
+    `EULER_NOT_A_VARIABLE`).
 11. **Seul l'affichage passe à la virgule décimale** : le moteur, l'arbre gardé et le rejeu
     restent en `0.5` (`decimal-comma.ts`). Dans le titre ou l'explication d'une étape,
     `decimalCommaProse` écrit `0,5` dans la phrase et `0{,}5` dans une formule `$…$` (V25).
     À la **lecture d'une définition** (`parseByProvenance`, `parse.ts`), la virgule décimale et
-    le « ; » qui sépare les arguments de `max`, `min`, `gcd`, `mod` sont traduits comme pour un
-    calcul (`decimalCommaInput` en texte, `argumentSemicolonsLatex` en LaTeX) : `f(x) =
-max(2,5 ; x)` puis `f(1)` répond `5/2` (avant le 2026-10-13 : « Écriture non reconnue »).
+    le « ; » qui sépare les arguments de `max`, `min`, `gcd`, `binom`, `mod` sont traduits comme
+    pour un calcul (`decimalCommaInput` en texte, `argumentSemicolonsLatex` en LaTeX) :
+    `f(x) = max(2,5 ; x)` puis `f(1)` répond `2,5` (`max-min-arguments.test.ts`).
     ⚠️ La saisie de l'élève seulement (`'text'`, `'paste'`, `'command'`) : `'url'` relit aussi le
     texte du moteur (`toCustom` écrit `max(2,3)`), dont la virgule sépare. Comme sur une ligne de
     calcul, `f(x) = max(1,2)+x` est refusée (« Sépare les valeurs avec « ; » »). Le
@@ -3973,6 +3975,8 @@ max(2,5 ; x)` puis `f(1)` répond `5/2` (avant le 2026-10-13 : « Écriture non 
 12. **On ne valide pas** les réponses de l'élève (décision figée n° 2).
 13. **Une cellule de la grille a un seul propriétaire** : la liste de sa colonne (dans sa
     définition) ou la grille (`cells`), jamais les deux.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -4111,30 +4115,29 @@ _Vérifié le 2026-12-08._
 partage par URL et mode éphémère, persistance locale, suppression en cascade, export et rejeu,
 résolution / dérivation / simplification / factorisation / variations par étapes, statistiques
 (`.stats`, `.ajustement`, listes qualitatives, `.croiser`, `.filtrer`, `.comparer`, `.simuler`),
-lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi` ; `.poisson`,
-`.student`, `.khideux` depuis lois-post-bac L1b, pas encore en production le 2026-12-06 — non vérifié le 2026-12-08).
+lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi`, et
+`.poisson`, `.student`, `.khideux` depuis lois-post-bac L1b).
 
-**Livré aussi, en production** (vérifié le 2026-10-24 sur la branche `production`) :
+**Livré aussi, en production** (versions lues dans les tags et la branche `production`) :
 
 - **v2 géométrie** (v0.41.0) : lot 1 (modèle, vue Géométrie, 𝒞f), lot 2 (constructions au
   clavier, mesures, `point_sur`, intersections, `.relever`), lot 3 (barre d'outils, glisser,
   outils de construction, téléphone et tablette) ; chantier clos le 2026-10-19, journal :
   [atelier-geometrie-progress.md](../archive/wip/atelier-geometrie-progress.md) ;
 - **tableur intégré** (option C) : lots 1 à 5 (#1410 → #1439 : grille, formules, `.tabuler`,
-  fonctions, hasard à graine) en v0.36.0, mise en forme, RESTE / ET / OU, ouvrir un CSV (v0.37.0),
-  NBVAL et NB.VIDE (v0.39.0). Journal : [atelier-tableur-progress.md](../archive/wip/atelier-tableur-progress.md).
+  fonctions, hasard à graine) en v0.36.0 ; mise en forme, RESTE / ET / OU, ouvrir un CSV,
+  NBVAL et NB.VIDE en v0.39.0. Journal : [atelier-tableur-progress.md](../archive/wip/atelier-tableur-progress.md).
 
 **À venir** (suivi : [docs/wip/atelier-progress.md](../wip/atelier-progress.md)) :
 
 - anciennes dettes, closes : « Renommer » est actif (`actions.ts`) ; pas de palette d'unités, les
   unités se tapent à la main (décision du 2026-10-11, [grandeurs.md](grandeurs.md)).
   `recomputeAll` réassigne tout le tableau : mesuré le 2026-10-19, ce n'est pas un
-  poste (< 0,1 ms ; voir « Ce qui se recalcule, et ce qui est gardé »).
+  poste (< 0,1 ms, non vérifié le 2026-12-08 ; voir « Ce qui se recalcule, et ce qui est gardé »).
   `.relever` sur une figure chargée (intersections, perpendiculaire, périmètre, angle, deux
   mesures composées) : 19 à 23 s pour le balayage, ~8 ms puis ~95 ms de recalcul par pas — le
   même coût que chaque cran du curseur, ou chaque mouvement d'un point glissé, sur cette figure
-  (mesuré le 2026-10-19). Pas d'optimisation sûre et évidente côté `.relever` ;
+  (mesuré le 2026-10-19 ; non vérifié le 2026-12-08). Pas d'optimisation sûre et évidente côté
+  `.relever`.
 
----
-
-Vérifié contre le code le 2026-10-19 (étapes chargées au premier dépliage, 2026-11-11 ; outils de construction de la géométrie, lot 3, PR 3).
+_Vérifié le 2026-12-08._
