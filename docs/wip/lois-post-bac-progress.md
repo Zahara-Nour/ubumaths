@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L2e en PR._
+_Mis à jour le 2026-12-08, après #3769 (L2e mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), L2d-bis (#3767) mergées ; **L2e (khi-deux) : PR ouverte, revue faite**.
-- **Prochaine action** : merge de L2e (CI) ; puis **L2f — mosaïque** (phase 0 § 5, Q-L2-7 (a) : bouton « Mosaïque » sous chaque tableau croisé, dessin d'office sous un test d'indépendance).
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), L2d-bis (#3767) mergées ; **L2e (#3769 : khi-deux d'adéquation et d'indépendance)** mergées.
+- **Prochaine action** : **L2f — mosaïque** (phase 0 § 5, Q-L2-7 (a) : bouton « Mosaïque » sous chaque tableau croisé, dessin d'office sous un test d'indépendance). Worktree `ubumaths-wt-lois-post-bac-l2f`.
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; la loi ouverte par « Ouvrir la loi » ne colorie que le premier événement (limite du lot 1).
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2e`, `feat/lois-post-bac-l2e`.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -493,4 +493,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2d mergée (#3762) : dessin d'un test sous `.test`, « Ouvrir la loi ».
 - 2026-12-08 : Q-L2d-1 tranchée (David, « je valide ») : bâtons de B(n ; p₀) pour une proportion aux conditions non remplies (L2d-bis, avant L2e).
 - 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
-- 2026-12-08 : L2e écrite (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).
+- 2026-12-08 : L2e mergée (#3769) (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).
