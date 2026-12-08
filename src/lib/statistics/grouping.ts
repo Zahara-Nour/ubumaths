@@ -201,7 +201,8 @@ export function defaultClassWidth(values: readonly number[]): number {
 	const min = Math.min(...values);
 	const max = Math.max(...values);
 	const range = max - min;
-	if (!(range > 0)) return 1;
+	// Étendue nulle, ou infinie (−1e308 et 1e308) : la boucle ne finirait pas (revue)
+	if (!(range > 0) || !Number.isFinite(range)) return 1;
 	const power = Math.floor(Math.log10(range / DEFAULT_MAX_CLASSES));
 	for (let k = power - 1; ; k++) {
 		for (const multiplier of ROUND_MULTIPLIERS) {

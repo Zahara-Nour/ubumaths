@@ -110,6 +110,12 @@ export function groupableValues(
 	// Une liste en erreur garde des valeurs, ou n'en a aucune : son message dit pourquoi
 	if (list.status !== 'ok' && list.message !== undefined) return { problem: list.message };
 	if (list.values.length === 0) return { problem: `« ${list.name} » n’a pas encore de valeurs.` };
+	// −1e308 et 1e308 : une étendue infinie ne se découpe pas (revue)
+	if (!Number.isFinite(Math.max(...list.values) - Math.min(...list.values))) {
+		return {
+			problem: `Les valeurs de ${list.name} sont trop écartées pour être regroupées en classes.`
+		};
+	}
 	return { values: list.values };
 }
 

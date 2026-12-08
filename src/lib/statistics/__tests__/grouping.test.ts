@@ -172,4 +172,8 @@ describe('la largeur de départ : ronde, au plus 12 classes', () => {
 	it('des valeurs toutes égales : 1', () => {
 		expect(defaultClassWidth([7, 7, 7])).toBe(1);
 	});
+
+	it('une étendue infinie (−1e308 et 1e308) : 1, sans boucle sans fin (revue)', () => {
+		expect(defaultClassWidth([0, 1e308, -1e308])).toBe(1);
+	});
 });

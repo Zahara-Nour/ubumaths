@@ -160,6 +160,13 @@ describe('les refus', () => {
 		);
 	});
 
+	it('une étendue infinie : refus, sans boucle sans fin (revue)', () => {
+		const huge = session();
+		huge.atelier.create({ kind: 'list', name: 'H', definition: '-1e308 ; 1e308' });
+		const result = runInput(huge, '.classes H');
+		expect(result.kind).toBe('refus');
+	});
+
 	it('pas nul ou négatif', () => {
 		expect(refusal('.classes L pas 0')).toBe(
 			'Le pas doit être un nombre strictement positif (reçu : 0).'
