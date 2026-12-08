@@ -696,3 +696,34 @@ test('la mosaïque : le bouton sous .croiser, d’office sous l’indépendance'
 	await test.line.scrollIntoViewIfNeeded();
 	await test.line.screenshot({ path: info.outputPath('mosaique-telephone.png') });
 });
+
+/**
+ * `.confiance` (PR L2g, phase 0 du lot 2 § 2) : l'intervalle en texte seul, sans
+ * dessin (les cent intervalles viennent en L2h) ; la borne ramenée dans [0 ; 1]
+ * et l'avertissement en tête se lisent sur téléphone.
+ */
+test('.confiance : l’intervalle d’une proportion et d’une moyenne, en texte', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+
+	const proportion = await calc(page, '.confiance p ; 58 sur 100 ; 95 %');
+	expect(proportion.refused).toBe(false);
+	expect(proportion.text).toContain('[0,483 ; 0,677]');
+	expect(proportion.text).toContain(
+		'Lecture : 95 % des intervalles construits ainsi contiennent p.'
+	);
+	await expect(proportion.line.locator('figure.stat-figure')).toHaveCount(0);
+	await proportion.line.screenshot({ path: info.outputPath('confiance-proportion.png') });
+
+	const mean = await calc(page, '.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30');
+	expect(mean.text).toContain('t ≈ 2,045, quantile de T(29)');
+	expect(mean.text).toContain('[11,18 ; 12,02]');
+
+	const clamped = await calc(page, '.confiance p ; 3 sur 20 ; 99 %');
+	expect(clamped.text).toContain('[0 ; 0,36] (borne ramenée dans [0 ; 1])');
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await clamped.line.scrollIntoViewIfNeeded();
+	await clamped.line.screenshot({ path: info.outputPath('confiance-telephone.png') });
+});

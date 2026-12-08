@@ -308,6 +308,17 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Servie par l'atelier (`confidence-command.ts`, chantier lois-post-bac, L2g)
+		'confidence',
+		{
+			french: 'confiance',
+			section: 'statistiques',
+			description:
+				'Intervalle de confiance d’une proportion ou d’une moyenne (Student, ou σ connu) ; niveau 95 % par défaut',
+			example: '.confiance p ; 58 sur 100'
+		}
+	],
+	[
 		'filter',
 		{
 			french: 'filtrer',
@@ -590,6 +601,8 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'compare',
 	// `.test` (lois-post-bac, L2b) : lit H₁, des noms de listes et des données
 	'test',
+	// `.confiance` (lois-post-bac, L2g) : lit des noms de listes et des données
+	'confidence',
 	'binomial',
 	'geometric',
 	'uniform',

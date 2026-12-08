@@ -99,6 +99,7 @@ import {
 import { crossCommand } from '#lib/atelier/cross.ts';
 import { compareCommand } from '#lib/atelier/compare.ts';
 import { testCommand } from '#lib/atelier/test-command.ts';
+import { confidenceCommand } from '#lib/atelier/confidence-command.ts';
 import {
 	LAW_COMMAND_NAMES,
 	lawHeadSentence,
@@ -1291,6 +1292,8 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	// Test d'hypothèse (lois-post-bac, L2b) : lit H₁ et des NOMS de listes ; du texte
 	// seul, servi aussi sans écran (`pnpm math`)
 	test: (atelier, argument) => testCommand(atelier, argument),
+	// Intervalle de confiance (lois-post-bac, L2g) : du texte seul, comme `.test`
+	confidence: (atelier, argument) => confidenceCommand(atelier, argument),
 	// Loi binomiale (Q142) : la scène du bloc ```loi, sans liste créée
 	binomial: lawLine('binomial'),
 	// Lois de maths complémentaires (manche 13, PR c) : même chemin que `.binomiale`
