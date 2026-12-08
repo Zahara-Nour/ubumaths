@@ -132,14 +132,19 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 - **L65** — de « **Repère du solide et points par coordonnées** » jusqu'avant « **Patron d'un solide** »
 - **L66** — de « **Patron d'un solide** » jusqu'à « ### Cases à compléter » (exclu) ; puis `verifie:` si tout est signé
 
-### Vague 3 (grosses docs, une par lot)
+### Vague 3 (dossiers, découpés par fichier le 2026-12-08)
 
-- **L12** (sonnet) — `systeme/atelier.md`
-- **L13** (opus) — `systeme/ubumark.md`
-- **L14** (opus) — `systeme/mathast/*`
-- **L15** (opus) — `systeme/geometrie/*`
-- **L16** (sonnet) — `systeme/python/*`
-- **L17** (opus) — `systeme/conformite/*` (RGPD : contre le code ET les pratiques réelles)
+- **L12** (sonnet) — `systeme/atelier.md` (suite : L46–L56) · **L13** (opus) — `systeme/ubumark.md` (suite : L57–L66)
+- **L14** (opus) — `mathast/reciproque.md`, `structure-expression.md`, `panel-simplifications.md`, `pattern-matching.md`
+- **L69** (opus) — `mathast/tidy-spec.md` · **L70** (opus) — `mathast/convention-equivalence.md`
+- **L71** (opus) — `mathast/README.md` (à découper par sections à l'ouverture si trop gros)
+- **L15** (opus) — `geometrie/README.md` · **L67** (opus) — `geometrie/dsl-builtins.md` · **L68** (opus) — `geometrie/constructions.md`
+- **L16** (sonnet) — `python/store.md`, `worker.md` · **L74** (sonnet) — `python/executor-pattern.md`, `components.md`
+- **L75** (sonnet) — `python/architecture.md` · **L76** (sonnet) — `python/README.md`
+- **L17** (opus) — `conformite/violation-de-donnees.md`, `aipd-dpia.md`, `README.md`, `registre-traitements.md`
+- **L77** (opus) — `conformite/registre-sous-traitants.md`, `consentement-parental.md`
+- **L78** (opus) — `conformite/audit-trail.md` · **L79** (opus) — `conformite/rgpd.md`
+  (conformité : contre le code ET les pratiques réelles)
 
 ### Vague 4
 
@@ -180,3 +185,6 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 | L25 | `questions` § 5 début (figures) signé ; C49                                                                                                                                                                                                                                | 150f2f71d7 |
 | L36 | `fiches-et-pdf` : production PDF, début signé ; C48                                                                                                                                                                                                                        | 23734d8e4f |
 | L40 | `base-de-donnees` : Fiches signée ; V256, M68                                                                                                                                                                                                                              | c3cfc6e742 |
+| L26 | `questions` § 5 : arcs → cercle de centre donné signés (6 corrections)                                                                                                                                                                                                     | 9d654f7989 |
+| L37 | `fiches-et-pdf` fin signée → doc avec `verifie:`                                                                                                                                                                                                                           | fbb5ff4345 |
+| L46 | `atelier` : Carte du code signée ; C50                                                                                                                                                                                                                                     | 0d3def4185 |
