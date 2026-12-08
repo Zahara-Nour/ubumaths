@@ -15,16 +15,17 @@ import { tipTapToMarkdown } from '#lib/components/rich-text/markdown-export.ts';
 import { markdownToTipTap } from '#lib/components/rich-text/markdown-import.ts';
 
 let editors: Editor[] = [];
+let elements: HTMLElement[] = [];
 afterEach(() => {
-	for (const e of editors) {
-		e.options.element?.remove?.();
-		e.destroy();
-	}
+	for (const e of editors) e.destroy();
+	for (const el of elements) el.remove();
 	editors = [];
+	elements = [];
 });
 
 function createEditor(markdown: string, enabled = true): Editor {
 	const element = document.body.appendChild(document.createElement('div'));
+	elements.push(element);
 	const editor = new Editor({
 		element,
 		extensions: [StarterKit, ActivityCallout],
