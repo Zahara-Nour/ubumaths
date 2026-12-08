@@ -116,6 +116,7 @@
 	} from './types';
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
+	import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
 
 	// Component Props
 	interface Props {
@@ -169,6 +170,11 @@
 		 * ligne et bouton « Activité ▾ ». Texte de la séance seulement.
 		 */
 		activityCallouts?: boolean;
+		/**
+		 * Points du programme de la séance : `[[point:` propose des pastilles, et
+		 * chaque pastille affiche l'intitulé actuel de son point. `null` ailleurs.
+		 */
+		pointCatalog?: PointCatalog | null;
 	}
 
 	let {
@@ -192,7 +198,8 @@
 		resourceGrades = null,
 		resourceSuggestions = null,
 		resourceContext = null,
-		activityCallouts = false
+		activityCallouts = false,
+		pointCatalog = null
 	}: Props = $props();
 
 	// Resolve configuration: explicit props override preset values
@@ -234,6 +241,14 @@
 			storage.grades = resourceGrades;
 			storage.suggestions = resourceSuggestions;
 			storage.context = resourceContext;
+			storage.points = pointCatalog;
+		}
+		// Pastilles déjà affichées : redessinées avec le catalogue (intitulé actuel,
+		// archivé, introuvable).
+		const pointStorage = editor?.storage.curriculumPoint;
+		if (pointStorage) {
+			pointStorage.catalog = pointCatalog;
+			pointStorage.refresh();
 		}
 		// Même raison : extensions partagées, réglage par éditeur dans le stockage
 		const activityStorage = editor?.storage.activityCallout;

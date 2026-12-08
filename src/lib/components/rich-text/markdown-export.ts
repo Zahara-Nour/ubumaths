@@ -757,6 +757,15 @@ function convertInlineNodeToMarkdown(node: JSONContent): string {
 		case 'hashtag':
 			return `#${node.attrs?.tag || ''}`;
 
+		case 'curriculumPoint': {
+			// `]` et `|` couperaient la référence : retirés du repère (l'id fait foi).
+			const label =
+				String(node.attrs?.label || 'Point')
+					.replace(/[\]|]/g, ' ')
+					.trim() || 'Point';
+			return `[[point:${node.attrs?.id || ''}|${label}]]`;
+		}
+
 		case 'mention':
 			return `@${node.attrs?.username || ''}`;
 

@@ -37,6 +37,7 @@ import type {
 	HintReferenceNode,
 	LineBreakNode,
 	InternalLinkNode,
+	CurriculumPointNode,
 	InternalLinkReferenceType
 } from '../types';
 import {
@@ -1446,10 +1447,12 @@ function parseTextForHints(text: string): (string | HintReferenceNode)[] {
  * @param text - Text possibly containing [[type:uuid|label]] syntax
  * @returns Array of strings (text segments) and InternalLinkNodes
  */
-function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] {
+function parseTextForInternalLinks(
+	text: string
+): (string | InternalLinkNode | CurriculumPointNode)[] {
 	if (!text) return [];
 
-	const results: (string | InternalLinkNode)[] = [];
+	const results: (string | InternalLinkNode | CurriculumPointNode)[] = [];
 	let position = 0;
 
 	// Reset regex state for global matching
@@ -1462,6 +1465,17 @@ function parseTextForInternalLinks(text: string): (string | InternalLinkNode)[] 
 		// Sélection d'exercices d'une fiche (`#3,5-7`), sans son `#`.
 		const selection = match[3] ? match[3].slice(1) : undefined;
 		const label = match[4];
+
+		// Pastille de point du programme (cahier de texte) : même grammaire, autre nœud.
+		if (referenceType === 'point' && !selection && label.trim().length > 0) {
+			if (match.index > position) {
+				results.push(text.substring(position, match.index));
+			}
+			const pointNode: CurriculumPointNode = { type: 'curriculum-point', uuid, label };
+			results.push(pointNode);
+			position = match.index + match[0].length;
+			continue;
+		}
 
 		// Only parse if type is valid and label is not empty
 		if (

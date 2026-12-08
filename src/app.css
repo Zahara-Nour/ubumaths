@@ -1115,6 +1115,39 @@ li .code-block-wrapper {
 	outline-offset: 1px;
 }
 
+/* Pastille de point du programme (cahier de texte) : visible du prof seul */
+.curriculum-point {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 0.375rem;
+	border-radius: 9999px;
+	font-size: 0.85em;
+	font-family: ui-sans-serif, system-ui, sans-serif;
+	background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+	color: var(--color-primary);
+	border: 1px solid color-mix(in oklab, var(--color-primary) 40%, transparent);
+	cursor: default;
+	white-space: nowrap;
+}
+
+.curriculum-point--archive {
+	background-color: var(--color-muted);
+	color: var(--color-muted-foreground);
+	border-color: var(--color-border);
+}
+
+.curriculum-point--introuvable {
+	background-color: transparent;
+	color: var(--color-muted-foreground);
+	border-color: var(--color-border);
+	text-decoration: line-through;
+}
+
+.ProseMirror .curriculum-point.ProseMirror-selectednode {
+	outline: 2px solid var(--color-ring);
+	outline-offset: 1px;
+}
+
 /* Template edit popover */
 .template-edit-popover {
 	position: absolute;

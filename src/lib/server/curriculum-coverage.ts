@@ -525,3 +525,85 @@ export async function reconcileCoverage(supabase: Sb, entryId: string): Promise<
 
 	return { numerosIntrouvables };
 }
+
+/** Contenu d'un chapitre de la classe, tel que le lit le sélecteur `[[`. */
+export interface ChapterContent {
+	chapterId: string;
+	items: { kind: string; id: string }[];
+}
+
+/**
+ * Points du programme de chaque chapitre, déduits de son contenu : exercices,
+ * exercices des fiches, modèles publiés des séries (rien n'est stocké dans le
+ * chapitre : recalculé à l'ouverture de la séance, David 2026-12-08).
+ *
+ * Ne sert qu'à RANGER les propositions de `[[point:` (points des chapitres cités
+ * d'abord). Un confort : une lecture en échec rend une liste vide, pas une erreur.
+ */
+export async function chapterCurriculumPoints(
+	supabase: Sb,
+	grade: string | null,
+	chapters: ChapterContent[]
+): Promise<Record<string, string[]>> {
+	const out: Record<string, string[]> = {};
+	const ofKind = (c: ChapterContent, kind: string) =>
+		c.items.filter((i) => i.kind === kind).map((i) => i.id);
+
+	// Exercices des fiches, par fiche
+	const worksheetIds = [...new Set(chapters.flatMap((c) => ofKind(c, 'worksheet')))];
+	const exercisesOfWorksheet = new Map<string, string[]>();
+	for (const lot of batches(worksheetIds)) {
+		const { data, error } = await supabase
+			.from('worksheet_exercises')
+			.select('worksheet_id, exercise_id')
+			.in('worksheet_id', lot);
+		if (error) throw new Error(`chapterCurriculumPoints fiches : ${error.message}`);
+		for (const row of data ?? []) {
+			exercisesOfWorksheet.set(row.worksheet_id, [
+				...(exercisesOfWorksheet.get(row.worksheet_id) ?? []),
+				row.exercise_id
+			]);
+		}
+	}
+
+	const exercisesOf = (c: ChapterContent) => [
+		...ofKind(c, 'exercise'),
+		...ofKind(c, 'worksheet').flatMap((w) => exercisesOfWorksheet.get(w) ?? [])
+	];
+
+	// Points des exercices
+	const exerciseIds = [...new Set(chapters.flatMap(exercisesOf))];
+	const pointsOfExercise = new Map<string, string[]>();
+	for (const lot of batches(exerciseIds)) {
+		const { data, error } = await supabase
+			.from('exercise_curriculum_points')
+			.select('exercise_id, point_id')
+			.in('exercise_id', lot);
+		if (error) throw new Error(`chapterCurriculumPoints exercices : ${error.message}`);
+		for (const t of data ?? []) {
+			pointsOfExercise.set(t.exercise_id, [
+				...(pointsOfExercise.get(t.exercise_id) ?? []),
+				t.point_id
+			]);
+		}
+	}
+
+	const automatismes = chapters.some((c) => ofKind(c, 'series').length > 0)
+		? await automatismePointIds(supabase, grade)
+		: new Set<string>();
+
+	for (const chapter of chapters) {
+		const points = new Set<string>();
+		for (const id of exercisesOf(chapter)) {
+			for (const p of pointsOfExercise.get(id) ?? []) points.add(p);
+		}
+		const seriesIds = ofKind(chapter, 'series');
+		if (seriesIds.length > 0) {
+			for (const p of await seriesCurriculumPoints(supabase, seriesIds, grade, automatismes)) {
+				points.add(p);
+			}
+		}
+		out[chapter.chapterId] = [...points];
+	}
+	return out;
+}

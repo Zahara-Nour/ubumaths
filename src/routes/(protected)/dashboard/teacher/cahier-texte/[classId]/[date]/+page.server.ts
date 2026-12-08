@@ -19,8 +19,14 @@ import {
 } from '#lib/server/validation/journal.ts';
 import { getAutomatismesTreeKeeping, getProgrammeTreeKeeping } from '#lib/server/programme-tree.ts';
 import type { ProgrammeBranch } from '#lib/utils/programme-tree.ts';
-import { keepCheckablePointIds } from '#lib/server/curriculum-point-status.ts';
-import { reconcileCoverage, type ReconcileReport } from '#lib/server/curriculum-coverage.ts';
+import {
+	chapterCurriculumPoints,
+	computeEntryCoverage,
+	reconcileCoverage,
+	type CoverageOrigin,
+	type ReconcileReport
+} from '#lib/server/curriculum-coverage.ts';
+import { extractPointIds } from '#lib/resources/references.ts';
 import { parsePendingActivities } from '#lib/server/journal-activities.ts';
 import {
 	getHomeworkForEntry,
@@ -106,7 +112,11 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			}
 		: null;
 
-	let coveredPoints: { point_id: string; source: string }[] = [];
+	// Bilan « Programme travaillé » : chaque point avec son origine, recalculé
+	// depuis le texte (décision 3). Illisible → la page s'ouvre quand même, le
+	// bilan le dit : le prof doit pouvoir écrire sa séance.
+	let coverage: { pointId: string; origins: CoverageOrigin[] }[] = [];
+	let coverageFailed = false;
 	let activities: {
 		id: string;
 		kind: string;
@@ -120,16 +130,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		display_order: number;
 	}[] = [];
 	if (entry) {
-		const { data: cov, error: covError } = await locals.supabase
-			.from('journal_entry_points')
-			.select('point_id, source')
-			.eq('entry_id', entry.id);
-
-		if (covError) {
-			logger.error('Lecture impossible :', covError);
-			throw error(500, 'Impossible de charger les données');
+		try {
+			const { origins } = await computeEntryCoverage(locals.supabase, entry.id);
+			coverage = [...origins.entries()].map(([pointId, list]) => ({ pointId, origins: list }));
+		} catch (e) {
+			logger.error('Couverture illisible :', e);
+			coverageFailed = true;
 		}
-		coveredPoints = (cov ?? []) as { point_id: string; source: string }[];
 
 		const { data: acts, error: actsError } = await locals.supabase
 			.from('journal_entry_activities')
@@ -147,14 +154,16 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		activities = (acts ?? []) as typeof activities;
 	}
 
-	// Programme travaillé — arbre du niveau de la classe ; un archivé déjà coché
-	// reste visible pour pouvoir le décocher.
+	const homework = entry ? await getHomeworkForEntry(locals.supabase, entry.id) : [];
+
+	// Programme travaillé — arbre du niveau de la classe. Un point archivé cité
+	// en pastille y reste : l'éditeur doit pouvoir nommer sa pastille (L2).
+	const keptPointIds = [
+		...coverage.map((c) => c.pointId),
+		...extractPointIds(entry?.lessonContent, ...homework.map((h) => h.content))
+	];
 	const curriculumTree = classData.grade
-		? await getProgrammeTreeKeeping(
-				locals.supabase,
-				classData.grade,
-				coveredPoints.map((c) => c.point_id)
-			)
+		? await getProgrammeTreeKeeping(locals.supabase, classData.grade, keptPointIds)
 		: [];
 
 	// Automatismes du niveau (outil 108) : la liste du programme de la classe,
@@ -166,7 +175,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			automatismesTree = await getAutomatismesTreeKeeping(
 				locals.supabase,
 				classData.grade,
-				coveredPoints.map((c) => c.point_id)
+				keptPointIds
 			);
 		} catch (e) {
 			logger.error('Automatismes illisibles :', e);
@@ -272,7 +281,6 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// de « emploi du temps jamais renseigné » (rien pour en construire une). Le
 	// second cas concerne trois des quatre classes actives : la page y bascule
 	// sur un champ date libre au lieu d'un menu vide qui bloquerait la saisie.
-	const homework = entry ? await getHomeworkForEntry(locals.supabase, entry.id) : [];
 	const { dates: sessionDates, hasSchedule } = await getUpcomingSessionDates(
 		locals.supabase,
 		classId,
@@ -283,6 +291,19 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// lecture en échec laisse une liste vide, jamais une page fermée.
 	const resourceSuggestions = await loadJournalResourceSuggestions(locals.supabase, classId, date);
 
+	// Points de chaque chapitre de la classe : `[[point:` propose d'abord ceux des
+	// chapitres cités. Un confort, comme les suggestions.
+	let chapterPoints: Record<string, string[]> = {};
+	try {
+		chapterPoints = await chapterCurriculumPoints(
+			locals.supabase,
+			classData.grade ?? null,
+			resourceSuggestions.chapters
+		);
+	} catch (e) {
+		logger.error('Points des chapitres illisibles :', e);
+	}
+
 	return {
 		classData,
 		entry,
@@ -292,7 +313,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		hasSchedule,
 		curriculumTree,
 		automatismesTree,
-		coveredPoints,
+		coverage,
+		coverageFailed,
+		chapterPoints,
 		activities,
 		exerciseOptions,
 		seriesOptions,
@@ -423,48 +446,8 @@ export const actions: Actions = {
 			return fail(500, { error: 'Impossible d’enregistrer la séance', action: 'create' });
 		}
 
-		// Couverture cochée AVANT enregistrement : sur une séance neuve, il n'y
-		// avait pas encore d'entrée à référencer. La page a gardé la sélection et
-		// l'envoie ici, pour l'écrire dans la foulée de la création.
-		const rawPoints = (formData.get('coveredPointIds') as string) || '';
-		const pointIds = [
-			...new Set(
-				rawPoints
-					.split(',')
-					.map((s) => s.trim())
-					.filter(Boolean)
-			)
-		];
-
-		if (entry?.id && pointIds.length > 0) {
-			const uuids = pointIds.filter((id) => uuidSchema.safeParse(id).success).slice(0, 500);
-			// B3 : un point archivé ne se coche pas, même envoyé à la main.
-			let valid: string[] = [];
-			let covError: unknown = null;
-			try {
-				valid = await keepCheckablePointIds(locals.supabase, uuids);
-			} catch (e) {
-				covError = e;
-			}
-			if (!covError && valid.length > 0) {
-				({ error: covError } = await locals.supabase
-					.from('journal_entry_points')
-					.insert(valid.map((point_id) => ({ entry_id: entry.id, point_id, source: 'manual' }))));
-			}
-			// La séance, elle, est créée : un échec de couverture ne doit pas la
-			// perdre. On le signale sans annuler.
-			if (covError) {
-				logger.error('[Create Journal Entry] coverage failed:', covError);
-				return {
-					success: true,
-					action: 'create',
-					entryId: entry.id,
-					warning: 'Séance créée, mais les points du programme n’ont pas pu être enregistrés.'
-				};
-			}
-		}
-
-		// Activités choisies avant enregistrement, même raison que la couverture.
+		// Activités choisies avant enregistrement : sur une séance neuve, il n'y
+		// avait pas encore d'entrée à référencer.
 		// Elles arrivent en JSON parce qu'un type accompagne chaque référence.
 		if (entry?.id) {
 			const rows = parsePendingActivities(formData.get('pendingActivities'));

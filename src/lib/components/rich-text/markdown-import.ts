@@ -1099,6 +1099,10 @@ function convertInlineNode(node: InlineNode): JSONContent[] {
 		case 'hint-reference':
 			return [{ type: 'text', text: `{{hint:${node.hintId}}}` }];
 
+		// Pastille de point du programme : un nœud atomique (on l'efface d'un bloc).
+		case 'curriculum-point':
+			return [{ type: 'curriculumPoint', attrs: { id: node.uuid, label: node.label } }];
+
 		default:
 			return [];
 	}

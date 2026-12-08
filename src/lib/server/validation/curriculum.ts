@@ -151,21 +151,10 @@ export const activityListQuerySchema = z.object({
 	entry_id: uuidSchema
 });
 
-/** Manually add / remove a curriculum point on an entry (coverage). */
-export const coveragePointSchema = z.object({
-	entry_id: uuidSchema,
-	point_id: uuidSchema
-});
-
+/** Bilan « Programme travaillé » d'une séance (lecture seule). */
 export const coverageListQuerySchema = z.object({
 	entry_id: uuidSchema
 });
 
-export const coveragePointQuerySchema = z.object({
-	entry_id: uuidSchema,
-	point_id: uuidSchema
-});
-
 export type ExerciseTagInput = z.infer<typeof exerciseTagSchema>;
 export type CreateActivityInput = z.infer<typeof createActivitySchema>;
-export type CoveragePointInput = z.infer<typeof coveragePointSchema>;

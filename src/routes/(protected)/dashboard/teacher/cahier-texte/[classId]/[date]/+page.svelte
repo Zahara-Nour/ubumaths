@@ -42,6 +42,8 @@
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
+	import { extractPointIds } from '#lib/resources/references.ts';
+	import type { CatalogPoint, PointCatalog } from '#lib/curriculum/point-catalog.ts';
 	import { formatGradeShort, isValidGradeCode } from '#lib/utils/grades.ts';
 
 	interface Props {
@@ -208,6 +210,8 @@
 
 	function removeHomework(key: string) {
 		homeworkItems = homeworkItems.filter((t) => t.key !== key);
+		// Ses pastilles quittent le bilan avec lui.
+		readEditorsText();
 	}
 
 	/**
@@ -243,68 +247,121 @@
 		}));
 	}
 
-	// --- Programme travaillé (coverage) --------------------------------------
-	const initialCovered: Record<string, string> = {};
-	for (const c of initialData.coveredPoints) initialCovered[c.point_id] = c.source;
-	let coveredSource = $state<Record<string, string>>(initialCovered);
-	let openProgBranches = $state<Record<string, boolean>>({});
-	let openProgNotions = $state<Record<string, boolean>>({});
-	// Liste d'automatismes (outil 108) : fermée au départ, pour ne pas cacher
-	// les points du niveau sous une liste de cent cinquante points.
-	let automatismesOpen = $state(false);
-	let openAutoBranches = $state<Record<string, boolean>>({});
-	let openAutoNotions = $state<Record<string, boolean>>({});
-	// Seuls les points de l'arbre comptent : un ancien point coché (thème →
-	// objectif) n'est plus affiché, il ne doit pas gonfler le total.
-	// Un point de la liste d'automatismes compte aussi, une seule fois s'il est
-	// aux deux endroits.
-	let treePointIds = $derived(
-		new Set(
-			[...data.curriculumTree, ...data.automatismesTree].flatMap((b) =>
-				b.notions.flatMap((n) => n.points.map((p) => p.id))
-			)
-		)
-	);
-	let automatismesCount = $derived(
-		new Set(
-			data.automatismesTree.flatMap((b) => b.notions.flatMap((n) => n.points.map((p) => p.id)))
-		).size
-	);
-	// Points cochés de la liste : le compte reste visible liste fermée.
-	let automatismesCovered = $derived(
-		data.automatismesTree.reduce((n, b) => n + coveredInBranch(b), 0)
-	);
-	let classGradeLabel = $derived(
-		data.classData.grade && isValidGradeCode(data.classData.grade)
-			? formatGradeShort(data.classData.grade)
-			: (data.classData.grade ?? '')
-	);
-
-	/** Niveau d'origine d'un point de la liste d'automatismes (« 2de », « 3e »…). */
-	function pointGradeLabel(grade: string | null): string {
-		if (!grade) return '';
-		return isValidGradeCode(grade) ? formatGradeShort(grade) : grade;
-	}
-	let coveredCount = $derived(
-		Object.keys(coveredSource).filter((id) => treePointIds.has(id)).length
-	);
-
-	function isCovered(pointId: string): boolean {
-		return coveredSource[pointId] !== undefined;
-	}
-
+	// --- Programme travaillé : bilan en lecture seule --------------------------
 	/**
-	 * Nombre de points cochés dans une branche.
+	 * Le TEXTE fait foi (décision 3) : un point est travaillé quand une pastille
+	 * `[[point:…]]` le cite, ou qu'une ressource citée l'apporte. Plus de case.
 	 *
-	 * L'arbre est replié par défaut : sans ce compte sur l'en-tête, une séance
-	 * dont la couverture est enregistrée paraît vide, et il faut ouvrir les
-	 * branches une par une pour retrouver ce qu'on a coché.
+	 * Les pastilles entrent dans le bilan dès la frappe (relues dans les
+	 * éditeurs) ; les points des ressources sont ceux du dernier calcul du
+	 * serveur, refait à chaque enregistrement (après une pause de frappe : PR 4).
 	 */
-	function coveredInBranch(branch: PageData['curriculumTree'][number]): number {
-		return branch.notions.reduce(
-			(n, notion) => n + notion.points.filter((p) => isCovered(p.id)).length,
-			0
+	type CoverageOrigin = PageData['coverage'][number]['origins'][number];
+	let serverCoverage = $state(initialData.coverage);
+	// Calcul du serveur en échec : le bilan garde son dernier état, et le dit.
+	let coverageStale = $state(initialData.coverageFailed);
+	// Texte courant de la séance et des travaux, relu à chaque modification.
+	let editorsText = $state(
+		[lessonContent, ...initialData.homework.map((h) => h.content)].join('\n')
+	);
+
+	function readEditorsText() {
+		editorsText = [
+			editorText(lessonEditor, lessonContent),
+			...homeworkItems.map((h) => editorText(homeworkEditors[h.key], h.content))
+		].join('\n');
+	}
+
+	/** Points de l'arbre du niveau puis de la liste d'automatismes, une fois chacun. */
+	let treePoints = $derived.by(() => {
+		const out = new Map<string, { name: string; archived: boolean; notion: string }>();
+		for (const branch of [...data.curriculumTree, ...data.automatismesTree]) {
+			for (const notion of branch.notions) {
+				for (const p of notion.points) {
+					if (!out.has(p.id)) {
+						out.set(p.id, { name: p.name, archived: p.archived_at !== null, notion: notion.name });
+					}
+				}
+			}
+		}
+		return out;
+	});
+
+	/** Catalogue des pastilles pour les éditeurs (`[[point:`, intitulés actuels). */
+	let pointCatalog = $derived<PointCatalog>({
+		points: [
+			...catalogPoints(data.curriculumTree, 'niveau'),
+			...catalogPoints(data.automatismesTree, 'automatismes')
+		],
+		chapterPoints: data.chapterPoints,
+		autoPointIds: serverCoverage
+			.filter((c) => c.origins.some((o) => o.kind !== 'pastille'))
+			.map((c) => c.pointId)
+	});
+
+	function catalogPoints(
+		tree: PageData['curriculumTree'],
+		group: CatalogPoint['group']
+	): CatalogPoint[] {
+		return tree.flatMap((b) =>
+			b.notions.flatMap((n) =>
+				n.points.map((p) => ({
+					id: p.id,
+					name: p.name,
+					archived: p.archived_at !== null,
+					group,
+					notion: n.name
+				}))
+			)
 		);
+	}
+
+	/** Point → origines : ressources du serveur, pastilles du texte courant. */
+	let bilan = $derived.by(() => {
+		const out = new Map<string, CoverageOrigin[]>();
+		for (const c of serverCoverage) {
+			const fromResources = c.origins.filter((o) => o.kind !== 'pastille');
+			if (fromResources.length > 0) out.set(c.pointId, fromResources);
+		}
+		for (const id of extractPointIds(editorsText)) {
+			const point = treePoints.get(id);
+			// Archivé ou introuvable : la pastille reste, le point ne compte pas.
+			if (!point || point.archived) continue;
+			out.set(id, [{ kind: 'pastille' }, ...(out.get(id) ?? [])]);
+		}
+		return out;
+	});
+
+	/** Le bilan rangé branche › notion, dans l'ordre du programme. */
+	let bilanTree = $derived.by(() => {
+		const shown = new Set<string>();
+		return [...data.curriculumTree, ...data.automatismesTree]
+			.map((branch) => ({
+				id: branch.id,
+				name: branch.name,
+				notions: branch.notions
+					.map((notion) => ({
+						id: notion.id,
+						name: notion.name,
+						points: notion.points.filter((p) => {
+							if (!bilan.has(p.id) || shown.has(p.id)) return false;
+							shown.add(p.id);
+							return true;
+						})
+					}))
+					.filter((notion) => notion.points.length > 0)
+			}))
+			.filter((branch) => branch.notions.length > 0);
+	});
+
+	// Seuls les points de l'arbre comptent (un ancien point hors arbre ne gonfle
+	// pas le total).
+	let coveredCount = $derived(
+		bilanTree.reduce((n, b) => n + b.notions.reduce((m, nn) => m + nn.points.length, 0), 0)
+	);
+
+	function originText(origin: CoverageOrigin): string {
+		return origin.kind === 'pastille' ? 'pastille' : origin.label;
 	}
 
 	async function covApi(url: string, method: string, body?: unknown): Promise<boolean> {
@@ -325,50 +382,6 @@
 		} catch {
 			toaster.error('Erreur réseau');
 			return false;
-		}
-	}
-
-	/**
-	 * Coche ou décoche un point de programme pour cette séance.
-	 *
-	 * Sur une séance NEUVE, il n'y a pas encore d'entrée à référencer : on garde
-	 * la sélection en mémoire et l'action `create` l'écrit après avoir créé
-	 * l'entrée, via le champ caché `coveredPointIds`. Sans ça, il fallait
-	 * enregistrer d'abord puis revenir cocher — une seconde visite que personne
-	 * ne fait, au moment où la séance n'est déjà plus en tête.
-	 */
-	async function togglePoint(point: { id: string }) {
-		const entryId = data.entry?.id;
-
-		if (!entryId) {
-			const next = { ...coveredSource };
-			if (next[point.id] !== undefined) delete next[point.id];
-			else next[point.id] = 'manual';
-			coveredSource = next;
-			return;
-		}
-
-		if (isCovered(point.id)) {
-			const prev = coveredSource[point.id];
-			const next = { ...coveredSource };
-			delete next[point.id];
-			coveredSource = next;
-			const ok = await covApi(
-				`/api/teacher/curriculum/coverage?entry_id=${entryId}&point_id=${point.id}`,
-				'DELETE'
-			);
-			if (!ok) coveredSource = { ...coveredSource, [point.id]: prev };
-		} else {
-			coveredSource = { ...coveredSource, [point.id]: 'manual' };
-			const ok = await covApi('/api/teacher/curriculum/coverage', 'POST', {
-				entry_id: entryId,
-				point_id: point.id
-			});
-			if (!ok) {
-				const next = { ...coveredSource };
-				delete next[point.id];
-				coveredSource = next;
-			}
 		}
 	}
 
@@ -442,11 +455,17 @@
 	async function refreshCoverage() {
 		const entryId = data.entry?.id;
 		if (!entryId) return;
-		const res = await fetch(`/api/teacher/curriculum/coverage?entry_id=${entryId}`);
-		if (!res.ok) return;
-		const next: Record<string, string> = {};
-		for (const c of (await res.json()).coverage ?? []) next[c.point_id] = c.source;
-		coveredSource = next;
+		try {
+			const res = await fetch(`/api/teacher/curriculum/coverage?entry_id=${entryId}`);
+			if (!res.ok) {
+				coverageStale = true;
+				return;
+			}
+			serverCoverage = (await res.json()).coverage ?? [];
+			coverageStale = false;
+		} catch {
+			coverageStale = true;
+		}
 	}
 
 	/**
@@ -661,8 +680,8 @@
 				isSaving = false;
 				await formUpdate();
 				// Les ressources citées dans le texte alimentent la couverture, que le
-				// serveur recalcule à chaque enregistrement. `coveredSource` est un
-				// `$state` figé à l'initialisation : sans cette relance, la carte
+				// serveur recalcule à chaque enregistrement. `serverCoverage` est un
+				// `$state` figé à l'initialisation : sans cette relance, le bilan
 				// « Programme travaillé » afficherait l'état d'avant la sauvegarde.
 				await refreshCoverage();
 				// UNIQUEMENT sur un succès. SvelteKit ne relit `data` que dans ce cas ;
@@ -677,10 +696,8 @@
 		{#if isEditing}
 			<input type="hidden" name="entryId" value={data.entry?.id} />
 		{:else}
-			<!-- Séance neuve : la couverture cochée avant enregistrement voyage
-			     avec la création. La carte « Programme travaillé » vit hors de ce
-			     formulaire, seul ce champ a besoin d'y être. -->
-			<input type="hidden" name="coveredPointIds" value={Object.keys(coveredSource).join(',')} />
+			<!-- Séance neuve : les activités choisies avant enregistrement voyagent
+			     avec la création. -->
 			<input type="hidden" name="pendingActivities" value={JSON.stringify(pendingActivities)} />
 		{/if}
 
@@ -705,6 +722,8 @@
 						markdownValue={lessonContent}
 						resourceGrades={classGrades}
 						resourceSuggestions={data.resourceSuggestions}
+						{pointCatalog}
+						onchange={readEditorsText}
 						activityCallouts
 						preset="standard"
 						minHeight="200px"
@@ -771,6 +790,8 @@
 								resourceGrades={classGrades}
 								resourceSuggestions={data.resourceSuggestions}
 								resourceContext={lessonText}
+								{pointCatalog}
+								onchange={readEditorsText}
 								preset="standard"
 								minHeight="120px"
 								maxHeight="300px"
@@ -864,10 +885,11 @@
 					Programme travaillé
 				</Card.Title>
 				<Card.Description>
-					Cochez les points du programme abordés pendant cette séance.
+					Les points écrits en pastille (<code>[[point:</code>) et ceux qu'apportent les ressources
+					citées, avec leur origine.
 					{#if coveredCount > 0}
 						<span class="font-medium text-foreground">
-							{coveredCount} point{coveredCount > 1 ? 's' : ''} coché{coveredCount > 1 ? 's' : ''}.
+							{coveredCount} point{coveredCount > 1 ? 's' : ''}.
 						</span>
 					{/if}
 				</Card.Description>
@@ -964,170 +986,35 @@
 				</div>
 				<Separator class="mb-4" />
 
-				{#if data.curriculumTree.length === 0}
-					<p class="text-sm text-muted-foreground">
-						Aucun programme défini pour le niveau de cette classe.
-						<a class="underline" href={resolve('dashboard/teacher/programme')}>Voir le programme</a>
+				{#if coverageStale}
+					<p class="mb-3 text-sm text-muted-foreground">
+						Bilan non à jour : il sera recalculé au prochain enregistrement.
 					</p>
-				{:else}
-					<div class="space-y-1">
-						{#each data.curriculumTree as branch (branch.id)}
-							<div class="rounded-md border">
-								<button
-									class="flex w-full items-center gap-2 p-2 text-left font-medium"
-									onclick={() => (openProgBranches[branch.id] = !openProgBranches[branch.id])}
-								>
-									{#if openProgBranches[branch.id]}
-										<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
-									{:else}
-										<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
-									{/if}
-									{branch.name}
-									{#if coveredInBranch(branch) > 0}
-										<Badge class="ml-auto shrink-0">{coveredInBranch(branch)}</Badge>
-									{/if}
-								</button>
-								{#if openProgBranches[branch.id]}
-									<div class="space-y-1 border-t p-2 pl-4">
-										{#each branch.notions as notion (notion.id)}
-											{@const couverts = notion.points.filter((p) => isCovered(p.id)).length}
-											<div>
-												<button
-													class="flex w-full items-center gap-2 py-1 text-left text-sm"
-													onclick={() => (openProgNotions[notion.id] = !openProgNotions[notion.id])}
-												>
-													{#if openProgNotions[notion.id]}
-														<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
-													{:else}
-														<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
-													{/if}
-													<span class="font-medium">{notion.name}</span>
-													<span
-														class="text-xs {couverts > 0
-															? 'font-medium text-primary'
-															: 'text-muted-foreground'}"
-													>
-														({couverts}/{notion.points.length})
-													</span>
-												</button>
-												{#if openProgNotions[notion.id]}
-													<div class="space-y-1 py-1 pl-6">
-														{#each notion.points as point (point.id)}
-															<MyCheckbox
-																checked={isCovered(point.id)}
-																onchange={() => togglePoint(point)}
-															>
-																<!-- Passe à la ligne : une étiquette longue débordait sur téléphone -->
-																<span class="inline-flex flex-wrap items-center gap-1">
-																	<ProgrammePointLabel {point} />
-																	{#if coveredSource[point.id] === 'auto'}
-																		<span class="text-muted-foreground">(auto)</span>
-																	{/if}
-																</span>
-															</MyCheckbox>
-														{/each}
-													</div>
-												{/if}
-											</div>
-										{/each}
-									</div>
-								{/if}
-							</div>
-						{/each}
-					</div>
 				{/if}
-				{#if data.automatismesTree.length > 0}
-					<!-- Automatismes du niveau (outil 108) : points d'autres niveaux compris,
-					     chacun marqué de son niveau d'origine. Même case que dans l'arbre :
-					     un point présent aux deux endroits se coche des deux côtés. -->
-					<div class="mt-4 rounded-md border">
-						<button
-							class="flex w-full items-center gap-2 p-2 text-left font-medium"
-							onclick={() => (automatismesOpen = !automatismesOpen)}
-						>
-							{#if automatismesOpen}
-								<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
-							{:else}
-								<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
-							{/if}
-							Automatismes de {classGradeLabel} ({automatismesCount})
-							{#if automatismesCovered > 0}
-								<Badge class="ml-auto shrink-0">{automatismesCovered}</Badge>
-							{/if}
-						</button>
-						{#if automatismesOpen}
-							<div class="space-y-1 border-t p-2 pl-4">
-								{#each data.automatismesTree as branch (branch.id)}
-									<div>
-										<button
-											class="flex w-full items-center gap-2 py-1 text-left text-sm font-medium"
-											onclick={() => (openAutoBranches[branch.id] = !openAutoBranches[branch.id])}
-										>
-											{#if openAutoBranches[branch.id]}
-												<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
-											{:else}
-												<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
-											{/if}
-											{branch.name}
-											{#if coveredInBranch(branch) > 0}
-												<Badge class="ml-auto shrink-0">{coveredInBranch(branch)}</Badge>
-											{/if}
-										</button>
-										{#if openAutoBranches[branch.id]}
-											<div class="space-y-1 pl-4">
-												{#each branch.notions as notion (notion.id)}
-													{@const couverts = notion.points.filter((p) => isCovered(p.id)).length}
-													<div>
-														<button
-															class="flex w-full items-center gap-2 py-1 text-left text-sm"
-															onclick={() =>
-																(openAutoNotions[notion.id] = !openAutoNotions[notion.id])}
-														>
-															{#if openAutoNotions[notion.id]}
-																<ChevronDown class="h-4 w-4 shrink-0 text-muted-foreground" />
-															{:else}
-																<ChevronRight class="h-4 w-4 shrink-0 text-muted-foreground" />
-															{/if}
-															<span>{notion.name}</span>
-															<span
-																class="text-xs {couverts > 0
-																	? 'font-medium text-primary'
-																	: 'text-muted-foreground'}"
-															>
-																({couverts}/{notion.points.length})
-															</span>
-														</button>
-														{#if openAutoNotions[notion.id]}
-															<div class="space-y-1 py-1 pl-6">
-																{#each notion.points as point (point.id)}
-																	<MyCheckbox
-																		checked={isCovered(point.id)}
-																		onchange={() => togglePoint(point)}
-																	>
-																		<span class="inline-flex flex-wrap items-center gap-1">
-																			<ProgrammePointLabel {point} />
-																			<Badge
-																				variant="outline"
-																				class="ml-1 align-middle text-[10px]"
-																			>
-																				{pointGradeLabel(point.grade)}
-																			</Badge>
-																			{#if coveredSource[point.id] === 'auto'}
-																				<span class="text-muted-foreground">(auto)</span>
-																			{/if}
-																		</span>
-																	</MyCheckbox>
-																{/each}
-															</div>
-														{/if}
-													</div>
-												{/each}
-											</div>
-										{/if}
+				{#if bilanTree.length === 0}
+					<p class="text-sm text-muted-foreground">Aucun point du programme dans cette séance.</p>
+				{:else}
+					<div class="space-y-4">
+						{#each bilanTree as branch (branch.id)}
+							<section>
+								<h3 class="text-sm font-semibold">{branch.name}</h3>
+								{#each branch.notions as notion (notion.id)}
+									<div class="mt-1 pl-3">
+										<p class="text-sm text-muted-foreground">{notion.name}</p>
+										<ul class="mt-1 space-y-1 pl-3">
+											{#each notion.points as point (point.id)}
+												<li class="flex flex-wrap items-center gap-x-2 text-sm">
+													<ProgrammePointLabel {point} />
+													<span class="text-xs text-muted-foreground">
+														— {(bilan.get(point.id) ?? []).map(originText).join(' · ')}
+													</span>
+												</li>
+											{/each}
+										</ul>
 									</div>
 								{/each}
-							</div>
-						{/if}
+							</section>
+						{/each}
 					</div>
 				{/if}
 			</Card.Content>

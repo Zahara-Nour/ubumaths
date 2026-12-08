@@ -248,6 +248,20 @@ export interface InternalLinkNode extends BaseNode {
 }
 
 /**
+ * Pastille de point du programme : `[[point:<uuid>|<intitulé>]]`
+ *
+ * Écrite par le prof dans une séance du cahier de texte pour dire qu'un point
+ * du programme y a été travaillé. Ce n'est PAS un lien : elle ne s'affiche que
+ * dans l'éditeur du prof ; partout ailleurs (élève, lien public, aperçus) elle
+ * ne rend rien. `label` n'est qu'un repère : l'identifiant fait foi.
+ */
+export interface CurriculumPointNode extends BaseNode {
+	type: 'curriculum-point';
+	uuid: string;
+	label: string;
+}
+
+/**
  * Union of inline nodes (can appear within paragraphs, headings, etc.)
  */
 export type InlineNode =
@@ -259,7 +273,8 @@ export type InlineNode =
 	| HashtagNode
 	| MentionNode
 	| HintReferenceNode
-	| InternalLinkNode;
+	| InternalLinkNode
+	| CurriculumPointNode;
 
 // ============================================================================
 // BLOCK NODES

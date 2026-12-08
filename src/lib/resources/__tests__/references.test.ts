@@ -14,7 +14,13 @@
 
 import { describe, it, expect } from 'vitest';
 import { parseMarkdown } from '#lib/ubumark/parser/markdown-parser.ts';
-import { extractResourceReferences, referenceIdsOfKind, referencesToLabels } from '../references';
+import {
+	extractPointIds,
+	extractResourceReferences,
+	referenceIdsOfKind,
+	referencesToLabels,
+	stripPointReferences
+} from '../references';
 import { RESOURCE_KINDS } from '../kinds';
 
 const EX = '11111111-1111-4111-8111-111111111111';
@@ -173,5 +179,25 @@ describe('referencesToLabels', () => {
 	it('rend une chaîne vide pour un contenu absent', () => {
 		expect(referencesToLabels(null)).toBe('');
 		expect(referencesToLabels(undefined)).toBe('');
+	});
+});
+
+describe('pastilles de points `[[point:…]]` (cahier de texte, PR 3)', () => {
+	const P1 = '11111111-1111-4111-8111-111111111111';
+	const P2 = '22222222-2222-4222-8222-222222222222';
+
+	it('extractPointIds : séance et travaux, dédoublonnés, dans l’ordre', () => {
+		expect(
+			extractPointIds(`a [[point:${P1}|A]] [[point:${P2}|B]]`, `[[point:${P1}|A bis]]`, null)
+		).toEqual([P1, P2]);
+	});
+
+	it('une pastille n’est pas une ressource', () => {
+		expect(extractResourceReferences(`[[point:${P1}|A]]`)).toEqual([]);
+	});
+
+	it('invisible dans les aperçus, avec l’espace qui la précède', () => {
+		expect(referencesToLabels(`Tangente [[point:${P1}|Équation]].`)).toBe('Tangente.');
+		expect(stripPointReferences(`[[point:${P1}|A]] suite`)).toBe(' suite');
 	});
 });
