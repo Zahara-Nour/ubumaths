@@ -227,6 +227,16 @@ describe('« Carrés des écarts » et « Droite à la main »', () => {
 		expect(racine.textContent).toMatch(/Ta droite : y = 0,\d+x \+ /);
 	});
 
+	it('la somme s’annonce une demi-seconde après le bouton pressé', async () => {
+		const { racine } = afficher();
+		await tick();
+
+		bouton(racine, 'Carrés des écarts').click();
+		await attendre(700);
+
+		expect(annonce(racine)).toContain('Somme des carrés des écarts : S ≈ 1,619');
+	});
+
 	it('« Écrire » n’écrit que les points', async () => {
 		const { racine, ecrites } = afficher();
 		await tick();

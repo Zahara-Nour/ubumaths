@@ -73,7 +73,8 @@ export class ScatterDragState {
 		} else {
 			this.values = movePoint(this.base, this.values, target.index, x, y);
 		}
-		this.#announceLater();
+		// Le point ou la poignée pris, pas l'arrêt du clavier (revue)
+		this.#announceLater(target);
 	}
 
 	/** Une flèche du clavier sur ce que tient l'arrêt ; elle reprend la main après Échap */
@@ -96,12 +97,15 @@ export class ScatterDragState {
 	/** « Carrés des écarts » */
 	toggleSquares(): void {
 		this.squares = !this.squares;
+		// Les lignes ne sont plus une zone lue : la somme s'annonce ici (revue)
+		this.#announceLater();
 	}
 
 	/** « Droite à la main » : posée horizontale à la hauteur de G, ou retirée */
 	toggleHand(): void {
 		this.hand = this.hand === null ? startHandLine(this.base, this.values) : null;
 		if (this.hand === null && this.target.kind === 'hand') this.target = FIRST;
+		this.#announceLater();
 	}
 
 	/** « Revenir » : les points de la ligne tapée */
@@ -109,12 +113,16 @@ export class ScatterDragState {
 		this.values = startValues(this.base);
 	}
 
-	/** Relire ce qui a bougé une demi-seconde après le dernier cran, pas à chaque cran */
-	#announceLater(): void {
+	/**
+	 * Relire ce qui a bougé une demi-seconde après le dernier cran, pas à chaque
+	 * cran : `moved` = le point ou la poignée pris au pointeur, l'arrêt du clavier sinon
+	 */
+	#announceLater(moved: ScatterTarget = this.target): void {
 		if (this.#timer !== null) clearTimeout(this.#timer);
 		this.#timer = setTimeout(() => {
 			this.#timer = null;
-			this.spoken = `${this.targetText}. ${this.shown.lines.join(' ')}`;
+			const what = targetSpoken(this.base, this.values, this.hand, moved);
+			this.spoken = `${what}. ${this.shown.lines.join(' ')}`;
 		}, SPOKEN_DELAY_MS);
 	}
 }
