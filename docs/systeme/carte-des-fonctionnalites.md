@@ -12,7 +12,7 @@ couvre:
 
 # Carte des fonctionnalités : ce que Chiphre offre, à qui, par où
 
-> Vérifié contre le code le 2026-10-11 (branche `feat/sitemap-complet`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Inventaire **vu de l'utilisateur** :
+> Corrigée contre le code le 2026-12-08, mais non revérifiée en entier (pas de `verifie:` : voir « Points non vérifiés »). Inventaire **vu de l'utilisateur** :
 > chaque fonctionnalité sous son libellé réel, sa route, son accès, et la preuve de ses points forts.
 > Le fonctionnement de chaque système est dans sa propre doc (carte : [docs/README.md](../README.md)) ;
 > le lore utilisable en vitrine est dans [univers-chiphre.md](univers-chiphre.md#le-lore-en-vitrine).
@@ -31,7 +31,7 @@ fonctions du professeur ne sont donc **pas** un argument de vitrine pour d'autre
 
 ## Sans compte (visiteur)
 
-« Menu » = barre latérale d'un visiteur (`src/lib/components/Sidebar.svelte:30-60`). « Sitemap » =
+« Menu » = barre latérale (`src/lib/navigation/public-nav-items.ts`, lue par `Sidebar.svelte` et le tiroir de `Header.svelte`). « Sitemap » =
 `src/lib/seo/sitemap-pages.ts` (la même liste nourrit « Tu cherchais peut-être… » de la
 [page d'erreur](page-erreur.md)).
 
@@ -45,20 +45,20 @@ toute nouvelle page publique qui n'est dans aucune des trois listes.
 | Libellé dans l'interface                   | Route                                              | Ce que ça fait                                                                                                                                                                                                                                                                                                      | Menu                    | Sitemap  |
 | ------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- | -------- |
 | Automaths                                  | `/automaths` ; prof : `/automaths/catalogue`       | Travail libre : niveau → branche → notion, 10 questions en Saisie, Flash-cards ou Contrôle blanc. Catalogue (menu du prof) : banque de questions ; une série se lance en **En classe**, **Contrôle blanc**, **Course aux nombres**, **Flash-cards** ou **Saisie** (`src/lib/components/test/TestModeDialog.svelte`) | oui                     | oui      |
-| Atelier (vues Calcul, Graphe, Données)     | `/atelier` (`/grapheur` y mène)                    | Calcul formel en français avec étapes, grapheur, statistiques et probabilités ; partage par lien. Rien ne quitte le navigateur (`src/routes/(public)/atelier/+page.svelte:6`)                                                                                                                                       | oui                     | oui      |
+| Atelier (vues Calcul, Graphe, Données)     | `/atelier` (`/grapheur` y mène)                    | Calcul formel en français avec étapes, grapheur, statistiques et probabilités ; partage par lien. Rien ne quitte le navigateur (commentaire d'en-tête de `src/routes/(public)/atelier/+page.svelte`)                                                                                                                | oui                     | oui      |
 | Chiffrement — le Cabinet Noir de Turingrad | `/chiffrement`, 9 établis, `/chiffrement/depeches` | Chiffrer, déchiffrer, décrypter (César → RSA), calculs pas à pas ; campagne des 9 Dépêches du Czar (`src/lib/ciphers/dispatches.ts`). 100 % navigateur                                                                                                                                                              | oui                     | oui      |
-| Calculatrice                               | `/calculatrice`                                    | Calculatrice de Chiphre, Collège ou Lycée : calculs exacts et approchés, Fonctions, Résoudre, Suites, Statistiques, Probabilités, Hasard ; aussi dans un modèle de question ([calculatrice.md](calculatrice.md))                                                                                                    | non                     | oui      |
+| Calculatrice                               | `/calculatrice`                                    | Calculatrice de Chiphre, Collège ou Lycée : calculs exacts et approchés, Fonctions, Résoudre, Suites, Statistiques, Probabilités, Hasard ; aussi dans un modèle de question ([calculatrice.md](calculatrice.md))                                                                                                    | oui                     | oui      |
 | Upsilon                                    | `/upsilon`                                         | Simulateur de la calculatrice graphique Upsilon                                                                                                                                                                                                                                                                     | oui                     | oui      |
 | La Tortue                                  | `/tortue`                                          | Programmer une tortue par blocs (avancer, tourner, répéter ; variables en 4e, conditions en 3e) ; tracé animé sur quadrillage, aperçu Python. Rien n'est enregistré, aucun JavaScript exécuté (ADR 0039)                                                                                                            | oui                     | oui      |
 | Programmes de calcul                       | `/programmes-de-calcul`                            | Construire un programme de calcul par blocs (nombre choisi, opérations, afficher) et l'essayer sur un nombre. Rien n'est enregistré ni jugé, aucun JavaScript exécuté (ADR 0039)                                                                                                                                    | oui                     | oui      |
-| Python Playground                          | `/python`                                          | Python dans le navigateur (Pyodide), débogueur pas à pas, diagramme mémoire (`src/lib/components/python/debug/`)                                                                                                                                                                                                    | **non** (élève, prof)   | oui      |
+| Python Playground                          | `/python`                                          | Python dans le navigateur (Pyodide), débogueur pas à pas, diagramme mémoire (`src/lib/components/python/debug/`)                                                                                                                                                                                                    | élève et prof seulement | oui      |
 | Jeux : Trio, Mathémo, Démineur, 2048       | `/games/*`                                         | Jeux mathématiques ; gidouilles gagnées si l'élève est connecté (`public: true`, `src/routes/(public)/games/+page.svelte`)                                                                                                                                                                                          | oui                     | oui      |
 | Glossaire Mathématique                     | `/glossaire`                                       | Dictionnaire, définitions par niveau (671 entrées dans la copie figée `tests/fixtures/lexique/dictionnaire-reference.ts` ; la base fait foi) ; une page par terme `/glossaire/<slug>`                                                                                                                               | **non**                 | oui      |
 | Le Shtam                                   | `/shtam`, `/shtam/[slug]`                          | Gazette parodique du Royaume ; chaque article finit par son « Vrai du faux »                                                                                                                                                                                                                                        | oui                     | oui      |
 | L'Almanach des Chiphres                    | `/almanach`                                        | Calendrier pataphysique, date du jour, convertisseur                                                                                                                                                                                                                                                                | **non**                 | oui      |
 | Zygomatics (« Les presques évaluations »)  | `/presques-evaluations`                            | Parodies d'évaluations en PDF                                                                                                                                                                                                                                                                                       | oui                     | oui      |
 | Chiphre, c'est quoi ?                      | `/a-propos`                                        | Le manifeste, pour les parents                                                                                                                                                                                                                                                                                      | non (panneau « Infos ») | oui      |
-| Démonstrations                             | `/demo` (11 vitrines)                              | Chiphre en action, sans compte : questions, corrigés, diaporama, figures… (`src/lib/seo/demo-pages.ts`)                                                                                                                                                                                                             | non (panneau « Infos ») | oui      |
+| Démonstrations                             | `/demo` (10 vitrines)                              | Chiphre en action, sans compte : questions, corrigés, diaporama, figures… (`src/lib/seo/demo-pages.ts`)                                                                                                                                                                                                             | non (panneau « Infos ») | oui      |
 | Exercice partagé                           | `/exercice/[slug]`                                 | Variantes, graine partageable, export PDF, solution ; le tuteur seulement pour un élève connecté. Indexé seulement si coché « Afficher sur Google » (sinon `noindex`)                                                                                                                                               | non (lien partagé)      | si coché |
 | Cahier de textes public                    | `/cahier/[token]`                                  | Séances et devoirs d'une classe, par lien                                                                                                                                                                                                                                                                           | non (lien du prof)      | non      |
 | Cours public                               | `/cours/[token]`                                   | Cours publié d'une classe (chapitres, documents, fiches, objectifs, séries), par lien                                                                                                                                                                                                                               | non (lien du prof)      | non      |
@@ -67,8 +67,8 @@ toute nouvelle page publique qui n'est dans aucune des trois listes.
 
 ## Avec un compte élève
 
-Inscription **par code de classe** (`src/routes/(public)/auth/register/+page.svelte:121`) ;
-connexion Google désactivée (`GOOGLE_LOGIN_ENABLED`, `src/routes/(public)/auth/login/+page.svelte:5`).
+Inscription **par code de classe** (`src/routes/(public)/auth/register/+page.svelte`) ;
+connexion Google désactivée (`GOOGLE_LOGIN_ENABLED`, `src/lib/config/google-login.ts`).
 
 - **Mon Cabinet** : cours, progression, travail, cahier de textes, Conjurés, chat, Trappe à Trésors,
   Marché Polonais si activé (`src/lib/config/dashboard-nav.ts`).
@@ -82,24 +82,24 @@ connexion Google désactivée (`GOOGLE_LOGIN_ENABLED`, `src/routes/(public)/auth
 
 ## Points forts, avec leur preuve
 
-| Point fort                                                       | Preuve dans le code                                                                                                                                                                        |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **La forme de la réponse est corrigée**, pas seulement sa valeur | 5 statuts `correct · unoptimal_form · bad_form · incorrect · empty`, crédit partiel (`src/lib/questions/types.ts:1034`) ; forme exigée ([questions.md](questions.md))                      |
-| **Étapes expliquées en français**, selon le niveau               | `src/lib/mathAST/pedagogical-*/` ; dans l'Atelier, `solve-steps.ts`, `derive-steps.ts`, `simplify-steps.ts`                                                                                |
-| **Correction concise puis détaillée**, écran et papier           | `src/lib/questions/correction-detail.ts`, [ADR 0017](../adr/0017-correction-concise-et-detaillee.md)                                                                                       |
-| **Mots cliquables** : un mot de l'énoncé ouvre sa définition     | niveau du lecteur (`src/lib/dictionary/reader-grade.ts`) ; éteints en évaluation notée (`src/lib/components/markdown/lexicon-context.ts:9`)                                                |
-| **Atelier et Cabinet Noir sans compte, sans envoi de données**   | `src/routes/(public)/atelier/+page.svelte:6` ; `src/lib/ciphers/` 100 % client ([univers-chiphre.md](univers-chiphre.md))                                                                  |
-| **PDF compilés dans le navigateur**                              | Typst en WASM ([fiches-et-pdf.md](fiches-et-pdf.md))                                                                                                                                       |
-| **Base de données à Paris**, fonctions en région Paris           | Supabase `eu-west-3` (`src/routes/(public)/legal/mentions-legales/+page.svelte:53`), Vercel `cdg1` (adaptateur dans `vite.config.ts`) — [ADR 0003](../adr/0003-donnees-hebergees-en-ue.md) |
-| **Cookies strictement nécessaires**, pas de publicité            | `mentions-legales/+page.svelte:112` ; Compendium : ni publicité ni avantage pédagogique payant                                                                                             |
-| **Consentement parental, export et suppression du compte**       | `/consent/[token]`, `src/routes/api/account/{export,delete}` ([conformite/](conformite/README.md))                                                                                         |
-| **Confort de lecture**                                           | taille du texte de 75 % à 150 % (`src/lib/stores/fontSize.svelte.ts:20-21`), mode sombre qui suit le système                                                                               |
+| Point fort                                                       | Preuve dans le code                                                                                                                                                                     |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **La forme de la réponse est corrigée**, pas seulement sa valeur | 5 statuts `correct · unoptimal_form · bad_form · incorrect · empty`, crédit partiel (`ValidationStatus`, `src/lib/questions/types.ts`) ; forme exigée ([questions.md](questions.md))    |
+| **Étapes expliquées en français**, selon le niveau               | `src/lib/mathAST/pedagogical-*/` ; dans l'Atelier, `solve-steps.ts`, `derive-steps.ts`, `simplify-steps.ts`                                                                             |
+| **Correction concise puis détaillée**, écran et papier           | `src/lib/questions/correction-detail.ts`, [ADR 0017](../adr/0017-correction-concise-et-detaillee.md)                                                                                    |
+| **Mots cliquables** : un mot de l'énoncé ouvre sa définition     | niveau du lecteur (`src/lib/dictionary/reader-grade.ts`) ; éteints en évaluation notée (`src/lib/components/markdown/lexicon-context.ts`)                                               |
+| **Atelier et Cabinet Noir sans compte, sans envoi de données**   | `src/routes/(public)/atelier/+page.svelte` ; `src/lib/ciphers/` 100 % client ([univers-chiphre.md](univers-chiphre.md))                                                                 |
+| **PDF compilés dans le navigateur**                              | Typst en WASM ([fiches-et-pdf.md](fiches-et-pdf.md))                                                                                                                                    |
+| **Base de données à Paris**, fonctions en région Paris           | Supabase `eu-west-3` (`src/routes/(public)/legal/mentions-legales/+page.svelte`), Vercel `cdg1` (adaptateur dans `vite.config.ts`) — [ADR 0003](../adr/0003-donnees-hebergees-en-ue.md) |
+| **Cookies strictement nécessaires**, pas de publicité            | `mentions-legales/+page.svelte` (§ 5, Cookies) ; Compendium : ni publicité ni avantage pédagogique payant                                                                               |
+| **Consentement parental, export et suppression du compte**       | `/consent/[token]`, `src/routes/api/account/{export,delete}` ([conformite/](conformite/README.md))                                                                                      |
+| **Confort de lecture**                                           | taille du texte de 75 % à 150 % (`src/lib/stores/fontSize.svelte.ts:20-21`), mode sombre qui suit le système                                                                            |
 
 ## Ce qu'il ne faut pas promettre
 
 - **« Toutes les données restent en Europe »** : faux. La page de confidentialité déclare Vercel
   « USA/EU », et Google, Groq (le tuteur IA, modèle `llama-3.3-70b-versatile`,
-  `src/routes/api/chat/+server.ts:178`) et Hugging Face aux USA. Dire « base de données hébergée à
+  `src/routes/api/chat/+server.ts`) et Hugging Face aux USA. Dire « base de données hébergée à
   Paris », qui est exact.
 - **Un suivi « accessible aux parents »** : aucun rôle parent ni vue de progression pour eux ; le
   seul accès famille est le lien du cahier de textes et celui du cours (ADR 0025). `/a-propos` dit
@@ -136,8 +136,7 @@ connexion Google désactivée (`GOOGLE_LOGIN_ENABLED`, `src/routes/(public)/auth
   (pages légales, `/a-propos`) est dans le coin inférieur droit (`src/routes/+layout.svelte`).
 - **En-tête** (`src/lib/components/Header.svelte`) : « Connexion » en haut à droite ; l'inscription
   n'est atteinte que depuis la page de connexion (« Créer un compte »).
-- **Menu** : Accueil, Automaths, Jeux, La Tortue, Programmes de calcul, Upsilon, Atelier, Chiffrement, Le Shtam, Zygomatics
-  (D13, D14 : Géométrie retirée, Automaths et le Shtam ajoutés, 2026-10-12).
+- **Menu** (`PUBLIC_NAV_ITEMS`) : Accueil, Automaths, Jeux, Python (élève, prof), La Tortue, Programmes de calcul, Calculatrice, Upsilon, Atelier, Chiffrement, Le Shtam, Whiteboard (prof), Zygomatics.
 
 ## La roue des publics et les trois vues
 
@@ -277,5 +276,7 @@ débord) ; `src/routes/(public)/royaume/[ville]/__tests__/` (404, clic sur un li
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
 ### Points non vérifiés
+
+- Non confrontées au code le 2026-12-08, faute de temps : les invariants détaillés de la roue des publics (survol, dérive, minuterie d'une minute, registre) et du Tour du Royaume (cartes, contrastes, `reveal`, démos), ainsi que la liste « Ce qu'il ne faut pas promettre » (prix, hébergement hors base).
 
 - Glossaire et Almanach : absents du menu (décision de David du 2026-10-12 : le menu garde Automaths et le Shtam, les plus vivants).

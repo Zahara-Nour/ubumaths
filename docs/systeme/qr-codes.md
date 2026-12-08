@@ -10,16 +10,17 @@ couvre:
   - src/lib/server/short-links.ts
   - 'src/routes/api/short-links/**'
   - 'src/routes/(public)/l/**'
+verifie: 2026-12-08
 ---
 
 # QR codes vers les pages et les ressources
 
-> Vérifié contre le code le 2026-10-19 (lots 1, 2, QR stylés et liens courts). Décisions : [qr-codes-phase0.md](../wip/qr-codes-phase0.md), [qr-codes-style-phase0.md](../wip/qr-codes-style-phase0.md), [liens-courts-phase0.md](../archive/wip/liens-courts-phase0.md).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Les mesures du 2026-10-19 (poids de `uqr`, redirection `chiph.re`) n'ont pas été refaites. Décisions : [qr-codes-phase0.md](../wip/qr-codes-phase0.md), [qr-codes-style-phase0.md](../wip/qr-codes-style-phase0.md), [liens-courts-phase0.md](../archive/wip/liens-courts-phase0.md).
 
 ## Ce que fait le bouton
 
 `QrCodeButton` est posé à côté des liens partagés : exercice (lien public et chaque lien à jeton),
-série (`SeriesLinkShare`), cours (`CourseShareLinkCard`), cahier de texte, article du Shtam, glossaire.
+série (`SeriesLinkShare`), cours (`CourseShareLinkCard`), cahier de texte, inscription à une classe (page « Classes » du prof), article du Shtam, glossaire.
 Il ouvre une fenêtre avec :
 
 - le QR stylé en grand (voir [Le style](#le-style-imposé)), sur fond blanc quel que soit le thème (un QR inversé se lit mal) ;
