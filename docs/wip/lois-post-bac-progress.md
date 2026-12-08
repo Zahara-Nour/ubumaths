@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L2g (`.confiance`) en PR._
+_Mis à jour le 2026-12-08, après #3773 (L2g mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a à L2f mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772) ; **L2g (`.confiance`)** en PR.
-- **Prochaine action** : merger L2g, puis **L2h — cent intervalles** (phase 0 § 6 : `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois`, tirage à graine, ceux qui manquent la vraie valeur en rouge, bouton « Retirer »). Dernière PR du lot 2.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a à L2f mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772) ; **L2g (#3773 : `.confiance`)** mergée.
+- **Prochaine action** : **L2h — cent intervalles** (phase 0 § 6 : `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois`, tirage à graine, ceux qui manquent la vraie valeur en rouge, bouton « Retirer »). Dernière PR du lot 2. Worktree `ubumaths-wt-lois-post-bac-l2h`.
 - **En attente de David** : rien de bloquant ; deux choix de L2g à lui signaler (bornes arrondies vers l'extérieur ; f = 0 ou 1 refusés), § PR L2g.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (port libre à vérifier), `test:verifs` avec `VERIFS_PORT=<son port>` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; `roundNumber` garde 12 chiffres significatifs (arrondi d'une borne mise à l'échelle : sous 10⁹) ; un test d'indépendance a deux `figure.stat-figure`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2g`, `feat/lois-post-bac-l2g`.
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -514,3 +514,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
 - 2026-12-08 : L2e mergée (#3769) (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).
 - 2026-12-08 : L2f mergée (#3772) (mosaïque sous `.croiser` et sous le test d'indépendance).
+- 2026-12-08 : L2g mergée (#3773) (`.confiance`, intervalles de confiance d'une proportion et d'une moyenne).
