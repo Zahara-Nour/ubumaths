@@ -607,7 +607,14 @@ l'appelant, qui le signale au professeur. `reconcileCoverage` écrit ce calcul :
 point, tout le reste supprimé — anciennes cases cochées comprises — et chaque écriture relue (un
 refus RLS rend zéro ligne). Quelle que soit l'origine, seuls les points **non archivés** comptent
 (`keepCheckablePointIds`) : une pastille d'un point archivé ou disparu reste dans le texte mais ne
-compte pas. Un modèle rattaché à plusieurs
+compte pas. Une pastille ne compte que pour un point du **programme de la classe** (son niveau) ou
+de sa liste d'automatismes — ceux que le bilan sait montrer ; classe sans niveau : aucune.
+Séance illisible pour l'appelant (RLS : zéro ligne) → `EntryNotReadableError`, jamais une
+couverture vide que `reconcileCoverage` prendrait pour « plus aucun point » (le GET répond 404).
+Les ressources sont lues **une fois par type** (exercices, modèles, évaluations, séries), puis
+réparties origine par origine. Une suppression qui rend moins de lignes qu'attendu est relue : une
+réconciliation concurrente a pu passer avant ; seule une ligne restante est une erreur.
+Un modèle rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
@@ -615,7 +622,8 @@ Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum
 relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
 Appelé à **chaque** enregistrement de séance
 et à chaque ajout ou retrait d'une activité à tags (`TAGGED_ACTIVITY_KINDS`) ; un échec de
-la réconciliation est journalisé, il n'annule pas l'enregistrement. Recalculé plutôt que figé : une séance de septembre
+la réconciliation est journalisé, il n'annule pas l'enregistrement, et l'enregistrement le dit au
+professeur (« le bilan du programme n'a pas pu être mis à jour »). Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.
 
 Le bloc « Programme travaillé » de l'éditeur de séance est un **bilan en lecture seule** : les

@@ -130,7 +130,9 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
 - `references.ts` : `REFERENCE_REGEX` (même grammaire que le parser, `markdown-parser.ts`),
   `extractResourceReferences` (dédoublonnées, sélection comprise), `referenceIdsOfKind`,
   `referencesToLabels` (aperçu en texte du cahier de texte, via `journalContentPreview`, pastilles
-  retirées), `extractPointIds` et `stripPointReferences` (pastilles `[[point:…]]`). Lus par
+  retirées), `extractPointIds`, `stripPointReferences`, `contentForReader` / `homeworkForReader`
+  (contenu du cahier envoyé à l'élève et au lien public, sans pastille) et `pointMarkupLabel`
+  (repère écrit dans une pastille) (pastilles `[[point:…]]`). Lus par
   `src/lib/server/curriculum-coverage.ts` (couverture du programme tirée d'une séance) et
   `src/lib/server/worksheets/citations.ts`.
 - `prefixes.ts` (`KIND_PREFIXES`, `parseResourceQuery`, `prefixHint`, `TYPE_CHOICES`,
@@ -311,10 +313,21 @@ Le marqueur `<<expr:…>>` est posé par le générateur de questions, pas par l
 
 **Pastille de point du programme** `[[point:<uuid>|<repère>]]` (cahier de texte, chantier
 `cahier-de-texte`, PR 3) : même grammaire qu'une référence, mais ce n'est pas une ressource (hors
-de `RESOURCE_KINDS`). Le parser en fait un `CurriculumPointNode`, que le rendu ne montre **jamais**
-(élève, lien public) ; `referencesToLabels` la retire des aperçus. Dans l'éditeur, nœud atomique
-`curriculumPoint` ([editeur-riche.md](editeur-riche.md)). L'identifiant fait foi, le repère n'est
-qu'une aide à la lecture du markdown brut. Avec une sélection (`#3`), ce n'est pas une pastille.
+de `RESOURCE_KINDS`). **Lue seulement avec l'option `curriculumPoints`** du parser (le cahier :
+`JournalContent`, l'éditeur qui reçoit un catalogue de points) : le parser en fait alors un
+`CurriculumPointNode`, que le rendu ne montre **jamais**. Sans l'option (chat, partout ailleurs),
+elle reste le texte tapé, visible : sinon un élève pourrait cacher du texte au prof qui modère.
+Invisible n'est pas secret : le **serveur retire les pastilles** de ce qu'il envoie à l'élève et
+au lien public (`contentForReader`, `homeworkForReader`) ; une séance ou un travail faits seulement
+de pastilles sont vides pour eux. Un élève qui lirait la table par l'API, sous la RLS, verrait
+encore le markdown brut : une pastille n'est pas faite pour un secret. `referencesToLabels` la
+retire des aperçus. Dans l'éditeur, nœud atomique `curriculumPoint`
+([editeur-riche.md](editeur-riche.md)). L'identifiant fait foi, le repère n'est qu'une aide à la
+lecture du markdown brut (sans `[ ] | $ * _ ~` ni accent grave : `pointMarkupLabel`). Avec une
+sélection (`#3`), ce n'est pas une pastille (retirée quand même pour l'élève et des aperçus).
+
+**Références dans un tableau** : le `|` d'une référence `[[type:id|libellé]]` (ressource ou
+pastille) ne sépare pas deux cellules (`splitCells`, `table-parser.ts`).
 
 **Marquages `[texte]{.classe …}`** ([ADR 0042](../adr/0042-texte-colore-dans-la-prose.md)). Un seul
 motif (`SPAN_MARK_REGEX`, `src/lib/ubumark/utils/detail-kinds.ts`) lu en deux passes (marquage
