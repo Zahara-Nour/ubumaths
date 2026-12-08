@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3789 (L4b mergée)._
+_Mis à jour le 2026-12-09, L4b-H en cours (PR à ouvrir)._
 
-- **État** : lots 1 à 3 complets ; L4a (#3787) et L4b (#3789, Fisher, gamma, bêta) mergées. Aucun worktree ouvert.
-- **Prochaine action** : **L4b-H** (hypergéométrique `H(N ; K ; n)` : registre, bloc, déclaration `X ~ H(…)`, tableau et bâtons, approximation de H par B ; phase 0 du lot 4 § 2) dans un worktree neuf `ubumaths-wt-lois-post-bac-l4b-h` depuis `origin/main` ; puis L4c, puis clôture (mesures de l'étude Rust/WASM à refaire à la clôture).
-- **En attente de David** : rien.
+- **État** : lots 1 à 3 complets ; L4a (#3787), L4b (#3789) mergées ; **L4b-H** codée, testée, vue à l'écran, sur sa branche. Elle contient aussi tout L4c (somme, tirages, adéquation, approximation par B) : sans ces branches, H passait pour un tableau vide (la somme plantait, les tirages refusaient « hors de portée »).
+- **Prochaine action** : revue, PR, merge de L4b-H ; puis **clôture** du chantier (L4c n'a plus rien à faire, à confirmer par David) : versement, archivage du journal, mesures de l'étude Rust/WASM.
+- **En attente de David** : confirmer que L4c est absorbée par L4b-H.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
-- **Worktree / branche** : aucun.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b-h`, `feat/lois-post-bac-l4b-h`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -605,6 +605,18 @@ Worktree `ubumaths-wt-lois-post-bac-l4b`, branche `feat/lois-post-bac-l4b` (phas
 - Atelier : `.fisher`, `.gamma`, `.bêta` (`.beta`), `twoParametersCommand` ; déclaration `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)`, `\Gamma` du clavier mathématique, `Y ~ Bêta(2 ; 5)` ; tirages refusés (refus générique de `law-draw.ts`), somme refusée avec E et V ; `.approcher G par N` marche.
 - Revue opus (« à corriger », 2 findings, corrigés) : (1) F(0,1 ; 20) passait la garde « collée à 0 » (quantile 99,9 % > 0,5) mais son cadre, coupé à 20 × médiane, faisait [0 ; 0,0002] → une seule borne, `twoParameterFrameHigh`, lue par le cadre et par la garde ; (2) `chooseNormal` disait « ν ⩽ 2 » pour Fisher → « d₂ ⩽ 4 ».
 - Vérifié : tests `ubumark/__tests__/stat-chart/lois-lot4.test.ts` (28), `atelier/__tests__/lois-lot4.test.ts` (+ `loi-declaree`), suites atelier / stat-chart / statistics / calculator / conduite / mathAST cli ; à l'écran `e2e/verifs/lois-lot4.spec.ts` (ordi-chrome) : F(3 ; 20), Γ(0,5 ; 1) coupée, Bêta(0,5 ; 0,5) en U, Bêta(2 ; 5) avec Répartition, poignées de Γ, curseur de k — images regardées.
+
+## PR L4b-H — la loi hypergéométrique (2026-12-09)
+
+Worktree `ubumaths-wt-lois-post-bac-l4b-h`, branche `feat/lois-post-bac-l4b-h` (phase 0 du lot 4 § 1, Hypergéométrique ; Q-L4-1 à Q-L4-3).
+
+- Bloc : `X ~ H(N ; K ; n)` / `Hypergéométrique(…)` → `LawData.hypergeometric`, `checkHypergeometric` (chemin de la loi uniforme discrète), `buildHypergeometricScene` (tableau, bâtons, titre « X = 5 à coup sûr » quand une seule valeur est possible). Quantiles : `hypergeometricAdapter` ; curseur de F : `cursorTailLaw` ; queues en flottants : `hypergeometricTails` (chaque queue sommée à part).
+- Atelier : `.hypergéométrique` / `.hypergeometrique` (`hypergeometricCommand`, trois paramètres), phrase de la phase 0 (« 5 tirages sans remise parmi 32 individus dont 4 succès ; X compte les succès ») ; `X ~ H(…)` déclarée (`H`, `hypergeometrique` dans `DECLARED_FAMILIES`).
+- Approximation `B` : `chooseBinomial`, `ApproximatingLaw` binomiale (bâtons hachurés comme P, fenêtre de 0 à n), `chosen: 'with-replacement'` ; la condition n ⩽ N/10 dans l'annonce (« … ; condition usuelle n ⩽ N/10 non remplie (5 > 3,2) », remplie : « (n ⩽ N/10 : 20 ⩽ 100) »). ⚠️ La phase 0 renvoie aux « conditions des approximations du lot 1 », qui n'en ont pas (lot 1 § 4 : « l'écart est le juge ») : la condition est écrite seulement pour B.
+- **L4c absorbée** : sans branche H, `finiteOf` (somme), `drawOfLaw` (tirages) et `discreteLawOf` (adéquation) lisaient H comme un tableau vide — somme : `TypeError` BigInt ; tirages : « hors de portée du calcul ». Les trois lisent maintenant le tableau exact de H.
+- Curseur d'un paramètre : `t` passe par 5,1 … 5,9 (pas de 0,1) ; H refuse en rouge sous la ligne, comme validé en L1h (§ 6h, « `n` à 10,3 »), puis le dessin revient à t = 6.
+- Vérifié : `ubumark/__tests__/stat-chart/hypergeometrique.test.ts` (21), `atelier/__tests__/hypergeometrique.test.ts` (13), suites atelier, stat-chart, statistics, calculator, conduite, mathAST cli, math-terminal, block-catalog, ubumark ; à l'écran `e2e/verifs/hypergeometrique.spec.ts` (ordi-chrome) : tableau et bâtons de H(32 ; 4 ; 5), B(5 ; 0,125) hachurée, H(10 ; 8 ; 5) par B(5 ; 0,8) de 0 à 5, quantile, Répartition, curseur — images regardées.
+- Tests écrits après le code (pas de preuve rouge d'abord) ; sur `origin/main`, `X ~ H(…)` n'était pas lu du tout.
 
 ## Références
 
