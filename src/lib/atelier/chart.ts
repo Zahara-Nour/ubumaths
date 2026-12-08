@@ -28,9 +28,10 @@ import { STAT_CHART_LIMITS, type StatChartNode } from '#lib/ubumark/types/stat-c
 /**
  * Le genre de diagramme d'une liste : la v1 n'a que les bâtons ; circulaire pour
  * une liste qualitative ; histogramme réglable pour une liste de nombres
- * (lois-post-bac, L3b, dessiné par `classes-command.ts`)
+ * (lois-post-bac, L3b, dessiné par `classes-command.ts`) ; diagramme en points
+ * (L3c, calculé par `dot-plot.ts`)
  */
-export type ListChartKind = 'barres' | 'circulaire' | 'histogramme';
+export type ListChartKind = 'barres' | 'circulaire' | 'histogramme' | 'points';
 
 export type ListChart =
 	| {
@@ -88,7 +89,7 @@ export function categoryCounts(categories: readonly string[]): { label: string; 
 function qualitativeChart(
 	name: string,
 	categories: readonly string[],
-	kind: ListChartKind
+	kind: Exclude<ListChartKind, 'points'>
 ): ListChart {
 	if (categories.length === 0) {
 		return { ok: false, message: `« ${name} » n'a pas encore de valeurs.` };
@@ -126,7 +127,10 @@ export function listChart(
 ): ListChart {
 	const list = listNamed(atelier, name);
 	if (list === null) return { ok: false, message: `« ${name} » n'est pas une liste.` };
-	if (isQualitative(list)) return qualitativeChart(name, list.categories, kind);
+	// Le diagramme en points n'existe pas pour des mots (`chartOf` le retire) : des barres
+	if (isQualitative(list)) {
+		return qualitativeChart(name, list.categories, kind === 'points' ? 'barres' : kind);
+	}
 	if (list.values.length === 0) {
 		return { ok: false, message: `« ${name} » n'a pas encore de valeurs.` };
 	}

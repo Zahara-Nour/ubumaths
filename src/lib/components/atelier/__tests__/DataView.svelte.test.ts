@@ -1202,6 +1202,49 @@ describe('diagramme d’une liste', () => {
 		expect(chart?.querySelector('[role="status"]')?.textContent).toBe('Écrit dans la console.');
 	});
 
+	// lois-post-bac, L3c (phase 0 du lot 3 § 4) : le diagramme en points
+	it('« Diagramme en points » : un point par individu, moyenne et médiane sous l’axe', async () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'list', name: 'L', definition: '12 ; 15 ; 9 ; 15 ; 20 ; 15 ; 9' });
+		const { container } = await render(AtelierContainer, { atelier, ephemeral: true });
+		await settle();
+		const live = () => container.querySelector('[data-annonce]')?.textContent?.trim();
+
+		await clickAction(container, 'Diagramme en points');
+		await settle();
+		await new Promise((r) => setTimeout(r, 50));
+
+		expect(container.querySelector('[aria-current="page"]')?.textContent?.trim()).toBe('Données');
+		expect(live()).toBe('Diagramme en points de L affiché dans l’onglet Données.');
+		const chart = chartOf(container, 'L');
+		expect(chart?.querySelectorAll('circle.point').length).toBe(7);
+		// La colonne de 15 : trois points, empilés (même abscisse, ordonnées distinctes)
+		const fifteen = [...(chart?.querySelectorAll('circle.point[data-valeur="15"]') ?? [])];
+		expect(new Set(fifteen.map((c) => c.getAttribute('cx'))).size).toBe(1);
+		expect(new Set(fifteen.map((c) => c.getAttribute('cy'))).size).toBe(3);
+		expect(chart?.querySelector('[data-repere="moyenne"]')?.textContent).toBe('moyenne ≈ 13,57');
+		expect(chart?.querySelector('[data-repere="médiane"]')?.textContent).toBe('médiane = 15');
+		expect(chart?.querySelector('svg')?.getAttribute('aria-label')).toBe(
+			'Diagramme en points de L : 7 individus, de 9 à 20 ; moyenne ≈ 13,57 ; médiane = 15.'
+		);
+	});
+
+	it('trop d’individus : la carte le dit et propose l’histogramme', async () => {
+		const atelier = new Atelier();
+		const values = Array.from({ length: 120 }, (_, i) => 150 + (i % 30)).join(' ; ');
+		atelier.create({ kind: 'list', name: 'L', definition: values });
+		atelier.toggleChart('L', null, 'points');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+
+		expect(chart?.textContent).toContain(
+			'Trop d’individus pour un diagramme en points (100 au plus) : 120 ici. Prends l’histogramme.'
+		);
+		await page.getByRole('button', { name: 'Voir l’histogramme', exact: true }).click();
+		await settle();
+		expect(atelier.chartOf('L')).toEqual({ partner: null, kind: 'histogramme' });
+	});
+
 	it('le diagramme nomme sa liste, et la partenaire des effectifs', async () => {
 		const atelier = new Atelier();
 		atelier.create({ kind: 'list', name: 'L', definition: '2 ; 3' });

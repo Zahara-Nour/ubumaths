@@ -971,8 +971,9 @@
 		const root = action.id.split(':')[0];
 		// Diagramme en bâtons / en barres (`chart`) ou circulaire (`pie`, Q88) :
 		// même destination, l'onglet Données (revue : `pie` menait à Calcul)
-		// L'histogramme réglable (lois-post-bac, L3b) aussi
-		const isChart = root === 'chart' || root === 'pie' || root === 'histogram';
+		// L'histogramme réglable (lois-post-bac, L3b) et le diagramme en points (L3c) aussi
+		const isChart =
+			root === 'chart' || root === 'pie' || root === 'histogram' || root === 'dotplot';
 		// Retirer un diagramme ne mène nulle part : on reste où l'on est
 		const chartShown = isChart && atelier.chartOf(object.name) !== undefined;
 		// A5 : ce qui se VOIT ailleurs (nuage, diagramme) y emmène, comme « Tracer »
@@ -989,7 +990,12 @@
 		if (shownInFigure) revealView('figure');
 
 		if (isChart) {
-			const what = root === 'histogram' ? 'Histogramme' : 'Diagramme';
+			const what =
+				root === 'histogram'
+					? 'Histogramme'
+					: root === 'dotplot'
+						? 'Diagramme en points'
+						: 'Diagramme';
 			announce(
 				atelier.chartOf(object.name)
 					? `${what} de ${object.name} affiché dans l’onglet Données.`
