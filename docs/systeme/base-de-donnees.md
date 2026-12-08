@@ -799,7 +799,11 @@ VIP, récompenses hebdomadaires). Détail : [jeux-et-economie.md](jeux-et-econom
 `student_buddies` (le Palotin) et `srs_review_sessions` (séances de révision, qui portent le
 forfait du Palotin) ne s'écrivent que par le serveur (client service) : l'élève n'y a plus que la
 lecture (migration `20261017090100`, qui ajoute aussi les colonnes de la Constance Royale
-hebdomadaire `constance_week_start` et `constance_days_this_week`, 0 à 7).
+hebdomadaire `constance_week_start` et `constance_days_this_week`, 0 à 7). Depuis la migration
+`20261208091309`, tout profil élève reçoit sa ligne à la création, Palotin tiré au hasard, par le
+trigger `assign_default_palotin` (SECURITY DEFINER, AFTER INSERT ON `profiles`) ; `chosen_at` (vide
+= tiré, pas choisi) et `choice_reminder_dismissed_at` (bandeau fermé) se lisent comme le reste de la
+ligne.
 `student_mathoux` (migration `20261017090200`) est la mémoire des Mathoux de la Chatterie : par
 élève et par notion de l'arbre, le meilleur stade atteint (`chaton`, `matou`, `grand_matou`, qui
 ne redescend jamais), les niveaux étoilés (`starred_grades`, codes de grade, 20 au plus) et la
