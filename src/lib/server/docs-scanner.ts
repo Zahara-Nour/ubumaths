@@ -1,14 +1,29 @@
-import type { DocumentMetadata } from './markdown-parser';
+import { posix } from 'node:path';
+import { splitFrontmatter } from './markdown-parser.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
 
-const logger = createServerLogger('server/docs-scanner');
+// Types
+
+/** Une doc de la navigation : chemin dans sa rubrique, titre. */
+export interface DocEntry {
+	path: string;
+	title: string;
+}
 
 export interface DocCategory {
 	name: string;
 	icon: string;
 	path: string;
-	docs: DocumentMetadata[];
+	docs: DocEntry[];
 }
+
+/** Ce qu'une adresse de la page désigne : une doc, ou un dossier sans README. */
+export type ResolvedDocPath =
+	{ kind: 'doc'; file: string } | { kind: 'dossier'; dir: string; files: string[] };
+
+// Constantes
+
+const logger = createServerLogger('server/docs-scanner');
 
 /**
  * Les `.md` de `docs/`, embarqués dans le code serveur et chargés à la demande.
@@ -23,15 +38,10 @@ const DOC_FILES = import.meta.glob<string>('/docs/**/*.md', {
 
 const DOCS_PREFIX = '/docs/';
 
-/**
- * Le texte d'un `.md` de `docs/` (`systeme/atelier.md`, `README.md`), ou `null`.
- * Seuls les fichiers embarqués se lisent : un chemin avec `..` n'en est pas un
- * (finding M7, lecture hors de `docs/`).
- */
-export async function readDocFile(relativePath: string): Promise<string | null> {
-	const load = DOC_FILES[DOCS_PREFIX + relativePath];
-	return load === undefined ? null : await load();
-}
+/** Les `.md` embarqués, en chemins sous `docs/` (`systeme/atelier.md`). */
+export const DOC_KEYS: readonly string[] = Object.keys(DOC_FILES).map((key) =>
+	key.slice(DOCS_PREFIX.length)
+);
 
 /**
  * Rubriques connues : les dossiers de `docs/` (README de `docs/`), dans
@@ -46,6 +56,39 @@ const CATEGORY_CONFIG: Record<string, { name: string; icon: string; order: numbe
 };
 
 const DEFAULT_CATEGORY_ORDER = 99;
+
+// Functions
+
+/**
+ * Le texte d'un `.md` de `docs/` (`systeme/atelier.md`, `README.md`), ou `null`.
+ * Seuls les fichiers embarqués se lisent : un chemin avec `..` n'en est pas un
+ * (finding M7, lecture hors de `docs/`).
+ */
+export async function readDocFile(relativePath: string): Promise<string | null> {
+	const load = DOC_FILES[DOCS_PREFIX + relativePath];
+	return load === undefined ? null : await load();
+}
+
+/**
+ * Ce que désigne une adresse de la page (`systeme/auth`, `systeme/python/`) parmi les
+ * docs `keys` : la doc (`.md` ajouté), le README d'un dossier, ou la liste d'un dossier
+ * qui n'en a pas. La racine (`''`) est l'accueil de la page, pas une doc.
+ */
+export function resolveDocPath(path: string, keys: readonly string[]): ResolvedDocPath | null {
+	const clean = posix
+		.normalize(path)
+		.replace(/^\.\/?/, '')
+		.replace(/\/$/, '');
+	if (clean === '' || clean === '.' || clean.startsWith('..')) return null;
+
+	const asDoc = clean.endsWith('.md') ? clean : `${clean}.md`;
+	if (keys.includes(asDoc)) return { kind: 'doc', file: asDoc };
+	const readme = `${clean}/README.md`;
+	if (keys.includes(readme)) return { kind: 'doc', file: readme };
+
+	const files = keys.filter((key) => key.startsWith(`${clean}/`)).sort();
+	return files.length > 0 ? { kind: 'dossier', dir: clean, files } : null;
+}
 
 /** Nom affiché d'une rubrique, d'après son dossier. */
 export function docCategoryName(dirName: string): string {
@@ -91,17 +134,17 @@ export function filterDocCategories(
 
 /** Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). */
 export async function scanDocumentation(): Promise<DocCategory[]> {
-	const byCategory = new Map<string, DocumentMetadata[]>();
+	const byCategory = new Map<string, DocEntry[]>();
 
-	for (const [key, load] of Object.entries(DOC_FILES)) {
-		const [categoryName, ...rest] = key.slice(DOCS_PREFIX.length).split('/');
+	for (const key of DOC_KEYS) {
+		const [categoryName, ...rest] = key.split('/');
 		// Les fichiers à la racine de `docs/` (README.md) ne sont dans aucune rubrique.
 		if (rest.length === 0) continue;
 		const docPath = rest.join('/');
 		try {
-			const content = await load();
+			const content = await DOC_FILES[DOCS_PREFIX + key]();
 			const docs = byCategory.get(categoryName) ?? [];
-			docs.push(extractQuickMetadata(content, categoryName, docPath));
+			docs.push({ path: docPath, title: docTitle(content, docPath) });
 			byCategory.set(categoryName, docs);
 		} catch (error) {
 			logger.error(`Error reading ${key}:`, error);
@@ -118,7 +161,7 @@ export async function scanDocumentation(): Promise<DocCategory[]> {
 }
 
 /** README d'abord, puis les moins profonds, puis par titre. */
-function sortDocs(docs: DocumentMetadata[]): DocumentMetadata[] {
+function sortDocs(docs: DocEntry[]): DocEntry[] {
 	return docs.sort((a, b) => {
 		const aIsReadme = a.path.endsWith('README.md');
 		const bIsReadme = b.path.endsWith('README.md');
@@ -133,43 +176,9 @@ function sortDocs(docs: DocumentMetadata[]): DocumentMetadata[] {
 	});
 }
 
-/**
- * Quick metadata extraction without full parsing
- */
-function extractQuickMetadata(content: string, category: string, path: string): DocumentMetadata {
-	// Extract title - prefer ## heading over # if first is a filename
-	const h1Match = content.match(/^#\s+(.+)$/m);
-	const h1Title = h1Match ? h1Match[1].replace(/\p{Emoji}/gu, '').trim() : null;
-
-	// If H1 looks like a filename (contains .md or _), try to find a better H2
-	let title = h1Title || path.replace('.md', '');
-	if (h1Title && (h1Title.includes('.md') || h1Title.includes('_'))) {
-		const h2Match = content.match(/^##\s+(.+)$/m);
-		if (h2Match) {
-			title = h2Match[1].replace(/\p{Emoji}/gu, '').trim();
-		}
-	}
-
-	// Extract status
-	const statusMatch = content.match(/\*\*Status\*\*\s*:\s*(.+)/);
-	const status = statusMatch ? statusMatch[1].trim() : undefined;
-
-	// Extract last updated
-	const dateMatch = content.match(/\*\*(?:Last Updated|Dernière mise à jour)\*\*\s*:\s*(.+)/i);
-	const lastUpdated = dateMatch ? dateMatch[1].trim() : undefined;
-
-	return {
-		path,
-		title,
-		category: category.charAt(0).toUpperCase() + category.slice(1),
-		status,
-		lastUpdated
-	};
-}
-
-/** Le texte d'une doc d'une rubrique ; erreur si elle n'est pas embarquée. */
-export async function getDocumentContent(categoryPath: string, docPath: string): Promise<string> {
-	const content = await readDocFile(`${categoryPath}/${docPath}`);
-	if (content === null) throw new Error(`Document not found: ${categoryPath}/${docPath}`);
-	return content;
+/** Titre d'une doc : son premier titre de niveau 1, sinon le nom du fichier. */
+function docTitle(content: string, path: string): string {
+	const h1 = splitFrontmatter(content).body.match(/^#\s+(.+)$/m);
+	const title = h1?.[1].replace(/\p{Extended_Pictographic}/gu, '').trim();
+	return title || posix.basename(path, '.md');
 }

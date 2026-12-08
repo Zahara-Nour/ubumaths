@@ -73,7 +73,6 @@ couvre:
   - src/lib/utils/fractional-indexing.ts
   - src/lib/utils/french-math.ts
   - src/lib/utils/latex-syntax-adapter.ts
-  - src/lib/utils/markdown.ts
   - src/lib/utils/mathlive-fonts.ts
   - src/lib/utils/search.ts
   - src/lib/utils/skeleton-detector.ts
@@ -450,12 +449,11 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - `fractional-indexing.ts` — Ce qu'il fait : `getPositionBetween(avant, après)` : position d'insertion sans renuméroter · Appelants : kanban (`/organisation/kanban/[boardId]`) · Doc du domaine : — (organisation)
 - `french-math.ts` — Ce qu'il fait : Nombres d'un LaTeX à la française (`{,}`, espaces fines dès 5 chiffres, option `minDigits`) ; `toLocaleDecimal` garde le point en anglais ; `withDigitGrouping` pose les espaces sans toucher au séparateur · Appelants : questions, saisie à trous, rendu markdown, générateurs LaTeX/Typst · Doc du domaine : [ubumark.md](ubumark.md)
 - `latex-syntax-adapter.ts` — Ce qu'il fait : `$$…$$` sur une ligne → `$…$` (ancienne syntaxe MathDisplay) · Appelants : `ChatBot`, `TutorChat`, `QuestionPreviewCard`, `OrderingInput` · Doc du domaine : —
-- `markdown.ts` — Ce qu'il fait : `addHeaderIds(html)` : `id` unique sur les `<h2>`…`<h6>` · Appelants : `/dashboard/admin/docs`, `server/markdown-parser.ts` · Doc du domaine : —
 - `mathlive-fonts.ts` — Ce qu'il fait : Bascule KaTeX ↔ Shantell ↔ Luciole (feuille de surcharge, `fontsDirectory`) ; en Luciole, barres à 0,1 em et formules grossies de 1/0,9 (`.ML__latex`), parce que les glyphes du jeu sont réduits à 0,9 : Luciole est ~10 % plus haute que les hauteurs de KaTeX avec lesquelles MathLive place racines et exposants ; en Shantell, barres de fraction et de racine au trait des lettres (0,068 em, bouts arrondis), la racine dépasse et se referme par un petit trait : règles ajoutées à la feuille partagée des champs MathLive ; le mode texte (`\text`, `\textbf`) passe en Shantell Sans Light/Bold, la police de texte des PDF (`--text-font-family` posée par `static/mathlive-fonts-shantell.css`, sinon MathLive prend la police système) · Appelants : `/dev/polices` et réglage « Lecture facilitée » (Luciole) · Doc du domaine : § 1
 - `search.ts` — Ce qu'il fait : Nettoie et valide une recherche (longueur minimale 2) · Appelants : `server/exercise-assignments.ts` · Doc du domaine : —
 - `skeleton-detector.ts` — Ce qu'il fait : Squelette de chargement selon la route (`dashboard`, `list`, `form`, `default`) · Appelants : layout racine, layout du dashboard · Doc du domaine : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)
 - `storage.ts` — Ce qu'il fait : `storageUrl(bucket, path)` : URL publique Supabase Storage depuis `PUBLIC_SUPABASE_URL` · Appelants : démineur, 2048 · Doc du domaine : —
-- `string.ts` — Ce qu'il fait : `slugify` (accents retirés) · Appelants : `markdown.ts`, `server/markdown-parser.ts` · Doc du domaine : —
+- `string.ts` — Ce qu'il fait : `slugify` (accents retirés) · Appelants : `exercises/slug-generator.ts` · Doc du domaine : —
 - `worksheet-constants.ts` — Ce qu'il fait : Libellés, icônes, variantes de statut des fiches ; `formatMinutes(minutes)` · Appelants : `MetadataCards` · Doc du domaine : [fiches-et-pdf.md](fiches-et-pdf.md)
 
 ### Racine de `src/lib/` et dossiers isolés
