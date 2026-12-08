@@ -265,6 +265,16 @@ Regrouper une liste de nombres en classes : `.classes L pas 5` (largeur 5, la pr
 
 _Vérifié le 2026-12-08._
 
+### `.centrer` et `.tirer` (lois post-bac, PR L3h)
+
+`.centrer L` crée la liste `Z` (le nom libre suivant si `Z` est pris) : z = (x − x̄) / σ, au millième ; `.centrer L avec s` divise par s (n − 1), `avec σ` dit le défaut. Réponse : « L centrée réduite → Z : z = (x − x̄) / σ, au millième », puis « moyenne x̄ = 5 ; écart type σ = 2 (division par n) » (`≈` quand la valeur ne tombe pas au millième). Une case vide de L reste vide dans Z (les deux listes restent appariées par ligne). Refus : liste de mots, écart type nul (« Toutes les valeurs de K sont égales… »), `avec s` sur une seule valeur.
+
+`.tirer L 5` crée une liste de 5 individus tirés **sans remise** ; `.tirer L 5 avec remise` pour l'autre (`sans remise` dit le défaut). Réponse : « 5 individus tirés au hasard sans remise dans L (graine 42) → M ». Les entrées sont recopiées telles que tapées (`1/3`, les mots d'une liste qualitative). Refus : nombre absent, nul ou décimal ; plus que l'effectif sans remise (« L n'a que 8 individus : … ou écris .tirer L 10 avec remise. ») ; plus de 200 individus ; case vide ou illisible dans L (comme `.filtrer`).
+
+Les deux servent aussi `pnpm math`, la liste créée écrite sous le texte (`Z = −1,5 ; …`) (`atelier/center-draw.ts`).
+
+_Vérifié le 2026-12-08._
+
 ### `.échantillons` (théorème central limite, lois post-bac, PR L3g)
 
 Deux écritures : `.échantillons L M 50 100` (valeurs L, probabilités M, N échantillons, taille n) et `.échantillons X 1000 30` (la loi retenue de X, tirée comme par `.confiance X` : Student, khi-deux et somme refusés ; une variable sans loi : « X n’a pas de loi : écris d’abord sa loi … »). Trois mots dont le premier n'est pas une liste : la loi retenue ; deux listes et un seul nombre : l'usage, qui dit les deux écritures. N et n de 1 à 1000. Sous l'histogramme, dans l'Atelier seul : « Courbe N(μ ; σ²/n) », le curseur n, « Revenir » et « Écrire » (qui ajoute la même commande au n du curseur) ; voir [statistiques.md](statistiques.md).
