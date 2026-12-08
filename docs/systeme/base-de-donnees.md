@@ -701,12 +701,13 @@ _Vérifié le 2026-12-08._
   l'ancienne `category_key` a été supprimée par `20261104224856_automaths_fin_ancienne_forme`
   ([ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)).
 - `series.items` et `test_sessions.items` (jsonb, ex-`categories`, renommées par
-  `20261104224856_automaths_fin_ancienne_forme`) : lignes `{templateId, quantity, delay}`
+  `20261104224856_automaths_fin_ancienne_forme`) : lignes `{templateId, quantity, delay}`, plus
+  `variations` et `choiceVariations` facultatives (`seriesItemSchema`, `src/lib/validation/series.ts`)
   ([ADR 0035](../adr/0035-une-serie-enregistre-des-modeles.md)), au moins une par série
   (`series_items_non_empty`). Les anciennes lignes `{category: {theme, domain, subdomain, level}, …}`
   ont été converties par `20261104204345_series_lignes_par_modele` ; `src/lib/server/series-lines.ts`
   ne lit que la forme par modèle.
-- `question_templates` n'a plus de thème / domaine / sous-domaine (même migration) : un modèle est
+- `question_templates` n'a plus de thème / domaine / sous-domaine (`20261104224856`) : un modèle est
   rangé par `classification_node_id` dans l'arbre des notions ; dans la vue `resources`, son
   sous-titre est son chemin dans l'arbre (« branche · notion · sous-notion »).
 - `test_sessions` / `test_answers` : passages de séries. Une policy RESTRICTIVE interdit à un
@@ -721,6 +722,8 @@ qui lui est affectée (`student_can_read_evaluation`, archivée lisible depuis `
 
 Code : `src/lib/server/` (`evaluations.ts`, `evaluation-attempts.ts`, `test-mode.ts`), `src/routes/api/evaluations`, `src/routes/api/tests`.
 
+_Vérifié le 2026-12-08._
+
 ### Dictionnaire (mots mathématiques)
 
 Les mots mathématiques et leurs définitions par niveau (ADR 0022) : `dictionary_entries`, et
@@ -730,6 +733,8 @@ chargement serveur `src/lib/server/dictionary/load.ts` ; affichage : glossaire p
 cliquables (`src/lib/dictionary/`). Chaque entrée a une adresse fixe `slug` (`/glossaire/<slug>`),
 posée à la création et figée par le trigger `dictionary_entries_slug` (droits de l'appelant) :
 détail dans [dictionnaire.md](dictionnaire.md).
+
+_Vérifié le 2026-12-08._
 
 ### Révisions (SRS)
 
@@ -755,6 +760,8 @@ avait assigné un paquet) ; **seul le serveur écrit**
 Une révision écrit FSRS d'abord, puis `skill_attempts` : si FSRS échoue, rien n'est enregistré. Code :
 `src/lib/server/srs/`, `src/routes/api/srs`, `src/routes/api/skill-attempts`.
 
+_Vérifié le 2026-12-08._
+
 ### Python
 
 Exercices, fichiers et carnets Python, exécutés dans le navigateur (Pyodide). Détail : [python/](python/README.md).
@@ -764,14 +771,18 @@ Exercices, fichiers et carnets Python, exécutés dans le navigateur (Pyodide). 
   `python_notebook_assignments`, `python_notebook_checkpoint_runs`.
 - `python_submission_server_verdicts` (verdicts de la re-vérification serveur, abandonnée par
   l'[ADR 0010](../adr/0010-pas-de-reverification-serveur-python.md)) : vide et inerte, **supprimée**
-  (accord du 2026-10-13) avec `run_flag_stale_python_rechecks` (migration `20261016103000`).
+  avec `run_flag_stale_python_rechecks` (migration `20261016103000`).
 
 Accès : l'élève lit et soumet ses propres soumissions, le professeur lit celles de tous les élèves.
 Un carnet est lu par son auteur, par l'élève à qui il est assigné (`is_notebook_assigned_to_student`,
-adhésion active), par le professeur ; seul le professeur rend un carnet public ou modèle (policies
-RESTRICTIVE `python_notebooks_public_par_le_prof_*`, `20261004213000`).
+adhésion active), par le professeur (carnets publics, et carnets des élèves inscrits dans une classe,
+`is_teacher_of_student`), par l'admin (tous) ; seuls le professeur et l'admin rendent un carnet public
+ou modèle (policies RESTRICTIVE `python_notebooks_public_par_le_prof_*`, `is_teacher_or_admin()`,
+`20261004213000`).
 
 Code : `src/routes/api/python-exercises`, `src/routes/api/python-notebooks`, `src/routes/(protected)/python-notebook`.
+
+_Vérifié le 2026-12-08._
 
 ### Messagerie, notifications, modération
 
@@ -814,6 +825,8 @@ plus d'un jour, que le cron du dimanche retire.
 Code : `src/lib/stores/chat.svelte.ts`, `src/lib/server/student-inbox.ts`, `src/lib/server/notifications.ts`,
 `src/routes/api/chat`, `src/routes/api/messages`, `src/routes/api/moderation`.
 
+_Vérifié le 2026-12-08._
+
 ### Marché (échanges entre élèves)
 
 Annonces et échanges de cartes VIP et de gidouilles. `marketplace_listings` → `marketplace_proposals`
@@ -836,6 +849,8 @@ Annonces et échanges de cartes VIP et de gidouilles. `marketplace_listings` →
 Tests : `marketplace-trades-garde`, `echanges-delai-confirmation`, `realtime-trade-prive` (dans
 `tests/integration/`). Code : `src/lib/server/marketplace/`, `src/routes/api/marketplace`,
 `src/lib/stores/tradeRealtime.svelte.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Jeux, défis et récompenses
 
@@ -945,7 +960,7 @@ service ; plus de policy d'insertion pour l'élève ; le prof la valide, l'admin
 (migration `20261016100500`, test `tests/integration/enigmes-solutions-a-part.test.ts`) ; le
 code ne lit et n'écrit plus qu'elle (`src/lib/server/riddle-solutions.ts`, client service pour
 l'élève). `riddles` ne porte plus ni `answer` ni `correction` : colonnes, déclencheur de
-recopie et sa fonction supprimés (étape C, `20261016100800`, après v0.25.0) ; la migration
+recopie et sa fonction supprimés (`20261016100800`) ; la migration
 refait la réconciliation et s'annule si une énigme n'a pas sa solution identique.
 `mathemo_scores`, `minesweeper_student_achievements`, `minesweeper_player_stats`,
 `marketplace_listing_views`, `game_2048_scores` : lecture par soi seul, prof et admin compris
@@ -954,6 +969,8 @@ refait la réconciliation et s'annule si une énigme n'a pas sa solution identiq
 `tests/integration/frontiere-ecole-2048-multijoueur.test.ts`).
 Code : `src/lib/server/games/`, `src/lib/server/achievements/`, `src/routes/api/games`,
 `src/routes/api/riddles`, `src/routes/api/rewards`.
+
+_Vérifié le 2026-12-08._
 
 ### Google Classroom
 
