@@ -25,6 +25,7 @@ couvre:
   - src/lib/components/AgeQuestionDialog.svelte
   - src/lib/components/MyPasswordInput.svelte
   - src/lib/utils/passwordStrength.ts
+verifie: 2026-12-08
 ---
 
 # Comptes, classes et écoles (admin et prof)
@@ -52,7 +53,7 @@ couvre:
 > `dashboard/teacher/settings/google` → [outils-prof.md](outils-prof.md) ; `api/admin/health-stats`
 > et les widgets admin → [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).
 >
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -358,7 +359,8 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
 - Journal d'un élève (récompenses) : `src/routes/(protected)/dashboard/teacher/students/[studentId]/journal/+page.server.ts`,
   ouvert par l'icône à côté du nom ou depuis le suivi (`?depuis=suivi`, retour vers le suivi).
 - Chatterie d'un élève (lecture seule) : `src/routes/(protected)/dashboard/teacher/students/[studentId]/chatterie/`,
-  même garde que le journal (`verifyTeacherStudentWithRole`) ; voir [mathoux.md](mathoux.md#vue-du-professeur).
+  prof seul (`requireRole(locals, 'teacher')`, le journal admet aussi l'admin) puis
+  `verifyTeacherStudentWithRole`, comme le journal ; voir [mathoux.md](mathoux.md#vue-du-professeur).
 
 ### Élève et tous les comptes
 
@@ -530,7 +532,7 @@ Validation des entrées (400 avant toute requête, puis écriture normalisée) :
 Panne du serveur pendant l'import : `import-students/__tests__/panne-serveur.test.ts`.
 Panne de la recherche d'utilisateurs : `src/routes/api/admin/search-users/__tests__/panne.test.ts`.
 Aucun test trouvé pour : le reste de l'import d'élèves (profil existant, doublons), l'envoi du
-courriel de bienvenue, `add-to-class` et `remove-from-class`.
+courriel de bienvenue ; `add-to-class` et `remove-from-class` n'ont que les tests cités plus haut.
 
 ## Décisions
 
