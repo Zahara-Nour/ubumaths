@@ -4,6 +4,9 @@ Décidé avec David le 2026-12-08 : une doc ne paraît sur la page Documentation
 **revérifiée** contre le code, avec `verifie: AAAA-MM-JJ` dans son en-tête (convention :
 [docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)). Ordre : les systèmes les plus touchés d'abord.
 Les lots ne touchent que la doc : commits directs sur `main`, en parallèle de la PR 1 (lecture).
+⚠️ Les agents travaillent dans le worktree détaché `ubumaths-wt-page-documentation-lots`, JAMAIS dans
+le dépôt principal (fichiers non commités = `pull` des autres sessions bloqué, 2026-12-08) ; la session
+copie leurs docs dans `main` (fusion à trois si `main` a bougé) et commite aussitôt.
 
 ## Méthode (consigne de chaque lot)
 
@@ -72,8 +75,12 @@ d'élèves ; sonnet sinon).
 
 ## Suivi
 
-| Lot | État                                                                                                                                                                             | Commit     |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| L01 | fait ; ⚠️ chemins, symboles et ~30 nombres vérifiés, mais ~2 500 lignes de comportements relues sans confrontation phrase par phrase → `verifie:` à retirer ou 2e passe découpée | d533692825 |
-| L02 | fait (6 docs)                                                                                                                                                                    | 5053aa120b |
-| L03 | fait ; aucune faille ; à noter : le prof peut écrire `status` et `school_id` de tout profil sauf le sien, admin compris (policy « Teachers and admins can update user status »)  | c803e52be5 |
+| Lot | État                                                                                                                                                                                                                                                                       | Commit     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| L01 | fait ; ⚠️ chemins, symboles et ~30 nombres vérifiés, mais ~2 500 lignes de comportements relues sans confrontation phrase par phrase → `verifie:` à retirer ou 2e passe découpée                                                                                           | d533692825 |
+| L02 | fait (6 docs)                                                                                                                                                                                                                                                              | 5053aa120b |
+| L03 | fait ; aucune faille ; à noter : le prof peut écrire `status` et `school_id` de tout profil sauf le sien, admin compris (policy « Teachers and admins can update user status »)                                                                                            | c803e52be5 |
+| L04 | `base-de-donnees.md` corrigée (~30 erreurs d'accès), sans `verifie:` (9 points non confrontés) ; `base-de-donnees-tables.md` générée (`pnpm db:doc`) et à jour → affichage sans date à prévoir                                                                             | 62f961cdaf |
+| L05 | 5 docs avec `verifie:` ; ⚠️ faille : `get_message_context_for_moderation` (prof/admin, tout message, sans plafond) ; bugs : `rag_hybrid_search` lit `content_tsv` absent, temps réel des succès mort, canal `chat-<id>` jamais quitté, présence sans suivi à la 1re visite | d33613553e |
+| L06 | `export-competences` avec `verifie:` ; `cours-et-chapitres`, `fiches-et-pdf` corrigées sans `verifie:` (à découper)                                                                                                                                                        | 31f952bb34 |
+| L07 | 5/8 avec `verifie:` ; `coquille-et-caches`, `serveur`, `carte-des-fonctionnalites` corrigées sans                                                                                                                                                                          | 3d19fb1da4 |
