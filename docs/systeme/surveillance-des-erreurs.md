@@ -29,7 +29,7 @@ couvre:
 > [serveur.md](serveur.md) (conventions d'endpoint, limites de débit, tâches planifiées),
 > [conformite/rgpd.md](conformite/rgpd.md) (durées de conservation).
 >
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`).
+> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`) ; fichiers, routes, limites de débit, plafonds Zod et constantes relus le 2026-12-08, le reste du comportement pas toutes phrases reconfrontées.
 
 ## À quoi ça sert
 
@@ -474,8 +474,3 @@ Rien d'autre ne teste `freezeDetection.ts` (ni les gels, ni le battement) ni les
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
-
-### Points non vérifiés
-
-- Doc admin : lecture de `docs/` sur le disque au moment de la requête ; non vérifié que ces
-  fichiers sont présents dans le déploiement Vercel.
