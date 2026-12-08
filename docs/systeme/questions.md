@@ -1001,14 +1001,16 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
 
 0. Vide → `empty`. Nature `intervalles` → sa chaîne. Puis **garde de complexité**
    (`isAnswerTooComplex`) : une écriture démesurée est `incorrect` **avant** toute lecture.
-   Puis `equation`, `vecteur`, `matrice`, `primitive` / `solution-ed` : chacune sa chaîne.
+   Puis égalité de rapports (Thalès), `equation`, `vecteur`, `matrice`, `primitive` / `solution-ed` :
+   chacune sa chaîne.
    Nature `resolution` : sa chaîne AVANT la garde de complexité (plusieurs lignes dépassent
    vite la longueur d'une réponse), le juge mesure chaque ligne ; de même pour la nature
    `droite-parametrique`.
-   Case « figure » (`blank.construction`), juste après le vide : `judgeConstruction`. Principes
+   Case « figure » (`blank.construction`), juste après le vide et le bouton « impossible » :
+   `judgeConstruction`. Principes
    (verdict du conseil, chantier `geometrie-validation` clos le 2026-11-19, journal archivé dans
    `docs/archive/wip/geometrie-validation-progress.md`) : juger le **résultat**, jamais les gestes
-   (aucun geste enregistré : aucune réponse d'élève n'est conservée) ; vérifier des **propriétés**,
+   (aucun geste enregistré : la réponse est la figure finale) ; vérifier des **propriétés**,
    pas comparer à une figure attendue (plusieurs bonnes figures : le carré d'un côté ou de l'autre de
    [AB]) ; objets de l'élève retrouvés par leurs **coordonnées** (aimantation aux nœuds), pas par des
    identifiants ; **tout-ou-rien**, avec le message de la première vérification ratée. Chaque
@@ -1047,7 +1049,7 @@ grise pas « Valider » (`FlashCard`, `QuestionCard` ; la version publique porte
    prolongé au-delà d'un sommet pris au croisement mesure ce qu'il montre. [AB] doit être un trait de la
    figure (erreur de l'auteur sinon). Hors palette (compas, point) : faux, sans
    message. Erreurs de l'auteur : A ou B absents ou confondus, C ou D déjà dans la figure, [AB] pas au mm
-   près, fenêtre absente, côté plus long que la règle, la figure hors de la fenêtre des deux côtés ;
+   près (carré), fenêtre absente, côté plus long que la règle, la figure hors de la fenêtre des deux côtés ;
    quadrillage, autre vérification, palette autre : refus du parseur. Correction : [BC], [CD], [DA] du
    côté où l'élève a le plus tracé (sinon le plus haut), les deux règles (B vers C, A vers D,
    `solutionRulers`), les perpendiculaires et les deux angles droits (`solutionTriangle` rend une
@@ -1101,14 +1103,16 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (`ruledGraduationOf`), et C se juge avec D construit. Messages, dans l'ordre : hors palette → faux sans
    message ; rien autour de la droite donnée → « Trace les côtés du losange ABCD. » ; « Ta figure n'est
    pas fermée. » ; « Trace un seul losange ABCD. » ; par la diagonale : B à l'œil (« Ton sommet B est
-   placé à l'œil : construis-le avec ton compas. »), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
+   placé à l'œil : construis-le avec ton compas. », ou « Ton compas est ouvert à l'œil… » si un compas
+   piqué en A ou en C y passe, ouvert hors graduation), [AB], [BC], D à l'œil, [CD], [DA] (« Ton côté [BC]
    mesure 4,5 cm au lieu de 5 cm. », ou « … ne mesure pas exactement 5 cm. ») ; par un angle : D hors
    d'un côté d'angle (« Ton sommet D est placé à l'œil : trace [AD] avec le rapporteur. ») ou sur lui sans graduation ni compas
    (« Ton point D est placé à l'œil : arrête [AD] sur une graduation de la règle. »), angle DAB faux
    (mauvaise graduation si 180 − a et un repère centré en A porte [AD)), [AD], C à l'œil, [BC], [DC] ; enfin trait de trop, trait qui dépasse
    (admis : les diagonales dans leurs bouts et, par un angle, le côté d'angle prolongé au-delà de D sur
    [AD)). Erreurs de l'auteur : point donné absent, sommet à construire déjà dans la figure, droite
-   donnée pas tracée, fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
+   donnée pas tracée, [AC] d'une autre longueur que celle écrite, [AB] pas au mm près (par un angle),
+   fenêtre absente, losange plus grand que la règle ou presque plat (hauteur sous
    5 mm), B et D hors de la fenêtre (par la diagonale, les deux doivent tenir), C et D hors de la fenêtre
    ou rapporteur qui ne tient pas des deux côtés (par un angle) ; parseur : côté pas plus long que la
    moitié de la diagonale, autre côté que [AB], angle ailleurs qu'en A, mesure hors de 1° à 179°,
@@ -1147,7 +1151,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    `point A' = …` et `symetrique` y sont permises (`assertLatticePaper` de `judge.ts`, « pas encore sur
    papier triangulaire »), outils segment, point, droite, demi-droite, compas. Une image invariante (droite perpendiculaire à l'axe, cercle
    centré sur l'axe) est déjà tracée : rien à refaire. Un segment posé sur une droite image hors de l'image
-   des segments, droite tracée : trait de trop. Correction : droites et demi-droites
+   des segments, droite tracée : faux (« Ce trait n'est pas à sa place… »). Correction : droites et demi-droites
    dans `solutionLines`, cercles dans `solutionCircles`. **Translation** (outil n° 1, § 1b, 2026-11-30,
    `TranslationCheck`) : `translation de A vers B` (ou `translation E ; F ; G de A vers B`), même juge
    (`judgeSymmetry`, `translationSettingOf`), sur quadrillage, au segment seul (tout autre trait : réponse
@@ -1195,7 +1199,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    déjà pris, point déjà dans la figure, hors de la fenêtre, hors des nœuds (quadrillage) ; sans
    quadrillage, autre chose que `symetrie(A, axe=d)` / `symetrie(A, centre=O)` / `milieu(A, B)` (comme
    la médiatrice, ci-dessous) / `centre(cercle_circonscrit(A, B, C))` (comme le cercle, ci-dessous) /
-   `sommet(parallelogramme(A, B, C), 4)` (A, B, C visibles ; lot 4), ou axe hors de la fenêtre ; deux
+   `sommet(parallelogramme(A, B, C), 4)` (A, B, C visibles ; lot 4) / une rotation, une homothétie ou une
+   translation (ci-dessous) / `intersection(segment(A, C), segment(B, D))` (outil n° 45), ou axe hors
+   de la fenêtre ; deux
    points au même endroit. 4e sommet mal placé, à l'autre intersection des reports (cercle de centre A
    de rayon BC, cercle de centre C de rayon AB) : « Avec ce point, ABCD est croisé : prends l'autre
    intersection. » (`crossedParallelogramFeedback` ; jamais quand cette intersection est un sommet
@@ -1205,8 +1211,8 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    (`plainPaperPointTools`) et dans `outils:`, et le juge n'admet un repère que si la palette l'a ; rien
    de neuf pour « construit » (côté tiré du repère, cercle de centre O par A). Erreurs de l'auteur
    (`rotationSupportError`) : angle non entier, nul ou au-delà de ±180, O ou A cachés, rapporteur posé en O
-   sur [OA) hors de la fenêtre ou fenêtre trop allongée (sauf à 180°), rotation dans une figure composée.
-   Messages (`rotationFeedback`, papier uni seulement) : même distance et angle opposé, « Tu as tourné
+   sur [OA) hors de la fenêtre ou fenêtre trop allongée (sauf à 180°) ; rotation dans une figure composée :
+   refus du parseur. Messages (`rotationFeedback`, papier uni et papier triangulaire ou hexagonal) : même distance et angle opposé, « Tu as tourné
    dans le mauvais sens : … » ; même distance, « L'angle AOA' doit mesurer 50°. » ; bonne direction,
    « OA' doit être égal à OA : garde l'écartement du compas. » ; sinon « Ce point n'est pas à sa place. ».
    Correction (papier uni) : [OA], [OA'] en pointillés codés égaux, arc de l'angle (`PointSolution.angle`,
@@ -1216,7 +1222,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    graduation d'une règle bien posée (0 sur un point construit, vers un point construit ou le long d'un
    trait droit construit) est construit (`rulerLength`, comme le milieu de l'outil n° 38). Erreurs de
    l'auteur (`homothetySupportError`) : rapport non numérique, 0 ou 1, O ou A cachés, OA ou OA' hors du
-   millimètre ou plus longs que la règle, homothétie dans une figure composée ; `outils:` écrit sans `regle`
+   millimètre ou plus longs que la règle ; parseur : homothétie dans une figure composée, `outils:` écrit sans `regle`
    (homothétie) ou sans `rapporteur` (rotation, sauf à 180°) est refusé par le parseur. Un point à l'œil
    ne reçoit le message du milieu (outil n° 38) que s'il est plus près d'un milieu attendu que d'un autre point. Messages
    (`homothetyFeedback`, papier uni seulement) : « O, A et A' doivent être alignés. », « Le rapport est
@@ -1226,7 +1232,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    pas pris) : M' est jugé comme le 4e sommet du parallélogramme ABM'M (reports AM depuis B et AB depuis M,
    ou parallèles à l'équerre) ; le report est déjà dans la palette, `outils:` écrit sans `report` est refusé
    par le parseur. Erreurs de l'auteur (`translationSupportError`) : A, B ou M cachés, M sur la droite (AB)
-   (parallélogramme aplati), translation dans une figure composée. Messages (`translationFeedback`, papier
+   (parallélogramme aplati) ; translation dans une figure composée : refus du parseur. Messages (`translationFeedback`, papier
    uni seulement) : « Tu as fait glisser dans le mauvais sens : la translation va de A vers B. » (point en
    M + BA), « Avec ce point, ABM'M est croisé : prends l'autre intersection. » ; sinon « Ce point n'est pas
    à sa place. ». Correction (papier uni) : [AM], [BM'], [MM'] en pointillés, côtés opposés codés. Vérification
@@ -1254,8 +1260,7 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    unités dans la fenêtre (`throughLineSupportError` ; l'élève pose l'équerre le long de (d) et la glisse
    jusqu'à A, la parallèle en deux équerres : `isSupported` le reconnaît depuis le lot 2b), A ou B invisible, ou médiatrice
    qui n'a pas 2 unités dans la fenêtre (`mediatriceSupportError`, aussi pour `milieu(A, B)` : l'élève y
-   croise deux cercles de même rayon, quel qu'il soit ; avant le lot 9, les cercles de rayon AB devaient
-   s'y couper). Médiatrice et milieu à la règle graduée (outil n° 38, papier uni, `regle` dans `outils:` ;
+   croise deux cercles de même rayon, quel qu'il soit). Médiatrice et milieu à la règle graduée (outil n° 38, papier uni, `regle` dans `outils:` ;
    médiatrice : `droite, regle, point, equerre`, milieu : `regle, point`) : l'élève pose la règle sur [AB],
    son 0 en A ou en B, marque le milieu au Point (aimanté aux graduations du mm, ‹ › le déplacent d'un
    millimètre, `nudgeRulerEnd` forme `point`), puis trace à l'équerre par ce point. Le juge lit la palette
@@ -1266,6 +1271,9 @@ B ; C ; D : DAB = 60` (`BAD` admis, l'angle en A seulement) : [AB] tracé, au mm
    posé sur (AB), ni point de départ ni sur une graduation) : « Ton milieu est placé à l'œil : pose la règle
    sur [AB] et marque-le sur une graduation. » (`midpointEyeballedFeedback`). Erreur de l'auteur : [AB] qui
    ne mesure pas un nombre pair de millimètres ou plus long que la règle (`rulerMidpointError`).
+
+   _Vérifié le 2026-12-08._
+
    **Arcs de cercle** (outil n° 84, `construction/arc.ts`, `judgeArcs`) : `verifier: arc(A, O, B)`, une
    ligne par arc, la forme à reproduire. Réponse `arc(cx;cy;sx;sy;deg)` : centre, départ, angle balayé en
    degrés, signé dans le repère de la figure (positif = sens trigonométrique, comme `arc(A, O, B)` du
