@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3774 (L2h mergée)._
+_Mis à jour le 2026-12-08, phase 0 du lot 3 écrite._
 
 - **État** : lot 1 complet (#3748). **Lot 2 complet** : L2a à L2h mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772, #3773, #3774). Choix de L2g et L2h validés par David (« je suis tes recos »).
-- **Prochaine action** : faire le point avec David sur la suite : lot 3 (D7 : histogramme à classes réglables, boîtes côte à côte, diagramme en points, nuage, carrés des écarts, TCL ; indicateurs de D8), phase 0 à écrire.
-- **En attente de David** : le go pour la phase 0 du lot 3.
+- **Prochaine action** : phase 0 du lot 3 écrite ([lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md)) ; une fois validée, L3a (indicateurs) dans un worktree `ubumaths-wt-lois-post-bac-l3a`.
+- **En attente de David** : réponses à Q-L3-1 à Q-L3-9 (« je suis tes recos » valide tout).
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM).
 - **Worktree / branche** : aucun (retiré après merge).
 
@@ -528,3 +528,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L2f mergée (#3772) (mosaïque sous `.croiser` et sous le test d'indépendance).
 - 2026-12-08 : L2g mergée (#3773) (`.confiance`, intervalles de confiance d'une proportion et d'une moyenne).
 - 2026-12-08 : L2h mergée (#3774) (cent intervalles, « Retirer ») ; lot 2 complet. **Tranché (David, « je suis tes recos »)** : choix de L2g (bornes vers l'extérieur, f = 0 ou 1 refusés) et de L2h (conditions sur la vraie valeur, n ⩾ 30 hors loi normale, n ⩽ 1000, « Retirer » = nouvelle ligne).
+- 2026-12-08 : phase 0 du lot 3 écrite (indicateurs de D8, `.classes` et histogramme réglable, diagramme en points, boîtes côte à côte, nuage aux points qu'on déplace, carrés des écarts, TCL, `.centrer`, `.tirer`) ; questions Q-L3-1 à Q-L3-9 posées à David.
