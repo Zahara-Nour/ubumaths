@@ -5,19 +5,20 @@
 _Mis à jour le 2026-12-08 au soir, en pleine vague (lots par sections)._
 
 - **État** : PR 1 (#3770) mergée, pas en prod. Docs avec `verifie:` : voir `grep -l '^verifie:' docs/systeme -r`
-  (dont `questions`, `python/{architecture,executor-pattern,components}`, `mathast/tidy-spec`).
-  Faits aussi : L50–L52, L61–L64, L71, L76 (en partie). En cours (worktree `…-lots4`) : L17, L77
-  (conformité), L53 (atelier), L65 (ubumark, fin des blocs), L84 (`mathast/README`, sous-dossiers 1/3),
-  L85 (`python/README`, reste).
+  (dont `questions`, `atelier`, `ubumark`, les 8 de `conformite/`, `python/*`, `grapheur`, `statistiques`,
+  `calculatrice`, `blockly`…). Sans `verifie:` hors programmes : `mathast/README` (reste L73, L80–L83),
+  `buddy-palotins` (L96), `jeux-et-economie` (L97), `mathoux` (L98), `utilitaires-et-demos` (L99), tous en
+  cours dans `…-lots4` ; `base-de-donnees-tables` est générée (pas de lot).
   · **Prochaine action** : à chaque lot fini, `git pull`, copier par fusion à trois (base = commit de la
-  dernière synchro du fichier, jamais une copie aveugle), commit, recopier le fichier de `main` dans
-  `…-lots4`. Restent : L54–L56, L66, sous-dossiers 2/3 et 3/3 puis L72–L83 (`mathast/README`), L78–L79,
-  docs sans `verifie:` de L08–L11 à découper ; puis PR 2 (tri en prod).
-  · **En attente de David** : spec des Palotins à garder ailleurs (L09) ? `db:neuf` (base locale en
-  retard sur `20261128135334`) ? D47 (`flag_stale_python_rechecks` absent de pg_cron en prod) ?
-  Écarts relevés : T39–T40, L153–L171, M61–M72, V252–V263, C45–C59, D47.
-  · **Pièges** : agents JAMAIS dans le dépôt principal ; UN agent par fichier ; `…-lots`, `…-lots2`,
-  `…-lots3` à retirer (accord de David), tout leur travail est sur `main`.
+  dernière synchro du fichier), commit, recopier le fichier de `main` dans `…-lots4`. Puis L80–L83
+  (`mathast/README`), vague 4 (pratiques L18–L20 ; programmes L21 : méthode à voir avec David), PR 2.
+  · **En attente de David** : spec des Palotins à garder ailleurs (L09) ? `db:neuf` ? D47 ? D49 (services
+  qui reçoivent l'IP des élèves, absents du registre des sous-traitants) ? V264 (page publique de
+  confidentialité : cookies dits httpOnly, âge 11-18 ans) ? V265 (carnet assigné en lecture seule) ?
+  `base-de-donnees-tables` vérifiée d'office en prod ? Méthode pour `programmes/` (L21) ?
+  Écarts relevés : T39–T40, L153–L179, M61–M77, V252–V268, C45–C64, D47–D51.
+  · **Pièges** : agents JAMAIS dans le dépôt principal ; UN agent par fichier ; Edit, jamais de réécriture
+  du fichier entier ; `…-lots`, `…-lots2`, `…-lots3` à retirer (accord de David).
 
 ## Demande de David (2026-12-08)
 
