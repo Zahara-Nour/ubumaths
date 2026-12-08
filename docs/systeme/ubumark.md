@@ -1928,7 +1928,7 @@ indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
 
 _Vérifié le 2026-12-08._
 
-**Formule de tableur** (outil n° 105, chantier [outil-formule-tableur](../wip/outil-formule-tableur-progress.md))
+**Formule de tableur** (outil n° 105, chantier [outil-formule-tableur](../archive/wip/outil-formule-tableur-progress.md))
 — `src/lib/ubumark/__tests__/tableur/` (`tableur-parser`, `tableur-answer`, `tableur-typst`),
 `questions/generator/__tests__/generation-tableur.test.ts`,
 `components/markdown/nodes/__tests__/Tableur.svelte.test.ts`, parcours `e2e/verifs/bloc-tableur.spec.ts` :
@@ -1991,12 +1991,12 @@ genre et son signe (`constantesDe`, `valeursAuSeuil` : `>=10` contre `>10` se d�
 puis `TABLEUR_ESSAIS` = 5 grilles tirées, où chaque cellule nombre reçoit un autre nombre de même genre (entier ; décimal au même nombre de
 chiffres après la virgule, sans zéro final ; même signe), mots inchangés ; graine = empreinte de la
 grille (FNV-1a) : mêmes essais partout. Valeurs comparées (`memeValeur`) : fractions égales, approchées à
-10⁻⁹ près, mots égaux.
+10⁻⁹ près (en relatif), mots égaux.
 
 Réponse : la formule tapée, telle quelle. Attendu (`expectedTableurAnswer`) : JSON de la cellule
 jugée, des cellules écrites et des formules de l'auteur de toutes les cellules `?` (le juge n'a pas
 besoin du bloc). Juge (`jugerFormuleTableur`, `tableurAnswerVerdict`) : la formule de l'élève et
-celle de l'auteur calculées sur la grille affichée puis sur les 5 grilles d'essai, les autres
+celle de l'auteur calculées sur la grille affichée puis sur les grilles d'essai (au seuil, puis tirées), les autres
 cellules `?` prenant la formule de l'auteur (**valeurs justes** : une erreur en B1 ne rend pas C1
 fausse) ; mêmes valeurs partout → juste (`=2*A2`, `=A2+A2`, `=$A$2*2`, `=SOMME(B2:B8)/7` pour
 `=MOYENNE(B2:B8)`). Messages : case vide « Tu n'as écrit aucune formule. » ; plus de 200 caractères
@@ -2028,7 +2028,7 @@ formule. Bloc en erreur : « Tableur indisponible ». Fiche du catalogue : `bloc
 **Échiquier d'un problème** (outil n° 67, chantier [outil-echiquier](../archive/wip/outil-echiquier-progress.md),
 5-001, 6e résolution de problèmes ; méthode de l'IREM de Lorraine) — `src/lib/ubumark/__tests__/echiquier/`
 (`echiquier-parser`, `echiquier-answer`, `echiquier-typst`, `echiquier-griser`), `questions/generator/__tests__/generation-echiquier.test.ts`,
-`components/markdown/nodes/__tests__/Echiquier.svelte.test.ts` :
+`components/markdown/nodes/__tests__/Echiquier.svelte.test.ts`, parcours `e2e/verifs/bloc-echiquier.spec.ts` :
 
 ```echiquier
 lignes: prix unitaire ; masse totale ; prix total
@@ -2125,7 +2125,7 @@ carrés de large et 8 de haut au plus (`MOTIF_LIMITS`) ; une ligne vide au milie
 rangée sans allumette. Cubes : les hauteurs des piles, vue de dessus, comme ` ```cubes ` (première
 rangée AU FOND), un chiffre de 0 à 6 par pile (`.` pour 0), séparés par des espaces ou collés, `/`
 sépare aussi les rangées (`1 2 / 0 1`), 6 piles de large et 6 rangées au plus. Les lignes de dessin n'ont jamais de `:` : jamais prises pour une clé. Refus
-(messages situés, une entrée `mistakes` du catalogue pour chacun) : `pieces:` absente ou inconnue,
+(messages situés ; les plus courants ont une entrée `mistakes` du catalogue) : `pieces:` absente ou inconnue,
 moins de 2 ou plus de 5 étapes, étape vide, caractère inconnu, rangées inégales (jetons, cubes),
 pile de plus de 6 cubes, allumette
 mal placée (parité des rangées et colonnes), dessin d'allumettes sans rangée de coins au bout, dessin
@@ -2160,7 +2160,7 @@ faux), sinon « Le bon nombre de jetons, mais pas la bonne forme. ». Exemple de
 grille de points à 34 px d'écart, un bouton par place d'allumette (zone de toucher en losange, trait
 léger tant qu'elle n'est pas posée) ; cubes, les étapes données en perspective (`Cubes.svelte`,
 l'arête de 1 cm de ` ```cubes `), puis une vue de dessus de cases à chiffre de 34 px (1 à 6, autre
-caractère effacé, « devant » dessous) et, à côté, l'empilement de l'élève en perspective, redessiné
+caractère refusé, « devant » dessous) et, à côté, l'empilement de l'élève en perspective, redessiné
 à chaque chiffre. Clavier : Tab, Entrée, Espace ; « Tout effacer ». Après la
 validation : cadre vert ou rouge (`data-etat`), le message et « Correction : étape N » dessinée (cubes : en perspective).
 Hors question : le même geste, rien de jugé ; `solution: oui` dessine l'étape attendue. Corrigé
@@ -2170,6 +2170,8 @@ points) de la taille de l'écran ; `solution: oui` y dessine l'étape attendue. 
 perspective réduite à 60 % (`cubesPerspectiveTypst` d'`espace-typst.ts`), puis la vue de dessus vide
 (cases de 0,7 cm, « devant ») ; `solution: oui` y écrit les hauteurs. Bloc en erreur :
 « Motif indisponible ». Fiche du catalogue : `block-catalog/motif.ts`.
+
+_Vérifié le 2026-12-08._
 
 **Programme Python exécuté** (outil 49, chantier [outil-python](../archive/wip/outil-python-progress.md))
 — `src/lib/ubumark/__tests__/python-a-ecrire/`, `questions/generator/__tests__/generation-python.test.ts`,

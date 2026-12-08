@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V261 · L168 · M71 · C57 · D47 · T40 · E101
+Derniers numéros : V261 · L168 · M71 · C58 · D47 · T40 · E101
 
 ## Écarts
 
@@ -552,3 +552,4 @@ Derniers numéros : V261 · L168 · M71 · C57 · D47 · T40 · E101
 - C56 · commentaire périmé · atelier · src/lib/atelier/commands.ts : le commentaire de TRANSLATIONS pour expand dit que le registre n'a pas d'expand (faux depuis le 2026-11-29) ; 'vars' et 'fns' restent dans TRANSLATIONS (l. 482, 492), ATELIER_ONLY_COMMANDS (l. 579-580) et les alias (l. 718-719) alors que engine.getCommands() ne les connaît plus (peut-être utiles à .valeurs / .fonctions, line.ts:1734, à trancher). Relevé par le lot L50 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C57 · commentaire périmé · python · Commentaires périmés : playground-executor.svelte.ts dit « state reset between runs » alors que le playground tourne dans l'espace global de Pyodide (worker.md) ; TemplateGallery.svelte:7 annonce une section « Templates Chiphre » jamais rendue ; DebugToolbar.svelte (l. 3-12) décrit un bouton stop absent. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M71 · code mort · python · isPersistentContext(), abstrait dans src/lib/shared/python/execution/base-executor.svelte.ts, n'a aucun appelant hors des classes de test. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C58 · commentaire périmé · ubumark · En-têtes qui citent des journaux archivés sous docs/archive/wip/ : src/lib/ubumark/types/tableur.ts:6 et utils/tableur-calcul.ts:6 (outil-formule-tableur), types/echiquier.ts:6 (outil-echiquier), types/motif.ts:6 (outil-motif-suivant). Même famille que C51. Relevé par le lot L62 de page-documentation, 2026-12-08 · preuve : à la main · à faire
