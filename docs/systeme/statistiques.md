@@ -322,7 +322,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     sans refuser. Khi-deux : tableau observé / attendu / contributions, cases attendues < 5
     signalées (`smallExpected`), jamais regroupées en silence (Q-L2-4). Intervalles
     (`confidence.ts`) : proportion f ± z √(f(1 − f)/n), bornes ramenées dans [0 ; 1] (`clamped`,
-    Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **s** (`sample.ts`) en deux passes
+    Q-L2-5) ; moyenne x̄ ± t s/√n (T(n − 1)) ou x̄ ± z σ/√n. **Branchés à l'Atelier** par `.confiance` (PR L2g,
+    `atelier/confidence-command.ts`, syntaxe dans `atelier-syntaxe.md`) : bornes arrondies vers
+    l'extérieur, lecture sur les intervalles, jamais sur p. **s** (`sample.ts`) en deux passes
     corrigées (juste pour 10⁹ + 0,1 ; 10⁹ + 0,2…). Welch : erreur-type et ν calculés sur des rapports à la plus grande
     valeur (`Math.hypot`, poids w₁ et w₂), aucun carré qui déborde ou s'annule pour s = 10⁻²⁰⁰ ou 10¹⁵⁵.
     Résumé impossible (moyenne ou s non fini, s < 0, valeur non finie) : `RangeError`, jamais le

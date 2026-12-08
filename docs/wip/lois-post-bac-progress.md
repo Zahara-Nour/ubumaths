@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3772 (L2f mergée)._
+_Mis à jour le 2026-12-08, L2g (`.confiance`) en PR._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), L2d-bis (#3767), L2e (#3769) mergées ; **L2f (#3772 : mosaïque sous `.croiser` et sous le test d'indépendance)** mergée.
-- **Prochaine action** : **L2g — `.confiance`** (phase 0 § 2 : intervalles de confiance d'une proportion et d'une moyenne). Worktree `ubumaths-wt-lois-post-bac-l2g`.
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (port libre à vérifier), `test:verifs` avec `VERIFS_PORT=<son port>` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; la loi ouverte par « Ouvrir la loi » ne colorie que le premier événement (limite du lot 1) ; un test d'indépendance a deux `figure.stat-figure` (le dessin, puis la mosaïque).
-- **Worktree / branche** : aucun (retiré après merge).
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a à L2f mergées (#3752, #3753, #3755, #3757, #3762, #3767, #3769, #3772) ; **L2g (`.confiance`)** en PR.
+- **Prochaine action** : merger L2g, puis **L2h — cent intervalles** (phase 0 § 6 : `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois`, tirage à graine, ceux qui manquent la vraie valeur en rouge, bouton « Retirer »). Dernière PR du lot 2.
+- **En attente de David** : rien de bloquant ; deux choix de L2g à lui signaler (bornes arrondies vers l'extérieur ; f = 0 ou 1 refusés), § PR L2g.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (port libre à vérifier), `test:verifs` avec `VERIFS_PORT=<son port>` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; `roundNumber` garde 12 chiffres significatifs (arrondi d'une borne mise à l'échelle : sous 10⁹) ; un test d'indépendance a deux `figure.stat-figure`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2g`, `feat/lois-post-bac-l2g`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -474,6 +474,15 @@ Worktree `ubumaths-wt-lois-post-bac-l2f`, branche `feat/lois-post-bac-l2f` (phas
 - `stat-chart-fit.ts` : la marge gauche d'un nom incliné part du milieu **réel** de la première colonne (`firstCenter`, ≤ 1/2), sans effet sur les bandes égales.
 - Vérifié : 12 tests (`mosaique.test.ts`, dont le nom incliné d'une première colonne étroite, vu rouge sans le correctif), 4 dans `test-khi-deux.test.ts` ; `test:verifs` ordi-chrome (14 du chantier), captures regardées : `.croiser` + Mosaïque, test d'indépendance, téléphone 390 px.
 - Revue (Sonnet) : aucun bloquant. Corrigés : marge d'un nom incliné (ci-dessus), décisions prises pour 400 px seulement, tableau vide. Laissés : pourcentages arrondis dont la somme peut faire 99 ou 101 dans la description ; écarts entre colonnes proportionnels au nombre de colonnes.
+
+## PR L2g — `.confiance` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2g`, branche `feat/lois-post-bac-l2g` (phase 0 § 2, Q-L2-5 (a)).
+
+- `atelier/confidence-command.ts` : `.confiance p ; 58 sur 100`, `.confiance μ ; L` (Student, t écrit avec T(n − 1)), `… ; σ = 1,2` (z), résumé `moyenne ; s ; n`. Données lues par les helpers de `test-command.ts`, exportés (`meanData` et `numericList` prennent la formulation des refus en paramètre, `.test` inchangé). Niveau : n'importe quelle partie, `95 %`, `niveau 99 %`, `0,9` ; un nombre seul n'est un niveau qu'entre 0 et 1. Texte seul (servi aussi par `pnpm math`) ; les cent intervalles dessinés : L2h.
+- **Choix pris sans question (à signaler à David)** : bornes arrondies **vers l'extérieur** à deux chiffres significatifs de la marge, zéros gardés (`[12,10 ; 12,42]`) ; `0 sur 50` et `50 sur 50` **refusés** (la formule rend un point), cas que la phase 0 ne prévoyait pas.
+- Revue (Sonnet) : aucun bloquant, `.test` inchangé. Corrigés : niveau qui s'écrirait 0 % ou 100 % refusé ; moyenne trop grande devant la marge (10¹² ± 0,4 rendait un point) refusée ; `MEAN_USAGE` dit comment écrire le niveau ; décimales bornées à 20. Laissés (voulus) : un nombre seul de ]0 ; 1[ est toujours un niveau (`.confiance μ ; 0,5 ; L` = 50 %, dit dans le titre) ; 0 et 1 sans décimales seulement pour une borne ramenée.
+- Vérifié : 23 tests (`intervalle-confiance.test.ts`), suites atelier / conduite / math-terminal vertes, `test:verifs` ordi-chrome (`.confiance`), captures regardées (ordinateur, téléphone 390 px).
 
 ## Références
 
