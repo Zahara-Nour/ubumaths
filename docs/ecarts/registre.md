@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V261 · L168 · M70 · C54 · D47 · T40 · E101
+Derniers numéros : V261 · L168 · M70 · C55 · D47 · T40 · E101
 
 ## Écarts
 
@@ -548,3 +548,4 @@ Derniers numéros : V261 · L168 · M70 · C54 · D47 · T40 · E101
 - L167 · bug latent · questions · POST et PUT des modèles de question renvoient { success: false, errors: ['Internal server error'] } en HTTP 200 sur une exception inattendue (src/routes/api/questions/templates/+server.ts ~l. 234-237, [id]/+server.ts ~l. 252-255). Relevé par le lot L29 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C54 · commentaire périmé · questions · Commentaires périmés depuis la suppression de l'index (ADR 0035) : api/questions/templates/bulk-status/+server.ts (l. 5-8, « 1..700 » au lieu de 100, « collision de catégorie »), server/questions-bulk-status.ts (l. 10-12, index « subsiste »), server/validation/questions.ts (l. 207-211, « rivaux d'une même catégorie »). Relevé par le lot L29 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L168 · bug latent · mathAST · areEquivalent('2^{3!}', '64') (et ≡ 2^6) répond faux : la factorielle en exposant n'est pas calculée (normalize.ts ~l. 1985, MAX_COMBINATORIAL_ARGUMENT), alors que \frac{30!}{3!27!} ≡ 4060 passe. Faux négatif sans cas réel connu. Relevé par le lot L70 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C55 · commentaire périmé · mathAST · Commentaires périmés : tan dit « ne s'écrit pas » / « pas simplifié » dans src/lib/mathAST/tidy/index.ts:79 et tidy/conditions.ts (l. 179, 217, 413), alors que tan(x) − tan(x) → 0 pour cos(x) ≠ 0. Relevé par le lot L69 de page-documentation, 2026-12-08 · preuve : à la main · à faire

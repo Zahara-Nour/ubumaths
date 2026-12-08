@@ -1740,7 +1740,7 @@ scène tirée est impossible (`robotSceneImpossible` : aucun code, départ ou ar
 grise, arrivée au départ ; toute autre erreur sort tout de suite), puis laisse passer le dernier,
 dont la case dit l'erreur ; `{{random:…}}` est refusé dans le bloc (le tirage ne serait pas le
 même que celui vérifié : une variable à la place). Refus : case hors du quadrillage, départ ou arrivée sur une case grise, arrivée au départ,
-clé inconnue ou en double, `case:` sans `produire: oui`. Moteur (`utils/robot-moteur.ts`, sans
+clé inconnue ou en double, `case:` sans `produire: oui` ni `executer:`. Moteur (`utils/robot-moteur.ts`, sans
 dépendance) : notation d'un code (`→ → ↑` ; `avance de 4, pivote à gauche, avance de 3`,
 `lireCode` / `ecrireCode`, flèches collées, « a » sans accent, NFD et point final tolérés, 15 instructions au plus, « avance de » 1 à 9), `simuler` (case par case,
 arrêt à la première case hors du quadrillage ou grise), `virages`, `plusCourtCode` (parcours en
@@ -1802,7 +1802,8 @@ fausse. Corrigé (`RobotCorrige`) : « Code du robot : … », le trajet, l'arri
 message du juge. PDF : « Code : … » au-dessus du quadrillage, « Fais une croix dans la case où le
 robot s'arrête. » dessous (`ROBOT_FAIS_UNE_CROIX`), cases colorées teintées avec leur lettre ;
 série d'automatismes : au corrigé, `executer:` devient `arrivée:` (la case en vert) et « Code : …,
-le robot s'arrête sur la case verte. » dessous.
+le robot s'arrête sur la case verte. » dessous (robot revenu à son départ : pas d'`arrivée:`,
+« le robot revient sur sa case de départ. »).
 
 **Labyrinthe de nombres** (outil n° 53, chantier [labyrinthe](../archive/wip/labyrinthe/labyrinthe-progress.md), PR 1 :
 bloc, juge, écran, PDF) — `src/lib/ubumark/__tests__/labyrinthe/` (`labyrinthe-moteur`,
@@ -1863,7 +1864,7 @@ cerclées, les autres `aria-disabled` ; toucher la dernière l'efface ; arrivé 
 il ne peut plus qu'effacer ; « Tout effacer » ; état lu (`aria-live`) : « Touche l'entrée pour
 commencer. », « N cases dans ton chemin. », « Sortie N atteinte. ». Le chemin est lu de la valeur de
 la case (`lireChemin`), sans état propre. Clavier : un seul arrêt de tabulation, flèches d'une case à
-l'autre, Entrée ou Espace pour toucher. Colonnes à la largeur des nombres (2,5 rem au moins, police
+l'autre, Entrée ou Espace pour toucher. Colonnes à la largeur des nombres (2,125 rem, 34 px, au moins, police
 réduite dès 4 caractères, puis dès 6) ; au-delà de l'écran, la grille défile de côté. Après la
 validation : verrouillé, le chemin vert ou rouge, la case fautive (`premiereFaute`) en rouge vif, le
 bon chemin cerclé en pointillés. Corrigé (`LabyrintheCorrige.svelte`, par `BuildAnswer` kind
@@ -1924,6 +1925,8 @@ l'élève, lignes et colonnes fausses marquées, ou la solution de l'auteur avec
 remplissages sont justes. ». PDF (`yohaku-typst.ts`, `generateYohakuTypst`) : la grille (`#grid`),
 les totaux, cases à remplir vides ; `solution: oui` y écrit la solution. Bloc en erreur : « Grille
 indisponible ». Fiche du catalogue : `block-catalog/yohaku.ts`.
+
+_Vérifié le 2026-12-08._
 
 **Formule de tableur** (outil n° 105, chantier [outil-formule-tableur](../wip/outil-formule-tableur-progress.md))
 — `src/lib/ubumark/__tests__/tableur/` (`tableur-parser`, `tableur-answer`, `tableur-typst`),
