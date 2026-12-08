@@ -2,10 +2,13 @@
 couvre:
   - 'src/lib/mathAST/simplify/**'
   - 'src/lib/mathAST/pedagogical-simplify/**'
+verifie: 2026-12-08
 ---
 
 # Panel de référence des simplifications
 
+> Revérifiée en entier le 2026-12-08 (`verifie:`) : chaque ligne des tableaux recalculée.
+>
 > **Mesuré le 2026-09-21** sur `main` à `006873aad`, remis à jour le 2026-10-10 (lettre `e`
 > = constante d'Euler) le 2026-10-11 (colonne `factoriser` : ordre du noyau, ADR 0024) et le 2026-10-23
 > (`reduire` et `auto` sans `normalize`, `simplify` sans factorisation : chantier simplify-carte § 33) et le 2026-10-25
@@ -17,13 +20,13 @@ couvre:
 
 ## Ce que chaque colonne veut dire
 
-| colonne      | ce qui est appelé                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `simplify`   | `simplify(node)` — `tidy` → règles (sans identité remarquable : ne factorise jamais) → « développer seulement si moins cher » → `tidy`                                                                                                                                                                                                                                                                                                                                     |
-| `auto`       | `generatePedagogicalSimplifySteps`, intention `auto` : les règles de `reduire`, puis les fractions de polynômes simplifiées en montrant la factorisation (`x ≠ −1`), puis « développer seulement si plus court », rédigé comme `.développer`. Ne factorise jamais le résultat (ADR 0007, simplify-carte § 33)                                                                                                                                                              |
-| `reduire`    | identités, puissances, racines, parité et période, puis `tidy` qui raconte ses gestes (`tidy-*`). Ni factorisation ni développement. **Pas** de `normalize`                                                                                                                                                                                                                                                                                                                |
-| `developper` | `expand` (`expand.ts`, chantier normalize-usages) : distribuer, multiplier les parenthèses, puissances entières de sommes, division par un nombre distribuée ; chaque terme calculé et la somme réduite par `tidy`. Développe et ne fait rien d'autre : ni identité (`ln(e^x)`, `sin² + cos²`), ni dénominateur commun, ni simplification de fraction (les valeurs remarquables sont calculées avant, par `explainExpansion`, pas par le pipeline). **Pas** de `normalize` |
-| `factoriser` | factorisation + identités, puis extraction du contenu (numérique, monôme, ou non polynomial : `x\exponentialE^x - \exponentialE^x` → `(x-1)\exponentialE^x`), puis les stratégies de l'ADR 0024 (facteurs réduits, racines du trinôme, racine évidente — lycée —, développer en dernier recours ; facteurs dans l'ordre du noyau), puis `tidy` facteur par facteur (deux nombres côte à côte sont calculés : `2\times 3` → `6`). **Pas** de `normalize`                    |
+| colonne      | ce qui est appelé                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `simplify`   | `simplify(node)` — `tidy` → règles (sans identité remarquable : ne factorise jamais) → « développer seulement si moins cher » → `tidy`                                                                                                                                                                                                                                                                                                                                                                                         |
+| `auto`       | `generatePedagogicalSimplifySteps`, intention `auto` : les règles de `reduire`, puis les fractions de polynômes simplifiées en montrant la factorisation (`x ≠ −1`), puis « développer seulement si plus court », rédigé comme `.développer`. Ne factorise jamais le résultat (ADR 0007, simplify-carte § 33)                                                                                                                                                                                                                  |
+| `reduire`    | identités, puissances, racines, parité et période, puis `tidy` qui raconte ses gestes (`tidy-*`). Ni factorisation ni développement. **Pas** de `normalize`                                                                                                                                                                                                                                                                                                                                                                    |
+| `developper` | `expand` (`expand.ts`, chantier normalize-usages) : distribuer, multiplier les parenthèses, puissances entières de sommes, division par un nombre distribuée ; chaque terme calculé et la somme réduite par `tidy`. Développe et ne fait rien d'autre : ni identité (`ln(e^x)`, `sin² + cos²`), ni dénominateur commun, ni simplification de fraction (les valeurs remarquables sont calculées avant, par `explainExpansion`, pas par le pipeline). **Pas** de `normalize`                                                     |
+| `factoriser` | factorisation + identités, puis extraction du contenu (numérique, monôme, ou non polynomial : `x\exponentialE^x - \exponentialE^x` → `(x-1)\exponentialE^x`), puis les stratégies de l'ADR 0024 (facteurs réduits, racines du trinôme, racine évidente — lycée —, développer en dernier recours ; facteurs dans l'ordre du noyau), puis `tidy` facteur par facteur (deux nombres côte à côte sont calculés : `2\times 3` → `6`), puis les fractions factorisées simplifiées en étape, condition écrite. **Pas** de `normalize` |
 
 La colonne `developper` est le **résultat** de l'intention. Les étapes que voit l'élève — le
 « Comment ? » de `.développer` (atelier) comme une correction d'exercice générée
@@ -42,6 +45,8 @@ reste tel quel.
 (`withImpliedParentheses`) avant `tidy` : `ln(2x) − ln(2x)` passait par `ln 2 + ln x − (ln 2 + ln x)`
 sans nœud de parenthèse, que rien ne développait (tidy-conditions, PR D).
 
+_Vérifié le 2026-12-08._
+
 ## Ce que ce panel sert à voir
 
 `simplify` et `auto` **ne donnent pas le même résultat**, et c'est voulu pour
@@ -51,6 +56,8 @@ colonne réduit et l'autre non est un écart de **capacité**.
 
 Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 
+_Vérifié le 2026-12-08._
+
 ## Fractions numériques
 
 | entrée                        | `simplify`       | `auto`           | `reduire`        | `developper`     | `factoriser`                      |
@@ -59,6 +66,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `\frac{3}{6}`                 | `\dfrac{1}{2}`   | `\dfrac{1}{2}`   | `\dfrac{1}{2}`   | `\dfrac{1}{2}`   | `\dfrac{1}{2}`                    |
 | `\frac{2}{4}\cdot\frac{6}{8}` | `\dfrac{3}{8}`   | `\dfrac{3}{8}`   | `\dfrac{3}{8}`   | `\dfrac{3}{8}`   | `\dfrac{1}{2} \cdot \dfrac{3}{4}` |
 | `\frac{6}{8}x`                | `\dfrac{3 x}{4}` | `\dfrac{3 x}{4}` | `\dfrac{3 x}{4}` | `\dfrac{3}{4} x` | `\dfrac{3}{4} x`                  |
+
+_Vérifié le 2026-12-08._
 
 ## Radicaux
 
@@ -71,6 +80,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `\sqrt[3]{x}\sqrt[3]{x}` | `\sqrt[3]{x}^2`       | `\sqrt[3]{x}^2`       | `\sqrt[3]{x}^2`       | `\sqrt[3]{x}^2`       | `\sqrt[3]{x} \sqrt[3]{x}`    |
 | `\sqrt{2}\sqrt{8}`       | `4`                   | `4`                   | `4`                   | `4`                   | `\sqrt{2} \times 2 \sqrt{2}` |
 
+_Vérifié le 2026-12-08._
+
 ## Termes semblables
 
 | entrée      | `simplify` | `auto`    | `reduire` | `developper` | `factoriser` |
@@ -80,6 +91,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `x-x`       | `0`        | `0`       | `0`       | `0`          | `0`          |
 | `3x+2y+x-y` | `4 x + y`  | `4 x + y` | `4 x + y` | `4 x + y`    | `4 x + y`    |
 
+_Vérifié le 2026-12-08._
+
 ## Développement
 
 | entrée        | `simplify`                                    | `auto`                                        | `reduire`                                     | `developper`       | `factoriser`                                  |
@@ -88,6 +101,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `(x+1)(x-1)`  | `x^2 - 1`                                     | `x^2 - 1`                                     | `\left( x + 1 \right) \left( x - 1 \right)`   | `x^2 - 1`          | `\left( x + 1 \right) \left( x - 1 \right)`   |
 | `(2x-3)(x+4)` | `\left( 2 x - 3 \right) \left( x + 4 \right)` | `\left( 2 x - 3 \right) \left( x + 4 \right)` | `\left( 2 x - 3 \right) \left( x + 4 \right)` | `2 x^2 + 5 x - 12` | `\left( 2 x - 3 \right) \left( x + 4 \right)` |
 | `x(x+1)`      | `x^2 + x`                                     | `x^2 + x`                                     | `x \left( x + 1 \right)`                      | `x^2 + x`          | `x \left( x + 1 \right)`                      |
+
+_Vérifié le 2026-12-08._
 
 ## Factorisation
 
@@ -102,6 +117,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `-2x-4`        | `-2 x - 4`                            | `-2 x - 4`                            | `-2 x - 4`                            | `-2 x - 4`                            | `-2 \left( x + 2 \right)`                   |
 | `x^2y+xy`      | `x^2 y + x y`                         | `x^2 y + x y`                         | `x^2 y + x y`                         | `x^2 y + x y`                         | `x \left( x + 1 \right) y`                  |
 
+_Vérifié le 2026-12-08._
+
 ## Fractions rationnelles
 
 | entrée                        | `simplify`                                | `auto`                                    | `reduire`                                 | `developper`                           | `factoriser`                              |
@@ -112,6 +129,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `\frac{x}{x}`                 | `1`                                       | `1`                                       | `\dfrac{x}{x}`                            | `\dfrac{x}{x}`                         | `1`                                       |
 | `\frac{(x+y)^2}{x+2y}`        | `\dfrac{\left( x + y \right)^2}{x + 2 y}` | `\dfrac{\left( x + y \right)^2}{x + 2 y}` | `\dfrac{\left( x + y \right)^2}{x + 2 y}` | `\dfrac{x^2 + 2 x y + y^2}{x + 2 y}`   | `\dfrac{\left( x + y \right)^2}{x + 2 y}` |
 
+_Vérifié le 2026-12-08._
+
 ## Puissances
 
 | entrée        | `simplify`                         | `auto`                | `reduire`             | `developper`          | `factoriser`                          |
@@ -121,6 +140,8 @@ Les rendus sont en LaTeX, tels que `toLatex` les imprime.
 | `e^{x}e^{2x}` | `\exponentialE^{3 x}`              | `\exponentialE^{3 x}` | `\exponentialE^{3 x}` | `\exponentialE^{3 x}` | `\exponentialE^x \exponentialE^{2 x}` |
 | `(e^{x})^{3}` | `\left( \exponentialE^x \right)^3` | `\exponentialE^{3 x}` | `\exponentialE^{3 x}` | `\exponentialE^{3 x}` | `\left( \exponentialE^x \right)^3`    |
 | `x^{a}x^{b}`  | `x^a x^b`                          | `x^{a + b}`           | `x^{a + b}`           | `x^a x^b`             | `x^a x^b`                             |
+
+_Vérifié le 2026-12-08._
 
 ## Exponentielle et logarithme
 
@@ -143,6 +164,8 @@ la colonne `simplify` ni `auto` telles quelles. Le calcul du bouton est fini sou
 avant l'intérieur (`e^{\ln(x^2)}` → `x^2` sans passer par `2 ln x`, L63). Hors panel : aucune
 ligne ci-dessus ne change.
 
+_Vérifié le 2026-12-08._
+
 ## Trigonométrie
 
 | entrée                    | `simplify`               | `auto`                   | `reduire`                | `developper`                                         | `factoriser`             |
@@ -151,6 +174,8 @@ ligne ci-dessus ne change.
 | `\frac{\sin(x)}{\cos(x)}` | `\tan\left( x \right)`   | `\tan\left( x \right)`   | `\tan\left( x \right)`   | `\dfrac{\sin\left( x \right)}{\cos\left( x \right)}` | `\tan\left( x \right)`   |
 | `\sin(2x)`                | `\sin\left( 2 x \right)` | `\sin\left( 2 x \right)` | `\sin\left( 2 x \right)` | `\sin\left( 2 x \right)`                             | `\sin\left( 2 x \right)` |
 | `\cos(-x)`                | `\cos\left( x \right)`   | `\cos\left( x \right)`   | `\cos\left( x \right)`   | `\cos\left( -x \right)`                              | `\cos\left( -x \right)`  |
+
+_Vérifié le 2026-12-08._
 
 ## Signes et neutres
 
@@ -162,12 +187,16 @@ ligne ci-dessus ne change.
 | `x+0`      | `x`                     | `x`                     | `x`                     | `x`          | `x`                     |
 | `-x-1`     | `-x - 1`                | `-x - 1`                | `-x - 1`                | `-x - 1`     | `-\left( x + 1 \right)` |
 
+_Vérifié le 2026-12-08._
+
 ## Factorielle et coefficient binomial
 
 Hors panel (2026-10-05) : `normalize` calcule `factorial` / `binom` à arguments entiers
 (n ⩽ 200), donc `simplify` rend `6!` → `720`, `\frac{10!}{7!}` → `720`, `\binom{10}{3}` → `120`,
 `2\times 3!` → `12` ; `n!` et `\binom{n}{2}` restent tels quels. Notation et verdicts :
 `docs/systeme/mathast/convention-equivalence.md` (§ Notation combinatoire).
+
+_Vérifié le 2026-12-08._
 
 ## Où `simplify` et `auto` divergent
 
@@ -214,17 +243,19 @@ travail, et le panel le rend visible.
    règles `same-base-div-spread` et `same-base-mul-spread`) ; `simplify`,
    `developper` et `factoriser` le gardent.
 
+_Vérifié le 2026-12-08._
+
 ## Longueurs de segments (mode `capitalPairs: 'length'`)
 
 Une longueur `AB` est strictement positive par défaut (lot Q-F, 2026-10-12). Mesuré le
-2026-10-12, hors panel (le panel lit en mode produit, défaut du parseur) :
+2026-12-08, hors panel (le panel lit en mode produit, défaut du parseur) :
 
-| entrée          | `simplify` | `auto` | `reduire` | `developper` | `factoriser` |
-| --------------- | ---------- | ------ | --------- | ------------ | ------------ |
-| `\sqrt{AB^2}`   | `AB`       | `AB`   | `AB`      | `AB`         | `AB`         |
-| `\|AB\|`        | `AB`       | `AB`   | `AB`      | `AB`         | `AB`         |
-| `\sqrt{9AB^2}`  | `3 AB`     | `3 AB` | `3 AB`    | `3 AB`       | `3 AB`       |
-| `\frac{AB}{AB}` | `1`        | `1`    | `1`       | `1`          | `1`          |
+| entrée          | `simplify` | `auto` | `reduire` | `developper`          | `factoriser` |
+| --------------- | ---------- | ------ | --------- | --------------------- | ------------ |
+| `\sqrt{AB^2}`   | `AB`       | `AB`   | `AB`      | `AB`                  | `AB`         |
+| `\|AB\|`        | `AB`       | `AB`   | `AB`      | `\left\| AB \right\|` | `AB`         |
+| `\sqrt{9AB^2}`  | `3 AB`     | `3 AB` | `3 AB`    | `3 AB`                | `3 AB`       |
+| `\frac{AB}{AB}` | `1`        | `1`    | `1`       | `1`                   | `1`          |
 
 Les intentions (`pedagogical-simplify/pipeline.ts`, décision de David du 2026-10-12) commencent
 par une étape `length-radical` (« Une longueur est positive : √(AB²) = AB », catégorie
@@ -234,7 +265,9 @@ l'intention. Non-régression : banc avant/après sur les 4 122 chaînes de l'emp
 3 328 saisies en mode produit et 3 143 sans longueur en mode longueur, `simplify`, `solve`,
 `areEquivalent` et les 4 intentions (résultat et règles des étapes) identiques (une
 différence de `simplify` sur `(x+y+…+d)^8`, due au délai de 300 ms du banc, absente au
-re-tirage).
+re-tirage) (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ## Non couvert
 
@@ -245,3 +278,5 @@ ont leur propre couverture dans `src/lib/mathAST/tidy/__tests__/`.
 **Les étapes** non plus : ce panel ne compare que le RÉSULTAT. La narration des
 étapes pédagogiques — « On reconnaît un trinôme carré parfait » — est pinnée
 par les snapshots de `pedagogical-simplify/__tests__/`.
+
+_Vérifié le 2026-12-08._
