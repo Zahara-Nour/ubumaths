@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V255 · L160 · M64 · C47 · D47 · T40 · E101
+Derniers numéros : V255 · L160 · M65 · C47 · D47 · T40 · E101
 
 ## Écarts
 
@@ -521,3 +521,4 @@ Derniers numéros : V255 · L160 · M64 · C47 · D47 · T40 · E101
 - C47 · commentaire périmé · serveur · scripts/cliquet-console-serveur.ts:2 renvoie à « écart L8 de docs/systeme/serveur.md », absent ; src/lib/server/rateLimiter.ts:58 dit que rate_limits a des policies « allow all operations », faux depuis 20260902095000_security_rate_limits_table.sql. Relevé par le lot L44 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - D47 · décision produit · serveur · supabase/migrations/20260827120000_python_submission_server_verification.sql:168 programme flag_stale_python_rechecks dans pg_cron, mais ce job n'existe pas en prod (cron.job lu le 2026-12-08) : voulu ou oubli ? Relevé par le lot L44 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M64 · code mort · tuteur · GROQ_MODEL (src/lib/server/env.ts:75) validé et affiché au démarrage, mais src/routes/api/chat/+server.ts:177 code le modèle en dur ('llama-3.3-70b-versatile') : le réglage est mort. Relevé par le lot L45 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M65 · code mort · questions · Champ pool des cases : promis comme autocomplétion (src/lib/questions/types.ts:343, :1016), accepté par template-schema.ts et recopié par instance-generator.ts:1821, mais aucun .svelte ne le lit (BlankInput.svelte:130 pose autocomplete=off). Relevé par le lot L24 de page-documentation, 2026-12-08 · preuve : à la main · à faire
