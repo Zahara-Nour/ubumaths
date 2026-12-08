@@ -315,7 +315,12 @@ export class AsymptotesCommand extends BaseCommand {
 	execute(ctx: CommandContext): CommandResult {
 		const input = ctx.input.trim();
 		const label = keywordCommandLabel('asymptotes');
-		if (!input) return refused('PARSE_ERROR', `Écris la fonction : ${label} 1/x`);
+		// Tapée seule : un refus écrit pour l'élève (V247)
+		if (!input)
+			return refused(
+				'INPUT_REFUSED',
+				'Il manque la fonction : écris-la après « asymptotes », comme asymptotes (2x+1)/(x-1).'
+			);
 
 		// `sin x` sans parenthèses : refusé, jamais lu s·i·n·x (décision de David)
 		const bare = bareFunctionName(input);

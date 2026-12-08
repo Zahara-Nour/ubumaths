@@ -216,9 +216,11 @@ export class VariationsCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'Aucune expression fournie. Usage : .variations <expression>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message:
+						'Il manque la fonction : écris-la après « variations », comme variations x^2-3x+1.'
 				}
 			};
 		}

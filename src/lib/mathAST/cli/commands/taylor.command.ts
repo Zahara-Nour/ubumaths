@@ -86,10 +86,11 @@ export class TaylorCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
+					code: 'INPUT_REFUSED',
 					message:
-						'No expression provided. Usage: .taylor <expression> <order> [center][ ; <variable>]'
+						'Il manque la fonction : écris-la après « taylor », comme taylor sin(x) ordre 5 en 0.'
 				}
 			};
 		}
