@@ -3,6 +3,7 @@ couvre:
   - 'src/lib/calculator/**'
   - 'src/lib/components/calculator/**'
   - 'src/routes/(public)/calculatrice/**'
+verifie: 2026-12-08
 ---
 
 # La calculatrice
@@ -12,6 +13,7 @@ couvre:
 > À ne pas confondre avec les **guides calculatrices** ([guides-calculatrices.md](guides-calculatrices.md))
 > ni avec le simulateur Upsilon (`/upsilon`). L'ancienne page NumWorks `(protected)/calculatrice` est
 > retirée : la calculatrice a pris son adresse à l'ouverture (Q9).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -368,8 +370,10 @@ _Vérifié le 2026-12-08._
   nombre (« Fin : écris un seul nombre. » pour `1 pas 2`) ; « Par défaut » rend la borne du
   registre (une case vide ne se valide pas). Approchée trop petite pour 4 décimales : notation
   scientifique. L'image choisie pour la copie est retenue par fonction et abscisse. Coût : celui
-  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x`. Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
+  du registre, 10 à 85 ms pour 200 lignes d'une fonction courante, ~3 s pour `e^x cos x` (mesures non vérifiées le 2026-12-08). Dans une question, une image touchée propose exacte / approchée (TV-N3). Pas de
   colonne f′ (décision 15). Le tableau des termes d'une suite : application Suites, plus bas.
+
+_Vérifié le 2026-12-08._
 
 ## Statistiques à une variable (K11a)
 
@@ -382,7 +386,7 @@ _Vérifié le 2026-12-08._
   décimaux, fractions, √, π). Touches (décision 27) : bloc « Ligne suivante », « Case → »,
   « Effacer la ligne » (`appBlock(preset, 'statistiques')`), ⇥ à la place de la touche de
   l'application dans le pavé (`fixedPad(preset, 'statistiques')`), action `{ kind: 'grid' }` que
-  `NaturalField` ignore. ↵ (décision 28) et Entrée : le Résumé. Au clavier de l'ordinateur :
+  `CalculatorGrid` traite elle-même (`press`) sans la passer au champ. ↵ (décision 28) et Entrée : le Résumé. Au clavier de l'ordinateur :
   Tab = Case →, Maj + Entrée = Ligne suivante (pris avant le champ, `onkeydowncapture`). Avant
   chaque changement de case, la saisie est écrite dans sa case (`commitField`) : Tab frappé
   juste après un chiffre arrive avant l'`input` du champ. Au doigt, ⌄ cache le clavier pour voir
@@ -413,7 +417,10 @@ _Vérifié le 2026-12-08._
   tapées, 200 caractères au plus, liste blanche `isSafeLatex` : elles sont rendues en `{@html}` ;
   abîmée → grille vide) ; question : le temps de la question.
 - **`stats` tapé dans Calculs** (décision 22) : accepté dès que Statistiques est là, réponse du
-  registre mot pour mot (variance et déciles compris). `ajustement` : lycée seulement.
+  registre mot pour mot (variance et déciles compris, non vérifié le 2026-12-08 : ce que le registre
+  répond relève de [statistiques.md](statistiques.md)). `ajustement` : lycée seulement.
+
+_Vérifié le 2026-12-08._
 
 ## Statistiques à deux variables (K11b, lycée)
 
@@ -446,7 +453,7 @@ point moyen`, `prévoir:` de la case) ; le bloc calcule sa droite avec les même
   de la grille à une variable ; question : le temps de la question.
 - Pas d'écran pour le changement de variable (`z = ln(y)`, décision 16 : sur modèle réel).
 
-_Vérifié le 2026-12-06._
+_Vérifié le 2026-12-08._
 
 ## Probabilités (K12a et K12b, lycée)
 
@@ -456,7 +463,7 @@ _Vérifié le 2026-12-06._
   `P(X = 5)`, `P(X ⩾ 3)`, `P(2 ⩽ X ⩽ 5)`, quatre modèles à trous au-dessus de la saisie) et
   « Seuil » (0,95 → `seuil P(X ⩽ k) ⩾ 0,95`). Les cases sont des boutons, comme Début / Fin / Pas
   de Fonctions : toucher l'une l'écrit dans la saisie (`NaturalField`, clavier de la calculatrice),
-  ↵ la valide (n validée ouvre p si p est vide) ; « Vider la case » efface une question ou un seuil.
+  ↵ la valide (n validée ouvre p si p est vide, et p validée ouvre n si n est vide) ; « Vider la case » efface une question ou un seuil.
   La variable est toujours X.
 - **Ligne posée** (`runLaw`) : `.binomial X n p ; seuil … ; P(…)` (ou `.geometric X p ; …`), au
   registre en direct comme les autres questions d'une application (Q-B2-1 (a)) ; n, p et le seuil
@@ -496,6 +503,8 @@ _Vérifié le 2026-12-06._
   `statistiques.ts`) écrit la fraction par une division posée, le flottant à défaut (fraction
   au-delà de 400 chiffres, écart type irrationnel).
 
+_Vérifié le 2026-12-08._
+
 ## Résoudre (K9a, K9b, lycée)
 
 - **Où** : `resoudre.ts` (ce que la calculatrice fait autour du registre), `ResoudreApp.svelte`
@@ -514,8 +523,9 @@ _Vérifié le 2026-12-06._
   (`equationsOf`, Q-K9b-1) ; chaque équation passe les refus d'une équation seule
   (`equationRefusal`). Plus de deux équations, ou x, y et z → « Cette calculatrice résout les
   systèmes de deux équations à deux inconnues. » ; x, y et une autre lettre sans valeur → le
-  refus du paramètre ; un intervalle → « Pas d'intervalle pour un système. ». Le registre reçoit
-  `.résoudre ÉQ1 et ÉQ2` et refuse lui-même le reste (pas du premier degré, inéquation, une seule
+  refus du paramètre ; un intervalle → « Pas d'intervalle pour un système. » ; une inéquation →
+  « Les systèmes d'inéquations ne sont pas dans cette calculatrice. ». Le registre reçoit
+  `.résoudre ÉQ1 et ÉQ2` et refuse lui-même le reste (pas du premier degré, une seule
   inconnue). Pas de recherche entre −10 et 10 (`system`).
 - **Après** (`solveOutcome`) : le registre ne trouve pas de solution exacte et rien ne borne →
   la même ligne `dans [-10;10]`, et la phrase « Valeurs cherchées entre −10 et 10… » (Q-K9-2) ;
@@ -534,6 +544,8 @@ _Vérifié le 2026-12-06._
   |x|, e, ▢^▢ dans Outils (famille « Résoudre »). Dans une question, chaque réponse se copie.
 - **Gardée** : champ `resoudre` de l'état (lycée seulement ; 50 résolutions ; bornes 200
   caractères, liste blanche, forgée → vidée) ; question : le temps de la question.
+
+_Vérifié le 2026-12-08._
 
 ## Suites (K10a et K10b, lycée)
 
@@ -588,7 +600,7 @@ u_0 = 3`, `v(n) = 2n + 1` sont gardées ; `u(5)`, `u_5`, `u(2) + v(3)` calculés
 - **Pas gardé** : l'œil, les cases Début / Fin, Seuil, Somme et l'onglet (comme Fonctions) ; les suites, oui,
   avec les noms.
 
-_Vérifié le 2026-12-06._
+_Vérifié le 2026-12-08._
 
 ## Pièges
 
@@ -596,7 +608,11 @@ _Vérifié le 2026-12-06._
   taille propre va sur un `span` ou un `div` (dernier tirage de Hasard).
 
 - Une écriture hors de la liste blanche de `isSafeLatex` (`\unit{…}`, `\placeholder{}`) fait
-  tomber sa ligne du stockage à la relecture.
-- L'unité des angles n'est pas gardée : le lycée rouvre toujours en radians (décision 23).
+  tomber sa ligne du stockage à la relecture (une case de grille ou de Probabilités tolère, elle,
+  un trou `\placeholder{}` vide : `EMPTY_HOLE`).
+- L'unité des angles n'est pas gardée : le lycée rouvre toujours en radians, le collège en
+  degrés (`startingAngleUnit`, décision 23).
 - Aperçu du prof : la page regénère son instance au chargement, ce qui refait la carte ; une
-  calculatrice ouverte avant est perdue (sonde Playwright trop rapide, 2026-12-02).
+  calculatrice ouverte avant est perdue (sonde Playwright trop rapide, 2026-12-02 ; non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
