@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V253 · L155 · M63 · C45 · D46 · T40 · E101
+Derniers numéros : V253 · L156 · M63 · C45 · D46 · T40 · E101
 
 ## Écarts
 
@@ -510,3 +510,4 @@ Derniers numéros : V253 · L155 · M63 · C45 · D46 · T40 · E101
 - M62 · code mort · outils · src/lib/utils/search.ts (sanitizeSearchQuery, validateSearchQuery) n'est importé nulle part. Relevé par le lot L10 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M63 · code mort · palotins · Table buddy_skins et colonne student_buddies.equipped_skin_id : ni lecteur ni écrivain dans src (skins jamais construits). Relevé par le lot L09 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C45 · commentaire périmé · grapheur · src/lib/grapheur/types.ts (commentaire de COORDINATE_LIMIT) cite loadFromStorage, qui n'existe plus côté grapheur ; src/lib/shared/blockly/generators/javascript.ts:19 dit window bloqué dans le sandbox, supprimé (ADR 0039). Relevé par le lot L11 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L156 · bug latent · notifications · src/lib/stores/activity.svelte.ts (fetchUnreadCounts) : une réponse HTTP en erreur de /api/notifications/unread-count ou /api/messages/unread-count remet le compteur à 0, alors que l'en-tête promet de préserver les compteurs (vrai seulement pour une exception réseau). Relevé par le lot L43 de page-documentation, 2026-12-08 · preuve : à la main · à faire

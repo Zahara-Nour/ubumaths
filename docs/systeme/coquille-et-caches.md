@@ -13,11 +13,12 @@ couvre:
   - src/lib/utils/app-version.ts
   - src/lib/utils/barre-de-defilement-au-bord.ts
   - 'src/routes/(protected)/dashboard/teacher/{recherche,documents}/**'
+verifie: 2026-12-08
 ---
 
 # Coquille de l'application et caches des tableaux de bord
 
-> Corrigée contre le code le 2026-12-08, mais non revérifiée en entier (pas de `verifie:`). Une section mise à jour porte sa date (« _Vérifié le AAAA-MM-JJ._ »).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Une section mise à jour porte sa date (« _Vérifié le AAAA-MM-JJ._ »).
 
 ## À quoi ça sert
 
@@ -41,6 +42,8 @@ Déjà documenté ailleurs, et seulement cité ici :
 - page d'erreur (toute erreur levée par ces layouts y arrive) : [page-erreur.md](page-erreur.md) ;
 - Palotin (quiz, widget) : [buddy-palotins.md](buddy-palotins.md) ; bandeau de consentement :
   [conformite/consentement-parental.md](conformite/consentement-parental.md).
+
+_Vérifié le 2026-12-08._
 
 ## Ce que voit l'utilisateur
 
@@ -68,14 +71,15 @@ droite (cinq visibles au plus ; une seule, la plus récente, au téléphone : `A
 **Dans le tableau de bord** : l'en-tête et la barre latérale du tableau de bord remplacent ceux du
 layout racine. En plus, selon le rôle :
 
-- **élève** : bandeau de consentement si besoin, question d'âge (élèves de 2nde), quiz du
-  Palotin à la première visite puis son widget ;
-  depuis le 2026-11-11, le Palotin (quiz, maison, écusson, passages) est monté par le layout
-  racine, `PalotinPresence` ([buddy-palotins.md](buddy-palotins.md#maison-et-passages-2026-11-11)) ;
+- **élève** : bandeau de consentement si besoin, question d'âge (élèves de 2nde) ; le Palotin
+  (quiz, maison, écusson, passages) est monté par le layout racine, `PalotinPresence`
+  ([buddy-palotins.md](buddy-palotins.md#maison-et-passages-2026-11-11)) ;
 - **admin par élévation** (un prof qui a élevé ses droits) : bandeau ambre collant « Mode
   administration · expire dans mm:ss » et bouton « Quitter le mode admin ». Un vrai compte admin
   n'a pas de bandeau ;
 - `/dashboard/admin` : une page d'index minimale (« Sélectionnez une section dans le menu… »).
+
+_Vérifié le 2026-12-08._
 
 ### Réglage « Lecture facilitée »
 
@@ -92,26 +96,32 @@ classe `text-xs` à `text-xl` (leurs règles `.dashboard-content .text-*` l'empo
 facteur 7/6. Un petit script inline de `app.html` pose la classe avant le premier affichage
 (pas de passage Inter → Luciole au chargement) ; les formules basculent quand le store démarre.
 
+_Vérifié le 2026-12-08._
+
 ## Comment c'est construit
+
+_Vérifié le 2026-12-08._
 
 ### Les layouts, de haut en bas
 
-| Fichier                                          | Ce qu'il fait                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/routes/+layout.svelte`                      | CSS globales, analytics Vercel (import dynamique, échec silencieux sous Brave ; `beforeSend` masque le jeton des adresses `/carnet/…`, `src/lib/utils/analytics-redact.ts`), `ModeWatcher`, `Toaster`, `ModalStackRenderer`, `MathKeyboardClose` (bouton « Fermer le clavier » au-dessus du clavier MathLive, voir [questions.md](questions.md)), catalogue des cartes VIP (`initializeTemplates`), niveau du lecteur pour les mots cliquables (`provideReaderGrade`, voir [dictionnaire.md](dictionnaire.md)), Palotin de l'élève connecté (`PalotinPresence`, import dynamique, voir [buddy-palotins.md](buddy-palotins.md#maison-et-passages-2026-11-11)), route de la page affichée notée pour les mesures de performance (`afterNavigate` → `noteWebVitalsRoute`, identifiant de route et jamais l'adresse, voir [surveillance-des-erreurs.md](surveillance-des-erreurs.md)). |
-| `src/routes/(protected)/+layout.svelte`          | Aucun habillage. Monte `PomodoroEffects` (sonnerie et annonce des changements de phase du pomodoro) pour tout utilisateur connecté. Remplit le magasin `consent` (boutons grisés sans consentement parental) à partir de `data.consentStatus`, pour toutes les pages protégées.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `dashboard/+layout.svelte`                       | Habillage du tableau de bord : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `dashboard/student/+layout.server.ts`            | Refuse tout autre rôle que `student` (403). Lit les récompenses (`gidouilles`, `bonus`, `vip_cards`) et le Palotin (pour le cache). La Constance perdue et le retour à fêter sont lus après l'affichage par `GET /api/student/buddy/presence`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `dashboard/student/+layout.svelte`               | Remplit le cache élève au montage ; consentement, question d'âge.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `dashboard/teacher/+layout.server.ts`            | Refuse tout autre rôle que `teacher`, **admin compris** (403). Lit les classes (`getTeacherClassesWithCounts`) et les périodes de l'année active.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `dashboard/teacher/+layout.svelte`               | Remplit le cache prof au montage, choisit une classe et une période par défaut, précharge élèves, récompenses et avertissements de la classe choisie.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `dashboard/admin/+layout.server.ts`              | Garde de la section : [auth.md § Élévation admin](auth.md#élévation-admin).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `dashboard/admin/+layout.svelte`, `+page.svelte` | Bandeau d'élévation et index de la section.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Fichier                                          | Ce qu'il fait                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/routes/+layout.svelte`                      | CSS globales, analytics Vercel (import dynamique, échec silencieux sous Brave ; `beforeSend` masque le jeton des adresses `/carnet/…`, `src/lib/utils/analytics-redact.ts`), `ModeWatcher`, `AppToaster`, `ModalStackRenderer`, `MathKeyboardClose` (bouton « Fermer le clavier » au-dessus du clavier MathLive, voir [questions.md](questions.md)), catalogue des cartes VIP (`initializeTemplates`), niveau du lecteur pour les mots cliquables (`provideReaderGrade`, voir [dictionnaire.md](dictionnaire.md)), Palotin de l'élève connecté (`PalotinPresence`, import dynamique, voir [buddy-palotins.md](buddy-palotins.md#maison-et-passages-2026-11-11)), route de la page affichée notée pour les mesures de performance (`afterNavigate` → `noteWebVitalsRoute`, identifiant de route et jamais l'adresse, voir [surveillance-des-erreurs.md](surveillance-des-erreurs.md)), bouton « Signaler » (`SignalerButton`, serveur de dev seulement, absent du build). |
+| `src/routes/(protected)/+layout.svelte`          | Aucun habillage. Monte `PomodoroEffects` (sonnerie et annonce des changements de phase du pomodoro) pour tout utilisateur connecté. Remplit le magasin `consent` (boutons grisés sans consentement parental) à partir de `data.consentStatus`, pour toutes les pages protégées.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `dashboard/+layout.svelte`                       | Habillage du tableau de bord : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `dashboard/student/+layout.server.ts`            | Refuse tout autre rôle que `student` (403). Lit les récompenses (`gidouilles`, `bonus`, `vip_cards`) et le Palotin (pour le cache). La Constance perdue et le retour à fêter sont lus après l'affichage par `GET /api/student/buddy/presence`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `dashboard/student/+layout.svelte`               | Remplit le cache élève au montage ; consentement, question d'âge.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dashboard/teacher/+layout.server.ts`            | Refuse tout autre rôle que `teacher`, **admin compris** (403). Lit les classes (`getTeacherClassesWithCounts`) et les périodes de l'année active.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `dashboard/teacher/+layout.svelte`               | Remplit le cache prof au montage, choisit une classe et une période par défaut, précharge élèves, récompenses et avertissements de la classe choisie.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `dashboard/admin/+layout.server.ts`              | Garde de la section : [auth.md § Élévation admin](auth.md#élévation-admin).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `dashboard/admin/+layout.svelte`, `+page.svelte` | Bandeau d'élévation et index de la section.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 Un échec de lecture dans les deux `load` élève et prof n'interrompt pas la page : il est journalisé
 et remplacé par une valeur vide (classes `[]` côté prof ; côté élève, récompenses `null` et Palotin `undefined`, qui ne sont pas versés au cache). Côté prof, le
 `load` rend en plus `classesLoaded` (vrai seulement si la lecture des classes a réussi) : des
 classes `[]` après un échec ne purgent pas le cache et ne vident pas la classe retenue.
+
+_Vérifié le 2026-12-08._
 
 ### Un en-tête et une barre latérale publics, pas ceux du tableau de bord
 
@@ -129,7 +139,7 @@ défilement, puis se cache 1 s après. Pourquoi : la barre superposée de macOS 
 défilant, et une élève qui ne sait pas défiler à deux doigts restait bloquée sur une carte agrandie.
 Pas de barre permanente (choix de David, 2026-12-02). Les règles visent `[data-barre-au-bord]`, que
 pose l'attache : un élément sans elle garde la barre du système. Firefox n'est pas concerné (il ne
-lit pas `::-webkit-scrollbar`) ; aucun `scrollbar-color` / `scrollbar-width` sur ces `<main>`, sinon
+lit pas `::-webkit-scrollbar`, non vérifié le 2026-12-08) ; aucun `scrollbar-color` / `scrollbar-width` sur ces `<main>`, sinon
 Chrome ignore ces règles.
 
 Les liens publics vivent dans une seule liste, `#lib/navigation/public-nav-items.ts` : `Sidebar`
@@ -150,6 +160,8 @@ Test du lien : `src/lib/__tests__/accessibilite-k19.test.ts`.
 Pendant une navigation hors tableau de bord, la page passe à `opacity-0` et un squelette la
 recouvre, choisi par `getSkeletonType` (`src/lib/utils/skeleton-detector.ts`) : `SkeletonDashboard`,
 `SkeletonList`, `SkeletonForm` ou `SkeletonPage`.
+
+_Vérifié le 2026-12-08._
 
 ### Les caches de tableau de bord
 
@@ -173,9 +185,9 @@ les lit dans un `$derived` se met à jour quand le cache change.
    est réécrite : `data` change aussi quand un layout parent est relu, et réécrire l'ancienne
    lecture effacerait les mises à jour optimistes faites depuis. Test :
    `src/lib/components/__tests__/ecarts-coquille.svelte.test.ts` (« une classe ajoutée »). D'autres
-   pages hydratent aussi : `TeacherDashboard` (classes lues dans `/api/teacher/classes` si le cache
-   est vide), `teacher/classes` (classes), `PalotinPresence`, `PalotinQuiz` et
-   `ChangePalotinModal` (Palotin).
+   pages hydratent aussi : `TeacherDashboard` (classes lues dans `/api/teacher/classes` et périodes
+   dans `/api/teacher/periods` si le cache est vide), `teacher/classes` (classes), `PalotinPresence`,
+   `PalotinQuiz`, `ChangePalotinModal` et `buddy-gain.ts` (Palotin).
 2. **Lecture paresseuse** : `getRewards()`, `getWarnings(periodId)`, `getStudentBasic(classId)`,
    `getStudentRewards(classId)`, `getStudentWarnings(classId, periodId)` rendent l'entrée si elle a
    moins que son TTL, sinon appellent l'API (`/api/student/*`, `/api/classes/[id]/{students,gidouilles,warnings}`)
@@ -224,13 +236,15 @@ lecture réussie de `/api/teacher/classes`.
 
 **Invalidation** : `invalidate*()` vide une entrée ; la lecture suivante relit l'API. Appels réels :
 `invalidateRewards` après une action sur les cartes VIP ou au marché (`marketplace.svelte.ts`,
-`StudentVipCardsModal`, `VipCardUseDialog`, `marketplace/trade/[id]`). Personne n'appelle
-`invalidateAll`, `invalidateClass` ni `invalidatePeriods`.
+`StudentVipCardsModal`, `VipCardUseDialog`, `marketplace/trade/[id]`). Aucun autre
+`invalidate*` (`invalidateAll`, `invalidateClass`, `invalidatePeriods`…) n'est appelé.
 
 **Ce qui vide vraiment un cache, c'est le rechargement de la page.** La déconnexion soumet un vrai
 formulaire `POST /auth/logout` (`submitLogoutForm`, `src/lib/utils/auth.ts`) et la bascule du mode
 test fait `window.location.reload()` (`TestModeToggle.svelte`) : les deux repartent d'un module neuf,
 donc d'un cache vide. Un autre compte sur le même onglet ne voit pas le cache du précédent.
+
+_Vérifié le 2026-12-08._
 
 ### `cache-sync` : un composant partagé entre élève et prof
 
@@ -241,6 +255,8 @@ l'élève ou pour le prof sur un élève. Il reçoit un `CacheContext`
 `rollbackGidouilles` (le même delta, de signe opposé). Utilisateurs : `VipCardActivationButton`,
 `StudentVipCardsModal`, `VipCardShopSection`, `VipCardDrawModal`, `VipCardExchangeModal`,
 `VipCardChooseModal`, `AvatarShopSection`, `ChatterieDecorer`, `student/riddles/[id]`, `student/inventory`. Test : `src/lib/utils/__tests__/cache-sync.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Classe et période choisies (prof)
 
@@ -254,6 +270,8 @@ déclaré avant les `$effect` de préchargement : la correction a lieu avant qu'
 Test : `src/lib/stores/__tests__/selectedClass-verification.test.ts`. `TeacherDashboard` (page
 `/dashboard`, hors layout prof) fait de même après une lecture réussie de `/api/teacher/classes`,
 et recopie la classe corrigée dans sa copie locale (celle du sélecteur).
+
+_Vérifié le 2026-12-08._
 
 ### La pile de modales
 
@@ -282,6 +300,8 @@ aussi par le Démineur (`minesweeper.svelte.ts`), `RewardsBlock` et la page
 `src/lib/stores/__tests__/modalStack.test.ts`,
 `src/lib/components/modals/__tests__/ModalStackRenderer.svelte.test.ts` (navigateur).
 
+_Vérifié le 2026-12-08._
+
 ### Écran et périphériques d'entrée
 
 - `mobileStore` (`mobile.svelte.ts`) : largeur de fenêtre suivie par un écouteur `resize`,
@@ -291,12 +311,16 @@ aussi par le Démineur (`minesweeper.svelte.ts`), `RewardsBlock` et la page
 La navigation elle-même choisit entre barre et tiroir par CSS (`md:hidden`, `hidden md:block`), pas
 par ces stores.
 
+_Vérifié le 2026-12-08._
+
 ### Compteurs de non-lus
 
 `activityStore` de `activity.svelte.ts` lit `/api/notifications/unread-count` et
 `/api/messages/unread-count` en parallèle et écrit dans `notificationStore` et `privateMessages`.
 Un seul appel : au premier montage du layout du tableau de bord. Pas de minuterie ; pour les
 notifications, le temps réel relance ensuite la lecture ([realtime.md](realtime.md)).
+
+_Vérifié le 2026-12-08._
 
 ### Pages prof de la zone
 
@@ -313,9 +337,11 @@ notifications, le temps réel relance ensuite la lecture ([realtime.md](realtime
 prénoms en double sont départagés par le plus court préfixe du nom (« Léa M. », « Léa P. »). Avec
 `addJokerIfOdd`, une case « Joker » complète un nombre impair : si elle sort, aucun gagnant n'est
 annoncé. Le gagnant se calcule à la fin de la transition CSS (`transitionend`). L'angle d'arrêt
-vient de `wheel-landing.ts` : il tombe à au moins 2° d'une frontière de case, calculé sur l'angle
+vient de `wheel-landing.ts` : il tombe à au moins 2° d'une frontière de case (le quart d'une case au-delà de 45 cases), calculé sur l'angle
 final (départ + tirage) et pas sur le seul tirage, pour que la case affichée soit bien celle
 annoncée.
+
+_Vérifié le 2026-12-08._
 
 ### Petits composants
 
@@ -323,6 +349,8 @@ annoncée.
   `FlashCard`, `CustomFlashCard`, `CorrectionCard` et `/dev/bancs-essai`.
 - `skeleton/` : `SkeletonPage`, `SkeletonDashboard`, `SkeletonList`, `SkeletonForm` (layouts,
   marché).
+
+_Vérifié le 2026-12-08._
 
 ### Onglet resté ouvert pendant un déploiement
 
@@ -345,6 +373,8 @@ du 2026-11-11 : `reading 'id'` sur `/dev/modeles`, onglet d'avant 0.81.0).
 - Kit seul ne vérifie la version qu'après un échec de chargement de page (il recharge alors de
   lui-même) ; il ne voit pas l'échec d'un `await import()` de notre code.
 
+_Vérifié le 2026-12-08._
+
 ## Pièges
 
 - **Les classes du cache prof viennent de l'hydratation** : aucune lecture d'API ne remplit une
@@ -356,6 +386,10 @@ du 2026-11-11 : `reading 'id'` sur `/dev/modeles`, onglet d'avant 0.81.0).
   sensible sans `await parent()` ou sa propre garde de rôle (`documents/+page.server.ts` ne rend
   rien et ne relit plus le rôle, M32).
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
