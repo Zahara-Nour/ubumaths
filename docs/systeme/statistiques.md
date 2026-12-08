@@ -8,11 +8,12 @@ couvre:
   - src/lib/ubumark/parser/stat-chart-parser.ts
   - src/lib/ubumark/types/stat-chart.ts
   - 'src/lib/ubumark/utils/{comparison-scene,scatter-lines,stat-chart-scene}.ts'
+verifie: 2026-12-08
 ---
 
 # Statistiques et probabilités (`src/lib/statistics/`)
 
-> Corrigée le 2026-12-08 (carte du code, constantes, tests, consommateurs confrontés au code ; conventions § 14 à 17 non relues phrase par phrase). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
@@ -29,9 +30,11 @@ lignes de texte** ; les scènes (diagrammes, courbes de densité) sont construit
 Termes ([CONTEXT.md](../../CONTEXT.md)) : **Série statistique** — toujours avec l'adjectif
 (sans lui, « série » = composition de questions) ; jamais `series` dans le code pour des données.
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
-36 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
+37 modules, 20 fichiers de tests. Aucun point d'entrée unique (pas de `index.ts`) : on importe
 le module voulu.
 
 | Fichier                                       | Rôle                                                                                                                                                                                       |
@@ -40,7 +43,7 @@ le module voulu.
 | `src/lib/statistics/classes.ts`               | Série en classes `[a ; b[` : moyenne aux centres, médiane et quantiles interpolés                                                                                                          |
 | `src/lib/statistics/cumulative.ts`            | `reaches` / `isExactly` : comparer un cumul à un seuil (tolérance relative 1e-12)                                                                                                          |
 | `src/lib/statistics/cross-table.ts`           | Tableau croisé : totaux, fréquences, fréquences conditionnelles                                                                                                                            |
-| `src/lib/statistics/fit.ts`                   | `fitAffine` : moindres carrés en flottants, paires complètes (atelier, `.linreg`)                                                                                                          |
+| `src/lib/statistics/fit.ts`                   | `fitAffine` : moindres carrés en flottants, paires complètes (atelier)                                                                                                                     |
 | `src/lib/statistics/bivariate.ts`             | Deux variables en fractions EXACTES : point moyen, droite, r, prévisions                                                                                                                   |
 | `src/lib/statistics/variable-change.ts`       | `z = ln(y)`, `t = x²`… : lecture, domaine, ajustement décimal, relation retrouvée                                                                                                          |
 | `src/lib/statistics/fraction.ts`              | Classe `Fraction` (bigint, irréductible) : lecture d'auteur, `fromNumber`, `div`, `sqrt` exacte                                                                                            |
@@ -74,7 +77,11 @@ le module voulu.
 | `src/lib/statistics/outcome.ts`               | `Outcome<T>` : une valeur ou un message français situé — jamais d'exception sur une saisie                                                                                                 |
 | `src/lib/statistics/limits.ts`                | `STATISTICS_LIMITS.maxValues` = 10 000 (plafond commun)                                                                                                                                    |
 
-Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin relatif).
+Imports hors du module, par chemins relatifs : `RandomSource` de `src/lib/utils/random.ts`
+(`simulation.ts`, `confidence-simulation.ts`) et `groupNumberText` de
+`src/lib/mathAST/digit-grouping.ts` (`simulation.ts`, messages).
+
+_Vérifié le 2026-12-08._
 
 ## Ce que le module calcule
 
@@ -85,11 +92,11 @@ Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin
   version sans message (`Summary | null`) ; le bloc ` ```boite-a-moustaches ` l'appelle pour sa
   boîte `données:` (min, `q1`, `median`, `q3`, max), sans autre calcul de quartile — l'attendu
   d'une boîte à construire avec `données:` aussi.
-- `summarizeTable(values, counts)` → `Outcome<FrequencyTable>` : lignes triées et **fusionnées**
+- `summarizeTable(values, counts)` → `Outcome<FrequencyTable> | null` : lignes triées et **fusionnées**
   par valeur (fréquence, effectif cumulé, fréquences cumulées croissante et décroissante) + le
   `Summary`. Les effectifs peuvent être des pourcentages (seules les proportions comptent).
 - `categoryFrequencies(counts)` : fréquences d'une variable qualitative, dans l'ordre donné.
-- `summarizeClasses(classes)` → `ClassSummary` : par classe amplitude, **densité**
+- `summarizeClasses(classes)` → `Outcome<ClassSummary> | null` : par classe amplitude, **densité**
   (effectif / amplitude = hauteur d'histogramme), fréquences cumulées ; moyenne aux centres,
   indice de la classe médiane, médiane estimée par interpolation linéaire.
   `estimateClassQuantile(classes, percent)` : même interpolation pour un quantile quelconque.
@@ -97,15 +104,17 @@ Seul import hors du module : `RandomSource` de `src/lib/utils/random.ts` (chemin
   `fréquences par colonne` (`CrossTableMode`) ; `null` dans une case quand le total de sa ligne
   ou colonne est nul.
 
+_Vérifié le 2026-12-08._
+
 ### Deux variables (`fit.ts`, `bivariate.ts`, `variable-change.ts`)
 
 Trois ajustements affines coexistent, chacun pour un usage :
 
-| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                      |
-| -------------- | ------------------- | ------------------------------------------------ | ------------------------------------------------ |
-| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`), `.linreg`            |
-| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement`        |
-| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels) |
+| Fonction       | Arithmétique        | Rend                                             | Utilisé par                                           |
+| -------------- | ------------------- | ------------------------------------------------ | ----------------------------------------------------- |
+| `fitAffine`    | flottants           | a, b, **R²**, paires utilisées / ignorées        | atelier (`desk.svelte.ts`)                            |
+| `bivariateFit` | `Fraction` (exacte) | point moyen, a, b, **r** (± r² exact), min/max x | bloc ` ```nuage `, atelier, `.ajustement` / `.linreg` |
+| `decimalFit`   | flottants           | idem en décimal (`DecimalFit`)                   | changement de variable (ln, log, √ irrationnels)      |
 
 - Prévisions exactes : `predictY`, `predictX` (null si pente nulle), `isInterpolation`
   (x dans l'étendue observée, bornes comprises). Leurs lignes (`exactPredictionLines`,
@@ -120,7 +129,9 @@ Trois ajustements affines coexistent, chacun pour un usage :
   1/√ ajoutés pour le BO de Tle techno, outil 42) ; `changeDomainProblem`
   situe la valeur interdite ; `transformValue`, `squaredSign` (branche de ± √ pour un carré) ;
   `relationY`, `relationX`, `relationPole` donnent la relation retrouvée entre x et y, avec
-  `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15).
+  `'overflow'` au-delà de `MAX_COMPUTED_VALUE` (1e15) pour `relationY` et `relationX`.
+
+_Vérifié le 2026-12-08._
 
 ### Lois (`random-variable.ts`, `binomial.ts`, `geometric.ts`, `uniform.ts`, `density.ts`)
 
@@ -144,16 +155,21 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   quatre fonctions pour chaque loi — masse ou densité, queues (`…Tails` : P(X ⩽ x) et
   P(X > x)), encadrement (`…Probability`, `null` : pas de borne), quantile (`…Quantile`,
   `Tail` = `lower` | `upper`). Plafonds `POISSON_MAX_LAMBDA`, `STUDENT_MAX_DF`,
-  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶). Lois discrètes : une borne non entière
+  `CHI_SQUARED_MAX_DF`, `BINOMIAL_FLOAT_MAX_N` (10⁶) ; les trois premiers ne sont lus par aucun
+  code : le parseur du bloc borne λ et ν par sa propre constante `POST_BAC_MAX_PARAMETER` (10⁶).
+  Lois discrètes : une borne non entière
   est ramenée aux entiers qu'elle encadre (P(X ⩽ 2,5) = P(X ⩽ 2), P(X ⩾ 2,5) = P(X ⩾ 3)). Au bloc
   ```loi et dans l'Atelier depuis la PR L1b (2026-12-06) : `X ~ P(λ)`, `T ~ T(ν)`,
-  `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, point 11.
+  `K ~ χ²(ν)`, `X ~ B(n ; p)` jusqu'à n = 10⁶ — voir § Conventions, points 10 et 13.
 - **Somme de deux lois finies** (`law-sum.ts`, PR L1e, 2026-12-06) : `finiteLawSum(x, y,
 maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un dénominateur commun
-  et ne réduit qu'une fois par valeur de S (`Fraction.sum`) ; au-delà de `maxValues` valeurs
-  distinctes, il rend leur nombre sans calculer. `randomVariable` passe aussi par `Fraction.sum`
-  (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s). Les familles (B + B, P + P…) sont reconnues
-  plus haut, dans `ubumark/utils/law-sum.ts`.
+  et ne réduit qu'une fois par valeur de S ; au-delà de `maxValues` valeurs distinctes, il rend
+  leur nombre (compté avant tout calcul pour des valeurs entières). `randomVariable` réduit lui
+  aussi une seule fois, par `Fraction.sum` (B(500 ; 0,3) + B(499 ; 0,5) : 2,2 s → 0,34 s, non
+  vérifié le 2026-12-08). Les familles (B + B, P + P…) sont reconnues plus haut, dans
+  `ubumark/utils/law-sum.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Seuils (`threshold.ts`)
 
@@ -162,6 +178,8 @@ maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un d�
 de l'événement : décroissante pour `>` / `⩾`, croissante pour `<` / `⩽`. Recherche
 dichotomique, comparaisons en entiers (`atMost`, `atLeast`). `open` (géométrique : le support
 continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus grand k ».
+
+_Vérifié le 2026-12-08._
 
 ### Simulation et échantillonnage (`simulation.ts`)
 
@@ -185,6 +203,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 - Le hasard vient d'une `RandomSource` : avec une graine (`createRandomSource(seed)`), les
   mêmes tirages à chaque fois (un atelier partagé montre ce qu'a vu l'élève).
 
+_Vérifié le 2026-12-08._
+
 ### Lecture et mise en forme (`read-value.ts`, `fraction.ts`, `format.ts`)
 
 - `readNumber` : virgule décimale ; `readListValue` : en plus fractions d'entiers, `−`, et la
@@ -203,6 +223,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   rend à la virgule ; les blocs et la vue Données écrivent dans la langue du document. `formatSummary`,
   `formatStatNumber`, `formatApproxValue` et les fonctions de `scatter-lines.ts` la reçoivent
   (`writingLocale` : la langue des phrases ; `withDecimalMark` : le séparateur).
+
+_Vérifié le 2026-12-08._
 
 ## Conventions mathématiques non évidentes
 
@@ -263,11 +285,14 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     `tails.ts`) : chaque queue est calculée directement quand elle est petite, jamais
     « 1 − l'autre » (P(T > 100) pour T(5) juste à 10 chiffres) ; P(X = k) par le point-selle de
     Loader (erreur de Stirling δ et déviance bd0), pas par une différence de ln Γ qui perdrait
-    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté. Gamma et
+    ~ 10⁻⁹ pour n = 10⁶ ; P(a ⩽ X ⩽ b) par la différence de deux queues du même côté quand les
+    deux bornes sont dans la même moitié de la loi, sinon 1 moins les deux queues extérieures
+    (`betweenTails`). Gamma et
     bêta incomplètes : série, ou fraction continue de DLMF 8.9.2 et 8.17.22 évaluée par un seul
     algorithme de Lentz modifié (Thompson et Barnett, 1986). Réécrit depuis les formules, aucun
     code repris (décision de David du 2026-12-06). Limite connue : χ² à ν < 10⁻³, la queue haute
-    sous x < ν/2 + 1 vient de 1 − P (écart ~ 10⁻⁹ pour ν = 10⁻⁶), hors des usages scolaires.
+    sous x < ν + 2 (x/2 < ν/2 + 1 pour la gamma) vient de 1 − P (écart relatif ~ 10⁻⁹ pour
+    ν = 10⁻⁶), hors des usages scolaires.
 14. **Quantiles** (`tails.ts`) : loi à densité, x tel que P(X ⩽ x) = p (`lower`) ou
     P(X > x) = p (`upper`), Newton sur ln(queue) dans un encadrement, sur ln x pour un support
     [0 ; +∞[ (χ² près de 0) ; loi discrète, le plus petit k tel que P(X ⩽ k) ⩾ p ou
@@ -280,7 +305,7 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     Q-L1-3) : `law-quantile.ts` pour les lois discrètes (binomiale exacte ou en flottants,
     géométrique, Poisson, uniforme, loi donnée par un tableau). Règles : `⩽` → le plus petit k
     tel que P(X ⩽ k) ⩾ p ; `<` → P(X < k) ⩾ p ; `>` → P(X > k) ⩽ p ; `⩾` → P(X ⩾ k) ⩽ p ;
-    deux « ? » → la règle de `intervalle:` (a le plus petit avec P(X < a) ⩽ α/2, b le plus petit
+    deux « ? » → la règle de `intervalle:` (a le plus grand avec P(X < a) ⩽ α/2, b le plus petit
     avec P(X > b) ⩽ α/2) ; écrits avec `<`, a et b sont décalés d'un cran vers l'extérieur
     (a − 1 et b + 1, point d'avant et d'après pour un tableau, une unité plus loin hors du
     tableau) pour que P(a < X < b) soit vrai. k hors du support (B(2 ; 0,5), `P(X ⩾ ?) = 0,2`)
@@ -336,7 +361,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     58 sur 40, seuil, niveau) : `RangeError` ; données qui rendent la statistique indéfinie
     (s = 0, aucune réussite des deux côtés, ligne vide d'un tableau croisé) : `Outcome` en échec,
     message en français. **Branché à l'Atelier** par `.test` (PR L2b, `atelier/test-command.ts`) :
-    une proportion, deux proportions, une moyenne à σ connu ; la phrase de décision (« on rejette
+    une proportion, deux proportions, une moyenne à σ connu, puis Student (un échantillon, deux
+    échantillons, apparié ; PR L2c) et le khi-deux (ci-dessous) ; la phrase de décision (« on rejette
     H₀ », « on ne rejette pas H₀ », jamais « on accepte ») ou, sans seuil, une lecture de la
     p-valeur ; une proportion aux conditions non remplies : avertissement en tête, p-valeur de z
     dite « approximation peu fiable ici », et **la p-valeur exacte décide seule** (lecture ou
@@ -369,7 +395,10 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     conditionnelles de L (`mosaic-scene.ts`). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
-    (`formatSummary` inchangé).
+    (`formatSummary` inchangé) ; ce s est recalculé là de la variance (√(V × n/(n − 1))), pas
+    par `sample.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Qui l'utilise
 
@@ -399,6 +428,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   `src/lib/components/atelier/DataView.svelte` (la grille :
   aperçu des listes par `summarizeList` ; une case ordinaire se lit par `readListValue`, via
   `plainValue` de `src/lib/atelier/formula.ts`).
+  Les autres lecteurs de `readListValue` dans l'atelier : `grid.ts`, `grid-functions.ts`,
+  `tabulate.ts`, `from-python.ts` ; les tests et intervalles : `test-command.ts`,
+  `chi-squared-test.ts`, `confidence-command.ts`, `law-draw.ts`.
   Détails : [atelier.md](atelier.md).
 - **Moteur web** : `src/lib/mathAST/cli/web/web-repl-engine.ts` (`.stats`, `.ajustement`,
   `.linreg`), par **chemins relatifs**.
@@ -430,6 +462,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   construire dessinées en vert (`spec.solvedBars`, plus de `toPlace` : `findBarsToPlace` le saute),
   échelle à choisir remplacée par la juste (`adaptedScale`) — [ubumark.md](ubumark.md).
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 1. **Aucun import `#lib`** dans `src/lib/statistics/` : `mathAST` l'importe par chemin relatif
@@ -437,13 +471,18 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 2. **Une seule source** : un indicateur, une loi, un texte d'indicateurs ne se recalculent pas
    ailleurs ; l'atelier et les fiches montrent les mêmes nombres.
 3. **Une saisie invalide n'est jamais une exception** : `Outcome` avec un message français
-   situé (« La valeur n° 3… »), et `null` pour une absence (série vide). Exception : le
-   constructeur de `Fraction` lève sur un dénominateur nul (erreur de programmation).
+   situé (« La valeur n° 3… »), et `null` pour une absence (série vide). Exceptions (erreurs de
+   programmation) : le constructeur de `Fraction` lève sur un dénominateur nul ; les modules
+   post-bac (`hypothesis-tests.ts`, `confidence.ts`, `confidence-simulation.ts`, `sample.ts`,
+   `tails.ts`, `probability-text.ts`) lèvent une `RangeError` sur un paramètre impossible que
+   l'appelant a déjà refusé à l'élève.
 4. **Plafonds partout** : `STATISTICS_LIMITS`, `BINOMIAL_MAX_N`, `GEOMETRIC_MAX_K`,
    `UNIFORM_MAX_VALUES`, `SIMULATION_LIMITS`, `MAX_WRITTEN_DENOMINATOR` — chaque calcul reste
    instantané dans un onglet. Les appelants peuvent fixer plus bas, jamais plus haut.
 5. **Aléa injecté** : aucune fonction n'appelle `Math.random` ; la graine fait la
    reproductibilité.
+
+_Vérifié le 2026-12-08._
 
 ## Comment étendre
 
@@ -456,6 +495,8 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
   Sa valeur pleine : l'ajouter aussi à `ExactSummary` (`exact-summary.ts`), mêmes règles en
   fractions ; `exact-summary.test.ts` vérifie l'accord avec `describe` sur des séries tirées au sort.
 - Tests d'abord, dans `src/lib/statistics/__tests__/`, avec un exemple chiffré du programme.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -487,8 +528,9 @@ projet** : `~/.venvs/scipy`) — mode d'emploi en tête du script ; pour les tes
 intervalles : `tests/fixtures/lois/tests-reference.json`, produit par `scripts/lois/valeurs-tests.py`
 (même venv ; il part des flottants que reçoit le code, pas de leur écriture décimale).
 
-⚠️ **Binomiale, géométrique, uniforme, densités et seuils** n'ont pas de test dans le module :
-ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
+⚠️ **Binomiale exacte, géométrique, uniforme, densités (hors Φ, Φ⁻¹ et quantiles normal et
+exponentiel, testés dans le module), seuils, somme de lois et cent intervalles** n'ont pas de test
+dans le module : ils sont testés à travers les blocs (`src/lib/ubumark/__tests__/stat-chart/binomial.test.ts`,
 `geometric.test.ts`, `geometric-threshold.test.ts`, `uniform.test.ts`, `density.test.ts`) et la
 loi normale par `src/lib/atelier/__tests__/loi-normale.test.ts`. Les lois post-bac au bloc :
 `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`, les quantiles :
@@ -502,7 +544,11 @@ chaque position, écrit comme `P(X ⩽ x)` tapé, par les queues de chaque loi �
 réécrit, sa probabilité — `ubumark/utils/law-handles.ts`) : `src/lib/atelier/__tests__/poignees-aire.test.ts`,
 la loi qui suit le curseur de ses paramètres (le cadre imposé `LawData.frame`, posé par le code
 seulement : la densité refaite sur lui, le haut des bâtons qui ne descend pas pendant un glissé) :
-`src/lib/atelier/__tests__/parametres-au-curseur.test.ts`.
+`src/lib/atelier/__tests__/parametres-au-curseur.test.ts`, la somme de deux lois :
+`src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts`, les cent intervalles :
+`src/lib/atelier/__tests__/cent-intervalles.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -512,7 +558,7 @@ médiane jamais « Q2 », arrondis d'affichage Q13, vocabulaire, boîte à moust
 périmètre — dessinée depuis par le bloc ` ```boite-a-moustaches `, chantier
 [boite-a-moustaches](../archive/wip/boite-a-moustaches-progress.md), 2026-11-01), [v2](../archive/wip/outils-statistiques-v2-progress.md) (simulation à graine,
 fractions de liste), [loi binomiale](../archive/wip/loi-binomiale-progress.md) (calcul exact,
-intervalle Q140, pas de liste créée par une loi — Q142),
+intervalle Q140 (non vérifié le 2026-12-08), pas de liste créée par une loi — Q142),
 [lois discrètes](../archive/wip/lois-discretes-progress.md),
 [lois à densité](../archive/wip/lois-densite-progress.md),
 [simulation des lois](../archive/wip/simulation-lois-progress.md),
@@ -521,14 +567,20 @@ intervalle Q140, pas de liste créée par une loi — Q142),
 [changement de variable](../archive/wip/nuage-changement-variable-progress.md) (coefficients
 exacts, jamais les arrondis affichés). Variance de population : 2026-09-16.
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
 
 ### À savoir (voulu)
 
 - La binomiale n'a pas d'échantillonneur propre : la scène la tire comme loi finie, avec les
   probabilités exactes de `binomialDistribution`.
+
+_Vérifié le 2026-12-08._
 
 ### Points non vérifiés
 
@@ -538,3 +590,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   `Fraction` : l'appelant convertit.
 - `atMost` et `findThreshold` ne servent qu'à l'intérieur du module (`binomial.ts`, `geometric.ts`),
   bien qu'exportés ; `MAX_COMPUTED_VALUE` n'est plus exporté.
+
+_Vérifié le 2026-12-08._
