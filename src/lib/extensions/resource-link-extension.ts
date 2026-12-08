@@ -42,6 +42,11 @@ import {
 	type ResourceSuggestions
 } from '#lib/resources/suggestions.ts';
 import {
+	POINT_QUERY_PREFIX,
+	pointSuggestions,
+	type PointCatalog
+} from '#lib/curriculum/point-catalog.ts';
+import {
 	parseExerciseSelection,
 	formatExerciseSelection,
 	describeExerciseSelection
@@ -290,13 +295,25 @@ function withSelection(entry: SearchEntry, selection: string): SuggestionItem {
  * le texte, que TipTap reconnaît encore — la popup reste ouverte, restreinte à
  * ce type. Aucun cas particulier dans la commande, qui insère `id` tel quel.
  */
-export function typeChoiceItems(typed: string): SuggestionItem[] {
-	return matchingTypeChoices(typed).map((choice) => ({
+export function typeChoiceItems(typed: string, withPoints = false): SuggestionItem[] {
+	// « Point » en tête, mais seulement là où la page fournit les points (séance
+	// du cahier) : ailleurs, une pastille ne voudrait rien dire.
+	const choices = [
+		...(withPoints ? matchingPointChoice(typed) : []),
+		...matchingTypeChoices(typed)
+	];
+	return choices.map((choice) => ({
 		id: `[[${choice.prefix}:`,
 		label: choice.label,
 		description: `${choice.prefix}:`,
 		group: 'Types'
 	}));
+}
+
+/** Le type « Point » si les lettres tapées le désignent (`[[po` → Point). */
+function matchingPointChoice(typed: string): { label: string; prefix: string }[] {
+	const wanted = withoutAccents(typed.trim().toLowerCase());
+	return 'point'.startsWith(wanted) ? [{ label: 'Point du programme', prefix: 'point' }] : [];
 }
 
 /** Au-delà, un chapitre noierait les autres groupes : le reste se cherche. */
@@ -417,6 +434,8 @@ export interface ResourceQueryContext {
 	suggestions: ResourceSuggestions | null;
 	/** Texte où chercher les chapitres cités. */
 	editorText: string;
+	/** Points du programme de la séance (pastilles `[[point:`), `null` ailleurs. */
+	points?: PointCatalog | null;
 }
 
 /**
@@ -436,8 +455,20 @@ export async function resourceItemsForQuery(
 ): Promise<{ items: SuggestionItem[]; failed: boolean }> {
 	// `exos:derivees#3` → type, texte, numéro. Le seuil porte sur le TEXTE :
 	// `exos:` seul ne doit pas déclencher de requête.
-	const parsed = parseResourceQuery(query);
 	const { suggestions, editorText } = context;
+	const points = context.points ?? null;
+
+	// `[[point:tang` : pastille de point, cherchée dans le catalogue de la page,
+	// sans réseau. Hors d'une séance (pas de catalogue), `point:` reste du texte.
+	if (points && query.toLowerCase().startsWith(POINT_QUERY_PREFIX)) {
+		const text = query.slice(POINT_QUERY_PREFIX.length);
+		return {
+			items: pointSuggestions(points, text, citedChapterIds(editorText)),
+			failed: false
+		};
+	}
+
+	const parsed = parseResourceQuery(query);
 
 	if (parsed.text.length < context.minQueryLength) {
 		if (parsed.kind) {
@@ -446,7 +477,7 @@ export async function resourceItemsForQuery(
 				failed: false
 			};
 		}
-		const types = typeChoiceItems(parsed.text);
+		const types = typeChoiceItems(parsed.text, points !== null);
 		if (parsed.text.length > 0) return { items: types, failed: false };
 		return {
 			items: [...types, ...suggestionItemsBeforeTyping(suggestions, editorText, null, '')],
@@ -470,7 +501,7 @@ export async function resourceItemsForQuery(
 			: outcome.entries.map((entry) =>
 					entry.row.kind === 'worksheet' ? withSelection(entry, selection) : entry.item
 				);
-	const types = parsed.kind ? [] : typeChoiceItems(parsed.text);
+	const types = parsed.kind ? [] : typeChoiceItems(parsed.text, points !== null);
 	return { items: [...types, ...found], failed: outcome.failed };
 }
 
@@ -501,6 +532,8 @@ export interface ResourceLinkStorage {
 	 * le contenu de la séance, où le chapitre est cité.
 	 */
 	context: (() => string) | null;
+	/** Points du programme de la séance (pastilles `[[point:`), `null` ailleurs. */
+	points: PointCatalog | null;
 }
 
 /**
@@ -519,7 +552,7 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 	name: 'resourceLink',
 
 	addStorage() {
-		return { grades: null, suggestions: null, context: null };
+		return { grades: null, suggestions: null, context: null, points: null };
 	},
 
 	addOptions() {
@@ -561,7 +594,7 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 				startOfLine: false,
 
 				items: async ({ query }) => {
-					const { grades, suggestions, context } = editor.storage.resourceLink;
+					const { grades, suggestions, context, points } = editor.storage.resourceLink;
 					const outcome = await resourceItemsForQuery(query, {
 						search,
 						maxSuggestions,
@@ -571,7 +604,8 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 						// Le texte de l'éditeur, plus celui que la page désigne comme
 						// contexte (la séance, pour un travail à faire) : c'est là que le
 						// chapitre est cité.
-						editorText: `${editor.getText()}\n${context?.() ?? ''}`
+						editorText: `${editor.getText()}\n${context?.() ?? ''}`,
+						points
 					});
 					lastSearchFailed = outcome.failed;
 					return outcome.items;
@@ -580,6 +614,20 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 				command: ({ editor, range, props }) => {
 					// `props.id` is already the full `[[kind:uuid|label]]` markup — or a
 					// type prefix (`[[fiche:`), which keeps the suggestion open.
+					// Une pastille de point devient un nœud atomique (effacée d'un bloc).
+					const point = /^\[\[point:([0-9a-f-]{36})\|([^\]]+)\]\]$/i.exec(props.id);
+					if (point) {
+						editor
+							.chain()
+							.focus()
+							.deleteRange(range)
+							.insertContent([
+								{ type: 'curriculumPoint', attrs: { id: point[1].toLowerCase(), label: point[2] } },
+								{ type: 'text', text: ' ' }
+							])
+							.run();
+						return;
+					}
 					editor.chain().focus().deleteRange(range).insertContent(props.id).run();
 				},
 

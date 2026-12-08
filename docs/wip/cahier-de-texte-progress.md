@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3785._
+_Mis à jour le 2026-12-08, revues de la PR 3 suivies, revue de contrôle comprise (non poussé)._
 
-- **État** : PR 1 (#3779), PR 1b (#3782) et **PR 2 (#3785, encadrés d'activité) mergées**. Migrations de la PR 1b en prod ; **code pas en prod** (aucun `deploy:prod` demandé). Aucune migration dans #3785.
-- **Prochaine action** : **PR 3** : comportements **validés** (section « PR 3 ») ; coder dans le worktree `ubumaths-wt-cahier-de-texte-pastilles`.
+- **État** : PR 1, 1b, 2 mergées. PR 3 : pastilles + bilan, **et tous les findings des deux revues corrigés** (section « PR 3 — suites des revues »), 10 commits sur `feat/cahier-de-texte-pastilles`, **NON poussée**, branche à jour avec `origin/main`. Unitaires, intégration (`curriculum-coverage`, `journal-pending-activities`, `journal-entry-homework`), écran `cahier-pastilles.spec.ts` verts ; check 0 erreur ; cliquet tenu ; lint rapide OK ; doc (`ubumark.md`, `cours-et-chapitres.md`) à jour.
+- **Prochaine action** : revue de contrôle faite et suivie (voir « suites des revues ») → `git merge origin/main`, pousser, ouvrir la PR (dire F2 + séries citées + pastille hors programme de la classe non comptée), `pnpm pr:merger`. Puis PR 4.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : encadrés lus seulement avec `activityCallouts` (texte de la séance, jamais les travaux) ; 3 points mineurs de revue laissés (section « PR 2 — réalisation ») ; test à l'écran : le texte chargé peut être remis en place juste après l'ouverture (non creusé) ; une série ne peut pas être vide en base (`series_items_non_empty`) ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; base locale : séance 1SPE-TEST du 2026-11-20 porte des encadrés, celles de 1SPE 1 et 1SPE 2 citent « Épreuves successives » (essais).
-- **Worktree / branche** : aucun (#3785 mergée, worktree retiré).
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (à arrêter : `lsof -ti tcp:5176`) ; classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
+- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
 
 ## Constat (2026-12-08)
 
@@ -82,6 +82,48 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **L1** Point déjà apporté par une ressource : marqué dans la liste ; ajouté quand même → compté une fois, deux origines. **L2** Archivé : pastille marquée, ne compte plus. **L3** Autre niveau : seulement via la liste d'automatismes. **L4** « Aucun point du programme dans cette séance ». **L5** Anciennes cases (0 en prod) : effacées au prochain enregistrement si sans pastille. **L6** Plus de décoche d'un point automatique.
 - **E1** Point introuvable : pastille barrée chez le prof, ne compte pas, enregistrement OK. **E2** L'identifiant fait foi, intitulé actuel affiché.
 - Points d'un chapitre : **recalculés à l'ouverture** de la séance (séries + fiches du chapitre), rien de stocké. Pas de lien travail ↔ correction : une correction qui recite la fiche compte pour sa séance.
+
+### PR 3 — réalisation (2026-12-08)
+
+- Serveur : `computeEntryCoverage` (point → origines : pastille, référence citée, activité) et `reconcileCoverage` (remplace `reconcileAutoCoverage` : une ligne par point, `manual` si pastille, tout le reste supprimé, écritures relues) ; `chapterCurriculumPoints`. Les **séries citées** `[[series:…]]` apportent désormais leurs points (avant : seulement en activité).
+- API `coverage` : GET seul (bilan avec origines) ; POST / DELETE retirés, `coveredPointIds` de la création retiré.
+- ubumark : `CurriculumPointNode` (rendu vide) ; `extractPointIds`, `stripPointReferences` ; aperçus sans pastille.
+- Éditeur : nœud `curriculumPoint` (`curriculum-point-extension.ts`, registré partout), `[[point:` local (`src/lib/curriculum/point-catalog.ts`), prop `pointCatalog` de `RichTextEditor` ; cache d'extensions `v32`.
+- Page : bilan en lecture seule (pastilles du texte en direct, origines du serveur), arbre à cases supprimé.
+- Tests : `curriculum-coverage-pastilles.test.ts`, `point-catalog.test.ts`, `curriculum-point-roundtrip.test.ts`, `curriculum-point-extension.svelte.test.ts`, intégration (`curriculum-coverage`, `journal-pending-activities`), à l'écran `e2e/verifs/cahier-pastilles.spec.ts` (`VERIFS_PORT=5176 … --project=ordi-chrome` ; écrit puis remet la séance de 1SPE 1).
+- Vu à l'écran : pastille insérée, bilan « — pastille » et « — Épreuves successives », relue après enregistrement.
+
+### PR 3 — audit de sécurité (2026-12-08, aucun bloquant)
+
+1. **À corriger** : `[[point:` est lu par le parser PARTOUT, chat compris → un élève peut cacher du texte au prof qui modère (rendu vide). N'interpréter `point:` que pour le cahier (option du parser, comme `activityCallouts`) ; ailleurs texte visible ; test du rendu restreint (chat) où `[[point:…|x]]` reste visible. Revoir aussi l'ajout de `curriculum-point` dans `restricted-rendering.ts`.
+2. **À corriger** : tests d'intégration des pastilles et du GET via le client service (pas de RLS). Ajouter un test prof authentifié (`createAuthenticatedClient`) : pastille ajoutée puis effacée, GET ; et un élève : `computeEntryCoverage` ne rend rien, pas d'écriture.
+3. Mineur : pastille masquée ≠ secrète (markdown brut envoyé à l'élève et au lien public). Soit `stripPointReferences` côté serveur avant l'envoi élève / public, soit le dire dans `ubumark.md`.
+4. Mineur : `[[point:<uuid>#3|x]]` reste brut dans les aperçus (`POINT_REFERENCE_WITH_SPACE` sans sélection).
+5. Info : une pastille peut viser un point d'un autre niveau (choix du prof, pas de fuite).
+   Vérifié sans problème : accès par `entry_id`, libellés d'origine tirés du texte, RLS silencieuse relue, injection du repère, prod 0 ligne `journal_entry_points`.
+
+### PR 3 — revue de code (2026-12-08, `code-reviewer`)
+
+- **F1** = audit 1 (chat : texte caché) : rendu restreint → montrer le repère en texte, ou nœud produit pour le cahier seulement.
+- **F2** anciennes cases `manual` effacées sans que le bilan les montre ; aussi à chaque POST/DELETE d'activité. Couvert par L5 validé (0 ligne en prod) : rien à faire, le dire dans la PR.
+- **F3 à corriger** : `computeEntryCoverage` sur une séance illisible (`entry` null, RLS) → origines vides → `reconcileCoverage` efface TOUT. `if (!entry) throw` + test.
+- **F4** N+1 : `templatePointIds` / évaluations / séries appelés par référence → grouper par type puis répartir.
+- **F5** concurrence : compte de lignes supprimées faussement « droits ? » ; relire ce qui reste ; remonter un `warning` dans `update` / `create` au lieu d'avaler.
+- **F6** `$`, `*`, `_`, `` ` `` dans le repère → marqueur `§M:0§` fuit ; les retirer dans `markupLabel` et l'export.
+- **F7** pastille dans une cellule de tableau coupée par `|` (défaut ancien pour les références) : échapper ou refuser.
+- **F8** séance ou travail fait seulement de pastilles : « non vide » pour l'élève (`hasLesson`, `sessionIsEmpty`) → tester après `stripPointReferences` ; `<p>` vide.
+- **F9** `chapterCurriculumPoints` et lecture `exercise_curriculum_points` non paginées (plafond 1000).
+- **F10** pastille d'un point hors arbre : le serveur la compte, le bilan client non → aligner (filtrer côté serveur sur niveau + automatismes, ou l'afficher).
+
+### PR 3 — suites des revues (2026-12-08)
+
+- **Audit 1 / F1** : option `curriculumPoints` du parser ; sans elle, `[[point:…]]` redevient le texte tapé (`pointsAsText`, objets ordinaires seulement : une copie des `Map` cassait les tableaux de variations). Activée dans `JournalContent` et dans `RichTextEditor` quand `pointCatalog` est fourni (import, collage, aperçu).
+- **Audit 3 / F8** : `contentForReader` / `homeworkForReader` retirent les pastilles avant l'envoi : pages élève (liste, séance), `getUpcomingHomework`, `resolveShareToken`. Séance ou travail faits seulement de pastilles → vides pour l'élève. Dit dans `ubumark.md` : invisible ≠ secret (l'API sous RLS rend encore le brut).
+- **Audit 4** : `stripPointReferences` retire aussi `[[point:…#3|…]]`.
+- **Audit 2** : intégration sous la RLS (prof : pastille écrite puis effacée, GET ; élève : séance illisible, rien d'effacé, GET 403) ; lien public et « travail à venir » sans pastille (`journal-entry-homework.test.ts`).
+- **F3** : `EntryNotReadableError` ; GET → 404. **F4** : une lecture par type puis répartition (`*PointsById`). **F5** : suppression relue ; échec → avertissement « le bilan du programme n'a pas pu être mis à jour ». **F6** : `pointMarkupLabel`. **F7** : `splitCells` (le `|` d'une référence ne coupe plus une cellule ; défaut ancien des ressources corrigé aussi). **F9** : `readAllPages` partout. **F10** : `pastillesOfClass` — pastille comptée seulement pour un point du niveau de la classe ou de sa liste d'automatismes ; classe sans niveau : aucune. Conséquence en intégration : classes de test mises au niveau des points (`setClassGrade`).
+- **F2** : rien à faire (L5, 0 ligne en prod) — à dire dans la PR.
+- **Revue de contrôle** (`code-reviewer` opus, commit `a0629cd`) : rien de bloquant, « prêt pour PR ». Suivie : parcours `pointsAsText` seulement si le texte contient `[[point:` ; `splitCells` ne protège qu'une référence `[[type:` ; commentaire du lien public juste (la fonction SQL appelée directement rend encore les pastilles) ; ids des modèles publiés comparés en minuscules. Noté sans correctif : une pastille dans une cellule de tableau reste du texte brut chez le prof (retirée chez l'élève).
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 

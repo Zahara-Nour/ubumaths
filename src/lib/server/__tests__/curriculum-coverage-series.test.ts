@@ -8,8 +8,8 @@
  * chaque lot se lit par pages.
  */
 import { describe, it, expect } from 'vitest';
-import { reconcileAutoCoverage } from '../curriculum-coverage';
-import { createFakeSupabase, type Call } from './helpers/fake-supabase';
+import { reconcileCoverage } from '../curriculum-coverage';
+import { createFakeSupabase, type Call, journalEntryPointsResponse } from './helpers/fake-supabase';
 
 const ENTRY = 'entry-1';
 const TEMPLATES = Array.from(
@@ -65,7 +65,7 @@ async function reconcile() {
 			case 'curriculum_point_automatismes':
 			case 'journal_entry_homework':
 			case 'journal_entry_points':
-				return { data: [] };
+				return journalEntryPointsResponse(calls);
 			case 'series':
 				return { data: SERIES };
 			case 'question_templates':
@@ -84,11 +84,11 @@ async function reconcile() {
 				throw new Error(`Table inattendue : ${table}`);
 		}
 	});
-	await reconcileAutoCoverage(fake.client as never, ENTRY);
+	await reconcileCoverage(fake.client as never, ENTRY);
 	return fake;
 }
 
-describe('reconcileAutoCoverage — séance de plusieurs séries', () => {
+describe('reconcileCoverage — séance de plusieurs séries', () => {
 	it('retient les points de TOUS les modèles, au-delà d’une page de 1 000 liens', async () => {
 		const fake = await reconcile();
 		const upsert = fake

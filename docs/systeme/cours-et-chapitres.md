@@ -8,6 +8,7 @@ couvre:
   - 'static/programmes/**'
   - 'src/lib/components/{cours,journal,progression,programme}/**'
   - 'src/lib/journal/**'
+  - 'src/lib/curriculum/**'
   - 'src/lib/components/templates/{Chapter,Template}*.svelte'
   - 'src/lib/components/templates/{index.ts,__tests__/**}'
   - 'src/lib/components/{ClassScheduleGrid,ScheduleEntryModal}.svelte'
@@ -218,7 +219,7 @@ _Vérifié le 2026-12-08._
 | `src/lib/programmes/official-programmes.ts`                 | `OFFICIAL_PROGRAMMES` : le texte officiel (BO) de chaque niveau — titre, PDF de `static/programmes/`, morceaux de transcription ; `null` pour la terminale générale (pas de maths au tronc commun). Un cycle = un PDF pour ses trois niveaux ; `cycleTranscription` liste les morceaux d'un niveau de cycle (domaines de `CYCLE_DOMAINS`, dans l'ordre du BO).                                                                                                                                                                                                                  |
 | `src/lib/server/programmes/transcriptions.ts`               | `getTranscription` : la transcription ubumark d'un niveau, morceaux de `transcriptions/**/*.md` mis bout à bout (un sous-dossier `cycle-N/` par cycle) ; `null` si un morceau manque. Tous les niveaux qui ont des maths sont transcrits. Texte du BO mot à mot ; prettier ignore le dossier (il abîme l'ubumark). Conventions : [transcriptions-du-bo.md](programmes/transcriptions-du-bo.md).                                                                                                                                                                                 |
 | `src/lib/components/programme/OfficialProgrammeView.svelte` | Le BO d'un niveau : PDF dans le lecteur du navigateur (`<iframe>` : la CSP `object-src 'none'` bloque `<embed>`), liens « Ouvrir le PDF dans un onglet » et « Télécharger » ; ou la transcription rendue par `MarkdownRenderer` (mots du lexique désactivés), titres `##` et `###` dans une seule couleur d'accent (`--color-curve-1`, filet sous `##`), les autres en couleur du texte.                                                                                                                                                                                        |
-| `src/lib/server/curriculum-coverage.ts`                     | `reconcileAutoCoverage` : recalcule la couverture **auto** d'une séance ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**.                                                                                                                                                                                                                                                                                                    |
+| `src/lib/server/curriculum-coverage.ts`                     | `computeEntryCoverage` : points d'une séance avec leur **origine** (pastille, ressource citée, activité) ; `reconcileCoverage` : écrit la couverture d'après ce calcul ; `chapterCurriculumPoints` : points de chaque chapitre, déduits de son contenu ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**.                                                                                                                     |
 | `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit (une carte sans aucun point de ce niveau garde tous les siens).                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/server/curriculum-point-status.ts`                 | `readPointStatus` et `keepCheckablePointIds` : le point est-il lisible et non archivé, demandé à la base avant d'écrire (un point archivé ne se coche ni ne se tague). Depuis l'étape 4 de la C5, tout point porte un nœud (`node_id` NOT NULL) — [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md).                                                                                                                                                                                                                                                                |
 | `src/lib/server/programme-tags.ts`                          | `loadTemplateProgrammeTags` : les choix de tags d'un modèle, un par programme, parmi les points de son nœud et de sa notion.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -242,8 +243,9 @@ _Vérifié le 2026-12-08._
   inconnu ou RLS silencieuse → 404). Créer, supprimer, déplacer ou réordonner un point passe par une migration (le
   BO fait foi) : les routes `themes/**`, `objectives/**`, `points` (GET/POST), `points/reorder` et le
   DELETE d'un point ont été retirés à l'étape 3.
-- `api/teacher/curriculum/{activities,coverage}` : activités et couverture **manuelle** d'une
-  séance (éditeur de séance).
+- `api/teacher/curriculum/activities` : activités d'une séance (éditeur de séance) ;
+  `api/teacher/curriculum/coverage` : **GET** seul, le bilan « Programme travaillé » (chaque point
+  et ses origines). Plus de POST ni de DELETE : le texte fait foi.
 - `api/teacher/curriculum/exercise-tags` et `template-tags` : rattacher un exercice ou un modèle
   de questions à des points (pages d'édition d'exercice et de question). L'édition admin d'un
   modèle propose **un choix par programme** (MySelect), parmi les points du nœud du modèle et de sa
@@ -252,10 +254,10 @@ _Vérifié le 2026-12-08._
   pouvoir les retirer), les points posés sur l'un de ses nœuds de
   rangement ou sur leur notion (règle 1, en base aussi) ; un exercice non rangé n'en reçoit aucun :
   le prof le range d'abord, dans le bloc « Notions » de la même page ([exercices.md](exercices.md)).
-- Écritures de points (POST `coverage`, POST `exercise-tags`, points cochés à la création d'une
-  séance) : un point archivé est refusé (**400** « Point archivé »), ou écarté à la création.
-  Les DELETE de `coverage`, `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro
-  ligne → **404**, que l'écran traite comme « déjà retiré »).
+- Écritures de points (POST `exercise-tags`) : un point archivé est refusé (**400** « Point
+  archivé ») ; dans une séance, une pastille d'un point archivé ne compte pas. Les DELETE de
+  `exercise-tags` et `template-tags` relisent la ligne supprimée (zéro ligne → **404**, que
+  l'écran traite comme « déjà retiré »).
 - `dashboard/teacher/avancement/` : nombre de séances de l'année par point, en lecture seule, sur
   l'arbre branche > notion > points du niveau de la classe.
 - `dashboard/student/progression/` : deux onglets, `src/lib/components/progression/`
@@ -589,16 +591,31 @@ _Vérifié le 2026-12-08._
 
 ### Couverture du programme
 
-`journal_entry_points` relie une séance à des points, avec `source` `manual` ou `auto`.
-`reconcileAutoCoverage` recalcule l'ensemble `auto` depuis **deux sources unies** : les activités
-taguées (exercice → les points de l'exercice ; question → ceux du modèle ; série ou évaluation → ceux des
-modèles **publiés** de la série) et les ressources **citées dans le texte ou les travaux** (`[[exercise:…]]`,
-`[[question:…]]`, `[[assessment:…]]`, `[[worksheet_exercise:…]]`, une fiche citée avec sa sélection
-`[[worksheet:…#3,5-7]]`…). Une fiche citée sans sélection n'apporte rien ; un numéro absent de la fiche est
-rendu à l'appelant, qui le signale au professeur. Il supprime les `auto` périmés,
-insère les manquants, ne touche jamais aux `manual`. Quelle que soit la source, seuls les points
-**non archivés** comptent (`keepCheckablePointIds`, la règle du coché manuel) : une ligne `auto`
-sur un point devenu archivé sort à la réconciliation suivante. Un modèle rattaché à plusieurs
+`journal_entry_points` relie une séance à des points, avec `source` `manual` ou `auto`. Le
+**texte fait foi** (chantier `cahier-de-texte`, PR 3, 2026-12-08) : plus aucune case à cocher.
+`computeEntryCoverage` calcule, pour une séance, chaque point et ses **origines** :
+
+- une **pastille** `[[point:<uuid>|<repère>]]` écrite dans le texte de la séance ou d'un travail à
+  faire (ubumark : [ubumark.md](ubumark.md)) → `manual` ;
+- une **ressource citée** dans le texte ou les travaux (`[[exercise:…]]`, `[[question:…]]`,
+  `[[assessment:…]]`, `[[series:…]]`, `[[worksheet_exercise:…]]`, une fiche citée avec sa sélection
+  `[[worksheet:…#3,5-7]]`…) ou une ancienne **activité** taguée (exercice → ses points ; question →
+  ceux du modèle ; série ou évaluation → ceux des modèles **publiés** de la série) → `auto`.
+
+Un point à la fois en pastille et apporté par une ressource n'a qu'une ligne (`manual`) et deux
+origines. Une fiche citée sans sélection n'apporte rien ; un numéro absent de la fiche est rendu à
+l'appelant, qui le signale au professeur. `reconcileCoverage` écrit ce calcul : une ligne par
+point, tout le reste supprimé — anciennes cases cochées comprises — et chaque écriture relue (un
+refus RLS rend zéro ligne). Quelle que soit l'origine, seuls les points **non archivés** comptent
+(`keepCheckablePointIds`) : une pastille d'un point archivé ou disparu reste dans le texte mais ne
+compte pas. Une pastille ne compte que pour un point du **programme de la classe** (son niveau) ou
+de sa liste d'automatismes — ceux que le bilan sait montrer ; classe sans niveau : aucune.
+Séance illisible pour l'appelant (RLS : zéro ligne) → `EntryNotReadableError`, jamais une
+couverture vide que `reconcileCoverage` prendrait pour « plus aucun point » (le GET répond 404).
+Les ressources sont lues **une fois par type** (exercices, modèles, évaluations, séries), puis
+réparties origine par origine. Une suppression qui rend moins de lignes qu'attendu est relue : une
+réconciliation concurrente a pu passer avant ; seule une ligne restante est une erreur.
+Un modèle rattaché à plusieurs
 niveaux ne garde que les points du niveau de la classe (`keepLinksOfGrade`), **sauf** un point de
 la liste d'automatismes de ce niveau, gardé quel que soit son niveau (outil 108). Les modèles et
 leurs liens se lisent par lots de 200 identifiants et par pages de 1 000 (plafond de PostgREST).
@@ -606,18 +623,30 @@ Une série ne se note que si le prof peut la lire : `POST api/teacher/curriculum
 relit sous RLS avant d'écrire (la clé étrangère ignore la RLS), et refuse sinon (400).
 Appelé à **chaque** enregistrement de séance
 et à chaque ajout ou retrait d'une activité à tags (`TAGGED_ACTIVITY_KINDS`) ; un échec de
-la réconciliation est journalisé, il n'annule pas l'enregistrement. Recalculé plutôt que figé : une séance de septembre
+la réconciliation est journalisé, il n'annule pas l'enregistrement, et l'enregistrement le dit au
+professeur (« le bilan du programme n'a pas pu être mis à jour »). Recalculé plutôt que figé : une séance de septembre
 s'allume quand son contenu est tagué en juin.
 
-Le bloc « Programme travaillé » de l'éditeur de séance coche les points du niveau de la
-classe, rangés branche > notion (la sous-notion nommée à côté du point) ; un compteur par branche, un
-« cochés / total » par notion.
+Le bloc « Programme travaillé » de l'éditeur de séance est un **bilan en lecture seule** : les
+points du texte, rangés branche › notion (niveau de la classe, puis liste d'automatismes), chacun
+suivi de ses origines (« pastille », libellé de la ressource, « activité Série »…). Les pastilles
+y entrent dès la frappe (relues dans les éditeurs) ; les points des ressources sont ceux du dernier
+calcul du serveur (chargement, puis chaque enregistrement). Calcul en échec : la page s'ouvre, le
+bilan se dit « non à jour ». Séance sans point : « Aucun point du programme dans cette séance ».
 
-Dessous, fermée au départ, la **liste d'automatismes du niveau** (« Automatismes de {niveau}
-({nombre}) », outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
+**Pastilles dans l'éditeur.** `[[` propose « Point du programme » en tête des types, dans les
+éditeurs de la séance seulement (prop `pointCatalog` de `RichTextEditor`). `[[point:tang` cherche
+sans réseau (`pointSuggestions`, `src/lib/curriculum/point-catalog.ts`) : points des **chapitres
+cités** dans la séance d'abord (`chapterCurriculumPoints`, recalculés à l'ouverture : exercices,
+exercices des fiches, modèles publiés des séries du chapitre), puis ceux du niveau, puis la liste
+d'automatismes ; un point déjà apporté par une ressource est marqué. La pastille
+(`curriculum-point-extension.ts`, nœud atomique) montre l'intitulé **actuel** du point coupé à 40
+caractères, complet au survol ; archivé : « · archivé » ; introuvable : barrée.
+
+La **liste d'automatismes du niveau** (outil 108) : les points de `curriculum_point_automatismes` pour le niveau de la classe,
 rangés de même (`getAutomatismesTreeKeeping`), chacun marqué de son niveau d'origine (« 2nde »,
 « 3e ») — un automatisme vit dans l'arbre du niveau où il est introduit. Un point présent aux deux
-endroits est la même case. C'est là que se voient les points de 2de cochés par une série
+endroits est le même point. C'est là que se voient les points de 2de apportés par une série
 d'automatismes de 1re. Liste illisible : la page s'ouvre sans elle (trace dans les journaux).
 Les modèles n'ont qu'un niveau : la liste fait le lien, jamais un niveau ajouté au modèle.
 
@@ -626,10 +655,10 @@ le couvrent, sur le même arbre. Ses « vus / total » et pourcentages ne compte
 actifs (`coverageStats`) : un archivé travaillé est affiché mais n'y entre pas, et une notion qui
 n'a que des archivés n'affiche pas de ratio.
 
-Sur les trois écrans (séance, Avancement, tags d'un exercice), un point **archivé** n'apparaît que
-s'il est déjà coché, travaillé ou tagué — marqué « archivé » (`ProgrammePointLabel`), pour qu'on
-puisse le décocher. L'API refuse de cocher ou de taguer
-un archivé (400 « Point archivé ») ; décocher et retirer un tag restent permis.
+Sur Avancement et les tags d'un exercice, un point **archivé** n'apparaît que s'il est déjà
+travaillé ou tagué — marqué « archivé » (`ProgrammePointLabel`). Dans une séance, un archivé cité
+en pastille reste dans l'arbre chargé pour que l'éditeur nomme sa pastille. L'API refuse de taguer
+un archivé (400 « Point archivé ») ; retirer un tag reste permis.
 
 _Vérifié le 2026-12-08._
 
@@ -707,8 +736,9 @@ _Vérifié le 2026-12-08._
    (`api/documents/[id]`), et seulement un chemin lu sur cette ligne.
 8. **Une échéance est un jour de cours**, contrôlée à l'écriture (une requête forgée peut porter
    n'importe quelle date), pas seulement dans le sélecteur.
-9. **La couverture `manual` est intouchable** par le recalcul ; le recalcul tourne à chaque
-   enregistrement, même sans activité.
+9. **Le texte de la séance fait foi** pour la couverture : pastilles (`manual`) et ressources
+   citées (`auto`), recalculées à chaque enregistrement, même sans activité ; aucune case cochée
+   ne survit sans pastille.
 10. **Les jetons du cahier et du cours ne font que lire.** Ils ne se confondent jamais avec
     `classes.join_code`, qui inscrit dans la classe, ni entre eux.
 11. **Progression élève : une seule source**, `student-progression.ts`. Deux agrégations

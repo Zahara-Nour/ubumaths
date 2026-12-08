@@ -16,7 +16,7 @@ import {
 	activityListQuerySchema
 } from '#lib/server/validation/curriculum.ts';
 import { curriculumDbError } from '#lib/server/curriculum.ts';
-import { reconcileAutoCoverage, TAGGED_ACTIVITY_KINDS } from '#lib/server/curriculum-coverage.ts';
+import { reconcileCoverage, TAGGED_ACTIVITY_KINDS } from '#lib/server/curriculum-coverage.ts';
 import type { JournalEntryActivity } from '#lib/types/database-helpers.ts';
 import type { TablesInsert } from '#lib/types/database.ts';
 import { createServerLogger } from '#lib/utils/logger.ts';
@@ -125,7 +125,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// Tagged activity → refresh auto coverage of the entry.
 	if (TAGGED_ACTIVITY_KINDS.includes(input.kind)) {
 		try {
-			await reconcileAutoCoverage(locals.supabase, input.entry_id);
+			await reconcileCoverage(locals.supabase, input.entry_id);
 		} catch (e) {
 			logger.error('[curriculum] reconcile after activity POST failed:', e);
 			// activity is created; coverage will re-reconcile on next change.

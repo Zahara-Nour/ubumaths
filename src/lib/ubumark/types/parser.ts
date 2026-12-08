@@ -53,6 +53,15 @@ export interface ParseOptions {
 	 * @default false
 	 */
 	activityCallouts?: boolean;
+
+	/**
+	 * Pastilles de points du programme `[[point:…|…]]` (cahier de texte) : lues
+	 * seulement quand l'option est vraie. Sinon le texte tapé reste visible :
+	 * une pastille ne rend rien, et ailleurs (chat) elle cacherait du texte au
+	 * prof qui modère (audit de la PR 3 du chantier `cahier-de-texte`).
+	 * @default false
+	 */
+	curriculumPoints?: boolean;
 }
 
 // ============================================================================

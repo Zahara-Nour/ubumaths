@@ -116,6 +116,7 @@
 	} from './types';
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
 	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
+	import type { PointCatalog } from '#lib/curriculum/point-catalog.ts';
 
 	// Component Props
 	interface Props {
@@ -169,6 +170,11 @@
 		 * ligne et bouton « Activité ▾ ». Texte de la séance seulement.
 		 */
 		activityCallouts?: boolean;
+		/**
+		 * Points du programme de la séance : `[[point:` propose des pastilles, et
+		 * chaque pastille affiche l'intitulé actuel de son point. `null` ailleurs.
+		 */
+		pointCatalog?: PointCatalog | null;
 	}
 
 	let {
@@ -192,8 +198,13 @@
 		resourceGrades = null,
 		resourceSuggestions = null,
 		resourceContext = null,
-		activityCallouts = false
+		activityCallouts = false,
+		pointCatalog = null
 	}: Props = $props();
+
+	// Pastilles `[[point:…]]` lues seulement là où le catalogue est fourni (cahier) :
+	// ailleurs, le texte tapé reste visible (audit de la PR 3, chat).
+	let curriculumPoints = $derived(pointCatalog !== null);
 
 	// Resolve configuration: explicit props override preset values
 	let resolvedToolbar = $derived(toolbarOverride ?? EDITOR_PRESETS[preset].toolbar);
@@ -234,6 +245,14 @@
 			storage.grades = resourceGrades;
 			storage.suggestions = resourceSuggestions;
 			storage.context = resourceContext;
+			storage.points = pointCatalog;
+		}
+		// Pastilles déjà affichées : redessinées avec le catalogue (intitulé actuel,
+		// archivé, introuvable).
+		const pointStorage = editor?.storage.curriculumPoint;
+		if (pointStorage) {
+			pointStorage.catalog = pointCatalog;
+			pointStorage.refresh();
 		}
 		// Même raison : extensions partagées, réglage par éditeur dans le stockage
 		const activityStorage = editor?.storage.activityCallout;
@@ -567,7 +586,8 @@
 						? markdownValue !== undefined
 							? markdownToTipTap(markdownValue, {
 									genericFunctions: genericFunctions ?? undefined,
-									activityCallouts
+									activityCallouts,
+									curriculumPoints
 								})
 							: jsonValue && typeof jsonValue === 'object'
 								? jsonValue
@@ -691,7 +711,8 @@
 			isUpdatingFromProp = true;
 			const json = markdownToTipTap(markdownValue, {
 				genericFunctions: genericFunctions ?? undefined,
-				activityCallouts
+				activityCallouts,
+				curriculumPoints
 			});
 			editor.commands.setContent(json);
 			isUpdatingFromProp = false;
@@ -1130,7 +1151,8 @@
 			try {
 				const json = markdownToTipTap(rawMarkdownContent, {
 					genericFunctions: genericFunctions ?? undefined,
-					activityCallouts
+					activityCallouts,
+					curriculumPoints
 				});
 				isUpdatingFromProp = true;
 				editor.commands.setContent(json);
@@ -2171,7 +2193,7 @@
 					<MarkdownRenderer
 						content={previewMarkdown}
 						mode={previewDisplayMode}
-						parseOptions={{ activityCallouts }}
+						parseOptions={{ activityCallouts, curriculumPoints }}
 						{genericFunctions}
 						showAuthoringErrors
 					/>

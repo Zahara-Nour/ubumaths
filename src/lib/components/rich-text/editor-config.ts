@@ -39,6 +39,7 @@ import { BlankField } from '#lib/extensions/blank-extension.ts';
 import { Hashtag } from '#lib/extensions/hashtag-extension.ts';
 import { ResourceLink } from '#lib/extensions/resource-link-extension.ts';
 import { ActivityCallout } from '#lib/extensions/activity-callout-extension.ts';
+import { CurriculumPoint } from '#lib/extensions/curriculum-point-extension.ts';
 import { Mention } from '#lib/extensions/mention-extension.ts';
 import { MarkdownPaste } from './markdown-paste-extension';
 import { CustomCode, CustomCodeBlock } from '#lib/extensions/code-extension.ts';
@@ -77,7 +78,7 @@ const extensionsCache = new Map<string, Extensions>();
  * Updated cache key to invalidate old editor instances after markdown paste extension fixed
  */
 function getCacheKey(headingLevels: number): string {
-	return `h${headingLevels}-v31`; // v31: encadrés (ActivityCallout)
+	return `h${headingLevels}-v32`; // v32: pastilles de points (CurriculumPoint)
 }
 
 /**
@@ -169,6 +170,8 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 		// `[[` ouvre la recherche de ressources et insère la syntaxe ubumark.
 		ResourceLink.configure({}),
 		ActivityCallout,
+		// Pastille `[[point:…]]` : dans tous les éditeurs, pour que l'import réussisse partout.
+		CurriculumPoint,
 		Mention.configure({}),
 
 		// Markdown paste support - converts pasted Markdown to rich text

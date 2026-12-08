@@ -15,6 +15,7 @@
  */
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { contentForReader } from '#lib/resources/references.ts';
 import type { Database, TablesUpdate } from '#lib/types/database.ts';
 import type {
 	ClassJournalEntry,
@@ -550,17 +551,25 @@ export async function getUpcomingHomework(
 	const joursRestants = (due: string) =>
 		Math.round((Date.parse(`${due}T00:00:00Z`) - todayUtc) / 86_400_000);
 
-	const homework: UpcomingHomework[] = (rows ?? []).map((row) => ({
-		id: row.id,
-		entryId: row.entry.id,
-		classId: row.entry.class_id,
-		className: row.entry.class.name,
-		classGrade: row.entry.class.grade,
-		entryDate: row.entry.entry_date,
-		homeworkContent: row.content,
-		homeworkDueDate: row.due_date as string,
-		daysUntilDue: joursRestants(row.due_date as string)
-	}));
+	// Pastilles de points retirées avant l'envoi ; un travail fait seulement de
+	// pastilles n'a rien à montrer à l'élève.
+	const homework: UpcomingHomework[] = (rows ?? []).flatMap((row) => {
+		const content = contentForReader(row.content);
+		if (content === null) return [];
+		return [
+			{
+				id: row.id,
+				entryId: row.entry.id,
+				classId: row.entry.class_id,
+				className: row.entry.class.name,
+				classGrade: row.entry.class.grade,
+				entryDate: row.entry.entry_date,
+				homeworkContent: content,
+				homeworkDueDate: row.due_date as string,
+				daysUntilDue: joursRestants(row.due_date as string)
+			}
+		];
+	});
 
 	return { data: homework, error: null, count: homework.length };
 }

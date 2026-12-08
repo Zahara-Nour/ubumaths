@@ -11,6 +11,7 @@
 import type { JSONContent } from '@tiptap/core';
 import { ACTIVITY_KIND_WORDS, isActivityKind } from '#lib/ubumark/utils/activity-kinds.ts';
 import { CALLOUT_KIND_WORDS, isCalloutKind } from '#lib/ubumark/utils/detail-kinds.ts';
+import { pointMarkupLabel } from '#lib/resources/references.ts';
 
 // ============================================================================
 // MAIN CONVERTER
@@ -756,6 +757,13 @@ function convertInlineNodeToMarkdown(node: JSONContent): string {
 
 		case 'hashtag':
 			return `#${node.attrs?.tag || ''}`;
+
+		case 'curriculumPoint': {
+			// Repère sans ce qui couperait la référence ni marque lue avant elle
+			// (`$`, `*`, `_`…) : l'id fait foi.
+			const label = pointMarkupLabel(String(node.attrs?.label || 'Point')) || 'Point';
+			return `[[point:${node.attrs?.id || ''}|${label}]]`;
+		}
 
 		case 'mention':
 			return `@${node.attrs?.username || ''}`;

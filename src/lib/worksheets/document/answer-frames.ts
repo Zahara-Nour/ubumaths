@@ -213,6 +213,9 @@ function visibleChars(node: InlineNode): number {
 			return node.username.length + 1;
 		case 'internal-link':
 			return node.label.length;
+		case 'curriculum-point':
+			// Invisible à la lecture
+			return 0;
 		case 'hint-reference':
 			// Renvoi à un indice : une marque
 			return 2;
