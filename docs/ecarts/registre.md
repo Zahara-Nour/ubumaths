@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V266 · L173 · M75 · C59 · D49 · T40 · E101
+Derniers numéros : V266 · L173 · M75 · C60 · D49 · T40 · E101
 
 ## Écarts
 
@@ -570,3 +570,4 @@ Derniers numéros : V266 · L173 · M75 · C59 · D49 · T40 · E101
 - V266 · bug visible · atelier · AtelierSilhouette.svelte:20-21 : TOOLS_RIGHT = 3 (Console, Partager, Réglages) alors que la barre réelle (AtelierContainer.svelte ~l. 1292-1312) a aussi Plein écran : 8 boutons au lieu de 9, la barre saute à l'arrivée. Commentaires périmés : ReadAtelierFile (atelier-file.ts, « remplacera tout, console comprise ») et to-python.ts:4-5 (journal archivé). Relevé par le lot L53 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M74 · code mort · mathAST · simplifyKeepingDomain (src/lib/mathAST/pedagogical-simplify/keep-domain.ts:163) n'a plus d'appelant dans src ni scripts, ni de test : le registre passe par simplifyWithCondition, l'Atelier par simplifiedKeepingDomain. Relevé par le lot L86 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M75 · code mort · atelier · src/lib/conduite/line.ts ~l. 3614-3621 : typedCalculationSteps(input, computed, …) n'est appelé qu'une fois (l. 3549) avec computed = input, donc le test computed !== input ne peut jamais être vrai. À vérifier aussi (l. 3297) : une ligne avec des appels de loi (1 − binomialecumul(…)) est recalculée sur le texte récrit sans withoutSteps ; l'écho pourrait être le texte récrit. Relevé par le lot L55 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C60 · commentaire périmé · mathAST · Commentaires périmés : src/lib/mathAST/cli/core/law-commands.ts:1144-1148 (seules binomiale, géométrique et tableau donneraient des valeurs sans arrondi, alors que stat-chart-scene.ts remplit indicatorValues pour Poisson, uniforme, densités, Student, khi-deux) ; cli/core/sequence-variations.ts:28 (partagée avec l'Atelier par calcul.ts ; seul appelant : variations.command.ts). Relevé par le lot L87 de page-documentation, 2026-12-08 · preuve : à la main · à faire
