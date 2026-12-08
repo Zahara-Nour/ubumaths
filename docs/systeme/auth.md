@@ -7,6 +7,8 @@ couvre:
   - src/lib/server/google-photo.ts
   - src/lib/server/accountStatusHandle.ts
   - src/lib/server/redirectHandle.ts
+  - src/lib/server/class-signup-link.ts
+  - src/lib/utils/class-signup-link.ts
   - 'src/lib/server/auth/**'
   - 'src/lib/server/middleware/**'
   - src/lib/server/adminElevation.ts
@@ -411,6 +413,18 @@ Zod (`registerFormSchema`, politique de mot de passe, CGU obligatoires) → limi
 **Prérequis de configuration Supabase** : « Confirm email » activé ; sinon `signUp` rend une
 session et l'action redirige vers `/dashboard`.
 
+**Lien d'inscription d'une classe** (`/auth/register?code=<code>`, chantier
+`lien-inscription-classe`, 2026-12-08) : le `load` lit le code de l'adresse par
+`lookupClassSignupLink` (`src/lib/server/class-signup-link.ts`) — plafond par réseau
+(`checkClassSignupLinkRateLimitByIP`, 200 / h, **fermé** en cas de panne ; un code mal formé ne le
+consomme pas), puis `resolve_open_class_by_code` et lecture du nom de la classe et de l'école par
+le client service. La page montre la classe et l'école et **cache le champ du code**, qui part en
+champ caché ; l'action garde le code dans l'adresse (`?code=…&/register`). Classe fermée,
+archivée ou code inconnu → « Ce lien d'inscription n'est plus valable… », sans formulaire et sans
+rien révéler ; plafond atteint ou panne → leur message, sans formulaire. Réponse en
+`Cache-Control: private, no-store`. **Question d'accès tranchée par David (2026-12-08)** : qui a
+le code d'une classe **ouverte** lit, sans compte, le nom de la classe et celui de l'école.
+
 ### Inscription par le parent (`/auth/register/parent`)
 
 Pour un enfant sans adresse. Le parent donne code de classe, prénom de l'enfant (seul :
@@ -455,8 +469,12 @@ avant elle, écart L148), `X-Robots-Tag: noindex`,
 `Cache-Control: private, no-store`, chemin masqué par `redactSecretUrl` ; il ne redescend pas dans
 les données de la page. Pas de redirection d'un visiteur connecté : rien ne touche à sa session.
 
-Côté prof : la page des classes affiche le code (`regenerateJoinCode`) et ouvre/ferme les
-inscriptions (`toggleRegistration`).
+Côté prof : la page des classes affiche le code, le copie, copie le lien d'inscription
+(`classSignupPath`, `src/lib/utils/class-signup-link.ts`) ou l'ouvre en QR code
+(`QrCodeButton`), et ouvre/ferme les inscriptions (`toggleRegistration`). **Pas de bouton
+« Régénérer »** (retiré le 2026-12-08, décision de David : un clic sans confirmation tuait tous les
+liens distribués ; fermer les inscriptions suffit contre un code qui a fui) ; l'admin peut changer
+le code d'une classe dans sa page des classes.
 
 **Reporté (2026-10-22, David)** : sur `/auth/register` (élève seul), un champ « adresse d'un
 parent » distinct de celui de l'élève, dont le lien de consentement ne partirait qu'après un clic

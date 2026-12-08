@@ -3,9 +3,9 @@
  * ======================================================================
  *
  * ⚠️ Une mise à jour refusée par la RLS (ou d'une classe inconnue) touche zéro
- * ligne sans erreur. Sans `.select()`, `regenerateJoinCode` affichait un code
- * qui n'existait nulle part, et `toggleRegistration` un état qui n'avait pas
- * changé.
+ * ligne sans erreur. Sans `.select()`, `toggleRegistration` affichait un état
+ * qui n'avait pas changé. Le bouton « Régénérer » du code a été retiré le
+ * 2026-12-08 (chantier `lien-inscription-classe`).
  *
  * @module routes/teacher/classes/class-write-verdict.test
  */
@@ -48,27 +48,10 @@ describe('actions de classe : le serveur vérifie ce qu’il a écrit', () => {
 		vi.resetModules();
 	});
 
-	it('regenerateJoinCode : zéro ligne modifiée n’est PAS un succès', async () => {
+	it('le code d’une classe ne se régénère plus depuis la page du prof (décision du 2026-12-08)', async () => {
 		const { actions } = await import('../+page.server');
 
-		const result = await actions.regenerateJoinCode({
-			request: formRequest({ classId: CLASS_ID }),
-			locals: teacherLocals(createClient([]))
-		} as never);
-
-		expect(result).toMatchObject({ status: 404 });
-		expect(result).not.toHaveProperty('joinCode');
-	});
-
-	it('regenerateJoinCode : une ligne modifiée rend le nouveau code', async () => {
-		const { actions } = await import('../+page.server');
-
-		const result = await actions.regenerateJoinCode({
-			request: formRequest({ classId: CLASS_ID }),
-			locals: teacherLocals(createClient([{ id: CLASS_ID }]))
-		} as never);
-
-		expect(result).toMatchObject({ success: true, joinCode: 'NEWCODE1' });
+		expect(actions).not.toHaveProperty('regenerateJoinCode');
 	});
 
 	it('toggleRegistration : zéro ligne modifiée n’est PAS un succès', async () => {

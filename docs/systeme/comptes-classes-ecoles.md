@@ -324,7 +324,9 @@ le compte et la classe (page du lien : § « Page du parent » ci-dessous). Tabl
   élèves (filtrés par le **mode test**), élèves « Non assignés », état du courriel de bienvenue,
   emploi du temps. Actions : `createScheduleEntry`, `updateScheduleEntry`, `deleteScheduleEntry`
   (schémas dans `src/lib/server/validation/classes.ts`), `associateCourse` (Google Classroom),
-  `regenerateJoinCode`, `toggleRegistration` (`classes.registration_open`).
+  `toggleRegistration` (`classes.registration_open`). À côté du code : « Copier », « Copier le
+  lien » (lien d'inscription `/auth/register?code=…`, `classSignupPath`) et « QR code » de ce lien ;
+  plus de « Régénérer » depuis le 2026-12-08 ([auth.md § Inscription autonome](auth.md#inscription-autonome-authregister)).
 - Aides de lecture : `src/lib/server/students.ts`. `getTeacherClassesWithCounts` (fonction SQL
   `get_teacher_classes_with_data`), `getTeacherClassesWithStudents` (fonction SQL
   `get_teacher_classes_with_students` : seuls les élèves encore dans la classe, `status = 'active'`,
@@ -487,7 +489,8 @@ Unitaires (mocks Supabase) :
   grâce, 409, 403 hors 2nde, écriture par le client service avec `.select()`.
 - `src/routes/(protected)/dashboard/teacher/classes/__tests__/schedule-write-verdict.test.ts` : une
   écriture de créneau qui ne touche aucune ligne n'annonce pas un succès ; même règle pour
-  `regenerateJoinCode` et `toggleRegistration` dans `class-write-verdict.test.ts` (même dossier).
+  `toggleRegistration` dans `class-write-verdict.test.ts` (même dossier), qui vérifie aussi que
+  `regenerateJoinCode` n'existe plus.
 - `src/routes/api/admin/remove-from-class/__tests__/write-verdict.test.ts` (404 sans inscription
   archivée ; la classe quittée sort des classes renvoyées),
   `src/routes/api/admin/add-to-class/__tests__/classes-actives.test.ts`,

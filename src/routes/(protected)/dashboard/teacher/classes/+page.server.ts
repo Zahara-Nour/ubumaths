@@ -266,13 +266,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 /**
- * Schema for regenerating a class join code.
- */
-const regenerateJoinCodeSchema = z.object({
-	classId: formDataTransforms.uuid
-});
-
-/**
  * Schema for toggling a class's self-registration (registration_open).
  */
 const toggleRegistrationSchema = z.object({
@@ -560,46 +553,6 @@ export const actions: Actions = {
 		}
 
 		return { success: true };
-	},
-
-	/**
-	 * Regenerate a class's join code (invalidates the previous code for new sign-ups;
-	 * already-enrolled students are unaffected).
-	 */
-	regenerateJoinCode: async ({ request, locals }) => {
-		await requireRole(locals, 'teacher');
-
-		const validation = validateFormData(regenerateJoinCodeSchema, await request.formData());
-		if (!validation.success) {
-			return fail(400, { errors: validation.errors });
-		}
-		const { classId } = validation.data;
-
-		// New unique code from the DB helper (loops until unique).
-		const { data: newCode, error: genError } = await locals.supabase.rpc('generate_join_code');
-		if (genError || !newCode) {
-			logger.error('Error generating join code:', genError);
-			return fail(500, { message: 'Erreur lors de la génération du code' });
-		}
-
-		// Mono-teacher: RLS scopes write access to the sole teacher/admin.
-		// Un refus de la RLS (ou une classe inconnue) touche zéro ligne sans erreur :
-		// sans les lignes rendues, l'écran affichait un code qui n'existait nulle part.
-		const { data: updatedClasses, error: updateError } = await locals.supabase
-			.from('classes')
-			.update({ join_code: newCode })
-			.eq('id', classId)
-			.select('id');
-		if (updateError) {
-			logger.error('Error updating join code:', updateError);
-			return fail(500, { message: 'Erreur lors de la mise à jour du code' });
-		}
-		if (!updatedClasses || updatedClasses.length === 0) {
-			logger.error('[regenerateJoinCode] Aucune ligne modifiée pour', classId);
-			return fail(404, { message: 'Classe introuvable : code non modifié' });
-		}
-
-		return { success: true, joinCode: newCode };
 	},
 
 	/**

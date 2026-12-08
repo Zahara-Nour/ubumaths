@@ -701,6 +701,32 @@ export async function checkPrivateLessonInvitationRateLimit(
 }
 
 /**
+ * Lien d'inscription d'une classe (`/auth/register?code=…`) : lectures par réseau.
+ *
+ * Ouvrir le lien affiche le nom de la classe et celui de l'école (décision de David du
+ * 2026-12-08) : sans plafond, la page servirait à essayer des codes au hasard. Une classe
+ * entière ouvre le lien depuis le même réseau du lycée, parfois deux classes dans l'heure, et
+ * la page se relit après chaque envoi raté : 200 par heure. Fermé en cas de panne : on ne
+ * montre rien qu'on n'a pas pu compter.
+ */
+export async function checkClassSignupLinkRateLimitByIP(ip: string): Promise<RateLimitResult> {
+	const message = 'Trop de tentatives depuis ce réseau. Réessayer dans 1 heure.';
+	if (!ip) {
+		logger.warn('Missing IP address for class signup link rate limit check');
+		return { allowed: false, message };
+	}
+
+	const key = `ratelimit:signup-link:${ip}`;
+	const result = await checkRateLimitWithMessage(key, 200, 3600, message, true);
+
+	if (!result.allowed) {
+		logger.warn('Class signup link rate limit exceeded by IP', { ip: maskKey(key) });
+	}
+
+	return result;
+}
+
+/**
  * « J'inscris mon enfant » : plafond par classe (M1 bis, David, 2026-10-21).
  *
  * Au plus 5 inscriptions par classe et par 24 h : un code de classe qui circule n'ouvre pas une
