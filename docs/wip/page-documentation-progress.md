@@ -152,3 +152,16 @@ dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent t
 - **Q3** : recherche dans le texte, côté serveur, résultat = titre + phrase trouvée (PR 3).
 - **Q4** : au téléphone, texte d'abord, bouton « Sommaire » qui ouvre la liste par-dessus.
 - **Découpage** : validé, avec les lots EN PARALLÈLE de la PR 1 ; PR 2 en prod après les lots de `systeme/`.
+
+## PR 2 — tri en prod (2026-12-08, branche `feat/page-documentation-tri`)
+
+- Docs publiées = la carte, `systeme/`, `pratiques/` (avec `verifie:`) et `adr/` (toutes) :
+  `src/lib/server/doc-index.ts` (règle, sans dépendance) ; plugin Vite `scripts/docs-index/plugin.ts`
+  → `virtual:docs-index` (index chemin/titre/date + un `import()` `?raw` par doc publiée). Plus de
+  `import.meta.glob` : seules les docs publiées partent dans la fonction serveur ; titres lus au build.
+- Une doc non publiée répond 404 ; un lien vers elle (ou vers un dossier sans doc publiée) mène sur GitHub.
+- Date sous le titre : « Revérifiée contre le code le 8 décembre 2026 » (`DocArticle.svelte`).
+- Rubriques : `wip` et `archive` retirées de `CATEGORY_CONFIG`.
+- Corrigé en passant : le sélecteur de variante U+FE0F d'un pictogramme (🏗️) restait devant les titres.
+- Gardes « bouton signaler » / « comptes fictifs » (#3766) revues : toujours utiles (6 docs de
+  `pratiques/` et `systeme/` publiées parlent de ces outils) ; seul leur commentaire change.

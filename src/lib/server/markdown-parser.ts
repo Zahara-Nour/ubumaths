@@ -1,14 +1,11 @@
 import { Marked, type Tokens } from 'marked';
 import hljs from 'highlight.js';
 import { posix } from 'node:path';
+import { splitFrontmatter, type DocFrontmatter } from './doc-index.ts';
+
+export { splitFrontmatter, type DocFrontmatter };
 
 // Types
-
-/** En-tête YAML d'une doc : le code qu'elle décrit et sa date de revérification complète. */
-export interface DocFrontmatter {
-	couvre: string[];
-	verifie: string | null;
-}
 
 export interface TableOfContentsItem {
 	id: string;
@@ -30,8 +27,7 @@ export const DOCS_BASE_URL = '/dashboard/admin/docs';
 
 /** Un lien vers un fichier hors des docs embarquées s'ouvre sur GitHub (dépôt public). */
 const REPO_BLOB_URL = 'https://github.com/Zahara-Nour/ubumaths/blob/main';
-
-const FRONTMATTER = /^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/;
+const REPO_TREE_URL = 'https://github.com/Zahara-Nour/ubumaths/tree/main';
 
 /** `https:`, `mailto:`… : une adresse complète, laissée telle quelle. */
 const URL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
@@ -46,45 +42,17 @@ const HTML_ENTITIES: Record<string, string> = {
 
 // Functions
 
-/** Sépare l'en-tête YAML (`couvre:`, `verifie:`) du texte de la doc. */
-export function splitFrontmatter(content: string): { frontmatter: DocFrontmatter; body: string } {
-	const frontmatter: DocFrontmatter = { couvre: [], verifie: null };
-	const match = content.match(FRONTMATTER);
-	if (!match) return { frontmatter, body: content };
-
-	let inCouvre = false;
-	for (const line of match[1].split('\n')) {
-		const key = line.match(/^(\w+):\s*(.*)$/);
-		if (key) {
-			const [, name, value] = key;
-			inCouvre = name === 'couvre' && value === '';
-			if (name === 'couvre' && value.startsWith('[')) {
-				frontmatter.couvre = value
-					.replace(/^\[|\]$/g, '')
-					.split(',')
-					.map(unquote)
-					.filter((item) => item.length > 0);
-			}
-			if (name === 'verifie') frontmatter.verifie = unquote(value) || null;
-			continue;
-		}
-		const item = line.match(/^\s+-\s+(.+)$/);
-		if (inCouvre && item) frontmatter.couvre.push(unquote(item[1]));
-	}
-	return { frontmatter, body: content.slice(match[0].length) };
-}
-
-function unquote(text: string): string {
-	return text.trim().replace(/^(['"])(.*)\1$/, '$2');
-}
-
 /**
  * Où mène un lien écrit dans la doc `docPath` (chemin sous `docs/`). Les liens des docs
  * sont relatifs à leur dossier, comme sur GitHub : `atelier.md` lu depuis `systeme/`
- * est `systeme/atelier.md`. Un `.md` ou un dossier de `docs/` → la page Documentation ;
- * tout autre fichier du dépôt → GitHub.
+ * est `systeme/atelier.md`. Une doc publiée (`published`), ou un dossier qui en contient,
+ * → la page Documentation ; tout autre fichier du dépôt (doc non publiée comprise) → GitHub.
  */
-export function resolveDocHref(href: string, docPath: string): string {
+export function resolveDocHref(
+	href: string,
+	docPath: string,
+	published: ReadonlySet<string>
+): string {
 	if (URL_SCHEME.test(href) || href.startsWith('#') || href.startsWith('/')) return href;
 
 	// `chemin?requête#ancre` : la requête et l'ancre suivent la cible résolue
@@ -103,10 +71,14 @@ export function resolveDocHref(href: string, docPath: string): string {
 	const inDocs = fromRepo.replace(/^docs\/?/, '').replace(/\/$/, '');
 	// Sans extension (`../pratiques`, `python/`) : un dossier, montré par la page
 	const isFolder = target.endsWith('/') || !posix.basename(inDocs).includes('.');
-	if (isFolder || inDocs === '') {
-		return `${DOCS_BASE_URL}${inDocs ? `/${inDocs}` : ''}${anchor}`;
+	if (inDocs === '') return `${DOCS_BASE_URL}${anchor}`;
+	if (isFolder) {
+		const hasPublished = [...published].some((key) => key.startsWith(`${inDocs}/`));
+		return hasPublished
+			? `${DOCS_BASE_URL}/${inDocs}${anchor}`
+			: `${REPO_TREE_URL}/docs/${inDocs}${anchor}`;
 	}
-	if (!inDocs.endsWith('.md')) return `${REPO_BLOB_URL}/docs/${inDocs}${anchor}`;
+	if (!published.has(inDocs)) return `${REPO_BLOB_URL}/docs/${inDocs}${anchor}`;
 
 	const page = inDocs.replace(/\.md$/, '');
 	return page === 'README' ? `${DOCS_BASE_URL}${anchor}` : `${DOCS_BASE_URL}/${page}${anchor}`;
@@ -141,9 +113,13 @@ function escapeHtml(text: string): string {
 /**
  * Rend une doc de `docs/` (`docPath` : chemin sous `docs/`) : HTML sans son titre, titre,
  * sommaire et en-tête YAML à part. Une instance de `marked` par appel : les liens se résolvent
- * depuis le dossier de CETTE doc.
+ * depuis le dossier de CETTE doc, vers la page si leur cible est publiée (`published`).
  */
-export async function parseMarkdown(content: string, docPath: string): Promise<ParsedDocument> {
+export async function parseMarkdown(
+	content: string,
+	docPath: string,
+	published: ReadonlySet<string>
+): Promise<ParsedDocument> {
 	const { frontmatter, body } = splitFrontmatter(content);
 	const toc: TableOfContentsItem[] = [];
 	const usedIds = new Set<string>();
@@ -155,13 +131,13 @@ export async function parseMarkdown(content: string, docPath: string): Promise<P
 		// ne coupe pas le paragraphe
 		breaks: false,
 		walkTokens(token) {
-			if (token.type === 'link') token.href = resolveDocHref(token.href, docPath);
+			if (token.type === 'link') token.href = resolveDocHref(token.href, docPath, published);
 		},
 		renderer: {
 			heading({ tokens, depth }: Tokens.Heading) {
 				const inner = this.parser.parseInline(tokens);
 				const text = htmlToText(inner)
-					.replace(/\p{Extended_Pictographic}/gu, '')
+					.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
 					.trim();
 				const base = githubSlug(text);
 				// Le premier titre de niveau 1 est le titre de la page, affiché par elle ;

@@ -391,9 +391,10 @@ jobs:
             echo "::error::Sortie du build introuvable (.svelte-kit/output) : la garde ne vérifie rien."
             exit 1
           fi
-          # Les .md de docs/ embarqués pour la page admin des docs (1re ligne
-          # `// docs/….md?raw`, docs-scanner.ts) parlent de cet outil : du texte, ignoré
-          # (décision de David, 2026-12-08). Tout autre fichier qui le contient échoue.
+          # Les docs publiées sur la page admin des docs (1re ligne `// docs/….md?raw`,
+          # scripts/docs-index/plugin.ts) parlent de cet outil (pratiques/signaler-depuis-la-page.md…) :
+          # du texte, ignoré (décision de David, 2026-12-08 ; revue à la PR 2 du chantier
+          # page-documentation : toujours utile). Tout autre fichier qui le contient échoue.
           bad=$(grep -rlE -- '__dev/retours|signaler-dev|__devFeedbackBuffer' .svelte-kit/output \
             | while read -r f; do head -1 "$f" | grep -qE '^// docs/[^ ]+\.md\?raw$' || echo "$f"; done || true)
           if [ -n "$bad" ]; then
