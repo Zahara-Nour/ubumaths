@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3c revue, corrigée et poussée, PR ouverte._
+_Mis à jour le 2026-12-08, après #3778 (L3c mergée)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776) mergées ; **L3c (diagramme en points) : PR ouverte, `pnpm pr:merger` lancé**.
-- **Prochaine action** : si la PR L3c n'est pas `MERGED`, la suivre (`gh pr checks`) et merger au vert ; puis L3d (boîtes côte à côte, `.comparer` jusqu'à 5 listes, § 5), nouveau worktree `ubumaths-wt-lois-post-bac-l3d`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : accepter (1) le plafond des actions d'une carte de liste **14 → 15** (« Diagramme en points ») ; (2) le refus neuf « valeurs trop proches » (1 ; 1,001 ; 100), ajouté après la revue.
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778, diagramme en points) mergées.
+- **Prochaine action** : L3d — worktree `ubumaths-wt-lois-post-bac-l3d` (branche `feat/lois-post-bac-l3d`), tests d'abord — boîtes côte à côte, `.comparer` jusqu'à 5 listes (phase 0 du lot 3 § 5). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien. Tranché le 2026-12-08 (« je suis tes recos ») : plafond des actions d'une carte de liste à 15 accepté (un sous-menu « Diagrammes » seulement si le lot 3 en ajoute encore) ; refus « valeurs trop proches » du diagramme en points gardé.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc ```histogramme s'arrête à 20 classes.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3c` · `feat/lois-post-bac-l3c` (retirés par `pr:merger` au merge).
+- **Worktree / branche** : aucun (celui de L3c retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -527,7 +527,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3c`, branche `feat/lois-post-bac-l3c` (phas
 - Carte : action « Diagramme en points » après « Histogramme » (liste de nombres seulement), genre `points` de `toggleChart`, caché si la liste devient qualitative ; « Retirer le diagramme en points » ; annonce « Diagramme en points de L affiché dans l'onglet Données. ».
 - `components/atelier/ListDotPlot.svelte` : SVG propre (aucun bloc de document), largeur = celle de la vue (300 à 640 px, un pixel par unité : le texte garde sa taille sur téléphone) ; diamètre des points borné par la plus haute pile (240 px) et l'écart entre colonnes voisines (3 à 16 px) ; triangles ▲ moyenne / △ médiane sous l'axe, nommés dans une légende fixe (deux repères proches restent lisibles) ; `aria-label` qui dit effectif, étendue, moyenne, médiane. Refus : le message et « Voir l'histogramme » (bascule vers l'histogramme réglable).
 - Revue (Sonnet) : corrigés — moyenne décimale exacte écrite « ≈ » (12,12 venait de 12.120000000000001 : comparaison avec tolérance, test) ; colonnes qui se recouvriraient même au plus petit point (1 ; 1,001 ; 100) : **refus neuf, hors phase 0**, « Des valeurs trop proches… Prends l'histogramme. » ; « −0 » écrit pour une moyenne de −0,001 ; valeurs à plus de 12 chiffres : l'axe se réduisait à un point (division par zéro), refus ; message de refus en `role="status"`. Laissés (mineurs) : étendue de l'`aria-label` arrondie au centième sans « ≈ », « de 5 à 5 » pour un seul individu.
-- **Plafond des actions d'une carte de liste : 14 → 15** (tests `partner-actions`, `comparer`), conséquence de l'action validée en phase 0 § 4 ; à faire accepter par David.
+- **Plafond des actions d'une carte de liste : 14 → 15** (tests `partner-actions`, `comparer`), conséquence de l'action validée en phase 0 § 4 ; accepté par David le 2026-12-08, comme le refus « valeurs trop proches ».
 - Doc : `statistiques.md`, `atelier.md`.
 - Vérifié : 18 tests (`diagramme-points.test.ts`, dont 3 vus rouges avant l'action), 3 de composant (`DataView.svelte.test.ts`) ; suite `src/lib/atelier` (9609) et `DataView` (81) vertes ; `test:verifs` ordi-chrome (« le diagramme en points de la carte »), captures regardées : 16 notes, décimales proches (12,1 / 12,15), téléphone 390 px, 120 individus refusés puis histogramme.
 
@@ -567,4 +567,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : phase 0 du lot 3 validée par David (« je suis tes recos ») : Q-L3-1 à Q-L3-9 selon la reco ; lot 3 découpé en 8 PR (L3a à L3h).
 - 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
 - 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).
-- 2026-12-08 : L3c codée (diagramme en points de la carte).
+- 2026-12-08 : L3c mergée (#3778) (diagramme en points de la carte). **Tranché (David, « je suis tes recos »)** : plafond à 15 actions, refus « valeurs trop proches » gardé.
