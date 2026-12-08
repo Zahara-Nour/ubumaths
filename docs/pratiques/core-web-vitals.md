@@ -1,3 +1,7 @@
+---
+verifie: 2026-12-08
+---
+
 # Core Web Vitals : mesurer, relever, diagnostiquer
 
 > Écrit le 2026-10-11, après le premier diagnostic : FCP p75 de l'accueil à 3,4 s pour un TTFB de
@@ -64,7 +68,7 @@ redirection, pour que le jeton ne parte pas ailleurs.
 
 ## Diagnostiquer une page au rouge
 
-1. **Lire la répartition** : p50 / p75 / p90, par appareil et navigateur. Un p50 bon et un p75
+1. **Lire la répartition** : p50 / p75 / p90, par type d'appareil (mobile, tablette, ordinateur : la table ne garde pas le navigateur). Un p50 bon et un p75
    mauvais = une queue de distribution (premières visites, réseaux lents), pas un cas général.
 2. **Séparer serveur et navigateur** : TTFB élevé → serveur (démarrage à froid, appels Supabase
    en série, redirections — le TTFB de web-vitals les inclut) ; TTFB bas mais FCP haut →
@@ -82,7 +86,9 @@ redirection, pour que le jeton ne parte pas ailleurs.
 - **#1073** : préchargement réservé au CSS, cache des fichiers de `static/`, CSS MathLive chargé
   par Vite dans les seuls composants de maths (cf.
   [architecture-generale.md](../systeme/architecture-generale.md#premier-affichage--préchargement-et-css)).
-- **Fluid Compute** est actif ; les fonctions tournent à Paris (`cdg1`, imposé par
+- **Fluid Compute** est actif (réglage Vercel, non vérifiable dans le dépôt) ; les fonctions tournent à Paris (`cdg1`, imposé par
   `vite.config.ts`, options de `sveltekit()` — le `iad1` des réglages du projet n'est qu'un défaut remplacé).
 - **Restent ouverts** : démarrages à froid de la connexion (plan Hobby, pas de préchauffage),
   layout racine qui importe d'emblée barre latérale, panneaux et skeletons.
+
+Revérifiée en entier le 2026-12-08 (`verifie:`) : code et CI confrontés ; les réglages et offres Vercel (Hobby, Speed Insights, Fluid Compute, `iad1`) ne se lisent pas dans le dépôt, non vérifiés.
