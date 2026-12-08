@@ -30,7 +30,7 @@ import {
 	type SuggestionItem
 } from '#lib/extensions/suggestion-renderer.ts';
 import { RESOURCE_KINDS, isResourceKind, type ResourceKind } from '#lib/resources/kinds.ts';
-import { parseResourceQuery, prefixHint } from '#lib/resources/prefixes.ts';
+import { parseResourceQuery, prefixHint, matchingTypeChoices } from '#lib/resources/prefixes.ts';
 import {
 	parseExerciseSelection,
 	formatExerciseSelection,
@@ -64,7 +64,7 @@ const KIND_LABELS: Record<ResourceKind, string> = {
 	worksheet: 'Fiche d’exercices',
 	worksheet_exercise: 'Exercice de fiche',
 	question: 'Question',
-	assessment: 'Série de questions',
+	assessment: 'Contrôle',
 	chapter: 'Chapitre',
 	python_exercise: 'Exercice Python',
 	python_notebook: 'Notebook Python',
@@ -272,6 +272,22 @@ function withSelection(entry: SearchEntry, selection: string): SuggestionItem {
 	};
 }
 
+/**
+ * La liste cliquable des types, filtrée par les lettres déjà tapées.
+ *
+ * L'`id` est le préfixe à écrire, SANS `]]` : l'insérer laisse `[[fiche:` dans
+ * le texte, que TipTap reconnaît encore — la popup reste ouverte, restreinte à
+ * ce type. Aucun cas particulier dans la commande, qui insère `id` tel quel.
+ */
+export function typeChoiceItems(typed: string): SuggestionItem[] {
+	return matchingTypeChoices(typed).map((choice) => ({
+		id: `[[${choice.prefix}:`,
+		label: choice.label,
+		description: `${choice.prefix}:`,
+		group: 'Types'
+	}));
+}
+
 function sanitiseLabel(raw: string): string {
 	return raw.replaceAll(']', '').replace(/\s+/g, ' ').trim() || 'Sans titre';
 }
@@ -372,7 +388,8 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 					const parsed = parseResourceQuery(query);
 					if (parsed.text.length < minQueryLength) {
 						lastSearchFailed = false;
-						return [];
+						// Sans préfixe, les premières lettres choisissent un TYPE.
+						return parsed.kind ? [] : typeChoiceItems(parsed.text);
 					}
 					const outcome = await search(
 						parsed.text,
@@ -393,7 +410,8 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 				},
 
 				command: ({ editor, range, props }) => {
-					// `props.id` is already the full `[[kind:uuid|label]]` markup.
+					// `props.id` is already the full `[[kind:uuid|label]]` markup — or a
+					// type prefix (`[[fiche:`), which keeps the suggestion open.
 					editor.chain().focus().deleteRange(range).insertContent(props.id).run();
 				},
 

@@ -19,7 +19,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Editor } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import { findSuggestionMatch } from '@tiptap/suggestion';
-import { ResourceLink, toSuggestionItem, createDebouncedSearch } from '../resource-link-extension';
+import {
+	ResourceLink,
+	toSuggestionItem,
+	createDebouncedSearch,
+	typeChoiceItems
+} from '../resource-link-extension';
 import { createSuggestionRenderer } from '../suggestion-renderer';
 import { parseResourceQuery } from '#lib/resources/prefixes.ts';
 
@@ -153,6 +158,67 @@ describe('construction du lien', () => {
 		// Dans la liste en revanche, la fiche est déjà sur la deuxième ligne.
 		expect(item.label).toBe('Exercice 3');
 		expect(item.description).toBe('Exercice de fiche · Fiche : Dérivées');
+	});
+});
+
+describe('libellé des contrôles', () => {
+	it('un contrôle s’appelle « Contrôle », pas « Série de questions »', () => {
+		// Le type `assessment` désigne les contrôles (série assignée et notée) ;
+		// « Série de questions » faisait croire qu'on citait une série.
+		const item = toSuggestionItem({
+			kind: 'assessment',
+			id: '550e8400-e29b-41d4-a716-446655440000',
+			title: 'Bac blanc',
+			subtitle: null
+		});
+		expect(item.description).toBe('Contrôle');
+	});
+});
+
+// ============================================================================
+// LA LISTE DES TYPES, AVANT TOUTE FRAPPE
+// ============================================================================
+
+/**
+ * Aujourd'hui, `[[` seul n'affiche qu'une ligne d'aide : les préfixes ne se
+ * découvrent qu'en lisant la doc. La liste cliquable des types les montre, et
+ * un clic écrit le préfixe à la place du prof.
+ */
+describe('liste des types', () => {
+	it('`[[` seul propose les types, chacun écrivant son préfixe', () => {
+		const items = typeChoiceItems('');
+		const labels = items.map((item) => item.label);
+
+		expect(labels).toEqual(
+			expect.arrayContaining(['Fiche', 'Exercice', 'Contrôle', 'Chapitre', 'Document'])
+		);
+		const fiche = items.find((item) => item.label === 'Fiche');
+		expect(fiche?.id).toBe('[[fiche:');
+		expect(items.find((item) => item.label === 'Contrôle')?.id).toBe('[[controle:');
+		// Tous sous un même titre, pour ne pas se confondre avec des ressources.
+		expect(new Set(items.map((item) => item.group))).toEqual(new Set(['Types']));
+	});
+
+	it('chaque type montre son préfixe, pour qu’on l’apprenne en cliquant', () => {
+		expect(typeChoiceItems('').find((item) => item.label === 'Fiche')?.description).toBe('fiche:');
+	});
+
+	it('les premières lettres filtrent la liste, accents ignorés', () => {
+		expect(typeChoiceItems('fi').map((item) => item.label)).toEqual(['Fiche']);
+		expect(typeChoiceItems('co').map((item) => item.label)).toEqual(['Contrôle', 'Construction']);
+		expect(typeChoiceItems('CONT').map((item) => item.label)).toEqual(['Contrôle']);
+	});
+
+	it('aucun type ne correspond : liste vide, pas d’erreur', () => {
+		expect(typeChoiceItems('zz')).toEqual([]);
+	});
+
+	it('après un clic sur un type, la recherche reste ouverte sur ce type', () => {
+		// Le préfixe inséré ne ferme pas le lien : TipTap voit toujours `[[fiche:`
+		// et la popup continue, restreinte aux fiches.
+		const match = matchAfterTyping('Voir [[fiche:');
+		expect(match?.query).toBe('fiche:');
+		expect(parseResourceQuery(match?.query ?? '').kind).toBe('worksheet');
 	});
 });
 
@@ -429,6 +495,12 @@ describe('résolution du numéro d’exercice', () => {
 			text: 'derivees',
 			selection: '3,5-7'
 		});
+	});
+
+	it('`controle:` cherche les contrôles', () => {
+		expect(parseResourceQuery('controle:bac').kind).toBe('assessment');
+		// Majuscules et accent tolérés : c'est le mot que le prof a en tête.
+		expect(parseResourceQuery('Contrôle:bac').kind).toBe('assessment');
 	});
 
 	it('sans numéro, la référence reste celle de la fiche', () => {
