@@ -4,8 +4,18 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { buildTestScene, type TestDrawingInput } from '../test-scene';
-import { criticalValue, pValueOf, type NullLaw } from '#lib/statistics/hypothesis-tests.ts';
+import {
+	buildExactBinomialTestScene,
+	buildTestScene,
+	type ExactBinomialDrawingInput,
+	type TestDrawingInput
+} from '../test-scene';
+import {
+	criticalValue,
+	exactBinomialRegion,
+	pValueOf,
+	type NullLaw
+} from '#lib/statistics/hypothesis-tests.ts';
 import type { ScenePoint } from '../stat-chart-scene';
 
 // =============================================================================
@@ -167,5 +177,62 @@ describe('buildTestScene — le cadre ne s’étire pas pour une valeur qu’il 
 	it('t = 40 : le cadre de base (±4 pour T(29)), pas ±6', () => {
 		const scene = buildTestScene(input({ law: STUDENT_29, statistic: 40 }));
 		expect(scene.xMax).toBe(4);
+	});
+});
+
+// =============================================================================
+// Le test exact d'une proportion (L2d-bis)
+// =============================================================================
+
+function exactInput(successes: number, trials: number, p0: number): ExactBinomialDrawingInput {
+	return {
+		trials,
+		successes,
+		p0,
+		p0Written: String(p0).replace('.', ','),
+		region: exactBinomialRegion(successes, trials, p0, 'two-sided'),
+		pValueText: '≈ 0,1'
+	};
+}
+
+describe('les bâtons du test exact d’une proportion (L2d-bis)', () => {
+	it('fenêtre : l’espérance ± 4 écarts types, les côtés coupés dits sous le dessin', () => {
+		// B(20 ; 0,1) : 2 ± 4 × 1,34 → de 0 à 8
+		const scene = buildExactBinomialTestScene(exactInput(3, 20, 0.1));
+		expect(scene.bars.map((bar) => bar.label)).toEqual(
+			Array.from({ length: 9 }, (_, k) => String(k))
+		);
+		expect(scene.test!.note).toMatch(/^valeurs au-delà de 8 non représentées \(P\(X > 8\) ≈ /);
+		expect(scene.axisTitles.y).toBe('Probabilité');
+	});
+
+	it('valeur observée loin : la fenêtre s’étend jusqu’à elle (60 bâtons au plus)', () => {
+		const scene = buildExactBinomialTestScene(exactInput(40, 1000, 0.002));
+		expect(scene.bars[0].label).toBe('0');
+		expect(scene.bars.at(-1)!.label).toBe('40');
+		expect(scene.bars.at(-1)!.mark).toBe('k = 40');
+		expect(scene.bars.at(-1)!.highlighted).toBe(true);
+	});
+
+	it('valeur observée trop loin : hors du dessin, dite dans la mention', () => {
+		const scene = buildExactBinomialTestScene(exactInput(100, 1000, 0.002));
+		expect(scene.bars.length).toBeLessThanOrEqual(60);
+		expect(scene.bars.some((bar) => bar.mark !== undefined)).toBe(false);
+		expect(scene.test!.note).toContain('valeur observée k = 100, hors du dessin');
+	});
+
+	it('k aussi probable que le mode : tous les bâtons en couleur, la loi seule à ouvrir', () => {
+		const scene = buildExactBinomialTestScene(exactInput(5, 10, 0.5));
+		expect(scene.bars.every((bar) => bar.highlighted)).toBe(true);
+		expect(scene.test!.pText).toBe('p-valeur exacte ≈ 0,1 : toutes les valeurs');
+		expect(scene.test!.openLine).toBe('.binomiale X 10 0,5');
+		expect(scene.test!.note).toBeNull();
+	});
+
+	it('le lecteur d’écran : la loi, la valeur observée, les bâtons en couleur', () => {
+		const scene = buildExactBinomialTestScene(exactInput(3, 20, 0.1));
+		expect(scene.description).toBe(
+			'Loi de X sous H₀, B(20 ; 0,1), bâtons de 0 à 8 ; valeur observée k = 3 ; p-valeur exacte ≈ 0,1 : P(X ⩽ 0) + P(X ⩾ 3), bâtons de X ⩽ 0 et X ⩾ 3 en couleur.'
+		);
 	});
 });

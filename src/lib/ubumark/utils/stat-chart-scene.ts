@@ -285,6 +285,21 @@ export interface BarScene extends SceneCommon {
 	 * légende : la loi des bâtons, puis celle de la courbe. Absente sinon.
 	 */
 	overlay?: { points: ScenePoint[]; color: CourbeColor; legend: [string, string] };
+	/**
+	 * Le dessin d'un test d'une proportion aux conditions non remplies (L2d-bis) :
+	 * les bâtons de B(n ; p₀), ceux de la p-valeur exacte en couleur ; absent sinon
+	 */
+	test?: BarTestOverlay;
+}
+
+/** Le test exact d'une proportion sur les bâtons de B(n ; p₀) (lois-post-bac L2d-bis) */
+export interface BarTestOverlay {
+	/** « p-valeur exacte ≈ 0,445 : P(X ⩽ 0) + P(X ⩾ 3) », en légende */
+	pText: string;
+	/** Valeurs coupées, valeur observée hors du dessin ; null sinon */
+	note: string | null;
+	/** La ligne qui définit la loi dans l'Atelier (« Ouvrir la loi ») */
+	openLine: string;
 }
 
 /** Motif d'une couche de barres empilées, du plein aux croisillons */
@@ -2237,7 +2252,7 @@ function lawBars(
  * Les bâtons d'une loi, hauteur P(X = k) ; `shown` : ce qu'en dit le lecteur
  * d'écran (« ≈ 0,224 »). Lois exactes (`lawBars`) et en flottants (Poisson, L1b).
  */
-function probabilityBars(
+export function probabilityBars(
 	spec: StatChartSpec,
 	labels: readonly string[],
 	bars: readonly { value: number; shown: string }[],

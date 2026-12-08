@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3762 (dessin d'un test mergé)._
+_Mis à jour le 2026-12-08, L2d-bis codée, commitée sur sa branche, PR pas encore ouverte._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), **L2d (#3762 : dessin d'un test, « Ouvrir la loi »)** mergées.
-- **Prochaine action** : **L2d-bis** (petite PR, avant L2e) — proportion aux conditions non remplies : dessiner les bâtons de B(n ; p₀), ceux de la p-valeur exacte en couleur, légende « p-valeur exacte ≈ … » ; « Ouvrir la loi » → `.binomiale X n p₀ P(X ⩾ k)`. **D'abord vérifier** que le dessin binomial du lot 1 sait colorier deux morceaux non symétriques (bilatéral exact : X = 0 et X ⩾ 3), sinon l'ajouter dans la même PR. Worktree `ubumaths-wt-lois-post-bac-l2d-bis`. Ensuite L2e — khi-deux (phase 0 § 4) ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²).
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762) mergées. **L2d-bis** (bâtons de B(n ; p₀) du test exact, section plus bas) : code, tests, doc système, `test:verifs` et captures faits, commités sur `feat/lois-l2d-bis`.
+- **Prochaine action** : revue `code-reviewer` (Sonnet) de la branche (`git diff origin/main`) — lancée avant le `/clear`, son rapport est perdu : la relancer, corriger, puis push, PR, `pnpm pr:merger`. Ensuite L2e — khi-deux (phase 0 § 4) ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²).
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 51xx --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte`.
-- **Worktree / branche** : aucun (retiré après merge).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2d-bis` · `feat/lois-l2d-bis`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -442,6 +442,16 @@ moment ; Q-H-3 (a) une approximation ne suit pas).
 - Vérifié : 12 tests de la scène (aire dessinée = p-valeur par la formule du lacet), 6 de `.test`, `test:verifs` (`lois-post-bac.spec.ts`, « le dessin d'un test »), captures regardées : ordinateur, téléphone 390 px, t = 40, « Ouvrir la loi » avec ses poignées.
 - Revue (Sonnet) : aucun bloquant. Corrigés : hachure du motif décalée (trait coupé au bord de la tuile), description « p-valeur …, hors du dessin » quand l'aire est hors du cadre. Laissés : ν à une décimale pour le lecteur d'écran, deux dans « Ouvrir la loi » (voulu) ; `shown.slice(2)` comme dans `answerText`.
 - **Q-L2d-1 — tranchée (David, 2026-12-08, « je valide » ma reco (b))** : bâtons de B(n ; p₀) en L2d-bis. Question d'origine : une proportion aux conditions non remplies, où la p-valeur exacte décide seule (#3755), n'a **pas de dessin** : celui de z montrerait la p-valeur dite peu fiable. (a) pas de dessin (fait) ; (b) les bâtons de B(n ; p₀) avec ceux de la p-valeur exacte en couleur (plus tard).
+
+## PR L2d-bis — les bâtons du test exact d'une proportion (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2d-bis`, branche `feat/lois-l2d-bis` (Q-L2d-1 (b)).
+
+- Vérifié d'abord : le dessin binomial du lot 1 colorie n'importe quels bâtons (`SceneBar.highlighted` par bâton) : deux morceaux non symétriques sans rien ajouter.
+- `hypothesis-tests.ts` : `exactBinomialRegion` (X ⩽ `below` ou X ⩾ `above`) extrait de `exactBinomialPValue`, qui en fait la somme ; mêmes p-valeurs (références mpmath de L2a vertes), somme des P(X = j) de la région vérifiée sur 15 cas.
+- `test-scene.ts` : `buildExactBinomialTestScene`, scène `barres` (`probabilityBars`, exporté) avec `test` (`BarTestOverlay`) : bâtons de la région en couleur, les autres gris (comme `intervalle:`), flèche « k = 3 », légende « p-valeur exacte ≈ 0,445 : P(X ⩽ 0) + P(X ⩾ 3) ». Fenêtre comme L1d-bis : E ± 4σ, étendue jusqu'à k si ⩽ 60 bâtons ; côtés coupés et k hors du dessin dits dans la mention. Pas de région de rejet (la p-valeur exacte décide).
+- « Ouvrir la loi » : `.binomiale X 20 0,1 P(X ⩾ 3) ; P(X ⩽ 0)`, **le morceau de la valeur observée d'abord** : la loi ouverte ne colorie que le premier événement (limite du lot 1), sa poignée part ainsi de k. Trouvé en regardant la capture (ordre inverse : X = 0 seul colorié).
+- Vérifié : tests (région, scène, `.test`), `test:verifs` ordi-chrome (« le test exact d'une proportion »), captures regardées : ordinateur, téléphone 390 px, « Ouvrir la loi ».
 
 ## Références
 

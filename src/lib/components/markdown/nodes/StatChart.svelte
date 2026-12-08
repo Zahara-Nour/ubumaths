@@ -997,6 +997,20 @@
 					</li>
 				</ul>
 			{/if}
+			{#if bars.test}
+				<!-- Test exact d'une proportion (L2d-bis) : les bâtons de la p-valeur exacte -->
+				<ul class="stat-legende-series">
+					<li>
+						<svg width="12" height="12" aria-hidden="true">
+							<rect x="0.5" y="0.5" width="11" height="11" style:fill={COLOR_VAR[bars.color]} />
+						</svg>
+						{bars.test.pText}
+					</li>
+				</ul>
+				{#if bars.test.note}
+					<div class="stat-mention">{bars.test.note}</div>
+				{/if}
+			{/if}
 			{#if bars.indicatorTable}
 				<!-- Indicateurs des deux séries (Q118) : le tableau de `.comparer` -->
 				<StatChart scene={bars.indicatorTable} />

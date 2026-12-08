@@ -617,8 +617,50 @@ describe('le dessin du test (L2d)', () => {
 		expect(scene.test!.observed.beyond).toBe('right');
 		expect(scene.test!.openLine).toBe('.student T 29');
 	});
+});
 
-	it('proportion aux conditions non remplies : pas de dessin (la p-valeur exacte décide)', () => {
-		expect(drawing('.test p > 0,1 ; 3 sur 20')).toBeNull();
+/** Le dessin du test exact d'une proportion (L2d-bis) : les bâtons de B(n ; p₀) */
+function binomialDrawing(input: string) {
+	const result = runInput(session(), input);
+	if (result.kind !== 'commande') throw new Error(`refus : ${JSON.stringify(result)}`);
+	const chart = result.chart;
+	if (chart?.kind !== 'barres' || chart.test === undefined) {
+		throw new Error(`pas les bâtons d'un test exact : ${chart?.kind}`);
+	}
+	return chart;
+}
+
+describe('le dessin du test exact d’une proportion (L2d-bis)', () => {
+	it('bilatéral : les bâtons de X = 0 et X ⩾ 3 en couleur, deux morceaux non symétriques', () => {
+		const scene = binomialDrawing('.test p ≠ 0,1 ; 3 sur 20');
+		const colored = scene.bars.filter((bar) => bar.highlighted).map((bar) => bar.label);
+		expect(colored[0]).toBe('0');
+		expect(colored.slice(1)).toEqual(
+			scene.bars.map((bar) => bar.label).filter((label) => Number(label) >= 3)
+		);
+		expect(scene.bars.find((bar) => bar.mark !== undefined)?.label).toBe('3');
+		expect(scene.test!.pText).toBe('p-valeur exacte ≈ 0,445 : P(X ⩽ 0) + P(X ⩾ 3)');
+		// Le morceau de la valeur observée d'abord : la loi ouverte le colorie, poignée sur k
+		expect(scene.test!.openLine).toBe('.binomiale X 20 0,1 P(X ⩾ 3) ; P(X ⩽ 0)');
+	});
+
+	it('unilatéral à droite : P(X ⩾ 3), comme la ligne de la p-valeur exacte', () => {
+		const scene = binomialDrawing('.test p > 0,1 ; 3 sur 20 au seuil 5 %');
+		expect(scene.test!.pText).toBe('p-valeur exacte ≈ 0,323 : P(X ⩾ 3)');
+		expect(scene.test!.openLine).toBe('.binomiale X 20 0,1 P(X ⩾ 3)');
+		expect(scene.bars.filter((bar) => bar.highlighted === false).map((bar) => bar.label)).toEqual([
+			'0',
+			'1',
+			'2'
+		]);
+	});
+
+	it('la réponse écrite ne change pas', () => {
+		const lines = answer('.test p > 0,1 ; 3 sur 20').split('\n');
+		expect(lines).toContain('p-valeur exacte (loi binomiale B(20 ; 0,1)) ≈ 0,323');
+	});
+
+	it('conditions remplies : le dessin de z, pas de bâtons', () => {
+		expect(drawing('.test p > 0,5 ; 58 sur 100')?.kind).toBe('densite');
 	});
 });

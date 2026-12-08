@@ -340,8 +340,15 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
     un seuil la région de rejet hachurée légèrement et ses bornes en pointillé ; le cadre de la loi du
     lot 1, étiré jusqu'à 1,5 fois pour montrer une valeur, au-delà une flèche au bord (« t = 40 → »).
     Pas de curseur (Q-L2-6) : « Ouvrir la loi » écrit `.student T 29 P(|T| ⩾ 2,2)` (ν de Welch à deux
-    décimales), avec ses poignées. Pas de dessin quand la p-valeur exacte décide (proportion aux
-    conditions non remplies). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
+    décimales), avec ses poignées. Quand la p-valeur exacte décide (proportion aux conditions non
+    remplies, PR L2d-bis, Q-L2d-1) : les bâtons de B(n ; p₀) (`buildExactBinomialTestScene`, scène
+    `barres` avec `test`), ceux de la p-valeur exacte en couleur, les autres en gris, la flèche
+    « k = 3 » sur la valeur observée, la légende « p-valeur exacte ≈ 0,445 : P(X ⩽ 0) + P(X ⩾ 3) » ;
+    les valeurs comptées viennent de `exactBinomialRegion` (`hypothesis-tests.ts`, X ⩽ `below` ou
+    X ⩾ `above`, dont `exactBinomialPValue` fait la somme). Fenêtre comme au lot 1 (L1d-bis) :
+    E ± 4σ, étendue jusqu'à la valeur observée si le tout tient en 60 bâtons, côtés coupés dits
+    sous le dessin ; « Ouvrir la loi » écrit `.binomiale X 20 0,1 P(X ⩾ 3) ; P(X ⩽ 0)`, le morceau
+    de la valeur observée d'abord (la loi ouverte ne colorie que le premier événement). **s dans `.stats`** (PR L2b, Q-L2-8) : la ligne « Écart type σ ≈ …
     (division par n) » est suivie de « Écart type d'échantillon s ≈ … (division par n − 1) »
     (`withSampleDeviation`, `web-repl-engine.ts`) ; la vue Données et les blocs gardent σ seul
     (`formatSummary` inchangé).

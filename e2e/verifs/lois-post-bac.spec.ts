@@ -531,3 +531,41 @@ test('le dessin d’un test : t observée, p-valeur, région de rejet, Ouvrir la
 	await student.line.scrollIntoViewIfNeeded();
 	await student.line.screenshot({ path: info.outputPath('test-telephone.png') });
 });
+
+/**
+ * Le test exact d'une proportion (PR L2d-bis, Q-L2d-1) : conditions non
+ * remplies, les bâtons de B(n ; p₀), ceux de la p-valeur exacte en couleur
+ * (bilatéral : X = 0 et X ⩾ 3, deux morceaux non symétriques), la flèche sur la
+ * valeur observée ; « Ouvrir la loi » écrit la loi binomiale et ses probabilités.
+ */
+test('le test exact d’une proportion : bâtons de B(n ; p₀), Ouvrir la loi', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const exact = await calc(page, '.test p ≠ 0,1 ; 3 sur 20');
+	expect(exact.refused).toBe(false);
+	const figure = exact.line.locator('figure.stat-figure').first();
+	await expect(figure.locator('rect.stat-barre')).toHaveCount(9);
+	await expect(figure.locator('rect.stat-rectangle-hors')).toHaveCount(2);
+	await expect(figure.locator('.stat-quantile text')).toHaveText('k = 3');
+	await expect(figure).toContainText('p-valeur exacte ≈ 0,445 : P(X ⩽ 0) + P(X ⩾ 3)');
+	await expect(figure).toContainText('valeurs au-delà de 8 non représentées');
+	await exact.line.screenshot({ path: info.outputPath('test-exact.png') });
+
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await exact.line.getByRole('button', { name: 'Ouvrir la loi' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	const opened = lines.nth(before);
+	await expect(opened).toContainText('X suit B(20 ; 0,1)');
+	await expect(opened).toContainText('P(X ⩾ 3) ≈ 0,323');
+	await expect(opened).toContainText('P(X ⩽ 0) ≈ 0,122');
+	await opened.screenshot({ path: info.outputPath('test-exact-ouvrir-la-loi.png') });
+
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await exact.line.scrollIntoViewIfNeeded();
+	await exact.line.screenshot({ path: info.outputPath('test-exact-telephone.png') });
+});

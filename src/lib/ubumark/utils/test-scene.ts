@@ -14,10 +14,19 @@ import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
 import { normalDensity } from '#lib/statistics/density.ts';
 import { studentDensity, studentQuantile } from '#lib/statistics/student.ts';
 import { chiSquaredDensity, chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
-import type { Alternative, NullLaw } from '#lib/statistics/hypothesis-tests.ts';
+import type {
+	Alternative,
+	ExactBinomialRegion,
+	NullLaw
+} from '#lib/statistics/hypothesis-tests.ts';
+import { binomialMassFloat, binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
+import { floatProbabilityText } from '#lib/statistics/probability-text.ts';
+import type { StatChartSpec } from '#lib/ubumark/types/stat-chart.ts';
 import { COURBE_PIXEL_WIDTH, formatTick } from './courbe-scene';
 import {
+	probabilityBars,
 	STAT_CHART_ASPECT_RATIO,
+	type BarScene,
 	type DensityScene,
 	type ScenePoint,
 	type SceneTick,
@@ -52,6 +61,18 @@ export interface TestDrawingInput {
 	readonly openLine: string;
 }
 
+/** Le test exact d'une proportion (L2d-bis) : X ~ B(n ; p₀), k réussites observées */
+export interface ExactBinomialDrawingInput {
+	readonly trials: number;
+	readonly p0: number;
+	/** p₀ tel qu'écrit par l'élève : « 0,1 » */
+	readonly p0Written: string;
+	readonly successes: number;
+	readonly region: ExactBinomialRegion;
+	/** « ≈ 0,445 » */
+	readonly pValueText: string;
+}
+
 // =============================================================================
 // Constantes
 // =============================================================================
@@ -70,6 +91,18 @@ const MARGIN = 1.1;
 
 /** Comme les autres dessins de l'Atelier */
 const TICK_TARGET_PX = 40;
+
+/** Bâtons dessinés au plus, comme une loi approchée du lot 1 (L1d-bis) */
+const MAX_BARS = 60;
+
+/** Fenêtre des bâtons : l'espérance ± 4 écarts types, comme au lot 1 (L1d-bis) */
+const WINDOW_SIGMAS = 4;
+
+/** Probabilités des valeurs coupées, comme au lot 1 */
+const TAIL_PLACES = 3;
+
+/** La variable de la loi binomiale du test */
+const BINOMIAL_VARIABLE = 'X';
 
 // =============================================================================
 // Fonctions
@@ -279,5 +312,149 @@ export function buildTestScene(input: TestDrawingInput): DensityScene {
 			rejection,
 			openLine: input.openLine
 		}
+	};
+}
+
+// =============================================================================
+// Fonctions — le test exact d'une proportion (L2d-bis)
+// =============================================================================
+
+/** `X ⩽ 0`, `X ⩾ 3` : les morceaux de la région, de gauche à droite */
+function regionEvents(region: ExactBinomialRegion): string[] {
+	const x = BINOMIAL_VARIABLE;
+	return [
+		...(region.below === null ? [] : [`${x} ⩽ ${region.below}`]),
+		...(region.above === null ? [] : [`${x} ⩾ ${region.above}`])
+	];
+}
+
+/**
+ * Les valeurs dessinées : l'espérance ± 4 écarts types dans [0 ; n], étendues
+ * jusqu'à la valeur observée si le tout tient en `MAX_BARS` bâtons
+ */
+function binomialWindow(input: ExactBinomialDrawingInput): { first: number; last: number } {
+	const { trials: n, p0, successes: k } = input;
+	const mu = n * p0;
+	const sigma = Math.sqrt(n * p0 * (1 - p0));
+	let first = Math.max(0, Math.floor(mu - WINDOW_SIGMAS * sigma));
+	let last = Math.min(n, Math.ceil(mu + WINDOW_SIGMAS * sigma));
+	if (k < first && last - k + 1 <= MAX_BARS) first = k;
+	if (k > last && k - first + 1 <= MAX_BARS) last = k;
+	return { first, last };
+}
+
+/** « ≈ 0,006 », « ≈ 3,1 × 10⁻⁹ » : la probabilité d'un côté coupé */
+function tailText(value: number): string {
+	return floatProbabilityText(
+		{ value, complement: 1 - value, possible: true, complementPossible: true },
+		TAIL_PLACES,
+		'fr'
+	);
+}
+
+/** La mention sous le dessin : côtés coupés (comme L1d-bis), valeur observée hors du dessin */
+function windowNote(input: ExactBinomialDrawingInput, first: number, last: number): string | null {
+	const { trials: n, p0, successes: k } = input;
+	const x = BINOMIAL_VARIABLE;
+	const notes: string[] = [];
+	if (first > 0) {
+		const p = binomialTailsFloat(n, p0, first - 1).lower;
+		notes.push(`valeurs en deçà de ${first} non représentées (P(${x} < ${first}) ${tailText(p)})`);
+	}
+	if (last < n) {
+		const p = binomialTailsFloat(n, p0, last).upper;
+		notes.push(`valeurs au-delà de ${last} non représentées (P(${x} > ${last}) ${tailText(p)})`);
+	}
+	if (k < first || k > last) notes.push(`valeur observée k = ${k}, hors du dessin`);
+	return notes.length === 0 ? null : notes.join(' ; ');
+}
+
+/**
+ * La ligne de « Ouvrir la loi » : B(n ; p₀) et les morceaux de la p-valeur
+ * exacte, celui de la valeur observée d'abord : la loi ouverte ne colorie que
+ * le premier événement, ses poignées partent ainsi de k
+ */
+function binomialOpenLine(input: ExactBinomialDrawingInput): string {
+	const law = `.binomiale ${BINOMIAL_VARIABLE} ${input.trials} ${input.p0Written}`;
+	const { below, above } = input.region;
+	// Toutes les valeurs (p-valeur = 1) : la loi seule
+	if (below === input.trials) return law;
+	const x = BINOMIAL_VARIABLE;
+	const low = below === null ? null : `P(${x} ⩽ ${below})`;
+	const high = above === null ? null : `P(${x} ⩾ ${above})`;
+	const events = above === input.successes ? [high, low] : [low, high];
+	return `${law} ${events.filter((event) => event !== null).join(' ; ')}`;
+}
+
+/** Un bâton dans la région de la p-valeur exacte */
+function inRegion(region: ExactBinomialRegion, k: number): boolean {
+	return (
+		(region.below !== null && k <= region.below) || (region.above !== null && k >= region.above)
+	);
+}
+
+/** Un diagramme en bâtons de probabilités, sans bloc écrit : la spec minimale */
+function barsSpec(): StatChartSpec {
+	return {
+		kind: 'barres',
+		data: [],
+		unit: 'effectifs',
+		title: null,
+		axes: { x: null, y: null },
+		description: null,
+		size: 'moyenne',
+		showValues: false,
+		color: 'bleu',
+		labels: 'effectifs',
+		areaLegend: null,
+		direction: 'croissantes',
+		reading: 'aucune',
+		indicators: [],
+		table: null,
+		law: null,
+		simulation: null,
+		rawValues: null,
+		series: null,
+		twoSeries: null,
+		scatter: null,
+		frequencyTable: null
+	};
+}
+
+/**
+ * Le dessin du test exact d'une proportion (L2d-bis, Q-L2d-1) : les bâtons de
+ * B(n ; p₀), ceux de la p-valeur exacte en couleur, les autres en gris (comme
+ * `intervalle:` au lot 1), la flèche sur la valeur observée ; pas de région de
+ * rejet (la décision se lit sur la p-valeur exacte)
+ */
+export function buildExactBinomialTestScene(input: ExactBinomialDrawingInput): BarScene {
+	const { trials: n, p0, successes: k, region } = input;
+	const x = BINOMIAL_VARIABLE;
+	const { first, last } = binomialWindow(input);
+	const values = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+	const built = probabilityBars(
+		barsSpec(),
+		values.map(String),
+		values.map((value) => ({ value: binomialMassFloat(n, p0, value), shown: '' })),
+		x,
+		'fr'
+	);
+	const events = regionEvents(region);
+	const all = region.below === n;
+	const pText = all
+		? `p-valeur exacte ${input.pValueText} : toutes les valeurs`
+		: `p-valeur exacte ${input.pValueText} : ${events.map((e) => `P(${e})`).join(' + ')}`;
+	const law = `B(${n} ; ${input.p0Written})`;
+	return {
+		...built,
+		accessibleTitle: `Loi de ${x} sous H₀`,
+		// Les bâtons un à un (jusqu'à 60) noieraient l'essentiel : la région et la p-valeur
+		description: `Loi de ${x} sous H₀, ${law}, bâtons de ${first} à ${last} ; valeur observée k = ${k} ; ${pText}, ${all ? 'tous les bâtons' : `bâtons de ${events.join(' et ')}`} en couleur.`,
+		bars: built.bars.map((bar, i) => ({
+			...bar,
+			highlighted: inRegion(region, values[i]),
+			...(values[i] === k && { mark: `k = ${k}` })
+		})),
+		test: { pText, note: windowNote(input, first, last), openLine: binomialOpenLine(input) }
 	};
 }

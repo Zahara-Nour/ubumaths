@@ -961,9 +961,10 @@
 									>
 								</div>
 							{/if}
-							{#if chart.kind === 'densite' && chart.test}
+							{#if (chart.kind === 'densite' || chart.kind === 'barres') && chart.test}
 								<!-- « Ouvrir la loi » (L2d, Q-L2-6) : le dessin du test n'a pas de curseur ;
-								     la loi sous H₀ et la p-valeur, définies dans l'Atelier, en ont -->
+								     la loi sous H₀ et la p-valeur, définies dans l'Atelier, en ont
+								     (bâtons de B(n ; p₀) du test exact : L2d-bis) -->
 								{@const line = chart.test.openLine}
 								<div class="redaction">
 									<button type="button" class="choix" title={line} onclick={() => desk.write(line)}
