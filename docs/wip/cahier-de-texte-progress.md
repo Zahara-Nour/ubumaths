@@ -56,7 +56,7 @@ _Mis à jour le 2026-12-08, après #3782._
 
 Les comportements A à F et le découpage en 6 PR, proposés le 2026-12-08, sont **validés**, avec ces corrections :
 
-- **Encadré d'activité** : une **étiquette seule, sans icône** (une couleur d'accent). `/` en début de ligne, bouton « Activité ▾ », Ctrl+Alt+1 à 5 ; `/` au milieu d'une phrase reste un `/`.
+- **Encadré d'activité** : une **étiquette seule, sans icône** (une couleur d'accent). `/` en début de ligne, bouton « Activité ▾ » ; ~~Ctrl+Alt+1 à 5~~ (retiré par David le 2026-12-08 : inutile) ; `/` au milieu d'une phrase reste un `/`.
 - **Évaluation** : énoncé **et** correction apparaissent **automatiquement** (pas de bouton) après la **dernière** séance, toutes classes du prof confondues, dont l'encadré Évaluation cite ce sujet (calcul **par fiche**). Une séance ajoutée plus tard re-masque le sujet jusqu'à sa date. Calcul côté serveur, lien public compris (corrections visibles sans compte). Avant : texte seul, ni lien ni nom de sujet.
 - **Évaluation, moment exact** (David, 2026-12-08) : **dès la fin de l'heure de cours** de la dernière séance (toutes classes) qui utilise le sujet. Heure de fin lue dans l'emploi du temps de la classe ce jour-là ; plusieurs créneaux le même jour → le dernier (à confirmer en PR 5).
 - **Recherche `[[`** : **validé** — liste cliquable des **types** (Point, Fiche, Exercice, Série, Contrôle, Chapitre, Document…) qui écrit le préfixe, puis suggestions (contenu des chapitres cités, ressources citées récemment) ; aujourd'hui seule une ligne d'aide s'affiche.
@@ -78,15 +78,15 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 ## PR 2 — encadrés d'activité : comportements proposés (2026-12-08, en attente de David)
 
-Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [!méthode]` (essai : `> [!méthode] Titre` revient `> Titre`) ; l'aperçu (`journalContentPreview`) garde `> [!méthode]` tel quel ; TipTap réserve déjà Mod+Alt+1 à 6 aux titres (Mod = Ctrl sous Windows).
+Constats : l'éditeur du cahier (TipTap) **perd** le marqueur d'un encadré `> [!méthode]` (essai : `> [!méthode] Titre` revient `> Titre`) ; l'aperçu (`journalContentPreview`) garde `> [!méthode]` tel quel.
 
-- **N1** `/` en début de ligne → menu des 5 types (Cours, Exercices, Évaluation, Automatismes, Correction), filtré par la frappe (`/ex` → Exercices), Entrée insère l'encadré, curseur dedans. **N2** bouton « Activité ▾ » : même menu. **N3** Ctrl+Alt+1 à 5 dans cet ordre ; texte sélectionné → les paragraphes passent dans l'encadré.
+- **N1** `/` en début de ligne → menu des 5 types (Cours, Exercices, Évaluation, Automatismes, Correction), filtré par la frappe (`/ex` → Exercices), Entrée insère l'encadré, curseur dedans. **N2** bouton « Activité ▾ » : même menu. **N3** Pas de raccourci clavier (David, 2026-12-08). Texte sélectionné puis menu ou bouton → les paragraphes passent dans l'encadré.
 - **N4** Dans l'éditeur : étiquette seule en haut (une couleur d'accent, pas d'icône), dedans texte, listes, formules, références `[[…]]` (recherche `[[` comprise). **N5** Clic sur l'étiquette → changer de type ou « Retirer l'encadré » (le contenu reste, en texte normal).
 - **N6** Enregistré en ubumark `> [!cours]` … ; rouvert à l'identique. **N7** Page élève et lien public : même encadré. Aperçus (grille, cartes) : « Cours : » suivi du texte, jamais `> [!cours]`. **N8** Plusieurs encadrés par séance, même type répété permis, texte libre entre eux.
 - **L1** `/` au milieu d'une phrase ou dans un encadré reste un `/` (pas d'encadré dans un encadré). **L2** Entrée deux fois en fin d'encadré → on en sort ; Retour arrière au début d'un encadré vide → il disparaît. **L3** Séances existantes inchangées. **L4** Les trois menus « Activités » restent jusqu'à la PR 6 ; les encadrés n'apportent encore aucun point (PR 3-5). **L5** Encadrés proposés dans l'éditeur du cahier seulement (séance et travail à faire ?), pas dans les autres éditeurs.
 - **E1** `> [!devoir]` tapé à la main (mot inconnu) → citation ordinaire, rien de perdu. **E2** Texte collé contenant `> [!exercices]` → encadré.
 
-Questions posées à David : (1) les 5 mots reconnus partout (Mon cours, questions) ou seulement dans le cahier ; (2) conflit Ctrl+Alt+1-5 avec les titres sous Windows ; (3) réparer au passage la perte des encadrés Rappel / Méthode / Attention dans l'éditeur ; (4) encadré vide à l'enregistrement.
+Questions posées à David : (1) les 5 mots reconnus partout (Mon cours, questions) ou seulement dans le cahier ; (2) ~~raccourcis~~ tranché : aucun ; (3) réparer au passage la perte des encadrés Rappel / Méthode / Attention dans l'éditeur ; (4) encadré vide à l’enregistrement ; (5) encadrés aussi dans le travail à faire ?
 
 ## PR 1b — lien d'une série citée (2026-12-08)
 
