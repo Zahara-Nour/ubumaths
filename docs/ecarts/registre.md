@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V253 · L158 · M63 · C46 · D46 · T40 · E101
+Derniers numéros : V254 · L159 · M63 · C46 · D46 · T40 · E101
 
 ## Écarts
 
@@ -514,3 +514,5 @@ Derniers numéros : V253 · L158 · M63 · C46 · D46 · T40 · E101
 - C46 · commentaire périmé · fiches · src/routes/api/worksheets/[id]/sections/[sectionId]/+server.ts (~l. 220) cite l'index idx_worksheet_exercises_unique_position, supprimé par 20261203192014 ; src/lib/typst/pdf-generator.ts (~l. 107) : JSDoc avec PRIORITY.HIGH, qui n'existe pas. Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L157 · bug latent · fiches · src/lib/server/worksheets/correction-release.ts (releaseCorrections, ~l. 273) : update sans .select(), un refus RLS silencieux rendrait success: true (règle RLS n° 1). Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L158 · bug latent · fiches · src/routes/api/worksheets/assignments/[assignmentId]/students/+server.ts (~l. 175-185) : lecture des membres d'une classe en échec → continue, le lot de PDF par élève peut être incomplet sans erreur. Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L159 · bug latent · questions · src/lib/questions/validators/choice-answer-count.ts (~l. 54-59) : blockCases ne compte pas result.buildBlanks (le générateur, isBlockCase, les compte) ; un modèle avec un bloc choix et un bloc à construire omis de blanks[] serait refusé à tort (« aucune bonne réponse »). Déduit à la lecture, sans test. Relevé par le lot L23 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V254 · bug visible · questions · /dev/modeles : seriesTotals (src/lib/questions/template-review.ts ~l. 501) et ParcoursRow.svelte (~l. 67) comptent une durée 0 comme 0 s, alors que 0 = durée par défaut (series-summary.ts passe par effectiveDelay) ; durées et total faux pour ces lignes. formatSeriesDuration existe en double (series-summary.ts, template-review.ts). Relevé par le lot L22 de page-documentation, 2026-12-08 · preuve : à la main · à faire
