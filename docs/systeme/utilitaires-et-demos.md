@@ -83,7 +83,7 @@ couvre:
 
 # Utilitaires, composants isolés et pages de démo
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8) ; fichiers, routes, comptes et appelants de l'index relus le 2026-12-08, descriptions de comportement des démos pas toutes reconfrontées. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8) ; sections 2 et 3 revérifiées en entier le 2026-12-08, section 1 revérifiée le 2026-12-08 sauf le détail des réglages du catalogue des blocs (marqué). Chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 > Ce fichier **recense** : il dit ce que fait chaque fichier, qui l'appelle, et s'il est mort.
 > Chaque fichier de l'index est dans le `couvre:` : une PR qui le modifie relit sa ligne.
 > Il ne remplace pas la doc du domaine qui l'utilise ; quand elle existe, elle est citée.
@@ -144,7 +144,7 @@ Pages fusionnées : `/dev/carte-question` (ex-`/dashboard/admin/debug/question-d
 (ex-`/test-structure`), `/dev/cartes` et `/dev/cartes/exemples` (ex-`/demo/vip-cards-demo`, voir
 [jeux-et-economie.md](jeux-et-economie.md)), `/dev/mots-cliquables` (ex-`/demo/mots-cliquables`,
 voir [dictionnaire.md](dictionnaire.md)), `/dev/bancs-essai` (bancs d'essai sortis du carrefour
-`/demo`). Aide à l'écriture : `/aide-ecriture/geometrie/…` (ex-`/geometry-demo/…`, 30 pages, voir
+`/demo`). Aide à l'écriture : `/aide-ecriture/geometrie/…` (ex-`/geometry-demo/…`, 30 sous-pages et l'accueil, voir
 [geometrie/README.md](geometrie/README.md)), `/aide-ecriture/cercle-trigo`
 (ex-`/demo/trig-circle-demo`) et le catalogue des blocs `/aide-ecriture/blocs/…` (voir plus bas).
 
@@ -168,7 +168,7 @@ sont de vraies pages.
 - `/demo` — Servie à : tous (prérendue : `+page.ts`, `prerender`) · Liens entrants : vues des publics, `InfoPanel`, sitemap · Contenu : Accueil de la vitrine : une carte par vitrine, dans l'ordre de `DEMO_PAGES` (`src/lib/seo/demo-pages.ts`) · Statut : Vitrine
 - `/dev/bancs-essai` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Champ MathLive (`MathField`, `DynamicMathField`), cartes retournables, journal (`LoggerDemo`), toasts (`ToastDemo`) · Statut : Mise au point
 - `/dev/modeles` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Revue de tous les modèles en base par programme, branche, notion : fiches, aperçus des variations, verdicts (voir [questions.md](questions.md)) · Statut : Mise au point
-- `/dev/carte-question` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : `FlashCard` sur 16 questions d'exemple (dont les cases « figure » CP-058, 059, 060, le triangle puis ses mesures (outil 97, `?question=figure_triangle_mesures`), la case « résolution » pour une équation, une inéquation et un produit nul (outil 89) et la case « droite paramétrique » ; `?question=resolution`, `resolution_inequation`, `resolution_produit` ou `droite_parametrique` l'ouvre d'emblée) : réglages (`MySelect`, `MyCheckbox`), journaux des événements, instance en JSON · Statut : Mise au point
+- `/dev/carte-question` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : `FlashCard` sur 15 questions d'exemple (dont les cases « figure » CP-058, 059, 060, le triangle puis ses mesures (outil 97, `?question=figure_triangle_mesures`), la case « résolution » pour une équation, une inéquation et un produit nul (outil 89) et la case « droite paramétrique » ; `?question=resolution`, `resolution_inequation`, `resolution_produit` ou `droite_parametrique` l'ouvre d'emblée) : réglages (`MySelect`, `MyCheckbox`), journaux des événements, instance en JSON · Statut : Mise au point
 - `/dev/editeur-riche` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : `RichTextEditor` : modes chat et form, import et export Markdown, onglet « Messagerie » (`Messagerie.svelte`) · Statut : Mise au point
 - `/dev/theme` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : « Référence des composants Shadcn » dans les deux thèmes (1 094 lignes) ; ex-`/demo/theme-test`, carte retirée de `/demo` · Statut : Démo
 - `/aide-ecriture/cercle-trigo` — Servie à : prof (`/aide-ecriture`) · Liens entrants : `/aide-ecriture`, `/aide-ecriture/blocs` · Contenu : Fiche du bloc `trig` (cercle trigonométrique) du catalogue des blocs, à son adresse d'origine · Statut : Aide à l'écriture
@@ -220,7 +220,7 @@ Précisions :
   (variations — avec un `?` devant une case d'une question, le tableau de signes ou de variations à compléter, valeur, signe, marque ou flèche (`?flèche`) ; `??1` dit « à ne pas écrire », jeton de l'énoncé d'une évaluation notée —, arbre — événements indicés `G_1` —, droite graduée — avec `placer:` d'une question, un ou plusieurs points ; avec `representer:`, l'intervalle que l'élève dessine ; avec `zoom:`, les droites agrandies l'une sous l'autre —, courbe, figure — en-tête seulement, renvoi vers
   `/aide-ecriture/geometrie`, sauf l'exemple « Une pièce découpée qui va à sa place » (`deplacer(…)`, propre au bloc, outil n° 70) —, figure à compléter — case « figure » d'une question, rendue ici en
   figure de départ ; clé `papier: pointé` de la fiche ```figure et exemple « Terminer un carré sur papier pointé » (outil 30) ; valeurs `triangulaire` et `hexagonal` et exemple « Symétrique sur papier triangulaire » (outil 111) ; exemple « Droite, segment, demi-droite et point sous condition » (outil n° 85, sur quadrillage), exemple « Deux médiatrices et leur point d’intersection » (outil n° 99), exemple « Construire un triangle, puis son cercle circonscrit » (outil n° 98), exemples « Construire un losange par un côté et une diagonale » et « … par un côté et un angle » (outil n° 106) —, figure de travail — même rendu, jamais notée —, statistiques — 9 genres sur une page, avec `axe:` et `placer:` d’une question, le diagramme en barres que l’élève construit, `axe: à choisir` où il choisit d’abord l’échelle, exemple « Choisir une grande échelle » (données jusqu’à 1000, échelles 10 à 100, outil n° 36), clé `couches:` et exemple « Barres empilées » (outil n° 114) —, boîte à moustaches (``boite-a-moustaches, sa fiche à part dans `stat-chart.ts`, `boxPlotEntry` : boîtes nommées, `données:`, `valeurs: oui` — avec `placer:` d’une question, la boîte dont l’élève pose les cinq traits —), QR code, horloge — la trotteuse quand les secondes sont écrites ; avec `placer:` d’une question, le cadran où l’élève pose les aiguilles, trotteuse comprise —, collection d’objets (``collection : barres de dix, cubes, jetons, plaques de cent et gros cubes de mille — avec `construire:` d’une question, la collection que l’élève pose, jusqu’à 9 999 —), pièces et billets (``monnaie : `billets:`, `pièces:`, `montant:` — avec `construire:` et `réserve:` d’une question, la somme que l’élève pose —), étiquettes à ranger — le geste de l’élève, glisser ou toucher ; avec `signe: aucun`, les étapes d’une démonstration en colonne numérotée —, associer deux colonnes — `- élément -> étiquette`, intrus `- -> …`, une étiquette pour plusieurs éléments, une courbe dans un élément (````associer, ```courbe en retrait), figures et horloge dans les éléments (outil 27) — repère à escalier à construire — ``courbe, groupe « construire l’escalier » (`construire N`, exemple à 3 termes, texte à trous à étiquettes — ``trous, `[étiquette]` dans le texte, `intrus: a ; b` en dernière ligne —, programme tortue — ``tortue, `attendu:`, `montrer:`, `comparer:`, `blocs:` (au plus N blocs), `niveau:` (variables en 4e, conditions en 3e ; exemples polygone à n côtés et spirale à compléter), fiche `tortue.ts`, l’éditeur de blocs dans l’essai —, programme de calcul — ``calcul, `attendu:`, `essais:`, `départ:`, `niveau:` (blocs de 5e, 4e ou 3e ; exemples « si » et « répéter jusqu’à »), fiche `calcul.ts`, l’éditeur de blocs et « Essayer avec » dans l’essai —, robot sur un quadrillage — ``robot, `quadrillage:`, `codage:` (flèches ou avance-pivote), `départ:`, `arrivée:`, `interdites:`, `produire:`, `executer:`, `couleurs:`, fiche `robot.ts` ; avec `produire:` d’une question, les cartes que l’élève pose pour composer le code ; avec `executer:` (outil n° 104), le code donné en cartes et la case à toucher (exemple « Où s’arrête le robot ? », erreur « Code qui fait sortir le robot ») —, labyrinthe de nombres — bloc labyrinthe, `grille:`, `règle:` (premier, multiple de n, chiffre des <rang> = c), `parcourir:`, `solution:`, fiche `labyrinthe.ts` ; avec `parcourir:` d’une question, la grille où l’élève trace le chemin case par case —, grille yohaku — bloc yohaku, `opération:`, deux `ligne:` (cases entre crochets à remplir), `solution:`, fiche `yohaku.ts` ; formule de tableur — bloc tableur, en-tête `| A | B`, lignes numérotées, cellules `?` (une case chacune), `attendu B2:`, `solution:`, fiche `tableur.ts` ; dans une question, la grille où l’élève remplit les cases dans des champs de formule, jugée par ses totaux —, échiquier d’un problème — bloc echiquier, `lignes:`, `colonnes:`, `cases:`, `autres lignes:`, `autres colonnes:`, `construire:`, `griser:`, `solution:`, fiche `echiquier.ts` (exemple « Griser ce qui ne sert pas ») ; dans une question, le tableau que l’élève construit avec des listes, ordre indifférent, puis, avec `griser:`, les lignes et colonnes qu’il grise —, motif à continuer — bloc motif, `pieces:` (jetons, allumettes, cubes), `etape:` 2 à 5 fois (dessin en retrait, la dernière à construire), `solution:`, fiche `motif.ts` ; dans une question, la grille vide où l’élève pose jetons ou allumettes, ou écrit les hauteurs des piles de cubes sur une vue de dessus (son empilement dessiné en perspective à côté), jugée à une translation près —, engrenages — bloc engrenages, `roues:` (2 ou 3, de 6 à 60 dents), `légendes:`, `taille:`, fiche `engrenages.ts` ; écrit dans une correction, les roues tournent jusqu’au retour des repères —, programme Python à écrire — bloc python-a-ecrire, `fonction:`, `solution:`, `essais:`, `depart:`, `exiger:`, `tolérance:` (exemple de la méthode de Newton), fiche `python-a-ecrire.ts` en dernier ; dans une question, l’éditeur de code où l’élève écrit sa fonction, jugée dans le navigateur sur les essais —, figure partagée en parts égales (``partage, `gris:` — avec `colorier:` d’une question, la figure où l’élève colorie les parts, en touchant ou en glissant ; avec `unites:`, plusieurs figures pour une fraction plus grande que 1 —), assemblage de cubes (``cubes — avec `dessiner:` d’une question, le quadrillage où l’élève colorie une vue ; avec `retrouver:`, la vue de dessus où il écrit les hauteurs d’après les vues —), solide en perspective cavalière (``solide : arêtes cachées en tirets, sommets nommés, `marquer:`, `cotes:`, `section:` — pavé, cylindre ou boule coupé par un plan, section teintée —, `points:` — milieux et centres nommés, point au tiers d’une arête (`M tel que AM = 1/3 AB`) — et `vecteurs:` — flèches entre points nommés, nom sous une petite flèche —, `segments:` et `angles-droits:` — segments entre points nommés et petit carré d’angle droit, en bleu, exemples de la diagonale du cube et de la demi-diagonale d’une pyramide —, `graduer:` — petits traits qui partagent une arête en parts égales, exemple du point au tiers —, `forme: repere 4 4 4` — repère de l’espace sans solide, axes gradués, points par coordonnées, exemple « Un repère de l’espace sans solide » et erreur « Un point hors du repère » (outil n° 73) —, `tourner: oui` — solide que l’élève fait tourner à l’écran, polyèdre, cylindre, cône ou boule, coupé ou coté compris (les longueurs ne se voient qu’à la vue de départ), figure à geste `tracer:` comprise (toucher pose, glisser tourne) — ; avec `tracer:` d’une question, les points que l’élève touche pour l’origine et l’extrémité du vecteur, une combinaison à coefficients en fractions (dénominateur 2, 3 ou 4) écrite avec des points ou des vecteurs nommés de `vecteurs:`, avec droites, plans, segments, repère ou point d’intersection dessinés (exemple « Un vecteur à tracer vers le point où une droite perce un plan », outil n° 74) —), patron d’un solide (``patron : les 11 patrons et 8 faux patrons du cube dessinés, grille pliée, noms du solide répétés — avec `designer:` d’une question, les faces que l’élève touche ; avec `completer:`, les emplacements où il pose la face manquante —), opération posée,
-cercle trigo — avec `placer:` d’une question, le cercle gradué tous les π/12 où l’élève pose ses points —, programme Scratch — ``scratch, page « Instructions » au lieu de « Réglages » —). Contenu écrit une fois dans `src/lib/block-catalog/<bloc>.ts`
+cercle trigo — avec `placer:` d’une question, le cercle gradué tous les π/12 où l’élève pose ses points —, programme Scratch — ``scratch, page « Instructions » au lieu de « Réglages » —) (détail des réglages et des exemples cités : présence des clés et des titres vérifiée le 2026-12-08, valeurs et bornes non reconfrontées clause par clause (non vérifié le 2026-12-08) ; les fiches `src/lib/block-catalog/*.ts` font foi). Contenu écrit une fois dans `src/lib/block-catalog/<bloc>.ts`
   (`BlockCatalogEntry` : réglages avec clé, valeurs, défaut ; exemples ; erreurs fréquentes ; texte
   de la zone « Essayer »), liste ordonnée `BLOCK_CATALOG`. Page commune
   `src/lib/components/block-catalog/BlockHelpPage.svelte`, rendus avec `showAuthoringErrors` (le prof
@@ -298,10 +298,9 @@ il y ajoute la vérification des instructions (`checkScratchProgram`), faite hor
   JSON alimente trois cartes, chacune par le vrai moteur de son usage : message privé au prof
   (`RestrictedRichText`, comme `/messages/[id]`), cahier de texte (`tipTapToMarkdown` puis
   `JournalContent` en lecteur élève, comme la page élève) et énoncé d'exercice
-  (`tipTapToMarkdown` puis `MarkdownRenderer`). La carte « cahier » passait par l'ancien chemin
-  HTML (`transformMathHtml`) jusqu'au 2026-11-08 : elle montrait un rendu retiré du vrai cahier,
-  et son assainisseur tronquait toute formule contenant `}}` (écart de
-  [editeur-riche.md](editeur-riche.md)). Rien n'est envoyé ;
+  (`tipTapToMarkdown` puis `MarkdownRenderer`). La carte « cahier » passe par le même chemin
+  markdown que le vrai cahier (plus par l'ancien HTML `transformMathHtml`, retiré). Rien n'est
+  envoyé.
 - **`/demo/diaporama`** (vitrine, PR 6i-c) : un `Deck` de 13 diapositives dans un cadre (bouton
   ou F pour le plein écran, `hash: false`) : comment avancer, pile verticale, fragments,
   transitions, $(x+1)^2$ développé tout seul (`autoSlide` de 2 s et fragments `->`), formules
@@ -339,7 +338,7 @@ il y ajoute la vérification des instructions (`checkScratchProgram`), faite hor
   (espace parasite après une racine dans Chrome, absent du PDF). En bas, PDF Typst des exercices de
   `../exercices-demo.json` : `luciole-pdf.ts`, compilateur à part (`createFontsCompiler`), règles
   passées à `withCorrectionFonts`. Polices : `static/fonts/luciole/` (paquet CTAN `luciole`,
-  Luciole 2.001 en CC-BY 4.0, Luciole-Math 0.76 en SIL OFL 1.1), `.ttf`/`.otf` pour Typst, `.woff2`
+  Luciole en CC-BY 4.0 (version 2.001 non vérifiée le 2026-12-08), Luciole-Math 0.76 en SIL OFL 1.1), `.ttf`/`.otf` pour Typst, `.woff2`
   pour l'écran.
 - **`/dev/cadres`** (ex-`/test-cadres`) : garde la trace du choix `\htmlStyle` pour le cadre des solutions
   (`\bbox` perd sa bordure en MathLive 0.111.1 — version alors mesurée ; le dépôt est en 0.111.4, non remesuré —, `roundedbox` est décalé).
@@ -407,6 +406,8 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - **Sur téléphone**, les flèches du `Deck` chevauchent parfois le bas d'une diapositive de
   `/demo/diaporama` (comportement du Deck). Rendu non vérifié par l'audit du 2026-11-24.
 
+_Vérifié le 2026-12-08._ (sauf le détail du catalogue des blocs, marqué plus haut)
+
 ---
 
 ## 2. Numérotation des listes à l'affichage
@@ -422,12 +423,13 @@ Fichiers : `src/lib/types/list-numbering.ts`, `src/lib/styles/list-numbering.css
   2026-10-18). Ce réglage est le même pour tous : `MarkdownRenderer` lit `DEFAULT_CONFIG`. Il n'y a
   plus de réglage dans la page admin (il ne valait que pour le navigateur de l'admin, retiré par
   V120, 2026-11-28).
-- **Calcul** : `MarkdownRenderer.svelte` (`effectiveListScheme`) prend le réglage du store et, en
+- **Calcul** : `MarkdownRenderer.svelte` (`effectiveListScheme`) prend `DEFAULT_CONFIG` et, en
   mode `auto`, choisit selon la profondeur maximale des listes de l'AST. `ListNode.svelte` applique la classe.
-- **Interface** : carte « Numérotation des listes » de `/dashboard/admin/settings`.
 
 Cette partie appartient au rendu ubumark ([ubumark.md](ubumark.md)) ; elle est décrite ici
 faute d'y être.
+
+_Vérifié le 2026-12-08._
 
 ### Écarts connus
 
@@ -449,7 +451,7 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - `fractional-indexing.ts` — Ce qu'il fait : `getPositionBetween(avant, après)` : position d'insertion sans renuméroter · Appelants : kanban (`/organisation/kanban/[boardId]`) · Doc du domaine : — (organisation)
 - `french-math.ts` — Ce qu'il fait : Nombres d'un LaTeX à la française (`{,}`, espaces fines dès 5 chiffres, option `minDigits`) ; `toLocaleDecimal` garde le point en anglais ; `withDigitGrouping` pose les espaces sans toucher au séparateur · Appelants : questions, saisie à trous, rendu markdown, générateurs LaTeX/Typst · Doc du domaine : [ubumark.md](ubumark.md)
 - `latex-syntax-adapter.ts` — Ce qu'il fait : `$$…$$` sur une ligne → `$…$` (ancienne syntaxe MathDisplay) · Appelants : `ChatBot`, `TutorChat`, `QuestionPreviewCard`, `OrderingInput` · Doc du domaine : —
-- `mathlive-fonts.ts` — Ce qu'il fait : Bascule KaTeX ↔ Shantell ↔ Luciole (feuille de surcharge, `fontsDirectory`) ; en Luciole, barres à 0,1 em et formules grossies de 1/0,9 (`.ML__latex`), parce que les glyphes du jeu sont réduits à 0,9 : Luciole est ~10 % plus haute que les hauteurs de KaTeX avec lesquelles MathLive place racines et exposants ; en Shantell, barres de fraction et de racine au trait des lettres (0,068 em, bouts arrondis), la racine dépasse et se referme par un petit trait : règles ajoutées à la feuille partagée des champs MathLive ; le mode texte (`\text`, `\textbf`) passe en Shantell Sans Light/Bold, la police de texte des PDF (`--text-font-family` posée par `static/mathlive-fonts-shantell.css`, sinon MathLive prend la police système) · Appelants : `/dev/polices` et réglage « Lecture facilitée » (Luciole) · Doc du domaine : § 1
+- `mathlive-fonts.ts` — Ce qu'il fait : Bascule KaTeX ↔ Shantell ↔ Luciole (feuille de surcharge, `fontsDirectory`) ; en Luciole, barres à 0,1 em (écrites 0,09 em) et formules grossies de 1/0,9 (`.ML__latex`), parce que les glyphes du jeu sont réduits à 0,9 : Luciole est ~10 % plus haute que les hauteurs de KaTeX avec lesquelles MathLive place racines et exposants ; en Shantell, barres de fraction et de racine au trait des lettres (0,068 em, bouts arrondis), la racine dépasse et se referme par un petit trait : règles ajoutées à la feuille partagée des champs MathLive ; le mode texte (`\text`, `\textbf`) passe en Shantell Sans Light/Bold, la police de texte des PDF (`--text-font-family` posée par `static/mathlive-fonts-shantell.css`, sinon MathLive prend la police système) · Appelants : `/dev/polices` et réglage « Lecture facilitée » (Luciole) · Doc du domaine : § 1
 - `search.ts` — Ce qu'il fait : Nettoie et valide une recherche (longueur minimale 2) · Appelants : aucun (`sanitizeSearchQuery` et `validateSearchQuery` ne sont importées nulle part : code mort) · Doc du domaine : —
 - `skeleton-detector.ts` — Ce qu'il fait : Squelette de chargement selon la route (`dashboard`, `list`, `form`, `default`) · Appelants : layout racine, layout du dashboard · Doc du domaine : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)
 - `storage.ts` — Ce qu'il fait : `storageUrl(bucket, path)` : URL publique Supabase Storage depuis `PUBLIC_SUPABASE_URL` · Appelants : démineur, 2048 · Doc du domaine : —
@@ -458,35 +460,35 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 
 ### Racine de `src/lib/` et dossiers isolés
 
-| Fichier                                   | Ce qu'il fait                                                         | Appelants                                       |
-| ----------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------- |
-| `src/lib/utils.ts`                        | `cn()` (clsx + tailwind-merge), types `With…` de shadcn, `fixUrl`     | `cn` : 219 fichiers ; `fixUrl` : 3 pages Google |
-| `src/lib/constants/deadlines.ts`          | `DEADLINE_WARNING_DAYS` (échéance proche)                             | `dates.ts`                                      |
-| `src/lib/transitions/slide-transition.ts` | `slideFromRight`, `slideToLeft` : glissé + fondu entre deux questions | `components/test/TestInteractive.svelte`        |
+| Fichier                                   | Ce qu'il fait                                                         | Appelants                                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `src/lib/utils.ts`                        | `cn()` (clsx + tailwind-merge), types `With…` de shadcn, `fixUrl`     | `cn` : 192 fichiers ; `fixUrl` : 3 pages (devoirs et ressources élève, Google du prof) |
+| `src/lib/constants/deadlines.ts`          | `DEADLINE_WARNING_DAYS` (échéance proche)                             | `dates.ts`                                                                             |
+| `src/lib/transitions/slide-transition.ts` | `slideFromRight`, `slideToLeft` : glissé + fondu entre deux questions | `components/test/TestInteractive.svelte`                                               |
 
 ### Composants isolés
 
-| Composant                                 | Ce qu'il fait                                                                                                                                                | Appelants                                                    |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `MathField.svelte`                        | Enveloppe `<math-field>` MathLive : `bind:value`, `bind:element`, attributs transmis                                                                         | atelier, CAS, grapheur, `MathInput`, `TestSpecEditor`, démos |
-| `DynamicMathField.svelte`                 | `<math-field>` créé en JS après import dynamique de MathLive                                                                                                 | `/dev/bancs-essai` seulement                                 |
-| `CodeViewer.svelte`                       | CodeMirror 6 en lecture seule (JSON, Python), chargé à la demande                                                                                            | `PdfPreview`, détail d'un exercice (prof)                    |
-| `CodeEditor.svelte`                       | CodeMirror 6 modifiable, chargé à la demande ; `language="markdown"` pour le markdown                                                                        | `/dev/latex-vers-ubumark`, mode markdown de `RichTextEditor` |
-| `LoggerDemo.svelte`, `ToastDemo.svelte`   | Démonstrations du journal et des toasts                                                                                                                      | `/dev/bancs-essai` seulement                                 |
-| `ClassStatsCard.svelte`                   | Nombre d'élèves d'une classe et bouton « emploi du temps »                                                                                                   | `/dashboard/teacher/classes`                                 |
-| `teacher/StudentQuickActionsTable.svelte` | Tableau d'élèves du tableau de bord prof : +1 gidouille, +1 bonus, cartes VIP, avertissement en trois temps ; mise à jour optimiste, appels groupés (500 ms) | `TeacherDashboard.svelte`                                    |
+| Composant                                 | Ce qu'il fait                                                                                                                                                | Appelants                                                                                                                                           |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MathField.svelte`                        | Enveloppe `<math-field>` MathLive : `bind:value`, `bind:element`, attributs transmis                                                                         | `DefinitionField` (atelier), `YohakuGrille`, `ParametricLineInput`, `ResolutionInput`, `TestSpecEditor`, `/dev/bancs-essai`, `/dev/mots-cliquables` |
+| `DynamicMathField.svelte`                 | `<math-field>` créé en JS après import dynamique de MathLive                                                                                                 | `/dev/bancs-essai` seulement                                                                                                                        |
+| `CodeViewer.svelte`                       | CodeMirror 6 en lecture seule (JSON, Python), chargé à la demande                                                                                            | `PdfPreview`, détail d'un exercice (prof)                                                                                                           |
+| `CodeEditor.svelte`                       | CodeMirror 6 modifiable, chargé à la demande ; `language="markdown"` pour le markdown                                                                        | `/dev/latex-vers-ubumark`, mode markdown de `RichTextEditor`                                                                                        |
+| `LoggerDemo.svelte`, `ToastDemo.svelte`   | Démonstrations du journal et des toasts                                                                                                                      | `/dev/bancs-essai` seulement                                                                                                                        |
+| `ClassStatsCard.svelte`                   | Nombre d'élèves d'une classe et bouton « emploi du temps »                                                                                                   | `/dashboard/teacher/classes`                                                                                                                        |
+| `teacher/StudentQuickActionsTable.svelte` | Tableau d'élèves du tableau de bord prof : +1 gidouille, +1 bonus, cartes VIP, avertissement en trois temps ; mise à jour optimiste, appels groupés (500 ms) | `TeacherDashboard.svelte`                                                                                                                           |
 
 ### Pièges
 
 - **Durées : secondes ou minutes** : `formatDuration` (`utils/format.ts`) attend des **secondes**
   (`2m 05s`), `formatMinutes` (`utils/worksheet-constants.ts`) des **minutes** (`1h 30min`).
-- **`MathField` n'efface pas le champ** : l'effet fait `if (value) node.value = value`. Remettre
-  `value` à `''` ne vide pas le `<math-field>` ; passer par `element.value = ''`.
+- **`MathField` suit la valeur liée, vidée comprise** : l'effet écrit `node.value = value ?? ''`
+  quand elle diffère de celle du champ ; remettre `value` à `''` vide donc le `<math-field>`.
 
 ### Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
 
-### Points non vérifiés
+`DynamicMathField`, `LoggerDemo` et `ToastDemo` ne vivent que pour `/dev/bancs-essai` (vérifié).
 
-- `DynamicMathField`, `LoggerDemo` et `ToastDemo` ne vivent que pour `/dev/bancs-essai`.
+_Vérifié le 2026-12-08._
