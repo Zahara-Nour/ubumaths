@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-08, revues faites, avant la PR._
 
-- **État** : code commité sur la branche (9710b0c84b), pas encore poussé (le pre-push a échoué une fois ; `pnpm lint:fast` passe ensuite : retenter le push et lire l'erreur s'il échoue). Revue de code et audit de sécurité faits : **aucun bloquant** (détail § « Revues du 2026-12-08 »).
+- **État** : code commité et **poussé** sur `feat/lien-inscription-classe` (pas encore de PR) ; `serveur.md` mis à jour (garde de doc du pre-push). Revue de code et audit de sécurité faits : **aucun bloquant** (détail § « Revues du 2026-12-08 »).
 - **Prochaine action** : (1) appliquer les corrections sans décision : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus, `failClosed`), test de rendu de `register/+page.svelte` (champ caché ; `invalid`/`limited`/`error` sans formulaire), `'lib/server/class-signup-link.ts'` dans `ALLOWED_SERVICE_ROLE_PATHS` (`serviceRoleClient.ts:29`), commentaire du limiteur (relecture après envoi raté seulement sans JS) ; (2) **poser à David les questions Q1-Q3 ci-dessous** ; (3) push, PR, `pnpm pr:merger`.
 - **En attente de David** : Q1-Q3 ; et, hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
 - **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté.
