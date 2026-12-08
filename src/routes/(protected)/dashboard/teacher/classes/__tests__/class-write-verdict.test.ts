@@ -34,14 +34,18 @@ function formRequest(fields: Record<string, string>): Request {
 	return new Request('http://localhost', { method: 'POST', body });
 }
 
-function createClient(classesRows: unknown[]) {
+function createFake(classesRows: unknown[]) {
 	return createWriteVerdictSupabase(
 		{
 			profiles: { single: { data: { id: TEACHER_ID, role: 'teacher' }, error: null } },
 			classes: { awaited: { data: classesRows, error: null } }
 		},
 		{ data: 'NEWCODE1', error: null }
-	).client;
+	);
+}
+
+function createClient(classesRows: unknown[]) {
+	return createFake(classesRows).client;
 }
 
 describe('actions de classe : le serveur vérifie ce qu’il a écrit', () => {
@@ -64,12 +68,18 @@ describe('actions de classe : le serveur vérifie ce qu’il a écrit', () => {
 	it('newJoinCode : une ligne modifiée rend le nouveau code', async () => {
 		const { actions } = await import('../+page.server');
 
+		const { client, chains } = createFake([{ id: CLASS_ID }]);
+
 		const result = await actions.newJoinCode({
 			request: formRequest({ classId: CLASS_ID }),
-			locals: teacherLocals(createClient([{ id: CLASS_ID }]))
+			locals: teacherLocals(client)
 		} as never);
 
 		expect(result).toMatchObject({ success: true, joinCode: 'NEWCODE1' });
+		// Le code affiché est bien celui écrit, et sur la classe demandée
+		expect(client.rpc).toHaveBeenCalledWith('generate_join_code');
+		expect(chains.classes.update).toHaveBeenCalledWith({ join_code: 'NEWCODE1' });
+		expect(chains.classes.eq).toHaveBeenCalledWith('id', CLASS_ID);
 	});
 
 	it('newJoinCode : classe qui n’est pas un UUID → 400, sans requête', async () => {
