@@ -1533,7 +1533,7 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    Report : faux, sans message. Erreurs de l'auteur : quadrillage, fenêtre absente, O absent ou invisible,
    rayon plus grand que la règle (`rulerLengthOf`), cercle qui sort de la fenêtre ; au parseur : longueur
    pas au mm près ou nulle, outil hors de la palette, règle graduée ou compas absents, mélange avec une
-   autre vérification qu'un cercle. Correction (`solutionRulers` → `circleLengthRulers`, `solutionCircles`) :
+   autre vérification qu'un cercle (hors figure composée). Correction (`solutionRulers` → `circleLengthRulers`, `solutionCircles`) :
    une règle par centre, posée en O, dans la direction de la dernière règle de l'élève posée en O, sinon vers la
    droite, et le cercle.
    Vérification `triangle ABC : AC = u ; BC = v` (`construction/triangle.ts`, lot 4 du chantier) : [AB]
@@ -1549,7 +1549,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    absent, invisible ou hors de la fenêtre, C déjà dans la figure, longueur qui n'est ni un segment
    visible dans la fenêtre ni deux points visibles, longueurs qui ne font pas un triangle (cercles de
    centres A et B qui ne se coupent pas en deux points), les deux C hors de la fenêtre, quadrillage
-   (aussi refusé par le parseur). Seul dans la figure ; palette Segment · Compas · Report · Règle
+   (aussi refusé par le parseur). Seul dans la figure (hors figure composée et mesures qui le suivent,
+   ci-dessous) ; palette Segment · Compas · Report · Règle
    (`PLAIN_PAPER_TOOLS.triangle`). Le générateur exige que A, B et les longueurs soient nommés dans la
    figure, pas C (à construire). Correction : [AC] et [BC] en pointillés vers le C le plus proche du
    tracé de l'élève (sinon le plus haut, aussi à égalité), arcs de report (centre A rayon AC, centre B
@@ -1572,23 +1573,24 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    la règle ci-dessus ne suffit pas ; un cercle ou un report sans longueur donnée : faux, sans message.
    Messages, après ceux du lot 4 : « Trace un seul triangle ABC. » (plusieurs C distincts, revue de
    #2660 : sinon un éventail de [BC] arrêtés sur un côté d'angle, dont un seul au croisement, serait
-   juste), « Ton sommet C est placé à l'œil : trace ses côtés avec le rapporteur. » (aussi quand un
-   côté sans repère passe par le bout de l'autre sans que les deux se rejoignent : ce message remplace
-   alors « doivent se rejoindre », jamais au triangle rectangle), plusieurs C justes de part et d'autre
-   de (AB) compris, « Tes deux angles sont tracés de part et d'autre de [AB] : trace-les du même côté. »
+   juste ; plusieurs C justes de part et d'autre de (AB) compris), « Ton sommet C est placé à l'œil :
+   trace ses côtés avec le rapporteur. » (aussi quand un côté sans repère passe par le bout de l'autre
+   sans que les deux se rejoignent : ce message remplace alors « doivent se rejoindre », jamais au
+   triangle rectangle), « Tes deux angles sont tracés de part et d'autre de [AB] : trace-les du même côté. »
    (repères de côtés opposés ET un angle faux), « Ton angle ABC mesure 115° au lieu de 65° : tu as lu la
    mauvaise graduation du rapporteur. » (180 − a, repère du côté de C), « Ton angle CAB mesure 45° au
    lieu de 40°. », puis la longueur. Quand les côtés ne se rejoignent pas, la mauvaise graduation est déjà
    reconnue sur la direction du côté d'angle, avant de chercher C (`sideScaleFeedbackOf`). Erreurs de l'auteur, en plus : fenêtre trop allongée
    (`protractorWindowError`), rapporteur qui ne tient en A ou en B d'aucun côté de (AB), ou pas du même
-   côté aux deux sommets, A et B confondus. Correction : les côtés vers un C où le rapporteur tient, les
-   angles codés (`TriangleCorrection.angles`, dessinés comme l'arc du lot 5).
+   côté aux deux sommets, A et B confondus. Correction : les côtés vers le C le plus proche du tracé de
+   l'élève (sans tracé : un C où le rapporteur tient), les angles codés (`TriangleCorrection.angles`, dessinés comme l'arc du lot 5).
    Triangle rectangle (chantier `cercle-triangle-rectangle`, n° 20, 2026-11-08) : un angle de 90°
    (`rightAngleOf`) se construit à l'équerre, pas au rapporteur, seul (`CAB = 90`) ou avec la longueur du
    côté qui le porte (`CAB = 90 ; AC = u`, `AC = AB`), ou avec l'hypoténuse (outil n° 96, ci-dessous) ;
    jamais avec un autre angle (refus du parseur). Papier uni, palette Segment · Équerre (· Report) : C doit être sur une droite construite par
    le sommet de l'angle droit, puis (côté donné) au croisement de cette droite et d'un cercle construit
-   centré au même sommet. Quadrillage (le seul triangle admis sur quadrillage), palette Segment : A et B
+   centré au même sommet. Quadrillage (le seul triangle à construire admis sur quadrillage ; le triangle à
+   reproduire, ci-dessous, y est aussi), palette Segment : A et B
    sur des nœuds ; `AC = 3 carreaux` (`TriangleLength.squares`, `isSquaresLength`, 1..50) demande [AB]
    sur une ligne du quadrillage, `AC = AB` admet l'oblique, `CAB = 90` seul : C sur un nœud de la
    perpendiculaire ; `AC = u` y est refusé (le report se fait sur papier uni), les carreaux sans
@@ -1623,7 +1625,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    graduée) ou `BC = w` (segment à reporter, Segment · Équerre · Report) : la longueur donnée part de
    l'autre bout de [AB] (W). Papier uni seulement (refus du parseur sur quadrillage, C n'y tombe pas sur un
    nœud). C est sur la perpendiculaire en V à √(h² − AB²) (`rightVertices`) ; une hypoténuse pas plus
-   longue que [AB] est refusée à la publication. Verdict, pour chaque C : côté à l'œil (pas de droite
+   longue que [AB], ou qui donne [VC] de moins de 5 mm (triangle presque plat), est refusée à la
+   publication. Verdict, pour chaque C : côté à l'œil (pas de droite
    construite par V), angle non droit, puis en cm un compas piqué en W qui passe par C (sinon « Ton sommet
    C est placé à l'œil : construis-le avec ton compas. » : la règle tournée autour de W ne suffit pas, Q1 ;
    un compas piqué en V qui passe par C, ou à reporter un cercle construit centré en V qui croise la
@@ -1638,8 +1641,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    `judgeRuledTriangle`) : `triangle ABC : AC = 4 cm ; BC = 5 cm` (palette Segment · Compas · Règle
    graduée) et `triangle ABC : CAB = 50 ; AC = 4 cm` (Segment · Rapporteur · Règle graduée · Compas ;
    palette entière exigée), [AB] tracé, papier uni ; toutes les longueurs en cm ou
-   aucune (parseur). Hors palette (Report, point, droite) : faux sans message. Un seul C (Q17), puis,
-   dans l'ordre : côté manquant ; C placé à l'œil (trois longueurs : hors d'un cercle centré en A ou en
+   aucune (parseur). Hors palette (Report, point, droite) : faux sans message. Puis, dans l'ordre : côté
+   manquant ; un seul C (Q17) ; C placé à l'œil (trois longueurs : hors d'un cercle centré en A ou en
    B, « Ton sommet C est placé à l'œil : construis-le avec ton compas. » ; avec l'angle : hors d'un côté
    d'angle construit en V, le message du lot 7, puis ni sur une graduation d'une règle posée en V avant
    le côté, ni sur un cercle centré en V, « Ton point C est placé à l'œil : arrête [AC] sur une
@@ -1689,7 +1692,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    un trait droit construit qui passe par le centre (`constructionOf`, `isBuiltMark`). Juste : un segment
    partant de O, autre bout construit, à la mesure donnée (1e-6 degré), d'un côté ou de l'autre de (OA) ;
    le côté donné repassé ne compte pas ; un point, une droite ou un cercle : faux, sans message ; un
-   repère dans une case qui n'est ni un angle ni un triangle à angle donné : faux, sans message (`judgeConstruction`). Messages, dans
+   repère dans une case qui n'est ni un angle, ni un triangle à angle donné, ni une bissectrice, ni
+   l'image d'un point par une rotation sur papier uni : faux, sans message (`judgeConstruction`). Messages, dans
    l'ordre : « Trace le côté [Oy) de l'angle, depuis le sommet O. », « Ton côté est tracé à l'œil : place
    un repère avec le rapporteur. », « Ton angle mesure 130° au lieu de 50° : tu as lu la mauvaise
    graduation du rapporteur. » (180 − a), « Ton angle mesure 45° au lieu de 50°. ». Erreurs de l'auteur :
@@ -1699,8 +1703,10 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    de (OA) comme de l'autre (rayon `protractorRadiusOf` : 0,35 du plus petit côté de la fenêtre ; seuls
    les côtés où il tient comptent pour la correction).
    Seul dans la figure ; palette Rapporteur · Segment (`PLAIN_PAPER_TOOLS.angle`) ; le rapporteur est
-   refusé dans toute autre vérification que `mesure` et un triangle à angle donné (lot 7). Correction : [Oy) en
-   pointillés du côté où l'élève a tracé (sinon le sens trigonométrique), l'arc de l'angle codé de sa
+   refusé dans toute autre vérification que `mesure`, un triangle à angle donné (lot 7) ou suivi d'une
+   mesure d'angle, une bissectrice et l'image d'un point par une rotation sur papier uni. Correction : [Oy) en
+   pointillés du côté où l'élève a tracé (sinon un côté où le rapporteur tient, le sens trigonométrique
+   d'abord), l'arc de l'angle codé de sa
    mesure (`solutionAngle`). Écran : le rapporteur (`constructions-v2/.../Protractor.svelte`) a le même rayon (`protractorRadiusOf`) ; ‹ › décalent le dernier repère d'un degré (sans repère,
    en posent un) ; au clavier, le rapporteur a le focus (`role="slider"`), flèches ±1°, Maj ±10° ;
    « Effacer » retire ses repères, puis le lève.
@@ -1713,8 +1719,8 @@ cercle(O, passant=A)` (palette : le compas ; papier uni ou quadrillage, O et A s
    AOB arrondi au degré) ; juste : exacte ; messages : « L'angle mesure 50°, pas 130° : tu as lu la
    mauvaise graduation du rapporteur. » (180 − a), « L'angle mesure 50°, pas 45°. », et sans mesure
    tapée (repères seuls) « Tape la mesure de l'angle AOB, en degrés. » ; rien du tout : vide. Erreurs de
-   l'auteur : quadrillage, fenêtre trop allongée (même règle), point absent, O invisible ou hors de la
-   fenêtre, A ou B confondu avec O, mesure à plus de 0,01° d'un entier (« placer B avec rotation(A,
+   l'auteur : quadrillage, fenêtre trop allongée (même règle), point absent, A, O ou B invisible ou hors
+   de la fenêtre, A ou B confondu avec O, mesure à plus de 0,01° d'un entier (« placer B avec rotation(A,
    angle=…, centre=O) »), angle nul ou plat, côté [OA) ou [OB) non tracé (segment, demi-droite ou droite
    de la figure) ou arrêté avant le bord du rapporteur, rapporteur posé en O qui ne tient ni sur [OA)
    côté B ni sur [OB) côté A. Correction : l'arc de l'angle codé de sa mesure (`solutionAngle`), aucun
@@ -1790,8 +1796,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    l'écran et au refus. L'élève pose la règle (outil `regle` : le 0, puis un point de la direction,
    aimantés comme le centre du rapporteur), qui entre dans la réponse (`regle(ox;oy;bx;by;sens)`,
    `DrawnRegle` : la dernière est la règle posée, `currentRuler` ; la reposer sans rien tracer depuis la
-   remplace) ; au segment, le départ va à un point nommé (A, le 0), sinon à une graduation ; le bout, près
-   du bord, va d'abord à la graduation du millimètre la plus proche (`rulerGraduationNear`, dans la
+   remplace) ; au segment, le départ va à un point nommé (A, le 0), sinon à une graduation ; le bout va
+   d'abord à un croisement de traits proche (revue de #2658, ci-dessus), puis, près du bord, à la graduation du millimètre la plus proche (`rulerGraduationNear`, dans la
    fenêtre : les petites longueurs se tracent au toucher), sinon à un point, sinon à l'aimantation des
    instruments ;
    ‹ › (et les flèches, la règle ayant le focus, Maj ±1 cm) décalent d'1 mm le bout du dernier segment
@@ -1811,9 +1817,11 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    faux, sans message (`judgeConstruction`). Erreurs de l'auteur : quadrillage, fenêtre absente, A absent,
    invisible ou hors de la fenêtre, B déjà un point de la figure, un autre point visible déjà à la longueur
    demandée de A (l'élève n'aurait qu'à tracer [AC]), longueur plus grande que la règle, ou
-   qui ne tient dans la fenêtre depuis A dans aucune direction (coin le plus loin). Seul dans la figure ;
-   palette Règle graduée · Segment (`PLAIN_PAPER_TOOLS.segment`), la règle graduée refusée dans toute
-   autre vérification, sauf le cercle de rayon donné en cm (PR 3, ci-dessus). Correction (`solutionRuler`, `solutionLines`) : la règle posée en A et le segment
+   qui ne tient dans la fenêtre depuis A dans aucune direction (coin le plus loin). Seul dans la figure
+   (hors figure composée) ; palette Règle graduée · Segment (`PLAIN_PAPER_TOOLS.segment`), la règle
+   graduée refusée dans toute autre vérification, sauf celles qui s'en servent : cercle de rayon donné et
+   triangles cotés en cm (ci-dessus), mesure d'un segment, carré / rectangle cotés, rectangle sans
+   équerre, losange, milieu marqué à la règle, image par une homothétie sur papier uni. Correction (`solutionRuler`, `solutionLines`) : la règle posée en A et le segment
    en pointillés, dans la direction de la dernière règle de l'élève posée en A, sinon de son segment,
    sinon vers la droite, la gauche, le haut, le bas, le coin le plus loin (la première où il tient).
    **Le long d'une demi-droite donnée** (décision Q7, PR 2 du chantier) : `segment AB = 6 cm sur [Ax)`,
@@ -1845,11 +1853,12 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    nom ; symétrique : [AA'] codé (angle droit pour un axe, une marque sur chaque moitié). Réponse illisible ou démesurée
    (`CONSTRUCTION_ANSWER_LIMITS`) → faux sans message. Les positions des points viennent d'un
    **registre** (`constructionPositions`), comme le PDF des figures : le juge reste léger (sans lui,
-   geometry-core ajoutait ~430 Ko minifiés à toutes les pages qui génèrent une question). Il est
-   inscrit par `construction/positions-setup.ts`, importé par `test-spec-runner.ts`,
-   `server/grading-budget.ts` et `server/corrected-detail.ts` (garde :
-   `server/__tests__/construction-correction-serveur.test.ts`) et par la vue de saisie
-   (`FigureACompleterView.svelte`). Sans inscription : exception, que `validateAnswer` rend dans
+   geometry-core ajoutait ~430 Ko minifiés à toutes les pages qui génèrent une question ; non vérifié le
+   2026-12-08). Il est inscrit par `construction/positions-setup.ts`, importé par `test-spec-runner.ts`,
+   `review/check-template.ts`, `server/grading-budget.ts` et `server/corrected-detail.ts` (garde :
+   `server/__tests__/construction-correction-serveur.test.ts`), par les générateurs Typst
+   (`figure-typst.ts`, `figure-correction-typst.ts`) et par les vues (`FigureACompleterView.svelte`,
+   `FigureCodesView.svelte`). Sans inscription : exception, que `validateAnswer` rend dans
    `message` — et que `validateAnswerDetailed` rend en `incorrect`. Une page qui juge sans avoir
    monté la vue (copie corrigée rechargée, `CorrectionCard`) charge d'abord le calcul à la demande
    (`loadConstructionPositions`) : pendant le chargement, la consigne et un cadre `aria-busy` ;
@@ -1858,7 +1867,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    Case « figure » **mêlée à d'autres cases** (une droite à tracer, puis une case texte ; CP-058 l'était avant de passer, au lot 3 de
    `figure-et-choix`, à une figure de travail et une case choix) :
    le message global est celui du juge si la figure est fausse (avant « Tu n'as pas tout complété. »),
-   sinon aucun — jamais « Les blancs suivants sont incorrects » (`aggregateOrderedBlanks`) ; la liste
+   sinon le message ordinaire (case vide, forme, message d'une case) ou aucun — jamais « Les blancs
+   suivants sont incorrects » (`aggregateOrderedBlanks`) ; la liste
    « Blanc N : » sous l'énoncé ne le répète pas et numérote sans compter la figure. Valider reste grisé tant que la figure est vide, à l'entraînement (`FlashCard`,
    qui accepte sinon les cases vides) comme en évaluation (`QuestionCard`) ; le temps écoulé avec
    la figure vide donne « Tu n'as pas tout complété. » et **0 point, jamais ½** : « oui » tapé
@@ -1876,6 +1886,8 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    affiché ; le navigateur envoie des positions affichées, que le serveur ramène aux indices
    d'origine avant de corriger et d'enregistrer (`toOriginalChoiceValues`, dans
    `submitEvaluationAttempt`) ; illisible → 400, rien d'écrit.
+
+   _Vérifié le 2026-12-08._
 
 1. **Bouton « impossible »** (case à `impossibleLabel`) : jugé en premier, sur la marque
    `IMPOSSIBLE_ANSWER` (jamais sur ce qui est tapé), sans rien lire ;
