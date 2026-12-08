@@ -149,6 +149,14 @@ Une doc chacune (sonnet) : **L43** `systeme/coquille-et-caches.md` · **L44** `s
 - **L78** (opus) — `conformite/audit-trail.md` · **L79** (opus) — `conformite/rgpd.md`
   (conformité : contre le code ET les pratiques réelles)
 
+### Vague 3 ter (docs de L08–L11 sans `verifie:`, une par agent, 2026-12-08)
+
+- **L89** — `analytique-prof.md` + `dictionnaire.md` · **L90** (opus) — `atelier-syntaxe.md` + `grandeurs.md`
+- **L91** (opus) — `statistiques.md` · **L92** (opus) — `grapheur.md` · **L93** — `calculatrice.md`
+- **L94** — `surveillance-des-erreurs.md` · **L95** — `blockly.md` · **L96** — `buddy-palotins.md`
+- **L97** — `jeux-et-economie.md` · **L98** — `mathoux.md` · **L99** — `utilitaires-et-demos.md`
+- **L100–L102** — `base-de-donnees-tables.md` (1 400 lignes), en trois tiers par sections
+
 ### Vague 4
 
 - **L18–L20** (sonnet) — `pratiques/*`, en trois lots (à découper à l'ouverture).
