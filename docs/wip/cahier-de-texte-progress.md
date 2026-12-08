@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3779._
+_Mis à jour le 2026-12-08, PR 1b en cours (avant ouverture)._
 
-- **État** : PR 1 mergée (#3779) : liste des types après `[[`, suggestions avant frappe (chapitres, contenu des chapitres cités, cités récemment ; travaux à faire compris), `controle:`, séries au catalogue (type `series`, `serie:`). Migration `20261208180909_resources_series` **appliquée en prod** (vue = 138 séries = table, `security_invoker`, anon sans droit). Code pas encore en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : **PR 1b**, lien « Lancer » d'une série citée (décisions 14-15) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-lancer`, tests d'abord, `security-auditor` (accès nouveau : série citée dans une séance publiée de la classe, élève et lien public). Ensuite PR 2 (encadrés d'activité).
-- **En attente de David** : validation des comportements de la PR 1b (à écrire) ; PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; registre : route élève de `series` = `null` jusqu'à la PR 1b.
-- **Worktree / branche** : aucun (PR 1 mergée, worktree retiré).
+- **État** : PR 1 mergée (#3779), migration `20261208180909_resources_series` en prod. **PR 1b** (branche `feat/cahier-de-texte-lancer`) : série citée = lien `/automaths/serie/<id>` (élève + lien public, sans jeton, décision 17), RPC `get_series_items_for_launch` (migration `20261208194742`, additive, `items` seuls, anon + authenticated), redirection vers la Saisie ; comportements 1-10 validés par David ; tests rouges sans migration vérifiés ; rendu vu à l'écran (élève, cahier public, Saisie sans compte, série illisible, 404). Code pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : merger la PR 1b, puis `db:migrate` de `20261208194742` (4 conditions : accès tranché = décision 17, rouge vérifié, `security-auditor`, additive avec rollback). Ensuite PR 2 (encadrés d'activité).
+- **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
+- **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles (ancienne forme) ; `chapter_documents` n'est pas un type de ressource ; mono-professeur : un seul compte prof par test d'intégration ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives » (essais).
+- **Worktree / branche** : `ubumaths-wt-cahier-de-texte-lancer` · `feat/cahier-de-texte-lancer`.
 
 ## Constat (2026-12-08)
 
@@ -75,3 +75,9 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
 - Mesurer la part des 187 séries de chapitre dont les modèles sont tagués (points déduits d'un chapitre) ?
+
+## PR 1b — lien d'une série citée (2026-12-08)
+
+- Comportements validés par David (1-10, après la décision 17) : élève et visiteur du lien public cliquent la série citée → relue en base → Saisie ; prof → page d'édition ; composition illisible → « Cette série n'a plus de questions » ; identifiant inconnu ou mal formé → même 404.
+- Progression de l'élève : rien à coder, `/automaths/test` envoie déjà une trace par question pour un compte connecté (`/api/skill-attempts`), comme depuis Mon cours.
+- Fichiers : `supabase/migrations/20261208194742_series_lancement_par_lien.sql`, `src/lib/server/series-launch.ts`, `src/routes/(public)/automaths/serie/[id]/`, registre (`student` et `public` de `series`), garde DEFINER (`non-personnel`), docs `ubumark.md`, `questions.md`, `base-de-donnees.md`.

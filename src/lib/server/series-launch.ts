@@ -19,8 +19,10 @@ import { createServerLogger } from '#lib/utils/logger.ts';
 
 // Types
 export type SeriesLaunch =
-	/** Série inconnue ou supprimée (ou base illisible : même réponse) */
+	/** Série inconnue ou supprimée */
 	| { status: 'introuvable' }
+	/** Base injoignable : panne passagère, pas une série absente */
+	| { status: 'panne' }
 	/** La série existe mais n'a plus de question lisible */
 	| { status: 'vide' }
 	/** Adresse relative de l'entraînement en Saisie */
@@ -41,7 +43,7 @@ export async function resolveSeriesLaunch(
 	});
 	if (error) {
 		logger.error('[series-launch] composition illisible :', error.message);
-		return { status: 'introuvable' };
+		return { status: 'panne' };
 	}
 	if (data === null || data === undefined) return { status: 'introuvable' };
 

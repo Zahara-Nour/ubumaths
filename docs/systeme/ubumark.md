@@ -148,6 +148,10 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   cité (dans l'ordre du texte, 10 au plus), puis « Cités récemment » ; un préfixe ne garde que son
   type, `[[chapitre:` liste toujours les chapitres de la classe. Dès deux lettres, la recherche
   `/api/search` prend le relais.
+  Une série citée (`[[series:<id>|…]]`) est un lien pour l'élève et sur le lien public du cahier :
+  `/automaths/serie/<id>` (registre `src/lib/resources/registry.ts`, sans jeton), qui relit la série
+  en base et lance la Saisie ; le prof garde la page d'édition (décision 17 du chantier
+  `cahier-de-texte`).
 - Tests : `src/lib/resources/__tests__/` ; `registry.test.ts` parcourt `src/routes` et vérifie
   que chaque route déclarée existe.
 

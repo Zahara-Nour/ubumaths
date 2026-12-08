@@ -94,10 +94,10 @@ describe('/automaths/serie/[id]', () => {
 		expect(r.body).toMatchObject({ message: 'Cette série n’existe pas ou a été supprimée' });
 	});
 
-	it('erreur de la base : le même 404', async () => {
+	it('base injoignable : 503, pas « série supprimée »', async () => {
 		rpc.mockResolvedValue({ data: null, error: { message: 'panne' } });
 
-		expect((await issue(load(evenement(ID).ev))).status).toBe(404);
+		expect((await issue(load(evenement(ID).ev))).status).toBe(503);
 	});
 
 	it('identifiant mal formé : le même 404, sans appeler la base', async () => {

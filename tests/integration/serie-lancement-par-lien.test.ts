@@ -123,7 +123,33 @@ describe('composition d’une série lue par son lien (20261208194742)', () => {
 		const { data } = await lire(anon, seriesId);
 		expect(data).toEqual(nouvelle);
 
-		await service.from('series').update({ items: ITEMS }).eq('id', seriesId).select('id');
+		const { data: remise } = await service
+			.from('series')
+			.update({ items: ITEMS })
+			.eq('id', seriesId)
+			.select('id');
+		expect(remise, 'remise en état').toHaveLength(1);
+	});
+
+	it('ne rend que les clés d’une ligne de série : une clé posée à la main ne sort pas', async () => {
+		const ligne = { ...ITEMS[0], variations: [0, 2], noteDuProf: 'Élève fictif à surveiller' };
+		const { data: majData, error: majError } = await service
+			.from('series')
+			.update({ items: [ligne] })
+			.eq('id', seriesId)
+			.select('id');
+		expect(majError).toBeNull();
+		expect(majData).toHaveLength(1);
+
+		const { data } = await lire(anon, seriesId);
+		expect(data).toEqual([{ ...ITEMS[0], variations: [0, 2] }]);
+
+		const { data: remise } = await service
+			.from('series')
+			.update({ items: ITEMS })
+			.eq('id', seriesId)
+			.select('id');
+		expect(remise, 'remise en état').toHaveLength(1);
 	});
 
 	it('la table reste fermée : ni le visiteur ni l’élève ne listent les séries', async () => {

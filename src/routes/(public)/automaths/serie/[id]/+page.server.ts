@@ -8,7 +8,7 @@
  *
  * Identifiant mal formé, série inconnue ou supprimée : le MÊME 404, sans
  * appeler la base pour un identifiant mal formé. Série sans question : la page
- * le dit.
+ * le dit. Base injoignable : 503 (panne passagère, pas « série supprimée »).
  */
 
 import { error, redirect } from '@sveltejs/kit';
@@ -26,6 +26,9 @@ export const load: PageServerLoad = async ({ params, locals, setHeaders }) => {
 
 	const launch = await resolveSeriesLaunch(locals.supabase, id.data);
 	if (launch.status === 'introuvable') throw error(404, MESSAGE_INTROUVABLE);
+	if (launch.status === 'panne') {
+		throw error(503, 'La série ne peut pas être lue pour l’instant : réessaie dans un moment');
+	}
 	if (launch.status === 'pret') redirect(303, launch.href);
 
 	return {};

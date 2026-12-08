@@ -32,18 +32,53 @@
 
 create or replace function public.get_series_items_for_launch(p_series_id uuid)
 	returns jsonb
-	language sql
+	language plpgsql
 	stable
 	security definer
 	set search_path to 'public', 'pg_temp'
 as $function$
-	select s.items
+declare
+	v_items jsonb;
+begin
+	select s.items into v_items
 	from public.series s
 	where s.id = p_series_id;
+
+	if not found then
+		return null;
+	end if;
+
+	-- La base ne contraint que « tableau non vide » : la fonction PROJETTE
+	-- elle-même les clés d'une ligne de série (`seriesItemSchema`). Une clé
+	-- posée à la main (PostgREST, compte prof) ne sort jamais vers anon.
+	if jsonb_typeof(v_items) is distinct from 'array' then
+		return '[]'::jsonb;
+	end if;
+
+	return coalesce(
+		(
+			select jsonb_agg(
+				jsonb_strip_nulls(
+					jsonb_build_object(
+						'templateId', x.e -> 'templateId',
+						'quantity', x.e -> 'quantity',
+						'delay', x.e -> 'delay',
+						'variations', x.e -> 'variations',
+						'choiceVariations', x.e -> 'choiceVariations'
+					)
+				)
+				order by x.ord
+			)
+			from jsonb_array_elements(v_items) with ordinality as x(e, ord)
+			where jsonb_typeof(x.e) = 'object'
+		),
+		'[]'::jsonb
+	);
+end;
 $function$;
 
 comment on function public.get_series_items_for_launch(uuid) is
-	'Composition (items) d''une série, par son identifiant, pour le lien /automaths/serie/<id> (décision 17 du chantier cahier-de-texte). Rien d''autre que items ; null si la série n''existe pas.';
+	'Composition (items) d''une série, par son identifiant, pour le lien /automaths/serie/<id> (décision 17 du chantier cahier-de-texte). Seules les clés templateId, quantity, delay, variations, choiceVariations de chaque ligne ; null si la série n''existe pas.';
 
 revoke all on function public.get_series_items_for_launch(uuid) from public;
 grant execute on function public.get_series_items_for_launch(uuid) to anon, authenticated;
