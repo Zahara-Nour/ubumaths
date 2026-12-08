@@ -47,7 +47,11 @@
 						<th scope="row">{row.label}</th>
 						{#each table.cells[0] as cell, j (j)}
 							<td class:plus-grande={row.key === 'contribution' && cell.largest}
-								>{cell[row.key]}{#if row.key === 'expected' && cell.small}<span
+								>{cell[row.key]}{#if row.key === 'contribution' && cell.largest}<span
+										class="sr-only"
+									>
+										(la plus grande)</span
+									>{/if}{#if row.key === 'expected' && cell.small}<span
 										class="asterisque"
 										aria-hidden="true">*</span
 									><span class="sr-only"> (inférieur à 5)</span>{/if}</td
@@ -79,7 +83,11 @@
 										><span class="sr-only"> (inférieur à 5)</span>{/if})</span
 								>
 								<span class="ligne" class:plus-grande={cell.largest}
-									><span class="sr-only">contribution </span>{cell.contribution}</span
+									><span class="sr-only"
+										>contribution
+									</span>{cell.contribution}{#if cell.largest}<span class="sr-only">
+											(la plus grande)</span
+										>{/if}</span
 								>
 							</td>
 						{/each}

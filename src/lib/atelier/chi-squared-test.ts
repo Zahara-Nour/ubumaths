@@ -277,6 +277,10 @@ function discreteLawOf(variable: string, law: LawData, top: number): DiscreteLaw
 		};
 	}
 	if (law.uniform !== null) {
+		// Borné avant de lister les valeurs (revue : U(1 ; 10⁹))
+		if (law.uniform.b - law.uniform.a + 1 > MAX_CLASSES) {
+			return `${variable} prend plus de ${MAX_CLASSES} valeurs : ce n’est plus un khi-deux qu’on lit. Regroupe les valeurs en classes.`;
+		}
 		const values = range(law.uniform.a, law.uniform.b);
 		return { values, probabilities: values.map(() => 1 / values.length), tailFrom: null };
 	}
@@ -346,8 +350,11 @@ function goodnessToLaw(
 	}
 	// Une valeur de probabilité nulle (ou trop petite pour les flottants) : sa classe n'existe pas
 	const kept: number[] = [];
+	// Une classe de probabilité nulle, sans observation, est retirée et dite (revue)
+	const removed: string[] = [];
 	for (let i = 0; i < values.length; i++) {
 		if (probabilities[i] > 0) kept.push(i);
+		else if (counts[i] === 0) removed.push(written(values[i]));
 		else if (counts[i] > 0) {
 			return {
 				ok: false,
@@ -380,7 +387,8 @@ function goodnessToLaw(
 		hypotheses: `H₀ : les valeurs de ${list.name} suivent la loi ${lawName}    H₁ : elles ne la suivent pas`,
 		counted: `${written(observedValues.length)} valeur${observedValues.length === 1 ? '' : 's'}`,
 		labels,
-		labelsWritten: true
+		labelsWritten: true,
+		removed
 	});
 }
 
@@ -459,6 +467,8 @@ function goodnessWritten(
 		labels: readonly string[];
 		/** Les classes écrites dans la réponse (valeurs d'une loi) ; non : « classe 1 », … */
 		labelsWritten: boolean;
+		/** Valeurs de probabilité nulle, non observées : retirées des classes */
+		removed?: readonly string[];
 	}
 ): ChiSquaredWritten {
 	const { warning, condition } = expectedConditions(result, 'Regroupe des classes.');
@@ -471,6 +481,11 @@ function goodnessWritten(
 		conditions: `Conditions : ${input.counted}, ${written(k)} classes ; ${condition}.`,
 		quantities: [
 			...(input.labelsWritten ? [`Classes : ${shortList(input.labels)}`] : []),
+			...(input.removed !== undefined && input.removed.length > 0
+				? [
+						`Valeur${input.removed.length === 1 ? '' : 's'} de probabilité nulle, sans observation, retirée${input.removed.length === 1 ? '' : 's'} des classes : ${shortList(input.removed)}.`
+					]
+				: []),
 			`Effectifs observés : ${shortList(result.observed[0].map(written))}   attendus sous H₀ : ${shortList(result.expected[0].map(twoPlaces))}`,
 			`Plus grande contribution : ${input.labelsWritten ? `classe ${input.labels[j]}` : input.labels[j]}, (O − E)²/E ${approx(result.contributions[0][j])}`
 		].join('\n'),
@@ -529,13 +544,21 @@ export function independenceCommand(
 	for (const name of data) {
 		const list = listNamed(atelier, name);
 		if ('ok' in list) return list;
-		if (!isQualitative(list)) {
-			return {
-				ok: false,
-				message: `${list.name} est une liste de nombres : le khi-deux d’indépendance croise deux listes de mots. Pour comparer deux moyennes : .test μ1 ≠ μ2 ; ${data[0]} ; ${data[1]}.`
-			};
-		}
 		lists.push(list);
+	}
+	// Les deux listes de nombres : la piste des moyennes ; une seule : la nommer (revue)
+	const numeric = lists.filter((list) => !isQualitative(list));
+	if (numeric.length === 2) {
+		return {
+			ok: false,
+			message: `${data[0]} et ${data[1]} sont des listes de nombres : le khi-deux d’indépendance croise deux listes de mots. Pour comparer deux moyennes : .test μ1 ≠ μ2 ; ${data[0]} ; ${data[1]}.`
+		};
+	}
+	if (numeric.length === 1) {
+		return {
+			ok: false,
+			message: `${numeric[0].name} est une liste de nombres : le khi-deux d’indépendance croise deux listes de mots, une modalité par individu.`
+		};
 	}
 	const [rows, columns] = lists;
 	const problem = crossProblem(rows, columns);

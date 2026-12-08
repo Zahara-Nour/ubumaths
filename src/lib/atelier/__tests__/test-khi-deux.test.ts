@@ -359,6 +359,18 @@ describe('refus qui disent quoi taper', () => {
 		);
 	});
 
+	it('adéquation à une loi : trop de valeurs, somme d’un tableau (revue)', () => {
+		const s = session(DONNEES, ['.uniforme U 1 500']);
+		expect(refusal('.test adéquation ; D ; U', s)).toContain('plus de 100 valeurs');
+		// Le bloc refuse une loi en tableau de somme ≠ 1 : Y n'a pas de loi retenue
+		const y = session({ T: '1 ; 2' }, ['.loi Y 1 ; 2 : 0,5 ; 0,4']);
+		expect(refusal('.test adéquation ; T ; Y', y)).toContain('Y n’a pas de loi');
+		const t = session({ T: '1 ; 2' }, ['.loi X 1 ; 2 ; 3 : 0,5 ; 0,5 ; 0']);
+		expect(answer('.test adéquation ; T ; X', t)).toContain(
+			'Valeur de probabilité nulle, sans observation, retirée des classes : 3.'
+		);
+	});
+
 	it('adéquation à une loi : variable sans loi, valeur que la loi ne prend pas, loi à densité', () => {
 		const s = session(DONNEES, ['.binomiale X 3 0,5', '.normale N 0 1']);
 		expect(refusal('.test adéquation ; D ; Z', s)).toContain('Z n’a pas de loi');
@@ -370,8 +382,11 @@ describe('refus qui disent quoi taper', () => {
 
 	it('indépendance : liste de nombres, une seule modalité, la même liste deux fois', () => {
 		expect(
-			refusal('.test indépendance ; O ; M', session({ O: '1 ; 2 ; 3', M: 'a ; b ; a' }))
-		).toContain('.test μ1 ≠ μ2 ; O ; M');
+			refusal('.test indépendance ; O ; P', session({ O: '1 ; 2 ; 3', P: '4 ; 5 ; 6' }))
+		).toContain('.test μ1 ≠ μ2 ; O ; P');
+		const one = refusal('.test indépendance ; O ; M', session({ O: '1 ; 2 ; 3', M: 'a ; b ; a' }));
+		expect(one).toContain('O est une liste de nombres');
+		expect(one).not.toContain('μ1');
 		expect(
 			refusal('.test indépendance ; L ; M', session({ L: 'a ; a ; a', M: 'x ; y ; x' }))
 		).toContain('L n’a qu’une modalité (a)');

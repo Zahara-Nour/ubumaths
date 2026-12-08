@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3767 (L2d-bis mergée)._
+_Mis à jour le 2026-12-08, L2e en PR._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), **L2d-bis (#3767 : bâtons de B(n ; p₀) du test exact)** mergées.
-- **Prochaine action** : **L2e — khi-deux** (phase 0 § 4) : adéquation, indépendance, tableau observé / attendu / contributions, bouton « Tester l'indépendance » sous `.croiser` ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²). Worktree `ubumaths-wt-lois-post-bac-l2e`.
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), L2d-bis (#3767) mergées ; **L2e (khi-deux) : PR ouverte, revue faite**.
+- **Prochaine action** : merge de L2e (CI) ; puis **L2f — mosaïque** (phase 0 § 5, Q-L2-7 (a) : bouton « Mosaïque » sous chaque tableau croisé, dessin d'office sous un test d'indépendance).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; la loi ouverte par « Ouvrir la loi » ne colorie que le premier événement (limite du lot 1).
-- **Worktree / branche** : aucun (retiré après merge).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2e`, `feat/lois-post-bac-l2e`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -463,6 +463,7 @@ Worktree `ubumaths-wt-lois-post-bac-l2e`, branche `feat/lois-post-bac-l2e` (phas
 - Tableau observé / attendu / contributions : `TestOverlay.chiTable`, rendu par `components/atelier/ChiSquaredTable.svelte` avant le dessin ; deux chiffres après la virgule **sans zéros ajoutés** (`25`, `0,08`, comme partout ailleurs) ; astérisque (lu « inférieur à 5 ») ; plus grande contribution en gras.
 - « Tester l'indépendance » sous `.croiser` : `CrossTableScene.independenceLine`, `desk.write`.
 - Vérifié : 21 tests (`test-khi-deux.test.ts`, références mpmath de L2a), `test:verifs` ordi-chrome (13 du chantier), captures regardées : indépendance 2 × 2, adéquation au seuil 5 %, téléphone 390 px. Titre du tableau 2 × 2 coupé en deux : `nowrap`.
+- Revue (Sonnet) : aucun bloquant. Corrigés : uniforme bornée à 100 classes avant de lister ses valeurs ; classe de probabilité nulle non observée retirée **et dite** ; indépendance avec une seule liste de nombres : plus de piste « deux moyennes » ; plus grande contribution annoncée au lecteur d'écran. Laissés : `RangeError` → message « hors de portée » (comme L2b) ; bouton « Tester l'indépendance » même pour une liste d'une modalité (le refus le dit). Vérifié : le bloc `.loi` refuse une somme ≠ 1, la loi n'est pas retenue.
 
 ## Références
 
