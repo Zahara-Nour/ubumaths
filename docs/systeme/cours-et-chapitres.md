@@ -553,7 +553,7 @@ réduites à leur libellé.
 
 **Suggestions du sélecteur `[[`** : la page de séance charge `loadJournalResourceSuggestions`
 (`src/lib/server/journal-resource-suggestions.ts`, aux droits du prof) — chapitres de la classe
-avec leurs fiches et exercices rattachés (ni masqués ni retirés), et références des 10 dernières
+avec leurs fiches, exercices et séries rattachés (ni masqués ni retirés), et références des 10 dernières
 séances de la classe (hors la séance ouverte), la plus récente d'abord. Lecture en échec → liste
 vide et trace, jamais une page fermée. Les documents d'un chapitre ne sont pas proposés (pas un
 type de ressource). Ce que l'éditeur en montre : [ubumark](ubumark.md).
