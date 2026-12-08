@@ -87,9 +87,10 @@ function unquote(text: string): string {
 export function resolveDocHref(href: string, docPath: string): string {
 	if (URL_SCHEME.test(href) || href.startsWith('#') || href.startsWith('/')) return href;
 
-	const hashIndex = href.indexOf('#');
-	const target = hashIndex === -1 ? href : href.slice(0, hashIndex);
-	const anchor = hashIndex === -1 ? '' : href.slice(hashIndex);
+	// `chemin?requête#ancre` : la requête et l'ancre suivent la cible résolue
+	const suffixIndex = href.search(/[?#]/);
+	const target = suffixIndex === -1 ? href : href.slice(0, suffixIndex);
+	const anchor = suffixIndex === -1 ? '' : href.slice(suffixIndex);
 	if (target === '') return anchor;
 
 	const fromRepo = posix.normalize(posix.join('docs', posix.dirname(docPath), target));
@@ -100,7 +101,9 @@ export function resolveDocHref(href: string, docPath: string): string {
 	}
 
 	const inDocs = fromRepo.replace(/^docs\/?/, '').replace(/\/$/, '');
-	if (target.endsWith('/') || inDocs === '') {
+	// Sans extension (`../pratiques`, `python/`) : un dossier, montré par la page
+	const isFolder = target.endsWith('/') || !posix.basename(inDocs).includes('.');
+	if (isFolder || inDocs === '') {
 		return `${DOCS_BASE_URL}${inDocs ? `/${inDocs}` : ''}${anchor}`;
 	}
 	if (!inDocs.endsWith('.md')) return `${REPO_BLOB_URL}/docs/${inDocs}${anchor}`;
@@ -160,13 +163,15 @@ export async function parseMarkdown(content: string, docPath: string): Promise<P
 				const text = htmlToText(inner)
 					.replace(/\p{Extended_Pictographic}/gu, '')
 					.trim();
-				// Le premier titre de niveau 1 est le titre de la page, affiché par elle
+				const base = githubSlug(text);
+				// Le premier titre de niveau 1 est le titre de la page, affiché par elle ;
+				// son ancre reste prise, comme sur GitHub
 				if (depth === 1 && title === null) {
 					title = text;
+					usedIds.add(base);
 					return '';
 				}
 
-				const base = githubSlug(text);
 				let id = base;
 				for (let counter = 1; usedIds.has(id); counter++) id = `${base}-${counter}`;
 				usedIds.add(id);

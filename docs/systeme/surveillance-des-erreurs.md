@@ -292,7 +292,7 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   (une doc, le README d'un dossier, ou la liste d'un dossier qui n'en a pas : `resolveDocPath`) ;
   la recherche et la navigation sont dans le `+layout` commun, le texte dans `DocArticle.svelte`.
   Les `.md` de `docs/` sont embarqués dans le code serveur (`import.meta.glob`, chargés à la
-  demande, `src/lib/server/docs-scanner.ts`). Jamais de lecture sur le disque : un chemin
+  demande, `src/lib/server/docs-scanner.ts` ; la navigation est lue une fois par serveur). Jamais de lecture sur le disque : un chemin
   `join(process.cwd(), 'docs')` faisait embarquer tout `docs/` (images, JSON) dans la fonction
   Vercel, refusée au-delà de 250 Mo (v0.133.0, 2026-12-08). Seuls les fichiers embarqués se
   lisent : un chemin qui sort de `docs/` (`..`) ne lit rien (404). Rubriques = dossiers de `docs/`,
@@ -306,6 +306,8 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   fichier hors de `docs/` s'ouvre sur GitHub ; les ancres des titres sont celles de GitHub
   (`githubSlug`, accents gardés) ; le code est coloré par highlight.js côté serveur, sa feuille
   de style est importée par le layout (plus de CDN, refusé par la CSP).
+  Limites : les images (`![…](…)`) et les liens HTML bruts (`<a href>`) ne sont pas résolus
+  (aucune image dans `systeme/`, `pratiques/`, `adr/`).
 
 - `/dev/*` (admin seul, hors du tableau de bord) : pages d'essai (session, RLS, avatar, roue,
   PDF Typst et LaTeX, MathField, carte question, éditeur riche…), listées par `/dev`. Plus rien

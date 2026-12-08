@@ -40,6 +40,14 @@ describe('resolveDocHref : liens relatifs, depuis le dossier de la doc lue', () 
 		expect(resolveDocHref('python/', 'systeme/auth.md')).toBe(`${DOCS}/systeme/python`);
 	});
 
+	it('un dossier sans / final : sa page aussi', () => {
+		expect(resolveDocHref('../pratiques', 'systeme/auth.md')).toBe(`${DOCS}/pratiques`);
+	});
+
+	it('une requête suit la cible résolue, comme une ancre', () => {
+		expect(resolveDocHref('a.md?x=1', 'systeme/auth.md')).toBe(`${DOCS}/systeme/a?x=1`);
+	});
+
 	it('hors de docs/ : le fichier sur GitHub', () => {
 		expect(resolveDocHref('../../CONTEXT.md', 'systeme/auth.md')).toBe(`${REPO}/CONTEXT.md`);
 		expect(resolveDocHref('../src/lib/x.ts#L3', 'README.md')).toBe(`${REPO}/src/lib/x.ts#L3`);
@@ -140,6 +148,11 @@ describe('parseMarkdown : rendu d’une doc', () => {
 			{ id: 'détail', text: 'Détail', level: 3 },
 			{ id: 'détail-1', text: 'Détail', level: 2 }
 		]);
+	});
+
+	it('l’ancre du titre de la page reste prise : un titre homonyme prend -1', async () => {
+		const doc = await parseMarkdown('# Règles\n\n## Règles\n', 'systeme/x.md');
+		expect(doc.html).toContain('<h2 id="règles-1">');
 	});
 
 	it('code : coloré si la langue est connue, sinon échappé tel quel', async () => {

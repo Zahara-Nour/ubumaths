@@ -25,6 +25,9 @@ export type ResolvedDocPath =
 
 const logger = createServerLogger('server/docs-scanner');
 
+/** Navigation déjà lue (`scanDocumentation`). */
+let scanned: Promise<DocCategory[]> | null = null;
+
 /**
  * Les `.md` de `docs/`, embarqués dans le code serveur et chargés à la demande.
  * Pas de lecture sur le disque : un chemin `join(process.cwd(), 'docs')` faisait
@@ -75,10 +78,7 @@ export async function readDocFile(relativePath: string): Promise<string | null> 
  * qui n'en a pas. La racine (`''`) est l'accueil de la page, pas une doc.
  */
 export function resolveDocPath(path: string, keys: readonly string[]): ResolvedDocPath | null {
-	const clean = posix
-		.normalize(path)
-		.replace(/^\.\/?/, '')
-		.replace(/\/$/, '');
+	const clean = posix.normalize(path).replace(/\/$/, '');
 	if (clean === '' || clean === '.' || clean.startsWith('..')) return null;
 
 	const asDoc = clean.endsWith('.md') ? clean : `${clean}.md`;
@@ -132,8 +132,19 @@ export function filterDocCategories(
 		.filter((category) => category.docs.length > 0);
 }
 
-/** Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). */
-export async function scanDocumentation(): Promise<DocCategory[]> {
+/**
+ * Les docs embarquées, rangées par rubrique (premier dossier de `docs/`). Elles ne
+ * changent pas pendant la vie du serveur : lues une fois, gardées en mémoire.
+ */
+export function scanDocumentation(): Promise<DocCategory[]> {
+	scanned ??= scanAllDocs().catch((error: unknown) => {
+		scanned = null;
+		throw error;
+	});
+	return scanned;
+}
+
+async function scanAllDocs(): Promise<DocCategory[]> {
 	const byCategory = new Map<string, DocEntry[]>();
 
 	for (const key of DOC_KEYS) {
