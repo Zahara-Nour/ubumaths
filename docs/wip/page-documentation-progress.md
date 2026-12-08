@@ -2,12 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, ouverture du chantier (demande de David)._
+_Mis à jour le 2026-12-08, audit fait (section « Audit du 2026-12-08 »)._
 
-- **État** : rien commencé. La page (`/dashboard/admin/docs`, faite en octobre 2025) lit désormais les `.md`
-  de `docs/` embarqués dans le code (`import.meta.glob`, #3766, en prod depuis la v0.133.1) au lieu du disque.
-  · **Prochaine action** : audit complet (ci-dessous), puis phase 0 avec David avant tout code
-  · **En attente de David** : rien · **Worktree / branche** : aucun.
+- **État** : audit fait, en lecture seule ; aucun code. · **Prochaine action** : phase 0 : réponses de David
+  aux questions Q1 à Q4 (section « Questions de phase 0 »), puis découpage en PR
+  · **En attente de David** : Q1 à Q4 · **Worktree / branche** : aucun.
 
 ## Demande de David (2026-12-08)
 
@@ -36,3 +35,71 @@ sûrement beaucoup de choses non à jour, inutiles et mal organisées. Il faudra
 - Les gardes de CI « Bouton signaler absent du build » et « Comptes fictifs absents du build » ignorent
   désormais les `.md` embarqués (1re ligne `// docs/….md?raw`) : 6 pages de doc parlent de ces outils
   (décision de David, option 1). Si l'audit retire des pages de la prod, revoir ces exceptions.
+
+## Audit du 2026-12-08 (lecture seule)
+
+Mesures faites dans le dépôt principal (code lu, script qui simule la réécriture des liens puis leur
+résolution par le navigateur, rendu `marked` en Node).
+
+### Défauts qui cassent la lecture
+
+1. **Liens internes : 1 365 sur 1 538 cassés (89 %)** dans `systeme/`, `pratiques/`, `adr/` et `README.md`,
+   dont **1 275 vers une doc qui existe**. Cause : `renderer.link` (`markdown-parser.ts`) colle le lien
+   relatif tel quel derrière `/dashboard/admin/docs/`, sans tenir compte du dossier de la doc lue
+   (`atelier.md` lu depuis `systeme/` → `/dashboard/admin/docs/atelier` ; `../pratiques/x.md` →
+   `/dashboard/admin/pratiques/x`). Les liens avec ancre (`x.md#y`) et vers un dossier (`systeme/`) ne
+   sont pas réécrits. 57 liens visent hors de `docs/` (`../src/…`, `CLAUDE.md`, `CONTEXT.md`).
+2. **En-tête YAML (`couvre:`) rendu comme un gros titre** : `marked` en fait un `<hr>` puis un `<h2>`
+   illisible (46 docs sur 47 de `systeme/`, 21/33 de `pratiques/`, 20/124 de `wip/`).
+3. **`breaks: true`** : chaque retour à la ligne du fichier devient un `<br>` ; les docs sont coupées à
+   ~110 colonnes par prettier → paragraphes hachés (3 107 `<br>` pour `systeme/atelier.md`).
+4. **CSP** : la feuille highlight.js de cdnjs est refusée (`style-src` sans cdnjs, `hooks.server.ts:316`)
+   → erreur de console sur chaque page ; le code n'est coloré que par un CSS maison partiel.
+
+### Organisation
+
+5. **Rubriques = dossiers bruts de `docs/`** : outre les 5 connues, `Chiphres` (lore, 16), `Ecarts`
+   (registre, 208 Ko), `Ref` (2), `Session-transcripts` (3) apparaissent sous leur nom de dossier.
+6. **Archives : 1 119 `.md` sur 1 467, 16,8 Mo sur ~26 Mo embarqués** ; `README.md` les dit
+   « historique : ne décrit pas le code actuel ». `wip/` : 142 journaux de chantier.
+7. **Navigation** : toutes les docs d'une rubrique ouverte en une liste ; au téléphone, elle passe AVANT
+   le texte (grille à une colonne) → ~12 000 px à faire défiler. Titres tronqués (`truncate`).
+8. **Recherche** sur le titre et le chemin seulement, pas dans le texte ; la page d'une doc a sa propre
+   recherche, sans borne de longueur ni bouton « Effacer ».
+
+### Code
+
+9. **Deux pages copiées** (`+page.svelte` de l'index et de `[...path]`) : barre latérale, recherche et
+   ~90 lignes de styles en double.
+10. **Métadonnées mortes** : `**Status**` / `Last Updated` lus partout, présents dans 1 doc ;
+    `extractCategory` cherche des dossiers qui n'existent plus (`features`, `architecture`, `guides`…).
+11. **Retour** : bouton « Retour à l'index » (`Button`) en bas et fil d'Ariane non cliquable, pas de
+    `BackLink` (règle 7 de `CLAUDE.md`).
+12. **Poids** : chaque visite (index ET chaque doc) charge les 1 467 `.md` pour lire leurs titres.
+13. Textes : « Documentation complète d'Chiphre », « Status : », titre `Untitled`.
+
+Tests : `src/lib/server/__tests__/docs-scanner.test.ts` (ordre, noms, recherche, chemins) ; rien sur le
+rendu (`markdown-parser.ts`) ni sur les liens.
+
+## Questions de phase 0 (posées le 2026-12-08)
+
+- **Q1 — Que garder en prod ?** Proposition : `systeme/`, `pratiques/`, `adr/`, la carte ; `wip/` ?
+  Archives, lore, transcriptions et registre des écarts restent dans le dépôt seulement.
+- **Q2 — L'en-tête `couvre:`** : le cacher, ou l'afficher en petit (« Code décrit : … ») ?
+- **Q3 — Recherche dans le texte des docs** : utile, ou titre et chemin suffisent ?
+- **Q4 — Au téléphone** : navigation repliée derrière un bouton « Sommaire », texte d'abord ?
+
+## Q1 approfondie (2026-12-08) — à qui sert quelle doc
+
+Constat : tout `docs/` est de la doc **de développement** (écrite pour David et Claude). Aucune ne sert à un
+prof, un élève, un parent ou un visiteur ; ceux-là ont déjà leurs pages dans l'appli (`/eleves`,
+`/parents`, `/professeurs`, `/a-propos`, `/legal/*`, `/aide-ecriture`, `/calculatrices`, `/glossaire`).
+
+Fraîcheur mesurée : `systeme/` = 83 docs, dont 40 « vérifiées contre le code » en octobre, 4 en
+novembre, **39 sans date** ; 36 docs de `systeme/` + `pratiques/` sans `couvre:` (programmes,
+conformité, pratiques). La garde `docs:check-a-jour` oblige à TOUCHER la doc quand le code change,
+pas à la revérifier : « modifiée » ≠ « juste ».
+
+Proposition faite à David : page admin = doc technique seulement ; aide des utilisateurs = autre chantier,
+dans l'appli ; une doc ne paraît en prod qu'une fois revérifiée (date affichée) ; tri par lots.
+Questions : QA (séparer), QB (`pratiques/` en prod ?), QC (tri : méthode et ordre), QD (`wip/` en prod ?).
