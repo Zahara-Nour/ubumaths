@@ -1342,6 +1342,16 @@ Danse = 7            ```                                     ```
   seulement, et seulement si la loi retenue est encore celle de la ligne, Q-G-2). Le dessin seul
   change (Q-G-1) : la ligne tapée reste — `src/lib/atelier/__tests__/poignees-aire.test.ts`,
   `src/lib/components/markdown/nodes/__tests__/StatChart-poignees.svelte.test.ts`.
+- **Le dessin d'un test** (chantier lois-post-bac, PR L2d, 2026-12-08, phase 0 du lot 2 § 3) :
+  pas un bloc, la scène que `.test` met sous sa réponse dans l'Atelier. `ubumark/utils/test-scene.ts`
+  (`buildTestScene`) rend une scène `densite` avec `test` (`TestOverlay`, `TestMark` dans
+  `stat-chart-scene.ts`) : la loi sous H₀ (N(0 ; 1), T(ν), χ²(ν), cadre du lot 1 étiré jusqu'à
+  1,5 fois, au-delà une flèche au bord), `pArea` (deux queues reliées par l'axe en bilatéral),
+  `rejection` (bornes, zone) et `openLine`. `StatChart` dessine l'aire de la p-valeur dans la couleur
+  d'accent, la région de rejet hachurée dans la couleur du texte (motif `${uid}-rejet`), les bornes
+  en pointillé, la valeur observée en trait plein, et une légende ; `CalculView` ajoute « Ouvrir la
+  loi » (`desk.write(openLine)`). Pas de curseur (Q-L2-6) —
+  `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `e2e/verifs/lois-post-bac.spec.ts`.
 - ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
   2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :
   `LawData.frame` (le cadre imposé : la densité refaite sur lui, `densityChart` ; le haut des
