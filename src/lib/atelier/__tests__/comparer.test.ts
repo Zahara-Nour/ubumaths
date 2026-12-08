@@ -241,7 +241,7 @@ describe('erreurs : un message, rien de dessiné', () => {
 	it('plus de 5 listes (lois-post-bac L3d, § 5)', () => {
 		const lists = Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F'].map((n) => [n, '1 ; 2']));
 		expect(refusal(session(lists), '.comparer A B C D E F')).toBe(
-			'Compare au plus 5 listes à la fois : .comparer A B C D E.'
+			'Compare au plus 5 listes à la fois (ici 6).'
 		);
 	});
 

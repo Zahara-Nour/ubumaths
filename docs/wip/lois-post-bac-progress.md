@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3d codée, en relecture (pas encore de PR)._
+_Mis à jour le 2026-12-08, L3d relue et corrigée, PR ouverte._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a (#3775), L3b (#3776), L3c (#3778) mergées ; **L3d codée et commitée sur sa branche, NON poussée** (`.comparer` de 2 à 5 listes, boîtes côte à côte) : tests, `check:incremental`, cliquet, `test:verifs` verts, captures regardées.
-- **Prochaine action** : relecture `code-reviewer` (Sonnet) du diff L3d (lancée, rapport perdu au `/clear` : la relancer), corriger, puis pousser, ouvrir la PR, `pnpm pr:merger`. Ensuite L3e (nuage aux points qu'on déplace, § 6). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a (#3775), L3b (#3776), L3c (#3778) mergées ; **L3d en PR** (`.comparer` de 2 à 5 listes, boîtes côte à côte), relue, corrigée, tests et `test:verifs` verts.
+- **Prochaine action** : suivre la PR L3d (`gh pr list --search head:feat/lois-post-bac-l3d`) ; MERGED → mettre ce bloc à jour sur `main`. Ensuite L3e (nuage aux points qu'on déplace, § 6). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (celui de L3d tourne sur 5176 : l'arrêter par le port), `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3d`, `feat/lois-post-bac-l3d`.
@@ -538,6 +538,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3d`, branche `feat/lois-post-bac-l3d` (phas
 - `atelier/compare.ts` : `.comparer` accepte **de 2 à 5 listes** (`COMPARE_MAX_LISTS`), « Comparaison de A (7 valeurs), B (8 valeurs) et C (5 valeurs) » ; refus « Compare au plus 5 listes à la fois : .comparer A B C D E. », « Compare des listes différentes : .comparer L M. », usage « .comparer L M (de 2 à 5 listes) ». Toujours aucune phrase de conclusion (Q112).
 - Les boîtes : spec ` ```boite-a-moustaches ` écrite à la main (le parseur du bloc s'arrête à 4 boîtes), valeurs min, Q1, médiane, Q3, max de `describe.ts` (quartiles du programme), puis `buildBoxPlotScene` ; posées dans `ComparisonScene.boxes` (absentes pour un bloc à deux séries). `StatChart.svelte` dessine `BoxPlotChart` sous le tableau ; cases du tableau sans retour à la ligne (« ≈ 4,77 » se coupait sur téléphone avec 5 colonnes).
 - L'action « Comparer avec M » de la carte reste à deux listes.
+- Revue (Sonnet), aucun bloquant ; corrigés : boîtes redessinées à la largeur de l'écran (`boxPlotSceneOf` dans `boxplot-scene.ts`, partagé par `compare.ts` et le `rebuild` de `StatChart.svelte`) ; refus « Compare au plus 5 listes à la fois (ici 6). » au lieu d'une commande tronquée.
 - Doc : `atelier.md`, `atelier-syntaxe.md`.
 - Vérifié : `comparer.test.ts` (20, dont 8 vus rouges avant le code) ; `test:verifs` ordi-chrome (« .comparer : le tableau, puis les boîtes sur un même axe »), captures regardées : 2 listes, 5 listes (dont une à valeur unique, boîte réduite à un trait), téléphone 390 px.
 

@@ -22,8 +22,7 @@ import { isList, isQualitative, type ListObject } from './types';
 import { summarizeList, type Summary } from '#lib/statistics/describe.ts';
 import { buildComparisonScene } from '#lib/ubumark/utils/comparison-scene.ts';
 import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
-import { buildBoxPlotScene } from '#lib/ubumark/utils/boxplot-scene.ts';
-import type { StatChartSpec } from '#lib/ubumark/types/stat-chart.ts';
+import { boxPlotSceneOf } from '#lib/ubumark/utils/boxplot-scene.ts';
 
 // =============================================================================
 // Types
@@ -75,7 +74,7 @@ function summaryOf(list: ListObject): { summary: Summary } | { problem: string }
 	return { summary: outcome.value };
 }
 
-/** Pourquoi L et M ne se comparent pas, s'ils ne le peuvent pas. */
+/** Pourquoi L et M ne se comparent pas, s'ils ne le peuvent pas (le bouton de la carte, à deux listes). */
 export function compareProblem(first: ListObject, second: ListObject): string | undefined {
 	for (const list of [first, second]) {
 		const read = summaryOf(list);
@@ -84,48 +83,15 @@ export function compareProblem(first: ListObject, second: ListObject): string | 
 	return undefined;
 }
 
-/**
- * Les boîtes des séries, sur un même axe, dans l'ordre tapé. La spec est écrite
- * ici, sans passer par le parseur du bloc : le bloc s'arrête à 4 boîtes, la
- * commande va jusqu'à 5.
- */
+/** Les boîtes des séries, sur un même axe, dans l'ordre tapé (quartiles du programme) */
 function boxesOf(series: readonly { name: string; summary: Summary }[]) {
-	const spec: StatChartSpec = {
-		kind: 'boite-a-moustaches',
-		data: [],
-		unit: 'effectifs',
-		title: null,
-		axes: { x: null, y: null },
-		description: null,
-		size: 'moyenne',
-		showValues: false,
-		color: 'bleu',
-		labels: 'effectifs',
-		areaLegend: null,
-		direction: 'croissantes',
-		reading: 'aucune',
-		indicators: [],
-		table: null,
-		law: null,
-		simulation: null,
-		rawValues: null,
-		series: null,
-		twoSeries: null,
-		scatter: null,
-		frequencyTable: null,
-		boxPlot: {
-			boxes: series.map(({ name, summary }, i) => ({
-				name,
-				values: [summary.min, summary.q1, summary.median, summary.q3, summary.max],
-				line: i + 1
-			})),
-			axis: null,
-			axisTitle: null,
-			showValues: false,
-			fromData: true
-		}
-	};
-	return buildBoxPlotScene(spec, 'fr');
+	return boxPlotSceneOf(
+		series.map(({ name, summary }) => ({
+			name,
+			values: [summary.min, summary.q1, summary.median, summary.q3, summary.max]
+		})),
+		'fr'
+	);
 }
 
 /** « L (5 valeurs), M (6 valeurs) et N (3 valeurs) » */
@@ -144,7 +110,7 @@ export function compareCommand(atelier: CalcHolder, argument: string): CompareRe
 	if (parts.length > COMPARE_MAX_LISTS) {
 		return {
 			ok: false,
-			message: `Compare au plus ${COMPARE_MAX_LISTS} listes à la fois : .comparer ${parts.slice(0, COMPARE_MAX_LISTS).join(' ')}.`
+			message: `Compare au plus ${COMPARE_MAX_LISTS} listes à la fois (ici ${parts.length}).`
 		};
 	}
 	if (new Set(parts).size !== parts.length) {

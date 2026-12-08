@@ -33,6 +33,7 @@
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import { BAR_LABEL_CHAR_PX, fitBarScene } from '#lib/ubumark/utils/stat-chart-fit.ts';
+	import { boxPlotSceneOf } from '#lib/ubumark/utils/boxplot-scene.ts';
 	import { readContentLocale } from '../content-locale';
 	import { STAT_TEXT } from '#lib/ubumark/utils/stat-chart-text.ts';
 	import StatChart from './StatChart.svelte';
@@ -248,6 +249,11 @@
 	function rebuildBoxPlot(width: number): BoxPlotScene {
 		const built = rebuild(width);
 		return built?.kind === 'boite-a-moustaches' ? built : boxPlot!;
+	}
+
+	/** Les boîtes de `.comparer`, redessinées à la largeur de l'écran (L3d) */
+	function rebuildComparisonBoxes(width: number): BoxPlotScene {
+		return boxPlotSceneOf(comparison!.boxes!.boxes, locale(), width);
 	}
 
 	/** Abscisse d'écran d'une position en catégories */
@@ -514,7 +520,12 @@
 				<!-- `.comparer` (lois-post-bac L3d) : les boîtes des séries sur un même
 				     axe, sous le tableau ; toujours aucune phrase de conclusion (Q112) -->
 				<div class="stat-comparaison-boites">
-					<BoxPlotChart scene={comparison.boxes} {titleId} {descId} />
+					<BoxPlotChart
+						scene={comparison.boxes}
+						rebuild={rebuildComparisonBoxes}
+						{titleId}
+						{descId}
+					/>
 				</div>
 			{/if}
 		{:else if simulation}
