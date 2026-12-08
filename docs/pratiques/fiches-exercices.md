@@ -45,6 +45,8 @@ modèle plus petit la décision d'un contenu mathématique.
 **Sessions courtes** : une session par fiche ou par phase, avec le document de progression dans
 `docs/wip/` (crash-recovery), pour reprendre sans relire tout l'historique.
 
+_Vérifié le 2026-12-08._ (agent `pedagogy-expert` en Opus confronté ; règles de modèle = règle de David, inchangées.)
+
 ## 1. Ce qui existe (1re spécialité, brouillons FR + EN)
 
 Deux fiches par thème : **Entraînement technique** (catégorie `automatisme`, exercices numérotés,
@@ -106,9 +108,10 @@ sous `docs/`, le prettier du pre-commit réécrit les listes ubumark (« 1. a. �
 `git add -f data/fiches/<sujet>/…` (sorties de `fiche:verifier` exclues par un `.gitignore` dans le
 dossier : `*.typ`, `*.pdf`, `fiche-*.png`, `corrige-*.png`, `virtual/`, cf. `data/fiches/fonctions-affines-2nde/`).
 
-Restent (priorité) : automatismes transverses (lectures graphiques,
-statistiques), listes Python injectées dans les thèmes, logique et ensembles, démonstrations
+Restent (priorité) : listes Python injectées dans les thèmes, logique et ensembles, démonstrations
 manquantes.
+
+_Vérifié le 2026-12-08._ (§ 1 : chemins de scripts et dossiers `data/fiches/` confrontés ; identifiants de fiches et chiffres en base : non vérifié le 2026-12-08.)
 
 ---
 
@@ -243,6 +246,8 @@ Puis versionner le script de création (branche → PR), et mettre à jour ce do
    base ne contient le défaut, « 0 changement » ne prouve rien : c'est le test qui prouve.
 4. Recompiler les fiches existantes les plus exposées (`regen-depuis-base.ts`).
 
+_§ 2.1 à 2.7 vérifiés le 2026-12-08 (scripts, options, garde-fous, ADR, fonctions citées confrontés)._
+
 ---
 
 ## 2 bis. Fiches d'automatismes : séries figées de questions (ADR 0011)
@@ -273,6 +278,8 @@ toute la classe.
 
 Un exercice figé ne suit plus son modèle : corriger un modèle ne corrige pas une fiche déjà créée.
 
+_Vérifié le 2026-12-08 (commandes, options, `buildSerie`, `create-questions.ts`)._
+
 ### Rattacher un modèle aux points du programme
 
 Dans la **page d'édition admin du modèle** (un choix par programme, parmi les points du nœud où le
@@ -284,6 +291,8 @@ notions, étape 3) : `create-questions.ts` et `question:specs` refusent un fichi
 `link-template-points.ts` a été retiré. `create-questions.ts --mettre-a-jour` réécrit toujours le
 contenu, la description, le délai et les `grades` d'un **brouillon** (comparés comme un ensemble) ; un modèle publié n'est
 jamais touché.
+
+_Vérifié le 2026-12-08 (page admin, refus de `points`)._
 
 ### Déclarer des fonctions dans un modèle (`shared.genericFunctions`)
 
