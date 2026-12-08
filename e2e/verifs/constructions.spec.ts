@@ -387,6 +387,14 @@ test.describe('lecteur des essais (prof)', () => {
 		// Fin de lecture : le bouton redevient « Lecture »
 		await expect(page.getByTitle('Pause')).toBeVisible();
 		await expect(page.getByTitle('Lecture', { exact: true })).toBeVisible({ timeout: 30000 });
+		// Le bouton et la figure nue changent dans la même mise à jour de la page, mais la boucle
+		// ne note l'image qu'à l'image suivante : attendre qu'elle l'ait notée (nuit du 2026-12-08)
+		await expect
+			.poll(
+				() => page.evaluate(() => (window as unknown as { __frames: string[] }).__frames.at(-1)),
+				{ message: 'à la fin, plus d’instrument', timeout: 2000 }
+			)
+			.toBe('');
 		const frames = await page.evaluate(
 			() => (window as unknown as { __frames: string[] }).__frames
 		);

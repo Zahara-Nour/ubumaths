@@ -1127,6 +1127,11 @@ test('#1441 #1443 — dupliquer une fiche : la copie garde traductions, « indis
 		.getByTitle('Dupliquer')
 		.click();
 	await expect(page.getByText('Feuille dupliquee')).toBeVisible();
+	// La liste se recharge après l'annonce (refreshAll) : la quitter avant fait échouer
+	// `page.goto` plus bas sous WebKit (nuit du 2026-12-08)
+	await expect(
+		page.getByRole('row', { name: /Verifs source à dupliquer \(copie\)/ })
+	).toBeVisible();
 
 	const copies = await sql<{ id: string; translations: unknown }>(
 		`select id, translations from worksheets where created_by = $1 and title like 'Verifs source à dupliquer%' and id <> $2`,
