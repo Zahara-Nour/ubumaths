@@ -151,6 +151,14 @@ function publicWorksheetPath(token: string, worksheetId: string): string {
 	return resolve('/(public)/cahier/[token]/fiche/[id]', { token, id: worksheetId });
 }
 
+/**
+ * Lien d'une série : la page relit la série en base et lance la Saisie.
+ * Extrait pour la même raison que `teacherChapterPath`.
+ */
+function seriesLaunchPath(seriesId: string): string {
+	return resolve('/(public)/automaths/serie/[id]', { id: seriesId });
+}
+
 // ============================================================================
 // REGISTRY
 // ============================================================================
@@ -209,11 +217,12 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 		icon: Layers,
 		routes: {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/series/[id]/edit', { id }),
-			// Lien « Lancer » de l'élève et du lien public : PR 1b du chantier
-			// cahier-de-texte (décision du 2026-12-08). D'ici là, le libellé seul.
-			student: null,
+			// Toute série se lance par son lien, d'où qu'elle vienne (décision 17
+			// du chantier cahier-de-texte) : la page relit la série au clic et
+			// lance l'entraînement en Saisie. Aucun jeton requis.
+			student: (id) => seriesLaunchPath(id),
 			admin: null,
-			public: null
+			public: (id) => seriesLaunchPath(id)
 		}
 	},
 	chapter: {

@@ -16306,6 +16306,7 @@ export type Database = {
 				}[];
 			};
 			get_riddle_of_the_day: { Args: { p_date?: string }; Returns: string };
+			get_series_items_for_launch: { Args: { p_series_id: string }; Returns: Json };
 			get_shop_item_detail: {
 				Args: { p_student_id: string; p_template_id: string };
 				Returns: Json;

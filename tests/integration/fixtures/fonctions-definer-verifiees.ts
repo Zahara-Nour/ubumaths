@@ -822,6 +822,12 @@ export const FONCTIONS_DEFINER_VERIFIEES: Record<string, FonctionDefinerVerifiee
 		justification: 'jeton du cahier de textes + fiche citée par une séance',
 		anon: true
 	},
+	'get_series_items_for_launch(p_series_id uuid)': {
+		categorie: 'non-personnel',
+		justification:
+			'items d’UNE série par sa clé (aucune autre colonne), lien /automaths/serie (décision 17 cahier-de-texte)',
+		anon: true
+	},
 	'exercise_has_valid_share_token(exercise_uuid uuid)': {
 		categorie: 'jeton',
 		justification: 'booléen sur un EXERCICE (jeton actif), aucune donnée de compte'

@@ -715,6 +715,12 @@ _Vérifié le 2026-12-08._
   `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
   description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
   l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).
+- `get_series_items_for_launch(p_series_id)` (`20261208194742`, SECURITY DEFINER, anon et
+  authenticated) : la **composition** (`items`) d'une série par son identifiant, clés d'une ligne
+  PROJETÉES par la fonction (`templateId`, `quantity`, `delay`, `variations`, `choiceVariations`), rien d'autre (ni
+  titre, ni description, ni auteur), pour le lien `/automaths/serie/<id>`. Accès voulu (décision 17
+  du chantier `cahier-de-texte`) : toute série se lance par son lien ; la table `series` reste
+  fermée, personne ne liste les séries.
 - `test_sessions` / `test_answers` : passages de séries. Une policy RESTRICTIVE interdit à un
   compte connecté d'écrire une séance de contrôle (`evaluation_id`, note, points) : c'est le serveur
   qui les écrit.
