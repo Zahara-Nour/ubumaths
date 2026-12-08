@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V267 · L178 · M77 · C64 · D51 · T40 · E101
+Derniers numéros : V268 · L179 · M77 · C64 · D51 · T40 · E101
 
 ## Écarts
 
@@ -585,3 +585,5 @@ Derniers numéros : V267 · L178 · M77 · C64 · D51 · T40 · E101
 - C64 · commentaire périmé · grapheur · Commentaires périmés : grapheur/types.ts:361 (COORDINATE_LIMIT cite loadFromStorage, disparu) ; atelier/plot-sync.ts:54 (« en pointillés » pour lineStyle 'dashed') ; « l'instance de l'atelier qui nous contient, ou celle par défaut » (plus d'instance par défaut) dans 8 composants de src/lib/components/grapheur/ (AsymptoteLines, CoordinatesDisplay, CurveHover, GraphSVG, IntersectionPoints, KeyboardHandler, SpecialPoints, ViewportControls). Relevé par le lot L92 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M76 · code mort · statistiques · Deux sources pour un même plafond : POISSON_MAX_LAMBDA (statistics/poisson.ts:24), STUDENT_MAX_DF (student.ts:30), CHI_SQUARED_MAX_DF (chi-squared.ts:29) ne sont lues par aucun code ; le parseur répète la borne (POST_BAC_MAX_PARAMETER, ubumark/parser/stat-chart-parser.ts:447). Aussi : .stats recalcule s à part (cli/web/web-repl-engine.ts:2971) au lieu de sample.ts ; commentaire périmé statistics/fit.ts:3-5 (.linreg passe par bivariateFit). Relevé par le lot L91 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M77 · code mort · blockly · Doublons : src/lib/shared/blockly/tortue/interpreteur.ts:219 nombreDeTours copie lecture.ts:152 ; interpreteur.ts:191 valeur copie valeurNombre (lecture.ts:146). Relevé par le lot L95 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V268 · bug visible · atelier · src/lib/conduite/line.ts:2043-2049 ne transmet le refus PARAMETER_DEPENDS que pour solve / integrate : pour .asymptotes a/x et .tangente a x^2 en 1, le registre répond « Le résultat dépend de a… » mais l'Atelier et pnpm math affichent « Je n'ai pas su lire cette expression… » (line.ts:2341 ; code absent de STUDENT_FACING_ERRORS, l. 516). Relevé par le lot L90 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L179 · bug latent · atelier · pnpm math "x/x avec x ≠ 0" affiche x/x alors que runInput rend latex "1" (output "x/x") : le terminal (src/lib/math-terminal/session.ts) écrit un output qui ne correspond pas au résultat. À voir aussi : dans Calcul, x[km]+500[m] revient tel quel alors que tidy donne x[km]+0.5[km]. Relevé par le lot L90 de page-documentation, 2026-12-08 · preuve : à la main · à faire
