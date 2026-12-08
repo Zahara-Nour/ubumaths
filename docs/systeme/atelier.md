@@ -2223,6 +2223,8 @@ change : toute la scène, opaque, sans marge.
 - **Menu de la console** : « Copier l'historique pour une fiche » et « Télécharger l'historique
   (ubumark) ». L'atelier s'enregistre par la barre d'icônes.
 
+_Vérifié le 2026-12-08_ (non vérifié le 2026-12-08 : la « limite connue » du brouillon mathématique suivi d'une commande).
+
 ### La carte d'une fonction
 
 Lot 3 de [atelier-refonte-interface-phase0.md](../archive/wip/atelier-refonte-interface-phase0.md)
@@ -2294,6 +2296,8 @@ valeurs, suites et listes ont la leur depuis le lot 4a, points et courbes depuis
     glissé ; ← → par pas de la sous-grille, Page ↑ / ↓ par pas de la grille.
     Le dessin vit dans le grapheur (voir [grapheur.md](grapheur.md#lecture-graphique-de-limage)).
 
+_Vérifié le 2026-12-08._
+
 ### Les cartes d'une valeur, d'une suite, d'une liste
 
 Lot 4a de [atelier-refonte-interface-phase0.md](../archive/wip/atelier-refonte-interface-phase0.md)
@@ -2342,6 +2346,8 @@ la **sortie du champ**, et non plus 0,3 s après la frappe. Chaque carte dit son
   lancée avant, le champ mathématique de la console n'obtenait pas le focus.
 - Aucune de ces cartes n'en suit une autre (pas de lien de dépendance, à la différence de `f′`) ;
   `selected` ne sert qu'à la mise en évidence et au focus d'une carte neuve.
+
+_Vérifié le 2026-12-08._
 
 ### Les cartes d'un point et d'une courbe
 
@@ -2400,11 +2406,13 @@ les deux, `FigureCard.svelte`, avec la grammaire des autres :
   dessin reste celui d'avant ; un réglage qui disparaît refait la figure (`updateStyle`
   fusionne et ne sait pas rendre le défaut).
 
+_Vérifié le 2026-12-08._
+
 ### Le panneau Propriétés
 
 Chantier `docs/archive/wip/atelier-proprietes-progress.md` (validé par David le 2026-10-23). Toutes les
 cartes ont, en fin de menu, **Propriétés**, **Renommer** et **Supprimer** (`ALWAYS`, `actions.ts` ;
-le plafond d'actions d'une liste passe de 11 à 12, David, même jour). Propriétés et Renommer ne
+les tests plafonnent les actions d'une liste à 13 : `comparer.test.ts`, `partner-actions.test.ts`). Propriétés et Renommer ne
 sortent pas de la carte (`PROPERTIES_ACTIONS`) : ils déplient `ObjectProperties` juste sous elle,
 un seul à la fois. Son état vit dans `ObjectPanel` : renommer change la clé de la carte, qui
 renaît, et le panneau la suit sous son nouveau nom. Un objet supprimé (menu, console, Annuler)
@@ -2432,7 +2440,7 @@ emporte son panneau : un homonyme recréé ne le rouvre pas.
   - valeur : sa valeur comme Calcul la dit (`valueAnswerOf`), approchée à côté, un décimal exact
     en décimal (`3,4`, pas `17/5`), unité écrite en clair (`√2 cm`, `m²`) ; fonction : variable, ensemble de définition (l'écrit
     croisé avec le domaine calculé par `computeDomain`) ; suite : mode, premier rang, premier
-    terme (relu, jamais recopié) ; liste : nombre de valeurs ;
+    terme (récurrence seulement ; relu, jamais recopié) ; liste : nombre de valeurs ;
   - pour tous, « Dépend de » et « Utilisé par » (`citedNames`, `dependents`), dans l'ordre des
     cartes. Un objet en attente ou en erreur ne garde que ses dépendances.
 - **Ce qui se règle** : le style du point de couleur (`FigureStyleSettings`, `CurveStyleSettings`,
@@ -2445,6 +2453,8 @@ emporte son panneau : un homonyme recréé ne le rouvre pas.
   un périmètre ou une aire à coefficient fractionnaire met π au numérateur, `2π√3/3` et `π/3`
   (et non `(2/3)π√3`), `π/4` pour un rayon 1/2 (`piTimes`, David, #1634) ; au-delà de 2^53,
   l'écriture `(n/d)π` garde les chiffres exacts.
+
+_Vérifié le 2026-12-08._
 
 ### Vues
 
