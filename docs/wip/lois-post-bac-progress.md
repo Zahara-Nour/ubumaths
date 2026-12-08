@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, pendant L3e (PR à ouvrir)._
+_Mis à jour le 2026-12-08, après #3781 (L3e mergée)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780) mergées ; **L3e** (nuage aux points qu'on déplace sous `.ajustement`) codée, testée, vue à l'écran.
-- **Prochaine action** : PR L3e (revue faite), merge ; puis L3f — carrés des écarts et « Droite à la main » (§ 6), sur `atelier/scatter-drag.ts` et `ScatterDragView.svelte`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome (`touchstart` non passif, `holdPointsStill`).
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3e`, `feat/lois-post-bac-l3e`.
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780), L3e (#3781, nuage aux points qu'on déplace sous `.ajustement`) mergées.
+- **Prochaine action** : L3f — worktree `ubumaths-wt-lois-post-bac-l3f` (branche `feat/lois-post-bac-l3f`), tests d'abord — carrés des écarts et « Droite à la main » (§ 6, Q-L3-6), sur `atelier/scatter-drag.ts` et `components/atelier/ScatterDragView.svelte`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien (L3e : pas de dessin avec un changement de variable, choix de la PR à confirmer si David le veut autrement).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome (`touchstart` non passif, `holdPointsStill`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
+- **Worktree / branche** : aucun (celui de L3e retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -542,7 +542,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3d`, branche `feat/lois-post-bac-l3d` (phas
 - Doc : `atelier.md`, `atelier-syntaxe.md`.
 - Vérifié : `comparer.test.ts` (20, dont 8 vus rouges avant le code) ; `test:verifs` ordi-chrome (« .comparer : le tableau, puis les boîtes sur un même axe »), captures regardées : 2 listes, 5 listes (dont une à valeur unique, boîte réduite à un trait), téléphone 390 px.
 
-## PR L3e — nuage aux points qu'on déplace (2026-12-08)
+## PR L3e — nuage aux points qu'on déplace (2026-12-08, #3781 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l3e`, branche `feat/lois-post-bac-l3e` (phase 0 du lot 3 § 6 sans les carrés des écarts, Q-L3-5 (a)).
 
