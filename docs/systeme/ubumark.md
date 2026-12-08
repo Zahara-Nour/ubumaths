@@ -1300,6 +1300,17 @@ Danse = 7            ```                                     ```
   « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ([statistiques.md](statistiques.md), point 10).
   Pas de ` ```simulation ` de ces trois lois (refus) —
   `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`.
+- ` ```loi ` des lois à densité du lot 4 (chantier lois-post-bac, PR L4b, 2026-12-08) :
+  `F ~ F(3 ; 20)` ou `Fisher(3 ; 20)`, `G ~ Γ(2 ; 3)` ou `gamma(2 ; 3)` (forme, intensité),
+  `Y ~ Bêta(2 ; 5)` ou `beta(2 ; 5)` — « ; » ou « , » suivie d'une espace entre les deux
+  paramètres (`density.law` : `{ family: 'fisher' | 'gamma' | 'beta', first, second }`,
+  `hasTwoParameters`). Scène : `buildTwoParameterScene` ; cadre `twoParameterFrame` (quantiles
+  0,1 % et 99,9 %, Fisher coupée à 20 fois sa médiane, Bêta dans [0 ; 1]), 240 points de courbe ;
+  une courbe infinie au bord (`twoParameterInfiniteEdges`) est coupée au haut du cadre par la
+  gauche, la droite ou les deux (Bêta en U), mention `chartNote`. « E(F) n’existe pas pour
+  d₂ ⩽ 2 », « V(F) … d₂ ⩽ 4 ». Refus : paramètre nul, négatif ou au-delà de 10⁶, Γ ou F au
+  paramètre si petit que la masse est collée à 0 avec `diagramme: oui`, ` ```simulation ` —
+  `src/lib/ubumark/__tests__/stat-chart/lois-lot4.test.ts`.
 - ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
   2026-12-06) : `P(X ⩽ ?) = 0,95`, `<`, `⩾`, `>`, ou `P(? ⩽ X ⩽ ?) = 0,95` (deux « ? », même
   risque de chaque côté) ; toutes les lois, la loi donnée par un tableau comprise. Parseur :

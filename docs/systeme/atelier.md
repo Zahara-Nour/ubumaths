@@ -3448,7 +3448,9 @@ moteur recevait le symbole f, une constante, et `.dériver f` répondait 0, `.in
     `.uniforme`, `.exponentielle`, `.normale`, `.poisson X 3`, `.student T 10`, `.khideux K 4`
     (noms moteur `poisson`, `student`, `chisquared`, chantier lois-post-bac, PR L1b, 2026-12-06 :
     blocs `X ~ P(λ)`, `T ~ T(ν)`, `K ~ χ²(ν)`, ν non entier accepté ; `.binomiale` jusqu'à
-    n = 1 000 000, approchée au-delà de 1 000) — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
+    n = 1 000 000, approchée au-delà de 1 000), `.fisher F 3 20`, `.gamma G 2 3`, `.bêta Y 2 5`
+    (noms moteur `fisher`, `gamma`, `beta`, lot 4, PR L4b : blocs `F ~ F(d₁ ; d₂)`,
+    `G ~ Γ(k ; λ)`, `Y ~ Bêta(a ; b)` ; tirages refusés, somme refusée avec E et V) — et `.loi X 1 ; 2 ; 3 : 0,2 ; 0,5 ; 0,3`, la loi
     donnée par un tableau (nom moteur `distribution`, K12b de la calculatrice, 2026-12-06 :
     E, V, σ ; sa tête retenue tient sur deux lignes, `X = …` et `P = …` ; `P(X ⩽ a)` tapé
     ensuite, ou écrit après les probabilités (`; P(X ⩾ 2)`), passe par `probabilités:` du bloc,
@@ -4124,7 +4126,7 @@ partage par URL et mode éphémère, persistance locale, suppression en cascade,
 résolution / dérivation / simplification / factorisation / variations par étapes, statistiques
 (`.stats`, `.ajustement`, listes qualitatives, `.croiser`, `.filtrer`, `.comparer`, `.simuler`),
 lois (`.binomiale`, `.géométrique`, `.uniforme`, `.exponentielle`, `.normale`, `.loi`, et
-`.poisson`, `.student`, `.khideux` depuis lois-post-bac L1b).
+`.poisson`, `.student`, `.khideux` depuis lois-post-bac L1b, `.fisher`, `.gamma`, `.bêta` depuis L4b).
 
 **Livré aussi, en production** (versions lues dans les tags et la branche `production`) :
 
