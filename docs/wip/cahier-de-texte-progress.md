@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3782._
+_Mis à jour le 2026-12-08, après #3785._
 
-- **État** : PR 1 (#3779) et PR 1b (#3782) mergées. **PR 2 (encadrés d'activité) codée** sur `feat/cahier-de-texte-encadres` : tests verts, vue à l'écran (éditeur, lien public), PR à ouvrir puis merger. Migrations de la PR 1b appliquées en prod ; **code pas en prod** (aucun `deploy:prod` demandé).
-- **Prochaine action** : après le merge de la PR 2 → **PR 3** (pastilles manuelles `[[point:…` + bilan « Programme travaillé » en lecture seule, cases retirées) : comportements à écrire et faire valider.
+- **État** : PR 1 (#3779), PR 1b (#3782) et **PR 2 (#3785, encadrés d'activité) mergées**. Migrations de la PR 1b en prod ; **code pas en prod** (aucun `deploy:prod` demandé). Aucune migration dans #3785.
+- **Prochaine action** : **PR 3** (pastilles manuelles `[[point:…` + bilan « Programme travaillé » en lecture seule, cases retirées ; décisions 3, 4, 7) : écrire les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-pastilles`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles ; la RPC projette les clés de ligne (une clé posée à la main ne sort pas) ; nouvelle page publique = entrée dans `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` (`src/lib/seo/sitemap-pages.ts`) ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives », celle de 1SPE-TEST porte des encadrés (essais).
-- **Worktree / branche** : `ubumaths-wt-cahier-de-texte-encadres` · `feat/cahier-de-texte-encadres` (serveur de dev 5177).
+- **Pièges en cours** : encadrés lus seulement avec `activityCallouts` (texte de la séance, jamais les travaux) ; 3 points mineurs de revue laissés (section « PR 2 — réalisation ») ; test à l'écran : le texte chargé peut être remis en place juste après l'ouverture (non creusé) ; une série ne peut pas être vide en base (`series_items_non_empty`) ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; base locale : séance 1SPE-TEST du 2026-11-20 porte des encadrés, celles de 1SPE 1 et 1SPE 2 citent « Épreuves successives » (essais).
+- **Worktree / branche** : aucun (#3785 mergée, worktree retiré).
 
 ## Constat (2026-12-08)
 
