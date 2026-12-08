@@ -4,6 +4,7 @@ couvre:
   - 'scripts/relais/**'
   - 'src/lib/dev/supabase-relay.ts'
   - 'src/lib/utils/supabase-address.ts'
+verifie: 2026-12-08
 ---
 
 # Tester sur l'iPhone ou le MacBook (Tailscale)
@@ -19,7 +20,7 @@ par ce chemin-là.
 
 Le serveur de dev tourne sur le Mac mini. Les autres appareils de David (iPhone, MacBook) le
 joignent par **Tailscale** : adresse du Mac mini `100.79.226.105`, nom
-`serveur.tail99357e.ts.net`.
+`serveur.tail99357e.ts.net` (non vérifié le 2026-12-08 : réglage du tailnet, hors dépôt).
 
 ## `pnpm lien` : le lien en une commande
 
@@ -126,7 +127,7 @@ Code : `scripts/lien/logique.ts` (décisions, testées par `scripts/__tests__/li
    cookies en `Secure`. Sur `http://100.79.226.105:<port>`, le navigateur jette le cookie : la
    connexion « ne fait rien » (côté serveur : « login successful » puis « Profile missing »).
    `crypto.randomUUID` n'existe pas non plus en HTTP sur une adresse IP (commit c05eadaa1, tableau de
-   variations). ⚠️ **L'Atelier plante alors au premier objet créé** (rien ne se trace, l'expression
+   variations, 2026-10-12). ⚠️ **L'Atelier plante alors au premier objet créé** (rien ne se trace, l'expression
    disparaît de sa carte, 2026-11-14) : même page publique, l'Atelier se teste en HTTPS (Tailscale
    Serve) ou par le tunnel SSH, jamais par `http://100.79.226.105`.
 2. **Le navigateur appelle Supabase lui-même.** L'adresse `PUBLIC_SUPABASE_URL` de `.env.local`
@@ -152,7 +153,7 @@ passe de Chrome ; ou donner à Chrome le lien de `pnpm lien`, jamais une adresse
 ### MacBook : tunnel SSH
 
 Sur le Mac mini, un serveur ordinaire (sans `--host`, sans rien changer à l'environnement) :
-le dépôt principal sur 5175, un worktree sur 5176+.
+celui d'un worktree, sur 5176 ou au-delà (jamais le dépôt principal).
 
 Sur le **MacBook** (commande que David tape lui-même) :
 
@@ -164,7 +165,7 @@ Un seul port suffit depuis le relais ; la fonction ci-dessous transporte encore 
 effet et sans gêne.
 
 puis ouvrir `http://localhost:<port>`. Raccourci sur le MacBook (fonction dans `~/.zshrc`) :
-`tunnel` (5175) ou `tunnel 5176` :
+`tunnel <port>` (5175 si on n'en donne pas ; fonction de David, non vérifiée le 2026-12-08) :
 
 ```zsh
 # Tunnel vers le serveur de dev du Mac mini (Chiphre) : tunnel [port], 5175 par défaut
@@ -267,3 +268,5 @@ Sous `pnpm dev`, une connexion venue de `127.0.0.1` ne compte pas (`skipsLoginRa
 limiteur. C'est acceptable parce qu'ils restent privés : **jamais de tunnel public** (ngrok,
 `tailscale funnel`…). Depuis une autre IP (`--host`), le limiteur s'applique : 5 essais par IP
 en 15 min.
+
+_Vérifié le 2026-12-08 contre `scripts/lien`, `scripts/relais`, `src/lib/dev` et `src/lib/utils/supabase-address.ts` ; les adresses et réglages du tailnet et de Tailscale sont hors dépôt (non vérifiés)._

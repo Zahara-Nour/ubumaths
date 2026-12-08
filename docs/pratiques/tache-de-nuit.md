@@ -1,6 +1,7 @@
 ---
 couvre:
   - 'scripts/nuit/**'
+verifie: 2026-12-08
 ---
 
 # La tâche de nuit : `pnpm nuit`
@@ -89,7 +90,7 @@ détaché sur `origin/main` et remis à jour chaque nuit (créé à la première
   nuit), **si aucune PR des failles n'est ouverte** : `pnpm audit --fix` écrit des planchers
   `overrides` dans `pnpm-workspace.yaml` ; rien de changé : rien d'autre. Sinon `pnpm install
 --no-frozen-lockfile`, puis **fusion des planchers** (`audit --fix` en écrit un par avis : 7 pour
-  `tar` le 2026-12-07) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
+  `tar` une fois) : dans un paquet qu'il a touché, un plancher est retiré quand un autre couvre
   les versions qu'il relève et mène au moins aussi haut (`coveredOverrides`), ancien plancher
   compris, avec le commentaire juste au-dessus de lui. La nuit réinstalle et garde la fusion si
   `pnpm-lock.yaml` n'a aucune version nouvelle et que chaque version disparue a une version plus
@@ -278,3 +279,5 @@ tests `scripts/__tests__/nuit.test.ts` (règles, et le script lui-même : bilan 
 lancement refusé). Plist : `scripts/surveillance-machine-installer.sh`, testé par
 `scripts/__tests__/surveillance-installer.test.ts` (`SURVEILLANCE_SANS_LAUNCHCTL=1` écrit les
 plists sans les charger).
+
+_Vérifié le 2026-12-08 contre `scripts/nuit/`, `scripts/surveillance-machine-installer.sh` et `e2e/verifs/projets.ts` (les chiffres des incidents passés et le comportement de launchd, de WindowServer et de ntfy en production ne se rejouent pas : non vérifiés)._
