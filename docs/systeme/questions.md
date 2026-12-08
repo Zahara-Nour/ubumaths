@@ -1895,7 +1895,9 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    au tirage ; affichée `\text{<texte>}` par `expectedAnswerLatex` et `{{solution}}`). Une erreur prévue
    `impossible` (clic sur un tirage qui a une réponse) est traitée de même ; casse ignorée. Une case à
    bouton n'est jamais changée en QCM (`canBeChoice`) ; bouton réservé aux cases ordinaires de
-   formule (ni opération, ni construction, ni bloc), sinon le tirage est en erreur.
+   formule (ni nature de réponse `answerKind`, ni case d'un bloc : opération, geste à construire),
+   ignoré ailleurs ; une attendue ou une erreur prévue `impossible` hors de ces cases, ou sans
+   bouton, met le tirage en erreur (`assertImpossibleAllowed`).
 2. **`validationRules`** (précondition) : `divisor`, `multiple`, `range`, `equation_root`,
    `equivalent`, `predicate` (`isPrime`, `isEven`…), `custom`, `ensemble`. Une règle violée → faux,
    avec son message français. `ensemble` (outil 90, `ensemble-rule.ts`) : la réponse appartient à un
@@ -1916,10 +1918,10 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
    ADR 0012) ou valeur numérique (`precision` : `decimal`, `significant`, `magnitude`,
    `tolerance`), grandeur, `angleModulo: '2pi'`. Arrondi : plus de chiffres que demandé mais bon
    arrondi → `bad_form` (contrainte `rounding`, non réglable, message « Arrondis au … ») ; moins de
-   décimales, valeur exactement l'arrondi → juste en valeur, jugé à l'étape 5 (perfectible : la règle
-   est renversée le 2026-11-26, cf. **Zéros finaux** ci-dessous). Réponse comptée fausse sans autre
+   décimales, valeur exactement l'arrondi → juste en valeur, jugé à l'étape 5 (perfectible, cf.
+   **Zéros finaux** ci-dessous). Réponse comptée fausse sans autre
    message, dans une case de formule sans unité : si le parseur la refuse pour un nombre collé
-   derrière un facteur (`(n+2)4^n`, `x2` ; règle du 2026-10-08, `mathAST/parser/number-after-factor.ts`),
+   derrière un facteur (`(n+2)4^n`, `x2` ; `mathAST/parser/number-after-factor.ts`),
    la carte le dit (`numberAfterFactorFeedback` : « Nombre « 4 » écrit après un facteur : écris le
    nombre devant, ou mets un signe × entre les deux. »), en ordre fixé (`validateSingleBlank`)
    comme en ordre libre ; le verdict reste faux (écart E76).
@@ -1997,7 +1999,7 @@ MC`, la palette écrite (le triangle caché, les cases restent ; `isMaskedTriang
 5. **Forme** selon la case : texte → rien ; `requiredForm` → seulement les violations cosmétiques ;
    grandeur → la partie numérique (`studentValueLatex`, la saisie sans ses unités : `2\times3`
    pour `2\times3\,m`) doit être un nombre simple, une fraction ou une notation scientifique ; `precision` / `rulesSuffice` →
-   nombre simple (fraction admise en `rulesSuffice`) — `isSimpleNumberLatex` : un nombre, un signe ; entre
+   nombre simple (fraction admise en `rulesSuffice` sans `precision`) — `isSimpleNumberLatex` : un nombre, un signe ; entre
    parenthèses inutiles (`(-3)`), il reste juste mais perfectible (`brackets`) ; un séparateur décimal sans
    chiffre d'un côté (`.5`, `5{,}`) est `bad_form` (BIPM § 5.4.4), y compris dans une fraction ou une
    notation scientifique (décisions de David du 2026-10-21) ; dans toute autre case sans unité, un
@@ -2028,7 +2030,7 @@ sans regarder la case (`questions/meaningful-zeros.ts`, option `meaningfulTraili
   (3,04 à 2 chiffres → `3,0` juste, `3` perfectible, « Arrondi à 2 chiffres significatifs : écris
   les 2 chiffres, même les zéros. ») ; aucune exigence quand le dernier chiffre gardé est dans la
   partie entière (`1 200` pour 1 234 à 2 chiffres) ;
-- **bonne réponse montrée** par le message d'une valeur fausse (« La réponse arrondie à 1 décimales
+- **bonne réponse montrée** par le message d'une valeur fausse (« La réponse arrondie à 1 décimale
   est 3,0 », « … avec 2 chiffres significatifs est 3,0 ») : écrite avec les mêmes zéros utiles,
   virgule française (`writtenRoundedValue`) ;
 - **grandeur en euros** (unité tapée `€`, `euro(s)`, `EUR`) : exactement deux décimales (`3,70 €`)
@@ -2086,6 +2088,8 @@ Où la validation tourne : **dans le navigateur** partout (ADR 0001 : le serveur
 **sauf les évaluations notées**, corrigées par le serveur avec la même fonction (ADR 0015), sous un
 budget de temps (`gradeWithinBudget`, 5 s par envoi) ; barème `gradeQuestion` / `gradeOutOf20`
 (1, ½ ou 0 par question, note sur 20 au demi-point).
+
+_Vérifié le 2026-12-08._
 
 ### 6. Résultat attendu (premier niveau de correction)
 
