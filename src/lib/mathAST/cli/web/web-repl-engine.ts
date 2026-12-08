@@ -1117,6 +1117,20 @@ export class WebReplEngine {
 				return this.commandResultToReplResult(result);
 			}
 
+			// `.évaluer en x=2` : rien à lire avant `en`, la commande reprend la dernière
+			// expression (V249)
+			if (command.name === 'eval' && /^(?:en|pour)\s/i.test(args)) {
+				const ctx: CommandContext = {
+					ast: this.lastAst,
+					input: args,
+					format: 'latex',
+					options: {},
+					isRepl: true,
+					evalState: this.evalState
+				};
+				return this.commandResultToReplResult(command.execute(ctx), this.lastAst);
+			}
+
 			// For other commands, parse the argument as an expression
 			const parseResult = parse(args, {
 				...this.parseOptions(),

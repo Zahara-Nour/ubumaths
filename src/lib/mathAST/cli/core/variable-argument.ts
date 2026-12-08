@@ -878,7 +878,9 @@ function readLegacy(
 		case 'eval': {
 			const { expression, variable } = splitVariableArgument(withTail);
 			const trailing = TRAILING_ASSIGNMENT.exec(expression);
-			if (variable === null && trailing !== null) {
+			// `en x=2` sans expression : la commande reprend la dernière (V249)
+			const keywordOnly = trailing !== null && /^(?:en|pour)$/i.test(trailing[1].trim());
+			if (variable === null && trailing !== null && !keywordOnly) {
 				return {
 					ok: false,
 					message: `Pour remplacer ${trailing[2]} par ${trailing[3]}, écris : ${label} ${trailing[1].replace(/\s*;$/, '')} en ${trailing[2]}=${trailing[3]}`

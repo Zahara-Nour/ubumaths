@@ -29,6 +29,7 @@ import { parse } from '../core/pipeline';
 import { readCommandArguments, type Assignment } from '../core/variable-argument';
 import type { MathNode } from '../../types';
 import { getVariables } from '../../eval/substitute';
+import { readableText } from '../../variations/display';
 
 // =============================================================================
 // Constantes
@@ -55,6 +56,9 @@ export const VALUE_FORBIDDEN = 'VALUE_FORBIDDEN' satisfies ErrorCode;
  * Mode: exact
  * ```
  */
+/** Un argument qui commence par le mot-clé de la valeur : `en x=2`, `pour x=2`. */
+const STARTS_WITH_KEYWORD = /^(?:en|pour)\s/i;
+
 export class EvalCommand extends BaseCommand {
 	readonly name = 'eval';
 	readonly aliases = ['e'] as const;
@@ -70,7 +74,41 @@ export class EvalCommand extends BaseCommand {
 		let assigned: Record<string, MathNode> = {};
 		// Les lettres et les valeurs tapées après `en`, pour nommer une valeur interdite
 		let typedAssignments: readonly { readonly name: string; readonly value: MathNode }[] = [];
-		const input = ctx.input.trim();
+		let input = ctx.input.trim();
+		// `.évaluer en x=2` sans expression : la dernière expression (V249, décision de
+		// David du 2026-12-08), sinon rien à évaluer
+		if (STARTS_WITH_KEYWORD.test(input)) {
+			if (!ast) {
+				return {
+					success: false,
+					output: '',
+					error: {
+						code: 'INPUT_REFUSED',
+						message: 'Rien à évaluer : écris une expression avant « en », comme évaluer x^2 en x=3.'
+					}
+				};
+			}
+			input = `${readableText(ast)} ${input}`;
+		}
+		// Les lettres libres d'une expression (une valeur posée par `.let` n'en est pas une)
+		const bound = ctx.evalState?.bindings;
+		const free = (node: MathNode): string[] =>
+			[...getVariables(node)].filter((name) => !(bound?.has(name) ?? false)).sort();
+		const fail = (message: string): CommandResult => ({
+			success: false,
+			output: '',
+			error: { code: 'COMMAND_SYNTAX', message }
+		});
+		// Tapé seul après une expression à lettre : la valeur qui manque, comme
+		// `.évaluer x^2` (V248)
+		if (input === '' && ast !== undefined && ctx.evalState) {
+			const letters = free(ast);
+			if (letters.length > 0) {
+				return fail(
+					`Il manque la valeur : .évaluer ${readableText(ast)} en ${letters[0]}=3, par exemple.`
+				);
+			}
+		}
 		if (input !== '') {
 			const reading = readCommandArguments('eval', input);
 			if (!reading.ok) {
@@ -94,14 +132,6 @@ export class EvalCommand extends BaseCommand {
 			}
 			ast = parsed.ast;
 			// Ce qui ne se calculerait pas : refus clairs, en français (revue #962)
-			const bound = ctx.evalState?.bindings;
-			const free = (node: MathNode): string[] =>
-				[...getVariables(node)].filter((name) => !(bound?.has(name) ?? false)).sort();
-			const fail = (message: string): CommandResult => ({
-				success: false,
-				output: '',
-				error: { code: 'COMMAND_SYNTAX', message }
-			});
 			// Sans état (hors REPL) : l'erreur INVALID_OPTIONS plus bas
 			const letters = ast === undefined || !ctx.evalState ? [] : free(ast);
 			const written = reading.args.expression;
@@ -134,7 +164,7 @@ export class EvalCommand extends BaseCommand {
 			}
 		}
 
-		if (!ast && ctx.input.trim() === '') {
+		if (!ast && input === '') {
 			return {
 				success: false,
 				output: '',
