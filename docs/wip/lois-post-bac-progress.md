@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3g en cours._
+_Mis à jour le 2026-12-08, après #3784 (L3g mergée)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3f mergées (#3775, #3776, #3778, #3780, #3781, #3783). L3g (théorème central limite) codée, vérifiée à l'écran, revue puis PR.
-- **Prochaine action** : merger L3g, puis L3h (`.centrer` et `.tirer`, § 8). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775, #3776, #3778, #3780, #3781, #3783, #3784 : théorème central limite, `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
+- **Prochaine action** : L3h (`.centrer` et `.tirer`, § 8), dernière PR du lot 3 — worktree `ubumaths-wt-lois-post-bac-l3h` (branche `feat/lois-post-bac-l3h`), tests d'abord. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; une droite SVG horizontale est « cachée » pour Playwright (boîte de hauteur nulle : `toHaveCount`, pas `toBeVisible`) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3g`, `feat/lois-post-bac-l3g`.
+- **Worktree / branche** : aucun (celui de L3g retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -565,7 +565,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3f`, branche `feat/lois-post-bac-l3f` (phas
 - Revue (Sonnet), aucun bloquant ; corrigés : un glisser au pointeur annonçait l'arrêt du clavier (« Point 1 ») au lieu du point pris ; les deux boutons n'annonçaient pas les sommes (lignes plus en zone lue) — annonce différée aussi après eux (1 test de plus, 11). Laissés : capture du clavier dès le focus (décision du 2026-12-08, sortie dite dans le libellé) ; minuterie de l'annonce non nettoyée au démontage (une écriture sur un état orphelin, sans fuite) ; « Revenir » ne retire ni les carrés ni la droite à la main ; `preventDefault` des flèches même avec Alt (hérité de L3e).
 - Doc : `statistiques.md`, `ubumark.md`, `atelier.md`.
 
-## PR L3g — théorème central limite (2026-12-08)
+## PR L3g — théorème central limite (2026-12-08, #3784 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l3g`, branche `feat/lois-post-bac-l3g` (phase 0 du lot 3 § 7, Q-L3-7 (a)).
 
@@ -614,4 +614,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).
 - 2026-12-08 : L3c mergée (#3778) (diagramme en points de la carte). **Tranché (David, « je suis tes recos »)** : plafond à 15 actions, refus « valeurs trop proches » gardé.
 - 2026-12-08 : L3d mergée (#3780) (`.comparer` de 2 à 5 listes, boîtes côte à côte).
-- 2026-12-08 : L3g codée (théorème central limite : `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
+- 2026-12-08 : L3g mergée (#3784) (théorème central limite : `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
