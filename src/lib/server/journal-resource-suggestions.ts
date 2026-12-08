@@ -3,7 +3,7 @@
  * ================================================================
  *
  * Lit, aux droits du professeur (RLS), ce que l'éditeur propose avant toute
- * frappe : les chapitres de la classe avec leurs exercices et fiches, et les
+ * frappe : les chapitres de la classe avec leurs fiches, exercices et séries, et les
  * ressources citées dans les dernières séances. Voir `#lib/resources/suggestions.ts`.
  *
  * TOLÉRANT AUX PANNES : ces suggestions sont un confort. Une lecture en échec
@@ -38,6 +38,12 @@ interface ExerciseLinkRow {
 	exercise: { title: string | null; slug: string | null } | null;
 }
 
+interface SeriesLinkRow {
+	chapter_id: string | null;
+	series_id: string;
+	series: { title: string | null } | null;
+}
+
 interface WorksheetLinkRow {
 	chapter_id: string | null;
 	worksheet_id: string;
@@ -62,14 +68,17 @@ const EMPTY: ResourceSuggestions = { chapters: [], recent: [] };
 /**
  * Range exercices et fiches sous leur chapitre, dans l'ordre du cours.
  *
- * Les fiches d'abord : c'est ce qu'on distribue et ce qu'on cite le plus. Un
+ * Les fiches d'abord : c'est ce qu'on distribue et ce qu'on cite le plus ; puis
+ * les exercices ; puis les séries, nombreuses dans un chapitre (bloc « Je
+ * vérifie que j'ai compris ») et qui noieraient le reste en tête. Un
  * élément sans titre lisible garde une ligne (« Sans titre ») plutôt que de
  * disparaître.
  */
 export function buildChapterSuggestions(
 	chapters: readonly ChapterRow[],
 	exerciseLinks: readonly ExerciseLinkRow[],
-	worksheetLinks: readonly WorksheetLinkRow[]
+	worksheetLinks: readonly WorksheetLinkRow[],
+	seriesLinks: readonly SeriesLinkRow[] = []
 ): ChapterSuggestions[] {
 	return chapters.map((chapter) => {
 		const worksheets: SuggestedResource[] = worksheetLinks
@@ -88,10 +97,18 @@ export function buildChapterSuggestions(
 				title: link.exercise?.title?.trim() || link.exercise?.slug || 'Sans titre',
 				subtitle: null
 			}));
+		const series: SuggestedResource[] = seriesLinks
+			.filter((link) => link.chapter_id === chapter.id)
+			.map((link) => ({
+				kind: 'series',
+				id: link.series_id,
+				title: link.series?.title?.trim() || 'Sans titre',
+				subtitle: null
+			}));
 		return {
 			chapterId: chapter.id,
 			title: chapter.title,
-			items: dedupe([...worksheets, ...exercises])
+			items: dedupe([...worksheets, ...exercises, ...series])
 		};
 	});
 }
@@ -144,7 +161,7 @@ export async function loadJournalResourceSuggestions(
 		if (chapters.length === 0) return { chapters: [], recent };
 
 		const chapterIds = chapters.map((chapter) => chapter.id);
-		const [exercisesResult, worksheetsResult] = await Promise.all([
+		const [exercisesResult, worksheetsResult, seriesResult] = await Promise.all([
 			supabase
 				.from('chapter_exercises')
 				.select('chapter_id, exercise_id, exercise:exercises(title, slug)')
@@ -158,17 +175,26 @@ export async function loadJournalResourceSuggestions(
 				.in('chapter_id', chapterIds)
 				.eq('hidden', false)
 				.is('retired_at', null)
+				.order('display_order', { ascending: true }),
+			supabase
+				.from('chapter_series')
+				.select('chapter_id, series_id, series:series(title)')
+				.in('chapter_id', chapterIds)
+				.eq('hidden', false)
+				.is('retired_at', null)
 				.order('display_order', { ascending: true })
 		]);
 
 		if (exercisesResult.error) logger.error('Exercices illisibles :', exercisesResult.error);
 		if (worksheetsResult.error) logger.error('Fiches illisibles :', worksheetsResult.error);
+		if (seriesResult.error) logger.error('Séries illisibles :', seriesResult.error);
 
 		return {
 			chapters: buildChapterSuggestions(
 				chapters,
 				asArray<ExerciseLinkRow>(exercisesResult.data),
-				asArray<WorksheetLinkRow>(worksheetsResult.data)
+				asArray<WorksheetLinkRow>(worksheetsResult.data),
+				asArray<SeriesLinkRow>(seriesResult.data)
 			),
 			recent
 		};

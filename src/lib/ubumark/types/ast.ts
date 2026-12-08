@@ -204,6 +204,7 @@ export type InternalLinkReferenceType =
 	| 'document'
 	| 'exercise'
 	| 'assessment'
+	| 'series'
 	| 'question'
 	| 'worksheet'
 	| 'worksheet_exercise'

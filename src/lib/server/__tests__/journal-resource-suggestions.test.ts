@@ -73,6 +73,23 @@ describe('contenu des chapitres', () => {
 		expect(chapters[1]).toEqual({ chapterId: CH_SUITES, title: 'Suites', items: [] });
 	});
 
+	it('les séries du chapitre suivent fiches et exercices', () => {
+		const SERIE = 'ffffffff-ffff-4fff-8fff-ffffffffffff';
+		const [chapter] = buildChapterSuggestions(
+			[{ id: CH_DERIVEES, title: 'Dérivées' }],
+			[{ chapter_id: CH_DERIVEES, exercise_id: EXO, exercise: { title: 'Tangente', slug: null } }],
+			[{ chapter_id: CH_DERIVEES, worksheet_id: FICHE, worksheet: { title: 'Fiche dérivées' } }],
+			[{ chapter_id: CH_DERIVEES, series_id: SERIE, series: { title: 'Dérivées usuelles' } }]
+		);
+		expect(chapter.items.map((i) => i.kind)).toEqual(['worksheet', 'exercise', 'series']);
+		expect(chapter.items[2]).toEqual({
+			kind: 'series',
+			id: SERIE,
+			title: 'Dérivées usuelles',
+			subtitle: null
+		});
+	});
+
 	it('un élément au titre illisible garde une ligne', () => {
 		const [chapter] = buildChapterSuggestions(
 			[{ id: CH_DERIVEES, title: 'Dérivées' }],
@@ -105,6 +122,8 @@ describe('chargement', () => {
 					};
 				case 'chapter_worksheets':
 					return { data: [] };
+				case 'chapter_series':
+					return { data: [] };
 				default:
 					return { data: null };
 			}
@@ -129,7 +148,7 @@ describe('chargement', () => {
 
 		const entries = supabase.queries.find((q) => q.table === 'class_journal_entries');
 		expect(entries?.calls).toContainEqual({ method: 'neq', args: ['entry_date', '2026-12-08'] });
-		for (const table of ['chapter_exercises', 'chapter_worksheets']) {
+		for (const table of ['chapter_exercises', 'chapter_worksheets', 'chapter_series']) {
 			const query = supabase.queries.find((q) => q.table === table);
 			expect(query?.calls).toContainEqual({ method: 'eq', args: ['hidden', false] });
 			expect(query?.calls).toContainEqual({ method: 'is', args: ['retired_at', null] });

@@ -163,6 +163,19 @@ describe('construction du lien', () => {
 	});
 });
 
+describe('libellé des séries', () => {
+	it('une série s’appelle « Série »', () => {
+		const item = toSuggestionItem({
+			kind: 'series',
+			id: '550e8400-e29b-41d4-a716-446655440000',
+			title: 'Dérivées usuelles',
+			subtitle: null
+		});
+		expect(item.id).toBe('[[series:550e8400-e29b-41d4-a716-446655440000|Dérivées usuelles]]');
+		expect(item.description).toBe('Série');
+	});
+});
+
 describe('libellé des contrôles', () => {
 	it('un contrôle s’appelle « Contrôle », pas « Série de questions »', () => {
 		// Le type `assessment` désigne les contrôles (série assignée et notée) ;
@@ -197,6 +210,7 @@ describe('liste des types', () => {
 		const fiche = items.find((item) => item.label === 'Fiche');
 		expect(fiche?.id).toBe('[[fiche:');
 		expect(items.find((item) => item.label === 'Contrôle')?.id).toBe('[[controle:');
+		expect(items.find((item) => item.label === 'Série')?.id).toBe('[[serie:');
 		// Tous sous un même titre, pour ne pas se confondre avec des ressources.
 		expect(new Set(items.map((item) => item.group))).toEqual(new Set(['Types']));
 	});
@@ -207,6 +221,7 @@ describe('liste des types', () => {
 
 	it('les premières lettres filtrent la liste, accents ignorés', () => {
 		expect(typeChoiceItems('fi').map((item) => item.label)).toEqual(['Fiche']);
+		expect(typeChoiceItems('se').map((item) => item.label)).toEqual(['Série']);
 		expect(typeChoiceItems('co').map((item) => item.label)).toEqual(['Contrôle', 'Construction']);
 		expect(typeChoiceItems('CONT').map((item) => item.label)).toEqual(['Contrôle']);
 	});
@@ -497,6 +512,13 @@ describe('résolution du numéro d’exercice', () => {
 			text: 'derivees',
 			selection: '3,5-7'
 		});
+	});
+
+	it('`serie:` cherche les séries, plus les contrôles', () => {
+		// Décision du 2026-12-08 : les séries entrent dans le catalogue ; le mot
+		// « série » désigne enfin une série.
+		expect(parseResourceQuery('serie:derivees').kind).toBe('series');
+		expect(parseResourceQuery('Série:derivees').kind).toBe('series');
 	});
 
 	it('`controle:` cherche les contrôles', () => {

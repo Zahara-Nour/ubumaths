@@ -34,9 +34,9 @@ export const KIND_PREFIXES: Record<string, ResourceKind> = {
 	notebook: 'python_notebook',
 	construction: 'construction',
 	question: 'question',
-	// « serie » a longtemps désigné les contrôles : on le garde pour ne pas
-	// casser l'habitude, jusqu'à ce que les séries entrent dans le catalogue.
-	serie: 'assessment',
+	// « serie » a désigné les CONTRÔLES jusqu'au 2026-12-08 ; depuis que les
+	// séries sont au catalogue, il désigne une série, et `controle:` un contrôle.
+	serie: 'series',
 	controle: 'assessment',
 	chapitre: 'chapter',
 	doc: 'document'
@@ -112,6 +112,7 @@ export function withoutAccents(value: string): string {
 export const TYPE_CHOICES: readonly { label: string; prefix: string }[] = [
 	{ label: 'Fiche', prefix: 'fiche' },
 	{ label: 'Exercice', prefix: 'exo' },
+	{ label: 'Série', prefix: 'serie' },
 	{ label: 'Contrôle', prefix: 'controle' },
 	{ label: 'Chapitre', prefix: 'chapitre' },
 	{ label: 'Document', prefix: 'doc' },

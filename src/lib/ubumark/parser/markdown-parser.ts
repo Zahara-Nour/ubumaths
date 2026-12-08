@@ -428,6 +428,7 @@ const VALID_INTERNAL_LINK_TYPES: InternalLinkReferenceType[] = [
 	'document',
 	'exercise',
 	'assessment',
+	'series',
 	'question',
 	'worksheet',
 	'worksheet_exercise',

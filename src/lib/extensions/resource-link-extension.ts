@@ -75,6 +75,7 @@ const KIND_LABELS: Record<ResourceKind, string> = {
 	worksheet_exercise: 'Exercice de fiche',
 	question: 'Question',
 	assessment: 'Contrôle',
+	series: 'Série',
 	chapter: 'Chapitre',
 	python_exercise: 'Exercice Python',
 	python_notebook: 'Notebook Python',
