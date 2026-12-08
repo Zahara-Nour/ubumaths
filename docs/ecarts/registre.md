@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V269 · L181 · M79 · C67 · D51 · T40 · E101
+Derniers numéros : V269 · L181 · M79 · C68 · D51 · T40 · E101
 
 ## Écarts
 
@@ -595,3 +595,4 @@ Derniers numéros : V269 · L181 · M79 · C67 · D51 · T40 · E101
 - L181 · bug latent · mathAST · La console résout une inéquation sur ℝ puis intersecte avec dans (solveInequalityInInterval, src/lib/mathAST/cli/commands/solve.command.ts:1548-1550) : elle refuse des inéquations que solveInequality résout complete sur un domaine borné (\tan x \geq 0 dans [-1;1] → [0;1]). Aussi : garde de degré de factor/polynomial.ts:224-228 appliquée même sur base constante (10^{12}x^2-1, 2^{20}x^2-1 non lus comme polynômes, factorPolynomial rend null). Relevé par le lot L73 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C66 · commentaire périmé · mathAST · src/lib/mathAST/cli/web/**tests**/messages-francais.test.ts:66 : le commentaire dit « Expected delimiter after \left » absent de la table, alors que cli/web/french-errors.ts:49 le traduit. Relevé par le lot L73 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C67 · commentaire périmé · outillage · scripts/kill-servers.sh : le commentaire (l. 4) et le message final (l. 20) ne citent que 5173, 5174, 5175 et 54321, alors que le script tue aussi 5176 à 5180 (l. 7). Relevé par le lot L104 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C68 · commentaire périmé · outillage · Consignes périmées : .claude/hooks/garde-commandes.py (l. 176-181) dit « Dépôt principal : 5175 » et accepte 5175, alors que scripts/garde-dev-depot-principal.sh interdit pnpm dev dans le dépôt principal ; même consigne pnpm dev --port 5175 dans .claude/agents/accessibility-tester.md:31, debugger.md:34, frontend-developer.md:36, performance-optimizer.md:28. Aussi : scripts/create-evaluation-fonctions-2nde.ts:49-50 lit un dossier temporaire figé, script non rejouable. Relevé par le lot L19 de page-documentation, 2026-12-08 · preuve : à la main · à faire

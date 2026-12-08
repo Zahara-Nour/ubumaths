@@ -1182,8 +1182,8 @@ _Vérifié le 2026-12-08._
   l'ordre écrit ; `figureName` (`ABC`, trois points ou plus) s'affiche tel quel et ne se calcule
   pas. Le parseur LaTeX (Pratt et rd) les lit selon l'option **`capitalPairs`**, transmise aussi
   par `areEquivalent` (`math/index.ts`) et `checkForm` : `'product'` (défaut,
-  `DEFAULT_CAPITAL_PAIRS`, décision Q-M : seuls les questions et `/dev/structure` demandent la
-  longueur) — l'arbre d'avant, à l'identique ; `'length'` — deux majuscules **collées dans la source**, primes
+  `DEFAULT_CAPITAL_PAIRS`, décision Q-M : seuls les questions, les exercices (selon leur thème)
+  et `/dev/structure` demandent la longueur) — l'arbre d'avant, à l'identique ; `'length'` — deux majuscules **collées dans la source**, primes
   et indices compris (`AB`, `A'B'`, `A^{\prime}B^{\prime}`, `A_1B_1`) ; `A B` (espace), `x_{AB}`
   (indice) et les minuscules restent des produits (empreinte de 4 122 chaînes, dont environ 2 400 formules, `parser/latex/__tests__/capital-pairs-empreinte.test.ts`). Lecture
   sur les jetons : `parser/latex/point-names.ts`, qui fournit aussi `separateSpacedCapitals` :
@@ -1208,7 +1208,8 @@ _Vérifié le 2026-12-08._
   domaine passé par l'appelant) et écrit `√(−c/a)` pour `a·L² + c = 0` (Pythagore littéral →
   `√(AC² + BC²)`, aucune solution si `−c/a` est négatif ou nul : `AB² = −CD²`) ; les quatre
   intentions pédagogiques commencent par l'étape `length-radical` (`√(9AB²)` → `3AB`). Non-régression : 3 327 saisies du corpus en produit et 3 143 sans longueur
-  en mode longueur, `simplify`/`solve`/`areEquivalent` identiques avant/après.
+  en mode longueur, `simplify`/`solve`/`areEquivalent` identiques avant/après (mesure ponctuelle
+  sans test, non vérifié le 2026-12-08).
   **Lecture** (lot 4) : `structureFromLatex(latex, { capitalPairs })`
   (sans option : le parseur par défaut, produit) ; une longueur est une feuille de genre `length`
   (un bloc, comme une lettre), lue « la longueur AB » (mot du dictionnaire `longueur`) ; un nom
@@ -1231,12 +1232,11 @@ _Vérifié le 2026-12-08._
   y laisse `u_3`, terme d'une suite), sert `substitute`, `hasAllBindings`, `getMissingBindings`,
   la liste « (variables: a_1, x) » du REPL web et `variablesOf` (`atelier/parse.ts`). Un indice non
   entier (`x_n`, `u_{n+1}`) n'est pas un nom : sa base se remplace comme avant. ⚠️ `getVariables`
-  rend toujours la base (`a`) : ses ~80 appelants (solveur, validation des réponses…) n'ont pas été
+  rend toujours la base (`a`) : ses quelque 290 appels (≈ 110 fichiers : solveur, validation des réponses…) n'ont pas été
   revus pour un changement de sens. **Le pipeline de la console** (`cli/core/pipeline.ts`, `parse`,
   2026-10-19) lit chaque nom indicé LATIN comme une variable entière `x_1` (`hideIndexedNames`) :
-  dans le REPL et les commandes (`.variations`, `.résoudre`, `.intégrer`, `.évaluer`, `.diff`…),
-  `x_1` est donc une autre lettre que x, comme `a` (avant : `.variations x^2 - x_1 x` ne savait pas
-  résoudre f'(x) = 0, `.intégrer x_1 de 0 à 1` rendait 1). Le grec indicé reste un `subscript`.
+  dans le REPL et les commandes (`.variations`, `.solve`, `.integrate`, `.eval`, `.diff`…),
+  `x_1` est donc une autre lettre que x, comme `a`. Le grec indicé reste un `subscript`.
   `toLatex` écrit une telle variable `x_1`, `a_{12}` (`indexedVariableLatex`), plus `\mathit{x_1}`.
   **`solve` (l'API) aplatit aussi les inconnues indicées** (V13, 2026-11-01) : `indexVariables`
   (`eval/index-variables.ts`, partagée avec la console) fait de `x_1`, `u_n`, `u_{n+1}`, `e_1` UNE
@@ -1248,8 +1248,10 @@ _Vérifié le 2026-12-08._
   sont retirés (L22) : le parseur lit déjà `e`, `i`, `π` en constantes, ces filtres ne voyaient
   plus que des bases indicées (`e_1` → `e`).
   `.variations` ne conclut pas sur un sens indéterminé : tous les intervalles « ? » → « Signe …
-  et sens de variation : non déterminés » et « Extrema : non déterminés » ; un seul « ? » sans
-  extremum trouvé → « Extrema : non déterminés », jamais « aucun ».
+  et sens de variation : non déterminés » et « Extrema : non déterminés » ; des « ? » parmi des
+  sens connus, sans extremum trouvé → « Extrema : non déterminés », jamais « aucun ».
+
+_Vérifié le 2026-12-08._
 
 ## Invariants structurels non évidents
 
@@ -1368,12 +1370,13 @@ _Vérifié le 2026-12-08._
     arrondis vers l'extérieur, `+ − × ÷` et puissances entières), refus s'ils se recouvrent. ⚠️ Jamais
     la valeur approchée du bouton ≈ pour trancher : elle a donné des sens faux. Une chaîne `a < b < c` est
     vraie si chaque maillon l'est (`evaluateToBoolean`), et passe par le plafond maillon par
-    maillon. La console réécrit les opérateurs logiques et d'égalité (`&&`, `and`, `!=`, `==`…) dans la notation du parseur (`cli/core/pipeline.ts`, `withLogicOperators`) — au plus près : mots et « non » seulement s'il y a une comparaison ou un opérateur logique, `||` hors d'une valeur absolue, un « non » sans parenthèses enveloppant toute la comparaison qui le suit. Les messages d'erreur de la console sont traduits à sa sortie (`cli/web/french-errors.ts`, `withFrenchErrors` dans `execute`) : le message seul, remplacé dans la sortie (`knownFrench` : la table seule, sans formule générique, pour l'aide qu'une carte de l'atelier ajoute à son refus) — les parseurs gardent leurs messages anglais (leurs tests les vérifient), et
-    lit en entier une entrée à plusieurs `=` ou dont un membre est une comparaison.
+    maillon. La console réécrit les opérateurs logiques et d'égalité (`&&`, `and`, `!=`, `==`…) dans la notation du parseur (`cli/core/pipeline.ts`, `withLogicOperators`) — au plus près : mots et « non » seulement s'il y a une comparaison ou un opérateur logique, `||` hors d'une valeur absolue, un « non » sans parenthèses enveloppant toute la comparaison qui le suit — et lit en entier une
+    entrée à plusieurs `=` ou dont un membre est une comparaison ou une expression logique
+    (`executeEquality`, `cli/web/web-repl-engine.ts`). Les messages d'erreur de la console sont traduits à sa sortie (`cli/web/french-errors.ts`, `withFrenchErrors` dans `execute`) : le message seul, remplacé dans la sortie (`knownFrench` : la table seule, sans formule générique, pour l'aide qu'une carte de l'atelier ajoute à son refus) — les parseurs gardent leurs messages anglais (leurs tests les vérifient).
     Chaque lecture de la console reçoit son état (`parseOptions` de `web-repl-engine.ts`) : les
     fonctions du contexte de calcul (`k(x) = …` rangée par l'appelant) s'ajoutent aux noms par défaut
     du parseur (f, g, h, u, v, w, F, G, H), en texte comme en LaTeX (`genericFunctionsOf`,
-    `cli/core/pipeline.ts`). Avant le 2026-10-13, `k(0)` restait `k(0)`.
+    `cli/core/pipeline.ts`).
     Un nom déclaré peut porter un indice entier (`f_1`, `g_12`, noms de l'atelier) : les deux
     parseurs pratt lisent `f_1(3)`, `f_{1}\left(3\right)`, `f_1'(2)`, `f_1^{-1}(x)` comme un appel
     de la fonction `f_1` (`indexedGenericFunctionName`) ; non déclaré, ou sans appel (`f_1`,
@@ -1387,6 +1390,11 @@ _Vérifié le 2026-12-08._
     sur l'appel brut, à dessein : les sites qui laissent passer NaN ou ±∞, ceux où l'exception
     remonte, `outOfDomainNear` (lit le message), `differentiability` (±∞/NaN = branches),
     `transcendental` (repli 0), et les `try` qui protègent aussi `substitute`, `normalize`…
+
+Les durées citées au point 10 (5,7 s, 1,7 s → 0,4 s, 4,1 s → 71 ms, 194 s → 2 ms, 305 s) sont des
+mesures d'octobre 2026, non refaites (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ## Le moteur de réécriture et les étapes
 

@@ -1,13 +1,14 @@
 ---
 couvre:
   - 'scripts/evaluations/**'
+verifie: 2026-12-08
 ---
 
 # Créer une évaluation — un dossier, trois commandes
 
 > Rédigé le 2026-12-07, avec l'évaluation de probabilités conditionnelles de 1re spé
 > (`data/evaluations/probabilites-1spe/`). Les fiches d'exercices suivent leur propre démarche :
-> [fiches-exercices.md](fiches-exercices.md).
+> [fiches-exercices.md](fiches-exercices.md). Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 Une **évaluation** est écrite hors de l'application, comme une fiche : énoncés et corrigés en
 ubumark, vérifiés, puis écrits en base par un script gardé. Avant décembre 2026, chaque évaluation
@@ -75,6 +76,8 @@ verif/           facultatif : vérification des calculs (assert_all.py en fracti
   que le français, décimales avec un point (`0.54`, pas `0{,}54`) ; « sujet A » devient
   « version A ». Le plan est refusé s'il en manque une seule.
 
+_Vérifié le 2026-12-08._
+
 ## 2. Vérifier : `pnpm evaluation:verifier <dossier>`
 
 Dans l'ordre :
@@ -91,6 +94,8 @@ les titres français : seul le contenu y est à relire.
 
 Dans un worktree, le Python des fiches (PyMuPDF) manque : le prendre dans le dépôt principal,
 `PYTHON_FICHES=../ubumaths/scripts/fiches/.venv/bin/python pnpm evaluation:verifier …`.
+
+_Vérifié le 2026-12-08._
 
 ## 3. Écrire : `pnpm evaluation:creer <dossier> [--publier]`
 
@@ -110,6 +115,8 @@ Dans un worktree, le Python des fiches (PyMuPDF) manque : le prendre dans le dé
 
 La base visée est lue dans `.env` (prod) ; le script s'arrête sur toute autre base.
 
+_Vérifié le 2026-12-08._
+
 ## 4. Traduire une évaluation déjà en base : `pnpm evaluation:traduire <dossier> [--publier]`
 
 Pour une évaluation créée sans anglais : après avoir ajouté au dossier `en/`, `sol-en/` et les clés
@@ -126,10 +133,15 @@ Simulation par défaut ; `--publier` par David seulement, comme pour `creer`.
 - **Ne pas retoucher l'évaluation dans l'éditeur pendant le script** : il écrit ce qu'il a lu au
   départ, sans relire au moment d'écrire, et son retour arrière remettrait l'état lu.
 
+_Vérifié le 2026-12-08._
+
 ## 5. Les évaluations déjà faites
 
 | Évaluation                            | Dossier                                                                                                  | Script                                                                                                  |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Rattrapage second degré, 1re spé      | `data/fiches/eval-rattrapage-second-degre-1spe`                                                          | `scripts/create-evaluation-rattrapage-second-degre-1spe.ts` (ancien)                                    |
 | Fonctions affines, 2de                | `data/evaluations/fonctions-affines-2nde` (français repris de `data/fiches/eval-fonctions-affines-2nde`) | `scripts/create-evaluation-fonctions-affines-2nde.ts` (ancien) ; anglais par `pnpm evaluation:traduire` |
+| Fonctions, 2de (sujets A et B)        | — (sources dans un dossier temporaire, non conservé)                                                     | `scripts/create-evaluation-fonctions-2nde.ts` (ancien)                                                  |
 | Probabilités conditionnelles, 1re spé | `data/evaluations/probabilites-1spe` (fiches `6e18088f`, `8c78c1d5`)                                     | `pnpm evaluation:creer`                                                                                 |
+
+_Vérifié le 2026-12-08._

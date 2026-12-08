@@ -1,8 +1,16 @@
+---
+couvre:
+  - scripts/check-incremental.sh
+verifie: 2026-12-08
+---
+
 # `svelte-check` warnings — état et dette technique
 
 Ce document recense l'usage de `svelte-ignore` dans le code source et catégorise ce qui est **légitime** (pattern Svelte recommandé) vs ce qui est **dette technique à rembourser**.
 
-État actuel : **0 warnings** dans le périmètre projet (tout filtré ou supprimé). Les seules erreurs restantes sont dans `extern/` (présent en local, absent en CI), filtrées par `check:incremental` ; `slides/demo*` a été supprimé du dépôt.
+État actuel : **0 warnings** dans le périmètre projet (`pnpm check:incremental` : 0 erreur, 0 warning le 2026-12-08). Les erreurs de `extern/` (présent en local, absent en CI) sont filtrées par `check:incremental`. Revérifiée en entier le 2026-12-08 (`verifie:`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -35,13 +43,15 @@ Le `svelte-ignore` est **nécessaire** car la lecture de `template` (réactif) d
 
 ### Fichiers concernés
 
-~108 fichiers (2026-10-10), tous des composants d'édition de formulaire (`*Form.svelte`, `*Editor.svelte`, `+page.svelte` initialisant des filtres depuis URL). La liste est trouvable avec :
+~115 fichiers (2026-12-08), surtout des composants d'édition de formulaire (`*Form.svelte`, `*Editor.svelte`, `+page.svelte` initialisant des filtres depuis URL). La liste est trouvable avec :
 
 ```bash
 grep -rln "svelte-ignore state_referenced_locally" src/ --include="*.svelte"
 ```
 
 **Pas d'action future requise** sauf si Svelte introduit une syntaxe dédiée snapshot (ex: `$state.snapshot()` à l'init).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -77,14 +87,13 @@ Quand on a des éléments SVG interactifs (handles de redimensionnement, points 
 | `src/lib/components/markdown/nodes/ProbabilityTree.svelte` | Click sur SVG / labels              |
 | `src/lib/components/Wheel.svelte`                          | Texte cliquable SVG                 |
 | `src/lib/components/rich-text/RichTextEditor.svelte`       | TipTap container + resize separator |
-| `src/lib/components/bug-reports/BugReportCard.svelte`      | Checkbox stopPropagation            |
 | `src/lib/slides/core/Deck.svelte`                          | Wrapper deck tabindex               |
 | `src/lib/slides/components/SlideAnnotationToolbar.svelte`  | Color palette                       |
 | `src/lib/games/evoland/components/EvolandGame.svelte`      | Container `role="application"`      |
 | `src/routes/(public)/games/2048/Game2048.svelte`           | Game board touch handlers           |
 | `src/routes/(public)/games/2048/Tile2048.svelte`           | Tile tabindex                       |
 
-(Plus quelques fichiers pré-existants : `MarkdownRaw`, `TrigCircle`, `PythonSplitter`, `VipCard`, `ElementPopover`.)
+(Plus d'autres fichiers : `StatChart`, `MarkdownRaw`, `TrigCircle`, `PythonSplitter`, `VipCard`, `ElementPopover`, `FencedDslNodeView`, les blocs `Solide`, `Cubes`, `Collection`, `Monnaie`…, `AssocierRelier`, `AtelierContainer` et d'autres composants de l'atelier, ceux de la calculatrice. Liste complète : `git grep -l "svelte-ignore a11y" src`.)
 
 ### Ce qu'il faudrait vraiment faire (à terme)
 
@@ -100,7 +109,7 @@ Trois niveaux de remédiation, du moins au plus ambitieux :
 
 - Sur `GeometryCanvas`, ajouter raccourcis clavier pour sélectionner / déplacer points (ex: Tab pour cycler entre éléments, flèches pour bouger un point sélectionné)
 - Sur `WhiteboardCanvas` : sélection clavier des éléments + Delete pour supprimer
-- Sur `2048` : déjà fait pour les flèches, mais les power-ups VIP ne sont pas accessibles au clavier
+- Sur `2048` : déjà fait pour les flèches, mais les power-ups VIP ne sont pas accessibles au clavier (non vérifié le 2026-12-08 : ce sont des `<button>`)
 
 #### Niveau 3 — Vraie a11y screen reader
 
@@ -120,8 +129,10 @@ Trois niveaux de remédiation, du moins au plus ambitieux :
 
 Sans `triggerAriaLabel` (prop ajoutée par #615), le bouton d'un `MySelect` prend son texte
 d'invite (`placeholder`) comme nom accessible : le lecteur d'écran annonce « Choisir… » au lieu
-de ce que le menu règle. Imparfait, pas muet. Au 2026-10-02 : 81 fichiers sur 117 sans nom.
+de ce que le menu règle. Imparfait, pas muet. Au 2026-12-08 : 97 fichiers sur 138 qui utilisent `MySelect` sans `triggerAriaLabel`.
 Décision Q53 : pas de balayage ; on ajoute `triggerAriaLabel` quand un écran est retouché.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -145,13 +156,17 @@ Le double-disable est nécessaire car ESLint ne « voit » pas le warning émis 
 
 **Pas d'action future** sauf changement architectural majeur (déplacer toute l'instantiation CodeMirror dans un module séparé chargé une fois).
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## 4. Filtre `extern/` (CONFIG ✅)
 
-`scripts/check-incremental.sh` filtre les erreurs provenant de `extern/` (dépendances tierces) : le dossier existe en local mais est absent en CI, qui ne peut donc pas les voir — le filtre reproduit la CI en local. L'ancien filtre `slides/demo*` a disparu avec le dossier, supprimé du dépôt.
+`scripts/check-incremental.sh` filtre les erreurs provenant de `extern/` (dépendances tierces) : le dossier existe en local mais est absent en CI, qui ne peut donc pas les voir — le filtre reproduit la CI en local.
 
 Si on veut vraiment passer à 0 erreur brute : sortir `extern/` du workspace ou ajouter un `tsconfig.json` racine plus strict en `exclude`.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -166,4 +181,4 @@ grep -rn "svelte-ignore" src/          # Inspecter visuellement
 
 Si Svelte 6+ change la sémantique d'un warning, certains `svelte-ignore` peuvent devenir invalides (ESLint le signalera via `svelte/no-unused-svelte-ignore`).
 
-Vérifié contre le code le 2026-10-10.
+_Vérifié le 2026-12-08._
