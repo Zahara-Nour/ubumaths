@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3d relue et corrigée, PR ouverte._
+_Mis à jour le 2026-12-08, après #3780 (L3d mergée)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a (#3775), L3b (#3776), L3c (#3778) mergées ; **L3d en PR** (`.comparer` de 2 à 5 listes, boîtes côte à côte), relue, corrigée, tests et `test:verifs` verts.
-- **Prochaine action** : suivre la PR L3d (`gh pr list --search head:feat/lois-post-bac-l3d`) ; MERGED → mettre ce bloc à jour sur `main`. Ensuite L3e (nuage aux points qu'on déplace, § 6). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780, boîtes côte à côte sous `.comparer`, de 2 à 5 listes) mergées.
+- **Prochaine action** : L3e — worktree `ubumaths-wt-lois-post-bac-l3e` (branche `feat/lois-post-bac-l3e`), tests d'abord — nuage aux points qu'on déplace sous `.ajustement` (§ 6, sans les carrés des écarts). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (celui de L3d tourne sur 5176 : l'arrêter par le port), `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3d`, `feat/lois-post-bac-l3d`.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme s'arrête à 20 classes, le bloc `boite-a-moustaches à 4 boîtes (`boxPlotSceneOf` passe outre).
+- **Worktree / branche** : aucun (celui de L3d retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -531,7 +531,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3c`, branche `feat/lois-post-bac-l3c` (phas
 - Doc : `statistiques.md`, `atelier.md`.
 - Vérifié : 18 tests (`diagramme-points.test.ts`, dont 3 vus rouges avant l'action), 3 de composant (`DataView.svelte.test.ts`) ; suite `src/lib/atelier` (9609) et `DataView` (81) vertes ; `test:verifs` ordi-chrome (« le diagramme en points de la carte »), captures regardées : 16 notes, décimales proches (12,1 / 12,15), téléphone 390 px, 120 individus refusés puis histogramme.
 
-## PR L3d — boîtes côte à côte sous `.comparer` (2026-12-08)
+## PR L3d — boîtes côte à côte sous `.comparer` (2026-12-08, #3780 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l3d`, branche `feat/lois-post-bac-l3d` (phase 0 du lot 3 § 5).
 
@@ -579,4 +579,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
 - 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).
 - 2026-12-08 : L3c mergée (#3778) (diagramme en points de la carte). **Tranché (David, « je suis tes recos »)** : plafond à 15 actions, refus « valeurs trop proches » gardé.
-- 2026-12-08 : L3d codée (`.comparer` de 2 à 5 listes, boîtes côte à côte).
+- 2026-12-08 : L3d mergée (#3780) (`.comparer` de 2 à 5 listes, boîtes côte à côte).
