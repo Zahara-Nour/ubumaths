@@ -549,7 +549,15 @@ part, inchangé — `getMarkdown()` rendrait `''` et effacerait la séance. Les 
 `JournalContent` → `MarkdownRenderer` (jamais `{@html}`), avec le lecteur des références
 (`internalLinks` : `student` sur la page élève, `public` + jeton sur `/cahier/[token]`). Les
 aperçus (grille, cartes, liste élève) passent par `journalContentPreview` : texte brut, références
-réduites à leur libellé.
+réduites à leur libellé, chevrons de citation retirés et marqueur d'encadré remplacé par son
+étiquette (`> [!cours]` → « Cours : »).
+
+**Encadrés d'activité** (chantier cahier-de-texte, PR 2) : le texte de la séance s'écrit avec des
+encadrés Cours, Exercices, Évaluation, Automatismes, Correction (`> [!cours]`…, voir
+[ubumark § Marques de bloc](ubumark.md) et [éditeur riche § Encadrés](editeur-riche.md)) ;
+l'éditeur de la séance les active (`activityCallouts`), pas ceux des travaux à faire. Ils ne
+portent encore rien d'autre que leur texte : ni point du programme, ni activité en base (les trois
+menus « Activités » restent jusqu'à la fin du chantier).
 
 **Suggestions du sélecteur `[[`** : la page de séance charge `loadJournalResourceSuggestions`
 (`src/lib/server/journal-resource-suggestions.ts`, aux droits du prof) — chapitres de la classe

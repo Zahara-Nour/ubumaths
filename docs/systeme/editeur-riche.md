@@ -51,10 +51,32 @@ et la façon d'**afficher** sans risque un contenu écrit par quelqu'un d'autre.
   extensions TipTap (StarterKit, listes, colonnes, code, liens, couleurs, alignement,
   indices, tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
   tableaux de variations, droites graduées, arbres de probabilité, cercles trigonométriques,
-  `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v30`) : les extensions
+  encadrés `ActivityCallout`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v31`) : les extensions
   qui portent un plugin ProseMirror ne doivent exister qu'une fois, sinon deux éditeurs sur la
   même page lèvent « duplicate keyed plugin ». `getEditorProps({ minHeight })` donne les classes
   `prose` de la zone d'édition. Appelants : `RichTextEditor` (les deux fonctions) et `RichTextDisplay` (`createEditorExtensions`).
+
+### Encadrés (`src/lib/extensions/activity-callout-extension.ts`)
+
+Extension `ActivityCallout`, sans nœud propre : deux attributs (`callout`, `activity`) sur la
+citation de StarterKit et une vue de citation (étiquette non éditable en tête). Dans **tous** les
+éditeurs, un encadré `> [!rappel|méthode|attention]` garde son type et montre son étiquette.
+Dans le texte de la séance du cahier seulement (`activityCallouts` de `RichTextEditor`, écrit
+dans `storage.activityCallout.enabled` : extensions partagées entre les éditeurs de la page) :
+
+- `/` **en début de ligne**, hors d'une citation → menu des 5 types (Cours, Exercices,
+  Évaluation, Automatismes, Correction), filtré à la frappe sans accent (`activityItemsForQuery`) ;
+  Entrée : la ligne devient l'encadré. Au milieu d'une phrase, `/` reste un `/`.
+- bouton « Activité ▾ » de la barre → commande `setActivityCallout` : sélection → ses paragraphes
+  passent dans l'encadré ; ligne vide → elle devient l'encadré ; ligne écrite → encadré vide
+  inséré après ; dans une citation → son type change (pas d'encadré dans un encadré). Le menu
+  rend le focus à l'éditeur en se fermant (sinon la première lettre tapée se perdait).
+- clic sur l'étiquette d'un encadré d'activité → changer de type, ou « Retirer l'encadré » (le
+  contenu reste, en texte normal).
+- **aucun raccourci clavier** (décision de David du 2026-12-08).
+
+Tests : `src/lib/extensions/__tests__/activity-callout-extension.svelte.test.ts` ; à l'écran,
+`e2e/verifs/cahier-encadres.spec.ts`.
 
 ### Coller du markdown (`markdown-paste-extension.ts`, `markdown-detection.ts`)
 
@@ -69,7 +91,9 @@ Extension TipTap `MarkdownPaste`, branchée par `editor-config.ts`. Au collage :
    forme d'un traitement de texte ou d'une page web ; une simple enveloppe (`<pre>`, couleurs et
    police d'un éditeur de code, classes seules) laisse lire le texte comme du markdown ;
 3. `normalizeMarkdownIndentation` retire l'indentation commune ;
-4. `markdownToTipTap` (ubumark) convertit, puis `editor.commands.insertContent`.
+4. `markdownToTipTap` (ubumark) convertit, puis `editor.commands.insertContent` ; les encadrés
+   d'activité (`> [!cours]`…) ne sont lus que si l'éditeur les active
+   (`editor.storage.activityCallout.enabled`, le texte de la séance du cahier).
 
 Si le texte n'est pas jugé markdown, ou si la conversion est vide, le collage natif de TipTap
 s'applique.
