@@ -63,6 +63,13 @@ Les comportements A à F et le découpage en 6 PR, proposés le 2026-12-08, sont
 
 Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manuelles + bilan en lecture seule, cases retirées ; (4) pastilles automatiques ; (5) évaluation (migration, RLS, lien public → `security-auditor`) ; (6) ménage (menus, libellés, doc).
 
+## Décisions du 2026-12-08 (séries citées)
+
+13. **Séries dans la recherche `[[`** : aucun accès nouveau (le prof voit les siennes, l'admin toutes, l'élève celles qu'il lit déjà ; recherche réservée prof/admin). Un contrôle et sa série apparaissent tous deux, chacun étiqueté.
+14. **Lien d'une série citée pour l'élève** : un lien qui la fait retravailler. La référence reste `[[series:<id>|…]]` ; une page `/automaths/serie/<id>` lit la série **en base** au clic (version à jour) et lance l'entraînement en **Saisie**.
+15. **Accès nouveau validé** : l'élève d'une classe, et le visiteur du lien public de son cahier, peuvent lancer une série **citée dans une séance publiée de cette classe**, et seulement celle-là.
+16. Découpage : PR 1 = séries dans la recherche (catalogue) ; **PR 1b** = lien « Lancer » de l'élève (page + règle d'accès, `security-auditor`).
+
 ## Questions ouvertes
 
 - **PR 5** : classe **sans emploi du temps** (pas d'heure de fin connue) : quel repli ? (non tranché ; ne pas choisir seul).
