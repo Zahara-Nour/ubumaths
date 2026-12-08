@@ -308,13 +308,14 @@ _Vérifié le 2026-12-08._
   `grade`, `items`, `created_by`) : une future colonne de contenu ajoutée à `series` restera
   modifiable sur une série verrouillée tant qu'on ne l'y ajoute pas.
   `chapter_series.form` : `flash`, `interactive` ou `typing` (Saisie, même migration).
-  _Vérifié le 2026-12-01._
 - `exercises` (+ `exercise_curriculum_points`, `exercise_classifications`) ; `exercise_assignments`
   (à un élève ou une classe), `exercise_completions`, `student_exercise_mastery` (auto-évaluation
   maîtrisé / à revoir).
   - `exercises.search_indexed` (« Afficher sur Google », depuis `20261016100000`) : case distincte de
-    `is_public`, fausse par défaut ; elle décidera seule si un exercice public entre dans le sitemap
-    et perd sa balise `noindex` (code à venir, après `db:types`). CHECK `exercises_search_indexed_requires_public` (23514) : un exercice privé ne peut
+    `is_public`, fausse par défaut ; elle décide seule si un exercice public entre dans le sitemap
+    (`src/lib/server/sitemap-exercises.ts`) et perd sa balise `noindex`
+    (`src/routes/(public)/exercice/[slug]/+page.server.ts`, qui la garde aussi pour une ouverture
+    par jeton). CHECK `exercises_search_indexed_requires_public` (23514) : un exercice privé ne peut
     pas être affiché sur Google, et dépublier exige de décocher Google dans la même mise à jour. La
     colonne suit les droits de la ligne (aucune policy ni GRANT propre).
   - `exercises.translations` (titre en anglais, depuis `20261125055853`) : `{"en": {"title": …}}`,
@@ -356,15 +357,16 @@ accès (`student_has_exercise_access` : par une ligne de fiche de sa déclinaiso
 par une affectation hors fiche active posée par l'auteur, à lui ou à une classe dont il est membre
 actif ; détail dans [exercices.md](exercices.md#accès-rls-et-gardes)) ou par tous s'il est `is_public`. L'élève lit et écrit **ses**
 complétions et sa maîtrise ; depuis `20261012120000`, le professeur lit la maîtrise des élèves inscrits
-dans une classe (`is_teacher_of_student`). Un exercice privé partagé par lien se lit par la RPC
-`SECURITY DEFINER` `get_exercise_by_share_token` (jeton exact, actif, non expiré), qui incrémente
-aussi `exercise_share_tokens.access_count` depuis `20261016100900` (avant : seul
-`last_accessed_at` bougeait, le compteur restait à 0). Les séries : auteur, admin, et élève à qui elle est
+dans une de ses classes, adhésion archivée comprise (`is_teacher_of_student`). Un exercice privé partagé par lien se lit par la RPC
+`SECURITY DEFINER` `get_exercise_by_share_token` (jeton exact, actif, non expiré), qui met à jour
+`last_accessed_at` et incrémente `exercise_share_tokens.access_count` (depuis `20261016100900`). Les séries : auteur, admin, et élève à qui elle est
 affectée par une évaluation qu'il peut lire ou par un `chapter_series` publié d'un chapitre visible
 de sa classe active (`student_can_read_series`).
 
 Code : `src/lib/questions/`, `src/lib/exercises/`, `src/lib/server/` (`exercises.ts`, `series.ts`,
 `exercise-assignments.ts`), `src/routes/api/questions`, `src/routes/api/exercises`.
+
+_Vérifié le 2026-12-08._
 
 ### Chapitres et cahier de texte
 
@@ -384,7 +386,8 @@ Code : `src/lib/questions/`, `src/lib/exercises/`, `src/lib/server/` (`exercises
   (`modele_lien_remplir`, `modele_recopier`), ne se retouche pas (`modele_lien_garde`) ; publication,
   section, ordre et `hidden` restent au chapitre. Ajouter au modèle crée les liens
   (`modele_ajout_diffuse`), `retired_at` retire sans ôter ce qui est publié (`modele_retrait`),
-  `source_id` en `RESTRICT` interdit de supprimer un élément ou un modèle encore relié. Lier :
+  `source_id` en `RESTRICT` sur les cinq tables de contenu interdit de supprimer un élément ou un
+  modèle encore relié (sur `chapter_sections`, `SET NULL` : la section de chapitre se détache). Lier :
   `link_chapter_to_template` (SECURITY INVOKER). Fichiers : `chapter-documents/templates/<id>/…`,
   règles de stockage professeur seulement.
   Une section de chapitre se masque (`chapter_sections.hidden`, chapitre seulement) :
@@ -454,7 +457,8 @@ sans année scolaire connue), les évaluations restent sur 5 semaines. Migration
 `parent_notifications` de plus d'un an (Q42).
 
 `reconcileAutoCoverage()` (`src/lib/server/curriculum-coverage.ts`) recalcule les lignes `auto` de
-`journal_entry_points` depuis les activités, sans toucher aux lignes `manual` : la couverture
+`journal_entry_points` depuis les activités et les références `[[…]]` citées dans le texte de la
+séance et ses travaux à faire, sans toucher aux lignes `manual` : la couverture
 s'allume quand le contenu est tagué après coup. Une évaluation se résout en points par les
 modèles de sa série, en TypeScript.
 
@@ -464,6 +468,8 @@ navigateur au storage, le serveur choisit le chemin. Test : `tests/integration/c
 
 Code : `src/lib/server/` (`chapters.ts`, `chapters-publication.ts`, `chapter-templates.ts`, `journal.ts`,
 `journal-activities.ts`), `src/routes/api/teacher`. Tests : `chapter-publication-rls`, `chapter-worksheet-publish-distributes`.
+
+_Vérifié le 2026-12-08._
 
 ### Fiches
 

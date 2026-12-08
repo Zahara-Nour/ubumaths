@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V255 · L162 · M66 · C47 · D47 · T40 · E101
+Derniers numéros : V255 · L163 · M67 · C47 · D47 · T40 · E101
 
 ## Écarts
 
@@ -525,3 +525,5 @@ Derniers numéros : V255 · L162 · M66 · C47 · D47 · T40 · E101
 - L161 · bug latent · cours · Refus RLS invisibles (règle RLS n° 1) : src/lib/server/curriculum-coverage.ts, étapes 4 (.delete des lignes auto périmées) et 5 (.upsert) sans .select() ; src/lib/server/journal-share-tokens.ts, revokeShareToken : .update() sans .select(), la rotation continue vers un insert (revokeCourseShareToken, lui, vérifie). Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M66 · code mort · cours · src/lib/server/journal-homework.ts (isContentEmpty, TEXTLESS_CONTENT) détecte le texte vide en HTML (<p></p>, <img, data-math-*) alors que le cahier est en ubumark ; et le commentaire « TRANSITOIRE : contenu encore en HTML » de dashboard/teacher/cahier-texte/[classId]/[date]/+page.svelte (~l. 70) décrit une branche retirée. Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L162 · bug latent · cours · dashboard/teacher/cahier-texte/[classId]/[date]/+page.server.ts (~l. 205) : menu des séries limité à 500 (.limit(500)) sans signalement ; au-delà, une série n'est plus proposée. Relevé par le lot L33 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M67 · code mort · cours · src/lib/server/journal-activities.ts (l. 22, 79) : le schéma Zod accepte et écrit encore kind: 'question', que la page du cahier ne propose plus (exercise, series, assessment seulement). Relevé par le lot L39 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L163 · bug latent · exercices · student_has_exercise_access(uuid, uuid) (dernière définition : 20261003230000_rpc_lot5_gardes_restantes.sql:355), garde d'insert/update de exercise_completions, compte encore les assignations public et n'exige pas qu'elles soient posées par l'auteur de l'exercice, contrairement à la version à un argument ; sans effet tant qu'il n'y a aucune assignation (commentaire de 20261126091954). Relevé par le lot L39 de page-documentation, 2026-12-08 · preuve : à la main · à faire
