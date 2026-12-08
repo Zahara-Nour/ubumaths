@@ -98,7 +98,12 @@ function clean(value: number): number {
 }
 
 /** Graduations de `from` à `to` au pas `step`, multiples du pas */
-function ticksBetween(from: number, to: number, step: number, locale: ContentLocale): SceneTick[] {
+export function ticksBetween(
+	from: number,
+	to: number,
+	step: number,
+	locale: ContentLocale
+): SceneTick[] {
 	const ticks: SceneTick[] = [];
 	for (let k = Math.ceil(from / step - 1e-9); k * step <= to + 1e-9; k++) {
 		const value = clean(k * step);

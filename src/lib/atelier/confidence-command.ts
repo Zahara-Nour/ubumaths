@@ -20,7 +20,18 @@
  *
  * Le calcul vient de `statistics/confidence.ts` (L2a) ; la lecture des données
  * est celle de `.test` (`test-command.ts`). Du texte seul, le même dans
- * l'Atelier et dans `pnpm math` ; les cent intervalles dessinés viennent en L2h.
+ * l'Atelier et dans `pnpm math`.
+ *
+ * Cent intervalles (L2h, phase 0 § 6) : la VRAIE valeur écrite à la place des
+ * données tire `count` échantillons et dessine leurs intervalles (seulement
+ * dans l'Atelier ; `pnpm math` en a le texte) :
+ *
+ * - `.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois` : échantillons de Bernoulli ;
+ * - `.confiance X ; n 50 ; 100 fois` : échantillons de la loi retenue de X,
+ *   intervalles de Student (`law-draw.ts`).
+ *
+ * 100 intervalles sans `… fois` ; de 10 à 1 000. Tirage à graine, écrite dans
+ * la réponse, comme `.échantillons`.
  *
  * @module atelier/confidence-command
  */
@@ -51,12 +62,33 @@ import {
 	type ConfidenceInterval
 } from '#lib/statistics/confidence.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
+import {
+	DRAWN_INTERVALS_LIMITS,
+	drawMeanIntervals,
+	drawProportionIntervals,
+	type DrawnIntervals
+} from '#lib/statistics/confidence-simulation.ts';
+import { MIN_EXPECTED_COUNT, MIN_TRIALS } from '#lib/statistics/hypothesis-tests.ts';
+import { formatStatNumber } from '#lib/statistics/format.ts';
+import { createRandomSource } from '#lib/utils/random.ts';
+import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
+import { buildConfidenceIntervalsScene } from '#lib/ubumark/utils/confidence-intervals-scene.ts';
+import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { lawDrawOf } from './law-draw';
 
 // =============================================================================
 // Types
 // =============================================================================
 
-export type ConfidenceCommandResult = { readonly ok: true; readonly text: string } | Refusal;
+export type ConfidenceCommandResult =
+	{ readonly ok: true; readonly text: string; readonly chart?: StatChartScene } | Refusal;
+
+/** Ce que les cent intervalles lisent après la vraie valeur */
+interface DrawSettings {
+	readonly level: number;
+	readonly size: number;
+	readonly count: number;
+}
 
 // =============================================================================
 // Constantes
@@ -79,6 +111,30 @@ const DEVIATION_MISSING =
 const LEVEL_RANGE = 'Le niveau est strictement entre 0 % et 100 %, par exemple 95 %.';
 
 const ONE_LEVEL = 'Écris un seul niveau, par exemple 95 %.';
+
+const DRAW_USAGE =
+	'Écris la commande ainsi : .confiance p = 0,3 ; n 50 ; 100 fois (la vraie valeur, la taille des échantillons, le nombre d’intervalles), ou .confiance X ; n 50 ; 100 fois pour une moyenne (X une loi définie).';
+
+const SIZE_MISSING =
+	'Il manque la taille des échantillons : écris-la avec n, par exemple .confiance p = 0,3 ; n 50 ; 100 fois.';
+
+const MEAN_TRUTH =
+	'Pour tirer des intervalles d’une moyenne, écris la loi des tirages : .confiance X ; n 50 ; 100 fois, X une loi définie (par exemple .binomiale X 20 0,3).';
+
+/** Le nombre d'intervalles sans `… fois` (phase 0 § 6) */
+const DEFAULT_COUNT = 100;
+
+/** `p = 0,3`, `p=30 %` : la vraie valeur, pour les cent intervalles */
+const TRUE_PROPORTION = /^p\s*=\s*(.+?)\s*(%?)$/i;
+
+/** `X` : une variable aléatoire (une majuscule, autre que P, qui est le paramètre) */
+const LAW_VARIABLE = /^[A-OQ-Z]$/;
+
+/** `n 50`, `n = 50`, `n=1 000` */
+const SIZE = /^n\s*=?\s*(\d[\d\s]*)$/i;
+
+/** `100 fois` */
+const TIMES = /^(\d[\d\s]*)\s*fois$/i;
 
 const MEAN_WORDING: MeanWording = {
 	usage: MEAN_USAGE,
@@ -299,16 +355,240 @@ function meanStudent(read: MeanData, level: number, conditions: string): string 
 	].join('\n');
 }
 
+// =============================================================================
+// Fonctions — cent intervalles (L2h)
+// =============================================================================
+
+function grouped(value: number): string {
+	return groupNumberText(String(value), ' ');
+}
+
+/** Un entier écrit `1 000` ou `1000` ; null sinon */
+function wholeNumber(text: string): number | null {
+	const value = Number(text.replace(/\s+/g, ''));
+	return Number.isSafeInteger(value) ? value : null;
+}
+
+/** La taille, le nombre d'intervalles et le niveau, lus après la vraie valeur */
+function readDrawSettings(data: readonly string[]): DrawSettings | Refusal {
+	const level = readLevel(data);
+	if ('ok' in level) return level;
+	let size: number | null = null;
+	let count: number | null = null;
+	for (const part of level.rest) {
+		const sizeMatch = SIZE.exec(part);
+		const timesMatch = TIMES.exec(part);
+		if (sizeMatch !== null && size === null) size = wholeNumber(sizeMatch[1]);
+		else if (timesMatch !== null && count === null) count = wholeNumber(timesMatch[1]);
+		else return { ok: false, message: DRAW_USAGE };
+		if ((sizeMatch !== null && size === null) || (timesMatch !== null && count === null)) {
+			return { ok: false, message: DRAW_USAGE };
+		}
+	}
+	if (size === null) return { ok: false, message: SIZE_MISSING };
+	const { minCount, maxCount, maxSize } = DRAWN_INTERVALS_LIMITS;
+	count ??= DEFAULT_COUNT;
+	if (count < minCount || count > maxCount) {
+		return {
+			ok: false,
+			message: `On tire de ${minCount} à ${grouped(maxCount)} intervalles : ${grouped(count)}, c’est ${count < minCount ? 'trop peu pour voir la proportion' : 'trop pour les dessiner'}.`
+		};
+	}
+	if (size > maxSize) {
+		return {
+			ok: false,
+			message: `Des échantillons de taille ${grouped(maxSize)} au plus : n = ${grouped(size)}, c’est trop pour un tirage instantané.`
+		};
+	}
+	return { level: level.level, size, count };
+}
+
+/** La graine des tirages, et l'en-tête qui les dit */
+function drawTitle(parameter: 'p' | 'μ', settings: DrawSettings, seed: number, law = ''): string {
+	return `${grouped(settings.count)} intervalles de confiance de ${parameter} au niveau ${percentText(settings.level)}, chacun d’un échantillon de taille ${grouped(settings.size)}${law} (graine ${seed})`;
+}
+
+/** La réponse des cent intervalles : le texte, et le dessin */
+function drawnAnswer(
+	parameter: 'p' | 'μ',
+	lines: readonly string[],
+	drawn: DrawnIntervals,
+	truth: { readonly value: number; readonly label: string },
+	settings: DrawSettings,
+	redrawLine: string
+): { readonly ok: true; readonly text: string; readonly chart: StatChartScene } {
+	const chart = buildConfidenceIntervalsScene({
+		intervals: drawn.intervals,
+		hits: drawn.hits,
+		truth,
+		parameter,
+		levelText: percentText(settings.level),
+		unit: parameter === 'p',
+		redrawLine
+	});
+	return { ok: true, text: [...lines, chart.reading].join('\n'), chart };
+}
+
+/** `.confiance p = 0,3 ; n 50 ; 100 fois` */
+function drawnProportions(
+	truthText: string,
+	percent: boolean,
+	data: readonly string[],
+	seed: number,
+	redrawLine: string
+): ConfidenceCommandResult {
+	const read = readNumber(truthText);
+	const p = read === null ? null : percent ? read.value / 100 : read.value;
+	if (read === null || p === null || !(p >= 0 && p <= 1)) {
+		return {
+			ok: false,
+			message: `p = ${truthText}${percent ? ' %' : ''} : la vraie valeur de p est une probabilité, entre 0 et 1 (0,3 ou 30 %).`
+		};
+	}
+	const settings = readDrawSettings(data);
+	if ('ok' in settings) return settings;
+	const n = settings.size;
+	const conditions = [
+		{ label: 'n', value: n, minimum: MIN_TRIALS, met: n >= MIN_TRIALS },
+		{ label: 'n × p', value: n * p, minimum: MIN_EXPECTED_COUNT, met: n * p >= MIN_EXPECTED_COUNT },
+		{
+			label: 'n × (1 − p)',
+			value: n * (1 - p),
+			minimum: MIN_EXPECTED_COUNT,
+			met: n * (1 - p) >= MIN_EXPECTED_COUNT
+		}
+	];
+	if (conditions.some((condition) => !condition.met)) {
+		return {
+			ok: false,
+			message: `Échantillons trop petits pour la formule f ± z √(f(1 − f)/n) : ${conditions.map(conditionText).join(' ; ')}. Prends un n plus grand.`
+		};
+	}
+	const label = `p = ${percent ? written(p) : read.written}`;
+	const drawn = drawProportionIntervals(
+		p,
+		n,
+		settings.count,
+		settings.level,
+		createRandomSource(seed)
+	);
+	return drawnAnswer(
+		'p',
+		[
+			drawTitle('p', settings, seed),
+			`Chaque intervalle : f ± ${critical(drawn.critical)} × √(f(1 − f)/n), f la fréquence de son échantillon.`
+		],
+		drawn,
+		{ value: p, label },
+		settings,
+		redrawLine
+	);
+}
+
+/** μ écrit pour la phrase : `μ = 6`, `μ ≈ 2,333` */
+function meanLabel(mu: number): string {
+	const shown = roundNumber(mu, 3);
+	const exact = Math.abs(shown - mu) <= 1e-9 * Math.max(1, Math.abs(mu));
+	return `μ ${exact ? '=' : '≈'} ${formatStatNumber(shown, 'fr')}`;
+}
+
+/** `.confiance X ; n 50 ; 100 fois` */
+function drawnMeans(
+	atelier: CalcHolder,
+	variable: string,
+	data: readonly string[],
+	seed: number,
+	redrawLine: string
+): ConfidenceCommandResult {
+	const head = atelier.lawOf(variable);
+	if (head === undefined) {
+		return {
+			ok: false,
+			message: `${variable} n’a pas de loi : écris d’abord sa loi (par exemple .binomiale ${variable} 20 0,3), puis .confiance ${variable} ; n 50 ; 100 fois.`
+		};
+	}
+	const law = lawDrawOf(variable, head);
+	if (typeof law === 'string') return { ok: false, message: law };
+	if (!Number.isFinite(law.mean) || Math.abs(law.mean) > 1e12) {
+		return { ok: false, message: TOO_LARGE };
+	}
+	const settings = readDrawSettings(data);
+	if ('ok' in settings) return settings;
+	const n = settings.size;
+	if (n < 2) {
+		return {
+			ok: false,
+			message: 'Il faut des échantillons d’au moins deux valeurs (n ⩾ 2) pour l’écart type s.'
+		};
+	}
+	// Student demande une population normale, ou un échantillon assez grand (§ 2)
+	if (!law.normal && n < MIN_TRIALS) {
+		return {
+			ok: false,
+			message: `n = ${n} < ${MIN_TRIALS} : ${variable} ne suit pas une loi normale, l’intervalle x̄ ± t × s/√n demande alors un échantillon assez grand (n ⩾ ${MIN_TRIALS}).`
+		};
+	}
+	const label = meanLabel(law.mean);
+	const drawn = drawMeanIntervals(
+		law.draw,
+		law.mean,
+		n,
+		settings.count,
+		settings.level,
+		createRandomSource(seed)
+	);
+	return drawnAnswer(
+		'μ',
+		[
+			drawTitle('μ', settings, seed, ` de ${variable}`),
+			`${label.replace('μ', `μ = E(${variable})`)}`,
+			`Chaque intervalle : x̄ ± t × s/√n, t ≈ ${critical(drawn.critical)}, quantile de T(${grouped(drawn.df ?? n - 1)}).`
+		],
+		drawn,
+		{ value: law.mean, label },
+		settings,
+		redrawLine
+	);
+}
+
 /** `.confiance …` */
-export function confidenceCommand(atelier: CalcHolder, argument: string): ConfidenceCommandResult {
+export function confidenceCommand(
+	atelier: CalcHolder,
+	argument: string,
+	seed = 1
+): ConfidenceCommandResult {
 	const parts = argument
 		.split(';')
 		.map((part) => part.trim())
 		.filter((part) => part !== '');
 	if (parts.length === 0) return { ok: false, message: PARAMETER_USAGE };
+
+	// Cent intervalles (L2h) : la vraie valeur, ou la loi des tirages, à la place du paramètre
+	const redrawLine = `.confiance ${parts.join(' ; ')}`;
+	try {
+		const proportionTruth = TRUE_PROPORTION.exec(parts[0]);
+		if (proportionTruth !== null) {
+			return drawnProportions(
+				proportionTruth[1],
+				proportionTruth[2] === '%',
+				parts.slice(1),
+				seed,
+				redrawLine
+			);
+		}
+		if (LAW_VARIABLE.test(parts[0])) {
+			return drawnMeans(atelier, parts[0], parts.slice(1), seed, redrawLine);
+		}
+	} catch (thrown) {
+		if (thrown instanceof RangeError) return { ok: false, message: TOO_LARGE };
+		throw thrown;
+	}
+
 	const key = plainLower(parts[0]).replace(/\s+/g, '');
 	const parameter = PARAMETERS[key];
 	if (parameter === undefined) {
+		// `.confiance μ = 3 ; …` : la vraie valeur d'une moyenne ne suffit pas à tirer
+		if (/^(μ|mu)\s*=/i.test(parts[0])) return { ok: false, message: MEAN_TRUTH };
 		// `.confiance p > 0,5 ; …` : un test écrit au mauvais endroit
 		if (/[<>≠=]/.test(parts[0])) {
 			return {
@@ -317,6 +597,18 @@ export function confidenceCommand(atelier: CalcHolder, argument: string): Confid
 			};
 		}
 		return { ok: false, message: PARAMETER_USAGE };
+	}
+	// `.confiance p ; n 50 ; 100 fois` : des intervalles à tirer, sans la vraie valeur ; `n 30`
+	// est aussi une partie du résumé d'une moyenne, seul `… fois` le dit alors
+	const toDraw = (part: string) => TIMES.test(part) || (parameter === 'p' && SIZE.test(part));
+	if (parts.slice(1).some(toDraw)) {
+		return {
+			ok: false,
+			message:
+				parameter === 'p'
+					? `Pour tirer des intervalles, écris la vraie valeur de p : .confiance p = 0,3 ; n 50 ; 100 fois.`
+					: MEAN_TRUTH
+		};
 	}
 	const level = readLevel(parts.slice(1));
 	if ('ok' in level) return level;

@@ -698,7 +698,7 @@ test('la mosaïque : le bouton sous .croiser, d’office sous l’indépendance'
 });
 
 /**
- * `.confiance` (PR L2g, phase 0 du lot 2 § 2) : l'intervalle en texte seul, sans
+ * `.confiance` (PR L2g, phase 0 du lot 2 § 2) : l’intervalle en texte seul, sans
  * dessin (les cent intervalles viennent en L2h) ; la borne ramenée dans [0 ; 1]
  * et l'avertissement en tête se lisent sur téléphone.
  */
@@ -726,4 +726,54 @@ test('.confiance : l’intervalle d’une proportion et d’une moyenne, en text
 	await page.setViewportSize({ width: 390, height: 1600 });
 	await clamped.line.scrollIntoViewIfNeeded();
 	await clamped.line.screenshot({ path: info.outputPath('confiance-telephone.png') });
+});
+
+/**
+ * Cent intervalles (PR L2h, phase 0 du lot 2 § 6) : sous `.confiance p = 0,3 ;
+ * n 50 ; 100 fois`, les intervalles l'un sous l'autre, la vraie valeur en trait
+ * vertical, ceux qui la manquent en rouge ; « Retirer » écrit la même ligne,
+ * tirée avec une autre graine. Une moyenne tire dans la loi de X.
+ */
+test('cent intervalles de confiance : ceux qui ratent en rouge, « Retirer »', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const first = await calc(page, '.confiance p = 0,3 ; n 50 ; 95 % ; 100 fois');
+	expect(first.refused).toBe(false);
+	const figure = first.line.locator('figure.intervalles');
+	await expect(figure.locator('.traits line')).toHaveCount(100);
+	const red = await figure.locator('.traits line.rate').count();
+	await expect(figure.locator('figcaption')).toHaveText(
+		`${100 - red} intervalles sur 100 contiennent p = 0,3 (on en attend 95 % en moyenne).`
+	);
+	await expect(figure.locator('.etiquette')).toHaveText('p = 0,3');
+	await figure.scrollIntoViewIfNeeded();
+	await first.line.screenshot({ path: info.outputPath('cent-intervalles.png') });
+
+	// « Retirer » : une nouvelle ligne, une autre graine
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await first.line.getByRole('button', { name: 'Retirer' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	const again = lines.last();
+	await expect(again.locator('figure.intervalles .traits line')).toHaveCount(100);
+	const seedOf = (text: string) => /graine (\d+)/.exec(text)?.[1];
+	expect(seedOf(await again.innerText())).not.toBe(seedOf(await first.line.innerText()));
+
+	const dense = await calc(page, '.confiance p = 0,3 ; n 50 ; 1000 fois');
+	await expect(dense.line.locator('figure.intervalles .traits line')).toHaveCount(1000);
+	await dense.line.scrollIntoViewIfNeeded();
+	await dense.line.screenshot({ path: info.outputPath('mille-intervalles.png') });
+
+	await calc(page, '.binomiale X 20 0,3');
+	const mean = await calc(page, '.confiance X ; n 50 ; 100 fois');
+	expect(mean.text).toContain('μ = E(X) = 6');
+	await expect(mean.line.locator('figure.intervalles .etiquette')).toHaveText('μ = 6');
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await first.line.scrollIntoViewIfNeeded();
+	await first.line.screenshot({ path: info.outputPath('cent-intervalles-telephone.png') });
 });

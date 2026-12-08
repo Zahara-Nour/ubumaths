@@ -63,7 +63,7 @@ function checkSample(sample: Pick<SampleSummary, 'count' | 'mean'>): void {
 }
 
 /** Φ⁻¹(1 − α/2), par la queue basse (précise) : −Φ⁻¹(α/2) */
-function twoSidedNormal(level: number): number {
+export function twoSidedNormal(level: number): number {
 	return -normalQuantile((1 - level) / 2);
 }
 

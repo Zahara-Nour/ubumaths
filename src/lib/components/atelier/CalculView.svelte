@@ -40,6 +40,7 @@
 	import StepsOnDemand from './StepsOnDemand.svelte';
 	import ChiSquaredTable from './ChiSquaredTable.svelte';
 	import MosaicChart from './MosaicChart.svelte';
+	import ConfidenceIntervalsChart from './ConfidenceIntervalsChart.svelte';
 	import { definedName } from '#lib/atelier/desk.svelte.ts';
 	import {
 		readStepsVerbosity,
@@ -1012,7 +1013,22 @@
 									>
 								</div>
 							{/if}
-							<StatChart scene={shownChart(chart, entry)} />
+							{#if chart.kind === 'intervalles'}
+								<!-- Cent intervalles (L2h, phase 0 § 6) : « Retirer » écrit la même ligne,
+								     rejouée avec une autre graine ; l'historique garde le tirage d'avant -->
+								{@const line = chart.redrawLine}
+								<div class="redaction">
+									<button
+										type="button"
+										class="choix"
+										title="Nouveau tirage : {line}"
+										onclick={() => desk.write(line)}>Retirer</button
+									>
+								</div>
+								<ConfidenceIntervalsChart scene={chart} />
+							{:else}
+								<StatChart scene={shownChart(chart, entry)} />
+							{/if}
 							{#if chart.kind === 'tableau-croise' && chart.mosaic && mosaicShownOf(entry)}
 								<MosaicChart mosaic={chart.mosaic} />
 							{/if}
