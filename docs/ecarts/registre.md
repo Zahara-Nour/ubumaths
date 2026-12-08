@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V261 · L168 · M70 · C56 · D47 · T40 · E101
+Derniers numéros : V261 · L168 · M71 · C57 · D47 · T40 · E101
 
 ## Écarts
 
@@ -550,3 +550,5 @@ Derniers numéros : V261 · L168 · M70 · C56 · D47 · T40 · E101
 - L168 · bug latent · mathAST · areEquivalent('2^{3!}', '64') (et ≡ 2^6) répond faux : la factorielle en exposant n'est pas calculée (normalize.ts ~l. 1985, MAX_COMBINATORIAL_ARGUMENT), alors que \frac{30!}{3!27!} ≡ 4060 passe. Faux négatif sans cas réel connu. Relevé par le lot L70 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C55 · commentaire périmé · mathAST · Commentaires périmés : tan dit « ne s'écrit pas » / « pas simplifié » dans src/lib/mathAST/tidy/index.ts:79 et tidy/conditions.ts (l. 179, 217, 413), alors que tan(x) − tan(x) → 0 pour cos(x) ≠ 0. Relevé par le lot L69 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C56 · commentaire périmé · atelier · src/lib/atelier/commands.ts : le commentaire de TRANSLATIONS pour expand dit que le registre n'a pas d'expand (faux depuis le 2026-11-29) ; 'vars' et 'fns' restent dans TRANSLATIONS (l. 482, 492), ATELIER_ONLY_COMMANDS (l. 579-580) et les alias (l. 718-719) alors que engine.getCommands() ne les connaît plus (peut-être utiles à .valeurs / .fonctions, line.ts:1734, à trancher). Relevé par le lot L50 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C57 · commentaire périmé · python · Commentaires périmés : playground-executor.svelte.ts dit « state reset between runs » alors que le playground tourne dans l'espace global de Pyodide (worker.md) ; TemplateGallery.svelte:7 annonce une section « Templates Chiphre » jamais rendue ; DebugToolbar.svelte (l. 3-12) décrit un bouton stop absent. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M71 · code mort · python · isPersistentContext(), abstrait dans src/lib/shared/python/execution/base-executor.svelte.ts, n'a aucun appelant hors des classes de test. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
