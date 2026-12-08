@@ -56,8 +56,7 @@ import { roundNumber } from '#lib/statistics/rounding.ts';
 // Types
 // =============================================================================
 
-export type ConfidenceCommandResult =
-	{ readonly ok: true; readonly text: string } | { readonly ok: false; readonly message: string };
+export type ConfidenceCommandResult = { readonly ok: true; readonly text: string } | Refusal;
 
 // =============================================================================
 // Constantes
@@ -72,7 +71,7 @@ const PROPORTION_USAGE =
 	'Écris les données ainsi : .confiance p ; 58 sur 100 (58 réussites sur 100 tirages), le niveau ensuite si besoin (; 99 %).';
 
 const MEAN_USAGE =
-	'Écris les données ainsi : une liste (.confiance μ ; L, ou .confiance μ ; L ; σ = 1,2 si σ est connu) ou un résumé (.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30).';
+	'Écris les données ainsi : une liste (.confiance μ ; L, ou .confiance μ ; L ; σ = 1,2 si σ est connu) ou un résumé (.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30) ; le niveau s’écrit 95 % ou 0,95.';
 
 const DEVIATION_MISSING =
 	'Il manque l’écart type : s, celui de l’échantillon (.confiance μ ; moyenne 11,6 ; s 1,1 ; n 30), ou σ, celui de la population s’il est connu (… ; σ = 1,2).';
@@ -119,7 +118,10 @@ function readLevel(
 		if (level !== null) return { ok: false, message: ONE_LEVEL };
 		if (number === null) return { ok: false, message: LEVEL_RANGE };
 		const value = match[3] === '%' || number.value >= 1 ? number.value / 100 : number.value;
-		if (!(value > 0 && value < 1)) return { ok: false, message: LEVEL_RANGE };
+		// Un niveau qui s'écrirait « 0 % » ou « 100 % » (0,000000001, 99,9999999999 %) : refusé
+		// (revue : « 100 % des intervalles contiennent p » serait faux)
+		const shown = roundNumber(value * 100, 6);
+		if (!(shown > 0 && shown < 100)) return { ok: false, message: LEVEL_RANGE };
 		level = value;
 	}
 	return { level: level ?? DEFAULT_LEVEL, rest };
@@ -130,12 +132,25 @@ function readLevel(
 // =============================================================================
 
 /**
- * Les bornes arrondies vers l'extérieur, à deux chiffres significatifs de la
- * marge (au moins l'unité) : [0,4833 ; 0,6767] → [0,483 ; 0,677]
+ * Au-delà de 10⁹ unités du dernier chiffre écrit, l'arrondi ne tient plus :
+ * `roundNumber` garde 12 chiffres significatifs, il en faut 3 après la virgule
  */
-function boundsText(low: number, high: number, margin: number, unitEnds = false): string {
-	const places = margin > 0 ? Math.max(0, 1 - Math.floor(Math.log10(margin))) : 0;
+const MAX_SCALED_BOUND = 1e9;
+
+/** Au plus 20 décimales écrites (`toFixed` en accepte 100) */
+const MAX_PLACES = 20;
+
+/**
+ * Les bornes arrondies vers l'extérieur, à deux chiffres significatifs de la
+ * marge (au moins l'unité) : [0,4833 ; 0,6767] → [0,483 ; 0,677]. null quand
+ * la moyenne est trop grande devant la marge (10¹² ± 0,4, revue) : l'arrondi
+ * ne contiendrait plus l'intervalle calculé.
+ */
+function boundsText(low: number, high: number, margin: number, unitEnds = false): string | null {
+	const places =
+		margin > 0 ? Math.min(MAX_PLACES, Math.max(0, 1 - Math.floor(Math.log10(margin)))) : 0;
 	const factor = 10 ** places;
+	if (Math.max(Math.abs(low), Math.abs(high)) * factor > MAX_SCALED_BOUND) return null;
 	// Le flottant de la borne (0,483 × 1000 = 482,99999…) ne doit pas reculer d'un cran
 	const down = Math.floor(roundNumber(low * factor, 9)) / factor;
 	const up = Math.ceil(roundNumber(high * factor, 9)) / factor;
@@ -190,6 +205,7 @@ function proportion(data: readonly string[], level: number): string | Refusal {
 	const interval = proportionInterval(count.successes, count.trials, level);
 	const unmet = interval.conditions.filter((c) => !c.met);
 	const bounds = boundsText(interval.low, interval.high, interval.margin, interval.clamped);
+	if (bounds === null) return { ok: false, message: TOO_LARGE };
 	return [
 		...(unmet.length === 0
 			? []
@@ -229,11 +245,13 @@ function meanKnownSigma(read: MeanData, level: number, conditions: string): stri
 	}
 	const { count, mean } = read.summary;
 	const interval = meanIntervalKnownSigma({ count, mean }, sigma.value, level);
+	const bounds = boundsText(interval.low, interval.high, interval.margin);
+	if (bounds === null) return { ok: false, message: TOO_LARGE };
 	return [
 		titleText('μ', level, 'σ connu'),
 		`x̄ ${quantity(mean)}   σ ${quantity(sigma.value)}   erreur-type σ/√n ${quantity(interval.standardError)}`,
 		`z ≈ ${critical(interval.critical)}, quantile de N(0 ; 1)   ${marginText(interval)}`,
-		boundsText(interval.low, interval.high, interval.margin),
+		bounds,
 		conditions,
 		readingText('μ', level)
 	].join('\n');
@@ -269,11 +287,13 @@ function meanStudent(read: MeanData, level: number, conditions: string): string 
 	const outcome = meanInterval(summary, level);
 	if (!outcome.ok) return outcome;
 	const interval = outcome.value;
+	const bounds = boundsText(interval.low, interval.high, interval.margin);
+	if (bounds === null) return { ok: false, message: TOO_LARGE };
 	return [
 		titleText('μ', level, 'Student, σ inconnu'),
 		`x̄ ${quantity(summary.mean)}   s ${quantity(summary.deviation)}   erreur-type s/√n ${quantity(interval.standardError)}`,
 		`t ≈ ${critical(interval.critical)}, quantile de T(${written(interval.df ?? NaN)})   ${marginText(interval)}`,
-		boundsText(interval.low, interval.high, interval.margin),
+		bounds,
 		conditions,
 		readingText('μ', level)
 	].join('\n');

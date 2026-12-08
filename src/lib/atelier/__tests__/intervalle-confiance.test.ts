@@ -195,8 +195,23 @@ describe('refus', () => {
 		);
 	});
 
+	it('un niveau qui s’écrirait 0 % ou 100 % est refusé (revue)', () => {
+		for (const level of ['0,000000001', '99,9999999999 %', '0,999999999']) {
+			expect(refusal(`.confiance p ; 58 sur 100 ; ${level}`), level).toBe(
+				'Le niveau est strictement entre 0 % et 100 %, par exemple 95 %.'
+			);
+		}
+	});
+
+	it('moyenne trop grande devant la marge : refus, jamais un intervalle réduit à un point (revue)', () => {
+		expect(refusal('.confiance μ ; moyenne 1000000000000 ; s 1,1 ; n 30')).toContain(
+			'hors de portée du calcul'
+		);
+	});
+
 	it('un nombre seul n’est pas un niveau : « 12 » reste une donnée, refusée', () => {
 		expect(refusal('.confiance μ ; L ; 12')).toContain('Écris les données ainsi');
+		expect(refusal('.confiance μ ; L ; 95')).toContain('le niveau s’écrit 95 % ou 0,95');
 	});
 
 	it('mêmes refus que les tests pour les données d’une proportion', () => {
