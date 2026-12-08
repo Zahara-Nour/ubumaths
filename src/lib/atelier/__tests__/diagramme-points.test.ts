@@ -117,6 +117,20 @@ describe('les limites (Q-L3-4 (a))', () => {
 		});
 	});
 
+	it('des colonnes qui se recouvriraient : refus, l’histogramme proposé (revue)', () => {
+		expect(dotPlotOf('L', [1, 1.001, 100])).toEqual({
+			ok: false,
+			message:
+				'Des valeurs trop proches pour un diagramme en points : 1 et 1,001. Prends l’histogramme.',
+			histogram: true
+		});
+	});
+
+	it('des valeurs à plus de 12 chiffres : refus, sans axe illisible (revue)', () => {
+		const plot = dotPlotOf('L', [123456789012345, 123456789012346]);
+		expect(plot.ok).toBe(false);
+	});
+
 	it('une liste vide', () => {
 		expect(dotPlotOf('L', [])).toEqual({
 			ok: false,

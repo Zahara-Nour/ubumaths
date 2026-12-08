@@ -60,6 +60,16 @@ export const DOT_PLOT_LIMITS = { individuals: 100, distinctValues: 40 } as const
 /** Nombre d'intervalles visé entre deux graduations extrêmes */
 const TARGET_INTERVALS = 8;
 
+/**
+ * Le dessin le plus étroit (300 px, moins les marges) et le plus petit point :
+ * deux colonnes plus proches se recouvriraient, des points disparaîtraient (revue)
+ */
+const NARROWEST_AXIS_PX = 244;
+const SMALLEST_DOT_PX = 3;
+
+/** Au-delà, l'axe n'est plus lisible ; à plus de 12 chiffres significatifs, il peut aussi se réduire à un point (revue) */
+const MAX_TICKS = 50;
+
 // =============================================================================
 // Fonctions
 // =============================================================================
@@ -127,8 +137,32 @@ export function dotPlotOf(name: string, values: readonly number[]): DotPlot {
 		};
 	}
 
-	const ticks: { value: number; label: string }[] = [];
 	const intervals = Math.round((axis.max - axis.min) / axis.step);
+	if (!(intervals >= 1 && intervals <= MAX_TICKS)) {
+		return {
+			ok: false,
+			message: `Les valeurs de ${name} sont trop écartées pour un diagramme en points.`,
+			histogram: false
+		};
+	}
+
+	const columns = [...counts]
+		.map(([value, count]) => ({ value, count }))
+		.sort((a, b) => a.value - b.value);
+	// Deux colonnes qui se recouvriraient même au plus petit point : on le dit
+	for (let i = 1; i < columns.length; i++) {
+		const gap =
+			((columns[i].value - columns[i - 1].value) / (axis.max - axis.min)) * NARROWEST_AXIS_PX;
+		if (gap < SMALLEST_DOT_PX) {
+			return {
+				ok: false,
+				message: `Des valeurs trop proches pour un diagramme en points : ${formatTick(columns[i - 1].value)} et ${formatTick(columns[i].value)}. Prends l’histogramme.`,
+				histogram: true
+			};
+		}
+	}
+
+	const ticks: { value: number; label: string }[] = [];
 	for (let k = 0; k <= intervals; k++) {
 		const value = clean(axis.min + k * axis.step);
 		ticks.push({ value, label: formatTick(value) });
@@ -137,9 +171,7 @@ export function dotPlotOf(name: string, values: readonly number[]): DotPlot {
 	return {
 		ok: true,
 		name,
-		columns: [...counts]
-			.map(([value, count]) => ({ value, count }))
-			.sort((a, b) => a.value - b.value),
+		columns,
 		count: values.length,
 		mean: summary.mean,
 		median: summary.median,

@@ -1229,6 +1229,16 @@ describe('diagramme d’une liste', () => {
 		);
 	});
 
+	it('une moyenne décimale exacte s’écrit « = » (revue)', async () => {
+		const atelier = new Atelier();
+		atelier.create({ kind: 'list', name: 'L', definition: '12,1 ; 12,15 ; 12,1 ; 12,3 ; 11,95' });
+		atelier.toggleChart('L', null, 'points');
+		const { container } = await openData(atelier);
+		const chart = chartOf(container, 'L');
+
+		expect(chart?.querySelector('[data-repere="moyenne"]')?.textContent).toBe('moyenne = 12,12');
+	});
+
 	it('trop d’individus : la carte le dit et propose l’histogramme', async () => {
 		const atelier = new Atelier();
 		const values = Array.from({ length: 120 }, (_, i) => 150 + (i % 30)).join(' ; ');

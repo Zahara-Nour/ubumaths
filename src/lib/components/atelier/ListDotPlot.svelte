@@ -46,11 +46,20 @@
 	let measured = $state(600);
 	const drawWidth = $derived(Math.min(WIDTH_MAX, Math.max(WIDTH_MIN, measured)));
 
-	/** « = 15 » quand la valeur s'écrit exactement, « ≈ 13,57 » sinon */
+	/** Le nombre écrit à deux décimales, la virgule, le vrai signe moins, jamais « −0 » */
+	function written(value: number): string {
+		const text = NUMBER_FORMAT.format(value);
+		return text === '-0' ? '0' : text.replace('-', '−');
+	}
+
+	/**
+	 * « = 15 » quand la valeur s'écrit exactement, « ≈ 13,57 » sinon. Avec une
+	 * tolérance : la moyenne de 12,1 ; 12,15… vaut 12.120000000000001 (revue)
+	 */
 	function shown(value: number): string {
-		const text = NUMBER_FORMAT.format(value).replace('-', '−');
-		const exact = Number(NUMBER_FORMAT.format(value).replace(',', '.')) === value;
-		return `${exact ? '=' : '≈'} ${text}`;
+		const back = Number(NUMBER_FORMAT.format(value).replace(',', '.'));
+		const exact = Math.abs(back - value) <= 1e-9 * Math.max(1, Math.abs(value));
+		return `${exact ? '=' : '≈'} ${written(value)}`;
 	}
 
 	const scene = $derived.by(() => {
@@ -103,7 +112,7 @@
 
 	const description = $derived(
 		plot.ok
-			? `Diagramme en points de ${name} : ${plot.count} individu${plot.count > 1 ? 's' : ''}, de ${NUMBER_FORMAT.format(plot.columns[0].value).replace('-', '−')} à ${NUMBER_FORMAT.format(plot.columns[plot.columns.length - 1].value).replace('-', '−')} ; moyenne ${shown(plot.mean)} ; médiane ${shown(plot.median)}.`
+			? `Diagramme en points de ${name} : ${plot.count} individu${plot.count > 1 ? 's' : ''}, de ${written(plot.columns[0].value)} à ${written(plot.columns[plot.columns.length - 1].value)} ; moyenne ${shown(plot.mean)} ; médiane ${shown(plot.median)}.`
 			: ''
 	);
 
@@ -159,7 +168,7 @@
 			{/each}
 		</svg>
 	{:else if !plot.ok}
-		<p class="probleme">{plot.message}</p>
+		<p class="probleme" role="status">{plot.message}</p>
 		{#if plot.histogram}
 			<button type="button" class="histo" onclick={handleHistogram}>Voir l’histogramme</button>
 		{/if}
