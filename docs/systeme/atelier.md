@@ -3577,9 +3577,9 @@ _Vérifié le 2026-12-08._
 `.évaluer` (même cœur, `explainedOperations`, mêmes gardes E4-E5), sans « On remplace » ni résumé
 (il redirait la ligne). Seule une division de deux entiers s'écrit en fraction
 (`numberSlashesAsFractions` : `1/2` → $\frac{1}{2}$ ; `2:0,5` reste `2 \div 0{,}5`). Pas d'étapes : une lettre (valeur de l'atelier, `x`), une fonction de l'atelier (`f(2)`), un terme
-de suite (`u_3`, `u(5)` récrit), une mesure (`AE`), une grandeur ou un angle en degrés (`hasUnit` : `2*30°` concluait en radians),
+de suite (`u_3`, `u(5)`), une mesure (`AE`), une grandeur ou un angle en degrés (`hasUnit` : `2*30°` concluait en radians),
 un produit de fractions sans parenthèses (`hasSlashChain` : `3/4*2/9` se lit `((3/4)·2)/9`, des
-étapes écriraient `× 2 ÷ 9`), un résultat exact trop long, une réponse arrondie. Les lignes récrites (`u_3`, mesures) perdent les étapes de leur calcul
+étapes écriraient `× 2 ÷ 9`), un résultat exact trop long, une réponse arrondie. Une ligne à mesure, récrite avec la valeur mesurée, perd les étapes de son calcul
 intérieur (`withoutSteps`). `Entry.steps` vient de tout résultat qui en porte (`entryOf`).
 
 **« Comment ? » de `.évaluer`** (`evaluate-steps.ts`, PR 3, décisions de David du 2026-10-14).
@@ -3644,7 +3644,8 @@ deux gardes passent (`integrate-steps-check.ts`) :
   que si l'étape **immédiatement précédente** est cette réécriture, au même k, juste en valeurs
   (f = k × u′g(u), et la forme composée intègre bien u′g(u)). Un ½ glissé dans la primitive sans
   cette étape reste refusé. Le contrôle porte aussi sur les sous-étapes (IPP : v = ½e^{2x} est
-  rédigé sous « Choix de u et dv », puis ∫ ½e^{2x} dx sous la formule).
+  rédigé sous le choix de u et v′ (`choose-u-dv`, « Choix : $u(x) = x$, $v'(x) = e^{2x}$ »),
+  puis ∫ ½e^{2x} dx sous la formule).
   Les **éléments simples** (`apply-partial-fractions`) doivent écrire A·ln|x − r₁| + B·ln|x − r₂|
   à une constante près, comme le promet leur titre : un facteur non unitaire intègre A/(2x − 1)
   en (A/2)·ln|2x − 1| sans le dire (`\frac{1}{(2x-1)(x+1)}`, `\frac{1}{4x^2-1}`), refusé.
@@ -3707,8 +3708,11 @@ du moteur (`DOMAIN_UNRESOLVED` : `\sqrt{\sin x}`) sortent plus haut, inchangés,
   `domaine-etapes.test.ts`, `domaine-etapes-affichage.svelte.test.ts`.
 
 **`.développer` en détail** (`expand.ts`, phase 0 [atelier-developper-phase0.md](../archive/wip/atelier-developper-phase0.md),
-décisions de David du 2026-10-14). Servie par l'atelier (`ATELIER_ONLY_COMMANDS` : le registre
-n'a pas d'`expand`), après la substitution des noms (`.développer f`, `.développer f(x)`).
+décisions de David du 2026-10-14). Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), après la
+substitution des noms (`.développer f`, `.développer f(x)`) ; le calcul est celui de la commande
+`expand` du registre (`mathAST/pedagogical-simplify/expand-answer.ts`, `expandAnswer`, depuis le
+2026-11-29), `expand.ts` y ajoute le résumé des étapes et le bouton de la simplification sous
+condition.
 Développer, c'est aussi réduire. La réponse est le résultat de l'intention `developper`, remis
 dans l'ordre du manuel : puissances décroissantes de x, les autres lettres traitées comme des
 coefficients, sinon l'ordre alphabétique, les lettres indicées comptant comme des lettres
@@ -3728,18 +3732,19 @@ réduite. » (une somme de monômes : fractions et racines de nombres, lettres i
 à développer dans « 1/(x+1) ». ». Deux autres « je ne sais pas », sans ligne rouge : un
 développement de plus de 500 termes (`MAX_TERMS`, estimé AVANT le calcul, qui est synchrone :
 `(x+1)^2000` figeait la page 5 s) ; une réponse que le module n'a pas su finir (deux nombres dans un
-produit, une puissance de nombres : `e^{(x+1)^2}` rendait `e^{x^2 + 2 x 1 + 1^2}`) — jamais une
-réponse mal écrite. Refus : sans expression (avec l'exemple), une équation ou une inéquation
+produit, une puissance de nombres) — jamais une réponse mal écrite. Refus : sans expression (avec
+l'exemple), une équation ou une inéquation
 (« On développe une expression, pas une équation. Pour la résoudre : .résoudre (x+1)^2=4 »,
-expression TAPÉE citée), tout ce qui n'est pas une expression (liste, saisie illisible).
+« … pas une inéquation. … » ; expression TAPÉE citée), tout ce qui n'est pas une expression
+(liste, saisie illisible).
 
 **Le « Comment ? » de `.développer`** (PR 2, section E de la phase 0) : rédigé par
 `writeExpandSteps` (`mathAST/pedagogical-simplify/expand-steps.ts`), qui part de l'expression
 tapée et finit sur la réponse de la ligne. Réponse et étapes viennent d'`explainExpansion`
 (`pedagogical-simplify/expand-explained.ts`), que les corrections d'exercices générées
 (`intent: 'developper'`) appellent aussi : une intention, une seule rédaction (option B de David,
-2026-10-14) ; restent dans `expand.ts` les refus, les messages, le plafond de termes et le mode
-décimal (`decimal: true`). La trace de l'intention `developper` n'est pas montrée
+2026-10-14) ; les refus, les messages, le plafond de termes et le mode décimal (`decimal: true`)
+sont dans `expand-answer.ts`. La trace de l'intention `developper` n'est pas montrée
 (produits collés « 2x1 », la même ligne jusqu'à 13 fois, distribution cachée). Une ligne par geste,
 appliqué à tous les termes où il vaut : un cube s'écrit carré × parenthèse (« On écrit (x + 1)³ =
 (x + 1)²(x + 1) ») ; une identité remarquable nomme a et b (« On reconnaît (a + b)² = a² + 2ab +
@@ -3776,7 +3781,9 @@ rend la **valeur seule** (`2`, `+\infty`, Q-L1), l'Atelier la formule, et le tex
 dit la formule (`limite-registre.test.ts` garde que les deux rendent la même chose). `limit.ts` ne
 garde que ce qui est propre à l'Atelier : fonction ou suite citée par son nom, ensemble choisi,
 valeur lue après `en`, étapes. Une équation ou une inéquation est refusée (« On cherche la limite
-d'une expression, pas d'une équation. », Q-L2) ; `avec` / `dans` ne sont pas lus (écart V153).
+d'une expression, pas d'une équation. », Q-L2). Une condition après le point (`en 0 avec x > 0`,
+`en 0 dans ]0;+∞[`, V153) devient le côté qu'elle laisse (`0^+`) ; une condition sur une autre
+lettre, ou qui ne laisse aucune valeur près du point, est refusée (`pointUnderHypothesis`).
 Servie par l'atelier (`ATELIER_ONLY_COMMANDS`), lue **avant** la substitution
 des noms : `en 0 à droite` n'est pas une expression, et `a` y serait le mot `à`. Le point
 (`readLimitPoint`) : un nombre ou une valeur de l'atelier (`en 0,5`, `en a`, `en 1/2` écrit
@@ -3859,7 +3866,7 @@ mêmes valeurs à gauche et à droite (`bindings` de `conclude-does-not-exist`) 
 `oscillation` et « Pas de limite en … » seul n'ont pas de « Comment ? ». **Rien à montrer**
 (`showsNothing`, comme E4 de `.évaluer`) : une substitution directe seule (`x^2+1` en 2,
 `sqrt(x)` en 0) → pas d'étapes. Le moteur pédagogique qui lève
-(`PedagogicalLimitNotImplemented` : `sqrt(x+1)-sqrt(x)` en +∞, `sin x` en +∞), un `*` dans le
+(`PedagogicalLimitNotImplemented` : `sqrt(x+1)-sqrt(x)` en +∞), un `*` dans le
 LaTeX → pas d'étapes. **Résumé construit** : les étapes sans l'annonce, la forme indéterminée
 (masquée comme dans le résumé du renderer, décision de David du 2026-10-12), les limites des
 termes, la limite d'une somme / d'un produit / d'un quotient ni la substitution qui suit une
@@ -3891,6 +3898,8 @@ Une probabilité se calcule aussi sans déclarer X (outil 118, David, 2026-12-07
 ligne (`lawCallsIn`, `mathAST/cli/core/law-calls.ts`), qui se calcule ensuite comme un calcul :
 `1 − binomialecumul(10 ; 0,5 ; 3)` → 0,828125. k impossible → 0 ou 1 ; k manquant → « Il manque
 k : … Pour poser la loi : X ~ B(10 ; 0,5). ». Une loi X déjà posée n'est pas touchée.
+
+_Vérifié le 2026-12-08._
 
 ---
 
