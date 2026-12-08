@@ -13,11 +13,12 @@ couvre:
   - src/lib/utils/buddy-xp.ts
   - src/lib/utils/student-buddy-fetch.ts
   - 'src/routes/api/student/buddy/**'
+verifie: 2026-12-08
 ---
 
 # Buddy System — Les Palotins
 
-> Le compagnon virtuel des eleves : ce que fait le code. Les parties de la specification d'origine qui n'ont jamais ete construites sont listees en fin de document (« Specifie, jamais construit »).
+> Le compagnon virtuel des eleves : ce que fait le code. Revérifiée en entier le 2026-12-08 (`verifie:`). Les parties de la specification d'origine qui n'ont jamais ete construites sont listees en fin de document (« Specifie, jamais construit »).
 
 ## Concept
 
@@ -25,9 +26,13 @@ Chaque eleve choisit un **Palotin** comme compagnon. Les Palotins sont les homme
 
 Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **passe** ailleurs (voir [Maison et passages](#maison-et-passages-2026-11-11)), reagit aux actions de l'eleve, donne des encouragements, et **evolue avec l'activite de l'eleve** via un systeme d'XP permanent.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Les 3 Palotins
+
+Les fiches qui suivent sont la **ligne d'ecriture** de la specification d'origine. Les phrases entre guillemets sont des exemples de ton, **pas** les repliques du code (`src/lib/config/buddy-messages.ts` : les repliques reelles ; la plupart de ces exemples n'y figurent pas). Les noms, sous-titres et descriptions du quiz sont dans `PALOTIN_INFO` (`src/lib/config/buddy-quiz.ts`).
 
 ### Giron — Le triangle qui fonce
 
@@ -68,6 +73,8 @@ Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **pass
 - **Parle comment** : Ton conversationnel, blagues, references au quotidien
 - **Attire les eleves** : Sociables, anxieux face aux maths, ceux qui ont besoin d'etre rassures
 
+_Vérifié le 2026-12-08 (noms et sous-titres) ; le reste est une ligne d'ecriture, non confrontable au code (non vérifié le 2026-12-08)._
+
 ---
 
 ## ADN commun des 3 Palotins
@@ -76,6 +83,8 @@ Le buddy est **toujours la dans sa maison** (accueil eleve, Chatterie) et **pass
 - Jamais condescendants, jamais moralisateurs
 - Respect mele de moquerie pour le Pere Ubu ("Le Patron ? Il est occupe a compter ses gidouilles...")
 - Personnalite propre, distincte du Pere Ubu — plus jeunes, plus espiegles, moins pompeux
+
+(Principes d'ecriture, non confrontables au code : non vérifié le 2026-12-08.)
 
 ---
 
@@ -95,20 +104,22 @@ L'XP buddy est le **reflet de l'investissement de l'eleve dans la duree**. Pas d
 | **Fonction**     | Pouvoir d'achat       | Surprise, strategie       | Fil rouge, identite     |
 | **Horizon**      | Court terme           | Moyen terme               | Long terme              |
 
+(Colonnes Gidouilles et Cartes VIP : non vérifié le 2026-12-08, voir les docs de ces systemes. Colonne XP Buddy : `student_buddies.xp` n'est jamais diminuee par le code ; `add_buddy_xp` n'ajoute que des valeurs positives.)
+
 ### Sources d'XP
 
-| Action                                           | XP  | Pourquoi                             |
-| ------------------------------------------------ | --- | ------------------------------------ |
-| Exercice complete (bonne reponse)                | 10  | Recompense de base                   |
-| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat |
-| Exercice corrige apres erreur                    | 7   | Encourage a reessayer                |
-| Premier exercice du jour                         | 5   | Juste se connecter et commencer      |
-| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)             |
-| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)         |
-| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)         |
-| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)         |
-| Nouvelle thematique exploree                     | 25  | Curiosite                            |
-| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)      |
+| Action                                           | XP  | Pourquoi                                                                                                                                                                  |
+| ------------------------------------------------ | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Exercice complete (bonne reponse)                | 10  | Recompense de base                                                                                                                                                        |
+| Exercice complete (mauvaise reponse)             | 3   | L'effort compte, pas que le resultat                                                                                                                                      |
+| Exercice corrige apres erreur                    | 7   | **Prevu, pas construit** : `XP_SOURCES.corrected_retry` et `calculateXpGain` le prevoient, mais aucun appelant ne le declenche (`isCorrectedRetry` vaut toujours `false`) |
+| Premier exercice du jour                         | 5   | Juste se connecter et commencer                                                                                                                                           |
+| Semaine tenue (3e jour travaille de la semaine)  | 30  | Regularite (dans le cap)                                                                                                                                                  |
+| Palier Constance 4 semaines                      | 50  | A la place des 30 (hors cap)                                                                                                                                              |
+| Palier Constance 8 semaines                      | 100 | A la place des 30 (hors cap)                                                                                                                                              |
+| Palier Constance 16 semaines                     | 300 | A la place des 30 (hors cap)                                                                                                                                              |
+| Nouvelle thematique exploree                     | 25  | Curiosite                                                                                                                                                                 |
+| Revision espacee du jour (1/jour, voir plus bas) | 20  | L'effort (cartes auto-evaluees)                                                                                                                                           |
 
 Le bonus quotidien de serie (+15) et les paliers 7 / 14 / 30 jours ont disparu le 2026-10-18
 (Constance Royale hebdomadaire, voir [Systeme de streak](#systeme-de-streak)). Le « premier exercice
@@ -120,7 +131,7 @@ revision le meme jour.
 que valide la question (`question_template_points` → `curriculum_points.node_id` → notion → branche,
 `placeOfNode`), lue par `fetchTemplateThemeIds` (`src/lib/server/buddy-themes.ts`) en deux lectures
 par seance (les tags, puis les noeuds et leurs ancetres). Une question sans point n'a pas de
-theme ;
+theme ; une evaluation ne transmet aucun theme (pas de bonus) ; une enigme a le theme fixe `enigmes` ;
 une question rattachee a plusieurs branches recoit toujours le plus petit identifiant. Une panne de
 lecture rend « aucun theme », jamais une erreur. Les themes candidats au bonus (absents de `themes_explored`, bonus non tronque par le
 plafond dans le calcul local) sont RESERVES avant le credit (`addExploredThemes`, une ecriture sous
@@ -149,28 +160,30 @@ vide un paquet (plus aucune carte due) apres au moins 3 cartes. Detail dans [srs
 
 ### Table XP par niveau
 
-| Niveau | XP cumule | XP pour ce niveau | Phase        |
-| ------ | --------- | ----------------- | ------------ |
-| 1      | 0         | —                 | Depart       |
-| 2      | 30        | 30                | Decouverte   |
-| 3      | 70        | 40                | Decouverte   |
-| 4      | 120       | 50                | Decouverte   |
-| 5      | 180       | 60                | Decouverte   |
-| 6      | 260       | 80                | Construction |
-| 7      | 360       | 100               | Construction |
-| 8      | 480       | 120               | Construction |
-| 9      | 620       | 140               | Construction |
-| 10     | 780       | 160               | Construction |
-| 11     | 960       | 180               | Construction |
-| 12     | 1160      | 200               | Construction |
-| 13     | 1400      | 240               | Construction |
-| 14     | 1680      | 280               | Construction |
-| 15     | 2000      | 320               | Construction |
-| 16     | 2400      | 400               | Prestige     |
-| 17     | 2900      | 500               | Prestige     |
-| 18     | 3500      | 600               | Prestige     |
-| 19     | 4200      | 700               | Prestige     |
-| 20     | 5000      | 800               | Prestige     |
+| Niveau | XP cumule | XP pour ce niveau | Phase (etiquette de la specification, non lue par le code) |
+| ------ | --------- | ----------------- | ---------------------------------------------------------- |
+| 1      | 0         | —                 | Depart                                                     |
+| 2      | 30        | 30                | Decouverte                                                 |
+| 3      | 70        | 40                | Decouverte                                                 |
+| 4      | 120       | 50                | Decouverte                                                 |
+| 5      | 180       | 60                | Decouverte                                                 |
+| 6      | 260       | 80                | Construction                                               |
+| 7      | 360       | 100               | Construction                                               |
+| 8      | 480       | 120               | Construction                                               |
+| 9      | 620       | 140               | Construction                                               |
+| 10     | 780       | 160               | Construction                                               |
+| 11     | 960       | 180               | Construction                                               |
+| 12     | 1160      | 200               | Construction                                               |
+| 13     | 1400      | 240               | Construction                                               |
+| 14     | 1680      | 280               | Construction                                               |
+| 15     | 2000      | 320               | Construction                                               |
+| 16     | 2400      | 400               | Prestige                                                   |
+| 17     | 2900      | 500               | Prestige                                                   |
+| 18     | 3500      | 600               | Prestige                                                   |
+| 19     | 4200      | 700               | Prestige                                                   |
+| 20     | 5000      | 800               | Prestige                                                   |
+
+Seuils : `XP_TABLE` (`src/lib/utils/buddy-xp.ts`), identiques a ceux de `add_buddy_xp` en base.
 
 ### Deblocages par niveau
 
@@ -179,6 +192,8 @@ lore dans la maison, une fois sur cinq environ, a partir du niveau 5 : `BuddyWid
 indexe aussi la replique de montee de niveau (`getLevelUpMessage`, une par niveau de 1 a 20). Les
 autres deblocages de la specification d'origine (indices, bonus de gidouille quotidien, accessoires,
 titre « Palotin Royal »…) n'existent pas.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -226,7 +241,7 @@ Le mot affiche est celui du lore : **Constance Royale** (`lore.learning.streak`)
   tenue, sans rien transmettre au client.
 - **Ancienne serie en jours** (ligne sans `constance_week_start`, tout Palotin d'avant le
   2026-10-18) : `current_streak` et `longest_streak` comptaient des jours. Ils sont remis a 0 (record
-  compris) au premier chargement du tableau de bord ou au premier jour travaille, sans replique ; le
+  compris) a la premiere lecture de presence (`resetLostConstance`) ou au premier jour travaille, sans replique ; le
   jour meme est compte meme si l'ancienne serie l'avait deja marque.
 - Une panne de la Constance APRES le credit (`recordWorkedDay`, ou credit de la recompense) est
   journalisee et ne remonte jamais : le gain rendu est celui du credit, sans recompense. Sinon le
@@ -237,6 +252,8 @@ Le mot affiche est celui du lore : **Constance Royale** (`lore.learning.streak`)
   mettre le widget a jour sans rechargement (`updateBuddyConstanceOptimistic`).
 - **Perte** : le Palotin n'en dit rien. Pas de punition mecanique : l'XP acquise reste. Aucune carte VIP ne protege la Constance.
 - **La Constance est un bonus d'XP**, pas une condition.
+
+_Vérifié le 2026-12-08._
 
 ## Maison et passages (2026-11-11)
 
@@ -265,7 +282,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   Le Palotin va dans `studentCache` (`hydrateBuddy`). Lecture en echec : pas de passage ; l'ecusson
   reste si le Palotin est deja en cache (layout de l'espace eleve).
 - **Maison** : `BuddyWidget` (recree en passant de l'accueil a la Chatterie) : replique du retour
-  (au montage, ou plus tard si la presence relue l'apporte ; une fois par widget), annonce de la
+  ou de la semaine qui devient active (au montage, ou plus tard si la presence relue l'apporte ; une
+  seule fete par widget), annonce de la
   Chatterie ou salutation, repliques `idle` / `idle_lore` toutes les 45 a 90 s, etat
   au clic. La replique du retour dite, `onWelcomeBackSaid` l'efface : elle ne sera pas redite.
 - **Ecusson** (`PalotinBadge.svelte`) : blason immobile a la piece heraldique du Palotin (giron,
@@ -276,7 +294,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   enchaine la suivante s'il y en a, puis repart. Changer de page vers une seance ou la maison
   l'interrompt ; ce qui reste en file attend la page de passage suivante.
   - **importants**, une fois chacun, hors plafond : retour apres une pause (acquitte a
-    l'affichage), puis nouveautes de la Chatterie (avec le lien) ;
+    l'affichage), semaine qui devient active (idem, jamais avec un retour), puis nouveautes de la
+    Chatterie (avec le lien) ;
   - **spontanes**, au plus un toutes les **10 minutes** (`PASSAGE_COOLDOWN`), tous onglets
     confondus : Mathoux en sieste (avec le lien). Heure du dernier passage
     dans `localStorage` (`chiphre:palotin:dernier-passage`, `createPassageClock`) ; stockage
@@ -285,6 +304,8 @@ le visiteur ni le prof ne telechargent son code). La zone se lit dans l'adresse
   (`fetchChatterieAnnouncement`, `chatterie-announcement.ts`, partagee avec `BuddyWidget`) ; jamais
   en seance (l'ecran de fin de seance montre deja les nouveautes).
 - Hors perimetre, chantier suivant : indices et rappels (devoirs, revisions dues).
+
+_Vérifié le 2026-12-08._
 
 ### Reactions en seance (2026-11-11)
 
@@ -309,19 +330,23 @@ Decide par David (journal `palotins`, C1 a C14). Logique pure dans
   `/automaths/test` a un eleve connecte hors controle ; notion lue dans `questionTemplatesCache`)
   et revisions (`ReviewSession` : reussite = note >= 3, notion jointe a chaque carte par
   `GET /api/srs/review/due` et `GET /api/srs/chapters/<id>/due`, champ `notionId`). Jamais en
-  controle, en flash-cards de l'Entrainement, en Course aux nombres, ni sur une carte de cours.
+  controle, en flash-cards ni en Saisie de l'Entrainement, en Course aux nombres, ni sur une carte
+  de cours.
 - Les passages de la partie « passages » (sieste, retour…) restent interdits en seance.
 - **Limites connues** (revue de la PR 2, gardees telles quelles) : une reaction qui ne peut pas etre
   jouee (etat ouvert, presence pas encore lue) est perdue pour la seance, conforme a « une au plus » ;
-  le chrono de la question repondue continue pendant la pause du Palotin.
+  le chrono de la question repondue continue pendant la pause du Palotin (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ### Gain visible en fin de seance (2026-10-18)
 
 `api/tests/save` (fin d'un Contrôle blanc, d'une Course ou d'une Saisie : il ne fait plus que ce calcul, et la question longtemps ratée, voir plus bas) et `api/srs/review/submit` renvoient `buddy_xp` (meme forme, ou `null`).
 `parseBuddyGain` (`src/lib/components/buddy/buddy-gain.ts`) le valide avec Zod : absent, `null`,
-mal forme ou `xp_gained` = 0 → rien n'est affiche. `BuddyGainCard.svelte` montre l'avatar (`happy`,
-`excited` si montee), « Giron a gagne 12 pansees », une replique (`session_gain`, ou `daily_cap`
-quand le plafond du jour est atteint) et « Nouveau tour de panse : N ! ».
+mal forme ou `xp_gained` = 0 sans plafond atteint → rien n'est affiche. `BuddyGainCard.svelte` montre
+l'avatar (`happy`, `excited` si montee de tour ou question longtemps ratee), « Giron a gagne 12
+pansees », une replique (`session_gain`, ou `daily_cap` quand le plafond du jour est atteint ; celle
+du nouveau tour en cas de montee) et « Nouveau tour de panse : N ! ».
 
 `daily_cap_reached` est vrai des qu'une reponse a ete tronquee par le plafond du jour, que la
 troncature vienne du calcul local du service (`calculateXpGain` : la base ne voit alors aucun
@@ -331,6 +356,7 @@ vrai, la carte s'affiche quand meme et dit « Sa panse est pleine pour aujourd'h
 qui remplit le plafond au plus juste (rien de tronque) ne l'annonce pas. Ou la carte apparait :
 
 - `/automaths/test` (Entrainement, Course aux nombres) : sous la carte du score de `TestResults` ;
+  Saisie : fin de `TypingSeries` ;
 - revision espacee : ecran « Session terminee » de `ReviewSession` (dernier gain non nul de la
   seance).
 
@@ -339,6 +365,8 @@ Palotin est en cache, sinon relecture de `GET /api/student/buddy`, qui contient 
 lecture partagee avec la relecture a l'echeance du cache eleve, `src/lib/utils/student-buddy-fetch.ts`,
 ecart L141).
 
+_Vérifié le 2026-12-08._
+
 ### Mots affiches
 
 Le Compendium interdit d'afficher « XP » et « niveau ». Mots choisis par David le 2026-10-18
@@ -346,17 +374,21 @@ Le Compendium interdit d'afficher « XP » et « niveau ». Mots choisis par Dav
 (« 1 pansee » au singulier) et **Tour de panse** pour le niveau. Les identifiants de code restent
 `xp` et `level`.
 
+_Vérifié le 2026-12-08._
+
 ### Gardien de la Chatterie
 
 Dans la maison, au montage, `BuddyWidget` demande `GET /api/student/mathoux` ; sur les pages de
 passage, `PalotinPresence` le demande une fois par chargement (voir [Maison et passages](#maison-et-passages-2026-11-11)) ; toujours après l'affichage, pas dans le
-layout : environ 39 requêtes pour un parcours de Tle spé). S'il y a une nouveauté (naissance,
+layout (le calcul de la collection alourdirait chaque chargement ; le chiffre « environ 39 requêtes pour un parcours de Tle spé » n'est pas confrontable : non vérifié le 2026-12-08). S'il y a une nouveauté (naissance,
 croissance, étoile qu'aucun écran de fin de séance n'a montrée), la bulle l'annonce d'abord, avec
 le même lien. Sinon, si au moins un Mathou fait la sieste,
 la bulle dit « 2 Mathoux font la sieste. » avec le lien « Aller à la Chatterie »
 (`BuddySpeechBubble`, prop `link`), pendant 20 s, dans une zone `aria-live="polite"` ; sinon le
 Palotin salue. La salutation attend la réponse, pour ne jamais précéder l'annonce. Sur la Chatterie
 elle-même, ni appel ni annonce. Durées : `buddy-timing.ts`. Détail : [mathoux.md](mathoux.md).
+
+_Vérifié le 2026-12-08._
 
 ### Regularite : ce que le Palotin dit, et ne dit jamais (2026-11-12, chantier `regularite`)
 
@@ -377,6 +409,8 @@ ou ils vivent :
 
 Cote prof, la meme regularite se lit dans la grille eleve x semaine (`analytique-prof.md`, widget C).
 Journal du chantier : `docs/archive/wip/regularite-progress.md`.
+
+_Vérifié le 2026-12-08._
 
 ### Retour apres une pause (2026-10-21, revu le 2026-11-12)
 
@@ -426,6 +460,8 @@ l'arrivee, contexte `long_absence`) est retire.
   **travaille** (un eleve qui passe sans travailler ne la change pas) ; `auth.users.last_sign_in_at`
   ne bouge pas tant que la session reste ouverte.
 
+_Vérifié le 2026-12-08._
+
 ### Semaine qui devient active (2026-11-12, chantier `regularite`, B2)
 
 Le Palotin fete, **une fois par semaine**, la semaine qui devient active : au palier **3, 5 ou 10
@@ -457,6 +493,8 @@ moment, neutres en genre, sans nombre de jours ni Constance Royale.
 - Limite connue (comme le retour) : la presence se relit apres un gain ; des flash-cards seules
   rendent la semaine active sans relecture immediate, la fete vient a la page de maison suivante.
 
+_Vérifié le 2026-12-08._
+
 ### Question longtemps ratee enfin reussie (2026-11-12, chantier `regularite`, B3)
 
 Sur la carte de fin de serie (Saisie, Controle blanc, Course aux nombres ; ni revision ni
@@ -474,8 +512,10 @@ et `daily_cap` ; « Nouveau tour de panse » et la panse pleine restent dits a p
   propre horloge. Sans duree (ancien client) : pas de fete.
 - **Lecture** : `api/tests/save` relit, avec le client de l'eleve (RLS) et l'`id` de la session, les
   100 dernieres traces de chaque modele **reussi** de la serie (30 modeles au plus), seulement si
-  l'eleve a un Palotin (gain non nul). Champ `buddy_xp.longStruggleWon` ; lecture en echec → `false`,
+  l'eleve a un Palotin (un gain existe). Champ `buddy_xp.longStruggleWon` ; lecture en echec → `false`,
   le gain reste. Cote client, mal forme → ignore (la fete manque, jamais le gain).
+
+_Vérifié le 2026-12-08._
 
 ### Images
 
@@ -499,6 +539,8 @@ copier `final/*.svg`) ; journal : `docs/wip/palotins-svg-progress.md`.
   vaut `false`, et Svelte ne corrige pas `src` a l'hydratation.
 - Repli en cercle colore si l'image manque.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Architecture des messages (pre-ecrits)
@@ -510,27 +552,36 @@ avec rotation anti-repetition (`buddyMessageEngine.getMessage`, `RECENT_HISTORY_
 
 ### Messages pre-ecrits
 
-Banque de messages par Palotin, par contexte. Pioche aleatoire avec rotation anti-repetition.
+Banque de messages par Palotin, par contexte (`buddyMessages`). Effectifs **recomptes le 2026-12-08**,
+identiques pour les trois Palotins :
 
-| Contexte                               | Par Palotin | Total (x3) |
-| -------------------------------------- | ----------- | ---------- |
-| Bonne reponse                          | 20          | 60         |
-| Mauvaise reponse                       | 15          | 45         |
-| Idle                                   | 15          | 45         |
-| Streak (par palier)                    | 10          | 30         |
-| Level up (par niveau)                  | 20          | 60         |
-| Commentaire par theme math (~8 themes) | 16          | 48         |
-| Reaction carte VIP (par rarete)        | 8           | 24         |
-| Onboarding / presentation              | 3           | 9          |
-| Retour apres une longue absence        | 3           | 9          |
-| **Total**                              | **~107**    | **~321**   |
+| Contexte                                                      | Par Palotin       | Total (x3) |
+| ------------------------------------------------------------- | ----------------- | ---------- |
+| Bonne reponse (`correct`)                                     | 20                | 60         |
+| Mauvaise reponse (`incorrect`)                                | 15                | 45         |
+| Idle (`idle`)                                                 | 15                | 45         |
+| Idle lore (`idle_lore`)                                       | 15                | 45         |
+| Streak (`streak_3` a `streak_30`, 4 paliers)                  | 3 par palier (12) | 36         |
+| Level up (une par niveau, de 1 a 20)                          | 20                | 60         |
+| Commentaire par theme (8 themes, `theme_*`)                   | 2 par theme (16)  | 48         |
+| Reaction carte VIP (4 raretes, `vip_card_*`)                  | 2 par rarete (8)  | 24         |
+| Onboarding (`onboarding`)                                     | 3                 | 9          |
+| Retour apres une pause                                        | 3                 | 9          |
+| Semaine active (`week_first_activity`, `active_weeks_3/5/10`) | 3 par moment (12) | 36         |
+| Question longtemps ratee (`long_struggle_won`)                | 3                 | 9          |
+| Gain de fin de seance (`session_gain`)                        | 4                 | 12         |
+| Plafond du jour (`daily_cap`)                                 | 3                 | 9          |
+| **Total**                                                     | **149**           | **447**    |
 
-Contextes branches dans le code : `correct`, `incorrect`, `idle`, `idle_lore`, `level_up`,
-`return_after_pause`, `week_first_activity`, `active_weeks_3|5|10`, `long_struggle_won`,
-`session_gain`, `daily_cap` (voir les sections ci-dessus). Les banques `theme_*`, `vip_card_*`,
-`onboarding` et `streak_3|7|14|30` existent dans `src/lib/config/buddy-messages.ts` mais aucun code
-ne les joue aujourd'hui. Les effectifs du tableau ci-dessus sont ceux de la specification d'origine,
-non recomptes.
+Contextes joues par le code : `correct`, `incorrect`, `idle`, `idle_lore`, `level_up`,
+`return_after_pause`, `week_first_activity`, `active_weeks_3/5/10`, `long_struggle_won`,
+`session_gain`, `daily_cap` (voir les sections ci-dessus), et `onboarding`, dont **seule la premiere
+replique** de chaque Palotin est lue, directement dans `buddyMessages` par `PalotinResult` (carte du
+choix, pas par le moteur). Les banques `theme_*`, `vip_card_*` et `streak_3/7/14/30` existent dans
+`src/lib/config/buddy-messages.ts` mais **aucun code ne les joue** aujourd'hui (prevues, pas
+branchees). Les 10 anecdotes par Palotin (`buddyAnecdotes`) ne sont lues nulle part.
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -593,6 +644,8 @@ Constance perdue est reevaluee sur la ligne relue (un jour travaille arrive entr
 efface). Jour « aujourd'hui » : jour UTC,
 celui du plafond.
 
+_Vérifié le 2026-12-08._
+
 ### Table `student_last_visits` (2026-10-21)
 
 ```
@@ -614,10 +667,15 @@ premier) ; atomique, le jour enregistre ne recule jamais. Migration
 Export RGPD : `gaming.dernier_passage`, `gaming.retour_a_feter` et `gaming.semaine_fetee` (`api/account/export`, lu au client service, filtre sur l'identite de la
 session) ; mentionne dans `legal/confidentialite` (§ 3.2 et § 7).
 
+_Vérifié le 2026-12-08._
+
 ### Table `buddy_skins`
 
-Table vide de lecteur : `student_buddies.equipped_skin_id` y renvoie, mais aucun code ne lit
+Table sans code : `student_buddies.equipped_skin_id` y renvoie, mais aucun code ne lit
 `buddy_skins` ni n'ecrit `equipped_skin_id` (les skins de la specification n'ont pas ete construits).
+Le contenu de la table en base n'est pas verifiable ici (non vérifié le 2026-12-08).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -630,6 +688,8 @@ Les Palotins apparaissent dans _Ubu Roi_ (1896) et _Cesar-Antechrist_ d'Alfred J
 - **Cotice** : bande diagonale etroite
 
 Jarry joue sur ces noms (quand Bougrelas coupe Giron en quatre, il devient un "gironne"). L'origine geometrique/heraldique des noms cree un lien naturel avec les mathematiques.
+
+(Section litteraire, hors code : non vérifié le 2026-12-08.)
 
 ---
 
@@ -668,16 +728,18 @@ Le quiz plein ecran s'ouvre encore tout seul sur l'accueil (`PalotinPresence`) p
 ⚠️ Ordre de livraison : la migration avant le code (les schemas de reponse
 `palotin-presence.ts` et `student-buddy-fetch.ts` exigent les deux dates).
 
+_Vérifié le 2026-12-08._
+
 ### Comment — Quiz de personnalite + presentation
 
 **Flow complet :**
 
 1. Ecran titre : "Choisis ton Palotin !" avec les 3 silhouettes
 2. 4 questions, une par ecran, reponses en gros boutons
-3. Resultat : "On te suggere **[Palotin]** !" avec le Palotin qui se presente (bulle onboarding)
-4. En dessous : les 2 autres Palotins, cliquables, avec leurs bulles aussi
-5. Bouton "Choisir" sur chacun des 3
-6. Confirmation : "Tu pars avec [Palotin] ?" → Oui / Non
+3. Resultat : "On te suggere **[Palotin]** !", puis les 3 Palotins en cartes (le suggere en premier,
+   marque « Suggere »), chacune avec son nom, son sous-titre et sa premiere replique d'onboarding
+4. Cliquer une carte la choisit (pas de bouton « Choisir » separe)
+5. Confirmation : "Tu pars avec [Palotin] ?" → « Oui, c'est parti ! » / « Non, revenir »
 
 **Questions du quiz :**
 
@@ -707,6 +769,8 @@ Le quiz plein ecran s'ouvre encore tout seul sur l'accueil (`PalotinPresence`) p
 
 **Scoring :** +1 par reponse au Palotin correspondant. Score max 4. En cas d'egalite, le premier dans l'ordre giron, pile, cotice est suggere (`scoreQuiz`) ; l'eleve choisit parmi les trois.
 
+_Vérifié le 2026-12-08._
+
 ### Changement de Palotin
 
 - **Premier changement gratuit** (droit a l'erreur)
@@ -725,6 +789,8 @@ paye, journalise. Choix assume : un changement gratuit est moins grave qu'un ele
 changement. Reponses de `POST /api/student/buddy/change` : 404 sans Palotin, 400
 meme Palotin ou solde insuffisant, 409 conflit repete.
 
+_Vérifié le 2026-12-08._
+
 ---
 
 ## Specifie, jamais construit
@@ -741,9 +807,12 @@ comme livre :
   accessoires visuels. La table `buddy_skins` existe, vide de code.
 - **Deblocages par niveau** autres que `idle_lore` : bonus quotidien d'une gidouille au niveau 10,
   animations de connexion. Les anecdotes de niveau sont ecrites (`buddyAnecdotes`, 10 par Palotin) mais aucun ecran ne les affiche.
-- **Role enseignant** : l'onglet Palotins montre, par classe, nom, Palotin, niveau, XP, Constance et
-  derniere activite (`teacher/gamification/buddies`) ; ni repartition agregee, ni mode silencieux
-  de classe. Pas d'XP bonus enseignant (decision tenue).
+- **Role enseignant** : l'onglet Palotins montre, par classe, nom, Palotin, niveau (avec barre de
+  progression), Constance et derniere activite (`teacher/gamification/buddies`), plus des agregats
+  de classe (niveau moyen, Constance moyenne, effectif par Palotin) ; **pas** de mode silencieux de
+  classe. Pas d'XP bonus enseignant (decision tenue).
 - **Interactions sociales** : reactions entre Palotins de camarades connectes, icone du Palotin sur
   la page classe. Pas de classement des Palotins (decision tenue).
 - **Animations Rive**, arcs narratifs, messages IA.
+
+_Vérifié le 2026-12-08 (aucune trace de ces points dans `src` ni `supabase/migrations`, hors la table `buddy_skins`, ses types et `equipped_skin_id`)._

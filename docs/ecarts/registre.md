@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V268 · L179 · M77 · C64 · D51 · T40 · E101
+Derniers numéros : V269 · L179 · M78 · C64 · D51 · T40 · E101
 
 ## Écarts
 
@@ -587,3 +587,5 @@ Derniers numéros : V268 · L179 · M77 · C64 · D51 · T40 · E101
 - M77 · code mort · blockly · Doublons : src/lib/shared/blockly/tortue/interpreteur.ts:219 nombreDeTours copie lecture.ts:152 ; interpreteur.ts:191 valeur copie valeurNombre (lecture.ts:146). Relevé par le lot L95 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V268 · bug visible · atelier · src/lib/conduite/line.ts:2043-2049 ne transmet le refus PARAMETER_DEPENDS que pour solve / integrate : pour .asymptotes a/x et .tangente a x^2 en 1, le registre répond « Le résultat dépend de a… » mais l'Atelier et pnpm math affichent « Je n'ai pas su lire cette expression… » (line.ts:2341 ; code absent de STUDENT_FACING_ERRORS, l. 516). Relevé par le lot L90 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L179 · bug latent · atelier · pnpm math "x/x avec x ≠ 0" affiche x/x alors que runInput rend latex "1" (output "x/x") : le terminal (src/lib/math-terminal/session.ts) écrit un output qui ne correspond pas au résultat. À voir aussi : dans Calcul, x[km]+500[m] revient tel quel alors que tidy donne x[km]+0.5[km]. Relevé par le lot L90 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V269 · bug visible · palotins · Fin de révision : reviewBuddyXp (src/lib/server/srs/review-session-reward.ts:223) rend null quand le plafond du jour est atteint, donc « Sa panse est pleine » n'apparaît jamais après une révision, contrairement aux autres séances. Aussi : étiquette « eleves » sans accent (dashboard/teacher/gamification/buddies/+page.svelte). Relevé par le lot L96 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M78 · code mort · palotins · Code et contenus morts : XP_SOURCES.corrected_retry et la branche isCorrectedRetry de calculateXpGain (src/lib/utils/buddy-xp.ts l. 52, 118 ; appelants toujours false, buddy-xp-service.ts l. 176, 239) ; PalotinResult.svelte:30 ne lit que onboarding[0] ; banques theme__, vip_card__, streak_3/7/14/30 et buddyAnecdotes (src/lib/config/buddy-messages.ts) jamais jouées. Relevé par le lot L96 de page-documentation, 2026-12-08 · preuve : à la main · à faire
