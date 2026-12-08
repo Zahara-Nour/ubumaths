@@ -767,7 +767,7 @@ bornes, la virgule y est décimale ; de même pour `y:` et `droite:`.
 **Titres d'axes** — `axes: x = Durée (min) ; y = Température (°C)` (un axe ou les deux, 60 caractères
 au plus, `spec.axisTitles`), au bout de chaque axe, à l'écran (`Courbe.svelte`) et au PDF
 (`courbe-typst.ts`, chaîne Typst entre guillemets : un `#` ou un `[` ne casse pas la fiche). Refusé :
-titre vide, axe nommé deux fois, autre axe que x ou y.
+titre vide, axe nommé deux fois, autre axe que x, y ou `droite` (second axe, plus bas).
 
 **Courbe de données** (chantier [relier-points](../archive/wip/relier-points-progress.md), CM2-125, CM2-159) —
 `src/lib/ubumark/__tests__/courbe/courbe-donnees.test.ts`, `Courbe.svelte.test.ts` :
@@ -804,7 +804,7 @@ pas dans les blocs statistiques (Q1 de la phase 0, 2026-12-02).
 `src/lib/ubumark/__tests__/courbe/courbe-placer.test.ts`, `CourbePlacer.svelte.test.ts` :
 `placer: A=(2 ; 3) ; B=(-1 ; 2)` dans un ` ```courbe ` (nœud : `spec.placer`, liste de `CourbeTarget`
 `name`, `x`, `y` ; `caseIndex` lu de `case: N`, posée par le générateur ; `placer: (2 ; 3)` = un point
-au nom vide). Virgule décimale permise dans `placer:` et `grille:` (pas dans `x:` / `y:`). Refusé :
+au nom vide). Virgule décimale permise dans `placer:` et `grille:` (comme dans `x:` / `y:`). Refusé :
 plus de 6 points, nom autre qu'une lettre majuscule, nom en double, point sans nom dès qu'il y en a
 deux, nom déjà pris par `points:`, cible hors de la fenêtre ou **hors d'un nœud de la grille** (pas de
 `grille:`, sinon le pas automatique `courbeGridSteps`, le même que la grille dessinée) ; `case:` sans
@@ -812,7 +812,7 @@ deux, nom déjà pris par `points:`, cible hors de la fenêtre ou **hors d'un n�
 `CourbePlacer.svelte`, qui dessine le nœud **sans** `placer` (la cible n'entre jamais dans le DOM) et
 les points de l'élève par la prop `marks` : toucher le repère pose le point actif sur le nœud le plus
 proche (`nearestNode`), il se glisse ; toucher un point posé (moins de 18 px) le reprend ; une
-étiquette-bouton par point (`aria-pressed`, A active au départ, poser active le suivant non placé) ;
+étiquette-bouton par point quand il y en a plusieurs (`aria-pressed`, A active au départ, poser active le suivant non placé) ;
 clavier : flèches = un cran (`moveByStep`), Début = l'origine, sinon le nœud bas-gauche (`startNode`) ;
 zone `role="slider"`, `aria-valuetext` « point A en (2 ; 3) » (position de l'élève). Pas de pointillés
 de lecture vers les axes (décision Q6). Calcul pur `utils/courbe-placer.ts` : réponse `pointAnswer`
@@ -826,13 +826,15 @@ les points attendus y sont dessinés, mais par réécriture du bloc (`placer:` �
 `pointsDuRepere` de `worksheets/serie-automatismes.ts`).
 
 **Repère au corrigé dessiné** (`solution: oui`, V108, décision de David du 2026-11-28) —
-`courbe-solution.test.ts`. Avec `placer:` ou `tracer:` (refusé sans geste, ou avec `case:`) : la
+`courbe-solution.test.ts`. Avec `placer:`, `tracer:` ou `construire` (refusé sans geste, ou avec `case:`) : la
 réponse attendue est dessinée en vert, à l'écran comme au PDF, et le repère n'est plus un geste
 (`findCourbesToPlace` le saute, aucune case). Points attendus nommés ; droite (verticale comprise)
 d'un bord à l'autre et deux de ses nœuds ; flèche juste, et les pointillés d'une somme de deux
 vecteurs. Une source pour les deux rendus : `solvedOverlay` (`utils/courbe-solution.ts`), lue par
 `Courbe.svelte` (repère sans ses gestes, réponse par-dessus) et `courbe-typst.ts`. Seul écrivain :
-le corrigé d'une série d'automatismes, pour le vecteur à tracer et la droite verticale.
+le corrigé d'une série d'automatismes, pour le vecteur à tracer, la droite verticale, la courbe à
+tracer point par point et l'escalier à construire (`dessineParLeBloc` ; points à placer et autres
+droites : réécriture du bloc).
 
 **Droite à tracer** (même chantier, lot 2, 2-316, 2-445) — `courbe-tracer.test.ts`,
 `CourbeTracer.svelte.test.ts` : `tracer: y = 2x - 1` dans un ` ```courbe ` (nœud : `spec.tracer`,
@@ -946,8 +948,8 @@ rien, l'expression est la tâche (`isCurveTraceValue`, `utils/masked-value.ts`).
 (1 à 6) à la place d'`escalier` (nœud : `spec.construire`, `CourbeStaircaseToBuild` : `sequenceName`,
 `firstIndex`, `start`, `relation`, `margin`, `terms`). Seul u₀ est marqué sur l'axe des abscisses, avec la courbe
 et la droite `y = x` ; `CourbeConstruire.svelte` : l'élève touche l'axe pour poser u₁…u_N (étiquettes sous le
-repère, ◀ ▶ pour affiner), sa marche se dessine à chaque terme (`studentCobweb`). Le toucher est arrondi à 1 % de la
-largeur (`snapAbscissa`). Une case par terme. Refusé : terme (uₖ₋₁ ; uₖ) hors de la fenêtre, deux termes
+repère dès deux termes, flèches gauche / droite du clavier pour affiner), sa marche se dessine à chaque terme
+(`studentCobweb`). Le toucher est arrondi au plus à 1 % de la largeur (`snapAbscissa`). Une case par terme. Refusé : terme (uₖ₋₁ ; uₖ) hors de la fenêtre, deux termes
 consécutifs à moins de 2 marges, avec `escalier`, `placer:`, `tracer:` ou `données:` dans le même repère, deux
 suites à construire. Masquage d'évaluation : sans objet. PDF (`courbe-typst.ts`) : le repère sans l'escalier ;
 `solution: oui` dessine le vrai escalier en vert (`solutionCobweb`, `courbe-solution.ts`).
@@ -961,7 +963,8 @@ dans `angles:`, degrés compris). **24 crans de π/12.** Refusé : angle entre d
 sans nom, nom en double ou déjà pris par `points:`, plus de 8 points, `mode: interactive`, `equation:`,
 `display: table` ou `circle+table`, et un angle **déjà montré par le cercle** : par `points:` (un point
 donné au même endroit), par `angles:` ou un préréglage plus fin que les repères (`preset: sixths` avec
-`placer: M = -2*pi/3`) ; les quatre repères 0, π/2, π, 3π/2 ne comptent jamais (l'élève y place `5π/2`
+`placer: M = -2*pi/3`) ; les quatre repères 0, π/2, π, 3π/2 ne comptent jamais pour `angles:` ni pour un
+préréglage (l'élève y place `5π/2`
 ou `-π/2` sans que leur écriture soit au tableau) ; `case:` sans `placer:`. `M = ?` (énoncé d'une
 évaluation notée) : angle de remplacement, rien de vérifié. `TrigCircle.svelte` passe la main à
 `TrigPlacer.svelte`, qui dessine le nœud **sans** `placer` (l'angle attendu n'entre jamais dans le
@@ -981,6 +984,8 @@ points, l'élève fait sa croix. **Corrigé dessiné** (`solution: oui` avec `pl
 dessinent le cercle gradué et les points de `placer:` en vert, nommés, sans geste ; refusé sans
 `placer:`, avec `case:` ou un angle masqué ; un tel cercle n'est pas « à placer »
 (`findTrigCirclesToPlace` l'écarte : aucune case créée).
+
+_Vérifié le 2026-12-08._
 
 **Figure** (en-tête, `---`, puis script du DSL de `geometry-core` — doc :
 [dsl-builtins](geometrie/dsl-builtins.md)) — `src/lib/ubumark/__tests__/figure/figure-markdown-to-typst.test.ts` :
