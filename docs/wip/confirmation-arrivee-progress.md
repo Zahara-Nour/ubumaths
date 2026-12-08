@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-08, après #3768._
 
-- **État** : PR 1 mergée (#3768) : arrivée sur le tableau de bord avec la bienvenue, lien expiré expliqué. La suite (Palotin par défaut + bandeau) est devenue le chantier `palotin-par-defaut` (#3771).
+- **État** : PR 1 mergée (#3768) : arrivée sur le tableau de bord avec la bienvenue, lien expiré expliqué. La suite (Palotin par défaut + bandeau) est devenue le chantier `palotin-par-defaut` (#3771, clos, journal dans `docs/archive/wip/`).
 - **Prochaine action** : clôture (versement fait : `docs/systeme/auth.md`, `tableaux-de-bord-et-navigation.md` ; archiver ce journal) sur le go de David.
 - **En attente de David** : `deploy:prod` pour livrer #3768 ; go pour clore.
 - **Pièges en cours** : aucun.

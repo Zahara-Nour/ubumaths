@@ -2,13 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3771 et le `db:migrate`._
+_Mis à jour le 2026-12-08 : chantier CLOS, journal archivé._
 
-- **État** : #3771 mergée ; migration jouée en prod (vérifié : 0 élève sans Palotin, 22 tirés non choisis sur 81, trigger présent).
-- **Prochaine action** : après le `deploy:prod`, vérifier en prod qu'un élève neuf arrive sans quiz, avec le bandeau ; puis clôture (versement fait dans `buddy-palotins.md`, archiver ce journal). Chantier à venir (David) : refaire la page de choix du Palotin.
-- **En attente de David** : `deploy:prod` RAPIDE — d'ici là, les élèves neufs et les 22 ont un Palotin tiré sans bandeau, et un changement par l'ancien code compte comme 1er changement.
-- **Pièges en cours** : un prof garde une ligne `student_buddies` inutile (créé élève puis promu), assumé.
-- **Worktree / branche** : aucun (retirés par `pr:merger`).
+- **État** : clos. #3771 mergée, migration jouée, livrée dans la v0.134.0 ; vérifié en prod par David : un élève neuf arrive sur le tableau de bord sans quiz, avec le bandeau pour choisir son Palotin. Compte de test supprimé, aucune ligne orpheline (vérifié en lecture seule).
+- **Prochaine action** : aucune. Chantier à venir (David) : refaire la page de choix du Palotin.
+- **Versement** : `docs/systeme/buddy-palotins.md`.
 
 ## But
 
