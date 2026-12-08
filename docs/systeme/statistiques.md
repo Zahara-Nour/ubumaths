@@ -215,7 +215,8 @@ _Vérifié le 2026-12-08._
   fréquence observée de l'application Hasard de la calculatrice, qui n'affiche aucune
   probabilité théorique, [calculatrice.md](calculatrice.md)),
   `simulateSamples` / `simulateLawSamples` (N échantillons de taille n, nombre de moyennes à
-  au plus 2σ/√n de μ). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
+  au plus 2σ/√n de μ ; leur boucle, `drawSampleMeans`, sert aussi la loi retenue d'une variable
+  et le curseur n du théorème central limite, L3g ; `checkSampleCounts` dit les bornes). Bornes : `SIMULATION_LIMITS` (100 000 tirages, 10 000 pour la moyenne
   courante, 1 000 × 1 000 pour les échantillons). Les nombres des messages sont groupés par
   trois dès 5 chiffres (`100 000`, mais `1000`, règle du BIPM, `mathAST/digit-grouping.ts`).
 - Le hasard vient d'une `RandomSource` : avec une graine (`createRandomSource(seed)`), les
@@ -465,6 +466,17 @@ _Vérifié le 2026-12-08._
     dans `components/atelier/ListDotPlot.svelte` (aucun bloc de document). Au-delà de 100
     individus ou de 40 valeurs distinctes (`DOT_PLOT_LIMITS`) : refus, « Prends l'histogramme. »
     et un bouton « Voir l'histogramme ».
+    **Théorème central limite** (PR L3g, phase 0 du lot 3 § 7, Q-L3-7 (a)) : `.échantillons X 1000
+30` tire N échantillons de taille n de la **loi retenue** de X (`atelier/law-draw.ts`, mêmes
+    lois et mêmes refus que `.confiance X` : Student, khi-deux, somme refusés ; `LawDraw` porte
+    V(X)) ; « μ = E(X) = 2 » (ou « ≈ » au millième), σ, 2σ/√n et la phrase de `.échantillons L M N
+n`, gardée. Sous l'histogramme des deux écritures (`atelier/sample-means.ts`,
+    `components/atelier/SampleMeansView.svelte`) : « Courbe N(μ ; σ²/n) » ramène l'histogramme à
+    une aire de 1 (axe « Densité », `withNormalCurve` de `simulation-scene.ts`) et superpose la
+    densité normale, coupée au cadre (absente si σ = 0) ; un curseur n de 1 à 100 (jusqu'au n tapé
+    s'il est plus grand) retire les N échantillons à la même graine, classes de μ ± k·σ/√n comme la
+    ligne, la phrase « n = 7 : … » dessous ; « Revenir » remet le n tapé, « Écrire » ajoute la même
+    commande au n du curseur. Au n tapé, le dessin est celui de la ligne (même tirage).
 
 _Vérifié le 2026-12-08._
 
@@ -472,6 +484,7 @@ _Vérifié le 2026-12-08._
 
 - **Atelier** : `src/lib/atelier/desk.svelte.ts` (indicateurs, `fitAffine`, `bivariateFit`,
   `randomVariable`), `src/lib/atelier/simulate.ts` (`.simuler`, `.fréquence`, `.échantillons`),
+  `src/lib/atelier/sample-means.ts` (le curseur n et la courbe N(μ ; σ²/n) sous `.échantillons`, L3g),
   `src/lib/atelier/parse.ts` (`readListValue`), `src/lib/atelier/chart.ts`,
   `src/lib/atelier/compare.ts` (`.comparer`, de 2 à 5 séries : `summarizeList` pour le tableau et
   les cinq valeurs de chaque boîte, quartiles du programme, L3d), `src/lib/atelier/filter.ts`,
