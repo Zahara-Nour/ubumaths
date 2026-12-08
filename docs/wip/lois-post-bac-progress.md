@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-08, L3h codée (PR à ouvrir)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775 à #3784) ; L3h (`.centrer`, `.tirer`) codée et commitée sur `feat/lois-post-bac-l3h`, revue Sonnet faite (aucun bloquant), pas encore poussée.
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775 à #3784) ; L3h (`.centrer`, `.tirer`) codée et commitée sur `feat/lois-post-bac-l3h`, revue Sonnet faite (aucun bloquant), poussée (aucune PR ouverte encore).
 - **Prochaine action** : corriger le mineur de la revue (`listedLine` de `center-draw.ts` écrit `M = 0,333…` sans écran au lieu de l'entrée tapée `1/3` : écrire les entrées de la définition), pousser, ouvrir la PR, `pnpm pr:merger` ; le lot 3 est alors complet. Demander à David la suite : lot 4 (« ensuite » de D3 : hypergéométrique, Fisher, gamma, bêta) ou clôture du chantier (versement, archivage du journal ; mesures de l'étude Rust/WASM à refaire à la clôture).
 - **En attente de David** : la suite après le lot 3.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le texte d'une ligne lu par `calc` commence par « --> » (pas d'ancre `^`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
