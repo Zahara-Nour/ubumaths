@@ -260,7 +260,9 @@ describe('loi hypergéométrique H(N ; K ; n), exacte', () => {
 		expect(hypergeometricParameterError(32, 40, 5)).toBe(usage);
 		expect(hypergeometricParameterError(32, 4, 33)).toBe(usage);
 		expect(hypergeometricParameterError(32, 4.5, 5)).toBe(usage);
-		expect(hypergeometricParameterError(0, 0, 0)).toBe(usage);
+		expect(hypergeometricParameterError(0, 0, 0)).toBe(
+			'H(N ; K ; n) : N, le nombre d’individus, vaut au moins 1.'
+		);
 		expect(hypergeometricParameterError(32, -1, 5)).toBe(usage);
 		expect(hypergeometricParameterError(1001, 4, 5)).toBe('H(N ; K ; n) : N au plus 1000.');
 	});

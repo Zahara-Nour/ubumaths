@@ -1336,6 +1336,15 @@ Danse = 7            ```                                     ```
   paramètre si petit que la masse est collée à 0 avec `diagramme: oui` (bord droit du cadre
   sous 0,5 : `twoParameterFrameHigh`, la même borne que le cadre), ` ```simulation ` —
   `src/lib/ubumark/__tests__/stat-chart/lois-lot4.test.ts`.
+- ` ```loi ` de la loi hypergéométrique (PR L4b-H, 2026-12-09) : `X ~ H(32 ; 4 ; 5)` ou
+  `Hypergéométrique(32 ; 4 ; 5)` (`LawData.hypergeometric` : `population`, `successes`,
+  `draws`, `queries`, `chart`). `checkHypergeometric` reprend le chemin de la loi uniforme
+  discrète (`probabilités:` exactes, `P(A | B)`, `masquer:`) ; `seuil:`, `intervalle:`,
+  `jusqu'à:` et ` ```simulation ` refusés. Scène `buildHypergeometricScene` : tableau et bâtons
+  exacts, titre « H(10 ; 10 ; 5), X = 5 à coup sûr » quand une seule valeur est possible ;
+  quantiles par `hypergeometricAdapter` ; somme par `finiteOf` (`law-sum.ts`). `approximation: B`
+  (`law-approximation.ts`) : B(n ; K/N), bâtons hachurés de 0 à n (`approximationWindow`), la
+  condition n ⩽ N/10 dans l'annonce — `src/lib/ubumark/__tests__/stat-chart/hypergeometrique.test.ts`.
 - ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
   2026-12-06) : `P(X ⩽ ?) = 0,95`, `<`, `⩾`, `>`, ou `P(? ⩽ X ⩽ ?) = 0,95` (deux « ? », même
   risque de chaque côté) ; toutes les lois, la loi donnée par un tableau comprise. Parseur :

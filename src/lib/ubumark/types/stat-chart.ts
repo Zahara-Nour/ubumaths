@@ -248,6 +248,22 @@ export interface LawData {
 		/** `répartition: oui` : la fonction de répartition F */
 		cdf: boolean;
 	} | null;
+	/**
+	 * Loi hypergéométrique (`X ~ H(N ; K ; n)`, chantier lois-post-bac, L4b-H) :
+	 * valeurs de max(0, n − (N − K)) à min(n, K), probabilités exactes ; sinon
+	 * null ou absente
+	 */
+	hypergeometric?: {
+		/** N, la taille de la population */
+		population: number;
+		/** K, le nombre de succès dans la population */
+		successes: number;
+		/** n, le nombre de tirages sans remise */
+		draws: number;
+		places: number;
+		queries: QueryInterval[];
+		chart: boolean;
+	} | null;
 	/** Loi uniforme discrète (`X ~ U(a ; b)`, manche 13) : valeurs a à b ; sinon null */
 	uniform: {
 		a: number;
@@ -301,12 +317,17 @@ export interface LawApproximation {
 	law:
 		| { family: 'normal'; mu: string; variance: string }
 		| { family: 'poisson'; lambda: string }
+		/** `approximation: B` d'une loi hypergéométrique (L4b-H) : B(n ; K/N) */
+		| { family: 'binomial'; n: number; p: string }
 		| { family: 'student'; nu: string }
 		| { family: 'chi-squared'; nu: string };
 	/** Sa variable (`.approcher T par Z`), sinon null */
 	variable: string | null;
-	/** Paramètres choisis : même espérance et même variance (N), même espérance (P) ; null : écrits */
-	chosen: 'moments' | 'expectation' | null;
+	/**
+	 * Paramètres choisis : même espérance et même variance (N), même espérance
+	 * (P), les mêmes tirages avec remise (B, L4b-H) ; null : écrits
+	 */
+	chosen: 'moments' | 'expectation' | 'with-replacement' | null;
 	/** `diagramme: oui` : les deux lois superposées */
 	drawn: boolean;
 }

@@ -119,6 +119,12 @@ import {
 } from '#lib/statistics/binomial.ts';
 import { roundExact, roundNumber } from '#lib/statistics/rounding.ts';
 import {
+	hypergeometricDistribution,
+	hypergeometricMoments,
+	hypergeometricTails,
+	type HypergeometricDistribution
+} from '#lib/statistics/hypergeometric.ts';
+import {
 	geometricConditional,
 	geometricMoments,
 	GEOMETRIC_MAX_K,
@@ -2975,6 +2981,75 @@ function buildUniformScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 	};
 }
 
+/** P(X ∈ E) pour X ~ H(N ; K ; n) : les numérateurs des valeurs de E, sur C(N, n) */
+function hypergeometricCount(
+	distribution: HypergeometricDistribution,
+	contains: (k: number) => boolean
+): { num: bigint; den: bigint } {
+	let num = 0n;
+	distribution.numerators.forEach((value, i) => {
+		if (contains(distribution.lowest + i)) num += value;
+	});
+	return { num, den: distribution.denominator };
+}
+
+/**
+ * Loi hypergéométrique (`X ~ H(N ; K ; n)`, L4b-H) : comme la loi binomiale,
+ * valeurs de max(0, n − (N − K)) à min(n, K), probabilités exactes ; une seule
+ * valeur possible (K = 0, K = N, n = N…) : dite dans le titre
+ */
+function buildHypergeometricScene(
+	spec: StatChartSpec,
+	law: LawData,
+	locale: ContentLocale
+): LawScene {
+	const hyper = law.hypergeometric!;
+	const distribution = hypergeometricDistribution(hyper.population, hyper.successes, hyper.draws);
+	const text = STAT_TEXT[locale].law;
+	const name = text.hypergeometric(hyper.population, hyper.successes, hyper.draws);
+	const certain = distribution.lowest === distribution.highest;
+	const title = text.title(
+		law.variable,
+		certain ? `${name}, ${text.certain(law.variable, distribution.lowest)}` : name
+	);
+	const tableHidden = law.values.length > STAT_CHART_LIMITS.binomialTableValues;
+	const exact = tableHidden
+		? []
+		: distribution.numerators.map((num) => ({ num, den: distribution.denominator }));
+	const values = law.values.map((v) => asWritten(v, locale));
+	const moments = hypergeometricMoments(distribution);
+	const answers = hyper.queries.map((query) =>
+		conditional((contains) => hypergeometricCount(distribution, contains), query)
+	);
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [
+			...namedMomentLines(law, moments, false, locale),
+			...hyper.queries.map((query, i) =>
+				queryLine(query.display, answers[i], hyper.places, locale, true)
+			)
+		],
+		// Sans arrondi : l'Atelier range `A = P(X ⩽ 1)` en fraction
+		indicatorValues: [...momentValues(law, moments), ...answers.map(fractionValue)],
+		variable: law.variable,
+		values,
+		probabilities: namedCells(law, exact, hyper.places, locale),
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden,
+		...(hyper.chart &&
+			!tableHidden && {
+				chart: lawBars(spec, values, exact, hyper.places, law.variable, locale)
+			}),
+		vertical:
+			values.reduce((width, v) => width + Math.max(v.length, hyper.places + 2) + 1, 0) >
+			BINOMIAL_ROW_CHARACTERS
+	};
+}
+
 // ============================================================================
 // LOIS À DENSITÉ (manche 13, PR b)
 // ============================================================================
@@ -4183,6 +4258,18 @@ function cursorTailLaw(law: LawData): { law: TailLaw; places: number } | null {
 		const lambda = Fraction.parse(law.poisson.lambda)?.toNumber() ?? 1;
 		return { law: poissonTailLaw(lambda), places: law.poisson.places };
 	}
+	if (law.hypergeometric) {
+		const { population, successes, draws, places } = law.hypergeometric;
+		const distribution = hypergeometricDistribution(population, successes, draws);
+		return {
+			law: {
+				tails: hypergeometricTails(distribution),
+				support: { low: distribution.lowest, high: distribution.highest },
+				discrete: true
+			},
+			places
+		};
+	}
 	if (law.geometric) {
 		// P(X > k) = (1 − p)^k, à partir de 1
 		const logQ = Math.log1p(-(Fraction.parse(law.geometric.p)?.toNumber() ?? 0));
@@ -4442,8 +4529,8 @@ function approximationOverlay(
 	}
 	const height = bars.pixelSize.height;
 	const center = (bar: SceneBar) => (bar.left + bar.right) / 2;
-	if (approximating.family === 'poisson') {
-		// Deux bâtons par valeur : la loi exacte, puis celle de Poisson, hachurée
+	if (approximating.family === 'poisson' || approximating.family === 'binomial') {
+		// Deux bâtons par valeur : la loi exacte, puis celle qui approche (Poisson, B), hachurée
 		const split = bars.bars.flatMap((bar, i) => {
 			const middle = center(bar);
 			const mass = approximatingMass(approximating, values[i]);
@@ -4518,6 +4605,7 @@ function buildLawBase(spec: StatChartSpec, locale: ContentLocale): LawScene {
 	if (law.binomialFloat != null) return buildBinomialFloatScene(spec, law, locale);
 	if (law.geometric !== null) return buildGeometricScene(spec, law, locale);
 	if (law.poisson != null) return buildPoissonScene(spec, law, locale);
+	if (law.hypergeometric != null) return buildHypergeometricScene(spec, law, locale);
 	if (law.uniform !== null) return buildUniformScene(spec, law, locale);
 	if (law.density !== null) return buildDensityScene(spec, law, locale);
 	const spoken = CROSS_TABLE_SPOKEN[locale];

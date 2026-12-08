@@ -1327,6 +1327,8 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	fisher: lawLine('fisher'),
 	gamma: lawLine('gamma'),
 	beta: lawLine('beta'),
+	// L4b-H : H(N ; K ; n) ; même chemin
+	hypergeometric: lawLine('hypergeometric'),
 	// `.approcher X par N` (L1d) : la loi retenue de X, approchée ; même chemin
 	approximate: lawLine('approximate'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;

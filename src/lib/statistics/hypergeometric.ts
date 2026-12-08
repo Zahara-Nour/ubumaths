@@ -69,6 +69,10 @@ export function hypergeometricParameterError(
 	draws: number
 ): string | null {
 	const integers = [population, successes, draws].every((value) => Number.isInteger(value));
+	// N = 0 remplit K ⩽ N et n ⩽ N : la phrase de la phase 0 ne dirait pas pourquoi (revue L4b-H)
+	if (integers && population === 0 && successes === 0 && draws === 0) {
+		return 'H(N ; K ; n) : N, le nombre d’individus, vaut au moins 1.';
+	}
 	if (
 		!integers ||
 		population < 1 ||
@@ -152,5 +156,37 @@ export function hypergeometricMoments(law: HypergeometricDistribution): RandomVa
 		variance,
 		deviation: Math.sqrt(variance.toNumber()),
 		exactDeviation: variance.sqrt()
+	};
+}
+
+/** num/den en flottant, même quand les deux dépassent les flottants (C(N, n) géant) */
+function ratio(num: bigint, den: bigint): number {
+	const shift = BigInt(Math.max(0, den.toString(2).length - 1000));
+	return Number(num >> shift) / Number(den >> shift);
+}
+
+/**
+ * P(X ⩽ x) et P(X > x) en flottants (k non entier : P(X ⩽ ⌊x⌋)), chaque queue
+ * sommée à part : pas de 1 − (presque 1) qui perdrait les petites (L4b-H,
+ * approximation et quantiles)
+ */
+export function hypergeometricTails(
+	law: HypergeometricDistribution
+): (x: number) => { lower: number; upper: number } {
+	const below: bigint[] = [];
+	let sum = 0n;
+	for (const value of law.numerators) {
+		sum += value;
+		below.push(sum);
+	}
+	return (x) => {
+		const k = Math.floor(x);
+		if (k < law.lowest) return { lower: 0, upper: 1 };
+		if (k >= law.highest) return { lower: 1, upper: 0 };
+		const lower = below[k - law.lowest];
+		return {
+			lower: ratio(lower, law.denominator),
+			upper: ratio(law.denominator - lower, law.denominator)
+		};
 	};
 }

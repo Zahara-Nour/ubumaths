@@ -111,7 +111,7 @@ describe('les erreurs', () => {
 
 	it('une loi inconnue : les lettres des lois', () => {
 		expect(answer('X ~ Z(3)')).toBe(
-			'REFUS « Z » n’est pas une loi : écris B, G, U, E, N, P, T, χ², F, Γ ou Bêta, par exemple X ~ B(10 ; 0,5)'
+			'REFUS « Z » n’est pas une loi : écris B, G, U, H, E, N, P, T, χ², F, Γ ou Bêta, par exemple X ~ B(10 ; 0,5)'
 		);
 	});
 });

@@ -65,13 +65,13 @@ le module voulu.
 | `src/lib/statistics/gamma.ts`                   | Γ(k ; λ), forme k et **intensité** λ (Γ(1 ; λ) = E(λ), Γ(ν/2 ; 1/2) = χ²(ν)) : densité, queues, encadrement, quantile (L4a)                                                                                         |
 | `src/lib/statistics/beta.ts`                    | Bêta(a ; b) sur [0 ; 1] : densité, queues, encadrement, quantile cherché sur la cote x/(1 − x) ; fonctions « de la cote » reprises par Fisher (L4a)                                                                 |
 | `src/lib/statistics/two-parameter-densities.ts` | Fisher, gamma, bêta derrière une seule porte (L4b) : densité, queues, quantile, support, moments exacts (E de F pour d₂ > 2, V pour d₂ > 4), lois du cours qu'elles sont aussi (`twoParameterAlias`), bords infinis |
-| `src/lib/statistics/hypergeometric.ts`          | H(N ; K ; n) exacte (n tirages sans remise parmi N dont K succès, N ⩽ 1000) : P(X = k) sur le dénominateur C(N, n), tableau, E, V, refus des paramètres (L4a)                                                       |
+| `src/lib/statistics/hypergeometric.ts`          | H(N ; K ; n) exacte (n tirages sans remise parmi N dont K succès, N ⩽ 1000) : P(X = k) sur le dénominateur C(N, n), tableau, E, V, refus des paramètres (L4a) ; queues en flottants (L4b-H)                         |
 | `src/lib/statistics/binomial-float.ts`          | B(n ; p) en flottants pour 1000 < n ⩽ 1 000 000 : P(X = k), queues, encadrement, quantile                                                                                                                           |
 | `src/lib/statistics/law-events.ts`              | Un événement d'une loi en flottants ET son contraire, chacun par ses queues ; P(A \| B), valeur absolue                                                                                                             |
 | `src/lib/statistics/probability-text.ts`        | Écrire une probabilité loin du centre : « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ; `scientificNumberText` : tout nombre non nul, « 1,0 × 10⁻²² », « −2,7 × 10²² »                          |
 | `src/lib/statistics/law-sum.ts`                 | Loi de X + Y (X, Y finies, indépendantes) par toutes les paires, sur dénominateurs communs (`finiteLawSum`)                                                                                                         |
 | `src/lib/statistics/law-quantile.ts`            | Quantiles `P(X ⩽ ?) = p` d'une loi discrète (`PointLaw`) : flottants pour chercher, fractions pour trancher                                                                                                         |
-| `src/lib/statistics/approximation.ts`           | Approcher une loi : N et P choisies (mêmes moments), queues des deux lois, correction de continuité                                                                                                                 |
+| `src/lib/statistics/approximation.ts`           | Approcher une loi : N et P choisies (mêmes moments), B(n ; K/N) pour H (L4b-H), queues des deux lois, correction de continuité                                                                                      |
 | `src/lib/statistics/quantile-text.ts`           | Les lignes de réponse d'un quantile : « P(Y ⩽ a) = 0,95 pour a ≈ 1,645 », « plus petit k tel que … »                                                                                                                |
 | `src/lib/statistics/sample.ts`                  | Un échantillon pour l'inférence : n, x̄ et **s** (division par n − 1, D1) ; différences appariées                                                                                                                    |
 | `src/lib/statistics/hypothesis-tests.ts`        | Tests : proportion(s), moyenne z, Student (un, deux, apparié), khi-deux ; p-valeur, valeur critique                                                                                                                 |
@@ -193,6 +193,16 @@ Toutes rendent leurs moments sous la forme `RandomVariableLaw` : `expectation` e
   uniforme sur [0 ; 1] ». Une courbe qui part de l'infini (d₁ < 2, k < 1, a < 1, b < 1) est
   coupée au haut du cadre, par le bord où elle monte. Pas de tirage ni de loi d'une somme (E et
   V seulement), Q-L4-4 ; `.approcher G par N` marche (même E et même V).
+- **Hypergéométrique** (lot 4, PR L4a pour le calcul, L4b-H pour le bloc et l'Atelier,
+  2026-12-09) : `hypergeometric.ts`, exacte (BigInt sur C(N, n)) ; `hypergeometricTails` donne
+  les queues en flottants, chacune sommée à part (approximation, curseur de F, quantiles). Au
+  bloc ```loi : `X ~ H(N ; K ; n)` ou `Hypergéométrique(…)`, N, K, n entiers, K ⩽ N, n ⩽ N,
+  N ⩽ 1 000 ; valeurs de max(0, n − (N − K)) à min(n, K), tableau et bâtons comme la loi
+  binomiale (`LawData.hypergeometric`) ; une seule valeur possible : « X = 5 à coup sûr » dans
+  le titre. Loi finie à part entière : somme `S = X + Y`, tirages (`.confiance X`,
+  `.échantillons X`), `.test adéquation ; L ; X`. Approchée par B(n ; K/N) (`approximation: B`,
+  `chooseBinomial`, Q-L4-3 (a)) : bâtons hachurés de 0 à n, et la condition usuelle n ⩽ N/10
+  rappelée dans l'annonce, « non remplie » quand elle ne l'est pas ; N et P l'approchent aussi.
 - **Somme de deux lois finies** (`law-sum.ts`, PR L1e, 2026-12-06) : `finiteLawSum(x, y,
 maxValues)` additionne chaque paire de valeurs, garde les numérateurs sur un dénominateur commun
   et ne réduit qu'une fois par valeur de S ; au-delà de `maxValues` valeurs distinctes, il rend
@@ -356,6 +366,8 @@ _Vérifié le 2026-12-08._
     phase 0 § 4, Q-L1-5 (a)) : `approximation.ts`. N : la loi normale de même espérance et même
     variance (refusée pour une loi déjà normale, T(ν) avec ν ⩽ 2, F(d₁ ; d₂) avec d₂ ⩽ 4, une loi d'une seule valeur) ;
     P : la loi de Poisson de même espérance (lois à valeurs entières seulement, espérance > 0).
+    B (PR L4b-H) : B(n ; K/N) pour H(N ; K ; n) seulement, les mêmes tirages avec remise, la
+    condition n ⩽ N/10 dite ; la binomiale qui approche se dessine en bâtons hachurés, comme P.
     Pas de règle « valable si n ⩾ 30 » : l'écart est affiché, à deux chiffres significatifs, lu
     sur les événements contraires quand la probabilité dépasse ½ (P(X ⩽ 60) pour B(100 ; 0,3) :
     1,4 × 10⁻¹⁰ contre 2,9 × 10⁻¹¹, sans soustraction à 1). D'une loi à valeurs entières vers
@@ -482,7 +494,7 @@ _Vérifié le 2026-12-08._
     et un bouton « Voir l'histogramme ».
     **Théorème central limite** (PR L3g, phase 0 du lot 3 § 7, Q-L3-7 (a)) : `.échantillons X 1000
 30` tire N échantillons de taille n de la **loi retenue** de X (`atelier/law-draw.ts`, mêmes
-    lois et mêmes refus que `.confiance X` : Student, khi-deux, Fisher, gamma, bêta, somme refusés ; `LawDraw` porte
+    lois et mêmes refus que `.confiance X` : Student, khi-deux, Fisher, gamma, bêta, somme refusés ; H(N ; K ; n) tirée par ses probabilités exactes ; `LawDraw` porte
     V(X)) ; « μ = E(X) = 2 » (ou « ≈ » au millième), σ, 2σ/√n et la phrase de `.échantillons L M N
 n`, gardée. Sous l'histogramme des deux écritures (`atelier/sample-means.ts`,
     `components/atelier/SampleMeansView.svelte`) : « Courbe N(μ ; σ²/n) » ramène l'histogramme à

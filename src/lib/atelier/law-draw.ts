@@ -21,6 +21,11 @@ import { binomialMassFloat } from '#lib/statistics/binomial-float.ts';
 import { normalQuantile } from '#lib/statistics/density.ts';
 import { Fraction } from '#lib/statistics/fraction.ts';
 import { poissonMass } from '#lib/statistics/poisson.ts';
+import {
+	hypergeometricDistribution,
+	hypergeometricMoments,
+	hypergeometricTable
+} from '#lib/statistics/hypergeometric.ts';
 import type { RandomSource } from '#lib/utils/random.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import type { LawData } from '#lib/ubumark/types/stat-chart.ts';
@@ -110,7 +115,7 @@ function windowDraw(
 
 /** La loi d'une tête lue, ou le refus qui dit pourquoi */
 function drawOfLaw(variable: string, law: LawData): LawDraw | string {
-	const notDrawn = `La loi de ${variable} ne se tire pas encore ici : prends une loi en tableau, binomiale, géométrique, de Poisson, uniforme, exponentielle ou normale.`;
+	const notDrawn = `La loi de ${variable} ne se tire pas encore ici : prends une loi en tableau, binomiale, hypergéométrique, géométrique, de Poisson, uniforme, exponentielle ou normale.`;
 	const tooWide = `La loi de ${variable} prend trop de valeurs pour être tirée ici.`;
 	if (law.sum !== undefined) {
 		return `${variable} est une somme de deux lois : elle ne se tire pas encore ici. Écris sa loi en tableau (.loi ${variable} …), ou prends une autre loi.`;
@@ -142,6 +147,22 @@ function drawOfLaw(variable: string, law: LawData): LawDraw | string {
 			},
 			mean: 1 / p,
 			variance: (1 - p) / (p * p),
+			normal: false
+		};
+	}
+	if (law.hypergeometric != null) {
+		// L4b-H : au plus 1 001 valeurs, toutes tirées par leurs probabilités exactes
+		const { population, successes, draws } = law.hypergeometric;
+		const distribution = hypergeometricDistribution(population, successes, draws);
+		const table = hypergeometricTable(distribution);
+		const moments = hypergeometricMoments(distribution);
+		return {
+			draw: cumulativeDraw(
+				table.values.map((value) => value.toNumber()),
+				table.probabilities.map((p) => p.toNumber())
+			),
+			mean: moments.expectation.toNumber(),
+			variance: moments.variance.toNumber(),
 			normal: false
 		};
 	}

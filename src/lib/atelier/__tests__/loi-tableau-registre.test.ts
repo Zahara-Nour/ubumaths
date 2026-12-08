@@ -144,7 +144,9 @@ describe('.loi : limites et refus, la phrase du bloc mot pour mot', () => {
 	});
 
 	it('sans loi, le refus cite aussi .loi', () => {
-		expect(inAtelier('E(Y)')).toContain('.khideux, .fisher, .gamma, .bêta, .loi)');
+		expect(inAtelier('E(Y)')).toContain(
+			'.khideux, .fisher, .gamma, .bêta, .hypergéométrique, .loi)'
+		);
 	});
 });
 
