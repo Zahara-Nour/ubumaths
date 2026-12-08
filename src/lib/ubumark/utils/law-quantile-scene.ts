@@ -24,6 +24,10 @@ import { poissonTails } from '#lib/statistics/poisson.ts';
 import { normalQuantile, normalQuantileOf, exponentialQuantile } from '#lib/statistics/density.ts';
 import { studentQuantile } from '#lib/statistics/student.ts';
 import { chiSquaredQuantile } from '#lib/statistics/chi-squared.ts';
+import {
+	twoParameterLawOf,
+	twoParameterQuantile
+} from '#lib/statistics/two-parameter-densities.ts';
 import type { Tail, TailPair } from '#lib/statistics/tails.ts';
 import {
 	betweenQuantile,
@@ -317,6 +321,16 @@ function densityAdapter(
 			case 'chi-squared': {
 				const nu = (Fraction.parse(law.nu) ?? Fraction.ONE).toNumber();
 				return { value: chiSquaredQuantile(nu, tail, level) };
+			}
+			// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) ; Bêta(a ; a) est symétrique : la médiane vaut 1/2
+			case 'fisher':
+			case 'gamma':
+			case 'beta': {
+				const shaped = twoParameterLawOf(law);
+				if (law.family === 'beta' && p.equals(HALF) && shaped.first.equals(shaped.second)) {
+					return { value: 0.5, exact: exactText(HALF, locale) };
+				}
+				return { value: twoParameterQuantile(shaped, tail, level) };
 			}
 			case 'exponential': {
 				const lambda = Fraction.parse(law.lambda) ?? Fraction.ONE;

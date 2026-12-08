@@ -264,6 +264,38 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		}
 	],
 	[
+		// Lot 4 (lois-post-bac, L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)
+		'fisher',
+		{
+			french: 'fisher',
+			section: 'probabilites',
+			description: 'Loi de Fisher F(d₁ ; d₂) : courbe, E, V, σ, probabilités',
+			example: '.fisher F 3 20 P(F > 3,1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'gamma',
+		{
+			french: 'gamma',
+			section: 'probabilites',
+			description:
+				'Loi gamma Γ(k ; λ), de forme k et d’intensité λ : courbe, E, V, σ, probabilités',
+			example: '.gamma G 2 3 P(G ⩽ 1)',
+			exampleSetup: {}
+		}
+	],
+	[
+		'beta',
+		{
+			french: 'bêta',
+			section: 'probabilites',
+			description: 'Loi bêta Bêta(a ; b) : courbe sur [0 ; 1], E, V, σ, probabilités',
+			example: '.bêta Y 2 5 P(Y ⩽ 0,5)',
+			exampleSetup: {}
+		}
+	],
+	[
 		// `.approcher X par N` (chantier lois-post-bac, L1d) : deux lois superposées
 		'approximate',
 		{
@@ -655,6 +687,9 @@ export const ATELIER_ONLY_COMMANDS: ReadonlySet<string> = new Set([
 	'poisson',
 	'student',
 	'chisquared',
+	'fisher',
+	'gamma',
+	'beta',
 	'approximate'
 ]);
 

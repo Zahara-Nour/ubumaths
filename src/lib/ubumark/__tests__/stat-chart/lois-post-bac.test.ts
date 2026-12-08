@@ -189,7 +189,7 @@ describe('loi du khi-deux : K ~ χ²(ν)', () => {
 	it('refus : ν négatif ; pas de simulation', () => {
 		expect(refusal('K ~ χ²(-1)')).toBe('Ligne 1 : χ²(ν) : ν est un nombre strictement positif');
 		expect(parseStatChartContent('simulation', 'K ~ χ²(3)').errors[0]?.message).toBe(
-			'Ligne 1 : pas encore de simulation pour les lois P(λ), T(ν) et χ²(ν)'
+			'Ligne 1 : pas encore de simulation pour les lois P(λ), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ) et Bêta(a ; b)'
 		);
 	});
 });

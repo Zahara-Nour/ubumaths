@@ -1323,6 +1323,10 @@ const SIMULATIONS: Readonly<Record<string, DataCommand>> = {
 	poisson: lawLine('poisson'),
 	student: lawLine('student'),
 	chisquared: lawLine('chisquared'),
+	// Lot 4 (L4b) : F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) ; même chemin
+	fisher: lawLine('fisher'),
+	gamma: lawLine('gamma'),
+	beta: lawLine('beta'),
 	// `.approcher X par N` (L1d) : la loi retenue de X, approchée ; même chemin
 	approximate: lawLine('approximate'),
 	// `.tabuler f` (tableur, lot 3) : lit un NOM de fonction, écrit dans la grille ;

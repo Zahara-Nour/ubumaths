@@ -23,6 +23,9 @@ export type LawCommandName =
 	| 'poisson'
 	| 'student'
 	| 'chisquared'
+	| 'fisher'
+	| 'gamma'
+	| 'beta'
 	| 'approximate';
 
 // =============================================================================
@@ -44,13 +47,17 @@ export const LAW_COMMAND_NAMES: ReadonlySet<string> = new Set<LawCommandName>([
 	'poisson',
 	'student',
 	'chisquared',
+	// F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (lot 4, L4b)
+	'fisher',
+	'gamma',
+	'beta',
 	// `.approcher X par N` (L1d) : réécrit la loi retenue de X, approchée
 	'approximate'
 ]);
 
 /** Une ligne qui commence par une commande de loi */
 const LAW_COMMAND_LINE =
-	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution|poisson|student|chisquared|approximate)(?=\s|$)/i;
+	/^\s*\.(binomial|geometric|uniform|exponential|gaussian|distribution|poisson|student|chisquared|fisher|gamma|beta|approximate)(?=\s|$)/i;
 
 /** La tête retenue d'une loi donnée par un tableau : `X = 1 ; 2 ; 3`, puis `P = …` (K12b) */
 const TABLE_HEAD = /^([A-Z]) = (.*)\nP = (.*)$/;
@@ -119,7 +126,13 @@ const DECLARED_FAMILIES: Readonly<Record<string, LawCommandName>> = {
 	student: 'student',
 	'χ²': 'chisquared',
 	khideux: 'chisquared',
-	'khi-deux': 'chisquared'
+	'khi-deux': 'chisquared',
+	// Lot 4 (L4b) : `F ~ F(3 ; 20)`, `G ~ Γ(2 ; 3)`, `Y ~ Bêta(2 ; 5)` — jamais B(a ; b), la binomiale
+	F: 'fisher',
+	fisher: 'fisher',
+	Γ: 'gamma',
+	gamma: 'gamma',
+	beta: 'beta'
 };
 
 /** L'écriture du cours de chaque loi, pour les refus */
@@ -131,7 +144,10 @@ const DECLARED_FORMS: Readonly<Partial<Record<LawCommandName, string>>> = {
 	gaussian: 'N(μ ; σ²), par exemple Y ~ N(0 ; 1)',
 	poisson: 'P(λ), par exemple X ~ P(3)',
 	student: 'T(ν), par exemple T ~ T(10)',
-	chisquared: 'χ²(ν), par exemple K ~ χ²(4)'
+	chisquared: 'χ²(ν), par exemple K ~ χ²(4)',
+	fisher: 'F(d₁ ; d₂), par exemple F ~ F(3 ; 20)',
+	gamma: 'Γ(k ; λ), par exemple G ~ Γ(2 ; 3)',
+	beta: 'Bêta(a ; b), par exemple Y ~ Bêta(2 ; 5)'
 };
 
 /** Le nombre de paramètres de chaque loi déclarée (un intervalle compte pour un) */
@@ -143,7 +159,10 @@ const DECLARED_ARITY: Readonly<Partial<Record<LawCommandName, number>>> = {
 	gaussian: 2,
 	poisson: 1,
 	student: 1,
-	chisquared: 1
+	chisquared: 1,
+	fisher: 2,
+	gamma: 2,
+	beta: 2
 };
 
 /** Les commandes de la console, en français (`.binomiale X 10 0,5`) */
@@ -155,7 +174,10 @@ export const FRENCH_LAW_COMMANDS: Readonly<Partial<Record<LawCommandName, string
 	gaussian: 'normale',
 	poisson: 'poisson',
 	student: 'student',
-	chisquared: 'khideux'
+	chisquared: 'khideux',
+	fisher: 'fisher',
+	gamma: 'gamma',
+	beta: 'beta'
 };
 
 /** Une comparaison dans un paramètre : `X ~ P(X ⩽ 3)` n'est pas une loi */
@@ -213,7 +235,7 @@ export function isLawLine(line: string): boolean {
 
 /**
  * L'écriture du champ ramenée à celle du cours : `\left(`, `{,}`, `\sim`,
- * `\text{binomiale}`, `\chi^2`, `\mathcal{B}`.
+ * `\text{binomiale}`, `\chi^2`, `\mathcal{B}`, `\Gamma` (L4b).
  */
 function courseWriting(input: string): string {
 	return input
@@ -224,6 +246,7 @@ function courseWriting(input: string): string {
 		.replace(/\\(?:text|mathrm|operatorname|mathcal)\{([^{}]*)\}/g, '$1')
 		.replace(/\\chi\s*\^\s*(?:2|\{2\})/g, 'χ²')
 		.replace(/χ\s*\^\s*(?:2|\{2\})/g, 'χ²')
+		.replace(/\\Gamma(?![a-zA-Z])\s*/g, 'Γ')
 		.replace(/\\sim(?![a-z])|\\~/g, ' ~ ')
 		.replace(/\s+/g, ' ')
 		.trim();
@@ -282,7 +305,7 @@ export function lawDeclarationOf(
 	}
 	if (family === undefined) {
 		return {
-			refusal: `« ${name} » n’est pas une loi : écris B, G, U, E, N, P, T ou χ², par exemple ${variable.toUpperCase()} ~ B(10 ; 0,5)`
+			refusal: `« ${name} » n’est pas une loi : écris B, G, U, E, N, P, T, χ², F, Γ ou Bêta, par exemple ${variable.toUpperCase()} ~ B(10 ; 0,5)`
 		};
 	}
 	if (variable !== variable.toUpperCase()) {

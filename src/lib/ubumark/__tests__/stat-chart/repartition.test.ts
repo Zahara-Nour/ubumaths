@@ -171,7 +171,7 @@ describe('refus', () => {
 
 	it('loi donnée par un tableau : pas de dessin, donc pas de F', () => {
 		expect(refusal('X = 1 ; 2 ; 3\nP = 0,2 ; 0,5 ; 0,3\nrépartition: oui')).toBe(
-			'Ligne 3 : répartition : seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν)) ou la loi d’une somme'
+			'Ligne 3 : répartition : seulement avec une loi nommée (B(n ; p), G(p), U, P(λ), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b)) ou la loi d’une somme'
 		);
 	});
 });

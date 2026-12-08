@@ -19,6 +19,7 @@ import type { CourbeColor, CourbeSize } from './courbe';
 import type { NamedColor } from '#lib/theme/named-colors.ts';
 import type { LawIndicator } from '#lib/statistics/format.ts';
 import type { VariableChange } from '#lib/statistics/variable-change.ts';
+import type { TwoParameterFamily } from '#lib/statistics/two-parameter-densities.ts';
 
 // ============================================================================
 // VALEURS
@@ -232,7 +233,12 @@ export interface LawData {
 			/** `T ~ T(ν)`, loi de Student, ν réel > 0 (L1b, Q-L1-2) */
 			| { family: 'student'; nu: string }
 			/** `K ~ χ²(ν)`, loi du khi-deux, ν réel > 0 (L1b) */
-			| { family: 'chi-squared'; nu: string };
+			| { family: 'chi-squared'; nu: string }
+			/**
+			 * `F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)`, `Y ~ Bêta(a ; b)` (L4b) : `first`
+			 * (d₁, k, a) et `second` (d₂, λ, b), réels > 0
+			 */
+			| { family: TwoParameterFamily; first: string; second: string };
 		places: number;
 		queries: DensityQuery[];
 		/** `diagramme: oui` : la courbe de densité */

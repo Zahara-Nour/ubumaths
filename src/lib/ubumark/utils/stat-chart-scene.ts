@@ -37,7 +37,7 @@ import type {
 	QueryInterval
 } from '../types/stat-chart';
 import { STAT_CHART_LIMITS } from '../types/stat-chart';
-import { SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
+import { blockNumber, SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
 import type { CourbeColor } from '../types/courbe';
 import type { MosaicScene } from './mosaic-scene';
 import type { ContentLocale } from '#lib/types/locale.ts';
@@ -144,6 +144,19 @@ import {
 	chiSquaredQuantile,
 	chiSquaredTails
 } from '#lib/statistics/chi-squared.ts';
+import {
+	hasTwoParameters,
+	twoParameterAlias,
+	twoParameterFrameHigh,
+	twoParameterDensity,
+	twoParameterInfiniteEdges,
+	twoParameterLawOf,
+	twoParameterMoments,
+	twoParameterQuantile,
+	twoParameterSupport,
+	twoParameterTails,
+	type TwoParameterLaw
+} from '#lib/statistics/two-parameter-densities.ts';
 import { binomialTailsFloat } from '#lib/statistics/binomial-float.ts';
 import { eventProbability, type LawEvent, type TailLaw } from '#lib/statistics/law-events.ts';
 import {
@@ -2969,6 +2982,12 @@ function buildUniformScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 /** Points de la courbe exponentielle, et de son aire */
 const DENSITY_SAMPLES = 60;
 
+/**
+ * Les lois du lot 4 (L4b) : F(3 ; 20) monte en √x depuis 0, Bêta(0,5 ; 0,5)
+ * descend en 1/√x ; 60 points y dessinent des angles
+ */
+const FINE_DENSITY_SAMPLES = 240;
+
 /** Arrondi « joli » vers le haut : 1, 2, 2,5 ou 5 × 10^k (9,2 → 10) */
 function niceCeil(value: number): number {
 	const power = 10 ** Math.floor(Math.log10(value));
@@ -3145,6 +3164,34 @@ function normalParameters(law: { mu: string; variance: string }): { mu: number; 
 }
 
 /**
+ * Le cadre de la courbe d'une loi du lot 4 (L4b) : du quantile 0,1 % (ou de 0,
+ * quand la courbe en est proche) au quantile 99,9 % — Fisher, à queue lourde,
+ * coupée à 20 fois sa médiane ; Bêta, dans [0 ; 1]. La hauteur : le plus haut
+ * point de la courbe, ou, quand elle part de l'infini à un bord, sa hauteur à
+ * 5 % de l'axe depuis ce bord (comme χ²(ν), ν < 2).
+ */
+function twoParameterFrame(
+	shaped: TwoParameterLaw,
+	curve: (x: number) => number
+): { xMin: number; xMax: number; top: number } {
+	const low = twoParameterQuantile(shaped, 'lower', 1e-3);
+	const high = twoParameterFrameHigh(shaped);
+	const xMin = low < high - low ? 0 : low;
+	const xMax = shaped.family === 'beta' && 1 - high < high - low ? 1 : high;
+	const edges = twoParameterInfiniteEdges(shaped);
+	const fifth = (xMax - xMin) / 20;
+	const heights = [
+		...(edges.left ? [curve(xMin + fifth)] : []),
+		...(edges.right ? [curve(xMax - fifth)] : [])
+	];
+	const top =
+		heights.length > 0
+			? Math.max(...heights)
+			: Math.max(...sampled(xMin, xMax, curve, FINE_DENSITY_SAMPLES).map((point) => point.y));
+	return { xMin, xMax, top };
+}
+
+/**
  * Une loi à densité de la phase 0 (normale, Student, khi-deux) vue par ses
  * queues, pour `eventProbability` (L1b) ; null pour l'uniforme et l'exponentielle,
  * écrites en valeurs exactes
@@ -3172,6 +3219,16 @@ function densityTailLaw(law: NonNullable<LawData['density']>['law']): TailLaw | 
 			return {
 				tails: (x) => chiSquaredTails(nu, x),
 				support: { low: 0, high: Infinity },
+				discrete: false
+			};
+		}
+		case 'fisher':
+		case 'gamma':
+		case 'beta': {
+			const shaped = twoParameterLawOf(law);
+			return {
+				tails: twoParameterTails(shaped),
+				support: twoParameterSupport(shaped),
 				discrete: false
 			};
 		}
@@ -3290,10 +3347,34 @@ function areaEvent(density: NonNullable<LawData['density']>, locale: ContentLoca
 	return `${display} ${approxText(value, density.places, locale)}`;
 }
 
-/** `DENSITY_SAMPLES` + 1 points de la courbe, de `from` à `to` */
-function sampled(from: number, to: number, curve: (x: number) => number): ScenePoint[] {
-	return Array.from({ length: DENSITY_SAMPLES + 1 }, (_, i) => {
-		const x = from + (i / DENSITY_SAMPLES) * (to - from);
+/**
+ * Le point entre `outside` (où la courbe dépasse `yMax`) et `inside` (où elle
+ * est sous `yMax`) où elle vaut `yMax`, par dichotomie
+ */
+function topCrossing(
+	curve: (x: number) => number,
+	outside: number,
+	inside: number,
+	yMax: number
+): number {
+	let [over, under] = [outside, inside];
+	for (let i = 0; i < 60; i++) {
+		const middle = (over + under) / 2;
+		if (curve(middle) > yMax) over = middle;
+		else under = middle;
+	}
+	return under;
+}
+
+/** `count` + 1 points de la courbe (`DENSITY_SAMPLES` par défaut), de `from` à `to` */
+function sampled(
+	from: number,
+	to: number,
+	curve: (x: number) => number,
+	count: number = DENSITY_SAMPLES
+): ScenePoint[] {
+	return Array.from({ length: count + 1 }, (_, i) => {
+		const x = from + (i / count) * (to - from);
 		return { x, y: curve(x) };
 	});
 }
@@ -3318,8 +3399,12 @@ function densityChart(
 	let points: ScenePoint[];
 	let support: { low: number; high: number };
 	let curve: (x: number) => number;
-	// La courbe sort par le haut du cadre (χ²(ν), ν < 2)
+	// La courbe sort par le haut du cadre (χ²(ν), ν < 2) ; `cutRight` : par son bord droit
+	// (Bêta(a ; b), b < 1, L4b)
 	let cut = false;
+	let cutRight = false;
+	// Le nombre de points de la courbe
+	let samples = DENSITY_SAMPLES;
 	if (law.family === 'uniform') {
 		const a = Fraction.parse(law.a)?.toNumber() ?? 0;
 		const b = Fraction.parse(law.b)?.toNumber() ?? 1;
@@ -3377,6 +3462,16 @@ function densityChart(
 		points = sampled(xMin, xMax, curve);
 		support = { low: 0, high: Infinity };
 		cut = nu < 2;
+	} else if (hasTwoParameters(law)) {
+		const shaped = twoParameterLawOf(law);
+		curve = twoParameterDensity(shaped);
+		({ xMin, xMax, top } = twoParameterFrame(shaped, curve));
+		samples = FINE_DENSITY_SAMPLES;
+		points = sampled(xMin, xMax, curve, samples);
+		support = twoParameterSupport(shaped);
+		const edges = twoParameterInfiniteEdges(shaped);
+		cut = edges.left;
+		cutRight = edges.right;
 	} else {
 		const lambda = Fraction.parse(law.lambda)?.toNumber() ?? 1;
 		top = lambda;
@@ -3406,23 +3501,21 @@ function densityChart(
 						{ x: support.high, y: 0 },
 						...(xMax > support.high ? [{ x: xMax, y: 0 }] : [])
 					]
-				: sampled(xMin, xMax, curve);
+				: sampled(xMin, xMax, curve, samples);
 	}
 	// La seconde courbe (L1d), sur le même cadre : l'axe vertical monte à la plus haute des deux
 	const second = approximation === null ? null : sampled(xMin, xMax, approximation.curve);
-	if (second !== null && !cut) top = Math.max(top, ...second.map((point) => point.y));
+	if (second !== null && !cut && !cutRight) top = Math.max(top, ...second.map((point) => point.y));
 	const { yMax, ticks } = valueAxis(top, height, 'pourcentages', locale);
-	if (cut) {
+	if (cut || cutRight) {
 		// χ²(ν), ν < 2 : la courbe décroissante sort par le haut du cadre. Elle part du point
-		// où elle vaut yMax (dichotomie) ; l'aire s'arrête au bord du cadre
+		// où elle vaut yMax (dichotomie) ; l'aire s'arrête au bord du cadre. Bêta(a ; b),
+		// b < 1 (L4b) : elle y remonte par la droite ; a et b < 1 : par les deux bords
 		const density = curve;
-		let [left, right] = [xMin, xMax];
-		for (let i = 0; i < 60; i++) {
-			const middle = (left + right) / 2;
-			if (density(middle) > yMax) left = middle;
-			else right = middle;
-		}
-		points = sampled(right, xMax, density);
+		const lowest = points.reduce((best, point) => (point.y < best.y ? point : best)).x;
+		const from = cut ? topCrossing(density, xMin, lowest, yMax) : xMin;
+		const to = cutRight ? topCrossing(density, xMax, lowest, yMax) : xMax;
+		points = sampled(from, to, density, samples);
 		curve = (x) => Math.min(density(x), yMax);
 	}
 	const step =
@@ -3436,7 +3529,7 @@ function densityChart(
 	}
 
 	let area: ScenePoint[] | null = null;
-	const count = law.family === 'uniform' ? 1 : Math.ceil(DENSITY_SAMPLES / 2);
+	const count = law.family === 'uniform' ? 1 : Math.ceil(samples / 2);
 	/** Le bord supérieur de l'aire sous la courbe entre `left` et `right` */
 	const edge = (left: number, right: number) =>
 		Array.from({ length: count + 1 }, (_, i) => {
@@ -3592,6 +3685,110 @@ function buildPostBacDensityScene(
 }
 
 /**
+ * E, V, σ d'une loi du lot 4 (L4b), exactes ; Fisher : « E(F) n’existe pas
+ * pour d₂ ⩽ 2 », « V(F) n’existe pas pour d₂ ⩽ 4 » (comme Student)
+ */
+function twoParameterMomentLines(
+	law: LawData,
+	shaped: TwoParameterLaw,
+	decimal: boolean,
+	locale: ContentLocale
+): { lines: string[]; values: IndicatorValue[] } {
+	const exact = twoParameterMoments(shaped);
+	const variance = exact.variance ?? Fraction.ONE;
+	const moments: RandomVariableLaw = {
+		expectation: exact.expectation ?? Fraction.ZERO,
+		variance,
+		deviation: Math.sqrt(variance.toNumber()),
+		exactDeviation: variance.sqrt()
+	};
+	const text = STAT_TEXT[locale].law;
+	const lines = namedMomentLines(law, moments, decimal, locale);
+	const values = momentValues(law, moments);
+	law.indicators.forEach((indicator, i) => {
+		const exists = indicator === 'esperance' ? exact.expectation !== null : exact.variance !== null;
+		if (exists) return;
+		const letter = indicator === 'esperance' ? 'E' : indicator === 'variance' ? 'V' : 'σ';
+		const bound = indicator === 'esperance' ? '2' : '4';
+		lines[i] = text.noMoment(`${letter}(${law.variable})`, bound, 'd₂');
+		values[i] = null;
+	});
+	return { lines, values };
+}
+
+/** Le nom d'une loi du lot 4 (« Γ(1 ; 3), c’est-à-dire E(3) », L4b) */
+function twoParameterName(
+	family: { family: TwoParameterLaw['family']; first: string; second: string },
+	locale: ContentLocale
+): string {
+	const text = STAT_TEXT[locale].law;
+	const first = asWritten(family.first, locale);
+	const second = asWritten(family.second, locale);
+	const name =
+		family.family === 'fisher'
+			? text.fisher(first, second)
+			: family.family === 'gamma'
+				? text.gamma(first, second)
+				: text.beta(first, second);
+	const alias = twoParameterAlias(twoParameterLawOf(family));
+	if (alias === null) return name;
+	const write = (value: Fraction) => asWritten(blockNumber(value), locale);
+	const aliasName =
+		alias.family === 'exponential'
+			? text.exponential(write(alias.lambda))
+			: alias.family === 'chi-squared'
+				? text.chiSquared(write(alias.nu))
+				: text.uniformDensity(locale === 'en' ? '[0, 1]' : '[0 ; 1]');
+	return text.alias(name, aliasName);
+}
+
+/**
+ * Lois de Fisher, gamma et bêta (`F ~ F(d₁ ; d₂)`, `G ~ Γ(k ; λ)`,
+ * `Y ~ Bêta(a ; b)`, L4b) : E par défaut, puis les probabilités en flottants
+ * par leurs queues ; la courbe, coupée en haut du cadre quand elle part de l'infini.
+ */
+function buildTwoParameterScene(
+	spec: StatChartSpec,
+	law: LawData,
+	family: { family: TwoParameterLaw['family']; first: string; second: string },
+	locale: ContentLocale
+): LawScene {
+	const density = law.density!;
+	const text = STAT_TEXT[locale].law;
+	const shaped = twoParameterLawOf(family);
+	const moments = twoParameterMomentLines(
+		law,
+		shaped,
+		/[.,%]/.test(family.first + family.second),
+		locale
+	);
+	const tailLaw = densityTailLaw(density.law)!;
+	const queries = density.queries.map((query) =>
+		tailLawLine(tailLaw, query, law.variable, density.places, locale)
+	);
+	const title = text.title(law.variable, twoParameterName(family, locale));
+	const chart = density.chart ? densityChart(spec, density, law.variable, locale) : undefined;
+	const edges = twoParameterInfiniteEdges(shaped);
+	const cut = edges.left || edges.right;
+	return {
+		kind: 'loi',
+		title: spec.title,
+		accessibleTitle: title,
+		description: title,
+		pixelSize: { width: 0, height: 0 },
+		indicators: [...moments.lines, ...queries.map((query) => query.line)],
+		indicatorValues: [...moments.values, ...queries.map((query) => query.value)],
+		variable: law.variable,
+		values: [],
+		probabilities: [],
+		hiddenLabel: CROSS_TABLE_SPOKEN[locale].hidden,
+		tableHidden: true,
+		...(chart !== undefined && { densityChart: chart }),
+		...(chart !== undefined && cut && { chartNote: text.curveCut })
+	};
+}
+
+/**
  * Loi à densité (`X ~ U([a ; b])`, `X ~ E(λ)`, manche 13, PR b) : pas de
  * tableau ; E par défaut, F sur demande, puis les probabilités ; la courbe.
  */
@@ -3658,6 +3855,8 @@ function buildDensityScene(spec: StatChartSpec, law: LawData, locale: ContentLoc
 		values = answers.map((answer) => answer.value);
 	} else if (density.law.family === 'student' || density.law.family === 'chi-squared') {
 		return buildPostBacDensityScene(spec, law, density.law, locale);
+	} else if (hasTwoParameters(density.law)) {
+		return buildTwoParameterScene(spec, law, density.law, locale);
 	} else {
 		const lambdaText = density.law.lambda;
 		const lambda = Fraction.parse(lambdaText) ?? Fraction.ONE;

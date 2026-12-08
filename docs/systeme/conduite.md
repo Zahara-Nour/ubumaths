@@ -61,7 +61,7 @@ montrée par la carte d'une mesure).
   déplace (lois post-bac, PR L3e, `atelier/scatter-drag.ts`, 50 points au plus, axes nommés comme
   les listes de `.ajustement L : M`) ; `pnpm math` garde le texte. La
   table des commandes de données (`SIMULATIONS`) sert `.loi`, `.poisson`, `.student` et `.khideux`
-  (lois post-bac, PR L1b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
+  (lois post-bac, PR L1b), `.fisher`, `.gamma` et `.bêta` (PR L4b), et `.approcher X par N` (PR L1d : la loi retenue de X réécrite avec sa
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle
   sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`), `.confiance` (PR L2g,
   `atelier/confidence-command.ts`), `.classes` (PR L3b, `atelier/classes-command.ts`, un
