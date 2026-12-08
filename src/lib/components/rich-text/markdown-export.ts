@@ -9,6 +9,8 @@
  */
 
 import type { JSONContent } from '@tiptap/core';
+import { ACTIVITY_KIND_WORDS, isActivityKind } from '#lib/ubumark/utils/activity-kinds.ts';
+import { CALLOUT_KIND_WORDS, isCalloutKind } from '#lib/ubumark/utils/detail-kinds.ts';
 
 // ============================================================================
 // MAIN CONVERTER
@@ -58,6 +60,8 @@ function convertBlockToMarkdown(block: JSONContent, indentLevel = 0): string | n
 			return convertOrderedListToMarkdown(block, indentLevel);
 
 		case 'blockquote':
+			// Encadré d'activité vide : pas enregistré (décision de David, 2026-12-08)
+			if (isEmptyActivityQuote(block)) return null;
 			return convertBlockquoteToMarkdown(block);
 
 		case 'codeBlock':
@@ -341,6 +345,8 @@ function convertListItemToMarkdown(
 			parts.push(codeOutput);
 		} else if (child.type === 'blockquote') {
 			// Blockquote inside list item - needs proper indentation for each line
+			// Encadré d'activité vide : pas enregistré, ici non plus
+			if (isEmptyActivityQuote(child)) continue;
 			const quoteMarkdown = convertBlockquoteToMarkdown(child);
 
 			// Blockquotes are multi-line, need to indent each line
@@ -427,6 +433,27 @@ function convertListItemToMarkdown(
 	return parts.join('');
 }
 
+/** Mot du marqueur `[!mot]` d'une citation, ou `null` pour une citation ordinaire. */
+function calloutMarkerWord(attrs: JSONContent['attrs']): string | null {
+	if (isActivityKind(attrs?.activity)) return ACTIVITY_KIND_WORDS[attrs.activity];
+	if (isCalloutKind(attrs?.callout)) return CALLOUT_KIND_WORDS[attrs.callout];
+	return null;
+}
+
+/** Bloc sans aucun texte ni nœud atomique (formule, référence, image…). */
+function isEmptyBlock(block: JSONContent): boolean {
+	if (block.type === 'text') return !block.text?.trim();
+	if (block.type === 'hardBreak') return true;
+	if (!block.content || block.content.length === 0)
+		return block.type === 'paragraph' || block.type === 'blockquote';
+	return block.content.every(isEmptyBlock);
+}
+
+/** Encadré d'activité sans contenu : jamais enregistré (décision de David du 2026-12-08). */
+function isEmptyActivityQuote(block: JSONContent): boolean {
+	return isActivityKind(block.attrs?.activity) && isEmptyBlock(block);
+}
+
 /**
  * Convert blockquote to Markdown
  */
@@ -436,6 +463,10 @@ function convertBlockquoteToMarkdown(quote: JSONContent, level = 1): string {
 	const prefix = '> '.repeat(level);
 	const lines: string[] = [];
 
+	// Encadré typé (ADR 0017) ou d'activité (cahier) : marqueur seul en tête
+	const marker = calloutMarkerWord(quote.attrs);
+	if (marker) lines.push(`${prefix}[!${marker}]`);
+
 	for (const child of quote.content) {
 		if (child.type === 'paragraph') {
 			// Handle newlines within the paragraph text
@@ -444,6 +475,7 @@ function convertBlockquoteToMarkdown(quote: JSONContent, level = 1): string {
 			lines.push(...paraLines.map((line) => prefix + line));
 		} else if (child.type === 'blockquote') {
 			// Nested blockquote
+			if (isEmptyActivityQuote(child)) continue;
 			lines.push(convertBlockquoteToMarkdown(child, level + 1));
 		} else {
 			// Other block types in blockquotes

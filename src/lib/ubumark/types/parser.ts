@@ -44,6 +44,15 @@ export interface ParseOptions {
 	 * @default ''
 	 */
 	baseImageUrl?: string;
+
+	/**
+	 * Encadrés d'activité du cahier de texte (`> [!cours]`, `> [!exercices]`…) :
+	 * lus seulement quand l'option est vraie ; sinon citation ordinaire, texte
+	 * intact (décision de David du 2026-12-08 : ces mots ne valent que dans le
+	 * cahier).
+	 * @default false
+	 */
+	activityCallouts?: boolean;
 }
 
 // ============================================================================

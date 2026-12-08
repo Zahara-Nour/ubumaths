@@ -331,11 +331,28 @@ _Vérifié le 2026-12-08._
 
 ### Marques de bloc propres à ubumark
 
-| Écriture                                  | Effet                                                | Test                                                                            |
-| ----------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `> [!rappel] $(a+b)^2 = a^2 + 2ab + b^2$` | encadré typé (`callout`: rappel, méthode, attention) | `src/lib/ubumark/__tests__/parser/detail-callouts.test.ts`                      |
-| `:colonnes 2` puis une liste              | liste sur 2 à 4 colonnes                             | `src/lib/ubumark/__tests__/parser/list-columns.test.ts`                         |
-| `![alt](url){…}`, `!video[…](url)`        | image dimensionnée / vidéo                           | `src/lib/ubumark/__tests__/parser/image-parser.test.ts`, `video-parser.test.ts` |
+| Écriture                                  | Effet                                                 | Test                                                                            |
+| ----------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `> [!rappel] $(a+b)^2 = a^2 + 2ab + b^2$` | encadré typé (`callout`: rappel, méthode, attention)  | `src/lib/ubumark/__tests__/parser/detail-callouts.test.ts`                      |
+| `> [!cours]` puis le contenu              | encadré d'activité (`activity`), **cahier seulement** | `src/lib/ubumark/__tests__/parser/activity-callouts.test.ts`                    |
+| `:colonnes 2` puis une liste              | liste sur 2 à 4 colonnes                              | `src/lib/ubumark/__tests__/parser/list-columns.test.ts`                         |
+| `![alt](url){…}`, `!video[…](url)`        | image dimensionnée / vidéo                            | `src/lib/ubumark/__tests__/parser/image-parser.test.ts`, `video-parser.test.ts` |
+
+**Encadrés d'activité du cahier** (chantier cahier-de-texte, décisions de David du 2026-12-08) :
+`> [!cours]`, `> [!exercices]`, `> [!évaluation]`, `> [!automatismes]`, `> [!correction]`
+(accent et majuscule libres). Lus **seulement** avec l'option `activityCallouts` de
+`parseMarkdown` (`ParseOptions`), que donnent `JournalContent` et l'éditeur de la séance ;
+ailleurs (Mon cours, questions), la citation reste ordinaire et le marqueur reste du texte. Le
+nœud porte `activity` (`ActivityKind`, `utils/activity-kinds.ts`) ; `Blockquote.svelte` l'affiche
+avec son étiquette (une couleur d'accent, pas d'icône : `ACTIVITY_CALLOUT_CLASSES` de
+`detail-styles.ts`). Pas de rendu PDF propre (le cahier n'a pas de PDF) : citation ordinaire.
+
+**Éditeur riche** : la citation TipTap porte deux attributs, `callout` et `activity`
+(`src/lib/extensions/activity-callout-extension.ts`, attributs ajoutés à la citation de
+StarterKit). `markdown-import.ts` les pose, `markdown-export.ts` réécrit le marqueur seul sur sa
+ligne, sous sa forme canonique (`CALLOUT_KIND_WORDS`, `ACTIVITY_KIND_WORDS` : `[!méthode]`,
+`[!évaluation]`) ; un encadré d'**activité** vide n'est pas exporté. Avant, l'éditeur perdait le
+marqueur `[!méthode]` à l'aller-retour. Test : `rich-text/__tests__/callouts-roundtrip.test.ts`.
 
 _Vérifié le 2026-12-08._
 

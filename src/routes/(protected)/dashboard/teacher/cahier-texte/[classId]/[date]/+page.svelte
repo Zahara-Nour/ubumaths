@@ -705,6 +705,7 @@
 						markdownValue={lessonContent}
 						resourceGrades={classGrades}
 						resourceSuggestions={data.resourceSuggestions}
+						activityCallouts
 						preset="standard"
 						minHeight="200px"
 						maxHeight="400px"

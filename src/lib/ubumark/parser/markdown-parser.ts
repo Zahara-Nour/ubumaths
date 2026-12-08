@@ -896,9 +896,11 @@ function parseBlocks(
 			const blockquoteLines = lines.slice(start, end + 1);
 			// Extract content without > markers
 			// Encadré typé `> [!rappel]` : marqueur retiré du contenu (ADR 0017)
-			const { callout, lines: contentLines } = extractCalloutMarker(
-				extractBlockquoteContent(blockquoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: contentLines
+			} = extractCalloutMarker(extractBlockquoteContent(blockquoteLines), options);
 			// Parse the extracted content recursively
 			const children = parseBlocks(contentLines, placeholders, options);
 
@@ -906,7 +908,8 @@ function parseBlocks(
 			const processedBlockquote: BlockquoteNode = {
 				type: 'blockquote',
 				children,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			};
 			blocks.push(processedBlockquote);
 			i = end + 1;
@@ -2416,9 +2419,11 @@ function parseContentWithBlockquote(
 			}
 
 			// Extract content without > markers (returns string[])
-			const { callout, lines: quoteContentLines } = extractCalloutMarker(
-				extractBlockquoteContent(quoteLines)
-			);
+			const {
+				callout,
+				activity,
+				lines: quoteContentLines
+			} = extractCalloutMarker(extractBlockquoteContent(quoteLines), options);
 
 			// For roundtrip fidelity: treat each line as a separate paragraph
 			// within the blockquote (NOT CommonMark's default soft-break behavior)
@@ -2444,7 +2449,8 @@ function parseContentWithBlockquote(
 			blocks.push({
 				type: 'blockquote',
 				children: quoteChildren,
-				...(callout && { callout })
+				...(callout && { callout }),
+				...(activity && { activity })
 			});
 		} else if (line.trim()) {
 			// Non-empty, non-blockquote line - collect as paragraph
