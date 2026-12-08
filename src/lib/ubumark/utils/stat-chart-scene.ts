@@ -587,6 +587,11 @@ export interface ComparisonScene extends SceneCommon {
 	columns: string[];
 	/** `groupStart` : première ligne d'un groupe (moyenne, médiane, minimum) */
 	rows: { id: IndicatorRowId; header: string; cells: string[]; groupStart: boolean }[];
+	/**
+	 * `.comparer` (lois-post-bac L3d) : les boîtes des séries, empilées sur un même
+	 * axe, sous le tableau ; absentes pour un bloc à deux séries
+	 */
+	boxes?: BoxPlotScene;
 }
 
 /** Une valeur simulée : une ligne du tableau */

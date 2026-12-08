@@ -281,7 +281,8 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 		{
 			french: 'comparer',
 			section: 'statistiques',
-			description: 'Comparer deux séries de nombres : un tableau d’indicateurs',
+			description:
+				'Comparer de 2 à 5 séries de nombres : un tableau d’indicateurs et leurs boîtes à moustaches',
 			example: '.comparer L M',
 			exampleSetup: { L: '12 ; 15 ; 9 ; 14', M: '8 ; 17 ; 11 ; 13 ; 16' }
 		}

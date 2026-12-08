@@ -33,6 +33,7 @@
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
 	import { BAR_LABEL_CHAR_PX, fitBarScene } from '#lib/ubumark/utils/stat-chart-fit.ts';
+	import { boxPlotSceneOf } from '#lib/ubumark/utils/boxplot-scene.ts';
 	import { readContentLocale } from '../content-locale';
 	import { STAT_TEXT } from '#lib/ubumark/utils/stat-chart-text.ts';
 	import StatChart from './StatChart.svelte';
@@ -248,6 +249,11 @@
 	function rebuildBoxPlot(width: number): BoxPlotScene {
 		const built = rebuild(width);
 		return built?.kind === 'boite-a-moustaches' ? built : boxPlot!;
+	}
+
+	/** Les boîtes de `.comparer`, redessinées à la largeur de l'écran (L3d) */
+	function rebuildComparisonBoxes(width: number): BoxPlotScene {
+		return boxPlotSceneOf(comparison!.boxes!.boxes, locale(), width);
 	}
 
 	/** Abscisse d'écran d'une position en catégories */
@@ -503,13 +509,25 @@
 							<tr class:stat-groupe={row.groupStart}>
 								<th scope="row">{row.header}</th>
 								{#each row.cells as value, j (j)}
-									<td>{value}</td>
+									<td class="whitespace-nowrap">{value}</td>
 								{/each}
 							</tr>
 						{/each}
 					</tbody>
 				</table>
 			</div>
+			{#if comparison.boxes}
+				<!-- `.comparer` (lois-post-bac L3d) : les boîtes des séries sur un même
+				     axe, sous le tableau ; toujours aucune phrase de conclusion (Q112) -->
+				<div class="stat-comparaison-boites">
+					<BoxPlotChart
+						scene={comparison.boxes}
+						rebuild={rebuildComparisonBoxes}
+						{titleId}
+						{descId}
+					/>
+				</div>
+			{/if}
 		{:else if simulation}
 			<!-- Simulation (v2, lot 3) : une ligne par valeur ; le titre de l'auteur
 			     et la légende des tirages dans <caption> -->
@@ -1906,6 +1924,11 @@
 	   couleur au moins à 3:1 dans les deux thèmes (audit a11y) */
 	.stat-tableau-defilement {
 		overflow-x: auto;
+	}
+
+	/* Les boîtes de `.comparer`, détachées du tableau */
+	.stat-comparaison-boites {
+		margin-top: 0.75rem;
 	}
 
 	.stat-tableau-defilement:focus-visible {
