@@ -2,6 +2,65 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.134.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.133.1...v0.134.0) (2026-12-08)
+
+### ✨ Features
+
+- **auth:** adresse confirmée, arrivée sur le tableau de bord avec la bienvenue ([2bf2128](https://github.com/Zahara-Nour/ubumaths/commit/2bf212833abdb3337c2552133709267927aa774f))
+- **lois:** .confiance, intervalles de confiance d'une proportion et d'une moyenne (L2g) ([809edef](https://github.com/Zahara-Nour/ubumaths/commit/809edef78c6fec0939e7a84596acf773baf6cea5))
+- **lois:** bâtons de B(n ; p₀) sous le test exact d'une proportion (L2d-bis) ([4849332](https://github.com/Zahara-Nour/ubumaths/commit/4849332fa71a16f60837f7124ee4975a3055771f))
+- **lois:** diagramme en mosaïque sous .croiser et le test d'indépendance (L2f) ([69184d5](https://github.com/Zahara-Nour/ubumaths/commit/69184d5caa92d955de0f6b183544a298e1aaad49))
+- **lois:** khi-deux d'adéquation et d'indépendance dans .test (L2e) ([aa09823](https://github.com/Zahara-Nour/ubumaths/commit/aa0982395e64c5cea580162668c32f22f0e39499))
+- **palotin:** tiré au hasard à la création du compte, bandeau pour le choisir ([f179866](https://github.com/Zahara-Nour/ubumaths/commit/f1798661fd0129caa7e8f837677e003930934416))
+
+### 🐛 Bug Fixes
+
+- **admin-docs:** liens resolus depuis le dossier de la doc, en-tete YAML hors du rendu ([9217c03](https://github.com/Zahara-Nour/ubumaths/commit/9217c03cb1d20410bc2fb441b1038246e29774ac))
+- **admin-docs:** suites de la revue, dossiers sans slash, requetes, ancres, navigation en cache ([d87d625](https://github.com/Zahara-Nour/ubumaths/commit/d87d625e0604c1c6e1537c9feccca0e347bffce3))
+- **lois:** corrections de la revue de la mosaïque (L2f) ([2402d83](https://github.com/Zahara-Nour/ubumaths/commit/2402d8333ace6b8cab24e350db57421518d330ed))
+- **lois:** corrections de la revue du khi-deux (L2e) ([e10c888](https://github.com/Zahara-Nour/ubumaths/commit/e10c888f7a79d42860fef657017a2ebfe169ecf7))
+- **lois:** niveau extrême et moyenne géante refusés, niveau dit dans l'usage (revue L2g) ([4141aa1](https://github.com/Zahara-Nour/ubumaths/commit/4141aa13cd696f88faaa6dba3334f5b6e8853f52))
+- **palotin:** sortie du quiz à chaque étape, choix déjà fait relu ([344ec32](https://github.com/Zahara-Nour/ubumaths/commit/344ec3250a866a63edc85f1abe9e272fbc7f6a02))
+- **rgpd:** l'export du compte contient les deux dates du Palotin ([32f237e](https://github.com/Zahara-Nour/ubumaths/commit/32f237e29ad1b8184667a9270168864645e7242b))
+
+### 📚 Documentation
+
+- **atelier:** .confiance dans la carte des modules (L2g) ([c6af214](https://github.com/Zahara-Nour/ubumaths/commit/c6af214d4e53e1e3a073ae3591d88658477d39eb))
+- **auth:** la doc couvre la bienvenue après confirmation ([24a997a](https://github.com/Zahara-Nour/ubumaths/commit/24a997a64381c0fa688f4be9069ee17e4fb26b53))
+- **base-de-donnees:** lot L04, acces et policies corriges contre les migrations ([62f961c](https://github.com/Zahara-Nour/ubumaths/commit/62f961cdaf9d4d7f779a5d655502c0542bdc997f))
+- **confirmation-arrivee:** [#3768](https://github.com/Zahara-Nour/ubumaths/issues/3768) mergée, reprendre ici ([e4dd979](https://github.com/Zahara-Nour/ubumaths/commit/e4dd979907d8c1a641043f4df14d18237786667d))
+- **confirmation-arrivee:** revues faites, reprendre ici ([9d12c8a](https://github.com/Zahara-Nour/ubumaths/commit/9d12c8a8ca58e6b2f04518326cdc0ac8ec2b36be))
+- **ecarts:** ajout de V250 et V251, lot mathast-commandes-4 ([d94f54c](https://github.com/Zahara-Nour/ubumaths/commit/d94f54c3a78e6cb5949be77090a9bdd098823069))
+- **ecarts:** sept ecarts releves par la reverification des docs (T39, T40, L153-L155, M61, V252) ([2284c97](https://github.com/Zahara-Nour/ubumaths/commit/2284c97161edde72edf9ffffad67264140354718))
+- **lois:** commentaires de highlighted et mark, revue de L2d-bis ([089a7ac](https://github.com/Zahara-Nour/ubumaths/commit/089a7ac3c55f203ff77c018192387250e34c0387))
+- **lois:** reprendre ici après [#3767](https://github.com/Zahara-Nour/ubumaths/issues/3767) ([6af44a7](https://github.com/Zahara-Nour/ubumaths/commit/6af44a79820c48b5c87e8e0f74e751923d636377))
+- **lois:** reprendre ici après [#3769](https://github.com/Zahara-Nour/ubumaths/issues/3769) ([30b2504](https://github.com/Zahara-Nour/ubumaths/commit/30b25043606fca7c41616701a879976a124aef0c))
+- **lois:** reprendre ici après [#3772](https://github.com/Zahara-Nour/ubumaths/issues/3772) ([3ca99f9](https://github.com/Zahara-Nour/ubumaths/commit/3ca99f97b8711ad6c88d3f97720a66cb358ece4b))
+- **lois:** reprendre ici après [#3773](https://github.com/Zahara-Nour/ubumaths/issues/3773) ([7419b42](https://github.com/Zahara-Nour/ubumaths/commit/7419b4205607258e155b7f084dbb406aca56a0f1))
+- **page-documentation:** audit de la page Documentation de l'admin, questions de phase 0 ([580d407](https://github.com/Zahara-Nour/ubumaths/commit/580d407b6e8bd254793462711e108893477ed941))
+- **page-documentation:** champ verifie, lots de reverification, decisions ([9d10d1b](https://github.com/Zahara-Nour/ubumaths/commit/9d10d1ba96347d3952aa1af5dce54bb0ed357f4f))
+- **page-documentation:** decision verifie de L01 a L03, prochaine action ([1e39d2e](https://github.com/Zahara-Nour/ubumaths/commit/1e39d2e7ba9142932da825a4c591208b6179b10f))
+- **page-documentation:** question Q1 approfondie, publics et fraicheur mesuree ([4099212](https://github.com/Zahara-Nour/ubumaths/commit/409921252745f20c9d18969ed676f1dfd00669ec))
+- **page-documentation:** reponses de David a Q1, decoupage propose ([15493a9](https://github.com/Zahara-Nour/ubumaths/commit/15493a97619d8ab1c058bb59916de810e148055e))
+- **page-documentation:** reprendre ici apres [#3770](https://github.com/Zahara-Nour/ubumaths/issues/3770) ([fabdea5](https://github.com/Zahara-Nour/ubumaths/commit/fabdea5f8de5ccb78593cb8e5f65c855691f3665))
+- **page-documentation:** suivi des lots L01 a L03, consigne verifie resserree ([5c514aa](https://github.com/Zahara-Nour/ubumaths/commit/5c514aa68ce3f6ea56c5d305da496750f79b90ba))
+- **page-documentation:** suivi des lots L04 a L07, reprendre ici ([888506e](https://github.com/Zahara-Nour/ubumaths/commit/888506e29fc5a3a86cb5ad25b05706313a9fed6b))
+- **palotin-par-defaut:** [#3771](https://github.com/Zahara-Nour/ubumaths/issues/3771) mergée, migration jouée, reprendre ici ([a0de7d4](https://github.com/Zahara-Nour/ubumaths/commit/a0de7d421676af19d9e32e61d0852f013b3987ce))
+- **palotin-par-defaut:** phase 0 validée ([4056007](https://github.com/Zahara-Nour/ubumaths/commit/40560073c3b7db5b4f008130df5e15e6ef261fa6))
+- **palotin-par-defaut:** revues faites, reprendre ici ([7bd5c5c](https://github.com/Zahara-Nour/ubumaths/commit/7bd5c5c73b75409e0bb5a6ebe0efe4a3a0992c92))
+- **palotin:** tirage à la création du compte, bandeau, deux dates ([4c50971](https://github.com/Zahara-Nour/ubumaths/commit/4c50971dbbe3415732e68cea6370a63e1551548e))
+- **questions:** reverification complete (lot L01), verifie 2026-12-08 ([d533692](https://github.com/Zahara-Nour/ubumaths/commit/d53369282531d486ab24688dc8942932e733e443))
+- **rgpd:** deux dates du Palotin dans l'export ([1e1d356](https://github.com/Zahara-Nour/ubumaths/commit/1e1d356ce59918f0fa4907e5c046baf8799c4980))
+- **systeme:** lot L05, messagerie, realtime, carnet, documents et tuteur reverifies ([d336135](https://github.com/Zahara-Nour/ubumaths/commit/d33613553e0173b170ed487badd886d3c4968326))
+- **systeme:** lot L06, export-competences reverifiee, cours et fiches corriges ([31f952b](https://github.com/Zahara-Nour/ubumaths/commit/31f952bb345d8d66be56d8fa9c048e1a2698ed95))
+- **systeme:** lot L07, cinq docs reverifiees, trois corrigees ([3d19fb1](https://github.com/Zahara-Nour/ubumaths/commit/3d19fb1da46f93d0a91247c33996be26b05d1e31))
+- **systeme:** reverification complete du lot L02, verifie 2026-12-08 ([5053aa1](https://github.com/Zahara-Nour/ubumaths/commit/5053aa120b872177497dffd15a41a197f0f9191d))
+- **systeme:** reverification complete du lot L03, auth et comptes, verifie 2026-12-08 ([c803e52](https://github.com/Zahara-Nour/ubumaths/commit/c803e52be5533bc76ef0b292ebb7ed1b7f729b74))
+- **tableau-de-bord:** bienvenue après la confirmation de l'adresse ([996a984](https://github.com/Zahara-Nour/ubumaths/commit/996a98422e1c8006881df7a8da882ea454a443d8))
+- v0.133.1 en ligne, tar 8 vérifié, correctif de la page des docs noté ([bb2e193](https://github.com/Zahara-Nour/ubumaths/commit/bb2e1934fd73512450b6c49dba88b63203f10568))
+- **wip:** ecarts-lots, L152 range dans le lot plafonds-ipv6 ([84c331e](https://github.com/Zahara-Nour/ubumaths/commit/84c331e6eac1c9b5d34caf9f338c9ca53dc4e121))
+- **wip:** ecarts-lots, lots plafonds-ipv6, mathast-commandes-4 pris ([d0f7287](https://github.com/Zahara-Nour/ubumaths/commit/d0f7287c9c67900e8cba30d43be92c14b68e3e2e))
+
 ## [0.133.1](https://github.com/Zahara-Nour/ubumaths/compare/v0.133.0...v0.133.1) (2026-12-08)
 
 ### 🐛 Bug Fixes
