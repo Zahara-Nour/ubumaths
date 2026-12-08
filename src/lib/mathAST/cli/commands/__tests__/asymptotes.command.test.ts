@@ -401,10 +401,10 @@ describe('.asymptotes : refus', () => {
 		expect(result.error?.message).toContain('a');
 	});
 
-	it('une ligne vide : PARSE_ERROR', () => {
+	it('une ligne vide : INPUT_REFUSED', () => {
 		const result = run('');
 		expect(result.success).toBe(false);
-		expect(result.error?.code).toBe('PARSE_ERROR');
+		expect(result.error?.code).toBe('INPUT_REFUSED');
 	});
 
 	it('sin x sans parenthèses : BARE_FUNCTION', () => {

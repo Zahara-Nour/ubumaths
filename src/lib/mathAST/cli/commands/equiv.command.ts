@@ -47,6 +47,19 @@ export class EquivCommand extends BaseCommand {
 	execute(ctx: CommandContext): CommandResult {
 		const input = ctx.input.trim();
 
+		if (!input) {
+			return {
+				success: false,
+				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
+				error: {
+					code: 'INPUT_REFUSED',
+					message:
+						'Rien à comparer : écris deux expressions après « équivalent », comme équivalent (x+1)^2 et x^2+2x+1.'
+				}
+			};
+		}
+
 		// `EXPR et EXPR` (décision de David, 2026-10-08) : le mot-clé sépare les
 		// deux expressions, que l'espace (un produit) ne séparait pas
 		const reading = readCommandArguments('equiv', input);
