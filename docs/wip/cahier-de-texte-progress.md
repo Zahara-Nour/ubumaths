@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 validée (aucun code)._
+_Mis à jour le 2026-12-08, PR 1 prête (ouverture en cours)._
 
-- **État** : phase 0, discussion avec David. Décisions ci-dessous (§ Décisions) ; questions ouvertes (§ Questions ouvertes).
-- **Prochaine action** : PR 1 (recherche `[[`) dans un worktree `cahier-de-texte` ; tests d'abord.
+- **État** : PR 1 sur la branche : liste des types après `[[` (`[[co` → Contrôle, Construction puis résultats), suggestions avant frappe (chapitres de la classe, contenu des chapitres cités — fiches, exercices, séries —, cités récemment ; les travaux à faire lisent le texte de la séance), `controle:`, séries au catalogue (type `series`, `serie:`, migration `20261208180909_resources_series.sql`, intégration rouge sans elle puis verte). Revues faites : `code-reviewer` (2 points corrigés), `security-auditor` (aucun bloquant ; test renforcé : vue = table pour chaque compte, anon `42501`). Vérifié dans Chrome (5177).
+- **Prochaine action** : PR 1 ouverte → `pnpm pr:merger <n>` ; au merge, `db:migrate` de `20261208180909` (4 conditions réunies ; `migration list --linked` d'abord). Puis **PR 1b** : lien « Lancer » d'une série citée (page `/automaths/serie/<id>`, Saisie, accès élève/lien public pour une série citée dans une séance publiée de la classe ; phase 0 des comportements à écrire, puis tests, `security-auditor`).
 - **En attente de David** : rien pour la PR 1. PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : la doc de référence est `docs/systeme/cours-et-chapitres.md` (§ Cahier de texte, Séance et travaux, Couverture) ; la saisie `[[` est dans `src/lib/extensions/resource-link-extension.ts`.
-- **Worktree / branche** : aucun (phase 0, journal sur `main`).
+- **Pièges en cours** : `chapter_documents` n'est pas un type de ressource (non suggéré) ; mono-professeur : un test d'intégration ne crée qu'un seul compte prof ; base locale : fiche, exercice et série ajoutés au chapitre « Le modèle quadratique » (1SPE 2) + références dans la séance du 2026-11-20 (essais) ; `pnpm prevenir question` ne prend pas de texte.
+- **Worktree / branche** : `/Users/david/Coding/js/ubumaths-wt-cahier-de-texte`, `feat/cahier-de-texte`.
 
 ## Constat (2026-12-08)
 
@@ -62,6 +62,13 @@ Les comportements A à F et le découpage en 6 PR, proposés le 2026-12-08, sont
 - **Recherche `[[`** : **validé** — liste cliquable des **types** (Point, Fiche, Exercice, Série, Contrôle, Chapitre, Document…) qui écrit le préfixe, puis suggestions (contenu des chapitres cités, ressources citées récemment) ; aujourd'hui seule une ligne d'aide s'affiche.
 
 Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manuelles + bilan en lecture seule, cases retirées ; (4) pastilles automatiques ; (5) évaluation (migration, RLS, lien public → `security-auditor`) ; (6) ménage (menus, libellés, doc).
+
+## Décisions du 2026-12-08 (séries citées)
+
+13. **Séries dans la recherche `[[`** : aucun accès nouveau (le prof voit les siennes, l'admin toutes, l'élève celles qu'il lit déjà ; recherche réservée prof/admin). Un contrôle et sa série apparaissent tous deux, chacun étiqueté.
+14. **Lien d'une série citée pour l'élève** : un lien qui la fait retravailler. La référence reste `[[series:<id>|…]]` ; une page `/automaths/serie/<id>` lit la série **en base** au clic (version à jour) et lance l'entraînement en **Saisie**.
+15. **Accès nouveau validé** : l'élève d'une classe, et le visiteur du lien public de son cahier, peuvent lancer une série **citée dans une séance publiée de cette classe**, et seulement celle-là.
+16. Découpage : PR 1 = séries dans la recherche (catalogue) ; **PR 1b** = lien « Lancer » de l'élève (page + règle d'accès, `security-auditor`).
 
 ## Questions ouvertes
 

@@ -9,6 +9,7 @@
 import { logServerError } from '#lib/server/utils/error-handler.ts';
 import type { PageServerLoad, Actions } from './$types';
 import { error, fail, redirect } from '@sveltejs/kit';
+import { loadJournalResourceSuggestions } from '#lib/server/journal-resource-suggestions.ts';
 import { requireRole } from '#lib/server/middleware/auth.ts';
 import { createJournalEntry, updateJournalEntry, deleteJournalEntry } from '#lib/server/journal.ts';
 import {
@@ -278,6 +279,10 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		date
 	);
 
+	// Ce que le sélecteur `[[` propose avant toute frappe. Un confort : une
+	// lecture en échec laisse une liste vide, jamais une page fermée.
+	const resourceSuggestions = await loadJournalResourceSuggestions(locals.supabase, classId, date);
+
 	return {
 		classData,
 		entry,
@@ -293,7 +298,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		seriesOptions,
 		seriesLabels,
 		questionLabels,
-		evaluationOptions
+		evaluationOptions,
+		resourceSuggestions
 	};
 };
 

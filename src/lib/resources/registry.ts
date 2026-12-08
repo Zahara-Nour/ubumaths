@@ -35,6 +35,7 @@ import {
 	Compass,
 	FileText,
 	HelpCircle,
+	Layers,
 	NotebookPen,
 	PencilRuler,
 	Terminal
@@ -199,6 +200,18 @@ export const RESOURCE_REGISTRY: Record<ResourceKind, ResourceKindDefinition> = {
 			teacher: (id) => resolve('/(protected)/dashboard/teacher/assessments/[id]/edit', { id }),
 			// Students only ever reach an assessment through its results.
 			student: (id) => resolve('/(protected)/dashboard/student/assessments/[id]/results', { id }),
+			admin: null,
+			public: null
+		}
+	},
+	series: {
+		label: 'Série',
+		icon: Layers,
+		routes: {
+			teacher: (id) => resolve('/(protected)/dashboard/teacher/series/[id]/edit', { id }),
+			// Lien « Lancer » de l'élève et du lien public : PR 1b du chantier
+			// cahier-de-texte (décision du 2026-12-08). D'ici là, le libellé seul.
+			student: null,
 			admin: null,
 			public: null
 		}

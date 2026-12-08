@@ -711,6 +711,10 @@ _Vérifié le 2026-12-08._
 - `question_templates` n'a plus de thème / domaine / sous-domaine (`20261104224856`) : un modèle est
   rangé par `classification_node_id` dans l'arbre des notions ; dans la vue `resources`, son
   sous-titre est son chemin dans l'arbre (« branche · notion · sous-notion »).
+- Vue `resources` (catalogue du sélecteur `[[`, `security_invoker`) : depuis
+  `20261208180909_resources_series`, une branche `kind = 'series'` lit `series` (titre,
+  description, `ARRAY[grade]`, auteur) — aucun accès nouveau, la RLS de `series` s'applique à
+  l'appelant. Une série utilisée par un contrôle y figure deux fois (`series` et `assessment`).
 - `test_sessions` / `test_answers` : passages de séries. Une policy RESTRICTIVE interdit à un
   compte connecté d'écrire une séance de contrôle (`evaluation_id`, note, points) : c'est le serveur
   qui les écrit.

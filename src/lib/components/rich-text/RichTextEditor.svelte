@@ -114,6 +114,7 @@
 		ImageUploadConfig
 	} from './types';
 	import type { GenericFunctionConfig } from '#lib/mathAST/parser/types.ts';
+	import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
 
 	// Component Props
 	interface Props {
@@ -151,6 +152,17 @@
 		 * vide : rien ne justifierait de filtrer.
 		 */
 		resourceGrades?: string[] | null;
+		/**
+		 * Ce que le sélecteur `[[` propose avant toute frappe : chapitres de la
+		 * classe et ressources citées récemment. Fourni par la séance du cahier de
+		 * texte ; vide ailleurs.
+		 */
+		resourceSuggestions?: ResourceSuggestions | null;
+		/**
+		 * Texte de contexte du sélecteur `[[`, lu à chaque requête : pour un travail
+		 * à faire, le contenu de la séance, où le chapitre est cité.
+		 */
+		resourceContext?: (() => string) | null;
 	}
 
 	let {
@@ -171,7 +183,9 @@
 		genericFunctions,
 		onchange,
 		enterToSend = false,
-		resourceGrades = null
+		resourceGrades = null,
+		resourceSuggestions = null,
+		resourceContext = null
 	}: Props = $props();
 
 	// Resolve configuration: explicit props override preset values
@@ -209,7 +223,11 @@
 	$effect(() => {
 		// Un préréglage sans l'extension n'a pas ce stockage : ne pas planter.
 		const storage = editor?.storage.resourceLink;
-		if (storage) storage.grades = resourceGrades;
+		if (storage) {
+			storage.grades = resourceGrades;
+			storage.suggestions = resourceSuggestions;
+			storage.context = resourceContext;
+		}
 	});
 	// Non-reactive flag to prevent update loops (NOT $state - just a guard)
 	let isUpdatingFromProp = false;
