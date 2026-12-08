@@ -849,6 +849,26 @@ export interface ScatterScene extends SceneCommon {
 	 * `.ajustement` (`atelier/scatter-drag.ts`) : jamais par un bloc de document
 	 */
 	drag?: ScatterDragData;
+	/**
+	 * Carrés des écarts (L3f), posés par l'Atelier seul : pour chaque point, sa
+	 * valeur `fitted` sur la droite ; le côté du carré est l'écart vertical
+	 */
+	squares?: ScatterSquare[];
+	/** Droite à la main (L3f) : coupée au cadre (null si elle n'y passe pas), ses deux poignées */
+	hand?: { line: [ScenePoint, ScenePoint] | null; handles: [ScenePoint, ScenePoint] };
+}
+
+/** Ce que tient le geste ou le clavier dans un nuage qu'on déplace (L3f) : un point, ou une poignée de la droite à la main */
+export interface ScatterTarget {
+	readonly kind: 'point' | 'hand';
+	readonly index: number;
+}
+
+/** Le carré d'un écart (L3f) : le point (x ; y) et sa valeur sur la droite */
+export interface ScatterSquare {
+	x: number;
+	y: number;
+	fitted: number;
 }
 
 /** Ce qu'il faut pour glisser les points d'un nuage (L3e) */

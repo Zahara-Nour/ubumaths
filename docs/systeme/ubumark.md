@@ -1392,6 +1392,10 @@ Danse = 7            ```                                     ```
   posé seulement avec `points` — `touch-action` n'est pas lu sur un cercle SVG dans Chrome).
   Calculs et textes : `src/lib/atelier/scatter-drag.ts` ; écran :
   `components/atelier/ScatterDragView.svelte` — `src/lib/atelier/__tests__/nuage-glisse.test.ts`.
+  PR L3f : `ScatterScene.squares` (carrés des écarts : chaque point et sa valeur `fitted` sur la
+  droite ; `StatChart` en fait des carrés d'écran, coupés au cadre) et `ScatterScene.hand` (droite
+  à la main coupée au cadre, deux poignées) ; la prop `points` prend un `ScatterTarget` (un point
+  ou une poignée) — `nuage-carres.test.ts`, `components/atelier/__tests__/nuage-clavier.svelte.test.ts`.
 - **Le dessin d'un test** (chantier lois-post-bac, PR L2d, 2026-12-08, phase 0 du lot 2 § 3) :
   pas un bloc, la scène que `.test` met sous sa réponse dans l'Atelier. `ubumark/utils/test-scene.ts`
   (`buildTestScene`) rend une scène `densite` avec `test` (`TestOverlay`, `TestMark` dans

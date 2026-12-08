@@ -29,6 +29,7 @@
 		type BarScene,
 		type BoxPlotScene,
 		type SceneLayer,
+		type ScatterTarget,
 		type ScenePoint,
 		type StatChartScene
 	} from '#lib/ubumark/utils/stat-chart-scene.ts';
@@ -76,12 +77,13 @@
 		};
 		/**
 		 * Les points d'un nuage qu'on déplace (L3e, Atelier seulement, sous
-		 * `.ajustement`) : celui qui a le focus du clavier, et le geste —
-		 * `grab(index, x, y)` à chaque mouvement d'un point pris, dans l'unité des axes
+		 * `.ajustement`) et les poignées de la droite à la main (L3f) : celui qui a
+		 * le focus du clavier, et le geste — `grab(cible, x, y)` à chaque mouvement
+		 * d'un point ou d'une poignée pris, dans l'unité des axes
 		 */
 		points?: {
-			focused: number | null;
-			grab: (index: number, x: number, y: number) => void;
+			focused: ScatterTarget | null;
+			grab: (target: ScatterTarget, x: number, y: number) => void;
 		};
 	}
 
@@ -302,8 +304,28 @@
 	let seizable = $derived(
 		pick !== undefined || (handles?.marks.length ?? 0) > 0 || (points !== undefined && !!scatter)
 	);
-	/** Le point du nuage pris (L3e), ou null */
-	let grabbedPoint = $state<number | null>(null);
+	/** Le point du nuage ou la poignée de la droite à la main pris (L3e, L3f), ou null */
+	let grabbedPoint = $state<ScatterTarget | null>(null);
+	/** Le cadre du nuage, où les carrés des écarts sont coupés (L3f) */
+	const frameClipId = `${uid}-cadre`;
+
+	/** Ce point ou cette poignée est-il actif (focus du clavier, ou pris) ? */
+	function isActive(kind: ScatterTarget['kind'], index: number): boolean {
+		const on = (t: ScatterTarget | null | undefined) => t?.kind === kind && t.index === index;
+		return on(points?.focused) || on(grabbedPoint);
+	}
+
+	/**
+	 * Le carré d'un écart (L3f), en pixels : côté = l'écart vertical à l'écran,
+	 * à droite du point, à gauche s'il sortirait du cadre
+	 */
+	function squareRect(square: { x: number; y: number; fitted: number }) {
+		const px = cx(square.x);
+		const top = Math.min(cy(square.y), cy(square.fitted));
+		const side = Math.abs(cy(square.y) - cy(square.fitted));
+		const right = classPadLeft + plotWidth;
+		return { x: px + side > right ? px - side : px, y: top, side };
+	}
 
 	/** Un point de l'écran en unités du dessin (x et y), et la portée d'une prise */
 	function viewXY(
@@ -322,18 +344,23 @@
 		};
 	}
 
-	/** Le point du nuage le plus proche de ce point de l'écran, s'il est à portée (L3e) */
-	function pointAt(svg: SVGSVGElement, clientX: number, clientY: number): number | null {
+	/**
+	 * Le point du nuage ou la poignée de la droite à la main (L3f) le plus proche
+	 * de ce point de l'écran, s'il est à portée (L3e)
+	 */
+	function pointAt(svg: SVGSVGElement, clientX: number, clientY: number): ScatterTarget | null {
 		const view = viewXY(svg, clientX, clientY);
 		if (view === null || !scatter) return null;
-		let best: { index: number; distance: number } | null = null;
-		scatter.points.forEach((p, index) => {
+		let best: { target: ScatterTarget; distance: number } | null = null;
+		const consider = (target: ScatterTarget, p: ScenePoint) => {
 			const distance = Math.hypot(cx(p.x) - view.x, cy(p.y) - view.y);
 			if (distance <= view.reach && (best === null || distance < best.distance)) {
-				best = { index, distance };
+				best = { target, distance };
 			}
-		});
-		return (best as { index: number } | null)?.index ?? null;
+		};
+		scatter.points.forEach((p, index) => consider({ kind: 'point', index }, p));
+		scatter.hand?.handles.forEach((p, index) => consider({ kind: 'hand', index }, p));
+		return (best as { target: ScatterTarget } | null)?.target ?? null;
 	}
 
 	/**
@@ -1588,6 +1615,20 @@
 							style:stroke={COLOR_VAR[scatter.color]}
 						/>
 					{/each}
+					{#if scatter.squares}
+						<!-- Carrés des écarts (L3f) : un par point, coupés au cadre -->
+						<defs>
+							<clipPath id={frameClipId}>
+								<rect x={classPadLeft} y={PAD_TOP} width={plotWidth} height={plotHeight} />
+							</clipPath>
+						</defs>
+						<g class="stat-carres" clip-path="url(#{frameClipId})" aria-hidden="true">
+							{#each scatter.squares as square, i (i)}
+								{@const r = squareRect(square)}
+								<rect class="stat-carre" x={r.x} y={r.y} width={r.side} height={r.side} />
+							{/each}
+						</g>
+					{/if}
 					{#if scatter.line}
 						<line
 							class="stat-droite"
@@ -1611,11 +1652,31 @@
 							{#each scatter.points as p, i (i)}
 								<circle
 									class="stat-nuage-prise"
-									class:stat-nuage-prise-active={points.focused === i || grabbedPoint === i}
+									class:stat-nuage-prise-active={isActive('point', i)}
 									cx={cx(p.x)}
 									cy={cy(p.y)}
 									r="9"
 								/>
+							{/each}
+						</g>
+					{/if}
+					{#if scatter.hand}
+						<!-- Droite à la main (L3f) : en pointillés d'accent, deux poignées qu'on monte ou descend -->
+						{#if scatter.hand.line}
+							<line
+								class="stat-droite-main"
+								x1={cx(scatter.hand.line[0].x)}
+								y1={cy(scatter.hand.line[0].y)}
+								x2={cx(scatter.hand.line[1].x)}
+								y2={cy(scatter.hand.line[1].y)}
+							/>
+						{/if}
+						<g aria-hidden="true">
+							{#each scatter.hand.handles as handle, i (i)}
+								<g class="stat-poignee-main" class:stat-poignee-focus={isActive('hand', i)}>
+									<circle class="stat-poignee-halo" cx={cx(handle.x)} cy={cy(handle.y)} r="10" />
+									<circle cx={cx(handle.x)} cy={cy(handle.y)} r="5" />
+								</g>
 							{/each}
 						</g>
 					{/if}
@@ -1912,11 +1973,33 @@
 		cursor: grabbing;
 	}
 
+	/* Carrés des écarts et droite à la main (L3f) : la couleur d'accent, légère */
+	.stat-carre {
+		fill: color-mix(in oklab, var(--color-primary) 14%, transparent);
+		stroke: color-mix(in oklab, var(--color-primary) 55%, transparent);
+		stroke-width: 1;
+	}
+
+	.stat-droite-main {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		stroke-dasharray: 6 4;
+	}
+
+	.stat-poignee-main circle {
+		fill: var(--color-primary);
+		stroke: var(--color-background);
+		stroke-width: 2;
+		cursor: ns-resize;
+	}
+
+	.stat-poignee-main .stat-poignee-halo,
 	.stat-poignee .stat-poignee-halo {
 		fill: transparent;
 		stroke: none;
 	}
 
+	.stat-poignee-main.stat-poignee-focus .stat-poignee-halo,
 	.stat-poignee-focus .stat-poignee-halo {
 		stroke: var(--color-primary);
 		stroke-width: 2;

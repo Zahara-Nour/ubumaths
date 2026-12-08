@@ -433,6 +433,21 @@ _Vérifié le 2026-12-08._
     droite des moindres carrés. », les points restent. La ligne et les listes ne changent pas :
     « Revenir » remet les points, « Écrire » ajoute `.ajustement` avec les valeurs du dessin et les
     prévisions de la ligne. `pnpm math` garde le texte seul.
+    **Carrés des écarts et droite à la main** (PR L3f, § 6, Q-L3-6 (a)) : deux boutons sous le
+    dessin. « Carrés des écarts » dessine, pour chaque point, le carré dont le côté est l'écart
+    vertical à la droite (à droite du point, à gauche s'il sortirait du cadre ; coupé au cadre) et
+    écrit « Somme des carrés des écarts : S ≈ … », exacte en fractions. « Droite à la main » pose
+    une droite horizontale à la hauteur de G, à deux poignées aux abscisses fixes (à un cinquième
+    du cadre de chaque bord), qu'on monte ou descend, aimantées comme les points ; s'écrivent « Ta
+    droite : y = … », sa somme, puis celle des moindres carrés « (la plus petite) » (« : ta droite
+    est celle-ci » si elles sont égales). Les carrés dessinés sont alors ceux de la droite à la
+    main. Abscisses toutes égales : ni carré ni somme des moindres carrés, la droite à la main
+    garde les siens. « Écrire » n'écrit que les points.
+    **Clavier du nuage** (décidé le 2026-12-08, PR L3f) : un seul arrêt de Tab pour tout le
+    nuage ; flèches pour déplacer (Maj : dix crans), Tab / Maj + Tab d'un point à l'autre puis aux
+    deux poignées, en boucle ; Échap rend la main (le Tab suivant sort, un second Échap remonte à
+    la console) ; la zone lue (`aria-live`) dit le point, la droite, G et r une demi-seconde après
+    le dernier cran (`SPOKEN_DELAY_MS`), le texte visible n'est pas relu à chaque cran.
     **Regrouper en classes** (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
     (`atelier/classes-command.ts`, syntaxe dans [atelier-syntaxe.md](atelier-syntaxe.md)) et
     l'action « Histogramme » de la carte d'une liste de nombres (vue Données,

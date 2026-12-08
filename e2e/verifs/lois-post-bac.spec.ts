@@ -1008,3 +1008,61 @@ test('.ajustement : le nuage aux points qu’on déplace', async ({ page }, info
 	await figure.scrollIntoViewIfNeeded();
 	await fit.line.screenshot({ path: info.outputPath('nuage-telephone.png') });
 });
+
+/**
+ * Carrés des écarts et droite à la main (PR L3f, phase 0 du lot 3 § 6, Q-L3-6) ;
+ * clavier du nuage d'un seul arrêt de Tab (décidé le 2026-12-08).
+ */
+test('.ajustement : carrés des écarts, droite à la main, clavier du nuage', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8');
+	await calc(page, 'M = 2 ; 4 ; 5 ; 7 ; 9 ; 10 ; 12 ; 15');
+	const fit = await calc(page, '.ajustement L : M');
+	const figure = fit.line.locator('figure.stat-figure');
+
+	await fit.line.getByRole('button', { name: 'Carrés des écarts' }).click();
+	await expect(figure.locator('rect.stat-carre')).toHaveCount(8);
+	await expect(fit.line).toContainText('Somme des carrés des écarts : S ≈ 1,619');
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('carres-moindres-carres.png') });
+
+	await fit.line.getByRole('button', { name: 'Droite à la main' }).click();
+	await expect(figure.locator('line.stat-droite-main')).toHaveCount(1);
+	await expect(fit.line).toContainText('Somme des carrés, ta droite : S = 132');
+	await fit.line.screenshot({ path: info.outputPath('carres-droite-a-la-main.png') });
+
+	// La seconde poignée, glissée vers le haut à la souris
+	const handle = figure.locator('g.stat-poignee-main circle:not(.stat-poignee-halo)').nth(1);
+	const box = (await handle.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2, box.y - 150, { steps: 8 });
+	await page.mouse.up();
+	await expect(fit.line).toContainText(/Ta droite : y = \d/);
+	await fit.line.screenshot({ path: info.outputPath('carres-poignee-glissee.png') });
+
+	// Clavier : un seul arrêt ; Tab passe au point suivant sans quitter le nuage
+	const stop = fit.line.locator('[data-nuage-points]');
+	await stop.focus();
+	await expect(stop).toHaveAttribute('aria-label', /^Point 1 : \(1 ; 2\)/);
+	await page.keyboard.press('Tab');
+	await expect(stop).toBeFocused();
+	await expect(stop).toHaveAttribute('aria-label', /^Point 2 : \(2 ; 4\)/);
+	await page.keyboard.press('ArrowUp');
+	await expect(fit.line.locator('[data-nuage-annonce]')).toContainText(
+		'Coefficient de corrélation'
+	);
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#atelier-console')).toBeVisible();
+	await page.keyboard.press('Tab');
+	await expect(stop).not.toBeFocused();
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('carres-telephone.png') });
+});
