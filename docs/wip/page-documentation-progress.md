@@ -88,3 +88,18 @@ rendu (`markdown-parser.ts`) ni sur les liens.
 - **Q2 — L'en-tête `couvre:`** : le cacher, ou l'afficher en petit (« Code décrit : … ») ?
 - **Q3 — Recherche dans le texte des docs** : utile, ou titre et chemin suffisent ?
 - **Q4 — Au téléphone** : navigation repliée derrière un bouton « Sommaire », texte d'abord ?
+
+## Q1 approfondie (2026-12-08) — à qui sert quelle doc
+
+Constat : tout `docs/` est de la doc **de développement** (écrite pour David et Claude). Aucune ne sert à un
+prof, un élève, un parent ou un visiteur ; ceux-là ont déjà leurs pages dans l'appli (`/eleves`,
+`/parents`, `/professeurs`, `/a-propos`, `/legal/*`, `/aide-ecriture`, `/calculatrices`, `/glossaire`).
+
+Fraîcheur mesurée : `systeme/` = 83 docs, dont 40 « vérifiées contre le code » en octobre, 4 en
+novembre, **39 sans date** ; 36 docs de `systeme/` + `pratiques/` sans `couvre:` (programmes,
+conformité, pratiques). La garde `docs:check-a-jour` oblige à TOUCHER la doc quand le code change,
+pas à la revérifier : « modifiée » ≠ « juste ».
+
+Proposition faite à David : page admin = doc technique seulement ; aide des utilisateurs = autre chantier,
+dans l'appli ; une doc ne paraît en prod qu'une fois revérifiée (date affichée) ; tri par lots.
+Questions : QA (séparer), QB (`pratiques/` en prod ?), QC (tri : méthode et ordre), QD (`wip/` en prod ?).
