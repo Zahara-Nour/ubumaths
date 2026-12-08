@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V261 · L168 · M71 · C58 · D47 · T40 · E101
+Derniers numéros : V263 · L168 · M71 · C59 · D47 · T40 · E101
 
 ## Écarts
 
@@ -553,3 +553,6 @@ Derniers numéros : V261 · L168 · M71 · C58 · D47 · T40 · E101
 - C57 · commentaire périmé · python · Commentaires périmés : playground-executor.svelte.ts dit « state reset between runs » alors que le playground tourne dans l'espace global de Pyodide (worker.md) ; TemplateGallery.svelte:7 annonce une section « Templates Chiphre » jamais rendue ; DebugToolbar.svelte (l. 3-12) décrit un bouton stop absent. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - M71 · code mort · python · isPersistentContext(), abstrait dans src/lib/shared/python/execution/base-executor.svelte.ts, n'a aucun appelant hors des classes de test. Relevé par le lot L74 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C58 · commentaire périmé · ubumark · En-têtes qui citent des journaux archivés sous docs/archive/wip/ : src/lib/ubumark/types/tableur.ts:6 et utils/tableur-calcul.ts:6 (outil-formule-tableur), types/echiquier.ts:6 (outil-echiquier), types/motif.ts:6 (outil-motif-suivant). Même famille que C51. Relevé par le lot L62 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V262 · bug visible · python · Une boucle infinie Python n'est jamais arrêtée : le setTimeout du worker (pyodide.worker.ts ~l. 1405-1410) ne peut pas se déclencher pendant runPythonAsync ; seul le repli du thread principal (base-executor.svelte.ts ~l. 582-594) rend la main à l'interface, sans terminate ni interrupt buffer : la boucle tourne jusqu'à la fermeture de la page. Relevé par le lot L75 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V263 · bug visible · python · LOADING_STAGES (src/lib/shared/python/config.ts ~l. 37-41) sans accents (« Telechargement », « Pret ! ») dans une interface en français. Relevé par le lot L75 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C59 · commentaire périmé · python · src/routes/api/python-notebook-templates/+server.ts (~l. 41-44) : le commentaire annonce un .or(own | public) absent de la requête (seul is_template = true filtre, la RLS fait le reste). Relevé par le lot L75 de page-documentation, 2026-12-08 · preuve : à la main · à faire
