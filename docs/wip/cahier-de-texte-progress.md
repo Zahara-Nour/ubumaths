@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 1b en cours (avant ouverture)._
+_Mis à jour le 2026-12-08, après #3782._
 
-- **État** : PR 1 mergée (#3779), migration `20261208180909_resources_series` en prod. **PR 1b** (branche `feat/cahier-de-texte-lancer`) : série citée = lien `/automaths/serie/<id>` (élève + lien public, sans jeton, décision 17), RPC `get_series_items_for_launch` (migration `20261208194742`, additive, `items` seuls, anon + authenticated), redirection vers la Saisie ; comportements 1-10 validés par David ; tests rouges sans migration vérifiés ; rendu vu à l'écran (élève, cahier public, Saisie sans compte, série illisible, 404). Code pas en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : merger la PR 1b, puis `db:migrate` de `20261208194742` (4 conditions : accès tranché = décision 17, rouge vérifié, `security-auditor`, additive avec rollback). Ensuite PR 2 (encadrés d'activité).
+- **État** : PR 1 (#3779) et **PR 1b (#3782) mergées**. Une série citée est un lien `/automaths/serie/<id>` (élève + lien public, sans jeton, décision 17) qui relit la série et lance la Saisie. Migrations `20261208180909_resources_series` et `20261208194742_series_lancement_par_lien` **appliquées en prod** (fonction vérifiée : DEFINER, anon + authenticated, pas `public`). **Code pas en prod** : aucun `deploy:prod` demandé (le lien n'existe en prod qu'après).
+- **Prochaine action** : **PR 2** (encadrés d'activité dans le texte de la séance, décisions 1-2, 9) : écrire d'abord les comportements (nominal / limite / erreur) et les faire valider par David, puis worktree `ubumaths-wt-cahier-de-texte-encadres`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles (ancienne forme) ; `chapter_documents` n'est pas un type de ressource ; mono-professeur : un seul compte prof par test d'intégration ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives » (essais).
-- **Worktree / branche** : `ubumaths-wt-cahier-de-texte-lancer` · `feat/cahier-de-texte-lancer`.
+- **Pièges en cours** : une série ne peut pas être vide en base (`series_items_non_empty`) : la page « plus de questions » ne sert qu'aux compositions illisibles ; la RPC projette les clés de ligne (une clé posée à la main ne sort pas) ; nouvelle page publique = entrée dans `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` (`src/lib/seo/sitemap-pages.ts`) ; base locale : séances du 2026-11-20 de 1SPE 1 et 1SPE 2 citent la série « Épreuves successives » (essais).
+- **Worktree / branche** : aucun (PR 1b mergée, worktree retiré).
 
 ## Constat (2026-12-08)
 
@@ -81,3 +81,4 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - Comportements validés par David (1-10, après la décision 17) : élève et visiteur du lien public cliquent la série citée → relue en base → Saisie ; prof → page d'édition ; composition illisible → « Cette série n'a plus de questions » ; identifiant inconnu ou mal formé → même 404.
 - Progression de l'élève : rien à coder, `/automaths/test` envoie déjà une trace par question pour un compte connecté (`/api/skill-attempts`), comme depuis Mon cours.
 - Fichiers : `supabase/migrations/20261208194742_series_lancement_par_lien.sql`, `src/lib/server/series-launch.ts`, `src/routes/(public)/automaths/serie/[id]/`, registre (`student` et `public` de `series`), garde DEFINER (`non-personnel`), docs `ubumark.md`, `questions.md`, `base-de-donnees.md`.
+- Mergée (#3782) ; CI rouge une fois : nouvelle page publique absente de `SITEMAP_EXCLUSIONS` (garde `sitemap-pages.test.ts`). `db:migrate` fait le 2026-12-08 après `migration list --linked` (seule en attente).
