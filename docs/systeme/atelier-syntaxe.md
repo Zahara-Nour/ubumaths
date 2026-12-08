@@ -265,6 +265,12 @@ Regrouper une liste de nombres en classes : `.classes L pas 5` (largeur 5, la pr
 
 _Vérifié le 2026-12-08._
 
+### `.échantillons` (théorème central limite, lois post-bac, PR L3g)
+
+Deux écritures : `.échantillons L M 50 100` (valeurs L, probabilités M, N échantillons, taille n) et `.échantillons X 1000 30` (la loi retenue de X, tirée comme par `.confiance X` : Student, khi-deux et somme refusés ; une variable sans loi : « X n’a pas de loi : écris d’abord sa loi … »). Trois mots dont le premier n'est pas une liste : la loi retenue ; deux listes et un seul nombre : l'usage, qui dit les deux écritures. N et n de 1 à 1000. Sous l'histogramme, dans l'Atelier seul : « Courbe N(μ ; σ²/n) », le curseur n, « Revenir » et « Écrire » (qui ajoute la même commande au n du curseur) ; voir [statistiques.md](statistiques.md).
+
+_Vérifié le 2026-12-08._
+
 ### `.filtrer`
 
 `.filtrer L = fille et M = oui` garde son `et` logique : pas d'expression mathématique, donc pas de conflit avec le `et` de `.équivalent`.
