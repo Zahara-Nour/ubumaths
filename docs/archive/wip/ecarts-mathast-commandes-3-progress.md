@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, avant l'ouverture de la PR._
+_Mis à jour le 2026-12-08, après #3765 (lot clos, journal archivé)._
 
-- **État** : V248 et V249 corrigés sur la branche.
-- **Prochaine action** : revue, PR, `pnpm pr:merger`, clore le lot.
-- **En attente de David** : rien (décisions du 2026-12-08).
-- **Pièges en cours** : la conduite lit les arguments de `.évaluer` AVANT le moteur (`conduite/line.ts`, `readCommandArguments`) : le refus « en en » naissait dans `variable-argument.ts`.
-- **Worktree / branche** : `../ubumaths-wt-ecarts-mathast-commandes-3` · `fix/ecarts-mathast-commandes-3`.
+- **État** : lot fini, V248 et V249 corrigés par #3765 et barrés.
+- **Prochaine action** : aucune.
+- **En attente de David** : rien.
+- **Pièges en cours** : aucun.
+- **Worktree / branche** : retirés par `pnpm pr:merger`.
 
 ## Journal
 
