@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V249 · L152 · M60 · C44 · D46 · T38 · E101
+Derniers numéros : V251 · L152 · M60 · C44 · D46 · T38 · E101
 
 ## Écarts
 
@@ -497,3 +497,5 @@ Derniers numéros : V249 · L152 · M60 · C44 · D46 · T38 · E101
 - L152 · bug latent · sécurité · plafonds par IP (rateLimiter.ts : connexion, inscription, lien d'inscription d'une classe, élévation…) comptés par adresse exacte : en IPv6, un même abonné change d'adresse à volonté dans son /64 et contourne le plafond ; regrouper l'IPv6 par /64 (audit du chantier lien-inscription-classe, M1 ; décision de David du 2026-12-08 : chantier à part) · preuve : à la main · à faire
 - ~~V248 · bug visible · mathAST · Atelier et pnpm math : après « x^2 », « .évaluer » tapé seul répond « Je n’ai pas su lire cette expression : vérifie les parenthèses et les signes. » ; « .évaluer x^2 » dit bien « Il manque la valeur : .évaluer x^2 en x=3, par exemple. » (revue de #3761, demandé par David le 2026-12-08) · preuve : à la main · à faire~~ · clos le 2026-12-08 (#3765)
 - ~~V249 · bug visible · mathAST · Atelier et pnpm math : après « x+1 », « .évaluer en x=2 » répond « Pour remplacer x par 2, écris : .évaluer en en x=2 » (« en » doublé : le mot-clé est pris pour l’expression, variable-argument.ts, cas eval) (revue de #3761, demandé par David le 2026-12-08) · preuve : à la main · à faire~~ · clos le 2026-12-08 (#3765)
+- V250 · bug visible · mathAST · Atelier et pnpm math : « .évaluer en » tapé seul répond « Il manque la valeur : .évaluer en en n=3, par exemple. » (« en » lu comme le produit e×n ; attendu : le refus « Rien à évaluer : écris une expression avant « en »… ») (revue de #3765, demandé par David le 2026-12-08) · preuve : à la main · à faire
+- V251 · bug visible · mathAST · Atelier et pnpm math : après « x+1 », « .évaluer en x=2 ; y=1 » répond « Pour remplacer y par 1, écris : .évaluer en x=2 en y=1 » (aide qui garde « en » en tête et le répète ; y n’est pas dans l’expression) (revue de #3765, demandé par David le 2026-12-08) · preuve : à la main · à faire
