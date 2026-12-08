@@ -5,12 +5,13 @@
 _Mis à jour le 2026-12-08, après #3770 (PR 1, lecture : mergée, pas encore en prod)._
 
 - **État** : PR 1 mergée ; lots L01–L07 sur `main` ([suivi](page-documentation-lots.md#suivi)).
-  · **Prochaine action** : vague 2 restante (L08–L11), puis découper les grosses docs restées sans
-  `verifie:` ; PR 2 (tri en prod) quand les lots de `systeme/` sont finis.
-  · **En attente de David** : `verifie:` trop généreux de L01–L03 (surtout `questions.md`) : retirer,
-  ou 2e passe découpée ? (posée le 2026-12-08, sans réponse). Écarts relevés par les lots inscrits au
-  registre le 2026-12-08 : T39 (faille modération), T40 (prof et `profiles`), L153 (`anon`), L154
-  (RAG), M61, L155, V252 (temps réel).
+  · **Prochaine action** (validée par David le 2026-12-08) : (1) retirer `verifie:` de
+  `systeme/questions.md` (L01) ; L02 et L03 gardent le leur ; (2) découper par sections, en petits lots,
+  les grosses docs sans `verifie:` : `questions`, `cours-et-chapitres`, `fiches-et-pdf`,
+  `base-de-donnees`, `coquille-et-caches`, `serveur`, `carte-des-fonctionnalites` ; (3) vague 2 restante
+  (L08–L11) dans un worktree détaché NEUF ; puis PR 2 (tri en prod).
+  · **En attente de David** : rien. Écarts relevés par les lots, au registre : T39, T40, L153, L154,
+  M61, L155, V252.
   · **Pièges** : agents JAMAIS dans le dépôt principal. Le worktree détaché
   `ubumaths-wt-page-documentation-lots` garde des fichiers modifiés DÉJÀ commités sur `main` : le
   recréer frais (nouveau dossier) plutôt que d'y repartir ; le retirer demande l'accord de David.
