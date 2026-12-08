@@ -6,8 +6,7 @@ _Mis à jour le 2026-12-08, après #3764 (chantier clos, journal versé)._
 
 - **État** : chantier **clos**. PR 1 (#3691, auto-merge de Dependabot), PR 2 (#3693, étape « failles » de la nuit),
   PR 3 (#3764, planchers fusionnés + failles du 7 : `tar` 8.1.3) mergées ; #3739 fermée (remplacée par #3764) ·
-  **Prochaine action** : aucune · **En attente de David** : rien · **Reste** : au prochain `deploy:prod`, vérifier
-  que le build Vercel passe avec `tar` 8 (historique de `docs/pratiques/failles-de-dependances.md`) · **Doc
+  **Prochaine action** : aucune · **En attente de David** : rien · **Reste** : rien ; build Vercel avec `tar` 8 vérifié (v0.133.1 en ligne le 2026-12-08) · **Doc
   durable** : `docs/pratiques/failles-de-dependances.md`, `docs/pratiques/tache-de-nuit.md` (étape 4) ·
   **Worktree / branche** : aucun (retirés).
 
@@ -166,3 +165,5 @@ this PR has been removed from your configuration »).
   found » ; `tar` résout 8.1.3.
 - #3764 mergée le 2026-12-08 (CI 21/21 verte, go de David) ; #3739 fermée. Journal versé dans
   `docs/archive/wip/failles-auto/`.
+- 2026-12-08 : `deploy:prod` de la v0.133.0 refusé par Vercel (fonction 250,13 Mo : tout `docs/` embarqué par la
+  page admin des docs, sans lien avec `tar`) ; corrigé par #3766, **v0.133.1 en ligne**, build avec `tar` 8 vérifié.
