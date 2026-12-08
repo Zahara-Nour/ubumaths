@@ -223,6 +223,7 @@ on:
       - 'src/routes/api/teacher/curriculum/activities/*server.ts'
       - 'src/routes/api/teacher/curriculum/activities/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/coverage/*server.ts'
+      - 'src/routes/api/teacher/curriculum/coverage/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/exercise-tags/*server.ts'
       - 'src/routes/api/teacher/curriculum/points/*/*server.ts'
       - 'src/routes/api/teacher/curriculum/template-tags/*server.ts'

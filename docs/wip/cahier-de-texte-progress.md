@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-09, après #3788._
+_Mis à jour le 2026-12-09, après #3790._
 
-- **État** : PR 1, 1b, 2, 3 mergées (#3788 : pastilles de points + bilan en lecture seule, cases retirées). Aucun worktree ouvert.
-- **Prochaine action** : PR 4 — pastilles automatiques (découpage, section « Phase 0 validée » ; N6 : ressources recalculées après une pause de frappe). Phase 0 de la PR 4 à proposer à David avant de coder. Worktree neuf `../ubumaths-wt-cahier-de-texte-auto` depuis `origin/main`.
+- **État** : PR 1, 1b, 2, 3, 4 mergées (#3790 : pastilles automatiques pointillées, bilan calculé à blanc après une pause de frappe). Aucun worktree ouvert. Rien de déployé.
+- **Prochaine action** : PR 5 — évaluation (sujets visibles après la dernière séance qui les cite ; migration, RLS, lien public → `security-auditor`). Phase 0 à proposer à David avant de coder. Worktree neuf `../ubumaths-wt-cahier-de-texte-eval` depuis `origin/main`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde `docs:check-a-jour --couverture` au pre-push.
-- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-auto`).
+- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde au pre-push ; nouvelle route d'API testée en intégration → motif dans `nightly-integration.yml` ; recherche `[[` : la requête s'arrête à l'espace ; pastilles automatiques et manuelles partagent `.curriculum-point` (manuelle = `[data-point-id]`).
+- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-eval`).
 
 ## Constat (2026-12-08)
 
@@ -83,6 +83,21 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **Q1** Beaucoup de points : 2 premières pastilles puis « +N » qui déplie au survol / toucher. **Q2** Ressource sans point tagué : pastille discrète « aucun point ».
 - **Q3** Séance ancienne dont le contenu est rattaché au programme plus tard : **(a)** (David, 2026-12-09) — Avancement et « vu en classe » ne s'allument qu'au réenregistrement ; la réconciliation au rattachement (b) est notée dans `outils-manquants.md`.
 - Réalisation : lecture seule serveur (références → points par référence, Zod, bornes), décoration dans l'éditeur ; aucune migration ; revue `code-reviewer` opus.
+
+### PR 4 — réalisation (2026-12-09)
+
+- Serveur : `coverageOfTexts` (calcul commun), `computeEntryCoverage` rend aussi `pointsByReference` (clé `referenceKey`, déplacée dans `references.ts`) ; `previewCoverage` (classe relue sous RLS → `ClassNotReadableError` ; séance d'une autre classe → `EntryNotReadableError`) ; route `POST /api/teacher/curriculum/coverage/preview` (Zod : `coveragePreviewSchema`, mêmes bornes que l'enregistrement).
+- Éditeur : `ReferencePoints` (`reference-points-extension.ts`, décorations, `describeAutoPoints`, `refreshReferencePoints`), prop `referencePoints` de `RichTextEditor`, cache `v33`, styles `.reference-points` / `.curriculum-point--auto`.
+- Page : `scheduleCoverage` (1,5 s, seulement si la signature des références change) ; `refreshCoverage` = calcul à blanc (après pause, enregistrement, activité) ; seule la dernière réponse compte ; échec → bilan « non à jour », pas de pastille automatique.
+- Tests : `curriculum-coverage-references.test.ts`, `coverage/preview/__tests__/server.test.ts`, `reference-points-extension.svelte.test.ts`, intégration « Calcul à blanc » (prof sous RLS, autre classe 404, élève 403), à l'écran `e2e/verifs/cahier-pastilles-auto.spec.ts` (n'enregistre rien).
+- Vu à l'écran : série « Généralités sur les suites · Bilan » → 2 pastilles + « +10 », dépliées au survol ; bilan rempli sans enregistrer ; `journal_entry_points` inchangé.
+- Remarqué, hors PR : un intitulé de point avec formules s'affiche en LaTeX brut dans les pastilles (manuelles comme automatiques, `shortPointLabel`) et vide dans le bilan (« Notations : , , , ») ; deux points au même début (« Succession de deux épreuves indépendantes : … ») se ressemblent une fois coupés à 40 caractères.
+
+### PR 4 — revues (2026-12-09)
+
+- **`security-auditor`** (opus) : rien de bloquant, aucun accès nouveau (tout sous la RLS du prof ; ressource d'un autre ou inexistante → `[]`, pas d'oracle). À corriger, fait : plafond de 200 références distinctes sur le calcul à blanc (une fiche citée = plusieurs lectures une à une). Noté sans correctif : le même coût existe déjà à l'enregistrement ; une fiche dont la déclinaison est illisible fait échouer tout le calcul (500, pastilles perdues) ; test d'intégration « série d'un autre » et « fiche à sélection » absents.
+- **`code-reviewer`** (opus) : « prêt pour PR ». Faits : minuteur arrêté en quittant la page (`onDestroy`) ; échec → la pause suivante relance (`coverageFailedNow`) ; clé du widget = ce qu'il montre (un calcul identique garde « +N » déplié) ; `role="note"` ; 404 « Classe introuvable ». Noté sans correctif : une référence dont une partie est mise en forme (gras) n'a pas de pastille dans l'éditeur (le bilan la compte), cas rare.
+- Test de la PR 3 (`cahier-pastilles.spec.ts`) : vise les pastilles manuelles seules (`[data-point-id]`), les automatiques portent aussi `.curriculum-point`.
 
 ## PR 3 — pastilles manuelles et bilan : comportements validés (2026-12-08)
 

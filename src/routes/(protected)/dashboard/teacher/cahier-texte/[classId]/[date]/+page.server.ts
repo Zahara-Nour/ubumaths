@@ -117,6 +117,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	// bilan le dit : le prof doit pouvoir écrire sa séance.
 	let coverage: { pointId: string; origins: CoverageOrigin[] }[] = [];
 	let coverageFailed = false;
+	// Points de chaque référence citée : pastilles automatiques de l'éditeur (PR 4).
+	let pointsByReference: Record<string, string[]> | null = null;
 	let activities: {
 		id: string;
 		kind: string;
@@ -131,8 +133,12 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 	}[] = [];
 	if (entry) {
 		try {
-			const { origins } = await computeEntryCoverage(locals.supabase, entry.id);
-			coverage = [...origins.entries()].map(([pointId, list]) => ({ pointId, origins: list }));
+			const computed = await computeEntryCoverage(locals.supabase, entry.id);
+			coverage = [...computed.origins.entries()].map(([pointId, list]) => ({
+				pointId,
+				origins: list
+			}));
+			pointsByReference = Object.fromEntries(computed.pointsByReference);
 		} catch (e) {
 			logger.error('Couverture illisible :', e);
 			coverageFailed = true;
@@ -315,6 +321,7 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		automatismesTree,
 		coverage,
 		coverageFailed,
+		pointsByReference,
 		chapterPoints,
 		activities,
 		exerciseOptions,

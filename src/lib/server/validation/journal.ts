@@ -19,7 +19,7 @@ import { uuidSchema, paginationSchema } from './common';
  * Maximum length for lesson/homework content (50,000 characters)
  * Allows for comprehensive lesson notes while preventing abuse
  */
-const MAX_CONTENT_LENGTH = 50000;
+export const MAX_CONTENT_LENGTH = 50000;
 
 // ============================================================================
 // DATE VALIDATION

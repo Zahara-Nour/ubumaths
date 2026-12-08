@@ -79,6 +79,16 @@ export function extractResourceReferences(
 }
 
 /**
+ * Clé d'une référence : type, identifiant, sélection (`worksheet:<uuid>#3,5`).
+ * Même clé que le dédoublonnage d'`extractResourceReferences` : deux sélections
+ * d'une même fiche sont deux références. Lue par le serveur (points de chaque
+ * référence) et par l'éditeur (pastilles automatiques derrière la référence).
+ */
+export function referenceKey(reference: ResourceReference): string {
+	return `${reference.kind}:${reference.id}${reference.selection ? `#${reference.selection}` : ''}`;
+}
+
+/**
  * Les identifiants d'un type donné, prêts pour une requête `in(...)`.
  */
 export function referenceIdsOfKind(references: ResourceReference[], kind: ResourceKind): string[] {

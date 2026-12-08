@@ -19,7 +19,8 @@
 import {
 	extractPointIds,
 	extractResourceReferences,
-	referenceIdsOfKind
+	referenceIdsOfKind,
+	referenceKey
 } from '#lib/resources/references.ts';
 import { parseExerciseSelection } from '#lib/resources/exercise-selection.ts';
 import { resolveExercisesAtDisplayNumbers } from '#lib/server/worksheets/display-number.ts';
@@ -379,9 +380,28 @@ export class EntryNotReadableError extends Error {
 export type CoverageOrigin =
 	{ kind: 'pastille' } | { kind: 'reference'; label: string } | { kind: 'activity'; label: string };
 
+/**
+ * Classe introuvable ou illisible pour ce lecteur (RLS : zéro ligne, sans
+ * erreur). Sans son niveau, le calcul ne saurait pas quels points garder.
+ */
+export class ClassNotReadableError extends Error {
+	constructor(classId: string) {
+		super(`Classe introuvable ou illisible : ${classId}`);
+		this.name = 'ClassNotReadableError';
+	}
+}
+
 export interface EntryCoverage {
 	/** Point → ses origines (pastille d'abord), points cochables seulement. */
 	origins: Map<string, CoverageOrigin[]>;
+	/**
+	 * Référence citée (`referenceKey` : `series:<uuid>`, `worksheet:<uuid>#3`…)
+	 * → les points qu'elle apporte, points cochables seulement (PR 4, A1 : les
+	 * pastilles automatiques affichées derrière la référence). Une ressource qui
+	 * peut porter des points mais n'en apporte aucun → liste vide (Q2, « aucun
+	 * point ») ; une ressource qui n'en porte jamais (chapitre, document) → absente.
+	 */
+	pointsByReference: Map<string, string[]>;
 	/**
 	 * Numéros d'exercices cités mais absents de leur fiche.
 	 *
@@ -424,20 +444,120 @@ function source(
 	};
 }
 
-/**
- * Points travaillés dans une séance, chacun avec ses origines. Lecture seule.
- */
-export async function computeEntryCoverage(supabase: Sb, entryId: string): Promise<EntryCoverage> {
-	// 1. Les anciennes activités taguées de la séance
-	const { data: acts, error: actErr } = await supabase
+/** Les anciennes activités taguées d'une séance (menus « Activités », retirés en PR 6). */
+async function readActivities(supabase: Sb, entryId: string): Promise<ActivityRef[]> {
+	const { data, error } = await supabase
 		.from('journal_entry_activities')
 		.select('kind, exercise_id, question_template_id, evaluation_id, series_id')
 		.eq('entry_id', entryId)
 		.in('kind', TAGGED_ACTIVITY_KINDS);
-	if (actErr) throw new Error(`reconcileCoverage activities: ${actErr.message}`);
+	if (error) throw new Error(`reconcileCoverage activities: ${error.message}`);
+	return (data ?? []) as ActivityRef[];
+}
 
+/**
+ * Points travaillés dans une séance ENREGISTRÉE, chacun avec ses origines.
+ * Lecture seule.
+ */
+export async function computeEntryCoverage(supabase: Sb, entryId: string): Promise<EntryCoverage> {
+	const activities = await readActivities(supabase, entryId);
+
+	// Ce que le PROF A ÉCRIT : texte de la séance et travaux à faire.
+	const { data: entry, error: entryErr } = await supabase
+		.from('class_journal_entries')
+		.select('lesson_content, classes(grade)')
+		.eq('id', entryId)
+		.maybeSingle();
+	if (entryErr) throw new Error(`reconcileCoverage entry: ${entryErr.message}`);
+	// Séance illisible (RLS : zéro ligne, sans erreur) : sans ce refus, le calcul
+	// rendrait une couverture vide, et `reconcileCoverage` effacerait TOUT.
+	if (!entry) throw new EntryNotReadableError(entryId);
+
+	// Les travaux à faire vivent dans leur propre table : les oublier ferait
+	// disparaître tout ce qui n'est cité QUE dans un travail, sans rien signaler.
+	const { data: travaux, error: travauxErr } = await supabase
+		.from('journal_entry_homework')
+		.select('content')
+		.eq('entry_id', entryId);
+	if (travauxErr) throw new Error(`reconcileCoverage homework: ${travauxErr.message}`);
+
+	return coverageOfTexts(supabase, {
+		contents: [entry.lesson_content, ...(travaux ?? []).map((t) => t.content)],
+		// Niveau de la classe : écarte les points de l'autre programme des cartes
+		// partagées. Classe sans niveau → tous les points, comme avant.
+		classGrade: entry.classes?.grade ?? null,
+		activities
+	});
+}
+
+/**
+ * Calcul À BLANC, sur le texte que le prof est en train d'écrire (PR 4, A2 /
+ * A3) : rien n'est lu de la séance enregistrée hormis ses anciennes activités,
+ * rien n'est écrit. Sert au bilan et aux pastilles automatiques après une
+ * pause de frappe, avant tout « Enregistrer ».
+ *
+ * La classe est relue sous RLS : son niveau décide des points gardés, et une
+ * classe illisible est refusée plutôt que calculée sans niveau. La séance, si
+ * elle existe, doit être de cette classe : sinon ses activités se mêleraient à
+ * une autre classe.
+ */
+export async function previewCoverage(
+	supabase: Sb,
+	input: { classId: string; entryId: string | null; contents: string[] }
+): Promise<EntryCoverage> {
+	const { data: classe, error: classErr } = await supabase
+		.from('classes')
+		.select('id, grade')
+		.eq('id', input.classId)
+		.maybeSingle();
+	if (classErr) throw new Error(`previewCoverage class: ${classErr.message}`);
+	if (!classe) throw new ClassNotReadableError(input.classId);
+
+	let activities: ActivityRef[] = [];
+	if (input.entryId) {
+		const { data: entry, error: entryErr } = await supabase
+			.from('class_journal_entries')
+			.select('class_id')
+			.eq('id', input.entryId)
+			.maybeSingle();
+		if (entryErr) throw new Error(`previewCoverage entry: ${entryErr.message}`);
+		if (!entry || entry.class_id !== input.classId) throw new EntryNotReadableError(input.entryId);
+		activities = await readActivities(supabase, input.entryId);
+	}
+
+	return coverageOfTexts(supabase, {
+		contents: input.contents,
+		classGrade: classe.grade ?? null,
+		activities
+	});
+}
+
+/** Les types de référence qui peuvent apporter des points du programme. */
+const POINT_BEARING_KINDS: ReadonlySet<string> = new Set([
+	'exercise',
+	'question',
+	'assessment',
+	'series',
+	'worksheet_exercise',
+	'worksheet'
+]);
+
+/**
+ * Le calcul commun : des textes (séance + travaux), le niveau de la classe et
+ * les anciennes activités → chaque point avec ses origines, et les points de
+ * chaque référence citée.
+ */
+async function coverageOfTexts(
+	supabase: Sb,
+	input: {
+		contents: (string | null | undefined)[];
+		classGrade: string | null;
+		activities: ActivityRef[];
+	}
+): Promise<EntryCoverage> {
+	const { contents, classGrade } = input;
 	const sources: CoverageSource[] = [];
-	for (const a of (acts ?? []) as ActivityRef[]) {
+	for (const a of input.activities) {
 		const origin: CoverageOrigin = {
 			kind: 'activity',
 			label: ACTIVITY_LABELS[a.kind] ?? 'activité'
@@ -456,30 +576,9 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 			sources.push(source(origin, { seriesIds: [a.series_id] }));
 	}
 
-	// 2. Ce que le PROF A ÉCRIT : texte de la séance et travaux à faire.
-	const { data: entry, error: entryErr } = await supabase
-		.from('class_journal_entries')
-		.select('lesson_content, classes(grade)')
-		.eq('id', entryId)
-		.maybeSingle();
-	if (entryErr) throw new Error(`reconcileCoverage entry: ${entryErr.message}`);
-	// Séance illisible (RLS : zéro ligne, sans erreur) : sans ce refus, le calcul
-	// rendrait une couverture vide, et `reconcileCoverage` effacerait TOUT.
-	if (!entry) throw new EntryNotReadableError(entryId);
-	// Niveau de la classe de la séance : écarte les points de l'autre programme
-	// des cartes partagées. Classe sans niveau → tous les points, comme avant.
-	const classGrade = entry?.classes?.grade ?? null;
-
-	// Les travaux à faire vivent dans leur propre table : les oublier ferait
-	// disparaître tout ce qui n'est cité QUE dans un travail, sans rien signaler.
-	const { data: travaux, error: travauxErr } = await supabase
-		.from('journal_entry_homework')
-		.select('content')
-		.eq('entry_id', entryId);
-	if (travauxErr) throw new Error(`reconcileCoverage homework: ${travauxErr.message}`);
-	const contents = [entry?.lesson_content, ...(travaux ?? []).map((t) => t.content)];
-
 	const references = extractResourceReferences(...contents);
+	// Référence → sa source, pour rendre ensuite ses points (pastilles automatiques).
+	const referenceSources = new Map<string, CoverageSource>();
 	const numerosIntrouvables: EntryCoverage['numerosIntrouvables'] = [];
 
 	// Un exercice DE FICHE est cité par l'identifiant de la jonction : seul
@@ -496,23 +595,25 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 	}
 
 	for (const reference of references) {
+		if (!POINT_BEARING_KINDS.has(reference.kind)) continue;
 		const origin: CoverageOrigin = { kind: 'reference', label: reference.label };
+		let ids: Partial<Omit<CoverageSource, 'origin'>> = {};
 		switch (reference.kind) {
 			case 'exercise':
-				sources.push(source(origin, { exerciseIds: [reference.id] }));
+				ids = { exerciseIds: [reference.id] };
 				break;
 			case 'question':
-				sources.push(source(origin, { templateIds: [reference.id] }));
+				ids = { templateIds: [reference.id] };
 				break;
 			case 'assessment':
-				sources.push(source(origin, { evaluationIds: [reference.id] }));
+				ids = { evaluationIds: [reference.id] };
 				break;
 			case 'series':
-				sources.push(source(origin, { seriesIds: [reference.id] }));
+				ids = { seriesIds: [reference.id] };
 				break;
 			case 'worksheet_exercise': {
 				const exerciseId = exerciseOfJonction.get(reference.id);
-				if (exerciseId) sources.push(source(origin, { exerciseIds: [exerciseId] }));
+				if (exerciseId) ids = { exerciseIds: [exerciseId] };
 				break;
 			}
 			case 'worksheet': {
@@ -525,12 +626,15 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 				if (resolue.introuvables.length > 0) {
 					numerosIntrouvables.push({ worksheetId: reference.id, numeros: resolue.introuvables });
 				}
-				sources.push(source(origin, { exerciseIds: resolue.exerciseIds }));
+				ids = { exerciseIds: resolue.exerciseIds };
 				break;
 			}
 			default:
 				break;
 		}
+		const s = source(origin, ids);
+		sources.push(s);
+		referenceSources.set(referenceKey(reference), s);
 	}
 
 	// 3. Résolution vers les points, source par source (l'origine est le but).
@@ -589,22 +693,29 @@ export async function computeEntryCoverage(supabase: Sb, entryId: string): Promi
 			? await seriesPointsById(supabase, allSeriesIds, classGrade, automatismes)
 			: empty;
 
-	for (const s of sources) {
-		const points = new Set([
+	const pointsOfSource = (s: CoverageSource) =>
+		new Set([
 			...pointsOfIds(ofExercise, s.exerciseIds),
 			...pointsOfIds(ofTemplate, s.templateIds),
 			...pointsOfIds(ofEvaluation, s.evaluationIds),
 			...pointsOfIds(ofSeries, s.seriesIds)
 		]);
-		for (const p of points) add(p, s.origin);
-	}
+	for (const s of sources) for (const p of pointsOfSource(s)) add(p, s.origin);
 
 	// B3 : seul un point lisible et non archivé compte. Une pastille d'un point
 	// archivé ou disparu reste dans le texte, mais ne compte plus (L2, E1).
 	const checkable = new Set(await keepCheckablePointIds(supabase, [...origins.keys()]));
 	for (const pointId of origins.keys()) if (!checkable.has(pointId)) origins.delete(pointId);
 
-	return { origins, numerosIntrouvables };
+	const pointsByReference = new Map<string, string[]>();
+	for (const [key, s] of referenceSources) {
+		pointsByReference.set(
+			key,
+			[...pointsOfSource(s)].filter((p) => checkable.has(p))
+		);
+	}
+
+	return { origins, pointsByReference, numerosIntrouvables };
 }
 
 /** Une pastille → `manual` ; sinon le point vient d'une ressource → `auto`. */

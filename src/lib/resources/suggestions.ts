@@ -18,7 +18,7 @@
  */
 
 import type { ResourceKind } from './kinds';
-import { extractResourceReferences, type ResourceReference } from './references';
+import { extractResourceReferences, referenceKey, type ResourceReference } from './references';
 
 // ============================================================================
 // TYPES
@@ -92,6 +92,5 @@ export function citedChapterIds(text: string): string[] {
 	return [...new Set(ids)];
 }
 
-export function referenceKey(reference: ResourceReference): string {
-	return `${reference.kind}:${reference.id}${reference.selection ? `#${reference.selection}` : ''}`;
-}
+// Clé d'une référence : déplacée dans `references.ts` (lue aussi par le serveur).
+export { referenceKey };
