@@ -1383,6 +1383,15 @@ Danse = 7            ```                                     ```
   seulement, et seulement si la loi retenue est encore celle de la ligne, Q-G-2). Le dessin seul
   change (Q-G-1) : la ligne tapée reste — `src/lib/atelier/__tests__/poignees-aire.test.ts`,
   `src/lib/components/markdown/nodes/__tests__/StatChart-poignees.svelte.test.ts`.
+- **Le nuage aux points qu'on déplace** (chantier lois-post-bac, PR L3e, 2026-12-08, phase 0 du
+  lot 3 § 6) : pas un bloc, la scène `nuage` que l'Atelier met sous `.ajustement`, construite par
+  le parseur du bloc ` ```nuage ` puis complétée de `ScatterScene.drag` (`ScatterDragData` :
+  valeurs, prévisions, pas d'aimantation), jamais posé par une fiche. `StatChart` reçoit la prop
+  `points` (prise du point le plus proche à 22 px d'écran, en x et en y ; halo d'accent au focus ;
+  un doigt sur un point ne fait pas défiler la page : `touchstart` non passif, `holdPointsStill`,
+  posé seulement avec `points` — `touch-action` n'est pas lu sur un cercle SVG dans Chrome).
+  Calculs et textes : `src/lib/atelier/scatter-drag.ts` ; écran :
+  `components/atelier/ScatterDragView.svelte` — `src/lib/atelier/__tests__/nuage-glisse.test.ts`.
 - **Le dessin d'un test** (chantier lois-post-bac, PR L2d, 2026-12-08, phase 0 du lot 2 § 3) :
   pas un bloc, la scène que `.test` met sous sa réponse dans l'Atelier. `ubumark/utils/test-scene.ts`
   (`buildTestScene`) rend une scène `densite` avec `test` (`TestOverlay`, `TestMark` dans
