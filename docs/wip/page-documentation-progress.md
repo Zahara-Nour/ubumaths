@@ -2,11 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, audit fait (section « Audit du 2026-12-08 »)._
+_Mis à jour le 2026-12-08, Q1 tranchée (QA à QD), découpage proposé._
 
-- **État** : audit fait, en lecture seule ; aucun code. · **Prochaine action** : phase 0 : réponses de David
-  aux questions Q1 à Q4 (section « Questions de phase 0 »), puis découpage en PR
-  · **En attente de David** : Q1 à Q4 · **Worktree / branche** : aucun.
+- **État** : audit fait ; Q1 tranchée (section « Réponses de David ») ; aucun code.
+  · **Prochaine action** : réponses de David à Q2, Q3, Q4, QE (champ `verifie:`) et au découpage
+  (section « Découpage proposé »), puis worktree et PR 1
+  · **En attente de David** : Q2, Q3, Q4, QE, découpage · **Worktree / branche** : aucun.
 
 ## Demande de David (2026-12-08)
 
@@ -103,3 +104,29 @@ pas à la revérifier : « modifiée » ≠ « juste ».
 Proposition faite à David : page admin = doc technique seulement ; aide des utilisateurs = autre chantier,
 dans l'appli ; une doc ne paraît en prod qu'une fois revérifiée (date affichée) ; tri par lots.
 Questions : QA (séparer), QB (`pratiques/` en prod ?), QC (tri : méthode et ordre), QD (`wip/` en prod ?).
+
+## Réponses de David (2026-12-08)
+
+- **QA** : oui. Page admin = doc technique seulement ; aide des utilisateurs = chantier à part, dans l'appli.
+- **QB** : oui, `pratiques/` reste en prod (David la lit au téléphone).
+- **QC** : « je te suis » à la recommandation : une doc ne paraît en prod qu'une fois revérifiée contre
+  le code, date affichée ; ordre du tri : systèmes les plus touchés d'abord (exercices, questions,
+  évaluations, comptes et classes), les plus calmes ensuite.
+- **QD** : « je te suis » : `wip/` hors de la prod. Archives, lore (`Chiphres/`), `ecarts/`, `ref/`,
+  `session-transcripts/` hors de la prod (proposition de Q1, non contestée).
+
+## Découpage proposé (2026-12-08, à valider)
+
+1. **PR 1 — lecture** : liens réécrits depuis le dossier de la doc, en-tête YAML retiré du rendu,
+   `breaks` coupé, coloration sans cdnjs, `BackLink`, textes en français, métadonnées mortes retirées,
+   une seule mise en page partagée par les deux pages ; tests du rendu et des liens.
+2. **Lots de revérification** (doc seule, commits sur `main`) : `systeme/` puis `pratiques/`, 5 à 8 docs
+   par lot, agents en parallèle ; chaque doc revérifiée reçoit `verifie: AAAA-MM-JJ` dans son en-tête.
+3. **PR 2 — tri en prod** : seuls `systeme/`, `pratiques/`, `adr/` et la carte embarqués ; une doc sans
+   `verifie:` n'est pas listée ; date sous le titre ; titres lus au build, pas à chaque visite ; revoir
+   les exceptions des gardes « bouton signaler » et « comptes fictifs » (#3766).
+4. **PR 3 — navigation** : selon Q3 (recherche dans le texte) et Q4 (téléphone).
+
+QE : le champ `verifie:` dans l'en-tête YAML remplace la phrase « Vérifié contre le code le … » ; les
+dates d'octobre ne comptent pas (le code a bougé depuis) ; les ADR paraissent toutes, sans `verifie:`
+(une décision ne se revérifie pas, elle a un statut).
