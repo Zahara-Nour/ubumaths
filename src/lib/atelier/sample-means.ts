@@ -106,6 +106,9 @@ export function sampleMeansAt(data: SampleMeansData, n: number): Outcome<SampleM
 	const law = lawDrawOf(source.variable, source.head);
 	if (typeof law === 'string') return failure(law);
 	const deviation = Math.sqrt(law.variance);
+	if (![law.mean, deviation].every(Number.isFinite)) {
+		return failure(`La loi de ${source.variable} a des valeurs trop grandes pour être tirée ici.`);
+	}
 	const drawn = drawSampleMeans(law.draw, law.mean, deviation, data.sampleCount, n, random);
 	return success({ ...drawn, mu: law.mean, deviation });
 }

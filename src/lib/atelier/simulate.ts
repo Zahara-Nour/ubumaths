@@ -336,12 +336,6 @@ function lawSamples(
 	const outcome = sampleMeansAt(data, sampleSize);
 	if (!outcome.ok) return outcome;
 	const { means, mu, deviation, margin, within } = outcome.value;
-	if (![mu, deviation].every(Number.isFinite)) {
-		return {
-			ok: false,
-			message: `La loi de ${variable} a des valeurs trop grandes pour être tirée ici.`
-		};
-	}
 	return {
 		ok: true,
 		text: [

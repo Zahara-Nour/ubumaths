@@ -573,7 +573,8 @@ Worktree `ubumaths-wt-lois-post-bac-l3g`, branche `feat/lois-post-bac-l3g` (phas
 - Le curseur (`atelier/sample-means.ts`, `components/atelier/SampleMeansView.svelte`) : le dessin porte `HistogramScene.samples` (loi, N, n tapé, graine, préfixe de la ligne) ; `sampleMeansAt` retire à la même graine (`drawSampleMeans`, boucle sortie de `simulateLawSamples`) ; au n tapé, le dessin est celui de la ligne. « Courbe N(μ ; σ²/n) » (`withNormalCurve`) : histogramme d'aire 1, axe « Densité », courbe rouge coupée au cadre ; « Revenir », « Écrire » (même commande au n du curseur) ; phrase « n = 7 : … » sous le curseur (`aria-live`).
 - Choix de la PR (la phase 0 ne les dit pas) : curseur jusqu'au n tapé s'il dépasse 100 ; classes inchangées (largeur σ/√n alignée sur μ, comme la ligne), donc histogramme grossier à n = 1 (4 ou 5 barres pour l'exponentielle) mais dissymétrie visible ; pas de courbe si σ = 0.
 - Vérifié : `theoreme-central-limite.test.ts` (27), rouge avant le code (module absent) ; suites atelier, statistiques, ubumark/utils, conduite (10 192) ; `test:verifs` ordi-chrome (« .échantillons X : courbe N(μ ; σ²/n), curseur n, Revenir, Écrire »), captures regardées : n = 30 avec courbe, n = 1 (exponentielle dissymétrique), n = 100, téléphone 390 px.
-- Doc : `statistiques.md`, `ubumark.md`, `atelier.md`.
+- Revue (Sonnet), aucun bloquant ; corrigés : contrôle « valeurs trop grandes » déplacé dans `sampleMeansAt` (le curseur aussi), phrase sous le curseur plus en `aria-live` (bavarde à chaque cran, le pouce dit n). Laissés : attributs du pouce posés par `$effect` (motif de `ListHistogram`) ; division par un total nul dans `withNormalCurve` impossible (N ⩾ 1).
+- Doc : `statistiques.md`, `ubumark.md`, `atelier.md`, `atelier-syntaxe.md`.
 
 ## Références
 

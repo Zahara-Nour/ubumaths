@@ -81,7 +81,8 @@
 		</div>
 		<output class="moyennes-valeur" aria-hidden="true">{n}</output>
 	</div>
-	<p class="moyennes-texte" aria-live="polite">{shown.ok ? shown.caption : ''}</p>
+	<!-- Pas `aria-live` : la phrase changerait à chaque cran ; le pouce dit n (revue) -->
+	<p class="moyennes-texte">{shown.ok ? shown.caption : ''}</p>
 	<div class="moyennes-boutons">
 		{#if data.curve}
 			<Button
