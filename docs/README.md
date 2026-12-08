@@ -37,6 +37,14 @@ clé `indexe:` le comptait comme couvert : 25 modules de `src/lib/server/` écha
 [utilitaires-et-demos.md](systeme/utilitaires-et-demos.md), qu'il décrit d'une ligne, sont depuis
 dans son `couvre:`.
 
+## Doc revérifiée : `verifie:`
+
+`verifie: AAAA-MM-JJ` dans l'en-tête YAML (à côté de `couvre:`) date la dernière revérification
+**complète** de la doc contre le code : chaque affirmation relue, le faux corrigé, le mort retiré. Une PR
+qui met une section à jour date la section (« _Vérifié le AAAA-MM-JJ._ »), pas la doc. La page
+Documentation de l'admin ne montre que les docs qui portent `verifie:` (chantier
+[page-documentation](wip/page-documentation-progress.md), 2026-12-08).
+
 ## Gabarit d'une doc système
 
 À quoi ça sert (termes → CONTEXT.md) · carte du code (fichiers clés, points d'entrée) · invariants · comment étendre · tests · décisions (ADR) · « vérifié contre le code le … ».

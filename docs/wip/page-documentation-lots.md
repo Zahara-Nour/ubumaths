@@ -1,0 +1,72 @@
+# Lots de revérification des docs (chantier `page-documentation`)
+
+Décidé avec David le 2026-12-08 : une doc ne paraît sur la page Documentation de l'admin qu'une fois
+**revérifiée** contre le code, avec `verifie: AAAA-MM-JJ` dans son en-tête (convention :
+[docs/README.md § Doc revérifiée](../README.md#doc-revérifiée--verifie)). Ordre : les systèmes les plus touchés d'abord.
+Les lots ne touchent que la doc : commits directs sur `main`, en parallèle de la PR 1 (lecture).
+
+## Méthode (consigne de chaque lot)
+
+1. Lire la doc entière, puis le code de son `couvre:` et les fichiers qu'elle cite, **sur `main` à jour**.
+2. Chaque affirmation se vérifie dans le code ou un test : chemin, symbole, route, table, commande,
+   comportement, nombre. `git grep -w`, `git ls-files` ; jamais un ancien journal.
+3. **Faux → corrigé. Mort (code disparu) → retiré.** Récit daté devenu inutile (« le 2026-10-12 on a… »)
+   → raccourci à ce qui sert encore (le pourquoi d'un invariant reste). Pas de réécriture de style, rien
+   d'inventé, pas de nouvelle section sans besoin.
+4. Ce qui ne se vérifie pas (comportement en prod, chiffre mesuré ailleurs) → le dire dans le rapport ;
+   le laisser, ou le marquer « non vérifié le AAAA-MM-JJ ».
+5. En-tête YAML : `verifie: AAAA-MM-JJ` (date du jour) sous `couvre:` ; la ligne d'en-tête « Vérifié
+   contre le code le … » devient « Revérifiée en entier le AAAA-MM-JJ (`verifie:`) » ; les dates de
+   section restent.
+6. `pnpm docs:check-links` et `pnpm docs:check-refs --strict` : 0.
+7. Données fictives seulement. Ne toucher qu'aux docs de son lot.
+
+## Lots
+
+Modèle : celui de l'agent qui revérifie (opus pour mathAST, géométrie, pédagogie, auth, RLS, données
+d'élèves ; sonnet sinon).
+
+### Vague 1 (lancée le 2026-12-08)
+
+- **L01** (opus) — `systeme/questions.md`
+- **L02** (sonnet) — `systeme/exercices.md`, `evaluations.md`, `srs.md`, `descente.md`, `conduite.md`,
+  `contexte-de-calcul.md`
+- **L03** (opus) — `systeme/comptes-classes-ecoles.md`, `auth.md`
+
+### Vague 2
+
+- **L04** (opus) — `systeme/base-de-donnees.md`, `base-de-donnees-tables.md`
+- **L05** (opus) — `systeme/messagerie-et-moderation.md`, `realtime.md`, `carnet-de-liaison.md`,
+  `organisation-et-documents.md`, `tuteur-ia.md`
+- **L06** (sonnet) — `systeme/cours-et-chapitres.md`, `fiches-et-pdf.md`, `export-competences.md`
+- **L07** (sonnet) — `systeme/tableaux-de-bord-et-navigation.md`, `coquille-et-caches.md`,
+  `architecture-generale.md`, `page-erreur.md`, `serveur.md`, `seo.md`, `qr-codes.md`,
+  `carte-des-fonctionnalites.md`
+- **L08** (sonnet) — `systeme/outils-prof.md`, `analytique-prof.md`, `statistiques.md`,
+  `dictionnaire.md`, `grandeurs.md`
+- **L09** (sonnet) — `systeme/jeux-et-economie.md`, `mathoux.md`, `buddy-palotins.md`,
+  `univers-chiphre.md`
+- **L10** (sonnet) — `systeme/surveillance-des-erreurs.md`, `editeur-riche.md`,
+  `utilitaires-et-demos.md`, `pnpm-math.md`
+- **L11** (sonnet) — `systeme/calculatrice.md`, `guides-calculatrices.md`, `grapheur.md`, `blockly.md`,
+  `atelier-syntaxe.md`
+
+### Vague 3 (grosses docs, une par lot)
+
+- **L12** (sonnet) — `systeme/atelier.md`
+- **L13** (opus) — `systeme/ubumark.md`
+- **L14** (opus) — `systeme/mathast/*`
+- **L15** (opus) — `systeme/geometrie/*`
+- **L16** (sonnet) — `systeme/python/*`
+- **L17** (opus) — `systeme/conformite/*` (RGPD : contre le code ET les pratiques réelles)
+
+### Vague 4
+
+- **L18–L20** (sonnet) — `pratiques/*`, en trois lots (à découper à l'ouverture).
+- **L21** — `systeme/programmes/*` (~13 000 lignes, contenu officiel, pas de `couvre:`) : méthode à
+  préciser avec David (contre les transcriptions du BO ? utiles en prod ?).
+
+## Suivi
+
+| Lot | État | Commit |
+| --- | ---- | ------ |
