@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3785._
+_Mis à jour le 2026-12-08, PR 3 codée (non poussée)._
 
-- **État** : PR 1 (#3779), PR 1b (#3782) et **PR 2 (#3785, encadrés d'activité) mergées**. Migrations de la PR 1b en prod ; **code pas en prod** (aucun `deploy:prod` demandé). Aucune migration dans #3785.
-- **Prochaine action** : **PR 3** : comportements **validés** (section « PR 3 ») ; coder dans le worktree `ubumaths-wt-cahier-de-texte-pastilles`.
+- **État** : PR 1, 1b, 2 mergées. **PR 3 (pastilles + bilan en lecture seule) codée, 5 commits sur `feat/cahier-de-texte-pastilles`, NON poussée** ; tests verts (unitaires, intégration `curriculum-coverage` + `journal-pending-activities`, écran `cahier-pastilles.spec.ts`), check 0 erreur, lint rapide OK, doc à jour. Code pas en prod (aucun `deploy:prod` demandé).
+- **Prochaine action** : relancer la revue (`code-reviewer` + `security-auditor` Opus : API et données lues par les élèves ; celle lancée avant le `/clear` est perdue), corriger, pousser, ouvrir la PR, `pnpm pr:merger`. Puis PR 4 (pastilles automatiques, bilan après une pause de frappe).
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : encadrés lus seulement avec `activityCallouts` (texte de la séance, jamais les travaux) ; 3 points mineurs de revue laissés (section « PR 2 — réalisation ») ; test à l'écran : le texte chargé peut être remis en place juste après l'ouverture (non creusé) ; une série ne peut pas être vide en base (`series_items_non_empty`) ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; base locale : séance 1SPE-TEST du 2026-11-20 porte des encadrés, celles de 1SPE 1 et 1SPE 2 citent « Épreuves successives » (essais).
-- **Worktree / branche** : aucun (#3785 mergée, worktree retiré).
+- **Pièges en cours** : séries citées `[[series:…]]` comptent désormais (à dire dans la PR) ; anciennes cases cochées sans pastille effacées à l'enregistrement ; serveur de dev du worktree sur le port 5176 (à arrêter : `lsof -ti tcp:5176`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
+- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
 
 ## Constat (2026-12-08)
 
@@ -82,6 +82,16 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **L1** Point déjà apporté par une ressource : marqué dans la liste ; ajouté quand même → compté une fois, deux origines. **L2** Archivé : pastille marquée, ne compte plus. **L3** Autre niveau : seulement via la liste d'automatismes. **L4** « Aucun point du programme dans cette séance ». **L5** Anciennes cases (0 en prod) : effacées au prochain enregistrement si sans pastille. **L6** Plus de décoche d'un point automatique.
 - **E1** Point introuvable : pastille barrée chez le prof, ne compte pas, enregistrement OK. **E2** L'identifiant fait foi, intitulé actuel affiché.
 - Points d'un chapitre : **recalculés à l'ouverture** de la séance (séries + fiches du chapitre), rien de stocké. Pas de lien travail ↔ correction : une correction qui recite la fiche compte pour sa séance.
+
+### PR 3 — réalisation (2026-12-08)
+
+- Serveur : `computeEntryCoverage` (point → origines : pastille, référence citée, activité) et `reconcileCoverage` (remplace `reconcileAutoCoverage` : une ligne par point, `manual` si pastille, tout le reste supprimé, écritures relues) ; `chapterCurriculumPoints`. Les **séries citées** `[[series:…]]` apportent désormais leurs points (avant : seulement en activité).
+- API `coverage` : GET seul (bilan avec origines) ; POST / DELETE retirés, `coveredPointIds` de la création retiré.
+- ubumark : `CurriculumPointNode` (rendu vide) ; `extractPointIds`, `stripPointReferences` ; aperçus sans pastille.
+- Éditeur : nœud `curriculumPoint` (`curriculum-point-extension.ts`, registré partout), `[[point:` local (`src/lib/curriculum/point-catalog.ts`), prop `pointCatalog` de `RichTextEditor` ; cache d'extensions `v32`.
+- Page : bilan en lecture seule (pastilles du texte en direct, origines du serveur), arbre à cases supprimé.
+- Tests : `curriculum-coverage-pastilles.test.ts`, `point-catalog.test.ts`, `curriculum-point-roundtrip.test.ts`, `curriculum-point-extension.svelte.test.ts`, intégration (`curriculum-coverage`, `journal-pending-activities`), à l'écran `e2e/verifs/cahier-pastilles.spec.ts` (`VERIFS_PORT=5176 … --project=ordi-chrome` ; écrit puis remet la séance de 1SPE 1).
+- Vu à l'écran : pastille insérée, bilan « — pastille » et « — Épreuves successives », relue après enregistrement.
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
