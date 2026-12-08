@@ -10,6 +10,7 @@ couvre:
   - src/lib/utils/latex-break-points.ts
   - 'src/lib/utils/formula-speech/**'
   - scripts/check-ubumark.ts
+verifie: 2026-12-08
 ---
 
 # ubumark — la notation des contenus
@@ -17,7 +18,7 @@ couvre:
 > Doc de référence du module `src/lib/ubumark/` et de son rendu `src/lib/components/markdown/`.
 > Pratiques d'écriture (à ne pas dupliquer ici) : [notation-unites](../pratiques/notation-unites.md)
 > (grandeurs), [fiches-exercices](../pratiques/fiches-exercices.md) (fiches, pièges PDF).
-> Vérifié contre le code le 2026-10-11. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 
 ## À quoi ça sert
 
@@ -144,6 +145,8 @@ _Vérifié le 2026-12-08._
 ## La syntaxe
 
 Chaque exemple ci-dessous est **tiré d'un test existant** (cité) ; aucun n'est inventé.
+
+_Vérifié le 2026-12-08 (les exemples et leurs tests, sous-section par sous-section)._
 
 ### Formules
 
@@ -2898,7 +2901,8 @@ cotes: cm
 
 Même nœud `espace`, genre `patron`, lu par `parser/patron-parser.ts` (`PatronSpec` : `solid`, `dims`,
 `dimsWritten`, `cells`, `layout`, `faux`, `turn`, `mirror`, `bottom`, `names`, `numbers`, `marks`, `cotes`).
-`solide:` (obligatoire) : les mots et dimensions de ``solide (`readForm`), sans cône ni boule ; `cube` seul
+`solide:` (obligatoire) : les mots et dimensions de ``solide (`readForm`), sans cône ni boule (ni prisme,
+pyramide à base de 5 à 8 côtés : `PATRON_SOLIDS`) ; `cube` seul
 → dimension 1, sans cotes possibles. `forme:` : cube, pavé → `1` à `11` (`CUBE_NETS` : 1-6 « 1-4-1 », la croix
 en 1 ; 7-9 « 2-3-1 » ; 10 « 2-2-2 » ; 11 « 3-3 ») ou `faux 1` à `faux 8` (`FALSE_CUBE_NETS`) ; cube → aussi une
 **grille** en retrait (`X` / `.`, au plus 6 × 6 et 10 cases, reliée par les côtés) : sans `faux: oui` elle doit
@@ -2918,10 +2922,9 @@ faces qui se chevauchent sur le dessin (`overlap`) → erreur. Faces numérotée
 `PATRON_FOLD_STROKE`), sinon contour ; noms dans le plus grand angle libre hors des faces ; cotes : chaque
 longueur différente une fois, sur le côté du contour le plus extérieur dont le texte ne touche pas une autre
 étiquette, à défaut sur un pli (base de la pyramide), jamais 2πr (cylindre : rayon en tirets et h) ; prisme
-isocèle : hauteur du triangle en tirets. Nom accessible (`patronLabel`) : « Assemblage de polygones à plier »
-
-- numéros, marques, cotes — **jamais « patron » ni le nom du solide**. PDF : Typst natif. Fiche du catalogue
-  (les 11 patrons et 8 faux patrons dessinés) : `src/lib/block-catalog/patron.ts`.
+isocèle : hauteur du triangle en tirets. Nom accessible (`patronLabel`) : « Assemblage de polygones à plier »,
+puis numéros, marques, cotes — **jamais « patron » ni le nom du solide**. PDF : Typst natif. Fiche du catalogue
+(les 11 patrons et 8 faux patrons dessinés) : `src/lib/block-catalog/patron.ts`.
 
 _Gestes de l'élève_ (lot 5, § 10 du journal, `spec.task` : `PatronTask`, exclusifs ; `case: N` posé par le
 générateur) — `__tests__/espace/patron-gestes.test.ts`. `designer: opposee | voisines | sommet A | face EFGH` :
@@ -3001,7 +3004,7 @@ comprise (`commaFromAnswer`), zéros de fin possiblement perdus (`10,0` → `10`
 entier de 1 ou 2 chiffres, non nul ; dividende de 6 chiffres au plus, décimales comprises.
 `quotient: entier | décimal` (défaut : `entier` si le dividende est entier — division euclidienne,
 quotient et reste —, `décimal` s'il est décimal ; `entier` avec un dividende décimal refusé) ; un
-quotient décimal doit s'arrêter au plus tard au millième (`10 ÷ 3` refusé). `étapes: soustractions
+quotient décimal doit s'arrêter au plus tard au millième (`10 ÷ 3` avec `quotient: décimal` refusé). `étapes: soustractions
 | restes` (défaut `soustractions` : sous chaque dividende partiel, le produit soustrait avec `−` et
 trait, puis le reste avec le chiffre abaissé ; `restes` : les restes seuls). `méthode:` et
 `retenues:` refusés sur une division, `étapes:` et `quotient:` sur les autres opérations. Un 0 au
@@ -3009,7 +3012,7 @@ quotient ne fait pas de ligne (le chiffre suivant s'abaisse sur la même ligne) 
 n'écrit pas ses zéros de tête (`06` → `6`). Quotient décimal résolu : zéros ajoutés au dividende,
 plus clairs (`785,00`). À remplir : quotient en cases (autant que de colonnes du dividende), reste en
 cases sous la zone (autant que de chiffres du diviseur ; euclidienne seulement), et à la place des
-étapes une zone quadrillée libre dont la hauteur ne dépend que du dividende et du diviseur (des
+étapes une zone quadrillée libre dont la hauteur ne dépend que du dividende, du diviseur et d'`étapes:` (des
 lignes prêtes trahiraient la longueur du quotient) ; quotient décimal : carreaux libres à droite du
 dividende jusqu'au millième. Scène `utils/operation-division-scene.ts` (`buildDivisionScene`,
 `divisionResult`) ; nom accessible « Division posée en potence ». Dessinée par
@@ -3087,7 +3090,7 @@ et son dessin d'avant (instantanés inchangés).
 **Collection à construire** (chantier [construire](../wip/construire-progress.md), CP-002) —
 `src/lib/ubumark/__tests__/collection/collection-construire.test.ts`,
 `CollectionConstruire.svelte.test.ts` : `construire: 34` (1 à 9 999) remplace les quantités ; `dessin:`
-choisit le matériel, `taille:` reste ; `dizaines:`, `unités:`, `unités en:`, `légendes:` sont refusées
+choisit le matériel, `taille:` reste ; `milliers:`, `centaines:`, `dizaines:`, `unités:`, `unités en:`, `légendes:` sont refusées
 (plan vide, objets rangés d'office). L'élève touche la réserve (« Ajouter une barre de dix », « Ajouter
 un cube », ou paquet / jeton) pour poser un objet, touche un objet posé pour l'enlever ; « Enlever »
 à côté de chaque bouton pour le clavier, « Tout enlever » ; 10 groupes et 100 objets isolés au plus.
@@ -3162,6 +3165,8 @@ pour l'enlever ; « Enlever » à côté de chaque bouton, « Tout enlever » ; 
 d'objets » **avec la réserve**, par programmation dynamique en centimes, par pas du plus grand diviseur commun : avec 2 et 5 €, 6 € = 3 × 2 €) ; dessin
 des coupures partagé `MonnaieObjets.svelte`. Case, correction (« Tu as posé 32 €. », « Tu as posé 3 € et 45 c. », « Tu n'as rien
 posé. ») et PDF (réserve en petit, cadre vide en pointillés) : ceux de la collection à construire. Copie corrigée et verso de la flash-card : `BuildAnswer.svelte` (`components/questions/`) montre le plan verrouillé **sans réserve** (`showReserve={false}`, sur les deux composants à construire) — la construction de l'élève, ou la construction juste seule ([questions.md](questions.md)).
+
+_Vérifié le 2026-12-08._
 
 ### Cases à compléter
 
