@@ -13,15 +13,25 @@
  * et `.ajustement` (`bivariateFit`), sur les valeurs AIMANTÉES (un point glissé
  * tombe sur une valeur ronde, celle qu'« Écrire » recopie).
  *
+ * L3f (§ 6, Q-L3-6 (a)) : « Carrés des écarts » dessine le carré de l'écart
+ * vertical de chaque point à la droite et écrit leur somme ; « Droite à la
+ * main » ajoute une droite à deux poignées (glissées verticalement, à deux
+ * abscisses fixes) dont la somme s'écrit à côté de celle des moindres carrés,
+ * qui reste la plus petite. Le clavier passe d'un point à l'autre par Tab, d'un
+ * seul arrêt (`nextTarget`).
+ *
  * Seul l'Atelier dessine : `pnpm math` garde le texte de `.ajustement`.
  *
  * @module atelier/scatter-drag
  */
 
 import { bivariateFit, readExactValue, toSafeNumber } from '#lib/statistics/bivariate.ts';
+import { Fraction } from '#lib/statistics/fraction.ts';
 import { parseStatChartContent } from '#lib/ubumark/parser/stat-chart-parser.ts';
 import {
+	affineExpression,
 	exactCorrelationText,
+	related,
 	scatterEquation,
 	scatterNumber,
 	type ScatterPrediction
@@ -29,8 +39,12 @@ import {
 import {
 	buildStatChartScene,
 	type ScatterScene,
+	type ScatterSquare,
+	type ScatterTarget,
 	type ScenePoint
 } from '#lib/ubumark/utils/stat-chart-scene.ts';
+
+export type { ScatterTarget };
 import { STAT_TEXT } from '#lib/ubumark/utils/stat-chart-text.ts';
 
 // =============================================================================
@@ -52,6 +66,19 @@ export interface ScatterCloud {
 
 /** Une flèche du clavier sur un point (Maj : dix crans) */
 export type DragKey = 'left' | 'right' | 'up' | 'down';
+
+/** La droite à la main (L3f) : les ordonnées de ses deux poignées, en langue interne */
+export interface HandLine {
+	readonly ys: readonly [string, string];
+}
+
+/** Ce que montrent les deux boutons sous le dessin (L3f) */
+export interface DragOptions {
+	/** « Carrés des écarts » */
+	readonly squares: boolean;
+	/** « Droite à la main », ou null */
+	readonly hand: HandLine | null;
+}
 
 /** Le nuage dessiné pour des valeurs : la scène, et ce qui s'écrit dessous */
 export interface DraggedScatter {
@@ -75,6 +102,21 @@ const TEXT = STAT_TEXT.fr.scatter;
 
 /** Abscisses toutes égales après un glisser : la phrase, le dessin reste (§ 6, limite) */
 export const NO_LINE_TEXT = 'Les abscisses sont toutes égales : pas de droite des moindres carrés.';
+
+/** Les textes des carrés et de la droite à la main (L3f) */
+const SQUARES_TEXT = {
+	sum: (relation: string) => `Somme des carrés des écarts : S ${relation}`,
+	hand: (equation: string) => `Ta droite : ${equation}`,
+	handSum: (relation: string) => `Somme des carrés, ta droite : S ${relation}`,
+	fitSum: (relation: string, same: boolean) =>
+		`Somme des carrés, droite des moindres carrés : S ${relation} (la plus petite${same ? ' : ta droite est celle-ci' : ''})`
+};
+
+/** Les poignées de la droite à la main, à un cinquième du cadre de chaque bord */
+const HAND_INSET = 1 / 5;
+
+/** Aucun moyen de glisser sans les deux boutons : le dessin de L3e */
+const NO_OPTIONS: DragOptions = { squares: false, hand: null };
 
 // =============================================================================
 // Fonctions
@@ -254,13 +296,73 @@ function lineInFrame(a: number, b: number, scene: ScatterScene): [ScenePoint, Sc
 	];
 }
 
-/** Le nuage pour ces valeurs : les points, la droite, G, et les textes dessous */
-export function draggedScatter(scene: ScatterScene, values: DragValues): DraggedScatter {
+/** Une droite y = ax + b en fractions exactes */
+interface ExactLine {
+	readonly slope: Fraction;
+	readonly intercept: Fraction;
+}
+
+/** Les écarts verticaux à une droite : les carrés à dessiner et leur somme, exacte */
+function squaresTo(
+	line: ExactLine,
+	xs: readonly Fraction[],
+	ys: readonly Fraction[]
+): { squares: ScatterSquare[]; sum: Fraction } {
+	let sum = Fraction.ZERO;
+	const squares = xs.map((x, i) => {
+		const fitted = line.slope.mul(x).add(line.intercept);
+		const gap = ys[i].sub(fitted);
+		sum = sum.add(gap.mul(gap));
+		return { x: toSafeNumber(x), y: toSafeNumber(ys[i]), fitted: toSafeNumber(fitted) };
+	});
+	return { squares, sum };
+}
+
+/** `= 132` ou `≈ 1,619` */
+function relationOf(value: Fraction): string {
+	return related(scatterNumber(value, PLACES, 'fr'));
+}
+
+/** La droite à la main en fractions exactes : celle qui passe par ses deux poignées */
+function exactHandLine(scene: ScatterScene, hand: HandLine): ExactLine {
+	const [x1, x2] = handAbscissas(scene).map((t) => readExactValue(t)!);
+	const [y1, y2] = hand.ys.map((t) => readExactValue(t)!);
+	const slope = y2.sub(y1).div(x2.sub(x1));
+	return { slope, intercept: y1.sub(slope.mul(x1)) };
+}
+
+/** Le nuage pour ces valeurs : les points, la droite, G, les carrés, la droite à la main, et les textes dessous */
+export function draggedScatter(
+	scene: ScatterScene,
+	values: DragValues,
+	options: DragOptions = NO_OPTIONS
+): DraggedScatter {
 	const xs = values.xs.map((t) => readExactValue(t)!);
 	const ys = values.ys.map((t) => readExactValue(t)!);
 	const points = xs.map((x, i) => ({ x: toSafeNumber(x), y: toSafeNumber(ys[i]) }));
 	const fit = bivariateFit(xs, ys);
 	const spoken = [TEXT.points(points.length)];
+
+	// La droite à la main (L3f) : la sienne, ses carrés, sa somme
+	const hand = options.hand === null ? null : exactHandLine(scene, options.hand);
+	const handSquares = hand === null ? null : squaresTo(hand, xs, ys);
+	const handPart =
+		options.hand === null || hand === null
+			? {}
+			: {
+					hand: {
+						line: lineInFrame(toSafeNumber(hand.slope), toSafeNumber(hand.intercept), scene),
+						handles: handAbscissas(scene).map((x, i) => ({
+							x: valueOf(x),
+							y: valueOf(options.hand!.ys[i])
+						})) as [ScenePoint, ScenePoint]
+					}
+				};
+	const handLines =
+		hand === null || handSquares === null
+			? []
+			: [SQUARES_TEXT.hand(handEquation(hand)), SQUARES_TEXT.handSum(relationOf(handSquares.sum))];
+
 	if (fit === null) {
 		// Abscisses toutes égales : pas de droite, ni de G à placer seul
 		return {
@@ -269,9 +371,11 @@ export function draggedScatter(scene: ScatterScene, values: DragValues): Dragged
 				points,
 				line: null,
 				mean: null,
+				...(options.squares && handSquares !== null ? { squares: handSquares.squares } : {}),
+				...handPart,
 				description: `${[...spoken, NO_LINE_TEXT].join(' ; ')}`
 			},
-			lines: [NO_LINE_TEXT]
+			lines: [NO_LINE_TEXT, ...handLines]
 		};
 	}
 	const round = (value: (typeof xs)[number]) => scatterNumber(value, PLACES, 'fr').text;
@@ -281,16 +385,119 @@ export function draggedScatter(scene: ScatterScene, values: DragValues): Dragged
 	if (fit.correlation !== null) {
 		lines.push(TEXT.correlation(exactCorrelationText(fit.correlation, PLACES, 'fr')));
 	}
+	const fitSquares = options.squares || handSquares !== null ? squaresTo(fit, xs, ys) : null;
+	if (handSquares !== null && fitSquares !== null) {
+		const same = handSquares.sum.equals(fitSquares.sum);
+		lines.push(...handLines, SQUARES_TEXT.fitSum(relationOf(fitSquares.sum), same));
+	} else if (fitSquares !== null) {
+		lines.push(SQUARES_TEXT.sum(relationOf(fitSquares.sum)));
+	}
+	// Les carrés dessinés : ceux de la droite qu'on règle, sinon ceux des moindres carrés
+	const drawnSquares = options.squares ? (handSquares ?? fitSquares)?.squares : undefined;
 	return {
 		scene: {
 			...scene,
 			points,
 			line: lineInFrame(toSafeNumber(fit.slope), toSafeNumber(fit.intercept), scene),
 			mean: { x: toSafeNumber(fit.meanX), y: toSafeNumber(fit.meanY) },
+			...(drawnSquares === undefined ? {} : { squares: drawnSquares }),
+			...handPart,
 			description: `${[...spoken, TEXT.meanSpoken(mean), TEXT.fitSpoken(equation)].join(' ; ')}.`
 		},
 		lines
 	};
+}
+
+/** `y = 0,2x + 7,6` : l'équation de la droite à la main, arrondie comme celle des moindres carrés */
+function handEquation(line: ExactLine): string {
+	const a = scatterNumber(line.slope, PLACES, 'fr').text;
+	const b = scatterNumber(line.intercept, PLACES, 'fr').text;
+	return `y = ${affineExpression(a, b, 'x')}`;
+}
+
+/**
+ * Les abscisses des deux poignées de la droite à la main : à un cinquième du
+ * cadre de chaque bord, aimantées comme les points (fixes : on les glisse en
+ * hauteur seulement, deux hauteurs suffisent à régler toute droite non verticale)
+ */
+export function handAbscissas(scene: ScatterScene): [string, string] {
+	const { units } = scene.drag!;
+	const width = scene.xMax - scene.xMin;
+	const low = placed(scene.xMin + width * HAND_INSET, scene.xMin, scene.xMax, units.x);
+	const high = placed(scene.xMax - width * HAND_INSET, scene.xMin, scene.xMax, units.x);
+	if (Number(low) < Number(high)) return [low, high];
+	// Un cadre trop étroit pour son aimantation : les bords
+	return [
+		placed(scene.xMin, scene.xMin, scene.xMax, units.x),
+		placed(scene.xMax, scene.xMin, scene.xMax, units.x)
+	];
+}
+
+/** La droite à la main au départ : horizontale, à la hauteur du point moyen */
+export function startHandLine(scene: ScatterScene, values: DragValues): HandLine {
+	const { units } = scene.drag!;
+	const mean = values.ys.reduce((total, y) => total + valueOf(y), 0) / values.ys.length;
+	const y = placed(mean, scene.yMin, scene.yMax, units.y);
+	return { ys: [y, y] };
+}
+
+/** La poignée `index` de la droite à la main glissée à la hauteur y, aimantée, dans le cadre */
+export function moveHandle(
+	scene: ScatterScene,
+	hand: HandLine,
+	index: number,
+	y: number
+): HandLine {
+	if (!Number.isFinite(y)) return hand;
+	const ys: [string, string] = [hand.ys[0], hand.ys[1]];
+	ys[index] = placed(y, scene.yMin, scene.yMax, scene.drag!.units.y);
+	return { ys };
+}
+
+/** Une flèche sur une poignée : haut et bas d'un cran (dix avec Maj) ; gauche et droite rien */
+export function stepHandle(
+	scene: ScatterScene,
+	hand: HandLine,
+	index: number,
+	key: DragKey,
+	big = false
+): HandLine {
+	const dy = key === 'down' ? -1 : key === 'up' ? 1 : 0;
+	if (dy === 0) return hand;
+	const step = (big ? 10 : 1) * scene.drag!.units.y;
+	return moveHandle(scene, hand, index, valueOf(hand.ys[index]) + dy * step);
+}
+
+/**
+ * L'arrêt suivant (Tab, `step` = 1) ou précédent (Maj + Tab, −1) du clavier :
+ * les points dans l'ordre, puis les deux poignées si la droite à la main est
+ * là ; du dernier au premier. Une poignée sans droite à la main : le premier point.
+ */
+export function nextTarget(
+	count: number,
+	withHand: boolean,
+	target: ScatterTarget,
+	step: 1 | -1
+): ScatterTarget {
+	const stops = count + (withHand ? 2 : 0);
+	if (target.kind === 'hand' && !withHand) return { kind: 'point', index: 0 };
+	const at = target.kind === 'point' ? target.index : count + target.index;
+	const next = (at + step + stops) % stops;
+	return next < count ? { kind: 'point', index: next } : { kind: 'hand', index: next - count };
+}
+
+/** « Point 3 : (4 ; 22) » ou « Poignée 1 de ta droite : (2 ; 8) », pour le lecteur d'écran */
+export function targetSpoken(
+	scene: ScatterScene,
+	values: DragValues,
+	hand: HandLine | null,
+	target: ScatterTarget
+): string {
+	if (target.kind === 'hand' && hand !== null) {
+		const x = handAbscissas(scene)[target.index];
+		return `Poignée ${target.index + 1} de ta droite : (${shown(x)} ; ${shown(hand.ys[target.index])})`;
+	}
+	return pointSpoken(values, target.kind === 'point' ? target.index : 0);
 }
 
 /** « Point 3 : (4 ; 22) », pour le lecteur d'écran */

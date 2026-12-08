@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3781 (L3e mergée)._
+_Mis à jour le 2026-12-08, L3f revue, PR ouverte._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780), L3e (#3781, nuage aux points qu'on déplace sous `.ajustement`) mergées.
-- **Prochaine action** : L3f — worktree `ubumaths-wt-lois-post-bac-l3f` (branche `feat/lois-post-bac-l3f`), tests d'abord — carrés des écarts et « Droite à la main » (§ 6, Q-L3-6) + clavier du nuage (ci-dessous), sur `atelier/scatter-drag.ts` et `components/atelier/ScatterDragView.svelte`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien. **Tranché le 2026-12-08 (« je te suis »)** : pas de dessin avec un changement de variable ; aimantation au million et défilement au doigt gardés ; **dans L3f**, clavier du nuage refait : un seul arrêt de Tab, flèches pour déplacer, Tab / Maj+Tab d'un point à l'autre, Échap rend la main, et r / droite relus une demi-seconde après le dernier cran.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome (`touchstart` non passif, `holdPointsStill`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : aucun (celui de L3e retiré après le merge).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3e mergées (#3775, #3776, #3778, #3780, #3781). **L3f** (carrés des écarts, droite à la main, clavier du nuage d'un seul arrêt) : revue faite et corrigée, PR ouverte, `pnpm pr:merger` lancé (section « PR L3f » plus bas).
+- **Prochaine action** : vérifier que la PR L3f est `MERGED` (`gh pr list --search "head:feat/lois-post-bac-l3f" --state all`), sinon relancer `pnpm pr:merger <n>`. Ensuite L3g (théorème central limite, § 7). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; une droite SVG horizontale est « cachée » pour Playwright (boîte de hauteur nulle : `toHaveCount`, pas `toBeVisible`) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3f`, `feat/lois-post-bac-l3f` (serveur de dev 5176 arrêté).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -553,6 +553,17 @@ Worktree `ubumaths-wt-lois-post-bac-l3e`, branche `feat/lois-post-bac-l3e` (phas
 - Vérifié : `nuage-glisse.test.ts` (20, dont 15 vus rouges sans le branchement moteur + conduite) ; suites atelier, conduite, mathAST/cli, ubumark, statistiques (20 707) ; composants `markdown/nodes` et `atelier` (1 rouge de charge, `morceaux-tabuler-carte`, vert seul) ; `test:verifs` ordi-chrome (« .ajustement : le nuage aux points qu'on déplace »), captures regardées : départ (r ≈ 0,994), point (8 ; 15) glissé à (8 ; 4) (r ≈ 0,598, droite et G suivent), téléphone 390 px.
 - Revue (Sonnet) : corrigés — une fraction (`.ajustement 1/3 ; 2 : …`) plantait le dessin au clavier (`Number("1/3")` = NaN) ; `1e-7` écrit par l'aimantation, illisible par `.ajustement` (`toFixed` sans `Number`) ; garde contre un pointeur non fini ; « a bougé » compare les valeurs lues (`2,0` ramené sur 2) ; écouteur `touchstart` posé seulement sur un nuage qu'on déplace (3 tests de plus, 23). Laissés : aimantation à 10 000 près sur un axe au million (règle de la phase 0, valeurs non glissées gardées exactes) ; 50 boutons invisibles dans l'ordre de Tab et trois lignes relues par le lecteur d'écran à chaque cran ; un nuage dense bloque le défilement au doigt près de ses points.
 - Doc : `statistiques.md`, `atelier.md`.
+
+## PR L3f — carrés des écarts, droite à la main, clavier du nuage (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3f`, branche `feat/lois-post-bac-l3f` (phase 0 du lot 3 § 6, Q-L3-6 (a) ; clavier tranché le 2026-12-08).
+
+- Moteur (`atelier/scatter-drag.ts`) : `draggedScatter(scene, values, { squares, hand })` ; carrés = chaque point et sa valeur sur la droite (`ScatterScene.squares`), somme exacte en fractions (« Somme des carrés des écarts : S ≈ 1,619 ») ; droite à la main = deux poignées aux abscisses fixes (`handAbscissas`, un cinquième du cadre de chaque bord, aimantées), glissées en hauteur seulement, départ horizontal à la hauteur de G ; « Ta droite : y = … », sa somme, puis celle des moindres carrés « (la plus petite) », « : ta droite est celle-ci » si égales ; avec les deux boutons, les carrés dessinés sont ceux de la droite à la main ; abscisses toutes égales : ni carré ni somme des moindres carrés. « Écrire » n'écrit que les points.
+- Choix de la PR (la phase 0 ne les dit pas) : poignées à abscisses fixes (deux hauteurs règlent toute droite non verticale) ; départ horizontal en ȳ (somme = Syy, la plus grande des droites passant par G) ; carré à droite du point, à gauche s'il sortirait du cadre, coupé au cadre ; une seule somme par droite.
+- Clavier (`ScatterDragView.svelte`, `scatter-drag-state.svelte.ts`) : un seul arrêt de Tab (`[data-nuage-points]`), flèches, Tab / Maj + Tab en boucle sur les points puis les poignées (`nextTarget`), Échap rend la main (`preventDefault` + `stopPropagation` : la console ne se ferme pas), Tab suivant sort, second Échap remonte ; flèche après Échap reprend la main ; zone `aria-live` à part, écrite 500 ms après le dernier cran (`SPOKEN_DELAY_MS`) ; le texte visible n'est plus `aria-live`.
+- Vérifié : `nuage-carres.test.ts` (18) et `nuage-clavier.svelte.test.ts` (10), tous vus rouges avant le code ; suites atelier, ubumark, statistiques, conduite (18 389) ; composants `markdown/nodes` et `atelier` (1 774) ; `test:verifs` ordi-chrome (« .ajustement : carrés des écarts, droite à la main, clavier du nuage »), captures regardées : carrés des moindres carrés, droite à la main horizontale (S = 132), poignée glissée (y = 1,8x + 4,4, S = 163,68 face à 1,619), téléphone 390 px.
+- Revue (Sonnet), aucun bloquant ; corrigés : un glisser au pointeur annonçait l'arrêt du clavier (« Point 1 ») au lieu du point pris ; les deux boutons n'annonçaient pas les sommes (lignes plus en zone lue) — annonce différée aussi après eux (1 test de plus, 11). Laissés : capture du clavier dès le focus (décision du 2026-12-08, sortie dite dans le libellé) ; minuterie de l'annonce non nettoyée au démontage (une écriture sur un état orphelin, sans fuite) ; « Revenir » ne retire ni les carrés ni la droite à la main ; `preventDefault` des flèches même avec Alt (hérité de L3e).
+- Doc : `statistiques.md`, `ubumark.md`, `atelier.md`.
 
 ## Références
 
