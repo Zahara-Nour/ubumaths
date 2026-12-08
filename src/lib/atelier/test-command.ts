@@ -10,7 +10,9 @@
  * connu (test z). L2c ajoute Student : un échantillon (liste, ou résumé
  * `moyenne ; s ; n`), deux échantillons (Welch par défaut, Q-L2-2 ;
  * `variances égales`) et apparié (`apparié`, sur les différences, lignes
- * incomplètes écartées). Le khi-deux (L2e) est refusé d'une phrase qui le dit.
+ * incomplètes écartées). L2e ajoute le khi-deux, d'adéquation et d'indépendance
+ * (`chi-squared-test.ts`, qui lit les données et dresse le tableau observé /
+ * attendu / contributions).
  *
  * La réponse est toujours bâtie pareil (D8) : le test et son côté, H₀ et H₁,
  * les conditions, les grandeurs et l'erreur-type, la statistique et sa loi sous
@@ -30,6 +32,7 @@
 import type { CalcHolder } from '#lib/conduite/holder.ts';
 import { isList, isQualitative, type ListObject } from './types';
 import { commonRows, droppedNote, noCommonRowsMessage, valuesOn } from './pairs';
+import { goodnessOfFitCommand, independenceCommand } from './chi-squared-test';
 import {
 	criticalValue,
 	exactBinomialRegion,
@@ -48,7 +51,7 @@ import { pairedDifferences, sampleSummary, type SampleSummary } from '#lib/stati
 import { formatApproxValue, formatStatNumber } from '#lib/statistics/format.ts';
 import { scientificNumberText, smallProbabilityText } from '#lib/statistics/probability-text.ts';
 import { roundNumber } from '#lib/statistics/rounding.ts';
-import type { StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type { ChiSquaredTableScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 import { buildExactBinomialTestScene, buildTestScene } from '#lib/ubumark/utils/test-scene.ts';
 
 // =============================================================================
@@ -97,6 +100,8 @@ interface WrittenTest {
 		readonly successes: number;
 		readonly p0: ReadNumber;
 	};
+	/** Un khi-deux (L2e) : son tableau observé / attendu / contributions, sous le dessin */
+	readonly chiTable?: ChiSquaredTableScene;
 }
 
 // =============================================================================
@@ -134,9 +139,6 @@ const LARGE_STATISTIC = 1e6;
 
 /** Au-delà, les différences d'un test apparié ne sont pas toutes écrites */
 const MAX_SHOWN_DIFFERENCES = 20;
-
-const CHI_SQUARED_LATER =
-	'Le test du khi-deux (adéquation, indépendance) n’est pas encore dans l’Atelier.';
 
 const ONE_LEVEL = 'Écris un seul seuil, par exemple au seuil 5 %.';
 
@@ -373,11 +375,16 @@ function conditionsLines(
 	return { warning: `Attention : ${unmet.map(conditionText).join(' ; ')} : ${after}`, line };
 }
 
-/** La statistique et sa variable aléatoire : z et Z (loi normale), t et T (Student) */
+/** La statistique et sa variable aléatoire : z et Z (loi normale), t et T (Student), χ² et K */
 function letters(law: NullLaw): { statistic: string; variable: string } {
-	return law.kind === 'student'
-		? { statistic: 't', variable: 'T' }
-		: { statistic: 'z', variable: 'Z' };
+	switch (law.kind) {
+		case 'student':
+			return { statistic: 't', variable: 'T' };
+		case 'chi-squared':
+			return { statistic: 'χ²', variable: 'K' };
+		case 'normal':
+			return { statistic: 'z', variable: 'Z' };
+	}
 }
 
 /** « Z suit N(0 ; 1) », « T suit T(7) », « T suit à peu près T(ν), ν ≈ 14,6 (Welch) » */
@@ -386,7 +393,7 @@ function nullLawText(law: NullLaw): string {
 	if (law.kind === 'student' && Number.isInteger(law.df)) return `T suit T(${written(law.df)})`;
 	if (law.kind === 'student')
 		return `T suit à peu près T(ν), ν ≈ ${written(roundNumber(law.df, 1))} (Welch)`;
-	throw new RangeError('le khi-deux n’est pas un test de .test pour le moment');
+	return `K suit χ²(${written(law.df)})`;
 }
 
 /** `P(Z ⩾ 1,6)`, `P(T ⩽ −1,6)`, `P(|Z| ⩾ 1,6)` */
@@ -474,7 +481,8 @@ function answerOf(
 		rejection,
 		lawName: lawName(result.law),
 		variable: letter.variable,
-		openLine: openLine(result.law, result.alternative, large ? null : shown.slice(2))
+		openLine: openLine(result.law, result.alternative, large ? null : shown.slice(2)),
+		...(test.chiTable !== undefined && { chiTable: test.chiTable })
 	});
 	return { text, chart };
 }
@@ -510,7 +518,8 @@ function answerText(test: WrittenTest, alpha: number | null): string {
 	const letter = letters(result.law);
 	const lines = [
 		...(test.warning === null ? [] : [test.warning]),
-		`${test.title}, ${SIDES[result.alternative]}`,
+		// Le khi-deux n'a qu'un côté (la queue droite) : son titre ne le dit pas
+		result.law.kind === 'chi-squared' ? test.title : `${test.title}, ${SIDES[result.alternative]}`,
 		test.hypotheses,
 		test.conditions,
 		test.quantities,
@@ -970,8 +979,12 @@ export function testCommand(atelier: CalcHolder, argument: string): TestCommandR
 		.filter((part) => part !== '');
 	if (parts.length === 0) return { ok: false, message: HYPOTHESIS_USAGE };
 	const head = plainLower(parts[0]);
-	if (head.startsWith('adequation') || head.startsWith('independance')) {
-		return { ok: false, message: CHI_SQUARED_LATER };
+	// `adéquation ; L ; X`, et `adéquation L ; X` (le premier `;` oublié) se lisent pareil
+	const chi = /^(adequation|independance)(?:\s+(\S.*))?$/.exec(head);
+	if (chi !== null) {
+		const kind = chi[1] as 'adequation' | 'independance';
+		const first = chi[2] === undefined ? [] : [parts[0].trim().split(/\s+/).slice(1).join(' ')];
+		return runChiSquared(atelier, kind, [...first, ...parts.slice(1)], level.alpha);
 	}
 	const hypothesis = readHypothesis(parts[0]);
 	if ('ok' in hypothesis) return hypothesis;
@@ -980,6 +993,38 @@ export function testCommand(atelier: CalcHolder, argument: string): TestCommandR
 	// minuscule : revue) devient un refus, jamais une exception
 	try {
 		return runTest(atelier, hypothesis, parts.slice(1), level.alpha);
+	} catch (thrown) {
+		if (thrown instanceof RangeError) return { ok: false, message: TOO_LARGE };
+		throw thrown;
+	}
+}
+
+/** `.test adéquation ; …`, `.test indépendance ; L ; M` (L2e) */
+function runChiSquared(
+	atelier: CalcHolder,
+	kind: 'adequation' | 'independance',
+	data: readonly string[],
+	alpha: number | null
+): TestCommandResult {
+	try {
+		const read =
+			kind === 'adequation'
+				? goodnessOfFitCommand(atelier, data)
+				: independenceCommand(atelier, data);
+		if ('ok' in read) return read;
+		const test: WrittenTest = {
+			title: read.title,
+			hypotheses: read.hypotheses,
+			warning: read.warning,
+			conditions: read.conditions,
+			quantities: read.quantities,
+			statistic: 'χ² = Σ (O − E)²/E',
+			result: read.result,
+			extra: [],
+			exactPValue: null,
+			chiTable: read.table
+		};
+		return { ok: true, ...answerOf(test, alpha) };
 	} catch (thrown) {
 		if (thrown instanceof RangeError) return { ok: false, message: TOO_LARGE };
 		throw thrown;

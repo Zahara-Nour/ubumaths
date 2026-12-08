@@ -303,7 +303,7 @@ const TRANSLATIONS: ReadonlyMap<string, Translation> = new Map<string, Translati
 			french: 'test',
 			section: 'statistiques',
 			description:
-				'Tester une hypothèse : une proportion, deux proportions, une moyenne (z ou Student), deux moyennes (Welch, apparié) ; H₁ écrite, seuil facultatif',
+				'Tester une hypothèse : une proportion, deux proportions, une moyenne (z ou Student), deux moyennes (Welch, apparié), khi-deux (adéquation, indépendance) ; H₁ écrite, seuil facultatif',
 			example: '.test p > 0,5 ; 58 sur 100'
 		}
 	],

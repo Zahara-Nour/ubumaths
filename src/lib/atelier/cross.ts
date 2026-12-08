@@ -17,7 +17,11 @@ import { isList, isQualitative, type ListObject } from './types';
 import { categoriesOn, commonRows, droppedNote } from './pairs';
 import type { StatChartSpec } from '#lib/ubumark/types/stat-chart.ts';
 import type { CrossTableDisplay } from '#lib/ubumark/types/stat-chart.ts';
-import { buildStatChartScene, type StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import {
+	buildStatChartScene,
+	type CrossTableScene,
+	type StatChartScene
+} from '#lib/ubumark/utils/stat-chart-scene.ts';
 
 // =============================================================================
 // Types
@@ -99,6 +103,41 @@ function distinct(categories: readonly string[]): string[] {
 	return [...new Set(categories)];
 }
 
+/**
+ * Les effectifs du tableau croisé de L (lignes) et M (colonnes), sur les lignes
+ * remplies dans les deux listes (P1) ; modalités dans l'ordre d'apparition.
+ * Servi aussi au khi-deux d'indépendance (lois-post-bac L2e).
+ */
+export function crossCounts(
+	rows: ListObject,
+	columns: ListObject
+): {
+	rowLabels: string[];
+	columnLabels: string[];
+	cells: number[][];
+	/** Les individus comptés */
+	count: number;
+	/** Les lignes incomplètes écartées */
+	dropped: number;
+} {
+	const common = commonRows([rows, columns]);
+	const rowCategories = categoriesOn(rows, common.rows);
+	const columnCategories = categoriesOn(columns, common.rows);
+	const rowLabels = distinct(rowCategories);
+	const columnLabels = distinct(columnCategories);
+	const cells = rowLabels.map(() => columnLabels.map(() => 0));
+	rowCategories.forEach((row, i) => {
+		cells[rowLabels.indexOf(row)][columnLabels.indexOf(columnCategories[i])]++;
+	});
+	return {
+		rowLabels,
+		columnLabels,
+		cells,
+		count: rowCategories.length,
+		dropped: common.dropped
+	};
+}
+
 /** `.croiser L M [lignes | colonnes | fréquences]` */
 export function crossCommand(atelier: CalcHolder, argument: string): CrossResult {
 	const parts = argument.trim().split(/\s+/);
@@ -122,15 +161,7 @@ export function crossCommand(atelier: CalcHolder, argument: string): CrossResult
 	if (problem !== undefined) return { ok: false, message: problem };
 
 	// Les individus des lignes remplies dans les deux listes (P1)
-	const common = commonRows([rows, columns]);
-	const rowCategories = categoriesOn(rows, common.rows);
-	const columnCategories = categoriesOn(columns, common.rows);
-	const rowLabels = distinct(rowCategories);
-	const columnLabels = distinct(columnCategories);
-	const cells = rowLabels.map(() => columnLabels.map(() => 0));
-	rowCategories.forEach((row, i) => {
-		cells[rowLabels.indexOf(row)][columnLabels.indexOf(columnCategories[i])]++;
-	});
+	const { rowLabels, columnLabels, cells, count, dropped } = crossCounts(rows, columns);
 
 	const spec: StatChartSpec = {
 		kind: 'tableau-croise',
@@ -165,21 +196,24 @@ export function crossCommand(atelier: CalcHolder, argument: string): CrossResult
 		frequencyTable: null
 	};
 
-	const count = rowCategories.length;
 	return {
 		ok: true,
 		text: [
-			`Tableau croisé de ${rowsName} (lignes) et ${columnsName} (colonnes), ${count} individu${count > 1 ? 's' : ''}${common.dropped > 0 ? ` — ${droppedNote(common.dropped)}` : ''}`,
+			`Tableau croisé de ${rowsName} (lignes) et ${columnsName} (colonnes), ${count} individu${count > 1 ? 's' : ''}${dropped > 0 ? ` — ${droppedNote(dropped)}` : ''}`,
 			// Q90 : la piste vers `.filtrer`, avec les noms et des modalités réelles —
 			// seulement si elles se citent telles quelles
 			// …et pas quand une ligne est écartée : `.filtrer` refuse une liste
 			// trouée, la piste mènerait à un refus (revue de la PR 3b)
-			...(common.dropped === 0 && quotable(rowLabels[0]) && quotable(columnLabels[0])
+			...(dropped === 0 && quotable(rowLabels[0]) && quotable(columnLabels[0])
 				? [
 						`Pour filtrer : .filtrer ${rowsName} = ${rowLabels[0]} et ${columnsName} = ${columnLabels[0]}`
 					]
 				: [])
 		].join('\n'),
-		chart: buildStatChartScene(spec, { locale: 'fr' })
+		chart: {
+			...(buildStatChartScene(spec, { locale: 'fr' }) as CrossTableScene),
+			// « Tester l'indépendance » (L2e, phase 0 § 4) : la ligne écrite et jouée
+			independenceLine: `.test indépendance ; ${rowsName} ; ${columnsName}`
+		}
 	};
 }

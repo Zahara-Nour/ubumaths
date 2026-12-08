@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { calc, cardLocator, openAtelier } from './helpers/atelier';
+import { nameColumn, openView, setConsole, typeColumn } from './helpers/grille';
 
 /**
  * Les lois post-bac dans l'Atelier (chantier lois-post-bac, PR L1b)
@@ -568,4 +569,71 @@ test('le test exact d’une proportion : bâtons de B(n ; p₀), Ouvrir la loi',
 	await page.setViewportSize({ width: 390, height: 2400 });
 	await exact.line.scrollIntoViewIfNeeded();
 	await exact.line.screenshot({ path: info.outputPath('test-exact-telephone.png') });
+});
+
+/**
+ * Le khi-deux (PR L2e, phase 0 du lot 2 § 4) : sous `.croiser L M`, le bouton
+ * « Tester l'indépendance » écrit et joue `.test indépendance ; L ; M` ; sous le
+ * test, le tableau observé / attendu / contributions (plus grande contribution
+ * en gras, astérisque sous 5), puis le dessin de χ²(1). Puis une adéquation à
+ * des probabilités, au seuil 5 % (région de rejet).
+ */
+test('le khi-deux : Tester l’indépendance, tableau observé / attendu / contributions', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	// Des listes de mots : écrites dans la vue Données, comme un élève
+	await openView(page, 'Données');
+	await typeColumn(
+		page,
+		'A1',
+		'fille ; garçon ; fille ; garçon ; fille ; fille ; garçon ; garçon ; fille ; garçon'.split(
+			' ; '
+		)
+	);
+	await typeColumn(
+		page,
+		'B1',
+		'oui ; non ; oui ; oui ; non ; oui ; non ; non ; oui ; non'.split(' ; ')
+	);
+	await nameColumn(page, 'A', 'L');
+	await nameColumn(page, 'B', 'M');
+	await setConsole(page, true);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const cross = await calc(page, '.croiser L M');
+	expect(cross.refused).toBe(false);
+
+	const lines = page.locator('ol.historique > li');
+	const before = await lines.count();
+	await cross.line.getByRole('button', { name: 'Tester l’indépendance' }).click();
+	await expect(lines).toHaveCount(before + 1);
+	const test = lines.nth(before);
+	await expect(test).toContainText('.test indépendance ; L ; M');
+	await expect(test).toContainText('Test du khi-deux d’indépendance');
+	const table = test.locator('table.khi-deux');
+	await expect(table).toBeVisible();
+	await expect(table.locator('tbody tr')).toHaveCount(2);
+	await expect(table.locator('.plus-grande')).toHaveCount(1);
+	await expect(table.locator('.asterisque')).toHaveCount(4);
+	await expect(test.locator('figure.stat-figure')).toContainText('p-valeur ≈ 0,058');
+	await expect(test.getByRole('button', { name: 'Ouvrir la loi' })).toHaveAttribute(
+		'title',
+		'.khideux K 1 P(K ⩾ 3,6)'
+	);
+	await test.screenshot({ path: info.outputPath('khi-deux-independance.png') });
+
+	await calc(page, 'O = 30 ; 52 ; 18');
+	const fit = await calc(page, '.test adéquation ; O ; 1/4 ; 1/2 ; 1/4 au seuil 5 %');
+	expect(fit.refused).toBe(false);
+	await expect(fit.line.locator('table.khi-deux tbody tr')).toHaveCount(3);
+	await expect(fit.line.locator('figure.stat-figure')).toContainText(
+		'Région de rejet au seuil 5 %'
+	);
+	await fit.line.screenshot({ path: info.outputPath('khi-deux-adequation.png') });
+
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await test.scrollIntoViewIfNeeded();
+	await test.screenshot({ path: info.outputPath('khi-deux-telephone.png') });
 });

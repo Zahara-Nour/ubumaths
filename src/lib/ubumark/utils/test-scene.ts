@@ -27,6 +27,7 @@ import {
 	probabilityBars,
 	STAT_CHART_ASPECT_RATIO,
 	type BarScene,
+	type ChiSquaredTableScene,
 	type DensityScene,
 	type ScenePoint,
 	type SceneTick,
@@ -59,6 +60,8 @@ export interface TestDrawingInput {
 	readonly variable: string;
 	/** La ligne de « Ouvrir la loi » */
 	readonly openLine: string;
+	/** Un test du khi-deux (L2e) : le tableau observé / attendu / contributions */
+	readonly chiTable?: ChiSquaredTableScene;
 }
 
 /** Le test exact d'une proportion (L2d-bis) : X ~ B(n ; p₀), k réussites observées */
@@ -310,7 +313,8 @@ export function buildTestScene(input: TestDrawingInput): DensityScene {
 			pArea,
 			pText: input.pText,
 			rejection,
-			openLine: input.openLine
+			openLine: input.openLine,
+			...(input.chiTable !== undefined && { chiTable: input.chiTable })
 		}
 	};
 }
