@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V253 · L156 · M63 · C45 · D46 · T40 · E101
+Derniers numéros : V253 · L158 · M63 · C46 · D46 · T40 · E101
 
 ## Écarts
 
@@ -511,3 +511,6 @@ Derniers numéros : V253 · L156 · M63 · C45 · D46 · T40 · E101
 - M63 · code mort · palotins · Table buddy_skins et colonne student_buddies.equipped_skin_id : ni lecteur ni écrivain dans src (skins jamais construits). Relevé par le lot L09 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C45 · commentaire périmé · grapheur · src/lib/grapheur/types.ts (commentaire de COORDINATE_LIMIT) cite loadFromStorage, qui n'existe plus côté grapheur ; src/lib/shared/blockly/generators/javascript.ts:19 dit window bloqué dans le sandbox, supprimé (ADR 0039). Relevé par le lot L11 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L156 · bug latent · notifications · src/lib/stores/activity.svelte.ts (fetchUnreadCounts) : une réponse HTTP en erreur de /api/notifications/unread-count ou /api/messages/unread-count remet le compteur à 0, alors que l'en-tête promet de préserver les compteurs (vrai seulement pour une exception réseau). Relevé par le lot L43 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C46 · commentaire périmé · fiches · src/routes/api/worksheets/[id]/sections/[sectionId]/+server.ts (~l. 220) cite l'index idx_worksheet_exercises_unique_position, supprimé par 20261203192014 ; src/lib/typst/pdf-generator.ts (~l. 107) : JSDoc avec PRIORITY.HIGH, qui n'existe pas. Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L157 · bug latent · fiches · src/lib/server/worksheets/correction-release.ts (releaseCorrections, ~l. 273) : update sans .select(), un refus RLS silencieux rendrait success: true (règle RLS n° 1). Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L158 · bug latent · fiches · src/routes/api/worksheets/assignments/[assignmentId]/students/+server.ts (~l. 175-185) : lecture des membres d'une classe en échec → continue, le lot de PDF par élève peut être incomplet sans erreur. Relevé par le lot L34 de page-documentation, 2026-12-08 · preuve : à la main · à faire
