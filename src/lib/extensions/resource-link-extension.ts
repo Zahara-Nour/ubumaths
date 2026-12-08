@@ -30,7 +30,17 @@ import {
 	type SuggestionItem
 } from '#lib/extensions/suggestion-renderer.ts';
 import { RESOURCE_KINDS, isResourceKind, type ResourceKind } from '#lib/resources/kinds.ts';
-import { parseResourceQuery, prefixHint, matchingTypeChoices } from '#lib/resources/prefixes.ts';
+import {
+	parseResourceQuery,
+	prefixHint,
+	matchingTypeChoices,
+	withoutAccents
+} from '#lib/resources/prefixes.ts';
+import {
+	citedChapterIds,
+	referenceKey,
+	type ResourceSuggestions
+} from '#lib/resources/suggestions.ts';
 import {
 	parseExerciseSelection,
 	formatExerciseSelection,
@@ -288,6 +298,91 @@ export function typeChoiceItems(typed: string): SuggestionItem[] {
 	}));
 }
 
+/** Au-delà, un chapitre noierait les autres groupes : le reste se cherche. */
+const MAX_PER_CHAPTER = 10;
+
+/**
+ * Ce que la popup propose AVANT toute recherche, sous la liste des types.
+ *
+ * - Aucun chapitre cité dans le texte → les chapitres de la classe : la séance
+ *   commence par citer le sien (David, 2026-12-08).
+ * - Des chapitres cités → le contenu de chacun, sous son titre, dans l'ordre
+ *   du texte.
+ * - Puis les ressources citées dans les dernières séances, sans répéter ce qui
+ *   est déjà proposé au-dessus. Une fiche citée avec une sélection garde sa
+ *   sélection : c'est une autre référence que la fiche seule.
+ *
+ * `kind` (préfixe tapé) ne garde que ce type ; `[[chapitre:` liste toujours les
+ * chapitres de la classe. `typed` filtre sur le titre, accents ignorés.
+ * `suggestions` vaut `null` hors d'une séance (éditeur d'exercices, chat…).
+ */
+export function suggestionItemsBeforeTyping(
+	suggestions: ResourceSuggestions | null,
+	editorText: string,
+	kind: ResourceKind | null,
+	typed: string
+): SuggestionItem[] {
+	if (!suggestions) return [];
+
+	const wanted = withoutAccents(typed.trim().toLowerCase());
+	const matches = (title: string) => withoutAccents(title.toLowerCase()).includes(wanted);
+	const keeps = (itemKind: ResourceKind, title: string) =>
+		(kind === null || itemKind === kind) && matches(title);
+
+	const items: SuggestionItem[] = [];
+	const shown = new Set<string>();
+
+	const cited = new Set(citedChapterIds(editorText));
+	const citedChapters = suggestions.chapters.filter((chapter) => cited.has(chapter.chapterId));
+
+	if (citedChapters.length === 0 || kind === 'chapter') {
+		for (const chapter of suggestions.chapters) {
+			if (!keeps('chapter', chapter.title)) continue;
+			shown.add(`chapter:${chapter.chapterId}`);
+			items.push({
+				...toSuggestionItem({
+					kind: 'chapter',
+					id: chapter.chapterId,
+					title: chapter.title,
+					subtitle: null
+				}),
+				group: 'Chapitres de la classe'
+			});
+		}
+	}
+
+	if (kind !== 'chapter') {
+		// Ordre du texte, pas celui du cours : le premier chapitre cité est celui
+		// de la séance.
+		const ordered = citedChapterIds(editorText)
+			.map((id) => citedChapters.find((chapter) => chapter.chapterId === id))
+			.filter((chapter) => chapter !== undefined);
+		for (const chapter of ordered) {
+			const own = chapter.items.filter((row) => keeps(row.kind, row.title));
+			for (const row of own.slice(0, MAX_PER_CHAPTER)) {
+				shown.add(`${row.kind}:${row.id}`);
+				items.push({ ...toSuggestionItem(row), group: `Chapitre : ${chapter.title}` });
+			}
+		}
+	}
+
+	for (const reference of suggestions.recent) {
+		const key = referenceKey(reference);
+		if (shown.has(key) || !keeps(reference.kind, reference.label)) continue;
+		shown.add(key);
+		const label = sanitiseLabel(reference.label);
+		const selection = reference.selection ? `#${reference.selection}` : '';
+		items.push({
+			id: `[[${reference.kind}:${reference.id}${selection}|${label}]]`,
+			label,
+			description: KIND_LABELS[reference.kind],
+			group: 'Cités récemment'
+		});
+	}
+
+	return items;
+}
+
 function sanitiseLabel(raw: string): string {
 	return raw.replaceAll(']', '').replace(/\s+/g, ' ').trim() || 'Sans titre';
 }
@@ -323,6 +418,12 @@ export interface ResourceLinkStorage {
 	 * est propre à chaque instance d'éditeur.
 	 */
 	grades: string[] | null;
+	/**
+	 * Suggestions avant toute frappe (chapitres de la classe, ressources citées
+	 * récemment), fournies par la page de la séance ; `null` ailleurs. Dans le
+	 * stockage pour la même raison que `grades`.
+	 */
+	suggestions: ResourceSuggestions | null;
 }
 
 /**
@@ -341,7 +442,7 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 	name: 'resourceLink',
 
 	addStorage() {
-		return { grades: null };
+		return { grades: null, suggestions: null };
 	},
 
 	addOptions() {
@@ -388,8 +489,25 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 					const parsed = parseResourceQuery(query);
 					if (parsed.text.length < minQueryLength) {
 						lastSearchFailed = false;
-						// Sans préfixe, les premières lettres choisissent un TYPE.
-						return parsed.kind ? [] : typeChoiceItems(parsed.text);
+						const { suggestions } = editor.storage.resourceLink;
+						// Avec un préfixe : les suggestions de ce type, filtrées par les
+						// lettres déjà tapées.
+						if (parsed.kind) {
+							return suggestionItemsBeforeTyping(
+								suggestions,
+								editor.getText(),
+								parsed.kind,
+								parsed.text
+							);
+						}
+						// Sans préfixe, les premières lettres choisissent un TYPE ; `[[`
+						// seul montre aussi les suggestions sous les types.
+						const types = typeChoiceItems(parsed.text);
+						if (parsed.text.length > 0) return types;
+						return [
+							...types,
+							...suggestionItemsBeforeTyping(suggestions, editor.getText(), null, '')
+						];
 					}
 					const outcome = await search(
 						parsed.text,

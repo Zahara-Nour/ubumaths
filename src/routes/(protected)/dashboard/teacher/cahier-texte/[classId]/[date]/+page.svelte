@@ -701,6 +701,7 @@
 						bind:this={lessonEditor}
 						markdownValue={lessonContent}
 						resourceGrades={classGrades}
+						resourceSuggestions={data.resourceSuggestions}
 						preset="standard"
 						minHeight="200px"
 						maxHeight="400px"
@@ -764,6 +765,7 @@
 								bind:this={homeworkEditors[homework.key]}
 								markdownValue={homework.content}
 								resourceGrades={classGrades}
+								resourceSuggestions={data.resourceSuggestions}
 								preset="standard"
 								minHeight="120px"
 								maxHeight="300px"
