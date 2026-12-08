@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, revues de la PR 3 suivies, revue de contrôle comprise (non poussé)._
+_Mis à jour le 2026-12-09, après #3788._
 
-- **État** : PR 1, 1b, 2 mergées. PR 3 : pastilles + bilan, **et tous les findings des deux revues corrigés** (section « PR 3 — suites des revues »), 10 commits sur `feat/cahier-de-texte-pastilles`, **NON poussée**, branche à jour avec `origin/main`. Unitaires, intégration (`curriculum-coverage`, `journal-pending-activities`, `journal-entry-homework`), écran `cahier-pastilles.spec.ts` verts ; check 0 erreur ; cliquet tenu ; lint rapide OK ; doc (`ubumark.md`, `cours-et-chapitres.md`) à jour.
-- **Prochaine action** : revue de contrôle faite et suivie (voir « suites des revues ») → `git merge origin/main`, pousser, ouvrir la PR (dire F2 + séries citées + pastille hors programme de la classe non comptée), `pnpm pr:merger`. Puis PR 4.
+- **État** : PR 1, 1b, 2, 3 mergées (#3788 : pastilles de points + bilan en lecture seule, cases retirées). Aucun worktree ouvert.
+- **Prochaine action** : PR 4 — pastilles automatiques (découpage, section « Phase 0 validée » ; N6 : ressources recalculées après une pause de frappe). Phase 0 de la PR 4 à proposer à David avant de coder. Worktree neuf `../ubumaths-wt-cahier-de-texte-auto` depuis `origin/main`.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : serveur de dev du worktree sur 5176 (à arrêter : `lsof -ti tcp:5176`) ; classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
-- **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
+- **Pièges en cours** : classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS` ; nouveau fichier hors `couvre:` → garde `docs:check-a-jour --couverture` au pre-push.
+- **Worktree / branche** : aucun (prochain : `feat/cahier-de-texte-auto`).
 
 ## Constat (2026-12-08)
 
