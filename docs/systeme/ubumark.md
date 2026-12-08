@@ -1360,8 +1360,18 @@ Danse = 7            ```                                     ```
   nombres empilés dans chaque case), `largest` en gras, `small` (attendu < 5) d'un astérisque ;
   `CalculView` le rend (`components/atelier/ChiSquaredTable.svelte`) avant le dessin de χ²(ν).
   `CrossTableScene.independenceLine` (posée par `.croiser` dans l'Atelier, jamais par un bloc) :
-  `CalculView` ajoute « Tester l'indépendance » (`desk.write`) —
+  `CalculView` ajoute « Tester l'indépendance » (`desk.write`). Mosaïque (PR L2f, Q-L2-7) :
+  `buildMosaicScene` (`ubumark/utils/mosaic-scene.ts`) rend une `MosaicScene` : `chart`, une scène
+  `barres` à couches (outil 114) à 100 %, une barre par modalité de M de largeur proportionnelle à
+  son effectif (`left` / `right` inégaux, l'axe toujours de 0 au nombre de colonnes), découpée
+  selon les fréquences conditionnelles de L (couche k : teinte k mod 5, motif k mod 4, vingt
+  paires distinctes) ; `reading` (la phrase de lecture) ; `absent` (modalités sans individu, nommées
+  sous le dessin). Portée par `CrossTableScene.mosaic` (bouton « Mosaïque » de `CalculView`,
+  replié au départ, non persisté) et `TestOverlay.mosaic` (indépendance : dessinée d'office sous
+  χ²(ν)) ; rendue par `components/atelier/MosaicChart.svelte` (le `StatChart` des barres, puis les
+  notes). Atelier seul, pas de bloc —
   `src/lib/ubumark/utils/__tests__/test-scene.test.ts`, `src/lib/atelier/__tests__/test-khi-deux.test.ts`,
+  `src/lib/ubumark/__tests__/stat-chart/mosaique.test.ts`,
   `e2e/verifs/lois-post-bac.spec.ts`.
 - ` ```loi ` dans l'Atelier : une loi qui **suit le curseur** de ses paramètres (PR L1h,
   2026-12-07, phase 0 § 6h). Deux champs posés par le code, jamais par l'écriture du bloc :

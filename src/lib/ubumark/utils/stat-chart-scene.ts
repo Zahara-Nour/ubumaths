@@ -39,6 +39,7 @@ import type {
 import { STAT_CHART_LIMITS } from '../types/stat-chart';
 import { SUM_CHART_VALUES, SUM_TABLE_VALUES } from './law-sum';
 import type { CourbeColor } from '../types/courbe';
+import type { MosaicScene } from './mosaic-scene';
 import type { ContentLocale } from '#lib/types/locale.ts';
 import { groupNumberText } from '#lib/mathAST/digit-grouping.ts';
 import { computeGridStep } from '#lib/geometry-core/viewport/grid.ts';
@@ -466,6 +467,8 @@ export interface CrossTableScene extends SceneCommon {
 	 * « Tester l'indépendance », `.test indépendance ; L ; M` ; absente ailleurs
 	 */
 	independenceLine?: string;
+	/** Sous `.croiser L M` dans l'Atelier (L2f, Q-L2-7) : la mosaïque du bouton « Mosaïque » ; absente ailleurs */
+	mosaic?: MosaicScene;
 }
 
 export interface LawScene extends SceneCommon {
@@ -701,6 +704,8 @@ export interface TestOverlay {
 	openLine: string;
 	/** Un test du khi-deux (L2e) : son tableau observé / attendu / contributions ; absent sinon */
 	chiTable?: ChiSquaredTableScene;
+	/** Un khi-deux d'indépendance (L2f) : la mosaïque, dessinée d'office ; absente sinon */
+	mosaic?: MosaicScene;
 }
 
 /** Une case du tableau d'un khi-deux : observé, attendu sous H₀, contribution (O − E)²/E */
@@ -1033,9 +1038,14 @@ const INDICATOR_ROWS: Record<StatChartIndicator, IndicatorRowId[]> = {
 /** Hauteur d'écran sous laquelle un morceau empilé n'écrit pas sa valeur (texte de 12 px) */
 const LAYER_VALUE_MIN_PX = 12;
 /** Motifs des couches, de bas en haut (outil 114) */
-const LAYER_MOTIFS: readonly LayerMotif[] = ['plein', 'obliques', 'horizontales', 'croisillons'];
+export const LAYER_MOTIFS: readonly LayerMotif[] = [
+	'plein',
+	'obliques',
+	'horizontales',
+	'croisillons'
+];
 /** Teintes des couches : celle de `couleur:` d'abord, puis les suivantes, sans doublon */
-const LAYER_COLORS: readonly CourbeColor[] = ['bleu', 'orange', 'vert', 'violet', 'rouge'];
+export const LAYER_COLORS: readonly CourbeColor[] = ['bleu', 'orange', 'vert', 'violet', 'rouge'];
 
 /** Couleurs et motifs des couches d'un diagramme empilé */
 function sceneLayers(names: readonly string[], first: CourbeColor): SceneLayer[] {

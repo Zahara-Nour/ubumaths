@@ -465,6 +465,16 @@ Worktree `ubumaths-wt-lois-post-bac-l2e`, branche `feat/lois-post-bac-l2e` (phas
 - Vérifié : 21 tests (`test-khi-deux.test.ts`, références mpmath de L2a), `test:verifs` ordi-chrome (13 du chantier), captures regardées : indépendance 2 × 2, adéquation au seuil 5 %, téléphone 390 px. Titre du tableau 2 × 2 coupé en deux : `nowrap`.
 - Revue (Sonnet) : aucun bloquant. Corrigés : uniforme bornée à 100 classes avant de lister ses valeurs ; classe de probabilité nulle non observée retirée **et dite** ; indépendance avec une seule liste de nombres : plus de piste « deux moyennes » ; plus grande contribution annoncée au lecteur d'écran. Laissés : `RangeError` → message « hors de portée » (comme L2b) ; bouton « Tester l'indépendance » même pour une liste d'une modalité (le refus le dit). Vérifié : le bloc `.loi` refuse une somme ≠ 1, la loi n'est pas retenue.
 
+## PR L2f — le diagramme en mosaïque (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l2f`, branche `feat/lois-post-bac-l2f` (phase 0 § 5, Q-L2-7 (a)).
+
+- `ubumark/utils/mosaic-scene.ts` : `buildMosaicScene` rend une scène `barres` à couches (outil 114) à 100 % et **à largeurs inégales** (une colonne par modalité de M, largeur ∝ effectif ; l'axe va toujours de 0 au nombre de colonnes, `sx` inchangé) : aucun type neuf dans l'union, `StatChart` la dessine tel quel. Couche k : teinte k mod 5, motif k mod 4 (vingt paires distinctes, la borne de `.croiser`). Fréquence écrite dans un morceau s'il tient (décidé sur un cadre de 300 px : la scène n'a pas de spec, `fitBarScene` la réduit sans la refaire). Phrase de lecture et modalités sans individu sous le dessin (`MosaicChart.svelte`) ; tableau sans individu : pas de mosaïque.
+- `CrossTableScene.mosaic` : bouton « Mosaïque » (`aria-pressed`, replié au départ, non persisté, comme « Répartition ») ; `TestOverlay.mosaic` : d'office sous le dessin de χ²(ν) d'une indépendance, jamais sous une adéquation.
+- `stat-chart-fit.ts` : la marge gauche d'un nom incliné part du milieu **réel** de la première colonne (`firstCenter`, ≤ 1/2), sans effet sur les bandes égales.
+- Vérifié : 12 tests (`mosaique.test.ts`, dont le nom incliné d'une première colonne étroite, vu rouge sans le correctif), 4 dans `test-khi-deux.test.ts` ; `test:verifs` ordi-chrome (14 du chantier), captures regardées : `.croiser` + Mosaïque, test d'indépendance, téléphone 390 px.
+- Revue (Sonnet) : aucun bloquant. Corrigés : marge d'un nom incliné (ci-dessus), décisions prises pour 400 px seulement, tableau vide. Laissés : pourcentages arrondis dont la somme peut faire 99 ou 101 dans la description ; écarts entre colonnes proportionnels au nombre de colonnes.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -494,3 +504,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : Q-L2d-1 tranchée (David, « je valide ») : bâtons de B(n ; p₀) pour une proportion aux conditions non remplies (L2d-bis, avant L2e).
 - 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
 - 2026-12-08 : L2e mergée (#3769) (khi-deux d'adéquation et d'indépendance, tableau observé / attendu / contributions, « Tester l'indépendance »).
+- 2026-12-08 : L2f (mosaïque sous `.croiser` et sous le test d'indépendance) : PR ouverte.

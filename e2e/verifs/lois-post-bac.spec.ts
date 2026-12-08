@@ -617,7 +617,8 @@ test('le khi-deux : Tester l’indépendance, tableau observé / attendu / contr
 	await expect(table.locator('tbody tr')).toHaveCount(2);
 	await expect(table.locator('.plus-grande')).toHaveCount(1);
 	await expect(table.locator('.asterisque')).toHaveCount(4);
-	await expect(test.locator('figure.stat-figure')).toContainText('p-valeur ≈ 0,058');
+	// Le dessin du test, puis la mosaïque (L2f)
+	await expect(test.locator('figure.stat-figure').first()).toContainText('p-valeur ≈ 0,058');
 	await expect(test.getByRole('button', { name: 'Ouvrir la loi' })).toHaveAttribute(
 		'title',
 		'.khideux K 1 P(K ⩾ 3,6)'
@@ -636,4 +637,62 @@ test('le khi-deux : Tester l’indépendance, tableau observé / attendu / contr
 	await page.setViewportSize({ width: 390, height: 2400 });
 	await test.scrollIntoViewIfNeeded();
 	await test.screenshot({ path: info.outputPath('khi-deux-telephone.png') });
+});
+
+/**
+ * La mosaïque (PR L2f, phase 0 du lot 2 § 5, Q-L2-7) : sous `.croiser L M`, le
+ * bouton « Mosaïque » la montre et la replie ; sous un test d'indépendance, elle
+ * est dessinée d'office, sous le dessin du test.
+ */
+test('la mosaïque : le bouton sous .croiser, d’office sous l’indépendance', async ({
+	page
+}, info) => {
+	await page.setViewportSize({ width: 1280, height: 2400 });
+	await openAtelier(page);
+	await openView(page, 'Données');
+	await typeColumn(
+		page,
+		'A1',
+		'fille ; garçon ; fille ; garçon ; fille ; fille ; garçon ; garçon ; fille ; garçon ; fille ; fille'.split(
+			' ; '
+		)
+	);
+	await typeColumn(
+		page,
+		'B1',
+		'oui ; non ; oui ; oui ; non ; oui ; non ; non ; oui ; non ; oui ; oui'.split(' ; ')
+	);
+	await nameColumn(page, 'A', 'L');
+	await nameColumn(page, 'B', 'M');
+	await setConsole(page, true);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	const cross = await calc(page, '.croiser L M');
+	expect(cross.refused).toBe(false);
+	const button = cross.line.getByRole('button', { name: 'Mosaïque' });
+	await expect(button).toHaveAttribute('aria-pressed', 'false');
+	await expect(cross.line.locator('.mosaique')).toHaveCount(0);
+	await button.click();
+	await expect(button).toHaveAttribute('aria-pressed', 'true');
+	const mosaic = cross.line.locator('.mosaique');
+	await expect(mosaic).toBeVisible();
+	// oui : 7 individus (fille 6, garçon 1) ; non : 5 (fille 1, garçon 4)
+	await expect(mosaic.locator('.stat-categories')).toContainText('oui (7)');
+	await expect(mosaic.locator('.stat-categories')).toContainText('non (5)');
+	await expect(mosaic.locator('.stat-legende-series')).toContainText('fille');
+	await expect(mosaic).toContainText('les découpes seraient à la même hauteur');
+	await expect(mosaic.locator('rect.stat-couche')).toHaveCount(4);
+	await cross.line.screenshot({ path: info.outputPath('mosaique-croiser.png') });
+	await button.click();
+	await expect(cross.line.locator('.mosaique')).toHaveCount(0);
+
+	const test = await calc(page, '.test indépendance ; L ; M');
+	expect(test.refused).toBe(false);
+	await expect(test.line.locator('.mosaique')).toBeVisible();
+	await expect(test.line.locator('.mosaique rect.stat-couche')).toHaveCount(4);
+	await test.line.screenshot({ path: info.outputPath('mosaique-test.png') });
+
+	await page.setViewportSize({ width: 390, height: 2400 });
+	await test.line.scrollIntoViewIfNeeded();
+	await test.line.screenshot({ path: info.outputPath('mosaique-telephone.png') });
 });
