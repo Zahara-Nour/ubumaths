@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.133.1](https://github.com/Zahara-Nour/ubumaths/compare/v0.133.0...v0.133.1) (2026-12-08)
+
+### 🐛 Bug Fixes
+
+- **admin-docs:** docs lues dans le code, plus tout docs/ dans la fonction Vercel ([a30b547](https://github.com/Zahara-Nour/ubumaths/commit/a30b54709cab4c547104cb1d92a1f621d84f424d))
+
+### 📚 Documentation
+
+- **ecarts:** lot mathast-commandes-3 clos ([#3765](https://github.com/Zahara-Nour/ubumaths/issues/3765)), journal archivé ([44df9ef](https://github.com/Zahara-Nour/ubumaths/commit/44df9ef833cce8ba1f105757ae2f87504df954a3))
+- **signaler:** gardes du build, .md de docs/ embarqués ignorés ([904a7be](https://github.com/Zahara-Nour/ubumaths/commit/904a7be01045ea33e330210ad3b98f004c6feac0))
+- **wip:** page-documentation, chantier d'audit ouvert ([ff7099f](https://github.com/Zahara-Nour/ubumaths/commit/ff7099fb8d7b971c06aff50c13ddb5ce01a0b271))
+
 ## [0.133.0](https://github.com/Zahara-Nour/ubumaths/compare/v0.132.0...v0.133.0) (2026-12-08)
 
 ### ✨ Features
