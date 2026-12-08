@@ -2,15 +2,18 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 1 ouverte (#3770), lots L01 à L07 commités._
+_Mis à jour le 2026-12-08, après #3770 (PR 1, lecture : mergée, pas encore en prod)._
 
-- **État** : PR 1 (lecture) #3770 en CI, `pr:merger` lancé ; lots L01–L07 sur `main`
-  ([suivi](page-documentation-lots.md#suivi)). · **Prochaine action** : merge de #3770 ; vague 2 restante
-  (L08–L11) dans le worktree des lots ; découper les grosses docs sans `verifie:`.
-  · **En attente de David** : faille `get_message_context_for_moderation` (L05), droit large du prof sur
-  `profiles` (L03), policies lues par `anon` (L04) : registre des écarts ? ; `verifie:` trop généreux de
-  L01–L03 : retirer ou 2e passe. · **Pièges** : agents JAMAIS dans le dépôt principal.
-  · **Worktrees** : `ubumaths-wt-page-documentation` (PR 1), `ubumaths-wt-page-documentation-lots` (détaché).
+- **État** : PR 1 mergée ; lots L01–L07 sur `main` ([suivi](page-documentation-lots.md#suivi)).
+  · **Prochaine action** : vague 2 restante (L08–L11), puis découper les grosses docs restées sans
+  `verifie:` ; PR 2 (tri en prod) quand les lots de `systeme/` sont finis.
+  · **En attente de David** : (1) faille `get_message_context_for_moderation` (L05 : prof/admin lit
+  toute conversation d'élèves par un id de message, sans plafond) → registre des écarts ? ;
+  (2) droit large du prof sur `profiles` (L03) et policies lues par `anon` (L04) → registre ? ;
+  (3) `verifie:` trop généreux de L01–L03 : retirer, ou 2e passe découpée ?
+  · **Pièges** : agents JAMAIS dans le dépôt principal. Le worktree détaché
+  `ubumaths-wt-page-documentation-lots` garde des fichiers modifiés DÉJÀ commités sur `main` : le
+  recréer frais (nouveau dossier) plutôt que d'y repartir ; le retirer demande l'accord de David.
 
 ## Demande de David (2026-12-08)
 
