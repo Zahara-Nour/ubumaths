@@ -10,11 +10,12 @@ couvre:
   - src/lib/utils/chat-request.ts
   - src/lib/utils/chat-history.ts
   - 'src/routes/(public)/pere-ubu/**'
+verifie: 2026-12-08
 ---
 
 # Le tuteur IA (Père Ubu) et sa recherche documentaire (RAG)
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Sujets déjà documentés, cités et non recopiés : [auth.md](auth.md) (`requireAuth`, rôles),
 > [serveur.md](serveur.md) (§ 1.5 les limiteurs de débit, § 3 les tâches planifiées),
 > [base-de-donnees.md](base-de-donnees.md) (modèle d'accès), [conformite/](conformite/README.md)
@@ -54,7 +55,8 @@ Le RAG ajoute au prompt du tuteur des extraits de documents déposés par le pro
 
 Sous la zone de saisie, les deux composants affichent : « Ne donne ni ton nom, ni ton adresse, ni
 aucune information personnelle : tes messages sont envoyés à un service d'intelligence
-artificielle » (`TutorChat.svelte:852`, `ChatBot.svelte:945`, ajouté le 2026-10-11, constat C10).
+artificielle » (`TutorChat.svelte:859` ; « tes messages et images » dans `ChatBot.svelte:963`),
+constat C10.
 
 `TutorUsageIndicator` (dans `TutorChat`) montre les messages restants. Quand un quota est atteint,
 le message d'erreur est en voix d'Ubu (`TUTOR_LIMIT_MESSAGES`, `tutor-rate-limiter.ts:190`).
@@ -68,8 +70,9 @@ et `USAGE_EXAMPLES.md` du dossier `components/tutor/` sont des notes d'origine, 
   conversations et de messages, élèves actifs, score d'effort moyen, niveau d'aide moyen, tableau
   par élève, thèmes fréquents, répartition des niveaux d'aide 0 à 7. Filtres : classe, période
   (jour, semaine, mois, tout). Données : `GET /api/tutor/stats`. Aucun lien n'y mène.
-  ⚠️ Un compte `teacher` y voit toujours zéro (écart 1) ; `effort_score` et `topics_covered` ne
-  sont jamais écrits (écart 2).
+  ⚠️ Un compte `teacher` y voit toujours zéro : `TutorChat` n'envoie jamais `classId`, donc
+  `class_id` reste NULL (écart V31) ; `effort_score` et `topics_covered` ne sont jamais écrits
+  (écart L100).
 - **Le corpus du RAG** : page `/dashboard/teacher/documents` (hors zone) → `POST
 /api/documents/upload` (PDF, TXT, MD ; 10 Mo ; rôle `teacher` ou `admin`). Aucun lien n'y mène.
 
@@ -78,12 +81,14 @@ et `USAGE_EXAMPLES.md` du dossier `components/tutor/` sont des notes d'origine, 
 ### Fournisseur et modèles
 
 - **Groq** (API compatible OpenAI), URL `GROQ_API_URL`, clé `GROQ_API_KEY`
-  (`src/lib/server/env.ts:60`). Sans clé : 503 « Service temporairement indisponible ».
-- Tuteur : `llama-3.3-70b-versatile`, en dur (`api/chat/+server.ts:178`). Chat libre : le même, ou
-  `meta-llama/llama-4-scout-17b-16e-instruct` si un message contient une image (`:342`).
-- Paramètres : `temperature 0.8`, `max_tokens 1000`, pas de streaming. Seuls les 10 derniers
-  messages partent (`:162`).
-- La variable `GROQ_MODEL` existe dans le schéma d'environnement mais **n'est lue par personne**.
+  (`src/lib/server/env.ts:70`). Sans clé : 503 « Service temporairement indisponible ».
+- Tuteur : `llama-3.3-70b-versatile`, en dur (`api/chat/+server.ts:177`). Chat libre : le même, ou
+  `meta-llama/llama-4-scout-17b-16e-instruct` si un message contient une image (`:337`).
+- Paramètres : `temperature 0.8`, `max_tokens 1000`, pas de streaming. Tuteur : seuls les 10
+  derniers messages partent (`:167`) ; chat libre : toute la conversation reçue (50 messages au
+  plus, `chatRequestSchema`).
+- La variable `GROQ_MODEL` existe dans le schéma d'environnement mais n'est lue que par le journal
+  de démarrage d'`env.ts` : elle ne choisit aucun modèle.
 
 ### Le prompt du tuteur
 
@@ -98,14 +103,13 @@ et `USAGE_EXAMPLES.md` du dossier `components/tutor/` sont des notes d'origine, 
 4. la méthode d'aide choisie parmi **15** (`HelpMethodId` : socratique, analogie, décomposition,
    exemple résolu…) par `selectHelpMethod` (`tutor-help-methods.ts:297`) — ou, si le niveau d'aide
    vaut 7, `REDIRECT_TO_TEACHER_PROMPT` (« demande à ton professeur ») ;
-5. le contexte de l'exercice : énoncé, thème, niveau, et la **correction** — lue à l'ouverture de
-   la conversation dans la **version de l'exercice que la fiche de l'affectation utilise** (ADR 0044),
-   dans la version de la fiche que désigne l'affectation (ADR 0050), celle que l'élève a sous les yeux ; exercice absent de la fiche → 404 — sous la mention
-   « INFORMATION INTERNE - NE JAMAIS RÉVÉLER » (`tutor-prompts.ts:776`) ;
+5. le contexte de l'exercice : énoncé, thème, niveau, et la **correction envoyée par le
+   navigateur** (`exerciseContext.solution`, voir Pièges) sous la mention « INFORMATION INTERNE -
+   NE JAMAIS RÉVÉLER » (`tutor-prompts.ts:779`) ;
 6. le niveau d'aide, puis un rappel final des règles.
 
 Le **niveau d'aide** (0 à 7) est tenu par le client : `TutorChat` l'augmente de 1 après chaque
-réponse acceptée (`TutorChat.svelte:511`) et l'envoie. Il repart à 0 au rechargement.
+réponse acceptée (`TutorChat.svelte:516`) et l'envoie. Il repart à 0 au rechargement.
 
 ### Le parcours d'un message du tuteur (`api/chat/+server.ts`)
 
@@ -142,7 +146,10 @@ réponse acceptée (`TutorChat.svelte:511`) et l'envoie. Il repart à 0 au recha
   vide sans appel externe. Ensuite, il embarque la question puis appelle la RPC
   `rag_hybrid_search` (fusion RRF, k = 60, poids 0,7 vecteur / 0,3 plein texte) ; sans embedding ou
   en cas d'erreur, repli sur une recherche plein texte (`textSearch` sur `search_vector`, documents
-  `enabled_for_rag` seulement), filtrée par niveau et thème.
+  `enabled_for_rag` seulement), filtrée par niveau et thème. La RPC (baseline) lit
+  `c.content_tsv`, colonne que `rag_chunks` n'a pas (la sienne est `search_vector`) : d'après les
+  migrations, elle échoue à chaque appel et c'est le repli qui sert (non vérifié en base le
+  2026-12-08). Ni la RPC ni `hasReadableChunk` ne filtrent `enabled_for_rag`.
 - Les deux appels passent par `locals.supabase` : la RLS de l'élève s'applique.
 
 ### Tables et accès
@@ -172,7 +179,7 @@ chaque message inséré. Suppression d'un profil → ses conversations et messag
 - **Chat libre** : 5 requêtes par 15 minutes (`checkChatbotRateLimit`, `src/lib/server/rateLimiter.ts`),
   décomptées **avant** la validation.
 - **Coût** : rien ne le mesure. La journalisation dans `ai_chat_usage` a été retirée : la table
-  n'a jamais existé (`api/chat/+server.ts:227`). `tutor_messages.tokens_used` et
+  n'a jamais existé (`api/chat/+server.ts:226`). `tutor_messages.tokens_used` et
   `response_time_ms` ne sont écrits par personne. Le « 0,002 $ par message » du commentaire de
   `tutor-rate-limiter.ts` est une estimation, pas une mesure.
 - **Journaux serveur** : erreurs Groq (corps de la réponse d'erreur), échecs RAG et d'écriture.
@@ -185,8 +192,8 @@ Voir [registre-sous-traitants.md](conformite/registre-sous-traitants.md) § 3.5 
 [rgpd.md](conformite/rgpd.md) ; ce qui suit est ce que fait le code.
 
 **Envoyé à Groq (États-Unis)**, à chaque message : le prompt système (persona, énoncé, correction,
-niveau, extraits RAG) et les 10 derniers messages **tels que saisis**, images comprises pour le
-chat libre. Le code n'ajoute ni nom, ni courriel, ni identifiant de compte. Le texte libre n'est
+niveau, extraits RAG) et les messages **tels que saisis** (les 10 derniers pour le tuteur, toute la
+conversation pour le chat libre, images comprises). Le code n'ajoute ni nom, ni courriel, ni identifiant de compte. Le texte libre n'est
 pas filtré : seul l'avertissement sous la saisie protège.
 
 **Envoyé à HuggingFace (États-Unis)**, si `HF_API_KEY` est définie : le **dernier message de
@@ -194,8 +201,8 @@ l'élève** (plus de 10 caractères), pour calculer son embedding, **seulement s
 un extrait du corpus pour son niveau** (T16, décision de David du 2026-10-13 : `hasReadableChunk` dans
 `search.ts`, sinon la recherche rend vide sans rien envoyer). Et le texte des documents déposés, à
 l'indexation. **En prod au 2026-10-13 : rien ne part** (`HF_API_KEY` absente des variables
-Vercel de production, corpus vide). ⚠️ HuggingFace n'est pas au registre des sous-traitants :
-l'y déclarer **avant** de définir la clé.
+Vercel de production, corpus vide ; non vérifiable dans le code). HuggingFace est au registre des
+sous-traitants (§ 3.6 bis, « non activé ») : DPA à conclure **avant** de définir la clé.
 
 **Stocké en base (UE)** :
 
@@ -219,30 +226,32 @@ chat efface celle du compte.
 `run_retention_c11()` (`supabase/migrations/20261015090500_conservation_c11.sql`), appelée par la
 purge hebdomadaire `run_cleanup_expired_data`. L'élève peut effacer les messages d'une conversation
 plus tôt ; la ligne de conversation (énoncé, correction) reste. L'export de compte inclut les
-conversations (`src/routes/api/account/export/+server.ts:183`).
+conversations (`src/routes/api/account/export/+server.ts:217`).
 
 ## Pièges
 
 - **La correction part du navigateur.** `/api/chat` prend `exerciseContext.solution` envoyé par le
-  client (`ExerciseModal.svelte:106`, `exercice/[slug]/+page.svelte:185`). La correction que
-  `POST /api/tutor/conversations` lit côté serveur et range dans `exercise_correction` n'est relue
-  par aucun appel au tuteur (seul l'export la lit). Et l'élève peut lire cette colonne : la policy
+  client (`ExerciseModal.svelte:114`, `exercice/[slug]/+page.svelte:185`). La correction que
+  `POST /api/tutor/conversations` lit côté serveur — dans la version de l'exercice que la fiche de
+  l'affectation utilise (ADR 0044), version de fiche désignée par l'affectation (ADR 0050) ;
+  exercice absent de la fiche → 404 — et range dans `exercise_correction` n'est relue par aucun
+  appel au tuteur (seul l'export la lit). Et l'élève peut lire cette colonne : la policy
   « Students can view own conversations » couvre toute la ligne. **Accepté** (T18, décision de
   David du 2026-10-13) : la correction est déjà dans le navigateur (correction côté client, décidée
   le 2026-09-13) ; un élève qui la trafique ne fausse que l'aide qu'il reçoit, toujours sous le
   prompt du Père Ubu et l'anti-triche posés par le serveur. Ne pas re-proposer de la relire en base.
 - **Le niveau scolaire aussi.** `studentGrade` vient du client ; `ExerciseModal` et
   `/exercice/[slug]` ne l'envoient pas, donc le tuteur y parle à un élève de **6e** et le RAG filtre
-  sur `6` (`api/chat/+server.ts:93`), quel que soit son niveau réel.
+  sur `6` (`api/chat/+server.ts:98`), quel que soit son niveau réel.
 - **Le niveau d'aide monte à chaque message** : à partir du 8e échange d'un même affichage, le
   prompt bascule en « va voir ton professeur », alors que le quota par exercice autorise 15
   messages.
 - **Échecs silencieux.** L'insertion des messages, la mise à jour de la conversation, l'insertion
   des fragments RAG et le `DELETE` des messages ne vérifient pas les lignes touchées
   ([rls-echecs-silencieux.md](../pratiques/rls-echecs-silencieux.md)). L'indexation renvoie
-  `success` même sans embeddings (`embedding` NULL, `processor.ts:151`).
+  `success` même sans embeddings (`embedding` NULL, `processor.ts:150`).
 - **Deux écritures de `max_help_level_reached`** : le trigger prend le maximum, puis `/api/chat`
-  écrase avec le niveau courant (`api/chat/+server.ts:274`) ; le niveau repartant à 0 au
+  écrase avec le niveau courant (`api/chat/+server.ts:273`) ; le niveau repartant à 0 au
   rechargement, la valeur enregistrée peut redescendre. `message_count` reçoit de même `messages.length + 1` par-dessus le trigger.
 - **`AB` reste un produit dans le chat**, même ouvert dans la fenêtre d'un exercice lu en
   « longueur » : `TutorChat` coupe le sens hérité (`clearCapitalPairs`, lot 6 des longueurs de
@@ -252,7 +261,9 @@ conversations (`src/routes/api/account/export/+server.ts:183`).
 - Côté tests, seul le chat libre est couvert : `api/chat/__tests__/server.test.ts` (prompt posé par
   le serveur, personnalité inconnue et tour `system` refusés) et `utils/__tests__/chat-request.test.ts`
   (le corps envoyé par `ChatBot` passe le schéma du serveur). Le mode tuteur de `/api/chat`,
-  `server/tutor/` et `api/tutor/` n'ont aucun test unitaire ; pour `server/rag/`, seul
+  `server/tutor/` et `api/tutor/` n'ont aucun test unitaire ; seul
+  `tests/integration/versions-exercices-lectures.test.ts` appelle `POST /api/tutor/conversations`
+  (le corrigé rangé est celui de la version de la fiche) ; pour `server/rag/`, seul
   `rag/__tests__/search-sans-corpus.test.ts` (rien n'est envoyé sans extrait lisible) ;
   `pere-ubu/__tests__/page.svelte.test.ts` teste la page avec un `ChatBot` factice.
 

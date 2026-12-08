@@ -9,12 +9,13 @@ couvre:
   - src/lib/email-templates/carnet.ts
   - 'src/routes/api/cron/carnet-de-liaison/**'
   - 'src/routes/api/webhooks/brevo/**'
+verifie: 2026-12-08
 ---
 
 # Carnet de liaison
 
 > Écrite au fil du chantier `partage-parents` (PR #2718, #2724, #2731, #2736, #2737,
-> novembre 2026), versée à sa fin. Vérifiée contre le code le 2026-11-17. Décision :
+> novembre 2026), versée à sa fin. Revérifiée en entier le 2026-12-08 (`verifie:`). Décision :
 > [ADR 0040](../adr/0040-carnet-de-liaison-lien-par-parent.md). Registre RGPD : fiche T9 de
 > [registre-traitements.md](conformite/registre-traitements.md).
 
@@ -90,8 +91,8 @@ membre actif de la classe, limite de débit). Courriels : `src/lib/email-templat
   adresses des consentements accordés (dans la limite de deux), confirme les adresses en
   attente qu'un consentement couvre, puis envoie un lien à chaque adresse confirmée sans lien
   actif ; élèves au partage coupé exclus. Le même plan donne le nombre annoncé avant
-  d'activer (Q30). Rejouable sans doublon ; l'envoi automatique (élève arrivé après) vient
-  avec le cron de la PR 4.
+  d'activer (Q30). Rejouable sans doublon ; l'envoi automatique (élève arrivé après) est fait
+  par le passage quotidien (ci-dessous).
 - **Couper le partage** (D3) : une ligne `student_carnet_opt_outs` écrite par le client du
   professeur (le trigger révoque les liens) ; les liens du cahier et du cours de la classe
   restent ouverts. **Rétablir** : ligne retirée, puis lien neuf pour chaque adresse
@@ -108,8 +109,9 @@ tourner son lien par « J'ai perdu mon lien » (3 fois par jour au plus). Rien n
 lien neuf ne part qu'à l'adresse du parent. De même, une nouvelle confirmation remplace la
 précédente. Tranché par David le 2026-11-16 : accepté, pas de changement de la fonction.
 
-Les échecs de Brevo sont journalisés par message et code seulement : l'objet d'erreur garde
-le corps du courriel, donc les liens à jeton.
+Les échecs de Brevo sont journalisés par statut HTTP et code court de Brevo seulement
+(`describeBrevoError`, `src/lib/server/email/brevo.ts`) : l'objet d'erreur garde l'adresse et le
+corps du courriel, donc les liens à jeton.
 
 ### Les retours de Brevo après l'envoi
 
@@ -176,7 +178,7 @@ Au plus 150 courriels par passage (la moitié du quota Brevo), le reste le lende
 courriels tentés comptent (un courriel de deux enfants compte pour un). Deux passages ne tournent jamais ensemble : un passage `running` de
 moins de 30 min dans `background_job_runs` fait répondre 409 au suivant (cron et bouton de
 l'admin). Courriels :
-`getCarnetExceptionEmail*`, `getCarnetQuarterlyEmail*` (`src/lib/email-templates/carnet.ts`),
+`getCarnetException*`, `getCarnetQuarterly*` (`src/lib/email-templates/carnet.ts`),
 une phrase par motif, jamais plus que le carnet. Ils prennent la liste des enfants du
 courriel : un seul enfant, le courriel d'avant D38 mot pour mot ; plusieurs, l'objet nomme
 chacun (« Léa et Tom ») et chaque partie a son bouton et son « Ne plus recevoir ».
@@ -260,7 +262,13 @@ formulaire sans `Origin` de notre site (Q39).
   vacances, jeton d'un courriel, Q27, trimestriel, effacement.
 - `tests/integration/carnet-passage-quotidien.test.ts` : `runCarnetDaily` contre la base locale,
   Brevo simulé (lien manquant, courriel et jeton, second passage, échec Brevo, plafond).
+- `src/lib/server/carnet/__tests__/courriels.test.ts` (journal des courriels, Q42),
+  `courriels-marquage.test.ts` (épisodes marqués ou non après l'envoi),
+  `courriels-regroupement.test.ts` (`groupByEmail`, D38).
 - `src/routes/api/cron/carnet-de-liaison/__tests__/route.test.ts` : jeton du cron, journal.
+- Retours de Brevo : `src/lib/server/carnet/__tests__/rejets.test.ts` (`applyBrevoEvents`,
+  `isBrevoWebhookToken`), `src/routes/api/webhooks/brevo/__tests__/route.test.ts`,
+  `tests/integration/carnet-rejets-brevo.test.ts` (rejet définitif, spam, contre la base locale).
 - `tests/integration/carnet-de-liaison.test.ts` : fonctions SQL et droits ; bloc « PR 3 » :
   empreinte du serveur = celle du trigger, porte `carnet_student_is_shared`, upsert des
   réglages et de l'opt-out par le professeur.

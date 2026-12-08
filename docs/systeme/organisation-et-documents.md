@@ -7,11 +7,12 @@ couvre:
   - 'src/lib/components/documents/**'
   - 'src/lib/server/documents/**'
   - src/lib/server/validation/documents.ts
+verifie: 2026-12-08
 ---
 
 # Organisation (pomodoro) et documents du professeur
 
-> Vérifié contre le code le 2026-10-13 (commit ba2469d92).
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 > Sujets voisins, cités et non recopiés : le kanban de `/organisation` est dans
 > [outils-prof.md § 4](outils-prof.md) ; le RAG (`src/lib/server/rag/`), qui reçoit les documents
 > déposés, dans [tuteur-ia.md](tuteur-ia.md) ; le dépôt des documents de **chapitre** et leur
@@ -125,9 +126,9 @@ plus les fragments de `rag_chunks`. Le fichier d'origine n'est écrit ni dans un
   ligne sous RLS ci-dessus — c'est elle, la garde : l'élève n'a, à dessein, aucune règle de
   stockage sur `templates/…`. Le chemin téléchargé est toujours celui de la ligne lue, borné à
   `chapters/` ou `templates/` (sinon 404). Une ligne de modèle (sans chapitre) n'est lisible que
-  du professeur. La règle de stockage élève de `chapters/…` (« Students can read visible chapter
-  documents », production seulement, sans test de `published_at`) n'est donc plus nécessaire à
-  cette route ; son retrait viendra à part (journal de la refonte, Q6).
+  du professeur. L'élève n'a plus aucune règle de stockage sur le bucket : l'ancienne règle de
+  `chapters/…` (« Students can read visible chapter documents », sans test de `published_at`) a
+  été retirée par `20261016103800_modeles_ancien_systeme_supprime.sql`.
 - **Type servi** : seuls PDF, PNG, JPEG, GIF et WebP s'affichent en ligne ; tout autre
   `mime_type` part en `application/octet-stream` et en pièce jointe (finding M6 : un HTML ou un
   SVG servi en ligne s'exécuterait sur notre origine). Un document `google_drive` rend 400.
@@ -155,9 +156,13 @@ plus les fragments de `rag_chunks`. Le fichier d'origine n'est écrit ni dans un
 
 - `src/lib/stores/pomodoro/__tests__/logic.test.ts` : la machine à états (réglages, actions,
   `tick`, compteur du jour, sérialisation, rejet des états incohérents).
-- **Aucun test** des routes `api/documents`, de l'extracteur ni des composants de documents.
-  `tests/integration/anon-option-b.test.ts` vérifie seulement que `anon` ne lit pas
-  `rag_documents` ; `tests/integration/chapter-documents-size-limit.test.ts` porte sur le plafond.
+- `tests/integration/modele-serveur.test.ts` appelle `GET /api/documents/[id]` : l'élève lit le
+  PDF publié de son chapitre (`Cache-Control: private, no-store`), refus (404) pour une autre
+  classe, un document non publié, une ligne du modèle.
+- **Aucun test** des routes du tuteur (`GET`/`PATCH`/`DELETE /api/documents`, `upload`), de
+  l'extracteur ni des composants de documents. `tests/integration/anon-option-b.test.ts` vérifie
+  seulement que `anon` ne lit pas `rag_documents` ;
+  `tests/integration/chapter-documents-size-limit.test.ts` porte sur le plafond.
 
 ## Écarts connus
 
