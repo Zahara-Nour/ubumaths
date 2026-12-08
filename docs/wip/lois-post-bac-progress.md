@@ -2,11 +2,11 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, phase 0 du lot 4 écrite._
+_Mis à jour le 2026-12-08, phase 0 du lot 4 validée._
 
 - **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3h mergées (#3775 à #3786) : **lot 3 complet**.
-- **Prochaine action** : David a choisi le lot 4 complet et court (puis la clôture). Phase 0 écrite : [lois-post-bac-phase0-lot4.md](lois-post-bac-phase0-lot4.md) ; attendre ses réponses à Q-L4-1 à Q-L4-4, puis L4a (worktree `ubumaths-wt-lois-post-bac-l4a`).
-- **En attente de David** : Q-L4-1 à Q-L4-4 (noms, ordre des paramètres de H et de Γ, approximation par B, tirages).
+- **Prochaine action** : phase 0 du lot 4 validée ([lois-post-bac-phase0-lot4.md](lois-post-bac-phase0-lot4.md)) ; coder L4a (calcul des quatre lois, tests seuls, références SciPy), puis L4b, L4c, puis clôture.
+- **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le texte d'une ligne lu par `calc` commence par « --> » (pas d'ancre `^`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
 - **Worktree / branche** : aucun (L3h retiré après merge).
 
@@ -628,3 +628,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3h codée (`.centrer`, `.tirer`) ; dernière PR du lot 3.
 - 2026-12-08 : L3h mergée (#3786) ; lot 3 complet.
 - 2026-12-08 : David choisit le lot 4 complet et court, puis la clôture ; phase 0 du lot 4 écrite, Q-L4-1 à Q-L4-4 posées.
+- 2026-12-08 : phase 0 du lot 4 validée par David (« je valide tes recos ») : `H(N ; K ; n)`, Γ(k ; λ) en intensité, approximation de H par B, tirages de F, Γ, Bêta refusés.

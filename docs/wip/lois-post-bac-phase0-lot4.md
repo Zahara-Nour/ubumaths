@@ -1,6 +1,6 @@
 # Phase 0 — lot 4 du chantier `lois-post-bac` : lois hypergéométrique, de Fisher, gamma, bêta
 
-_Rédigée le 2026-12-08, après #3786 (lot 3 complet). **En attente de David** (questions en fin de page). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
+_Rédigée le 2026-12-08, après #3786 (lot 3 complet). **Validée par David le 2026-12-08** (« je valide tes recos » : noms de Q-L4-1 tels que proposés, (a) pour Q-L4-2 à Q-L4-4). Journal : [lois-post-bac-progress.md](lois-post-bac-progress.md)._
 
 Le lot 4 est l'« ensuite » de D3 : quatre lois de plus, **court** (choix de David du 2026-12-08 : lot
 4 complet mais court, puis clôture du chantier). Pas de nouvelle représentation, pas de nouveau test :
@@ -96,7 +96,9 @@ versement, archivage du journal, mesures de l'étude Rust/WASM.
 Test F (comparaison de deux variances), ANOVA, test exact de Fisher (D8, « plus tard ») ; tirages de
 Fisher, gamma et bêta ; Pascal, Weibull, log-normale, Cauchy (D8, « plus tard »).
 
-## Questions à David
+## Questions à David — tranchées le 2026-12-08
+
+Réponse de David : « je valide tes recos ». Q-L4-1 : les noms proposés ; Q-L4-2 : `H(N ; K ; n)` et Γ(forme ; intensité λ) ; Q-L4-3 et Q-L4-4 : (a).
 
 - **Q-L4-1** : les noms du § 1 vous vont-ils (`.hypergéométrique`, `.fisher`, `.gamma`, `.bêta` ;
   `H(…)`, `F(…)`, `Γ(…)`, `Bêta(…)`) ?
