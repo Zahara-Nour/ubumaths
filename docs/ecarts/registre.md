@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V271 · L181 · M79 · C68 · D51 · T40 · E101
+Derniers numéros : V272 · L182 · M79 · C68 · D51 · T40 · E101
 
 ## Écarts
 
@@ -598,3 +598,5 @@ Derniers numéros : V271 · L181 · M79 · C68 · D51 · T40 · E101
 - C68 · commentaire périmé · outillage · Consignes périmées : .claude/hooks/garde-commandes.py (l. 176-181) dit « Dépôt principal : 5175 » et accepte 5175, alors que scripts/garde-dev-depot-principal.sh interdit pnpm dev dans le dépôt principal ; même consigne pnpm dev --port 5175 dans .claude/agents/accessibility-tester.md:31, debugger.md:34, frontend-developer.md:36, performance-optimizer.md:28. Aussi : scripts/create-evaluation-fonctions-2nde.ts:49-50 lit un dossier temporaire figé, script non rejouable. Relevé par le lot L19 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V270 · bug visible · ui · src/lib/components/MySelect.svelte:77 affiche « N selected » et « Select... » en anglais dans une UI francophone. Relevé par le lot L105 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V271 · bug visible · mathAST · Intégrale définie à paramètre : quand tryEvaluateExact échoue, src/lib/mathAST/pedagogical-integration/pipeline.ts:396-397 garde la différence brute, et l'étape simplify-bounds-result affiche avant = après (0.25 a × 1^2 − 0.25 a × 0^2 pour ∫₀¹ 0,5ax ; a²/2 − 0²/2 pour ∫₀ᵃ x). À vérifier aussi : integrateDefinite(1/x^{0.4}, −1, 1) rend exact une valeur non réduite (−5/3 ⁵√((−1)³) + 5/3). Relevé par le lot L81 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L182 · bug latent · questions · Génération d'instance : {{eval:factorial(n)}} dans un énoncé ou une réponse, avec n tiré négatif, fait échouer la génération au lieu de relancer le tirage (une variable eval: relance) : un modèle n: -2..3 peut échouer au hasard. Une variable non-eval b: 1/a avec a = 0 s'affiche \dfrac{1}{0} sans relance ni avertissement. Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V272 · bug visible · questions · Le message « Fonction inconnue : … Fonctions disponibles : sqrt, …, sign » de generateInstance ne cite ni factorial, ni binom, ni gcd, ni mod, qui existent (source exacte non repérée). Aussi : $P : {{a}}x+{{c}}$ avec cleanCoefficients s'affiche « P : 1 x » (le 1 reste ; « : » lu comme opérateur ?). Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
