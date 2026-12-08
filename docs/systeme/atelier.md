@@ -812,7 +812,7 @@ en x=u_3` ; pas les commandes d'écriture (`.latex u_3` écrit ce qui est tapé)
   comme une autre lettre — comme `a`. Avant : `.variations x^2 - x_1 x` ne trouvait pas de point
   critique, `.intégrer x_1 de 0 à 1` rendait 1, `.évaluer x_1^2 en x_1=3` refusait. Le LaTeX
   d'une telle variable s'écrit `x_1`, `a_{12}` (`indexedVariableLatex`), plus `\mathit{x_1}`.
-  Le grec indicé (`\alpha_1`) reste un `subscript`, nommé « α » dans un refus. `.variations`
+  Le grec indicé (`\alpha_1`) reste un `subscript`, nommé « α₁ » dans un refus. `.variations`
   ne conclut plus sur un sens indéterminé (`x^2 - a x`, `x^2 - x_1 x`) : « Signe de f'(x) et sens
   de variation : non déterminés », « Extrema : non déterminés », au lieu d'un ]-∞ ; +∞[ « ? » et
   d'un « Extrema : aucun » faux (`variations.command.ts`, défaut hérité de main avec `a`).
@@ -828,8 +828,8 @@ la géométrie** (G5, 2026-10-18) : c'est la variable des équations de courbe. 
 répond « Pour une fonction, écris f(x) = 3x − 2 ; pour une droite, nomme-la : d : y = 3x − 2. »
 (Q1 (a), noms libres proposés) ; `y` dans une fonction, une valeur ou une suite met la carte en
 erreur (« « y » est réservé aux équations de courbe… ») ; `f(y) = y^2` reste permis (une lettre de
-fonction, rangée en x). Lettres proposées aux points : A, B, C… ; aux courbes : d, C, D, T. Les dérivées s'appellent `f′` (`derivativeName`,
-`isDerivativeName`) ; la réciproque se range `f^-1` et s'affiche `f⁻¹` (`reciprocalName`,
+fonction, rangée en x). Lettres proposées aux points : A, B, C… ; aux courbes : d, C, D, T. Les dérivées se rangent `f'` et s'affichent `f′` (`derivativeName`,
+`isDerivativeName`, `displayName`) ; la réciproque se range `f^-1` et s'affiche `f⁻¹` (`reciprocalName`,
 `reciprocalOf`) — une forme qu'aucun élève ne peut taper comme nom (`validateName` la refuse), donc
 sans collision possible ; elle n'est pas citable (absente de `functionNames`). Le nommage automatique évite les noms cités par la définition (#329).
 
@@ -849,7 +849,7 @@ liste ou une suite (« Seule une fonction se définit sur un intervalle. »), ou
 fonction (I3, `computeDomain` puis `difference` : « ln(x) n'est pas défini sur tout [−1 ; 2] (pas
 en −1). » ; pas jugé quand la définition cite d'autres objets) → refusé, rien ne change. Une
 définition retapée sans « sur » (Calcul ou carte) retire l'intervalle (I6). `f(5)` hors de
-l'ensemble est refusé dans Calcul (`outsideIntervalRefusal`, argument sans variable ou fait de valeurs de l'atelier — `f(b)` avec b = 5 —, et aussi dans une définition, `a = f(5)`) et par l'image
+l'ensemble est refusé dans Calcul (`outsideSetRefusal`, du registre : argument sans variable ou fait de valeurs de l'atelier — `f(b)` avec b = 5 —) et dans une définition, `a = f(5)` (`outsideIntervalRefusal`, `interval.ts`, qui s'appuie sur lui) et par l'image
 de la carte (I4). Quand l'ensemble change APRÈS (`j = f(3)`, puis le curseur de k pousse f sur
 [4 ; 5], ou f réécrite), `#recomputeOnce` refait le même contrôle sur chaque définition (texte,
 ou LaTeX débarrassé de `\left(` `\right)`) : j passe en erreur avec le message de Calcul, ce qui
@@ -891,7 +891,7 @@ x^2 sinon` (« sinon » au dernier morceau seulement). **« ; » sépare les mor
 2026-12-01 : le séparateur de tout l'Atelier, et la seule touche du clavier à l'écran qui sépare —
 sa virgule écrit `{,}`) ; la virgule reste lue quand elle n'est pas entre deux chiffres (`x pour
 x < 2, x^2 pour x ≥ 2`, les fonctions déjà rangées). La définition rangée garde TOUTE l'écriture
-(en x, sans `interval`) ; `piecesOf` (`piecewise.ts`) la coupe aux « ; » et aux virgules de premier
+(en x, sans `interval`) ; `piecesOf` (`mathAST/cli/core/written-pieces.ts`, réexporté par `piecewise.ts`) la coupe aux « ; » et aux virgules de premier
 niveau (ni dans `()`/`{}`, ni le « ; » d'un ensemble `[0 ; 2]`, ni `\,`/`\;`, ni `0,5` en texte, ni
 `{,}` en LaTeX) dès qu'une partie a « pour » + condition ou finit par « sinon », et `splitInterval`
 la laisse entière. Une virgule entre deux chiffres reste décimale, sans réessai : quand c'est elle
@@ -916,8 +916,7 @@ morceaux : .variations ne l'étudie pas encore… ») ; `.domaine f` dit « (ré
 ses morceaux) ». `.domaine k` d'une fonction qui CITE des morceaux (`k(x) = g(x) + 1`) est refusée :
 « .domaine ne sait pas encore lire une fonction qui cite une fonction par morceaux. » (V180,
 David, 2026-12-04) ; le refus des autres commandes ne la propose plus pour une telle fonction. La carte réaffiche chaque morceau (`\text{ pour }`, `\text{ sinon}`), jamais
-`\begin{cases}`. `interval-words.ts` porte les mots « sur »/« pour » lus sans cycle par
-`parse.ts`.
+`\begin{cases}`. `mathAST/cli/core/interval-words.ts` (réexporté par `atelier/interval-words.ts`) porte les mots « sur »/« pour », lus sans cycle par `parse.ts`.
 
 **Tabuler** (chantier `morceaux-etude`, PR 1, phase 0 validée par David le 2026-11-29) : `.tabuler f`
 et le bouton « Tabuler » écrivent le tableau d'une fonction par morceaux, ou qui en cite une
@@ -947,7 +946,7 @@ l'inéquation sur ℝ avec ses étapes habituelles, puis « On ne garde que les 
 l'ensemble gardé est `solveInequality` ∩ l'ensemble du morceau (celui de `.résoudre … dans I`). Les
 ensembles gardés se réunissent (`]−∞ ; 0[` et `{0}` → `]−∞ ; 0]`). Un morceau constant (`2 < 4`) :
 vraie, tout le morceau ; fausse, rien. Le texte de chaque morceau est écrit le signe entouré d'espaces
-(`relationText`) : `toCustom` donne `x<-2`, que le parseur ne relit pas. Tests :
+(`relationText`) : `toCustom` donne `x<-2`, que le parseur ne relit pas.
 Une inéquation qui ne dépend plus de x (`x ≥ x + 2` sur le morceau x) : `identityHolds`, comme
 l'équation. Les points exclus hors des intervalles sont retirés (`withoutStrayExclusions` :
 `]0 ; 1[`, pas `]0 ; 1[ \setminus \{0\}`). Refus connus : un morceau sans étapes sur ℝ (`\sqrt{x-1}`,
@@ -983,7 +982,7 @@ inéquation garde la réponse du moteur, déjà restreinte). Une famille périod
 f(x) = 0 » et « Variations » de la carte. **`f′` hérite** : `#inheritIntervals` recopie l'ensemble
 de f sur ses dérivées à chaque recalcul (il suit f, disparaît avec lui, jamais sauvegardé) ; la
 carte affiche `sur [0 ; +∞[`, `f'(5)` et l'image de la carte f′ hors de l'ensemble sont refusés.
-Pas d'action « Tabuler » (encore désactivée), ni de commande de signe : rien à brancher. Laissés
+Laissés
 sur tout le domaine : `.taylor … en a`, `.équivalent`.
 
 **Depuis la PR C6a (2026-12-02), le registre lit lui-même l'ensemble des fonctions**, d'après le
@@ -1092,15 +1091,15 @@ jour, pas doublée. L'intervalle : celui tapé après « sur » (rangé dans `re
 l'ensemble de f, recroisé à chaque recalcul (f redéfinie n'est jamais écrasée) — vide : « f n'est
 définie que sur [0 ; +∞[. » ; sinon l'ensemble de f, sinon son domaine. **`f⁻¹` tapé dans
 Calcul** (décision (1) de David, 2026-10-13) : `f^-1`, `f^{-1}`, `f^(-1)`, `f⁻¹` écrits après une
-FONCTION de l'atelier sont réécrits `f^{-1}` (`withReciprocalNotation`, en tête de `computeInput`),
+FONCTION de l'atelier sont réécrits `f^{-1}` (`reciprocalsWritten`, registre, `context-reciprocals.ts`),
 que les deux parseurs lisent comme la réciproque (`isInverse`), puis **calculés à la volée comme
-`f'`** : `expandDerivatives` (`engine.ts`) remplace le nœud par la formule de
-`atelier.reciprocalOutcome(f)` — `f⁻¹(5)` sa valeur, `f⁻¹` seule la fonction (`.variations f⁻¹`,
+`f'`** : dans une définition, `expandDerivatives` (`engine.ts`) remplace le nœud par la formule de
+`atelier.reciprocalOutcome(f)` (dans une ligne de Calcul, c'est le registre, cf. PR C6b ci-dessus) — `f⁻¹(5)` sa valeur, `f⁻¹` seule la fonction (`.variations f⁻¹`,
 `.dériver f⁻¹`, `.résoudre f⁻¹(x)=2`), `g(x) = f⁻¹(x)` une g qui suit f. Aucune carte requise ;
 si la carte existe, son intervalle tapé (`reciprocalOn`) sert aussi, pour dire la même chose.
-Refus (`reciprocalRefusalIn`) : f sans réciproque → celui de `.réciproque f` ; `f⁻¹(5)` hors de
+Refus (`citedReciprocalRefusal`) : f sans réciproque → celui de `.réciproque f` ; `f⁻¹(5)` hors de
 l'ensemble de départ → celui de `f(5)` hors intervalle. `.variations` et `.résoudre` étudient sur
-l'ensemble de départ de f⁻¹ (`citedReciprocalInterval`). Une g qui cite `f⁻¹` passe en erreur avec
+l'ensemble de départ de f⁻¹ (`citedReciprocalSet`). Une g qui cite `f⁻¹` passe en erreur avec
 le refus quand f cesse d'être bijective (`#underivable`). ⚠️ Calculer `f⁻¹` relit les autres objets,
 dont g : une réciproque redemandée en cours de calcul est indisponible (`resolving`), l'objet qui la
 cite est laissé de côté ; les formules sont gardées tant que l'atelier ne change pas (`formulas`, sinon cinq réciproques citées coûtaient 11 s). L'argument de `f⁻¹(…)` est vérifié sur l'arbre (`f⁻¹(g(2))`, `\left(…\right)`). Un nom à indice (`f_1⁻¹`) est refusé (garde de l'atelier, posée quand les parseurs y lisaient une puissance ; ils lisent `f_1(…)` depuis le 2026-10-15, la réciproque d'une fonction à indice reste à ouvrir) ; `f⁻¹(x) = 5x` aussi : elle se calcule, elle ne se définit pas. `g(x) = f⁻¹(x)` hérite de l'ensemble de DÉPART de f⁻¹ (`citedIntervals` reçoit `citedReciprocalInterval`), et l'empreinte du moteur (`atelierMark`) contient les ensembles : f qui change d'ensemble change g. En erreur, `g(4)` rend le message de g. L'inverse s'écrit `1/f(x)` ou `f(x)^-1` ; `x^-1`, `2^-1`, `a^-1` restent
@@ -1154,6 +1153,8 @@ sous-menu « Avec une autre liste » propose chaque partenaire par son nom.)
 lorsqu'ils s'écartent du défaut ; un ancien état se relit tel quel. Contrepartie, la même que la
 lecture graphique (#1497) : un onglet resté sur l'ancien code les oublie (Zod retire la clé) —
 un affichage, jamais un objet.
+
+_Vérifié le 2026-12-08._
 
 ### La grille (vue Données)
 
