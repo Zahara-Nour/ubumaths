@@ -109,12 +109,12 @@ const KIND_LABELS: Record<ResourceKind, string> = {
  * tableau parallèle — `groupByKind` réordonne, donc des index alignés seraient
  * un piège silencieux.
  */
-interface SearchEntry {
+export interface SearchEntry {
 	item: SuggestionItem;
 	row: SearchResult;
 }
 
-interface SearchOutcome {
+export interface SearchOutcome {
 	entries: SearchEntry[];
 	failed: boolean;
 }
@@ -403,6 +403,77 @@ function insertedLabel(row: SearchResult, kind: ResourceKind): string {
 	return row.title;
 }
 
+/** Ce dont la popup a besoin pour répondre à une requête, hors de TipTap. */
+export interface ResourceQueryContext {
+	search: (
+		query: string,
+		limit: number,
+		grades: string[] | null,
+		kind: ResourceKind | null
+	) => Promise<SearchOutcome>;
+	maxSuggestions: number;
+	minQueryLength: number;
+	grades: string[] | null;
+	suggestions: ResourceSuggestions | null;
+	/** Texte où chercher les chapitres cités. */
+	editorText: string;
+}
+
+/**
+ * Les lignes de la popup pour la requête tapée après `[[`.
+ *
+ * - Sous le seuil de recherche : avec un préfixe, les suggestions de ce type
+ *   filtrées par les lettres tapées ; sans préfixe, les types dont le nom
+ *   commence par ces lettres, et, pour `[[` seul, les suggestions sous les types.
+ * - Au-delà : la recherche réseau ; sans préfixe, les TYPES qui commencent par
+ *   le texte passent devant (`[[co` → Contrôle, Construction, puis les titres
+ *   qui contiennent « co ») : taper le début d'un type doit le proposer, quel
+ *   que soit le seuil de la recherche.
+ */
+export async function resourceItemsForQuery(
+	query: string,
+	context: ResourceQueryContext
+): Promise<{ items: SuggestionItem[]; failed: boolean }> {
+	// `exos:derivees#3` → type, texte, numéro. Le seuil porte sur le TEXTE :
+	// `exos:` seul ne doit pas déclencher de requête.
+	const parsed = parseResourceQuery(query);
+	const { suggestions, editorText } = context;
+
+	if (parsed.text.length < context.minQueryLength) {
+		if (parsed.kind) {
+			return {
+				items: suggestionItemsBeforeTyping(suggestions, editorText, parsed.kind, parsed.text),
+				failed: false
+			};
+		}
+		const types = typeChoiceItems(parsed.text);
+		if (parsed.text.length > 0) return { items: types, failed: false };
+		return {
+			items: [...types, ...suggestionItemsBeforeTyping(suggestions, editorText, null, '')],
+			failed: false
+		};
+	}
+
+	const outcome = await context.search(
+		parsed.text,
+		context.maxSuggestions,
+		context.grades,
+		parsed.kind
+	);
+
+	// Une sélection ne veut rien dire pour autre chose qu'une FICHE : les autres
+	// résultats restent tels quels.
+	const selection = parsed.selection;
+	const found =
+		selection === null
+			? outcome.entries.map((entry) => entry.item)
+			: outcome.entries.map((entry) =>
+					entry.row.kind === 'worksheet' ? withSelection(entry, selection) : entry.item
+				);
+	const types = parsed.kind ? [] : typeChoiceItems(parsed.text);
+	return { items: [...types, ...found], failed: outcome.failed };
+}
+
 // ============================================================================
 // EXTENSION
 // ============================================================================
@@ -425,6 +496,11 @@ export interface ResourceLinkStorage {
 	 * stockage pour la même raison que `grades`.
 	 */
 	suggestions: ResourceSuggestions | null;
+	/**
+	 * Texte de CONTEXTE lu à chaque requête, ou `null` : pour un travail à faire,
+	 * le contenu de la séance, où le chapitre est cité.
+	 */
+	context: (() => string) | null;
 }
 
 /**
@@ -443,7 +519,7 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 	name: 'resourceLink',
 
 	addStorage() {
-		return { grades: null, suggestions: null };
+		return { grades: null, suggestions: null, context: null };
 	},
 
 	addOptions() {
@@ -485,47 +561,20 @@ export const ResourceLink = Extension.create<ResourceLinkOptions, ResourceLinkSt
 				startOfLine: false,
 
 				items: async ({ query }) => {
-					// `exos:derivees#3` → type, texte, numéro. Le seuil porte sur le
-					// TEXTE : `exos:` seul ne doit pas déclencher de requête.
-					const parsed = parseResourceQuery(query);
-					if (parsed.text.length < minQueryLength) {
-						lastSearchFailed = false;
-						const { suggestions } = editor.storage.resourceLink;
-						// Avec un préfixe : les suggestions de ce type, filtrées par les
-						// lettres déjà tapées.
-						if (parsed.kind) {
-							return suggestionItemsBeforeTyping(
-								suggestions,
-								editor.getText(),
-								parsed.kind,
-								parsed.text
-							);
-						}
-						// Sans préfixe, les premières lettres choisissent un TYPE ; `[[`
-						// seul montre aussi les suggestions sous les types.
-						const types = typeChoiceItems(parsed.text);
-						if (parsed.text.length > 0) return types;
-						return [
-							...types,
-							...suggestionItemsBeforeTyping(suggestions, editor.getText(), null, '')
-						];
-					}
-					const outcome = await search(
-						parsed.text,
+					const { grades, suggestions, context } = editor.storage.resourceLink;
+					const outcome = await resourceItemsForQuery(query, {
+						search,
 						maxSuggestions,
-						editor.storage.resourceLink.grades,
-						parsed.kind
-					);
+						minQueryLength,
+						grades,
+						suggestions,
+						// Le texte de l'éditeur, plus celui que la page désigne comme
+						// contexte (la séance, pour un travail à faire) : c'est là que le
+						// chapitre est cité.
+						editorText: `${editor.getText()}\n${context?.() ?? ''}`
+					});
 					lastSearchFailed = outcome.failed;
-
-					// Une sélection ne veut rien dire pour autre chose qu'une FICHE : les
-					// autres résultats restent tels quels.
-					const selection = parsed.selection;
-					if (selection === null) return outcome.entries.map((entry) => entry.item);
-
-					return outcome.entries.map((entry) =>
-						entry.row.kind === 'worksheet' ? withSelection(entry, selection) : entry.item
-					);
+					return outcome.items;
 				},
 
 				command: ({ editor, range, props }) => {

@@ -216,13 +216,35 @@ describe('vue resources : branche séries (20261208180909)', () => {
 		expect(await searchIds(studentOut.client)).toEqual([]);
 	});
 
+	it('chaque compte voit dans la vue exactement les séries qu’il lit dans la table', async () => {
+		// « Aucun accès nouveau », prouvé pour tous les chemins de lecture d'une
+		// série (contrôle, chapitre…) et pas seulement pour ceux posés ici.
+		for (const [name, who] of [
+			['prof', teacher],
+			['admin', admin],
+			['élève destinataire', studentIn],
+			['élève hors classe', studentOut]
+		] as const) {
+			const { data: inTable, error } = await who.client.from('series').select('id');
+			expect(error, name).toBeNull();
+			const { data: inView, error: viewError } = await who.client
+				.from('resources')
+				.select('id')
+				.eq('kind', 'series');
+			expect(viewError, name).toBeNull();
+			const ids = (rows: { id: string }[] | null) => (rows ?? []).map((r) => r.id).sort();
+			expect(ids(inView), name).toEqual(ids(inTable));
+		}
+	});
+
 	it('anon ne lit ni la vue ni la recherche', async () => {
 		const { data: rows, error: viewError } = await anon
 			.from('resources')
 			.select('id')
 			.eq('id', alone);
-		expect(viewError !== null || (rows ?? []).length === 0).toBe(true);
-		expect(rows ?? []).toEqual([]);
+		// Aucun droit sur la vue : refus explicite, pas zéro ligne.
+		expect(viewError?.code).toBe('42501');
+		expect(rows).toBeNull();
 		const { data, error } = await anon.rpc('search_resources', {
 			p_query: NEEDLE,
 			p_kinds: ['series']

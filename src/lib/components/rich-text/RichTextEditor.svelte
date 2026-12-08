@@ -158,6 +158,11 @@
 		 * texte ; vide ailleurs.
 		 */
 		resourceSuggestions?: ResourceSuggestions | null;
+		/**
+		 * Texte de contexte du sélecteur `[[`, lu à chaque requête : pour un travail
+		 * à faire, le contenu de la séance, où le chapitre est cité.
+		 */
+		resourceContext?: (() => string) | null;
 	}
 
 	let {
@@ -179,7 +184,8 @@
 		onchange,
 		enterToSend = false,
 		resourceGrades = null,
-		resourceSuggestions = null
+		resourceSuggestions = null,
+		resourceContext = null
 	}: Props = $props();
 
 	// Resolve configuration: explicit props override preset values
@@ -220,6 +226,7 @@
 		if (storage) {
 			storage.grades = resourceGrades;
 			storage.suggestions = resourceSuggestions;
+			storage.context = resourceContext;
 		}
 	});
 	// Non-reactive flag to prevent update loops (NOT $state - just a guard)

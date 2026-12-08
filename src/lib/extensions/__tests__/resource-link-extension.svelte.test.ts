@@ -24,7 +24,8 @@ import {
 	toSuggestionItem,
 	createDebouncedSearch,
 	typeChoiceItems,
-	suggestionItemsBeforeTyping
+	suggestionItemsBeforeTyping,
+	resourceItemsForQuery
 } from '../resource-link-extension';
 import type { ResourceSuggestions } from '#lib/resources/suggestions.ts';
 import { createSuggestionRenderer } from '../suggestion-renderer';
@@ -628,5 +629,88 @@ describe('suggestions avant toute frappe', () => {
 
 	it('sans suggestions chargées (autre éditeur que la séance) : rien', () => {
 		expect(suggestionItemsBeforeTyping(null, CITE_DERIVEES, null, '')).toEqual([]);
+	});
+});
+
+// ============================================================================
+// LE CHEMIN RÉEL DE LA POPUP
+// ============================================================================
+
+/**
+ * Revue du 2026-12-08 : les tests appelaient `typeChoiceItems` directement, et
+ * le chemin réel (seuil de recherche à 2 lettres) ne proposait plus les types dès
+ * `[[co`. Ces tests passent par `resourceItemsForQuery`, celui de l'extension.
+ */
+describe('requête tapée après `[[`', () => {
+	const CH = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+	const FICHE = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+	const suggestions: ResourceSuggestions = {
+		chapters: [
+			{
+				chapterId: CH,
+				title: 'Dérivées',
+				items: [{ kind: 'worksheet', id: FICHE, title: 'Fiche dérivées', subtitle: null }]
+			}
+		],
+		recent: []
+	};
+
+	function context(editorText = '') {
+		const search = vi.fn(async () => ({
+			entries: [
+				{
+					item: { id: '[[exercise:x|Comparer]]', label: 'Comparer', group: 'Exercice' },
+					row: { kind: 'exercise', id: 'x', title: 'Comparer', subtitle: null }
+				}
+			],
+			failed: false
+		}));
+		return {
+			search,
+			ctx: {
+				search,
+				maxSuggestions: 8,
+				minQueryLength: 2,
+				grades: null,
+				suggestions,
+				editorText
+			}
+		};
+	}
+
+	it('`[[co` : les types qui commencent par « co », puis les résultats', async () => {
+		const { ctx, search } = context();
+		const { items } = await resourceItemsForQuery('co', ctx);
+
+		expect(items.map((i) => i.label)).toEqual(['Contrôle', 'Construction', 'Comparer']);
+		expect(search).toHaveBeenCalledOnce();
+	});
+
+	it('avec un préfixe, aucun type ne s’intercale', async () => {
+		const { ctx } = context();
+		const { items } = await resourceItemsForQuery('exo:co', ctx);
+		expect(items.map((i) => i.label)).toEqual(['Comparer']);
+	});
+
+	it('`[[` seul : types puis suggestions, sans requête', async () => {
+		const { ctx, search } = context();
+		const { items } = await resourceItemsForQuery('', ctx);
+
+		expect(items[0].group).toBe('Types');
+		expect(items.at(-1)?.group).toBe('Chapitres de la classe');
+		expect(search).not.toHaveBeenCalled();
+	});
+
+	it('le chapitre cité dans le CONTEXTE (la séance) vaut pour un travail à faire', async () => {
+		// L'éditeur d'un travail est vide ; la page lui passe le texte de la séance.
+		const { ctx } = context(`\n[[chapter:${CH}|Dérivées]]`);
+		const { items } = await resourceItemsForQuery('fiche:', ctx);
+		expect(items.map((i) => i.label)).toEqual(['Fiche dérivées']);
+	});
+
+	it('un chapitre cité deux fois ne double pas ses suggestions', async () => {
+		const { ctx } = context(`[[chapter:${CH}|Dérivées]] et [[chapter:${CH}#2|Dérivées]]`);
+		const { items } = await resourceItemsForQuery('fiche:', ctx);
+		expect(items).toHaveLength(1);
 	});
 });

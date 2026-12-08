@@ -85,9 +85,11 @@ export function recentReferences(
 
 /** Identifiants des chapitres cités dans un texte, dans l'ordre du texte. */
 export function citedChapterIds(text: string): string[] {
-	return extractResourceReferences(text)
+	// Un `Set` : un chapitre cité deux fois (avec et sans `#…`) n'est qu'un chapitre.
+	const ids = extractResourceReferences(text)
 		.filter((reference) => reference.kind === 'chapter')
 		.map((reference) => reference.id);
+	return [...new Set(ids)];
 }
 
 export function referenceKey(reference: ResourceReference): string {

@@ -74,6 +74,9 @@
 	 */
 	const lessonContent = initialData.entry?.lessonContent || '';
 	let lessonEditor: ReturnType<typeof RichTextEditor> | null = $state(null);
+	// Contexte du sélecteur `[[` d'un travail à faire : le contenu de la séance,
+	// où le chapitre est cité (lu à chaque requête, donc toujours à jour).
+	const lessonText = () => editorText(lessonEditor, lessonContent);
 	let homeworkEditors: Record<string, ReturnType<typeof RichTextEditor> | null> = $state({});
 
 	/**
@@ -766,6 +769,7 @@
 								markdownValue={homework.content}
 								resourceGrades={classGrades}
 								resourceSuggestions={data.resourceSuggestions}
+								resourceContext={lessonText}
 								preset="standard"
 								minHeight="120px"
 								maxHeight="300px"
