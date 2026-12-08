@@ -15,7 +15,11 @@ Les lots ne touchent que la doc : commits directs sur `main`, en parallèle de l
    d'inventé, pas de nouvelle section sans besoin.
 4. Ce qui ne se vérifie pas (comportement en prod, chiffre mesuré ailleurs) → le dire dans le rapport ;
    le laisser, ou le marquer « non vérifié le AAAA-MM-JJ ».
-5. En-tête YAML : `verifie: AAAA-MM-JJ` (date du jour) sous `couvre:` ; la ligne d'en-tête « Vérifié
+5. **`verifie:` seulement si CHAQUE section a été confrontée au code**, phrase par phrase pour les
+   comportements (pas seulement les chemins et les symboles). Doc trop grosse pour ça en un lot →
+   pas de `verifie:`, corrections faites quand même, et la liste des sections non confrontées dans le
+   rapport (on la découpe en lots plus petits).
+   En-tête YAML : `verifie: AAAA-MM-JJ` (date du jour) sous `couvre:` ; la ligne d'en-tête « Vérifié
    contre le code le … » devient « Revérifiée en entier le AAAA-MM-JJ (`verifie:`) » ; les dates de
    section restent.
 6. `pnpm docs:check-links` et `pnpm docs:check-refs --strict` : 0.
@@ -68,5 +72,8 @@ d'élèves ; sonnet sinon).
 
 ## Suivi
 
-| Lot | État | Commit |
-| --- | ---- | ------ |
+| Lot | État                                                                                                                                                                             | Commit     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| L01 | fait ; ⚠️ chemins, symboles et ~30 nombres vérifiés, mais ~2 500 lignes de comportements relues sans confrontation phrase par phrase → `verifie:` à retirer ou 2e passe découpée | d533692825 |
+| L02 | fait (6 docs)                                                                                                                                                                    | 5053aa120b |
+| L03 | fait ; aucune faille ; à noter : le prof peut écrire `status` et `school_id` de tout profil sauf le sien, admin compris (policy « Teachers and admins can update user status »)  | c803e52be5 |
