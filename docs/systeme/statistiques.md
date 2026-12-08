@@ -447,7 +447,8 @@ _Vérifié le 2026-12-08._
 - **Atelier** : `src/lib/atelier/desk.svelte.ts` (indicateurs, `fitAffine`, `bivariateFit`,
   `randomVariable`), `src/lib/atelier/simulate.ts` (`.simuler`, `.fréquence`, `.échantillons`),
   `src/lib/atelier/parse.ts` (`readListValue`), `src/lib/atelier/chart.ts`,
-  `src/lib/atelier/compare.ts`, `src/lib/atelier/filter.ts`,
+  `src/lib/atelier/compare.ts` (`.comparer`, de 2 à 5 séries : `summarizeList` pour le tableau et
+  les cinq valeurs de chaque boîte, quartiles du programme, L3d), `src/lib/atelier/filter.ts`,
   `src/lib/mathAST/cli/core/law-commands.ts` (les commandes de lois, au REGISTRE depuis la PR
   C8b de `registre-reference`, 2026-12-03 : `lawCommand`, `lawEvent`, `lawQuantities` ; `E(X)`,
   `V(X)`, `σ(X)` et plusieurs questions séparées par « ; » tapées seules, `lawMoment` et

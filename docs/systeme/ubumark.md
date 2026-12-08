@@ -1525,6 +1525,10 @@ en 5` (départ quelconque, décimaux permis ; sans `de p en p` : de 1 en 1 ; sin
   petit trait, quadrillage léger aux graduations, une seule couleur d'accent. PDF : le même dessin
   (cetz). Liste, case choix, éditeur riche (bloc de code `boite-a-moustaches`) : génériques, comme
   les autres genres. Fiche `/aide-ecriture/blocs/boite-a-moustaches` (`boxPlotEntry`).
+  Hors bloc : `boxPlotSceneOf` (même fichier) dessine des boîtes déjà calculées sans le parseur,
+  donc sans sa limite de 4 boîtes — les 2 à 5 boîtes de `.comparer` (lois post-bac, L3d), posées
+  dans `ComparisonScene.boxes` et dessinées par `StatChart.svelte` sous le tableau de comparaison,
+  redessinées à la largeur de l'écran.
   **À construire** (palier 2, pour 3-030) — `boite-a-moustaches-construire.test.ts`,
   `BoxPlotPlacer.svelte.test.ts` : `placer: Notes` ou `placer: toutes` (`spec.boxPlot.toPlace`, rangs
   dans `boxes`, dans l'ordre de l'auteur ; nom sans la casse ; une boîte sans nom : `toutes` seulement)
