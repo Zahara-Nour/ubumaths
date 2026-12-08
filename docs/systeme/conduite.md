@@ -62,7 +62,8 @@ montrée par la carte d'une mesure).
   ligne `approximation:`, retenue à sa place) par le même `lawLine` que les autres lois. Elle
   sert aussi `.test` (lois post-bac, PR L2b, `atelier/test-command.ts`) et `.confiance` (PR L2g,
   `atelier/confidence-command.ts`) : du texte seul, hors de
-  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math`. Une loi
+  `SCREEN_COMMANDS`, donc la même réponse dans `pnpm math` ; `.confiance` reçoit la graine (cent
+  intervalles tirés, PR L2h) et ajoute un dessin que seul l'Atelier montre. Une loi
   déclarée par l'écriture du cours (`X ~ B(10 ; 0,5)`, `X suit B(10 ; 0,5)`, outil 117,
   2026-12-07) est lue dans `computeInput` par `lawDeclarationOf` et passe par `runCommand` sous
   la forme de sa commande (`declaredLawLine`, `.binomiale X 10 0,5`) ; `X = B(10 ; 0,5)` y est
