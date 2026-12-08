@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V260 · L164 · M70 · C53 · D47 · T40 · E101
+Derniers numéros : V260 · L165 · M70 · C53 · D47 · T40 · E101
 
 ## Écarts
 
@@ -542,3 +542,4 @@ Derniers numéros : V260 · L164 · M70 · C53 · D47 · T40 · E101
 - V260 · bug visible · geometrie · DSL : triangle_rectangle(A, B) (src/lib/geometry-core/dsl/builtins.ts ~l. 5951-5954) pose C par une rotation de B autour de A de angle (45 par défaut) : le triangle n'est rectangle que pour angle=90, mais une marque d'angle droit est posée en A. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L164 · bug latent · geometrie · DSL (builtins.ts) : cercle(O, r) refuse tout argument nommé, styles compris (~l. 2235, même test à 4761), contre STYLE_ARGS ; une valeur inconnue de trait= est ignorée en silence alors que style= lève une erreur (~l. 369-373) ; mesure(segment) conseille longueur(s), qui n'accepte qu'une courbe paramétrique (~l. 2843, bon conseil : distance(A, B)) ; transform-apply.ts (l. 346, 672) lève des Error nues au lieu de DslRuntimeError. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C53 · commentaire périmé · atelier · src/lib/atelier/figure-sync.ts (~l. 17-19) dit que courbe() ne suit pas un curseur dans une conique, alors que createParametricQuadraticCurve (parameterRecipe) le fait. Relevé par le lot L67 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L165 · bug latent · constructions · dsl_script sans .min(1) dans src/routes/api/constructions/+server.ts (~l. 50-52) et [id]/+server.ts (~l. 43) : un script vide passe le Zod ; et petit ménage : if vide dans constructions-v2/core/choreographies/resolve.ts (~l. 178-180), commentaire de computeCompassEndAngle détaché au-dessus de computeStartAngleForStep (executor.ts ~l. 1156). Relevé par le lot L68 de page-documentation, 2026-12-08 · preuve : à la main · à faire
