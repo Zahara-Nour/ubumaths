@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3f revue, PR ouverte._
+_Mis à jour le 2026-12-08, après #3783 (L3f mergée)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3e mergées (#3775, #3776, #3778, #3780, #3781). **L3f** (carrés des écarts, droite à la main, clavier du nuage d'un seul arrêt) : revue faite et corrigée, PR ouverte, `pnpm pr:merger` lancé (section « PR L3f » plus bas).
-- **Prochaine action** : vérifier que la PR L3f est `MERGED` (`gh pr list --search "head:feat/lois-post-bac-l3f" --state all`), sinon relancer `pnpm pr:merger <n>`. Ensuite L3g (théorème central limite, § 7). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3f mergées (#3775, #3776, #3778, #3780, #3781, #3783 : carrés des écarts, droite à la main, clavier du nuage d'un seul arrêt).
+- **Prochaine action** : L3g (théorème central limite, § 7) — worktree `ubumaths-wt-lois-post-bac-l3g` (branche `feat/lois-post-bac-l3g`), tests d'abord. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; une droite SVG horizontale est « cachée » pour Playwright (boîte de hauteur nulle : `toHaveCount`, pas `toBeVisible`) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3f`, `feat/lois-post-bac-l3f` (serveur de dev 5176 arrêté).
+- **Worktree / branche** : aucun (celui de L3f retiré après le merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -554,7 +554,7 @@ Worktree `ubumaths-wt-lois-post-bac-l3e`, branche `feat/lois-post-bac-l3e` (phas
 - Revue (Sonnet) : corrigés — une fraction (`.ajustement 1/3 ; 2 : …`) plantait le dessin au clavier (`Number("1/3")` = NaN) ; `1e-7` écrit par l'aimantation, illisible par `.ajustement` (`toFixed` sans `Number`) ; garde contre un pointeur non fini ; « a bougé » compare les valeurs lues (`2,0` ramené sur 2) ; écouteur `touchstart` posé seulement sur un nuage qu'on déplace (3 tests de plus, 23). Laissés : aimantation à 10 000 près sur un axe au million (règle de la phase 0, valeurs non glissées gardées exactes) ; 50 boutons invisibles dans l'ordre de Tab et trois lignes relues par le lecteur d'écran à chaque cran ; un nuage dense bloque le défilement au doigt près de ses points.
 - Doc : `statistiques.md`, `atelier.md`.
 
-## PR L3f — carrés des écarts, droite à la main, clavier du nuage (2026-12-08)
+## PR L3f — carrés des écarts, droite à la main, clavier du nuage (2026-12-08, #3783 mergée)
 
 Worktree `ubumaths-wt-lois-post-bac-l3f`, branche `feat/lois-post-bac-l3f` (phase 0 du lot 3 § 6, Q-L3-6 (a) ; clavier tranché le 2026-12-08).
 
