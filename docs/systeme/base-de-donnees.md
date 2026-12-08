@@ -39,6 +39,8 @@ qui **contourne la RLS**. Décision figée : [ADR 0002](../adr/0002-mono-profess
 - **Un élève hors-classe** doit pouvoir tout faire avec le professeur : une aide RLS bornée à la
   classe, côté professeur, est un bug.
 
+_Vérifié le 2026-12-08._
+
 ### Les fonctions d'aide RLS réellement utilisées
 
 Toutes `SECURITY DEFINER` (elles lisent `profiles` / `class_members` sans repasser par leur RLS).
@@ -58,6 +60,8 @@ Toutes `SECURITY DEFINER` (elles lisent `profiles` / `class_members` sans repass
 | `is_friend(id)` · `are_classmates(id)` · `has_pending_request_from(id)` · `shares_tournament(id)`             | ouvrent la lecture d'un **profil** d'élève à un autre élève (ami, camarade, demande en attente, tournoi commun).                                                                                                                                                                  |
 | `student_has_worksheet_access(id)` · `student_has_exercise_access(id)` · `had_class_access_to_assignment(id)` | accès élève **recalculé** depuis les affectations et `class_members` (§ Fiches).                                                                                                                                                                                                  |
 
+_Vérifié le 2026-12-08._
+
 ### Le visiteur non connecté (`anon`)
 
 - Depuis `20261001120000_droits_par_defaut_sans_anon`, une **nouvelle** table ne donne **aucun**
@@ -68,8 +72,10 @@ Toutes `SECURITY DEFINER` (elles lisent `profiles` / `class_members` sans repass
 - `anon` n'a **aucun** droit sur `profiles` (incident C2 de l'audit d'août 2026, migration
   `20260902094000_security_profiles_anon_read`). Une policy évaluée pour `anon` qui lit `profiles` fait
   donc échouer **toute** la requête (`permission denied for table profiles`), au lieu de rendre zéro
-  ligne : c'est ainsi que `/automaths` a répondu 500 pendant des mois. Les policies qui interrogent
+  ligne : c'est ainsi que `/automaths` a répondu 500 en production. Les policies qui interrogent
   `profiles` doivent être `TO authenticated`. Garde : `tests/integration/automaths-anon-templates-rls.test.ts`.
+  Même échec quand une policy évaluée pour `anon` appelle une fonction qu'il ne peut plus exécuter
+  (`permission denied for function …`, cf. `python_files` ci-dessous).
 
 Ce qu'`anon` peut lire, d'après les policies des migrations (relevé statique, non mesuré en prod) :
 les `question_templates` publiés (réponses comprises : `/automaths` génère dans le navigateur) ; tout
@@ -78,13 +84,18 @@ les `question_templates` publiés (réponses comprises : `/automaths` génère d
 (`exercise_classifications`) ; les liens `question_template_points` des modèles **publiés** (recherche
 du catalogue Automaths, `20261118204254` ; brouillons exclus, garde
 `tests/integration/automaths-anon-points-rls.test.ts`) ; les lignes `is_public` de `exercises`, `python_exercises` ;
-les versions (`exercise_versions`) des exercices publics ; les `python_files` `is_public` ; les entrées
+les versions (`exercise_versions`) des exercices publics ; les entrées
 visibles du dictionnaire (`dictionary_entries`, glossaire public) ; les tables de référence du démineur
 (`minesweeper_achievements`, `minesweeper_reference_times`, `minesweeper_tournament_3bv_reference`) ;
 `parody_evaluations` et leurs `resource_tags`, `tags`, `schools`, `riddle_of_the_day`, les
 `geometry_figures` publiques (ADR 0027, sans leurs tags). Les
 constructions publiques sont réservées aux comptes connectés, et les parties de `minesweeper_games`
-à leur joueur (2026-10-15).
+à leur joueur. `python_files` garde une policy `public` « `is_public` », mais une autre de ses
+policies appelle `is_file_assigned_to_student`, qu'`anon` ne peut plus exécuter : sa lecture par
+`anon` échoue (`permission denied for function`) ; seules des routes authentifiées la lisent.
+Pareil pour `achievements` (« actifs », mais une policy voisine lit `profiles`).
+
+_Vérifié le 2026-12-08._
 
 ---
 
@@ -110,7 +121,8 @@ Accès :
   il est actif (`is_classmate`). Il lit le profil d'un autre élève seulement s'il est ami, camarade,
   demandeur d'amitié en attente ou co-participant d'un tournoi. Il modifie son profil sans pouvoir
   changer son `role`, son `status` ni son `school_id`, ni augmenter ses `gidouilles` ou son `bonus`,
-  ni toucher à son avatar (voir « Avatar » ci-dessous), à `is_test` ni aux champs de consentement
+  ni toucher à son avatar (voir « Avatar » ci-dessous), à `is_test`, à son niveau (`grade`), à
+  `class_ids`, à ses cartes VIP ni aux champs de consentement
   (triggers `guard_profile_reserved_fields`, `guard_profile_consent_fields`, 42501). Il demande une amitié **dans son
   école seulement** (`same_school`).
 - **Professeur / admin** : lit et gère classes et adhésions, lit tous les profils d'élèves, les
@@ -158,12 +170,15 @@ cron Vercel quotidien `api/cron/invitations-cours-particulier` (décision 8) ; �
 serveur : [comptes-classes-ecoles.md § Admin : cours particuliers](comptes-classes-ecoles.md#admin--cours-particuliers).
 
 **Import d'élèves** : deux ordres possibles, à toujours considérer. Import puis connexion : la ligne
-`pending_students` est activée à la première connexion. Connexion avant import : il faut insérer
+`pending_students` est activée à la première connexion (`handle_new_user` crée profil et
+adhésions), puis effacée par le trigger `purge_pending_student_on_activation_trg`. Connexion avant import : il faut insérer
 directement dans `class_members`.
 
 Code : `src/lib/server/students.ts`, `src/lib/server/auth.ts`, `src/lib/server/middleware/auth.ts`,
 `src/routes/(protected)/dashboard/admin/import-students`, `src/routes/api/consent`. Auth et
 consentement : [auth.md](auth.md), [conformite/](conformite/README.md).
+
+_Vérifié le 2026-12-08._
 
 ### Programme et suivi par compétences
 
@@ -177,7 +192,7 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
 | Cache      | `student_point_state`                                                         | `student_observable_state` → `student_competence_level`                   |
 
 - **`curriculum_points` est le grain unique** : couverture du programme, tagging des ressources et
-  acquisition de l'élève s'y accrochent. `code` (`1SPE-047`, `6-012`), posé par la migration qui crée le point, est le seul
+  acquisition de l'élève s'y accrochent. `code` (`1SPE-201`, `6-101`), posé par la migration qui crée le point, est le seul
   identifiant lisible et stable d'un environnement à l'autre. Un point se retire par `archived_at`, pas
   par DELETE : l'application n'expose plus de suppression (C5 étape 3) ; seuls le libellé et
   l'archivage d'un point se modifient (PATCH `/api/teacher/curriculum/points/[pointId]`).
@@ -191,10 +206,12 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   Noms anglais des nœuds ([ADR 0043](../adr/0043-noms-anglais-des-noeuds-de-l-arbre.md)) :
   `classification_nodes.translations` (`{"en": {"name": "…"}}`, `{}` par défaut, nom non vide de 200 caractères au plus, forme vérifiée par
   `classification_nodes_translations_shape`), écrits par l'admin, lus par tous ; les deux fonctions
-  des liens de partage rendent `classifications[].translations`. Les 637 nœuds actifs ont leur nom
+  des liens de partage de fiche (`get_worksheet_by_share_token`,
+  `get_course_worksheet_by_share_token`) rendent `classifications[].translations`. Les 637 nœuds actifs ont leur nom
   anglais depuis `20261124204132` (migration de données, nœuds retrouvés par leur chemin
   « Branche > Notion > Sous-notion », les identifiants différant d'une base à l'autre) ; les
-  nœuds archivés n'en ont pas. Un nœud créé ensuite naît sans nom anglais.
+  nœuds archivés n'en ont pas. Un nœud créé ensuite naît sans nom anglais (`{}`), sauf si sa
+  migration le donne (ainsi `20261127110709`).
 - **Régime d'acquisition** (`regime_acquisition`) : `fluence` = ≥ 5 réussites et ≥ 3 sur les 5
   dernières ; `diversite` = ≥ 2 modèles distincts réussis et aucun échec sur les 3 dernières. Les cartes
   de cours ne comptent pas (`20260928160000`).
@@ -230,8 +247,9 @@ Deux référentiels, deux usages (la famille A, ex-`skills`, n'existe plus :
   faux par défaut, vrai quand l'élève a répondu en QCM à une case que le prof a mise « en QCM » ;
   CHECK : seulement en `source = 'auto'` et en `typing` / `mock_test` / `number_race` /
   `evaluation`.
-  **Purge de fin d'année** (L6, `20261111224115`) : chaque dimanche, `purge_trace_answers()`
-  (appelée par `run_cleanup_expired_data`, serveur seul) remet `answer_parts` et `part_verdicts` à
+  **Purge de fin d'année** (L6, `20261111224115`) : chaque dimanche (tâche pg_cron
+  `rgpd-retention-cleanup`, hors migrations : non vérifié le 2026-12-08), `purge_trace_answers()`
+  (appelée par `run_cleanup_expired_data`, exécutable par `service_role` seul) remet `answer_parts` et `part_verdicts` à
   NULL pour les traces créées avant le 1er août de l'année scolaire en cours (minuit, heure de
   Paris, `trace_answers_cutoff`) ; seule mise à jour de la ligne après son insertion.
 - **Régularité comptée en base** (`20261112210248`) : `class_regularity_weeks(p_class_id,
@@ -254,7 +272,8 @@ p_first_day)` rend, par élève `active` de la classe et par modèle (`template_
   supprimés par `20261022080000` (C5, étape 4).
 
 Accès : arbre et compétences lisibles par tout compte connecté (et une partie par `anon`, § 1) ;
-arbre écrit par le professeur / admin ; compétences et `classification_nodes` écrits par l'admin.
+points (`curriculum_points`) et `curriculum_point_automatismes` écrits par le professeur / admin ;
+compétences, `classification_nodes`, `source_types` et `grade_predecessors` écrits par l'admin.
 L'élève lit **ses** tentatives et **ses** caches ; le professeur ceux de tous les élèves
 (`is_my_student`). L'élève insère ses tentatives `auto`/`srs`/`student_self` (jamais au lieu `evaluation` ni
 `descente`) ; le professeur insère les `teacher`.
@@ -265,6 +284,8 @@ points d'un niveau), `src/lib/server/curriculum-coverage.ts`,
 `src/routes/(protected)/dashboard/teacher/programme`. Types : `SkillAttempt` (discriminé, à préférer à
 `Tables<'skill_attempts'>`) dans `src/lib/types/database-helpers.ts`, `MissingForNext` dans
 `src/lib/types/skills.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Questions et exercices
 
