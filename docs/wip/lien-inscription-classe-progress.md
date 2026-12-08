@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, revues du second diff faites, PR ouverte._
+_Mis à jour le 2026-12-08, après #3763._
 
-- **État** : décisions 8 (« Nouveau code » avec confirmation) et 9 (code admin ≥ 8 caractères) codées, vérifiées à l'écran ; revues du diff `6a719c629d..HEAD` sans bloquant (cf. « Revues du second diff ») ; test `newJoinCode` renforcé (code écrit = code affiché, classe visée), rouge prouvé. `lint:fast` vert. PR ouverte, `pnpm pr:merger` en cours.
-- **Prochaine action** : après le merge, verser le chantier (doc durable déjà dans `docs/systeme/auth.md` et `comptes-classes-ecoles.md`), archiver ce journal.
-- **En attente de David** : hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
-- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · base locale : classe « 1SPE 1 » du prof local a reçu deux nouveaux codes (inscriptions refermées) · plafond IPv6 /64 = écart L152, à part.
-- **Worktree / branche** : `../ubumaths-wt-lien-inscription-classe`, `feat/lien-inscription-classe`
+- **État** : chantier codé et mergé (#3763) : lien `/auth/register?code=…` avec classe et école affichées, « Copier le lien », QR code, « Nouveau code » confirmé, code admin ≥ 8 caractères. Revues sans bloquant. Rien en prod tant que David ne lance pas `deploy:prod`.
+- **Prochaine action** : clôture — versement (la doc durable est déjà dans `docs/systeme/auth.md` et `comptes-classes-ecoles.md`), archivage de ce journal ; sur le go de David.
+- **En attente de David** : poser et tester le modèle « Confirm signup » dans Supabase (hors code) ; go pour clore.
+- **Pièges en cours** : plafond IPv6 /64 = écart L152, à part · base locale : classe « 1SPE 1 » du prof local a reçu deux nouveaux codes (inscriptions refermées).
+- **Worktree / branche** : aucun (retirés par `pr:merger`).
 
 ## Revues du second diff (2026-12-08, `6a719c629d..HEAD`)
 
