@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V266 · L176 · M75 · C63 · D51 · T40 · E101
+Derniers numéros : V266 · L178 · M75 · C63 · D51 · T40 · E101
 
 ## Écarts
 
@@ -579,3 +579,5 @@ Derniers numéros : V266 · L176 · M75 · C63 · D51 · T40 · E101
 - C62 · commentaire périmé · calculatrice · src/lib/components/calculator/QuestionCalculator.svelte (l. 7-8) : l'en-tête dit « Masqué en production jusqu'à l'essai de David (Q2) » alors qu'aucun masquage n'est dans le composant (commentaire peut-être périmé). Relevé par le lot L93 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - C63 · commentaire périmé · analytique · Commentaires périmés : en-tête de dashboard/teacher/classes/[classId]/analytics/+page.svelte (l. 3-10 : widgets A+B+C+D+E, V2.1 ; D retiré, B dans « Détail par élève ») ; src/lib/server/stats/class-knowledge.ts:13 et class-competence.ts:9 renvoient à des §3/§4 d'analytique-prof.md disparus ; class-knowledge.ts annonce « 3 fonctions exposées » (plus en réalité). Relevé par le lot L89 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L176 · bug latent · mathAST · toCustom ne relit pas sa propre écriture : 2^x y (et 2^{x} y) s'écrit 2^xy, que le parseur maison refuse (INVALID_SUPERSCRIPT) ; (-1)^n u(n) s'écrit (-1)^nu(n). Produit implicite dans src/lib/mathAST/custom-generator.ts ~l. 564-610. Relevé par le lot L72 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L177 · bug latent · erreurs · await request.json() sans garde : un corps JSON invalide rend 500 au lieu de 400 dans src/routes/api/bug-reports/+server.ts l. 124, bug-reports/[reportId]/+server.ts l. 110 (PATCH) et api/errors/log/+server.ts l. 20. Code mort : screenshotUploadSchema (l. 174) et exportBugReportSchema (l. 182) de src/lib/server/validation/bug-reports.ts. Relevé par le lot L94 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L178 · bug latent · erreurs · Routes bug-reports (GET, PATCH, DELETE, export, batch) : test profile.role === 'admin' au lieu de requireAdmin ; un prof en mode administration y est traité en non-admin alors que les pages admin et config l'acceptent. Voulu ? Relevé par le lot L94 de page-documentation, 2026-12-08 · preuve : à la main · à faire

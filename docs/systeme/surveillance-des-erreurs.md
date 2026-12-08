@@ -16,6 +16,7 @@ couvre:
   - 'src/routes/(protected)/dev/api/**'
   - 'src/routes/api/latex/**'
   - src/lib/server/validation/latex.ts
+verifie: 2026-12-08
 ---
 
 # Surveillance des erreurs, signalements, santé et outils admin
@@ -29,7 +30,7 @@ couvre:
 > [serveur.md](serveur.md) (conventions d'endpoint, limites de débit, tâches planifiées),
 > [conformite/rgpd.md](conformite/rgpd.md) (durées de conservation).
 >
-> Vérifié contre le code le 2026-10-13 (commit `4f3eb2b3e`) ; fichiers, routes, limites de débit, plafonds Zod et constantes relus le 2026-12-08, le reste du comportement pas toutes phrases reconfrontées.
+> Revérifiée en entier le 2026-12-08 (`verifie:`).
 
 ## À quoi ça sert
 
@@ -45,6 +46,8 @@ Trois boucles distinctes :
 3. **Gels.** Une détection côté navigateur repère une interface bloquée. Elle envoie
    une erreur, et selon la configuration propose (ou envoie seule) un signalement.
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 ### Erreurs côté navigateur et leur remontée
@@ -53,7 +56,8 @@ Trois boucles distinctes :
   `initFreezeDetection()` au chargement. Son `handleError` envoie lui-même un `fetch`
   vers `/api/errors/log` pour les erreurs que SvelteKit intercepte (rendu, `$effect`,
   `load`). SvelteKit 3 lui passe toutes les erreurs avec un `kind` : une 404 de
-  navigation (`framework`) part en `warning`, une exception (`unknown`) en `error`, une
+  navigation (`framework`, statut 404) part en `warning`, une autre erreur de SvelteKit
+  (`framework` hors 404) ou une exception (`unknown`) en `error`, une
   erreur voulue (`app`, levée par `error(...)`) n'est pas journalisée.
 - `src/lib/utils/errorMonitoring.ts` :
   - écoute `error` et `unhandledrejection` sur `window` ;
@@ -93,6 +97,8 @@ Trois boucles distinctes :
   - `formatUserError(error)` : message lisible d'une exception (champ `details` de
     Supabase s'il existe) ;
   - `logNonCriticalError(contexte, error)` : un `console.warn`, rien d'envoyé.
+
+_Vérifié le 2026-12-08._
 
 ### Erreurs côté serveur
 
@@ -163,6 +169,8 @@ Trois boucles distinctes :
   `generate_error_signature`) et `trigger_update_error_occurrence` (compteur dans
   `error_occurrences` via `upsert_error_occurrence`).
 
+_Vérifié le 2026-12-08._
+
 ### Routes `api/errors`
 
 | Route                              | Qui                             | Rôle                                                                                                                          |
@@ -181,6 +189,8 @@ vide = pas de filtre, valeur inconnue ou recherche de plus de 200 caractères = 
 `resolveErrorFormSchema`), `/dev/erreurs/surveillance` (ex-`/dashboard/admin/errors/test`,
 admin seul, textes en français : boutons qui provoquent des erreurs de test).
 
+_Vérifié le 2026-12-08._
+
 ### Détection de gel
 
 `src/lib/utils/freezeDetection.ts`, lancé par `initFreezeDetection()` :
@@ -190,11 +200,12 @@ admin seul, textes en français : boutons qui provoquent des erreurs de test).
 - rien n'est envoyé à la surveillance (ni tâche longue, ni gel) quand « Détection des freezes »
   est coupée dans la configuration (`bugReportsConfigStore.freezeDetectionEnabled`) ; avant
   le chargement de la configuration, la valeur par défaut (activée) s'applique ;
-- **battement** toutes les 2 s : un retard est un gel seulement s'il est corroboré par des
-  longues tâches, onglet visible et utilisateur pas inactif (le commentaire d'en-tête liste
+- **battement** toutes les 2 s : un retard de plus de 15 s est un gel seulement s'il est
+  corroboré par une longue tâche de plus d'1 s dans les 30 s qui précèdent, onglet visible, et
+  sans retard de plus de 5 s après 5 minutes sans interaction (le commentaire d'en-tête liste
   les faux positifs écartés : onglet en arrière-plan, veille, mode économie…) ;
-- un gel part dans `captureError` (`critical` au-delà de 30 s, sinon `error`), puis appelle
-  le rappel de proposition (15 s et plus) ou d'envoi automatique (plus de 30 s) ;
+- un gel appelle le rappel de proposition (plus de 15 s) ou d'envoi automatique (plus de
+  30 s), puis part dans `captureError` (`critical` au-delà de 30 s, sinon `error`) ;
 - **activité** : les 20 dernières actions (`click`, `input`, `navigation`, `scroll`),
   réduites au sélecteur de l'élément (id, première classe ou balise). Jamais la valeur
   saisie. État gardé dans `sessionStorage` (clé `chiphre_freeze_data`), gels gardés 15 min.
@@ -210,10 +221,12 @@ Les rappels sont branchés dans `src/routes/(protected)/dashboard/+layout.svelte
 (`setFreezePromptCallback`, `setAutoReportCallback`). Ils consultent la configuration
 (ci-dessous) avant d'ouvrir `FreezeReportPrompt` ou d'envoyer seuls un signalement.
 
+_Vérifié le 2026-12-08._
+
 ### Signalements et captures d'écran
 
-- **Saisie** : `BugReportFAB` (bouton flottant) et `BugReportDialog`, posés dans le layout
-  du tableau de bord pour tous les rôles ; `FreezeReportPrompt` après un gel. Le dialogue
+- **Saisie** : `BugReportFAB` (bouton flottant, affiché si `fab_enabled`) et `BugReportDialog`,
+  posés dans le layout du tableau de bord pour tous les rôles ; `FreezeReportPrompt` après un gel. Le dialogue
   envoie catégorie, gravité, titre, description, URL, user-agent, taille d'écran et
   `getFreezeDetectionContext()`. La capture est un **fichier choisi** par l'utilisateur
   (JPEG, PNG, GIF, WebP) : aucune capture automatique de l'écran.
@@ -247,7 +260,9 @@ Les rappels sont branchés dans `src/routes/(protected)/dashboard/+layout.svelte
 - **Suppression d'un rapport** (`DELETE` seul ou en lot, admin) : `deleteBugReportWithScreenshot`
   retire d'abord la capture du bucket, puis la ligne. Capture impossible à effacer → la ligne
   est gardée (500 « Suppression impossible : la capture n'a pas pu être effacée », ou une
-  ligne `failed` dans le lot).
+  ligne `failed` dans le lot). Un chemin de capture qui n'est pas
+  `<auteur>/<rapport>/<fichier>` (`isOwnScreenshotPath`, en plus de la garde de la base sur cette colonne)
+  n'est jamais effacé : la ligne part seule.
 - **`src/lib/server/bug-report-screenshots.ts`** : le bucket est privé ; `bug_reports.screenshot_url`
   est recalculé à chaque lecture depuis `screenshot_path` en URL signée
   (`DISPLAY_SIGNED_URL_TTL` = 1 h ; `EXPORT_SIGNED_URL_TTL` = 7 jours). Échec de signature
@@ -256,11 +271,14 @@ Les rappels sont branchés dans `src/routes/(protected)/dashboard/+layout.svelte
   (`src/lib/server/bug-report-export.ts`) : Markdown avec auteur, contexte, erreurs,
   fichiers déduits des piles et de l'URL, capture. Bouton : `ExportClaudeCodeButton`.
 - **Pages** : `/dashboard/bug-reports` (« Mes Signalements », dans le menu élève) et
-  `/dashboard/admin/bug-reports` (`BugReportList`, `BugReportCard`, `BugReportStatusBadge`) ;
+  `/dashboard/admin/bug-reports` ; les deux montrent `BugReportList` (qui range des
+  `BugReportCard`) et `BugReportStatusBadge` ;
   ses filtres `status`, `category`, `severity` dans l'adresse sont validés par
   `adminBugReportsFiltersSchema` (vide = pas de filtre, valeur inconnue = 400).
 - **Types et libellés** : `src/lib/types/bug-reports.ts` ; schémas Zod :
   `src/lib/server/validation/bug-reports.ts`.
+
+_Vérifié le 2026-12-08._
 
 ### Configuration des signalements
 
@@ -272,6 +290,8 @@ mode administration passe aussi, [auth.md](auth.md)). Côté client,
 défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsConfigCard`, sur
 `/dashboard/admin/bug-reports` et `/dashboard/admin/settings`.
 
+_Vérifié le 2026-12-08._
+
 ### Santé
 
 - Pas de route publique « le site est-il en vie ? » : `GET /api/health`, sans appelant, a été
@@ -282,12 +302,15 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)). Schémas :
   `src/lib/server/validation/health.ts`.
 
+_Vérifié le 2026-12-08._
+
 ### Recherche, doc admin, pages de débogage
 
 - `GET /api/search` (prof et admin, 30 par minute) → `searchResources`
   (`src/lib/server/search.ts`, RPC `search_resources` sur la vue `resources`). Zod :
-  `searchQuerySchema` (2 caractères ou un tag, 50 résultats au plus). Appelants :
-  `src/lib/extensions/resource-link-extension.ts` et la page `/dashboard/teacher/recherche`.
+  `searchQuerySchema` (`q` de 100 caractères au plus ; 2 caractères ou un tag ; 50 résultats
+  au plus). La route est appelée par `src/lib/extensions/resource-link-extension.ts` ; la page
+  `/dashboard/teacher/recherche` (prof seul) appelle `searchResources` sans passer par elle.
 - `/dashboard/admin/docs` (accueil : la carte `docs/README.md`) et `/dashboard/admin/docs/[...path]`
   (une doc, le README d'un dossier, ou la liste d'un dossier qui n'en a pas : `resolveDocPath`) ;
   la recherche et la navigation sont dans le `+layout` commun, le texte dans `DocArticle.svelte`.
@@ -300,7 +323,7 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   100 caractères au plus) garde les docs dont le titre ou le chemin contient le texte, sans tenir
   compte des accents (`filterDocCategories`).
 - Rendu (`src/lib/server/markdown-parser.ts`, `parseMarkdown`, une instance de `marked` par doc) :
-  l'en-tête YAML est retiré du texte et rendu à part (« Code décrit », replié) ; un retour à la
+  l'en-tête YAML est retiré du texte et rendu à part (« Code décrit », replié, par `DocArticle.svelte`) ; un retour à la
   ligne ne coupe pas le paragraphe (`breaks: false`, les docs sont coupées par prettier) ; les
   liens se résolvent depuis le dossier de la doc lue (`resolveDocHref`), comme sur GitHub, et un
   fichier hors de `docs/` s'ouvre sur GitHub ; les ancres des titres sont celles de GitHub
@@ -315,7 +338,7 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
 - `/dashboard/admin/integrite-donnees` (ex-`/dashboard/admin/debug/database`, « Intégrité des
   données ») : comptes par rôle, élèves non activés, profils sans nom, sans école ou sans classe,
   dernières inscriptions (`requireAdmin`, e-mails masqués).
-- `POST /api/latex/compile` (vérifié le 2026-10-13) : relais vers `texlive.net`
+- `POST /api/latex/compile` : relais vers `texlive.net`
   (`latexcgi`) pour la page `/dev/pdf-latex`, son seul appelant. Compte exigé
   (`requireAuth`, l'ancien relais ouvert du finding H13) ; Zod `compileLatexSchema`
   (`src/lib/server/validation/latex.ts` : 50 000 caractères au plus, `svg` / `png` / `pdf`,
@@ -324,6 +347,8 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
 - `src/lib/utils/version.ts` : `getVersion()` / `getRawVersion()`, lisent
   `__APP_VERSION__` injecté par `vite.config.ts`. Affichés par `InfoPanel.svelte` et la
   page admin des réglages.
+
+_Vérifié le 2026-12-08._
 
 ### OpenAPI et la page Swagger
 
@@ -337,14 +362,15 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   `/api/openapi.json`. Jusqu'au 2026-10-13, la page était publique (`/api-docs`) et
   montrait un Swagger vide aux non-admins.
 
+_Vérifié le 2026-12-08._
+
 ## Invariants
 
 ### Qui lit quoi
 
 - `error_logs` et `error_occurrences` : **lecture admin seul** (policies
   `admin_view_error_logs`, `admin_view_error_occurrences`). Écriture par le client service
-  dans `logError`. Toutes les pages et routes de lecture passent par `requireAdmin` ou
-  `requireRole(locals, 'admin')`.
+  dans `logError`. Les pages et routes de lecture de cette zone passent par `requireAdmin`.
 - `bug_reports` : l'auteur voit les siens et modifie les siens **tant qu'ils sont
   `pending`** ; l'admin voit, modifie et supprime tout. Les routes recopient ces règles
   (403 si ce n'est ni l'auteur ni l'admin). L'auteur n'écrit que le titre, la description et
@@ -352,10 +378,12 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   en base (`20261126060048`) refusent le reste, même par l'API de la base →
   [base-de-donnees.md](base-de-donnees.md#exploitation-journaux-configuration-cache).
 - `bug_reports_config` : lisible par tout compte connecté, modifiable par l'admin.
-- Captures : bucket privé ; l'auteur lit son propre dossier (premier segment = son id),
-  l'admin tout. Les policies du storage sont dans
+- Captures : bucket privé (5 Mo, JPEG / PNG / GIF / WebP, fixés par `seed.sql`) ; l'auteur lit,
+  écrit, remplace et efface dans son propre dossier (premier segment = son id), l'admin tout. Les policies du storage sont dans
   `supabase/migrations/20261126060050_captures_rapports_de_bug_regles_de_stockage.sql`
   (recopie de celles de la prod) ; le bucket lui-même est créé par `supabase/seed.sql`.
+
+_Vérifié le 2026-12-08._
 
 ### Données d'élèves mineurs
 
@@ -385,31 +413,45 @@ défaut `DEFAULT_BUG_REPORTS_CONFIG` (tout à `true`). Réglage : `BugReportsCon
   `supabase/migrations/20261128162608_suppression_compte_dossier_captures.sql`) ; rien du
   dossier d'un camarade.
 
+_Vérifié le 2026-12-08._
+
 ### Limites de débit
 
 En base, partagées par toutes les instances (`rateLimit()`, voir [serveur.md](serveur.md) §1.5) : `error-log:<ip>` 20/min,
 `bug-report:<userId>` 10/h (test : `src/routes/api/bug-reports/__tests__/rate-limit.test.ts`),
 `search:<userId>` 30/min. Côté navigateur, 10 erreurs par minute.
 
+_Vérifié le 2026-12-08._
+
 ### Validation
 
 Toutes les routes `api/errors`, `api/bug-reports` et `api/search` valident leurs entrées
 avec Zod (`src/lib/server/validation/{errors,bug-reports,search}.ts`) ; identifiants de
-rapport en UUID. Exceptions : voir Écarts.
+rapport en UUID. Exception : `POST …/screenshot` (corps `multipart` : taille, type et
+signature vérifiés à la main).
+
+_Vérifié le 2026-12-08._
 
 ### Conservation
 
-`run_cleanup_expired_data()` (pg_cron `rgpd-retention-cleanup`, hebdomadaire) purge
-`error_logs` et `error_occurrences` au-delà de **30 jours**
-(`supabase/migrations/20261015090500_conservation_c11.sql`). Aucune purge automatique de
-`bug_reports` : ils restent jusqu'à suppression par l'admin ou du compte.
+`run_cleanup_expired_data()` (pg_cron `rgpd-retention-cleanup`, hebdomadaire, dimanche 3 h UTC ;
+le cron lui-même est hors migrations : il figure dans
+[procedure-restauration.md](../pratiques/procedure-restauration.md), non revu en prod ici) purge
+`error_logs` et `error_occurrences` au-delà de **30 jours** (écrit par
+`supabase/migrations/20261015090500_conservation_c11.sql`, définition courante dans
+`20261121205833_mesures_web_vitals.sql`), et `web_vital_samples` au-delà de 90 jours
+(`purge_web_vital_samples()`). Aucune purge automatique de `bug_reports` : ils restent jusqu'à
+suppression par l'admin ou du compte.
+
+_Vérifié le 2026-12-08._
 
 ## Comment étendre
 
 - **Remonter une erreur de plus côté navigateur** : `captureError(err, { severity, context, tags })`.
   Ne rien mettre dans `context` qu'on ne voudrait pas lire dans `error_logs`.
 - **Côté serveur** : `logError(locals.supabase, { error_type, message, url, … })`. Le
-  premier argument ne sert qu'aux notifications ; l'insertion passe par le client service.
+  premier argument n'est plus utilisé (gardé pour compatibilité) ; l'insertion et la notification
+  passent par le client service.
   `critical` réveille tous les admins : à garder pour le vrai critique.
 - **Nouveau champ de signalement** : colonne (migration), `createBugReportSchema`, type dans
   `src/lib/types/bug-reports.ts`, `BugReportDialog`, puis l'export si utile.
@@ -418,6 +460,8 @@ rapport en UUID. Exceptions : voir Écarts.
   libellés `BUG_REPORTS_CONFIG_LABELS`, store, `BugReportsConfigCard`.
 - **Afficher l'erreur d'une API** : `throw new Error(await readApiErrorMessage(response))`.
 - **Documenter une route dans OpenAPI** : l'ajouter à la main dans `generator.ts`.
+
+_Vérifié le 2026-12-08._
 
 ## Tests
 
@@ -457,7 +501,17 @@ rapport en UUID. Exceptions : voir Écarts.
 - `src/lib/server/__tests__/docs-scanner.test.ts` : ordre et noms des rubriques de la doc
   admin, filtre de la recherche (V116).
 
-Rien d'autre ne teste `freezeDetection.ts` (ni les gels, ni le battement) ni les pages admin.
+- Autres tests des mesures : `src/lib/utils/__tests__/{web-vitals-mesures,web-vitals-visibilite,inp-tracker,errorMonitoring-web-vitals.svelte}.test.ts`,
+  `src/lib/server/web-vitals/__tests__/{reception,releve}.test.ts`,
+  `src/routes/api/web-vitals/__tests__/web-vitals.test.ts` et `releve/__tests__/releve.test.ts`,
+  `tests/integration/mesures-web-vitals.test.ts` ; `src/routes/api/bug-reports/__tests__/reouverture.test.ts` :
+  résolution effacée à la réouverture ; `src/lib/server/__tests__/markdown-parser.test.ts` : rendu des docs.
+
+Rien ne teste le battement ni la corroboration des gels de `freezeDetection.ts` (seuls sont testés
+l'effacement des traces et l'arrêt par la configuration : `traces-onglet-effacees`,
+`src/lib/components/__tests__/ecarts-moderation.svelte.test.ts`), ni les pages admin.
+
+_Vérifié le 2026-12-08._
 
 ## Décisions
 
@@ -471,6 +525,10 @@ Rien d'autre ne teste `freezeDetection.ts` (ni les gels, ni le battement) ni les
   lecture du signalement, jamais copiées dedans. Suppression de `GET /api/health` : David,
   même jour.
 
+_Vérifié le 2026-12-08._
+
 ## Écarts connus
 
 Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) : `pnpm ecarts`. Un écart s'écrit là-bas, jamais ici.
+
+_Vérifié le 2026-12-08._
