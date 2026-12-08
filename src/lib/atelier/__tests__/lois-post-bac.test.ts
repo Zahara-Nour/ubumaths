@@ -253,13 +253,13 @@ describe('approximations : .approcher X par N | P | Y (L1d)', () => {
 			'REFUS: X n’a pas de loi : écris d’abord sa loi, par exemple .binomiale X 100 0,3'
 		);
 		expect(atelier('.binomiale X 100 0,3', '.approcher X par Q').text).toBe(
-			'REFUS: Q n’a pas de loi : approche X par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
+			'REFUS: Q n’a pas de loi : approche X par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
 		);
 		expect(atelier('.normale Y 0 1', '.approcher Y par N').text).toBe(
 			'REFUS: Y suit déjà une loi normale'
 		);
 		expect(atelier('.binomiale X 100 0,3', '.geometrique G 0,2', '.approcher X par G').text).toBe(
-			'REFUS: G suit G(0,2) : approche par une loi normale, de Poisson, de Student ou du khi-deux'
+			'REFUS: G suit G(0,2) : approche par une loi normale, de Poisson, de Student ou du khi-deux (une loi hypergéométrique : par B)'
 		);
 		expect(atelier('.binomiale X 100 0,3', '.approcher X N').text).toBe(
 			'REFUS: Écris la commande ainsi : .approcher X par N'
@@ -280,7 +280,7 @@ describe('approximations : .approcher X par N | P | Y (L1d)', () => {
 describe('revue de L1d (Atelier)', () => {
 	it('famille inconnue écrite en mot : la liste des choix', () => {
 		expect(atelier('.binomiale X 100 0,3', '.approcher X par Poisson').text).toBe(
-			'REFUS: approche X par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
+			'REFUS: approche X par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher X par Z'
 		);
 	});
 });

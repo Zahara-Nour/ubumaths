@@ -69,6 +69,10 @@ export function hypergeometricParameterError(
 	draws: number
 ): string | null {
 	const integers = [population, successes, draws].every((value) => Number.isInteger(value));
+	// N = 0 remplit K ⩽ N et n ⩽ N : la phrase de la phase 0 ne dirait pas pourquoi (revue L4b-H)
+	if (integers && population === 0 && successes === 0 && draws === 0) {
+		return 'H(N ; K ; n) : N, le nombre d’individus, vaut au moins 1.';
+	}
 	if (
 		!integers ||
 		population < 1 ||

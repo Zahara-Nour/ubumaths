@@ -222,9 +222,16 @@ export function chooseBinomial(
 	variable: string
 ): Chosen<Extract<ApproximatingLaw, { family: 'binomial' }>> {
 	if (law.family !== 'hypergeometric') {
+		// Ne proposer que ce qui marche pour cette loi (revue L4b-H) : N refuse une loi
+		// normale, P une loi de Poisson ou à densité
+		const others = [
+			law.family !== 'normal' ? 'N' : null,
+			isDiscreteSource(law) && law.family !== 'poisson' ? 'P' : null
+		].filter((name) => name !== null);
+		const advice = others.length === 0 ? '' : ` : approche ${variable} par ${others.join(' ou ')}`;
 		return {
 			ok: false,
-			message: `B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n) : approche ${variable} par N ou P`
+			message: `B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n)${advice}`
 		};
 	}
 	return {

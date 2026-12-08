@@ -763,13 +763,13 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 		if (other === undefined) {
 			return {
 				ok: false,
-				message: `${target} n’a pas de loi : approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+				message: `${target} n’a pas de loi : approche ${variable} par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
 			};
 		}
 		if (!APPROXIMATING_HEAD.test(other)) {
 			return {
 				ok: false,
-				message: `${lawHeadSentence(other)} : approche par une loi normale, de Poisson, de Student ou du khi-deux`
+				message: `${lawHeadSentence(other)} : approche par une loi normale, de Poisson, de Student ou du khi-deux (une loi hypergéométrique : par B)`
 			};
 		}
 		option = other;
@@ -777,7 +777,7 @@ function approximateCommand(argument: string, lawOf: LawOf): LawCommandResult {
 		// `par Poisson`, `par normale` : la liste des choix (phase 0, § 4)
 		return {
 			ok: false,
-			message: `approche ${variable} par N (loi normale), P (loi de Poisson) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
+			message: `approche ${variable} par N (loi normale), P (loi de Poisson), B (loi binomiale, pour une loi hypergéométrique) ou une variable aléatoire qui a déjà une loi, par exemple .approcher ${variable} par Z`
 		};
 	}
 	// La loi de X sans son approximation précédente, puis la nouvelle

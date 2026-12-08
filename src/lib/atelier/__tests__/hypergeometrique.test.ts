@@ -3,7 +3,9 @@
  * lois-post-bac, PR L4b-H ; phase 0 : `docs/wip/lois-post-bac-phase0-lot4.md`
  * § 1) : la commande écrit le bloc ```loi, la loi est retenue (aussi par
  * `X ~ H(…)`), `P(…)`, `E(…)` et les quantiles tapés seuls la relisent ;
- * `.approcher X par B` ; la somme et les tirages restent pour L4c.
+ * `.approcher X par B` ; la somme, les tirages et le test d'adéquation lisent
+ * son tableau exact (prévus en L4c, faits ici : sans eux, H passait pour un
+ * tableau vide).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -102,6 +104,21 @@ describe('.hypergéométrique dans l’Atelier', () => {
 		expect(text).toBe('X suit H(32 ; 4 ; 5), approchée par B(5 ; 0,125)');
 		expect(chart?.indicators).toContain(
 			'Approximation : B(5 ; 0,125), les mêmes tirages avec remise ; condition usuelle n ⩽ N/10 non remplie (5 > 3,2)'
+		);
+	});
+
+	it('les refus de .approcher citent B ; B refusé ne propose que ce qui marche', () => {
+		expect(atelier('.hypergéométrique X 32 4 5', '.approcher X par Z').text).toMatch(
+			/B \(loi binomiale, pour une loi hypergéométrique\)/
+		);
+		expect(atelier('.normale X 0 1', '.approcher X par B').text).toBe(
+			'REFUS: B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n)'
+		);
+		expect(atelier('.poisson X 2', '.approcher X par B').text).toBe(
+			'REFUS: B(n ; p) n’approche qu’une loi hypergéométrique H(N ; K ; n) : approche X par N'
+		);
+		expect(atelier('.hypergéométrique X 0 0 0').text).toBe(
+			'REFUS: H(N ; K ; n) : N, le nombre d’individus, vaut au moins 1'
 		);
 	});
 

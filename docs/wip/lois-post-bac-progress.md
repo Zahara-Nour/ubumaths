@@ -6,7 +6,7 @@ _Mis à jour le 2026-12-09, L4b-H en cours (PR à ouvrir)._
 
 - **État** : lots 1 à 3 complets ; L4a (#3787), L4b (#3789) mergées ; **L4b-H** codée, testée, vue à l'écran, sur sa branche. Elle contient aussi tout L4c (somme, tirages, adéquation, approximation par B) : sans ces branches, H passait pour un tableau vide (la somme plantait, les tirages refusaient « hors de portée »).
 - **Prochaine action** : revue, PR, merge de L4b-H ; puis **clôture** du chantier (L4c n'a plus rien à faire, à confirmer par David) : versement, archivage du journal, mesures de l'étude Rust/WASM.
-- **En attente de David** : confirmer que L4c est absorbée par L4b-H.
+- **En attente de David** : confirmer que L4c est absorbée par L4b-H ; dire si une probabilité nulle sous H (`P(X ⩽ 2)` de H(10 ; 8 ; 5)) doit quand même montrer sa valeur sous B (≈ 0,058).
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; les tests de `atelier/__tests__` tournent en `test:server` ; une valeur de liste peut être une fraction : jamais `Number(texte)`.
 - **Worktree / branche** : `ubumaths-wt-lois-post-bac-l4b-h`, `feat/lois-post-bac-l4b-h`.
 
@@ -617,6 +617,7 @@ Worktree `ubumaths-wt-lois-post-bac-l4b-h`, branche `feat/lois-post-bac-l4b-h` (
 - Curseur d'un paramètre : `t` passe par 5,1 … 5,9 (pas de 0,1) ; H refuse en rouge sous la ligne, comme validé en L1h (§ 6h, « `n` à 10,3 »), puis le dessin revient à t = 6.
 - Vérifié : `ubumark/__tests__/stat-chart/hypergeometrique.test.ts` (21), `atelier/__tests__/hypergeometrique.test.ts` (13), suites atelier, stat-chart, statistics, calculator, conduite, mathAST cli, math-terminal, block-catalog, ubumark ; à l'écran `e2e/verifs/hypergeometrique.spec.ts` (ordi-chrome) : tableau et bâtons de H(32 ; 4 ; 5), B(5 ; 0,125) hachurée, H(10 ; 8 ; 5) par B(5 ; 0,8) de 0 à 5, quantile, Répartition, curseur — images regardées.
 - Tests écrits après le code (pas de preuve rouge d'abord) ; sur `origin/main`, `X ~ H(…)` n'était pas lu du tout.
+- Revue opus (« prêt pour PR », 0 bloquant) : corrigés — `H(0 ; 0 ; 0)` refusé par une phrase qui ne disait pas pourquoi (« N … vaut au moins 1 ») ; le refus de `approximation: B` ne propose que ce qui marche (rien pour une loi normale, N pour Poisson) ; les refus de `.approcher` citent B ; en-tête de test périmé. Laissés : `.hypergéométrique X 32 4 P(X ⩾ 1)` (n oublié) dit « « ⩾ 1) » : écrire P(X ⩽ 2) », comme `.binomiale` ; **question à David** : `P(X ⩽ 2)` de H(10 ; 8 ; 5) vaut 0, donc pas de ligne « avec B(5 ; 0,8) ≈ 0,058 » (règle du lot 1 : un événement impossible n'a pas d'approximation, même chose pour G par P) — c'est pourtant là que H et B diffèrent le plus.
 
 ## Références
 
