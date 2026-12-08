@@ -1029,16 +1029,16 @@ et noms glissent, rien n'est noté ni gardé, bouton « Remettre la figure » (l
 `rendu:` seul : toile figée (`role="img"`). **PDF** : figure statique, clés ignorées
 (`figure-markdown-to-typst.test.ts`). Gardes : `components/markdown/nodes/__tests__/FigureBlockToile.svelte.test.ts`.
 
-**Pièce déplacée** (`deplacer(…)`, outil n° 70, corrigé d'un découpage-recollement ; vérifié contre le code le 2026-11-30) —
+**Pièce déplacée** (`deplacer(…)`, outil n° 70, corrigé d'un découpage-recollement) —
 `src/lib/ubumark/__tests__/figure/figure-deplacer.test.ts` : dans le script,
 `deplacer(D1, D2, D3, vers=(H1, H2, H3), couleur=…, remplissage=…)`, seul sur sa ligne (hors
 affectation ou boucle, sinon `REFUSED_CALLS`) ; le 1er sommet va sur le 1er, etc.
 `figure-moves.ts` réécrit l'appel **avant** l'exécution en deux polygones ordinaires : la place de
 départ en tirets, sans remplissage, et la pièce à sa place d'**arrivée** avec le style de l'auteur.
 Le dessin fixe est donc l'image finale (PDF, toile de `deplacable:`, « réduire les animations »).
-La scène porte `moves` (`resolveMoves` : translation puis rotation qui superposent les deux pièces),
+La scène porte `moves` (`resolveMoves` : départ et arrivée de chaque pièce, vérifiées superposables),
 `figureToSvg` les rend en `svg.moves` (`moveToSvg`) ; `FigureBlockView` joue le déplacement une fois
-quand la figure entre à l'écran (`playWhenVisible`, relancé seulement si la figure gagne ou perd ses pièces, pas à chaque largeur), en `transform` du polygone (`moveTransform`), puis montre un bouton « Rejouer » (« Jouer » tant qu'elle n'a pas joué : figure trop haute pour être vue aux trois cinquièmes) ; lecture interrompue → pièce à l'arrivée. « Réduire les animations » suivi en direct (`prefersReducedMotion`). La pièce est retrouvée par un nom réservé (`__deplacer_piece_<n>`), jamais écrit. Pièce plate, pièces non superposables (chaque distance à 0,5 % près, au moins 0,003), ou qu'il faudrait retourner (sens du plus grand triangle de sommets) : erreur d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
+quand la figure entre à l'écran (`playWhenVisible`, relancé seulement si la figure gagne ou perd ses pièces, pas à chaque largeur), en `transform` du polygone (`moveTransform` : la pièce glisse, puis tourne), puis montre un bouton « Rejouer » (« Jouer » tant qu'elle n'a pas joué : figure trop haute pour être vue aux trois cinquièmes) ; lecture interrompue → pièce à l'arrivée. « Réduire les animations » suivi en direct (`prefersReducedMotion`). La pièce est retrouvée par un nom réservé (`__deplacer_piece_<n>`), jamais écrit. Pièce plate, pièces non superposables (chaque distance à 0,5 % près, au moins 0,003), ou qu'il faudrait retourner (sens du plus grand triangle de sommets) : erreur d'auteur, figure non dessinée (retournement refusé par David le 2026-11-30). Exemple dans la fiche
 du catalogue (`block-catalog/figure.ts`, « Une pièce découpée qui va à sa place »).
 
 **Figure à compléter** (case « figure » d'une question : la figure de départ que l'élève complète) —
@@ -1061,7 +1061,7 @@ Même en-tête et même langage que ` ```figure `, plus trois lignes propres, lu
 de ligne gardés) : `outils:` (`CONSTRUCTION_TOOLS` : `droite`, `segment`, `point`, `equerre`, `compas`, `report`, `rapporteur`, `regle` (la règle graduée, ADR 0036), `noms` et `codes` (outil n° 86, seulement pour `verifier: codes`, refusés dans une figure de travail) ; un seul pour
 `droite_par`, `carre`, `rectangle` ; plusieurs = une palette ; absent : celui de la vérification,
 `CHECK_TOOL`, ou, sans `grille:` (ou `grille: non`), les instruments pour `point` et `symetrique` (et
-pour `droite`, quadrillage ou non, sans `report` sur quadrillage (`LINE_GRID_TOOLS`, `outils: report` y est refusé) ; pour `cercle`, `triangle`, `angle` et `segment`, refusés sur quadrillage, sauf le cercle `cercle(O, passant=A)` et le triangle rectangle (palette Segment) ; un cercle de centre donné reçoit `centeredCircleTools` : le compas, plus le report pour `rayon=distance(D, E)`, la règle graduée et le compas pour `rayon=4 cm`),
+pour `droite`, quadrillage ou non, sans `report` sur quadrillage (`LINE_GRID_TOOLS`, `outils: report` y est refusé) ; pour `cercle`, `triangle`, `angle` et `segment`, refusés sur quadrillage, sauf le cercle `cercle(O, passant=A)` et les triangles rectangle et à reproduire (palette Segment) ; un cercle de centre donné reçoit `centeredCircleTools` : le compas, plus le report pour `rayon=distance(D, E)`, la règle graduée et le compas pour `rayon=4 cm`),
 `PLAIN_PAPER_TOOLS` ; sans quadrillage, une palette sans `equerre`, `compas`, `report`, `rapporteur` ni `regle` est refusée), `verifier:` (obligatoire, une par ligne ; `CONSTRUCTION_CHECK_KINDS` : `droite_par P ; Q`,
 `carre A ; B`, `rectangle A ; B ; C` (sur papier uni, cotés : `carre A ; B ; C ; D`,
 `rectangle A ; B ; C ; D : BC = 3 cm`, chantier `regle-graduee`, PR 6 : quatre sommets, C et D absents de la
@@ -1096,14 +1096,14 @@ en pointillés ; `translation(M, vecteur=(A, B))`, outil n° 71c : `translationO
 `report` exigé dans `outils:` sur papier uni ; A, B, M visibles, M hors de (AB), `translationSupportError` ; refusée
 dans une figure composée ; messages `translationDirectionFeedback` et `crossedParallelogramFeedback` (ABM'M) ;
 correction [AM], [BM'], [MM'] en pointillés, côtés opposés codés) ; `droite m = <expression>`,
-même forme, une droite à construire, jamais mêlée à une autre vérification (`bissectrice(A, O, B)`, lot 9 : `bissectriceOf`, la seule droite qui admet le rapporteur dans `outils:` ;
+même forme, une droite à construire, jamais mêlée à une autre vérification hors d'une figure composée (`bissectrice(A, O, B)`, lot 9 : `bissectriceOf`, la seule droite qui admet le rapporteur dans `outils:` ;
 `perpendiculaire(A, d)` / `parallele(A, d)`, outil n° 40 : `throughLineOf`, sur papier uni `equerre` exigé dans `outils:` ;
 médiatrice et `point M = milieu(A, B)`, outil n° 38 : `rulerMidpointOf`, `regle` admise dans `outils:` sur papier uni
 seulement, avec `point` et `equerre` pour la médiatrice ; l'écran aimante alors le Point aux graduations de la règle posée) ; `cercle c = <expression>`, de même,
 un cercle à construire sur papier uni (cercle circonscrit), ou de centre donné (`cercle(O, passant=A)`, aussi
 sur quadrillage ; `cercle(O, rayon=distance(D, E))`, papier uni, `report` exigé dans `outils:` ;
 `cercle(O, rayon=4 cm)`, papier uni, palette `regle, compas` exactement, mêlé seulement à d'autres
-cercles, longueur au mm près et plus de 0 (`rulerCircleError`) ; lecture : `centeredCircleOf`) ; `triangle ABC : AC = u ; BC = v`, trois sommets d'une lettre, les
+cercles (ou dans une figure composée), longueur au mm près et plus de 0 (`rulerCircleError`) ; lecture : `centeredCircleOf`) ; `triangle ABC : AC = u ; BC = v`, trois sommets d'une lettre, les
 longueurs de [AC] et [BC] (dans n'importe quel ordre, `CA` admis) par un segment nommé ou deux points
 (`AC = AB`), un triangle à construire sur papier uni, seul, palette Segment · Compas · Report · Règle ; ou
 un angle par trois lettres, le sommet A ou B au milieu (`triangle ABC : CAB = 40 ; ABC = 65`, somme < 180 ;
@@ -1120,7 +1120,7 @@ près, `TriangleLength` `{ length, unit }`, chantier `regle-graduee`, PR 4), pal
 Règle graduée ; les cm aussi hors du triangle rectangle, sur papier uni (chantier `triangle-cote-cm`) :
 `triangle ABC : AC = 4 cm ; BC = 5 cm`, palette Segment · Compas · Règle graduée, et
 `triangle ABC : CAB = 50 ; AC = 4 cm`, palette Segment · Rapporteur · Règle graduée · Compas ; refusés :
-l'hypoténuse, 90° avec un autre angle, `AC = u` sur quadrillage, les carreaux sans quadrillage ou hors du
+l'hypoténuse sur quadrillage, 90° avec un autre angle, `AC = u` sur quadrillage, les carreaux sans quadrillage ou hors du
 triangle rectangle, les cm sur quadrillage ou mêlés à un segment à reporter ; ou le triangle à
 reproduire sur quadrillage (outil n° 47) : `triangle ABC : reproduit DEF`, seule donnée, le modèle DEF
 (trois lettres différentes, aucune commune avec ABC ; `TriangleCheck.model`), `grille:` exigée, palette
@@ -1129,7 +1129,8 @@ Segment seule (`triangleTools`) ; B présent dans la figure = [AB] tracé, sinon
 (`°` admis), un angle à construire sur papier uni, seul, palette Rapporteur · Segment ; `mesure AOB`, trois
 points dont le sommet au milieu, un angle à mesurer sur papier uni, seul, le rapporteur seul (suivi de
 `, rapporteur posé` : déjà posé sur le premier côté nommé, figé, `outils:` refusé) ; le rapporteur
-refusé ailleurs, sauf dans un triangle à angle donné (pas l'angle droit, à l'équerre) ou une bissectrice ;
+refusé ailleurs, sauf dans un triangle à angle donné (pas l'angle droit, à l'équerre), une bissectrice, l'image d'un point par une rotation sur
+papier uni ou un triangle suivi de la mesure d'un angle ;
 `segment AB = 6 cm` (aussi `5 cm 3 mm`, `5,3 cm`, `72 mm`, au millimètre près, plus de 0), A un point de la
 figure, B le nom de l'autre bout, un segment à tracer à la règle graduée sur papier uni, seul, palette
 Règle graduée · Segment ; suivi de `sur [Ax)`, le long de la demi-droite x d'origine A de la figure ;
@@ -1139,7 +1140,7 @@ segments à reporter bout à bout au compas sur [Ax) (deux au moins, chacun par 
 graduée ni compas) ;
 `mesure AB` (n° 26, `SegmentMeasureCheck`, kind `mesure_segment`), deux points, un segment tracé à mesurer à la
 règle graduée sur papier uni, seul, la règle graduée seule, longueur en cm entiers (suivi de `en mm` : en mm
-entiers ; autre suite refusée ; `verifier: mesure_segment` refusé, on écrit `mesure AB`) ; la règle graduée
+entiers ; `en cm` admis ; autre suite refusée ; `verifier: mesure_segment` refusé, on écrit `mesure AB`) ; la règle graduée
 refusée ailleurs ; **triangle puis mesures** (outil n° 97, `triangleMeasuresOf`, `triangle-measures.ts`) :
 `triangle ABC : … · mesure MC · mesure ACB` (« · » sépare les vérifications d'une ligne), un seul triangle de
 papier uni d'abord, puis une à trois mesures (`mesure_segment` en cm décimaux ou `en mm`, `mesure` d'angle sans
@@ -1156,7 +1157,7 @@ exigés ; chaque étape passe la cohérence d'une vérification seule, avec les 
 servent (`compositeStepTools`) ; un outil qui ne sert à aucune étape est refusé ; un mélange avec une autre
 famille (mesure, angle…) garde son message « ne se mêle pas ») ; outil n° 98 : le `triangle` à construire de
 papier uni (pas le triangle à reproduire) entre dans une figure composée, son C repris aux étapes d'après
-(`compositeBuiltNames`) ; l'angle droit seul (`CAB = 90`, C pas fixé) y est refusé ; outil n° 99 : la `droite` à construire
+(`compositeBuiltNames`) ; l'angle droit seul (`CAB = 90`, C pas fixé) y est refusé s'il est suivi d'une étape ; outil n° 99 : la `droite` à construire
 (médiatrice, bissectrice, perpendiculaire, parallèle) entre dans une figure composée, papier uni, et
 `point O = intersection(m, m')` reprend les droites des étapes d'avant par leur nom
 (`namedLinesIntersectionOf`, `resolveNamedLines` ; une droite d'une étape d'après est refusée, deux
@@ -1183,7 +1184,7 @@ par le générateur de questions ; deux clés posées par une série d'automatis
 figure de travail, `ConstructionSpec.solution`) et `vraie-grandeur: oui` (`realSize`). Le nœud est un nœud **`figure`** qui porte `construction`
 (`ConstructionSpec`, `types/construction.ts`) : partout où une figure s'affiche (écran, PDF, listes),
 le bloc s'affiche comme sa figure de départ (au PDF, une figure à `mesure AB` ou à `vraie-grandeur: oui` est imprimée à l'échelle 1 unité = 1 cm quand elle tient dans la place disponible, sinon réduite comme les autres : `atRealScale`, `figure-typst.ts`). Corrigé dessiné (`solution: oui`, outil 112) : à l'écran, `FigureBlock` ouvre la vue de correction comme `showSolution` ; au PDF, `figure-correction-typst.ts` dessine ce que montre la correction de l'écran (mêmes `solution*` de `drawing.ts`, mêmes étapes, `questions/construction/correction-steps.ts`) — la réponse en vert plein, les traits de construction en tirets fins (« une construction possible »), les codages en vert, un segment de longueur donnée avec son bout nommé et sa longueur ; ni règle ni rapporteur posés ; découpé à la fenêtre (`clippedOverlay`). Dans un item de liste, le bloc est lu comme une figure (`parseConstructionFigureContent`), jamais comme du code. Le repérage est celui de ` ```figure `
-(`isFigureBlockStart` reconnaît les deux mots ; ` ```construction ` n'ouvre rien : le mot désigne les constructions animées, voir [CONTEXT.md](../../CONTEXT.md) « Figure à compléter ») ; l'éditeur riche rend le bloc à son mot
+(`isFigureBlockStart` reconnaît les trois mots, figure de travail comprise ; ` ```construction ` n'ouvre rien : le mot désigne les constructions animées, voir [CONTEXT.md](../../CONTEXT.md) « Figure à compléter ») ; l'éditeur riche rend le bloc à son mot
 (`figureFence`, `markdown-import.ts`). Jugement : [questions](questions.md) (case « figure »). Fiche
 de l'aide à l'écriture : `block-catalog/figure-a-completer.ts` (`/aide-ecriture/blocs/figure-a-completer`).
 
@@ -1197,6 +1198,8 @@ mots, `isWorkFigureBlockStart` celui-ci ; `deplacable:` et `rendu:` y sont refus
 (aucun) et correction : [questions](questions.md). Fiche : `block-catalog/figure-de-travail.ts`.
 Gardes : `questions/__tests__/figure-de-travail.test.ts`, `figure-a-completer-typst.test.ts`,
 `construction-bloc.test.ts`.
+
+_Vérifié le 2026-12-08._
 
 **Statistiques** — `src/lib/ubumark/__tests__/stat-chart/markdown.test.ts` sauf mention :
 
