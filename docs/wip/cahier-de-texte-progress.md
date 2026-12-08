@@ -2,10 +2,10 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, findings des revues de la PR 3 corrigés (non poussé)._
+_Mis à jour le 2026-12-08, revues de la PR 3 suivies, revue de contrôle comprise (non poussé)._
 
 - **État** : PR 1, 1b, 2 mergées. PR 3 : pastilles + bilan, **et tous les findings des deux revues corrigés** (section « PR 3 — suites des revues »), 10 commits sur `feat/cahier-de-texte-pastilles`, **NON poussée**, branche à jour avec `origin/main`. Unitaires, intégration (`curriculum-coverage`, `journal-pending-activities`, `journal-entry-homework`), écran `cahier-pastilles.spec.ts` verts ; check 0 erreur ; cliquet tenu ; lint rapide OK ; doc (`ubumark.md`, `cours-et-chapitres.md`) à jour.
-- **Prochaine action** : une revue de contrôle (`code-reviewer` opus) du commit `a0629cd` a été lancée avant le `/clear` ; son résultat n'est pas dans ce journal → la relancer, corriger ce qu'elle trouve, puis pousser, ouvrir la PR (dire F2 + séries citées + pastille hors programme de la classe non comptée), `pnpm pr:merger`. Puis PR 4.
+- **Prochaine action** : revue de contrôle faite et suivie (voir « suites des revues ») → `git merge origin/main`, pousser, ouvrir la PR (dire F2 + séries citées + pastille hors programme de la classe non comptée), `pnpm pr:merger`. Puis PR 4.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
 - **Pièges en cours** : serveur de dev du worktree sur 5176 (à arrêter : `lsof -ti tcp:5176`) ; classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
 - **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
@@ -123,6 +123,7 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **Audit 2** : intégration sous la RLS (prof : pastille écrite puis effacée, GET ; élève : séance illisible, rien d'effacé, GET 403) ; lien public et « travail à venir » sans pastille (`journal-entry-homework.test.ts`).
 - **F3** : `EntryNotReadableError` ; GET → 404. **F4** : une lecture par type puis répartition (`*PointsById`). **F5** : suppression relue ; échec → avertissement « le bilan du programme n'a pas pu être mis à jour ». **F6** : `pointMarkupLabel`. **F7** : `splitCells` (le `|` d'une référence ne coupe plus une cellule ; défaut ancien des ressources corrigé aussi). **F9** : `readAllPages` partout. **F10** : `pastillesOfClass` — pastille comptée seulement pour un point du niveau de la classe ou de sa liste d'automatismes ; classe sans niveau : aucune. Conséquence en intégration : classes de test mises au niveau des points (`setClassGrade`).
 - **F2** : rien à faire (L5, 0 ligne en prod) — à dire dans la PR.
+- **Revue de contrôle** (`code-reviewer` opus, commit `a0629cd`) : rien de bloquant, « prêt pour PR ». Suivie : parcours `pointsAsText` seulement si le texte contient `[[point:` ; `splitCells` ne protège qu'une référence `[[type:` ; commentaire du lien public juste (la fonction SQL appelée directement rend encore les pastilles) ; ids des modèles publiés comparés en minuscules. Noté sans correctif : une pastille dans une cellule de tableau reste du texte brut chez le prof (retirée chez l'élève).
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
