@@ -4,7 +4,7 @@
 
 _Mis à jour le 2026-12-08, L3b revue et corrigée, PR à ouvrir._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a mergée (#3775) ; L3b (`.classes` et histogramme réglable) codée, testée, revue (Sonnet) faite et son finding corrigé ; commitée dans le worktree, rien poussé.
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a mergée (#3775) ; L3b (`.classes` et histogramme réglable) codée, testée, revue (Sonnet) faite et son finding corrigé ; PR ouverte (CI en cours).
 - **Prochaine action** : `git merge origin/main` dans le worktree (6 commits de retard), `pnpm check:incremental`, push, ouvrir la PR L3b, CI verte → merger ; puis L3c — diagramme en points (phase 0 du lot 3 § 4, Q-L3-4 (a)). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien. Tranché le 2026-12-08 (« je te suis ») : `.classes L` sans pas gardée ; plafond des actions d'une carte de liste à 14 accepté ; points mineurs de la revue laissés.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; `grouped(1000)` = « 1000 » (BIPM) ; le bloc ```histogramme s'arrête à 20 classes (`STAT_CHART_LIMITS.classes`).
