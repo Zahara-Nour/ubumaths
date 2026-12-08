@@ -15,6 +15,7 @@ import { actionsFor } from '../actions';
 import { CalcDesk } from '../desk.svelte';
 import { summarizeList } from '#lib/statistics/describe.ts';
 import { formatSummary } from '#lib/statistics/format.ts';
+import { describeList } from '#lib/statistics/describe.ts';
 import type { ComparisonScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
 
 // =============================================================================
@@ -124,6 +125,68 @@ describe('cas nominal', () => {
 });
 
 // =============================================================================
+// Boîtes côte à côte (lois-post-bac L3d, phase 0 du lot 3 § 5)
+// =============================================================================
+
+/** Les cinq valeurs d'une boîte du programme : min, Q1, médiane, Q3, max */
+function fiveOf(definition: string): number[] {
+	const summary = describeList(definition.split(';').map((v) => Number(v.replace(',', '.'))));
+	if (summary === null) throw new Error('liste vide');
+	return [summary.min, summary.q1, summary.median, summary.q3, summary.max];
+}
+
+describe('les boîtes à moustaches sous le tableau', () => {
+	it('une boîte par liste, nommée, dans l’ordre tapé, quartiles du programme', () => {
+		const { scene } = compared(session(NOTES), '.comparer M L');
+
+		expect(scene.boxes?.kind).toBe('boite-a-moustaches');
+		expect(scene.boxes?.boxes.map((b) => b.name)).toEqual(['M', 'L']);
+		expect(scene.boxes?.boxes.map((b) => b.values)).toEqual([fiveOf(NOTES.M), fiveOf(NOTES.L)]);
+		// Un seul axe, qui couvre toutes les valeurs
+		expect(scene.boxes!.xMin).toBeLessThanOrEqual(7);
+		expect(scene.boxes!.xMax).toBeGreaterThanOrEqual(17);
+		// Aucune phrase de conclusion (Q112) : la description dit les boîtes, pas qui « gagne »
+		expect(scene.boxes!.description).not.toMatch(/plus (grand|petit|dispers)|meilleur/);
+	});
+
+	it('de 3 à 5 listes : une colonne et une boîte chacune', () => {
+		const lists = {
+			A: '12 ; 15 ; 9 ; 14 ; 10',
+			B: '8 ; 17 ; 11 ; 13 ; 16 ; 7',
+			C: '10 ; 10 ; 11',
+			D: '2,5 ; 20',
+			E: '5 ; 6 ; 7 ; 8'
+		};
+		const three = compared(session(lists), '.comparer A B C');
+		expect(three.result.output).toBe(
+			'Comparaison de A (5 valeurs), B (6 valeurs) et C (3 valeurs)'
+		);
+		expect(three.scene.columns).toEqual(['A', 'B', 'C']);
+		expect(three.scene.boxes?.boxes).toHaveLength(3);
+
+		const five = compared(session(lists), '.comparer A B C D E');
+		expect(five.scene.columns).toEqual(['A', 'B', 'C', 'D', 'E']);
+		expect(five.scene.boxes?.boxes.map((b) => b.name)).toEqual(['A', 'B', 'C', 'D', 'E']);
+		expect(five.scene.boxes?.bands).toHaveLength(5);
+		expect(five.scene.boxes?.boxes[3].values).toEqual(fiveOf(lists.D));
+	});
+
+	it('une liste d’une seule valeur : boîte réduite à un trait', () => {
+		const { scene } = compared(session({ A: '7', B: '1 ; 9' }), '.comparer A B');
+
+		expect(scene.boxes?.boxes[0].values).toEqual([7, 7, 7, 7, 7]);
+	});
+
+	it('le tableau de deux listes ne change pas : les boîtes s’ajoutent dessous', () => {
+		const { scene } = compared(session(NOTES), '.comparer L M');
+
+		expect(scene.columns).toEqual(['L', 'M']);
+		expect(scene.rows).toHaveLength(10);
+		expect(scene.boxes?.boxes).toHaveLength(2);
+	});
+});
+
+// =============================================================================
 // Erreurs
 // =============================================================================
 
@@ -162,14 +225,30 @@ describe('erreurs : un message, rien de dessiné', () => {
 
 	it('la même liste deux fois', () => {
 		expect(refusal(session(NOTES), '.comparer L L')).toBe(
-			'Compare deux listes différentes : .comparer L M.'
+			'Compare des listes différentes : .comparer L M.'
+		);
+		expect(refusal(session({ ...NOTES, N: '1 ; 2' }), '.comparer L M L')).toBe(
+			'Compare des listes différentes : .comparer L M.'
 		);
 	});
 
 	it('une mauvaise syntaxe', () => {
-		const usage = 'Écris la commande ainsi : .comparer L M';
+		const usage = 'Écris la commande ainsi : .comparer L M (de 2 à 5 listes)';
 		expect(refusal(session(NOTES), '.comparer L')).toBe(usage);
-		expect(refusal(session(NOTES), '.comparer L M N')).toBe(usage);
+		expect(refusal(session(NOTES), '.comparer')).toBe(usage);
+	});
+
+	it('plus de 5 listes (lois-post-bac L3d, § 5)', () => {
+		const lists = Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F'].map((n) => [n, '1 ; 2']));
+		expect(refusal(session(lists), '.comparer A B C D E F')).toBe(
+			'Compare au plus 5 listes à la fois : .comparer A B C D E.'
+		);
+	});
+
+	it('une liste qualitative parmi trois : refusée, rien de dessiné', () => {
+		expect(refusal(session({ ...NOTES, N: 'oui ; non' }), '.comparer L M N')).toBe(
+			'N est une liste qualitative : comparer demande des nombres.'
+		);
 	});
 });
 

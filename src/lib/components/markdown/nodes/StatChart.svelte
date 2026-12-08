@@ -503,13 +503,20 @@
 							<tr class:stat-groupe={row.groupStart}>
 								<th scope="row">{row.header}</th>
 								{#each row.cells as value, j (j)}
-									<td>{value}</td>
+									<td class="whitespace-nowrap">{value}</td>
 								{/each}
 							</tr>
 						{/each}
 					</tbody>
 				</table>
 			</div>
+			{#if comparison.boxes}
+				<!-- `.comparer` (lois-post-bac L3d) : les boîtes des séries sur un même
+				     axe, sous le tableau ; toujours aucune phrase de conclusion (Q112) -->
+				<div class="stat-comparaison-boites">
+					<BoxPlotChart scene={comparison.boxes} {titleId} {descId} />
+				</div>
+			{/if}
 		{:else if simulation}
 			<!-- Simulation (v2, lot 3) : une ligne par valeur ; le titre de l'auteur
 			     et la légende des tirages dans <caption> -->
@@ -1906,6 +1913,11 @@
 	   couleur au moins à 3:1 dans les deux thèmes (audit a11y) */
 	.stat-tableau-defilement {
 		overflow-x: auto;
+	}
+
+	/* Les boîtes de `.comparer`, détachées du tableau */
+	.stat-comparaison-boites {
+		margin-top: 0.75rem;
 	}
 
 	.stat-tableau-defilement:focus-visible {

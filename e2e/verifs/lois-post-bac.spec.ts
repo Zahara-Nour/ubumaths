@@ -911,3 +911,46 @@ test('le diagramme en points de la carte', async ({ page }, info) => {
 	await refused.getByRole('button', { name: 'Voir l’histogramme' }).click();
 	await expect(refused.locator('.stat-rectangle').first()).toBeVisible();
 });
+
+/**
+ * Boîtes côte à côte (PR L3d, phase 0 du lot 3 § 5) : `.comparer` garde son
+ * tableau et ajoute dessous une boîte par liste, sur un même axe ; de 2 à 5
+ * listes ; aucune phrase de conclusion (Q112).
+ */
+test('.comparer : le tableau, puis les boîtes sur un même axe', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'A = 12 ; 15 ; 9 ; 14 ; 10 ; 13 ; 11');
+	await calc(page, 'B = 8 ; 17 ; 11 ; 13 ; 16 ; 7 ; 19 ; 5');
+	await calc(page, 'C = 10 ; 10 ; 11 ; 12 ; 10');
+	await calc(page, 'D = 14 ; 14 ; 14');
+	await calc(page, 'E = 2,5 ; 6 ; 9,5 ; 12 ; 20');
+
+	const two = await calc(page, '.comparer A B');
+	expect(two.refused).toBe(false);
+	expect(two.text).toContain('Comparaison de A (7 valeurs) et B (8 valeurs)');
+	const twoFigure = two.line.locator('figure.stat-figure');
+	await expect(twoFigure.locator('table.stat-tableau')).toBeVisible();
+	await expect(twoFigure.locator('.stat-comparaison-boites svg')).toBeVisible();
+	await twoFigure.scrollIntoViewIfNeeded();
+	await twoFigure.screenshot({ path: info.outputPath('comparer-deux.png') });
+
+	const five = await calc(page, '.comparer A B C D E');
+	expect(five.refused).toBe(false);
+	expect(five.text).toContain(
+		'Comparaison de A (7 valeurs), B (8 valeurs), C (5 valeurs), D (3 valeurs) et E (5 valeurs)'
+	);
+	const fiveFigure = five.line.locator('figure.stat-figure');
+	await expect(fiveFigure.locator('table.stat-tableau thead th')).toHaveCount(5);
+	await fiveFigure.scrollIntoViewIfNeeded();
+	await fiveFigure.screenshot({ path: info.outputPath('comparer-cinq.png') });
+
+	const six = await calc(page, '.comparer A B C D E A');
+	expect(six.refused).toBe(true);
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await fiveFigure.scrollIntoViewIfNeeded();
+	await fiveFigure.screenshot({ path: info.outputPath('comparer-telephone.png') });
+});

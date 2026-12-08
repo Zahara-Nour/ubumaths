@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3778 (L3c mergée)._
+_Mis à jour le 2026-12-08, L3d codée, en relecture (pas encore de PR)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778, diagramme en points) mergées.
-- **Prochaine action** : L3d — worktree `ubumaths-wt-lois-post-bac-l3d` (branche `feat/lois-post-bac-l3d`), tests d'abord — boîtes côte à côte, `.comparer` jusqu'à 5 listes (phase 0 du lot 3 § 5). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
-- **En attente de David** : rien. Tranché le 2026-12-08 (« je suis tes recos ») : plafond des actions d'une carte de liste à 15 accepté (un sous-menu « Diagrammes » seulement si le lot 3 en ajoute encore) ; refus « valeurs trop proches » du diagramme en points gardé.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc ```histogramme s'arrête à 20 classes.
-- **Worktree / branche** : aucun (celui de L3c retiré après le merge).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a (#3775), L3b (#3776), L3c (#3778) mergées ; **L3d codée et commitée sur sa branche, NON poussée** (`.comparer` de 2 à 5 listes, boîtes côte à côte) : tests, `check:incremental`, cliquet, `test:verifs` verts, captures regardées.
+- **Prochaine action** : relecture `code-reviewer` (Sonnet) du diff L3d (lancée, rapport perdu au `/clear` : la relancer), corriger, puis pousser, ouvrir la PR, `pnpm pr:merger`. Ensuite L3e (nuage aux points qu'on déplace, § 6). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **En attente de David** : rien.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort` (celui de L3d tourne sur 5176 : l'arrêter par le port), `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome`.
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3d`, `feat/lois-post-bac-l3d`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -531,6 +531,16 @@ Worktree `ubumaths-wt-lois-post-bac-l3c`, branche `feat/lois-post-bac-l3c` (phas
 - Doc : `statistiques.md`, `atelier.md`.
 - Vérifié : 18 tests (`diagramme-points.test.ts`, dont 3 vus rouges avant l'action), 3 de composant (`DataView.svelte.test.ts`) ; suite `src/lib/atelier` (9609) et `DataView` (81) vertes ; `test:verifs` ordi-chrome (« le diagramme en points de la carte »), captures regardées : 16 notes, décimales proches (12,1 / 12,15), téléphone 390 px, 120 individus refusés puis histogramme.
 
+## PR L3d — boîtes côte à côte sous `.comparer` (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3d`, branche `feat/lois-post-bac-l3d` (phase 0 du lot 3 § 5).
+
+- `atelier/compare.ts` : `.comparer` accepte **de 2 à 5 listes** (`COMPARE_MAX_LISTS`), « Comparaison de A (7 valeurs), B (8 valeurs) et C (5 valeurs) » ; refus « Compare au plus 5 listes à la fois : .comparer A B C D E. », « Compare des listes différentes : .comparer L M. », usage « .comparer L M (de 2 à 5 listes) ». Toujours aucune phrase de conclusion (Q112).
+- Les boîtes : spec ` ```boite-a-moustaches ` écrite à la main (le parseur du bloc s'arrête à 4 boîtes), valeurs min, Q1, médiane, Q3, max de `describe.ts` (quartiles du programme), puis `buildBoxPlotScene` ; posées dans `ComparisonScene.boxes` (absentes pour un bloc à deux séries). `StatChart.svelte` dessine `BoxPlotChart` sous le tableau ; cases du tableau sans retour à la ligne (« ≈ 4,77 » se coupait sur téléphone avec 5 colonnes).
+- L'action « Comparer avec M » de la carte reste à deux listes.
+- Doc : `atelier.md`, `atelier-syntaxe.md`.
+- Vérifié : `comparer.test.ts` (20, dont 8 vus rouges avant le code) ; `test:verifs` ordi-chrome (« .comparer : le tableau, puis les boîtes sur un même axe »), captures regardées : 2 listes, 5 listes (dont une à valeur unique, boîte réduite à un trait), téléphone 390 px.
+
 ## Références
 
 Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md) § « Statistiques et probabilités ». **On ne copie ni ne traduit aucun code, même sous licence permissive : on s'inspire des idées et on réimplémente** (David, 2026-12-06).
@@ -568,3 +578,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3a mergée (#3775) (mode, quartiles des deux moitiés, coefficient de variation dans `.stats`, covariance dans `.ajustement`).
 - 2026-12-08 : L3b codée (`.classes`, histogramme réglable de la carte).
 - 2026-12-08 : L3c mergée (#3778) (diagramme en points de la carte). **Tranché (David, « je suis tes recos »)** : plafond à 15 actions, refus « valeurs trop proches » gardé.
+- 2026-12-08 : L3d codée (`.comparer` de 2 à 5 listes, boîtes côte à côte).
