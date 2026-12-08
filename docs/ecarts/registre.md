@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V266 · L178 · M75 · C63 · D51 · T40 · E101
+Derniers numéros : V267 · L178 · M75 · C64 · D51 · T40 · E101
 
 ## Écarts
 
@@ -581,3 +581,5 @@ Derniers numéros : V266 · L178 · M75 · C63 · D51 · T40 · E101
 - L176 · bug latent · mathAST · toCustom ne relit pas sa propre écriture : 2^x y (et 2^{x} y) s'écrit 2^xy, que le parseur maison refuse (INVALID_SUPERSCRIPT) ; (-1)^n u(n) s'écrit (-1)^nu(n). Produit implicite dans src/lib/mathAST/custom-generator.ts ~l. 564-610. Relevé par le lot L72 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L177 · bug latent · erreurs · await request.json() sans garde : un corps JSON invalide rend 500 au lieu de 400 dans src/routes/api/bug-reports/+server.ts l. 124, bug-reports/[reportId]/+server.ts l. 110 (PATCH) et api/errors/log/+server.ts l. 20. Code mort : screenshotUploadSchema (l. 174) et exportBugReportSchema (l. 182) de src/lib/server/validation/bug-reports.ts. Relevé par le lot L94 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L178 · bug latent · erreurs · Routes bug-reports (GET, PATCH, DELETE, export, batch) : test profile.role === 'admin' au lieu de requireAdmin ; un prof en mode administration y est traité en non-admin alors que les pages admin et config l'acceptent. Voulu ? Relevé par le lot L94 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V267 · bug visible · grapheur · aria-label sans accents lu par les lecteurs d'écran : src/lib/components/grapheur/GraphSVG.svelte:620 et :634 (« Graphique mathematique », « Fenetre … a … »). Relevé par le lot L92 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C64 · commentaire périmé · grapheur · Commentaires périmés : grapheur/types.ts:361 (COORDINATE_LIMIT cite loadFromStorage, disparu) ; atelier/plot-sync.ts:54 (« en pointillés » pour lineStyle 'dashed') ; « l'instance de l'atelier qui nous contient, ou celle par défaut » (plus d'instance par défaut) dans 8 composants de src/lib/components/grapheur/ (AsymptoteLines, CoordinatesDisplay, CurveHover, GraphSVG, IntersectionPoints, KeyboardHandler, SpecialPoints, ViewportControls). Relevé par le lot L92 de page-documentation, 2026-12-08 · preuve : à la main · à faire
