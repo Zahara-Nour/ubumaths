@@ -51,7 +51,7 @@ et la façon d'**afficher** sans risque un contenu écrit par quelqu'un d'autre.
   extensions TipTap (StarterKit, listes, colonnes, code, liens, couleurs, alignement,
   indices, tâches, tableaux, images, vidéo, formules, variables de modèle, liens de ressource,
   tableaux de variations, droites graduées, arbres de probabilité, cercles trigonométriques,
-  encadrés `ActivityCallout`, pastilles `CurriculumPoint`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v32`) : les extensions
+  encadrés `ActivityCallout`, pastilles `CurriculumPoint`, pastilles automatiques `ReferencePoints`, `MarkdownPaste`). **La liste est mise en cache par clé** (`h<niveaux>-v33`) : les extensions
   qui portent un plugin ProseMirror ne doivent exister qu'une fois, sinon deux éditeurs sur la
   même page lèvent « duplicate keyed plugin ». `getEditorProps({ minHeight })` donne les classes
   `prose` de la zone d'édition. Appelants : `RichTextEditor` (les deux fonctions) et `RichTextDisplay` (`createEditorExtensions`).
@@ -95,6 +95,21 @@ réseau ([cours-et-chapitres.md](cours-et-chapitres.md#couverture-du-programme))
 Tests : `src/lib/extensions/__tests__/curriculum-point-extension.svelte.test.ts`,
 `src/lib/components/rich-text/__tests__/curriculum-point-roundtrip.test.ts` ; à l'écran,
 `e2e/verifs/cahier-pastilles.spec.ts`.
+
+### Pastilles automatiques (`src/lib/extensions/reference-points-extension.ts`)
+
+Extension `ReferencePoints`, sans nœud : un plugin ProseMirror pose, après chaque référence
+`[[type:uuid|…]]` du texte (`referencePositions`), une **décoration** avec les points qu'elle
+apporte (`describeAutoPoints`) : rien n'est écrit dans le document, le markdown est inchangé. Les
+points viennent de `storage.referencePoints.pointsByReference` (prop `referencePoints` de
+`RichTextEditor`, dernier calcul du serveur) et leurs intitulés de `storage.referencePoints.catalog`
+(le `pointCatalog`) ; `refreshReferencePoints(editor)` redessine après un changement. Sans calcul
+ou sans catalogue (tout éditeur hors du cahier) : rien. Deux pastilles au plus
+(`AUTO_POINTS_SHOWN`), puis « +N » (survol, ou un appui au toucher, déplie) ; liste vide :
+« aucun point ». Styles : `.reference-points`, `.curriculum-point--auto` dans `src/app.css`.
+
+Tests : `src/lib/extensions/__tests__/reference-points-extension.svelte.test.ts` ; à l'écran,
+`e2e/verifs/cahier-pastilles-auto.spec.ts`.
 
 ### Coller du markdown (`markdown-paste-extension.ts`, `markdown-detection.ts`)
 

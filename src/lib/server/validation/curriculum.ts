@@ -9,6 +9,7 @@
  */
 
 import { z } from 'zod';
+import { MAX_CONTENT_LENGTH, MAX_HOMEWORK_ITEMS } from './journal.ts';
 
 // ---------------------------------------------------------------------------
 // Shared field schemas
@@ -154,6 +155,21 @@ export const activityListQuerySchema = z.object({
 /** Bilan « Programme travaillé » d'une séance (lecture seule). */
 export const coverageListQuerySchema = z.object({
 	entry_id: uuidSchema
+});
+
+/**
+ * Calcul à blanc du bilan (PR 4 du chantier `cahier-de-texte`) : le texte de la
+ * séance et de ses travaux, tels qu'ils sont dans l'éditeur, pas encore
+ * enregistrés. Mêmes bornes que l'enregistrement : une séance et ses travaux.
+ */
+export const coveragePreviewSchema = z.object({
+	class_id: uuidSchema,
+	/** Séance déjà enregistrée (ses anciennes activités comptent) ; `null` sinon. */
+	entry_id: uuidSchema.nullable(),
+	contents: z
+		.array(z.string().max(MAX_CONTENT_LENGTH, 'Texte trop long'))
+		.min(1)
+		.max(MAX_HOMEWORK_ITEMS + 1, 'Trop de textes')
 });
 
 export type ExerciseTagInput = z.infer<typeof exerciseTagSchema>;

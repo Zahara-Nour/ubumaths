@@ -40,6 +40,7 @@ import { Hashtag } from '#lib/extensions/hashtag-extension.ts';
 import { ResourceLink } from '#lib/extensions/resource-link-extension.ts';
 import { ActivityCallout } from '#lib/extensions/activity-callout-extension.ts';
 import { CurriculumPoint } from '#lib/extensions/curriculum-point-extension.ts';
+import { ReferencePoints } from '#lib/extensions/reference-points-extension.ts';
 import { Mention } from '#lib/extensions/mention-extension.ts';
 import { MarkdownPaste } from './markdown-paste-extension';
 import { CustomCode, CustomCodeBlock } from '#lib/extensions/code-extension.ts';
@@ -78,7 +79,7 @@ const extensionsCache = new Map<string, Extensions>();
  * Updated cache key to invalidate old editor instances after markdown paste extension fixed
  */
 function getCacheKey(headingLevels: number): string {
-	return `h${headingLevels}-v32`; // v32: pastilles de points (CurriculumPoint)
+	return `h${headingLevels}-v33`; // v33: pastilles automatiques (ReferencePoints)
 }
 
 /**
@@ -172,6 +173,9 @@ function createExtensionsInternal(headingLevels: number): Extensions {
 		ActivityCallout,
 		// Pastille `[[point:…]]` : dans tous les éditeurs, pour que l'import réussisse partout.
 		CurriculumPoint,
+		// Pastilles automatiques derrière une référence : décorations, inertes sans
+		// le calcul que pose la page (cahier de texte seulement).
+		ReferencePoints,
 		Mention.configure({}),
 
 		// Markdown paste support - converts pasted Markdown to rich text

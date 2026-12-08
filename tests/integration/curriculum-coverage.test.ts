@@ -7,6 +7,7 @@
  *   - /api/teacher/curriculum/activities                (GET, POST)
  *   - /api/teacher/curriculum/activities/[activityId]   (DELETE)
  *   - /api/teacher/curriculum/coverage                  (GET : bilan, lecture seule)
+ *   - /api/teacher/curriculum/coverage/preview          (POST : calcul à blanc, PR 4)
  *
  * Core behaviour: AUTO coverage is materialized from tagged exercise activities
  * and cited resources (reconcileCoverage). Depuis la PR 3 du chantier
@@ -34,6 +35,7 @@ import {
 } from '../../src/routes/api/teacher/curriculum/activities/+server';
 import { DELETE as actDELETE } from '../../src/routes/api/teacher/curriculum/activities/[activityId]/+server';
 import { GET as covGET } from '../../src/routes/api/teacher/curriculum/coverage/+server';
+import { POST as previewPOST } from '../../src/routes/api/teacher/curriculum/coverage/preview/+server';
 
 import {
 	computeEntryCoverage,
@@ -1082,6 +1084,72 @@ describe('Pastilles de points (chantier cahier-de-texte, PR 3)', () => {
 			).rejects.toMatchObject({ status: 403 });
 			expect((await coverageMap(ctx)).get(point)).toBe('manual');
 		});
+	});
+});
+
+describe('Calcul à blanc (chantier cahier-de-texte, PR 4)', () => {
+	async function clientOf(email: string): Promise<App.Locals['supabase']> {
+		return (await createAuthenticatedClient(email)) as unknown as App.Locals['supabase'];
+	}
+
+	function previewRequest(body: unknown): Request {
+		return new Request('http://localhost/api/teacher/curriculum/coverage/preview', {
+			method: 'POST',
+			body: JSON.stringify(body)
+		});
+	}
+
+	it('le prof : texte NON enregistré → bilan et points de la référence, rien d’écrit', async () => {
+		expect.assertions(3);
+		const ctx = await setup();
+		await setClassGrade(ctx);
+		const point = await svcNewPoint(await makeNotion(), 'P-blanc');
+		const exercise = await makeTaggedExercise(ctx.teacher.id, [point]);
+		const prof = await clientOf(ctx.teacher.email);
+
+		const res = await previewPOST({
+			request: previewRequest({
+				class_id: ctx.classId,
+				entry_id: ctx.entryId,
+				contents: [`Exercice [[exercise:${exercise}|Dériver]]`]
+			}),
+			locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
+		} as never);
+		expect(res.status).toBe(200);
+		expect(await res.json()).toEqual({
+			coverage: [{ pointId: point, origins: [{ kind: 'reference', label: 'Dériver' }] }],
+			pointsByReference: { [`exercise:${exercise}`]: [point] }
+		});
+		// A3 : rien n'est écrit avant « Enregistrer »
+		expect((await coverageMap(ctx)).size).toBe(0);
+	});
+
+	it('séance d’une autre classe : 404, ses activités ne fuient pas', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const autre = await TestData.class().create();
+		const prof = await clientOf(ctx.teacher.email);
+
+		const res = await previewPOST({
+			request: previewRequest({ class_id: autre.id, entry_id: ctx.entryId, contents: [''] }),
+			locals: { ...buildLocals(ctx.teacherUser), supabase: prof } as App.Locals
+		} as never);
+		expect(res.status).toBe(404);
+	});
+
+	it('un élève : refusé (403)', async () => {
+		expect.assertions(1);
+		const ctx = await setup();
+		const student = await TestData.profile().withRole('student').create();
+		await expect(
+			previewPOST({
+				request: previewRequest({ class_id: ctx.classId, entry_id: null, contents: [''] }),
+				locals: {
+					...buildLocals({ id: student.id } as User),
+					supabase: await clientOf(student.email)
+				} as App.Locals
+			} as never)
+		).rejects.toMatchObject({ status: 403 });
 	});
 });
 

@@ -11,6 +11,7 @@
 	 * - Publish toggle for student visibility
 	 */
 
+	import { onDestroy } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -40,7 +41,12 @@
 	} from '@lucide/svelte';
 	import type { PageData, ActionData } from './$types';
 	import ProgrammePointLabel from '#lib/components/programme/ProgrammePointLabel.svelte';
-	import { extractPointIds } from '#lib/resources/references.ts';
+	import {
+		extractPointIds,
+		extractResourceReferences,
+		referenceKey
+	} from '#lib/resources/references.ts';
+	import type { PointsByReference } from '#lib/extensions/reference-points-extension.ts';
 	import type { CatalogPoint, PointCatalog } from '#lib/curriculum/point-catalog.ts';
 
 	interface Props {
@@ -251,7 +257,8 @@
 	 *
 	 * Les pastilles entrent dans le bilan dès la frappe (relues dans les
 	 * éditeurs) ; les points des ressources sont ceux du dernier calcul du
-	 * serveur, refait à chaque enregistrement (après une pause de frappe : PR 4).
+	 * serveur, refait après une pause de frappe quand les références changent
+	 * (PR 4), à l'enregistrement et à chaque activité ajoutée ou retirée.
 	 */
 	type CoverageOrigin = PageData['coverage'][number]['origins'][number];
 	let serverCoverage = $state(initialData.coverage);
@@ -262,11 +269,59 @@
 		[lessonContent, ...initialData.homework.map((h) => h.content)].join('\n')
 	);
 
-	function readEditorsText() {
-		editorsText = [
+	/** Le texte de la séance puis de chaque travail, tels que dans les éditeurs. */
+	function editorContents(): string[] {
+		return [
 			editorText(lessonEditor, lessonContent),
 			...homeworkItems.map((h) => editorText(homeworkEditors[h.key], h.content))
-		].join('\n');
+		];
+	}
+
+	function readEditorsText() {
+		editorsText = editorContents().join('\n');
+		scheduleCoverage();
+	}
+
+	// --- Pastilles automatiques et bilan après une pause de frappe (PR 4) -------
+	/**
+	 * Points apportés par chaque référence citée (dernier calcul du serveur),
+	 * montrés en pastilles pointillées derrière la référence. `null` : pas de
+	 * calcul, ou calcul en échec (E1) → aucune pastille automatique.
+	 */
+	let pointsByReference = $state<PointsByReference | null>(initialData.pointsByReference);
+
+	/** Pause de frappe avant le calcul (A2). */
+	const COVERAGE_PAUSE_MS = 1500;
+	let coverageTimer: ReturnType<typeof setTimeout> | null = null;
+	/** Références du dernier calcul demandé : on ne recalcule que si elles changent. */
+	let computedSignature = referenceSignature(
+		[lessonContent, ...initialData.homework.map((h) => h.content)].join('\n')
+	);
+	/** Seule la réponse au DERNIER calcul compte (une plus lente arriverait après). */
+	let coverageRequest = 0;
+
+	// Page quittée pendant la pause : pas de calcul pour une page disparue.
+	onDestroy(() => {
+		if (coverageTimer) clearTimeout(coverageTimer);
+	});
+
+	function referenceSignature(text: string): string {
+		return extractResourceReferences(text).map(referenceKey).sort().join('|');
+	}
+
+	/**
+	 * Après chaque modification : (re)lance l'attente. Le calcul ne part qu'à la
+	 * fin d'une pause de frappe, et seulement si les références ont changé
+	 * (taper une phrase ne lance rien ; les pastilles manuelles entrent dans le
+	 * bilan sans le serveur).
+	 */
+	function scheduleCoverage() {
+		if (coverageTimer) clearTimeout(coverageTimer);
+		if (referenceSignature(editorsText) === computedSignature) return;
+		coverageTimer = setTimeout(() => {
+			coverageTimer = null;
+			if (referenceSignature(editorsText) !== computedSignature) void refreshCoverage();
+		}, COVERAGE_PAUSE_MS);
 	}
 
 	/** Points de l'arbre du niveau puis de la liste d'automatismes, une fois chacun. */
@@ -449,20 +504,49 @@
 		if (res.ok) activities = (await res.json()).activities ?? [];
 	}
 
+	/**
+	 * Bilan et pastilles automatiques, calculés à blanc sur le texte des
+	 * éditeurs (A3 : rien n'est écrit ; l'enregistrement réconcilie). Après une
+	 * pause de frappe, un enregistrement, une activité ajoutée ou retirée.
+	 */
 	async function refreshCoverage() {
-		const entryId = data.entry?.id;
-		if (!entryId) return;
+		const contents = editorContents();
+		computedSignature = referenceSignature(contents.join('\n'));
+		const request = ++coverageRequest;
 		try {
-			const res = await fetch(`/api/teacher/curriculum/coverage?entry_id=${entryId}`);
+			const res = await fetch('/api/teacher/curriculum/coverage/preview', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					class_id: data.classData.id,
+					entry_id: data.entry?.id ?? null,
+					contents
+				})
+			});
+			if (request !== coverageRequest) return;
 			if (!res.ok) {
-				coverageStale = true;
+				coverageFailedNow();
 				return;
 			}
-			serverCoverage = (await res.json()).coverage ?? [];
+			const body = await res.json();
+			if (request !== coverageRequest) return;
+			serverCoverage = body.coverage ?? [];
+			pointsByReference = body.pointsByReference ?? null;
 			coverageStale = false;
 		} catch {
-			coverageStale = true;
+			if (request !== coverageRequest) return;
+			coverageFailedNow();
 		}
+	}
+
+	/**
+	 * Calcul en échec (E1) : bilan « non à jour », pas de pastille automatique,
+	 * et la prochaine pause de frappe relance le calcul (revue de la PR 4).
+	 */
+	function coverageFailedNow() {
+		coverageStale = true;
+		pointsByReference = null;
+		computedSignature = '';
 	}
 
 	/**
@@ -720,6 +804,7 @@
 						resourceGrades={classGrades}
 						resourceSuggestions={data.resourceSuggestions}
 						{pointCatalog}
+						referencePoints={pointsByReference}
 						onchange={readEditorsText}
 						activityCallouts
 						preset="standard"
@@ -788,6 +873,7 @@
 								resourceSuggestions={data.resourceSuggestions}
 								resourceContext={lessonText}
 								{pointCatalog}
+								referencePoints={pointsByReference}
 								onchange={readEditorsText}
 								preset="standard"
 								minHeight="120px"

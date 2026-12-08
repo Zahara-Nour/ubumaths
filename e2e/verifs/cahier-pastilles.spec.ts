@@ -20,6 +20,9 @@ import { gotoSettled, shoot } from './helpers/pages';
 
 const SHOTS = 'cahier-pastilles';
 
+/** Pastille MANUELLE (nœud du texte) : les automatiques, en décoration, portent aussi `.curriculum-point`. */
+const MANUELLE = '.curriculum-point[data-point-id]';
+
 // Functions
 
 /** Une séance d'une classe de 1re spé de la base locale. */
@@ -81,7 +84,7 @@ test('`[[point:` insère une pastille, le bilan la montre, l’enregistrement la
 	await gotoSettled(page, url);
 	await expect(lessonEditor(page)).toBeVisible();
 	// Séance de départ sans pastille (un essai interrompu en laisserait une)
-	await expect(lessonEditor(page).locator('.curriculum-point')).toHaveCount(0);
+	await expect(lessonEditor(page).locator(MANUELLE)).toHaveCount(0);
 	// Plus de case à cocher dans le bilan
 	await expect(bilan(page).getByRole('checkbox')).toHaveCount(0);
 
@@ -94,7 +97,7 @@ test('`[[point:` insère une pastille, le bilan la montre, l’enregistrement la
 	await expect(popup.getByRole('option').first()).toContainText(/tangente/i);
 	await page.keyboard.press('Enter');
 
-	const pastille = lessonEditor(page).locator('.curriculum-point');
+	const pastille = lessonEditor(page).locator(MANUELLE);
 	await expect(pastille).toHaveCount(1);
 	const title = await pastille.getAttribute('title');
 	expect(title).toMatch(/tangente/i);
@@ -104,15 +107,15 @@ test('`[[point:` insère une pastille, le bilan la montre, l’enregistrement la
 	// Enregistrée, relue : la pastille et le bilan restent
 	await save(page);
 	await gotoSettled(page, url);
-	await expect(lessonEditor(page).locator('.curriculum-point')).toHaveCount(1);
+	await expect(lessonEditor(page).locator(MANUELLE)).toHaveCount(1);
 	await expect(pastilleLines(page)).toHaveCount(1);
 	await bilan(page).scrollIntoViewIfNeeded();
 	await shoot(page, `${SHOTS}-relue`, test.info().project.name);
 
 	// Remise en état : la pastille s'efface d'un bloc, le bilan la perd
-	await lessonEditor(page).locator('.curriculum-point').click();
+	await lessonEditor(page).locator(MANUELLE).click();
 	await page.keyboard.press('Backspace');
-	await expect(lessonEditor(page).locator('.curriculum-point')).toHaveCount(0);
+	await expect(lessonEditor(page).locator(MANUELLE)).toHaveCount(0);
 	await expect(pastilleLines(page)).toHaveCount(0);
 	await save(page);
 });
