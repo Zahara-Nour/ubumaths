@@ -102,6 +102,9 @@ en élévation admin garde l'accueil prof. Un rôle inconnu affiche un message d
 
 ### Élève (`StudentDashboard.svelte`)
 
+En tête, le bandeau `PalotinChoiceReminder` tant que le Palotin tiré au hasard à l'inscription
+n'est ni choisi ni écarté (cf. [buddy-palotins.md](buddy-palotins.md)).
+
 Dans l'ordre :
 
 1. **Travail urgent** (`InboxWidget`) : en retard et à rendre cette semaine, cinq au plus. La

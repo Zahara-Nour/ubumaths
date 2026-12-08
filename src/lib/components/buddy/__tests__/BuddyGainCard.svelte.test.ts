@@ -39,7 +39,9 @@ const buddy: BuddyState = {
 	change_count: 0,
 	equipped_skin_id: null,
 	constance_week_start: THIS_WEEK,
-	constance_days_this_week: 1
+	constance_days_this_week: 1,
+	chosen_at: '2026-10-01T00:00:00.000Z',
+	choice_reminder_dismissed_at: null
 };
 
 /** Réponse de `POST /api/tests/save` portant un gain. */
@@ -252,7 +254,9 @@ describe('BuddyStatusPanel — Constance Royale en semaines', () => {
 		const shown = await shownFor({
 			current_streak: 3,
 			longest_streak: 5,
-			constance_days_this_week: 2
+			constance_days_this_week: 2,
+			chosen_at: '2026-10-01T00:00:00.000Z',
+			choice_reminder_dismissed_at: null
 		});
 		expect(shown).toContain('Constance Royale : 3 semaines');
 		expect(shown).toContain('Cette semaine : 2 jours sur 3');
@@ -265,7 +269,9 @@ describe('BuddyStatusPanel — Constance Royale en semaines', () => {
 		const shown = await shownFor({
 			current_streak: 1,
 			longest_streak: 1,
-			constance_days_this_week: 1
+			constance_days_this_week: 1,
+			chosen_at: '2026-10-01T00:00:00.000Z',
+			choice_reminder_dismissed_at: null
 		});
 		expect(shown).toContain('Constance Royale : 1 semaine');
 		expect(shown).toContain('Cette semaine : 1 jour sur 3');
@@ -282,7 +288,9 @@ describe('BuddyStatusPanel — Constance Royale en semaines', () => {
 		const shown = await shownFor({
 			current_streak: 4,
 			constance_week_start: TWO_WEEKS_AGO,
-			constance_days_this_week: 3
+			constance_days_this_week: 3,
+			chosen_at: '2026-10-01T00:00:00.000Z',
+			choice_reminder_dismissed_at: null
 		});
 		// R1 (2026-11-12) : la remise à zéro n'est pas montrée, ni « 0 semaine »
 		expect(shown).not.toContain('Constance Royale');

@@ -599,7 +599,14 @@ describe('GET /api/account/export', () => {
 			expect(appel).toBeGreaterThanOrEqual(0);
 			const chaine = mockSupabase.from.mock.results[appel].value;
 			const colonnes = chaine.select.mock.calls[0][0] as string;
-			for (const colonne of ['palotin_type', 'xp', 'themes_explored', 'constance_days_this_week']) {
+			for (const colonne of [
+				'palotin_type',
+				'xp',
+				'themes_explored',
+				'constance_days_this_week',
+				'chosen_at',
+				'choice_reminder_dismissed_at'
+			]) {
 				expect(colonnes).toContain(colonne);
 			}
 			const eq = chaine.select.mock.results[0].value.eq;

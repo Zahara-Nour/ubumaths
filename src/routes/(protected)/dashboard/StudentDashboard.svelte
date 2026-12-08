@@ -23,6 +23,7 @@
 	// import { lore } from '#lib/config/lore.ts';
 	import type { PageData } from './$types';
 	import RewardsBlock from '#lib/components/RewardsBlock.svelte';
+	import PalotinChoiceReminder from '#lib/components/buddy/PalotinChoiceReminder.svelte';
 	import InboxWidget from '#lib/components/student-inbox/InboxWidget.svelte';
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
@@ -67,6 +68,9 @@
 </script>
 
 <div class="space-y-6">
+	<!-- Palotin tiré au hasard à l'inscription : invitation à choisir le sien (refermable) -->
+	<PalotinChoiceReminder />
+
 	<!-- WORK INBOX WIDGET: urgent assignments (late + this week) -->
 	{#if data.inbox}
 		<InboxWidget inbox={data.inbox} maxItems={5} />

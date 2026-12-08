@@ -76,6 +76,8 @@ function buddy(overrides: Partial<BuddyState> = {}): BuddyState {
 		equipped_skin_id: null,
 		constance_week_start: WEEK,
 		constance_days_this_week: 1,
+		chosen_at: '2026-10-01T00:00:00.000Z',
+		choice_reminder_dismissed_at: null,
 		...overrides
 	};
 }
