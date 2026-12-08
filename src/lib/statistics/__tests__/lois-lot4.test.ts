@@ -283,7 +283,7 @@ describe('hors des flottants : le bon bord, et rien qui déborde (revue L4a)', (
 	});
 
 	it('Fisher : la cote (d₁/d₂)·x qui déborde ne rend pas 1', () => {
-		expectClose(fisherTails(1e6, 1e-3, 1e300).lower, 0.29453619525947881, 'P(F ⩽ 10³⁰⁰)');
+		expectClose(fisherTails(1e6, 1e-3, 1e300).lower, 0.2945361952594788, 'P(F ⩽ 10³⁰⁰)');
 	});
 
 	it('gamma : λx qui déborde, densité 0 et non NaN', () => {
