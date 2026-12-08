@@ -844,6 +844,22 @@ export interface ScatterScene extends SceneCommon {
 	 * là où elle n'est pas définie ou sort du cadre ; null sinon
 	 */
 	curve: ScenePoint[][] | null;
+	/**
+	 * Les points qu'on déplace (lois-post-bac, L3e), posés par l'Atelier seul sous
+	 * `.ajustement` (`atelier/scatter-drag.ts`) : jamais par un bloc de document
+	 */
+	drag?: ScatterDragData;
+}
+
+/** Ce qu'il faut pour glisser les points d'un nuage (L3e) */
+export interface ScatterDragData {
+	/** Les valeurs de la ligne tapée, en langue interne (point décimal) */
+	xs: string[];
+	ys: string[];
+	/** Les prévisions de la ligne, recopiées par « Écrire » */
+	predictions: { axis: 'x' | 'y'; value: string }[];
+	/** Le pas d'aimantation de chaque axe */
+	units: { x: number; y: number };
 }
 
 /** Une boîte d'une boîte à moustaches, prête à dessiner */

@@ -115,7 +115,12 @@ import { lawQuantities, lawSum } from '#lib/mathAST/cli/core/law-commands.ts';
 import { lawCallsIn } from '#lib/mathAST/cli/core/law-calls.ts';
 import { combinationRefusal, readSumLine } from '#lib/ubumark/utils/law-sum.ts';
 import { filterCommand } from '#lib/atelier/filter.ts';
-import type { LawScene, StatChartScene } from '#lib/ubumark/utils/stat-chart-scene.ts';
+import type {
+	LawScene,
+	ScatterScene,
+	StatChartScene
+} from '#lib/ubumark/utils/stat-chart-scene.ts';
+import { scatterDragScene } from '#lib/atelier/scatter-drag.ts';
 import { solveSteps, type SolvedSteps } from '#lib/atelier/solve-steps.ts';
 import {
 	readNaturalQuantities,
@@ -2493,13 +2498,41 @@ function runEngineCommand(
 		};
 	}
 
+	// `.ajustement` (lois-post-bac, L3e) : le nuage aux points qu'on déplace, sous la
+	// ligne, à l'écran seulement — `pnpm math` garde le texte
+	const cloud =
+		name === 'linreg' && result.success && session.atelier.screen !== undefined
+			? cloudChart(session.atelier, typedArgument, result.cloud)
+			: null;
 	return {
 		kind: 'commande',
 		input,
 		output: rendered.text,
 		...(rendered.latex && { latex: rendered.latex }),
+		...(cloud !== null && { chart: cloud }),
 		...noted
 	};
+}
+
+/**
+ * Le dessin du nuage de `.ajustement` (L3e), ou null : un changement de variable,
+ * plus de 50 points. Les axes portent les noms des listes de `.ajustement L : M`.
+ */
+function cloudChart(
+	atelier: CalcHolder,
+	typedArgument: string,
+	cloud: ReplExecutionResult['cloud']
+): ScatterScene | null {
+	if (cloud === undefined) return null;
+	const sides = /^\s*([^\s:;]+)\s*:\s*([^\s:;]+)\s*(?:$|;|\s(?:en|pour)\s)/i.exec(typedArgument);
+	const listName = (name: string | undefined) =>
+		name !== undefined && atelier.get(name)?.kind === 'list' ? name : undefined;
+	const x = listName(sides?.[1]);
+	const y = listName(sides?.[2]);
+	return scatterDragScene(cloud, {
+		...(x !== undefined && { x }),
+		...(y !== undefined && { y })
+	});
 }
 
 /**

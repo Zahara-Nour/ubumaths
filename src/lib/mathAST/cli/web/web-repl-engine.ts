@@ -2738,7 +2738,10 @@ export class WebReplEngine {
 			output: lines.join('\n'),
 			latex: fitted.latex,
 			quantities: fitted.quantities,
-			...(fitted.predictions.length > 0 && { predictions: fitted.predictions })
+			...(fitted.predictions.length > 0 && { predictions: fitted.predictions }),
+			// Le nuage qu'on déplace (lois-post-bac, L3e) : sans changement de variable,
+			// les valeurs lues ; l'Atelier seul le dessine
+			...(change === null && { cloud: { xs: xRaw, ys: yRaw, predictions } })
 		};
 	}
 

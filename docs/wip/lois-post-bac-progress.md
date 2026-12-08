@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3780 (L3d mergée)._
+_Mis à jour le 2026-12-08, pendant L3e (PR à ouvrir)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780, boîtes côte à côte sous `.comparer`, de 2 à 5 listes) mergées.
-- **Prochaine action** : L3e — worktree `ubumaths-wt-lois-post-bac-l3e` (branche `feat/lois-post-bac-l3e`), tests d'abord — nuage aux points qu'on déplace sous `.ajustement` (§ 6, sans les carrés des écarts). Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : phase 0 validée (Q-L3-1 à Q-L3-9) ; L3a (#3775), L3b (#3776), L3c (#3778), L3d (#3780) mergées ; **L3e** (nuage aux points qu'on déplace sous `.ajustement`) codée, testée, vue à l'écran.
+- **Prochaine action** : revue, PR L3e, merge ; puis L3f — carrés des écarts et « Droite à la main » (§ 6), sur `atelier/scatter-drag.ts` et `ScatterDragView.svelte`. Phase 0 : [lois-post-bac-phase0-lot3.md](lois-post-bac-phase0-lot3.md).
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre).
-- **Worktree / branche** : aucun (celui de L3d retiré après le merge).
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; `D = 14` dans la console crée un nombre, pas une liste ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le bloc `histogramme` s’arrête à 20 classes, le bloc `boite-a-moustaches` à 4 boîtes (`boxPlotSceneOf` passe outre) ; `touch-action` n'est pas lu sur un cercle SVG dans Chrome (`touchstart` non passif, `holdPointsStill`).
+- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3e`, `feat/lois-post-bac-l3e`.
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -541,6 +541,17 @@ Worktree `ubumaths-wt-lois-post-bac-l3d`, branche `feat/lois-post-bac-l3d` (phas
 - Revue (Sonnet), aucun bloquant ; corrigés : boîtes redessinées à la largeur de l'écran (`boxPlotSceneOf` dans `boxplot-scene.ts`, partagé par `compare.ts` et le `rebuild` de `StatChart.svelte`) ; refus « Compare au plus 5 listes à la fois (ici 6). » au lieu d'une commande tronquée.
 - Doc : `atelier.md`, `atelier-syntaxe.md`.
 - Vérifié : `comparer.test.ts` (20, dont 8 vus rouges avant le code) ; `test:verifs` ordi-chrome (« .comparer : le tableau, puis les boîtes sur un même axe »), captures regardées : 2 listes, 5 listes (dont une à valeur unique, boîte réduite à un trait), téléphone 390 px.
+
+## PR L3e — nuage aux points qu'on déplace (2026-12-08)
+
+Worktree `ubumaths-wt-lois-post-bac-l3e`, branche `feat/lois-post-bac-l3e` (phase 0 du lot 3 § 6 sans les carrés des écarts, Q-L3-5 (a)).
+
+- Moteur : `.ajustement` sans changement de variable rend `cloud` (valeurs lues, prévisions) ; la conduite (`line.ts`, `cloudChart`) pose le dessin sous la ligne à l'écran seulement (`pnpm math` : texte seul), jusqu'à 50 points ; axes nommés comme les listes de `.ajustement L : M`, x et y sinon. Avec un changement de variable : pas de dessin (choix de la PR, la phase 0 ne le dit pas : le nuage transformé et la courbe ne se glissent pas simplement).
+- `atelier/scatter-drag.ts` : dessin de départ par le parseur du bloc ` ```nuage ` (`ScatterScene.drag`, posé par l'Atelier seul) ; aimantation = précision des données, jamais plus fine qu'un dixième de graduation arrondi à une puissance de dix (notes entières → entiers) ; point gardé dans le cadre, cadre fixe pendant le glisser, droite coupée au cadre ; droite, G, r en fractions exactes (`bivariateFit`), textes du bloc ; abscisses toutes égales → « Les abscisses sont toutes égales : pas de droite des moindres carrés. », ni droite ni G, les points restent. « Écrire » : `.ajustement` avec les valeurs du dessin (virgule décimale) et les prévisions de la ligne (`en x = 6`).
+- Écran : `components/atelier/ScatterDragView.svelte` (+ `scatter-drag-state.svelte.ts`, un état par dessin), prop `points` de `StatChart.svelte` (prise à 22 px d'écran, halo d'accent au focus ou sous le doigt) ; clavier : un bouton invisible par point (« Point 3 : (3 ; 5). Flèches pour le déplacer. »), flèches d'un cran, Maj + flèche de dix ; « Fais glisser un point : la droite, G et r suivent. », puis les trois lignes en `aria-live`, « Revenir » et « Écrire ».
+- Mesuré : au doigt (événements tactiles CDP, 390 px), la page défilait pendant le glisser d'un point (379 → 267 px) — `touch-action: none` sur le cercle SVG n'est pas lu par Chrome ; `touchstart` non passif sur le point seulement (`holdPointsStill`) : 379 → 379 sur un point, 379 → 225 à côté (la page défile toujours ailleurs).
+- Vérifié : `nuage-glisse.test.ts` (20, dont 15 vus rouges sans le branchement moteur + conduite) ; suites atelier, conduite, mathAST/cli, ubumark, statistiques (20 707) ; composants `markdown/nodes` et `atelier` (1 rouge de charge, `morceaux-tabuler-carte`, vert seul) ; `test:verifs` ordi-chrome (« .ajustement : le nuage aux points qu'on déplace »), captures regardées : départ (r ≈ 0,994), point (8 ; 15) glissé à (8 ; 4) (r ≈ 0,598, droite et G suivent), téléphone 390 px.
+- Doc : `statistiques.md`, `atelier.md`.
 
 ## Références
 

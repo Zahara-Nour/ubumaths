@@ -954,3 +954,57 @@ test('.comparer : le tableau, puis les boîtes sur un même axe', async ({ page 
 	await fiveFigure.scrollIntoViewIfNeeded();
 	await fiveFigure.screenshot({ path: info.outputPath('comparer-telephone.png') });
 });
+
+/**
+ * Le nuage aux points qu'on déplace (PR L3e, phase 0 du lot 3 § 6, Q-L3-5) : sous
+ * `.ajustement L : M`, le nuage, sa droite et G ; un point glissé à la souris fait
+ * suivre la droite, G et r ; « Revenir » remet les points, « Écrire » ajoute
+ * `.ajustement` avec les valeurs du dessin. La ligne tapée ne change pas.
+ */
+test('.ajustement : le nuage aux points qu’on déplace', async ({ page }, info) => {
+	await page.setViewportSize({ width: 1280, height: 1600 });
+	await openAtelier(page);
+	await page.addStyleTag({ content: '#atelier-console { --hauteur: 95% !important; }' });
+
+	await calc(page, 'L = 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8');
+	await calc(page, 'M = 2 ; 4 ; 5 ; 7 ; 9 ; 10 ; 12 ; 15');
+
+	const fit = await calc(page, '.ajustement L : M');
+	expect(fit.refused).toBe(false);
+	const answer = await fit.line.locator('.reponse').innerText();
+	const figure = fit.line.locator('figure.stat-figure');
+	await expect(figure.locator('line.stat-droite')).toBeVisible();
+	await expect(fit.line).toContainText('Fais glisser un point : la droite, G et r suivent.');
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('nuage-depart.png') });
+
+	// Le point le plus haut (8 ; 15), glissé vers le bas
+	const top = figure.locator('circle.stat-nuage-prise').nth(7);
+	const box = (await top.boundingBox())!;
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+	await page.mouse.down();
+	await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 8 });
+	await page.mouse.up();
+
+	await expect(fit.line).toContainText('Droite des moindres carrés : y =');
+	await expect(fit.line).toContainText('Coefficient de corrélation : r ≈ 0,');
+	expect(await fit.line.locator('.reponse').innerText()).toBe(answer);
+	await fit.line.screenshot({ path: info.outputPath('nuage-glisse.png') });
+
+	// Au clavier : le bouton invisible du point 1, flèche vers le haut
+	await fit.line.getByRole('button', { name: /^Point 1 : \(1 ; 2\)/ }).focus();
+	await page.keyboard.press('ArrowUp');
+	await expect(fit.line.getByRole('button', { name: /^Point 1 : \(1 ; 3\)/ })).toBeAttached();
+
+	await fit.line.getByRole('button', { name: 'Écrire' }).click();
+	const written = page.locator('ol.historique > li').last();
+	await expect(written).toContainText('.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 : 3 ; 4');
+	await expect(written.locator('figure.stat-figure')).toBeVisible();
+
+	await fit.line.getByRole('button', { name: 'Revenir' }).click();
+	await expect(fit.line).toContainText('Fais glisser un point');
+
+	await page.setViewportSize({ width: 390, height: 1600 });
+	await figure.scrollIntoViewIfNeeded();
+	await fit.line.screenshot({ path: info.outputPath('nuage-telephone.png') });
+});

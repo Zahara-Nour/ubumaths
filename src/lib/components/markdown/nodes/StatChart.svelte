@@ -74,6 +74,15 @@
 			focused: HandleMark['role'] | null;
 			grab: (role: HandleMark['role'], x: number) => void;
 		};
+		/**
+		 * Les points d'un nuage qu'on déplace (L3e, Atelier seulement, sous
+		 * `.ajustement`) : celui qui a le focus du clavier, et le geste —
+		 * `grab(index, x, y)` à chaque mouvement d'un point pris, dans l'unité des axes
+		 */
+		points?: {
+			focused: number | null;
+			grab: (index: number, x: number, y: number) => void;
+		};
 	}
 
 	let {
@@ -83,7 +92,8 @@
 		class: className = '',
 		pick,
 		sticks = false,
-		handles
+		handles,
+		points
 	}: Props = $props();
 
 	/** Marges autour d'un cadre, en px (celles des barres : `stat-chart-fit.ts`) */
@@ -289,7 +299,67 @@
 	/** Une poignée se prend à moins de cette distance, en pixels d'écran (un carré de 44 px) */
 	const HANDLE_REACH_PX = 22;
 	/** Le dessin se saisit-il (curseur ou poignées) ? */
-	let seizable = $derived(pick !== undefined || (handles?.marks.length ?? 0) > 0);
+	let seizable = $derived(
+		pick !== undefined || (handles?.marks.length ?? 0) > 0 || (points !== undefined && !!scatter)
+	);
+	/** Le point du nuage pris (L3e), ou null */
+	let grabbedPoint = $state<number | null>(null);
+
+	/** Un point de l'écran en unités du dessin (x et y), et la portée d'une prise */
+	function viewXY(
+		svg: SVGSVGElement,
+		clientX: number,
+		clientY: number
+	): { x: number; y: number; reach: number } | null {
+		const rect = svg.getBoundingClientRect();
+		const viewWidth = svg.viewBox.baseVal.width;
+		if (rect.width === 0 || viewWidth === 0) return null;
+		const scale = viewWidth / rect.width;
+		return {
+			x: (clientX - rect.left) * scale,
+			y: (clientY - rect.top) * scale,
+			reach: HANDLE_REACH_PX * scale
+		};
+	}
+
+	/** Le point du nuage le plus proche de ce point de l'écran, s'il est à portée (L3e) */
+	function pointAt(svg: SVGSVGElement, clientX: number, clientY: number): number | null {
+		const view = viewXY(svg, clientX, clientY);
+		if (view === null || !scatter) return null;
+		let best: { index: number; distance: number } | null = null;
+		scatter.points.forEach((p, index) => {
+			const distance = Math.hypot(cx(p.x) - view.x, cy(p.y) - view.y);
+			if (distance <= view.reach && (best === null || distance < best.distance)) {
+				best = { index, distance };
+			}
+		});
+		return (best as { index: number } | null)?.index ?? null;
+	}
+
+	/**
+	 * Un doigt posé sur un point du nuage ne fait pas défiler la page (L3e) :
+	 * `touch-action` n'est pas lu sur un cercle SVG (mesuré dans Chrome), il faut
+	 * un `touchstart` non passif — ailleurs sur le dessin, la page défile
+	 */
+	function holdPointsStill(svg: SVGSVGElement) {
+		const listener = (event: TouchEvent) => {
+			if (!points || !scatter || event.touches.length !== 1) return;
+			const touch = event.touches[0];
+			if (pointAt(svg, touch.clientX, touch.clientY) !== null) event.preventDefault();
+		};
+		svg.addEventListener('touchstart', listener, { passive: false });
+		return () => svg.removeEventListener('touchstart', listener);
+	}
+
+	/** Le pointeur dans l'unité des axes du nuage */
+	function scatterXY(event: PointerEvent): { x: number; y: number } | null {
+		const view = viewXY(event.currentTarget as SVGSVGElement, event.clientX, event.clientY);
+		if (view === null || !scatter) return null;
+		return {
+			x: scatter.xMin + ((view.x - classPadLeft) / plotWidth) * (scatter.xMax - scatter.xMin),
+			y: scatter.yMin + (1 - (view.y - PAD_TOP) / plotHeight) * (scatter.yMax - scatter.yMin)
+		};
+	}
 
 	/** L'abscisse d'écran d'une poignée : sur l'axe continu, ou au centre de son bâton */
 	function handleScreenX(x: number): number | null {
@@ -349,6 +419,15 @@
 	}
 
 	function pointerDown(event: PointerEvent) {
+		// Un point du nuage (L3e) : il se prend ; ailleurs, rien
+		if (points && scatter) {
+			grabbedPoint = pointAt(event.currentTarget as SVGSVGElement, event.clientX, event.clientY);
+			if (grabbedPoint === null) return;
+			event.preventDefault();
+			picking = true;
+			(event.currentTarget as SVGSVGElement).setPointerCapture?.(event.pointerId);
+			return;
+		}
 		// Près d'une poignée : elle se prend ; ailleurs, le curseur (L1g, § 6g)
 		grabbed = handleUnder(event);
 		if (grabbed === null && !pick) return;
@@ -360,6 +439,11 @@
 
 	function pointerMove(event: PointerEvent) {
 		if (!picking) return;
+		if (grabbedPoint !== null) {
+			const at = scatterXY(event);
+			if (at !== null) points?.grab(grabbedPoint, at.x, at.y);
+			return;
+		}
 		const x = pickedX(event);
 		if (x === null) return;
 		if (grabbed !== null) handles?.grab(grabbed, x);
@@ -369,6 +453,7 @@
 	function pointerUp() {
 		picking = false;
 		grabbed = null;
+		grabbedPoint = null;
 	}
 
 	let pieRadius = $derived(plotWidth / 2);
@@ -1050,6 +1135,7 @@
 				onpointermove={seizable ? pointerMove : undefined}
 				onpointerup={seizable ? pointerUp : undefined}
 				onpointercancel={seizable ? pointerUp : undefined}
+				{@attach holdPointsStill}
 			>
 				<title id={titleId}>{scene.accessibleTitle}</title>
 				<desc id={descId}>{scene.description}</desc>
@@ -1516,6 +1602,21 @@
 							<line x1={cx(p.x) - 3.5} y1={cy(p.y) + 3.5} x2={cx(p.x) + 3.5} y2={cy(p.y) - 3.5} />
 						</g>
 					{/each}
+					{#if points}
+						<!-- Les prises des points (L3e) : invisibles, un halo au focus du clavier
+						     ou sous le doigt ; le geste ne fait pas défiler la page -->
+						<g class="stat-nuage-prises" aria-hidden="true">
+							{#each scatter.points as p, i (i)}
+								<circle
+									class="stat-nuage-prise"
+									class:stat-nuage-prise-active={points.focused === i || grabbedPoint === i}
+									cx={cx(p.x)}
+									cy={cy(p.y)}
+									r="9"
+								/>
+							{/each}
+						</g>
+					{/if}
 					{#if scatter.mean}
 						<g class="stat-point-moyen">
 							<circle cx={cx(scatter.mean.x)} cy={cy(scatter.mean.y)} r="3.5" />
@@ -1794,6 +1895,19 @@
 		stroke: var(--color-background);
 		stroke-width: 2;
 		cursor: ew-resize;
+	}
+
+	/* Les points qu'on déplace (L3e) : la prise, un halo d'accent quand elle est active */
+	.stat-nuage-prise {
+		fill: transparent;
+		stroke: none;
+		cursor: grab;
+	}
+
+	.stat-nuage-prise-active {
+		stroke: var(--color-primary);
+		stroke-width: 2;
+		cursor: grabbing;
 	}
 
 	.stat-poignee .stat-poignee-halo {

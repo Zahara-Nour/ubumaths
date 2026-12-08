@@ -422,6 +422,17 @@ _Vérifié le 2026-12-08._
     (σ / moyenne) » en dernier (espace insécable avant %) ; dans `.ajustement` / `.linreg`, sans
     changement de variable, « Covariance cov(x ; y) = … (division par n) » après r. Le bloc
     ` ```nuage `, la vue Données et l'action « Ajustement affine » ne changent pas (Q-L3-3).
+    **Nuage aux points qu'on déplace** (PR L3e, phase 0 du lot 3 § 6, Q-L3-5 (a)) : sans
+    changement de variable et jusqu'à 50 points, le moteur rend les valeurs lues (`cloud`) et
+    l'Atelier dessine le nuage sous la ligne (`atelier/scatter-drag.ts`, dessin de départ par le
+    parseur du bloc ` ```nuage `, axes nommés comme les listes de `.ajustement L : M`). Un point
+    glissé (souris, doigt, flèches du clavier) est aimanté à la précision des données, jamais plus
+    fin qu'un dixième de graduation arrondi à une puissance de dix, et reste dans le cadre ; la
+    droite (coupée au cadre), G et r se recalculent en fractions exactes (`bivariateFit`), mêmes
+    textes que le bloc. Abscisses toutes égales : « Les abscisses sont toutes égales : pas de
+    droite des moindres carrés. », les points restent. La ligne et les listes ne changent pas :
+    « Revenir » remet les points, « Écrire » ajoute `.ajustement` avec les valeurs du dessin et les
+    prévisions de la ligne. `pnpm math` garde le texte seul.
     **Regrouper en classes** (PR L3b, phase 0 du lot 3 § 3, Q-L3-1 (a)) : `.classes`
     (`atelier/classes-command.ts`, syntaxe dans [atelier-syntaxe.md](atelier-syntaxe.md)) et
     l'action « Histogramme » de la carte d'une liste de nombres (vue Données,
