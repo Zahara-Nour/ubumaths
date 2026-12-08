@@ -2,12 +2,12 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 3 codée (non poussée)._
+_Mis à jour le 2026-12-08, findings des revues de la PR 3 corrigés (non poussé)._
 
-- **État** : PR 1, 1b, 2 mergées. **PR 3 (pastilles + bilan en lecture seule) codée, 5 commits sur `feat/cahier-de-texte-pastilles`, NON poussée** ; tests verts (unitaires, intégration `curriculum-coverage` + `journal-pending-activities`, écran `cahier-pastilles.spec.ts`), check 0 erreur, lint rapide OK, doc à jour. Code pas en prod (aucun `deploy:prod` demandé).
-- **Prochaine action** : corriger les findings des deux revues (sections « PR 3 — audit de sécurité » et « PR 3 — revue de code », toutes deux reçues), ajouter leurs tests, pousser, ouvrir la PR, `pnpm pr:merger`. Puis PR 4.
+- **État** : PR 1, 1b, 2 mergées. PR 3 : pastilles + bilan, **et tous les findings des deux revues corrigés** (section « PR 3 — suites des revues »), 10 commits sur `feat/cahier-de-texte-pastilles`, **NON poussée**, branche à jour avec `origin/main`. Unitaires, intégration (`curriculum-coverage`, `journal-pending-activities`, `journal-entry-homework`), écran `cahier-pastilles.spec.ts` verts ; check 0 erreur ; cliquet tenu ; lint rapide OK ; doc (`ubumark.md`, `cours-et-chapitres.md`) à jour.
+- **Prochaine action** : une revue de contrôle (`code-reviewer` opus) du commit `a0629cd` a été lancée avant le `/clear` ; son résultat n'est pas dans ce journal → la relancer, corriger ce qu'elle trouve, puis pousser, ouvrir la PR (dire F2 + séries citées + pastille hors programme de la classe non comptée), `pnpm pr:merger`. Puis PR 4.
 - **En attente de David** : PR 5 : repli pour une classe sans emploi du temps.
-- **Pièges en cours** : séries citées `[[series:…]]` comptent désormais (à dire dans la PR) ; anciennes cases cochées sans pastille effacées à l'enregistrement ; serveur de dev du worktree sur le port 5176 (à arrêter : `lsof -ti tcp:5176`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
+- **Pièges en cours** : serveur de dev du worktree sur 5176 (à arrêter : `lsof -ti tcp:5176`) ; classes de test sans niveau → pastilles non comptées (`setClassGrade`) ; une série ne peut pas être vide en base ; nouvelle page publique = `SITEMAP_PAGES` ou `SITEMAP_EXCLUSIONS`.
 - **Worktree / branche** : `../ubumaths-wt-cahier-de-texte-pastilles` · `feat/cahier-de-texte-pastilles`.
 
 ## Constat (2026-12-08)
@@ -114,6 +114,15 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 - **F8** séance ou travail fait seulement de pastilles : « non vide » pour l'élève (`hasLesson`, `sessionIsEmpty`) → tester après `stripPointReferences` ; `<p>` vide.
 - **F9** `chapterCurriculumPoints` et lecture `exercise_curriculum_points` non paginées (plafond 1000).
 - **F10** pastille d'un point hors arbre : le serveur la compte, le bilan client non → aligner (filtrer côté serveur sur niveau + automatismes, ou l'afficher).
+
+### PR 3 — suites des revues (2026-12-08)
+
+- **Audit 1 / F1** : option `curriculumPoints` du parser ; sans elle, `[[point:…]]` redevient le texte tapé (`pointsAsText`, objets ordinaires seulement : une copie des `Map` cassait les tableaux de variations). Activée dans `JournalContent` et dans `RichTextEditor` quand `pointCatalog` est fourni (import, collage, aperçu).
+- **Audit 3 / F8** : `contentForReader` / `homeworkForReader` retirent les pastilles avant l'envoi : pages élève (liste, séance), `getUpcomingHomework`, `resolveShareToken`. Séance ou travail faits seulement de pastilles → vides pour l'élève. Dit dans `ubumark.md` : invisible ≠ secret (l'API sous RLS rend encore le brut).
+- **Audit 4** : `stripPointReferences` retire aussi `[[point:…#3|…]]`.
+- **Audit 2** : intégration sous la RLS (prof : pastille écrite puis effacée, GET ; élève : séance illisible, rien d'effacé, GET 403) ; lien public et « travail à venir » sans pastille (`journal-entry-homework.test.ts`).
+- **F3** : `EntryNotReadableError` ; GET → 404. **F4** : une lecture par type puis répartition (`*PointsById`). **F5** : suppression relue ; échec → avertissement « le bilan du programme n'a pas pu être mis à jour ». **F6** : `pointMarkupLabel`. **F7** : `splitCells` (le `|` d'une référence ne coupe plus une cellule ; défaut ancien des ressources corrigé aussi). **F9** : `readAllPages` partout. **F10** : `pastillesOfClass` — pastille comptée seulement pour un point du niveau de la classe ou de sa liste d'automatismes ; classe sans niveau : aucune. Conséquence en intégration : classes de test mises au niveau des points (`setClassGrade`).
+- **F2** : rien à faire (L5, 0 ligne en prod) — à dire dans la PR.
 
 ## PR 2 — encadrés d’activité : comportements validés (2026-12-08)
 
