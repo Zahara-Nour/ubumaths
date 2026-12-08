@@ -17,7 +17,6 @@ couvre:
   - src/routes/api/teacher/chapters/+server.ts
   - 'src/routes/api/teacher/chapters/*/+server.ts'
   - 'src/routes/api/teacher/chapters/*/{checklist,document-upload-url,documents,exercises,progress,reorder,sections}/**'
-  - 'src/routes/api/student/{chapters,checklist}/**'
   - 'src/routes/(protected)/dashboard/teacher/{cours,cahier-texte,avancement,programme}/**'
   - 'src/routes/(protected)/dashboard/teacher/contenu/templates/**'
   - 'src/routes/(protected)/dashboard/student/{cours,cahier-texte,progression,notions}/**'
@@ -70,6 +69,8 @@ Docs voisines, à lire plutôt que recopier :
   [srs.md](srs.md) ;
 - le contenu des programmes officiels : [programmes/](programmes/).
 
+_Vérifié le 2026-12-08._
+
 ## Carte du code
 
 ### Mon cours — serveur (`src/lib/server/`)
@@ -88,7 +89,7 @@ Docs voisines, à lire plutôt que recopier :
 | `template-content.ts`      | Contenu POSSÉDÉ par un modèle (ADR 0029) : `listTemplateContent`, `templateHasContent`, `retireTemplateElement`, `copyStoredFile`, `removeStoredFiles`.                                                                                                                                                   |
 | `content-owner.ts`         | Propriétaire d'un contenu (`ContentOwner` : chapitre ou modèle) : colonne, insertion, dossier `chapters/<id>/` ou `templates/<id>/`, chemin neuf d'un fichier.                                                                                                                                            |
 | `template-preview.ts`      | Aperçu « Voir comme un élève » d'un modèle : `buildTemplatePreview` (pur : plan rangé comme `buildChapterPlan`, bloc « Je vérifie… », fiches en brouillon écartées, liens vers les pages du professeur) et `loadTemplatePreview` (lit titres, séries, notions aux droits du professeur).                  |
-| `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403), pour les routes et actions du contenu d'un modèle.                                                                                                                                                         |
+| `template-guard.ts`        | `requireOwnedTemplate` : UUID valide, modèle existant, auteur = utilisateur (400 / 404 / 403 ; 500 si la lecture échoue), pour les routes et actions du contenu d'un modèle.                                                                                                                              |
 
 Validation Zod : `src/lib/server/validation/{chapters,chapter-sections,chapter-series,chapter-templates,chapter-documents}.ts`
 (`chapter-documents` : types MIME, plafond 25 Mo, `isPathInFolder` pour un dépôt de modèle).
@@ -97,6 +98,8 @@ Types : `src/lib/types/chapters.ts` (convertisseurs `dbChapterToApp`…, `Chapte
 `ChapterTemplate`, `InstantiationWithStatus` ; aucune colonne de l'ancien système de versions
 n'y est lue). Les éléments de chapitre portent `sourceId` (élément du
 modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
+
+_Vérifié le 2026-12-08._
 
 ### Mon cours — pages et API
 
@@ -110,10 +113,10 @@ modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
   chapitre, action `toggleChecklist`).
 - Sans compte (ADR 0025) : `src/routes/(public)/cours/[token]/` (tout le cours, chapitre par
   chapitre), `fiche/[id]/` (PDF en lecture) et `document/[id]/+server.ts` (redirection 303).
-- Composants : `src/lib/components/cours/` (élève : `ChapterCard`, `ChecklistSection`,
+- Composants : `src/lib/components/cours/` (`ChapterCard` (aussi dans la liste des chapitres du prof), `ChecklistSection`,
   `ChapterSeriesCard`, `ChapterCheckBlock` (bloc « Je vérifie que j'ai compris »), `ChapterRevisionButton` → `/dashboard/revisions/chapitres/[chapterId]`) et
   `cours/teacher/` (`ChapterSectionsEditor` + `section-dnd.ts`, `ChapterAddDialogs`,
-  `DocumentUpload`, `PublicationToggle`, `StudentProgressTable`, `CourseShareLinkCard`).
+  `DocumentUpload`, `PublicationToggle`, `StudentProgressTable`, `ChapterCheckTable`, `CourseShareLinkCard`).
   `ChapterSeriesCard` ne demande que titre, forme, nombre de questions et lien : la page publique
   la réutilise.
 - **Rendu du plan côté élève** (lien de consultation et `dashboard/student/cours/[chapterId]`,
@@ -174,6 +177,8 @@ modèle relié, `null` si propre) et `hidden` (masqué dans ce chapitre).
   le reste du travail passe par les actions de formulaire des pages (les routes sans appelant ont
   été retirées le 2026-11-28).
 
+_Vérifié le 2026-12-08._
+
 ### Cahier de texte
 
 | Fichier (`src/lib/server/`) | Rôle                                                                                                                                                                                                                                                                                                                                                                               |
@@ -197,6 +202,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 `JournalDatePicker`, `JournalContent`). Format du texte : `src/lib/journal/content.ts`
 (`journalContentPreview`).
 
+_Vérifié le 2026-12-08._
+
 ### Programme, couverture, progression
 
 | Fichier                                                     | Rôle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -210,7 +217,7 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
 | `src/lib/server/programmes/transcriptions.ts`               | `getTranscription` : la transcription ubumark d'un niveau, morceaux de `transcriptions/**/*.md` mis bout à bout (un sous-dossier `cycle-N/` par cycle) ; `null` si un morceau manque. Tous les niveaux qui ont des maths sont transcrits. Texte du BO mot à mot ; prettier ignore le dossier (il abîme l'ubumark). Conventions : [transcriptions-du-bo.md](programmes/transcriptions-du-bo.md).                                                                                                                                                                                 |
 | `src/lib/components/programme/OfficialProgrammeView.svelte` | Le BO d'un niveau : PDF dans le lecteur du navigateur (`<iframe>` : la CSP `object-src 'none'` bloque `<embed>`), liens « Ouvrir le PDF dans un onglet » et « Télécharger » ; ou la transcription rendue par `MarkdownRenderer` (mots du lexique désactivés), titres `##` et `###` dans une seule couleur d'accent (`--color-curve-1`, filet sous `##`), les autres en couleur du texte.                                                                                                                                                                                        |
 | `src/lib/server/curriculum-coverage.ts`                     | `reconcileAutoCoverage` : recalcule la couverture **auto** d'une séance ; `evaluationCurriculumPoints` (points des modèles publiés de la série du contrôle) ; une activité `series` suit la même règle ; `TAGGED_ACTIVITY_KINDS`. Ne compte que les points **non archivés**.                                                                                                                                                                                                                                                                                                    |
-| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `src/lib/server/curriculum-grade.ts`                        | `keepLinksOfGrade` : une carte rattachée à plusieurs niveaux ne compte que pour celui qu'on lit (une carte sans aucun point de ce niveau garde tous les siens).                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/server/curriculum-point-status.ts`                 | `readPointStatus` et `keepCheckablePointIds` : le point est-il lisible et non archivé, demandé à la base avant d'écrire (un point archivé ne se coche ni ne se tague). Depuis l'étape 4 de la C5, tout point porte un nœud (`node_id` NOT NULL) — [ADR 0020](../adr/0020-arbre-central-programmes-pointeurs.md).                                                                                                                                                                                                                                                                |
 | `src/lib/server/programme-tags.ts`                          | `loadTemplateProgrammeTags` : les choix de tags d'un modèle, un par programme, parmi les points de son nœud et de sa notion.                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/server/progression/student-progression.ts`         | Source **unique** de la progression élève : `getNotionsProgression` (branche > notion), `getNotionDetail` (page d'une notion), `aggregateNotionStats`, `getCompetencesProgression`.                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -261,6 +268,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   ou sans point de son niveau → **404**. L'ancienne page d'un objectif
   (`dashboard/student/objectifs/[id]`) redirige vers « Ma progression ».
 
+_Vérifié le 2026-12-08._
+
 ### Calendrier scolaire et emploi du temps
 
 - `src/lib/utils/week-config.ts` : jours ouvrés par école (`DEFAULT_WEEK_CONFIG`,
@@ -277,6 +286,8 @@ Pages : `src/routes/(protected)/dashboard/teacher/cahier-texte/` (semaine ; acti
   `school_years`, `academic_periods`) ; `api/teacher/periods` les sert au tableau de bord.
 - `src/lib/server/validation/academic.ts` : schémas de l'organisation d'une école (années,
   périodes, vacances), utilisés par l'administration des écoles.
+
+_Vérifié le 2026-12-08._
 
 ## Le modèle
 

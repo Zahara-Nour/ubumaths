@@ -7,7 +7,7 @@ couvre:
 
 # Syntaxe des commandes de Calcul (atelier)
 
-> **Référence en service** (proposée et validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées. Liste complète validée le 2026-10-08 (incohérences corrigées : `.ajustement`, mots-clés sans accent).
+> **Référence en service** (validée le 2026-10-08, implémentée : `src/lib/atelier/commands.ts`, `src/lib/mathAST/cli/core/variable-argument.ts`, test `src/lib/atelier/__tests__/syntaxe-mots-cles.test.ts`). Vue d'ensemble de l'atelier : [atelier.md](atelier.md). **Décisions de David (2026-10-08)** : Q1 oui (variable devinée quand un seul choix), Q2 `en` ET `pour`, Q3 probabilités/statistiques inchangées.
 
 ## Pourquoi cette syntaxe (avant le 2026-10-08)
 
@@ -25,7 +25,7 @@ La virgule est le séparateur décimal (#880) ; `;` sert déjà à choisir la va
 est traduite en point avant d'entrer dans une commande : le registre ne lit que le point
 ([ADR 0046](../adr/0046-registre-en-langue-interne-une-porte-traduit.md)).
 
-## Principe proposé : des mots-clés français
+## Principe : des mots-clés français
 
 L'expression s'arrête au **premier mot-clé**. Un mot-clé est un mot entier, entouré d'espaces, jamais une lettre seule (pas de conflit avec une variable `a`, `t`…).
 
@@ -157,7 +157,7 @@ x=…` et `.intégrer f de a à b` hors de cet ensemble sont refusés comme `f(5
 
 ### Commandes de probabilités et de statistiques
 
-Leurs arguments sont des **noms d'objets et des nombres**, jamais des expressions : l'espace n'y est pas ambigu. **Proposition : inchangées** (`.binomiale X 10 0,3`, `.poisson X 3`, `.student T 10`, `.khideux K 4` — lois post-bac, PR L1b —, `.approcher X par N` — `N`, `P` ou le nom d'une variable aléatoire déjà définie, PR L1d —, la somme `S = X + Y` de deux variables aléatoires déjà définies, écrite comme une définition — PR L1e —, `.simuler L M 100`, `.comparer L M`, `.loi X 1 ; 2 : 0,5 ; 0,5` — valeurs puis probabilités séparées par « : », K12b de la calculatrice, puis les questions éventuelles, `; P(X ⩾ 2)`, K12c…). Seul l'argument « événement » (`P(X ⩽ 3)`, ou le quantile `P(X ⩽ ?) = 0,95` depuis la PR L1c) est une expression, déjà délimitée par `P(…)`. Une loi se déclare aussi par l'écriture du cours, `X ~ B(10 ; 0,5)` ou `X suit B(10 ; 0,5)` (la réponse de la console), lue comme sa commande (`lawDeclarationOf`, outil 117, 2026-12-07) ; `N(μ ; σ²)` y donne la variance.
+Leurs arguments sont des **noms d'objets et des nombres**, jamais des expressions : l'espace n'y est pas ambigu. **Inchangées** (`.binomiale X 10 0,3`, `.poisson X 3`, `.student T 10`, `.khideux K 4` — lois post-bac, PR L1b —, `.approcher X par N` — `N`, `P` ou le nom d'une variable aléatoire déjà définie, PR L1d —, la somme `S = X + Y` de deux variables aléatoires déjà définies, écrite comme une définition — PR L1e —, `.simuler L M 100`, `.comparer L M`, `.loi X 1 ; 2 : 0,5 ; 0,5` — valeurs puis probabilités séparées par « : », K12b de la calculatrice, puis les questions éventuelles, `; P(X ⩾ 2)`, K12c…). Seul l'argument « événement » (`P(X ⩽ 3)`, ou le quantile `P(X ⩽ ?) = 0,95` depuis la PR L1c) est une expression, déjà délimitée par `P(…)`. Une loi se déclare aussi par l'écriture du cours, `X ~ B(10 ; 0,5)` ou `X suit B(10 ; 0,5)` (la réponse de la console), lue comme sa commande (`lawDeclarationOf`, outil 117, 2026-12-07) ; `N(μ ; σ²)` y donne la variance.
 
 ### Commandes sans argument
 
@@ -178,19 +178,19 @@ de `registre-reference`, 2026-12-05) ;
 - Les historiques exportés (JSON/ubumark) restent rejouables : ils passent par la même lecture.
 - Aide et autocomplétion de Calcul : les mots-clés y sont proposés.
 
-## Questions à trancher
+## Questions tranchées (2026-10-08)
 
 1. **La variable est-elle nécessaire ?** (`.dériver f pour t`, `.résoudre sin(t)=0 pour t`)
-   Proposition : **non, quand il n'y a qu'un choix possible** :
+   Décision : **non, quand il n'y a qu'un choix possible** :
    - une fonction de l'atelier se dérive par rapport à **sa propre lettre** (`f(t) = t²` → `.dériver f` dérive en t, #905) ;
    - une expression qui ne contient **qu'une seule lettre** (`sin(t)=0`) se résout ou se dérive par rapport à elle ;
    - `pour VAR` n'est exigé que s'il y a **plusieurs lettres et pas de x** (`a t^2` : a ou t ?) ; avec un x présent, x reste la variable par défaut (règle #888).
    - `e` n'est jamais une variable (constante d'Euler) : `; e` et `pour e` sont refusés avec « e est la constante d'Euler, pas une variable » (`chosenVariable`, `variable-argument.ts`, 2026-10-10) ; `e_1` reste une variable indicée. De même pour `i`, l'unité imaginaire (2026-10-11) : `; i` et `pour i` sont refusés avec « i est l'unité imaginaire, pas une variable » (`reservedLetterMessage`, `common/reserved-letters.ts`) ; `i_1` reste une variable indicée.
-     Cela assouplit la règle « x par défaut » de #888 (aujourd'hui `.résoudre sin(t)=0` sans `; t` affiche une indication).
-2. Mot-clé pour `.évaluer` : `en` (« en x = 3 ») ou `pour` (« pour x = 3 ») ? Proposition : les deux.
-3. Probabilités / statistiques inchangées : d'accord ?
+     Cela assouplit la règle « x par défaut » de #888.
+2. Mot-clé pour `.évaluer` : `en` (« en x = 3 ») ET `pour` (« pour x = 3 »).
+3. Probabilités / statistiques inchangées.
 
-## Compléments validés (2026-10-08)
+## Compléments
 
 ### Ordre libre des mots-clés
 
@@ -211,11 +211,11 @@ Les **noms de commandes** s'écrivent déjà sans accent (`.deriver`, `.resoudre
 
 ### `.ajustement` : la virgule est décimale
 
-`.ajustement 1,2,3,4,5,6 : 12,15,19,22,27,30 ; x = 8` séparait les valeurs par des virgules, alors que la virgule est le séparateur décimal (`1,5`). Nouvelle écriture, alignée sur `.stats` et `.évaluer` :
+Les valeurs se séparent par `;` (la virgule est le séparateur décimal, `1,5`), comme `.stats` et `.évaluer` :
 
 `.ajustement 1 ; 2 ; 3 ; 4 ; 5 ; 6 : 12 ; 15 ; 19 ; 22 ; 27 ; 30 en x = 8`
 
-(ancienne écriture acceptée tant qu'elle est sans ambiguïté : aucune valeur décimale.)
+(l'ancienne écriture, valeurs séparées par des virgules, reste acceptée tant qu'elle est sans ambiguïté : aucune valeur décimale.)
 
 ### `.test` (lois post-bac, PR L2b à L2e)
 

@@ -83,7 +83,7 @@ couvre:
 
 # Utilitaires, composants isolés et pages de démo
 
-> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
+> Vérifié contre le code le 2026-10-12 (commit 4ab55c5e8) ; fichiers, routes, comptes et appelants de l'index relus le 2026-12-08, descriptions de comportement des démos pas toutes reconfrontées. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section).
 > Ce fichier **recense** : il dit ce que fait chaque fichier, qui l'appelle, et s'il est mort.
 > Chaque fichier de l'index est dans le `couvre:` : une PR qui le modifie relit sa ligne.
 > Il ne remplace pas la doc du domaine qui l'utilise ; quand elle existe, elle est citée.
@@ -148,7 +148,7 @@ voir [dictionnaire.md](dictionnaire.md)), `/dev/bancs-essai` (bancs d'essai sort
 [geometrie/README.md](geometrie/README.md)), `/aide-ecriture/cercle-trigo`
 (ex-`/demo/trig-circle-demo`) et le catalogue des blocs `/aide-ecriture/blocs/…` (voir plus bas).
 
-**La vitrine** : 10 pages (`/demo/structure`, `cercle-trigo`, `cartes`, `lexique`, `corriges`,
+**La vitrine** : 11 pages (`/demo/structure`, `cercle-trigo`, `blocs`, `cartes`, `lexique`, `corriges`,
 `geometrie`, `constructions`, `questions`, `editeur`, `diaporama`), chacune écrite pour un
 visiteur : contenu dans le code, rien lu en base sauf le dictionnaire public, rien enregistré.
 Une seule liste, `DEMO_PAGES` de `src/lib/seo/demo-pages.ts`, nourrit les cartes de l'accueil
@@ -187,7 +187,7 @@ sont de vraies pages.
 - `/demo/corriges` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : une page de Corrigé de fiche (écriture manuscrite) en image fixe, `static/demo/corriges/` · Statut : Vitrine
 - `/demo/geometrie` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : 10 figures manipulables (collège, lycée, pour le plaisir), script replié, réduites à la largeur de l'écran · Statut : Vitrine
 - `/demo/constructions` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : 3 constructions à la règle et au compas, lecteur seul ouvert sur la figure finie, script replié · Statut : Vitrine
-- `/demo/questions` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : une série de 4 questions sous ses 5 formes en onglets, révisions espacées simulées, rien d'enregistré · Statut : Vitrine
+- `/demo/questions` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : une série de 4 questions sous ses 6 formes en onglets, révisions espacées simulées, rien d'enregistré · Statut : Vitrine
 - `/demo/editeur` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : une phrase écrite dans l'éditeur, vue dans 3 usages (message, cahier de texte, énoncé), rien d'enregistré · Statut : Vitrine
 - `/demo/diaporama` — Servie à : tous · Liens entrants : `/demo`, sitemap · Contenu : Vitrine : 13 diapositives (navigation, fragments, formules, Python, cercle trigo, figure, minuteur, annotation, tableau blanc) · Statut : Vitrine
 - `/dev/saisie-naturelle` — Servie à : admin (`/dev`) · Liens entrants : `/dev` · Contenu : Saisie naturelle de Calcul, sans point, avec le panneau « sous le capot » ; le champ (`NaturalField.svelte`) sert aussi l'atelier, réglage « Écriture mathématique » · Statut : Prototype jetable
@@ -342,7 +342,7 @@ il y ajoute la vérification des instructions (`checkScratchProgram`), faite hor
   Luciole 2.001 en CC-BY 4.0, Luciole-Math 0.76 en SIL OFL 1.1), `.ttf`/`.otf` pour Typst, `.woff2`
   pour l'écran.
 - **`/dev/cadres`** (ex-`/test-cadres`) : garde la trace du choix `\htmlStyle` pour le cadre des solutions
-  (`\bbox` perd sa bordure en MathLive 0.111.1, `roundedbox` est décalé).
+  (`\bbox` perd sa bordure en MathLive 0.111.1 — version alors mesurée ; le dépôt est en 0.111.4, non remesuré —, `roundedbox` est décalé).
 
 ### Pièges
 
@@ -443,14 +443,14 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 - `avatar.ts` — Ce qu'il fait : Image par défaut selon le rôle, initiales · Appelants : `UserAvatar.svelte` · Doc du domaine : [composants-ui.md](../pratiques/composants-ui.md)
 - `dates.ts` — Ce qu'il fait : Échéances : passée, proche (`DEADLINE_WARNING_DAYS`), formats compact / complet (date-fns, `fr`) · Appelants : évaluations, séries de chapitre, exercices élève, affectation · Doc du domaine : [evaluations.md](evaluations.md)
 - `file-upload.ts` — Ce qu'il fait : Pièces jointes du chat (`chat-attachments`, 1 Mo) et de la messagerie (`message-attachments`, privé : lien d'envoi demandé au serveur, règles dans `message-attachment-rules.ts`, [messagerie-et-moderation.md](messagerie-et-moderation.md)) · Appelants : `ChatWindow`, `/messages/compose` · Doc du domaine : —
-- `filename.ts` — Ce qu'il fait : Nom de fichier : version slug, version stockage, nom unique, extension · Appelants : `exercises/markdown-frontmatter.ts`, `file-upload.ts` · Doc du domaine : —
+- `filename.ts` — Ce qu'il fait : Nom de fichier : version slug, version stockage, nom unique, extension · Appelants : `exercises/markdown-frontmatter.ts`, `file-upload.ts`, `server/message-attachments.ts` · Doc du domaine : —
 - `footer.ts` — Ce qu'il fait : `showsInfoButton(pathname)` : bouton « Infos et confidentialité » sur `/` seulement · Appelants : `src/routes/+layout.svelte` · Doc du domaine : [carte-des-fonctionnalites.md](carte-des-fonctionnalites.md)
 - `format.ts` — Ce qu'il fait : `formatDuration(secondes)` · Appelants : 3 modales du démineur · Doc du domaine : [jeux-et-economie.md](jeux-et-economie.md)
 - `fractional-indexing.ts` — Ce qu'il fait : `getPositionBetween(avant, après)` : position d'insertion sans renuméroter · Appelants : kanban (`/organisation/kanban/[boardId]`) · Doc du domaine : — (organisation)
 - `french-math.ts` — Ce qu'il fait : Nombres d'un LaTeX à la française (`{,}`, espaces fines dès 5 chiffres, option `minDigits`) ; `toLocaleDecimal` garde le point en anglais ; `withDigitGrouping` pose les espaces sans toucher au séparateur · Appelants : questions, saisie à trous, rendu markdown, générateurs LaTeX/Typst · Doc du domaine : [ubumark.md](ubumark.md)
 - `latex-syntax-adapter.ts` — Ce qu'il fait : `$$…$$` sur une ligne → `$…$` (ancienne syntaxe MathDisplay) · Appelants : `ChatBot`, `TutorChat`, `QuestionPreviewCard`, `OrderingInput` · Doc du domaine : —
 - `mathlive-fonts.ts` — Ce qu'il fait : Bascule KaTeX ↔ Shantell ↔ Luciole (feuille de surcharge, `fontsDirectory`) ; en Luciole, barres à 0,1 em et formules grossies de 1/0,9 (`.ML__latex`), parce que les glyphes du jeu sont réduits à 0,9 : Luciole est ~10 % plus haute que les hauteurs de KaTeX avec lesquelles MathLive place racines et exposants ; en Shantell, barres de fraction et de racine au trait des lettres (0,068 em, bouts arrondis), la racine dépasse et se referme par un petit trait : règles ajoutées à la feuille partagée des champs MathLive ; le mode texte (`\text`, `\textbf`) passe en Shantell Sans Light/Bold, la police de texte des PDF (`--text-font-family` posée par `static/mathlive-fonts-shantell.css`, sinon MathLive prend la police système) · Appelants : `/dev/polices` et réglage « Lecture facilitée » (Luciole) · Doc du domaine : § 1
-- `search.ts` — Ce qu'il fait : Nettoie et valide une recherche (longueur minimale 2) · Appelants : `server/exercise-assignments.ts` · Doc du domaine : —
+- `search.ts` — Ce qu'il fait : Nettoie et valide une recherche (longueur minimale 2) · Appelants : aucun (`sanitizeSearchQuery` et `validateSearchQuery` ne sont importées nulle part : code mort) · Doc du domaine : —
 - `skeleton-detector.ts` — Ce qu'il fait : Squelette de chargement selon la route (`dashboard`, `list`, `form`, `default`) · Appelants : layout racine, layout du dashboard · Doc du domaine : [tableaux-de-bord-et-navigation.md](tableaux-de-bord-et-navigation.md)
 - `storage.ts` — Ce qu'il fait : `storageUrl(bucket, path)` : URL publique Supabase Storage depuis `PUBLIC_SUPABASE_URL` · Appelants : démineur, 2048 · Doc du domaine : —
 - `string.ts` — Ce qu'il fait : `slugify` (accents retirés) · Appelants : `exercises/slug-generator.ts` · Doc du domaine : —

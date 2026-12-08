@@ -12,7 +12,7 @@ couvre:
 
 # Statistiques et probabilités (`src/lib/statistics/`)
 
-> Vérifié contre le code le 2026-10-10. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
+> Corrigée le 2026-12-08 (carte du code, constantes, tests, consommateurs confrontés au code ; conventions § 14 à 17 non relues phrase par phrase). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Usage dans l'atelier : [atelier.md](atelier.md)
 > (§ « Liens avec `mathAST` et `statistics` ») ; syntaxe des blocs statistiques :
 > [ubumark.md](ubumark.md) (genres de `stat-chart`). Cette doc ne décrit que le **calcul**.
 
@@ -472,6 +472,9 @@ continue après 1000) rend `beyond: true` au lieu d'annoncer un faux « plus gra
 | `simulation.test.ts`, `simulation-laws.test.ts` | simulations, échantillonneurs par inversion                                                                         |
 | `simulation-golden.test.ts`                     | non-régression « or » : tirages exacts figés pour une graine                                                        |
 | `format.test.ts`                                | libellés, ordre, `=` / `≈`                                                                                          |
+| `arrondi-unique.test.ts`                        | la règle d'arrondi unique de `rounding.ts`                                                                          |
+| `exact-summary.test.ts`                         | `exactSummary` d'accord avec `describe` sur des séries tirées au sort                                               |
+| `simulation-normale.test.ts`                    | tirage de la loi normale par inversion                                                                              |
 | `lois-reference.test.ts`                        | Poisson, Student, χ², binomiale n > 1000, quantiles : face aux valeurs de référence, écart relatif 1e-10            |
 | `lois-bords.test.ts`                            | bords hors du fichier de référence : sous-normaux, quantiles hors des flottants, p proche de 1, bornes non entières |
 | `probabilites-extremes.test.ts`                 | écriture « ≈ 6,2 × 10⁻¹⁶ », « < 10⁻³⁰⁰ », « ≈ 1 (…) » ; événement et contraire par les queues ; `lawQuantities`     |
@@ -535,5 +538,3 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
   `Fraction` : l'appelant convertit.
 - `atMost` et `findThreshold` ne servent qu'à l'intérieur du module (`binomial.ts`, `geometric.ts`),
   bien qu'exportés ; `MAX_COMPUTED_VALUE` n'est plus exporté.
-
-Vérifié contre le code le 2026-10-10.

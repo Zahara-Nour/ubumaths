@@ -12,7 +12,7 @@ couvre:
 
 # Analytique prof — la page « analytics » d'une classe
 
-> Vérifié contre le code le 2026-10-21. Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
+> Corrigée le 2026-12-08 (chemins, symboles, bornes et accès confrontés au code ; comportements non tous relus). Depuis le 2026-12-01, chaque section porte sa propre date (« _Vérifié le AAAA-MM-JJ._ » en fin de section). Historique du chantier (V2.0, juin 2026) :
 > [teacher-analytics-progress.md](../archive/wip/teacher-analytics-progress.md) (archivé, ne décrit
 > pas le code actuel).
 
@@ -229,12 +229,11 @@ projection**, le suivi afficherait le vrai nom). Elle rassemble ce que l'analyti
 
 ## Tests
 
-Serveur : `src/lib/server/stats/__tests__/class-knowledge.test.ts` (28),
-`class-competence.test.ts` (12), `point-errors.test.ts` (18), `student-follow-up.test.ts` (13), `student-follow-up-blocs.test.ts` (9), `class-success-rate.test.ts` (20) ; routes `point-errors` et
+Serveur : `src/lib/server/stats/__tests__/` (`class-knowledge`, `class-competence`, `class-regularity`, `point-errors`, `student-follow-up`, `student-follow-up-blocs`, `class-success-rate`) ; routes `point-errors`, `regularity` et
 `success-rate` : `analytics/<route>/__tests__/server.test.ts`. Composants : un `*.svelte.test.ts` par widget dans
-`src/lib/components/teacher/analytics/__tests__/` (44 au total). Garde : `src/lib/server/stats/__tests__/teacher-class-auth.test.ts` (prof accepté,
+`src/lib/components/teacher/analytics/__tests__/`. Garde : `src/lib/server/stats/__tests__/teacher-class-auth.test.ts` (prof accepté,
 admin et élève refusés). Loader : `classes/[classId]/analytics/__tests__/page.server.test.ts`
-(compteur de signalements illisible → `null`, pas 0). Suivi d'un élève : `students/[studentId]/__tests__/` (loader : 400, 403, admin refusé, chaque bloc en échec seul ; rendu de la page, quatre blocs, retour selon l'origine) ; retours dans `src/lib/navigation/__tests__/return-links.test.ts`. Intégration base : `tests/integration/regularite-comptee-en-base.test.ts` et
+(compteur de signalements illisible → `null`, pas 0). Suivi d'un élève : `students/[studentId]/__tests__/` (`suivi-load.test.ts` : loader, 400, 403, admin refusé, chaque bloc en échec seul ; `suivi-page.svelte.test.ts` : rendu de la page, quatre blocs, retour selon l'origine) ; retours dans `src/lib/navigation/__tests__/return-links.test.ts`. Intégration base : `tests/integration/regularite-comptee-en-base.test.ts` et
 `taux-par-point-compte-en-base.test.ts` (fonctions de comptage).
 
 ## Décisions

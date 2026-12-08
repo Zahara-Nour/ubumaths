@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V252 · L155 · M61 · C44 · D46 · T40 · E101
+Derniers numéros : V253 · L156 · M63 · C45 · D46 · T40 · E101
 
 ## Écarts
 
@@ -506,3 +506,8 @@ Derniers numéros : V252 · L155 · M61 · C44 · D46 · T40 · E101
 - M61 · code mort · temps réel · Le composant du temps réel des succès n'est monté nulle part : l'abonnement Realtime aux succès est mort (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L155 · bug latent · temps réel · Le canal chat-<id> n'est jamais quitté au démontage : chatStore.cleanup() n'est jamais appelé (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V252 · bug visible · temps réel · Présence des amis : presenceManager.init est appelé après loadFriendships, donc aucun suivi de présence à la première visite (realtime.md). Relevé par le lot L05 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V253 · bug visible · mathAST · pnpm math '.asymptotes a/x' (et '.asymptotes 1/x+a', '.tangente a x^2 en 1') répond « Je n'ai pas su lire cette expression » au lieu du refus PARAMETER_DEPENDS « Le résultat dépend de a » qu'attend asymptotes.command.test.ts (refus masqué sur le chemin du terminal). Relevé par le lot L11 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M62 · code mort · outils · src/lib/utils/search.ts (sanitizeSearchQuery, validateSearchQuery) n'est importé nulle part. Relevé par le lot L10 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- M63 · code mort · palotins · Table buddy_skins et colonne student_buddies.equipped_skin_id : ni lecteur ni écrivain dans src (skins jamais construits). Relevé par le lot L09 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- C45 · commentaire périmé · grapheur · src/lib/grapheur/types.ts (commentaire de COORDINATE_LIMIT) cite loadFromStorage, qui n'existe plus côté grapheur ; src/lib/shared/blockly/generators/javascript.ts:19 dit window bloqué dans le sandbox, supprimé (ADR 0039). Relevé par le lot L11 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- L156 · bug latent · notifications · src/lib/stores/activity.svelte.ts (fetchUnreadCounts) : une réponse HTTP en erreur de /api/notifications/unread-count ou /api/messages/unread-count remet le compteur à 0, alors que l'en-tête promet de préserver les compteurs (vrai seulement pour une exception réseau). Relevé par le lot L43 de page-documentation, 2026-12-08 · preuve : à la main · à faire

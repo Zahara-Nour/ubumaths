@@ -19,11 +19,9 @@ Une calculatrice à nous : sur une page publique (devoirs à la maison) et dans 
 question (K3). Un moteur, deux **préréglages**, Collège et Lycée, qui ne diffèrent que par leurs
 applications, leurs commandes et l'unité des angles (`presets.ts`).
 
-## Ce qui est là (K1, puis Hasard en K4, les noms en K7, Fonctions en K8, Statistiques en K11a et K11b, tableau de valeurs, Probabilités en K12a et K12b, Résoudre en K9a et K9b, Suites en K10a, seuil et somme en K10b)
+## Ce qui est là
 
-- **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`) : ouverte par David
-  après essai (Q2 ; adresse provisoire `/nouvelle-calculatrice` pendant la construction).
-  Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
+- **Page** `/calculatrice`, publique, dans le plan du site (`sitemap-pages.ts`). Lien « Calculatrice » dans la barre de gauche et le tiroir mobile (`public-nav-items.ts`).
 - **Coquille** (`Calculator.svelte`) : choix Collège / Lycée la première fois, accueil à tuiles ;
   une application pas encore construite serait marquée « Bientôt » (`READY_APPS`) : depuis Suites
   (K10a), toutes le sont.
@@ -229,8 +227,6 @@ relecture du navigateur (`restoreNames`) appelle encore le geste commun en direc
   au moins une, sans doublon. À la lecture, `readCalculatorOption` est indulgente : application
   inconnue ou retirée ignorée, valeur fausse → pas de calculatrice, la question s'affiche.
   L'élève ne voit que les applications construites (`questionApps`) ; aucune → pas de bouton.
-- **Ouverte** (case du prof et bouton de l'élève) depuis l'ouverture du chantier ; le masque de
-  la construction (`CALCULATOR_IN_QUESTIONS_OPEN`, `question-open.ts`) est retiré.
 - **Où le bouton apparaît** : prop `showCalculator` de `FlashCard` et `QuestionCard`, passée par
   les formes où l'élève répond — Flash-cards, Saisie, révision (SRS), évaluation
   (`TestInteractive` ; l'évaluation notée ne reçoit que la question publique : `toPublicQuestion`
@@ -395,10 +391,10 @@ lycée de la calculatrice : refusées (décision 13).
 - **Grille** : `CalculatorGrid.svelte`, partagée avec la loi d'un tableau de Probabilités (sortie
   de `StatistiquesApp.svelte` à K12b) : colonnes, nombre de lignes, bouton du calcul, case marquée
   et refus donnés par l'application ; touches de grille du clavier (`app="statistiques"`).
-- **Graphiques** : diagramme en bâtons (bloc ``barres fabriqué, `parseStatChartContent`, dessiné
-par `StatChart` avec `sticks` : des bâtons fins, `asSticks`, V241 ; les barres des exercices ne
-changent pas), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
-lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de recalculé).
+- **Graphiques** : diagramme en bâtons (bloc « barres » fabriqué, `parseStatChartContent`, dessiné
+  par `StatChart` avec `sticks` : des bâtons fins, `asSticks`, V241 ; les barres des exercices ne
+  changent pas), pas au-delà de 40 valeurs différentes (`MAX_BARS`) ; boîte à moustaches au
+  lycée (bloc « boite-a-moustaches » avec les cinq nombres du registre, rien de recalculé).
 - **Gardée** : page publique, champ `statistiques` de l'état du préréglage (cases telles que
   tapées, 200 caractères au plus, liste blanche `isSafeLatex` : elles sont rendues en `{@html}` ;
   abîmée → grille vide) ; question : le temps de la question.
@@ -413,9 +409,7 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   s'ouvrent pas.
 - **Données** : la grille de K11a (`CalculatorGrid`), colonnes « x | y » (`value` = x, `count` =
   y), mêmes touches, 100 lignes au plus (`MAX_PAIRS`, la limite du registre et du bloc
-  ```nuage). ↵ : le Résumé.
-
-  ```
+  « nuage »). ↵ : le Résumé.
 - **Ligne posée** (`fitLineOf`) : `.linreg x1 ; x2 : y1 ; y2` (nom interne de `.ajustement`) ;
   lignes vides sautées ; une ligne à moitié remplie marque sa case vide (« Il manque y sur cette
   ligne. ») ; case non numérique : « Écris un nombre. » ; moins de deux points : « Entre au moins
@@ -429,7 +423,7 @@ lycée (bloc ``boite-a-moustaches avec les cinq nombres du registre, rien de rec
   (`.linreg … ; x = 8`) et revient rangée (`predictions`, V188) : `y ≈ 37,41905
 (extrapolation)`, copiable ; pente nulle : la phrase du registre (« tout x convient ») ; case
   illisible : « Écris un nombre. », le Résumé reste.
-- **Nuage** : bloc ```nuage fabriqué (`chartOf` : points, `ajustement: affine`, `indicateurs:
+- **Nuage** : bloc « nuage » fabriqué (`chartOf` : points, `ajustement: affine`, `indicateurs:
 point moyen`, `prévoir:` de la case) ; le bloc calcule sa droite avec les mêmes fonctions que le
   registre (`ubumark/utils/scatter-lines.ts`). Une case calculée (`sqrt(2)`) passe par `readValue`
   pour son nombre ; un nombre que le bloc n'écrit pas : pas de dessin, une phrase.
@@ -465,7 +459,7 @@ _Vérifié le 2026-12-06._
   `MAX_COPIED_DENOMINATOR`) : E = 5/3 → « exacte » (`\frac{5}{3}`) et « approchée » (1,666667) ;
   au-delà (B(10 ; 0,3)) ou σ irrationnel, l'approchée seule ; une décimale exacte, un bouton.
 - **Tableau** (K12b, Q-K12-2 (a)) : la grille Valeur | Probabilité (`CalculatorGrid`, 12 lignes
-  au plus comme le bloc ```loi, `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
+  au plus comme le bloc « loi », `MAX_TABLE_ROWS`) ; « Calculer » (↵) pose
   `.distribution X v1 ; v2 : p1 ; p2` au registre (`runTableLaw`) : la phrase, puis E, V, σ,
   exactes quand elles le sont (`E(X) = 21/10 = 2,1`), sinon à 7 chiffres, chacune copiable dans
   une question. Une case « Question » sous la réponse (K12c, mêmes modèles à trous) : la toucher

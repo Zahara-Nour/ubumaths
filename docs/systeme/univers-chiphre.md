@@ -13,11 +13,12 @@ couvre:
   - 'src/routes/(public)/shtam/**'
   - 'src/routes/(public)/+page.server.ts'
   - 'src/routes/sitemap.xml/**'
+verifie: 2026-12-08
 ---
 
 # Univers Chiphre : Cabinet Noir, Almanach, Shtam, lore
 
-> Vérifié contre le code le 2026-10-10. Le **contenu éditorial** (personnages, pays, voix, calendrier)
+> Revérifiée en entier le 2026-12-08 (`verifie:`). Le **contenu éditorial** (personnages, pays, voix, calendrier)
 > vit dans [docs/Chiphres/](../Chiphres/README.md) — le Compendium fait foi ; cette doc ne décrit que
 > le **code** qui le sert. Rédiger un article : [shtam-articles.md](../pratiques/shtam-articles.md).
 
@@ -92,7 +93,7 @@ Pages intérieures en `noindex` : chaque article a déjà sa page indexée. Pas 
 pages : `app.css` y force tout à 1rem ; titres du bandeau et de la une agrandis par une classe locale
 qui l'emporte sur `main h1` / `main h2`.
 
-Autres lecteurs : l'accueil (`pickRandomArticle` : un lien vers un article paru) et
+Autres lecteurs : l'accueil et `/royaume` (`pickRandomArticle` : un lien vers un article paru) et
 `src/routes/sitemap.xml/+server.ts` (articles parus seulement). Le même plan liste aussi les
 exercices cochés « Afficher sur Google » (`is_public AND search_indexed`, lus par un client anonyme
 via `src/lib/server/sitemap-exercises.ts`, `lastmod` = `updated_at`) et les pages du glossaire
@@ -104,8 +105,8 @@ liste enfin les sept pages des villes du Royaume (`/royaume/<ville>`, liste fixe
 ### Lore de l'interface
 
 `src/lib/config/lore.ts` : l'objet `lore` (actions, navigation, libellés : « Empocher », « Mon
-Cabinet », « Marché Polonais »…) et `galopin(gender)`. Clés en anglais, valeurs en français ; plus
-de 250 fichiers l'importent.
+Cabinet », « Marché Polonais »…) et `galopin(gender)`. Clés en anglais, valeurs en français ; près
+de 280 fichiers l'importent.
 
 ## Invariants
 
@@ -118,7 +119,7 @@ de 250 fichiers l'importent.
 - **Almanach** : la source de vérité du calendrier est le Compendium, section VIII (An 1 =
   23 août 1896 ; 7 mois de 52 jours ; Cloche du Grand Reset le 22 août ; Surnuméraire le 18 mars
   des années bissextiles). Fonctions pures ; la date du jour est celle de la **requête** à Paris
-  (pages `prerender = false`). Contraste traits / corps d'Ubu ≥ 3:1, testé.
+  (pages `prerender = false`). Contraste traits / corps d'Ubu ≥ 4,5:1 (7 mois × 2 thèmes), testé.
 - **Shtam** : un brouillon (`draft: true`) ou un article daté du futur **n'atteint jamais le
   navigateur** : filtrés côté serveur, même 404 qu'un slug inconnu, absents du sitemap ; pages
   jamais prérendues (un article daté de demain paraît demain, sans rebuild). Le **Vrai du faux** est
@@ -174,13 +175,13 @@ Les fonctionnalités à présenter, et ce qu'il ne faut pas en promettre :
   Tordus…) ne s'introduisent pas sur une vitrine seule : le visiteur ne les retrouverait nulle part.
 - **Formules** : sous-titre canon « les Chiphres de la Chandelle Verte » (§ V, repris par
   `/a-propos`) ; slogan canon « l'Académie Pataphysique des Chiphres, sise au Royaume de Pologne »
-  (§ XI, inemployé au 2026-10-11) ; « Un décor savoureux ; une pédagogie rigoureuse. » (manifeste,
+  (§ XI, repris par `/royaume`) ; « Un décor savoureux ; une pédagogie rigoureuse. » (manifeste,
   `/a-propos`). « Les maths de la chandelle verte » (dans le titre de l'accueil, après le nom du site) est un héritage d'Ubumaths,
   absent du Compendium.
 
 **Interdit** :
 
-- **« Mathres »** sur une vitrine, une page légale, un certificat (`src/lib/config/lore.ts:77-80`),
+- **« Mathres »** sur une vitrine, une page légale, un certificat (`discipline` dans `src/lib/config/lore.ts`, mot d'usage interne seulement),
   même si le § IX le recommande ailleurs : dire « maths » ou « mathématiques ».
 - **Rien du Collège de ’Pataphysique** (calendrier de 13 mois, Satrapes, easter egg
   « pataphysique », carte du Crocodile Vice-Curateur, Ordre de la Gidouille).
@@ -226,5 +227,5 @@ Les écarts de cette zone sont au [registre des écarts](../ecarts/registre.md) 
 ### Points non vérifiés
 
 - Le journal du chiffrement est encore sous `docs/wip/` alors que les lots sont livrés : à archiver comme ceux de l'Almanach et du Shtam (à confirmer par David : récits des dépêches à relire).
-- Shtam : 54 articles dans le dépôt, dont 6 parus au 2026-10-10 et 48 datés du futur (parution programmée jusqu'au 2027-03-29).
+- Shtam : 54 articles dans le dépôt, dont 22 parus au 2026-12-08 et 32 datés du futur (parution programmée jusqu'au 2027-03-29).
 - « lexique » : le mot désigne le lore (`lore.ts`, `docs/Chiphres/lexique-pataphysique.md`), mais le module des mots cliquables s'appelle `src/lib/dictionary/` (voir [dictionnaire.md](dictionnaire.md)).

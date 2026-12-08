@@ -12,8 +12,8 @@ couvre:
 > unique** des grandeurs : avant d'écrire du code qui lit, calcule ou écrit une grandeur, on
 > passe par les pièces ci-dessous, jamais par une nouvelle à côté. Écrire une grandeur dans un
 > énoncé (la notation pour l'auteur) : [notation-unites.md](../pratiques/notation-unites.md).
-> Décision : [ADR 0026](../adr/0026-grandeurs-un-contrat-et-l-espace.md). Vérifié contre le code
-> le 2026-10-21 (fin du chantier correction-cases-unite, #1543 → #1574,
+> Décision : [ADR 0026](../adr/0026-grandeurs-un-contrat-et-l-espace.md). Chemins, symboles et tests
+> confrontés au code le 2026-12-08 (comportements non relus phrase par phrase). Vérifié le 2026-10-21 (fin du chantier correction-cases-unite, #1543 → #1574,
 > [journal archivé](../archive/wip/correction-cases-unite-progress.md)) ; unité du résultat (une
 > unité tapée, durées en h-min-s) le 2026-11-03 (chantier registre-reference).
 
@@ -42,7 +42,7 @@ octobre). Le symptôme le plus visible : Calcul et `/cas` répondaient `10[km]/1
 | Atelier : calculs et valeurs                  | **« un nombre, une espace, une unité »** (`5 km`, `10^3 m`) ; collé (`5m`) ou `*` = produit ; crochets toujours acceptés                    | `readNaturalQuantities` (`atelier/natural-quantities.ts`)                                                                 |
 | Atelier : champ MathLive d'une carte (valeur) | la même règle, sur le LaTeX du champ (`2\,h\,30\,\min`, `\frac{1}{2}\,m`)                                                                   | `definitionFromField` (`atelier/mathfield.ts`)                                                                            |
 | Atelier : définitions de fonctions, commandes | jamais d'unité naturelle (`.résoudre 2 a = 4` ne lit pas des ares)                                                                          | —                                                                                                                         |
-| Atelier : le degré, partout                   | `60°`, `a°`, `(30+30)°` = `[°]` ; `60^\circ`, `60\degree` (MathLive) = `\unit{°}` ; `°` seul refusé                                         | `withDegreeUnits`, `strayDegreeRefusal` (`atelier/degrees.ts`)                                                            |
+| Atelier : le degré, partout                   | `60°`, `a°`, `(30+30)°` = `[°]` ; `60^\circ`, `60\degree` (MathLive) = `\unit{°}` ; `°` seul refusé                                         | `withDegreeUnits`, `strayDegreeRefusal` (`mathAST/cli/core/degrees.ts`)                                                   |
 | Case à unité d'une question                   | tout ce qui suit le nombre est l'unité (`5km`, `5 km`, MathLive) ; sinon un calcul lu en arbre (`2×3 m` = (2×3) m, `3m+2m`)                 | `normalizeStudentQuantity` (`questions/units/student-input.ts`), puis `readStudentCalculation` (`student-calculation.ts`) |
 | Case à unité : durée composée                 | « 2 h 15 min », « 1 h 5 min 30 s », « 2 j 5 h », « 6 semaines 3 j », « 3 ans 5 mois »                                                       | `questions/units/composite-duration.ts`                                                                                   |
 

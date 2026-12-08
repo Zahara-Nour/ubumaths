@@ -2,19 +2,20 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, après #3770 (PR 1, lecture : mergée, pas encore en prod)._
+_Mis à jour le 2026-12-08, après la vague 2 (L08–L11)._
 
-- **État** : PR 1 mergée ; lots L01–L07 sur `main` ([suivi](page-documentation-lots.md#suivi)).
-  · **Prochaine action** (validée par David le 2026-12-08) : (1) retirer `verifie:` de
-  `systeme/questions.md` (L01) ; L02 et L03 gardent le leur ; (2) découper par sections, en petits lots,
-  les grosses docs sans `verifie:` : `questions`, `cours-et-chapitres`, `fiches-et-pdf`,
-  `base-de-donnees`, `coquille-et-caches`, `serveur`, `carte-des-fonctionnalites` ; (3) vague 2 restante
-  (L08–L11) dans un worktree détaché NEUF ; puis PR 2 (tri en prod).
-  · **En attente de David** : rien. Écarts relevés par les lots, au registre : T39, T40, L153, L154,
-  M61, L155, V252.
-  · **Pièges** : agents JAMAIS dans le dépôt principal. Le worktree détaché
-  `ubumaths-wt-page-documentation-lots` garde des fichiers modifiés DÉJÀ commités sur `main` : le
-  recréer frais (nouveau dossier) plutôt que d'y repartir ; le retirer demande l'accord de David.
+- **État** : PR 1 (#3770) mergée, pas en prod ; lots L01–L11 sur `main`
+  ([suivi](page-documentation-lots.md#suivi)) ; `verifie:` retiré de `questions.md` ; 2e passe
+  découpée par sections (L22–L45, « Vague 2 bis »).
+  · **Prochaine action** : lancer la vague 2 bis (L22–L45) et la vague 3 (L12–L17) par vagues de 4 à
+  6 agents ; docs restées sans `verifie:` après L08–L11 (`analytique-prof`, `statistiques`,
+  `dictionnaire`, `grandeurs`, `jeux-et-economie`, `mathoux`, `buddy-palotins`,
+  `surveillance-des-erreurs`, `utilitaires-et-demos`, `atelier-syntaxe`, `blockly`, `calculatrice`,
+  `grapheur`) → à découper comme L22–L45 ; puis PR 2 (tri en prod).
+  · **En attente de David** : garder la spec complète jamais construite des Palotins ailleurs ? (L09
+  l'a résumée). Écarts au registre : T39, T40, L153–L155, M61, V252, V253, M62, M63, C45.
+  · **Pièges** : agents JAMAIS dans le dépôt principal ; worktree détaché courant
+  `ubumaths-wt-page-documentation-lots2` (l'ancien `…-lots` est à retirer, accord de David).
 
 ## Demande de David (2026-12-08)
 
