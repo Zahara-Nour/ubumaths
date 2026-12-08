@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L3h corrigée, PR ouverte._
+_Mis à jour le 2026-12-08, après #3786 (L3h mergée, lot 3 complet)._
 
-- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3g mergées (#3775 à #3784) ; L3h (`.centrer`, `.tirer`) codée, revue Sonnet faite, mineur corrigé, PR ouverte.
-- **Prochaine action** : `pnpm pr:merger` de la PR L3h ; le lot 3 est alors complet. Demander à David la suite : lot 4 (« ensuite » de D3 : hypergéométrique, Fisher, gamma, bêta) ou clôture du chantier (versement, archivage du journal ; mesures de l'étude Rust/WASM à refaire à la clôture).
+- **État** : lots 1 et 2 complets (#3748, #3774). **Lot 3** : L3a à L3h mergées (#3775 à #3786) : **lot 3 complet**.
+- **Prochaine action** : attendre le choix de David : lot 4 (« ensuite » de D3 : hypergéométrique, Fisher, gamma, bêta) ou clôture du chantier (versement, archivage du journal ; mesures de l'étude Rust/WASM à refaire à la clôture).
 - **En attente de David** : la suite après le lot 3.
 - **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port <port> --strictPort`, `test:verifs` avec `VERIFS_PORT` en `--project=ordi-chrome` ; le texte d'une ligne lu par `calc` commence par « --> » (pas d'ancre `^`) ; une valeur de liste peut être une fraction (`1/3`) : jamais `Number(texte)`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l3h` / `feat/lois-post-bac-l3h`.
+- **Worktree / branche** : aucun (L3h retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -626,3 +626,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-08 : L3d mergée (#3780) (`.comparer` de 2 à 5 listes, boîtes côte à côte).
 - 2026-12-08 : L3g mergée (#3784) (théorème central limite : `.échantillons X N n`, courbe N(μ ; σ²/n), curseur n).
 - 2026-12-08 : L3h codée (`.centrer`, `.tirer`) ; dernière PR du lot 3.
+- 2026-12-08 : L3h mergée (#3786) ; lot 3 complet.
