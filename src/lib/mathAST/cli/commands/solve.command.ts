@@ -1106,9 +1106,11 @@ export class SolveCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
-					message: 'No equation to solve. Usage: .solve <equation>[ ; <variable>]'
+					code: 'INPUT_REFUSED',
+					message:
+						'Rien à résoudre : écris une équation après « résoudre », comme résoudre x^2-3x+1=0.'
 				}
 			};
 		}

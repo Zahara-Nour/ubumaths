@@ -204,7 +204,7 @@ describe('SimplifyCommand', () => {
 
 			const result = command.execute(ctx);
 			expect(result.error?.message).toBeDefined();
-			expect(result.error?.message).toContain('simplify');
+			expect(result.error?.message).toContain('simplifier');
 		});
 	});
 

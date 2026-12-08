@@ -61,6 +61,19 @@ export class SimplifyCommand extends BaseCommand {
 	readonly usage = 'simplify <expression>';
 
 	execute(ctx: CommandContext): CommandResult {
+		if (!ctx.ast && ctx.input.trim() === '') {
+			return {
+				success: false,
+				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
+				error: {
+					code: 'INPUT_REFUSED',
+					message:
+						'Rien à simplifier : écris une expression après « simplifier », comme simplifier (x^2-1)/(x+1).'
+				}
+			};
+		}
+
 		if (!ctx.ast) {
 			return {
 				success: false,

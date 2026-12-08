@@ -134,6 +134,19 @@ export class EvalCommand extends BaseCommand {
 			}
 		}
 
+		if (!ast && ctx.input.trim() === '') {
+			return {
+				success: false,
+				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
+				error: {
+					code: 'INPUT_REFUSED',
+					message:
+						'Rien à évaluer : écris une expression après « évaluer », comme évaluer x^2 en x=3.'
+				}
+			};
+		}
+
 		if (!ast) {
 			return {
 				success: false,

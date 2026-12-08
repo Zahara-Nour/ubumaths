@@ -260,10 +260,11 @@ export class IntegrateCommand extends BaseCommand {
 			return {
 				success: false,
 				output: '',
+				// Tapée seule : un refus écrit pour l'élève (V247)
 				error: {
-					code: 'PARSE_ERROR',
+					code: 'INPUT_REFUSED',
 					message:
-						'No expression to integrate. Usage: .integrate <expression>[ ; <variable>] [lower upper]'
+						'Rien à intégrer : écris une expression après « intégrer », comme intégrer x^2 de 0 à 1.'
 				}
 			};
 		}

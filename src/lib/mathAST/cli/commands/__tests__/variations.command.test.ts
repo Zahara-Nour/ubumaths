@@ -584,8 +584,8 @@ describe('VariationsCommand', () => {
 			const result = command.execute(ctx);
 
 			expect(result.success).toBe(false);
-			expect(result.error?.code).toBe('PARSE_ERROR');
-			expect(result.error?.message).toContain('Aucune expression');
+			expect(result.error?.code).toBe('INPUT_REFUSED');
+			expect(result.error?.message).toContain('Il manque la fonction');
 		});
 
 		it('should return error for whitespace-only input', () => {
@@ -599,7 +599,7 @@ describe('VariationsCommand', () => {
 			const result = command.execute(ctx);
 
 			expect(result.success).toBe(false);
-			expect(result.error?.code).toBe('PARSE_ERROR');
+			expect(result.error?.code).toBe('INPUT_REFUSED');
 		});
 
 		it('should return error for invalid expression', () => {
