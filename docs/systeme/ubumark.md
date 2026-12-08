@@ -128,7 +128,9 @@ lecteur donné, et rien de plus (le droit de lire reste aux gardes des routes et
   Appelants : `InternalLink.svelte` (rendu ubumark ; lecteur pris dans `internal-link-context.ts`,
   une prop explicite l'emporte), la page `/dashboard/teacher/recherche`.
 - `references.ts` : `REFERENCE_REGEX` (même grammaire que le parser, `markdown-parser.ts`),
-  `extractResourceReferences` (dédoublonnées, sélection comprise), `referenceIdsOfKind`,
+  `extractResourceReferences` (dédoublonnées, sélection comprise), `referenceKey` (clé d'une
+  référence, sélection comprise : lue par le serveur et par les pastilles automatiques de
+  l'éditeur, `reference-points-extension.ts`), `referenceIdsOfKind`,
   `referencesToLabels` (aperçu en texte du cahier de texte, via `journalContentPreview`, pastilles
   retirées), `extractPointIds`, `stripPointReferences`, `contentForReader` / `homeworkForReader`
   (contenu du cahier envoyé à l'élève et au lien public, sans pastille) et `pointMarkupLabel`
