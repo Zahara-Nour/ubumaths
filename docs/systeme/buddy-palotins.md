@@ -687,7 +687,7 @@ student_buddies
 
 Toutes les ecritures de `student_buddies` passent par le client service (`src/lib/server/buddy-queries.ts`),
 avec l'identifiant de l'eleve tire de la SESSION, jamais du corps de la requete : choix
-(`createStudentBuddy`), changement (`changeStudentPalotin`), Constance Royale (`recordWorkedDay`,
+(`chooseStudentPalotin`), bandeau ferme (`dismissPalotinChoiceReminder`), changement (`changeStudentPalotin`), Constance Royale (`recordWorkedDay`,
 `resetLostConstance` depuis `loadBuddyPresence`), themes (`addExploredThemes`,
 `removeExploredThemes`), XP (`add_buddy_xp`). Les fonctions d'ecriture ne recoivent pas le client de
 l'eleve ; la lecture (`getStudentBuddy`) reste sur son client (sa RLS).
@@ -862,10 +862,36 @@ Jarry joue sur ces noms (quand Bougrelas coupe Giron en quatre, il devient un "g
 
 ### Quand
 
-A la **premiere connexion**, avant d'acceder au dashboard. Le choix du buddy est un moment fun qui cree un lien immediat.
+**Depuis le 2026-12-08 (chantier `palotin-par-defaut`)** : l'eleve n'est plus arrete par le quiz a
+son arrivee. Un Palotin **tire au hasard** (Giron, Pile, Cotice) lui est attribue des la creation
+de son profil, par le trigger `assign_default_palotin` (AFTER INSERT ON `profiles`, role `student`,
+migration `20261208091309_palotin_par_defaut`), quel que soit le chemin de creation (inscription,
+parent, import, admin). Deux dates sur `student_buddies` :
 
-Depuis le 2026-11-11 (chantier `palotins`), le quiz `PalotinQuiz` s'ouvre **sur l'accueil eleve
-seulement** (`PalotinPresence`), plus sur toutes les pages de l'espace eleve.
+- `chosen_at` : vide = tire au hasard, pas encore choisi ; rempli au choix (quiz ou changement) ;
+- `choice_reminder_dismissed_at` : bandeau ferme.
+
+Lues par l'eleve (sa ligne) et le prof (ses eleves), comme le reste de la fiche ; ecrites par le
+serveur seulement. Les Palotins existants au 2026-12-08 ont `chosen_at` = leur date de creation ;
+les eleves sans Palotin en ont recu un au hasard (rattrapage de la migration).
+
+**Bandeau** `PalotinChoiceReminder` (accueil eleve, `StudentDashboard`) tant que `chosen_at` et
+`choice_reminder_dismissed_at` sont vides : « Ton Palotin, c'est Pile. Choisis celui qui te
+ressemble ! » [Choisir] [×]. « Choisir » ouvre le quiz, qu'on quitte par « Plus tard » (prop
+`onCancel`) ; × appelle `POST /api/student/buddy/choice-reminder` (404 sans Palotin) : le bandeau
+ne revient plus, sur aucun appareil.
+
+**Choisir avant d'avoir choisi est gratuit et ne compte pas** : `POST /api/student/buddy`
+(`chooseStudentPalotin`) remplace le Palotin tire (200), ou le cree s'il n'y en a pas (201), et note
+`chosen_at` ; deja choisi → 409. `changeStudentPalotin` sur un Palotin tire fait de meme (cout 0,
+`change_count` inchange). Ensuite, la regle du changement ci-dessous.
+
+Le quiz plein ecran s'ouvre encore tout seul sur l'accueil (`PalotinPresence`) pour un eleve
+**sans** Palotin (tirage manque). La page de choix doit etre refaite (autre chantier, David,
+2026-12-08).
+
+⚠️ Ordre de livraison : la migration avant le code (les schemas de reponse
+`palotin-presence.ts` et `student-buddy-fetch.ts` exigent les deux dates).
 
 ### Comment — Quiz de personnalite + presentation
 

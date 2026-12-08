@@ -1092,7 +1092,7 @@ Liens : `point_id` → `curriculum_points` · `student_id` → `profiles`
 
 ### `student_buddies`
 
-`change_count` · `constance_days_this_week` · `constance_week_start?` · `created_at` · `current_streak` · `equipped_skin_id?` · `last_activity_date?` · `last_xp_date?` · `level` · `longest_streak` · `palotin_type` · `student_id` · `themes_explored` · `updated_at` · `xp` · `xp_earned_today`
+`change_count` · `choice_reminder_dismissed_at?` · `chosen_at?` · `constance_days_this_week` · `constance_week_start?` · `created_at` · `current_streak` · `equipped_skin_id?` · `last_activity_date?` · `last_xp_date?` · `level` · `longest_streak` · `palotin_type` · `student_id` · `themes_explored` · `updated_at` · `xp` · `xp_earned_today`
 
 Liens : `equipped_skin_id` → `buddy_skins` · `student_id` → `profiles`
 
