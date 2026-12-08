@@ -2472,22 +2472,20 @@ Trois ponts à **sens unique**, tous idempotents (une empreinte évite de refair
   `syncEngine` ; le sac lui-même est retiré depuis la PR C9b, 2026-12-05 : sans contexte, le
   registre calcule sur le contexte vide). `b <- 5`, `a := 2`, `f(x) := x^2` tapés dans Calcul sont refusés d'une phrase
   (« Pour définir « b », écris b = 5. », V166 : plus de valeur fantôme). Une fonction liée s'y lit
-  comme une fonction quel que soit son nom (`k(x) = x+1` puis `k(0)` → 1 ; avant le 2026-10-13,
-  seuls f, g, h, u, v, w l'étaient) : le moteur passe son état à chaque lecture ;
+  comme une fonction quel que soit son nom (`k(x) = x+1` puis `k(0)` → 1) : le moteur passe son état à chaque lecture ;
   **Une ligne qui définit** (PR C2 de `registre-reference`, 2026-12-02) n'a plus qu'une lecture
   et un rangement, communs à l'Atelier, à `pnpm math` et à la calculatrice. La lecture est au
   registre (`readDefinitionLine`, `mathAST/cli/core/definition-line.ts`) : la FORME du membre de
   gauche décide — un nom seul ou `f(lettre)` définit et redéfinit, tout le reste est une
-  question ; `a == 2` demande toujours (« vrai », a garde sa valeur ; avant, la carte a passait
-  en erreur) ; `f(a) = 4` quand a est une valeur et f existe est une question (avant : refus de
-  la lettre, qui reste quand f n'existe pas) ; `f(x,y) = x+y` est refusée (« Les fonctions de
-  plusieurs variables ne sont pas encore lues ici. » ; avant, la ligne était recopiée et rien
-  n'était créé). Le rangement est en deux temps (`object-memory/definition.ts`) :
+  question ; `a == 2` demande toujours (« vrai », a garde sa valeur) ; `f(a) = 4` quand a est
+  une valeur et f existe est une question (le refus de la lettre reste quand f n'existe pas) ;
+  `f(x,y) = x+y` est refusée (« Les fonctions de plusieurs variables ne sont pas encore
+  lues ici. »). Les récurrences, « sur » et les morceaux sont lus par la même lecture. Le rangement est en deux temps (`object-memory/definition.ts`) :
   `planDefinition` dit ce que la ligne ferait — genre, formule rangée en x, lettre, objet
   existant qu'elle remplacerait, note « f est remplacée… » — ou la refuse, sans rien écrire ;
   `storeDefinition` crée ou redéfinit. `storedDefinition` (`conduite/line.ts`) enchaîne les deux et
-  habille (grandeur `d = 5 km`, tracé d'office, notes). Récurrences, « sur », morceaux, points,
-  courbes et constructions gardent leur lecture dans `conduite/line.ts` jusqu'aux PR C5 à C7 ;
+  habille (grandeur `d = 5 km`, tracé d'office, notes). Points, courbes et constructions gardent
+  leur lecture propre (`conduite/line.ts`, `object-memory/figure-line.ts`) ;
 - `syncPlots` (`plot-sync.ts`) : l'atelier détient l'état, le grapheur le reflète. Rien de ce qui
   se passe dans le grapheur ne remonte. ⚠️ L'effet qui l'appelle lit et écrit le store : s'il
   cessait d'être idempotent, il bouclerait. Il reçoit aussi les abscisses lues dans la console
@@ -2519,7 +2517,7 @@ Trois ponts à **sens unique**, tous idempotents (une empreinte évite de refair
   réévalués et conique reclassée, fermeture de F reliée aux valeurs courantes). Seul un
   changement de structure (objet, arbre, bornes) refait la figure. Mesuré (S2, 2026-10-18) : 10
   courbes dont 3 implicites, glisser `a` coûte ~11 ms par cran dans Chromium (toile 800 × 600,
-  `slideTo` + synchronisation + rendu Svelte). **Intersections et `point_sur`** (lot 2, PR 3) : une
+  `slideTo` + synchronisation + rendu Svelte ; non rejoué le 2026-12-08). **Intersections et `point_sur`** (lot 2, PR 3) : une
   intersection qui cite un curseur a pour coordonnées deux lettres (`intersection_1_x`), posées
   par deux `createScalarExpression` dont le calcul est `intersectionPoint` sur les supports où
   les valeurs des curseurs sont substituées — le calcul même de la carte, racines exactes
@@ -2554,11 +2552,11 @@ Ne se glissent pas (`dragRefusal`, phrase sous la barre, `role="status"`) : un p
 (« déplace les points dont il dépend »), des coordonnées ou une position qui citent une valeur
 (« glisse son curseur »), un `point_sur` sans position écrite. Coût mesuré (banc
 `banc-glisser.svelte.test.ts`, figure de 24 objets, A dont tout dépend, Chromium) : médiane
-15,9 ms, p90 17,6 ms par mouvement, figure refaite comprise. La toile suit la largeur
+15,9 ms, p90 17,6 ms par mouvement, figure refaite comprise (non rejoué le 2026-12-08). La toile suit la largeur
 de son conteneur (téléphone). La case « Repère » (`MyCheckbox`) montre ou masque grille, axes et
 graduations : l'état vit dans l'`Atelier` (`figureFrame`, `setFigureFrame`), **hors
 `serialize()`** comme `charts`, rendu à son défaut (affiché) par `restore()` (G4, F3). Sans point
-ni courbe ni fonction affichée, la vue dit « Écris un point A = (1 ; 2) ou une courbe d : y = 3x − 2,
+ni courbe ni fonction affichée, la vue dit « Dans la console, écris un point A = (1 ; 2) ou une courbe d : y = 3x − 2,
 ou affiche une fonction depuis sa carte. » (F1).
 
 **Barre d'outils** (lot 3, PR 2 et 3, M3, M4, M5, M7, M8 de
@@ -2622,7 +2620,7 @@ de la toile (fond translucide, sans capter le doigt ; vide, la région `role="st
 rendue). Même disposition sur un écran bas (`max-height: 480px`, téléphone couché), plancher
 6rem : la barre d'outils reste à l'écran. Sans outil, le doigt resté posé après un pincement
 continue de déplacer la vue. Mesuré sur iPhone 13 (390 × 664) : toile de 234 px de haut,
-« Mes objets » vide au-dessus ; couché (750 × 342) : 117 px. ⚠️ La page des tests navigateur
+« Mes objets » vide au-dessus ; couché (750 × 342) : 117 px (non rejoué le 2026-12-08). ⚠️ La page des tests navigateur
 (414 px de large) prend cette disposition (toile de 10rem) : un test qui suppose une échelle en
 pixels y casse.
 
@@ -2680,6 +2678,8 @@ ne vérifie cette équation. » (C6) ; une conique réduite à un point dit « p
 (`curveNatureOf`, `degenerateConic`). La carte d'un point ou d'une courbe se lit comme celle
 d'une fonction, sur une ligne : le nom, le « : » ou le « = », puis le champ (lot 4b).
 
+_Vérifié le 2026-12-08._
+
 ### Copier une réponse
 
 Chaque ligne qui a une réponse porte **« Copier »** (phase 0
@@ -2698,6 +2698,8 @@ refus ni sur une définition ; une ligne sans formule (`.stats`) copie son texte
   Garde : l'exemple de chaque commande du catalogue s'écrit en texte (`copie-texte.test.ts`).
 - Le retour (« Copié. », « Copié en LaTeX. », « Ton navigateur a refusé la copie. ») va dans la
   ligne de retour de Calcul, annoncée.
+
+_Vérifié le 2026-12-08._
 
 ### Réglages et écriture mathématique
 
@@ -2735,7 +2737,7 @@ frappe : [atelier-saisie-naturelle.md](../archive/wip/atelier-saisie-naturelle.m
   unité reconnue s'affiche en romain (5 km).
 - **Complétion** : commandes dès les premières lettres d'une ligne, unités après « nombre +
   espace » ; fonctions et lettres grecques par les raccourcis de MathLive ; déclenchée sur `input`
-  (clavier virtuel compris). Liste ouverte : **Entrée calcule, Tab choisit**.
+  (clavier virtuel compris). Liste ouverte : **Tab choisit** ; Entrée choisit aussi une commande, mais **calcule** sur une liste d'unités (`300 m` validé ne devient pas `300 mm`).
 - Une fraction ne se quitte pas toute seule quand on tape un opérateur : on en sort par → ou Tab,
   comme partout dans MathLive (2026-10-14).
 - **Au téléphone** (écarts E23, E24, 2026-11-24) : la consigne du champ vide est courte
@@ -2777,6 +2779,8 @@ frappe : [atelier-saisie-naturelle.md](../archive/wip/atelier-saisie-naturelle.m
   provenance : ↑ rappelle des saisies relues du stockage, filtrées en longueur seulement (audit du
   2026-10-14 : `\htmlStyle{…}` rappelé puis validé posait un calque dans la page). Le champ vide a sa consigne (`placeholder` de MathLive, en
   LaTeX).
+
+_Vérifié le 2026-12-08._
 
 ### Session, persistance, URL
 
