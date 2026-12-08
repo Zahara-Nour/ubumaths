@@ -276,7 +276,7 @@ export const statChartEntry: BlockCatalogEntry = {
 					values: 'loi binomiale à la place de X = / P =',
 					defaultValue: 'aucune',
 					description:
-						'Les probabilités sont calculées, n jusqu’à 1 000 000. Aussi X ~ G(p), U(a ; b), P(λ), U([a ; b]), E(λ), N(μ ; σ²), T(ν), χ²(ν).'
+						'Les probabilités sont calculées, n jusqu’à 1 000 000. Aussi X ~ G(p), U(a ; b), P(λ), U([a ; b]), E(λ), N(μ ; σ²), T(ν), χ²(ν), F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b).'
 				},
 				{
 					key: 'indicateurs',

@@ -24,6 +24,12 @@ import { Fraction } from './fraction';
 import type { EventBounds, LawEvent, TailLaw } from './law-events';
 import { poissonMass, poissonTails } from './poisson';
 import { studentDensity, studentTails } from './student';
+import {
+	twoParameterMoments,
+	twoParameterSupport,
+	twoParameterTails,
+	type TwoParameterLaw
+} from './two-parameter-densities';
 
 // =============================================================================
 // Types
@@ -39,7 +45,9 @@ export type SourceLaw =
 	| { readonly family: 'exponential'; readonly lambda: Fraction }
 	| { readonly family: 'normal'; readonly mu: Fraction; readonly variance: Fraction }
 	| { readonly family: 'student'; readonly nu: Fraction }
-	| { readonly family: 'chi-squared'; readonly nu: Fraction };
+	| { readonly family: 'chi-squared'; readonly nu: Fraction }
+	/** F(d₁ ; d₂), Γ(k ; λ), Bêta(a ; b) (L4b) : approchées par une loi normale */
+	| TwoParameterLaw;
 
 /** La loi qui approche : normale, de Poisson, de Student ou du khi-deux */
 export type ApproximatingLaw =
@@ -121,6 +129,10 @@ export function sourceMoments(law: SourceLaw): {
 			};
 		case 'chi-squared':
 			return { expectation: law.nu, variance: law.nu.mul(TWO) };
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return twoParameterMoments(law);
 	}
 }
 
@@ -241,6 +253,14 @@ export function sourceTailLaw(law: SourceLaw): TailLaw {
 				discrete: false
 			};
 		}
+		case 'fisher':
+		case 'gamma':
+		case 'beta':
+			return {
+				tails: twoParameterTails(law),
+				support: twoParameterSupport(law),
+				discrete: false
+			};
 		default:
 			return approximatingTailLaw(law);
 	}
