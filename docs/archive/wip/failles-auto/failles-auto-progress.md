@@ -2,14 +2,14 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, PR 3 en cours (branche `fix/failles-planchers`)._
+_Mis à jour le 2026-12-08, après #3764 (chantier clos, journal versé)._
 
-- **État** : PR 1 (#3691) et PR 2 (#3693) mergées ; PR des failles du 7 (#3739) relue (go de David le 2026-12-08),
-  en conflit avec #3746 → à fermer, remplacée par la PR 3 (fusion des planchers + failles de la semaine) ·
-  **Prochaine action** : ouvrir la PR 3, CI, la montrer à David (tar 7 → 8), merger, fermer #3739 → versement
-  du journal · **En attente de David** : le go de merge de la PR 3 (montée majeure de tar) · **Pièges en cours** :
-  tar 8 sert au build Vercel (`@vercel/nft` → `node-pre-gyp`) : vérifier le build au prochain `deploy:prod` ·
-  **Worktree / branche** : `../ubumaths-wt-failles-auto-planchers` · `fix/failles-planchers`.
+- **État** : chantier **clos**. PR 1 (#3691, auto-merge de Dependabot), PR 2 (#3693, étape « failles » de la nuit),
+  PR 3 (#3764, planchers fusionnés + failles du 7 : `tar` 8.1.3) mergées ; #3739 fermée (remplacée par #3764) ·
+  **Prochaine action** : aucune · **En attente de David** : rien · **Reste** : au prochain `deploy:prod`, vérifier
+  que le build Vercel passe avec `tar` 8 (historique de `docs/pratiques/failles-de-dependances.md`) · **Doc
+  durable** : `docs/pratiques/failles-de-dependances.md`, `docs/pratiques/tache-de-nuit.md` (étape 4) ·
+  **Worktree / branche** : aucun (retirés).
 
 ## Relevé (2026-12-05, après la mise en prod v0.132.0)
 
@@ -164,3 +164,5 @@ this PR has been removed from your configuration »).
   chaque version disparue a une version plus haute du même paquet (`lockRegressions`).
 - Failles de la semaine refaites sur `origin/main` dans la même PR : `pnpm audit` → « No known vulnerabilities
   found » ; `tar` résout 8.1.3.
+- #3764 mergée le 2026-12-08 (CI 21/21 verte, go de David) ; #3739 fermée. Journal versé dans
+  `docs/archive/wip/failles-auto/`.
