@@ -2,13 +2,35 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, avant la PR._
+_Mis à jour le 2026-12-08, revues faites, avant la PR._
 
-- **État** : code fini et commité sur la branche (lien `?code=`, classe + école affichées, champ caché, « Copier le lien » + QR, « Régénérer » retiré), doc système à jour (auth.md, comptes-classes-ecoles.md), tests ciblés verts, `check:incremental` 0 erreur, `types:cliquet` tenu, rendu vu par `pnpm voir` (lien valable, lien fermé, sans lien, page prof) et inscription réelle par le lien essayée en local (compte d'essai effacé, classe 1SPE-TEST refermée).
-- **Prochaine action** : (1) relancer `security-auditor` (Opus) sur `git diff origin/main` — l'audit en cours a été perdu au `/clear` ; (2) traiter la revue de code : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus ; `failClosed` passé à `true`) et test de rendu de `register/+page.svelte` (champ caché avec le code ; `invalid` / `limited` / `error` sans formulaire) ; mineur : corriger le commentaire du limiteur (la page ne se relit après un envoi raté que sans JS), dire dans comptes-classes-ecoles.md que fermer les inscriptions est la seule révocation côté prof ; (3) push, PR, `pnpm pr:merger`.
-- **En attente de David** : poser le modèle « Confirm signup » dans Supabase et le tester (hors code, cf. conversation du 2026-12-07).
-- **Pièges en cours** : `titres-h1.svelte.test.ts` doit passer `data: { classLink: null }` à la page d'inscription (corrigé) · serveur de dev arrêté.
+- **État** : code commité sur la branche (9710b0c84b), pas encore poussé (le pre-push a échoué une fois ; `pnpm lint:fast` passe ensuite : retenter le push et lire l'erreur s'il échoue). Revue de code et audit de sécurité faits : **aucun bloquant** (détail § « Revues du 2026-12-08 »).
+- **Prochaine action** : (1) appliquer les corrections sans décision : tests de `checkClassSignupLinkRateLimitByIP` (IP vide → refus, `failClosed`), test de rendu de `register/+page.svelte` (champ caché ; `invalid`/`limited`/`error` sans formulaire), `'lib/server/class-signup-link.ts'` dans `ALLOWED_SERVICE_ROLE_PATHS` (`serviceRoleClient.ts:29`), commentaire du limiteur (relecture après envoi raté seulement sans JS) ; (2) **poser à David les questions Q1-Q3 ci-dessous** ; (3) push, PR, `pnpm pr:merger`.
+- **En attente de David** : Q1-Q3 ; et, hors code, le modèle « Confirm signup » dans Supabase à poser et tester.
+- **Pièges en cours** : `titres-h1.svelte.test.ts` passe `data: { classLink: null }` à la page d'inscription · serveur de dev arrêté.
 - **Worktree / branche** : `../ubumaths-wt-lien-inscription-classe`, `feat/lien-inscription-classe`
+
+## Revues du 2026-12-08
+
+**Code (Sonnet)** : aucun bloquant. Action `?code=…&/register` correcte (SvelteKit prend la première
+clé commençant par `/`) ; deux manques de tests (cf. Prochaine action).
+
+**Sécurité (Opus)** : aucun bloquant. Sain : pas d'oracle entre classe fermée, archivée ou inconnue
+(même réponse, une requête) ; XSS ; cache (`setHeaders` compatible) ; plafond fermé en panne ;
+action d'inscription inchangée. Questions pour David :
+
+- **Q1 (I1)** : sans « Régénérer », un code qui a fui se neutralise en fermant les inscriptions,
+  mais **le même code revit à la réouverture** ; seul l'admin peut le changer. Garder la décision
+  (dire dans l'écran que l'admin change le code) ou remettre un « Nouveau code » **avec
+  confirmation** ?
+- **Q2 (I2)** : l'admin peut choisir un code de 1 à 10 caractères (`joinCodeSchema`,
+  `validation/admin.ts:115`) ; la page publique permet de sonder des codes devinables (« 1SPEA »).
+  Imposer 8 caractères au moins aux codes saisis à la main ? (Prod : les 3 classes ouvertes ont des
+  codes de 8 et 6 caractères hex.)
+- **Q3 (M1)** : plafond par IP exacte ; en IPv6, un /64 change d'adresse à volonté (vrai aussi pour
+  tous les plafonds existants). Regrouper l'IPv6 par /64 dans ce chantier ou à part ?
+- Mineurs acceptés en l'état : code dans les journaux internes (URL) ; `/auth/register` hors
+  `TOKEN_ROUTE_IDS` (pas de ressource tierce, pas de fuite).
 
 ## But
 
@@ -61,4 +83,4 @@ l'ENT ou à projeter en QR code, au lieu de faire recopier le code.
 ## Journal
 
 - 2026-12-08 : worktree ouvert, phase 0 écrite d'après la conversation.
-- 2026-12-08 : code, tests, doc, vérification à l'écran ; revue de code : aucun bloquant, deux manques de tests (cf. Reprendre ici).
+- 2026-12-08 : code, tests, doc, vérification à l'écran ; revue de code : aucun bloquant, deux manques de tests ; audit de sécurité : aucun bloquant, 3 questions pour David (§ Revues).
