@@ -2,13 +2,13 @@
 
 ## Reprendre ici
 
-_Mis à jour le 2026-12-08, L2d-bis revue, PR ouverte (voir `gh pr list --search head:feat/lois-l2d-bis`)._
+_Mis à jour le 2026-12-08, après #3767 (L2d-bis mergée)._
 
-- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762) mergées. **L2d-bis** (bâtons de B(n ; p₀) du test exact, section plus bas) : code, tests, doc système, `test:verifs` et captures faits, commités sur `feat/lois-l2d-bis`.
-- **Prochaine action** : PR de L2d-bis revue (aucun bloquant) : la merger quand la CI est verte (`pnpm pr:merger <n>`), puis mettre ce bloc à jour sur `main`. Ensuite L2e — khi-deux (phase 0 § 4) ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²).
+- **État** : lot 1 complet (#3748). Lot 2 ([phase 0](lois-post-bac-phase0-lot2.md), Q-L2-1 à Q-L2-8 en (a)) : L2a (#3752), L2b (#3753), #3755, L2c (#3757), L2d (#3762), **L2d-bis (#3767 : bâtons de B(n ; p₀) du test exact)** mergées.
+- **Prochaine action** : **L2e — khi-deux** (phase 0 § 4) : adéquation, indépendance, tableau observé / attendu / contributions, bouton « Tester l'indépendance » sous `.croiser` ; le dessin de L2d sait déjà χ²(ν) (`nullLawText`, `letters` à compléter : K, χ²). Worktree `ubumaths-wt-lois-post-bac-l2e`.
 - **En attente de David** : rien.
-- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte`.
-- **Worktree / branche** : `ubumaths-wt-lois-post-bac-l2d-bis` · `feat/lois-l2d-bis`.
+- **Pièges en cours** : `n` est un nom réservé (prendre `t`) ; serveur de dev par `env -u PUBLIC_SUPABASE_URL -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY -u PUBLIC_SUPABASE_ANON_KEY pnpm dev --port 5176 --strictPort`, Chrome par `pnpm lien` ; `test:verifs` en `--project=ordi-chrome` ; pre-push : `docs/systeme/ubumark.md` couvre `stat-chart-scene.ts` et `StatChart.svelte` ; la loi ouverte par « Ouvrir la loi » ne colorie que le premier événement (limite du lot 1).
+- **Worktree / branche** : aucun (retiré après merge).
 
 ## Décisions de cadrage (David, 2026-12-06)
 
@@ -481,3 +481,4 @@ Liste complète et règle des licences : [extern/repos.md](../../extern/repos.md
 - 2026-12-07 : **tranché (David, « je te suis », reco (b))** : proportion aux conditions non remplies → la p-valeur EXACTE lit et décide seule ; celle de z reste écrite, « (approximation peu fiable ici) », sans région de rejet en z. #3755 mergée.
 - 2026-12-08 : L2d mergée (#3762) : dessin d'un test sous `.test`, « Ouvrir la loi ».
 - 2026-12-08 : Q-L2d-1 tranchée (David, « je valide ») : bâtons de B(n ; p₀) pour une proportion aux conditions non remplies (L2d-bis, avant L2e).
+- 2026-12-08 : L2d-bis mergée (#3767) : bâtons de B(n ; p₀) sous le test exact, « Ouvrir la loi » binomiale.
