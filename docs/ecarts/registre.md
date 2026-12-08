@@ -9,7 +9,7 @@ Une ligne : identifiant · type · domaine · ce que voit l'élève ou le prof �
 Un nouvel écart entre par `pnpm ecarts ajouter`, qui donne son numéro. Une ligne close est barrée,
 jamais effacée.
 
-Derniers numéros : V272 · L182 · M79 · C68 · D51 · T40 · E101
+Derniers numéros : V273 · L182 · M79 · C68 · D51 · T40 · E101
 
 ## Écarts
 
@@ -600,3 +600,4 @@ Derniers numéros : V272 · L182 · M79 · C68 · D51 · T40 · E101
 - V271 · bug visible · mathAST · Intégrale définie à paramètre : quand tryEvaluateExact échoue, src/lib/mathAST/pedagogical-integration/pipeline.ts:396-397 garde la différence brute, et l'étape simplify-bounds-result affiche avant = après (0.25 a × 1^2 − 0.25 a × 0^2 pour ∫₀¹ 0,5ax ; a²/2 − 0²/2 pour ∫₀ᵃ x). À vérifier aussi : integrateDefinite(1/x^{0.4}, −1, 1) rend exact une valeur non réduite (−5/3 ⁵√((−1)³) + 5/3). Relevé par le lot L81 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - L182 · bug latent · questions · Génération d'instance : {{eval:factorial(n)}} dans un énoncé ou une réponse, avec n tiré négatif, fait échouer la génération au lieu de relancer le tirage (une variable eval: relance) : un modèle n: -2..3 peut échouer au hasard. Une variable non-eval b: 1/a avec a = 0 s'affiche \dfrac{1}{0} sans relance ni avertissement. Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
 - V272 · bug visible · questions · Le message « Fonction inconnue : … Fonctions disponibles : sqrt, …, sign » de generateInstance ne cite ni factorial, ni binom, ni gcd, ni mod, qui existent (source exacte non repérée). Aussi : $P : {{a}}x+{{c}}$ avec cleanCoefficients s'affiche « P : 1 x » (le 1 reste ; « : » lu comme opérateur ?). Relevé par le lot L111 de page-documentation, 2026-12-08 · preuve : à la main · à faire
+- V273 · bug visible · fiches · src/lib/components/worksheets/PdfPreview.svelte:390-392 : quand la compilation échoue avec Typst chargé, typstError est rempli mais jamais affiché (l'affichage, l. 775, exige !typst) : le prof n'a qu'un toast générique. Textes sans accents dans PdfPreview.svelte (l. 387 « PDF genere avec succes », 392 et 660 « generation », « Apercu », « Reessayer ») et student/worksheets/WorksheetHeader.svelte:106. Relevé par le lot L112 de page-documentation, 2026-12-08 · preuve : à la main · à faire
