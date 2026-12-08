@@ -67,8 +67,9 @@ Découpage : (1) recherche `[[` ; (2) encadrés d'activité ; (3) pastilles manu
 
 13. **Séries dans la recherche `[[`** : aucun accès nouveau (le prof voit les siennes, l'admin toutes, l'élève celles qu'il lit déjà ; recherche réservée prof/admin). Un contrôle et sa série apparaissent tous deux, chacun étiqueté.
 14. **Lien d'une série citée pour l'élève** : un lien qui la fait retravailler. La référence reste `[[series:<id>|…]]` ; une page `/automaths/serie/<id>` lit la série **en base** au clic (version à jour) et lance l'entraînement en **Saisie**.
-15. **Accès nouveau validé** : l'élève d'une classe, et le visiteur du lien public de son cahier, peuvent lancer une série **citée dans une séance publiée de cette classe**, et seulement celle-là.
+15. ~~Accès : seulement une série citée dans une séance publiée de sa classe.~~ **Remplacée par la décision 17.**
 16. Découpage : PR 1 = séries dans la recherche (catalogue) ; **PR 1b** = lien « Lancer » de l'élève (page + règle d'accès, `security-auditor`).
+17. **(2026-12-08, remplace 15) Toute série se lance par son lien, d'où qu'elle vienne** : élève, visiteur du lien public, et donc quiconque a l'identifiant. Raisons : la règle par classe se contournait par l'adresse de l'entraînement (`?modeles=…`, liste des modèles) ; une série ne porte aucune donnée d'élève, le catalogue d'Automaths est public ; un contrôle se prépare **toujours avec la même série** (l'élève doit pouvoir s'y entraîner avant). Seule différence avec « toute série montrée » : les séries en préparation, protégées de fait par un identifiant indevinable. Conséquence : une seule page `/automaths/serie/<id>` pour tous, sans jeton ; la page ne montre que des questions (ni notes, ni résultats).
 
 ## Questions ouvertes
 
