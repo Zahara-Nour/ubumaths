@@ -706,8 +706,9 @@ export async function checkPrivateLessonInvitationRateLimit(
  * Ouvrir le lien affiche le nom de la classe et celui de l'école (décision de David du
  * 2026-12-08) : sans plafond, la page servirait à essayer des codes au hasard. Une classe
  * entière ouvre le lien depuis le même réseau du lycée, parfois deux classes dans l'heure, et
- * la page se relit après chaque envoi raté : 200 par heure. Fermé en cas de panne : on ne
- * montre rien qu'on n'a pas pu compter.
+ * sans JavaScript la page se relit après chaque envoi raté (avec JavaScript, `enhance` ne
+ * relit pas la page après un refus) : 200 par heure. Fermé en cas de panne : on ne montre
+ * rien qu'on n'a pas pu compter.
  */
 export async function checkClassSignupLinkRateLimitByIP(ip: string): Promise<RateLimitResult> {
 	const message = 'Trop de tentatives depuis ce réseau. Réessayer dans 1 heure.';

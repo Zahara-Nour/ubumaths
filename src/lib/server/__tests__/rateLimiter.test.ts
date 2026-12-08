@@ -47,6 +47,7 @@ import {
 	checkElevationRateLimitByIP,
 	checkElevationRateLimitByEmail,
 	checkChildSignupRateLimitByClass,
+	checkClassSignupLinkRateLimitByIP,
 	checkEndpointRateLimit
 } from '../rateLimiter';
 
@@ -1364,6 +1365,35 @@ describe('Rate Limiter (Database-backed)', () => {
 
 		it('classe absente : refus', async () => {
 			expect((await checkChildSignupRateLimitByClass('')).allowed).toBe(false);
+		});
+	});
+
+	// Lien d'inscription d'une classe : la page montre le nom de la classe et de l'école,
+	// donc rien sans comptage (fermé en panne, IP absente refusée).
+	describe('Plafond du lien d’inscription d’une classe (200 / h par réseau)', () => {
+		const message = 'Trop de tentatives depuis ce réseau. Réessayer dans 1 heure.';
+
+		it('200 lectures passent, la 201e est refusée avec le message prévu', async () => {
+			for (let i = 0; i < 200; i++) {
+				expect((await checkClassSignupLinkRateLimitByIP('192.0.2.20')).allowed).toBe(true);
+			}
+			const blocked = await checkClassSignupLinkRateLimitByIP('192.0.2.20');
+			expect(blocked.allowed).toBe(false);
+			expect(blocked.message).toBe(message);
+			expect(rateLimits.get('ratelimit:signup-link:192.0.2.20')?.count).toBe(200);
+		});
+
+		it.each(['error', 'throw'] as const)('base en panne (%s) : refus', async (mode) => {
+			rpcFailure = mode;
+			const result = await checkClassSignupLinkRateLimitByIP('192.0.2.20');
+			expect(result.allowed).toBe(false);
+			expect(result.message).toBe(message);
+		});
+
+		it('IP absente : refus, sans toucher la base', async () => {
+			const result = await checkClassSignupLinkRateLimitByIP('');
+			expect(result).toEqual({ allowed: false, message });
+			expect(rateLimits.size).toBe(0);
 		});
 	});
 });
