@@ -1245,7 +1245,7 @@ Danse = 7            ```                                     ```
   la part de chaque catégorie, part ÷ total, irréductible et exacte (`exactShares` : 2 sur 10 → 1/5,
   35 % → 7/20 ; 0 et 1 en entier). `SceneLegendItem.fraction` (`{ num, den }`) porte la fraction en
   étage : écran (`StatChart`, `.stat-fraction`, « 1/5 » pour les lecteurs d'écran), PDF
-  (`$display(frac(1, 5))$`) ; `text` et la description gardent « Orange — 1/5 ». Le numéro reste dans la
+  (`$display(frac(1, 5))$`) ; `text` garde « Orange — 1/5 », la description « Orange 1/5 ». Le numéro reste dans la
   part ; disque et demi-disque — `src/lib/ubumark/__tests__/stat-chart/etiquettes-fractions.test.ts`.
 - ` ```loi ` donnée par un tableau (`X = …`, `P = …`) avec **`probabilités:`** (K12c du chantier
   calculatrice, 2026-12-06) : `P(X = a)`, `P(X ⩽ a)`, `<`, `⩾`, `>`, `P(a ⩽ X ⩽ b)` ; somme exacte
@@ -1262,7 +1262,7 @@ Danse = 7            ```                                     ```
   du khi-deux coupée en haut pour ν < 2, mention `chartNote` sous la courbe à l'écran et dans le
   PDF), `X ~ B(n ; p)` jusqu'à n = 10⁶ (`LawData.binomialFloat` au-delà de 1000 : flottants, sans
   tableau ; `intervalle:` et `seuil:` en flottants depuis la PR L1c). Probabilités loin du centre : « ≈ 6,2 × 10⁻¹⁶ »,
-  « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ([statistiques.md](statistiques.md), point 11).
+  « < 10⁻³⁰⁰ », « ≈ 1 (l’événement contraire…) » ([statistiques.md](statistiques.md), point 10).
   Pas de ` ```simulation ` de ces trois lois (refus) —
   `src/lib/ubumark/__tests__/stat-chart/lois-post-bac.test.ts`.
 - ` ```loi ` avec un **quantile** dans `probabilités:` (chantier lois-post-bac, PR L1c,
@@ -1301,7 +1301,7 @@ Danse = 7            ```                                     ```
 - ` ```loi ` : **chaque loi** rend `LawScene.indicatorValues`, la valeur sans arrondi de chaque
   ligne, alignée sur `indicators` (fraction exacte ou flottant ; `exponentialValue` suit les cas de
   `exponentialLine`) — l'uniforme discrète, l'uniforme continue, la normale et l'exponentielle
-  depuis le 2026-12-06 (l'Atelier range `A = P(X ⩽ 1)`), test : `stat-chart/density.test.ts`.
+  comprises (l'Atelier range `A = P(X ⩽ 1)`), test : `stat-chart/density.test.ts`.
 - ` ```loi ` d'une **somme** (chantier lois-post-bac, PR L1e, 2026-12-06) : `S = X + Y` puis les
   deux lois (`X ~ U(1 ; 6)`, `Y ~ B(5 ; 0,3)`, ou un tableau `X = …` / `P = …`), X et Y supposées
   indépendantes. Lecture : `readLawSum` (parseur) et `utils/law-sum.ts` (`readSumLine`,
@@ -1312,8 +1312,8 @@ Danse = 7            ```                                     ```
   3 décimales (`shownAsFractions` — la loi écrite par l'auteur, elle, reste toujours exacte) ;
   tableau jusqu'à `SUM_TABLE_VALUES` = 12 valeurs, bâtons jusqu'à `SUM_CHART_VALUES` = 60, au-delà
   la mention « trop de valeurs à dessiner (71) ». Scène : `withSum` (titre « Loi de S = X + Y (X et
-  Y supposées indépendantes) », « E(S) = E(X) + E(Y) = 7 »). Une loi infinie hors famille : refus
-  avec E(S) et V(S). Refus : `X + X` (« ce n'est pas la somme de deux tirages »), `X − Y`, `2X + 1`,
+  Y supposées indépendantes) », « E(S) = E(X) + E(Y) = 7 »). Hors famille, une loi infinie ou à densité :
+  refus avec E(S) et V(S). Refus : `X + X` (« ce n'est pas la somme de deux tirages »), `X − Y`, `2X + 1`,
   `X × Y` (`combinationRefusal`) — `src/lib/ubumark/__tests__/stat-chart/law-sums.test.ts`.
 - ` ```loi ` avec la **fonction de répartition dessinée** (chantier lois-post-bac, PR L1f-a,
   2026-12-06) : `répartition: oui` avec `diagramme: oui` → `LawData.cdfDrawn`, et la scène
@@ -1454,7 +1454,7 @@ Danse = 7            ```                                     ```
   `valeurs: oui`, `indicateurs:` (l'effectif total ou la moyenne donneraient la barre), des pourcentages,
   deux séries, un nom absent, nommé deux fois ou ambigu (nom exact d'abord : `Lundi` et `lundi`) ; `case:` sans
   `placer:`. `données:` permis (l'élève compte puis construit). Repérage dans un énoncé :
-  `findBarsToPlace`, `hasBarsToPlace`. Scène : les barres à construire marquées `toPlace` (leur
+  `findBarsToPlace`, `hasStatChartToPlace`. Scène : les barres à construire marquées `toPlace` (leur
   `value` reste l'effectif attendu, que seule la correction dessine), description accessible
   « Danse à construire » au lieu de l'effectif. Écran `BarresPlacer.svelte` (`StatChart` le prend
   quand `spec.toPlace`) : barre pas construite = pointillés au pied de sa colonne ; toucher la colonne
@@ -1531,6 +1531,8 @@ en 5` (départ quelconque, décimaux permis ; sans `de p en p` : de 1 en 1 ; sin
   juste (`solvedBoxPlotSpec`), sauf énoncé masqué. Calcul pur `utils/boxplot-placer.ts`. PDF : l'axe
   et le nom seuls, l'enfant dessine. Repérage dans un énoncé : `findBoxPlotsToPlace` ;
   `hasStatChartToPlace` (barres ou boîte, ex-`hasBarsToPlace`).
+
+_Vérifié le 2026-12-08._
 
 **QR code** (lot 2 des QR codes, [qr-codes](qr-codes.md)) — `src/lib/ubumark/__tests__/qr/` :
 
